@@ -42,3 +42,9 @@ __pycache__
 .omo
 .superpowers
 src/locale/**/*.mo
+
+# macOS Packaging outputs
+build/
+*.pkg
+*.dmg
+*.iconset

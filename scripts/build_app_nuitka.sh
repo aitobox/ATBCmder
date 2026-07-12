@@ -1,0 +1,48 @@
+#!/bin/bash
+# Build ATBCmder into a macOS .app bundle using Nuitka
+
+set -e
+
+PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$PROJECT_ROOT"
+
+APP_NAME="ATBCmder"
+ENTRY_POINT="run_atbcmder.py"
+ICON_PATH="resource/AppIcon.icns"
+OUTPUT_DIR="build"
+
+echo "Building $APP_NAME using Nuitka..."
+
+# Ensure icon exists
+if [ ! -f "$ICON_PATH" ]; then
+    echo "Icon not found! Generating icon first..."
+    ./scripts/build_icons.sh
+fi
+
+mkdir -p "$OUTPUT_DIR"
+
+# Build with Nuitka using conda env
+PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
+    --standalone \
+    --macos-create-app-bundle \
+    --macos-app-icon="$ICON_PATH" \
+    --macos-app-name="$APP_NAME" \
+    --macos-app-version="0.1.0" \
+    --enable-plugin=pyside6 \
+    --include-qt-plugins=sensible,multimedia \
+    --noinclude-qt-translations \
+    --include-package-data=atbcmder \
+    --include-package-data=pypinyin \
+    --include-data-dir=resource=resource \
+    --nofollow-import-to=PySide6.QtWebEngineWidgets \
+    --nofollow-import-to=PySide6.QtWebEngineCore \
+    --output-dir="$OUTPUT_DIR" \
+    --assume-yes-for-downloads \
+    "$ENTRY_POINT"
+
+if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
+    rm -rf "$OUTPUT_DIR/${APP_NAME}.app"
+    mv "$OUTPUT_DIR/run_atbcmder.app" "$OUTPUT_DIR/${APP_NAME}.app"
+fi
+
+echo "Build completed. App bundle is at $OUTPUT_DIR/${APP_NAME}.app"

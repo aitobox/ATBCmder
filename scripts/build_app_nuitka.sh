@@ -36,6 +36,8 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --include-data-dir=resource=resource \
     --nofollow-import-to=PySide6.QtWebEngineWidgets \
     --nofollow-import-to=PySide6.QtWebEngineCore \
+    --nofollow-import-to=fitz \
+    --nofollow-import-to=pymupdf \
     --output-dir="$OUTPUT_DIR" \
     --assume-yes-for-downloads \
     "$ENTRY_POINT"

@@ -40,7 +40,7 @@ class UniversalViewerDialog(QDialog):
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
         if ext in PdfPanel.SUPPORTED_EXTENSIONS:
             try:
-                from PySide6.QtWebEngineWidgets import QWebEngineView
+                from PySide6.QtPdfWidgets import QPdfView
                 return PdfPanel(self)
             except ImportError:
                 pass

@@ -1,14 +1,24 @@
 from __future__ import annotations
 import os
-from PySide6.QtWidgets import QVBoxLayout, QLabel
-from PySide6.QtCore import QUrl
+from PySide6.QtWidgets import (
+    QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
+    QWidget, QSplitter, QTreeView, QSpinBox
+)
+from PySide6.QtCore import Qt, QPointF
 from .base_panel import BaseViewerPanel
 
+try:
+    from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel
+    from PySide6.QtPdfWidgets import QPdfView
+    QTPDF_AVAILABLE = True
+except ImportError:
+    QTPDF_AVAILABLE = False
+
 class PdfPanel(BaseViewerPanel):
-    """Viewer panel for PDF files using QtWebEngine."""
+    """Viewer panel for PDF files using native PySide6.QtPdf."""
 
     SUPPORTED_EXTENSIONS = frozenset({".pdf"})
-    REQUIRED_PACKAGES = ["PySide6-WebEngine"]
+    REQUIRED_PACKAGES = []
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -16,31 +26,148 @@ class PdfPanel(BaseViewerPanel):
         self.layout.setContentsMargins(0, 0, 0, 0)
         self.layout.setSpacing(0)
         
-        self.webview = None
-        self._filepath = ""
+        self.doc = None
+        self.view = None
+        self.bookmark_model = None
+        self.nav = None
         
-        try:
-            from PySide6.QtWebEngineWidgets import QWebEngineView
-            from PySide6.QtWebEngineCore import QWebEngineSettings
-            self.webview = QWebEngineView(self)
-            self.webview.settings().setAttribute(QWebEngineSettings.WebAttribute.PluginsEnabled, True)
-            self.webview.settings().setAttribute(QWebEngineSettings.WebAttribute.PdfViewerEnabled, True)
-            self.webview.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, True)
-            self.layout.addWidget(self.webview)
-        except ImportError:
-            self.webview = None
-            lbl = QLabel("PySide6-WebEngine not found. Cannot render PDF visually.")
+        if not QTPDF_AVAILABLE:
+            lbl = QLabel("PySide6.QtPdf not found. Cannot render PDF visually.")
             self.layout.addWidget(lbl)
+            return
+
+        self.doc = QPdfDocument(self)
+        self.view = QPdfView(self)
+        self.view.setDocument(self.doc)
+        self.view.setPageMode(QPdfView.PageMode.MultiPage)
+        self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        
+        self.nav = self.view.pageNavigator()
+        
+        # --- Top Controls ---
+        self.toolbar_widget = QWidget(self)
+        self.toolbar_layout = QHBoxLayout(self.toolbar_widget)
+        self.toolbar_layout.setContentsMargins(5, 5, 5, 5)
+        
+        self.prev_btn = QPushButton("◀")
+        self.prev_btn.setToolTip("Previous Page")
+        self.prev_btn.clicked.connect(self._nav_prev)
+        
+        self.page_spin = QSpinBox(self)
+        self.page_spin.setMinimum(1)
+        self.page_spin.setMaximum(1)
+        self.page_spin.editingFinished.connect(self._jump_to_spin_page)
+        
+        self.total_lbl = QLabel("/ 0")
+        
+        self.next_btn = QPushButton("▶")
+        self.next_btn.setToolTip("Next Page")
+        self.next_btn.clicked.connect(self._nav_next)
+        
+        self.zoom_out_btn = QPushButton("Zoom -")
+        self.zoom_out_btn.clicked.connect(self._zoom_out)
+        
+        self.zoom_in_btn = QPushButton("Zoom +")
+        self.zoom_in_btn.clicked.connect(self._zoom_in)
+        
+        self.zoom_fit_btn = QPushButton("Fit Width")
+        self.zoom_fit_btn.clicked.connect(self._zoom_fit)
+        
+        self.toolbar_layout.addWidget(self.prev_btn)
+        self.toolbar_layout.addWidget(self.page_spin)
+        self.toolbar_layout.addWidget(self.total_lbl)
+        self.toolbar_layout.addWidget(self.next_btn)
+        self.toolbar_layout.addStretch()
+        self.toolbar_layout.addWidget(self.zoom_out_btn)
+        self.toolbar_layout.addWidget(self.zoom_fit_btn)
+        self.toolbar_layout.addWidget(self.zoom_in_btn)
+        
+        self.layout.addWidget(self.toolbar_widget)
+        
+        # --- Splitter (Bookmarks + View) ---
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        
+        self.bookmark_view = QTreeView(self.splitter)
+        self.bookmark_view.setHeaderHidden(True)
+        self.bookmark_view.setAlternatingRowColors(True)
+        self.bookmark_model = QPdfBookmarkModel(self)
+        self.bookmark_model.setDocument(self.doc)
+        self.bookmark_view.setModel(self.bookmark_model)
+        self.bookmark_view.activated.connect(self._bookmark_activated)
+        
+        self.splitter.addWidget(self.bookmark_view)
+        self.splitter.addWidget(self.view)
+        
+        # Default ratio 1:3
+        self.splitter.setStretchFactor(0, 1)
+        self.splitter.setStretchFactor(1, 3)
+        
+        self.layout.addWidget(self.splitter, stretch=1)
+        
+        # Sync navigation back to UI
+        self.nav.currentPageChanged.connect(self._on_page_changed)
 
     def load(self, filepath: str) -> None:
-        """Load the PDF file into the web engine."""
-        self._filepath = filepath
-        if self.webview:
-            # We must use QUrl.fromLocalFile to correctly format file:// URLs
-            self.webview.setUrl(QUrl.fromLocalFile(filepath))
+        if not QTPDF_AVAILABLE or not self.doc:
+            return
+        
+        self.doc.load(filepath)
+        
+        total = self.doc.pageCount()
+        self.page_spin.setMaximum(total if total > 0 else 1)
+        self.total_lbl.setText(f"/ {total}")
+        
+        # Automatically hide bookmarks if empty
+        if self.bookmark_model.rowCount() == 0:
+            self.bookmark_view.hide()
+        else:
+            self.bookmark_view.show()
+            # expanding all might be too much for large pdfs, just expand level 1
+            self.bookmark_view.expandToDepth(0)
 
     def cleanup(self) -> None:
-        """Release webview resources."""
-        if self.webview:
-            self.webview.setUrl(QUrl("about:blank"))
-        self._filepath = ""
+        if self.doc:
+            self.doc.close()
+            
+    # --- Navigation Slots ---
+    def _nav_prev(self):
+        curr = self.nav.currentPage()
+        if curr > 0:
+            self.nav.jump(curr - 1, QPointF(), self.nav.currentZoom())
+
+    def _nav_next(self):
+        curr = self.nav.currentPage()
+        if curr < self.doc.pageCount() - 1:
+            self.nav.jump(curr + 1, QPointF(), self.nav.currentZoom())
+            
+    def _jump_to_spin_page(self):
+        # user enters 1-based page, API uses 0-based
+        target = self.page_spin.value() - 1
+        if 0 <= target < self.doc.pageCount():
+            self.nav.jump(target, QPointF(), self.nav.currentZoom())
+            
+    def _on_page_changed(self, page: int):
+        self.page_spin.blockSignals(True)
+        self.page_spin.setValue(page + 1)
+        self.page_spin.blockSignals(False)
+
+    # --- Zoom Slots ---
+    def _zoom_in(self):
+        self.view.setZoomMode(QPdfView.ZoomMode.Custom)
+        self.view.setZoomFactor(self.view.zoomFactor() * 1.2)
+        
+    def _zoom_out(self):
+        self.view.setZoomMode(QPdfView.ZoomMode.Custom)
+        self.view.setZoomFactor(self.view.zoomFactor() / 1.2)
+        
+    def _zoom_fit(self):
+        self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        
+    # --- Bookmark Slot ---
+    def _bookmark_activated(self, index):
+        try:
+            page = index.data(int(QPdfBookmarkModel.Role.Page))
+            if page is not None and isinstance(page, int):
+                self.nav.jump(page, QPointF(), self.nav.currentZoom())
+        except Exception as e:
+            print("Bookmark jump failed:", e)

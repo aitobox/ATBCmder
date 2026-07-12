@@ -64,7 +64,7 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self._cfg = Config()
-        self.setWindowTitle(tr("ATBCmder (Python Edition)"))
+        self.setWindowTitle(tr("ATBCmder"))
         # Register live re-translation: when language changes at runtime,
         # re-apply tr() to every widget tree under this window.
         self._i18n_unsub = i18n.on_language_changed(lambda _lang: retranslate_all())
@@ -348,7 +348,7 @@ class MainWindow(QMainWindow):
 
     def retranslate_ui(self) -> None:
         """Re-apply translations to window title and menu bar."""
-        self.setWindowTitle(tr("ATBCmder (Python Edition)"))
+        self.setWindowTitle(tr("ATBCmder"))
         self.menuBar().clear()
         self._init_menu()
         self.populate_toolbar()
@@ -1365,16 +1365,10 @@ class MainWindow(QMainWindow):
             idx = 0
         return image_list, idx
 
-    def cmd_SrcOpenDrives(self) -> None:
-        if self.active_panel:
-            self.active_panel.drive_combo.showPopup()
-
     def cmd_TargetOpenDrives(self) -> None:
         target = self.right_panel if self.active_panel == self.left_panel else self.left_panel
         if target:
             target.drive_combo.showPopup()
-
-        self.right_panel.drive_combo.showPopup()
 
     def cmd_ChangeDir(self, target_path: str) -> None:
         path = os.path.expanduser(target_path)
@@ -2814,12 +2808,12 @@ class MainWindow(QMainWindow):
         """Show help index dialog."""
         from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser
         dlg = QDialog(self)
-        dlg.setWindowTitle(tr("Help — ATBCmder (Python Edition)"))
+        dlg.setWindowTitle(tr("Help — ATBCmder"))
         dlg.resize(700, 500)
         layout = QVBoxLayout(dlg)
         browser = QTextBrowser(dlg)
         browser.setHtml("""
-<h1>ATBCmder (Python Edition)</h1>
+<h1>ATBCmder</h1>
 <h2>Help Index</h2>
 <ul>
 <li><b>File Operations</b> — F5 Copy, F6 Move, F8 Delete, F7 MkDir</li>

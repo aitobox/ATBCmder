@@ -55,6 +55,14 @@ class FileTableView(QTableView):
         header.setStretchLastSection(True)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         
+        # Set default column widths
+        self.setColumnWidth(0, 500)  # Name
+        self.setColumnWidth(1, 60)   # Ext
+        self.setColumnWidth(2, 90)   # Size
+        self.setColumnWidth(3, 140)  # Modified
+        self.setColumnWidth(4, 100)  # Permissions
+        self.setColumnWidth(5, 100)  # Owner
+        
         # Enable sorting
         self.setSortingEnabled(True)
         self.sortByColumn(0, Qt.SortOrder.AscendingOrder)

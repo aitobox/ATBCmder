@@ -18,21 +18,20 @@ from ..core.i18n import tr
 class AboutDialog(QDialog):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("About ATBCmder Python"))
+        self.setWindowTitle(tr("About ATBCmder"))
         self.setFixedSize(380, 240)
 
         layout = QVBoxLayout(self)
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        self.title_label = QLabel(tr("ATBCmder (Python Edition)"), self)
+        self.title_label = QLabel(tr("ATBCmder"), self)
         font = self.title_label.font()
         font.setPointSize(16)
         font.setBold(True)
         self.title_label.setFont(font)
 
         self.ver_label = QLabel(tr("Version: 1.0.0 (Beta)"), self)
-        self.desc_label = QLabel(tr("A PySide6 dual-pane file manager for macOS."), self)
-        self.tech_label = QLabel(tr("Built using Python, PySide6, and modern Qt patterns."), self)
+        self.desc_label = QLabel(tr("A dual-pane file manager for macOS."), self)
         self.author_label = QLabel(tr("Inspired by ATBCmder / Total Commander."), self)
 
         self.ok_btn = QPushButton(tr("OK"), self)
@@ -41,17 +40,15 @@ class AboutDialog(QDialog):
         layout.addWidget(self.title_label)
         layout.addWidget(self.ver_label)
         layout.addWidget(self.desc_label)
-        layout.addWidget(self.tech_label)
         layout.addWidget(self.author_label)
         layout.addSpacing(15)
         layout.addWidget(self.ok_btn)
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("About ATBCmder Python"))
-        self.title_label.setText(tr("ATBCmder (Python Edition)"))
+        self.setWindowTitle(tr("About ATBCmder"))
+        self.title_label.setText(tr("ATBCmder"))
         self.ver_label.setText(tr("Version: 1.0.0 (Beta)"))
-        self.desc_label.setText(tr("A PySide6 dual-pane file manager for macOS."))
-        self.tech_label.setText(tr("Built using Python, PySide6, and modern Qt patterns."))
+        self.desc_label.setText(tr("A dual-pane file manager for macOS."))
         self.author_label.setText(tr("Inspired by ATBCmder / Total Commander."))
         self.ok_btn.setText(tr("OK"))
 

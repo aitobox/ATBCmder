@@ -4,7 +4,7 @@
 
 **Goal:** Port remaining 189 Pascal Double Commander commands to Python/PySide6 MainWindow.
 
-**Architecture:** Implement all remaining `cm_*` commands as python methods starting with `cmd_` or route them via a dispatcher. Map them to QAction structures, menus, toolbar items, or shortcut bindings, coordinating with `dcpyapp/ui/main_window.py` and updating models/panels accordingly.
+**Architecture:** Implement all remaining `cm_*` commands as python methods starting with `cmd_` or route them via a dispatcher. Map them to QAction structures, menus, toolbar items, or shortcut bindings, coordinating with `src/atbcmder/ui/main_window.py` and updating models/panels accordingly.
 
 **Tech Stack:** Python 3.12, PySide6 6.11.1, pytest 9.1.1
 
@@ -13,8 +13,8 @@
 ### Task 1: Navigation Commands
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
-- Modify: `dcpyapp/ui/file_panel.py`
+- Modify: `src/atbcmder/ui/main_window.py`
+- Modify: `src/atbcmder/ui/file_panel.py`
 - Create: `tests/test_navigation_commands.py`
 
 **Step 1: Write the failing test**
@@ -24,7 +24,7 @@ import os
 import tempfile
 import shutil
 from PySide6.QtCore import Qt
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_navigation_commands(qtbot):
     temp_dir = tempfile.mkdtemp()
@@ -58,7 +58,7 @@ Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_C
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_ChangeDir(self, target_path: str) -> None:
         self.active_panel.current_model().navigate_to(target_path)
@@ -145,7 +145,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_navigation_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_navigation_commands.py
 git commit -m "feat: implement navigation commands task 1"
 ```
 
@@ -154,14 +154,14 @@ git commit -m "feat: implement navigation commands task 1"
 ### Task 2: Sorting Commands
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
-- Modify: `dcpyapp/core/fs_model.py`
+- Modify: `src/atbcmder/ui/main_window.py`
+- Modify: `src/atbcmder/core/fs_model.py`
 - Create: `tests/test_sorting_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_sorting_commands(qtbot):
     window = MainWindow()
@@ -181,7 +181,7 @@ Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_S
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def _sort_active_panel(self, col_index: int) -> None:
         model = self.active_panel.current_model()
@@ -233,7 +233,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_sorting_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_sorting_commands.py
 git commit -m "feat: implement sorting commands task 2"
 ```
 
@@ -242,14 +242,14 @@ git commit -m "feat: implement sorting commands task 2"
 ### Task 3: Extended Selection / Mark Commands
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
-- Modify: `dcpyapp/core/fs_model.py`
+- Modify: `src/atbcmder/ui/main_window.py`
+- Modify: `src/atbcmder/core/fs_model.py`
 - Create: `tests/test_selection_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_selection_commands(qtbot):
     window = MainWindow()
@@ -269,7 +269,7 @@ Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_M
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_MarkInvert(self) -> None:
         self.active_panel.current_model().invert_selection()
@@ -318,7 +318,7 @@ In `dcpyapp/ui/main_window.py`, add methods:
     def cmd_UnmarkCurrentPath(self) -> None:
         pass
 ```
-Add `deselect_by_pattern` in `dcpyapp/core/fs_model.py` using wildcard logic.
+Add `deselect_by_pattern` in `src/atbcmder/core/fs_model.py` using wildcard logic.
 
 **Step 4: Run test to verify it passes**
 
@@ -328,7 +328,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py dcpyapp/core/fs_model.py tests/test_selection_commands.py
+git add src/atbcmder/ui/main_window.py src/atbcmder/core/fs_model.py tests/test_selection_commands.py
 git commit -m "feat: implement selection commands task 3"
 ```
 
@@ -337,14 +337,14 @@ git commit -m "feat: implement selection commands task 3"
 ### Task 4: Tab Management
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
-- Modify: `dcpyapp/ui/file_panel.py`
+- Modify: `src/atbcmder/ui/main_window.py`
+- Modify: `src/atbcmder/ui/file_panel.py`
 - Create: `tests/test_tab_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_tab_commands(qtbot):
     window = MainWindow()
@@ -365,7 +365,7 @@ Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_C
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_CloseAllTabs(self) -> None:
         panel = self.active_panel
@@ -449,7 +449,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_tab_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_tab_commands.py
 git commit -m "feat: implement tab management commands task 4"
 ```
 
@@ -458,13 +458,13 @@ git commit -m "feat: implement tab management commands task 4"
 ### Task 5: Clipboard Operations
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Create: `tests/test_clipboard_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 from PySide6.QtWidgets import QApplication
 
 def test_clipboard_commands(qtbot):
@@ -484,7 +484,7 @@ Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_C
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_CopyToClipboard(self) -> None:
         sources = self._get_selected_or_current_paths()
@@ -524,7 +524,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_clipboard_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_clipboard_commands.py
 git commit -m "feat: implement clipboard commands task 5"
 ```
 
@@ -533,14 +533,14 @@ git commit -m "feat: implement clipboard commands task 5"
 ### Task 6: View Modes & Layouts
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
-- Modify: `dcpyapp/ui/file_panel.py`
+- Modify: `src/atbcmder/ui/main_window.py`
+- Modify: `src/atbcmder/ui/file_panel.py`
 - Create: `tests/test_view_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_view_commands(qtbot):
     window = MainWindow()
@@ -558,7 +558,7 @@ Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_L
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_ColumnsView(self) -> None:
         # Standard columns view (default)
@@ -616,7 +616,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_view_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_view_commands.py
 git commit -m "feat: implement view commands task 6"
 ```
 
@@ -625,13 +625,13 @@ git commit -m "feat: implement view commands task 6"
 ### Task 7: Panel Operations
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Create: `tests/test_panel_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_panel_commands(qtbot):
     window = MainWindow()
@@ -649,7 +649,7 @@ Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_T
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_TargetEqualSource(self) -> None:
         source_path = self.active_panel.current_model().current_path
@@ -684,7 +684,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_panel_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_panel_commands.py
 git commit -m "feat: implement panel operations task 7"
 ```
 
@@ -693,13 +693,13 @@ git commit -m "feat: implement panel operations task 7"
 ### Task 8: System & Shell Commands
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Create: `tests/test_system_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_system_commands(qtbot):
     window = MainWindow()
@@ -717,7 +717,7 @@ Expected: FAIL
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_RunTerm(self) -> None:
         # Launch shell/terminal in current folder
@@ -761,7 +761,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_system_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_system_commands.py
 git commit -m "feat: implement system commands task 8"
 ```
 
@@ -770,13 +770,13 @@ git commit -m "feat: implement system commands task 8"
 ### Task 9: File Operations Extensions
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Create: `tests/test_file_ops_extensions.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_file_ops_extensions(qtbot):
     window = MainWindow()
@@ -793,7 +793,7 @@ Expected: FAIL
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_CopyNoAsk(self) -> None:
         sources = self._get_selected_or_current_paths()
@@ -864,7 +864,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_file_ops_extensions.py
+git add src/atbcmder/ui/main_window.py tests/test_file_ops_extensions.py
 git commit -m "feat: implement file ops extensions task 9"
 ```
 
@@ -873,13 +873,13 @@ git commit -m "feat: implement file ops extensions task 9"
 ### Task 10: Command Line Integration
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Create: `tests/test_cmdline_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_cmdline_commands(qtbot):
     window = MainWindow()
@@ -896,7 +896,7 @@ Expected: FAIL
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_CmdLineNext(self) -> None:
         pass
@@ -945,7 +945,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_cmdline_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_cmdline_commands.py
 git commit -m "feat: implement cmdline integration task 10"
 ```
 
@@ -954,13 +954,13 @@ git commit -m "feat: implement cmdline integration task 10"
 ### Task 11: History, Hotlist & Favorite Tabs
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Create: `tests/test_history_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_history_commands(qtbot):
     window = MainWindow()
@@ -977,7 +977,7 @@ Expected: FAIL
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_DirHistory(self) -> None:
         # Show directory history popup
@@ -1034,7 +1034,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_history_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_history_commands.py
 git commit -m "feat: implement history and favorite tabs task 11"
 ```
 
@@ -1043,13 +1043,13 @@ git commit -m "feat: implement history and favorite tabs task 11"
 ### Task 12: UI Zoom, Splitting & Layout
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Create: `tests/test_layout_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_layout_commands(qtbot):
     window = MainWindow()
@@ -1066,7 +1066,7 @@ Expected: FAIL
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add methods:
+In `src/atbcmder/ui/main_window.py`, add methods:
 ```python
     def cmd_MainFontZoomIn(self) -> None:
         size = self._cfg.get("view", "font_size", default=13)
@@ -1102,7 +1102,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_layout_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_layout_commands.py
 git commit -m "feat: implement ui layout commands task 12"
 ```
 
@@ -1111,13 +1111,13 @@ git commit -m "feat: implement ui layout commands task 12"
 ### Task 13: Config & Stash & Misc
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Create: `tests/test_misc_commands.py`
 
 **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_misc_commands(qtbot):
     window = MainWindow()
@@ -1134,7 +1134,7 @@ Expected: FAIL
 
 **Step 3: Write minimal implementation**
 
-In `dcpyapp/ui/main_window.py`, add stubs or implementations for remaining miscellaneous and configuration commands:
+In `src/atbcmder/ui/main_window.py`, add stubs or implementations for remaining miscellaneous and configuration commands:
 ```python
     def cmd_Benchmark(self) -> None: pass
     def cmd_ExecuteScript(self) -> None: pass
@@ -1197,6 +1197,6 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_misc_commands.py
+git add src/atbcmder/ui/main_window.py tests/test_misc_commands.py
 git commit -m "feat: implement misc and config commands task 13"
 ```

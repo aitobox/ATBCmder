@@ -34,13 +34,13 @@ Implement a built-in file comparison tool that displays side-by-side or unified 
 ### New/Modified Modules
 
 ```
-dcpyapp/ui/
+src/atbcmder/ui/
 ├── diff_viewer.py          # Main diff viewer window/dialog
 ├── diff_side_by_side.py    # Side-by-side diff widget
 ├── diff_unified.py         # Unified diff widget
 └── directory_diff.py       # Directory comparison widget
 
-dcpyapp/core/
+src/atbcmder/core/
 └── differ.py               # Core diff engine (text + binary)
 ```
 
@@ -100,13 +100,13 @@ dcpyapp/core/
 
 ## Files Affected
 
-- `dcpyapp/core/differ.py` — new file
-- `dcpyapp/ui/diff_viewer.py` — new file
-- `dcpyapp/ui/diff_side_by_side.py` — new file
-- `dcpyapp/ui/diff_unified.py` — new file
-- `dcpyapp/ui/directory_diff.py` — new file
-- `dcpyapp/ui/sync_dialog.py` — integrate directory diff
-- `dcpyapp/ui/main_window.py` — add menu items
+- `src/atbcmder/core/differ.py` — new file
+- `src/atbcmder/ui/diff_viewer.py` — new file
+- `src/atbcmder/ui/diff_side_by_side.py` — new file
+- `src/atbcmder/ui/diff_unified.py` — new file
+- `src/atbcmder/ui/directory_diff.py` — new file
+- `src/atbcmder/ui/sync_dialog.py` — integrate directory diff
+- `src/atbcmder/ui/main_window.py` — add menu items
 
 ## Testing
 

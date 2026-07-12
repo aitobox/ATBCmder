@@ -8,7 +8,7 @@
 
 - **优先级**: High
 - **完成状态**: 🔴 Not Started
-- **关联文件**: `dcpyapp/ui/main_window.py` `_init_menu()` (lines 286-548)
+- **关联文件**: `src/atbcmder/ui/main_window.py` `_init_menu()` (lines 286-548)
 
 ## 原始项目 vs 当前项目对比
 
@@ -203,7 +203,7 @@
 ## Implementation Plan
 
 ### Phase 1: 重写 `_init_menu()` 方法 (本次实现)
-- 将 `dcpyapp/ui/main_window.py` 的 `_init_menu()` 完全重写为 9 菜单结构
+- 将 `src/atbcmder/ui/main_window.py` 的 `_init_menu()` 完全重写为 9 菜单结构
 - 所有动作仍连接到现有 `self.cmd_*` 方法 (即可用的功能立即生效, stub 的调用空方法)
 - 保持快捷键绑定不变
 - macOS Spotlight Search 作为 Commands 菜单中的平台条件项保留
@@ -220,4 +220,4 @@
 
 | File | Change |
 |------|--------|
-| `dcpyapp/ui/main_window.py` | 重写 `_init_menu()` (lines 286-548) |
+| `src/atbcmder/ui/main_window.py` | 重写 `_init_menu()` (lines 286-548) |

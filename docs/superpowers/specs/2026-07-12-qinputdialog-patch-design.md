@@ -12,7 +12,7 @@ We previously patched `QDialog` and `QMessageBox`. This specification extends th
 - `QFileDialog` (file picker) must remain native to macOS, as its native capabilities (like Cmd+Shift+G) are highly valued by users.
 
 ## 3. Architecture & Implementation
-We will extend the existing `dcpyapp/utils/qmessagebox_patch.py` module to include `QInputDialog` patching.
+We will extend the existing `src/atbcmder/utils/qmessagebox_patch.py` module to include `QInputDialog` patching.
 
 ### 3.1 QInputDialog Patching
 Instead of calling the static convenience methods (which invoke native dialogs on macOS), we will intercept `QInputDialog.getText`, `QInputDialog.getItem`, `QInputDialog.getInt`, `QInputDialog.getDouble`, and `QInputDialog.getMultiLineText`. 
@@ -31,4 +31,4 @@ Custom dialogs (e.g. Multi-Rename, Sync Dirs, Search) already subclass `QDialog`
 
 ## 4. Dependencies
 - No external dependencies required.
-- Modifies `dcpyapp/utils/qmessagebox_patch.py`.
+- Modifies `src/atbcmder/utils/qmessagebox_patch.py`.

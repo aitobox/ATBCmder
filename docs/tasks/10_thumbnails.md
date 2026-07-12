@@ -31,7 +31,7 @@ Implement thumbnail view mode in file panels, showing image previews instead of 
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── core/
 │   └── thumbnail_manager.py   # Generate, cache, serve thumbnails
 └── ui/
@@ -93,11 +93,11 @@ class ThumbnailManager(QObject):
 
 ## Files Affected
 
-- `dcpyapp/core/thumbnail_manager.py` — new file
-- `dcpyapp/ui/thumbnail_view.py` — new file
-- `dcpyapp/ui/file_panel.py` — switch view mode to thumbnail
-- `dcpyapp/ui/main_window.py` — add thumbnail menu/toolbar actions
-- `dcpyapp/core/config.py` — add thumbnail config options
+- `src/atbcmder/core/thumbnail_manager.py` — new file
+- `src/atbcmder/ui/thumbnail_view.py` — new file
+- `src/atbcmder/ui/file_panel.py` — switch view mode to thumbnail
+- `src/atbcmder/ui/main_window.py` — add thumbnail menu/toolbar actions
+- `src/atbcmder/core/config.py` — add thumbnail config options
 
 ## Testing
 

@@ -28,13 +28,13 @@ Implement privilege elevation for file operations that require administrator/roo
 ### New Module
 
 ```
-dcpyapp/core/elevation.py
+src/atbcmder/core/elevation.py
 ```
 
 Or new package:
 
 ```
-dcpyapp/elevation/
+src/atbcmder/elevation/
 ├── __init__.py
 ├── base.py         # Abstract Elevator base
 ├── sudo_elevator.py    # Linux/macOS: pkexec, sudo -A, kdesu
@@ -80,11 +80,11 @@ None beyond stdlib. On Linux requires `pkexec` (polkit) or `sudo`; on Windows us
 
 ## Files Affected
 
-- `dcpyapp/core/elevation.py` — new file
-- `dcpyapp/core/file_ops.py` — wrap EACCES/EPERM calls
-- `dcpyapp/core/file_ops_thread.py` — retry logic
-- `dcpyapp/core/platform_info.py` — elevation method detection
-- `dcpyapp/ui/main_window.py` — "Run as admin" menu action
+- `src/atbcmder/core/elevation.py` — new file
+- `src/atbcmder/core/file_ops.py` — wrap EACCES/EPERM calls
+- `src/atbcmder/core/file_ops_thread.py` — retry logic
+- `src/atbcmder/core/platform_info.py` — elevation method detection
+- `src/atbcmder/ui/main_window.py` — "Run as admin" menu action
 
 ## Testing
 

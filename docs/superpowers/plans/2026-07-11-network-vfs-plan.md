@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Isolation: All temporary/test files generated during test execution must be strictly isolated in `dcpyapp/tests/`.
+- Isolation: All temporary/test files generated during test execution must be strictly isolated in `src/atbcmder/tests/`.
 - Async I/O: Never block the UI during network operations.
 - Credential Security: Passwords are not saved to XML config files.
 
@@ -19,20 +19,20 @@
 ### Task 1: Foundation - VFSSessionCache
 
 **Files:**
-- Create: `dcpyapp/vfs/session_cache.py`
-- Test: `dcpyapp/tests/test_session_cache.py`
+- Create: `src/atbcmder/vfs/session_cache.py`
+- Test: `src/atbcmder/tests/test_session_cache.py`
 
 **Interfaces:**
-- Consumes: `dcpyapp.vfs.base_network.BaseNetworkVFS`, `dcpyapp.vfs.base_network.parse_vfs_url`, `dcpyapp.vfs.registry.create_driver`
+- Consumes: `atbcmder.vfs.base_network.BaseNetworkVFS`, `atbcmder.vfs.base_network.parse_vfs_url`, `atbcmder.vfs.registry.create_driver`
 - Produces: `VFSSessionCache` singleton with `get_or_connect(uri: str) -> BaseNetworkVFS`, `close_all()`
 
 - [ ] **Step 1: Write the failing test**
 
 ```python
-# dcpyapp/tests/test_session_cache.py
+# src/atbcmder/tests/test_session_cache.py
 import pytest
-from dcpyapp.vfs.session_cache import VFSSessionCache
-from dcpyapp.vfs.base_network import BaseNetworkVFS, RemoteEntry
+from atbcmder.vfs.session_cache import VFSSessionCache
+from atbcmder.vfs.base_network import BaseNetworkVFS, RemoteEntry
 
 class DummyVFS(BaseNetworkVFS):
     def connect(self): return True
@@ -46,7 +46,7 @@ class DummyVFS(BaseNetworkVFS):
     def rename(self, old, new): return True
 
 def test_session_cache(monkeypatch):
-    import dcpyapp.vfs.registry as reg
+    import atbcmder.vfs.registry as reg
     reg.register_driver("dummy", DummyVFS)
     
     cache = VFSSessionCache()
@@ -59,17 +59,17 @@ def test_session_cache(monkeypatch):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_session_cache.py`
+Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_session_cache.py`
 Expected: FAIL with ModuleNotFoundError for `session_cache`
 
 - [ ] **Step 3: Write minimal implementation**
 
 ```python
-# dcpyapp/vfs/session_cache.py
+# src/atbcmder/vfs/session_cache.py
 from __future__ import annotations
 from typing import Optional
-from dcpyapp.vfs.base_network import BaseNetworkVFS, parse_vfs_url
-from dcpyapp.vfs.registry import create_driver
+from atbcmder.vfs.base_network import BaseNetworkVFS, parse_vfs_url
+from atbcmder.vfs.registry import create_driver
 
 class _VFSSessionCache:
     def __init__(self):
@@ -106,13 +106,13 @@ VFSSessionCache = _VFSSessionCache()
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_session_cache.py`
+Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_session_cache.py`
 Expected: PASS
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add dcpyapp/tests/test_session_cache.py dcpyapp/vfs/session_cache.py
+git add src/atbcmder/tests/test_session_cache.py src/atbcmder/vfs/session_cache.py
 git commit -m "feat(vfs): add VFSSessionCache for connection pooling"
 ```
 
@@ -121,8 +121,8 @@ git commit -m "feat(vfs): add VFSSessionCache for connection pooling"
 ### Task 2: SambaMounter
 
 **Files:**
-- Create: `dcpyapp/vfs/samba_mounter.py`
-- Test: `dcpyapp/tests/test_samba_mounter.py`
+- Create: `src/atbcmder/vfs/samba_mounter.py`
+- Test: `src/atbcmder/tests/test_samba_mounter.py`
 
 **Interfaces:**
 - Consumes: Nothing specific
@@ -131,8 +131,8 @@ git commit -m "feat(vfs): add VFSSessionCache for connection pooling"
 - [ ] **Step 1: Write the failing test**
 
 ```python
-# dcpyapp/tests/test_samba_mounter.py
-from dcpyapp.vfs.samba_mounter import SambaMounter
+# src/atbcmder/tests/test_samba_mounter.py
+from atbcmder.vfs.samba_mounter import SambaMounter
 import subprocess
 
 def test_samba_mounter_parse_mounts(monkeypatch):
@@ -149,13 +149,13 @@ def test_samba_mounter_parse_mounts(monkeypatch):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_samba_mounter.py`
+Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_samba_mounter.py`
 Expected: FAIL with ModuleNotFoundError
 
 - [ ] **Step 3: Write minimal implementation**
 
 ```python
-# dcpyapp/vfs/samba_mounter.py
+# src/atbcmder/vfs/samba_mounter.py
 import subprocess
 import os
 import urllib.parse
@@ -221,13 +221,13 @@ class SambaMounter:
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_samba_mounter.py`
+Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_samba_mounter.py`
 Expected: PASS
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add dcpyapp/tests/test_samba_mounter.py dcpyapp/vfs/samba_mounter.py
+git add src/atbcmder/tests/test_samba_mounter.py src/atbcmder/vfs/samba_mounter.py
 git commit -m "feat(vfs): implement SambaMounter for macOS smbfs"
 ```
 
@@ -236,21 +236,21 @@ git commit -m "feat(vfs): implement SambaMounter for macOS smbfs"
 ### Task 3: DirectoryLoader Integration
 
 **Files:**
-- Modify: `dcpyapp/core/directory_loader.py` (around `_load` and related logic)
-- Test: `dcpyapp/tests/test_directory_loader_vfs.py`
+- Modify: `src/atbcmder/core/directory_loader.py` (around `_load` and related logic)
+- Test: `src/atbcmder/tests/test_directory_loader_vfs.py`
 
 **Interfaces:**
-- Consumes: `VFSSessionCache`, `SambaMounter`, `dcpyapp.core.fs_model.FileEntry`
+- Consumes: `VFSSessionCache`, `SambaMounter`, `atbcmder.core.fs_model.FileEntry`
 - Produces: `DirectoryLoader` handles `vfs://` and `smb://` protocols seamlessly
 
 - [ ] **Step 1: Write the failing test**
 
 ```python
-# dcpyapp/tests/test_directory_loader_vfs.py
-from dcpyapp.core.directory_loader import DirectoryLoader
-from dcpyapp.vfs.session_cache import VFSSessionCache
-from dcpyapp.vfs.base_network import BaseNetworkVFS, RemoteEntry
-import dcpyapp.vfs.registry as reg
+# src/atbcmder/tests/test_directory_loader_vfs.py
+from atbcmder.core.directory_loader import DirectoryLoader
+from atbcmder.vfs.session_cache import VFSSessionCache
+from atbcmder.vfs.base_network import BaseNetworkVFS, RemoteEntry
+import atbcmder.vfs.registry as reg
 
 class DummyVFS(BaseNetworkVFS):
     def connect(self): return True
@@ -273,15 +273,15 @@ def test_directory_loader_vfs(monkeypatch):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_directory_loader_vfs.py`
+Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_directory_loader_vfs.py`
 Expected: FAIL because DirectoryLoader doesn't recognize `vfs://` (tries local path)
 
 - [ ] **Step 3: Write minimal implementation**
 
 ```python
-# In dcpyapp/core/directory_loader.py, import:
-# from dcpyapp.vfs.session_cache import VFSSessionCache
-# from dcpyapp.vfs.samba_mounter import SambaMounter
+# In src/atbcmder/core/directory_loader.py, import:
+# from atbcmder.vfs.session_cache import VFSSessionCache
+# from atbcmder.vfs.samba_mounter import SambaMounter
 # Modify _load(self, path: str):
 # (Assuming it's inside DirectoryLoader class)
 # Example snippet to adapt to actual file:
@@ -303,8 +303,8 @@ Expected: FAIL because DirectoryLoader doesn't recognize `vfs://` (tries local p
             # Existing archive VFS logic might check path...
             # We add network VFS logic:
             import urllib.parse
-            from dcpyapp.vfs.session_cache import VFSSessionCache
-            from dcpyapp.vfs.base_network import parse_vfs_url
+            from atbcmder.vfs.session_cache import VFSSessionCache
+            from atbcmder.vfs.base_network import parse_vfs_url
             url_obj = parse_vfs_url(path)
             if url_obj and url_obj.scheme in ["ftp", "sftp", "webdav", "dummy"]:
                 driver = VFSSessionCache.get_or_connect(path)
@@ -326,13 +326,13 @@ Expected: FAIL because DirectoryLoader doesn't recognize `vfs://` (tries local p
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_directory_loader_vfs.py`
+Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_directory_loader_vfs.py`
 Expected: PASS
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add dcpyapp/core/directory_loader.py dcpyapp/tests/test_directory_loader_vfs.py
+git add src/atbcmder/core/directory_loader.py src/atbcmder/tests/test_directory_loader_vfs.py
 git commit -m "feat(core): integrate Network VFS into DirectoryLoader"
 ```
 

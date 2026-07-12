@@ -38,7 +38,7 @@ Implement the full command system — all ~230 `cm_*` internal commands used in 
 ### New Modules
 
 ```
-dcpyapp/core/
+src/atbcmder/core/
 ├── command_registry.py    # Central command registration & dispatch
 └── commands/              # Grouped command handler modules
     ├── __init__.py        # Import all sub-modules, call register_all()
@@ -116,12 +116,12 @@ No new dependencies. Pure Python.
 
 ## Files Affected
 
-- `dcpyapp/core/command_registry.py` — new file
-- `dcpyapp/core/commands/` — new directory with 10+ files
-- `dcpyapp/ui/main_window.py` — connect menu/toolbar to registry
-- `dcpyapp/ui/command_line.py` — command autocomplete
-- `dcpyapp/core/hotkey_manager.py` — future integration
-- `dcpyapp/core/shortcuts.py` — future integration
+- `src/atbcmder/core/command_registry.py` — new file
+- `src/atbcmder/core/commands/` — new directory with 10+ files
+- `src/atbcmder/ui/main_window.py` — connect menu/toolbar to registry
+- `src/atbcmder/ui/command_line.py` — command autocomplete
+- `src/atbcmder/core/hotkey_manager.py` — future integration
+- `src/atbcmder/core/shortcuts.py` — future integration
 
 ## Testing
 

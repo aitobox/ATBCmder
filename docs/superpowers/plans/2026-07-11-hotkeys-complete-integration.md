@@ -18,18 +18,18 @@
 ### Task 1: Complete default hotkey mappings in configuration
 
 **Files:**
-- Modify: `dcpyapp/core/config.py:72-200`
-- Test: `dcpyapp/tests/test_config.py`
+- Modify: `src/atbcmder/core/config.py:72-200`
+- Test: `src/atbcmder/tests/test_config.py`
 
 **Interfaces:**
 - Consumes: `_DEFAULTS`
 - Produces: Updated `_DEFAULTS` dict with missing hotkeys and new context dictionaries.
 
 - [ ] **Step 1: Write a failing test for new defaults**
-  Create or edit a test in `dcpyapp/tests/test_config.py` that asserts the new hotkeys (e.g. `Ctrl+PgDn` -> `cm_OpenArchive` in `Main`, and the existence of the `Editor`, `Differ`, `FindFiles`, and `MultiRename` contexts).
+  Create or edit a test in `src/atbcmder/tests/test_config.py` that asserts the new hotkeys (e.g. `Ctrl+PgDn` -> `cm_OpenArchive` in `Main`, and the existence of the `Editor`, `Differ`, `FindFiles`, and `MultiRename` contexts).
   ```python
   def test_new_hotkey_defaults():
-      from dcpyapp.core.config import _DEFAULTS
+      from atbcmder.core.config import _DEFAULTS
       hotkeys = _DEFAULTS["hotkeys"]
       assert hotkeys["Main"]["Ctrl+PgDn"] == "cm_OpenArchive"
       assert "Editor" in hotkeys
@@ -39,10 +39,10 @@
       assert "MultiRename" in hotkeys
   ```
 - [ ] **Step 2: Run test to verify it fails**
-  Run: `PYTHONPATH=. pytest dcpyapp/tests/test_config.py::test_new_hotkey_defaults -v`
+  Run: `PYTHONPATH=. pytest src/atbcmder/tests/test_config.py::test_new_hotkey_defaults -v`
   Expected: FAIL (assertion error or KeyError)
-- [ ] **Step 3: Modify `dcpyapp/core/config.py` to add new keys**
-  Update `_DEFAULTS` in `dcpyapp/core/config.py` to update the hotkey structure:
+- [ ] **Step 3: Modify `src/atbcmder/core/config.py` to add new keys**
+  Update `_DEFAULTS` in `src/atbcmder/core/config.py` to update the hotkey structure:
   ```python
   # In _DEFAULTS:
   "hotkeys": {
@@ -119,11 +119,11 @@
   }
   ```
 - [ ] **Step 4: Run test to verify it passes**
-  Run: `PYTHONPATH=. pytest dcpyapp/tests/test_config.py::test_new_hotkey_defaults -v`
+  Run: `PYTHONPATH=. pytest src/atbcmder/tests/test_config.py::test_new_hotkey_defaults -v`
   Expected: PASS
 - [ ] **Step 5: Commit**
   ```bash
-  git add dcpyapp/core/config.py dcpyapp/tests/test_config.py
+  git add src/atbcmder/core/config.py src/atbcmder/tests/test_config.py
   git commit -m "feat: complete doublecmd hotkey defaults and add new contexts in config"
   ```
 
@@ -132,8 +132,8 @@
 ### Task 2: Register new hotkey contexts in HotkeyManager
 
 **Files:**
-- Modify: `dcpyapp/core/hotkeys.py`
-- Test: `dcpyapp/tests/test_hotkeys.py`
+- Modify: `src/atbcmder/core/hotkeys.py`
+- Test: `src/atbcmder/tests/test_hotkeys.py`
 
 **Interfaces:**
 - Consumes: HotkeyManager singleton structure
@@ -143,23 +143,23 @@
   Verify HotkeyManager loads all 7 contexts.
   ```python
   def test_hotkey_manager_contexts():
-      from dcpyapp.core.hotkeys import HotkeyManager
+      from atbcmder.core.hotkeys import HotkeyManager
       mgr = HotkeyManager()
       for ctx in ["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"]:
           assert ctx in mgr._bindings
   ```
 - [ ] **Step 2: Run test to verify it fails**
-  Run: `PYTHONPATH=. pytest dcpyapp/tests/test_hotkeys.py::test_hotkey_manager_contexts -v`
+  Run: `PYTHONPATH=. pytest src/atbcmder/tests/test_hotkeys.py::test_hotkey_manager_contexts -v`
   Expected: FAIL (KeyError for "Differ" etc.)
-- [ ] **Step 3: Modify `dcpyapp/core/hotkeys.py`**
+- [ ] **Step 3: Modify `src/atbcmder/core/hotkeys.py`**
   Modify the list of contexts initialized in `__new__` and reset in `_load` to:
   `["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"]`
 - [ ] **Step 4: Run test to verify it passes**
-  Run: `PYTHONPATH=. pytest dcpyapp/tests/test_hotkeys.py::test_hotkey_manager_contexts -v`
+  Run: `PYTHONPATH=. pytest src/atbcmder/tests/test_hotkeys.py::test_hotkey_manager_contexts -v`
   Expected: PASS
 - [ ] **Step 5: Commit**
   ```bash
-  git add dcpyapp/core/hotkeys.py dcpyapp/tests/test_hotkeys.py
+  git add src/atbcmder/core/hotkeys.py src/atbcmder/tests/test_hotkeys.py
   git commit -m "feat: register new hotkey contexts in HotkeyManager"
   ```
 
@@ -168,8 +168,8 @@
 ### Task 3: Support new contexts and add conflict checks in Settings page
 
 **Files:**
-- Modify: `dcpyapp/ui/options/page_hotkeys.py`
-- Test: `dcpyapp/tests/test_page_hotkeys.py` (create if not exists)
+- Modify: `src/atbcmder/ui/options/page_hotkeys.py`
+- Test: `src/atbcmder/tests/test_page_hotkeys.py` (create if not exists)
 
 **Interfaces:**
 - Consumes: Settings page controls, `HotkeyEditDialog` inputs.
@@ -187,7 +187,7 @@
   Verify no syntax errors and save works correctly.
 - [ ] **Step 5: Commit**
   ```bash
-  git add dcpyapp/ui/options/page_hotkeys.py
+  git add src/atbcmder/ui/options/page_hotkeys.py
   git commit -m "feat: update hotkeys page contexts list and add shortcut conflict checks"
   ```
 
@@ -196,9 +196,9 @@
 ### Task 4: Dynamic menu shortcuts mapping and sync
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
-- Modify: `dcpyapp/ui/options/page_hotkeys.py` (save callback)
-- Test: `dcpyapp/tests/test_menu_shortcuts.py` (new test file)
+- Modify: `src/atbcmder/ui/main_window.py`
+- Modify: `src/atbcmder/ui/options/page_hotkeys.py` (save callback)
+- Test: `src/atbcmder/tests/test_menu_shortcuts.py` (new test file)
 
 **Interfaces:**
 - Consumes: `MainWindow` menu actions, `HotkeyManager` Main context bindings
@@ -212,7 +212,7 @@
 - [ ] **Step 3: Implement `_sync_menu_shortcuts`**
   ```python
   def _sync_menu_shortcuts(self) -> None:
-      from dcpyapp.core.hotkeys import HotkeyManager
+      from atbcmder.core.hotkeys import HotkeyManager
       mgr = HotkeyManager()
       for cmd, actions in self._cmd_actions.items():
           keys = mgr.keys_for_command(cmd, "Main")
@@ -224,8 +224,8 @@
 - [ ] **Step 4: Call sync on settings save**
   In `HotkeysPage.save_settings()`, find the main window parent and invoke `_sync_menu_shortcuts()` to dynamically update.
 - [ ] **Step 5: Run tests and commit**
-  Run: `PYTHONPATH=. pytest dcpyapp/tests/` to verify all tests pass.
+  Run: `PYTHONPATH=. pytest src/atbcmder/tests/` to verify all tests pass.
   ```bash
-  git add dcpyapp/ui/main_window.py dcpyapp/ui/options/page_hotkeys.py
+  git add src/atbcmder/ui/main_window.py src/atbcmder/ui/options/page_hotkeys.py
   git commit -m "feat: dynamically show/sync main menu shortcuts from HotkeyManager"
   ```

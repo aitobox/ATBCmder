@@ -3,11 +3,11 @@
 ## 1. Project Overview & Scope
 We are refactoring a dual-panel file manager written in Pascal, adapting it for macOS using Python and PySide6. The project consists of porting and aligning the functionality while keeping the existing UI structure, ensuring native macOS compatibility, high-fidelity shortcuts, and configuration persistence.
 
-The source files of the Pascal version are in `src/` and the new Python codebase resides in `dcpyapp/`.
+The source files of the Pascal version are in `src/` and the new Python codebase resides in `src/atbcmder/`.
 
 ### Architecture Directory Structure
 ```
-dcpyapp/
+src/atbcmder/
 ├── main.py                    # App entrypoint (macOS NSApplication configuration)
 ├── core/
 │   ├── config.py              # XML configuration manager compatible with doublecmd.xml

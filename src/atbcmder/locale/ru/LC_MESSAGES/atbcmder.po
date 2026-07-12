@@ -1,0 +1,2599 @@
+msgid ""
+msgstr ""
+
+msgid "\n[Process exited with code %d]"
+msgstr "\n[Процесс завершён с кодом %d]"
+
+msgid " bytes"
+msgstr " байт"
+
+msgid " ms"
+msgstr " мс"
+
+msgid "%d differences"
+msgstr "%d отличий"
+
+msgid "%d items in %s"
+msgstr "%d элементов в %s"
+
+msgid "%d of %d files completed (%s of %s)"
+msgstr "%d из %d файлов завершено (%s из %s)"
+
+msgid "%d of %d files completed."
+msgstr "%d из %d файлов завершено."
+
+msgid "%s $"
+msgstr "%s $"
+
+msgid "%s %d item(s) to:"
+msgstr "%s %d элемент(ов) в:"
+
+msgid "%s Files"
+msgstr "%s — файлы"
+
+msgid "%s Progress"
+msgstr "%s — прогресс"
+
+#: src/atbcmder/ui/main_window.py:919
+msgid "&About"
+msgstr "&О программе..."
+
+#: src/atbcmder/ui/main_window.py:788
+msgid "&Close Tab"
+msgstr "&Закрыть вкладку"
+
+#: src/atbcmder/ui/main_window.py:903
+msgid "&Contents"
+msgstr "&Содержание"
+
+msgid "&Copy All Tabs to Opposite Panel"
+msgstr "Копировать все вкладки на противоположную панель (&C)"
+
+#: src/atbcmder/ui/main_window.py:455
+msgid "&Extract Files..."
+msgstr "Р&аспаковать..."
+
+#: src/atbcmder/ui/main_window.py:652
+msgid "&Flat view"
+msgstr "Показать все фа&йлы без подкаталогов"
+
+#: src/atbcmder/ui/main_window.py:902
+msgid "&Help"
+msgstr "Помощ&ь"
+
+#: src/atbcmder/ui/main_window.py:740
+msgid "&Horizontal Panels Mode"
+msgstr "&Панели одна над другой"
+
+#: src/atbcmder/ui/main_window.py:908
+msgid "&Keyboard"
+msgstr "&Горячие клавиши"
+
+#: src/atbcmder/ui/main_window.py:820
+msgid "&Load Tabs from File"
+msgstr "Загрузить вкладки из файла"
+
+msgid "&Manage Connections..."
+msgstr "Управление соединениями (&M)..."
+
+#: src/atbcmder/ui/main_window.py:746
+msgid "&Network"
+msgstr "&Сеть"
+
+#: src/atbcmder/ui/main_window.py:773
+msgid "&New Tab"
+msgstr "Н&овая вкладка"
+
+#: src/atbcmder/ui/main_window.py:450
+msgid "&Pack Files..."
+msgstr "&Упаковать..."
+
+msgid "&Quick Connect..."
+msgstr "Быстрое соединение (&Q)..."
+
+#: src/atbcmder/ui/main_window.py:702
+msgid "&Refresh"
+msgstr "&Обновить"
+
+#: src/atbcmder/ui/main_window.py:778
+msgid "&Rename Tab"
+msgstr "Переи&меновать вкладку"
+
+#: src/atbcmder/ui/main_window.py:815
+msgid "&Save Tabs to File"
+msgstr "Сохранить вкладки в файл"
+
+msgid "&Saved Connections"
+msgstr "Сохраненные соединения (&S)"
+
+#: src/atbcmder/ui/main_window.py:613
+msgid "&Search..."
+msgstr "&Поиск..."
+
+#: src/atbcmder/ui/main_window.py:673
+msgid "&Show"
+msgstr "&Показать"
+
+#: src/atbcmder/ui/main_window.py:772
+msgid "&Tabs"
+msgstr "Вк&ладки"
+
+msgid "&Thumbnails view"
+msgstr "Просмотр эскизов (&T)"
+
+#: src/atbcmder/ui/main_window.py:475
+msgid "&Verify Checksum..."
+msgstr "Проверить ко&нтрольные суммы..."
+
+#: src/atbcmder/ui/main_window.py:913
+msgid "&Visit Double Commander Website"
+msgstr "&Посетить сайт Double Commander"
+
+msgid "(No history yet)"
+msgstr "(История пуста)"
+
+msgid "(No saved connections)"
+msgstr "(Нет сохраненных соединений)"
+
+msgid "... and %d more errors."
+msgstr "... и ещё %d ошибок."
+
+msgid "1.44 MB (Floppy)"
+msgstr "1,44 МБ (дискета)"
+
+msgid "100 MB (ZIP Drive)"
+msgstr "100 МБ (ZIP-диск)"
+
+msgid "1:1"
+msgstr "1:1"
+
+msgid "4.7 GB (DVD)"
+msgstr "4,7 ГБ (DVD)"
+
+msgid "650 MB (CD)"
+msgstr "650 МБ (CD)"
+
+msgid "700 MB (CD)"
+msgstr "700 МБ (CD)"
+
+msgid "7za/7z path:"
+msgstr "Путь к 7za/7z:"
+
+msgid "<b>Destination:</b> %s<br><br>"
+msgstr "<b>Назначение:</b> %s<br><br>"
+
+msgid "<b>File already exists at the destination.</b><br><br>"
+msgstr "<b>Файл уже существует в месте назначения.</b><br><br>"
+
+msgid "<b>Source:</b> %s<br>"
+msgstr "<b>Источник:</b> %s<br>"
+
+msgid "A PySide6 dual-pane file manager for macOS."
+msgstr "Двухпанельный файловый менеджер на PySide6 для macOS."
+
+#: src/atbcmder/ui/options/page_hotkeys.py:177
+msgid "About"
+msgstr "О программе..."
+
+msgid "About Double Commander"
+msgstr "О Double Commander"
+
+msgid "About Double Commander Python"
+msgstr "О Double Commander Python"
+
+msgid "Activate panel on tab click"
+msgstr "Активировать панель при щелчке по вкладке"
+
+msgid "Active Searches"
+msgstr "Активные поиски"
+
+msgid "Active search dialogs:\n\n"
+msgstr "Активные поисковые диалоги:\n\n"
+
+msgid "Add Current Path to Bookmarks"
+msgstr "Добавить текущий путь в закладки"
+
+#: src/atbcmder/ui/main_window.py:2788
+msgid "Add Plugin"
+msgstr "Добавить плагин"
+
+msgid "Add current dir to hotlist"
+msgstr "Добавить текущий каталог в избранное"
+
+msgid "Add target panel to hotlist entries"
+msgstr "Добавить целевую панель в записи быстрого доступа"
+
+msgid "Add, edit, delete and connect to saved connections"
+msgstr ""
+"Добавление, редактирование, удаление и подключение к сохраненным"
+" соединениям"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:274
+#: src/atbcmder/ui/options/page_plugins.py:91
+msgid "Add..."
+msgstr "Добавить..."
+
+msgid "Added current path to bookmarks:\n%s"
+msgstr "Текущий путь добавлен в закладки:\n%s"
+
+msgid "Advanced Filters"
+msgstr "Расширенные фильтры"
+
+msgid "All Files (*)"
+msgstr "Все файлы (*)"
+
+msgid "All search dialogs closed"
+msgstr "Все поисковые диалоги закрыты"
+
+msgid "Always show tab bar"
+msgstr "Всегда показывать панель вкладок"
+
+msgid "Application Theme:"
+msgstr "Тема приложения:"
+
+msgid "Archive Format:"
+msgstr "Формат архива:"
+
+msgid "Archive Parameters"
+msgstr "Параметры архива"
+
+msgid "Archive test FAILED for:\n%s"
+msgstr "Тест архива НЕ ПРОЙДЕН для:\n%s"
+
+msgid "Archive test passed for:\n%s"
+msgstr "Тест архива успешно пройден для:\n%s"
+
+msgid "Archive to extract:"
+msgstr "Архив для распаковки:"
+
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z)"
+msgstr ""
+"Архивы (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.t"
+"xz *.7z)"
+
+msgid ""
+"Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
+"m(s)? Data cannot be recovered."
+msgstr ""
+"Вы уверены, что хотите БЕЗВОЗВРАТНО УДАЛИТЬ (безопасное удаление"
+") %d элемент(ов)? Данные восстановить будет невозможно."
+
+msgid "Are you sure you want to delete %d item(s)?"
+msgstr "Вы уверены, что хотите удалить %d элемент(ов)?"
+
+msgid "Are you sure you want to synchronize the directories?"
+msgstr "Вы уверены, что хотите синхронизировать каталоги?"
+
+msgid "Asymmetric (Delete target if missing in source)"
+msgstr "Асимметричная (удалить цель, если отсутствует в источнике)"
+
+msgid "Auto-copy selection"
+msgstr "Автоматическое копирование выделения"
+
+msgid "Auto-hide filter bar when empty"
+msgstr "Скрывать панель фильтров, когда она пуста"
+
+msgid "Auto-rotate by EXIF"
+msgstr "Автоповорот по EXIF"
+
+msgid "Auto-tweak plugins on startup"
+msgstr "Автонастройка плагинов при запуске"
+
+msgid "Background"
+msgstr "Фон"
+
+msgid "Bar Files (*.bar);;All Files (*)"
+msgstr "Файлы панелей (*.bar);;Все файлы (*)"
+
+#: src/atbcmder/ui/options/page_editor.py:117
+msgid "Block indent:"
+msgstr "Отступ блока:"
+
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: src/atbcmder/ui/main_window.py:675
+#: src/atbcmder/ui/options/page_hotkeys.py:103
+msgid "Brief view"
+msgstr "Краткий"
+
+msgid "Browse network shares"
+msgstr "Обзор сетевых ресурсов"
+
+msgid "Built using Python, PySide6, and modern Qt patterns."
+msgstr "Создан на Python, PySide6 и современных паттернах Qt."
+
+msgid "Buttons bar configuration"
+msgstr "Настройка панели кнопок"
+
+#: src/atbcmder/ui/main_window.py:858
+msgid "C&onfiguration"
+msgstr "&Настройки"
+
+msgid "Calculate"
+msgstr "Вычислить"
+
+#: src/atbcmder/ui/main_window.py:433
+msgid "Calculate &Occupied Space"
+msgstr "Подсчитать &занимаемое место..."
+
+#: src/atbcmder/ui/main_window.py:470
+msgid "Calculate Check&sum..."
+msgstr "Посчитать &контрольные суммы..."
+
+msgid "Calculate checksum"
+msgstr "Вычислить контрольную сумму"
+
+msgid "Calculation cancelled"
+msgstr "Вычисление отменено"
+
+#: src/atbcmder/ui/archive_dlg.py:358
+#: src/atbcmder/ui/dialogs.py:100
+#: src/atbcmder/ui/dialogs.py:127
+#: src/atbcmder/ui/dialogs.py:251
+#: src/atbcmder/ui/dialogs.py:282
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Cancelled."
+msgstr "Отменено."
+
+msgid "Cancelling... Please wait."
+msgstr "Отмена... Пожалуйста, подождите."
+
+msgid "Cannot load image:\n%s"
+msgstr "Не удалось загрузить изображение:\n%s"
+
+msgid "Cannot preview: %s"
+msgstr "Не удаётся предпросмотр: %s"
+
+msgid "Cannot test archive:\n%s\n\n%s"
+msgstr "Не удалось протестировать архив:\n%s\n\n%s"
+
+msgid "Case Conversion"
+msgstr "Изменение регистра"
+
+#: src/atbcmder/ui/multi_rename.py:100
+#: src/atbcmder/ui/multi_rename.py:324
+msgid "Case Sensitive"
+msgstr "Учитывать регистр"
+
+#: src/atbcmder/ui/options/page_quicksearch.py:76
+msgid "Case sensitive"
+msgstr "Учитывать регистр"
+
+msgid "Case sensitive content search"
+msgstr "Поиск с учётом регистра"
+
+msgid "Case sensitive sorting"
+msgstr "Сортировка с учётом регистра"
+
+msgid "Center images"
+msgstr "Центрировать изображения"
+
+#: src/atbcmder/ui/main_window.py:423
+msgid "Change &Attributes..."
+msgstr "Изменить атри&буты"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:52
+msgid "Change directory"
+msgstr "Сменить каталог"
+
+msgid "Change to home directory"
+msgstr "Перейти в домашний каталог"
+
+msgid "Change to parent"
+msgstr "Перейти в родительский каталог"
+
+msgid "Change to root"
+msgstr "Перейти в корневой каталог"
+
+msgid "Changes apply immediately. Switch back anytime here."
+msgstr "Изменения применяются немедленно. Вернуться можно в любой момент."
+
+msgid "Check for updates"
+msgstr "Проверить обновления"
+
+msgid "Checksum Calculator"
+msgstr "Калькулятор контрольных сумм"
+
+msgid "Checksum Files (*.%s)"
+msgstr "Файлы контрольных сумм (*.%s)"
+
+msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
+msgstr "Файлы контрольных сумм (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
+
+msgid "Checksum file saved successfully."
+msgstr "Файл контрольных сумм успешно сохранён."
+
+msgid "Chunk Size Preset:"
+msgstr "Предустановка размера блока:"
+
+msgid "Clear all marks"
+msgstr "Очистить все метки"
+
+#: src/atbcmder/ui/image_viewer.py:142
+#: src/atbcmder/ui/image_viewer.py:357
+#: src/atbcmder/ui/multi_rename.py:134
+#: src/atbcmder/ui/multi_rename.py:328
+msgid "Close"
+msgstr "Закрыть"
+
+#: src/atbcmder/ui/main_window.py:793
+msgid "Close &All Tabs"
+msgstr "Закрыть &все вкладки"
+
+#: src/atbcmder/ui/main_window.py:798
+msgid "Close Duplicate Tabs"
+msgstr "Закрыть &дубликаты вкладок"
+
+msgid "Close all tabs"
+msgstr "Закрыть все вкладки"
+
+msgid "Close other tabs"
+msgstr "Закрыть другие вкладки"
+
+msgid "Close tab"
+msgstr "Закрыть вкладку"
+
+msgid "Close tab on double-click"
+msgstr "Закрывать вкладку по двойному щелчку"
+
+msgid "Colors configuration"
+msgstr "Настройка цветов"
+
+msgid "Columns view"
+msgstr "Вид столбцами"
+
+#: src/atbcmder/ui/main_window.py:465
+msgid "Com&bine Files..."
+msgstr "Объединить &файлы..."
+
+msgid "Combine Files"
+msgstr "Объединить файлы"
+
+msgid "Combine split files"
+msgstr "Объединить разделённые файлы"
+
+msgid "Combining files..."
+msgstr "Объединение файлов..."
+
+#: src/atbcmder/ui/options/page_hotkeys.py:273
+msgid "Command"
+msgstr "Команда"
+
+msgid "Command Parameters (Debug)"
+msgstr "Параметры команды (Отладка)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:481
+msgid "Command:"
+msgstr "Команда:"
+
+#: src/atbcmder/ui/main_window.py:611
+msgid "Commands"
+msgstr "Команды"
+
+msgid "Comment for %s:"
+msgstr "Комментарий для %s:"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:272
+#: src/atbcmder/ui/sync_dirs_dlg.py:417
+msgid "Compare"
+msgstr "Сравнить"
+
+msgid "Compare Contents"
+msgstr "Сравнить содержимое"
+
+#: src/atbcmder/ui/main_window.py:605
+msgid "Compare Directories"
+msgstr "Сравнить каталоги"
+
+#: src/atbcmder/ui/main_window.py:438
+msgid "Compare by &Contents"
+msgstr "Сравнить п&о содержимому"
+
+msgid "Compare by content"
+msgstr "Сравнить по содержимому"
+
+msgid "Compare subdirectories"
+msgstr "Сравнить подкаталоги"
+
+msgid "Compare — %s ↔ %s"
+msgstr "Сравнение — %s ↔ %s"
+
+msgid "Comparing: %s"
+msgstr "Сравнение: %s"
+
+msgid "Comparison finished. Found %d differences."
+msgstr "Сравнение завершено. Найдено %d различий."
+
+msgid "Compression"
+msgstr "Сжатие"
+
+msgid "Compression Level:"
+msgstr "Уровень сжатия:"
+
+msgid "Configuration / options"
+msgstr "Конфигурация / параметры"
+
+#: src/atbcmder/ui/main_window.py:879
+msgid "Configuration of Archivers"
+msgstr "Настройка архиваторов"
+
+#: src/atbcmder/ui/main_window.py:859
+msgid "Configuration of Directory Hotlist"
+msgstr "Настройка избранных каталогов"
+
+#: src/atbcmder/ui/main_window.py:864
+msgid "Configuration of Favorite Tabs"
+msgstr "Настройка избранных вкладок"
+
+#: src/atbcmder/ui/main_window.py:869
+msgid "Configuration of File &Associations"
+msgstr "Настройка файловых &ассоциаций"
+
+#: src/atbcmder/ui/main_window.py:874
+msgid "Configuration of folder tabs"
+msgstr "Настройка вкладок папок"
+
+msgid "Configure Directory Hotlist..."
+msgstr "Настройка списка каталогов..."
+
+msgid "Configure..."
+msgstr "Настроить..."
+
+msgid "Confirm Delete"
+msgstr "Подтверждение удаления"
+
+msgid "Confirm File Overwrite"
+msgstr "Подтверждение перезаписи файла"
+
+msgid "Confirm Synchronization"
+msgstr "Подтверждение синхронизации"
+
+msgid "Confirm Wipe"
+msgstr "Подтверждение безвозвратного удаления"
+
+msgid "Confirm close all tabs"
+msgstr "Подтвердить закрытие всех вкладок"
+
+#: src/atbcmder/ui/options/page_tabs.py:91
+msgid "Confirm close locked tabs"
+msgstr "Подтверждать закрытие заблокированных вкладок"
+
+msgid "Confirm delete operations"
+msgstr "Подтверждать операции удаления"
+
+msgid "Confirm file overwrite conflicts"
+msgstr "Подтверждать конфликты перезаписи"
+
+msgid "Conflict"
+msgstr "Конфликт"
+
+msgid "Connect to FTP"
+msgstr "Подключиться к FTP"
+
+msgid "Connect to Google Drive"
+msgstr "Подключиться к Google Drive"
+
+msgid "Connect to Samba share"
+msgstr "Подключиться к ресурсу Samba"
+
+msgid "Connect to WebDAV"
+msgstr "Подключиться к WebDAV"
+
+msgid "Connect via SFTP"
+msgstr "Подключиться через SFTP"
+
+msgid "Connect without saving — enter host details directly"
+msgstr "Подключение без сохранения — введите параметры сервера напрямую"
+
+msgid "Convert Case:"
+msgstr "Изменить регистр:"
+
+#: src/atbcmder/ui/main_window.py:378
+#: src/atbcmder/ui/main_window.py:965
+#: src/atbcmder/ui/main_window.py:1535
+msgid "Copy"
+msgstr "&Копировать"
+
+msgid "Copy Filenames to Clipboard"
+msgstr "Копировать имена файлов в буфер обмена"
+
+msgid "Copy Full Paths to Clipboard"
+msgstr "Копировать полные пути в буфер обмена"
+
+msgid "Copy Progress"
+msgstr "Прогресс копирования"
+
+#: src/atbcmder/ui/main_window.py:578
+msgid "Copy all shown &columns"
+msgstr "Копировать &содержимое всех колонок"
+
+msgid "Copy filename to clipboard"
+msgstr "Копировать имя файла в буфер обмена"
+
+msgid "Copy full file path to clipboard"
+msgstr "Копировать полный путь в буфер обмена"
+
+msgid "Copy full names to clipboard"
+msgstr "Копировать полные имена в буфер обмена"
+
+msgid "Copy full path to clipboard"
+msgstr "Копировать полный путь в буфер обмена"
+
+msgid "Copy marked names"
+msgstr "Копировать помеченные имена"
+
+msgid "Copy names to clipboard"
+msgstr "Копировать имена в буфер обмена"
+
+msgid "Copy selected files"
+msgstr "Копировать выбранные файлы"
+
+msgid "Copy tab to other panel"
+msgstr "Копировать вкладку на другую панель"
+
+msgid "Copy to Left"
+msgstr "Копировать влево"
+
+msgid "Copy to Right"
+msgstr "Копировать вправо"
+
+msgid "Copy without confirmation"
+msgstr "Копировать без подтверждения"
+
+msgid "Copy/Move Buffer Size:"
+msgstr "Размер буфера копирования/перемещения:"
+
+msgid "Could not create link for %s:\n%s"
+msgstr "Не удалось создать ссылку для %s:\n%s"
+
+msgid "Could not load file:\n%s"
+msgstr "Не удалось загрузить файл:\n%s"
+
+msgid "Could not read properties:\n%s"
+msgstr "Не удалось прочитать свойства:\n%s"
+
+msgid "Could not save file:\n%s"
+msgstr "Не удалось сохранить файл:\n%s"
+
+msgid "Counter Settings"
+msgstr "Настройки счётчика"
+
+#: src/atbcmder/ui/main_window.py:417
+msgid "Create &Hard Link..."
+msgstr "Создать &жёсткую ссылку..."
+
+msgid "Create Directory"
+msgstr "Создать каталог"
+
+#: src/atbcmder/ui/main_window.py:412
+msgid "Create Symbolic &Link..."
+msgstr "Создать символ&ьную ссылку..."
+
+msgid "Create archive file:"
+msgstr "Создать файл архива:"
+
+msgid "Create directory"
+msgstr "Создать каталог"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:24
+msgid "Create hard link"
+msgstr "Создать жёсткую ссылку"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:23
+msgid "Create symbolic link"
+msgstr "Создать символьную ссылку"
+
+msgid "Custom Size..."
+msgstr "Пользовательский размер..."
+
+msgid "Custom Size:"
+msgstr "Пользовательский размер:"
+
+msgid "Custom columns configuration"
+msgstr "Настройка пользовательских колонок"
+
+msgid "Date/Time Format"
+msgstr "Формат даты/времени"
+
+msgid "Default Archive Format"
+msgstr "Формат архива по умолчанию"
+
+msgid "Default Font Size:"
+msgstr "Размер шрифта по умолчанию:"
+
+msgid "Default compression level:"
+msgstr "Уровень сжатия по умолчанию:"
+
+msgid "Default format:"
+msgstr "Формат по умолчанию:"
+
+#: src/atbcmder/ui/main_window.py:393
+#: src/atbcmder/ui/main_window.py:977
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delete Progress"
+msgstr "Прогресс удаления"
+
+msgid "Delete from Right"
+msgstr "Удалить справа"
+
+msgid "Delete selected files"
+msgstr "Удалить выбранные файлы"
+
+#: src/atbcmder/ui/main_window.py:2674
+#: src/atbcmder/ui/options/page_hotkeys.py:273
+msgid "Description"
+msgstr "Описание"
+
+msgid "Deselect All"
+msgstr "Снять все выделения"
+
+msgid "Deselect Group"
+msgstr "Снять выделение группы"
+
+msgid "Deselect Group (Wildcard)..."
+msgstr "Снять выделение группы (по шаблону)..."
+
+msgid "Deselect Matching Extension"
+msgstr "Снять выделение по расширению"
+
+msgid "Deselect all"
+msgstr "Снять выделение"
+
+msgid "Details"
+msgstr "Таблица"
+
+msgid "Diacritics sensitive"
+msgstr "С учётом диакритических знаков"
+
+msgid "Difference %d of %d"
+msgstr "Отличие %d из %d"
+
+msgid "Digits:"
+msgstr "Цифр:"
+
+msgid "Dir/File Conflict"
+msgstr "Конфликт каталога/файла"
+
+#: src/atbcmder/ui/multi_rename.py:38
+#: src/atbcmder/ui/multi_rename.py:313
+msgid "Directory"
+msgstr "Каталог"
+
+#: src/atbcmder/ui/main_window.py:618
+msgid "Directory &Hotlist"
+msgstr "&Избранные каталоги"
+
+msgid "Directory Bookmarks / Hotlist"
+msgstr "Закладки каталогов / Быстрый переход"
+
+msgid "Directory History (Alt+Down)"
+msgstr "История каталогов (Alt+Вниз)"
+
+#: src/atbcmder/ui/options/page_hotlist.py:14
+msgid "Directory Hotlist"
+msgstr "Избранные каталоги"
+
+msgid "Directory Hotlist Options"
+msgstr "Настройки быстрого перехода"
+
+msgid "Directory hotlist configuration"
+msgstr "Настройка быстрого перехода"
+
+msgid "Disconnect FTP"
+msgstr "Отключить FTP"
+
+msgid "Disconnect Google Drive"
+msgstr "Отключить Google Drive"
+
+msgid "Disconnect SFTP"
+msgstr "Отключить SFTP"
+
+msgid "Disconnect Samba"
+msgstr "Отключить Samba"
+
+msgid "Disconnect WebDAV"
+msgstr "Отключить WebDAV"
+
+msgid "Disk benchmark"
+msgstr "Тестирование диска"
+
+msgid "Double Commander (Python Edition)"
+msgstr "Double Commander (Python-версия)"
+
+msgid "Double-click action:"
+msgstr "Действие по двойному щелчку:"
+
+msgid "ETA: %s"
+msgstr "Осталось: %s"
+
+msgid "ETA: --"
+msgstr "Осталось: --"
+
+msgid "ETA: N/A"
+msgstr "Осталось: н/д"
+
+#: src/atbcmder/ui/main_window.py:373
+#: src/atbcmder/ui/main_window.py:958
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "Edit - %s"
+msgstr "Редактирование - %s"
+
+msgid "Edit - %s*"
+msgstr "Редактирование - %s*"
+
+msgid "Edit Comment"
+msgstr "Редактировать комментарий"
+
+msgid "Edit Hotkey"
+msgstr "Редактировать горячую клавишу"
+
+msgid "Edit file"
+msgstr "Редактировать файл"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:275
+msgid "Edit..."
+msgstr "Правка..."
+
+#: src/atbcmder/ui/options/page_editor.py:16
+msgid "Editor"
+msgstr "Редактор"
+
+msgid "Editor configuration"
+msgstr "Настройка редактора"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Encrypt archive header"
+msgstr "Шифровать заголовок архива"
+
+msgid "Enter Spotlight query:"
+msgstr "Введите запрос Spotlight:"
+
+msgid "Enter filename:"
+msgstr "Введите имя файла:"
+
+msgid "Enter folder name:"
+msgstr "Введите имя папки:"
+
+msgid "Enter name for tab set:"
+msgstr "Введите имя для набора вкладок:"
+
+msgid "Enter name of new file:"
+msgstr "Введите имя нового файла:"
+
+msgid "Enter new tab name:"
+msgstr "Введите новое имя вкладки:"
+
+msgid "Enter shell command here..."
+msgstr "Введите команду оболочки..."
+
+msgid "Enter wildcard pattern (e.g. *.txt):"
+msgstr "Введите шаблон (например, *.txt):"
+
+msgid "Equal"
+msgstr "Одинаковые"
+
+msgid "Equal to Opposite Panel Path"
+msgstr "Совпадает с путём противоположной панели"
+
+#: src/atbcmder/ui/main_window.py:1611
+#: src/atbcmder/ui/main_window.py:1636
+#: src/atbcmder/ui/viewer.py:85
+#: src/atbcmder/ui/editor.py:82
+#: src/atbcmder/ui/editor.py:95
+#: src/atbcmder/ui/properties_dlg.py:50
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Error Applying Permissions"
+msgstr "Ошибка применения прав доступа"
+
+msgid "Error Creating %s"
+msgstr "Ошибка создания %s"
+
+msgid "Error Reading File"
+msgstr "Ошибка чтения файла"
+
+msgid "Error Running Command"
+msgstr "Ошибка выполнения команды"
+
+msgid "Error Saving File"
+msgstr "Ошибка сохранения файла"
+
+msgid "Exchange left/right panels"
+msgstr "Поменять левую/правую панели местами"
+
+#: src/atbcmder/ui/properties_dlg.py:88
+#: src/atbcmder/ui/properties_dlg.py:99
+#: src/atbcmder/ui/properties_dlg.py:110
+#: src/atbcmder/ui/properties_dlg.py:230
+#: src/atbcmder/ui/properties_dlg.py:233
+#: src/atbcmder/ui/properties_dlg.py:236
+msgid "Execute"
+msgstr "Выполнение"
+
+#: src/atbcmder/ui/main_window.py:490
+msgid "Exit"
+msgstr "Выход"
+
+msgid "Exit application"
+msgstr "Выход из приложения"
+
+#: src/atbcmder/core/fs_model.py:51
+msgid "Ext"
+msgstr "Тип"
+
+msgid "Extension Template:"
+msgstr "Шаблон расширения:"
+
+msgid "External Archive Programs"
+msgstr "Внешние архиваторы"
+
+msgid "External Editor"
+msgstr "Внешний редактор"
+
+msgid "External Viewer"
+msgstr "Внешний просмотрщик"
+
+msgid "Extract Files"
+msgstr "Извлечь файлы"
+
+msgid "Extract files from archive"
+msgstr "Извлечь файлы из архива"
+
+msgid "Extract to directory:"
+msgstr "Извлечь в каталог:"
+
+msgid "Extracting archive..."
+msgstr "Распаковка архива..."
+
+msgid "Extraction completed successfully."
+msgstr "Распаковка завершена успешно."
+
+#: src/atbcmder/ui/main_window.py:841
+msgid "F&avorites"
+msgstr "&Избранное"
+
+msgid "F10 Exit"
+msgstr "F10 Выход"
+
+msgid "F3 View"
+msgstr "F3 Просмотр"
+
+msgid "F4 Edit"
+msgstr "F4 Редактирование"
+
+msgid "F5 Copy"
+msgstr "F5 Копировать"
+
+msgid "F6 Move"
+msgstr "F6 Переместить"
+
+msgid "F7 Mkdir"
+msgstr "F7 Создать папку"
+
+msgid "F8 Delete"
+msgstr "F8 Удалить"
+
+msgid "F9 Refresh"
+msgstr "F9 Обновить"
+
+msgid "Failed"
+msgstr "Ошибка"
+
+msgid "Fast"
+msgstr "Быстро"
+
+#: src/atbcmder/ui/main_window.py:2822
+#: src/atbcmder/ui/main_window.py:2826
+msgid "Favorite Tabs"
+msgstr "Избранные вкладки"
+
+msgid "Favorites configuration"
+msgstr "Настройка избранного"
+
+#: src/atbcmder/ui/main_window.py:366
+msgid "File"
+msgstr "Файл"
+
+msgid "File '%s' not found in opposite panel."
+msgstr "Файл '%s' не найден на противоположной панели."
+
+msgid "File Conflict"
+msgstr "Конфликт файлов"
+
+msgid "File Lists"
+msgstr "Списки файлов"
+
+msgid "File Name Template:"
+msgstr "Шаблон имени файла:"
+
+msgid "File Properties / Attributes"
+msgstr "Свойства файла / Атрибуты"
+
+msgid "File Views"
+msgstr "Просмотр файлов"
+
+msgid "File already exists: %s"
+msgstr "Файл уже существует: %s"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:157
+msgid "File associations"
+msgstr "Файловые ассоциации"
+
+msgid "File names pattern:"
+msgstr "Шаблон имён файлов:"
+
+msgid "File operations settings"
+msgstr "Настройки файловых операций"
+
+msgid "File size:"
+msgstr "Размер файла:"
+
+msgid "Filename style:"
+msgstr "Стиль имени файла:"
+
+#: src/atbcmder/ui/split_link_dlg.py:163
+#: src/atbcmder/ui/split_link_dlg.py:347
+msgid "Files"
+msgstr "Файлы"
+
+msgid "Files are identical"
+msgstr "Файлы идентичны"
+
+msgid "Filter commands..."
+msgstr "Фильтр команд..."
+
+msgid "Find & Replace"
+msgstr "Найти и заменить"
+
+msgid "Find Files"
+msgstr "Найти файлы"
+
+msgid "Find Next"
+msgstr "Найти далее"
+
+msgid "Find text inside files..."
+msgstr "Найти текст в файлах..."
+
+msgid "Find text..."
+msgstr "Найти текст..."
+
+msgid "Find word at cursor"
+msgstr "Найти слово под курсором"
+
+msgid "Find:"
+msgstr "Найти:"
+
+msgid "First letter uppercase"
+msgstr "Первая буква заглавная"
+
+msgid "First split file must end with .001 extension."
+msgstr "Первый разделённый файл должен иметь расширение .001."
+
+msgid "Fit"
+msgstr "Вписать"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:61
+msgid "Focus command line"
+msgstr "Перейти к командной строке"
+
+msgid "Folder Tabs"
+msgstr "Вкладки папок"
+
+msgid "Folder sort mode:"
+msgstr "Режим сортировки папок:"
+
+msgid "Folders first"
+msgstr "Сначала папки"
+
+msgid "Font size:"
+msgstr "Размер шрифта:"
+
+#: src/atbcmder/ui/options/page_viewer.py:147
+#: src/atbcmder/ui/options/page_editor.py:113
+msgid "Font:"
+msgstr "Шрифт:"
+
+msgid "Fonts configuration"
+msgstr "Настройка шрифтов"
+
+msgid ""
+"Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
+" %H=hour, %M=minute, %S=second"
+msgstr ""
+"Формат использует шаблоны Python strftime: %Y=год, %m=месяц, %d="
+"день, %H=час, %M=минута, %S=секунда"
+
+msgid "Found %d item(s)..."
+msgstr "Найдено %d элемент(ов)..."
+
+#: src/atbcmder/ui/main_window.py:680
+msgid "Full"
+msgstr "Подробный"
+
+msgid "Full Path:"
+msgstr "Полный путь:"
+
+msgid "Fully expand hotlist tree on open"
+msgstr "Полностью разворачивать дерево быстрого доступа"
+
+#: src/atbcmder/ui/search_dlg.py:137
+#: src/atbcmder/ui/search_dlg.py:322
+#: src/atbcmder/ui/options/page_fileview.py:15
+#: src/atbcmder/ui/options/page_language.py:15
+#: src/atbcmder/ui/options/base_page.py:14
+#: src/atbcmder/ui/options/page_quicksearch.py:16
+#: src/atbcmder/ui/options/page_hotlist.py:15
+#: src/atbcmder/ui/options/page_general.py:12
+#: src/atbcmder/ui/options/page_tabs.py:15
+msgid "General"
+msgstr "Основные"
+
+msgid "General Layout"
+msgstr "Общая компоновка"
+
+msgid "General Plugin Settings"
+msgstr "Общие настройки плагинов"
+
+msgid "Go To File"
+msgstr "Перейти к файлу"
+
+msgid "Go to Home Directory"
+msgstr "Перейти в домашний каталог"
+
+msgid "Go to Parent Directory"
+msgstr "Перейти в родительский каталог"
+
+msgid "Go to Root Directory"
+msgstr "Перейти в корневой каталог"
+
+msgid "Go to first file"
+msgstr "Перейти к первому файлу"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:41
+msgid "Go to home directory"
+msgstr "Перейти в домашний каталог"
+
+msgid "Go to last file"
+msgstr "Перейти к последнему файлу"
+
+msgid "Go to next drive"
+msgstr "Перейти к следующему диску"
+
+msgid "Go to next file"
+msgstr "Перейти к следующему файлу"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:39
+msgid "Go to parent directory"
+msgstr "Перейти в родительский каталог"
+
+msgid "Go to previous drive"
+msgstr "Перейти к предыдущему диску"
+
+msgid "Go to previous file"
+msgstr "Перейти к предыдущему файлу"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:40
+msgid "Go to root directory"
+msgstr "Перейти в корневой каталог"
+
+#: src/atbcmder/ui/properties_dlg.py:95
+#: src/atbcmder/ui/properties_dlg.py:226
+msgid "Group"
+msgstr "Группа"
+
+msgid "Hard Link"
+msgstr "Жёсткая ссылка"
+
+msgid "Hash Algorithm:"
+msgstr "Алгоритм хеширования:"
+
+msgid "Hashing cancelled."
+msgstr "Хеширование отменено."
+
+msgid "Hashing completed."
+msgstr "Хеширование завершено."
+
+msgid "Hashing: %s"
+msgstr "Хеширование: %s"
+
+msgid "Help contents"
+msgstr "Содержание справки"
+
+msgid "Help index"
+msgstr "Указатель справки"
+
+msgid "Help — Double Commander (Python Edition)"
+msgstr "Справка — Double Commander (Python-версия)"
+
+msgid "Hex View"
+msgstr "Шестнадцатеричный вид"
+
+msgid "Hotkey Context:"
+msgstr "Контекст горячей клавиши:"
+
+msgid "Hotkey configuration"
+msgstr "Настройка горячих клавиш"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:204
+msgid "Hotkeys"
+msgstr "Горячие клавиши"
+
+msgid "Icons configuration"
+msgstr "Настройка значков"
+
+msgid "Ignore &blank lines"
+msgstr "Игнорировать пустые строки (&B)"
+
+msgid "Ignore &case"
+msgstr "Игнорировать регистр (&C)"
+
+msgid "Ignore &whitespace"
+msgstr "Игнорировать пробелы (&W)"
+
+msgid "Ignore date"
+msgstr "Игнорировать дату"
+
+msgid "Image View — %s"
+msgstr "Просмотр изображения — %s"
+
+msgid "Image Viewing"
+msgstr "Просмотр изображений"
+
+msgid "Initializing..."
+msgstr "Инициализация..."
+
+msgid "Input File:"
+msgstr "Входной файл:"
+
+msgid "Inspired by Double Commander / Total Commander."
+msgstr "Вдохновлён Double Commander / Total Commander."
+
+msgid "Internal Editor"
+msgstr "Встроенный редактор"
+
+msgid "Internal Viewer"
+msgstr "Встроенный просмотрщик"
+
+msgid "Invert Selection"
+msgstr "Инвертировать выделение"
+
+msgid "Invert selection"
+msgstr "Инвертировать выделение"
+
+msgid "Items to search:"
+msgstr "Элементы для поиска:"
+
+msgid "Keep terminal open"
+msgstr "Оставлять терминал открытым"
+
+msgid "Keyboard Shortcuts"
+msgstr "Сочетания клавиш"
+
+msgid "Keyboard shortcuts help"
+msgstr "Справка по горячим клавишам"
+
+#: src/atbcmder/ui/options/page_language.py:44
+#: src/atbcmder/ui/options/page_language.py:14
+msgid "Language"
+msgstr "Язык"
+
+msgid "Language selection"
+msgstr "Выбор языка"
+
+msgid "Language:"
+msgstr "Язык:"
+
+msgid "Last Accessed:"
+msgstr "Последний доступ:"
+
+msgid "Last Modified:"
+msgstr "Последнее изменение:"
+
+msgid "Layout configuration"
+msgstr "Настройка компоновки"
+
+msgid "Left Directory: <b>%s</b>"
+msgstr "Левый каталог: <b>%s</b>"
+
+msgid "Left is newer"
+msgstr "Левый новее"
+
+msgid "Left margin:"
+msgstr "Левое поле:"
+
+msgid "Left missing"
+msgstr "Левый отсутствует"
+
+msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
+msgstr "Слева: %d строк  |  Справа: %d строк  |  %d отличий"
+
+msgid "List view"
+msgstr "Вид списком"
+
+msgid "Load Favorite Tabs"
+msgstr "Загрузить избранные вкладки"
+
+msgid "Load List File"
+msgstr "Загрузить файл списка"
+
+msgid "Load Selection from Clipboard"
+msgstr "Загрузить выделение из буфера обмена"
+
+msgid "Load Selection from File"
+msgstr "Загрузить выделение из файла"
+
+msgid "Load Selection from File..."
+msgstr "Загрузить выделение из файла..."
+
+msgid "Load Tabs"
+msgstr "Загрузить вкладки"
+
+msgid "Load saved tab"
+msgstr "Загрузить сохраненную вкладку"
+
+#: src/atbcmder/ui/main_window.py:830
+msgid "Load tabs from Favorite Tabs"
+msgstr "Загрузить вкладки из избранных вкладок"
+
+msgid "Log File"
+msgstr "Файл лога"
+
+msgid "Log file cleared"
+msgstr "Файл лога очищен"
+
+msgid "Log file does not exist yet."
+msgstr "Файл лога еще не создан."
+
+msgid "Log file does not exist."
+msgstr "Файл лога не существует."
+
+msgid "Log window cleared"
+msgstr "Окно лога очищено"
+
+msgid "Long datetime format:"
+msgstr "Длинный формат даты/времени:"
+
+msgid "Manage Connections..."
+msgstr "Управление соединениями..."
+
+msgid "Map Network Drive"
+msgstr "Подключить сетевой диск"
+
+msgid "Mark"
+msgstr "Пометка"
+
+msgid "Mark all files"
+msgstr "Отметить все файлы"
+
+msgid "Mark all with same extension"
+msgstr "Пометить все с тем же расширением"
+
+msgid "Mark all with same name"
+msgstr "Пометить все с тем же именем"
+
+msgid "Mark by attributes"
+msgstr "Отметить по атрибутам"
+
+msgid "Mark by content"
+msgstr "Отметить по содержимому"
+
+msgid "Mark by date"
+msgstr "Отметить по дате"
+
+msgid "Mark by size"
+msgstr "Отметить по размеру"
+
+msgid "Mark group"
+msgstr "Отметить группу"
+
+msgid "Mark group by pattern"
+msgstr "Пометить группу по шаблону"
+
+msgid "Match beginning of filename"
+msgstr "Совпадение с началом имени файла"
+
+msgid "Match ending of filename"
+msgstr "Совпадение с концом имени файла"
+
+msgid "Max size (0=unlimited):"
+msgstr "Макс. размер (0=без ограничений):"
+
+msgid "Max tab name length:"
+msgstr "Макс. длина имени вкладки:"
+
+msgid "Max text width:"
+msgstr "Макс. ширина текста:"
+
+msgid "Maximize panel"
+msgstr "Развернуть панель"
+
+msgid "Maximize window"
+msgstr "Развернуть окно"
+
+msgid "Maximum"
+msgstr "Максимум"
+
+msgid "Metadata"
+msgstr "Метаданные"
+
+msgid "Min size:"
+msgstr "Мин. размер:"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:122
+msgid "Minimize window"
+msgstr "Свернуть окно"
+
+#: src/atbcmder/core/fs_model.py:53
+msgid "Modified"
+msgstr "Изменён"
+
+msgid "Modified within last:"
+msgstr "Изменён за последние:"
+
+#: src/atbcmder/ui/main_window.py:383
+#: src/atbcmder/ui/main_window.py:970
+#: src/atbcmder/ui/main_window.py:1535
+msgid "Move"
+msgstr "Переместить"
+
+msgid "Move selected files"
+msgstr "Переместить выбранные файлы"
+
+msgid "Move tab to left"
+msgstr "Переместить вкладку влево"
+
+msgid "Move tab to other panel"
+msgstr "Переместить вкладку на другую панель"
+
+msgid "Move tab to right"
+msgstr "Переместить вкладку вправо"
+
+msgid "Move without confirmation"
+msgstr "Переместить без подтверждения"
+
+#: src/atbcmder/ui/main_window.py:443
+msgid "Multi-&Rename Tool"
+msgstr "Групповое &переименование"
+
+msgid "Multi-Rename"
+msgstr "Массовое переименование"
+
+#: src/atbcmder/ui/multi_rename.py:29
+#: src/atbcmder/ui/multi_rename.py:311
+msgid "Multi-Rename Tool"
+msgstr "Групповое переименование"
+
+msgid "Multi-rename tool"
+msgstr "Инструмент массового переименования"
+
+#: src/atbcmder/core/fs_model.py:50
+#: src/atbcmder/ui/options/page_plugins.py:90
+msgid "Name"
+msgstr "Имя"
+
+msgid "Natural (numeric) sorting"
+msgstr "Естественная (числовая) сортировка"
+
+msgid "Navigate up"
+msgstr "Перейти на уровень вверх"
+
+msgid "Navigation History"
+msgstr "История переходов"
+
+#: src/atbcmder/ui/main_window.py:759
+msgid "Network &Disconnect"
+msgstr "Ра&зорвать соединение"
+
+msgid "Network Disconnect"
+msgstr "Отключить сетевой диск"
+
+msgid "Network VFS"
+msgstr "Сетевая VFS"
+
+msgid "Network connect (general)"
+msgstr "Подключение к сети (общее)"
+
+msgid "Network disconnect (general)"
+msgstr "Отключение от сети (общее)"
+
+msgid "Network disconnect is not yet implemented."
+msgstr "Отключение сети еще не реализовано."
+
+msgid "Network drive mapping is not yet implemented on this platform."
+msgstr "Подключение сетевых дисков не поддерживается на этой платформе."
+
+msgid "New Directory"
+msgstr "Новый каталог"
+
+msgid "New File"
+msgstr "Новый файл"
+
+msgid "New Name"
+msgstr "Новое имя"
+
+msgid "New files position:"
+msgstr "Позиция новых файлов:"
+
+msgid "New tab"
+msgstr "Новая вкладка"
+
+#: src/atbcmder/ui/image_viewer.py:117
+#: src/atbcmder/ui/image_viewer.py:355
+msgid "Next"
+msgstr "Далее"
+
+msgid "Next tab"
+msgstr "Следующая вкладка"
+
+msgid "Next →"
+msgstr "Далее →"
+
+msgid "No VFS plugins available"
+msgstr "Нет доступных плагинов VFS"
+
+msgid "No active search dialogs."
+msgstr "Нет активных поисковых диалогов."
+
+msgid "No change"
+msgstr "Без изменений"
+
+msgid "No differences"
+msgstr "Нет отличий"
+
+msgid "No differences found"
+msgstr "Отличий не найдено"
+
+msgid "No directories to calculate"
+msgstr "Нет каталогов для вычисления"
+
+msgid "No matching split parts found."
+msgstr "Подходящие части не найдены."
+
+msgid "No results found."
+msgstr "Ничего не найдено."
+
+msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
+msgstr ""
+"Сохраненные наборы вкладок не найдены. Сначала используйте Вклад"
+"ки > Сохранить избранные вкладки."
+
+msgid "No sorting"
+msgstr "Без сортировки"
+
+msgid "Normal (Deflated)"
+msgstr "Обычное (сжатие)"
+
+msgid "Not Available"
+msgstr "Недоступно"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Octal Mode:"
+msgstr "Восьмеричный режим:"
+
+msgid "Old Name"
+msgstr "Старое имя"
+
+#: src/atbcmder/ui/main_window.py:783
+msgid "Open &Folder in a New Tab"
+msgstr "Открыть пап&ку в новой вкладке"
+
+msgid "Open Checksum File"
+msgstr "Открыть файл контрольных сумм"
+
+msgid "Open Toolbar File"
+msgstr "Открыть файл панели"
+
+msgid "Open drive"
+msgstr "Открыть диск"
+
+msgid "Open file/folder"
+msgstr "Открыть файл/папку"
+
+msgid "Open path from history"
+msgstr "Открыть путь из истории"
+
+msgid "Operation"
+msgstr "Операция"
+
+msgid "Operation Failed"
+msgstr "Операция не удалась"
+
+msgid "Operation failed."
+msgstr "Операция не удалась."
+
+msgid "Operation stopped by user."
+msgstr "Операция остановлена пользователем."
+
+msgid "Operation stopped."
+msgstr "Операция остановлена."
+
+msgid "Operations & Confirmations"
+msgstr "Операции и подтверждения"
+
+msgid "Operations Viewer"
+msgstr "Просмотр операций"
+
+#: src/atbcmder/ui/properties_dlg.py:106
+#: src/atbcmder/ui/properties_dlg.py:227
+msgid "Others"
+msgstr "Другие"
+
+msgid "Output Destination:"
+msgstr "Путь назначения:"
+
+msgid "Overwrite"
+msgstr "Перезаписать"
+
+msgid "Overwrite All"
+msgstr "Перезаписать все"
+
+msgid "Overwrite on extract by default"
+msgstr "Перезаписывать при извлечении по умолчанию"
+
+#: src/atbcmder/ui/properties_dlg.py:84
+#: src/atbcmder/ui/properties_dlg.py:225
+#: src/atbcmder/core/fs_model.py:55
+msgid "Owner"
+msgstr "Владелец"
+
+msgid "Pack Files"
+msgstr "Упаковать файлы"
+
+msgid "Pack files into archive"
+msgstr "Упаковать файлы в архив"
+
+#: src/atbcmder/ui/options/page_packer.py:18
+msgid "Packer"
+msgstr "Архиватор"
+
+msgid "Packing files..."
+msgstr "Упаковка файлов..."
+
+#: src/atbcmder/ui/options/page_viewer.py:142
+#: src/atbcmder/ui/options/page_editor.py:109
+msgid "Parameters:"
+msgstr "Параметры:"
+
+#: src/atbcmder/ui/options/page_plugins.py:90
+msgid "Path"
+msgstr "Путь"
+
+msgid "Path already in bookmarks."
+msgstr "Путь уже добавлен в избранное."
+
+msgid "Path relative to:"
+msgstr "Путь относительно:"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Paused."
+msgstr "Приостановлено."
+
+msgid "Permissions"
+msgstr "Права доступа"
+
+msgid "Permissions (UNIX)"
+msgstr "Права доступа (UNIX)"
+
+msgid "Please select files to rename first."
+msgstr "Пожалуйста, сначала выберите файлы для переименования."
+
+#: src/atbcmder/ui/options/page_plugins.py:17
+msgid "Plugins"
+msgstr "Плагины"
+
+msgid "Plugins configuration"
+msgstr "Настройка плагинов"
+
+msgid "Preferences"
+msgstr "Настройки"
+
+msgid "Preferences..."
+msgstr "Настройки..."
+
+msgid "Prev"
+msgstr "Пред."
+
+msgid "Preview Contents:"
+msgstr "Предпросмотр содержимого:"
+
+msgid "Previous tab"
+msgstr "Предыдущая вкладка"
+
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "Processing: %s"
+msgstr "Обработка: %s"
+
+msgid "Program path:"
+msgstr "Путь к программе:"
+
+msgid "Programs"
+msgstr "Программы"
+
+msgid "Properties - %s"
+msgstr "Свойства — %s"
+
+msgid "Properties / attributes"
+msgstr "Свойства / атрибуты"
+
+msgid "Quick FTP connect"
+msgstr "Быстрое FTP-подключение"
+
+msgid "Quick Filter"
+msgstr "Быстрый фильтр"
+
+msgid "Quick Search"
+msgstr "Быстрый поиск"
+
+msgid "Quick Search/Filter"
+msgstr "Быстрый поиск/фильтр"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:141
+msgid "Quick filter"
+msgstr "Быстрый фильтр"
+
+msgid "Quick options"
+msgstr "Быстрые настройки"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:140
+msgid "Quick search"
+msgstr "Быстрый поиск"
+
+msgid "Quick view (preview)"
+msgstr "Быстрый просмотр"
+
+#: src/atbcmder/ui/main_window.py:734
+msgid "Re&verse Order"
+msgstr "Обра&тный порядок"
+
+#: src/atbcmder/ui/properties_dlg.py:86
+#: src/atbcmder/ui/properties_dlg.py:97
+#: src/atbcmder/ui/properties_dlg.py:108
+#: src/atbcmder/ui/properties_dlg.py:228
+#: src/atbcmder/ui/properties_dlg.py:231
+#: src/atbcmder/ui/properties_dlg.py:234
+msgid "Read"
+msgstr "Чтение"
+
+msgid "Read-only archive VFS"
+msgstr "Архивная VFS только для чтения"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Ready."
+msgstr "Готово."
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Refresh panel"
+msgstr "Обновить панель"
+
+msgid "Relative Path"
+msgstr "Относительный путь"
+
+#: src/atbcmder/ui/main_window.py:852
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Перезагрузить последние загруженные избранные вкладки"
+
+msgid "Remove"
+msgstr "Удалить"
+
+#: src/atbcmder/ui/main_window.py:399
+#: src/atbcmder/ui/main_window.py:404
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Rename '%s' to:"
+msgstr "Переименовать «%s» в:"
+
+msgid "Rename Errors"
+msgstr "Ошибки переименования"
+
+msgid "Rename File"
+msgstr "Переименовать файл"
+
+msgid "Rename Tab"
+msgstr "Переименовать вкладку"
+
+msgid "Rename Templates"
+msgstr "Шаблоны переименования"
+
+msgid "Rename selected file"
+msgstr "Переименовать выбранный файл"
+
+msgid "Repeat password when packing"
+msgstr "Повторять пароль при упаковке"
+
+msgid "Replace with:"
+msgstr "Заменить на:"
+
+#: src/atbcmder/ui/main_window.py:847
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Пересохранить последние загруженные избранные вкладки"
+
+msgid "Reset Defaults"
+msgstr "Сбросить настройки"
+
+msgid "Restore Selection"
+msgstr "Восстановить выделение"
+
+msgid "Restore window"
+msgstr "Восстановить окно"
+
+msgid "Resume"
+msgstr "Продолжить"
+
+msgid "Resuming... Please wait."
+msgstr "Возобновление... Пожалуйста, подождите."
+
+#: src/atbcmder/ui/options/page_tabs.py:94
+msgid "Reuse existing tab when possible"
+msgstr "По возможности использовать существующие вкладки"
+
+msgid "Reverse sort order"
+msgstr "Обратить порядок сортировки"
+
+msgid "Right Directory: <b>%s</b>"
+msgstr "Правый каталог: <b>%s</b>"
+
+msgid "Right is newer"
+msgstr "Правый новее"
+
+#: src/atbcmder/ui/options/page_editor.py:116
+msgid "Right margin:"
+msgstr "Правая граница:"
+
+msgid "Right missing"
+msgstr "Правый отсутствует"
+
+#: src/atbcmder/ui/main_window.py:629
+msgid "Run &Terminal"
+msgstr "Пуск &терминала"
+
+#: src/atbcmder/ui/options/page_viewer.py:143
+#: src/atbcmder/ui/options/page_editor.py:110
+msgid "Run in terminal"
+msgstr "Запустить в терминале"
+
+msgid "SMB VFS"
+msgstr "SMB VFS"
+
+#: src/atbcmder/ui/editor.py:31
+#: src/atbcmder/ui/editor.py:146
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Save Archive"
+msgstr "Сохранить архив"
+
+msgid "Save Checksums"
+msgstr "Сохранить контрольные суммы"
+
+msgid "Save Favorite Tabs"
+msgstr "Сохранить избранные вкладки"
+
+#: src/atbcmder/ui/main_window.py:885
+msgid "Save Position"
+msgstr "Сохранить позицию"
+
+msgid "Save Selection"
+msgstr "Сохранить выделение"
+
+msgid "Save Selection to File"
+msgstr "Сохранить выделение в файл"
+
+msgid "Save Selection to File..."
+msgstr "Сохранить выделение в файл..."
+
+#: src/atbcmder/ui/main_window.py:890
+msgid "Save Settings"
+msgstr "Со&хранить настройки"
+
+msgid "Save Tabs"
+msgstr "Сохранить вкладки"
+
+#: src/atbcmder/ui/main_window.py:825
+#: src/atbcmder/ui/main_window.py:842
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Сохранить текущие как новые избранные вкладки"
+
+msgid "Save session modifications"
+msgstr "Сохранить изменения сеанса"
+
+msgid "Save tab"
+msgstr "Сохранить вкладку"
+
+msgid "Save to File"
+msgstr "Сохранить в файл"
+
+msgid "Saved tab sets:\n\n"
+msgstr "Сохраненные наборы вкладок:\n\n"
+
+msgid "Scanning: %s"
+msgstr "Сканирование: %s"
+
+#: src/atbcmder/ui/viewer.py:103
+#: src/atbcmder/ui/editor.py:116
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search Configuration"
+msgstr "Настройка поиска"
+
+msgid "Search configuration is available via the search dialog options."
+msgstr "Настройка поиска доступна через параметры диалога поиска."
+
+msgid "Search finished. %d %s found."
+msgstr "Поиск завершён. Найдено: %d %s."
+
+msgid "Search for files"
+msgstr "Поиск файлов"
+
+msgid "Search for text:"
+msgstr "Искать текст:"
+
+msgid "Search in directory:"
+msgstr "Искать в каталоге:"
+
+msgid "Search in files"
+msgstr "Поиск в файлах"
+
+msgid "Search stopped. %d %s found."
+msgstr "Поиск остановлен. Найдено: %d %s."
+
+msgid "Search:"
+msgstr "Поиск:"
+
+msgid "Secure Delete (Wipe)..."
+msgstr "Безопасное удаление (wipe)..."
+
+msgid "Securely delete (wipe)"
+msgstr "Безопасное удаление"
+
+#: src/atbcmder/ui/main_window.py:498
+msgid "Select All"
+msgstr "Выделить &всё"
+
+msgid "Select All with Same &Name"
+msgstr "Выделить всё с тем же &именем"
+
+msgid "Select All with Same Name and E&xtension"
+msgstr "Выделить всё с тем же именем и &расширением"
+
+msgid "Select Archive"
+msgstr "Выбрать архив"
+
+msgid "Select Combined Destination"
+msgstr "Выбрать место объединения"
+
+msgid "Select Destination Directory"
+msgstr "Выбрать каталог назначения"
+
+msgid "Select Group"
+msgstr "Выбрать группу"
+
+msgid "Select Group (Wildcard)..."
+msgstr "Выбрать группу (по шаблону)..."
+
+msgid "Select Input File"
+msgstr "Выбрать входной файл"
+
+msgid "Select Matching Extension"
+msgstr "Выбрать по расширению"
+
+msgid "Select Output Directory"
+msgstr "Выбрать выходной каталог"
+
+msgid "Select Search Start Directory"
+msgstr "Выбрать начальный каталог поиска"
+
+msgid "Select all"
+msgstr "Выбрать всё"
+
+msgid "Select executable"
+msgstr "Выбрать исполняемый файл"
+
+msgid "Select program"
+msgstr "Выбрать программу"
+
+msgid "Select tab set:"
+msgstr "Выберите набор вкладок:"
+
+msgid "Set file date/time"
+msgstr "Установить дату/время файла"
+
+#: src/atbcmder/ui/checksum_dlg.py:80
+#: src/atbcmder/ui/checksum_dlg.py:257
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Settings saved"
+msgstr "Настройки сохранены"
+
+#: src/atbcmder/ui/main_window.py:646
+msgid "Sho&w Occupied Space"
+msgstr "Показать размеры все&х папок"
+
+msgid "Shortcut"
+msgstr "Ярлык"
+
+msgid "Shortcut Conflict"
+msgstr "Конфликт сочетаний клавиш"
+
+msgid "Shortcut:"
+msgstr "Ярлык:"
+
+#: src/atbcmder/ui/main_window.py:428
+msgid "Show &File Properties"
+msgstr "С&войства файла..."
+
+#: src/atbcmder/ui/main_window.py:691
+msgid "Show &Hidden/System Files"
+msgstr "По&казать скрытые/системные файлы"
+
+msgid "Show &Toolbar"
+msgstr "Показать панель &инструментов"
+
+msgid "Show asterisk (*) for locked tabs"
+msgstr "Показывать звёздочку (*) для заблокированных вкладок"
+
+msgid "Show caret"
+msgstr "Показывать курсор"
+
+msgid "Show changelog"
+msgstr "Показать список изменений"
+
+msgid "Show directory history"
+msgstr "Показать историю каталогов"
+
+msgid "Show directory hotlist"
+msgstr "Показать быстрый переход"
+
+msgid "Show drive list"
+msgstr "Показать список дисков"
+
+msgid "Show file and directory icons"
+msgstr "Показывать значки файлов и каталогов"
+
+msgid "Show hidden files and folders"
+msgstr "Показывать скрытые файлы и папки"
+
+msgid "Show log window"
+msgstr "Показать окно лога"
+
+msgid "Show only valid environment variables"
+msgstr "Показывать только допустимые переменные среды"
+
+msgid "Show operations log"
+msgstr "Показать лог операций"
+
+msgid "Show path in hotlist popup"
+msgstr "Показывать путь во всплывающем списке быстрого доступа"
+
+msgid "Show system info"
+msgstr "Показать системную информацию"
+
+msgid "Show transparency"
+msgstr "Показывать прозрачность"
+
+#: src/atbcmder/core/fs_model.py:52
+msgid "Size"
+msgstr "Размер"
+
+#: src/atbcmder/ui/properties_dlg.py:57
+#: src/atbcmder/ui/properties_dlg.py:220
+msgid "Size:"
+msgstr "Размер:"
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "Skip All"
+msgstr "Пропустить все"
+
+#: src/atbcmder/ui/main_window.py:728
+msgid "Sort by &Attributes"
+msgstr "Сортировать по &атрибутам"
+
+#: src/atbcmder/ui/main_window.py:723
+msgid "Sort by &Date"
+msgstr "Сортировать по &дате"
+
+#: src/atbcmder/ui/main_window.py:713
+msgid "Sort by &Extension"
+msgstr "Сортировать по рас&ширению"
+
+#: src/atbcmder/ui/main_window.py:708
+msgid "Sort by &Name"
+msgstr "Сортировать по &имени"
+
+#: src/atbcmder/ui/main_window.py:718
+msgid "Sort by &Size"
+msgstr "Сортировать по &размеру"
+
+msgid "Sort by attributes"
+msgstr "Сортировать по атрибутам"
+
+msgid "Sort by content"
+msgstr "Сортировать по содержимому"
+
+msgid "Sort by date"
+msgstr "Сортировать по дате"
+
+msgid "Sort by extension"
+msgstr "Сортировать по расширению"
+
+msgid "Sort by name"
+msgstr "Сортировать по имени"
+
+msgid "Sort by size"
+msgstr "Сортировать по размеру"
+
+msgid "Sort descending"
+msgstr "Сортировка по убыванию"
+
+#: src/atbcmder/ui/options/page_fileview.py:86
+msgid "Sorting"
+msgstr "Сортировка"
+
+msgid "Special sorting"
+msgstr "Специальная сортировка"
+
+msgid "Speed: %s/s"
+msgstr "Скорость: %s/с"
+
+msgid "Speed: --"
+msgstr "Скорость: --"
+
+msgid "Speed: N/A"
+msgstr "Скорость: н/д"
+
+#: src/atbcmder/ui/main_window.py:460
+msgid "Spl&it File..."
+msgstr "&Разрезать файл..."
+
+msgid "Split / Combine Files"
+msgstr "Разделить / Объединить файлы"
+
+msgid "Split File"
+msgstr "Разделить файл"
+
+msgid "Split Settings"
+msgstr "Настройки разделения"
+
+msgid "Split file"
+msgstr "Разделить файл"
+
+msgid "Splitting file..."
+msgstr "Разделение файла..."
+
+msgid "Spotlight Search"
+msgstr "Поиск Spotlight"
+
+msgid "Spotlight Search – %d result(s)"
+msgstr "Поиск Spotlight — %d результат(ов)"
+
+msgid "Spotlight Search..."
+msgstr "Поиск Spotlight..."
+
+msgid "Spotlight search is only available on macOS."
+msgstr "Поиск Spotlight доступен только на macOS."
+
+#: src/atbcmder/ui/archive_dlg.py:265
+#: src/atbcmder/ui/archive_dlg.py:428
+#: src/atbcmder/ui/split_link_dlg.py:224
+#: src/atbcmder/ui/split_link_dlg.py:368
+msgid "Start"
+msgstr "Старт"
+
+msgid "Start At:"
+msgstr "Начать с:"
+
+msgid "Start Rename"
+msgstr "Начать переименование"
+
+msgid "Start Search"
+msgstr "Начать поиск"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Step:"
+msgstr "Шаг:"
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "Store"
+msgstr "Хранить"
+
+msgid "Stretch images"
+msgstr "Растягивать изображения"
+
+msgid "Stretch only large images"
+msgstr "Растягивать только большие изображения"
+
+msgid "Success"
+msgstr "Успешно"
+
+msgid "Successfully combined parts."
+msgstr "Части успешно объединены."
+
+msgid "Successfully created archive: %s"
+msgstr "Архив успешно создан: %s"
+
+msgid "Successfully renamed %d file."
+msgstr "Успешно переименовано %d файл(ов)."
+
+msgid "Successfully split into %d parts."
+msgstr "Успешно разделено на %d частей."
+
+#: src/atbcmder/ui/main_window.py:635
+msgid "Swap &Panels"
+msgstr "П&оменять панели местами"
+
+msgid "Swap focus between panels"
+msgstr "Переключить фокус между панелями"
+
+#: src/atbcmder/ui/main_window.py:809
+msgid "Switch to &Previous Tab"
+msgstr "Переключиться на &предыдущую вкладку"
+
+#: src/atbcmder/ui/main_window.py:804
+msgid "Switch to Nex&t Tab"
+msgstr "Переключиться на &следующую вкладку"
+
+msgid "Symbolic Link"
+msgstr "Символическая ссылка"
+
+#: src/atbcmder/ui/main_window.py:623
+msgid "Syn&chronize dirs..."
+msgstr "&Синхронизировать каталоги..."
+
+msgid "Sync dirs format:"
+msgstr "Формат синхронизации каталогов:"
+
+msgid "Sync target dir with source"
+msgstr "Синхронизировать целевой каталог с исходным"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:275
+#: src/atbcmder/ui/sync_dirs_dlg.py:418
+msgid "Synchronize"
+msgstr "Синхронизировать"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:216
+#: src/atbcmder/ui/sync_dirs_dlg.py:405
+msgid "Synchronize Directories"
+msgstr "Синхронизация каталогов"
+
+msgid "Synchronize Settings"
+msgstr "Настройки синхронизации"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:36
+msgid "Synchronize directories"
+msgstr "Синхронизация каталогов"
+
+msgid "Synchronized %d %s successfully."
+msgstr "Синхронизировано %d %s успешно."
+
+msgid "Synchronizing: %s"
+msgstr "Синхронизация: %s"
+
+msgid "Tab Appearance"
+msgstr "Внешний вид вкладок"
+
+msgid "Tab Behavior"
+msgstr "Поведение вкладок"
+
+msgid "Tab Files (*.json)"
+msgstr "Файлы вкладок (*.json)"
+
+msgid "Tab position:"
+msgstr "Положение вкладок:"
+
+msgid "Tab size:"
+msgstr "Размер вкладок:"
+
+#: src/atbcmder/ui/options/page_editor.py:115
+msgid "Tab width:"
+msgstr "Ширина табуляции:"
+
+#: src/atbcmder/ui/main_window.py:640
+msgid "Target &= Source"
+msgstr "Получатель &= Источнику"
+
+msgid "Target = source directory"
+msgstr "Целевой = исходный каталог"
+
+msgid "Terminal configuration"
+msgstr "Настройка терминала"
+
+msgid "Terminal:"
+msgstr "Терминал:"
+
+msgid "Test Archive"
+msgstr "Проверить архив"
+
+msgid "Text '%s' not found."
+msgstr "Текст «%s» не найден."
+
+msgid "Text Files (*.txt)"
+msgstr "Текстовые файлы (*.txt)"
+
+msgid "Text Files (*.txt);;All Files (*)"
+msgstr "Текстовые файлы (*.txt);;Все файлы (*)"
+
+msgid ""
+"The shortcut '%s' is already assigned to '%s' in this context.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Сочетание клавиш '%s' уже назначено для '%s' в этом контексте.\n"
+"Хотите его переназначить?"
+
+msgid "Thumbnails view"
+msgstr "Просмотр эскизов"
+
+msgid "Toggle between panels"
+msgstr "Переключение между панелями"
+
+msgid "Toggle buttons"
+msgstr "Переключить кнопки"
+
+msgid "Toggle case-sensitive sort"
+msgstr "Учитывать регистр при сортировке"
+
+msgid "Toggle command line"
+msgstr "Переключить командную строку"
+
+msgid "Toggle directory tree"
+msgstr "Переключить дерево каталогов"
+
+msgid "Toggle drive buttons"
+msgstr "Переключить кнопки дисков"
+
+msgid "Toggle full screen"
+msgstr "Переключить полноэкранный режим"
+
+msgid "Toggle hidden files"
+msgstr "Переключить скрытые файлы"
+
+msgid "Toggle mark all"
+msgstr "Пометить/снять пометку со всех"
+
+msgid "Toggle menu bar"
+msgstr "Переключить строку меню"
+
+msgid "Toggle quick filter panel"
+msgstr "Переключить панель быстрого фильтра"
+
+msgid "Toggle status bar"
+msgstr "Переключить строку состояния"
+
+msgid "Toggle tabs bar"
+msgstr "Переключить панель вкладок"
+
+msgid "Toggle toolbar"
+msgstr "Переключить панель инструментов"
+
+msgid "Toolbar customization"
+msgstr "Настройка панели инструментов"
+
+#: src/atbcmder/ui/options/page_viewer.py:16
+#: src/atbcmder/ui/options/page_editor.py:17
+msgid "Tools"
+msgstr "Инструменты"
+
+#: src/atbcmder/ui/main_window.py:2877
+msgid "Tree View Menu Colors"
+msgstr "Цвета древовидного меню"
+
+msgid "Tree View Menus"
+msgstr "Меню дерева папок"
+
+msgid "Tree view"
+msgstr "Дерево каталогов"
+
+msgid "Tree view menu color configuration is not yet available."
+msgstr "Настройка цвета меню дерева папок еще не доступна."
+
+msgid "Tree view menu configuration is not yet available."
+msgstr "Настройка меню дерева папок еще не доступна."
+
+#: src/atbcmder/ui/main_window.py:2674
+msgid "Type"
+msgstr "Тип"
+
+msgid "UPPERCASE"
+msgstr "ЗАГЛАВНЫЕ"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Unmark all files"
+msgstr "Снять пометку со всех файлов"
+
+msgid "Unmark all with same extension"
+msgstr "Снять пометку со всех с тем же расширением"
+
+msgid "Unmark all with same name"
+msgstr "Снять пометку со всех с тем же именем"
+
+msgid "Unmark group"
+msgstr "Снять пометку с группы"
+
+msgid "Unmark group by pattern"
+msgstr "Снять пометку с группы по шаблону"
+
+msgid "Unsaved Changes"
+msgstr "Несохранённые изменения"
+
+msgid "Unselect All with Same &Name"
+msgstr "Снять выделение со всего с тем же &именем"
+
+msgid "Unselect All with Same Name and E&xtension"
+msgstr "Снять выделение со всего с тем же именем и &расширением"
+
+msgid "Updated files position:"
+msgstr "Позиция обновлённых файлов:"
+
+msgid "Use Regular Expressions (Regex)"
+msgstr "Использовать регулярные выражения"
+
+msgid "Use System Trash when deleting"
+msgstr "Использовать системную корзину при удалении"
+
+msgid "Use external editor"
+msgstr "Использовать внешний редактор"
+
+msgid "Use external viewer"
+msgstr "Использовать внешний просмотрщик"
+
+msgid "VFS plugin installation is not yet implemented."
+msgstr "Установка плагинов VFS еще не реализована."
+
+msgid "Verification complete: %d passed, %d failed."
+msgstr "Проверка завершена: %d прошло, %d не прошло."
+
+msgid "Verify Checksums"
+msgstr "Проверить контрольные суммы"
+
+msgid "Verify File"
+msgstr "Проверить файл"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:32
+msgid "Verify checksum"
+msgstr "Проверка контрольной суммы"
+
+msgid "Version: 1.0.0 (Beta)"
+msgstr "Версия: 1.0.0 (бета)"
+
+#: src/atbcmder/ui/main_window.py:368
+#: src/atbcmder/ui/main_window.py:953
+msgid "View"
+msgstr "Просмотреть"
+
+msgid "View - %s"
+msgstr "Просмотр - %s"
+
+msgid "View file"
+msgstr "Просмотреть файл"
+
+#: src/atbcmder/ui/options/page_viewer.py:15
+msgid "Viewer"
+msgstr "Просмотр"
+
+msgid "Viewer configuration"
+msgstr "Настройка просмотрщика"
+
+msgid "Virtual Filesystems"
+msgstr "Виртуальные файловые системы (VFS)"
+
+msgid "Visit homepage"
+msgstr "Посетить домашнюю страницу"
+
+msgid "WCX config view mode:"
+msgstr "Режим просмотра конфигурации WCX:"
+
+msgid "Wait time before open:"
+msgstr "Время ожидания перед открытием:"
+
+msgid "WebDAV VFS"
+msgstr "WebDAV VFS"
+
+msgid "What would you like to do?"
+msgstr "Что вы хотите сделать?"
+
+msgid "Where to add new entries:"
+msgstr "Куда добавлять новые записи:"
+
+msgid "Window position saved"
+msgstr "Положение окна сохранено"
+
+msgid "Wipe Progress"
+msgstr "Прогресс безвозвратного удаления"
+
+msgid "Word wrap"
+msgstr "Перенос по словам"
+
+msgid "Would you like to overwrite it?"
+msgstr "Хотите перезаписать его?"
+
+msgid "Wrap text"
+msgstr "Переносить текст"
+
+#: src/atbcmder/ui/properties_dlg.py:87
+#: src/atbcmder/ui/properties_dlg.py:98
+#: src/atbcmder/ui/properties_dlg.py:109
+#: src/atbcmder/ui/properties_dlg.py:229
+#: src/atbcmder/ui/properties_dlg.py:232
+#: src/atbcmder/ui/properties_dlg.py:235
+msgid "Write"
+msgstr "Запись"
+
+msgid "You have unsaved changes. Do you want to save them before closing?"
+msgstr ""
+"У вас есть несохранённые изменения. Хотите сохранить их перед за"
+"крытием?"
+
+msgid "[E]=Extension, [C]=Counter"
+msgstr "[E]=Расширение, [C]=Счётчик"
+
+msgid ""
+"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
+", [h][m][s]=Time"
+msgstr ""
+"[N]=Имя, [N1-5]=Символы 1-5, [E]=Расширение, [C]=Счётчик, [Y][M]"
+"[D]=Дата, [h][m][s]=Время"
+
+msgid "bzip2 path:"
+msgstr "Путь к bzip2:"
+
+msgid "e.g. *.txt; *.py (semicolon separated)"
+msgstr "например, *.txt; *.py (через точку с запятой)"
+
+msgid "file"
+msgstr "файл"
+
+msgid "gzip path:"
+msgstr "Путь к gzip:"
+
+msgid "item"
+msgstr "элемент"
+
+msgid "lowercase"
+msgstr "строчные"
+
+msgid "tar path:"
+msgstr "Путь к tar:"
+
+msgid "xz path:"
+msgstr "Путь к xz:"
+
+msgid "zip path:"
+msgstr "Путь к zip:"
+
+msgid "… and %d more"
+msgstr "… и ещё %d"
+
+msgid "← Prev"
+msgstr "← Пред."
+

@@ -253,10 +253,10 @@
 
 | File | Change |
 |------|--------|
-| `dcpyapp/ui/main_window.py` | 补全 `cmd_*` stub 方法实现 |
-| `dcpyapp/core/commands/*.py` | 补全 stub command 注册 |
-| `dcpyapp/ui/file_panel.py` | 标签操作支持 (锁定模式等) |
-| `dcpyapp/core/config.py` | 新增配置项 (热列表/收藏标签/Stash等) |
-| 新增 `dcpyapp/ui/dir_hotlist.py` | 目录热列表弹出菜单 |
-| 新增 `dcpyapp/ui/cmd_line_dialog.py` | 命令行对话框 (可选) |
-| 新增 `dcpyapp/ui/operations_viewer.py` | 操作查看器 (可选) |
+| `src/atbcmder/ui/main_window.py` | 补全 `cmd_*` stub 方法实现 |
+| `src/atbcmder/core/commands/*.py` | 补全 stub command 注册 |
+| `src/atbcmder/ui/file_panel.py` | 标签操作支持 (锁定模式等) |
+| `src/atbcmder/core/config.py` | 新增配置项 (热列表/收藏标签/Stash等) |
+| 新增 `src/atbcmder/ui/dir_hotlist.py` | 目录热列表弹出菜单 |
+| 新增 `src/atbcmder/ui/cmd_line_dialog.py` | 命令行对话框 (可选) |
+| 新增 `src/atbcmder/ui/operations_viewer.py` | 操作查看器 (可选) |

@@ -20,7 +20,7 @@
 ### Task 1: VFS State and Model Loading (Read-Only Listing)
 
 **Files:**
-- Modify: `dcpyapp/core/fs_model.py`
+- Modify: `src/atbcmder/core/fs_model.py`
 - Test: `tests/test_archive_vfs_model.py`
 
 **Interfaces:**
@@ -31,7 +31,7 @@
 
 ```python
 from pathlib import Path
-from dcpyapp.core.fs_model import FileSystemModel
+from atbcmder.core.fs_model import FileSystemModel
 
 def test_vfs_path_parsing_and_loading(qtbot, tmp_path):
     import zipfile
@@ -68,14 +68,14 @@ Expected: FAIL due to path not found or invalid vfs parsing.
 
 - [ ] **Step 3: Write minimal implementation**
 
-Modify `dcpyapp/core/fs_model.py`:
+Modify `src/atbcmder/core/fs_model.py`:
 - In `_load_directory`, detect `vfs://` prefix.
 - Parse `vfs://[archive_path]/[internal_path]`.
 - Fetch all members via `get_archive_driver(archive_path).get_members()`.
 - Filter members that belong to `[internal_path]` directly (one level deep) to create virtual `FileEntry` objects. Include a `..` entry if `internal_path` is not `/`.
 
 ```python
-# In dcpyapp/core/fs_model.py, update DirLoaderWorker
+# In src/atbcmder/core/fs_model.py, update DirLoaderWorker
     def run(self) -> None:
         if self.path.startswith("vfs://"):
             self._load_vfs()
@@ -83,7 +83,7 @@ Modify `dcpyapp/core/fs_model.py`:
         # existing standard fs load...
 
     def _load_vfs(self):
-        from dcpyapp.core.archive_drivers import get_archive_driver
+        from atbcmder.core.archive_drivers import get_archive_driver
         path_without_scheme = self.path[6:]
         # Extract archive_path and internal_path (e.g. by finding first valid file part)
         # For simplicity, assume path matches an existing file in the prefix.
@@ -146,7 +146,7 @@ Expected: PASS
 - [ ] **Step 5: Commit**
 
 ```bash
-git add dcpyapp/core/fs_model.py tests/test_archive_vfs_model.py
+git add src/atbcmder/core/fs_model.py tests/test_archive_vfs_model.py
 git commit -m "feat(vfs): add read-only virtual file system listing in FileSystemModel"
 ```
 
@@ -155,7 +155,7 @@ git commit -m "feat(vfs): add read-only virtual file system listing in FileSyste
 ### Task 2: VFS Navigation (Enter/Exit Archive)
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py` (or `dcpyapp/ui/file_panel.py`)
+- Modify: `src/atbcmder/ui/main_window.py` (or `src/atbcmder/ui/file_panel.py`)
 - Test: `tests/test_archive_vfs_navigation.py`
 
 **Interfaces:**
@@ -165,7 +165,7 @@ git commit -m "feat(vfs): add read-only virtual file system listing in FileSyste
 - [ ] **Step 1: Write the failing test**
 
 ```python
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 from PySide6.QtCore import Qt
 
 def test_vfs_navigation_enter_exit(qtbot, tmp_path):
@@ -210,7 +210,7 @@ Modify `cmd_OpenArchive` or `_on_file_activated` logic to navigate instead of po
 Modify `navigate_parent()` in `fs_model.py` to handle exiting VFS if at VFS root.
 
 ```python
-# In dcpyapp/core/fs_model.py, update navigate_parent
+# In src/atbcmder/core/fs_model.py, update navigate_parent
     def navigate_parent(self) -> None:
         if self.current_path.startswith("vfs://"):
             path_without_scheme = self.current_path[6:]
@@ -240,7 +240,7 @@ Expected: PASS
 - [ ] **Step 5: Commit**
 
 ```bash
-git add dcpyapp/core/fs_model.py dcpyapp/ui/main_window.py tests/test_archive_vfs_navigation.py
+git add src/atbcmder/core/fs_model.py src/atbcmder/ui/main_window.py tests/test_archive_vfs_navigation.py
 git commit -m "feat(vfs): seamless Enter navigation into and out of archive VFS"
 ```
 
@@ -249,7 +249,7 @@ git commit -m "feat(vfs): seamless Enter navigation into and out of archive VFS"
 ### Task 3: Viewing / Executing Internal Files
 
 **Files:**
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Test: `tests/test_archive_vfs_viewing.py`
 
 **Interfaces:**
@@ -261,7 +261,7 @@ git commit -m "feat(vfs): seamless Enter navigation into and out of archive VFS"
 ```python
 def test_vfs_view_file(qtbot, tmp_path, monkeypatch):
     import zipfile
-    from dcpyapp.ui.main_window import MainWindow
+    from atbcmder.ui.main_window import MainWindow
     from PySide6.QtCore import Qt
     
     archive_path = tmp_path / "test.zip"
@@ -299,7 +299,7 @@ In `MainWindow.cmd_View` or the file activation handler:
         if model.current_path.startswith("vfs://") and not entry.is_dir():
             # Extract to temp
             import tempfile, os, shutil
-            from dcpyapp.core.archive_drivers import get_archive_driver
+            from atbcmder.core.archive_drivers import get_archive_driver
             
             temp_dir = tempfile.mkdtemp(prefix="dc_vfs_")
             archive_path = model.current_path[6:].split('.zip/')[0] + '.zip' # naive split, needs robust parser
@@ -321,7 +321,7 @@ Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_vfs_viewi
 - [ ] **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/main_window.py tests/test_archive_vfs_viewing.py
+git add src/atbcmder/ui/main_window.py tests/test_archive_vfs_viewing.py
 git commit -m "feat(vfs): extract and open files from within VFS to temp directory"
 ```
 
@@ -330,8 +330,8 @@ git commit -m "feat(vfs): extract and open files from within VFS to temp directo
 ### Task 4: Archive Modification (Delete) with RepackWorker
 
 **Files:**
-- Create: `dcpyapp/core/repack_worker.py`
-- Modify: `dcpyapp/ui/main_window.py`
+- Create: `src/atbcmder/core/repack_worker.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Test: `tests/test_archive_repack_worker.py`
 
 **Interfaces:**
@@ -344,7 +344,7 @@ git commit -m "feat(vfs): extract and open files from within VFS to temp directo
 def test_repack_worker_delete():
     import zipfile, os
     from PySide6.QtCore import QEventLoop
-    from dcpyapp.core.repack_worker import RepackWorker
+    from atbcmder.core.repack_worker import RepackWorker
     
     archive_path = "test.zip"
     with zipfile.ZipFile(archive_path, 'w') as zf:
@@ -370,11 +370,11 @@ Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_repack_wo
 
 - [ ] **Step 3: Write minimal implementation**
 
-Create `dcpyapp/core/repack_worker.py`:
+Create `src/atbcmder/core/repack_worker.py`:
 ```python
 import os, tempfile, shutil
 from PySide6.QtCore import QThread, Signal
-from dcpyapp.core.archive_drivers import get_archive_driver
+from atbcmder.core.archive_drivers import get_archive_driver
 
 class RepackWorker(QThread):
     finished = Signal(bool, str) # success, error_msg
@@ -404,7 +404,7 @@ class RepackWorker(QThread):
                 else: shutil.copy2(src, target)
                 
             temp_archive = self.archive_path + ".tmp"
-            from dcpyapp.core.archive_workers import PackWorker
+            from atbcmder.core.archive_workers import PackWorker
             # Sync pack for repack:
             if self.archive_path.endswith('.zip'):
                 import zipfile
@@ -431,6 +431,6 @@ Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_repack_wo
 - [ ] **Step 5: Commit**
 
 ```bash
-git add dcpyapp/core/repack_worker.py tests/test_archive_repack_worker.py
+git add src/atbcmder/core/repack_worker.py tests/test_archive_repack_worker.py
 git commit -m "feat(vfs): implement RepackWorker for in-place archive modifications"
 ```

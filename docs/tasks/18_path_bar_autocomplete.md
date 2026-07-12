@@ -25,7 +25,7 @@ Improve the path bar with intelligent autocomplete, directory history dropdown, 
 ## Architecture
 
 ```
-dcpyapp/ui/path_bar.py
+src/atbcmder/ui/path_bar.py
 ```
 
 Enhance the existing `PathBar` / path input widget.
@@ -56,6 +56,6 @@ No new dependencies.
 
 ## Files Affected
 
-- `dcpyapp/ui/path_bar.py` — new or significantly modified
-- `dcpyapp/ui/file_panel.py` — use new path bar
-- `dcpyapp/core/navigation_history.py` — feed history to path bar
+- `src/atbcmder/ui/path_bar.py` — new or significantly modified
+- `src/atbcmder/ui/file_panel.py` — use new path bar
+- `src/atbcmder/core/navigation_history.py` — feed history to path bar

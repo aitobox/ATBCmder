@@ -55,7 +55,7 @@
 ### Tab State Model
 
 ```python
-# dcpyapp/ui/file_panel.py
+# src/atbcmder/ui/file_panel.py
 from enum import Enum
 from dataclasses import dataclass, field
 
@@ -109,7 +109,7 @@ and either block/reset/delegate to new-tab logic accordingly.
 ### Favorite Tabs Storage
 
 ```python
-# dcpyapp/core/config.py — _DEFAULTS addition
+# src/atbcmder/core/config.py — _DEFAULTS addition
 "favorite_tabs": {
     "My Work": [
         {"path": "/Users/xxx/projects", "option": "normal", "title": "Projects"},
@@ -326,8 +326,8 @@ def cmd_CopyAllTabsToOpposite(self) -> None:
 
 | File | Change | Phase |
 |------|--------|-------|
-| `dcpyapp/ui/file_panel.py` | Add TabOption, TabInfo, locking logic, API | 1-2 |
-| `dcpyapp/ui/main_window.py` | Implement 24 cmd_* wrappers | 1-3 |
-| `dcpyapp/core/config.py` | Add favorite_tabs defaults | 2 |
-| `dcpyapp/ui/options/page_tabs.py` | Extend tab config page | 3 |
-| `dcpyapp/tests/test_tab_system.py` | New: comprehensive tab tests | 1-3 |
+| `src/atbcmder/ui/file_panel.py` | Add TabOption, TabInfo, locking logic, API | 1-2 |
+| `src/atbcmder/ui/main_window.py` | Implement 24 cmd_* wrappers | 1-3 |
+| `src/atbcmder/core/config.py` | Add favorite_tabs defaults | 2 |
+| `src/atbcmder/ui/options/page_tabs.py` | Extend tab config page | 3 |
+| `src/atbcmder/tests/test_tab_system.py` | New: comprehensive tab tests | 1-3 |

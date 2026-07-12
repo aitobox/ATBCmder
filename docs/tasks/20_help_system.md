@@ -31,7 +31,7 @@ Implement a built-in help system. Provides user documentation, keyboard shortcut
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── docs/
 │   └── help/                    # HTML help files
 │       ├── index.html
@@ -63,7 +63,7 @@ No new dependencies. Uses `QTextBrowser` which supports rich HTML.
 
 ## Files Affected
 
-- `dcpyapp/ui/help_browser.py` — new file
-- `dcpyapp/docs/help/` — new directory with HTML files
-- `dcpyapp/ui/main_window.py` — add help menu items
+- `src/atbcmder/ui/help_browser.py` — new file
+- `src/atbcmder/docs/help/` — new directory with HTML files
+- `src/atbcmder/ui/main_window.py` — add help menu items
 - Various dialogs — add F1 context help

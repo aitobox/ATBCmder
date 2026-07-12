@@ -36,7 +36,7 @@ SyncDialog
 ### New Module
 
 ```
-dcpyapp/core/
+src/atbcmder/core/
 ├── comparer.py               # New: File content comparison engine
 ```
 
@@ -62,6 +62,6 @@ dcpyapp/core/
 
 ## Files Affected
 
-- `dcpyapp/core/comparer.py` — new file
-- `dcpyapp/ui/sync_dialog.py` — add content comparison mode
-- `dcpyapp/core/config.py` — add size threshold option
+- `src/atbcmder/core/comparer.py` — new file
+- `src/atbcmder/ui/sync_dialog.py` — add content comparison mode
+- `src/atbcmder/core/config.py` — add size threshold option

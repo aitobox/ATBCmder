@@ -14,22 +14,22 @@
 
 ### How to Run Tests
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py -v
 ```
 
 ### How to Run the App
 ```bash
-conda run -n ATBDoubleCMD python -m dcpyapp.main
+conda run -n ATBDoubleCMD python -m atbcmder.main
 ```
 
 ### Key Files You'll Touch
 
 | File | Role |
 |------|------|
-| `dcpyapp/core/config.py` | `_DEFAULTS` dict — the source of truth for all config keys |
-| `dcpyapp/ui/options/options_dialog.py` | Main options dialog — `QListWidget` + `QStackedWidget` |
-| `dcpyapp/ui/options/page_*.py` | Individual settings pages (one per category) |
-| `dcpyapp/tests/test_options_pages.py` | Tests for all options pages |
+| `src/atbcmder/core/config.py` | `_DEFAULTS` dict — the source of truth for all config keys |
+| `src/atbcmder/ui/options/options_dialog.py` | Main options dialog — `QListWidget` + `QStackedWidget` |
+| `src/atbcmder/ui/options/page_*.py` | Individual settings pages (one per category) |
+| `src/atbcmder/tests/test_options_pages.py` | Tests for all options pages |
 
 ### Existing Config Structure (`config.py` `_DEFAULTS`)
 
@@ -90,22 +90,22 @@ _DEFAULTS = {
 ### Task 0: Foundation — Config Keys + Base Options Page
 
 **Files:**
-- Modify: `dcpyapp/core/config.py` (add new sections to `_DEFAULTS`)
-- Create: `dcpyapp/ui/options/base_page.py`
-- Test: `dcpyapp/tests/test_options_pages.py`
+- Modify: `src/atbcmder/core/config.py` (add new sections to `_DEFAULTS`)
+- Create: `src/atbcmder/ui/options/base_page.py`
+- Test: `src/atbcmder/tests/test_options_pages.py`
 
 **Step 1: Read the current `_DEFAULTS` in `config.py`**
 
-Read lines 20-110 of `dcpyapp/core/config.py` to see the current default config dict.
+Read lines 20-110 of `src/atbcmder/core/config.py` to see the current default config dict.
 
 **Step 2: Write the failing test for config defaults**
 
-Create `dcpyapp/tests/test_options_pages.py`:
+Create `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 """Tests for options pages and config defaults."""
 import pytest
-from dcpyapp.core.config import Config
+from atbcmder.core.config import Config
 
 
 class TestConfigDefaults:
@@ -209,13 +209,13 @@ class TestConfigDefaults:
 **Step 3: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestConfigDefaults -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestConfigDefaults -v
 ```
 Expected: All tests FAIL with `AssertionError` (config keys don't exist yet).
 
 **Step 4: Add new config sections to `_DEFAULTS`**
 
-Modify `dcpyapp/core/config.py` — add these new sections to the `_DEFAULTS` dict (after the existing `"tools"` section, before `"bookmarks"`):
+Modify `src/atbcmder/core/config.py` — add these new sections to the `_DEFAULTS` dict (after the existing `"tools"` section, before `"bookmarks"`):
 
 ```python
     "language": {
@@ -345,13 +345,13 @@ Also add to the existing `"view"` section:
 **Step 5: Run test to verify it passes**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestConfigDefaults -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestConfigDefaults -v
 ```
 Expected: All tests PASS.
 
 **Step 6: Create `BaseOptionsPage`**
 
-Create `dcpyapp/ui/options/base_page.py`:
+Create `src/atbcmder/ui/options/base_page.py`:
 
 ```python
 """Base class for all options pages — provides load/save helpers."""
@@ -360,7 +360,7 @@ from __future__ import annotations
 from typing import Any
 from PySide6.QtWidgets import QWidget
 
-from dcpyapp.core.config import Config
+from atbcmder.core.config import Config
 
 
 class BaseOptionsPage(QWidget):
@@ -399,19 +399,19 @@ class BaseOptionsPage(QWidget):
 
 **Step 7: Write the failing test for BaseOptionsPage**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestBaseOptionsPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.base_page import BaseOptionsPage
+        from atbcmder.ui.options.base_page import BaseOptionsPage
         page = BaseOptionsPage()
         qtbot.addWidget(page)
         assert page.is_dirty() is False
         assert page.page_title == "Unknown"
 
     def test_mark_dirty(self, qtbot):
-        from dcpyapp.ui.options.base_page import BaseOptionsPage
+        from atbcmder.ui.options.base_page import BaseOptionsPage
         page = BaseOptionsPage()
         page.mark_dirty()
         assert page.is_dirty() is True
@@ -422,14 +422,14 @@ class TestBaseOptionsPage:
 **Step 8: Run all tests**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py -v
 ```
 Expected: All PASS.
 
 **Step 9: Commit**
 
 ```bash
-git add dcpyapp/core/config.py dcpyapp/ui/options/base_page.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/core/config.py src/atbcmder/ui/options/base_page.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add config defaults for 9 setting categories + BaseOptionsPage"
 ```
 
@@ -438,31 +438,31 @@ git commit -m "feat: add config defaults for 9 setting categories + BaseOptionsP
 ### Task 1: Language/Language Options Page
 
 **Files:**
-- Create: `dcpyapp/ui/options/page_language.py`
-- Modify: `dcpyapp/ui/options/options_dialog.py`
+- Create: `src/atbcmder/ui/options/page_language.py`
+- Modify: `src/atbcmder/ui/options/options_dialog.py`
 
 **Step 1: Write the failing test**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestLanguagePage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_language import LanguagePage
+        from atbcmder.ui.options.page_language import LanguagePage
         page = LanguagePage()
         qtbot.addWidget(page)
         assert page.page_title == "Language"
 
     def test_load_settings(self, qtbot):
-        from dcpyapp.ui.options.page_language import LanguagePage
+        from atbcmder.ui.options.page_language import LanguagePage
         page = LanguagePage()
         qtbot.addWidget(page)
         page.load_settings()
         assert page._lang_combo.count() > 0
 
     def test_save_settings(self, qtbot):
-        from dcpyapp.ui.options.page_language import LanguagePage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_language import LanguagePage
+        from atbcmder.core.config import Config
         page = LanguagePage()
         qtbot.addWidget(page)
         page._lang_combo.setCurrentText("zh_CN")
@@ -474,13 +474,13 @@ class TestLanguagePage:
 **Step 2: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestLanguagePage -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestLanguagePage -v
 ```
 Expected: FAIL — module not found.
 
 **Step 3: Create the page**
 
-Create `dcpyapp/ui/options/page_language.py`:
+Create `src/atbcmder/ui/options/page_language.py`:
 
 ```python
 """Language/i18n options page."""
@@ -489,8 +489,8 @@ from __future__ import annotations
 from PySide6.QtWidgets import (QFormLayout, QComboBox, QLabel,
                                 QVBoxLayout, QGroupBox)
 
-from dcpyapp.ui.options.base_page import BaseOptionsPage
-from dcpyapp.core.i18n import list_available_languages
+from atbcmder.ui.options.base_page import BaseOptionsPage
+from atbcmder.core.i18n import list_available_languages
 
 
 class LanguagePage(BaseOptionsPage):
@@ -526,7 +526,7 @@ class LanguagePage(BaseOptionsPage):
         layout.addStretch()
 
     def load_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
 
         # Populate language combo with available languages
@@ -549,7 +549,7 @@ class LanguagePage(BaseOptionsPage):
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         cfg.set("language", "po_file", self._lang_combo.currentText())
         cfg.set("language", "help_lang", self._help_lang_combo.currentText())
@@ -557,7 +557,7 @@ class LanguagePage(BaseOptionsPage):
         self.mark_clean()
 
     def reset_defaults(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         Config().set("language", "po_file", "en")
         Config().set("language", "help_lang", "en")
         self.load_settings()
@@ -566,14 +566,14 @@ class LanguagePage(BaseOptionsPage):
 **Step 4: Run test to verify it passes**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestLanguagePage -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestLanguagePage -v
 ```
 Expected: PASS.
 
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/options/page_language.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/page_language.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add language/i18n options page"
 ```
 
@@ -582,30 +582,30 @@ git commit -m "feat: add language/i18n options page"
 ### Task 2: Packer/Archive Programs Options Page
 
 **Files:**
-- Create: `dcpyapp/ui/options/page_packer.py`
+- Create: `src/atbcmder/ui/options/page_packer.py`
 
 **Step 1: Write the failing test**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestPackerPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_packer import PackerPage
+        from atbcmder.ui.options.page_packer import PackerPage
         page = PackerPage()
         qtbot.addWidget(page)
         assert page.page_title == "Packer"
 
     def test_load_settings(self, qtbot):
-        from dcpyapp.ui.options.page_packer import PackerPage
+        from atbcmder.ui.options.page_packer import PackerPage
         page = PackerPage()
         qtbot.addWidget(page)
         page.load_settings()
         assert page._format_combo.count() > 0
 
     def test_save_settings(self, qtbot):
-        from dcpyapp.ui.options.page_packer import PackerPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_packer import PackerPage
+        from atbcmder.core.config import Config
         page = PackerPage()
         qtbot.addWidget(page)
         page._sevenzip_edit.setText("/custom/7z")
@@ -617,13 +617,13 @@ class TestPackerPage:
 **Step 2: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestPackerPage -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestPackerPage -v
 ```
 Expected: FAIL — module not found.
 
 **Step 3: Create the page**
 
-Create `dcpyapp/ui/options/page_packer.py`:
+Create `src/atbcmder/ui/options/page_packer.py`:
 
 ```python
 """Packer/archive programs configuration page."""
@@ -634,7 +634,7 @@ from PySide6.QtWidgets import (QFormLayout, QComboBox, QLineEdit, QLabel,
                                 QHBoxLayout, QPushButton, QFileDialog)
 from PySide6.QtCore import QStandardPaths
 
-from dcpyapp.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 
 ARCHIVE_FORMATS = ["zip", "7z", "tar.gz", "tar.bz2", "tar.xz", "tar", "gz", "bz2", "xz"]
@@ -735,7 +735,7 @@ class PackerPage(BaseOptionsPage):
             edit.setText(path)
 
     def load_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         self._format_combo.setCurrentText(cfg.get("packer", "default_format", default="zip"))
         self._sevenzip_edit.setText(cfg.get("packer", "seven_zip_path", default="7z"))
@@ -751,7 +751,7 @@ class PackerPage(BaseOptionsPage):
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         cfg.set("packer", "default_format", self._format_combo.currentText())
         cfg.set("packer", "seven_zip_path", self._sevenzip_edit.text())
@@ -779,14 +779,14 @@ class _BrowseWrapper(QWidget):
 **Step 4: Run test to verify it passes**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestPackerPage -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestPackerPage -v
 ```
 Expected: PASS.
 
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/options/page_packer.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/page_packer.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add packer/archive programs options page"
 ```
 
@@ -795,23 +795,23 @@ git commit -m "feat: add packer/archive programs options page"
 ### Task 3: Viewer Options Page
 
 **Files:**
-- Create: `dcpyapp/ui/options/page_viewer.py`
+- Create: `src/atbcmder/ui/options/page_viewer.py`
 
 **Step 1: Write the failing test**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestViewerPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_viewer import ViewerPage
+        from atbcmder.ui.options.page_viewer import ViewerPage
         page = ViewerPage()
         qtbot.addWidget(page)
         assert page.page_title == "Viewer"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_viewer import ViewerPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_viewer import ViewerPage
+        from atbcmder.core.config import Config
         page = ViewerPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -822,8 +822,8 @@ class TestViewerPage:
         Config().set("viewer", "wrap_text", False)
 
     def test_external_viewer_settings(self, qtbot):
-        from dcpyapp.ui.options.page_viewer import ViewerPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_viewer import ViewerPage
+        from atbcmder.core.config import Config
         page = ViewerPage()
         qtbot.addWidget(page)
         page._ext_enabled_check.setChecked(True)
@@ -838,13 +838,13 @@ class TestViewerPage:
 **Step 2: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestViewerPage -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestViewerPage -v
 ```
 Expected: FAIL — module not found.
 
 **Step 3: Create the page**
 
-Create `dcpyapp/ui/options/page_viewer.py`:
+Create `src/atbcmder/ui/options/page_viewer.py`:
 
 ```python
 """Viewer options page — internal viewer settings + external viewer tool."""
@@ -854,7 +854,7 @@ from PySide6.QtWidgets import (QFormLayout, QCheckBox, QSpinBox, QLineEdit,
                                 QVBoxLayout, QGroupBox, QLabel, QFontComboBox,
                                 QPushButton, QFileDialog, QHBoxLayout, QWidget)
 
-from dcpyapp.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 
 class ViewerPage(BaseOptionsPage):
@@ -980,7 +980,7 @@ class ViewerPage(BaseOptionsPage):
             edit.setText(path)
 
     def load_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         self._ext_enabled_check.setChecked(cfg.get("tools", "viewer_enabled", default=False))
         self._ext_path_edit.setText(cfg.get("tools", "viewer", default=""))
@@ -1006,7 +1006,7 @@ class ViewerPage(BaseOptionsPage):
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         cfg.set("tools", "viewer_enabled", self._ext_enabled_check.isChecked())
         cfg.set("tools", "viewer", self._ext_path_edit.text())
@@ -1034,14 +1034,14 @@ class ViewerPage(BaseOptionsPage):
 **Step 4: Run test to verify it passes**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestViewerPage -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestViewerPage -v
 ```
 Expected: PASS.
 
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/options/page_viewer.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/page_viewer.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add viewer options page (external + internal settings)"
 ```
 
@@ -1050,23 +1050,23 @@ git commit -m "feat: add viewer options page (external + internal settings)"
 ### Task 4: Editor Options Page
 
 **Files:**
-- Create: `dcpyapp/ui/options/page_editor.py`
+- Create: `src/atbcmder/ui/options/page_editor.py`
 
 **Step 1: Write the failing test**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestEditorPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_editor import EditorPage
+        from atbcmder.ui.options.page_editor import EditorPage
         page = EditorPage()
         qtbot.addWidget(page)
         assert page.page_title == "Editor"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_editor import EditorPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_editor import EditorPage
+        from atbcmder.core.config import Config
         page = EditorPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -1077,8 +1077,8 @@ class TestEditorPage:
         Config().set("editor", "tab_width", 8)
 
     def test_external_editor(self, qtbot):
-        from dcpyapp.ui.options.page_editor import EditorPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_editor import EditorPage
+        from atbcmder.core.config import Config
         page = EditorPage()
         qtbot.addWidget(page)
         page._ext_enabled_check.setChecked(True)
@@ -1093,13 +1093,13 @@ class TestEditorPage:
 **Step 2: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestEditorPage -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestEditorPage -v
 ```
 Expected: FAIL.
 
 **Step 3: Create the page**
 
-Create `dcpyapp/ui/options/page_editor.py`:
+Create `src/atbcmder/ui/options/page_editor.py`:
 
 ```python
 """Editor options page — internal editor settings + external editor tool."""
@@ -1110,7 +1110,7 @@ from PySide6.QtWidgets import (QFormLayout, QCheckBox, QSpinBox, QLineEdit,
                                 QPushButton, QFileDialog, QWidget)
 from PySide6.QtGui import QFont
 
-from dcpyapp.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 
 class EditorPage(BaseOptionsPage):
@@ -1195,7 +1195,7 @@ class EditorPage(BaseOptionsPage):
         layout.addStretch()
 
     def load_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
 
         self._ext_enabled_check.setChecked(cfg.get("tools", "editor_enabled", default=False))
@@ -1214,7 +1214,7 @@ class EditorPage(BaseOptionsPage):
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
 
         cfg.set("tools", "editor_enabled", self._ext_enabled_check.isChecked())
@@ -1239,7 +1239,7 @@ class EditorPage(BaseOptionsPage):
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/options/page_editor.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/page_editor.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add editor options page (external + internal settings)"
 ```
 
@@ -1248,23 +1248,23 @@ git commit -m "feat: add editor options page (external + internal settings)"
 ### Task 5: Directory Hotlist Options Page
 
 **Files:**
-- Create: `dcpyapp/ui/options/page_hotlist.py`
+- Create: `src/atbcmder/ui/options/page_hotlist.py`
 
 **Step 1: Write the failing test**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestHotlistPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_hotlist import DirectoryHotlistPage
+        from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
         page = DirectoryHotlistPage()
         qtbot.addWidget(page)
         assert page.page_title == "Directory Hotlist"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_hotlist import DirectoryHotlistPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
+        from atbcmder.core.config import Config
         page = DirectoryHotlistPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -1279,7 +1279,7 @@ class TestHotlistPage:
 
 **Step 3: Create the page**
 
-Create `dcpyapp/ui/options/page_hotlist.py`:
+Create `src/atbcmder/ui/options/page_hotlist.py`:
 
 ```python
 """Directory hotlist/bookmarks options page."""
@@ -1288,7 +1288,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox, QLineEdit,
                                 QVBoxLayout, QGroupBox, QLabel)
 
-from dcpyapp.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 
 class DirectoryHotlistPage(BaseOptionsPage):
@@ -1342,7 +1342,7 @@ class DirectoryHotlistPage(BaseOptionsPage):
         layout.addStretch()
 
     def load_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         self._add_target_check.setChecked(cfg.get("hotlist", "add_target", default=False))
         self._full_expand_check.setChecked(cfg.get("hotlist", "full_expand", default=False))
@@ -1354,7 +1354,7 @@ class DirectoryHotlistPage(BaseOptionsPage):
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         cfg.set("hotlist", "add_target", self._add_target_check.isChecked())
         cfg.set("hotlist", "full_expand", self._full_expand_check.isChecked())
@@ -1372,7 +1372,7 @@ class DirectoryHotlistPage(BaseOptionsPage):
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/options/page_hotlist.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/page_hotlist.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add directory hotlist options page"
 ```
 
@@ -1381,23 +1381,23 @@ git commit -m "feat: add directory hotlist options page"
 ### Task 6: Quick Search/Filter Options Page
 
 **Files:**
-- Create: `dcpyapp/ui/options/page_quicksearch.py`
+- Create: `src/atbcmder/ui/options/page_quicksearch.py`
 
 **Step 1: Write the failing test**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestQuickSearchPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_quicksearch import QuickSearchPage
+        from atbcmder.ui.options.page_quicksearch import QuickSearchPage
         page = QuickSearchPage()
         qtbot.addWidget(page)
         assert page.page_title == "Quick Search/Filter"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_quicksearch import QuickSearchPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_quicksearch import QuickSearchPage
+        from atbcmder.core.config import Config
         page = QuickSearchPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -1412,7 +1412,7 @@ class TestQuickSearchPage:
 
 **Step 3: Create the page**
 
-Create `dcpyapp/ui/options/page_quicksearch.py`:
+Create `src/atbcmder/ui/options/page_quicksearch.py`:
 
 ```python
 """Quick search/filter options page."""
@@ -1422,7 +1422,7 @@ from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox,
                                 QVBoxLayout, QGroupBox, QRadioButton,
                                 QButtonGroup, QWidget)
 
-from dcpyapp.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 
 class QuickSearchPage(BaseOptionsPage):
@@ -1482,7 +1482,7 @@ class QuickSearchPage(BaseOptionsPage):
         layout.addStretch()
 
     def load_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         self._beginning_check.setChecked(cfg.get("quick_search", "match_beginning", default=True))
         self._ending_check.setChecked(cfg.get("quick_search", "match_ending", default=True))
@@ -1494,7 +1494,7 @@ class QuickSearchPage(BaseOptionsPage):
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         cfg.set("quick_search", "match_beginning", self._beginning_check.isChecked())
         cfg.set("quick_search", "match_ending", self._ending_check.isChecked())
@@ -1512,7 +1512,7 @@ class QuickSearchPage(BaseOptionsPage):
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/options/page_quicksearch.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/page_quicksearch.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add quick search/filter options page"
 ```
 
@@ -1521,23 +1521,23 @@ git commit -m "feat: add quick search/filter options page"
 ### Task 7: Plugin Management Options Page
 
 **Files:**
-- Create: `dcpyapp/ui/options/page_plugins.py`
+- Create: `src/atbcmder/ui/options/page_plugins.py`
 
 **Step 1: Write the failing test**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestPluginsPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_plugins import PluginsPage
+        from atbcmder.ui.options.page_plugins import PluginsPage
         page = PluginsPage()
         qtbot.addWidget(page)
         assert page.page_title == "Plugins"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_plugins import PluginsPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_plugins import PluginsPage
+        from atbcmder.core.config import Config
         page = PluginsPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -1552,7 +1552,7 @@ class TestPluginsPage:
 
 **Step 3: Create the page**
 
-Create `dcpyapp/ui/options/page_plugins.py`:
+Create `src/atbcmder/ui/options/page_plugins.py`:
 
 ```python
 """Plugin management options page — DSX/WCX/WDX/WFX/WLX plugin lists."""
@@ -1564,7 +1564,7 @@ from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox,
                                 QPushButton, QHBoxLayout, QHeaderView,
                                 QLabel)
 
-from dcpyapp.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 
 PLUGIN_HEADERS = ["Name", "Path", "Enabled", "Priority"]
@@ -1644,7 +1644,7 @@ class PluginsPage(BaseOptionsPage):
         return container
 
     def load_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         self._filename_combo.setCurrentText(cfg.get("plugins", "filename_style", default="absolute"))
         self._relative_edit.setCurrentText(cfg.get("plugins", "path_relative_to", default="%COMMANDER_PATH%"))
@@ -1653,7 +1653,7 @@ class PluginsPage(BaseOptionsPage):
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         cfg.set("plugins", "filename_style", self._filename_combo.currentText())
         cfg.set("plugins", "path_relative_to", self._relative_edit.currentText())
@@ -1668,7 +1668,7 @@ class PluginsPage(BaseOptionsPage):
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/options/page_plugins.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/page_plugins.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add plugin management options page"
 ```
 
@@ -1677,23 +1677,23 @@ git commit -m "feat: add plugin management options page"
 ### Task 8: Folder Tabs Management Options Page
 
 **Files:**
-- Create: `dcpyapp/ui/options/page_tabs.py`
+- Create: `src/atbcmder/ui/options/page_tabs.py`
 
 **Step 1: Write the failing test**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestTabsPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_tabs import TabsPage
+        from atbcmder.ui.options.page_tabs import TabsPage
         page = TabsPage()
         qtbot.addWidget(page)
         assert page.page_title == "Folder Tabs"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_tabs import TabsPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_tabs import TabsPage
+        from atbcmder.core.config import Config
         page = TabsPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -1704,8 +1704,8 @@ class TestTabsPage:
         Config().set("tabs", "always_visible", True)
 
     def test_limit_spin(self, qtbot):
-        from dcpyapp.ui.options.page_tabs import TabsPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_tabs import TabsPage
+        from atbcmder.core.config import Config
         page = TabsPage()
         qtbot.addWidget(page)
         page._limit_spin.setValue(10)
@@ -1718,7 +1718,7 @@ class TestTabsPage:
 
 **Step 3: Create the page**
 
-Create `dcpyapp/ui/options/page_tabs.py`:
+Create `src/atbcmder/ui/options/page_tabs.py`:
 
 ```python
 """Folder tabs management options page."""
@@ -1727,7 +1727,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox, QSpinBox,
                                 QVBoxLayout, QGroupBox)
 
-from dcpyapp.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 
 class TabsPage(BaseOptionsPage):
@@ -1801,7 +1801,7 @@ class TabsPage(BaseOptionsPage):
         layout.addStretch()
 
     def load_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         self._visible_check.setChecked(cfg.get("tabs", "always_visible", default=True))
         self._confirm_close_check.setChecked(cfg.get("tabs", "confirm_close_all", default=True))
@@ -1816,7 +1816,7 @@ class TabsPage(BaseOptionsPage):
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         cfg.set("tabs", "always_visible", self._visible_check.isChecked())
         cfg.set("tabs", "confirm_close_all", self._confirm_close_check.isChecked())
@@ -1837,7 +1837,7 @@ class TabsPage(BaseOptionsPage):
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/options/page_tabs.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/page_tabs.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add folder tabs management options page"
 ```
 
@@ -1846,23 +1846,23 @@ git commit -m "feat: add folder tabs management options page"
 ### Task 9: File View Advanced Options Page
 
 **Files:**
-- Create: `dcpyapp/ui/options/page_fileview.py`
+- Create: `src/atbcmder/ui/options/page_fileview.py`
 
 **Step 1: Write the failing test**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestFileViewPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_fileview import FileViewPage
+        from atbcmder.ui.options.page_fileview import FileViewPage
         page = FileViewPage()
         qtbot.addWidget(page)
         assert page.page_title == "File Views"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_fileview import FileViewPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_fileview import FileViewPage
+        from atbcmder.core.config import Config
         page = FileViewPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -1873,8 +1873,8 @@ class TestFileViewPage:
         Config().set("view", "sort_case_sensitive", False)
 
     def test_date_format(self, qtbot):
-        from dcpyapp.ui.options.page_fileview import FileViewPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_fileview import FileViewPage
+        from atbcmder.core.config import Config
         page = FileViewPage()
         qtbot.addWidget(page)
         page._datetime_edit.setText("%d/%m/%Y")
@@ -1887,7 +1887,7 @@ class TestFileViewPage:
 
 **Step 3: Create the page**
 
-Create `dcpyapp/ui/options/page_fileview.py`:
+Create `src/atbcmder/ui/options/page_fileview.py`:
 
 ```python
 """File view advanced options page — sorting, case sensitivity, date format."""
@@ -1896,7 +1896,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox, QLineEdit,
                                 QVBoxLayout, QGroupBox, QLabel)
 
-from dcpyapp.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 
 class FileViewPage(BaseOptionsPage):
@@ -1966,7 +1966,7 @@ class FileViewPage(BaseOptionsPage):
         layout.addStretch()
 
     def load_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         self._case_check.setChecked(cfg.get("view", "sort_case_sensitive", default=False))
         self._natural_check.setChecked(cfg.get("view", "sort_natural", default=False))
@@ -1979,7 +1979,7 @@ class FileViewPage(BaseOptionsPage):
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from dcpyapp.core.config import Config
+        from atbcmder.core.config import Config
         cfg = Config()
         cfg.set("view", "sort_case_sensitive", self._case_check.isChecked())
         cfg.set("view", "sort_natural", self._natural_check.isChecked())
@@ -1998,7 +1998,7 @@ class FileViewPage(BaseOptionsPage):
 **Step 5: Commit**
 
 ```bash
-git add dcpyapp/ui/options/page_fileview.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/page_fileview.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: add file view advanced options page (sorting + date format)"
 ```
 
@@ -2007,20 +2007,20 @@ git commit -m "feat: add file view advanced options page (sorting + date format)
 ### Task 10: Wire All Pages into OptionsDialog
 
 **Files:**
-- Modify: `dcpyapp/ui/options/options_dialog.py`
+- Modify: `src/atbcmder/ui/options/options_dialog.py`
 
 **Step 1: Read the current OptionsDialog**
 
-Read `dcpyapp/ui/options/options_dialog.py` to understand the current page registration mechanism.
+Read `src/atbcmder/ui/options/options_dialog.py` to understand the current page registration mechanism.
 
 **Step 2: Write the failing test for page count**
 
-Add to `dcpyapp/tests/test_options_pages.py`:
+Add to `src/atbcmder/tests/test_options_pages.py`:
 
 ```python
 class TestOptionsDialogIntegration:
     def test_all_pages_registered(self, qtbot):
-        from dcpyapp.ui.options.options_dialog import OptionsDialog
+        from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
         page_titles = dlg._get_page_titles()
@@ -2035,7 +2035,7 @@ class TestOptionsDialogIntegration:
         assert "File Views" in page_titles
 
     def test_page_switching(self, qtbot):
-        from dcpyapp.ui.options.options_dialog import OptionsDialog
+        from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
         dlg._switch_to_page("Language")
@@ -2045,23 +2045,23 @@ class TestOptionsDialogIntegration:
 **Step 3: Run test → FAIL**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py::TestOptionsDialogIntegration -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestOptionsDialogIntegration -v
 ```
 
 **Step 4: Update OptionsDialog to register all pages**
 
-Modify `dcpyapp/ui/options/options_dialog.py` — add imports and register all new pages in the constructor. The key change is adding these imports and registration lines:
+Modify `src/atbcmder/ui/options/options_dialog.py` — add imports and register all new pages in the constructor. The key change is adding these imports and registration lines:
 
 ```python
-from dcpyapp.ui.options.page_language import LanguagePage
-from dcpyapp.ui.options.page_packer import PackerPage
-from dcpyapp.ui.options.page_viewer import ViewerPage
-from dcpyapp.ui.options.page_editor import EditorPage
-from dcpyapp.ui.options.page_hotlist import DirectoryHotlistPage
-from dcpyapp.ui.options.page_quicksearch import QuickSearchPage
-from dcpyapp.ui.options.page_plugins import PluginsPage
-from dcpyapp.ui.options.page_tabs import TabsPage
-from dcpyapp.ui.options.page_fileview import FileViewPage
+from atbcmder.ui.options.page_language import LanguagePage
+from atbcmder.ui.options.page_packer import PackerPage
+from atbcmder.ui.options.page_viewer import ViewerPage
+from atbcmder.ui.options.page_editor import EditorPage
+from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
+from atbcmder.ui.options.page_quicksearch import QuickSearchPage
+from atbcmder.ui.options.page_plugins import PluginsPage
+from atbcmder.ui.options.page_tabs import TabsPage
+from atbcmder.ui.options.page_fileview import FileViewPage
 ```
 
 Then add page registration:
@@ -2084,14 +2084,14 @@ Add the `_get_page_titles` and `_switch_to_page` helper methods if they don't ex
 **Step 6: Run full test suite**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_options_pages.py -v
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py -v
 ```
 Expected: All PASS.
 
 **Step 7: Commit**
 
 ```bash
-git add dcpyapp/ui/options/options_dialog.py dcpyapp/tests/test_options_pages.py
+git add src/atbcmder/ui/options/options_dialog.py src/atbcmder/tests/test_options_pages.py
 git commit -m "feat: wire all 9 options pages into OptionsDialog"
 ```
 
@@ -2102,14 +2102,14 @@ git commit -m "feat: wire all 9 options pages into OptionsDialog"
 **Step 1: Run the full test suite**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/ -q
+PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/ -q
 ```
 Expected: All tests pass (except the 1 pre-existing `test_tab_panel_focus_navigation` failure).
 
 **Step 2: Run the app and verify Options dialog**
 
 ```bash
-conda run -n ATBDoubleCMD python -m dcpyapp.main
+conda run -n ATBDoubleCMD python -m atbcmder.main
 ```
 Menu → View → Preferences → Verify all 9 new pages appear with working controls.
 

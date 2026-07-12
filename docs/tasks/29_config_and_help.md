@@ -206,7 +206,7 @@ def cmd_DebugShowCommandParameters(self) -> None:
 
 | File | Change | Phase |
 |------|--------|-------|
-| `dcpyapp/ui/main_window.py` | Implement 8 cmd_* stubs | 1-3 |
-| `dcpyapp/core/hotkeys.py` | Add `get_all_context_bindings()` | 2 |
-| `dcpyapp/core/commands.py` | Add `get_last_executed()`, `list_commands()` | 1-2 |
-| `dcpyapp/tests/test_config_help.py` | New: tests | 1-3 |
+| `src/atbcmder/ui/main_window.py` | Implement 8 cmd_* stubs | 1-3 |
+| `src/atbcmder/core/hotkeys.py` | Add `get_all_context_bindings()` | 2 |
+| `src/atbcmder/core/commands.py` | Add `get_last_executed()`, `list_commands()` | 1-2 |
+| `src/atbcmder/tests/test_config_help.py` | New: tests | 1-3 |

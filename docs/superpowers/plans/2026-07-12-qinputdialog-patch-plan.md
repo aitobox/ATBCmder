@@ -4,29 +4,29 @@
 
 **Goal:** Ensure `QInputDialog` static methods provide a keyboard-first navigation experience on macOS by forcing non-native dialogs and explicitly applying `StrongFocus` to all child buttons.
 
-**Architecture:** We will monkeypatch the PySide6 `QInputDialog` static methods (`getText`, `getItem`, `getInt`, `getDouble`, `getMultiLineText`) in `dcpyapp/utils/qmessagebox_patch.py`. The patched methods will temporarily enable `AA_DontUseNativeDialogs`, instantiate a standard `QInputDialog`, configure its properties based on the arguments, apply our deferred strong focus mechanism via `_deferred_apply`, and return the result.
+**Architecture:** We will monkeypatch the PySide6 `QInputDialog` static methods (`getText`, `getItem`, `getInt`, `getDouble`, `getMultiLineText`) in `src/atbcmder/utils/qmessagebox_patch.py`. The patched methods will temporarily enable `AA_DontUseNativeDialogs`, instantiate a standard `QInputDialog`, configure its properties based on the arguments, apply our deferred strong focus mechanism via `_deferred_apply`, and return the result.
 
 **Tech Stack:** Python 3.12, PySide6
 
 ## Global Constraints
 - Do not introduce external dependencies.
 - Ensure macOS native file dialogs (`QFileDialog`) are unaffected.
-- Ensure all tests in `dcpyapp/tests/` continue to pass.
+- Ensure all tests in `src/atbcmder/tests/` continue to pass.
 
 ---
 
 ### Task 1: Patch QInputDialog static methods
 
 **Files:**
-- Modify: `dcpyapp/utils/qmessagebox_patch.py`
-- Modify: `dcpyapp/tests/test_dialog_focus.py`
+- Modify: `src/atbcmder/utils/qmessagebox_patch.py`
+- Modify: `src/atbcmder/tests/test_dialog_focus.py`
 
 **Interfaces:**
 - Produces: Overrides for `QInputDialog.getText`, `QInputDialog.getItem`, `QInputDialog.getInt`, `QInputDialog.getDouble`, `QInputDialog.getMultiLineText`.
 
 - [ ] **Step 1: Write failing tests for QInputDialog**
 
-Modify `dcpyapp/tests/test_dialog_focus.py` to add tests ensuring `QInputDialog.getText` applies `StrongFocus` to its internal buttons.
+Modify `src/atbcmder/tests/test_dialog_focus.py` to add tests ensuring `QInputDialog.getText` applies `StrongFocus` to its internal buttons.
 
 ```python
 from PySide6.QtWidgets import QInputDialog
@@ -50,12 +50,12 @@ def test_qinputdialog_getText_has_strong_focus(qtbot, monkeypatch):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_dialog_focus.py -v`
+Run: `conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_dialog_focus.py -v`
 Expected: FAIL due to buttons not having StrongFocus.
 
 - [ ] **Step 3: Write implementation**
 
-Modify `dcpyapp/utils/qmessagebox_patch.py` to import `QInputDialog` and create patched equivalents. 
+Modify `src/atbcmder/utils/qmessagebox_patch.py` to import `QInputDialog` and create patched equivalents. 
 Note: Since `QInputDialog` also inherits from `QDialog`, our `QDialog.exec = patched_dialog_exec` will automatically handle `AA_DontUseNativeDialogs` (we should update `is_msgbox` to `is_msgbox_or_input`) and `_deferred_apply`. We just need to implement the Python wrappers for the static methods that instantiate the object and call `.exec()`.
 
 ```python
@@ -112,17 +112,17 @@ QInputDialog.getInt = custom_get_int
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_dialog_focus.py -v`
+Run: `conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_dialog_focus.py -v`
 Expected: PASS
 
 - [ ] **Step 5: Run regression tests**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/ -v`
+Run: `conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/ -v`
 Expected: All tests PASS.
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add dcpyapp/utils/qmessagebox_patch.py dcpyapp/tests/test_dialog_focus.py
+git add src/atbcmder/utils/qmessagebox_patch.py src/atbcmder/tests/test_dialog_focus.py
 git commit -m "feat: patch QInputDialog for global keyboard navigation"
 ```

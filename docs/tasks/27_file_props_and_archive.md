@@ -39,7 +39,7 @@ def cmd_SetFileProperties(self) -> None:
 ### SetAttributesDialog
 
 ```python
-# dcpyapp/ui/set_attributes_dlg.py (New File)
+# src/atbcmder/ui/set_attributes_dlg.py (New File)
 
 class SetAttributesDialog(QDialog):
     """Edit file permissions, owner, and timestamps."""
@@ -100,7 +100,7 @@ class SetAttributesDialog(QDialog):
 ### EditComment Storage
 
 ```python
-# dcpyapp/core/file_comment.py (New File)
+# src/atbcmder/core/file_comment.py (New File)
 
 class FileCommentStorage:
     """Store per-file descriptions using descript.ion or xattr."""
@@ -198,8 +198,8 @@ def cmd_TestArchive(self) -> None:
 
 | File | Change | Phase |
 |------|--------|-------|
-| `dcpyapp/ui/main_window.py` | Implement 4 cmd_* stubs | 1-3 |
-| `dcpyapp/ui/set_attributes_dlg.py` | New: permission/timestamp editor | 1 |
-| `dcpyapp/core/archive_drivers.py` | Add `test_archive()` per driver | 2 |
-| `dcpyapp/core/file_comment.py` | New: FileCommentStorage | 3 |
-| `dcpyapp/tests/test_file_props.py` | New: tests | 1-3 |
+| `src/atbcmder/ui/main_window.py` | Implement 4 cmd_* stubs | 1-3 |
+| `src/atbcmder/ui/set_attributes_dlg.py` | New: permission/timestamp editor | 1 |
+| `src/atbcmder/core/archive_drivers.py` | Add `test_archive()` per driver | 2 |
+| `src/atbcmder/core/file_comment.py` | New: FileCommentStorage | 3 |
+| `src/atbcmder/tests/test_file_props.py` | New: tests | 1-3 |

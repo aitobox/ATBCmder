@@ -36,7 +36,7 @@
 ### HotList Menu
 
 ```python
-# dcpyapp/ui/dir_hotlist.py (New File)
+# src/atbcmder/ui/dir_hotlist.py (New File)
 
 class DirHotListMenu(QMenu):
     """Popup menu showing bookmarked directories."""
@@ -94,7 +94,7 @@ class DirHotListMenu(QMenu):
 ### Config Editor
 
 ```python
-# dcpyapp/ui/dir_hotlist_editor.py (New File)
+# src/atbcmder/ui/dir_hotlist_editor.py (New File)
 
 class DirHotListEditor(QDialog):
     """Edit directory hotlist entries."""
@@ -163,8 +163,8 @@ class DirHotListEditor(QDialog):
 
 | File | Change | Phase |
 |------|--------|-------|
-| `dcpyapp/ui/dir_hotlist.py` | New: DirHotListMenu class | 1 |
-| `dcpyapp/ui/dir_hotlist_editor.py` | New: DirHotListEditor dialog | 2 |
-| `dcpyapp/ui/main_window.py` | Implement 3 cmd_* stubs | 1-3 |
-| `dcpyapp/core/config.py` | Add hotlist items + stash defaults | 1-3 |
-| `dcpyapp/tests/test_hotlist.py` | New: hotlist + stash tests | 1-3 |
+| `src/atbcmder/ui/dir_hotlist.py` | New: DirHotListMenu class | 1 |
+| `src/atbcmder/ui/dir_hotlist_editor.py` | New: DirHotListEditor dialog | 2 |
+| `src/atbcmder/ui/main_window.py` | Implement 3 cmd_* stubs | 1-3 |
+| `src/atbcmder/core/config.py` | Add hotlist items + stash defaults | 1-3 |
+| `src/atbcmder/tests/test_hotlist.py` | New: hotlist + stash tests | 1-3 |

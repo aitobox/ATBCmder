@@ -19,9 +19,9 @@
 ### Task 1: File Panel QuickSearch & QuickFilter
 
 **Files:**
-- Modify: `dcpyapp/core/fs_model.py`
-- Modify: `dcpyapp/ui/file_panel.py`
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/core/fs_model.py`
+- Modify: `src/atbcmder/ui/file_panel.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Test: `tests/test_file_panel_filtering.py`
 
 **Interfaces:**
@@ -34,7 +34,7 @@
 - [ ] **Step 1: Write model filtering tests**
   Create `tests/test_file_panel_filtering.py`:
   ```python
-  from dcpyapp.core.fs_model import FileSystemModel, FileEntry
+  from atbcmder.core.fs_model import FileSystemModel, FileEntry
   from PySide6.QtCore import Qt
 
   def test_fs_model_filtering(tmp_path):
@@ -73,15 +73,15 @@
   Expected: PASS.
 
 - [ ] **Step 5: Commit changes**
-  Run: `git add dcpyapp/core/fs_model.py dcpyapp/ui/file_panel.py dcpyapp/ui/main_window.py tests/test_file_panel_filtering.py && git commit -m "feat: implement QuickSearch and QuickFilter for file panels"`
+  Run: `git add src/atbcmder/core/fs_model.py src/atbcmder/ui/file_panel.py src/atbcmder/ui/main_window.py tests/test_file_panel_filtering.py && git commit -m "feat: implement QuickSearch and QuickFilter for file panels"`
 
 ---
 
 ### Task 2: Drive/Volume Bar Implementation
 
 **Files:**
-- Modify: `dcpyapp/ui/file_panel.py`
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/file_panel.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 
 **Interfaces:**
 - Consumes: `os.statvfs` or `psutil` (if available, else fallback) to get disk space.
@@ -89,22 +89,22 @@
   - `DriveBar` widget within `FilePanel` displaying volume buttons/dropdown.
 
 - [ ] **Step 1: Implement Drive Bar UI**
-  In `dcpyapp/ui/file_panel.py`, add a `QHBoxLayout` above the tab widget. Populate it with standard Unix mount points (e.g., `/`, `/System/Volumes/Data`, `/Volumes/*` on macOS).
+  In `src/atbcmder/ui/file_panel.py`, add a `QHBoxLayout` above the tab widget. Populate it with standard Unix mount points (e.g., `/`, `/System/Volumes/Data`, `/Volumes/*` on macOS).
   Add a label to show free/total space for the currently active drive. Update this label when navigating to a new path.
 
 - [ ] **Step 2: Connect Drive Bar to navigation**
   When a volume button/dropdown is selected, navigate the `FilePanel`'s model to that root path.
 
 - [ ] **Step 3: Commit changes**
-  Run: `git add dcpyapp/ui/file_panel.py && git commit -m "feat: add Drive/Volume bar to file panels"`
+  Run: `git add src/atbcmder/ui/file_panel.py && git commit -m "feat: add Drive/Volume bar to file panels"`
 
 ---
 
 ### Task 3: Attributes Editor Completion
 
 **Files:**
-- Modify: `dcpyapp/ui/properties_dlg.py`
-- Modify: `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/ui/properties_dlg.py`
+- Modify: `src/atbcmder/ui/main_window.py`
 - Test: `tests/test_properties.py`
 
 **Interfaces:**
@@ -117,7 +117,7 @@
   ```python
   import os
   import stat
-  from dcpyapp.ui.properties_dlg import PropertiesDialog
+  from atbcmder.ui.properties_dlg import PropertiesDialog
   from PySide6.QtWidgets import QApplication
 
   def test_properties_chmod(tmp_path):
@@ -140,22 +140,22 @@
   Expected: FAIL.
 
 - [ ] **Step 3: Implement Properties saving logic**
-  In `dcpyapp/ui/properties_dlg.py`, add logic to the OK button to read checkbox states and apply `os.chmod`. Ensure `MainWindow` correctly triggers this dialog via `cmd_SetFileProperties` and `cmd_Properties`.
+  In `src/atbcmder/ui/properties_dlg.py`, add logic to the OK button to read checkbox states and apply `os.chmod`. Ensure `MainWindow` correctly triggers this dialog via `cmd_SetFileProperties` and `cmd_Properties`.
 
 - [ ] **Step 4: Run tests to verify passage**
   Run: `pytest tests/test_properties.py`
   Expected: PASS.
 
 - [ ] **Step 5: Commit changes**
-  Run: `git add dcpyapp/ui/properties_dlg.py dcpyapp/ui/main_window.py tests/test_properties.py && git commit -m "feat: complete file attributes and permissions editor"`
+  Run: `git add src/atbcmder/ui/properties_dlg.py src/atbcmder/ui/main_window.py tests/test_properties.py && git commit -m "feat: complete file attributes and permissions editor"`
 
 ---
 
 ### Task 4: Viewer (F3) & Editor (F4) Enhancements
 
 **Files:**
-- Modify: `dcpyapp/ui/viewer.py`
-- Modify: `dcpyapp/ui/editor.py`
+- Modify: `src/atbcmder/ui/viewer.py`
+- Modify: `src/atbcmder/ui/editor.py`
 
 **Interfaces:**
 - Consumes: None
@@ -164,10 +164,10 @@
   - `EditorDialog` with basic line numbers and robust save handling.
 
 - [ ] **Step 1: Enhance ViewerDialog**
-  Modify `dcpyapp/ui/viewer.py` to add a button/toggle for "Hex View". When enabled, read the file in binary and format output as hex dump.
+  Modify `src/atbcmder/ui/viewer.py` to add a button/toggle for "Hex View". When enabled, read the file in binary and format output as hex dump.
 
 - [ ] **Step 2: Enhance EditorDialog**
-  Modify `dcpyapp/ui/editor.py` to ensure file saving handles permissions errors gracefully (show `QMessageBox.critical`). Add a dirty flag to warn on close if unsaved changes exist.
+  Modify `src/atbcmder/ui/editor.py` to ensure file saving handles permissions errors gracefully (show `QMessageBox.critical`). Add a dirty flag to warn on close if unsaved changes exist.
 
 - [ ] **Step 3: Commit changes**
-  Run: `git add dcpyapp/ui/viewer.py dcpyapp/ui/editor.py && git commit -m "feat: enhance Viewer with Hex mode and Editor with save protections"`
+  Run: `git add src/atbcmder/ui/viewer.py src/atbcmder/ui/editor.py && git commit -m "feat: enhance Viewer with Hex mode and Editor with save protections"`

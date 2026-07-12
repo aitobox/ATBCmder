@@ -240,8 +240,8 @@ def cmd_LoadSelectionFromClip(self) -> None:
 
 | File | Change | Phase |
 |------|--------|-------|
-| `dcpyapp/ui/main_window.py` | 实现 ~12 cmd_* stubs | 1-3 |
-| `dcpyapp/ui/file_panel.py` | 添加 quick_view_panel, 选中状态方法 | 2 |
-| `dcpyapp/core/fs_model.py` | 列配置系统, FlatView 支持 | 2 |
-| `dcpyapp/ui/vfs_list.py` | New: VFS 列表对话框 | 3 |
-| `dcpyapp/tests/test_panel_ops.py` | New: 面板操作测试 | 1-3 |
+| `src/atbcmder/ui/main_window.py` | 实现 ~12 cmd_* stubs | 1-3 |
+| `src/atbcmder/ui/file_panel.py` | 添加 quick_view_panel, 选中状态方法 | 2 |
+| `src/atbcmder/core/fs_model.py` | 列配置系统, FlatView 支持 | 2 |
+| `src/atbcmder/ui/vfs_list.py` | New: VFS 列表对话框 | 3 |
+| `src/atbcmder/tests/test_panel_ops.py` | New: 面板操作测试 | 1-3 |

@@ -26,7 +26,7 @@ Implement a file associations system — users can define custom commands to ope
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── core/
 │   └── file_associations.py    # Association model, load/save, matching
 └── ui/
@@ -77,6 +77,6 @@ No new dependencies.
 
 ## Files Affected
 
-- `dcpyapp/core/file_associations.py` — new file
-- `dcpyapp/ui/association_editor_dialog.py` — new file
-- `dcpyapp/ui/file_panel.py` — hook double-click and context menu
+- `src/atbcmder/core/file_associations.py` — new file
+- `src/atbcmder/ui/association_editor_dialog.py` — new file
+- `src/atbcmder/ui/file_panel.py` — hook double-click and context menu

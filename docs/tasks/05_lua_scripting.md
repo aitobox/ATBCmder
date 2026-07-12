@@ -34,7 +34,7 @@ Implement a Lua scripting engine that allows users to write and run automation s
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── scripting/
 │   ├── __init__.py
 │   ├── lua_engine.py          # Lua runtime wrapper (lupa)
@@ -87,10 +87,10 @@ end
 
 ## Files Affected
 
-- `dcpyapp/scripting/` — new directory
-- `dcpyapp/ui/script_manager_dialog.py` — new file
-- `dcpyapp/ui/main_window.py` — add script menu
-- `dcpyapp/core/command_registry.py` — register cm_RunScript
+- `src/atbcmder/scripting/` — new directory
+- `src/atbcmder/ui/script_manager_dialog.py` — new file
+- `src/atbcmder/ui/main_window.py` — add script menu
+- `src/atbcmder/core/command_registry.py` — register cm_RunScript
 
 ## Testing
 

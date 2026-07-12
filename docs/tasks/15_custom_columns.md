@@ -22,7 +22,7 @@ Implement user-defined column configurations for the file list. Instead of the f
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── core/
 │   └── column_manager.py      # Column preset model, load/save
 └── ui/
@@ -44,7 +44,7 @@ No new dependencies.
 
 ## Files Affected
 
-- `dcpyapp/core/column_manager.py` — new file
-- `dcpyapp/ui/column_editor_dialog.py` — new file
-- `dcpyapp/ui/file_panel.py` — use column manager for header
-- `dcpyapp/core/config.py` — add column profiles config
+- `src/atbcmder/core/column_manager.py` — new file
+- `src/atbcmder/ui/column_editor_dialog.py` — new file
+- `src/atbcmder/ui/file_panel.py` — use column manager for header
+- `src/atbcmder/core/config.py` — add column profiles config

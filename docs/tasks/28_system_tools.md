@@ -116,7 +116,7 @@ def cmd_DeleteSearches(self) -> None:
 ### OperationsViewer
 
 ```python
-# dcpyapp/ui/operations_viewer.py (New File)
+# src/atbcmder/ui/operations_viewer.py (New File)
 
 class OperationsViewerDialog(QDialog):
     """Show queue and history of file operations."""
@@ -193,8 +193,8 @@ class OperationsViewerDialog(QDialog):
 
 | File | Change | Phase |
 |------|--------|-------|
-| `dcpyapp/ui/main_window.py` | Implement 6 cmd_* stubs | 1-3 |
-| `dcpyapp/ui/search_dlg.py` | Non-modal support | 1 |
-| `dcpyapp/ui/operations_viewer.py` | New: operations queue dialog | 3 |
-| `dcpyapp/core/commands.py` | Add `list_commands()` | 2 |
-| `dcpyapp/tests/test_system_tools.py` | New: tests | 1-3 |
+| `src/atbcmder/ui/main_window.py` | Implement 6 cmd_* stubs | 1-3 |
+| `src/atbcmder/ui/search_dlg.py` | Non-modal support | 1 |
+| `src/atbcmder/ui/operations_viewer.py` | New: operations queue dialog | 3 |
+| `src/atbcmder/core/commands.py` | Add `list_commands()` | 2 |
+| `src/atbcmder/tests/test_system_tools.py` | New: tests | 1-3 |

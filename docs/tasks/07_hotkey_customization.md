@@ -27,7 +27,7 @@ Implement a GUI for viewing and customizing keyboard shortcuts. Currently shortc
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── core/
 │   ├── hotkey_manager.py      # Load/save/validate shortcuts, conflict detection
 │   └── shortcuts.py           # Default shortcut definitions (for each command)
@@ -87,11 +87,11 @@ No new dependencies. Uses `PySide6.QtGui.QShortcut`, `QKeySequence`.
 
 ## Files Affected
 
-- `dcpyapp/core/hotkey_manager.py` — new file
-- `dcpyapp/core/shortcuts.py` — new file
-- `dcpyapp/ui/hotkey_editor_dialog.py` — new file
-- `dcpyapp/ui/main_window.py` — add menu entry, wire at startup
-- `dcpyapp/core/command_registry.py` — provide list of commands for binding
+- `src/atbcmder/core/hotkey_manager.py` — new file
+- `src/atbcmder/core/shortcuts.py` — new file
+- `src/atbcmder/ui/hotkey_editor_dialog.py` — new file
+- `src/atbcmder/ui/main_window.py` — add menu entry, wire at startup
+- `src/atbcmder/core/command_registry.py` — provide list of commands for binding
 
 ## Testing
 

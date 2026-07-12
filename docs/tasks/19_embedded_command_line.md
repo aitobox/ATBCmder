@@ -27,7 +27,7 @@ Implement a built-in command line at the bottom of the main window. Users can ty
 ## Architecture
 
 ```
-dcpyapp/ui/
+src/atbcmder/ui/
 │── command_line_widget.py     # The command input bar
 │── command_parser.py          # Parse command strings → actions
 ```
@@ -63,7 +63,7 @@ No new dependencies.
 
 ## Files Affected
 
-- `dcpyapp/ui/command_line_widget.py` — new file
-- `dcpyapp/ui/command_parser.py` — new file
-- `dcpyapp/ui/main_window.py` — add command line widget
-- `dcpyapp/core/command_registry.py` — provide autocomplete for cm_ commands
+- `src/atbcmder/ui/command_line_widget.py` — new file
+- `src/atbcmder/ui/command_parser.py` — new file
+- `src/atbcmder/ui/main_window.py` — add command line widget
+- `src/atbcmder/core/command_registry.py` — provide autocomplete for cm_ commands

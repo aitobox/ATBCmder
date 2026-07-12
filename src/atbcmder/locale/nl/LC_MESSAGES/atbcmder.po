@@ -1,0 +1,3295 @@
+msgid ""
+msgstr ""
+
+#: src/atbcmder/ui/terminal_widget.py:123
+msgid "\n[Process exited with code %d]"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:80
+msgid " bytes"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:121
+msgid " ms"
+msgstr ""
+
+msgid "%d differences"
+msgstr "%d verschillen"
+
+#: src/atbcmder/core/fs_model.py:950
+msgid "%d items in %s"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:159
+msgid "%d of %d files completed (%s of %s)"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:140
+#: src/atbcmder/ui/dialogs.py:165
+msgid "%d of %d files completed."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:301
+msgid "%s $"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1539
+msgid "%s %d item(s) to:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1538
+msgid "%s Files"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1553
+msgid "%s Progress"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:919
+msgid "&About"
+msgstr "Over"
+
+#: src/atbcmder/ui/main_window.py:788
+msgid "&Close Tab"
+msgstr "&Sluit tabblad"
+
+#: src/atbcmder/ui/main_window.py:903
+msgid "&Contents"
+msgstr "&Inhoud"
+
+msgid "&Copy All Tabs to Opposite Panel"
+msgstr "Kopieer alle tabbladen naar het tegenoverliggende paneel (&C)"
+
+#: src/atbcmder/ui/main_window.py:455
+msgid "&Extract Files..."
+msgstr "Bestanden uitpakken..."
+
+#: src/atbcmder/ui/main_window.py:652
+msgid "&Flat view"
+msgstr "&Vlakke weergave"
+
+#: src/atbcmder/ui/main_window.py:902
+msgid "&Help"
+msgstr "&Hulp"
+
+#: src/atbcmder/ui/main_window.py:740
+msgid "&Horizontal Panels Mode"
+msgstr "&Horizontale paneelmodus"
+
+#: src/atbcmder/ui/main_window.py:908
+msgid "&Keyboard"
+msgstr "&Toetsenbord"
+
+#: src/atbcmder/ui/main_window.py:820
+msgid "&Load Tabs from File"
+msgstr "&Laad tabbladen vanuit bestand"
+
+msgid "&Manage Connections..."
+msgstr "Verbindingen beheren (&M)..."
+
+#: src/atbcmder/ui/main_window.py:746
+msgid "&Network"
+msgstr "Netwerk"
+
+#: src/atbcmder/ui/main_window.py:773
+msgid "&New Tab"
+msgstr "&Nieuw tabblad"
+
+#: src/atbcmder/ui/main_window.py:450
+msgid "&Pack Files..."
+msgstr "Bestanden &inpakken..."
+
+msgid "&Quick Connect..."
+msgstr "Snel verbinden (&Q)..."
+
+#: src/atbcmder/ui/main_window.py:702
+msgid "&Refresh"
+msgstr "&Verversen"
+
+#: src/atbcmder/ui/main_window.py:778
+msgid "&Rename Tab"
+msgstr "&Hernoemen-tabblad"
+
+#: src/atbcmder/ui/main_window.py:815
+msgid "&Save Tabs to File"
+msgstr "&Sla tabbladen op in bestand"
+
+msgid "&Saved Connections"
+msgstr "Opgeslagen verbindingen (&S)"
+
+#: src/atbcmder/ui/main_window.py:613
+msgid "&Search..."
+msgstr "&Zoeken..."
+
+#: src/atbcmder/ui/main_window.py:673
+msgid "&Show"
+msgstr "&Tonen"
+
+#: src/atbcmder/ui/main_window.py:772
+msgid "&Tabs"
+msgstr "&Tabbladen"
+
+msgid "&Thumbnails view"
+msgstr "Miniaturenaanzicht (&T)"
+
+#: src/atbcmder/ui/main_window.py:475
+msgid "&Verify Checksum..."
+msgstr "Verifieer checksum..."
+
+#: src/atbcmder/ui/main_window.py:913
+msgid "&Visit Double Commander Website"
+msgstr "&Bezoek de website van Double Commander"
+
+msgid "(No history yet)"
+msgstr "(Nog geen geschiedenis)"
+
+msgid "(No saved connections)"
+msgstr "(Geen opgeslagen verbindingen)"
+
+#: src/atbcmder/ui/multi_rename.py:300
+msgid "... and %d more errors."
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:192
+#: src/atbcmder/ui/split_link_dlg.py:352
+msgid "1.44 MB (Floppy)"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:193
+#: src/atbcmder/ui/split_link_dlg.py:353
+msgid "100 MB (ZIP Drive)"
+msgstr ""
+
+msgid "1:1"
+msgstr "1:1"
+
+#: src/atbcmder/ui/split_link_dlg.py:196
+#: src/atbcmder/ui/split_link_dlg.py:356
+msgid "4.7 GB (DVD)"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:194
+#: src/atbcmder/ui/split_link_dlg.py:354
+msgid "650 MB (CD)"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:195
+#: src/atbcmder/ui/split_link_dlg.py:355
+msgid "700 MB (CD)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:101
+msgid "7za/7z path:"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:271
+msgid "<b>Destination:</b> %s<br><br>"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:269
+msgid "<b>File already exists at the destination.</b><br><br>"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:270
+msgid "<b>Source:</b> %s<br>"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:34
+#: src/atbcmder/ui/dialogs.py:53
+msgid "A PySide6 dual-pane file manager for macOS."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:177
+msgid "About"
+msgstr "Over"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:181
+msgid "About Double Commander"
+msgstr ""
+
+msgid "About Double Commander Python"
+msgstr "Over Double Commander Python"
+
+#: src/atbcmder/ui/options/page_tabs.py:92
+msgid "Activate panel on tab click"
+msgstr ""
+
+msgid "Active Searches"
+msgstr "Actieve zoekopdrachten"
+
+msgid "Active search dialogs:\n\n"
+msgstr "Actieve zoekdialogen:\n\n"
+
+#: src/atbcmder/ui/file_panel.py:644
+msgid "Add Current Path to Bookmarks"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2788
+msgid "Add Plugin"
+msgstr "Invoegsel toevoegen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:51
+msgid "Add current dir to hotlist"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotlist.py:69
+msgid "Add target panel to hotlist entries"
+msgstr ""
+
+msgid "Add, edit, delete and connect to saved connections"
+msgstr ""
+"Toevoegen, bewerken, verwijderen en verbinden met opgeslagen ver"
+"bindingen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:274
+#: src/atbcmder/ui/options/page_plugins.py:91
+msgid "Add..."
+msgstr "Toevoegen..."
+
+#: src/atbcmder/ui/file_panel.py:669
+msgid "Added current path to bookmarks:\n%s"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:157
+#: src/atbcmder/ui/search_dlg.py:326
+msgid "Advanced Filters"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:285
+msgid "All Files (*)"
+msgstr ""
+
+msgid "All search dialogs closed"
+msgstr "Alle zoekdialogen gesloten"
+
+#: src/atbcmder/ui/options/page_tabs.py:89
+msgid "Always show tab bar"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:83
+msgid "Application Theme:"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:238
+#: src/atbcmder/ui/archive_dlg.py:415
+msgid "Archive Format:"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:197
+#: src/atbcmder/ui/archive_dlg.py:403
+msgid "Archive Parameters"
+msgstr ""
+
+msgid "Archive test FAILED for:\n%s"
+msgstr "Archieftest MISLUKT voor:\n%s"
+
+msgid "Archive test passed for:\n%s"
+msgstr "Archieftest geslaagd voor:\n%s"
+
+#: src/atbcmder/ui/archive_dlg.py:210
+#: src/atbcmder/ui/archive_dlg.py:406
+msgid "Archive to extract:"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:283
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1751
+msgid ""
+"Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
+"m(s)? Data cannot be recovered."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1563
+msgid "Are you sure you want to delete %d item(s)?"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:350
+msgid "Are you sure you want to synchronize the directories?"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:243
+#: src/atbcmder/ui/sync_dirs_dlg.py:412
+msgid "Asymmetric (Delete target if missing in source)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:154
+msgid "Auto-copy selection"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_quicksearch.py:81
+msgid "Auto-hide filter bar when empty"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:159
+msgid "Auto-rotate by EXIF"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:100
+msgid "Auto-tweak plugins on startup"
+msgstr ""
+
+msgid "Background"
+msgstr "Achtergrond"
+
+msgid "Bar Files (*.bar);;All Files (*)"
+msgstr "Bar-bestanden (*.bar);;Alle bestanden (*)"
+
+#: src/atbcmder/ui/options/page_editor.py:117
+msgid "Block indent:"
+msgstr ""
+
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+#: src/atbcmder/ui/main_window.py:675
+#: src/atbcmder/ui/options/page_hotkeys.py:103
+msgid "Brief view"
+msgstr "Korte weergave"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:173
+msgid "Browse network shares"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:35
+#: src/atbcmder/ui/dialogs.py:54
+msgid "Built using Python, PySide6, and modern Qt patterns."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:155
+msgid "Buttons bar configuration"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:858
+msgid "C&onfiguration"
+msgstr "&Instellingen"
+
+#: src/atbcmder/ui/checksum_dlg.py:109
+#: src/atbcmder/ui/checksum_dlg.py:261
+msgid "Calculate"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:433
+msgid "Calculate &Occupied Space"
+msgstr "Bereken in gebruik zijnde ruimte"
+
+#: src/atbcmder/ui/main_window.py:470
+msgid "Calculate Check&sum..."
+msgstr "Bereken checksum..."
+
+#: src/atbcmder/ui/options/page_hotkeys.py:31
+msgid "Calculate checksum"
+msgstr ""
+
+msgid "Calculation cancelled"
+msgstr "Berekening geannuleerd"
+
+#: src/atbcmder/ui/archive_dlg.py:358
+#: src/atbcmder/ui/dialogs.py:100
+#: src/atbcmder/ui/dialogs.py:127
+#: src/atbcmder/ui/dialogs.py:251
+#: src/atbcmder/ui/dialogs.py:282
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: src/atbcmder/ui/archive_dlg.py:68
+#: src/atbcmder/ui/archive_dlg.py:154
+#: src/atbcmder/ui/sync_dirs_dlg.py:200
+#: src/atbcmder/ui/split_link_dlg.py:65
+#: src/atbcmder/ui/split_link_dlg.py:130
+msgid "Cancelled."
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:215
+msgid "Cancelling... Please wait."
+msgstr ""
+
+msgid "Cannot load image:\n%s"
+msgstr "Kan afbeelding niet laden:\n%s"
+
+#: src/atbcmder/ui/archive_dlg.py:304
+msgid "Cannot preview: %s"
+msgstr ""
+
+msgid "Cannot test archive:\n%s\n\n%s"
+msgstr "Kan archief niet testen:\n%s\n\n%s"
+
+#: src/atbcmder/ui/multi_rename.py:114
+#: src/atbcmder/ui/multi_rename.py:325
+msgid "Case Conversion"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:100
+#: src/atbcmder/ui/multi_rename.py:324
+msgid "Case Sensitive"
+msgstr "Hoofdlettergevoelig"
+
+#: src/atbcmder/ui/options/page_quicksearch.py:76
+msgid "Case sensitive"
+msgstr "Hoofdlettergevoelig"
+
+#: src/atbcmder/ui/search_dlg.py:162
+#: src/atbcmder/ui/search_dlg.py:328
+msgid "Case sensitive content search"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_fileview.py:87
+msgid "Case sensitive sorting"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:161
+msgid "Center images"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:423
+msgid "Change &Attributes..."
+msgstr "Wijzig attributen..."
+
+#: src/atbcmder/ui/options/page_hotkeys.py:52
+msgid "Change directory"
+msgstr "Wijzig map"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:54
+msgid "Change to home directory"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:53
+msgid "Change to parent"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:55
+msgid "Change to root"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_language.py:46
+msgid "Changes apply immediately. Switch back anytime here."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:184
+msgid "Check for updates"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:73
+#: src/atbcmder/ui/checksum_dlg.py:255
+msgid "Checksum Calculator"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:174
+msgid "Checksum Files (*.%s)"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:187
+msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:180
+msgid "Checksum file saved successfully."
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:201
+#: src/atbcmder/ui/split_link_dlg.py:365
+msgid "Chunk Size Preset:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:79
+msgid "Clear all marks"
+msgstr ""
+
+#: src/atbcmder/ui/image_viewer.py:142
+#: src/atbcmder/ui/image_viewer.py:357
+#: src/atbcmder/ui/multi_rename.py:134
+#: src/atbcmder/ui/multi_rename.py:328
+msgid "Close"
+msgstr "Sluiten"
+
+#: src/atbcmder/ui/main_window.py:793
+msgid "Close &All Tabs"
+msgstr "Sluit alle tabbladen"
+
+#: src/atbcmder/ui/main_window.py:798
+msgid "Close Duplicate Tabs"
+msgstr "Sluit dubbele tabbladen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:127
+msgid "Close all tabs"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:128
+msgid "Close other tabs"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:126
+msgid "Close tab"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_tabs.py:93
+msgid "Close tab on double-click"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:146
+msgid "Colors configuration"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:104
+msgid "Columns view"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:465
+msgid "Com&bine Files..."
+msgstr "Combineer bestanden..."
+
+#: src/atbcmder/ui/split_link_dlg.py:155
+#: src/atbcmder/ui/split_link_dlg.py:346
+msgid "Combine Files"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:29
+msgid "Combine split files"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:311
+msgid "Combining files..."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:273
+msgid "Command"
+msgstr "Opdracht"
+
+msgid "Command Parameters (Debug)"
+msgstr "Opdrachtparameters (Foutopsporing)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:481
+msgid "Command:"
+msgstr "Opdracht:"
+
+#: src/atbcmder/ui/main_window.py:611
+msgid "Commands"
+msgstr "Opdrachten"
+
+msgid "Comment for %s:"
+msgstr "Opmerking voor %s:"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:272
+#: src/atbcmder/ui/sync_dirs_dlg.py:417
+msgid "Compare"
+msgstr "Vergelijken"
+
+msgid "Compare Contents"
+msgstr "Inhoud vergelijken"
+
+#: src/atbcmder/ui/main_window.py:605
+msgid "Compare Directories"
+msgstr "Vergelijk mappen"
+
+#: src/atbcmder/ui/main_window.py:438
+msgid "Compare by &Contents"
+msgstr "Vergelijk op inhoud"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:240
+#: src/atbcmder/ui/sync_dirs_dlg.py:410
+#: src/atbcmder/ui/options/page_hotkeys.py:35
+msgid "Compare by content"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:237
+#: src/atbcmder/ui/sync_dirs_dlg.py:409
+msgid "Compare subdirectories"
+msgstr ""
+
+msgid "Compare — %s ↔ %s"
+msgstr "Vergelijken — %s ↔ %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:52
+msgid "Comparing: %s"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:342
+msgid "Comparison finished. Found %d differences."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:108
+msgid "Compression"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:250
+#: src/atbcmder/ui/archive_dlg.py:417
+msgid "Compression Level:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:143
+msgid "Configuration / options"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:879
+msgid "Configuration of Archivers"
+msgstr "Instellingen van archiveringsprogramma's"
+
+#: src/atbcmder/ui/main_window.py:859
+msgid "Configuration of Directory Hotlist"
+msgstr "Instellingen van lijst van favoriete mappen"
+
+#: src/atbcmder/ui/main_window.py:864
+msgid "Configuration of Favorite Tabs"
+msgstr "Instelling van favoriete tabbladen"
+
+#: src/atbcmder/ui/main_window.py:869
+msgid "Configuration of File &Associations"
+msgstr "Instelling van bestandassociaties"
+
+#: src/atbcmder/ui/main_window.py:874
+msgid "Configuration of folder tabs"
+msgstr "Instellingen van maptabbladen"
+
+msgid "Configure Directory Hotlist..."
+msgstr "Mappenlijst configureren..."
+
+#: src/atbcmder/ui/options/page_plugins.py:93
+msgid "Configure..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1562
+msgid "Confirm Delete"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:230
+#: src/atbcmder/ui/dialogs.py:276
+msgid "Confirm File Overwrite"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:349
+msgid "Confirm Synchronization"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1750
+msgid "Confirm Wipe"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_tabs.py:90
+msgid "Confirm close all tabs"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_tabs.py:91
+msgid "Confirm close locked tabs"
+msgstr "Bevestig het sluiten van vergrendelde tabbladen"
+
+#: src/atbcmder/ui/options/page_general.py:76
+msgid "Confirm delete operations"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:77
+msgid "Confirm file overwrite conflicts"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:115
+#: src/atbcmder/ui/sync_dirs_dlg.py:338
+msgid "Conflict"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:162
+msgid "Connect to FTP"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:171
+msgid "Connect to Google Drive"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:167
+msgid "Connect to Samba share"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:169
+msgid "Connect to WebDAV"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:165
+msgid "Connect via SFTP"
+msgstr ""
+
+msgid "Connect without saving — enter host details directly"
+msgstr "Verbinden zonder op te slaan — hostgegevens direct invoeren"
+
+#: src/atbcmder/ui/multi_rename.py:124
+#: src/atbcmder/ui/multi_rename.py:326
+msgid "Convert Case:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:378
+#: src/atbcmder/ui/main_window.py:965
+#: src/atbcmder/ui/main_window.py:1535
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: src/atbcmder/ui/main_window.py:568
+msgid "Copy Filenames to Clipboard"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:573
+msgid "Copy Full Paths to Clipboard"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1903
+#: src/atbcmder/ui/main_window.py:1910
+msgid "Copy Progress"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:578
+msgid "Copy all shown &columns"
+msgstr "Kopieer alle getoonde kolommen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:86
+msgid "Copy filename to clipboard"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:87
+msgid "Copy full file path to clipboard"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:85
+msgid "Copy full names to clipboard"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:190
+msgid "Copy full path to clipboard"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:88
+msgid "Copy marked names"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:84
+msgid "Copy names to clipboard"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:18
+msgid "Copy selected files"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:135
+msgid "Copy tab to other panel"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:335
+msgid "Copy to Left"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:331
+msgid "Copy to Right"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:188
+msgid "Copy without confirmation"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:79
+msgid "Copy/Move Buffer Size:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1699
+msgid "Could not create link for %s:\n%s"
+msgstr ""
+
+#: src/atbcmder/ui/viewer.py:85
+#: src/atbcmder/ui/editor.py:82
+msgid "Could not load file:\n%s"
+msgstr ""
+
+#: src/atbcmder/ui/properties_dlg.py:50
+msgid "Could not read properties:\n%s"
+msgstr ""
+
+#: src/atbcmder/ui/editor.py:95
+msgid "Could not save file:\n%s"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:59
+#: src/atbcmder/ui/multi_rename.py:318
+msgid "Counter Settings"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:417
+msgid "Create &Hard Link..."
+msgstr "Maak harde koppeling..."
+
+#: src/atbcmder/ui/main_window.py:388
+#: src/atbcmder/ui/main_window.py:1606
+msgid "Create Directory"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:412
+msgid "Create Symbolic &Link..."
+msgstr "Maak symbolische koppeling..."
+
+#: src/atbcmder/ui/archive_dlg.py:230
+#: src/atbcmder/ui/archive_dlg.py:413
+msgid "Create archive file:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:22
+msgid "Create directory"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:24
+msgid "Create hard link"
+msgstr "Maak harde koppeling"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:23
+msgid "Create symbolic link"
+msgstr "Maak symbolische koppeling"
+
+#: src/atbcmder/ui/split_link_dlg.py:197
+#: src/atbcmder/ui/split_link_dlg.py:357
+msgid "Custom Size..."
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:209
+#: src/atbcmder/ui/split_link_dlg.py:366
+msgid "Custom Size:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:156
+msgid "Custom columns configuration"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_fileview.py:94
+msgid "Date/Time Format"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:97
+msgid "Default Archive Format"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:84
+msgid "Default Font Size:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:109
+msgid "Default compression level:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:98
+msgid "Default format:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:393
+#: src/atbcmder/ui/main_window.py:977
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: src/atbcmder/ui/main_window.py:1572
+msgid "Delete Progress"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:334
+msgid "Delete from Right"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:21
+msgid "Delete selected files"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2674
+#: src/atbcmder/ui/options/page_hotkeys.py:273
+msgid "Description"
+msgstr "Beschrijving"
+
+#: src/atbcmder/ui/main_window.py:503
+msgid "Deselect All"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:3052
+msgid "Deselect Group"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:520
+msgid "Deselect Group (Wildcard)..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:532
+msgid "Deselect Matching Extension"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:66
+msgid "Deselect all"
+msgstr ""
+
+msgid "Details"
+msgstr "Details"
+
+#: src/atbcmder/ui/options/page_quicksearch.py:77
+msgid "Diacritics sensitive"
+msgstr ""
+
+msgid "Difference %d of %d"
+msgstr "Verschil %d van %d"
+
+#: src/atbcmder/ui/multi_rename.py:79
+#: src/atbcmder/ui/multi_rename.py:321
+msgid "Digits:"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:117
+msgid "Dir/File Conflict"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:38
+#: src/atbcmder/ui/multi_rename.py:313
+msgid "Directory"
+msgstr "Map"
+
+#: src/atbcmder/ui/main_window.py:618
+msgid "Directory &Hotlist"
+msgstr "Favorietenlijst voor mappen"
+
+#: src/atbcmder/ui/file_panel.py:509
+msgid "Directory Bookmarks / Hotlist"
+msgstr ""
+
+msgid "Directory History (Alt+Down)"
+msgstr "Mappengeschiedenis (Alt+Omlaag)"
+
+#: src/atbcmder/ui/options/page_hotlist.py:14
+msgid "Directory Hotlist"
+msgstr "Lijst met favoriete mappen"
+
+#: src/atbcmder/ui/options/page_hotlist.py:68
+msgid "Directory Hotlist Options"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:159
+msgid "Directory hotlist configuration"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:163
+msgid "Disconnect FTP"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:172
+msgid "Disconnect Google Drive"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:166
+msgid "Disconnect SFTP"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:168
+msgid "Disconnect Samba"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:170
+msgid "Disconnect WebDAV"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:194
+msgid "Disk benchmark"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:63
+#: src/atbcmder/ui/main_window.py:317
+#: src/atbcmder/ui/dialogs.py:27
+#: src/atbcmder/ui/dialogs.py:51
+msgid "Double Commander (Python Edition)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_tabs.py:100
+msgid "Double-click action:"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:175
+msgid "ETA: %s"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:177
+msgid "ETA: --"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:89
+#: src/atbcmder/ui/dialogs.py:122
+msgid "ETA: N/A"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:373
+#: src/atbcmder/ui/main_window.py:958
+msgid "Edit"
+msgstr "Bewerken"
+
+#: src/atbcmder/ui/editor.py:24
+#: src/atbcmder/ui/editor.py:93
+#: src/atbcmder/ui/editor.py:145
+msgid "Edit - %s"
+msgstr ""
+
+#: src/atbcmder/ui/editor.py:103
+#: src/atbcmder/ui/editor.py:143
+msgid "Edit - %s*"
+msgstr ""
+
+msgid "Edit Comment"
+msgstr "Opmerking bewerken"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:479
+msgid "Edit Hotkey"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:17
+msgid "Edit file"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:275
+msgid "Edit..."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:16
+msgid "Editor"
+msgstr "Bewerker"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:151
+msgid "Editor configuration"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:90
+msgid "Enabled"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:110
+msgid "Encrypt archive header"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1430
+msgid "Enter Spotlight query:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1919
+msgid "Enter filename:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1606
+msgid "Enter folder name:"
+msgstr ""
+
+msgid "Enter name for tab set:"
+msgstr "Voer naam in voor tabbladgroep:"
+
+#: src/atbcmder/ui/main_window.py:1469
+msgid "Enter name of new file:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1322
+msgid "Enter new tab name:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:126
+msgid "Enter shell command here..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:3047
+#: src/atbcmder/ui/main_window.py:3052
+msgid "Enter wildcard pattern (e.g. *.txt):"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:104
+msgid "Equal"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:523
+msgid "Equal to Opposite Panel Path"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1611
+#: src/atbcmder/ui/main_window.py:1636
+#: src/atbcmder/ui/viewer.py:85
+#: src/atbcmder/ui/editor.py:82
+#: src/atbcmder/ui/editor.py:95
+#: src/atbcmder/ui/properties_dlg.py:50
+msgid "Error"
+msgstr "Fout"
+
+#: src/atbcmder/ui/properties_dlg.py:214
+msgid "Error Applying Permissions"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1699
+msgid "Error Creating %s"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:200
+msgid "Error Reading File"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:3172
+msgid "Error Running Command"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:182
+msgid "Error Saving File"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:58
+msgid "Exchange left/right panels"
+msgstr ""
+
+#: src/atbcmder/ui/properties_dlg.py:88
+#: src/atbcmder/ui/properties_dlg.py:99
+#: src/atbcmder/ui/properties_dlg.py:110
+#: src/atbcmder/ui/properties_dlg.py:230
+#: src/atbcmder/ui/properties_dlg.py:233
+#: src/atbcmder/ui/properties_dlg.py:236
+msgid "Execute"
+msgstr "Uitvoeren"
+
+#: src/atbcmder/ui/main_window.py:490
+msgid "Exit"
+msgstr "Afsluiten"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:186
+msgid "Exit application"
+msgstr ""
+
+#: src/atbcmder/core/fs_model.py:51
+msgid "Ext"
+msgstr "Ext"
+
+#: src/atbcmder/ui/multi_rename.py:54
+msgid "Extension Template:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:100
+msgid "External Archive Programs"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:106
+msgid "External Editor"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:139
+msgid "External Viewer"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:190
+#: src/atbcmder/ui/archive_dlg.py:402
+msgid "Extract Files"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:27
+msgid "Extract files from archive"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:219
+#: src/atbcmder/ui/archive_dlg.py:408
+msgid "Extract to directory:"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:330
+msgid "Extracting archive..."
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:156
+msgid "Extraction completed successfully."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:841
+msgid "F&avorites"
+msgstr "Favorieten"
+
+#: src/atbcmder/ui/main_window.py:993
+msgid "F10 Exit"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:986
+msgid "F3 View"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:987
+msgid "F4 Edit"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:988
+msgid "F5 Copy"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:989
+msgid "F6 Move"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:990
+msgid "F7 Mkdir"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:991
+msgid "F8 Delete"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:992
+msgid "F9 Refresh"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:388
+#: src/atbcmder/ui/sync_dirs_dlg.py:385
+#: src/atbcmder/ui/split_link_dlg.py:326
+msgid "Failed"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:247
+#: src/atbcmder/ui/archive_dlg.py:422
+msgid "Fast"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2822
+#: src/atbcmder/ui/main_window.py:2826
+msgid "Favorite Tabs"
+msgstr "Favoriete tabbladen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:160
+msgid "Favorites configuration"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:366
+msgid "File"
+msgstr "Bestand"
+
+msgid "File '%s' not found in opposite panel."
+msgstr "Bestand '%s' niet gevonden in het tegenoverliggende paneel."
+
+#: src/atbcmder/ui/archive_dlg.py:350
+msgid "File Conflict"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:71
+msgid "File Lists"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:49
+msgid "File Name Template:"
+msgstr ""
+
+msgid "File Properties / Attributes"
+msgstr "Bestandseigenschappen / Attributen"
+
+#: src/atbcmder/ui/options/page_fileview.py:14
+msgid "File Views"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:351
+msgid "File already exists: %s"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:157
+msgid "File associations"
+msgstr "Bestandassociaties"
+
+#: src/atbcmder/ui/search_dlg.py:151
+#: src/atbcmder/ui/search_dlg.py:325
+msgid "File names pattern:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:158
+msgid "File operations settings"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:185
+#: src/atbcmder/ui/search_dlg.py:332
+msgid "File size:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotlist.py:74
+#: src/atbcmder/ui/options/page_plugins.py:98
+msgid "Filename style:"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:163
+#: src/atbcmder/ui/split_link_dlg.py:347
+msgid "Files"
+msgstr "Bestanden"
+
+msgid "Files are identical"
+msgstr "Bestanden zijn identiek"
+
+msgid "Filter commands..."
+msgstr "Opdrachten filteren..."
+
+#: src/atbcmder/ui/multi_rename.py:90
+#: src/atbcmder/ui/multi_rename.py:322
+msgid "Find & Replace"
+msgstr ""
+
+msgid "Find Files"
+msgstr "Bestanden zoeken"
+
+#: src/atbcmder/ui/viewer.py:32
+#: src/atbcmder/ui/viewer.py:59
+#: src/atbcmder/ui/editor.py:38
+#: src/atbcmder/ui/editor.py:148
+msgid "Find Next"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:161
+#: src/atbcmder/ui/search_dlg.py:327
+msgid "Find text inside files..."
+msgstr ""
+
+#: src/atbcmder/ui/viewer.py:29
+#: src/atbcmder/ui/viewer.py:58
+#: src/atbcmder/ui/editor.py:35
+#: src/atbcmder/ui/editor.py:147
+msgid "Find text..."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:119
+msgid "Find word at cursor"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:103
+msgid "Find:"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:121
+msgid "First letter uppercase"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:94
+msgid "First split file must end with .001 extension."
+msgstr ""
+
+msgid "Fit"
+msgstr "Passend"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:61
+msgid "Focus command line"
+msgstr "Stel scherp op opdrachtregel"
+
+#: src/atbcmder/ui/options/page_tabs.py:14
+msgid "Folder Tabs"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_fileview.py:90
+msgid "Folder sort mode:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:97
+msgid "Folders first"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:148
+#: src/atbcmder/ui/options/page_editor.py:114
+msgid "Font size:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:147
+#: src/atbcmder/ui/options/page_editor.py:113
+msgid "Font:"
+msgstr "Lettertype:"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:147
+msgid "Fonts configuration"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_fileview.py:97
+msgid ""
+"Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
+" %H=hour, %M=minute, %S=second"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:281
+msgid "Found %d item(s)..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:680
+msgid "Full"
+msgstr "Volledig"
+
+#: src/atbcmder/ui/properties_dlg.py:39
+#: src/atbcmder/ui/properties_dlg.py:219
+msgid "Full Path:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotlist.py:70
+msgid "Fully expand hotlist tree on open"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:137
+#: src/atbcmder/ui/search_dlg.py:322
+#: src/atbcmder/ui/options/page_fileview.py:15
+#: src/atbcmder/ui/options/page_language.py:15
+#: src/atbcmder/ui/options/base_page.py:14
+#: src/atbcmder/ui/options/page_quicksearch.py:16
+#: src/atbcmder/ui/options/page_hotlist.py:15
+#: src/atbcmder/ui/options/page_general.py:12
+#: src/atbcmder/ui/options/page_tabs.py:15
+msgid "General"
+msgstr "Algemeen"
+
+#: src/atbcmder/ui/options/page_general.py:82
+msgid "General Layout"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:97
+msgid "General Plugin Settings"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:222
+#: src/atbcmder/ui/search_dlg.py:337
+msgid "Go To File"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:495
+msgid "Go to Home Directory"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:488
+msgid "Go to Parent Directory"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:502
+msgid "Go to Root Directory"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:42
+msgid "Go to first file"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:41
+msgid "Go to home directory"
+msgstr "Ga naar persoonlijke map"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:43
+msgid "Go to last file"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:47
+msgid "Go to next drive"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:44
+msgid "Go to next file"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:39
+msgid "Go to parent directory"
+msgstr "Ga naar bovenliggende map"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:48
+msgid "Go to previous drive"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:45
+msgid "Go to previous file"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:40
+msgid "Go to root directory"
+msgstr "Ga naar rootmap"
+
+#: src/atbcmder/ui/properties_dlg.py:95
+#: src/atbcmder/ui/properties_dlg.py:226
+msgid "Group"
+msgstr "Groep"
+
+#: src/atbcmder/ui/main_window.py:1688
+msgid "Hard Link"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:87
+#: src/atbcmder/ui/checksum_dlg.py:258
+msgid "Hash Algorithm:"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:166
+msgid "Hashing cancelled."
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:158
+msgid "Hashing completed."
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:149
+msgid "Hashing: %s"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:178
+msgid "Help contents"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:179
+msgid "Help index"
+msgstr ""
+
+msgid "Help — Double Commander (Python Edition)"
+msgstr "Hulp — Double Commander (Python-editie)"
+
+msgid "Hex View"
+msgstr "Hexadecimale weergave"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:271
+msgid "Hotkey Context:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:144
+msgid "Hotkey configuration"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:204
+msgid "Hotkeys"
+msgstr "Sneltoetsen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:154
+msgid "Icons configuration"
+msgstr ""
+
+msgid "Ignore &blank lines"
+msgstr "Lege regels negeren (&B)"
+
+msgid "Ignore &case"
+msgstr "Hoofdletters negeren (&C)"
+
+msgid "Ignore &whitespace"
+msgstr "Spaties negeren (&W)"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:241
+#: src/atbcmder/ui/sync_dirs_dlg.py:411
+msgid "Ignore date"
+msgstr ""
+
+msgid "Image View — %s"
+msgstr "Afbeelding weergeven — %s"
+
+#: src/atbcmder/ui/options/page_viewer.py:156
+msgid "Image Viewing"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:78
+#: src/atbcmder/ui/dialogs.py:120
+msgid "Initializing..."
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:172
+#: src/atbcmder/ui/split_link_dlg.py:348
+msgid "Input File:"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:36
+#: src/atbcmder/ui/dialogs.py:55
+msgid "Inspired by Double Commander / Total Commander."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:112
+msgid "Internal Editor"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:146
+msgid "Internal Viewer"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:508
+msgid "Invert Selection"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:67
+msgid "Invert selection"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_quicksearch.py:78
+msgid "Items to search:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:144
+msgid "Keep terminal open"
+msgstr ""
+
+msgid "Keyboard Shortcuts"
+msgstr "Sneltoetsen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:180
+msgid "Keyboard shortcuts help"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_language.py:44
+#: src/atbcmder/ui/options/page_language.py:14
+msgid "Language"
+msgstr "Taal"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:148
+msgid "Language selection"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_language.py:45
+msgid "Language:"
+msgstr ""
+
+#: src/atbcmder/ui/properties_dlg.py:59
+#: src/atbcmder/ui/properties_dlg.py:222
+msgid "Last Accessed:"
+msgstr ""
+
+#: src/atbcmder/ui/properties_dlg.py:58
+#: src/atbcmder/ui/properties_dlg.py:221
+msgid "Last Modified:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:149
+msgid "Layout configuration"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:227
+#: src/atbcmder/ui/sync_dirs_dlg.py:406
+msgid "Left Directory: <b>%s</b>"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:111
+msgid "Left is newer"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:152
+msgid "Left margin:"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:136
+msgid "Left missing"
+msgstr ""
+
+msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
+msgstr "Links: %d regels  |  Rechts: %d regels  |  %d verschillen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:102
+msgid "List view"
+msgstr ""
+
+msgid "Load Favorite Tabs"
+msgstr "Favoriete tabbladen laden"
+
+msgid "Load List File"
+msgstr "Lijstbestand laden"
+
+#: src/atbcmder/ui/main_window.py:560
+msgid "Load Selection from Clipboard"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1797
+msgid "Load Selection from File"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:555
+msgid "Load Selection from File..."
+msgstr ""
+
+msgid "Load Tabs"
+msgstr "Tabbladen laden"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:134
+msgid "Load saved tab"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:830
+msgid "Load tabs from Favorite Tabs"
+msgstr "Laad tabbladen van favoriete tabbladen"
+
+msgid "Log File"
+msgstr "Logbestand"
+
+msgid "Log file cleared"
+msgstr "Logbestand gewist"
+
+msgid "Log file does not exist yet."
+msgstr "Logbestand bestaat nog niet."
+
+msgid "Log file does not exist."
+msgstr "Logbestand bestaat niet."
+
+msgid "Log window cleared"
+msgstr "Logvenster gewist"
+
+#: src/atbcmder/ui/options/page_fileview.py:95
+msgid "Long datetime format:"
+msgstr ""
+
+msgid "Manage Connections..."
+msgstr "Verbindingen beheren..."
+
+msgid "Map Network Drive"
+msgstr "Netwerkverbinding maken"
+
+#: src/atbcmder/ui/main_window.py:496
+msgid "Mark"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:76
+msgid "Mark all files"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:70
+msgid "Mark all with same extension"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:72
+msgid "Mark all with same name"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:80
+msgid "Mark by attributes"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:81
+msgid "Mark by content"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:82
+msgid "Mark by date"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:83
+msgid "Mark by size"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:68
+msgid "Mark group"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:74
+msgid "Mark group by pattern"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_quicksearch.py:74
+msgid "Match beginning of filename"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_quicksearch.py:75
+msgid "Match ending of filename"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:180
+#: src/atbcmder/ui/search_dlg.py:331
+msgid "Max size (0=unlimited):"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_tabs.py:98
+msgid "Max tab name length:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:151
+msgid "Max text width:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:120
+msgid "Maximize panel"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:121
+msgid "Maximize window"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:248
+#: src/atbcmder/ui/archive_dlg.py:423
+msgid "Maximum"
+msgstr ""
+
+#: src/atbcmder/ui/properties_dlg.py:34
+#: src/atbcmder/ui/properties_dlg.py:218
+msgid "Metadata"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:179
+#: src/atbcmder/ui/search_dlg.py:330
+msgid "Min size:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:122
+msgid "Minimize window"
+msgstr "Minimaliseer venster"
+
+#: src/atbcmder/core/fs_model.py:53
+msgid "Modified"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:192
+#: src/atbcmder/ui/search_dlg.py:333
+msgid "Modified within last:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:383
+#: src/atbcmder/ui/main_window.py:970
+#: src/atbcmder/ui/main_window.py:1535
+msgid "Move"
+msgstr "Verplaatsen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:19
+msgid "Move selected files"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:131
+msgid "Move tab to left"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:136
+msgid "Move tab to other panel"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:132
+msgid "Move tab to right"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:189
+msgid "Move without confirmation"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:443
+msgid "Multi-&Rename Tool"
+msgstr "Gereedschap voor meervoudig hernoemen"
+
+#: src/atbcmder/ui/main_window.py:2970
+msgid "Multi-Rename"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:29
+#: src/atbcmder/ui/multi_rename.py:311
+msgid "Multi-Rename Tool"
+msgstr "Meervoudig hernoemen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:30
+msgid "Multi-rename tool"
+msgstr ""
+
+#: src/atbcmder/core/fs_model.py:50
+#: src/atbcmder/ui/options/page_plugins.py:90
+msgid "Name"
+msgstr "Naam"
+
+#: src/atbcmder/ui/options/page_fileview.py:88
+msgid "Natural (numeric) sorting"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:46
+msgid "Navigate up"
+msgstr ""
+
+msgid "Navigation History"
+msgstr "Navigatiegeschiedenis"
+
+#: src/atbcmder/ui/main_window.py:759
+msgid "Network &Disconnect"
+msgstr "Netwerk verbreken"
+
+msgid "Network Disconnect"
+msgstr "Netwerkverbinding verbreken"
+
+msgid "Network VFS"
+msgstr "Netwerk-VFS"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:174
+msgid "Network connect (general)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:175
+msgid "Network disconnect (general)"
+msgstr ""
+
+msgid "Network disconnect is not yet implemented."
+msgstr "Netwerkverbinding verbreken is nog niet geïmplementeerd."
+
+msgid "Network drive mapping is not yet implemented on this platform."
+msgstr ""
+"Netwerkverbinding maken is op dit platform nog niet geïmplemente"
+"erd."
+
+msgid "New Directory"
+msgstr "Nieuwe map"
+
+msgid "New File"
+msgstr "Nieuw bestand"
+
+#: src/atbcmder/ui/multi_rename.py:38
+#: src/atbcmder/ui/multi_rename.py:313
+msgid "New Name"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_fileview.py:91
+msgid "New files position:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:125
+msgid "New tab"
+msgstr ""
+
+#: src/atbcmder/ui/image_viewer.py:117
+#: src/atbcmder/ui/image_viewer.py:355
+msgid "Next"
+msgstr "Volgende"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:129
+msgid "Next tab"
+msgstr ""
+
+msgid "Next →"
+msgstr "Volgende →"
+
+msgid "No VFS plugins available"
+msgstr "Geen VFS-plug-ins beschikbaar"
+
+msgid "No active search dialogs."
+msgstr "Geen actieve zoekdialogen."
+
+#: src/atbcmder/ui/multi_rename.py:118
+msgid "No change"
+msgstr ""
+
+msgid "No differences"
+msgstr "Geen verschillen"
+
+msgid "No differences found"
+msgstr "Geen verschillen gevonden"
+
+msgid "No directories to calculate"
+msgstr "Geen mappen om te berekenen"
+
+#: src/atbcmder/ui/split_link_dlg.py:110
+msgid "No matching split parts found."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1439
+msgid "No results found."
+msgstr ""
+
+msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
+msgstr ""
+"Geen opgeslagen tabbladgroepen gevonden. Gebruik eerst Tabbladen"
+" > Favoriete tabbladen opslaan."
+
+#: src/atbcmder/ui/options/page_hotkeys.py:99
+msgid "No sorting"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:245
+#: src/atbcmder/ui/archive_dlg.py:420
+msgid "Normal (Deflated)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1425
+msgid "Not Available"
+msgstr ""
+
+msgid "OK"
+msgstr "OK"
+
+#: src/atbcmder/ui/properties_dlg.py:75
+#: src/atbcmder/ui/properties_dlg.py:224
+msgid "Octal Mode:"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:38
+#: src/atbcmder/ui/multi_rename.py:313
+msgid "Old Name"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:783
+msgid "Open &Folder in a New Tab"
+msgstr "Open map in een nieuw tabblad"
+
+#: src/atbcmder/ui/checksum_dlg.py:187
+msgid "Open Checksum File"
+msgstr ""
+
+msgid "Open Toolbar File"
+msgstr "Bar-bestand openen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:57
+msgid "Open drive"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:38
+msgid "Open file/folder"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:63
+msgid "Open path from history"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2540
+#: src/atbcmder/ui/sync_dirs_dlg.py:257
+#: src/atbcmder/ui/sync_dirs_dlg.py:414
+#: src/atbcmder/ui/split_link_dlg.py:152
+#: src/atbcmder/ui/split_link_dlg.py:344
+msgid "Operation"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1590
+msgid "Operation Failed"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:389
+#: src/atbcmder/ui/split_link_dlg.py:327
+msgid "Operation failed."
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:395
+#: src/atbcmder/ui/split_link_dlg.py:336
+msgid "Operation stopped by user."
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:398
+msgid "Operation stopped."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:75
+msgid "Operations & Confirmations"
+msgstr ""
+
+msgid "Operations Viewer"
+msgstr "Bewerkingenweergave"
+
+#: src/atbcmder/ui/properties_dlg.py:106
+#: src/atbcmder/ui/properties_dlg.py:227
+msgid "Others"
+msgstr "Overige"
+
+#: src/atbcmder/ui/split_link_dlg.py:181
+#: src/atbcmder/ui/split_link_dlg.py:349
+msgid "Output Destination:"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:354
+#: src/atbcmder/ui/dialogs.py:247
+#: src/atbcmder/ui/dialogs.py:278
+msgid "Overwrite"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:356
+#: src/atbcmder/ui/dialogs.py:248
+#: src/atbcmder/ui/dialogs.py:279
+msgid "Overwrite All"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:112
+msgid "Overwrite on extract by default"
+msgstr ""
+
+#: src/atbcmder/ui/properties_dlg.py:84
+#: src/atbcmder/ui/properties_dlg.py:225
+#: src/atbcmder/core/fs_model.py:55
+msgid "Owner"
+msgstr "Eigenaar"
+
+#: src/atbcmder/ui/archive_dlg.py:190
+#: src/atbcmder/ui/archive_dlg.py:402
+msgid "Pack Files"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:26
+msgid "Pack files into archive"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:18
+msgid "Packer"
+msgstr "Inpakker"
+
+#: src/atbcmder/ui/archive_dlg.py:336
+msgid "Packing files..."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:142
+#: src/atbcmder/ui/options/page_editor.py:109
+msgid "Parameters:"
+msgstr "Parameters:"
+
+#: src/atbcmder/ui/options/page_plugins.py:90
+msgid "Path"
+msgstr "Pad"
+
+msgid "Path already in bookmarks."
+msgstr "Pad staat al in bladwijzers."
+
+#: src/atbcmder/ui/options/page_hotlist.py:75
+#: src/atbcmder/ui/options/page_plugins.py:99
+msgid "Path relative to:"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:97
+#: src/atbcmder/ui/dialogs.py:124
+#: src/atbcmder/ui/dialogs.py:202
+msgid "Pause"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:208
+msgid "Paused."
+msgstr ""
+
+msgid "Permissions"
+msgstr "Rechten"
+
+#: src/atbcmder/ui/properties_dlg.py:67
+#: src/atbcmder/ui/properties_dlg.py:223
+msgid "Permissions (UNIX)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2970
+msgid "Please select files to rename first."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:17
+msgid "Plugins"
+msgstr "Invoegtoepassingen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:150
+msgid "Plugins configuration"
+msgstr ""
+
+msgid "Preferences"
+msgstr "Voorkeuren"
+
+#: src/atbcmder/ui/main_window.py:896
+msgid "Preferences..."
+msgstr ""
+
+msgid "Prev"
+msgstr "Vorige"
+
+#: src/atbcmder/ui/archive_dlg.py:223
+#: src/atbcmder/ui/archive_dlg.py:410
+msgid "Preview Contents:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:130
+msgid "Previous tab"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:90
+msgid "Priority"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:375
+#: src/atbcmder/ui/dialogs.py:136
+#: src/atbcmder/ui/dialogs.py:154
+msgid "Processing: %s"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:141
+#: src/atbcmder/ui/options/page_editor.py:108
+msgid "Program path:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:18
+#: src/atbcmder/ui/options/page_packer.py:19
+msgid "Programs"
+msgstr ""
+
+#: src/atbcmder/ui/properties_dlg.py:28
+#: src/atbcmder/ui/properties_dlg.py:217
+msgid "Properties - %s"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:33
+msgid "Properties / attributes"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:164
+msgid "Quick FTP connect"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_quicksearch.py:80
+msgid "Quick Filter"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_quicksearch.py:73
+msgid "Quick Search"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_quicksearch.py:15
+msgid "Quick Search/Filter"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:141
+msgid "Quick filter"
+msgstr "Snelfilter"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:191
+msgid "Quick options"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:140
+msgid "Quick search"
+msgstr "Snel zoeken"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:107
+msgid "Quick view (preview)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:734
+msgid "Re&verse Order"
+msgstr "Keer volgorde om"
+
+#: src/atbcmder/ui/properties_dlg.py:86
+#: src/atbcmder/ui/properties_dlg.py:97
+#: src/atbcmder/ui/properties_dlg.py:108
+#: src/atbcmder/ui/properties_dlg.py:228
+#: src/atbcmder/ui/properties_dlg.py:231
+#: src/atbcmder/ui/properties_dlg.py:234
+msgid "Read"
+msgstr "Lezen"
+
+msgid "Read-only archive VFS"
+msgstr "Alleen-lezen archief-VFS"
+
+msgid "Ready"
+msgstr "Gereed"
+
+#: src/atbcmder/ui/checksum_dlg.py:102
+#: src/atbcmder/ui/checksum_dlg.py:259
+#: src/atbcmder/ui/archive_dlg.py:258
+#: src/atbcmder/ui/archive_dlg.py:427
+#: src/atbcmder/ui/search_dlg.py:210
+#: src/atbcmder/ui/search_dlg.py:334
+#: src/atbcmder/ui/sync_dirs_dlg.py:265
+#: src/atbcmder/ui/sync_dirs_dlg.py:386
+#: src/atbcmder/ui/sync_dirs_dlg.py:416
+#: src/atbcmder/ui/split_link_dlg.py:217
+#: src/atbcmder/ui/split_link_dlg.py:367
+msgid "Ready."
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:257
+#: src/atbcmder/ui/sync_dirs_dlg.py:414
+msgid "Reason"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:187
+msgid "Refresh panel"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:257
+#: src/atbcmder/ui/sync_dirs_dlg.py:414
+msgid "Relative Path"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:852
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Herlaad de laatst geladen favoriete tabbladen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:276
+#: src/atbcmder/ui/options/page_plugins.py:92
+msgid "Remove"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:399
+#: src/atbcmder/ui/main_window.py:404
+msgid "Rename"
+msgstr "Hernoemen"
+
+#: src/atbcmder/ui/main_window.py:1628
+msgid "Rename '%s' to:"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:301
+msgid "Rename Errors"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1627
+msgid "Rename File"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1322
+msgid "Rename Tab"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:43
+#: src/atbcmder/ui/multi_rename.py:315
+msgid "Rename Templates"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:20
+msgid "Rename selected file"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:111
+msgid "Repeat password when packing"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:104
+msgid "Replace with:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:847
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Sla opnieuw op, op de laatst geladen favoriete tabbladen"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:277
+msgid "Reset Defaults"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:545
+msgid "Restore Selection"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:123
+msgid "Restore window"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:126
+#: src/atbcmder/ui/dialogs.py:207
+msgid "Resume"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:203
+msgid "Resuming... Please wait."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_tabs.py:94
+msgid "Reuse existing tab when possible"
+msgstr "Hergebruik bestaand tabblad wanneer mogelijk"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:100
+msgid "Reverse sort order"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:228
+#: src/atbcmder/ui/sync_dirs_dlg.py:407
+msgid "Right Directory: <b>%s</b>"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:113
+msgid "Right is newer"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:116
+msgid "Right margin:"
+msgstr "Rechterkantlijn:"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:127
+msgid "Right missing"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:629
+msgid "Run &Terminal"
+msgstr "Start terminalvenster"
+
+#: src/atbcmder/ui/options/page_viewer.py:143
+#: src/atbcmder/ui/options/page_editor.py:110
+msgid "Run in terminal"
+msgstr "Voer uit in terminalvenster"
+
+msgid "SMB VFS"
+msgstr "SMB-VFS"
+
+#: src/atbcmder/ui/editor.py:31
+#: src/atbcmder/ui/editor.py:146
+msgid "Save"
+msgstr "Opslaan"
+
+#: src/atbcmder/ui/archive_dlg.py:285
+msgid "Save Archive"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:174
+msgid "Save Checksums"
+msgstr ""
+
+msgid "Save Favorite Tabs"
+msgstr "Favoriete tabbladen opslaan"
+
+#: src/atbcmder/ui/main_window.py:885
+msgid "Save Position"
+msgstr "Positie opslaan"
+
+#: src/atbcmder/ui/main_window.py:540
+msgid "Save Selection"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1789
+msgid "Save Selection to File"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:550
+msgid "Save Selection to File..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:890
+msgid "Save Settings"
+msgstr "Sla instellingen op"
+
+msgid "Save Tabs"
+msgstr "Tabbladen opslaan"
+
+#: src/atbcmder/ui/main_window.py:825
+#: src/atbcmder/ui/main_window.py:842
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Sla huidige tabbladen op naar nieuwe favoriete tabbladen"
+
+#: src/atbcmder/ui/options/page_quicksearch.py:82
+msgid "Save session modifications"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:133
+msgid "Save tab"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:114
+#: src/atbcmder/ui/checksum_dlg.py:264
+msgid "Save to File"
+msgstr ""
+
+msgid "Saved tab sets:\n\n"
+msgstr "Opgeslagen tabbladgroepen:\n\n"
+
+#: src/atbcmder/ui/search_dlg.py:59
+msgid "Scanning: %s"
+msgstr ""
+
+#: src/atbcmder/ui/viewer.py:103
+#: src/atbcmder/ui/editor.py:116
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Search Configuration"
+msgstr "Zoekconfiguratie"
+
+msgid "Search configuration is available via the search dialog options."
+msgstr "Zoekconfiguratie is beschikbaar via de opties van de zoekdialoog."
+
+#: src/atbcmder/ui/search_dlg.py:296
+msgid "Search finished. %d %s found."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:138
+msgid "Search for files"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:167
+#: src/atbcmder/ui/search_dlg.py:329
+msgid "Search for text:"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:146
+#: src/atbcmder/ui/search_dlg.py:324
+msgid "Search in directory:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:139
+msgid "Search in files"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:292
+msgid "Search stopped. %d %s found."
+msgstr ""
+
+#: src/atbcmder/ui/viewer.py:38
+#: src/atbcmder/ui/viewer.py:61
+#: src/atbcmder/ui/editor.py:41
+#: src/atbcmder/ui/editor.py:149
+msgid "Search:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:483
+msgid "Secure Delete (Wipe)..."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:25
+msgid "Securely delete (wipe)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:498
+msgid "Select All"
+msgstr "Selecteer alles"
+
+msgid "Select All with Same &Name"
+msgstr "Alles met dezelfde &naam selecteren"
+
+msgid "Select All with Same Name and E&xtension"
+msgstr "Alles met dezelfde naam en &extensie selecteren"
+
+#: src/atbcmder/ui/archive_dlg.py:283
+msgid "Select Archive"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:261
+msgid "Select Combined Destination"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:307
+msgid "Select Destination Directory"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:3047
+msgid "Select Group"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:515
+msgid "Select Group (Wildcard)..."
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:248
+msgid "Select Input File"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:527
+msgid "Select Matching Extension"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:257
+msgid "Select Output Directory"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:238
+msgid "Select Search Start Directory"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:65
+msgid "Select all"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:131
+msgid "Select executable"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:164
+msgid "Select program"
+msgstr ""
+
+msgid "Select tab set:"
+msgstr "Selecteer tabbladgroep:"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:34
+msgid "Set file date/time"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:80
+#: src/atbcmder/ui/checksum_dlg.py:257
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Settings saved"
+msgstr "Instellingen opgeslagen"
+
+#: src/atbcmder/ui/main_window.py:646
+msgid "Sho&w Occupied Space"
+msgstr "Toon in gebruik zijnde ruimte"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:273
+msgid "Shortcut"
+msgstr ""
+
+msgid "Shortcut Conflict"
+msgstr "Sneltoetsconflict"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:480
+msgid "Shortcut:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:428
+msgid "Show &File Properties"
+msgstr "Toon bestandeigenschappen"
+
+#: src/atbcmder/ui/main_window.py:691
+msgid "Show &Hidden/System Files"
+msgstr "Toon verborgen-/systeembestanden"
+
+msgid "Show &Toolbar"
+msgstr "Werkbalk weer&geven"
+
+#: src/atbcmder/ui/options/page_tabs.py:95
+msgid "Show asterisk (*) for locked tabs"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:153
+msgid "Show caret"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:182
+msgid "Show changelog"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:49
+msgid "Show directory history"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:50
+msgid "Show directory hotlist"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:56
+msgid "Show drive list"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:73
+msgid "Show file and directory icons"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:72
+msgid "Show hidden files and folders"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:192
+msgid "Show log window"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotlist.py:72
+msgid "Show only valid environment variables"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:195
+msgid "Show operations log"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotlist.py:71
+msgid "Show path in hotlist popup"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:193
+msgid "Show system info"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:160
+msgid "Show transparency"
+msgstr ""
+
+#: src/atbcmder/core/fs_model.py:52
+msgid "Size"
+msgstr "Grootte"
+
+#: src/atbcmder/ui/properties_dlg.py:57
+#: src/atbcmder/ui/properties_dlg.py:220
+msgid "Size:"
+msgstr "Grootte:"
+
+#: src/atbcmder/ui/archive_dlg.py:355
+#: src/atbcmder/ui/dialogs.py:249
+#: src/atbcmder/ui/dialogs.py:280
+msgid "Skip"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:357
+#: src/atbcmder/ui/dialogs.py:250
+#: src/atbcmder/ui/dialogs.py:281
+msgid "Skip All"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:728
+msgid "Sort by &Attributes"
+msgstr "Rangschik op attributen"
+
+#: src/atbcmder/ui/main_window.py:723
+msgid "Sort by &Date"
+msgstr "Sorteer op datum"
+
+#: src/atbcmder/ui/main_window.py:713
+msgid "Sort by &Extension"
+msgstr "Sorteer op achtervoegsel"
+
+#: src/atbcmder/ui/main_window.py:708
+msgid "Sort by &Name"
+msgstr "Sorteer op naam"
+
+#: src/atbcmder/ui/main_window.py:718
+msgid "Sort by &Size"
+msgstr "Sorteer op grootte"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:94
+msgid "Sort by attributes"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:95
+msgid "Sort by content"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:93
+msgid "Sort by date"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:91
+msgid "Sort by extension"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:90
+msgid "Sort by name"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:92
+msgid "Sort by size"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:96
+msgid "Sort descending"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_fileview.py:86
+msgid "Sorting"
+msgstr "Rangschikken"
+
+#: src/atbcmder/ui/options/page_fileview.py:89
+msgid "Special sorting"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:169
+msgid "Speed: %s/s"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:171
+msgid "Speed: --"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:88
+#: src/atbcmder/ui/dialogs.py:121
+msgid "Speed: N/A"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:460
+msgid "Spl&it File..."
+msgstr "Splits bestand..."
+
+#: src/atbcmder/ui/split_link_dlg.py:144
+#: src/atbcmder/ui/split_link_dlg.py:343
+msgid "Split / Combine Files"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:154
+#: src/atbcmder/ui/split_link_dlg.py:345
+msgid "Split File"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:187
+#: src/atbcmder/ui/split_link_dlg.py:350
+msgid "Split Settings"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:28
+msgid "Split file"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:304
+msgid "Splitting file..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1430
+#: src/atbcmder/ui/main_window.py:1438
+msgid "Spotlight Search"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1451
+msgid "Spotlight Search – %d result(s)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:667
+msgid "Spotlight Search..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1426
+msgid "Spotlight search is only available on macOS."
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:265
+#: src/atbcmder/ui/archive_dlg.py:428
+#: src/atbcmder/ui/split_link_dlg.py:224
+#: src/atbcmder/ui/split_link_dlg.py:368
+msgid "Start"
+msgstr "Beginnen"
+
+#: src/atbcmder/ui/multi_rename.py:77
+#: src/atbcmder/ui/multi_rename.py:319
+msgid "Start At:"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:132
+#: src/atbcmder/ui/multi_rename.py:327
+msgid "Start Rename"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:217
+#: src/atbcmder/ui/search_dlg.py:335
+msgid "Start Search"
+msgstr ""
+
+msgid "Status"
+msgstr "Status"
+
+#: src/atbcmder/ui/multi_rename.py:78
+#: src/atbcmder/ui/multi_rename.py:320
+msgid "Step:"
+msgstr ""
+
+#: src/atbcmder/ui/terminal_widget.py:74
+#: src/atbcmder/ui/terminal_widget.py:152
+#: src/atbcmder/ui/checksum_dlg.py:111
+#: src/atbcmder/ui/checksum_dlg.py:263
+#: src/atbcmder/ui/archive_dlg.py:267
+#: src/atbcmder/ui/archive_dlg.py:429
+#: src/atbcmder/ui/search_dlg.py:219
+#: src/atbcmder/ui/search_dlg.py:336
+#: src/atbcmder/ui/sync_dirs_dlg.py:279
+#: src/atbcmder/ui/sync_dirs_dlg.py:419
+#: src/atbcmder/ui/split_link_dlg.py:226
+#: src/atbcmder/ui/split_link_dlg.py:369
+msgid "Stop"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:246
+#: src/atbcmder/ui/archive_dlg.py:421
+msgid "Store"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:157
+msgid "Stretch images"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:158
+msgid "Stretch only large images"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:180
+#: src/atbcmder/ui/archive_dlg.py:385
+#: src/atbcmder/ui/multi_rename.py:305
+#: src/atbcmder/ui/sync_dirs_dlg.py:381
+#: src/atbcmder/ui/split_link_dlg.py:323
+msgid "Success"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:132
+msgid "Successfully combined parts."
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:70
+msgid "Successfully created archive: %s"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:306
+msgid "Successfully renamed %d file."
+msgid_plural "Successfully renamed %d files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/atbcmder/ui/split_link_dlg.py:68
+msgid "Successfully split into %d parts."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:635
+msgid "Swap &Panels"
+msgstr "Wissel panelen om"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:62
+msgid "Swap focus between panels"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:809
+msgid "Switch to &Previous Tab"
+msgstr "Schakel naar vorige tabblad"
+
+#: src/atbcmder/ui/main_window.py:804
+msgid "Switch to Nex&t Tab"
+msgstr "Spring naar volgende tabblad"
+
+#: src/atbcmder/ui/main_window.py:1688
+msgid "Symbolic Link"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:623
+msgid "Syn&chronize dirs..."
+msgstr "Synchroniseer mappen..."
+
+#: src/atbcmder/ui/options/page_fileview.py:96
+msgid "Sync dirs format:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:60
+msgid "Sync target dir with source"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:275
+#: src/atbcmder/ui/sync_dirs_dlg.py:418
+msgid "Synchronize"
+msgstr "Synchroniseren"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:216
+#: src/atbcmder/ui/sync_dirs_dlg.py:405
+msgid "Synchronize Directories"
+msgstr "Mappen synchroniseren"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:234
+#: src/atbcmder/ui/sync_dirs_dlg.py:408
+msgid "Synchronize Settings"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:36
+msgid "Synchronize directories"
+msgstr "Synchroniseer mappen"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:204
+msgid "Synchronized %d %s successfully."
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:371
+msgid "Synchronizing: %s"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_tabs.py:97
+msgid "Tab Appearance"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_tabs.py:88
+msgid "Tab Behavior"
+msgstr ""
+
+msgid "Tab Files (*.json)"
+msgstr "Tabbladenbestanden (*.json)"
+
+#: src/atbcmder/ui/options/page_tabs.py:99
+msgid "Tab position:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:150
+msgid "Tab size:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:115
+msgid "Tab width:"
+msgstr "Tabbreedte:"
+
+#: src/atbcmder/ui/main_window.py:640
+msgid "Target &= Source"
+msgstr "Doel is bron"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:59
+msgid "Target = source directory"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:153
+msgid "Terminal configuration"
+msgstr ""
+
+#: src/atbcmder/ui/terminal_widget.py:70
+#: src/atbcmder/ui/terminal_widget.py:151
+msgid "Terminal:"
+msgstr ""
+
+msgid "Test Archive"
+msgstr "Archief testen"
+
+#: src/atbcmder/ui/viewer.py:103
+#: src/atbcmder/ui/editor.py:116
+msgid "Text '%s' not found."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1789
+#: src/atbcmder/ui/main_window.py:1797
+msgid "Text Files (*.txt)"
+msgstr ""
+
+msgid "Text Files (*.txt);;All Files (*)"
+msgstr "Tekstbestanden (*.txt);;Alle bestanden (*)"
+
+msgid ""
+"The shortcut '%s' is already assigned to '%s' in this context.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"De sneltoets '%s' is in deze context al toegewezen aan '%s'.\nWi"
+"lt u deze overschrijven?"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:105
+msgid "Thumbnails view"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:196
+msgid "Toggle between panels"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:112
+msgid "Toggle buttons"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:98
+msgid "Toggle case-sensitive sort"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:115
+msgid "Toggle command line"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:116
+msgid "Toggle directory tree"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:117
+msgid "Toggle drive buttons"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:119
+msgid "Toggle full screen"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:109
+msgid "Toggle hidden files"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:78
+msgid "Toggle mark all"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:110
+msgid "Toggle menu bar"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:118
+msgid "Toggle quick filter panel"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:113
+msgid "Toggle status bar"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:114
+msgid "Toggle tabs bar"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:111
+msgid "Toggle toolbar"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:145
+msgid "Toolbar customization"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:16
+#: src/atbcmder/ui/options/page_editor.py:17
+msgid "Tools"
+msgstr "Gereedschappen"
+
+#: src/atbcmder/ui/main_window.py:2877
+msgid "Tree View Menu Colors"
+msgstr "Kleuren van boomstructuurmenu"
+
+msgid "Tree View Menus"
+msgstr "Boomstructuurmenu's"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:106
+msgid "Tree view"
+msgstr ""
+
+msgid "Tree view menu color configuration is not yet available."
+msgstr "Kleurconfiguratie van boomstructuurmenu is nog niet beschikbaar."
+
+msgid "Tree view menu configuration is not yet available."
+msgstr "Configuratie van boomstructuurmenu is nog niet beschikbaar."
+
+#: src/atbcmder/ui/main_window.py:2674
+msgid "Type"
+msgstr "Soort"
+
+#: src/atbcmder/ui/multi_rename.py:120
+msgid "UPPERCASE"
+msgstr ""
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:77
+msgid "Unmark all files"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:71
+msgid "Unmark all with same extension"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:73
+msgid "Unmark all with same name"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:69
+msgid "Unmark group"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:75
+msgid "Unmark group by pattern"
+msgstr ""
+
+#: src/atbcmder/ui/editor.py:122
+msgid "Unsaved Changes"
+msgstr ""
+
+msgid "Unselect All with Same &Name"
+msgstr "Alles met dezelfde &naam deselecteren"
+
+msgid "Unselect All with Same Name and E&xtension"
+msgstr "Alles met dezelfde naam en &extensie deselecteren"
+
+#: src/atbcmder/ui/options/page_fileview.py:92
+msgid "Updated files position:"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:98
+#: src/atbcmder/ui/multi_rename.py:323
+msgid "Use Regular Expressions (Regex)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_general.py:78
+msgid "Use System Trash when deleting"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:107
+msgid "Use external editor"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:140
+msgid "Use external viewer"
+msgstr ""
+
+msgid "VFS plugin installation is not yet implemented."
+msgstr "VFS-plug-in installatie is nog niet geïmplementeerd."
+
+#: src/atbcmder/ui/checksum_dlg.py:246
+msgid "Verification complete: %d passed, %d failed."
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:73
+#: src/atbcmder/ui/checksum_dlg.py:255
+msgid "Verify Checksums"
+msgstr ""
+
+#: src/atbcmder/ui/checksum_dlg.py:109
+#: src/atbcmder/ui/checksum_dlg.py:261
+msgid "Verify File"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:32
+msgid "Verify checksum"
+msgstr "Verifieer controlesom"
+
+#: src/atbcmder/ui/dialogs.py:33
+#: src/atbcmder/ui/dialogs.py:52
+msgid "Version: 1.0.0 (Beta)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:368
+#: src/atbcmder/ui/main_window.py:953
+msgid "View"
+msgstr "Overzicht"
+
+#: src/atbcmder/ui/viewer.py:21
+#: src/atbcmder/ui/viewer.py:57
+msgid "View - %s"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:16
+msgid "View file"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:15
+msgid "Viewer"
+msgstr "Kijker"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:152
+msgid "Viewer configuration"
+msgstr ""
+
+msgid "Virtual Filesystems"
+msgstr "Virtuele bestandssystemen (VFS)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:183
+msgid "Visit homepage"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "WCX config view mode:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:120
+msgid "Wait time before open:"
+msgstr ""
+
+msgid "WebDAV VFS"
+msgstr "WebDAV-VFS"
+
+#: src/atbcmder/ui/archive_dlg.py:352
+msgid "What would you like to do?"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotlist.py:73
+msgid "Where to add new entries:"
+msgstr ""
+
+msgid "Window position saved"
+msgstr "Vensterpositie opgeslagen"
+
+#: src/atbcmder/ui/main_window.py:1758
+msgid "Wipe Progress"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_editor.py:118
+msgid "Word wrap"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:272
+msgid "Would you like to overwrite it?"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_viewer.py:149
+msgid "Wrap text"
+msgstr ""
+
+#: src/atbcmder/ui/properties_dlg.py:87
+#: src/atbcmder/ui/properties_dlg.py:98
+#: src/atbcmder/ui/properties_dlg.py:109
+#: src/atbcmder/ui/properties_dlg.py:229
+#: src/atbcmder/ui/properties_dlg.py:232
+#: src/atbcmder/ui/properties_dlg.py:235
+msgid "Write"
+msgstr "Schrijven"
+
+#: src/atbcmder/ui/editor.py:123
+msgid "You have unsaved changes. Do you want to save them before closing?"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:52
+#: src/atbcmder/ui/multi_rename.py:317
+msgid "[E]=Extension, [C]=Counter"
+msgstr ""
+
+#: src/atbcmder/ui/multi_rename.py:47
+#: src/atbcmder/ui/multi_rename.py:316
+msgid ""
+"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
+", [h][m][s]=Time"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:104
+msgid "bzip2 path:"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:150
+#: src/atbcmder/ui/search_dlg.py:323
+msgid "e.g. *.txt; *.py (semicolon separated)"
+msgstr ""
+
+#: src/atbcmder/ui/search_dlg.py:289
+msgid "file"
+msgid_plural "files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/atbcmder/ui/options/page_packer.py:103
+msgid "gzip path:"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py:202
+msgid "item"
+msgid_plural "items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/atbcmder/ui/multi_rename.py:119
+msgid "lowercase"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:102
+msgid "tar path:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:105
+msgid "xz path:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:106
+msgid "zip path:"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1448
+msgid "… and %d more"
+msgstr ""
+
+msgid "← Prev"
+msgstr "← Vorige"
+

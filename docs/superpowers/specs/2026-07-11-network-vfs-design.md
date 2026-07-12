@@ -44,7 +44,7 @@ We will use a **hybrid strategy** (Scheme C):
 - **Resilience**: 30s timeouts on connections. `DirectoryLoader` and `NetworkTransferWorker` fail gracefully with error messages rather than crashing the UI.
 
 ### 4. Testing Strategy
-- **File Location**: All temporary/test files generated during test execution will be strictly isolated in `dcpyapp/tests/` (e.g. `tmp_path` fixtures).
+- **File Location**: All temporary/test files generated during test execution will be strictly isolated in `src/atbcmder/tests/` (e.g. `tmp_path` fixtures).
 - **Unit Tests**:
   - Parsing VFS URLs and testing `ConnectionManager` persistence.
   - Testing `SambaMounter` parsing of `mount_smbfs` output via mock subprocesses.

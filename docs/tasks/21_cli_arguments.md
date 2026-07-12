@@ -37,7 +37,7 @@ Ensure the application accepts and handles all standard command-line arguments u
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── __init__.py           # __version__ string
 ├── __main__.py           # Entry point: parse args, launch app
 └── core/
@@ -58,7 +58,7 @@ dcpyapp/
 
 ## Files Affected
 
-- `dcpyapp/__main__.py` — create or update entry point
-- `dcpyapp/core/cli.py` — new file
-- `dcpyapp/main.py` or equivalent — accept parsed options
-- `dcpyapp/core/config.py` — use config path from CLI arg
+- `src/atbcmder/__main__.py` — create or update entry point
+- `src/atbcmder/core/cli.py` — new file
+- `src/atbcmder/main.py` or equivalent — accept parsed options
+- `src/atbcmder/core/config.py` — use config path from CLI arg

@@ -19,20 +19,20 @@
 
 ```bash
 # From repo root:
-conda run -n ATBDoubleCMD python -m dcpyapp.main
+PYTHONPATH=src conda run -n ATBDoubleCMD python -m atbcmder.main
 
 # Or via script:
-./dcpyapp/doublecmd_py.sh
+./scripts/doublecmd_py.sh
 ```
 
 ## How to Test
 
 ```bash
 # Run all tests:
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/
+PYTHONPATH=src conda run -n ATBDoubleCMD python -m pytest tests/
 
 # Single file:
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_xxx.py -v
+PYTHONPATH=src conda run -n ATBDoubleCMD python -m pytest tests/test_xxx.py -v
 
 # All 33 test files pass (1 pre-existing failure: test_tab_panel_focus_navigation)
 ```
@@ -40,50 +40,32 @@ PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest dcpyapp/tests/test_xxx.p
 ## Project Structure
 
 ```
-dcpyapp/
-├── __init__.py          # __version__, __app_name__
-├── main.py              # Application entry: QApp setup, Config, MainWindow launch
-├── opencode.json        # OpenCode config (superpowers plugin)
-├── core/
-│   ├── archive_drivers.py   # 7z/zip/tar/gz/bz2/xz archive backends
-│   ├── commands.py          # CommandRegistry — cm_* dispatch
-│   ├── config.py            # XML config reader/writer
-│   ├── file_ops.py          # Copy/move/delete/rename (QThread workers)
-│   ├── fs_model.py          # FileEntry + QAbstractTableModel + DirectoryLoader
-│   └── hotkeys.py           # Hotkey binding engine
-├── ui/
-│   ├── main_window.py       # Top-level window, menu, toolbar, status bar
-│   ├── file_panel.py        # File panel (QTreeView), tabs, navigation
-│   ├── dialogs.py           # Common dialogs
-│   ├── viewer.py            # Internal file viewer (F3)
-│   ├── editor.py            # Internal file editor (F4)
-│   ├── search_dlg.py        # File search dialog
-│   ├── sync_dirs_dlg.py     # Directory sync (Ctrl+D)
-│   ├── split_link_dlg.py    # File split/combine
-│   ├── checksum_dlg.py      # Checksum verification (Ctrl+X)
-│   ├── multi_rename.py      # Multi-rename tool (Ctrl+M)
-│   ├── properties_dlg.py    # Properties dialog (Alt+Enter)
-│   ├── archive_dlg.py       # Archive pack/unpack
-│   ├── highlighter.py       # Syntax highlighter
-│   └── options/             # Settings pages
-├── platform/
-│   └── ...                  # macOS/Windows/Linux platform glue
-├── deep/                    # Background workers / deep scan
-├── utils/                   # Utility functions
-├── resources/               # Icons, themes, etc.
-├── scripts/                 # Ad-hoc dev scripts (patch_*, fix_*, test_*)
-├── tests/                   # pytest files (one per module)
-└── docs/
-    ├── feature_gap_analysis.md  # Full gap analysis (40 domains)
-    └── tasks/                   # Task files per missing feature (21 files)
+ATBCmder/
+├── pyproject.toml       # Python packaging configuration
+├── docs/                # Feature gap analysis and tasks
+├── scripts/             # Ad-hoc dev scripts (patch_*, fix_*, build)
+├── tests/               # Pytest files
+└── src/
+    └── atbcmder/
+        ├── __init__.py      # __version__, __app_name__
+        ├── main.py          # Application entry: QApp setup, Config, MainWindow launch
+        ├── core/            # Config, file operations, models, command registry
+        ├── ui/              # PySide6 windows, dialogs, widgets
+        ├── vfs/             # Virtual file system backends (network, archive)
+        ├── plugins/         # Plugin interfaces and implementations
+        ├── platform/        # macOS/Windows/Linux platform glue
+        ├── deep/            # Background workers / deep scan
+        ├── utils/           # Utility functions
+        ├── resources/       # Icons, themes, etc.
+        └── locale/          # Translation files (.po/.mo)
 ```
 
 ## Git Setup
 
-- Branch: `master` (feat branches were merged)
-- Pascal original on `master` alongside `dcpyapp/`
-- All Python work isolated under `dcpyapp/` — no Pascal files touched
-- Recent commits: VFS archive model, VFS navigation, project reorganization
+- Branch: `master`
+- This repository contains only the pure Python/PySide6 implementation (separated from original Pascal code).
+- Source code is strictly managed under `src/atbcmder/`.
+- Recent commits: Migrated to dedicated `ATBCmder` repo, established standard `src/` layout.
 
 ## Port Status (Gap Analysis Summary)
 
@@ -133,7 +115,7 @@ Tasks tagged by priority in the filename (numbered roughly by priority). Start w
 6. **VFS prefix**: Archive paths use `vfs://{absolute_path}/{child_name}` format
 7. **Config**: XML-based, compatible with original PASCAL `doublecmd.xml`
 8. **Error handling**: Return `FileOpResult(success, message)` from ops; no bare `except:`
-9. **Testing**: pytest, one file per module, use `PYTHONPATH=.` when running
+9. **Testing**: pytest, one file per module, use `PYTHONPATH=src` when running
 
 ## Key Architecture Decisions
 

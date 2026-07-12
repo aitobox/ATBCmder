@@ -22,7 +22,7 @@ Implement navigation history tracking — remember which directories the user vi
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── core/
 │   └── navigation_history.py   # Per-tab history stack
 └── ui/
@@ -61,7 +61,7 @@ No new dependencies.
 
 ## Files Affected
 
-- `dcpyapp/core/navigation_history.py` — new file
-- `dcpyapp/ui/history_widgets.py` — new file (or inline in file_panel.py)
-- `dcpyapp/ui/file_panel.py` — wire navigation history
-- `dcpyapp/ui/main_window.py` — toolbar buttons
+- `src/atbcmder/core/navigation_history.py` — new file
+- `src/atbcmder/ui/history_widgets.py` — new file (or inline in file_panel.py)
+- `src/atbcmder/ui/file_panel.py` — wire navigation history
+- `src/atbcmder/ui/main_window.py` — toolbar buttons

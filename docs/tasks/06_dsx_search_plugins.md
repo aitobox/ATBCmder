@@ -32,7 +32,7 @@ Implement the DSX (Search) plugin interface that extends the search dialog with 
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── plugins/
 │   └── dsx/
 │       ├── __init__.py          # Plugin discovery + base class
@@ -78,10 +78,10 @@ dcpyapp/
 
 ## Files Affected
 
-- `dcpyapp/plugins/dsx/` — new directory
-- `dcpyapp/plugins/dsx/base_dsx.py` — new
-- `dcpyapp/core/search_engine.py` — integrate plugins
-- `dcpyapp/ui/search_dialog.py` — add DSX tab
+- `src/atbcmder/plugins/dsx/` — new directory
+- `src/atbcmder/plugins/dsx/base_dsx.py` — new
+- `src/atbcmder/core/search_engine.py` — integrate plugins
+- `src/atbcmder/ui/search_dialog.py` — add DSX tab
 
 ## Testing
 

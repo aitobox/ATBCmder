@@ -50,7 +50,7 @@ Write this to `/Users/brainzhang/work/aitobox/ATBCmder/pyproject.toml`
 - [ ] **Step 3: Copy __init__.py**
 
 ```bash
-cp /Users/brainzhang/work/aitobox/doublecmd/dcpyapp/__init__.py /Users/brainzhang/work/aitobox/ATBCmder/src/atbcmder/
+cp /Users/brainzhang/work/aitobox/doublecmd/src/atbcmder/__init__.py /Users/brainzhang/work/aitobox/ATBCmder/src/atbcmder/
 ```
 
 - [ ] **Step 4: Commit**
@@ -70,21 +70,21 @@ git commit -m "chore: initial pyproject.toml and src structure"
 
 ```bash
 cd /Users/brainzhang/work/aitobox/ATBCmder
-cp -a ../doublecmd/dcpyapp/.agents .
-cp -a ../doublecmd/dcpyapp/.omo .
-cp -a ../doublecmd/dcpyapp/.superpowers .
-cp ../doublecmd/dcpyapp/AGENTS.md .
-cp ../doublecmd/dcpyapp/opencode.json .
+cp -a ../doublecmd/src/atbcmder/.agents .
+cp -a ../doublecmd/src/atbcmder/.omo .
+cp -a ../doublecmd/src/atbcmder/.superpowers .
+cp ../doublecmd/src/atbcmder/AGENTS.md .
+cp ../doublecmd/src/atbcmder/opencode.json .
 ```
 
 - [ ] **Step 2: Copy docs, tests, and scripts**
 
 ```bash
 cd /Users/brainzhang/work/aitobox/ATBCmder
-cp -a ../doublecmd/dcpyapp/docs/* docs/
-cp -a ../doublecmd/dcpyapp/scripts .
-cp -a ../doublecmd/dcpyapp/tests .
-cp ../doublecmd/dcpyapp/doublecmd_py.sh scripts/
+cp -a ../doublecmd/src/atbcmder/docs/* docs/
+cp -a ../doublecmd/src/atbcmder/scripts .
+cp -a ../doublecmd/src/atbcmder/tests .
+cp ../doublecmd/src/atbcmder/doublecmd_py.sh scripts/
 ```
 
 - [ ] **Step 3: Commit**
@@ -104,29 +104,29 @@ git commit -m "chore: migrate tests, docs, and top-level configs"
 
 ```bash
 cd /Users/brainzhang/work/aitobox/ATBCmder
-cp -a ../doublecmd/dcpyapp/core src/atbcmder/
-cp -a ../doublecmd/dcpyapp/ui src/atbcmder/
-cp -a ../doublecmd/dcpyapp/vfs src/atbcmder/
-cp -a ../doublecmd/dcpyapp/plugins src/atbcmder/
-cp -a ../doublecmd/dcpyapp/utils src/atbcmder/
-cp -a ../doublecmd/dcpyapp/deep src/atbcmder/
-cp -a ../doublecmd/dcpyapp/resources src/atbcmder/
-cp -a ../doublecmd/dcpyapp/locale src/atbcmder/
-cp ../doublecmd/dcpyapp/main.py src/atbcmder/
+cp -a ../doublecmd/src/atbcmder/core src/atbcmder/
+cp -a ../doublecmd/src/atbcmder/ui src/atbcmder/
+cp -a ../doublecmd/src/atbcmder/vfs src/atbcmder/
+cp -a ../doublecmd/src/atbcmder/plugins src/atbcmder/
+cp -a ../doublecmd/src/atbcmder/utils src/atbcmder/
+cp -a ../doublecmd/src/atbcmder/deep src/atbcmder/
+cp -a ../doublecmd/src/atbcmder/resources src/atbcmder/
+cp -a ../doublecmd/src/atbcmder/locale src/atbcmder/
+cp ../doublecmd/src/atbcmder/main.py src/atbcmder/
 ```
 
 - [ ] **Step 2: Update doublecmd_py.sh launch path**
 
 Modify `/Users/brainzhang/work/aitobox/ATBCmder/scripts/doublecmd_py.sh`:
 ```bash
-sed -i '' 's/dcpyapp/atbcmder/g' /Users/brainzhang/work/aitobox/ATBCmder/scripts/doublecmd_py.sh
+sed -i '' 's/src/atbcmder/atbcmder/g' /Users/brainzhang/work/aitobox/ATBCmder/scripts/doublecmd_py.sh
 sed -i '' 's/python -m atbcmder.main/PYTHONPATH=src python -m atbcmder.main/g' /Users/brainzhang/work/aitobox/ATBCmder/scripts/doublecmd_py.sh
 ```
 
 - [ ] **Step 3: Update `tests/` imports**
 ```bash
 cd /Users/brainzhang/work/aitobox/ATBCmder
-find tests -name "*.py" -type f -exec sed -i '' 's/dcpyapp/atbcmder/g' {} +
+find tests -name "*.py" -type f -exec sed -i '' 's/src/atbcmder/atbcmder/g' {} +
 ```
 
 - [ ] **Step 4: Verify with Pytest**
@@ -142,5 +142,5 @@ Expected: Tests should run and pass (or have the same 1 failure as before).
 ```bash
 cd /Users/brainzhang/work/aitobox/ATBCmder
 git add src/atbcmder scripts/doublecmd_py.sh tests/
-git commit -m "refactor: migrate source code and rename dcpyapp to atbcmder"
+git commit -m "refactor: migrate source code and rename atbcmder to atbcmder"
 ```

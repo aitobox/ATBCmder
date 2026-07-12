@@ -36,7 +36,7 @@ Implement an embedded terminal emulator panel within Double Commander, allowing 
 ### New Module
 
 ```
-dcpyapp/ui/terminal_widget.py
+src/atbcmder/ui/terminal_widget.py
 ```
 
 ## Implementation Plan
@@ -55,5 +55,5 @@ dcpyapp/ui/terminal_widget.py
 
 ## Files Affected
 
-- `dcpyapp/ui/terminal_widget.py` — new file
-- `dcpyapp/ui/main_window.py` — add dock widget for terminal
+- `src/atbcmder/ui/terminal_widget.py` — new file
+- `src/atbcmder/ui/main_window.py` — add dock widget for terminal

@@ -4,7 +4,7 @@
 
 **Goal:** Enhance the archiving capabilities by abstracting formats into drivers, adding compression levels, previewing archive contents, and handling file conflicts gracefully during extraction.
 
-**Architecture:** We will implement an `ArchiveDriver` abstraction in a new `dcpyapp/core/archive_drivers.py` module. `PackWorker` and `ExtractWorker` will use these drivers to perform chunked operations. `ExtractWorker` will use `QMutex` and `QWaitCondition` to pause itself when encountering a conflict and wait for the main thread (`ArchiveDialog`) to resolve it.
+**Architecture:** We will implement an `ArchiveDriver` abstraction in a new `src/atbcmder/core/archive_drivers.py` module. `PackWorker` and `ExtractWorker` will use these drivers to perform chunked operations. `ExtractWorker` will use `QMutex` and `QWaitCondition` to pause itself when encountering a conflict and wait for the main thread (`ArchiveDialog`) to resolve it.
 
 **Tech Stack:** PySide6, Python standard library (`zipfile`, `tarfile`), optional `py7zr`.
 
@@ -19,7 +19,7 @@
 ### Task 1: Archive Drivers Module
 
 **Files:**
-- Create: `dcpyapp/core/archive_drivers.py`
+- Create: `src/atbcmder/core/archive_drivers.py`
 - Create: `tests/test_archive_drivers.py`
 
 **Interfaces:**
@@ -32,7 +32,7 @@
 # tests/test_archive_drivers.py
 import os
 import pytest
-from dcpyapp.core.archive_drivers import get_driver, ZipDriver, TarDriver
+from atbcmder.core.archive_drivers import get_driver, ZipDriver, TarDriver
 
 def test_driver_registry():
     driver_class = get_driver("test.zip")
@@ -52,7 +52,7 @@ Expected: FAIL with "ModuleNotFoundError" or "ImportError"
 - [ ] **Step 3: Write minimal implementation for registry and base class**
 
 ```python
-# dcpyapp/core/archive_drivers.py
+# src/atbcmder/core/archive_drivers.py
 import os
 
 class ArchiveDriver:
@@ -134,7 +134,7 @@ def test_tar_driver(tmp_path):
 - [ ] **Step 6: Implement Zip and Tar drivers**
 
 ```python
-# dcpyapp/core/archive_drivers.py (modify classes)
+# src/atbcmder/core/archive_drivers.py (modify classes)
 import zipfile
 import tarfile
 
@@ -217,7 +217,7 @@ Expected: PASS
 - [ ] **Step 8: Commit Task 1**
 
 ```bash
-git add dcpyapp/core/archive_drivers.py tests/test_archive_drivers.py
+git add src/atbcmder/core/archive_drivers.py tests/test_archive_drivers.py
 git commit -m "feat(archive): implement driver registry for multiple archive formats"
 ```
 
@@ -226,10 +226,10 @@ git commit -m "feat(archive): implement driver registry for multiple archive for
 ### Task 2: Background Workers Migration & Conflict Detection
 
 **Files:**
-- Modify: `dcpyapp/ui/archive_dlg.py`
+- Modify: `src/atbcmder/ui/archive_dlg.py`
 
 **Interfaces:**
-- Consumes: `get_driver` from `dcpyapp/core/archive_drivers.py`.
+- Consumes: `get_driver` from `src/atbcmder/core/archive_drivers.py`.
 - Produces: `conflict_detected(str)` signal, `resolve_conflict(int)` method in `ExtractWorker`.
 
 - [ ] **Step 1: Write the tests for ExtractWorker conflict pausing**
@@ -238,8 +238,8 @@ git commit -m "feat(archive): implement driver registry for multiple archive for
 # tests/test_archive_workers.py
 import os
 from PySide6.QtCore import QCoreApplication
-from dcpyapp.ui.archive_dlg import ExtractWorker
-from dcpyapp.core.archive_drivers import ZipDriver
+from atbcmder.ui.archive_dlg import ExtractWorker
+from atbcmder.core.archive_drivers import ZipDriver
 
 def test_extract_worker_conflict(tmp_path):
     app = QCoreApplication.instance() or QCoreApplication([])
@@ -282,10 +282,10 @@ Expected: FAIL (ExtractWorker doesn't have `conflict_detected` or `resolve_confl
 - [ ] **Step 3: Modify ExtractWorker in `archive_dlg.py`**
 
 ```python
-# In dcpyapp/ui/archive_dlg.py
+# In src/atbcmder/ui/archive_dlg.py
 # Add to imports:
 from PySide6.QtCore import QMutex, QWaitCondition
-from dcpyapp.core.archive_drivers import get_driver
+from atbcmder.core.archive_drivers import get_driver
 
 # Modify ExtractWorker
 class ExtractWorker(QThread):
@@ -365,7 +365,7 @@ class ExtractWorker(QThread):
 - [ ] **Step 4: Update PackWorker to use drivers**
 
 ```python
-# In dcpyapp/ui/archive_dlg.py
+# In src/atbcmder/ui/archive_dlg.py
 class PackWorker(QThread):
     progress = Signal(str, int, int)
     finished_pack = Signal(bool, str)
@@ -416,7 +416,7 @@ Expected: PASS
 - [ ] **Step 6: Commit Task 2**
 
 ```bash
-git add dcpyapp/ui/archive_dlg.py tests/test_archive_workers.py
+git add src/atbcmder/ui/archive_dlg.py tests/test_archive_workers.py
 git commit -m "feat(archive): migrate PackWorker and ExtractWorker to generic drivers with conflict detection"
 ```
 
@@ -425,7 +425,7 @@ git commit -m "feat(archive): migrate PackWorker and ExtractWorker to generic dr
 ### Task 3: Archive Dialog UI Extensions
 
 **Files:**
-- Modify: `dcpyapp/ui/archive_dlg.py`
+- Modify: `src/atbcmder/ui/archive_dlg.py`
 
 **Interfaces:**
 - Consumes: The updated `ExtractWorker` and `PackWorker`.
@@ -436,7 +436,7 @@ git commit -m "feat(archive): migrate PackWorker and ExtractWorker to generic dr
 ```python
 # tests/test_archive_dlg.py
 from PySide6.QtCore import QCoreApplication
-from dcpyapp.ui.archive_dlg import ArchiveDialog
+from atbcmder.ui.archive_dlg import ArchiveDialog
 
 def test_archive_dialog_ui(qtbot):
     dlg = ArchiveDialog(["/tmp/a.txt"], "/tmp")
@@ -462,10 +462,10 @@ Expected: FAIL
 - [ ] **Step 3: Modify ArchiveDialog for Pack UI and Preview UI**
 
 ```python
-# In dcpyapp/ui/archive_dlg.py
+# In src/atbcmder/ui/archive_dlg.py
 # Add QListWidget to imports from PySide6.QtWidgets
 from PySide6.QtWidgets import QListWidget
-from dcpyapp.core.archive_drivers import is_7z_supported
+from atbcmder.core.archive_drivers import is_7z_supported
 
 # Update __init__ in ArchiveDialog:
         # inside else (Pack mode) of __init__:
@@ -494,7 +494,7 @@ from dcpyapp.core.archive_drivers import is_7z_supported
         self.preview_list.clear()
         if not archive_path or not os.path.exists(archive_path): return
         try:
-            from dcpyapp.core.archive_drivers import get_driver
+            from atbcmder.core.archive_drivers import get_driver
             driver_cls = get_driver(archive_path)
             driver = driver_cls(archive_path, "r")
             for member in driver.get_members():
@@ -521,7 +521,7 @@ from dcpyapp.core.archive_drivers import is_7z_supported
 - [ ] **Step 4: Update start logic in `_on_start`**
 
 ```python
-# In dcpyapp/ui/archive_dlg.py _on_start
+# In src/atbcmder/ui/archive_dlg.py _on_start
         if self.extract_mode:
             self.status_lbl.setText("Extracting archive...")
             self.worker = ExtractWorker(self.archive_input.text(), self.dest_input.text())
@@ -549,7 +549,7 @@ Expected: PASS
 - [ ] **Step 6: Commit Task 3**
 
 ```bash
-git add dcpyapp/ui/archive_dlg.py tests/test_archive_dlg.py
+git add src/atbcmder/ui/archive_dlg.py tests/test_archive_dlg.py
 git commit -m "feat(archive): extend Pack Dialog with compression options and Extract Dialog with preview"
 ```
 
@@ -558,7 +558,7 @@ git commit -m "feat(archive): extend Pack Dialog with compression options and Ex
 ### Task 4: UI Conflict Resolution Dialog
 
 **Files:**
-- Modify: `dcpyapp/ui/archive_dlg.py`
+- Modify: `src/atbcmder/ui/archive_dlg.py`
 
 **Interfaces:**
 - Consumes: The `conflict_detected` signal emitted by `ExtractWorker`.
@@ -567,7 +567,7 @@ git commit -m "feat(archive): extend Pack Dialog with compression options and Ex
 - [ ] **Step 1: Add custom QMessageBox logic in ArchiveDialog**
 
 ```python
-# In dcpyapp/ui/archive_dlg.py
+# In src/atbcmder/ui/archive_dlg.py
 # In ArchiveDialog class:
 
     def _on_conflict_detected(self, filename: str) -> None:
@@ -600,8 +600,8 @@ git commit -m "feat(archive): extend Pack Dialog with compression options and Ex
 # tests/test_archive.py
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QMessageBox
-from dcpyapp.ui.archive_dlg import ArchiveDialog
-from dcpyapp.core.archive_drivers import ZipDriver
+from atbcmder.ui.archive_dlg import ArchiveDialog
+from atbcmder.core.archive_drivers import ZipDriver
 
 def test_conflict_dialog_integration(tmp_path, monkeypatch):
     app = QCoreApplication.instance() or QCoreApplication([])
@@ -642,6 +642,6 @@ Expected: PASS
 - [ ] **Step 4: Commit Task 4**
 
 ```bash
-git add dcpyapp/ui/archive_dlg.py tests/test_archive.py
+git add src/atbcmder/ui/archive_dlg.py tests/test_archive.py
 git commit -m "feat(archive): implement UI conflict resolution dialog for extraction"
 ```

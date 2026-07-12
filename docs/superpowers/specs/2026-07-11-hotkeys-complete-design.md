@@ -17,10 +17,10 @@ The previous session (f4901860) completed an initial round of hotkey gap filling
 
 ### What is IN scope
 
-- `dcpyapp/core/config.py`: `_DEFAULTS["hotkeys"]` dictionary
-- `dcpyapp/core/hotkeys.py`: `HotkeyManager._bindings` initialization to include new contexts
-- `dcpyapp/ui/options/page_hotkeys.py`: settings panel context list + conflict detection dialog
-- `dcpyapp/ui/main_window.py`: menu construction refactor + `_cmd_actions` mapping + `_sync_menu_shortcuts()`
+- `src/atbcmder/core/config.py`: `_DEFAULTS["hotkeys"]` dictionary
+- `src/atbcmder/core/hotkeys.py`: `HotkeyManager._bindings` initialization to include new contexts
+- `src/atbcmder/ui/options/page_hotkeys.py`: settings panel context list + conflict detection dialog
+- `src/atbcmder/ui/main_window.py`: menu construction refactor + `_cmd_actions` mapping + `_sync_menu_shortcuts()`
 
 ### What is OUT of scope
 
@@ -170,15 +170,15 @@ The `keyPressEvent` on `MainWindow` still handles the actual key dispatch — `s
 
 | File | Changes |
 |------|---------|
-| `dcpyapp/core/config.py` | Add missing keys to `_DEFAULTS["hotkeys"]`; add new context dicts (Differ, FindFiles, MultiRename) |
-| `dcpyapp/core/hotkeys.py` | Add new contexts to `_bindings` init in `__new__` and `_load()` |
-| `dcpyapp/ui/options/page_hotkeys.py` | Update context_combo items; add conflict detection in `HotkeyEditDialog` |
-| `dcpyapp/ui/main_window.py` | Build `_cmd_actions` dict; strip hardcoded shortcuts from labels; add `_sync_menu_shortcuts()` |
+| `src/atbcmder/core/config.py` | Add missing keys to `_DEFAULTS["hotkeys"]`; add new context dicts (Differ, FindFiles, MultiRename) |
+| `src/atbcmder/core/hotkeys.py` | Add new contexts to `_bindings` init in `__new__` and `_load()` |
+| `src/atbcmder/ui/options/page_hotkeys.py` | Update context_combo items; add conflict detection in `HotkeyEditDialog` |
+| `src/atbcmder/ui/main_window.py` | Build `_cmd_actions` dict; strip hardcoded shortcuts from labels; add `_sync_menu_shortcuts()` |
 
 ## Testing Strategy
 
-- `dcpyapp/tests/test_hotkeys.py` (existing): add tests for new contexts, verify bindings
-- `dcpyapp/tests/test_main_window_menu.py` (new or existing): verify `_cmd_actions` keys, verify `_sync_menu_shortcuts()` updates actions
+- `src/atbcmder/tests/test_hotkeys.py` (existing): add tests for new contexts, verify bindings
+- `src/atbcmder/tests/test_main_window_menu.py` (new or existing): verify `_cmd_actions` keys, verify `_sync_menu_shortcuts()` updates actions
 - Manual: Open settings → Hotkeys, switch to Editor context, verify populated; change a binding, save, reopen menu → verify shortcut shown
 
 ---

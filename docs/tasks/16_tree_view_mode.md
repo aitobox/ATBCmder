@@ -23,7 +23,7 @@ Implement a directory tree view in the file panel. Instead of showing files in a
 ## Architecture
 
 ```
-dcpyapp/ui/tree_view_widget.py
+src/atbcmder/ui/tree_view_widget.py
 ```
 
 ### Implementation
@@ -47,6 +47,6 @@ No new dependencies.
 
 ## Files Affected
 
-- `dcpyapp/ui/tree_view_widget.py` — new file
-- `dcpyapp/ui/file_panel.py` — integrate tree view mode
-- `dcpyapp/ui/main_window.py` — add view mode toggle
+- `src/atbcmder/ui/tree_view_widget.py` — new file
+- `src/atbcmder/ui/file_panel.py` — integrate tree view mode
+- `src/atbcmder/ui/main_window.py` — add view mode toggle

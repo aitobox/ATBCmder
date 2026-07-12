@@ -6,7 +6,7 @@ This document outlines the design to integrate a main toolbar (`QToolBar`) in th
 
 ## Requirements
 
-1. **Asset Copying**: Extract all PNG icon files from the original project's `pixmaps/dctheme/24x24/actions/` directory and place them into a new self-contained directory `dcpyapp/resources/icons/`.
+1. **Asset Copying**: Extract all PNG icon files from the original project's `pixmaps/dctheme/24x24/actions/` directory and place them into a new self-contained directory `src/atbcmder/resources/icons/`.
 2. **QToolBar Integration**: Integrate a non-movable, non-floatable `QToolBar` at the top of the `MainWindow` (below the menu bar).
 3. **Dynamic Icon Resolution**: Robustly load icons by looking up the configured `icon_name` (e.g. `edit-copy`) first, then falling back to `command_id` in lowercase (e.g. `cm_copy`), and finally checking a manual command-to-icon fallback mapping for known mismatches.
 4. **Visibility Control**: Allow showing/hiding the main toolbar through a new checkable menu item "Show Toolbar" in the "Show" menu. Persist this setting inside the global Double Commander XML configuration file.
@@ -15,7 +15,7 @@ This document outlines the design to integrate a main toolbar (`QToolBar`) in th
 ## Architecture & File Layout
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── resources/
 │   └── icons/                       # Extracted 24x24 PNG actions icons
 ├── ui/
@@ -26,7 +26,7 @@ dcpyapp/
 ### Component Details
 
 #### 1. Icon Loading Utility
-A new module `dcpyapp/ui/utils.py` will contain helper functions, specifically `get_action_icon`:
+A new module `src/atbcmder/ui/utils.py` will contain helper functions, specifically `get_action_icon`:
 
 ```python
 from pathlib import Path
@@ -34,7 +34,7 @@ from PySide6.QtGui import QIcon
 
 def get_action_icon(command_id: str, icon_name: str | None = None) -> QIcon:
     """
-    Resolves and loads a QIcon from `dcpyapp/resources/icons/`.
+    Resolves and loads a QIcon from `src/atbcmder/resources/icons/`.
     Checks:
     1. icon_name + '.png' if icon_name is specified.
     2. command_id.lower() + '.png' if command_id is specified.

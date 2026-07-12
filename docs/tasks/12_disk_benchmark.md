@@ -24,7 +24,7 @@ Implement a built-in disk read/write speed benchmark. Tests sequential and rando
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── tool/
 │   └── benchmark_tool.py    # Benchmark logic (QThread-based)
 └── ui/
@@ -71,6 +71,6 @@ class BenchmarkWorker(QObject):
 
 ## Files Affected
 
-- `dcpyapp/tool/benchmark_tool.py` — new file
-- `dcpyapp/ui/benchmark_dialog.py` — new file
-- `dcpyapp/ui/main_window.py` — add menu item
+- `src/atbcmder/tool/benchmark_tool.py` — new file
+- `src/atbcmder/ui/benchmark_dialog.py` — new file
+- `src/atbcmder/ui/main_window.py` — add menu item

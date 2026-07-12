@@ -35,7 +35,7 @@ Implement virtual filesystem drivers for remote network protocols, allowing user
 ### New Modules
 
 ```
-dcpyapp/vfs/
+src/atbcmder/vfs/
 ├── __init__.py
 ├── base_network.py          # Base class with common retry/timeout/auth logic
 ├── sftp_vfs.py              # paramiko-based SFTP driver
@@ -46,7 +46,7 @@ dcpyapp/vfs/
 ├── connection_manager.py    # CRUD for saved connections (JSON/YAML config)
 └── network_sidebar.py       # Qt tree widget listing saved connections
 
-dcpyapp/ui/
+src/atbcmder/ui/
 ├── network_connection_dialog.py  # New/Edit connection dialog
 └── network_transfer_dialog.py    # Transfer progress overlay
 ```
@@ -94,12 +94,12 @@ dcpyapp/ui/
 
 ## Files Affected
 
-- `dcpyapp/vfs/` — new directory with network drivers
-- `dcpyapp/vfs/__init__.py` — register drivers
-- `dcpyapp/core/directory_loader.py` — VFS URL routing
-- `dcpyapp/core/file_ops.py` — cross-VFS transfers
-- `dcpyapp/ui/main_window.py` — network sidebar
-- `dcpyapp/ui/file_panel.py` — VFS-aware path handling
+- `src/atbcmder/vfs/` — new directory with network drivers
+- `src/atbcmder/vfs/__init__.py` — register drivers
+- `src/atbcmder/core/directory_loader.py` — VFS URL routing
+- `src/atbcmder/core/file_ops.py` — cross-VFS transfers
+- `src/atbcmder/ui/main_window.py` — network sidebar
+- `src/atbcmder/ui/file_panel.py` — VFS-aware path handling
 
 ## Testing
 

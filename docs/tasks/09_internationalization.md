@@ -13,7 +13,7 @@ Implement full internationalization support — all user-facing strings should b
 ### Functional
 1. **Translation Framework** — use `gettext` (stdlib) for string lookups
 2. **Language Selection** — menu item / dialog to switch language (requires restart or dynamic reload)
-3. **Lazy Loading** — load `.mo` files from `dcpyapp/locale/<lang>/LC_MESSAGES/dcpyapp.mo`
+3. **Lazy Loading** — load `.mo` files from `src/atbcmder/locale/<lang>/LC_MESSAGES/atbcmder.mo`
 4. **String Extraction** — script to extract all `_("...")` / `tr("...")` strings from Python files into `.pot` template
 5. **Fallback** — if `.mo` not found for selected language, fall back to English
 6. **Plural Support** — `ngettext()` for plural forms (e.g. "%d files selected")
@@ -28,20 +28,20 @@ Implement full internationalization support — all user-facing strings should b
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── core/
 │   └── i18n.py               # gettext setup, language detection, tr() shorthand
 ├── locale/
-│   ├── dcpyapp.pot           # Translation template
+│   ├── atbcmder.pot           # Translation template
 │   ├── en/
 │   │   └── LC_MESSAGES/
-│   │       └── dcpyapp.po    # English (reference)
+│   │       └── atbcmder.po    # English (reference)
 │   ├── zh_CN/
 │   │   └── LC_MESSAGES/
-│   │       └── dcpyapp.po    # Chinese
+│   │       └── atbcmder.po    # Chinese
 │   ├── de/
 │   │   └── LC_MESSAGES/
-│   │       └── dcpyapp.po    # German
+│   │       └── atbcmder.po    # German
 │   └── ... (40+ languages)
 ├── scripts/
 │   └── extract_strings.py    # Scan .py files, generate .pot
@@ -75,7 +75,7 @@ class MyDialog(QDialog):
 5. Wire at startup: detect system locale → load `.mo` → set `QtCore.QLocale`
 
 ### Phase 2: String Audit (1-2 sessions)
-6. Audit all `.py` files in `dcpyapp/` — wrap every user-visible string with `tr()`
+6. Audit all `.py` files in `src/atbcmder/` — wrap every user-visible string with `tr()`
 7. Pay special attention to:
    - Dialog titles, labels, buttons
    - Status bar messages
@@ -101,11 +101,11 @@ class MyDialog(QDialog):
 
 ## Files Affected
 
-- `dcpyapp/core/i18n.py` — new file
-- `dcpyapp/locale/` — new directory with language subdirectories
-- `dcpyapp/scripts/extract_strings.py` — new file
-- `dcpyapp/ui/language_dialog.py` — new file
-- `dcpyapp/ui/main_window.py` — add language menu, wire i18n at startup
+- `src/atbcmder/core/i18n.py` — new file
+- `src/atbcmder/locale/` — new directory with language subdirectories
+- `src/atbcmder/scripts/extract_strings.py` — new file
+- `src/atbcmder/ui/language_dialog.py` — new file
+- `src/atbcmder/ui/main_window.py` — add language menu, wire i18n at startup
 - Every `.py` file with user-visible strings — wrap with `tr()`
 
 ## Testing

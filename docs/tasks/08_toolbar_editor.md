@@ -24,7 +24,7 @@ Implement a visual toolbar customization dialog. Users should be able to add, re
 ## Architecture
 
 ```
-dcpyapp/
+src/atbcmder/
 ├── core/
 │   └── toolbar_manager.py    # Toolbar definition model, save/load config
 └── ui/
@@ -73,6 +73,6 @@ No new dependencies.
 
 ## Files Affected
 
-- `dcpyapp/core/toolbar_manager.py` — new file
-- `dcpyapp/ui/toolbar_editor_dialog.py` — new file
-- `dcpyapp/ui/main_window.py` — build toolbars from config
+- `src/atbcmder/core/toolbar_manager.py` — new file
+- `src/atbcmder/ui/toolbar_editor_dialog.py` — new file
+- `src/atbcmder/ui/main_window.py` — build toolbars from config

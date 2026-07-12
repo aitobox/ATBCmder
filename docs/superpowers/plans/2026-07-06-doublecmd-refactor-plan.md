@@ -18,8 +18,8 @@
 ### Task 1: XML Config Integration & Commands Registry
 
 **Files:**
-- Create: `dcpyapp/core/commands.py`
-- Modify: `dcpyapp/core/config.py`
+- Create: `src/atbcmder/core/commands.py`
+- Modify: `src/atbcmder/core/config.py`
 - Test: `tests/test_config.py`, `tests/test_commands.py`
 
 **Interfaces:**
@@ -32,11 +32,11 @@
   Create `tests/test_config.py`:
   ```python
   import os
-  from dcpyapp.core.config import Config
+  from atbcmder.core.config import Config
   def test_xml_config_get_set(tmp_path):
       cfg_file = tmp_path / "doublecmd.xml"
       # Mock the configuration path
-      import dcpyapp.core.config as config_mod
+      import atbcmder.core.config as config_mod
       config_mod._CONFIG_FILE = cfg_file
       config_mod._CONFIG_DIR = tmp_path
       cfg = Config()
@@ -48,7 +48,7 @@
   ```
   Create `tests/test_commands.py`:
   ```python
-  from dcpyapp.core.commands import CommandRegistry
+  from atbcmder.core.commands import CommandRegistry
   def test_command_registry():
       reg = CommandRegistry()
       called = []
@@ -62,21 +62,21 @@
   Expected: Failure due to missing files/modules.
 
 - [ ] **Step 3: Implement XML config file and commands**
-  Modify `dcpyapp/core/config.py` to replace JSON serialization with standard `xml.etree.ElementTree` parsing and serialization. Implement `dcpyapp/core/commands.py` with `CommandRegistry`.
+  Modify `src/atbcmder/core/config.py` to replace JSON serialization with standard `xml.etree.ElementTree` parsing and serialization. Implement `src/atbcmder/core/commands.py` with `CommandRegistry`.
 
 - [ ] **Step 4: Run tests to verify passage**
   Run: `pytest tests/test_config.py tests/test_commands.py`
   Expected: PASS.
 
 - [ ] **Step 5: Commit changes**
-  Run: `git add dcpyapp/core/config.py dcpyapp/core/commands.py tests/test_config.py tests/test_commands.py && git commit -m "feat: implement XML config engine and CommandRegistry"`
+  Run: `git add src/atbcmder/core/config.py src/atbcmder/core/commands.py tests/test_config.py tests/test_commands.py && git commit -m "feat: implement XML config engine and CommandRegistry"`
 
 ---
 
 ### Task 2: Context-Aware Hotkeys System
 
 **Files:**
-- Modify: `dcpyapp/core/hotkeys.py`, `dcpyapp/ui/main_window.py`
+- Modify: `src/atbcmder/core/hotkeys.py`, `src/atbcmder/ui/main_window.py`
 - Test: `tests/test_hotkeys.py`
 
 **Interfaces:**
@@ -89,7 +89,7 @@
   ```python
   from PySide6.QtGui import QKeyEvent
   from PySide6.QtCore import Qt
-  from dcpyapp.core.hotkeys import HotkeyManager
+  from atbcmder.core.hotkeys import HotkeyManager
   def test_hotkeys_resolution():
       mgr = HotkeyManager()
       mgr.bind("Main", "F3", "cm_View")
@@ -104,22 +104,22 @@
   Expected: FAIL.
 
 - [ ] **Step 3: Implement context resolution in HotkeyManager**
-  Modify `dcpyapp/core/hotkeys.py` to support dictionary mapping grouped by context. Update `MainWindow` and `FilePanel` keyPressEvent handlers to forward checks to the `HotkeyManager`.
+  Modify `src/atbcmder/core/hotkeys.py` to support dictionary mapping grouped by context. Update `MainWindow` and `FilePanel` keyPressEvent handlers to forward checks to the `HotkeyManager`.
 
 - [ ] **Step 4: Run tests to verify passage**
   Run: `pytest tests/test_hotkeys.py`
   Expected: PASS.
 
 - [ ] **Step 5: Commit changes**
-  Run: `git add dcpyapp/core/hotkeys.py dcpyapp/ui/main_window.py tests/test_hotkeys.py && git commit -m "feat: implement context-aware hotkeys system"`
+  Run: `git add src/atbcmder/core/hotkeys.py src/atbcmder/ui/main_window.py tests/test_hotkeys.py && git commit -m "feat: implement context-aware hotkeys system"`
 
 ---
 
 ### Task 3: File Operations & Dialogs Completion
 
 **Files:**
-- Modify: `dcpyapp/core/file_ops.py`, `dcpyapp/ui/main_window.py`, `dcpyapp/ui/file_panel.py`
-- Create: `dcpyapp/ui/options/` options pages (options_dialog.py, page_general.py, page_hotkeys.py)
+- Modify: `src/atbcmder/core/file_ops.py`, `src/atbcmder/ui/main_window.py`, `src/atbcmder/ui/file_panel.py`
+- Create: `src/atbcmder/ui/options/` options pages (options_dialog.py, page_general.py, page_hotkeys.py)
 - Test: `tests/test_file_ops_completion.py`
 
 **Interfaces:**
@@ -133,7 +133,7 @@
   Create `tests/test_file_ops_completion.py`:
   ```python
   import os
-  from dcpyapp.core.file_ops import calc_dir_size
+  from atbcmder.core.file_ops import calc_dir_size
   def test_calc_dir_size(tmp_path):
       d = tmp_path / "subdir"
       d.mkdir()
@@ -147,22 +147,22 @@
   Expected: Failure or stub behavior.
 
 - [ ] **Step 3: Implement file operations, preferences dialogues, wipe, and calculation**
-  Update `file_ops.py` with multi-pass wipe and recursive dir size calculator. Fill out the `cmd_Wipe` and `cmd_CalculateSpace` methods in `MainWindow`. Create preference pages under `dcpyapp/ui/options/`.
+  Update `file_ops.py` with multi-pass wipe and recursive dir size calculator. Fill out the `cmd_Wipe` and `cmd_CalculateSpace` methods in `MainWindow`. Create preference pages under `src/atbcmder/ui/options/`.
 
 - [ ] **Step 4: Run tests to verify passage**
   Run: `pytest tests/test_file_ops_completion.py`
   Expected: PASS.
 
 - [ ] **Step 5: Commit changes**
-  Run: `git add dcpyapp/core/file_ops.py dcpyapp/ui/main_window.py dcpyapp/ui/file_panel.py dcpyapp/ui/options/ tests/test_file_ops_completion.py && git commit -m "feat: complete file operations, wipe, bookmarks, and space calculations"`
+  Run: `git add src/atbcmder/core/file_ops.py src/atbcmder/ui/main_window.py src/atbcmder/ui/file_panel.py src/atbcmder/ui/options/ tests/test_file_ops_completion.py && git commit -m "feat: complete file operations, wipe, bookmarks, and space calculations"`
 
 ---
 
 ### Task 4: macOS Integrations
 
 **Files:**
-- Create: `dcpyapp/platform/macos.py`
-- Modify: `dcpyapp/main.py`, `dcpyapp/ui/main_window.py`
+- Create: `src/atbcmder/platform/macos.py`
+- Modify: `src/atbcmder/main.py`, `src/atbcmder/ui/main_window.py`
 - Test: `tests/test_macos.py`
 
 **Interfaces:**
@@ -173,7 +173,7 @@
 - [ ] **Step 1: Write macOS integration tests**
   Create `tests/test_macos.py`:
   ```python
-  from dcpyapp.platform.macos import send_to_trash
+  from atbcmder.platform.macos import send_to_trash
   def test_send_to_trash(tmp_path):
       f = tmp_path / "test_trash.txt"
       f.write_text("garbage")
@@ -187,11 +187,11 @@
   Expected: FAIL (missing `platform/macos.py` module).
 
 - [ ] **Step 3: Implement macOS native bindings**
-  Create `dcpyapp/platform/macos.py` using `send2trash` or subprocess command mappings. Modify `main.py` to target macOS native menu configurations. Wire `qlmanage -p` inside `MainWindow` for QuickLook triggers.
+  Create `src/atbcmder/platform/macos.py` using `send2trash` or subprocess command mappings. Modify `main.py` to target macOS native menu configurations. Wire `qlmanage -p` inside `MainWindow` for QuickLook triggers.
 
 - [ ] **Step 4: Run tests to verify passage**
   Run: `pytest tests/test_macos.py`
   Expected: PASS.
 
 - [ ] **Step 5: Commit changes**
-  Run: `git add dcpyapp/platform/macos.py dcpyapp/main.py dcpyapp/ui/main_window.py tests/test_macos.py && git commit -m "feat: add native macOS QuickLook, Spotlight, Trash, and menu integrations"`
+  Run: `git add src/atbcmder/platform/macos.py src/atbcmder/main.py src/atbcmder/ui/main_window.py tests/test_macos.py && git commit -m "feat: add native macOS QuickLook, Spotlight, Trash, and menu integrations"`

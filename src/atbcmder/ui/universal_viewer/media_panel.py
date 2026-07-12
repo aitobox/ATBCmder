@@ -1,7 +1,8 @@
 from __future__ import annotations
 import os
 from PySide6.QtCore import QUrl, Qt
-from PySide6.QtWidgets import QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QSlider, QStyle, QWidget
+from PySide6.QtGui import QPixmap, QImage, QFont
+from PySide6.QtWidgets import QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QSlider, QStyle, QWidget, QStackedWidget
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
 from PySide6.QtMultimediaWidgets import QVideoWidget
 from .base_panel import BaseViewerPanel
@@ -39,11 +40,108 @@ class FullScreenVideoWidget(QVideoWidget):
             super().keyPressEvent(event)
 
 
+class AudioWidget(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.layout = QVBoxLayout(self)
+        self.layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.layout.setSpacing(20)
+        
+        self.cover_label = QLabel(self)
+        self.cover_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.cover_label.setFixedSize(300, 300)
+        self.cover_label.setStyleSheet("background-color: #222; border-radius: 10px;")
+        
+        self.title_label = QLabel("Unknown Title")
+        title_font = QFont()
+        title_font.setPointSize(24)
+        title_font.setBold(True)
+        self.title_label.setFont(title_font)
+        self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        
+        self.artist_label = QLabel("Unknown Artist")
+        artist_font = QFont()
+        artist_font.setPointSize(16)
+        self.artist_label.setFont(artist_font)
+        self.artist_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.artist_label.setStyleSheet("color: #888;")
+        
+        self.album_label = QLabel("Unknown Album")
+        album_font = QFont()
+        album_font.setPointSize(14)
+        self.album_label.setFont(album_font)
+        self.album_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.album_label.setStyleSheet("color: #666;")
+        
+        self.layout.addStretch()
+        self.layout.addWidget(self.cover_label)
+        self.layout.addWidget(self.title_label)
+        self.layout.addWidget(self.artist_label)
+        self.layout.addWidget(self.album_label)
+        self.layout.addStretch()
+        
+        self.setDefaultCover()
+
+    def setDefaultCover(self):
+        self.cover_label.setText("🎵")
+        font = QFont()
+        font.setPointSize(100)
+        self.cover_label.setFont(font)
+        self.cover_label.setStyleSheet("background-color: #2c2c2c; color: #555; border-radius: 15px;")
+        
+    def loadMetadata(self, filepath: str):
+        self.title_label.setText(os.path.basename(filepath))
+        self.artist_label.setText("Unknown Artist")
+        self.album_label.setText("Unknown Album")
+        self.setDefaultCover()
+        
+        if not MUTAGEN_AVAILABLE:
+            return
+            
+        try:
+            f = mutagen.File(filepath)
+            if f is None:
+                return
+                
+            # Mutagen provides dictionary-like access to tags, but types can be lists.
+            title = f.get("TIT2") or f.get("title") or f.get("©nam")
+            if title:
+                self.title_label.setText(str(title[0] if isinstance(title, list) else title))
+                
+            artist = f.get("TPE1") or f.get("artist") or f.get("©ART")
+            if artist:
+                self.artist_label.setText(str(artist[0] if isinstance(artist, list) else artist))
+                
+            album = f.get("TALB") or f.get("album") or f.get("©alb")
+            if album:
+                self.album_label.setText(str(album[0] if isinstance(album, list) else album))
+                
+            art_data = None
+            if hasattr(f, "tags") and f.tags:
+                for key, tag in f.tags.items():
+                    if key.startswith("APIC:"):
+                        art_data = tag.data
+                        break
+                    elif key == "covr":
+                        art_data = tag[0] if isinstance(tag, list) else tag
+                        break
+            
+            if not art_data and hasattr(f, "pictures") and f.pictures:
+                art_data = f.pictures[0].data
+
+            if art_data:
+                pixmap = QPixmap()
+                if pixmap.loadFromData(art_data):
+                    pixmap = pixmap.scaled(300, 300, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
+                    self.cover_label.setPixmap(pixmap)
+                    self.cover_label.setText("")
+        except Exception as e:
+            print(f"Error parsing metadata for {filepath}: {e}")
+
 class MediaPanel(BaseViewerPanel):
-    SUPPORTED_EXTENSIONS = frozenset({
-        ".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac",
-        ".mp4", ".mkv", ".avi", ".mov", ".webm"
-    })
+    AUDIO_EXTENSIONS = frozenset({".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac"})
+    VIDEO_EXTENSIONS = frozenset({".mp4", ".mkv", ".avi", ".mov", ".webm"})
+    SUPPORTED_EXTENSIONS = frozenset(AUDIO_EXTENSIONS | VIDEO_EXTENSIONS)
     REQUIRED_PACKAGES = []
 
     def __init__(self, parent=None):
@@ -56,10 +154,17 @@ class MediaPanel(BaseViewerPanel):
         self.audio_output = QAudioOutput(self)
         self.player.setAudioOutput(self.audio_output)
         
+        self.display_stack = QStackedWidget(self)
+        self.layout.addWidget(self.display_stack, stretch=1)
+        
         self.video_widget = FullScreenVideoWidget(self)
         self.video_widget.panel = self
-        self.layout.addWidget(self.video_widget, stretch=1)
         self.player.setVideoOutput(self.video_widget)
+        
+        self.audio_widget = AudioWidget(self)
+        
+        self.display_stack.addWidget(self.video_widget)
+        self.display_stack.addWidget(self.audio_widget)
         
         # Container for all controls so we can hide them in fullscreen
         self.controls_widget = QWidget(self)
@@ -120,6 +225,15 @@ class MediaPanel(BaseViewerPanel):
         self.player.playbackStateChanged.connect(self._state_changed)
 
     def load(self, filepath: str) -> None:
+        ext = os.path.splitext(filepath)[1].lower()
+        if ext in self.AUDIO_EXTENSIONS:
+            self.display_stack.setCurrentWidget(self.audio_widget)
+            self.audio_widget.loadMetadata(filepath)
+            self.fullscreen_btn.hide()
+        else:
+            self.display_stack.setCurrentWidget(self.video_widget)
+            self.fullscreen_btn.show()
+            
         self.player.setSource(QUrl.fromLocalFile(filepath))
         self.player.play()
 

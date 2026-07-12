@@ -2825,7 +2825,7 @@ class MainWindow(QMainWindow):
 <li><b>Tools</b> — Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)</li>
 <li><b>Configuration</b> — Preferences dialog, Save Settings, Save Position</li>
 </ul>
-<p>This is a Python port of <a href='https://doublecmd.org'>ATBCmder</a>,
+<p>This is a Python port of <a href='https://cmder.aitobox.com'>ATBCmder</a>,
 originally written in Pascal (Lazarus/FPC).</p>
 """)
         layout.addWidget(browser)
@@ -2837,7 +2837,7 @@ originally written in Pascal (Lazarus/FPC).</p>
     def cmd_VisitHomePage(self) -> None:
         """Open ATBCmder home page in browser."""
         from PySide6.QtGui import QDesktopServices
-        QDesktopServices.openUrl(QUrl("https://doublecmd.org"))
+        QDesktopServices.openUrl(QUrl("https://cmder.aitobox.com"))
     def cmd_OperationsViewer(self) -> None:
         """Show background file operations viewer dialog."""
         from PySide6.QtWidgets import QDialog, QDialogButtonBox, QTableWidget, QTableWidgetItem, QVBoxLayout

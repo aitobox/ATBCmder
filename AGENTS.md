@@ -22,7 +22,7 @@
 PYTHONPATH=src conda run -n ATBDoubleCMD python -m atbcmder.main
 
 # Or via script:
-./scripts/doublecmd_py.sh
+./scripts/ATBCmder_py.sh
 ```
 
 ## How to Test

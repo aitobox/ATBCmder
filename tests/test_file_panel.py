@@ -1,0 +1,164 @@
+import os
+from PySide6.QtCore import Qt
+from dcpyapp.ui.file_panel import FileTableView
+from dcpyapp.core.fs_model import FileSystemModel
+
+def test_brief_view_columns_hidden(qtbot):
+    model = FileSystemModel()
+    view = FileTableView(model)
+    qtbot.addWidget(view)
+    
+    # Default view should show all columns
+    assert not view.isColumnHidden(1)
+    
+    # Toggle brief view mode (only column 0 should be visible)
+    view.set_brief_view(True)
+    assert view.isColumnHidden(1)
+    assert view.isColumnHidden(2)
+
+def test_file_panel_right_click_timer(qtbot, tmp_path):
+    from PySide6.QtCore import Qt, QPoint
+    from PySide6.QtGui import QMouseEvent
+    
+    # Create some dummy files so the model has rows
+    (tmp_path / "test1.txt").touch()
+    
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    
+    # wait for model to load
+    qtbot.waitUntil(lambda: model.rowCount() > 1, timeout=1000)
+    
+    file_panel = FileTableView(model)
+    qtbot.addWidget(file_panel)
+    
+    # We mock show_context_menu on the window
+    window = file_panel.window()
+    context_menu_called = False
+    
+    def mock_show(*args, **kwargs):
+        nonlocal context_menu_called
+        context_menu_called = True
+        
+    window.show_context_menu = mock_show
+    
+    # Click on the first row (e.g. index 1 since 0 is "..")
+    rect = file_panel.visualRect(file_panel.model().index(1, 0))
+    center = rect.center()
+    
+    # Use a signal catcher for space_pressed
+    with qtbot.waitSignal(file_panel.space_pressed, timeout=1000) as blocker:
+        # Right click (press without release to simulate long press)
+        qtbot.mousePress(file_panel.viewport(), Qt.MouseButton.RightButton, pos=center)
+
+    assert blocker.args == [1]  # row 1
+
+    # Context menu shouldn't be shown immediately
+    assert not context_menu_called
+    
+    # Wait for timer (500ms)
+    qtbot.wait(600)
+    
+    # Now it should be called
+    assert context_menu_called
+
+def test_file_panel_right_click_short_press(qtbot, tmp_path):
+    from PySide6.QtCore import Qt
+    
+    (tmp_path / "test1.txt").touch()
+    
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model.rowCount() > 1, timeout=1000)
+    
+    file_panel = FileTableView(model)
+    qtbot.addWidget(file_panel)
+    
+    window = file_panel.window()
+    context_menu_called = False
+    
+    def mock_show(*args, **kwargs):
+        nonlocal context_menu_called
+        context_menu_called = True
+        
+    window.show_context_menu = mock_show
+    
+    rect = file_panel.visualRect(file_panel.model().index(1, 0))
+    center = rect.center()
+    
+    qtbot.mousePress(file_panel.viewport(), Qt.MouseButton.RightButton, pos=center)
+    
+    # Wait a little, but less than 500ms
+    qtbot.wait(100)
+    
+    qtbot.mouseRelease(file_panel.viewport(), Qt.MouseButton.RightButton, pos=center)
+    
+    # Wait remaining time to ensure timer doesn't fire
+    qtbot.wait(600)
+    
+    assert not context_menu_called
+
+def test_file_panel_right_click_mouse_move(qtbot, tmp_path):
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+    from PySide6.QtWidgets import QApplication
+    
+    (tmp_path / "test1.txt").touch()
+    
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model.rowCount() > 1, timeout=1000)
+    
+    file_panel = FileTableView(model)
+    qtbot.addWidget(file_panel)
+    
+    window = file_panel.window()
+    context_menu_called = False
+    
+    def mock_show(*args, **kwargs):
+        nonlocal context_menu_called
+        context_menu_called = True
+        
+    window.show_context_menu = mock_show
+    
+    rect = file_panel.visualRect(file_panel.model().index(1, 0))
+    center = rect.center()
+    
+    qtbot.mousePress(file_panel.viewport(), Qt.MouseButton.RightButton, pos=center)
+    
+    # Small move (jitter, should NOT cancel)
+    global_pos_small = file_panel.viewport().mapToGlobal(center)
+    global_pos_small.setX(global_pos_small.x() + 2) # small jitter
+    
+    # Simulate small move
+    jitter_event = QMouseEvent(
+        QMouseEvent.Type.MouseMove,
+        QPointF(center.x() + 2, center.y()),
+        QPointF(global_pos_small.x(), global_pos_small.y()),
+        Qt.MouseButton.RightButton,
+        Qt.MouseButton.RightButton,
+        Qt.KeyboardModifier.NoModifier
+    )
+    file_panel.mouseMoveEvent(jitter_event)
+    
+    # Large move (should cancel)
+    drag_dist = QApplication.startDragDistance()
+    global_pos_large = file_panel.viewport().mapToGlobal(center)
+    global_pos_large.setX(global_pos_large.x() + drag_dist + 5)
+    
+    move_event = QMouseEvent(
+        QMouseEvent.Type.MouseMove,
+        QPointF(center.x() + drag_dist + 5, center.y()),
+        QPointF(global_pos_large.x(), global_pos_large.y()),
+        Qt.MouseButton.RightButton,
+        Qt.MouseButton.RightButton,
+        Qt.KeyboardModifier.NoModifier
+    )
+    file_panel.mouseMoveEvent(move_event)
+    
+    # Wait for timer (500ms)
+    qtbot.wait(600)
+    
+    # Context menu should NOT be shown
+    assert not context_menu_called
+

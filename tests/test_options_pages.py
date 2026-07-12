@@ -1,0 +1,397 @@
+"""Tests for options pages and config defaults."""
+import pytest
+from dcpyapp.core.config import Config
+
+
+@pytest.fixture(autouse=True)
+def _isolate_config(tmp_path, monkeypatch):
+    """Isolate config to a temp file so tests don't pollute the real config."""
+    import dcpyapp.core.config as cfg_mod
+    monkeypatch.setattr(cfg_mod, "_CONFIG_DIR", tmp_path)
+    monkeypatch.setattr(cfg_mod, "_CONFIG_FILE", tmp_path / "test_config.xml")
+    Config._instance = None
+    yield
+    Config._instance = None
+
+
+class TestConfigDefaults:
+    def test_language_defaults(self):
+        cfg = Config()
+        assert cfg.get("language", "po_file", default=None) == "en"
+
+    def test_packer_defaults(self):
+        cfg = Config()
+        assert cfg.get("packer", "default_format", default=None) == "zip"
+        assert cfg.get("packer", "seven_zip_path", default=None) == "7z"
+
+    def test_viewer_defaults(self):
+        cfg = Config()
+        assert cfg.get("viewer", "wrap_text", default=None) is False
+        assert cfg.get("viewer", "tab_size", default=None) == 8
+        assert cfg.get("viewer", "max_text_width", default=None) == 1024
+        assert cfg.get("viewer", "font_name", default=None) == "Menlo"
+        assert cfg.get("viewer", "font_size", default=None) == 14
+
+    def test_editor_defaults(self):
+        cfg = Config()
+        assert cfg.get("editor", "tab_width", default=None) == 8
+        assert cfg.get("editor", "right_edge", default=None) == 80
+        assert cfg.get("editor", "block_indent", default=None) == 2
+        assert cfg.get("editor", "find_word_at_cursor", default=None) is True
+        assert cfg.get("editor", "word_wrap", default=None) is False
+        assert cfg.get("editor", "font_name", default=None) == "Menlo"
+        assert cfg.get("editor", "font_size", default=None) == 14
+        assert cfg.get("editor", "wait_time_ms", default=None) == 2000
+        assert cfg.get("editor", "auto_indent", default=None) is True
+
+    def test_hotlist_defaults(self):
+        cfg = Config()
+        assert cfg.get("hotlist", "add_target", default=None) is False
+        assert cfg.get("hotlist", "full_expand", default=None) is False
+        assert cfg.get("hotlist", "show_path_in_popup", default=None) is False
+        assert cfg.get("hotlist", "show_only_valid_env", default=None) is True
+        assert cfg.get("hotlist", "insert_position", default=None) == "smart"
+        assert cfg.get("hotlist", "filename_style", default=None) == "absolute"
+        assert cfg.get("hotlist", "path_relative_to", default=None) == "%COMMANDER_PATH%"
+
+    def test_quick_search_defaults(self):
+        cfg = Config()
+        assert cfg.get("quick_search", "match_beginning", default=None) is True
+        assert cfg.get("quick_search", "match_ending", default=None) is True
+        assert cfg.get("quick_search", "case_sensitive", default=None) is False
+        assert cfg.get("quick_search", "items", default=None) == "files_and_directories"
+        assert cfg.get("quick_search", "diacritics", default=None) is True
+        assert cfg.get("quick_filter", "auto_hide", default=None) is True
+        assert cfg.get("quick_filter", "save_session", default=None) is False
+
+    def test_plugins_defaults(self):
+        cfg = Config()
+        assert cfg.get("plugins", "filename_style", default=None) == "absolute"
+        assert cfg.get("plugins", "path_relative_to", default=None) == "%COMMANDER_PATH%"
+        assert cfg.get("plugins", "auto_tweak", default=None) is False
+        assert cfg.get("plugins", "wcx_config_view_mode", default=None) == "by_plugin"
+        assert cfg.get("plugins", "dsx_list", default=None) == []
+        assert cfg.get("plugins", "wcx_list", default=None) == []
+        assert cfg.get("plugins", "wdx_list", default=None) == []
+        assert cfg.get("plugins", "wfx_list", default=None) == []
+        assert cfg.get("plugins", "wlx_list", default=None) == []
+
+    def test_tabs_defaults(self):
+        cfg = Config()
+        assert cfg.get("tabs", "always_visible", default=None) is True
+        assert cfg.get("tabs", "confirm_close_all", default=None) is True
+        assert cfg.get("tabs", "confirm_close_locked", default=None) is True
+        assert cfg.get("tabs", "activate_panel_on_click", default=None) is True
+        assert cfg.get("tabs", "close_on_doubleclick", default=None) is True
+        assert cfg.get("tabs", "reuse_tab_when_possible", default=None) is True
+        assert cfg.get("tabs", "show_asterisk_for_locked", default=None) is True
+        assert cfg.get("tabs", "limit", default=None) == 32
+        assert cfg.get("tabs", "position", default=None) == "top"
+        assert cfg.get("tabs", "action_on_double_click", default=None) == "favorite_tabs"
+
+    def test_view_sort_defaults(self):
+        cfg = Config()
+        assert cfg.get("view", "sort_case_sensitive", default=None) is False
+        assert cfg.get("view", "sort_natural", default=None) is False
+        assert cfg.get("view", "sort_special", default=None) is False
+        assert cfg.get("view", "sort_folder_mode", default=None) == "folders_first"
+        assert cfg.get("view", "new_files_position", default=None) == "sorted"
+        assert cfg.get("view", "updated_files_position", default=None) == "no_change"
+        assert cfg.get("view", "datetime_format_long", default=None) == "%Y-%m-%d %H:%M:%S"
+        assert cfg.get("view", "datetime_format_sync", default=None) == "%Y.%m.%d %H:%M:%S"
+
+    def test_external_tools_extended(self):
+        cfg = Config()
+        assert cfg.get("tools", "viewer_enabled", default=None) is False
+        assert cfg.get("tools", "viewer_params", default=None) == ""
+        assert cfg.get("tools", "viewer_run_in_terminal", default=None) is False
+        assert cfg.get("tools", "editor_enabled", default=None) is False
+        assert cfg.get("tools", "editor_params", default=None) == ""
+        assert cfg.get("tools", "editor_run_in_terminal", default=None) is False
+        assert cfg.get("tools", "differ_enabled", default=None) is False
+        assert cfg.get("tools", "differ_params", default=None) == ""
+        assert cfg.get("tools", "differ_run_in_terminal", default=None) is False
+        assert cfg.get("tools", "terminal", default=None) == ""
+
+
+class TestBaseOptionsPage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.base_page import BaseOptionsPage
+        page = BaseOptionsPage()
+        qtbot.addWidget(page)
+        assert page.is_dirty() is False
+        assert page.page_title == "Unknown"
+
+    def test_mark_dirty(self, qtbot):
+        from dcpyapp.ui.options.base_page import BaseOptionsPage
+        page = BaseOptionsPage()
+        page.mark_dirty()
+        assert page.is_dirty() is True
+        page.mark_clean()
+        assert page.is_dirty() is False
+
+
+class TestLanguagePage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.page_language import LanguagePage
+        page = LanguagePage()
+        qtbot.addWidget(page)
+        assert page.page_title == "Language"
+
+    def test_load_settings(self, qtbot):
+        from dcpyapp.ui.options.page_language import LanguagePage
+        page = LanguagePage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._lang_combo.count() > 0
+
+    def test_save_settings(self, qtbot):
+        from dcpyapp.ui.options.page_language import LanguagePage
+        from dcpyapp.core.config import Config
+        page = LanguagePage()
+        qtbot.addWidget(page)
+        page._lang_combo.setCurrentText("zh_CN")
+        page.save_settings()
+        assert Config().get("language", "po_file") == "zh_CN"
+        Config().set("language", "po_file", "en")
+
+
+class TestPackerPage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.page_packer import PackerPage
+        page = PackerPage()
+        qtbot.addWidget(page)
+        assert page.page_title == "Packer"
+
+    def test_load_settings(self, qtbot):
+        from dcpyapp.ui.options.page_packer import PackerPage
+        page = PackerPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._format_combo.count() > 0
+
+    def test_save_settings(self, qtbot):
+        from dcpyapp.ui.options.page_packer import PackerPage
+        from dcpyapp.core.config import Config
+        page = PackerPage()
+        qtbot.addWidget(page)
+        page._sevenzip_edit.setText("/custom/7z")
+        page.save_settings()
+        assert Config().get("packer", "seven_zip_path") == "/custom/7z"
+        Config().set("packer", "seven_zip_path", "7z")
+
+
+class TestViewerPage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.page_viewer import ViewerPage
+        page = ViewerPage()
+        qtbot.addWidget(page)
+        assert page.page_title == "Viewer"
+
+    def test_load_save(self, qtbot):
+        from dcpyapp.ui.options.page_viewer import ViewerPage
+        from dcpyapp.core.config import Config
+        page = ViewerPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._wrap_check.isChecked() is False
+        page._wrap_check.setChecked(True)
+        page.save_settings()
+        assert Config().get("viewer", "wrap_text") is True
+        Config().set("viewer", "wrap_text", False)
+
+    def test_external_viewer_settings(self, qtbot):
+        from dcpyapp.ui.options.page_viewer import ViewerPage
+        from dcpyapp.core.config import Config
+        page = ViewerPage()
+        qtbot.addWidget(page)
+        page._ext_enabled_check.setChecked(True)
+        page._ext_path_edit.setText("/usr/bin/less")
+        page.save_settings()
+        assert Config().get("tools", "viewer_enabled") is True
+        assert Config().get("tools", "viewer") == "/usr/bin/less"
+        Config().set("tools", "viewer_enabled", False)
+        Config().set("tools", "viewer", "")
+
+
+class TestEditorPage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.page_editor import EditorPage
+        page = EditorPage()
+        qtbot.addWidget(page)
+        assert page.page_title == "Editor"
+
+    def test_load_save(self, qtbot):
+        from dcpyapp.ui.options.page_editor import EditorPage
+        from dcpyapp.core.config import Config
+        page = EditorPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._tab_spin.value() == 8
+        page._tab_spin.setValue(4)
+        page.save_settings()
+        assert Config().get("editor", "tab_width") == 4
+        Config().set("editor", "tab_width", 8)
+
+    def test_external_editor(self, qtbot):
+        from dcpyapp.ui.options.page_editor import EditorPage
+        from dcpyapp.core.config import Config
+        page = EditorPage()
+        qtbot.addWidget(page)
+        page._ext_enabled_check.setChecked(True)
+        page._ext_path_edit.setText("/usr/bin/vim")
+        page.save_settings()
+        assert Config().get("tools", "editor_enabled") is True
+        assert Config().get("tools", "editor") == "/usr/bin/vim"
+        Config().set("tools", "editor_enabled", False)
+        Config().set("tools", "editor", "")
+
+
+class TestHotlistPage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.page_hotlist import DirectoryHotlistPage
+        page = DirectoryHotlistPage()
+        qtbot.addWidget(page)
+        assert page.page_title == "Directory Hotlist"
+
+    def test_load_save(self, qtbot):
+        from dcpyapp.ui.options.page_hotlist import DirectoryHotlistPage
+        from dcpyapp.core.config import Config
+        page = DirectoryHotlistPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._add_target_check.isChecked() is False
+        page._add_target_check.setChecked(True)
+        page.save_settings()
+        assert Config().get("hotlist", "add_target") is True
+        Config().set("hotlist", "add_target", False)
+
+
+class TestQuickSearchPage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.page_quicksearch import QuickSearchPage
+        page = QuickSearchPage()
+        qtbot.addWidget(page)
+        assert page.page_title == "Quick Search/Filter"
+
+    def test_load_save(self, qtbot):
+        from dcpyapp.ui.options.page_quicksearch import QuickSearchPage
+        from dcpyapp.core.config import Config
+        page = QuickSearchPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._case_check.isChecked() is False
+        page._case_check.setChecked(True)
+        page.save_settings()
+        assert Config().get("quick_search", "case_sensitive") is True
+        Config().set("quick_search", "case_sensitive", False)
+
+
+class TestPluginsPage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.page_plugins import PluginsPage
+        page = PluginsPage()
+        qtbot.addWidget(page)
+        assert page.page_title == "Plugins"
+
+    def test_load_save(self, qtbot):
+        from dcpyapp.ui.options.page_plugins import PluginsPage
+        from dcpyapp.core.config import Config
+        page = PluginsPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._auto_tweak_check.isChecked() is False
+        page._auto_tweak_check.setChecked(True)
+        page.save_settings()
+        assert Config().get("plugins", "auto_tweak") is True
+        Config().set("plugins", "auto_tweak", False)
+
+
+class TestTabsPage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.page_tabs import TabsPage
+        page = TabsPage()
+        qtbot.addWidget(page)
+        assert page.page_title == "Folder Tabs"
+
+    def test_load_save(self, qtbot):
+        from dcpyapp.ui.options.page_tabs import TabsPage
+        from dcpyapp.core.config import Config
+        page = TabsPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._visible_check.isChecked() is True
+        page._visible_check.setChecked(False)
+        page.save_settings()
+        assert Config().get("tabs", "always_visible") is False
+        Config().set("tabs", "always_visible", True)
+
+    def test_limit_spin(self, qtbot):
+        from dcpyapp.ui.options.page_tabs import TabsPage
+        from dcpyapp.core.config import Config
+        page = TabsPage()
+        qtbot.addWidget(page)
+        page._limit_spin.setValue(10)
+        page.save_settings()
+        assert Config().get("tabs", "limit") == 10
+        Config().set("tabs", "limit", 32)
+
+
+class TestFileViewPage:
+    def test_creation(self, qtbot):
+        from dcpyapp.ui.options.page_fileview import FileViewPage
+        page = FileViewPage()
+        qtbot.addWidget(page)
+        assert page.page_title == "File Views"
+
+    def test_load_save(self, qtbot):
+        from dcpyapp.ui.options.page_fileview import FileViewPage
+        from dcpyapp.core.config import Config
+        page = FileViewPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._case_check.isChecked() is False
+        page._case_check.setChecked(True)
+        page.save_settings()
+        assert Config().get("view", "sort_case_sensitive") is True
+        Config().set("view", "sort_case_sensitive", False)
+
+    def test_date_format(self, qtbot):
+        from dcpyapp.ui.options.page_fileview import FileViewPage
+        from dcpyapp.core.config import Config
+        page = FileViewPage()
+        qtbot.addWidget(page)
+        page._datetime_edit.setText("%d/%m/%Y")
+        page.save_settings()
+        assert Config().get("view", "datetime_format_long") == "%d/%m/%Y"
+        Config().set("view", "datetime_format_long", "%Y-%m-%d %H:%M:%S")
+
+
+class TestOptionsDialogIntegration:
+    def test_all_pages_registered(self, qtbot):
+        from dcpyapp.ui.options.options_dialog import OptionsDialog
+        dlg = OptionsDialog()
+        qtbot.addWidget(dlg)
+        page_titles = dlg._get_page_titles()
+        assert "Language" in page_titles
+        assert "Packer" in page_titles
+        assert "Viewer" in page_titles
+        assert "Editor" in page_titles
+        assert "Directory Hotlist" in page_titles
+        assert "Quick Search/Filter" in page_titles
+        assert "Plugins" in page_titles
+        assert "Folder Tabs" in page_titles
+        assert "File Views" in page_titles
+
+    def test_page_switching(self, qtbot):
+        from dcpyapp.ui.options.options_dialog import OptionsDialog
+        dlg = OptionsDialog()
+        qtbot.addWidget(dlg)
+        dlg._switch_to_page("Language")
+        assert dlg._stacked.currentWidget().page_title == "Language"
+
+    def test_total_page_count(self, qtbot):
+        from dcpyapp.ui.options.options_dialog import OptionsDialog
+        dlg = OptionsDialog()
+        qtbot.addWidget(dlg)
+        assert len(dlg._pages) == 12

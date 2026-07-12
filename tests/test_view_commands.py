@@ -1,0 +1,90 @@
+import os
+import tempfile
+import shutil
+from unittest.mock import patch
+from dcpyapp.ui.main_window import MainWindow
+
+def test_view_commands(qtbot):
+    temp_dir = tempfile.mkdtemp()
+    
+    def mock_get(section, option, default=None):
+        if "path" in option:
+            return temp_dir
+        return default
+
+    try:
+        # Patch Config.get to always return temp_dir for paths
+        with patch('dcpyapp.core.config.Config.get', side_effect=mock_get):
+            window = MainWindow()
+            qtbot.addWidget(window)
+            window.show()
+            
+            # Wait for initial directory load to finish
+            for panel in [window.left_panel, window.right_panel]:
+                model = panel.current_model()
+                qtbot.waitUntil(lambda: model.current_path == temp_dir and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+            
+            # Test brief views
+            window.cmd_LeftBriefView(True)
+            assert window.left_panel._brief_view is True
+            window.cmd_LeftBriefView(False)
+            assert window.left_panel._brief_view is False
+            
+            window.cmd_RightBriefView(True)
+            assert window.right_panel._brief_view is True
+            
+            # Test flat views
+            window.cmd_LeftFlatView(True)
+            assert window.left_panel.current_model().flat_view is True
+            window.cmd_LeftFlatView(False)
+            assert window.left_panel.current_model().flat_view is False
+            
+            window.cmd_RightFlatView(True)
+            assert window.right_panel.current_model().flat_view is True
+            
+            # Test Tree Views
+            # Test Tree Views
+            window.cmd_TreeView(True)
+            assert window.left_panel.current_tab().tree_view.isVisible()
+            assert not window.left_panel.current_tab().stacked.isVisible()
+            window.cmd_TreeView(False)
+            assert not window.left_panel.current_tab().tree_view.isVisible()
+            assert window.left_panel.current_tab().stacked.isVisible()
+
+            window.cmd_TreeViewSplit(True)
+            assert window.left_panel.current_tab().tree_view.isVisible()
+            assert window.left_panel.current_tab().stacked.isVisible()
+            window.cmd_TreeViewSplit(False)
+            assert not window.left_panel.current_tab().tree_view.isVisible()
+            assert window.left_panel.current_tab().stacked.isVisible()
+            
+            window.cmd_TreeViewBoth(True)
+            assert window.left_panel.current_tab().tree_view.isVisible()
+            assert window.left_panel.current_tab().stacked.isVisible()
+            assert window.right_panel.current_tab().tree_view.isVisible()
+            assert window.right_panel.current_tab().stacked.isVisible()
+            window.cmd_TreeViewBoth(False)
+            assert not window.left_panel.current_tab().tree_view.isVisible()
+            assert window.left_panel.current_tab().stacked.isVisible()
+            assert not window.right_panel.current_tab().tree_view.isVisible()
+            assert window.right_panel.current_tab().stacked.isVisible()
+
+            # Verify existence of other view commands
+            assert hasattr(window, "cmd_ColumnsView")
+            assert hasattr(window, "cmd_ThumbnailsView")
+            assert hasattr(window, "cmd_QuickView")
+            assert hasattr(window, "cmd_QuickSearch")
+            assert hasattr(window, "cmd_QuickFilter")
+            assert hasattr(window, "cmd_LeftColumnsView")
+            assert hasattr(window, "cmd_LeftThumbView")
+            assert hasattr(window, "cmd_RightColumnsView")
+            assert hasattr(window, "cmd_RightThumbView")
+            assert hasattr(window, "cmd_FlatViewSel")
+
+    finally:
+        if 'window' in locals():
+            for p in [window.left_panel, window.right_panel]:
+                for tab in p.tabs:
+                    if tab.model._loader:
+                        tab.model._loader.wait()
+        shutil.rmtree(temp_dir)

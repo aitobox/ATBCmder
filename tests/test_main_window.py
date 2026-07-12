@@ -1,0 +1,59 @@
+"""
+Tests for main_window.py
+Specifically focusing on the context menu and open with functionality.
+"""
+import sys
+import pytest
+from unittest.mock import patch, MagicMock
+
+from PySide6.QtCore import Qt, QPoint
+from PySide6.QtWidgets import QApplication
+
+from dcpyapp.ui.main_window import MainWindow
+
+@pytest.fixture
+def app(qapp):
+    return qapp
+
+@pytest.fixture
+def main_win(app):
+    with patch('dcpyapp.core.config.Config.save'):
+        win = MainWindow()
+        yield win
+        win.close()
+
+def test_open_with_app_success(main_win):
+    with patch('subprocess.Popen') as mock_popen:
+        main_win._open_with_app('/test/app.app', ['/test/file.txt'])
+        
+        if sys.platform == "darwin":
+            mock_popen.assert_called_once_with(["open", "-a", "/test/app.app", "/test/file.txt"])
+        else:
+            mock_popen.assert_called_once_with(["/test/app.app", "/test/file.txt"])
+
+def test_open_with_app_failure(main_win):
+    with patch('subprocess.Popen', side_effect=OSError("Test error")), \
+         patch('PySide6.QtWidgets.QMessageBox.critical') as mock_critical:
+        
+        main_win._open_with_app('/test/app.app', ['/test/file.txt'])
+        
+        mock_critical.assert_called_once()
+        args = mock_critical.call_args[0]
+        assert "Test error" in args[2]
+
+def test_open_with_other(main_win):
+    with patch('PySide6.QtWidgets.QFileDialog.getOpenFileName', return_value=('/selected/app.exe', '')) as mock_dialog, \
+         patch.object(main_win, '_open_with_app') as mock_open:
+        
+        main_win._open_with_other(['/test/file.txt'])
+        
+        mock_dialog.assert_called_once()
+        mock_open.assert_called_once_with('/selected/app.exe', ['/test/file.txt'])
+        
+        # Check defaults based on platform
+        call_args = mock_dialog.call_args[0]
+        if sys.platform == 'darwin':
+            assert call_args[2] == "/Applications"
+        else:
+            from pathlib import Path
+            assert call_args[2] == str(Path.home())

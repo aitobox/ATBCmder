@@ -1,0 +1,77 @@
+import pytest
+from unittest.mock import patch
+from PySide6.QtCore import Qt, QPoint, QModelIndex
+from PySide6.QtWidgets import QMenu, QWidget
+from dcpyapp.ui.tree_view import DirTreeView
+
+def test_tree_view_init(qtbot, tmp_path):
+    view = DirTreeView(root_path=str(tmp_path))
+    qtbot.addWidget(view)
+    assert view.model() is not None
+    assert not view.tree_model.show_files
+
+def test_tree_view_toggle_show_files(qtbot, tmp_path, monkeypatch):
+    view = DirTreeView(root_path=str(tmp_path))
+    qtbot.addWidget(view)
+    
+    old_model = view.tree_model
+    assert not old_model.show_files
+    
+    monkeypatch.setattr(QMenu, "exec", lambda *args, **kwargs: None)
+    view._show_context_menu(QPoint(10, 10))
+    
+    menus = view.findChildren(QMenu)
+    assert len(menus) == 1
+    action = menus[0].actions()[0]
+    
+    action.trigger()
+    
+    assert view.tree_model is not old_model
+    assert view.tree_model.show_files
+    assert view.model() is view.tree_model
+
+def test_tree_view_show_context_menu(qtbot, tmp_path, monkeypatch):
+    view = DirTreeView(root_path=str(tmp_path))
+    qtbot.addWidget(view)
+    
+    monkeypatch.setattr(QMenu, "exec", lambda *args, **kwargs: None)
+    view._show_context_menu(QPoint(10, 10))
+    
+    menus = view.findChildren(QMenu)
+    assert len(menus) == 1
+    menu = menus[0]
+    
+    actions = menu.actions()
+    assert len(actions) == 1
+    assert actions[0].text() == "Show Files"
+    assert actions[0].isCheckable()
+    assert actions[0].parent() is menu
+
+def test_tree_view_on_clicked(qtbot, tmp_path):
+    test_dir = tmp_path / "dummy_dir"
+    test_dir.mkdir()
+    
+    view = DirTreeView(root_path=str(tmp_path))
+    qtbot.addWidget(view)
+    
+    qtbot.waitUntil(lambda: view.model().rowCount(QModelIndex()) > 0, timeout=2000)
+    
+    index = view.model().index(0, 0)
+    assert index.isValid()
+    
+    with qtbot.waitSignal(view.path_selected, timeout=1000) as blocker:
+        view.clicked.emit(index)
+        
+    assert blocker.signal_triggered
+    node = index.internalPointer()
+    assert blocker.args[0] == node.entry.path
+
+def test_tree_view_on_clicked_invalid_index(qtbot, tmp_path):
+    view = DirTreeView(root_path=str(tmp_path))
+    qtbot.addWidget(view)
+    
+    invalid_index = QModelIndex()
+    assert not invalid_index.isValid()
+    
+    with qtbot.assertNotEmitted(view.path_selected):
+        view._on_clicked(invalid_index)

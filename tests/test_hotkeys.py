@@ -1,0 +1,51 @@
+from PySide6.QtGui import QKeyEvent, QKeySequence
+from PySide6.QtCore import Qt, QEvent
+from dcpyapp.core.hotkeys import HotkeyManager
+
+def test_hotkeys_resolution():
+    # Reset singleton instance to ensure clean state
+    HotkeyManager._reset_instance()
+    try:
+        mgr = HotkeyManager()
+        mgr.bind("Main", "F3", "cm_View")
+        mgr.bind("FilePanel", "Space", "cm_SelectOrDeselectFile")
+        
+        # String resolution tests
+        assert mgr.resolve_key("Main", "F3") == "cm_View"
+        assert mgr.resolve_key("FilePanel", "Space") == "cm_SelectOrDeselectFile"
+        
+        # Fallback resolution tests
+        assert mgr.resolve_key("FilePanel", "F3") == "cm_View"
+        
+        # QKeyEvent resolution tests
+        event_f3 = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_F3, Qt.KeyboardModifier.NoModifier)
+        assert mgr.resolve_key("Main", event_f3) == "cm_View"
+        assert mgr.resolve_key("FilePanel", event_f3) == "cm_View"
+        
+        event_space = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Space, Qt.KeyboardModifier.NoModifier)
+        assert mgr.resolve_key("FilePanel", event_space) == "cm_SelectOrDeselectFile"
+        # Space should not resolve to file panel command if we are in Main context, since Main is the global fallback, not FilePanel
+        assert mgr.resolve_key("Main", event_space) is None
+    finally:
+        HotkeyManager._reset_instance()
+
+def test_hotkey_manager_contexts():
+    from unittest.mock import patch
+    # Mock config defaults to be empty for hotkeys, to ensure that the pre-defined contexts
+    # are always initialized by the HotkeyManager itself, regardless of defaults/user config.
+    try:
+        with patch("dcpyapp.core.hotkeys.Config") as mock_config_cls:
+            # Mock Config().get() to return empty dict
+            mock_config_cls.return_value.get.return_value = {}
+            
+            with patch("dcpyapp.core.config._DEFAULTS", {"hotkeys": {"Main": {}}}):
+                HotkeyManager._reset_instance()
+                mgr = HotkeyManager()
+                for ctx in ["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"]:
+                    assert ctx in mgr._bindings
+    finally:
+        HotkeyManager._reset_instance()
+
+
+
+

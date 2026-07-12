@@ -1,0 +1,134 @@
+"""
+Tests that MainWindow registers a live-reload subscriber for i18n.
+"""
+from __future__ import annotations
+
+import pytest
+
+from dcpyapp.core import i18n
+
+
+def test_main_window_registers_retranslate_subscriber(qapp):
+    from dcpyapp.ui.main_window import MainWindow
+
+    # Snapshot the active subscriber count *before* construction.
+    before = len(i18n._subscribers)
+    window = MainWindow()
+    try:
+        after = len(i18n._subscribers)
+        # Construction must have added exactly one new subscriber.
+        assert after - before == 1
+        # The MainWindow keeps an unsubscribe handle on `_i18n_unsub`.
+        assert callable(getattr(window, "_i18n_unsub", None))
+        # Switching language must not crash; subscriber is invoked.
+        i18n.setup(language="en")
+        i18n.change_language("fr")
+        # Switch back to en so other tests are not affected.
+        i18n.change_language("en")
+    finally:
+        # Drop the subscriber to keep the global list clean for later tests.
+        window._i18n_unsub()
+        window.setParent(None)
+        import shiboken6
+
+        if shiboken6.isValid(window):
+            shiboken6.delete(window)
+        qapp.processEvents()
+
+
+def test_main_window_toolbar_exists_and_toggles(qapp):
+    from dcpyapp.ui.main_window import MainWindow
+    window = MainWindow()
+    window.show()
+    try:
+        assert window.main_toolbar is not None
+        assert window.main_toolbar.objectName() == "MainToolBar"
+        assert window.main_toolbar.isVisible() is True
+        
+        # Verify it has loaded actions (default items)
+        actions = window.main_toolbar.actions()
+        assert len(actions) > 0
+
+        # Test toggling
+        window.cmd_VisButtonbar(False)
+        assert window.main_toolbar.isVisible() is False
+        assert window._cfg.get("ui", "toolbar_visible") is False
+        
+        window.cmd_VisButtonbar(True)
+        assert window.main_toolbar.isVisible() is True
+        assert window._cfg.get("ui", "toolbar_visible") is True
+    finally:
+        window.hide()
+        window.setParent(None)
+        import shiboken6
+        if shiboken6.isValid(window):
+            shiboken6.delete(window)
+        qapp.processEvents()
+
+
+def test_main_window_toolbar_features(qapp):
+    from dcpyapp.ui.main_window import MainWindow
+    from dcpyapp.core.toolbar_manager import ToolbarItem
+    from PySide6.QtWidgets import QSizePolicy
+
+    window = MainWindow()
+    try:
+        tb = window.toolbar_mgr.get_toolbar("main")
+        assert tb is not None
+        
+        tb.items = [
+            ToolbarItem(item_type="button", command_id="cm_Copy", icon_name="edit-copy"),
+            ToolbarItem(item_type="spacer"),
+            ToolbarItem(item_type="separator"),
+            # item with None command_id (should be skipped)
+            ToolbarItem(item_type="button", command_id=None, icon_name="no-cmd"),
+            # item with empty command_id (should fallback description to "")
+            ToolbarItem(item_type="button", command_id="", icon_name="empty-cmd"),
+        ]
+        
+        window.populate_toolbar()
+        
+        actions = window.main_toolbar.actions()
+        # 1. button cm_Copy
+        # 2. spacer widget
+        # 3. separator
+        # 4. button None (skipped)
+        # 5. button "" (empty description)
+        assert len(actions) == 4
+        
+        # Test spacer properties
+        spacer_widget = window.main_toolbar.widgetForAction(actions[1])
+        assert spacer_widget is not None
+        assert spacer_widget.sizePolicy().horizontalPolicy() == QSizePolicy.Policy.Expanding
+        
+        # Test cm_Copy action tooltip & status tip
+        act_copy = actions[0]
+        assert act_copy.toolTip() != ""
+        assert act_copy.statusTip() != ""
+        
+        # Test empty command_id fallback description & tips
+        act_empty = actions[3]
+        assert act_empty.toolTip() == ""
+        assert act_empty.statusTip() == ""
+
+        # Test command aliases for cm_MkDir and cm_FileSearch
+        mock_called = {}
+        window.cmd_MakeDir = lambda: mock_called.update({"MakeDir": True})
+        window.cmd_Search = lambda: mock_called.update({"Search": True})
+        
+        window.command_registry.execute("cm_MkDir")
+        window.command_registry.execute("cm_FileSearch")
+        assert mock_called.get("MakeDir") is True
+        assert mock_called.get("Search") is True
+
+        # Test translation reloading clears and rebuilds
+        window.retranslate_ui()
+        actions_after = window.main_toolbar.actions()
+        assert len(actions_after) == 4
+        
+    finally:
+        window.setParent(None)
+        import shiboken6
+        if shiboken6.isValid(window):
+            shiboken6.delete(window)
+        qapp.processEvents()

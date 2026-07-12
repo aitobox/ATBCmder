@@ -1,0 +1,50 @@
+import os
+import tempfile
+import shutil
+from unittest.mock import patch
+from dcpyapp.ui.main_window import MainWindow
+
+def test_file_ops_extensions(qtbot):
+    temp_dir = tempfile.mkdtemp()
+    
+    def mock_get(section, option, default=None):
+        if "path" in option:
+            return temp_dir
+        return default
+
+    try:
+        # Patch Config.get to always return temp_dir for paths
+        with patch('dcpyapp.core.config.Config.get', side_effect=mock_get):
+            window = MainWindow()
+            qtbot.addWidget(window)
+            window.show()
+            
+            # Wait for initial directory load to finish
+            for panel in [window.left_panel, window.right_panel]:
+                model = panel.current_model()
+                qtbot.waitUntil(lambda: model.current_path == temp_dir and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+            
+            # Verify presence of all file operations extensions command methods
+            assert hasattr(window, "cmd_CopyNoAsk")
+            assert hasattr(window, "cmd_CopySamePanel")
+            assert hasattr(window, "cmd_RenameNoAsk")
+            assert hasattr(window, "cmd_RenameOnly")
+            assert hasattr(window, "cmd_EditNew")
+            assert hasattr(window, "cmd_EditComment")
+            assert hasattr(window, "cmd_CountDirContent")
+            assert hasattr(window, "cmd_SetFileProperties")
+            assert hasattr(window, "cmd_FileProperties")
+            assert hasattr(window, "cmd_FileLinker")
+            assert hasattr(window, "cmd_FileSpliter")
+            assert hasattr(window, "cmd_ExtractFiles")
+            assert hasattr(window, "cmd_PackFiles")
+            assert hasattr(window, "cmd_TestArchive")
+            assert hasattr(window, "cmd_CompareContents")
+
+    finally:
+        if 'window' in locals():
+            for p in [window.left_panel, window.right_panel]:
+                for tab in p.tabs:
+                    if tab.model._loader:
+                        tab.model._loader.wait()
+        shutil.rmtree(temp_dir)

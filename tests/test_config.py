@@ -8,7 +8,7 @@ def mock_config_path(tmp_path):
     import atbcmder.core.config as config_mod
     orig_file = config_mod._CONFIG_FILE
     orig_dir = config_mod._CONFIG_DIR
-    config_mod._CONFIG_FILE = tmp_path / "doublecmd.xml"
+    config_mod._CONFIG_FILE = tmp_path / "atbcmder.xml"
     config_mod._CONFIG_DIR = tmp_path
     
     # Reset singleton

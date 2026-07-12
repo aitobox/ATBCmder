@@ -15,7 +15,7 @@ from atbcmder.plugins.dsx.base_dsx import BaseDSXPlugin
 _BUILTIN_PLUGIN_DIRS = [
     "atbcmder.plugins.dsx",
 ]
-_USER_PLUGIN_DIR = Path.home() / ".config" / "doublecmd" / "plugins" / "dsx"
+_USER_PLUGIN_DIR = Path.home() / ".config" / "atbcmder" / "plugins" / "dsx"
 
 
 class DSXPluginManager:

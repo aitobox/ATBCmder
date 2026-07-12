@@ -1,4 +1,4 @@
-# Design Spec: Python + PySide6 Double Commander macOS Refactor
+# Design Spec: Python + PySide6 ATBCmder macOS Refactor
 
 ## 1. Project Overview & Scope
 We are refactoring a dual-panel file manager written in Pascal, adapting it for macOS using Python and PySide6. The project consists of porting and aligning the functionality while keeping the existing UI structure, ensuring native macOS compatibility, high-fidelity shortcuts, and configuration persistence.
@@ -10,7 +10,7 @@ The source files of the Pascal version are in `src/` and the new Python codebase
 src/atbcmder/
 ├── main.py                    # App entrypoint (macOS NSApplication configuration)
 ├── core/
-│   ├── config.py              # XML configuration manager compatible with doublecmd.xml
+│   ├── config.py              # XML configuration manager compatible with atbcmder.xml
 │   ├── hotkeys.py             # Context-aware hotkey management system
 │   ├── commands.py            # Global command registry for cm_* actions
 │   ├── file_ops.py            # Complete file operations (Copy, Move, Delete, Wipe, Link, Permissions)
@@ -32,8 +32,8 @@ src/atbcmder/
 ---
 
 ## 2. XML Configuration System
-The Python application will read and write a `doublecmd.xml` configuration file compatible with the Pascal version.
-- **Location:** `~/Library/Application Support/doublecmd/doublecmd.xml` (macOS default path)
+The Python application will read and write a `atbcmder.xml` configuration file compatible with the Pascal version.
+- **Location:** `~/Library/Application Support/atbcmder/atbcmder.xml` (macOS default path)
 - **Engine:** Python's standard `xml.etree.ElementTree`.
 - **Properties Mapping:**
   - `<MainWindow>`: Geometry, maximize state, splitter position.

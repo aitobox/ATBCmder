@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implement the full command system — all ~230 `cm_*` internal commands used in Pascal Double Commander. Commands are the backbone for keyboard shortcuts, toolbar buttons, hotkeys, and the command line. Currently only a subset (<50) is registered.
+Implement the full command system — all ~230 `cm_*` internal commands used in Pascal ATBCmder. Commands are the backbone for keyboard shortcuts, toolbar buttons, hotkeys, and the command line. Currently only a subset (<50) is registered.
 
 ## Status
 

@@ -2,11 +2,11 @@
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Port 9 missing settings categories from Pascal Double Commander's options dialog into the Python port — i18n, packer, viewer, editor, directory hotlist, quick search, plugins, tabs, and file view advanced.
+**Goal:** Port 9 missing settings categories from Pascal ATBCmder's options dialog into the Python port — i18n, packer, viewer, editor, directory hotlist, quick search, plugins, tabs, and file view advanced.
 
 **Architecture:** Each category follows the same pattern: (1) add config keys to `_DEFAULTS` in `config.py`, (2) create an options page widget in `ui/options/page_*.py`, (3) register the page in `OptionsDialog`, (4) add tests. All pages descend from a shared `BaseOptionsPage` that provides load/save helpers and dirty tracking.
 
-**Tech Stack:** Python 3.12+, PySide6 (Qt6), pytest, conda env `ATBDoubleCMD`
+**Tech Stack:** Python 3.12+, PySide6 (Qt6), pytest, conda env `ATBCmder`
 
 ---
 
@@ -14,12 +14,12 @@
 
 ### How to Run Tests
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py -v
 ```
 
 ### How to Run the App
 ```bash
-conda run -n ATBDoubleCMD python -m atbcmder.main
+conda run -n ATBCmder python -m atbcmder.main
 ```
 
 ### Key Files You'll Touch
@@ -209,7 +209,7 @@ class TestConfigDefaults:
 **Step 3: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestConfigDefaults -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestConfigDefaults -v
 ```
 Expected: All tests FAIL with `AssertionError` (config keys don't exist yet).
 
@@ -345,7 +345,7 @@ Also add to the existing `"view"` section:
 **Step 5: Run test to verify it passes**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestConfigDefaults -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestConfigDefaults -v
 ```
 Expected: All tests PASS.
 
@@ -422,7 +422,7 @@ class TestBaseOptionsPage:
 **Step 8: Run all tests**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py -v
 ```
 Expected: All PASS.
 
@@ -474,7 +474,7 @@ class TestLanguagePage:
 **Step 2: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestLanguagePage -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestLanguagePage -v
 ```
 Expected: FAIL — module not found.
 
@@ -566,7 +566,7 @@ class LanguagePage(BaseOptionsPage):
 **Step 4: Run test to verify it passes**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestLanguagePage -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestLanguagePage -v
 ```
 Expected: PASS.
 
@@ -617,7 +617,7 @@ class TestPackerPage:
 **Step 2: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestPackerPage -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestPackerPage -v
 ```
 Expected: FAIL — module not found.
 
@@ -779,7 +779,7 @@ class _BrowseWrapper(QWidget):
 **Step 4: Run test to verify it passes**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestPackerPage -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestPackerPage -v
 ```
 Expected: PASS.
 
@@ -838,7 +838,7 @@ class TestViewerPage:
 **Step 2: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestViewerPage -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestViewerPage -v
 ```
 Expected: FAIL — module not found.
 
@@ -1034,7 +1034,7 @@ class ViewerPage(BaseOptionsPage):
 **Step 4: Run test to verify it passes**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestViewerPage -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestViewerPage -v
 ```
 Expected: PASS.
 
@@ -1093,7 +1093,7 @@ class TestEditorPage:
 **Step 2: Run test to verify it fails**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestEditorPage -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestEditorPage -v
 ```
 Expected: FAIL.
 
@@ -2045,7 +2045,7 @@ class TestOptionsDialogIntegration:
 **Step 3: Run test → FAIL**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py::TestOptionsDialogIntegration -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py::TestOptionsDialogIntegration -v
 ```
 
 **Step 4: Update OptionsDialog to register all pages**
@@ -2084,7 +2084,7 @@ Add the `_get_page_titles` and `_switch_to_page` helper methods if they don't ex
 **Step 6: Run full test suite**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_options_pages.py -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_options_pages.py -v
 ```
 Expected: All PASS.
 
@@ -2102,14 +2102,14 @@ git commit -m "feat: wire all 9 options pages into OptionsDialog"
 **Step 1: Run the full test suite**
 
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/ -q
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/ -q
 ```
 Expected: All tests pass (except the 1 pre-existing `test_tab_panel_focus_navigation` failure).
 
 **Step 2: Run the app and verify Options dialog**
 
 ```bash
-conda run -n ATBDoubleCMD python -m atbcmder.main
+conda run -n ATBCmder python -m atbcmder.main
 ```
 Menu → View → Preferences → Verify all 9 new pages appear with working controls.
 
@@ -2146,7 +2146,7 @@ git commit -m "test: verify all options pages load and save correctly"
 
 - The `BaseOptionsPage` provides `load_settings()`, `save_settings()`, `is_dirty()`, `mark_dirty()`, `mark_clean()`, and `reset_defaults()`.
 - All pages follow the same pattern: `_build_ui()` creates widgets, `load_settings()` reads config, `save_settings()` writes config.
-- Config is saved via `Config().save()` which writes to the XML file at `~/Library/Application Support/doublecmd/doublecmd.xml` (macOS).
+- Config is saved via `Config().save()` which writes to the XML file at `~/Library/Application Support/atbcmder/atbcmder.xml` (macOS).
 - The `PackerPage._make_browse_edit()` method creates a QLineEdit + browse button combo — reuse this pattern for all path fields.
 - Date format uses Python `strftime` patterns (not Pascal `FormatSettings` patterns).
 - Plugin list tables are placeholder UI (no drag-drop or actual plugin loading yet) — they will be wired when plugin subsystems are fully implemented.

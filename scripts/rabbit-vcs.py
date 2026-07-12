@@ -1,5 +1,5 @@
 #
-# This is an extension to the Double Commander to allow
+# This is an extension to the ATBCmder to allow
 # integration with the version control systems.
 #
 # Copyright (C) 2009 Jason Heeris <jason.heeris@gmail.com>
@@ -33,13 +33,13 @@ except Exception as e:
   exit(1)
 
 class DCSender:
-  """Double Commander sender class"""
+  """ATBCmder sender class"""
   def rescan_after_process_exit(self, proc, paths):
     print("rescan_after_process_exit")
     return
 
 class DCMenuItem:
-  """Double Commander menu item class"""
+  """ATBCmder menu item class"""
 
   identifier = None
   label = None
@@ -50,7 +50,7 @@ class DCMenuItem:
     return
 
 class DCContextMenu(MenuBuilder):
-  """Double Commander context menu class"""
+  """ATBCmder context menu class"""
 
   signal = "activate"
 
@@ -77,7 +77,7 @@ class DCContextMenu(MenuBuilder):
     return items
 
 class DCMainContextMenu(MainContextMenu):
-  """Double Commander main context menu class"""
+  """ATBCmder main context menu class"""
 
   def Execute(self, identifier):
     # Try to find and execute callback function

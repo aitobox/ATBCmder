@@ -1,1 +1,1 @@
-"""Platform-specific integrations for Double Commander."""
+"""Platform-specific integrations for ATBCmder."""

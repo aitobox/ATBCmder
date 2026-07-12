@@ -5,13 +5,13 @@ Author: AI-assisted (Google Antigravity / Claude Sonnet 4.6)
 
 ## Background
 
-当前 Double Commander Python Port 已有简单的 Directory Hotlist（书签）弹出菜单功能，但：
+当前 ATBCmder Python Port 已有简单的 Directory Hotlist（书签）弹出菜单功能，但：
 
 - 数据以纯路径字符串数组 (`cfg.get("bookmarks", [])`) 存储，无 FriendlyName
 - Preferences 的 "Directory Hotlist" 页面只有选项配置，无增删改查功能
 - Popup 菜单用 `QMenu` 实现，不支持模糊搜索
 
-本设计为这三块补充完整功能，参考原版 Double Commander 的实现风格。
+本设计为这三块补充完整功能，参考原版 ATBCmder 的实现风格。
 
 ## Goals
 

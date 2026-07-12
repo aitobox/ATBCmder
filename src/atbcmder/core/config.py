@@ -1,6 +1,6 @@
 """
 Application configuration management.
-Stores and retrieves settings from an XML config file compatible with doublecmd.xml.
+Stores and retrieves settings from an XML config file compatible with atbcmder.xml.
 """
 import os
 import re
@@ -11,11 +11,11 @@ import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
 if sys.platform == "darwin":
-    _CONFIG_DIR = Path.home() / "Library" / "Application Support" / "doublecmd"
+    _CONFIG_DIR = Path.home() / "Library" / "Application Support" / "atbcmder"
 else:
-    _CONFIG_DIR = Path.home() / ".config" / "doublecmd"
+    _CONFIG_DIR = Path.home() / ".config" / "atbcmder"
 
-_CONFIG_FILE = _CONFIG_DIR / "doublecmd.xml"
+_CONFIG_FILE = _CONFIG_DIR / "atbcmder.xml"
 
 _DEFAULTS: dict[str, Any] = {
     "window": {

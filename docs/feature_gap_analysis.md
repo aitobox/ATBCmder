@@ -1,4 +1,4 @@
-# Double Commander — Feature Gap Analysis (Pascal → Python)
+# ATBCmder — Feature Gap Analysis (Pascal → Python)
 
 > Generated: 2026-07-08
 > Scope: All features across the full Pascal (src/) vs Python (src/atbcmder/) codebases.

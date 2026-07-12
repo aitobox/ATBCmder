@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Move the Double Commander Python port codebase to the ATBCmder repository using a standard `src/` layout.
+**Goal:** Move the ATBCmder Python port codebase to the ATBCmder repository using a standard `src/` layout.
 
 **Architecture:** Use `src/atbcmder` as the root package, separating `tests`, `docs`, and `scripts` at the top level.
 
@@ -133,7 +133,7 @@ find tests -name "*.py" -type f -exec sed -i '' 's/src/atbcmder/atbcmder/g' {} +
 
 ```bash
 cd /Users/brainzhang/work/aitobox/ATBCmder
-PYTHONPATH=src conda run -n ATBDoubleCMD python -m pytest tests/
+PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/
 ```
 Expected: Tests should run and pass (or have the same 1 failure as before).
 

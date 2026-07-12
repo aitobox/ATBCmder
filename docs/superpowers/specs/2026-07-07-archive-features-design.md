@@ -1,7 +1,7 @@
 # Archive Features Enhancement Design
 
 ## Overview
-Replicate and enhance the Double Commander archive/pack functionalities. The goal is to extend format support, add compression level options, introduce archive content preview before extraction, and implement robust file conflict handling during extraction.
+Replicate and enhance the ATBCmder archive/pack functionalities. The goal is to extend format support, add compression level options, introduce archive content preview before extraction, and implement robust file conflict handling during extraction.
 
 ## Architecture & Formats
 We will use an Archive Driver Interface to decouple the format implementations from the threading logic.

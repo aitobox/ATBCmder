@@ -1,5 +1,5 @@
 """
-macOS-specific integrations for Double Commander.
+macOS-specific integrations for ATBCmder.
 
 Provides helper functions for:
 - QuickLook preview (qlmanage -p)

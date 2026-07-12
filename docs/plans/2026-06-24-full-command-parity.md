@@ -2,7 +2,7 @@
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Port remaining 189 Pascal Double Commander commands to Python/PySide6 MainWindow.
+**Goal:** Port remaining 189 Pascal ATBCmder commands to Python/PySide6 MainWindow.
 
 **Architecture:** Implement all remaining `cm_*` commands as python methods starting with `cmd_` or route them via a dispatcher. Map them to QAction structures, menus, toolbar items, or shortcut bindings, coordinating with `src/atbcmder/ui/main_window.py` and updating models/panels accordingly.
 
@@ -53,7 +53,7 @@ def test_navigation_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_navigation_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_navigation_commands.py -v`
 Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_ChangeDirToRoot'`
 
 **Step 3: Write minimal implementation**
@@ -139,7 +139,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_navigation_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_navigation_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -176,7 +176,7 @@ def test_sorting_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_sorting_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_sorting_commands.py -v`
 Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_SortBySize'`
 
 **Step 3: Write minimal implementation**
@@ -227,7 +227,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_sorting_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_sorting_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -264,7 +264,7 @@ def test_selection_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_selection_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_selection_commands.py -v`
 Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_MarkMarkAll'`
 
 **Step 3: Write minimal implementation**
@@ -322,7 +322,7 @@ Add `deselect_by_pattern` in `src/atbcmder/core/fs_model.py` using wildcard logi
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_selection_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_selection_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -360,7 +360,7 @@ def test_tab_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_tab_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_tab_commands.py -v`
 Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_CloseAllTabs'`
 
 **Step 3: Write minimal implementation**
@@ -443,7 +443,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_tab_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_tab_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -479,7 +479,7 @@ def test_clipboard_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_clipboard_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_clipboard_commands.py -v`
 Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_CopyPathOfFilesToClip'`
 
 **Step 3: Write minimal implementation**
@@ -518,7 +518,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_clipboard_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_clipboard_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -553,7 +553,7 @@ def test_view_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_view_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_view_commands.py -v`
 Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_LeftFlatView'`
 
 **Step 3: Write minimal implementation**
@@ -610,7 +610,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_view_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_view_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -644,7 +644,7 @@ def test_panel_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_panel_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_panel_commands.py -v`
 Expected: FAIL with `AttributeError: 'MainWindow' object has no attribute 'cmd_TargetEqualSource'`
 
 **Step 3: Write minimal implementation**
@@ -678,7 +678,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_panel_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_panel_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -712,7 +712,7 @@ def test_system_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_system_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_system_commands.py -v`
 Expected: FAIL
 
 **Step 3: Write minimal implementation**
@@ -755,7 +755,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_system_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_system_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -788,7 +788,7 @@ def test_file_ops_extensions(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_file_ops_extensions.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_file_ops_extensions.py -v`
 Expected: FAIL
 
 **Step 3: Write minimal implementation**
@@ -858,7 +858,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_file_ops_extensions.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_file_ops_extensions.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -891,7 +891,7 @@ def test_cmdline_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_cmdline_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_cmdline_commands.py -v`
 Expected: FAIL
 
 **Step 3: Write minimal implementation**
@@ -939,7 +939,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_cmdline_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_cmdline_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -972,7 +972,7 @@ def test_history_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_history_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_history_commands.py -v`
 Expected: FAIL
 
 **Step 3: Write minimal implementation**
@@ -1028,7 +1028,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_history_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_history_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -1061,7 +1061,7 @@ def test_layout_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_layout_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_layout_commands.py -v`
 Expected: FAIL
 
 **Step 3: Write minimal implementation**
@@ -1096,7 +1096,7 @@ In `src/atbcmder/ui/main_window.py`, add methods:
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_layout_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_layout_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**
@@ -1129,7 +1129,7 @@ def test_misc_commands(qtbot):
 
 **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_misc_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_misc_commands.py -v`
 Expected: FAIL
 
 **Step 3: Write minimal implementation**
@@ -1191,7 +1191,7 @@ In `src/atbcmder/ui/main_window.py`, add stubs or implementations for remaining 
 
 **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest tests/test_misc_commands.py -v`
+Run: `conda run -n ATBCmder python -m pytest tests/test_misc_commands.py -v`
 Expected: PASS
 
 **Step 5: Commit**

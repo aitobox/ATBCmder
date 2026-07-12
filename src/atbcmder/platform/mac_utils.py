@@ -1,4 +1,4 @@
-"""macOS specific utilities for Double Commander Python Port."""
+"""macOS specific utilities for ATBCmder Python Port."""
 import logging
 import os
 import sys

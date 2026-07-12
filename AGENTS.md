@@ -1,8 +1,8 @@
-# Double Commander Python Port — Agent Context
+# ATBCmder Python Port — Agent Context
 
 ## Project Overview
 
-将 [Double Commander](https://github.com/doublecmd/doublecmd) 从 Pascal (Lazarus) 移植到 **Python 3.12+ / PySide6 (Qt6)**。原始项目 ≈20 万行 Pascal，我们逐步重写所有核心功能。
+将 [ATBCmder](https://github.com/doublecmd/doublecmd) 从 Pascal (Lazarus) 移植到 **Python 3.12+ / PySide6 (Qt6)**。原始项目 ≈20 万行 Pascal，我们逐步重写所有核心功能。
 
 ## Tech Stack
 
@@ -11,7 +11,7 @@
 | Language | Python 3.12+ (type hints everywhere) |
 | GUI | PySide6 (Qt6 bindings) |
 | Testing | pytest |
-| Env | conda env `ATBDoubleCMD` |
+| Env | conda env `ATBCmder` |
 | Arch | macOS (cross-platform Qt) |
 | Style | Fusion style, macOS native menu bar |
 
@@ -19,7 +19,7 @@
 
 ```bash
 # From repo root:
-PYTHONPATH=src conda run -n ATBDoubleCMD python -m atbcmder.main
+PYTHONPATH=src conda run -n ATBCmder python -m atbcmder.main
 
 # Or via script:
 ./scripts/ATBCmder_py.sh
@@ -29,10 +29,10 @@ PYTHONPATH=src conda run -n ATBDoubleCMD python -m atbcmder.main
 
 ```bash
 # Run all tests:
-PYTHONPATH=src conda run -n ATBDoubleCMD python -m pytest tests/
+PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/
 
 # Single file:
-PYTHONPATH=src conda run -n ATBDoubleCMD python -m pytest tests/test_xxx.py -v
+PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_xxx.py -v
 
 # All 33 test files pass (1 pre-existing failure: test_tab_panel_focus_navigation)
 ```
@@ -113,7 +113,7 @@ Tasks tagged by priority in the filename (numbered roughly by priority). Start w
 4. **Qt Patterns**: Signals defined as class attrs, QThread for background work
 5. **FileEntry**: `__slots__` for memory efficiency; `FileEntry.virtual()` for non-fs entries
 6. **VFS prefix**: Archive paths use `vfs://{absolute_path}/{child_name}` format
-7. **Config**: XML-based, compatible with original PASCAL `doublecmd.xml`
+7. **Config**: XML-based, compatible with original PASCAL `atbcmder.xml`
 8. **Error handling**: Return `FileOpResult(success, message)` from ops; no bare `except:`
 9. **Testing**: pytest, one file per module, use `PYTHONPATH=src` when running
 

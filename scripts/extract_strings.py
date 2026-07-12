@@ -9,7 +9,7 @@ all source locations where it appears.
 
 Usage (as a module, from repo root)::
 
-    PYTHONPATH=. conda run -n ATBDoubleCMD python -m scripts.extract_strings \\
+    PYTHONPATH=. conda run -n ATBCmder python -m scripts.extract_strings \\
         --source atbcmder \\
         --output atbcmder/locale/atbcmder.pot
 

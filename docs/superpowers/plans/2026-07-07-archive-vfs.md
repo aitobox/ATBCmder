@@ -63,7 +63,7 @@ def test_vfs_path_parsing_and_loading(qtbot, tmp_path):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_vfs_model.py::test_vfs_path_parsing_and_loading -v`
+Run: `PYTHONPATH=. conda run -n ATBCmder pytest tests/test_archive_vfs_model.py::test_vfs_path_parsing_and_loading -v`
 Expected: FAIL due to path not found or invalid vfs parsing.
 
 - [ ] **Step 3: Write minimal implementation**
@@ -140,7 +140,7 @@ Modify `src/atbcmder/core/fs_model.py`:
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_vfs_model.py::test_vfs_path_parsing_and_loading -v`
+Run: `PYTHONPATH=. conda run -n ATBCmder pytest tests/test_archive_vfs_model.py::test_vfs_path_parsing_and_loading -v`
 Expected: PASS
 
 - [ ] **Step 5: Commit**
@@ -201,7 +201,7 @@ def test_vfs_navigation_enter_exit(qtbot, tmp_path):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_vfs_navigation.py -v`
+Run: `PYTHONPATH=. conda run -n ATBCmder pytest tests/test_archive_vfs_navigation.py -v`
 Expected: FAIL, Enter on zip opens `ArchiveDialog` instead of navigating.
 
 - [ ] **Step 3: Write minimal implementation**
@@ -234,7 +234,7 @@ Modify `navigate_parent()` in `fs_model.py` to handle exiting VFS if at VFS root
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_vfs_navigation.py -v`
+Run: `PYTHONPATH=. conda run -n ATBCmder pytest tests/test_archive_vfs_navigation.py -v`
 Expected: PASS
 
 - [ ] **Step 5: Commit**
@@ -290,7 +290,7 @@ def test_vfs_view_file(qtbot, tmp_path, monkeypatch):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_vfs_viewing.py -v`
+Run: `PYTHONPATH=. conda run -n ATBCmder pytest tests/test_archive_vfs_viewing.py -v`
 
 - [ ] **Step 3: Write minimal implementation**
 
@@ -316,7 +316,7 @@ In `MainWindow.cmd_View` or the file activation handler:
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_vfs_viewing.py -v`
+Run: `PYTHONPATH=. conda run -n ATBCmder pytest tests/test_archive_vfs_viewing.py -v`
 
 - [ ] **Step 5: Commit**
 
@@ -366,7 +366,7 @@ def test_repack_worker_delete():
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_repack_worker.py -v`
+Run: `PYTHONPATH=. conda run -n ATBCmder pytest tests/test_archive_repack_worker.py -v`
 
 - [ ] **Step 3: Write minimal implementation**
 
@@ -426,7 +426,7 @@ class RepackWorker(QThread):
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD pytest tests/test_archive_repack_worker.py -v`
+Run: `PYTHONPATH=. conda run -n ATBCmder pytest tests/test_archive_repack_worker.py -v`
 
 - [ ] **Step 5: Commit**
 

@@ -1,7 +1,7 @@
 """
 CLI argument parser — command-line options for the application.
 
-Installed via ``__main__.py`` entry point. Supports all standard Double
+Installed via ``__main__.py`` entry point. Supports all standard ATBCmder
 Commander flags: ``-c``, ``-l``, ``-r``, ``--config``, ``--log``,
 ``--version``, ``--help``, plus positional path arguments.
 """
@@ -31,8 +31,8 @@ class CLIOptions:
 def create_parser() -> argparse.ArgumentParser:
     """Create the argument parser."""
     parser = argparse.ArgumentParser(
-        prog="doublecmd",
-        description="Double Commander — a cross-platform file manager",
+        prog="atbcmder",
+        description="ATBCmder — a cross-platform file manager",
         add_help=True,
     )
 

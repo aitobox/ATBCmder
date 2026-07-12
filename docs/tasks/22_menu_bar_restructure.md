@@ -1,8 +1,8 @@
-# Task: Menu Bar Restructure — Align with Original Double Commander
+# Task: Menu Bar Restructure — Align with Original ATBCmder
 
 ## Overview
 
-当前 Python 端菜单栏仅有 5 个顶级菜单 (File, Mark, Commands, View, Help)，且存在菜单项错位、菜单缺失等问题。本任务将菜单栏重组为原始 Double Commander 的 **9 个顶级菜单**，确保一级菜单与二级菜单的顺序、命令、快捷键与原项目保持一致。
+当前 Python 端菜单栏仅有 5 个顶级菜单 (File, Mark, Commands, View, Help)，且存在菜单项错位、菜单缺失等问题。本任务将菜单栏重组为原始 ATBCmder 的 **9 个顶级菜单**，确保一级菜单与二级菜单的顺序、命令、快捷键与原项目保持一致。
 
 ## Status
 
@@ -196,7 +196,7 @@
 |--------|---------|---------|----------|------|
 | 内容 | &Contents | cm_HelpIndex | | 🔴 未实现 (见 task 20) |
 | 键盘 | &Keyboard | cm_Keyboard | | 🔴 未实现 |
-| 访问官网 | &Visit Double Commander Website | cm_VisitHomePage | | 🔴 未实现 |
+| 访问官网 | &Visit ATBCmder Website | cm_VisitHomePage | | 🔴 未实现 |
 | ─ | ─ | ─ | ─ | ─ |
 | 关于 | &About | cm_About | | ✅ 已实现 |
 

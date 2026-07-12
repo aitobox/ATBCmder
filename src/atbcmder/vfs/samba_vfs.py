@@ -21,7 +21,7 @@ class SambaVFS(BaseNetworkVFS):
             import smbprotocol  # type: ignore[import-untyped]  # noqa: F401
         except ImportError as exc:
             raise ImportError(
-                "smbprotocol is required for Samba. Install with: conda install -n ATBDoubleCMD smbprotocol"
+                "smbprotocol is required for Samba. Install with: conda install -n ATBCmder smbprotocol"
             ) from exc
         # TODO: implement connection using smbprotocol.session.Session
         self._connected = True

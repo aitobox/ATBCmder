@@ -39,7 +39,7 @@ This feature extends the file panels to treat archive files (`.zip`, `.tar`, `.t
   4. Replace the original archive file with the new one.
 - **Large File Warning (User Configuration):**
   - Repacking large archives is computationally expensive.
-  - A new configuration key will be added to `doublecmd.xml`: `<ArchiveRepackWarningMB>100</ArchiveRepackWarningMB>`.
+  - A new configuration key will be added to `atbcmder.xml`: `<ArchiveRepackWarningMB>100</ArchiveRepackWarningMB>`.
   - Before triggering `RepackWorker`, the size of the physical archive is checked.
   - If `size > ArchiveRepackWarningMB * 1024 * 1024`, a `QMessageBox` is shown: "Modifying this archive requires re-packing the entire file, which may take a long time. Do you wish to continue?"
   - Only proceed if the user clicks "Yes".

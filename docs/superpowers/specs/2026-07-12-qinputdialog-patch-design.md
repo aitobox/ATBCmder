@@ -1,9 +1,9 @@
 # Design Specification: Global Keyboard Navigation for QInputDialog & Dialogs
 
 ## 1. Overview
-The goal is to ensure that all message boxes and input dialogs in Double Commander support a keyboard-first operation mode on macOS, without relying on users modifying OS-level Accessibility keyboard settings. 
+The goal is to ensure that all message boxes and input dialogs in ATBCmder support a keyboard-first operation mode on macOS, without relying on users modifying OS-level Accessibility keyboard settings. 
 
-We previously patched `QDialog` and `QMessageBox`. This specification extends the patch to cover `QInputDialog`, which Double Commander uses heavily for file renaming, folder creation, and user queries.
+We previously patched `QDialog` and `QMessageBox`. This specification extends the patch to cover `QInputDialog`, which ATBCmder uses heavily for file renaming, folder creation, and user queries.
 
 ## 2. Requirements
 - All `QInputDialog` popups must allow Tab/Shift+Tab navigation between input fields and OK/Cancel buttons.

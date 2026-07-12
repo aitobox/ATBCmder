@@ -41,7 +41,7 @@ class SFTPVFS(BaseNetworkVFS):
             import paramiko
         except ImportError as exc:
             raise ImportError(
-                "paramiko is required for SFTP. Install with: conda install -n ATBDoubleCMD paramiko"
+                "paramiko is required for SFTP. Install with: conda install -n ATBCmder paramiko"
             ) from exc
 
         try:

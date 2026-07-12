@@ -1,4 +1,4 @@
-# Double Commander Refactor Phase 2 Implementation Plan
+# ATBCmder Refactor Phase 2 Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -11,7 +11,7 @@
 ## Global Constraints
 
 - Target macOS native patterns, using PySide6's automatically mapped Command key modifier for control sequences where appropriate.
-- Save configuration compatibility in XML format at `~/Library/Application Support/doublecmd/doublecmd.xml`.
+- Save configuration compatibility in XML format at `~/Library/Application Support/atbcmder/atbcmder.xml`.
 - DRY, YAGNI, TDD, frequent commits.
 
 ---

@@ -24,7 +24,7 @@ from atbcmder.core.config import Config
 # Cache configuration
 # ---------------------------------------------------------------------------
 
-CACHE_DIR = Path.home() / ".cache" / "doublecmd" / "thumbnails"
+CACHE_DIR = Path.home() / ".cache" / "atbcmder" / "thumbnails"
 DEFAULT_SIZE = 128
 DEFAULT_MEMORY_CACHE_SIZE = 500  # number of pixmaps to keep in memory
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".svg", ".heic", ".psd"}

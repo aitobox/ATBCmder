@@ -50,7 +50,7 @@ def test_qinputdialog_getText_has_strong_focus(qtbot, monkeypatch):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_dialog_focus.py -v`
+Run: `conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_dialog_focus.py -v`
 Expected: FAIL due to buttons not having StrongFocus.
 
 - [ ] **Step 3: Write implementation**
@@ -112,12 +112,12 @@ QInputDialog.getInt = custom_get_int
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_dialog_focus.py -v`
+Run: `conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_dialog_focus.py -v`
 Expected: PASS
 
 - [ ] **Step 5: Run regression tests**
 
-Run: `conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/ -v`
+Run: `conda run -n ATBCmder python -m pytest src/atbcmder/tests/ -v`
 Expected: All tests PASS.
 
 - [ ] **Step 6: Commit**

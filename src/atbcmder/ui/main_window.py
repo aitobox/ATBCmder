@@ -1,5 +1,5 @@
 """
-Main Window container of the Double Commander application.
+Main Window container of the ATBCmder application.
 Coordinates panels, splitters, menu commands, and action buttons.
 """
 from __future__ import annotations
@@ -58,13 +58,13 @@ except ImportError:
 
 class MainWindow(QMainWindow):
     """
-    Double Commander main window containing menus, dual panels,
+    ATBCmder main window containing menus, dual panels,
     command line executor, and function keys bar.
     """
     def __init__(self) -> None:
         super().__init__()
         self._cfg = Config()
-        self.setWindowTitle(tr("Double Commander (Python Edition)"))
+        self.setWindowTitle(tr("ATBCmder (Python Edition)"))
         # Register live re-translation: when language changes at runtime,
         # re-apply tr() to every widget tree under this window.
         self._i18n_unsub = i18n.on_language_changed(lambda _lang: retranslate_all())
@@ -348,7 +348,7 @@ class MainWindow(QMainWindow):
 
     def retranslate_ui(self) -> None:
         """Re-apply translations to window title and menu bar."""
-        self.setWindowTitle(tr("Double Commander (Python Edition)"))
+        self.setWindowTitle(tr("ATBCmder (Python Edition)"))
         self.menuBar().clear()
         self._init_menu()
         self.populate_toolbar()
@@ -1065,7 +1065,7 @@ class MainWindow(QMainWindow):
         help_menu.addAction(act_keyboard)
         add_act("cm_Keyboard", act_keyboard)
 
-        act_visit = QAction(tr("&Visit Double Commander Website"), self)
+        act_visit = QAction(tr("&Visit ATBCmder Website"), self)
         act_visit.triggered.connect(self.cmd_VisitHomePage)
         help_menu.addAction(act_visit)
         add_act("cm_VisitHomePage", act_visit)
@@ -2551,7 +2551,7 @@ class MainWindow(QMainWindow):
 
     def cmd_OpenStash(self) -> None:
         """Open the stash directory (temporary file holding area) in active panel."""
-        stash_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd"))) / "stash"
+        stash_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder"))) / "stash"
         stash_dir.mkdir(parents=True, exist_ok=True)
         model = self.active_panel.current_model()
         if model:
@@ -2617,7 +2617,7 @@ class MainWindow(QMainWindow):
 
     def _tabs_state_file(self, name: str) -> Path:
         """Get path for saved tabs state file under config dir."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
         tabs_dir = cfg_dir / "tabs"
         tabs_dir.mkdir(parents=True, exist_ok=True)
         return tabs_dir / f"{name}.json"
@@ -2636,7 +2636,7 @@ class MainWindow(QMainWindow):
 
     def cmd_LoadFavoriteTabs(self) -> None:
         """Load a named favorite tabs set into active panel."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
         tabs_dir = cfg_dir / "tabs"
         if not tabs_dir.exists():
             return
@@ -2661,7 +2661,7 @@ class MainWindow(QMainWindow):
 
     def cmd_NextFavoriteTabs(self) -> None:
         """Cycle to next favorite tabs set."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
         tabs_dir = cfg_dir / "tabs"
         if not tabs_dir.exists():
             return
@@ -2687,7 +2687,7 @@ class MainWindow(QMainWindow):
 
     def cmd_PreviousFavoriteTabs(self) -> None:
         """Cycle to previous favorite tabs set."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
         tabs_dir = cfg_dir / "tabs"
         if not tabs_dir.exists():
             return
@@ -2715,7 +2715,7 @@ class MainWindow(QMainWindow):
         """Reload the current favorite tabs set (reset to saved state)."""
         current = self._cfg.get("Favorites", "LastFavoriteTabs", default="")
         if current:
-            cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+            cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
             filepath = cfg_dir / "tabs" / f"{current}.json"
             if filepath.exists():
                 import json
@@ -2814,12 +2814,12 @@ class MainWindow(QMainWindow):
         """Show help index dialog."""
         from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser
         dlg = QDialog(self)
-        dlg.setWindowTitle(tr("Help — Double Commander (Python Edition)"))
+        dlg.setWindowTitle(tr("Help — ATBCmder (Python Edition)"))
         dlg.resize(700, 500)
         layout = QVBoxLayout(dlg)
         browser = QTextBrowser(dlg)
         browser.setHtml("""
-<h1>Double Commander (Python Edition)</h1>
+<h1>ATBCmder (Python Edition)</h1>
 <h2>Help Index</h2>
 <ul>
 <li><b>File Operations</b> — F5 Copy, F6 Move, F8 Delete, F7 MkDir</li>
@@ -2831,7 +2831,7 @@ class MainWindow(QMainWindow):
 <li><b>Tools</b> — Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)</li>
 <li><b>Configuration</b> — Preferences dialog, Save Settings, Save Position</li>
 </ul>
-<p>This is a Python port of <a href='https://doublecmd.org'>Double Commander</a>,
+<p>This is a Python port of <a href='https://doublecmd.org'>ATBCmder</a>,
 originally written in Pascal (Lazarus/FPC).</p>
 """)
         layout.addWidget(browser)
@@ -2841,7 +2841,7 @@ originally written in Pascal (Lazarus/FPC).</p>
         dlg.exec()
 
     def cmd_VisitHomePage(self) -> None:
-        """Open Double Commander home page in browser."""
+        """Open ATBCmder home page in browser."""
         from PySide6.QtGui import QDesktopServices
         QDesktopServices.openUrl(QUrl("https://doublecmd.org"))
     def cmd_OperationsViewer(self) -> None:
@@ -2888,7 +2888,7 @@ originally written in Pascal (Lazarus/FPC).</p>
 
     def _log_file_path(self) -> Path:
         """Get path for the application log file."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
         cfg_dir.mkdir(parents=True, exist_ok=True)
         return cfg_dir / "dcpy.log"
 
@@ -3130,7 +3130,7 @@ originally written in Pascal (Lazarus/FPC).</p>
 
     def cmd_ConfigFavoriteTabs(self) -> None:
         """Manage favorite tabs sets — show list with delete/rename options."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
         tabs_dir = cfg_dir / "tabs"
         if not tabs_dir.exists() or not list(tabs_dir.glob("*.json")):
             QMessageBox.information(self, tr("Favorite Tabs"), tr("No saved tab sets found. Use Tabs > Save Favorite Tabs first."))

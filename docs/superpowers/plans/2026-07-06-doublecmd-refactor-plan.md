@@ -1,8 +1,8 @@
-# Double Commander macOS Refactor Implementation Plan
+# ATBCmder macOS Refactor Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Refactor the Double Commander Python/PySide6 implementation on macOS to replicate the Pascal version's original features (XML configuration compatibility, context-aware hotkeys, robust file actions, and native macOS integrations).
+**Goal:** Refactor the ATBCmder Python/PySide6 implementation on macOS to replicate the Pascal version's original features (XML configuration compatibility, context-aware hotkeys, robust file actions, and native macOS integrations).
 
 **Architecture:** A decoupled Command Registry distributes commands (`cm_*`) to context-aware listeners; a native XML engine replaces the current simple JSON config; background workers are augmented with macOS-native utilities (send2trash, qlmanage, mdfind).
 
@@ -10,7 +10,7 @@
 
 ## Global Constraints
 - Target macOS native patterns, using PySide6's automatically mapped Command key modifier for control sequences where appropriate.
-- Save configuration compatibility in XML format at `~/Library/Application Support/doublecmd/doublecmd.xml`.
+- Save configuration compatibility in XML format at `~/Library/Application Support/atbcmder/atbcmder.xml`.
 - DRY, YAGNI, TDD, frequent commits.
 
 ---
@@ -34,7 +34,7 @@
   import os
   from atbcmder.core.config import Config
   def test_xml_config_get_set(tmp_path):
-      cfg_file = tmp_path / "doublecmd.xml"
+      cfg_file = tmp_path / "atbcmder.xml"
       # Mock the configuration path
       import atbcmder.core.config as config_mod
       config_mod._CONFIG_FILE = cfg_file

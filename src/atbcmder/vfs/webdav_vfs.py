@@ -57,7 +57,7 @@ class WebDAVVFS(BaseNetworkVFS):
             from webdav3.client import Client  # type: ignore[import-untyped]
         except ImportError as exc:
             raise ImportError(
-                "webdavclient3 is required for WebDAV. Install with: conda install -n ATBDoubleCMD webdavclient3"
+                "webdavclient3 is required for WebDAV. Install with: conda install -n ATBCmder webdavclient3"
             ) from exc
 
         is_https = self._url.scheme == "webdavs" or self._port == 443

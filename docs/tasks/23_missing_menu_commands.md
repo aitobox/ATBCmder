@@ -142,7 +142,7 @@
 | cm_ConfigFolderTabs | Configuration of folder tabs | 🟡 Stub | P2 | Med | 标签行为配置对话框 |
 | cm_ConfigArchivers | Configuration of Archivers | 🟡 Stub | P2 | Med | 归档器配置 (外部压缩程序路径/参数) |
 | cm_ConfigSavePos | Save Position | 🟡 Stub | P2 | Low | 保存窗口位置/大小到配置 |
-| cm_ConfigSaveSettings | Save Settings | 🟡 Stub | P2 | Low | 保存所有设置到 doublecmd.xml |
+| cm_ConfigSaveSettings | Save Settings | 🟡 Stub | P2 | Low | 保存所有设置到 atbcmder.xml |
 
 ---
 
@@ -152,7 +152,7 @@
 |---------|---------|------|--------|--------|------|
 | cm_HelpIndex | &Contents | 🔴 未实现 | P2 | Med | 帮助内容索引, 详见 task `20_help_system.md` |
 | cm_Keyboard | &Keyboard | 🔴 未实现 | P2 | Low | 快捷键参考列表对话框 |
-| cm_VisitHomePage | &Visit Double Commander Website | 🔴 未实现 | P2 | Low | 在浏览器打开官方网站 URL |
+| cm_VisitHomePage | &Visit ATBCmder Website | 🔴 未实现 | P2 | Low | 在浏览器打开官方网站 URL |
 
 ---
 

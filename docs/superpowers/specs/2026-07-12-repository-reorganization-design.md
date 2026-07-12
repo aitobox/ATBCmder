@@ -1,7 +1,7 @@
 # Repository Reorganization Design
 
 ## Overview
-This document outlines the directory structure and file migration plan for moving the Python port of Double Commander (`atbcmder`) from the `aitobox/doublecmd` repository to the new `aitobox/ATBCmder` repository.
+This document outlines the directory structure and file migration plan for moving the Python port of ATBCmder (`atbcmder`) from the `aitobox/doublecmd` repository to the new `aitobox/ATBCmder` repository.
 
 ## Approach
 The reorganization will use the **`src/` layout** pattern, which is the recommended best practice for modern Python projects. This pattern separates the package source code from tests, scripts, and documentation, ensuring reliable packaging and testing.

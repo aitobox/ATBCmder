@@ -2,14 +2,14 @@
 
 ## Overview
 
-This document outlines the design to integrate a main toolbar (`QToolBar`) in the Python/PySide6 port of Double Commander, matching the original Pascal application's visual style. The icons will be extracted from the original Lazarus codebase's action theme, ensuring pixel-perfect fidelity.
+This document outlines the design to integrate a main toolbar (`QToolBar`) in the Python/PySide6 port of ATBCmder, matching the original Pascal application's visual style. The icons will be extracted from the original Lazarus codebase's action theme, ensuring pixel-perfect fidelity.
 
 ## Requirements
 
 1. **Asset Copying**: Extract all PNG icon files from the original project's `pixmaps/dctheme/24x24/actions/` directory and place them into a new self-contained directory `src/atbcmder/resources/icons/`.
 2. **QToolBar Integration**: Integrate a non-movable, non-floatable `QToolBar` at the top of the `MainWindow` (below the menu bar).
 3. **Dynamic Icon Resolution**: Robustly load icons by looking up the configured `icon_name` (e.g. `edit-copy`) first, then falling back to `command_id` in lowercase (e.g. `cm_copy`), and finally checking a manual command-to-icon fallback mapping for known mismatches.
-4. **Visibility Control**: Allow showing/hiding the main toolbar through a new checkable menu item "Show Toolbar" in the "Show" menu. Persist this setting inside the global Double Commander XML configuration file.
+4. **Visibility Control**: Allow showing/hiding the main toolbar through a new checkable menu item "Show Toolbar" in the "Show" menu. Persist this setting inside the global ATBCmder XML configuration file.
 5. **Action Dispatching**: Bind clicking toolbar buttons to the `CommandRegistry` to execute corresponding `cm_*` commands dynamically.
 
 ## Architecture & File Layout

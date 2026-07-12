@@ -17,7 +17,7 @@ def _resolve_language(cfg: Config) -> str | None:
     """Return configured UI language code, or ``None`` for auto-detection.
 
     The value lives under ``<language><po_file/></language>`` in
-    ``doublecmd.xml``. Empty/``en`` values mean "use system locale".
+    ``atbcmder.xml``. Empty/``en`` values mean "use system locale".
     """
     raw = cfg.get("language", "po_file", default=None)
     if raw in (None, "", "auto"):
@@ -29,8 +29,8 @@ def main() -> None:
     app = QApplication(sys.argv)
 
     # macOS-specific application metadata and behaviour
-    app.setApplicationName("Double Commander")
-    app.setApplicationDisplayName("Double Commander")
+    app.setApplicationName("ATBCmder")
+    app.setApplicationDisplayName("ATBCmder")
     app.setOrganizationName("AItoBox")
     app.setOrganizationDomain("aitobox.com")
 

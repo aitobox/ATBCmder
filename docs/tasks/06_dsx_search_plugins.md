@@ -22,7 +22,7 @@ Implement the DSX (Search) plugin interface that extends the search dialog with 
    - Office document text extraction (via `python-docx`, `openpyxl`)
    - Image metadata (via `PIL`)
    - Source code AST (Python, JS — via built-in parsers)
-3. **Plugin Discovery** — auto-discover `.py` files in `~/.config/doublecmd/plugins/dsx/` and user-specified directories
+3. **Plugin Discovery** — auto-discover `.py` files in `~/.config/atbcmder/plugins/dsx/` and user-specified directories
 4. **Search Dialog Integration** — add "Search plugins" section in search dialog:
    - Checkbox list of available plugins
    - Per-plugin config button (optional)

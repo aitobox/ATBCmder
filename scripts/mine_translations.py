@@ -1,5 +1,5 @@
 """
-Mine translations from upstream Double Commander Pascal .po files and
+Mine translations from upstream ATBCmder Pascal .po files and
 seed per-language .po catalogs for the Python port.
 
 The upstream Pascal project (in ``<repo>/language/doublecmd.<lang>.po``)
@@ -17,7 +17,7 @@ translators to fill in. The output is a standard gettext .po file that
 
 Usage (from repo root)::
 
-    PYTHONPATH=. conda run -n ATBDoubleCMD python -m scripts.mine_translations \\
+    PYTHONPATH=. conda run -n ATBCmder python -m scripts.mine_translations \\
         --template atbcmder/locale/atbcmder.pot \\
         --source-language-dir language \\
         --output-dir atbcmder/locale \\

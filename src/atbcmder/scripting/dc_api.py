@@ -1,5 +1,5 @@
 """
-Double Commander API exposed to Lua scripts.
+ATBCmder API exposed to Lua scripts.
 
 All methods are stubs that return sensible defaults. When wired into the
 real application, these will delegate to the active panels, file ops,

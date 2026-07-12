@@ -16,7 +16,7 @@ Implement thumbnail view mode in file panels, showing image previews instead of 
 3. **Video Thumbnails** — first-frame preview for MP4, MOV, AVI, MKV (via ffmpeg/ffprobe if available)
 4. **Document Previews** — PDF first page (via pdfplumber), Office doc icon
 5. **Configurable Size** — small (64px), medium (128px), large (256px), custom slider
-6. **Caching** — generated thumbnails cached in `~/.cache/doublecmd/thumbnails/` with LRU eviction
+6. **Caching** — generated thumbnails cached in `~/.cache/atbcmder/thumbnails/` with LRU eviction
 7. **Lazy Loading** — only generate thumbnails for visible items; generate in background thread
 8. **File Info Overlay** — filename, dimensions, filesize overlaid on thumbnail (configurable)
 9. **Selection Indication** — clear visual indicator for selected thumbnails

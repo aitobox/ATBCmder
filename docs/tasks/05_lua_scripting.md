@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implement a Lua scripting engine that allows users to write and run automation scripts. In Pascal Double Commander, Lua is used for custom file operations, tool creation, and plugins. The Python port needs an equivalent scripting/extension layer.
+Implement a Lua scripting engine that allows users to write and run automation scripts. In Pascal ATBCmder, Lua is used for custom file operations, tool creation, and plugins. The Python port needs an equivalent scripting/extension layer.
 
 ## Status
 
@@ -14,7 +14,7 @@ Implement a Lua scripting engine that allows users to write and run automation s
 1. **Lua Runtime** — embedded Lua interpreter using `lupa` (Python binding for LuaJIT/Lua)
 2. **Script Execution** — run `.lua` files from command line, toolbar buttons, hotkeys, or context menu
 3. **Script Editor** — reuse existing text editor widget with syntax highlighting for Lua
-4. **Double Commander API** — expose DC functions to Lua:
+4. **ATBCmder API** — expose DC functions to Lua:
    - `DC.GetCurrentPath()`, `DC.GetSelectedFiles()`
    - `DC.CopyFiles()`, `DC.MoveFiles()`, `DC.DeleteFiles()`
    - `DC.RunCommand(cmd)`, `DC.ShowMessage(msg)`
@@ -70,7 +70,7 @@ end
 5. Add execution timeout using `signal.alarm` (Unix) or thread timer (cross-platform)
 
 ### Phase 2: Script Manager (1 session)
-6. Implement `ScriptManager` — scan `~/.config/doublecmd/scripts/*.lua`, cache metadata
+6. Implement `ScriptManager` — scan `~/.config/atbcmder/scripts/*.lua`, cache metadata
 7. Create `ScriptManagerDialog` — list scripts, run, edit, delete, create new
 8. Add "Run Script" command to toolbar and command system
 

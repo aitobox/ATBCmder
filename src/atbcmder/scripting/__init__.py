@@ -1,5 +1,5 @@
 """
-Lua scripting engine for Double Commander.
+Lua scripting engine for ATBCmder.
 
 Uses ``lupa`` (Python binding to LuaJIT/Lua) as the runtime. If lupa is not
 installed, the engine gracefully degrades — ``is_available()`` returns False.

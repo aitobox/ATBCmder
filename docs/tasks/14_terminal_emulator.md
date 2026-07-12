@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implement an embedded terminal emulator panel within Double Commander, allowing users to run shell commands without switching to an external terminal window.
+Implement an embedded terminal emulator panel within ATBCmder, allowing users to run shell commands without switching to an external terminal window.
 
 ## Status
 

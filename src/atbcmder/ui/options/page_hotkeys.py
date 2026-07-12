@@ -178,7 +178,7 @@ def _cmd_desc(cmd: str) -> str:
         "cm_HelpContents": tr("Help contents"),
         "cm_HelpIndex": tr("Help index"),
         "cm_HelpKeyboard": tr("Keyboard shortcuts help"),
-        "cm_About": tr("About Double Commander"),
+        "cm_About": tr("About ATBCmder"),
         "cm_Changelog": tr("Show changelog"),
         "cm_VisitHomepage": tr("Visit homepage"),
         "cm_CheckForUpdate": tr("Check for updates"),

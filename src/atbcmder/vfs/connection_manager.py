@@ -24,7 +24,7 @@ from atbcmder.core.config import Config
 
 
 CONF_SECTION = "network_connections"
-KEYRING_SERVICE = "DoubleCMD_VFS"
+KEYRING_SERVICE = "ATBCmder_VFS"
 
 
 @dataclass

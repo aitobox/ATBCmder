@@ -41,7 +41,7 @@ def cmd_ConfigSavePos(self) -> None:
     self.statusBar().showMessage("Window position saved.", 3000)
 
 def cmd_ConfigSaveSettings(self) -> None:
-    """Persist all current settings to doublecmd.xml."""
+    """Persist all current settings to atbcmder.xml."""
     Config().save()
     self.statusBar().showMessage("Settings saved.", 3000)
 ```
@@ -107,7 +107,7 @@ def cmd_Keyboard(self) -> None:
 
 ```python
 def cmd_VisitHomePage(self) -> None:
-    """Open the official Double Commander website in the default browser."""
+    """Open the official ATBCmder website in the default browser."""
     from PySide6.QtGui import QDesktopServices
     from PySide6.QtCore import QUrl
     QDesktopServices.openUrl(QUrl("https://doublecmd.sourceforge.io"))

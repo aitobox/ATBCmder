@@ -1,7 +1,7 @@
 # Tree View Design
 
 ## Overview
-Implement a fully integrated Tree View for the Double Commander Python port, featuring three layout modes (Replace, Split, Dual Split), VFS support, and bidirectional synchronization with the file panel.
+Implement a fully integrated Tree View for the ATBCmder Python port, featuring three layout modes (Replace, Split, Dual Split), VFS support, and bidirectional synchronization with the file panel.
 
 ## Architecture
 

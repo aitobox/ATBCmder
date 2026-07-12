@@ -2,7 +2,7 @@
 
 ## Overview
 
-Ensure the application accepts and handles all standard command-line arguments used by Pascal Double Commander. This enables launching DC from the terminal with specific paths, in specific modes, or with alternative config files.
+Ensure the application accepts and handles all standard command-line arguments used by Pascal ATBCmder. This enables launching DC from the terminal with specific paths, in specific modes, or with alternative config files.
 
 ## Status
 
@@ -28,7 +28,7 @@ Ensure the application accepts and handles all standard command-line arguments u
 
 ### Behavior
 1. **Argument Parsing** — use `argparse` (stdlib)
-2. **Config Directory** — `--config` overrides default config path (`~/.config/doublecmd/`)
+2. **Config Directory** — `--config` overrides default config path (`~/.config/atbcmder/`)
 3. **No Plugins Mode** — skip plugin discovery at startup
 4. **Debug Logging** — set log level to DEBUG, output to stdout
 5. **Path Arguments** — if paths don't exist, show error dialog

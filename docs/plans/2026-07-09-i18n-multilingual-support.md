@@ -111,7 +111,7 @@ Template per file:
 
 ### Task 7.1 — Full test suite green
 ```bash
-PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/ -v
+PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/ -v
 ```
 
 ### Task 7.2 — tests/test_all_translations_load.py

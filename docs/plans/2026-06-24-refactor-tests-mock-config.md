@@ -26,7 +26,7 @@ Update `test_navigation_commands.py` to patch `Config.get` and `os.path.expandus
 
 - [ ] **Step 2: Run tests to verify**
 
-Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBDoubleCMD/bin/python -m pytest tests/test_navigation_commands.py -v`
+Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBCmder/bin/python -m pytest tests/test_navigation_commands.py -v`
 Expected: PASS
 
 - [ ] **Step 3: Commit changes**
@@ -47,7 +47,7 @@ Apply the `Config.get` mock in `tests/test_sorting_commands.py`.
 
 - [ ] **Step 2: Run tests to verify**
 
-Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBDoubleCMD/bin/python -m pytest tests/test_sorting_commands.py -v`
+Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBCmder/bin/python -m pytest tests/test_sorting_commands.py -v`
 Expected: PASS
 
 - [ ] **Step 3: Commit changes**
@@ -68,7 +68,7 @@ Apply the `Config.get` mock in `tests/test_selection_commands.py`.
 
 - [ ] **Step 2: Run tests to verify**
 
-Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBDoubleCMD/bin/python -m pytest tests/test_selection_commands.py -v`
+Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBCmder/bin/python -m pytest tests/test_selection_commands.py -v`
 Expected: PASS
 
 - [ ] **Step 3: Commit changes**
@@ -89,7 +89,7 @@ Apply the `Config.get` mock in `tests/test_tab_commands.py`.
 
 - [ ] **Step 2: Run tests to verify**
 
-Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBDoubleCMD/bin/python -m pytest tests/test_tab_commands.py -v`
+Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBCmder/bin/python -m pytest tests/test_tab_commands.py -v`
 Expected: PASS
 
 - [ ] **Step 3: Commit changes**
@@ -110,7 +110,7 @@ Apply the `Config.get` mock in `tests/test_clipboard_commands.py`.
 
 - [ ] **Step 2: Run tests to verify**
 
-Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBDoubleCMD/bin/python -m pytest tests/test_clipboard_commands.py -v`
+Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBCmder/bin/python -m pytest tests/test_clipboard_commands.py -v`
 Expected: PASS
 
 - [ ] **Step 3: Commit changes**
@@ -131,7 +131,7 @@ Apply the `Config.get` mock in `tests/test_panel_commands.py`.
 
 - [ ] **Step 2: Run tests to verify**
 
-Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBDoubleCMD/bin/python -m pytest tests/test_panel_commands.py -v`
+Run: `PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBCmder/bin/python -m pytest tests/test_panel_commands.py -v`
 Expected: PASS
 
 - [ ] **Step 3: Commit changes**
@@ -147,7 +147,7 @@ git commit -m "test: mock Config.get in panel commands test"
 
 Run:
 ```bash
-PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBDoubleCMD/bin/python -m pytest \
+PYTHONPATH=. /opt/homebrew/anaconda3/envs/ATBCmder/bin/python -m pytest \
   tests/test_navigation_commands.py \
   tests/test_sorting_commands.py \
   tests/test_selection_commands.py \

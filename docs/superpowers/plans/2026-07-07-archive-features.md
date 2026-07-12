@@ -11,7 +11,7 @@
 ## Global Constraints
 
 - Target macOS native patterns, using PySide6's automatically mapped Command key modifier for control sequences where appropriate.
-- Save configuration compatibility in XML format at `~/Library/Application Support/doublecmd/doublecmd.xml`.
+- Save configuration compatibility in XML format at `~/Library/Application Support/atbcmder/atbcmder.xml`.
 - DRY, YAGNI, TDD, frequent commits.
 
 ---

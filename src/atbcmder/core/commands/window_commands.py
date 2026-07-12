@@ -32,7 +32,7 @@ _COMMANDS = [
     ("cm_MinimizeWindow", "Minimize window", "", ""),
     ("cm_RestoreWindow", "Restore window", "", ""),
     ("cm_FullScreen", "Toggle full screen", "F11", "view-fullscreen"),
-    ("cm_About", "About Double Commander", "", "help-about"),
+    ("cm_About", "About ATBCmder", "", "help-about"),
     ("cm_Exit", "Exit application", "Alt+F4", "application-exit"),
 ]
 

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Implement Network VFS drivers (FTP, SFTP, WebDAV, Samba) with UI integration for Double Commander.
+**Goal:** Implement Network VFS drivers (FTP, SFTP, WebDAV, Samba) with UI integration for ATBCmder.
 
 **Architecture:** We use a hybrid strategy where FTP/SFTP/WebDAV use Python VFS drivers and Samba uses macOS `mount_smbfs`. The UI interacts with connections via a sidebar and dialogs, with file operations handled by a background transfer thread.
 
@@ -59,7 +59,7 @@ def test_session_cache(monkeypatch):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_session_cache.py`
+Run: `PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_session_cache.py`
 Expected: FAIL with ModuleNotFoundError for `session_cache`
 
 - [ ] **Step 3: Write minimal implementation**
@@ -106,7 +106,7 @@ VFSSessionCache = _VFSSessionCache()
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_session_cache.py`
+Run: `PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_session_cache.py`
 Expected: PASS
 
 - [ ] **Step 5: Commit**
@@ -149,7 +149,7 @@ def test_samba_mounter_parse_mounts(monkeypatch):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_samba_mounter.py`
+Run: `PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_samba_mounter.py`
 Expected: FAIL with ModuleNotFoundError
 
 - [ ] **Step 3: Write minimal implementation**
@@ -221,7 +221,7 @@ class SambaMounter:
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_samba_mounter.py`
+Run: `PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_samba_mounter.py`
 Expected: PASS
 
 - [ ] **Step 5: Commit**
@@ -273,7 +273,7 @@ def test_directory_loader_vfs(monkeypatch):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_directory_loader_vfs.py`
+Run: `PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_directory_loader_vfs.py`
 Expected: FAIL because DirectoryLoader doesn't recognize `vfs://` (tries local path)
 
 - [ ] **Step 3: Write minimal implementation**
@@ -326,7 +326,7 @@ Expected: FAIL because DirectoryLoader doesn't recognize `vfs://` (tries local p
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `PYTHONPATH=. conda run -n ATBDoubleCMD python -m pytest src/atbcmder/tests/test_directory_loader_vfs.py`
+Run: `PYTHONPATH=. conda run -n ATBCmder python -m pytest src/atbcmder/tests/test_directory_loader_vfs.py`
 Expected: PASS
 
 - [ ] **Step 5: Commit**

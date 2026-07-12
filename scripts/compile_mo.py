@@ -10,7 +10,7 @@ format the C tool ``msgfmt`` produces). The output is loadable by
 
 Usage (from repo root)::
 
-    PYTHONPATH=. conda run -n ATBDoubleCMD python -m scripts.compile_mo \\
+    PYTHONPATH=. conda run -n ATBCmder python -m scripts.compile_mo \\
         --locale-dir atbcmder/locale \\
         --domain atbcmder \\
         --languages zh_CN de fr

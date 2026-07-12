@@ -1,6 +1,6 @@
 import re
 
-with open("dcpyapp/ui/file_panel.py", "r") as f:
+with open("src/atbcmder/ui/file_panel.py", "r") as f:
     content = f.read()
 
 # 1. Update mousePressEvent
@@ -60,5 +60,5 @@ content = content.replace(old_init, new_init)
 content = content.replace('        print("select_or_deselect_current row:", row)\n', '')
 content = content.replace('        print("FileTableView keyPressEvent received!", event.key(), "Resolved cmd:", cmd)\n', '')
 
-with open("dcpyapp/ui/file_panel.py", "w") as f:
+with open("src/atbcmder/ui/file_panel.py", "w") as f:
     f.write(content)

@@ -1,0 +1,169 @@
+import os
+import sys
+import zipfile
+import tarfile
+from dataclasses import dataclass
+from typing import Any
+
+@dataclass
+class ArchiveMember:
+    name: str
+    size: int
+    is_dir: bool
+    original_obj: Any
+
+class ArchiveDriver:
+    def __init__(self, path: str, mode: str, compression_level: int = -1):
+        self.path = path
+        self.mode = mode
+        self.compression_level = compression_level
+    def add_file(self, src: str, arcname: str) -> None: raise NotImplementedError
+    def get_members(self) -> list[ArchiveMember]: raise NotImplementedError
+    def extract_member(self, member: ArchiveMember, dest: str) -> None: raise NotImplementedError
+    def extract_members(self, members: list[ArchiveMember], dest: str) -> None:
+        for member in members:
+            self.extract_member(member, dest)
+    def close(self) -> None: raise NotImplementedError
+    def test_integrity(self) -> bool:
+        """Test archive for integrity errors. Returns True if OK."""
+        raise NotImplementedError
+
+class ZipDriver(ArchiveDriver):
+    def __init__(self, path: str, mode: str, compression_level: int = -1):
+        super().__init__(path, mode, compression_level)
+        comp = zipfile.ZIP_DEFLATED
+        if compression_level == 0: comp = zipfile.ZIP_STORED
+        elif compression_level > 5: comp = getattr(zipfile, 'ZIP_LZMA', zipfile.ZIP_DEFLATED)
+        self.arc = zipfile.ZipFile(path, mode, comp)
+        
+    def add_file(self, src: str, arcname: str) -> None:
+        self.arc.write(src, arcname)
+        
+    def get_members(self) -> list[ArchiveMember]:
+        return [
+            ArchiveMember(
+                name=info.filename,
+                size=info.file_size,
+                is_dir=info.is_dir(),
+                original_obj=info
+            )
+            for info in self.arc.infolist()
+        ]
+        
+    def extract_member(self, member: ArchiveMember, dest: str) -> None:
+        self.arc.extract(member.original_obj, dest)
+        
+    def close(self) -> None:
+        self.arc.close()
+
+    def test_integrity(self) -> bool:
+        result = self.arc.testzip()
+        return result is None
+
+class TarDriver(ArchiveDriver):
+    def __init__(self, path: str, mode: str, compression_level: int = -1):
+        super().__init__(path, mode, compression_level)
+        m = mode
+        if mode == "w":
+            if path.endswith(".gz") or path.endswith(".tgz"): m = "w:gz"
+            elif path.endswith(".bz2"): m = "w:bz2"
+            elif path.endswith(".xz"): m = "w:xz"
+        self.arc = tarfile.open(path, m)
+        
+    def add_file(self, src: str, arcname: str) -> None:
+        self.arc.add(src, arcname=arcname)
+        
+    def get_members(self) -> list[ArchiveMember]:
+        return [
+            ArchiveMember(
+                name=info.name,
+                size=info.size,
+                is_dir=info.isdir(),
+                original_obj=info
+            )
+            for info in self.arc.getmembers()
+        ]
+        
+    def extract_member(self, member: ArchiveMember, dest: str) -> None:
+        if sys.version_info >= (3, 12):
+            self.arc.extract(member.original_obj, dest, filter='data')
+        else:
+            self.arc.extract(member.original_obj, dest)
+        
+    def close(self) -> None:
+        self.arc.close()
+
+    def test_integrity(self) -> bool:
+        try:
+            self.arc.getmembers()
+            return True
+        except Exception:
+            return False
+
+class SevenZipDriver(ArchiveDriver):
+    def __init__(self, path: str, mode: str, compression_level: int = -1):
+        super().__init__(path, mode, compression_level)
+        try:
+            import py7zr
+        except ImportError:
+            raise ImportError("py7zr is required for 7z support")
+        self.arc = py7zr.SevenZipFile(path, mode)
+        
+    def add_file(self, src: str, arcname: str) -> None:
+        self.arc.write(src, arcname)
+        
+    def get_members(self) -> list[ArchiveMember]:
+        if hasattr(self.arc, 'list'):
+            return [
+                ArchiveMember(
+                    name=info.filename,
+                    size=info.uncompressed,
+                    is_dir=info.is_directory,
+                    original_obj=info.filename
+                )
+                for info in self.arc.list()
+            ]
+        else:
+            return [
+                ArchiveMember(
+                    name=name,
+                    size=0,
+                    is_dir=name.endswith('/'),
+                    original_obj=name
+                )
+                for name in self.arc.getnames()
+            ]
+        
+    def extract_member(self, member: ArchiveMember, dest: str) -> None:
+        self.arc.extract(path=dest, targets=[member.original_obj])
+        
+    def extract_members(self, members: list[ArchiveMember], dest: str) -> None:
+        targets = [m.original_obj for m in members]
+        self.arc.extract(path=dest, targets=targets)
+        
+    def close(self) -> None:
+        self.arc.close()
+
+    def test_integrity(self) -> bool:
+        try:
+            self.arc.testzip() if hasattr(self.arc, 'testzip') else None
+            return True
+        except Exception:
+            return False
+
+def is_7z_supported() -> bool:
+    try:
+        import py7zr
+        return True
+    except ImportError:
+        return False
+
+def get_driver(filepath: str):
+    ext = filepath.lower()
+    if ext.endswith(".zip"):
+        return ZipDriver
+    elif ext.endswith((".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tar.xz")):
+        return TarDriver
+    elif ext.endswith(".7z"):
+        return SevenZipDriver
+    raise ValueError("Unsupported archive format")

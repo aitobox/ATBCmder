@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QApplication
-from dcpyapp.core.hotkeys import HotkeyManager
+from atbcmder.core.hotkeys import HotkeyManager
 import sys
 
 app = QApplication(sys.argv)

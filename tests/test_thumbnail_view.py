@@ -10,9 +10,9 @@ from unittest.mock import patch
 import pytest
 from PySide6.QtCore import Qt, QModelIndex
 
-from dcpyapp.ui.thumbnail_view import ThumbnailView
-from dcpyapp.core.fs_model import FileSystemModel, FileEntry
-from dcpyapp.ui.file_panel import FilePanelTab, FilePanel
+from atbcmder.ui.thumbnail_view import ThumbnailView
+from atbcmder.core.fs_model import FileSystemModel, FileEntry
+from atbcmder.ui.file_panel import FilePanelTab, FilePanel
 
 
 @pytest.fixture
@@ -231,7 +231,7 @@ def test_new_tab_inherits_thumbnail_view(qtbot, temp_dir_with_images):
 
 def test_cmd_thumbnails_view_active_panel_only(qtbot, temp_dir_with_images):
     """cmd_ThumbnailsView should only affect the active panel, not both."""
-    from dcpyapp.ui.main_window import MainWindow
+    from atbcmder.ui.main_window import MainWindow
     from unittest.mock import patch
 
     temp_dir = str(temp_dir_with_images)
@@ -241,7 +241,7 @@ def test_cmd_thumbnails_view_active_panel_only(qtbot, temp_dir_with_images):
             return temp_dir
         return default
 
-    with patch('dcpyapp.core.config.Config.get', side_effect=mock_get):
+    with patch('atbcmder.core.config.Config.get', side_effect=mock_get):
         window = MainWindow()
         qtbot.addWidget(window)
 

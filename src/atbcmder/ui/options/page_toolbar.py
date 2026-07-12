@@ -1,0 +1,565 @@
+from PySide6.QtWidgets import (
+    QWidget, QVBoxLayout, QGroupBox, QHBoxLayout, QLabel, 
+    QSlider, QCheckBox, QTreeWidget, QTreeWidgetItem, QAbstractItemView,
+    QLineEdit, QRadioButton, QPushButton, QComboBox, QDialog,
+    QListWidget, QListWidgetItem, QToolButton, QCompleter, QDialogButtonBox,
+    QFormLayout, QSplitter, QSizePolicy
+)
+from PySide6.QtCore import Qt, QSize
+from PySide6.QtGui import QIcon
+from pathlib import Path
+
+from ...core.config import Config
+from ...core.toolbar_manager import ToolbarManager, ToolbarItem
+from ...core.commands import get_registry
+from ..utils import get_action_icon
+
+class IconPickerDialog(QDialog):
+    """Dialog to select an icon from resources/icons.
+
+    Features a search/filter bar, a fixed-size icon grid (uniform rows),
+    and a preview panel showing the selected icon enlarged with its name.
+    """
+
+    # Cell size = icon + padding; keep this constant so every row has the
+    # same number of cells regardless of label length.
+    _ICON_SIZE = 48
+    _CELL_SIZE = 80  # width & height of each grid cell
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("Select Icon")
+        self.resize(960, 620)
+        self.setMinimumSize(720, 480)
+
+        self.selected_icon_name: str | None = None
+        self._all_icons: list[tuple[str, QIcon]] = []  # (stem, icon)
+
+        # ── Root layout ──────────────────────────────────────────────────
+        root = QVBoxLayout(self)
+        root.setSpacing(8)
+        root.setContentsMargins(12, 12, 12, 12)
+
+        # ── Search bar ───────────────────────────────────────────────────
+        search_row = QHBoxLayout()
+        search_row.addWidget(QLabel("Search:"))
+        self._search = QLineEdit()
+        self._search.setPlaceholderText("Filter icons by name…")
+        self._search.setClearButtonEnabled(True)
+        search_row.addWidget(self._search)
+        root.addLayout(search_row)
+
+        # ── Content: grid + preview side-by-side ─────────────────────────
+        content = QHBoxLayout()
+        content.setSpacing(12)
+
+        # Grid list
+        self.list_widget = QListWidget()
+        self.list_widget.setViewMode(QListWidget.ViewMode.IconMode)
+        self.list_widget.setIconSize(QSize(self._ICON_SIZE, self._ICON_SIZE))
+        self.list_widget.setGridSize(QSize(self._CELL_SIZE, self._CELL_SIZE))
+        self.list_widget.setResizeMode(QListWidget.ResizeMode.Adjust)
+        self.list_widget.setMovement(QListWidget.Movement.Static)
+        self.list_widget.setUniformItemSizes(True)  # key: uniform grid
+        self.list_widget.setSpacing(0)
+        self.list_widget.setWrapping(True)
+        content.addWidget(self.list_widget, stretch=1)
+
+        # Preview panel (fixed width on the right)
+        preview_panel = QWidget()
+        preview_panel.setFixedWidth(160)
+        preview_layout = QVBoxLayout(preview_panel)
+        preview_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
+        preview_layout.setSpacing(8)
+
+        preview_title = QLabel("Preview")
+        preview_title.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        preview_layout.addWidget(preview_title)
+
+        self._preview_btn = QToolButton()
+        self._preview_btn.setIconSize(QSize(96, 96))
+        self._preview_btn.setEnabled(False)
+        self._preview_btn.setFixedSize(QSize(112, 112))
+        self._preview_btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+        preview_layout.addWidget(self._preview_btn, alignment=Qt.AlignmentFlag.AlignHCenter)
+
+        self._preview_label = QLabel("")
+        self._preview_label.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+        self._preview_label.setWordWrap(True)
+        preview_layout.addWidget(self._preview_label)
+        preview_layout.addStretch()
+
+        content.addWidget(preview_panel)
+        root.addLayout(content, stretch=1)
+
+        # ── Buttons ───────────────────────────────────────────────────────
+        btns = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+        )
+        btns.accepted.connect(self.accept)
+        btns.rejected.connect(self.reject)
+        root.addWidget(btns)
+
+        # ── Load & wire ───────────────────────────────────────────────────
+        self._load_icons()
+        self._filter_icons("")
+
+        self._search.textChanged.connect(self._filter_icons)
+        self.list_widget.itemDoubleClicked.connect(self.accept)
+        self.list_widget.currentItemChanged.connect(self._on_selection_changed)
+
+    def _load_icons(self) -> None:
+        """Pre-load all icons from resources/icons into memory."""
+        icons_dir = Path(__file__).parent.parent.parent / "resources" / "icons"
+        if not icons_dir.exists():
+            return
+        for path in sorted(icons_dir.glob("*.png")):
+            self._all_icons.append((path.stem, QIcon(str(path))))
+
+    def _filter_icons(self, query: str) -> None:
+        """Repopulate the grid with icons whose name contains *query*."""
+        self.list_widget.clear()
+        q = query.lower().strip()
+        for stem, icon in self._all_icons:
+            if q and q not in stem.lower():
+                continue
+            list_item = QListWidgetItem(icon, stem)
+            list_item.setData(Qt.ItemDataRole.UserRole, stem)
+            list_item.setTextAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignBottom)
+            self.list_widget.addItem(list_item)
+
+    def _on_selection_changed(
+        self,
+        current: QListWidgetItem | None,
+        _previous: QListWidgetItem | None,
+    ) -> None:
+        """Update the preview panel when the selected icon changes."""
+        if current is None:
+            self._preview_btn.setIcon(QIcon())
+            self._preview_label.setText("")
+            return
+        self._preview_btn.setIcon(current.icon())
+        self._preview_label.setText(current.data(Qt.ItemDataRole.UserRole))
+
+    def accept(self) -> None:
+        selected = self.list_widget.selectedItems()
+        if selected:
+            self.selected_icon_name = selected[0].data(Qt.ItemDataRole.UserRole)
+        super().accept()
+
+class ToolbarOptionsPage(QWidget):
+    """Options page for configuring toolbar appearance and behavior."""
+    page_title: str = "Toolbar"
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        """Initialize the Toolbar options page."""
+        super().__init__(parent)
+        self.cfg = Config()
+        
+        layout = QVBoxLayout(self)
+        
+        # Appearance Group
+        app_group = QGroupBox("Appearance")
+        app_layout = QVBoxLayout(app_group)
+        
+        sliders_layout = QHBoxLayout()
+        sliders_layout.addWidget(QLabel("Bar size:"))
+        self.bar_slider = QSlider(Qt.Orientation.Horizontal)
+        self.bar_slider.setRange(16, 64)
+        self.bar_slider.setValue(self.cfg.get("toolbar", "bar_size", default=24))
+        sliders_layout.addWidget(self.bar_slider)
+        
+        sliders_layout.addWidget(QLabel("Icon size:"))
+        self.icon_slider = QSlider(Qt.Orientation.Horizontal)
+        self.icon_slider.setRange(16, 64)
+        self.icon_slider.setValue(self.cfg.get("toolbar", "icon_size", default=24))
+        sliders_layout.addWidget(self.icon_slider)
+        
+        app_layout.addLayout(sliders_layout)
+        
+        checks_layout = QHBoxLayout()
+        self.flat_check = QCheckBox("Flat buttons")
+        self.flat_check.setChecked(self.cfg.get("toolbar", "flat_buttons", default=True))
+        
+        self.captions_check = QCheckBox("Show captions")
+        self.captions_check.setChecked(self.cfg.get("toolbar", "show_captions", default=False))
+        
+        checks_layout.addWidget(self.flat_check)
+        checks_layout.addWidget(self.captions_check)
+        checks_layout.addStretch()
+        
+        app_layout.addLayout(checks_layout)
+        layout.addWidget(app_group)
+        
+        # --- Tree + buttons in a splitter so it stretches with dialog ---
+        splitter = QSplitter(Qt.Orientation.Vertical)
+        
+        tree_container = QWidget()
+        tree_layout = QHBoxLayout(tree_container)
+        tree_layout.setContentsMargins(0, 0, 0, 0)
+        
+        self.tree = QTreeWidget()
+        self.tree.setHeaderHidden(False)
+        self.tree.setHeaderLabels(["Command Label", "Command Name", "Tooltip"])
+        self.tree.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
+        self.tree.setAlternatingRowColors(True)
+        tree_layout.addWidget(self.tree)
+        
+        buttons_layout = QVBoxLayout()
+        buttons_layout.setSpacing(4)
+        self.btn_add = QPushButton("Add")
+        self.btn_remove = QPushButton("Remove")
+        self.btn_move_up = QPushButton("Move Up")
+        self.btn_move_down = QPushButton("Move Down")
+        for btn in (self.btn_add, self.btn_remove, self.btn_move_up, self.btn_move_down):
+            btn.setMinimumWidth(80)
+            buttons_layout.addWidget(btn)
+        buttons_layout.addStretch()
+        tree_layout.addLayout(buttons_layout)
+        
+        splitter.addWidget(tree_container)
+        layout.addWidget(splitter, stretch=1)
+        
+        # --- Properties Form (QFormLayout for aligned labels) ---
+        self.form_group = QGroupBox("Properties")
+        form_layout = QFormLayout(self.form_group)
+        form_layout.setLabelAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        form_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
+        form_layout.setContentsMargins(12, 12, 12, 12)
+        form_layout.setSpacing(8)
+        self.form_group.setEnabled(False)
+        
+        # Type radio buttons
+        type_widget = QWidget()
+        type_layout = QHBoxLayout(type_widget)
+        type_layout.setContentsMargins(0, 0, 0, 0)
+        self.rb_sep = QRadioButton("Separator")
+        self.rb_int = QRadioButton("Internal command")
+        self.rb_ext = QRadioButton("External command")
+        self.rb_menu = QRadioButton("Menu")
+        for rb in (self.rb_sep, self.rb_int, self.rb_ext, self.rb_menu):
+            type_layout.addWidget(rb)
+        self.rb_menu.hide()
+        type_layout.addStretch()
+        form_layout.addRow("Type:", type_widget)
+        
+        # Command ID fields
+        self.command_id_widget = QWidget()
+        cmd_id_layout = QHBoxLayout(self.command_id_widget)
+        cmd_id_layout.setContentsMargins(0, 0, 0, 0)
+        
+        self.command_id_int = QComboBox()
+        self.command_id_int.setObjectName("command_id_int")
+        self.command_id_int.setEditable(True)
+        self.command_id_int.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        reg = get_registry()
+        cmds = reg.list_all()
+        self.command_id_int.addItems(cmds)
+        completer = QCompleter(cmds, self.command_id_int)
+        completer.setFilterMode(Qt.MatchFlag.MatchContains)
+        completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        self.command_id_int.setCompleter(completer)
+        cmd_id_layout.addWidget(self.command_id_int)
+        
+        self.command_id_ext = QLineEdit()
+        self.command_id_ext.setObjectName("command_id_ext")
+        cmd_id_layout.addWidget(self.command_id_ext)
+        form_layout.addRow("Command:", self.command_id_widget)
+        
+        # Command Args
+        self.command_args_edit = QLineEdit()
+        self.command_args_edit.setObjectName("command_args_edit")
+        form_layout.addRow("Args:", self.command_args_edit)
+        
+        # Icon
+        self.icon_name_widget = QWidget()
+        icon_layout = QHBoxLayout(self.icon_name_widget)
+        icon_layout.setContentsMargins(0, 0, 0, 0)
+        self.icon_preview = QToolButton()
+        self.icon_preview.setIconSize(QSize(24, 24))
+        self.icon_preview.setEnabled(False)
+        icon_layout.addWidget(self.icon_preview)
+        self.icon_name_edit = QLineEdit()
+        self.icon_name_edit.setObjectName("icon_name_edit")
+        icon_layout.addWidget(self.icon_name_edit)
+        self.icon_choose_btn = QPushButton("Choose...")
+        self.icon_choose_btn.setFixedWidth(80)
+        icon_layout.addWidget(self.icon_choose_btn)
+        form_layout.addRow("Icon:", self.icon_name_widget)
+        
+        # Label Override
+        self.label_edit = QLineEdit()
+        self.label_edit.setObjectName("label_edit")
+        form_layout.addRow("Label:", self.label_edit)
+        
+        # Tooltip
+        self.tooltip_edit = QLineEdit()
+        self.tooltip_edit.setObjectName("tooltip_edit")
+        form_layout.addRow("Tooltip:", self.tooltip_edit)
+        
+        layout.addWidget(self.form_group)
+
+        self.toolbar_mgr = ToolbarManager()
+        self._load_tree()
+        
+        # Connections
+        self.tree.currentItemChanged.connect(self._on_selection_changed)
+        
+        self.rb_sep.toggled.connect(self._on_type_changed)
+        self.rb_int.toggled.connect(self._on_type_changed)
+        self.rb_ext.toggled.connect(self._on_type_changed)
+        self.rb_menu.toggled.connect(self._on_type_changed)
+        
+        self.command_id_int.currentTextChanged.connect(self._on_field_edited)
+        self.command_id_ext.textEdited.connect(self._on_field_edited)
+        self.command_args_edit.textEdited.connect(self._on_field_edited)
+        self.icon_name_edit.textEdited.connect(self._on_field_edited)
+        self.label_edit.textEdited.connect(self._on_field_edited)
+        self.tooltip_edit.textEdited.connect(self._on_field_edited)
+        
+        self.btn_add.clicked.connect(self._on_add_clicked)
+        self.btn_remove.clicked.connect(self._on_remove_clicked)
+        self.btn_move_up.clicked.connect(self._on_move_up_clicked)
+        self.btn_move_down.clicked.connect(self._on_move_down_clicked)
+        
+        self.icon_choose_btn.clicked.connect(self._on_choose_icon_clicked)
+        
+        self._block_form_signals = False
+
+    def _on_choose_icon_clicked(self) -> None:
+        dialog = IconPickerDialog(self)
+        if dialog.exec():
+            icon_name = dialog.selected_icon_name
+            if icon_name:
+                self.icon_name_edit.setText(icon_name)
+                self._on_field_edited()
+
+    def _load_tree(self) -> None:
+        tb = self.toolbar_mgr.get_toolbar("main")
+        if not tb: return
+        for item in tb.items:
+            self._add_tree_node(self.tree, item)
+        # Set sensible initial column widths after content is loaded
+        self.tree.setColumnWidth(0, 220)  # Command Label
+        self.tree.setColumnWidth(1, 220)  # Command Name
+        self.tree.header().setStretchLastSection(True)  # Tooltip stretches
+
+    def _update_item_text(self, node: QTreeWidgetItem, item: ToolbarItem) -> None:
+        if item.item_type == "separator":
+            label = "--- Separator ---"
+        else:
+            label = item.label_override or item.tooltip or item.command_id or item.item_type
+            
+        node.setText(0, label)
+        node.setIcon(0, get_action_icon(item.command_id, item.icon_name))
+        node.setText(1, item.command_id or "")
+        node.setText(2, item.tooltip or "")
+            
+    def _add_tree_node(self, parent: QTreeWidget | QTreeWidgetItem, item: ToolbarItem) -> None:
+        node = QTreeWidgetItem()
+        self._update_item_text(node, item)
+        node.setData(0, Qt.ItemDataRole.UserRole, item)
+        if hasattr(parent, 'addTopLevelItem'):
+            parent.addTopLevelItem(node)
+        else:
+            parent.addChild(node)
+        for child in item.children:
+            self._add_tree_node(node, child)
+
+    def _on_selection_changed(self, current: QTreeWidgetItem | None, previous: QTreeWidgetItem | None) -> None:
+        if not current: 
+            self.form_group.setEnabled(False)
+            return
+            
+        self.form_group.setEnabled(True)
+        item: ToolbarItem = current.data(0, Qt.ItemDataRole.UserRole)
+        
+        self._block_form_signals = True
+        
+        self.tooltip_edit.setText(item.tooltip or "")
+        self.label_edit.setText(item.label_override or "")
+        self.icon_name_edit.setText(item.icon_name or "")
+        self.icon_preview.setIcon(get_action_icon(item.command_id, item.icon_name))
+        self.command_args_edit.setText(item.command_args or "")
+        
+        self.rb_sep.blockSignals(True)
+        self.rb_int.blockSignals(True)
+        self.rb_ext.blockSignals(True)
+        self.rb_menu.blockSignals(True)
+
+        if item.item_type == "separator":
+            self.rb_sep.setChecked(True)
+            self.command_id_int.setCurrentText("")
+            self.command_id_ext.setText("")
+        elif item.item_type == "button":
+            self.rb_int.setChecked(True)
+            self.command_id_int.setCurrentText(item.command_id or "")
+            self.command_id_ext.setText("")
+        elif item.item_type == "external":
+            self.rb_ext.setChecked(True)
+            self.command_id_int.setCurrentText("")
+            self.command_id_ext.setText(item.command_id or "")
+        elif item.item_type == "menu":
+            self.rb_menu.setChecked(True)
+            self.command_id_int.setCurrentText("")
+            self.command_id_ext.setText("")
+
+        self.rb_sep.blockSignals(False)
+        self.rb_int.blockSignals(False)
+        self.rb_ext.blockSignals(False)
+        self.rb_menu.blockSignals(False)
+        
+        self._update_form_visibility(item.item_type)
+        
+        self._block_form_signals = False
+
+    def _update_form_visibility(self, item_type: str) -> None:
+        is_sep = (item_type == "separator")
+        is_int = (item_type == "button")
+        is_ext = (item_type == "external")
+        
+        # Show/hide individual rows using QFormLayout row indexing.
+        # Row order: Type(0), Command(1), Args(2), Icon(3), Label(4), Tooltip(5)
+        form = self.form_group.layout()
+        
+        # Command row
+        form.setRowVisible(1, is_int or is_ext)
+        self.command_id_int.setVisible(is_int)
+        self.command_id_ext.setVisible(is_ext)
+        
+        # Args row (only for external)
+        form.setRowVisible(2, is_ext)
+        
+        # Icon / Label / Tooltip rows — hide for separators
+        for row_idx in (3, 4, 5):
+            form.setRowVisible(row_idx, not is_sep)
+
+    def _on_type_changed(self, checked: bool) -> None:
+        if not checked or self._block_form_signals: return
+        current = self.tree.currentItem()
+        if not current: return
+        item: ToolbarItem = current.data(0, Qt.ItemDataRole.UserRole)
+        
+        if self.rb_sep.isChecked():
+            item.item_type = "separator"
+        elif self.rb_int.isChecked():
+            item.item_type = "button"
+        elif self.rb_ext.isChecked():
+            item.item_type = "external"
+        elif self.rb_menu.isChecked():
+            item.item_type = "menu"
+            
+        self._update_form_visibility(item.item_type)
+        self._update_item_text(current, item)
+        
+    def _on_field_edited(self, text: str = "") -> None:
+        if self._block_form_signals: return
+        current = self.tree.currentItem()
+        if not current: return
+        item: ToolbarItem = current.data(0, Qt.ItemDataRole.UserRole)
+        
+        item.tooltip = self.tooltip_edit.text() or None
+        item.label_override = self.label_edit.text() or None
+        item.icon_name = self.icon_name_edit.text() or None
+        item.command_args = self.command_args_edit.text() or ""
+        
+        if item.item_type == "button":
+            item.command_id = self.command_id_int.currentText() or None
+        elif item.item_type == "external":
+            item.command_id = self.command_id_ext.text() or None
+        else:
+            item.command_id = None
+            
+        self.icon_preview.setIcon(get_action_icon(item.command_id, item.icon_name))
+        
+        self._update_item_text(current, item)
+        
+    def _on_add_clicked(self) -> None:
+        new_item = ToolbarItem(item_type="button", command_id="cm_About")
+        node = QTreeWidgetItem()
+        self._update_item_text(node, new_item)
+        node.setData(0, Qt.ItemDataRole.UserRole, new_item)
+        
+        current = self.tree.currentItem()
+        if current:
+            parent = current.parent()
+            if parent:
+                parent.insertChild(parent.indexOfChild(current) + 1, node)
+            else:
+                self.tree.insertTopLevelItem(self.tree.indexOfTopLevelItem(current) + 1, node)
+        else:
+            self.tree.addTopLevelItem(node)
+            
+        self.tree.setCurrentItem(node)
+        
+    def _on_remove_clicked(self) -> None:
+        current = self.tree.currentItem()
+        if not current: return
+        parent = current.parent()
+        if parent:
+            parent.removeChild(current)
+        else:
+            self.tree.takeTopLevelItem(self.tree.indexOfTopLevelItem(current))
+            
+    def _on_move_up_clicked(self) -> None:
+        current = self.tree.currentItem()
+        if not current: return
+        parent = current.parent()
+        if parent:
+            idx = parent.indexOfChild(current)
+            if idx > 0:
+                node = parent.takeChild(idx)
+                parent.insertChild(idx - 1, node)
+                self.tree.setCurrentItem(node)
+        else:
+            idx = self.tree.indexOfTopLevelItem(current)
+            if idx > 0:
+                node = self.tree.takeTopLevelItem(idx)
+                self.tree.insertTopLevelItem(idx - 1, node)
+                self.tree.setCurrentItem(node)
+                
+    def _on_move_down_clicked(self) -> None:
+        current = self.tree.currentItem()
+        if not current: return
+        parent = current.parent()
+        if parent:
+            idx = parent.indexOfChild(current)
+            if idx < parent.childCount() - 1:
+                node = parent.takeChild(idx)
+                parent.insertChild(idx + 1, node)
+                self.tree.setCurrentItem(node)
+        else:
+            idx = self.tree.indexOfTopLevelItem(current)
+            if idx < self.tree.topLevelItemCount() - 1:
+                node = self.tree.takeTopLevelItem(idx)
+                self.tree.insertTopLevelItem(idx + 1, node)
+                self.tree.setCurrentItem(node)
+
+    def _extract_tree_node(self, node: QTreeWidgetItem) -> ToolbarItem:
+        item: ToolbarItem = node.data(0, Qt.ItemDataRole.UserRole)
+        item.children = []
+        for i in range(node.childCount()):
+            child_node = node.child(i)
+            item.children.append(self._extract_tree_node(child_node))
+        return item
+
+    def save_settings(self) -> None:
+        """Save settings from the UI to the global configuration and apply updates."""
+        self.cfg.set("toolbar", "bar_size", self.bar_slider.value())
+        self.cfg.set("toolbar", "icon_size", self.icon_slider.value())
+        self.cfg.set("toolbar", "flat_buttons", self.flat_check.isChecked())
+        self.cfg.set("toolbar", "show_captions", self.captions_check.isChecked())
+        
+        tb = self.toolbar_mgr.get_toolbar("main")
+        if tb:
+            tb.items = []
+            for i in range(self.tree.topLevelItemCount()):
+                item_node = self.tree.topLevelItem(i)
+                tb.items.append(self._extract_tree_node(item_node))
+            self.toolbar_mgr.save()
+        
+        # Apply appearance updates to MainWindow
+        from PySide6.QtWidgets import QApplication
+        for top_widget in QApplication.topLevelWidgets():
+            if hasattr(top_widget, "apply_toolbar_appearance"):
+                top_widget.apply_toolbar_appearance()

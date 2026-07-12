@@ -16,7 +16,7 @@ pytestmark = pytest.mark.skipif(
 
 from PySide6.QtWidgets import QApplication
 
-from dcpyapp.ui.diff_viewer import DiffViewerDialog, DiffEditor
+from atbcmder.ui.diff_viewer import DiffViewerDialog, DiffEditor
 
 
 @pytest.fixture(scope="module")
@@ -73,7 +73,7 @@ class TestDiffViewerDialog:
 
 class TestDiffEditor:
     def test_set_lines(self, qapp):
-        from dcpyapp.core.differ import DiffHunk, DiffType
+        from atbcmder.core.differ import DiffHunk, DiffType
         editor = DiffEditor("left")
         lines = ["aaa", "bbb", "ccc"]
         hunks = [DiffHunk(

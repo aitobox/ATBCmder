@@ -3,7 +3,7 @@ import tempfile
 import shutil
 from unittest.mock import patch
 from PySide6.QtWidgets import QApplication
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_clipboard_commands(qtbot):
     temp_dir = tempfile.mkdtemp()
@@ -14,7 +14,7 @@ def test_clipboard_commands(qtbot):
         return default
 
     try:
-        with patch('dcpyapp.core.config.Config.get', side_effect=mock_get):
+        with patch('atbcmder.core.config.Config.get', side_effect=mock_get):
             window = MainWindow()
             qtbot.addWidget(window)
             window.show()

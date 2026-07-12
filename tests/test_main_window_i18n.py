@@ -5,11 +5,11 @@ from __future__ import annotations
 
 import pytest
 
-from dcpyapp.core import i18n
+from atbcmder.core import i18n
 
 
 def test_main_window_registers_retranslate_subscriber(qapp):
-    from dcpyapp.ui.main_window import MainWindow
+    from atbcmder.ui.main_window import MainWindow
 
     # Snapshot the active subscriber count *before* construction.
     before = len(i18n._subscribers)
@@ -37,7 +37,7 @@ def test_main_window_registers_retranslate_subscriber(qapp):
 
 
 def test_main_window_toolbar_exists_and_toggles(qapp):
-    from dcpyapp.ui.main_window import MainWindow
+    from atbcmder.ui.main_window import MainWindow
     window = MainWindow()
     window.show()
     try:
@@ -67,8 +67,8 @@ def test_main_window_toolbar_exists_and_toggles(qapp):
 
 
 def test_main_window_toolbar_features(qapp):
-    from dcpyapp.ui.main_window import MainWindow
-    from dcpyapp.core.toolbar_manager import ToolbarItem
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.core.toolbar_manager import ToolbarItem
     from PySide6.QtWidgets import QSizePolicy
 
     window = MainWindow()

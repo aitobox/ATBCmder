@@ -1,0 +1,204 @@
+"""
+Toolbar manager — model for toolbar definitions, save/load config.
+
+A toolbar consists of a list of items (buttons, separators, spacers).
+Multiple toolbars are supported (main, middle, top, bottom).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Literal, Optional
+
+from atbcmder.core.config import Config
+
+
+CONF_SECTION = "toolbars"
+
+
+@dataclass
+class ToolbarItem:
+    """A single item in a toolbar."""
+    item_type: str = "button"
+    command_id: Optional[str] = None   # None for separator/spacer
+    icon_path: Optional[str] = None
+    icon_name: Optional[str] = None    # named icon (e.g. "edit-copy")
+    label_override: Optional[str] = None
+    show_mode: str = "both"
+    tooltip: Optional[str] = None
+    command_args: str = ""
+    children: list['ToolbarItem'] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        if self.children:
+            self.children = [
+                c if isinstance(c, ToolbarItem) else ToolbarItem(**{
+                    k: v for k, v in c.items() if k in ToolbarItem.__dataclass_fields__
+                }) for c in self.children
+            ]
+
+
+@dataclass
+class ToolbarDef:
+    """Definition of a toolbar."""
+    name: str = "main"
+    visible: bool = True
+    items: list[ToolbarItem] = field(default_factory=list)
+
+
+class ToolbarManager:
+    """Manages toolbar definitions — load, save, CRUD."""
+
+    def __init__(self) -> None:
+        self._toolbars: dict[str, ToolbarDef] = {}
+        self.load()
+
+    # --- persistence ---
+
+    def load(self) -> None:
+        """Load toolbar definitions from config."""
+        self._toolbars.clear()
+
+        cfg = Config()
+        raw = cfg.get("ui", "toolbars", default=None)
+
+        if raw is None:
+            self._load_defaults()
+            return
+
+        if isinstance(raw, list):
+            for tb_data in raw:
+                if isinstance(tb_data, dict):
+                    name = tb_data.get("name", "unknown")
+                    items = []
+                    for item_data in tb_data.get("items", []):
+                        items.append(ToolbarItem(**{
+                            k: v for k, v in item_data.items()
+                            if k in ToolbarItem.__dataclass_fields__
+                        }))
+                    self._toolbars[name] = ToolbarDef(
+                        name=name,
+                        visible=tb_data.get("visible", True),
+                        items=items,
+                    )
+
+    def save(self) -> None:
+        """Save toolbar definitions to config."""
+        cfg = Config()
+        data = []
+        for tb in self._toolbars.values():
+            data.append({
+                "name": tb.name,
+                "visible": tb.visible,
+                "items": [
+                    {k: v for k, v in item.__dict__.items() if v is not None}
+                    for item in tb.items
+                ],
+            })
+        cfg.set("ui", "toolbars", data)
+
+    def _load_defaults(self) -> None:
+        """Load default toolbar layout."""
+        self._toolbars["main"] = ToolbarDef(
+            name="main",
+            visible=True,
+            items=[
+                ToolbarItem(item_type="button", command_id="cm_Refresh", icon_name="view-refresh"),
+                ToolbarItem(item_type="button", command_id="cm_RunTerm", icon_name="utilities-terminal"),
+                ToolbarItem(item_type="button", command_id="cm_Options", icon_name="preferences-system"),
+                ToolbarItem(item_type="separator"),
+                ToolbarItem(item_type="button", command_id="cm_BriefView", icon_name="view-list-icons"),
+                ToolbarItem(item_type="button", command_id="cm_ColumnsView", icon_name="view-list-details"),
+                ToolbarItem(item_type="button", command_id="cm_ThumbnailsView", icon_name="view-preview"),
+                ToolbarItem(item_type="separator"),
+                ToolbarItem(item_type="button", command_id="cm_FlatView", icon_name="view-list-tree"),
+                ToolbarItem(item_type="button", command_id="cm_Exchange", icon_name="view-refresh"), # Temporary icon
+                ToolbarItem(item_type="separator"),
+                ToolbarItem(item_type="button", command_id="cm_ChangeDirToRoot", icon_name="go-top"),
+                ToolbarItem(item_type="button", command_id="cm_ChangeDirToParent", icon_name="go-up"),
+                ToolbarItem(item_type="separator"),
+                ToolbarItem(item_type="button", command_id="cm_PackFiles", icon_name="package-x-generic"),
+                ToolbarItem(item_type="button", command_id="cm_ExtractFiles", icon_name="package-x-generic-unzip"),
+                ToolbarItem(item_type="button", command_id="cm_FileSearch", icon_name="edit-find"),
+                ToolbarItem(item_type="separator"),
+                ToolbarItem(item_type="button", command_id="cm_MultiRename", icon_name="edit-rename"),
+                ToolbarItem(item_type="button", command_id="cm_SyncDirs", icon_name="folder-sync"),
+                ToolbarItem(item_type="separator"),
+                ToolbarItem(item_type="button", command_id="cm_Copy", icon_name="edit-copy"),
+                ToolbarItem(item_type="button", command_id="cm_Move", icon_name="edit-cut"),
+                ToolbarItem(item_type="button", command_id="cm_Delete", icon_name="edit-delete"),
+                ToolbarItem(item_type="button", command_id="cm_Rename", icon_name="edit-rename"),
+                ToolbarItem(item_type="button", command_id="cm_MkDir", icon_name="folder-new"),
+                ToolbarItem(item_type="button", command_id="cm_View", icon_name="document-preview"),
+                ToolbarItem(item_type="button", command_id="cm_Edit", icon_name="document-edit"),
+                ToolbarItem(item_type="button", command_id="cm_FileProperties", icon_name="document-properties"),
+            ],
+        )
+
+
+    # --- CRUD ---
+
+    def list_toolbars(self) -> list[ToolbarDef]:
+        """Return all toolbar definitions."""
+        return list(self._toolbars.values())
+
+    def get_toolbar(self, name: str) -> Optional[ToolbarDef]:
+        """Get a toolbar by name."""
+        return self._toolbars.get(name)
+
+    def add_toolbar(self, toolbar: ToolbarDef) -> bool:
+        """Add a toolbar. Returns False if name exists."""
+        if toolbar.name in self._toolbars:
+            return False
+        self._toolbars[toolbar.name] = toolbar
+        self.save()
+        return True
+
+    def delete_toolbar(self, name: str) -> bool:
+        """Delete a toolbar by name."""
+        if name not in self._toolbars:
+            return False
+        del self._toolbars[name]
+        self.save()
+        return True
+
+    def add_item(self, toolbar_name: str, item: ToolbarItem, index: Optional[int] = None) -> bool:
+        """Add an item to a toolbar. If index is None, append."""
+        tb = self._toolbars.get(toolbar_name)
+        if tb is None:
+            return False
+        if index is None:
+            tb.items.append(item)
+        else:
+            tb.items.insert(index, item)
+        self.save()
+        return True
+
+    def remove_item(self, toolbar_name: str, index: int) -> bool:
+        """Remove an item from a toolbar by index."""
+        tb = self._toolbars.get(toolbar_name)
+        if tb is None or index < 0 or index >= len(tb.items):
+            return False
+        del tb.items[index]
+        self.save()
+        return True
+
+    def move_item(self, toolbar_name: str, old_index: int, new_index: int) -> bool:
+        """Move an item within a toolbar."""
+        tb = self._toolbars.get(toolbar_name)
+        if tb is None or old_index < 0 or old_index >= len(tb.items):
+            return False
+        if new_index < 0 or new_index >= len(tb.items):
+            return False
+        item = tb.items.pop(old_index)
+        tb.items.insert(new_index, item)
+        self.save()
+        return True
+
+    def reset_to_defaults(self) -> None:
+        """Reset all toolbars to default layout."""
+        self._load_defaults()
+        self.save()
+
+    def __len__(self) -> int:
+        return len(self._toolbars)

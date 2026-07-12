@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QKeyEvent
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 import sys, time
 
 app = QApplication(sys.argv)

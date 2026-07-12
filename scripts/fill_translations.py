@@ -6,8 +6,8 @@ and fills them with pre-generated translations from translations_*.py modules.
 
 Usage::
 
-    PYTHONPATH=. python -m dcpyapp.scripts.fill_translations
-    PYTHONPATH=. python -m dcpyapp.scripts.fill_translations --languages zh_CN de fr
+    PYTHONPATH=. python -m scripts.fill_translations
+    PYTHONPATH=. python -m scripts.fill_translations --languages zh_CN de fr
 """
 from __future__ import annotations
 
@@ -15,11 +15,11 @@ import argparse
 import sys
 from pathlib import Path
 
-from dcpyapp.scripts.mine_translations import parse_po, render_po, PoEntry
-from dcpyapp.scripts.translations_de_fr import DE, FR
-from dcpyapp.scripts.translations_ja_ko import JA, KO
-from dcpyapp.scripts.translations_es_it import ES, IT
-from dcpyapp.scripts.translations_ru_pt import RU, PT
+from scripts.mine_translations import parse_po, render_po, PoEntry
+from scripts.translations_de_fr import DE, FR
+from scripts.translations_ja_ko import JA, KO
+from scripts.translations_es_it import ES, IT
+from scripts.translations_ru_pt import RU, PT
 
 # ────────────────────────────────────────────────────────────────
 # Additional language dictionaries
@@ -4800,8 +4800,8 @@ def _get_lang_translations(lang: str) -> dict[str, str]:
 # ---------------------------------------------------------------------------
 
 def fill_translations(
-    locale_dir: str = "dcpyapp/locale",
-    domain: str = "dcpyapp",
+    locale_dir: str = "src/atbcmder/locale",
+    domain: str = "atbcmder",
     languages: list[str] | None = None,
 ) -> int:
     """Fill untranslated strings in .po files. Returns total filled."""
@@ -4860,8 +4860,8 @@ def fill_translations(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Fill missing translations.")
-    parser.add_argument("--locale-dir", default="dcpyapp/locale")
-    parser.add_argument("--domain", default="dcpyapp")
+    parser.add_argument("--locale-dir", default="src/atbcmder/locale")
+    parser.add_argument("--domain", default="atbcmder")
     parser.add_argument("--languages", nargs="*", default=None)
     args = parser.parse_args(argv)
 

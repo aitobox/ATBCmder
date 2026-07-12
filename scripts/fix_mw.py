@@ -1,4 +1,4 @@
-with open("dcpyapp/ui/main_window.py", "r") as f:
+with open("src/atbcmder/ui/main_window.py", "r") as f:
     lines = f.readlines()
 
 for i, line in enumerate(lines):
@@ -7,5 +7,5 @@ for i, line in enumerate(lines):
         lines[i+1] = "        self.cmd_edit.setFocus()\n"
         break
 
-with open("dcpyapp/ui/main_window.py", "w") as f:
+with open("src/atbcmder/ui/main_window.py", "w") as f:
     f.writelines(lines)

@@ -1,7 +1,7 @@
 import os
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeyEvent
-from dcpyapp.ui.file_panel import FilePanel
+from atbcmder.ui.file_panel import FilePanel
 
 def test_tab_navigation_shortcuts(qtbot):
     panel = FilePanel(os.path.expanduser("~"))

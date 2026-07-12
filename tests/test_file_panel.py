@@ -1,7 +1,7 @@
 import os
 from PySide6.QtCore import Qt
-from dcpyapp.ui.file_panel import FileTableView
-from dcpyapp.core.fs_model import FileSystemModel
+from atbcmder.ui.file_panel import FileTableView
+from atbcmder.core.fs_model import FileSystemModel
 
 def test_brief_view_columns_hidden(qtbot):
     model = FileSystemModel()

@@ -5,9 +5,9 @@ from unittest.mock import MagicMock, patch
 
 from PySide6.QtCore import QCoreApplication
 
-from dcpyapp.vfs.network_transfer import NetworkTransferWorker
-from dcpyapp.vfs.base_network import BaseNetworkVFS, RemoteEntry, VFSURL
-from dcpyapp.vfs.session_cache import VFSSessionCache
+from atbcmder.vfs.network_transfer import NetworkTransferWorker
+from atbcmder.vfs.base_network import BaseNetworkVFS, RemoteEntry, VFSURL
+from atbcmder.vfs.session_cache import VFSSessionCache
 
 class MockVFS(BaseNetworkVFS):
     def __init__(self, scheme="test"):

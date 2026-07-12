@@ -2,7 +2,7 @@
 import sys
 import pathlib
 import pytest
-from dcpyapp.platform.mac_utils import get_apps_for_file
+from atbcmder.platform.mac_utils import get_apps_for_file
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
 def test_get_apps_for_file(tmp_path: pathlib.Path) -> None:

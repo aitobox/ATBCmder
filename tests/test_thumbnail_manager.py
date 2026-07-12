@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from PySide6.QtGui import QPixmap
 
-from dcpyapp.core.thumbnail_manager import ThumbnailManager, ThumbnailRequest
+from atbcmder.core.thumbnail_manager import ThumbnailManager, ThumbnailRequest
 
 
 class TestThumbnailManager:

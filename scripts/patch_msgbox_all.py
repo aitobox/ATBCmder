@@ -30,7 +30,7 @@ def replace_question(filepath):
     with open(filepath, "w") as f:
         f.write(content)
 
-replace_question("dcpyapp/ui/main_window.py")
+replace_question("src/atbcmder/ui/main_window.py")
 
 def replace_sync(filepath):
     with open(filepath, "r") as f:
@@ -59,5 +59,5 @@ def replace_sync(filepath):
     with open(filepath, "w") as f:
         f.write(content)
 
-replace_sync("dcpyapp/ui/sync_dirs_dlg.py")
+replace_sync("src/atbcmder/ui/sync_dirs_dlg.py")
 

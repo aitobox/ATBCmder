@@ -1,6 +1,6 @@
 import sys
 
-with open("dcpyapp/ui/main_window.py", "r") as f:
+with open("src/atbcmder/ui/main_window.py", "r") as f:
     content = f.read()
 
 # 1. Replace focused connections
@@ -64,6 +64,6 @@ new_method = old_method + """
 
 content = content.replace(old_method, new_method)
 
-with open("dcpyapp/ui/main_window.py", "w") as f:
+with open("src/atbcmder/ui/main_window.py", "w") as f:
     f.write(content)
 print("Done main_window")

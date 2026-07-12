@@ -1,0 +1,135 @@
+"""File view advanced options page — sorting, case sensitivity, date format."""
+from __future__ import annotations
+
+from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox, QLineEdit,
+                                QVBoxLayout, QGroupBox, QLabel)
+
+from atbcmder.ui.options.base_page import BaseOptionsPage
+from atbcmder.core.i18n import tr
+
+
+class FileViewPage(BaseOptionsPage):
+    """File view configuration options page."""
+
+    page_title = "File Views"
+    page_category = "General"
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self._build_ui()
+        self.load_settings()
+
+    def _build_ui(self) -> None:
+        layout = QVBoxLayout(self)
+
+        # Sorting group
+        self._sort_group = QGroupBox()
+        sort_form = QFormLayout(self._sort_group)
+
+        self._case_check = QCheckBox()
+        self._case_check.toggled.connect(self.mark_dirty)
+        sort_form.addRow(self._case_check)
+
+        self._natural_check = QCheckBox()
+        self._natural_check.toggled.connect(self.mark_dirty)
+        sort_form.addRow(self._natural_check)
+
+        self._special_check = QCheckBox()
+        self._special_check.toggled.connect(self.mark_dirty)
+        sort_form.addRow(self._special_check)
+
+        # Combobox items are config keys — left unwrapped (English).
+        self._folder_combo = QComboBox()
+        self._folder_combo.addItems(["folders_first", "files_first", "mixed"])
+        self._folder_combo.currentTextChanged.connect(self.mark_dirty)
+        self._folder_label = QLabel()
+        sort_form.addRow(self._folder_label, self._folder_combo)
+
+        self._new_combo = QComboBox()
+        self._new_combo.addItems(["sorted", "top", "bottom"])
+        self._new_combo.currentTextChanged.connect(self.mark_dirty)
+        self._new_label = QLabel()
+        sort_form.addRow(self._new_label, self._new_combo)
+
+        self._updated_combo = QComboBox()
+        self._updated_combo.addItems(["no_change", "top", "bottom"])
+        self._updated_combo.currentTextChanged.connect(self.mark_dirty)
+        self._updated_label = QLabel()
+        sort_form.addRow(self._updated_label, self._updated_combo)
+
+        layout.addWidget(self._sort_group)
+
+        # Date/Time format group
+        self._dt_group = QGroupBox()
+        dt_form = QFormLayout(self._dt_group)
+
+        self._datetime_edit = QLineEdit()
+        self._datetime_edit.textChanged.connect(self.mark_dirty)
+        self._datetime_label = QLabel()
+        dt_form.addRow(self._datetime_label, self._datetime_edit)
+
+        self._sync_dt_edit = QLineEdit()
+        self._sync_dt_edit.textChanged.connect(self.mark_dirty)
+        self._sync_dt_label = QLabel()
+        dt_form.addRow(self._sync_dt_label, self._sync_dt_edit)
+
+        self._hint = QLabel()
+        self._hint.setWordWrap(True)
+        dt_form.addRow(self._hint)
+
+        layout.addWidget(self._dt_group)
+        layout.addStretch()
+
+        self.retranslate_ui()
+
+    def retranslate_ui(self) -> None:
+        self._sort_group.setTitle(tr("Sorting"))
+        self._case_check.setText(tr("Case sensitive sorting"))
+        self._natural_check.setText(tr("Natural (numeric) sorting"))
+        self._special_check.setText(tr("Special sorting"))
+        self._folder_label.setText(tr("Folder sort mode:"))
+        self._new_label.setText(tr("New files position:"))
+        self._updated_label.setText(tr("Updated files position:"))
+
+        self._dt_group.setTitle(tr("Date/Time Format"))
+        self._datetime_label.setText(tr("Long datetime format:"))
+        self._sync_dt_label.setText(tr("Sync dirs format:"))
+        self._hint.setText(tr("Format uses Python strftime patterns: %Y=year, %m=month, %d=day, %H=hour, %M=minute, %S=second"))
+
+    def _combo_idx(self, combo: QComboBox, value: str) -> int:
+        idx = combo.findText(value)
+        return idx if idx >= 0 else 0
+
+    def load_settings(self) -> None:
+        from atbcmder.core.config import Config
+        cfg = Config()
+        self._case_check.setChecked(cfg.get("view", "sort_case_sensitive", default=False))
+        self._natural_check.setChecked(cfg.get("view", "sort_natural", default=False))
+        self._special_check.setChecked(cfg.get("view", "sort_special", default=False))
+
+        folder_mode = cfg.get("view", "sort_folder_mode", default="folders_first")
+        self._folder_combo.setCurrentIndex(self._combo_idx(self._folder_combo, folder_mode))
+
+        new_pos = cfg.get("view", "new_files_position", default="sorted")
+        self._new_combo.setCurrentIndex(self._combo_idx(self._new_combo, new_pos))
+
+        upd_pos = cfg.get("view", "updated_files_position", default="no_change")
+        self._updated_combo.setCurrentIndex(self._combo_idx(self._updated_combo, upd_pos))
+
+        self._datetime_edit.setText(cfg.get("view", "datetime_format_long", default="%Y-%m-%d %H:%M:%S"))
+        self._sync_dt_edit.setText(cfg.get("view", "datetime_format_sync", default="%Y.%m.%d %H:%M:%S"))
+        self.mark_clean()
+
+    def save_settings(self) -> None:
+        from atbcmder.core.config import Config
+        cfg = Config()
+        cfg.set("view", "sort_case_sensitive", self._case_check.isChecked())
+        cfg.set("view", "sort_natural", self._natural_check.isChecked())
+        cfg.set("view", "sort_special", self._special_check.isChecked())
+        cfg.set("view", "sort_folder_mode", self._folder_combo.currentText())
+        cfg.set("view", "new_files_position", self._new_combo.currentText())
+        cfg.set("view", "updated_files_position", self._updated_combo.currentText())
+        cfg.set("view", "datetime_format_long", self._datetime_edit.text())
+        cfg.set("view", "datetime_format_sync", self._sync_dt_edit.text())
+        cfg.save()
+        self.mark_clean()

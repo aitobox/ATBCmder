@@ -1,0 +1,249 @@
+"""
+FTP/FTPS VFS driver using ftplib (stdlib).
+"""
+
+from __future__ import annotations
+
+import datetime
+import ftplib
+import logging
+import os
+import stat
+import time
+from typing import Optional, Callable, Any, TypeVar, cast
+
+from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
+
+logger = logging.getLogger(__name__)
+
+F = TypeVar('F', bound=Callable[..., Any])
+
+def _handle_ftp_errors(func: F) -> F:
+    def wrapper(self, *args, **kwargs):
+        if not self._ftp:
+            return False
+        try:
+            return func(self, *args, **kwargs)
+        except ftplib.all_errors as e:
+            logger.error("FTP error in %s: %s", func.__name__, e)
+            return False
+    return cast(F, wrapper)
+
+
+class FTPVFS(BaseNetworkVFS):
+    """FTP/FTPS VFS driver backed by ftplib."""
+
+    def __init__(self, url: VFSURL, password: str = "", tls: bool = False, passive: bool = True) -> None:
+        super().__init__(url, password)
+        self._tls = tls
+        self._passive = passive
+        self._ftp: ftplib.FTP | ftplib.FTP_TLS | None = None
+
+    def connect(self) -> bool:
+        try:
+            if self._tls:
+                self._ftp = ftplib.FTP_TLS()
+            else:
+                self._ftp = ftplib.FTP()
+            self._ftp.connect(self._url.host, self._port, timeout=self.CONNECT_TIMEOUT)
+            user = self._url.user or "anonymous"
+            pw = self._password or ""
+            self._ftp.login(user, pw)
+            if self._tls and hasattr(self._ftp, "prot_p"):
+                self._ftp.prot_p()  # type: ignore[attr-defined]
+            self._ftp.set_pasv(self._passive)
+            self._connected = True
+            return True
+        except Exception:
+            self._connected = False
+            raise
+
+    def close(self) -> None:
+        if self._ftp:
+            try:
+                self._ftp.quit()
+            except Exception:
+                try:
+                    self._ftp.close()
+                except Exception:
+                    pass
+        self._ftp = None
+        self._connected = False
+
+    def listdir(self, path: str = "") -> list[RemoteEntry]:
+        if not self._ftp:
+            return []
+        remote = path or self._url.path
+        if not remote:
+            remote = "/"
+
+        entries: list[RemoteEntry] = []
+        try:
+            # Try MLSD first (RFC 3659)
+            for name, facts in self._ftp.mlsd(remote):
+                if name in (".", ".."):
+                    continue
+                is_dir = facts.get("type") in ("dir", "cdir", "pdir")
+                size = int(facts.get("size", -1)) if not is_dir else -1
+                
+                mtime = 0.0
+                mod_str = facts.get("modify")
+                if mod_str and len(mod_str) >= 14:
+                    try:
+                        dt = datetime.datetime.strptime(mod_str[:14], "%Y%m%d%H%M%S")
+                        dt = dt.replace(tzinfo=datetime.timezone.utc)
+                        mtime = dt.timestamp()
+                    except ValueError:
+                        pass
+                
+                full = f"{remote.rstrip('/')}/{name}"
+                entries.append(RemoteEntry(
+                    name=name,
+                    path=full,
+                    is_dir=is_dir,
+                    size=size,
+                    mtime=mtime
+                ))
+            return entries
+        except ftplib.error_perm:
+            pass  # fallback to LIST
+
+        # Fallback to LIST
+        lines: list[str] = []
+        original_pwd = ""
+        try:
+            original_pwd = self._ftp.pwd()
+            self._ftp.cwd(remote)
+            self._ftp.retrlines("LIST", lines.append)
+        except ftplib.all_errors as e:
+            logger.error("FTP LIST error for %s: %s", remote, e)
+            return []
+        finally:
+            if original_pwd:
+                try:
+                    self._ftp.cwd(original_pwd)
+                except ftplib.all_errors as e:
+                    logger.error("FTP failed to restore pwd to %s: %s", original_pwd, e)
+
+        for line in lines:
+            entry = self._parse_list_line(line, remote)
+            if entry and entry.name not in (".", ".."):
+                entries.append(entry)
+        return entries
+
+    def _parse_list_line(self, line: str, base_path: str) -> Optional[RemoteEntry]:
+        """Parse a single LIST output line (Unix-style or DOS-style)."""
+        parts = line.split(None, 8)
+        if len(parts) >= 9 and parts[0][0] in ("d", "-", "l"):
+            perms = parts[0]
+            name = parts[8]
+            is_dir = perms.startswith("d")
+            is_link = perms.startswith("l")
+            size_str = parts[4]
+            try:
+                size = int(size_str)
+            except ValueError:
+                size = -1
+        elif len(line.split(None, 3)) == 4:
+            # Fallback to DOS style
+            parts = line.split(None, 3)
+            is_dir = parts[2] == "<DIR>"
+            is_link = False
+            name = parts[3]
+            try:
+                size = -1 if is_dir else int(parts[2])
+            except ValueError:
+                size = -1
+        else:
+            return None
+        full = f"{base_path.rstrip('/')}/{name}"
+        return RemoteEntry(
+            name=name,
+            path=full,
+            is_dir=is_dir,
+            is_link=is_link,
+            size=size if not is_dir else -1,
+            mode=0,
+        )
+
+    def stat(self, path: str) -> Optional[RemoteEntry]:
+        if not self._ftp:
+            return None
+        name = path.rsplit("/", 1)[-1] if "/" in path else path
+        
+        # Try MLST first
+        try:
+            res = self._ftp.sendcmd(f"MLST {path}")
+            for line in res.split('\n'):
+                if line.startswith(' '):
+                    line = line.strip()
+                    if ';' in line:
+                        facts_str = line.split(' ', 1)[0]
+                        facts = {}
+                        for part in facts_str.split(';'):
+                            if '=' in part:
+                                k, v = part.split('=', 1)
+                                facts[k.lower()] = v
+                        
+                        is_dir = facts.get("type") in ("dir", "cdir", "pdir")
+                        size = int(facts.get("size", -1)) if not is_dir else -1
+                        mtime = 0.0
+                        mod_str = facts.get("modify")
+                        if mod_str and len(mod_str) >= 14:
+                            try:
+                                dt = datetime.datetime.strptime(mod_str[:14], "%Y%m%d%H%M%S")
+                                dt = dt.replace(tzinfo=datetime.timezone.utc)
+                                mtime = dt.timestamp()
+                            except ValueError:
+                                pass
+                        
+                        return RemoteEntry(
+                            name=name,
+                            path=path,
+                            is_dir=is_dir,
+                            size=size,
+                            mtime=mtime
+                        )
+        except ftplib.all_errors:
+            pass
+
+        parent = path.rsplit("/", 1)[0] if "/" in path else ""
+        if not parent:
+            parent = "/"
+        entries = self.listdir(parent)
+        for e in entries:
+            if e.name == name:
+                return e
+        return None
+
+    @_handle_ftp_errors
+    def download(self, remote_path: str, local_path: str) -> bool:
+        with open(local_path, "wb") as f:
+            self._ftp.retrbinary(f"RETR {remote_path}", f.write)
+        return True
+
+    @_handle_ftp_errors
+    def upload(self, local_path: str, remote_path: str) -> bool:
+        with open(local_path, "rb") as f:
+            self._ftp.storbinary(f"STOR {remote_path}", f)
+        return True
+
+    @_handle_ftp_errors
+    def rmdir(self, path: str) -> bool:
+        self._ftp.rmd(path)
+        return True
+
+    @_handle_ftp_errors
+    def remove(self, path: str) -> bool:
+        self._ftp.delete(path)
+        return True
+
+    @_handle_ftp_errors
+    def mkdir(self, path: str) -> bool:
+        self._ftp.mkd(path)
+        return True
+
+    @_handle_ftp_errors
+    def rename(self, old_path: str, new_path: str) -> bool:
+        self._ftp.rename(old_path, new_path)
+        return True

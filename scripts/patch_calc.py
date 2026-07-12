@@ -1,6 +1,6 @@
 import sys
 
-with open("dcpyapp/core/fs_model.py", "r") as f:
+with open("src/atbcmder/core/fs_model.py", "r") as f:
     content = f.read()
 
 old_calc = """    def calculate_dir_size(self, row: int) -> None:
@@ -26,5 +26,5 @@ new_calc = """    def calculate_dir_size(self, row: int) -> None:
 
 content = content.replace(old_calc, new_calc)
 
-with open("dcpyapp/core/fs_model.py", "w") as f:
+with open("src/atbcmder/core/fs_model.py", "w") as f:
     f.write(content)

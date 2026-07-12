@@ -1,4 +1,4 @@
-from dcpyapp.core.fs_model import FileSystemModel, FileEntry
+from atbcmder.core.fs_model import FileSystemModel, FileEntry
 from PySide6.QtCore import Qt
 
 def test_fs_model_filtering(tmp_path):
@@ -13,7 +13,7 @@ def test_fs_model_filtering(tmp_path):
     
     entries = []
     for p in d.iterdir():
-        from dcpyapp.core.fs_model import FileEntry
+        from atbcmder.core.fs_model import FileEntry
         fe = FileEntry(filepath=str(p))
         entries.append(fe)
         

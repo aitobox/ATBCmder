@@ -1,7 +1,7 @@
 import pytest
 from PySide6.QtWidgets import QWidget
-from dcpyapp.ui.hotlist_popup import HotlistPopup
-from dcpyapp.core.config import Config
+from atbcmder.ui.hotlist_popup import HotlistPopup
+from atbcmder.core.config import Config
 
 def test_hotlist_popup_filtering(qtbot, tmp_path):
     cfg = Config()

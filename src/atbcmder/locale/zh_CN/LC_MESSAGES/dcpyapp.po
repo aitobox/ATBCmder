@@ -1,0 +1,2585 @@
+msgid ""
+msgstr ""
+
+msgid "\n[Process exited with code %d]"
+msgstr "\n[进程已退出，代码 %d]"
+
+msgid " bytes"
+msgstr " 字节"
+
+msgid " ms"
+msgstr " 毫秒"
+
+msgid "%d differences"
+msgstr "%d 处不同"
+
+msgid "%d items in %s"
+msgstr "%d 个项目在 %s 中"
+
+msgid "%d of %d files completed (%s of %s)"
+msgstr "已完成 %d / %d 个文件（%s / %s）"
+
+msgid "%d of %d files completed."
+msgstr "已完成 %d / %d 个文件。"
+
+msgid "%s $"
+msgstr "%s $"
+
+msgid "%s %d item(s) to:"
+msgstr "%s %d 个项目到："
+
+msgid "%s Files"
+msgstr "%s 文件"
+
+msgid "%s Progress"
+msgstr "%s 进度"
+
+#: dcpyapp/ui/main_window.py:919
+msgid "&About"
+msgstr "关于(&A)"
+
+#: dcpyapp/ui/main_window.py:788
+msgid "&Close Tab"
+msgstr "关闭标签(&C)"
+
+#: dcpyapp/ui/main_window.py:903
+msgid "&Contents"
+msgstr "内容(&C)"
+
+msgid "&Copy All Tabs to Opposite Panel"
+msgstr "复制所有标签到对侧面板 (&C)"
+
+#: dcpyapp/ui/main_window.py:455
+msgid "&Extract Files..."
+msgstr "解压缩文件(&E)..."
+
+#: dcpyapp/ui/main_window.py:652
+msgid "&Flat view"
+msgstr "平面视图(&F)"
+
+#: dcpyapp/ui/main_window.py:902
+msgid "&Help"
+msgstr "帮助(&H)"
+
+#: dcpyapp/ui/main_window.py:740
+msgid "&Horizontal Panels Mode"
+msgstr "水平面板模式(&H)"
+
+#: dcpyapp/ui/main_window.py:908
+msgid "&Keyboard"
+msgstr "热键列表(&K)"
+
+#: dcpyapp/ui/main_window.py:820
+msgid "&Load Tabs from File"
+msgstr "从文件加载标签(&L)"
+
+msgid "&Manage Connections..."
+msgstr "管理连接 (&M)..."
+
+#: dcpyapp/ui/main_window.py:746
+msgid "&Network"
+msgstr "网络(&N)"
+
+#: dcpyapp/ui/main_window.py:773
+msgid "&New Tab"
+msgstr "新建标签(&N)"
+
+#: dcpyapp/ui/main_window.py:450
+msgid "&Pack Files..."
+msgstr "压缩文件(&P)..."
+
+msgid "&Quick Connect..."
+msgstr "快速连接 (&Q)..."
+
+#: dcpyapp/ui/main_window.py:702
+msgid "&Refresh"
+msgstr "刷新(&R)"
+
+#: dcpyapp/ui/main_window.py:778
+msgid "&Rename Tab"
+msgstr "重命名标签(&R)"
+
+#: dcpyapp/ui/main_window.py:815
+msgid "&Save Tabs to File"
+msgstr "保存标签到文件(&S)"
+
+msgid "&Saved Connections"
+msgstr "已保存的连接 (&S)"
+
+#: dcpyapp/ui/main_window.py:613
+msgid "&Search..."
+msgstr "搜索(&S)"
+
+#: dcpyapp/ui/main_window.py:673
+msgid "&Show"
+msgstr "显示(&S)"
+
+#: dcpyapp/ui/main_window.py:772
+msgid "&Tabs"
+msgstr "标签(&T)"
+
+msgid "&Thumbnails view"
+msgstr "缩略图视图 (&T)"
+
+#: dcpyapp/ui/main_window.py:475
+msgid "&Verify Checksum..."
+msgstr "验证校验码(&V)..."
+
+#: dcpyapp/ui/main_window.py:913
+msgid "&Visit Double Commander Website"
+msgstr "访问 Double Commander 网站"
+
+msgid "(No history yet)"
+msgstr "(暂无历史记录)"
+
+msgid "(No saved connections)"
+msgstr "(无已保存连接)"
+
+msgid "... and %d more errors."
+msgstr "... 还有 %d 个错误。"
+
+msgid "1.44 MB (Floppy)"
+msgstr "1.44 MB（软盘）"
+
+msgid "100 MB (ZIP Drive)"
+msgstr "100 MB（ZIP 驱动器）"
+
+msgid "1:1"
+msgstr "1:1"
+
+msgid "4.7 GB (DVD)"
+msgstr "4.7 GB（DVD）"
+
+msgid "650 MB (CD)"
+msgstr "650 MB（CD）"
+
+msgid "700 MB (CD)"
+msgstr "700 MB（CD）"
+
+msgid "7za/7z path:"
+msgstr "7za/7z 路径："
+
+msgid "<b>Destination:</b> %s<br><br>"
+msgstr "<b>目标：</b> %s<br><br>"
+
+msgid "<b>File already exists at the destination.</b><br><br>"
+msgstr "<b>目标位置已存在同名文件。</b><br><br>"
+
+msgid "<b>Source:</b> %s<br>"
+msgstr "<b>源：</b> %s<br>"
+
+msgid "A PySide6 dual-pane file manager for macOS."
+msgstr "macOS 双面板文件管理器。"
+
+#: dcpyapp/ui/options/page_hotkeys.py:177
+msgid "About"
+msgstr "关于"
+
+msgid "About Double Commander"
+msgstr "关于 Double Commander"
+
+msgid "About Double Commander Python"
+msgstr "关于 Double Commander Python"
+
+msgid "Activate panel on tab click"
+msgstr "点击标签时激活面板"
+
+msgid "Active Searches"
+msgstr "活跃的搜索"
+
+msgid "Active search dialogs:\n\n"
+msgstr "活跃的搜索对话框：\n\n"
+
+msgid "Add Current Path to Bookmarks"
+msgstr "将当前路径添加到书签"
+
+#: dcpyapp/ui/main_window.py:2788
+msgid "Add Plugin"
+msgstr "添加插件"
+
+msgid "Add current dir to hotlist"
+msgstr "将当前目录添加到快捷目录"
+
+msgid "Add target panel to hotlist entries"
+msgstr "将目标面板添加到快捷目录"
+
+msgid "Add, edit, delete and connect to saved connections"
+msgstr "添加、编辑、删除和连接到已保存的连接"
+
+#: dcpyapp/ui/options/page_hotkeys.py:274
+#: dcpyapp/ui/options/page_plugins.py:91
+msgid "Add..."
+msgstr "添加..."
+
+msgid "Added current path to bookmarks:\n%s"
+msgstr "已将当前路径添加到书签：\n%s"
+
+msgid "Advanced Filters"
+msgstr "高级过滤器"
+
+msgid "All Files (*)"
+msgstr "所有文件 (*)"
+
+msgid "All search dialogs closed"
+msgstr "所有搜索对话框已关闭"
+
+msgid "Always show tab bar"
+msgstr "始终显示标签栏"
+
+msgid "Application Theme:"
+msgstr "应用程序主题："
+
+msgid "Archive Format:"
+msgstr "压缩格式："
+
+msgid "Archive Parameters"
+msgstr "压缩参数"
+
+msgid "Archive test FAILED for:\n%s"
+msgstr "压缩测试失败：\n%s"
+
+msgid "Archive test passed for:\n%s"
+msgstr "压缩测试通过：\n%s"
+
+msgid "Archive to extract:"
+msgstr "要解压的压缩文件："
+
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z)"
+msgstr ""
+"压缩文件 (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz"
+" *.7z)"
+
+msgid ""
+"Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
+"m(s)? Data cannot be recovered."
+msgstr "确定要永久擦除（安全删除）%d 个项目吗？数据将无法恢复。"
+
+msgid "Are you sure you want to delete %d item(s)?"
+msgstr "确定要删除 %d 个项目吗？"
+
+msgid "Are you sure you want to synchronize the directories?"
+msgstr "确定要同步目录吗？"
+
+msgid "Asymmetric (Delete target if missing in source)"
+msgstr "非对称（源中不存在则删除目标）"
+
+msgid "Auto-copy selection"
+msgstr "自动复制选择"
+
+msgid "Auto-hide filter bar when empty"
+msgstr "为空时自动隐藏过滤栏"
+
+msgid "Auto-rotate by EXIF"
+msgstr "按 EXIF 自动旋转"
+
+msgid "Auto-tweak plugins on startup"
+msgstr "启动时自动调整插件"
+
+msgid "Background"
+msgstr "后台"
+
+msgid "Bar Files (*.bar);;All Files (*)"
+msgstr "工具栏文件 (*.bar);;所有文件 (*)"
+
+#: dcpyapp/ui/options/page_editor.py:117
+msgid "Block indent:"
+msgstr "块缩进"
+
+msgid "Bookmarks"
+msgstr "书签"
+
+#: dcpyapp/ui/main_window.py:675
+#: dcpyapp/ui/options/page_hotkeys.py:103
+msgid "Brief view"
+msgstr "列表视图"
+
+msgid "Browse network shares"
+msgstr "浏览网络共享"
+
+msgid "Built using Python, PySide6, and modern Qt patterns."
+msgstr "使用 Python、PySide6 和现代 Qt 模式构建。"
+
+msgid "Buttons bar configuration"
+msgstr "按钮栏配置"
+
+#: dcpyapp/ui/main_window.py:858
+msgid "C&onfiguration"
+msgstr "配置(&O)"
+
+msgid "Calculate"
+msgstr "计算"
+
+#: dcpyapp/ui/main_window.py:433
+msgid "Calculate &Occupied Space"
+msgstr "计算占用空间(&O)..."
+
+#: dcpyapp/ui/main_window.py:470
+msgid "Calculate Check&sum..."
+msgstr "计算校验码(&S)..."
+
+msgid "Calculate checksum"
+msgstr "计算校验和"
+
+msgid "Calculation cancelled"
+msgstr "计算已取消"
+
+#: dcpyapp/ui/archive_dlg.py:358
+#: dcpyapp/ui/dialogs.py:100
+#: dcpyapp/ui/dialogs.py:127
+#: dcpyapp/ui/dialogs.py:251
+#: dcpyapp/ui/dialogs.py:282
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cancelled."
+msgstr "已取消。"
+
+msgid "Cancelling... Please wait."
+msgstr "正在取消... 请稍候。"
+
+msgid "Cannot load image:\n%s"
+msgstr "无法加载图片：\n%s"
+
+msgid "Cannot preview: %s"
+msgstr "无法预览：%s"
+
+msgid "Cannot test archive:\n%s\n\n%s"
+msgstr "无法测试压缩包：\n%s\n\n%s"
+
+msgid "Case Conversion"
+msgstr "大小写转换"
+
+#: dcpyapp/ui/multi_rename.py:100
+#: dcpyapp/ui/multi_rename.py:324
+msgid "Case Sensitive"
+msgstr "区分大小写"
+
+#: dcpyapp/ui/options/page_quicksearch.py:76
+msgid "Case sensitive"
+msgstr "区分大小写"
+
+msgid "Case sensitive content search"
+msgstr "内容搜索区分大小写"
+
+msgid "Case sensitive sorting"
+msgstr "排序区分大小写"
+
+msgid "Center images"
+msgstr "居中显示图片"
+
+#: dcpyapp/ui/main_window.py:423
+msgid "Change &Attributes..."
+msgstr "更改属性(&A)..."
+
+#: dcpyapp/ui/options/page_hotkeys.py:52
+msgid "Change directory"
+msgstr "更改文件夹"
+
+msgid "Change to home directory"
+msgstr "切换到主目录"
+
+msgid "Change to parent"
+msgstr "切换到上级目录"
+
+msgid "Change to root"
+msgstr "切换到根目录"
+
+msgid "Changes apply immediately. Switch back anytime here."
+msgstr "更改立即生效。可随时在此切换回。"
+
+msgid "Check for updates"
+msgstr "检查更新"
+
+msgid "Checksum Calculator"
+msgstr "校验和计算器"
+
+msgid "Checksum Files (*.%s)"
+msgstr "校验和文件 (*.%s)"
+
+msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
+msgstr "校验和文件 (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
+
+msgid "Checksum file saved successfully."
+msgstr "校验和文件保存成功。"
+
+msgid "Chunk Size Preset:"
+msgstr "分块大小预设："
+
+msgid "Clear all marks"
+msgstr "清除所有标记"
+
+#: dcpyapp/ui/image_viewer.py:142
+#: dcpyapp/ui/image_viewer.py:357
+#: dcpyapp/ui/multi_rename.py:134
+#: dcpyapp/ui/multi_rename.py:328
+msgid "Close"
+msgstr "关闭"
+
+#: dcpyapp/ui/main_window.py:793
+msgid "Close &All Tabs"
+msgstr "关闭所有标签(&A)"
+
+#: dcpyapp/ui/main_window.py:798
+msgid "Close Duplicate Tabs"
+msgstr "关闭重复标签"
+
+msgid "Close all tabs"
+msgstr "关闭所有标签"
+
+msgid "Close other tabs"
+msgstr "关闭其他标签"
+
+msgid "Close tab"
+msgstr "关闭标签"
+
+msgid "Close tab on double-click"
+msgstr "双击关闭标签"
+
+msgid "Colors configuration"
+msgstr "颜色配置"
+
+msgid "Columns view"
+msgstr "列视图"
+
+#: dcpyapp/ui/main_window.py:465
+msgid "Com&bine Files..."
+msgstr "合并文件..."
+
+msgid "Combine Files"
+msgstr "合并文件"
+
+msgid "Combine split files"
+msgstr "合并分割文件"
+
+msgid "Combining files..."
+msgstr "正在合并文件..."
+
+#: dcpyapp/ui/options/page_hotkeys.py:273
+msgid "Command"
+msgstr "命令"
+
+msgid "Command Parameters (Debug)"
+msgstr "命令参数 (调试)"
+
+#: dcpyapp/ui/options/page_hotkeys.py:481
+msgid "Command:"
+msgstr "命令："
+
+#: dcpyapp/ui/main_window.py:611
+msgid "Commands"
+msgstr "命令"
+
+msgid "Comment for %s:"
+msgstr "%s 的注释："
+
+#: dcpyapp/ui/sync_dirs_dlg.py:272
+#: dcpyapp/ui/sync_dirs_dlg.py:417
+msgid "Compare"
+msgstr "比较"
+
+msgid "Compare Contents"
+msgstr "比较内容"
+
+#: dcpyapp/ui/main_window.py:605
+msgid "Compare Directories"
+msgstr "比较文件夹"
+
+#: dcpyapp/ui/main_window.py:438
+msgid "Compare by &Contents"
+msgstr "比较内容(&C)"
+
+msgid "Compare by content"
+msgstr "按内容比较"
+
+msgid "Compare subdirectories"
+msgstr "比较子目录"
+
+msgid "Compare — %s ↔ %s"
+msgstr "比较 — %s ↔ %s"
+
+msgid "Comparing: %s"
+msgstr "正在比较：%s"
+
+msgid "Comparison finished. Found %d differences."
+msgstr "比较完成。发现 %d 处不同。"
+
+msgid "Compression"
+msgstr "压缩"
+
+msgid "Compression Level:"
+msgstr "压缩级别："
+
+msgid "Configuration / options"
+msgstr "配置 / 选项"
+
+#: dcpyapp/ui/main_window.py:879
+msgid "Configuration of Archivers"
+msgstr "压缩程序配置"
+
+#: dcpyapp/ui/main_window.py:859
+msgid "Configuration of Directory Hotlist"
+msgstr "常用文件夹列表配置"
+
+#: dcpyapp/ui/main_window.py:864
+msgid "Configuration of Favorite Tabs"
+msgstr "收藏夹标签配置"
+
+#: dcpyapp/ui/main_window.py:869
+msgid "Configuration of File &Associations"
+msgstr "文件关联配置(&A)"
+
+#: dcpyapp/ui/main_window.py:874
+msgid "Configuration of folder tabs"
+msgstr "文件夹标签配置"
+
+msgid "Configure Directory Hotlist..."
+msgstr "配置常用目录..."
+
+msgid "Configure..."
+msgstr "配置..."
+
+msgid "Confirm Delete"
+msgstr "确认删除"
+
+msgid "Confirm File Overwrite"
+msgstr "确认覆盖文件"
+
+msgid "Confirm Synchronization"
+msgstr "确认同步"
+
+msgid "Confirm Wipe"
+msgstr "确认擦除"
+
+msgid "Confirm close all tabs"
+msgstr "确认关闭所有标签"
+
+#: dcpyapp/ui/options/page_tabs.py:91
+msgid "Confirm close locked tabs"
+msgstr "关闭锁定的标签时需确认"
+
+msgid "Confirm delete operations"
+msgstr "确认删除操作"
+
+msgid "Confirm file overwrite conflicts"
+msgstr "确认覆盖文件冲突"
+
+msgid "Conflict"
+msgstr "冲突"
+
+msgid "Connect to FTP"
+msgstr "连接到 FTP"
+
+msgid "Connect to Google Drive"
+msgstr "连接到 Google Drive"
+
+msgid "Connect to Samba share"
+msgstr "连接到 Samba 共享"
+
+msgid "Connect to WebDAV"
+msgstr "连接到 WebDAV"
+
+msgid "Connect via SFTP"
+msgstr "通过 SFTP 连接"
+
+msgid "Connect without saving — enter host details directly"
+msgstr "直接连接而不保存 — 输入主机详细信息"
+
+msgid "Convert Case:"
+msgstr "转换大小写："
+
+#: dcpyapp/ui/main_window.py:378
+#: dcpyapp/ui/main_window.py:965
+#: dcpyapp/ui/main_window.py:1535
+msgid "Copy"
+msgstr "复制"
+
+msgid "Copy Filenames to Clipboard"
+msgstr "复制文件名到剪贴板"
+
+msgid "Copy Full Paths to Clipboard"
+msgstr "复制完整路径到剪贴板"
+
+msgid "Copy Progress"
+msgstr "复制进度"
+
+#: dcpyapp/ui/main_window.py:578
+msgid "Copy all shown &columns"
+msgstr "复制所有显示的列(&C)"
+
+msgid "Copy filename to clipboard"
+msgstr "复制文件名到剪贴板"
+
+msgid "Copy full file path to clipboard"
+msgstr "复制完整文件路径到剪贴板"
+
+msgid "Copy full names to clipboard"
+msgstr "复制完整名称到剪贴板"
+
+msgid "Copy full path to clipboard"
+msgstr "复制完整路径到剪贴板"
+
+msgid "Copy marked names"
+msgstr "复制标记的名称"
+
+msgid "Copy names to clipboard"
+msgstr "复制名称到剪贴板"
+
+msgid "Copy selected files"
+msgstr "复制选定文件"
+
+msgid "Copy tab to other panel"
+msgstr "复制标签到对面板"
+
+msgid "Copy to Left"
+msgstr "复制到左侧"
+
+msgid "Copy to Right"
+msgstr "复制到右侧"
+
+msgid "Copy without confirmation"
+msgstr "无需确认复制"
+
+msgid "Copy/Move Buffer Size:"
+msgstr "复制/移动缓冲区大小："
+
+msgid "Could not create link for %s:\n%s"
+msgstr "无法为 %s 创建链接：\n%s"
+
+msgid "Could not load file:\n%s"
+msgstr "无法加载文件：\n%s"
+
+msgid "Could not read properties:\n%s"
+msgstr "无法读取属性：\n%s"
+
+msgid "Could not save file:\n%s"
+msgstr "无法保存文件：\n%s"
+
+msgid "Counter Settings"
+msgstr "计数器设置"
+
+#: dcpyapp/ui/main_window.py:417
+msgid "Create &Hard Link..."
+msgstr "创建硬链接(&H)"
+
+msgid "Create Directory"
+msgstr "创建目录"
+
+#: dcpyapp/ui/main_window.py:412
+msgid "Create Symbolic &Link..."
+msgstr "创建符号链接(&L)..."
+
+msgid "Create archive file:"
+msgstr "创建压缩文件："
+
+msgid "Create directory"
+msgstr "创建目录"
+
+#: dcpyapp/ui/options/page_hotkeys.py:24
+msgid "Create hard link"
+msgstr "创建硬链接"
+
+#: dcpyapp/ui/options/page_hotkeys.py:23
+msgid "Create symbolic link"
+msgstr "创建符号链接"
+
+msgid "Custom Size..."
+msgstr "自定义大小..."
+
+msgid "Custom Size:"
+msgstr "自定义大小："
+
+msgid "Custom columns configuration"
+msgstr "自定义列配置"
+
+msgid "Date/Time Format"
+msgstr "日期/时间格式"
+
+msgid "Default Archive Format"
+msgstr "默认压缩格式"
+
+msgid "Default Font Size:"
+msgstr "默认字体大小："
+
+msgid "Default compression level:"
+msgstr "默认压缩级别："
+
+msgid "Default format:"
+msgstr "默认格式："
+
+#: dcpyapp/ui/main_window.py:393
+#: dcpyapp/ui/main_window.py:977
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete Progress"
+msgstr "删除进度"
+
+msgid "Delete from Right"
+msgstr "从右侧删除"
+
+msgid "Delete selected files"
+msgstr "删除选定文件"
+
+#: dcpyapp/ui/main_window.py:2674
+#: dcpyapp/ui/options/page_hotkeys.py:273
+msgid "Description"
+msgstr "描述"
+
+msgid "Deselect All"
+msgstr "取消全选"
+
+msgid "Deselect Group"
+msgstr "取消选择组"
+
+msgid "Deselect Group (Wildcard)..."
+msgstr "取消选择组（通配符）..."
+
+msgid "Deselect Matching Extension"
+msgstr "取消选择匹配扩展名"
+
+msgid "Deselect all"
+msgstr "取消全选"
+
+msgid "Details"
+msgstr "详细信息"
+
+msgid "Diacritics sensitive"
+msgstr "区分变音符号"
+
+msgid "Difference %d of %d"
+msgstr "差异 %d / %d"
+
+msgid "Digits:"
+msgstr "位数："
+
+msgid "Dir/File Conflict"
+msgstr "目录/文件冲突"
+
+#: dcpyapp/ui/multi_rename.py:38
+#: dcpyapp/ui/multi_rename.py:313
+msgid "Directory"
+msgstr "文件夹"
+
+#: dcpyapp/ui/main_window.py:618
+msgid "Directory &Hotlist"
+msgstr "常用文件夹列表(&H)"
+
+msgid "Directory Bookmarks / Hotlist"
+msgstr "目录书签 / 快捷目录"
+
+msgid "Directory History (Alt+Down)"
+msgstr "目录历史记录 (Alt+Down)"
+
+#: dcpyapp/ui/options/page_hotlist.py:14
+msgid "Directory Hotlist"
+msgstr "常用文件夹列表"
+
+msgid "Directory Hotlist Options"
+msgstr "快捷目录选项"
+
+msgid "Directory hotlist configuration"
+msgstr "快捷目录配置"
+
+msgid "Disconnect FTP"
+msgstr "断开 FTP"
+
+msgid "Disconnect Google Drive"
+msgstr "断开 Google Drive"
+
+msgid "Disconnect SFTP"
+msgstr "断开 SFTP"
+
+msgid "Disconnect Samba"
+msgstr "断开 Samba"
+
+msgid "Disconnect WebDAV"
+msgstr "断开 WebDAV"
+
+msgid "Disk benchmark"
+msgstr "磁盘基准测试"
+
+msgid "Double Commander (Python Edition)"
+msgstr "Double Commander（Python 版）"
+
+msgid "Double-click action:"
+msgstr "双击操作："
+
+msgid "ETA: %s"
+msgstr "预计剩余时间：%s"
+
+msgid "ETA: --"
+msgstr "预计剩余时间：--"
+
+msgid "ETA: N/A"
+msgstr "预计剩余时间：不适用"
+
+#: dcpyapp/ui/main_window.py:373
+#: dcpyapp/ui/main_window.py:958
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Edit - %s"
+msgstr "编辑 - %s"
+
+msgid "Edit - %s*"
+msgstr "编辑 - %s*"
+
+msgid "Edit Comment"
+msgstr "编辑注释"
+
+msgid "Edit Hotkey"
+msgstr "编辑快捷键"
+
+msgid "Edit file"
+msgstr "编辑文件"
+
+#: dcpyapp/ui/options/page_hotkeys.py:275
+msgid "Edit..."
+msgstr "编辑..."
+
+#: dcpyapp/ui/options/page_editor.py:16
+msgid "Editor"
+msgstr "编辑器"
+
+msgid "Editor configuration"
+msgstr "编辑器配置"
+
+msgid "Enabled"
+msgstr "已启用"
+
+msgid "Encrypt archive header"
+msgstr "加密压缩文件头"
+
+msgid "Enter Spotlight query:"
+msgstr "输入 Spotlight 搜索："
+
+msgid "Enter filename:"
+msgstr "输入文件名："
+
+msgid "Enter folder name:"
+msgstr "输入文件夹名："
+
+msgid "Enter name for tab set:"
+msgstr "输入标签组的名称："
+
+msgid "Enter name of new file:"
+msgstr "输入新文件名："
+
+msgid "Enter new tab name:"
+msgstr "输入新标签名："
+
+msgid "Enter shell command here..."
+msgstr "在此输入 Shell 命令..."
+
+msgid "Enter wildcard pattern (e.g. *.txt):"
+msgstr "输入通配符模式（例如 *.txt）："
+
+msgid "Equal"
+msgstr "相等"
+
+msgid "Equal to Opposite Panel Path"
+msgstr "等于对面板路径"
+
+#: dcpyapp/ui/main_window.py:1611
+#: dcpyapp/ui/main_window.py:1636
+#: dcpyapp/ui/viewer.py:85
+#: dcpyapp/ui/editor.py:82
+#: dcpyapp/ui/editor.py:95
+#: dcpyapp/ui/properties_dlg.py:50
+msgid "Error"
+msgstr "错误"
+
+msgid "Error Applying Permissions"
+msgstr "应用权限错误"
+
+msgid "Error Creating %s"
+msgstr "创建 %s 错误"
+
+msgid "Error Reading File"
+msgstr "读取文件错误"
+
+msgid "Error Running Command"
+msgstr "运行命令错误"
+
+msgid "Error Saving File"
+msgstr "保存文件错误"
+
+msgid "Exchange left/right panels"
+msgstr "交换左/右面板"
+
+#: dcpyapp/ui/properties_dlg.py:88
+#: dcpyapp/ui/properties_dlg.py:99
+#: dcpyapp/ui/properties_dlg.py:110
+#: dcpyapp/ui/properties_dlg.py:230
+#: dcpyapp/ui/properties_dlg.py:233
+#: dcpyapp/ui/properties_dlg.py:236
+msgid "Execute"
+msgstr "执行"
+
+#: dcpyapp/ui/main_window.py:490
+msgid "Exit"
+msgstr "退出"
+
+msgid "Exit application"
+msgstr "退出应用程序"
+
+#: dcpyapp/core/fs_model.py:51
+msgid "Ext"
+msgstr "扩展名"
+
+msgid "Extension Template:"
+msgstr "扩展名模板："
+
+msgid "External Archive Programs"
+msgstr "外部压缩程序"
+
+msgid "External Editor"
+msgstr "外部编辑器"
+
+msgid "External Viewer"
+msgstr "外部查看器"
+
+msgid "Extract Files"
+msgstr "解压文件"
+
+msgid "Extract files from archive"
+msgstr "从压缩文件解压"
+
+msgid "Extract to directory:"
+msgstr "解压到目录："
+
+msgid "Extracting archive..."
+msgstr "正在解压..."
+
+msgid "Extraction completed successfully."
+msgstr "解压成功。"
+
+#: dcpyapp/ui/main_window.py:841
+msgid "F&avorites"
+msgstr "收藏夹(&A)"
+
+msgid "F10 Exit"
+msgstr "F10 退出"
+
+msgid "F3 View"
+msgstr "F3 查看"
+
+msgid "F4 Edit"
+msgstr "F4 编辑"
+
+msgid "F5 Copy"
+msgstr "F5 复制"
+
+msgid "F6 Move"
+msgstr "F6 移动"
+
+msgid "F7 Mkdir"
+msgstr "F7 新建目录"
+
+msgid "F8 Delete"
+msgstr "F8 删除"
+
+msgid "F9 Refresh"
+msgstr "F9 刷新"
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Fast"
+msgstr "快速"
+
+#: dcpyapp/ui/main_window.py:2822
+#: dcpyapp/ui/main_window.py:2826
+msgid "Favorite Tabs"
+msgstr "收藏夹标签"
+
+msgid "Favorites configuration"
+msgstr "收藏夹配置"
+
+#: dcpyapp/ui/main_window.py:366
+msgid "File"
+msgstr "文件"
+
+msgid "File '%s' not found in opposite panel."
+msgstr "在对侧面板中未找到文件 '%s'。"
+
+msgid "File Conflict"
+msgstr "文件冲突"
+
+msgid "File Lists"
+msgstr "文件列表"
+
+msgid "File Name Template:"
+msgstr "文件名模板："
+
+msgid "File Properties / Attributes"
+msgstr "文件属性 / 属性值"
+
+msgid "File Views"
+msgstr "文件视图"
+
+msgid "File already exists: %s"
+msgstr "文件已存在：%s"
+
+#: dcpyapp/ui/options/page_hotkeys.py:157
+msgid "File associations"
+msgstr "文件关联"
+
+msgid "File names pattern:"
+msgstr "文件名模式："
+
+msgid "File operations settings"
+msgstr "文件操作设置"
+
+msgid "File size:"
+msgstr "文件大小："
+
+msgid "Filename style:"
+msgstr "文件名样式："
+
+#: dcpyapp/ui/split_link_dlg.py:163
+#: dcpyapp/ui/split_link_dlg.py:347
+msgid "Files"
+msgstr "文件"
+
+msgid "Files are identical"
+msgstr "文件完全相同"
+
+msgid "Filter commands..."
+msgstr "过滤命令..."
+
+msgid "Find & Replace"
+msgstr "查找和替换"
+
+msgid "Find Files"
+msgstr "查找文件"
+
+msgid "Find Next"
+msgstr "查找下一个"
+
+msgid "Find text inside files..."
+msgstr "在文件中查找文本..."
+
+msgid "Find text..."
+msgstr "查找文本..."
+
+msgid "Find word at cursor"
+msgstr "查找光标处的单词"
+
+msgid "Find:"
+msgstr "查找："
+
+msgid "First letter uppercase"
+msgstr "首字母大写"
+
+msgid "First split file must end with .001 extension."
+msgstr "第一个分割文件必须以 .001 扩展名结尾。"
+
+msgid "Fit"
+msgstr "适应窗口"
+
+#: dcpyapp/ui/options/page_hotkeys.py:61
+msgid "Focus command line"
+msgstr "聚集到命令行"
+
+msgid "Folder Tabs"
+msgstr "文件夹标签"
+
+msgid "Folder sort mode:"
+msgstr "文件夹排序模式："
+
+msgid "Folders first"
+msgstr "文件夹优先"
+
+msgid "Font size:"
+msgstr "字体大小："
+
+#: dcpyapp/ui/options/page_viewer.py:147
+#: dcpyapp/ui/options/page_editor.py:113
+msgid "Font:"
+msgstr "字体："
+
+msgid "Fonts configuration"
+msgstr "字体配置"
+
+msgid ""
+"Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
+" %H=hour, %M=minute, %S=second"
+msgstr "格式使用 Python strftime 模式：%Y=年, %m=月, %d=日, %H=时, %M=分, %S=秒"
+
+msgid "Found %d item(s)..."
+msgstr "找到 %d 个项目..."
+
+#: dcpyapp/ui/main_window.py:680
+msgid "Full"
+msgstr "详细信息"
+
+msgid "Full Path:"
+msgstr "完整路径："
+
+msgid "Fully expand hotlist tree on open"
+msgstr "打开时完全展开快捷目录树"
+
+#: dcpyapp/ui/search_dlg.py:137
+#: dcpyapp/ui/search_dlg.py:322
+#: dcpyapp/ui/options/page_fileview.py:15
+#: dcpyapp/ui/options/page_language.py:15
+#: dcpyapp/ui/options/base_page.py:14
+#: dcpyapp/ui/options/page_quicksearch.py:16
+#: dcpyapp/ui/options/page_hotlist.py:15
+#: dcpyapp/ui/options/page_general.py:12
+#: dcpyapp/ui/options/page_tabs.py:15
+msgid "General"
+msgstr "常规"
+
+msgid "General Layout"
+msgstr "常规布局"
+
+msgid "General Plugin Settings"
+msgstr "常规插件设置"
+
+msgid "Go To File"
+msgstr "转到文件"
+
+msgid "Go to Home Directory"
+msgstr "转到主目录"
+
+msgid "Go to Parent Directory"
+msgstr "转到上级目录"
+
+msgid "Go to Root Directory"
+msgstr "转到根目录"
+
+msgid "Go to first file"
+msgstr "转到第一个文件"
+
+#: dcpyapp/ui/options/page_hotkeys.py:41
+msgid "Go to home directory"
+msgstr "转到用户主文件夹"
+
+msgid "Go to last file"
+msgstr "转到最后一个文件"
+
+msgid "Go to next drive"
+msgstr "转到下一个驱动器"
+
+msgid "Go to next file"
+msgstr "转到下一个文件"
+
+#: dcpyapp/ui/options/page_hotkeys.py:39
+msgid "Go to parent directory"
+msgstr "转到父文件夹"
+
+msgid "Go to previous drive"
+msgstr "转到上一个驱动器"
+
+msgid "Go to previous file"
+msgstr "转到上一个文件"
+
+#: dcpyapp/ui/options/page_hotkeys.py:40
+msgid "Go to root directory"
+msgstr "转到根文件夹"
+
+#: dcpyapp/ui/properties_dlg.py:95
+#: dcpyapp/ui/properties_dlg.py:226
+msgid "Group"
+msgstr "组"
+
+msgid "Hard Link"
+msgstr "硬链接"
+
+msgid "Hash Algorithm:"
+msgstr "哈希算法："
+
+msgid "Hashing cancelled."
+msgstr "哈希计算已取消。"
+
+msgid "Hashing completed."
+msgstr "哈希计算完成。"
+
+msgid "Hashing: %s"
+msgstr "正在计算哈希：%s"
+
+msgid "Help contents"
+msgstr "帮助内容"
+
+msgid "Help index"
+msgstr "帮助索引"
+
+msgid "Help — Double Commander (Python Edition)"
+msgstr "帮助 — Double Commander (Python 版)"
+
+msgid "Hex View"
+msgstr "十六进制视图"
+
+msgid "Hotkey Context:"
+msgstr "快捷键上下文："
+
+msgid "Hotkey configuration"
+msgstr "快捷键配置"
+
+#: dcpyapp/ui/options/page_hotkeys.py:204
+msgid "Hotkeys"
+msgstr "热键"
+
+msgid "Icons configuration"
+msgstr "图标配置"
+
+msgid "Ignore &blank lines"
+msgstr "忽略空行 (&B)"
+
+msgid "Ignore &case"
+msgstr "忽略大小写 (&C)"
+
+msgid "Ignore &whitespace"
+msgstr "忽略空格 (&W)"
+
+msgid "Ignore date"
+msgstr "忽略日期"
+
+msgid "Image View — %s"
+msgstr "查看图片 — %s"
+
+msgid "Image Viewing"
+msgstr "图片查看"
+
+msgid "Initializing..."
+msgstr "正在初始化..."
+
+msgid "Input File:"
+msgstr "输入文件："
+
+msgid "Inspired by Double Commander / Total Commander."
+msgstr "受 Double Commander / Total Commander 启发。"
+
+msgid "Internal Editor"
+msgstr "内置编辑器"
+
+msgid "Internal Viewer"
+msgstr "内置查看器"
+
+msgid "Invert Selection"
+msgstr "反选"
+
+msgid "Invert selection"
+msgstr "反选"
+
+msgid "Items to search:"
+msgstr "搜索项目："
+
+msgid "Keep terminal open"
+msgstr "保持终端打开"
+
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+msgid "Keyboard shortcuts help"
+msgstr "键盘快捷键帮助"
+
+#: dcpyapp/ui/options/page_language.py:44
+#: dcpyapp/ui/options/page_language.py:14
+msgid "Language"
+msgstr "语言"
+
+msgid "Language selection"
+msgstr "语言选择"
+
+msgid "Language:"
+msgstr "语言："
+
+msgid "Last Accessed:"
+msgstr "最后访问："
+
+msgid "Last Modified:"
+msgstr "最后修改："
+
+msgid "Layout configuration"
+msgstr "布局配置"
+
+msgid "Left Directory: <b>%s</b>"
+msgstr "左侧目录：<b>%s</b>"
+
+msgid "Left is newer"
+msgstr "左侧较新"
+
+msgid "Left margin:"
+msgstr "左边距："
+
+msgid "Left missing"
+msgstr "左侧缺失"
+
+msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
+msgstr "左侧：%d 行  |  右侧：%d 行  |  %d 处不同"
+
+msgid "List view"
+msgstr "列表视图"
+
+msgid "Load Favorite Tabs"
+msgstr "加载收藏的标签组"
+
+msgid "Load List File"
+msgstr "加载列表文件"
+
+msgid "Load Selection from Clipboard"
+msgstr "从剪贴板加载选择"
+
+msgid "Load Selection from File"
+msgstr "从文件加载选择"
+
+msgid "Load Selection from File..."
+msgstr "从文件加载选择..."
+
+msgid "Load Tabs"
+msgstr "加载标签组"
+
+msgid "Load saved tab"
+msgstr "加载保存的标签"
+
+#: dcpyapp/ui/main_window.py:830
+msgid "Load tabs from Favorite Tabs"
+msgstr "从收藏夹标签加载标签"
+
+msgid "Log File"
+msgstr "日志文件"
+
+msgid "Log file cleared"
+msgstr "日志文件已清空"
+
+msgid "Log file does not exist yet."
+msgstr "日志文件尚不存在。"
+
+msgid "Log file does not exist."
+msgstr "日志文件不存在。"
+
+msgid "Log window cleared"
+msgstr "日志窗口已清空"
+
+msgid "Long datetime format:"
+msgstr "长日期时间格式："
+
+msgid "Manage Connections..."
+msgstr "管理连接..."
+
+msgid "Map Network Drive"
+msgstr "映射网络驱动器"
+
+msgid "Mark"
+msgstr "标记"
+
+msgid "Mark all files"
+msgstr "标记所有文件"
+
+msgid "Mark all with same extension"
+msgstr "标记所有相同扩展名"
+
+msgid "Mark all with same name"
+msgstr "标记所有相同名称"
+
+msgid "Mark by attributes"
+msgstr "按属性标记"
+
+msgid "Mark by content"
+msgstr "按内容标记"
+
+msgid "Mark by date"
+msgstr "按日期标记"
+
+msgid "Mark by size"
+msgstr "按大小标记"
+
+msgid "Mark group"
+msgstr "标记组"
+
+msgid "Mark group by pattern"
+msgstr "按模式标记组"
+
+msgid "Match beginning of filename"
+msgstr "匹配文件名开头"
+
+msgid "Match ending of filename"
+msgstr "匹配文件名结尾"
+
+msgid "Max size (0=unlimited):"
+msgstr "最大大小（0=不限）："
+
+msgid "Max tab name length:"
+msgstr "标签名最大长度："
+
+msgid "Max text width:"
+msgstr "最大文本宽度："
+
+msgid "Maximize panel"
+msgstr "最大化面板"
+
+msgid "Maximize window"
+msgstr "最大化窗口"
+
+msgid "Maximum"
+msgstr "最大"
+
+msgid "Metadata"
+msgstr "元数据"
+
+msgid "Min size:"
+msgstr "最小大小："
+
+#: dcpyapp/ui/options/page_hotkeys.py:122
+msgid "Minimize window"
+msgstr "最小化窗口"
+
+#: dcpyapp/core/fs_model.py:53
+msgid "Modified"
+msgstr "已修改"
+
+msgid "Modified within last:"
+msgstr "最近修改："
+
+#: dcpyapp/ui/main_window.py:383
+#: dcpyapp/ui/main_window.py:970
+#: dcpyapp/ui/main_window.py:1535
+msgid "Move"
+msgstr "移动"
+
+msgid "Move selected files"
+msgstr "移动选定文件"
+
+msgid "Move tab to left"
+msgstr "将标签移到左侧"
+
+msgid "Move tab to other panel"
+msgstr "将标签移到对面板"
+
+msgid "Move tab to right"
+msgstr "将标签移到右侧"
+
+msgid "Move without confirmation"
+msgstr "无需确认移动"
+
+#: dcpyapp/ui/main_window.py:443
+msgid "Multi-&Rename Tool"
+msgstr "批量重命名工具(&R)"
+
+msgid "Multi-Rename"
+msgstr "批量重命名"
+
+#: dcpyapp/ui/multi_rename.py:29
+#: dcpyapp/ui/multi_rename.py:311
+msgid "Multi-Rename Tool"
+msgstr "批量重命名"
+
+msgid "Multi-rename tool"
+msgstr "批量重命名工具"
+
+#: dcpyapp/core/fs_model.py:50
+#: dcpyapp/ui/options/page_plugins.py:90
+msgid "Name"
+msgstr "名称"
+
+msgid "Natural (numeric) sorting"
+msgstr "自然（数字）排序"
+
+msgid "Navigate up"
+msgstr "向上导航"
+
+msgid "Navigation History"
+msgstr "导航历史记录"
+
+#: dcpyapp/ui/main_window.py:759
+msgid "Network &Disconnect"
+msgstr "断开网络连接(&D)"
+
+msgid "Network Disconnect"
+msgstr "断开网络连接"
+
+msgid "Network VFS"
+msgstr "网络虚拟文件系统 (VFS)"
+
+msgid "Network connect (general)"
+msgstr "网络连接（通用）"
+
+msgid "Network disconnect (general)"
+msgstr "网络断开（通用）"
+
+msgid "Network disconnect is not yet implemented."
+msgstr "断开网络连接功能尚未实现。"
+
+msgid "Network drive mapping is not yet implemented on this platform."
+msgstr "此平台尚未实现映射网络驱动器功能。"
+
+msgid "New Directory"
+msgstr "新建目录"
+
+msgid "New File"
+msgstr "新建文件"
+
+msgid "New Name"
+msgstr "新名称"
+
+msgid "New files position:"
+msgstr "新文件位置："
+
+msgid "New tab"
+msgstr "新建标签"
+
+#: dcpyapp/ui/image_viewer.py:117
+#: dcpyapp/ui/image_viewer.py:355
+msgid "Next"
+msgstr "下一个"
+
+msgid "Next tab"
+msgstr "下一个标签"
+
+msgid "Next →"
+msgstr "下一个 →"
+
+msgid "No VFS plugins available"
+msgstr "没有可用的 VFS 插件"
+
+msgid "No active search dialogs."
+msgstr "没有活跃的搜索对话框。"
+
+msgid "No change"
+msgstr "无变化"
+
+msgid "No differences"
+msgstr "无差异"
+
+msgid "No differences found"
+msgstr "未发现差异"
+
+msgid "No directories to calculate"
+msgstr "没有要计算的目录"
+
+msgid "No matching split parts found."
+msgstr "未找到匹配的分割部分。"
+
+msgid "No results found."
+msgstr "未找到结果。"
+
+msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
+msgstr "未找到保存的标签组。请先使用 标签组 > 收藏当前标签组 功能。"
+
+msgid "No sorting"
+msgstr "不排序"
+
+msgid "Normal (Deflated)"
+msgstr "正常（压缩）"
+
+msgid "Not Available"
+msgstr "不可用"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "Octal Mode:"
+msgstr "八进制模式："
+
+msgid "Old Name"
+msgstr "旧名称"
+
+#: dcpyapp/ui/main_window.py:783
+msgid "Open &Folder in a New Tab"
+msgstr "在新标签打开文件夹(&F)"
+
+msgid "Open Checksum File"
+msgstr "打开校验和文件"
+
+msgid "Open Toolbar File"
+msgstr "打开工具栏文件"
+
+msgid "Open drive"
+msgstr "打开驱动器"
+
+msgid "Open file/folder"
+msgstr "打开文件/文件夹"
+
+msgid "Open path from history"
+msgstr "从历史记录打开路径"
+
+msgid "Operation"
+msgstr "操作"
+
+msgid "Operation Failed"
+msgstr "操作失败"
+
+msgid "Operation failed."
+msgstr "操作失败。"
+
+msgid "Operation stopped by user."
+msgstr "操作已被用户停止。"
+
+msgid "Operation stopped."
+msgstr "操作已停止。"
+
+msgid "Operations & Confirmations"
+msgstr "操作和确认"
+
+msgid "Operations Viewer"
+msgstr "操作查看器"
+
+#: dcpyapp/ui/properties_dlg.py:106
+#: dcpyapp/ui/properties_dlg.py:227
+msgid "Others"
+msgstr "其他"
+
+msgid "Output Destination:"
+msgstr "输出目标："
+
+msgid "Overwrite"
+msgstr "覆盖"
+
+msgid "Overwrite All"
+msgstr "全部覆盖"
+
+msgid "Overwrite on extract by default"
+msgstr "解压时默认覆盖"
+
+#: dcpyapp/ui/properties_dlg.py:84
+#: dcpyapp/ui/properties_dlg.py:225
+#: dcpyapp/core/fs_model.py:55
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Pack Files"
+msgstr "压缩文件"
+
+msgid "Pack files into archive"
+msgstr "压缩文件到压缩包"
+
+#: dcpyapp/ui/options/page_packer.py:18
+msgid "Packer"
+msgstr "压缩程序"
+
+msgid "Packing files..."
+msgstr "正在压缩文件..."
+
+#: dcpyapp/ui/options/page_viewer.py:142
+#: dcpyapp/ui/options/page_editor.py:109
+msgid "Parameters:"
+msgstr "参数："
+
+#: dcpyapp/ui/options/page_plugins.py:90
+msgid "Path"
+msgstr "路径"
+
+msgid "Path already in bookmarks."
+msgstr "路径已在书签中。"
+
+msgid "Path relative to:"
+msgstr "相对路径："
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Paused."
+msgstr "已暂停。"
+
+msgid "Permissions"
+msgstr "权限"
+
+msgid "Permissions (UNIX)"
+msgstr "权限（UNIX）"
+
+msgid "Please select files to rename first."
+msgstr "请先选择要重命名的文件。"
+
+#: dcpyapp/ui/options/page_plugins.py:17
+msgid "Plugins"
+msgstr "插件"
+
+msgid "Plugins configuration"
+msgstr "插件配置"
+
+msgid "Preferences"
+msgstr "首选项"
+
+msgid "Preferences..."
+msgstr "首选项..."
+
+msgid "Prev"
+msgstr "上一个"
+
+msgid "Preview Contents:"
+msgstr "预览内容："
+
+msgid "Previous tab"
+msgstr "上一个标签"
+
+msgid "Priority"
+msgstr "优先级"
+
+msgid "Processing: %s"
+msgstr "正在处理：%s"
+
+msgid "Program path:"
+msgstr "程序路径："
+
+msgid "Programs"
+msgstr "程序"
+
+msgid "Properties - %s"
+msgstr "属性 - %s"
+
+msgid "Properties / attributes"
+msgstr "属性 / 属性"
+
+msgid "Quick FTP connect"
+msgstr "快速 FTP 连接"
+
+msgid "Quick Filter"
+msgstr "快速过滤"
+
+msgid "Quick Search"
+msgstr "快速搜索"
+
+msgid "Quick Search/Filter"
+msgstr "快速搜索/过滤"
+
+#: dcpyapp/ui/options/page_hotkeys.py:141
+msgid "Quick filter"
+msgstr "快速过滤器"
+
+msgid "Quick options"
+msgstr "快速选项"
+
+#: dcpyapp/ui/options/page_hotkeys.py:140
+msgid "Quick search"
+msgstr "快速搜索"
+
+msgid "Quick view (preview)"
+msgstr "快速查看（预览）"
+
+#: dcpyapp/ui/main_window.py:734
+msgid "Re&verse Order"
+msgstr "反向排序(&V)"
+
+#: dcpyapp/ui/properties_dlg.py:86
+#: dcpyapp/ui/properties_dlg.py:97
+#: dcpyapp/ui/properties_dlg.py:108
+#: dcpyapp/ui/properties_dlg.py:228
+#: dcpyapp/ui/properties_dlg.py:231
+#: dcpyapp/ui/properties_dlg.py:234
+msgid "Read"
+msgstr "可读取"
+
+msgid "Read-only archive VFS"
+msgstr "只读归档虚拟文件系统 (VFS)"
+
+msgid "Ready"
+msgstr "就绪"
+
+msgid "Ready."
+msgstr "就绪。"
+
+msgid "Reason"
+msgstr "原因"
+
+msgid "Refresh panel"
+msgstr "刷新面板"
+
+msgid "Relative Path"
+msgstr "相对路径"
+
+#: dcpyapp/ui/main_window.py:852
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "重新加载上次加载的收藏夹标签"
+
+msgid "Remove"
+msgstr "移除"
+
+#: dcpyapp/ui/main_window.py:399
+#: dcpyapp/ui/main_window.py:404
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Rename '%s' to:"
+msgstr "将 '%s' 重命名为："
+
+msgid "Rename Errors"
+msgstr "重命名错误"
+
+msgid "Rename File"
+msgstr "重命名文件"
+
+msgid "Rename Tab"
+msgstr "重命名标签"
+
+msgid "Rename Templates"
+msgstr "重命名模板"
+
+msgid "Rename selected file"
+msgstr "重命名选定文件"
+
+msgid "Repeat password when packing"
+msgstr "压缩时重复输入密码"
+
+msgid "Replace with:"
+msgstr "替换为："
+
+#: dcpyapp/ui/main_window.py:847
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "重新保存上次载入的收藏夹标签"
+
+msgid "Reset Defaults"
+msgstr "恢复默认"
+
+msgid "Restore Selection"
+msgstr "恢复选择"
+
+msgid "Restore window"
+msgstr "恢复窗口"
+
+msgid "Resume"
+msgstr "继续"
+
+msgid "Resuming... Please wait."
+msgstr "正在继续... 请稍候。"
+
+#: dcpyapp/ui/options/page_tabs.py:94
+msgid "Reuse existing tab when possible"
+msgstr "尽可能重复使用现有标签"
+
+msgid "Reverse sort order"
+msgstr "反转排序顺序"
+
+msgid "Right Directory: <b>%s</b>"
+msgstr "右侧目录：<b>%s</b>"
+
+msgid "Right is newer"
+msgstr "右侧较新"
+
+#: dcpyapp/ui/options/page_editor.py:116
+msgid "Right margin:"
+msgstr "右边距:"
+
+msgid "Right missing"
+msgstr "右侧缺失"
+
+#: dcpyapp/ui/main_window.py:629
+msgid "Run &Terminal"
+msgstr "运行终端(&T)"
+
+#: dcpyapp/ui/options/page_viewer.py:143
+#: dcpyapp/ui/options/page_editor.py:110
+msgid "Run in terminal"
+msgstr "在终端运行"
+
+msgid "SMB VFS"
+msgstr "SMB 虚拟文件系统 (VFS)"
+
+#: dcpyapp/ui/editor.py:31
+#: dcpyapp/ui/editor.py:146
+msgid "Save"
+msgstr "保存"
+
+msgid "Save Archive"
+msgstr "保存压缩文件"
+
+msgid "Save Checksums"
+msgstr "保存校验和"
+
+msgid "Save Favorite Tabs"
+msgstr "收藏当前标签组"
+
+#: dcpyapp/ui/main_window.py:885
+msgid "Save Position"
+msgstr "保存位置"
+
+msgid "Save Selection"
+msgstr "保存选择"
+
+msgid "Save Selection to File"
+msgstr "保存选择到文件"
+
+msgid "Save Selection to File..."
+msgstr "保存选择到文件..."
+
+#: dcpyapp/ui/main_window.py:890
+msgid "Save Settings"
+msgstr "保存设置"
+
+msgid "Save Tabs"
+msgstr "保存标签组"
+
+#: dcpyapp/ui/main_window.py:825
+#: dcpyapp/ui/main_window.py:842
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "将当前标签保存到新的收藏夹标签"
+
+msgid "Save session modifications"
+msgstr "保存会话修改"
+
+msgid "Save tab"
+msgstr "保存标签"
+
+msgid "Save to File"
+msgstr "保存到文件"
+
+msgid "Saved tab sets:\n\n"
+msgstr "已保存的标签组：\n\n"
+
+msgid "Scanning: %s"
+msgstr "正在扫描：%s"
+
+#: dcpyapp/ui/viewer.py:103
+#: dcpyapp/ui/editor.py:116
+msgid "Search"
+msgstr "搜索"
+
+msgid "Search Configuration"
+msgstr "搜索配置"
+
+msgid "Search configuration is available via the search dialog options."
+msgstr "可以通过搜索对话框的选项来进行搜索配置。"
+
+msgid "Search finished. %d %s found."
+msgstr "搜索完成。找到 %d 个 %s。"
+
+msgid "Search for files"
+msgstr "搜索文件"
+
+msgid "Search for text:"
+msgstr "搜索文本："
+
+msgid "Search in directory:"
+msgstr "搜索目录："
+
+msgid "Search in files"
+msgstr "在文件中搜索"
+
+msgid "Search stopped. %d %s found."
+msgstr "搜索已停止。找到 %d 个 %s。"
+
+msgid "Search:"
+msgstr "搜索："
+
+msgid "Secure Delete (Wipe)..."
+msgstr "安全删除（擦除）..."
+
+msgid "Securely delete (wipe)"
+msgstr "安全删除（擦除）"
+
+#: dcpyapp/ui/main_window.py:498
+msgid "Select All"
+msgstr "全选"
+
+msgid "Select All with Same &Name"
+msgstr "选择所有同名文件 (&N)"
+
+msgid "Select All with Same Name and E&xtension"
+msgstr "选择所有同名同扩展名的文件 (&X)"
+
+msgid "Select Archive"
+msgstr "选择压缩文件"
+
+msgid "Select Combined Destination"
+msgstr "选择合并目标"
+
+msgid "Select Destination Directory"
+msgstr "选择目标目录"
+
+msgid "Select Group"
+msgstr "选择组"
+
+msgid "Select Group (Wildcard)..."
+msgstr "选择组（通配符）..."
+
+msgid "Select Input File"
+msgstr "选择输入文件"
+
+msgid "Select Matching Extension"
+msgstr "选择匹配扩展名"
+
+msgid "Select Output Directory"
+msgstr "选择输出目录"
+
+msgid "Select Search Start Directory"
+msgstr "选择搜索起始目录"
+
+msgid "Select all"
+msgstr "全选"
+
+msgid "Select executable"
+msgstr "选择可执行文件"
+
+msgid "Select program"
+msgstr "选择程序"
+
+msgid "Select tab set:"
+msgstr "选择标签组："
+
+msgid "Set file date/time"
+msgstr "设置文件日期/时间"
+
+#: dcpyapp/ui/checksum_dlg.py:80
+#: dcpyapp/ui/checksum_dlg.py:257
+msgid "Settings"
+msgstr "设置"
+
+msgid "Settings saved"
+msgstr "设置已保存"
+
+#: dcpyapp/ui/main_window.py:646
+msgid "Sho&w Occupied Space"
+msgstr "显示文件夹占用空间(&W)"
+
+msgid "Shortcut"
+msgstr "快捷键"
+
+msgid "Shortcut Conflict"
+msgstr "快捷键冲突"
+
+msgid "Shortcut:"
+msgstr "快捷键："
+
+#: dcpyapp/ui/main_window.py:428
+msgid "Show &File Properties"
+msgstr "显示文件属性(&F)"
+
+#: dcpyapp/ui/main_window.py:691
+msgid "Show &Hidden/System Files"
+msgstr "显示隐藏/系统文件(&H)"
+
+msgid "Show &Toolbar"
+msgstr "显示工具栏 (&T)"
+
+msgid "Show asterisk (*) for locked tabs"
+msgstr "为锁定标签显示星号 (*)"
+
+msgid "Show caret"
+msgstr "显示光标"
+
+msgid "Show changelog"
+msgstr "显示更新日志"
+
+msgid "Show directory history"
+msgstr "显示目录历史"
+
+msgid "Show directory hotlist"
+msgstr "显示快捷目录"
+
+msgid "Show drive list"
+msgstr "显示驱动器列表"
+
+msgid "Show file and directory icons"
+msgstr "显示文件和目录图标"
+
+msgid "Show hidden files and folders"
+msgstr "显示隐藏文件和文件夹"
+
+msgid "Show log window"
+msgstr "显示日志窗口"
+
+msgid "Show only valid environment variables"
+msgstr "仅显示有效环境变量"
+
+msgid "Show operations log"
+msgstr "显示操作日志"
+
+msgid "Show path in hotlist popup"
+msgstr "在快捷目录弹出窗口中显示路径"
+
+msgid "Show system info"
+msgstr "显示系统信息"
+
+msgid "Show transparency"
+msgstr "显示透明度"
+
+#: dcpyapp/core/fs_model.py:52
+msgid "Size"
+msgstr "大小"
+
+#: dcpyapp/ui/properties_dlg.py:57
+#: dcpyapp/ui/properties_dlg.py:220
+msgid "Size:"
+msgstr "大小："
+
+msgid "Skip"
+msgstr "跳过"
+
+msgid "Skip All"
+msgstr "全部跳过"
+
+#: dcpyapp/ui/main_window.py:728
+msgid "Sort by &Attributes"
+msgstr "按属性排序(&A)"
+
+#: dcpyapp/ui/main_window.py:723
+msgid "Sort by &Date"
+msgstr "按日期排序(&D)"
+
+#: dcpyapp/ui/main_window.py:713
+msgid "Sort by &Extension"
+msgstr "按扩展名排序(&E)"
+
+#: dcpyapp/ui/main_window.py:708
+msgid "Sort by &Name"
+msgstr "按文件名排序(&N)"
+
+#: dcpyapp/ui/main_window.py:718
+msgid "Sort by &Size"
+msgstr "按大小排序(&S)"
+
+msgid "Sort by attributes"
+msgstr "按属性排序"
+
+msgid "Sort by content"
+msgstr "按内容排序"
+
+msgid "Sort by date"
+msgstr "按日期排序"
+
+msgid "Sort by extension"
+msgstr "按扩展名排序"
+
+msgid "Sort by name"
+msgstr "按名称排序"
+
+msgid "Sort by size"
+msgstr "按大小排序"
+
+msgid "Sort descending"
+msgstr "降序排序"
+
+#: dcpyapp/ui/options/page_fileview.py:86
+msgid "Sorting"
+msgstr "正在排序"
+
+msgid "Special sorting"
+msgstr "特殊排序"
+
+msgid "Speed: %s/s"
+msgstr "速度：%s/s"
+
+msgid "Speed: --"
+msgstr "速度：--"
+
+msgid "Speed: N/A"
+msgstr "速度：不适用"
+
+#: dcpyapp/ui/main_window.py:460
+msgid "Spl&it File..."
+msgstr "分割文件(&I)..."
+
+msgid "Split / Combine Files"
+msgstr "分割 / 合并文件"
+
+msgid "Split File"
+msgstr "分割文件"
+
+msgid "Split Settings"
+msgstr "分割设置"
+
+msgid "Split file"
+msgstr "分割文件"
+
+msgid "Splitting file..."
+msgstr "正在分割文件..."
+
+msgid "Spotlight Search"
+msgstr "Spotlight 搜索"
+
+msgid "Spotlight Search – %d result(s)"
+msgstr "Spotlight 搜索 – %d 个结果"
+
+msgid "Spotlight Search..."
+msgstr "Spotlight 搜索..."
+
+msgid "Spotlight search is only available on macOS."
+msgstr "Spotlight 搜索仅在 macOS 上可用。"
+
+#: dcpyapp/ui/archive_dlg.py:265
+#: dcpyapp/ui/archive_dlg.py:428
+#: dcpyapp/ui/split_link_dlg.py:224
+#: dcpyapp/ui/split_link_dlg.py:368
+msgid "Start"
+msgstr "开始"
+
+msgid "Start At:"
+msgstr "起始值："
+
+msgid "Start Rename"
+msgstr "开始重命名"
+
+msgid "Start Search"
+msgstr "开始搜索"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Step:"
+msgstr "步长："
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Store"
+msgstr "存储"
+
+msgid "Stretch images"
+msgstr "拉伸图片"
+
+msgid "Stretch only large images"
+msgstr "仅拉伸大图片"
+
+msgid "Success"
+msgstr "成功"
+
+msgid "Successfully combined parts."
+msgstr "成功合并文件。"
+
+msgid "Successfully created archive: %s"
+msgstr "成功创建压缩文件：%s"
+
+msgid "Successfully renamed %d file."
+msgstr "成功重命名 %d 个文件。"
+
+msgid "Successfully split into %d parts."
+msgstr "成功分割为 %d 个部分。"
+
+#: dcpyapp/ui/main_window.py:635
+msgid "Swap &Panels"
+msgstr "交换面板(&P)"
+
+msgid "Swap focus between panels"
+msgstr "在面板间切换焦点"
+
+#: dcpyapp/ui/main_window.py:809
+msgid "Switch to &Previous Tab"
+msgstr "切换到上一标签(&P)"
+
+#: dcpyapp/ui/main_window.py:804
+msgid "Switch to Nex&t Tab"
+msgstr "切换到下一标签(&T)"
+
+msgid "Symbolic Link"
+msgstr "符号链接"
+
+#: dcpyapp/ui/main_window.py:623
+msgid "Syn&chronize dirs..."
+msgstr "同步文件夹(&C)..."
+
+msgid "Sync dirs format:"
+msgstr "同步目录格式："
+
+msgid "Sync target dir with source"
+msgstr "同步目标目录与源目录"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:275
+#: dcpyapp/ui/sync_dirs_dlg.py:418
+msgid "Synchronize"
+msgstr "同步"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:216
+#: dcpyapp/ui/sync_dirs_dlg.py:405
+msgid "Synchronize Directories"
+msgstr "文件夹同步"
+
+msgid "Synchronize Settings"
+msgstr "同步设置"
+
+#: dcpyapp/ui/options/page_hotkeys.py:36
+msgid "Synchronize directories"
+msgstr "同步文件夹"
+
+msgid "Synchronized %d %s successfully."
+msgstr "成功同步 %d 个 %s。"
+
+msgid "Synchronizing: %s"
+msgstr "正在同步：%s"
+
+msgid "Tab Appearance"
+msgstr "标签外观"
+
+msgid "Tab Behavior"
+msgstr "标签行为"
+
+msgid "Tab Files (*.json)"
+msgstr "标签组文件 (*.json)"
+
+msgid "Tab position:"
+msgstr "标签位置："
+
+msgid "Tab size:"
+msgstr "标签大小："
+
+#: dcpyapp/ui/options/page_editor.py:115
+msgid "Tab width:"
+msgstr "制表符宽度："
+
+#: dcpyapp/ui/main_window.py:640
+msgid "Target &= Source"
+msgstr "目标 = 来源(&=)"
+
+msgid "Target = source directory"
+msgstr "目标 = 源目录"
+
+msgid "Terminal configuration"
+msgstr "终端配置"
+
+msgid "Terminal:"
+msgstr "终端："
+
+msgid "Test Archive"
+msgstr "测试压缩包"
+
+msgid "Text '%s' not found."
+msgstr "未找到文本 '%s'。"
+
+msgid "Text Files (*.txt)"
+msgstr "文本文件 (*.txt)"
+
+msgid "Text Files (*.txt);;All Files (*)"
+msgstr "文本文件 (*.txt);;所有文件 (*)"
+
+msgid ""
+"The shortcut '%s' is already assigned to '%s' in this context.\n"
+"Do you want to overwrite it?"
+msgstr "快捷键 '%s' 在此上下文中已分配给 '%s'。\n是否要覆盖它？"
+
+msgid "Thumbnails view"
+msgstr "缩略图视图"
+
+msgid "Toggle between panels"
+msgstr "在面板间切换"
+
+msgid "Toggle buttons"
+msgstr "切换按钮"
+
+msgid "Toggle case-sensitive sort"
+msgstr "切换区分大小写排序"
+
+msgid "Toggle command line"
+msgstr "切换命令行"
+
+msgid "Toggle directory tree"
+msgstr "切换目录树"
+
+msgid "Toggle drive buttons"
+msgstr "切换驱动器按钮"
+
+msgid "Toggle full screen"
+msgstr "切换全屏"
+
+msgid "Toggle hidden files"
+msgstr "切换隐藏文件"
+
+msgid "Toggle mark all"
+msgstr "切换全选标记"
+
+msgid "Toggle menu bar"
+msgstr "切换菜单栏"
+
+msgid "Toggle quick filter panel"
+msgstr "切换快速过滤面板"
+
+msgid "Toggle status bar"
+msgstr "切换状态栏"
+
+msgid "Toggle tabs bar"
+msgstr "切换标签栏"
+
+msgid "Toggle toolbar"
+msgstr "切换工具栏"
+
+msgid "Toolbar customization"
+msgstr "工具栏自定义"
+
+#: dcpyapp/ui/options/page_viewer.py:16
+#: dcpyapp/ui/options/page_editor.py:17
+msgid "Tools"
+msgstr "工具"
+
+#: dcpyapp/ui/main_window.py:2877
+msgid "Tree View Menu Colors"
+msgstr "树状视图菜单颜色"
+
+msgid "Tree View Menus"
+msgstr "树状视图菜单"
+
+msgid "Tree view"
+msgstr "树形视图"
+
+msgid "Tree view menu color configuration is not yet available."
+msgstr "树状视图菜单颜色配置尚未实现。"
+
+msgid "Tree view menu configuration is not yet available."
+msgstr "树状视图菜单配置尚未实现。"
+
+#: dcpyapp/ui/main_window.py:2674
+msgid "Type"
+msgstr "类型"
+
+msgid "UPPERCASE"
+msgstr "大写"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Unmark all files"
+msgstr "取消所有文件标记"
+
+msgid "Unmark all with same extension"
+msgstr "取消所有相同扩展名标记"
+
+msgid "Unmark all with same name"
+msgstr "取消所有相同名称标记"
+
+msgid "Unmark group"
+msgstr "取消组标记"
+
+msgid "Unmark group by pattern"
+msgstr "按模式取消组标记"
+
+msgid "Unsaved Changes"
+msgstr "未保存的更改"
+
+msgid "Unselect All with Same &Name"
+msgstr "取消选择所有同名文件 (&N)"
+
+msgid "Unselect All with Same Name and E&xtension"
+msgstr "取消选择所有同名同扩展名的文件 (&X)"
+
+msgid "Updated files position:"
+msgstr "更新文件位置："
+
+msgid "Use Regular Expressions (Regex)"
+msgstr "使用正则表达式"
+
+msgid "Use System Trash when deleting"
+msgstr "删除时使用系统回收站"
+
+msgid "Use external editor"
+msgstr "使用外部编辑器"
+
+msgid "Use external viewer"
+msgstr "使用外部查看器"
+
+msgid "VFS plugin installation is not yet implemented."
+msgstr "尚未实现 VFS 插件安装功能。"
+
+msgid "Verification complete: %d passed, %d failed."
+msgstr "验证完成：%d 通过，%d 失败。"
+
+msgid "Verify Checksums"
+msgstr "验证校验和"
+
+msgid "Verify File"
+msgstr "验证文件"
+
+#: dcpyapp/ui/options/page_hotkeys.py:32
+msgid "Verify checksum"
+msgstr "验证校验码"
+
+msgid "Version: 1.0.0 (Beta)"
+msgstr "版本：1.0.0（测试版）"
+
+#: dcpyapp/ui/main_window.py:368
+#: dcpyapp/ui/main_window.py:953
+msgid "View"
+msgstr "查看"
+
+msgid "View - %s"
+msgstr "查看 - %s"
+
+msgid "View file"
+msgstr "查看文件"
+
+#: dcpyapp/ui/options/page_viewer.py:15
+msgid "Viewer"
+msgstr "查看器"
+
+msgid "Viewer configuration"
+msgstr "查看器配置"
+
+msgid "Virtual Filesystems"
+msgstr "虚拟文件系统 (VFS)"
+
+msgid "Visit homepage"
+msgstr "访问主页"
+
+msgid "WCX config view mode:"
+msgstr "WCX 配置视图模式："
+
+msgid "Wait time before open:"
+msgstr "打开前等待时间："
+
+msgid "WebDAV VFS"
+msgstr "WebDAV 虚拟文件系统 (VFS)"
+
+msgid "What would you like to do?"
+msgstr "你想做什么？"
+
+msgid "Where to add new entries:"
+msgstr "在哪里添加新条目："
+
+msgid "Window position saved"
+msgstr "窗口位置已保存"
+
+msgid "Wipe Progress"
+msgstr "擦除进度"
+
+msgid "Word wrap"
+msgstr "自动换行"
+
+msgid "Would you like to overwrite it?"
+msgstr "是否要覆盖？"
+
+msgid "Wrap text"
+msgstr "自动换行"
+
+#: dcpyapp/ui/properties_dlg.py:87
+#: dcpyapp/ui/properties_dlg.py:98
+#: dcpyapp/ui/properties_dlg.py:109
+#: dcpyapp/ui/properties_dlg.py:229
+#: dcpyapp/ui/properties_dlg.py:232
+#: dcpyapp/ui/properties_dlg.py:235
+msgid "Write"
+msgstr "可写入"
+
+msgid "You have unsaved changes. Do you want to save them before closing?"
+msgstr "有未保存的更改。是否在关闭前保存？"
+
+msgid "[E]=Extension, [C]=Counter"
+msgstr "[E]=扩展名, [C]=计数器"
+
+msgid ""
+"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
+", [h][m][s]=Time"
+msgstr "[N]=名称, [N1-5]=字符1-5, [E]=扩展名, [C]=计数器, [Y][M][D]=日期, [h][m][s]=时间"
+
+msgid "bzip2 path:"
+msgstr "bzip2 路径："
+
+msgid "e.g. *.txt; *.py (semicolon separated)"
+msgstr "例如 *.txt; *.py（分号分隔）"
+
+msgid "file"
+msgstr "文件"
+
+msgid "gzip path:"
+msgstr "gzip 路径："
+
+msgid "item"
+msgstr "项目"
+
+msgid "lowercase"
+msgstr "小写"
+
+msgid "tar path:"
+msgstr "tar 路径："
+
+msgid "xz path:"
+msgstr "xz 路径："
+
+msgid "zip path:"
+msgstr "zip 路径："
+
+msgid "… and %d more"
+msgstr "… 还有 %d 个"
+
+msgid "← Prev"
+msgstr "← 上一个"
+

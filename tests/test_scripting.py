@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from dcpyapp.scripting.lua_engine import LuaEngine
-from dcpyapp.scripting.dc_api import DCApi
-from dcpyapp.scripting.sandbox import create_sandbox, DANGEROUS_GLOBALS
-from dcpyapp.scripting.script_manager import ScriptManager, ScriptInfo
+from atbcmder.scripting.lua_engine import LuaEngine
+from atbcmder.scripting.dc_api import DCApi
+from atbcmder.scripting.sandbox import create_sandbox, DANGEROUS_GLOBALS
+from atbcmder.scripting.script_manager import ScriptManager, ScriptInfo
 
 
 # ---------------------------------------------------------------------------

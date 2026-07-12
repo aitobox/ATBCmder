@@ -1,0 +1,905 @@
+"""
+File panel containing path navigator, tab widget, and list of files.
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QMimeData, QUrl, QItemSelectionModel, QTimer
+from PySide6.QtGui import (
+    QKeyEvent, QKeySequence, QAction, QMouseEvent,
+    QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent
+)
+from PySide6.QtWidgets import (
+    QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget,
+    QTableView, QHeaderView, QLabel, QMenu, QMessageBox,
+    QInputDialog, QAbstractItemView, QToolButton, QComboBox,
+    QStackedWidget, QSplitter, QApplication
+)
+
+from ..core.config import Config
+from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
+from ..core.file_ops import rename_file
+from ..core.hotkeys import HotkeyManager
+from ..core.i18n import tr
+from .thumbnail_view import ThumbnailView
+from .tree_view import DirTreeView
+
+
+class FileTableView(QTableView):
+    """
+    QTableView customized for file listing with custom keyboard navigation
+    and double-click handling.
+    """
+    activated_entry = Signal(FileEntry)
+    space_pressed = Signal(int)
+    files_dropped = Signal(list, str, bool)
+
+    def __init__(self, model: FileSystemModel, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setModel(model)
+        
+        # Configure visual behavior
+        self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        self.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.setShowGrid(False)
+        self.setCornerButtonEnabled(False)
+        self.setAlternatingRowColors(True)
+        self.verticalHeader().setVisible(False)
+        self.verticalHeader().setDefaultSectionSize(22)
+        
+        # Adjust headers
+        header = self.horizontalHeader()
+        header.setSectionsMovable(True)
+        header.setStretchLastSection(True)
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        
+        # Enable sorting
+        self.setSortingEnabled(True)
+        self.sortByColumn(0, Qt.SortOrder.AscendingOrder)
+        
+        # Enable drag and drop
+        self.setDragEnabled(True)
+        self.setAcceptDrops(True)
+        self.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
+        self.setDefaultDropAction(Qt.DropAction.CopyAction)
+        
+        # Connect signals
+        self.doubleClicked.connect(self._on_double_clicked)
+        self.selectionModel().currentChanged.connect(self._on_current_changed)
+
+        self._right_click_timer = QTimer(self)
+        self._right_click_timer.setSingleShot(True)
+        self._right_click_timer.setInterval(500)
+        self._right_click_timer.timeout.connect(self._on_right_click_timeout)
+        self._right_click_pos = None
+        self._is_background_click = False
+
+    def _on_right_click_timeout(self) -> None:
+        if self._right_click_pos:
+            window = self.window()
+            if hasattr(window, "show_context_menu"):
+                panel = self.parent()
+                while panel and type(panel).__name__ != "FilePanel":
+                    panel = panel.parent()
+                window.show_context_menu(self._right_click_pos, panel, background=self._is_background_click)
+
+        
+    def _on_double_clicked(self, index: QModelIndex) -> None:
+        if not index.isValid():
+            return
+        entry = self.model().entry_at(index.row())
+        if entry:
+            self.activated_entry.emit(entry)
+
+    def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
+        if current.isValid():
+            self.model().set_active_row(current.row())
+        else:
+            self.model().set_active_row(-1)
+
+    def set_brief_view(self, enabled: bool) -> None:
+        for col in range(1, self.model().columnCount()):
+            self.setColumnHidden(col, enabled)
+
+    def edit(self, index: QModelIndex, trigger: QAbstractItemView.EditTrigger = QAbstractItemView.EditTrigger.AllEditTriggers, event: QEvent = None) -> bool:
+        if super().edit(index, trigger, event):
+            model = self.model()
+            from PySide6.QtCore import QSortFilterProxyModel
+            if isinstance(model, QSortFilterProxyModel):
+                model = model.sourceModel()
+            if hasattr(model, '_is_editing'):
+                model._is_editing = True
+            return True
+        return False
+        
+    def closeEditor(self, editor: QWidget, hint) -> None:
+        super().closeEditor(editor, hint)
+        model = self.model()
+        from PySide6.QtCore import QSortFilterProxyModel
+        if isinstance(model, QSortFilterProxyModel):
+            model = model.sourceModel()
+        if hasattr(model, '_is_editing'):
+            model._is_editing = False
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        index = self.indexAt(event.position().toPoint())
+        if index.isValid():
+            self._on_double_clicked(index)
+            event.accept()
+        else:
+            super().mouseDoubleClickEvent(event)
+
+    def mouseMoveEvent(self, event) -> None:
+        if self._right_click_timer.isActive():
+            # If moved significantly, cancel timer
+            if self._right_click_pos is not None:
+                dist = (event.globalPosition().toPoint() - self._right_click_pos).manhattanLength()
+                if dist > QApplication.startDragDistance():
+                    self._right_click_timer.stop()
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event) -> None:
+        if event.button() == Qt.MouseButton.RightButton and self._right_click_timer.isActive():
+            self._right_click_timer.stop()
+        super().mouseReleaseEvent(event)
+
+
+    def mousePressEvent(self, event) -> None:
+        index = self.indexAt(event.position().toPoint())
+        self._is_background_click = not index.isValid()
+        
+        if not self._is_background_click:
+            row = index.row()
+            self.setCurrentIndex(index)
+            
+            # Ctrl+Left click toggles selection
+            if event.button() == Qt.MouseButton.LeftButton and event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+                self.space_pressed.emit(row)
+                event.accept()
+                return
+                
+        # Right click shows context menu (foreground or background)
+        if event.button() == Qt.MouseButton.RightButton:
+            if not self._is_background_click:
+                # Select the file immediately (toggle selection)
+                self.space_pressed.emit(row)
+            
+            # Start timer for context menu
+            self._right_click_pos = event.globalPosition().toPoint()
+            self._right_click_timer.start()
+            event.accept()
+            return
+            
+        super().mousePressEvent(event)
+
+    def select_or_deselect_current(self, calculate_size: bool = True) -> None:
+        row = self.currentIndex().row()
+        if row < 0 and self.model().rowCount() > 0:
+            row = 0
+            self.setCurrentIndex(self.model().index(0, 0))
+        if row >= 0:
+            self.space_pressed.emit(row)
+            if calculate_size:
+                entry = self.model().entry_at(row)
+                if entry and entry.is_dir and entry.name != "..":
+                    self.model().calculate_dir_size(row)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if self.state() == QAbstractItemView.State.EditingState:
+            super().keyPressEvent(event)
+            return
+
+        key = event.key()
+        mods = event.modifiers()
+        alt = Qt.KeyboardModifier.AltModifier
+        shift = Qt.KeyboardModifier.ShiftModifier
+        only_alt = (mods & ~Qt.KeyboardModifier.KeypadModifier) == alt
+
+        # --- Handle Alt+Down explicitly before HotkeyManager (macOS sends different key codes
+        #     for Option+arrow via the input method, so keyCombination() may be unreliable) ---
+        if key == Qt.Key.Key_Down and only_alt:
+            window = self.window()
+            if hasattr(window, 'execute_command'):
+                window.execute_command('cm_DirHistory', event)
+            event.accept()
+            return
+
+        cmd = HotkeyManager().resolve_key("FilePanel", event)
+        if cmd:
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command(cmd, event)
+                event.accept()
+                return
+
+        # Intercept key press events for commander-style navigation
+        row = self.currentIndex().row()
+        
+        if event.key() == Qt.Key.Key_Space or event.key() == Qt.Key.Key_Insert:
+            if row >= 0:
+                self.space_pressed.emit(row)
+                if event.key() == Qt.Key.Key_Space:
+                    entry = self.model().entry_at(row)
+                    if entry and entry.is_dir and entry.name != "..":
+                        self.model().calculate_dir_size(row)
+                # Move to next row
+                next_row = (row + 1) % self.model().rowCount()
+                self.setCurrentIndex(self.model().index(next_row, 0))
+            event.accept()
+            return
+            
+        if event.key() == Qt.Key.Key_Return or event.key() == Qt.Key.Key_Enter:
+            if row >= 0:
+                entry = self.model().entry_at(row)
+                if entry:
+                    self.activated_entry.emit(entry)
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Backspace:
+            if hasattr(self.model(), 'navigate_parent'):
+                self.model().navigate_parent()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.AltModifier:
+            if hasattr(self.model(), 'history_back'):
+                self.model().history_back()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.AltModifier:
+            if hasattr(self.model(), 'history_forward'):
+                self.model().history_forward()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
+            if hasattr(self.model(), 'history_back'):
+                self.model().history_back()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
+            if hasattr(self.model(), 'history_forward'):
+                self.model().history_forward()
+            event.accept()
+            return
+
+        # Up / Down arrows: move focus manually because selectionMode is NoSelection
+        # Explicitly exclude any modifier key (Alt, Ctrl, Shift, Meta) so hotkeys like
+        # Alt+Down (DirHistory) are not swallowed here.
+        no_significant_mods = not bool(
+            mods & (Qt.KeyboardModifier.AltModifier
+                    | Qt.KeyboardModifier.ControlModifier
+                    | Qt.KeyboardModifier.MetaModifier)
+        )
+        if key in (Qt.Key.Key_Down, Qt.Key.Key_Up) and no_significant_mods and not (mods & shift):
+            if self.model().rowCount() > 0:
+                if row < 0:
+                    next_row = 0
+                elif event.key() == Qt.Key.Key_Down:
+                    next_row = min(row + 1, self.model().rowCount() - 1)
+                else:
+                    next_row = max(row - 1, 0)
+                self.setCurrentIndex(self.model().index(next_row, 0))
+            event.accept()
+            return
+
+        # Shift+Down / Shift+Up: toggle selection on current row, then move
+        if event.key() in (Qt.Key.Key_Down, Qt.Key.Key_Up) and event.modifiers() & Qt.KeyboardModifier.ShiftModifier:
+            if row >= 0:
+                self.space_pressed.emit(row)
+                # Move cursor to next/previous row
+                if event.key() == Qt.Key.Key_Down:
+                    next_row = min(row + 1, self.model().rowCount() - 1)
+                else:
+                    next_row = max(row - 1, 0)
+                self.setCurrentIndex(self.model().index(next_row, 0))
+            event.accept()
+            return
+
+        super().keyPressEvent(event)
+
+    def startDrag(self, supportedActions: Qt.DropAction) -> None:
+        model = self.model()
+        if not model:
+            return
+            
+        selected_entries = model.selected_entries()
+        paths = []
+        if selected_entries:
+            paths = [e.path for e in selected_entries if e.name != ".."]
+        else:
+            row = self.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry and entry.name != "..":
+                    paths = [entry.path]
+                    
+        if not paths:
+            return
+            
+        mime_data = QMimeData()
+        urls = [QUrl.fromLocalFile(p) for p in paths]
+        mime_data.setUrls(urls)
+        
+        drag = QDrag(self)
+        drag.setMimeData(mime_data)
+        
+        drag.exec(supportedActions)
+
+    def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            event.acceptProposedAction()
+        else:
+            super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event: QDragMoveEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            event.acceptProposedAction()
+        else:
+            super().dragMoveEvent(event)
+
+    def dropEvent(self, event: QDropEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            urls = event.mimeData().urls()
+            paths = [url.toLocalFile() for url in urls if url.isLocalFile()]
+            if paths:
+                modifiers = event.modifiers()
+                move = bool(modifiers & (Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.ControlModifier))
+                dest_dir = self.model().current_path
+                self.files_dropped.emit(paths, dest_dir, move)
+                event.acceptProposedAction()
+                return
+        super().dropEvent(event)
+
+
+class FilePanelTab(QWidget):
+    """
+    A single panel tab representing a path view.
+    """
+    path_changed = Signal(str)
+    activated_entry = Signal(FileEntry)
+    files_dropped = Signal(list, str, bool)
+
+    def __init__(self, initial_path: str, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.lock_mode = "normal"
+        self.tree_mode = "none"
+        self.model = FileSystemModel(self)
+
+        # Table view (default)
+        self.table_view = FileTableView(self.model, self)
+        # Thumbnail view (icon-mode grid)
+        self.thumb_view = ThumbnailView(self.model, self)
+
+        # Stacked widget to switch between views
+        self.stacked = QStackedWidget(self)
+        self.table_idx = self.stacked.addWidget(self.table_view)
+        self.thumb_idx = self.stacked.addWidget(self.thumb_view)
+        self.stacked.setCurrentIndex(self.table_idx)
+
+        # ``self.view`` always points to whichever view is currently active.
+        # Initially that's the table view.
+        self.view = self.table_view
+
+        fs_root = os.path.abspath(os.sep)
+        self.tree_view = DirTreeView(fs_root, self)
+        self.tree_view.hide()
+
+        # Replace QVBoxLayout's stacked widget with a QSplitter
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        self.splitter.addWidget(self.tree_view)
+        self.splitter.addWidget(self.stacked)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.splitter)
+
+        self.setFocusProxy(self.table_view)
+
+        # Wire signals for BOTH views so switching is seamless
+        for v in (self.table_view, self.thumb_view):
+            v.activated_entry.connect(self._on_activated_entry)
+            v.space_pressed.connect(self.model.toggle_selection)
+            v.files_dropped.connect(self.files_dropped.emit)
+
+        self.model.path_changed.connect(self.path_changed.emit)
+        self.model.cursor_restored.connect(self._on_cursor_restored)
+
+        self.tree_view.path_selected.connect(self._on_tree_path_selected)
+        self.model.path_changed.connect(self.tree_view.sync_to_path)
+
+        self.model.navigate_to(initial_path, push_history=False)
+
+    def _on_tree_path_selected(self, path: str):
+        if path != self.model.current_path:
+            self.model.navigate_to(path)
+
+    def set_tree_mode(self, mode: str):
+        self.tree_mode = mode
+        if mode == "none":
+            self.tree_view.hide()
+            self.stacked.show()
+        elif mode == "tree_only":
+            self.tree_view.show()
+            self.stacked.hide()
+        elif mode == "split":
+            self.tree_view.show()
+            self.stacked.show()
+
+    def _on_cursor_restored(self, row: int) -> None:
+        if 0 <= row < self.model.rowCount():
+            index = self.model.index(row, 0)
+            for view in (self.table_view, self.thumb_view):
+                view.setCurrentIndex(index)
+                selection_model = view.selectionModel()
+                if selection_model:
+                    selection_model.setCurrentIndex(
+                        index,
+                        QItemSelectionModel.SelectionFlag.NoUpdate,
+                    )
+                view.scrollTo(index, QAbstractItemView.ScrollHint.PositionAtCenter)
+            self.view.setFocus()
+
+    def set_thumbnail_view(self, enabled: bool) -> None:
+        """Switch between table view and thumbnail (icon) view."""
+        if enabled:
+            self.stacked.setCurrentIndex(self.thumb_idx)
+            self.view = self.thumb_view
+            self.model.set_thumbnail_mode(True)
+        else:
+            self.stacked.setCurrentIndex(self.table_idx)
+            self.view = self.table_view
+            self.model.set_thumbnail_mode(False)
+        self.setFocusProxy(self.view)
+        self.view.setFocus()
+
+    def set_brief_view(self, enabled: bool) -> None:
+        if self.model._thumbnail_mode:
+            self.set_thumbnail_view(False)
+        self.table_view.set_brief_view(enabled)
+
+    def set_flat_view(self, enabled: bool) -> None:
+        self.model.set_flat_view(enabled)
+
+    def _on_activated_entry(self, entry: FileEntry) -> None:
+        if entry.is_dir:
+            if entry.name == "..":
+                self.model.navigate_parent()
+            else:
+                self.model.navigate_to(entry.path)
+        else:
+            ext = os.path.splitext(entry.name)[1].lower()
+            archive_exts = ('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z')
+            if ext in archive_exts:
+                from atbcmder.core.archive_drivers import get_driver
+                try:
+                    get_driver(entry.path)
+                    self.model.navigate_to(f"vfs://{entry.path}/")
+                    return
+                except ValueError:
+                    pass
+            self.activated_entry.emit(entry)
+
+class QuickSearchLineEdit(QLineEdit):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setPlaceholderText("Quick Search / Filter...")
+        self.setStyleSheet("QLineEdit { background: #FFF9C4; border: 1px solid #F1C40F; padding: 4px; }")
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() == Qt.Key.Key_Escape:
+            self.clear()
+            self.hide()
+            # Give focus back to the view
+            if hasattr(self.parent(), "current_view"):
+                view = self.parent().current_view()
+                if view:
+                    view.setFocus()
+            event.accept()
+            return
+        elif event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self.hide()
+            if hasattr(self.parent(), "current_view"):
+                view = self.parent().current_view()
+                if view:
+                    view.setFocus()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+
+class FilePanel(QWidget):
+    """
+    FilePanel container containing the drive bar, current path line,
+    a QTabWidget with multiple FilePanelTab instances, and a status label.
+    """
+    focused = Signal(QWidget)
+    path_changed = Signal(str)
+    activated_file = Signal(str)  # filepath
+    files_dropped = Signal(list, str, bool)
+
+    def __init__(self, initial_path: str, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._cfg = Config()
+        self.tabs: list[FilePanelTab] = []
+        self._brief_view = False
+        self._thumbnail_view = False
+        
+        # Setup widgets
+        self.path_edit = QLineEdit(self)
+        self.path_edit.setStyleSheet("QLineEdit { background: #EAEAEA; border: 1px solid #CCC; padding: 2px; }")
+        
+        self.tab_widget = QTabWidget(self)
+        self.tab_widget.setTabsClosable(True)
+        self.tab_widget.setMovable(True)
+        
+        self.status_label = QLabel(self)
+        self.status_label.setStyleSheet("QLabel { background: #F0F0F0; border-top: 1px solid #CCC; padding: 2px 5px; }")
+        
+        self.quick_search_edit = QuickSearchLineEdit(self)
+        self.quick_search_edit.hide()
+        self.quick_search_edit.textChanged.connect(self._on_quick_search_text_changed)
+        
+        # Drives/shortcuts bar
+        self.drive_layout = QHBoxLayout()
+        self.drive_layout.setContentsMargins(0, 0, 0, 0)
+        self.drive_layout.setSpacing(2)
+        
+        self.drive_combo = QComboBox(self)
+        self.drive_combo.setMaximumWidth(120)
+        self.drive_combo.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.drive_combo.currentIndexChanged.connect(self._on_drive_combo_changed)
+        self.drive_layout.addWidget(self.drive_combo)
+        
+        # Shortcut action buttons
+        self.btn_up = QToolButton(self)
+        self.btn_up.setText("▲")
+        self.btn_up.setToolTip(tr("Go to Parent Directory"))
+        self.btn_up.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_up.clicked.connect(self._on_btn_up_clicked)
+        self.drive_layout.addWidget(self.btn_up)
+        
+        self.btn_home = QToolButton(self)
+        self.btn_home.setText("🏠")
+        self.btn_home.setToolTip(tr("Go to Home Directory"))
+        self.btn_home.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_home.clicked.connect(self._on_btn_home_clicked)
+        self.drive_layout.addWidget(self.btn_home)
+        
+        self.btn_root = QToolButton(self)
+        self.btn_root.setText("/")
+        self.btn_root.setToolTip(tr("Go to Root Directory"))
+        self.btn_root.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_root.clicked.connect(self._on_btn_root_clicked)
+        self.drive_layout.addWidget(self.btn_root)
+        
+        self.btn_hotlist = QToolButton(self)
+        self.btn_hotlist.setText("⭐")
+        self.btn_hotlist.setToolTip(tr("Directory Bookmarks / Hotlist"))
+        self.btn_hotlist.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_hotlist.clicked.connect(self._show_bookmarks_menu)
+        self.drive_layout.addWidget(self.btn_hotlist)
+
+        self.btn_history = QToolButton(self)
+        self.btn_history.setText("🕐")
+        self.btn_history.setToolTip(tr("Directory History (Alt+Down)"))
+        self.btn_history.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_history.clicked.connect(self._show_history_popup)
+        self.drive_layout.addWidget(self.btn_history)
+        
+        self.btn_equal = QToolButton(self)
+        self.btn_equal.setText("=")
+        self.btn_equal.setToolTip(tr("Equal to Opposite Panel Path"))
+        self.btn_equal.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
+        self.drive_layout.addWidget(self.btn_equal)
+        
+        # Space info label
+        self.drive_info_label = QLabel(self)
+        self.drive_info_label.setStyleSheet("QLabel { color: #555; font-size: 11px; margin-left: 5px; }")
+        self.drive_layout.addWidget(self.drive_info_label)
+        
+        self.drive_layout.addStretch()
+        self.drive_container = QWidget(self)
+        self.drive_container.setLayout(self.drive_layout)
+        
+        # Initialize drives list
+        self._refresh_drive_list()
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(2, 2, 2, 2)
+        layout.setSpacing(2)
+        layout.addWidget(self.drive_container)
+        layout.addWidget(self.path_edit)
+        layout.addWidget(self.tab_widget)
+        layout.addWidget(self.quick_search_edit)
+        layout.addWidget(self.status_label)
+        
+        # Connections
+        self.tab_widget.tabCloseRequested.connect(self.close_tab)
+        self.tab_widget.currentChanged.connect(self._on_tab_changed)
+        self.path_edit.returnPressed.connect(self._on_path_edit_return_pressed)
+        
+        # Init first tab
+        self.add_tab(initial_path)
+        
+        # Set focus proxy
+        self.setFocusProxy(self.tab_widget)
+
+    equal_clicked = Signal()
+
+    def _refresh_drive_list(self) -> None:
+        self.drive_combo.blockSignals(True)
+        self.drive_combo.clear()
+        
+        try:
+            import psutil
+            partitions = psutil.disk_partitions(all=True)
+            seen_mounts = set()
+            ignore_fs = {"devfs", "autofs", "nullfs"}
+            for p in partitions:
+                if p.fstype not in ignore_fs and p.mountpoint not in seen_mounts:
+                    self.drive_combo.addItem(f"[{p.device}] {p.mountpoint}", p.mountpoint)
+                    seen_mounts.add(p.mountpoint)
+        except ImportError:
+            self.drive_combo.addItem("Root (/) ", "/")
+            self.drive_combo.addItem("Home (~)", str(Path.home()))
+            try:
+                for vol in os.listdir("/Volumes"):
+                    vol_path = os.path.join("/Volumes", vol)
+                    if os.path.isdir(vol_path) and not vol.startswith("."):
+                        self.drive_combo.addItem(f"Vol: {vol}", vol_path)
+            except OSError:
+                pass
+                
+        try:
+            from ..vfs.connection_manager import ConnectionManager
+            cm = ConnectionManager()
+            cm.load()
+            for conn in cm.list_connections():
+                label = conn.label or conn.host
+                self.drive_combo.addItem(f"[{conn.scheme.upper()}] {label}", conn.uri)
+        except Exception:
+            pass
+            
+        self.drive_combo.blockSignals(False)
+
+    def _on_drive_combo_changed(self, index: int) -> None:
+        path = self.drive_combo.itemData(index)
+        if path and self.current_model():
+            self.current_model().navigate_to(path)
+
+    def _on_btn_up_clicked(self) -> None:
+        if self.current_model():
+            self.current_model().navigate_parent()
+
+    def _on_btn_home_clicked(self) -> None:
+        if self.current_model():
+            self.current_model().navigate_to(str(Path.home()))
+
+    def _on_btn_root_clicked(self) -> None:
+        if self.current_model():
+            self.current_model().navigate_to("/")
+
+    def _on_btn_equal_clicked(self) -> None:
+        self.equal_clicked.emit()
+
+    def _show_bookmarks_menu(self) -> None:
+        from atbcmder.ui.hotlist_popup import HotlistPopup
+        current_path = self.current_model().current_path if self.current_model() else ""
+        self._hotlist_popup = HotlistPopup(self._cfg, current_path, self)
+        
+        # Connections
+        self._hotlist_popup.navigate_requested.connect(
+            lambda p: self.current_model().navigate_to(p) if self.current_model() else None
+        )
+        self._hotlist_popup.configure_requested.connect(
+            lambda: getattr(self.window(), "cmd_WorkWithDirectoryHotlist")() if hasattr(self.window(), "cmd_WorkWithDirectoryHotlist") else None
+        )
+        
+        self._hotlist_popup.show_below(self.btn_hotlist)
+
+    def _show_history_popup(self) -> None:
+        """Popup a menu listing recent navigation history paths."""
+        model = self.current_model()
+        if not model:
+            return
+        recent_paths = model._nav_history.get_recent_list(limit=20)
+
+        menu = QMenu(self)
+        menu.setTitle(tr("Navigation History"))
+
+        if not recent_paths:
+            empty_act = menu.addAction(tr("(No history yet)"))
+            empty_act.setEnabled(False)
+        else:
+            current = model.current_path
+            for path in recent_paths:
+                # Show friendly label for VFS paths
+                if path.startswith("vfs://"):
+                    try:
+                        from ..vfs.base_network import parse_vfs_url
+                        url_obj = parse_vfs_url(path)
+                        label = f"[{url_obj.scheme.upper()}] {url_obj.host}{url_obj.path}" if url_obj else path
+                    except Exception:
+                        label = path
+                else:
+                    label = path
+                act = menu.addAction(label)
+                act.setToolTip(path)
+                if path == current:
+                    act.setEnabled(False)
+                    font = act.font()
+                    font.setBold(True)
+                    act.setFont(font)
+                else:
+                    act.triggered.connect(
+                        lambda checked=False, p=path: self.current_model().navigate_to(p)
+                    )
+
+        # Pop up below the history button if available, otherwise below path_edit
+        if hasattr(self, 'btn_history'):
+            ref_widget = self.btn_history
+        else:
+            ref_widget = self.path_edit
+        menu.exec(ref_widget.mapToGlobal(ref_widget.rect().bottomLeft()))
+
+    def _update_drive_info(self, path: str) -> None:
+        from ..core.file_ops import get_disk_usage
+        total, used, free = get_disk_usage(path)
+        if total > 0:
+            free_gb = free / (1024 ** 3)
+            total_gb = total / (1024 ** 3)
+            self.drive_info_label.setText(f"{free_gb:.1f}GB / {total_gb:.1f}GB Free")
+        else:
+            self.drive_info_label.setText("")
+
+    def current_tab(self) -> FilePanelTab | None:
+        idx = self.tab_widget.currentIndex()
+        if idx >= 0 and idx < len(self.tabs):
+            return self.tabs[idx]
+        return None
+
+    def current_model(self) -> FileSystemModel | None:
+        tab = self.current_tab()
+        return tab.model if tab else None
+
+    def current_view(self) -> FileTableView | None:
+        tab = self.current_tab()
+        return tab.view if tab else None
+
+    def add_tab(self, path: str) -> None:
+        tab = FilePanelTab(path, self)
+        tab.set_brief_view(self._brief_view)
+        if self._thumbnail_view:
+            tab.set_thumbnail_view(True)
+            
+        current = self.current_tab()
+        if current:
+            tab.set_tree_mode(current.tree_mode)
+            
+        tab.path_changed.connect(self._on_tab_path_changed)
+        tab.activated_entry.connect(self._on_entry_activated)
+        tab.model.status_changed.connect(self.status_label.setText)
+        tab.files_dropped.connect(self.files_dropped.emit)
+        
+        self.tabs.append(tab)
+        self.tab_widget.addTab(tab, os.path.basename(path) or path)
+        self.tab_widget.setCurrentWidget(tab)
+
+    def close_tab(self, index: int) -> None:
+        if len(self.tabs) <= 1:
+            return  # Keep at least one tab
+        tab = self.tabs.pop(index)
+        self.tab_widget.removeTab(index)
+        tab.deleteLater()
+
+    def _on_tab_changed(self, index: int) -> None:
+        tab = self.current_tab()
+        if tab:
+            self.path_edit.setText(tab.model.current_path)
+            self.path_changed.emit(tab.model.current_path)
+            self._update_drive_info(tab.model.current_path)
+            tab.model._emit_selection_changed()
+            
+    def _on_tab_path_changed(self, path: str) -> None:
+        sender = self.sender()
+        if sender in self.tabs:
+            idx = self.tabs.index(sender)
+            self.tab_widget.setTabText(idx, os.path.basename(path) or path)
+            self.tab_widget.setTabToolTip(idx, path)
+            if sender == self.current_tab():
+                self.path_edit.setText(path)
+                self.path_changed.emit(path)
+                self._update_drive_info(path)
+
+    def _on_path_edit_return_pressed(self) -> None:
+        path = self.path_edit.text().strip()
+        if path and self.current_model():
+            self.current_model().navigate_to(path)
+            view = self.current_view()
+            if view:
+                view.setFocus()
+
+    def _on_entry_activated(self, entry: FileEntry) -> None:
+        self.activated_file.emit(entry.path)
+
+    def _on_quick_search_text_changed(self, text: str) -> None:
+        if self.current_model():
+            self.current_model().set_filter(text)
+            
+    def show_quick_search(self) -> None:
+        self.quick_search_edit.show()
+        self.quick_search_edit.setFocus()
+        self.quick_search_edit.selectAll()
+
+    def focusInEvent(self, event: QEvent) -> None:
+        super().focusInEvent(event)
+        self.focused.emit(self)
+        # Highlight path edit slightly when panel is active
+        self.path_edit.setStyleSheet("QLineEdit { background: #D5F5E3; border: 1px solid #2ECC71; padding: 2px; }")
+
+    def focusOutEvent(self, event: QEvent) -> None:
+        super().focusOutEvent(event)
+        self.path_edit.setStyleSheet("QLineEdit { background: #EAEAEA; border: 1px solid #CCC; padding: 2px; }")
+
+    def set_brief_view(self, enabled: bool) -> None:
+        self._brief_view = enabled
+        if getattr(self, '_thumbnail_view', False):
+            self._thumbnail_view = False
+        for tab in self.tabs:
+            tab.set_brief_view(enabled)
+
+    def set_thumbnail_view(self, enabled: bool) -> None:
+        """Toggle thumbnail (icon grid) view mode for all tabs."""
+        self._thumbnail_view = enabled
+        for tab in self.tabs:
+            tab.set_thumbnail_view(enabled)
+
+    def set_flat_view(self, enabled: bool) -> None:
+        """Toggle flat view mode for all tabs."""
+        for tab in self.tabs:
+            tab.set_flat_view(enabled)
+
+    def toggle_quick_view(self) -> None:
+        """Toggle quick file preview mode: show selected file info in status bar."""
+        model = self.current_model()
+        if not model:
+            return
+        entries = model.selected_entries()
+        if entries:
+            e = entries[0]
+            info = f"📋 {e.name}  |  {e.size_str}  |  {e.mtime_str}  |  {e.perm_str}"
+            if hasattr(self, 'quick_view_active') and self.quick_view_active:
+                self.quick_view_active = False
+                model.status_changed.emit("")
+            else:
+                self.quick_view_active = True
+                model.status_changed.emit(info)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        cmd = HotkeyManager().resolve_key("FilePanel", event)
+        if cmd:
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command(cmd, event)
+                event.accept()
+                return
+
+        if event.key() == Qt.Key.Key_Tab and event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            count = self.tab_widget.count()
+            if count > 1:
+                current = self.tab_widget.currentIndex()
+                if event.modifiers() & Qt.KeyboardModifier.ShiftModifier:
+                    new_idx = (current - 1 + count) % count
+                else:
+                    new_idx = (current + 1) % count
+                self.tab_widget.setCurrentIndex(new_idx)
+                event.accept()
+                return
+        super().keyPressEvent(event)

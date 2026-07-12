@@ -1,0 +1,46 @@
+"""
+UI utility functions, including icon loaders and formatters.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+from PySide6.QtGui import QIcon
+
+
+def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIcon:
+    """
+    Load an icon from atbcmder/resources/icons/.
+    Fallback order:
+    1. icon_name + '.png' if icon_name is specified.
+    2. command_id.lower() + '.png' if command_id is specified.
+    3. Manual fallback mapping for known mismatches in default definitions.
+    4. Return empty QIcon() if not found.
+    """
+    icons_dir = Path(__file__).parent.parent / "resources" / "icons"
+
+    # Custom fallback mapping for common mismatch names in default toolbar definitions
+    fallbacks = {
+        "folder-new": "cm_makedir.png",
+        "edit-rename": "cm_rename.png",
+        "document-preview": "cm_view.png",
+        "folder-sync": "cm_syncdirs.png",
+    }
+
+    # 1. Try icon_name
+    if icon_name:
+        p = icons_dir / f"{icon_name}.png"
+        if p.exists():
+            return QIcon(str(p))
+        mapped_name = fallbacks.get(icon_name)
+        if mapped_name:
+            p = icons_dir / mapped_name
+            if p.exists():
+                return QIcon(str(p))
+
+    # 2. Try command_id.lower()
+    if command_id:
+        p = icons_dir / f"{command_id.lower()}.png"
+        if p.exists():
+            return QIcon(str(p))
+
+    return QIcon()

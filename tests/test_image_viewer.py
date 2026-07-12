@@ -8,8 +8,8 @@ from unittest.mock import patch
 import pytest
 from PySide6.QtCore import Qt
 
-from dcpyapp.ui.image_viewer import ImageViewerDialog, is_image_file
-from dcpyapp.core.thumbnail_manager import SUPPORTED_EXTENSIONS
+from atbcmder.ui.image_viewer import ImageViewerDialog, is_image_file
+from atbcmder.core.thumbnail_manager import SUPPORTED_EXTENSIONS
 
 
 @pytest.fixture
@@ -152,7 +152,7 @@ def test_image_viewer_zoom(qtbot, temp_dir_with_images):
 
 def test_open_file_routes_images(qtbot, temp_dir_with_images):
     """MainWindow._open_file opens ImageViewerDialog for images, ViewerDialog for text."""
-    from dcpyapp.ui.main_window import MainWindow
+    from atbcmder.ui.main_window import MainWindow
 
     temp_dir = str(temp_dir_with_images)
 
@@ -161,7 +161,7 @@ def test_open_file_routes_images(qtbot, temp_dir_with_images):
             return temp_dir
         return default
 
-    with patch('dcpyapp.core.config.Config.get', side_effect=mock_get):
+    with patch('atbcmder.core.config.Config.get', side_effect=mock_get):
         window = MainWindow()
         qtbot.addWidget(window)
 

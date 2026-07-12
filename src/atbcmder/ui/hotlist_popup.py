@@ -1,0 +1,185 @@
+import os
+import posixpath
+from PySide6.QtWidgets import QFrame, QVBoxLayout, QLineEdit, QListWidget, QListWidgetItem, QPushButton, QWidget, QHBoxLayout, QApplication
+from PySide6.QtCore import Qt, Signal, QEvent, QObject
+from atbcmder.core.i18n import tr
+from atbcmder.core.config import Config
+
+class HotlistPopup(QFrame):
+    navigate_requested = Signal(str)
+    configure_requested = Signal()
+
+    def __init__(self, cfg: Config, current_path: str, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setWindowFlags(Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.setMinimumWidth(300)
+        self._cfg = cfg
+        self._current_path = current_path
+        
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(4, 4, 4, 4)
+        
+        self.search_edit = QLineEdit()
+        self.search_edit.setPlaceholderText(tr("Search..."))
+        self.search_edit.textChanged.connect(self._filter_list)
+        self.search_edit.returnPressed.connect(self._on_search_return_pressed)
+        layout.addWidget(self.search_edit)
+        
+        self.list_widget = QListWidget()
+        self.list_widget.itemActivated.connect(self._on_item_activated)
+        self.list_widget.itemClicked.connect(self._on_item_activated)
+        layout.addWidget(self.list_widget)
+        
+        self._populate_list()
+        
+        btn_layout = QHBoxLayout()
+        self.btn_add = QPushButton("➕ " + tr("Add Current Directory"))
+        self.btn_add.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.btn_add.clicked.connect(self._add_current)
+        
+        self.btn_config = QPushButton("⚙ " + tr("Configure..."))
+        self.btn_config.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.btn_config.clicked.connect(self._on_configure)
+        
+        # Add visual stylesheets so focus is OBVIOUS even on macOS
+        focus_style = """
+            QPushButton:focus {
+                border: 2px solid palette(highlight);
+                background-color: palette(highlight);
+                color: palette(highlightedText);
+                outline: none;
+            }
+        """
+        self.btn_add.setStyleSheet(focus_style)
+        self.btn_config.setStyleSheet(focus_style)
+        
+        btn_layout.addWidget(self.btn_add)
+        btn_layout.addWidget(self.btn_config)
+        layout.addLayout(btn_layout)
+        
+        self.search_edit.installEventFilter(self)
+        self.list_widget.installEventFilter(self)
+        self.list_widget.viewport().installEventFilter(self)
+        self.btn_add.installEventFilter(self)
+        self.btn_config.installEventFilter(self)
+
+    def _populate_list(self) -> None:
+        items = self._cfg.get("hotlist", "items", default=[])
+        for item in items:
+            name = item.get("name", "")
+            path = item.get("path", "")
+            display = f"{name} — {path}" if name else path
+            li = QListWidgetItem(display)
+            li.setData(Qt.ItemDataRole.UserRole, path)
+            li.setData(Qt.ItemDataRole.UserRole + 1, name)
+            self.list_widget.addItem(li)
+            
+        if self.list_widget.count() > 0:
+            self.list_widget.setCurrentRow(0)
+            
+    def _filter_list(self, text: str) -> None:
+        text = text.lower()
+        first_visible = None
+        for i in range(self.list_widget.count()):
+            item = self.list_widget.item(i)
+            path = str(item.data(Qt.ItemDataRole.UserRole)).lower()
+            name = str(item.data(Qt.ItemDataRole.UserRole + 1)).lower()
+            matches = (text in path) or (text in name)
+            item.setHidden(not matches)
+            if matches and first_visible is None:
+                first_visible = item
+                
+        if first_visible:
+            self.list_widget.setCurrentItem(first_visible)
+            
+    def _on_item_activated(self, item: QListWidgetItem) -> None:
+        path = str(item.data(Qt.ItemDataRole.UserRole))
+        self.navigate_requested.emit(path)
+        self.close()
+
+    def eventFilter(self, obj: QObject, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.KeyPress:
+            key = event.key()
+            if obj == self.search_edit and key in (Qt.Key.Key_Up, Qt.Key.Key_Down):
+                self.list_widget.keyPressEvent(event)
+                return True
+                
+            if key in (Qt.Key.Key_Tab, Qt.Key.Key_Backtab):
+                is_back = (key == Qt.Key.Key_Backtab) or bool(event.modifiers() & Qt.KeyboardModifier.ShiftModifier)
+                chain = [self.search_edit, self.list_widget, self.btn_add, self.btn_config]
+                
+                focused = QApplication.focusWidget()
+                if focused == self.list_widget or focused == self.list_widget.viewport():
+                    current = self.list_widget
+                elif focused == self.search_edit:
+                    current = self.search_edit
+                elif focused == self.btn_add:
+                    current = self.btn_add
+                elif focused == self.btn_config:
+                    current = self.btn_config
+                else:
+                    if obj == self.list_widget or obj == self.list_widget.viewport():
+                        current = self.list_widget
+                    else:
+                        current = obj
+
+                if current in chain:
+                    idx = chain.index(current)
+                    if is_back:
+                        next_obj = chain[(idx - 1) % len(chain)]
+                    else:
+                        next_obj = chain[(idx + 1) % len(chain)]
+                    
+                    next_obj.setFocus(Qt.FocusReason.TabFocusReason)
+                    return True
+            
+            # Allow Enter/Return to click the buttons if they have focus
+            if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+                focused = QApplication.focusWidget()
+                if focused == self.btn_add:
+                    self.btn_add.click()
+                    return True
+                elif focused == self.btn_config:
+                    self.btn_config.click()
+                    return True
+                    
+        return super().eventFilter(obj, event)
+
+    def _on_search_return_pressed(self) -> None:
+        current = self.list_widget.currentItem()
+        if current and not current.isHidden():
+            self._on_item_activated(current)
+            return
+
+        for i in range(self.list_widget.count()):
+            item = self.list_widget.item(i)
+            if not item.isHidden():
+                self._on_item_activated(item)
+                break
+        
+    def _add_current(self) -> None:
+        if not self._current_path:
+            return
+        clean_path = self._current_path.rstrip(os.sep)
+        if clean_path.startswith("vfs://"):
+            name = posixpath.basename(clean_path) or self._current_path
+        else:
+            name = os.path.basename(clean_path) or self._current_path
+        items = self._cfg.get("hotlist", "items", default=[])
+        
+        if not any(i.get("path") == self._current_path for i in items):
+            items.append({"name": name, "path": self._current_path})
+            self._cfg.set("hotlist", "items", items)
+            self._cfg.save()
+        self.close()
+
+    def _on_configure(self) -> None:
+        self.configure_requested.emit()
+        self.close()
+        
+    def show_below(self, widget: QWidget) -> None:
+        pos = widget.mapToGlobal(widget.rect().bottomLeft())
+        self.move(pos)
+        self.show()
+        self.search_edit.setFocus()

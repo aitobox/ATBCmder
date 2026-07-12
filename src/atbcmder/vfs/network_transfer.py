@@ -1,0 +1,719 @@
+import os
+import shutil
+import time
+import tempfile
+from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
+
+from atbcmder.core.config import Config
+from atbcmder.vfs.session_cache import VFSSessionCache
+from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
+
+
+class NetworkTransferWorker(QThread):
+    progress = Signal(str, int, int)
+    progress_detailed = Signal(str, int, int, int, int, float, float)
+    finished = Signal(bool, str)
+    conflict_detected = Signal(str, str)
+
+    def __init__(
+        self,
+        sources: list[str],
+        dest_dir: str,
+        move: bool = False,
+        overwrite: bool = False,
+    ) -> None:
+        super().__init__()
+        self._sources = sources
+        self._dest_dir = dest_dir
+        self._move = move
+        self._overwrite = overwrite
+        self._cancelled = False
+        
+        self._paused = False
+        self._pause_mutex = QMutex()
+        self._pause_cond = QWaitCondition()
+
+        self._mutex = QMutex()
+        self._wait_cond = QWaitCondition()
+        self._resolution = None
+        self._buffer_size = Config().get("operations", "copy_buffer_size", default=524288)
+        self._errors = []
+
+    def cancel(self) -> None:
+        self._cancelled = True
+        self._mutex.lock()
+        self._wait_cond.wakeAll()
+        self._mutex.unlock()
+        self.resume()
+
+    def pause(self) -> None:
+        self._paused = True
+
+    def resume(self) -> None:
+        self._paused = False
+        self._pause_cond.wakeAll()
+
+    def resolve_conflict(self, resolution: str) -> None:
+        self._mutex.lock()
+        self._resolution = resolution
+        self._wait_cond.wakeAll()
+        self._mutex.unlock()
+
+    def _check_pause_and_cancel(self) -> bool:
+        if self._cancelled:
+            return True
+        self._pause_mutex.lock()
+        try:
+            if self._paused and not self._cancelled:
+                pause_start = time.time()
+                while self._paused and not self._cancelled:
+                    self._pause_cond.wait(self._pause_mutex)
+                pause_end = time.time()
+                self._total_paused_time += (pause_end - pause_start)
+        finally:
+            self._pause_mutex.unlock()
+        return self._cancelled
+
+    def _emit_detailed_progress(self, current_file: str) -> None:
+        if self._cancelled:
+            return
+        current_time = time.time()
+        elapsed = current_time - self._start_time - self._total_paused_time
+        if elapsed > 0.001:
+            speed = self._bytes_copied / elapsed
+            remaining_bytes = max(0, self._total_bytes - self._bytes_copied)
+            eta = remaining_bytes / speed if speed > 0 else 0
+        else:
+            speed = 0.0
+            eta = 0.0
+
+        name = os.path.basename(current_file.rstrip('/'))
+        self.progress_detailed.emit(
+            name,
+            self._bytes_copied,
+            self._total_bytes,
+            self._files_copied,
+            self._total_files,
+            speed,
+            eta
+        )
+        if self._total_files > 0:
+            self.progress.emit(name, self._files_copied, self._total_files)
+
+    def _is_vfs(self, path: str) -> bool:
+        return path.startswith("vfs://")
+
+    def _get_vfs_and_path(self, path: str):
+        if not self._is_vfs(path):
+            return None, path
+        parsed = parse_vfs_url(path)
+        if not parsed:
+            return None, path
+        vfs = VFSSessionCache.get_or_connect(path)
+        return vfs, parsed.path
+
+    def _scan_sources(self) -> tuple[int, int]:
+        total_files = 0
+        total_bytes = 0
+
+        for src in self._sources:
+            if self._is_vfs(src):
+                vfs, vfs_path = self._get_vfs_and_path(src)
+                if not vfs:
+                    continue
+                f, b = self._scan_vfs_recursive(vfs, vfs_path)
+                total_files += f
+                total_bytes += b
+            else:
+                f, b = self._scan_local_recursive(src)
+                total_files += f
+                total_bytes += b
+
+        return total_files, total_bytes
+
+    def _scan_local_recursive(self, path: str) -> tuple[int, int]:
+        total_files = 0
+        total_bytes = 0
+        if not os.path.exists(path) and not os.path.islink(path):
+            return 0, 0
+        if os.path.islink(path):
+            total_files += 1
+            try:
+                total_bytes += os.lstat(path).st_size
+            except OSError as e:
+                self._errors.append(f"Stat error {path}: {e}")
+        elif os.path.isdir(path):
+            for root, _, files in os.walk(path):
+                for file in files:
+                    filepath = os.path.join(root, file)
+                    if os.path.islink(filepath):
+                        total_files += 1
+                        try:
+                            total_bytes += os.lstat(filepath).st_size
+                        except OSError as e:
+                            self._errors.append(f"Stat error {filepath}: {e}")
+                    else:
+                        total_files += 1
+                        try:
+                            total_bytes += os.path.getsize(filepath)
+                        except OSError as e:
+                            self._errors.append(f"Stat error {filepath}: {e}")
+        else:
+            total_files += 1
+            try:
+                total_bytes += os.path.getsize(path)
+            except OSError as e:
+                self._errors.append(f"Stat error {path}: {e}")
+        return total_files, total_bytes
+
+    def _scan_vfs_recursive(self, vfs: BaseNetworkVFS, path: str) -> tuple[int, int]:
+        total_files = 0
+        total_bytes = 0
+        try:
+            stat_info = vfs.stat(path)
+            if not stat_info:
+                return 0, 0
+            if stat_info.is_dir:
+                entries = vfs.listdir(path)
+                for entry in entries:
+                    if entry.name in ('.', '..'):
+                        continue
+                    child_path = path.rstrip('/') + '/' + entry.name
+                    if entry.is_dir:
+                        f, b = self._scan_vfs_recursive(vfs, child_path)
+                        total_files += f
+                        total_bytes += b
+                    else:
+                        total_files += 1
+                        total_bytes += max(0, entry.size)
+            else:
+                total_files += 1
+                total_bytes += max(0, stat_info.size)
+        except Exception as e:
+            self._errors.append(f"VFS stat error {path}: {e}")
+        return total_files, total_bytes
+
+    def _handle_conflict(self, src: str, dest: str) -> str:
+        if self._always_overwrite:
+            return "overwrite"
+        if self._always_skip:
+            return "skip"
+
+        self._mutex.lock()
+        self._resolution = None
+        self._mutex.unlock()
+
+        self.conflict_detected.emit(src, dest)
+
+        self._mutex.lock()
+        try:
+            while self._resolution is None and not self._cancelled:
+                self._wait_cond.wait(self._mutex)
+        finally:
+            self._mutex.unlock()
+
+        if self._cancelled or self._resolution == "cancel":
+            return "cancel"
+
+        resolution = self._resolution
+        if resolution == "overwrite_all":
+            self._always_overwrite = True
+            return "overwrite"
+        elif resolution == "skip_all":
+            self._always_skip = True
+            return "skip"
+        
+        return resolution
+
+    def run(self) -> None:
+        self._paused = False
+        self._bytes_copied = 0
+        self._files_copied = 0
+        self._total_paused_time = 0.0
+        self._start_time = time.time()
+
+        self._always_overwrite = self._overwrite or not Config().get("operations", "confirm_overwrite", default=True)
+        self._always_skip = False
+        self._errors = []
+
+        self._total_files, self._total_bytes = self._scan_sources()
+
+        dest_is_vfs = self._is_vfs(self._dest_dir)
+        dest_vfs, dest_path = self._get_vfs_and_path(self._dest_dir)
+
+        if dest_is_vfs and not dest_vfs:
+            self.finished.emit(False, "Failed to connect to destination VFS")
+            return
+
+        for src in self._sources:
+            if self._check_pause_and_cancel():
+                self.finished.emit(False, "Cancelled")
+                return
+
+            try:
+                src_is_vfs = self._is_vfs(src)
+                src_vfs, src_path = self._get_vfs_and_path(src)
+
+                if src_is_vfs and not src_vfs:
+                    self._errors.append(f"Failed to connect to source VFS for {src}")
+                    continue
+
+                if not src_is_vfs and not dest_is_vfs:
+                    self._transfer_local_to_local(src_path, dest_path)
+                elif src_is_vfs and not dest_is_vfs:
+                    self._transfer_vfs_to_local(src_vfs, src_path, dest_path)
+                elif not src_is_vfs and dest_is_vfs:
+                    self._transfer_local_to_vfs(src_path, dest_vfs, dest_path)
+                else:
+                    self._transfer_vfs_to_vfs(src_vfs, src_path, dest_vfs, dest_path)
+            except Exception as e:
+                self._errors.append(f"{os.path.basename(src)}: {e}")
+
+        if self._cancelled:
+            self.finished.emit(False, "Cancelled")
+            return
+
+        if self._errors:
+            msg = "\n".join(self._errors[:10])
+            if len(self._errors) > 10:
+                msg += f"\n... and {len(self._errors) - 10} more errors"
+            self.finished.emit(False, msg)
+        else:
+            op = "Moved" if self._move else "Copied"
+            self.finished.emit(True, f"{op} {self._files_copied} item(s)")
+
+    def _copy_file_chunked(self, src: str, dest: str) -> None:
+        try:
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+        except OSError as e:
+            self._errors.append(f"Failed to create directory for {dest}: {e}")
+            return
+            
+        bytes_this_file = 0
+        try:
+            with open(src, "rb") as fsrc:
+                with open(dest, "wb") as fdst:
+                    while True:
+                        if self._check_pause_and_cancel():
+                            fdst.close()
+                            try:
+                                os.unlink(dest)
+                            except OSError:
+                                pass
+                            self._bytes_copied -= bytes_this_file
+                            return
+
+                        chunk = fsrc.read(self._buffer_size)
+                        if not chunk:
+                            break
+                        fdst.write(chunk)
+
+                        self._bytes_copied += len(chunk)
+                        bytes_this_file += len(chunk)
+                        self._emit_detailed_progress(src)
+            try:
+                shutil.copystat(src, dest)
+            except OSError:
+                pass
+        except OSError as e:
+            self._errors.append(f"Copy error {src}: {e}")
+
+    def _transfer_local_to_local(self, src: str, dest_dir: str):
+        name = os.path.basename(src)
+        dest = os.path.join(dest_dir, name)
+        self._copy_or_move_local_recursive(src, dest, self._move)
+
+    def _copy_or_move_local_recursive(self, src: str, dest: str, is_move: bool) -> None:
+        if self._check_pause_and_cancel():
+            return
+
+        if os.path.islink(src):
+            if os.path.exists(dest) or os.path.islink(dest):
+                res = self._handle_conflict(src, dest)
+                if res == "cancel":
+                    self.cancel()
+                    return
+                if res == "skip":
+                    self._files_copied += 1
+                    try:
+                        self._bytes_copied += os.lstat(src).st_size
+                    except OSError:
+                        pass
+                    if is_move:
+                        try:
+                            os.unlink(src)
+                        except OSError as e:
+                            self._errors.append(f"{src}: {e}")
+                    return
+                # overwrite
+                try:
+                    if os.path.isdir(dest) and not os.path.islink(dest):
+                        shutil.rmtree(dest)
+                    else:
+                        os.unlink(dest)
+                except OSError as e:
+                    self._errors.append(f"{dest}: {e}")
+                    return
+
+            try:
+                link_target = os.readlink(src)
+                os.symlink(link_target, dest)
+                if not self._cancelled:
+                    self._files_copied += 1
+                    try:
+                        self._bytes_copied += os.lstat(src).st_size
+                    except OSError:
+                        pass
+                    self._emit_detailed_progress(src)
+                    if is_move:
+                        os.unlink(src)
+            except OSError as e:
+                self._errors.append(f"{src}: {e}")
+
+        elif os.path.isdir(src):
+            try:
+                os.makedirs(dest, exist_ok=True)
+            except OSError as e:
+                self._errors.append(f"{dest}: {e}")
+                return
+
+            try:
+                entries = list(os.scandir(src))
+            except OSError as e:
+                self._errors.append(f"{src}: {e}")
+                return
+
+            for entry in entries:
+                if self._check_pause_and_cancel():
+                    return
+                child_dest = os.path.join(dest, entry.name)
+                self._copy_or_move_local_recursive(entry.path, child_dest, is_move)
+
+            if is_move and not self._cancelled:
+                try:
+                    os.rmdir(src)
+                except OSError:
+                    pass
+        else:
+            if os.path.exists(dest):
+                res = self._handle_conflict(src, dest)
+                if res == "cancel":
+                    self.cancel()
+                    return
+                if res == "skip":
+                    f, b = self._scan_local_recursive(src)
+                    self._files_copied += f
+                    self._bytes_copied += b
+                    if is_move:
+                        try:
+                            os.unlink(src)
+                        except OSError as e:
+                            self._errors.append(f"{src}: {e}")
+                    return
+                # overwrite
+                try:
+                    if os.path.isdir(dest) and not os.path.islink(dest):
+                        shutil.rmtree(dest)
+                    else:
+                        os.unlink(dest)
+                except OSError as e:
+                    self._errors.append(f"{dest}: {e}")
+                    return
+
+            self._emit_detailed_progress(src)
+            if is_move:
+                try:
+                    os.rename(src, dest)
+                    if not self._cancelled:
+                        self._files_copied += 1
+                        try:
+                            self._bytes_copied += os.path.getsize(dest)
+                        except OSError:
+                            pass
+                        self._emit_detailed_progress(src)
+                    return
+                except OSError:
+                    pass  # fallback to chunked copy and unlink
+
+            self._copy_file_chunked(src, dest)
+            if not self._cancelled:
+                self._files_copied += 1
+                self._emit_detailed_progress(src)
+                if is_move:
+                    try:
+                        os.unlink(src)
+                    except OSError as e:
+                        self._errors.append(f"{src}: {e}")
+
+    def _transfer_vfs_to_local(self, vfs: BaseNetworkVFS, src_path: str, dest_dir: str):
+        name = src_path.rstrip('/').split('/')[-1]
+        dest = os.path.join(dest_dir, name)
+        self._copy_or_move_vfs_to_local_recursive(vfs, src_path, dest, self._move)
+
+    def _copy_or_move_vfs_to_local_recursive(self, vfs: BaseNetworkVFS, src_path: str, dest: str, is_move: bool):
+        if self._check_pause_and_cancel():
+            return
+
+        stat_info = vfs.stat(src_path)
+        if not stat_info:
+            self._errors.append(f"Cannot stat VFS path: {src_path}")
+            return
+
+        if stat_info.is_dir:
+            try:
+                os.makedirs(dest, exist_ok=True)
+            except OSError as e:
+                self._errors.append(f"Failed to create directory {dest}: {e}")
+                return
+                
+            entries = vfs.listdir(src_path)
+            for entry in entries:
+                if entry.name in ('.', '..'):
+                    continue
+                child_src = src_path.rstrip('/') + '/' + entry.name
+                child_dest = os.path.join(dest, entry.name)
+                self._copy_or_move_vfs_to_local_recursive(vfs, child_src, child_dest, is_move)
+            if is_move and not self._cancelled:
+                if not vfs.rmdir(src_path):
+                    self._errors.append(f"Failed to rmdir: {src_path}")
+        else:
+            if os.path.exists(dest):
+                res = self._handle_conflict(src_path, dest)
+                if res == "cancel":
+                    self.cancel()
+                    return
+                if res == "skip":
+                    self._files_copied += 1
+                    self._bytes_copied += max(0, stat_info.size)
+                    if is_move:
+                        if not vfs.remove(src_path):
+                            self._errors.append(f"Failed to remove source: {src_path}")
+                    return
+                # overwrite
+                try:
+                    if os.path.isdir(dest):
+                        shutil.rmtree(dest)
+                    else:
+                        os.unlink(dest)
+                except OSError as e:
+                    self._errors.append(f"Failed to overwrite {dest}: {e}")
+                    return
+
+            self._emit_detailed_progress(src_path)
+            success = vfs.download(src_path, dest)
+            if success and not self._cancelled:
+                self._files_copied += 1
+                self._bytes_copied += max(0, stat_info.size)
+                self._emit_detailed_progress(src_path)
+                if is_move:
+                    if not vfs.remove(src_path):
+                        self._errors.append(f"Failed to remove source: {src_path}")
+            elif not success:
+                self._errors.append(f"Failed to download: {src_path}")
+
+    def _vfs_exists(self, vfs: BaseNetworkVFS, path: str) -> bool:
+        return vfs.stat(path) is not None
+
+    def _transfer_local_to_vfs(self, src: str, vfs: BaseNetworkVFS, dest_dir: str):
+        name = os.path.basename(src)
+        dest_path = dest_dir.rstrip('/') + '/' + name
+        self._copy_or_move_local_to_vfs_recursive(src, vfs, dest_path, self._move)
+
+    def _remove_vfs_recursive(self, vfs: BaseNetworkVFS, path: str):
+        stat_info = vfs.stat(path)
+        if not stat_info:
+            return
+        if stat_info.is_dir:
+            entries = vfs.listdir(path)
+            for entry in entries:
+                if entry.name in ('.', '..'):
+                    continue
+                child_path = path.rstrip('/') + '/' + entry.name
+                self._remove_vfs_recursive(vfs, child_path)
+            vfs.rmdir(path)
+        else:
+            vfs.remove(path)
+
+    def _copy_or_move_local_to_vfs_recursive(self, src: str, vfs: BaseNetworkVFS, dest_path: str, is_move: bool):
+        if self._check_pause_and_cancel():
+            return
+
+        if os.path.isdir(src):
+            if not self._vfs_exists(vfs, dest_path):
+                if not vfs.mkdir(dest_path):
+                    self._errors.append(f"Failed to create VFS directory: {dest_path}")
+                    return
+                
+            try:
+                entries = list(os.scandir(src))
+            except OSError as e:
+                self._errors.append(f"{src}: {e}")
+                return
+                
+            for entry in entries:
+                if self._check_pause_and_cancel():
+                    return
+                child_src = entry.path
+                child_dest = dest_path.rstrip('/') + '/' + entry.name
+                self._copy_or_move_local_to_vfs_recursive(child_src, vfs, child_dest, is_move)
+            if is_move and not self._cancelled:
+                try:
+                    os.rmdir(src)
+                except OSError as e:
+                    self._errors.append(f"Failed to rmdir local {src}: {e}")
+        elif os.path.isfile(src):
+            if self._vfs_exists(vfs, dest_path):
+                res = self._handle_conflict(src, dest_path)
+                if res == "cancel":
+                    self.cancel()
+                    return
+                if res == "skip":
+                    self._files_copied += 1
+                    try:
+                        self._bytes_copied += os.path.getsize(src)
+                    except OSError:
+                        pass
+                    if is_move:
+                        try:
+                            os.unlink(src)
+                        except OSError as e:
+                            self._errors.append(f"Failed to remove {src}: {e}")
+                    return
+                # overwrite
+                stat_info = vfs.stat(dest_path)
+                if stat_info and stat_info.is_dir:
+                    self._remove_vfs_recursive(vfs, dest_path)
+                else:
+                    vfs.remove(dest_path)
+
+            self._emit_detailed_progress(src)
+            success = vfs.upload(src, dest_path)
+            if success and not self._cancelled:
+                self._files_copied += 1
+                try:
+                    self._bytes_copied += os.path.getsize(src)
+                except OSError:
+                    pass
+                self._emit_detailed_progress(src)
+                if is_move:
+                    try:
+                        os.unlink(src)
+                    except OSError as e:
+                        self._errors.append(f"Failed to unlink {src}: {e}")
+            elif not success:
+                self._errors.append(f"Failed to upload {src} to {dest_path}")
+
+    def _transfer_vfs_to_vfs(self, src_vfs: BaseNetworkVFS, src_path: str, dest_vfs: BaseNetworkVFS, dest_dir: str):
+        name = src_path.rstrip('/').split('/')[-1]
+        dest_path = dest_dir.rstrip('/') + '/' + name
+        
+        if src_vfs is dest_vfs and self._move:
+            if self._vfs_exists(dest_vfs, dest_path):
+                res = self._handle_conflict(src_path, dest_path)
+                if res == "cancel":
+                    self.cancel()
+                    return
+                if res == "skip":
+                    f, b = self._scan_vfs_recursive(src_vfs, src_path)
+                    self._files_copied += f
+                    self._bytes_copied += b
+                    return
+                if res == "overwrite":
+                    stat_info = dest_vfs.stat(dest_path)
+                    if stat_info and stat_info.is_dir:
+                        self._remove_vfs_recursive(dest_vfs, dest_path)
+                    else:
+                        dest_vfs.remove(dest_path)
+
+            self._emit_detailed_progress(src_path)
+            success = src_vfs.rename(src_path, dest_path)
+            if success and not self._cancelled:
+                f, b = self._scan_vfs_recursive(src_vfs, dest_path)
+                self._files_copied += f
+                self._bytes_copied += b
+                self._emit_detailed_progress(src_path)
+            elif not success:
+                self._errors.append(f"Failed to rename {src_path} to {dest_path}")
+        else:
+            self._copy_or_move_vfs_to_vfs_recursive(src_vfs, src_path, dest_vfs, dest_path, self._move)
+
+    def _copy_or_move_vfs_to_vfs_recursive(self, src_vfs: BaseNetworkVFS, src_path: str, dest_vfs: BaseNetworkVFS, dest_path: str, is_move: bool):
+        if self._check_pause_and_cancel():
+            return
+
+        stat_info = src_vfs.stat(src_path)
+        if not stat_info:
+            self._errors.append(f"Cannot stat source VFS path: {src_path}")
+            return
+
+        if stat_info.is_dir:
+            if not self._vfs_exists(dest_vfs, dest_path):
+                if not dest_vfs.mkdir(dest_path):
+                    self._errors.append(f"Failed to create VFS directory: {dest_path}")
+                    return
+            entries = src_vfs.listdir(src_path)
+            for entry in entries:
+                if entry.name in ('.', '..'):
+                    continue
+                child_src = src_path.rstrip('/') + '/' + entry.name
+                child_dest = dest_path.rstrip('/') + '/' + entry.name
+                self._copy_or_move_vfs_to_vfs_recursive(src_vfs, child_src, dest_vfs, child_dest, is_move)
+            if is_move and not self._cancelled:
+                if not src_vfs.rmdir(src_path):
+                    self._errors.append(f"Failed to rmdir source VFS path: {src_path}")
+        else:
+            if self._vfs_exists(dest_vfs, dest_path):
+                res = self._handle_conflict(src_path, dest_path)
+                if res == "cancel":
+                    self.cancel()
+                    return
+                if res == "skip":
+                    self._files_copied += 1
+                    self._bytes_copied += max(0, stat_info.size)
+                    if is_move:
+                        if not src_vfs.remove(src_path):
+                            self._errors.append(f"Failed to remove source: {src_path}")
+                    return
+                # overwrite
+                dst_stat = dest_vfs.stat(dest_path)
+                if dst_stat and dst_stat.is_dir:
+                    self._remove_vfs_recursive(dest_vfs, dest_path)
+                else:
+                    dest_vfs.remove(dest_path)
+
+            # Download to temp, upload to dest
+            self._emit_detailed_progress(src_path)
+            tmp_dir = Config().get("network", "temp_dir", default=None)
+            if not tmp_dir:
+                tmp_dir = tempfile.gettempdir()
+            try:
+                os.makedirs(tmp_dir, exist_ok=True)
+            except OSError as e:
+                self._errors.append(f"Failed to create temp dir {tmp_dir}: {e}")
+                return
+                
+            with tempfile.NamedTemporaryFile(delete=False, dir=tmp_dir) as tmp_file:
+                tmp_path = tmp_file.name
+            
+            try:
+                if src_vfs.download(src_path, tmp_path):
+                    if self._check_pause_and_cancel():
+                        return
+                    if dest_vfs.upload(tmp_path, dest_path):
+                        if not self._cancelled:
+                            self._files_copied += 1
+                            self._bytes_copied += max(0, stat_info.size)
+                            self._emit_detailed_progress(src_path)
+                            if is_move:
+                                if not src_vfs.remove(src_path):
+                                    self._errors.append(f"Failed to remove source: {src_path}")
+                    else:
+                        self._errors.append(f"Failed to upload to destination: {dest_path}")
+                else:
+                    self._errors.append(f"Failed to download from source: {src_path}")
+            finally:
+                if os.path.exists(tmp_path):
+                    try:
+                        os.unlink(tmp_path)
+                    except OSError:
+                        pass

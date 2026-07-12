@@ -9,8 +9,8 @@ from unittest.mock import MagicMock, patch
 pytest.importorskip("paramiko")
 import paramiko
 
-from dcpyapp.vfs.base_network import parse_vfs_url
-from dcpyapp.vfs.sftp_vfs import SFTPVFS
+from atbcmder.vfs.base_network import parse_vfs_url
+from atbcmder.vfs.sftp_vfs import SFTPVFS
 
 @pytest.fixture
 def mock_ssh_client():

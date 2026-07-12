@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from dcpyapp.core.differ import (
+from atbcmder.core.differ import (
     TextDiffer, BinaryDiffer, DirectoryDiffer,
     TextDiffResult, BinaryDiffResult, DirectoryDiffResult,
     DiffType, FileStatus,

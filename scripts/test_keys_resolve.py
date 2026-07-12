@@ -2,8 +2,8 @@ import sys
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtCore import Qt, QEvent
-from dcpyapp.core.config import Config
-from dcpyapp.core.hotkeys import HotkeyManager
+from atbcmder.core.config import Config
+from atbcmder.core.hotkeys import HotkeyManager
 
 app = QApplication(sys.argv)
 hm = HotkeyManager()

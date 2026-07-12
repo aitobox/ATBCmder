@@ -1,0 +1,133 @@
+from PySide6.QtWidgets import (
+    QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QStackedWidget,
+    QDialogButtonBox
+)
+from .page_general import GeneralPage
+from .page_hotkeys import HotkeysPage
+from .page_language import LanguagePage
+from .page_packer import PackerPage
+from .page_viewer import ViewerPage
+from .page_editor import EditorPage
+from .page_hotlist import DirectoryHotlistPage
+from .page_quicksearch import QuickSearchPage
+from .page_plugins import PluginsPage
+from .page_tabs import TabsPage
+from .page_fileview import FileViewPage
+from .page_toolbar import ToolbarOptionsPage
+from ...core.i18n import tr
+
+
+class OptionsDialog(QDialog):
+    """
+    Main preferences options dialog containing all settings pages.
+    """
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setMinimumSize(950, 560)
+
+        self._pages: list = []
+
+        main_layout = QVBoxLayout(self)
+
+        # Split layout: categories on left, stacked pages on right
+        split_layout = QHBoxLayout()
+
+        self._list = QListWidget(self)
+        self._list.setFixedWidth(175)
+
+        self._stacked = QStackedWidget(self)
+
+        # Backward-compatible aliases
+        self.category_list = self._list
+        self.stacked_widget = self._stacked
+
+        # Register existing pages
+        self.general_page = GeneralPage(self)
+        self._add_page(self.general_page)
+        self.hotkeys_page = HotkeysPage(self)
+        self._add_page(self.hotkeys_page)
+
+        # Register new pages
+        self._add_page(LanguagePage())
+        self._add_page(FileViewPage())
+        self._add_page(PackerPage())
+        self._add_page(ViewerPage())
+        self._add_page(EditorPage())
+        self._add_page(DirectoryHotlistPage())
+        self._add_page(QuickSearchPage())
+        self._add_page(PluginsPage())
+        self._add_page(TabsPage())
+        self._add_page(ToolbarOptionsPage(self))
+
+        self._list.currentRowChanged.connect(self._stacked.setCurrentIndex)
+        self._list.setCurrentRow(0)
+
+        split_layout.addWidget(self._list)
+        split_layout.addWidget(self._stacked)
+
+        main_layout.addLayout(split_layout)
+
+        # Standard buttons
+        btn_box = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel,
+            self
+        )
+        btn_box.accepted.connect(self._on_save)
+        btn_box.rejected.connect(self.reject)
+        main_layout.addWidget(btn_box)
+
+        self.retranslate_ui()
+
+    def retranslate_ui(self) -> None:
+        """Re-apply window title and category list translations.
+
+        ``page_title`` / ``page_category`` class attributes remain in English
+        (used as stable page identity for tests and ``_switch_to_page``).
+        The displayed list entries are translated at render time.
+        """
+        self.setWindowTitle(tr("Preferences"))
+        for i, page in enumerate(self._pages):
+            item = self._list.item(i)
+            if item is not None:
+                item.setText(tr(page.page_title))  # i18n: dynamic
+
+    def _add_page(self, page) -> None:
+        """Register a page in the dialog's stacked widget and category list."""
+        self._pages.append(page)
+        self._stacked.addWidget(page)
+        # Display uses the translated page title; raw English is kept on the
+        # page object as ``page_title`` for identity.
+        self._list.addItem(tr(page.page_title))  # i18n: dynamic
+
+    def _get_page_titles(self) -> list[str]:
+        """Return all page titles in their raw (English source) form."""
+        return [page.page_title for page in self._pages]
+
+    def _switch_to_page(self, title: str) -> None:
+        """Switch to the page with the given (English source) title."""
+        for i, page in enumerate(self._pages):
+            if page.page_title == title:
+                self._list.setCurrentRow(i)
+                self._stacked.setCurrentIndex(i)
+                return
+
+    def _on_save(self) -> None:
+        from ...core.i18n import current_language, change_language
+        old_lang = current_language()
+
+        for page in self._pages:
+            page.save_settings()
+
+        # Read new language AFTER saving
+        from ...core.config import Config
+        new_lang = Config().get("language", "po_file", default="en")
+
+        if new_lang and new_lang != old_lang:
+            change_language(new_lang)
+            self.retranslate_ui()
+            for page in self._pages:
+                method = getattr(page, "retranslate_ui", None)
+                if callable(method):
+                    method()
+
+        self.accept()

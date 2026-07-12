@@ -1,0 +1,2597 @@
+msgid ""
+msgstr ""
+
+msgid "\n[Process exited with code %d]"
+msgstr "\n[Proces zakończony z kodem %d]"
+
+msgid " bytes"
+msgstr " bajtów"
+
+msgid " ms"
+msgstr " ms"
+
+msgid "%d differences"
+msgstr "%d różnic"
+
+msgid "%d items in %s"
+msgstr "%d elementów w %s"
+
+msgid "%d of %d files completed (%s of %s)"
+msgstr "%d z %d plików ukończono (%s z %s)"
+
+msgid "%d of %d files completed."
+msgstr "%d z %d plików ukończono."
+
+msgid "%s $"
+msgstr "%s $"
+
+msgid "%s %d item(s) to:"
+msgstr "%s %d elementów do:"
+
+msgid "%s Files"
+msgstr "%s Pliki"
+
+msgid "%s Progress"
+msgstr "%s Postęp"
+
+#: dcpyapp/ui/main_window.py:919
+msgid "&About"
+msgstr "&O programie"
+
+#: dcpyapp/ui/main_window.py:788
+msgid "&Close Tab"
+msgstr "&Zamknij zakładkę"
+
+#: dcpyapp/ui/main_window.py:903
+msgid "&Contents"
+msgstr "&Zawartość"
+
+msgid "&Copy All Tabs to Opposite Panel"
+msgstr "Kopiuj wszystkie karty do drugiego panelu (&C)"
+
+#: dcpyapp/ui/main_window.py:455
+msgid "&Extract Files..."
+msgstr "&Rozpakuj pliki..."
+
+#: dcpyapp/ui/main_window.py:652
+msgid "&Flat view"
+msgstr "Widok pł&aski (bez podkatalogów)"
+
+#: dcpyapp/ui/main_window.py:902
+msgid "&Help"
+msgstr "&Pomoc"
+
+#: dcpyapp/ui/main_window.py:740
+msgid "&Horizontal Panels Mode"
+msgstr "Tryb &paneli poziomych"
+
+#: dcpyapp/ui/main_window.py:908
+msgid "&Keyboard"
+msgstr "Skróty &klawiaturowe"
+
+#: dcpyapp/ui/main_window.py:820
+msgid "&Load Tabs from File"
+msgstr "Wczytaj zakładki z p&liku"
+
+msgid "&Manage Connections..."
+msgstr "Zarządzaj połączeniami (&M)..."
+
+#: dcpyapp/ui/main_window.py:746
+msgid "&Network"
+msgstr "&Sieć"
+
+#: dcpyapp/ui/main_window.py:773
+msgid "&New Tab"
+msgstr "&Nowa zakładka"
+
+#: dcpyapp/ui/main_window.py:450
+msgid "&Pack Files..."
+msgstr "S&pakuj pliki..."
+
+msgid "&Quick Connect..."
+msgstr "Szybkie połączenie (&Q)..."
+
+#: dcpyapp/ui/main_window.py:702
+msgid "&Refresh"
+msgstr "&Odśwież"
+
+#: dcpyapp/ui/main_window.py:778
+msgid "&Rename Tab"
+msgstr "Zmień &nazwę zakładki"
+
+#: dcpyapp/ui/main_window.py:815
+msgid "&Save Tabs to File"
+msgstr "Zapi&sz zakładki do pliku"
+
+msgid "&Saved Connections"
+msgstr "Zapisane połączenia (&S)"
+
+#: dcpyapp/ui/main_window.py:613
+msgid "&Search..."
+msgstr "&Znajdź..."
+
+#: dcpyapp/ui/main_window.py:673
+msgid "&Show"
+msgstr "&Widok"
+
+#: dcpyapp/ui/main_window.py:772
+msgid "&Tabs"
+msgstr "Zakła&dki"
+
+msgid "&Thumbnails view"
+msgstr "Widok miniatur (&T)"
+
+#: dcpyapp/ui/main_window.py:475
+msgid "&Verify Checksum..."
+msgstr "&Sprawdź sumę kontrolną..."
+
+#: dcpyapp/ui/main_window.py:913
+msgid "&Visit Double Commander Website"
+msgstr "Odwiedź &stronę Double Commandera"
+
+msgid "(No history yet)"
+msgstr "(Brak historii)"
+
+msgid "(No saved connections)"
+msgstr "(Brak zapisanych połączeń)"
+
+msgid "... and %d more errors."
+msgstr "... i %d więcej błędów."
+
+msgid "1.44 MB (Floppy)"
+msgstr "1.44 MB (Dyskietka)"
+
+msgid "100 MB (ZIP Drive)"
+msgstr "100 MB (Napęd ZIP)"
+
+msgid "1:1"
+msgstr "1:1"
+
+msgid "4.7 GB (DVD)"
+msgstr "4.7 GB (DVD)"
+
+msgid "650 MB (CD)"
+msgstr "650 MB (CD)"
+
+msgid "700 MB (CD)"
+msgstr "700 MB (CD)"
+
+msgid "7za/7z path:"
+msgstr "Ścieżka do 7za/7z:"
+
+msgid "<b>Destination:</b> %s<br><br>"
+msgstr "<b>Cel:</b> %s<br><br>"
+
+msgid "<b>File already exists at the destination.</b><br><br>"
+msgstr "<b>Plik już istnieje w miejscu docelowym.</b><br><br>"
+
+msgid "<b>Source:</b> %s<br>"
+msgstr "<b>Źródło:</b> %s<br>"
+
+msgid "A PySide6 dual-pane file manager for macOS."
+msgstr "Dwupanelowy menedżer plików PySide6 dla macOS."
+
+#: dcpyapp/ui/options/page_hotkeys.py:177
+msgid "About"
+msgstr "O programie"
+
+msgid "About Double Commander"
+msgstr "O programie Double Commander"
+
+msgid "About Double Commander Python"
+msgstr "O Double Commander Python"
+
+msgid "Activate panel on tab click"
+msgstr "Aktywuj panel po kliknięciu zakładki"
+
+msgid "Active Searches"
+msgstr "Aktywne wyszukiwania"
+
+msgid "Active search dialogs:\n\n"
+msgstr "Aktywne okna wyszukiwania:\n\n"
+
+msgid "Add Current Path to Bookmarks"
+msgstr "Dodaj bieżącą ścieżkę do zakładek"
+
+#: dcpyapp/ui/main_window.py:2788
+msgid "Add Plugin"
+msgstr "Dodaj wtyczkę"
+
+msgid "Add current dir to hotlist"
+msgstr "Dodaj bieżący katalog do ulubionych"
+
+msgid "Add target panel to hotlist entries"
+msgstr "Dodaj panel docelowy do ulubionych"
+
+msgid "Add, edit, delete and connect to saved connections"
+msgstr "Dodawaj, edytuj, usuwaj i łącz z zapisanymi połączeniami"
+
+#: dcpyapp/ui/options/page_hotkeys.py:274
+#: dcpyapp/ui/options/page_plugins.py:91
+msgid "Add..."
+msgstr "Dodaj..."
+
+msgid "Added current path to bookmarks:\n%s"
+msgstr "Dodano bieżącą ścieżkę do zakładek:\n%s"
+
+msgid "Advanced Filters"
+msgstr "Zaawansowane filtry"
+
+msgid "All Files (*)"
+msgstr "Wszystkie pliki (*)"
+
+msgid "All search dialogs closed"
+msgstr "Wszystkie okna wyszukiwania zostały zamknięte"
+
+msgid "Always show tab bar"
+msgstr "Zawsze pokazuj pasek zakładek"
+
+msgid "Application Theme:"
+msgstr "Motyw aplikacji:"
+
+msgid "Archive Format:"
+msgstr "Format archiwum:"
+
+msgid "Archive Parameters"
+msgstr "Parametry archiwum"
+
+msgid "Archive test FAILED for:\n%s"
+msgstr "Test archiwum NIE POWIÓDŁ SIĘ dla:\n%s"
+
+msgid "Archive test passed for:\n%s"
+msgstr "Test archiwum powiódł się dla:\n%s"
+
+msgid "Archive to extract:"
+msgstr "Archiwum do rozpakowania:"
+
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z)"
+msgstr ""
+"Archiwa (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *."
+"txz *.7z)"
+
+msgid ""
+"Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
+"m(s)? Data cannot be recovered."
+msgstr ""
+"Czy na pewno chcesz TRWALE USUNĄĆ (bezpieczne usuwanie) %d eleme"
+"ntów? Dane nie będą mogły zostać odzyskane."
+
+msgid "Are you sure you want to delete %d item(s)?"
+msgstr "Czy na pewno chcesz usunąć %d elementów?"
+
+msgid "Are you sure you want to synchronize the directories?"
+msgstr "Czy na pewno chcesz zsynchronizować katalogi?"
+
+msgid "Asymmetric (Delete target if missing in source)"
+msgstr "Asymetryczne (Usuń cel jeśli brakuje w źródle)"
+
+msgid "Auto-copy selection"
+msgstr "Automatycznie kopiuj zaznaczenie"
+
+msgid "Auto-hide filter bar when empty"
+msgstr "Automatycznie ukryj pasek filtrów gdy pusty"
+
+msgid "Auto-rotate by EXIF"
+msgstr "Automatyczny obrót wg EXIF"
+
+msgid "Auto-tweak plugins on startup"
+msgstr "Automatycznie dostosuj wtyczki przy starcie"
+
+msgid "Background"
+msgstr "Tło"
+
+msgid "Bar Files (*.bar);;All Files (*)"
+msgstr "Pliki pasków (*.bar);;Wszystkie pliki (*)"
+
+#: dcpyapp/ui/options/page_editor.py:117
+msgid "Block indent:"
+msgstr "Wcięcie bloku:"
+
+msgid "Bookmarks"
+msgstr "Zakładki"
+
+#: dcpyapp/ui/main_window.py:675
+#: dcpyapp/ui/options/page_hotkeys.py:103
+msgid "Brief view"
+msgstr "Krótki"
+
+msgid "Browse network shares"
+msgstr "Przeglądaj udziały sieciowe"
+
+msgid "Built using Python, PySide6, and modern Qt patterns."
+msgstr "Zbudowany przy użyciu Python, PySide6 i nowoczesnych wzorców Qt."
+
+msgid "Buttons bar configuration"
+msgstr "Konfiguracja paska przycisków"
+
+#: dcpyapp/ui/main_window.py:858
+msgid "C&onfiguration"
+msgstr "&Konfiguracja"
+
+msgid "Calculate"
+msgstr "Oblicz"
+
+#: dcpyapp/ui/main_window.py:433
+msgid "Calculate &Occupied Space"
+msgstr "Oblicz zaj&mowane miejsce"
+
+#: dcpyapp/ui/main_window.py:470
+msgid "Calculate Check&sum..."
+msgstr "Oblicz &sumę kontrolną..."
+
+msgid "Calculate checksum"
+msgstr "Oblicz sumę kontrolną"
+
+msgid "Calculation cancelled"
+msgstr "Obliczanie anulowane"
+
+#: dcpyapp/ui/archive_dlg.py:358
+#: dcpyapp/ui/dialogs.py:100
+#: dcpyapp/ui/dialogs.py:127
+#: dcpyapp/ui/dialogs.py:251
+#: dcpyapp/ui/dialogs.py:282
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Cancelled."
+msgstr "Anulowano."
+
+msgid "Cancelling... Please wait."
+msgstr "Anulowanie... Proszę czekać."
+
+msgid "Cannot load image:\n%s"
+msgstr "Nie można wczytać obrazu:\n%s"
+
+msgid "Cannot preview: %s"
+msgstr "Nie można podejrzeć: %s"
+
+msgid "Cannot test archive:\n%s\n\n%s"
+msgstr "Nie można przetestować archiwum:\n%s\n\n%s"
+
+msgid "Case Conversion"
+msgstr "Zmiana wielkości liter"
+
+#: dcpyapp/ui/multi_rename.py:100
+#: dcpyapp/ui/multi_rename.py:324
+msgid "Case Sensitive"
+msgstr "Uwzględniaj wielkość liter"
+
+#: dcpyapp/ui/options/page_quicksearch.py:76
+msgid "Case sensitive"
+msgstr "Uwzględniaj wielkość liter"
+
+msgid "Case sensitive content search"
+msgstr "Wyszukiwanie treści z uwzględnieniem wielkości liter"
+
+msgid "Case sensitive sorting"
+msgstr "Sortowanie z uwzględnieniem wielkości liter"
+
+msgid "Center images"
+msgstr "Wyśrodkuj obrazy"
+
+#: dcpyapp/ui/main_window.py:423
+msgid "Change &Attributes..."
+msgstr "Zmień &atrybuty..."
+
+#: dcpyapp/ui/options/page_hotkeys.py:52
+msgid "Change directory"
+msgstr "Zmień katalog"
+
+msgid "Change to home directory"
+msgstr "Przejdź do katalogu domowego"
+
+msgid "Change to parent"
+msgstr "Przejdź do katalogu nadrzędnego"
+
+msgid "Change to root"
+msgstr "Przejdź do katalogu głównego"
+
+msgid "Changes apply immediately. Switch back anytime here."
+msgstr "Zmiany obowiązują natychmiast. Można tu wrócić w każdej chwili."
+
+msgid "Check for updates"
+msgstr "Sprawdź aktualizacje"
+
+msgid "Checksum Calculator"
+msgstr "Kalkulator sum kontrolnych"
+
+msgid "Checksum Files (*.%s)"
+msgstr "Pliki sum kontrolnych (*.%s)"
+
+msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
+msgstr "Pliki sum kontrolnych (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
+
+msgid "Checksum file saved successfully."
+msgstr "Plik sumy kontrolnej zapisany pomyślnie."
+
+msgid "Chunk Size Preset:"
+msgstr "Rozmiar bloku:"
+
+msgid "Clear all marks"
+msgstr "Wyczyść wszystkie zaznaczenia"
+
+#: dcpyapp/ui/image_viewer.py:142
+#: dcpyapp/ui/image_viewer.py:357
+#: dcpyapp/ui/multi_rename.py:134
+#: dcpyapp/ui/multi_rename.py:328
+msgid "Close"
+msgstr "Zamknij"
+
+#: dcpyapp/ui/main_window.py:793
+msgid "Close &All Tabs"
+msgstr "Zamknij &wszystkie zakładki"
+
+#: dcpyapp/ui/main_window.py:798
+msgid "Close Duplicate Tabs"
+msgstr "Zamknij zduplikowane zakładki"
+
+msgid "Close all tabs"
+msgstr "Zamknij wszystkie karty"
+
+msgid "Close other tabs"
+msgstr "Zamknij inne karty"
+
+msgid "Close tab"
+msgstr "Zamknij kartę"
+
+msgid "Close tab on double-click"
+msgstr "Zamknij zakładkę podwójnym kliknięciem"
+
+msgid "Colors configuration"
+msgstr "Konfiguracja kolorów"
+
+msgid "Columns view"
+msgstr "Widok kolumnowy"
+
+#: dcpyapp/ui/main_window.py:465
+msgid "Com&bine Files..."
+msgstr "P&ołącz pliki..."
+
+msgid "Combine Files"
+msgstr "Połącz pliki"
+
+msgid "Combine split files"
+msgstr "Połącz podzielone pliki"
+
+msgid "Combining files..."
+msgstr "Łączenie plików..."
+
+#: dcpyapp/ui/options/page_hotkeys.py:273
+msgid "Command"
+msgstr "Polecenie"
+
+msgid "Command Parameters (Debug)"
+msgstr "Parametry polecenia (Debugowanie)"
+
+#: dcpyapp/ui/options/page_hotkeys.py:481
+msgid "Command:"
+msgstr "Polecenie:"
+
+#: dcpyapp/ui/main_window.py:611
+msgid "Commands"
+msgstr "Polecenia"
+
+msgid "Comment for %s:"
+msgstr "Komentarz dla %s:"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:272
+#: dcpyapp/ui/sync_dirs_dlg.py:417
+msgid "Compare"
+msgstr "Porównaj"
+
+msgid "Compare Contents"
+msgstr "Porównaj zawartość"
+
+#: dcpyapp/ui/main_window.py:605
+msgid "Compare Directories"
+msgstr "Porównaj katalogi"
+
+#: dcpyapp/ui/main_window.py:438
+msgid "Compare by &Contents"
+msgstr "Porównaj wg &zawartości"
+
+msgid "Compare by content"
+msgstr "Porównaj wg zawartości"
+
+msgid "Compare subdirectories"
+msgstr "Porównaj podkatalogi"
+
+msgid "Compare — %s ↔ %s"
+msgstr "Porównaj — %s ↔ %s"
+
+msgid "Comparing: %s"
+msgstr "Porównywanie: %s"
+
+msgid "Comparison finished. Found %d differences."
+msgstr "Porównanie zakończone. Znaleziono %d różnic."
+
+msgid "Compression"
+msgstr "Kompresja"
+
+msgid "Compression Level:"
+msgstr "Poziom kompresji:"
+
+msgid "Configuration / options"
+msgstr "Konfiguracja / opcje"
+
+#: dcpyapp/ui/main_window.py:879
+msgid "Configuration of Archivers"
+msgstr "Konfiguracja archiwizatorów"
+
+#: dcpyapp/ui/main_window.py:859
+msgid "Configuration of Directory Hotlist"
+msgstr "Konfiguracja ulubionych katalogów"
+
+#: dcpyapp/ui/main_window.py:864
+msgid "Configuration of Favorite Tabs"
+msgstr "Konfiguracja ulubionych zakładek"
+
+#: dcpyapp/ui/main_window.py:869
+msgid "Configuration of File &Associations"
+msgstr "Konfiguracja &skojarzeń plików"
+
+#: dcpyapp/ui/main_window.py:874
+msgid "Configuration of folder tabs"
+msgstr "Konfiguracja zakładek folderów"
+
+msgid "Configure Directory Hotlist..."
+msgstr "Konfiguruj listę podręczną..."
+
+msgid "Configure..."
+msgstr "Konfiguruj..."
+
+msgid "Confirm Delete"
+msgstr "Potwierdź usunięcie"
+
+msgid "Confirm File Overwrite"
+msgstr "Potwierdź nadpisanie pliku"
+
+msgid "Confirm Synchronization"
+msgstr "Potwierdź synchronizację"
+
+msgid "Confirm Wipe"
+msgstr "Potwierdź bezpieczne usunięcie"
+
+msgid "Confirm close all tabs"
+msgstr "Potwierdź zamknięcie wszystkich zakładek"
+
+#: dcpyapp/ui/options/page_tabs.py:91
+msgid "Confirm close locked tabs"
+msgstr "Potwierdź zamknięcie zablokowanych zakładek"
+
+msgid "Confirm delete operations"
+msgstr "Potwierdź operacje usuwania"
+
+msgid "Confirm file overwrite conflicts"
+msgstr "Potwierdź konflikty nadpisywania"
+
+msgid "Conflict"
+msgstr "Konflikt"
+
+msgid "Connect to FTP"
+msgstr "Połącz z FTP"
+
+msgid "Connect to Google Drive"
+msgstr "Połącz z Google Drive"
+
+msgid "Connect to Samba share"
+msgstr "Połącz z udziałem Samba"
+
+msgid "Connect to WebDAV"
+msgstr "Połącz z WebDAV"
+
+msgid "Connect via SFTP"
+msgstr "Połącz przez SFTP"
+
+msgid "Connect without saving — enter host details directly"
+msgstr "Połącz bez zapisywania — wprowadź szczegóły hosta bezpośrednio"
+
+msgid "Convert Case:"
+msgstr "Zmień wielkość liter:"
+
+#: dcpyapp/ui/main_window.py:378
+#: dcpyapp/ui/main_window.py:965
+#: dcpyapp/ui/main_window.py:1535
+msgid "Copy"
+msgstr "Kopiuj"
+
+msgid "Copy Filenames to Clipboard"
+msgstr "Kopiuj nazwy plików do schowka"
+
+msgid "Copy Full Paths to Clipboard"
+msgstr "Kopiuj pełne ścieżki do schowka"
+
+msgid "Copy Progress"
+msgstr "Postęp kopiowania"
+
+#: dcpyapp/ui/main_window.py:578
+msgid "Copy all shown &columns"
+msgstr "Kopiuj wszystkie wyświetlone &kolumny"
+
+msgid "Copy filename to clipboard"
+msgstr "Kopiuj nazwę pliku do schowka"
+
+msgid "Copy full file path to clipboard"
+msgstr "Kopiuj pełną ścieżkę pliku do schowka"
+
+msgid "Copy full names to clipboard"
+msgstr "Kopiuj pełne nazwy do schowka"
+
+msgid "Copy full path to clipboard"
+msgstr "Kopiuj pełną ścieżkę do schowka"
+
+msgid "Copy marked names"
+msgstr "Kopiuj zaznaczone nazwy"
+
+msgid "Copy names to clipboard"
+msgstr "Kopiuj nazwy do schowka"
+
+msgid "Copy selected files"
+msgstr "Kopiuj zaznaczone pliki"
+
+msgid "Copy tab to other panel"
+msgstr "Kopiuj kartę do drugiego panelu"
+
+msgid "Copy to Left"
+msgstr "Kopiuj w lewo"
+
+msgid "Copy to Right"
+msgstr "Kopiuj w prawo"
+
+msgid "Copy without confirmation"
+msgstr "Kopiuj bez potwierdzenia"
+
+msgid "Copy/Move Buffer Size:"
+msgstr "Rozmiar bufora kopiowania/przenoszenia:"
+
+msgid "Could not create link for %s:\n%s"
+msgstr "Nie można utworzyć linku dla %s:\n%s"
+
+msgid "Could not load file:\n%s"
+msgstr "Nie można załadować pliku:\n%s"
+
+msgid "Could not read properties:\n%s"
+msgstr "Nie można odczytać właściwości:\n%s"
+
+msgid "Could not save file:\n%s"
+msgstr "Nie można zapisać pliku:\n%s"
+
+msgid "Counter Settings"
+msgstr "Ustawienia licznika"
+
+#: dcpyapp/ui/main_window.py:417
+msgid "Create &Hard Link..."
+msgstr "Utwórz &twardy link..."
+
+msgid "Create Directory"
+msgstr "Utwórz katalog"
+
+#: dcpyapp/ui/main_window.py:412
+msgid "Create Symbolic &Link..."
+msgstr "Utwórz link &symboliczny..."
+
+msgid "Create archive file:"
+msgstr "Utwórz plik archiwum:"
+
+msgid "Create directory"
+msgstr "Utwórz katalog"
+
+#: dcpyapp/ui/options/page_hotkeys.py:24
+msgid "Create hard link"
+msgstr "Utwórz twardy link"
+
+#: dcpyapp/ui/options/page_hotkeys.py:23
+msgid "Create symbolic link"
+msgstr "Utwórz link symboliczny"
+
+msgid "Custom Size..."
+msgstr "Niestandardowy rozmiar..."
+
+msgid "Custom Size:"
+msgstr "Niestandardowy rozmiar:"
+
+msgid "Custom columns configuration"
+msgstr "Konfiguracja kolumn niestandardowych"
+
+msgid "Date/Time Format"
+msgstr "Format daty/czasu"
+
+msgid "Default Archive Format"
+msgstr "Domyślny format archiwum"
+
+msgid "Default Font Size:"
+msgstr "Domyślny rozmiar czcionki:"
+
+msgid "Default compression level:"
+msgstr "Domyślny poziom kompresji:"
+
+msgid "Default format:"
+msgstr "Domyślny format:"
+
+#: dcpyapp/ui/main_window.py:393
+#: dcpyapp/ui/main_window.py:977
+msgid "Delete"
+msgstr "Usuń"
+
+msgid "Delete Progress"
+msgstr "Postęp usuwania"
+
+msgid "Delete from Right"
+msgstr "Usuń z prawej"
+
+msgid "Delete selected files"
+msgstr "Usuń zaznaczone pliki"
+
+#: dcpyapp/ui/main_window.py:2674
+#: dcpyapp/ui/options/page_hotkeys.py:273
+msgid "Description"
+msgstr "Opis"
+
+msgid "Deselect All"
+msgstr "Odznacz wszystko"
+
+msgid "Deselect Group"
+msgstr "Odznacz grupę"
+
+msgid "Deselect Group (Wildcard)..."
+msgstr "Odznacz grupę (wzorzec)..."
+
+msgid "Deselect Matching Extension"
+msgstr "Odznacz pasujące rozszerzenie"
+
+msgid "Deselect all"
+msgstr "Odznacz wszystko"
+
+msgid "Details"
+msgstr "Szczegóły"
+
+msgid "Diacritics sensitive"
+msgstr "Uwzględniaj znaki diakrytyczne"
+
+msgid "Difference %d of %d"
+msgstr "Różnica %d z %d"
+
+msgid "Digits:"
+msgstr "Cyfry:"
+
+msgid "Dir/File Conflict"
+msgstr "Konflikt katalog/plik"
+
+#: dcpyapp/ui/multi_rename.py:38
+#: dcpyapp/ui/multi_rename.py:313
+msgid "Directory"
+msgstr "Katalog"
+
+#: dcpyapp/ui/main_window.py:618
+msgid "Directory &Hotlist"
+msgstr "&Ulubione katalogi"
+
+msgid "Directory Bookmarks / Hotlist"
+msgstr "Zakładki katalogów"
+
+msgid "Directory History (Alt+Down)"
+msgstr "Historia katalogów (Alt+Dół)"
+
+#: dcpyapp/ui/options/page_hotlist.py:14
+msgid "Directory Hotlist"
+msgstr "Ulubione katalogi"
+
+msgid "Directory Hotlist Options"
+msgstr "Opcje zakładek"
+
+msgid "Directory hotlist configuration"
+msgstr "Konfiguracja ulubionych katalogów"
+
+msgid "Disconnect FTP"
+msgstr "Rozłącz FTP"
+
+msgid "Disconnect Google Drive"
+msgstr "Rozłącz Google Drive"
+
+msgid "Disconnect SFTP"
+msgstr "Rozłącz SFTP"
+
+msgid "Disconnect Samba"
+msgstr "Rozłącz Sambę"
+
+msgid "Disconnect WebDAV"
+msgstr "Rozłącz WebDAV"
+
+msgid "Disk benchmark"
+msgstr "Test wydajności dysku"
+
+msgid "Double Commander (Python Edition)"
+msgstr "Double Commander (Python Edition)"
+
+msgid "Double-click action:"
+msgstr "Akcja podwójnego kliknięcia:"
+
+msgid "ETA: %s"
+msgstr "Pozostało: %s"
+
+msgid "ETA: --"
+msgstr "Pozostało: --"
+
+msgid "ETA: N/A"
+msgstr "Pozostało: bd."
+
+#: dcpyapp/ui/main_window.py:373
+#: dcpyapp/ui/main_window.py:958
+msgid "Edit"
+msgstr "Edytuj"
+
+msgid "Edit - %s"
+msgstr "Edytuj - %s"
+
+msgid "Edit - %s*"
+msgstr "Edytuj - %s*"
+
+msgid "Edit Comment"
+msgstr "Edytuj komentarz"
+
+msgid "Edit Hotkey"
+msgstr "Edytuj skrót"
+
+msgid "Edit file"
+msgstr "Edytuj plik"
+
+msgid "Edit..."
+msgstr "Edytuj..."
+
+#: dcpyapp/ui/options/page_editor.py:16
+msgid "Editor"
+msgstr "Edytor"
+
+msgid "Editor configuration"
+msgstr "Konfiguracja edytora"
+
+msgid "Enabled"
+msgstr "Włączone"
+
+msgid "Encrypt archive header"
+msgstr "Szyfruj nagłówek archiwum"
+
+msgid "Enter Spotlight query:"
+msgstr "Wprowadź zapytanie Spotlight:"
+
+msgid "Enter filename:"
+msgstr "Wprowadź nazwę pliku:"
+
+msgid "Enter folder name:"
+msgstr "Wprowadź nazwę folderu:"
+
+msgid "Enter name for tab set:"
+msgstr "Wprowadź nazwę zestawu kart:"
+
+msgid "Enter name of new file:"
+msgstr "Wprowadź nazwę nowego pliku:"
+
+msgid "Enter new tab name:"
+msgstr "Wprowadź nową nazwę zakładki:"
+
+msgid "Enter shell command here..."
+msgstr "Wprowadź polecenie shell tutaj..."
+
+msgid "Enter wildcard pattern (e.g. *.txt):"
+msgstr "Wprowadź wzorzec (np. *.txt):"
+
+msgid "Equal"
+msgstr "Równe"
+
+msgid "Equal to Opposite Panel Path"
+msgstr "Równe ścieżce przeciwległego panelu"
+
+#: dcpyapp/ui/main_window.py:1611
+#: dcpyapp/ui/main_window.py:1636
+#: dcpyapp/ui/viewer.py:85
+#: dcpyapp/ui/editor.py:82
+#: dcpyapp/ui/editor.py:95
+#: dcpyapp/ui/properties_dlg.py:50
+msgid "Error"
+msgstr "Błąd"
+
+msgid "Error Applying Permissions"
+msgstr "Błąd stosowania uprawnień"
+
+msgid "Error Creating %s"
+msgstr "Błąd tworzenia %s"
+
+msgid "Error Reading File"
+msgstr "Błąd odczytu pliku"
+
+msgid "Error Running Command"
+msgstr "Błąd uruchamiania polecenia"
+
+msgid "Error Saving File"
+msgstr "Błąd zapisu pliku"
+
+msgid "Exchange left/right panels"
+msgstr "Zamień panele lewy/prawy"
+
+#: dcpyapp/ui/properties_dlg.py:88
+#: dcpyapp/ui/properties_dlg.py:99
+#: dcpyapp/ui/properties_dlg.py:110
+#: dcpyapp/ui/properties_dlg.py:230
+#: dcpyapp/ui/properties_dlg.py:233
+#: dcpyapp/ui/properties_dlg.py:236
+msgid "Execute"
+msgstr "Wykonywalny"
+
+#: dcpyapp/ui/main_window.py:490
+msgid "Exit"
+msgstr "Zakończ"
+
+msgid "Exit application"
+msgstr "Wyjdź z programu"
+
+#: dcpyapp/core/fs_model.py:51
+msgid "Ext"
+msgstr "Roz."
+
+msgid "Extension Template:"
+msgstr "Szablon rozszerzenia:"
+
+msgid "External Archive Programs"
+msgstr "Zewnętrzne programy archiwizacji"
+
+msgid "External Editor"
+msgstr "Zewnętrzny edytor"
+
+msgid "External Viewer"
+msgstr "Zewnętrzna przeglądarka"
+
+msgid "Extract Files"
+msgstr "Wypakuj pliki"
+
+msgid "Extract files from archive"
+msgstr "Rozpakuj pliki z archiwum"
+
+msgid "Extract to directory:"
+msgstr "Wypakuj do katalogu:"
+
+msgid "Extracting archive..."
+msgstr "Rozpakowywanie archiwum..."
+
+msgid "Extraction completed successfully."
+msgstr "Rozpakowywanie zakończone pomyślnie."
+
+#: dcpyapp/ui/main_window.py:841
+msgid "F&avorites"
+msgstr "&Ulubione"
+
+msgid "F10 Exit"
+msgstr "F10 Wyjście"
+
+msgid "F3 View"
+msgstr "F3 Podgląd"
+
+msgid "F4 Edit"
+msgstr "F4 Edycja"
+
+msgid "F5 Copy"
+msgstr "F5 Kopiuj"
+
+msgid "F6 Move"
+msgstr "F6 Przenieś"
+
+msgid "F7 Mkdir"
+msgstr "F7 NowyFolder"
+
+msgid "F8 Delete"
+msgstr "F8 Usuń"
+
+msgid "F9 Refresh"
+msgstr "F9 Odśwież"
+
+msgid "Failed"
+msgstr "Niepowodzenie"
+
+msgid "Fast"
+msgstr "Szybko"
+
+#: dcpyapp/ui/main_window.py:2822
+#: dcpyapp/ui/main_window.py:2826
+msgid "Favorite Tabs"
+msgstr "Ulubione zakładki"
+
+msgid "Favorites configuration"
+msgstr "Konfiguracja ulubionych"
+
+#: dcpyapp/ui/main_window.py:366
+msgid "File"
+msgstr "Plik"
+
+msgid "File '%s' not found in opposite panel."
+msgstr "Plik '%s' nie został znaleziony w drugim panelu."
+
+msgid "File Conflict"
+msgstr "Konflikt plików"
+
+msgid "File Lists"
+msgstr "Listy plików"
+
+msgid "File Name Template:"
+msgstr "Szablon nazwy pliku:"
+
+msgid "File Properties / Attributes"
+msgstr "Właściwości pliku / Atrybuty"
+
+msgid "File Views"
+msgstr "Widoki plików"
+
+msgid "File already exists: %s"
+msgstr "Plik już istnieje: %s"
+
+#: dcpyapp/ui/options/page_hotkeys.py:157
+msgid "File associations"
+msgstr "Skojarzenia plików"
+
+msgid "File names pattern:"
+msgstr "Wzorzec nazw plików:"
+
+msgid "File operations settings"
+msgstr "Ustawienia operacji na plikach"
+
+msgid "File size:"
+msgstr "Rozmiar pliku:"
+
+msgid "Filename style:"
+msgstr "Styl nazwy pliku:"
+
+#: dcpyapp/ui/split_link_dlg.py:163
+#: dcpyapp/ui/split_link_dlg.py:347
+msgid "Files"
+msgstr "Pliki"
+
+msgid "Files are identical"
+msgstr "Pliki są identyczne"
+
+msgid "Filter commands..."
+msgstr "Filtruj polecenia..."
+
+msgid "Find & Replace"
+msgstr "Znajdź i zamień"
+
+msgid "Find Files"
+msgstr "Znajdź pliki"
+
+msgid "Find Next"
+msgstr "Znajdź następny"
+
+msgid "Find text inside files..."
+msgstr "Znajdź tekst w plikach..."
+
+msgid "Find text..."
+msgstr "Znajdź tekst..."
+
+msgid "Find word at cursor"
+msgstr "Znajdź słowo pod kursorem"
+
+msgid "Find:"
+msgstr "Znajdź:"
+
+msgid "First letter uppercase"
+msgstr "Pierwsza litera wielka"
+
+msgid "First split file must end with .001 extension."
+msgstr "Pierwszy podzielony plik musi mieć rozszerzenie .001."
+
+msgid "Fit"
+msgstr "Dopasuj"
+
+#: dcpyapp/ui/options/page_hotkeys.py:61
+msgid "Focus command line"
+msgstr "Przejdź do lini poleceń"
+
+msgid "Folder Tabs"
+msgstr "Zakładki folderów"
+
+msgid "Folder sort mode:"
+msgstr "Tryb sortowania folderów:"
+
+msgid "Folders first"
+msgstr "Najpierw foldery"
+
+msgid "Font size:"
+msgstr "Rozmiar czcionki:"
+
+#: dcpyapp/ui/options/page_viewer.py:147
+#: dcpyapp/ui/options/page_editor.py:113
+msgid "Font:"
+msgstr "Czcionka:"
+
+msgid "Fonts configuration"
+msgstr "Konfiguracja czcionek"
+
+msgid ""
+"Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
+" %H=hour, %M=minute, %S=second"
+msgstr ""
+"Format używa wzorców Python strftime: %Y=rok, %m=miesiąc, %d=dzi"
+"eń, %H=godzina, %M=minuta, %S=sekunda"
+
+msgid "Found %d item(s)..."
+msgstr "Znaleziono %d elementów..."
+
+#: dcpyapp/ui/main_window.py:680
+msgid "Full"
+msgstr "Pełny"
+
+msgid "Full Path:"
+msgstr "Pełna ścieżka:"
+
+msgid "Fully expand hotlist tree on open"
+msgstr "W pełni rozwiń drzewo zakładek przy otwieraniu"
+
+#: dcpyapp/ui/search_dlg.py:137
+#: dcpyapp/ui/search_dlg.py:322
+#: dcpyapp/ui/options/page_fileview.py:15
+#: dcpyapp/ui/options/page_language.py:15
+#: dcpyapp/ui/options/base_page.py:14
+#: dcpyapp/ui/options/page_quicksearch.py:16
+#: dcpyapp/ui/options/page_hotlist.py:15
+#: dcpyapp/ui/options/page_general.py:12
+#: dcpyapp/ui/options/page_tabs.py:15
+msgid "General"
+msgstr "Ogólne"
+
+msgid "General Layout"
+msgstr "Układ ogólny"
+
+msgid "General Plugin Settings"
+msgstr "Ogólne ustawienia wtyczek"
+
+msgid "Go To File"
+msgstr "Przejdź do pliku"
+
+msgid "Go to Home Directory"
+msgstr "Przejdź do katalogu domowego"
+
+msgid "Go to Parent Directory"
+msgstr "Przejdź do katalogu nadrzędnego"
+
+msgid "Go to Root Directory"
+msgstr "Przejdź do katalogu głównego"
+
+msgid "Go to first file"
+msgstr "Idź do pierwszego pliku"
+
+#: dcpyapp/ui/options/page_hotkeys.py:41
+msgid "Go to home directory"
+msgstr "Przejdź do katalogu domowego"
+
+msgid "Go to last file"
+msgstr "Idź do ostatniego pliku"
+
+msgid "Go to next drive"
+msgstr "Idź do następnego dysku"
+
+msgid "Go to next file"
+msgstr "Idź do następnego pliku"
+
+#: dcpyapp/ui/options/page_hotkeys.py:39
+msgid "Go to parent directory"
+msgstr "Przejdź do katalogu nadrzędnego"
+
+msgid "Go to previous drive"
+msgstr "Idź do poprzedniego dysku"
+
+msgid "Go to previous file"
+msgstr "Idź do poprzedniego pliku"
+
+#: dcpyapp/ui/options/page_hotkeys.py:40
+msgid "Go to root directory"
+msgstr "Przejdź do katalogu głównego"
+
+#: dcpyapp/ui/properties_dlg.py:95
+#: dcpyapp/ui/properties_dlg.py:226
+msgid "Group"
+msgstr "Grupa"
+
+msgid "Hard Link"
+msgstr "Twardy link"
+
+msgid "Hash Algorithm:"
+msgstr "Algorytm haszowania:"
+
+msgid "Hashing cancelled."
+msgstr "Haszowanie anulowane."
+
+msgid "Hashing completed."
+msgstr "Haszowanie zakończone."
+
+msgid "Hashing: %s"
+msgstr "Haszowanie: %s"
+
+msgid "Help contents"
+msgstr "Spis treści pomocy"
+
+msgid "Help index"
+msgstr "Indeks pomocy"
+
+msgid "Help — Double Commander (Python Edition)"
+msgstr "Pomoc — Double Commander (Wersja Python)"
+
+msgid "Hex View"
+msgstr "Widok szesnastkowy"
+
+msgid "Hotkey Context:"
+msgstr "Kontekst skrótu:"
+
+msgid "Hotkey configuration"
+msgstr "Konfiguracja skrótów klawiszowych"
+
+#: dcpyapp/ui/options/page_hotkeys.py:204
+msgid "Hotkeys"
+msgstr "Skróty klawiszowe"
+
+msgid "Icons configuration"
+msgstr "Konfiguracja ikon"
+
+msgid "Ignore &blank lines"
+msgstr "Ignoruj puste linie (&B)"
+
+msgid "Ignore &case"
+msgstr "Ignoruj &wielkość liter"
+
+msgid "Ignore &whitespace"
+msgstr "Ignoruj &białe znaki"
+
+msgid "Ignore date"
+msgstr "Ignoruj datę"
+
+msgid "Image View — %s"
+msgstr "Podgląd obrazu — %s"
+
+msgid "Image Viewing"
+msgstr "Przeglądanie obrazów"
+
+msgid "Initializing..."
+msgstr "Inicjalizacja..."
+
+msgid "Input File:"
+msgstr "Plik wejściowy:"
+
+msgid "Inspired by Double Commander / Total Commander."
+msgstr "Inspirowany Double Commander / Total Commander."
+
+msgid "Internal Editor"
+msgstr "Wewnętrzny edytor"
+
+msgid "Internal Viewer"
+msgstr "Wewnętrzna przeglądarka"
+
+msgid "Invert Selection"
+msgstr "Odwróć zaznaczenie"
+
+msgid "Invert selection"
+msgstr "Odwróć zaznaczenie"
+
+msgid "Items to search:"
+msgstr "Elementy do przeszukania:"
+
+msgid "Keep terminal open"
+msgstr "Utrzymuj terminal otwarty"
+
+msgid "Keyboard Shortcuts"
+msgstr "Skróty klawiszowe"
+
+msgid "Keyboard shortcuts help"
+msgstr "Pomoc dotycząca skrótów"
+
+#: dcpyapp/ui/options/page_language.py:44
+#: dcpyapp/ui/options/page_language.py:14
+msgid "Language"
+msgstr "Język"
+
+msgid "Language selection"
+msgstr "Wybór języka"
+
+msgid "Language:"
+msgstr "Język:"
+
+msgid "Last Accessed:"
+msgstr "Ostatni dostęp:"
+
+msgid "Last Modified:"
+msgstr "Ostatnia modyfikacja:"
+
+msgid "Layout configuration"
+msgstr "Konfiguracja układu"
+
+msgid "Left Directory: <b>%s</b>"
+msgstr "Lewy katalog: <b>%s</b>"
+
+msgid "Left is newer"
+msgstr "Lewy jest nowszy"
+
+msgid "Left margin:"
+msgstr "Lewy margines:"
+
+msgid "Left missing"
+msgstr "Lewy brakujący"
+
+msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
+msgstr "Lewo: %d linii  |  Prawo: %d linii  |  %d różnic"
+
+msgid "List view"
+msgstr "Widok listy"
+
+msgid "Load Favorite Tabs"
+msgstr "Wczytaj ulubione karty"
+
+msgid "Load List File"
+msgstr "Wczytaj plik listy"
+
+msgid "Load Selection from Clipboard"
+msgstr "Załaduj zaznaczenie ze schowka"
+
+msgid "Load Selection from File"
+msgstr "Załaduj zaznaczenie z pliku"
+
+msgid "Load Selection from File..."
+msgstr "Załaduj zaznaczenie z pliku..."
+
+msgid "Load Tabs"
+msgstr "Wczytaj karty"
+
+msgid "Load saved tab"
+msgstr "Wczytaj zapisaną kartę"
+
+#: dcpyapp/ui/main_window.py:830
+msgid "Load tabs from Favorite Tabs"
+msgstr "Załaduj zakładki z ulubionych zakładek"
+
+msgid "Log File"
+msgstr "Plik dziennika"
+
+msgid "Log file cleared"
+msgstr "Dziennik wyczyszczony"
+
+msgid "Log file does not exist yet."
+msgstr "Plik dziennika jeszcze nie istnieje."
+
+msgid "Log file does not exist."
+msgstr "Plik dziennika nie istnieje."
+
+msgid "Log window cleared"
+msgstr "Okno dziennika wyczyszczone"
+
+msgid "Long datetime format:"
+msgstr "Długi format daty:"
+
+msgid "Manage Connections..."
+msgstr "Zarządzaj połączeniami..."
+
+msgid "Map Network Drive"
+msgstr "Mapuj dysk sieciowy"
+
+msgid "Mark"
+msgstr "Zaznacz"
+
+msgid "Mark all files"
+msgstr "Zaznacz wszystkie pliki"
+
+msgid "Mark all with same extension"
+msgstr "Zaznacz wszystkie z tym samym rozszerzeniem"
+
+msgid "Mark all with same name"
+msgstr "Zaznacz wszystkie o tej samej nazwie"
+
+msgid "Mark by attributes"
+msgstr "Zaznacz według atrybutów"
+
+msgid "Mark by content"
+msgstr "Zaznacz według zawartości"
+
+msgid "Mark by date"
+msgstr "Zaznacz według daty"
+
+msgid "Mark by size"
+msgstr "Zaznacz według rozmiaru"
+
+msgid "Mark group"
+msgstr "Zaznacz grupę"
+
+msgid "Mark group by pattern"
+msgstr "Zaznacz grupę według wzorca"
+
+msgid "Match beginning of filename"
+msgstr "Dopasuj początek nazwy pliku"
+
+msgid "Match ending of filename"
+msgstr "Dopasuj koniec nazwy pliku"
+
+msgid "Max size (0=unlimited):"
+msgstr "Maks. rozmiar (0=bez limitu):"
+
+msgid "Max tab name length:"
+msgstr "Maks. długość nazwy zakładki:"
+
+msgid "Max text width:"
+msgstr "Maks. szerokość tekstu:"
+
+msgid "Maximize panel"
+msgstr "Maksymalizuj panel"
+
+msgid "Maximize window"
+msgstr "Maksymalizuj okno"
+
+msgid "Maximum"
+msgstr "Maksimum"
+
+msgid "Metadata"
+msgstr "Metadane"
+
+msgid "Min size:"
+msgstr "Min. rozmiar:"
+
+#: dcpyapp/ui/options/page_hotkeys.py:122
+msgid "Minimize window"
+msgstr "Minimalizuj okno"
+
+msgid "Modified"
+msgstr "Zmodyfikowany"
+
+msgid "Modified within last:"
+msgstr "Zmodyfikowany w ciągu:"
+
+#: dcpyapp/ui/main_window.py:383
+#: dcpyapp/ui/main_window.py:970
+#: dcpyapp/ui/main_window.py:1535
+msgid "Move"
+msgstr "Przenieś"
+
+msgid "Move selected files"
+msgstr "Przenieś zaznaczone pliki"
+
+msgid "Move tab to left"
+msgstr "Przesuń kartę w lewo"
+
+msgid "Move tab to other panel"
+msgstr "Przenieś kartę do drugiego panelu"
+
+msgid "Move tab to right"
+msgstr "Przesuń kartę w prawo"
+
+msgid "Move without confirmation"
+msgstr "Przenieś bez potwierdzenia"
+
+#: dcpyapp/ui/main_window.py:443
+msgid "Multi-&Rename Tool"
+msgstr "Narzędzie do wielokrotnej &zmiany nazwy"
+
+msgid "Multi-Rename"
+msgstr "Masowe zmienianie nazw"
+
+#: dcpyapp/ui/multi_rename.py:29
+#: dcpyapp/ui/multi_rename.py:311
+msgid "Multi-Rename Tool"
+msgstr "Wielokrotna zmiana nazwy"
+
+msgid "Multi-rename tool"
+msgstr "Narzędzie wielokrotnej zmiany nazw"
+
+#: dcpyapp/core/fs_model.py:50
+#: dcpyapp/ui/options/page_plugins.py:90
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "Natural (numeric) sorting"
+msgstr "Naturalne (numeryczne) sortowanie"
+
+msgid "Navigate up"
+msgstr "Przejdź w górę"
+
+msgid "Navigation History"
+msgstr "Historia nawigacji"
+
+#: dcpyapp/ui/main_window.py:759
+msgid "Network &Disconnect"
+msgstr "&Rozłącz sieć"
+
+msgid "Network Disconnect"
+msgstr "Odłącz dysk sieciowy"
+
+msgid "Network VFS"
+msgstr "Sieciowy VFS"
+
+msgid "Network connect (general)"
+msgstr "Połączenie sieciowe (ogólne)"
+
+msgid "Network disconnect (general)"
+msgstr "Rozłączenie sieciowe (ogólne)"
+
+msgid "Network disconnect is not yet implemented."
+msgstr "Odłączanie sieci nie zostało jeszcze zaimplementowane."
+
+msgid "Network drive mapping is not yet implemented on this platform."
+msgstr ""
+"Mapowanie dysków sieciowych nie jest jeszcze obsługiwane na tej "
+"platformie."
+
+msgid "New Directory"
+msgstr "Nowy katalog"
+
+msgid "New File"
+msgstr "Nowy plik"
+
+msgid "New Name"
+msgstr "Nowa nazwa"
+
+msgid "New files position:"
+msgstr "Pozycja nowych plików:"
+
+msgid "New tab"
+msgstr "Nowa karta"
+
+#: dcpyapp/ui/image_viewer.py:117
+#: dcpyapp/ui/image_viewer.py:355
+msgid "Next"
+msgstr "Następny"
+
+msgid "Next tab"
+msgstr "Następna karta"
+
+msgid "Next →"
+msgstr "Dalej →"
+
+msgid "No VFS plugins available"
+msgstr "Brak dostępnych wtyczek VFS"
+
+msgid "No active search dialogs."
+msgstr "Brak aktywnych okien wyszukiwania."
+
+msgid "No change"
+msgstr "Bez zmian"
+
+msgid "No differences"
+msgstr "Brak różnic"
+
+msgid "No differences found"
+msgstr "Brak różnic"
+
+msgid "No directories to calculate"
+msgstr "Brak katalogów do obliczenia"
+
+msgid "No matching split parts found."
+msgstr "Nie znaleziono pasujących części."
+
+msgid "No results found."
+msgstr "Nie znaleziono wyników."
+
+msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
+msgstr ""
+"Nie znaleziono zapisanych zestawów kart. Najpierw użyj Karty > Z"
+"apisz ulubione karty."
+
+msgid "No sorting"
+msgstr "Bez sortowania"
+
+msgid "Normal (Deflated)"
+msgstr "Normalny (skompresowany)"
+
+msgid "Not Available"
+msgstr "Niedostępne"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Octal Mode:"
+msgstr "Tryb ósemkowy:"
+
+msgid "Old Name"
+msgstr "Stara nazwa"
+
+#: dcpyapp/ui/main_window.py:783
+msgid "Open &Folder in a New Tab"
+msgstr "Otwórz &katalog w nowej zakładce"
+
+msgid "Open Checksum File"
+msgstr "Otwórz plik sumy kontrolnej"
+
+msgid "Open Toolbar File"
+msgstr "Otwórz plik paska"
+
+msgid "Open drive"
+msgstr "Otwórz dysk"
+
+msgid "Open file/folder"
+msgstr "Otwórz plik/folder"
+
+msgid "Open path from history"
+msgstr "Otwórz ścieżkę z historii"
+
+msgid "Operation"
+msgstr "Operacja"
+
+msgid "Operation Failed"
+msgstr "Operacja nie powiodła się"
+
+msgid "Operation failed."
+msgstr "Operacja nie powiodła się."
+
+msgid "Operation stopped by user."
+msgstr "Operacja zatrzymana przez użytkownika."
+
+msgid "Operation stopped."
+msgstr "Operacja zatrzymana."
+
+msgid "Operations & Confirmations"
+msgstr "Operacje i potwierdzenia"
+
+msgid "Operations Viewer"
+msgstr "Podgląd operacji"
+
+#: dcpyapp/ui/properties_dlg.py:106
+#: dcpyapp/ui/properties_dlg.py:227
+msgid "Others"
+msgstr "Inne"
+
+msgid "Output Destination:"
+msgstr "Cel wyjścia:"
+
+msgid "Overwrite"
+msgstr "Nadpisz"
+
+msgid "Overwrite All"
+msgstr "Nadpisz wszystko"
+
+msgid "Overwrite on extract by default"
+msgstr "Domyślnie nadpisz przy rozpakowywaniu"
+
+#: dcpyapp/ui/properties_dlg.py:84
+#: dcpyapp/ui/properties_dlg.py:225
+#: dcpyapp/core/fs_model.py:55
+msgid "Owner"
+msgstr "Właściciel"
+
+msgid "Pack Files"
+msgstr "Spakuj pliki"
+
+msgid "Pack files into archive"
+msgstr "Spakuj pliki do archiwum"
+
+#: dcpyapp/ui/options/page_packer.py:18
+msgid "Packer"
+msgstr "Paker"
+
+msgid "Packing files..."
+msgstr "Pakowanie plików..."
+
+#: dcpyapp/ui/options/page_viewer.py:142
+#: dcpyapp/ui/options/page_editor.py:109
+msgid "Parameters:"
+msgstr "Parametry:"
+
+#: dcpyapp/ui/options/page_plugins.py:90
+msgid "Path"
+msgstr "Ścieżka"
+
+msgid "Path already in bookmarks."
+msgstr "Ścieżka już istnieje w ulubionych."
+
+msgid "Path relative to:"
+msgstr "Ścieżka względem:"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Paused."
+msgstr "Wstrzymano."
+
+msgid "Permissions"
+msgstr "Uprawnienia"
+
+msgid "Permissions (UNIX)"
+msgstr "Uprawnienia (UNIX)"
+
+msgid "Please select files to rename first."
+msgstr "Proszę najpierw wybrać pliki do zmiany nazwy."
+
+#: dcpyapp/ui/options/page_plugins.py:17
+msgid "Plugins"
+msgstr "Wtyczki"
+
+msgid "Plugins configuration"
+msgstr "Konfiguracja wtyczek"
+
+msgid "Preferences"
+msgstr "Preferencje"
+
+msgid "Preferences..."
+msgstr "Preferencje..."
+
+msgid "Prev"
+msgstr "Wstecz"
+
+msgid "Preview Contents:"
+msgstr "Podgląd zawartości:"
+
+msgid "Previous tab"
+msgstr "Poprzednia karta"
+
+msgid "Priority"
+msgstr "Priorytet"
+
+msgid "Processing: %s"
+msgstr "Przetwarzanie: %s"
+
+msgid "Program path:"
+msgstr "Ścieżka programu:"
+
+msgid "Programs"
+msgstr "Programy"
+
+msgid "Properties - %s"
+msgstr "Właściwości - %s"
+
+msgid "Properties / attributes"
+msgstr "Właściwości / atrybuty"
+
+msgid "Quick FTP connect"
+msgstr "Szybkie połączenie FTP"
+
+msgid "Quick Filter"
+msgstr "Szybki filtr"
+
+msgid "Quick Search"
+msgstr "Szybkie wyszukiwanie"
+
+msgid "Quick Search/Filter"
+msgstr "Szybkie wyszukiwanie/filtrowanie"
+
+#: dcpyapp/ui/options/page_hotkeys.py:141
+msgid "Quick filter"
+msgstr "Szybki filtr"
+
+msgid "Quick options"
+msgstr "Szybkie opcje"
+
+#: dcpyapp/ui/options/page_hotkeys.py:140
+msgid "Quick search"
+msgstr "Szybkie wyszukiwanie"
+
+msgid "Quick view (preview)"
+msgstr "Szybki podgląd"
+
+#: dcpyapp/ui/main_window.py:734
+msgid "Re&verse Order"
+msgstr "Od&wrotny porządek"
+
+#: dcpyapp/ui/properties_dlg.py:86
+#: dcpyapp/ui/properties_dlg.py:97
+#: dcpyapp/ui/properties_dlg.py:108
+#: dcpyapp/ui/properties_dlg.py:228
+#: dcpyapp/ui/properties_dlg.py:231
+#: dcpyapp/ui/properties_dlg.py:234
+msgid "Read"
+msgstr "Odczyt"
+
+msgid "Read-only archive VFS"
+msgstr "Archiwalny VFS tylko do odczytu"
+
+msgid "Ready"
+msgstr "Gotowe"
+
+msgid "Ready."
+msgstr "Gotowe."
+
+msgid "Reason"
+msgstr "Powód"
+
+msgid "Refresh panel"
+msgstr "Odśwież panel"
+
+msgid "Relative Path"
+msgstr "Ścieżka względna"
+
+#: dcpyapp/ui/main_window.py:852
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Załaduj ponownie ostatnio wczytane ulubione zakładki"
+
+msgid "Remove"
+msgstr "Usuń"
+
+#: dcpyapp/ui/main_window.py:399
+#: dcpyapp/ui/main_window.py:404
+msgid "Rename"
+msgstr "Zmień nazwę"
+
+msgid "Rename '%s' to:"
+msgstr "Zmień nazwę '%s' na:"
+
+msgid "Rename Errors"
+msgstr "Błędy zmiany nazwy"
+
+msgid "Rename File"
+msgstr "Zmień nazwę pliku"
+
+msgid "Rename Tab"
+msgstr "Zmień nazwę zakładki"
+
+msgid "Rename Templates"
+msgstr "Szablony zmiany nazwy"
+
+msgid "Rename selected file"
+msgstr "Zmień nazwę zaznaczonego pliku"
+
+msgid "Repeat password when packing"
+msgstr "Powtórz hasło przy pakowaniu"
+
+msgid "Replace with:"
+msgstr "Zamień na:"
+
+#: dcpyapp/ui/main_window.py:847
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Zapisz w ostatnio załadowanych ulubionych zakładkach"
+
+msgid "Reset Defaults"
+msgstr "Przywróć domyślne"
+
+msgid "Restore Selection"
+msgstr "Przywróć zaznaczenie"
+
+msgid "Restore window"
+msgstr "Przywróć okno"
+
+msgid "Resume"
+msgstr "Wznów"
+
+msgid "Resuming... Please wait."
+msgstr "Wznawianie... Proszę czekać."
+
+#: dcpyapp/ui/options/page_tabs.py:94
+msgid "Reuse existing tab when possible"
+msgstr "Użyj ponownie istniejącej zakładki, jeśli to możliwe"
+
+msgid "Reverse sort order"
+msgstr "Odwrócony porządek sortowania"
+
+msgid "Right Directory: <b>%s</b>"
+msgstr "Prawy katalog: <b>%s</b>"
+
+msgid "Right is newer"
+msgstr "Prawy jest nowszy"
+
+#: dcpyapp/ui/options/page_editor.py:116
+msgid "Right margin:"
+msgstr "Prawy margines:"
+
+msgid "Right missing"
+msgstr "Prawy brakujący"
+
+#: dcpyapp/ui/main_window.py:629
+msgid "Run &Terminal"
+msgstr "Uruchom &terminal"
+
+#: dcpyapp/ui/options/page_viewer.py:143
+#: dcpyapp/ui/options/page_editor.py:110
+msgid "Run in terminal"
+msgstr "Uruchom w terminalu"
+
+msgid "SMB VFS"
+msgstr "SMB VFS"
+
+#: dcpyapp/ui/editor.py:31
+#: dcpyapp/ui/editor.py:146
+msgid "Save"
+msgstr "Zapisz"
+
+msgid "Save Archive"
+msgstr "Zapisz archiwum"
+
+msgid "Save Checksums"
+msgstr "Zapisz sumy kontrolne"
+
+msgid "Save Favorite Tabs"
+msgstr "Zapisz ulubione karty"
+
+#: dcpyapp/ui/main_window.py:885
+msgid "Save Position"
+msgstr "Zapisz pozycję"
+
+msgid "Save Selection"
+msgstr "Zapisz zaznaczenie"
+
+msgid "Save Selection to File"
+msgstr "Zapisz zaznaczenie do pliku"
+
+msgid "Save Selection to File..."
+msgstr "Zapisz zaznaczenie do pliku..."
+
+#: dcpyapp/ui/main_window.py:890
+msgid "Save Settings"
+msgstr "Zapisz ustawienia"
+
+msgid "Save Tabs"
+msgstr "Zapisz karty"
+
+#: dcpyapp/ui/main_window.py:825
+#: dcpyapp/ui/main_window.py:842
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Zapisz bieżące zakładki do nowych ulubionych zakładek"
+
+msgid "Save session modifications"
+msgstr "Zapisz modyfikacje sesji"
+
+msgid "Save tab"
+msgstr "Zapisz kartę"
+
+msgid "Save to File"
+msgstr "Zapisz do pliku"
+
+msgid "Saved tab sets:\n\n"
+msgstr "Zapisane zestawy kart:\n\n"
+
+msgid "Scanning: %s"
+msgstr "Skanowanie: %s"
+
+#: dcpyapp/ui/viewer.py:103
+#: dcpyapp/ui/editor.py:116
+msgid "Search"
+msgstr "Wyszukaj"
+
+msgid "Search Configuration"
+msgstr "Konfiguracja wyszukiwania"
+
+msgid "Search configuration is available via the search dialog options."
+msgstr ""
+"Konfiguracja wyszukiwania jest dostępna w opcjach okna wyszukiwa"
+"nia."
+
+msgid "Search finished. %d %s found."
+msgstr "Wyszukiwanie zakończone. Znaleziono %d %s."
+
+msgid "Search for files"
+msgstr "Wyszukaj pliki"
+
+msgid "Search for text:"
+msgstr "Szukaj tekstu:"
+
+msgid "Search in directory:"
+msgstr "Szukaj w katalogu:"
+
+msgid "Search in files"
+msgstr "Szukaj w plikach"
+
+msgid "Search stopped. %d %s found."
+msgstr "Wyszukiwanie zatrzymane. Znaleziono %d %s."
+
+msgid "Search:"
+msgstr "Szukaj:"
+
+msgid "Secure Delete (Wipe)..."
+msgstr "Bezpieczne usuwanie..."
+
+msgid "Securely delete (wipe)"
+msgstr "Bezpieczne usuwanie (czyszczenie)"
+
+#: dcpyapp/ui/main_window.py:498
+msgid "Select All"
+msgstr "Zaznacz wszystko"
+
+msgid "Select All with Same &Name"
+msgstr "Zaznacz wszystko o tej samej &nazwie"
+
+msgid "Select All with Same Name and E&xtension"
+msgstr "Zaznacz wszystko o tej samej nazwie i &rozszerzeniu"
+
+msgid "Select Archive"
+msgstr "Wybierz archiwum"
+
+msgid "Select Combined Destination"
+msgstr "Wybierz cel połączenia"
+
+msgid "Select Destination Directory"
+msgstr "Wybierz katalog docelowy"
+
+msgid "Select Group"
+msgstr "Wybierz grupę"
+
+msgid "Select Group (Wildcard)..."
+msgstr "Wybierz grupę (wzorzec)..."
+
+msgid "Select Input File"
+msgstr "Wybierz plik wejściowy"
+
+msgid "Select Matching Extension"
+msgstr "Wybierz pasujące rozszerzenie"
+
+msgid "Select Output Directory"
+msgstr "Wybierz katalog wyjściowy"
+
+msgid "Select Search Start Directory"
+msgstr "Wybierz katalog rozpoczęcia wyszukiwania"
+
+msgid "Select all"
+msgstr "Zaznacz wszystko"
+
+msgid "Select executable"
+msgstr "Wybierz plik wykonywalny"
+
+msgid "Select program"
+msgstr "Wybierz program"
+
+msgid "Select tab set:"
+msgstr "Wybierz zestaw kart:"
+
+msgid "Set file date/time"
+msgstr "Ustaw datę/czas pliku"
+
+#: dcpyapp/ui/checksum_dlg.py:80
+#: dcpyapp/ui/checksum_dlg.py:257
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Settings saved"
+msgstr "Ustawienia zapisane"
+
+#: dcpyapp/ui/main_window.py:646
+msgid "Sho&w Occupied Space"
+msgstr "Po&każ zajęte miejsce"
+
+msgid "Shortcut"
+msgstr "Skrót"
+
+msgid "Shortcut Conflict"
+msgstr "Konflikt skrótów"
+
+msgid "Shortcut:"
+msgstr "Skrót:"
+
+#: dcpyapp/ui/main_window.py:428
+msgid "Show &File Properties"
+msgstr "Pokaż właściwości &pliku"
+
+#: dcpyapp/ui/main_window.py:691
+msgid "Show &Hidden/System Files"
+msgstr "Pokaż pliki &ukryte/systemowe"
+
+msgid "Show &Toolbar"
+msgstr "Pokaż pasek &narzędzi"
+
+msgid "Show asterisk (*) for locked tabs"
+msgstr "Pokaż gwiazdkę (*) dla zablokowanych zakładek"
+
+msgid "Show caret"
+msgstr "Pokaż kursor"
+
+msgid "Show changelog"
+msgstr "Pokaż dziennik zmian"
+
+msgid "Show directory history"
+msgstr "Pokaż historię katalogów"
+
+msgid "Show directory hotlist"
+msgstr "Pokaż listę ulubionych katalogów"
+
+msgid "Show drive list"
+msgstr "Pokaż listę dysków"
+
+msgid "Show file and directory icons"
+msgstr "Pokaż ikony plików i katalogów"
+
+msgid "Show hidden files and folders"
+msgstr "Pokaż ukryte pliki i foldery"
+
+msgid "Show log window"
+msgstr "Pokaż okno logu"
+
+msgid "Show only valid environment variables"
+msgstr "Pokaż tylko prawidłowe zmienne środowiskowe"
+
+msgid "Show operations log"
+msgstr "Pokaż log operacji"
+
+msgid "Show path in hotlist popup"
+msgstr "Pokaż ścieżkę w popupie zakładek"
+
+msgid "Show system info"
+msgstr "Pokaż informacje o systemie"
+
+msgid "Show transparency"
+msgstr "Pokaż przezroczystość"
+
+#: dcpyapp/core/fs_model.py:52
+msgid "Size"
+msgstr "Wielkość"
+
+#: dcpyapp/ui/properties_dlg.py:57
+#: dcpyapp/ui/properties_dlg.py:220
+msgid "Size:"
+msgstr "Rozmiar:"
+
+msgid "Skip"
+msgstr "Pomiń"
+
+msgid "Skip All"
+msgstr "Pomiń wszystko"
+
+#: dcpyapp/ui/main_window.py:728
+msgid "Sort by &Attributes"
+msgstr "Sortuj wg &Atrybutów"
+
+#: dcpyapp/ui/main_window.py:723
+msgid "Sort by &Date"
+msgstr "Sortuj wg &Daty"
+
+#: dcpyapp/ui/main_window.py:713
+msgid "Sort by &Extension"
+msgstr "Sortuj wg &Rozszerzenia"
+
+#: dcpyapp/ui/main_window.py:708
+msgid "Sort by &Name"
+msgstr "Sortuj wg &Nazwy"
+
+#: dcpyapp/ui/main_window.py:718
+msgid "Sort by &Size"
+msgstr "Sortuj wg &Wielkości"
+
+msgid "Sort by attributes"
+msgstr "Sortuj według atrybutów"
+
+msgid "Sort by content"
+msgstr "Sortuj według zawartości"
+
+msgid "Sort by date"
+msgstr "Sortuj według daty"
+
+msgid "Sort by extension"
+msgstr "Sortuj według rozszerzenia"
+
+msgid "Sort by name"
+msgstr "Sortuj według nazwy"
+
+msgid "Sort by size"
+msgstr "Sortuj według rozmiaru"
+
+msgid "Sort descending"
+msgstr "Sortuj malejąco"
+
+#: dcpyapp/ui/options/page_fileview.py:86
+msgid "Sorting"
+msgstr "Sortowanie"
+
+msgid "Special sorting"
+msgstr "Specjalne sortowanie"
+
+msgid "Speed: %s/s"
+msgstr "Prędkość: %s/s"
+
+msgid "Speed: --"
+msgstr "Prędkość: --"
+
+msgid "Speed: N/A"
+msgstr "Prędkość: bd."
+
+#: dcpyapp/ui/main_window.py:460
+msgid "Spl&it File..."
+msgstr "Po&dziel plik..."
+
+msgid "Split / Combine Files"
+msgstr "Dziel / Łącz pliki"
+
+msgid "Split File"
+msgstr "Podziel plik"
+
+msgid "Split Settings"
+msgstr "Ustawienia dzielenia"
+
+msgid "Split file"
+msgstr "Podziel plik"
+
+msgid "Splitting file..."
+msgstr "Dzielenie pliku..."
+
+msgid "Spotlight Search"
+msgstr "Wyszukiwanie Spotlight"
+
+msgid "Spotlight Search – %d result(s)"
+msgstr "Wyszukiwanie Spotlight – %d wyników"
+
+msgid "Spotlight Search..."
+msgstr "Wyszukiwanie Spotlight..."
+
+msgid "Spotlight search is only available on macOS."
+msgstr "Wyszukiwanie Spotlight jest dostępne tylko na macOS."
+
+#: dcpyapp/ui/archive_dlg.py:265
+#: dcpyapp/ui/archive_dlg.py:428
+#: dcpyapp/ui/split_link_dlg.py:224
+#: dcpyapp/ui/split_link_dlg.py:368
+msgid "Start"
+msgstr "Rozpocznij"
+
+msgid "Start At:"
+msgstr "Zacznij od:"
+
+msgid "Start Rename"
+msgstr "Rozpocznij zmianę nazwy"
+
+msgid "Start Search"
+msgstr "Rozpocznij wyszukiwanie"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Step:"
+msgstr "Krok:"
+
+msgid "Stop"
+msgstr "Zatrzymaj"
+
+msgid "Store"
+msgstr "Przechowuj"
+
+msgid "Stretch images"
+msgstr "Rozciągnij obrazy"
+
+msgid "Stretch only large images"
+msgstr "Rozciągnij tylko duże obrazy"
+
+msgid "Success"
+msgstr "Sukces"
+
+msgid "Successfully combined parts."
+msgstr "Części połączone pomyślnie."
+
+msgid "Successfully created archive: %s"
+msgstr "Archiwum utworzone pomyślnie: %s"
+
+msgid "Successfully renamed %d file."
+msgstr "Zmieniono nazwę %d plików pomyślnie."
+
+msgid "Successfully split into %d parts."
+msgstr "Podzielono na %d części pomyślnie."
+
+#: dcpyapp/ui/main_window.py:635
+msgid "Swap &Panels"
+msgstr "Zamień &panele"
+
+msgid "Swap focus between panels"
+msgstr "Przełącz fokus między panelami"
+
+#: dcpyapp/ui/main_window.py:809
+msgid "Switch to &Previous Tab"
+msgstr "Przełącz do &poprzedniej zakładki"
+
+#: dcpyapp/ui/main_window.py:804
+msgid "Switch to Nex&t Tab"
+msgstr "Przełącz do nas&tępnej zakładki"
+
+msgid "Symbolic Link"
+msgstr "Link symboliczny"
+
+#: dcpyapp/ui/main_window.py:623
+msgid "Syn&chronize dirs..."
+msgstr "Syn&chronizuj katalogi..."
+
+msgid "Sync dirs format:"
+msgstr "Format synchronizacji katalogów:"
+
+msgid "Sync target dir with source"
+msgstr "Synchronizuj katalog docelowy z źródłowym"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:275
+#: dcpyapp/ui/sync_dirs_dlg.py:418
+msgid "Synchronize"
+msgstr "Synchronizuj"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:216
+#: dcpyapp/ui/sync_dirs_dlg.py:405
+msgid "Synchronize Directories"
+msgstr "Synchronizuj katalogi"
+
+msgid "Synchronize Settings"
+msgstr "Ustawienia synchronizacji"
+
+#: dcpyapp/ui/options/page_hotkeys.py:36
+msgid "Synchronize directories"
+msgstr "Synchronizuj katalogi"
+
+msgid "Synchronized %d %s successfully."
+msgstr "Zsynchronizowano %d %s pomyślnie."
+
+msgid "Synchronizing: %s"
+msgstr "Synchronizacja: %s"
+
+msgid "Tab Appearance"
+msgstr "Wygląd zakładek"
+
+msgid "Tab Behavior"
+msgstr "Zachowanie zakładek"
+
+msgid "Tab Files (*.json)"
+msgstr "Pliki kart (*.json)"
+
+msgid "Tab position:"
+msgstr "Pozycja zakładki:"
+
+msgid "Tab size:"
+msgstr "Rozmiar zakładki:"
+
+#: dcpyapp/ui/options/page_editor.py:115
+msgid "Tab width:"
+msgstr "Szerokość tabulatora:"
+
+#: dcpyapp/ui/main_window.py:640
+msgid "Target &= Source"
+msgstr "Docelowy &= Źródłowy"
+
+msgid "Target = source directory"
+msgstr "Katalog docelowy = źródłowy"
+
+msgid "Terminal configuration"
+msgstr "Konfiguracja terminala"
+
+msgid "Terminal:"
+msgstr "Terminal:"
+
+msgid "Test Archive"
+msgstr "Testuj archiwum"
+
+msgid "Text '%s' not found."
+msgstr "Tekst '%s' nie znaleziony."
+
+msgid "Text Files (*.txt)"
+msgstr "Pliki tekstowe (*.txt)"
+
+msgid "Text Files (*.txt);;All Files (*)"
+msgstr "Pliki tekstowe (*.txt);;Wszystkie pliki (*)"
+
+msgid ""
+"The shortcut '%s' is already assigned to '%s' in this context.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Skrót '%s' jest już przypisany do '%s' w tym kontekście.\nCzy ch"
+"cesz go nadpisać?"
+
+msgid "Thumbnails view"
+msgstr "Widok miniatur"
+
+msgid "Toggle between panels"
+msgstr "Przełącz między panelami"
+
+msgid "Toggle buttons"
+msgstr "Przełącz przyciski"
+
+msgid "Toggle case-sensitive sort"
+msgstr "Przełącz sortowanie z uwzględnieniem wielkości liter"
+
+msgid "Toggle command line"
+msgstr "Przełącz linię komend"
+
+msgid "Toggle directory tree"
+msgstr "Przełącz drzewo katalogów"
+
+msgid "Toggle drive buttons"
+msgstr "Przełącz przyciski dysków"
+
+msgid "Toggle full screen"
+msgstr "Przełącz pełny ekran"
+
+msgid "Toggle hidden files"
+msgstr "Przełącz ukryte pliki"
+
+msgid "Toggle mark all"
+msgstr "Przełącz zaznaczenie wszystkiego"
+
+msgid "Toggle menu bar"
+msgstr "Przełącz pasek menu"
+
+msgid "Toggle quick filter panel"
+msgstr "Przełącz panel szybkiego filtra"
+
+msgid "Toggle status bar"
+msgstr "Przełącz pasek stanu"
+
+msgid "Toggle tabs bar"
+msgstr "Przełącz pasek kart"
+
+msgid "Toggle toolbar"
+msgstr "Przełącz pasek narzędzi"
+
+msgid "Toolbar customization"
+msgstr "Dostosowywanie paska narzędzi"
+
+#: dcpyapp/ui/options/page_viewer.py:16
+#: dcpyapp/ui/options/page_editor.py:17
+msgid "Tools"
+msgstr "Narzędzia"
+
+#: dcpyapp/ui/main_window.py:2877
+msgid "Tree View Menu Colors"
+msgstr "Kolory menu widoku drzewa"
+
+msgid "Tree View Menus"
+msgstr "Menu widoku drzewa"
+
+msgid "Tree view"
+msgstr "Widok drzewa"
+
+msgid "Tree view menu color configuration is not yet available."
+msgstr "Konfiguracja kolorów menu widoku drzewa nie jest jeszcze dostępna."
+
+msgid "Tree view menu configuration is not yet available."
+msgstr "Konfiguracja menu widoku drzewa nie jest jeszcze dostępna."
+
+#: dcpyapp/ui/main_window.py:2674
+msgid "Type"
+msgstr "Typ"
+
+msgid "UPPERCASE"
+msgstr "WIELKIE LITERY"
+
+msgid "Unknown"
+msgstr "Nieznany"
+
+msgid "Unmark all files"
+msgstr "Odznacz wszystkie pliki"
+
+msgid "Unmark all with same extension"
+msgstr "Odznacz wszystkie z tym samym rozszerzeniem"
+
+msgid "Unmark all with same name"
+msgstr "Odznacz wszystkie o tej samej nazwie"
+
+msgid "Unmark group"
+msgstr "Odznacz grupę"
+
+msgid "Unmark group by pattern"
+msgstr "Odznacz grupę według wzorca"
+
+msgid "Unsaved Changes"
+msgstr "Niezapisane zmiany"
+
+msgid "Unselect All with Same &Name"
+msgstr "Odznacz wszystko o tej samej &nazwie"
+
+msgid "Unselect All with Same Name and E&xtension"
+msgstr "Odznacz wszystko o tej samej nazwie i &rozszerzeniu"
+
+msgid "Updated files position:"
+msgstr "Pozycja zaktualizowanych plików:"
+
+msgid "Use Regular Expressions (Regex)"
+msgstr "Użyj wyrażeń regularnych"
+
+msgid "Use System Trash when deleting"
+msgstr "Użyj kosza systemowego przy usuwaniu"
+
+msgid "Use external editor"
+msgstr "Użyj zewnętrznego edytora"
+
+msgid "Use external viewer"
+msgstr "Użyj zewnętrznej przeglądarki"
+
+msgid "VFS plugin installation is not yet implemented."
+msgstr "Instalacja wtyczek VFS nie została jeszcze zaimplementowana."
+
+msgid "Verification complete: %d passed, %d failed."
+msgstr "Weryfikacja zakończona: %d przeszło, %d nie przeszło."
+
+msgid "Verify Checksums"
+msgstr "Weryfikuj sumy kontrolne"
+
+msgid "Verify File"
+msgstr "Weryfikuj plik"
+
+#: dcpyapp/ui/options/page_hotkeys.py:32
+msgid "Verify checksum"
+msgstr "Sprawdź sumę kontrolną"
+
+msgid "Version: 1.0.0 (Beta)"
+msgstr "Wersja: 1.0.0 (Beta)"
+
+#: dcpyapp/ui/main_window.py:368
+#: dcpyapp/ui/main_window.py:953
+msgid "View"
+msgstr "Podgląd"
+
+msgid "View - %s"
+msgstr "Podgląd - %s"
+
+msgid "View file"
+msgstr "Podgląd pliku"
+
+#: dcpyapp/ui/options/page_viewer.py:15
+msgid "Viewer"
+msgstr "Lister"
+
+msgid "Viewer configuration"
+msgstr "Konfiguracja podglądu"
+
+msgid "Virtual Filesystems"
+msgstr "Wirtualne systemy plików (VFS)"
+
+msgid "Visit homepage"
+msgstr "Odwiedź stronę domową"
+
+msgid "WCX config view mode:"
+msgstr "Tryb widoku konfiguracji WCX:"
+
+msgid "Wait time before open:"
+msgstr "Czas oczekiwania przed otwarciem:"
+
+msgid "WebDAV VFS"
+msgstr "WebDAV VFS"
+
+msgid "What would you like to do?"
+msgstr "Co chcesz zrobić?"
+
+msgid "Where to add new entries:"
+msgstr "Gdzie dodawać nowe wpisy:"
+
+msgid "Window position saved"
+msgstr "Pozycja okna zapisana"
+
+msgid "Wipe Progress"
+msgstr "Postęp bezpiecznego usuwania"
+
+msgid "Word wrap"
+msgstr "Zawijanie słów"
+
+msgid "Would you like to overwrite it?"
+msgstr "Czy chcesz to nadpisać?"
+
+msgid "Wrap text"
+msgstr "Zawijaj tekst"
+
+#: dcpyapp/ui/properties_dlg.py:87
+#: dcpyapp/ui/properties_dlg.py:98
+#: dcpyapp/ui/properties_dlg.py:109
+#: dcpyapp/ui/properties_dlg.py:229
+#: dcpyapp/ui/properties_dlg.py:232
+#: dcpyapp/ui/properties_dlg.py:235
+msgid "Write"
+msgstr "Zapis"
+
+msgid "You have unsaved changes. Do you want to save them before closing?"
+msgstr "Masz niezapisane zmiany. Czy chcesz je zapisać przed zamknięciem?"
+
+msgid "[E]=Extension, [C]=Counter"
+msgstr "[E]=Rozszerzenie, [C]=Licznik"
+
+msgid ""
+"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
+", [h][m][s]=Time"
+msgstr ""
+"[N]=Nazwa, [N1-5]=Znaki 1-5, [E]=Rozszerzenie, [C]=Licznik, [Y]["
+"M][D]=Data, [h][m][s]=Czas"
+
+msgid "bzip2 path:"
+msgstr "Ścieżka bzip2:"
+
+msgid "e.g. *.txt; *.py (semicolon separated)"
+msgstr "np. *.txt; *.py (oddzielone średnikiem)"
+
+msgid "file"
+msgstr "plik"
+
+msgid "gzip path:"
+msgstr "Ścieżka gzip:"
+
+msgid "item"
+msgstr "element"
+
+msgid "lowercase"
+msgstr "małe litery"
+
+msgid "tar path:"
+msgstr "Ścieżka tar:"
+
+msgid "xz path:"
+msgstr "Ścieżka xz:"
+
+msgid "zip path:"
+msgstr "Ścieżka zip:"
+
+msgid "… and %d more"
+msgstr "… i %d więcej"
+
+msgid "← Prev"
+msgstr "← Wstecz"
+

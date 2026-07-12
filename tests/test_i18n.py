@@ -4,7 +4,7 @@ Tests for the i18n module.
 
 import pytest
 
-from dcpyapp.core.i18n import (
+from atbcmder.core.i18n import (
     tr,
     ntr,
     setup,
@@ -55,7 +55,7 @@ class TestI18n:
 
 
 def test_change_language_swaps_translation():
-    from dcpyapp.core import i18n
+    from atbcmder.core import i18n
 
     setup(language="en")
     called = []

@@ -7,8 +7,8 @@ import os
 import pytest
 from unittest.mock import MagicMock, patch, mock_open
 
-from dcpyapp.vfs.base_network import VFSURL
-from dcpyapp.vfs.ftp_vfs import FTPVFS
+from atbcmder.vfs.base_network import VFSURL
+from atbcmder.vfs.ftp_vfs import FTPVFS
 
 
 @pytest.fixture

@@ -1,6 +1,6 @@
 import sys
 
-with open("dcpyapp/ui/main_window.py", "r") as f:
+with open("src/atbcmder/ui/main_window.py", "r") as f:
     content = f.read()
 
 old_delete = """        if self._cfg.get("operations", "confirm_delete", default=True):
@@ -46,5 +46,5 @@ new_rename = """        msg = QMessageBox(self)
 
 content = content.replace(old_rename, new_rename)
 
-with open("dcpyapp/ui/main_window.py", "w") as f:
+with open("src/atbcmder/ui/main_window.py", "w") as f:
     f.write(content)

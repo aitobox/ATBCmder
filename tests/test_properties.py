@@ -1,6 +1,6 @@
 import os
 import stat
-from dcpyapp.ui.properties_dlg import PropertiesDialog
+from atbcmder.ui.properties_dlg import PropertiesDialog
 from PySide6.QtWidgets import QApplication
 
 def test_properties_chmod(tmp_path):

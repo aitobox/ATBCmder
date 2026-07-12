@@ -1,6 +1,6 @@
 import sys
 
-with open("dcpyapp/core/fs_model.py", "r") as f:
+with open("src/atbcmder/core/fs_model.py", "r") as f:
     content = f.read()
 
 # Add _cancelled to DirectoryLoader
@@ -51,5 +51,5 @@ new_load = """    def _load_directory(self) -> None:
             self._loader.wait()"""
 content = content.replace(old_load, new_load)
 
-with open("dcpyapp/core/fs_model.py", "w") as f:
+with open("src/atbcmder/core/fs_model.py", "w") as f:
     f.write(content)

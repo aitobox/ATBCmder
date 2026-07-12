@@ -1,0 +1,1240 @@
+"""
+File system model - represents files and directories.
+Provides a QAbstractTableModel backed by os.scandir for speed.
+"""
+from __future__ import annotations
+
+import logging
+import os
+import stat
+import time
+import datetime
+import weakref
+from pathlib import Path
+from typing import Optional
+
+from PySide6.QtCore import (
+    Qt, QAbstractTableModel, QModelIndex, QFileSystemWatcher,
+    Signal, QThread, QObject, QMutex, QMutexLocker, QTimer
+)
+from PySide6.QtGui import QIcon, QColor
+from PySide6.QtWidgets import QApplication
+
+from .config import Config
+from .navigation_history import NavigationHistory
+
+logger = logging.getLogger(__name__)
+
+# ---------------------------------------------------------------------------
+# Column definitions
+# ---------------------------------------------------------------------------
+COLUMNS = {
+    "name":        (0, "Name"),
+    "ext":         (1, "Ext"),
+    "size":        (2, "Size"),
+    "modified":    (3, "Modified"),
+    "permissions": (4, "Permissions"),
+    "owner":       (5, "Owner"),
+}
+COL_IDX = {name: info[0] for name, info in COLUMNS.items()}
+_COL_KEYS = [info[1] for info in sorted(COLUMNS.values(), key=lambda x: x[0])]  # untranslated source keys
+NUM_COLS = len(COLUMNS)
+
+
+def _col_names() -> list[str]:
+    """Return translatable column header labels for the current language."""
+    from .i18n import tr
+    # Translate each column header explicitly (literal msgids) so the
+    # extractor can collect them and live re-translation picks them up.
+    return [
+        tr("Name"),
+        tr("Ext"),
+        tr("Size"),
+        tr("Modified"),
+        tr("Permissions"),
+        tr("Owner"),
+    ]
+
+
+class FileEntry:
+    """Lightweight representation of a single filesystem entry."""
+
+    __slots__ = (
+        "name", "path", "is_dir", "is_link", "is_hidden",
+        "size", "mtime", "mode", "owner", "_pinyin", "_pinyin_full"
+    )
+
+    def __init__(self, entry: os.DirEntry | None = None, filepath: str | None = None, display_name: str | None = None) -> None:
+        self._pinyin = None
+        self._pinyin_full = None
+        if entry is not None:
+            self.name = entry.name
+            self.path = entry.path
+            self.is_link = entry.is_symlink()
+            self.is_hidden = entry.name.startswith(".")
+            try:
+                self.is_dir = entry.is_dir(follow_symlinks=True)
+                st = entry.stat(follow_symlinks=False)
+                self.size = -1 if self.is_dir else st.st_size
+                self.mtime = st.st_mtime
+                self.mode = st.st_mode
+                self.owner = _get_owner(st.st_uid)
+            except OSError:
+                self.is_dir = entry.is_dir(follow_symlinks=False)
+                self.size = -1 if self.is_dir else 0
+                self.mtime = 0.0
+                self.mode = 0
+                self.owner = ""
+        else:
+            assert filepath is not None
+            self.path = filepath
+            self.name = display_name if display_name is not None else os.path.basename(filepath)
+            self.is_hidden = os.path.basename(filepath).startswith(".")
+            try:
+                self.is_link = os.path.islink(filepath)
+                self.is_dir = os.path.isdir(filepath)
+                st = os.lstat(filepath)
+                self.size = -1 if self.is_dir else st.st_size
+                self.mtime = st.st_mtime
+                self.mode = st.st_mode
+                self.owner = _get_owner(st.st_uid)
+            except OSError:
+                self.is_link = False
+                self.is_dir = os.path.isdir(filepath)
+                self.size = -1 if self.is_dir else 0
+                self.mtime = 0.0
+                self.mode = 0
+                self.owner = ""
+
+    @classmethod
+    def virtual(cls, name: str, is_dir: bool = False, size: int = 0,
+                mtime: float = 0.0, path: str = "") -> FileEntry:
+        entry = cls.__new__(cls)
+        entry.name = name
+        entry.path = path or name
+        entry.is_dir = is_dir
+        entry.is_link = False
+        entry.is_hidden = name.startswith(".")
+        entry.size = size
+        entry.mtime = mtime
+        entry.mode = 0
+        entry.owner = ""
+        entry._pinyin = None
+        entry._pinyin_full = None
+        return entry
+
+    @property
+    def ext(self) -> str:
+        if self.is_dir:
+            return ""
+        _, ext = os.path.splitext(self.name)
+        return ext.lstrip(".").lower()
+
+    @property
+    def size_str(self) -> str:
+        if self.is_dir and self.size == -1:
+            return "<DIR>"
+        if self.size == -2:
+            return "⏳..."
+        return _format_size(self.size)
+
+    @property
+    def mtime_str(self) -> str:
+        if self.mtime == 0:
+            return ""
+        fmt = Config().get("view", "date_format", default="%Y-%m-%d %H:%M")
+        return datetime.datetime.fromtimestamp(self.mtime).strftime(fmt)
+
+    @property
+    def pinyin_initials(self) -> str:
+        if self._pinyin is None:
+            try:
+                from pypinyin import lazy_pinyin, Style
+                self._pinyin = "".join(lazy_pinyin(self.name, style=Style.FIRST_LETTER)).lower()
+            except ImportError:
+                self._pinyin = self.name.lower()
+        return self._pinyin
+
+    @property
+    def pinyin_full(self) -> str:
+        if self._pinyin_full is None:
+            try:
+                from pypinyin import lazy_pinyin
+                self._pinyin_full = "".join(lazy_pinyin(self.name)).lower()
+            except ImportError:
+                self._pinyin_full = self.name.lower()
+        return self._pinyin_full
+
+    @property
+    def perm_str(self) -> str:
+
+        return stat.filemode(self.mode) if self.mode else "----------"
+
+
+class DirectoryLoader(QThread):
+    """Background thread for loading directory contents."""
+
+    loaded = Signal(list, str)   # entries, path
+    error = Signal(str, str)     # message, path
+
+    def __init__(self, path: str, show_hidden: bool, flat_view: bool = False) -> None:
+        super().__init__()
+        self._path = path
+        self._show_hidden = show_hidden
+        self._flat_view = flat_view
+        self._cancelled = False
+        
+    def cancel(self):
+        self._cancelled = True
+
+    def run(self) -> None:
+        if self._path.startswith("vfs://"):
+            self._load_vfs()
+            return
+        if self._path.startswith("smb://"):
+            entries = self._load_network_vfs()
+            self.loaded.emit(entries, self._path)
+            return
+        entries: list[FileEntry] = []
+        try:
+            if self._flat_view:
+                limit = 5000
+                count = 0
+                for root, dirs, files in os.walk(self._path):
+                    # Filter out hidden directories if show_hidden is False
+                    if not self._show_hidden:
+                        dirs[:] = [d for d in dirs if not d.startswith(".")]
+                    
+                    for filename in files:
+                        if self._cancelled: return
+                        if not self._show_hidden and filename.startswith("."):
+                            continue
+                        filepath = os.path.join(root, filename)
+                        rel_path = os.path.relpath(filepath, self._path)
+                        fe = FileEntry(filepath=filepath, display_name=rel_path)
+                        entries.append(fe)
+                        count += 1
+                        if count >= limit:
+                            break
+                    if count >= limit:
+                        break
+            else:
+                for entry in os.scandir(self._path):
+                    if self._cancelled: return
+                    fe = FileEntry(entry)
+                    if not self._show_hidden and fe.is_hidden:
+                        continue
+                    entries.append(fe)
+        except PermissionError as e:
+            self.error.emit(str(e), self._path)
+            return
+        except OSError as e:
+            self.error.emit(str(e), self._path)
+            return
+
+        # Sort: dirs first, then by name
+        entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
+
+        # Add ".." at the top if not root and not flat view
+        if not self._flat_view:
+            parent = os.path.dirname(self._path)
+            if parent != self._path:
+                try:
+                    fe = FileEntry(filepath=parent, display_name="..")
+                    entries.insert(0, fe)
+                except Exception:
+                    pass
+
+        self.loaded.emit(entries, self._path)
+
+    # ---------------------------------------------------------------------------
+    # Network VFS helpers
+    # ---------------------------------------------------------------------------
+
+    @classmethod
+    def _is_network_vfs_uri(cls, path: str) -> bool:
+        """Return True if *path* is a vfs:// URI whose embedded scheme is a network protocol.
+
+        A network VFS URI looks like ``vfs://<scheme>://<host>/...`` where
+        <scheme> is NOT a local archive path.  We detect this by checking
+        whether the part after the outer ``vfs://`` contains another ``://``
+        (i.e. an embedded scheme), in which case we consult the VFS driver
+        registry rather than the archive driver layer.
+        """
+        if not path.startswith("vfs://"):
+            return False
+        rest = path[6:]  # strip leading "vfs://"
+        return "://" in rest
+
+    def _load_network_vfs(self) -> list[FileEntry]:
+        """List a network VFS path; returns a (possibly empty) list of FileEntry.
+
+        Handles both:
+        - ``vfs://<scheme>://...`` paths (all network protocols)
+        - ``smb://...`` paths (bare SMB without outer vfs:// wrapper)
+        """
+        from atbcmder.vfs.session_cache import VFSSessionCache
+        from atbcmder.vfs.base_network import parse_vfs_url
+
+        path = self._path
+        # Normalise bare smb:// → vfs://smb://
+        if path.startswith("smb://"):
+            vfs_uri = "vfs://" + path
+        else:
+            vfs_uri = path
+            
+        import dataclasses
+        import logging
+
+        logger = logging.getLogger(__name__)
+
+        driver = VFSSessionCache.get_or_connect(vfs_uri)
+        if not driver:
+            self.error.emit(f"DirectoryLoader: no driver for '{vfs_uri}'", vfs_uri)
+            return []
+
+        url_obj = parse_vfs_url(vfs_uri)
+        remote_path = url_obj.path if url_obj else ""
+
+        try:
+            remote_entries = driver.listdir(remote_path)
+        except Exception as exc:
+            logger.error("DirectoryLoader: listdir(%r) failed: %s", remote_path, exc)
+            return []
+
+        entries: list[FileEntry] = []
+        for rentry in remote_entries:
+            if url_obj:
+                new_url = dataclasses.replace(url_obj, path=rentry.path)
+                full_path = new_url.uri
+            else:
+                full_path = rentry.path
+                
+            fe = FileEntry.virtual(
+                name=rentry.name,
+                path=full_path,
+                is_dir=rentry.is_dir,
+                size=rentry.size if rentry.size >= 0 else 0,
+                mtime=rentry.mtime or 0.0,
+            )
+            entries.append(fe)
+
+        entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
+        return entries
+
+    # ---------------------------------------------------------------------------
+    # Archive VFS
+    # ---------------------------------------------------------------------------
+
+    def _load_vfs(self) -> None:
+        # If the URI embeds another scheme (network VFS), delegate before
+        # attempting archive-file discovery.
+        if self._is_network_vfs_uri(self._path):
+            entries = self._load_network_vfs()
+            self.loaded.emit(entries, self._path)
+            return
+
+        from atbcmder.core.archive_drivers import get_driver
+        import os
+
+        path_without_scheme = self._path[6:]
+        parts = path_without_scheme.split('/')
+        archive_path = ""
+        internal_path = ""
+        for i in range(1, len(parts)):
+            candidate = '/'.join(parts[:i])
+            if os.path.isfile(candidate):
+                archive_path = candidate
+                internal_path = '/'.join(parts[i:])
+                break
+
+        if not archive_path:
+            self.error.emit(f"Invalid VFS path: {self._path}", self._path)
+            return
+
+        try:
+            driver_class = get_driver(archive_path)
+            driver = driver_class(archive_path, 'r')
+            members = driver.get_members()
+            driver.close()
+
+            entries: list[FileEntry] = []
+
+            entries.append(FileEntry.virtual("..", is_dir=True,
+                path=f"vfs://{archive_path}/"))
+
+            prefix = internal_path.lstrip('/')
+            if prefix and not prefix.endswith('/'):
+                prefix += '/'
+
+            seen_names = set()
+            for m in members:
+                if m.name.startswith(prefix) and m.name != prefix:
+                    rel_name = m.name[len(prefix):]
+                    name_parts = rel_name.split('/')
+                    child_name = name_parts[0]
+                    is_dir = len(name_parts) > 1 or m.is_dir
+
+                    if child_name not in seen_names and child_name:
+                        seen_names.add(child_name)
+                        vfs_entry_path = (f"vfs://{archive_path}/{prefix}{child_name}"
+                                          if prefix else f"vfs://{archive_path}/{child_name}")
+                        entry = FileEntry.virtual(
+                            name=child_name,
+                            is_dir=is_dir,
+                            size=0 if is_dir else m.size,
+                            path=vfs_entry_path,
+                        )
+                        entries.append(entry)
+
+            entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
+            self.loaded.emit(entries, self._path)
+        except Exception as e:
+            self.error.emit(str(e), self._path)
+
+
+class FileSystemModel(QAbstractTableModel):
+    """
+    Table model that displays the contents of a single directory.
+    Supports sorting, filtering, and background reloading.
+    """
+
+    path_changed = Signal(str)
+    status_changed = Signal(str)
+    load_error = Signal(str)
+    selection_changed = Signal(int, int)  # selected_count, total_count
+    cursor_restored = Signal(int)         # new_row
+
+    def __init__(self, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._cfg = Config()
+        self._path: str = ""
+        self._all_entries: list[FileEntry] = []
+        self._entries: list[FileEntry] = []
+        self._filter_text: str = ""
+        self._selected: set[int] = set()   # row indices
+        self._loader: DirectoryLoader | None = None
+        self._loader_token: int = 0        # incremented on every new load
+        self._loading = False
+        self._flat_view = False
+        self._active_row = -1
+        self._sort_col = 0  # name
+        self._sort_order = Qt.SortOrder.AscendingOrder
+        self._history: list[str] = []
+        self._history_pos: int = -1
+        self._nav_history = NavigationHistory(max_size=20)
+        self._watcher = QFileSystemWatcher(self)
+        self._watcher.directoryChanged.connect(self._on_dir_changed)
+        self._thumbnail_mode = False
+        self._thumb_mgr = None  # lazy-init ThumbnailManager
+        self._calc_in_progress = False  # suppress watcher refreshes during dir-size calc
+        self._is_navigation = True        # True for navigate_to, False for watcher refresh
+        self._is_editing = False
+        # Debounce timer: coalesce rapid watcher events (e.g. while scrolling)
+        self._refresh_timer = QTimer(self)
+        self._refresh_timer.setSingleShot(True)
+        self._refresh_timer.setInterval(400)   # ms
+        self._refresh_timer.timeout.connect(self._do_refresh)
+        
+        self._orphaned_loaders: list[DirectoryLoader] = []
+
+    # ------------------------------------------------------------------
+    # Qt model interface
+    # ------------------------------------------------------------------
+
+    def shutdown(self) -> None:
+        """Cancel and wait for all background loaders to prevent QThread destroyed while running."""
+        try:
+            self._watcher.directoryChanged.disconnect(self._on_dir_changed)
+        except (TypeError, RuntimeError):
+            pass
+            
+        if self._loader and self._loader.isRunning():
+            self._loader.cancel()
+            self._loader.wait()
+            
+        for loader in self._orphaned_loaders:
+            if loader.isRunning():
+                loader.cancel()
+                loader.wait()
+        self._orphaned_loaders.clear()
+
+    def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+        return len(self._entries)
+
+    def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+        return NUM_COLS
+
+    def headerData(self, section: int, orientation: Qt.Orientation,
+                   role: int = Qt.ItemDataRole.DisplayRole) -> object:
+        if role == Qt.ItemDataRole.DisplayRole and orientation == Qt.Orientation.Horizontal:
+            names = _col_names()
+            if 0 <= section < len(names):
+                return names[section]
+        return None
+
+    def match(self, start: QModelIndex, role: int, value: object, hits: int = 1, flags: Qt.MatchFlag = Qt.MatchFlag.MatchStartsWith | Qt.MatchFlag.MatchWrap) -> list[QModelIndex]:
+        if role == Qt.ItemDataRole.DisplayRole and isinstance(value, str):
+            text = value.lower()
+            results = []
+            start_row = start.row()
+            total_rows = self.rowCount()
+            if total_rows == 0:
+                return []
+                
+            for i in range(total_rows):
+                row = (start_row + i) % total_rows
+                if not (flags & Qt.MatchFlag.MatchWrap) and start_row + i >= total_rows:
+                    break
+                    
+                entry = self.entry_at(row)
+                if not entry:
+                    continue
+                
+                matched = False
+                name_l = entry.name.lower()
+                pinyin_l = entry.pinyin_initials
+                
+                if flags & Qt.MatchFlag.MatchStartsWith:
+                    matched = name_l.startswith(text) or pinyin_l.startswith(text)
+                elif flags & Qt.MatchFlag.MatchContains:
+                    matched = (text in name_l) or (text in pinyin_l)
+                elif flags & Qt.MatchFlag.MatchExactly:
+                    matched = (name_l == text) or (pinyin_l == text)
+                else:
+                    # fallback to startsWith if nothing specified
+                    matched = name_l.startswith(text) or pinyin_l.startswith(text)
+                    
+                if matched:
+                    results.append(self.index(row, start.column()))
+                    if len(results) >= hits and hits != -1:
+                        break
+                        
+            if results:
+                return results
+                
+        return super().match(start, role, value, hits, flags)
+
+    def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> object:
+        if not index.isValid():
+            return None
+        row, col = index.row(), index.column()
+        if row >= len(self._entries):
+            return None
+        entry = self._entries[row]
+
+        if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.EditRole):
+            return self._cell_text(entry, col)
+
+        if role == Qt.ItemDataRole.DecorationRole and col == 0:
+            if self._thumbnail_mode:
+                thumb = _thumbnail_for_entry(entry)
+                if thumb is not None:
+                    return thumb
+            return _icon_for_entry(entry)
+
+        if role == Qt.ItemDataRole.ForegroundRole:
+            if row in self._selected:
+                return QColor("#FFFFFF")
+            if entry.is_link:
+                return QColor("#E74C3C" if entry.is_dir else "#2980B9")
+            if entry.is_dir:
+                return QColor("#2C3E50")
+            return QColor("#555555")
+
+        if role == Qt.ItemDataRole.BackgroundRole:
+            is_sel = row in self._selected
+            is_act = row == self._active_row
+            if is_sel and is_act:
+                return QColor("#E67E22")  # Active selected: bright orange
+            elif is_sel:
+                return QColor("#D35400")  # Selected: orange
+            elif is_act:
+                return QColor("#EAEDED")  # Active focused: light gray
+            return None
+
+        if role == Qt.ItemDataRole.TextAlignmentRole:
+            if col == COL_IDX.get("size", 2):
+                return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            return int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+
+        if role == Qt.ItemDataRole.UserRole:
+            return entry
+
+        return None
+
+    def flags(self, index: QModelIndex) -> Qt.ItemFlag:
+        default_flags = super().flags(index)
+        if not index.isValid():
+            return default_flags
+        row, col = index.row(), index.column()
+        if row < len(self._entries):
+            entry = self._entries[row]
+            if col == COL_IDX.get("name", 0) and entry.name != "..":
+                return default_flags | Qt.ItemFlag.ItemIsEditable
+        return default_flags
+
+    def setData(self, index: QModelIndex, value: object, role: int = Qt.ItemDataRole.EditRole) -> bool:
+        if role == Qt.ItemDataRole.EditRole and index.isValid():
+            row, col = index.row(), index.column()
+            if col == COL_IDX.get("name", 0) and row < len(self._entries):
+                entry = self._entries[row]
+                if entry.name == "..":
+                    return False
+                new_name = str(value).strip()
+                if new_name and new_name != entry.name:
+                    import os
+                    from .file_ops import rename_file
+                    new_path = os.path.join(self._path, new_name)
+                    res = rename_file(entry.path, new_path)
+                    if res.success:
+                        entry.name = new_name
+                        entry.path = new_path
+                        self.dataChanged.emit(index, index)
+                        return True
+                    else:
+                        from PySide6.QtWidgets import QMessageBox
+                        QMessageBox.critical(None, "Error", res.message)
+                        return False
+        return False
+
+    def sort(self, column: int, order: Qt.SortOrder = Qt.SortOrder.AscendingOrder) -> None:
+        self._sort_col = column
+        self._sort_order = order
+        self.layoutAboutToBeChanged.emit()
+        self._sort_entries()
+        self.layoutChanged.emit()
+
+    # ------------------------------------------------------------------
+    # Public API
+    # ------------------------------------------------------------------
+
+    @property
+    def current_path(self) -> str:
+        return self._path
+
+    @property
+    def entries(self) -> list[FileEntry]:
+        return self._entries
+
+    @property
+    def selected_indices(self) -> set[int]:
+        return self._selected
+
+    def selected_entries(self) -> list[FileEntry]:
+        return [self._entries[i] for i in sorted(self._selected) if i < len(self._entries)]
+
+    def entry_at(self, row: int) -> FileEntry | None:
+        if 0 <= row < len(self._entries):
+            return self._entries[row]
+        return None
+
+    def index_of_name(self, name: str) -> int:
+        for i, e in enumerate(self._entries):
+            if e.name == name:
+                return i
+        return -1
+
+    def navigate_to(self, path: str, push_history: bool = True) -> None:
+        """Change the directory. Does nothing if already there."""
+        is_vfs = path.startswith("vfs://")
+        if not is_vfs:
+            path = os.path.normpath(path)
+        if not is_vfs and not os.path.isdir(path):
+            self.load_error.emit(f"Not a directory: {path}")
+            return
+        if self._path == path:
+            return
+        if push_history:
+            self._nav_history.push(
+                path,
+                self._selected_entry_names(),
+                self._active_entry_name(),
+            )
+        else:
+            self._nav_history.set_current(path)
+        self._path = path
+        self._selected.clear()
+        self._is_navigation = True
+        self._load_directory()
+
+    def navigate_parent(self) -> None:
+        if self._path.startswith("vfs://"):
+            # Check if this is a network VFS (vfs://scheme://...) or archive VFS (vfs:///path/to/file/...)
+            path_without_vfs = self._path[6:]  # strip "vfs://"
+            is_network_vfs = "://" in path_without_vfs
+            
+            if is_network_vfs:
+                # Network VFS: e.g. vfs://sftp://user@host/path/to/dir/
+                from atbcmder.vfs.base_network import parse_vfs_url
+                import dataclasses
+                url_obj = parse_vfs_url(self._path)
+                if url_obj:
+                    remote_path = url_obj.path.rstrip("/")
+                    if not remote_path or remote_path == "/":
+                        # Already at root — cannot go higher within this VFS
+                        return
+                    parent_path = remote_path.rsplit("/", 1)[0] or "/"
+                    new_url = dataclasses.replace(url_obj, path=parent_path + "/")
+                    parent_uri = new_url.uri
+                    self._save_cursor_for_path(parent_uri, self._path.rstrip("/").rsplit("/", 1)[-1])
+                    self.navigate_to(parent_uri)
+                return
+            
+            # Archive VFS: vfs:///local/path/to/archive.zip/inner/path
+            current_path = self._path.rstrip("/")
+            parts = path_without_vfs.split('/')
+            archive_path = ""
+            internal_path = ""
+            for i in range(1, len(parts)):
+                candidate = '/'.join(parts[:i])
+                if os.path.isfile(candidate):
+                    archive_path = candidate
+                    internal_path = '/'.join(parts[i:])
+                    break
+            if not internal_path:
+                parent = os.path.dirname(archive_path)
+                self._save_cursor_for_path(parent, os.path.basename(archive_path))
+                self.navigate_to(parent)
+            else:
+                parent_parts = internal_path.rstrip('/').rsplit('/', 1)
+                if len(parent_parts) > 1:
+                    parent = f"vfs://{archive_path}/{parent_parts[0]}/"
+                else:
+                    parent = f"vfs://{archive_path}/"
+                self._save_cursor_for_path(parent, current_path.rsplit("/", 1)[-1])
+                self.navigate_to(parent)
+        else:
+            parent = str(Path(self._path).parent)
+            if parent != self._path:
+                self._save_cursor_for_path(parent, os.path.basename(self._path))
+                self.navigate_to(parent)
+
+    def history_back(self) -> bool:
+        if self._path:
+            self._nav_history.save_selection(self._path, self._selected_entry_names())
+            active_name = self._active_entry_name()
+            if active_name:
+                self._nav_history.save_cursor(self._path, active_name)
+        prev = self._nav_history.back()
+        if prev is None:
+            return False
+        saved = self._nav_history.get_selection(prev)
+        self._saved_selection = saved
+        self.navigate_to(prev, push_history=False)
+        return True
+
+    def history_forward(self) -> bool:
+        if self._path:
+            self._nav_history.save_selection(self._path, self._selected_entry_names())
+            active_name = self._active_entry_name()
+            if active_name:
+                self._nav_history.save_cursor(self._path, active_name)
+        nxt = self._nav_history.forward()
+        if nxt is None:
+            return False
+        saved = self._nav_history.get_selection(nxt)
+        self._saved_selection = saved
+        self.navigate_to(nxt, push_history=False)
+        return True
+
+    def refresh(self) -> None:
+        self._load_directory()
+
+    def toggle_selection(self, row: int) -> None:
+        if row in self._selected:
+            self._selected.discard(row)
+        else:
+            self._selected.add(row)
+        self._emit_row_changed(row)
+        self._emit_selection_changed()
+
+    def select_all(self) -> None:
+        self._selected = set(range(len(self._entries)))
+        self.dataChanged.emit(
+            self.index(0, 0),
+            self.index(len(self._entries) - 1, NUM_COLS - 1),
+        )
+        self._emit_selection_changed()
+
+    def deselect_all(self) -> None:
+        self._selected.clear()
+        self.dataChanged.emit(
+            self.index(0, 0),
+            self.index(len(self._entries) - 1, NUM_COLS - 1),
+        )
+        self._emit_selection_changed()
+
+    def invert_selection(self) -> None:
+        all_rows = set(range(len(self._entries)))
+        self._selected = all_rows - self._selected
+        self.dataChanged.emit(
+            self.index(0, 0),
+            self.index(len(self._entries) - 1, NUM_COLS - 1),
+        )
+        self._emit_selection_changed()
+
+    def select_by_pattern(self, pattern: str, select: bool = True) -> None:
+        import fnmatch
+        for i, entry in enumerate(self._entries):
+            if fnmatch.fnmatch(entry.name, pattern):
+                if select:
+                    self._selected.add(i)
+                else:
+                    self._selected.discard(i)
+        self.dataChanged.emit(
+            self.index(0, 0),
+            self.index(len(self._entries) - 1, NUM_COLS - 1),
+        )
+        self._emit_selection_changed()
+
+    def deselect_by_pattern(self, pattern: str) -> None:
+        self.select_by_pattern(pattern, select=False)
+
+
+    @property
+    def show_hidden(self) -> bool:
+        return self._cfg.get("view", "show_hidden", default=False)
+
+    def set_show_hidden(self, val: bool) -> None:
+        self._cfg.set("view", "show_hidden", val)
+        self.refresh()
+
+    @property
+    def flat_view(self) -> bool:
+        return self._flat_view
+
+    def set_flat_view(self, val: bool) -> None:
+        if self._flat_view != val:
+            self._flat_view = val
+            self.refresh()
+
+    def set_thumbnail_mode(self, enabled: bool) -> None:
+        """Toggle thumbnail mode — image files show actual content thumbnails."""
+        if self._thumbnail_mode != enabled:
+            self._thumbnail_mode = enabled
+            if enabled and self._thumb_mgr is None:
+                from .thumbnail_manager import ThumbnailManager
+                self._thumb_mgr = ThumbnailManager()
+            top_left = self.index(0, 0)
+            bottom_right = self.index(max(len(self._entries) - 1, 0), 0)
+            self.dataChanged.emit(top_left, bottom_right, [Qt.ItemDataRole.DecorationRole])
+
+    def set_filter(self, filter_text: str) -> None:
+        if self._filter_text != filter_text:
+            self._filter_text = filter_text
+            self.beginResetModel()
+            self._apply_filter(emit_reset=False)
+            self._sort_entries()
+            self.endResetModel()
+
+    def _apply_filter(self, emit_reset: bool = True) -> None:
+        if not self._filter_text:
+            self._entries = list(self._all_entries)
+        else:
+            text = self._filter_text.lower()
+            self._entries = [
+                e for e in self._all_entries 
+                if e.name == ".." or text in e.name.lower() or text in e.pinyin_initials
+            ]
+        
+        # Deselect items that are no longer visible
+        valid_indices = set(range(len(self._entries)))
+        self._selected = self._selected.intersection(valid_indices)
+
+    # ------------------------------------------------------------------
+    # Internal
+    # ------------------------------------------------------------------
+
+    def _load_directory(self) -> None:
+        # Cancel any running loader and bump the token so its signal is ignored
+        if self._loader and self._loader.isRunning():
+            self._loader.loaded.disconnect()
+            self._loader.cancel()
+            # Keep a reference so it isn't GC'd while running
+            old_loader = self._loader
+            self._orphaned_loaders.append(old_loader)
+            old_loader.finished.connect(lambda l=old_loader: self._cleanup_orphaned_loader(l))
+
+        self._loader_token += 1
+        token = self._loader_token
+
+        dirs = self._watcher.directories()
+        if dirs:
+            self._watcher.removePaths(dirs)
+        loader = DirectoryLoader(self._path, self.show_hidden, self._flat_view)
+        # Use a weakref so the model can be GC'd while loader is still running
+        weak_self = weakref.ref(self)
+        def _on_loaded_weakref(entries, path, t=token):
+            obj = weak_self()
+            if obj is not None:
+                import shiboken6
+                if shiboken6.isValid(obj):
+                    obj._on_loaded(entries, path, t)
+        def _on_error_weakref(msg, path):
+            obj = weak_self()
+            if obj is not None:
+                import shiboken6
+                if shiboken6.isValid(obj):
+                    obj._on_load_error(msg, path)
+        loader.loaded.connect(_on_loaded_weakref)
+        loader.error.connect(_on_error_weakref)
+        self._loader = loader
+        loader.start()
+
+    def _cleanup_orphaned_loader(self, loader: DirectoryLoader) -> None:
+        if loader in self._orphaned_loaders:
+            self._orphaned_loaders.remove(loader)
+
+    def _do_refresh(self) -> None:
+        """Actually reload, called by the debounce timer (watcher-triggered)."""
+        self._is_navigation = False
+        self._load_directory()
+
+    def _on_loaded(self, entries: list[FileEntry], path: str, token: int = -1) -> None:
+        # Discard signals from cancelled / superseded loaders
+        if token != self._loader_token:
+            return
+        if path != self._path:
+            return
+
+        if not self._is_navigation:
+            # Watcher-triggered silent refresh: update data without resetting
+            # scroll position or emitting cursor_restored.
+            self._apply_watcher_refresh(entries)
+            return
+
+        # --- Explicit navigation: full reset + cursor restore ---
+        self._is_navigation = True  # keep True; only _do_refresh sets it False
+
+        active_name = None
+        if 0 <= self._active_row < len(self._entries):
+            active_name = self._entries[self._active_row].name
+            
+        selected_names = {self._entries[r].name for r in self._selected if 0 <= r < len(self._entries)}
+        
+        hist_sel = self._nav_history.get_selection(path)
+        selected_names |= hist_sel
+        hist_cursor = self._nav_history.get_cursor(path)
+        if hist_cursor:
+            active_name = hist_cursor
+        
+        self.beginResetModel()
+        self._all_entries = entries
+        self._apply_filter(emit_reset=False)
+        self._sort_entries()
+        
+        self._selected.clear()
+        new_active_row = -1
+        for i, entry in enumerate(self._entries):
+            if entry.name in selected_names:
+                self._selected.add(i)
+            if entry.name == active_name:
+                new_active_row = i
+                
+        self.endResetModel()
+        
+        if new_active_row >= 0:
+            self._active_row = new_active_row
+            self.cursor_restored.emit(new_active_row)
+        else:
+            self._active_row = 0 if len(self._entries) > 0 else -1
+            if self._active_row >= 0:
+                self.cursor_restored.emit(self._active_row)
+        self.path_changed.emit(self._path)
+        self._emit_selection_changed()
+        if os.path.isdir(self._path):
+            self._watcher.addPath(self._path)
+        from .i18n import tr
+        self.status_changed.emit(
+            tr("%d items in %s") % (len(self._entries), os.path.basename(self._path) or self._path)
+        )
+
+    def _apply_watcher_refresh(self, entries: list[FileEntry]) -> None:
+        """Apply a watcher-triggered refresh without touching scroll position.
+
+        Strategy:
+        - Same file set → pure dataChanged (fastest, zero scroll impact)
+        - Files added / removed → incremental insertRows/removeRows
+        """
+        new_by_name: dict[str, FileEntry] = {e.name: e for e in entries}
+        
+        # PRESERVE calculated directory sizes that would otherwise be overwritten
+        # by the fresh uncalculated (-1) sizes from the DirectoryLoader.
+        for old_entry in self._all_entries:
+            if old_entry.is_dir and old_entry.size != -1:
+                new_entry = new_by_name.get(old_entry.name)
+                if new_entry:
+                    new_entry.size = old_entry.size
+
+        old_name_set: set[str] = {e.name for e in self._all_entries}
+        new_name_set: set[str] = set(new_by_name.keys())
+
+        if old_name_set == new_name_set:
+            # Fast path: same files, only metadata may have changed
+            self._all_entries = [
+                new_by_name[e.name] for e in self._all_entries
+            ]
+            self._apply_filter(emit_reset=False)
+            self._sort_entries()
+            if self._entries:
+                self.dataChanged.emit(
+                    self.index(0, 0),
+                    self.index(len(self._entries) - 1, NUM_COLS - 1),
+                )
+        else:
+            # Files added or removed: rebuild with insertRows/removeRows
+            # First remove rows not in new set
+            active_name = self._active_entry_name()
+            selected_names = self._selected_entry_names()
+
+            removed_names = old_name_set - new_name_set
+            # Remove from back to front to keep indices stable
+            for name in removed_names:
+                idx = self.index_of_name(name)
+                if idx >= 0:
+                    self.beginRemoveRows(QModelIndex(), idx, idx)
+                    self._all_entries.pop(idx)
+                    self._entries.pop(idx)
+                    self.endRemoveRows()
+
+            # Update existing entries metadata
+            for i, entry in enumerate(self._all_entries):
+                if entry.name in new_by_name:
+                    self._all_entries[i] = new_by_name[entry.name]
+
+            # Add new entries
+            added_names = new_name_set - old_name_set
+            if added_names:
+                new_to_add = [new_by_name[n] for n in added_names]
+                insert_pos = len(self._all_entries)
+                self.beginInsertRows(QModelIndex(), insert_pos, insert_pos + len(new_to_add) - 1)
+                self._all_entries.extend(new_to_add)
+                self._entries = list(self._all_entries)
+                self.endInsertRows()
+
+            # Re-apply filter and sort
+            self._apply_filter(emit_reset=False)
+            self._sort_entries()
+            if self._entries:
+                self.dataChanged.emit(
+                    self.index(0, 0),
+                    self.index(len(self._entries) - 1, NUM_COLS - 1),
+                )
+
+            # Restore selection and cursor without emitting cursor_restored
+            self._selected.clear()
+            new_active_row = -1
+            for i, entry in enumerate(self._entries):
+                if entry.name in selected_names:
+                    self._selected.add(i)
+                if active_name and entry.name == active_name:
+                    new_active_row = i
+            if new_active_row >= 0:
+                self._active_row = new_active_row
+            elif self._active_row >= len(self._entries):
+                self._active_row = max(len(self._entries) - 1, 0)
+
+        if os.path.isdir(self._path):
+            self._watcher.addPath(self._path)
+        self._emit_selection_changed()
+
+    def _on_load_error(self, msg: str, path: str) -> None:
+        self.load_error.emit(msg)
+
+    def _on_dir_changed(self, path: str) -> None:
+        # Ignore watcher events if we are manually loading, sorting, or if the user is editing inline.
+        if self._loading or self._is_editing:
+            return
+            
+        # Ignore watcher events if a DirSizeCalculator is actively working here, 
+        # because the calculator will trigger a full refresh when it finishes anyway.
+        if self._calc_in_progress:
+            return
+            
+        if path == self._path:
+            # Restart the debounce timer — only fire after 400 ms of quiet
+            self._refresh_timer.start()
+
+
+    def _sort_entries(self) -> None:
+        reverse = self._sort_order == Qt.SortOrder.DescendingOrder
+        col = self._sort_col
+
+        def key(e: FileEntry):
+            # Dirs always first unless sorting by is_dir col
+            prefix = 0 if e.is_dir else 1
+            if col == COL_IDX.get("name", 0):
+                return (prefix, e.pinyin_full, e.name.lower())
+            elif col == COL_IDX.get("ext", 1):
+                return (prefix, e.ext, e.pinyin_full, e.name.lower())
+            elif col == COL_IDX.get("size", 2):
+                return (prefix, e.size if not e.is_dir else -1)
+            elif col == COL_IDX.get("modified", 3):
+                return (prefix, e.mtime)
+            elif col == COL_IDX.get("permissions", 4):
+                return (prefix, e.perm_str)
+            elif col == COL_IDX.get("owner", 5):
+                return (prefix, e.owner)
+            return (prefix, e.pinyin_full, e.name.lower())
+
+        self._entries.sort(key=key, reverse=reverse)
+
+    def _cell_text(self, entry: FileEntry, col: int) -> str:
+        if col == COL_IDX.get("name", 0):
+            return entry.name
+        if col == COL_IDX.get("ext", 1):
+            return entry.ext
+        if col == COL_IDX.get("size", 2):
+            return entry.size_str
+        if col == COL_IDX.get("modified", 3):
+            return entry.mtime_str
+        if col == COL_IDX.get("permissions", 4):
+            return entry.perm_str
+        if col == COL_IDX.get("owner", 5):
+            return entry.owner
+        return ""
+
+    def set_active_row(self, row: int) -> None:
+        old = self._active_row
+        if old != row:
+            self._active_row = row
+            if old >= 0 and old < len(self._entries):
+                self._emit_row_changed(old)
+            if row >= 0 and row < len(self._entries):
+                self._emit_row_changed(row)
+
+    def _selected_entry_names(self) -> set[str]:
+        return {
+            self._entries[r].name
+            for r in self._selected
+            if 0 <= r < len(self._entries)
+        }
+
+    def _active_entry_name(self) -> str | None:
+        if 0 <= self._active_row < len(self._entries):
+            return self._entries[self._active_row].name
+        return None
+
+    def _save_cursor_for_path(self, path: str, entry_name: str) -> None:
+        if entry_name:
+            self._nav_history.save_cursor(path, entry_name)
+
+    def calculate_dir_size(self, row: int) -> None:
+        if 0 <= row < len(self._entries):
+            entry = self._entries[row]
+            if entry.is_dir and entry.name != "..":
+                from .file_ops import calc_dir_size
+                size = calc_dir_size(entry.path)
+                entry.size = size
+                self._emit_row_changed(row)
+                if row in self._selected:
+                    self._emit_selection_changed()
+
+    def save_selection(self) -> None:
+        self._saved_selection = {self._entries[i].name for i in self._selected if i < len(self._entries)}
+
+    def select_by_paths(self, paths: list[str]) -> None:
+        """Select entries whose path is in the given list of paths."""
+        path_set = set(paths)
+        self._selected.clear()
+        for i, entry in enumerate(self._entries):
+            if entry.path in path_set:
+                self._selected.add(i)
+        self.dataChanged.emit(self.index(0, 0), self.index(len(self._entries) - 1, NUM_COLS - 1))
+        self._emit_selection_changed()
+
+    def restore_selection(self) -> None:
+        self._selected.clear()
+        for i, entry in enumerate(self._entries):
+            if entry.name in getattr(self, "_saved_selection", set()):
+                self._selected.add(i)
+        self.dataChanged.emit(self.index(0, 0), self.index(len(self._entries) - 1, NUM_COLS - 1))
+        self._emit_selection_changed()
+
+    def _emit_row_changed(self, row: int) -> None:
+        self.dataChanged.emit(
+            self.index(row, 0),
+            self.index(row, NUM_COLS - 1),
+        )
+
+    def _emit_selection_changed(self) -> None:
+        self.selection_changed.emit(len(self._selected), len(self._entries))
+        
+        sel_count = len(self._selected)
+        tot_count = len(self._entries)
+        
+        sel_size = 0
+        for r in self._selected:
+            if r < len(self._entries):
+                s = self._entries[r].size
+                if s > 0:
+                    sel_size += s
+                    
+        if sel_count > 0:
+            from .i18n import tr as _tr
+            msg = str(_tr("%d selected")) % sel_count + (f" ({_format_size(sel_size)})" if sel_size > 0 else "") + _tr(" / %d items") % tot_count
+        else:
+            from .i18n import tr as _tr
+            msg = str(_tr("%d items in %s")) % (tot_count, os.path.basename(self._path) or self._path)
+            
+        self.status_changed.emit(msg)
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+_owner_cache: dict[int, str] = {}
+
+
+def _get_owner(uid: int) -> str:
+    if uid in _owner_cache:
+        return _owner_cache[uid]
+    try:
+        import pwd
+        name = pwd.getpwuid(uid).pw_name
+    except (KeyError, ImportError):
+        name = str(uid)
+    _owner_cache[uid] = name
+    return name
+
+
+def _format_size(size: int) -> str:
+    if size < 1024:
+        return f"{size} B"
+    if size < 1024 ** 2:
+        return f"{size / 1024:.1f} KB"
+    if size < 1024 ** 3:
+        return f"{size / 1024 ** 2:.1f} MB"
+    return f"{size / 1024 ** 3:.2f} GB"
+
+
+def _icon_for_entry(entry: FileEntry) -> QIcon:
+    """Return a system icon for the file entry."""
+    from PySide6.QtWidgets import QFileIconProvider
+    from PySide6.QtCore import QFileInfo
+    provider = QFileIconProvider()
+    info = QFileInfo(entry.path)
+    return provider.icon(info)
+
+
+# Module-level thumbnail manager singleton (lazy)
+_thumb_mgr_singleton = None
+
+_THUMBNAIL_ICON_SIZE = 96
+
+
+def _thumbnail_for_entry(entry: FileEntry) -> QIcon | None:
+    """Return a thumbnail QIcon for image files, or None for non-images."""
+    global _thumb_mgr_singleton
+    if entry.is_dir:
+        return None
+    from .thumbnail_manager import ThumbnailManager
+    if not ThumbnailManager.is_supported(entry.path):
+        return None
+    if _thumb_mgr_singleton is None:
+        _thumb_mgr_singleton = ThumbnailManager()
+    pixmap = _thumb_mgr_singleton.get_thumbnail(entry.path, _THUMBNAIL_ICON_SIZE)
+    if pixmap is None or pixmap.isNull():
+        return None
+    return QIcon(pixmap)

@@ -1,0 +1,289 @@
+"""
+Custom dialogs for options, operations, progress tracking, and information.
+"""
+from __future__ import annotations
+
+import os
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import (
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
+    QProgressBar, QGroupBox, QCheckBox, QComboBox, QFontDialog,
+    QTabWidget, QDialogButtonBox, QSpinBox, QFormLayout
+)
+
+from ..core.config import Config
+from ..core.i18n import tr
+
+
+class AboutDialog(QDialog):
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(tr("About Double Commander Python"))
+        self.setFixedSize(380, 240)
+
+        layout = QVBoxLayout(self)
+        layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.title_label = QLabel(tr("Double Commander (Python Edition)"), self)
+        font = self.title_label.font()
+        font.setPointSize(16)
+        font.setBold(True)
+        self.title_label.setFont(font)
+
+        self.ver_label = QLabel(tr("Version: 1.0.0 (Beta)"), self)
+        self.desc_label = QLabel(tr("A PySide6 dual-pane file manager for macOS."), self)
+        self.tech_label = QLabel(tr("Built using Python, PySide6, and modern Qt patterns."), self)
+        self.author_label = QLabel(tr("Inspired by Double Commander / Total Commander."), self)
+
+        self.ok_btn = QPushButton(tr("OK"), self)
+        self.ok_btn.clicked.connect(self.accept)
+
+        layout.addWidget(self.title_label)
+        layout.addWidget(self.ver_label)
+        layout.addWidget(self.desc_label)
+        layout.addWidget(self.tech_label)
+        layout.addWidget(self.author_label)
+        layout.addSpacing(15)
+        layout.addWidget(self.ok_btn)
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("About Double Commander Python"))
+        self.title_label.setText(tr("Double Commander (Python Edition)"))
+        self.ver_label.setText(tr("Version: 1.0.0 (Beta)"))
+        self.desc_label.setText(tr("A PySide6 dual-pane file manager for macOS."))
+        self.tech_label.setText(tr("Built using Python, PySide6, and modern Qt patterns."))
+        self.author_label.setText(tr("Inspired by Double Commander / Total Commander."))
+        self.ok_btn.setText(tr("OK"))
+
+
+class FileOpProgressDialog(QDialog):
+    """
+    Dialog displaying current progress of Copy/Move/Delete operations.
+    """
+    cancel_requested = Signal()
+    pause_requested = Signal()
+    resume_requested = Signal()
+    background_requested = Signal()
+
+    def __init__(self, title: str, parent=None) -> None:
+        super().__init__(parent)
+        self._title = title
+        self.setWindowTitle(title)
+        self.setMinimumWidth(480)
+        self.setModal(True)
+
+        layout = QVBoxLayout(self)
+        layout.setSpacing(10)
+
+        self.file_label = QLabel(tr("Initializing..."), self)
+        self.file_label.setWordWrap(True)
+        layout.addWidget(self.file_label)
+
+        self.progress_bar = QProgressBar(self)
+        self.progress_bar.setRange(0, 100)
+        layout.addWidget(self.progress_bar)
+
+        # Speed & ETA layout
+        self.metrics_layout = QHBoxLayout()
+        self.speed_label = QLabel(tr("Speed: N/A"), self)
+        self.eta_label = QLabel(tr("ETA: N/A"), self)
+        self.metrics_layout.addWidget(self.speed_label)
+        self.metrics_layout.addWidget(self.eta_label)
+        layout.addLayout(self.metrics_layout)
+
+        self.status_label = QLabel("", self)
+        layout.addWidget(self.status_label)
+
+        self.pause_btn = QPushButton(tr("Pause"), self)
+        self.pause_btn.clicked.connect(self._on_pause)
+
+        self.cancel_btn = QPushButton(tr("Cancel"), self)
+        self.cancel_btn.clicked.connect(self._on_cancel)
+
+        self.bg_btn = QPushButton(tr("Background"), self)
+        self.bg_btn.clicked.connect(self.background_requested.emit)
+        self.bg_btn.setVisible(False)
+
+        btn_layout = QHBoxLayout()
+        btn_layout.addStretch()
+        btn_layout.addWidget(self.bg_btn)
+        btn_layout.addWidget(self.pause_btn)
+        btn_layout.addWidget(self.cancel_btn)
+        layout.addLayout(btn_layout)
+
+        # Hide metrics and pause button by default
+        self._is_paused = False
+        self.enable_detailed_metrics(False)
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(self._title)
+        self.file_label.setText(tr("Initializing..."))
+        self.speed_label.setText(tr("Speed: N/A"))
+        self.eta_label.setText(tr("ETA: N/A"))
+        if not self._is_paused:
+            self.pause_btn.setText(tr("Pause"))
+        else:
+            self.pause_btn.setText(tr("Resume"))
+        self.cancel_btn.setText(tr("Cancel"))
+
+    def enable_detailed_metrics(self, enabled: bool) -> None:
+        self.speed_label.setVisible(enabled)
+        self.eta_label.setVisible(enabled)
+        self.pause_btn.setVisible(enabled)
+        self.bg_btn.setVisible(enabled)
+
+    def update_progress(self, current_file: str, value: int, total: int) -> None:
+        self.file_label.setText(tr("Processing: %s") % current_file)
+        if total > 0:
+            percentage = int((value / total) * 100)
+            self.progress_bar.setValue(percentage)
+            self.status_label.setText(tr("%d of %d files completed.") % (value, total))
+        else:
+            self.progress_bar.setRange(0, 0)  # Indeterminate
+
+    def update_progress_detailed(
+        self,
+        current_file: str,
+        bytes_done: int,
+        bytes_total: int,
+        files_done: int,
+        files_total: int,
+        speed_bps: float,
+        eta_seconds: float
+    ) -> None:
+        self.file_label.setText(tr("Processing: %s") % current_file)
+        if bytes_total > 0:
+            percentage = min(100, int((bytes_done / bytes_total) * 100))
+            self.progress_bar.setValue(percentage)
+            self.status_label.setText(
+                tr("%d of %d files completed (%s of %s)") % (
+                    files_done, files_total, self._format_size(bytes_done), self._format_size(bytes_total)
+                )
+            )
+        else:
+            self.progress_bar.setValue(0)
+            self.status_label.setText(tr("%d of %d files completed.") % (files_done, files_total))
+
+        # Format speed
+        if speed_bps > 0:
+            self.speed_label.setText(tr("Speed: %s/s") % self._format_size(speed_bps))
+        else:
+            self.speed_label.setText(tr("Speed: --"))
+
+        # Format ETA
+        if eta_seconds > 0:
+            self.eta_label.setText(tr("ETA: %s") % self._format_time(eta_seconds))
+        else:
+            self.eta_label.setText(tr("ETA: --"))
+
+    def _format_size(self, size: float) -> str:
+        for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
+            if size < 1024.0:
+                return f"{size:.2f} {unit}" if unit != 'B' else f"{int(size)} B"
+            size /= 1024.0
+        return f"{size:.2f} PB"
+
+    def _format_time(self, seconds: float) -> str:
+        if seconds <= 0:
+            return "--:--"
+        if seconds < 60:
+            return f"{int(seconds)}s"
+        minutes = int(seconds // 60)
+        seconds = int(seconds % 60)
+        if minutes < 60:
+            return f"{minutes}m {seconds}s"
+        hours = minutes // 60
+        minutes = minutes % 60
+        return f"{hours}h {minutes}m {seconds}s"
+
+    def _on_pause(self) -> None:
+        if self._is_paused:
+            self._is_paused = False
+            self.pause_btn.setText(tr("Pause"))
+            self.status_label.setText(tr("Resuming... Please wait."))
+            self.resume_requested.emit()
+        else:
+            self._is_paused = True
+            self.pause_btn.setText(tr("Resume"))
+            self.status_label.setText(tr("Paused."))
+            self.pause_requested.emit()
+
+    def _on_cancel(self) -> None:
+        self.cancel_requested.emit()
+        self.cancel_btn.setEnabled(False)
+        self.pause_btn.setEnabled(False)
+        self.status_label.setText(tr("Cancelling... Please wait."))
+
+
+
+from atbcmder.ui.options.options_dialog import OptionsDialog
+
+
+class OverwriteDialog(QDialog):
+    """
+    Dialog displaying options for handling file overwrite conflicts.
+    """
+    def __init__(self, src: str, dest: str, parent=None) -> None:
+        super().__init__(parent)
+        self._src = src
+        self._dest = dest
+        self.setWindowTitle(tr("Confirm File Overwrite"))
+        self.setMinimumWidth(500)
+        self.resolution = "cancel"
+
+        layout = QVBoxLayout(self)
+        layout.setSpacing(15)
+        layout.setContentsMargins(15, 15, 15, 15)
+
+        # Message with nice styling
+        self.msg_label = QLabel(self._build_msg_text(), self)
+        self.msg_label.setWordWrap(True)
+        layout.addWidget(self.msg_label)
+
+        # Buttons layout
+        btn_layout = QHBoxLayout()
+        btn_layout.setSpacing(8)
+
+        self.btn_overwrite = QPushButton(tr("Overwrite"), self)
+        self.btn_overwrite_all = QPushButton(tr("Overwrite All"), self)
+        self.btn_skip = QPushButton(tr("Skip"), self)
+        self.btn_skip_all = QPushButton(tr("Skip All"), self)
+        self.btn_cancel = QPushButton(tr("Cancel"), self)
+
+        self.btn_overwrite.clicked.connect(lambda: self._resolve("overwrite"))
+        self.btn_overwrite_all.clicked.connect(lambda: self._resolve("overwrite_all"))
+        self.btn_skip.clicked.connect(lambda: self._resolve("skip"))
+        self.btn_skip_all.clicked.connect(lambda: self._resolve("skip_all"))
+        self.btn_cancel.clicked.connect(lambda: self._resolve("cancel"))
+
+        btn_layout.addWidget(self.btn_overwrite)
+        btn_layout.addWidget(self.btn_overwrite_all)
+        btn_layout.addWidget(self.btn_skip)
+        btn_layout.addWidget(self.btn_skip_all)
+        btn_layout.addWidget(self.btn_cancel)
+
+        layout.addLayout(btn_layout)
+
+    def _build_msg_text(self) -> str:
+        return (
+            tr("<b>File already exists at the destination.</b><br><br>")
+            + tr("<b>Source:</b> %s<br>") % self._src
+            + tr("<b>Destination:</b> %s<br><br>") % self._dest
+            + tr("Would you like to overwrite it?")
+        )
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("Confirm File Overwrite"))
+        self.msg_label.setText(self._build_msg_text())
+        self.btn_overwrite.setText(tr("Overwrite"))
+        self.btn_overwrite_all.setText(tr("Overwrite All"))
+        self.btn_skip.setText(tr("Skip"))
+        self.btn_skip_all.setText(tr("Skip All"))
+        self.btn_cancel.setText(tr("Cancel"))
+
+    def _resolve(self, resolution: str) -> None:
+        self.resolution = resolution
+        if resolution == "cancel":
+            self.reject()
+        else:
+            self.accept()

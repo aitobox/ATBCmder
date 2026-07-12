@@ -1,7 +1,7 @@
 import os
 import pytest
 from PySide6.QtCore import QModelIndex, Qt
-from dcpyapp.core.tree_model import DirTreeModel, TreeNode
+from atbcmder.core.tree_model import DirTreeModel, TreeNode
 
 def test_tree_model_local_fs(tmp_path):
     d = tmp_path / "subdir"

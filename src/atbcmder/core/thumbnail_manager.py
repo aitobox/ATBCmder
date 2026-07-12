@@ -1,0 +1,202 @@
+"""
+Thumbnail manager — generate, cache, and serve image thumbnails.
+
+Uses Pillow (PIL) for image generation if available; otherwise returns
+a placeholder.  Thumbnails are cached in memory (LRU) and on disk.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Optional
+
+from PySide6.QtCore import Qt, QObject, QThread, Signal, QSize
+from PySide6.QtGui import QPixmap, QImage
+
+from atbcmder.core.config import Config
+
+
+# ---------------------------------------------------------------------------
+# Cache configuration
+# ---------------------------------------------------------------------------
+
+CACHE_DIR = Path.home() / ".cache" / "doublecmd" / "thumbnails"
+DEFAULT_SIZE = 128
+DEFAULT_MEMORY_CACHE_SIZE = 500  # number of pixmaps to keep in memory
+SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".svg", ".heic", ".psd"}
+
+
+# ---------------------------------------------------------------------------
+# Thumbnail request
+# ---------------------------------------------------------------------------
+
+@dataclass
+class ThumbnailRequest:
+    filepath: str
+    size: int = DEFAULT_SIZE
+    mtime: float = 0.0
+
+    def cache_key(self) -> str:
+        """Return the disk cache file path for this request."""
+        h = hashlib.sha256(f"{self.filepath}_{self.mtime}_{self.size}".encode()).hexdigest()
+        return h
+
+
+# ---------------------------------------------------------------------------
+# Thumbnail manager
+# ---------------------------------------------------------------------------
+
+class ThumbnailManager(QObject):
+    """Generate, cache, and serve thumbnails."""
+
+    thumbnail_ready = Signal(str, QPixmap)  # (filepath, pixmap)
+
+    def __init__(self, cache_dir: Optional[str] = None) -> None:
+        super().__init__()
+        self._cache_dir = Path(cache_dir) if cache_dir else CACHE_DIR
+        self._cache_dir.mkdir(parents=True, exist_ok=True)
+        self._memory_cache: dict[str, QPixmap] = {}
+        self._cache_order: list[str] = []  # LRU order, oldest first
+        self._max_memory: int = DEFAULT_MEMORY_CACHE_SIZE
+
+    # --- configuration ---
+
+    def set_max_memory_cache(self, size: int) -> None:
+        """Set the max number of pixmaps to cache in memory."""
+        self._max_memory = size
+        self._evict()
+
+    # --- main API ---
+
+    def get_thumbnail(self, filepath: str, size: int = DEFAULT_SIZE) -> Optional[QPixmap]:
+        """Get a thumbnail from cache, or generate if not cached."""
+        try:
+            mtime = os.path.getmtime(filepath)
+        except OSError:
+            return None
+
+        req = ThumbnailRequest(filepath=filepath, size=size, mtime=mtime)
+        cache_key = req.cache_key()
+
+        # Check memory cache
+        if cache_key in self._memory_cache:
+            # Move to end (most recently used)
+            self._cache_order.remove(cache_key)
+            self._cache_order.append(cache_key)
+            return self._memory_cache[cache_key]
+
+        # Check disk cache
+        disk_path = self._cache_dir / f"{cache_key}.png"
+        if disk_path.exists():
+            pixmap = QPixmap(str(disk_path))
+            if not pixmap.isNull():
+                self._store(cache_key, pixmap)
+                return pixmap
+
+        # Generate
+        pixmap = self._generate(filepath, size)
+        if pixmap is not None:
+            # Save to disk
+            pixmap.save(str(disk_path))
+            self._store(cache_key, pixmap)
+
+        return pixmap
+
+    def request_async(self, filepath: str, size: int = DEFAULT_SIZE) -> None:
+        """Generate thumbnail in background. Emits ``thumbnail_ready`` when done."""
+        # Check cache first
+        cached = self.get_thumbnail(filepath, size)
+        if cached is not None:
+            self.thumbnail_ready.emit(filepath, cached)
+            return
+
+        # TODO: spawn QThread to generate
+        pixmap = self._generate(filepath, size)
+        if pixmap is not None:
+            try:
+                mtime = os.path.getmtime(filepath)
+            except OSError:
+                mtime = 0
+            req = ThumbnailRequest(filepath=filepath, size=size, mtime=mtime)
+            self._store(req.cache_key(), pixmap)
+            disk_path = self._cache_dir / f"{req.cache_key()}.png"
+            pixmap.save(str(disk_path))
+            self.thumbnail_ready.emit(filepath, pixmap)
+
+    def cancel_pending(self, prefix_path: str = "") -> None:
+        """Cancel all pending requests whose filepath starts with *prefix_path*."""
+        # TODO: implement with thread pool
+        pass
+
+    def clear_cache(self) -> None:
+        """Clear all cached thumbnails (memory + disk)."""
+        self._memory_cache.clear()
+        self._cache_order.clear()
+        for entry in self._cache_dir.glob("*.png"):
+            entry.unlink(missing_ok=True)
+
+    # --- generation ---
+
+    def _generate(self, filepath: str, size: int) -> Optional[QPixmap]:
+        """Generate a thumbnail from *filepath*."""
+        ext = Path(filepath).suffix.lower()
+
+        if ext in SUPPORTED_EXTENSIONS:
+            return self._generate_image(filepath, size)
+        return None
+
+    @staticmethod
+    def _generate_image(filepath: str, size: int) -> Optional[QPixmap]:
+        """Generate an image thumbnail using PIL or QImage."""
+        # Try PIL first
+        try:
+            from PIL import Image  # type: ignore[import-untyped]
+            img = Image.open(filepath)
+            img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
+            # Convert to QPixmap via QImage
+            if img.mode not in ("RGB", "RGBA"):
+                img = img.convert("RGBA")
+            data = img.tobytes()
+            qimage = QImage(data, img.width, img.height, QImage.Format.Format_RGBA8888)  # type: ignore[arg-type]
+            return QPixmap.fromImage(qimage)
+        except ImportError:
+            pass
+        except Exception:
+            pass
+
+        # Fall back to QPixmap directly
+        pixmap = QPixmap(filepath)
+        if not pixmap.isNull():
+            return pixmap.scaled(
+                size, size,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            )
+        return None
+
+    # --- memory cache management ---
+
+    def _store(self, cache_key: str, pixmap: QPixmap) -> None:
+        """Store a pixmap in memory cache, evicting LRU if needed."""
+        if cache_key in self._memory_cache:
+            self._cache_order.remove(cache_key)
+        self._memory_cache[cache_key] = pixmap
+        self._cache_order.append(cache_key)
+        self._evict()
+
+    def _evict(self) -> None:
+        """Evict oldest entries if over max memory cache."""
+        while len(self._cache_order) > self._max_memory:
+            oldest = self._cache_order.pop(0)
+            self._memory_cache.pop(oldest, None)
+
+    # --- utility ---
+
+    @staticmethod
+    def is_supported(filepath: str) -> bool:
+        """Check if a file type supports thumbnail generation."""
+        return Path(filepath).suffix.lower() in SUPPORTED_EXTENSIONS

@@ -1,4 +1,4 @@
-"""Tests for the i18n string extraction tool (dcpyapp.scripts.extract_strings)."""
+"""Tests for the i18n string extraction tool (atbcmder.scripts.extract_strings)."""
 from __future__ import annotations
 
 import os
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from dcpyapp.scripts.extract_strings import (
+from scripts.extract_strings import (
     extract,
     extract_into_pot,
     render_pot,
@@ -128,7 +128,7 @@ class TestExtract:
         assert "Annotated Title" in sink
 
     def test_i18n_dynamic_directive_suppresses_warning(self, tmp_path: Path, capsys):
-        from dcpyapp.scripts.extract_strings import extract
+        from scripts.extract_strings import extract
         src = tmp_path / "app_dyn"
         src.mkdir()
         (src / "__init__.py").write_text("")
@@ -165,7 +165,7 @@ class TestRenderPot:
         text = render_pot(entries)
         assert 'msgid ""' in text
         assert 'msgstr ""' in text
-        assert "Project-Id-Version: dcpyapp" in text
+        assert "Project-Id-Version: atbcmder" in text
         assert "Content-Type: text/plain; charset=UTF-8" in text
 
     def test_entry_blocks(self, sample_source: Path):
@@ -201,6 +201,6 @@ class TestExtractIntoPot:
         assert "Project-Id-Version" in text
 
     def test_creates_locale_dir(self, tmp_path: Path, sample_source: Path):
-        out = tmp_path / "deep" / "nested" / "dcpyapp.pot"
+        out = tmp_path / "deep" / "nested" / "atbcmder.pot"
         extract_into_pot(str(sample_source), str(out), skip_dirs=("scripts",))
         assert out.exists()

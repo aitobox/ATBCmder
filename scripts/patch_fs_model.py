@@ -1,6 +1,6 @@
 import sys
 
-with open("dcpyapp/core/fs_model.py", "r") as f:
+with open("src/atbcmder/core/fs_model.py", "r") as f:
     content = f.read()
 
 # Add signal to FileSystemModel
@@ -53,5 +53,5 @@ new_on_loaded = """    def _on_loaded(self, entries: list[FileEntry], path: str)
 
 content = content.replace(old_on_loaded, new_on_loaded)
 
-with open("dcpyapp/core/fs_model.py", "w") as f:
+with open("src/atbcmder/core/fs_model.py", "w") as f:
     f.write(content)

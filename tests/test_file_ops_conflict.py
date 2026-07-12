@@ -2,7 +2,7 @@ import os
 import shutil
 import pytest
 from PySide6.QtCore import QThread
-from dcpyapp.core.file_ops import CopyMoveWorker
+from atbcmder.core.file_ops import CopyMoveWorker
 
 def test_copy_move_worker_conflict_overwrite(tmp_path, qtbot):
     # Setup source file

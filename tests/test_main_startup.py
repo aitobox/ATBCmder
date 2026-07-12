@@ -1,13 +1,13 @@
 """
 Tests for main.py language resolution helper.
 
-Importing ``dcpyapp.main`` triggers QApplication construction only inside
+Importing ``atbcmder.main`` triggers QApplication construction only inside
 ``main()``, not at import time, so the helper ``_resolve_language`` is
 testable headlessly.
 """
 from __future__ import annotations
 
-from dcpyapp.main import _resolve_language
+from atbcmder.main import _resolve_language
 
 
 class _StubConfig:

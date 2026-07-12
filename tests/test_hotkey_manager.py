@@ -4,8 +4,8 @@ Tests for the hotkey/shortcut manager.
 
 import pytest
 
-from dcpyapp.core.hotkey_manager import HotkeyManager, ShortcutBinding, DEFAULT_SHORTCUTS
-from dcpyapp.core.cmd_registry import get_registry, reset_registry
+from atbcmder.core.hotkey_manager import HotkeyManager, ShortcutBinding, DEFAULT_SHORTCUTS
+from atbcmder.core.cmd_registry import get_registry, reset_registry
 
 
 class TestShortcutBinding:

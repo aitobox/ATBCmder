@@ -1,7 +1,7 @@
-# dcpyapp/tests/test_session_cache.py
+# atbcmder/tests/test_session_cache.py
 import pytest
-from dcpyapp.vfs.session_cache import VFSSessionCache
-from dcpyapp.vfs.base_network import BaseNetworkVFS
+from atbcmder.vfs.session_cache import VFSSessionCache
+from atbcmder.vfs.base_network import BaseNetworkVFS
 
 class DummyVFS(BaseNetworkVFS):
     def connect(self):
@@ -26,7 +26,7 @@ class FailsConnectDummyVFS(DummyVFS):
 
 @pytest.fixture
 def dummy_drivers():
-    import dcpyapp.vfs.registry as reg
+    import atbcmder.vfs.registry as reg
     # Use public API for registration
     reg.register_driver("dummy", DummyVFS)
     reg.register_driver("fails", FailsConnectDummyVFS)

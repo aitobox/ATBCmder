@@ -1,4 +1,4 @@
-from dcpyapp.core.cmd_registry import CommandRegistry
+from atbcmder.core.cmd_registry import CommandRegistry
 
 def test_command_registry():
     reg = CommandRegistry()

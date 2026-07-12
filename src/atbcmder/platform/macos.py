@@ -1,0 +1,120 @@
+"""
+macOS-specific integrations for Double Commander.
+
+Provides helper functions for:
+- QuickLook preview (qlmanage -p)
+- Spotlight search (mdfind)
+- Trash operations (send2trash or subprocess fallback)
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+
+def show_quicklook(filepath: str) -> bool:
+    """Launch macOS QuickLook preview for the given file.
+
+    Uses ``qlmanage -p`` to open the native QuickLook panel.
+
+    Args:
+        filepath: Absolute or relative path to the file to preview.
+
+    Returns:
+        True if qlmanage was launched without error, False otherwise.
+        Note: qlmanage is non-blocking; this returns as soon as the
+        process is spawned.
+    """
+    if sys.platform != "darwin":
+        return False
+    try:
+        subprocess.Popen(
+            ["qlmanage", "-p", str(filepath)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return True
+    except (FileNotFoundError, OSError):
+        return False
+
+
+def spotlight_search(query: str) -> list[str]:
+    """Run a Spotlight search using ``mdfind`` and return matching paths.
+
+    Args:
+        query: The Spotlight query string (supports metadata expressions
+               such as ``'kMDItemDisplayName == "*.py"'`` or plain text).
+
+    Returns:
+        A list of absolute file paths matching the query.
+        Returns an empty list if the platform is not macOS or if mdfind
+        is unavailable.
+
+    Raises:
+        Nothing – errors are silently swallowed and an empty list is returned.
+    """
+    if sys.platform != "darwin":
+        return []
+    try:
+        result = subprocess.run(
+            ["mdfind", query],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        lines = result.stdout.strip().splitlines()
+        return [line for line in lines if line]
+    except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
+        return []
+
+
+def send_to_trash(filepath: str) -> None:
+    """Move the given file or directory to the macOS Trash.
+
+    Tries the ``send2trash`` library first. If it is not installed, falls
+    back to the ``trash`` CLI utility, and finally to moving the item to
+    ``~/.Trash/`` directly via ``mv``.
+
+    Args:
+        filepath: Path to the file or directory to trash.
+
+    Raises:
+        OSError: If all methods fail to move the item to the Trash.
+        FileNotFoundError: If *filepath* does not exist.
+    """
+    path = Path(filepath)
+    if not path.exists():
+        raise FileNotFoundError(f"No such file or directory: '{filepath}'")
+
+    # Preferred: send2trash library (cross-platform, native Trash support)
+    try:
+        import send2trash  # type: ignore[import]
+        send2trash.send2trash(str(path))
+        return
+    except ImportError:
+        pass
+
+    # Fallback: use osascript on macOS to move to Trash
+    if sys.platform == "darwin":
+        posix_path = path.resolve().as_posix()
+        result = subprocess.run(
+            [
+                "osascript", "-e",
+                f'tell application "Finder" to delete POSIX file "{posix_path}"',
+            ],
+            capture_output=True,
+        )
+        if result.returncode == 0:
+            return
+
+    # Last resort: move to ~/.Trash/
+    trash_dir = Path.home() / ".Trash"
+    trash_dir.mkdir(exist_ok=True)
+    dest = trash_dir / path.name
+    # Avoid name collisions
+    counter = 1
+    while dest.exists():
+        dest = trash_dir / f"{path.stem}_{counter}{path.suffix}"
+        counter += 1
+    path.rename(dest)

@@ -2,7 +2,7 @@ import pytest
 from unittest.mock import patch
 from PySide6.QtCore import Qt, QPoint, QModelIndex
 from PySide6.QtWidgets import QMenu, QWidget
-from dcpyapp.ui.tree_view import DirTreeView
+from atbcmder.ui.tree_view import DirTreeView
 
 def test_tree_view_init(qtbot, tmp_path):
     view = DirTreeView(root_path=str(tmp_path))

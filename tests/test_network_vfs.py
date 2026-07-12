@@ -4,9 +4,9 @@ Tests for VFS network modules — URL parsing, connection manager, driver regist
 
 import pytest
 
-from dcpyapp.vfs.base_network import VFSURL, parse_vfs_url, BaseNetworkVFS, RemoteEntry
-from dcpyapp.vfs.connection_manager import ConnectionConfig, ConnectionManager
-from dcpyapp.vfs.registry import get_driver, list_schemes, create_driver
+from atbcmder.vfs.base_network import VFSURL, parse_vfs_url, BaseNetworkVFS, RemoteEntry
+from atbcmder.vfs.connection_manager import ConnectionConfig, ConnectionManager
+from atbcmder.vfs.registry import get_driver, list_schemes, create_driver
 
 
 # ---------------------------------------------------------------------------

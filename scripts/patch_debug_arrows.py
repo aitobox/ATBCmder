@@ -1,4 +1,4 @@
-with open("dcpyapp/ui/file_panel.py", "r") as f:
+with open("src/atbcmder/ui/file_panel.py", "r") as f:
     content = f.read()
 
 old_code = """        if event.key() in (Qt.Key.Key_Down, Qt.Key.Key_Up) and not event.modifiers():
@@ -29,5 +29,5 @@ new_code = """        if event.key() in (Qt.Key.Key_Down, Qt.Key.Key_Up) and not
             return"""
 
 content = content.replace(old_code, new_code)
-with open("dcpyapp/ui/file_panel.py", "w") as f:
+with open("src/atbcmder/ui/file_panel.py", "w") as f:
     f.write(content)

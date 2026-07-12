@@ -6,7 +6,7 @@ import pytest
 
 def test_vfs_path_parsing_and_loading(qtbot, tmp_path):
     import zipfile
-    from dcpyapp.core.fs_model import FileSystemModel
+    from atbcmder.core.fs_model import FileSystemModel
 
     archive_path = tmp_path / "test.zip"
     with zipfile.ZipFile(archive_path, 'w') as zf:
@@ -34,7 +34,7 @@ def test_vfs_path_parsing_and_loading(qtbot, tmp_path):
 def test_vfs_tar_support(qtbot, tmp_path):
     import tarfile
     import io
-    from dcpyapp.core.fs_model import FileSystemModel
+    from atbcmder.core.fs_model import FileSystemModel
 
     archive_path = tmp_path / "test.tar"
     with tarfile.open(archive_path, 'w') as tf:
@@ -59,7 +59,7 @@ def test_vfs_tar_support(qtbot, tmp_path):
 
 
 def test_vfs_invalid_path(qtbot):
-    from dcpyapp.core.fs_model import FileSystemModel
+    from atbcmder.core.fs_model import FileSystemModel
 
     model = FileSystemModel()
     errors = []
@@ -72,7 +72,7 @@ def test_vfs_invalid_path(qtbot):
 
 
 def test_vfs_unknown_format(qtbot, tmp_path):
-    from dcpyapp.core.fs_model import FileSystemModel
+    from atbcmder.core.fs_model import FileSystemModel
 
     archive_path = tmp_path / "test.unknown"
     archive_path.write_bytes(b"not a real archive")
@@ -91,7 +91,7 @@ def test_vfs_navigate_back_from_root(qtbot, tmp_path):
     """Navigating .. at VFS root should exit to the archive's physical parent."""
     import zipfile
     from pathlib import Path
-    from dcpyapp.core.fs_model import FileSystemModel
+    from atbcmder.core.fs_model import FileSystemModel
 
     archive_path = tmp_path / "test.zip"
     with zipfile.ZipFile(archive_path, 'w') as zf:
@@ -113,7 +113,7 @@ def test_vfs_navigate_back_from_root(qtbot, tmp_path):
 def test_vfs_navigate_inside_subdirectory_and_back(qtbot, tmp_path):
     """Navigate into a VFS subdirectory, then .. back to VFS root."""
     import zipfile
-    from dcpyapp.core.fs_model import FileSystemModel
+    from atbcmder.core.fs_model import FileSystemModel
 
     archive_path = tmp_path / "test.zip"
     with zipfile.ZipFile(archive_path, 'w') as zf:
@@ -146,7 +146,7 @@ def test_vfs_navigate_inside_subdirectory_and_back(qtbot, tmp_path):
 def test_vfs_entry_paths_are_full_vfs_urls(qtbot, tmp_path):
     """Virtual entries should have full vfs:// paths so navigate_to works."""
     import zipfile
-    from dcpyapp.core.fs_model import FileSystemModel, FileEntry
+    from atbcmder.core.fs_model import FileSystemModel, FileEntry
 
     archive_path = tmp_path / "test.zip"
     with zipfile.ZipFile(archive_path, 'w') as zf:
@@ -168,7 +168,7 @@ def test_vfs_entry_paths_are_full_vfs_urls(qtbot, tmp_path):
 def test_vfs_navigate_to_via_activated_entry(qtbot, tmp_path):
     """Simulate activating an archive file entry by navigating to vfs://path/."""
     import zipfile
-    from dcpyapp.core.fs_model import FileSystemModel
+    from atbcmder.core.fs_model import FileSystemModel
 
     archive_path = tmp_path / "my_archive.zip"
     with zipfile.ZipFile(archive_path, 'w') as zf:
@@ -176,7 +176,7 @@ def test_vfs_navigate_to_via_activated_entry(qtbot, tmp_path):
 
     model = FileSystemModel()
     # Simulate what _on_activated_entry does when Enter is pressed on a .zip file
-    from dcpyapp.core.archive_drivers import get_driver
+    from atbcmder.core.archive_drivers import get_driver
     get_driver(str(archive_path))  # should not raise
     model.navigate_to(f"vfs://{archive_path}/")
     qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)

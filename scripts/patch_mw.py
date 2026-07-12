@@ -1,6 +1,6 @@
 import sys
 
-with open("dcpyapp/ui/main_window.py", "r") as f:
+with open("src/atbcmder/ui/main_window.py", "r") as f:
     content = f.read()
 
 content = content.replace(
@@ -8,5 +8,5 @@ content = content.replace(
     'def cmd_SelectOrDeselectFile(self, event=None) -> None:\n        print("cmd_SelectOrDeselectFile CALLED! active_panel:", self.active_panel)\n        if self.active_panel:'
 )
 
-with open("dcpyapp/ui/main_window.py", "w") as f:
+with open("src/atbcmder/ui/main_window.py", "w") as f:
     f.write(content)

@@ -2,12 +2,12 @@ import json
 import pytest
 from unittest.mock import patch, MagicMock
 
-from dcpyapp.vfs.connection_manager import ConnectionManager, ConnectionConfig
-from dcpyapp.core.config import Config
+from atbcmder.vfs.connection_manager import ConnectionManager, ConnectionConfig
+from atbcmder.core.config import Config
 
 @pytest.fixture
 def mock_config():
-    with patch("dcpyapp.vfs.connection_manager.Config") as mock_cfg_cls:
+    with patch("atbcmder.vfs.connection_manager.Config") as mock_cfg_cls:
         mock_cfg = MagicMock()
         mock_cfg_cls.return_value = mock_cfg
         

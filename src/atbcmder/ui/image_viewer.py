@@ -1,0 +1,358 @@
+"""
+Image viewer dialog — displays image files with zoom and next/prev navigation.
+
+Uses QLabel inside QScrollArea for scrollable image display.
+Arrow keys navigate between sibling image files in the same directory.
++/- or Ctrl+wheel adjusts zoom level.
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from PySide6.QtCore import Qt, QSize, QEvent, QTimer
+from PySide6.QtGui import QPixmap, QKeyEvent, QWheelEvent
+from PySide6.QtWidgets import (
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea,
+    QPushButton, QMessageBox, QSizePolicy, QWidget,
+)
+
+from ..core.i18n import tr
+from ..core.thumbnail_manager import SUPPORTED_EXTENSIONS
+
+
+IMAGE_EXTS = SUPPORTED_EXTENSIONS | {".ico", ".jfif"}
+
+
+def is_image_file(filepath: str) -> bool:
+    """Check if a file is an image based on its extension."""
+    return Path(filepath).suffix.lower() in IMAGE_EXTS
+
+
+class ImageViewerDialog(QDialog):
+    """
+    Image viewer with next/prev navigation among sibling image files.
+
+    Pass ``file_list`` (list of image paths in the same directory) and
+    ``current_index`` (index of the file to show first).  If no list is
+    passed, the dialog auto-discovers sibling images from the directory
+    of ``filepath``.
+    """
+
+    MIN_ZOOM = 0.1
+    MAX_ZOOM = 10.0
+    ZOOM_STEP = 1.25
+
+    def __init__(
+        self,
+        filepath: str,
+        file_list: list[str] | None = None,
+        current_index: int = 0,
+        parent=None,
+    ) -> None:
+        super().__init__(parent)
+        self.filepath = filepath
+        self.setWindowTitle(tr("Image View — %s") % os.path.basename(filepath))
+        self.resize(900, 700)
+
+        # Build the list of image files to navigate
+        if file_list:
+            self._image_list = file_list
+            self._current_idx = current_index
+        else:
+            self._image_list = []
+            self._current_idx = 0
+            d = os.path.dirname(filepath)
+            try:
+                names = sorted(os.listdir(d))
+            except OSError:
+                names = []
+            for n in names:
+                fp = os.path.join(d, n)
+                if os.path.isfile(fp) and is_image_file(fp):
+                    self._image_list.append(fp)
+            # Find current file in list
+            try:
+                self._current_idx = self._image_list.index(filepath)
+            except ValueError:
+                if self._image_list:
+                    self._current_idx = 0
+                    self.filepath = self._image_list[0]
+                else:
+                    self._image_list = [filepath]
+                    self._current_idx = 0
+
+        self._zoom = 1.0
+        self._pixmap = QPixmap()
+        self._auto_fit = True  # default: auto-fit on load and resize
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+
+        # --- Image display area ---
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(False)
+        self.scroll_area.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.scroll_area.setFocusPolicy(Qt.FocusPolicy.NoFocus)  # don't steal keyboard focus
+
+        self.image_label = QLabel(self)
+        self.image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.image_label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
+        self.image_label.setMinimumSize(1, 1)
+        self.scroll_area.setWidget(self.image_label)
+
+        layout.addWidget(self.scroll_area, 1)
+
+        # --- Bottom bar ---
+        bottom_layout = QHBoxLayout()
+        bottom_layout.setContentsMargins(8, 4, 8, 4)
+
+        self.prev_btn = QPushButton("◀ " + tr("Prev"), self)
+        self.prev_btn.clicked.connect(self._prev_image)
+        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)  # never steal keyboard focus
+
+        self.next_btn = QPushButton(tr("Next") + " ▶", self)
+        self.next_btn.clicked.connect(self._next_image)
+        self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+
+        self.info_label = QLabel(self)
+        self.info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.zoom_out_btn = QPushButton("−", self)
+        self.zoom_out_btn.setMaximumWidth(30)
+        self.zoom_out_btn.clicked.connect(lambda: self._set_zoom(self._zoom / self.ZOOM_STEP))
+        self.zoom_out_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+
+        self.zoom_in_btn = QPushButton("+", self)
+        self.zoom_in_btn.setMaximumWidth(30)
+        self.zoom_in_btn.clicked.connect(lambda: self._set_zoom(self._zoom * self.ZOOM_STEP))
+        self.zoom_in_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+
+        self.fit_btn = QPushButton(tr("Fit"), self)
+        self.fit_btn.clicked.connect(self._fit_to_window)
+        self.fit_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+
+        self.actual_btn = QPushButton(tr("1:1"), self)
+        self.actual_btn.clicked.connect(lambda: self._set_zoom(1.0))
+        self.actual_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+
+        self.close_btn = QPushButton(tr("Close"), self)
+        self.close_btn.clicked.connect(self.accept)
+        self.close_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+
+        bottom_layout.addWidget(self.prev_btn)
+        bottom_layout.addWidget(self.info_label, 1)
+        bottom_layout.addWidget(self.next_btn)
+        bottom_layout.addWidget(self.zoom_out_btn)
+        bottom_layout.addWidget(self.zoom_in_btn)
+        bottom_layout.addWidget(self.fit_btn)
+        bottom_layout.addWidget(self.actual_btn)
+        bottom_layout.addWidget(self.close_btn)
+
+        layout.addLayout(bottom_layout)
+
+        # The dialog itself must receive all key events.
+        # NoFocus buttons ensure clicks don't steal keyboard focus.
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+
+        # Install event filter on ALL child widgets so arrow keys are always
+        # intercepted by the dialog — QScrollArea would otherwise use them for
+        # scrolling, preventing image navigation.
+        for child in self.findChildren(QWidget):
+            child.installEventFilter(self)
+
+        # Load the initial image
+        self._load_current()
+
+    # -- image loading --------------------------------------------------------
+
+    def _load_current(self) -> None:
+        """Load the image at ``self._current_idx``."""
+        if not self._image_list:
+            return
+        path = self._image_list[self._current_idx]
+        self.filepath = path
+        self.setWindowTitle(tr("Image View — %s") % os.path.basename(path))
+
+        self._pixmap = QPixmap(path)
+        if self._pixmap.isNull():
+            self.image_label.setText(tr("Cannot load image:\n%s") % path)
+            self.image_label.setPixmap(QPixmap())
+        else:
+            # Always re-enable auto-fit when loading a new image
+            self._auto_fit = True
+            self._fit_to_window()
+
+        self._update_info()
+
+    def _update_info(self) -> None:
+        total = len(self._image_list)
+        cur = self._current_idx + 1 if total else 0
+        name = os.path.basename(self.filepath) if self.filepath else ""
+        w = self._pixmap.width() if not self._pixmap.isNull() else 0
+        h = self._pixmap.height() if not self._pixmap.isNull() else 0
+        zoom_pct = int(self._zoom * 100)
+        self.info_label.setText(
+            f"{cur}/{total}  —  {name}  —  {w}×{h}  —  {zoom_pct}%"
+        )
+
+    # -- zoom -----------------------------------------------------------------
+
+    def _set_zoom(self, factor: float) -> None:
+        factor = max(self.MIN_ZOOM, min(self.MAX_ZOOM, factor))
+        if self._pixmap.isNull():
+            return
+        self._zoom = factor
+        scaled = self._pixmap.scaled(
+            max(1, int(self._pixmap.width() * factor)),
+            max(1, int(self._pixmap.height() * factor)),
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+        self.image_label.setPixmap(scaled)
+        self.image_label.resize(scaled.size())
+        self._update_info()
+
+    def _fit_to_window(self) -> None:
+        if self._pixmap.isNull():
+            return
+        avail = QSize(
+            self.scroll_area.viewport().width() - 20,
+            self.scroll_area.viewport().height() - 20,
+        )
+        pw, ph = self._pixmap.width(), self._pixmap.height()
+        if pw == 0 or ph == 0:
+            return
+        if pw <= avail.width() and ph <= avail.height():
+            self._set_zoom(1.0)
+            return
+        sx = avail.width() / pw
+        sy = avail.height() / ph
+        self._set_zoom(min(sx, sy))
+
+    # -- navigation -----------------------------------------------------------
+
+    def _next_image(self) -> None:
+        if len(self._image_list) <= 1:
+            return
+        self._current_idx = (self._current_idx + 1) % len(self._image_list)
+        self._load_current()
+
+    def _prev_image(self) -> None:
+        if len(self._image_list) <= 1:
+            return
+        self._current_idx = (self._current_idx - 1) % len(self._image_list)
+        self._load_current()
+
+    # -- keyboard -------------------------------------------------------------
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        key = event.key()
+        mod = event.modifiers()
+
+        if key in (Qt.Key.Key_Right, Qt.Key.Key_Down, Qt.Key.Key_PageDown, Qt.Key.Key_Space):
+            self._next_image()
+            event.accept()
+            return
+
+        if key in (Qt.Key.Key_Left, Qt.Key.Key_Up, Qt.Key.Key_PageUp):
+            self._prev_image()
+            event.accept()
+            return
+
+        if key == Qt.Key.Key_Escape:
+            self.accept()
+            event.accept()
+            return
+
+        if key in (Qt.Key.Key_Plus, Qt.Key.Key_Equal):
+            self._auto_fit = False
+            self._set_zoom(self._zoom * self.ZOOM_STEP)
+            event.accept()
+            return
+
+        if key == Qt.Key.Key_Minus:
+            self._auto_fit = False
+            self._set_zoom(self._zoom / self.ZOOM_STEP)
+            event.accept()
+            return
+
+        if key == Qt.Key.Key_0:
+            if mod & Qt.KeyboardModifier.ControlModifier:
+                self._auto_fit = True
+                self._fit_to_window()
+            else:
+                self._auto_fit = False
+                self._set_zoom(1.0)
+            event.accept()
+            return
+
+        # Ctrl+wheel zoom is handled in wheelEvent
+        super().keyPressEvent(event)
+
+    # -- mouse wheel zoom ----------------------------------------------------
+
+    def wheelEvent(self, event: QWheelEvent) -> None:
+        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            delta = event.angleDelta().y()
+            if delta > 0:
+                self._auto_fit = False
+                self._set_zoom(self._zoom * self.ZOOM_STEP)
+            elif delta < 0:
+                self._auto_fit = False
+                self._set_zoom(self._zoom / self.ZOOM_STEP)
+            event.accept()
+            return
+        super().wheelEvent(event)
+
+    # -- window resize --------------------------------------------------------
+
+    def showEvent(self, event) -> None:
+        """After the dialog is shown, grab focus and refit the image."""
+        super().showEvent(event)
+        # Ensure the dialog itself has keyboard focus, not any child widget
+        self.setFocus()
+        if self._auto_fit and not self._pixmap.isNull():
+            # Defer to next event loop iteration so layout is fully settled
+            QTimer.singleShot(0, self._do_auto_fit)
+
+    def _do_auto_fit(self) -> None:
+        """Perform auto-fit if the flag is still set."""
+        if self._auto_fit and not self._pixmap.isNull():
+            self._fit_to_window()
+
+    def resizeEvent(self, event) -> None:
+        """Auto-refit the image when the window is resized."""
+        super().resizeEvent(event)
+        if self._auto_fit and not self._pixmap.isNull():
+            # Defer so viewport has updated size
+            QTimer.singleShot(0, self._do_auto_fit)
+
+    # -- event filter for child widgets ---------------------------------------
+
+    def eventFilter(self, obj, event: QEvent) -> bool:
+        """Intercept arrow key events from child widgets so they always navigate images."""
+        if event.type() == QEvent.Type.KeyPress:
+            key = event.key()
+            if key in (
+                Qt.Key.Key_Left, Qt.Key.Key_Right,
+                Qt.Key.Key_Up, Qt.Key.Key_Down,
+                Qt.Key.Key_PageUp, Qt.Key.Key_PageDown,
+                Qt.Key.Key_Space,
+                Qt.Key.Key_Plus, Qt.Key.Key_Minus, Qt.Key.Key_Equal,
+                Qt.Key.Key_0,
+            ):
+                self.keyPressEvent(event)
+                return True  # consume — don't let the child process it
+        return super().eventFilter(obj, event)
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("Image View — %s") % os.path.basename(self.filepath))
+        self.prev_btn.setText("◀ " + tr("Prev"))
+        self.next_btn.setText(tr("Next") + " ▶")
+        self.fit_btn.setText(tr("Fit"))
+        self.close_btn.setText(tr("Close"))
+        self._update_info()

@@ -1,9 +1,9 @@
 from typing import Any
 from PySide6.QtWidgets import QDialog, QTreeWidget, QLineEdit, QRadioButton, QTreeWidgetItem
 from PySide6.QtCore import Qt
-from ..ui.options.options_dialog import OptionsDialog
-from ..ui.options.page_toolbar import ToolbarOptionsPage
-from ..core.toolbar_manager import ToolbarItem
+from atbcmder.ui.options.options_dialog import OptionsDialog
+from atbcmder.ui.options.page_toolbar import ToolbarOptionsPage
+from atbcmder.core.toolbar_manager import ToolbarItem
 
 def test_toolbar_page_in_options(qtbot: Any) -> None:
     """Test that the toolbar options page is registered in the OptionsDialog."""

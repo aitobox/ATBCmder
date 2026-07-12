@@ -17,8 +17,8 @@ mock_webdav3.Client = mock_client_class_mock
 sys.modules["webdav3"] = mock_webdav3
 sys.modules["webdav3.client"] = mock_webdav3
 
-from dcpyapp.vfs.webdav_vfs import WebDAVVFS
-from dcpyapp.vfs.base_network import VFSURL
+from atbcmder.vfs.webdav_vfs import WebDAVVFS
+from atbcmder.vfs.base_network import VFSURL
 
 @pytest.fixture
 def mock_client_class():

@@ -1,6 +1,6 @@
 import os
 from PySide6.QtCore import QCoreApplication
-from dcpyapp.ui.archive_dlg import ArchiveDialog
+from atbcmder.ui.archive_dlg import ArchiveDialog
 
 def test_archive_dialog_ui(qtbot, tmp_path):
     # Pack mode

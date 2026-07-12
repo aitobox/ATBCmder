@@ -9,4 +9,4 @@ source /opt/homebrew/anaconda3/etc/profile.d/conda.sh
 conda activate ATBDoubleCMD
 
 # Run app
-python -m dcpyapp.main "$@"
+PYTHONPATH=src python -m atbcmder.main "$@"

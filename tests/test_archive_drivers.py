@@ -1,6 +1,6 @@
 import os
 import pytest
-from dcpyapp.core.archive_drivers import get_driver, ZipDriver, TarDriver, SevenZipDriver
+from atbcmder.core.archive_drivers import get_driver, ZipDriver, TarDriver, SevenZipDriver
 
 def test_driver_registry():
     driver_class = get_driver("test.zip")

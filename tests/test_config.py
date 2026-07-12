@@ -1,11 +1,11 @@
 import os
 import pytest
 import xml.etree.ElementTree as ET
-from dcpyapp.core.config import Config, xml_to_dict, _LIST_TAGS
+from atbcmder.core.config import Config, xml_to_dict, _LIST_TAGS
 
 @pytest.fixture(autouse=True)
 def mock_config_path(tmp_path):
-    import dcpyapp.core.config as config_mod
+    import atbcmder.core.config as config_mod
     orig_file = config_mod._CONFIG_FILE
     orig_dir = config_mod._CONFIG_DIR
     config_mod._CONFIG_FILE = tmp_path / "doublecmd.xml"
@@ -21,7 +21,7 @@ def mock_config_path(tmp_path):
     config_mod.Config._instance = None
 
 def test_xml_config_get_set(tmp_path):
-    import dcpyapp.core.config as config_mod
+    import atbcmder.core.config as config_mod
     cfg_file = config_mod._CONFIG_FILE
     
     cfg = Config()
@@ -112,7 +112,7 @@ def test_xml_to_dict_heuristics():
 
 
 def test_new_hotkey_defaults():
-    from dcpyapp.core.config import _DEFAULTS
+    from atbcmder.core.config import _DEFAULTS
     hotkeys = _DEFAULTS["hotkeys"]
     assert hotkeys["Main"]["Ctrl+PgDn"] == "cm_OpenArchive"
     assert "Editor" in hotkeys

@@ -4,7 +4,7 @@ import shutil
 import pytest
 from unittest.mock import patch
 from PySide6.QtCore import Qt
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 @pytest.fixture(autouse=True)
 def mock_config_paths(tmp_path):
@@ -13,7 +13,7 @@ def mock_config_paths(tmp_path):
         if "path" in option:
             return str(tmp_path)
         return default
-    with patch('dcpyapp.core.config.Config.get', side_effect=mock_get):
+    with patch('atbcmder.core.config.Config.get', side_effect=mock_get):
         yield
 
 def test_backspace_navigates_parent(qtbot, tmp_path):
@@ -216,7 +216,7 @@ def test_history_popup_action_navigates_to_recent_path(qtbot, tmp_path, monkeypa
                     action.triggered.callback(False)
                     break
 
-    monkeypatch.setattr("dcpyapp.ui.file_panel.QMenu", FakeMenu)
+    monkeypatch.setattr("atbcmder.ui.file_panel.QMenu", FakeMenu)
 
     panel._show_history_popup()
 

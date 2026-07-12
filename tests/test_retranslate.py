@@ -1,5 +1,5 @@
 """
-Tests for dcpyapp.core.retranslate.
+Tests for atbcmder.core.retranslate.
 
 These tests construct lightweight QWidget subtrees (no QApplication
 window shown) using the pytest-qt ``qapp`` fixture already provided by
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QLabel, QWidget
 
-from dcpyapp.core.retranslate import retranslate_all
+from atbcmder.core.retranslate import retranslate_all
 
 
 class _Stats:
@@ -85,7 +85,7 @@ def test_retranslate_all_skips_widgets_without_method(qapp) -> None:
 
 def test_retranslate_all_no_qapp_is_noop(monkeypatch) -> None:
     monkeypatch.setattr(
-        "dcpyapp.core.retranslate.QApplication.instance", staticmethod(lambda: None)
+        "atbcmder.core.retranslate.QApplication.instance", staticmethod(lambda: None)
     )
     retranslate_all()  # must not raise
 

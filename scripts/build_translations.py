@@ -7,10 +7,10 @@ Convenience wrapper that runs mine_translations then compile_mo in one step.
 Usage::
 
     # Build all languages:
-    python -m dcpyapp.scripts.build_translations
+    python -m scripts.build_translations
 
     # Build specific languages:
-    python -m dcpyapp.scripts.build_translations --languages zh_CN de fr
+    python -m scripts.build_translations --languages zh_CN de fr
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print("=== Step 1: Mining upstream translations ===")
     result = subprocess.run(
-        [sys.executable, "-m", "dcpyapp.scripts.mine_translations", *mine_args],
+        [sys.executable, "-m", "scripts.mine_translations", *mine_args],
         cwd=str(Path(__file__).parent.parent.parent),
     )
     if result.returncode != 0:
@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print("\n=== Step 2: Compiling .mo files ===")
     result = subprocess.run(
-        [sys.executable, "-m", "dcpyapp.scripts.compile_mo", *compile_args],
+        [sys.executable, "-m", "scripts.compile_mo", *compile_args],
         cwd=str(Path(__file__).parent.parent.parent),
     )
     if result.returncode != 0:

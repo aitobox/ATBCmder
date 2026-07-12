@@ -6,8 +6,8 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt
 
-from dcpyapp.core.navigation_history import NavigationHistory
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.core.navigation_history import NavigationHistory
+from atbcmder.ui.main_window import MainWindow
 
 
 def test_navigation_history_recent_paths_are_deduped_and_limited():

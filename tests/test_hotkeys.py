@@ -1,6 +1,6 @@
 from PySide6.QtGui import QKeyEvent, QKeySequence
 from PySide6.QtCore import Qt, QEvent
-from dcpyapp.core.hotkeys import HotkeyManager
+from atbcmder.core.hotkeys import HotkeyManager
 
 def test_hotkeys_resolution():
     # Reset singleton instance to ensure clean state
@@ -34,11 +34,11 @@ def test_hotkey_manager_contexts():
     # Mock config defaults to be empty for hotkeys, to ensure that the pre-defined contexts
     # are always initialized by the HotkeyManager itself, regardless of defaults/user config.
     try:
-        with patch("dcpyapp.core.hotkeys.Config") as mock_config_cls:
+        with patch("atbcmder.core.hotkeys.Config") as mock_config_cls:
             # Mock Config().get() to return empty dict
             mock_config_cls.return_value.get.return_value = {}
             
-            with patch("dcpyapp.core.config._DEFAULTS", {"hotkeys": {"Main": {}}}):
+            with patch("atbcmder.core.config._DEFAULTS", {"hotkeys": {"Main": {}}}):
                 HotkeyManager._reset_instance()
                 mgr = HotkeyManager()
                 for ctx in ["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"]:

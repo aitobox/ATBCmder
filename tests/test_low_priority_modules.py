@@ -5,10 +5,10 @@ Tests for NavigationHistory, CommandParser, ColumnManager, CLI parser.
 import os
 import pytest
 
-from dcpyapp.core.navigation_history import NavigationHistory
-from dcpyapp.ui.command_parser import CommandParser, CommandHistory, CommandResult
-from dcpyapp.core.column_manager import ColumnManager, ColumnProfile, ColumnDef
-from dcpyapp.core.cli import parse_args, CLIOptions
+from atbcmder.core.navigation_history import NavigationHistory
+from atbcmder.ui.command_parser import CommandParser, CommandHistory, CommandResult
+from atbcmder.core.column_manager import ColumnManager, ColumnProfile, ColumnDef
+from atbcmder.core.cli import parse_args, CLIOptions
 
 
 # ---------------------------------------------------------------------------

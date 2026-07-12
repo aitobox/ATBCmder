@@ -1,0 +1,255 @@
+"""
+Privilege elevation framework — detect and execute file operations with
+administrator/root privileges when permission errors occur.
+
+Supported methods:
+  - macOS: ``osascript`` with "with administrator privileges"
+  - Linux: ``pkexec`` (polkit) or ``sudo -A`` (SUDO_ASKPASS)
+  - Windows: ``ShellExecuteW`` with "runas" verb
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, Optional
+
+
+# ---------------------------------------------------------------------------
+# Result
+# ---------------------------------------------------------------------------
+
+@dataclass
+class ElevatedResult:
+    """Result of an elevated file operation."""
+    success: bool
+    message: str = ""
+    stdout: str = ""
+    stderr: str = ""
+    return_code: int = 0
+
+
+# ---------------------------------------------------------------------------
+# Abstract elevator
+# ---------------------------------------------------------------------------
+
+class ElevatorBase(ABC):
+    """Abstract base for platform-specific privilege elevation."""
+
+    @abstractmethod
+    def is_available(self) -> bool:
+        """Check if this elevation method is available on the current system."""
+        ...
+
+    @abstractmethod
+    def run_elevated(self, command: list[str], description: str = "") -> ElevatedResult:
+        """Run *command* with elevated privileges.
+
+        Returns an :class:`ElevatedResult` indicating success/failure.
+        """
+        ...
+
+    # --- convenience wrappers ------------------------------------------------
+
+    def copy(self, src: str, dst: str) -> ElevatedResult:
+        return self.run_elevated(
+            [sys.executable, "-c", f"import shutil; shutil.copy2({src!r}, {dst!r})"],
+            description=f"Copy {src} → {dst}",
+        )
+
+    def move(self, src: str, dst: str) -> ElevatedResult:
+        return self.run_elevated(
+            [sys.executable, "-c", f"import shutil; shutil.move({src!r}, {dst!r})"],
+            description=f"Move {src} → {dst}",
+        )
+
+    def delete(self, path: str) -> ElevatedResult:
+        return self.run_elevated(
+            [sys.executable, "-c", f"import os, shutil; shutil.rmtree({path!r}) if os.path.isdir({path!r}) else os.remove({path!r})"],
+            description=f"Delete {path}",
+        )
+
+    def mkdir(self, path: str, mode: int = 0o755) -> ElevatedResult:
+        return self.run_elevated(
+            [sys.executable, "-c", f"import os; os.makedirs({path!r}, exist_ok=True, mode={mode!r})"],
+            description=f"Create directory {path}",
+        )
+
+
+# ---------------------------------------------------------------------------
+# macOS — osascript
+# ---------------------------------------------------------------------------
+
+class MacOSElevator(ElevatorBase):
+    """macOS privilege elevation via AppleScript ``do shell script ... with administrator privileges``."""
+
+    def is_available(self) -> bool:
+        return platform.system() == "Darwin"
+
+    def run_elevated(self, command: list[str], description: str = "") -> ElevatedResult:
+        if not self.is_available():
+            return ElevatedResult(success=False, message="macOS elevation not available on this platform")
+
+        # Build the shell command string
+        shell_cmd = " ".join(self._quote_arg(a) for a in command)
+        applescript = f'do shell script "{shell_cmd}" with administrator privileges'
+
+        try:
+            proc = subprocess.run(
+                ["osascript", "-e", applescript],
+                capture_output=True, text=True, timeout=120,
+            )
+            return ElevatedResult(
+                success=proc.returncode == 0,
+                stdout=proc.stdout,
+                stderr=proc.stderr,
+                return_code=proc.returncode,
+                message="OK" if proc.returncode == 0 else proc.stderr.strip(),
+            )
+        except subprocess.TimeoutExpired:
+            return ElevatedResult(success=False, message="Elevation timed out")
+        except Exception as exc:
+            return ElevatedResult(success=False, message=str(exc))
+
+    @staticmethod
+    def _quote_arg(arg: str) -> str:
+        """Quote a shell argument for AppleScript 'do shell script'."""
+        return "'" + arg.replace("'", "'\\''") + "'"
+
+
+# ---------------------------------------------------------------------------
+# Linux — pkexec / sudo
+# ---------------------------------------------------------------------------
+
+class SudoElevator(ElevatorBase):
+    """Linux privilege elevation via pkexec or sudo -A."""
+
+    def is_available(self) -> bool:
+        return platform.system() != "Windows" and (
+            shutil.which("pkexec") is not None or shutil.which("sudo") is not None
+        )
+
+    def _use_pkexec(self) -> bool:
+        return shutil.which("pkexec") is not None
+
+    def run_elevated(self, command: list[str], description: str = "") -> ElevatedResult:
+        if self._use_pkexec():
+            full_cmd = ["pkexec"] + command
+        else:
+            # sudo -A (askpass) — requires SUDO_ASKPASS to be set
+            askpass = os.environ.get("SUDO_ASKPASS", "")
+            if askpass:
+                full_cmd = ["sudo", "-A"] + command
+            else:
+                full_cmd = ["sudo"] + command
+
+        try:
+            proc = subprocess.run(
+                full_cmd, capture_output=True, text=True, timeout=120,
+            )
+            return ElevatedResult(
+                success=proc.returncode == 0,
+                stdout=proc.stdout,
+                stderr=proc.stderr,
+                return_code=proc.returncode,
+                message="OK" if proc.returncode == 0 else proc.stderr.strip(),
+            )
+        except subprocess.TimeoutExpired:
+            return ElevatedResult(success=False, message="Elevation timed out")
+        except FileNotFoundError:
+            return ElevatedResult(success=False, message="No elevation tool found")
+        except Exception as exc:
+            return ElevatedResult(success=False, message=str(exc))
+
+
+# ---------------------------------------------------------------------------
+# Windows — runas
+# ---------------------------------------------------------------------------
+
+class WindowsElevator(ElevatorBase):
+    """Windows privilege elevation via ShellExecuteW 'runas' verb."""
+
+    def is_available(self) -> bool:
+        return platform.system() == "Windows"
+
+    def run_elevated(self, command: list[str], description: str = "") -> ElevatedResult:
+        if not self.is_available():
+            return ElevatedResult(success=False, message="Windows elevation not available on this platform")
+
+        try:
+            import ctypes
+            # Write command to a temp batch file so we can capture output
+            batch = tempfile.NamedTemporaryFile(
+                mode="w", suffix=".bat", delete=False, prefix="dc_elev_"
+            )
+            batch.write("@echo off\n")
+            batch.write(" ".join(self._quote(a) for a in command) + " > %TEMP%\\dc_elev_out.txt 2>&1\n")
+            batch.close()
+
+            hwnd = 0
+            operation = "runas"
+            file = batch.name
+            params = ""
+            show = 0  # SW_HIDE
+            result = ctypes.windll.shell32.ShellExecuteW(  # type: ignore[attr-defined]
+                hwnd, operation, file, params, None, show
+            )
+            # ShellExecuteW returns HINSTANCE > 32 on success
+            success = result > 32
+            os.unlink(batch.name)
+
+            return ElevatedResult(
+                success=success,
+                message="OK" if success else "UAC elevation cancelled or failed",
+            )
+        except Exception as exc:
+            return ElevatedResult(success=False, message=str(exc))
+
+    @staticmethod
+    def _quote(arg: str) -> str:
+        if " " in arg or '"' in arg:
+            return '"' + arg.replace('"', '\\"') + '"'
+        return arg
+
+
+# ---------------------------------------------------------------------------
+# Factory / auto-detection
+# ---------------------------------------------------------------------------
+
+def detect_elevation_method() -> Optional[ElevatorBase]:
+    """Auto-detect the best available elevation method for the current platform."""
+    candidates: list[ElevatorBase] = []
+
+    system = platform.system()
+    if system == "Darwin":
+        candidates.append(MacOSElevator())
+    elif system == "Windows":
+        candidates.append(WindowsElevator())
+    else:
+        candidates.append(SudoElevator())
+
+    for elevator in candidates:
+        if elevator.is_available():
+            return elevator
+    return None
+
+
+def run_elevated(command: list[str], description: str = "") -> ElevatedResult:
+    """Convenience: detect elevation method and run *command* elevated."""
+    elevator = detect_elevation_method()
+    if elevator is None:
+        return ElevatedResult(success=False, message="No elevation method available")
+    return elevator.run_elevated(command, description)
+
+
+def is_elevation_available() -> bool:
+    """Check if any elevation method is available."""
+    return detect_elevation_method() is not None

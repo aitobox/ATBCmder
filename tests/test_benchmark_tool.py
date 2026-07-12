@@ -7,7 +7,7 @@ import tempfile
 
 import pytest
 
-from dcpyapp.tool.benchmark_tool import BenchmarkWorker, BenchmarkResult
+from atbcmder.tool.benchmark_tool import BenchmarkWorker, BenchmarkResult
 
 
 class TestBenchmarkWorker:

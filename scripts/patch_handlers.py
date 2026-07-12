@@ -1,4 +1,4 @@
-with open("dcpyapp/ui/main_window.py", "r") as f:
+with open("src/atbcmder/ui/main_window.py", "r") as f:
     content = f.read()
 
 # Fix cmd_Open
@@ -13,10 +13,10 @@ new_open = """        row = view.currentIndex().row()
             entry = model.entry_at(row)"""
 content = content.replace(old_open, new_open)
 
-with open("dcpyapp/ui/main_window.py", "w") as f:
+with open("src/atbcmder/ui/main_window.py", "w") as f:
     f.write(content)
 
-with open("dcpyapp/ui/file_panel.py", "r") as f:
+with open("src/atbcmder/ui/file_panel.py", "r") as f:
     content = f.read()
 
 # Fix select_or_deselect_current
@@ -31,5 +31,5 @@ new_sel = """    def select_or_deselect_current(self, calculate_size: bool = Tru
         if row >= 0:"""
 content = content.replace(old_sel, new_sel)
 
-with open("dcpyapp/ui/file_panel.py", "w") as f:
+with open("src/atbcmder/ui/file_panel.py", "w") as f:
     f.write(content)

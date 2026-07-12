@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QApplication
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtCore import Qt, QEvent
 import sys

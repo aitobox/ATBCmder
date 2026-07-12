@@ -1,0 +1,184 @@
+"""
+Internationalization (i18n) module.
+
+Uses Python's ``gettext`` (stdlib) for string translation lookup.
+Provides a ``tr()`` function as a shorthand for ``gettext.gettext()``.
+
+Language files are stored in ``atbcmder/locale/<lang>/LC_MESSAGES/atbcmder.po``
+compiled to ``.mo`` files. If the locale is not found, strings fall back
+to the original (English).
+"""
+
+from __future__ import annotations
+
+import gettext as _gettext
+import locale as _locale
+import os
+import sys
+from pathlib import Path
+from typing import Callable, Optional
+
+
+# ---------------------------------------------------------------------------
+# Module-level translation state
+# ---------------------------------------------------------------------------
+
+_translation = _gettext.NullTranslations()  # default: no-op translation
+_current_language: str = "en"
+_locale_dir: str = str(Path(__file__).parent.parent / "locale")
+
+# Subscribers notified on live language switches (see ``change_language``).
+_subscribers: list[Callable[[str], None]] = []
+
+
+def _apply_language(lang: str) -> str:
+    """Load the gettext translation for *lang* and update module state.
+
+    Returns the resolved language code (falls back to ``"en"`` when *lang*
+    is empty). Does **not** notify subscribers.
+    """
+    global _translation, _current_language
+
+    try:
+        translation = _gettext.translation(
+            "atbcmder",
+            localedir=_locale_dir,
+            languages=[lang] if lang else None,
+            fallback=True,
+        )
+    except Exception:
+        translation = _gettext.NullTranslations()
+
+    _translation = translation
+    _current_language = lang or "en"
+
+    # Install in builtins for convenience
+    _translation.install()
+
+    return _current_language
+
+
+def setup(locale_dir: Optional[str] = None, language: Optional[str] = None) -> str:
+    """Set up gettext translation.
+
+    *locale_dir*: directory containing language subdirectories.
+                  Defaults to ``atbcmder/locale``.
+
+    *language*: target language code (e.g. ``"zh_CN"``, ``"de"``).
+                If ``None``, auto-detect from system locale.
+
+    Returns the actually-set language code. Does not fire subscribers
+    (use :func:`change_language` for live retranslation).
+    """
+    global _locale_dir
+
+    if locale_dir is not None:
+        _locale_dir = locale_dir
+
+    # Determine language
+    if language is None:
+        # Auto-detect from system locale
+        try:
+            lang_code, _ = _locale.getlocale()
+        except Exception:
+            lang_code = "en"
+    else:
+        lang_code = language
+
+    return _apply_language(lang_code)
+
+
+def on_language_changed(callback: Callable[[str], None]) -> Callable[[], None]:
+    """Register *callback* to be invoked on live language changes.
+
+    If *callback* is already registered, the second registration is a no-op
+    (no duplicate entries). Returns an unsubscribe closure. Calling it
+    removes one occurrence of *callback* from the subscriber list. The
+    closure is idempotent: a second (or later) call is a no-op.
+    """
+    if callback not in _subscribers:
+        _subscribers.append(callback)
+
+    def _unsubscribe() -> None:
+        try:
+            _subscribers.remove(callback)
+        except ValueError:
+            pass
+
+    return _unsubscribe
+
+
+def change_language(language: str) -> str:
+    """Switch to *language* at runtime and notify subscribers.
+
+    If *language* equals the currently cached language (``_current_language``),
+    this is a no-op and subscribers are **not** fired.
+
+    Otherwise the translation is reloaded via :func:`_apply_language` and
+    every registered subscriber is called with the resolved language code.
+    A subscriber that raises is isolated: the exception is reported to
+    ``stderr`` and remaining subscribers still fire, so one faulty listener
+    cannot break the broadcast.
+
+    Returns the resolved language code.
+    """
+    if language == _current_language:
+        return _current_language
+
+    resolved = _apply_language(language)
+
+    for cb in list(_subscribers):
+        try:
+            cb(resolved)
+        except Exception as exc:
+            name = getattr(cb, "__name__", repr(cb))
+            print(f"i18n: subscriber {name} raised: {exc!r}", file=sys.stderr)
+
+    return resolved
+
+
+def tr(message: str) -> str:
+    """Translate *message* to the current language.
+
+    Falls back to the original string if no translation is available.
+    """
+    return _translation.gettext(message)
+
+
+def ntr(singular: str, plural: str, n: int) -> str:
+    """Translate plural forms."""
+    return _translation.ngettext(singular, plural, n)
+
+
+def current_language() -> str:
+    """Return the currently set language code (e.g. ``"en"``, ``"zh_CN"``)."""
+    return _current_language
+
+
+def list_available_languages(locale_dir: Optional[str] = None) -> list[str]:
+    """Return a list of available language codes from *locale_dir*."""
+    if locale_dir is None:
+        locale_dir = Path(__file__).parent.parent / "locale"
+    else:
+        locale_dir = Path(locale_dir)
+
+    languages: list[str] = ["en"]  # English is always available (source)
+
+    if not locale_dir.is_dir():
+        return languages
+
+    for entry in locale_dir.iterdir():
+        if entry.is_dir():
+            mo = entry / "LC_MESSAGES" / "atbcmder.mo"
+            po = entry / "LC_MESSAGES" / "atbcmder.po"
+            if mo.is_file() or po.is_file():
+                languages.append(entry.name)
+
+    return sorted(languages)
+
+
+# ---------------------------------------------------------------------------
+# Initialize on import with system defaults
+# ---------------------------------------------------------------------------
+
+setup()

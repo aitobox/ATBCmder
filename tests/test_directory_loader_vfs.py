@@ -13,9 +13,9 @@ from pathlib import Path
 
 import pytest
 
-import dcpyapp.vfs.registry as reg
-from dcpyapp.core.fs_model import DirectoryLoader
-from dcpyapp.vfs.base_network import BaseNetworkVFS, RemoteEntry, VFSURL
+import atbcmder.vfs.registry as reg
+from atbcmder.core.fs_model import DirectoryLoader
+from atbcmder.vfs.base_network import BaseNetworkVFS, RemoteEntry, VFSURL
 
 
 # ---------------------------------------------------------------------------
@@ -25,7 +25,7 @@ from dcpyapp.vfs.base_network import BaseNetworkVFS, RemoteEntry, VFSURL
 @pytest.fixture(autouse=True)
 def _clean_registry():
     """Save/restore the global driver registry and clear VFSSessionCache after each test."""
-    from dcpyapp.vfs.session_cache import VFSSessionCache
+    from atbcmder.vfs.session_cache import VFSSessionCache
     saved = dict(reg._DRIVER_REGISTRY)
     yield
     VFSSessionCache.close_all()   # clear cached connections
@@ -38,7 +38,7 @@ TEST_TMP = Path(__file__).parent / "tmp"
 
 @pytest.fixture
 def test_dir():
-    """Provide an isolated temp directory inside dcpyapp/tests/tmp/."""
+    """Provide an isolated temp directory inside atbcmder/tests/tmp/."""
     d = TEST_TMP / "loader_regression"
     d.mkdir(parents=True, exist_ok=True)
     yield d

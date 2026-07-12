@@ -6,7 +6,7 @@ import platform
 
 import pytest
 
-from dcpyapp.core.elevation import (
+from atbcmder.core.elevation import (
     ElevatedResult, ElevatorBase, MacOSElevator, SudoElevator,
     WindowsElevator, detect_elevation_method, is_elevation_available,
     run_elevated,
@@ -68,7 +68,7 @@ class TestDetection:
 
     def test_run_elevated_no_method(self, monkeypatch):
         """When no elevation method is available, returns failure."""
-        from dcpyapp.core import elevation as elev_mod
+        from atbcmder.core import elevation as elev_mod
         monkeypatch.setattr(elev_mod, "detect_elevation_method", lambda: None)
         result = run_elevated(["echo", "hi"])
         assert result.success is False

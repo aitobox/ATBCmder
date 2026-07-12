@@ -9,7 +9,7 @@ from unittest.mock import patch, MagicMock
 from PySide6.QtCore import Qt, QPoint
 from PySide6.QtWidgets import QApplication
 
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 @pytest.fixture
 def app(qapp):
@@ -17,7 +17,7 @@ def app(qapp):
 
 @pytest.fixture
 def main_win(app):
-    with patch('dcpyapp.core.config.Config.save'):
+    with patch('atbcmder.core.config.Config.save'):
         win = MainWindow()
         yield win
         win.close()

@@ -1,22 +1,22 @@
 """
-Extract translatable strings from the dcpyapp source tree.
+Extract translatable strings from the atbcmder source tree.
 
-Walks all ``*.py`` files under a source root (default: ``dcpyapp/``),
-finds every call to :func:`dcpyapp.core.i18n.tr` (alias ``tr``) and
-:func:`dcpyapp.core.i18n.ntr` (alias ``ntr``), and writes a gettext
+Walks all ``*.py`` files under a source root (default: ``atbcmder/``),
+finds every call to :func:`atbcmder.core.i18n.tr` (alias ``tr``) and
+:func:`atbcmder.core.i18n.ntr` (alias ``ntr``), and writes a gettext
 ``.pot`` (PO template) file with one entry per unique ``msgid``, plus
 all source locations where it appears.
 
 Usage (as a module, from repo root)::
 
-    PYTHONPATH=. conda run -n ATBDoubleCMD python -m dcpyapp.scripts.extract_strings \\
-        --source dcpyapp \\
-        --output dcpyapp/locale/dcpyapp.pot
+    PYTHONPATH=. conda run -n ATBDoubleCMD python -m scripts.extract_strings \\
+        --source atbcmder \\
+        --output atbcmder/locale/atbcmder.pot
 
 Or programmatically::
 
-    from dcpyapp.scripts.extract_strings import extract_into_pot
-    extract_into_pot(source="dcpyapp", output="dcpyapp/locale/dcpyapp.pot")
+    from scripts.extract_strings import extract_into_pot
+    extract_into_pot(source="atbcmder", output="src/atbcmder/locale/atbcmder.pot")
 
 Skip directories by default: ``scripts``, ``tests``, ``locale``, and any
 ``__pycache__``. Strings are deduplicated by their literal text; multiple
@@ -65,7 +65,7 @@ class StringEntry:
 
 # Function names that produce translations. We match by *simple name*,
 # regardless of import alias, since the codebase imports them as ``tr`` /
-# ``ntr`` from dcpyapp.core.i18n.
+# ``ntr`` from atbcmder.core.i18n.
 _TR_FUNCS = {"tr", "ntr"}
 
 # Class-level attribute names that hold user-visible English source strings
@@ -300,7 +300,7 @@ def _wrap_po_string(prefix: str, value: str, indent: str = "    ") -> str:
     return "\n".join(lines)
 
 
-def render_pot(entries: dict[str, StringEntry], project: str = "dcpyapp",
+def render_pot(entries: dict[str, StringEntry], project: str = "atbcmder",
               version: str = "1.0", charset: str = "UTF-8") -> str:
     """Render *entries* into a gettext ``.pot`` template as a string."""
     buf = io.StringIO()
@@ -363,7 +363,7 @@ def render_pot(entries: dict[str, StringEntry], project: str = "dcpyapp",
 # ---------------------------------------------------------------------------
 
 
-def extract_into_pot(source: str = "dcpyapp", output: str = "dcpyapp/locale/dcpyapp.pot",
+def extract_into_pot(source: str = "atbcmder", output: str = "src/atbcmder/locale/atbcmder.pot",
                      skip_dirs: Iterable[str] = ("scripts", "tests", "locale")) -> int:
     """Extract strings under *source* and write the .pot template to *output*.
 
@@ -382,10 +382,10 @@ def main(argv: list[str] | None = None) -> int:
         prog="extract_strings",
         description="Extract tr()/ntr() strings into a gettext .pot template.",
     )
-    parser.add_argument("--source", default="dcpyapp",
-                        help="Source root to walk (default: dcpyapp)")
-    parser.add_argument("--output", default="dcpyapp/locale/dcpyapp.pot",
-                        help="Output .pot file path (default: dcpyapp/locale/dcpyapp.pot)")
+    parser.add_argument("--source", default="atbcmder",
+                        help="Source root to walk (default: atbcmder)")
+    parser.add_argument("--output", default="src/atbcmder/locale/atbcmder.pot",
+                        help="Output .pot file path (default: atbcmder/locale/atbcmder.pot)")
     parser.add_argument("--skip", nargs="*", default=["scripts", "tests", "locale"],
                         help="Directory names to skip (default: scripts tests locale)")
     args = parser.parse_args(argv)

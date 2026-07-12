@@ -1,7 +1,7 @@
 import os
 import time
 import pytest
-from dcpyapp.core.file_ops import calc_dir_size, wipe_path, WipeWorker, CopyMoveWorker
+from atbcmder.core.file_ops import calc_dir_size, wipe_path, WipeWorker, CopyMoveWorker
 
 def test_calc_dir_size(tmp_path):
     d = tmp_path / "subdir"
@@ -246,7 +246,7 @@ def test_copy_move_worker_confirm_overwrite_false(tmp_path):
     dest_file = dest_dir / "test.txt"
     dest_file.write_text("existing content")
     
-    from dcpyapp.core.config import Config
+    from atbcmder.core.config import Config
     # Set confirm_overwrite config to False
     Config().set("operations", "confirm_overwrite", False)
     
@@ -276,9 +276,9 @@ def test_copy_move_worker_confirm_overwrite_false(tmp_path):
 
 
 def test_hotkeys_page_reset_defaults(qtbot):
-    from dcpyapp.ui.options.page_hotkeys import HotkeysPage
-    from dcpyapp.core.config import Config, _DEFAULTS
-    from dcpyapp.core.hotkeys import HotkeyManager
+    from atbcmder.ui.options.page_hotkeys import HotkeysPage
+    from atbcmder.core.config import Config, _DEFAULTS
+    from atbcmder.core.hotkeys import HotkeyManager
     
     # Reset Config & HotkeyManager singleton to clean state
     Config._instance = None

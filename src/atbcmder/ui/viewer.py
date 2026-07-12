@@ -1,0 +1,103 @@
+"""
+Read-only text file viewer (F3).
+"""
+from __future__ import annotations
+
+import os
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QDialog, QVBoxLayout, QHBoxLayout, QPlainTextEdit,
+    QPushButton, QLabel, QLineEdit, QMessageBox, QCheckBox
+)
+
+from ..core.i18n import tr
+from .highlighter import CodeHighlighter
+
+
+class ViewerDialog(QDialog):
+    def __init__(self, filepath: str, parent=None) -> None:
+        super().__init__(parent)
+        self.filepath = filepath
+        self.setWindowTitle(tr("View - %s") % os.path.basename(filepath))
+        self.resize(700, 500)
+
+        layout = QVBoxLayout(self)
+
+        # Search panel
+        search_layout = QHBoxLayout()
+        self.search_input = QLineEdit(self)
+        self.search_input.setPlaceholderText(tr("Find text..."))
+        self.search_input.returnPressed.connect(self._find_text)
+
+        self.find_btn = QPushButton(tr("Find Next"), self)
+        self.find_btn.clicked.connect(self._find_text)
+
+        self.hex_toggle = QCheckBox(tr("Hex View"), self)
+        self.hex_toggle.toggled.connect(self._toggle_hex_view)
+
+        self.search_label = QLabel(tr("Search:"), self)
+        search_layout.addWidget(self.search_label)
+        search_layout.addWidget(self.search_input)
+        search_layout.addWidget(self.find_btn)
+        search_layout.addWidget(self.hex_toggle)
+        search_layout.addStretch()
+
+        # Text view
+        self.text_edit = QPlainTextEdit(self)
+        self.text_edit.setReadOnly(True)
+        self.text_edit.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
+        self.highlighter = CodeHighlighter(self.text_edit.document())
+
+        layout.addLayout(search_layout)
+        layout.addWidget(self.text_edit)
+
+        self._load_file()
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("View - %s") % os.path.basename(self.filepath))
+        self.search_input.setPlaceholderText(tr("Find text..."))
+        self.find_btn.setText(tr("Find Next"))
+        self.hex_toggle.setText(tr("Hex View"))
+        self.search_label.setText(tr("Search:"))
+
+    def _toggle_hex_view(self, checked: bool) -> None:
+        self._load_file(hex_mode=checked)
+
+    def _load_file(self, hex_mode: bool = False) -> None:
+        try:
+            if hex_mode:
+                with open(self.filepath, "rb") as f:
+                    content_bytes = f.read()
+
+                # Format as hex dump
+                lines = []
+                for i in range(0, len(content_bytes), 16):
+                    chunk = content_bytes[i:i+16]
+                    hex_str = " ".join(f"{b:02x}" for b in chunk)
+                    ascii_str = "".join(chr(b) if 32 <= b <= 126 else "." for b in chunk)
+                    lines.append(f"{i:08x}  {hex_str:<47}  {ascii_str}")
+                self.text_edit.setPlainText("\n".join(lines))
+            else:
+                with open(self.filepath, "r", encoding="utf-8", errors="replace") as f:
+                    content = f.read()
+                self.text_edit.setPlainText(content)
+        except OSError as e:
+            QMessageBox.critical(self, tr("Error"), tr("Could not load file:\n%s") % str(e))
+            if not self.isVisible():
+                self.reject()
+
+    def _find_text(self) -> None:
+        text = self.search_input.text()
+        if not text:
+            return
+
+        # Move cursor to find next occurrence
+        found = self.text_edit.find(text)
+        if not found:
+            # Wrap around search from beginning
+            cursor = self.text_edit.textCursor()
+            cursor.movePosition(cursor.MoveOperation.Start)
+            self.text_edit.setTextCursor(cursor)
+            found = self.text_edit.find(text)
+            if not found:
+                QMessageBox.information(self, tr("Search"), tr("Text '%s' not found.") % text)

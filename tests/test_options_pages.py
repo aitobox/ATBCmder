@@ -1,12 +1,12 @@
 """Tests for options pages and config defaults."""
 import pytest
-from dcpyapp.core.config import Config
+from atbcmder.core.config import Config
 
 
 @pytest.fixture(autouse=True)
 def _isolate_config(tmp_path, monkeypatch):
     """Isolate config to a temp file so tests don't pollute the real config."""
-    import dcpyapp.core.config as cfg_mod
+    import atbcmder.core.config as cfg_mod
     monkeypatch.setattr(cfg_mod, "_CONFIG_DIR", tmp_path)
     monkeypatch.setattr(cfg_mod, "_CONFIG_FILE", tmp_path / "test_config.xml")
     Config._instance = None
@@ -116,14 +116,14 @@ class TestConfigDefaults:
 
 class TestBaseOptionsPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.base_page import BaseOptionsPage
+        from atbcmder.ui.options.base_page import BaseOptionsPage
         page = BaseOptionsPage()
         qtbot.addWidget(page)
         assert page.is_dirty() is False
         assert page.page_title == "Unknown"
 
     def test_mark_dirty(self, qtbot):
-        from dcpyapp.ui.options.base_page import BaseOptionsPage
+        from atbcmder.ui.options.base_page import BaseOptionsPage
         page = BaseOptionsPage()
         page.mark_dirty()
         assert page.is_dirty() is True
@@ -133,21 +133,21 @@ class TestBaseOptionsPage:
 
 class TestLanguagePage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_language import LanguagePage
+        from atbcmder.ui.options.page_language import LanguagePage
         page = LanguagePage()
         qtbot.addWidget(page)
         assert page.page_title == "Language"
 
     def test_load_settings(self, qtbot):
-        from dcpyapp.ui.options.page_language import LanguagePage
+        from atbcmder.ui.options.page_language import LanguagePage
         page = LanguagePage()
         qtbot.addWidget(page)
         page.load_settings()
         assert page._lang_combo.count() > 0
 
     def test_save_settings(self, qtbot):
-        from dcpyapp.ui.options.page_language import LanguagePage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_language import LanguagePage
+        from atbcmder.core.config import Config
         page = LanguagePage()
         qtbot.addWidget(page)
         page._lang_combo.setCurrentText("zh_CN")
@@ -158,21 +158,21 @@ class TestLanguagePage:
 
 class TestPackerPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_packer import PackerPage
+        from atbcmder.ui.options.page_packer import PackerPage
         page = PackerPage()
         qtbot.addWidget(page)
         assert page.page_title == "Packer"
 
     def test_load_settings(self, qtbot):
-        from dcpyapp.ui.options.page_packer import PackerPage
+        from atbcmder.ui.options.page_packer import PackerPage
         page = PackerPage()
         qtbot.addWidget(page)
         page.load_settings()
         assert page._format_combo.count() > 0
 
     def test_save_settings(self, qtbot):
-        from dcpyapp.ui.options.page_packer import PackerPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_packer import PackerPage
+        from atbcmder.core.config import Config
         page = PackerPage()
         qtbot.addWidget(page)
         page._sevenzip_edit.setText("/custom/7z")
@@ -183,14 +183,14 @@ class TestPackerPage:
 
 class TestViewerPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_viewer import ViewerPage
+        from atbcmder.ui.options.page_viewer import ViewerPage
         page = ViewerPage()
         qtbot.addWidget(page)
         assert page.page_title == "Viewer"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_viewer import ViewerPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_viewer import ViewerPage
+        from atbcmder.core.config import Config
         page = ViewerPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -201,8 +201,8 @@ class TestViewerPage:
         Config().set("viewer", "wrap_text", False)
 
     def test_external_viewer_settings(self, qtbot):
-        from dcpyapp.ui.options.page_viewer import ViewerPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_viewer import ViewerPage
+        from atbcmder.core.config import Config
         page = ViewerPage()
         qtbot.addWidget(page)
         page._ext_enabled_check.setChecked(True)
@@ -216,14 +216,14 @@ class TestViewerPage:
 
 class TestEditorPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_editor import EditorPage
+        from atbcmder.ui.options.page_editor import EditorPage
         page = EditorPage()
         qtbot.addWidget(page)
         assert page.page_title == "Editor"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_editor import EditorPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_editor import EditorPage
+        from atbcmder.core.config import Config
         page = EditorPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -234,8 +234,8 @@ class TestEditorPage:
         Config().set("editor", "tab_width", 8)
 
     def test_external_editor(self, qtbot):
-        from dcpyapp.ui.options.page_editor import EditorPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_editor import EditorPage
+        from atbcmder.core.config import Config
         page = EditorPage()
         qtbot.addWidget(page)
         page._ext_enabled_check.setChecked(True)
@@ -249,14 +249,14 @@ class TestEditorPage:
 
 class TestHotlistPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_hotlist import DirectoryHotlistPage
+        from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
         page = DirectoryHotlistPage()
         qtbot.addWidget(page)
         assert page.page_title == "Directory Hotlist"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_hotlist import DirectoryHotlistPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
+        from atbcmder.core.config import Config
         page = DirectoryHotlistPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -269,14 +269,14 @@ class TestHotlistPage:
 
 class TestQuickSearchPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_quicksearch import QuickSearchPage
+        from atbcmder.ui.options.page_quicksearch import QuickSearchPage
         page = QuickSearchPage()
         qtbot.addWidget(page)
         assert page.page_title == "Quick Search/Filter"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_quicksearch import QuickSearchPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_quicksearch import QuickSearchPage
+        from atbcmder.core.config import Config
         page = QuickSearchPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -289,14 +289,14 @@ class TestQuickSearchPage:
 
 class TestPluginsPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_plugins import PluginsPage
+        from atbcmder.ui.options.page_plugins import PluginsPage
         page = PluginsPage()
         qtbot.addWidget(page)
         assert page.page_title == "Plugins"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_plugins import PluginsPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_plugins import PluginsPage
+        from atbcmder.core.config import Config
         page = PluginsPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -309,14 +309,14 @@ class TestPluginsPage:
 
 class TestTabsPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_tabs import TabsPage
+        from atbcmder.ui.options.page_tabs import TabsPage
         page = TabsPage()
         qtbot.addWidget(page)
         assert page.page_title == "Folder Tabs"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_tabs import TabsPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_tabs import TabsPage
+        from atbcmder.core.config import Config
         page = TabsPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -327,8 +327,8 @@ class TestTabsPage:
         Config().set("tabs", "always_visible", True)
 
     def test_limit_spin(self, qtbot):
-        from dcpyapp.ui.options.page_tabs import TabsPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_tabs import TabsPage
+        from atbcmder.core.config import Config
         page = TabsPage()
         qtbot.addWidget(page)
         page._limit_spin.setValue(10)
@@ -339,14 +339,14 @@ class TestTabsPage:
 
 class TestFileViewPage:
     def test_creation(self, qtbot):
-        from dcpyapp.ui.options.page_fileview import FileViewPage
+        from atbcmder.ui.options.page_fileview import FileViewPage
         page = FileViewPage()
         qtbot.addWidget(page)
         assert page.page_title == "File Views"
 
     def test_load_save(self, qtbot):
-        from dcpyapp.ui.options.page_fileview import FileViewPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_fileview import FileViewPage
+        from atbcmder.core.config import Config
         page = FileViewPage()
         qtbot.addWidget(page)
         page.load_settings()
@@ -357,8 +357,8 @@ class TestFileViewPage:
         Config().set("view", "sort_case_sensitive", False)
 
     def test_date_format(self, qtbot):
-        from dcpyapp.ui.options.page_fileview import FileViewPage
-        from dcpyapp.core.config import Config
+        from atbcmder.ui.options.page_fileview import FileViewPage
+        from atbcmder.core.config import Config
         page = FileViewPage()
         qtbot.addWidget(page)
         page._datetime_edit.setText("%d/%m/%Y")
@@ -369,7 +369,7 @@ class TestFileViewPage:
 
 class TestOptionsDialogIntegration:
     def test_all_pages_registered(self, qtbot):
-        from dcpyapp.ui.options.options_dialog import OptionsDialog
+        from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
         page_titles = dlg._get_page_titles()
@@ -384,14 +384,14 @@ class TestOptionsDialogIntegration:
         assert "File Views" in page_titles
 
     def test_page_switching(self, qtbot):
-        from dcpyapp.ui.options.options_dialog import OptionsDialog
+        from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
         dlg._switch_to_page("Language")
         assert dlg._stacked.currentWidget().page_title == "Language"
 
     def test_total_page_count(self, qtbot):
-        from dcpyapp.ui.options.options_dialog import OptionsDialog
+        from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
         assert len(dlg._pages) == 12

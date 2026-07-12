@@ -1,8 +1,8 @@
-# dcpyapp/tests/test_page_hotlist.py
+# atbcmder/tests/test_page_hotlist.py
 import pytest
 from PySide6.QtWidgets import QWidget
-from dcpyapp.ui.options.page_hotlist import DirectoryHotlistPage
-from dcpyapp.core.config import Config
+from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
+from atbcmder.core.config import Config
 
 def test_page_hotlist_crud(qtbot, tmp_path):
     cfg = Config()

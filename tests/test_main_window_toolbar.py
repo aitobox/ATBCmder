@@ -1,8 +1,8 @@
 from typing import Any
 from unittest.mock import patch, PropertyMock
 from PySide6.QtWidgets import QApplication, QToolButton, QMenu
-from ..ui.main_window import MainWindow
-from ..core.toolbar_manager import ToolbarItem, ToolbarDef
+from atbcmder.ui.main_window import MainWindow
+from atbcmder.core.toolbar_manager import ToolbarItem, ToolbarDef
 
 def test_toolbar_menu_rendering(qtbot) -> None:
     win = MainWindow()
@@ -31,8 +31,8 @@ def test_toolbar_execute_external(qtbot) -> None:
     # Set up some state for macro expansion
     win._set_active_panel(win.left_panel)
     
-    with patch('dcpyapp.core.fs_model.FileSystemModel.current_path', new_callable=PropertyMock) as mock_path:
+    with patch('atbcmder.core.fs_model.FileSystemModel.current_path', new_callable=PropertyMock) as mock_path:
         mock_path.return_value = "/test/active/path"
-        with patch('dcpyapp.ui.main_window.QProcess.startDetached') as mock_start:
+        with patch('atbcmder.ui.main_window.QProcess.startDetached') as mock_start:
             win._execute_external(ext_item)
             mock_start.assert_called_once_with("echo", ["/test/active/path"])

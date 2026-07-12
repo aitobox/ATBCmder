@@ -2,17 +2,17 @@
 Compile gettext .po catalogs into .mo files.
 
 Pure-Python implementation that parses .po files (reusing the parser
-from :mod:`dcpyapp.scripts.mine_translations`) and writes binary .mo
+from :mod:`scripts.mine_translations`) and writes binary .mo
 files in the format documented in the GNU gettext manual (the same
 format the C tool ``msgfmt`` produces). The output is loadable by
 :func:`gettext.translation` and used at runtime by
-:mod:`dcpyapp.core.i18n`.
+:mod:`atbcmder.core.i18n`.
 
 Usage (from repo root)::
 
-    PYTHONPATH=. conda run -n ATBDoubleCMD python -m dcpyapp.scripts.compile_mo \\
-        --locale-dir dcpyapp/locale \\
-        --domain dcpyapp \\
+    PYTHONPATH=. conda run -n ATBDoubleCMD python -m scripts.compile_mo \\
+        --locale-dir atbcmder/locale \\
+        --domain atbcmder \\
         --languages zh_CN de fr
 
 If ``--languages`` is omitted, every ``<lang>/LC_MESSAGES/<domain>.po``
@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 from typing import Iterable
 
-from dcpyapp.scripts.mine_translations import parse_po
+from scripts.mine_translations import parse_po
 
 
 # ---------------------------------------------------------------------------
@@ -124,7 +124,7 @@ def compile_po_to_mo(po_path: str | os.PathLike, mo_path: str | os.PathLike) -> 
     else:
         # Emit a minimal valid header so the .mo is loadable.
         pairs.append((b"", (
-            "Project-Id-Version: dcpyapp 1.0\n"
+            "Project-Id-Version: atbcmder 1.0\n"
             "Content-Type: text/plain; charset=UTF-8\n"
             "Content-Transfer-Encoding: 8bit\n"
             "MIME-Version: 1.0\n"
@@ -176,7 +176,7 @@ def compile_po_to_mo(po_path: str | os.PathLike, mo_path: str | os.PathLike) -> 
 # ---------------------------------------------------------------------------
 
 
-def discover_po_files(locale_dir: str | os.PathLike, domain: str = "dcpyapp") -> list[Path]:
+def discover_po_files(locale_dir: str | os.PathLike, domain: str = "atbcmder") -> list[Path]:
     """Return all ``<locale_dir>/<lang>/LC_MESSAGES/<domain>.po`` paths."""
     out = []
     for lang_dir in Path(locale_dir).iterdir():
@@ -193,10 +193,10 @@ def main(argv: list[str] | None = None) -> int:
         prog="compile_mo",
         description="Compile gettext .po catalogs into .mo binaries.",
     )
-    parser.add_argument("--locale-dir", default="dcpyapp/locale",
-                        help="Locale root (default: dcpyapp/locale)")
-    parser.add_argument("--domain", default="dcpyapp",
-                        help="Text domain (default: dcpyapp)")
+    parser.add_argument("--locale-dir", default="src/atbcmder/locale",
+                        help="Locale root (default: atbcmder/locale)")
+    parser.add_argument("--domain", default="atbcmder",
+                        help="Text domain (default: atbcmder)")
     parser.add_argument("--languages", nargs="*", default=None,
                         help="Specific language codes; default: all found")
     args = parser.parse_args(argv)

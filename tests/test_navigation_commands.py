@@ -4,7 +4,7 @@ import shutil
 from unittest.mock import patch
 from pathlib import Path
 from PySide6.QtCore import Qt
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 def test_navigation_commands(qtbot):
     temp_dir = os.path.realpath(tempfile.mkdtemp())
@@ -32,7 +32,7 @@ def test_navigation_commands(qtbot):
             return temp_dir
         return original_expanduser(path)
 
-    with patch('dcpyapp.core.config.Config.get', side_effect=mock_get), \
+    with patch('atbcmder.core.config.Config.get', side_effect=mock_get), \
          patch('os.path.expanduser', side_effect=mock_expanduser):
         try:
             window = MainWindow()

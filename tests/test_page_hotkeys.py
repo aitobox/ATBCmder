@@ -1,13 +1,13 @@
 import pytest
 from unittest.mock import patch, MagicMock
 from PySide6.QtWidgets import QDialog, QMessageBox
-from dcpyapp.ui.options.page_hotkeys import HotkeysPage
-from dcpyapp.core.config import Config
+from atbcmder.ui.options.page_hotkeys import HotkeysPage
+from atbcmder.core.config import Config
 
 @pytest.fixture(autouse=True)
 def _isolate_config(tmp_path, monkeypatch):
     """Isolate config to a temp file so tests don't pollute the real config."""
-    import dcpyapp.core.config as cfg_mod
+    import atbcmder.core.config as cfg_mod
     monkeypatch.setattr(cfg_mod, "_CONFIG_DIR", tmp_path)
     monkeypatch.setattr(cfg_mod, "_CONFIG_FILE", tmp_path / "test_config.xml")
     Config._instance = None
@@ -41,7 +41,7 @@ def test_conflict_on_add_overwrite(qtbot):
     page._bindings["Main"] = {"Ctrl+P": "cm_Edit"}
     page.context_combo.setCurrentText("Main")
     
-    with patch("dcpyapp.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
+    with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
          patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
         
         mock_dlg = MagicMock()
@@ -65,7 +65,7 @@ def test_conflict_on_add_cancel(qtbot):
     page._bindings["Main"] = {"Ctrl+P": "cm_Edit"}
     page.context_combo.setCurrentText("Main")
     
-    with patch("dcpyapp.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
+    with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
          patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
         
         mock_dlg = MagicMock()
@@ -93,7 +93,7 @@ def test_conflict_on_edit_overwrite(qtbot):
     # Select the row for Ctrl+E (row 0 in sorted bindings: Ctrl+E is before Ctrl+P)
     page.table.selectRow(0)
     
-    with patch("dcpyapp.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
+    with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
          patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
         
         mock_dlg = MagicMock()
@@ -121,7 +121,7 @@ def test_conflict_on_edit_cancel(qtbot):
     
     page.table.selectRow(0)
     
-    with patch("dcpyapp.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
+    with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
          patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
         
         mock_dlg = MagicMock()
@@ -148,7 +148,7 @@ def test_no_conflict_on_edit_same_key(qtbot):
     
     page.table.selectRow(0)
     
-    with patch("dcpyapp.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
+    with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
          patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
         
         mock_dlg = MagicMock()

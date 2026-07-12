@@ -7,7 +7,7 @@ import tempfile
 
 import pytest
 
-from dcpyapp.core.comparer import BulkComparer, CompareMode, ContentCompareResult
+from atbcmder.core.comparer import BulkComparer, CompareMode, ContentCompareResult
 
 
 class TestBulkComparer:

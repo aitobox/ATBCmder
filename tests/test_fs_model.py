@@ -1,6 +1,6 @@
 import os
 from PySide6.QtCore import QCoreApplication
-from dcpyapp.core.fs_model import FileSystemModel
+from atbcmder.core.fs_model import FileSystemModel
 
 def test_parent_directory_entry_exists(qtbot):
     model = FileSystemModel()

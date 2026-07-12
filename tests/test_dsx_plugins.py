@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from dcpyapp.plugins.dsx.base_dsx import BaseDSXPlugin
-from dcpyapp.plugins.dsx.plugin_manager import DSXPluginManager
-from dcpyapp.plugins.dsx.pdf_plugin import PDFPlugin
-from dcpyapp.plugins.dsx.office_plugin import OfficePlugin
-from dcpyapp.plugins.dsx.image_metadata import ImageMetadataPlugin
-from dcpyapp.plugins.dsx.source_ast import SourceASTPlugin
+from atbcmder.plugins.dsx.base_dsx import BaseDSXPlugin
+from atbcmder.plugins.dsx.plugin_manager import DSXPluginManager
+from atbcmder.plugins.dsx.pdf_plugin import PDFPlugin
+from atbcmder.plugins.dsx.office_plugin import OfficePlugin
+from atbcmder.plugins.dsx.image_metadata import ImageMetadataPlugin
+from atbcmder.plugins.dsx.source_ast import SourceASTPlugin
 
 
 class TestBaseDSXPlugin:

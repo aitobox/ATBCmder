@@ -1,0 +1,217 @@
+"""
+Base class for network VFS drivers and URI parsing.
+
+VFS URLs follow the pattern:
+    vfs://{scheme}://{user}@{host}:{port}/{path}
+
+Examples:
+    vfs://sftp://user@example.com:22/home/user/
+    vfs://ftp://anonymous@ftp.example.com:21/pub/
+    vfs://smb://user@server/share/
+    vfs://webdav://user@server:443/
+    vfs://gdrive://user@/
+
+The ``scheme`` after ``vfs://`` identifies which driver handles the URL.
+"""
+
+from __future__ import annotations
+
+import os
+import stat
+import time
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from typing import Any, Generator, Optional
+from urllib.parse import urlparse, parse_qs, unquote
+
+
+# ---------------------------------------------------------------------------
+# URL parsing
+# ---------------------------------------------------------------------------
+
+@dataclass
+class VFSURL:
+    """Parsed VFS network URL."""
+
+    scheme: str          # sftp, ftp, smb, webdav, gdrive
+    user: str            # username ("" if anonymous)
+    password: str        # password ("" if none)
+    host: str            # hostname
+    port: int            # port (0 = protocol default)
+    path: str            # remote path (always starts with /)
+    label: str = ""      # optional display label
+
+    @property
+    def uri(self) -> str:
+        """Reconstruct the full vfs:// URI."""
+        userinfo = self.user or "anonymous"
+        port_part = f":{self.port}" if self.port else ""
+        return f"vfs://{self.scheme}://{userinfo}@{self.host}{port_part}{self.path}"
+
+
+def parse_vfs_url(url: str) -> Optional[VFSURL]:
+    """Parse a ``vfs://`` URL into a :class:`VFSURL`.
+
+    Returns ``None`` if the URL doesn't start with ``vfs://`` or is malformed.
+    """
+    if not url.startswith("vfs://"):
+        return None
+    # Strip "vfs://" prefix, leaving the embedded scheme URL
+    rest = url[6:]  # len("vfs://") == 6
+    parsed = urlparse(f"//{rest}" if "://" not in rest else rest)
+
+    # The embedded scheme is the first segment before "://"
+    if "://" in rest:
+        embedded_scheme = rest.split("://")[0]
+    else:
+        embedded_scheme = "sftp"  # fallback
+
+    user = parsed.username or ""
+    password = parsed.password or ""
+    host = parsed.hostname or ""
+    port = parsed.port or 0
+    path = parsed.path or "/"
+    if not path.startswith("/"):
+        path = "/" + path
+
+    return VFSURL(
+        scheme=embedded_scheme,
+        user=unquote(user),
+        password=unquote(password),
+        host=host,
+        port=port,
+        path=path,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Remote file entry
+# ---------------------------------------------------------------------------
+
+@dataclass
+class RemoteEntry:
+    """Lightweight representation of a remote filesystem entry."""
+
+    name: str
+    path: str
+    is_dir: bool
+    is_link: bool = False
+    size: int = -1
+    mtime: float = 0.0
+    mode: int = 0
+    owner: str = ""
+
+    @property
+    def is_hidden(self) -> bool:
+        return self.name.startswith(".")
+
+
+# ---------------------------------------------------------------------------
+# Abstract base class
+# ---------------------------------------------------------------------------
+
+class BaseNetworkVFS(ABC):
+    """Abstract base for network VFS drivers.
+
+    Subclasses implement the protocol-specific I/O methods.
+    The base class provides retry, timeout, and credentials injection.
+    """
+
+    # Default timeouts (seconds)
+    CONNECT_TIMEOUT: int = 30
+    READ_TIMEOUT: int = 60
+    MAX_RETRIES: int = 3
+
+    DEFAULT_PORTS = {
+        "sftp": 22,
+        "ftp": 21,
+        "ftps": 990,
+        "smb": 445,
+        "webdav": 443,
+        "gdrive": 443,
+    }
+
+    def __init__(self, url: VFSURL, password: str = "") -> None:
+        self._url = url
+        self._password = password or url.password
+        self._connected = False
+        self._port = url.port or self.DEFAULT_PORTS.get(url.scheme, 0)
+
+    # --- connection lifecycle -------------------------------------------------
+
+    @abstractmethod
+    def connect(self) -> bool:
+        """Establish connection. Returns True on success."""
+        ...
+
+    @abstractmethod
+    def close(self) -> None:
+        """Close the connection and free resources."""
+        ...
+
+    @property
+    def is_connected(self) -> bool:
+        return self._connected
+
+    # --- directory listing ----------------------------------------------------
+
+    @abstractmethod
+    def listdir(self, path: str = "") -> list[RemoteEntry]:
+        """List entries in *path* (relative to root if empty)."""
+        ...
+
+    @abstractmethod
+    def stat(self, path: str) -> Optional[RemoteEntry]:
+        """Get entry info for a single path."""
+        ...
+
+    # --- file transfer --------------------------------------------------------
+
+    @abstractmethod
+    def download(self, remote_path: str, local_path: str) -> bool:
+        """Download a remote file to a local path."""
+        ...
+
+    @abstractmethod
+    def upload(self, local_path: str, remote_path: str) -> bool:
+        """Upload a local file to a remote path."""
+        ...
+
+    # --- file operations ------------------------------------------------------
+
+    @abstractmethod
+    def rmdir(self, path: str) -> bool:
+        """Remove a remote empty directory."""
+        ...
+
+    @abstractmethod
+    def remove(self, path: str) -> bool:
+        """Remove a remote file."""
+        ...
+
+    @abstractmethod
+    def mkdir(self, path: str) -> bool:
+        """Create a remote directory."""
+        ...
+
+    @abstractmethod
+    def rename(self, old_path: str, new_path: str) -> bool:
+        """Rename/mmove a remote file or directory."""
+        ...
+
+    # --- helpers -------------------------------------------------------------
+
+    def _retry(self, func, *args, **kwargs) -> Any:
+        """Execute *func* with retry logic."""
+        last_exc: Exception | None = None
+        for attempt in range(self.MAX_RETRIES):
+            try:
+                return func(*args, **kwargs)
+            except Exception as exc:
+                last_exc = exc
+                if attempt < self.MAX_RETRIES - 1:
+                    time.sleep(2 ** attempt)  # exponential backoff
+        raise last_exc  # type: ignore[misc]
+
+    def __repr__(self) -> str:
+        return f"<{self.__class__.__name__} {self._url.scheme}://{self._url.host}>"

@@ -1,5 +1,5 @@
 """
-Tests for TextPanel and BaseViewerPanel (dcpyapp/ui/universal_viewer/).
+Tests for TextPanel and BaseViewerPanel (atbcmder/ui/universal_viewer/).
 """
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import os
 import pytest
 from PySide6.QtWidgets import QApplication
 
-from dcpyapp.ui.universal_viewer.base_panel import BaseViewerPanel
-from dcpyapp.ui.universal_viewer.text_panel import (
+from atbcmder.ui.universal_viewer.base_panel import BaseViewerPanel
+from atbcmder.ui.universal_viewer.text_panel import (
     MAX_TEXT_SIZE,
     TextPanel,
     _build_hex_dump,

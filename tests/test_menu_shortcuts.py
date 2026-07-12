@@ -6,9 +6,9 @@ from __future__ import annotations
 import pytest
 from PySide6.QtGui import QKeySequence
 
-from dcpyapp.ui.main_window import MainWindow
-from dcpyapp.core.hotkeys import HotkeyManager
-from dcpyapp.ui.options.page_hotkeys import HotkeysPage
+from atbcmder.ui.main_window import MainWindow
+from atbcmder.core.hotkeys import HotkeyManager
+from atbcmder.ui.options.page_hotkeys import HotkeysPage
 
 
 def test_menu_shortcuts_sync(qtbot):

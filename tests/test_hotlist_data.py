@@ -1,6 +1,6 @@
 import pytest
-import dcpyapp.core.config as config_mod
-from dcpyapp.core.config import Config
+import atbcmder.core.config as config_mod
+from atbcmder.core.config import Config
 
 def test_hotlist_defaults_and_crud(tmp_path):
     cfg_file = tmp_path / "test.xml"

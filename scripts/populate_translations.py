@@ -4355,7 +4355,7 @@ def main():
     merged_dicts = {}
     
     for lang in primary_langs:
-        po_path = Path(f"dcpyapp/locale/{lang}/LC_MESSAGES/dcpyapp.po")
+        po_path = Path(f"src/atbcmder/locale/{lang}/LC_MESSAGES/atbcmder.po")
         po_trans = parse_po(po_path)
         
         merged = {}
@@ -4375,7 +4375,7 @@ def main():
         merged_dicts[lang] = merged
         print(f"  {lang}: {len(merged)} total translations")
         
-    de_fr_path = Path("dcpyapp/scripts/translations_de_fr.py")
+    de_fr_path = Path("scripts/translations_de_fr.py")
     de_fr_content = f'''"""
 Complete translation dictionaries for German and French.
 """
@@ -4388,7 +4388,7 @@ FR: dict[str, str] = {dict_to_str(merged_dicts['fr'])}
     de_fr_path.write_text(de_fr_content, encoding="utf-8")
     print(f"Updated {de_fr_path}")
 
-    ja_ko_path = Path("dcpyapp/scripts/translations_ja_ko.py")
+    ja_ko_path = Path("scripts/translations_ja_ko.py")
     ja_ko_content = f'''"""
 Complete translation dictionaries for Japanese and Korean.
 """
@@ -4401,7 +4401,7 @@ KO: dict[str, str] = {dict_to_str(merged_dicts['ko'])}
     ja_ko_path.write_text(ja_ko_content, encoding="utf-8")
     print(f"Updated {ja_ko_path}")
 
-    es_it_path = Path("dcpyapp/scripts/translations_es_it.py")
+    es_it_path = Path("scripts/translations_es_it.py")
     es_it_content = f'''"""
 Complete translation dictionaries for Spanish and Italian.
 """
@@ -4414,7 +4414,7 @@ IT: dict[str, str] = {dict_to_str(merged_dicts['it'])}
     es_it_path.write_text(es_it_content, encoding="utf-8")
     print(f"Updated {es_it_path}")
 
-    ru_pt_path = Path("dcpyapp/scripts/translations_ru_pt.py")
+    ru_pt_path = Path("scripts/translations_ru_pt.py")
     ru_pt_content = f'''"""
 Complete translation dictionaries for Russian and Portuguese.
 """
@@ -4427,7 +4427,7 @@ PT: dict[str, str] = {dict_to_str(merged_dicts['pt'])}
     ru_pt_path.write_text(ru_pt_content, encoding="utf-8")
     print(f"Updated {ru_pt_path}")
 
-    fill_trans_path = Path("dcpyapp/scripts/fill_translations.py")
+    fill_trans_path = Path("scripts/fill_translations.py")
     fill_trans_content = fill_trans_path.read_text(encoding="utf-8")
     
     fill_trans_content = replace_dict_in_file(fill_trans_content, "_ZH_CN", dict_to_str(merged_dicts['zh_CN']))

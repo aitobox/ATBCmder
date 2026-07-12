@@ -4,10 +4,10 @@ Tests for the enhanced command registry and command modules.
 
 import pytest
 
-from dcpyapp.core.cmd_registry import (
+from atbcmder.core.cmd_registry import (
     CommandRegistry, CommandInfo, get_registry, reset_registry,
 )
-from dcpyapp.core.commands import register_all
+from atbcmder.core.commands import register_all
 
 
 class TestCommandRegistry:

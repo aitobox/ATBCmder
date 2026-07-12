@@ -4,7 +4,7 @@ Tests for the file associations system.
 
 import pytest
 
-from dcpyapp.core.file_associations import (
+from atbcmder.core.file_associations import (
     FileAction, FileAssociation, AssociationManager, substitute_tokens,
 )
 

@@ -1,7 +1,7 @@
 from unittest.mock import Mock
 from PySide6.QtCore import Qt, QMimeData, QUrl
-from dcpyapp.ui.file_panel import FileTableView, FilePanel
-from dcpyapp.core.fs_model import FileSystemModel
+from atbcmder.ui.file_panel import FileTableView, FilePanel
+from atbcmder.core.fs_model import FileSystemModel
 
 def test_drag_drop_enabled(qtbot):
     model = FileSystemModel()

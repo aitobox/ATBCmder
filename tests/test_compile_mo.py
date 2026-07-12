@@ -1,4 +1,4 @@
-"""Tests for the gettext .po -> .mo compiler (dcpyapp.scripts.compile_mo)."""
+"""Tests for the gettext .po -> .mo compiler (atbcmder.scripts.compile_mo)."""
 from __future__ import annotations
 
 import gettext
@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from dcpyapp.scripts.compile_mo import (
+from scripts.compile_mo import (
     compile_po_to_mo,
     discover_po_files,
     _MAGIC,
 )
-from dcpyapp.scripts.mine_translations import render_po, PoEntry
+from scripts.mine_translations import render_po, PoEntry
 
 
 def _write_po(path: Path, entries: list[PoEntry], header_msgstr: str = "") -> None:
@@ -111,16 +111,16 @@ class TestDiscoverPoFiles:
     def test_finds_all(self, tmp_path: Path):
         for lang in ("en", "de", "fr", "zh_CN"):
             d = tmp_path / lang / "LC_MESSAGES"
-            _write_po(d / "dcpyapp.po", [])
-        files = discover_po_files(tmp_path, domain="dcpyapp")
+            _write_po(d / "atbcmder.po", [])
+        files = discover_po_files(tmp_path, domain="atbcmder")
         assert len(files) == 4
         assert {f.parent.parent.name for f in files} == {"en", "de", "fr", "zh_CN"}
 
     def test_ignores_non_po(self, tmp_path: Path):
         (tmp_path / "x").mkdir()
         (tmp_path / "x" / "LC_MESSAGES").mkdir()
-        (tmp_path / "x" / "LC_MESSAGES" / "dcpyapp.mo").write_bytes(b"")
-        files = discover_po_files(tmp_path, domain="dcpyapp")
+        (tmp_path / "x" / "LC_MESSAGES" / "atbcmder.mo").write_bytes(b"")
+        files = discover_po_files(tmp_path, domain="atbcmder")
         assert files == []
 
 
@@ -129,15 +129,15 @@ class TestRealMinedLocale:
 
     def test_zh_cn_mo_loads_and_translates_known_string(self):
         # Path relative to repo root.
-        zh_dir = Path("dcpyapp/locale/zh_CN/LC_MESSAGES")
-        po = zh_dir / "dcpyapp.po"
-        mo = zh_dir / "dcpyapp.mo"
+        zh_dir = Path("src/atbcmder/locale/zh_CN/LC_MESSAGES")
+        po = zh_dir / "atbcmder.po"
+        mo = zh_dir / "atbcmder.mo"
         if not po.is_file():
             pytest.skip("zh_CN .po not yet mined; run mine_translations first")
         # Ensure .mo is present (compile lazily).
         if not mo.is_file() or mo.stat().st_mtime < po.stat().st_mtime:
             compile_po_to_mo(po, mo)
-        t = gettext.translation("dcpyapp", localedir="dcpyapp/locale",
+        t = gettext.translation("atbcmder", localedir="src/atbcmder/locale",
                                 languages=["zh_CN"])
         # At least some mining succeeded; confirm a known translated
         # string ("File" is in the canonical Pascal catalog).
@@ -149,7 +149,7 @@ class TestRealMinedLocale:
 
     def test_all_compiled_mos_load(self):
         """Every mined .mo file should load via gettext without error."""
-        files = discover_po_files("dcpyapp/locale", domain="dcpyapp")
+        files = discover_po_files("src/atbcmder/locale", domain="atbcmder")
         if not files:
             pytest.skip("no mined .po files present; run mine_translations first")
         for po in files:
@@ -157,7 +157,7 @@ class TestRealMinedLocale:
             if not mo.is_file() or mo.stat().st_mtime < po.stat().st_mtime:
                 compile_po_to_mo(po, mo)
             lang = po.parent.parent.name
-            t = gettext.translation("dcpyapp", localedir="dcpyapp/locale",
+            t = gettext.translation("atbcmder", localedir="src/atbcmder/locale",
                                     languages=[lang])
             # Should not raise.
             assert t.gettext("__definitely_unknown__") == "__definitely_unknown__"

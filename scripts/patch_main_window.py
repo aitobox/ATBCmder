@@ -1,5 +1,5 @@
 import re
-with open("dcpyapp/ui/main_window.py", "r") as f:
+with open("src/atbcmder/ui/main_window.py", "r") as f:
     content = f.read()
 
 # Fix focus on startup
@@ -56,5 +56,5 @@ context_menu_code = """
 if "def show_context_menu" not in content:
     content = content.replace("    def _init_fkeys(self) -> None:", context_menu_code + "\n    def _init_fkeys(self) -> None:")
 
-with open("dcpyapp/ui/main_window.py", "w") as f:
+with open("src/atbcmder/ui/main_window.py", "w") as f:
     f.write(content)

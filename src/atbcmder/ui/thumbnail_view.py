@@ -1,0 +1,238 @@
+"""
+Thumbnail view — icon-mode QListView for displaying file thumbnails.
+
+Uses the same FileSystemModel as FileTableView.  Image files show their
+actual content as thumbnails; non-image files show the system file icon.
+"""
+from __future__ import annotations
+
+from PySide6.QtCore import Qt, Signal, QModelIndex, QSize, QMimeData, QUrl
+from PySide6.QtGui import (
+    QKeyEvent, QMouseEvent, QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
+)
+from PySide6.QtWidgets import QListView, QAbstractItemView
+
+from ..core.fs_model import FileSystemModel, FileEntry
+from ..core.hotkeys import HotkeyManager
+from ..core.i18n import tr
+
+
+class ThumbnailView(QListView):
+    """
+    QListView in IconMode for grid thumbnail display.
+
+    Emits the same signals as FileTableView (activated_entry, space_pressed,
+    files_dropped) so FilePanelTab can treat both views interchangeably.
+    """
+
+    activated_entry = Signal(FileEntry)
+    space_pressed = Signal(int)
+    files_dropped = Signal(list, str, bool)
+
+    THUMB_SIZE = 96
+    GRID_W = 140
+    GRID_H = 140
+
+    def __init__(self, model: FileSystemModel, parent=None) -> None:
+        super().__init__(parent)
+        self.setModel(model)
+        # QListView reads column 0 from a table model — make this explicit
+        self.setModelColumn(0)
+
+        # Icon-mode grid layout
+        self.setViewMode(QListView.ViewMode.IconMode)
+        self.setFlow(QListView.Flow.LeftToRight)
+        self.setResizeMode(QListView.ResizeMode.Adjust)
+        self.setGridSize(QSize(self.GRID_W, self.GRID_H))
+        self.setIconSize(QSize(self.THUMB_SIZE, self.THUMB_SIZE))
+        self.setWrapping(True)
+        self.setWordWrap(True)
+        self.setSpacing(6)
+
+        # Batched layout helps ensure items render even with async model data
+        self.setLayoutMode(QListView.LayoutMode.Batched)
+        self.setBatchSize(100)
+
+        # Selection policy — matches FileTableView
+        self.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+
+        # Drag and drop
+        self.setDragEnabled(True)
+        self.setAcceptDrops(True)
+        self.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
+        self.setDefaultDropAction(Qt.DropAction.CopyAction)
+
+        # Signal wiring
+        self.doubleClicked.connect(self._on_double_clicked)
+        self.selectionModel().currentChanged.connect(self._on_current_changed)
+
+    # -- signal handlers (mirror FileTableView) ------------------------------
+
+    def _on_double_clicked(self, index: QModelIndex) -> None:
+        if not index.isValid():
+            return
+        entry = self.model().entry_at(index.row())
+        if entry:
+            self.activated_entry.emit(entry)
+
+    def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
+        if current.isValid():
+            self.model().set_active_row(current.row())
+        else:
+            self.model().set_active_row(-1)
+
+    # -- mouse handling -------------------------------------------------------
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        index = self.indexAt(event.position().toPoint())
+        if index.isValid():
+            row = index.row()
+            self.setCurrentIndex(index)
+
+            if event.button() == Qt.MouseButton.LeftButton and event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+                self.space_pressed.emit(row)
+                event.accept()
+                return
+
+            if event.button() == Qt.MouseButton.RightButton:
+                window = self.window()
+                if hasattr(window, "show_context_menu"):
+                    window.show_context_menu(event.globalPosition().toPoint(), self.parent().parent().parent())
+                event.accept()
+                return
+        super().mousePressEvent(event)
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        index = self.indexAt(event.position().toPoint())
+        if index.isValid():
+            self._on_double_clicked(index)
+            event.accept()
+        else:
+            super().mouseDoubleClickEvent(event)
+
+    # -- keyboard handling (mirror FileTableView) -----------------------------
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        cmd = HotkeyManager().resolve_key("FilePanel", event)
+        if cmd:
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command(cmd, event)
+                event.accept()
+                return
+
+        row = self.currentIndex().row()
+
+        if event.key() in (Qt.Key.Key_Space, Qt.Key.Key_Insert):
+            if row >= 0:
+                self.space_pressed.emit(row)
+                if event.key() == Qt.Key.Key_Space:
+                    entry = self.model().entry_at(row)
+                    if entry and entry.is_dir and entry.name != "..":
+                        self.model().calculate_dir_size(row)
+                next_row = (row + 1) % self.model().rowCount()
+                self.setCurrentIndex(self.model().index(next_row, 0))
+            event.accept()
+            return
+
+        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            if row >= 0:
+                entry = self.model().entry_at(row)
+                if entry:
+                    self.activated_entry.emit(entry)
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Backspace:
+            if hasattr(self.model(), "navigate_parent"):
+                self.model().navigate_parent()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.AltModifier:
+            if hasattr(self.model(), "history_back"):
+                self.model().history_back()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.AltModifier:
+            if hasattr(self.model(), "history_forward"):
+                self.model().history_forward()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
+            if hasattr(self.model(), "history_back"):
+                self.model().history_back()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
+            if hasattr(self.model(), "history_forward"):
+                self.model().history_forward()
+            event.accept()
+            return
+
+        if event.key() in (Qt.Key.Key_Down, Qt.Key.Key_Up) and not (event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier):
+            if self.model().rowCount() > 0:
+                if row < 0:
+                    next_row = 0
+                elif event.key() == Qt.Key.Key_Down:
+                    next_row = min(row + 1, self.model().rowCount() - 1)
+                else:
+                    next_row = max(row - 1, 0)
+                self.setCurrentIndex(self.model().index(next_row, 0))
+            event.accept()
+            return
+
+        super().keyPressEvent(event)
+
+    # -- drag & drop ----------------------------------------------------------
+
+    def startDrag(self, supportedActions: Qt.DropAction) -> None:
+        model = self.model()
+        if not model:
+            return
+        selected_entries = model.selected_entries()
+        paths = []
+        if selected_entries:
+            paths = [e.path for e in selected_entries if e.name != ".."]
+        else:
+            row = self.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry and entry.name != "..":
+                    paths = [entry.path]
+        if not paths:
+            return
+        mime_data = QMimeData()
+        urls = [QUrl.fromLocalFile(p) for p in paths]
+        mime_data.setUrls(urls)
+        drag = QDrag(self)
+        drag.setMimeData(mime_data)
+        drag.exec(supportedActions)
+
+    def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            event.acceptProposedAction()
+        else:
+            super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event: QDragMoveEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            event.acceptProposedAction()
+        else:
+            super().dragMoveEvent(event)
+
+    def dropEvent(self, event: QDropEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            urls = event.mimeData().urls()
+            paths = [url.toLocalFile() for url in urls if url.isLocalFile()]
+            if paths:
+                modifiers = event.modifiers()
+                move = bool(modifiers & (Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.ControlModifier))
+                dest_dir = self.model().current_path
+                self.files_dropped.emit(paths, dest_dir, move)
+                event.acceptProposedAction()
+                return
+        super().dropEvent(event)

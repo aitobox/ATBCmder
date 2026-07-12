@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QApplication
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 import sys, time
 
 app = QApplication(sys.argv)

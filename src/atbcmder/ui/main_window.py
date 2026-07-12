@@ -1,0 +1,3530 @@
+"""
+Main Window container of the Double Commander application.
+Coordinates panels, splitters, menu commands, and action buttons.
+"""
+from __future__ import annotations
+
+import os
+import sys
+import subprocess
+from pathlib import Path
+from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess
+from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
+from PySide6.QtWidgets import (
+    QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout,
+    QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
+    QInputDialog, QMenu, QApplication, QFileDialog, QToolBar,
+    QToolButton, QWidgetAction, QSizePolicy
+)
+
+from ..core.config import Config
+from ..core import i18n
+from ..core.i18n import tr
+from ..core.retranslate import retranslate_all
+from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX
+from ..core.file_ops import (
+    CopyMoveWorker, DeleteWorker, WipeWorker, make_directory, rename_file
+)
+from ..core.commands import CommandRegistry
+from ..core.cmd_registry import get_registry
+from ..core.hotkeys import HotkeyManager
+from ..core.toolbar_manager import ToolbarManager, ToolbarItem
+from ..core.macros import expand_macros
+from .file_panel import FilePanel
+from .utils import get_action_icon
+from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog
+from .viewer import ViewerDialog
+from .universal_viewer import UniversalViewerDialog
+from .image_viewer import ImageViewerDialog, is_image_file
+from .editor import EditorDialog
+
+# Advanced dialog imports
+from .search_dlg import SearchDialog
+from .multi_rename import MultiRenameDialog
+from .properties_dlg import PropertiesDialog
+from .checksum_dlg import ChecksumDialog
+from .split_link_dlg import SplitLinkDialog
+from .sync_dirs_dlg import SyncDirsDialog
+from .archive_dlg import ArchiveDialog
+from .diff_viewer import DiffViewerDialog
+
+# macOS-specific integrations (gracefully skipped on other platforms)
+try:
+    from ..platform.macos import show_quicklook, spotlight_search as _spotlight_search
+    _MACOS_AVAILABLE = True
+except ImportError:
+    _MACOS_AVAILABLE = False
+
+
+class MainWindow(QMainWindow):
+    """
+    Double Commander main window containing menus, dual panels,
+    command line executor, and function keys bar.
+    """
+    def __init__(self) -> None:
+        super().__init__()
+        self._cfg = Config()
+        self.setWindowTitle(tr("Double Commander (Python Edition)"))
+        # Register live re-translation: when language changes at runtime,
+        # re-apply tr() to every widget tree under this window.
+        self._i18n_unsub = i18n.on_language_changed(lambda _lang: retranslate_all())
+        self.resize(
+            self._cfg.get("window", "width", default=1200),
+            self._cfg.get("window", "height", default=800)
+        )
+        
+        # Central widget layout
+        central_widget = QWidget(self)
+        self.setCentralWidget(central_widget)
+        main_layout = QVBoxLayout(central_widget)
+        main_layout.setContentsMargins(4, 4, 4, 4)
+        main_layout.setSpacing(4)
+        
+        # Dual Panels in Splitter
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        self._search_dialogs = []
+        
+        # Load paths from config
+        left_path = self._cfg.get("panels", "left_path", default=str(Path.home()))
+        right_path = self._cfg.get("panels", "right_path", default=str(Path.home()))
+        
+        self.left_panel = FilePanel(left_path, self)
+        self.right_panel = FilePanel(right_path, self)
+        
+        self.splitter.addWidget(self.left_panel)
+        self.splitter.addWidget(self.right_panel)
+        self.splitter.setStretchFactor(0, 1)
+        self.splitter.setStretchFactor(1, 1)
+        
+        # Splitter ratio
+        ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
+        self.splitter.setSizes([int(self.width() * ratio), int(self.width() * (1 - ratio))])
+        
+        # Track active panel
+        self.active_panel = self.left_panel
+        self.left_panel.path_edit.setStyleSheet(
+            "QLineEdit { background: #D5F5E3; border: 1px solid #2ECC71; padding: 2px; }"
+        )
+        # Track focus globally to always know which panel is active
+        from PySide6.QtWidgets import QApplication
+        QApplication.instance().focusChanged.connect(self._on_focus_changed)
+        QApplication.instance().focusChanged.connect(self._on_focus_changed)
+        
+        # Set equal click signals
+        self.left_panel.equal_clicked.connect(self._on_left_equal_clicked)
+        self.right_panel.equal_clicked.connect(self._on_right_equal_clicked)
+        
+        # Connect drag and drop signals
+        self.left_panel.files_dropped.connect(self._on_files_dropped)
+        self.right_panel.files_dropped.connect(self._on_files_dropped)
+
+        # Connect activated file signals
+        self.left_panel.activated_file.connect(self._open_file)
+        self.right_panel.activated_file.connect(self._open_file)
+        
+        # Command line shell executor
+        self.cmd_line_layout = QHBoxLayout()
+        self.cmd_prompt = QLabel(self)
+        self.cmd_prompt.setStyleSheet("QLabel { font-weight: bold; color: #555; }")
+        self.cmd_edit = QLineEdit(self)
+        self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
+        self.cmd_edit.returnPressed.connect(self._execute_cmd)
+        
+        self.cmd_line_layout.addWidget(self.cmd_prompt)
+        self.cmd_line_layout.addWidget(self.cmd_edit)
+        
+        # Bottom function keys layout
+        self.fkeys_layout = QHBoxLayout()
+        self.fkeys_layout.setSpacing(2)
+        self._init_fkeys()
+        
+        # Main layout construction
+        main_layout.addWidget(self.splitter)
+        main_layout.addLayout(self.cmd_line_layout)
+        main_layout.addLayout(self.fkeys_layout)
+        
+        # Initialize and build Main Toolbar
+        self.main_toolbar = QToolBar("Main Toolbar", self)
+        self.main_toolbar.setObjectName("MainToolBar")
+        self.main_toolbar.setIconSize(QSize(24, 24))
+        self.main_toolbar.setMovable(False)
+        self.main_toolbar.setFloatable(False)
+        
+        # Load settings visibility
+        is_visible = self._cfg.get("ui", "toolbar_visible", default=True)
+        self.main_toolbar.setVisible(is_visible)
+        
+        self.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.main_toolbar)
+
+        # Initialize menu actions
+        self._init_menu()
+        self._update_cmd_prompt()
+        
+        # Status operations worker
+        self._op_worker = None
+        self._op_dialog = None
+        self._active_workers = set()
+
+        # Define Tab key shortcut for toggling panel focus
+        self.act_toggle_focus = QAction(self)
+        self.act_toggle_focus.triggered.connect(self.toggle_panel_focus)
+        self.addAction(self.act_toggle_focus)
+
+        # Tab management shortcuts
+        self.act_new_tab = QAction(self)
+        self.act_new_tab.triggered.connect(self.cmd_NewTab)
+        self.addAction(self.act_new_tab)
+
+        self.act_close_tab = QAction(self)
+        self.act_close_tab.triggered.connect(self.cmd_CloseTab)
+        self.addAction(self.act_close_tab)
+
+        # Initialize Command Registry and register commands
+        self.command_registry = CommandRegistry()
+        for attr_name in dir(self):
+            if attr_name.startswith("cmd_"):
+                attr = getattr(self, attr_name)
+                if callable(attr):
+                    # Use a dynamic lookup wrapper to respect runtime patching/mocking of MainWindow methods in tests
+                    wrapper = lambda *args, name=attr_name, **kwargs: getattr(self, name)(*args, **kwargs)
+                    self.command_registry.register(attr_name, wrapper)
+                    cm_name = "cm_" + attr_name[4:]
+                    self.command_registry.register(cm_name, wrapper)
+                    
+        self.command_registry.register("cm_SwitchPanel", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
+        self.command_registry.register("cm_SelectOrDeselectFile", lambda *args, **kwargs: self.cmd_SelectOrDeselectFile(*args, **kwargs))
+        self.command_registry.register("cm_Open", lambda *args, **kwargs: self.cmd_Open(*args, **kwargs))
+        self.command_registry.register("toggle_panel_focus", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
+        self.command_registry.register("cm_MkDir", lambda *args, **kwargs: self.cmd_MakeDir(*args, **kwargs))
+        self.command_registry.register("cm_FileSearch", lambda *args, **kwargs: self.cmd_Search(*args, **kwargs))
+
+        # Populate toolbar items
+        self.toolbar_mgr = ToolbarManager()
+        self.populate_toolbar()
+        self.apply_toolbar_appearance()
+
+        # Clear all hardcoded QAction shortcuts to let keyPressEvent resolve them contextually
+        for action in self.findChildren(QAction):
+            is_menu_action = False
+            if hasattr(self, "_cmd_actions"):
+                for cmd, actions in self._cmd_actions.items():
+                    for a in actions:
+                        if a == action:
+                            is_menu_action = True
+                            break
+                    if is_menu_action:
+                        break
+            if not is_menu_action:
+                action.setShortcut(QKeySequence())
+
+        # Prevent test suite from writing config to disk
+        import sys
+        if "pytest" in sys.modules:
+            self._cfg.save = lambda: None
+
+        # Ensure left panel gets focus and is active at startup
+        self._set_active_panel(self.left_panel)
+        view = self.left_panel.current_view()
+        if view:
+            view.setFocus()
+
+    def toggle_panel_focus(self) -> None:
+        """Switch active panel focus to the current view of the opposite panel."""
+        opposite = self._opposite_panel()
+        view = opposite.current_view()
+        if view:
+            view.setFocus()
+            self._set_active_panel(opposite)
+
+    def execute_command(self, cmd: str, event: QKeyEvent | None = None) -> None:
+        info = self.command_registry.get_info(cmd)
+        handler = info.handler if info else None
+        if handler:
+            import inspect
+            try:
+                sig = inspect.signature(handler)
+                if len(sig.parameters) > 0 and event is not None:
+                    self.command_registry.execute(cmd, event)
+                else:
+                    self.command_registry.execute(cmd)
+            except Exception:
+                self.command_registry.execute(cmd)
+
+    def cmd_SelectOrDeselectFile(self, event=None) -> None:
+        print("cmd_SelectOrDeselectFile CALLED! active_panel:", self.active_panel)
+        if self.active_panel:
+            view = self.active_panel.current_view()
+            if view:
+                calculate_size = True
+                if event and not isinstance(event, str):
+                    if event.key() == Qt.Key.Key_Insert:
+                        calculate_size = False
+                view.select_or_deselect_current(calculate_size=calculate_size)
+
+    def cmd_SwitchPanel(self) -> None:
+        self.toggle_panel_focus()
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        cmd = HotkeyManager().resolve_key("Main", event)
+        if cmd:
+            self.execute_command(cmd, event)
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+    def _set_active_panel(self, panel: FilePanel) -> None:
+        if self.active_panel != panel:
+            if self.active_panel:
+                self.active_panel.path_edit.setStyleSheet(
+                    "QLineEdit { background: #EAEAEA; border: 1px solid #CCC; padding: 2px; }"
+                )
+            self.active_panel = panel
+            self._update_cmd_prompt()
+            if self.active_panel:
+                self.active_panel.path_edit.setStyleSheet(
+                    "QLineEdit { background: #D5F5E3; border: 1px solid #2ECC71; padding: 2px; }"
+                )
+            
+            if hasattr(self, '_update_view_actions_state'):
+                self._update_view_actions_state()
+
+    def _update_view_actions_state(self) -> None:
+        if not self.active_panel:
+            return
+            
+        is_brief = getattr(self.active_panel, '_brief_view', False)
+        is_thumb = getattr(self.active_panel, '_thumbnail_view', False)
+        is_cols = not is_brief and not is_thumb
+        
+        model = self.active_panel.current_model()
+        is_flat = model.flat_view if model else False
+        
+        if not hasattr(self, '_cmd_actions'):
+            return
+            
+        def set_checked(cmd_id: str, checked: bool):
+            for act in self._cmd_actions.get(cmd_id, []):
+                if act.isCheckable():
+                    was_blocked = act.blockSignals(True)
+                    act.setChecked(checked)
+                    act.blockSignals(was_blocked)
+                    
+        set_checked("cm_BriefView", is_brief)
+        set_checked("cm_ColumnsView", is_cols)
+        set_checked("cm_ThumbnailsView", is_thumb)
+        set_checked("cm_FlatView", is_flat)
+
+    def _on_focus_changed(self, old: QWidget | None, now: QWidget | None) -> None:
+        if not now:
+            return
+        p = now
+        while p:
+            if p == self.left_panel:
+                self._set_active_panel(self.left_panel)
+                break
+            elif p == self.right_panel:
+                self._set_active_panel(self.right_panel)
+                break
+            p = p.parentWidget()
+
+    def _update_cmd_prompt(self) -> None:
+        if self.active_panel and self.active_panel.current_model():
+            path = self.active_panel.current_model().current_path
+            # Shorten command prompt if path is too long
+            short_path = path if len(path) < 40 else "..." + path[-37:]
+            self.cmd_prompt.setText(tr("%s $") % short_path)
+
+    def _opposite_panel(self) -> FilePanel:
+        return self.right_panel if self.active_panel == self.left_panel else self.left_panel
+
+    def _on_left_equal_clicked(self) -> None:
+        self.left_panel.current_model().navigate_to(self.right_panel.current_model().current_path)
+
+    def _on_right_equal_clicked(self) -> None:
+        self.right_panel.current_model().navigate_to(self.left_panel.current_model().current_path)
+
+    def _on_files_dropped(self, sources: list[str], dest_dir: str, move: bool) -> None:
+        self._execute_copy_move(sources, dest_dir, move)
+
+    def retranslate_ui(self) -> None:
+        """Re-apply translations to window title and menu bar."""
+        self.setWindowTitle(tr("Double Commander (Python Edition)"))
+        self.menuBar().clear()
+        self._init_menu()
+        self.populate_toolbar()
+
+    def populate_toolbar(self) -> None:
+        """Populate or rebuild toolbar actions, support translation and spacers."""
+        # Clean up old actions and associated widgets to prevent memory leaks.
+        # Also clear _cmd_actions to avoid holding stale references to deleted
+        # C++ QAction objects which would cause RuntimeError on next access.
+        for action in self.main_toolbar.actions():
+            widget = self.main_toolbar.widgetForAction(action)
+            if widget:
+                widget.deleteLater()
+            action.deleteLater()
+        self.main_toolbar.clear()
+        if hasattr(self, '_cmd_actions'):
+            # Only remove actions that were created for the toolbar to preserve menu shortcuts
+            for cmd in list(self._cmd_actions.keys()):
+                self._cmd_actions[cmd] = [
+                    a for a in self._cmd_actions[cmd]
+                    if not a.property("is_toolbar_action")
+                ]
+                if not self._cmd_actions[cmd]:
+                    del self._cmd_actions[cmd]
+        tb_def = self.toolbar_mgr.get_toolbar("main")
+        if tb_def:
+            for item in tb_def.items:
+                if item.item_type == "separator":
+                    self.main_toolbar.addSeparator()
+                elif item.item_type == "spacer":
+                    spacer = QWidget()
+                    spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+                    self.main_toolbar.addWidget(spacer)
+                elif item.item_type == "menu":
+                    btn = QToolButton(self)
+                    btn.setText(item.tooltip or "")
+                    if item.icon_name:
+                        btn.setIcon(get_action_icon(item.command_id or "", item.icon_name))
+                    btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+                    menu = QMenu(btn)
+                    for child in item.children:
+                        action = self._create_toolbar_action(child, menu)
+                        if action:
+                            menu.addAction(action)
+                    btn.setMenu(menu)
+                    self.main_toolbar.addWidget(btn)
+                else:
+                    action = self._create_toolbar_action(item, self)
+                    if action:
+                        self.main_toolbar.addAction(action)
+        
+        if hasattr(self, '_update_view_actions_state'):
+            self._update_view_actions_state()
+
+    def apply_toolbar_appearance(self) -> None:
+        """Update toolbar appearance based on config settings."""
+        self.toolbar_mgr.load()
+        self.populate_toolbar()
+        
+        icon_size = self._cfg.get("toolbar", "icon_size", default=24)
+        self.main_toolbar.setIconSize(QSize(icon_size, icon_size))
+        
+        show_captions = self._cfg.get("toolbar", "show_captions", default=False)
+        if show_captions:
+            self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
+        else:
+            self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+            
+        flat_buttons = self._cfg.get("toolbar", "flat_buttons", default=True)
+        if not flat_buttons:
+            self.main_toolbar.setStyleSheet("QToolButton { border: 1px solid gray; border-radius: 2px; background: #e0e0e0; margin: 2px; }")
+        else:
+            self.main_toolbar.setStyleSheet("")
+
+    def _create_toolbar_action(self, item: ToolbarItem, parent: QWidget | QMenu) -> QAction | None:
+        if item.item_type == "separator":
+            a = QAction(parent)
+            a.setSeparator(True)
+            return a
+            
+        if item.item_type == "menu":
+            menu = QMenu(item.tooltip or "", parent)
+            if item.icon_name:
+                menu.setIcon(get_action_icon(item.command_id or "", item.icon_name))
+            for child in item.children:
+                child_action = self._create_toolbar_action(child, menu)
+                if child_action:
+                    menu.addAction(child_action)
+            return menu.menuAction()
+            
+        if item.command_id is None and item.item_type not in ("separator", "menu", "spacer"):
+            return None
+        
+        icon = get_action_icon(item.command_id or "", item.icon_name)
+        
+        # Use description for tooltip/statustip if possible
+        description = item.tooltip
+        if not description and item.command_id:
+            global_info = get_registry().get_info(item.command_id)
+            if global_info and global_info.description:
+                description = global_info.description
+        if not description:
+            description = item.command_id or ""
+            
+        translated_desc = tr(description)
+        action_text = tr(item.label_override) if item.label_override else translated_desc
+        action = QAction(icon, action_text, parent)
+        action.setToolTip(translated_desc)
+        action.setStatusTip(translated_desc)
+        action.setProperty("is_toolbar_action", True)
+        
+        if item.item_type == "button" and item.command_id:
+            CHECKABLE = {"cm_BriefView", "cm_ColumnsView", "cm_ThumbnailsView", "cm_FlatView"}
+            if item.command_id in CHECKABLE:
+                action.setCheckable(True)
+                action.triggered.connect(lambda checked=False, cid=item.command_id: self.command_registry.execute(cid, checked=checked))
+            else:
+                action.triggered.connect(lambda checked=False, cid=item.command_id: self.command_registry.execute(cid))
+        elif item.item_type == "external" and item.command_id:
+            action.triggered.connect(lambda checked=False, i=item: self._execute_external(i))
+        
+        if hasattr(self, '_cmd_actions') and item.command_id:
+            self._cmd_actions.setdefault(item.command_id, []).append(action)
+            
+        return action
+        
+    def _execute_external(self, item: ToolbarItem) -> None:
+        model = self.active_panel.current_model() if self.active_panel else None
+        active_path = model.current_path if model else ""
+        sel = model.selected_entries() if model else []
+        sel_name = sel[0].name if sel else ""
+        
+        inactive_panel = self._opposite_panel()
+        inactive_model = inactive_panel.current_model() if inactive_panel else None
+        inactive_path = inactive_model.current_path if inactive_model else ""
+        
+        args = expand_macros(item.command_args or "", active_path, inactive_path, sel_name)
+        QProcess.startDetached(item.command_id or "", args.split())
+
+    def _init_menu(self) -> None:
+        menubar = self.menuBar()
+        self._cmd_actions = {}
+
+        def add_act(cmd_id: str, action: QAction) -> None:
+            self._cmd_actions.setdefault(cmd_id, []).append(action)
+
+        # 1. File Menu
+        file_menu = menubar.addMenu(tr("File"))
+
+        act_view = QAction(tr("View"), self)
+        act_view.triggered.connect(self.cmd_View)
+        file_menu.addAction(act_view)
+        add_act("cm_View", act_view)
+
+        act_edit = QAction(tr("Edit"), self)
+        act_edit.triggered.connect(self.cmd_Edit)
+        file_menu.addAction(act_edit)
+        add_act("cm_Edit", act_edit)
+
+        act_copy = QAction(tr("Copy"), self)
+        act_copy.triggered.connect(self.cmd_Copy)
+        file_menu.addAction(act_copy)
+        add_act("cm_Copy", act_copy)
+
+        act_move = QAction(tr("Move"), self)
+        act_move.triggered.connect(self.cmd_Move)
+        file_menu.addAction(act_move)
+        add_act("cm_Move", act_move)
+
+        act_mkdir = QAction(tr("Create Directory"), self)
+        act_mkdir.triggered.connect(self.cmd_MakeDir)
+        file_menu.addAction(act_mkdir)
+        add_act("cm_MakeDir", act_mkdir)
+
+        act_delete = QAction(tr("Delete"), self)
+        act_delete.triggered.connect(self.cmd_Delete)
+        file_menu.addAction(act_delete)
+        add_act("cm_Delete", act_delete)
+
+        # Rename shortcuts
+        act_rename = QAction(tr("Rename"), self)
+        act_rename.triggered.connect(self.cmd_RenameOnly)
+        file_menu.addAction(act_rename)
+        add_act("cm_Rename", act_rename)
+        
+        act_rename_shift = QAction(tr("Rename"), self)
+        act_rename_shift.triggered.connect(self.cmd_RenameOnly)
+        file_menu.addAction(act_rename_shift)
+        add_act("cm_Rename", act_rename_shift)
+
+        file_menu.addSeparator()
+
+        # Symlink / Hardlink
+        act_symlink = QAction(tr("Create Symbolic &Link..."), self)
+        act_symlink.triggered.connect(self.cmd_SymLink)
+        file_menu.addAction(act_symlink)
+        add_act("cm_SymLink", act_symlink)
+
+        act_hardlink = QAction(tr("Create &Hard Link..."), self)
+        act_hardlink.triggered.connect(self.cmd_HardLink)
+        file_menu.addAction(act_hardlink)
+        add_act("cm_HardLink", act_hardlink)
+        file_menu.addSeparator()
+
+        act_setprops = QAction(tr("Change &Attributes..."), self)
+        act_setprops.triggered.connect(self.cmd_SetFileProperties)
+        file_menu.addAction(act_setprops)
+        add_act("cm_SetFileProperties", act_setprops)
+
+        act_fileprops = QAction(tr("Show &File Properties"), self)
+        act_fileprops.triggered.connect(self.cmd_FileProperties)
+        file_menu.addAction(act_fileprops)
+        add_act("cm_FileProperties", act_fileprops)
+
+        act_calc_space = QAction(tr("Calculate &Occupied Space"), self)
+        act_calc_space.triggered.connect(self.cmd_CalculateSpace)
+        file_menu.addAction(act_calc_space)
+        add_act("cm_CalculateSpace", act_calc_space)
+
+        act_cmp = QAction(tr("Compare by &Contents"), self)
+        act_cmp.triggered.connect(self.cmd_CompareContents)
+        file_menu.addAction(act_cmp)
+        add_act("cm_CompareContents", act_cmp)
+
+        act_multi = QAction(tr("Multi-&Rename Tool"), self)
+        act_multi.triggered.connect(self.cmd_MultiRename)
+        file_menu.addAction(act_multi)
+        add_act("cm_MultiRename", act_multi)
+        file_menu.addSeparator()
+
+        # Archiving
+        act_pack = QAction(tr("&Pack Files..."), self)
+        act_pack.triggered.connect(self.cmd_Pack)
+        file_menu.addAction(act_pack)
+        add_act("cm_PackFiles", act_pack)
+
+        act_extract = QAction(tr("&Extract Files..."), self)
+        act_extract.triggered.connect(self.cmd_Extract)
+        file_menu.addAction(act_extract)
+        add_act("cm_ExtractFiles", act_extract)
+
+        act_split = QAction(tr("Spl&it File..."), self)
+        act_split.triggered.connect(self.cmd_FileSpliter)
+        file_menu.addAction(act_split)
+        add_act("cm_FileSpliter", act_split)
+
+        act_combine = QAction(tr("Com&bine Files..."), self)
+        act_combine.triggered.connect(self.cmd_FileLinker)
+        file_menu.addAction(act_combine)
+        add_act("cm_FileLinker", act_combine)
+
+        act_chk_calc = QAction(tr("Calculate Check&sum..."), self)
+        act_chk_calc.triggered.connect(self.cmd_ChecksumCalc)
+        file_menu.addAction(act_chk_calc)
+        add_act("cm_CheckSumCalc", act_chk_calc)
+
+        act_chk_verify = QAction(tr("&Verify Checksum..."), self)
+        act_chk_verify.triggered.connect(self.cmd_ChecksumVerify)
+        file_menu.addAction(act_chk_verify)
+        add_act("cm_CheckSumVerify", act_chk_verify)
+
+        file_menu.addSeparator()
+
+        # Wipe (Secure Delete)
+        act_wipe = QAction(tr("Secure Delete (Wipe)..."), self)
+        act_wipe.triggered.connect(self.cmd_Wipe)
+        file_menu.addAction(act_wipe)
+        add_act("cm_Wipe", act_wipe)
+
+        file_menu.addSeparator()
+
+        act_exit = QAction(tr("Exit"), self)
+        act_exit.triggered.connect(self.close)
+        file_menu.addAction(act_exit)
+        add_act("cm_Exit", act_exit)
+        
+        # 2. Mark / Selection Menu
+        mark_menu = menubar.addMenu(tr("Mark"))
+
+        act_sel_all = QAction(tr("Select All"), self)
+        act_sel_all.triggered.connect(lambda: self.active_panel.current_model().select_all())
+        mark_menu.addAction(act_sel_all)
+        add_act("cm_MarkMarkAll", act_sel_all)
+
+        act_desel_all = QAction(tr("Deselect All"), self)
+        act_desel_all.triggered.connect(lambda: self.active_panel.current_model().deselect_all())
+        mark_menu.addAction(act_desel_all)
+        add_act("cm_MarkUnmarkAll", act_desel_all)
+
+        act_invert = QAction(tr("Invert Selection"), self)
+        act_invert.triggered.connect(lambda: self.active_panel.current_model().invert_selection())
+        mark_menu.addAction(act_invert)
+        add_act("cm_MarkInvert", act_invert)
+
+        mark_menu.addSeparator()
+
+        act_mark_plus = QAction(tr("Select Group (Wildcard)..."), self)
+        act_mark_plus.triggered.connect(self.cmd_MarkPlus)
+        mark_menu.addAction(act_mark_plus)
+        add_act("cm_MarkPlus", act_mark_plus)
+
+        act_mark_minus = QAction(tr("Deselect Group (Wildcard)..."), self)
+        act_mark_minus.triggered.connect(self.cmd_MarkMinus)
+        mark_menu.addAction(act_mark_minus)
+        add_act("cm_MarkMinus", act_mark_minus)
+
+        mark_menu.addSeparator()
+
+        act_mark_ext = QAction(tr("Select Matching Extension"), self)
+        act_mark_ext.triggered.connect(self.cmd_MarkCurrentExtension)
+        mark_menu.addAction(act_mark_ext)
+        add_act("cm_MarkCurrentExtension", act_mark_ext)
+
+        act_unmark_ext = QAction(tr("Deselect Matching Extension"), self)
+        act_unmark_ext.triggered.connect(self.cmd_UnmarkCurrentExtension)
+        mark_menu.addAction(act_unmark_ext)
+        add_act("cm_UnmarkCurrentExtension", act_unmark_ext)
+
+        mark_menu.addSeparator()
+
+        # Save/Restore selection
+        act_save_sel = QAction(tr("Save Selection"), self)
+        act_save_sel.triggered.connect(self.cmd_SaveSelection)
+        mark_menu.addAction(act_save_sel)
+        add_act("cm_SaveSelection", act_save_sel)
+
+        act_rest_sel = QAction(tr("Restore Selection"), self)
+        act_rest_sel.triggered.connect(self.cmd_RestoreSelection)
+        mark_menu.addAction(act_rest_sel)
+        add_act("cm_RestoreSelection", act_rest_sel)
+
+        act_save_sel_file = QAction(tr("Save Selection to File..."), self)
+        act_save_sel_file.triggered.connect(self.cmd_SaveSelectionToFile)
+        mark_menu.addAction(act_save_sel_file)
+        add_act("cm_SaveSelectionToFile", act_save_sel_file)
+
+        act_load_sel_file = QAction(tr("Load Selection from File..."), self)
+        act_load_sel_file.triggered.connect(self.cmd_LoadSelectionFromFile)
+        mark_menu.addAction(act_load_sel_file)
+        add_act("cm_LoadSelectionFromFile", act_load_sel_file)
+
+        act_load_sel_clip = QAction(tr("Load Selection from Clipboard"), self)
+        act_load_sel_clip.triggered.connect(self.cmd_LoadSelectionFromClip)
+        mark_menu.addAction(act_load_sel_clip)
+        add_act("cm_LoadSelectionFromClip", act_load_sel_clip)
+
+        mark_menu.addSeparator()
+
+        # Copy names to clipboard
+        act_copy_names = QAction(tr("Copy Filenames to Clipboard"), self)
+        act_copy_names.triggered.connect(self.cmd_CopyNamesToClip)
+        mark_menu.addAction(act_copy_names)
+        add_act("cm_CopyNamesToClip", act_copy_names)
+
+        act_copy_paths = QAction(tr("Copy Full Paths to Clipboard"), self)
+        act_copy_paths.triggered.connect(self.cmd_CopyFullNamesToClip)
+        mark_menu.addAction(act_copy_paths)
+        add_act("cm_CopyFullNamesToClip", act_copy_paths)
+
+        act_copy_details = QAction(tr("Copy all shown &columns"), self)
+        act_copy_details.triggered.connect(self.cmd_CopyFileDetailsToClip)
+        mark_menu.addAction(act_copy_details)
+        add_act("cm_CopyFileDetailsToClip", act_copy_details)
+        mark_menu.addSeparator()
+
+        act_mark_name = QAction(tr("Select All with Same &Name"), self)
+        act_mark_name.triggered.connect(self.cmd_MarkCurrentName)
+        mark_menu.addAction(act_mark_name)
+        add_act("cm_MarkCurrentName", act_mark_name)
+
+        act_mark_name_ext = QAction(tr("Select All with Same Name and E&xtension"), self)
+        act_mark_name_ext.triggered.connect(self.cmd_MarkCurrentNameExt)
+        mark_menu.addAction(act_mark_name_ext)
+        add_act("cm_MarkCurrentNameExt", act_mark_name_ext)
+
+        act_unmark_name = QAction(tr("Unselect All with Same &Name"), self)
+        act_unmark_name.triggered.connect(self.cmd_UnmarkCurrentName)
+        mark_menu.addAction(act_unmark_name)
+        add_act("cm_UnmarkCurrentName", act_unmark_name)
+
+        act_unmark_name_ext = QAction(tr("Unselect All with Same Name and E&xtension"), self)
+        act_unmark_name_ext.triggered.connect(self.cmd_UnmarkCurrentNameExt)
+        mark_menu.addAction(act_unmark_name_ext)
+        add_act("cm_UnmarkCurrentNameExt", act_unmark_name_ext)
+        mark_menu.addSeparator()
+
+        act_compare_dirs = QAction(tr("Compare Directories"), self)
+        act_compare_dirs.triggered.connect(self.cmd_CompareDirectories)
+        mark_menu.addAction(act_compare_dirs)
+        add_act("cm_CompareDirectories", act_compare_dirs)
+        
+        # 3. Commands Menu (Advanced tools)
+        commands_menu = menubar.addMenu(tr("Commands"))
+
+        act_search = QAction(tr("&Search..."), self)
+        act_search.triggered.connect(self.cmd_Search)
+        commands_menu.addAction(act_search)
+        add_act("cm_Search", act_search)
+
+        act_hotlist = QAction(tr("Directory &Hotlist"), self)
+        act_hotlist.triggered.connect(self.cmd_DirHotList)
+        commands_menu.addAction(act_hotlist)
+        add_act("cm_DirHotList", act_hotlist)
+
+        act_sync = QAction(tr("Syn&chronize dirs..."), self)
+        act_sync.triggered.connect(self.cmd_SyncDirs)
+        commands_menu.addAction(act_sync)
+        add_act("cm_SyncDirs", act_sync)
+        commands_menu.addSeparator()
+
+        act_runterm = QAction(tr("Run &Terminal"), self)
+        act_runterm.triggered.connect(self.cmd_RunTerm)
+        commands_menu.addAction(act_runterm)
+        add_act("cm_RunTerm", act_runterm)
+        commands_menu.addSeparator()
+
+        act_exchange = QAction(tr("Swap &Panels"), self)
+        act_exchange.triggered.connect(self.cmd_Exchange)
+        commands_menu.addAction(act_exchange)
+        add_act("cm_Exchange", act_exchange)
+
+        act_target_eq = QAction(tr("Target &= Source"), self)
+        act_target_eq.triggered.connect(self.cmd_TargetEqualSource)
+        commands_menu.addAction(act_target_eq)
+        add_act("cm_TargetEqualSource", act_target_eq)
+        commands_menu.addSeparator()
+
+        act_count_dir = QAction(tr("Sho&w Occupied Space"), self)
+        act_count_dir.triggered.connect(self.cmd_CountDirContent)
+        commands_menu.addAction(act_count_dir)
+        add_act("cm_CountDirContent", act_count_dir)
+        commands_menu.addSeparator()
+
+        act_flat = QAction(tr("&Flat view"), self, checkable=True)
+        act_flat.triggered.connect(self.cmd_FlatView)
+        commands_menu.addAction(act_flat)
+        add_act("cm_FlatView", act_flat)
+        commands_menu.addSeparator()
+
+        act_props = QAction(tr("File Properties / Attributes"), self)
+        act_props.triggered.connect(self.cmd_Properties)
+        commands_menu.addAction(act_props)
+        add_act("cm_Properties", act_props)
+
+        # macOS Spotlight search (only shown / functional on macOS)
+        import sys as _sys
+        if _sys.platform == "darwin" and _MACOS_AVAILABLE:
+            commands_menu.addSeparator()
+            act_spotlight = QAction(tr("Spotlight Search..."), self)
+            act_spotlight.setShortcut(QKeySequence("Ctrl+Shift+F"))
+            act_spotlight.triggered.connect(self.cmd_SpotlightSearch)
+            commands_menu.addAction(act_spotlight)
+        
+        # 4. Show Menu
+        show_menu = menubar.addMenu(tr("&Show"))
+
+        act_brief = QAction(tr("Brief view"), self, checkable=True)
+        act_brief.triggered.connect(self.cmd_BriefView)
+        show_menu.addAction(act_brief)
+        add_act("cm_BriefView", act_brief)
+
+        act_cols = QAction(tr("Full"), self, checkable=True)
+        act_cols.triggered.connect(self.cmd_ColumnsView)
+        show_menu.addAction(act_cols)
+        add_act("cm_ColumnsView", act_cols)
+
+        act_thumbs = QAction(tr("&Thumbnails view"), self, checkable=True)
+        act_thumbs.triggered.connect(self.cmd_ThumbnailsView)
+        show_menu.addAction(act_thumbs)
+        add_act("cm_ThumbnailsView", act_thumbs)
+        
+        act_flat = QAction(tr("&Flat view"), self, checkable=True)
+        act_flat.triggered.connect(self.cmd_FlatView)
+        show_menu.addAction(act_flat)
+        add_act("cm_FlatView", act_flat)
+        
+        act_tree = QAction(tr("Tree View (Replace)"), self, checkable=True)
+        act_tree.triggered.connect(self.cmd_TreeView)
+        show_menu.addAction(act_tree)
+        add_act("cm_TreeView", act_tree)
+
+        act_tree_split = QAction(tr("Tree View (Split)"), self, checkable=True)
+        act_tree_split.triggered.connect(self.cmd_TreeViewSplit)
+        show_menu.addAction(act_tree_split)
+        add_act("cm_TreeViewSplit", act_tree_split)
+
+        act_tree_both = QAction(tr("Tree View (Both Panels)"), self, checkable=True)
+        act_tree_both.triggered.connect(self.cmd_TreeViewBoth)
+        show_menu.addAction(act_tree_both)
+        add_act("cm_TreeViewBoth", act_tree_both)
+        
+        show_menu.addSeparator()
+
+        act_show_hidden = QAction(tr("Show &Hidden/System Files"), self, checkable=True)
+        act_show_hidden.setChecked(self._cfg.get("view", "show_hidden", default=False))
+        act_show_hidden.triggered.connect(self._toggle_show_hidden)
+        show_menu.addAction(act_show_hidden)
+        add_act("cm_ShowSysFiles", act_show_hidden)
+
+        act_show_toolbar = QAction(tr("Show/Hide &Toolbar"), self, checkable=True)
+        act_show_toolbar.setChecked(self._cfg.get("ui", "toolbar_visible", default=True))
+        act_show_toolbar.triggered.connect(self.cmd_VisButtonbar)
+        show_menu.addAction(act_show_toolbar)
+        add_act("cm_VisButtonbar", act_show_toolbar)
+
+        act_refresh = QAction(tr("&Refresh"), self)
+        act_refresh.triggered.connect(self.cmd_Refresh)
+        show_menu.addAction(act_refresh)
+        add_act("cm_Refresh", act_refresh)
+        show_menu.addSeparator()
+
+        act_sort_name = QAction(tr("Sort by &Name"), self, checkable=True)
+        act_sort_name.triggered.connect(self.cmd_SortByName)
+        show_menu.addAction(act_sort_name)
+        add_act("cm_SortByName", act_sort_name)
+
+        act_sort_ext = QAction(tr("Sort by &Extension"), self, checkable=True)
+        act_sort_ext.triggered.connect(self.cmd_SortByExt)
+        show_menu.addAction(act_sort_ext)
+        add_act("cm_SortByExt", act_sort_ext)
+
+        act_sort_size = QAction(tr("Sort by &Size"), self, checkable=True)
+        act_sort_size.triggered.connect(self.cmd_SortBySize)
+        show_menu.addAction(act_sort_size)
+        add_act("cm_SortBySize", act_sort_size)
+
+        act_sort_date = QAction(tr("Sort by &Date"), self, checkable=True)
+        act_sort_date.triggered.connect(self.cmd_SortByDate)
+        show_menu.addAction(act_sort_date)
+        add_act("cm_SortByDate", act_sort_date)
+
+        act_sort_attr = QAction(tr("Sort by &Attributes"), self, checkable=True)
+        act_sort_attr.triggered.connect(self.cmd_SortByAttr)
+        show_menu.addAction(act_sort_attr)
+        add_act("cm_SortByAttr", act_sort_attr)
+        show_menu.addSeparator()
+
+        act_reverse = QAction(tr("Re&verse Order"), self, checkable=True)
+        act_reverse.triggered.connect(self.cmd_ReverseOrder)
+        show_menu.addAction(act_reverse)
+        add_act("cm_ReverseOrder", act_reverse)
+        show_menu.addSeparator()
+
+        act_horiz = QAction(tr("&Horizontal Panels Mode"), self, checkable=True)
+        act_horiz.triggered.connect(self.cmd_HorizontalFilePanels)
+        show_menu.addAction(act_horiz)
+        add_act("cm_HorizontalFilePanels", act_horiz)
+
+        # 5. Network Menu
+        network_menu = menubar.addMenu(tr("&Network"))
+        act_net_connect = QAction(tr("&Quick Connect..."), self)
+        act_net_connect.setToolTip(tr("Connect without saving — enter host details directly"))
+        act_net_connect.triggered.connect(self.cmd_NetworkConnect)
+        network_menu.addAction(act_net_connect)
+        add_act("cm_NetworkConnect", act_net_connect)
+
+        act_manage_conn = QAction(tr("&Manage Connections..."), self)
+        act_manage_conn.setToolTip(tr("Add, edit, delete and connect to saved connections"))
+        act_manage_conn.triggered.connect(self.cmd_ManageConnections)
+        network_menu.addAction(act_manage_conn)
+        add_act("cm_ManageConnections", act_manage_conn)
+
+        act_net_disconnect = QAction(tr("Network &Disconnect"), self)
+        act_net_disconnect.setEnabled(False)
+        act_net_disconnect.triggered.connect(self.cmd_NetworkDisconnect)
+        network_menu.addAction(act_net_disconnect)
+        add_act("cm_NetworkDisconnect", act_net_disconnect)
+        network_menu.addSeparator()
+
+        # Saved Sessions submenu — rebuilt dynamically when opened
+        self._saved_connections_menu = network_menu.addMenu(tr("&Saved Connections"))
+        self._saved_connections_menu.aboutToShow.connect(self._rebuild_saved_connections_menu)
+        self._rebuild_saved_connections_menu()  # initial build
+
+        # 6. Tabs Menu
+        tabs_menu = menubar.addMenu(tr("&Tabs"))
+        act_new_tab = QAction(tr("&New Tab"), self)
+        act_new_tab.triggered.connect(self.cmd_NewTab)
+        tabs_menu.addAction(act_new_tab)
+        add_act("cm_NewTab", act_new_tab)
+
+        act_rename_tab = QAction(tr("&Rename Tab"), self)
+        act_rename_tab.triggered.connect(self.cmd_RenameTab)
+        tabs_menu.addAction(act_rename_tab)
+        add_act("cm_RenameTab", act_rename_tab)
+
+        act_open_dir_tab = QAction(tr("Open &Folder in a New Tab"), self)
+        act_open_dir_tab.triggered.connect(self.cmd_OpenDirInNewTab)
+        tabs_menu.addAction(act_open_dir_tab)
+        add_act("cm_OpenDirInNewTab", act_open_dir_tab)
+
+        act_close_tab = QAction(tr("&Close Tab"), self)
+        act_close_tab.triggered.connect(self.cmd_CloseTab)
+        tabs_menu.addAction(act_close_tab)
+        add_act("cm_CloseTab", act_close_tab)
+
+        act_close_all = QAction(tr("Close &All Tabs"), self)
+        act_close_all.triggered.connect(self.cmd_CloseAllTabs)
+        tabs_menu.addAction(act_close_all)
+        add_act("cm_CloseAllTabs", act_close_all)
+
+        act_close_dup = QAction(tr("Close Duplicate Tabs"), self)
+        act_close_dup.triggered.connect(self.cmd_CloseDuplicateTabs)
+        tabs_menu.addAction(act_close_dup)
+        add_act("cm_CloseDuplicateTabs", act_close_dup)
+        tabs_menu.addSeparator()
+
+        act_next_tab = QAction(tr("Switch to Nex&t Tab"), self)
+        act_next_tab.triggered.connect(self.cmd_NextTab)
+        tabs_menu.addAction(act_next_tab)
+        add_act("cm_NextTab", act_next_tab)
+
+        act_prev_tab = QAction(tr("Switch to &Previous Tab"), self)
+        act_prev_tab.triggered.connect(self.cmd_PrevTab)
+        tabs_menu.addAction(act_prev_tab)
+        add_act("cm_PrevTab", act_prev_tab)
+        tabs_menu.addSeparator()
+
+        act_save_tabs = QAction(tr("&Save Tabs to File"), self)
+        act_save_tabs.triggered.connect(self.cmd_SaveTabs)
+        tabs_menu.addAction(act_save_tabs)
+        add_act("cm_SaveTabs", act_save_tabs)
+
+        act_load_tabs = QAction(tr("&Load Tabs from File"), self)
+        act_load_tabs.triggered.connect(self.cmd_LoadTabs)
+        tabs_menu.addAction(act_load_tabs)
+        add_act("cm_LoadTabs", act_load_tabs)
+
+        act_save_fav = QAction(tr("Save current tabs to a New Favorite Tabs"), self)
+        act_save_fav.triggered.connect(self.cmd_SaveFavoriteTabs)
+        tabs_menu.addAction(act_save_fav)
+        add_act("cm_SaveFavoriteTabs", act_save_fav)
+
+        act_load_fav = QAction(tr("Load tabs from Favorite Tabs"), self)
+        act_load_fav.triggered.connect(self.cmd_LoadFavoriteTabs)
+        tabs_menu.addAction(act_load_fav)
+        add_act("cm_LoadFavoriteTabs", act_load_fav)
+
+        act_copy_tabs = QAction(tr("&Copy All Tabs to Opposite Panel"), self)
+        act_copy_tabs.triggered.connect(self.cmd_CopyAllTabsToOpposite)
+        tabs_menu.addAction(act_copy_tabs)
+        add_act("cm_CopyAllTabsToOpposite", act_copy_tabs)
+
+        # 7. Favorites Menu
+        fav_menu = menubar.addMenu(tr("F&avorites"))
+        act_fav_save = QAction(tr("Save current tabs to a New Favorite Tabs"), self)
+        act_fav_save.triggered.connect(self.cmd_SaveFavoriteTabs)
+        fav_menu.addAction(act_fav_save)
+        add_act("cm_SaveFavoriteTabs", act_fav_save)
+
+        act_fav_resave = QAction(tr("Resave on the last Favorite Tabs loaded"), self)
+        act_fav_resave.triggered.connect(self.cmd_ResaveFavoriteTabs)
+        fav_menu.addAction(act_fav_resave)
+        add_act("cm_ResaveFavoriteTabs", act_fav_resave)
+
+        act_fav_reload = QAction(tr("Reload the last Favorite Tabs loaded"), self)
+        act_fav_reload.triggered.connect(self.cmd_ReloadFavoriteTabs)
+        fav_menu.addAction(act_fav_reload)
+        add_act("cm_ReloadFavoriteTabs", act_fav_reload)
+
+        # 8. Configuration Menu
+        config_menu = menubar.addMenu(tr("C&onfiguration"))
+        act_conf_hotlist = QAction(tr("Configuration of Directory Hotlist"), self)
+        act_conf_hotlist.triggered.connect(self.cmd_ConfigDirHotList)
+        config_menu.addAction(act_conf_hotlist)
+        add_act("cm_ConfigDirHotList", act_conf_hotlist)
+
+        act_conf_favtabs = QAction(tr("Configuration of Favorite Tabs"), self)
+        act_conf_favtabs.triggered.connect(self.cmd_ConfigFavoriteTabs)
+        config_menu.addAction(act_conf_favtabs)
+        add_act("cm_ConfigFavoriteTabs", act_conf_favtabs)
+
+        act_conf_assoc = QAction(tr("Configuration of File &Associations"), self)
+        act_conf_assoc.triggered.connect(self.cmd_FileAssoc)
+        config_menu.addAction(act_conf_assoc)
+        add_act("cm_FileAssoc", act_conf_assoc)
+
+        act_conf_tabs = QAction(tr("Configuration of folder tabs"), self)
+        act_conf_tabs.triggered.connect(self.cmd_ConfigFolderTabs)
+        config_menu.addAction(act_conf_tabs)
+        add_act("cm_ConfigFolderTabs", act_conf_tabs)
+
+        act_conf_archivers = QAction(tr("Configuration of Archivers"), self)
+        act_conf_archivers.triggered.connect(self.cmd_ConfigArchivers)
+        config_menu.addAction(act_conf_archivers)
+        add_act("cm_ConfigArchivers", act_conf_archivers)
+        config_menu.addSeparator()
+
+        act_save_pos = QAction(tr("Save Position"), self)
+        act_save_pos.triggered.connect(self.cmd_ConfigSavePos)
+        config_menu.addAction(act_save_pos)
+        add_act("cm_ConfigSavePos", act_save_pos)
+
+        act_save_settings = QAction(tr("Save Settings"), self)
+        act_save_settings.triggered.connect(self.cmd_ConfigSaveSettings)
+        config_menu.addAction(act_save_settings)
+        add_act("cm_ConfigSaveSettings", act_save_settings)
+        config_menu.addSeparator()
+
+        act_options = QAction(tr("Preferences..."), self)
+        act_options.triggered.connect(self.cmd_Options)
+        config_menu.addAction(act_options)
+        add_act("cm_Options", act_options)
+
+        # 9. Help Menu
+        help_menu = menubar.addMenu(tr("&Help"))
+        act_contents = QAction(tr("&Contents"), self)
+        act_contents.triggered.connect(self.cmd_HelpIndex)
+        help_menu.addAction(act_contents)
+        add_act("cm_HelpIndex", act_contents)
+
+        act_keyboard = QAction(tr("&Keyboard"), self)
+        act_keyboard.triggered.connect(self.cmd_Keyboard)
+        help_menu.addAction(act_keyboard)
+        add_act("cm_Keyboard", act_keyboard)
+
+        act_visit = QAction(tr("&Visit Double Commander Website"), self)
+        act_visit.triggered.connect(self.cmd_VisitHomePage)
+        help_menu.addAction(act_visit)
+        add_act("cm_VisitHomePage", act_visit)
+        help_menu.addSeparator()
+
+        act_about = QAction(tr("&About"), self)
+        act_about.triggered.connect(self.cmd_About)
+        help_menu.addAction(act_about)
+        add_act("cm_About", act_about)
+
+        # Sync all menu shortcuts
+        self._sync_menu_shortcuts()
+
+    def _sync_menu_shortcuts(self) -> None:
+        from atbcmder.core.hotkeys import HotkeyManager
+        mgr = HotkeyManager()
+        for cmd, actions in self._cmd_actions.items():
+            keys = mgr.keys_for_command(cmd, "Main")
+            for i, action in enumerate(actions):
+                if i < len(keys):
+                    action.setShortcut(QKeySequence(keys[i]))
+                elif i == 0 and keys:
+                    action.setShortcut(QKeySequence(keys[0]))
+                else:
+                    action.setShortcut(QKeySequence())
+
+
+
+    def _open_with_app(self, app_path: str, selected_paths: list[str]) -> None:
+        """Launch a specific application with the selected paths."""
+        try:
+            if sys.platform == "darwin":
+                subprocess.Popen(["open", "-a", app_path] + selected_paths)
+            else:
+                subprocess.Popen([app_path] + selected_paths)
+        except Exception as e:
+            QMessageBox.critical(self, tr("Error"), tr(f"Failed to launch application:\n{str(e)}"))
+
+    def _open_with_other(self, selected_paths: list[str]) -> None:
+        """Prompt user to select an application and launch it with selected paths."""
+        if sys.platform == "darwin":
+            default_dir = "/Applications"
+            app_filter = "Applications (*.app)"
+        else:
+            default_dir = str(Path.home())
+            app_filter = "All Files (*)"
+
+        app_path, _ = QFileDialog.getOpenFileName(
+            self, tr("Select Application"), default_dir, app_filter
+        )
+        if app_path:
+            self._open_with_app(app_path, selected_paths)
+
+    def show_context_menu(self, pos, panel=None, background: bool = False) -> None:
+        if not panel:
+            panel = self.active_panel
+        if not panel:
+            return
+            
+        menu = QMenu(self)
+        
+        model = panel.current_model()
+        selected_paths = []
+        is_archive = False
+        if model:
+            selected_entries = model.selected_entries()
+            selected_paths = [e.path for e in selected_entries if e.name != ".."]
+            if not selected_paths and not background:
+                view = panel.current_view()
+                if view:
+                    row = view.currentIndex().row()
+                    if row >= 0:
+                        entry = model.entry_at(row)
+                        if entry and entry.name != "..":
+                            selected_paths = [entry.path]
+                            if entry.path.lower().endswith(('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z')):
+                                is_archive = True
+            elif selected_entries:
+                if selected_entries[0].path.lower().endswith(('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z')):
+                    is_archive = True
+
+        if not background:
+            # --- Foreground Menu (File Selected) ---
+            act_open = QAction(tr("Open"), self)
+            act_open.triggered.connect(self.cmd_Execute)
+            menu.addAction(act_open)
+            
+            # Add Open With submenu
+            open_with_menu = menu.addMenu(tr("Open With"))
+
+            if selected_paths and sys.platform == "darwin":
+                from atbcmder.platform.mac_utils import get_apps_for_file
+                apps = get_apps_for_file(selected_paths[0])
+                for app_name, app_path in apps:
+                    act_app = open_with_menu.addAction(app_name)
+                    act_app.triggered.connect(lambda checked=False, p=app_path, paths=selected_paths: self._open_with_app(p, paths))
+                if apps:
+                    open_with_menu.addSeparator()
+
+            # Add "Other..."
+            act_other = open_with_menu.addAction(tr("Other..."))
+            act_other.triggered.connect(lambda checked=False, paths=selected_paths: self._open_with_other(paths))
+
+            menu.addSeparator()
+
+            act_pack = QAction(tr("Pack here..."), self)
+            act_pack.triggered.connect(self.cmd_PackFiles)
+            menu.addAction(act_pack)
+
+            if is_archive:
+                act_extract = QAction(tr("Extract here..."), self)
+                act_extract.triggered.connect(self.cmd_ExtractFiles)
+                menu.addAction(act_extract)
+
+            menu.addSeparator()
+
+            act_move = QAction(tr("Move"), self)
+            act_move.setShortcut(QKeySequence("F6"))
+            act_move.triggered.connect(self.cmd_Rename)
+            menu.addAction(act_move)
+
+            act_copy = QAction(tr("Copy"), self)
+            act_copy.setShortcut(QKeySequence("F5"))
+            act_copy.triggered.connect(self.cmd_Copy)
+            menu.addAction(act_copy)
+
+            act_rename = QAction(tr("Rename"), self)
+            act_rename.setShortcut(QKeySequence("Shift+F6"))
+            act_rename.triggered.connect(self.cmd_RenameOnly)
+            menu.addAction(act_rename)
+
+            act_del = QAction(tr("Delete"), self)
+            act_del.setShortcut(QKeySequence("F8"))
+            act_del.triggered.connect(self.cmd_Delete)
+            menu.addAction(act_del)
+
+            menu.addSeparator()
+
+            act_cut_clip = QAction(tr("Cut"), self)
+            act_cut_clip.setShortcut(QKeySequence("Ctrl+X"))
+            act_cut_clip.triggered.connect(self.cmd_CutToClipboard)
+            menu.addAction(act_cut_clip)
+
+            act_copy_clip = QAction(tr("Copy (to clipboard)"), self)
+            act_copy_clip.setShortcut(QKeySequence("Ctrl+C"))
+            act_copy_clip.triggered.connect(self.cmd_CopyToClipboard)
+            menu.addAction(act_copy_clip)
+
+            act_paste = QAction(tr("Paste"), self)
+            act_paste.setShortcut(QKeySequence("Ctrl+V"))
+            act_paste.triggered.connect(self.cmd_PasteFromClipboard)
+            menu.addAction(act_paste)
+
+            menu.addSeparator()
+
+            act_props = QAction(tr("Properties"), self)
+            act_props.setShortcut(QKeySequence("Alt+Enter"))
+            act_props.triggered.connect(self.cmd_FileProperties)
+            menu.addAction(act_props)
+
+        else:
+            # --- Background Menu (Empty Space) ---
+            act_refresh = QAction(tr("Refresh"), self)
+            act_refresh.setShortcut(QKeySequence("F9"))
+            act_refresh.triggered.connect(self.cmd_Refresh)
+            menu.addAction(act_refresh)
+
+            sort_menu = menu.addMenu(tr("Sort by"))
+            
+            act_sort_name = QAction(tr("Name"), self)
+            act_sort_name.triggered.connect(self.cmd_SortByName)
+            sort_menu.addAction(act_sort_name)
+            
+            act_sort_ext = QAction(tr("Extension"), self)
+            act_sort_ext.triggered.connect(self.cmd_SortByExt)
+            sort_menu.addAction(act_sort_ext)
+            
+            act_sort_size = QAction(tr("Size"), self)
+            act_sort_size.triggered.connect(self.cmd_SortBySize)
+            sort_menu.addAction(act_sort_size)
+            
+            act_sort_date = QAction(tr("Date"), self)
+            act_sort_date.triggered.connect(self.cmd_SortByDate)
+            sort_menu.addAction(act_sort_date)
+            
+            act_sort_attr = QAction(tr("Attributes"), self)
+            act_sort_attr.triggered.connect(self.cmd_SortByAttr)
+            sort_menu.addAction(act_sort_attr)
+
+            menu.addSeparator()
+
+            act_paste = QAction(tr("Paste"), self)
+            act_paste.setShortcut(QKeySequence("Ctrl+V"))
+            act_paste.triggered.connect(self.cmd_PasteFromClipboard)
+            menu.addAction(act_paste)
+
+            menu.addSeparator()
+
+            new_menu = menu.addMenu(tr("New"))
+            
+            act_mkdir = QAction(tr("Folder"), self)
+            act_mkdir.setShortcut(QKeySequence("F7"))
+            act_mkdir.triggered.connect(self.cmd_MakeDir)
+            new_menu.addAction(act_mkdir)
+            
+            act_newfile = QAction(tr("File"), self)
+            act_newfile.setShortcut(QKeySequence("Shift+F4"))
+            act_newfile.triggered.connect(self.cmd_EditNew)
+            new_menu.addAction(act_newfile)
+
+            menu.addSeparator()
+
+            act_props = QAction(tr("Properties"), self)
+            act_props.triggered.connect(self.cmd_Properties)
+            menu.addAction(act_props)
+
+        menu.exec(pos)
+
+    def _init_fkeys(self) -> None:
+        fkeys = [
+            (tr("F3 View"), self.cmd_View),
+            (tr("F4 Edit"), self.cmd_Edit),
+            (tr("F5 Copy"), self.cmd_Copy),
+            (tr("F6 Move"), self.cmd_Move),
+            (tr("F7 Mkdir"), self.cmd_MakeDir),
+            (tr("F8 Delete"), self.cmd_Delete),
+            (tr("F9 Refresh"), self.cmd_Refresh),
+            (tr("F10 Exit"), self.close)
+        ]
+
+        for label, slot in fkeys:
+            btn = QPushButton(label, self)
+            btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            btn.clicked.connect(slot)
+            self.fkeys_layout.addWidget(btn)
+
+    def _toggle_show_hidden(self, checked: bool) -> None:
+        self.left_panel.current_model().set_show_hidden(checked)
+        self.right_panel.current_model().set_show_hidden(checked)
+        self._cfg.set("view", "show_hidden", checked)
+        self._cfg.save()
+
+    def cmd_VisButtonbar(self, checked: bool = True) -> None:
+        self.main_toolbar.setVisible(checked)
+        self._cfg.set("ui", "toolbar_visible", checked)
+        self._cfg.save()
+
+    # ------------------------------------------------------------------
+    # Command Implementations
+    # ------------------------------------------------------------------
+
+    def cmd_Execute(self) -> None:
+        """Executes the selected file(s) using the default OS application."""
+        from PySide6.QtGui import QDesktopServices
+        model = self.active_panel.current_model()
+        if not model:
+            return
+        selected = model.selected_entries()
+        if not selected:
+            view = self.active_panel.current_view()
+            if view:
+                row = view.currentIndex().row()
+                if row >= 0:
+                    entry = model.entry_at(row)
+                    if entry and entry.name != "..":
+                        selected = [entry]
+        for entry in selected:
+            if not entry.is_dir:
+                QDesktopServices.openUrl(QUrl.fromLocalFile(entry.path))
+
+    def _open_file(self, filepath: str) -> None:
+        """Open a file — images use ImageViewerDialog, everything else uses UniversalViewerDialog."""
+        if is_image_file(filepath):
+            image_list, current_idx = self._build_image_list(filepath)
+            dlg = ImageViewerDialog(filepath, image_list, current_idx, self)
+            dlg.exec()
+            return
+            
+        from atbcmder.ui.universal_viewer import UniversalViewerDialog
+        dlg = UniversalViewerDialog(filepath, self)
+        dlg.exec()
+
+    def _build_image_list(self, filepath: str) -> tuple[list[str], int]:
+        """Build a list of image files in the same directory as *filepath*."""
+        d = os.path.dirname(filepath)
+        try:
+            names = sorted(os.listdir(d))
+        except OSError:
+            return [filepath], 0
+        image_list = [os.path.join(d, n) for n in names
+                      if os.path.isfile(os.path.join(d, n)) and is_image_file(os.path.join(d, n))]
+        if not image_list:
+            return [filepath], 0
+        try:
+            idx = image_list.index(filepath)
+        except ValueError:
+            idx = 0
+        return image_list, idx
+
+    def cmd_SrcOpenDrives(self) -> None:
+        if self.active_panel:
+            self.active_panel.drive_combo.showPopup()
+
+    def cmd_TargetOpenDrives(self) -> None:
+        target = self.right_panel if self.active_panel == self.left_panel else self.left_panel
+        if target:
+            target.drive_combo.showPopup()
+
+        self.right_panel.drive_combo.showPopup()
+
+    def cmd_ChangeDir(self, target_path: str) -> None:
+        path = os.path.expanduser(target_path)
+        if not os.path.isabs(path) and self.active_panel and self.active_panel.current_model():
+            path = os.path.abspath(os.path.join(self.active_panel.current_model().current_path, path))
+        if self.active_panel and self.active_panel.current_model():
+            self.active_panel.current_model().navigate_to(path)
+
+    def cmd_ChangeDirToHome(self) -> None:
+        self.cmd_ChangeDir(os.path.expanduser("~"))
+
+    def cmd_ChangeDirToParent(self) -> None:
+        if self.active_panel and self.active_panel.current_model():
+            self.active_panel.current_model().navigate_parent()
+
+    def cmd_ChangeDirToRoot(self) -> None:
+        self.cmd_ChangeDir("/")
+
+    def cmd_Open(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        tab = self.active_panel.current_tab()
+        if not model or not view or not tab:
+            return
+        row = view.currentIndex().row()
+        if row < 0 and model.rowCount() > 0:
+            row = 0
+            view.setCurrentIndex(model.index(0, 0))
+        if row >= 0:
+            entry = model.entry_at(row)
+            if entry:
+                tab._on_activated_entry(entry)
+
+    def cmd_GoToFirstEntry(self) -> None:
+        view = self.active_panel.current_view()
+        model = self.active_panel.current_model()
+        if view and model and model.rowCount() > 0:
+            view.setCurrentIndex(model.index(0, 0))
+
+    def cmd_GoToLastEntry(self) -> None:
+        view = self.active_panel.current_view()
+        model = self.active_panel.current_model()
+        if view and model and model.rowCount() > 0:
+            view.setCurrentIndex(model.index(model.rowCount() - 1, 0))
+
+    def cmd_GoToFirstFile(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            for row in range(model.rowCount()):
+                entry = model.entry_at(row)
+                if entry and not entry.is_dir:
+                    view.setCurrentIndex(model.index(row, 0))
+                    break
+
+    def cmd_GoToLastFile(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            for row in reversed(range(model.rowCount())):
+                entry = model.entry_at(row)
+                if entry and not entry.is_dir:
+                    view.setCurrentIndex(model.index(row, 0))
+                    break
+
+    def cmd_GoToNextEntry(self) -> None:
+        view = self.active_panel.current_view()
+        model = self.active_panel.current_model()
+        if view and model:
+            row = view.currentIndex().row()
+            if row < model.rowCount() - 1:
+                view.setCurrentIndex(model.index(row + 1, 0))
+
+    def cmd_GoToPrevEntry(self) -> None:
+        view = self.active_panel.current_view()
+        model = self.active_panel.current_model()
+        if view and model:
+            row = view.currentIndex().row()
+            if row > 0:
+                view.setCurrentIndex(model.index(row - 1, 0))
+
+    def cmd_FocusCmdLine(self) -> None:
+        self.cmd_edit.setFocus()
+
+    def cmd_QuickSearch(self) -> None:
+        if self.active_panel:
+            self.active_panel.show_quick_search()
+
+    def cmd_QuickFilter(self) -> None:
+        self.cmd_QuickSearch()
+
+    def cmd_FocusSwap(self) -> None:
+        self.toggle_panel_focus()
+
+    def cmd_FocusTreeView(self) -> None:
+        pass  # Stub: Tree view is not implemented yet
+
+    def cmd_Exchange(self) -> None:
+        left_path = self.left_panel.current_model().current_path
+        right_path = self.right_panel.current_model().current_path
+        self.left_panel.current_model().navigate_to(right_path)
+        self.right_panel.current_model().navigate_to(left_path)
+
+    def cmd_EditPath(self) -> None:
+        self.active_panel.path_edit.setFocus()
+        self.active_panel.path_edit.selectAll()
+
+    def _sort_active_panel(self, col_index: int) -> None:
+        model = self.active_panel.current_model()
+        if model:
+            order = Qt.SortOrder.AscendingOrder
+            if model._sort_col == col_index:
+                order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
+            model.sort(col_index, order)
+
+    def cmd_SortByName(self) -> None: self._sort_active_panel(0)
+    def cmd_SortByExt(self) -> None: self._sort_active_panel(1)
+    def cmd_SortBySize(self) -> None: self._sort_active_panel(2)
+    def cmd_SortByDate(self) -> None: self._sort_active_panel(3)
+    def cmd_SortByAttr(self) -> None: self._sort_active_panel(4)
+    def cmd_ReverseOrder(self) -> None:
+        model = self.active_panel.current_model()
+        if model:
+            order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
+            model.sort(model._sort_col, order)
+
+    def cmd_SetSortMode(self) -> None: pass
+    def cmd_UniversalSingleDirectSort(self) -> None: pass
+
+    # Panel-specific sorting commands
+    def cmd_LeftSortByName(self) -> None: self.left_panel.current_model().sort(0, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByExt(self) -> None: self.left_panel.current_model().sort(1, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortBySize(self) -> None: self.left_panel.current_model().sort(2, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByDate(self) -> None: self.left_panel.current_model().sort(3, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByAttr(self) -> None: self.left_panel.current_model().sort(4, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftReverseOrder(self) -> None:
+        m = self.left_panel.current_model()
+        m.sort(m._sort_col, Qt.SortOrder.DescendingOrder if m._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder)
+
+    def cmd_RightSortByName(self) -> None: self.right_panel.current_model().sort(0, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByExt(self) -> None: self.right_panel.current_model().sort(1, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortBySize(self) -> None: self.right_panel.current_model().sort(2, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByDate(self) -> None: self.right_panel.current_model().sort(3, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByAttr(self) -> None: self.right_panel.current_model().sort(4, Qt.SortOrder.AscendingOrder)
+    def cmd_RightReverseOrder(self) -> None:
+        m = self.right_panel.current_model()
+        m.sort(m._sort_col, Qt.SortOrder.DescendingOrder if m._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder)
+
+    def cmd_MarkInvert(self) -> None:
+        self.active_panel.current_model().invert_selection()
+
+    def cmd_MarkMarkAll(self) -> None:
+        self.active_panel.current_model().select_all()
+
+    def cmd_MarkUnmarkAll(self) -> None:
+        self.active_panel.current_model().deselect_all()
+
+    def cmd_MarkCurrentName(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    model.select_by_pattern(entry.name)
+
+    def cmd_MarkCurrentNameExt(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    model.select_by_pattern(f"*{entry.ext}")
+
+    def cmd_MarkCurrentPath(self) -> None:
+        pass # Stub: current path selection is folder selection
+
+    def cmd_UnmarkCurrentName(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    model.deselect_by_pattern(entry.name)
+
+    def cmd_UnmarkCurrentNameExt(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    model.deselect_by_pattern(f"*{entry.ext}")
+
+    def cmd_UnmarkCurrentPath(self) -> None:
+        pass
+
+    def cmd_CloseAllTabs(self) -> None:
+        panel = self.active_panel
+        while len(panel.tabs) > 1:
+            panel.close_tab(1)
+
+    def cmd_CloseDuplicateTabs(self) -> None:
+        panel = self.active_panel
+        paths = set()
+        to_close = []
+        for i, tab in enumerate(panel.tabs):
+            if tab.model.current_path in paths:
+                to_close.append(i)
+            else:
+                paths.add(tab.model.current_path)
+        for index in reversed(to_close):
+            panel.close_tab(index)
+
+    def cmd_NextTab(self) -> None:
+        panel = self.active_panel
+        idx = (panel.tab_widget.currentIndex() + 1) % panel.tab_widget.count()
+        panel.tab_widget.setCurrentIndex(idx)
+
+    def cmd_PrevTab(self) -> None:
+        panel = self.active_panel
+        idx = (panel.tab_widget.currentIndex() - 1) % panel.tab_widget.count()
+        panel.tab_widget.setCurrentIndex(idx)
+
+    def cmd_ActivateTabByIndex(self, index: int) -> None:
+        panel = self.active_panel
+        if 0 <= index < panel.tab_widget.count():
+            panel.tab_widget.setCurrentIndex(index)
+
+    def cmd_MoveTabLeft(self) -> None:
+        panel = self.active_panel
+        idx = panel.tab_widget.currentIndex()
+        if idx > 0:
+            tab = panel.tabs.pop(idx)
+            panel.tabs.insert(idx - 1, tab)
+            text = panel.tab_widget.tabText(idx)
+            widget = panel.tab_widget.widget(idx)
+            panel.tab_widget.removeTab(idx)
+            panel.tab_widget.insertTab(idx - 1, widget, text)
+            panel.tab_widget.setCurrentIndex(idx - 1)
+
+    def cmd_MoveTabRight(self) -> None:
+        panel = self.active_panel
+        idx = panel.tab_widget.currentIndex()
+        if idx >= 0 and idx < panel.tab_widget.count() - 1:
+            tab = panel.tabs.pop(idx)
+            panel.tabs.insert(idx + 1, tab)
+            text = panel.tab_widget.tabText(idx)
+            widget = panel.tab_widget.widget(idx)
+            panel.tab_widget.removeTab(idx)
+            panel.tab_widget.insertTab(idx + 1, widget, text)
+            panel.tab_widget.setCurrentIndex(idx + 1)
+
+    def cmd_RenameTab(self) -> None:
+        panel = self.active_panel
+        idx = panel.tab_widget.currentIndex()
+        if idx >= 0:
+            new_name, ok = QInputDialog.getText(self, tr("Rename Tab"), tr("Enter new tab name:"))
+            if ok and new_name:
+                panel.tab_widget.setTabText(idx, new_name)
+
+    def cmd_OpenDirInNewTab(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry and entry.is_dir:
+                    self.active_panel.add_tab(entry.path)
+
+    def cmd_CopyAllTabsToOpposite(self) -> None:
+        source = self.active_panel
+        dest = self._opposite_panel()
+        if source and dest:
+            for tab in source.tabs:
+                dest.add_tab(tab.model.current_path)
+
+    def cmd_ShowTabsList(self) -> None:
+        """Pop up a menu listing all tabs of the active panel for quick navigation."""
+        panel = self.active_panel
+        menu = QMenu(self)
+        idx = panel.tab_widget.currentIndex()
+        for i, tab in enumerate(panel.tabs):
+            text = panel.tab_widget.tabText(i)
+            path = tab.model.current_path if tab.model else ""
+            display = f"{i+1}. {text} — {path}" if text != path else f"{i+1}. {path}"
+            act = menu.addAction(display)
+            act.setData(i)
+            if i == idx:
+                act.setCheckable(True)
+                act.setChecked(True)
+        result = menu.exec(self.mapToGlobal(QPoint(0, 0)))
+        if result is not None:
+            panel.tab_widget.setCurrentIndex(result.data())
+
+    def cmd_SetTabOptionNormal(self) -> None:
+        """Unlock current tab — normal navigation mode."""
+        panel = self.active_panel
+        tab = panel.current_tab()
+        if tab:
+            tab.lock_mode = "normal"
+
+    def cmd_SetTabOptionLock(self) -> None:
+        """Lock current tab — allow navigation but path cannot be changed."""
+        panel = self.active_panel
+        tab = panel.current_tab()
+        if tab:
+            tab.lock_mode = "locked"
+
+    def cmd_SetTabOptionLockWithSubdirs(self) -> None:
+        """Lock tab with subdirs — allow subdir navigation, no path change above lock."""
+        panel = self.active_panel
+        tab = panel.current_tab()
+        if tab:
+            tab.lock_mode = "locked_with_subdirs"
+
+    def cmd_SetTabOptionLockNoNavigation(self) -> None:
+        """Fully lock tab — no navigation at all."""
+        panel = self.active_panel
+        tab = panel.current_tab()
+        if tab:
+            tab.lock_mode = "locked_no_nav"
+
+
+    def cmd_View(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+
+        row = view.currentIndex().row()
+        if row < 0:
+            return
+
+        entry = model.entry_at(row)
+        if entry and not entry.is_dir:
+            # Image files → ImageViewerDialog with next/prev navigation
+            if is_image_file(entry.path):
+                image_list, current_idx = self._build_image_list(entry.path)
+                dlg = ImageViewerDialog(entry.path, image_list, current_idx, self)
+                dlg.exec()
+                return
+            dlg = UniversalViewerDialog(entry.path, self)
+            dlg.exec()
+
+    def cmd_SpotlightSearch(self) -> None:
+        """Run a macOS Spotlight search via mdfind and navigate to results.
+
+        Opens an input dialog for the query string, runs Spotlight in the
+        background via :func:`atbcmder.platform.macos.spotlight_search`, and
+        displays the result count.  When exactly one result is found the
+        active panel navigates to its parent directory.
+        """
+        if not _MACOS_AVAILABLE:
+            QMessageBox.information(self, tr("Not Available"),
+                                    tr("Spotlight search is only available on macOS."))
+            return
+
+        query, ok = QInputDialog.getText(
+            self, tr("Spotlight Search"), tr("Enter Spotlight query:")
+        )
+        if not ok or not query.strip():
+            return
+
+        results = _spotlight_search(query.strip())
+
+        if not results:
+            QMessageBox.information(self, tr("Spotlight Search"),
+                                    tr("No results found."))
+            return
+
+        # Show results count and navigate active panel to the first result's parent
+        first_path = results[0]
+        parent_dir = os.path.dirname(first_path)
+
+        detail = "\n".join(results[:20])
+        if len(results) > 20:
+            detail += "\n" + tr("… and %d more") % (len(results) - 20)
+
+        QMessageBox.information(
+            self, tr("Spotlight Search – %d result(s)") % len(results),
+            detail
+        )
+
+        # Navigate active panel to the directory of the first result
+        if os.path.isdir(parent_dir):
+            self.cmd_ChangeDir(parent_dir)
+
+
+
+    def cmd_Edit(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+        
+        row = view.currentIndex().row()
+        if row < 0:
+            name, ok = QInputDialog.getText(self, tr("New File"), tr("Enter name of new file:"))
+            if ok and name:
+                filepath = os.path.join(model.current_path, name)
+                dlg = EditorDialog(filepath, self)
+                dlg.exec()
+                model.refresh()
+            return
+            
+        entry = model.entry_at(row)
+        if entry and not entry.is_dir:
+            dlg = EditorDialog(entry.path, self)
+            dlg.exec()
+            model.refresh()
+
+    def _get_selected_or_current_paths(self) -> list[str]:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return []
+            
+        selected_entries = model.selected_entries()
+        if selected_entries:
+            return [e.path for e in selected_entries if e.name != ".."]
+            
+        row = view.currentIndex().row()
+        if row < 0 and model.rowCount() > 0:
+            row = 0
+            view.setCurrentIndex(model.index(0, 0))
+        if row >= 0:
+            entry = model.entry_at(row)
+            if entry and entry.name != "..":
+                return [entry.path]
+        return []
+
+    def cmd_Copy(self) -> None:
+        self._handle_copy_move(move=False)
+
+    def cmd_Move(self) -> None:
+        self._handle_copy_move(move=True)
+
+    def _handle_copy_move(self, move: bool) -> None:
+        sources = self._get_selected_or_current_paths()
+        if not sources:
+            return
+            
+        dest_dir = self._opposite_panel().current_model().current_path
+        self._execute_copy_move(sources, dest_dir, move)
+
+    def _start_copy_move_worker(self, worker: CopyMoveWorker, title: str) -> None:
+        self._op_dialog = FileOpProgressDialog(title, self)
+        self._op_dialog.enable_detailed_metrics(True)
+        self._op_worker = worker
+        
+        self._op_worker.progress_detailed.connect(self._op_dialog.update_progress_detailed)
+        self._op_worker.conflict_detected.connect(self._on_conflict_detected)
+        self._op_worker.finished.connect(self._on_operation_finished)
+        self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
+        self._op_dialog.pause_requested.connect(self._op_worker.pause)
+        self._op_dialog.resume_requested.connect(self._op_worker.resume)
+        self._op_dialog.background_requested.connect(self._op_dialog.accept)
+        
+        self._active_workers.add(worker)
+        self._op_worker.start()
+        self._op_dialog.exec()
+
+    def _execute_copy_move(self, sources: list[str], dest_dir: str, move: bool) -> None:
+        op_name = tr("Move") if move else tr("Copy")
+
+        dest_path, ok = QInputDialog.getText(
+            self, tr("%s Files") % op_name,
+            tr("%s %d item(s) to:") % (op_name, len(sources)),
+            QLineEdit.EchoMode.Normal,
+            dest_dir
+        )
+        if not ok or not dest_path:
+            return
+
+        is_vfs = any(s.startswith("vfs://") for s in sources) or dest_path.startswith("vfs://")
+        if is_vfs:
+            from ..vfs.network_transfer import NetworkTransferWorker
+            worker = NetworkTransferWorker(sources, dest_path, move=move, overwrite=True)
+        else:
+            worker = CopyMoveWorker(sources, dest_path, move=move, overwrite=True)
+            
+        self._start_copy_move_worker(worker, tr("%s Progress") % op_name)
+
+    def cmd_Delete(self) -> None:
+        sources = self._get_selected_or_current_paths()
+        if not sources:
+            return
+            
+        if self._cfg.get("operations", "confirm_delete", default=True):
+            msg = QMessageBox(self)
+            msg.setWindowTitle(tr("Confirm Delete"))
+            msg.setText(tr("Are you sure you want to delete %d item(s)?") % len(sources))
+            msg.setIcon(QMessageBox.Icon.Question)
+            msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+            msg.setDefaultButton(QMessageBox.StandardButton.No)
+            for btn in msg.buttons():
+                btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            if msg.exec() != QMessageBox.StandardButton.Yes:
+                return
+
+        self._op_dialog = FileOpProgressDialog(tr("Delete Progress"), self)
+        self._op_worker = DeleteWorker(sources, use_trash=self._cfg.get("operations", "use_trash", default=True))
+        
+        self._op_worker.progress.connect(self._op_dialog.update_progress)
+        self._op_worker.finished.connect(self._on_operation_finished)
+        self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
+        
+        self._op_worker.start()
+        self._op_dialog.exec()
+
+    def _on_operation_finished(self, success: bool, message: str) -> None:
+        worker = self.sender()
+        if worker in getattr(self, '_active_workers', set()):
+            self._active_workers.discard(worker)
+            
+        if self._op_dialog and worker == self._op_worker:
+            self._op_dialog.accept()
+        if not success and message != "Cancelled":
+            QMessageBox.critical(self, tr("Operation Failed"), message)
+        
+        self.left_panel.current_model().refresh()
+        self.right_panel.current_model().refresh()
+
+    def _on_conflict_detected(self, src: str, dest: str) -> None:
+        dlg = OverwriteDialog(src, dest, self)
+        dlg.exec()
+        choice = dlg.resolution
+        if self._op_worker:
+            self._op_worker.resolve_conflict(choice)
+
+    def cmd_MakeDir(self) -> None:
+        model = self.active_panel.current_model()
+        if not model:
+            return
+        name, ok = QInputDialog.getText(self, tr("Create Directory"), tr("Enter folder name:"))
+        if ok and name:
+            path = os.path.join(model.current_path, name)
+            res = make_directory(path)
+            if not res.success:
+                QMessageBox.critical(self, tr("Error"), res.message)
+            model.refresh()
+
+    def cmd_RenameDialog(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+        row = view.currentIndex().row()
+        if row < 0:
+            return
+        entry = model.entry_at(row)
+        if not entry or entry.name == "..":
+            return
+            
+        new_name, ok = QInputDialog.getText(
+            self, tr("Rename File"),
+            tr("Rename '%s' to:") % entry.name,
+            QLineEdit.EchoMode.Normal,
+            entry.name
+        )
+        if ok and new_name and new_name != entry.name:
+            new_path = os.path.join(model.current_path, new_name)
+            res = rename_file(entry.path, new_path)
+            if not res.success:
+                QMessageBox.critical(self, tr("Error"), res.message)
+            model.refresh()
+
+    def cmd_Rename(self) -> None:
+        view = self.active_panel.current_view()
+        if not view:
+            return
+        index = view.currentIndex()
+        if index.isValid():
+            name_index = index.siblingAtColumn(0)
+            if name_index.isValid():
+                view.edit(name_index)
+
+    def cmd_NewTab(self) -> None:
+        if self.active_panel and self.active_panel.current_model():
+            self.active_panel.add_tab(self.active_panel.current_model().current_path)
+
+    def cmd_CloseTab(self) -> None:
+        if self.active_panel:
+            idx = self.active_panel.tab_widget.currentIndex()
+            if idx >= 0:
+                self.active_panel.close_tab(idx)
+
+    def cmd_Refresh(self) -> None:
+        if self.active_panel and self.active_panel.current_model():
+            self.active_panel.current_model().refresh()
+
+    def cmd_Options(self) -> None:
+        dlg = OptionsDialog(self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self.left_panel.current_model().refresh()
+            self.right_panel.current_model().refresh()
+
+    def cmd_About(self) -> None:
+        dlg = AboutDialog(self)
+        dlg.exec()
+
+    # ------------------------------------------------------------------
+    # Link / Wipe / Space Calculation Commands
+    # ------------------------------------------------------------------
+
+    def cmd_SymLink(self) -> None:
+        self._create_link(symbolic=True)
+
+    def cmd_HardLink(self) -> None:
+        self._create_link(symbolic=False)
+
+    def _create_link(self, symbolic: bool) -> None:
+        sources = self._get_selected_or_current_paths()
+        if not sources:
+            return
+        dest_dir = self._opposite_panel().current_model().current_path
+        op_name = tr("Symbolic Link") if symbolic else tr("Hard Link")
+
+        for src in sources:
+            name = os.path.basename(src)
+            dest = os.path.join(dest_dir, name)
+            try:
+                if symbolic:
+                    os.symlink(src, dest)
+                else:
+                    os.link(src, dest)
+            except Exception as e:
+                QMessageBox.critical(self, tr("Error Creating %s") % op_name, tr("Could not create link for %s:\n%s") % (name, e))
+                
+        self.left_panel.current_model().refresh()
+        self.right_panel.current_model().refresh()
+
+    def cmd_CalculateSpace(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+
+        selected = list(model.selected_indices)
+        if not selected:
+            row = view.currentIndex().row()
+            if row >= 0:
+                selected = [row]
+
+        total_files = 0
+        total_dirs = 0
+        total_size = 0
+
+        for row in selected:
+            entry = model.entry_at(row)
+            if not entry:
+                continue
+            model.calculate_dir_size(row)
+
+            if entry.is_dir and entry.name != "..":
+                from ..core.file_ops import calc_dir_stats
+                files, dirs, size = calc_dir_stats(entry.path)
+                total_files += files
+                total_dirs += dirs
+                total_size += size
+            else:
+                total_files += 1
+                total_size += max(entry.size, 0)
+
+        from ..core.file_ops import _format_size
+        if total_size >= 0:
+            msg = (f"Files: {total_files}, Dirs: {total_dirs}, "
+                   f"Size: {_format_size(total_size)} ({total_size} bytes)")
+        else:
+            msg = f"Files: {total_files}, Dirs: {total_dirs}, Size: ??? (???)"
+        self.statusBar().showMessage(msg, 5000)
+        QMessageBox.information(self, "Occupied Space", msg)
+
+    def cmd_Wipe(self) -> None:
+        sources = self._get_selected_or_current_paths()
+        if not sources:
+            return
+        res = QMessageBox.question(
+            self, tr("Confirm Wipe"),
+            tr("Are you sure you want to PERMANENTLY WIPE (secure delete) %d item(s)? Data cannot be recovered.") % len(sources),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+        if res != QMessageBox.StandardButton.Yes:
+            return
+
+        self._op_dialog = FileOpProgressDialog(tr("Wipe Progress"), self)
+        self._op_worker = WipeWorker(sources, passes=3)
+        
+        self._op_worker.progress.connect(self._op_dialog.update_progress)
+        self._op_worker.finished.connect(self._on_operation_finished)
+        self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
+        
+        self._op_worker.start()
+        self._op_dialog.exec()
+                
+        self.left_panel.current_model().refresh()
+        self.right_panel.current_model().refresh()
+
+    # ------------------------------------------------------------------
+    # Selection Utilities & Clipboard Copies
+    # ------------------------------------------------------------------
+
+    def cmd_SaveSelection(self) -> None:
+        model = self.active_panel.current_model()
+        if model:
+            model.save_selection()
+
+    def cmd_RestoreSelection(self) -> None:
+        model = self.active_panel.current_model()
+        if model:
+            model.restore_selection()
+
+    def cmd_SaveSelectionToFile(self) -> None:
+        model = self.active_panel.current_model()
+        if not model:
+            return
+        filename, _ = QFileDialog.getSaveFileName(self, tr("Save Selection to File"), "", tr("Text Files (*.txt)"))
+        if filename:
+            model.save_selection_to_file(filename)
+
+    def cmd_LoadSelectionFromFile(self) -> None:
+        model = self.active_panel.current_model()
+        if not model:
+            return
+        filename, _ = QFileDialog.getOpenFileName(self, tr("Load Selection from File"), "", tr("Text Files (*.txt)"))
+        if filename:
+            model.load_selection_from_file(filename)
+
+    def cmd_LoadSelectionFromClip(self) -> None:
+        model = self.active_panel.current_model()
+        if not model:
+            return
+        clip_text = QApplication.clipboard().text()
+        lines = {line.strip() for line in clip_text.splitlines() if line.strip()}
+        model._selected.clear()
+        for i, entry in enumerate(model.entries):
+            if entry.name in lines:
+                model._selected.add(i)
+        model.dataChanged.emit(model.index(0, 0), model.index(len(model.entries) - 1, NUM_COLS - 1))
+        model._emit_selection_changed()
+
+    def cmd_CopyNamesToClip(self) -> None:
+        paths = self._get_selected_or_current_paths()
+        if paths:
+            names = [os.path.basename(p) for p in paths]
+            QApplication.clipboard().setText("\n".join(names))
+
+    def cmd_CopyToClipboard(self) -> None:
+        self.cmd_CopyFullNamesToClip()
+
+    def cmd_CutToClipboard(self) -> None:
+        self.cmd_CopyToClipboard()
+
+    def cmd_PasteFromClipboard(self) -> None:
+        clip_text = QApplication.clipboard().text()
+        if clip_text:
+            files = [f.strip() for f in clip_text.split("\n") if f.strip() and os.path.exists(f.strip())]
+            if files:
+                dest = self.active_panel.current_model().current_path
+                self._execute_copy_move(files, dest, move=False)
+
+    def cmd_CopyPathOfFilesToClip(self) -> None:
+        paths = self._get_selected_or_current_paths()
+        if paths:
+            dirpaths = [os.path.dirname(p) for p in paths]
+            QApplication.clipboard().setText("\n".join(set(dirpaths)))
+
+    def cmd_CopyPathNoSepOfFilesToClip(self) -> None:
+        self.cmd_CopyPathOfFilesToClip()
+
+    def cmd_CopyNetNamesToClip(self) -> None:
+        pass
+
+    def cmd_TargetEqualSource(self) -> None:
+        source_path = self.active_panel.current_model().current_path
+        self._opposite_panel().current_model().navigate_to(source_path)
+
+    def cmd_LeftEqualRight(self) -> None:
+        right_path = self.right_panel.current_model().current_path
+        self.left_panel.current_model().navigate_to(right_path)
+
+    def cmd_RightEqualLeft(self) -> None:
+        left_path = self.left_panel.current_model().current_path
+        self.right_panel.current_model().navigate_to(left_path)
+
+    def cmd_SyncChangeDir(self, checked: bool) -> None:
+        pass
+
+    def cmd_TransferLeft(self) -> None:
+        pass
+
+    def cmd_TransferRight(self) -> None:
+        pass
+
+    def cmd_RunTerm(self) -> None:
+        path = self.active_panel.current_model().current_path
+        if os.name == "posix":
+            subprocess.Popen(["open", "-a", "Terminal", path])
+        elif os.name == "nt":
+            subprocess.Popen(["cmd.exe"], cwd=path)
+
+    def cmd_ShellExecute(self, command: str) -> None:
+        path = self.active_panel.current_model().current_path
+        subprocess.Popen(command, shell=True, cwd=path)
+
+    def cmd_Exit(self) -> None:
+        self.close()
+
+    def cmd_Minimize(self) -> None:
+        self.showMinimized()
+
+    def cmd_ContextMenu(self) -> None:
+        pass
+
+    def cmd_ShowSysFiles(self, checked: bool) -> None:
+        self._cfg.set("view", "show_hidden", checked)
+        self.left_panel.current_model().refresh()
+        self.right_panel.current_model().refresh()
+
+    def cmd_ShowMainMenu(self, checked: bool) -> None:
+        self.menuBar().setVisible(checked)
+
+    def cmd_ShowButtonMenu(self) -> None:
+        pass
+
+    def cmd_CopyNoAsk(self) -> None:
+        sources = self._get_selected_or_current_paths()
+        dest = self._opposite_panel().current_model().current_path
+        if sources and dest:
+            worker = CopyMoveWorker(sources, dest, move=False, overwrite=True)
+            self._start_copy_move_worker(worker, tr("Copy Progress"))
+
+    def cmd_CopySamePanel(self) -> None:
+        sources = self._get_selected_or_current_paths()
+        dest = self.active_panel.current_model().current_path
+        if sources and dest:
+            worker = CopyMoveWorker(sources, dest, move=False, overwrite=True)
+            self._start_copy_move_worker(worker, tr("Copy Progress"))
+
+    def cmd_RenameNoAsk(self) -> None:
+        pass
+
+    def cmd_RenameOnly(self) -> None:
+        self.cmd_Rename()
+
+    def cmd_EditNew(self) -> None:
+        filename, ok = QInputDialog.getText(self, tr("New File"), tr("Enter filename:"))
+        if ok and filename:
+            filepath = os.path.join(self.active_panel.current_model().current_path, filename)
+            with open(filepath, "w") as f:
+                f.write("")
+            self.active_panel.current_model().refresh()
+            dlg = EditorDialog(filepath, self)
+            dlg.exec()
+
+    def cmd_EditComment(self) -> None:
+        """Edit a comment/description for the selected file (stored in descript.ion format)."""
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+        row = view.currentIndex().row()
+        if row < 0:
+            return
+        entry = model.entry_at(row)
+        if not entry or entry.name == "..":
+            return
+        comment_file = Path(model.current_path) / "descript.ion"
+        existing = ""
+        if comment_file.exists():
+            for line in comment_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if line.startswith(entry.name + " ") or line.startswith('"' + entry.name + '" '):
+                    existing = line.split(" ", 1)[-1].strip('"')
+                    break
+        new_comment, ok = QInputDialog.getText(self, tr("Edit Comment"), tr("Comment for %s:") % entry.name, text=existing)
+        if not ok:
+            return
+        lines = []
+        if comment_file.exists():
+            lines = comment_file.read_text(encoding="utf-8", errors="ignore").splitlines()
+            found = False
+            for i, line in enumerate(lines):
+                if line.startswith(entry.name + " ") or line.startswith('"' + entry.name + '" '):
+                    if new_comment:
+                        lines[i] = f"{entry.name} \"{new_comment}\""
+                    else:
+                        lines.pop(i)
+                    found = True
+                    break
+            if not found and new_comment:
+                lines.append(f"{entry.name} \"{new_comment}\"")
+        elif new_comment:
+            lines.append(f"{entry.name} \"{new_comment}\"")
+        comment_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def cmd_CountDirContent(self) -> None:
+        """Calculate occupied space for ALL directories in the active panel.
+
+        Uses background threads so the UI stays responsive even for
+        deeply nested directories.  Each directory's size appears
+        independently as its worker finishes, while all dirs show
+        "⏳…" until their worker completes.
+        """
+        model = self.active_panel.current_model()
+        if not model:
+            return
+
+        # Cancel any previous calculation still in-flight
+        prev = getattr(self, "_active_dir_calc", None)
+        if prev is not None and hasattr(prev, "cancel"):
+            prev.cancel()
+            prev.deleteLater()
+        self._active_dir_calc = None
+
+        from ..core.file_ops import _format_size
+        from ..deep.dir_size_calc import DirSizeCalculator, DirSizeJob
+
+        current_path = model.current_path
+
+        self._dcs_files = 0
+        self._dcs_dirs = 0
+        self._dcs_size = 0
+        jobs: list[DirSizeJob] = []
+
+        # Map column index so we only emit dataChanged for the Size
+        # column.  Emitting for all columns would trigger the view's
+        # sort proxy to re-sort (and reset the scroll position).
+        SZ = COL_IDX.get("size", 2)
+
+        def _emit_size(row: int) -> None:
+            """Emit dataChanged ONLY for the Size column of *row*."""
+            model.dataChanged.emit(model.index(row, SZ), model.index(row, SZ))
+
+        def _emit_size_all() -> None:
+            """Emit dataChanged for the Size column of every row."""
+            n = len(model.entries)
+            if n:
+                model.dataChanged.emit(model.index(0, SZ), model.index(n - 1, SZ))
+
+        for i, entry in enumerate(model.entries):
+            if entry.is_dir and entry.name != "..":
+                entry.size = -2  # sentinel: "⏳…"
+                jobs.append(DirSizeJob(row=i, path=entry.path))
+            elif entry.name != "..":
+                self._dcs_files += 1
+                self._dcs_size += max(entry.size, 0)
+
+        if not jobs:
+            self.statusBar().showMessage(tr("No directories to calculate"), 3000)
+            return
+
+        # Suppress QFileSystemWatcher refreshes while workers are
+        # scanning directory trees (scanning touches file metadata
+        # which triggers directoryChanged → model reset → scroll jump).
+        model._calc_in_progress = True
+
+        # QTableView.setSortingEnabled(True) wraps the model in a
+        # QSortFilterProxyModel.  setSortingEnabled(False) does NOT
+        # remove the proxy — it keeps re-sorting on every dataChanged.
+        # Disable dynamic sorting on the proxy itself instead.
+        view = self.active_panel.current_view()
+        proxy = view.model() if view else None
+        _proxy_was_dynamic = False
+        if proxy is not None:
+            try:
+                _proxy_was_dynamic = proxy.dynamicSortFilter
+                proxy.setDynamicSortFilter(False)
+            except (AttributeError, RuntimeError):
+                pass
+
+        _emit_size_all()  # show all "⏳…" at once
+
+        calc = DirSizeCalculator(max_workers=4, parent=self)
+
+        def _on_dir_done(row: int, files: int, dirs: int, size: int) -> None:
+            e = model.entry_at(row)
+            if e is not None and model.current_path == current_path:
+                e.size = size
+                _emit_size(row)
+                self._dcs_files += files
+                self._dcs_dirs += dirs
+                self._dcs_size += size
+
+        def _on_all_done() -> None:
+            if model.current_path != current_path:
+                return
+            if self._dcs_size >= 0:
+                msg = (
+                    f"Files: {self._dcs_files}, Dirs: {self._dcs_dirs}, "
+                    f"Size: {_format_size(self._dcs_size)} ({self._dcs_size} bytes)"
+                )
+            else:
+                msg = (
+                    f"Files: {self._dcs_files}, Dirs: {self._dcs_dirs}, "
+                    "Size: ??? (???)"
+                )
+            self.statusBar().showMessage(msg, 5000)
+            _cleanup()
+
+        def _on_path_changed(new_path: str) -> None:
+            if new_path != current_path and not calc._cancelled:
+                self.statusBar().showMessage(tr("Calculation cancelled"), 2000)
+                calc.cancel()
+                for j in jobs:
+                    e2 = model.entry_at(j.row)
+                    if e2 is not None and e2.size == -2:
+                        e2.size = -1
+                        _emit_size(j.row)
+                _cleanup()
+
+        def _cleanup() -> None:
+            model._calc_in_progress = False
+            if proxy is not None and _proxy_was_dynamic:
+                try:
+                    proxy.setDynamicSortFilter(True)
+                except (AttributeError, RuntimeError):
+                    pass
+            try:
+                model.path_changed.disconnect(_on_path_changed)
+            except (RuntimeError, TypeError):
+                pass
+            calc.deleteLater()
+            self._active_dir_calc = None
+
+        calc.dir_completed.connect(_on_dir_done)
+        calc.all_completed.connect(_on_all_done)
+        model.path_changed.connect(_on_path_changed)
+
+        calc.add_jobs(jobs)
+        calc.start()
+        self._active_dir_calc = calc
+
+    def cmd_SetFileProperties(self) -> None:
+        self.cmd_Properties()
+
+    def cmd_FileProperties(self) -> None:
+        self.cmd_Properties()
+
+    def cmd_FileLinker(self) -> None:
+        self.cmd_Combine()
+
+    def cmd_FileSpliter(self) -> None:
+        self.cmd_Split()
+
+    def cmd_ExtractFiles(self) -> None:
+        self.cmd_Extract()
+
+    def cmd_PackFiles(self) -> None:
+        self.cmd_Pack()
+
+    def cmd_TestArchive(self) -> None:
+        """Test the integrity of the selected archive file."""
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+        row = view.currentIndex().row()
+        if row < 0:
+            return
+        entry = model.entry_at(row)
+        if not entry or entry.name == ".." or entry.is_dir:
+            return
+        try:
+            driver_cls = None
+            from ..core.archive_drivers import get_driver, ZipDriver, TarDriver, SevenZipDriver
+            driver_cls = get_driver(entry.path)
+            driver = driver_cls(entry.path, "r")
+            ok = driver.test_integrity()
+            driver.close()
+            if ok:
+                QMessageBox.information(self, tr("Test Archive"), tr("Archive test passed for:\n%s") % entry.name)
+            else:
+                QMessageBox.warning(self, tr("Test Archive"), tr("Archive test FAILED for:\n%s") % entry.name)
+        except Exception as e:
+            QMessageBox.warning(self, tr("Test Archive"), tr("Cannot test archive:\n%s\n\n%s") % (entry.name, str(e)))
+
+    def cmd_CompareContents(self) -> None:
+        """Open side-by-side diff viewer for the selected file vs opposite panel."""
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+
+        row = view.currentIndex().row()
+        if row < 0:
+            return
+
+        entry = model.entry_at(row)
+        if not entry or entry.is_dir:
+            return
+
+        # Find matching file in opposite panel
+        opp_model = self._opposite_panel().current_model()
+        if not opp_model:
+            return
+
+        opp_path = os.path.join(opp_model.current_path, entry.name)
+        if not os.path.isfile(opp_path):
+            QMessageBox.information(
+                self, tr("Compare Contents"),
+                tr("File '%s' not found in opposite panel.") % entry.name)
+            return
+
+        dlg = DiffViewerDialog(entry.path, opp_path, self)
+        dlg.exec()
+
+    def cmd_CmdLineNext(self) -> None:
+        pass
+
+    def cmd_CmdLinePrev(self) -> None:
+        pass
+
+    def cmd_AddFilenameToCmdLine(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    self.cmd_edit.insert(entry.name + " ")
+
+    def cmd_AddPathToCmdLine(self) -> None:
+        model = self.active_panel.current_model()
+        if model:
+            self.cmd_edit.insert(model.current_path + " ")
+
+    def cmd_AddPathAndFilenameToCmdLine(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    self.cmd_edit.insert(entry.path + " ")
+
+    def cmd_ShowCmdLineHistory(self) -> None:
+        pass
+
+    def cmd_ConfirmCommandLine(self) -> None:
+        self._execute_cmd()
+
+    def cmd_ToggleFullscreenConsole(self) -> None:
+        pass
+
+    def cmd_DirHistory(self) -> None:
+        """Show a popup of recent navigation history paths for the active panel."""
+        if self.active_panel:
+            self.active_panel._show_history_popup()
+
+    def cmd_DirHotList(self) -> None:
+        """Show directory bookmarks/hotlist popup for the active panel."""
+        if self.active_panel:
+            self.active_panel._show_bookmarks_menu()
+
+    def cmd_WorkWithDirectoryHotlist(self) -> None:
+        """Open options dialog on Directory Hotlist page for managing hotlist."""
+        dlg = OptionsDialog(self)
+        try:
+            dlg._switch_to_page("Directory Hotlist")
+        except Exception:
+            pass
+        dlg.exec()
+
+    def cmd_OpenStash(self) -> None:
+        """Open the stash directory (temporary file holding area) in active panel."""
+        stash_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd"))) / "stash"
+        stash_dir.mkdir(parents=True, exist_ok=True)
+        model = self.active_panel.current_model()
+        if model:
+            model.navigate_to(str(stash_dir))
+
+    def cmd_DirHotListWithConfig(self) -> None:
+        """Show hotlist popup with a 'Configure...' entry at bottom."""
+        from PySide6.QtWidgets import QMenu
+        panel = self.active_panel
+        if not panel:
+            return
+        menu = QMenu(self)
+        bookmarks = self._cfg.get("bookmarks", default=[])
+        if bookmarks:
+            for path in bookmarks:
+                act = menu.addAction(path)
+                act.triggered.connect(lambda checked=False, p=path: panel.current_model().navigate_to(p))
+            menu.addSeparator()
+        act_cfg = menu.addAction(tr("Configure Directory Hotlist..."))
+        act_cfg.triggered.connect(self.cmd_WorkWithDirectoryHotlist)
+        menu.exec(panel.btn_hotlist.mapToGlobal(panel.btn_hotlist.rect().bottomLeft()))
+
+    def cmd_ViewHistory(self) -> None:
+        """Show navigation history popup (same as DirHistory)."""
+        self.cmd_DirHistory()
+
+    def cmd_ViewHistoryNext(self) -> None:
+        """Navigate forward in history."""
+        model = self.active_panel.current_model()
+        if model:
+            model.history_forward()
+
+    def cmd_ViewHistoryPrev(self) -> None:
+        """Navigate back in history."""
+        model = self.active_panel.current_model()
+        if model:
+            model.history_back()
+
+    def cmd_ViewSearches(self) -> None:
+        """Show a list of active search dialog instances."""
+        self._search_dialogs = [d for d in self._search_dialogs if d.isVisible() or not d.isHidden()]
+        if not self._search_dialogs:
+            QMessageBox.information(self, tr("Active Searches"), tr("No active search dialogs."))
+            return
+        names = "\n".join(f"{i+1}. {d.windowTitle()}" for i, d in enumerate(self._search_dialogs) if d.isVisible())
+        QMessageBox.information(self, tr("Active Searches"), tr("Active search dialogs:\n\n") + names)
+
+    def cmd_DeleteSearches(self) -> None:
+        """Close all active search dialog instances."""
+        for dlg in self._search_dialogs:
+            if dlg.isVisible():
+                dlg.close()
+        self._search_dialogs.clear()
+        self.statusBar().showMessage(tr("All search dialogs closed"), 3000)
+
+    def cmd_AddNewSearch(self) -> None:
+        """Open a new independent search dialog instance."""
+        from .search_dlg import SearchDialog
+        path = self.active_panel.current_model().current_path if self.active_panel.current_model() else os.getcwd()
+        dlg = SearchDialog(path, self)
+        self._search_dialogs.append(dlg)
+        dlg.show()
+
+    def _tabs_state_file(self, name: str) -> Path:
+        """Get path for saved tabs state file under config dir."""
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        tabs_dir = cfg_dir / "tabs"
+        tabs_dir.mkdir(parents=True, exist_ok=True)
+        return tabs_dir / f"{name}.json"
+
+    def cmd_SaveFavoriteTabs(self) -> None:
+        """Save current panel's tabs as a named favorite tabs set."""
+        panel = self.active_panel
+        name, ok = QInputDialog.getText(self, tr("Save Favorite Tabs"), tr("Enter name for tab set:"))
+        if not (ok and name):
+            return
+        tabs_data = [{"path": tab.model.current_path, "lock_mode": getattr(tab, "lock_mode", "normal")} for tab in panel.tabs]
+        import json
+        filepath = self._tabs_state_file(name)
+        filepath.write_text(json.dumps({"name": name, "tabs": tabs_data}, indent=2), encoding="utf-8")
+        self._cfg.set("Favorites", "LastFavoriteTabs", name)
+
+    def cmd_LoadFavoriteTabs(self) -> None:
+        """Load a named favorite tabs set into active panel."""
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        tabs_dir = cfg_dir / "tabs"
+        if not tabs_dir.exists():
+            return
+        files = sorted(tabs_dir.glob("*.json"))
+        if not files:
+            return
+        names = [f.stem for f in files]
+        name, ok = QInputDialog.getItem(self, tr("Load Favorite Tabs"), tr("Select tab set:"), names, 0, False)
+        if not (ok and name):
+            return
+        import json
+        filepath = tabs_dir / f"{name}.json"
+        data = json.loads(filepath.read_text(encoding="utf-8"))
+        panel = self.active_panel
+        while panel.tab_widget.count() > 0:
+            panel.close_tab(0)
+        for tab_data in data.get("tabs", []):
+            panel.add_tab(tab_data["path"])
+            tab = panel.current_tab()
+            if tab and "lock_mode" in tab_data:
+                tab.lock_mode = tab_data["lock_mode"]
+
+    def cmd_NextFavoriteTabs(self) -> None:
+        """Cycle to next favorite tabs set."""
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        tabs_dir = cfg_dir / "tabs"
+        if not tabs_dir.exists():
+            return
+        files = sorted(tabs_dir.glob("*.json"))
+        if len(files) < 2:
+            return
+        current = self._cfg.get("Favorites", "LastFavoriteTabs", default="")
+        names = [f.stem for f in files]
+        try:
+            idx = names.index(current)
+        except ValueError:
+            idx = -1
+        next_idx = (idx + 1) % len(names)
+        import json
+        filepath = files[next_idx]
+        data = json.loads(filepath.read_text(encoding="utf-8"))
+        panel = self.active_panel
+        while panel.tab_widget.count() > 0:
+            panel.close_tab(0)
+        for tab_data in data.get("tabs", []):
+            panel.add_tab(tab_data["path"])
+        self._cfg.set("Favorites", "LastFavoriteTabs", filepath.stem)
+
+    def cmd_PreviousFavoriteTabs(self) -> None:
+        """Cycle to previous favorite tabs set."""
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        tabs_dir = cfg_dir / "tabs"
+        if not tabs_dir.exists():
+            return
+        files = sorted(tabs_dir.glob("*.json"))
+        if len(files) < 2:
+            return
+        current = self._cfg.get("Favorites", "LastFavoriteTabs", default="")
+        names = [f.stem for f in files]
+        try:
+            idx = names.index(current)
+        except ValueError:
+            idx = 0
+        prev_idx = (idx - 1) % len(names)
+        import json
+        filepath = files[prev_idx]
+        data = json.loads(filepath.read_text(encoding="utf-8"))
+        panel = self.active_panel
+        while panel.tab_widget.count() > 0:
+            panel.close_tab(0)
+        for tab_data in data.get("tabs", []):
+            panel.add_tab(tab_data["path"])
+        self._cfg.set("Favorites", "LastFavoriteTabs", filepath.stem)
+
+    def cmd_ReloadFavoriteTabs(self) -> None:
+        """Reload the current favorite tabs set (reset to saved state)."""
+        current = self._cfg.get("Favorites", "LastFavoriteTabs", default="")
+        if current:
+            cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+            filepath = cfg_dir / "tabs" / f"{current}.json"
+            if filepath.exists():
+                import json
+                data = json.loads(filepath.read_text(encoding="utf-8"))
+                panel = self.active_panel
+                while panel.tab_widget.count() > 0:
+                    panel.close_tab(0)
+                for tab_data in data.get("tabs", []):
+                    panel.add_tab(tab_data["path"])
+
+    def cmd_ResaveFavoriteTabs(self) -> None:
+        """Resave current tabs into the current favorite tabs set."""
+        current = self._cfg.get("Favorites", "LastFavoriteTabs", default="")
+        if not current:
+            self.cmd_SaveFavoriteTabs()
+            return
+        panel = self.active_panel
+        tabs_data = [{"path": tab.model.current_path, "lock_mode": getattr(tab, "lock_mode", "normal")} for tab in panel.tabs]
+        import json
+        filepath = self._tabs_state_file(current)
+        filepath.write_text(json.dumps({"name": current, "tabs": tabs_data}, indent=2), encoding="utf-8")
+
+    def cmd_MainFontZoomIn(self) -> None:
+        size = self._cfg.get("view", "font_size", default=13)
+        self._cfg.set("view", "font_size", size + 1)
+        font = self.font()
+        font.setPointSize(size + 1)
+        self.setFont(font)
+
+    def cmd_MainFontZoomOut(self) -> None:
+        size = self._cfg.get("view", "font_size", default=13)
+        if size > 6:
+            self._cfg.set("view", "font_size", size - 1)
+            font = self.font()
+            font.setPointSize(size - 1)
+            self.setFont(font)
+
+    def cmd_HorizontalFilePanels(self, checked: bool) -> None:
+        if checked:
+            self.splitter.setOrientation(Qt.Orientation.Vertical)
+        else:
+            self.splitter.setOrientation(Qt.Orientation.Horizontal)
+
+    def cmd_PanelsSplitterPerPos(self) -> None:
+        pass
+
+    def cmd_Benchmark(self) -> None: pass
+    def cmd_ExecuteScript(self) -> None: pass
+    def cmd_ExecuteToolbarItem(self) -> None: pass
+    def cmd_DoAnyCmCommand(self, cmd_name: str, *args) -> None:
+        method_name = f"cmd_{cmd_name.replace('cm_', '')}"
+        if hasattr(self, method_name):
+            getattr(self, method_name)(*args)
+
+    def cmd_Keyboard(self) -> None:
+        """Show keyboard shortcuts reference dialog."""
+        from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser
+        dlg = QDialog(self)
+        dlg.setWindowTitle(tr("Keyboard Shortcuts"))
+        dlg.resize(600, 500)
+        layout = QVBoxLayout(dlg)
+        browser = QTextBrowser(dlg)
+        html = "<h2>Keyboard Shortcuts Reference</h2><table border='1' cellpadding='4' cellspacing='0'>"
+        html += "<tr><th>Action</th><th>Shortcut</th></tr>"
+        html += "<tr><td>F3</td><td>View file</td></tr>"
+        html += "<tr><td>F4</td><td>Edit file</td></tr>"
+        html += "<tr><td>F5</td><td>Copy</td></tr>"
+        html += "<tr><td>F6</td><td>Move/Rename</td></tr>"
+        html += "<tr><td>F7</td><td>Create directory</td></tr>"
+        html += "<tr><td>F8 / Delete</td><td>Delete</td></tr>"
+        html += "<tr><td>Alt+Enter</td><td>File properties</td></tr>"
+        html += "<tr><td>Ctrl+D</td><td>Directory hotlist</td></tr>"
+        html += "<tr><td>Ctrl+M</td><td>Multi-rename</td></tr>"
+        html += "<tr><td>Ctrl+X</td><td>Checksum</td></tr>"
+        html += "<tr><td>Ctrl+S</td><td>Save selection</td></tr>"
+        html += "<tr><td>Ctrl+R</td><td>Refresh</td></tr>"
+        html += "<tr><td>Ctrl+L/R</td><td>Focus left/right panel</td></tr>"
+        html += "<tr><td>Ctrl+Tab</td><td>Next tab</td></tr>"
+        html += "<tr><td>Ctrl+Shift+Tab</td><td>Previous tab</td></tr>"
+        html += "<tr><td>Ctrl+N</td><td>New tab</td></tr>"
+        html += "<tr><td>Ctrl+W</td><td>Close tab</td></tr>"
+        html += "<tr><td>Tab</td><td>Switch panel</td></tr>"
+        html += "<tr><td>Ctrl+A</td><td>Select all</td></tr>"
+        html += "<tr><td>Ctrl+Shift+A</td><td>Invert selection</td></tr>"
+        html += "<tr><td>Ctrl+=</td><td>Mark group</td></tr>"
+        html += "<tr><td>Ctrl+-</td><td>Unmark group</td></tr>"
+        html += "</table>"
+        browser.setHtml(html)
+        layout.addWidget(browser)
+        btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
+        btn_box.rejected.connect(dlg.reject)
+        layout.addWidget(btn_box)
+        dlg.exec()
+
+    def cmd_HelpIndex(self) -> None:
+        """Show help index dialog."""
+        from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser
+        dlg = QDialog(self)
+        dlg.setWindowTitle(tr("Help — Double Commander (Python Edition)"))
+        dlg.resize(700, 500)
+        layout = QVBoxLayout(dlg)
+        browser = QTextBrowser(dlg)
+        browser.setHtml("""
+<h1>Double Commander (Python Edition)</h1>
+<h2>Help Index</h2>
+<ul>
+<li><b>File Operations</b> — F5 Copy, F6 Move, F8 Delete, F7 MkDir</li>
+<li><b>File Viewing/Editing</b> — F3 View, F4 Edit</li>
+<li><b>Navigation</b> — Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)</li>
+<li><b>Tab Management</b> — Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)</li>
+<li><b>Selection</b> — Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)</li>
+<li><b>Archive</b> — Alt+F7 (pack), Alt+F8 (extract)</li>
+<li><b>Tools</b> — Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)</li>
+<li><b>Configuration</b> — Preferences dialog, Save Settings, Save Position</li>
+</ul>
+<p>This is a Python port of <a href='https://doublecmd.org'>Double Commander</a>,
+originally written in Pascal (Lazarus/FPC).</p>
+""")
+        layout.addWidget(browser)
+        btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
+        btn_box.rejected.connect(dlg.reject)
+        layout.addWidget(btn_box)
+        dlg.exec()
+
+    def cmd_VisitHomePage(self) -> None:
+        """Open Double Commander home page in browser."""
+        from PySide6.QtGui import QDesktopServices
+        QDesktopServices.openUrl(QUrl("https://doublecmd.org"))
+    def cmd_OperationsViewer(self) -> None:
+        """Show background file operations viewer dialog."""
+        from PySide6.QtWidgets import QDialog, QDialogButtonBox, QTableWidget, QTableWidgetItem, QVBoxLayout
+        dlg = QDialog(self)
+        dlg.setWindowTitle(tr("Operations Viewer"))
+        layout = QVBoxLayout(dlg)
+        table = QTableWidget(0, 3, dlg)
+        table.setHorizontalHeaderLabels([tr("Operation"), tr("Status"), tr("Details")])
+        workers = getattr(self, "_file_op_workers", [])
+        for worker in workers:
+            row = table.rowCount()
+            table.insertRow(row)
+            table.setItem(row, 0, QTableWidgetItem(getattr(worker, "op_type", "unknown")))
+            table.setItem(row, 1, QTableWidgetItem(getattr(worker, "status", "running")))
+            table.setItem(row, 2, QTableWidgetItem(getattr(worker, "source", "")))
+        table.resizeColumnsToContents()
+        layout.addWidget(table)
+        btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
+        btn_box.rejected.connect(dlg.reject)
+        layout.addWidget(btn_box)
+        dlg.exec()
+    def cmd_DebugShowCommandParameters(self) -> None:
+        """Debug: show current command parameters and methods."""
+        from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser
+        dlg = QDialog(self)
+        dlg.setWindowTitle(tr("Command Parameters (Debug)"))
+        dlg.resize(700, 500)
+        layout = QVBoxLayout(dlg)
+        browser = QTextBrowser(dlg)
+        methods = [m for m in dir(self) if m.startswith("cmd_") and callable(getattr(self, m))]
+        methods.sort()
+        html = f"<h2>Defined Commands ({len(methods)})</h2><ul>"
+        for m in methods:
+            html += f"<li>{m}</li>"
+        html += "</ul>"
+        browser.setHtml(html)
+        layout.addWidget(browser)
+        btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
+        btn_box.rejected.connect(dlg.reject)
+        layout.addWidget(btn_box)
+        dlg.exec()
+
+    def _log_file_path(self) -> Path:
+        """Get path for the application log file."""
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        cfg_dir.mkdir(parents=True, exist_ok=True)
+        return cfg_dir / "dcpy.log"
+
+    def cmd_ViewLogFile(self) -> None:
+        """View the application log file in the internal viewer."""
+        log_path = self._log_file_path()
+        if log_path.exists():
+            dlg = ViewerDialog(str(log_path), self)
+            dlg.exec()
+        else:
+            QMessageBox.information(self, tr("Log File"), tr("Log file does not exist yet."))
+
+    def cmd_ClearLogFile(self) -> None:
+        """Clear the application log file."""
+        log_path = self._log_file_path()
+        if log_path.exists():
+            log_path.write_text("", encoding="utf-8")
+            self.statusBar().showMessage(tr("Log file cleared"), 3000)
+        else:
+            QMessageBox.information(self, tr("Log File"), tr("Log file does not exist."))
+
+    def cmd_ClearLogWindow(self) -> None:
+        """Clear the log window (if visible)."""
+        log_path = self._log_file_path()
+        if log_path.exists():
+            log_path.write_text("", encoding="utf-8")
+        self.statusBar().showMessage(tr("Log window cleared"), 3000)
+    def cmd_LoadList(self) -> None:
+        """Load a file list (one path per line) into the active panel as a flat list."""
+        filename, _ = QFileDialog.getOpenFileName(self, tr("Load List File"), "", tr("Text Files (*.txt);;All Files (*)"))
+        if not filename:
+            return
+        try:
+            lines = Path(filename).read_text(encoding="utf-8").strip().splitlines()
+        except OSError:
+            return
+        paths = [line.strip() for line in lines if line.strip()]
+        if not paths:
+            return
+        model = self.active_panel.current_model()
+        if model:
+            model.navigate_to(os.path.dirname(paths[0]) or os.getcwd())
+            model.select_by_paths(paths)
+
+    def cmd_LoadTabs(self) -> None:
+        filename, _ = QFileDialog.getOpenFileName(self, tr("Load Tabs"), "", tr("Tab Files (*.json)"))
+        if not filename:
+            return
+        import json
+        try:
+            data = json.loads(Path(filename).read_text(encoding="utf-8"))
+        except Exception:
+            return
+        panel = self.active_panel
+        for tab_data in data.get("tabs", []):
+            panel.add_tab(tab_data.get("path", os.getcwd()))
+            tab = panel.current_tab()
+            if tab and "lock_mode" in tab_data:
+                tab.lock_mode = tab_data["lock_mode"]
+
+    def cmd_SaveTabs(self) -> None:
+        filename, _ = QFileDialog.getSaveFileName(self, tr("Save Tabs"), "tabs.json", tr("Tab Files (*.json)"))
+        if not filename:
+            return
+        import json
+        panel = self.active_panel
+        tabs_data = [{"path": tab.model.current_path, "lock_mode": getattr(tab, "lock_mode", "normal")} for tab in panel.tabs]
+        Path(filename).write_text(json.dumps({"tabs": tabs_data}, indent=2), encoding="utf-8")
+    def cmd_SaveFileDetailsToFile(self) -> None: pass
+    def cmd_SwitchIgnoreList(self) -> None: pass
+    def cmd_OpenArchive(self) -> None: pass
+    def cmd_OpenBar(self) -> None:
+        """Open a .bar toolbar file as a popup menu."""
+        filename, _ = QFileDialog.getOpenFileName(self, tr("Open Toolbar File"), "", tr("Bar Files (*.bar);;All Files (*)"))
+        if not filename:
+            return
+        from PySide6.QtWidgets import QMenu
+        menu = QMenu(self)
+        for line in Path(filename).read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if not line or line.startswith(";"):
+                continue
+            parts = line.split(",")
+            if len(parts) >= 2:
+                cmd_str = parts[1].strip()
+                act = menu.addAction(parts[0].strip())
+                act.triggered.connect(lambda checked=False, c=cmd_str: subprocess.Popen(c, shell=True))
+        menu.exec(self.mapToGlobal(QPoint(100, 100)))
+
+    def cmd_OpenVirtualFileSystemList(self) -> None:
+        """Show available virtual filesystem list (archives, network)."""
+        from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTableWidget, QTableWidgetItem
+        dlg = QDialog(self)
+        dlg.setWindowTitle(tr("Virtual Filesystems"))
+        layout = QVBoxLayout(dlg)
+        table = QTableWidget(0, 3, dlg)
+        table.setHorizontalHeaderLabels([tr("Type"), tr("Description"), tr("Status")])
+        items = [
+            ("Archive (zip/7z/tar)", tr("Read-only archive VFS"), "Available"),
+            ("FTP/SFTP", tr("Network VFS"), "Not implemented"),
+            ("Samba", tr("SMB VFS"), "Not implemented"),
+            ("WebDAV", tr("WebDAV VFS"), "Not implemented"),
+        ]
+        for row, (typ, desc, status) in enumerate(items):
+            table.insertRow(row)
+            table.setItem(row, 0, QTableWidgetItem(typ))
+            table.setItem(row, 1, QTableWidgetItem(desc))
+            table.setItem(row, 2, QTableWidgetItem(status))
+        if not items:
+            table.setRowCount(1)
+            table.setItem(0, 0, QTableWidgetItem(tr("No VFS plugins available")))
+        table.resizeColumnsToContents()
+        layout.addWidget(table)
+        btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
+        btn_box.rejected.connect(dlg.reject)
+        layout.addWidget(btn_box)
+        dlg.exec()
+
+    def cmd_OpenDriveByIndex(self, index: int) -> None:
+        """Navigate active panel to drive at given index."""
+        panel = self.active_panel
+        if panel and 0 <= index < panel.drive_combo.count():
+            panel.drive_combo.setCurrentIndex(index)
+
+    def cmd_SrcOpenDrives(self) -> None:
+        """Show drives popup for active panel."""
+        panel = self.active_panel
+        if panel:
+            panel.drive_combo.showPopup()
+
+    def cmd_LeftOpenDrives(self) -> None:
+        """Show drives popup for left panel."""
+        self.left_panel.drive_combo.showPopup()
+
+    def cmd_RightOpenDrives(self) -> None:
+        """Show drives popup for right panel."""
+        self.right_panel.drive_combo.showPopup()
+
+    def cmd_MapNetworkDrive(self) -> None:
+        """Map a network drive — platform-specific."""
+        QMessageBox.information(self, tr("Map Network Drive"), tr("Network drive mapping is not yet implemented on this platform."))
+
+    def cmd_NetworkConnect(self) -> None:
+        """Quick-connect: open a lightweight dialog to connect without saving."""
+        from .network_connection_dialog import NetworkConnectionDialog
+        dlg = NetworkConnectionDialog(self)
+        if dlg.exec():
+            self.left_panel._refresh_drive_list()
+            self.right_panel._refresh_drive_list()
+            self._rebuild_saved_connections_menu()
+            if dlg.result_url:
+                self._navigate_vfs(dlg.result_url)
+
+    def cmd_ManageConnections(self) -> None:
+        """Open the full CRUD Connection Manager dialog."""
+        from .connection_manager_dialog import ConnectionManagerDialog
+        dlg = ConnectionManagerDialog(self)
+        if dlg.exec():
+            # User clicked Connect
+            self.left_panel._refresh_drive_list()
+            self.right_panel._refresh_drive_list()
+            self._rebuild_saved_connections_menu()
+            if dlg.connect_uri:
+                self._navigate_vfs(dlg.connect_uri)
+        else:
+            # User closed — still refresh in case they saved/deleted connections
+            self.left_panel._refresh_drive_list()
+            self.right_panel._refresh_drive_list()
+            self._rebuild_saved_connections_menu()
+
+    def _navigate_vfs(self, uri: str) -> None:
+        self.active_panel.add_tab(uri)
+
+    def _rebuild_saved_connections_menu(self) -> None:
+        """Repopulate the Saved Connections submenu from ConnectionManager."""
+        menu = self._saved_connections_menu
+        menu.clear()
+        try:
+            from ..vfs.connection_manager import ConnectionManager
+            cm = ConnectionManager()
+            conns = cm.list_connections()
+        except Exception:
+            conns = []
+
+        if not conns:
+            empty = QAction(tr("(No saved connections)"), self)
+            empty.setEnabled(False)
+            menu.addAction(empty)
+        else:
+            for conn in conns:
+                label = conn.label or f"{conn.scheme}://{conn.host}"
+                icon_map = {"sftp": "🔐", "ftp": "📂", "smb": "🖧", "webdav": "🌐", "gdrive": "☁️"}
+                icon = icon_map.get(conn.scheme, "🔌")
+                act = QAction(f"{icon} {label}", self)
+                act.setToolTip(conn.uri)
+                act.triggered.connect(
+                    lambda checked=False, uri=conn.uri: self._navigate_vfs(uri)
+                )
+                menu.addAction(act)
+        menu.addSeparator()
+        manage_act = QAction(tr("Manage Connections..."), self)
+        manage_act.triggered.connect(self.cmd_ManageConnections)
+        menu.addAction(manage_act)
+
+    def cmd_NetworkDisconnect(self) -> None:
+        """Disconnect from a network resource."""
+        QMessageBox.information(self, tr("Network Disconnect"), tr("Network disconnect is not yet implemented."))
+
+    def cmd_AddPlugin(self) -> None:
+        """Add a VFS plugin."""
+        QMessageBox.information(self, tr("Add Plugin"), tr("VFS plugin installation is not yet implemented."))
+
+    def cmd_ConfigHotKeys(self) -> None:
+        """Open options dialog on Hot Keys page."""
+        dlg = OptionsDialog(self)
+        dlg._switch_to_page("Hotkeys")
+        dlg.exec()
+
+    def cmd_ConfigPlugins(self) -> None:
+        """Open options dialog on Plugins page."""
+        dlg = OptionsDialog(self)
+        try:
+            dlg._switch_to_page("Plugins")
+        except Exception:
+            pass
+        dlg.exec()
+
+    def cmd_ConfigToolbars(self) -> None:
+        """Open options dialog on Toolbars page."""
+        dlg = OptionsDialog(self)
+        try:
+            pass  # no toolbars page yet
+        except Exception:
+            pass
+        dlg.exec()
+
+    def cmd_ConfigDirHotList(self) -> None:
+        self.cmd_DirHotList()
+
+    def cmd_ConfigFavoriteTabs(self) -> None:
+        """Manage favorite tabs sets — show list with delete/rename options."""
+        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/doublecmd")))
+        tabs_dir = cfg_dir / "tabs"
+        if not tabs_dir.exists() or not list(tabs_dir.glob("*.json")):
+            QMessageBox.information(self, tr("Favorite Tabs"), tr("No saved tab sets found. Use Tabs > Save Favorite Tabs first."))
+            return
+        files = sorted(tabs_dir.glob("*.json"))
+        names = "\n".join(f"{i+1}. {f.stem}" for i, f in enumerate(files))
+        QMessageBox.information(self, tr("Favorite Tabs"), tr("Saved tab sets:\n\n") + names)
+
+    def cmd_ConfigFolderTabs(self) -> None:
+        """Configure folder tab options."""
+        dlg = OptionsDialog(self)
+        try:
+            dlg._switch_to_page("Folder Tabs")
+        except Exception:
+            pass
+        dlg.exec()
+
+    def cmd_ConfigSearches(self) -> None:
+        """Configure saved searches."""
+        QMessageBox.information(self, tr("Search Configuration"), tr("Search configuration is available via the search dialog options."))
+
+    def cmd_ConfigArchivers(self) -> None:
+        """Configure archiver settings."""
+        dlg = OptionsDialog(self)
+        try:
+            dlg._switch_to_page("Packer")
+        except Exception:
+            pass
+        dlg.exec()
+
+    def cmd_ConfigSavePos(self) -> None:
+        """Save current window position and panel sizes to config."""
+        self._cfg.set("MainWindow", "x", self.x())
+        self._cfg.set("MainWindow", "y", self.y())
+        self._cfg.set("MainWindow", "width", self.width())
+        self._cfg.set("MainWindow", "height", self.height())
+        self._cfg.set("MainWindow", "splitter", self.splitter.sizes())
+        self._cfg.save()
+        self.statusBar().showMessage(tr("Window position saved"), 3000)
+
+    def cmd_ConfigSaveSettings(self) -> None:
+        """Save all current settings to config."""
+        self._cfg.save()
+        self.statusBar().showMessage(tr("Settings saved"), 3000)
+
+    def cmd_ConfigTooltip(self) -> None:
+        """Toggle file tooltips."""
+        current = self._cfg.get("view", "show_tooltips", default=False)
+        self._cfg.set("view", "show_tooltips", not current)
+
+    def cmd_ConfigTooltips(self) -> None:
+        self.cmd_ConfigTooltip()
+
+    def cmd_ConfigTreeViewMenus(self) -> None:
+        QMessageBox.information(self, tr("Tree View Menus"), tr("Tree view menu configuration is not yet available."))
+
+    def cmd_ConfigTreeViewMenusColors(self) -> None:
+        QMessageBox.information(self, tr("Tree View Menu Colors"), tr("Tree view menu color configuration is not yet available."))
+
+    def cmd_FileAssoc(self) -> None:
+        """Configure file associations."""
+        dlg = OptionsDialog(self)
+        try:
+            pass  # no file assoc page yet
+        except Exception:
+            pass
+        dlg.exec()
+
+
+
+
+
+
+
+
+
+    def cmd_CopyFullNamesToClip(self) -> None:
+        paths = self._get_selected_or_current_paths()
+        if paths:
+            QApplication.clipboard().setText("\n".join(paths))
+
+    def cmd_CopyFileDetailsToClip(self) -> None:
+        model = self.active_panel.current_model()
+        if not model:
+            return
+        entries = model.selected_entries()
+        if not entries:
+            view = self.active_panel.current_view()
+            if view:
+                row = view.currentIndex().row()
+                if row >= 0:
+                    entry = model.entry_at(row)
+                    if entry:
+                        entries = [entry]
+        if entries:
+            details = []
+            for e in entries:
+                details.append(f"{e.name}\t{e.size_str}\t{e.mtime_str}\t{e.perm_str}\t{e.owner}")
+            QApplication.clipboard().setText("\n".join(details))
+
+    def cmd_CompareDirectories(self) -> None:
+        model_act = self.active_panel.current_model()
+        model_opp = self._opposite_panel().current_model()
+        if not model_act or not model_opp:
+            return
+            
+        opp_files = {e.name: (e.size, e.mtime) for e in model_opp.entries if e.name != ".."}
+        
+        model_act._selected.clear()
+        for i, entry in enumerate(model_act.entries):
+            if entry.name == "..":
+                continue
+            if entry.name not in opp_files:
+                model_act._selected.add(i)
+            else:
+                opp_size, opp_mtime = opp_files[entry.name]
+                if entry.size != opp_size or abs(entry.mtime - opp_mtime) > 2.0:
+                    model_act._selected.add(i)
+                    
+        model_act.dataChanged.emit(model_act.index(0, 0), model_act.index(len(model_act.entries) - 1, NUM_COLS - 1))
+        model_act._emit_selection_changed()
+
+    # ------------------------------------------------------------------
+    # Advanced Tool Dialog Triggers
+    # ------------------------------------------------------------------
+
+    def cmd_Search(self) -> None:
+        model = self.active_panel.current_model()
+        if not model:
+            return
+        dlg = SearchDialog(model.current_path, self)
+        dlg.go_to_file_requested.connect(self._navigate_to_file)
+        dlg.exec()
+
+    def _navigate_to_file(self, filepath: str) -> None:
+        parent_dir = os.path.dirname(filepath)
+        filename = os.path.basename(filepath)
+        
+        model = self.active_panel.current_model()
+        if model:
+            model.navigate_to(parent_dir)
+            idx = model.index_of_name(filename)
+            if idx >= 0:
+                view = self.active_panel.current_view()
+                if view:
+                    view.setCurrentIndex(model.index(idx, 0))
+
+    def cmd_MultiRename(self) -> None:
+        sources = self._get_selected_or_current_paths()
+        if not sources:
+            QMessageBox.information(self, tr("Multi-Rename"), tr("Please select files to rename first."))
+            return
+        dlg = MultiRenameDialog(sources, self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self.active_panel.current_model().refresh()
+
+    def cmd_Properties(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+        row = view.currentIndex().row()
+        if row < 0:
+            return
+        entry = model.entry_at(row)
+        if entry and entry.name != "..":
+            dlg = PropertiesDialog(entry.path, self)
+            if dlg.exec() == QDialog.DialogCode.Accepted:
+                model.refresh()
+
+    def cmd_SetFileProperties(self) -> None:
+        self.cmd_Properties()
+
+    def cmd_ChecksumCalc(self) -> None:
+        sources = self._get_selected_or_current_paths()
+        if not sources:
+            return
+        dlg = ChecksumDialog(sources, verify_mode=False, parent=self)
+        dlg.exec()
+
+    def cmd_ChecksumVerify(self) -> None:
+        dlg = ChecksumDialog([], verify_mode=True, parent=self)
+        dlg.exec()
+        self.active_panel.current_model().refresh()
+
+    def cmd_Split(self) -> None:
+        sources = self._get_selected_or_current_paths()
+        initial_file = sources[0] if sources else ""
+        dlg = SplitLinkDialog(initial_file, self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self.active_panel.current_model().refresh()
+
+    def cmd_Combine(self) -> None:
+        dlg = SplitLinkDialog("", self)
+        dlg.radio_combine.setChecked(True)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self.active_panel.current_model().refresh()
+
+    def cmd_SyncDirs(self) -> None:
+        left_dir = self.left_panel.current_model().current_path
+        right_dir = self.right_panel.current_model().current_path
+        dlg = SyncDirsDialog(left_dir, right_dir, self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self.left_panel.current_model().refresh()
+            self.right_panel.current_model().refresh()
+
+    def cmd_Pack(self) -> None:
+        sources = self._get_selected_or_current_paths()
+        if not sources:
+            return
+        dest_dir = self._opposite_panel().current_model().current_path
+        dlg = ArchiveDialog(sources, dest_dir, extract_mode=False, parent=self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self._opposite_panel().current_model().refresh()
+
+    def cmd_Extract(self) -> None:
+        sources = self._get_selected_or_current_paths()
+        dest_dir = self._opposite_panel().current_model().current_path
+        dlg = ArchiveDialog(sources, dest_dir, extract_mode=True, parent=self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self._opposite_panel().current_model().refresh()
+
+    # ------------------------------------------------------------------
+    # Advanced Selection / Mark Wildcard Commands
+    # ------------------------------------------------------------------
+
+    def cmd_MarkPlus(self) -> None:
+        pattern, ok = QInputDialog.getText(self, tr("Select Group"), tr("Enter wildcard pattern (e.g. *.txt):"))
+        if ok and pattern:
+            self.active_panel.current_model().select_by_pattern(pattern, select=True)
+
+    def cmd_MarkMinus(self) -> None:
+        pattern, ok = QInputDialog.getText(self, tr("Deselect Group"), tr("Enter wildcard pattern (e.g. *.txt):"))
+        if ok and pattern:
+            self.active_panel.current_model().select_by_pattern(pattern, select=False)
+
+    def cmd_MarkCurrentExtension(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+        row = view.currentIndex().row()
+        if row < 0 and model.rowCount() > 0:
+            row = 0
+            view.setCurrentIndex(model.index(0, 0))
+        if row >= 0:
+            entry = model.entry_at(row)
+            if entry and entry.ext:
+                model.select_by_pattern(f"*.{entry.ext}", select=True)
+
+    def cmd_UnmarkCurrentExtension(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+        row = view.currentIndex().row()
+        if row < 0 and model.rowCount() > 0:
+            row = 0
+            view.setCurrentIndex(model.index(0, 0))
+        if row >= 0:
+            entry = model.entry_at(row)
+            if entry and entry.ext:
+                model.select_by_pattern(f"*.{entry.ext}", select=False)
+
+    # ------------------------------------------------------------------
+    # View Layout Option triggers
+    # ------------------------------------------------------------------
+
+
+
+    def cmd_BriefView(self, checked: bool = True) -> None:
+        self.left_panel.set_brief_view(checked)
+        self.right_panel.set_brief_view(checked)
+        self._update_view_actions_state()
+
+    def cmd_ColumnsView(self, checked: bool = True) -> None:
+        """Full column view — show all columns (opposite of BriefView)."""
+        self.left_panel.set_brief_view(False)
+        self.right_panel.set_brief_view(False)
+        self._update_view_actions_state()
+
+    def cmd_ThumbnailsView(self, checked: bool = True) -> None:
+        """Toggle thumbnail (icon grid) view for the active panel only."""
+        self.active_panel.set_thumbnail_view(checked)
+        self._update_view_actions_state()
+
+    def cmd_FlatView(self, checked: bool = True) -> None:
+        """Toggle flat view mode for the active panel only."""
+        self.active_panel.set_flat_view(checked)
+        self._update_view_actions_state()
+
+    def cmd_TreeView(self, checked: bool = True) -> None:
+        tab = self.active_panel.current_tab()
+        if tab:
+            tab.set_tree_mode("tree_only" if checked else "none")
+
+    def cmd_TreeViewSplit(self, checked: bool = True) -> None:
+        tab = self.active_panel.current_tab()
+        if tab:
+            tab.set_tree_mode("split" if checked else "none")
+
+    def cmd_TreeViewBoth(self, checked: bool = True) -> None:
+        mode = "split" if checked else "none"
+        for panel in (self.left_panel, self.right_panel):
+            for tab in panel.tabs:
+                tab.set_tree_mode(mode)
+
+    def cmd_QuickView(self) -> None:
+        """Toggle quick file preview in the opposite panel."""
+        target = self._opposite_panel()
+        target.toggle_quick_view()
+
+    def cmd_QuickSearch(self) -> None:
+        pass
+
+    def cmd_QuickFilter(self) -> None:
+        pass
+
+    def cmd_LeftBriefView(self, checked: bool) -> None:
+        self.left_panel.set_brief_view(checked)
+
+    def cmd_LeftColumnsView(self) -> None:
+        pass
+
+    def cmd_LeftFlatView(self, checked: bool) -> None:
+        model = self.left_panel.current_model()
+        if model:
+            model.set_flat_view(checked)
+
+    def cmd_LeftThumbView(self, checked: bool = True) -> None:
+        """Toggle thumbnail view for the left panel only."""
+        self.left_panel.set_thumbnail_view(checked)
+
+    def cmd_RightBriefView(self, checked: bool) -> None:
+        self.right_panel.set_brief_view(checked)
+
+    def cmd_RightColumnsView(self) -> None:
+        pass
+
+    def cmd_RightFlatView(self, checked: bool) -> None:
+        model = self.right_panel.current_model()
+        if model:
+            model.set_flat_view(checked)
+
+    def cmd_RightThumbView(self, checked: bool = True) -> None:
+        """Toggle thumbnail view for the right panel only."""
+        self.right_panel.set_thumbnail_view(checked)
+
+    def cmd_FlatViewSel(self) -> None:
+        pass
+
+
+    # ------------------------------------------------------------------
+    # Shell Executor
+    # ------------------------------------------------------------------
+
+    def _execute_cmd(self) -> None:
+        cmd = self.cmd_edit.text().strip()
+        if not cmd:
+            return
+            
+        model = self.active_panel.current_model()
+        if not model:
+            return
+            
+        cwd = model.current_path
+        try:
+            subprocess.Popen(cmd, shell=True, cwd=cwd)
+            self.cmd_edit.clear()
+        except Exception as e:
+            QMessageBox.critical(self, tr("Error Running Command"), str(e))
+
+    def closeEvent(self, event) -> None:
+        self._cfg.set("panels", "left_path", self.left_panel.current_model().current_path)
+        self._cfg.set("panels", "right_path", self.right_panel.current_model().current_path)
+        
+        self._cfg.set("window", "width", self.width())
+        self._cfg.set("window", "height", self.height())
+        self._cfg.set("window", "maximized", self.isMaximized())
+        
+        sizes = self.splitter.sizes()
+        if sum(sizes) > 0:
+            ratio = sizes[0] / sum(sizes)
+            self._cfg.set("window", "splitter_ratio", ratio)
+            
+        self._cfg.save()
+        try:
+            QApplication.instance().focusChanged.disconnect(self._on_focus_changed)
+        except (TypeError, RuntimeError):
+            pass
+            
+        for panel in (self.left_panel, self.right_panel):
+            for tab in panel.tabs:
+                if getattr(tab, "model", None):
+                    tab.model.shutdown()
+                    
+        super().closeEvent(event)

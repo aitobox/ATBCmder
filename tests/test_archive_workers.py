@@ -1,8 +1,8 @@
 # tests/test_archive_workers.py
 import os
 from PySide6.QtCore import QCoreApplication
-from dcpyapp.ui.archive_dlg import ExtractWorker
-from dcpyapp.core.archive_drivers import ZipDriver
+from atbcmder.ui.archive_dlg import ExtractWorker
+from atbcmder.core.archive_drivers import ZipDriver
 
 def test_extract_worker_conflict(tmp_path):
     app = QCoreApplication.instance() or QCoreApplication([])
@@ -37,7 +37,7 @@ def test_extract_worker_conflict(tmp_path):
     assert conflict_file.read_text() == "existing"
 
 from unittest.mock import MagicMock, patch
-from dcpyapp.ui.archive_dlg import PackWorker
+from atbcmder.ui.archive_dlg import PackWorker
 
 def test_pack_worker_exception_closes_driver(tmp_path):
     app = QCoreApplication.instance() or QCoreApplication([])
@@ -47,7 +47,7 @@ def test_pack_worker_exception_closes_driver(tmp_path):
     
     mock_driver_cls = MagicMock(return_value=mock_driver)
     
-    with patch("dcpyapp.ui.archive_dlg.get_driver", return_value=mock_driver_cls):
+    with patch("atbcmder.ui.archive_dlg.get_driver", return_value=mock_driver_cls):
         worker = PackWorker(["/fake/src"], "/fake/dest.zip")
         worker.run()
         
@@ -63,7 +63,7 @@ def test_extract_worker_exception_closes_driver(tmp_path):
     
     mock_driver_cls = MagicMock(return_value=mock_driver)
     
-    with patch("dcpyapp.ui.archive_dlg.get_driver", return_value=mock_driver_cls):
+    with patch("atbcmder.ui.archive_dlg.get_driver", return_value=mock_driver_cls):
         worker = ExtractWorker("/fake/src.zip", "/fake/dest")
         worker.run()
         

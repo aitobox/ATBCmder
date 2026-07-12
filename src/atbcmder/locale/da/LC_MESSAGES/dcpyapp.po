@@ -1,0 +1,3291 @@
+msgid ""
+msgstr ""
+
+#: dcpyapp/ui/terminal_widget.py:123
+msgid "\n[Process exited with code %d]"
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:80
+msgid " bytes"
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:121
+msgid " ms"
+msgstr ""
+
+msgid "%d differences"
+msgstr "%d forskelle"
+
+#: dcpyapp/core/fs_model.py:950
+msgid "%d items in %s"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:159
+msgid "%d of %d files completed (%s of %s)"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:140
+#: dcpyapp/ui/dialogs.py:165
+msgid "%d of %d files completed."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:301
+msgid "%s $"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1539
+msgid "%s %d item(s) to:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1538
+msgid "%s Files"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1553
+msgid "%s Progress"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:919
+msgid "&About"
+msgstr "&Om Double Commander"
+
+#: dcpyapp/ui/main_window.py:788
+msgid "&Close Tab"
+msgstr "Luk faneblad"
+
+#: dcpyapp/ui/main_window.py:903
+msgid "&Contents"
+msgstr "&Indeks"
+
+msgid "&Copy All Tabs to Opposite Panel"
+msgstr "Kopier alle faner til modsat panel (&C)"
+
+#: dcpyapp/ui/main_window.py:455
+msgid "&Extract Files..."
+msgstr "&Udpak filer..."
+
+#: dcpyapp/ui/main_window.py:652
+msgid "&Flat view"
+msgstr "&Flad visning"
+
+#: dcpyapp/ui/main_window.py:902
+msgid "&Help"
+msgstr "&Hjælp"
+
+#: dcpyapp/ui/main_window.py:740
+msgid "&Horizontal Panels Mode"
+msgstr "&Paneler under hinanden"
+
+#: dcpyapp/ui/main_window.py:908
+msgid "&Keyboard"
+msgstr "&Tastatur"
+
+#: dcpyapp/ui/main_window.py:820
+msgid "&Load Tabs from File"
+msgstr "Ind&læs faneblade fra fil"
+
+msgid "&Manage Connections..."
+msgstr "Administrer forbindelser (&M)..."
+
+#: dcpyapp/ui/main_window.py:746
+msgid "&Network"
+msgstr "&Netværk"
+
+#: dcpyapp/ui/main_window.py:773
+msgid "&New Tab"
+msgstr "&Dublér faneblad"
+
+#: dcpyapp/ui/main_window.py:450
+msgid "&Pack Files..."
+msgstr "&Pak filer..."
+
+msgid "&Quick Connect..."
+msgstr "Hurtig tilslutning (&Q)..."
+
+#: dcpyapp/ui/main_window.py:702
+msgid "&Refresh"
+msgstr "&Opdatér vindue"
+
+#: dcpyapp/ui/main_window.py:778
+msgid "&Rename Tab"
+msgstr "&Omdøb fane"
+
+#: dcpyapp/ui/main_window.py:815
+msgid "&Save Tabs to File"
+msgstr "&Gem faneblad som fil"
+
+msgid "&Saved Connections"
+msgstr "Gemte forbindelser (&S)"
+
+#: dcpyapp/ui/main_window.py:613
+msgid "&Search..."
+msgstr "Find fi&ler..."
+
+#: dcpyapp/ui/main_window.py:673
+msgid "&Show"
+msgstr "V&is"
+
+#: dcpyapp/ui/main_window.py:772
+msgid "&Tabs"
+msgstr "F&aner"
+
+msgid "&Thumbnails view"
+msgstr "Miniaturevisning (&T)"
+
+#: dcpyapp/ui/main_window.py:475
+msgid "&Verify Checksum..."
+msgstr "Kontrollér CRC-kontrolsu&m (fra kontrolsum-filer)..."
+
+#: dcpyapp/ui/main_window.py:913
+msgid "&Visit Double Commander Website"
+msgstr "Double Commander på &WWW"
+
+msgid "(No history yet)"
+msgstr "(Ingen historik endnu)"
+
+msgid "(No saved connections)"
+msgstr "(Ingen gemte forbindelser)"
+
+#: dcpyapp/ui/multi_rename.py:300
+msgid "... and %d more errors."
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:192
+#: dcpyapp/ui/split_link_dlg.py:352
+msgid "1.44 MB (Floppy)"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:193
+#: dcpyapp/ui/split_link_dlg.py:353
+msgid "100 MB (ZIP Drive)"
+msgstr ""
+
+msgid "1:1"
+msgstr "1:1"
+
+#: dcpyapp/ui/split_link_dlg.py:196
+#: dcpyapp/ui/split_link_dlg.py:356
+msgid "4.7 GB (DVD)"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:194
+#: dcpyapp/ui/split_link_dlg.py:354
+msgid "650 MB (CD)"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:195
+#: dcpyapp/ui/split_link_dlg.py:355
+msgid "700 MB (CD)"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:101
+msgid "7za/7z path:"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:271
+msgid "<b>Destination:</b> %s<br><br>"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:269
+msgid "<b>File already exists at the destination.</b><br><br>"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:270
+msgid "<b>Source:</b> %s<br>"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:34
+#: dcpyapp/ui/dialogs.py:53
+msgid "A PySide6 dual-pane file manager for macOS."
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:177
+msgid "About"
+msgstr "&Om"
+
+#: dcpyapp/ui/options/page_hotkeys.py:181
+msgid "About Double Commander"
+msgstr ""
+
+msgid "About Double Commander Python"
+msgstr "Om Double Commander Python"
+
+#: dcpyapp/ui/options/page_tabs.py:92
+msgid "Activate panel on tab click"
+msgstr ""
+
+msgid "Active Searches"
+msgstr "Aktive søgninger"
+
+msgid "Active search dialogs:\n\n"
+msgstr "Aktive søgedialoger:\n\n"
+
+#: dcpyapp/ui/file_panel.py:644
+msgid "Add Current Path to Bookmarks"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:2788
+msgid "Add Plugin"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:51
+msgid "Add current dir to hotlist"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotlist.py:69
+msgid "Add target panel to hotlist entries"
+msgstr ""
+
+msgid "Add, edit, delete and connect to saved connections"
+msgstr "Tilføj, rediger, slet og tilslut til gemte forbindelser"
+
+#: dcpyapp/ui/options/page_hotkeys.py:274
+#: dcpyapp/ui/options/page_plugins.py:91
+msgid "Add..."
+msgstr "Tilføj..."
+
+#: dcpyapp/ui/file_panel.py:669
+msgid "Added current path to bookmarks:\n%s"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:157
+#: dcpyapp/ui/search_dlg.py:326
+msgid "Advanced Filters"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:285
+msgid "All Files (*)"
+msgstr ""
+
+msgid "All search dialogs closed"
+msgstr "Alle søgedialoger lukket"
+
+#: dcpyapp/ui/options/page_tabs.py:89
+msgid "Always show tab bar"
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:83
+msgid "Application Theme:"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:238
+#: dcpyapp/ui/archive_dlg.py:415
+msgid "Archive Format:"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:197
+#: dcpyapp/ui/archive_dlg.py:403
+msgid "Archive Parameters"
+msgstr ""
+
+msgid "Archive test FAILED for:\n%s"
+msgstr "Arkivtest MISLYKKEDES for:\n%s"
+
+msgid "Archive test passed for:\n%s"
+msgstr "Arkivtest bestået for:\n%s"
+
+#: dcpyapp/ui/archive_dlg.py:210
+#: dcpyapp/ui/archive_dlg.py:406
+msgid "Archive to extract:"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:283
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z)"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1751
+msgid ""
+"Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
+"m(s)? Data cannot be recovered."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1563
+msgid "Are you sure you want to delete %d item(s)?"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:350
+msgid "Are you sure you want to synchronize the directories?"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:243
+#: dcpyapp/ui/sync_dirs_dlg.py:412
+msgid "Asymmetric (Delete target if missing in source)"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:154
+msgid "Auto-copy selection"
+msgstr ""
+
+#: dcpyapp/ui/options/page_quicksearch.py:81
+msgid "Auto-hide filter bar when empty"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:159
+msgid "Auto-rotate by EXIF"
+msgstr ""
+
+#: dcpyapp/ui/options/page_plugins.py:100
+msgid "Auto-tweak plugins on startup"
+msgstr ""
+
+msgid "Background"
+msgstr "Baggrund"
+
+msgid "Bar Files (*.bar);;All Files (*)"
+msgstr "Bar-filer (*.bar);;Alle filer (*)"
+
+#: dcpyapp/ui/options/page_editor.py:117
+msgid "Block indent:"
+msgstr ""
+
+msgid "Bookmarks"
+msgstr "Bogmærker"
+
+#: dcpyapp/ui/main_window.py:675
+#: dcpyapp/ui/options/page_hotkeys.py:103
+msgid "Brief view"
+msgstr "&Kort visning"
+
+#: dcpyapp/ui/options/page_hotkeys.py:173
+msgid "Browse network shares"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:35
+#: dcpyapp/ui/dialogs.py:54
+msgid "Built using Python, PySide6, and modern Qt patterns."
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:155
+msgid "Buttons bar configuration"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:858
+msgid "C&onfiguration"
+msgstr "&Opsætning"
+
+#: dcpyapp/ui/checksum_dlg.py:109
+#: dcpyapp/ui/checksum_dlg.py:261
+msgid "Calculate"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:433
+msgid "Calculate &Occupied Space"
+msgstr "B&eregn brugt plads..."
+
+#: dcpyapp/ui/main_window.py:470
+msgid "Calculate Check&sum..."
+msgstr "&Dan CRC-kontrolsumfil(er)..."
+
+#: dcpyapp/ui/options/page_hotkeys.py:31
+msgid "Calculate checksum"
+msgstr ""
+
+msgid "Calculation cancelled"
+msgstr "Beregning annulleret"
+
+#: dcpyapp/ui/archive_dlg.py:358
+#: dcpyapp/ui/dialogs.py:100
+#: dcpyapp/ui/dialogs.py:127
+#: dcpyapp/ui/dialogs.py:251
+#: dcpyapp/ui/dialogs.py:282
+msgid "Cancel"
+msgstr "Annullér"
+
+#: dcpyapp/ui/archive_dlg.py:68
+#: dcpyapp/ui/archive_dlg.py:154
+#: dcpyapp/ui/sync_dirs_dlg.py:200
+#: dcpyapp/ui/split_link_dlg.py:65
+#: dcpyapp/ui/split_link_dlg.py:130
+msgid "Cancelled."
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:215
+msgid "Cancelling... Please wait."
+msgstr ""
+
+msgid "Cannot load image:\n%s"
+msgstr "Kan ikke indlæse billede:\n%s"
+
+#: dcpyapp/ui/archive_dlg.py:304
+msgid "Cannot preview: %s"
+msgstr ""
+
+msgid "Cannot test archive:\n%s\n\n%s"
+msgstr "Kan ikke teste arkiv:\n%s\n\n%s"
+
+#: dcpyapp/ui/multi_rename.py:114
+#: dcpyapp/ui/multi_rename.py:325
+msgid "Case Conversion"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:100
+#: dcpyapp/ui/multi_rename.py:324
+msgid "Case Sensitive"
+msgstr "Forskel på STORE og små bogstaver"
+
+#: dcpyapp/ui/options/page_quicksearch.py:76
+msgid "Case sensitive"
+msgstr "Forskel på STORE og små bogstaver"
+
+#: dcpyapp/ui/search_dlg.py:162
+#: dcpyapp/ui/search_dlg.py:328
+msgid "Case sensitive content search"
+msgstr ""
+
+#: dcpyapp/ui/options/page_fileview.py:87
+msgid "Case sensitive sorting"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:161
+msgid "Center images"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:423
+msgid "Change &Attributes..."
+msgstr "&Ændre attributter..."
+
+#: dcpyapp/ui/options/page_hotkeys.py:52
+msgid "Change directory"
+msgstr "Skift mappe"
+
+#: dcpyapp/ui/options/page_hotkeys.py:54
+msgid "Change to home directory"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:53
+msgid "Change to parent"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:55
+msgid "Change to root"
+msgstr ""
+
+#: dcpyapp/ui/options/page_language.py:46
+msgid "Changes apply immediately. Switch back anytime here."
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:184
+msgid "Check for updates"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:73
+#: dcpyapp/ui/checksum_dlg.py:255
+msgid "Checksum Calculator"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:174
+msgid "Checksum Files (*.%s)"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:187
+msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:180
+msgid "Checksum file saved successfully."
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:201
+#: dcpyapp/ui/split_link_dlg.py:365
+msgid "Chunk Size Preset:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:79
+msgid "Clear all marks"
+msgstr ""
+
+#: dcpyapp/ui/image_viewer.py:142
+#: dcpyapp/ui/image_viewer.py:357
+#: dcpyapp/ui/multi_rename.py:134
+#: dcpyapp/ui/multi_rename.py:328
+msgid "Close"
+msgstr "&Luk"
+
+#: dcpyapp/ui/main_window.py:793
+msgid "Close &All Tabs"
+msgstr "Luk &alle faneblade"
+
+#: dcpyapp/ui/main_window.py:798
+msgid "Close Duplicate Tabs"
+msgstr "Luk dublerede faneblade"
+
+#: dcpyapp/ui/options/page_hotkeys.py:127
+msgid "Close all tabs"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:128
+msgid "Close other tabs"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:126
+msgid "Close tab"
+msgstr ""
+
+#: dcpyapp/ui/options/page_tabs.py:93
+msgid "Close tab on double-click"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:146
+msgid "Colors configuration"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:104
+msgid "Columns view"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:465
+msgid "Com&bine Files..."
+msgstr "&Saml filer..."
+
+#: dcpyapp/ui/split_link_dlg.py:155
+#: dcpyapp/ui/split_link_dlg.py:346
+msgid "Combine Files"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:29
+msgid "Combine split files"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:311
+msgid "Combining files..."
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:273
+msgid "Command"
+msgstr "Kommando"
+
+msgid "Command Parameters (Debug)"
+msgstr "Kommandoparametre (Fejlfinding)"
+
+#: dcpyapp/ui/options/page_hotkeys.py:481
+msgid "Command:"
+msgstr "Kommando:"
+
+#: dcpyapp/ui/main_window.py:611
+msgid "Commands"
+msgstr ""
+
+msgid "Comment for %s:"
+msgstr "Kommentar til %s:"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:272
+#: dcpyapp/ui/sync_dirs_dlg.py:417
+msgid "Compare"
+msgstr "&Sammenlign"
+
+msgid "Compare Contents"
+msgstr "Sammenlign indhold"
+
+#: dcpyapp/ui/main_window.py:605
+msgid "Compare Directories"
+msgstr "Sammenligner vinduerne"
+
+#: dcpyapp/ui/main_window.py:438
+msgid "Compare by &Contents"
+msgstr "Sammenlign &indhold..."
+
+#: dcpyapp/ui/sync_dirs_dlg.py:240
+#: dcpyapp/ui/sync_dirs_dlg.py:410
+#: dcpyapp/ui/options/page_hotkeys.py:35
+msgid "Compare by content"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:237
+#: dcpyapp/ui/sync_dirs_dlg.py:409
+msgid "Compare subdirectories"
+msgstr ""
+
+msgid "Compare — %s ↔ %s"
+msgstr "Sammenlign — %s ↔ %s"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:52
+msgid "Comparing: %s"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:342
+msgid "Comparison finished. Found %d differences."
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:108
+msgid "Compression"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:250
+#: dcpyapp/ui/archive_dlg.py:417
+msgid "Compression Level:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:143
+msgid "Configuration / options"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:879
+msgid "Configuration of Archivers"
+msgstr "Indstilling af pakkeprogrammer"
+
+#: dcpyapp/ui/main_window.py:859
+msgid "Configuration of Directory Hotlist"
+msgstr "Konfiguration af Favoritmapper"
+
+#: dcpyapp/ui/main_window.py:864
+msgid "Configuration of Favorite Tabs"
+msgstr "Indstilling af Favoritfaneblad"
+
+#: dcpyapp/ui/main_window.py:869
+msgid "Configuration of File &Associations"
+msgstr "Asso&ciér..."
+
+#: dcpyapp/ui/main_window.py:874
+msgid "Configuration of folder tabs"
+msgstr "Indstilling af faneblade"
+
+msgid "Configure Directory Hotlist..."
+msgstr "Konfigurer mappehurtigliste..."
+
+#: dcpyapp/ui/options/page_plugins.py:93
+msgid "Configure..."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1562
+msgid "Confirm Delete"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:230
+#: dcpyapp/ui/dialogs.py:276
+msgid "Confirm File Overwrite"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:349
+msgid "Confirm Synchronization"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1750
+msgid "Confirm Wipe"
+msgstr ""
+
+#: dcpyapp/ui/options/page_tabs.py:90
+msgid "Confirm close all tabs"
+msgstr ""
+
+#: dcpyapp/ui/options/page_tabs.py:91
+msgid "Confirm close locked tabs"
+msgstr "Bekr&æft lukning af låste faneblade"
+
+#: dcpyapp/ui/options/page_general.py:76
+msgid "Confirm delete operations"
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:77
+msgid "Confirm file overwrite conflicts"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:115
+#: dcpyapp/ui/sync_dirs_dlg.py:338
+msgid "Conflict"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:162
+msgid "Connect to FTP"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:171
+msgid "Connect to Google Drive"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:167
+msgid "Connect to Samba share"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:169
+msgid "Connect to WebDAV"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:165
+msgid "Connect via SFTP"
+msgstr ""
+
+msgid "Connect without saving — enter host details directly"
+msgstr "Tilslut uden at gemme — indtast værtsdetaljer direkte"
+
+#: dcpyapp/ui/multi_rename.py:124
+#: dcpyapp/ui/multi_rename.py:326
+msgid "Convert Case:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:378
+#: dcpyapp/ui/main_window.py:965
+#: dcpyapp/ui/main_window.py:1535
+msgid "Copy"
+msgstr "Kopier"
+
+#: dcpyapp/ui/main_window.py:568
+msgid "Copy Filenames to Clipboard"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:573
+msgid "Copy Full Paths to Clipboard"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1903
+#: dcpyapp/ui/main_window.py:1910
+msgid "Copy Progress"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:578
+msgid "Copy all shown &columns"
+msgstr "Kopier alle viste &kolonner"
+
+#: dcpyapp/ui/options/page_hotkeys.py:86
+msgid "Copy filename to clipboard"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:87
+msgid "Copy full file path to clipboard"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:85
+msgid "Copy full names to clipboard"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:190
+msgid "Copy full path to clipboard"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:88
+msgid "Copy marked names"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:84
+msgid "Copy names to clipboard"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:18
+msgid "Copy selected files"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:135
+msgid "Copy tab to other panel"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:335
+msgid "Copy to Left"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:331
+msgid "Copy to Right"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:188
+msgid "Copy without confirmation"
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:79
+msgid "Copy/Move Buffer Size:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1699
+msgid "Could not create link for %s:\n%s"
+msgstr ""
+
+#: dcpyapp/ui/viewer.py:85
+#: dcpyapp/ui/editor.py:82
+msgid "Could not load file:\n%s"
+msgstr ""
+
+#: dcpyapp/ui/properties_dlg.py:50
+msgid "Could not read properties:\n%s"
+msgstr ""
+
+#: dcpyapp/ui/editor.py:95
+msgid "Could not save file:\n%s"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:59
+#: dcpyapp/ui/multi_rename.py:318
+msgid "Counter Settings"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:417
+msgid "Create &Hard Link..."
+msgstr "Dan &hårdt link..."
+
+#: dcpyapp/ui/main_window.py:388
+#: dcpyapp/ui/main_window.py:1606
+msgid "Create Directory"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:412
+msgid "Create Symbolic &Link..."
+msgstr "Dan symbolsk &link..."
+
+#: dcpyapp/ui/archive_dlg.py:230
+#: dcpyapp/ui/archive_dlg.py:413
+msgid "Create archive file:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:22
+msgid "Create directory"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:24
+msgid "Create hard link"
+msgstr "Dan hårdt link"
+
+#: dcpyapp/ui/options/page_hotkeys.py:23
+msgid "Create symbolic link"
+msgstr "Dan symbolsk link"
+
+#: dcpyapp/ui/split_link_dlg.py:197
+#: dcpyapp/ui/split_link_dlg.py:357
+msgid "Custom Size..."
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:209
+#: dcpyapp/ui/split_link_dlg.py:366
+msgid "Custom Size:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:156
+msgid "Custom columns configuration"
+msgstr ""
+
+#: dcpyapp/ui/options/page_fileview.py:94
+msgid "Date/Time Format"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:97
+msgid "Default Archive Format"
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:84
+msgid "Default Font Size:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:109
+msgid "Default compression level:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:98
+msgid "Default format:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:393
+#: dcpyapp/ui/main_window.py:977
+msgid "Delete"
+msgstr "Slet"
+
+#: dcpyapp/ui/main_window.py:1572
+msgid "Delete Progress"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:334
+msgid "Delete from Right"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:21
+msgid "Delete selected files"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:2674
+#: dcpyapp/ui/options/page_hotkeys.py:273
+msgid "Description"
+msgstr "Beskrivelse"
+
+#: dcpyapp/ui/main_window.py:503
+msgid "Deselect All"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:3052
+msgid "Deselect Group"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:520
+msgid "Deselect Group (Wildcard)..."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:532
+msgid "Deselect Matching Extension"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:66
+msgid "Deselect all"
+msgstr ""
+
+msgid "Details"
+msgstr "Detaljer"
+
+#: dcpyapp/ui/options/page_quicksearch.py:77
+msgid "Diacritics sensitive"
+msgstr ""
+
+msgid "Difference %d of %d"
+msgstr "Forskel %d af %d"
+
+#: dcpyapp/ui/multi_rename.py:79
+#: dcpyapp/ui/multi_rename.py:321
+msgid "Digits:"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:117
+msgid "Dir/File Conflict"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:38
+#: dcpyapp/ui/multi_rename.py:313
+msgid "Directory"
+msgstr "Mappe"
+
+#: dcpyapp/ui/main_window.py:618
+msgid "Directory &Hotlist"
+msgstr "Favorit&mapper"
+
+#: dcpyapp/ui/file_panel.py:509
+msgid "Directory Bookmarks / Hotlist"
+msgstr ""
+
+msgid "Directory History (Alt+Down)"
+msgstr "Mappehistorik (Alt+Ned)"
+
+#: dcpyapp/ui/options/page_hotlist.py:14
+msgid "Directory Hotlist"
+msgstr "Favoritmappe"
+
+#: dcpyapp/ui/options/page_hotlist.py:68
+msgid "Directory Hotlist Options"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:159
+msgid "Directory hotlist configuration"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:163
+msgid "Disconnect FTP"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:172
+msgid "Disconnect Google Drive"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:166
+msgid "Disconnect SFTP"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:168
+msgid "Disconnect Samba"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:170
+msgid "Disconnect WebDAV"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:194
+msgid "Disk benchmark"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:63
+#: dcpyapp/ui/main_window.py:317
+#: dcpyapp/ui/dialogs.py:27
+#: dcpyapp/ui/dialogs.py:51
+msgid "Double Commander (Python Edition)"
+msgstr ""
+
+#: dcpyapp/ui/options/page_tabs.py:100
+msgid "Double-click action:"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:175
+msgid "ETA: %s"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:177
+msgid "ETA: --"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:89
+#: dcpyapp/ui/dialogs.py:122
+msgid "ETA: N/A"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:373
+#: dcpyapp/ui/main_window.py:958
+msgid "Edit"
+msgstr "Rediger"
+
+#: dcpyapp/ui/editor.py:24
+#: dcpyapp/ui/editor.py:93
+#: dcpyapp/ui/editor.py:145
+msgid "Edit - %s"
+msgstr ""
+
+#: dcpyapp/ui/editor.py:103
+#: dcpyapp/ui/editor.py:143
+msgid "Edit - %s*"
+msgstr ""
+
+msgid "Edit Comment"
+msgstr "Rediger kommentar"
+
+#: dcpyapp/ui/options/page_hotkeys.py:479
+msgid "Edit Hotkey"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:17
+msgid "Edit file"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:275
+msgid "Edit..."
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:16
+msgid "Editor"
+msgstr "Editor"
+
+#: dcpyapp/ui/options/page_hotkeys.py:151
+msgid "Editor configuration"
+msgstr ""
+
+#: dcpyapp/ui/options/page_plugins.py:90
+msgid "Enabled"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:110
+msgid "Encrypt archive header"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1430
+msgid "Enter Spotlight query:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1919
+msgid "Enter filename:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1606
+msgid "Enter folder name:"
+msgstr ""
+
+msgid "Enter name for tab set:"
+msgstr "Indtast navn på fanesæt:"
+
+#: dcpyapp/ui/main_window.py:1469
+msgid "Enter name of new file:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1322
+msgid "Enter new tab name:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:126
+msgid "Enter shell command here..."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:3047
+#: dcpyapp/ui/main_window.py:3052
+msgid "Enter wildcard pattern (e.g. *.txt):"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:104
+msgid "Equal"
+msgstr ""
+
+#: dcpyapp/ui/file_panel.py:523
+msgid "Equal to Opposite Panel Path"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1611
+#: dcpyapp/ui/main_window.py:1636
+#: dcpyapp/ui/viewer.py:85
+#: dcpyapp/ui/editor.py:82
+#: dcpyapp/ui/editor.py:95
+#: dcpyapp/ui/properties_dlg.py:50
+msgid "Error"
+msgstr "Fejl"
+
+#: dcpyapp/ui/properties_dlg.py:214
+msgid "Error Applying Permissions"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1699
+msgid "Error Creating %s"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:200
+msgid "Error Reading File"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:3172
+msgid "Error Running Command"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:182
+msgid "Error Saving File"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:58
+msgid "Exchange left/right panels"
+msgstr ""
+
+#: dcpyapp/ui/properties_dlg.py:88
+#: dcpyapp/ui/properties_dlg.py:99
+#: dcpyapp/ui/properties_dlg.py:110
+#: dcpyapp/ui/properties_dlg.py:230
+#: dcpyapp/ui/properties_dlg.py:233
+#: dcpyapp/ui/properties_dlg.py:236
+msgid "Execute"
+msgstr "Udfør"
+
+#: dcpyapp/ui/main_window.py:490
+msgid "Exit"
+msgstr "Afslut"
+
+#: dcpyapp/ui/options/page_hotkeys.py:186
+msgid "Exit application"
+msgstr ""
+
+#: dcpyapp/core/fs_model.py:51
+msgid "Ext"
+msgstr "Type"
+
+#: dcpyapp/ui/multi_rename.py:54
+msgid "Extension Template:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:100
+msgid "External Archive Programs"
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:106
+msgid "External Editor"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:139
+msgid "External Viewer"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:190
+#: dcpyapp/ui/archive_dlg.py:402
+msgid "Extract Files"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:27
+msgid "Extract files from archive"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:219
+#: dcpyapp/ui/archive_dlg.py:408
+msgid "Extract to directory:"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:330
+msgid "Extracting archive..."
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:156
+msgid "Extraction completed successfully."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:841
+msgid "F&avorites"
+msgstr "Favo&ritter"
+
+#: dcpyapp/ui/main_window.py:993
+msgid "F10 Exit"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:986
+msgid "F3 View"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:987
+msgid "F4 Edit"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:988
+msgid "F5 Copy"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:989
+msgid "F6 Move"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:990
+msgid "F7 Mkdir"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:991
+msgid "F8 Delete"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:992
+msgid "F9 Refresh"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:388
+#: dcpyapp/ui/sync_dirs_dlg.py:385
+#: dcpyapp/ui/split_link_dlg.py:326
+msgid "Failed"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:247
+#: dcpyapp/ui/archive_dlg.py:422
+msgid "Fast"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:2822
+#: dcpyapp/ui/main_window.py:2826
+msgid "Favorite Tabs"
+msgstr "Favoritfaneblade"
+
+#: dcpyapp/ui/options/page_hotkeys.py:160
+msgid "Favorites configuration"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:366
+msgid "File"
+msgstr "Fil"
+
+msgid "File '%s' not found in opposite panel."
+msgstr "Filen '%s' blev ikke fundet i det modsat panel."
+
+#: dcpyapp/ui/archive_dlg.py:350
+msgid "File Conflict"
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:71
+msgid "File Lists"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:49
+msgid "File Name Template:"
+msgstr ""
+
+msgid "File Properties / Attributes"
+msgstr "Filegenskaber / Attributter"
+
+#: dcpyapp/ui/options/page_fileview.py:14
+msgid "File Views"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:351
+msgid "File already exists: %s"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:157
+msgid "File associations"
+msgstr "Filassociationer"
+
+#: dcpyapp/ui/search_dlg.py:151
+#: dcpyapp/ui/search_dlg.py:325
+msgid "File names pattern:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:158
+msgid "File operations settings"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:185
+#: dcpyapp/ui/search_dlg.py:332
+msgid "File size:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotlist.py:74
+#: dcpyapp/ui/options/page_plugins.py:98
+msgid "Filename style:"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:163
+#: dcpyapp/ui/split_link_dlg.py:347
+msgid "Files"
+msgstr "Filer"
+
+msgid "Files are identical"
+msgstr "Filerne er identiske"
+
+msgid "Filter commands..."
+msgstr "Filtrer kommandoer..."
+
+#: dcpyapp/ui/multi_rename.py:90
+#: dcpyapp/ui/multi_rename.py:322
+msgid "Find & Replace"
+msgstr ""
+
+msgid "Find Files"
+msgstr "Find filer"
+
+#: dcpyapp/ui/viewer.py:32
+#: dcpyapp/ui/viewer.py:59
+#: dcpyapp/ui/editor.py:38
+#: dcpyapp/ui/editor.py:148
+msgid "Find Next"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:161
+#: dcpyapp/ui/search_dlg.py:327
+msgid "Find text inside files..."
+msgstr ""
+
+#: dcpyapp/ui/viewer.py:29
+#: dcpyapp/ui/viewer.py:58
+#: dcpyapp/ui/editor.py:35
+#: dcpyapp/ui/editor.py:147
+msgid "Find text..."
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:119
+msgid "Find word at cursor"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:103
+msgid "Find:"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:121
+msgid "First letter uppercase"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:94
+msgid "First split file must end with .001 extension."
+msgstr ""
+
+msgid "Fit"
+msgstr "Tilpas"
+
+#: dcpyapp/ui/options/page_hotkeys.py:61
+msgid "Focus command line"
+msgstr "Fokus på kommandolinjen"
+
+#: dcpyapp/ui/options/page_tabs.py:14
+msgid "Folder Tabs"
+msgstr ""
+
+#: dcpyapp/ui/options/page_fileview.py:90
+msgid "Folder sort mode:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:97
+msgid "Folders first"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:148
+#: dcpyapp/ui/options/page_editor.py:114
+msgid "Font size:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:147
+#: dcpyapp/ui/options/page_editor.py:113
+msgid "Font:"
+msgstr "Skrifttype"
+
+#: dcpyapp/ui/options/page_hotkeys.py:147
+msgid "Fonts configuration"
+msgstr ""
+
+#: dcpyapp/ui/options/page_fileview.py:97
+msgid ""
+"Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
+" %H=hour, %M=minute, %S=second"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:281
+msgid "Found %d item(s)..."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:680
+msgid "Full"
+msgstr "&Lang visning"
+
+#: dcpyapp/ui/properties_dlg.py:39
+#: dcpyapp/ui/properties_dlg.py:219
+msgid "Full Path:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotlist.py:70
+msgid "Fully expand hotlist tree on open"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:137
+#: dcpyapp/ui/search_dlg.py:322
+#: dcpyapp/ui/options/page_fileview.py:15
+#: dcpyapp/ui/options/page_language.py:15
+#: dcpyapp/ui/options/base_page.py:14
+#: dcpyapp/ui/options/page_quicksearch.py:16
+#: dcpyapp/ui/options/page_hotlist.py:15
+#: dcpyapp/ui/options/page_general.py:12
+#: dcpyapp/ui/options/page_tabs.py:15
+msgid "General"
+msgstr "Generelt"
+
+#: dcpyapp/ui/options/page_general.py:82
+msgid "General Layout"
+msgstr ""
+
+#: dcpyapp/ui/options/page_plugins.py:97
+msgid "General Plugin Settings"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:222
+#: dcpyapp/ui/search_dlg.py:337
+msgid "Go To File"
+msgstr ""
+
+#: dcpyapp/ui/file_panel.py:495
+msgid "Go to Home Directory"
+msgstr ""
+
+#: dcpyapp/ui/file_panel.py:488
+msgid "Go to Parent Directory"
+msgstr ""
+
+#: dcpyapp/ui/file_panel.py:502
+msgid "Go to Root Directory"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:42
+msgid "Go to first file"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:41
+msgid "Go to home directory"
+msgstr "Gå til home-mappen"
+
+#: dcpyapp/ui/options/page_hotkeys.py:43
+msgid "Go to last file"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:47
+msgid "Go to next drive"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:44
+msgid "Go to next file"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:39
+msgid "Go to parent directory"
+msgstr "Gå til overordnet mappe"
+
+#: dcpyapp/ui/options/page_hotkeys.py:48
+msgid "Go to previous drive"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:45
+msgid "Go to previous file"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:40
+msgid "Go to root directory"
+msgstr "Gå til roden"
+
+#: dcpyapp/ui/properties_dlg.py:95
+#: dcpyapp/ui/properties_dlg.py:226
+msgid "Group"
+msgstr "Gruppe"
+
+#: dcpyapp/ui/main_window.py:1688
+msgid "Hard Link"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:87
+#: dcpyapp/ui/checksum_dlg.py:258
+msgid "Hash Algorithm:"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:166
+msgid "Hashing cancelled."
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:158
+msgid "Hashing completed."
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:149
+msgid "Hashing: %s"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:178
+msgid "Help contents"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:179
+msgid "Help index"
+msgstr ""
+
+msgid "Help — Double Commander (Python Edition)"
+msgstr "Hjælp — Double Commander (Python-udgave)"
+
+msgid "Hex View"
+msgstr "Hex visning"
+
+#: dcpyapp/ui/options/page_hotkeys.py:271
+msgid "Hotkey Context:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:144
+msgid "Hotkey configuration"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:204
+msgid "Hotkeys"
+msgstr "Genvejstaster"
+
+#: dcpyapp/ui/options/page_hotkeys.py:154
+msgid "Icons configuration"
+msgstr ""
+
+msgid "Ignore &blank lines"
+msgstr "Ignorer tomme linjer (&B)"
+
+msgid "Ignore &case"
+msgstr "Ignorer store/små bogstaver (&C)"
+
+msgid "Ignore &whitespace"
+msgstr "Ignorer mellemrum (&W)"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:241
+#: dcpyapp/ui/sync_dirs_dlg.py:411
+msgid "Ignore date"
+msgstr ""
+
+msgid "Image View — %s"
+msgstr "Billedvisning — %s"
+
+#: dcpyapp/ui/options/page_viewer.py:156
+msgid "Image Viewing"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:78
+#: dcpyapp/ui/dialogs.py:120
+msgid "Initializing..."
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:172
+#: dcpyapp/ui/split_link_dlg.py:348
+msgid "Input File:"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:36
+#: dcpyapp/ui/dialogs.py:55
+msgid "Inspired by Double Commander / Total Commander."
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:112
+msgid "Internal Editor"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:146
+msgid "Internal Viewer"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:508
+msgid "Invert Selection"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:67
+msgid "Invert selection"
+msgstr ""
+
+#: dcpyapp/ui/options/page_quicksearch.py:78
+msgid "Items to search:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:144
+msgid "Keep terminal open"
+msgstr ""
+
+msgid "Keyboard Shortcuts"
+msgstr "Tastaturgenveje"
+
+#: dcpyapp/ui/options/page_hotkeys.py:180
+msgid "Keyboard shortcuts help"
+msgstr ""
+
+#: dcpyapp/ui/options/page_language.py:44
+#: dcpyapp/ui/options/page_language.py:14
+msgid "Language"
+msgstr "Sprog (Language)"
+
+#: dcpyapp/ui/options/page_hotkeys.py:148
+msgid "Language selection"
+msgstr ""
+
+#: dcpyapp/ui/options/page_language.py:45
+msgid "Language:"
+msgstr ""
+
+#: dcpyapp/ui/properties_dlg.py:59
+#: dcpyapp/ui/properties_dlg.py:222
+msgid "Last Accessed:"
+msgstr ""
+
+#: dcpyapp/ui/properties_dlg.py:58
+#: dcpyapp/ui/properties_dlg.py:221
+msgid "Last Modified:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:149
+msgid "Layout configuration"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:227
+#: dcpyapp/ui/sync_dirs_dlg.py:406
+msgid "Left Directory: <b>%s</b>"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:111
+msgid "Left is newer"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:152
+msgid "Left margin:"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:136
+msgid "Left missing"
+msgstr ""
+
+msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
+msgstr "Venstre: %d linjer  |  Højre: %d linjer  |  %d forskelle"
+
+#: dcpyapp/ui/options/page_hotkeys.py:102
+msgid "List view"
+msgstr ""
+
+msgid "Load Favorite Tabs"
+msgstr "Indlæs yndlingsfaner"
+
+msgid "Load List File"
+msgstr "Indlæs listefil"
+
+#: dcpyapp/ui/main_window.py:560
+msgid "Load Selection from Clipboard"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1797
+msgid "Load Selection from File"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:555
+msgid "Load Selection from File..."
+msgstr ""
+
+msgid "Load Tabs"
+msgstr "Indlæs faner"
+
+#: dcpyapp/ui/options/page_hotkeys.py:134
+msgid "Load saved tab"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:830
+msgid "Load tabs from Favorite Tabs"
+msgstr "Hent faneblade fra Favoritfaneblad"
+
+msgid "Log File"
+msgstr "Logfil"
+
+msgid "Log file cleared"
+msgstr "Logfil ryddet"
+
+msgid "Log file does not exist yet."
+msgstr "Logfilen eksisterer ikke endnu."
+
+msgid "Log file does not exist."
+msgstr "Logfilen eksisterer ikke."
+
+msgid "Log window cleared"
+msgstr "Logvindue ryddet"
+
+#: dcpyapp/ui/options/page_fileview.py:95
+msgid "Long datetime format:"
+msgstr ""
+
+msgid "Manage Connections..."
+msgstr "Administrer forbindelser..."
+
+msgid "Map Network Drive"
+msgstr "Forbind netværksdrev"
+
+#: dcpyapp/ui/main_window.py:496
+msgid "Mark"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:76
+msgid "Mark all files"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:70
+msgid "Mark all with same extension"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:72
+msgid "Mark all with same name"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:80
+msgid "Mark by attributes"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:81
+msgid "Mark by content"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:82
+msgid "Mark by date"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:83
+msgid "Mark by size"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:68
+msgid "Mark group"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:74
+msgid "Mark group by pattern"
+msgstr ""
+
+#: dcpyapp/ui/options/page_quicksearch.py:74
+msgid "Match beginning of filename"
+msgstr ""
+
+#: dcpyapp/ui/options/page_quicksearch.py:75
+msgid "Match ending of filename"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:180
+#: dcpyapp/ui/search_dlg.py:331
+msgid "Max size (0=unlimited):"
+msgstr ""
+
+#: dcpyapp/ui/options/page_tabs.py:98
+msgid "Max tab name length:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:151
+msgid "Max text width:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:120
+msgid "Maximize panel"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:121
+msgid "Maximize window"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:248
+#: dcpyapp/ui/archive_dlg.py:423
+msgid "Maximum"
+msgstr ""
+
+#: dcpyapp/ui/properties_dlg.py:34
+#: dcpyapp/ui/properties_dlg.py:218
+msgid "Metadata"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:179
+#: dcpyapp/ui/search_dlg.py:330
+msgid "Min size:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:122
+msgid "Minimize window"
+msgstr "Minimer vindue"
+
+#: dcpyapp/core/fs_model.py:53
+msgid "Modified"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:192
+#: dcpyapp/ui/search_dlg.py:333
+msgid "Modified within last:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:383
+#: dcpyapp/ui/main_window.py:970
+#: dcpyapp/ui/main_window.py:1535
+msgid "Move"
+msgstr "Flyt"
+
+#: dcpyapp/ui/options/page_hotkeys.py:19
+msgid "Move selected files"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:131
+msgid "Move tab to left"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:136
+msgid "Move tab to other panel"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:132
+msgid "Move tab to right"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:189
+msgid "Move without confirmation"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:443
+msgid "Multi-&Rename Tool"
+msgstr "Multi-omd&øbning..."
+
+#: dcpyapp/ui/main_window.py:2970
+msgid "Multi-Rename"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:29
+#: dcpyapp/ui/multi_rename.py:311
+msgid "Multi-Rename Tool"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:30
+msgid "Multi-rename tool"
+msgstr ""
+
+#: dcpyapp/core/fs_model.py:50
+#: dcpyapp/ui/options/page_plugins.py:90
+msgid "Name"
+msgstr "Navn"
+
+#: dcpyapp/ui/options/page_fileview.py:88
+msgid "Natural (numeric) sorting"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:46
+msgid "Navigate up"
+msgstr ""
+
+msgid "Navigation History"
+msgstr "Navigationshistorik"
+
+#: dcpyapp/ui/main_window.py:759
+msgid "Network &Disconnect"
+msgstr "Afbryd til netværk"
+
+msgid "Network Disconnect"
+msgstr "Afbryd netværksforbindelse"
+
+msgid "Network VFS"
+msgstr "Netværks-VFS"
+
+#: dcpyapp/ui/options/page_hotkeys.py:174
+msgid "Network connect (general)"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:175
+msgid "Network disconnect (general)"
+msgstr ""
+
+msgid "Network disconnect is not yet implemented."
+msgstr "Afbrydelse af netværk er ikke implementeret endnu."
+
+msgid "Network drive mapping is not yet implemented on this platform."
+msgstr ""
+"Forbindelse af netværksdrev er ikke implementeret på denne platf"
+"orm endnu."
+
+msgid "New Directory"
+msgstr "Ny mappe"
+
+msgid "New File"
+msgstr "Ny fil"
+
+#: dcpyapp/ui/multi_rename.py:38
+#: dcpyapp/ui/multi_rename.py:313
+msgid "New Name"
+msgstr ""
+
+#: dcpyapp/ui/options/page_fileview.py:91
+msgid "New files position:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:125
+msgid "New tab"
+msgstr ""
+
+#: dcpyapp/ui/image_viewer.py:117
+#: dcpyapp/ui/image_viewer.py:355
+msgid "Next"
+msgstr "Næste"
+
+#: dcpyapp/ui/options/page_hotkeys.py:129
+msgid "Next tab"
+msgstr ""
+
+msgid "Next →"
+msgstr "Næste →"
+
+msgid "No VFS plugins available"
+msgstr "Ingen VFS-plugins tilgængelige"
+
+msgid "No active search dialogs."
+msgstr "Ingen aktive søgedialoger."
+
+#: dcpyapp/ui/multi_rename.py:118
+msgid "No change"
+msgstr ""
+
+msgid "No differences"
+msgstr "Ingen forskelle"
+
+msgid "No differences found"
+msgstr "Ingen forskelle fundet"
+
+msgid "No directories to calculate"
+msgstr "Ingen mapper at beregne"
+
+#: dcpyapp/ui/split_link_dlg.py:110
+msgid "No matching split parts found."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1439
+msgid "No results found."
+msgstr ""
+
+msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
+msgstr "Ingen gemte fanesæt fundet. Brug Faner > Gem yndlingsfaner først."
+
+#: dcpyapp/ui/options/page_hotkeys.py:99
+msgid "No sorting"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:245
+#: dcpyapp/ui/archive_dlg.py:420
+msgid "Normal (Deflated)"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1425
+msgid "Not Available"
+msgstr ""
+
+msgid "OK"
+msgstr "OK"
+
+#: dcpyapp/ui/properties_dlg.py:75
+#: dcpyapp/ui/properties_dlg.py:224
+msgid "Octal Mode:"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:38
+#: dcpyapp/ui/multi_rename.py:313
+msgid "Old Name"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:783
+msgid "Open &Folder in a New Tab"
+msgstr "Åbn mappe i ny &fane"
+
+#: dcpyapp/ui/checksum_dlg.py:187
+msgid "Open Checksum File"
+msgstr ""
+
+msgid "Open Toolbar File"
+msgstr "Åbn bar-fil"
+
+#: dcpyapp/ui/options/page_hotkeys.py:57
+msgid "Open drive"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:38
+msgid "Open file/folder"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:63
+msgid "Open path from history"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:2540
+#: dcpyapp/ui/sync_dirs_dlg.py:257
+#: dcpyapp/ui/sync_dirs_dlg.py:414
+#: dcpyapp/ui/split_link_dlg.py:152
+#: dcpyapp/ui/split_link_dlg.py:344
+msgid "Operation"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1590
+msgid "Operation Failed"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:389
+#: dcpyapp/ui/split_link_dlg.py:327
+msgid "Operation failed."
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:395
+#: dcpyapp/ui/split_link_dlg.py:336
+msgid "Operation stopped by user."
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:398
+msgid "Operation stopped."
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:75
+msgid "Operations & Confirmations"
+msgstr ""
+
+msgid "Operations Viewer"
+msgstr "Operationsviser"
+
+#: dcpyapp/ui/properties_dlg.py:106
+#: dcpyapp/ui/properties_dlg.py:227
+msgid "Others"
+msgstr "Andre"
+
+#: dcpyapp/ui/split_link_dlg.py:181
+#: dcpyapp/ui/split_link_dlg.py:349
+msgid "Output Destination:"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:354
+#: dcpyapp/ui/dialogs.py:247
+#: dcpyapp/ui/dialogs.py:278
+msgid "Overwrite"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:356
+#: dcpyapp/ui/dialogs.py:248
+#: dcpyapp/ui/dialogs.py:279
+msgid "Overwrite All"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:112
+msgid "Overwrite on extract by default"
+msgstr ""
+
+#: dcpyapp/ui/properties_dlg.py:84
+#: dcpyapp/ui/properties_dlg.py:225
+#: dcpyapp/core/fs_model.py:55
+msgid "Owner"
+msgstr "Ejer"
+
+#: dcpyapp/ui/archive_dlg.py:190
+#: dcpyapp/ui/archive_dlg.py:402
+msgid "Pack Files"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:26
+msgid "Pack files into archive"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:18
+msgid "Packer"
+msgstr "Pakkeprogram"
+
+#: dcpyapp/ui/archive_dlg.py:336
+msgid "Packing files..."
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:142
+#: dcpyapp/ui/options/page_editor.py:109
+msgid "Parameters:"
+msgstr "Parametre:"
+
+#: dcpyapp/ui/options/page_plugins.py:90
+msgid "Path"
+msgstr "Sti:"
+
+msgid "Path already in bookmarks."
+msgstr "Sti er allerede i bogmærker."
+
+#: dcpyapp/ui/options/page_hotlist.py:75
+#: dcpyapp/ui/options/page_plugins.py:99
+msgid "Path relative to:"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:97
+#: dcpyapp/ui/dialogs.py:124
+#: dcpyapp/ui/dialogs.py:202
+msgid "Pause"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:208
+msgid "Paused."
+msgstr ""
+
+msgid "Permissions"
+msgstr "Rettigheder"
+
+#: dcpyapp/ui/properties_dlg.py:67
+#: dcpyapp/ui/properties_dlg.py:223
+msgid "Permissions (UNIX)"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:2970
+msgid "Please select files to rename first."
+msgstr ""
+
+#: dcpyapp/ui/options/page_plugins.py:17
+msgid "Plugins"
+msgstr "Plugin"
+
+#: dcpyapp/ui/options/page_hotkeys.py:150
+msgid "Plugins configuration"
+msgstr ""
+
+msgid "Preferences"
+msgstr "Indstillinger"
+
+#: dcpyapp/ui/main_window.py:896
+msgid "Preferences..."
+msgstr ""
+
+msgid "Prev"
+msgstr "Forrige"
+
+#: dcpyapp/ui/archive_dlg.py:223
+#: dcpyapp/ui/archive_dlg.py:410
+msgid "Preview Contents:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:130
+msgid "Previous tab"
+msgstr ""
+
+#: dcpyapp/ui/options/page_plugins.py:90
+msgid "Priority"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:375
+#: dcpyapp/ui/dialogs.py:136
+#: dcpyapp/ui/dialogs.py:154
+msgid "Processing: %s"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:141
+#: dcpyapp/ui/options/page_editor.py:108
+msgid "Program path:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_plugins.py:18
+#: dcpyapp/ui/options/page_packer.py:19
+msgid "Programs"
+msgstr ""
+
+#: dcpyapp/ui/properties_dlg.py:28
+#: dcpyapp/ui/properties_dlg.py:217
+msgid "Properties - %s"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:33
+msgid "Properties / attributes"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:164
+msgid "Quick FTP connect"
+msgstr ""
+
+#: dcpyapp/ui/options/page_quicksearch.py:80
+msgid "Quick Filter"
+msgstr ""
+
+#: dcpyapp/ui/options/page_quicksearch.py:73
+msgid "Quick Search"
+msgstr ""
+
+#: dcpyapp/ui/options/page_quicksearch.py:15
+msgid "Quick Search/Filter"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:141
+msgid "Quick filter"
+msgstr "Hurtigt filter"
+
+#: dcpyapp/ui/options/page_hotkeys.py:191
+msgid "Quick options"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:140
+msgid "Quick search"
+msgstr "Hurtig søgning"
+
+#: dcpyapp/ui/options/page_hotkeys.py:107
+msgid "Quick view (preview)"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:734
+msgid "Re&verse Order"
+msgstr "O&mvendt sortering"
+
+#: dcpyapp/ui/properties_dlg.py:86
+#: dcpyapp/ui/properties_dlg.py:97
+#: dcpyapp/ui/properties_dlg.py:108
+#: dcpyapp/ui/properties_dlg.py:228
+#: dcpyapp/ui/properties_dlg.py:231
+#: dcpyapp/ui/properties_dlg.py:234
+msgid "Read"
+msgstr "Læs"
+
+msgid "Read-only archive VFS"
+msgstr "Skrivebeskyttet arkiv-VFS"
+
+msgid "Ready"
+msgstr "Klar"
+
+#: dcpyapp/ui/checksum_dlg.py:102
+#: dcpyapp/ui/checksum_dlg.py:259
+#: dcpyapp/ui/archive_dlg.py:258
+#: dcpyapp/ui/archive_dlg.py:427
+#: dcpyapp/ui/search_dlg.py:210
+#: dcpyapp/ui/search_dlg.py:334
+#: dcpyapp/ui/sync_dirs_dlg.py:265
+#: dcpyapp/ui/sync_dirs_dlg.py:386
+#: dcpyapp/ui/sync_dirs_dlg.py:416
+#: dcpyapp/ui/split_link_dlg.py:217
+#: dcpyapp/ui/split_link_dlg.py:367
+msgid "Ready."
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:257
+#: dcpyapp/ui/sync_dirs_dlg.py:414
+msgid "Reason"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:187
+msgid "Refresh panel"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:257
+#: dcpyapp/ui/sync_dirs_dlg.py:414
+msgid "Relative Path"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:852
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Genindlæs seneste anvendte Favoritfaneblad"
+
+#: dcpyapp/ui/options/page_hotkeys.py:276
+#: dcpyapp/ui/options/page_plugins.py:92
+msgid "Remove"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:399
+#: dcpyapp/ui/main_window.py:404
+msgid "Rename"
+msgstr "Omdøb"
+
+#: dcpyapp/ui/main_window.py:1628
+msgid "Rename '%s' to:"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:301
+msgid "Rename Errors"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1627
+msgid "Rename File"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1322
+msgid "Rename Tab"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:43
+#: dcpyapp/ui/multi_rename.py:315
+msgid "Rename Templates"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:20
+msgid "Rename selected file"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:111
+msgid "Repeat password when packing"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:104
+msgid "Replace with:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:847
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Gem seneste Favoritfaneblad"
+
+#: dcpyapp/ui/options/page_hotkeys.py:277
+msgid "Reset Defaults"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:545
+msgid "Restore Selection"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:123
+msgid "Restore window"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:126
+#: dcpyapp/ui/dialogs.py:207
+msgid "Resume"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:203
+msgid "Resuming... Please wait."
+msgstr ""
+
+#: dcpyapp/ui/options/page_tabs.py:94
+msgid "Reuse existing tab when possible"
+msgstr "&Genbrug eksisterende faneblad, hvis muligt"
+
+#: dcpyapp/ui/options/page_hotkeys.py:100
+msgid "Reverse sort order"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:228
+#: dcpyapp/ui/sync_dirs_dlg.py:407
+msgid "Right Directory: <b>%s</b>"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:113
+msgid "Right is newer"
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:116
+msgid "Right margin:"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:127
+msgid "Right missing"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:629
+msgid "Run &Terminal"
+msgstr "Åbn terminal (komman&do-prompt)"
+
+#: dcpyapp/ui/options/page_viewer.py:143
+#: dcpyapp/ui/options/page_editor.py:110
+msgid "Run in terminal"
+msgstr "Kør i terminal"
+
+msgid "SMB VFS"
+msgstr "SMB-VFS"
+
+#: dcpyapp/ui/editor.py:31
+#: dcpyapp/ui/editor.py:146
+msgid "Save"
+msgstr "&Gem"
+
+#: dcpyapp/ui/archive_dlg.py:285
+msgid "Save Archive"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:174
+msgid "Save Checksums"
+msgstr ""
+
+msgid "Save Favorite Tabs"
+msgstr "Gem yndlingsfaner"
+
+#: dcpyapp/ui/main_window.py:885
+msgid "Save Position"
+msgstr "Ge&m vinduesposition"
+
+#: dcpyapp/ui/main_window.py:540
+msgid "Save Selection"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1789
+msgid "Save Selection to File"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:550
+msgid "Save Selection to File..."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:890
+msgid "Save Settings"
+msgstr "&Gem indstillinger"
+
+msgid "Save Tabs"
+msgstr "Gem faner"
+
+#: dcpyapp/ui/main_window.py:825
+#: dcpyapp/ui/main_window.py:842
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Gem aktuelt faneblad som nyt Favoritfaneblad"
+
+#: dcpyapp/ui/options/page_quicksearch.py:82
+msgid "Save session modifications"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:133
+msgid "Save tab"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:114
+#: dcpyapp/ui/checksum_dlg.py:264
+msgid "Save to File"
+msgstr ""
+
+msgid "Saved tab sets:\n\n"
+msgstr "Gemte fanesæt:\n\n"
+
+#: dcpyapp/ui/search_dlg.py:59
+msgid "Scanning: %s"
+msgstr ""
+
+#: dcpyapp/ui/viewer.py:103
+#: dcpyapp/ui/editor.py:116
+msgid "Search"
+msgstr "Søg"
+
+msgid "Search Configuration"
+msgstr "Søgekonfiguration"
+
+msgid "Search configuration is available via the search dialog options."
+msgstr "Søgekonfiguration er tilgængelig via søgedialogens indstillinger."
+
+#: dcpyapp/ui/search_dlg.py:296
+msgid "Search finished. %d %s found."
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:138
+msgid "Search for files"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:167
+#: dcpyapp/ui/search_dlg.py:329
+msgid "Search for text:"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:146
+#: dcpyapp/ui/search_dlg.py:324
+msgid "Search in directory:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:139
+msgid "Search in files"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:292
+msgid "Search stopped. %d %s found."
+msgstr ""
+
+#: dcpyapp/ui/viewer.py:38
+#: dcpyapp/ui/viewer.py:61
+#: dcpyapp/ui/editor.py:41
+#: dcpyapp/ui/editor.py:149
+msgid "Search:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:483
+msgid "Secure Delete (Wipe)..."
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:25
+msgid "Securely delete (wipe)"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:498
+msgid "Select All"
+msgstr "Vælg &alt"
+
+msgid "Select All with Same &Name"
+msgstr "Marker alle med samme &navn"
+
+msgid "Select All with Same Name and E&xtension"
+msgstr "Marker alle med samme navn og &udvidelse"
+
+#: dcpyapp/ui/archive_dlg.py:283
+msgid "Select Archive"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:261
+msgid "Select Combined Destination"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:307
+msgid "Select Destination Directory"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:3047
+msgid "Select Group"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:515
+msgid "Select Group (Wildcard)..."
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:248
+msgid "Select Input File"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:527
+msgid "Select Matching Extension"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:257
+msgid "Select Output Directory"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:238
+msgid "Select Search Start Directory"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:65
+msgid "Select all"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:131
+msgid "Select executable"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:164
+msgid "Select program"
+msgstr ""
+
+msgid "Select tab set:"
+msgstr "Vælg fanesæt:"
+
+#: dcpyapp/ui/options/page_hotkeys.py:34
+msgid "Set file date/time"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:80
+#: dcpyapp/ui/checksum_dlg.py:257
+msgid "Settings"
+msgstr "Indstillinger"
+
+msgid "Settings saved"
+msgstr "Indstillinger gemt"
+
+#: dcpyapp/ui/main_window.py:646
+msgid "Sho&w Occupied Space"
+msgstr "Vis &brugt plads"
+
+#: dcpyapp/ui/options/page_hotkeys.py:273
+msgid "Shortcut"
+msgstr ""
+
+msgid "Shortcut Conflict"
+msgstr "Genvejskonflikt"
+
+#: dcpyapp/ui/options/page_hotkeys.py:480
+msgid "Shortcut:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:428
+msgid "Show &File Properties"
+msgstr "E&genskaber..."
+
+#: dcpyapp/ui/main_window.py:691
+msgid "Show &Hidden/System Files"
+msgstr "Vis skj&ulte/system-filer"
+
+msgid "Show &Toolbar"
+msgstr "Vis &værktøjslinje"
+
+#: dcpyapp/ui/options/page_tabs.py:95
+msgid "Show asterisk (*) for locked tabs"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:153
+msgid "Show caret"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:182
+msgid "Show changelog"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:49
+msgid "Show directory history"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:50
+msgid "Show directory hotlist"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:56
+msgid "Show drive list"
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:73
+msgid "Show file and directory icons"
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:72
+msgid "Show hidden files and folders"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:192
+msgid "Show log window"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotlist.py:72
+msgid "Show only valid environment variables"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:195
+msgid "Show operations log"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotlist.py:71
+msgid "Show path in hotlist popup"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:193
+msgid "Show system info"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:160
+msgid "Show transparency"
+msgstr ""
+
+#: dcpyapp/core/fs_model.py:52
+msgid "Size"
+msgstr "Størrelse"
+
+#: dcpyapp/ui/properties_dlg.py:57
+#: dcpyapp/ui/properties_dlg.py:220
+msgid "Size:"
+msgstr "Størrelse"
+
+#: dcpyapp/ui/archive_dlg.py:355
+#: dcpyapp/ui/dialogs.py:249
+#: dcpyapp/ui/dialogs.py:280
+msgid "Skip"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:357
+#: dcpyapp/ui/dialogs.py:250
+#: dcpyapp/ui/dialogs.py:281
+msgid "Skip All"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:728
+msgid "Sort by &Attributes"
+msgstr "Sortering efter &attributter"
+
+#: dcpyapp/ui/main_window.py:723
+msgid "Sort by &Date"
+msgstr "Sorter&ing efter dato"
+
+#: dcpyapp/ui/main_window.py:713
+msgid "Sort by &Extension"
+msgstr "Sortering efter t&ype"
+
+#: dcpyapp/ui/main_window.py:708
+msgid "Sort by &Name"
+msgstr "Sortering efter &navn"
+
+#: dcpyapp/ui/main_window.py:718
+msgid "Sort by &Size"
+msgstr "Sortering efter &størrelse"
+
+#: dcpyapp/ui/options/page_hotkeys.py:94
+msgid "Sort by attributes"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:95
+msgid "Sort by content"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:93
+msgid "Sort by date"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:91
+msgid "Sort by extension"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:90
+msgid "Sort by name"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:92
+msgid "Sort by size"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:96
+msgid "Sort descending"
+msgstr ""
+
+#: dcpyapp/ui/options/page_fileview.py:86
+msgid "Sorting"
+msgstr "Sortering"
+
+#: dcpyapp/ui/options/page_fileview.py:89
+msgid "Special sorting"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:169
+msgid "Speed: %s/s"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:171
+msgid "Speed: --"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:88
+#: dcpyapp/ui/dialogs.py:121
+msgid "Speed: N/A"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:460
+msgid "Spl&it File..."
+msgstr "&Opdel fil..."
+
+#: dcpyapp/ui/split_link_dlg.py:144
+#: dcpyapp/ui/split_link_dlg.py:343
+msgid "Split / Combine Files"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:154
+#: dcpyapp/ui/split_link_dlg.py:345
+msgid "Split File"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:187
+#: dcpyapp/ui/split_link_dlg.py:350
+msgid "Split Settings"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:28
+msgid "Split file"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:304
+msgid "Splitting file..."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1430
+#: dcpyapp/ui/main_window.py:1438
+msgid "Spotlight Search"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1451
+msgid "Spotlight Search – %d result(s)"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:667
+msgid "Spotlight Search..."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1426
+msgid "Spotlight search is only available on macOS."
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:265
+#: dcpyapp/ui/archive_dlg.py:428
+#: dcpyapp/ui/split_link_dlg.py:224
+#: dcpyapp/ui/split_link_dlg.py:368
+msgid "Start"
+msgstr "Start"
+
+#: dcpyapp/ui/multi_rename.py:77
+#: dcpyapp/ui/multi_rename.py:319
+msgid "Start At:"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:132
+#: dcpyapp/ui/multi_rename.py:327
+msgid "Start Rename"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:217
+#: dcpyapp/ui/search_dlg.py:335
+msgid "Start Search"
+msgstr ""
+
+msgid "Status"
+msgstr "Status"
+
+#: dcpyapp/ui/multi_rename.py:78
+#: dcpyapp/ui/multi_rename.py:320
+msgid "Step:"
+msgstr ""
+
+#: dcpyapp/ui/terminal_widget.py:74
+#: dcpyapp/ui/terminal_widget.py:152
+#: dcpyapp/ui/checksum_dlg.py:111
+#: dcpyapp/ui/checksum_dlg.py:263
+#: dcpyapp/ui/archive_dlg.py:267
+#: dcpyapp/ui/archive_dlg.py:429
+#: dcpyapp/ui/search_dlg.py:219
+#: dcpyapp/ui/search_dlg.py:336
+#: dcpyapp/ui/sync_dirs_dlg.py:279
+#: dcpyapp/ui/sync_dirs_dlg.py:419
+#: dcpyapp/ui/split_link_dlg.py:226
+#: dcpyapp/ui/split_link_dlg.py:369
+msgid "Stop"
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:246
+#: dcpyapp/ui/archive_dlg.py:421
+msgid "Store"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:157
+msgid "Stretch images"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:158
+msgid "Stretch only large images"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:180
+#: dcpyapp/ui/archive_dlg.py:385
+#: dcpyapp/ui/multi_rename.py:305
+#: dcpyapp/ui/sync_dirs_dlg.py:381
+#: dcpyapp/ui/split_link_dlg.py:323
+msgid "Success"
+msgstr ""
+
+#: dcpyapp/ui/split_link_dlg.py:132
+msgid "Successfully combined parts."
+msgstr ""
+
+#: dcpyapp/ui/archive_dlg.py:70
+msgid "Successfully created archive: %s"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:306
+msgid "Successfully renamed %d file."
+msgid_plural "Successfully renamed %d files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: dcpyapp/ui/split_link_dlg.py:68
+msgid "Successfully split into %d parts."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:635
+msgid "Swap &Panels"
+msgstr "Ombyt vind&uer"
+
+#: dcpyapp/ui/options/page_hotkeys.py:62
+msgid "Swap focus between panels"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:809
+msgid "Switch to &Previous Tab"
+msgstr "Skift til forrige faneblad"
+
+#: dcpyapp/ui/main_window.py:804
+msgid "Switch to Nex&t Tab"
+msgstr "Skift til næs&te faneblad"
+
+#: dcpyapp/ui/main_window.py:1688
+msgid "Symbolic Link"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:623
+msgid "Syn&chronize dirs..."
+msgstr "Synkroniser mapper..."
+
+#: dcpyapp/ui/options/page_fileview.py:96
+msgid "Sync dirs format:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:60
+msgid "Sync target dir with source"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:275
+#: dcpyapp/ui/sync_dirs_dlg.py:418
+msgid "Synchronize"
+msgstr "Synkronisering"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:216
+#: dcpyapp/ui/sync_dirs_dlg.py:405
+msgid "Synchronize Directories"
+msgstr "Synkronisér mapper"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:234
+#: dcpyapp/ui/sync_dirs_dlg.py:408
+msgid "Synchronize Settings"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:36
+msgid "Synchronize directories"
+msgstr "Synkroniser mapper"
+
+#: dcpyapp/ui/sync_dirs_dlg.py:204
+msgid "Synchronized %d %s successfully."
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:371
+msgid "Synchronizing: %s"
+msgstr ""
+
+#: dcpyapp/ui/options/page_tabs.py:97
+msgid "Tab Appearance"
+msgstr ""
+
+#: dcpyapp/ui/options/page_tabs.py:88
+msgid "Tab Behavior"
+msgstr ""
+
+msgid "Tab Files (*.json)"
+msgstr "Fane-filer (*.json)"
+
+#: dcpyapp/ui/options/page_tabs.py:99
+msgid "Tab position:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:150
+msgid "Tab size:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:115
+msgid "Tab width:"
+msgstr "Tabulatorbredde: "
+
+#: dcpyapp/ui/main_window.py:640
+msgid "Target &= Source"
+msgstr "Mål &= kilde"
+
+#: dcpyapp/ui/options/page_hotkeys.py:59
+msgid "Target = source directory"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:153
+msgid "Terminal configuration"
+msgstr ""
+
+#: dcpyapp/ui/terminal_widget.py:70
+#: dcpyapp/ui/terminal_widget.py:151
+msgid "Terminal:"
+msgstr ""
+
+msgid "Test Archive"
+msgstr "Test arkiv"
+
+#: dcpyapp/ui/viewer.py:103
+#: dcpyapp/ui/editor.py:116
+msgid "Text '%s' not found."
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1789
+#: dcpyapp/ui/main_window.py:1797
+msgid "Text Files (*.txt)"
+msgstr ""
+
+msgid "Text Files (*.txt);;All Files (*)"
+msgstr "Tekstfiler (*.txt);;Alle filer (*)"
+
+msgid ""
+"The shortcut '%s' is already assigned to '%s' in this context.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Genvejen '%s' er allerede tildelt '%s' i denne sammenhæng.\nVil "
+"du overskrive den?"
+
+#: dcpyapp/ui/options/page_hotkeys.py:105
+msgid "Thumbnails view"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:196
+msgid "Toggle between panels"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:112
+msgid "Toggle buttons"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:98
+msgid "Toggle case-sensitive sort"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:115
+msgid "Toggle command line"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:116
+msgid "Toggle directory tree"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:117
+msgid "Toggle drive buttons"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:119
+msgid "Toggle full screen"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:109
+msgid "Toggle hidden files"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:78
+msgid "Toggle mark all"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:110
+msgid "Toggle menu bar"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:118
+msgid "Toggle quick filter panel"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:113
+msgid "Toggle status bar"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:114
+msgid "Toggle tabs bar"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:111
+msgid "Toggle toolbar"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:145
+msgid "Toolbar customization"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:16
+#: dcpyapp/ui/options/page_editor.py:17
+msgid "Tools"
+msgstr "Værktøjer"
+
+#: dcpyapp/ui/main_window.py:2877
+msgid "Tree View Menu Colors"
+msgstr "Mappeoversigt - layout og farver"
+
+msgid "Tree View Menus"
+msgstr "Trævisningsmenuer"
+
+#: dcpyapp/ui/options/page_hotkeys.py:106
+msgid "Tree view"
+msgstr ""
+
+msgid "Tree view menu color configuration is not yet available."
+msgstr "Farvekonfiguration af trævisningsmenu er ikke tilgængelig endnu."
+
+msgid "Tree view menu configuration is not yet available."
+msgstr "Konfiguration af trævisningsmenu er ikke tilgængelig endnu."
+
+#: dcpyapp/ui/main_window.py:2674
+msgid "Type"
+msgstr "Type"
+
+#: dcpyapp/ui/multi_rename.py:120
+msgid "UPPERCASE"
+msgstr ""
+
+msgid "Unknown"
+msgstr "Ukendt"
+
+#: dcpyapp/ui/options/page_hotkeys.py:77
+msgid "Unmark all files"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:71
+msgid "Unmark all with same extension"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:73
+msgid "Unmark all with same name"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:69
+msgid "Unmark group"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:75
+msgid "Unmark group by pattern"
+msgstr ""
+
+#: dcpyapp/ui/editor.py:122
+msgid "Unsaved Changes"
+msgstr ""
+
+msgid "Unselect All with Same &Name"
+msgstr "Afsmarker alle med samme &navn"
+
+msgid "Unselect All with Same Name and E&xtension"
+msgstr "Afsmarker alle med samme navn og &udvidelse"
+
+#: dcpyapp/ui/options/page_fileview.py:92
+msgid "Updated files position:"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:98
+#: dcpyapp/ui/multi_rename.py:323
+msgid "Use Regular Expressions (Regex)"
+msgstr ""
+
+#: dcpyapp/ui/options/page_general.py:78
+msgid "Use System Trash when deleting"
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:107
+msgid "Use external editor"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:140
+msgid "Use external viewer"
+msgstr ""
+
+msgid "VFS plugin installation is not yet implemented."
+msgstr "Installation af VFS-plugin er ikke implementeret endnu."
+
+#: dcpyapp/ui/checksum_dlg.py:246
+msgid "Verification complete: %d passed, %d failed."
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:73
+#: dcpyapp/ui/checksum_dlg.py:255
+msgid "Verify Checksums"
+msgstr ""
+
+#: dcpyapp/ui/checksum_dlg.py:109
+#: dcpyapp/ui/checksum_dlg.py:261
+msgid "Verify File"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:32
+msgid "Verify checksum"
+msgstr "Kontroller kontrolsum"
+
+#: dcpyapp/ui/dialogs.py:33
+#: dcpyapp/ui/dialogs.py:52
+msgid "Version: 1.0.0 (Beta)"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:368
+#: dcpyapp/ui/main_window.py:953
+msgid "View"
+msgstr "Vis"
+
+#: dcpyapp/ui/viewer.py:21
+#: dcpyapp/ui/viewer.py:57
+msgid "View - %s"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotkeys.py:16
+msgid "View file"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:15
+msgid "Viewer"
+msgstr "Fremviser"
+
+#: dcpyapp/ui/options/page_hotkeys.py:152
+msgid "Viewer configuration"
+msgstr ""
+
+msgid "Virtual Filesystems"
+msgstr "Virtuelle filsystemer (VFS)"
+
+#: dcpyapp/ui/options/page_hotkeys.py:183
+msgid "Visit homepage"
+msgstr ""
+
+#: dcpyapp/ui/options/page_plugins.py:101
+msgid "WCX config view mode:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:120
+msgid "Wait time before open:"
+msgstr ""
+
+msgid "WebDAV VFS"
+msgstr "WebDAV-VFS"
+
+#: dcpyapp/ui/archive_dlg.py:352
+msgid "What would you like to do?"
+msgstr ""
+
+#: dcpyapp/ui/options/page_hotlist.py:73
+msgid "Where to add new entries:"
+msgstr ""
+
+msgid "Window position saved"
+msgstr "Vinduesposition gemt"
+
+#: dcpyapp/ui/main_window.py:1758
+msgid "Wipe Progress"
+msgstr ""
+
+#: dcpyapp/ui/options/page_editor.py:118
+msgid "Word wrap"
+msgstr ""
+
+#: dcpyapp/ui/dialogs.py:272
+msgid "Would you like to overwrite it?"
+msgstr ""
+
+#: dcpyapp/ui/options/page_viewer.py:149
+msgid "Wrap text"
+msgstr ""
+
+#: dcpyapp/ui/properties_dlg.py:87
+#: dcpyapp/ui/properties_dlg.py:98
+#: dcpyapp/ui/properties_dlg.py:109
+#: dcpyapp/ui/properties_dlg.py:229
+#: dcpyapp/ui/properties_dlg.py:232
+#: dcpyapp/ui/properties_dlg.py:235
+msgid "Write"
+msgstr "Skriv"
+
+#: dcpyapp/ui/editor.py:123
+msgid "You have unsaved changes. Do you want to save them before closing?"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:52
+#: dcpyapp/ui/multi_rename.py:317
+msgid "[E]=Extension, [C]=Counter"
+msgstr ""
+
+#: dcpyapp/ui/multi_rename.py:47
+#: dcpyapp/ui/multi_rename.py:316
+msgid ""
+"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
+", [h][m][s]=Time"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:104
+msgid "bzip2 path:"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:150
+#: dcpyapp/ui/search_dlg.py:323
+msgid "e.g. *.txt; *.py (semicolon separated)"
+msgstr ""
+
+#: dcpyapp/ui/search_dlg.py:289
+msgid "file"
+msgid_plural "files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dcpyapp/ui/options/page_packer.py:103
+msgid "gzip path:"
+msgstr ""
+
+#: dcpyapp/ui/sync_dirs_dlg.py:202
+msgid "item"
+msgid_plural "items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dcpyapp/ui/multi_rename.py:119
+msgid "lowercase"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:102
+msgid "tar path:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:105
+msgid "xz path:"
+msgstr ""
+
+#: dcpyapp/ui/options/page_packer.py:106
+msgid "zip path:"
+msgstr ""
+
+#: dcpyapp/ui/main_window.py:1448
+msgid "… and %d more"
+msgstr ""
+
+msgid "← Prev"
+msgstr "← Forrige"
+

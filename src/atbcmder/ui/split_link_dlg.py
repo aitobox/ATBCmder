@@ -1,0 +1,369 @@
+"""
+File Splitter and Combiner Dialog (cm_FileSpliter, cm_FileLinker / fsplitter.pas, flinker.pas).
+Splits a large file into smaller chunks, or combines chunks (.001, .002, etc.) back into a single file.
+"""
+from __future__ import annotations
+
+import os
+from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtWidgets import (
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
+    QPushButton, QRadioButton, QComboBox, QProgressBar, QGroupBox,
+    QMessageBox, QFileDialog, QButtonGroup, QFormLayout, QDialogButtonBox,
+    QSpinBox
+)
+
+from ..core.i18n import tr
+
+
+class SplitWorker(QThread):
+    """Background worker for splitting a file."""
+    progress = Signal(int)       # percentage (0-100)
+    finished_split = Signal(bool, str)  # success, message
+
+    def __init__(self, filepath: str, dest_dir: str, chunk_size: int) -> None:
+        super().__init__()
+        self.filepath = filepath
+        self.dest_dir = dest_dir
+        self.chunk_size = chunk_size
+        self._cancelled = False
+
+    def cancel(self) -> None:
+        self._cancelled = True
+
+    def run(self) -> None:
+        try:
+            total_size = os.path.getsize(self.filepath)
+            filename = os.path.basename(self.filepath)
+            
+            with open(self.filepath, "rb") as src:
+                part_num = 1
+                bytes_written = 0
+                
+                while bytes_written < total_size:
+                    if self._cancelled:
+                        break
+                        
+                    part_name = f"{filename}.{part_num:03d}"
+                    part_path = os.path.join(self.dest_dir, part_name)
+                    
+                    # Read chunk_size bytes or remainder
+                    to_read = min(self.chunk_size, total_size - bytes_written)
+                    data = src.read(to_read)
+                    if not data:
+                        break
+                        
+                    with open(part_path, "wb") as dest:
+                        dest.write(data)
+                        
+                    bytes_written += len(data)
+                    part_num += 1
+                    
+                    self.progress.emit(int((bytes_written / total_size) * 100))
+                    
+            if self._cancelled:
+                self.finished_split.emit(False, tr("Cancelled."))
+            else:
+                self.finished_split.emit(
+                    True, tr("Successfully split into %d parts.") % (part_num - 1)
+                )
+        except Exception as e:
+            self.finished_split.emit(False, str(e))
+
+
+class CombineWorker(QThread):
+    """Background worker for combining file chunks."""
+    progress = Signal(int)
+    finished_combine = Signal(bool, str)
+
+    def __init__(self, first_part_path: str, dest_filepath: str) -> None:
+        super().__init__()
+        self.first_part_path = first_part_path
+        self.dest_filepath = dest_filepath
+        self._cancelled = False
+
+    def cancel(self) -> None:
+        self._cancelled = True
+
+    def run(self) -> None:
+        try:
+            # First part path must end with .001
+            base_path, ext = os.path.splitext(self.first_part_path)
+            if ext != ".001":
+                self.finished_combine.emit(
+                    False, tr("First split file must end with .001 extension.")
+                )
+                return
+                
+            # Count total parts
+            part_num = 1
+            parts = []
+            while True:
+                part_path = f"{base_path}.{part_num:03d}"
+                if os.path.exists(part_path):
+                    parts.append(part_path)
+                    part_num += 1
+                else:
+                    break
+                    
+            if not parts:
+                self.finished_combine.emit(False, tr("No matching split parts found."))
+                return
+                
+            total_parts = len(parts)
+            
+            with open(self.dest_filepath, "wb") as dest:
+                for idx, part_path in enumerate(parts):
+                    if self._cancelled:
+                        break
+                        
+                    with open(part_path, "rb") as src:
+                        # Copy in chunks of 64k
+                        for chunk in iter(lambda: src.read(65536), b""):
+                            if self._cancelled:
+                                break
+                            dest.write(chunk)
+                            
+                    self.progress.emit(int(((idx + 1) / total_parts) * 100))
+                    
+            if self._cancelled:
+                self.finished_combine.emit(False, tr("Cancelled."))
+            else:
+                self.finished_combine.emit(True, tr("Successfully combined parts."))
+        except Exception as e:
+            self.finished_combine.emit(False, str(e))
+
+
+class SplitLinkDialog(QDialog):
+    """
+    Dialog combining Split File and Link Files functionality.
+    """
+    def __init__(self, filepath: str, parent=None) -> None:
+        super().__init__(parent)
+        self.filepath = filepath
+        self.setWindowTitle(tr("Split / Combine Files"))
+        self.resize(500, 360)
+        self.split_worker: SplitWorker | None = None
+        self.combine_worker: CombineWorker | None = None
+        
+        layout = QVBoxLayout(self)
+        
+        # Operation Selector Group
+        self.op_group = QGroupBox(tr("Operation"), self)
+        op_layout = QHBoxLayout(self.op_group)
+        self.radio_split = QRadioButton(tr("Split File"), self.op_group)
+        self.radio_combine = QRadioButton(tr("Combine Files"), self.op_group)
+        self.radio_split.setChecked(True)
+        
+        op_layout.addWidget(self.radio_split)
+        op_layout.addWidget(self.radio_combine)
+        layout.addWidget(self.op_group)
+        
+        # Input/Output fields
+        self.io_group = QGroupBox(tr("Files"), self)
+        io_form = QFormLayout(self.io_group)
+        
+        self.input_input = QLineEdit(filepath, self.io_group)
+        self.input_btn = QPushButton("...", self.io_group)
+        self.input_btn.clicked.connect(self._browse_input)
+        input_layout = QHBoxLayout()
+        input_layout.addWidget(self.input_input)
+        input_layout.addWidget(self.input_btn)
+        self.label_input = QLabel(tr("Input File:"))
+        io_form.addRow(self.label_input, input_layout)
+        
+        self.output_input = QLineEdit(os.path.dirname(filepath), self.io_group)
+        self.output_btn = QPushButton("...", self.io_group)
+        self.output_btn.clicked.connect(self._browse_output)
+        output_layout = QHBoxLayout()
+        output_layout.addWidget(self.output_input)
+        output_layout.addWidget(self.output_btn)
+        self.label_output = QLabel(tr("Output Destination:"))
+        io_form.addRow(self.label_output, output_layout)
+        
+        layout.addWidget(self.io_group)
+        
+        # Split Settings Group (only visible when Split File is checked)
+        self.settings_group = QGroupBox(tr("Split Settings"), self)
+        settings_form = QFormLayout(self.settings_group)
+        
+        self.size_preset = QComboBox(self.settings_group)
+        self._size_preset_items = [
+            tr("1.44 MB (Floppy)"),
+            tr("100 MB (ZIP Drive)"),
+            tr("650 MB (CD)"),
+            tr("700 MB (CD)"),
+            tr("4.7 GB (DVD)"),
+            tr("Custom Size..."),
+        ]
+        self.size_preset.addItems(self._size_preset_items)
+        self.size_preset.currentIndexChanged.connect(self._on_preset_changed)
+        self.label_chunk_preset = QLabel(tr("Chunk Size Preset:"))
+        settings_form.addRow(self.label_chunk_preset, self.size_preset)
+        
+        self.custom_size = QSpinBox(self.settings_group)
+        self.custom_size.setRange(1, 999999)
+        self.custom_size.setValue(100)
+        self.custom_size.setSuffix(" MB")
+        self.custom_size.setEnabled(False)
+        self.label_custom_size = QLabel(tr("Custom Size:"))
+        settings_form.addRow(self.label_custom_size, self.custom_size)
+        
+        layout.addWidget(self.settings_group)
+        
+        # Progress and Control
+        self.progress_bar = QProgressBar(self)
+        self.progress_bar.setVisible(False)
+        self.status_label = QLabel(tr("Ready."), self)
+        
+        layout.addWidget(self.progress_bar)
+        layout.addWidget(self.status_label)
+        
+        # Action Buttons
+        self.btn_layout = QHBoxLayout()
+        self.start_btn = QPushButton(tr("Start"), self)
+        self.start_btn.clicked.connect(self._on_start)
+        self.stop_btn = QPushButton(tr("Stop"), self)
+        self.stop_btn.setEnabled(False)
+        self.stop_btn.clicked.connect(self._on_stop)
+        
+        self.btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
+        self.btn_box.rejected.connect(self.reject)
+        
+        self.btn_layout.addWidget(self.start_btn)
+        self.btn_layout.addWidget(self.stop_btn)
+        self.btn_layout.addStretch()
+        self.btn_layout.addWidget(self.btn_box)
+        
+        layout.addLayout(self.btn_layout)
+        
+        # Wire toggles
+        self.radio_split.toggled.connect(self._on_operation_toggled)
+
+    def _browse_input(self) -> None:
+        file_filter = "All Files (*)"
+        if self.radio_combine.isChecked():
+            file_filter = "First Split File (*.001)"
+        filename, _ = QFileDialog.getOpenFileName(
+            self, tr("Select Input File"), self.input_input.text(), file_filter
+        )
+        if filename:
+            self.input_input.setText(filename)
+            self.output_input.setText(os.path.dirname(filename))
+
+    def _browse_output(self) -> None:
+        if self.radio_split.isChecked():
+            path = QFileDialog.getExistingDirectory(
+                self, tr("Select Output Directory"), self.output_input.text()
+            )
+        else:
+            path, _ = QFileDialog.getSaveFileName(
+                self, tr("Select Combined Destination"), self.output_input.text()
+            )
+        if path:
+            self.output_input.setText(path)
+
+    def _on_operation_toggled(self, checked: bool) -> None:
+        self.settings_group.setVisible(checked)
+        if checked:
+            self.output_input.setText(os.path.dirname(self.input_input.text()))
+        else:
+            # For combine mode, prefill combined filename guess (strip .001)
+            guess = self.input_input.text()
+            if guess.endswith(".001"):
+                guess = guess[:-4]
+            self.output_input.setText(guess)
+
+    def _on_preset_changed(self, index: int) -> None:
+        is_custom = index == 5
+        self.custom_size.setEnabled(is_custom)
+
+    def _get_chunk_bytes(self) -> int:
+        preset_index = self.size_preset.currentIndex()
+        presets = [
+            1.44 * 1024 * 1024,
+            100 * 1024 * 1024,
+            650 * 1024 * 1024,
+            700 * 1024 * 1024,
+            4.7 * 1024 * 1024 * 1024,
+        ]
+        if preset_index < len(presets):
+            return int(presets[preset_index])
+        return self.custom_size.value() * 1024 * 1024
+
+    def _on_start(self) -> None:
+        self.start_btn.setEnabled(False)
+        self.stop_btn.setEnabled(True)
+        self.progress_bar.setVisible(True)
+        self.progress_bar.setValue(0)
+        
+        input_file = self.input_input.text()
+        output_dest = self.output_input.text()
+        
+        if self.radio_split.isChecked():
+            self.status_label.setText(tr("Splitting file..."))
+            chunk_size = self._get_chunk_bytes()
+            self.split_worker = SplitWorker(input_file, output_dest, chunk_size)
+            self.split_worker.progress.connect(self.progress_bar.setValue)
+            self.split_worker.finished_split.connect(self._on_worker_finished)
+            self.split_worker.start()
+        else:
+            self.status_label.setText(tr("Combining files..."))
+            self.combine_worker = CombineWorker(input_file, output_dest)
+            self.combine_worker.progress.connect(self.progress_bar.setValue)
+            self.combine_worker.finished_combine.connect(self._on_worker_finished)
+            self.combine_worker.start()
+
+    def _on_worker_finished(self, success: bool, message: str) -> None:
+        self.start_btn.setEnabled(True)
+        self.stop_btn.setEnabled(False)
+        self.progress_bar.setVisible(False)
+        
+        if success:
+            QMessageBox.information(self, tr("Success"), message)
+            self.accept()
+        else:
+            QMessageBox.critical(self, tr("Failed"), message)
+            self.status_label.setText(tr("Operation failed."))
+
+    def _on_stop(self) -> None:
+        if self.split_worker:
+            self.split_worker.cancel()
+            self.split_worker.wait()
+        if self.combine_worker:
+            self.combine_worker.cancel()
+            self.combine_worker.wait()
+        self._on_worker_finished(False, tr("Operation stopped by user."))
+
+    def closeEvent(self, event) -> None:
+        self._on_stop()
+        super().closeEvent(event)
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("Split / Combine Files"))
+        self.op_group.setTitle(tr("Operation"))
+        self.radio_split.setText(tr("Split File"))
+        self.radio_combine.setText(tr("Combine Files"))
+        self.io_group.setTitle(tr("Files"))
+        self.label_input.setText(tr("Input File:"))
+        self.label_output.setText(tr("Output Destination:"))
+        self.settings_group.setTitle(tr("Split Settings"))
+        new_items = [
+            tr("1.44 MB (Floppy)"),
+            tr("100 MB (ZIP Drive)"),
+            tr("650 MB (CD)"),
+            tr("700 MB (CD)"),
+            tr("4.7 GB (DVD)"),
+            tr("Custom Size..."),
+        ]
+        self._size_preset_items = new_items
+        prev = self.size_preset.currentIndex()
+        self.size_preset.clear()
+        self.size_preset.addItems(new_items)
+        if 0 <= prev < len(new_items):
+            self.size_preset.setCurrentIndex(prev)
+        self.label_chunk_preset.setText(tr("Chunk Size Preset:"))
+        self.label_custom_size.setText(tr("Custom Size:"))
+        self.status_label.setText(tr("Ready."))
+        self.start_btn.setText(tr("Start"))
+        self.stop_btn.setText(tr("Stop"))

@@ -1,0 +1,328 @@
+"""
+Multi-Rename Tool Dialog (cm_MultiRename / fmultirename.pas).
+Supports renaming files based on flexible name & extension templates, search-replace (regex),
+capitalization options, and counters.
+"""
+from __future__ import annotations
+
+import os
+import re
+import datetime
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
+    QPushButton, QCheckBox, QTableWidget, QTableWidgetItem,
+    QGroupBox, QFormLayout, QComboBox, QSpinBox, QMessageBox,
+    QHeaderView
+)
+
+from ..core.file_ops import rename_file
+from ..core.i18n import tr, ntr
+
+
+class MultiRenameDialog(QDialog):
+    """
+    Multi-Rename dialog tool mapping to original fmultirename.pas
+    """
+    def __init__(self, filepaths: list[str], parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(tr("Multi-Rename Tool"))
+        self.resize(800, 500)
+        self.filepaths = filepaths
+        
+        layout = QVBoxLayout(self)
+        
+        # Grid of files being renamed
+        self.table = QTableWidget(self)
+        self.table.setColumnCount(3)
+        self.table.setHorizontalHeaderLabels([tr("Old Name"), tr("New Name"), tr("Directory")])
+        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        layout.addWidget(self.table)
+        
+        # Group 1: Rename Masks & Templates
+        self.template_group = QGroupBox(tr("Rename Templates"), self)
+        template_form = QFormLayout(self.template_group)
+        
+        self.name_mask = QLineEdit("[N]", self.template_group)
+        self.name_mask.setToolTip(tr("[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date, [h][m][s]=Time"))
+        self.name_mask.textChanged.connect(self._preview_rename)
+        template_form.addRow(tr("File Name Template:"), self.name_mask)
+
+        self.ext_mask = QLineEdit("[E]", self.template_group)
+        self.ext_mask.setToolTip(tr("[E]=Extension, [C]=Counter"))
+        self.ext_mask.textChanged.connect(self._preview_rename)
+        template_form.addRow(tr("Extension Template:"), self.ext_mask)
+
+        layout.addWidget(self.template_group)
+        
+        # Group 2: Counter Settings
+        self.counter_group = QGroupBox(tr("Counter Settings"), self)
+        counter_layout = QHBoxLayout(self.counter_group)
+
+        self.counter_start = QSpinBox(self.counter_group)
+        self.counter_start.setRange(1, 999999)
+        self.counter_start.setValue(1)
+        self.counter_start.valueChanged.connect(self._preview_rename)
+
+        self.counter_step = QSpinBox(self.counter_group)
+        self.counter_step.setRange(1, 100)
+        self.counter_step.setValue(1)
+        self.counter_step.valueChanged.connect(self._preview_rename)
+
+        self.counter_digits = QSpinBox(self.counter_group)
+        self.counter_digits.setRange(1, 10)
+        self.counter_digits.setValue(2)
+        self.counter_digits.valueChanged.connect(self._preview_rename)
+
+        self.label_start = QLabel(tr("Start At:"))
+        self.label_step = QLabel(tr("Step:"))
+        self.label_digits = QLabel(tr("Digits:"))
+        counter_layout.addWidget(self.label_start)
+        counter_layout.addWidget(self.counter_start)
+        counter_layout.addWidget(self.label_step)
+        counter_layout.addWidget(self.counter_step)
+        counter_layout.addWidget(self.label_digits)
+        counter_layout.addWidget(self.counter_digits)
+
+        layout.addWidget(self.counter_group)
+        
+        # Group 3: Find & Replace
+        self.fr_group = QGroupBox(tr("Find & Replace"), self)
+        fr_form = QFormLayout(self.fr_group)
+
+        self.find_input = QLineEdit(self.fr_group)
+        self.find_input.textChanged.connect(self._preview_rename)
+        self.replace_input = QLineEdit(self.fr_group)
+        self.replace_input.textChanged.connect(self._preview_rename)
+
+        self.regex_cb = QCheckBox(tr("Use Regular Expressions (Regex)"), self.fr_group)
+        self.regex_cb.stateChanged.connect(self._preview_rename)
+        self.case_cb = QCheckBox(tr("Case Sensitive"), self.fr_group)
+        self.case_cb.stateChanged.connect(self._preview_rename)
+
+        fr_form.addRow(tr("Find:"), self.find_input)
+        fr_form.addRow(tr("Replace with:"), self.replace_input)
+
+        checkboxes_layout = QHBoxLayout()
+        checkboxes_layout.addWidget(self.regex_cb)
+        checkboxes_layout.addWidget(self.case_cb)
+        fr_form.addRow("", checkboxes_layout)
+
+        layout.addWidget(self.fr_group)
+        
+        # Group 4: Case conversion options
+        self.conversion_group = QGroupBox(tr("Case Conversion"), self)
+        conversion_layout = QHBoxLayout(self.conversion_group)
+        self.case_conversion = QComboBox(self.conversion_group)
+        self.case_conversion.addItems([
+            tr("No change"),
+            tr("lowercase"),
+            tr("UPPERCASE"),
+            tr("First letter uppercase"),
+        ])
+        self.case_conversion.currentIndexChanged.connect(self._preview_rename)
+        self.label_convert_case = QLabel(tr("Convert Case:"))
+        conversion_layout.addWidget(self.label_convert_case)
+        conversion_layout.addWidget(self.case_conversion)
+
+        layout.addWidget(self.conversion_group)
+        
+        # Action Buttons
+        btn_layout = QHBoxLayout()
+        self.start_btn = QPushButton(tr("Start Rename"), self)
+        self.start_btn.clicked.connect(self._start_rename)
+        self.close_btn = QPushButton(tr("Close"), self)
+        self.close_btn.clicked.connect(self.reject)
+        
+        btn_layout.addStretch()
+        btn_layout.addWidget(self.start_btn)
+        btn_layout.addWidget(self.close_btn)
+        
+        layout.addLayout(btn_layout)
+        
+        # Initialize table and load list
+        self._load_table()
+        self._preview_rename()
+
+    def _load_table(self) -> None:
+        self.table.setRowCount(len(self.filepaths))
+        for i, filepath in enumerate(self.filepaths):
+            filename = os.path.basename(filepath)
+            dirpath = os.path.dirname(filepath)
+            
+            item_old = QTableWidgetItem(filename)
+            item_old.setFlags(item_old.flags() & ~Qt.ItemFlag.ItemIsEditable)
+            
+            item_new = QTableWidgetItem(filename)
+            item_new.setFlags(item_new.flags() & ~Qt.ItemFlag.ItemIsEditable)
+            
+            item_dir = QTableWidgetItem(dirpath)
+            item_dir.setFlags(item_dir.flags() & ~Qt.ItemFlag.ItemIsEditable)
+            
+            self.table.setItem(i, 0, item_old)
+            self.table.setItem(i, 1, item_new)
+            self.table.setItem(i, 2, item_dir)
+
+    def _preview_rename(self) -> None:
+        name_template = self.name_mask.text()
+        ext_template = self.ext_mask.text()
+        
+        counter = self.counter_start.value()
+        step = self.counter_step.value()
+        digits = self.counter_digits.value()
+        
+        find_pattern = self.find_input.text()
+        replace_text = self.replace_input.text()
+        use_regex = self.regex_cb.isChecked()
+        case_sensitive = self.case_cb.isChecked()
+        case_idx = self.case_conversion.currentIndex()
+        
+        for i, filepath in enumerate(self.filepaths):
+            orig_filename = os.path.basename(filepath)
+            if os.path.isdir(filepath):
+                orig_name = orig_filename
+                orig_ext = ""
+            else:
+                orig_name, orig_ext = os.path.splitext(orig_filename)
+                orig_ext = orig_ext.lstrip(".")
+                
+            # Process counter token
+            counter_str = str(counter).zfill(digits)
+            counter += step
+            
+            # Format Date / Time tags
+            try:
+                st = os.stat(filepath)
+                mtime = datetime.datetime.fromtimestamp(st.st_mtime)
+            except OSError:
+                mtime = datetime.datetime.now()
+                
+            date_tags = {
+                "[Y]": mtime.strftime("%Y"),
+                "[M]": mtime.strftime("%m"),
+                "[D]": mtime.strftime("%d"),
+                "[h]": mtime.strftime("%H"),
+                "[m]": mtime.strftime("%M"),
+                "[s]": mtime.strftime("%S"),
+            }
+            
+            # Helper to parse range tag e.g. [N1-5], [N2-]
+            def parse_slice(template: str, text: str) -> str:
+                # Find occurrences of [N...] or [E...]
+                prefix = "N" if text == orig_name else "E"
+                # Regex match e.g. [N1-5]
+                pattern = rf"\[{prefix}(\d+)?(?:-(\d+)?)?\]"
+                
+                def repl(match):
+                    start_str, end_str = match.groups()
+                    start = int(start_str) - 1 if start_str else 0
+                    end = int(end_str) if end_str else len(text)
+                    return text[start:end]
+                    
+                return re.sub(pattern, repl, template)
+            
+            # Build filename template
+            new_name = name_template
+            # Range slices
+            new_name = parse_slice(new_name, orig_name)
+            # Custom tags
+            new_name = new_name.replace("[N]", orig_name)
+            new_name = new_name.replace("[E]", orig_ext)
+            new_name = new_name.replace("[C]", counter_str)
+            for tag, val in date_tags.items():
+                new_name = new_name.replace(tag, val)
+                
+            # Build extension template
+            new_ext = ext_template
+            new_ext = parse_slice(new_ext, orig_ext)
+            new_ext = new_ext.replace("[E]", orig_ext)
+            new_ext = new_ext.replace("[N]", orig_name)
+            new_ext = new_ext.replace("[C]", counter_str)
+            for tag, val in date_tags.items():
+                new_ext = new_ext.replace(tag, val)
+                
+            # Assemble full name
+            if new_ext:
+                new_filename = f"{new_name}.{new_ext}"
+            else:
+                new_filename = new_name
+                
+            # Find and Replace conversion
+            if find_pattern:
+                if use_regex:
+                    try:
+                        flags = 0 if case_sensitive else re.IGNORECASE
+                        new_filename = re.sub(find_pattern, replace_text, new_filename, flags=flags)
+                    except re.error:
+                        pass
+                else:
+                    if case_sensitive:
+                        new_filename = new_filename.replace(find_pattern, replace_text)
+                    else:
+                        # Case insensitive replacement
+                        pattern = re.compile(re.escape(find_pattern), re.IGNORECASE)
+                        new_filename = pattern.sub(replace_text, new_filename)
+                        
+            # Case conversion: index 0=no change, 1=lowercase, 2=UPPERCASE, 3=capitalize
+            if case_idx == 1:
+                new_filename = new_filename.lower()
+            elif case_idx == 2:
+                new_filename = new_filename.upper()
+            elif case_idx == 3:
+                new_filename = new_filename.capitalize()
+                
+            self.table.item(i, 1).setText(new_filename)
+
+    def _start_rename(self) -> None:
+        errors = []
+        renamed_count = 0
+        
+        for i in range(self.table.rowCount()):
+            old_name = self.table.item(i, 0).text()
+            new_name = self.table.item(i, 1).text()
+            dirpath = self.table.item(i, 2).text()
+            
+            if old_name == new_name:
+                continue
+                
+            old_path = os.path.join(dirpath, old_name)
+            new_path = os.path.join(dirpath, new_name)
+            
+            res = rename_file(old_path, new_path)
+            if not res.success:
+                errors.append(f"{old_name} -> {new_name}: {res.message}")
+            else:
+                renamed_count += 1
+                
+        if errors:
+            err_msg = "\n".join(errors[:10])
+            if len(errors) > 10:
+                err_msg += "\n" + tr("... and %d more errors.") % (len(errors) - 10)
+            QMessageBox.warning(self, tr("Rename Errors"), err_msg)
+        else:
+            QMessageBox.information(
+                self,
+                tr("Success"),
+                str(ntr("Successfully renamed %d file.", "Successfully renamed %d files.", renamed_count) % renamed_count),
+            )
+            self.accept()
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("Multi-Rename Tool"))
+        self.table.setHorizontalHeaderLabels(
+            [tr("Old Name"), tr("New Name"), tr("Directory")]
+        )
+        self.template_group.setTitle(tr("Rename Templates"))
+        self.name_mask.setToolTip(tr("[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date, [h][m][s]=Time"))
+        self.ext_mask.setToolTip(tr("[E]=Extension, [C]=Counter"))
+        self.counter_group.setTitle(tr("Counter Settings"))
+        self.label_start.setText(tr("Start At:"))
+        self.label_step.setText(tr("Step:"))
+        self.label_digits.setText(tr("Digits:"))
+        self.fr_group.setTitle(tr("Find & Replace"))
+        self.regex_cb.setText(tr("Use Regular Expressions (Regex)"))
+        self.case_cb.setText(tr("Case Sensitive"))
+        self.conversion_group.setTitle(tr("Case Conversion"))
+        self.label_convert_case.setText(tr("Convert Case:"))
+        self.start_btn.setText(tr("Start Rename"))
+        self.close_btn.setText(tr("Close"))

@@ -1,7 +1,7 @@
 from PySide6.QtCore import Qt
 import pytest
 from unittest.mock import patch
-from dcpyapp.ui.main_window import MainWindow
+from atbcmder.ui.main_window import MainWindow
 
 @pytest.fixture(autouse=True)
 def mock_config_paths(tmp_path):
@@ -9,7 +9,7 @@ def mock_config_paths(tmp_path):
         if "path" in option:
             return str(tmp_path)
         return default
-    with patch('dcpyapp.core.config.Config.get', side_effect=mock_get):
+    with patch('atbcmder.core.config.Config.get', side_effect=mock_get):
         yield
 
 def test_tab_panel_focus_navigation(qtbot):

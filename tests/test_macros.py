@@ -1,5 +1,5 @@
 import pytest
-from ..core.macros import expand_macros
+from atbcmder.core.macros import expand_macros
 
 def test_expand_macros() -> None:
     template = 'echo "%p" "%t" "%f" "%d"'

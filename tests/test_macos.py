@@ -28,16 +28,16 @@ def _make_completed_process(stdout: str = "", returncode: int = 0):
 
 class TestShowQuicklook:
     def test_returns_false_on_non_macos(self):
-        from dcpyapp.platform.macos import show_quicklook
-        with patch("dcpyapp.platform.macos.sys") as mock_sys:
+        from atbcmder.platform.macos import show_quicklook
+        with patch("atbcmder.platform.macos.sys") as mock_sys:
             mock_sys.platform = "linux"
             result = show_quicklook("/some/file.txt")
         assert result is False
 
     def test_launches_qlmanage_on_macos(self):
-        from dcpyapp.platform.macos import show_quicklook
-        with patch("dcpyapp.platform.macos.sys") as mock_sys, \
-             patch("dcpyapp.platform.macos.subprocess.Popen") as mock_popen:
+        from atbcmder.platform.macos import show_quicklook
+        with patch("atbcmder.platform.macos.sys") as mock_sys, \
+             patch("atbcmder.platform.macos.subprocess.Popen") as mock_popen:
             mock_sys.platform = "darwin"
             mock_popen.return_value = MagicMock()
             result = show_quicklook("/path/to/image.png")
@@ -50,18 +50,18 @@ class TestShowQuicklook:
         assert args[2] == "/path/to/image.png"
 
     def test_returns_false_when_qlmanage_not_found(self):
-        from dcpyapp.platform.macos import show_quicklook
-        with patch("dcpyapp.platform.macos.sys") as mock_sys, \
-             patch("dcpyapp.platform.macos.subprocess.Popen",
+        from atbcmder.platform.macos import show_quicklook
+        with patch("atbcmder.platform.macos.sys") as mock_sys, \
+             patch("atbcmder.platform.macos.subprocess.Popen",
                    side_effect=FileNotFoundError):
             mock_sys.platform = "darwin"
             result = show_quicklook("/path/to/file.txt")
         assert result is False
 
     def test_returns_false_on_os_error(self):
-        from dcpyapp.platform.macos import show_quicklook
-        with patch("dcpyapp.platform.macos.sys") as mock_sys, \
-             patch("dcpyapp.platform.macos.subprocess.Popen",
+        from atbcmder.platform.macos import show_quicklook
+        with patch("atbcmder.platform.macos.sys") as mock_sys, \
+             patch("atbcmder.platform.macos.subprocess.Popen",
                    side_effect=OSError("Permission denied")):
             mock_sys.platform = "darwin"
             result = show_quicklook("/path/to/file.txt")
@@ -74,17 +74,17 @@ class TestShowQuicklook:
 
 class TestSpotlightSearch:
     def test_returns_empty_on_non_macos(self):
-        from dcpyapp.platform.macos import spotlight_search
-        with patch("dcpyapp.platform.macos.sys") as mock_sys:
+        from atbcmder.platform.macos import spotlight_search
+        with patch("atbcmder.platform.macos.sys") as mock_sys:
             mock_sys.platform = "win32"
             result = spotlight_search("vacation photos")
         assert result == []
 
     def test_returns_list_of_paths(self):
-        from dcpyapp.platform.macos import spotlight_search
+        from atbcmder.platform.macos import spotlight_search
         mdfind_output = "/Users/user/photo1.jpg\n/Users/user/photo2.jpg\n"
-        with patch("dcpyapp.platform.macos.sys") as mock_sys, \
-             patch("dcpyapp.platform.macos.subprocess.run",
+        with patch("atbcmder.platform.macos.sys") as mock_sys, \
+             patch("atbcmder.platform.macos.subprocess.run",
                    return_value=_make_completed_process(mdfind_output)):
             mock_sys.platform = "darwin"
             result = spotlight_search("vacation photos")
@@ -92,18 +92,18 @@ class TestSpotlightSearch:
         assert result == ["/Users/user/photo1.jpg", "/Users/user/photo2.jpg"]
 
     def test_empty_query_returns_empty_list_on_empty_output(self):
-        from dcpyapp.platform.macos import spotlight_search
-        with patch("dcpyapp.platform.macos.sys") as mock_sys, \
-             patch("dcpyapp.platform.macos.subprocess.run",
+        from atbcmder.platform.macos import spotlight_search
+        with patch("atbcmder.platform.macos.sys") as mock_sys, \
+             patch("atbcmder.platform.macos.subprocess.run",
                    return_value=_make_completed_process("")):
             mock_sys.platform = "darwin"
             result = spotlight_search("")
         assert result == []
 
     def test_mdfind_not_found_returns_empty(self):
-        from dcpyapp.platform.macos import spotlight_search
-        with patch("dcpyapp.platform.macos.sys") as mock_sys, \
-             patch("dcpyapp.platform.macos.subprocess.run",
+        from atbcmder.platform.macos import spotlight_search
+        with patch("atbcmder.platform.macos.sys") as mock_sys, \
+             patch("atbcmder.platform.macos.subprocess.run",
                    side_effect=FileNotFoundError):
             mock_sys.platform = "darwin"
             result = spotlight_search("anything")
@@ -111,19 +111,19 @@ class TestSpotlightSearch:
 
     def test_timeout_returns_empty(self):
         import subprocess
-        from dcpyapp.platform.macos import spotlight_search
-        with patch("dcpyapp.platform.macos.sys") as mock_sys, \
-             patch("dcpyapp.platform.macos.subprocess.run",
+        from atbcmder.platform.macos import spotlight_search
+        with patch("atbcmder.platform.macos.sys") as mock_sys, \
+             patch("atbcmder.platform.macos.subprocess.run",
                    side_effect=subprocess.TimeoutExpired("mdfind", 30)):
             mock_sys.platform = "darwin"
             result = spotlight_search("slow query")
         assert result == []
 
     def test_filters_blank_lines(self):
-        from dcpyapp.platform.macos import spotlight_search
+        from atbcmder.platform.macos import spotlight_search
         output = "/path/a.txt\n\n/path/b.txt\n"
-        with patch("dcpyapp.platform.macos.sys") as mock_sys, \
-             patch("dcpyapp.platform.macos.subprocess.run",
+        with patch("atbcmder.platform.macos.sys") as mock_sys, \
+             patch("atbcmder.platform.macos.subprocess.run",
                    return_value=_make_completed_process(output)):
             mock_sys.platform = "darwin"
             result = spotlight_search("txt files")
@@ -138,7 +138,7 @@ class TestSendToTrash:
     """Tests for send_to_trash – never actually delete any real files."""
 
     def test_raises_file_not_found_for_missing_path(self, tmp_path):
-        from dcpyapp.platform.macos import send_to_trash
+        from atbcmder.platform.macos import send_to_trash
         nonexistent = str(tmp_path / "doesnotexist.txt")
         with pytest.raises(FileNotFoundError):
             send_to_trash(nonexistent)
@@ -154,7 +154,7 @@ class TestSendToTrash:
         mock_module.send2trash = mock_send2trash
 
         with patch.dict("sys.modules", {"send2trash": mock_module}):
-            from dcpyapp.platform import macos as macos_mod
+            from atbcmder.platform import macos as macos_mod
             import importlib
             importlib.reload(macos_mod)
             macos_mod.send_to_trash(str(f))
@@ -166,7 +166,7 @@ class TestSendToTrash:
 
         Uses the real send2trash library (already installed in env).
         """
-        from dcpyapp.platform.macos import send_to_trash
+        from atbcmder.platform.macos import send_to_trash
         f = tmp_path / "test_trash.txt"
         f.write_text("garbage")
         assert f.exists()
@@ -198,10 +198,10 @@ class TestSendToTrash:
             captured_rename.append((str(self), str(target)))
 
         with patch("builtins.__import__", side_effect=_mock_import), \
-             patch("dcpyapp.platform.macos.sys") as mock_sys, \
+             patch("atbcmder.platform.macos.sys") as mock_sys, \
              patch("pathlib.Path.rename", _mock_rename):
             mock_sys.platform = "linux"
-            from dcpyapp.platform.macos import send_to_trash
+            from atbcmder.platform.macos import send_to_trash
             send_to_trash(str(f))
 
         # rename was called (mv to ~/.Trash fallback)
@@ -217,7 +217,7 @@ class TestSendToTrash:
 
         mock_s2t = MagicMock()
         with patch.dict("sys.modules", {"send2trash": mock_s2t}):
-            from dcpyapp.platform import macos as macos_mod
+            from atbcmder.platform import macos as macos_mod
             import importlib
             importlib.reload(macos_mod)
             macos_mod.send_to_trash(str(f))

@@ -8,7 +8,7 @@ thousands of UI strings. Many of those msgids are identical to the
 English source strings used by the Python port (we deliberately match
 the Pascal wording for menus, dialog titles, and common buttons). This
 script reads each upstream catalog, matches msgids against our generated
-``.pot`` template, and writes a ``dcpyapp/locale/<lang>/LC_MESSAGES/dcpyapp.po``
+``.pot`` template, and writes a ``atbcmder/locale/<lang>/LC_MESSAGES/atbcmder.po``
 file with msgstr values pre-filled where a translation was found.
 
 Strings not present in the upstream catalog are left empty for human
@@ -17,10 +17,10 @@ translators to fill in. The output is a standard gettext .po file that
 
 Usage (from repo root)::
 
-    PYTHONPATH=. conda run -n ATBDoubleCMD python -m dcpyapp.scripts.mine_translations \\
-        --template dcpyapp/locale/dcpyapp.pot \\
+    PYTHONPATH=. conda run -n ATBDoubleCMD python -m scripts.mine_translations \\
+        --template atbcmder/locale/atbcmder.pot \\
         --source-language-dir language \\
-        --output-dir dcpyapp/locale \\
+        --output-dir atbcmder/locale \\
         --languages zh_CN de fr es
 
 If ``--languages`` is omitted, all available upstream catalogs are mined.
@@ -269,11 +269,11 @@ def render_po(entries: list[PoEntry], language: str = "") -> str:
     header = entries[0] if entries and entries[0].msgid == "" else PoEntry(
         msgid="",
         msgstr=(
-            f'Project-Id-Version: dcpyapp 1.0\n'
+            f'Project-Id-Version: atbcmder 1.0\n'
             f'Report-Msgid-Bugs-To: \n'
             f'PO-Revision-Date: \n'
             f'Last-Translator: DC Port Mining <mining@local>\n'
-            f'Language-Team: dcpyapp <{language}@li.org>\n'
+            f'Language-Team: atbcmder <{language}@li.org>\n'
             f'Language: {language}\n'
             f'MIME-Version: 1.0\n'
             f'Content-Type: text/plain; charset=UTF-8\n'
@@ -382,12 +382,12 @@ def main(argv: list[str] | None = None) -> int:
         prog="mine_translations",
         description="Mine upstream Pascal .po catalogs to seed per-language .po files.",
     )
-    parser.add_argument("--template", default="dcpyapp/locale/dcpyapp.pot",
-                        help="Template .pot file (default: dcpyapp/locale/dcpyapp.pot)")
+    parser.add_argument("--template", default="src/atbcmder/locale/atbcmder.pot",
+                        help="Template .pot file (default: atbcmder/locale/atbcmder.pot)")
     parser.add_argument("--source-language-dir", default="language",
                         help="Upstream Pascal locale dir (default: language)")
-    parser.add_argument("--output-dir", default="dcpyapp/locale",
-                        help="Output locale root (default: dcpyapp/locale)")
+    parser.add_argument("--output-dir", default="src/atbcmder/locale",
+                        help="Output locale root (default: atbcmder/locale)")
     parser.add_argument("--languages", nargs="*", default=None,
                         help="Specific language codes; default: all discovered")
     args = parser.parse_args(argv)
@@ -412,7 +412,7 @@ def main(argv: list[str] | None = None) -> int:
         if not upstream.is_file():
             sys.stderr.write(f"warning: no upstream catalog for {lang}; skipping\n")
             continue
-        out = Path(args.output_dir) / lang / "LC_MESSAGES" / "dcpyapp.po"
+        out = Path(args.output_dir) / lang / "LC_MESSAGES" / "atbcmder.po"
         total, filled = mine_one_language(args.template, upstream, out, lang)
         grand_total = total
         total_filled += filled

@@ -4,7 +4,7 @@ Tests for the toolbar manager.
 
 import pytest
 
-from dcpyapp.core.toolbar_manager import ToolbarItem, ToolbarDef, ToolbarManager
+from atbcmder.core.toolbar_manager import ToolbarItem, ToolbarDef, ToolbarManager
 
 
 class TestToolbarItem:

@@ -4,8 +4,8 @@ import tempfile
 from unittest.mock import patch, MagicMock
 import pytest
 
-from dcpyapp.vfs.base_network import VFSURL
-from dcpyapp.vfs.samba_mounter import SambaMounter
+from atbcmder.vfs.base_network import VFSURL
+from atbcmder.vfs.samba_mounter import SambaMounter
 
 @pytest.fixture
 def mock_subprocess_run(mock_ismount):
@@ -27,7 +27,7 @@ def mock_ismount():
 
 @pytest.fixture
 def base_mount_dir():
-    target_dir = os.path.abspath("dcpyapp/tests/")
+    target_dir = os.path.abspath("src/atbcmder/tests/")
     if not os.path.exists(target_dir):
         os.makedirs(target_dir, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target_dir) as base_dir:

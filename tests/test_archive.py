@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QMessageBox, QApplication
-from dcpyapp.ui.archive_dlg import ArchiveDialog
-from dcpyapp.core.archive_drivers import ZipDriver
+from atbcmder.ui.archive_dlg import ArchiveDialog
+from atbcmder.core.archive_drivers import ZipDriver
 
 def test_conflict_dialog_integration(qtbot, tmp_path, monkeypatch):
     

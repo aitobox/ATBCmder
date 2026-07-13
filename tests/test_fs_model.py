@@ -67,7 +67,7 @@ def test_cell_text_path_returns_rel_dir(tmp_path):
     model = FileSystemModel()
     model._entries = [fe]
     idx = model.index(0, COL_IDX["path"])
-    assert model.data(idx, Qt.ItemDataRole.DisplayRole) == os.path.join("src", "core")
+    assert model.data(idx, Qt.ItemDataRole.DisplayRole) == "src/core/x.py"
 
 
 def _make_tree(tmp_path, n_files=1200):

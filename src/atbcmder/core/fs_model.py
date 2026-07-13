@@ -1262,7 +1262,9 @@ class FileSystemModel(QAbstractTableModel):
         if col == COL_IDX.get("owner", 5):
             return entry.owner
         if col == COL_IDX.get("path", 6):
-            return entry.rel_dir
+            if entry.rel_dir and entry.rel_dir != ".":
+                return entry.rel_dir + "/" + entry.name
+            return entry.name
         return ""
 
     def set_active_row(self, row: int) -> None:

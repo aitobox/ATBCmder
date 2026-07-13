@@ -228,7 +228,21 @@ class FileTableView(QTableView):
 
         # Intercept key press events for commander-style navigation
         row = self.currentIndex().row()
-        
+
+        # Exit Branch/Flat View via Esc or Backspace - must run before the
+        # backspace -> navigate_parent block below.
+        if key in (Qt.Key.Key_Escape, Qt.Key.Key_Backspace):
+            m = self.model()
+            from PySide6.QtCore import QSortFilterProxyModel
+            src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+            if getattr(src, "_flat_view", False):
+                src.set_flat_view(False)
+                window = self.window()
+                if hasattr(window, "_update_view_actions_state"):
+                    window._update_view_actions_state()
+                event.accept()
+                return
+
         if event.key() == Qt.Key.Key_Space or event.key() == Qt.Key.Key_Insert:
             if row >= 0:
                 self.space_pressed.emit(row)
@@ -251,8 +265,9 @@ class FileTableView(QTableView):
             return
 
         if event.key() == Qt.Key.Key_Backspace:
-            if hasattr(self.model(), 'navigate_parent'):
-                self.model().navigate_parent()
+            m = self.model()
+            if hasattr(m, 'navigate_parent'):
+                m.navigate_parent()
             event.accept()
             return
 

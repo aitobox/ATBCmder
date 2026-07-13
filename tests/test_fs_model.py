@@ -161,3 +161,19 @@ def test_flat_model_soft_cap(qtbot, tmp_path, monkeypatch):
     # cap means at most 50 entries streamed before we stop appending
     assert len(model.entries) <= 50
     model.shutdown()
+
+
+def test_flat_view_entries_have_absolute_path(qtbot, tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel
+    _make_tree(tmp_path, n_files=20)
+    model = FileSystemModel()
+    model.set_flat_view(True)
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: not model._loader.isRunning(), timeout=10000)
+    for e in model.entries:
+        assert os.path.isabs(e.path)
+        assert e.path.startswith(str(tmp_path))
+    model.select_all()
+    for e in model.selected_entries():
+        assert os.path.isabs(e.path)
+    model.shutdown()

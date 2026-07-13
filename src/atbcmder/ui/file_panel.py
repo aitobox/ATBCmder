@@ -8,7 +8,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QMimeData, QUrl, QItemSelectionModel, QTimer
 from PySide6.QtGui import (
     QKeyEvent, QKeySequence, QAction, QMouseEvent,
-    QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent
+    QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics
 )
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget,
@@ -35,10 +35,15 @@ class FileTableView(QTableView):
     space_pressed = Signal(int)
     files_dropped = Signal(list, str, bool)
 
-    def __init__(self, model: FileSystemModel, parent: QWidget | None = None) -> None:
+    def __init__(self, model: FileSystemModel, parent: QWidget | None = None, side: str = "left") -> None:
         super().__init__(parent)
         self.setModel(model)
-        
+        self._side = side
+        self._cfg = Config()
+        self._auto_fitting = False
+        self._width_dirty = False
+        self._init_done = False
+
         # Configure visual behavior
         self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
@@ -48,24 +53,31 @@ class FileTableView(QTableView):
         self.setAlternatingRowColors(True)
         self.verticalHeader().setVisible(False)
         self.verticalHeader().setDefaultSectionSize(22)
-        
+
         # Adjust headers
         header = self.horizontalHeader()
         header.setSectionsMovable(True)
         header.setStretchLastSection(True)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-        
-        # Set default column widths
-        self.setColumnWidth(0, 500)  # Name
-        self.setColumnWidth(1, 60)   # Ext
-        self.setColumnWidth(2, 90)   # Size
-        self.setColumnWidth(3, 140)  # Modified
-        self.setColumnWidth(4, 100)  # Permissions
-        self.setColumnWidth(5, 100)  # Owner
 
-        # Hide the Path column by default; only shown in flat view.
-        if "path" in COL_IDX:
-            self.setColumnHidden(COL_IDX["path"], True)
+        # Apply column widths (auto-fit or restored from config).
+        # Guard with _auto_fitting so the initial programmatic resizes are not
+        # mistaken for a user drag (which would flip auto_fit off).
+        self._auto_fitting = True
+        try:
+            self._apply_column_widths()
+            if "path" in COL_IDX:
+                self.setColumnHidden(COL_IDX["path"], True)
+        finally:
+            self._auto_fitting = False
+
+        # Recalc triggers: model reset (dir load/filter) re-fits when auto-fit on.
+        model.modelReset.connect(self._on_model_reset)
+        # Debounced persistence of manually-dragged widths.
+        self._persist_timer = QTimer(self)
+        self._persist_timer.setSingleShot(True)
+        self._persist_timer.setInterval(300)
+        self._persist_timer.timeout.connect(self._persist_widths)
         
         # Enable sorting
         self.setSortingEnabled(True)
@@ -87,6 +99,13 @@ class FileTableView(QTableView):
         self._right_click_timer.timeout.connect(self._on_right_click_timeout)
         self._right_click_pos = None
         self._is_background_click = False
+
+        # Detect manual user drags to auto-disable auto-fit and persist widths.
+        # Connected LAST, after all programmatic column setup (sorting, dnd,
+        # width apply) is done, so those internal resizes are never misread as a
+        # user drag.
+        header.sectionResized.connect(self._on_section_resized)
+        self._init_done = True
 
     def _on_right_click_timeout(self) -> None:
         if self._right_click_pos:
@@ -119,6 +138,117 @@ class FileTableView(QTableView):
             if col == path_col:
                 continue
             self.setColumnHidden(col, enabled)
+        self._apply_column_widths()
+
+    # ------------------------------------------------------------------
+    # Column width: auto-fit vs fixed
+    # ------------------------------------------------------------------
+
+    _FALLBACK_WIDTHS = {0: 500, 1: 60, 2: 90, 3: 140, 4: 100, 5: 100, 6: 200}
+    _MIN_WIDTH = 24
+    _MAX_SAMPLE = 2000  # cap rows sampled for average-text-width computation
+
+    def _on_model_reset(self) -> None:
+        """Re-apply column widths after a directory load/filter reset."""
+        self._apply_column_widths()
+
+    def _apply_column_widths(self) -> None:
+        """Apply either auto-fit or restored fixed widths to all visible columns."""
+        if self._cfg.get("view", "auto_fit_columns", default=True):
+            self._auto_fit_columns()
+        else:
+            self._restore_fixed_widths()
+
+    def _auto_fit_columns(self) -> None:
+        """Size each visible column to 120% of the average text width across rows."""
+        model = self.model()
+        if model is None or model.rowCount() == 0:
+            return
+        fm = QFontMetrics(self.font())
+        padding = float(self._cfg.get("view", "auto_fit_padding", default=1.2))
+        n_rows = model.rowCount()
+        step = max(1, (n_rows + self._MAX_SAMPLE - 1) // self._MAX_SAMPLE) if n_rows > self._MAX_SAMPLE else 1
+        self._auto_fitting = True
+        try:
+            for col in range(model.columnCount()):
+                if self.isColumnHidden(col):
+                    continue
+                widths = []
+                for row in range(0, n_rows, step):
+                    idx = model.index(row, col)
+                    text = model.data(idx, Qt.ItemDataRole.DisplayRole)
+                    if text:
+                        widths.append(fm.horizontalAdvance(str(text)))
+                header_label = model.headerData(col, Qt.Orientation.Horizontal, Qt.ItemDataRole.DisplayRole)
+                if header_label:
+                    widths.append(fm.horizontalAdvance(str(header_label)))
+                avg = int(sum(widths) / len(widths)) if widths else self._MIN_WIDTH
+                w = max(self._MIN_WIDTH, int(avg * padding))
+                self.setColumnWidth(col, w)
+        finally:
+            self._auto_fitting = False
+
+    def _restore_fixed_widths(self):
+        """Restore manually-set column widths from config, falling back to defaults."""
+        key = "column_widths_left" if self._side == "left" else "column_widths_right"
+        saved = self._cfg.get("view", key, default={}) or {}
+        self._auto_fitting = True
+        try:
+            for col in range(self.model().columnCount()):
+                if self.isColumnHidden(col):
+                    continue
+                col_name = self._col_name_for(col)
+                if col_name and col_name in saved and saved[col_name] > 0:
+                    self.setColumnWidth(col, int(saved[col_name]))
+                elif col in self._FALLBACK_WIDTHS:
+                    self.setColumnWidth(col, self._FALLBACK_WIDTHS[col])
+        finally:
+            self._auto_fitting = False
+
+    def _on_section_resized(self, logical: int, old: int, new: int) -> None:
+        # Ignore our own programmatic resizes (auto-fit / restore) and any
+        # no-op emissions (Qt can fire with old == new).
+        if self._auto_fitting or not self._init_done or new == old:
+            return
+        # With StretchLastSection=True, Qt stretches the last visible column to
+        # fill leftover space whenever other sections are resized or the view
+        # width changes (e.g. async model reset).  Those auto-stretches are NOT
+        # user drags and must not disable auto-fit, so ignore them.
+        header = self.horizontalHeader()
+        if header.stretchLastSection():
+            last_logical = -1
+            for c in range(self.model().columnCount()):
+                if not self.isColumnHidden(c):
+                    last_logical = c
+            if logical == last_logical:
+                return
+        # A user dragged a column border: auto-disable auto-fit and persist widths.
+        if self._cfg.get("view", "auto_fit_columns", default=True):
+            self._cfg.set("view", "auto_fit_columns", False)
+        self._width_dirty = True
+        self._persist_timer.start()
+
+    def _persist_widths(self) -> None:
+        if not self._width_dirty:
+            return
+        self._width_dirty = False
+        key = "column_widths_left" if self._side == "left" else "column_widths_right"
+        widths = self._cfg.get("view", key, default={}) or {}
+        for col in range(self.model().columnCount()):
+            if self.isColumnHidden(col):
+                continue
+            col_name = self._col_name_for(col)
+            if col_name:
+                widths[col_name] = self.columnWidth(col)
+        self._cfg.set("view", key, widths)
+        self._cfg.save()
+
+    @staticmethod
+    def _col_name_for(col: int) -> str | None:
+        for name, idx in COL_IDX.items():
+            if idx == col:
+                return name
+        return None
 
     def edit(self, index: QModelIndex, trigger: QAbstractItemView.EditTrigger = QAbstractItemView.EditTrigger.AllEditTriggers, event: QEvent = None) -> bool:
         if super().edit(index, trigger, event):
@@ -399,14 +529,14 @@ class FilePanelTab(QWidget):
     activated_entry = Signal(FileEntry)
     files_dropped = Signal(list, str, bool)
 
-    def __init__(self, initial_path: str, parent: QWidget | None = None) -> None:
+    def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left") -> None:
         super().__init__(parent)
         self.lock_mode = "normal"
         self.tree_mode = "none"
         self.model = FileSystemModel(self)
 
         # Table view (default)
-        self.table_view = FileTableView(self.model, self)
+        self.table_view = FileTableView(self.model, self, side=side)
         # Thumbnail view (icon-mode grid)
         self.thumb_view = ThumbnailView(self.model, self)
 
@@ -506,6 +636,7 @@ class FilePanelTab(QWidget):
         path_col = COL_IDX.get("path")
         if path_col is not None:
             self.table_view.setColumnHidden(path_col, not enabled)
+        self.table_view._apply_column_widths()
         # Keep the MainWindow's menu/toolbar action in sync.
         window = self.window()
         if hasattr(window, "_update_view_actions_state"):
@@ -568,9 +699,10 @@ class FilePanel(QWidget):
     activated_file = Signal(str)  # filepath
     files_dropped = Signal(list, str, bool)
 
-    def __init__(self, initial_path: str, parent: QWidget | None = None) -> None:
+    def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left") -> None:
         super().__init__(parent)
         self._cfg = Config()
+        self._side = side
         self.tabs: list[FilePanelTab] = []
         self._brief_view = False
         self._thumbnail_view = False
@@ -828,7 +960,7 @@ class FilePanel(QWidget):
         return tab.view if tab else None
 
     def add_tab(self, path: str) -> None:
-        tab = FilePanelTab(path, self)
+        tab = FilePanelTab(path, self, side=self._side)
         tab.set_brief_view(self._brief_view)
         if self._thumbnail_view:
             tab.set_thumbnail_view(True)

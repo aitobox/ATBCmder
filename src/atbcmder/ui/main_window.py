@@ -90,9 +90,9 @@ class MainWindow(QMainWindow):
         # Load paths from config
         left_path = self._cfg.get("panels", "left_path", default=str(Path.home()))
         right_path = self._cfg.get("panels", "right_path", default=str(Path.home()))
-        
-        self.left_panel = FilePanel(left_path, self)
-        self.right_panel = FilePanel(right_path, self)
+        self.left_panel = FilePanel(left_path, self, side="left")
+
+        self.right_panel = FilePanel(right_path, self, side="right")
         
         self.splitter.addWidget(self.left_panel)
         self.splitter.addWidget(self.right_panel)
@@ -2241,6 +2241,13 @@ class MainWindow(QMainWindow):
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.left_panel.current_model().refresh()
             self.right_panel.current_model().refresh()
+            # Apply column-width mode change immediately on the current views
+            # (refresh is async; re-fit using the entries already in memory so
+            # toggling auto-fit / fixed widths takes effect without a reload).
+            for panel in (self.left_panel, self.right_panel):
+                view = panel.current_view()
+                if view is not None and hasattr(view, "_apply_column_widths"):
+                    view._apply_column_widths()
 
     def cmd_About(self) -> None:
         dlg = AboutDialog(self)

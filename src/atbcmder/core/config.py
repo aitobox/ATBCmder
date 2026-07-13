@@ -44,6 +44,8 @@ _DEFAULTS: dict[str, Any] = {
         "columns_right": ["name", "size", "modified", "permissions"],
         "column_widths_left": {},
         "column_widths_right": {},
+        "auto_fit_columns": True,
+        "auto_fit_padding": 1.5,
         "sort_case_sensitive": False,
         "sort_natural": False,
         "sort_special": False,

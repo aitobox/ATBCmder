@@ -366,6 +366,28 @@ class TestFileViewPage:
         assert Config().get("view", "datetime_format_long") == "%d/%m/%Y"
         Config().set("view", "datetime_format_long", "%Y-%m-%d %H:%M:%S")
 
+    def test_auto_fit_load_save(self, qtbot):
+        from atbcmder.ui.options.page_fileview import FileViewPage
+        from atbcmder.core.config import Config
+        page = FileViewPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+        assert page._autofit_check.isChecked() is True
+        assert page._padding_spin.value() == 1.5
+        page._autofit_check.setChecked(False)
+        page._padding_spin.setValue(1.75)
+        page.save_settings()
+        assert Config().get("view", "auto_fit_columns") is False
+        assert Config().get("view", "auto_fit_padding") == 1.75
+        page2 = FileViewPage()
+        qtbot.addWidget(page2)
+        page2.load_settings()
+        assert page2._autofit_check.isChecked() is False
+        assert page2._padding_spin.value() == 1.75
+        Config().set("view", "auto_fit_columns", True)
+        Config().set("view", "auto_fit_padding", 1.5)
+        Config().save()
+
 
 class TestOptionsDialogIntegration:
     def test_all_pages_registered(self, qtbot):

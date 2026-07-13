@@ -438,6 +438,7 @@ class FilePanelTab(QWidget):
 
         self.model.path_changed.connect(self.path_changed.emit)
         self.model.cursor_restored.connect(self._on_cursor_restored)
+        self.model.flat_view_changed.connect(self._on_flat_view_changed)
 
         self.tree_view.path_selected.connect(self._on_tree_path_selected)
         self.model.path_changed.connect(self.tree_view.sync_to_path)
@@ -494,9 +495,16 @@ class FilePanelTab(QWidget):
 
     def set_flat_view(self, enabled: bool) -> None:
         self.model.set_flat_view(enabled)
+
+    def _on_flat_view_changed(self, enabled: bool) -> None:
+        """React to flat view toggling — update Path column visibility."""
         path_col = COL_IDX.get("path")
         if path_col is not None:
             self.table_view.setColumnHidden(path_col, not enabled)
+        # Keep the MainWindow's menu/toolbar action in sync.
+        window = self.window()
+        if hasattr(window, "_update_view_actions_state"):
+            window._update_view_actions_state()
 
     def _on_activated_entry(self, entry: FileEntry) -> None:
         if entry.is_dir:

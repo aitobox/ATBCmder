@@ -147,8 +147,8 @@ def test_flat_model_soft_cap(qtbot, tmp_path, monkeypatch):
     from atbcmder.core.fs_model import FileSystemModel
     _make_tree(tmp_path, n_files=60)
     model = FileSystemModel()
-    model.set_flat_view(True)
     model.navigate_to(str(tmp_path))
+    model.set_flat_view(True)
     # Override the soft cap AFTER _load_directory has read config (which
     # may have soft_cap=50000 from the on-disk config file) but before
     # the loader's batch/loaded signals are processed.
@@ -166,8 +166,8 @@ def test_flat_view_entries_have_absolute_path(qtbot, tmp_path):
     from atbcmder.core.fs_model import FileSystemModel
     _make_tree(tmp_path, n_files=20)
     model = FileSystemModel()
-    model.set_flat_view(True)
     model.navigate_to(str(tmp_path))
+    model.set_flat_view(True)
     qtbot.waitUntil(lambda: not model._loader.isRunning(), timeout=10000)
     for e in model.entries:
         assert os.path.isabs(e.path)

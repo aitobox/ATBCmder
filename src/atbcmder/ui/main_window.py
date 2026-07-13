@@ -1349,7 +1349,24 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def _build_image_list(self, filepath: str) -> tuple[list[str], int]:
-        """Build a list of image files in the same directory as *filepath*."""
+        """Build a list of image files for next/prev navigation.
+
+        In flat view, the list is built from the model's displayed entries
+        (which may span many subdirectories).  Otherwise it falls back to
+        scanning the file's parent directory on disk.
+        """
+        model = self.active_panel.current_model() if self.active_panel else None
+        if model and getattr(model, "_flat_view", False):
+            image_list = [e.path for e in model.entries
+                          if not e.is_dir and is_image_file(e.path)]
+            if not image_list:
+                return [filepath], 0
+            try:
+                idx = image_list.index(filepath)
+            except ValueError:
+                idx = 0
+            return image_list, idx
+        # Non-flat: scan the parent directory on disk.
         d = os.path.dirname(filepath)
         try:
             names = sorted(os.listdir(d))

@@ -481,6 +481,7 @@ class FileSystemModel(QAbstractTableModel):
     load_error = Signal(str)
     selection_changed = Signal(int, int)  # selected_count, total_count
     cursor_restored = Signal(int)         # new_row
+    flat_view_changed = Signal(bool)      # emitted whenever _flat_view toggles
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -732,6 +733,10 @@ class FileSystemModel(QAbstractTableModel):
             return
         if self._path == path:
             return
+        # Auto-exit flat view when navigating to a different directory.
+        if self._flat_view:
+            self._flat_view = False
+            self.flat_view_changed.emit(False)
         if push_history:
             self._nav_history.push(
                 path,
@@ -895,6 +900,7 @@ class FileSystemModel(QAbstractTableModel):
         if self._flat_view != val:
             self._flat_view = val
             self._is_navigation = True
+            self.flat_view_changed.emit(val)
             self.refresh()
 
     def set_thumbnail_mode(self, enabled: bool) -> None:

@@ -1096,7 +1096,7 @@ class FileSystemModel(QAbstractTableModel):
                 self.cursor_restored.emit(self._active_row)
         self.path_changed.emit(self._path)
         self._emit_selection_changed()
-        if os.path.isdir(self._path):
+        if os.path.isdir(self._path) and not self._flat_view:
             self._watcher.addPath(self._path)
         from .i18n import tr
         self.status_changed.emit(
@@ -1188,7 +1188,7 @@ class FileSystemModel(QAbstractTableModel):
             elif self._active_row >= len(self._entries):
                 self._active_row = max(len(self._entries) - 1, 0)
 
-        if os.path.isdir(self._path):
+        if os.path.isdir(self._path) and not self._flat_view:
             self._watcher.addPath(self._path)
         self._emit_selection_changed()
 
@@ -1196,6 +1196,10 @@ class FileSystemModel(QAbstractTableModel):
         self.load_error.emit(msg)
 
     def _on_dir_changed(self, path: str) -> None:
+        # Flat view is a point-in-time snapshot — don't auto-refresh on
+        # filesystem changes.  The user can manually refresh (Ctrl+R).
+        if self._flat_view:
+            return
         # Ignore watcher events if we are manually loading, sorting, or if the user is editing inline.
         if self._loading or self._is_editing:
             return

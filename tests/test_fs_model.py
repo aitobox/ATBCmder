@@ -145,15 +145,14 @@ def test_flat_model_streams_batches(qtbot, tmp_path):
 
 def test_flat_model_soft_cap(qtbot, tmp_path, monkeypatch):
     from atbcmder.core.fs_model import FileSystemModel
-    from atbcmder.core.config import Config, _DEFAULTS
-    monkeypatch.setitem(_DEFAULTS["flat_view"], "soft_cap", 50)
-    # Config is a singleton that deep-copied _DEFAULTS at first init;
-    # reload so the monkeypatched soft_cap takes effect.
-    Config().load()
     _make_tree(tmp_path, n_files=60)
     model = FileSystemModel()
     model.set_flat_view(True)
     model.navigate_to(str(tmp_path))
+    # Override the soft cap AFTER _load_directory has read config (which
+    # may have soft_cap=50000 from the on-disk config file) but before
+    # the loader's batch/loaded signals are processed.
+    model._flat_soft_cap = 50
     qtbot.waitUntil(lambda: not model._loader.isRunning() or model._flat_capped, timeout=8000)
     # Ensure _on_loaded has processed so entries reflect the cap.
     qtbot.waitUntil(lambda: not model._loader.isRunning(), timeout=8000)

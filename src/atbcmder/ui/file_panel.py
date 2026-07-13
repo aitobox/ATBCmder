@@ -62,6 +62,10 @@ class FileTableView(QTableView):
         self.setColumnWidth(3, 140)  # Modified
         self.setColumnWidth(4, 100)  # Permissions
         self.setColumnWidth(5, 100)  # Owner
+
+        # Hide the Path column by default; only shown in flat view.
+        if "path" in COL_IDX:
+            self.setColumnHidden(COL_IDX["path"], True)
         
         # Enable sorting
         self.setSortingEnabled(True)
@@ -473,6 +477,9 @@ class FilePanelTab(QWidget):
 
     def set_flat_view(self, enabled: bool) -> None:
         self.model.set_flat_view(enabled)
+        path_col = COL_IDX.get("path")
+        if path_col is not None:
+            self.table_view.setColumnHidden(path_col, not enabled)
 
     def _on_activated_entry(self, entry: FileEntry) -> None:
         if entry.is_dir:

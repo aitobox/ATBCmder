@@ -162,3 +162,19 @@ def test_file_panel_right_click_mouse_move(qtbot, tmp_path):
     # Context menu should NOT be shown
     assert not context_menu_called
 
+
+
+def test_path_column_hidden_by_default_shown_in_flat(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanelTab
+    from atbcmder.core.fs_model import COL_IDX
+    tab = FilePanelTab(str(tmp_path))
+    qtbot.addWidget(tab)
+    try:
+        col = COL_IDX["path"]
+        assert tab.table_view.isColumnHidden(col) is True
+        tab.set_flat_view(True)
+        assert tab.table_view.isColumnHidden(col) is False
+        tab.set_flat_view(False)
+        assert tab.table_view.isColumnHidden(col) is True
+    finally:
+        tab.model.shutdown()

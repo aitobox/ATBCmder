@@ -20,3 +20,11 @@ def test_parent_directory_entry_exists(qtbot):
     # Explicitly wait for the thread to finish to prevent QThread destroyed warning
     if model._loader:
         model._loader.wait()
+
+
+def test_flat_view_config_defaults():
+    from atbcmder.core.config import Config, _DEFAULTS
+    fv = _DEFAULTS["flat_view"]
+    assert fv["soft_cap"] == 50000
+    assert fv["batch_size"] == 400
+    assert fv["exclude_dirs"] == []

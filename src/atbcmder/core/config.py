@@ -364,6 +364,11 @@ _DEFAULTS: dict[str, Any] = {
         "position": "top",
         "action_on_double_click": "favorite_tabs",
     },
+    "flat_view": {
+        "exclude_dirs": [],
+        "soft_cap": 50000,
+        "batch_size": 400,
+    },
     "history_size": 50,
 }
 

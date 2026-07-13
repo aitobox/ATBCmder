@@ -46,3 +46,25 @@ def test_file_entry_rel_dir_default_empty():
     from atbcmder.core.fs_model import FileEntry
     fe = FileEntry.virtual("x.txt")
     assert fe.rel_dir == ""
+
+
+def test_path_column_metadata():
+    from atbcmder.core.fs_model import COLUMNS, COL_IDX, NUM_COLS, _col_names
+    assert COLUMNS["path"] == (6, "Path")
+    assert COL_IDX["path"] == 6
+    assert NUM_COLS == 7
+    assert "Path" in _col_names()
+
+
+def test_cell_text_path_returns_rel_dir(tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel, FileEntry, COL_IDX
+    from PySide6.QtCore import Qt
+    sub = tmp_path / "src" / "core"
+    sub.mkdir(parents=True)
+    f = sub / "x.py"
+    f.write_text("")
+    fe = FileEntry(filepath=str(f), root=str(tmp_path))
+    model = FileSystemModel()
+    model._entries = [fe]
+    idx = model.index(0, COL_IDX["path"])
+    assert model.data(idx, Qt.ItemDataRole.DisplayRole) == os.path.join("src", "core")

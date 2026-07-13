@@ -19,7 +19,7 @@ CONF_SECTION = "column_profiles"
 @dataclass
 class ColumnDef:
     """Definition of a single column in a custom column preset."""
-    column_type: str          # "name", "size", "modified", "ext", "owner", "attr", "custom"
+    column_type: str          # "name", "size", "modified", "ext", "owner", "attr", "path", "custom"
     title: str = ""          # column header text
     width: int = -1          # -1 = auto, >0 = fixed
     sort_direction: Literal["asc", "desc", "none"] = "none"

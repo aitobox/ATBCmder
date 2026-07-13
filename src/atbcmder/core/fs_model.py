@@ -35,6 +35,7 @@ COLUMNS = {
     "modified":    (3, "Modified"),
     "permissions": (4, "Permissions"),
     "owner":       (5, "Owner"),
+    "path":        (6, "Path"),
 }
 COL_IDX = {name: info[0] for name, info in COLUMNS.items()}
 _COL_KEYS = [info[1] for info in sorted(COLUMNS.values(), key=lambda x: x[0])]  # untranslated source keys
@@ -53,6 +54,7 @@ def _col_names() -> list[str]:
         tr("Modified"),
         tr("Permissions"),
         tr("Owner"),
+        tr("Path"),
     ]
 
 
@@ -1084,6 +1086,8 @@ class FileSystemModel(QAbstractTableModel):
                 return (prefix, e.perm_str)
             elif col == COL_IDX.get("owner", 5):
                 return (prefix, e.owner)
+            elif col == COL_IDX.get("path", 6):
+                return (prefix, e.rel_dir, e.name.lower())
             return (prefix, e.pinyin_full, e.name.lower())
 
         self._entries.sort(key=key, reverse=reverse)
@@ -1101,6 +1105,8 @@ class FileSystemModel(QAbstractTableModel):
             return entry.perm_str
         if col == COL_IDX.get("owner", 5):
             return entry.owner
+        if col == COL_IDX.get("path", 6):
+            return entry.rel_dir
         return ""
 
     def set_active_row(self, row: int) -> None:

@@ -41,6 +41,7 @@ PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_xxx.py -v
 
 ```
 ATBCmder/
+├── .doublecmd/          # The code of the replicated project
 ├── pyproject.toml       # Python packaging configuration
 ├── docs/                # Feature gap analysis and tasks
 ├── scripts/             # Ad-hoc dev scripts (patch_*, fix_*, build)
@@ -62,7 +63,8 @@ ATBCmder/
 
 ## Git Setup
 
-- Branch: `master`
+- Branch: `main`
+- The code folder of the replicated project: .doublecmd/
 - This repository contains only the pure Python/PySide6 implementation (separated from original Pascal code).
 - Source code is strictly managed under `src/atbcmder/`.
 - Recent commits: Migrated to dedicated `ATBCmder` repo, established standard `src/` layout.

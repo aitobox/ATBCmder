@@ -30,6 +30,7 @@ tools/extractdwrflnfo
 backup/
 *.bak
 lib/
+.doublecmd
 
 # Application bundle for Mac OS
 *.app/

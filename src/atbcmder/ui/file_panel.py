@@ -650,6 +650,15 @@ class FilePanel(QWidget):
         self.drive_layout.addWidget(self.drive_info_label)
         
         self.drive_layout.addStretch()
+
+        # Container for background operation progress indicators (rightmost).
+        self.bg_ops_container = QWidget(self)
+        bg_ops_layout = QHBoxLayout(self.bg_ops_container)
+        bg_ops_layout.setContentsMargins(4, 0, 4, 0)
+        bg_ops_layout.setSpacing(2)
+        self.bg_ops_container.setVisible(False)
+        self.drive_layout.addWidget(self.bg_ops_container)
+
         self.drive_container = QWidget(self)
         self.drive_container.setLayout(self.drive_layout)
         

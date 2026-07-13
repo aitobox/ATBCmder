@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout,
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
     QInputDialog, QMenu, QApplication, QFileDialog, QToolBar,
-    QToolButton, QWidgetAction, QSizePolicy
+    QToolButton, QWidgetAction, QSizePolicy, QProgressBar
 )
 
 from ..core.config import Config
@@ -47,6 +47,9 @@ from .split_link_dlg import SplitLinkDialog
 from .sync_dirs_dlg import SyncDirsDialog
 from .archive_dlg import ArchiveDialog
 from .diff_viewer import DiffViewerDialog
+from .copy_dialog import CopyDialog
+from .queue_viewer import QueueViewerDialog
+from ..core.transfer_queue import TransferTask, get_queue_manager
 
 # macOS-specific integrations (gracefully skipped on other platforms)
 try:
@@ -164,6 +167,8 @@ class MainWindow(QMainWindow):
         self._op_worker = None
         self._op_dialog = None
         self._active_workers = set()
+        # Background operations: list of dicts with worker, dialog, progress_btn, title
+        self._background_ops: list[dict] = []
 
         # Define Tab key shortcut for toggling panel focus
         self.act_toggle_focus = QAction(self)
@@ -239,6 +244,28 @@ class MainWindow(QMainWindow):
     def execute_command(self, cmd: str, event: QKeyEvent | None = None) -> None:
         info = self.command_registry.get_info(cmd)
         handler = info.handler if info else None
+        # If the command is a stub (no real handler), try the corresponding
+        # cmd_* method on MainWindow as a fallback.
+        if info and info.status == "stub":
+            method_name = "cmd_" + cmd[3:] if cmd.startswith("cm_") else None
+            if method_name:
+                method = getattr(self, method_name, None)
+                if callable(method):
+                    try:
+                        sig = inspect.signature(method)
+                        if len(sig.parameters) > 0 and event is not None:
+                            method(event)
+                        else:
+                            method()
+                        return
+                    except Exception:
+                        pass
+            # No matching method — silently ignore stubs.
+            return
+        # Handle "custom_command" — legacy fallback that maps to cm_View on F3.
+        if cmd == "custom_command":
+            self.cmd_View()
+            return
         if handler:
             import inspect
             try:
@@ -1053,6 +1080,12 @@ class MainWindow(QMainWindow):
         config_menu.addAction(act_options)
         add_act("cm_Options", act_options)
 
+        # Operations Panel — background transfer queue viewer
+        act_ops = QAction(tr("Background &Operations..."), self)
+        act_ops.triggered.connect(self.cmd_OperationsViewer)
+        config_menu.addAction(act_ops)
+        add_act("cm_OperationsPanel", act_ops)
+
         # 9. Help Menu
         help_menu = menubar.addMenu(tr("&Help"))
         act_contents = QAction(tr("&Contents"), self)
@@ -1835,47 +1868,257 @@ class MainWindow(QMainWindow):
         sources = self._get_selected_or_current_paths()
         if not sources:
             return
-            
+
         dest_dir = self._opposite_panel().current_model().current_path
-        self._execute_copy_move(sources, dest_dir, move)
+
+        # Show the full TC-style CopyDialog instead of a simple QInputDialog.
+        dlg = CopyDialog(sources, dest_dir, move=move, parent=self)
+        dlg.exec()
+        result = dlg.result
+        if not result.accepted or not result.dest_path:
+            return
+
+        dest_path = result.dest_path
+        opts = result.options
+
+        # Determine if this is a copy-and-rename: only when there's a single
+        # source AND the dest path is NOT an existing directory (and doesn't
+        # end with a path separator). If dest is an existing dir or ends with
+        # '/', treat it as a directory copy, not a rename.
+        if len(sources) == 1 and not dest_path.endswith(os.sep):
+            src_name = os.path.basename(sources[0])
+            dest_name = os.path.basename(dest_path)
+            dest_is_dir = os.path.isdir(dest_path)
+            if dest_name and dest_name != src_name and not dest_is_dir:
+                # dest_path is a full file path (rename target) — copy to the
+                # parent dir first, then rename.
+                dest_dir_resolved = os.path.dirname(dest_path)
+                if not dest_dir_resolved:
+                    dest_dir_resolved = dest_dir
+                self._execute_copy_move(sources, dest_dir_resolved, move, opts,
+                                         rename_to=dest_name)
+                return
+
+        if result.queue_index is not None:
+            # Add to background transfer queue.
+            self._enqueue_copy_move(sources, dest_path, move, opts, result.queue_index)
+        else:
+            # Foreground execution (Start button).
+            self._execute_copy_move(sources, dest_path, move, opts)
+
+    def _enqueue_copy_move(
+        self,
+        sources: list[str],
+        dest: str,
+        move: bool,
+        opts,
+        queue_index: int,
+    ) -> None:
+        """Add a copy/move task to the background transfer queue."""
+        title = tr("Move") if move else tr("Copy")
+        task = TransferTask(
+            sources=sources,
+            dest=dest,
+            move=move,
+            options=opts,
+            title=title,
+        )
+        get_queue_manager().enqueue(task, queue_index)
 
     def _start_copy_move_worker(self, worker: CopyMoveWorker, title: str) -> None:
         self._op_dialog = FileOpProgressDialog(title, self)
         self._op_dialog.enable_detailed_metrics(True)
         self._op_worker = worker
-        
+        self._op_dialog_title = title
+
         self._op_worker.progress_detailed.connect(self._op_dialog.update_progress_detailed)
         self._op_worker.conflict_detected.connect(self._on_conflict_detected)
         self._op_worker.finished.connect(self._on_operation_finished)
         self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
         self._op_dialog.pause_requested.connect(self._op_worker.pause)
         self._op_dialog.resume_requested.connect(self._op_worker.resume)
-        self._op_dialog.background_requested.connect(self._op_dialog.accept)
-        
+        self._op_dialog.background_requested.connect(self._on_background_requested)
+
         self._active_workers.add(worker)
         self._op_worker.start()
         self._op_dialog.exec()
 
-    def _execute_copy_move(self, sources: list[str], dest_dir: str, move: bool) -> None:
-        op_name = tr("Move") if move else tr("Copy")
+    def _on_background_requested(self) -> None:
+        """Hide the progress dialog but keep the worker running in background.
 
-        dest_path, ok = QInputDialog.getText(
-            self, tr("%s Files") % op_name,
-            tr("%s %d item(s) to:") % (op_name, len(sources)),
-            QLineEdit.EchoMode.Normal,
-            dest_dir
-        )
-        if not ok or not dest_path:
+        Add a small progress indicator button to the toolbar rightmost position
+        so the user can click it to restore the full progress dialog.
+        """
+        if not self._op_dialog or not self._op_worker:
             return
 
-        is_vfs = any(s.startswith("vfs://") for s in sources) or dest_path.startswith("vfs://")
+        worker = self._op_worker
+        dialog = self._op_dialog
+        title = getattr(self, '_op_dialog_title', tr("Copy"))
+
+        # Disconnect the dialog's signals so closing it doesn't affect the worker
+        try:
+            dialog.cancel_requested.disconnect()
+            dialog.pause_requested.disconnect()
+            dialog.resume_requested.disconnect()
+        except (TypeError, RuntimeError):
+            pass
+
+        # Hide the dialog
+        dialog.accept()
+
+        # Create a background progress indicator in the toolbar
+        self._add_background_indicator(worker, dialog, title)
+
+    def _add_background_indicator(self, worker, dialog, title: str) -> None:
+        """Add a small progress button to the right panel's drive bar for a backgrounded operation."""
+        container = QWidget(self.right_panel)
+        container_layout = QHBoxLayout(container)
+        container_layout.setContentsMargins(2, 0, 2, 0)
+        container_layout.setSpacing(4)
+
+        btn = QToolButton(container)
+        btn.setText(f"{title}  0%")
+        btn.setToolTip(title)
+        btn.setAutoRaise(True)
+        btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        mini_bar = QProgressBar(container)
+        mini_bar.setFixedWidth(50)
+        mini_bar.setFixedHeight(12)
+        mini_bar.setRange(0, 100)
+        mini_bar.setValue(0)
+        mini_bar.setTextVisible(False)
+
+        container_layout.addWidget(btn)
+        container_layout.addWidget(mini_bar)
+
+        # Add to the right panel's bg_ops_container (rightmost in drive bar)
+        bg_parent = self.right_panel.bg_ops_container
+        bg_parent.layout().addWidget(container)
+        bg_parent.setVisible(True)
+
+        # Track the backgrounded operation
+        bg_entry = {
+            "worker": worker,
+            "dialog": dialog,
+            "title": title,
+            "container": container,
+            "button": btn,
+            "progress_bar": mini_bar,
+        }
+        self._background_ops.append(bg_entry)
+
+        # Connect worker progress to update the mini bar and tooltip
+        worker.progress_detailed.connect(
+            lambda name, bd, bt, fd, ft, spd, eta, e=bg_entry: self._update_bg_progress(e, name, bd, bt)
+        )
+
+        # Click the button to restore the dialog
+        btn.clicked.connect(lambda checked, e=bg_entry: self._restore_bg_dialog(e))
+
+    def _update_bg_progress(self, entry: dict, current_file: str, bytes_done: float, bytes_total: float) -> None:
+        """Update the mini progress bar and tooltip for a backgrounded operation."""
+        if entry.get("_dead"):
+            return
+        if bytes_total > 0:
+            pct = min(100, int((bytes_done / bytes_total) * 100))
+        else:
+            pct = 0
+        bar = entry.get("progress_bar")
+        btn = entry.get("button")
+        try:
+            if bar:
+                bar.setValue(pct)
+            if btn:
+                btn.setText(f"{entry['title']}  {pct}%")
+                btn.setToolTip(f"{entry['title']}: {current_file}")
+        except RuntimeError:
+            # C++ widget already deleted — mark entry as dead to skip future updates.
+            entry["_dead"] = True
+
+    def _restore_bg_dialog(self, entry: dict) -> None:
+        """Restore the full progress dialog for a backgrounded operation."""
+        worker = entry.get("worker")
+        dialog = entry.get("dialog")
+        if not worker or not dialog:
+            return
+
+        # Re-connect dialog control signals
+        try:
+            dialog.cancel_requested.connect(worker.cancel)
+            dialog.pause_requested.connect(worker.pause)
+            dialog.resume_requested.connect(worker.resume)
+        except (TypeError, RuntimeError):
+            pass
+
+        # Remove the indicator from the toolbar
+        self._remove_bg_indicator(entry)
+
+        # Re-show the dialog
+        if not dialog.isVisible():
+            dialog.show()
+            dialog.raise_()
+            dialog.activateWindow()
+
+    def _remove_bg_indicator(self, entry: dict) -> None:
+        """Remove a background indicator from the right panel's drive bar."""
+        # Mark as dead so the progress lambda stops touching deleted widgets.
+        entry["_dead"] = True
+
+        # Disconnect the progress signal to prevent late callbacks.
+        worker = entry.get("worker")
+        if worker is not None:
+            try:
+                worker.progress_detailed.disconnect()
+            except (TypeError, RuntimeError):
+                pass
+
+        container = entry.get("container")
+        if container:
+            bg_parent = self.right_panel.bg_ops_container
+            bg_parent.layout().removeWidget(container)
+            container.deleteLater()
+
+        if entry in self._background_ops:
+            self._background_ops.remove(entry)
+
+        # Hide the container if no more background ops
+        if not self._background_ops:
+            self.right_panel.bg_ops_container.setVisible(False)
+
+    def _execute_copy_move(
+        self,
+        sources: list[str],
+        dest_dir: str,
+        move: bool,
+        opts=None,
+        rename_to: str = "",
+    ) -> None:
+        op_name = tr("Move") if move else tr("Copy")
+
+        is_vfs = any(s.startswith("vfs://") for s in sources) or dest_dir.startswith("vfs://")
         if is_vfs:
             from ..vfs.network_transfer import NetworkTransferWorker
-            worker = NetworkTransferWorker(sources, dest_path, move=move, overwrite=True)
+            worker = NetworkTransferWorker(sources, dest_dir, move=move, options=opts)
         else:
-            worker = CopyMoveWorker(sources, dest_path, move=move, overwrite=True)
-            
+            worker = CopyMoveWorker(sources, dest_dir, move=move, options=opts)
+
         self._start_copy_move_worker(worker, tr("%s Progress") % op_name)
+
+        # Handle copy-and-rename: after foreground copy completes, rename the file.
+        if rename_to and len(sources) == 1 and not move:
+            src_name = os.path.basename(sources[0])
+            copied_path = os.path.join(dest_dir, src_name)
+            renamed_path = os.path.join(dest_dir, rename_to)
+            if os.path.exists(copied_path) and not os.path.exists(renamed_path):
+                try:
+                    os.rename(copied_path, renamed_path)
+                except OSError:
+                    pass
+
+    def cmd_OperationsPanel(self) -> None:
+        """Show the background operations queue viewer dialog (alias for cmd_OperationsViewer)."""
+        self.cmd_OperationsViewer()
 
     def cmd_Delete(self) -> None:
         sources = self._get_selected_or_current_paths()
@@ -1908,12 +2151,20 @@ class MainWindow(QMainWindow):
         worker = self.sender()
         if worker in getattr(self, '_active_workers', set()):
             self._active_workers.discard(worker)
-            
+
+        # Clean up any background indicator for this worker
+        for entry in list(self._background_ops):
+            if entry.get("worker") is worker:
+                self._remove_bg_indicator(entry)
+                break
+
         if self._op_dialog and worker == self._op_worker:
             self._op_dialog.accept()
+            self._op_worker = None
+            self._op_dialog = None
         if not success and message != "Cancelled":
             QMessageBox.critical(self, tr("Operation Failed"), message)
-        
+
         self.left_panel.current_model().refresh()
         self.right_panel.current_model().refresh()
 
@@ -2856,25 +3107,8 @@ originally written in Pascal (Lazarus/FPC).</p>
         from PySide6.QtGui import QDesktopServices
         QDesktopServices.openUrl(QUrl("https://cmder.aitobox.com"))
     def cmd_OperationsViewer(self) -> None:
-        """Show background file operations viewer dialog."""
-        from PySide6.QtWidgets import QDialog, QDialogButtonBox, QTableWidget, QTableWidgetItem, QVBoxLayout
-        dlg = QDialog(self)
-        dlg.setWindowTitle(tr("Operations Viewer"))
-        layout = QVBoxLayout(dlg)
-        table = QTableWidget(0, 3, dlg)
-        table.setHorizontalHeaderLabels([tr("Operation"), tr("Status"), tr("Details")])
-        workers = getattr(self, "_file_op_workers", [])
-        for worker in workers:
-            row = table.rowCount()
-            table.insertRow(row)
-            table.setItem(row, 0, QTableWidgetItem(getattr(worker, "op_type", "unknown")))
-            table.setItem(row, 1, QTableWidgetItem(getattr(worker, "status", "running")))
-            table.setItem(row, 2, QTableWidgetItem(getattr(worker, "source", "")))
-        table.resizeColumnsToContents()
-        layout.addWidget(table)
-        btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
-        btn_box.rejected.connect(dlg.reject)
-        layout.addWidget(btn_box)
+        """Show background file operations queue viewer dialog."""
+        dlg = QueueViewerDialog(self)
         dlg.exec()
     def cmd_DebugShowCommandParameters(self) -> None:
         """Debug: show current command parameters and methods."""
@@ -3514,28 +3748,98 @@ originally written in Pascal (Lazarus/FPC).</p>
         except Exception as e:
             QMessageBox.critical(self, tr("Error Running Command"), str(e))
 
+    def _has_active_operations(self) -> bool:
+        """Return True if there are running copy/move/delete/wipe workers."""
+        if self._op_worker is not None and self._op_worker.isRunning():
+            return True
+        for entry in self._background_ops:
+            w = entry.get("worker")
+            if w is not None and w.isRunning():
+                return True
+        if self._active_workers:
+            for w in self._active_workers:
+                if w.isRunning():
+                    return True
+        return False
+
+    def _cancel_all_operations(self) -> None:
+        """Cancel all active file operation workers and wait briefly for cleanup."""
+        # Cancel foreground worker
+        if self._op_worker is not None and self._op_worker.isRunning():
+            self._op_worker.cancel()
+
+        # Cancel backgrounded workers
+        for entry in self._background_ops:
+            w = entry.get("worker")
+            if w is not None and w.isRunning():
+                w.cancel()
+
+        # Cancel any other tracked workers
+        for w in self._active_workers:
+            if hasattr(w, 'cancel') and w.isRunning():
+                w.cancel()
+
+        # Wait up to 3 seconds for workers to finish
+        deadline_ms = 3000
+        elapsed = 0
+        while elapsed < deadline_ms:
+            still_running = False
+            if self._op_worker is not None and self._op_worker.isRunning():
+                still_running = True
+            for entry in self._background_ops:
+                w = entry.get("worker")
+                if w is not None and w.isRunning():
+                    still_running = True
+                    break
+            if not still_running:
+                break
+            QApplication.processEvents()
+            import time as _time
+            _time.sleep(0.1)
+            elapsed += 100
+
     def closeEvent(self, event) -> None:
+        # Check for active file operations before closing
+        if self._has_active_operations():
+            count = len(self._background_ops) + (1 if (self._op_worker and self._op_worker.isRunning()) else 0)
+            msg = QMessageBox(self)
+            msg.setWindowTitle(tr("Confirm Exit"))
+            msg.setIcon(QMessageBox.Icon.Question)
+            msg.setText(
+                tr("There are %d file operation(s) still in progress.\n\n"
+                   "Are you sure you want to interrupt and exit?") % count
+            )
+            msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+            msg.setDefaultButton(QMessageBox.StandardButton.No)
+            for btn in msg.buttons():
+                btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            if msg.exec() != QMessageBox.StandardButton.Yes:
+                event.ignore()
+                return
+            # User confirmed — cancel all operations and do cleanup
+            self._cancel_all_operations()
+
         self._cfg.set("panels", "left_path", self.left_panel.current_model().current_path)
         self._cfg.set("panels", "right_path", self.right_panel.current_model().current_path)
-        
+
         self._cfg.set("window", "width", self.width())
         self._cfg.set("window", "height", self.height())
         self._cfg.set("window", "maximized", self.isMaximized())
-        
+
         sizes = self.splitter.sizes()
         if sum(sizes) > 0:
             ratio = sizes[0] / sum(sizes)
             self._cfg.set("window", "splitter_ratio", ratio)
-            
+
         self._cfg.save()
         try:
             QApplication.instance().focusChanged.disconnect(self._on_focus_changed)
         except (TypeError, RuntimeError):
             pass
-            
+
         for panel in (self.left_panel, self.right_panel):
             for tab in panel.tabs:
                 if getattr(tab, "model", None):
                     tab.model.shutdown()
-                    
+
         super().closeEvent(event)

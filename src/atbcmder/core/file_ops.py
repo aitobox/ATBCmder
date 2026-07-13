@@ -6,12 +6,14 @@ from __future__ import annotations
 
 import os
 import shutil
+import stat
 import time
 from pathlib import Path
 from typing import Callable, Optional
 
 from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
 from atbcmder.core.config import Config
+from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target
 
 
 class FileOpResult:
@@ -26,7 +28,7 @@ class CopyMoveWorker(QThread):
     """Background worker for copy/move operations."""
 
     progress = Signal(str, int, int)   # current_file, done, total (for compatibility)
-    progress_detailed = Signal(str, int, int, int, int, float, float)  # name, bytes_done, bytes_total, files_done, files_total, speed_bps, eta_seconds
+    progress_detailed = Signal(str, float, float, int, int, float, float)  # name, bytes_done, bytes_total, files_done, files_total, speed_bps, eta_seconds
     finished = Signal(bool, str)       # success, message
     conflict_detected = Signal(str, str)
 
@@ -36,6 +38,7 @@ class CopyMoveWorker(QThread):
         dest_dir: str,
         move: bool = False,
         overwrite: bool = False,
+        options: CopyOptions | None = None,
     ) -> None:
         super().__init__()
         self._sources = sources
@@ -43,7 +46,7 @@ class CopyMoveWorker(QThread):
         self._move = move
         self._overwrite = overwrite
         self._cancelled = False
-        
+
         self._paused = False
         self._pause_mutex = QMutex()
         self._pause_cond = QWaitCondition()
@@ -51,9 +54,20 @@ class CopyMoveWorker(QThread):
         self._mutex = QMutex()
         self._wait_cond = QWaitCondition()
         self._resolution = None
-        
+
         # Read buffer size from config
         self._buffer_size = Config().get("operations", "copy_buffer_size", default=524288)
+
+        # Advanced copy options from CopyDialog. When None, use defaults.
+        # If legacy `overwrite=True` is passed without options, map it to
+        # conflict_file=OVERWRITE for backward compatibility.
+        # Also honor legacy `confirm_overwrite=False` config when no options given.
+        self._options = options if options is not None else CopyOptions()
+        if overwrite and options is None:
+            self._options.conflict_file = ConflictMode.OVERWRITE
+        elif options is None:
+            if not Config().get("operations", "confirm_overwrite", default=True):
+                self._options.conflict_file = ConflictMode.OVERWRITE
 
     def resolve_conflict(self, resolution: str) -> None:
         self._mutex.lock()
@@ -154,8 +168,19 @@ class CopyMoveWorker(QThread):
     def _copy_file_chunked(self, src: str, dest: str) -> None:
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         bytes_this_file = 0
+
+        # Pre-allocate space if requested (reduces fragmentation on modern FS).
+        reserve_space = self._options.reserve_space
         with open(src, "rb") as fsrc:
             with open(dest, "wb") as fdst:
+                # Reserve space via ftruncate before writing (best-effort).
+                if reserve_space:
+                    try:
+                        src_size = os.fstat(fsrc.fileno()).st_size
+                        if src_size > 0:
+                            fdst.truncate(src_size)
+                    except OSError:
+                        pass
                 while True:
                     if self._check_pause_and_cancel():
                         fdst.close()
@@ -175,19 +200,58 @@ class CopyMoveWorker(QThread):
                     bytes_this_file += len(chunk)
                     self._emit_detailed_progress(src)
 
+        # Preserve POSIX metadata (mode, times, flags) via copystat — but only
+        # when copy_date_time is True. If False, we still copy mode but reset times.
         try:
             shutil.copystat(src, dest)
         except OSError:
             pass
+        if not self._options.copy_date_time:
+            try:
+                now = time.time()
+                os.utime(dest, (now, now))
+            except OSError:
+                pass
+
+        # Copy macOS extended attributes (Finder tags, comments, quarantine, etc.)
+        if self._options.copy_attributes:
+            try:
+                from atbcmder.platform.macos_xattr import copy_xattrs
+                copy_xattrs(src, dest)
+            except Exception:
+                pass
+
+        # Copy ownership (UID/GID) — usually requires root; silently skip on failure.
+        if self._options.copy_ownership:
+            try:
+                st = os.stat(src)
+                os.chown(dest, st.st_uid, st.st_gid)
+            except (OSError, PermissionError):
+                pass
+
+        # Drop readonly flag on the destination if requested.
+        if self._options.drop_readonly:
+            try:
+                mode = os.stat(dest).st_mode
+                os.chmod(dest, mode | stat.S_IWUSR)
+            except OSError:
+                pass
 
     def _copy_or_move_recursive(self, src: str, dest: str, is_move: bool) -> None:
         if self._check_pause_and_cancel():
             return
 
-        if os.path.islink(src):
+        # follow_links: True = copy the real target file/dir; False/None = preserve link.
+        follow = self._options.follow_links is True
+
+        if os.path.islink(src) and not follow:
+            # Preserve the symlink itself.
             link_target = os.readlink(src)
             if os.path.exists(dest) or os.path.islink(dest):
-                os.unlink(dest)
+                if os.path.isdir(dest) and not os.path.islink(dest):
+                    shutil.rmtree(dest)
+                else:
+                    os.unlink(dest)
             os.symlink(link_target, dest)
             if not self._cancelled:
                 self._files_copied += 1
@@ -199,8 +263,26 @@ class CopyMoveWorker(QThread):
                 if is_move:
                     os.unlink(src)
 
+        elif os.path.islink(src) and follow:
+            # Follow the link: copy the real target file/dir content.
+            real_src = os.path.realpath(src)
+            if os.path.isdir(real_src):
+                self._copy_or_move_recursive(real_src, dest, is_move)
+            else:
+                self._copy_file_chunked(real_src, dest)
+                if not self._cancelled:
+                    self._files_copied += 1
+                    self._emit_detailed_progress(real_src)
+                    if is_move:
+                        try:
+                            os.unlink(src)
+                        except OSError:
+                            pass
+
         elif os.path.isdir(src):
-            os.makedirs(dest, exist_ok=True)
+            # Directory: create only if not excluding empty dirs (lazy creation).
+            if not self._options.exclude_empty_dirs:
+                os.makedirs(dest, exist_ok=True)
             for entry in os.scandir(src):
                 if self._check_pause_and_cancel():
                     return
@@ -223,6 +305,78 @@ class CopyMoveWorker(QThread):
                     except OSError:
                         pass
 
+    def _collect_verify_pairs(self, sources: list[str], dest_dir: str) -> list[tuple[str, str]]:
+        """Collect (src, dest) pairs for regular files that were copied."""
+        pairs: list[tuple[str, str]] = []
+        for src in sources:
+            name = os.path.basename(src)
+            dest = os.path.join(dest_dir, name)
+            if os.path.isdir(src) and not os.path.islink(src):
+                for root, dirs, files in os.walk(src):
+                    rel = os.path.relpath(root, src)
+                    dest_root = os.path.join(dest, rel) if rel != "." else dest
+                    for f in files:
+                        src_f = os.path.join(root, f)
+                        dest_f = os.path.join(dest_root, f)
+                        if not os.path.islink(src_f) and os.path.exists(dest_f) and not os.path.islink(dest_f):
+                            pairs.append((src_f, dest_f))
+            elif not os.path.islink(src) and os.path.exists(dest) and not os.path.islink(dest):
+                pairs.append((src, dest))
+        return pairs
+
+    def _verify_pairs(self, pairs: list[tuple[str, str]]) -> tuple[bool, str]:
+        """Verify copied files by checksum. Returns (success, message)."""
+        import hashlib
+        import zlib
+
+        algo = self._options.verify_algorithm.lower()
+        chunk_size = 65536
+        mismatches: list[str] = []
+
+        for i, (src, dest) in enumerate(pairs):
+            if self._cancelled:
+                return False, "Cancelled"
+            label = os.path.basename(src)
+
+            def _hash_file(path: str) -> str | None:
+                try:
+                    if algo == "crc32":
+                        crc = 0
+                        with open(path, "rb") as f:
+                            while True:
+                                if self._cancelled:
+                                    return None
+                                chunk = f.read(chunk_size)
+                                if not chunk:
+                                    break
+                                crc = zlib.crc32(chunk, crc)
+                        return f"{crc & 0xFFFFFFFF:08x}"
+                    else:
+                        h = getattr(hashlib, algo)()
+                        with open(path, "rb") as f:
+                            while True:
+                                if self._cancelled:
+                                    return None
+                                chunk = f.read(chunk_size)
+                                if not chunk:
+                                    break
+                                h.update(chunk)
+                        return h.hexdigest()
+                except OSError:
+                    return None
+
+            src_hash = _hash_file(src)
+            dest_hash = _hash_file(dest)
+            if src_hash is not None and dest_hash is not None and src_hash != dest_hash:
+                mismatches.append(label)
+
+        if mismatches:
+            msg = "Verify failed: " + ", ".join(mismatches[:20])
+            if len(mismatches) > 20:
+                msg += f" ... and {len(mismatches) - 20} more"
+            return False, msg
+        return True, f"Verified {len(pairs)} file pair(s)"
+
     def run(self) -> None:
         self._paused = False
         self._bytes_copied = 0
@@ -233,7 +387,23 @@ class CopyMoveWorker(QThread):
         self._total_files, self._total_bytes = self._scan_sources(self._sources)
         errors: list[str] = []
 
-        always_overwrite = self._overwrite or not Config().get("operations", "confirm_overwrite", default=True)
+        # Check free space before starting (if enabled).
+        if self._options.check_free_space and self._total_bytes > 0:
+            try:
+                disk = shutil.disk_usage(self._dest_dir)
+                if disk.free < self._total_bytes:
+                    self.finished.emit(
+                        False,
+                        f"Insufficient space: need {self._total_bytes} bytes, "
+                        f"have {disk.free} bytes",
+                    )
+                    return
+            except OSError:
+                pass  # Can't check (e.g. VFS path) — proceed without check.
+
+        # Conflict mode from options. Legacy overwrite=True was mapped in __init__.
+        conflict_file = self._options.conflict_file
+        always_overwrite = conflict_file == ConflictMode.OVERWRITE
         always_skip = False
 
         for src in self._sources:
@@ -246,12 +416,34 @@ class CopyMoveWorker(QThread):
 
             try:
                 resolution = None
-                if os.path.exists(dest):
+                if os.path.exists(dest) or os.path.islink(dest):
                     if always_overwrite:
                         resolution = "overwrite"
                     elif always_skip:
                         resolution = "skip"
+                    elif conflict_file == ConflictMode.SKIP:
+                        resolution = "skip"
+                    elif conflict_file == ConflictMode.OVERWRITE_OLDER:
+                        # Overwrite only if source is newer than destination.
+                        try:
+                            src_mtime = os.path.getmtime(src)
+                            dest_mtime = os.path.getmtime(dest)
+                            resolution = "overwrite" if src_mtime > dest_mtime else "skip"
+                        except OSError:
+                            resolution = "overwrite"  # Can't compare — default to overwrite.
+                    elif conflict_file == ConflictMode.RENAME_COPIED:
+                        # Rename the new copy to name (1).ext — don't touch existing dest.
+                        dest = auto_rename_target(dest)
+                        resolution = None  # No conflict — new name is unique.
+                    elif conflict_file == ConflictMode.AUTO_RENAME_TARGET:
+                        # Rename the existing target to name (1).ext, then copy with original name.
+                        try:
+                            os.rename(dest, auto_rename_target(dest))
+                        except OSError:
+                            pass
+                        resolution = None  # Original name slot is now free.
                     else:
+                        # ASK mode: emit conflict_detected and wait for UI resolution.
                         self._mutex.lock()
                         self._resolution = None
                         self._mutex.unlock()
@@ -276,6 +468,15 @@ class CopyMoveWorker(QThread):
                         elif resolution == "skip_all":
                             always_skip = True
                             resolution = "skip"
+                        elif resolution == "rename_copied":
+                            dest = auto_rename_target(dest)
+                            resolution = None
+                        elif resolution == "auto_rename":
+                            try:
+                                os.rename(dest, auto_rename_target(dest))
+                            except OSError:
+                                pass
+                            resolution = None
 
                 if resolution == "skip":
                     skipped_files, skipped_bytes = self._scan_sources([src])
@@ -283,10 +484,13 @@ class CopyMoveWorker(QThread):
                     self._bytes_copied += skipped_bytes
                     continue
                 elif resolution == "overwrite":
-                    if os.path.isdir(dest):
+                    if os.path.isdir(dest) and not os.path.islink(dest):
                         shutil.rmtree(dest)
                     else:
-                        os.unlink(dest)
+                        try:
+                            os.unlink(dest)
+                        except OSError:
+                            pass
 
                 if self._move:
                     try:
@@ -307,6 +511,15 @@ class CopyMoveWorker(QThread):
         if self._cancelled:
             self.finished.emit(False, "Cancelled")
             return
+
+        # Post-copy verification phase.
+        if self._options.verify and not errors:
+            pairs = self._collect_verify_pairs(self._sources, self._dest_dir)
+            if pairs:
+                ok, msg = self._verify_pairs(pairs)
+                if not ok and msg != "Cancelled":
+                    self.finished.emit(False, msg)
+                    return
 
         if errors:
             msg = "\n".join(errors[:10])

@@ -141,8 +141,8 @@ class FileOpProgressDialog(QDialog):
     def update_progress_detailed(
         self,
         current_file: str,
-        bytes_done: int,
-        bytes_total: int,
+        bytes_done: float,
+        bytes_total: float,
         files_done: int,
         files_total: int,
         speed_bps: float,
@@ -219,53 +219,75 @@ from atbcmder.ui.options.options_dialog import OptionsDialog
 class OverwriteDialog(QDialog):
     """
     Dialog displaying options for handling file overwrite conflicts.
+    Shows size and date comparison between source and destination.
     """
     def __init__(self, src: str, dest: str, parent=None) -> None:
         super().__init__(parent)
         self._src = src
         self._dest = dest
         self.setWindowTitle(tr("Confirm File Overwrite"))
-        self.setMinimumWidth(500)
+        self.setMinimumWidth(520)
         self.resolution = "cancel"
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(15)
+        layout.setSpacing(12)
         layout.setContentsMargins(15, 15, 15, 15)
 
-        # Message with nice styling
+        # Message with size/date comparison.
         self.msg_label = QLabel(self._build_msg_text(), self)
         self.msg_label.setWordWrap(True)
         layout.addWidget(self.msg_label)
 
-        # Buttons layout
+        # Buttons layout.
         btn_layout = QHBoxLayout()
-        btn_layout.setSpacing(8)
+        btn_layout.setSpacing(6)
 
         self.btn_overwrite = QPushButton(tr("Overwrite"), self)
         self.btn_overwrite_all = QPushButton(tr("Overwrite All"), self)
         self.btn_skip = QPushButton(tr("Skip"), self)
         self.btn_skip_all = QPushButton(tr("Skip All"), self)
+        self.btn_rename = QPushButton(tr("Rename"), self)
+        self.btn_auto_rename = QPushButton(tr("Auto-rename"), self)
         self.btn_cancel = QPushButton(tr("Cancel"), self)
 
         self.btn_overwrite.clicked.connect(lambda: self._resolve("overwrite"))
         self.btn_overwrite_all.clicked.connect(lambda: self._resolve("overwrite_all"))
         self.btn_skip.clicked.connect(lambda: self._resolve("skip"))
         self.btn_skip_all.clicked.connect(lambda: self._resolve("skip_all"))
+        self.btn_rename.clicked.connect(lambda: self._resolve("rename_copied"))
+        self.btn_auto_rename.clicked.connect(lambda: self._resolve("auto_rename"))
         self.btn_cancel.clicked.connect(lambda: self._resolve("cancel"))
 
-        btn_layout.addWidget(self.btn_overwrite)
-        btn_layout.addWidget(self.btn_overwrite_all)
-        btn_layout.addWidget(self.btn_skip)
-        btn_layout.addWidget(self.btn_skip_all)
-        btn_layout.addWidget(self.btn_cancel)
+        for btn in [self.btn_overwrite, self.btn_overwrite_all, self.btn_skip,
+                     self.btn_skip_all, self.btn_rename, self.btn_auto_rename,
+                     self.btn_cancel]:
+            btn_layout.addWidget(btn)
 
         layout.addLayout(btn_layout)
 
     def _build_msg_text(self) -> str:
+        """Build the comparison message with size and date info."""
+        import os
+        import time as _time
+
+        def _file_info(path: str) -> str:
+            try:
+                st = os.stat(path)
+                size = st.st_size
+                mtime = _time.strftime("%Y-%m-%d %H:%M", _time.localtime(st.st_mtime))
+                return f"{size:,} bytes, {mtime}"
+            except OSError:
+                return tr("(unknown)")
+
+        src_info = _file_info(self._src)
+        dest_info = _file_info(self._dest)
+
         return (
             tr("<b>File already exists at the destination.</b><br><br>")
             + tr("<b>Source:</b> %s<br>") % self._src
-            + tr("<b>Destination:</b> %s<br><br>") % self._dest
+            + tr("<b>Source info:</b> %s<br><br>") % src_info
+            + tr("<b>Destination:</b> %s<br>") % self._dest
+            + tr("<b>Destination info:</b> %s<br><br>") % dest_info
             + tr("Would you like to overwrite it?")
         )
 
@@ -276,6 +298,8 @@ class OverwriteDialog(QDialog):
         self.btn_overwrite_all.setText(tr("Overwrite All"))
         self.btn_skip.setText(tr("Skip"))
         self.btn_skip_all.setText(tr("Skip All"))
+        self.btn_rename.setText(tr("Rename"))
+        self.btn_auto_rename.setText(tr("Auto-rename"))
         self.btn_cancel.setText(tr("Cancel"))
 
     def _resolve(self, resolution: str) -> None:

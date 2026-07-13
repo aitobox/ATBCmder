@@ -14,6 +14,7 @@ from .page_plugins import PluginsPage
 from .page_tabs import TabsPage
 from .page_fileview import FileViewPage
 from .page_toolbar import ToolbarOptionsPage
+from .page_operations import OperationsPage
 from ...core.i18n import tr
 
 
@@ -58,6 +59,7 @@ class OptionsDialog(QDialog):
         self._add_page(PluginsPage())
         self._add_page(TabsPage())
         self._add_page(ToolbarOptionsPage(self))
+        self._add_page(OperationsPage())
 
         self._list.currentRowChanged.connect(self._stacked.setCurrentIndex)
         self._list.setCurrentRow(0)

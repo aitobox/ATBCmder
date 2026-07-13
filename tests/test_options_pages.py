@@ -394,4 +394,4 @@ class TestOptionsDialogIntegration:
         from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
-        assert len(dlg._pages) == 12
+        assert len(dlg._pages) == 13

@@ -5,13 +5,14 @@ import tempfile
 from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
 
 from atbcmder.core.config import Config
+from atbcmder.core.copy_options import CopyOptions, ConflictMode
 from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
 
 
 class NetworkTransferWorker(QThread):
     progress = Signal(str, int, int)
-    progress_detailed = Signal(str, int, int, int, int, float, float)
+    progress_detailed = Signal(str, float, float, int, int, float, float)
     finished = Signal(bool, str)
     conflict_detected = Signal(str, str)
 
@@ -21,6 +22,7 @@ class NetworkTransferWorker(QThread):
         dest_dir: str,
         move: bool = False,
         overwrite: bool = False,
+        options: CopyOptions | None = None,
     ) -> None:
         super().__init__()
         self._sources = sources
@@ -28,7 +30,7 @@ class NetworkTransferWorker(QThread):
         self._move = move
         self._overwrite = overwrite
         self._cancelled = False
-        
+
         self._paused = False
         self._pause_mutex = QMutex()
         self._pause_cond = QWaitCondition()
@@ -38,6 +40,14 @@ class NetworkTransferWorker(QThread):
         self._resolution = None
         self._buffer_size = Config().get("operations", "copy_buffer_size", default=524288)
         self._errors = []
+
+        # Advanced copy options (same pattern as CopyMoveWorker).
+        self._options = options if options is not None else CopyOptions()
+        if overwrite and options is None:
+            self._options.conflict_file = ConflictMode.OVERWRITE
+        elif options is None:
+            if not Config().get("operations", "confirm_overwrite", default=True):
+                self._options.conflict_file = ConflictMode.OVERWRITE
 
     def cancel(self) -> None:
         self._cancelled = True

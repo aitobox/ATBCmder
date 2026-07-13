@@ -61,10 +61,12 @@ class FileEntry:
 
     __slots__ = (
         "name", "path", "is_dir", "is_link", "is_hidden",
-        "size", "mtime", "mode", "owner", "_pinyin", "_pinyin_full"
+        "size", "mtime", "mode", "owner", "_pinyin", "_pinyin_full",
+        "rel_dir",
     )
 
-    def __init__(self, entry: os.DirEntry | None = None, filepath: str | None = None, display_name: str | None = None) -> None:
+    def __init__(self, entry: os.DirEntry | None = None, filepath: str | None = None,
+                 display_name: str | None = None, *, root: str | None = None) -> None:
         self._pinyin = None
         self._pinyin_full = None
         if entry is not None:
@@ -85,6 +87,7 @@ class FileEntry:
                 self.mtime = 0.0
                 self.mode = 0
                 self.owner = ""
+            self.rel_dir = ""
         else:
             assert filepath is not None
             self.path = filepath
@@ -105,6 +108,10 @@ class FileEntry:
                 self.mtime = 0.0
                 self.mode = 0
                 self.owner = ""
+            if root:
+                self.rel_dir = os.path.relpath(os.path.dirname(filepath), root)
+            else:
+                self.rel_dir = ""
 
     @classmethod
     def virtual(cls, name: str, is_dir: bool = False, size: int = 0,
@@ -119,6 +126,7 @@ class FileEntry:
         entry.mtime = mtime
         entry.mode = 0
         entry.owner = ""
+        entry.rel_dir = ""
         entry._pinyin = None
         entry._pinyin_full = None
         return entry

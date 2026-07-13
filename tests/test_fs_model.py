@@ -28,3 +28,21 @@ def test_flat_view_config_defaults():
     assert fv["soft_cap"] == 50000
     assert fv["batch_size"] == 400
     assert fv["exclude_dirs"] == []
+
+
+def test_file_entry_rel_dir_with_root(tmp_path):
+    from atbcmder.core.fs_model import FileEntry
+    sub = tmp_path / "a" / "b"
+    sub.mkdir(parents=True)
+    f = sub / "d.txt"
+    f.write_text("x")
+    fe = FileEntry(filepath=str(f), root=str(tmp_path))
+    assert fe.name == "d.txt"           # bare filename, not "a/b/d.txt"
+    assert fe.rel_dir == os.path.join("a", "b")
+    assert fe.ext == "txt"              # regression: ext no longer corrupted
+
+
+def test_file_entry_rel_dir_default_empty():
+    from atbcmder.core.fs_model import FileEntry
+    fe = FileEntry.virtual("x.txt")
+    assert fe.rel_dir == ""

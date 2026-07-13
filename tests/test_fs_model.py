@@ -118,3 +118,46 @@ def test_flat_loader_progress_emits(qtbot, tmp_path):
     qtbot.waitUntil(lambda: not loader.isRunning(), timeout=10000)
     assert len(progs) >= 1
     loader.wait()
+
+
+def test_flat_model_streams_batches(qtbot, tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.core.config import _DEFAULTS
+    _make_tree(tmp_path, n_files=max(_DEFAULTS["flat_view"]["batch_size"] * 3, 1500))
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    model.set_flat_view(True)
+    # Wait until loader finished AND _on_loaded has replaced entries
+    # (old non-flat entries include a node_modules dir entry that only
+    # disappears once the authoritative flat entries land).
+    qtbot.waitUntil(
+        lambda: not model._loader.isRunning()
+        and not any("node_modules" in os.path.relpath(e.path, str(tmp_path))
+                    for e in model.entries),
+        timeout=15000,
+    )
+    rels = [os.path.relpath(e.path, str(tmp_path)) for e in model.entries]
+    assert any("deep" in r for r in rels)
+    assert not any("node_modules" in r for r in rels)
+    model.shutdown()
+
+
+def test_flat_model_soft_cap(qtbot, tmp_path, monkeypatch):
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.core.config import Config, _DEFAULTS
+    monkeypatch.setitem(_DEFAULTS["flat_view"], "soft_cap", 50)
+    # Config is a singleton that deep-copied _DEFAULTS at first init;
+    # reload so the monkeypatched soft_cap takes effect.
+    Config().load()
+    _make_tree(tmp_path, n_files=60)
+    model = FileSystemModel()
+    model.set_flat_view(True)
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: not model._loader.isRunning() or model._flat_capped, timeout=8000)
+    # Ensure _on_loaded has processed so entries reflect the cap.
+    qtbot.waitUntil(lambda: not model._loader.isRunning(), timeout=8000)
+    qtbot.wait(200)
+    # cap means at most 50 entries streamed before we stop appending
+    assert len(model.entries) <= 50
+    model.shutdown()

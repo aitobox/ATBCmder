@@ -491,6 +491,9 @@ class FileSystemModel(QAbstractTableModel):
         self._loader_token: int = 0        # incremented on every new load
         self._loading = False
         self._flat_view = False
+        self._pending_entries: list[FileEntry] = []
+        self._flat_capped = False
+        self._flat_soft_cap: int = 0
         self._active_row = -1
         self._sort_col = 0  # name
         self._sort_order = Qt.SortOrder.AscendingOrder
@@ -522,7 +525,14 @@ class FileSystemModel(QAbstractTableModel):
             self._watcher.directoryChanged.disconnect(self._on_dir_changed)
         except (TypeError, RuntimeError):
             pass
-            
+
+        if self._loader is not None:
+            for sig_name in ("batch", "progress"):
+                try:
+                    getattr(self._loader, sig_name).disconnect()
+                except (TypeError, RuntimeError):
+                    pass
+
         if self._loader and self._loader.isRunning():
             self._loader.cancel()
             self._loader.wait()
@@ -921,11 +931,17 @@ class FileSystemModel(QAbstractTableModel):
     # ------------------------------------------------------------------
 
     def _load_directory(self) -> None:
-        # Cancel any running loader and bump the token so its signal is ignored
         if self._loader and self._loader.isRunning():
             self._loader.loaded.disconnect()
+            try:
+                self._loader.batch.disconnect()
+            except (TypeError, RuntimeError):
+                pass
+            try:
+                self._loader.progress.disconnect()
+            except (TypeError, RuntimeError):
+                pass
             self._loader.cancel()
-            # Keep a reference so it isn't GC'd while running
             old_loader = self._loader
             self._orphaned_loaders.append(old_loader)
             old_loader.finished.connect(lambda l=old_loader: self._cleanup_orphaned_loader(l))
@@ -936,8 +952,16 @@ class FileSystemModel(QAbstractTableModel):
         dirs = self._watcher.directories()
         if dirs:
             self._watcher.removePaths(dirs)
-        loader = DirectoryLoader(self._path, self.show_hidden, self._flat_view)
-        # Use a weakref so the model can be GC'd while loader is still running
+
+        excludes_cfg = self._cfg.get("flat_view", "exclude_dirs", default=[])
+        excludes = set(DirectoryLoader._DEFAULT_EXCLUDES) | set(excludes_cfg or [])
+        batch_size = self._cfg.get("flat_view", "batch_size", default=400)
+        self._flat_soft_cap = self._cfg.get("flat_view", "soft_cap", default=50000)
+        self._pending_entries = []
+        self._flat_capped = False
+
+        loader = DirectoryLoader(self._path, self.show_hidden, self._flat_view,
+                                 excludes=excludes, batch_size=batch_size)
         weak_self = weakref.ref(self)
         def _on_loaded_weakref(entries, path, t=token):
             obj = weak_self()
@@ -945,6 +969,18 @@ class FileSystemModel(QAbstractTableModel):
                 import shiboken6
                 if shiboken6.isValid(obj):
                     obj._on_loaded(entries, path, t)
+        def _on_batch_weakref(entries, path, t=token):
+            obj = weak_self()
+            if obj is not None:
+                import shiboken6
+                if shiboken6.isValid(obj):
+                    obj._on_batch(entries, path, t)
+        def _on_progress_weakref(nd, nf, cur, t=token):
+            obj = weak_self()
+            if obj is not None:
+                import shiboken6
+                if shiboken6.isValid(obj):
+                    obj._on_progress(nd, nf, cur)
         def _on_error_weakref(msg, path):
             obj = weak_self()
             if obj is not None:
@@ -952,6 +988,8 @@ class FileSystemModel(QAbstractTableModel):
                 if shiboken6.isValid(obj):
                     obj._on_load_error(msg, path)
         loader.loaded.connect(_on_loaded_weakref)
+        loader.batch.connect(_on_batch_weakref)
+        loader.progress.connect(_on_progress_weakref)
         loader.error.connect(_on_error_weakref)
         self._loader = loader
         loader.start()
@@ -965,22 +1003,57 @@ class FileSystemModel(QAbstractTableModel):
         self._is_navigation = False
         self._load_directory()
 
+    def _on_batch(self, entries: list[FileEntry], path: str, token: int) -> None:
+        if token != self._loader_token or path != self._path:
+            return
+        if self._flat_capped:
+            return
+        cap = self._flat_soft_cap
+        if cap and len(self._pending_entries) + len(entries) > cap:
+            entries = entries[: max(0, cap - len(self._pending_entries))]
+            self._pending_entries.extend(entries)
+            self._flat_capped = True
+            from .i18n import tr
+            self.status_changed.emit(
+                tr("Flat view truncated at %d files - narrow scope or raise soft_cap in settings")
+                % cap
+            )
+            if self._loader:
+                self._loader.cancel()
+            return
+        self._pending_entries.extend(entries)
+        if not self._is_navigation:
+            return
+        # Stream into the live view now
+        if entries:
+            start = len(self._entries)
+            self.beginInsertRows(QModelIndex(), start, start + len(entries) - 1)
+            self._all_entries = list(self._all_entries) + entries
+            self._apply_filter(emit_reset=False)
+            self._sort_entries()
+            self.endInsertRows()
+
+    def _on_progress(self, ndirs: int, nfiles: int, current: str) -> None:
+        from .i18n import tr
+        self.status_changed.emit(
+            tr("Scanning... %d dirs, %d files") % (ndirs, nfiles)
+        )
+
     def _on_loaded(self, entries: list[FileEntry], path: str, token: int = -1) -> None:
-        # Discard signals from cancelled / superseded loaders
         if token != self._loader_token:
             return
         if path != self._path:
             return
-
+        # pending batches were progressive preview; loaded is authoritative
+        self._pending_entries = []
+        if self._flat_capped:
+            cap = self._flat_soft_cap
+            if cap and len(entries) > cap:
+                entries = entries[:cap]
         if not self._is_navigation:
-            # Watcher-triggered silent refresh: update data without resetting
-            # scroll position or emitting cursor_restored.
             self._apply_watcher_refresh(entries)
             return
-
-        # --- Explicit navigation: full reset + cursor restore ---
-        self._is_navigation = True  # keep True; only _do_refresh sets it False
-
+        # --- rest unchanged (existing navigation reset path) ---
         active_name = None
         if 0 <= self._active_row < len(self._entries):
             active_name = self._entries[self._active_row].name

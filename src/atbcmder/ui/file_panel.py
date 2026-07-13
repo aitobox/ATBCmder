@@ -112,7 +112,12 @@ class FileTableView(QTableView):
             self.model().set_active_row(-1)
 
     def set_brief_view(self, enabled: bool) -> None:
+        # Hide/show columns 1..5 (ext, size, modified, permissions, owner).
+        # Column 6 (path) is managed exclusively by flat-view toggling.
+        path_col = COL_IDX.get("path")
         for col in range(1, self.model().columnCount()):
+            if col == path_col:
+                continue
             self.setColumnHidden(col, enabled)
 
     def edit(self, index: QModelIndex, trigger: QAbstractItemView.EditTrigger = QAbstractItemView.EditTrigger.AllEditTriggers, event: QEvent = None) -> bool:

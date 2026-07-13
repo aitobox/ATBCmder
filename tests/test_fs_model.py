@@ -177,3 +177,17 @@ def test_flat_view_entries_have_absolute_path(qtbot, tmp_path):
     for e in model.selected_entries():
         assert os.path.isabs(e.path)
     model.shutdown()
+
+
+def test_set_flat_view_sets_is_navigation_after_watcher_refresh(qtbot, tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel
+    _make_tree(tmp_path, n_files=10)
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    # Simulate a watcher refresh setting _is_navigation = False
+    model._is_navigation = False
+    model.set_flat_view(True)
+    assert model._is_navigation is True
+    qtbot.waitUntil(lambda: not model._loader.isRunning(), timeout=10000)
+    model.shutdown()

@@ -891,6 +891,7 @@ class FileSystemModel(QAbstractTableModel):
     def set_flat_view(self, val: bool) -> None:
         if self._flat_view != val:
             self._flat_view = val
+            self._is_navigation = True
             self.refresh()
 
     def set_thumbnail_mode(self, enabled: bool) -> None:
@@ -959,6 +960,12 @@ class FileSystemModel(QAbstractTableModel):
         self._flat_soft_cap = self._cfg.get("flat_view", "soft_cap", default=50000)
         self._pending_entries = []
         self._flat_capped = False
+
+        if self._flat_view:
+            self.beginResetModel()
+            self._all_entries = []
+            self._entries = []
+            self.endResetModel()
 
         loader = DirectoryLoader(self._path, self.show_hidden, self._flat_view,
                                  excludes=excludes, batch_size=batch_size)
@@ -1029,8 +1036,7 @@ class FileSystemModel(QAbstractTableModel):
             start = len(self._entries)
             self.beginInsertRows(QModelIndex(), start, start + len(entries) - 1)
             self._all_entries = list(self._all_entries) + entries
-            self._apply_filter(emit_reset=False)
-            self._sort_entries()
+            self._entries = list(self._entries) + entries  # append, no sort/filter during streaming
             self.endInsertRows()
 
     def _on_progress(self, ndirs: int, nfiles: int, current: str) -> None:

@@ -219,3 +219,23 @@ def test_backspace_navigates_parent_when_not_flat(qtbot, tmp_path):
         assert tab.model.current_path != parent_before  # navigated to parent
     finally:
         tab.model.shutdown()
+
+
+def test_backspace_exit_hides_path_column(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanelTab
+    from atbcmder.core.fs_model import COL_IDX
+    from PySide6.QtCore import Qt, QEvent
+    from PySide6.QtGui import QKeyEvent
+    tab = FilePanelTab(str(tmp_path))
+    qtbot.addWidget(tab)
+    try:
+        tab.set_flat_view(True)
+        assert tab.table_view.isColumnHidden(COL_IDX["path"]) is False
+        view = tab.table_view
+        view.setFocus()
+        ev = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Backspace, Qt.KeyboardModifier.NoModifier)
+        view.keyPressEvent(ev)
+        assert tab.model._flat_view is False
+        assert tab.table_view.isColumnHidden(COL_IDX["path"]) is True
+    finally:
+        tab.model.shutdown()

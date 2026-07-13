@@ -237,6 +237,8 @@ class FileTableView(QTableView):
             src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
             if getattr(src, "_flat_view", False):
                 src.set_flat_view(False)
+                if "path" in COL_IDX:
+                    self.setColumnHidden(COL_IDX["path"], True)
                 window = self.window()
                 if hasattr(window, "_update_view_actions_state"):
                     window._update_view_actions_state()

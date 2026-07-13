@@ -62,6 +62,10 @@ class FileTableView(QTableView):
         self.setColumnWidth(3, 140)  # Modified
         self.setColumnWidth(4, 100)  # Permissions
         self.setColumnWidth(5, 100)  # Owner
+
+        # Hide the Path column by default; only shown in flat view.
+        if "path" in COL_IDX:
+            self.setColumnHidden(COL_IDX["path"], True)
         
         # Enable sorting
         self.setSortingEnabled(True)
@@ -224,7 +228,23 @@ class FileTableView(QTableView):
 
         # Intercept key press events for commander-style navigation
         row = self.currentIndex().row()
-        
+
+        # Exit Branch/Flat View via Esc or Backspace - must run before the
+        # backspace -> navigate_parent block below.
+        if key in (Qt.Key.Key_Escape, Qt.Key.Key_Backspace):
+            m = self.model()
+            from PySide6.QtCore import QSortFilterProxyModel
+            src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+            if getattr(src, "_flat_view", False):
+                src.set_flat_view(False)
+                if "path" in COL_IDX:
+                    self.setColumnHidden(COL_IDX["path"], True)
+                window = self.window()
+                if hasattr(window, "_update_view_actions_state"):
+                    window._update_view_actions_state()
+                event.accept()
+                return
+
         if event.key() == Qt.Key.Key_Space or event.key() == Qt.Key.Key_Insert:
             if row >= 0:
                 self.space_pressed.emit(row)
@@ -247,8 +267,9 @@ class FileTableView(QTableView):
             return
 
         if event.key() == Qt.Key.Key_Backspace:
-            if hasattr(self.model(), 'navigate_parent'):
-                self.model().navigate_parent()
+            m = self.model()
+            if hasattr(m, 'navigate_parent'):
+                m.navigate_parent()
             event.accept()
             return
 
@@ -473,6 +494,9 @@ class FilePanelTab(QWidget):
 
     def set_flat_view(self, enabled: bool) -> None:
         self.model.set_flat_view(enabled)
+        path_col = COL_IDX.get("path")
+        if path_col is not None:
+            self.table_view.setColumnHidden(path_col, not enabled)
 
     def _on_activated_entry(self, entry: FileEntry) -> None:
         if entry.is_dir:

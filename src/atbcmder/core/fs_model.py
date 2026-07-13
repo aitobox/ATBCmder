@@ -35,6 +35,7 @@ COLUMNS = {
     "modified":    (3, "Modified"),
     "permissions": (4, "Permissions"),
     "owner":       (5, "Owner"),
+    "path":        (6, "Path"),
 }
 COL_IDX = {name: info[0] for name, info in COLUMNS.items()}
 _COL_KEYS = [info[1] for info in sorted(COLUMNS.values(), key=lambda x: x[0])]  # untranslated source keys
@@ -53,6 +54,7 @@ def _col_names() -> list[str]:
         tr("Modified"),
         tr("Permissions"),
         tr("Owner"),
+        tr("Path"),
     ]
 
 
@@ -61,10 +63,12 @@ class FileEntry:
 
     __slots__ = (
         "name", "path", "is_dir", "is_link", "is_hidden",
-        "size", "mtime", "mode", "owner", "_pinyin", "_pinyin_full"
+        "size", "mtime", "mode", "owner", "_pinyin", "_pinyin_full",
+        "rel_dir",
     )
 
-    def __init__(self, entry: os.DirEntry | None = None, filepath: str | None = None, display_name: str | None = None) -> None:
+    def __init__(self, entry: os.DirEntry | None = None, filepath: str | None = None,
+                 display_name: str | None = None, *, root: str | None = None) -> None:
         self._pinyin = None
         self._pinyin_full = None
         if entry is not None:
@@ -85,6 +89,7 @@ class FileEntry:
                 self.mtime = 0.0
                 self.mode = 0
                 self.owner = ""
+            self.rel_dir = ""
         else:
             assert filepath is not None
             self.path = filepath
@@ -105,6 +110,10 @@ class FileEntry:
                 self.mtime = 0.0
                 self.mode = 0
                 self.owner = ""
+            if root:
+                self.rel_dir = os.path.relpath(os.path.dirname(filepath), root)
+            else:
+                self.rel_dir = ""
 
     @classmethod
     def virtual(cls, name: str, is_dir: bool = False, size: int = 0,
@@ -119,6 +128,7 @@ class FileEntry:
         entry.mtime = mtime
         entry.mode = 0
         entry.owner = ""
+        entry.rel_dir = ""
         entry._pinyin = None
         entry._pinyin_full = None
         return entry
@@ -172,19 +182,36 @@ class FileEntry:
 
 
 class DirectoryLoader(QThread):
-    """Background thread for loading directory contents."""
+    """Background thread for loading directory contents.
 
-    loaded = Signal(list, str)   # entries, path
-    error = Signal(str, str)     # message, path
+    In flat view, recursively scans all subdirectories and yields a flat
+    list of files. Emits ``batch`` signals during the scan for live UI
+    fill and ``progress`` for status-bar updates. Honors ``excludes`` to
+    prune heavy directories.
+    """
 
-    def __init__(self, path: str, show_hidden: bool, flat_view: bool = False) -> None:
+    loaded  = Signal(list, str)   # final entries, path
+    error   = Signal(str, str)    # message, path
+    batch   = Signal(list, str)   # partial FileEntry list, path  (streaming)
+    progress = Signal(int, int, str)  # scanned_dirs, found_files, current_dir
+
+    _DEFAULT_EXCLUDES = frozenset({
+        ".git", "node_modules", "__pycache__", ".venv", "venv",
+        ".tox", ".mypy_cache", ".pytest_cache",
+        "build", "dist", ".next", "target",
+    })
+
+    def __init__(self, path: str, show_hidden: bool, flat_view: bool = False,
+                 excludes: set[str] | None = None, batch_size: int = 400) -> None:
         super().__init__()
         self._path = path
         self._show_hidden = show_hidden
         self._flat_view = flat_view
+        self._excludes = excludes if excludes is not None else set(self._DEFAULT_EXCLUDES)
+        self._batch_size = batch_size
         self._cancelled = False
-        
-    def cancel(self):
+
+    def cancel(self) -> None:
         self._cancelled = True
 
     def run(self) -> None:
@@ -198,29 +225,11 @@ class DirectoryLoader(QThread):
         entries: list[FileEntry] = []
         try:
             if self._flat_view:
-                limit = 5000
-                count = 0
-                for root, dirs, files in os.walk(self._path):
-                    # Filter out hidden directories if show_hidden is False
-                    if not self._show_hidden:
-                        dirs[:] = [d for d in dirs if not d.startswith(".")]
-                    
-                    for filename in files:
-                        if self._cancelled: return
-                        if not self._show_hidden and filename.startswith("."):
-                            continue
-                        filepath = os.path.join(root, filename)
-                        rel_path = os.path.relpath(filepath, self._path)
-                        fe = FileEntry(filepath=filepath, display_name=rel_path)
-                        entries.append(fe)
-                        count += 1
-                        if count >= limit:
-                            break
-                    if count >= limit:
-                        break
+                self._scan_flat(self._path, entries)
             else:
                 for entry in os.scandir(self._path):
-                    if self._cancelled: return
+                    if self._cancelled:
+                        return
                     fe = FileEntry(entry)
                     if not self._show_hidden and fe.is_hidden:
                         continue
@@ -232,10 +241,8 @@ class DirectoryLoader(QThread):
             self.error.emit(str(e), self._path)
             return
 
-        # Sort: dirs first, then by name
         entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
 
-        # Add ".." at the top if not root and not flat view
         if not self._flat_view:
             parent = os.path.dirname(self._path)
             if parent != self._path:
@@ -246,6 +253,73 @@ class DirectoryLoader(QThread):
                     pass
 
         self.loaded.emit(entries, self._path)
+
+    # ------------------------------------------------------------------
+    # Flat (branch) view: recursive os.scandir with streaming + exclusions
+    # ------------------------------------------------------------------
+
+    def _scan_flat(self, root: str, sink: list[FileEntry]) -> None:
+        """Recursively walk *root* collecting files into *sink*.
+
+        Emits ``batch`` every ``_batch_size`` files and ``progress`` every
+        ``_PROGRESS_EVERY`` directories. Prunes excluded / hidden dirs.
+        Cancels mid-traversal if ``cancel()`` was called.
+        """
+        _PROGRESS_EVERY = 25
+        buffer: list[FileEntry] = []
+        nfiles = 0
+        ndirs = 0
+        # Stack of (dirpath, iterator). Iterative to avoid Python recursion
+        # limits on very deep trees. Resuming an os.scandir iterator after
+        # a child is pushed/resumed is safe: the iterator object pauses in
+        # place and the for-loop resumes from the current position.
+        stack: list[tuple[str, object]] = [(root, os.scandir(root))]
+        while stack:
+            if self._cancelled:
+                return
+            dirpath, it = stack[-1]
+            for entry in it:
+                if self._cancelled:
+                    return
+                name = entry.name
+                try:
+                    if entry.is_dir(follow_symlinks=False):
+                        if name in self._excludes:
+                            continue
+                        if not self._show_hidden and name.startswith("."):
+                            continue
+                        ndirs += 1
+                        if ndirs % _PROGRESS_EVERY == 0:
+                            self.progress.emit(ndirs, nfiles, dirpath)
+                        stack.append((entry.path, os.scandir(entry.path)))
+                        break  # descend into the child on the next while iteration
+                    else:
+                        if not self._show_hidden and name.startswith("."):
+                            continue
+                        fe = FileEntry(entry=entry, root=root)
+                        buffer.append(fe)
+                        nfiles += 1
+                        if len(buffer) >= self._batch_size:
+                            self.batch.emit(list(buffer), self._path)
+                            sink.extend(buffer)
+                            buffer.clear()
+                except OSError:
+                    # symlink broken / permission denied on a single entry - skip
+                    continue
+            else:
+                # iterator exhausted: pop this directory
+                stack.pop()
+                if ndirs % _PROGRESS_EVERY == 0:
+                    self.progress.emit(ndirs, nfiles, dirpath)
+                continue
+            # If we broke out of the for-loop, continue the while-loop to descend
+            continue
+        if self._cancelled:
+            return
+        if buffer:
+            self.batch.emit(list(buffer), self._path)
+            sink.extend(buffer)
+        self.progress.emit(ndirs, nfiles, root)
 
     # ---------------------------------------------------------------------------
     # Network VFS helpers
@@ -417,6 +491,9 @@ class FileSystemModel(QAbstractTableModel):
         self._loader_token: int = 0        # incremented on every new load
         self._loading = False
         self._flat_view = False
+        self._pending_entries: list[FileEntry] = []
+        self._flat_capped = False
+        self._flat_soft_cap: int = 0
         self._active_row = -1
         self._sort_col = 0  # name
         self._sort_order = Qt.SortOrder.AscendingOrder
@@ -448,7 +525,14 @@ class FileSystemModel(QAbstractTableModel):
             self._watcher.directoryChanged.disconnect(self._on_dir_changed)
         except (TypeError, RuntimeError):
             pass
-            
+
+        if self._loader is not None:
+            for sig_name in ("batch", "progress"):
+                try:
+                    getattr(self._loader, sig_name).disconnect()
+                except (TypeError, RuntimeError):
+                    pass
+
         if self._loader and self._loader.isRunning():
             self._loader.cancel()
             self._loader.wait()
@@ -807,6 +891,7 @@ class FileSystemModel(QAbstractTableModel):
     def set_flat_view(self, val: bool) -> None:
         if self._flat_view != val:
             self._flat_view = val
+            self._is_navigation = True
             self.refresh()
 
     def set_thumbnail_mode(self, enabled: bool) -> None:
@@ -847,11 +932,17 @@ class FileSystemModel(QAbstractTableModel):
     # ------------------------------------------------------------------
 
     def _load_directory(self) -> None:
-        # Cancel any running loader and bump the token so its signal is ignored
         if self._loader and self._loader.isRunning():
             self._loader.loaded.disconnect()
+            try:
+                self._loader.batch.disconnect()
+            except (TypeError, RuntimeError):
+                pass
+            try:
+                self._loader.progress.disconnect()
+            except (TypeError, RuntimeError):
+                pass
             self._loader.cancel()
-            # Keep a reference so it isn't GC'd while running
             old_loader = self._loader
             self._orphaned_loaders.append(old_loader)
             old_loader.finished.connect(lambda l=old_loader: self._cleanup_orphaned_loader(l))
@@ -862,8 +953,22 @@ class FileSystemModel(QAbstractTableModel):
         dirs = self._watcher.directories()
         if dirs:
             self._watcher.removePaths(dirs)
-        loader = DirectoryLoader(self._path, self.show_hidden, self._flat_view)
-        # Use a weakref so the model can be GC'd while loader is still running
+
+        excludes_cfg = self._cfg.get("flat_view", "exclude_dirs", default=[])
+        excludes = set(DirectoryLoader._DEFAULT_EXCLUDES) | set(excludes_cfg or [])
+        batch_size = self._cfg.get("flat_view", "batch_size", default=400)
+        self._flat_soft_cap = self._cfg.get("flat_view", "soft_cap", default=50000)
+        self._pending_entries = []
+        self._flat_capped = False
+
+        if self._flat_view:
+            self.beginResetModel()
+            self._all_entries = []
+            self._entries = []
+            self.endResetModel()
+
+        loader = DirectoryLoader(self._path, self.show_hidden, self._flat_view,
+                                 excludes=excludes, batch_size=batch_size)
         weak_self = weakref.ref(self)
         def _on_loaded_weakref(entries, path, t=token):
             obj = weak_self()
@@ -871,6 +976,18 @@ class FileSystemModel(QAbstractTableModel):
                 import shiboken6
                 if shiboken6.isValid(obj):
                     obj._on_loaded(entries, path, t)
+        def _on_batch_weakref(entries, path, t=token):
+            obj = weak_self()
+            if obj is not None:
+                import shiboken6
+                if shiboken6.isValid(obj):
+                    obj._on_batch(entries, path, t)
+        def _on_progress_weakref(nd, nf, cur, t=token):
+            obj = weak_self()
+            if obj is not None:
+                import shiboken6
+                if shiboken6.isValid(obj):
+                    obj._on_progress(nd, nf, cur)
         def _on_error_weakref(msg, path):
             obj = weak_self()
             if obj is not None:
@@ -878,6 +995,8 @@ class FileSystemModel(QAbstractTableModel):
                 if shiboken6.isValid(obj):
                     obj._on_load_error(msg, path)
         loader.loaded.connect(_on_loaded_weakref)
+        loader.batch.connect(_on_batch_weakref)
+        loader.progress.connect(_on_progress_weakref)
         loader.error.connect(_on_error_weakref)
         self._loader = loader
         loader.start()
@@ -891,22 +1010,56 @@ class FileSystemModel(QAbstractTableModel):
         self._is_navigation = False
         self._load_directory()
 
+    def _on_batch(self, entries: list[FileEntry], path: str, token: int) -> None:
+        if token != self._loader_token or path != self._path:
+            return
+        if self._flat_capped:
+            return
+        cap = self._flat_soft_cap
+        if cap and len(self._pending_entries) + len(entries) > cap:
+            entries = entries[: max(0, cap - len(self._pending_entries))]
+            self._pending_entries.extend(entries)
+            self._flat_capped = True
+            from .i18n import tr
+            self.status_changed.emit(
+                tr("Flat view truncated at %d files - narrow scope or raise soft_cap in settings")
+                % cap
+            )
+            if self._loader:
+                self._loader.cancel()
+            return
+        self._pending_entries.extend(entries)
+        if not self._is_navigation:
+            return
+        # Stream into the live view now
+        if entries:
+            start = len(self._entries)
+            self.beginInsertRows(QModelIndex(), start, start + len(entries) - 1)
+            self._all_entries = list(self._all_entries) + entries
+            self._entries = list(self._entries) + entries  # append, no sort/filter during streaming
+            self.endInsertRows()
+
+    def _on_progress(self, ndirs: int, nfiles: int, current: str) -> None:
+        from .i18n import tr
+        self.status_changed.emit(
+            tr("Scanning... %d dirs, %d files") % (ndirs, nfiles)
+        )
+
     def _on_loaded(self, entries: list[FileEntry], path: str, token: int = -1) -> None:
-        # Discard signals from cancelled / superseded loaders
         if token != self._loader_token:
             return
         if path != self._path:
             return
-
+        # pending batches were progressive preview; loaded is authoritative
+        self._pending_entries = []
+        if self._flat_capped:
+            cap = self._flat_soft_cap
+            if cap and len(entries) > cap:
+                entries = entries[:cap]
         if not self._is_navigation:
-            # Watcher-triggered silent refresh: update data without resetting
-            # scroll position or emitting cursor_restored.
             self._apply_watcher_refresh(entries)
             return
-
-        # --- Explicit navigation: full reset + cursor restore ---
-        self._is_navigation = True  # keep True; only _do_refresh sets it False
-
+        # --- rest unchanged (existing navigation reset path) ---
         active_name = None
         if 0 <= self._active_row < len(self._entries):
             active_name = self._entries[self._active_row].name
@@ -1076,6 +1229,8 @@ class FileSystemModel(QAbstractTableModel):
                 return (prefix, e.perm_str)
             elif col == COL_IDX.get("owner", 5):
                 return (prefix, e.owner)
+            elif col == COL_IDX.get("path", 6):
+                return (prefix, e.rel_dir, e.name.lower())
             return (prefix, e.pinyin_full, e.name.lower())
 
         self._entries.sort(key=key, reverse=reverse)
@@ -1093,6 +1248,8 @@ class FileSystemModel(QAbstractTableModel):
             return entry.perm_str
         if col == COL_IDX.get("owner", 5):
             return entry.owner
+        if col == COL_IDX.get("path", 6):
+            return entry.rel_dir
         return ""
 
     def set_active_row(self, row: int) -> None:

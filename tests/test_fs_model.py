@@ -68,3 +68,53 @@ def test_cell_text_path_returns_rel_dir(tmp_path):
     model._entries = [fe]
     idx = model.index(0, COL_IDX["path"])
     assert model.data(idx, Qt.ItemDataRole.DisplayRole) == os.path.join("src", "core")
+
+
+def _make_tree(tmp_path, n_files=1200):
+    sub = tmp_path / "deep" / "nest"
+    sub.mkdir(parents=True)
+    for i in range(n_files):
+        (sub / f"f{i:04d}.txt").write_text("")
+    # node_modules must be excluded by default excludes
+    nm = tmp_path / "node_modules"
+    nm.mkdir()
+    (nm / "excluded.js").write_text("")
+
+
+def test_flat_loader_excludes_node_modules(qtbot, tmp_path):
+    from atbcmder.core.fs_model import DirectoryLoader
+    _make_tree(tmp_path)
+    loader = DirectoryLoader(str(tmp_path), show_hidden=True, flat_view=True)
+    received = []
+    loader.loaded.connect(lambda entries, p: received.extend(entries))
+    loader.start()
+    qtbot.waitUntil(lambda: not loader.isRunning(), timeout=10000)
+    paths = {e.path for e in received}
+    assert not any("node_modules" in p for p in paths)
+    loader.wait()
+
+
+def test_flat_loader_emits_batch(qtbot, tmp_path):
+    from atbcmder.core.fs_model import DirectoryLoader
+    from atbcmder.core.config import _DEFAULTS
+    _make_tree(tmp_path)
+    loader = DirectoryLoader(str(tmp_path), show_hidden=True, flat_view=True,
+                             batch_size=_DEFAULTS["flat_view"]["batch_size"])
+    batches = []
+    loader.batch.connect(lambda entries, p: batches.append(len(entries)))
+    loader.start()
+    qtbot.waitUntil(lambda: not loader.isRunning(), timeout=15000)
+    assert len(batches) >= 1
+    loader.wait()
+
+
+def test_flat_loader_progress_emits(qtbot, tmp_path):
+    from atbcmder.core.fs_model import DirectoryLoader
+    _make_tree(tmp_path, n_files=10)
+    loader = DirectoryLoader(str(tmp_path), show_hidden=True, flat_view=True)
+    progs = []
+    loader.progress.connect(lambda d, f, cur: progs.append((d, f)))
+    loader.start()
+    qtbot.waitUntil(lambda: not loader.isRunning(), timeout=10000)
+    assert len(progs) >= 1
+    loader.wait()

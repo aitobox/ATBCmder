@@ -89,7 +89,10 @@ class FileEntry:
                 self.mtime = 0.0
                 self.mode = 0
                 self.owner = ""
-            self.rel_dir = ""
+            if root:
+                self.rel_dir = os.path.relpath(os.path.dirname(entry.path), root)
+            else:
+                self.rel_dir = ""
         else:
             assert filepath is not None
             self.path = filepath

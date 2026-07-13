@@ -121,3 +121,101 @@ def test_new_hotkey_defaults():
     assert "FindFiles" in hotkeys
     assert "MultiRename" in hotkeys
 
+
+# ---------------------------------------------------------------------------
+# Export / Import
+# ---------------------------------------------------------------------------
+
+
+def test_export_to_writes_xml_with_metadata(tmp_path):
+    cfg = Config()
+    cfg.set("window", "width", 1234)
+    export_path = tmp_path / "backup.xml"
+    cfg.export_to(export_path)
+    assert export_path.exists()
+    text = export_path.read_text(encoding="utf-8")
+    # Metadata comment is present and identifies the app/version/date.
+    assert "<!--" in text and "ATBCmder" in text and "exported" in text
+    # The config data itself is intact.
+    root = ET.parse(export_path).getroot()
+    from atbcmder.core.config import xml_to_dict
+    data = xml_to_dict(root)
+    assert data["window"]["width"] == 1234
+
+
+def test_export_does_not_modify_active_config(tmp_path):
+    cfg = Config()
+    original_width = cfg.get("window", "width")
+    export_path = tmp_path / "backup.xml"
+    cfg.set("window", "width", 4321)
+    cfg.export_to(export_path)
+    # The in-memory config still has the value we just set; the live
+    # config file on disk is unchanged by export_to.
+    assert cfg.get("window", "width") == 4321
+    import atbcmder.core.config as config_mod
+    assert not config_mod._CONFIG_FILE.exists()
+
+
+def test_import_from_replaces_config(tmp_path):
+    cfg = Config()
+    cfg.set("window", "width", 100)
+    cfg.set("ui", "theme", "dark")
+    export_path = tmp_path / "backup.xml"
+    cfg.export_to(export_path)
+
+    # Now change values and import the backup to restore them.
+    Config._instance = None
+    cfg2 = Config()
+    cfg2.set("window", "width", 999)
+    cfg2.set("ui", "theme", "light")
+    assert cfg2.get("window", "width") == 999
+    cfg2.import_from(export_path)
+    assert cfg2.get("window", "width") == 100
+    assert cfg2.get("ui", "theme") == "dark"
+
+
+def test_import_persists_to_disk(tmp_path):
+    cfg = Config()
+    cfg.set("window", "width", 7777)
+    export_path = tmp_path / "backup.xml"
+    cfg.export_to(export_path)
+
+    Config._instance = None
+    cfg2 = Config()
+    cfg2.import_from(export_path)
+    assert cfg2.get("window", "width") == 7777
+
+    # Reload from disk to confirm import_from saved.
+    import atbcmder.core.config as config_mod
+    Config._instance = None
+    cfg3 = Config()
+    assert cfg3.get("window", "width") == 7777
+
+
+def test_import_missing_file_raises(tmp_path):
+    cfg = Config()
+    with pytest.raises(FileNotFoundError):
+        cfg.import_from(tmp_path / "does_not_exist.xml")
+
+
+def test_import_invalid_file_raises(tmp_path):
+    bad = tmp_path / "bad.xml"
+    bad.write_text("<CONFIG>not a dict value</CONFIG>", encoding="utf-8")
+    cfg = Config()
+    with pytest.raises(ValueError):
+        cfg.import_from(bad)
+
+
+def test_export_import_roundtrip_preserves_lists(tmp_path):
+    cfg = Config()
+    cfg.set("panels", "left_tabs", ["a", "b", "c"])
+    cfg.set("view", "columns_left", ["name", "size", "ext"])
+    export_path = tmp_path / "backup.xml"
+    cfg.export_to(export_path)
+
+    Config._instance = None
+    cfg2 = Config()
+    cfg2.import_from(export_path)
+    assert cfg2.get("panels", "left_tabs") == ["a", "b", "c"]
+    assert cfg2.get("view", "columns_left") == ["name", "size", "ext"]
+

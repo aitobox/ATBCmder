@@ -29,6 +29,8 @@ _COMMANDS = [
     ("cm_OptionsButtons", "Buttons bar configuration", "", ""),
     ("cm_OptionsLayout", "Layout configuration", "", ""),
     ("cmOptionsMenu", "Show options menu", "", ""),
+    ("cm_ExportConfiguration", "Export configuration to file", "", "document-export"),
+    ("cm_ImportConfiguration", "Import configuration from file", "", "document-import"),
 ]
 
 

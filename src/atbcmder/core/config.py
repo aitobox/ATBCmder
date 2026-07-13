@@ -5,6 +5,7 @@ Stores and retrieves settings from an XML config file compatible with atbcmder.x
 import os
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
@@ -572,13 +573,53 @@ class Config:
     def save(self) -> None:
         """Persist current config to disk in XML format."""
         _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        root_elem = dict_to_xml(self._data, "CONFIG")
-        
+        self._write_xml(_CONFIG_FILE, self._data, with_meta=False)
+
+    def export_to(self, path: str | Path) -> None:
+        """Export the full configuration to an XML file at *path*.
+
+        A metadata comment recording the app version and export date is
+        prepended so the backup is self-identifying. The on-disk config
+        file is not touched.
+        """
+        self._write_xml(Path(path), self._data, with_meta=True)
+
+    def import_from(self, path: str | Path) -> None:
+        """Replace the current configuration with the contents of *path*.
+
+        The file is parsed, type-coerced against the defaults, and then
+        used to replace ``self._data``. The result is immediately
+        persisted to the active config file.
+        """
+        p = Path(path)
+        if not p.exists():
+            raise FileNotFoundError(f"Config file not found: {p}")
+        tree = ET.parse(p)
+        saved = xml_to_dict(tree.getroot())
+        if not isinstance(saved, dict):
+            raise ValueError("Config file does not contain a valid config structure")
+        coerced = coerce_types(saved, _DEFAULTS)
+        self._data = _deep_copy(_DEFAULTS)
+        _deep_merge(self._data, coerced)
+        self.save()
+
+    @staticmethod
+    def _write_xml(path: Path, data: dict[str, Any], *, with_meta: bool) -> None:
+        """Serialise *data* to *path* as pretty-printed XML."""
+        path.parent.mkdir(parents=True, exist_ok=True)
+        root_elem = dict_to_xml(data, "CONFIG")
         xml_str = ET.tostring(root_elem, encoding="utf-8")
         parsed = minidom.parseString(xml_str)
         pretty_xml = parsed.toprettyxml(indent="  ", encoding="utf-8")
-        
-        with open(_CONFIG_FILE, "wb") as f:
+        if with_meta:
+            from atbcmder import __version__, __app_name__
+            meta = (
+                f"  <!-- {__app_name__} {__version__} "
+                f"exported {datetime.now().isoformat(timespec='seconds')} -->\n"
+            ).encode("utf-8")
+            first_newline = pretty_xml.index(b"\n") + 1
+            pretty_xml = pretty_xml[:first_newline] + meta + pretty_xml[first_newline:]
+        with open(path, "wb") as f:
             f.write(pretty_xml)
 
     def get(self, *keys: str, default: Any = None) -> Any:

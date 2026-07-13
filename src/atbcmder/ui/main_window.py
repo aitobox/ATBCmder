@@ -1075,6 +1075,17 @@ class MainWindow(QMainWindow):
         add_act("cm_ConfigSaveSettings", act_save_settings)
         config_menu.addSeparator()
 
+        act_export = QAction(tr("&Export Configuration..."), self)
+        act_export.triggered.connect(self.cmd_ExportConfiguration)
+        config_menu.addAction(act_export)
+        add_act("cm_ExportConfiguration", act_export)
+
+        act_import = QAction(tr("&Import Configuration..."), self)
+        act_import.triggered.connect(self.cmd_ImportConfiguration)
+        config_menu.addAction(act_import)
+        add_act("cm_ImportConfiguration", act_import)
+        config_menu.addSeparator()
+
         act_options = QAction(tr("Preferences..."), self)
         act_options.triggered.connect(self.cmd_Options)
         config_menu.addAction(act_options)
@@ -3427,6 +3438,51 @@ originally written in Pascal (Lazarus/FPC).</p>
         """Save all current settings to config."""
         self._cfg.save()
         self.statusBar().showMessage(tr("Settings saved"), 3000)
+
+    def cmd_ExportConfiguration(self) -> None:
+        """Export the full configuration to an XML backup file."""
+        filename, _ = QFileDialog.getSaveFileName(
+            self, tr("Export Configuration"), "atbcmder-config.xml",
+            tr("XML Files (*.xml);;All Files (*)"))
+        if not filename:
+            return
+        try:
+            self._cfg.export_to(filename)
+        except Exception as exc:
+            QMessageBox.critical(self, tr("Export Configuration"),
+                                 tr("Failed to export configuration: {0}").format(str(exc)))
+            return
+        self.statusBar().showMessage(tr("Configuration exported to {0}").format(filename), 5000)
+
+    def cmd_ImportConfiguration(self) -> None:
+        """Import configuration from an XML file, replacing current settings."""
+        filename, _ = QFileDialog.getOpenFileName(
+            self, tr("Import Configuration"), "",
+            tr("XML Files (*.xml);;All Files (*)"))
+        if not filename:
+            return
+        confirm = QMessageBox.warning(
+            self, tr("Import Configuration"),
+            tr("Importing will replace all current settings with the "
+               "contents of the selected file. Continue?"),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No)
+        if confirm != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            self._cfg.import_from(filename)
+        except Exception as exc:
+            QMessageBox.critical(self, tr("Import Configuration"),
+                                 tr("Failed to import configuration: {0}").format(str(exc)))
+            return
+        # Refresh panels to reflect the newly loaded settings.
+        self.left_panel.current_model().refresh()
+        self.right_panel.current_model().refresh()
+        for panel in (self.left_panel, self.right_panel):
+            view = panel.current_view()
+            if view is not None and hasattr(view, "_apply_column_widths"):
+                view._apply_column_widths()
+        self.statusBar().showMessage(tr("Configuration imported from {0}").format(filename), 5000)
 
     def cmd_ConfigTooltip(self) -> None:
         """Toggle file tooltips."""

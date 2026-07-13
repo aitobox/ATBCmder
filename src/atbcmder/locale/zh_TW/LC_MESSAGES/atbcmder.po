@@ -1,5 +1,7 @@
 msgid ""
 msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_TW\n"
 
 msgid "\n[Process exited with code %d]"
 msgstr "\n[进程已退出，代码 %d]"
@@ -55,7 +57,7 @@ msgstr "解壓縮檔案... (&E)"
 
 #: src/atbcmder/ui/main_window.py:652
 msgid "&Flat view"
-msgstr "平面檢視 (&F)"
+msgstr "平鋪視圖(&F)"
 
 #: src/atbcmder/ui/main_window.py:902
 msgid "&Help"

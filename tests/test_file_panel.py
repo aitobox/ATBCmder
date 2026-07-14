@@ -240,30 +240,47 @@ def test_backspace_exit_hides_path_column(qtbot, tmp_path):
     finally:
         tab.model.shutdown()
 
+import pytest
 from unittest.mock import patch
 
-def test_quick_search_activation(qtbot, tmp_path):
-    from atbcmder.ui.file_panel import FilePanel
-    from PySide6.QtCore import Qt
+@pytest.fixture
+def mock_config():
     from atbcmder.core.config import Config
     
-    with patch.object(Config, "get") as mock_get:
-        # Mock only the specific config query
-        def mock_get_func(section, key, default=None):
-            if section == "quick_search" and key == "trigger_mode":
-                return "letter_explicit"
-            return default
-        mock_get.side_effect = mock_get_func
-        
-        panel = FilePanel(str(tmp_path))
-        qtbot.addWidget(panel)
-        panel.show()
-        
-        # Send a letter key
-        qtbot.keyClick(panel.tab_widget, Qt.Key.Key_A)
-        # Note: actually panel.tab_widget doesn't directly handle the key, it's panel.current_view()
-        # but qtbot.keyClick(panel.current_view(), Qt.Key.Key_A) is better. Let's do that.
-        view = panel.current_view()
-        qtbot.keyClick(view, Qt.Key.Key_A)
-        
-        assert panel.quick_search_overlay.isVisible()
+    cfg = Config()
+    original_get = cfg.get
+    
+    class MockConfig:
+        def __init__(self):
+            self.overrides = {}
+            
+        def set(self, section, key, value):
+            if section not in self.overrides:
+                self.overrides[section] = {}
+            self.overrides[section][key] = value
+            
+        def get(self, *keys, default=None):
+            if len(keys) == 2:
+                section, key = keys
+                if section in self.overrides and key in self.overrides[section]:
+                    return self.overrides[section][key]
+            return original_get(*keys, default=default)
+
+    m = MockConfig()
+    with patch.object(cfg, "get", side_effect=m.get):
+        yield m
+
+def test_quick_search_activation(qtbot, tmp_path, mock_config):
+    from atbcmder.ui.file_panel import FilePanel
+    from PySide6.QtCore import Qt
+    
+    mock_config.set("quick_search", "trigger_mode", "letter_explicit")
+    
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.show()
+    
+    view = panel.current_view()
+    qtbot.keyClick(view, Qt.Key.Key_A)
+    
+    assert panel.quick_search_overlay.isVisible()

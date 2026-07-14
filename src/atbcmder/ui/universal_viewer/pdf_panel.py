@@ -1,5 +1,6 @@
 from __future__ import annotations
 import os
+import time
 from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
     QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit
@@ -32,6 +33,7 @@ class PdfPanel(BaseViewerPanel):
         self.bookmark_model = None
         self.search_model = None
         self.nav = None
+        self.last_page_turn = 0.0
         
         if not QTPDF_AVAILABLE:
             lbl = QLabel("PySide6.QtPdf not found. Cannot render PDF visually.")
@@ -98,6 +100,8 @@ class PdfPanel(BaseViewerPanel):
         self.search_input.setMaximumWidth(150)
         self.find_prev_btn = QPushButton("Find Prev")
         self.find_next_btn = QPushButton("Find Next")
+        self.find_prev_btn.setEnabled(False)
+        self.find_next_btn.setEnabled(False)
         
         self.search_input.textChanged.connect(self._on_search_text_changed)
         self.search_input.returnPressed.connect(self._find_next)
@@ -179,11 +183,16 @@ class PdfPanel(BaseViewerPanel):
             if self.view.pageMode() == QPdfView.PageMode.SinglePage:
                 delta = event.angleDelta().y()
                 scroll_bar = self.view.verticalScrollBar()
+                now = time.time()
                 if delta < 0 and scroll_bar.value() >= scroll_bar.maximum():
-                    self._nav_next()
+                    if now - self.last_page_turn >= 0.25:
+                        self._nav_next()
+                        self.last_page_turn = now
                     return True
                 elif delta > 0 and scroll_bar.value() <= scroll_bar.minimum():
-                    self._nav_prev()
+                    if now - self.last_page_turn >= 0.25:
+                        self._nav_prev()
+                        self.last_page_turn = now
                     return True
                     
         return super().eventFilter(obj, event)
@@ -201,8 +210,10 @@ class PdfPanel(BaseViewerPanel):
         # Automatically hide bookmarks if empty
         if self.bookmark_model.rowCount() == 0:
             self.bookmark_view.hide()
+            self.toggle_bookmarks_btn.setChecked(False)
         else:
             self.bookmark_view.show()
+            self.toggle_bookmarks_btn.setChecked(True)
             # expanding all might be too much for large pdfs, just expand level 1
             self.bookmark_view.expandToDepth(0)
 
@@ -271,6 +282,9 @@ class PdfPanel(BaseViewerPanel):
     def _on_search_text_changed(self, text: str) -> None:
         if self.search_model:
             self.search_model.setSearchString(text)
+        has_text = bool(text)
+        self.find_prev_btn.setEnabled(has_text)
+        self.find_next_btn.setEnabled(has_text)
             
     def _find_next(self) -> None:
         pass

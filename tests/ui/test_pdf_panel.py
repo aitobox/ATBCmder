@@ -32,6 +32,35 @@ def test_bookmark_scroll_forwarding(qtbot) -> None:
     qtbot.addWidget(panel)
     assert hasattr(panel, 'eventFilter')
 
+    from unittest.mock import patch
+    from PySide6.QtGui import QWheelEvent, QKeyEvent
+    from PySide6.QtCore import Qt, QPoint, QPointF, QCoreApplication, QEvent
+
+    with patch.object(QCoreApplication, 'postEvent') as mock_post:
+        wheel_event = QWheelEvent(
+            QPointF(0, 0), QPointF(0, 0), QPoint(0, -120), QPoint(0, -120),
+            Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier,
+            Qt.ScrollPhase.NoScrollPhase, False
+        )
+        QCoreApplication.sendEvent(panel.bookmark_view.viewport(), wheel_event)
+        
+        assert mock_post.called
+        args, _ = mock_post.call_args
+        target, posted_event = args
+        assert target == panel.view.viewport()
+        assert posted_event.type() == QEvent.Type.Wheel
+
+    with patch.object(QCoreApplication, 'postEvent') as mock_post:
+        key_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_PageDown, Qt.KeyboardModifier.NoModifier, "")
+        QCoreApplication.sendEvent(panel.bookmark_view.viewport(), key_event)
+        
+        assert mock_post.called
+        args, _ = mock_post.call_args
+        target, posted_event = args
+        assert target == panel.view.viewport()
+        assert posted_event.type() == QEvent.Type.KeyPress
+        assert posted_event.key() == Qt.Key.Key_PageDown
+
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
 def test_resize_event_override(qtbot) -> None:
     panel = PdfPanel()

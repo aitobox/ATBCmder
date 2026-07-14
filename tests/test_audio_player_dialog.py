@@ -1,8 +1,7 @@
-import pytest
-from PySide6.QtWidgets import QApplication
 from atbcmder.ui.audio_player_dialog import AudioPlayerDialog
+from typing import Any
 
-def test_audio_player_dialog_initialization(qtbot):
+def test_audio_player_dialog_initialization(qtbot: Any) -> None:
     dlg = AudioPlayerDialog(["/dummy/path.mp3"], 0)
     qtbot.addWidget(dlg)
     assert dlg.windowTitle() == "Audio Player"

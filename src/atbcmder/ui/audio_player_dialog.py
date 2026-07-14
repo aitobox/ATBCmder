@@ -1,9 +1,10 @@
 from __future__ import annotations
-from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QListWidget, QPushButton
+from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QListWidget, QPushButton, QWidget
 from atbcmder.core.i18n import tr
 
+
 class AudioPlayerDialog(QDialog):
-    def __init__(self, filepaths: list[str], current_index: int = 0, parent=None):
+    def __init__(self, filepaths: list[str], current_index: int = 0, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.filepaths = filepaths
         self.current_index = current_index

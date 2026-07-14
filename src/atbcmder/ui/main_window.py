@@ -8,7 +8,7 @@ import os
 import sys
 import subprocess
 from pathlib import Path
-from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess
+from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer
 from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout,
@@ -1404,6 +1404,10 @@ class MainWindow(QMainWindow):
             dlg.exec()
             return
             
+        if filepath.lower().endswith(AUDIO_EXTS):
+            self.cmd_View()
+            return
+            
         from atbcmder.ui.universal_viewer import UniversalViewerDialog
         dlg = UniversalViewerDialog(filepath, self)
         dlg.exec()
@@ -1796,11 +1800,7 @@ class MainWindow(QMainWindow):
         audio_paths = [e.path for e in entries if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS)]
         
         if audio_paths:
-            # If we only have 1 audio file selected, try to get siblings
-            if len(audio_paths) == 1 and not selected_entries:
-                audio_paths, start_idx = self._build_audio_list(audio_paths[0], model)
-            else:
-                start_idx = 0
+            start_idx = 0
                 
             if self._active_audio_player:
                 self._active_audio_player.append_tracks(audio_paths)
@@ -1851,9 +1851,32 @@ class MainWindow(QMainWindow):
             self.right_panel.bg_ops_container.setVisible(True)
             self._audio_bg_btn = btn
             
+            self._audio_marquee_timer = QTimer(self)
+            self._audio_marquee_timer.timeout.connect(self._update_audio_marquee)
+            
+            if self._active_audio_player and self._active_audio_player.filepaths:
+                current_file = self._active_audio_player.filepaths[self._active_audio_player.current_index]
+                self._audio_marquee_text = os.path.basename(current_file)
+            else:
+                self._audio_marquee_text = "Audio Playing"
+                
+            self._audio_marquee_pos = 0
+            self._audio_marquee_timer.start(250)
+
+    def _update_audio_marquee(self) -> None:
+        if hasattr(self, '_audio_bg_btn') and hasattr(self, '_audio_marquee_text'):
+            text = self._audio_marquee_text
+            if len(text) <= 15:
+                self._audio_bg_btn.setText(f"🎵 Audio Playing - {text}")
+            else:
+                display_text = (text + " *** " + text)[self._audio_marquee_pos : self._audio_marquee_pos + 15]
+                self._audio_bg_btn.setText(f"🎵 Audio Playing - {display_text}")
+                self._audio_marquee_pos = (self._audio_marquee_pos + 1) % (len(text) + 5)
+            
     def _on_audio_track_changed(self, filepath: str) -> None:
         if hasattr(self, '_audio_bg_btn'):
-            self._audio_bg_btn.setText(f"🎵 {os.path.basename(filepath)}")
+            self._audio_marquee_text = os.path.basename(filepath)
+            self._audio_marquee_pos = 0
             self._audio_bg_btn.setToolTip(filepath)
             
     def _restore_audio_dialog(self) -> None:
@@ -1862,14 +1885,20 @@ class MainWindow(QMainWindow):
             self._active_audio_player.raise_()
             self._active_audio_player.activateWindow()
             if hasattr(self, '_audio_bg_btn'):
+                self._audio_marquee_timer.stop()
+                self._audio_marquee_timer.deleteLater()
+                delattr(self, '_audio_marquee_timer')
                 self._audio_bg_btn.deleteLater()
-                del self._audio_bg_btn
+                delattr(self, '_audio_bg_btn')
 
     def _on_audio_player_finished(self) -> None:
         self._active_audio_player = None
         if hasattr(self, '_audio_bg_btn'):
+            self._audio_marquee_timer.stop()
+            self._audio_marquee_timer.deleteLater()
+            delattr(self, '_audio_marquee_timer')
             self._audio_bg_btn.deleteLater()
-            del self._audio_bg_btn
+            delattr(self, '_audio_bg_btn')
 
     def cmd_SpotlightSearch(self) -> None:
         """Run a macOS Spotlight search via mdfind and navigate to results.

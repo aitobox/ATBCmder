@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget,
     QTableView, QHeaderView, QLabel, QMenu, QMessageBox,
     QInputDialog, QAbstractItemView, QToolButton, QComboBox,
-    QStackedWidget, QSplitter, QApplication
+    QStackedWidget, QSplitter, QApplication, QSizePolicy
 )
 
 from ..core.config import Config
@@ -729,7 +729,6 @@ class FilePanel(QWidget):
         
         self.drive_combo = QComboBox(self)
         self.drive_combo.setMaximumWidth(120)
-        self.drive_combo.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.drive_combo.currentIndexChanged.connect(self._on_drive_combo_changed)
         self.drive_layout.addWidget(self.drive_combo)
         
@@ -859,6 +858,11 @@ class FilePanel(QWidget):
         path = self.drive_combo.itemData(index)
         if path and self.current_model():
             self.current_model().navigate_to(path)
+            # Restore focus to view so keyboard navigation works in panel
+            view = self.current_view()
+            if view:
+                from PySide6.QtCore import QTimer
+                QTimer.singleShot(50, view.setFocus)
 
     def _on_btn_up_clicked(self) -> None:
         if self.current_model():

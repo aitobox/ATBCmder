@@ -3275,6 +3275,7 @@ originally written in Pascal (Lazarus/FPC).</p>
         panel = self.active_panel
         if panel and 0 <= index < panel.drive_combo.count():
             panel.drive_combo.setCurrentIndex(index)
+            panel._on_drive_combo_changed(index)
 
     def cmd_SrcOpenDrives(self) -> None:
         """Show drives popup for active panel."""
@@ -3284,10 +3285,14 @@ originally written in Pascal (Lazarus/FPC).</p>
 
     def cmd_LeftOpenDrives(self) -> None:
         """Show drives popup for left panel."""
+        self._set_active_panel(self.left_panel)
+        self.left_panel.drive_combo.setFocus()
         self.left_panel.drive_combo.showPopup()
 
     def cmd_RightOpenDrives(self) -> None:
         """Show drives popup for right panel."""
+        self._set_active_panel(self.right_panel)
+        self.right_panel.drive_combo.setFocus()
         self.right_panel.drive_combo.showPopup()
 
     def cmd_MapNetworkDrive(self) -> None:

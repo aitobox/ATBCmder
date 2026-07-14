@@ -430,39 +430,37 @@ class HotkeysPage(QWidget):
 
 
 class HotkeyEditDialog(QDialog):
-    def __init__(self, context: str, key: str = "", command: str = "", parent=None) -> None:
+    def __init__(self, context: str, command: str, primary_key: str = "", secondary_key: str = "", parent=None) -> None:
         super().__init__(parent)
         self.setMinimumWidth(350)
 
         layout = QVBoxLayout(self)
         form = QFormLayout()
 
-        self.key_edit = QKeySequenceEdit(self)
-        if key:
-            self.key_edit.setKeySequence(QKeySequence(key))
+        self.primary_edit = QKeySequenceEdit(self)
+        if primary_key:
+            self.primary_edit.setKeySequence(QKeySequence(primary_key))
+            
+        self.secondary_edit = QKeySequenceEdit(self)
+        if secondary_key:
+            self.secondary_edit.setKeySequence(QKeySequence(secondary_key))
 
-        self.cmd_combo = QComboBox(self)
-        self.cmd_combo.setEditable(True)
         from atbcmder.core.cmd_registry import get_registry
         reg = get_registry()
-        all_cmds = reg.list_all()
         
-        for cmd_id in all_cmds:
-            info = reg.get_info(cmd_id)
-            desc = _cmd_desc(cmd_id)
-            self.cmd_combo.addItem(f"{cmd_id} - {desc}", cmd_id)
+        # Just display the command and its description
+        desc = _cmd_desc(command)
+        self.command_label_value = QLabel(f"{command} - {desc}")
+        # Store raw command for get_data
+        self._raw_command = command
         
-        if command:
-            idx = self.cmd_combo.findData(command)
-            if idx >= 0:
-                self.cmd_combo.setCurrentIndex(idx)
-            else:
-                self.cmd_combo.setCurrentText(command)
-
-        self._shortcut_label = QLabel()
+        self._primary_label = QLabel()
+        self._secondary_label = QLabel()
         self._command_label = QLabel()
-        form.addRow(self._shortcut_label, self.key_edit)
-        form.addRow(self._command_label, self.cmd_combo)
+        
+        form.addRow(self._command_label, self.command_label_value)
+        form.addRow(self._primary_label, self.primary_edit)
+        form.addRow(self._secondary_label, self.secondary_edit)
         layout.addLayout(form)
 
         btn_box = QDialogButtonBox(
@@ -477,16 +475,18 @@ class HotkeyEditDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Edit Hotkey"))
-        self._shortcut_label.setText(tr("Shortcut:"))
         self._command_label.setText(tr("Command:"))
+        self._primary_label.setText(tr("Primary Shortcut:"))
+        self._secondary_label.setText(tr("Secondary Shortcut:"))
 
-    def get_data(self) -> tuple[str, str]:
-        seq = self.key_edit.keySequence().toString()
-        cmd_text = self.cmd_combo.currentText().strip()
-        if " - " in cmd_text:
-            cmd = cmd_text.split(" - ")[0]
-        else:
-            cmd = cmd_text
-        if seq.startswith("Cmd+"):
-            seq = "Ctrl+" + seq[4:]
-        return seq, cmd
+    def get_data(self) -> tuple[str, str, str]:
+        cmd = self._raw_command
+        seq_pri = self.primary_edit.keySequence().toString()
+        seq_sec = self.secondary_edit.keySequence().toString()
+        
+        if seq_pri.startswith("Cmd+"):
+            seq_pri = "Ctrl+" + seq_pri[4:]
+        if seq_sec.startswith("Cmd+"):
+            seq_sec = "Ctrl+" + seq_sec[4:]
+            
+        return cmd, seq_pri, seq_sec

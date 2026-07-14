@@ -42,17 +42,34 @@ class PdfPanel(BaseViewerPanel):
             return
 
         self.doc = QPdfDocument(self)
-        self.view = QPdfView(self)
+        
+        self.views_container = QWidget(self)
+        self.views_layout = QHBoxLayout(self.views_container)
+        self.views_layout.setContentsMargins(0, 0, 0, 0)
+        self.views_layout.setSpacing(2)
+        
+        self.view = QPdfView(self.views_container)
         self.view.setDocument(self.doc)
         self.view.setPageMode(QPdfView.PageMode.MultiPage)
         self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
         
+        self.view_right = QPdfView(self.views_container)
+        self.view_right.setDocument(self.doc)
+        self.view_right.setPageMode(QPdfView.PageMode.MultiPage)
+        self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        self.view_right.hide()
+        
+        self.views_layout.addWidget(self.view)
+        self.views_layout.addWidget(self.view_right)
+        
         self.nav = self.view.pageNavigator()
+        self.nav_right = self.view_right.pageNavigator()
         
         # Search Model Setup
         self.search_model = QPdfSearchModel(self)
         self.search_model.setDocument(self.doc)
         self.view.setSearchModel(self.search_model)
+        self.view_right.setSearchModel(self.search_model)
         
         # --- Top Controls ---
         self.toolbar_widget = QWidget(self)
@@ -66,6 +83,12 @@ class PdfPanel(BaseViewerPanel):
         self.toggle_bookmarks_btn.setCheckable(True)
         self.toggle_bookmarks_btn.setChecked(True)
         self.toggle_bookmarks_btn.clicked.connect(self._toggle_bookmarks)
+        
+        self.toggle_dual_btn = QPushButton("Dual View")
+        self.toggle_dual_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.toggle_dual_btn.setAutoDefault(False)
+        self.toggle_dual_btn.setCheckable(True)
+        self.toggle_dual_btn.clicked.connect(self._toggle_dual_mode)
         
         # Navigation
         self.prev_btn = QPushButton("◀")
@@ -119,6 +142,7 @@ class PdfPanel(BaseViewerPanel):
         
         # Add to layout
         self.toolbar_layout.addWidget(self.toggle_bookmarks_btn)
+        self.toolbar_layout.addWidget(self.toggle_dual_btn)
         self.toolbar_layout.addSpacing(10)
         self.toolbar_layout.addWidget(self.zoom_combo)
         self.toolbar_layout.addSpacing(5)
@@ -151,7 +175,7 @@ class PdfPanel(BaseViewerPanel):
         self.bookmark_view.activated.connect(self._bookmark_activated)
         
         self.splitter.addWidget(self.bookmark_view)
-        self.splitter.addWidget(self.view)
+        self.splitter.addWidget(self.views_container)
         
         # Default ratio 1:3
         self.splitter.setStretchFactor(0, 1)
@@ -163,8 +187,13 @@ class PdfPanel(BaseViewerPanel):
         self.nav.currentPageChanged.connect(self._on_page_changed)
         self.view.zoomFactorChanged.connect(self._on_zoom_changed)
         
+        self._syncing_scroll = False
+        self.view.verticalScrollBar().valueChanged.connect(self._sync_scroll)
+        self.view_right.verticalScrollBar().valueChanged.connect(self._sync_scroll)
+        
         self.bookmark_view.viewport().installEventFilter(self)
         self.view.viewport().installEventFilter(self)
+        self.view_right.viewport().installEventFilter(self)
 
     def eventFilter(self, obj: QObject, event: QEvent) -> bool:
         if not QTPDF_AVAILABLE:
@@ -241,11 +270,50 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.blockSignals(False)
 
     # --- Zoom Slots ---
+    def _toggle_dual_mode(self) -> None:
+        if self.toggle_dual_btn.isChecked():
+            self.view_right.show()
+            self._syncing_scroll = True
+            sb_left = self.view.verticalScrollBar()
+            sb_right = self.view_right.verticalScrollBar()
+            total_h = sb_left.maximum() + self.view.viewport().height()
+            page_count = self.doc.pageCount()
+            if page_count > 0:
+                page_h = total_h / page_count
+                sb_right.setValue(int(sb_left.value() + page_h))
+            self._syncing_scroll = False
+        else:
+            self.view_right.hide()
+
+    def _sync_scroll(self) -> None:
+        if self._syncing_scroll or not self.toggle_dual_btn.isChecked():
+            return
+            
+        page_count = self.doc.pageCount()
+        if page_count <= 0:
+            return
+            
+        self._syncing_scroll = True
+        sb_left = self.view.verticalScrollBar()
+        sb_right = self.view_right.verticalScrollBar()
+        
+        total_h = sb_left.maximum() + self.view.viewport().height()
+        page_h = total_h / page_count
+        
+        sender = self.sender()
+        if sender == sb_left:
+            sb_right.setValue(int(sb_left.value() + page_h))
+        elif sender == sb_right:
+            sb_left.setValue(int(sb_right.value() - page_h))
+            
+        self._syncing_scroll = False
+
     # --- Zoom Slots ---
     def _on_zoom_combo_activated(self, index: int = -1):
         text = self.zoom_combo.currentText().strip()
         if text.lower() == "fit width":
             self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+            self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
         else:
             try:
                 val_str = text.replace('%', '').strip()
@@ -253,13 +321,17 @@ class PdfPanel(BaseViewerPanel):
                 if val > 0:
                     self.view.setZoomMode(QPdfView.ZoomMode.Custom)
                     self.view.setZoomFactor(val / 100.0)
+                    self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
+                    self.view_right.setZoomFactor(val / 100.0)
             except ValueError:
                 pass
 
     def _on_zoom_slider_changed(self, value: int) -> None:
         if self.view.zoomMode() != QPdfView.ZoomMode.Custom:
             self.view.setZoomMode(QPdfView.ZoomMode.Custom)
+            self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
         self.view.setZoomFactor(value / 100.0)
+        self.view_right.setZoomFactor(value / 100.0)
 
     def _on_zoom_changed(self, factor: float):
         if self.view.zoomMode() == QPdfView.ZoomMode.FitToWidth:
@@ -303,10 +375,12 @@ class PdfPanel(BaseViewerPanel):
 
     def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
-        if not QTPDF_AVAILABLE or not self.view:
+        if not QTPDF_AVAILABLE or not getattr(self, 'view', None):
             return
         if self.view.zoomMode() == QPdfView.ZoomMode.FitToWidth:
             # Briefly set to custom and back to force a recalculation
             self.view.setZoomMode(QPdfView.ZoomMode.Custom)
             self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
-
+            if hasattr(self, 'view_right'):
+                self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
+                self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)

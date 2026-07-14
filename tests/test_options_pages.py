@@ -286,6 +286,15 @@ class TestQuickSearchPage:
         assert Config().get("quick_search", "case_sensitive") is True
         Config().set("quick_search", "case_sensitive", False)
 
+    def test_quicksearch_page_trigger_mode(self, qtbot):
+        from atbcmder.ui.options.page_quicksearch import QuickSearchPage
+        from atbcmder.core.config import Config
+        Config().set("quick_search", "trigger_mode", "letter_implicit")
+        page = QuickSearchPage()
+        qtbot.addWidget(page)
+        # verify radio button is checked
+        assert page._trigger_letter_implicit.isChecked()
+
 
 class TestPluginsPage:
     def test_creation(self, qtbot):

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox,
                                 QVBoxLayout, QGroupBox, QLabel,
-                                QWidget)
+                                QWidget, QRadioButton, QButtonGroup)
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.i18n import tr
@@ -22,6 +22,33 @@ class QuickSearchPage(BaseOptionsPage):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
+
+        # Trigger Mode group
+        self._trigger_group = QGroupBox()
+        trigger_layout = QVBoxLayout(self._trigger_group)
+        self._trigger_btn_group = QButtonGroup(self)
+
+        self._trigger_cmd_opt_letter = QRadioButton()
+        self._trigger_opt_letter = QRadioButton()
+        self._trigger_letter_implicit = QRadioButton()
+        self._trigger_letter_explicit = QRadioButton()
+        self._trigger_disabled = QRadioButton()
+
+        self._trigger_btn_group.addButton(self._trigger_cmd_opt_letter)
+        self._trigger_btn_group.addButton(self._trigger_opt_letter)
+        self._trigger_btn_group.addButton(self._trigger_letter_implicit)
+        self._trigger_btn_group.addButton(self._trigger_letter_explicit)
+        self._trigger_btn_group.addButton(self._trigger_disabled)
+
+        self._trigger_btn_group.buttonClicked.connect(self.mark_dirty)
+
+        trigger_layout.addWidget(self._trigger_cmd_opt_letter)
+        trigger_layout.addWidget(self._trigger_opt_letter)
+        trigger_layout.addWidget(self._trigger_letter_implicit)
+        trigger_layout.addWidget(self._trigger_letter_explicit)
+        trigger_layout.addWidget(self._trigger_disabled)
+
+        layout.addWidget(self._trigger_group)
 
         # Quick Search group
         self._search_group = QGroupBox()
@@ -70,6 +97,13 @@ class QuickSearchPage(BaseOptionsPage):
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
+        self._trigger_group.setTitle(tr("Trigger Mode"))
+        self._trigger_cmd_opt_letter.setText(tr("Cmd+Opt+Letter"))
+        self._trigger_opt_letter.setText(tr("Opt+Letter"))
+        self._trigger_letter_implicit.setText(tr("Letter only (implicit)"))
+        self._trigger_letter_explicit.setText(tr("Letter only (dialog)"))
+        self._trigger_disabled.setText(tr("Disabled"))
+
         self._search_group.setTitle(tr("Quick Search"))
         self._beginning_check.setText(tr("Match beginning of filename"))
         self._ending_check.setText(tr("Match ending of filename"))
@@ -84,6 +118,19 @@ class QuickSearchPage(BaseOptionsPage):
     def load_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
+        
+        trigger_mode = cfg.get("quick_search", "trigger_mode", default="letter_explicit")
+        if trigger_mode == "cmd_opt_letter":
+            self._trigger_cmd_opt_letter.setChecked(True)
+        elif trigger_mode == "opt_letter":
+            self._trigger_opt_letter.setChecked(True)
+        elif trigger_mode == "letter_implicit":
+            self._trigger_letter_implicit.setChecked(True)
+        elif trigger_mode == "disabled":
+            self._trigger_disabled.setChecked(True)
+        else:
+            self._trigger_letter_explicit.setChecked(True)
+
         self._beginning_check.setChecked(cfg.get("quick_search", "match_beginning", default=True))
         self._ending_check.setChecked(cfg.get("quick_search", "match_ending", default=True))
         self._case_check.setChecked(cfg.get("quick_search", "case_sensitive", default=False))
@@ -96,6 +143,19 @@ class QuickSearchPage(BaseOptionsPage):
     def save_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
+
+        if self._trigger_cmd_opt_letter.isChecked():
+            trigger_mode = "cmd_opt_letter"
+        elif self._trigger_opt_letter.isChecked():
+            trigger_mode = "opt_letter"
+        elif self._trigger_letter_implicit.isChecked():
+            trigger_mode = "letter_implicit"
+        elif self._trigger_disabled.isChecked():
+            trigger_mode = "disabled"
+        else:
+            trigger_mode = "letter_explicit"
+        cfg.set("quick_search", "trigger_mode", trigger_mode)
+
         cfg.set("quick_search", "match_beginning", self._beginning_check.isChecked())
         cfg.set("quick_search", "match_ending", self._ending_check.isChecked())
         cfg.set("quick_search", "case_sensitive", self._case_check.isChecked())

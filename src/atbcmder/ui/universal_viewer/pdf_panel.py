@@ -231,6 +231,18 @@ class PdfPanel(BaseViewerPanel):
                     QCoreApplication.postEvent(self.view.viewport(), new_event)
                     return True
                     
+        # 1.5 Ctrl + Wheel for zoom
+        if event.type() == QEvent.Type.Wheel and obj in (self.view.viewport(), self.view_right.viewport()):
+            if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+                delta = event.angleDelta().y()
+                if delta != 0:
+                    current_zoom = self.zoom_slider.value()
+                    # Calculate new zoom (e.g., +/- 10% per tick)
+                    step = 10 if delta > 0 else -10
+                    new_zoom = max(self.zoom_slider.minimum(), min(self.zoom_slider.maximum(), current_zoom + step))
+                    self.zoom_slider.setValue(new_zoom)
+                return True
+                
         # 2. Single Page wheel handling
         if hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked():
             if event.type() == QEvent.Type.Wheel and obj in (self.view.viewport(), self.view_right.viewport()):

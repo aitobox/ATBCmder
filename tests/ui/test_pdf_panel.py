@@ -1,10 +1,9 @@
 # tests/ui/test_pdf_panel.py
 import pytest
-from PySide6.QtWidgets import QApplication, QPushButton, QLineEdit
 from atbcmder.ui.universal_viewer.pdf_panel import PdfPanel, QTPDF_AVAILABLE
 
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
-def test_pdf_panel_toolbar_layout(qtbot):
+def test_pdf_panel_toolbar_layout(qtbot) -> None:
     panel = PdfPanel()
     qtbot.addWidget(panel)
     

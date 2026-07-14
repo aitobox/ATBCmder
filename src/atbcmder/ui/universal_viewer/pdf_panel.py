@@ -2,7 +2,7 @@ from __future__ import annotations
 import os
 from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
-    QWidget, QSplitter, QTreeView, QSpinBox
+    QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit
 )
 from PySide6.QtCore import Qt, QPointF
 from .base_panel import BaseViewerPanel
@@ -86,7 +86,6 @@ class PdfPanel(BaseViewerPanel):
         self.zoom_in_btn.clicked.connect(self._zoom_in)
         
         # Search Controls
-        from PySide6.QtWidgets import QLineEdit
         self.search_input = QLineEdit()
         self.search_input.setPlaceholderText("Search...")
         self.search_input.setMaximumWidth(150)

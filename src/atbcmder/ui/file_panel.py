@@ -1093,7 +1093,10 @@ class FilePanel(QWidget):
                 matched = (text_lower in name_lower)
                 
             if matched:
-                view.setCurrentIndex(model.index(row, 0))
+                idx = model.index(row, 0)
+                view.setCurrentIndex(idx)
+                from PySide6.QtWidgets import QAbstractItemView
+                view.scrollTo(idx, QAbstractItemView.ScrollHint.EnsureVisible)
                 return
 
     def _find_next_quick_match(self, text: str, direction: int) -> None:

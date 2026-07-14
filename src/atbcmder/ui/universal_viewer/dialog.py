@@ -25,7 +25,7 @@ class UniversalViewerDialog(QDialog):
         self._load_file()
         
         from atbcmder.core.i18n import on_language_changed
-        on_language_changed.connect(self.retranslate_ui)
+        self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
     def retranslate_ui(self) -> None:
         """Re-apply translations."""
@@ -67,11 +67,8 @@ class UniversalViewerDialog(QDialog):
         return TextPanel(self)
 
     def closeEvent(self, event):
-        from atbcmder.core.i18n import on_language_changed
-        try:
-            on_language_changed.disconnect(self.retranslate_ui)
-        except (RuntimeError, TypeError):
-            pass
+        if hasattr(self, '_unsubscribe_i18n'):
+            self._unsubscribe_i18n()
             
         for i in range(self.stack.count()):
             widget = self.stack.widget(i)

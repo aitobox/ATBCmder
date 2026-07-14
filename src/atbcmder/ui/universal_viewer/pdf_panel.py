@@ -202,6 +202,8 @@ class PdfPanel(BaseViewerPanel):
         self.bookmark_view.viewport().installEventFilter(self)
         self.view.viewport().installEventFilter(self)
         self.view_right.viewport().installEventFilter(self)
+        self.view.installEventFilter(self)
+        self.view_right.installEventFilter(self)
 
     def eventFilter(self, obj: QObject, event: QEvent) -> bool:
         if not QTPDF_AVAILABLE:
@@ -258,6 +260,25 @@ class PdfPanel(BaseViewerPanel):
                 )
                 QCoreApplication.postEvent(self.view_right.viewport(), new_event)
                 return True
+
+        # 4. Handle Keyboard Navigation for Dual View
+        if hasattr(self, 'toggle_dual_btn') and self.toggle_dual_btn.isChecked():
+            if event.type() == QEvent.Type.KeyPress and obj in (self.view, self.view_right, self.view.viewport(), self.view_right.viewport()):
+                key = event.key()
+                # In Single Page mode, intercept page flip keys to jump exactly 2 pages
+                if hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked():
+                    if key in (Qt.Key.Key_PageDown, Qt.Key.Key_Space):
+                        self._nav_next()
+                        return True
+                    elif key == Qt.Key.Key_PageUp:
+                        self._nav_prev()
+                        return True
+                else:
+                    # In Continuous mode, forward keys from left view to right view because left scrollbar is disabled
+                    if obj in (self.view, self.view.viewport()) and key in (Qt.Key.Key_PageDown, Qt.Key.Key_PageUp, Qt.Key.Key_Space, Qt.Key.Key_Up, Qt.Key.Key_Down):
+                        new_event = QKeyEvent(QEvent.Type.KeyPress, key, event.modifiers(), event.text())
+                        QCoreApplication.postEvent(self.view_right, new_event)
+                        return True
 
         return super().eventFilter(obj, event)
 

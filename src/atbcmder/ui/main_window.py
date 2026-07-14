@@ -37,6 +37,8 @@ from .viewer import ViewerDialog
 from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
 from .editor import EditorDialog
+from .audio_player_dialog import AudioPlayerDialog
+from PySide6.QtMultimedia import QMediaPlayer
 
 # Advanced dialog imports
 from .search_dlg import SearchDialog
@@ -86,6 +88,7 @@ class MainWindow(QMainWindow):
         # Dual Panels in Splitter
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
         self._search_dialogs = []
+        self._active_audio_player: AudioPlayerDialog | None = None
         
         # Load paths from config
         left_path = self._cfg.get("panels", "left_path", default=str(Path.home()))
@@ -1778,6 +1781,38 @@ class MainWindow(QMainWindow):
         if not model or not view:
             return
 
+        selected_entries = model.selected_entries()
+        entries = selected_entries if selected_entries else []
+        if not entries:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entries = [model.entry_at(row)]
+                
+        if not entries:
+            return
+            
+        AUDIO_EXTS = {".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac"}
+        audio_paths = [e.path for e in entries if not e.is_dir and e.path.lower().endswith(tuple(AUDIO_EXTS))]
+        
+        if audio_paths:
+            # If we only have 1 audio file selected, try to get siblings
+            if len(audio_paths) == 1 and not selected_entries:
+                audio_paths, start_idx = self._build_audio_list(audio_paths[0], model)
+            else:
+                start_idx = 0
+                
+            if self._active_audio_player:
+                self._active_audio_player.append_tracks(audio_paths)
+                if not self._active_audio_player.isVisible() and self._active_audio_player.player.playbackState() != QMediaPlayer.PlaybackState.PlayingState:
+                    self._active_audio_player.play_track(len(self._active_audio_player.filepaths) - len(audio_paths))
+            else:
+                self._active_audio_player = AudioPlayerDialog(audio_paths, start_idx, self)
+                self._active_audio_player.background_requested.connect(self._on_audio_background_requested)
+                self._active_audio_player.track_changed.connect(self._on_audio_track_changed)
+                self._active_audio_player.finished.connect(self._on_audio_player_finished)
+                self._active_audio_player.show()
+            return
+
         row = view.currentIndex().row()
         if row < 0:
             return
@@ -1792,6 +1827,51 @@ class MainWindow(QMainWindow):
                 return
             dlg = UniversalViewerDialog(entry.path, self)
             dlg.exec()
+
+    def _build_audio_list(self, current_path: str, model) -> tuple[list[str], int]:
+        AUDIO_EXTS = {".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac"}
+        audio_list = []
+        current_idx = 0
+        for i in range(model.rowCount()):
+            e = model.entry_at(i)
+            if not e.is_dir and e.path.lower().endswith(tuple(AUDIO_EXTS)):
+                if e.path == current_path:
+                    current_idx = len(audio_list)
+                audio_list.append(e.path)
+        return audio_list if audio_list else [current_path], current_idx
+
+    def _on_audio_background_requested(self):
+        # Create a background indicator in the right panel
+        if not hasattr(self, '_audio_bg_btn'):
+            from PySide6.QtWidgets import QToolButton
+            btn = QToolButton(self.right_panel.bg_ops_container)
+            btn.setText("🎵 Audio Playing")
+            btn.setAutoRaise(True)
+            btn.clicked.connect(self._restore_audio_dialog)
+            self.right_panel.bg_ops_container.layout().addWidget(btn)
+            self.right_panel.bg_ops_container.setVisible(True)
+            self._audio_bg_btn = btn
+            
+    def _on_audio_track_changed(self, filepath: str):
+        if hasattr(self, '_audio_bg_btn'):
+            import os
+            self._audio_bg_btn.setText(f"🎵 {os.path.basename(filepath)}")
+            self._audio_bg_btn.setToolTip(filepath)
+            
+    def _restore_audio_dialog(self):
+        if self._active_audio_player:
+            self._active_audio_player.showNormal()
+            self._active_audio_player.raise_()
+            self._active_audio_player.activateWindow()
+            if hasattr(self, '_audio_bg_btn'):
+                self._audio_bg_btn.deleteLater()
+                del self._audio_bg_btn
+
+    def _on_audio_player_finished(self):
+        self._active_audio_player = None
+        if hasattr(self, '_audio_bg_btn'):
+            self._audio_bg_btn.deleteLater()
+            del self._audio_bg_btn
 
     def cmd_SpotlightSearch(self) -> None:
         """Run a macOS Spotlight search via mdfind and navigate to results.

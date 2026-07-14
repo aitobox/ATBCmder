@@ -7,16 +7,16 @@ from __future__ import annotations
 from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
-    ("cm_HelpIndex", "Help index", "F1", "help-contents"),
-    ("cm_HelpContents", "Help contents", "F1", "help-contents"),
-    ("cm_HelpKeyboard", "Keyboard shortcuts help", "", "input-keyboard"),
-    ("cm_HelpAbout", "About", "", "help-about"),
-    ("cm_Keyboard", "Keyboard reference", "", ""),
-    ("cm_CheckForUpdate", "Check for updates", "", ""),
-    ("cm_Changelog", "Show changelog", "", ""),
+    ("cm_HelpIndex", "Help index", ['F1'], "Main", "help-contents"),
+    ("cm_HelpContents", "Help contents", ['F1'], "Main", "help-contents"),
+    ("cm_HelpKeyboard", "Keyboard shortcuts help", [], "Main", "input-keyboard"),
+    ("cm_HelpAbout", "About", [], "Main", "help-about"),
+    ("cm_Keyboard", "Keyboard reference", [], "Main", ""),
+    ("cm_CheckForUpdate", "Check for updates", [], "Main", ""),
+    ("cm_Changelog", "Show changelog", [], "Main", ""),
 ]
 
 
 def register(reg: CommandRegistry) -> None:
-    for cmd_id, desc, shortcut, icon in _COMMANDS:
-        reg.register_stub(cmd_id, description=desc, category="Help", default_shortcut=shortcut, icon_name=icon)
+    for cmd_id, desc, shortcuts, ctx, icon in _COMMANDS:
+        reg.register_stub(cmd_id, description=desc, category="Help", default_shortcuts=shortcuts, hotkey_context=ctx, icon_name=icon)

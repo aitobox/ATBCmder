@@ -8,34 +8,34 @@ from atbcmder.core.cmd_registry import CommandRegistry
 
 # (id, description, shortcut, icon)
 _COMMANDS = [
-    ("cm_Copy", "Copy selected files", "F5", "edit-copy"),
-    ("cm_Move", "Move selected files", "F6", "edit-cut"),
-    ("cm_Delete", "Delete selected files", "F8", "edit-delete"),
-    ("cm_Rename", "Rename selected file", "F2", "edit-rename"),
-    ("cm_MkDir", "Create directory", "F7", "folder-new"),
-    ("cm_Edit", "Edit file", "F4", "document-edit"),
-    ("cm_View", "View file", "F3", "document-preview"),
-    ("cm_PackFiles", "Pack files into archive", "Alt+F5", "archive-insert"),
-    ("cm_ExtractFiles", "Extract files from archive", "Alt+F6", "archive-extract"),
-    ("cm_Wipe", "Securely delete (wipe)", "Alt+Del", "edit-delete-shred"),
-    ("cm_HardLink", "Create hard link", "", ""),
-    ("cm_SymLink", "Create symbolic link", "", ""),
-    ("cm_SetFileProperties", "Properties / attributes", "Alt+Enter", "document-properties"),
-    ("cm_SetFileDate", "Set file date/time", "", ""),
-    ("cm_ApplyFileCommand", "Apply shell command to file", "", ""),
-    ("cm_CopyFullPath", "Copy full path to clipboard", "", ""),
-    ("cm_CopyFileNameToClip", "Copy filename to clipboard", "", ""),
-    ("cm_CopyFullFilePathToClip", "Copy full file path to clipboard", "", ""),
-    ("cm_Open", "Open file/folder", "Enter", "document-open"),
-    ("cm_OpenAssoc", "Open with associated program", "", ""),
-    ("cm_ExecuteShellCommand", "Execute shell command", "", ""),
-    ("cm_QuickSearch", "Quick search in panel", "", ""),
-    ("cm_QuickFilter", "Quick filter in panel", "", ""),
-    ("cm_CopyNoConfirm", "Copy without confirmation", "", ""),
-    ("cm_MoveNoConfirm", "Move without confirmation", "", ""),
+    ("cm_Copy", "Copy selected files", ['F5'], "Main", "edit-copy"),
+    ("cm_Move", "Move selected files", ['F6'], "Main", "edit-cut"),
+    ("cm_Delete", "Delete selected files", ['F8', 'Delete'], "Main", "edit-delete"),
+    ("cm_Rename", "Rename selected file", ['F2', 'Shift+F6'], "Main", "edit-rename"),
+    ("cm_MkDir", "Create directory", ['F7'], "Main", "folder-new"),
+    ("cm_Edit", "Edit file", ['F4'], "Main", "document-edit"),
+    ("cm_View", "View file", ['F3'], "Main", "document-preview"),
+    ("cm_PackFiles", "Pack files into archive", ['Alt+F5'], "Main", "archive-insert"),
+    ("cm_ExtractFiles", "Extract files from archive", ['Alt+F9'], "Main", "archive-extract"),
+    ("cm_Wipe", "Securely delete (wipe)", ['Shift+Delete', 'Alt+Delete'], "FilePanel", "edit-delete-shred"),
+    ("cm_HardLink", "Create hard link", [], "Main", ""),
+    ("cm_SymLink", "Create symbolic link", [], "Main", ""),
+    ("cm_SetFileProperties", "Properties / attributes", ['Alt+Enter'], "Main", "document-properties"),
+    ("cm_SetFileDate", "Set file date/time", [], "Main", ""),
+    ("cm_ApplyFileCommand", "Apply shell command to file", [], "Main", ""),
+    ("cm_CopyFullPath", "Copy full path to clipboard", [], "Main", ""),
+    ("cm_CopyFileNameToClip", "Copy filename to clipboard", [], "Main", ""),
+    ("cm_CopyFullFilePathToClip", "Copy full file path to clipboard", [], "Main", ""),
+    ("cm_Open", "Open file/folder", ['Cmd+Down', 'Enter'], "Main", "document-open"),
+    ("cm_OpenAssoc", "Open with associated program", [], "Main", ""),
+    ("cm_ExecuteShellCommand", "Execute shell command", [], "Main", ""),
+    ("cm_QuickSearch", "Quick search in panel", ['Ctrl+F', 'Ctrl+S'], "Main", ""),
+    ("cm_QuickFilter", "Quick filter in panel", [], "Main", ""),
+    ("cm_CopyNoConfirm", "Copy without confirmation", [], "Main", ""),
+    ("cm_MoveNoConfirm", "Move without confirmation", [], "Main", ""),
 ]
 
 
 def register(reg: CommandRegistry) -> None:
-    for cmd_id, desc, shortcut, icon in _COMMANDS:
-        reg.register_stub(cmd_id, description=desc, category="File", default_shortcut=shortcut, icon_name=icon)
+    for cmd_id, desc, shortcuts, ctx, icon in _COMMANDS:
+        reg.register_stub(cmd_id, description=desc, category="File", default_shortcuts=shortcuts, hotkey_context=ctx, icon_name=icon)

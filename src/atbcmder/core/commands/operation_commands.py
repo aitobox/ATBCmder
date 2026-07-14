@@ -7,27 +7,27 @@ from __future__ import annotations
 from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
-    ("cm_Split", "Split file", "Alt+F6", "edit-cut"),
-    ("cm_Combine", "Combine split files", "Alt+F7", ""),
-    ("cm_CalculateChecksum", "Calculate checksum", "Ctrl+X", ""),
-    ("cm_VerifyChecksum", "Verify checksum", "", ""),
-    ("cm_SyncDirs", "Synchronize directories", "", "folder-sync"),
-    ("cm_MultiRename", "Multi-rename tool", "Ctrl+M", "edit-rename"),
-    ("cm_FileSearch", "Search for files", "Alt+F7", "edit-find"),
-    ("cm_SearchInFiles", "Search in files", "", ""),
-    ("cm_DiskBenchmark", "Disk benchmark", "", ""),
-    ("cm_FileLink", "Create file link", "", ""),
-    ("cm_CompareByContent", "Compare by content", "", ""),
-    ("cm_FileDiff", "Compare files", "", ""),
-    ("cm_CopyNamesToClip", "Copy names to clipboard", "", ""),
-    ("cm_CopyFullNamesToClip", "Copy full names to clipboard", "", ""),
-    ("cm_RuntimeProperties", "Runtime properties", "", ""),
-    ("cm_OperationsLog", "Show operations log", "", ""),
-    ("cm_ShowSysInfo", "Show system info", "", ""),
-    ("cm_RunTerm", "Run Terminal", "Ctrl+J", "utilities-terminal"),
+    ("cm_Split", "Split file", ['Alt+F6'], "Main", "edit-cut"),
+    ("cm_Combine", "Combine split files", ['Alt+F7'], "Main", ""),
+    ("cm_CalculateChecksum", "Calculate checksum", ['Ctrl+X'], "Main", ""),
+    ("cm_VerifyChecksum", "Verify checksum", [], "Main", ""),
+    ("cm_SyncDirs", "Synchronize directories", [], "Main", "folder-sync"),
+    ("cm_MultiRename", "Multi-rename tool", ['Ctrl+M'], "Main", "edit-rename"),
+    ("cm_FileSearch", "Search for files", ['Alt+F7'], "Main", "edit-find"),
+    ("cm_SearchInFiles", "Search in files", [], "Main", ""),
+    ("cm_DiskBenchmark", "Disk benchmark", [], "Main", ""),
+    ("cm_FileLink", "Create file link", [], "Main", ""),
+    ("cm_CompareByContent", "Compare by content", [], "Main", ""),
+    ("cm_FileDiff", "Compare files", [], "Main", ""),
+    ("cm_CopyNamesToClip", "Copy names to clipboard", ['Ctrl+Shift+X'], "Main", ""),
+    ("cm_CopyFullNamesToClip", "Copy full names to clipboard", ['Ctrl+Shift+C'], "Main", ""),
+    ("cm_RuntimeProperties", "Runtime properties", [], "Main", ""),
+    ("cm_OperationsLog", "Show operations log", [], "Main", ""),
+    ("cm_ShowSysInfo", "Show system info", [], "Main", ""),
+    ("cm_RunTerm", "Run Terminal", ['Ctrl+J'], "Main", "utilities-terminal"),
 ]
 
 
 def register(reg: CommandRegistry) -> None:
-    for cmd_id, desc, shortcut, icon in _COMMANDS:
-        reg.register_stub(cmd_id, description=desc, category="Operations", default_shortcut=shortcut, icon_name=icon)
+    for cmd_id, desc, shortcuts, ctx, icon in _COMMANDS:
+        reg.register_stub(cmd_id, description=desc, category="Operations", default_shortcuts=shortcuts, hotkey_context=ctx, icon_name=icon)

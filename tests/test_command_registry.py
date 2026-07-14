@@ -21,13 +21,13 @@ class TestCommandRegistry:
     def test_get_info(self):
         reg = CommandRegistry()
         reg.register("cm_Info", lambda: None, description="Info", category="File",
-                     default_shortcut="F5", icon_name="copy")
+                     default_shortcuts=["F5"], icon_name="copy")
         info = reg.get_info("cm_Info")
         assert info is not None
         assert info.id == "cm_Info"
         assert info.description == "Info"
         assert info.category == "File"
-        assert info.default_shortcut == "F5"
+        assert info.default_shortcuts == ["F5"]
         assert info.icon_name == "copy"
 
     def test_register_stub(self):

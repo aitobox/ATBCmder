@@ -114,12 +114,7 @@ def test_xml_to_dict_heuristics():
 def test_new_hotkey_defaults():
     from atbcmder.core.config import _DEFAULTS
     hotkeys = _DEFAULTS["hotkeys"]
-    assert hotkeys["Main"]["Ctrl+PgDn"] == "cm_OpenArchive"
-    assert "Editor" in hotkeys
-    assert hotkeys["Editor"]["F2"] == "cm_FileSave"
-    assert "Differ" in hotkeys
-    assert "FindFiles" in hotkeys
-    assert "MultiRename" in hotkeys
+    assert hotkeys == {}
 
 
 # ---------------------------------------------------------------------------

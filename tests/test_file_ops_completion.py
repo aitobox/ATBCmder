@@ -304,8 +304,5 @@ def test_hotkeys_page_reset_defaults(qtbot):
     # Now trigger reset defaults
     page._on_reset()
     
-    # Verify that "F3" has been reset to the default value from _DEFAULTS instead of "custom_command"
-    default_f3 = _DEFAULTS.get("hotkeys", {}).get("Main", {}).get("F3")
-    assert page._bindings["Main"]["F3"] == default_f3
-
-
+    # Verify that "F3" has been reset to the default value from CommandRegistry instead of "custom_command"
+    assert page._bindings["Main"]["F3"] == "cm_View"

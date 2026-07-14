@@ -104,10 +104,10 @@ class HotkeyManager:
         # Also pick up shortcuts registered in CommandInfo
         for cmd_id in reg.list_all():
             info = reg.get_info(cmd_id)
-            if info and info.default_shortcut and cmd_id not in self._bindings:
+            if info and info.default_shortcuts and cmd_id not in self._bindings:
                 self._add_binding(ShortcutBinding(
                     command_id=cmd_id,
-                    keys=[info.default_shortcut],
+                    keys=info.default_shortcuts,
                     source="default",
                 ))
 
@@ -171,12 +171,13 @@ class HotkeyManager:
                 del self._bindings[command_id]
 
             # Restore default if exists
-            keys = DEFAULT_SHORTCUTS.get(command_id)
+            keys = DEFAULT_SHORTCUTS.get(command_id, [])
+            info = get_registry().get_info(command_id)
+            if info and info.default_shortcuts:
+                for sc in info.default_shortcuts:
+                    if sc not in keys:
+                        keys.append(sc)
             if keys:
-                info = get_registry().get_info(command_id)
-                sc = info.default_shortcut if info else None
-                if sc and sc not in keys:
-                    keys = [sc]
                 self._add_binding(ShortcutBinding(
                     command_id=command_id, keys=keys, source="default",
                 ))

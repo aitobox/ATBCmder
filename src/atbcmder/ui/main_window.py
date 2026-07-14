@@ -196,24 +196,35 @@ class MainWindow(QMainWindow):
         self.act_close_tab.triggered.connect(self.cmd_CloseTab)
         self.addAction(self.act_close_tab)
 
-        # Initialize Command Registry and register commands
-        self.command_registry = CommandRegistry()
+        # Initialize Command Registry and bind commands to existing stubs
+        from atbcmder.core.cmd_registry import get_registry
+        import atbcmder.core.commands  # Ensure all stubs are registered
+        self.command_registry = get_registry()
+        
         for attr_name in dir(self):
             if attr_name.startswith("cmd_"):
                 attr = getattr(self, attr_name)
                 if callable(attr):
                     # Use a dynamic lookup wrapper to respect runtime patching/mocking of MainWindow methods in tests
                     wrapper = lambda *args, name=attr_name, **kwargs: getattr(self, name)(*args, **kwargs)
-                    self.command_registry.register(attr_name, wrapper)
                     cm_name = "cm_" + attr_name[4:]
-                    self.command_registry.register(cm_name, wrapper)
+                    if self.command_registry.is_registered(cm_name):
+                        self.command_registry.bind_handler(cm_name, wrapper)
+                    else:
+                        self.command_registry.register(cm_name, wrapper)
 
-        self.command_registry.register("cm_SwitchPanel", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
-        self.command_registry.register("cm_SelectOrDeselectFile", lambda *args, **kwargs: self.cmd_SelectOrDeselectFile(*args, **kwargs))
-        self.command_registry.register("cm_Open", lambda *args, **kwargs: self.cmd_Open(*args, **kwargs))
-        self.command_registry.register("toggle_panel_focus", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
-        self.command_registry.register("cm_MkDir", lambda *args, **kwargs: self.cmd_MakeDir(*args, **kwargs))
-        self.command_registry.register("cm_FileSearch", lambda *args, **kwargs: self.cmd_Search(*args, **kwargs))
+        def _bind(name, func):
+            if self.command_registry.is_registered(name):
+                self.command_registry.bind_handler(name, func)
+            else:
+                self.command_registry.register(name, func)
+
+        _bind("cm_SwitchPanel", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
+        _bind("cm_SelectOrDeselectFile", lambda *args, **kwargs: self.cmd_SelectOrDeselectFile(*args, **kwargs))
+        _bind("cm_Open", lambda *args, **kwargs: self.cmd_Open(*args, **kwargs))
+        _bind("toggle_panel_focus", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
+        _bind("cm_MkDir", lambda *args, **kwargs: self.cmd_MakeDir(*args, **kwargs))
+        _bind("cm_FileSearch", lambda *args, **kwargs: self.cmd_Search(*args, **kwargs))
 
         # Populate toolbar items
         self.toolbar_mgr = ToolbarManager()

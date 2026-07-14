@@ -31,7 +31,8 @@ class CommandInfo:
     id: str                              # e.g. "cm_Copy"
     description: str = ""                # user-facing description
     category: str = "Misc"               # grouping category
-    default_shortcut: Optional[str] = None  # e.g. "F5"
+    default_shortcuts: list[str] = field(default_factory=list)  # primary, secondary
+    hotkey_context: str = "Main"         # Context, e.g. "Main", "FilePanel"
     icon_name: Optional[str] = None      # icon identifier
     status: CommandStatus = "stub"       # implementation status
     handler: Optional[Callable[..., Any]] = field(default=None, repr=False)
@@ -56,16 +57,24 @@ class CommandRegistry:
         *,
         description: str = "",
         category: str = "Misc",
-        default_shortcut: Optional[str] = None,
+        default_shortcut: Optional[str] = None, # Deprecated
+        default_shortcuts: list[str] | str | None = None,
+        hotkey_context: str = "Main",
         icon_name: Optional[str] = None,
         status: CommandStatus = "implemented",
     ) -> None:
         """Register a callback for *name* with metadata."""
+        if default_shortcuts is None:
+            default_shortcuts = [default_shortcut] if default_shortcut else []
+        elif isinstance(default_shortcuts, str):
+            default_shortcuts = [default_shortcuts]
+            
         self._commands[name] = CommandInfo(
             id=name,
             description=description,
             category=category,
-            default_shortcut=default_shortcut,
+            default_shortcuts=default_shortcuts,
+            hotkey_context=hotkey_context,
             icon_name=icon_name,
             status=status,
             handler=callback,
@@ -77,15 +86,23 @@ class CommandRegistry:
         *,
         description: str = "",
         category: str = "Misc",
-        default_shortcut: Optional[str] = None,
+        default_shortcut: Optional[str] = None, # Deprecated
+        default_shortcuts: list[str] | str | None = None,
+        hotkey_context: str = "Main",
         icon_name: Optional[str] = None,
     ) -> None:
         """Register a stub command that does nothing (not yet implemented)."""
+        if default_shortcuts is None:
+            default_shortcuts = [default_shortcut] if default_shortcut else []
+        elif isinstance(default_shortcuts, str):
+            default_shortcuts = [default_shortcuts]
+            
         self._commands[name] = CommandInfo(
             id=name,
             description=description,
             category=category,
-            default_shortcut=default_shortcut,
+            default_shortcuts=default_shortcuts,
+            hotkey_context=hotkey_context,
             icon_name=icon_name,
             status="stub",
             handler=_stub_handler,
@@ -94,6 +111,16 @@ class CommandRegistry:
     def register_info(self, info: CommandInfo) -> None:
         """Register a pre-built :class:`CommandInfo`."""
         self._commands[info.id] = info
+
+    def bind_handler(self, name: str, callback: Callable[..., Any]) -> None:
+        """Bind a handler to an existing command stub, marking it as implemented.
+        If the command is not registered, raises ValueError.
+        """
+        if name not in self._commands:
+            raise ValueError(f"Cannot bind handler to unknown command: {name}")
+        info = self._commands[name]
+        info.handler = callback
+        info.status = "implemented"
 
     # --- dispatch ------------------------------------------------------------
 

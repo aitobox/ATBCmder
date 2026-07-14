@@ -47,8 +47,7 @@ class HotkeyManager:
                 raw = {}
         
         if not raw or not isinstance(raw, dict):
-            from .config import _DEFAULTS
-            raw = _DEFAULTS.get("hotkeys", {})
+            raw = {}
 
         # Ensure we start with clean contextual bindings
         self._bindings = {
@@ -67,36 +66,47 @@ class HotkeyManager:
                 return "Ctrl+" + key[4:]
             return key
 
-        # Merge defaults from config to ensure no missing keys
-        from .config import _DEFAULTS
-        default_hotkeys = _DEFAULTS.get("hotkeys", {})
-        
-        # Start with defaults
-        for ctx, keys in default_hotkeys.items():
-            if isinstance(keys, dict):
-                self._bindings[ctx] = {normalize_key(k): v for k, v in keys.items()}
-        
-        # Override with user config
-        for k, v in raw.items():
-            if isinstance(v, dict):
-                if k not in self._bindings:
-                    self._bindings[k] = {}
-                for subk, subv in v.items():
-                    self._bindings[k][normalize_key(subk)] = subv
-            elif isinstance(v, str):
-                # If it's a flat key, put it in the right context based on defaults, or Main
-                k_norm = normalize_key(k)
-                found_ctx = "Main"
-                for ctx, keys in default_hotkeys.items():
-                    if isinstance(keys, dict):
-                        norm_keys = [normalize_key(dk) for dk in keys]
-                        if k_norm in norm_keys:
-                            found_ctx = ctx
-                            break
-                self._bindings[found_ctx][k_norm] = v
+        # 1. Load defaults from CommandRegistry
+        from .cmd_registry import get_registry
+        reg = get_registry()
+        for cmd_id in reg.list_all():
+            info = reg.get_info(cmd_id)
+            if info.default_shortcuts:
+                ctx = info.hotkey_context
+                if ctx not in self._bindings:
+                    self._bindings[ctx] = {}
+                for key in info.default_shortcuts:
+                    self._bindings[ctx][normalize_key(key)] = cmd_id
 
-        # Update Config's in-memory data so it doesn't preserve mixed types
-        Config()._data["hotkeys"] = self._bindings
+        # 2. Apply user overrides from config
+        cleaned_raw = {}
+        for ctx_or_key, v in raw.items():
+            if isinstance(v, dict):
+                ctx = ctx_or_key
+                if ctx not in self._bindings:
+                    self._bindings[ctx] = {}
+                cleaned_raw[ctx] = {}
+                for key, cmd_id in v.items():
+                    norm_key = normalize_key(key)
+                    cleaned_raw[ctx][norm_key] = cmd_id
+                    if cmd_id == "":
+                        self._bindings[ctx].pop(norm_key, None)
+                    else:
+                        self._bindings[ctx][norm_key] = cmd_id
+            elif isinstance(v, str):
+                # Legacy flat key fallback
+                norm_key = normalize_key(ctx_or_key)
+                if "Main" not in cleaned_raw:
+                    cleaned_raw["Main"] = {}
+                cleaned_raw["Main"][norm_key] = v
+                
+                if v == "":
+                    self._bindings["Main"].pop(norm_key, None)
+                else:
+                    self._bindings["Main"][norm_key] = v
+
+        # Update Config's in-memory data to the structured, cleaned user overrides (without saving all defaults)
+        Config()._data["hotkeys"] = cleaned_raw
 
     def command_for_key(self, key_seq: str, context: str = "Main") -> str | None:
         if key_seq.startswith("Cmd+"):
@@ -118,10 +128,7 @@ class HotkeyManager:
             key_seq = "Ctrl+" + key_seq[4:]
         if context in self._bindings:
             self._bindings[context].pop(key_seq, None)
-            raw = Config().get("hotkeys", default={})
-            if context in raw and key_seq in raw[context]:
-                del raw[context][key_seq]
-                Config().set("hotkeys", context, raw[context])
+            Config().set("hotkeys", context, key_seq, "")
 
     def all_bindings(self, context: str = "Main") -> dict[str, str]:
         return dict(self._bindings.get(context, {}))

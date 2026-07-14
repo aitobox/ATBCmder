@@ -31,3 +31,9 @@ def test_bookmark_scroll_forwarding(qtbot) -> None:
     panel = PdfPanel()
     qtbot.addWidget(panel)
     assert hasattr(panel, 'eventFilter')
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_resize_event_override(qtbot):
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+    assert 'resizeEvent' in panel.__class__.__dict__

@@ -278,3 +278,12 @@ class PdfPanel(BaseViewerPanel):
     def _find_prev(self) -> None:
         pass
 
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if not QTPDF_AVAILABLE or not self.view:
+            return
+        if self.view.zoomMode() == QPdfView.ZoomMode.FitToWidth:
+            # Briefly set to custom and back to force a recalculation
+            self.view.setZoomMode(QPdfView.ZoomMode.Custom)
+            self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+

@@ -155,13 +155,11 @@ class ThumbnailManager(QObject):
         # Try PIL first
         try:
             from PIL import Image  # type: ignore[import-untyped]
+            from PIL.ImageQt import ImageQt  # type: ignore[import-untyped]
             img = Image.open(filepath)
             img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
-            # Convert to QPixmap via QImage
-            if img.mode not in ("RGB", "RGBA"):
-                img = img.convert("RGBA")
-            data = img.tobytes()
-            qimage = QImage(data, img.width, img.height, QImage.Format.Format_RGBA8888)  # type: ignore[arg-type]
+            # Convert to QPixmap natively using ImageQt
+            qimage = ImageQt(img)
             return QPixmap.fromImage(qimage)
         except ImportError:
             pass

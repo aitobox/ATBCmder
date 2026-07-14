@@ -82,7 +82,7 @@ class PdfPanel(BaseViewerPanel):
         self.toggle_bookmarks_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.toggle_bookmarks_btn.setAutoDefault(False)
         self.toggle_bookmarks_btn.setCheckable(True)
-        self.toggle_bookmarks_btn.setChecked(True)
+        self.toggle_bookmarks_btn.setChecked(False)
         self.toggle_bookmarks_btn.clicked.connect(self._toggle_bookmarks)
         
         self.toggle_dual_btn = QPushButton("Dual View")
@@ -305,13 +305,10 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.setMaximum(total if total > 0 else 1)
         self.total_lbl.setText(f"/ {total}")
         
-        # Automatically hide bookmarks if empty
-        if self.bookmark_model.rowCount() == 0:
-            self.bookmark_view.hide()
-            self.toggle_bookmarks_btn.setChecked(False)
-        else:
-            self.bookmark_view.show()
-            self.toggle_bookmarks_btn.setChecked(True)
+        # By default, do not automatically show bookmarks when opening a new file
+        self.bookmark_view.hide()
+        self.toggle_bookmarks_btn.setChecked(False)
+        if self.bookmark_model.rowCount() > 0:
             # expanding all might be too much for large pdfs, just expand level 1
             self.bookmark_view.expandToDepth(0)
 

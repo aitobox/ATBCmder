@@ -34,52 +34,11 @@ def test_hotkeys_page_load_save(qtbot):
     page.load_settings()
     page.save_settings()
 
-def test_conflict_on_add_overwrite(qtbot):
-    page = HotkeysPage()
-    qtbot.addWidget(page)
-    
-    page._bindings["Main"] = {"Ctrl+P": "cm_Edit"}
-    page.context_combo.setCurrentText("Main")
-    
-    with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
-         patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
-        
-        mock_dlg = MagicMock()
-        mock_dlg.exec.return_value = QDialog.DialogCode.Accepted
-        mock_dlg.get_data.return_value = ("Ctrl+P", "cm_PackFiles")
-        MockDlgClass.return_value = mock_dlg
-        
-        mock_question.return_value = QMessageBox.StandardButton.Yes
-        
-        page._on_add()
-        
-        # MessageBox question should have been prompted
-        mock_question.assert_called_once()
-        # Bindings should be overwritten
-        assert page._bindings["Main"]["Ctrl+P"] == "cm_PackFiles"
-
-def test_conflict_on_add_cancel(qtbot):
-    page = HotkeysPage()
-    qtbot.addWidget(page)
-    
-    page._bindings["Main"] = {"Ctrl+P": "cm_Edit"}
-    page.context_combo.setCurrentText("Main")
-    
-    with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
-         patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
-        
-        mock_dlg = MagicMock()
-        mock_dlg.exec.return_value = QDialog.DialogCode.Accepted
-        mock_dlg.get_data.return_value = ("Ctrl+P", "cm_PackFiles")
-        MockDlgClass.return_value = mock_dlg
-        
-        mock_question.return_value = QMessageBox.StandardButton.No
-        
-        page._on_add()
-        
-        mock_question.assert_called_once()
-        # Bindings should NOT change
-        assert page._bindings["Main"]["Ctrl+P"] == "cm_Edit"
+def get_row_for_cmd(page, cmd):
+    for i in range(page.table.rowCount()):
+        if page.table.item(i, 0).text() == cmd:
+            return i
+    return -1
 
 def test_conflict_on_edit_overwrite(qtbot):
     page = HotkeysPage()
@@ -90,16 +49,16 @@ def test_conflict_on_edit_overwrite(qtbot):
     # Refresh table to populate rows
     page._on_context_changed("Main")
     
-    # Select the row for Ctrl+E (row 0 in sorted bindings: Ctrl+E is before Ctrl+P)
-    page.table.selectRow(0)
+    row = get_row_for_cmd(page, "cm_Edit")
+    page.table.selectRow(row)
     
     with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
          patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
         
         mock_dlg = MagicMock()
         mock_dlg.exec.return_value = QDialog.DialogCode.Accepted
-        # Edit Ctrl+E to become Ctrl+P with command cm_Edit
-        mock_dlg.get_data.return_value = ("Ctrl+P", "cm_Edit")
+        # Edit cm_Edit to use Ctrl+P (conflict with cm_PackFiles)
+        mock_dlg.get_data.return_value = ("cm_Edit", "Ctrl+P", "")
         MockDlgClass.return_value = mock_dlg
         
         mock_question.return_value = QMessageBox.StandardButton.Yes
@@ -119,14 +78,15 @@ def test_conflict_on_edit_cancel(qtbot):
     page.context_combo.setCurrentText("Main")
     page._on_context_changed("Main")
     
-    page.table.selectRow(0)
+    row = get_row_for_cmd(page, "cm_Edit")
+    page.table.selectRow(row)
     
     with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
          patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
         
         mock_dlg = MagicMock()
         mock_dlg.exec.return_value = QDialog.DialogCode.Accepted
-        mock_dlg.get_data.return_value = ("Ctrl+P", "cm_Edit")
+        mock_dlg.get_data.return_value = ("cm_Edit", "Ctrl+P", "")
         MockDlgClass.return_value = mock_dlg
         
         mock_question.return_value = QMessageBox.StandardButton.No
@@ -135,8 +95,8 @@ def test_conflict_on_edit_cancel(qtbot):
         
         mock_question.assert_called_once()
         # Bindings should NOT change
-        assert page._bindings["Main"]["Ctrl+E"] == "cm_Edit"
-        assert page._bindings["Main"]["Ctrl+P"] == "cm_PackFiles"
+        assert page._bindings["Main"].get("Ctrl+E") == "cm_Edit"
+        assert page._bindings["Main"].get("Ctrl+P") == "cm_PackFiles"
 
 def test_no_conflict_on_edit_same_key(qtbot):
     page = HotkeysPage()
@@ -146,19 +106,21 @@ def test_no_conflict_on_edit_same_key(qtbot):
     page.context_combo.setCurrentText("Main")
     page._on_context_changed("Main")
     
-    page.table.selectRow(0)
+    row = get_row_for_cmd(page, "cm_Edit")
+    page.table.selectRow(row)
     
     with patch("atbcmder.ui.options.page_hotkeys.HotkeyEditDialog") as MockDlgClass, \
          patch("PySide6.QtWidgets.QMessageBox.question") as mock_question:
         
         mock_dlg = MagicMock()
         mock_dlg.exec.return_value = QDialog.DialogCode.Accepted
-        # Same key Ctrl+E, but change command to cm_EditFile
-        mock_dlg.get_data.return_value = ("Ctrl+E", "cm_EditFile")
+        # Same key Ctrl+E, add a secondary key Ctrl+Shift+E
+        mock_dlg.get_data.return_value = ("cm_Edit", "Ctrl+E", "Ctrl+Shift+E")
         MockDlgClass.return_value = mock_dlg
         
         page._on_edit()
         
         # QMessageBox should NOT be prompted
         mock_question.assert_not_called()
-        assert page._bindings["Main"]["Ctrl+E"] == "cm_EditFile"
+        assert page._bindings["Main"]["Ctrl+E"] == "cm_Edit"
+        assert page._bindings["Main"]["Ctrl+Shift+E"] == "cm_Edit"

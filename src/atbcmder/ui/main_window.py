@@ -66,6 +66,7 @@ class MainWindow(QMainWindow):
     """
     def __init__(self) -> None:
         super().__init__()
+        self.setUnifiedTitleAndToolBarOnMac(True)
         self._cfg = Config()
         self.setWindowTitle(tr("ATBCmder"))
         # Register live re-translation: when language changes at runtime,
@@ -75,34 +76,40 @@ class MainWindow(QMainWindow):
             self._cfg.get("window", "width", default=1200),
             self._cfg.get("window", "height", default=800)
         )
-        
+
+        # ---------------------------------------------------------
+        # 2. 【补充】创建并添加工具栏，才能激活统一标题栏效果
+        # ---------------------------------------------------------
+        self._setup_mac_toolbar()
+
+        # 3. Central widget layout (原代码)
         # Central widget layout
         central_widget = QWidget(self)
         self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
         main_layout.setContentsMargins(4, 4, 4, 4)
         main_layout.setSpacing(4)
-        
+
         # Dual Panels in Splitter
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
         self._search_dialogs = []
-        
+
         # Load paths from config
         left_path = self._cfg.get("panels", "left_path", default=str(Path.home()))
         right_path = self._cfg.get("panels", "right_path", default=str(Path.home()))
         self.left_panel = FilePanel(left_path, self, side="left")
 
         self.right_panel = FilePanel(right_path, self, side="right")
-        
+
         self.splitter.addWidget(self.left_panel)
         self.splitter.addWidget(self.right_panel)
         self.splitter.setStretchFactor(0, 1)
         self.splitter.setStretchFactor(1, 1)
-        
+
         # Splitter ratio
         ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
         self.splitter.setSizes([int(self.width() * ratio), int(self.width() * (1 - ratio))])
-        
+
         # Track active panel
         self.active_panel = self.left_panel
         self.left_panel.path_edit.setStyleSheet(
@@ -112,11 +119,11 @@ class MainWindow(QMainWindow):
         from PySide6.QtWidgets import QApplication
         QApplication.instance().focusChanged.connect(self._on_focus_changed)
         QApplication.instance().focusChanged.connect(self._on_focus_changed)
-        
+
         # Set equal click signals
         self.left_panel.equal_clicked.connect(self._on_left_equal_clicked)
         self.right_panel.equal_clicked.connect(self._on_right_equal_clicked)
-        
+
         # Connect drag and drop signals
         self.left_panel.files_dropped.connect(self._on_files_dropped)
         self.right_panel.files_dropped.connect(self._on_files_dropped)
@@ -124,7 +131,7 @@ class MainWindow(QMainWindow):
         # Connect activated file signals
         self.left_panel.activated_file.connect(self._open_file)
         self.right_panel.activated_file.connect(self._open_file)
-        
+
         # Command line shell executor
         self.cmd_line_layout = QHBoxLayout()
         self.cmd_prompt = QLabel(self)
@@ -132,37 +139,37 @@ class MainWindow(QMainWindow):
         self.cmd_edit = QLineEdit(self)
         self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
         self.cmd_edit.returnPressed.connect(self._execute_cmd)
-        
+
         self.cmd_line_layout.addWidget(self.cmd_prompt)
         self.cmd_line_layout.addWidget(self.cmd_edit)
-        
+
         # Bottom function keys layout
         self.fkeys_layout = QHBoxLayout()
         self.fkeys_layout.setSpacing(2)
         self._init_fkeys()
-        
+
         # Main layout construction
         main_layout.addWidget(self.splitter)
         main_layout.addLayout(self.cmd_line_layout)
         main_layout.addLayout(self.fkeys_layout)
-        
+
         # Initialize and build Main Toolbar
         self.main_toolbar = QToolBar("Main Toolbar", self)
         self.main_toolbar.setObjectName("MainToolBar")
         self.main_toolbar.setIconSize(QSize(24, 24))
         self.main_toolbar.setMovable(False)
         self.main_toolbar.setFloatable(False)
-        
+
         # Load settings visibility
         is_visible = self._cfg.get("ui", "toolbar_visible", default=True)
         self.main_toolbar.setVisible(is_visible)
-        
+
         self.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.main_toolbar)
 
         # Initialize menu actions
         self._init_menu()
         self._update_cmd_prompt()
-        
+
         # Status operations worker
         self._op_worker = None
         self._op_dialog = None
@@ -195,7 +202,7 @@ class MainWindow(QMainWindow):
                     self.command_registry.register(attr_name, wrapper)
                     cm_name = "cm_" + attr_name[4:]
                     self.command_registry.register(cm_name, wrapper)
-                    
+
         self.command_registry.register("cm_SwitchPanel", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
         self.command_registry.register("cm_SelectOrDeselectFile", lambda *args, **kwargs: self.cmd_SelectOrDeselectFile(*args, **kwargs))
         self.command_registry.register("cm_Open", lambda *args, **kwargs: self.cmd_Open(*args, **kwargs))
@@ -232,6 +239,23 @@ class MainWindow(QMainWindow):
         view = self.left_panel.current_view()
         if view:
             view.setFocus()
+
+    def _setup_mac_toolbar(self):
+        """配置 macOS 原生融合工具栏"""
+        toolbar = QToolBar("Main Toolbar", self)
+
+        # Mac 上的工具栏通常不应该允许用户拖拽浮动
+        toolbar.setMovable(False)
+        # 防止用户右键不小心把工具栏隐藏了，导致融合效果消失
+        toolbar.setContextMenuPolicy(Qt.ContextMenuPolicy.PreventContextMenu)
+
+        # 设置 Mac 风格的工具栏图标大小（通常是 24x24 或更大，视您的 UI 而定）
+        toolbar.setIconSize(QSize(24, 24))
+        # 让工具栏的图标和文字（如果有）显示更符合 Mac 习惯
+        toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+
+        self.addToolBar(Qt.ToolBarArea.TopToolBarArea, toolbar)
+
 
     def toggle_panel_focus(self) -> None:
         """Switch active panel focus to the current view of the opposite panel."""
@@ -311,31 +335,31 @@ class MainWindow(QMainWindow):
                 self.active_panel.path_edit.setStyleSheet(
                     "QLineEdit { background: #D5F5E3; border: 1px solid #2ECC71; padding: 2px; }"
                 )
-            
+
             if hasattr(self, '_update_view_actions_state'):
                 self._update_view_actions_state()
 
     def _update_view_actions_state(self) -> None:
         if not self.active_panel:
             return
-            
+
         is_brief = getattr(self.active_panel, '_brief_view', False)
         is_thumb = getattr(self.active_panel, '_thumbnail_view', False)
         is_cols = not is_brief and not is_thumb
-        
+
         model = self.active_panel.current_model()
         is_flat = model.flat_view if model else False
-        
+
         if not hasattr(self, '_cmd_actions'):
             return
-            
+
         def set_checked(cmd_id: str, checked: bool):
             for act in self._cmd_actions.get(cmd_id, []):
                 if act.isCheckable():
                     was_blocked = act.blockSignals(True)
                     act.setChecked(checked)
                     act.blockSignals(was_blocked)
-                    
+
         set_checked("cm_BriefView", is_brief)
         set_checked("cm_ColumnsView", is_cols)
         set_checked("cm_ThumbnailsView", is_thumb)
@@ -379,12 +403,12 @@ class MainWindow(QMainWindow):
         self.menuBar().clear()
         self._init_menu()
         self.populate_toolbar()
-        
+
         # Retranslate F-keys
         if hasattr(self, '_fkey_buttons'):
             for label, btn in self._fkey_buttons:
                 btn.setText(tr(label))
-                
+
         # Retranslate status bars
         self.left_panel.current_model().update_status()
         self.right_panel.current_model().update_status()
@@ -435,7 +459,7 @@ class MainWindow(QMainWindow):
                     action = self._create_toolbar_action(item, self)
                     if action:
                         self.main_toolbar.addAction(action)
-        
+
         if hasattr(self, '_update_view_actions_state'):
             self._update_view_actions_state()
 
@@ -443,16 +467,16 @@ class MainWindow(QMainWindow):
         """Update toolbar appearance based on config settings."""
         self.toolbar_mgr.load()
         self.populate_toolbar()
-        
+
         icon_size = self._cfg.get("toolbar", "icon_size", default=24)
         self.main_toolbar.setIconSize(QSize(icon_size, icon_size))
-        
+
         show_captions = self._cfg.get("toolbar", "show_captions", default=False)
         if show_captions:
             self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
         else:
             self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
-            
+
         flat_buttons = self._cfg.get("toolbar", "flat_buttons", default=True)
         if not flat_buttons:
             self.main_toolbar.setStyleSheet("QToolButton { border: 1px solid gray; border-radius: 2px; background: #e0e0e0; margin: 2px; }")
@@ -464,7 +488,7 @@ class MainWindow(QMainWindow):
             a = QAction(parent)
             a.setSeparator(True)
             return a
-            
+
         if item.item_type == "menu":
             menu = QMenu(item.tooltip or "", parent)
             if item.icon_name:
@@ -474,12 +498,12 @@ class MainWindow(QMainWindow):
                 if child_action:
                     menu.addAction(child_action)
             return menu.menuAction()
-            
+
         if item.command_id is None and item.item_type not in ("separator", "menu", "spacer"):
             return None
-        
+
         icon = get_action_icon(item.command_id or "", item.icon_name)
-        
+
         # Use description for tooltip/statustip if possible
         description = item.tooltip
         if not description and item.command_id:
@@ -488,14 +512,14 @@ class MainWindow(QMainWindow):
                 description = global_info.description
         if not description:
             description = item.command_id or ""
-            
+
         translated_desc = tr(description)
         action_text = tr(item.label_override) if item.label_override else translated_desc
         action = QAction(icon, action_text, parent)
         action.setToolTip(translated_desc)
         action.setStatusTip(translated_desc)
         action.setProperty("is_toolbar_action", True)
-        
+
         if item.item_type == "button" and item.command_id:
             CHECKABLE = {"cm_BriefView", "cm_ColumnsView", "cm_ThumbnailsView", "cm_FlatView"}
             if item.command_id in CHECKABLE:
@@ -505,22 +529,22 @@ class MainWindow(QMainWindow):
                 action.triggered.connect(lambda checked=False, cid=item.command_id: self.command_registry.execute(cid))
         elif item.item_type == "external" and item.command_id:
             action.triggered.connect(lambda checked=False, i=item: self._execute_external(i))
-        
+
         if hasattr(self, '_cmd_actions') and item.command_id:
             self._cmd_actions.setdefault(item.command_id, []).append(action)
-            
+
         return action
-        
+
     def _execute_external(self, item: ToolbarItem) -> None:
         model = self.active_panel.current_model() if self.active_panel else None
         active_path = model.current_path if model else ""
         sel = model.selected_entries() if model else []
         sel_name = sel[0].name if sel else ""
-        
+
         inactive_panel = self._opposite_panel()
         inactive_model = inactive_panel.current_model() if inactive_panel else None
         inactive_path = inactive_model.current_path if inactive_model else ""
-        
+
         args = expand_macros(item.command_args or "", active_path, inactive_path, sel_name)
         QProcess.startDetached(item.command_id or "", args.split())
 
@@ -569,7 +593,7 @@ class MainWindow(QMainWindow):
         act_rename.triggered.connect(self.cmd_RenameOnly)
         file_menu.addAction(act_rename)
         add_act("cm_Rename", act_rename)
-        
+
         act_rename_shift = QAction(tr("Rename"), self)
         act_rename_shift.triggered.connect(self.cmd_RenameOnly)
         file_menu.addAction(act_rename_shift)
@@ -660,7 +684,7 @@ class MainWindow(QMainWindow):
         act_exit.triggered.connect(self.close)
         file_menu.addAction(act_exit)
         add_act("cm_Exit", act_exit)
-        
+
         # 2. Mark / Selection Menu
         mark_menu = menubar.addMenu(tr("Mark"))
 
@@ -775,7 +799,7 @@ class MainWindow(QMainWindow):
         act_compare_dirs.triggered.connect(self.cmd_CompareDirectories)
         mark_menu.addAction(act_compare_dirs)
         add_act("cm_CompareDirectories", act_compare_dirs)
-        
+
         # 3. Commands Menu (Advanced tools)
         commands_menu = menubar.addMenu(tr("Commands"))
 
@@ -837,7 +861,7 @@ class MainWindow(QMainWindow):
             act_spotlight.setShortcut(QKeySequence("Ctrl+Shift+F"))
             act_spotlight.triggered.connect(self.cmd_SpotlightSearch)
             commands_menu.addAction(act_spotlight)
-        
+
         # 4. Show Menu
         show_menu = menubar.addMenu(tr("&Show"))
 
@@ -855,12 +879,12 @@ class MainWindow(QMainWindow):
         act_thumbs.triggered.connect(self.cmd_ThumbnailsView)
         show_menu.addAction(act_thumbs)
         add_act("cm_ThumbnailsView", act_thumbs)
-        
+
         act_flat = QAction(tr("&Flat view"), self, checkable=True)
         act_flat.triggered.connect(self.cmd_FlatView)
         show_menu.addAction(act_flat)
         add_act("cm_FlatView", act_flat)
-        
+
         act_tree = QAction(tr("Tree View (Replace)"), self, checkable=True)
         act_tree.triggered.connect(self.cmd_TreeView)
         show_menu.addAction(act_tree)
@@ -875,7 +899,7 @@ class MainWindow(QMainWindow):
         act_tree_both.triggered.connect(self.cmd_TreeViewBoth)
         show_menu.addAction(act_tree_both)
         add_act("cm_TreeViewBoth", act_tree_both)
-        
+
         show_menu.addSeparator()
 
         act_show_hidden = QAction(tr("Show &Hidden/System Files"), self, checkable=True)
@@ -1177,9 +1201,9 @@ class MainWindow(QMainWindow):
             panel = self.active_panel
         if not panel:
             return
-            
+
         menu = QMenu(self)
-        
+
         model = panel.current_model()
         selected_paths = []
         is_archive = False
@@ -1205,7 +1229,7 @@ class MainWindow(QMainWindow):
             act_open = QAction(tr("Open"), self)
             act_open.triggered.connect(self.cmd_Execute)
             menu.addAction(act_open)
-            
+
             # Add Open With submenu
             open_with_menu = menu.addMenu(tr("Open With"))
 
@@ -1287,23 +1311,23 @@ class MainWindow(QMainWindow):
             menu.addAction(act_refresh)
 
             sort_menu = menu.addMenu(tr("Sort by"))
-            
+
             act_sort_name = QAction(tr("Name"), self)
             act_sort_name.triggered.connect(self.cmd_SortByName)
             sort_menu.addAction(act_sort_name)
-            
+
             act_sort_ext = QAction(tr("Extension"), self)
             act_sort_ext.triggered.connect(self.cmd_SortByExt)
             sort_menu.addAction(act_sort_ext)
-            
+
             act_sort_size = QAction(tr("Size"), self)
             act_sort_size.triggered.connect(self.cmd_SortBySize)
             sort_menu.addAction(act_sort_size)
-            
+
             act_sort_date = QAction(tr("Date"), self)
             act_sort_date.triggered.connect(self.cmd_SortByDate)
             sort_menu.addAction(act_sort_date)
-            
+
             act_sort_attr = QAction(tr("Attributes"), self)
             act_sort_attr.triggered.connect(self.cmd_SortByAttr)
             sort_menu.addAction(act_sort_attr)
@@ -1318,12 +1342,12 @@ class MainWindow(QMainWindow):
             menu.addSeparator()
 
             new_menu = menu.addMenu(tr("New"))
-            
+
             act_mkdir = QAction(tr("Folder"), self)
             act_mkdir.setShortcut(QKeySequence("F7"))
             act_mkdir.triggered.connect(self.cmd_MakeDir)
             new_menu.addAction(act_mkdir)
-            
+
             act_newfile = QAction(tr("File"), self)
             act_newfile.setShortcut(QKeySequence("Shift+F4"))
             act_newfile.triggered.connect(self.cmd_EditNew)
@@ -1398,7 +1422,7 @@ class MainWindow(QMainWindow):
             dlg = ImageViewerDialog(filepath, image_list, current_idx, self)
             dlg.exec()
             return
-            
+
         from atbcmder.ui.universal_viewer import UniversalViewerDialog
         dlg = UniversalViewerDialog(filepath, self)
         dlg.exec()
@@ -1843,7 +1867,7 @@ class MainWindow(QMainWindow):
         view = self.active_panel.current_view()
         if not model or not view:
             return
-        
+
         row = view.currentIndex().row()
         if row < 0:
             name, ok = QInputDialog.getText(self, tr("New File"), tr("Enter name of new file:"))
@@ -1853,7 +1877,7 @@ class MainWindow(QMainWindow):
                 dlg.exec()
                 model.refresh()
             return
-            
+
         entry = model.entry_at(row)
         if entry and not entry.is_dir:
             dlg = EditorDialog(entry.path, self)
@@ -1865,11 +1889,11 @@ class MainWindow(QMainWindow):
         view = self.active_panel.current_view()
         if not model or not view:
             return []
-            
+
         selected_entries = model.selected_entries()
         if selected_entries:
             return [e.path for e in selected_entries if e.name != ".."]
-            
+
         row = view.currentIndex().row()
         if row < 0 and model.rowCount() > 0:
             row = 0
@@ -2146,7 +2170,7 @@ class MainWindow(QMainWindow):
         sources = self._get_selected_or_current_paths()
         if not sources:
             return
-            
+
         if self._cfg.get("operations", "confirm_delete", default=True):
             msg = QMessageBox(self)
             msg.setWindowTitle(tr("Confirm Delete"))
@@ -2161,11 +2185,11 @@ class MainWindow(QMainWindow):
 
         self._op_dialog = FileOpProgressDialog(tr("Delete Progress"), self)
         self._op_worker = DeleteWorker(sources, use_trash=self._cfg.get("operations", "use_trash", default=True))
-        
+
         self._op_worker.progress.connect(self._op_dialog.update_progress)
         self._op_worker.finished.connect(self._on_operation_finished)
         self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
-        
+
         self._op_worker.start()
         self._op_dialog.exec()
 
@@ -2220,7 +2244,7 @@ class MainWindow(QMainWindow):
         entry = model.entry_at(row)
         if not entry or entry.name == "..":
             return
-            
+
         new_name, ok = QInputDialog.getText(
             self, tr("Rename File"),
             tr("Rename '%s' to:") % entry.name,
@@ -2302,7 +2326,7 @@ class MainWindow(QMainWindow):
                     os.link(src, dest)
             except Exception as e:
                 QMessageBox.critical(self, tr("Error Creating %s") % op_name, tr("Could not create link for %s:\n%s") % (name, e))
-                
+
         self.left_panel.current_model().refresh()
         self.right_panel.current_model().refresh()
 
@@ -2362,14 +2386,14 @@ class MainWindow(QMainWindow):
 
         self._op_dialog = FileOpProgressDialog(tr("Wipe Progress"), self)
         self._op_worker = WipeWorker(sources, passes=3)
-        
+
         self._op_worker.progress.connect(self._op_dialog.update_progress)
         self._op_worker.finished.connect(self._on_operation_finished)
         self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
-        
+
         self._op_worker.start()
         self._op_dialog.exec()
-                
+
         self.left_panel.current_model().refresh()
         self.right_panel.current_model().refresh()
 
@@ -3560,9 +3584,9 @@ originally written in Pascal (Lazarus/FPC).</p>
         model_opp = self._opposite_panel().current_model()
         if not model_act or not model_opp:
             return
-            
+
         opp_files = {e.name: (e.size, e.mtime) for e in model_opp.entries if e.name != ".."}
-        
+
         model_act._selected.clear()
         for i, entry in enumerate(model_act.entries):
             if entry.name == "..":
@@ -3573,7 +3597,7 @@ originally written in Pascal (Lazarus/FPC).</p>
                 opp_size, opp_mtime = opp_files[entry.name]
                 if entry.size != opp_size or abs(entry.mtime - opp_mtime) > 2.0:
                     model_act._selected.add(i)
-                    
+
         model_act.dataChanged.emit(model_act.index(0, 0), model_act.index(len(model_act.entries) - 1, NUM_COLS - 1))
         model_act._emit_selection_changed()
 
@@ -3592,7 +3616,7 @@ originally written in Pascal (Lazarus/FPC).</p>
     def _navigate_to_file(self, filepath: str) -> None:
         parent_dir = os.path.dirname(filepath)
         filename = os.path.basename(filepath)
-        
+
         model = self.active_panel.current_model()
         if model:
             model.navigate_to(parent_dir)
@@ -3815,11 +3839,11 @@ originally written in Pascal (Lazarus/FPC).</p>
         cmd = self.cmd_edit.text().strip()
         if not cmd:
             return
-            
+
         model = self.active_panel.current_model()
         if not model:
             return
-            
+
         cwd = model.current_path
         try:
             subprocess.Popen(cmd, shell=True, cwd=cwd)

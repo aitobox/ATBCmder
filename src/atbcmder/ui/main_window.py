@@ -21,7 +21,7 @@ from ..core.config import Config
 from ..core import i18n
 from ..core.i18n import tr
 from ..core.retranslate import retranslate_all
-from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX
+from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel
 from ..core.file_ops import (
     CopyMoveWorker, DeleteWorker, WipeWorker, make_directory, rename_file
 )
@@ -52,6 +52,8 @@ from .diff_viewer import DiffViewerDialog
 from .copy_dialog import CopyDialog
 from .queue_viewer import QueueViewerDialog
 from ..core.transfer_queue import TransferTask, get_queue_manager
+
+AUDIO_EXTS = (".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac")
 
 # macOS-specific integrations (gracefully skipped on other platforms)
 try:
@@ -1791,8 +1793,7 @@ class MainWindow(QMainWindow):
         if not entries:
             return
             
-        AUDIO_EXTS = {".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac"}
-        audio_paths = [e.path for e in entries if not e.is_dir and e.path.lower().endswith(tuple(AUDIO_EXTS))]
+        audio_paths = [e.path for e in entries if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS)]
         
         if audio_paths:
             # If we only have 1 audio file selected, try to get siblings
@@ -1828,37 +1829,34 @@ class MainWindow(QMainWindow):
             dlg = UniversalViewerDialog(entry.path, self)
             dlg.exec()
 
-    def _build_audio_list(self, current_path: str, model) -> tuple[list[str], int]:
-        AUDIO_EXTS = {".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac"}
+    def _build_audio_list(self, current_path: str, model: FileSystemModel) -> tuple[list[str], int]:
         audio_list = []
         current_idx = 0
         for i in range(model.rowCount()):
             e = model.entry_at(i)
-            if not e.is_dir and e.path.lower().endswith(tuple(AUDIO_EXTS)):
+            if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS):
                 if e.path == current_path:
                     current_idx = len(audio_list)
                 audio_list.append(e.path)
         return audio_list if audio_list else [current_path], current_idx
 
-    def _on_audio_background_requested(self):
+    def _on_audio_background_requested(self) -> None:
         # Create a background indicator in the right panel
         if not hasattr(self, '_audio_bg_btn'):
-            from PySide6.QtWidgets import QToolButton
             btn = QToolButton(self.right_panel.bg_ops_container)
-            btn.setText("🎵 Audio Playing")
+            btn.setText(tr("🎵 Audio Playing"))
             btn.setAutoRaise(True)
             btn.clicked.connect(self._restore_audio_dialog)
             self.right_panel.bg_ops_container.layout().addWidget(btn)
             self.right_panel.bg_ops_container.setVisible(True)
             self._audio_bg_btn = btn
             
-    def _on_audio_track_changed(self, filepath: str):
+    def _on_audio_track_changed(self, filepath: str) -> None:
         if hasattr(self, '_audio_bg_btn'):
-            import os
             self._audio_bg_btn.setText(f"🎵 {os.path.basename(filepath)}")
             self._audio_bg_btn.setToolTip(filepath)
             
-    def _restore_audio_dialog(self):
+    def _restore_audio_dialog(self) -> None:
         if self._active_audio_player:
             self._active_audio_player.showNormal()
             self._active_audio_player.raise_()
@@ -1867,7 +1865,7 @@ class MainWindow(QMainWindow):
                 self._audio_bg_btn.deleteLater()
                 del self._audio_bg_btn
 
-    def _on_audio_player_finished(self):
+    def _on_audio_player_finished(self) -> None:
         self._active_audio_player = None
         if hasattr(self, '_audio_bg_btn'):
             self._audio_bg_btn.deleteLater()

@@ -28,6 +28,7 @@ from atbcmder.core.config import Config
 # ---------------------------------------------------------------------------
 
 CACHE_DIR = Path.home() / ".cache" / "atbcmder" / "thumbnails"
+CACHE_VERSION = 1
 DEFAULT_SIZE = 128
 DEFAULT_MEMORY_CACHE_SIZE = 500  # number of pixmaps to keep in memory
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".svg", ".heic", ".psd"}
@@ -45,7 +46,7 @@ class ThumbnailRequest:
 
     def cache_key(self) -> str:
         """Return the disk cache file path for this request."""
-        h = hashlib.sha256(f"{self.filepath}_{self.mtime}_{self.size}".encode()).hexdigest()
+        h = hashlib.sha256(f"{self.filepath}_{self.mtime}_{self.size}_v{CACHE_VERSION}".encode()).hexdigest()
         return h
 
 

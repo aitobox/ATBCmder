@@ -49,6 +49,17 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout = QHBoxLayout(self.toolbar_widget)
         self.toolbar_layout.setContentsMargins(5, 5, 5, 5)
         
+        # View Controls
+        self.toggle_bookmarks_btn = QPushButton("Bookmarks")
+        self.toggle_bookmarks_btn.setCheckable(True)
+        self.toggle_bookmarks_btn.setChecked(True)
+        self.toggle_bookmarks_btn.clicked.connect(self._toggle_bookmarks)
+        
+        self.toggle_mode_btn = QPushButton("Single Page")
+        self.toggle_mode_btn.setCheckable(True)
+        self.toggle_mode_btn.clicked.connect(self._toggle_page_mode)
+        
+        # Navigation
         self.prev_btn = QPushButton("◀")
         self.prev_btn.setToolTip("Previous Page")
         self.prev_btn.clicked.connect(self._nav_prev)
@@ -64,23 +75,40 @@ class PdfPanel(BaseViewerPanel):
         self.next_btn.setToolTip("Next Page")
         self.next_btn.clicked.connect(self._nav_next)
         
+        # Zoom Controls
         self.zoom_out_btn = QPushButton("Zoom -")
         self.zoom_out_btn.clicked.connect(self._zoom_out)
-        
-        self.zoom_in_btn = QPushButton("Zoom +")
-        self.zoom_in_btn.clicked.connect(self._zoom_in)
         
         self.zoom_fit_btn = QPushButton("Fit Width")
         self.zoom_fit_btn.clicked.connect(self._zoom_fit)
         
+        self.zoom_in_btn = QPushButton("Zoom +")
+        self.zoom_in_btn.clicked.connect(self._zoom_in)
+        
+        # Search Controls
+        from PySide6.QtWidgets import QLineEdit
+        self.search_input = QLineEdit()
+        self.search_input.setPlaceholderText("Search...")
+        self.search_input.setMaximumWidth(150)
+        self.find_prev_btn = QPushButton("Find Prev")
+        self.find_next_btn = QPushButton("Find Next")
+        
+        # Add to layout
+        self.toolbar_layout.addWidget(self.toggle_bookmarks_btn)
+        self.toolbar_layout.addWidget(self.toggle_mode_btn)
+        self.toolbar_layout.addSpacing(10)
         self.toolbar_layout.addWidget(self.prev_btn)
         self.toolbar_layout.addWidget(self.page_spin)
         self.toolbar_layout.addWidget(self.total_lbl)
         self.toolbar_layout.addWidget(self.next_btn)
-        self.toolbar_layout.addStretch()
+        self.toolbar_layout.addSpacing(10)
         self.toolbar_layout.addWidget(self.zoom_out_btn)
         self.toolbar_layout.addWidget(self.zoom_fit_btn)
         self.toolbar_layout.addWidget(self.zoom_in_btn)
+        self.toolbar_layout.addStretch()
+        self.toolbar_layout.addWidget(self.search_input)
+        self.toolbar_layout.addWidget(self.find_prev_btn)
+        self.toolbar_layout.addWidget(self.find_next_btn)
         
         self.layout.addWidget(self.toolbar_widget)
         
@@ -171,3 +199,17 @@ class PdfPanel(BaseViewerPanel):
                 self.nav.jump(page, QPointF(), self.nav.currentZoom())
         except Exception as e:
             print("Bookmark jump failed:", e)
+
+    def _toggle_bookmarks(self) -> None:
+        if self.toggle_bookmarks_btn.isChecked():
+            self.bookmark_view.show()
+        else:
+            self.bookmark_view.hide()
+            
+    def _toggle_page_mode(self) -> None:
+        if self.toggle_mode_btn.isChecked():
+            self.toggle_mode_btn.setText("Continuous")
+            self.view.setPageMode(QPdfView.PageMode.SinglePage)
+        else:
+            self.toggle_mode_btn.setText("Single Page")
+            self.view.setPageMode(QPdfView.PageMode.MultiPage)

@@ -1,6 +1,5 @@
 from PySide6.QtWidgets import QWidget, QLineEdit, QHBoxLayout, QLabel
 from PySide6.QtCore import Qt, Signal, QTimer, QEvent
-from PySide6.QtGui import QKeyEvent
 
 class QuickSearchOverlay(QWidget):
     navigate_match = Signal(int) # 1 for forward, -1 for backward
@@ -44,21 +43,20 @@ class QuickSearchOverlay(QWidget):
             self.edit.setFocus()
             
     def eventFilter(self, obj, event):
-        if obj == self.edit and event.type() == QEvent.Type.KeyPress:
-            if event.key() == Qt.Key.Key_Up:
-                self.navigate_match.emit(-1)
-                return True
-            elif event.key() == Qt.Key.Key_Down:
-                self.navigate_match.emit(1)
-                return True
-            elif event.key() in (Qt.Key.Key_Enter, Qt.Key.Key_Return):
-                self.accept_match.emit()
-                return True
-            elif event.key() == Qt.Key.Key_Escape:
+        if obj == self.edit:
+            if event.type() == QEvent.Type.KeyPress:
+                if event.key() == Qt.Key.Key_Up:
+                    self.navigate_match.emit(-1)
+                    return True
+                elif event.key() == Qt.Key.Key_Down:
+                    self.navigate_match.emit(1)
+                    return True
+                elif event.key() in (Qt.Key.Key_Enter, Qt.Key.Key_Return):
+                    self.accept_match.emit()
+                    return True
+                elif event.key() == Qt.Key.Key_Escape:
+                    self.cancel_search.emit()
+                    return True
+            elif event.type() == QEvent.Type.FocusOut:
                 self.cancel_search.emit()
-                return True
         return super().eventFilter(obj, event)
-
-    def focusOutEvent(self, event):
-        self.cancel_search.emit()
-        super().focusOutEvent(event)

@@ -44,7 +44,8 @@ def test_quick_search_focus_out(qtbot):
     overlay.show()
     qtbot.waitExposed(overlay)
     
+    overlay.edit.setFocus()
+    qtbot.waitUntil(lambda: overlay.edit.hasFocus())
+    
     with qtbot.waitSignal(overlay.cancel_search):
-        from PySide6.QtGui import QFocusEvent
-        event = QFocusEvent(QEvent.Type.FocusOut)
-        overlay.focusOutEvent(event)
+        overlay.edit.clearFocus()

@@ -18,7 +18,7 @@ def test_pdf_panel_toolbar_layout(qtbot) -> None:
     assert panel.toggle_bookmarks_btn.parent() == panel.toolbar_widget
 
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
-def test_pdf_panel_search_model(qtbot):
+def test_pdf_panel_search_model(qtbot) -> None:
     panel = PdfPanel()
     qtbot.addWidget(panel)
     assert hasattr(panel, 'search_model')
@@ -27,7 +27,7 @@ def test_pdf_panel_search_model(qtbot):
     assert panel.search_model.document() == panel.doc
 
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
-def test_bookmark_scroll_forwarding(qtbot):
+def test_bookmark_scroll_forwarding(qtbot) -> None:
     panel = PdfPanel()
     qtbot.addWidget(panel)
     assert hasattr(panel, 'eventFilter')

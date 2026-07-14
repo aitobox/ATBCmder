@@ -4,7 +4,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
     QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit
 )
-from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication
+from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject
 from PySide6.QtGui import QWheelEvent, QKeyEvent
 from .base_panel import BaseViewerPanel
 
@@ -149,7 +149,7 @@ class PdfPanel(BaseViewerPanel):
         self.bookmark_view.viewport().installEventFilter(self)
         self.view.viewport().installEventFilter(self)
 
-    def eventFilter(self, obj, event) -> bool:
+    def eventFilter(self, obj: QObject, event: QEvent) -> bool:
         if not QTPDF_AVAILABLE:
             return super().eventFilter(obj, event)
             

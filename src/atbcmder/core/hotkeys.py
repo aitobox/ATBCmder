@@ -129,6 +129,16 @@ class HotkeyManager:
     def keys_for_command(self, command: str, context: str = "Main") -> list[str]:
         return [k for k, v in self._bindings.get(context, {}).items() if v == command]
 
+    def set_keys_for_command(self, context: str, command: str, keys: list[str]) -> None:
+        # Find existing keys for this command and unbind them
+        old_keys = self.keys_for_command(command, context)
+        for old_key in old_keys:
+            self.unbind(old_key, context)
+            
+        # Bind the new keys (order is preserved by insertion)
+        for key in keys:
+            self.bind(context, key, command)
+
     def resolve_key(self, context: str, event: QKeyEvent | str) -> str | None:
         if isinstance(event, str):
             key_seq = event

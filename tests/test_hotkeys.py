@@ -48,4 +48,24 @@ def test_hotkey_manager_contexts():
 
 
 
-
+def test_set_keys_for_command():
+    HotkeyManager._reset_instance()
+    try:
+        mgr = HotkeyManager()
+        mgr.bind("Main", "F3", "cm_View")
+        
+        # Replace keys for cm_View
+        mgr.set_keys_for_command("Main", "cm_View", ["F4", "Ctrl+V"])
+        
+        # Verify old key is gone
+        assert mgr.command_for_key("F3", "Main") is None
+        
+        # Verify new keys are mapped
+        assert mgr.command_for_key("F4", "Main") == "cm_View"
+        assert mgr.command_for_key("Ctrl+V", "Main") == "cm_View"
+        
+        # Verify order is preserved
+        keys = mgr.keys_for_command("cm_View", "Main")
+        assert keys == ["F4", "Ctrl+V"]
+    finally:
+        HotkeyManager._reset_instance()

@@ -239,3 +239,31 @@ def test_backspace_exit_hides_path_column(qtbot, tmp_path):
         assert tab.table_view.isColumnHidden(COL_IDX["path"]) is True
     finally:
         tab.model.shutdown()
+
+from unittest.mock import patch
+
+def test_quick_search_activation(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanel
+    from PySide6.QtCore import Qt
+    from atbcmder.core.config import Config
+    
+    with patch.object(Config, "get") as mock_get:
+        # Mock only the specific config query
+        def mock_get_func(section, key, default=None):
+            if section == "quick_search" and key == "trigger_mode":
+                return "letter_explicit"
+            return default
+        mock_get.side_effect = mock_get_func
+        
+        panel = FilePanel(str(tmp_path))
+        qtbot.addWidget(panel)
+        panel.show()
+        
+        # Send a letter key
+        qtbot.keyClick(panel.tab_widget, Qt.Key.Key_A)
+        # Note: actually panel.tab_widget doesn't directly handle the key, it's panel.current_view()
+        # but qtbot.keyClick(panel.current_view(), Qt.Key.Key_A) is better. Let's do that.
+        view = panel.current_view()
+        qtbot.keyClick(view, Qt.Key.Key_A)
+        
+        assert panel.quick_search_overlay.isVisible()

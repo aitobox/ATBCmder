@@ -272,6 +272,7 @@ class PdfPanel(BaseViewerPanel):
     # --- Zoom Slots ---
     def _toggle_dual_mode(self) -> None:
         if self.toggle_dual_btn.isChecked():
+            self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
             self.view_right.show()
             self._syncing_scroll = True
             sb_left = self.view.verticalScrollBar()
@@ -283,6 +284,7 @@ class PdfPanel(BaseViewerPanel):
                 sb_right.setValue(int(sb_left.value() + page_h))
             self._syncing_scroll = False
         else:
+            self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
             self.view_right.hide()
 
     def _sync_scroll(self) -> None:

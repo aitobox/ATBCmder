@@ -460,6 +460,7 @@ class DirectoryLoader(QThread):
                             name=child_name,
                             is_dir=is_dir,
                             size=0 if is_dir else m.size,
+                            mtime=m.mtime,
                             path=vfs_entry_path,
                         )
                         entries.append(entry)

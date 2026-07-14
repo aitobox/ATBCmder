@@ -26,11 +26,12 @@ class PackWorker(QThread):
     progress = Signal(str, int, int)  # current file, index, total
     finished_pack = Signal(bool, str)
 
-    def __init__(self, sources: list[str], dest_archive: str, compression_level: int = -1) -> None:
+    def __init__(self, sources: list[str], dest_archive: str, compression_level: int = -1, password: str = None) -> None:
         super().__init__()
         self.sources = sources
         self.dest_archive = dest_archive
         self.compression_level = compression_level
+        self.password = password
         self._cancelled = False
 
     def cancel(self) -> None:
@@ -40,7 +41,7 @@ class PackWorker(QThread):
         try:
             total = len(self.sources)
             driver_cls = get_driver(self.dest_archive)
-            driver = driver_cls(self.dest_archive, "w", self.compression_level)
+            driver = driver_cls(self.dest_archive, "w", self.compression_level, password=self.password)
             
             try:
                 for idx, src in enumerate(self.sources):
@@ -78,10 +79,11 @@ class ExtractWorker(QThread):
     finished_extract = Signal(bool, str)
     conflict_detected = Signal(str)
 
-    def __init__(self, archive_path: str, dest_dir: str) -> None:
+    def __init__(self, archive_path: str, dest_dir: str, password: str = None) -> None:
         super().__init__()
         self.archive_path = archive_path
         self.dest_dir = dest_dir
+        self.password = password
         self._cancelled = False
         self._mutex = QMutex()
         self._cond = QWaitCondition()
@@ -100,7 +102,7 @@ class ExtractWorker(QThread):
     def run(self) -> None:
         try:
             driver_cls = get_driver(self.archive_path)
-            driver = driver_cls(self.archive_path, "r")
+            driver = driver_cls(self.archive_path, "r", password=self.password)
             
             try:
                 members = driver.get_members()
@@ -222,6 +224,13 @@ class ArchiveDialog(QDialog):
             self.preview_list = QListWidget(self)
             self.label_preview = QLabel(tr("Preview Contents:"))
             io_form.addRow(self.label_preview, self.preview_list)
+            
+            self.password_input = QLineEdit(self)
+            self.password_input.setEchoMode(QLineEdit.EchoMode.Password)
+            self.password_input.setPlaceholderText(tr("Optional (ZIP only)"))
+            self.label_password = QLabel(tr("Password:"))
+            io_form.addRow(self.label_password, self.password_input)
+            
             self._load_preview(sources[0] if sources else "")
         else:
             default_name = os.path.basename(sources[0]) if sources else "archive"
@@ -249,6 +258,12 @@ class ArchiveDialog(QDialog):
             ])
             self.label_level = QLabel(tr("Compression Level:"))
             io_form.addRow(self.label_level, self.level_combo)
+
+            self.password_input = QLineEdit(self)
+            self.password_input.setEchoMode(QLineEdit.EchoMode.Password)
+            self.password_input.setPlaceholderText(tr("Optional (ZIP only)"))
+            self.label_password = QLabel(tr("Password:"))
+            io_form.addRow(self.label_password, self.password_input)
 
         layout.addWidget(self.io_group)
 
@@ -319,6 +334,8 @@ class ArchiveDialog(QDialog):
         fmt = self.format_combo.currentText()
         ext_map = {"ZIP": ".zip", "TAR": ".tar", "TAR.GZ": ".tar.gz", "TAR.BZ2": ".tar.bz2", "TAR.XZ": ".tar.xz", "7Z": ".7z"}
         self.archive_input.setText(f"{base}{ext_map.get(fmt, '.zip')}")
+        if not self.extract_mode and hasattr(self, 'password_input'):
+            self.password_input.setEnabled(fmt == "ZIP")
 
     def _on_start(self) -> None:
         self.start_btn.setEnabled(False)
@@ -327,8 +344,10 @@ class ArchiveDialog(QDialog):
         self.progress_bar.setValue(0)
         
         if self.extract_mode:
+            pwd = self.password_input.text()
+            if pwd == "": pwd = None
             self.status_lbl.setText(tr("Extracting archive..."))
-            self.worker = ExtractWorker(self.archive_input.text(), self.dest_input.text())
+            self.worker = ExtractWorker(self.archive_input.text(), self.dest_input.text(), password=pwd)
             self.worker.conflict_detected.connect(self._on_conflict_detected)
             self.worker.progress.connect(self._on_progress)
             self.worker.finished_extract.connect(self._on_worker_finished)
@@ -339,7 +358,11 @@ class ArchiveDialog(QDialog):
             if lvl == 1: comp_level = 0
             elif lvl == 2: comp_level = 1
             elif lvl == 3: comp_level = 9
-            self.worker = PackWorker(self.sources, self.archive_input.text(), comp_level)
+            
+            pwd = self.password_input.text() if self.format_combo.currentText() == "ZIP" else None
+            if pwd == "": pwd = None
+            
+            self.worker = PackWorker(self.sources, self.archive_input.text(), comp_level, password=pwd)
             self.worker.progress.connect(self._on_progress)
             self.worker.finished_pack.connect(self._on_worker_finished)
             
@@ -424,6 +447,10 @@ class ArchiveDialog(QDialog):
                 ]
                 for i, label in enumerate(labels):
                     self.level_combo.setItemText(i, label)
+            if hasattr(self, "label_password"):
+                self.label_password.setText(tr("Password:"))
+            if hasattr(self, "password_input"):
+                self.password_input.setPlaceholderText(tr("Optional (ZIP only)"))
         self.status_lbl.setText(tr("Ready."))
         self.start_btn.setText(tr("Start"))
         self.stop_btn.setText(tr("Stop"))

@@ -2,6 +2,8 @@ import os
 import sys
 import zipfile
 import tarfile
+import datetime
+import calendar
 from dataclasses import dataclass
 from typing import Any
 
@@ -11,12 +13,14 @@ class ArchiveMember:
     size: int
     is_dir: bool
     original_obj: Any
+    mtime: float = 0.0
 
 class ArchiveDriver:
-    def __init__(self, path: str, mode: str, compression_level: int = -1):
+    def __init__(self, path: str, mode: str, compression_level: int = -1, password: str = None):
         self.path = path
         self.mode = mode
         self.compression_level = compression_level
+        self.password = password
     def add_file(self, src: str, arcname: str) -> None: raise NotImplementedError
     def get_members(self) -> list[ArchiveMember]: raise NotImplementedError
     def extract_member(self, member: ArchiveMember, dest: str) -> None: raise NotImplementedError
@@ -29,26 +33,49 @@ class ArchiveDriver:
         raise NotImplementedError
 
 class ZipDriver(ArchiveDriver):
-    def __init__(self, path: str, mode: str, compression_level: int = -1):
-        super().__init__(path, mode, compression_level)
-        comp = zipfile.ZIP_DEFLATED
-        if compression_level == 0: comp = zipfile.ZIP_STORED
-        elif compression_level > 5: comp = getattr(zipfile, 'ZIP_LZMA', zipfile.ZIP_DEFLATED)
-        self.arc = zipfile.ZipFile(path, mode, comp)
+    def __init__(self, path: str, mode: str, compression_level: int = -1, password: str = None):
+        super().__init__(path, mode, compression_level, password)
+        try:
+            import pyzipper
+            comp = pyzipper.ZIP_DEFLATED
+            if compression_level == 0: comp = pyzipper.ZIP_STORED
+            elif compression_level > 5: comp = getattr(pyzipper, 'ZIP_LZMA', pyzipper.ZIP_DEFLATED)
+            if password:
+                self.arc = pyzipper.AESZipFile(path, mode, compression=comp, encryption=pyzipper.WZ_AES)
+                self.arc.setpassword(password.encode('utf-8'))
+            else:
+                self.arc = pyzipper.AESZipFile(path, mode, compression=comp)
+        except ImportError:
+            import zipfile
+            comp = zipfile.ZIP_DEFLATED
+            if compression_level == 0: comp = zipfile.ZIP_STORED
+            elif compression_level > 5: comp = getattr(zipfile, 'ZIP_LZMA', zipfile.ZIP_DEFLATED)
+            self.arc = zipfile.ZipFile(path, mode, comp)
+            if password:
+                self.arc.setpassword(password.encode('utf-8'))
         
     def add_file(self, src: str, arcname: str) -> None:
         self.arc.write(src, arcname)
         
     def get_members(self) -> list[ArchiveMember]:
-        return [
-            ArchiveMember(
+        members = []
+        for info in self.arc.infolist():
+            mtime = 0.0
+            if info.date_time:
+                try:
+                    # zipfile date_time is (Y, M, D, H, M, S)
+                    dt = datetime.datetime(*info.date_time)
+                    mtime = dt.timestamp()
+                except ValueError:
+                    pass
+            members.append(ArchiveMember(
                 name=info.filename,
                 size=info.file_size,
                 is_dir=info.is_dir(),
-                original_obj=info
-            )
-            for info in self.arc.infolist()
-        ]
+                original_obj=info,
+                mtime=mtime
+            ))
+        return members
         
     def extract_member(self, member: ArchiveMember, dest: str) -> None:
         self.arc.extract(member.original_obj, dest)
@@ -61,8 +88,8 @@ class ZipDriver(ArchiveDriver):
         return result is None
 
 class TarDriver(ArchiveDriver):
-    def __init__(self, path: str, mode: str, compression_level: int = -1):
-        super().__init__(path, mode, compression_level)
+    def __init__(self, path: str, mode: str, compression_level: int = -1, password: str = None):
+        super().__init__(path, mode, compression_level, password)
         m = mode
         if mode == "w":
             if path.endswith(".gz") or path.endswith(".tgz"): m = "w:gz"
@@ -79,7 +106,8 @@ class TarDriver(ArchiveDriver):
                 name=info.name,
                 size=info.size,
                 is_dir=info.isdir(),
-                original_obj=info
+                original_obj=info,
+                mtime=float(info.mtime) if hasattr(info, 'mtime') and info.mtime is not None else 0.0
             )
             for info in self.arc.getmembers()
         ]
@@ -101,8 +129,8 @@ class TarDriver(ArchiveDriver):
             return False
 
 class SevenZipDriver(ArchiveDriver):
-    def __init__(self, path: str, mode: str, compression_level: int = -1):
-        super().__init__(path, mode, compression_level)
+    def __init__(self, path: str, mode: str, compression_level: int = -1, password: str = None):
+        super().__init__(path, mode, compression_level, password)
         try:
             import py7zr
         except ImportError:
@@ -114,15 +142,28 @@ class SevenZipDriver(ArchiveDriver):
         
     def get_members(self) -> list[ArchiveMember]:
         if hasattr(self.arc, 'list'):
-            return [
-                ArchiveMember(
+            members = []
+            for info in self.arc.list():
+                mtime = 0.0
+                if getattr(info, 'lastwritetime', None):
+                    try:
+                        mtime = info.lastwritetime.timestamp()
+                    except (AttributeError, ValueError):
+                        pass
+                elif getattr(info, 'creationtime', None):
+                    try:
+                        mtime = info.creationtime.timestamp()
+                    except (AttributeError, ValueError):
+                        pass
+                
+                members.append(ArchiveMember(
                     name=info.filename,
-                    size=info.uncompressed,
+                    size=info.uncompressed if info.uncompressed is not None else 0,
                     is_dir=info.is_directory,
-                    original_obj=info.filename
-                )
-                for info in self.arc.list()
-            ]
+                    original_obj=info.filename,
+                    mtime=mtime
+                ))
+            return members
         else:
             return [
                 ArchiveMember(

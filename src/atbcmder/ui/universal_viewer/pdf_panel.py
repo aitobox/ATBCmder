@@ -177,6 +177,7 @@ class PdfPanel(BaseViewerPanel):
                         QEvent.Type.KeyPress, key, event.modifiers(), event.text()
                     )
                     QCoreApplication.postEvent(self.view.viewport(), new_event)
+                    return True
         
         # 2. Single Page Mode Scrolling enhancement
         elif obj == self.view.viewport() and event.type() == QEvent.Type.Wheel:
@@ -272,19 +273,14 @@ class PdfPanel(BaseViewerPanel):
             
     def _toggle_page_mode(self) -> None:
         if self.toggle_mode_btn.isChecked():
-            self.toggle_mode_btn.setText("Continuous")
             self.view.setPageMode(QPdfView.PageMode.SinglePage)
         else:
-            self.toggle_mode_btn.setText("Single Page")
             self.view.setPageMode(QPdfView.PageMode.MultiPage)
             
     # --- Search Slots ---
     def _on_search_text_changed(self, text: str) -> None:
         if self.search_model:
             self.search_model.setSearchString(text)
-        has_text = bool(text)
-        self.find_prev_btn.setEnabled(has_text)
-        self.find_next_btn.setEnabled(has_text)
             
     def _find_next(self) -> None:
         pass

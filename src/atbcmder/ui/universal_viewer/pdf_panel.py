@@ -1,6 +1,7 @@
 from __future__ import annotations
 import os
 import time
+from typing import Optional
 from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
     QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit, QComboBox,
@@ -34,11 +35,11 @@ class PdfPanel(BaseViewerPanel):
         self.bookmark_model = None
         self.search_model = None
         self.nav = None
-        self.last_page_turn = 0.0
+        self._last_page_turn = 0
         
         if not QTPDF_AVAILABLE:
-            lbl = QLabel("PySide6.QtPdf not found. Cannot render PDF visually.")
-            self.layout.addWidget(lbl)
+            error_lbl = QLabel("PySide6.QtPdf is not available in this environment.")
+            self.layout.addWidget(error_lbl)
             return
 
         self.doc = QPdfDocument(self)
@@ -89,6 +90,12 @@ class PdfPanel(BaseViewerPanel):
         self.toggle_dual_btn.setAutoDefault(False)
         self.toggle_dual_btn.setCheckable(True)
         self.toggle_dual_btn.clicked.connect(self._toggle_dual_mode)
+        
+        self.toggle_page_mode_btn = QPushButton("Single Page")
+        self.toggle_page_mode_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.toggle_page_mode_btn.setAutoDefault(False)
+        self.toggle_page_mode_btn.setCheckable(True)
+        self.toggle_page_mode_btn.clicked.connect(self._toggle_page_mode)
         
         # Navigation
         self.prev_btn = QPushButton("◀")
@@ -143,6 +150,7 @@ class PdfPanel(BaseViewerPanel):
         # Add to layout
         self.toolbar_layout.addWidget(self.toggle_bookmarks_btn)
         self.toolbar_layout.addWidget(self.toggle_dual_btn)
+        self.toolbar_layout.addWidget(self.toggle_page_mode_btn)
         self.toolbar_layout.addSpacing(10)
         self.toolbar_layout.addWidget(self.zoom_combo)
         self.toolbar_layout.addSpacing(5)
@@ -221,6 +229,24 @@ class PdfPanel(BaseViewerPanel):
                     QCoreApplication.postEvent(self.view.viewport(), new_event)
                     return True
                     
+        # 2. Single Page wheel handling
+        if hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked():
+            if event.type() == QEvent.Type.Wheel and obj in (self.view.viewport(), self.view_right.viewport()):
+                delta = event.angleDelta().y()
+                view = self.view if obj == self.view.viewport() else self.view_right
+                sb = view.verticalScrollBar()
+                
+                now = time.time()
+                if now - getattr(self, '_last_page_turn', 0) > 0.3:
+                    if delta < 0 and sb.value() == sb.maximum():
+                        self._nav_next()
+                        self._last_page_turn = now
+                        return True
+                    elif delta > 0 and sb.value() == sb.minimum():
+                        self._nav_prev()
+                        self._last_page_turn = now
+                        return True
+
         return super().eventFilter(obj, event)
 
     def load(self, filepath: str) -> None:
@@ -248,15 +274,24 @@ class PdfPanel(BaseViewerPanel):
             self.doc.close()
             
     # --- Navigation Slots ---
+    def _get_page_step(self) -> int:
+        return 2 if (self.toggle_dual_btn.isChecked() and self.toggle_page_mode_btn.isChecked()) else 1
+
     def _nav_prev(self):
         curr = self.nav.currentPage()
-        if curr > 0:
-            self.nav.jump(curr - 1, QPointF(), self.nav.currentZoom())
+        step = self._get_page_step()
+        if curr >= step:
+            self.nav.jump(curr - step, QPointF(), self.nav.currentZoom())
+        elif curr > 0:
+            self.nav.jump(0, QPointF(), self.nav.currentZoom())
 
     def _nav_next(self):
         curr = self.nav.currentPage()
-        if curr < self.doc.pageCount() - 1:
-            self.nav.jump(curr + 1, QPointF(), self.nav.currentZoom())
+        step = self._get_page_step()
+        if curr + step < self.doc.pageCount():
+            self.nav.jump(curr + step, QPointF(), self.nav.currentZoom())
+        elif curr < self.doc.pageCount() - 1:
+            self.nav.jump(self.doc.pageCount() - 1, QPointF(), self.nav.currentZoom())
             
     def _jump_to_spin_page(self):
         # user enters 1-based page, API uses 0-based
@@ -268,27 +303,51 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.blockSignals(True)
         self.page_spin.setValue(page + 1)
         self.page_spin.blockSignals(False)
+        self._sync_pages()
 
     # --- Zoom Slots ---
+    def _toggle_page_mode(self) -> None:
+        if self.toggle_page_mode_btn.isChecked():
+            self.view.setPageMode(QPdfView.PageMode.SinglePage)
+            self.view_right.setPageMode(QPdfView.PageMode.SinglePage)
+        else:
+            self.view.setPageMode(QPdfView.PageMode.MultiPage)
+            self.view_right.setPageMode(QPdfView.PageMode.MultiPage)
+        self._sync_pages()
+        
+    def _sync_pages(self) -> None:
+        if not hasattr(self, 'toggle_dual_btn') or not self.toggle_dual_btn.isChecked():
+            return
+        if not hasattr(self, 'toggle_page_mode_btn') or not self.toggle_page_mode_btn.isChecked():
+            return
+            
+        curr = self.nav.currentPage()
+        if curr + 1 < self.doc.pageCount():
+            self.nav_right.jump(curr + 1, QPointF(), self.nav_right.currentZoom())
+
     def _toggle_dual_mode(self) -> None:
         if self.toggle_dual_btn.isChecked():
             self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
             self.view_right.show()
             self._syncing_scroll = True
-            sb_left = self.view.verticalScrollBar()
-            sb_right = self.view_right.verticalScrollBar()
-            total_h = sb_left.maximum() + self.view.viewport().height()
-            page_count = self.doc.pageCount()
-            if page_count > 0:
-                page_h = total_h / page_count
-                sb_right.setValue(int(sb_left.value() + page_h))
+            
+            if self.toggle_page_mode_btn.isChecked():
+                self._sync_pages()
+            else:
+                sb_left = self.view.verticalScrollBar()
+                sb_right = self.view_right.verticalScrollBar()
+                total_h = sb_left.maximum() + self.view.viewport().height()
+                page_count = self.doc.pageCount()
+                if page_count > 0:
+                    page_h = total_h / page_count
+                    sb_right.setValue(int(sb_left.value() + page_h))
             self._syncing_scroll = False
         else:
             self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
             self.view_right.hide()
 
     def _sync_scroll(self) -> None:
-        if self._syncing_scroll or not self.toggle_dual_btn.isChecked():
+        if self._syncing_scroll or not self.toggle_dual_btn.isChecked() or self.toggle_page_mode_btn.isChecked():
             return
             
         page_count = self.doc.pageCount()

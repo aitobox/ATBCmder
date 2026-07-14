@@ -5,7 +5,7 @@ from PySide6.QtWidgets import (
     QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit
 )
 from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject
-from PySide6.QtGui import QWheelEvent, QKeyEvent
+from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent
 from .base_panel import BaseViewerPanel
 
 try:
@@ -278,7 +278,7 @@ class PdfPanel(BaseViewerPanel):
     def _find_prev(self) -> None:
         pass
 
-    def resizeEvent(self, event):
+    def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
         if not QTPDF_AVAILABLE or not self.view:
             return

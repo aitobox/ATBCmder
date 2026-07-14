@@ -33,7 +33,22 @@ def test_bookmark_scroll_forwarding(qtbot) -> None:
     assert hasattr(panel, 'eventFilter')
 
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
-def test_resize_event_override(qtbot):
+def test_resize_event_override(qtbot) -> None:
     panel = PdfPanel()
     qtbot.addWidget(panel)
-    assert 'resizeEvent' in panel.__class__.__dict__
+    
+    from unittest.mock import MagicMock
+    from PySide6.QtPdfWidgets import QPdfView
+    
+    panel.view.setZoomMode = MagicMock()
+    panel.view.zoomMode = MagicMock(return_value=QPdfView.ZoomMode.FitToWidth)
+    
+    from PySide6.QtGui import QResizeEvent
+    from PySide6.QtCore import QSize
+    
+    event = QResizeEvent(QSize(800, 600), QSize(400, 300))
+    panel.resizeEvent(event)
+    
+    assert panel.view.setZoomMode.call_count == 2
+    panel.view.setZoomMode.assert_any_call(QPdfView.ZoomMode.Custom)
+    panel.view.setZoomMode.assert_any_call(QPdfView.ZoomMode.FitToWidth)

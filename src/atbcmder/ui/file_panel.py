@@ -24,7 +24,7 @@ from ..core.hotkeys import HotkeyManager
 from ..core.i18n import tr
 from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
-
+from .delegates import RenameDelegate
 
 class FileTableView(QTableView):
     """
@@ -59,6 +59,8 @@ class FileTableView(QTableView):
         header.setSectionsMovable(True)
         header.setStretchLastSection(True)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        
+        self.setItemDelegate(RenameDelegate(self))
 
         # Apply column widths (auto-fit or restored from config).
         # Guard with _auto_fitting so the initial programmatic resizes are not

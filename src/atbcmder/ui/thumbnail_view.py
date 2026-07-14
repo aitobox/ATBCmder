@@ -15,6 +15,7 @@ from PySide6.QtWidgets import QListView, QAbstractItemView
 from ..core.fs_model import FileSystemModel, FileEntry
 from ..core.hotkeys import HotkeyManager
 from ..core.i18n import tr
+from .delegates import RenameDelegate
 
 
 class ThumbnailView(QListView):
@@ -55,6 +56,9 @@ class ThumbnailView(QListView):
 
         # Selection policy — matches FileTableView
         self.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+
+        # Custom delegate for renaming
+        self.setItemDelegate(RenameDelegate(self))
 
         # Drag and drop
         self.setDragEnabled(True)

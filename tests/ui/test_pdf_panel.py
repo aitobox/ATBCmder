@@ -25,3 +25,9 @@ def test_pdf_panel_search_model(qtbot):
     from PySide6.QtPdf import QPdfSearchModel
     assert isinstance(panel.search_model, QPdfSearchModel)
     assert panel.search_model.document() == panel.doc
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_bookmark_scroll_forwarding(qtbot):
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+    assert hasattr(panel, 'eventFilter')

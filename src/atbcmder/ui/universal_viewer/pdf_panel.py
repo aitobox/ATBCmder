@@ -4,7 +4,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
     QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit
 )
-from PySide6.QtCore import Qt, QPointF
+from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication
+from PySide6.QtGui import QWheelEvent, QKeyEvent
 from .base_panel import BaseViewerPanel
 
 try:
@@ -144,6 +145,48 @@ class PdfPanel(BaseViewerPanel):
         
         # Sync navigation back to UI
         self.nav.currentPageChanged.connect(self._on_page_changed)
+        
+        self.bookmark_view.viewport().installEventFilter(self)
+        self.view.viewport().installEventFilter(self)
+
+    def eventFilter(self, obj, event) -> bool:
+        if not QTPDF_AVAILABLE:
+            return super().eventFilter(obj, event)
+            
+        # 1. Forward bookmark scroll to PDF view
+        if obj == self.bookmark_view.viewport():
+            if event.type() == QEvent.Type.Wheel:
+                # Send a copy to the PDF view
+                new_event = QWheelEvent(
+                    event.position(), event.globalPosition(), 
+                    event.pixelDelta(), event.angleDelta(), 
+                    event.buttons(), event.modifiers(), 
+                    event.phase(), event.inverted()
+                )
+                QCoreApplication.postEvent(self.view.viewport(), new_event)
+                # DO NOT return True, so bookmark view also scrolls natively
+                
+            elif event.type() == QEvent.Type.KeyPress:
+                key = event.key()
+                if key in (Qt.Key.Key_PageUp, Qt.Key.Key_PageDown):
+                    new_event = QKeyEvent(
+                        QEvent.Type.KeyPress, key, event.modifiers(), event.text()
+                    )
+                    QCoreApplication.postEvent(self.view.viewport(), new_event)
+        
+        # 2. Single Page Mode Scrolling enhancement
+        elif obj == self.view.viewport() and event.type() == QEvent.Type.Wheel:
+            if self.view.pageMode() == QPdfView.PageMode.SinglePage:
+                delta = event.angleDelta().y()
+                scroll_bar = self.view.verticalScrollBar()
+                if delta < 0 and scroll_bar.value() >= scroll_bar.maximum():
+                    self._nav_next()
+                    return True
+                elif delta > 0 and scroll_bar.value() <= scroll_bar.minimum():
+                    self._nav_prev()
+                    return True
+                    
+        return super().eventFilter(obj, event)
 
     def load(self, filepath: str) -> None:
         if not QTPDF_AVAILABLE or not self.doc:

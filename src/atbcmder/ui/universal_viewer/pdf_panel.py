@@ -3,7 +3,8 @@ import os
 import time
 from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
-    QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit, QComboBox
+    QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit, QComboBox,
+    QSlider
 )
 from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject
 from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent
@@ -87,13 +88,20 @@ class PdfPanel(BaseViewerPanel):
         self.next_btn.clicked.connect(self._nav_next)
         
         # Zoom Controls
-        # Zoom Controls
         self.zoom_combo = QComboBox(self)
         self.zoom_combo.setEditable(True)
         zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", "Fit width"]
         self.zoom_combo.addItems(zoom_presets)
         self.zoom_combo.setCurrentText("Fit width")
         self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
+        
+        self.zoom_slider = QSlider(Qt.Orientation.Horizontal)
+        self.zoom_slider.setMinimum(10)
+        self.zoom_slider.setMaximum(500)
+        self.zoom_slider.setValue(100)
+        self.zoom_slider.setFixedWidth(100)
+        self.zoom_slider.setToolTip("Drag to zoom")
+        self.zoom_slider.valueChanged.connect(self._on_zoom_slider_changed)
         
         # Search Controls
         self.search_input = QLineEdit()
@@ -113,6 +121,8 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout.addWidget(self.toggle_bookmarks_btn)
         self.toolbar_layout.addSpacing(10)
         self.toolbar_layout.addWidget(self.zoom_combo)
+        self.toolbar_layout.addSpacing(5)
+        self.toolbar_layout.addWidget(self.zoom_slider)
         
         self.toolbar_layout.addStretch()
         
@@ -246,6 +256,11 @@ class PdfPanel(BaseViewerPanel):
             except ValueError:
                 pass
 
+    def _on_zoom_slider_changed(self, value: int) -> None:
+        if self.view.zoomMode() != QPdfView.ZoomMode.Custom:
+            self.view.setZoomMode(QPdfView.ZoomMode.Custom)
+        self.view.setZoomFactor(value / 100.0)
+
     def _on_zoom_changed(self, factor: float):
         if self.view.zoomMode() == QPdfView.ZoomMode.FitToWidth:
             text = "Fit width"
@@ -255,6 +270,10 @@ class PdfPanel(BaseViewerPanel):
         self.zoom_combo.blockSignals(True)
         self.zoom_combo.setCurrentText(text)
         self.zoom_combo.blockSignals(False)
+        
+        self.zoom_slider.blockSignals(True)
+        self.zoom_slider.setValue(int(factor * 100))
+        self.zoom_slider.blockSignals(False)
         
     # --- Bookmark Slot ---
     def _bookmark_activated(self, index):

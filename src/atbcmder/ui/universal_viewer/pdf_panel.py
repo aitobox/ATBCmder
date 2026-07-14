@@ -64,10 +64,6 @@ class PdfPanel(BaseViewerPanel):
         self.toggle_bookmarks_btn.setChecked(True)
         self.toggle_bookmarks_btn.clicked.connect(self._toggle_bookmarks)
         
-        self.toggle_mode_btn = QPushButton("Single Page")
-        self.toggle_mode_btn.setCheckable(True)
-        self.toggle_mode_btn.clicked.connect(self._toggle_page_mode)
-        
         # Navigation
         self.prev_btn = QPushButton("◀")
         self.prev_btn.setToolTip("Previous Page")
@@ -109,7 +105,6 @@ class PdfPanel(BaseViewerPanel):
         
         # Add to layout
         self.toolbar_layout.addWidget(self.toggle_bookmarks_btn)
-        self.toolbar_layout.addWidget(self.toggle_mode_btn)
         self.toolbar_layout.addSpacing(10)
         self.toolbar_layout.addWidget(self.zoom_combo)
         
@@ -179,23 +174,6 @@ class PdfPanel(BaseViewerPanel):
                         QEvent.Type.KeyPress, key, event.modifiers(), event.text()
                     )
                     QCoreApplication.postEvent(self.view.viewport(), new_event)
-                    return True
-        
-        # 2. Single Page Mode Scrolling enhancement
-        elif obj == self.view.viewport() and event.type() == QEvent.Type.Wheel:
-            if self.view.pageMode() == QPdfView.PageMode.SinglePage:
-                delta = event.angleDelta().y()
-                scroll_bar = self.view.verticalScrollBar()
-                now = time.time()
-                if delta < 0 and scroll_bar.value() >= scroll_bar.maximum():
-                    if now - self.last_page_turn >= 0.25:
-                        self._nav_next()
-                        self.last_page_turn = now
-                    return True
-                elif delta > 0 and scroll_bar.value() <= scroll_bar.minimum():
-                    if now - self.last_page_turn >= 0.25:
-                        self._nav_prev()
-                        self.last_page_turn = now
                     return True
                     
         return super().eventFilter(obj, event)
@@ -286,12 +264,6 @@ class PdfPanel(BaseViewerPanel):
             self.bookmark_view.show()
         else:
             self.bookmark_view.hide()
-            
-    def _toggle_page_mode(self) -> None:
-        if self.toggle_mode_btn.isChecked():
-            self.view.setPageMode(QPdfView.PageMode.SinglePage)
-        else:
-            self.view.setPageMode(QPdfView.PageMode.MultiPage)
             
     # --- Search Slots ---
     def _on_search_text_changed(self, text: str) -> None:

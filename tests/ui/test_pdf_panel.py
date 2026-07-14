@@ -9,7 +9,6 @@ def test_pdf_panel_toolbar_layout(qtbot) -> None:
     
     # Check new buttons exist
     assert hasattr(panel, 'toggle_bookmarks_btn')
-    assert hasattr(panel, 'toggle_mode_btn')
     assert hasattr(panel, 'search_input')
     assert hasattr(panel, 'find_prev_btn')
     assert hasattr(panel, 'find_next_btn')

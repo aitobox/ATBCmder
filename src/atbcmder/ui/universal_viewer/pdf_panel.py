@@ -113,7 +113,7 @@ class PdfPanel(BaseViewerPanel):
         # Zoom Controls
         self.zoom_combo = QComboBox(self)
         self.zoom_combo.setEditable(True)
-        zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", "Fit width"]
+        zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", "Fit width", "Fit height"]
         self.zoom_combo.addItems(zoom_presets)
         self.zoom_combo.setCurrentText("Fit width")
         self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
@@ -316,6 +316,9 @@ class PdfPanel(BaseViewerPanel):
         if text.lower() == "fit width":
             self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
             self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        elif text.lower() == "fit height":
+            self.view.setZoomMode(QPdfView.ZoomMode.FitInView)
+            self.view_right.setZoomMode(QPdfView.ZoomMode.FitInView)
         else:
             try:
                 val_str = text.replace('%', '').strip()
@@ -338,6 +341,8 @@ class PdfPanel(BaseViewerPanel):
     def _on_zoom_changed(self, factor: float):
         if self.view.zoomMode() == QPdfView.ZoomMode.FitToWidth:
             text = "Fit width"
+        elif self.view.zoomMode() == QPdfView.ZoomMode.FitInView:
+            text = "Fit height"
         else:
             text = f"{int(factor * 100)}%"
             
@@ -379,10 +384,11 @@ class PdfPanel(BaseViewerPanel):
         super().resizeEvent(event)
         if not QTPDF_AVAILABLE or not getattr(self, 'view', None):
             return
-        if self.view.zoomMode() == QPdfView.ZoomMode.FitToWidth:
+        current_zoom_mode = self.view.zoomMode()
+        if current_zoom_mode in (QPdfView.ZoomMode.FitToWidth, QPdfView.ZoomMode.FitInView):
             # Briefly set to custom and back to force a recalculation
             self.view.setZoomMode(QPdfView.ZoomMode.Custom)
-            self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+            self.view.setZoomMode(current_zoom_mode)
             if hasattr(self, 'view_right'):
                 self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
-                self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+                self.view_right.setZoomMode(current_zoom_mode)

@@ -8,7 +8,7 @@ from PySide6.QtCore import Qt, QPointF
 from .base_panel import BaseViewerPanel
 
 try:
-    from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel
+    from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel
     from PySide6.QtPdfWidgets import QPdfView
     QTPDF_AVAILABLE = True
 except ImportError:
@@ -29,6 +29,7 @@ class PdfPanel(BaseViewerPanel):
         self.doc = None
         self.view = None
         self.bookmark_model = None
+        self.search_model = None
         self.nav = None
         
         if not QTPDF_AVAILABLE:
@@ -43,6 +44,11 @@ class PdfPanel(BaseViewerPanel):
         self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
         
         self.nav = self.view.pageNavigator()
+        
+        # Search Model Setup
+        self.search_model = QPdfSearchModel(self)
+        self.search_model.setDocument(self.doc)
+        self.view.setSearchModel(self.search_model)
         
         # --- Top Controls ---
         self.toolbar_widget = QWidget(self)
@@ -91,6 +97,11 @@ class PdfPanel(BaseViewerPanel):
         self.search_input.setMaximumWidth(150)
         self.find_prev_btn = QPushButton("Find Prev")
         self.find_next_btn = QPushButton("Find Next")
+        
+        self.search_input.textChanged.connect(self._on_search_text_changed)
+        self.search_input.returnPressed.connect(self._find_next)
+        self.find_next_btn.clicked.connect(self._find_next)
+        self.find_prev_btn.clicked.connect(self._find_prev)
         
         # Add to layout
         self.toolbar_layout.addWidget(self.toggle_bookmarks_btn)
@@ -212,3 +223,15 @@ class PdfPanel(BaseViewerPanel):
         else:
             self.toggle_mode_btn.setText("Single Page")
             self.view.setPageMode(QPdfView.PageMode.MultiPage)
+            
+    # --- Search Slots ---
+    def _on_search_text_changed(self, text: str) -> None:
+        if self.search_model:
+            self.search_model.setSearchString(text)
+            
+    def _find_next(self) -> None:
+        pass
+        
+    def _find_prev(self) -> None:
+        pass
+

@@ -16,3 +16,12 @@ def test_pdf_panel_toolbar_layout(qtbot) -> None:
     
     # Check they are in the toolbar layout
     assert panel.toggle_bookmarks_btn.parent() == panel.toolbar_widget
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_panel_search_model(qtbot):
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+    assert hasattr(panel, 'search_model')
+    from PySide6.QtPdf import QPdfSearchModel
+    assert isinstance(panel.search_model, QPdfSearchModel)
+    assert panel.search_model.document() == panel.doc

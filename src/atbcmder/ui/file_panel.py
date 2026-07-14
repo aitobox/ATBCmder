@@ -25,6 +25,7 @@ from ..core.i18n import tr
 from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
 from .delegates import RenameDelegate
+from .quick_search_overlay import QuickSearchOverlay
 
 class FileTableView(QTableView):
     """
@@ -34,6 +35,7 @@ class FileTableView(QTableView):
     activated_entry = Signal(FileEntry)
     space_pressed = Signal(int)
     files_dropped = Signal(list, str, bool)
+    quick_search_triggered = Signal(str)
 
     def __init__(self, model: FileSystemModel, parent: QWidget | None = None, side: str = "left") -> None:
         super().__init__(parent)
@@ -467,6 +469,28 @@ class FileTableView(QTableView):
             event.accept()
             return
 
+        # Handle quick search activation
+        trigger_mode = self._cfg.get("quick_search", "trigger_mode", default="letter_explicit")
+        if trigger_mode != "disabled":
+            text = event.text()
+            if text and text.isprintable():
+                alt_pressed = bool(mods & Qt.KeyboardModifier.AltModifier)
+                ctrl_pressed = bool(mods & Qt.KeyboardModifier.ControlModifier)
+                meta_pressed = bool(mods & Qt.KeyboardModifier.MetaModifier)
+                
+                trigger = False
+                if trigger_mode in ("letter", "letter_explicit", "letter_implicit") and not (alt_pressed or ctrl_pressed or meta_pressed):
+                    trigger = True
+                elif trigger_mode == "opt_letter" and alt_pressed and not (ctrl_pressed or meta_pressed):
+                    trigger = True
+                elif trigger_mode == "cmd_opt_letter" and alt_pressed and meta_pressed and not ctrl_pressed:
+                    trigger = True
+                    
+                if trigger:
+                    self.quick_search_triggered.emit(text)
+                    event.accept()
+                    return
+
         super().keyPressEvent(event)
 
     def startDrag(self, supportedActions: Qt.DropAction) -> None:
@@ -530,6 +554,7 @@ class FilePanelTab(QWidget):
     path_changed = Signal(str)
     activated_entry = Signal(FileEntry)
     files_dropped = Signal(list, str, bool)
+    quick_search_triggered = Signal(str)
 
     def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left") -> None:
         super().__init__(parent)
@@ -572,6 +597,8 @@ class FilePanelTab(QWidget):
             v.activated_entry.connect(self._on_activated_entry)
             v.space_pressed.connect(self.model.toggle_selection)
             v.files_dropped.connect(self.files_dropped.emit)
+            if hasattr(v, "quick_search_triggered"):
+                v.quick_search_triggered.connect(self.quick_search_triggered.emit)
 
         self.model.path_changed.connect(self.path_changed.emit)
         self.model.cursor_restored.connect(self._on_cursor_restored)
@@ -720,6 +747,14 @@ class FilePanel(QWidget):
         self.status_label = QLabel(self)
         self.status_label.setStyleSheet("QLabel { background: #F0F0F0; border-top: 1px solid #CCC; padding: 2px 5px; }")
         
+        self.quick_search_overlay = QuickSearchOverlay(self)
+        self.quick_search_overlay.hide()
+        
+        self.quick_search_overlay.navigate_match.connect(self._on_quick_search_navigate)
+        self.quick_search_overlay.accept_match.connect(self._accept_quick_search)
+        self.quick_search_overlay.cancel_search.connect(self._cancel_quick_search)
+        self.quick_search_overlay.search_text_changed.connect(self._on_quick_search_text_changed_overlay)
+        
         self.quick_search_edit = QuickSearchLineEdit(self)
         self.quick_search_edit.hide()
         self.quick_search_edit.textChanged.connect(self._on_quick_search_text_changed)
@@ -804,6 +839,7 @@ class FilePanel(QWidget):
         layout.addWidget(self.drive_container)
         layout.addWidget(self.path_edit)
         layout.addWidget(self.tab_widget)
+        layout.addWidget(self.quick_search_overlay)
         layout.addWidget(self.quick_search_edit)
         layout.addWidget(self.status_label)
         
@@ -979,6 +1015,7 @@ class FilePanel(QWidget):
         tab.activated_entry.connect(self._on_entry_activated)
         tab.model.status_changed.connect(self.status_label.setText)
         tab.files_dropped.connect(self.files_dropped.emit)
+        tab.quick_search_triggered.connect(self._on_quick_search_triggered)
         
         self.tabs.append(tab)
         self.tab_widget.addTab(tab, os.path.basename(path) or path)
@@ -1021,9 +1058,119 @@ class FilePanel(QWidget):
     def _on_entry_activated(self, entry: FileEntry) -> None:
         self.activated_file.emit(entry.path)
 
+    def _on_quick_search_triggered(self, text: str) -> None:
+        qs = self.quick_search_overlay
+        trigger_mode = self._cfg.get("quick_search", "trigger_mode", default="letter_explicit")
+        if qs.implicit_mode and qs.timer.isActive():
+            qs.edit.setText(qs.edit.text() + text)
+            qs.timer.start()
+        elif not qs.isVisible():
+            qs.edit.setText(text)
+            qs.show_mode(implicit=(trigger_mode in ("letter", "letter_implicit")))
+
     def _on_quick_search_text_changed(self, text: str) -> None:
         if self.current_model():
             self.current_model().set_filter(text)
+
+    def _on_quick_search_text_changed_overlay(self, text: str) -> None:
+        self._find_next_quick_match(text, 1)
+
+    def _execute_quick_match(self, model, view, text_lower: str, match_beginning: bool, match_ending: bool, rows_to_check: list[int]) -> None:
+        for row in rows_to_check:
+            entry = model.entry_at(row)
+            if not entry:
+                continue
+            name_lower = entry.name.lower()
+            
+            matched = False
+            if match_beginning and match_ending:
+                matched = (name_lower == text_lower)
+            elif match_beginning:
+                matched = name_lower.startswith(text_lower)
+            elif match_ending:
+                matched = name_lower.endswith(text_lower)
+            else:
+                matched = (text_lower in name_lower)
+                
+            if matched:
+                idx = model.index(row, 0)
+                view.setCurrentIndex(idx)
+                from PySide6.QtWidgets import QAbstractItemView
+                view.scrollTo(idx, QAbstractItemView.ScrollHint.EnsureVisible)
+                return
+
+    def _find_next_quick_match(self, text: str, direction: int) -> None:
+        if not text:
+            return
+            
+        model = self.current_model()
+        view = self.current_view()
+        if not model or not view:
+            return
+            
+        start_row = view.currentIndex().row()
+        if start_row < 0:
+            start_row = 0
+            
+        match_beginning = self._cfg.get("quick_search", "match_beginning", default=True)
+        match_ending = self._cfg.get("quick_search", "match_ending", default=False)
+        
+        text_lower = text.lower()
+        
+        n_entries = model.rowCount()
+        if n_entries == 0:
+            return
+            
+        if direction == 1:
+            rows_to_check = list(range(start_row, n_entries)) + list(range(0, start_row))
+        else:
+            rows_to_check = list(range(start_row - 1, -1, -1)) + list(range(n_entries - 1, start_row - 1, -1))
+            
+        self._execute_quick_match(model, view, text_lower, match_beginning, match_ending, rows_to_check)
+
+    def _on_quick_search_navigate(self, direction: int) -> None:
+        text = self.quick_search_overlay.edit.text()
+        if not text:
+            return
+        model = self.current_model()
+        view = self.current_view()
+        if not model or not view:
+            return
+            
+        start_row = view.currentIndex().row()
+        if start_row < 0:
+            start_row = 0
+        n_entries = model.rowCount()
+        if n_entries == 0:
+            return
+            
+        if direction == 1:
+            rows_to_check = list(range(start_row + 1, n_entries)) + list(range(0, start_row + 1))
+        else:
+            rows_to_check = list(range(start_row - 1, -1, -1)) + list(range(n_entries - 1, start_row - 1, -1))
+            
+        match_beginning = self._cfg.get("quick_search", "match_beginning", default=True)
+        match_ending = self._cfg.get("quick_search", "match_ending", default=False)
+        text_lower = text.lower()
+        
+        self._execute_quick_match(model, view, text_lower, match_beginning, match_ending, rows_to_check)
+
+    def _accept_quick_search(self) -> None:
+        self.quick_search_overlay.hide()
+        view = self.current_view()
+        if view:
+            view.setFocus()
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = self.current_model().entry_at(row)
+                if entry:
+                    view.activated_entry.emit(entry)
+
+    def _cancel_quick_search(self) -> None:
+        self.quick_search_overlay.hide()
+        view = self.current_view()
+        if view:
+            view.setFocus()
             
     def show_quick_search(self) -> None:
         self.quick_search_edit.show()

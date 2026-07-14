@@ -23,6 +23,16 @@ class UniversalViewerDialog(QDialog):
         self.layout.addWidget(self.stack)
 
         self._load_file()
+        
+        from atbcmder.core.i18n import on_language_changed
+        on_language_changed.connect(self.retranslate_ui)
+
+    def retranslate_ui(self) -> None:
+        """Re-apply translations."""
+        self.setWindowTitle(tr("View - %s") % os.path.basename(self.filepath))
+        current = self.stack.currentWidget()
+        if hasattr(current, "retranslate_ui"):
+            current.retranslate_ui()
 
     def _load_file(self):
         ext = Path(self.filepath).suffix.lower()
@@ -57,6 +67,12 @@ class UniversalViewerDialog(QDialog):
         return TextPanel(self)
 
     def closeEvent(self, event):
+        from atbcmder.core.i18n import on_language_changed
+        try:
+            on_language_changed.disconnect(self.retranslate_ui)
+        except (RuntimeError, TypeError):
+            pass
+            
         for i in range(self.stack.count()):
             widget = self.stack.widget(i)
             if isinstance(widget, BaseViewerPanel):

@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QSl
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
 from PySide6.QtMultimediaWidgets import QVideoWidget
 from .base_panel import BaseViewerPanel
+from atbcmder.core.i18n import tr
 
 try:
     import mutagen
@@ -52,21 +53,21 @@ class AudioWidget(QWidget):
         self.cover_label.setFixedSize(300, 300)
         self.cover_label.setStyleSheet("background-color: #222; border-radius: 10px;")
         
-        self.title_label = QLabel("Unknown Title")
+        self.title_label = QLabel(tr("Unknown Title"))
         title_font = QFont()
         title_font.setPointSize(24)
         title_font.setBold(True)
         self.title_label.setFont(title_font)
         self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
-        self.artist_label = QLabel("Unknown Artist")
+        self.artist_label = QLabel(tr("Unknown Artist"))
         artist_font = QFont()
         artist_font.setPointSize(16)
         self.artist_label.setFont(artist_font)
         self.artist_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.artist_label.setStyleSheet("color: #888;")
         
-        self.album_label = QLabel("Unknown Album")
+        self.album_label = QLabel(tr("Unknown Album"))
         album_font = QFont()
         album_font.setPointSize(14)
         self.album_label.setFont(album_font)
@@ -91,8 +92,8 @@ class AudioWidget(QWidget):
         
     def loadMetadata(self, filepath: str):
         self.title_label.setText(os.path.basename(filepath))
-        self.artist_label.setText("Unknown Artist")
-        self.album_label.setText("Unknown Album")
+        self.artist_label.setText(tr("Unknown Artist"))
+        self.album_label.setText(tr("Unknown Album"))
         self.setDefaultCover()
         
         if not MUTAGEN_AVAILABLE:
@@ -188,16 +189,16 @@ class MediaPanel(BaseViewerPanel):
         # Controls Layout
         ctrl_layout = QHBoxLayout()
         
-        self.play_btn = QPushButton("Play")
+        self.play_btn = QPushButton(tr("Play"))
         self.play_btn.clicked.connect(self._toggle_play)
         
-        self.rewind_btn = QPushButton("⏪ 10s")
+        self.rewind_btn = QPushButton(tr("⏪ 10s"))
         self.rewind_btn.clicked.connect(lambda: self._skip(-10000))
         
-        self.forward_btn = QPushButton("10s ⏩")
+        self.forward_btn = QPushButton(tr("10s ⏩"))
         self.forward_btn.clicked.connect(lambda: self._skip(10000))
         
-        self.fullscreen_btn = QPushButton("Fullscreen")
+        self.fullscreen_btn = QPushButton(tr("Fullscreen"))
         self.fullscreen_btn.clicked.connect(self.toggle_fullscreen)
         
         self.volume_label = QLabel("🔊")
@@ -264,9 +265,9 @@ class MediaPanel(BaseViewerPanel):
         
     def _state_changed(self, state):
         if state == QMediaPlayer.PlaybackState.PlayingState:
-            self.play_btn.setText("Pause")
+            self.play_btn.setText(tr("Pause"))
         else:
-            self.play_btn.setText("Play")
+            self.play_btn.setText(tr("Play"))
 
     def toggle_fullscreen(self):
         window = self.window()
@@ -288,3 +289,24 @@ class MediaPanel(BaseViewerPanel):
         self.player.stop()
         self.player.setVideoOutput(None)
         self.player.setAudioOutput(None)
+        
+    def retranslate_ui(self) -> None:
+        """Re-apply translations."""
+        if hasattr(self, 'audio_widget'):
+            if self.audio_widget.artist_label.text() == "Unknown Artist" or self.audio_widget.artist_label.text() == tr("Unknown Artist"):
+                self.audio_widget.artist_label.setText(tr("Unknown Artist"))
+            if self.audio_widget.album_label.text() == "Unknown Album" or self.audio_widget.album_label.text() == tr("Unknown Album"):
+                self.audio_widget.album_label.setText(tr("Unknown Album"))
+        
+        if hasattr(self, 'play_btn'):
+            if self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:
+                self.play_btn.setText(tr("Pause"))
+            else:
+                self.play_btn.setText(tr("Play"))
+                
+        if hasattr(self, 'rewind_btn'):
+            self.rewind_btn.setText(tr("⏪ 10s"))
+        if hasattr(self, 'forward_btn'):
+            self.forward_btn.setText(tr("10s ⏩"))
+        if hasattr(self, 'fullscreen_btn'):
+            self.fullscreen_btn.setText(tr("Fullscreen"))

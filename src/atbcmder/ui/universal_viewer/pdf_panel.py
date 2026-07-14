@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject
 from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent
 from .base_panel import BaseViewerPanel
+from atbcmder.core.i18n import tr
 
 try:
     from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel
@@ -38,7 +39,7 @@ class PdfPanel(BaseViewerPanel):
         self._last_page_turn = 0
         
         if not QTPDF_AVAILABLE:
-            error_lbl = QLabel(self.tr("PySide6.QtPdf is not available in this environment."))
+            error_lbl = QLabel(tr("PySide6.QtPdf is not available in this environment."))
             self.layout.addWidget(error_lbl)
             return
 
@@ -78,20 +79,20 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout.setContentsMargins(5, 5, 5, 5)
         
         # View Controls
-        self.toggle_bookmarks_btn = QPushButton(self.tr("Bookmarks"))
+        self.toggle_bookmarks_btn = QPushButton(tr("Bookmarks"))
         self.toggle_bookmarks_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.toggle_bookmarks_btn.setAutoDefault(False)
         self.toggle_bookmarks_btn.setCheckable(True)
         self.toggle_bookmarks_btn.setChecked(False)
         self.toggle_bookmarks_btn.clicked.connect(self._toggle_bookmarks)
         
-        self.toggle_dual_btn = QPushButton(self.tr("Dual View"))
+        self.toggle_dual_btn = QPushButton(tr("Dual View"))
         self.toggle_dual_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.toggle_dual_btn.setAutoDefault(False)
         self.toggle_dual_btn.setCheckable(True)
         self.toggle_dual_btn.clicked.connect(self._toggle_dual_mode)
         
-        self.toggle_page_mode_btn = QPushButton(self.tr("Single Page"))
+        self.toggle_page_mode_btn = QPushButton(tr("Single Page"))
         self.toggle_page_mode_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.toggle_page_mode_btn.setAutoDefault(False)
         self.toggle_page_mode_btn.setCheckable(True)
@@ -101,7 +102,7 @@ class PdfPanel(BaseViewerPanel):
         self.prev_btn = QPushButton("◀")
         self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.prev_btn.setAutoDefault(False)
-        self.prev_btn.setToolTip(self.tr("Previous Page"))
+        self.prev_btn.setToolTip(tr("Previous Page"))
         self.prev_btn.clicked.connect(self._nav_prev)
         
         self.page_spin = QSpinBox(self)
@@ -114,16 +115,16 @@ class PdfPanel(BaseViewerPanel):
         self.next_btn = QPushButton("▶")
         self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.next_btn.setAutoDefault(False)
-        self.next_btn.setToolTip(self.tr("Next Page"))
+        self.next_btn.setToolTip(tr("Next Page"))
         self.next_btn.clicked.connect(self._nav_next)
         
         # Zoom Controls
         self.zoom_combo = QComboBox(self)
         self.zoom_combo.setEditable(True)
-        zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", self.tr("Fit width"), self.tr("Fit height")]
+        zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", tr("Fit width"), tr("Fit height")]
         self.zoom_combo.addItems(zoom_presets)
-        self.zoom_combo.setCurrentText(self.tr("Fit width"))
-        self.zoom_combo.setToolTip(self.tr("Zoom (Control + Mouse Wheel)"))
+        self.zoom_combo.setCurrentText(tr("Fit width"))
+        self.zoom_combo.setToolTip(tr("Zoom (Control + Mouse Wheel)"))
         self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
         
         self.zoom_slider = QSlider(Qt.Orientation.Horizontal)
@@ -131,15 +132,15 @@ class PdfPanel(BaseViewerPanel):
         self.zoom_slider.setMaximum(500)
         self.zoom_slider.setValue(100)
         self.zoom_slider.setFixedWidth(100)
-        self.zoom_slider.setToolTip(self.tr("Zoom (Control + Mouse Wheel)"))
+        self.zoom_slider.setToolTip(tr("Zoom (Control + Mouse Wheel)"))
         self.zoom_slider.valueChanged.connect(self._on_zoom_slider_changed)
         
         # Search Controls
         self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText(self.tr("Search..."))
+        self.search_input.setPlaceholderText(tr("Search..."))
         self.search_input.setMaximumWidth(150)
-        self.find_prev_btn = QPushButton(self.tr("Find Prev"))
-        self.find_next_btn = QPushButton(self.tr("Find Next"))
+        self.find_prev_btn = QPushButton(tr("Find Prev"))
+        self.find_next_btn = QPushButton(tr("Find Next"))
         self.find_prev_btn.setEnabled(False)
         self.find_next_btn.setEnabled(False)
         
@@ -415,10 +416,10 @@ class PdfPanel(BaseViewerPanel):
     # --- Zoom Slots ---
     def _on_zoom_combo_activated(self, index: int = -1):
         text = self.zoom_combo.currentText().strip()
-        if text == self.tr("Fit width"):
+        if text == tr("Fit width"):
             self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
             self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
-        elif text == self.tr("Fit height"):
+        elif text == tr("Fit height"):
             self.view.setZoomMode(QPdfView.ZoomMode.FitInView)
             self.view_right.setZoomMode(QPdfView.ZoomMode.FitInView)
         else:
@@ -442,9 +443,9 @@ class PdfPanel(BaseViewerPanel):
 
     def _on_zoom_changed(self, factor: float):
         if self.view.zoomMode() == QPdfView.ZoomMode.FitToWidth:
-            text = self.tr("Fit width")
+            text = tr("Fit width")
         elif self.view.zoomMode() == QPdfView.ZoomMode.FitInView:
-            text = self.tr("Fit height")
+            text = tr("Fit height")
         else:
             text = f"{int(factor * 100)}%"
             
@@ -494,3 +495,26 @@ class PdfPanel(BaseViewerPanel):
             if hasattr(self, 'view_right'):
                 self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
                 self.view_right.setZoomMode(current_zoom_mode)
+
+    def retranslate_ui(self) -> None:
+        """Re-apply translations."""
+        if hasattr(self, 'toggle_bookmarks_btn'):
+            self.toggle_bookmarks_btn.setText(tr("Bookmarks"))
+        if hasattr(self, 'toggle_dual_btn'):
+            self.toggle_dual_btn.setText(tr("Dual View"))
+        if hasattr(self, 'toggle_page_mode_btn'):
+            self.toggle_page_mode_btn.setText(tr("Single Page") if self.toggle_page_mode_btn.isChecked() else tr("Single Page"))
+        if hasattr(self, 'prev_btn'):
+            self.prev_btn.setToolTip(tr("Previous Page"))
+        if hasattr(self, 'next_btn'):
+            self.next_btn.setToolTip(tr("Next Page"))
+        if hasattr(self, 'zoom_combo'):
+            self.zoom_combo.setToolTip(tr("Zoom (Control + Mouse Wheel)"))
+        if hasattr(self, 'zoom_slider'):
+            self.zoom_slider.setToolTip(tr("Zoom (Control + Mouse Wheel)"))
+        if hasattr(self, 'search_input'):
+            self.search_input.setPlaceholderText(tr("Search..."))
+        if hasattr(self, 'find_prev_btn'):
+            self.find_prev_btn.setText(tr("Find Prev"))
+        if hasattr(self, 'find_next_btn'):
+            self.find_next_btn.setText(tr("Find Next"))

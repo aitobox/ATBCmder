@@ -1332,7 +1332,10 @@ class FileSystemModel(QAbstractTableModel):
 
     def _emit_selection_changed(self) -> None:
         self.selection_changed.emit(len(self._selected), len(self._entries))
-        
+        self.update_status()
+
+    def update_status(self) -> None:
+        """Re-evaluates the status string based on selection and emits status_changed."""
         sel_count = len(self._selected)
         tot_count = len(self._entries)
         

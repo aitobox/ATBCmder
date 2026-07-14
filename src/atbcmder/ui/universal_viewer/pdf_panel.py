@@ -247,6 +247,18 @@ class PdfPanel(BaseViewerPanel):
                         self._last_page_turn = now
                         return True
 
+        # 3. Forward wheel events from left view to right view in Dual Continuous mode
+        if hasattr(self, 'toggle_dual_btn') and self.toggle_dual_btn.isChecked() and not self.toggle_page_mode_btn.isChecked():
+            if obj == self.view.viewport() and event.type() == QEvent.Type.Wheel:
+                new_event = QWheelEvent(
+                    event.position(), event.globalPosition(), 
+                    event.pixelDelta(), event.angleDelta(), 
+                    event.buttons(), event.modifiers(), 
+                    event.phase(), event.inverted()
+                )
+                QCoreApplication.postEvent(self.view_right.viewport(), new_event)
+                return True
+
         return super().eventFilter(obj, event)
 
     def load(self, filepath: str) -> None:

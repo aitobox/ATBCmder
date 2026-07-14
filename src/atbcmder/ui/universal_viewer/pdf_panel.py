@@ -61,6 +61,7 @@ class PdfPanel(BaseViewerPanel):
         # View Controls
         self.toggle_bookmarks_btn = QPushButton("Bookmarks")
         self.toggle_bookmarks_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.toggle_bookmarks_btn.setAutoDefault(False)
         self.toggle_bookmarks_btn.setCheckable(True)
         self.toggle_bookmarks_btn.setChecked(True)
         self.toggle_bookmarks_btn.clicked.connect(self._toggle_bookmarks)
@@ -68,6 +69,7 @@ class PdfPanel(BaseViewerPanel):
         # Navigation
         self.prev_btn = QPushButton("◀")
         self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.prev_btn.setAutoDefault(False)
         self.prev_btn.setToolTip("Previous Page")
         self.prev_btn.clicked.connect(self._nav_prev)
         
@@ -80,6 +82,7 @@ class PdfPanel(BaseViewerPanel):
         
         self.next_btn = QPushButton("▶")
         self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.next_btn.setAutoDefault(False)
         self.next_btn.setToolTip("Next Page")
         self.next_btn.clicked.connect(self._nav_next)
         

@@ -1,6 +1,6 @@
 from __future__ import annotations
 from PySide6.QtCore import QUrl, Signal
-from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QListWidget, QPushButton, QWidget
+from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QListWidget, QPushButton, QWidget, QListWidgetItem
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
 from atbcmder.core.i18n import tr
 
@@ -62,20 +62,20 @@ class AudioPlayerDialog(QDialog):
             self.player.play()
             self.track_changed.emit(self.filepaths[index])
             
-    def _on_playlist_double_clicked(self, item):
+    def _on_playlist_double_clicked(self, item: QListWidgetItem) -> None:
         self.play_track(self.playlist_widget.row(item))
         
-    def _toggle_play(self):
+    def _toggle_play(self) -> None:
         if self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:
             self.player.pause()
         else:
             self.player.play()
             
-    def _on_media_status_changed(self, status):
+    def _on_media_status_changed(self, status: QMediaPlayer.MediaStatus) -> None:
         if status == QMediaPlayer.MediaStatus.EndOfMedia:
             if self.current_index + 1 < len(self.filepaths):
                 self.play_track(self.current_index + 1)
 
-    def _on_background_clicked(self):
+    def _on_background_clicked(self) -> None:
         self.hide()
         self.background_requested.emit()

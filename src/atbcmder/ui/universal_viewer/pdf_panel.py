@@ -3,7 +3,7 @@ import os
 import time
 from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
-    QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit
+    QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit, QComboBox
 )
 from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject
 from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent
@@ -85,14 +85,13 @@ class PdfPanel(BaseViewerPanel):
         self.next_btn.clicked.connect(self._nav_next)
         
         # Zoom Controls
-        self.zoom_out_btn = QPushButton("Zoom -")
-        self.zoom_out_btn.clicked.connect(self._zoom_out)
-        
-        self.zoom_fit_btn = QPushButton("Fit Width")
-        self.zoom_fit_btn.clicked.connect(self._zoom_fit)
-        
-        self.zoom_in_btn = QPushButton("Zoom +")
-        self.zoom_in_btn.clicked.connect(self._zoom_in)
+        # Zoom Controls
+        self.zoom_combo = QComboBox(self)
+        self.zoom_combo.setEditable(True)
+        zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", "Fit width"]
+        self.zoom_combo.addItems(zoom_presets)
+        self.zoom_combo.setCurrentText("Fit width")
+        self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
         
         # Search Controls
         self.search_input = QLineEdit()
@@ -112,15 +111,17 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout.addWidget(self.toggle_bookmarks_btn)
         self.toolbar_layout.addWidget(self.toggle_mode_btn)
         self.toolbar_layout.addSpacing(10)
+        self.toolbar_layout.addWidget(self.zoom_combo)
+        
+        self.toolbar_layout.addStretch()
+        
         self.toolbar_layout.addWidget(self.prev_btn)
         self.toolbar_layout.addWidget(self.page_spin)
         self.toolbar_layout.addWidget(self.total_lbl)
         self.toolbar_layout.addWidget(self.next_btn)
-        self.toolbar_layout.addSpacing(10)
-        self.toolbar_layout.addWidget(self.zoom_out_btn)
-        self.toolbar_layout.addWidget(self.zoom_fit_btn)
-        self.toolbar_layout.addWidget(self.zoom_in_btn)
+        
         self.toolbar_layout.addStretch()
+        
         self.toolbar_layout.addWidget(self.search_input)
         self.toolbar_layout.addWidget(self.find_prev_btn)
         self.toolbar_layout.addWidget(self.find_next_btn)
@@ -149,6 +150,7 @@ class PdfPanel(BaseViewerPanel):
         
         # Sync navigation back to UI
         self.nav.currentPageChanged.connect(self._on_page_changed)
+        self.view.zoomFactorChanged.connect(self._on_zoom_changed)
         
         self.bookmark_view.viewport().installEventFilter(self)
         self.view.viewport().installEventFilter(self)
@@ -245,16 +247,30 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.blockSignals(False)
 
     # --- Zoom Slots ---
-    def _zoom_in(self):
-        self.view.setZoomMode(QPdfView.ZoomMode.Custom)
-        self.view.setZoomFactor(self.view.zoomFactor() * 1.2)
-        
-    def _zoom_out(self):
-        self.view.setZoomMode(QPdfView.ZoomMode.Custom)
-        self.view.setZoomFactor(self.view.zoomFactor() / 1.2)
-        
-    def _zoom_fit(self):
-        self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+    # --- Zoom Slots ---
+    def _on_zoom_combo_activated(self, index: int = -1):
+        text = self.zoom_combo.currentText().strip()
+        if text.lower() == "fit width":
+            self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        else:
+            try:
+                val_str = text.replace('%', '').strip()
+                val = float(val_str)
+                if val > 0:
+                    self.view.setZoomMode(QPdfView.ZoomMode.Custom)
+                    self.view.setZoomFactor(val / 100.0)
+            except ValueError:
+                pass
+
+    def _on_zoom_changed(self, factor: float):
+        if self.view.zoomMode() == QPdfView.ZoomMode.FitToWidth:
+            text = "Fit width"
+        else:
+            text = f"{int(factor * 100)}%"
+            
+        self.zoom_combo.blockSignals(True)
+        self.zoom_combo.setCurrentText(text)
+        self.zoom_combo.blockSignals(False)
         
     # --- Bookmark Slot ---
     def _bookmark_activated(self, index):

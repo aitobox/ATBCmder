@@ -272,7 +272,7 @@ class HotkeysPage(QWidget):
         self.reset_btn.setText(tr("Reset Defaults"))
         # Refresh tooltips on visible rows
         for row in range(self.table.rowCount()):
-            item = self.table.item(row, 1)
+            item = self.table.item(row, 0)
             if item:
                 item.setToolTip(_cmd_desc(item.text()))
 
@@ -450,9 +450,6 @@ class HotkeyEditDialog(QDialog):
         if secondary_key:
             self.secondary_edit.setKeySequence(QKeySequence(secondary_key))
 
-        from atbcmder.core.cmd_registry import get_registry
-        reg = get_registry()
-        
         # Just display the command and its description
         desc = _cmd_desc(command)
         self.command_label_value = QLabel(f"{command} - {desc}")

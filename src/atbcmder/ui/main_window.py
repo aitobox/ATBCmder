@@ -8,7 +8,7 @@ import os
 import sys
 import subprocess
 from pathlib import Path
-from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess
+from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer
 from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout,
@@ -21,7 +21,7 @@ from ..core.config import Config
 from ..core import i18n
 from ..core.i18n import tr
 from ..core.retranslate import retranslate_all
-from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX
+from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel
 from ..core.file_ops import (
     CopyMoveWorker, DeleteWorker, WipeWorker, make_directory, rename_file
 )
@@ -37,6 +37,8 @@ from .viewer import ViewerDialog
 from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
 from .editor import EditorDialog
+from .audio_player_dialog import AudioPlayerDialog
+from PySide6.QtMultimedia import QMediaPlayer
 
 # Advanced dialog imports
 from .search_dlg import SearchDialog
@@ -50,6 +52,8 @@ from .diff_viewer import DiffViewerDialog
 from .copy_dialog import CopyDialog
 from .queue_viewer import QueueViewerDialog
 from ..core.transfer_queue import TransferTask, get_queue_manager
+
+AUDIO_EXTS = (".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac")
 
 # macOS-specific integrations (gracefully skipped on other platforms)
 try:
@@ -93,7 +97,8 @@ class MainWindow(QMainWindow):
         # Dual Panels in Splitter
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
         self._search_dialogs = []
-
+        self._active_audio_player: AudioPlayerDialog | None = None
+        
         # Load paths from config
         left_path = self._cfg.get("panels", "left_path", default=str(Path.home()))
         right_path = self._cfg.get("panels", "right_path", default=str(Path.home()))
@@ -1422,7 +1427,11 @@ class MainWindow(QMainWindow):
             dlg = ImageViewerDialog(filepath, image_list, current_idx, self)
             dlg.exec()
             return
-
+            
+        if filepath.lower().endswith(AUDIO_EXTS):
+            self.cmd_View()
+            return
+            
         from atbcmder.ui.universal_viewer import UniversalViewerDialog
         dlg = UniversalViewerDialog(filepath, self)
         dlg.exec()
@@ -1802,6 +1811,33 @@ class MainWindow(QMainWindow):
         if not model or not view:
             return
 
+        selected_entries = model.selected_entries()
+        entries = selected_entries if selected_entries else []
+        if not entries:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entries = [model.entry_at(row)]
+                
+        if not entries:
+            return
+            
+        audio_paths = [e.path for e in entries if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS)]
+        
+        if audio_paths:
+            start_idx = 0
+                
+            if self._active_audio_player:
+                self._active_audio_player.append_tracks(audio_paths)
+                if not self._active_audio_player.isVisible() and self._active_audio_player.player.playbackState() != QMediaPlayer.PlaybackState.PlayingState:
+                    self._active_audio_player.play_track(len(self._active_audio_player.filepaths) - len(audio_paths))
+            else:
+                self._active_audio_player = AudioPlayerDialog(audio_paths, start_idx, self)
+                self._active_audio_player.background_requested.connect(self._on_audio_background_requested)
+                self._active_audio_player.track_changed.connect(self._on_audio_track_changed)
+                self._active_audio_player.finished.connect(self._on_audio_player_finished)
+                self._active_audio_player.show()
+            return
+
         row = view.currentIndex().row()
         if row < 0:
             return
@@ -1816,6 +1852,77 @@ class MainWindow(QMainWindow):
                 return
             dlg = UniversalViewerDialog(entry.path, self)
             dlg.exec()
+
+    def _build_audio_list(self, current_path: str, model: FileSystemModel) -> tuple[list[str], int]:
+        audio_list = []
+        current_idx = 0
+        for i in range(model.rowCount()):
+            e = model.entry_at(i)
+            if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS):
+                if e.path == current_path:
+                    current_idx = len(audio_list)
+                audio_list.append(e.path)
+        return audio_list if audio_list else [current_path], current_idx
+
+    def _on_audio_background_requested(self) -> None:
+        # Create a background indicator in the right panel
+        if not hasattr(self, '_audio_bg_btn'):
+            btn = QToolButton(self.right_panel.bg_ops_container)
+            btn.setText(tr("🎵 Audio Playing"))
+            btn.setAutoRaise(True)
+            btn.clicked.connect(self._restore_audio_dialog)
+            self.right_panel.bg_ops_container.layout().addWidget(btn)
+            self.right_panel.bg_ops_container.setVisible(True)
+            self._audio_bg_btn = btn
+            
+            self._audio_marquee_timer = QTimer(self)
+            self._audio_marquee_timer.timeout.connect(self._update_audio_marquee)
+            
+            if self._active_audio_player and self._active_audio_player.filepaths:
+                current_file = self._active_audio_player.filepaths[self._active_audio_player.current_index]
+                self._audio_marquee_text = os.path.basename(current_file)
+            else:
+                self._audio_marquee_text = "Audio Playing"
+                
+            self._audio_marquee_pos = 0
+            self._audio_marquee_timer.start(250)
+
+    def _update_audio_marquee(self) -> None:
+        if hasattr(self, '_audio_bg_btn') and hasattr(self, '_audio_marquee_text'):
+            text = self._audio_marquee_text
+            if len(text) <= 15:
+                self._audio_bg_btn.setText(f"🎵 Audio Playing - {text}")
+            else:
+                display_text = (text + " *** " + text)[self._audio_marquee_pos : self._audio_marquee_pos + 15]
+                self._audio_bg_btn.setText(f"🎵 Audio Playing - {display_text}")
+                self._audio_marquee_pos = (self._audio_marquee_pos + 1) % (len(text) + 5)
+            
+    def _on_audio_track_changed(self, filepath: str) -> None:
+        if hasattr(self, '_audio_bg_btn'):
+            self._audio_marquee_text = os.path.basename(filepath)
+            self._audio_marquee_pos = 0
+            self._audio_bg_btn.setToolTip(filepath)
+            
+    def _restore_audio_dialog(self) -> None:
+        if self._active_audio_player:
+            self._active_audio_player.showNormal()
+            self._active_audio_player.raise_()
+            self._active_audio_player.activateWindow()
+            if hasattr(self, '_audio_bg_btn'):
+                self._audio_marquee_timer.stop()
+                self._audio_marquee_timer.deleteLater()
+                delattr(self, '_audio_marquee_timer')
+                self._audio_bg_btn.deleteLater()
+                delattr(self, '_audio_bg_btn')
+
+    def _on_audio_player_finished(self) -> None:
+        self._active_audio_player = None
+        if hasattr(self, '_audio_bg_btn'):
+            self._audio_marquee_timer.stop()
+            self._audio_marquee_timer.deleteLater()
+            delattr(self, '_audio_marquee_timer')
+            self._audio_bg_btn.deleteLater()
+            delattr(self, '_audio_bg_btn')
 
     def cmd_SpotlightSearch(self) -> None:
         """Run a macOS Spotlight search via mdfind and navigate to results.

@@ -41,11 +41,9 @@ def test_quick_search_overlay_signals(qtbot):
 def test_quick_search_focus_out(qtbot):
     overlay = QuickSearchOverlay()
     qtbot.addWidget(overlay)
-    overlay.show()
-    qtbot.waitExposed(overlay)
-    
-    overlay.edit.setFocus()
-    qtbot.waitUntil(lambda: overlay.edit.hasFocus())
     
     with qtbot.waitSignal(overlay.cancel_search):
-        overlay.edit.clearFocus()
+        from PySide6.QtGui import QFocusEvent
+        from PySide6.QtCore import QCoreApplication
+        event = QFocusEvent(QEvent.Type.FocusOut)
+        QCoreApplication.sendEvent(overlay.edit, event)

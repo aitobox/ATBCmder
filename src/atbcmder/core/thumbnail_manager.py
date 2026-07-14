@@ -8,6 +8,7 @@ a placeholder.  Thumbnails are cached in memory (LRU) and on disk.
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import time
 from dataclasses import dataclass
@@ -18,6 +19,13 @@ from PySide6.QtCore import Qt, QObject, QThread, Signal, QSize
 from PySide6.QtGui import QPixmap, QImage
 
 from atbcmder.core.config import Config
+
+try:
+    from PIL import Image  # type: ignore[import-untyped]
+    from PIL.ImageQt import ImageQt  # type: ignore[import-untyped]
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
 
 
 # ---------------------------------------------------------------------------
@@ -153,18 +161,15 @@ class ThumbnailManager(QObject):
     def _generate_image(filepath: str, size: int) -> Optional[QPixmap]:
         """Generate an image thumbnail using PIL or QImage."""
         # Try PIL first
-        try:
-            from PIL import Image  # type: ignore[import-untyped]
-            from PIL.ImageQt import ImageQt  # type: ignore[import-untyped]
-            img = Image.open(filepath)
-            img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
-            # Convert to QPixmap natively using ImageQt
-            qimage = ImageQt(img)
-            return QPixmap.fromImage(qimage)
-        except ImportError:
-            pass
-        except Exception:
-            pass
+        if HAS_PIL:
+            try:
+                img = Image.open(filepath)
+                img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
+                # Convert to QPixmap natively using ImageQt
+                qimage = ImageQt(img)
+                return QPixmap.fromImage(qimage)
+            except Exception as e:
+                logging.warning("PIL thumbnail generation failed for %s: %s", filepath, e)
 
         # Fall back to QPixmap directly
         pixmap = QPixmap(filepath)

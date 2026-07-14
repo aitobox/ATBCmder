@@ -96,7 +96,7 @@ _DEFAULTS: dict[str, Any] = {
             "F6": "cm_Move",
             "F7": "cm_MakeDir",
             "F8": "cm_Delete",
-            "F9": "cm_RunTerm",
+            "Ctrl+J": "cm_RunTerm",
             "F10": "cm_Exit",
             "Ctrl+B": "cm_FlatView",
             "Ctrl+D": "cm_DirHotList",

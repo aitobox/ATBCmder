@@ -123,7 +123,7 @@ class PdfPanel(BaseViewerPanel):
         zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", "Fit width", "Fit height"]
         self.zoom_combo.addItems(zoom_presets)
         self.zoom_combo.setCurrentText("Fit width")
-        self.zoom_combo.setToolTip("Zoom (Command + Mouse Wheel)")
+        self.zoom_combo.setToolTip("Zoom (Control + Mouse Wheel)")
         self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
         
         self.zoom_slider = QSlider(Qt.Orientation.Horizontal)
@@ -131,7 +131,7 @@ class PdfPanel(BaseViewerPanel):
         self.zoom_slider.setMaximum(500)
         self.zoom_slider.setValue(100)
         self.zoom_slider.setFixedWidth(100)
-        self.zoom_slider.setToolTip("Zoom (Command + Mouse Wheel)")
+        self.zoom_slider.setToolTip("Zoom (Control + Mouse Wheel)")
         self.zoom_slider.valueChanged.connect(self._on_zoom_slider_changed)
         
         # Search Controls
@@ -232,9 +232,9 @@ class PdfPanel(BaseViewerPanel):
                     QCoreApplication.postEvent(self.view.viewport(), new_event)
                     return True
                     
-        # 1.5 Ctrl + Wheel for zoom
+        # 1.5 Control + Wheel for zoom
         if event.type() == QEvent.Type.Wheel and obj in (self.view.viewport(), self.view_right.viewport()):
-            if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            if event.modifiers() & Qt.KeyboardModifier.MetaModifier:
                 delta = event.angleDelta().y()
                 if delta != 0:
                     current_zoom = self.zoom_slider.value()

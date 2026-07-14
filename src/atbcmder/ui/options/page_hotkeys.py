@@ -235,7 +235,7 @@ class HotkeysPage(QWidget):
         # Table of hotkeys
         table_layout = QHBoxLayout()
         self.table = QTableWidget(self)
-        self.table.setColumnCount(3)
+        self.table.setColumnCount(4)
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QTableWidget.SelectionMode.SingleSelection)
@@ -244,9 +244,6 @@ class HotkeysPage(QWidget):
 
         # Action buttons
         btn_layout = QVBoxLayout()
-        self.add_btn = QPushButton(self)
-        self.add_btn.clicked.connect(self._on_add)
-
         self.edit_btn = QPushButton(self)
         self.edit_btn.clicked.connect(self._on_edit)
 
@@ -256,7 +253,6 @@ class HotkeysPage(QWidget):
         self.reset_btn = QPushButton(self)
         self.reset_btn.clicked.connect(self._on_reset)
 
-        btn_layout.addWidget(self.add_btn)
         btn_layout.addWidget(self.edit_btn)
         btn_layout.addWidget(self.remove_btn)
         btn_layout.addWidget(self.reset_btn)
@@ -270,14 +266,13 @@ class HotkeysPage(QWidget):
     def retranslate_ui(self) -> None:
         self._ctx_label.setText(tr("Hotkey Context:"))
         self._filter_input.setPlaceholderText(tr("Filter commands..."))
-        self.table.setHorizontalHeaderLabels([tr("Shortcut"), tr("Command"), tr("Description")])
-        self.add_btn.setText(tr("Add..."))
+        self.table.setHorizontalHeaderLabels([tr("Command"), tr("Description"), tr("Primary Shortcut"), tr("Secondary Shortcut")])
         self.edit_btn.setText(tr("Edit..."))
-        self.remove_btn.setText(tr("Remove"))
+        self.remove_btn.setText(tr("Clear Shortcuts"))
         self.reset_btn.setText(tr("Reset Defaults"))
         # Refresh tooltips on visible rows
         for row in range(self.table.rowCount()):
-            item = self.table.item(row, 1)
+            item = self.table.item(row, 0)
             if item:
                 item.setToolTip(_cmd_desc(item.text()))
 
@@ -296,17 +291,40 @@ class HotkeysPage(QWidget):
             context = self.context_combo.itemText(index)
         else:
             context = index
+            
         self.table.setRowCount(0)
         bindings = self._bindings.get(context, {})
-        for row, (key, cmd) in enumerate(sorted(bindings.items())):
+        
+        # Group keys by command
+        cmd_to_keys = {}
+        for key, cmd in bindings.items():
+            if cmd not in cmd_to_keys:
+                cmd_to_keys[cmd] = []
+            cmd_to_keys[cmd].append(key)
+            
+        from atbcmder.core.cmd_registry import get_registry
+        reg = get_registry()
+        all_cmds = sorted(reg.list_all())
+        
+        for row, cmd in enumerate(all_cmds):
             self.table.insertRow(row)
-            self.table.setItem(row, 0, QTableWidgetItem(key))
+            
             cmd_item = QTableWidgetItem(cmd)
-            cmd_item.setToolTip(_cmd_desc(cmd))
-            self.table.setItem(row, 1, cmd_item)
+            self.table.setItem(row, 0, cmd_item)
+            
             desc_item = QTableWidgetItem(_cmd_desc(cmd))
-            self.table.setItem(row, 2, desc_item)
-        # Re-apply filter
+            self.table.setItem(row, 1, desc_item)
+            
+            keys = cmd_to_keys.get(cmd, [])
+            pri_key = keys[0] if len(keys) > 0 else ""
+            sec_key = keys[1] if len(keys) > 1 else ""
+            
+            pri_item = QTableWidgetItem(pri_key)
+            sec_item = QTableWidgetItem(sec_key)
+            
+            self.table.setItem(row, 2, pri_item)
+            self.table.setItem(row, 3, sec_item)
+            
         self._on_filter(self._filter_input.text())
 
     def _on_filter(self, text: str) -> None:
@@ -316,77 +334,59 @@ class HotkeysPage(QWidget):
             if not needle:
                 self.table.setRowHidden(row, False)
                 continue
-            shortcut = self.table.item(row, 0)
-            cmd = self.table.item(row, 1)
+                
+            cmd = self.table.item(row, 0)
+            desc = self.table.item(row, 1)
+            pri = self.table.item(row, 2)
+            sec = self.table.item(row, 3)
+            
             match = False
-            if shortcut and needle in shortcut.text().lower():
-                match = True
-            if cmd and needle in cmd.text().lower():
-                match = True
-            # Also match tooltip (description)
-            if cmd and needle in (cmd.toolTip() or "").lower():
-                match = True
-            desc = self.table.item(row, 2)
-            if desc and needle in desc.text().lower():
-                match = True
+            for item in (cmd, desc, pri, sec):
+                if item and needle in item.text().lower():
+                    match = True
+                    break
+                    
             self.table.setRowHidden(row, not match)
-
-    def _on_add(self) -> None:
-        ctx = self.context_combo.currentText()
-        dlg = HotkeyEditDialog(ctx, parent=self)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            key, cmd = dlg.get_data()
-            if not key or not cmd:
-                return
-
-            # Check for conflict
-            if key in self._bindings[ctx] and self._bindings[ctx][key] != cmd:
-                existing_cmd = self._bindings[ctx][key]
-                reply = QMessageBox.question(
-                    self,
-                    tr("Shortcut Conflict"),
-                    tr("The shortcut '%s' is already assigned to '%s' in this context.\nDo you want to overwrite it?") % (key, existing_cmd),
-                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                    QMessageBox.StandardButton.No
-                )
-                if reply != QMessageBox.StandardButton.Yes:
-                    return
-
-            self._bindings[ctx][key] = cmd
-            self._on_context_changed(self.context_combo.currentIndex())
 
     def _on_edit(self) -> None:
         selected = self.table.selectedRanges()
         if not selected:
             return
         row = selected[0].topRow()
-        key = self.table.item(row, 0).text()
-        cmd = self.table.item(row, 1).text()
+        cmd = self.table.item(row, 0).text()
+        pri_key = self.table.item(row, 2).text()
+        sec_key = self.table.item(row, 3).text()
 
         ctx = self.context_combo.currentText()
-        dlg = HotkeyEditDialog(ctx, key, cmd, parent=self)
+        dlg = HotkeyEditDialog(ctx, cmd, pri_key, sec_key, parent=self)
         if dlg.exec() == QDialog.DialogCode.Accepted:
-            new_key, new_cmd = dlg.get_data()
-            if not new_key or not new_cmd:
-                return
+            _, new_pri, new_sec = dlg.get_data()
 
-            # Check for conflict (only if changing key sequence)
-            if key != new_key and new_key in self._bindings[ctx] and self._bindings[ctx][new_key] != new_cmd:
-                existing_cmd = self._bindings[ctx][new_key]
-                reply = QMessageBox.question(
-                    self,
-                    tr("Shortcut Conflict"),
-                    tr("The shortcut '%s' is already assigned to '%s' in this context.\nDo you want to overwrite it?") % (new_key, existing_cmd),
-                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                    QMessageBox.StandardButton.No
-                )
-                if reply != QMessageBox.StandardButton.Yes:
-                    return
+            # Check for conflict
+            for check_key in [new_pri, new_sec]:
+                if check_key and check_key in self._bindings[ctx] and self._bindings[ctx][check_key] != cmd:
+                    existing_cmd = self._bindings[ctx][check_key]
+                    reply = QMessageBox.question(
+                        self,
+                        tr("Shortcut Conflict"),
+                        tr("The shortcut '%s' is already assigned to '%s' in this context.\nDo you want to overwrite it?") % (check_key, existing_cmd),
+                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                        QMessageBox.StandardButton.No
+                    )
+                    if reply != QMessageBox.StandardButton.Yes:
+                        return
 
-            # Remove old if changed
-            if key != new_key:
-                self._bindings[ctx].pop(key, None)
-            self._bindings[ctx][new_key] = new_cmd
+            # Unbind old keys for this cmd
+            keys_to_remove = [k for k, v in self._bindings[ctx].items() if v == cmd]
+            for k in keys_to_remove:
+                self._bindings[ctx].pop(k, None)
+                
+            # Bind new keys
+            if new_pri:
+                self._bindings[ctx][new_pri] = cmd
+            if new_sec and new_sec != new_pri:
+                self._bindings[ctx][new_sec] = cmd
+                
             self._on_context_changed(self.context_combo.currentIndex())
 
     def _on_remove(self) -> None:
@@ -394,9 +394,14 @@ class HotkeysPage(QWidget):
         if not selected:
             return
         row = selected[0].topRow()
-        key = self.table.item(row, 0).text()
+        cmd = self.table.item(row, 0).text()
         ctx = self.context_combo.currentText()
-        self._bindings[ctx].pop(key, None)
+        
+        # Unbind old keys for this cmd
+        keys_to_remove = [k for k, v in self._bindings[ctx].items() if v == cmd]
+        for k in keys_to_remove:
+            self._bindings[ctx].pop(k, None)
+            
         self._on_context_changed(self.context_combo.currentIndex())
 
     def _on_reset(self) -> None:
@@ -430,39 +435,34 @@ class HotkeysPage(QWidget):
 
 
 class HotkeyEditDialog(QDialog):
-    def __init__(self, context: str, key: str = "", command: str = "", parent=None) -> None:
+    def __init__(self, context: str, command: str, primary_key: str = "", secondary_key: str = "", parent=None) -> None:
         super().__init__(parent)
         self.setMinimumWidth(350)
 
         layout = QVBoxLayout(self)
         form = QFormLayout()
 
-        self.key_edit = QKeySequenceEdit(self)
-        if key:
-            self.key_edit.setKeySequence(QKeySequence(key))
+        self.primary_edit = QKeySequenceEdit(self)
+        if primary_key:
+            self.primary_edit.setKeySequence(QKeySequence(primary_key))
+            
+        self.secondary_edit = QKeySequenceEdit(self)
+        if secondary_key:
+            self.secondary_edit.setKeySequence(QKeySequence(secondary_key))
 
-        self.cmd_combo = QComboBox(self)
-        self.cmd_combo.setEditable(True)
-        from atbcmder.core.cmd_registry import get_registry
-        reg = get_registry()
-        all_cmds = reg.list_all()
+        # Just display the command and its description
+        desc = _cmd_desc(command)
+        self.command_label_value = QLabel(f"{command} - {desc}")
+        # Store raw command for get_data
+        self._raw_command = command
         
-        for cmd_id in all_cmds:
-            info = reg.get_info(cmd_id)
-            desc = _cmd_desc(cmd_id)
-            self.cmd_combo.addItem(f"{cmd_id} - {desc}", cmd_id)
-        
-        if command:
-            idx = self.cmd_combo.findData(command)
-            if idx >= 0:
-                self.cmd_combo.setCurrentIndex(idx)
-            else:
-                self.cmd_combo.setCurrentText(command)
-
-        self._shortcut_label = QLabel()
+        self._primary_label = QLabel()
+        self._secondary_label = QLabel()
         self._command_label = QLabel()
-        form.addRow(self._shortcut_label, self.key_edit)
-        form.addRow(self._command_label, self.cmd_combo)
+        
+        form.addRow(self._command_label, self.command_label_value)
+        form.addRow(self._primary_label, self.primary_edit)
+        form.addRow(self._secondary_label, self.secondary_edit)
         layout.addLayout(form)
 
         btn_box = QDialogButtonBox(
@@ -477,16 +477,18 @@ class HotkeyEditDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Edit Hotkey"))
-        self._shortcut_label.setText(tr("Shortcut:"))
         self._command_label.setText(tr("Command:"))
+        self._primary_label.setText(tr("Primary Shortcut:"))
+        self._secondary_label.setText(tr("Secondary Shortcut:"))
 
-    def get_data(self) -> tuple[str, str]:
-        seq = self.key_edit.keySequence().toString()
-        cmd_text = self.cmd_combo.currentText().strip()
-        if " - " in cmd_text:
-            cmd = cmd_text.split(" - ")[0]
-        else:
-            cmd = cmd_text
-        if seq.startswith("Cmd+"):
-            seq = "Ctrl+" + seq[4:]
-        return seq, cmd
+    def get_data(self) -> tuple[str, str, str]:
+        cmd = self._raw_command
+        seq_pri = self.primary_edit.keySequence().toString()
+        seq_sec = self.secondary_edit.keySequence().toString()
+        
+        if seq_pri.startswith("Cmd+"):
+            seq_pri = "Ctrl+" + seq_pri[4:]
+        if seq_sec.startswith("Cmd+"):
+            seq_sec = "Ctrl+" + seq_sec[4:]
+            
+        return cmd, seq_pri, seq_sec

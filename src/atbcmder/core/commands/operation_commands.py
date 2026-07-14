@@ -24,6 +24,7 @@ _COMMANDS = [
     ("cm_RuntimeProperties", "Runtime properties", "", ""),
     ("cm_OperationsLog", "Show operations log", "", ""),
     ("cm_ShowSysInfo", "Show system info", "", ""),
+    ("cm_RunTerm", "Run Terminal", "Ctrl+J", "utilities-terminal"),
 ]
 
 

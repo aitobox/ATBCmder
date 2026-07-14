@@ -289,11 +289,20 @@ class TestQuickSearchPage:
     def test_quicksearch_page_trigger_mode(self, qtbot):
         from atbcmder.ui.options.page_quicksearch import QuickSearchPage
         from atbcmder.core.config import Config
-        Config().set("quick_search", "trigger_mode", "letter_implicit")
-        page = QuickSearchPage()
-        qtbot.addWidget(page)
-        # verify radio button is checked
-        assert page._trigger_letter_implicit.isChecked()
+        old_mode = Config().get("quick_search", "trigger_mode", default="letter_explicit")
+        try:
+            Config().set("quick_search", "trigger_mode", "letter_implicit")
+            page = QuickSearchPage()
+            qtbot.addWidget(page)
+            # verify radio button is checked
+            assert page._trigger_letter_implicit.isChecked()
+
+            # verify saving new settings
+            page._trigger_cmd_opt_letter.setChecked(True)
+            page.save_settings()
+            assert Config().get("quick_search", "trigger_mode") == "cmd_opt_letter"
+        finally:
+            Config().set("quick_search", "trigger_mode", old_mode)
 
 
 class TestPluginsPage:

@@ -4,7 +4,7 @@
 set -e
 
 PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
-IMG_SRC="${PROJECT_ROOT}/resource/images/logo.png"
+IMG_SRC="${PROJECT_ROOT}/resource/images/logo2.png"
 ICON_SET="${PROJECT_ROOT}/resource/AppIcon.iconset"
 DEST_ICNS="${PROJECT_ROOT}/resource/AppIcon.icns"
 

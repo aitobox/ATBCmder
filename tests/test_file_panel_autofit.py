@@ -38,7 +38,7 @@ def test_auto_fit_width_matches_average_times_padding(qtbot, tmp_path):
 
     # Auto-fit is the default; force a recalculation.
     Config().set("view", "auto_fit_mode", "average")
-    Config().set("view", "auto_fit_padding", 1.5)
+    Config().set("view", "auto_fit_padding", 3.0)
     view._apply_column_widths()
 
     name_col = 0
@@ -49,7 +49,7 @@ def test_auto_fit_width_matches_average_times_padding(qtbot, tmp_path):
     cell_ws = [fm.horizontalAdvance(n) for n in all_names]
     widths = cell_ws + [header_w]
     avg = int(sum(widths) / len(widths))
-    expected = max(view._MIN_WIDTH, int(avg * 1.5))
+    expected = max(view._MIN_WIDTH, int(avg * 3.0))
     assert view.columnWidth(name_col) == expected
 
 

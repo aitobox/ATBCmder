@@ -70,7 +70,7 @@ class FileViewPage(BaseOptionsPage):
         col_form.addRow(self._autofit_mode_label, self._autofit_mode_combo)
 
         self._padding_spin = QDoubleSpinBox()
-        self._padding_spin.setRange(1.0, 3.0)
+        self._padding_spin.setRange(1.0, 5.0)
         self._padding_spin.setSingleStep(0.05)
         self._padding_spin.setDecimals(2)
         self._padding_spin.setSuffix("x")
@@ -153,7 +153,7 @@ class FileViewPage(BaseOptionsPage):
         self._sync_dt_edit.setText(cfg.get("view", "datetime_format_sync", default="%Y.%m.%d %H:%M:%S"))
         mode = cfg.get("view", "auto_fit_mode", default="max")
         self._autofit_mode_combo.setCurrentIndex(self._combo_idx(self._autofit_mode_combo, mode))
-        self._padding_spin.setValue(float(cfg.get("view", "auto_fit_padding", default=1.5)))
+        self._padding_spin.setValue(float(cfg.get("view", "auto_fit_padding", default=3.0)))
         self.mark_clean()
 
     def save_settings(self) -> None:

@@ -170,7 +170,7 @@ class FileTableView(QTableView):
         if model is None or model.rowCount() == 0:
             return
         fm = QFontMetrics(self.font())
-        padding = float(self._cfg.get("view", "auto_fit_padding", default=1.2))
+        padding = float(self._cfg.get("view", "auto_fit_padding", default=3.0))
         n_rows = model.rowCount()
         step = max(1, (n_rows + self._MAX_SAMPLE - 1) // self._MAX_SAMPLE) if n_rows > self._MAX_SAMPLE else 1
         self._auto_fitting = True

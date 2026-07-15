@@ -53,7 +53,7 @@ def test_auto_fit_width_matches_average_times_padding(qtbot, tmp_path):
     assert view.columnWidth(name_col) == expected
 
 
-def test_auto_fit_width_matches_max_plus_20(qtbot, tmp_path):
+def test_auto_fit_width_matches_max_plus_50(qtbot, tmp_path):
     names = ["aaa.txt", "bbbbbb.txt", "cccccccccc.txt"]
     model = _make_model_with_files(qtbot, tmp_path, names)
     view = FileTableView(model, side="left")
@@ -71,7 +71,7 @@ def test_auto_fit_width_matches_max_plus_20(qtbot, tmp_path):
     cell_ws = [fm.horizontalAdvance(n) for n in all_names]
     widths = cell_ws + [header_w]
     max_w = max(widths)
-    expected = max(view._MIN_WIDTH, max_w + 20)
+    expected = max(view._MIN_WIDTH, max_w + 50)
     assert view.columnWidth(name_col) == expected
 
 

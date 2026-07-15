@@ -196,7 +196,7 @@ class FileTableView(QTableView):
                     max_w = max(widths)
                 
                 if mode == "max":
-                    w = max(self._MIN_WIDTH, max_w + 20)
+                    w = max(self._MIN_WIDTH, max_w + 50)
                 else:
                     w = max(self._MIN_WIDTH, int(avg * padding))
                 self.setColumnWidth(col, w)

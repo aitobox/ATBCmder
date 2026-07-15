@@ -158,13 +158,14 @@ class FileTableView(QTableView):
 
     def _apply_column_widths(self) -> None:
         """Apply either auto-fit or restored fixed widths to all visible columns."""
-        if self._cfg.get("view", "auto_fit_columns", default=True):
-            self._auto_fit_columns()
+        mode = self._cfg.get("view", "auto_fit_mode", default="max")
+        if mode in ("max", "average"):
+            self._auto_fit_columns(mode)
         else:
             self._restore_fixed_widths()
 
-    def _auto_fit_columns(self) -> None:
-        """Size each visible column to 120% of the average text width across rows."""
+    def _auto_fit_columns(self, mode: str) -> None:
+        """Size each visible column based on the chosen mode (max or average)."""
         model = self.model()
         if model is None or model.rowCount() == 0:
             return
@@ -186,8 +187,18 @@ class FileTableView(QTableView):
                 header_label = model.headerData(col, Qt.Orientation.Horizontal, Qt.ItemDataRole.DisplayRole)
                 if header_label:
                     widths.append(fm.horizontalAdvance(str(header_label)))
-                avg = int(sum(widths) / len(widths)) if widths else self._MIN_WIDTH
-                w = max(self._MIN_WIDTH, int(avg * padding))
+                
+                if not widths:
+                    avg = self._MIN_WIDTH
+                    max_w = self._MIN_WIDTH
+                else:
+                    avg = int(sum(widths) / len(widths))
+                    max_w = max(widths)
+                
+                if mode == "max":
+                    w = max(self._MIN_WIDTH, max_w + 20)
+                else:
+                    w = max(self._MIN_WIDTH, int(avg * padding))
                 self.setColumnWidth(col, w)
         finally:
             self._auto_fitting = False
@@ -227,8 +238,8 @@ class FileTableView(QTableView):
             if logical == last_logical:
                 return
         # A user dragged a column border: auto-disable auto-fit and persist widths.
-        if self._cfg.get("view", "auto_fit_columns", default=True):
-            self._cfg.set("view", "auto_fit_columns", False)
+        if self._cfg.get("view", "auto_fit_mode", default="max") != "fixed":
+            self._cfg.set("view", "auto_fit_mode", "fixed")
         self._width_dirty = True
         self._persist_timer.start()
 

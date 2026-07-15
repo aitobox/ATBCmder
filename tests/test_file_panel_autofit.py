@@ -37,7 +37,7 @@ def test_auto_fit_width_matches_average_times_padding(qtbot, tmp_path):
     qtbot.addWidget(view)
 
     # Auto-fit is the default; force a recalculation.
-    Config().set("view", "auto_fit_columns", True)
+    Config().set("view", "auto_fit_mode", "average")
     Config().set("view", "auto_fit_padding", 1.5)
     view._apply_column_widths()
 
@@ -53,26 +53,48 @@ def test_auto_fit_width_matches_average_times_padding(qtbot, tmp_path):
     assert view.columnWidth(name_col) == expected
 
 
+def test_auto_fit_width_matches_max_plus_20(qtbot, tmp_path):
+    names = ["aaa.txt", "bbbbbb.txt", "cccccccccc.txt"]
+    model = _make_model_with_files(qtbot, tmp_path, names)
+    view = FileTableView(model, side="left")
+    qtbot.addWidget(view)
+
+    # Force recalculation for max mode.
+    Config().set("view", "auto_fit_mode", "max")
+    view._apply_column_widths()
+
+    name_col = 0
+    fm = QFontMetrics(view.font())
+    header_w = fm.horizontalAdvance("Name")
+    # Model includes the ".." parent entry in addition to the files.
+    all_names = [".."] + names
+    cell_ws = [fm.horizontalAdvance(n) for n in all_names]
+    widths = cell_ws + [header_w]
+    max_w = max(widths)
+    expected = max(view._MIN_WIDTH, max_w + 20)
+    assert view.columnWidth(name_col) == expected
+
+
 def test_auto_fit_does_not_disable_on_programmatic_resize(qtbot, tmp_path):
     model = _make_model_with_files(qtbot, tmp_path, ["x.txt", "yy.txt"])
     view = FileTableView(model, side="left")
     qtbot.addWidget(view)
-    Config().set("view", "auto_fit_columns", True)
-    view._auto_fit_columns()
-    assert Config().get("view", "auto_fit_columns", default=True) is True
+    Config().set("view", "auto_fit_mode", "max")
+    view._auto_fit_columns("max")
+    assert Config().get("view", "auto_fit_mode", default="max") == "max"
 
 
 def test_user_drag_disables_auto_fit_and_persists(qtbot, tmp_path):
     model = _make_model_with_files(qtbot, tmp_path, ["a.txt", "bb.txt"])
     view = FileTableView(model, side="left")
     qtbot.addWidget(view)
-    Config().set("view", "auto_fit_columns", True)
+    Config().set("view", "auto_fit_mode", "max")
 
     new_width = 333
     view._auto_fitting = False  # simulate a genuine user drag
     view._on_section_resized(0, view.columnWidth(0), new_width)
     # auto-fit should flip off immediately
-    assert Config().get("view", "auto_fit_columns", default=True) is False
+    assert Config().get("view", "auto_fit_mode", default="max") == "fixed"
     # Trigger the debounced persist
     view._persist_widths()
     saved = Config().get("view", "column_widths_left", default={})
@@ -83,7 +105,7 @@ def test_restore_fixed_widths_from_config(qtbot, tmp_path):
     model = _make_model_with_files(qtbot, tmp_path, ["a.txt"])
     view = FileTableView(model, side="right")
     qtbot.addWidget(view)
-    Config().set("view", "auto_fit_columns", False)
+    Config().set("view", "auto_fit_mode", "fixed")
     Config().set("view", "column_widths_right", {"name": 421})
     view._apply_column_widths()
     assert view.columnWidth(0) == 421

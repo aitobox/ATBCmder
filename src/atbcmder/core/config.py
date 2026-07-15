@@ -45,7 +45,7 @@ _DEFAULTS: dict[str, Any] = {
         "columns_right": ["name", "size", "modified", "permissions"],
         "column_widths_left": {},
         "column_widths_right": {},
-        "auto_fit_columns": True,
+        "auto_fit_mode": "max",
         "auto_fit_padding": 1.5,
         "sort_case_sensitive": False,
         "sort_natural": False,
@@ -383,6 +383,17 @@ class Config:
                     self._data["hotlist"] = {}
                 self._data["hotlist"]["items"] = items
                 del self._data["bookmarks"]
+                self.save()
+
+            # Migration: auto_fit_columns -> auto_fit_mode
+            view_data = self._data.get("view", {})
+            if "auto_fit_columns" in view_data:
+                legacy_val = view_data["auto_fit_columns"]
+                if legacy_val is True:
+                    view_data["auto_fit_mode"] = "max"
+                elif legacy_val is False:
+                    view_data["auto_fit_mode"] = "fixed"
+                del view_data["auto_fit_columns"]
                 self.save()
 
     def load(self) -> None:

@@ -63,9 +63,11 @@ class FileViewPage(BaseOptionsPage):
         self._colwidth_group = QGroupBox()
         col_form = QFormLayout(self._colwidth_group)
 
-        self._autofit_check = QCheckBox()
-        self._autofit_check.toggled.connect(self.mark_dirty)
-        col_form.addRow(self._autofit_check)
+        self._autofit_mode_combo = QComboBox()
+        self._autofit_mode_combo.addItems(["fixed", "average", "max"])
+        self._autofit_mode_combo.currentTextChanged.connect(self.mark_dirty)
+        self._autofit_mode_label = QLabel()
+        col_form.addRow(self._autofit_mode_label, self._autofit_mode_combo)
 
         self._padding_spin = QDoubleSpinBox()
         self._padding_spin.setRange(1.0, 3.0)
@@ -120,8 +122,8 @@ class FileViewPage(BaseOptionsPage):
         self._hint.setText(tr("Format uses Python strftime patterns: %Y=year, %m=month, %d=day, %H=hour, %M=minute, %S=second"))
 
         self._colwidth_group.setTitle(tr("Column Widths"))
-        self._autofit_check.setText(tr("Auto-fit column widths (average text width × padding)"))
-        self._padding_label.setText(tr("Auto-fit padding factor:"))
+        self._autofit_mode_label.setText(tr("Column auto-fit mode:"))
+        self._padding_label.setText(tr("Average mode padding factor:"))
         self._colwidth_hint.setText(tr(
             "When unchecked, column widths are fixed. Drag column borders in the "
             "file panel to set fixed widths; they are saved automatically."
@@ -149,7 +151,8 @@ class FileViewPage(BaseOptionsPage):
 
         self._datetime_edit.setText(cfg.get("view", "datetime_format_long", default="%Y-%m-%d %H:%M:%S"))
         self._sync_dt_edit.setText(cfg.get("view", "datetime_format_sync", default="%Y.%m.%d %H:%M:%S"))
-        self._autofit_check.setChecked(cfg.get("view", "auto_fit_columns", default=True))
+        mode = cfg.get("view", "auto_fit_mode", default="max")
+        self._autofit_mode_combo.setCurrentIndex(self._combo_idx(self._autofit_mode_combo, mode))
         self._padding_spin.setValue(float(cfg.get("view", "auto_fit_padding", default=1.5)))
         self.mark_clean()
 
@@ -164,7 +167,7 @@ class FileViewPage(BaseOptionsPage):
         cfg.set("view", "updated_files_position", self._updated_combo.currentText())
         cfg.set("view", "datetime_format_long", self._datetime_edit.text())
         cfg.set("view", "datetime_format_sync", self._sync_dt_edit.text())
-        cfg.set("view", "auto_fit_columns", self._autofit_check.isChecked())
+        cfg.set("view", "auto_fit_mode", self._autofit_mode_combo.currentText())
         cfg.set("view", "auto_fit_padding", float(self._padding_spin.value()))
         cfg.save()
         self.mark_clean()

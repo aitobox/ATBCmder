@@ -390,19 +390,19 @@ class TestFileViewPage:
         page = FileViewPage()
         qtbot.addWidget(page)
         page.load_settings()
-        assert page._autofit_check.isChecked() is True
+        assert page._autofit_mode_combo.currentText() == "max"
         assert page._padding_spin.value() == 1.5
-        page._autofit_check.setChecked(False)
+        page._autofit_mode_combo.setCurrentText("average")
         page._padding_spin.setValue(1.75)
         page.save_settings()
-        assert Config().get("view", "auto_fit_columns") is False
+        assert Config().get("view", "auto_fit_mode") == "average"
         assert Config().get("view", "auto_fit_padding") == 1.75
         page2 = FileViewPage()
         qtbot.addWidget(page2)
         page2.load_settings()
-        assert page2._autofit_check.isChecked() is False
+        assert page2._autofit_mode_combo.currentText() == "average"
         assert page2._padding_spin.value() == 1.75
-        Config().set("view", "auto_fit_columns", True)
+        Config().set("view", "auto_fit_mode", "max")
         Config().set("view", "auto_fit_padding", 1.5)
         Config().save()
 

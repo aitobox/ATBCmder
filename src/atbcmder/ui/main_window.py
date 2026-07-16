@@ -2654,10 +2654,11 @@ class MainWindow(QMainWindow):
 
         from ..core.file_ops import _format_size
         if total_size >= 0:
-            msg = (f"Files: {total_files}, Dirs: {total_dirs}, "
-                   f"Size: {_format_size(total_size)} ({total_size} bytes)")
+            msg = tr("Files: %d, Dirs: %d, Size: %s (%d bytes)") % (
+                total_files, total_dirs, _format_size(total_size), total_size
+            )
         else:
-            msg = f"Files: {total_files}, Dirs: {total_dirs}, Size: ??? (???)"
+            msg = tr("Files: %d, Dirs: %d, Size: ??? (???)") % (total_files, total_dirs)
         self.statusBar().showMessage(msg, 5000)
         QMessageBox.information(self, tr("Occupied Space"), msg)
 

@@ -92,7 +92,7 @@ class _EditPanel(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(8, 8, 8, 8)
 
-        title = QLabel("Connection Details")
+        title = QLabel(tr("Connection Details"))
         font = QFont()
         font.setBold(True)
         font.setPointSize(11)
@@ -109,35 +109,35 @@ class _EditPanel(QWidget):
 
         self.label_edit = QLineEdit()
         self.label_edit.setPlaceholderText(tr("My Server  (optional — auto-generated if blank)"))
-        form.addRow("Label:", self.label_edit)
+        form.addRow(tr("Label:"), self.label_edit)
 
         self.scheme_combo = QComboBox()
         self.scheme_combo.addItems(list(_SCHEME_DEFAULTS.keys()))
         self.scheme_combo.currentTextChanged.connect(self._on_scheme_changed)
-        form.addRow("Protocol:", self.scheme_combo)
+        form.addRow(tr("Protocol:"), self.scheme_combo)
 
         self.host_edit = QLineEdit()
         self.host_edit.setPlaceholderText(tr("hostname or IP"))
-        form.addRow("Host:", self.host_edit)
+        form.addRow(tr("Host:"), self.host_edit)
 
         self.port_edit = QLineEdit()
         self.port_edit.setPlaceholderText(tr("Default"))
-        form.addRow("Port:", self.port_edit)
+        form.addRow(tr("Port:"), self.port_edit)
 
         self.user_edit = QLineEdit()
         self.user_edit.setPlaceholderText(tr("username"))
-        form.addRow("Username:", self.user_edit)
+        form.addRow(tr("Username:"), self.user_edit)
 
         self.pass_edit = QLineEdit()
         self.pass_edit.setEchoMode(QLineEdit.EchoMode.Password)
         self.pass_edit.setPlaceholderText(tr("password (not stored unless 'Remember' is checked)"))
-        form.addRow("Password:", self.pass_edit)
+        form.addRow(tr("Password:"), self.pass_edit)
 
         self.path_edit = QLineEdit()
         self.path_edit.setText("/")
-        form.addRow("Remote Path:", self.path_edit)
+        form.addRow(tr("Remote Path:"), self.path_edit)
 
-        self.remember_cb = QCheckBox("Remember password (stored in system keychain)")
+        self.remember_cb = QCheckBox(tr("Remember password (stored in system keychain)"))
         form.addRow("", self.remember_cb)
 
         layout.addLayout(form)
@@ -253,7 +253,7 @@ class ConnectionManagerDialog(QDialog):
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.setSpacing(4)
 
-        lbl = QLabel("Saved Connections")
+        lbl = QLabel(tr("Saved Connections"))
         font = QFont()
         font.setBold(True)
         lbl.setFont(font)
@@ -267,18 +267,18 @@ class ConnectionManagerDialog(QDialog):
 
         # Action buttons under the list
         btn_bar = QHBoxLayout()
-        self._btn_new = QPushButton("➕ New")
+        self._btn_new = QPushButton(tr("➕ New"))
         self._btn_new.setToolTip(tr("Add a new connection"))
         self._btn_new.clicked.connect(self._on_new)
         btn_bar.addWidget(self._btn_new)
 
-        self._btn_dup = QPushButton("⧉ Duplicate")
+        self._btn_dup = QPushButton(tr("⧉ Duplicate"))
         self._btn_dup.setToolTip(tr("Duplicate selected connection"))
         self._btn_dup.setEnabled(False)
         self._btn_dup.clicked.connect(self._on_duplicate)
         btn_bar.addWidget(self._btn_dup)
 
-        self._btn_delete = QPushButton("🗑 Delete")
+        self._btn_delete = QPushButton(tr("🗑 Delete"))
         self._btn_delete.setToolTip(tr("Delete selected connection"))
         self._btn_delete.setEnabled(False)
         self._btn_delete.clicked.connect(self._on_delete)
@@ -297,27 +297,27 @@ class ConnectionManagerDialog(QDialog):
 
         # Action buttons at bottom of form
         action_bar = QHBoxLayout()
-        self._btn_test = QPushButton("🔍 Test Connection")
+        self._btn_test = QPushButton(tr("🔍 Test Connection"))
         self._btn_test.setEnabled(False)
         self._btn_test.clicked.connect(self._on_test)
         action_bar.addWidget(self._btn_test)
 
         action_bar.addStretch()
 
-        self._btn_save = QPushButton("💾 Save")
+        self._btn_save = QPushButton(tr("💾 Save"))
         self._btn_save.setToolTip(tr("Save changes to this connection"))
         self._btn_save.setEnabled(False)
         self._btn_save.clicked.connect(self._on_save)
         action_bar.addWidget(self._btn_save)
 
-        self._btn_connect = QPushButton("🔗 Connect")
+        self._btn_connect = QPushButton(tr("🔗 Connect"))
         self._btn_connect.setToolTip(tr("Save and connect to this server"))
         self._btn_connect.setEnabled(False)
         self._btn_connect.setDefault(True)
         self._btn_connect.clicked.connect(self._on_connect)
         action_bar.addWidget(self._btn_connect)
 
-        self._btn_cancel = QPushButton("Close")
+        self._btn_cancel = QPushButton(tr("Close"))
         self._btn_cancel.clicked.connect(self.reject)
         action_bar.addWidget(self._btn_cancel)
 
@@ -490,7 +490,7 @@ class ConnectionManagerDialog(QDialog):
         if success:
             QMessageBox.information(self, tr("Test Result"), message)
         else:
-            QMessageBox.critical(self, tr("Test Result"), f"Failed: {message}")
+            QMessageBox.critical(self, tr("Test Result"), tr("Failed: %s") % message)
 
     def _on_connect(self) -> None:
         cfg = self._edit.build()

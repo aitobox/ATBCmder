@@ -76,31 +76,31 @@ class NetworkConnectionDialog(QDialog):
         self.path_edit = QLineEdit()
         self.path_edit.setText("/")
         
-        self.remember_cb = QCheckBox("Remember password")
+        self.remember_cb = QCheckBox(tr("Remember password"))
 
-        form.addRow("Label:", self.label_edit)
-        form.addRow("Protocol:", self.scheme_combo)
-        form.addRow("Host:", self.host_edit)
-        form.addRow("Port:", self.port_edit)
-        form.addRow("Username:", self.user_edit)
-        form.addRow("Password:", self.pass_edit)
-        form.addRow("Remote Path:", self.path_edit)
+        form.addRow(tr("Label:"), self.label_edit)
+        form.addRow(tr("Protocol:"), self.scheme_combo)
+        form.addRow(tr("Host:"), self.host_edit)
+        form.addRow(tr("Port:"), self.port_edit)
+        form.addRow(tr("Username:"), self.user_edit)
+        form.addRow(tr("Password:"), self.pass_edit)
+        form.addRow(tr("Remote Path:"), self.path_edit)
         form.addRow("", self.remember_cb)
 
         layout.addLayout(form)
 
         btn_layout = QHBoxLayout()
-        self.test_btn = QPushButton("Test Connection")
+        self.test_btn = QPushButton(tr("Test Connection"))
         self.test_btn.clicked.connect(self.test_connection)
         
-        self.save_btn = QPushButton("Save Connection")
+        self.save_btn = QPushButton(tr("Save Connection"))
         self.save_btn.clicked.connect(self.do_save_connection)
 
-        self.connect_btn = QPushButton("Connect")
+        self.connect_btn = QPushButton(tr("Connect"))
         self.connect_btn.clicked.connect(self.do_connect)
         self.connect_btn.setDefault(True)
         
-        self.cancel_btn = QPushButton("Cancel")
+        self.cancel_btn = QPushButton(tr("Cancel"))
         self.cancel_btn.clicked.connect(self.reject)
 
         btn_layout.addWidget(self.test_btn)
@@ -164,7 +164,7 @@ class NetworkConnectionDialog(QDialog):
         if success:
             QMessageBox.information(self, tr("Test"), message)
         else:
-            QMessageBox.critical(self, tr("Test"), f"Connection failed: {message}")
+            QMessageBox.critical(self, tr("Test"), tr("Connection failed: %s") % message)
 
     def do_save_connection(self):
         cfg = self.build_config()

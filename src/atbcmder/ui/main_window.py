@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer
+from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer, QEvent
 from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
 from PySide6.QtMultimedia import QMediaPlayer
 from PySide6.QtWidgets import (
@@ -25,7 +25,7 @@ from ..core.config import Config
 from ..core import i18n
 from ..core.i18n import tr
 from ..core.retranslate import retranslate_all
-from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel
+from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel, _path_match_key
 from ..core.file_ops import (
     CopyMoveWorker, DeleteWorker, WipeWorker, make_directory, rename_file
 )
@@ -42,11 +42,14 @@ from ..core.operation_log import (
     write_log,
 )
 from ..core.semantic_filter import (
+    RuleBasedSemanticParser,
     SemanticSearchResult,
     SemanticSearchWorker,
     looks_like_semantic_filter,
 )
+from ..core.semantic_templates import CompletionCandidate, SemanticTemplateCatalog
 from .file_panel import FilePanel
+from .semantic_completion import SemanticCompletionPopup
 from .utils import get_action_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog
 from .viewer import ViewerDialog
@@ -73,10 +76,27 @@ AUDIO_EXTS = (".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac")
 
 class SemanticCommandEdit(QLineEdit):
     escape_pressed = Signal()
+    completion_requested = Signal()
+    completion_moved = Signal(int)
+
+    def event(self, event: QEvent) -> bool:
+        if (
+            event.type() == QEvent.Type.KeyPress
+            and isinstance(event, QKeyEvent)
+            and event.key() == Qt.Key.Key_Tab
+        ):
+            self.completion_requested.emit()
+            event.accept()
+            return True
+        return super().event(event)
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
         if event.key() == Qt.Key.Key_Escape:
             self.escape_pressed.emit()
+            event.accept()
+            return
+        if event.key() in (Qt.Key.Key_Up, Qt.Key.Key_Down):
+            self.completion_moved.emit(-1 if event.key() == Qt.Key.Key_Up else 1)
             event.accept()
             return
         super().keyPressEvent(event)
@@ -171,7 +191,13 @@ class MainWindow(QMainWindow):
         self.cmd_edit = SemanticCommandEdit(self)
         self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
         self.cmd_edit.returnPressed.connect(self._execute_cmd)
-        self.cmd_edit.escape_pressed.connect(self.exit_semantic_filter)
+        self.cmd_edit.escape_pressed.connect(self._on_semantic_escape)
+        self.cmd_edit.completion_requested.connect(self._accept_semantic_completion)
+        self.cmd_edit.completion_moved.connect(self._move_semantic_completion)
+        self.cmd_edit.textChanged.connect(self._update_semantic_completions)
+        self._semantic_templates = SemanticTemplateCatalog(self)
+        self._semantic_completion = SemanticCompletionPopup(self.cmd_edit)
+        self._semantic_candidate: CompletionCandidate | None = None
         self._semantic_input_active = False
         self._semantic_worker: SemanticSearchWorker | None = None
         self._semantic_workers: set[SemanticSearchWorker] = set()
@@ -4089,6 +4115,37 @@ originally written in Pascal (Lazarus/FPC).</p>
         self.cmd_edit.setCursorPosition(len(initial_text))
         self.statusBar().showMessage(tr("Semantic Filter"), 2000)
 
+    def _on_semantic_escape(self) -> None:
+        if self._semantic_completion.close_popup():
+            return
+        self.exit_semantic_filter()
+
+    def _update_semantic_completions(self, text: str) -> None:
+        self._semantic_candidate = None
+        if not self._semantic_input_active or not self._cfg.get(
+            "semantic_filter", "templates_enabled", default=True
+        ):
+            self._semantic_completion.hide()
+            return
+        limit = int(self._cfg.get("semantic_filter", "completion_limit", default=8))
+        candidates = self._semantic_templates.complete(
+            text,
+            i18n.current_language(),
+            limit=max(1, min(limit, 20)),
+        )
+        self._semantic_completion.set_candidates(candidates)
+
+    def _move_semantic_completion(self, offset: int) -> None:
+        if self._semantic_completion.candidates:
+            self._semantic_completion.move_selection(offset)
+
+    def _accept_semantic_completion(self) -> None:
+        if not self._semantic_input_active or not self._semantic_completion.candidates:
+            return
+        candidate = self._semantic_completion.accept_current()
+        if candidate is not None:
+            self._semantic_candidate = candidate
+
     def exit_semantic_filter(self) -> None:
         worker = self._semantic_worker
         if worker and worker.isRunning():
@@ -4097,6 +4154,8 @@ originally written in Pascal (Lazarus/FPC).</p>
         self._semantic_worker_panel = None
         self._semantic_worker_model = None
         self._semantic_input_active = False
+        self._semantic_completion.hide()
+        self._semantic_candidate = None
         self.cmd_edit.clear()
         self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
 
@@ -4149,6 +4208,102 @@ originally written in Pascal (Lazarus/FPC).</p>
         self.statusBar().showMessage(tr("Searching with Spotlight..."))
         worker.start()
 
+    def _run_local_semantic_action(self, action_id: str, canonical: str) -> bool:
+        panel = self.active_panel
+        model = panel.current_model() if panel else None
+        if not panel or not model:
+            return False
+
+        if action_id == "filter.clear":
+            restored = model.exit_semantic_results()
+            model.set_filter("")
+            panel.path_edit.setText(model.current_path)
+            message = tr("Filter cleared") if restored else tr("No filter is active")
+        elif action_id == "selection.all_visible":
+            model.select_all()
+            message = tr("Selected %d visible items") % len(model.selected_entries())
+        elif action_id == "selection.clear":
+            model.deselect_all()
+            message = tr("Selection cleared")
+        elif action_id == "selection.invert":
+            intent = RuleBasedSemanticParser().parse(canonical)
+            if intent.query:
+                return False
+            model.invert_selection()
+            message = tr("Selection inverted")
+        elif action_id in ("sort.apply", "sort.reset"):
+            if action_id == "sort.reset":
+                column = COL_IDX["name"]
+                order = Qt.SortOrder.AscendingOrder
+            else:
+                field_map = {
+                    "extension": "ext", "size": "size", "modified": "modified",
+                    "created": "modified", "path": "path", "type": "ext",
+                }
+                field = next((value for value in field_map if value in canonical.casefold()), "name")
+                column = COL_IDX[field_map.get(field, "name")]
+                order = (
+                    Qt.SortOrder.DescendingOrder
+                    if "descending" in canonical.casefold()
+                    else Qt.SortOrder.AscendingOrder
+                )
+            model.sort(column, order)
+            view = panel.current_view()
+            if view:
+                view.horizontalHeader().setSortIndicator(column, order)
+            message = tr("Sorting applied")
+        elif action_id in ("group.apply", "group.clear"):
+            if action_id == "group.clear":
+                model.exit_semantic_results()
+                panel.path_edit.setText(model.current_path)
+                message = tr("Grouping cleared")
+            else:
+                lowered = canonical.casefold()
+                group_by = (
+                    "ext" if "extension" in lowered
+                    else "date" if "date" in lowered
+                    else "size" if "size" in lowered
+                    else "directory" if "directory" in lowered
+                    else "type"
+                )
+                entries = [entry for entry in model.entries if entry.name != ".."]
+                model.set_semantic_results(entries, canonical, group_by)
+                panel.path_edit.setText(tr("Semantic: %s") % canonical.lstrip("/"))
+                message = tr("Grouping applied")
+        elif action_id == "stats.calculate":
+            lowered = canonical.casefold()
+            entries = model.selected_entries() if "selected items" in lowered else [
+                entry for entry in model.entries if entry.name != ".."
+            ]
+            sizes = [entry.size for entry in entries if not entry.is_dir and entry.size >= 0]
+            if "average size" in lowered:
+                value = sum(sizes) // len(sizes) if sizes else 0
+                message = tr("Average size: %d bytes") % value
+            elif "minimum and maximum size" in lowered:
+                minimum, maximum = (min(sizes), max(sizes)) if sizes else (0, 0)
+                message = tr("Size range: %d to %d bytes") % (minimum, maximum)
+            elif "total size" in lowered:
+                message = tr("Total size: %d bytes") % sum(sizes)
+            else:
+                message = tr("%d items") % len(entries)
+        else:
+            return False
+
+        self._finish_semantic_input(message)
+        return True
+
+    def _finish_semantic_input(self, message: str) -> None:
+        self._semantic_input_active = False
+        self._semantic_completion.hide()
+        self._semantic_candidate = None
+        self.cmd_edit.clear()
+        self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
+        self.statusBar().showMessage(message, 5000)
+        self._update_cmd_prompt()
+        view = self.active_panel.current_view()
+        if view:
+            view.setFocus()
+
     def _on_semantic_search_completed(
         self,
         worker: SemanticSearchWorker,
@@ -4162,44 +4317,61 @@ originally written in Pascal (Lazarus/FPC).</p>
         if model.current_path != scope:
             self.statusBar().showMessage(tr("Semantic Filter cancelled after navigation"), 3000)
             return
+        paths = tuple(path for path in result.paths if os.path.exists(path))
+        if not result.intent.global_scope and not result.intent.recursive_scope:
+            scope_key = _path_match_key(scope)
+            paths = tuple(
+                path for path in paths
+                if _path_match_key(os.path.dirname(path)) == scope_key
+            )
         root = "/" if result.intent.global_scope else scope
-        entries = [FileEntry(filepath=path, root=root) for path in result.paths if os.path.exists(path)]
-        is_selection = result.intent.operation in ("select", "deselect")
+        entries = [FileEntry(filepath=path, root=root) for path in paths]
+        is_selection = result.intent.operation in (
+            "select", "select_add", "deselect", "selection_invert"
+        )
         if is_selection and not result.intent.global_scope:
             if model.is_semantic_results:
                 model.exit_semantic_results()
-            selecting = result.intent.operation == "select"
-            matched_count = model.set_paths_selected(
-                result.paths,
-                selected=selecting,
-                replace=selecting,
-                target_type=result.intent.target_type,
-            )
+            if result.intent.operation == "selection_invert":
+                matched_count = model.invert_paths_selected(
+                    paths,
+                    target_type=result.intent.target_type,
+                )
+                action_text = tr("Inverted")
+            else:
+                selecting = result.intent.operation in ("select", "select_add")
+                matched_count = model.set_paths_selected(
+                    paths,
+                    selected=selecting,
+                    replace=result.intent.operation == "select",
+                    target_type=result.intent.target_type,
+                )
+                action_text = tr("Selected") if selecting else tr("Deselected")
             panel.path_edit.setText(model.current_path)
             panel.path_edit.setToolTip(result.query)
-            self._semantic_input_active = False
-            self.cmd_edit.clear()
-            self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
-            action_text = tr("Selected") if selecting else tr("Deselected")
-            self.statusBar().showMessage(
-                tr("%s %d matching items") % (action_text, matched_count),
-                5000,
+            self._finish_semantic_input(
+                tr("%s %d matching items") % (action_text, matched_count)
             )
-            view = panel.current_view() if panel.current_model() is model else None
-            if panel is self.active_panel:
-                self._update_cmd_prompt()
-                if view:
-                    view.setFocus()
             return
+
+        if result.intent.operation == "filter_exclude" and not result.intent.global_scope:
+            matched_keys = {_path_match_key(path) for path in paths}
+            entries = [
+                entry for entry in model.entries
+                if entry.name != ".." and _path_match_key(entry.path) not in matched_keys
+            ]
 
         model.set_semantic_results(entries, result.intent.original_text, result.intent.group_by)
         if is_selection:
-            model.set_paths_selected(
-                result.paths,
-                selected=result.intent.operation == "select",
-                replace=result.intent.operation == "select",
-                target_type=result.intent.target_type,
-            )
+            if result.intent.operation == "selection_invert":
+                model.invert_paths_selected(paths, target_type=result.intent.target_type)
+            else:
+                model.set_paths_selected(
+                    paths,
+                    selected=result.intent.operation in ("select", "select_add"),
+                    replace=result.intent.operation == "select",
+                    target_type=result.intent.target_type,
+                )
         view = None
         if panel.current_model() is model:
             panel.path_edit.setText(tr("Semantic: %s") % result.intent.original_text)
@@ -4210,18 +4382,10 @@ originally written in Pascal (Lazarus/FPC).</p>
                 if panel not in self._semantic_path_column_hidden:
                     self._semantic_path_column_hidden[panel] = view.isColumnHidden(path_column)
                 view.setColumnHidden(path_column, False)
-        self._semantic_input_active = False
-        self.cmd_edit.clear()
-        self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
         parser_name = tr("AI") if result.used_ai else tr("local rules")
-        self.statusBar().showMessage(
-            tr("%d results via %s") % (len(entries), parser_name),
-            5000,
+        self._finish_semantic_input(
+            tr("%d results via %s") % (len(entries), parser_name)
         )
-        if panel is self.active_panel:
-            self._update_cmd_prompt()
-            if view:
-                view.setFocus()
 
     def _on_semantic_search_failed(
         self,
@@ -4243,6 +4407,14 @@ originally written in Pascal (Lazarus/FPC).</p>
         worker.deleteLater()
 
     def _execute_cmd(self) -> None:
+        if self._semantic_input_active and self._semantic_completion.candidates:
+            candidate = self._semantic_completion.current_candidate()
+            if candidate is not None:
+                self._accept_semantic_completion()
+                if not candidate.executable:
+                    return
+                self._semantic_completion.hide()
+
         cmd = self.cmd_edit.text().strip()
         if not cmd:
             return
@@ -4252,10 +4424,24 @@ originally written in Pascal (Lazarus/FPC).</p>
             return
 
         semantic_enabled = self._cfg.get("semantic_filter", "enabled", default=True)
+        templates_enabled = self._cfg.get(
+            "semantic_filter", "templates_enabled", default=True
+        )
         if semantic_enabled and (
-            self._semantic_input_active or looks_like_semantic_filter(cmd)
+            self._semantic_input_active
+            or looks_like_semantic_filter(cmd)
+            or (templates_enabled and self._semantic_templates.looks_like_command(cmd))
         ):
-            self._run_semantic_filter(cmd)
+            action_id = (
+                self._semantic_candidate.action_id
+                if self._semantic_candidate is not None
+                else self._semantic_templates.action_for_text(cmd)
+            )
+            canonical = self._semantic_templates.canonicalize(cmd) if templates_enabled else cmd
+            if action_id and self._run_local_semantic_action(action_id, canonical):
+                return
+            self._semantic_completion.hide()
+            self._run_semantic_filter(canonical)
             return
 
         cwd = model.current_path

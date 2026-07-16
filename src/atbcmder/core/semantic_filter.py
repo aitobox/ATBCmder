@@ -34,6 +34,7 @@ class SemanticIntent:
     matched_terms: tuple[str, ...] = field(default_factory=tuple)
     operation: str = "filter"
     target_type: str = "all"
+    recursive_scope: bool = False
 
     @property
     def needs_ai(self) -> bool:
@@ -96,12 +97,40 @@ class RuleBasedSemanticParser:
         if force_ai:
             value = value[1:].lstrip()
 
-        if re.search(r"(?:取消选择|取消选中|取消标记|deselect|unmark)", value, re.IGNORECASE):
+        if re.search(r"(?:clear selection|取消全部选择|清除选择)", value, re.IGNORECASE):
+            operation = "selection_clear"
+        elif re.search(r"(?:select all visible|全选当前结果|选择所有可见项目)", value, re.IGNORECASE):
+            operation = "select_all"
+        elif re.search(r"(?:invert selection|反选|反向选择)", value, re.IGNORECASE):
+            operation = "selection_invert"
+        elif re.search(r"(?:add select|add to selection|追加选择|再选择)", value, re.IGNORECASE):
+            operation = "select_add"
+        elif re.search(r"(?:取消选择|取消选中|取消标记|\bdeselect\b|\bunselect\b|\bunmark\b)", value, re.IGNORECASE):
             operation = "deselect"
         elif re.search(r"(?:(?:请)?选择|选中|标记|\bselect\b|\bmark\b)", value, re.IGNORECASE):
             operation = "select"
+        elif re.search(r"(?:clear filter|reset filter|清除过滤|恢复显示)", value, re.IGNORECASE):
+            operation = "filter_clear"
+        elif re.search(r"(?:\bhide\b|\bexclude\b|隐藏|排除)", value, re.IGNORECASE):
+            operation = "filter_exclude"
+        elif re.search(r"(?:reset sort|恢复默认排序)", value, re.IGNORECASE):
+            operation = "sort_reset"
+        elif re.search(r"(?:\bsort\b|order by|排序|排列)", value, re.IGNORECASE):
+            operation = "sort"
+        elif re.search(r"(?:clear grouping|清除分组|取消分组)", value, re.IGNORECASE):
+            operation = "group_clear"
+        elif re.search(r"(?:group by|分组|按组显示)", value, re.IGNORECASE):
+            operation = "group"
+        elif re.search(r"(?:calculate statistics|statistics|calculate|count|统计|计算|计数)", value, re.IGNORECASE):
+            operation = "stats"
         else:
             operation = "filter"
+
+        recursive_scope = bool(re.search(
+            r"(?:\brecursive\b|including subdirectories|递归|包含子目录|遞迴|包含子目錄)",
+            value,
+            re.IGNORECASE,
+        ))
 
         if re.search(r"(?:文件夹|目录|folders?|directories)", value, re.IGNORECASE):
             target_type = "directories"
@@ -231,6 +260,7 @@ class RuleBasedSemanticParser:
             matched_terms=tuple(matched),
             operation=operation,
             target_type=target_type,
+            recursive_scope=recursive_scope,
         )
 
 

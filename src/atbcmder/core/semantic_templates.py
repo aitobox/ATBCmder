@@ -1,0 +1,603 @@
+"""Versioned XML command templates and local multilingual completion matching."""
+from __future__ import annotations
+
+import gettext
+import re
+import sys
+import unicodedata
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from PySide6.QtCore import QFileSystemWatcher, QObject, QTimer, Signal
+
+from .config import config_directory, ensure_config_directory
+
+
+MAX_TEMPLATE_BYTES = 5 * 1024 * 1024
+USER_TEMPLATE_FILENAME = "semantic-command-templates.xml"
+
+
+class SemanticTemplateError(ValueError):
+    pass
+
+
+@dataclass(slots=True)
+class TemplateDefinition:
+    id: str
+    canonical: str
+    label_source: str
+    priority: int = 50
+    enabled: bool = True
+    attributes: dict[str, str] = field(default_factory=dict)
+    aliases: list[tuple[str, str]] = field(default_factory=list)
+    alias_sources: list[str] = field(default_factory=list)
+    labels: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass(frozen=True, slots=True)
+class CompletionCandidate:
+    action_id: str
+    completion: str
+    summary: str
+    canonical_text: str
+    score: int
+    locale: str
+    executable: bool = True
+
+
+@dataclass(frozen=True, slots=True)
+class _AliasEntry:
+    value: str
+    normalized: str
+    canonical: str
+    definition_id: str
+    kind: str
+    locale: str
+    priority: int
+
+
+@dataclass(frozen=True, slots=True)
+class _ExampleEntry:
+    action_id: str
+    locale: str
+    text: str
+    summary: str
+
+
+def normalize_template_text(value: str) -> str:
+    normalized = unicodedata.normalize("NFKC", value)
+    normalized = normalized.replace("“", '"').replace("”", '"')
+    normalized = normalized.replace("‘", "'").replace("’", "'")
+    normalized = re.sub(r"\s+", " ", normalized).strip()
+    return normalized.casefold()
+
+
+def _clean_translation(value: str) -> str:
+    value = value.replace("&", "").strip()
+    return value[:-1].strip() if value.endswith(":") else value
+
+
+def _ordered_tokens_match(alias: str, text: str) -> bool:
+    tokens = [token for token in alias.split() if len(token) > 1]
+    if len(tokens) < 2:
+        return False
+    position = 0
+    for token in tokens:
+        found = text.find(token, position)
+        if found < 0:
+            return False
+        position = found + len(token)
+    return True
+
+
+class SemanticTemplateCatalog(QObject):
+    reloaded = Signal()
+    load_error = Signal(str)
+
+    _SECTION_MAP = {
+        "Actions": ("Action", "action"),
+        "Targets": ("Target", "target"),
+        "Conditions": ("Condition", "condition"),
+        "Scopes": ("Scope", "scope"),
+        "SortFields": ("Field", "sort_field"),
+        "Directions": ("Direction", "direction"),
+        "GroupFields": ("Field", "group_field"),
+        "Statistics": ("Statistic", "statistic"),
+    }
+
+    def __init__(
+        self,
+        parent: QObject | None = None,
+        *,
+        resource_path: Path | None = None,
+        user_path: Path | None = None,
+        watch: bool = True,
+    ) -> None:
+        super().__init__(parent)
+        self.resource_path = resource_path or (
+            Path(__file__).parent.parent / "resources" / "semantic-command-templates.xml"
+        )
+        self.user_path = user_path or (config_directory() / USER_TEMPLATE_FILENAME)
+        self.definitions: dict[str, TemplateDefinition] = {}
+        self.kinds: dict[str, str] = {}
+        self.locales: tuple[str, ...] = ("en",)
+        self.examples: tuple[_ExampleEntry, ...] = ()
+        self._aliases: tuple[_AliasEntry, ...] = ()
+        self._alias_patterns: tuple[tuple[_AliasEntry, re.Pattern[str]], ...] = ()
+        self._translations: dict[str, gettext.NullTranslations] = {}
+        self.last_error = ""
+
+        self._watcher = QFileSystemWatcher(self)
+        self._reload_timer = QTimer(self)
+        self._reload_timer.setSingleShot(True)
+        self._reload_timer.setInterval(300)
+        self._reload_timer.timeout.connect(self.reload)
+        self._watcher.fileChanged.connect(lambda _path: self._reload_timer.start())
+
+        if user_path is not None or "pytest" not in sys.modules:
+            self._ensure_user_template()
+        self.reload()
+        if watch:
+            self._ensure_watch_path()
+
+    def _ensure_user_template(self) -> None:
+        if self.user_path.exists():
+            return
+        ensure_config_directory()
+        self.user_path.parent.mkdir(parents=True, exist_ok=True)
+        root = ET.Element(
+            "SemanticCommandTemplates",
+            {"SchemaVersion": "1", "BaseVersion": "1.0"},
+        )
+        ET.SubElement(root, "DisabledCommands")
+        ET.SubElement(root, "CommandOverrides")
+        ET.SubElement(root, "LocaleOverrides")
+        ET.SubElement(root, "CustomCommands")
+        ET.ElementTree(root).write(self.user_path, encoding="utf-8", xml_declaration=True)
+
+    def _ensure_watch_path(self) -> None:
+        if self.user_path.exists() and str(self.user_path) not in self._watcher.files():
+            self._watcher.addPath(str(self.user_path))
+
+    def reload(self) -> bool:
+        try:
+            definitions, kinds, locales, examples = self._load_base()
+            if self.user_path.exists():
+                self._merge_user(definitions, kinds, self._read_xml(self.user_path))
+            aliases = self._build_alias_index(definitions, kinds, locales)
+            examples = self._expand_examples(definitions, kinds, examples, locales)
+        except (OSError, ValueError, ET.ParseError, SemanticTemplateError) as exc:
+            self.last_error = str(exc)
+            self.load_error.emit(self.last_error)
+            self._write_error_log(self.last_error)
+            self._ensure_watch_path()
+            return False
+
+        self.definitions = definitions
+        self.kinds = kinds
+        self.locales = tuple(locales)
+        self.examples = tuple(examples)
+        self._aliases = tuple(aliases)
+        self._alias_patterns = tuple(
+            (entry, self._compile_alias_pattern(entry.value)) for entry in aliases
+        )
+        self.last_error = ""
+        self._ensure_watch_path()
+        self.reloaded.emit()
+        return True
+
+    def _load_base(
+        self,
+    ) -> tuple[
+        dict[str, TemplateDefinition],
+        dict[str, str],
+        list[str],
+        list[_ExampleEntry],
+    ]:
+        root = self._read_xml(self.resource_path)
+        if root.tag != "SemanticCommandCatalog":
+            raise SemanticTemplateError("Invalid built-in semantic command catalog")
+        locales = [node.get("Code", "") for node in root.findall("./Locales/Locale")]
+        locales = [code for code in locales if code]
+        if "en" not in locales:
+            locales.insert(0, "en")
+
+        definitions: dict[str, TemplateDefinition] = {}
+        kinds: dict[str, str] = {}
+        for section, (tag, kind) in self._SECTION_MAP.items():
+            for node in root.findall(f"./{section}/{tag}"):
+                definition = self._parse_definition(node)
+                if kind in {"sort_field", "direction", "group_field"}:
+                    definition.id = f"{kind}.{definition.id}"
+                if definition.id in definitions:
+                    raise SemanticTemplateError(f"Duplicate semantic template ID: {definition.id}")
+                definitions[definition.id] = definition
+                kinds[definition.id] = kind
+
+        examples = [
+            _ExampleEntry(
+                action_id=node.get("Action", ""),
+                locale=node.get("Locale", "en"),
+                text=node.get("Text", ""),
+                summary=node.get("Summary", ""),
+            )
+            for node in root.findall("./Examples/Example")
+            if node.get("Action") and node.get("Text")
+        ]
+        return definitions, kinds, locales, examples
+
+    def _read_xml(self, path: Path) -> ET.Element:
+        size = path.stat().st_size
+        if size > MAX_TEMPLATE_BYTES:
+            raise SemanticTemplateError(f"Semantic template XML exceeds {MAX_TEMPLATE_BYTES} bytes")
+        content = path.read_bytes()
+        if b"<!DOCTYPE" in content.upper() or b"<!ENTITY" in content.upper():
+            raise SemanticTemplateError("DOCTYPE and XML entities are not allowed")
+        return ET.fromstring(content)
+
+    def _parse_definition(self, node: ET.Element) -> TemplateDefinition:
+        definition_id = node.get("Id", "").strip()
+        canonical = node.get("Canonical", "").strip()
+        if not definition_id or not canonical:
+            raise SemanticTemplateError("Template definitions require Id and Canonical")
+        definition = TemplateDefinition(
+            id=definition_id,
+            canonical=canonical,
+            label_source=node.get("LabelSource", canonical),
+            priority=int(node.get("Priority", "50")),
+            enabled=node.get("Enabled", "true").lower() != "false",
+            attributes={key: value for key, value in node.attrib.items()},
+        )
+        for alias in node.findall("Alias"):
+            value = (alias.text or "").strip()
+            if value:
+                definition.aliases.append((alias.get("Locale", "*"), value))
+        for source in node.findall("AliasSource"):
+            value = (source.text or "").strip()
+            if value:
+                definition.alias_sources.append(value)
+        for label in node.findall("Label"):
+            value = (label.text or "").strip()
+            locale = label.get("Locale", "")
+            if value and locale:
+                definition.labels[locale] = value
+        return definition
+
+    def _merge_user(
+        self,
+        definitions: dict[str, TemplateDefinition],
+        kinds: dict[str, str],
+        root: ET.Element,
+    ) -> None:
+        if root.tag not in ("SemanticCommandTemplates", "SemanticCommandCatalog"):
+            raise SemanticTemplateError("Invalid user semantic template root element")
+        for node in root.findall("./DisabledCommands/Command"):
+            definition = definitions.get(node.get("Id", ""))
+            if definition:
+                definition.enabled = False
+
+        for node in root.findall("./CommandOverrides/Command"):
+            definition = definitions.get(node.get("Id", ""))
+            if not definition:
+                continue
+            if "Enabled" in node.attrib:
+                definition.enabled = node.get("Enabled", "true").lower() != "false"
+            if "Priority" in node.attrib:
+                definition.priority = int(node.get("Priority", str(definition.priority)))
+            for label in node.findall("Label"):
+                locale = label.get("Locale", "")
+                value = (label.text or "").strip()
+                if locale and value:
+                    definition.labels[locale] = value
+
+        for locale_node in root.findall("./LocaleOverrides/Locale"):
+            locale = locale_node.get("Code", "*")
+            for alias_set in locale_node.findall("./Aliases/AliasSet"):
+                raw_id = alias_set.get("Id", "")
+                definition_id = raw_id.removeprefix("action.")
+                definition = definitions.get(definition_id)
+                if not definition:
+                    continue
+                for alias in alias_set.findall("Alias"):
+                    value = (alias.text or "").strip()
+                    if value:
+                        definition.aliases.append((locale, value))
+
+        custom = root.find("./CustomCommands")
+        if custom is not None:
+            for node in custom.findall("Command"):
+                definition = self._parse_definition(node)
+                if definition.id in definitions:
+                    continue
+                action = node.get("Action", "")
+                if action not in {
+                    "filter.show", "filter.exclude", "filter.clear",
+                    "selection.replace", "selection.add", "selection.remove",
+                    "selection.invert", "selection.all_visible", "selection.clear",
+                    "sort.apply", "sort.reset", "group.apply", "group.clear",
+                    "stats.calculate",
+                }:
+                    continue
+                definitions[definition.id] = definition
+                kinds[definition.id] = "custom"
+
+    def _translation(self, locale: str) -> gettext.NullTranslations:
+        cached = self._translations.get(locale)
+        if cached is not None:
+            return cached
+        locale_dir = Path(__file__).parent.parent / "locale"
+        translation = gettext.translation(
+            "atbcmder",
+            localedir=str(locale_dir),
+            languages=[locale],
+            fallback=True,
+        )
+        self._translations[locale] = translation
+        return translation
+
+    def _build_alias_index(
+        self,
+        definitions: dict[str, TemplateDefinition],
+        kinds: dict[str, str],
+        locales: list[str],
+    ) -> list[_AliasEntry]:
+        entries: dict[tuple[str, str, str], _AliasEntry] = {}
+        for definition_id, definition in definitions.items():
+            if not definition.enabled:
+                continue
+            kind = kinds[definition_id]
+            canonical = definition.canonical
+            if kind == "custom":
+                action = definitions.get(definition.attributes.get("Action", ""))
+                if action is None:
+                    continue
+                canonical = action.canonical
+            values: list[tuple[str, str]] = [("en", definition.canonical)]
+            values.extend(definition.aliases)
+            for locale in locales:
+                translated = _clean_translation(
+                    self._translation(locale).gettext(definition.label_source)
+                )
+                if translated and translated != definition.label_source:
+                    values.append((locale, translated))
+                for source in definition.alias_sources:
+                    translated_alias = _clean_translation(
+                        self._translation(locale).gettext(source)
+                    )
+                    if translated_alias:
+                        values.append((locale, translated_alias))
+            for locale, value in values:
+                normalized = normalize_template_text(value)
+                if not normalized or len(normalized) > 160:
+                    continue
+                entry = _AliasEntry(
+                    value=value,
+                    normalized=normalized,
+                    canonical=canonical,
+                    definition_id=definition_id,
+                    kind=kind,
+                    locale=locale,
+                    priority=definition.priority,
+                )
+                entries[(definition_id, locale, normalized)] = entry
+        return sorted(
+            entries.values(),
+            key=lambda entry: (len(entry.normalized), entry.priority),
+            reverse=True,
+        )
+
+    def _expand_examples(
+        self,
+        definitions: dict[str, TemplateDefinition],
+        kinds: dict[str, str],
+        examples: list[_ExampleEntry],
+        locales: list[str],
+    ) -> list[_ExampleEntry]:
+        expanded = list(examples)
+        explicit = {(example.action_id, example.locale) for example in examples}
+        for definition_id, definition in definitions.items():
+            if not definition.enabled or kinds.get(definition_id) != "action":
+                continue
+            for locale in locales:
+                if (definition_id, locale) in explicit:
+                    continue
+                label = self.label_for(definition, locale)
+                expanded.append(_ExampleEntry(definition_id, locale, label, label))
+        return expanded
+
+    def label_for(self, definition: TemplateDefinition, locale: str) -> str:
+        if locale in definition.labels:
+            return definition.labels[locale]
+        translated = _clean_translation(
+            self._translation(locale).gettext(definition.label_source)
+        )
+        return translated or definition.canonical
+
+    def canonicalize(self, text: str) -> str:
+        prefix = ""
+        value = text.strip()
+        if value.startswith("//"):
+            prefix, value = "//", value[2:].lstrip()
+        elif value.startswith("/"):
+            prefix, value = "/", value[1:].lstrip()
+        elif value.startswith("?"):
+            prefix, value = "?", value[1:].lstrip()
+
+        placeholders: list[str] = []
+
+        def protect_placeholder(match: re.Match[str]) -> str:
+            placeholders.append(match.group(0))
+            return f"\x00{len(placeholders) - 1}\x00"
+
+        result = re.sub(r"<[^<>]+>", protect_placeholder, value)
+        for entry, pattern in self._alias_patterns:
+            result, count = pattern.subn(
+                lambda _match, canonical=entry.canonical: f" {canonical} ",
+                result,
+                count=1,
+            )
+            if count and entry.kind in ("action", "custom"):
+                break
+
+        for entry, pattern in self._alias_patterns:
+            if entry.kind in ("action", "custom"):
+                continue
+            result = pattern.sub(
+                lambda _match, canonical=entry.canonical: f" {canonical} ",
+                result,
+            )
+        result = re.sub(r"\s+", " ", result).strip()
+        for index, placeholder in enumerate(placeholders):
+            result = result.replace(f"\x00{index}\x00", placeholder)
+        return prefix + result
+
+    @staticmethod
+    def _compile_alias_pattern(value: str) -> re.Pattern[str]:
+        pattern = re.escape(value)
+        if re.search(r"[A-Za-z0-9]", value):
+            pattern = rf"(?<!\w){pattern}(?!\w)"
+        return re.compile(pattern, re.IGNORECASE)
+
+    def action_for_text(self, text: str, *, allow_partial: bool = False) -> str | None:
+        normalized = normalize_template_text(text.lstrip("/? "))
+        matches = [
+            entry for entry in self._aliases
+            if entry.kind in ("action", "custom")
+            and self._alias_matches(entry.normalized, normalized, allow_partial=allow_partial)
+        ]
+        if not matches:
+            return None
+        matches.sort(
+            key=lambda entry: (
+                entry.normalized in normalized,
+                len(entry.normalized),
+                entry.priority,
+            ),
+            reverse=True,
+        )
+        definition = self.definitions[matches[0].definition_id]
+        return definition.attributes.get("Action", definition.id)
+
+    @staticmethod
+    def _alias_matches(alias: str, text: str, *, allow_partial: bool = False) -> bool:
+        if not alias or not text:
+            return False
+        if re.search(r"[a-z0-9]", alias):
+            contained = bool(re.search(rf"(?<!\w){re.escape(alias)}(?!\w)", text))
+        else:
+            contained = alias in text
+        return contained or _ordered_tokens_match(alias, text) or (
+            allow_partial and alias.startswith(text)
+        )
+
+    def looks_like_command(self, text: str) -> bool:
+        return self.action_for_text(text) is not None
+
+    def complete(self, text: str, locale: str = "en", limit: int = 8) -> list[CompletionCandidate]:
+        raw = text.strip()
+        semantic_prefix = "//" if raw.startswith("//") else "/" if raw.startswith("/") else ""
+        query = raw[len(semantic_prefix):].lstrip() if semantic_prefix else raw
+        normalized = normalize_template_text(query)
+        action_id = self.action_for_text(query, allow_partial=True)
+        canonical_text = self.canonicalize(raw)
+        candidates: list[CompletionCandidate] = []
+
+        if action_id and query:
+            definition = self.definitions.get(action_id)
+            if definition and definition.enabled:
+                candidates.append(CompletionCandidate(
+                    action_id=action_id,
+                    completion=raw,
+                    summary=self._summary_for(action_id, canonical_text, locale),
+                    canonical_text=canonical_text,
+                    score=250 + definition.priority,
+                    locale=locale,
+                    executable=self._has_required_values(canonical_text),
+                ))
+
+        locale_order = (locale, "en") if locale != "en" else ("en",)
+        for example in self.examples:
+            if example.locale not in locale_order:
+                continue
+            score = self._example_score(normalized, normalize_template_text(example.text))
+            if score <= 0:
+                continue
+            completion = semantic_prefix + example.text if semantic_prefix else example.text
+            candidates.append(CompletionCandidate(
+                action_id=example.action_id,
+                completion=completion,
+                summary=example.summary,
+                canonical_text=self.canonicalize(completion),
+                score=score + self.definitions[example.action_id].priority,
+                locale=example.locale,
+                executable="<" not in example.text,
+            ))
+
+        deduplicated: dict[tuple[str, str], CompletionCandidate] = {}
+        for candidate in candidates:
+            key = (candidate.action_id, normalize_template_text(candidate.completion))
+            previous = deduplicated.get(key)
+            if previous is None or candidate.score > previous.score:
+                deduplicated[key] = candidate
+        return sorted(
+            deduplicated.values(),
+            key=lambda candidate: (candidate.score, candidate.action_id),
+            reverse=True,
+        )[:limit]
+
+    @staticmethod
+    def _example_score(query: str, example: str) -> int:
+        if not query:
+            return 80
+        if example.startswith(query):
+            return 150 + min(len(query), 60)
+        query_tokens = query.split()
+        if query_tokens and all(token in example for token in query_tokens):
+            return 100 + len(query_tokens) * 5
+        if query in example or example in query:
+            return 90
+        return 0
+
+    def _summary_for(self, action_id: str, canonical_text: str, locale: str) -> str:
+        definition = self.definitions[action_id]
+        parts = [self.label_for(definition, locale)]
+        normalized = normalize_template_text(canonical_text)
+        for kind in ("target", "condition", "scope", "sort_field", "direction", "group_field", "statistic"):
+            match = next(
+                (
+                    entry for entry in self._aliases
+                    if entry.kind == kind and entry.canonical.casefold() in normalized
+                ),
+                None,
+            )
+            if match:
+                child = self.definitions.get(match.definition_id)
+                if child:
+                    parts.append(self.label_for(child, locale))
+        return " · ".join(dict.fromkeys(parts))
+
+    @staticmethod
+    def _has_required_values(canonical_text: str) -> bool:
+        if re.search(r"<[^>]+>", canonical_text):
+            return False
+        missing_value = re.search(
+            r"(?:larger than|at least|smaller than|at most)(?!\s*\d)|"
+            r"(?:name (?:contains|equals|starts with|ends with|matches)|"
+            r"extension (?:is|in|is not)|content (?:contains|phrase)|"
+            r"owner (?:is|is not)|first|last)\s*$",
+            canonical_text,
+            re.IGNORECASE,
+        )
+        return missing_value is None
+
+    def _write_error_log(self, message: str) -> None:
+        if "pytest" in sys.modules:
+            return
+        try:
+            self.user_path.with_suffix(self.user_path.suffix + ".error.log").write_text(
+                message + "\n",
+                encoding="utf-8",
+            )
+        except OSError:
+            pass

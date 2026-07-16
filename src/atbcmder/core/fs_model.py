@@ -895,6 +895,10 @@ class FileSystemModel(QAbstractTableModel):
             entries.sort(key=lambda entry: (-int(entry.mtime // 86400), entry.name.lower()))
         elif group_by == "type":
             entries.sort(key=lambda entry: (not entry.is_dir, entry.ext, entry.name.lower()))
+        elif group_by == "size":
+            entries.sort(key=lambda entry: (entry.is_dir, entry.size, entry.name.lower()))
+        elif group_by == "directory":
+            entries.sort(key=lambda entry: (entry.rel_dir, entry.name.lower()))
 
         self.beginResetModel()
         self._all_entries = list(entries)
@@ -982,6 +986,36 @@ class FileSystemModel(QAbstractTableModel):
             else:
                 self._selected -= matched_rows
 
+        if self._entries:
+            self.dataChanged.emit(
+                self.index(0, 0),
+                self.index(len(self._entries) - 1, NUM_COLS - 1),
+            )
+        if matched_rows:
+            self._active_row = min(matched_rows)
+            self.cursor_restored.emit(self._active_row)
+        self._emit_selection_changed()
+        return len(matched_rows)
+
+    def invert_paths_selected(
+        self,
+        paths: list[str] | tuple[str, ...],
+        *,
+        target_type: str = "all",
+    ) -> int:
+        normalized_paths = {_path_match_key(path) for path in paths}
+        matched_rows: set[int] = set()
+        for row, entry in enumerate(self._entries):
+            if entry.name == "..":
+                continue
+            if target_type == "files" and entry.is_dir:
+                continue
+            if target_type == "directories" and not entry.is_dir:
+                continue
+            if _path_match_key(entry.path) in normalized_paths:
+                matched_rows.add(row)
+
+        self._selected.symmetric_difference_update(matched_rows)
         if self._entries:
             self.dataChanged.emit(
                 self.index(0, 0),

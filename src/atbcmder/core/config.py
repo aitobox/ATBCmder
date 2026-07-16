@@ -209,6 +209,8 @@ _DEFAULTS: dict[str, Any] = {
     },
     "semantic_filter": {
         "enabled": True,
+        "templates_enabled": True,
+        "completion_limit": 8,
         "ai_enabled": True,
         "provider": "gemini",
         "gemini_model": "gemini-3.1-flash-lite",

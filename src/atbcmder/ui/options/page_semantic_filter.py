@@ -42,13 +42,19 @@ class SemanticFilterPage(BaseOptionsPage):
         self._general_group = QGroupBox(self)
         general_form = QFormLayout(self._general_group)
         self._enabled_check = QCheckBox(self._general_group)
+        self._templates_enabled_check = QCheckBox(self._general_group)
         self._ai_enabled_check = QCheckBox(self._general_group)
+        self._completion_limit_spin = QSpinBox(self._general_group)
+        self._completion_limit_spin.setRange(1, 20)
         self._max_results_spin = QSpinBox(self._general_group)
         self._max_results_spin.setRange(100, 100_000)
         self._max_results_spin.setSingleStep(100)
         self._max_results_label = QLabel(self._general_group)
+        self._completion_limit_label = QLabel(self._general_group)
         general_form.addRow(self._enabled_check)
+        general_form.addRow(self._templates_enabled_check)
         general_form.addRow(self._ai_enabled_check)
+        general_form.addRow(self._completion_limit_label, self._completion_limit_spin)
         general_form.addRow(self._max_results_label, self._max_results_spin)
         layout.addWidget(self._general_group)
 
@@ -93,7 +99,9 @@ class SemanticFilterPage(BaseOptionsPage):
         layout.addStretch()
 
         self._enabled_check.toggled.connect(self.mark_dirty)
+        self._templates_enabled_check.toggled.connect(self.mark_dirty)
         self._ai_enabled_check.toggled.connect(self._on_ai_enabled_changed)
+        self._completion_limit_spin.valueChanged.connect(self.mark_dirty)
         self._max_results_spin.valueChanged.connect(self.mark_dirty)
         self._ai_timeout_spin.valueChanged.connect(self.mark_dirty)
         self._mdfind_timeout_spin.valueChanged.connect(self.mark_dirty)
@@ -106,7 +114,9 @@ class SemanticFilterPage(BaseOptionsPage):
     def retranslate_ui(self) -> None:
         self._general_group.setTitle(tr("Semantic Filter"))
         self._enabled_check.setText(tr("Enable Semantic Filter"))
+        self._templates_enabled_check.setText(tr("Enable command templates"))
         self._ai_enabled_check.setText(tr("Enable AI fallback"))
+        self._completion_limit_label.setText(tr("Completion candidates:"))
         self._max_results_label.setText(tr("Maximum results:"))
         self._provider_group.setTitle(tr("AI Provider"))
         self._provider_label.setText(tr("Provider:"))
@@ -170,6 +180,12 @@ class SemanticFilterPage(BaseOptionsPage):
         self._enabled_check.setChecked(bool(
             self._cfg.get("semantic_filter", "enabled", default=True)
         ))
+        self._templates_enabled_check.setChecked(bool(
+            self._cfg.get("semantic_filter", "templates_enabled", default=True)
+        ))
+        self._completion_limit_spin.setValue(int(
+            self._cfg.get("semantic_filter", "completion_limit", default=8)
+        ))
         self._ai_enabled_check.setChecked(bool(
             self._cfg.get("semantic_filter", "ai_enabled", default=True)
         ))
@@ -196,6 +212,12 @@ class SemanticFilterPage(BaseOptionsPage):
     def save_settings(self) -> None:
         self._capture_provider(self._active_provider)
         self._cfg.set("semantic_filter", "enabled", self._enabled_check.isChecked())
+        self._cfg.set(
+            "semantic_filter", "templates_enabled", self._templates_enabled_check.isChecked()
+        )
+        self._cfg.set(
+            "semantic_filter", "completion_limit", self._completion_limit_spin.value()
+        )
         self._cfg.set("semantic_filter", "ai_enabled", self._ai_enabled_check.isChecked())
         self._cfg.set("semantic_filter", "provider", self._provider_key())
         self._cfg.set("semantic_filter", "max_results", self._max_results_spin.value())

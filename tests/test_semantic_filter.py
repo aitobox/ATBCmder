@@ -87,6 +87,76 @@ def test_gemini_uses_header_key_and_structured_response() -> None:
     assert headers == {"x-goog-api-key": "secret"}
 
 
+def test_openai_compatible_backends_share_chat_completion_client() -> None:
+    settings = AIProviderSettings(
+        provider="github",
+        model="gpt-4.1-mini",
+        api_key="secret",
+        base_url="https://models.github.ai/inference",
+    )
+    client = SemanticAIClient(settings)
+    client._post_json = MagicMock(return_value={
+        "choices": [{"message": {"content": json.dumps({
+            "query": 'kMDItemFSName == "*.pdf"cd'
+        })}}]
+    })
+
+    assert client.translate("PDF files") == 'kMDItemFSName == "*.pdf"cd'
+    url, payload, headers = client._post_json.call_args.args
+    assert url == "https://models.github.ai/inference/chat/completions"
+    assert payload["model"] == "gpt-4.1-mini"
+    assert "response_format" not in payload
+    assert headers == {"Authorization": "Bearer secret"}
+
+
+def test_provider_settings_has_defaults_for_openai_compatible_backends() -> None:
+    class StubConfig:
+        def get(self, _section, option=None, default=None):
+            return "groq" if option == "provider" else default
+
+    settings = AIProviderSettings.from_config(StubConfig())
+
+    assert settings.provider == "groq"
+    assert settings.model == "llama-3.3-70b-versatile"
+    assert settings.base_url == "https://api.groq.com/openai/v1"
+
+
+def test_provider_options_supports_custom_endpoint_and_background_test(qtbot) -> None:
+    from atbcmder.ui.options.page_semantic_filter import SemanticFilterPage
+
+    page = SemanticFilterPage()
+    qtbot.addWidget(page)
+    github_index = page._provider_combo.findData("github")
+    groq_index = page._provider_combo.findData("groq")
+    custom_index = page._provider_combo.findData("custom")
+    assert github_index >= 0
+    assert groq_index >= 0
+    assert custom_index >= 0
+
+    page._provider_combo.setCurrentIndex(github_index)
+    assert page._base_url_edit.text() == "https://models.github.ai/inference"
+    assert page._model_combo.currentText() == "gpt-4.1-mini"
+
+    page._provider_combo.setCurrentIndex(custom_index)
+    page._model_combo.setCurrentText("my-model")
+    page._base_url_edit.setText("https://example.invalid/v1")
+    page._api_key_edit.setText("test-key")
+    with patch(
+        "atbcmder.ui.options.page_semantic_filter.SemanticAIClient.translate",
+        return_value='kMDItemFSName == "*.txt"cd',
+    ):
+        page._test_provider()
+        qtbot.waitUntil(
+            lambda: page._test_result_label.text() == "Model API test succeeded.",
+            timeout=3000,
+        )
+
+    page._provider_combo.setCurrentIndex(groq_index)
+    page._provider_combo.setCurrentIndex(custom_index)
+    assert page._model_combo.currentText() == "my-model"
+    assert page._base_url_edit.text() == "https://example.invalid/v1"
+
+
 def test_mdfind_runner_uses_onlyin_without_shell(tmp_path) -> None:
     process = MagicMock()
     process.returncode = 0

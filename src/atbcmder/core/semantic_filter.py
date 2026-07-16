@@ -284,6 +284,10 @@ class AIProviderSettings:
             "gemini": ("gemini-3.1-flash-lite", "https://generativelanguage.googleapis.com/v1beta"),
             "openai": ("gpt-4.1-mini", "https://api.openai.com/v1"),
             "deepseek": ("deepseek-chat", "https://api.deepseek.com/v1"),
+            "github": ("gpt-4.1-mini", "https://models.github.ai/inference"),
+            "groq": ("llama-3.3-70b-versatile", "https://api.groq.com/openai/v1"),
+            "openrouter": ("deepseek/deepseek-chat", "https://openrouter.ai/api/v1"),
+            "custom": ("", ""),
         }
         default_model, default_url = defaults.get(provider, defaults["gemini"])
         return cls(
@@ -307,10 +311,8 @@ class SemanticAIClient:
         prompt = self._prompt(text)
         if self.settings.provider == "gemini":
             response_text = self._call_gemini(prompt)
-        elif self.settings.provider in ("openai", "deepseek"):
-            response_text = self._call_openai_compatible(prompt)
         else:
-            raise SemanticFilterError(f"Unsupported AI provider: {self.settings.provider}")
+            response_text = self._call_openai_compatible(prompt)
         return self._extract_query(response_text)
 
     @staticmethod
@@ -337,11 +339,15 @@ class SemanticAIClient:
             raise SemanticFilterError("Gemini returned an unexpected response") from exc
 
     def _call_openai_compatible(self, prompt: str) -> str:
-        url = f"{self.settings.base_url.rstrip('/')}/chat/completions"
+        base_url = self.settings.base_url.rstrip("/")
+        url = (
+            base_url
+            if base_url.endswith("/chat/completions")
+            else f"{base_url}/chat/completions"
+        )
         payload = {
             "model": self.settings.model,
             "temperature": 0,
-            "response_format": {"type": "json_object"},
             "messages": [{"role": "user", "content": prompt}],
         }
         data = self._post_json(

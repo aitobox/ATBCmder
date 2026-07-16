@@ -6,6 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QSizePolicy
 from PySide6.QtTest import QTest
 
 from atbcmder.core.fs_model import FileEntry, FileSystemModel, _path_match_key
@@ -17,6 +18,7 @@ from atbcmder.core.semantic_filter import (
     SemanticFilterError,
     SemanticIntent,
     SemanticSearchResult,
+    configured_ai_providers,
     fallback_text_query,
     looks_like_semantic_filter,
 )
@@ -56,6 +58,13 @@ def test_rule_parser_detects_panel_selection_operation() -> None:
     assert intent.target_type == "files"
     assert "kMDItemFSSize > 1000000" in intent.query
     assert 'kMDItemContentType != "public.folder"' in intent.query
+
+
+def test_rule_parser_recognizes_including_subfolders_scope() -> None:
+    intent = RuleBasedSemanticParser().parse("选择大于1MB的文件，包括子文件夹")
+
+    assert intent.operation == "select"
+    assert intent.recursive_scope is True
 
 
 def test_ai_client_extracts_and_rejects_commands() -> None:
@@ -121,6 +130,25 @@ def test_provider_settings_has_defaults_for_openai_compatible_backends() -> None
     assert settings.base_url == "https://api.groq.com/openai/v1"
 
 
+def test_configured_ai_providers_requires_complete_provider_configuration() -> None:
+    class StubConfig:
+        def __init__(self, values):
+            self.values = values
+
+        def get(self, section, option=None, default=None):
+            return self.values.get((section, option), default)
+
+    settings = StubConfig({
+        ("semantic_filter", "openrouter_api_key"): "router-key",
+        ("semantic_filter", "custom_api_key"): "custom-key",
+        ("semantic_filter", "custom_model"): "my-model",
+    })
+    assert configured_ai_providers(settings) == ("openrouter",)
+
+    settings.values[("semantic_filter", "ai_enabled")] = False
+    assert configured_ai_providers(settings) == ()
+
+
 def test_provider_options_supports_custom_endpoint_and_background_test(qtbot) -> None:
     from atbcmder.ui.options.page_semantic_filter import SemanticFilterPage
 
@@ -155,6 +183,103 @@ def test_provider_options_supports_custom_endpoint_and_background_test(qtbot) ->
     page._provider_combo.setCurrentIndex(custom_index)
     assert page._model_combo.currentText() == "my-model"
     assert page._base_url_edit.text() == "https://example.invalid/v1"
+
+
+def test_semantic_input_prompts_for_provider_configuration(qtbot, tmp_path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    window.show()
+    with patch("atbcmder.ui.main_window.configured_ai_providers", return_value=()):
+        window.show_semantic_filter()
+
+    qtbot.waitUntil(
+        lambda: window._provider_setup_prompt is not None
+        and window._provider_setup_prompt.isVisible(),
+        timeout=2000,
+    )
+    assert window._semantic_input_active is False
+    window._provider_setup_prompt.reject()
+    qtbot.waitUntil(lambda: window._provider_setup_prompt is None, timeout=2000)
+
+    with patch("atbcmder.ui.main_window.configured_ai_providers", return_value=()), patch(
+        "atbcmder.ui.main_window.i18n.current_language", return_value="zh_CN"
+    ):
+        window.show_semantic_filter()
+    qtbot.waitUntil(
+        lambda: window._provider_setup_prompt is not None
+        and window._provider_setup_prompt.isVisible(),
+        timeout=2000,
+    )
+    assert "请先配置" in window._provider_setup_prompt.text()
+    window._provider_setup_prompt.reject()
+
+
+def test_command_prompt_sizes_to_active_path(qtbot, tmp_path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    model = window.active_panel.current_model()
+    path = "/tmp"
+    model._path = path
+    window._update_cmd_prompt()
+
+    assert window.cmd_prompt.text() == "/tmp $"
+    assert window.cmd_prompt.toolTip() == path
+    assert window.cmd_prompt.width() == window.cmd_prompt.fontMetrics().horizontalAdvance(
+        window.cmd_prompt.text()
+    )
+    assert window.cmd_prompt.width() <= 800
+    assert window.cmd_edit.minimumWidth() == 360
+    assert window.cmd_prompt.sizePolicy().horizontalPolicy() == QSizePolicy.Policy.Fixed
+    assert window.cmd_prompt.sizePolicy().verticalPolicy() == QSizePolicy.Policy.Fixed
+    assert window.cmd_edit.sizePolicy().verticalPolicy() == QSizePolicy.Policy.Fixed
+
+
+def test_command_prompt_elides_long_paths_and_keeps_input_adjacent(qtbot, tmp_path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    window.resize(1440, 900)
+    window.show()
+    model = window.active_panel.current_model()
+    path = "/Volumes/Project/" + ("very-long-directory-name/" * 80)
+    model._path = path
+    window._update_cmd_prompt()
+    qtbot.wait(10)
+
+    assert window.cmd_prompt.width() == 800
+    assert window.cmd_prompt.text().startswith("…")
+    assert path not in window.cmd_prompt.text()
+    assert window.cmd_edit.x() == (
+        window.cmd_prompt.x()
+        + window.cmd_prompt.width()
+        + window.cmd_line_layout.spacing()
+    )
 
 
 def test_mdfind_runner_uses_onlyin_without_shell(tmp_path) -> None:
@@ -250,6 +375,8 @@ def test_main_window_applies_result_and_escape_restores(qtbot, tmp_path) -> None
         def value(section, option=None, default=None):
             if option and "path" in option:
                 return str(tmp_path)
+            if option and option.endswith("_api_key"):
+                return "test-key"
             return default
 
         config_get.side_effect = value
@@ -261,7 +388,10 @@ def test_main_window_applies_result_and_escape_restores(qtbot, tmp_path) -> None
         timeout=5000,
     )
     view = window.active_panel.current_view()
-    QTest.keyClick(view, Qt.Key.Key_F, Qt.KeyboardModifier.MetaModifier)
+    with patch(
+        "atbcmder.ui.main_window.configured_ai_providers", return_value=("gemini",)
+    ):
+        QTest.keyClick(view, Qt.Key.Key_F, Qt.KeyboardModifier.MetaModifier)
     assert window._semantic_input_active is True
     assert window.cmd_edit.text() == ""
     window.exit_semantic_filter()
@@ -316,3 +446,140 @@ def test_main_window_applies_result_and_escape_restores(qtbot, tmp_path) -> None
 
     assert model.is_semantic_results is False
     assert [entry.path for entry in model.selected_entries()] == [str(match)]
+
+
+def test_recursive_semantic_command_loads_flat_view_before_starting_worker(qtbot, tmp_path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    nested_dir = tmp_path / "nested"
+    nested_dir.mkdir()
+    (tmp_path / "direct.txt").write_text("direct", encoding="utf-8")
+    (nested_dir / "nested.txt").write_text("nested", encoding="utf-8")
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    model = window.active_panel.current_model()
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+
+    class SignalStub:
+        def connect(self, _callback) -> None:
+            pass
+
+    class FakeWorker:
+        instances: list["FakeWorker"] = []
+
+        def __init__(self, *_args, **_kwargs) -> None:
+            self.search_completed = SignalStub()
+            self.search_failed = SignalStub()
+            self.finished = SignalStub()
+            self.started = False
+            self.instances.append(self)
+
+        def isRunning(self) -> bool:
+            return False
+
+        def requestInterruption(self) -> None:
+            pass
+
+        def start(self) -> None:
+            self.started = True
+
+        def deleteLater(self) -> None:
+            pass
+
+    with patch("atbcmder.ui.main_window.SemanticSearchWorker", FakeWorker):
+        window._run_semantic_filter("select files including subfolders")
+        assert model.flat_view is True
+        assert FakeWorker.instances == []
+        qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+        qtbot.waitUntil(lambda: bool(FakeWorker.instances), timeout=2000)
+
+    assert FakeWorker.instances[0].started is True
+    assert any(entry.path == str(nested_dir / "nested.txt") for entry in model.entries)
+    window._semantic_worker = None
+    window._semantic_workers.clear()
+
+
+def test_recursive_search_results_apply_to_flat_view_entries(qtbot, tmp_path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    nested_dir = tmp_path / "nested"
+    nested_dir.mkdir()
+    direct = tmp_path / "direct.txt"
+    nested = nested_dir / "nested.txt"
+    direct.write_text("direct", encoding="utf-8")
+    nested.write_text("nested", encoding="utf-8")
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    model = window.active_panel.current_model()
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+    model.set_flat_view(True)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+
+    selection_worker = MagicMock()
+    window._semantic_worker = selection_worker
+    selection_result = SemanticSearchResult(
+        SemanticIntent(
+            "select files including subfolders",
+            "select files including subfolders",
+            "query",
+            operation="select",
+            target_type="files",
+            recursive_scope=True,
+        ),
+        "query",
+        (str(direct), str(nested)),
+        False,
+    )
+    window._on_semantic_search_completed(
+        selection_worker,
+        window.active_panel,
+        model,
+        model.current_path,
+        selection_result,
+    )
+
+    assert {entry.path for entry in model.selected_entries()} == {str(direct), str(nested)}
+
+    filter_worker = MagicMock()
+    window._semantic_worker = filter_worker
+    filter_result = SemanticSearchResult(
+        SemanticIntent(
+            "show files including subfolders",
+            "show files including subfolders",
+            "query",
+            recursive_scope=True,
+        ),
+        "query",
+        (str(nested),),
+        False,
+    )
+    window._on_semantic_search_completed(
+        filter_worker,
+        window.active_panel,
+        model,
+        model.current_path,
+        filter_result,
+    )
+
+    assert model.is_semantic_results is True
+    assert [entry.path for entry in model.entries] == [str(nested)]
+    model.exit_semantic_results()
+    assert model.flat_view is True
+    assert any(entry.path == str(direct) for entry in model.entries)
+    assert any(entry.path == str(nested) for entry in model.entries)

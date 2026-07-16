@@ -6,8 +6,9 @@ import time
 from pathlib import Path
 from unittest.mock import patch
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QDialog
 
 from atbcmder.core.semantic_filter import RuleBasedSemanticParser
 from atbcmder.core.semantic_templates import SemanticTemplateCatalog
@@ -45,6 +46,45 @@ def test_catalog_matches_non_contiguous_translation_and_protects_slots() -> None
         candidate.completion == "select files larger than" and not candidate.executable
         for candidate in incomplete
     )
+
+
+def test_catalog_exposes_localized_help_command_and_examples() -> None:
+    catalog = SemanticTemplateCatalog(watch=False)
+
+    assert catalog.action_for_text("/help") == "help.show"
+    candidates = catalog.complete("/h", "zh_CN")
+    assert any(
+        candidate.action_id == "help.show" and candidate.completion == "/help"
+        for candidate in candidates
+    )
+    chinese_entries = catalog.help_entries("zh_CN")
+    assert ("/选择所有文件", "选择 · 文件 · 当前目录") in chinese_entries
+    assert (
+        "/请选择所有大于1MB的文件，包括子文件夹",
+        "选择 · 大文件 · 包括子文件夹",
+    ) in chinese_entries
+    assert ("/请找出所有的图片文件", "筛选 · 图片文件") in chinese_entries
+    assert ("/请选中所有的音频文件", "选择 · 音频文件") in chinese_entries
+    assert all(command.startswith("/") for command, _summary in chinese_entries)
+
+
+def test_localized_human_help_examples_are_available_and_executable() -> None:
+    catalog = SemanticTemplateCatalog(watch=False)
+    canonical = "select files larger than 1MB recursive"
+    recursive_examples = [
+        example for example in catalog.examples if example.canonical == canonical
+    ]
+
+    assert {example.locale for example in recursive_examples} == set(catalog.locales)
+    for example in recursive_examples:
+        command = f"/{example.text}"
+        intent = RuleBasedSemanticParser().parse(catalog.canonicalize(command))
+        candidates = catalog.complete(command, example.locale)
+        assert catalog.action_for_text(command) == "selection.replace"
+        assert intent.operation == "select"
+        assert intent.recursive_scope is True
+        assert "kMDItemFSSize > 1000000" in intent.query
+        assert any(candidate.summary for candidate in candidates)
 
 
 def test_user_overrides_disable_alias_and_custom_command(tmp_path: Path) -> None:
@@ -111,13 +151,18 @@ def test_command_line_keyboard_completion(qtbot, tmp_path: Path) -> None:
         def value(section, option=None, default=None):
             if option and "path" in option:
                 return str(tmp_path)
+            if option and option.endswith("_api_key"):
+                return "test-key"
             return default
 
         config_get.side_effect = value
         window = MainWindow()
     qtbot.addWidget(window)
     window.show()
-    window.show_semantic_filter()
+    with patch(
+        "atbcmder.ui.main_window.configured_ai_providers", return_value=("gemini",)
+    ):
+        window.show_semantic_filter()
 
     QTest.keyClicks(window.cmd_edit, "select files larger than 1MB")
     qtbot.waitUntil(window._semantic_completion.isVisible, timeout=2000)
@@ -128,21 +173,26 @@ def test_command_line_keyboard_completion(qtbot, tmp_path: Path) -> None:
     assert window._semantic_candidate.action_id == "selection.replace"
 
 
-def test_chinese_selection_command_routes_canonical_query(qtbot, tmp_path: Path) -> None:
+def test_humanized_selection_command_routes_canonical_query(qtbot, tmp_path: Path) -> None:
     from atbcmder.ui.main_window import MainWindow
 
     with patch("atbcmder.core.config.Config.get") as config_get:
         def value(section, option=None, default=None):
             if option and "path" in option:
                 return str(tmp_path)
+            if option and option.endswith("_api_key"):
+                return "test-key"
             return default
 
         config_get.side_effect = value
         window = MainWindow()
     qtbot.addWidget(window)
     window.show()
-    window.show_semantic_filter()
-    window.cmd_edit.setText("请选择所有大于1MB的文件")
+    with patch(
+        "atbcmder.ui.main_window.configured_ai_providers", return_value=("gemini",)
+    ):
+        window.show_semantic_filter()
+    window.cmd_edit.setText("请选择所有大于1MB的文件，包括子文件夹")
 
     with patch.object(window, "_run_semantic_filter") as run_filter:
         QTest.keyClick(window.cmd_edit, Qt.Key.Key_Return)
@@ -150,8 +200,9 @@ def test_chinese_selection_command_routes_canonical_query(qtbot, tmp_path: Path)
     run_filter.assert_called_once()
     canonical = run_filter.call_args.args[0]
     intent = RuleBasedSemanticParser().parse(canonical)
-    assert canonical == "select 所有 larger than 1MB的 files"
+    assert canonical == "select files larger than 1MB recursive"
     assert intent.operation == "select"
+    assert intent.recursive_scope is True
     assert "kMDItemFSSize > 1000000" in intent.query
 
 
@@ -181,3 +232,63 @@ def test_local_template_actions_update_panel(qtbot, tmp_path: Path) -> None:
     assert window._run_local_semantic_action("sort.apply", "sort size descending")
     assert model._sort_col == 2
     assert model._sort_order == Qt.SortOrder.DescendingOrder
+
+
+def test_help_command_opens_dialog_and_keeps_file_panel(qtbot, tmp_path: Path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.ui.semantic_help_dialog import SemanticHelpDialog
+
+    sample = tmp_path / "sample.txt"
+    sample.write_text("sample", encoding="utf-8")
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    model = window.active_panel.current_model()
+    qtbot.waitUntil(lambda: any(entry.path == str(sample) for entry in model.entries), timeout=5000)
+
+    window.show()
+    window.cmd_edit.setText("/help")
+    selected_commands: list[str] = []
+
+    def accept_first_command() -> None:
+        dialog = QApplication.activeModalWidget()
+        assert isinstance(dialog, SemanticHelpDialog)
+        tree = dialog.command_tree
+        assert tree.topLevelItemCount() > 0
+        tree.setCurrentItem(tree.topLevelItem(0))
+        selected_commands.append(dialog.selected_command())
+        QTest.keyClick(tree, Qt.Key.Key_Return)
+
+    QTimer.singleShot(0, accept_first_command)
+    with patch.object(window, "_run_semantic_filter") as run_filter:
+        window._execute_cmd()
+
+    run_filter.assert_not_called()
+    assert model.is_semantic_results is False
+    assert any(entry.path == str(sample) for entry in model.entries)
+    assert window._semantic_input_active is True
+    assert window.cmd_edit.text() == selected_commands[0]
+    assert window.cmd_edit.hasFocus()
+
+
+def test_semantic_help_dialog_accepts_mouse_double_click_signal(qtbot) -> None:
+    from atbcmder.ui.semantic_help_dialog import SemanticHelpDialog
+
+    dialog = SemanticHelpDialog([
+        ("/select all files", "Select · Files"),
+        ("/show images", "Filter · Images"),
+    ])
+    qtbot.addWidget(dialog)
+    dialog.show()
+    tree = dialog.command_tree
+    item = tree.topLevelItem(1)
+    tree.itemDoubleClicked.emit(item, 0)
+
+    assert dialog.result() == QDialog.DialogCode.Accepted
+    assert dialog.selected_command() == "/show images"

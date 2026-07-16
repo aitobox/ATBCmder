@@ -23,6 +23,35 @@ class SemanticFilterError(RuntimeError):
     pass
 
 
+_AI_PROVIDER_DEFAULTS = {
+    "gemini": ("gemini-3.1-flash-lite", "https://generativelanguage.googleapis.com/v1beta"),
+    "openai": ("gpt-4.1-mini", "https://api.openai.com/v1"),
+    "deepseek": ("deepseek-chat", "https://api.deepseek.com/v1"),
+    "github": ("gpt-4.1-mini", "https://models.github.ai/inference"),
+    "groq": ("llama-3.3-70b-versatile", "https://api.groq.com/openai/v1"),
+    "openrouter": ("deepseek/deepseek-chat", "https://openrouter.ai/api/v1"),
+    "custom": ("", ""),
+}
+
+
+def configured_ai_providers(config: Config | None = None) -> tuple[str, ...]:
+    cfg = config or Config()
+    if not cfg.get("semantic_filter", "ai_enabled", default=True):
+        return ()
+    configured: list[str] = []
+    for provider, (default_model, default_url) in _AI_PROVIDER_DEFAULTS.items():
+        api_key = os.environ.get(f"ATBCMDER_{provider.upper()}_API_KEY", "") or str(
+            cfg.get("semantic_filter", f"{provider}_api_key", default="")
+        )
+        model = str(cfg.get("semantic_filter", f"{provider}_model", default=default_model))
+        base_url = str(
+            cfg.get("semantic_filter", f"{provider}_base_url", default=default_url)
+        )
+        if api_key.strip() and model.strip() and base_url.strip():
+            configured.append(provider)
+    return tuple(configured)
+
+
 @dataclass(frozen=True)
 class SemanticIntent:
     original_text: str
@@ -127,7 +156,8 @@ class RuleBasedSemanticParser:
             operation = "filter"
 
         recursive_scope = bool(re.search(
-            r"(?:\brecursive\b|including subdirectories|递归|包含子目录|遞迴|包含子目錄)",
+            r"(?:\brecursive\b|including subdirectories|including subfolders|"
+            r"递归|包含子目录|包括子目录|包括子文件夹|遞迴|包含子目錄|包括子目錄|包括子資料夾)",
             value,
             re.IGNORECASE,
         ))
@@ -280,16 +310,9 @@ class AIProviderSettings:
         api_key = os.environ.get(env_name, "") or str(
             cfg.get("semantic_filter", f"{provider}_api_key", default="")
         )
-        defaults = {
-            "gemini": ("gemini-3.1-flash-lite", "https://generativelanguage.googleapis.com/v1beta"),
-            "openai": ("gpt-4.1-mini", "https://api.openai.com/v1"),
-            "deepseek": ("deepseek-chat", "https://api.deepseek.com/v1"),
-            "github": ("gpt-4.1-mini", "https://models.github.ai/inference"),
-            "groq": ("llama-3.3-70b-versatile", "https://api.groq.com/openai/v1"),
-            "openrouter": ("deepseek/deepseek-chat", "https://openrouter.ai/api/v1"),
-            "custom": ("", ""),
-        }
-        default_model, default_url = defaults.get(provider, defaults["gemini"])
+        default_model, default_url = _AI_PROVIDER_DEFAULTS.get(
+            provider, _AI_PROVIDER_DEFAULTS["gemini"]
+        )
         return cls(
             provider=provider,
             model=str(cfg.get("semantic_filter", f"{provider}_model", default=default_model)),

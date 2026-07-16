@@ -63,6 +63,7 @@ class _ExampleEntry:
     locale: str
     text: str
     summary: str
+    canonical: str = ""
 
 
 def normalize_template_text(value: str) -> str:
@@ -221,6 +222,7 @@ class SemanticTemplateCatalog(QObject):
                 locale=node.get("Locale", "en"),
                 text=node.get("Text", ""),
                 summary=node.get("Summary", ""),
+                canonical=node.get("Canonical", ""),
             )
             for node in root.findall("./Examples/Example")
             if node.get("Action") and node.get("Text")
@@ -424,6 +426,10 @@ class SemanticTemplateCatalog(QObject):
         elif value.startswith("?"):
             prefix, value = "?", value[1:].lstrip()
 
+        example = self._example_for_text(value)
+        if example is not None:
+            return prefix + example.canonical
+
         placeholders: list[str] = []
 
         def protect_placeholder(match: re.Match[str]) -> str:
@@ -452,6 +458,20 @@ class SemanticTemplateCatalog(QObject):
             result = result.replace(f"\x00{index}\x00", placeholder)
         return prefix + result
 
+    def _example_for_text(self, text: str) -> _ExampleEntry | None:
+        normalized = normalize_template_text(text)
+        if not normalized:
+            return None
+        return next(
+            (
+                example
+                for example in self.examples
+                if example.canonical
+                and normalize_template_text(example.text) == normalized
+            ),
+            None,
+        )
+
     @staticmethod
     def _compile_alias_pattern(value: str) -> re.Pattern[str]:
         pattern = re.escape(value)
@@ -461,6 +481,9 @@ class SemanticTemplateCatalog(QObject):
 
     def action_for_text(self, text: str, *, allow_partial: bool = False) -> str | None:
         normalized = normalize_template_text(text.lstrip("/? "))
+        example = self._example_for_text(normalized)
+        if example is not None:
+            return example.action_id
         matches = [
             entry for entry in self._aliases
             if entry.kind in ("action", "custom")
@@ -494,6 +517,26 @@ class SemanticTemplateCatalog(QObject):
     def looks_like_command(self, text: str) -> bool:
         return self.action_for_text(text) is not None
 
+    def help_entries(self, locale: str) -> list[tuple[str, str]]:
+        examples = [
+            example for example in self.examples
+            if example.locale == locale and example.action_id != "help.show"
+        ]
+        if not examples and locale != "en":
+            examples = [
+                example for example in self.examples
+                if example.locale == "en" and example.action_id != "help.show"
+            ]
+        return [
+            (
+                example.text if example.text.startswith("/") else f"/{example.text}",
+                example.summary or self._summary_for(
+                    example.action_id, example.canonical or example.text, locale
+                ),
+            )
+            for example in examples
+        ]
+
     def complete(self, text: str, locale: str = "en", limit: int = 8) -> list[CompletionCandidate]:
         raw = text.strip()
         semantic_prefix = "//" if raw.startswith("//") else "/" if raw.startswith("/") else ""
@@ -506,9 +549,10 @@ class SemanticTemplateCatalog(QObject):
         if action_id and query:
             definition = self.definitions.get(action_id)
             if definition and definition.enabled:
+                completion = "/help" if action_id == "help.show" else raw
                 candidates.append(CompletionCandidate(
                     action_id=action_id,
-                    completion=raw,
+                    completion=completion,
                     summary=self._summary_for(action_id, canonical_text, locale),
                     canonical_text=canonical_text,
                     score=250 + definition.priority,
@@ -527,7 +571,9 @@ class SemanticTemplateCatalog(QObject):
             candidates.append(CompletionCandidate(
                 action_id=example.action_id,
                 completion=completion,
-                summary=example.summary,
+                summary=example.summary or self._summary_for(
+                    example.action_id, example.canonical or example.text, locale
+                ),
                 canonical_text=self.canonicalize(completion),
                 score=score + self.definitions[example.action_id].priority,
                 locale=example.locale,

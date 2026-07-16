@@ -45,11 +45,13 @@ from ..core.semantic_filter import (
     RuleBasedSemanticParser,
     SemanticSearchResult,
     SemanticSearchWorker,
+    configured_ai_providers,
     looks_like_semantic_filter,
 )
 from ..core.semantic_templates import CompletionCandidate, SemanticTemplateCatalog
 from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
+from .semantic_help_dialog import SemanticHelpDialog
 from .utils import get_action_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog
 from .viewer import ViewerDialog
@@ -114,6 +116,9 @@ class MainWindow(QMainWindow):
     ATBCmder main window containing menus, dual panels,
     command line executor, and function keys bar.
     """
+
+    _COMMAND_PROMPT_MAX_WIDTH = 800
+
     def __init__(self) -> None:
         super().__init__()
         self.setUnifiedTitleAndToolBarOnMac(True)
@@ -186,9 +191,17 @@ class MainWindow(QMainWindow):
 
         # Command line shell executor
         self.cmd_line_layout = QHBoxLayout()
+        self.cmd_line_layout.setSpacing(4)
         self.cmd_prompt = QLabel(self)
         self.cmd_prompt.setStyleSheet("QLabel { font-weight: bold; color: #555; }")
+        self.cmd_prompt.setSizePolicy(
+            QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
+        )
         self.cmd_edit = SemanticCommandEdit(self)
+        self.cmd_edit.setMinimumWidth(360)
+        self.cmd_edit.setSizePolicy(
+            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
+        )
         self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
         self.cmd_edit.returnPressed.connect(self._execute_cmd)
         self.cmd_edit.escape_pressed.connect(self._on_semantic_escape)
@@ -198,15 +211,19 @@ class MainWindow(QMainWindow):
         self._semantic_templates = SemanticTemplateCatalog(self)
         self._semantic_completion = SemanticCompletionPopup(self.cmd_edit)
         self._semantic_candidate: CompletionCandidate | None = None
+        self._provider_setup_prompt: QMessageBox | None = None
         self._semantic_input_active = False
         self._semantic_worker: SemanticSearchWorker | None = None
         self._semantic_workers: set[SemanticSearchWorker] = set()
         self._semantic_worker_panel: FilePanel | None = None
         self._semantic_worker_model: FileSystemModel | None = None
         self._semantic_path_column_hidden: dict[FilePanel, bool] = {}
+        self._pending_recursive_semantic: tuple[
+            str, FilePanel, FileSystemModel, str
+        ] | None = None
 
         self.cmd_line_layout.addWidget(self.cmd_prompt)
-        self.cmd_line_layout.addWidget(self.cmd_edit)
+        self.cmd_line_layout.addWidget(self.cmd_edit, 1)
 
         # Bottom function keys layout
         self.fkeys_layout = QHBoxLayout()
@@ -465,12 +482,25 @@ class MainWindow(QMainWindow):
         if self.active_panel and self.active_panel.current_model():
             model = self.active_panel.current_model()
             path = model.current_path
-            # Shorten command prompt if path is too long
-            short_path = path if len(path) < 40 else "..." + path[-37:]
-            if model.is_semantic_results:
-                self.cmd_prompt.setText(tr("[Semantic] %s $") % short_path)
+            prompt_format = (
+                tr("[Semantic] %s $") if model.is_semantic_results else tr("%s $")
+            )
+            prefix, suffix = prompt_format.split("%s", maxsplit=1)
+            metrics = self.cmd_prompt.fontMetrics()
+            full_width = metrics.horizontalAdvance(prefix + path + suffix)
+            prompt_width = min(self._COMMAND_PROMPT_MAX_WIDTH, max(1, full_width))
+            if full_width <= self._COMMAND_PROMPT_MAX_WIDTH:
+                display_path = path
             else:
-                self.cmd_prompt.setText(tr("%s $") % short_path)
+                path_width = max(
+                    1, prompt_width - metrics.horizontalAdvance(prefix + suffix)
+                )
+                display_path = metrics.elidedText(
+                    path, Qt.TextElideMode.ElideLeft, path_width
+                )
+            self.cmd_prompt.setFixedWidth(prompt_width)
+            self.cmd_prompt.setText(prefix + display_path + suffix)
+            self.cmd_prompt.setToolTip(path)
 
     def _opposite_panel(self) -> FilePanel:
         return self.right_panel if self.active_panel == self.left_panel else self.left_panel
@@ -4108,12 +4138,68 @@ originally written in Pascal (Lazarus/FPC).</p>
         if not self._cfg.get("semantic_filter", "enabled", default=True):
             self.statusBar().showMessage(tr("Semantic Filter is disabled in Preferences"), 4000)
             return
+        if not configured_ai_providers(self._cfg):
+            self._show_ai_provider_setup_prompt()
+            return
         self._semantic_input_active = True
         self.cmd_edit.setPlaceholderText(tr("Describe files to find..."))
         self.cmd_edit.setText(initial_text)
         self.cmd_edit.setFocus()
         self.cmd_edit.setCursorPosition(len(initial_text))
         self.statusBar().showMessage(tr("Semantic Filter"), 2000)
+
+    def _show_ai_provider_setup_prompt(self) -> None:
+        prompt = self._provider_setup_prompt
+        if prompt is not None and prompt.isVisible():
+            prompt.raise_()
+            prompt.activateWindow()
+            return
+        language = i18n.current_language()
+        if language == "zh_CN":
+            title = "配置 AI Provider"
+            text = "请先配置可用的 AI Provider，再使用语义过滤。"
+            details = "请到首选项中填写 API Key、模型名称和 API Base URL。"
+            configure_label = "打开首选项"
+            cancel_label = "取消"
+        elif language == "zh_TW":
+            title = "設定 AI Provider"
+            text = "請先設定可用的 AI Provider，再使用語義篩選。"
+            details = "請到偏好設定中填寫 API Key、模型名稱和 API Base URL。"
+            configure_label = "開啟偏好設定"
+            cancel_label = "取消"
+        else:
+            title = tr("AI Provider") or "AI Provider"
+            text = (
+                tr("Configure an AI provider before using Semantic Filter.")
+                or "Configure an AI provider before using Semantic Filter."
+            )
+            details = (
+                tr("Set an API key, model, and API base URL in Preferences.")
+                or "Set an API key, model, and API base URL in Preferences."
+            )
+            configure_label = tr("Open Preferences") or "Open Preferences"
+            cancel_label = tr("Cancel") or "Cancel"
+        prompt = QMessageBox(self)
+        prompt.setWindowTitle(title)
+        prompt.setIcon(QMessageBox.Icon.Information)
+        prompt.setText(text)
+        prompt.setInformativeText(details)
+        configure_button = prompt.addButton(
+            configure_label,
+            QMessageBox.ButtonRole.ActionRole,
+        )
+        prompt.addButton(cancel_label, QMessageBox.ButtonRole.RejectRole)
+        configure_button.clicked.connect(self._open_semantic_provider_preferences)
+        prompt.finished.connect(lambda _result: setattr(self, "_provider_setup_prompt", None))
+        self._provider_setup_prompt = prompt
+        prompt.open()
+
+    def _open_semantic_provider_preferences(self) -> None:
+        dlg = OptionsDialog(self)
+        dlg._switch_to_page("Semantic Filter")
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self.left_panel.current_model().refresh()
+            self.right_panel.current_model().refresh()
 
     def _on_semantic_escape(self) -> None:
         if self._semantic_completion.close_popup():
@@ -4150,6 +4236,7 @@ originally written in Pascal (Lazarus/FPC).</p>
         worker = self._semantic_worker
         if worker and worker.isRunning():
             worker.requestInterruption()
+        self._pending_recursive_semantic = None
         self._semantic_worker = None
         self._semantic_worker_panel = None
         self._semantic_worker_model = None
@@ -4186,9 +4273,28 @@ originally written in Pascal (Lazarus/FPC).</p>
             )
             return
 
+        self._pending_recursive_semantic = None
         current = self._semantic_worker
         if current and current.isRunning():
             current.requestInterruption()
+        self._semantic_worker = None
+        self._semantic_worker_panel = None
+        self._semantic_worker_model = None
+
+        intent = RuleBasedSemanticParser().parse(text)
+        if intent.recursive_scope and not intent.global_scope:
+            if model.is_semantic_results:
+                model.exit_semantic_results()
+            if not model.flat_view or model.is_loading:
+                self._pending_recursive_semantic = (
+                    text, panel, model, model.current_path
+                )
+                if not model.flat_view:
+                    model.set_flat_view(True)
+                self.statusBar().showMessage(tr("Building Flat View..."))
+                QTimer.singleShot(0, self._run_pending_recursive_semantic)
+                return
+
         worker = SemanticSearchWorker(text, model.current_path, self._cfg, self)
         scope = model.current_path
         self._semantic_worker = worker
@@ -4208,6 +4314,20 @@ originally written in Pascal (Lazarus/FPC).</p>
         self.statusBar().showMessage(tr("Searching with Spotlight..."))
         worker.start()
 
+    def _run_pending_recursive_semantic(self) -> None:
+        pending = self._pending_recursive_semantic
+        if pending is None:
+            return
+        text, panel, model, scope = pending
+        if panel is not self.active_panel or model.current_path != scope:
+            self._pending_recursive_semantic = None
+            return
+        if model.is_loading:
+            QTimer.singleShot(50, self._run_pending_recursive_semantic)
+            return
+        self._pending_recursive_semantic = None
+        self._run_semantic_filter(text)
+
     def _run_local_semantic_action(self, action_id: str, canonical: str) -> bool:
         panel = self.active_panel
         model = panel.current_model() if panel else None
@@ -4219,6 +4339,19 @@ originally written in Pascal (Lazarus/FPC).</p>
             model.set_filter("")
             panel.path_edit.setText(model.current_path)
             message = tr("Filter cleared") if restored else tr("No filter is active")
+        elif action_id == "help.show":
+            locale = i18n.current_language()
+            dialog = SemanticHelpDialog(
+                self._semantic_templates.help_entries(locale), self
+            )
+            if dialog.exec() == QDialog.DialogCode.Accepted:
+                command = dialog.selected_command()
+                if command:
+                    self._semantic_input_active = True
+                    self.cmd_edit.setText(command)
+                    self.cmd_edit.setCursorPosition(len(command))
+                    self.cmd_edit.setFocus()
+            return True
         elif action_id == "selection.all_visible":
             model.select_all()
             message = tr("Selected %d visible items") % len(model.selected_entries())
@@ -4427,17 +4560,24 @@ originally written in Pascal (Lazarus/FPC).</p>
         templates_enabled = self._cfg.get(
             "semantic_filter", "templates_enabled", default=True
         )
+        template_action_id = (
+            self._semantic_templates.action_for_text(cmd) if templates_enabled else None
+        )
+        if template_action_id == "help.show" and cmd.casefold() != "/help":
+            template_action_id = None
         if semantic_enabled and (
             self._semantic_input_active
             or looks_like_semantic_filter(cmd)
-            or (templates_enabled and self._semantic_templates.looks_like_command(cmd))
+            or template_action_id is not None
         ):
             action_id = (
                 self._semantic_candidate.action_id
                 if self._semantic_candidate is not None
-                else self._semantic_templates.action_for_text(cmd)
+                else template_action_id
             )
             canonical = self._semantic_templates.canonicalize(cmd) if templates_enabled else cmd
+            if action_id == "help.show" and cmd.casefold() != "/help":
+                action_id = None
             if action_id and self._run_local_semantic_action(action_id, canonical):
                 return
             self._semantic_completion.hide()

@@ -77,6 +77,9 @@
     <Action Id="stats.calculate" Canonical="calculate statistics" LabelSource="Calculate statistics" Priority="80">
       <Alias>statistics</Alias><Alias>calculate</Alias><Alias>count</Alias><Alias Locale="zh_CN">统计</Alias><Alias Locale="zh_CN">计算</Alias><Alias Locale="zh_CN">计数</Alias><Alias Locale="zh_TW">統計</Alias><Alias Locale="zh_TW">計算</Alias>
     </Action>
+    <Action Id="help.show" Canonical="help" LabelSource="Help index" Priority="120">
+      <Alias>help</Alias><Alias Locale="zh_CN">帮助</Alias><Alias Locale="zh_TW">說明</Alias>
+    </Action>
   </Actions>
 
   <Targets>
@@ -142,7 +145,7 @@
 
   <Scopes>
     <Scope Id="scope.current" Canonical="current directory" LabelSource="Current directory"><Alias Locale="zh_CN">当前目录</Alias><Alias Locale="zh_TW">目前目錄</Alias></Scope>
-    <Scope Id="scope.recursive" Canonical="recursive" LabelSource="Compare subdirectories"><Alias>including subdirectories</Alias><Alias Locale="zh_CN">递归</Alias><Alias Locale="zh_CN">包含子目录</Alias><Alias Locale="zh_TW">遞迴</Alias><Alias Locale="zh_TW">包含子目錄</Alias></Scope>
+    <Scope Id="scope.recursive" Canonical="recursive" LabelSource="Compare subdirectories"><Alias>including subdirectories</Alias><Alias>including subfolders</Alias><Alias Locale="zh_CN">递归</Alias><Alias Locale="zh_CN">包含子目录</Alias><Alias Locale="zh_CN">包括子目录</Alias><Alias Locale="zh_CN">包括子文件夹</Alias><Alias Locale="zh_TW">遞迴</Alias><Alias Locale="zh_TW">包含子目錄</Alias><Alias Locale="zh_TW">包括子目錄</Alias><Alias Locale="zh_TW">包括子資料夾</Alias></Scope>
     <Scope Id="scope.visible" Canonical="visible items" LabelSource="Visible items"><Alias Locale="zh_CN">可见项目</Alias><Alias Locale="zh_TW">可見項目</Alias></Scope>
     <Scope Id="scope.selected" Canonical="selected items" LabelSource="Selected items"><Alias Locale="zh_CN">已选项目</Alias><Alias Locale="zh_TW">已選項目</Alias></Scope>
     <Scope Id="scope.results" Canonical="current results" LabelSource="Search results"><Alias Locale="zh_CN">当前结果</Alias><Alias Locale="zh_TW">目前結果</Alias></Scope>
@@ -191,14 +194,131 @@
     <Example Action="sort.apply" Locale="en" Text="sort by size descending" Summary="Sort · Size · Descending"/>
     <Example Action="group.apply" Locale="en" Text="group by extension" Summary="Group · Extension"/>
     <Example Action="stats.calculate" Locale="en" Text="calculate total size of selected items" Summary="Statistics · Selected · Total size"/>
+    <Example Action="help.show" Locale="en" Text="help" Summary="List semantic command examples"/>
     <Example Action="selection.replace" Locale="zh_CN" Text="选择所有文件" Summary="选择 · 文件 · 当前目录"/>
     <Example Action="selection.replace" Locale="zh_CN" Text="请选择所有大于 &lt;大小&gt; 的文件" Summary="选择 · 文件 · 大小 &gt; 数值"/>
     <Example Action="filter.show" Locale="zh_CN" Text="只显示今天修改的文件" Summary="显示 · 文件 · 今天修改"/>
     <Example Action="filter.exclude" Locale="zh_CN" Text="隐藏所有隐藏文件" Summary="隐藏 · 隐藏文件"/>
+    <Example Action="filter.clear" Locale="zh_CN" Text="清除过滤" Summary="清除 · 过滤"/>
+    <Example Action="selection.add" Locale="zh_CN" Text="追加选择匹配文件" Summary="追加选择 · 文件"/>
+    <Example Action="selection.remove" Locale="zh_CN" Text="取消选择匹配文件" Summary="取消选择 · 文件"/>
+    <Example Action="selection.invert" Locale="zh_CN" Text="反选匹配文件" Summary="反选 · 文件"/>
+    <Example Action="selection.all_visible" Locale="zh_CN" Text="全选当前结果" Summary="全选 · 可见项目"/>
+    <Example Action="selection.clear" Locale="zh_CN" Text="清除选择" Summary="清除 · 选择"/>
     <Example Action="sort.apply" Locale="zh_CN" Text="按大小降序排列" Summary="排序 · 大小 · 降序"/>
+    <Example Action="sort.reset" Locale="zh_CN" Text="恢复默认排序" Summary="排序 · 默认"/>
     <Example Action="group.apply" Locale="zh_CN" Text="按扩展名分组" Summary="分组 · 扩展名"/>
+    <Example Action="group.clear" Locale="zh_CN" Text="清除分组" Summary="清除 · 分组"/>
     <Example Action="stats.calculate" Locale="zh_CN" Text="统计已选文件的总大小" Summary="统计 · 已选项目 · 总大小"/>
+    <Example Action="help.show" Locale="zh_CN" Text="help" Summary="列出语义命令示例"/>
     <Example Action="selection.replace" Locale="zh_TW" Text="選擇所有檔案" Summary="選擇 · 檔案 · 目前目錄"/>
     <Example Action="filter.show" Locale="zh_TW" Text="只顯示今天修改的檔案" Summary="顯示 · 檔案 · 今天修改"/>
+    <Example Action="filter.exclude" Locale="zh_TW" Text="隱藏所有隱藏檔案" Summary="隱藏 · 隱藏檔案"/>
+    <Example Action="filter.clear" Locale="zh_TW" Text="清除篩選" Summary="清除 · 篩選"/>
+    <Example Action="selection.add" Locale="zh_TW" Text="追加選擇符合的檔案" Summary="追加選擇 · 檔案"/>
+    <Example Action="selection.remove" Locale="zh_TW" Text="取消選擇符合的檔案" Summary="取消選擇 · 檔案"/>
+    <Example Action="selection.invert" Locale="zh_TW" Text="反向選擇符合的檔案" Summary="反向選擇 · 檔案"/>
+    <Example Action="selection.all_visible" Locale="zh_TW" Text="全選目前結果" Summary="全選 · 可見項目"/>
+    <Example Action="selection.clear" Locale="zh_TW" Text="清除選擇" Summary="清除 · 選擇"/>
+    <Example Action="sort.apply" Locale="zh_TW" Text="按大小降冪排列" Summary="排序 · 大小 · 降冪"/>
+    <Example Action="sort.reset" Locale="zh_TW" Text="恢復預設排序" Summary="排序 · 預設"/>
+    <Example Action="group.apply" Locale="zh_TW" Text="按副檔名分組" Summary="分組 · 副檔名"/>
+    <Example Action="group.clear" Locale="zh_TW" Text="清除分組" Summary="清除 · 分組"/>
+    <Example Action="stats.calculate" Locale="zh_TW" Text="統計已選檔案的總大小" Summary="統計 · 已選項目 · 總大小"/>
+    <Example Action="help.show" Locale="zh_TW" Text="help" Summary="列出語義命令示例"/>
+    <!-- Localized conversational commands. Canonical is the executable, language-neutral form. -->
+    <Example Action="selection.replace" Locale="en" Text="Please select all files larger than 1 MB, including subfolders" Summary="Select · Large files · Include subfolders" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="en" Text="Please find all image files" Summary="Filter · Image files" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="en" Text="Please select all audio files" Summary="Select · Audio files" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="be" Text="Калі ласка, абярыце ўсе файлы памерам больш за 1 МБ, уключаючы падкаталогі" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="be" Text="Калі ласка, знайдзіце ўсе файлы малюнкаў" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="be" Text="Калі ласка, абярыце ўсе аўдыяфайлы" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="bg" Text="Моля, изберете всички файлове, по-големи от 1 МБ, включително подпапките" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="bg" Text="Моля, намерете всички файлове с изображения" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="bg" Text="Моля, изберете всички аудио файлове" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="ca" Text="Seleccioneu tots els fitxers de més d'1 MB, incloses les subcarpetes" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="ca" Text="Cerqueu tots els fitxers d'imatge" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="ca" Text="Seleccioneu tots els fitxers d'àudio" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="cs" Text="Vyberte všechny soubory větší než 1 MB včetně podsložek" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="cs" Text="Najděte všechny obrazové soubory" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="cs" Text="Vyberte všechny zvukové soubory" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="da" Text="Vælg alle filer større end 1 MB, inklusive undermapper" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="da" Text="Find alle billedfiler" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="da" Text="Vælg alle lydfiler" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="de" Text="Bitte wählen Sie alle Dateien größer als 1 MB einschließlich Unterordner aus" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="de" Text="Bitte finden Sie alle Bilddateien" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="de" Text="Bitte wählen Sie alle Audiodateien aus" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="el" Text="Επιλέξτε όλα τα αρχεία μεγαλύτερα από 1 MB, συμπεριλαμβανομένων των υποφακέλων" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="el" Text="Βρείτε όλα τα αρχεία εικόνας" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="el" Text="Επιλέξτε όλα τα αρχεία ήχου" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="es" Text="Seleccione todos los archivos de más de 1 MB, incluidas las subcarpetas" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="es" Text="Busque todos los archivos de imagen" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="es" Text="Seleccione todos los archivos de audio" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="fr" Text="Veuillez sélectionner tous les fichiers de plus de 1 Mo, y compris les sous-dossiers" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="fr" Text="Veuillez trouver tous les fichiers image" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="fr" Text="Veuillez sélectionner tous les fichiers audio" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="hr" Text="Odaberite sve datoteke veće od 1 MB, uključujući podmape" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="hr" Text="Pronađite sve slikovne datoteke" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="hr" Text="Odaberite sve zvučne datoteke" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="hu" Text="Jelölje ki az összes 1 MB-nál nagyobb fájlt, az almappákkal együtt" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="hu" Text="Keresse meg az összes képfájlt" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="hu" Text="Jelölje ki az összes hangfájlt" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="it" Text="Seleziona tutti i file più grandi di 1 MB, incluse le sottocartelle" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="it" Text="Trova tutti i file immagine" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="it" Text="Seleziona tutti i file audio" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="ja" Text="1 MBより大きいすべてのファイルをサブフォルダーを含めて選択してください" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="ja" Text="すべての画像ファイルを探してください" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="ja" Text="すべてのオーディオファイルを選択してください" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="ko" Text="하위 폴더를 포함하여 1MB보다 큰 모든 파일을 선택하세요" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="ko" Text="모든 이미지 파일을 찾으세요" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="ko" Text="모든 오디오 파일을 선택하세요" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="nb" Text="Velg alle filer større enn 1 MB, inkludert undermapper" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="nb" Text="Finn alle bildefiler" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="nb" Text="Velg alle lydfiler" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="nl" Text="Selecteer alle bestanden groter dan 1 MB, inclusief submappen" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="nl" Text="Zoek alle afbeeldingsbestanden" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="nl" Text="Selecteer alle audiobestanden" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="nn" Text="Vel alle filer større enn 1 MB, inkludert undermapper" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="nn" Text="Finn alle biletfilene" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="nn" Text="Vel alle lydfiler" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="pl" Text="Wybierz wszystkie pliki większe niż 1 MB, wraz z podfolderami" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="pl" Text="Znajdź wszystkie pliki obrazów" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="pl" Text="Wybierz wszystkie pliki audio" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="pt" Text="Selecione todos os ficheiros maiores que 1 MB, incluindo subpastas" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="pt" Text="Encontre todos os ficheiros de imagem" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="pt" Text="Selecione todos os ficheiros de áudio" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="pt_BR" Text="Selecione todos os arquivos maiores que 1 MB, incluindo subpastas" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="pt_BR" Text="Encontre todos os arquivos de imagem" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="pt_BR" Text="Selecione todos os arquivos de áudio" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="ro" Text="Selectați toate fișierele mai mari de 1 MB, inclusiv subfolderele" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="ro" Text="Găsiți toate fișierele de imagine" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="ro" Text="Selectați toate fișierele audio" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="ru" Text="Выберите все файлы размером более 1 МБ, включая вложенные папки" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="ru" Text="Найдите все файлы изображений" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="ru" Text="Выберите все аудиофайлы" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="sk" Text="Vyberte všetky súbory väčšie ako 1 MB vrátane podpriečinkov" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="sk" Text="Nájdite všetky obrazové súbory" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="sk" Text="Vyberte všetky zvukové súbory" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="sl" Text="Izberite vse datoteke, večje od 1 MB, vključno s podmapami" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="sl" Text="Poiščite vse slikovne datoteke" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="sl" Text="Izberite vse zvočne datoteke" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="sr" Text="Изаберите све датотеке веће од 1 MB, укључујући подфасцикле" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="sr" Text="Пронађите све сликовне датотеке" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="sr" Text="Изаберите све аудио датотеке" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="sr@latin" Text="Izaberite sve datoteke veće od 1 MB, uključujući podfoldere" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="sr@latin" Text="Pronađite sve slikovne datoteke" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="sr@latin" Text="Izaberite sve audio datoteke" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="tr" Text="Lütfen alt klasörler dahil 1 MB'den büyük tüm dosyaları seçin" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="tr" Text="Lütfen tüm görüntü dosyalarını bulun" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="tr" Text="Lütfen tüm ses dosyalarını seçin" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="uk" Text="Виберіть усі файли розміром понад 1 МБ, включно з вкладеними папками" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="uk" Text="Знайдіть усі файли зображень" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="uk" Text="Виберіть усі аудіофайли" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="zh_CN" Text="请选择所有大于1MB的文件，包括子文件夹" Summary="选择 · 大文件 · 包括子文件夹" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="zh_CN" Text="请找出所有的图片文件" Summary="筛选 · 图片文件" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="zh_CN" Text="请选中所有的音频文件" Summary="选择 · 音频文件" Canonical="select audio files"/>
+    <Example Action="selection.replace" Locale="zh_TW" Text="請選取所有大於1MB的檔案，包括子資料夾" Summary="選擇 · 大型檔案 · 包括子資料夾" Canonical="select files larger than 1MB recursive"/>
+    <Example Action="filter.show" Locale="zh_TW" Text="請找出所有圖片檔案" Summary="篩選 · 圖片檔案" Canonical="filter images files"/>
+    <Example Action="selection.replace" Locale="zh_TW" Text="請選取所有音訊檔案" Summary="選擇 · 音訊檔案" Canonical="select audio files"/>
   </Examples>
 </SemanticCommandCatalog>

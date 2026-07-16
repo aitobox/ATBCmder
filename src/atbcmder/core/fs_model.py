@@ -1074,6 +1074,10 @@ class FileSystemModel(QAbstractTableModel):
     def flat_view(self) -> bool:
         return self._flat_view
 
+    @property
+    def is_loading(self) -> bool:
+        return self._loader is not None and self._loader.isRunning()
+
     def set_flat_view(self, val: bool) -> None:
         if self._flat_view != val:
             self._flat_view = val

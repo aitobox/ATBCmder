@@ -1,0 +1,183 @@
+"""Tests for multilingual XML semantic templates and command completion."""
+from __future__ import annotations
+
+import statistics
+import time
+from pathlib import Path
+from unittest.mock import patch
+
+from PySide6.QtCore import Qt
+from PySide6.QtTest import QTest
+
+from atbcmder.core.semantic_filter import RuleBasedSemanticParser
+from atbcmder.core.semantic_templates import SemanticTemplateCatalog
+
+
+def test_catalog_covers_all_locales_and_canonicalizes_selection() -> None:
+    catalog = SemanticTemplateCatalog(watch=False)
+
+    assert len(catalog.locales) == 31
+    assert len(catalog.definitions) >= 90
+    for locale in catalog.locales:
+        assert catalog.complete("", locale)
+    canonical = catalog.canonicalize("/请选择所有大于1MB的文件")
+    intent = RuleBasedSemanticParser().parse(canonical)
+    assert catalog.action_for_text("请选择所有大于1MB的文件") == "selection.replace"
+    assert canonical == "/select 所有 larger than 1MB的 files"
+    assert intent.operation == "select"
+    assert intent.target_type == "files"
+    assert "kMDItemFSSize > 1000000" in intent.query
+
+
+def test_catalog_matches_non_contiguous_translation_and_protects_slots() -> None:
+    catalog = SemanticTemplateCatalog(watch=False)
+
+    assert catalog.action_for_text("bitte alle Dateien auswählen") == "selection.replace"
+    assert catalog.canonicalize("select files larger than <size>") == (
+        "select files larger than <size>"
+    )
+    candidates = catalog.complete("Ausw", "de")
+    assert candidates
+    assert any(candidate.action_id.startswith("selection.") for candidate in candidates)
+    assert catalog.action_for_text("sel") is None
+    incomplete = catalog.complete("select files larger than", "en")
+    assert any(
+        candidate.completion == "select files larger than" and not candidate.executable
+        for candidate in incomplete
+    )
+
+
+def test_user_overrides_disable_alias_and_custom_command(tmp_path: Path) -> None:
+    user_path = tmp_path / "semantic-command-templates.xml"
+    user_path.write_text(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+        "<SemanticCommandTemplates SchemaVersion=\"1\" BaseVersion=\"1.0\">\n"
+        "  <DisabledCommands><Command Id=\"group.clear\"/></DisabledCommands>\n"
+        "  <CommandOverrides><Command Id=\"selection.replace\" Priority=\"140\"/>"
+        "</CommandOverrides>\n"
+        "  <LocaleOverrides><Locale Code=\"zh_CN\"><Aliases>\n"
+        "    <AliasSet Id=\"action.selection.replace\"><Alias>圈选</Alias></AliasSet>\n"
+        "  </Aliases></Locale></LocaleOverrides>\n"
+        "  <CustomCommands>\n"
+        "    <Command Id=\"custom.big\" Action=\"selection.replace\" "
+        "Canonical=\"pick giants\"><Alias Locale=\"en\">pick giants</Alias></Command>\n"
+        "    <Command Id=\"custom.unsafe\" Action=\"delete\" "
+        "Canonical=\"erase everything\"/>\n"
+        "  </CustomCommands>\n"
+        "</SemanticCommandTemplates>\n",
+        encoding="utf-8",
+    )
+    catalog = SemanticTemplateCatalog(user_path=user_path, watch=False)
+
+    assert catalog.definitions["group.clear"].enabled is False
+    assert catalog.action_for_text("圈选大于 1MB 的文件") == "selection.replace"
+    assert catalog.action_for_text("pick giants") == "selection.replace"
+    assert "custom.unsafe" not in catalog.definitions
+    assert catalog.canonicalize("pick giants") == "select"
+
+
+def test_invalid_reload_preserves_last_valid_catalog(tmp_path: Path) -> None:
+    user_path = tmp_path / "semantic-command-templates.xml"
+    user_path.write_text(
+        "<?xml version='1.0'?><SemanticCommandTemplates/>",
+        encoding="utf-8",
+    )
+    catalog = SemanticTemplateCatalog(user_path=user_path, watch=False)
+    definitions = catalog.definitions
+    user_path.write_text("<!DOCTYPE x><SemanticCommandTemplates/>", encoding="utf-8")
+
+    assert catalog.reload() is False
+    assert catalog.definitions is definitions
+    assert "DOCTYPE" in catalog.last_error
+
+
+def test_completion_p95_is_under_twenty_milliseconds() -> None:
+    catalog = SemanticTemplateCatalog(watch=False)
+    samples: list[float] = []
+    for index in range(160):
+        text = "请选择所有大于1MB的文件" if index % 2 else "select files larger than 1MB"
+        started = time.perf_counter()
+        catalog.complete(text, "zh_CN" if index % 2 else "en")
+        samples.append((time.perf_counter() - started) * 1000)
+
+    p95 = statistics.quantiles(samples, n=20)[18]
+    assert p95 < 20
+
+
+def test_command_line_keyboard_completion(qtbot, tmp_path: Path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    window.show()
+    window.show_semantic_filter()
+
+    QTest.keyClicks(window.cmd_edit, "select files larger than 1MB")
+    qtbot.waitUntil(window._semantic_completion.isVisible, timeout=2000)
+    QTest.keyClick(window.cmd_edit, Qt.Key.Key_Tab)
+
+    assert window.cmd_edit.text()
+    assert window._semantic_candidate is not None
+    assert window._semantic_candidate.action_id == "selection.replace"
+
+
+def test_chinese_selection_command_routes_canonical_query(qtbot, tmp_path: Path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    window.show()
+    window.show_semantic_filter()
+    window.cmd_edit.setText("请选择所有大于1MB的文件")
+
+    with patch.object(window, "_run_semantic_filter") as run_filter:
+        QTest.keyClick(window.cmd_edit, Qt.Key.Key_Return)
+
+    run_filter.assert_called_once()
+    canonical = run_filter.call_args.args[0]
+    intent = RuleBasedSemanticParser().parse(canonical)
+    assert canonical == "select 所有 larger than 1MB的 files"
+    assert intent.operation == "select"
+    assert "kMDItemFSSize > 1000000" in intent.query
+
+
+def test_local_template_actions_update_panel(qtbot, tmp_path: Path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    first = tmp_path / "first.txt"
+    second = tmp_path / "second.txt"
+    first.write_text("1", encoding="utf-8")
+    second.write_text("22", encoding="utf-8")
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    model = window.active_panel.current_model()
+    qtbot.waitUntil(lambda: len(model.entries) >= 2, timeout=5000)
+
+    assert window._run_local_semantic_action("selection.all_visible", "select all visible")
+    assert len(model.selected_entries()) == len(model.entries)
+    assert window._run_local_semantic_action("selection.clear", "clear selection")
+    assert model.selected_entries() == []
+    assert window._run_local_semantic_action("sort.apply", "sort size descending")
+    assert model._sort_col == 2
+    assert model._sort_order == Qt.SortOrder.DescendingOrder

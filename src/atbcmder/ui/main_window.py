@@ -25,6 +25,7 @@ from ..core.config import Config
 from ..core import i18n
 from ..core.i18n import tr
 from ..core.retranslate import retranslate_all
+from ..locale.tooltips_text import TooltipsMainWindow
 from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel, _path_match_key
 from ..core.file_ops import (
     CopyMoveWorker, DeleteWorker, WipeWorker, make_directory, rename_file
@@ -203,6 +204,7 @@ class MainWindow(QMainWindow):
         self.cmd_prompt.setSizePolicy(
             QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
         )
+        self.cmd_prompt.setToolTip(tr(TooltipsMainWindow.CMD_PROMPT))
         self.cmd_edit = SemanticCommandEdit(self.cmd_line_widget)
         self.cmd_edit.setMinimumWidth(360)
         self.cmd_edit.setSizePolicy(
@@ -510,7 +512,6 @@ class MainWindow(QMainWindow):
                 )
             self.cmd_prompt.setFixedWidth(prompt_width)
             self.cmd_prompt.setText(prefix + display_path + suffix)
-            self.cmd_prompt.setToolTip(path)
 
     def _opposite_panel(self) -> FilePanel:
         return self.right_panel if self.active_panel == self.left_panel else self.left_panel
@@ -1113,13 +1114,13 @@ class MainWindow(QMainWindow):
         # 5. Network Menu
         network_menu = menubar.addMenu(tr("&Network"))
         act_net_connect = QAction(tr("&Quick Connect..."), self)
-        act_net_connect.setToolTip(tr("Connect without saving — enter host details directly"))
+        act_net_connect.setToolTip(tr(TooltipsMainWindow.NET_CONNECT))
         act_net_connect.triggered.connect(self.cmd_NetworkConnect)
         network_menu.addAction(act_net_connect)
         add_act("cm_NetworkConnect", act_net_connect)
 
         act_manage_conn = QAction(tr("&Manage Connections..."), self)
-        act_manage_conn.setToolTip(tr("Add, edit, delete and connect to saved connections"))
+        act_manage_conn.setToolTip(tr(TooltipsMainWindow.MANAGE_CONN))
         act_manage_conn.triggered.connect(self.cmd_ManageConnections)
         network_menu.addAction(act_manage_conn)
         add_act("cm_ManageConnections", act_manage_conn)

@@ -32,6 +32,8 @@ class SemanticIntent:
     force_ai: bool = False
     group_by: str = ""
     matched_terms: tuple[str, ...] = field(default_factory=tuple)
+    operation: str = "filter"
+    target_type: str = "all"
 
     @property
     def needs_ai(self) -> bool:
@@ -94,6 +96,20 @@ class RuleBasedSemanticParser:
         if force_ai:
             value = value[1:].lstrip()
 
+        if re.search(r"(?:取消选择|取消选中|取消标记|deselect|unmark)", value, re.IGNORECASE):
+            operation = "deselect"
+        elif re.search(r"(?:(?:请)?选择|选中|标记|\bselect\b|\bmark\b)", value, re.IGNORECASE):
+            operation = "select"
+        else:
+            operation = "filter"
+
+        if re.search(r"(?:文件夹|目录|folders?|directories)", value, re.IGNORECASE):
+            target_type = "directories"
+        elif re.search(r"(?:文件|files?)", value, re.IGNORECASE):
+            target_type = "files"
+        else:
+            target_type = "all"
+
         group_by = ""
         group_match = re.search(
             r"(?:/group\s+by\s+(date|type|ext)|按(?:日期|类型|扩展名)分组)",
@@ -113,6 +129,13 @@ class RuleBasedSemanticParser:
         conditions: list[str] = []
         matched: list[str] = []
         lowered = value.lower()
+
+        if target_type == "files":
+            conditions.append('kMDItemContentType != "public.folder"')
+            matched.append("files")
+        elif target_type == "directories":
+            conditions.append('kMDItemContentType == "public.folder"')
+            matched.append("directories")
 
         if re.search(r"(?:今天|\btoday\b|近\s*24\s*小时)", value, re.IGNORECASE):
             conditions.append("kMDItemContentModificationDate >= $time.today")
@@ -206,6 +229,8 @@ class RuleBasedSemanticParser:
             force_ai=force_ai,
             group_by=group_by,
             matched_terms=tuple(matched),
+            operation=operation,
+            target_type=target_type,
         )
 
 

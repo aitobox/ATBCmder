@@ -8,7 +8,7 @@ import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 
-from atbcmder.core.fs_model import FileEntry, FileSystemModel
+from atbcmder.core.fs_model import FileEntry, FileSystemModel, _path_match_key
 from atbcmder.core.semantic_filter import (
     AIProviderSettings,
     MDFindRunner,
@@ -47,6 +47,15 @@ def test_rule_parser_force_ai_and_semantic_detection() -> None:
     assert intent.needs_ai is True
     assert looks_like_semantic_filter("大于 50M 的视频") is True
     assert looks_like_semantic_filter("git status") is False
+
+
+def test_rule_parser_detects_panel_selection_operation() -> None:
+    intent = RuleBasedSemanticParser().parse("请选择所有大于1MB的文件")
+
+    assert intent.operation == "select"
+    assert intent.target_type == "files"
+    assert "kMDItemFSSize > 1000000" in intent.query
+    assert 'kMDItemContentType != "public.folder"' in intent.query
 
 
 def test_ai_client_extracts_and_rejects_commands() -> None:
@@ -119,6 +128,44 @@ def test_virtual_results_restore_original_model(qtbot, tmp_path) -> None:
     model.shutdown()
 
 
+def test_model_selects_only_matching_direct_file_paths(qtbot, tmp_path) -> None:
+    direct = tmp_path / "direct.bin"
+    ignored = tmp_path / "ignored.txt"
+    nested_dir = tmp_path / "nested"
+    nested = nested_dir / "nested.bin"
+    nested_dir.mkdir()
+    direct.write_bytes(b"x")
+    ignored.write_bytes(b"x")
+    nested.write_bytes(b"x")
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path), push_history=False)
+    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+
+    count = model.set_paths_selected(
+        (str(direct), str(nested), str(nested_dir)),
+        target_type="files",
+    )
+
+    assert count == 1
+    assert [entry.path for entry in model.selected_entries()] == [str(direct)]
+    model.shutdown()
+
+
+def test_macos_data_volume_path_matches_spotlight_path() -> None:
+    spotlight_path = "/Users/brainzhang/Downloads/travel.zip"
+    panel_path = "/System/Volumes/Data/Users/brainzhang/Downloads/travel.zip"
+
+    assert _path_match_key(panel_path) == _path_match_key(spotlight_path)
+
+    model = FileSystemModel()
+    entry = FileEntry.virtual("travel.zip", path=panel_path)
+    model._all_entries = [entry]
+    model._entries = [entry]
+    assert model.set_paths_selected((spotlight_path,), target_type="files") == 1
+    assert model.selected_entries() == [entry]
+    model.shutdown()
+
+
 def test_fallback_text_query_escapes_literals() -> None:
     query = fallback_text_query('a"b')
     assert '\\"' in query
@@ -139,7 +186,10 @@ def test_main_window_applies_result_and_escape_restores(qtbot, tmp_path) -> None
         window = MainWindow()
     qtbot.addWidget(window)
     model = window.active_panel.current_model()
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(
+        lambda: any(entry.path == str(match) for entry in model.entries),
+        timeout=5000,
+    )
     view = window.active_panel.current_view()
     QTest.keyClick(view, Qt.Key.Key_F, Qt.KeyboardModifier.MetaModifier)
     assert window._semantic_input_active is True
@@ -166,3 +216,33 @@ def test_main_window_applies_result_and_escape_restores(qtbot, tmp_path) -> None
     assert model.entry_at(0).path == str(match)
     window.exit_semantic_filter()
     assert model.is_semantic_results is False
+
+    nested_dir = tmp_path / "nested"
+    nested_dir.mkdir()
+    nested_match = nested_dir / "nested.pdf"
+    nested_match.write_text("pdf", encoding="utf-8")
+    select_worker = MagicMock()
+    window._semantic_worker = select_worker
+    select_result = SemanticSearchResult(
+        SemanticIntent(
+            "请选择所有大于1MB的文件",
+            "请选择所有大于1MB的文件",
+            "size-query",
+            operation="select",
+            target_type="files",
+        ),
+        "size-query",
+        (str(match), str(nested_match)),
+        False,
+    )
+
+    window._on_semantic_search_completed(
+        select_worker,
+        window.active_panel,
+        model,
+        model.current_path,
+        select_result,
+    )
+
+    assert model.is_semantic_results is False
+    assert [entry.path for entry in model.selected_entries()] == [str(match)]

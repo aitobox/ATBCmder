@@ -9,6 +9,7 @@ import os
 import stat
 import time
 import datetime
+import unicodedata
 import weakref
 from pathlib import Path
 from typing import Optional
@@ -41,6 +42,16 @@ COLUMNS = {
 COL_IDX = {name: info[0] for name, info in COLUMNS.items()}
 _COL_KEYS = [info[1] for info in sorted(COLUMNS.values(), key=lambda x: x[0])]  # untranslated source keys
 NUM_COLS = len(COLUMNS)
+_MACOS_DATA_PREFIX = os.path.normpath("/System/Volumes/Data")
+
+
+def _path_match_key(path: str) -> str:
+    normalized = os.path.normpath(path)
+    data_prefix = _MACOS_DATA_PREFIX + os.sep
+    if normalized.startswith(data_prefix):
+        normalized = normalized[len(_MACOS_DATA_PREFIX):]
+    normalized = os.path.realpath(normalized)
+    return unicodedata.normalize("NFC", os.path.normcase(normalized))
 
 
 def _col_names() -> list[str]:
@@ -938,6 +949,49 @@ class FileSystemModel(QAbstractTableModel):
             self.index(len(self._entries) - 1, NUM_COLS - 1),
         )
         self._emit_selection_changed()
+
+    def set_paths_selected(
+        self,
+        paths: list[str] | tuple[str, ...],
+        *,
+        selected: bool = True,
+        replace: bool = True,
+        target_type: str = "all",
+    ) -> int:
+        normalized_paths = {
+            _path_match_key(path)
+            for path in paths
+        }
+        matched_rows: set[int] = set()
+        for row, entry in enumerate(self._entries):
+            if entry.name == "..":
+                continue
+            if target_type == "files" and entry.is_dir:
+                continue
+            if target_type == "directories" and not entry.is_dir:
+                continue
+            normalized_entry = _path_match_key(entry.path)
+            if normalized_entry in normalized_paths:
+                matched_rows.add(row)
+
+        if selected:
+            self._selected = matched_rows if replace else self._selected | matched_rows
+        else:
+            if replace:
+                self._selected.clear()
+            else:
+                self._selected -= matched_rows
+
+        if self._entries:
+            self.dataChanged.emit(
+                self.index(0, 0),
+                self.index(len(self._entries) - 1, NUM_COLS - 1),
+            )
+        if matched_rows:
+            self._active_row = min(matched_rows)
+            self.cursor_restored.emit(self._active_row)
+        self._emit_selection_changed()
+        return len(matched_rows)
 
     def deselect_all(self) -> None:
         self._selected.clear()

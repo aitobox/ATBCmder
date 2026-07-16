@@ -4164,7 +4164,42 @@ originally written in Pascal (Lazarus/FPC).</p>
             return
         root = "/" if result.intent.global_scope else scope
         entries = [FileEntry(filepath=path, root=root) for path in result.paths if os.path.exists(path)]
+        is_selection = result.intent.operation in ("select", "deselect")
+        if is_selection and not result.intent.global_scope:
+            if model.is_semantic_results:
+                model.exit_semantic_results()
+            selecting = result.intent.operation == "select"
+            matched_count = model.set_paths_selected(
+                result.paths,
+                selected=selecting,
+                replace=selecting,
+                target_type=result.intent.target_type,
+            )
+            panel.path_edit.setText(model.current_path)
+            panel.path_edit.setToolTip(result.query)
+            self._semantic_input_active = False
+            self.cmd_edit.clear()
+            self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
+            action_text = tr("Selected") if selecting else tr("Deselected")
+            self.statusBar().showMessage(
+                tr("%s %d matching items") % (action_text, matched_count),
+                5000,
+            )
+            view = panel.current_view() if panel.current_model() is model else None
+            if panel is self.active_panel:
+                self._update_cmd_prompt()
+                if view:
+                    view.setFocus()
+            return
+
         model.set_semantic_results(entries, result.intent.original_text, result.intent.group_by)
+        if is_selection:
+            model.set_paths_selected(
+                result.paths,
+                selected=result.intent.operation == "select",
+                replace=result.intent.operation == "select",
+                target_type=result.intent.target_type,
+            )
         view = None
         if panel.current_model() is model:
             panel.path_edit.setText(tr("Semantic: %s") % result.intent.original_text)

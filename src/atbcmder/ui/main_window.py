@@ -4380,7 +4380,10 @@ originally written in Pascal (Lazarus/FPC).</p>
         elif action_id == "help.show":
             locale = i18n.current_language()
             dialog = SemanticHelpDialog(
-                self._semantic_templates.help_entries(locale), self
+                self._semantic_templates.help_entries(locale),
+                self,
+                filter_enabled=True,
+                sortable=True,
             )
             if dialog.exec() == QDialog.DialogCode.Accepted:
                 command = dialog.selected_command()

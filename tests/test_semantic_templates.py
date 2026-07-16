@@ -262,6 +262,8 @@ def test_help_command_opens_dialog_and_keeps_file_panel(qtbot, tmp_path: Path) -
         dialog = QApplication.activeModalWidget()
         assert isinstance(dialog, SemanticHelpDialog)
         tree = dialog.command_tree
+        assert dialog.search_edit is not None
+        assert tree.isSortingEnabled()
         assert tree.topLevelItemCount() > 0
         tree.setCurrentItem(tree.topLevelItem(0))
         selected_commands.append(dialog.selected_command())

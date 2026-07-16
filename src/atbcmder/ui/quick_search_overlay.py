@@ -9,6 +9,8 @@ from atbcmder.core.i18n import tr
 from atbcmder.core.quick_search import QuickSearchOptions
 
 
+from atbcmder.locale.tooltips_text import TooltipsDialogs
+
 class QuickSearchOverlay(QWidget):
     navigate_match = Signal(int)
     accept_match = Signal()
@@ -30,7 +32,7 @@ class QuickSearchOverlay(QWidget):
         layout.setSpacing(2)
 
         self.edit = QLineEdit(self)
-        self.edit.setToolTip(tr("Enter text to search for or filter by"))
+        self.edit.setToolTip(tr(TooltipsDialogs.QUICK_SEARCH_EDIT))
         self.edit.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         layout.addWidget(self.edit, 1)
 

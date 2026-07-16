@@ -27,6 +27,7 @@ from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
 from .delegates import RenameDelegate
 from .quick_search_overlay import QuickSearchOverlay
+from ..locale.tooltips_text import TooltipsFilePanel
 
 class FileTableView(QTableView):
     """
@@ -803,42 +804,42 @@ class FilePanel(QWidget):
         # Shortcut action buttons
         self.btn_up = QToolButton(self)
         self.btn_up.setText("▲")
-        self.btn_up.setToolTip(tr("Go to Parent Directory"))
+        self.btn_up.setToolTip(tr(TooltipsFilePanel.BTN_UP))
         self.btn_up.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_up.clicked.connect(self._on_btn_up_clicked)
         self.drive_layout.addWidget(self.btn_up)
         
         self.btn_home = QToolButton(self)
         self.btn_home.setText("🏠")
-        self.btn_home.setToolTip(tr("Go to Home Directory"))
+        self.btn_home.setToolTip(tr(TooltipsFilePanel.BTN_HOME))
         self.btn_home.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_home.clicked.connect(self._on_btn_home_clicked)
         self.drive_layout.addWidget(self.btn_home)
         
         self.btn_root = QToolButton(self)
         self.btn_root.setText("/")
-        self.btn_root.setToolTip(tr("Go to Root Directory"))
+        self.btn_root.setToolTip(tr(TooltipsFilePanel.BTN_ROOT))
         self.btn_root.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_root.clicked.connect(self._on_btn_root_clicked)
         self.drive_layout.addWidget(self.btn_root)
         
         self.btn_hotlist = QToolButton(self)
         self.btn_hotlist.setText("⭐")
-        self.btn_hotlist.setToolTip(tr("Directory Bookmarks / Hotlist"))
+        self.btn_hotlist.setToolTip(tr(TooltipsFilePanel.BTN_HOTLIST))
         self.btn_hotlist.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_hotlist.clicked.connect(self._show_bookmarks_menu)
         self.drive_layout.addWidget(self.btn_hotlist)
 
         self.btn_history = QToolButton(self)
         self.btn_history.setText("🕐")
-        self.btn_history.setToolTip(tr("Directory History (Alt+Down)"))
+        self.btn_history.setToolTip(tr(TooltipsFilePanel.BTN_HISTORY))
         self.btn_history.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_history.clicked.connect(self._show_history_popup)
         self.drive_layout.addWidget(self.btn_history)
         
         self.btn_equal = QToolButton(self)
         self.btn_equal.setText("=")
-        self.btn_equal.setToolTip(tr("Equal to Opposite Panel Path"))
+        self.btn_equal.setToolTip(tr(TooltipsFilePanel.BTN_EQUAL))
         self.btn_equal.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
         self.drive_layout.addWidget(self.btn_equal)

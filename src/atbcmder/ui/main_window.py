@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout,
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
     QInputDialog, QMenu, QApplication, QFileDialog, QToolBar,
-    QToolButton, QWidgetAction, QSizePolicy, QProgressBar
+    QToolButton, QWidgetAction, QSizePolicy, QProgressBar, QStatusBar,
 )
 
 from ..core.config import Config
@@ -49,6 +49,7 @@ from ..core.semantic_filter import (
     looks_like_semantic_filter,
 )
 from ..core.semantic_templates import CompletionCandidate, SemanticTemplateCatalog
+from ..core.semantic_history import SemanticCommandHistory
 from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
 from .semantic_help_dialog import SemanticHelpDialog
@@ -190,14 +191,19 @@ class MainWindow(QMainWindow):
         self.right_panel.activated_file.connect(self._open_file)
 
         # Command line shell executor
-        self.cmd_line_layout = QHBoxLayout()
+        self.cmd_line_widget = QWidget(self)
+        self.cmd_line_widget.setSizePolicy(
+            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
+        )
+        self.cmd_line_layout = QHBoxLayout(self.cmd_line_widget)
+        self.cmd_line_layout.setContentsMargins(0, 0, 0, 0)
         self.cmd_line_layout.setSpacing(4)
-        self.cmd_prompt = QLabel(self)
+        self.cmd_prompt = QLabel(self.cmd_line_widget)
         self.cmd_prompt.setStyleSheet("QLabel { font-weight: bold; color: #555; }")
         self.cmd_prompt.setSizePolicy(
             QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
         )
-        self.cmd_edit = SemanticCommandEdit(self)
+        self.cmd_edit = SemanticCommandEdit(self.cmd_line_widget)
         self.cmd_edit.setMinimumWidth(360)
         self.cmd_edit.setSizePolicy(
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
@@ -209,6 +215,7 @@ class MainWindow(QMainWindow):
         self.cmd_edit.completion_moved.connect(self._move_semantic_completion)
         self.cmd_edit.textChanged.connect(self._update_semantic_completions)
         self._semantic_templates = SemanticTemplateCatalog(self)
+        self._semantic_history = SemanticCommandHistory()
         self._semantic_completion = SemanticCompletionPopup(self.cmd_edit)
         self._semantic_candidate: CompletionCandidate | None = None
         self._provider_setup_prompt: QMessageBox | None = None
@@ -232,7 +239,10 @@ class MainWindow(QMainWindow):
 
         # Main layout construction
         main_layout.addWidget(self.splitter)
-        main_layout.addLayout(self.cmd_line_layout)
+        self.cmd_line_widget.setVisible(
+            self._cfg.get("ui", "cmdline_visible", default=True)
+        )
+        main_layout.addWidget(self.cmd_line_widget)
         main_layout.addLayout(self.fkeys_layout)
 
         # Initialize and build Main Toolbar
@@ -1049,6 +1059,14 @@ class MainWindow(QMainWindow):
         show_menu.addAction(act_show_toolbar)
         add_act("cm_VisButtonbar", act_show_toolbar)
 
+        act_show_semantic = QAction(tr("Show/Hide Semantic Command"), self, checkable=True)
+        act_show_semantic.setChecked(
+            self._cfg.get("ui", "cmdline_visible", default=True)
+        )
+        act_show_semantic.triggered.connect(self.cmd_VisSemanticCommand)
+        show_menu.addAction(act_show_semantic)
+        add_act("cm_VisSemanticCommand", act_show_semantic)
+
         act_refresh = QAction(tr("&Refresh"), self)
         act_refresh.triggered.connect(self.cmd_Refresh)
         show_menu.addAction(act_refresh)
@@ -1527,6 +1545,17 @@ class MainWindow(QMainWindow):
     def cmd_VisButtonbar(self, checked: bool = True) -> None:
         self.main_toolbar.setVisible(checked)
         self._cfg.set("ui", "toolbar_visible", checked)
+        self._cfg.save()
+
+    def cmd_VisSemanticCommand(self, checked: bool = True) -> None:
+        self.cmd_line_widget.setVisible(checked)
+        if not checked:
+            self._semantic_completion.close_popup()
+        for action in self._cmd_actions.get("cm_VisSemanticCommand", []):
+            signals_blocked = action.blockSignals(True)
+            action.setChecked(checked)
+            action.blockSignals(signals_blocked)
+        self._cfg.set("ui", "cmdline_visible", checked)
         self._cfg.save()
 
     # ------------------------------------------------------------------
@@ -4135,8 +4164,12 @@ originally written in Pascal (Lazarus/FPC).</p>
     # ------------------------------------------------------------------
 
     def show_semantic_filter(self, initial_text: str = "") -> None:
+        if self.cmd_line_widget.isHidden():
+            self.cmd_VisSemanticCommand(True)
         if not self._cfg.get("semantic_filter", "enabled", default=True):
-            self.statusBar().showMessage(tr("Semantic Filter is disabled in Preferences"), 4000)
+            self._show_semantic_status(
+                tr("Semantic Filter is disabled in Preferences"), 4000
+            )
             return
         if not configured_ai_providers(self._cfg):
             self._show_ai_provider_setup_prompt()
@@ -4146,7 +4179,12 @@ originally written in Pascal (Lazarus/FPC).</p>
         self.cmd_edit.setText(initial_text)
         self.cmd_edit.setFocus()
         self.cmd_edit.setCursorPosition(len(initial_text))
-        self.statusBar().showMessage(tr("Semantic Filter"), 2000)
+        self._show_semantic_status(tr("Semantic Filter"), 2000)
+
+    def _show_semantic_status(self, message: str, timeout: int = 0) -> None:
+        status_bar = self.findChild(QStatusBar)
+        if status_bar is not None and status_bar.isVisible():
+            status_bar.showMessage(message, timeout)
 
     def _show_ai_provider_setup_prompt(self) -> None:
         prompt = self._provider_setup_prompt
@@ -4256,7 +4294,7 @@ originally written in Pascal (Lazarus/FPC).</p>
             if view and path_column is not None and hasattr(view, "setColumnHidden"):
                 hidden = self._semantic_path_column_hidden.pop(panel, True)
                 view.setColumnHidden(path_column, hidden)
-            self.statusBar().showMessage(tr("Semantic Filter closed"), 2000)
+            self._show_semantic_status(tr("Semantic Filter closed"), 2000)
         self._update_cmd_prompt()
         view = panel.current_view() if panel else None
         if view:
@@ -4268,7 +4306,7 @@ originally written in Pascal (Lazarus/FPC).</p>
         if not panel or not model:
             return
         if model.current_path.startswith("vfs://"):
-            self.statusBar().showMessage(
+            self._show_semantic_status(
                 tr("Semantic Filter only supports local macOS folders"), 5000
             )
             return
@@ -4291,7 +4329,7 @@ originally written in Pascal (Lazarus/FPC).</p>
                 )
                 if not model.flat_view:
                     model.set_flat_view(True)
-                self.statusBar().showMessage(tr("Building Flat View..."))
+                self._show_semantic_status(tr("Building Flat View..."))
                 QTimer.singleShot(0, self._run_pending_recursive_semantic)
                 return
 
@@ -4311,7 +4349,7 @@ originally written in Pascal (Lazarus/FPC).</p>
             lambda message, active=worker: self._on_semantic_search_failed(active, message)
         )
         worker.finished.connect(lambda active=worker: self._on_semantic_worker_finished(active))
-        self.statusBar().showMessage(tr("Searching with Spotlight..."))
+        self._show_semantic_status(tr("Searching with Spotlight..."))
         worker.start()
 
     def _run_pending_recursive_semantic(self) -> None:
@@ -4351,6 +4389,31 @@ originally written in Pascal (Lazarus/FPC).</p>
                     self.cmd_edit.setText(command)
                     self.cmd_edit.setCursorPosition(len(command))
                     self.cmd_edit.setFocus()
+                    QTimer.singleShot(0, self.cmd_edit.setFocus)
+            return True
+        elif action_id == "history.show":
+            entries = self._semantic_history.entries(self._semantic_history_limit())
+            if not entries:
+                self._show_semantic_status(tr("No Semantic Command history"), 3000)
+                return True
+            dialog = SemanticHelpDialog(
+                [(entry.command, entry.executed_at) for entry in entries],
+                self,
+                title=tr("Semantic Command History"),
+                detail_header=tr("Executed"),
+                filter_enabled=True,
+                sortable=True,
+            )
+            if dialog.exec() == QDialog.DialogCode.Accepted:
+                command = dialog.selected_command()
+                if command:
+                    self._semantic_input_active = True
+                    self._semantic_candidate = None
+                    self._semantic_completion.set_candidates([])
+                    self.cmd_edit.setText(command)
+                    self.cmd_edit.setCursorPosition(len(command))
+                    self.cmd_edit.setFocus()
+                    QTimer.singleShot(0, self._execute_cmd)
             return True
         elif action_id == "selection.all_visible":
             model.select_all()
@@ -4431,7 +4494,7 @@ originally written in Pascal (Lazarus/FPC).</p>
         self._semantic_candidate = None
         self.cmd_edit.clear()
         self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
-        self.statusBar().showMessage(message, 5000)
+        self._show_semantic_status(message, 5000)
         self._update_cmd_prompt()
         view = self.active_panel.current_view()
         if view:
@@ -4448,7 +4511,9 @@ originally written in Pascal (Lazarus/FPC).</p>
         if worker is not self._semantic_worker:
             return
         if model.current_path != scope:
-            self.statusBar().showMessage(tr("Semantic Filter cancelled after navigation"), 3000)
+            self._show_semantic_status(
+                tr("Semantic Filter cancelled after navigation"), 3000
+            )
             return
         paths = tuple(path for path in result.paths if os.path.exists(path))
         if not result.intent.global_scope and not result.intent.recursive_scope:
@@ -4527,7 +4592,7 @@ originally written in Pascal (Lazarus/FPC).</p>
     ) -> None:
         if worker is not self._semantic_worker:
             return
-        self.statusBar().showMessage(message, 8000)
+        self._show_semantic_status(message, 8000)
         self.cmd_edit.setFocus()
         self.cmd_edit.selectAll()
 
@@ -4538,6 +4603,16 @@ originally written in Pascal (Lazarus/FPC).</p>
             self._semantic_worker_panel = None
             self._semantic_worker_model = None
         worker.deleteLater()
+
+    def _record_semantic_command(self, command: str) -> None:
+        if command.casefold() in {"/help", "/history"}:
+            return
+        self._semantic_history.record(command, self._semantic_history_limit())
+
+    def _semantic_history_limit(self) -> int:
+        return max(
+            1, int(self._cfg.get("semantic_filter", "history_limit", default=1000))
+        )
 
     def _execute_cmd(self) -> None:
         if self._semantic_input_active and self._semantic_completion.candidates:
@@ -4563,7 +4638,11 @@ originally written in Pascal (Lazarus/FPC).</p>
         template_action_id = (
             self._semantic_templates.action_for_text(cmd) if templates_enabled else None
         )
-        if template_action_id == "help.show" and cmd.casefold() != "/help":
+        special_commands = {"help.show": "/help", "history.show": "/history"}
+        if (
+            template_action_id in special_commands
+            and cmd.casefold() != special_commands[template_action_id]
+        ):
             template_action_id = None
         if semantic_enabled and (
             self._semantic_input_active
@@ -4576,11 +4655,14 @@ originally written in Pascal (Lazarus/FPC).</p>
                 else template_action_id
             )
             canonical = self._semantic_templates.canonicalize(cmd) if templates_enabled else cmd
-            if action_id == "help.show" and cmd.casefold() != "/help":
+            if action_id in special_commands and cmd.casefold() != special_commands[action_id]:
                 action_id = None
             if action_id and self._run_local_semantic_action(action_id, canonical):
+                if action_id not in special_commands:
+                    self._record_semantic_command(cmd)
                 return
             self._semantic_completion.hide()
+            self._record_semantic_command(cmd)
             self._run_semantic_filter(canonical)
             return
 

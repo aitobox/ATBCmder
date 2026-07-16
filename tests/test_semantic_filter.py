@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QSizePolicy
+from PySide6.QtWidgets import QSizePolicy, QStatusBar
 from PySide6.QtTest import QTest
 
 from atbcmder.core.fs_model import FileEntry, FileSystemModel, _path_match_key
@@ -185,6 +185,39 @@ def test_provider_options_supports_custom_endpoint_and_background_test(qtbot) ->
     assert page._base_url_edit.text() == "https://example.invalid/v1"
 
 
+def test_semantic_options_saves_history_limit(qtbot) -> None:
+    from atbcmder.ui.options.page_semantic_filter import SemanticFilterPage
+
+    class StubConfig:
+        def __init__(self) -> None:
+            self.values: dict[tuple[str, str], object] = {
+                ("semantic_filter", "history_limit"): 1000,
+            }
+            self.saved = False
+
+        def get(self, section, option=None, default=None):
+            return self.values.get((section, option), default)
+
+        def set(self, section, option, value) -> None:
+            self.values[(section, option)] = value
+
+        def save(self) -> None:
+            self.saved = True
+
+    page = SemanticFilterPage()
+    qtbot.addWidget(page)
+    config = StubConfig()
+    page._cfg = config
+    page.load_settings()
+
+    assert page._history_limit_spin.value() == 1000
+    page._history_limit_spin.setValue(250)
+    page.save_settings()
+
+    assert config.values[("semantic_filter", "history_limit")] == 250
+    assert config.saved is True
+
+
 def test_semantic_input_prompts_for_provider_configuration(qtbot, tmp_path) -> None:
     from atbcmder.ui.main_window import MainWindow
 
@@ -280,6 +313,67 @@ def test_command_prompt_elides_long_paths_and_keeps_input_adjacent(qtbot, tmp_pa
         + window.cmd_prompt.width()
         + window.cmd_line_layout.spacing()
     )
+
+
+def test_show_menu_toggles_the_complete_semantic_command_row(qtbot, tmp_path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    window._cfg.set = MagicMock()
+    window._cfg.save = MagicMock()
+
+    action = window._cmd_actions["cm_VisSemanticCommand"][0]
+    assert action.isCheckable()
+    assert action.isChecked()
+    assert window.cmd_line_widget.sizePolicy().verticalPolicy() == QSizePolicy.Policy.Fixed
+
+    window.cmd_VisSemanticCommand(False)
+    assert window.cmd_line_widget.isHidden()
+    window._cfg.set.assert_called_with("ui", "cmdline_visible", False)
+
+    window.cmd_VisSemanticCommand(True)
+    assert not window.cmd_line_widget.isHidden()
+    window._cfg.set.assert_called_with("ui", "cmdline_visible", True)
+    assert window._cfg.save.call_count == 2
+
+
+def test_slash_shortcut_restores_hidden_semantic_command_row(qtbot, tmp_path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    window.show()
+    window._cfg.set = MagicMock()
+    window._cfg.save = MagicMock()
+    action = window._cmd_actions["cm_VisSemanticCommand"][0]
+    assert window.findChild(QStatusBar) is None
+    window.cmd_VisSemanticCommand(False)
+
+    with patch(
+        "atbcmder.ui.main_window.configured_ai_providers", return_value=("gemini",)
+    ):
+        QTest.keyClick(window.active_panel.current_view(), Qt.Key.Key_Slash)
+
+    qtbot.waitUntil(lambda: not window.cmd_line_widget.isHidden(), timeout=1000)
+    assert action.isChecked()
+    assert window.cmd_edit.text() == "/"
+    assert window.findChild(QStatusBar) is None
+    window._cfg.set.assert_called_with("ui", "cmdline_visible", True)
 
 
 def test_mdfind_runner_uses_onlyin_without_shell(tmp_path) -> None:

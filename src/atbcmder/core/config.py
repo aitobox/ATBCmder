@@ -13,7 +13,8 @@ import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
 
-_CONFIG_PATH_ENV = "ATMCMDER_CONFIG_PATH"
+_CONFIG_PATH_ENV = "ATBCMDER_CONFIG_PATH"
+_LEGACY_CONFIG_PATH_ENV = "ATMCMDER_CONFIG_PATH"
 
 
 def default_config_directory(
@@ -35,12 +36,16 @@ def resolve_config_directory(
     home: Path | None = None,
 ) -> Path:
     active_environment = environment if environment is not None else os.environ
-    configured_path = active_environment.get(_CONFIG_PATH_ENV, "").strip()
+    configured_path = (
+        active_environment.get(_CONFIG_PATH_ENV, "").strip()
+        or active_environment.get(_LEGACY_CONFIG_PATH_ENV, "").strip()
+    )
     if configured_path:
         path = Path(os.path.expandvars(configured_path)).expanduser()
     else:
         path = default_config_directory(platform_name=platform_name, home=home)
     active_environment[_CONFIG_PATH_ENV] = str(path)
+    active_environment[_LEGACY_CONFIG_PATH_ENV] = str(path)
     return path
 
 
@@ -211,6 +216,7 @@ _DEFAULTS: dict[str, Any] = {
         "enabled": True,
         "templates_enabled": True,
         "completion_limit": 8,
+        "history_limit": 1000,
         "ai_enabled": True,
         "provider": "gemini",
         "gemini_model": "gemini-3.1-flash-lite",

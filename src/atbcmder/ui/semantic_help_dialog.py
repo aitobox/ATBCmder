@@ -4,6 +4,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
+    QLineEdit,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
@@ -18,16 +19,31 @@ class SemanticHelpDialog(QDialog):
         self,
         entries: list[tuple[str, str]],
         parent: QWidget | None = None,
+        *,
+        title: str | None = None,
+        detail_header: str | None = None,
+        filter_enabled: bool = False,
+        sortable: bool = False,
     ) -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("Semantic Command Help"))
+        self.setWindowTitle(title or tr("Semantic Command Help"))
         self.setModal(True)
         self.resize(760, 460)
 
         layout = QVBoxLayout(self)
+        self.search_edit: QLineEdit | None = None
+        if filter_enabled:
+            self.search_edit = QLineEdit(self)
+            self.search_edit.setPlaceholderText(tr("Filter commands..."))
+            self.search_edit.setClearButtonEnabled(True)
+            self.search_edit.textChanged.connect(self._filter_entries)
+            layout.addWidget(self.search_edit)
+
         self.command_tree = QTreeWidget(self)
         self.command_tree.setColumnCount(2)
-        self.command_tree.setHeaderLabels([tr("Command"), tr("Description")])
+        self.command_tree.setHeaderLabels([
+            tr("Command"), detail_header or tr("Description"),
+        ])
         self.command_tree.setRootIsDecorated(False)
         self.command_tree.setAlternatingRowColors(True)
         self.command_tree.setSelectionBehavior(
@@ -41,10 +57,13 @@ class SemanticHelpDialog(QDialog):
             item = QTreeWidgetItem([command, summary])
             item.setData(0, Qt.ItemDataRole.UserRole, command)
             self.command_tree.addTopLevelItem(item)
-        if self.command_tree.topLevelItemCount():
-            self.command_tree.setCurrentItem(self.command_tree.topLevelItem(0))
         self.command_tree.header().resizeSection(0, 470)
         self.command_tree.header().setStretchLastSection(True)
+        self.command_tree.setSortingEnabled(sortable)
+        if sortable:
+            self.command_tree.sortItems(1, Qt.SortOrder.DescendingOrder)
+        if self.command_tree.topLevelItemCount():
+            self.command_tree.setCurrentItem(self.command_tree.topLevelItem(0))
         self.command_tree.itemActivated.connect(self._accept_item)
         self.command_tree.itemDoubleClicked.connect(self._accept_item)
         layout.addWidget(self.command_tree)
@@ -61,7 +80,24 @@ class SemanticHelpDialog(QDialog):
 
     def selected_command(self) -> str:
         item = self.command_tree.currentItem()
-        return str(item.data(0, Qt.ItemDataRole.UserRole)) if item else ""
+        if item is None or item.isHidden():
+            return ""
+        return str(item.data(0, Qt.ItemDataRole.UserRole))
+
+    def _filter_entries(self, text: str) -> None:
+        needle = text.casefold().strip()
+        first_visible: QTreeWidgetItem | None = None
+        for index in range(self.command_tree.topLevelItemCount()):
+            item = self.command_tree.topLevelItem(index)
+            matches = not needle or any(
+                needle in item.text(column).casefold() for column in range(2)
+            )
+            item.setHidden(not matches)
+            if matches and first_visible is None:
+                first_visible = item
+        current = self.command_tree.currentItem()
+        if current is None or current.isHidden():
+            self.command_tree.setCurrentItem(first_visible)
 
     def _accept_current(self) -> None:
         if self.selected_command():

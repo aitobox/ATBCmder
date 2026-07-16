@@ -1,7 +1,7 @@
 import os
 import pytest
 import xml.etree.ElementTree as ET
-from atbcmder.core.config import Config, xml_to_dict, _LIST_TAGS
+from atbcmder.core.config import Config, resolve_config_directory, xml_to_dict, _LIST_TAGS
 
 @pytest.fixture(autouse=True)
 def mock_config_path(tmp_path):
@@ -117,6 +117,21 @@ def test_new_hotkey_defaults():
     assert hotkeys == {}
 
 
+def test_semantic_history_default_limit() -> None:
+    assert Config().get("semantic_filter", "history_limit") == 1000
+    assert Config().get("ui", "cmdline_visible") is True
+
+
+def test_config_directory_accepts_atbcmder_environment_variable(tmp_path) -> None:
+    environment = {"ATBCMDER_CONFIG_PATH": str(tmp_path / "preferences")}
+
+    path = resolve_config_directory(environment)
+
+    assert path == tmp_path / "preferences"
+    assert environment["ATBCMDER_CONFIG_PATH"] == str(path)
+    assert environment["ATMCMDER_CONFIG_PATH"] == str(path)
+
+
 # ---------------------------------------------------------------------------
 # Export / Import
 # ---------------------------------------------------------------------------
@@ -213,4 +228,3 @@ def test_export_import_roundtrip_preserves_lists(tmp_path):
     cfg2.import_from(export_path)
     assert cfg2.get("panels", "left_tabs") == ["a", "b", "c"]
     assert cfg2.get("view", "columns_left") == ["name", "size", "ext"]
-

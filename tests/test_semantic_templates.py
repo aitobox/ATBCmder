@@ -11,6 +11,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QDialog
 
 from atbcmder.core.semantic_filter import RuleBasedSemanticParser
+from atbcmder.core.semantic_history import SemanticCommandHistory
 from atbcmder.core.semantic_templates import SemanticTemplateCatalog
 
 
@@ -52,6 +53,7 @@ def test_catalog_exposes_localized_help_command_and_examples() -> None:
     catalog = SemanticTemplateCatalog(watch=False)
 
     assert catalog.action_for_text("/help") == "help.show"
+    assert catalog.action_for_text("/history") == "history.show"
     candidates = catalog.complete("/h", "zh_CN")
     assert any(
         candidate.action_id == "help.show" and candidate.completion == "/help"
@@ -274,7 +276,7 @@ def test_help_command_opens_dialog_and_keeps_file_panel(qtbot, tmp_path: Path) -
     assert any(entry.path == str(sample) for entry in model.entries)
     assert window._semantic_input_active is True
     assert window.cmd_edit.text() == selected_commands[0]
-    assert window.cmd_edit.hasFocus()
+    qtbot.waitUntil(window.cmd_edit.hasFocus, timeout=1000)
 
 
 def test_semantic_help_dialog_accepts_mouse_double_click_signal(qtbot) -> None:
@@ -292,3 +294,79 @@ def test_semantic_help_dialog_accepts_mouse_double_click_signal(qtbot) -> None:
 
     assert dialog.result() == QDialog.DialogCode.Accepted
     assert dialog.selected_command() == "/show images"
+
+
+def test_history_dialog_filters_and_sorts_commands(qtbot) -> None:
+    from atbcmder.ui.semantic_help_dialog import SemanticHelpDialog
+
+    dialog = SemanticHelpDialog(
+        [
+            ("/zeta", "2026-07-16T10:00:00+00:00"),
+            ("/show images", "2026-07-16T12:00:00+00:00"),
+            ("/alpha", "2026-07-16T11:00:00+00:00"),
+        ],
+        filter_enabled=True,
+        sortable=True,
+    )
+    qtbot.addWidget(dialog)
+    dialog.show()
+
+    assert dialog.search_edit is not None
+    assert dialog.command_tree.isSortingEnabled()
+    assert dialog.command_tree.topLevelItem(0).text(0) == "/show images"
+
+    dialog.search_edit.setText("images")
+    visible = [
+        dialog.command_tree.topLevelItem(index).text(0)
+        for index in range(dialog.command_tree.topLevelItemCount())
+        if not dialog.command_tree.topLevelItem(index).isHidden()
+    ]
+    assert visible == ["/show images"]
+    assert dialog.selected_command() == "/show images"
+
+    dialog.search_edit.clear()
+    dialog.command_tree.sortItems(0, Qt.SortOrder.AscendingOrder)
+    assert [
+        dialog.command_tree.topLevelItem(index).text(0)
+        for index in range(dialog.command_tree.topLevelItemCount())
+    ] == ["/alpha", "/show images", "/zeta"]
+
+
+def test_history_command_replays_selected_command(qtbot, tmp_path: Path) -> None:
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.ui.semantic_help_dialog import SemanticHelpDialog
+
+    with patch("atbcmder.core.config.Config.get") as config_get:
+        def value(section, option=None, default=None):
+            if option and "path" in option:
+                return str(tmp_path)
+            return default
+
+        config_get.side_effect = value
+        window = MainWindow()
+    qtbot.addWidget(window)
+    window._semantic_history = SemanticCommandHistory(tmp_path / "history.xml")
+    window._semantic_history.record("select files larger than 1MB", 1000)
+    window.show()
+    window.cmd_edit.setText("/history")
+    selected_commands: list[str] = []
+
+    def accept_first_command() -> None:
+        dialog = QApplication.activeModalWidget()
+        assert isinstance(dialog, SemanticHelpDialog)
+        tree = dialog.command_tree
+        assert dialog.search_edit is not None
+        assert tree.isSortingEnabled()
+        tree.setCurrentItem(tree.topLevelItem(0))
+        selected_commands.append(dialog.selected_command())
+        QTest.keyClick(tree, Qt.Key.Key_Return)
+
+    QTimer.singleShot(0, accept_first_command)
+    with patch.object(window, "_run_semantic_filter") as run_filter:
+        window._execute_cmd()
+        qtbot.waitUntil(lambda: run_filter.called, timeout=2000)
+
+    assert run_filter.call_args.args == (selected_commands[0],)
+    assert "/history" not in [
+        entry.command for entry in window._semantic_history.entries()
+    ]

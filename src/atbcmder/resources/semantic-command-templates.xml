@@ -80,6 +80,9 @@
     <Action Id="help.show" Canonical="help" LabelSource="Help index" Priority="120">
       <Alias>help</Alias><Alias Locale="zh_CN">帮助</Alias><Alias Locale="zh_TW">說明</Alias>
     </Action>
+    <Action Id="history.show" Canonical="history" LabelSource="Command history" Priority="115">
+      <Alias>history</Alias><Alias Locale="zh_CN">历史</Alias><Alias Locale="zh_CN">历史记录</Alias><Alias Locale="zh_TW">歷史</Alias><Alias Locale="zh_TW">歷史記錄</Alias>
+    </Action>
   </Actions>
 
   <Targets>
@@ -195,6 +198,7 @@
     <Example Action="group.apply" Locale="en" Text="group by extension" Summary="Group · Extension"/>
     <Example Action="stats.calculate" Locale="en" Text="calculate total size of selected items" Summary="Statistics · Selected · Total size"/>
     <Example Action="help.show" Locale="en" Text="help" Summary="List semantic command examples"/>
+    <Example Action="history.show" Locale="en" Text="history" Summary="List recently executed semantic commands"/>
     <Example Action="selection.replace" Locale="zh_CN" Text="选择所有文件" Summary="选择 · 文件 · 当前目录"/>
     <Example Action="selection.replace" Locale="zh_CN" Text="请选择所有大于 &lt;大小&gt; 的文件" Summary="选择 · 文件 · 大小 &gt; 数值"/>
     <Example Action="filter.show" Locale="zh_CN" Text="只显示今天修改的文件" Summary="显示 · 文件 · 今天修改"/>
@@ -211,6 +215,7 @@
     <Example Action="group.clear" Locale="zh_CN" Text="清除分组" Summary="清除 · 分组"/>
     <Example Action="stats.calculate" Locale="zh_CN" Text="统计已选文件的总大小" Summary="统计 · 已选项目 · 总大小"/>
     <Example Action="help.show" Locale="zh_CN" Text="help" Summary="列出语义命令示例"/>
+    <Example Action="history.show" Locale="zh_CN" Text="history" Summary="列出最近执行的语义命令"/>
     <Example Action="selection.replace" Locale="zh_TW" Text="選擇所有檔案" Summary="選擇 · 檔案 · 目前目錄"/>
     <Example Action="filter.show" Locale="zh_TW" Text="只顯示今天修改的檔案" Summary="顯示 · 檔案 · 今天修改"/>
     <Example Action="filter.exclude" Locale="zh_TW" Text="隱藏所有隱藏檔案" Summary="隱藏 · 隱藏檔案"/>
@@ -226,6 +231,7 @@
     <Example Action="group.clear" Locale="zh_TW" Text="清除分組" Summary="清除 · 分組"/>
     <Example Action="stats.calculate" Locale="zh_TW" Text="統計已選檔案的總大小" Summary="統計 · 已選項目 · 總大小"/>
     <Example Action="help.show" Locale="zh_TW" Text="help" Summary="列出語義命令示例"/>
+    <Example Action="history.show" Locale="zh_TW" Text="history" Summary="列出最近執行的語義命令"/>
     <!-- Localized conversational commands. Canonical is the executable, language-neutral form. -->
     <Example Action="selection.replace" Locale="en" Text="Please select all files larger than 1 MB, including subfolders" Summary="Select · Large files · Include subfolders" Canonical="select files larger than 1MB recursive"/>
     <Example Action="filter.show" Locale="en" Text="Please find all image files" Summary="Filter · Image files" Canonical="filter images files"/>

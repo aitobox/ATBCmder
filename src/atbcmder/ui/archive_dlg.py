@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import tr
 from atbcmder.core.archive_drivers import get_driver, is_7z_supported
+from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 
 
 # Compression-level combo labels (user-visible). Order matches self.level_combo indices.
@@ -68,8 +69,18 @@ class PackWorker(QThread):
             if self._cancelled:
                 self.finished_pack.emit(False, tr("Cancelled."))
             else:
+                log_operation(
+                    f"Pack to file {self.dest_archive}",
+                    [LogCategory.PACK_UNPACK],
+                    LogStatus.SUCCESS,
+                )
                 self.finished_pack.emit(True, tr("Successfully created archive: %s") % os.path.basename(self.dest_archive))
         except Exception as e:
+            log_operation(
+                f"Pack to file {self.dest_archive}: {e}",
+                [LogCategory.PACK_UNPACK],
+                LogStatus.ERROR,
+            )
             self.finished_pack.emit(False, str(e))
 
 
@@ -155,8 +166,18 @@ class ExtractWorker(QThread):
             if self._cancelled:
                 self.finished_extract.emit(False, tr("Cancelled."))
             else:
+                log_operation(
+                    f"Extract file {self.archive_path} -> {self.dest_dir}",
+                    [LogCategory.PACK_UNPACK],
+                    LogStatus.SUCCESS,
+                )
                 self.finished_extract.emit(True, tr("Extraction completed successfully."))
         except Exception as e:
+            log_operation(
+                f"Extract file {self.archive_path} -> {self.dest_dir}: {e}",
+                [LogCategory.PACK_UNPACK],
+                LogStatus.ERROR,
+            )
             self.finished_extract.emit(False, str(e))
 
 

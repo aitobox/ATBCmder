@@ -4,12 +4,16 @@ Coordinates panels, splitters, menu commands, and action buttons.
 """
 from __future__ import annotations
 
+import getpass
 import os
-import sys
+import platform
 import subprocess
+import sys
 from pathlib import Path
+
 from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer
 from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
+from PySide6.QtMultimedia import QMediaPlayer
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout,
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
@@ -30,6 +34,13 @@ from ..core.cmd_registry import get_registry
 from ..core.hotkeys import HotkeyManager
 from ..core.toolbar_manager import ToolbarManager, ToolbarItem
 from ..core.macros import expand_macros
+from ..core.operation_log import (
+    actual_log_path,
+    LogCategory,
+    LogStatus,
+    log_operation,
+    write_log,
+)
 from .file_panel import FilePanel
 from .utils import get_action_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog
@@ -38,7 +49,6 @@ from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
 from .editor import EditorDialog
 from .audio_player_dialog import AudioPlayerDialog
-from PySide6.QtMultimedia import QMediaPlayer
 
 # Advanced dialog imports
 from .search_dlg import SearchDialog
@@ -256,6 +266,13 @@ class MainWindow(QMainWindow):
         view = self.left_panel.current_view()
         if view:
             view.setFocus()
+
+        write_log(
+            f"Program start ({getpass.getuser()}/{platform.node()})",
+            categories=[LogCategory.START_SHUTDOWN],
+            status=LogStatus.INFORMATION,
+            respect_status_filter=False,
+        )
 
     def _setup_mac_toolbar(self):
         """配置 macOS 原生融合工具栏"""
@@ -563,7 +580,25 @@ class MainWindow(QMainWindow):
         inactive_path = inactive_model.current_path if inactive_model else ""
 
         args = expand_macros(item.command_args or "", active_path, inactive_path, sel_name)
-        QProcess.startDetached(item.command_id or "", args.split())
+        command = item.command_id or ""
+        write_log(
+            f"Launch external: Filename={command} / Param={args} / WorkDir={active_path}",
+            categories=[LogCategory.COMMAND_LINE_EXECUTION],
+            status=LogStatus.INFORMATION,
+            respect_status_filter=False,
+        )
+        detached_result = QProcess.startDetached(command, args.split())
+        if isinstance(detached_result, tuple):
+            success = bool(detached_result[0])
+        else:
+            success = bool(detached_result)
+        result = "Success!" if success else "Failed!"
+        write_log(
+            f"Result external: Result={result} / Filename={command} / Param={args} / WorkDir={active_path}",
+            categories=[LogCategory.COMMAND_LINE_EXECUTION],
+            status=LogStatus.INFORMATION,
+            respect_status_filter=False,
+        )
 
     def _init_menu(self) -> None:
         menubar = self.menuBar()
@@ -1192,9 +1227,11 @@ class MainWindow(QMainWindow):
         """Launch a specific application with the selected paths."""
         try:
             if sys.platform == "darwin":
-                subprocess.Popen(["open", "-a", app_path] + selected_paths)
+                command = ["open", "-a", app_path] + selected_paths
             else:
-                subprocess.Popen([app_path] + selected_paths)
+                command = [app_path] + selected_paths
+            work_dir = self.active_panel.current_model().current_path
+            self._launch_external(command, work_dir, use_work_dir=False)
         except Exception as e:
             QMessageBox.critical(self, tr("Error"), tr(f"Failed to launch application:\n{str(e)}"))
 
@@ -1430,7 +1467,21 @@ class MainWindow(QMainWindow):
                         selected = [entry]
         for entry in selected:
             if not entry.is_dir:
-                QDesktopServices.openUrl(QUrl.fromLocalFile(entry.path))
+                work_dir = os.path.dirname(entry.path)
+                write_log(
+                    f"Launch external: Filename={entry.path} / Param= / WorkDir={work_dir}",
+                    categories=[LogCategory.COMMAND_LINE_EXECUTION],
+                    status=LogStatus.INFORMATION,
+                    respect_status_filter=False,
+                )
+                success = QDesktopServices.openUrl(QUrl.fromLocalFile(entry.path))
+                result = "Success!" if success else "Failed!"
+                write_log(
+                    f"Result external: Result={result} / Filename={entry.path} / Param= / WorkDir={work_dir}",
+                    categories=[LogCategory.COMMAND_LINE_EXECUTION],
+                    status=LogStatus.INFORMATION,
+                    respect_status_filter=False,
+                )
 
     def _open_file(self, filepath: str) -> None:
         """Open a file — images use ImageViewerDialog, everything else uses UniversalViewerDialog."""
@@ -2437,7 +2488,19 @@ class MainWindow(QMainWindow):
                     os.symlink(src, dest)
                 else:
                     os.link(src, dest)
+                action = "Create symlink" if symbolic else "Create link"
+                log_operation(
+                    f"{action} {src} -> {dest}",
+                    [LogCategory.COPY_MOVE_LINK],
+                    LogStatus.SUCCESS,
+                )
             except Exception as e:
+                action = "Create symlink" if symbolic else "Create link"
+                log_operation(
+                    f"{action} {src} -> {dest}: {e}",
+                    [LogCategory.COPY_MOVE_LINK],
+                    LogStatus.ERROR,
+                )
                 QMessageBox.critical(self, tr("Error Creating %s") % op_name, tr("Could not create link for %s:\n%s") % (name, e))
 
         self.left_panel.current_model().refresh()
@@ -2608,14 +2671,17 @@ class MainWindow(QMainWindow):
 
     def cmd_RunTerm(self) -> None:
         path = self.active_panel.current_model().current_path
+        command: list[str] = []
         if os.name == "posix":
-            subprocess.Popen(["open", "-a", "Terminal", path])
+            command = ["open", "-a", "Terminal", path]
         elif os.name == "nt":
-            subprocess.Popen(["cmd.exe"], cwd=path)
+            command = ["cmd.exe"]
+        if command:
+            self._launch_external(command, path)
 
     def cmd_ShellExecute(self, command: str) -> None:
         path = self.active_panel.current_model().current_path
-        subprocess.Popen(command, shell=True, cwd=path)
+        self._launch_external(command, path, shell=True)
 
     def cmd_Exit(self) -> None:
         self.close()
@@ -2882,10 +2948,25 @@ class MainWindow(QMainWindow):
             ok = driver.test_integrity()
             driver.close()
             if ok:
+                log_operation(
+                    f"Test file integrity {entry.path}",
+                    [LogCategory.PACK_UNPACK],
+                    LogStatus.SUCCESS,
+                )
                 QMessageBox.information(self, tr("Test Archive"), tr("Archive test passed for:\n%s") % entry.name)
             else:
+                log_operation(
+                    f"Test file integrity {entry.path}",
+                    [LogCategory.PACK_UNPACK],
+                    LogStatus.ERROR,
+                )
                 QMessageBox.warning(self, tr("Test Archive"), tr("Archive test FAILED for:\n%s") % entry.name)
         except Exception as e:
+            log_operation(
+                f"Test file integrity {entry.path}: {e}",
+                [LogCategory.PACK_UNPACK],
+                LogStatus.ERROR,
+            )
             QMessageBox.warning(self, tr("Test Archive"), tr("Cannot test archive:\n%s\n\n%s") % (entry.name, str(e)))
 
     def cmd_CompareContents(self) -> None:
@@ -3299,9 +3380,7 @@ originally written in Pascal (Lazarus/FPC).</p>
 
     def _log_file_path(self) -> Path:
         """Get path for the application log file."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
-        cfg_dir.mkdir(parents=True, exist_ok=True)
-        return cfg_dir / "dcpy.log"
+        return actual_log_path(config=self._cfg)
 
     def cmd_ViewLogFile(self) -> None:
         """View the application log file in the internal viewer."""
@@ -3316,16 +3395,24 @@ originally written in Pascal (Lazarus/FPC).</p>
         """Clear the application log file."""
         log_path = self._log_file_path()
         if log_path.exists():
-            log_path.write_text("", encoding="utf-8")
-            self.statusBar().showMessage(tr("Log file cleared"), 3000)
+            answer = QMessageBox.question(
+                self,
+                tr("Log File"),
+                tr("Do you really want to delete log file (%s)?") % str(log_path),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if answer == QMessageBox.StandardButton.Yes:
+                try:
+                    log_path.unlink()
+                    self.statusBar().showMessage(tr("Log file cleared"), 3000)
+                except OSError as error:
+                    QMessageBox.critical(self, tr("Log File"), str(error))
         else:
             QMessageBox.information(self, tr("Log File"), tr("Log file does not exist."))
 
     def cmd_ClearLogWindow(self) -> None:
         """Clear the log window (if visible)."""
-        log_path = self._log_file_path()
-        if log_path.exists():
-            log_path.write_text("", encoding="utf-8")
         self.statusBar().showMessage(tr("Log window cleared"), 3000)
     def cmd_LoadList(self) -> None:
         """Load a file list (one path per line) into the active panel as a flat list."""
@@ -3386,7 +3473,14 @@ originally written in Pascal (Lazarus/FPC).</p>
             if len(parts) >= 2:
                 cmd_str = parts[1].strip()
                 act = menu.addAction(parts[0].strip())
-                act.triggered.connect(lambda checked=False, c=cmd_str: subprocess.Popen(c, shell=True))
+                work_dir = self.active_panel.current_model().current_path
+                act.triggered.connect(
+                    lambda checked=False, c=cmd_str, cwd=work_dir: self._launch_external(
+                        c,
+                        cwd,
+                        shell=True,
+                    )
+                )
         menu.exec(self.mapToGlobal(QPoint(100, 100)))
 
     def cmd_OpenVirtualFileSystemList(self) -> None:
@@ -3965,10 +4059,49 @@ originally written in Pascal (Lazarus/FPC).</p>
 
         cwd = model.current_path
         try:
-            subprocess.Popen(cmd, shell=True, cwd=cwd)
+            self._launch_external(cmd, cwd, shell=True)
             self.cmd_edit.clear()
         except Exception as e:
             QMessageBox.critical(self, tr("Error Running Command"), str(e))
+
+    def _launch_external(
+        self,
+        command: str | list[str],
+        work_dir: str,
+        *,
+        shell: bool = False,
+        use_work_dir: bool = True,
+    ) -> subprocess.Popen:
+        filename = command if isinstance(command, str) else command[0]
+        parameters = "" if isinstance(command, str) else " ".join(command[1:])
+        write_log(
+            f"Launch external: Filename={filename} / Param={parameters} / WorkDir={work_dir}",
+            categories=[LogCategory.COMMAND_LINE_EXECUTION],
+            status=LogStatus.INFORMATION,
+            respect_status_filter=False,
+        )
+        try:
+            popen_options = {}
+            if shell:
+                popen_options["shell"] = True
+            if use_work_dir:
+                popen_options["cwd"] = work_dir
+            process = subprocess.Popen(command, **popen_options)
+        except Exception:
+            write_log(
+                f"Result external: Result=Failed! / Filename={filename} / Param={parameters} / WorkDir={work_dir}",
+                categories=[LogCategory.COMMAND_LINE_EXECUTION],
+                status=LogStatus.INFORMATION,
+                respect_status_filter=False,
+            )
+            raise
+        write_log(
+            f"Result external: Result=Success! / Filename={filename} / Param={parameters} / WorkDir={work_dir}",
+            categories=[LogCategory.COMMAND_LINE_EXECUTION],
+            status=LogStatus.INFORMATION,
+            respect_status_filter=False,
+        )
+        return process
 
     def _has_active_operations(self) -> bool:
         """Return True if there are running copy/move/delete/wipe workers."""
@@ -4063,5 +4196,12 @@ originally written in Pascal (Lazarus/FPC).</p>
             for tab in panel.tabs:
                 if getattr(tab, "model", None):
                     tab.model.shutdown()
+
+        write_log(
+            f"Program shutdown ({getpass.getuser()}/{platform.node()})",
+            categories=[LogCategory.START_SHUTDOWN],
+            status=LogStatus.INFORMATION,
+            respect_status_filter=False,
+        )
 
         super().closeEvent(event)

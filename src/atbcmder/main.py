@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QFont
 
 from .core import i18n
-from .core.config import Config
+from .core.config import Config, config_file_path, ensure_config_directory
 from .ui.main_window import MainWindow
 
 
@@ -23,6 +23,14 @@ def _resolve_language(cfg: Config) -> str | None:
     if raw in (None, "", "auto"):
         return None
     return raw
+
+
+def _initialize_configuration() -> Config:
+    ensure_config_directory()
+    cfg = Config()
+    if not config_file_path().exists():
+        cfg.save()
+    return cfg
 
 
 def main() -> None:
@@ -41,8 +49,7 @@ def main() -> None:
     # Configure Fusion style for cross-platform consistency
     app.setStyle("Fusion")
 
-    # Set default configuration
-    cfg = Config()
+    cfg = _initialize_configuration()
 
     # Initialise gettext before any widget is built so tr() resolves correctly.
     i18n.setup(language=_resolve_language(cfg))

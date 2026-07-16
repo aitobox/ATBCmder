@@ -15,6 +15,7 @@ from .page_tabs import TabsPage
 from .page_fileview import FileViewPage
 from .page_toolbar import ToolbarOptionsPage
 from .page_operations import OperationsPage
+from .page_log import LogPage
 from ...core.i18n import tr
 
 
@@ -60,6 +61,8 @@ class OptionsDialog(QDialog):
         self._add_page(TabsPage())
         self._add_page(ToolbarOptionsPage(self))
         self._add_page(OperationsPage())
+        self.log_page = LogPage(self)
+        self._add_page(self.log_page)
 
         self._list.currentRowChanged.connect(self._stacked.setCurrentIndex)
         self._list.setCurrentRow(0)
@@ -70,13 +73,17 @@ class OptionsDialog(QDialog):
         main_layout.addLayout(split_layout)
 
         # Standard buttons
-        btn_box = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel,
+        self._button_box = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Ok
+            | QDialogButtonBox.StandardButton.Cancel
+            | QDialogButtonBox.StandardButton.Apply,
             self
         )
-        btn_box.accepted.connect(self._on_save)
-        btn_box.rejected.connect(self.reject)
-        main_layout.addWidget(btn_box)
+        self._button_box.accepted.connect(self._on_save)
+        self._button_box.rejected.connect(self.reject)
+        apply_button = self._button_box.button(QDialogButtonBox.StandardButton.Apply)
+        apply_button.clicked.connect(self._on_apply)
+        main_layout.addWidget(self._button_box)
 
         self.retranslate_ui()
 
@@ -114,6 +121,13 @@ class OptionsDialog(QDialog):
                 return
 
     def _on_save(self) -> None:
+        self._save_pages()
+        self.accept()
+
+    def _on_apply(self) -> None:
+        self._save_pages()
+
+    def _save_pages(self) -> None:
         from ...core.i18n import current_language, change_language
         old_lang = current_language()
 
@@ -131,5 +145,3 @@ class OptionsDialog(QDialog):
                 method = getattr(page, "retranslate_ui", None)
                 if callable(method):
                     method()
-
-        self.accept()

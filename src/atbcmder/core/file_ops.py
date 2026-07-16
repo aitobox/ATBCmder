@@ -12,8 +12,10 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
+
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target
+from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 
 
 class FileOpResult:
@@ -505,8 +507,22 @@ class CopyMoveWorker(QThread):
                 else:
                     self._copy_or_move_recursive(src, dest, is_move=False)
 
+                if not self._cancelled:
+                    action = "Move file" if self._move else "Copy file"
+                    log_operation(
+                        f"{action} {src} -> {dest}",
+                        [LogCategory.COPY_MOVE_LINK],
+                        LogStatus.SUCCESS,
+                    )
+
             except Exception as e:
                 errors.append(f"{name}: {e}")
+                action = "Move file" if self._move else "Copy file"
+                log_operation(
+                    f"{action} {src} -> {dest}: {e}",
+                    [LogCategory.COPY_MOVE_LINK],
+                    LogStatus.ERROR,
+                )
 
         if self._cancelled:
             self.finished.emit(False, "Cancelled")
@@ -567,14 +583,17 @@ class DeleteWorker(QThread):
             self.progress.emit(name, i, total)
 
             try:
+                is_directory = os.path.isdir(path) and not os.path.islink(path)
                 if self._use_trash:
                     if _trash_fn is not None:
                         _trash_fn(path)
+                        self._log_result(path, is_directory, LogStatus.SUCCESS)
                         continue
                     # Fallback: try send2trash directly
                     try:
                         import send2trash
                         send2trash.send2trash(path)
+                        self._log_result(path, is_directory, LogStatus.SUCCESS)
                         continue
                     except ImportError:
                         pass
@@ -583,13 +602,29 @@ class DeleteWorker(QThread):
                     shutil.rmtree(path)
                 else:
                     os.unlink(path)
+                self._log_result(path, is_directory, LogStatus.SUCCESS)
             except Exception as e:
                 errors.append(f"{name}: {e}")
+                self._log_result(path, is_directory, LogStatus.ERROR, str(e))
 
         if errors:
             self.finished.emit(False, "\n".join(errors[:10]))
         else:
             self.finished.emit(True, f"Deleted {total} item(s)")
+
+    @staticmethod
+    def _log_result(
+        path: str,
+        is_directory: bool,
+        status: LogStatus,
+        detail: str = "",
+    ) -> None:
+        action = "Remove directory" if is_directory else "Delete file"
+        categories = [LogCategory.DELETE]
+        if is_directory:
+            categories.append(LogCategory.DIRECTORY_OPERATIONS)
+        suffix = f": {detail}" if detail else ""
+        log_operation(f"{action} {path}{suffix}", categories, status)
 
 
 
@@ -621,9 +656,20 @@ class WipeWorker(QThread):
             self.progress.emit(name, i, total)
 
             try:
+                is_directory = os.path.isdir(path) and not os.path.islink(path)
                 self._wipe_recursive(path)
+                action = "Wipe directory" if is_directory else "Wipe file"
+                categories = [LogCategory.DELETE]
+                if is_directory:
+                    categories.append(LogCategory.DIRECTORY_OPERATIONS)
+                log_operation(f"{action} {path}", categories, LogStatus.SUCCESS)
             except Exception as e:
                 errors.append(f"{name}: {e}")
+                action = "Wipe directory" if is_directory else "Wipe file"
+                categories = [LogCategory.DELETE]
+                if is_directory:
+                    categories.append(LogCategory.DIRECTORY_OPERATIONS)
+                log_operation(f"{action} {path}: {e}", categories, LogStatus.ERROR)
 
         if self._cancelled:
             self.finished.emit(False, "Cancelled")
@@ -711,18 +757,43 @@ def wipe_path(path: str, passes: int = 3) -> None:
 def make_directory(path: str) -> FileOpResult:
     try:
         os.makedirs(path, exist_ok=False)
+        log_operation(
+            f"Create directory {path}",
+            [LogCategory.DIRECTORY_OPERATIONS],
+            LogStatus.SUCCESS,
+        )
         return FileOpResult(True, f"Created: {path}")
     except FileExistsError:
+        log_operation(
+            f"Create directory {path}: Already exists",
+            [LogCategory.DIRECTORY_OPERATIONS],
+            LogStatus.ERROR,
+        )
         return FileOpResult(False, f"Already exists: {path}")
     except OSError as e:
+        log_operation(
+            f"Create directory {path}: {e}",
+            [LogCategory.DIRECTORY_OPERATIONS],
+            LogStatus.ERROR,
+        )
         return FileOpResult(False, str(e))
 
 
 def rename_file(old: str, new: str) -> FileOpResult:
     try:
         os.rename(old, new)
+        log_operation(
+            f"Move file {old} -> {new}",
+            [LogCategory.COPY_MOVE_LINK],
+            LogStatus.SUCCESS,
+        )
         return FileOpResult(True)
     except OSError as e:
+        log_operation(
+            f"Move file {old} -> {new}: {e}",
+            [LogCategory.COPY_MOVE_LINK],
+            LogStatus.ERROR,
+        )
         return FileOpResult(False, str(e))
 
 

@@ -7,6 +7,7 @@ from __future__ import annotations
 import os
 import shutil
 import filecmp
+
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
@@ -15,6 +16,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import ntr, tr
+from ..core.operation_log import LogCategory, LogStatus, log_operation
 
 
 class SyncCompareWorker(QThread):
@@ -170,6 +172,11 @@ class SyncExecuteWorker(QThread):
                         shutil.copytree(l_path, r_path, dirs_exist_ok=True)
                     else:
                         shutil.copy2(l_path, r_path)
+                    log_operation(
+                        f"Copy file {l_path} -> {r_path}",
+                        [LogCategory.COPY_MOVE_LINK],
+                        LogStatus.SUCCESS,
+                    )
                     success_count += 1
                 elif op == "<-":
                     # Copy right to left
@@ -180,21 +187,48 @@ class SyncExecuteWorker(QThread):
                             shutil.copytree(r_path, l_path, dirs_exist_ok=True)
                         else:
                             shutil.copy2(r_path, l_path)
+                        log_operation(
+                            f"Copy file {r_path} -> {l_path}",
+                            [LogCategory.COPY_MOVE_LINK],
+                            LogStatus.SUCCESS,
+                        )
                         success_count += 1
                     else:
                         # Asymmetric sync deletes files in target (right) that don't exist in source (left)
                         if r_path and os.path.exists(r_path):
-                            if os.path.isdir(r_path):
+                            is_directory = os.path.isdir(r_path)
+                            if is_directory:
                                 shutil.rmtree(r_path)
                             else:
                                 os.unlink(r_path)
+                            action = "Remove directory" if is_directory else "Delete file"
+                            categories = [LogCategory.DELETE]
+                            if is_directory:
+                                categories.append(LogCategory.DIRECTORY_OPERATIONS)
+                            log_operation(
+                                f"{action} {r_path}",
+                                categories,
+                                LogStatus.SUCCESS,
+                            )
                             success_count += 1
                 elif op == "!=":
                     # Conflict: skip or prompt. We just skip for bulk sync safety
                     pass
             except Exception as e:
-                # Log error
-                pass
+                if op == "->":
+                    action = f"Copy file {l_path} -> {r_path}"
+                    categories = [LogCategory.COPY_MOVE_LINK]
+                elif op == "<-" and not self.asymmetric:
+                    action = f"Copy file {r_path} -> {l_path}"
+                    categories = [LogCategory.COPY_MOVE_LINK]
+                else:
+                    is_directory = bool(r_path) and os.path.isdir(r_path)
+                    action_name = "Remove directory" if is_directory else "Delete file"
+                    action = f"{action_name} {r_path}"
+                    categories = [LogCategory.DELETE]
+                    if is_directory:
+                        categories.append(LogCategory.DIRECTORY_OPERATIONS)
+                log_operation(f"{action}: {e}", categories, LogStatus.ERROR)
                 
         if self._cancelled:
             self.finished_sync.emit(False, tr("Cancelled."))

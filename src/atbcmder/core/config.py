@@ -5,16 +5,46 @@ Stores and retrieves settings from an XML config file compatible with atbcmder.x
 import os
 import re
 import sys
+from collections.abc import MutableMapping
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
-if sys.platform == "darwin":
-    _CONFIG_DIR = Path.home() / "Library" / "Application Support" / "atbcmder"
-else:
-    _CONFIG_DIR = Path.home() / ".config" / "atbcmder"
+
+_CONFIG_PATH_ENV = "ATMCMDER_CONFIG_PATH"
+
+
+def default_config_directory(
+    *,
+    platform_name: str | None = None,
+    home: Path | None = None,
+) -> Path:
+    active_platform = platform_name or sys.platform
+    home_directory = home or Path.home()
+    if active_platform == "darwin":
+        return home_directory / "Library" / "Preferences" / "atbcmder"
+    return home_directory / ".config" / "atbcmder"
+
+
+def resolve_config_directory(
+    environment: MutableMapping[str, str] | None = None,
+    *,
+    platform_name: str | None = None,
+    home: Path | None = None,
+) -> Path:
+    active_environment = environment if environment is not None else os.environ
+    configured_path = active_environment.get(_CONFIG_PATH_ENV, "").strip()
+    if configured_path:
+        path = Path(os.path.expandvars(configured_path)).expanduser()
+    else:
+        path = default_config_directory(platform_name=platform_name, home=home)
+    active_environment[_CONFIG_PATH_ENV] = str(path)
+    return path
+
+
+_CONFIG_DIR = resolve_config_directory()
 
 _CONFIG_FILE = _CONFIG_DIR / "atbcmder.xml"
 
@@ -204,6 +234,25 @@ _DEFAULTS: dict[str, Any] = {
         "exclude_dirs": [],
         "soft_cap": 50000,
         "batch_size": 400,
+    },
+    "log": {
+        "enabled": True,
+        "filename": "%ATMCMDER_CONFIG_PATH%/atbcmder.log",
+        "include_date": False,
+        "file_count": 0,
+        "rotation_enabled": True,
+        "rotation_size_mb": 10,
+        "rotation_file_count": 5,
+        "copy_move_link": True,
+        "delete": True,
+        "directory_operations": True,
+        "pack_unpack": True,
+        "filesystem_plugins": True,
+        "start_shutdown": True,
+        "command_line_execution": True,
+        "success": True,
+        "errors": True,
+        "information": True,
     },
     "history_size": 50,
 }
@@ -471,6 +520,20 @@ class Config:
     def update(self, overrides: dict[str, Any]) -> None:
         """Recursively update configuration with a dictionary of changes."""
         _deep_merge(self._data, overrides)
+
+
+def config_directory() -> Path:
+    return _CONFIG_DIR
+
+
+def config_file_path() -> Path:
+    return _CONFIG_FILE
+
+
+def ensure_config_directory() -> Path:
+    _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    os.environ[_CONFIG_PATH_ENV] = str(_CONFIG_DIR)
+    return _CONFIG_DIR
 
 
 def _deep_copy(obj: Any) -> Any:

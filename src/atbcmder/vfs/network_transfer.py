@@ -6,6 +6,7 @@ from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
 
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode
+from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
 
@@ -252,7 +253,13 @@ class NetworkTransferWorker(QThread):
         dest_vfs, dest_path = self._get_vfs_and_path(self._dest_dir)
 
         if dest_is_vfs and not dest_vfs:
-            self.finished.emit(False, "Failed to connect to destination VFS")
+            message = "Failed to connect to destination VFS"
+            log_operation(
+                message,
+                [LogCategory.FILESYSTEM_PLUGINS],
+                LogStatus.ERROR,
+            )
+            self.finished.emit(False, message)
             return
 
         for src in self._sources:
@@ -261,6 +268,7 @@ class NetworkTransferWorker(QThread):
                 return
 
             try:
+                previous_error_count = len(self._errors)
                 src_is_vfs = self._is_vfs(src)
                 src_vfs, src_path = self._get_vfs_and_path(src)
 
@@ -276,8 +284,28 @@ class NetworkTransferWorker(QThread):
                     self._transfer_local_to_vfs(src_path, dest_vfs, dest_path)
                 else:
                     self._transfer_vfs_to_vfs(src_vfs, src_path, dest_vfs, dest_path)
+                action = "Move file" if self._move else "Copy file"
+                new_errors = self._errors[previous_error_count:]
+                if new_errors:
+                    log_operation(
+                        f"{action} {src} -> {self._dest_dir}: {'; '.join(new_errors)}",
+                        [LogCategory.FILESYSTEM_PLUGINS],
+                        LogStatus.ERROR,
+                    )
+                else:
+                    log_operation(
+                        f"{action} {src} -> {self._dest_dir}",
+                        [LogCategory.FILESYSTEM_PLUGINS],
+                        LogStatus.SUCCESS,
+                    )
             except Exception as e:
                 self._errors.append(f"{os.path.basename(src)}: {e}")
+                action = "Move file" if self._move else "Copy file"
+                log_operation(
+                    f"{action} {src} -> {self._dest_dir}: {e}",
+                    [LogCategory.FILESYSTEM_PLUGINS],
+                    LogStatus.ERROR,
+                )
 
         if self._cancelled:
             self.finished.emit(False, "Cancelled")

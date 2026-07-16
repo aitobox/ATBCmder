@@ -1,21 +1,25 @@
 """Quick search/filter options page."""
 from __future__ import annotations
 
-from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox,
-                                QVBoxLayout, QGroupBox, QLabel,
-                                QWidget, QRadioButton, QButtonGroup)
+from PySide6.QtWidgets import (
+    QButtonGroup,
+    QCheckBox,
+    QGroupBox,
+    QRadioButton,
+    QVBoxLayout,
+    QWidget,
+)
 
-from atbcmder.ui.options.base_page import BaseOptionsPage
+from atbcmder.core.config import Config
 from atbcmder.core.i18n import tr
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 
 class QuickSearchPage(BaseOptionsPage):
-    """Quick search and quick filter configuration options page."""
-
     page_title = "Quick Search/Filter"
     page_category = "General"
 
-    def __init__(self, parent=None) -> None:
+    def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._build_ui()
         self.load_settings()
@@ -23,144 +27,111 @@ class QuickSearchPage(BaseOptionsPage):
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
 
-        # Trigger Mode group
-        self._trigger_group = QGroupBox()
-        trigger_layout = QVBoxLayout(self._trigger_group)
-        self._trigger_btn_group = QButtonGroup(self)
+        self._exact_group = QGroupBox(self)
+        exact_layout = QVBoxLayout(self._exact_group)
+        self._beginning_check = QCheckBox(self._exact_group)
+        self._ending_check = QCheckBox(self._exact_group)
+        exact_layout.addWidget(self._beginning_check)
+        exact_layout.addWidget(self._ending_check)
+        layout.addWidget(self._exact_group)
 
-        self._trigger_cmd_opt_letter = QRadioButton()
-        self._trigger_opt_letter = QRadioButton()
-        self._trigger_letter_implicit = QRadioButton()
-        self._trigger_letter_explicit = QRadioButton()
-        self._trigger_disabled = QRadioButton()
+        self._items_group = QGroupBox(self)
+        items_layout = QVBoxLayout(self._items_group)
+        self._files_radio = QRadioButton(self._items_group)
+        self._directories_radio = QRadioButton(self._items_group)
+        self._both_radio = QRadioButton(self._items_group)
+        self._items_buttons = QButtonGroup(self)
+        for button in (self._files_radio, self._directories_radio, self._both_radio):
+            self._items_buttons.addButton(button)
+            items_layout.addWidget(button)
+        layout.addWidget(self._items_group)
 
-        self._trigger_btn_group.addButton(self._trigger_cmd_opt_letter)
-        self._trigger_btn_group.addButton(self._trigger_opt_letter)
-        self._trigger_btn_group.addButton(self._trigger_letter_implicit)
-        self._trigger_btn_group.addButton(self._trigger_letter_explicit)
-        self._trigger_btn_group.addButton(self._trigger_disabled)
+        self._case_group = QGroupBox(self)
+        case_layout = QVBoxLayout(self._case_group)
+        self._case_sensitive_radio = QRadioButton(self._case_group)
+        self._case_insensitive_radio = QRadioButton(self._case_group)
+        self._case_buttons = QButtonGroup(self)
+        self._case_buttons.addButton(self._case_sensitive_radio)
+        self._case_buttons.addButton(self._case_insensitive_radio)
+        case_layout.addWidget(self._case_sensitive_radio)
+        case_layout.addWidget(self._case_insensitive_radio)
+        layout.addWidget(self._case_group)
 
-        self._trigger_btn_group.buttonClicked.connect(self.mark_dirty)
-
-        trigger_layout.addWidget(self._trigger_cmd_opt_letter)
-        trigger_layout.addWidget(self._trigger_opt_letter)
-        trigger_layout.addWidget(self._trigger_letter_implicit)
-        trigger_layout.addWidget(self._trigger_letter_explicit)
-        trigger_layout.addWidget(self._trigger_disabled)
-
-        layout.addWidget(self._trigger_group)
-
-        # Quick Search group
-        self._search_group = QGroupBox()
-        search_form = QFormLayout(self._search_group)
-
-        self._beginning_check = QCheckBox()
-        self._beginning_check.toggled.connect(self.mark_dirty)
-        search_form.addRow(self._beginning_check)
-
-        self._ending_check = QCheckBox()
-        self._ending_check.toggled.connect(self.mark_dirty)
-        search_form.addRow(self._ending_check)
-
-        self._case_check = QCheckBox()
-        self._case_check.toggled.connect(self.mark_dirty)
-        search_form.addRow(self._case_check)
-
-        self._diacritics_check = QCheckBox()
-        self._diacritics_check.toggled.connect(self.mark_dirty)
-        search_form.addRow(self._diacritics_check)
-
-        # Combobox items are config keys — left unwrapped.
-        self._items_combo = QComboBox()
-        self._items_combo.addItems(["files_and_directories", "files", "directories"])
-        self._items_combo.currentTextChanged.connect(self.mark_dirty)
-        self._items_label = QLabel()
-        search_form.addRow(self._items_label, self._items_combo)
-
-        layout.addWidget(self._search_group)
-
-        # Quick Filter group
-        self._filter_group = QGroupBox()
-        filter_form = QFormLayout(self._filter_group)
-
-        self._autohide_check = QCheckBox()
-        self._autohide_check.toggled.connect(self.mark_dirty)
-        filter_form.addRow(self._autohide_check)
-
-        self._save_session_check = QCheckBox()
-        self._save_session_check.toggled.connect(self.mark_dirty)
-        filter_form.addRow(self._save_session_check)
-
-        layout.addWidget(self._filter_group)
+        self._options_group = QGroupBox(self)
+        options_layout = QVBoxLayout(self._options_group)
+        self._autohide_check = QCheckBox(self._options_group)
+        self._save_session_check = QCheckBox(self._options_group)
+        options_layout.addWidget(self._autohide_check)
+        options_layout.addWidget(self._save_session_check)
+        layout.addWidget(self._options_group)
         layout.addStretch()
+
+        self._case_check = self._case_sensitive_radio
+        for button in (
+            self._beginning_check,
+            self._ending_check,
+            self._files_radio,
+            self._directories_radio,
+            self._both_radio,
+            self._case_sensitive_radio,
+            self._case_insensitive_radio,
+            self._autohide_check,
+            self._save_session_check,
+        ):
+            button.toggled.connect(self.mark_dirty)
 
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
-        self._trigger_group.setTitle(tr("Trigger Mode"))
-        self._trigger_cmd_opt_letter.setText(tr("Cmd+Opt+Letter"))
-        self._trigger_opt_letter.setText(tr("Opt+Letter"))
-        self._trigger_letter_implicit.setText(tr("Letter only (implicit)"))
-        self._trigger_letter_explicit.setText(tr("Letter only (dialog)"))
-        self._trigger_disabled.setText(tr("Disabled"))
-
-        self._search_group.setTitle(tr("Quick Search"))
-        self._beginning_check.setText(tr("Match beginning of filename"))
-        self._ending_check.setText(tr("Match ending of filename"))
-        self._case_check.setText(tr("Case sensitive"))
-        self._diacritics_check.setText(tr("Diacritics sensitive"))
-        self._items_label.setText(tr("Items to search:"))
-
-        self._filter_group.setTitle(tr("Quick Filter"))
-        self._autohide_check.setText(tr("Auto-hide filter bar when empty"))
-        self._save_session_check.setText(tr("Save session modifications"))
+        self._exact_group.setTitle(tr("Exact name match"))
+        self._beginning_check.setText(tr("Beginning (name must start with first typed character)"))
+        self._ending_check.setText(tr("Ending (last character before a typed dot . must match)"))
+        self._items_group.setTitle(tr("Search for these items"))
+        self._files_radio.setText(tr("Files"))
+        self._directories_radio.setText(tr("Directories"))
+        self._both_radio.setText(tr("Files and Directories"))
+        self._case_group.setTitle(tr("Search case"))
+        self._case_sensitive_radio.setText(tr("Sensitive"))
+        self._case_insensitive_radio.setText(tr("Insensitive"))
+        self._options_group.setTitle(tr("Options"))
+        self._autohide_check.setText(tr("Hide filter panel when not focused"))
+        self._save_session_check.setText(tr("Keep saving setting modifications for next session"))
 
     def load_settings(self) -> None:
-        from atbcmder.core.config import Config
         cfg = Config()
-        
-        trigger_mode = cfg.get("quick_search", "trigger_mode", default="letter_explicit")
-        if trigger_mode == "cmd_opt_letter":
-            self._trigger_cmd_opt_letter.setChecked(True)
-        elif trigger_mode == "opt_letter":
-            self._trigger_opt_letter.setChecked(True)
-        elif trigger_mode == "letter_implicit":
-            self._trigger_letter_implicit.setChecked(True)
-        elif trigger_mode == "disabled":
-            self._trigger_disabled.setChecked(True)
-        else:
-            self._trigger_letter_explicit.setChecked(True)
-
         self._beginning_check.setChecked(cfg.get("quick_search", "match_beginning", default=True))
         self._ending_check.setChecked(cfg.get("quick_search", "match_ending", default=True))
-        self._case_check.setChecked(cfg.get("quick_search", "case_sensitive", default=False))
-        self._diacritics_check.setChecked(cfg.get("quick_search", "diacritics", default=True))
-        self._items_combo.setCurrentText(cfg.get("quick_search", "items", default="files_and_directories"))
+
+        items = cfg.get("quick_search", "items", default="files_and_directories")
+        if items == "files":
+            self._files_radio.setChecked(True)
+        elif items == "directories":
+            self._directories_radio.setChecked(True)
+        else:
+            self._both_radio.setChecked(True)
+
+        if cfg.get("quick_search", "case_sensitive", default=False):
+            self._case_sensitive_radio.setChecked(True)
+        else:
+            self._case_insensitive_radio.setChecked(True)
+
         self._autohide_check.setChecked(cfg.get("quick_filter", "auto_hide", default=True))
         self._save_session_check.setChecked(cfg.get("quick_filter", "save_session", default=False))
         self.mark_clean()
 
     def save_settings(self) -> None:
-        from atbcmder.core.config import Config
         cfg = Config()
-
-        if self._trigger_cmd_opt_letter.isChecked():
-            trigger_mode = "cmd_opt_letter"
-        elif self._trigger_opt_letter.isChecked():
-            trigger_mode = "opt_letter"
-        elif self._trigger_letter_implicit.isChecked():
-            trigger_mode = "letter_implicit"
-        elif self._trigger_disabled.isChecked():
-            trigger_mode = "disabled"
+        if self._files_radio.isChecked():
+            items = "files"
+        elif self._directories_radio.isChecked():
+            items = "directories"
         else:
-            trigger_mode = "letter_explicit"
-        cfg.set("quick_search", "trigger_mode", trigger_mode)
+            items = "files_and_directories"
 
         cfg.set("quick_search", "match_beginning", self._beginning_check.isChecked())
         cfg.set("quick_search", "match_ending", self._ending_check.isChecked())
-        cfg.set("quick_search", "case_sensitive", self._case_check.isChecked())
-        cfg.set("quick_search", "diacritics", self._diacritics_check.isChecked())
-        cfg.set("quick_search", "items", self._items_combo.currentText())
+        cfg.set("quick_search", "case_sensitive", self._case_sensitive_radio.isChecked())
+        cfg.set("quick_search", "items", items)
         cfg.set("quick_filter", "auto_hide", self._autohide_check.isChecked())
         cfg.set("quick_filter", "save_session", self._save_session_check.isChecked())
         cfg.save()

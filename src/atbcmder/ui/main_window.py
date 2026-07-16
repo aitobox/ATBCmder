@@ -123,11 +123,12 @@ class MainWindow(QMainWindow):
         # Track focus globally to always know which panel is active
         from PySide6.QtWidgets import QApplication
         QApplication.instance().focusChanged.connect(self._on_focus_changed)
-        QApplication.instance().focusChanged.connect(self._on_focus_changed)
 
         # Set equal click signals
         self.left_panel.equal_clicked.connect(self._on_left_equal_clicked)
         self.right_panel.equal_clicked.connect(self._on_right_equal_clicked)
+        self.left_panel.switch_panel_requested.connect(self.toggle_panel_focus)
+        self.right_panel.switch_panel_requested.connect(self.toggle_panel_focus)
 
         # Connect drag and drop signals
         self.left_panel.files_dropped.connect(self._on_files_dropped)
@@ -1569,13 +1570,6 @@ class MainWindow(QMainWindow):
     def cmd_FocusCmdLine(self) -> None:
         self.cmd_edit.setFocus()
 
-    def cmd_QuickSearch(self) -> None:
-        if self.active_panel:
-            self.active_panel.show_quick_search()
-
-    def cmd_QuickFilter(self) -> None:
-        self.cmd_QuickSearch()
-
     def cmd_FocusSwap(self) -> None:
         self.toggle_panel_focus()
 
@@ -2409,6 +2403,7 @@ class MainWindow(QMainWindow):
             # (refresh is async; re-fit using the entries already in memory so
             # toggling auto-fit / fixed widths takes effect without a reload).
             for panel in (self.left_panel, self.right_panel):
+                panel.quick_search_overlay.load_options()
                 view = panel.current_view()
                 if view is not None and hasattr(view, "_apply_column_widths"):
                     view._apply_column_widths()
@@ -3910,10 +3905,16 @@ originally written in Pascal (Lazarus/FPC).</p>
         target.toggle_quick_view()
 
     def cmd_QuickSearch(self) -> None:
-        pass
+        if self.active_panel:
+            self.active_panel.show_quick_search()
 
     def cmd_QuickFilter(self) -> None:
-        pass
+        if self.active_panel:
+            self.active_panel.show_quick_filter()
+
+    def cmd_ShowQuickFilter(self) -> None:
+        if self.active_panel:
+            self.active_panel.toggle_quick_filter()
 
     def cmd_LeftBriefView(self, checked: bool) -> None:
         self.left_panel.set_brief_view(checked)

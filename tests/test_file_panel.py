@@ -274,7 +274,7 @@ def test_quick_search_activation(qtbot, tmp_path, mock_config):
     from atbcmder.ui.file_panel import FilePanel
     from PySide6.QtCore import Qt
     
-    mock_config.set("quick_search", "trigger_mode", "letter_explicit")
+    mock_config.set("quick_search", "trigger_mode", "letter_implicit")
     
     panel = FilePanel(str(tmp_path))
     qtbot.addWidget(panel)
@@ -284,3 +284,37 @@ def test_quick_search_activation(qtbot, tmp_path, mock_config):
     qtbot.keyClick(view, Qt.Key.Key_A)
     
     assert panel.quick_search_overlay.isVisible()
+
+
+def test_quick_search_restores_background_filter(qtbot, tmp_path, monkeypatch, request):
+    import atbcmder.core.config as config_module
+    from atbcmder.core.config import Config
+    from atbcmder.ui.file_panel import FilePanel
+
+    monkeypatch.setattr(config_module, "_CONFIG_DIR", tmp_path / "config")
+    monkeypatch.setattr(config_module, "_CONFIG_FILE", tmp_path / "config" / "atbcmder.xml")
+    Config._instance = None
+    request.addfinalizer(lambda: setattr(Config, "_instance", None))
+    (tmp_path / "alpha.txt").touch()
+    (tmp_path / "banana.md").touch()
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.show()
+    model = panel.current_model()
+    assert model is not None
+    qtbot.waitUntil(lambda: model.rowCount() >= 2, timeout=3000)
+
+    panel.quick_search_overlay.show_for_mode("filter")
+    panel.quick_search_overlay.match_beginning_button.setChecked(False)
+    options = panel.quick_search_overlay.current_options()
+    panel.quick_search_overlay.edit.setText("txt")
+    assert model._filter_text == "txt"
+
+    panel.quick_search_overlay.hide()
+    panel.show_quick_search()
+    panel.quick_search_overlay.edit.setText("banana")
+    panel._cancel_quick_search()
+
+    assert model._filter_text == "txt"
+    assert model._filter_options == options
+    assert [entry.name for entry in model.entries] == ["..", "alpha.txt"]

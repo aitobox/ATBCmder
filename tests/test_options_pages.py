@@ -286,23 +286,21 @@ class TestQuickSearchPage:
         assert Config().get("quick_search", "case_sensitive") is True
         Config().set("quick_search", "case_sensitive", False)
 
-    def test_quicksearch_page_trigger_mode(self, qtbot):
+    def test_quicksearch_page_item_and_case_groups(self, qtbot):
         from atbcmder.ui.options.page_quicksearch import QuickSearchPage
         from atbcmder.core.config import Config
-        old_mode = Config().get("quick_search", "trigger_mode", default="letter_explicit")
+        old_items = Config().get("quick_search", "items", default="files_and_directories")
         try:
-            Config().set("quick_search", "trigger_mode", "letter_implicit")
             page = QuickSearchPage()
             qtbot.addWidget(page)
-            # verify radio button is checked
-            assert page._trigger_letter_implicit.isChecked()
+            assert page._both_radio.isChecked()
+            assert page._case_insensitive_radio.isChecked()
 
-            # verify saving new settings
-            page._trigger_cmd_opt_letter.setChecked(True)
+            page._files_radio.setChecked(True)
             page.save_settings()
-            assert Config().get("quick_search", "trigger_mode") == "cmd_opt_letter"
+            assert Config().get("quick_search", "items") == "files"
         finally:
-            Config().set("quick_search", "trigger_mode", old_mode)
+            Config().set("quick_search", "items", old_items)
 
 
 class TestPluginsPage:

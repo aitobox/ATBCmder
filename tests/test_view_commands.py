@@ -2,6 +2,7 @@ import os
 import tempfile
 import shutil
 from unittest.mock import patch
+from PySide6.QtCore import Qt
 from atbcmder.ui.main_window import MainWindow
 
 def test_view_commands(qtbot):
@@ -80,6 +81,25 @@ def test_view_commands(qtbot):
             assert hasattr(window, "cmd_RightColumnsView")
             assert hasattr(window, "cmd_RightThumbView")
             assert hasattr(window, "cmd_FlatViewSel")
+
+            window._set_active_panel(window.left_panel)
+            window.execute_command("cm_QuickSearch")
+            assert window.left_panel.quick_search_overlay.isVisible()
+            assert not window.right_panel.quick_search_overlay.isVisible()
+            qtbot.keyClicks(window.left_panel.quick_search_overlay.edit, "travel")
+            assert window.left_panel.quick_status_label.text() == "(SEARCH: travel)"
+
+            qtbot.keyClick(window.left_panel.quick_search_overlay.edit, Qt.Key.Key_Tab)
+            qtbot.waitUntil(lambda: window.active_panel is window.right_panel, timeout=1000)
+            qtbot.wait(50)
+            assert window.active_panel is window.right_panel
+            assert not window.left_panel.quick_search_overlay.isVisible()
+            assert not window.left_panel.current_view().hasFocus()
+
+            window.execute_command("cm_QuickFilter")
+            assert window.right_panel.quick_search_overlay.isVisible()
+            assert window.right_panel.quick_search_overlay.mode == "filter"
+            assert not window.left_panel.quick_search_overlay.isVisible()
 
     finally:
         if 'window' in locals():

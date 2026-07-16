@@ -1,4 +1,5 @@
 from atbcmder.core.fs_model import FileSystemModel, FileEntry
+from atbcmder.core.quick_search import QuickSearchOptions
 from PySide6.QtCore import Qt
 
 def test_fs_model_filtering(tmp_path):
@@ -22,7 +23,7 @@ def test_fs_model_filtering(tmp_path):
     model._all_entries = entries # Add this in case fs_model implementation needs it
     model.endResetModel()
     
-    model.set_filter("txt")
+    model.set_filter("txt", QuickSearchOptions(match_beginning=False))
     entries = model.entries
     names = [e.name for e in entries]
     assert "apple.txt" in names

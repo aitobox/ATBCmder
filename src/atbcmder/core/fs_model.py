@@ -21,6 +21,7 @@ from PySide6.QtGui import QIcon, QColor
 from PySide6.QtWidgets import QApplication
 
 from .config import Config
+from .quick_search import QuickSearchOptions, item_type_matches, matches_name
 from .navigation_history import NavigationHistory
 
 logger = logging.getLogger(__name__)
@@ -491,6 +492,7 @@ class FileSystemModel(QAbstractTableModel):
         self._all_entries: list[FileEntry] = []
         self._entries: list[FileEntry] = []
         self._filter_text: str = ""
+        self._filter_options: QuickSearchOptions | None = None
         self._selected: set[int] = set()   # row indices
         self._loader: DirectoryLoader | None = None
         self._loader_token: int = 0        # incremented on every new load
@@ -915,9 +917,11 @@ class FileSystemModel(QAbstractTableModel):
             bottom_right = self.index(max(len(self._entries) - 1, 0), 0)
             self.dataChanged.emit(top_left, bottom_right, [Qt.ItemDataRole.DecorationRole])
 
-    def set_filter(self, filter_text: str) -> None:
-        if self._filter_text != filter_text:
+    def set_filter(self, filter_text: str, options: QuickSearchOptions | None = None) -> None:
+        new_options = options or QuickSearchOptions.from_config(self._cfg)
+        if self._filter_text != filter_text or getattr(self, "_filter_options", None) != new_options:
             self._filter_text = filter_text
+            self._filter_options = new_options
             self.beginResetModel()
             self._apply_filter(emit_reset=False)
             self._sort_entries()
@@ -927,10 +931,22 @@ class FileSystemModel(QAbstractTableModel):
         if not self._filter_text:
             self._entries = list(self._all_entries)
         else:
-            text = self._filter_text.lower()
+            options = self._filter_options
+            if options is None:
+                options = QuickSearchOptions.from_config(self._cfg)
             self._entries = [
-                e for e in self._all_entries 
-                if e.name == ".." or text in e.name.lower() or text in e.pinyin_initials
+                e for e in self._all_entries
+                if e.name == ".." or (
+                    item_type_matches(e.is_dir, options.items)
+                    and matches_name(
+                        e.name,
+                        self._filter_text,
+                        options,
+                        filter_mode=True,
+                        pinyin_initials=e.pinyin_initials,
+                        pinyin_full=e.pinyin_full,
+                    )
+                )
             ]
         
         # Deselect items that are no longer visible

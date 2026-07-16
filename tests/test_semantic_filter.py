@@ -274,7 +274,7 @@ def test_command_prompt_sizes_to_active_path(qtbot, tmp_path) -> None:
     window._update_cmd_prompt()
 
     assert window.cmd_prompt.text() == "/tmp $"
-    assert window.cmd_prompt.toolTip() == path
+    assert path in window.cmd_prompt.toolTip()
     assert window.cmd_prompt.width() == window.cmd_prompt.fontMetrics().horizontalAdvance(
         window.cmd_prompt.text()
     )

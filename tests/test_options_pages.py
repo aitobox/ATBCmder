@@ -417,6 +417,7 @@ class TestOptionsDialogIntegration:
         assert "Editor" in page_titles
         assert "Directory Hotlist" in page_titles
         assert "Quick Search/Filter" in page_titles
+        assert "Semantic Filter" in page_titles
         assert "Plugins" in page_titles
         assert "Folder Tabs" in page_titles
         assert "File Views" in page_titles
@@ -432,4 +433,4 @@ class TestOptionsDialogIntegration:
         from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
-        assert len(dlg._pages) == 14
+        assert len(dlg._pages) == 15

@@ -360,6 +360,37 @@ class FileTableView(QTableView):
         shift = Qt.KeyboardModifier.ShiftModifier
         only_alt = (mods & ~Qt.KeyboardModifier.KeypadModifier) == alt
 
+        window = self.window()
+        no_modifiers = not bool(
+            mods & (
+                Qt.KeyboardModifier.AltModifier
+                | Qt.KeyboardModifier.ControlModifier
+                | Qt.KeyboardModifier.MetaModifier
+                | Qt.KeyboardModifier.ShiftModifier
+            )
+        )
+        if key == Qt.Key.Key_Slash and no_modifiers and hasattr(window, "show_semantic_filter"):
+            window.show_semantic_filter("/")
+            event.accept()
+            return
+
+        only_meta = (
+            mods & ~Qt.KeyboardModifier.KeypadModifier
+        ) == Qt.KeyboardModifier.MetaModifier
+        if key == Qt.Key.Key_F and only_meta and hasattr(window, "show_semantic_filter"):
+            window.show_semantic_filter()
+            event.accept()
+            return
+
+        if key == Qt.Key.Key_Escape:
+            model = self.model()
+            from PySide6.QtCore import QSortFilterProxyModel
+            source = model.sourceModel() if isinstance(model, QSortFilterProxyModel) else model
+            if getattr(source, "is_semantic_results", False) and hasattr(window, "exit_semantic_filter"):
+                window.exit_semantic_filter()
+                event.accept()
+                return
+
         # --- Handle Alt+Down explicitly before HotkeyManager (macOS sends different key codes
         #     for Option+arrow via the input method, so keyCombination() may be unreliable) ---
         if key == Qt.Key.Key_Down and only_alt:

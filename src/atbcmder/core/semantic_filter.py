@@ -1,0 +1,484 @@
+"""Natural-language Spotlight filtering with rule and optional AI parsing."""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable
+
+from PySide6.QtCore import QObject, QThread, Signal
+
+from .config import Config
+
+
+class SemanticFilterError(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class SemanticIntent:
+    original_text: str
+    text: str
+    query: str
+    global_scope: bool = False
+    force_ai: bool = False
+    group_by: str = ""
+    matched_terms: tuple[str, ...] = field(default_factory=tuple)
+
+    @property
+    def needs_ai(self) -> bool:
+        return self.force_ai or not self.query
+
+
+@dataclass(frozen=True)
+class SemanticSearchResult:
+    intent: SemanticIntent
+    query: str
+    paths: tuple[str, ...]
+    used_ai: bool
+
+
+_TYPE_CONDITIONS: tuple[tuple[tuple[str, ...], str], ...] = (
+    (("pdf", "pdf文件", "pdf 文件"), 'kMDItemContentTypeTree == "com.adobe.pdf"'),
+    (("视频", "影片", "video", "movie"), 'kMDItemContentTypeTree == "public.movie"'),
+    (("图片", "图像", "照片", "image", "photo"), 'kMDItemContentTypeTree == "public.image"'),
+    (("音频", "音乐", "audio", "music"), 'kMDItemContentTypeTree == "public.audio"'),
+    (("代码", "源码", "source code"), 'kMDItemContentTypeTree == "public.source-code"'),
+    (("文档", "document"), 'kMDItemContentTypeTree == "public.content"'),
+)
+
+_EXTENSIONS = {
+    "md", "markdown", "py", "swift", "js", "ts", "tsx", "jsx", "json",
+    "yaml", "yml", "toml", "log", "txt", "csv", "doc", "docx", "xls",
+    "xlsx", "ppt", "pptx", "zip", "7z", "tar", "gz",
+}
+
+_SEMANTIC_HINT_RE = re.compile(
+    r"(?:今天|昨天|近\s*\d+\s*(?:小时|天)|大于|小于|超过|至少|至多|"
+    r"大文件|包含|内容|视频|图片|照片|音频|音乐|代码|文档|"
+    r"today|yesterday|last\s+\d+\s+(?:hours?|days?)|contains?|"
+    r"larger\s+than|smaller\s+than|\b(?:pdf|video|movie|image|photo|audio)\b|"
+    r"[<>]=?\s*\d+(?:\.\d+)?\s*(?:kb?|mb?|gb?|tb?)\b|/group\s+by)",
+    re.IGNORECASE,
+)
+
+
+def _quoted(value: str) -> str:
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def looks_like_semantic_filter(text: str) -> bool:
+    stripped = text.strip()
+    return bool(stripped.startswith(("?", "//")) or _SEMANTIC_HINT_RE.search(stripped))
+
+
+class RuleBasedSemanticParser:
+    def parse(self, text: str) -> SemanticIntent:
+        original = text
+        value = text.strip()
+        global_scope = value.startswith("//")
+        if global_scope:
+            value = value[2:].lstrip()
+        elif value.startswith("/"):
+            value = value[1:].lstrip()
+
+        force_ai = value.startswith("?")
+        if force_ai:
+            value = value[1:].lstrip()
+
+        group_by = ""
+        group_match = re.search(
+            r"(?:/group\s+by\s+(date|type|ext)|按(?:日期|类型|扩展名)分组)",
+            value,
+            re.IGNORECASE,
+        )
+        if group_match:
+            token = (group_match.group(1) or group_match.group(0)).lower()
+            if "date" in token or "日期" in token:
+                group_by = "date"
+            elif "ext" in token or "扩展" in token:
+                group_by = "ext"
+            else:
+                group_by = "type"
+            value = value[:group_match.start()] + value[group_match.end():]
+
+        conditions: list[str] = []
+        matched: list[str] = []
+        lowered = value.lower()
+
+        if re.search(r"(?:今天|\btoday\b|近\s*24\s*小时)", value, re.IGNORECASE):
+            conditions.append("kMDItemContentModificationDate >= $time.today")
+            matched.append("today")
+        elif re.search(r"(?:昨天|\byesterday\b)", value, re.IGNORECASE):
+            conditions.extend((
+                "kMDItemContentModificationDate >= $time.yesterday",
+                "kMDItemContentModificationDate < $time.today",
+            ))
+            matched.append("yesterday")
+        else:
+            recent = re.search(
+                r"(?:近|过去|last\s+)(\d+)\s*(小时|天|hours?|days?)",
+                value,
+                re.IGNORECASE,
+            )
+            if recent:
+                amount = int(recent.group(1))
+                unit = recent.group(2).lower()
+                seconds = amount * (3600 if unit in ("小时", "hour", "hours") else 86400)
+                conditions.append(f"kMDItemContentModificationDate >= $time.now(-{seconds})")
+                matched.append("recent")
+
+        size_match = re.search(
+            r"(?P<op>>=|<=|>|<|大于|超过|至少|小于|不到|至多|larger\s+than|smaller\s+than)"
+            r"\s*(?P<num>\d+(?:\.\d+)?)\s*(?P<unit>kb?|mb?|gb?|tb?)(?![a-z])",
+            value,
+            re.IGNORECASE,
+        )
+        if size_match:
+            raw_op = size_match.group("op").lower()
+            op_map = {
+                "大于": ">", "超过": ">", "larger than": ">", "至少": ">=",
+                "小于": "<", "不到": "<", "smaller than": "<", "至多": "<=",
+            }
+            op = op_map.get(raw_op, raw_op)
+            multipliers = {
+                "k": 1000, "kb": 1000, "m": 1_000_000, "mb": 1_000_000,
+                "g": 1_000_000_000, "gb": 1_000_000_000,
+                "t": 1_000_000_000_000, "tb": 1_000_000_000_000,
+            }
+            size = int(float(size_match.group("num")) * multipliers[size_match.group("unit").lower()])
+            conditions.append(f"kMDItemFSSize {op} {size}")
+            matched.append("size")
+        elif re.search(r"(?:大文件|large\s+files?)", value, re.IGNORECASE):
+            conditions.append("kMDItemFSSize > 100000000")
+            matched.append("large-file")
+
+        content_patterns = (
+            r"(?:内容)?包含\s*[\"'“](.+?)[\"'”]",
+            r"(?:contains?|content\s+(?:is|has))\s*[\"'](.+?)[\"']",
+            r"内容(?:是|有)\s*[\"'“](.+?)[\"'”]",
+        )
+        for pattern in content_patterns:
+            content_match = re.search(pattern, value, re.IGNORECASE)
+            if content_match:
+                conditions.append(
+                    f"kMDItemTextContent == {_quoted('*' + content_match.group(1).strip() + '*')}cd"
+                )
+                matched.append("content")
+                break
+
+        for keywords, condition in _TYPE_CONDITIONS:
+            if any(
+                (keyword in value if any(ord(ch) > 127 for ch in keyword)
+                 else re.search(rf"\b{re.escape(keyword)}\b", lowered))
+                for keyword in keywords
+            ):
+                if condition not in conditions:
+                    conditions.append(condition)
+                    matched.append(keywords[0])
+
+        extension_match = re.search(
+            r"(?:\.|\b)(md|markdown|py|swift|js|ts|tsx|jsx|json|ya?ml|toml|log|txt|csv|"
+            r"docx?|xlsx?|pptx?|zip|7z|tar|gz)(?:\s*文件)?\b",
+            lowered,
+        )
+        if extension_match and extension_match.group(1) in _EXTENSIONS:
+            extension = "md" if extension_match.group(1) == "markdown" else extension_match.group(1)
+            ext_condition = f"kMDItemFSName == {_quoted('*.' + extension)}cd"
+            if ext_condition not in conditions:
+                conditions.append(ext_condition)
+                matched.append("extension")
+
+        query = " && ".join(f"({condition})" for condition in conditions)
+        return SemanticIntent(
+            original_text=original,
+            text=value.strip(),
+            query=query,
+            global_scope=global_scope,
+            force_ai=force_ai,
+            group_by=group_by,
+            matched_terms=tuple(matched),
+        )
+
+
+@dataclass(frozen=True)
+class AIProviderSettings:
+    provider: str
+    model: str
+    api_key: str
+    base_url: str
+    timeout_seconds: int = 20
+
+    @classmethod
+    def from_config(cls, config: Config | None = None) -> "AIProviderSettings":
+        cfg = config or Config()
+        provider = str(cfg.get("semantic_filter", "provider", default="gemini")).lower()
+        env_name = f"ATBCMDER_{provider.upper()}_API_KEY"
+        api_key = os.environ.get(env_name, "") or str(
+            cfg.get("semantic_filter", f"{provider}_api_key", default="")
+        )
+        defaults = {
+            "gemini": ("gemini-3.1-flash-lite", "https://generativelanguage.googleapis.com/v1beta"),
+            "openai": ("gpt-4.1-mini", "https://api.openai.com/v1"),
+            "deepseek": ("deepseek-chat", "https://api.deepseek.com/v1"),
+        }
+        default_model, default_url = defaults.get(provider, defaults["gemini"])
+        return cls(
+            provider=provider,
+            model=str(cfg.get("semantic_filter", f"{provider}_model", default=default_model)),
+            api_key=api_key,
+            base_url=str(cfg.get("semantic_filter", f"{provider}_base_url", default=default_url)),
+            timeout_seconds=int(cfg.get("semantic_filter", "ai_timeout_seconds", default=20)),
+        )
+
+
+class SemanticAIClient:
+    def __init__(self, settings: AIProviderSettings) -> None:
+        self.settings = settings
+
+    def translate(self, text: str) -> str:
+        if not self.settings.api_key:
+            raise SemanticFilterError(
+                f"No API key configured for {self.settings.provider.title()}"
+            )
+        prompt = self._prompt(text)
+        if self.settings.provider == "gemini":
+            response_text = self._call_gemini(prompt)
+        elif self.settings.provider in ("openai", "deepseek"):
+            response_text = self._call_openai_compatible(prompt)
+        else:
+            raise SemanticFilterError(f"Unsupported AI provider: {self.settings.provider}")
+        return self._extract_query(response_text)
+
+    @staticmethod
+    def _prompt(text: str) -> str:
+        return (
+            "Translate the user's file-search intent into one macOS Spotlight metadata query. "
+            "Return JSON only as {\"query\":\"...\"}. Never include mdfind, -onlyin, shell syntax, "
+            "paths, explanations, or markdown. Use kMDItemFSName, kMDItemTextContent, "
+            "kMDItemFSSize, kMDItemContentModificationDate, kMDItemContentTypeTree and valid "
+            "Spotlight $time values. Preserve literal user search terms. User intent: " + text
+        )
+
+    def _call_gemini(self, prompt: str) -> str:
+        model = urllib.parse.quote(self.settings.model, safe="")
+        url = f"{self.settings.base_url.rstrip('/')}/models/{model}:generateContent"
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+        }
+        data = self._post_json(url, payload, {"x-goog-api-key": self.settings.api_key})
+        try:
+            return str(data["candidates"][0]["content"]["parts"][0]["text"])
+        except (KeyError, IndexError, TypeError) as exc:
+            raise SemanticFilterError("Gemini returned an unexpected response") from exc
+
+    def _call_openai_compatible(self, prompt: str) -> str:
+        url = f"{self.settings.base_url.rstrip('/')}/chat/completions"
+        payload = {
+            "model": self.settings.model,
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        data = self._post_json(
+            url,
+            payload,
+            {"Authorization": f"Bearer {self.settings.api_key}"},
+        )
+        try:
+            return str(data["choices"][0]["message"]["content"])
+        except (KeyError, IndexError, TypeError) as exc:
+            raise SemanticFilterError("AI provider returned an unexpected response") from exc
+
+    def _post_json(self, url: str, payload: dict[str, object], headers: dict[str, str]) -> dict[str, object]:
+        request = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", **headers},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.settings.timeout_seconds) as response:
+                parsed = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            try:
+                detail = json.loads(exc.read().decode("utf-8")).get("error", {}).get("message", "")
+            except (json.JSONDecodeError, AttributeError):
+                detail = ""
+            message = f"AI request failed with HTTP {exc.code}"
+            raise SemanticFilterError(f"{message}: {detail}" if detail else message) from exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            reason = exc.reason if hasattr(exc, "reason") else exc
+            raise SemanticFilterError(f"AI request failed: {reason}") from exc
+        except json.JSONDecodeError as exc:
+            raise SemanticFilterError("AI provider returned invalid JSON") from exc
+        if not isinstance(parsed, dict):
+            raise SemanticFilterError("AI provider returned an unexpected response")
+        return parsed
+
+    @staticmethod
+    def _extract_query(response_text: str) -> str:
+        cleaned = response_text.strip()
+        if cleaned.startswith("```"):
+            cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.IGNORECASE)
+        try:
+            value = json.loads(cleaned)
+            query = value.get("query", "") if isinstance(value, dict) else ""
+        except json.JSONDecodeError:
+            query = ""
+        if not isinstance(query, str) or not query.strip():
+            raise SemanticFilterError("AI response did not contain a Spotlight query")
+        query = query.strip()
+        if len(query) > 4096 or "\0" in query or "\n" in query:
+            raise SemanticFilterError("AI returned an invalid Spotlight query")
+        if re.search(r"(?:^|\s)(?:mdfind|-onlyin)(?:\s|$)", query, re.IGNORECASE):
+            raise SemanticFilterError("AI returned a command instead of a Spotlight query")
+        return query
+
+
+class MDFindRunner:
+    def __init__(self, executable: str = "mdfind", platform_name: str | None = None) -> None:
+        self.executable = executable
+        self.platform_name = platform_name or sys.platform
+
+    def search(
+        self,
+        query: str,
+        scope: str | None,
+        *,
+        timeout_seconds: int = 30,
+        max_results: int = 5000,
+        cancelled: Callable[[], bool] | None = None,
+    ) -> list[str]:
+        if self.platform_name != "darwin":
+            raise SemanticFilterError("Semantic Filter requires macOS Spotlight (mdfind)")
+        args = [self.executable]
+        if scope:
+            scope_path = str(Path(scope).expanduser().resolve())
+            if not os.path.isdir(scope_path):
+                raise SemanticFilterError(f"Search scope is not a directory: {scope}")
+            args.extend(("-onlyin", scope_path))
+        args.append(query)
+        try:
+            process = subprocess.Popen(
+                args,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+        except (FileNotFoundError, OSError) as exc:
+            raise SemanticFilterError("mdfind is not available on this Mac") from exc
+
+        deadline = time.monotonic() + timeout_seconds
+        while True:
+            if cancelled and cancelled():
+                process.kill()
+                process.communicate()
+                raise SemanticFilterError("Search cancelled")
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                process.kill()
+                process.communicate()
+                raise SemanticFilterError("mdfind timed out")
+            try:
+                stdout, stderr = process.communicate(timeout=min(0.1, remaining))
+                break
+            except subprocess.TimeoutExpired:
+                continue
+        if process.returncode != 0:
+            raise SemanticFilterError(stderr.strip() or f"mdfind exited with code {process.returncode}")
+
+        results: list[str] = []
+        seen: set[str] = set()
+        for raw_path in stdout.splitlines():
+            path = raw_path.strip()
+            if path and os.path.isabs(path) and path not in seen:
+                seen.add(path)
+                results.append(path)
+                if max_results > 0 and len(results) >= max_results:
+                    break
+        return results
+
+
+def fallback_text_query(text: str) -> str:
+    term = text.strip().strip("\"'“”")
+    if not term:
+        raise SemanticFilterError("Enter a file-search description")
+    wildcard = _quoted(f"*{term}*")
+    return f"(kMDItemFSName == {wildcard}cd) || (kMDItemTextContent == {wildcard}cd)"
+
+
+class SemanticSearchWorker(QThread):
+    search_completed = Signal(object)
+    search_failed = Signal(str)
+
+    def __init__(
+        self,
+        text: str,
+        scope: str,
+        config: Config | None = None,
+        parent: QObject | None = None,
+        *,
+        parser: RuleBasedSemanticParser | None = None,
+        runner: MDFindRunner | None = None,
+        ai_client: SemanticAIClient | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self.text = text
+        self.scope = scope
+        self.config = config or Config()
+        self.parser = parser or RuleBasedSemanticParser()
+        self.runner = runner or MDFindRunner()
+        self.ai_client = ai_client
+
+    def run(self) -> None:
+        try:
+            intent = self.parser.parse(self.text)
+            query = intent.query
+            used_ai = False
+            ai_enabled = bool(self.config.get("semantic_filter", "ai_enabled", default=True))
+            if intent.force_ai:
+                if not ai_enabled:
+                    raise SemanticFilterError("AI assistance is disabled in Semantic Filter settings")
+                client = self.ai_client or SemanticAIClient(
+                    AIProviderSettings.from_config(self.config)
+                )
+                query = client.translate(intent.text)
+                used_ai = True
+            elif not query:
+                settings = AIProviderSettings.from_config(self.config)
+                if ai_enabled and settings.api_key and len(intent.text.split()) > 1:
+                    client = self.ai_client or SemanticAIClient(settings)
+                    query = client.translate(intent.text)
+                    used_ai = True
+                else:
+                    query = fallback_text_query(intent.text)
+
+            paths = self.runner.search(
+                query,
+                None if intent.global_scope else self.scope,
+                timeout_seconds=int(
+                    self.config.get("semantic_filter", "mdfind_timeout_seconds", default=30)
+                ),
+                max_results=int(self.config.get("semantic_filter", "max_results", default=5000)),
+                cancelled=self.isInterruptionRequested,
+            )
+            if not self.isInterruptionRequested():
+                self.search_completed.emit(
+                    SemanticSearchResult(intent, query, tuple(paths), used_ai)
+                )
+        except SemanticFilterError as exc:
+            if not self.isInterruptionRequested():
+                self.search_failed.emit(str(exc))
+        except Exception as exc:
+            if not self.isInterruptionRequested():
+                self.search_failed.emit(f"Semantic filter failed: {exc}")

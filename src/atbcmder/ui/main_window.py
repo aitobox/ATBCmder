@@ -41,6 +41,11 @@ from ..core.operation_log import (
     log_operation,
     write_log,
 )
+from ..core.semantic_filter import (
+    SemanticSearchResult,
+    SemanticSearchWorker,
+    looks_like_semantic_filter,
+)
 from .file_panel import FilePanel
 from .utils import get_action_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog
@@ -64,6 +69,17 @@ from .queue_viewer import QueueViewerDialog
 from ..core.transfer_queue import TransferTask, get_queue_manager
 
 AUDIO_EXTS = (".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac")
+
+
+class SemanticCommandEdit(QLineEdit):
+    escape_pressed = Signal()
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() == Qt.Key.Key_Escape:
+            self.escape_pressed.emit()
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
 # macOS-specific integrations (gracefully skipped on other platforms)
 try:
@@ -152,9 +168,16 @@ class MainWindow(QMainWindow):
         self.cmd_line_layout = QHBoxLayout()
         self.cmd_prompt = QLabel(self)
         self.cmd_prompt.setStyleSheet("QLabel { font-weight: bold; color: #555; }")
-        self.cmd_edit = QLineEdit(self)
+        self.cmd_edit = SemanticCommandEdit(self)
         self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
         self.cmd_edit.returnPressed.connect(self._execute_cmd)
+        self.cmd_edit.escape_pressed.connect(self.exit_semantic_filter)
+        self._semantic_input_active = False
+        self._semantic_worker: SemanticSearchWorker | None = None
+        self._semantic_workers: set[SemanticSearchWorker] = set()
+        self._semantic_worker_panel: FilePanel | None = None
+        self._semantic_worker_model: FileSystemModel | None = None
+        self._semantic_path_column_hidden: dict[FilePanel, bool] = {}
 
         self.cmd_line_layout.addWidget(self.cmd_prompt)
         self.cmd_line_layout.addWidget(self.cmd_edit)
@@ -414,10 +437,14 @@ class MainWindow(QMainWindow):
 
     def _update_cmd_prompt(self) -> None:
         if self.active_panel and self.active_panel.current_model():
-            path = self.active_panel.current_model().current_path
+            model = self.active_panel.current_model()
+            path = model.current_path
             # Shorten command prompt if path is too long
             short_path = path if len(path) < 40 else "..." + path[-37:]
-            self.cmd_prompt.setText(tr("%s $") % short_path)
+            if model.is_semantic_results:
+                self.cmd_prompt.setText(tr("[Semantic] %s $") % short_path)
+            else:
+                self.cmd_prompt.setText(tr("%s $") % short_path)
 
     def _opposite_panel(self) -> FilePanel:
         return self.right_panel if self.active_panel == self.left_panel else self.left_panel
@@ -4002,6 +4029,9 @@ originally written in Pascal (Lazarus/FPC).</p>
         if self.active_panel:
             self.active_panel.show_quick_search()
 
+    def cmd_SemanticFilter(self) -> None:
+        self.show_semantic_filter()
+
     def cmd_QuickFilter(self) -> None:
         if self.active_panel:
             self.active_panel.show_quick_filter()
@@ -4048,6 +4078,135 @@ originally written in Pascal (Lazarus/FPC).</p>
     # Shell Executor
     # ------------------------------------------------------------------
 
+    def show_semantic_filter(self, initial_text: str = "") -> None:
+        if not self._cfg.get("semantic_filter", "enabled", default=True):
+            self.statusBar().showMessage(tr("Semantic Filter is disabled in Preferences"), 4000)
+            return
+        self._semantic_input_active = True
+        self.cmd_edit.setPlaceholderText(tr("Describe files to find..."))
+        self.cmd_edit.setText(initial_text)
+        self.cmd_edit.setFocus()
+        self.cmd_edit.setCursorPosition(len(initial_text))
+        self.statusBar().showMessage(tr("Semantic Filter"), 2000)
+
+    def exit_semantic_filter(self) -> None:
+        worker = self._semantic_worker
+        if worker and worker.isRunning():
+            worker.requestInterruption()
+        self._semantic_worker = None
+        self._semantic_worker_panel = None
+        self._semantic_worker_model = None
+        self._semantic_input_active = False
+        self.cmd_edit.clear()
+        self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
+
+        panel = self.active_panel
+        model = panel.current_model() if panel else None
+        if model and model.exit_semantic_results():
+            panel.path_edit.setText(model.current_path)
+            panel.path_edit.setToolTip("")
+            view = panel.current_view()
+            path_column = COL_IDX.get("path")
+            if view and path_column is not None and hasattr(view, "setColumnHidden"):
+                hidden = self._semantic_path_column_hidden.pop(panel, True)
+                view.setColumnHidden(path_column, hidden)
+            self.statusBar().showMessage(tr("Semantic Filter closed"), 2000)
+        self._update_cmd_prompt()
+        view = panel.current_view() if panel else None
+        if view:
+            view.setFocus()
+
+    def _run_semantic_filter(self, text: str) -> None:
+        panel = self.active_panel
+        model = panel.current_model() if panel else None
+        if not panel or not model:
+            return
+        if model.current_path.startswith("vfs://"):
+            self.statusBar().showMessage(
+                tr("Semantic Filter only supports local macOS folders"), 5000
+            )
+            return
+
+        current = self._semantic_worker
+        if current and current.isRunning():
+            current.requestInterruption()
+        worker = SemanticSearchWorker(text, model.current_path, self._cfg, self)
+        scope = model.current_path
+        self._semantic_worker = worker
+        self._semantic_worker_panel = panel
+        self._semantic_worker_model = model
+        self._semantic_workers.add(worker)
+        worker.search_completed.connect(
+            lambda result, active=worker, target=panel, target_model=model, search_scope=scope:
+            self._on_semantic_search_completed(
+                active, target, target_model, search_scope, result
+            )
+        )
+        worker.search_failed.connect(
+            lambda message, active=worker: self._on_semantic_search_failed(active, message)
+        )
+        worker.finished.connect(lambda active=worker: self._on_semantic_worker_finished(active))
+        self.statusBar().showMessage(tr("Searching with Spotlight..."))
+        worker.start()
+
+    def _on_semantic_search_completed(
+        self,
+        worker: SemanticSearchWorker,
+        panel: FilePanel,
+        model: FileSystemModel,
+        scope: str,
+        result: SemanticSearchResult,
+    ) -> None:
+        if worker is not self._semantic_worker:
+            return
+        if model.current_path != scope:
+            self.statusBar().showMessage(tr("Semantic Filter cancelled after navigation"), 3000)
+            return
+        root = "/" if result.intent.global_scope else scope
+        entries = [FileEntry(filepath=path, root=root) for path in result.paths if os.path.exists(path)]
+        model.set_semantic_results(entries, result.intent.original_text, result.intent.group_by)
+        view = None
+        if panel.current_model() is model:
+            panel.path_edit.setText(tr("Semantic: %s") % result.intent.original_text)
+            panel.path_edit.setToolTip(result.query)
+            view = panel.current_view()
+            path_column = COL_IDX.get("path")
+            if view and path_column is not None and hasattr(view, "setColumnHidden"):
+                if panel not in self._semantic_path_column_hidden:
+                    self._semantic_path_column_hidden[panel] = view.isColumnHidden(path_column)
+                view.setColumnHidden(path_column, False)
+        self._semantic_input_active = False
+        self.cmd_edit.clear()
+        self.cmd_edit.setPlaceholderText(tr("Enter shell command here..."))
+        parser_name = tr("AI") if result.used_ai else tr("local rules")
+        self.statusBar().showMessage(
+            tr("%d results via %s") % (len(entries), parser_name),
+            5000,
+        )
+        if panel is self.active_panel:
+            self._update_cmd_prompt()
+            if view:
+                view.setFocus()
+
+    def _on_semantic_search_failed(
+        self,
+        worker: SemanticSearchWorker,
+        message: str,
+    ) -> None:
+        if worker is not self._semantic_worker:
+            return
+        self.statusBar().showMessage(message, 8000)
+        self.cmd_edit.setFocus()
+        self.cmd_edit.selectAll()
+
+    def _on_semantic_worker_finished(self, worker: SemanticSearchWorker) -> None:
+        self._semantic_workers.discard(worker)
+        if worker is self._semantic_worker:
+            self._semantic_worker = None
+            self._semantic_worker_panel = None
+            self._semantic_worker_model = None
+        worker.deleteLater()
+
     def _execute_cmd(self) -> None:
         cmd = self.cmd_edit.text().strip()
         if not cmd:
@@ -4055,6 +4214,13 @@ originally written in Pascal (Lazarus/FPC).</p>
 
         model = self.active_panel.current_model()
         if not model:
+            return
+
+        semantic_enabled = self._cfg.get("semantic_filter", "enabled", default=True)
+        if semantic_enabled and (
+            self._semantic_input_active or looks_like_semantic_filter(cmd)
+        ):
+            self._run_semantic_filter(cmd)
             return
 
         cwd = model.current_path
@@ -4191,6 +4357,11 @@ originally written in Pascal (Lazarus/FPC).</p>
             QApplication.instance().focusChanged.disconnect(self._on_focus_changed)
         except (TypeError, RuntimeError):
             pass
+
+        for worker in tuple(self._semantic_workers):
+            if worker.isRunning():
+                worker.requestInterruption()
+                worker.wait(3000)
 
         for panel in (self.left_panel, self.right_panel):
             for tab in panel.tabs:

@@ -514,6 +514,11 @@ class FileSystemModel(QAbstractTableModel):
         self._calc_in_progress = False  # suppress watcher refreshes during dir-size calc
         self._is_navigation = True        # True for navigate_to, False for watcher refresh
         self._is_editing = False
+        self._semantic_snapshot: tuple[
+            list[FileEntry], list[FileEntry], set[int], int, str,
+            QuickSearchOptions | None,
+        ] | None = None
+        self._semantic_query = ""
         # Debounce timer: coalesce rapid watcher events (e.g. while scrolling)
         self._refresh_timer = QTimer(self)
         self._refresh_timer.setSingleShot(True)
@@ -676,7 +681,8 @@ class FileSystemModel(QAbstractTableModel):
                 if new_name and new_name != entry.name:
                     import os
                     from .file_ops import rename_file
-                    new_path = os.path.join(self._path, new_name)
+                    parent_path = os.path.dirname(entry.path) if self.is_semantic_results else self._path
+                    new_path = os.path.join(parent_path, new_name)
                     res = rename_file(entry.path, new_path)
                     if res.success:
                         entry.name = new_name
@@ -705,6 +711,10 @@ class FileSystemModel(QAbstractTableModel):
         return self._path
 
     @property
+    def is_semantic_results(self) -> bool:
+        return self._semantic_snapshot is not None
+
+    @property
     def entries(self) -> list[FileEntry]:
         return self._entries
 
@@ -728,6 +738,8 @@ class FileSystemModel(QAbstractTableModel):
 
     def navigate_to(self, path: str, push_history: bool = True) -> None:
         """Change the directory. Does nothing if already there."""
+        if self.is_semantic_results:
+            self.exit_semantic_results()
         is_vfs = path.startswith("vfs://")
         if not is_vfs:
             path = os.path.normpath(path)
@@ -754,6 +766,9 @@ class FileSystemModel(QAbstractTableModel):
         self._load_directory()
 
     def navigate_parent(self) -> None:
+        if self.is_semantic_results:
+            self.exit_semantic_results()
+            return
         if self._path.startswith("vfs://"):
             # Check if this is a network VFS (vfs://scheme://...) or archive VFS (vfs:///path/to/file/...)
             path_without_vfs = self._path[6:]  # strip "vfs://"
@@ -834,7 +849,79 @@ class FileSystemModel(QAbstractTableModel):
         return True
 
     def refresh(self) -> None:
+        if self.is_semantic_results:
+            refreshed = [FileEntry(filepath=entry.path) for entry in self._all_entries
+                         if os.path.exists(entry.path)]
+            self.set_semantic_results(refreshed, self._semantic_query)
+            return
         self._load_directory()
+
+    def set_semantic_results(
+        self,
+        entries: list[FileEntry],
+        query: str,
+        group_by: str = "",
+    ) -> None:
+        if self._semantic_snapshot is None:
+            self._semantic_snapshot = (
+                list(self._all_entries),
+                list(self._entries),
+                set(self._selected),
+                self._active_row,
+                self._filter_text,
+                self._filter_options,
+            )
+        self._loader_token += 1
+        if self._loader and self._loader.isRunning():
+            self._loader.cancel()
+        watched = self._watcher.directories()
+        if watched:
+            self._watcher.removePaths(watched)
+
+        if group_by == "ext":
+            entries.sort(key=lambda entry: (entry.ext or "[no extension]", entry.name.lower()))
+        elif group_by == "date":
+            entries.sort(key=lambda entry: (-int(entry.mtime // 86400), entry.name.lower()))
+        elif group_by == "type":
+            entries.sort(key=lambda entry: (not entry.is_dir, entry.ext, entry.name.lower()))
+
+        self.beginResetModel()
+        self._all_entries = list(entries)
+        self._entries = list(entries)
+        self._selected.clear()
+        self._active_row = 0 if entries else -1
+        self._filter_text = ""
+        self._semantic_query = query
+        self.endResetModel()
+        self._emit_selection_changed()
+        if self._active_row >= 0:
+            self.cursor_restored.emit(self._active_row)
+        self.status_changed.emit(f"{len(entries)} Semantic Filter results")
+
+    def exit_semantic_results(self) -> bool:
+        snapshot = self._semantic_snapshot
+        if snapshot is None:
+            return False
+        all_entries, entries, selected, active_row, filter_text, filter_options = snapshot
+        self.beginResetModel()
+        self._all_entries = all_entries
+        self._entries = entries
+        self._selected = selected
+        self._active_row = active_row
+        self._filter_text = filter_text
+        self._filter_options = filter_options
+        self._semantic_snapshot = None
+        self._semantic_query = ""
+        self.endResetModel()
+        self._emit_selection_changed()
+        if self._active_row >= 0:
+            self.cursor_restored.emit(self._active_row)
+        if os.path.isdir(self._path) and not self._flat_view:
+            self._watcher.addPath(self._path)
+        self.status_changed.emit(
+            f"{len(self._entries)} items in {os.path.basename(self._path) or self._path}"
+        )
+        return True
 
     def toggle_selection(self, row: int) -> None:
         if row in self._selected:
@@ -1267,6 +1354,8 @@ class FileSystemModel(QAbstractTableModel):
 
     def _cell_text(self, entry: FileEntry, col: int) -> str:
         if col == COL_IDX.get("name", 0):
+            if self.is_semantic_results and entry.rel_dir and entry.rel_dir != ".":
+                return entry.rel_dir + "/" + entry.name
             return entry.name
         if col == COL_IDX.get("ext", 1):
             return entry.ext

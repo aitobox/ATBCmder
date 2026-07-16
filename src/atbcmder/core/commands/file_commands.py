@@ -29,7 +29,7 @@ _COMMANDS = [
     ("cm_Open", "Open file/folder", ['Cmd+Down', 'Enter'], "Main", "document-open"),
     ("cm_OpenAssoc", "Open with associated program", [], "Main", ""),
     ("cm_ExecuteShellCommand", "Execute shell command", [], "Main", ""),
-    ("cm_QuickSearch", "Quick search in panel", ['Ctrl+F', 'Ctrl+S'], "Main", ""),
+    ("cm_QuickSearch", "Quick search in panel", ['Ctrl+S'], "Main", ""),
     ("cm_QuickFilter", "Quick filter in panel", [], "Main", ""),
     ("cm_CopyNoConfirm", "Copy without confirmation", [], "Main", ""),
     ("cm_MoveNoConfirm", "Move without confirmation", [], "Main", ""),

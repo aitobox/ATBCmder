@@ -3,6 +3,7 @@ from PySide6.QtCore import Signal, Qt, QPoint, QModelIndex
 from PySide6.QtGui import QAction
 from typing import Optional
 from ..core.tree_model import DirTreeModel
+from ..core.i18n import tr
 
 class DirTreeView(QTreeView):
     path_selected = Signal(str)
@@ -20,7 +21,7 @@ class DirTreeView(QTreeView):
     def _show_context_menu(self, pos: QPoint) -> None:
         menu = QMenu(self)
         menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        act = QAction("Show Files", menu, checkable=True)
+        act = QAction(tr("Show Files"), menu, checkable=True)
         act.setChecked(self.tree_model.show_files)
         act.triggered.connect(self._toggle_show_files)
         menu.addAction(act)

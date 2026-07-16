@@ -13,6 +13,7 @@ from ...core.config import Config
 from ...core.toolbar_manager import ToolbarManager, ToolbarItem
 from ...core.commands import get_registry
 from ..utils import get_action_icon
+from ...core.i18n import tr
 
 class IconPickerDialog(QDialog):
     """Dialog to select an icon from resources/icons.
@@ -28,7 +29,7 @@ class IconPickerDialog(QDialog):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Select Icon")
+        self.setWindowTitle(tr("Select Icon"))
         self.resize(960, 620)
         self.setMinimumSize(720, 480)
 
@@ -44,7 +45,7 @@ class IconPickerDialog(QDialog):
         search_row = QHBoxLayout()
         search_row.addWidget(QLabel("Search:"))
         self._search = QLineEdit()
-        self._search.setPlaceholderText("Filter icons by name…")
+        self._search.setPlaceholderText(tr("Filter icons by name…"))
         self._search.setClearButtonEnabled(True)
         search_row.addWidget(self._search)
         root.addLayout(search_row)

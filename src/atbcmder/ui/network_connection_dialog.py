@@ -45,11 +45,12 @@ class ConnectionTestWorker(QThread):
                 driver.close()
 
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
+from ..core.i18n import tr
 
 class NetworkConnectionDialog(QDialog):
     def __init__(self, parent=None, conn: ConnectionConfig = None):
         super().__init__(parent)
-        self.setWindowTitle("Connect to Network Server")
+        self.setWindowTitle(tr("Connect to Network Server"))
         self.conn_manager = ConnectionManager()
         self.result_url = ""
         self.save_connection = False
@@ -59,14 +60,14 @@ class NetworkConnectionDialog(QDialog):
         form = QFormLayout()
 
         self.label_edit = QLineEdit()
-        self.label_edit.setPlaceholderText("My Server (optional)")
+        self.label_edit.setPlaceholderText(tr("My Server (optional)"))
 
         self.scheme_combo = QComboBox()
         self.scheme_combo.addItems(["ftp", "sftp", "smb", "webdav", "gdrive"])
 
         self.host_edit = QLineEdit()
         self.port_edit = QLineEdit()
-        self.port_edit.setPlaceholderText("Default")
+        self.port_edit.setPlaceholderText(tr("Default"))
         
         self.user_edit = QLineEdit()
         self.pass_edit = QLineEdit()
@@ -147,11 +148,11 @@ class NetworkConnectionDialog(QDialog):
     def test_connection(self):
         cfg = self.build_config()
         if not cfg.host:
-            QMessageBox.warning(self, "Error", "Host is required.")
+            QMessageBox.warning(self, tr("Error"), tr("Host is required."))
             return
 
         self.test_btn.setEnabled(False)
-        self.test_btn.setText("Testing...")
+        self.test_btn.setText(tr("Testing..."))
         
         self.test_worker = ConnectionTestWorker(cfg.uri, cfg.password)
         self.test_worker.finished_test.connect(self._on_test_finished)
@@ -159,16 +160,16 @@ class NetworkConnectionDialog(QDialog):
 
     def _on_test_finished(self, success: bool, message: str):
         self.test_btn.setEnabled(True)
-        self.test_btn.setText("Test Connection")
+        self.test_btn.setText(tr("Test Connection"))
         if success:
-            QMessageBox.information(self, "Test", message)
+            QMessageBox.information(self, tr("Test"), message)
         else:
-            QMessageBox.critical(self, "Test", f"Connection failed: {message}")
+            QMessageBox.critical(self, tr("Test"), f"Connection failed: {message}")
 
     def do_save_connection(self):
         cfg = self.build_config()
         if not cfg.host:
-            QMessageBox.warning(self, "Error", "Host is required.")
+            QMessageBox.warning(self, tr("Error"), tr("Host is required."))
             return
 
         existing = self.conn_manager.get_connection(cfg.label)
@@ -176,12 +177,12 @@ class NetworkConnectionDialog(QDialog):
             self.conn_manager.update_connection(cfg.label, cfg)
         else:
             self.conn_manager.add_connection(cfg)
-        QMessageBox.information(self, "Saved", f"Connection '{cfg.label}' saved.")
+        QMessageBox.information(self, tr("Saved"), tr("Connection '%s' saved.") % cfg.label)
 
     def do_connect(self):
         cfg = self.build_config()
         if not cfg.host:
-            QMessageBox.warning(self, "Error", "Host is required.")
+            QMessageBox.warning(self, tr("Error"), tr("Host is required."))
             return
             
         self.result_url = cfg.uri

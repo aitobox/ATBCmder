@@ -2659,7 +2659,7 @@ class MainWindow(QMainWindow):
         else:
             msg = f"Files: {total_files}, Dirs: {total_dirs}, Size: ??? (???)"
         self.statusBar().showMessage(msg, 5000)
-        QMessageBox.information(self, "Occupied Space", msg)
+        QMessageBox.information(self, tr("Occupied Space"), msg)
 
     def cmd_Wipe(self) -> None:
         sources = self._get_selected_or_current_paths()

@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
+from ..core.i18n import tr
 
 
 # ---------------------------------------------------------------------------
@@ -107,7 +108,7 @@ class _EditPanel(QWidget):
         form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
 
         self.label_edit = QLineEdit()
-        self.label_edit.setPlaceholderText("My Server  (optional — auto-generated if blank)")
+        self.label_edit.setPlaceholderText(tr("My Server  (optional — auto-generated if blank)"))
         form.addRow("Label:", self.label_edit)
 
         self.scheme_combo = QComboBox()
@@ -116,20 +117,20 @@ class _EditPanel(QWidget):
         form.addRow("Protocol:", self.scheme_combo)
 
         self.host_edit = QLineEdit()
-        self.host_edit.setPlaceholderText("hostname or IP")
+        self.host_edit.setPlaceholderText(tr("hostname or IP"))
         form.addRow("Host:", self.host_edit)
 
         self.port_edit = QLineEdit()
-        self.port_edit.setPlaceholderText("Default")
+        self.port_edit.setPlaceholderText(tr("Default"))
         form.addRow("Port:", self.port_edit)
 
         self.user_edit = QLineEdit()
-        self.user_edit.setPlaceholderText("username")
+        self.user_edit.setPlaceholderText(tr("username"))
         form.addRow("Username:", self.user_edit)
 
         self.pass_edit = QLineEdit()
         self.pass_edit.setEchoMode(QLineEdit.EchoMode.Password)
-        self.pass_edit.setPlaceholderText("password (not stored unless 'Remember' is checked)")
+        self.pass_edit.setPlaceholderText(tr("password (not stored unless 'Remember' is checked)"))
         form.addRow("Password:", self.pass_edit)
 
         self.path_edit = QLineEdit()
@@ -225,7 +226,7 @@ class ConnectionManagerDialog(QDialog):
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Manage Network Connections")
+        self.setWindowTitle(tr("Manage Network Connections"))
         self.resize(820, 520)
         self.connect_uri: str = ""   # set when user clicks "Connect"
 
@@ -267,18 +268,18 @@ class ConnectionManagerDialog(QDialog):
         # Action buttons under the list
         btn_bar = QHBoxLayout()
         self._btn_new = QPushButton("➕ New")
-        self._btn_new.setToolTip("Add a new connection")
+        self._btn_new.setToolTip(tr("Add a new connection"))
         self._btn_new.clicked.connect(self._on_new)
         btn_bar.addWidget(self._btn_new)
 
         self._btn_dup = QPushButton("⧉ Duplicate")
-        self._btn_dup.setToolTip("Duplicate selected connection")
+        self._btn_dup.setToolTip(tr("Duplicate selected connection"))
         self._btn_dup.setEnabled(False)
         self._btn_dup.clicked.connect(self._on_duplicate)
         btn_bar.addWidget(self._btn_dup)
 
         self._btn_delete = QPushButton("🗑 Delete")
-        self._btn_delete.setToolTip("Delete selected connection")
+        self._btn_delete.setToolTip(tr("Delete selected connection"))
         self._btn_delete.setEnabled(False)
         self._btn_delete.clicked.connect(self._on_delete)
         btn_bar.addWidget(self._btn_delete)
@@ -304,13 +305,13 @@ class ConnectionManagerDialog(QDialog):
         action_bar.addStretch()
 
         self._btn_save = QPushButton("💾 Save")
-        self._btn_save.setToolTip("Save changes to this connection")
+        self._btn_save.setToolTip(tr("Save changes to this connection"))
         self._btn_save.setEnabled(False)
         self._btn_save.clicked.connect(self._on_save)
         action_bar.addWidget(self._btn_save)
 
         self._btn_connect = QPushButton("🔗 Connect")
-        self._btn_connect.setToolTip("Save and connect to this server")
+        self._btn_connect.setToolTip(tr("Save and connect to this server"))
         self._btn_connect.setEnabled(False)
         self._btn_connect.setDefault(True)
         self._btn_connect.clicked.connect(self._on_connect)
@@ -425,8 +426,8 @@ class ConnectionManagerDialog(QDialog):
             return
         reply = QMessageBox.question(
             self,
-            "Delete Connection",
-            f"Delete connection '{self._current_label}'?",
+            tr("Delete Connection"),
+            tr("Delete connection '%s'?") % self._current_label,
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
         )
         if reply != QMessageBox.StandardButton.Yes:
@@ -439,13 +440,13 @@ class ConnectionManagerDialog(QDialog):
     def _on_save(self) -> None:
         cfg = self._edit.build()
         if not cfg.host:
-            QMessageBox.warning(self, "Validation", "Host is required.")
+            QMessageBox.warning(self, tr("Validation"), tr("Host is required."))
             return
         if self._is_new:
             if self._cm.get_connection(cfg.label) is not None:
                 QMessageBox.warning(
-                    self, "Validation",
-                    f"A connection named '{cfg.label}' already exists.\nUse a different label."
+                    self, tr("Validation"),
+                    tr("A connection named '%s' already exists.\nUse a different label.") % cfg.label
                 )
                 return
             self._cm.add_connection(cfg)
@@ -459,14 +460,14 @@ class ConnectionManagerDialog(QDialog):
                 existing = self._cm.get_connection(cfg.label)
                 if existing is not None:
                     QMessageBox.warning(
-                        self, "Validation",
-                        f"A connection named '{cfg.label}' already exists.\nUse a different label."
+                        self, tr("Validation"),
+                        tr("A connection named '%s' already exists.\nUse a different label.") % cfg.label
                     )
                     return
             self._cm.update_connection(old_label or cfg.label, cfg)
             self._current_label = cfg.label
         self._populate_list(select_label=self._current_label)
-        QMessageBox.information(self, "Saved", f"Connection '{cfg.label}' saved.")
+        QMessageBox.information(self, tr("Saved"), tr("Connection '%s' saved.") % cfg.label)
 
     # ------------------------------------------------------------------
     # Slots: test / connect
@@ -475,26 +476,26 @@ class ConnectionManagerDialog(QDialog):
     def _on_test(self) -> None:
         cfg = self._edit.build()
         if not cfg.host:
-            QMessageBox.warning(self, "Validation", "Host is required.")
+            QMessageBox.warning(self, tr("Validation"), tr("Host is required."))
             return
         self._btn_test.setEnabled(False)
-        self._btn_test.setText("Testing…")
+        self._btn_test.setText(tr("Testing…"))
         self._test_worker = _TestWorker(cfg.uri, cfg.password)
         self._test_worker.done.connect(self._on_test_done)
         self._test_worker.start()
 
     def _on_test_done(self, success: bool, message: str) -> None:
         self._btn_test.setEnabled(True)
-        self._btn_test.setText("🔍 Test Connection")
+        self._btn_test.setText(tr("🔍 Test Connection"))
         if success:
-            QMessageBox.information(self, "Test Result", message)
+            QMessageBox.information(self, tr("Test Result"), message)
         else:
-            QMessageBox.critical(self, "Test Result", f"Failed: {message}")
+            QMessageBox.critical(self, tr("Test Result"), f"Failed: {message}")
 
     def _on_connect(self) -> None:
         cfg = self._edit.build()
         if not cfg.host:
-            QMessageBox.warning(self, "Validation", "Host is required.")
+            QMessageBox.warning(self, tr("Validation"), tr("Host is required."))
             return
         # Register temp password if not saving
         if not cfg.save_password and cfg.password:

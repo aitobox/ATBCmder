@@ -9,6 +9,7 @@ from PySide6.QtCore import Qt, Signal
 from ..vfs.connection_manager import ConnectionManager
 from ..vfs.session_cache import VFSSessionCache
 from .network_connection_dialog import NetworkConnectionDialog
+from ..core.i18n import tr
 
 class NetworkSidebar(QWidget):
     connection_activated = Signal(str)  # Emits the vfs URI when double-clicked
@@ -57,7 +58,7 @@ class NetworkSidebar(QWidget):
         if not item or not item.data(0, Qt.ItemDataRole.UserRole):
             # Probably clicked empty space or category header
             menu = QMenu(self)
-            add_act = menu.addAction("Add Connection...")
+            add_act = menu.addAction(tr("Add Connection..."))
             add_act.triggered.connect(self.add_connection)
             menu.exec(self.tree.mapToGlobal(pos))
             return
@@ -66,10 +67,10 @@ class NetworkSidebar(QWidget):
         conn = self.conn_manager.get_connection(label)
         
         menu = QMenu(self)
-        conn_act = menu.addAction("Connect")
-        disc_act = menu.addAction("Disconnect")
-        edit_act = menu.addAction("Edit...")
-        del_act = menu.addAction("Delete")
+        conn_act = menu.addAction(tr("Connect"))
+        disc_act = menu.addAction(tr("Disconnect"))
+        edit_act = menu.addAction(tr("Edit..."))
+        del_act = menu.addAction(tr("Delete"))
         
         conn_act.triggered.connect(lambda: self.connection_activated.emit(conn.uri))
         disc_act.triggered.connect(lambda: self.disconnect_connection(conn.uri))
@@ -105,8 +106,8 @@ class NetworkSidebar(QWidget):
 
     def delete_connection(self, label: str):
         reply = QMessageBox.question(
-            self, "Confirm Delete", 
-            f"Are you sure you want to delete connection '{label}'?"
+            self, tr("Confirm Delete"), 
+            tr("Are you sure you want to delete connection '%s'?") % label
         )
         if reply == QMessageBox.StandardButton.Yes:
             self.conn_manager.delete_connection(label)

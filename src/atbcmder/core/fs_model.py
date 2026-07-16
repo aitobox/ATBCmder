@@ -24,6 +24,7 @@ from PySide6.QtWidgets import QApplication
 from .config import Config
 from .quick_search import QuickSearchOptions, item_type_matches, matches_name
 from .navigation_history import NavigationHistory
+from .i18n import tr
 
 logger = logging.getLogger(__name__)
 
@@ -702,7 +703,7 @@ class FileSystemModel(QAbstractTableModel):
                         return True
                     else:
                         from PySide6.QtWidgets import QMessageBox
-                        QMessageBox.critical(None, "Error", res.message)
+                        QMessageBox.critical(None, tr("Error"), res.message)
                         return False
         return False
 

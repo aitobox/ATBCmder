@@ -494,6 +494,7 @@ class MainWindow(QMainWindow):
         if self.active_panel and self.active_panel.current_model():
             model = self.active_panel.current_model()
             path = model.current_path
+            self.cmd_prompt.setToolTip(f"{tr(TooltipsMainWindow.CMD_PROMPT)}\n{path}")
             prompt_format = (
                 tr("[Semantic] %s $") if model.is_semantic_results else tr("%s $")
             )

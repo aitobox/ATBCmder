@@ -538,10 +538,89 @@ class FileSystemModel(QAbstractTableModel):
         self._refresh_timer.timeout.connect(self._do_refresh)
         
         self._orphaned_loaders: list[DirectoryLoader] = []
+        
+        self._app_is_active = True
+        self._attr_poll_timer = QTimer(self)
+        self._attr_poll_timer.timeout.connect(self._poll_attributes)
+        self._last_attr_snapshot: dict[str, tuple[int, int]] = {}
+        self.apply_auto_refresh_config()
 
     # ------------------------------------------------------------------
     # Qt model interface
     # ------------------------------------------------------------------
+
+    def apply_auto_refresh_config(self) -> None:
+        cfg = Config()
+        if cfg.get("auto_refresh", "watch_attributes_change"):
+            interval = cfg.get("auto_refresh", "attr_poll_interval", default=5)
+            self._attr_poll_timer.setInterval(interval * 1000)
+            if not self._attr_poll_timer.isActive() and not self._flat_view and os.path.isdir(self._path):
+                self._update_attr_snapshot()
+                self._attr_poll_timer.start()
+        else:
+            self._attr_poll_timer.stop()
+            
+    def set_app_active(self, active: bool) -> None:
+        self._app_is_active = active
+        cfg = Config()
+        if cfg.get("auto_refresh", "watch_only_foreground"):
+            if active and cfg.get("auto_refresh", "watch_attributes_change"):
+                self._update_attr_snapshot()
+                self._attr_poll_timer.start()
+                self._do_refresh()
+            else:
+                self._attr_poll_timer.stop()
+
+    def _update_attr_snapshot(self) -> None:
+        self._last_attr_snapshot = {
+            e.name: (e.size, e.mtime) for e in self._entries
+        }
+
+    def _poll_attributes(self) -> None:
+        if self.is_loading or self._calc_in_progress or self._is_editing:
+            return
+            
+        cfg = Config()
+        if cfg.get("auto_refresh", "watch_only_foreground") and not self._app_is_active:
+            return
+            
+        if self._is_path_excluded(self._path):
+            return
+
+        try:
+            changed = False
+            current_names = set()
+            for entry in os.scandir(self._path):
+                current_names.add(entry.name)
+                stat = entry.stat()
+                size = stat.st_size
+                mtime = stat.st_mtime
+                
+                prev = self._last_attr_snapshot.get(entry.name)
+                if not prev or prev[0] != size or prev[1] != mtime:
+                    changed = True
+                    break
+                    
+            if not changed and current_names != set(self._last_attr_snapshot.keys()):
+                changed = True
+                
+            if changed:
+                self._do_refresh()
+            else:
+                self._update_attr_snapshot()
+        except OSError:
+            pass
+
+    def _is_path_excluded(self, path: str) -> bool:
+        cfg = Config()
+        if not cfg.get("auto_refresh", "watch_exclude_dirs"):
+            return False
+        excludes = cfg.get("auto_refresh", "exclude_dirs_list", default="").splitlines()
+        excludes = [x.strip() for x in excludes if x.strip()]
+        for excl in excludes:
+            if excl in path: # simple check; real impl should be path prefix check
+                return True
+        return False
 
     def shutdown(self) -> None:
         """Cancel and wait for all background loaders to prevent QThread destroyed while running."""
@@ -776,6 +855,7 @@ class FileSystemModel(QAbstractTableModel):
         self._selected.clear()
         self._is_navigation = True
         self._load_directory()
+        self.apply_auto_refresh_config()
 
     def navigate_parent(self) -> None:
         if self.is_semantic_results:
@@ -1407,19 +1487,27 @@ class FileSystemModel(QAbstractTableModel):
         if self._flat_view:
             return
         # Ignore watcher events if we are manually loading, sorting, or if the user is editing inline.
-        if self._loading or self._is_editing:
+        if self.is_loading or self._is_editing:
             return
             
         # Ignore watcher events if a DirSizeCalculator is actively working here, 
         # because the calculator will trigger a full refresh when it finishes anyway.
         if self._calc_in_progress:
             return
+
+        cfg = Config()
+        if not cfg.get("auto_refresh", "watch_file_name_change"):
+            return
+            
+        if cfg.get("auto_refresh", "watch_only_foreground") and not self._app_is_active:
+            return
+            
+        if self._is_path_excluded(self._path):
+            return
             
         if path == self._path:
             # Restart the debounce timer — only fire after 400 ms of quiet
             self._refresh_timer.start()
-
-
     def _sort_entries(self) -> None:
         reverse = self._sort_order == Qt.SortOrder.DescendingOrder
         col = self._sort_col

@@ -250,7 +250,36 @@ def extract(source: str | os.PathLike, skip_dirs: Iterable[str] = ()) -> dict[st
         tree._src_lines = src.splitlines()
         _find_tr_calls(tree, str(py), sink)
         _find_page_title_attrs(tree, str(py), sink)
+    
+    # Extract from semantic-command-templates.xml
+    xml_path = Path(source) / "ui" / ".." / "resources" / "semantic-command-templates.xml"
+    if not xml_path.exists():
+        xml_path = Path(source) / "resources" / "semantic-command-templates.xml"
+    if xml_path.exists():
+        _find_xml_strings(xml_path, sink)
+        
     return sink
+
+def _find_xml_strings(path: Path, sink: dict[str, StringEntry]) -> None:
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.parse(path).getroot()
+    except Exception as e:
+        sys.stderr.write(f"warning: cannot parse {path}: {e}\n")
+        return
+        
+    for node in root.iter():
+        if node.tag in ("Action", "Target", "Condition", "Scope", "Field", "Direction", "Statistic", "Command"):
+            canonical = node.get("Canonical", "").strip()
+            label_source = node.get("LabelSource", canonical)
+            if label_source:
+                entry = sink.setdefault(label_source, StringEntry(msgid=label_source))
+                entry.add_location(str(path), 0)
+        elif node.tag == "AliasSource":
+            val = (node.text or "").strip()
+            if val:
+                entry = sink.setdefault(val, StringEntry(msgid=val))
+                entry.add_location(str(path), 0)
 
 
 # ---------------------------------------------------------------------------

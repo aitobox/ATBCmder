@@ -31,7 +31,7 @@ class PluginsPage(BaseOptionsPage):
 
         # Combobox items are config keys — left unwrapped.
         self._filename_combo = QComboBox()
-        self._filename_combo.addItems(["absolute", "relative"])
+        for k in ["absolute", "relative"]: self._filename_combo.addItem("", k)
         self._filename_combo.currentTextChanged.connect(self.mark_dirty)
         self._filename_label = QLabel()
         gen_form.addRow(self._filename_label, self._filename_combo)
@@ -48,7 +48,7 @@ class PluginsPage(BaseOptionsPage):
         gen_form.addRow(self._auto_tweak_check)
 
         self._wcx_view_combo = QComboBox()
-        self._wcx_view_combo.addItems(["by_plugin", "by_archive"])
+        for k in ["by_plugin", "by_archive"]: self._wcx_view_combo.addItem("", k)
         self._wcx_view_combo.currentTextChanged.connect(self.mark_dirty)
         self._wcx_label = QLabel()
         gen_form.addRow(self._wcx_label, self._wcx_view_combo)
@@ -96,6 +96,11 @@ class PluginsPage(BaseOptionsPage):
     def retranslate_ui(self) -> None:
         self._gen_group.setTitle(tr("General Plugin Settings"))
         self._filename_label.setText(tr("Filename style:"))
+        self._filename_combo.setItemText(0, tr("Absolute"))
+        self._filename_combo.setItemText(1, tr("Relative"))
+        self._wcx_view_combo.setItemText(0, tr("By plugin"))
+        self._wcx_view_combo.setItemText(1, tr("By archive format"))
+
         self._relative_label.setText(tr("Path relative to:"))
         self._auto_tweak_check.setText(tr("Auto-tweak plugins on startup"))
         self._wcx_label.setText(tr("WCX config view mode:"))
@@ -112,9 +117,9 @@ class PluginsPage(BaseOptionsPage):
     def save_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
-        cfg.set("plugins", "filename_style", self._filename_combo.currentText())
+        cfg.set("plugins", "filename_style", self._filename_combo.currentData())
         cfg.set("plugins", "path_relative_to", self._relative_edit.currentText())
         cfg.set("plugins", "auto_tweak", self._auto_tweak_check.isChecked())
-        cfg.set("plugins", "wcx_config_view_mode", self._wcx_view_combo.currentText())
+        cfg.set("plugins", "wcx_config_view_mode", self._wcx_view_combo.currentData())
         cfg.save()
         self.mark_clean()

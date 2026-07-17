@@ -63,17 +63,17 @@ class TextPanel(BaseViewerPanel):
         self.nav_layout = QHBoxLayout(self.nav_widget)
         self.nav_layout.setContentsMargins(5, 5, 5, 5)
 
-        self.prev_btn = QPushButton("⏪ Prev 1MB")
+        self.prev_btn = QPushButton(self.tr("⏪ Prev 1MB"))
         self.prev_btn.clicked.connect(self._go_prev)
         
         self.slider = QSlider(Qt.Orientation.Horizontal)
         self.slider.valueChanged.connect(self._on_slider_changed)
         self.slider.sliderReleased.connect(self._load_current_chunk)
         
-        self.next_btn = QPushButton("Next 1MB ⏩")
+        self.next_btn = QPushButton(self.tr("Next 1MB ⏩"))
         self.next_btn.clicked.connect(self._go_next)
         
-        self.offset_label = QLabel("Offset: 0")
+        self.offset_label = QLabel(self.tr("Offset: 0"))
 
         self.nav_layout.addWidget(self.prev_btn)
         self.nav_layout.addWidget(self.slider)

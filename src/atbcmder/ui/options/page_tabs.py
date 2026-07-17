@@ -68,13 +68,13 @@ class TabsPage(BaseOptionsPage):
 
         # Combobox items are config keys — left unwrapped.
         self._position_combo = QComboBox()
-        self._position_combo.addItems(["top", "bottom"])
+        for k in ["top", "bottom"]: self._position_combo.addItem("", k)
         self._position_combo.currentTextChanged.connect(self.mark_dirty)
         self._position_label = QLabel()
         appear_form.addRow(self._position_label, self._position_combo)
 
         self._dblclick_combo = QComboBox()
-        self._dblclick_combo.addItems(["favorite_tabs", "close_tab", "do_nothing"])
+        for k in ["favorite_tabs", "close_tab", "do_nothing"]: self._dblclick_combo.addItem("", k)
         self._dblclick_combo.currentTextChanged.connect(self.mark_dirty)
         self._dblclick_label = QLabel()
         appear_form.addRow(self._dblclick_label, self._dblclick_combo)
@@ -125,7 +125,7 @@ class TabsPage(BaseOptionsPage):
         cfg.set("tabs", "reuse_tab_when_possible", self._reuse_check.isChecked())
         cfg.set("tabs", "show_asterisk_for_locked", self._asterisk_check.isChecked())
         cfg.set("tabs", "limit", self._limit_spin.value())
-        cfg.set("tabs", "position", self._position_combo.currentText())
-        cfg.set("tabs", "action_on_double_click", self._dblclick_combo.currentText())
+        cfg.set("tabs", "position", self._position_combo.currentData())
+        cfg.set("tabs", "action_on_double_click", self._dblclick_combo.currentData())
         cfg.save()
         self.mark_clean()

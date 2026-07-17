@@ -12,11 +12,15 @@ TARGET_DIRS: list[str] = ["src/atbcmder/ui", "src/atbcmder/core"]
 TARGET_METHODS: set[str] = {
     'setText', 'setWindowTitle', 'setToolTip', 'setStatusTip',
     'setPlaceholderText', 'setHeaderLabel', 'showMessage',
-    'addAction', 'addMenu'
+    'addAction', 'addMenu', 'addItem', 'addItems', 'setTitle'
 }
 
 # Classes to check
-TARGET_CLASSES: set[str] = {'QAction', 'QMenu'}
+TARGET_CLASSES: set[str] = {
+    'QAction', 'QMenu', 'QLabel', 'QPushButton', 'QCheckBox', 'QRadioButton',
+    'QGroupBox', 'QComboBox', 'QTabWidget', 'QListWidgetItem', 'QTableWidgetItem',
+    'QTreeWidgetItem', 'QToolButton'
+}
 
 # Complex static methods where args[1] or args[2] might be text
 COMPLEX_METHODS: dict[str, list[int]] = {
@@ -39,6 +43,13 @@ def is_valid_string(s: Any) -> bool:
 def check_arg(arg: ast.expr) -> bool:
     if isinstance(arg, ast.Call) and isinstance(arg.func, ast.Name) and arg.func.id == 'tr':
         return False # Safe, wrapped in tr()
+    if isinstance(arg, ast.Constant) and is_valid_string(arg.value):
+        return True # Violation!
+    if isinstance(arg, (ast.List, ast.Tuple)):
+        for el in arg.elts:
+            if isinstance(el, ast.Constant) and is_valid_string(el.value):
+                return True
+    return False # Safe, wrapped in tr()
     if isinstance(arg, ast.Constant) and is_valid_string(arg.value):
         return True # Violation!
     return False
@@ -64,13 +75,15 @@ def analyze_file(filepath: str | Path) -> None:
                     if full_name in COMPLEX_METHODS:
                         for idx in COMPLEX_METHODS[full_name]:
                             if len(node.args) > idx and check_arg(node.args[idx]):
-                                print(f"{filepath_str}:{node.lineno} - {full_name} - {node.args[idx].value!r}")
+                                val = ast.unparse(node.args[idx])
+                                print(f"{filepath_str}:{node.lineno} - {full_name} - {val}")
             elif isinstance(node.func, ast.Name):
                 name = node.func.id
 
             if name in TARGET_METHODS or name in TARGET_CLASSES:
                 if len(node.args) > 0 and check_arg(node.args[0]):
-                    print(f"{filepath_str}:{node.lineno} - {name} - {node.args[0].value!r}")
+                    val = ast.unparse(node.args[0])
+                    print(f"{filepath_str}:{node.lineno} - {name} - {val}")
 
 def main() -> None:
     root_dir: Path = Path(__file__).resolve().parent.parent

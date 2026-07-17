@@ -158,22 +158,45 @@ class SemanticTemplateCatalog(QObject):
         ET.ElementTree(root).write(self.user_path, encoding="utf-8", xml_declaration=True)
 
     def _ensure_watch_path(self) -> None:
-        if self.user_path.exists() and str(self.user_path) not in self._watcher.files():
-            self._watcher.addPath(str(self.user_path))
+        try:
+            if self.user_path.exists() and str(self.user_path) not in self._watcher.files():
+                self._watcher.addPath(str(self.user_path))
+        except OSError:
+            pass
 
     def reload(self) -> bool:
         try:
             definitions, kinds, locales, examples = self._load_base()
-            if self.user_path.exists():
-                self._merge_user(definitions, kinds, self._read_xml(self.user_path))
-            aliases = self._build_alias_index(definitions, kinds, locales)
-            examples = self._expand_examples(definitions, kinds, examples, locales)
         except (OSError, ValueError, ET.ParseError, SemanticTemplateError) as exc:
             self.last_error = str(exc)
             self.load_error.emit(self.last_error)
             self._write_error_log(self.last_error)
             self._ensure_watch_path()
             return False
+
+        try:
+            if self.user_path.exists():
+                self._merge_user(definitions, kinds, self._read_xml(self.user_path))
+        except (OSError, ValueError, ET.ParseError, SemanticTemplateError) as exc:
+            self.last_error = f"Failed to load user templates: {exc}"
+            self.load_error.emit(self.last_error)
+            self._write_error_log(self.last_error)
+            self._ensure_watch_path()
+            if not self.definitions:
+                aliases = self._build_alias_index(definitions, kinds, locales)
+                examples_tuple = self._expand_examples(definitions, kinds, examples, locales)
+                self.definitions = definitions
+                self.kinds = kinds
+                self.locales = tuple(locales)
+                self.examples = tuple(examples_tuple)
+                self._aliases = tuple(aliases)
+                self._alias_patterns = tuple(
+                    (entry, self._compile_alias_pattern(entry.value)) for entry in aliases
+                )
+            return False
+
+        aliases = self._build_alias_index(definitions, kinds, locales)
+        examples = self._expand_examples(definitions, kinds, examples, locales)
 
         self.definitions = definitions
         self.kinds = kinds

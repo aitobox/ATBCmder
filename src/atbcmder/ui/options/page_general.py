@@ -52,7 +52,7 @@ class GeneralPage(QWidget):
         ui_layout = QFormLayout(self._ui_box)
 
         self.theme_combo = QComboBox(self._ui_box)
-        self.theme_combo.addItems(["Auto", "Light", "Dark"])
+        for k in ["Auto", "Light", "Dark"]: self.theme_combo.addItem("", k)
 
         self.font_spin = QSpinBox(self._ui_box)
         self.font_spin.setRange(8, 24)

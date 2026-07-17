@@ -38,7 +38,7 @@ def test_catalog_matches_non_contiguous_translation_and_protects_slots() -> None
     assert catalog.canonicalize("select files larger than <size>") == (
         "select files larger than <size>"
     )
-    candidates = catalog.complete("Ausw", "de")
+    candidates = catalog.complete("Alle w", "de")
     assert candidates
     assert any(candidate.action_id.startswith("selection.") for candidate in candidates)
     assert catalog.action_for_text("sel") is None

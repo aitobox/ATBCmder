@@ -43,7 +43,7 @@ class IconPickerDialog(QDialog):
 
         # ── Search bar ───────────────────────────────────────────────────
         search_row = QHBoxLayout()
-        search_row.addWidget(QLabel("Search:"))
+        search_row.addWidget(QLabel(tr("Search:")))
         self._search = QLineEdit()
         self._search.setPlaceholderText(tr("Filter icons by name…"))
         self._search.setClearButtonEnabled(True)
@@ -73,7 +73,7 @@ class IconPickerDialog(QDialog):
         preview_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
         preview_layout.setSpacing(8)
 
-        preview_title = QLabel("Preview")
+        preview_title = QLabel(tr("Preview"))
         preview_title.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         preview_layout.addWidget(preview_title)
 
@@ -160,17 +160,17 @@ class ToolbarOptionsPage(QWidget):
         layout = QVBoxLayout(self)
         
         # Appearance Group
-        app_group = QGroupBox("Appearance")
+        app_group = QGroupBox(tr("Appearance"))
         app_layout = QVBoxLayout(app_group)
         
         sliders_layout = QHBoxLayout()
-        sliders_layout.addWidget(QLabel("Bar size:"))
+        sliders_layout.addWidget(QLabel(tr("Bar size:")))
         self.bar_slider = QSlider(Qt.Orientation.Horizontal)
         self.bar_slider.setRange(16, 64)
         self.bar_slider.setValue(self.cfg.get("toolbar", "bar_size", default=24))
         sliders_layout.addWidget(self.bar_slider)
         
-        sliders_layout.addWidget(QLabel("Icon size:"))
+        sliders_layout.addWidget(QLabel(tr("Icon size:")))
         self.icon_slider = QSlider(Qt.Orientation.Horizontal)
         self.icon_slider.setRange(16, 64)
         self.icon_slider.setValue(self.cfg.get("toolbar", "icon_size", default=24))
@@ -179,10 +179,10 @@ class ToolbarOptionsPage(QWidget):
         app_layout.addLayout(sliders_layout)
         
         checks_layout = QHBoxLayout()
-        self.flat_check = QCheckBox("Flat buttons")
+        self.flat_check = QCheckBox(tr("Flat buttons"))
         self.flat_check.setChecked(self.cfg.get("toolbar", "flat_buttons", default=True))
         
-        self.captions_check = QCheckBox("Show captions")
+        self.captions_check = QCheckBox(tr("Show captions"))
         self.captions_check.setChecked(self.cfg.get("toolbar", "show_captions", default=False))
         
         checks_layout.addWidget(self.flat_check)
@@ -208,10 +208,10 @@ class ToolbarOptionsPage(QWidget):
         
         buttons_layout = QVBoxLayout()
         buttons_layout.setSpacing(4)
-        self.btn_add = QPushButton("Add")
-        self.btn_remove = QPushButton("Remove")
-        self.btn_move_up = QPushButton("Move Up")
-        self.btn_move_down = QPushButton("Move Down")
+        self.btn_add = QPushButton(tr("Add"))
+        self.btn_remove = QPushButton(tr("Remove"))
+        self.btn_move_up = QPushButton(tr("Move Up"))
+        self.btn_move_down = QPushButton(tr("Move Down"))
         for btn in (self.btn_add, self.btn_remove, self.btn_move_up, self.btn_move_down):
             btn.setMinimumWidth(80)
             buttons_layout.addWidget(btn)
@@ -222,7 +222,7 @@ class ToolbarOptionsPage(QWidget):
         layout.addWidget(splitter, stretch=1)
         
         # --- Properties Form (QFormLayout for aligned labels) ---
-        self.form_group = QGroupBox("Properties")
+        self.form_group = QGroupBox(tr("Properties"))
         form_layout = QFormLayout(self.form_group)
         form_layout.setLabelAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         form_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
@@ -234,10 +234,10 @@ class ToolbarOptionsPage(QWidget):
         type_widget = QWidget()
         type_layout = QHBoxLayout(type_widget)
         type_layout.setContentsMargins(0, 0, 0, 0)
-        self.rb_sep = QRadioButton("Separator")
-        self.rb_int = QRadioButton("Internal command")
-        self.rb_ext = QRadioButton("External command")
-        self.rb_menu = QRadioButton("Menu")
+        self.rb_sep = QRadioButton(tr("Separator"))
+        self.rb_int = QRadioButton(tr("Internal command"))
+        self.rb_ext = QRadioButton(tr("External command"))
+        self.rb_menu = QRadioButton(tr("Menu"))
         for rb in (self.rb_sep, self.rb_int, self.rb_ext, self.rb_menu):
             type_layout.addWidget(rb)
         self.rb_menu.hide()
@@ -265,12 +265,12 @@ class ToolbarOptionsPage(QWidget):
         self.command_id_ext = QLineEdit()
         self.command_id_ext.setObjectName("command_id_ext")
         cmd_id_layout.addWidget(self.command_id_ext)
-        form_layout.addRow("Command:", self.command_id_widget)
+        form_layout.addRow(tr("Command:"), self.command_id_widget)
         
         # Command Args
         self.command_args_edit = QLineEdit()
         self.command_args_edit.setObjectName("command_args_edit")
-        form_layout.addRow("Args:", self.command_args_edit)
+        form_layout.addRow(tr("Args:"), self.command_args_edit)
         
         # Icon
         self.icon_name_widget = QWidget()
@@ -283,20 +283,21 @@ class ToolbarOptionsPage(QWidget):
         self.icon_name_edit = QLineEdit()
         self.icon_name_edit.setObjectName("icon_name_edit")
         icon_layout.addWidget(self.icon_name_edit)
-        self.icon_choose_btn = QPushButton("Choose...")
+        self.btn_choose = QPushButton(tr("Choose..."))
+        self.icon_choose_btn = self.btn_choose
         self.icon_choose_btn.setFixedWidth(80)
         icon_layout.addWidget(self.icon_choose_btn)
-        form_layout.addRow("Icon:", self.icon_name_widget)
+        form_layout.addRow(tr("Icon:"), self.icon_name_widget)
         
         # Label Override
         self.label_edit = QLineEdit()
         self.label_edit.setObjectName("label_edit")
-        form_layout.addRow("Label:", self.label_edit)
+        form_layout.addRow(tr("Label:"), self.label_edit)
         
         # Tooltip
         self.tooltip_edit = QLineEdit()
         self.tooltip_edit.setObjectName("tooltip_edit")
-        form_layout.addRow("Tooltip:", self.tooltip_edit)
+        form_layout.addRow(tr("Tooltip:"), self.tooltip_edit)
         
         layout.addWidget(self.form_group)
 

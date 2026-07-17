@@ -30,14 +30,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     # Step 1: mine translations
-    mine_args: list[str] = []
+    mine_args: list[str] = ["--source-language-dir", ".doublecmd/language"]
     if args.languages:
-        mine_args = ["--languages", *args.languages]
+        mine_args.extend(["--languages", *args.languages])
 
     print("=== Step 1: Mining upstream translations ===")
     result = subprocess.run(
         [sys.executable, "-m", "scripts.mine_translations", *mine_args],
-        cwd=str(Path(__file__).parent.parent.parent),
+        cwd=str(Path(__file__).parent.parent),
     )
     if result.returncode != 0:
         print(f"mine_translations failed (exit {result.returncode})", file=sys.stderr)
@@ -51,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
     print("\n=== Step 2: Compiling .mo files ===")
     result = subprocess.run(
         [sys.executable, "-m", "scripts.compile_mo", *compile_args],
-        cwd=str(Path(__file__).parent.parent.parent),
+        cwd=str(Path(__file__).parent.parent),
     )
     if result.returncode != 0:
         print(f"compile_mo failed (exit {result.returncode})", file=sys.stderr)

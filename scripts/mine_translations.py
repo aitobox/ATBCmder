@@ -332,6 +332,7 @@ def mine_one_language(template_path: str | os.PathLike,
     """
     template = parse_po(template_path)
     upstream = parse_po(upstream_po_path)
+    existing = parse_po(out_path) if Path(out_path).exists() else {}
 
     out_entries: list[PoEntry] = []
     # Header (placeholder; filled in by render_po).
@@ -345,8 +346,25 @@ def mine_one_language(template_path: str | os.PathLike,
             continue
         total += 1
         out = PoEntry(msgid=msgid, msgid_plural=entry.msgid_plural, locations=entry.locations)
+        
         upstream_entry = upstream.get(msgid)
-        if upstream_entry is not None and upstream_entry.msgstr:
+        if upstream_entry is None:
+            # Fallback to case-insensitive match
+            for k, v in upstream.items():
+                if k.lower() == msgid.lower():
+                    upstream_entry = v
+                    break
+        
+        existing_entry = existing.get(msgid)
+        
+        if existing_entry is not None and existing_entry.msgstr:
+            out.msgstr = existing_entry.msgstr
+            out.msgstr_plural = existing_entry.msgstr_plural
+            if entry.msgid_plural is not None and existing_entry.msgid_plural is not None:
+                while len(out.msgstr_plural) < 2:
+                    out.msgstr_plural.append("")
+            filled += 1
+        elif upstream_entry is not None and upstream_entry.msgstr:
             out.msgstr = upstream_entry.msgstr
             out.msgstr_plural = upstream_entry.msgstr_plural
             if entry.msgid_plural is not None and upstream_entry.msgid_plural is not None:

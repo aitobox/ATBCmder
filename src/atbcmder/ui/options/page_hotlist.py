@@ -92,12 +92,12 @@ class DirectoryHotlistPage(BaseOptionsPage):
         form.addRow(self._show_valid_check)
 
         self._insert_combo = QComboBox()
-        self._insert_combo.addItems(["smart", "top", "bottom"])
+        for k in ["smart", "top", "bottom"]: self._insert_combo.addItem("", k)
         self._insert_combo.currentTextChanged.connect(self.mark_dirty)
         form.addRow(tr("Where to add new entries:"), self._insert_combo)
 
         self._filename_combo = QComboBox()
-        self._filename_combo.addItems(["absolute", "relative"])
+        for k in ["absolute", "relative"]: self._filename_combo.addItem("", k)
         self._filename_combo.currentTextChanged.connect(self.mark_dirty)
         form.addRow(tr("Filename style:"), self._filename_combo)
 
@@ -223,8 +223,8 @@ class DirectoryHotlistPage(BaseOptionsPage):
         cfg.set("hotlist", "full_expand", self._full_expand_check.isChecked())
         cfg.set("hotlist", "show_path_in_popup", self._show_path_check.isChecked())
         cfg.set("hotlist", "show_only_valid_env", self._show_valid_check.isChecked())
-        cfg.set("hotlist", "insert_position", self._insert_combo.currentText())
-        cfg.set("hotlist", "filename_style", self._filename_combo.currentText())
+        cfg.set("hotlist", "insert_position", self._insert_combo.currentData())
+        cfg.set("hotlist", "filename_style", self._filename_combo.currentData())
         cfg.set("hotlist", "path_relative_to", self._relative_edit.text())
         cfg.save()
         self.mark_clean()

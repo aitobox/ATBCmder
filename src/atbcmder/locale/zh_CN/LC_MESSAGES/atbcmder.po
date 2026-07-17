@@ -222,7 +222,7 @@ msgid "About"
 msgstr "关于"
 
 msgid "About ATBCmder"
-msgstr "关于ATBCmder"
+msgstr "关于 ATBCmder"
 
 msgid "Absolute"
 msgstr "绝对"
@@ -299,10 +299,10 @@ msgid "Add a new connection"
 msgstr "添加新连接"
 
 msgid "Add current dir to hotlist"
-msgstr "添加当前目录到常用目录列表"
+msgstr "添加 当前 目录 到 常用目录列表"
 
 msgid "Add path to command line"
-msgstr "添加路径到命令行"
+msgstr "添加 路径 到 命令 行"
 
 msgid "Add target panel to hotlist entries"
 msgstr "将目标面板添加到热列表项目"
@@ -328,7 +328,7 @@ msgid "All search dialogs closed"
 msgstr "所有搜索对话框已关闭"
 
 msgid "AllFileOperations"
-msgstr "AllFileOperations"
+msgstr "全部 文件 操作"
 
 msgid "Always show tab bar"
 msgstr "始终显示标签栏"
@@ -351,10 +351,10 @@ msgid "Apply File Command"
 msgstr "应用文件命令"
 
 msgid "Apply shell command to file"
-msgstr "应用Shell命令到文件"
+msgstr "应用 Shell 命令 到 文件"
 
 msgid "ApplyFileAttr"
-msgstr "ApplyFileAttr"
+msgstr "应用 文件 属性"
 
 msgid "Archive Format:"
 msgstr "压缩包格式:"
@@ -460,7 +460,7 @@ msgid "Backup Files"
 msgstr "备份文件"
 
 msgid "BackupRestore"
-msgstr "BackupRestore"
+msgstr "备份 恢复"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "工具栏文件 (*.bar);;所有文件 (*)"
@@ -488,10 +488,10 @@ msgid "Brief View Mode"
 msgstr "精简视图模式"
 
 msgid "Brief view"
-msgstr "简略视图"
+msgstr "简略 视图"
 
 msgid "Browse network shares"
-msgstr "Browsenetworkshares"
+msgstr "Browse 网络 shares"
 
 msgid "Buffer size (bytes):"
 msgstr "缓冲区大小 (字节):"
@@ -500,7 +500,7 @@ msgid "Building Flat View..."
 msgstr "正在构建平铺视图..."
 
 msgid "Buttons bar configuration"
-msgstr "按钮bar配置"
+msgstr "按钮 bar 配置"
 
 msgid "By archive format"
 msgstr "按压缩格式"
@@ -531,7 +531,7 @@ msgid "Calculate Space"
 msgstr "计算Space"
 
 msgid "Calculate checksum"
-msgstr "计算校验和"
+msgstr "计算 校验和"
 
 msgid "Calculate space"
 msgstr "计算空间"
@@ -573,13 +573,13 @@ msgid "Cancel Task"
 msgstr "取消任务"
 
 msgid "CancelCopy"
-msgstr "CancelCopy"
+msgstr "取消 复制"
 
 msgid "CancelFileOperation"
-msgstr "CancelFileOperation"
+msgstr "取消 文件 操作"
 
 msgid "CancelFileSearch"
-msgstr "CancelFileSearch"
+msgstr "取消 文件 搜索"
 
 msgid "Cancelled."
 msgstr "已取消。"
@@ -634,19 +634,19 @@ msgid "Change directory"
 msgstr "更改目录"
 
 msgid "Change to home directory"
-msgstr "更改到主目录目录"
+msgstr "更改 到 主 目录"
 
 msgid "Change to parent"
-msgstr "更改到上级"
+msgstr "更改 到 上级"
 
 msgid "Change to root"
-msgstr "更改到根目录"
+msgstr "更改 到 根目录"
 
 msgid "ChangeFileAttr"
-msgstr "ChangeFileAttr"
+msgstr "更改 文件 属性"
 
 msgid "ChangePanelRoot"
-msgstr "ChangePanelRoot"
+msgstr "更改 面板 根目录"
 
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "更改立即生效。随时可以在此处切换回去。"
@@ -661,16 +661,16 @@ msgid "Check for Updates Options"
 msgstr "检查更新选项"
 
 msgid "Check for updates"
-msgstr "检查对于updates"
+msgstr "检查 对于 更新"
 
 msgid "Check for updates dialog"
-msgstr "检查对于updates对话框"
+msgstr "检查 对于 更新 对话框"
 
 msgid "Check free space"
 msgstr "检查可用空间"
 
 msgid "CheckForNewVersion"
-msgstr "CheckForNewVersion"
+msgstr "检查 对于 新建 版本"
 
 msgid "Checksum Calculator"
 msgstr "校验和计算器"
@@ -703,7 +703,7 @@ msgid "Clear Shortcuts"
 msgstr "清除快捷键"
 
 msgid "Clear all marks"
-msgstr "清除全部marks"
+msgstr "清除 全部 标记"
 
 msgid "Clear filter"
 msgstr "清除过滤器"
@@ -715,7 +715,7 @@ msgid "Client Parameters"
 msgstr "客户端参数"
 
 msgid "ClientParameters"
-msgstr "ClientParameters"
+msgstr "客户端 参数"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
 #: src/atbcmder/ui/image_viewer.py:142
@@ -754,7 +754,7 @@ msgid "Close filter panel"
 msgstr "关闭过滤器面板"
 
 msgid "Close other tabs"
-msgstr "关闭其他标签页"
+msgstr "关闭 其他 标签页"
 
 msgid "Close tab"
 msgstr "关闭标签页"
@@ -763,13 +763,13 @@ msgid "Close tab on double-click"
 msgstr "双击关闭标签页"
 
 msgid "CloseWindow"
-msgstr "CloseWindow"
+msgstr "关闭 窗口"
 
 msgid "CmdLineInPath"
-msgstr "CmdLineInPath"
+msgstr "命令 行 在 路径"
 
 msgid "Colors configuration"
-msgstr "颜色配置"
+msgstr "颜色 配置"
 
 msgid "Column Widths"
 msgstr "列宽"
@@ -781,7 +781,7 @@ msgid "Columns View Mode"
 msgstr "列视图模式"
 
 msgid "Columns view"
-msgstr "列视图"
+msgstr "列 视图"
 
 #: src/atbcmder/ui/main_window.py:805
 msgid "Com&bine Files..."
@@ -791,7 +791,7 @@ msgid "Combine Files"
 msgstr "合并文件"
 
 msgid "Combine split files"
-msgstr "合并split文件"
+msgstr "合并 分割 文件"
 
 msgid "Combining files..."
 msgstr "正在合并文件..."
@@ -853,13 +853,13 @@ msgid "Compare by &Contents"
 msgstr "比较内容(&C)"
 
 msgid "Compare by content"
-msgstr "比较按内容"
+msgstr "按内容比较"
 
 msgid "Compare directories"
-msgstr "比较目录"
+msgstr "比较 目录"
 
 msgid "Compare files"
-msgstr "比较文件"
+msgstr "比较 文件"
 
 msgid "Compare subdirectories"
 msgstr "比较子目录"
@@ -868,10 +868,10 @@ msgid "Compare — %s ↔ %s"
 msgstr "比较 — %s ↔ %s"
 
 msgid "CompareFileEntries"
-msgstr "CompareFileEntries"
+msgstr "比较 文件 条目"
 
 msgid "CompareFiles"
-msgstr "CompareFiles"
+msgstr "比较 文件"
 
 msgid "Comparing: %s"
 msgstr "正在比较: %s"
@@ -896,7 +896,7 @@ msgid "Configuration"
 msgstr "配置"
 
 msgid "Configuration / options"
-msgstr "配置/选项"
+msgstr "配置 / 选项"
 
 msgid "Configuration exported to {0}"
 msgstr "配置已导出至 {0}"
@@ -1064,13 +1064,13 @@ msgid "Connect"
 msgstr "连接"
 
 msgid "Connect to FTP"
-msgstr "连接到FTP"
+msgstr "连接 到 FTP"
 
 msgid "Connect to FTP Server"
 msgstr "连接 FTP 服务器"
 
 msgid "Connect to Google Drive"
-msgstr "连接到Google驱动器"
+msgstr "连接 到 Google 驱动器"
 
 msgid "Connect to Network Drive"
 msgstr "连接网络驱动器"
@@ -1085,13 +1085,13 @@ msgid "Connect to Samba Share"
 msgstr "连接 Samba 共享"
 
 msgid "Connect to Samba share"
-msgstr "连接到Sambashare"
+msgstr "连接 到 Samba 共享"
 
 msgid "Connect to WebDAV"
-msgstr "连接到WebDAV"
+msgstr "连接 到 WebDAV"
 
 msgid "Connect via SFTP"
-msgstr "连接viaSFTP"
+msgstr "连接 通过 SFTP"
 
 msgid "Connection '%s' saved."
 msgstr "连接 '%s' 已保存。"
@@ -1202,22 +1202,22 @@ msgid "Copy file(s)"
 msgstr "复制文件"
 
 msgid "Copy filename to clipboard"
-msgstr "复制文件名到剪贴板"
+msgstr "复制 文件名 到 剪贴板"
 
 msgid "Copy full file path to clipboard"
-msgstr "复制完整文件路径到剪贴板"
+msgstr "复制 完整 文件 路径 到 剪贴板"
 
 msgid "Copy full names to clipboard"
-msgstr "复制完整名称到剪贴板"
+msgstr "复制 完整 名称 到 剪贴板"
 
 msgid "Copy full path to clipboard"
-msgstr "复制完整路径到剪贴板"
+msgstr "复制 完整 路径 到 剪贴板"
 
 msgid "Copy marked names"
-msgstr "复制marked名称"
+msgstr "复制 marked 名称"
 
 msgid "Copy names to clipboard"
-msgstr "复制名称到剪贴板"
+msgstr "复制 名称 到 剪贴板"
 
 msgid "Copy ownership"
 msgstr "复制所有权"
@@ -1229,10 +1229,10 @@ msgid "Copy selected %s?"
 msgstr "复制选中的 %s？"
 
 msgid "Copy selected files"
-msgstr "复制选中文件"
+msgstr "复制 选中 文件"
 
 msgid "Copy tab to other panel"
-msgstr "复制标签页到其他面板"
+msgstr "复制 标签页 到 其他 面板"
 
 msgid "Copy to Left"
 msgstr "复制到左侧"
@@ -1241,7 +1241,7 @@ msgid "Copy to Right"
 msgstr "复制到右侧"
 
 msgid "Copy without confirmation"
-msgstr "复制withoutconfirmation"
+msgstr "复制 无需 确认"
 
 msgid "Copy/Move Buffer Size:"
 msgstr "复制/移动缓冲区大小:"
@@ -1250,28 +1250,28 @@ msgid "Copy/Move/Create link/symlink"
 msgstr "复制/移动/创建链接/符号链接"
 
 msgid "CopyByPanel 1"
-msgstr "CopyByPanel1"
+msgstr "CopyByPanel 1"
 
 msgid "CopyByPanel 2"
-msgstr "CopyByPanel2"
+msgstr "CopyByPanel 2"
 
 msgid "CopyDetails"
-msgstr "CopyDetails"
+msgstr "复制 详情"
 
 msgid "CopyDialog"
-msgstr "CopyDialog"
+msgstr "复制 对话框"
 
 msgid "CopyNames"
-msgstr "CopyNames"
+msgstr "复制 名称"
 
 msgid "CopyProgressCancel"
-msgstr "CopyProgressCancel"
+msgstr "复制 进度 取消"
 
 msgid "CopyRightPanel"
-msgstr "CopyRightPanel"
+msgstr "复制 右侧 面板"
 
 msgid "CopyToClipboard"
-msgstr "CopyToClipboard"
+msgstr "复制 到 剪贴板"
 
 msgid "Correct links"
 msgstr "修正链接"
@@ -1327,16 +1327,16 @@ msgid "Create archive file:"
 msgstr "创建压缩文件:"
 
 msgid "Create directory"
-msgstr "Create目录"
+msgstr "创建目录"
 
 msgid "Create file link"
-msgstr "Create文件链接"
+msgstr "创建 文件 链接"
 
 msgid "Create hard link"
-msgstr "Create硬链接"
+msgstr "创建 硬 链接"
 
 msgid "Create symbolic link"
-msgstr "Createsymbolic链接"
+msgstr "创建 符号 链接"
 
 msgid "Create/Delete directories"
 msgstr "创建/删除目录"
@@ -1354,7 +1354,7 @@ msgid "Custom Size:"
 msgstr "自定义大小:"
 
 msgid "Custom columns configuration"
-msgstr "Custom列配置"
+msgstr "Custom 列 配置"
 
 #: src/atbcmder/ui/main_window.py:1441
 msgid "Cut"
@@ -1367,7 +1367,7 @@ msgid "Cut Selection"
 msgstr "剪切选择内容"
 
 msgid "CutToClipboard"
-msgstr "CutToClipboard"
+msgstr "剪切 到 剪贴板"
 
 msgid "DSX Plugin Configuration"
 msgstr "DSX 插件配置"
@@ -1376,10 +1376,10 @@ msgid "DSX Plugin Options"
 msgstr "DSX 插件选项"
 
 msgid "DSX plugin config"
-msgstr "DSX插件配置"
+msgstr "DSX 插件 配置"
 
 msgid "DSX plugin options"
-msgstr "DSX插件选项"
+msgstr "DSX 插件 选项"
 
 #: src/atbcmder/ui/main_window.py:1484
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1438,17 +1438,17 @@ msgid "Delete selected connection"
 msgstr "删除选中的连接"
 
 msgid "Delete selected files"
-msgstr "删除选中文件"
+msgstr "删除 选中 文件"
 
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "删除..."
 
 msgid "DeleteFullFilesList"
-msgstr "DeleteFullFilesList"
+msgstr "删除 完整 文件 列表"
 
 msgid "DeleteSelectedFilesList"
-msgstr "DeleteSelectedFilesList"
+msgstr "删除 选中 文件 列表"
 
 msgid "Describe files to find..."
 msgstr "描述要查找的文件..."
@@ -1487,7 +1487,7 @@ msgid "Deselect Pattern"
 msgstr "取消选择模式"
 
 msgid "Deselect all"
-msgstr "取消选择全部"
+msgstr "取消选择 全部"
 
 msgid "Deselected"
 msgstr "已取消选择"
@@ -1532,46 +1532,46 @@ msgid "Directory Hotlist (reorder by drag & drop)"
 msgstr "目录快速列表 (通过拖放重新排序)"
 
 msgid "Directory hotlist configuration"
-msgstr "目录常用目录列表配置"
+msgstr "目录 常用目录列表 配置"
 
 msgid "DirectoryHotlist"
-msgstr "DirectoryHotlist"
+msgstr "目录 常用目录列表"
 
 msgid "DirectoryHotlistAdd"
-msgstr "DirectoryHotlistAdd"
+msgstr "目录 常用目录列表 添加"
 
 msgid "DirectoryHotlistConfigure"
-msgstr "DirectoryHotlistConfigure"
+msgstr "目录 常用目录列表 配置"
 
 msgid "DirectoryHotlistExpandAll"
-msgstr "DirectoryHotlistExpandAll"
+msgstr "目录 常用目录列表 展开 全部"
 
 msgid "DirectoryHotlistInsert"
-msgstr "DirectoryHotlistInsert"
+msgstr "目录 常用目录列表 插入"
 
 msgid "DirectoryHotlistRefresh"
-msgstr "DirectoryHotlistRefresh"
+msgstr "目录 常用目录列表 刷新"
 
 msgid "DirectoryHotlistSortBy"
-msgstr "DirectoryHotlistSortBy"
+msgstr "目录 常用目录列表 排序 按"
 
 msgid "Disconnect"
 msgstr "断开连接"
 
 msgid "Disconnect FTP"
-msgstr "断开连接FTP"
+msgstr "断开连接 FTP"
 
 msgid "Disconnect Google Drive"
-msgstr "断开连接Google驱动器"
+msgstr "断开连接 Google 驱动器"
 
 msgid "Disconnect SFTP"
-msgstr "断开连接SFTP"
+msgstr "断开连接 SFTP"
 
 msgid "Disconnect Samba"
-msgstr "断开连接Samba"
+msgstr "断开连接 Samba"
 
 msgid "Disconnect WebDAV"
-msgstr "断开连接WebDAV"
+msgstr "断开连接 WebDAV"
 
 msgid "Disconnect from FTP Server"
 msgstr "断开 FTP 服务器"
@@ -1598,13 +1598,13 @@ msgid "Disk Operation"
 msgstr "磁盘操作"
 
 msgid "Disk benchmark"
-msgstr "磁盘基准测试"
+msgstr "磁盘 基准测试"
 
 msgid "Disk images"
 msgstr "磁盘镜像"
 
 msgid "DiskOperation"
-msgstr "DiskOperation"
+msgstr "磁盘 操作"
 
 msgid "Do Any Cm Command"
 msgstr "执行任何Cm命令"
@@ -1622,7 +1622,7 @@ msgid "Download Files"
 msgstr "下载文件"
 
 msgid "DownloadFiles"
-msgstr "DownloadFiles"
+msgstr "下载 文件"
 
 msgid "Drop readonly flag"
 msgstr "移除只读标记"
@@ -1688,7 +1688,7 @@ msgid "Edit file"
 msgstr "编辑文件"
 
 msgid "Edit script"
-msgstr "编辑脚本"
+msgstr "编辑 脚本"
 
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:500
@@ -1696,31 +1696,31 @@ msgid "Edit..."
 msgstr "编辑..."
 
 msgid "EditCopy"
-msgstr "EditCopy"
+msgstr "编辑 复制"
 
 msgid "EditCut"
-msgstr "EditCut"
+msgstr "编辑 剪切"
 
 msgid "EditNew"
-msgstr "EditNew"
+msgstr "编辑 新建"
 
 msgid "EditPaste"
-msgstr "EditPaste"
+msgstr "编辑 粘贴"
 
 msgid "EditPlainText"
-msgstr "EditPlainText"
+msgstr "编辑 纯 文本"
 
 msgid "EditRedo"
-msgstr "EditRedo"
+msgstr "编辑 重做"
 
 msgid "EditUndo"
-msgstr "EditUndo"
+msgstr "编辑 撤销"
 
 msgid "Editor"
 msgstr "Editor"
 
 msgid "Editor configuration"
-msgstr "Editor配置"
+msgstr "Editor 配置"
 
 msgid "Eject"
 msgstr "弹出"
@@ -1732,7 +1732,7 @@ msgid "Eject Media"
 msgstr "弹出媒体"
 
 msgid "EjectDisk"
-msgstr "EjectDisk"
+msgstr "弹出 磁盘"
 
 msgid "Enable AI fallback"
 msgstr "启用 AI 回退"
@@ -1756,13 +1756,13 @@ msgid "Enable size-based log rotation"
 msgstr "启用基于大小的日志轮转"
 
 msgid "EnableMaximizeWindow"
-msgstr "EnableMaximizeWindow"
+msgstr "启用 最大化 窗口"
 
 msgid "EnableMinimizeWindow"
-msgstr "EnableMinimizeWindow"
+msgstr "启用 最小化 窗口"
 
 msgid "EnableRestoreWindow"
-msgstr "EnableRestoreWindow"
+msgstr "启用 恢复 窗口"
 
 msgid "Enabled"
 msgstr "已启用"
@@ -1837,7 +1837,7 @@ msgid "Exchange Panels"
 msgstr "交换面板"
 
 msgid "Exchange left/right panels"
-msgstr "交换left/right面板"
+msgstr "交换 左侧/右侧 面板"
 
 msgid "Exclude empty directories"
 msgstr "排除空目录"
@@ -1861,10 +1861,10 @@ msgid "Execute Shell Command"
 msgstr "执行 Shell 命令"
 
 msgid "Execute shell command"
-msgstr "执行Shell命令"
+msgstr "执行 Shell 命令"
 
 msgid "ExecuteDOSCommand"
-msgstr "ExecuteDOSCommand"
+msgstr "执行 DOSCommand"
 
 msgid "Executed"
 msgstr "已执行"
@@ -1882,10 +1882,10 @@ msgid "Exit Viewer"
 msgstr "退出查看器"
 
 msgid "Exit application"
-msgstr "退出application"
+msgstr "退出 应用程序"
 
 msgid "ExitGracefully"
-msgstr "ExitGracefully"
+msgstr "退出 优雅地"
 
 msgid "Expand All Directories"
 msgstr "展开所有目录"
@@ -1897,13 +1897,13 @@ msgid "Expand Tag"
 msgstr "展开标签"
 
 msgid "ExpandAll"
-msgstr "ExpandAll"
+msgstr "展开 全部"
 
 msgid "Export Configuration"
 msgstr "导出配置"
 
 msgid "Export configuration to file"
-msgstr "导出配置到文件"
+msgstr "导出 配置 到 文件"
 
 #: src/atbcmder/core/fs_model.py:65
 msgid "Ext"
@@ -1939,7 +1939,7 @@ msgid "Extract Files from Archive"
 msgstr "从压缩包解压文件"
 
 msgid "Extract files from archive"
-msgstr "提取文件从压缩包"
+msgstr "提取 文件 从 压缩包"
 
 #: src/atbcmder/ui/main_window.py:1413
 msgid "Extract here..."
@@ -1949,7 +1949,7 @@ msgid "Extract to directory:"
 msgstr "解压到目录:"
 
 msgid "ExtractFilesFromArchive"
-msgstr "ExtractFilesFromArchive"
+msgstr "提取 文件 从 压缩包"
 
 msgid "Extracting archive..."
 msgstr "正在解压压缩包..."
@@ -2006,7 +2006,7 @@ msgid "Favorite Tabs"
 msgstr "收藏夹标签"
 
 msgid "Favorites configuration"
-msgstr "收藏夹配置"
+msgstr "收藏夹 配置"
 
 #: src/atbcmder/ui/main_window.py:706
 #: src/atbcmder/ui/main_window.py:1508
@@ -2059,10 +2059,10 @@ msgid "File already exists: %s"
 msgstr "文件已存在: %s"
 
 msgid "File association"
-msgstr "文件关联"
+msgstr "文件 关联"
 
 msgid "File associations"
-msgstr "文件associations"
+msgstr "文件 associations"
 
 msgid "File names pattern:"
 msgstr "文件名模式:"
@@ -2072,7 +2072,7 @@ msgid "File operation log file"
 msgstr "文件操作日志文件"
 
 msgid "File operations settings"
-msgstr "文件操作settings"
+msgstr "文件 操作 设置"
 
 msgid "File size:"
 msgstr "文件大小:"
@@ -2082,16 +2082,16 @@ msgid "File system plugins"
 msgstr "文件系统插件"
 
 msgid "FileAssoc"
-msgstr "FileAssoc"
+msgstr "文件 关联"
 
 msgid "FileInfo"
-msgstr "FileInfo"
+msgstr "文件 信息"
 
 msgid "Filename style:"
 msgstr "文件名样式:"
 
 msgid "FilenameList"
-msgstr "FilenameList"
+msgstr "文件名 列表"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -2141,19 +2141,19 @@ msgid "Filter icons by name…"
 msgstr "按名称过滤图标…"
 
 msgid "FilterByDate"
-msgstr "FilterByDate"
+msgstr "过滤 按 日期"
 
 msgid "FilterByExt"
-msgstr "FilterByExt"
+msgstr "过滤 按 扩展名"
 
 msgid "FilterByName"
-msgstr "FilterByName"
+msgstr "过滤 按 名称"
 
 msgid "FilterByPattern"
-msgstr "FilterByPattern"
+msgstr "过滤 按 模式"
 
 msgid "FilterClear"
-msgstr "FilterClear"
+msgstr "过滤 清除"
 
 msgid "Find"
 msgstr "查找"
@@ -2189,7 +2189,7 @@ msgid "Find:"
 msgstr "查找:"
 
 msgid "FindDupes"
-msgstr "FindDupes"
+msgstr "查找 重复项"
 
 msgid "First"
 msgstr "第一个"
@@ -2222,7 +2222,7 @@ msgid "Flat buttons"
 msgstr "扁平按钮"
 
 msgid "Flat view"
-msgstr "平铺视图"
+msgstr "平铺 视图"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
@@ -2236,13 +2236,13 @@ msgid "Focus Tree View"
 msgstr "焦点树视图"
 
 msgid "Focus command line"
-msgstr "焦点命令行"
+msgstr "焦点 命令 行"
 
 msgid "Focus on Safest Item"
 msgstr "聚焦最安全的项目"
 
 msgid "Focus on safest"
-msgstr "焦点onsafest"
+msgstr "焦点 在 最安全"
 
 msgid "Folder"
 msgstr "文件夹"
@@ -2255,7 +2255,7 @@ msgid "Folder sort mode:"
 msgstr "文件夹排序模式:"
 
 msgid "Folders first"
-msgstr "Folders第一个"
+msgstr "文件夹 首个"
 
 msgid "Follow links"
 msgstr "跟随链接"
@@ -2276,7 +2276,7 @@ msgid "Fonts"
 msgstr "字体"
 
 msgid "Fonts configuration"
-msgstr "字体配置"
+msgstr "字体 配置"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -2384,37 +2384,37 @@ msgid "Go to Root Directory"
 msgstr "转到根目录"
 
 msgid "Go to first file"
-msgstr "Go到第一个文件"
+msgstr "转到首个文件"
 
 msgid "Go to home directory"
-msgstr "Go到主目录目录"
+msgstr "转到主目录"
 
 msgid "Go to last file"
-msgstr "Go到最后一个文件"
+msgstr "转到末尾文件"
 
 msgid "Go to next drive"
-msgstr "Go到下一个驱动器"
+msgstr "Go 到 下一个 驱动器"
 
 msgid "Go to next file"
-msgstr "Go到下一个文件"
+msgstr "转到下一个文件"
 
 msgid "Go to parent directory"
-msgstr "Go到上级目录"
+msgstr "转到上级目录"
 
 msgid "Go to previous drive"
-msgstr "Go到上一个驱动器"
+msgstr "Go 到 上一个 驱动器"
 
 msgid "Go to previous file"
-msgstr "Go到上一个文件"
+msgstr "转到上一个文件"
 
 msgid "Go to root directory"
-msgstr "Go到根目录目录"
+msgstr "转到根目录"
 
 msgid "GotoNextFile"
-msgstr "GotoNextFile"
+msgstr "Goto 下一个 文件"
 
 msgid "GotoPrevFile"
-msgstr "GotoPrevFile"
+msgstr "Goto 上一个 文件"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2423,7 +2423,7 @@ msgid "Group"
 msgstr "组"
 
 msgid "GroupRename"
-msgstr "GroupRename"
+msgstr "组 重命名"
 
 msgid "Grouping applied"
 msgstr "已应用分组"
@@ -2456,10 +2456,10 @@ msgid "Help Index"
 msgstr "帮助索引"
 
 msgid "Help contents"
-msgstr "帮助内容"
+msgstr "帮助 内容"
 
 msgid "Help index"
-msgstr "帮助索引"
+msgstr "帮助 索引"
 
 msgid "Help — ATBCmder"
 msgstr "帮助 — ATBCmder"
@@ -2474,10 +2474,10 @@ msgid "Hide matching items"
 msgstr "隐藏匹配项目"
 
 msgid "History next"
-msgstr "历史下一个"
+msgstr "历史 下一个"
 
 msgid "History prev"
-msgstr "历史上一个"
+msgstr "历史 上一个"
 
 msgid "Horizontal File Panels"
 msgstr "Horizontal文件面板"
@@ -2492,14 +2492,14 @@ msgid "Hotkey Context:"
 msgstr "HotkeyContext:"
 
 msgid "Hotkey configuration"
-msgstr "Hotkey配置"
+msgstr "Hotkey 配置"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
 msgstr "热键"
 
 msgid "ICoConfig"
-msgstr "ICoConfig"
+msgstr "ICo 配置"
 
 msgid "Icon Configuration"
 msgstr "图标配置"
@@ -2511,7 +2511,7 @@ msgid "Icon:"
 msgstr "图标:"
 
 msgid "Icons configuration"
-msgstr "图标配置"
+msgstr "图标 配置"
 
 msgid "Ignore &blank lines"
 msgstr "忽略空行 (&B)"
@@ -2543,7 +2543,7 @@ msgid "Import Configuration"
 msgstr "导入配置"
 
 msgid "Import configuration from file"
-msgstr "导入配置从文件"
+msgstr "导入 配置 从 文件"
 
 msgid ""
 "Importing will replace all current settings with the contents of"
@@ -2573,7 +2573,7 @@ msgid "Insert into Directory Hotlist"
 msgstr "插入到目录热列表"
 
 msgid "InsertFileEntry"
-msgstr "InsertFileEntry"
+msgstr "插入 文件 Entry"
 
 msgid "Inspired by ATBCmder / Total Commander."
 msgstr "灵感来源于 ATBCmder / Total Commander。"
@@ -2588,10 +2588,10 @@ msgid "Install DSX Plugin"
 msgstr "安装 DSX 插件"
 
 msgid "Install DSX plugin"
-msgstr "安装DSX插件"
+msgstr "安装 DSX 插件"
 
 msgid "InstallDSXPlugin"
-msgstr "InstallDSXPlugin"
+msgstr "安装 DSXPlugin"
 
 msgid "Internal Editor"
 msgstr "内置编辑器"
@@ -2603,13 +2603,13 @@ msgid "Internal command"
 msgstr "内部命令"
 
 msgid "InternalViewer"
-msgstr "InternalViewer"
+msgstr "内部 查看器"
 
 msgid "Invert Selection"
 msgstr "反向选择"
 
 msgid "Invert selection"
-msgstr "反转选择"
+msgstr "反向选择"
 
 msgid "Inverted"
 msgstr "反转"
@@ -2636,10 +2636,10 @@ msgid "Keyboard Shortcuts Help"
 msgstr "键盘快捷键帮助"
 
 msgid "Keyboard reference"
-msgstr "键盘reference"
+msgstr "键盘 reference"
 
 msgid "Keyboard shortcuts help"
-msgstr "键盘shortcuts帮助"
+msgstr "键盘 shortcuts 帮助"
 
 msgid "Label:"
 msgstr "标签:"
@@ -2650,7 +2650,7 @@ msgid "Language"
 msgstr "语言"
 
 msgid "Language selection"
-msgstr "语言选择"
+msgstr "语言 选择"
 
 msgid "Language:"
 msgstr "语言:"
@@ -2674,7 +2674,7 @@ msgid "Last access"
 msgstr "最后访问"
 
 msgid "Layout configuration"
-msgstr "布局配置"
+msgstr "布局 配置"
 
 msgid "Left Directory: <b>%s</b>"
 msgstr "左侧目录: <b>%s</b>"
@@ -2698,7 +2698,7 @@ msgid "List View Mode"
 msgstr "列表视图模式"
 
 msgid "List view"
-msgstr "列表视图"
+msgstr "列表 视图"
 
 msgid "Load Favorite Tabs"
 msgstr "加载收藏的标签组"
@@ -2728,17 +2728,17 @@ msgid "Load Tabs from File"
 msgstr "从文件加载标签页"
 
 msgid "Load saved tab"
-msgstr "加载saved标签页"
+msgstr "加载 saved 标签页"
 
 #: src/atbcmder/ui/main_window.py:1200
 msgid "Load tabs from Favorite Tabs"
 msgstr "从收藏夹标签加载标签"
 
 msgid "LoadSelectionFromFile"
-msgstr "LoadSelectionFromFile"
+msgstr "加载 选择 从 文件"
 
 msgid "LoadTabs"
-msgstr "LoadTabs"
+msgstr "加载 标签页"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -2786,13 +2786,13 @@ msgid "Log window cleared"
 msgstr "日志窗口已清空"
 
 msgid "LogCmdLineParameters"
-msgstr "LogCmdLineParameters"
+msgstr "日志 命令 行 参数"
 
 msgid "Logging Setup"
 msgstr "日志设置"
 
 msgid "LoggingSetup"
-msgstr "LoggingSetup"
+msgstr "Logging 设置"
 
 msgid "Long datetime format:"
 msgstr "长日期格式:"
@@ -2822,52 +2822,52 @@ msgid "Mark Unmark All"
 msgstr "标记取消标记全部"
 
 msgid "Mark all files"
-msgstr "标记全部文件"
+msgstr "标记 全部 文件"
 
 msgid "Mark all with same extension"
-msgstr "标记全部与sameextension"
+msgstr "标记 全部 与 same 扩展名"
 
 msgid "Mark all with same name"
-msgstr "标记全部与same名称"
+msgstr "标记 全部 与 same 名称"
 
 msgid "Mark by attributes"
-msgstr "标记按attributes"
+msgstr "标记 按 属性"
 
 msgid "Mark by content"
-msgstr "标记按内容"
+msgstr "标记 按 内容"
 
 msgid "Mark by date"
-msgstr "标记按日期"
+msgstr "标记 按 日期"
 
 msgid "Mark by size"
-msgstr "标记按大小"
+msgstr "标记 按 大小"
 
 msgid "Mark group"
-msgstr "标记组"
+msgstr "标记 组"
 
 msgid "Mark group by pattern"
-msgstr "标记组按模式"
+msgstr "标记 组 按 模式"
 
 msgid "MarkEverything"
-msgstr "MarkEverything"
+msgstr "标记 所有"
 
 msgid "MarkExtension check"
-msgstr "MarkExtension检查"
+msgstr "MarkExtension 检查"
 
 msgid "MarkExtension uncheck"
-msgstr "MarkExtension取消勾选"
+msgstr "MarkExtension 取消勾选"
 
 msgid "MarkMarkAll minus"
-msgstr "MarkMarkAll减去"
+msgstr "MarkMarkAll 减去"
 
 msgid "MarkMarkAll plus"
-msgstr "MarkMarkAll增加"
+msgstr "MarkMarkAll 增加"
 
 msgid "MarkMarkGroup"
-msgstr "MarkMarkGroup"
+msgstr "标记 标记 组"
 
 msgid "MarkUnMarkAll"
-msgstr "MarkUnMarkAll"
+msgstr "标记 Un 标记 全部"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -2890,10 +2890,10 @@ msgid "Match in Selection"
 msgstr "在选区中匹配"
 
 msgid "MatchInSelection"
-msgstr "MatchInSelection"
+msgstr "匹配 在 选择"
 
 msgid "MatchPattern"
-msgstr "MatchPattern"
+msgstr "匹配 模式"
 
 msgid "Max size (0=unlimited):"
 msgstr "最大大小 (0=无限制):"
@@ -2911,10 +2911,10 @@ msgid "Maximize Window"
 msgstr "最大化窗口"
 
 msgid "Maximize panel"
-msgstr "最大化面板"
+msgstr "最大化 面板"
 
 msgid "Maximize window"
-msgstr "最大化窗口"
+msgstr "最大化 窗口"
 
 msgid "Maximum"
 msgstr "最大值"
@@ -2952,7 +2952,7 @@ msgid "Minimize Window"
 msgstr "最小化窗口"
 
 msgid "Minimize window"
-msgstr "最小化窗口"
+msgstr "最小化 窗口"
 
 msgid "Mixed"
 msgstr "混合"
@@ -2978,7 +2978,7 @@ msgid "Mouse Options"
 msgstr "鼠标选项"
 
 msgid "MouseOptions"
-msgstr "MouseOptions"
+msgstr "鼠标 选项"
 
 msgid "Move"
 msgstr "移动"
@@ -3016,19 +3016,19 @@ msgid "Move selected %s?"
 msgstr "移动选中的 %s？"
 
 msgid "Move selected files"
-msgstr "移动选中文件"
+msgstr "移动 选中 文件"
 
 msgid "Move tab to left"
-msgstr "移动标签页到左侧"
+msgstr "移动 标签页 到 左侧"
 
 msgid "Move tab to other panel"
-msgstr "移动标签页到其他面板"
+msgstr "移动 标签页 到 其他 面板"
 
 msgid "Move tab to right"
-msgstr "移动标签页到右侧"
+msgstr "移动 标签页 到 右侧"
 
 msgid "Move without confirmation"
-msgstr "移动withoutconfirmation"
+msgstr "移动 无需 确认"
 
 #: src/atbcmder/ui/main_window.py:783
 msgid "Multi-&Rename Tool"
@@ -3044,7 +3044,7 @@ msgid "Multi-Rename Tool"
 msgstr "批量重命名工具"
 
 msgid "Multi-rename tool"
-msgstr "Multi-renametool"
+msgstr "批量重命名工具"
 
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr "我的服务器 (可选 — 为空则自动生成)"
@@ -3067,7 +3067,7 @@ msgid "Natural (numeric) sorting"
 msgstr "自然数排序"
 
 msgid "Navigate up"
-msgstr "Navigate向上"
+msgstr "向上导航"
 
 msgid "Navigation History"
 msgstr "导航历史记录"
@@ -3086,10 +3086,10 @@ msgid "Network VFS"
 msgstr "网络虚拟文件系统 (VFS)"
 
 msgid "Network connect (general)"
-msgstr "Network连接(general)"
+msgstr "网络 连接 (general)"
 
 msgid "Network disconnect (general)"
-msgstr "Network断开连接(general)"
+msgstr "网络 断开连接 (general)"
 
 msgid "Network disconnect is not yet implemented."
 msgstr "断开网络连接功能尚未实现。"
@@ -3127,13 +3127,13 @@ msgid "New files position:"
 msgstr "新文件位置:"
 
 msgid "New tab"
-msgstr "新标签页"
+msgstr "新建标签页"
 
 msgid "New tab in left panel"
-msgstr "新标签页在左侧面板"
+msgstr "新建 标签页 在 左侧 面板"
 
 msgid "New tab in right panel"
-msgstr "新标签页在右侧面板"
+msgstr "新建 标签页 在 右侧 面板"
 
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:355
@@ -3156,19 +3156,19 @@ msgid "Next tab"
 msgstr "下一个标签页"
 
 msgid "Next tab (Ctrl)"
-msgstr "下一个标签页(Ctrl)"
+msgstr "下一个 标签页 (Ctrl)"
 
 msgid "Next →"
 msgstr "下一个 →"
 
 msgid "NextField"
-msgstr "NextField"
+msgstr "下一个 字段"
 
 msgid "NextSelected"
-msgstr "NextSelected"
+msgstr "下一个 选中"
 
 msgid "NextView"
-msgstr "NextView"
+msgstr "下一个 视图"
 
 msgid "No Semantic Command history"
 msgstr "无语义命令历史记录"
@@ -3207,13 +3207,13 @@ msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
 msgstr "未找到保存的标签组。请先使用 标签组 > 收藏当前标签组 功能。"
 
 msgid "No sorting"
-msgstr "不sorting"
+msgstr "不 sorting"
 
 msgid "No track selected"
 msgstr "未选择曲目"
 
 msgid "NoFilter"
-msgstr "NoFilter"
+msgstr "不 过滤"
 
 msgid "Normal (Deflated)"
 msgstr "正常 (Deflated)"
@@ -3298,31 +3298,31 @@ msgid "Open With"
 msgstr "打开方式"
 
 msgid "Open drive"
-msgstr "打开驱动器"
+msgstr "打开 驱动器"
 
 msgid "Open file/folder"
-msgstr "打开file/folder"
+msgstr "打开 文件/文件夹"
 
 msgid "Open in left panel"
-msgstr "打开在左侧面板"
+msgstr "打开 在 左侧 面板"
 
 msgid "Open in right panel"
-msgstr "打开在右侧面板"
+msgstr "打开 在 右侧 面板"
 
 msgid "Open path from history"
-msgstr "打开路径从历史"
+msgstr "打开 路径 从 历史"
 
 msgid "Open tab"
-msgstr "打开标签页"
+msgstr "打开 标签页"
 
 msgid "Open tab barrier"
-msgstr "打开标签页屏障"
+msgstr "打开 标签页 屏障"
 
 msgid "Open with Associated Application"
 msgstr "使用关联应用打开"
 
 msgid "Open with associated program"
-msgstr "打开与associatedprogram"
+msgstr "打开 与 associated program"
 
 msgid "Operation"
 msgstr "操作"
@@ -3353,10 +3353,10 @@ msgid "Operations Viewer"
 msgstr "操作查看器"
 
 msgid "OperationsConfig"
-msgstr "OperationsConfig"
+msgstr "操作 配置"
 
 msgid "OperationsPanel"
-msgstr "OperationsPanel"
+msgstr "操作 面板"
 
 msgid "Optional (ZIP only)"
 msgstr "可选 (仅 ZIP)"
@@ -3365,37 +3365,37 @@ msgid "Options"
 msgstr "选项"
 
 msgid "OptionsDirectory SortCheck"
-msgstr "OptionsDirectorySortCheck"
+msgstr "OptionsDirectory SortCheck"
 
 msgid "OptionsFileHotlist"
-msgstr "OptionsFileHotlist"
+msgstr "选项 文件 常用目录列表"
 
 msgid "OptionsIgnoreList"
-msgstr "OptionsIgnoreList"
+msgstr "选项 忽略 列表"
 
 msgid "OptionsLeftPanel"
-msgstr "OptionsLeftPanel"
+msgstr "选项 左侧 面板"
 
 msgid "OptionsMisc"
-msgstr "OptionsMisc"
+msgstr "选项 杂项"
 
 msgid "OptionsPanel"
-msgstr "OptionsPanel"
+msgstr "选项 面板"
 
 msgid "OptionsPreview"
-msgstr "OptionsPreview"
+msgstr "选项 预览"
 
 msgid "OptionsRightPanel"
-msgstr "OptionsRightPanel"
+msgstr "选项 右侧 面板"
 
 msgid "OptionsTabs"
-msgstr "OptionsTabs"
+msgstr "选项 标签页"
 
 msgid "OptionsTree"
-msgstr "OptionsTree"
+msgstr "选项 树"
 
 msgid "OptionsView"
-msgstr "OptionsView"
+msgstr "选项 视图"
 
 #: src/atbcmder/ui/options/page_hotlist.py:75
 msgid "Other options"
@@ -3444,7 +3444,7 @@ msgid "Pack Files into Archive"
 msgstr "打包文件到压缩包"
 
 msgid "Pack files into archive"
-msgstr "打包文件into压缩包"
+msgstr "打包 文件 into 压缩包"
 
 #: src/atbcmder/ui/main_window.py:1408
 msgid "Pack here..."
@@ -3458,7 +3458,7 @@ msgid "Packer"
 msgstr "压缩程序"
 
 msgid "Packer configuration"
-msgstr "打包器配置"
+msgstr "打包器 配置"
 
 msgid "Packing files..."
 msgstr "正在打包文件..."
@@ -3506,7 +3506,7 @@ msgid "Pause Copy Operation"
 msgstr "暂停复制操作"
 
 msgid "PauseCopy"
-msgstr "PauseCopy"
+msgstr "暂停 复制"
 
 msgid "Paused."
 msgstr "已暂停。"
@@ -3531,7 +3531,7 @@ msgid "Plugins"
 msgstr "插件"
 
 msgid "Plugins configuration"
-msgstr "插件配置"
+msgstr "插件 配置"
 
 msgid "Port:"
 msgstr "端口:"
@@ -3549,10 +3549,10 @@ msgid "Prev"
 msgstr "上一个"
 
 msgid "PrevField"
-msgstr "PrevField"
+msgstr "上一个 字段"
 
 msgid "PrevView"
-msgstr "PrevView"
+msgstr "上一个 视图"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
@@ -3574,7 +3574,7 @@ msgid "Previous tab"
 msgstr "上一个标签页"
 
 msgid "Previous tab (Ctrl)"
-msgstr "上一个标签页(Ctrl)"
+msgstr "上一个 标签页 (Ctrl)"
 
 msgid "Primary Shortcut"
 msgstr "主快捷键"
@@ -3607,7 +3607,7 @@ msgid "Properties - %s"
 msgstr "属性 - %s"
 
 msgid "Properties / attributes"
-msgstr "属性/attributes"
+msgstr "属性 / 属性"
 
 msgid "Protocol:"
 msgstr "协议:"
@@ -3634,7 +3634,7 @@ msgid "Quick Connect to FTP"
 msgstr "快速连接 FTP"
 
 msgid "Quick FTP connect"
-msgstr "快速FTP连接"
+msgstr "快速 FTP 连接"
 
 msgid "Quick Filter"
 msgstr "快速过滤"
@@ -3662,28 +3662,28 @@ msgid "Quick Search: Uncheck All"
 msgstr "快速搜索: 取消勾选所有"
 
 msgid "Quick filter"
-msgstr "快速过滤"
+msgstr "快速 过滤"
 
 msgid "Quick options"
-msgstr "快速选项"
+msgstr "快速 选项"
 
 msgid "Quick search"
-msgstr "快速搜索"
+msgstr "快速 搜索"
 
 msgid "Quick view (preview)"
-msgstr "快速视图(preview)"
+msgstr "快速 视图 (预览)"
 
 msgid "QuickFilter checkAll"
-msgstr "QuickFiltercheckAll"
+msgstr "QuickFilter checkAll"
 
 msgid "QuickFilter uncheckAll"
-msgstr "QuickFilteruncheckAll"
+msgstr "QuickFilter uncheckAll"
 
 msgid "QuickSearch checkAll"
-msgstr "QuickSearchcheckAll"
+msgstr "QuickSearch checkAll"
 
 msgid "QuickSearch uncheckAll"
-msgstr "QuickSearchuncheckAll"
+msgstr "QuickSearch uncheckAll"
 
 #: src/atbcmder/ui/main_window.py:1104
 msgid "Re&verse Order"
@@ -3732,13 +3732,13 @@ msgid "Refresh Without Clearing Selection"
 msgstr "刷新且不清除选择"
 
 msgid "Refresh network connections"
-msgstr "Refreshnetworkconnections"
+msgstr "刷新 网络 connections"
 
 msgid "Refresh panel"
-msgstr "Refresh面板"
+msgstr "刷新面板"
 
 msgid "RefreshNoClear"
-msgstr "RefreshNoClear"
+msgstr "刷新 不 清除"
 
 msgid "Relative"
 msgstr "相对"
@@ -3769,7 +3769,7 @@ msgid "Remove Irrelevant Hotlist Entries"
 msgstr "移除无关的热列表条目"
 
 msgid "Remove irrelevant dir hotlist"
-msgstr "Removeirrelevant目录常用目录列表"
+msgstr "Remove irrelevant 目录 常用目录列表"
 
 msgid "Rename"
 msgstr "重命名"
@@ -3797,10 +3797,10 @@ msgid "Rename copied"
 msgstr "重命名复制的文件"
 
 msgid "Rename selected file"
-msgstr "重命名选中文件"
+msgstr "重命名 选中 文件"
 
 msgid "RenameNoDialog"
-msgstr "RenameNoDialog"
+msgstr "重命名 不 对话框"
 
 msgid "Repeat password when packing"
 msgstr "打包时重复密码"
@@ -3849,13 +3849,13 @@ msgid "Restore default sorting"
 msgstr "恢复默认排序"
 
 msgid "Restore window"
-msgstr "恢复窗口"
+msgstr "恢复 窗口"
 
 msgid "RestoreSelection"
-msgstr "RestoreSelection"
+msgstr "恢复 选择"
 
 msgid "RestoreTabs"
-msgstr "RestoreTabs"
+msgstr "恢复 标签页"
 
 msgid "Resume"
 msgstr "恢复"
@@ -3874,10 +3874,10 @@ msgid "Reverse Sorting Order"
 msgstr "反转排序顺序"
 
 msgid "Reverse sort order"
-msgstr "Reverse排序order"
+msgstr "反向排序"
 
 msgid "ReverseOrder"
-msgstr "ReverseOrder"
+msgstr "反向 顺序"
 
 msgid "Right Directory: <b>%s</b>"
 msgstr "右侧目录: <b>%s</b>"
@@ -3900,13 +3900,13 @@ msgid "Run &Terminal"
 msgstr "运行终端(&T)"
 
 msgid "Run Lua script"
-msgstr "RunLua脚本"
+msgstr "运行 Lua 脚本"
 
 msgid "Run Script"
 msgstr "运行脚本"
 
 msgid "Run Terminal"
-msgstr "Run终端"
+msgstr "运行 终端"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -3914,7 +3914,7 @@ msgid "Run in terminal"
 msgstr "在终端运行"
 
 msgid "Runtime properties"
-msgstr "Runtime属性"
+msgstr "运行时 属性"
 
 msgid "SMB VFS"
 msgstr "SMB 虚拟文件系统 (VFS)"
@@ -3986,7 +3986,7 @@ msgid "Save current tabs to a New Favorite Tabs"
 msgstr "将当前标签保存到新的收藏夹标签"
 
 msgid "Save tab"
-msgstr "Save标签页"
+msgstr "保存 标签页"
 
 msgid "Save these options as default"
 msgstr "将这些选项保存为默认"
@@ -3995,19 +3995,19 @@ msgid "Save to File"
 msgstr "保存到文件"
 
 msgid "SaveCommandLine"
-msgstr "SaveCommandLine"
+msgstr "保存 命令 行"
 
 msgid "SaveFilePosition"
-msgstr "SaveFilePosition"
+msgstr "保存 文件 Position"
 
 msgid "SaveSelection"
-msgstr "SaveSelection"
+msgstr "保存 选择"
 
 msgid "SaveSelectionToFile"
-msgstr "SaveSelectionToFile"
+msgstr "保存 选择 到 文件"
 
 msgid "SaveTabs"
-msgstr "SaveTabs"
+msgstr "保存 标签页"
 
 msgid "Saved"
 msgstr "已保存"
@@ -4028,7 +4028,7 @@ msgid "Script Manager"
 msgstr "脚本管理器"
 
 msgid "Script manager"
-msgstr "脚本manager"
+msgstr "脚本 manager"
 
 msgid "Search"
 msgstr "搜索"
@@ -4050,7 +4050,7 @@ msgid "Search for Files"
 msgstr "搜索文件"
 
 msgid "Search for files"
-msgstr "搜索对于文件"
+msgstr "搜索 对于 文件"
 
 msgid "Search for text:"
 msgstr "搜索文本:"
@@ -4072,7 +4072,7 @@ msgid "Search in directory:"
 msgstr "在目录中搜索:"
 
 msgid "Search in files"
-msgstr "搜索在文件"
+msgstr "搜索 在 文件"
 
 msgid "Search results"
 msgstr "搜索结果"
@@ -4087,10 +4087,10 @@ msgid "Search:"
 msgstr "搜索:"
 
 msgid "SearchInNext"
-msgstr "SearchInNext"
+msgstr "搜索 在 下一个"
 
 msgid "SearchInPrev"
-msgstr "SearchInPrev"
+msgstr "搜索 在 上一个"
 
 msgid "Searching with Spotlight..."
 msgstr "正在使用 Spotlight 搜索..."
@@ -4108,7 +4108,7 @@ msgid "Secure Delete (Wipe)..."
 msgstr "安全删除 (擦除)..."
 
 msgid "Securely delete (wipe)"
-msgstr "Securely删除(wipe)"
+msgstr "安全 删除 (擦除)"
 
 msgid "Select All"
 msgstr "全选"
@@ -4207,7 +4207,7 @@ msgid "Select log file"
 msgstr "选择日志文件"
 
 msgid "Select or deselect file"
-msgstr "选择or取消选择文件"
+msgstr "选择 or 取消选择 文件"
 
 msgid "Select program"
 msgstr "选择程序"
@@ -4216,7 +4216,7 @@ msgid "Select tab set:"
 msgstr "选择标签组："
 
 msgid "SelectSave"
-msgstr "SelectSave"
+msgstr "选择 保存"
 
 msgid "Selected"
 msgstr "已选择"
@@ -4240,7 +4240,7 @@ msgid "Semantic Command History"
 msgstr "语义命令历史记录"
 
 msgid "Semantic Filter"
-msgstr "Semantic过滤"
+msgstr "Semantic 过滤"
 
 msgid "Semantic Filter cancelled after navigation"
 msgstr "导航后已取消语义过滤"
@@ -4261,7 +4261,7 @@ msgid "Send Selected via Email"
 msgstr "通过邮件发送选中项"
 
 msgid "SendByEmail"
-msgstr "SendByEmail"
+msgstr "发送 按 Email"
 
 msgid "Sensitive"
 msgstr "区分大小写"
@@ -4325,49 +4325,49 @@ msgid "Set an API key, model, and API base URL in Preferences."
 msgstr "在首选项中设置 API 密钥、模型和 API 基础 URL。"
 
 msgid "Set current directory"
-msgstr "设置当前目录"
+msgstr "设置 当前 目录"
 
 msgid "Set file date/time"
-msgstr "设置文件date/time"
+msgstr "设置 文件 日期/时间"
 
 msgid "Set filename color"
-msgstr "设置文件名颜色"
+msgstr "设置 文件名 颜色"
 
 msgid "SetAllFileProperties"
-msgstr "SetAllFileProperties"
+msgstr "设置 全部 文件 属性"
 
 msgid "SetBookmarks"
-msgstr "SetBookmarks"
+msgstr "设置 Bookmarks"
 
 msgid "SetExportCommand"
-msgstr "SetExportCommand"
+msgstr "设置 导出 命令"
 
 msgid "SetHomeDir"
-msgstr "SetHomeDir"
+msgstr "设置 主 目录"
 
 msgid "SetImportCommand"
-msgstr "SetImportCommand"
+msgstr "设置 导入 命令"
 
 msgid "SetLocale"
-msgstr "SetLocale"
+msgstr "设置 Locale"
 
 msgid "SetMarkSelection"
-msgstr "SetMarkSelection"
+msgstr "设置 标记 选择"
 
 msgid "SetNewDir"
-msgstr "SetNewDir"
+msgstr "设置 新建 目录"
 
 msgid "SetPath"
-msgstr "SetPath"
+msgstr "设置 路径"
 
 msgid "SetPathFromHistory"
-msgstr "SetPathFromHistory"
+msgstr "设置 路径 从 历史"
 
 msgid "SetPathFromPanel"
-msgstr "SetPathFromPanel"
+msgstr "设置 路径 从 面板"
 
 msgid "SetRelativePath"
-msgstr "SetRelativePath"
+msgstr "设置 Relative 路径"
 
 #: src/atbcmder/ui/checksum_dlg.py:80
 #: src/atbcmder/ui/checksum_dlg.py:257
@@ -4391,7 +4391,7 @@ msgid "Shortcut Conflict"
 msgstr "快捷键冲突"
 
 msgid "ShortcutBar"
-msgstr "ShortcutBar"
+msgstr "Shortcut Bar"
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -4585,13 +4585,13 @@ msgid "Show caret"
 msgstr "显示光标"
 
 msgid "Show changelog"
-msgstr "显示更新日志"
+msgstr "显示 更新日志"
 
 msgid "Show directory history"
-msgstr "显示目录历史"
+msgstr "显示 目录 历史"
 
 msgid "Show directory hotlist"
-msgstr "显示目录常用目录列表"
+msgstr "显示 目录 常用目录列表"
 
 msgid "Show drive list"
 msgstr "显示驱动器列表"
@@ -4603,25 +4603,25 @@ msgid "Show hidden files and folders"
 msgstr "显示隐藏的文件和文件夹"
 
 msgid "Show log window"
-msgstr "显示日志窗口"
+msgstr "显示 日志 窗口"
 
 msgid "Show only valid environment variables"
 msgstr "仅显示有效的环境变量"
 
 msgid "Show operations log"
-msgstr "显示操作日志"
+msgstr "显示 操作 日志"
 
 msgid "Show options menu"
-msgstr "显示选项菜单"
+msgstr "显示 选项 菜单"
 
 msgid "Show path in hotlist popup"
 msgstr "在热列表弹出窗口中显示路径"
 
 msgid "Show system info"
-msgstr "显示system信息"
+msgstr "显示 系统 信息"
 
 msgid "Show tab options"
-msgstr "显示标签页选项"
+msgstr "显示 标签页 选项"
 
 msgid "Show transparency"
 msgstr "显示透明度"
@@ -4633,76 +4633,76 @@ msgid "Show/Hide Semantic Command"
 msgstr "显示/隐藏语义命令"
 
 msgid "Show/Hide Toolbar"
-msgstr "Show/Hide工具栏"
+msgstr "显示/隐藏 工具栏"
 
 msgid "ShowCheckBoxes"
-msgstr "ShowCheckBoxes"
+msgstr "显示 检查 Boxes"
 
 msgid "ShowContextMenu"
-msgstr "ShowContextMenu"
+msgstr "显示 Context 菜单"
 
 msgid "ShowCopyDialog"
-msgstr "ShowCopyDialog"
+msgstr "显示 复制 对话框"
 
 msgid "ShowCustomFieldsDialog"
-msgstr "ShowCustomFieldsDialog"
+msgstr "显示 Custom Fields 对话框"
 
 msgid "ShowDifferences"
-msgstr "ShowDifferences"
+msgstr "显示 Differences"
 
 msgid "ShowExtendedByPattern"
-msgstr "ShowExtendedByPattern"
+msgstr "显示 Extended 按 模式"
 
 msgid "ShowExtendedView"
-msgstr "ShowExtendedView"
+msgstr "显示 Extended 视图"
 
 msgid "ShowFilter"
-msgstr "ShowFilter"
+msgstr "显示 过滤"
 
 msgid "ShowFolderInfo"
-msgstr "ShowFolderInfo"
+msgstr "显示 文件夹 信息"
 
 msgid "ShowHorizontalTab"
-msgstr "ShowHorizontalTab"
+msgstr "显示 水平 标签页"
 
 msgid "ShowMessage"
-msgstr "ShowMessage"
+msgstr "显示 Message"
 
 msgid "ShowMouseMessage"
-msgstr "ShowMouseMessage"
+msgstr "显示 鼠标 Message"
 
 msgid "ShowMoveDialog"
-msgstr "ShowMoveDialog"
+msgstr "显示 移动 对话框"
 
 msgid "ShowNewTabDialog"
-msgstr "ShowNewTabDialog"
+msgstr "显示 新建 标签页 对话框"
 
 msgid "ShowOptions"
-msgstr "ShowOptions"
+msgstr "显示 选项"
 
 msgid "ShowPanel"
-msgstr "ShowPanel"
+msgstr "显示 面板"
 
 msgid "ShowPath"
-msgstr "ShowPath"
+msgstr "显示 路径"
 
 msgid "ShowProgressBar"
-msgstr "ShowProgressBar"
+msgstr "显示 进度 Bar"
 
 msgid "ShowRenameDialog"
-msgstr "ShowRenameDialog"
+msgstr "显示 重命名 对话框"
 
 msgid "ShowString"
-msgstr "ShowString"
+msgstr "显示 字符串"
 
 msgid "ShowTabBar"
-msgstr "ShowTabBar"
+msgstr "显示 标签页 Bar"
 
 msgid "ShowTreePanel"
-msgstr "ShowTreePanel"
+msgstr "显示 树 面板"
 
 msgid "ShowVerticalTabs"
-msgstr "ShowVerticalTabs"
+msgstr "显示 垂直 标签页"
 
 msgid "Single Page"
 msgstr "单页"
@@ -4784,16 +4784,16 @@ msgid "Sort by Size"
 msgstr "按大小排序"
 
 msgid "Sort by attributes"
-msgstr "排序按attributes"
+msgstr "排序 按 属性"
 
 msgid "Sort by content"
-msgstr "排序按内容"
+msgstr "排序 按 内容"
 
 msgid "Sort by date"
 msgstr "按日期排序"
 
 msgid "Sort by extension"
-msgstr "排序按extension"
+msgstr "按扩展名排序"
 
 msgid "Sort by name"
 msgstr "按名称排序"
@@ -4802,13 +4802,13 @@ msgid "Sort by size"
 msgstr "按大小排序"
 
 msgid "Sort descending"
-msgstr "排序descending"
+msgstr "排序 descending"
 
 msgid "SortBy"
-msgstr "SortBy"
+msgstr "排序 按"
 
 msgid "SortByByDefault"
-msgstr "SortByByDefault"
+msgstr "排序 按 按 默认"
 
 msgid "Sorted"
 msgstr "排序"
@@ -4848,13 +4848,13 @@ msgid "Split Settings"
 msgstr "拆分设置"
 
 msgid "Split file"
-msgstr "Split文件"
+msgstr "分割 文件"
 
 msgid "Split to Files"
 msgstr "拆分为文件"
 
 msgid "SplitToFiles"
-msgstr "SplitToFiles"
+msgstr "分割 到 文件"
 
 msgid "Splitting file..."
 msgstr "正在拆分文件..."
@@ -4906,7 +4906,7 @@ msgid "Stop Copy Operation"
 msgstr "停止复制操作"
 
 msgid "StopCopy"
-msgstr "StopCopy"
+msgstr "停止 复制"
 
 msgid "Store"
 msgstr "存储"
@@ -4924,7 +4924,7 @@ msgid "Stretch only large images"
 msgstr "仅拉伸大图像"
 
 msgid "StringToFile"
-msgstr "StringToFile"
+msgstr "字符串 到 文件"
 
 msgid "Success"
 msgstr "成功"
@@ -4949,10 +4949,10 @@ msgid "Swap Focus Between Panels"
 msgstr "在面板间切换焦点"
 
 msgid "Swap focus between panels"
-msgstr "交换焦点之间面板"
+msgstr "交换 焦点 之间 面板"
 
 msgid "Swap focus between panels (alias)"
-msgstr "交换焦点之间面板(alias)"
+msgstr "交换 焦点 之间 面板 (alias)"
 
 #: src/atbcmder/ui/main_window.py:1179
 msgid "Switch to &Previous Tab"
@@ -4986,13 +4986,13 @@ msgid "Sync dirs format:"
 msgstr "同步目录格式:"
 
 msgid "Sync target dir with source"
-msgstr "同步目标目录与来源"
+msgstr "同步 目标 目录 与 来源"
 
 msgid "SyncDirList"
-msgstr "SyncDirList"
+msgstr "同步 目录 列表"
 
 msgid "SyncWithExternal"
-msgstr "SyncWithExternal"
+msgstr "同步 与 外部"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:309
 #: src/atbcmder/ui/sync_dirs_dlg.py:452
@@ -5012,7 +5012,7 @@ msgid "Synchronize Slave Directory"
 msgstr "同步从目录"
 
 msgid "Synchronize directories"
-msgstr "Synchronize目录"
+msgstr "同步目录"
 
 msgid "Synchronize with External Tool"
 msgstr "与外部工具同步"
@@ -5049,26 +5049,26 @@ msgid "Tab width:"
 msgstr "制表符宽度："
 
 msgid "TabsList"
-msgstr "TabsList"
+msgstr "标签页 列表"
 
 msgid "TabsPopup"
-msgstr "TabsPopup"
+msgstr "标签页 弹出"
 
 msgid "Tag"
 msgstr "标签"
 
 msgid "Tag Expand"
-msgstr "标签展开"
+msgstr "标签 展开"
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
 msgstr "目标 = 来源(&=)"
 
 msgid "Target = source directory"
-msgstr "目标=来源目录"
+msgstr "目标 = 来源 目录"
 
 msgid "Terminal configuration"
-msgstr "终端配置"
+msgstr "终端 配置"
 
 msgid "Terminal:"
 msgstr "终端:"
@@ -5132,7 +5132,7 @@ msgid "Thumbnails View Mode"
 msgstr "缩略图视图模式"
 
 msgid "Thumbnails view"
-msgstr "缩略图视图"
+msgstr "缩略图 视图"
 
 msgid "Timeouts"
 msgstr "超时"
@@ -5176,69 +5176,69 @@ msgid "Toggle System Files"
 msgstr "切换系统文件"
 
 msgid "Toggle between panels"
-msgstr "切换之间面板"
+msgstr "切换 之间 面板"
 
 #: src/atbcmder/ui/quick_search_overlay.py:39
 msgid "Toggle between search or filter"
 msgstr "在搜索或筛选之间切换"
 
 msgid "Toggle buttons"
-msgstr "切换按钮"
+msgstr "切换 按钮"
 
 msgid "Toggle case-sensitive sort"
-msgstr "切换case-sensitive排序"
+msgstr "切换 case-sensitive 排序"
 
 msgid "Toggle command line"
-msgstr "切换命令行"
+msgstr "切换 命令 行"
 
 msgid "Toggle directory tree"
-msgstr "切换目录树"
+msgstr "切换 目录 树"
 
 msgid "Toggle drive buttons"
-msgstr "切换驱动器按钮"
+msgstr "切换 驱动器 按钮"
 
 msgid "Toggle full screen"
-msgstr "切换完整screen"
+msgstr "切换 完整 screen"
 
 msgid "Toggle hidden files"
-msgstr "切换隐藏文件"
+msgstr "切换 隐藏 文件"
 
 msgid "Toggle mark all"
-msgstr "切换标记全部"
+msgstr "切换 标记 全部"
 
 msgid "Toggle menu bar"
-msgstr "切换菜单bar"
+msgstr "切换 菜单 bar"
 
 msgid "Toggle quick filter panel"
-msgstr "切换快速过滤面板"
+msgstr "切换 快速 过滤 面板"
 
 msgid "Toggle status bar"
-msgstr "切换statusbar"
+msgstr "切换 status bar"
 
 msgid "Toggle system files"
-msgstr "切换system文件"
+msgstr "切换 系统 文件"
 
 msgid "Toggle tabs bar"
-msgstr "切换标签页bar"
+msgstr "切换 标签页 bar"
 
 msgid "ToggleHidden"
-msgstr "ToggleHidden"
+msgstr "切换 隐藏"
 
 msgid "ToggleShowHide"
-msgstr "ToggleShowHide"
+msgstr "切换 显示 隐藏"
 
 msgid "ToolBar"
-msgstr "工具栏"
+msgstr "工具 Bar"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
 msgstr "工具栏"
 
 msgid "Toolbar customization"
-msgstr "工具栏customization"
+msgstr "工具栏 customization"
 
 msgid "ToolbarRestoreDefault"
-msgstr "ToolbarRestoreDefault"
+msgstr "工具栏 恢复 默认"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -5262,7 +5262,7 @@ msgid "Transfer Right"
 msgstr "Transfer右侧"
 
 msgid "Translate"
-msgstr "翻译"
+msgstr "Translate"
 
 msgid "Translate Application"
 msgstr "翻译应用程序"
@@ -5290,7 +5290,7 @@ msgid "Tree View Mode"
 msgstr "树视图模式"
 
 msgid "Tree view"
-msgstr "树视图"
+msgstr "树 视图"
 
 msgid "Tree view menu color configuration is not yet available."
 msgstr "树状视图菜单颜色配置尚未实现。"
@@ -5299,10 +5299,10 @@ msgid "Tree view menu configuration is not yet available."
 msgstr "树状视图菜单配置尚未实现。"
 
 msgid "TreeList refresh"
-msgstr "TreeListrefresh"
+msgstr "TreeList 刷新"
 
 msgid "Two drives view"
-msgstr "两个驱动器视图"
+msgstr "两个 驱动器 视图"
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5310,10 +5310,10 @@ msgid "Type"
 msgstr "类型"
 
 msgid "UI SetFont"
-msgstr "界面SetFont"
+msgstr "界面 SetFont"
 
 msgid "UI SetFont defaults"
-msgstr "界面SetFont默认"
+msgstr "界面 SetFont 默认"
 
 msgid "UPPERCASE"
 msgstr "大写"
@@ -5325,7 +5325,7 @@ msgid "Undo Last Selection"
 msgstr "撤销上次选择"
 
 msgid "UndoSelection"
-msgstr "UndoSelection"
+msgstr "撤销 选择"
 
 msgid "Unknown"
 msgstr "未知"
@@ -5343,22 +5343,22 @@ msgid "Unmark Current Extension"
 msgstr "取消标记当前Extension"
 
 msgid "Unmark all files"
-msgstr "取消标记全部文件"
+msgstr "取消标记 全部 文件"
 
 msgid "Unmark all with same extension"
-msgstr "取消标记全部与sameextension"
+msgstr "取消标记 全部 与 same 扩展名"
 
 msgid "Unmark all with same name"
-msgstr "取消标记全部与same名称"
+msgstr "取消标记 全部 与 same 名称"
 
 msgid "Unmark group"
-msgstr "取消标记组"
+msgstr "取消标记 组"
 
 msgid "Unmark group by pattern"
-msgstr "取消标记组按模式"
+msgstr "取消标记 组 按 模式"
 
 msgid "UnmarkEverything"
-msgstr "UnmarkEverything"
+msgstr "取消标记 所有"
 
 msgid "Unsaved Changes"
 msgstr "未保存的更改"
@@ -5376,7 +5376,7 @@ msgid "Upload Files"
 msgstr "上传文件"
 
 msgid "UploadFiles"
-msgstr "UploadFiles"
+msgstr "上传 文件"
 
 msgid "Use Regular Expressions (Regex)"
 msgstr "使用正则表达式 (Regex)"
@@ -5418,7 +5418,7 @@ msgid "Verify algorithm:"
 msgstr "验证算法:"
 
 msgid "Verify checksum"
-msgstr "验证校验和"
+msgstr "验证 校验和"
 
 msgid "Version: 1.0.0 (Beta)"
 msgstr "版本: 1.0.0 (测试版)"
@@ -5463,26 +5463,26 @@ msgid "View Runtime Properties"
 msgstr "查看运行时属性"
 
 msgid "View as archive"
-msgstr "视图as压缩包"
+msgstr "视图 作为 压缩包"
 
 msgid "View file"
-msgstr "视图文件"
+msgstr "查看文件"
 
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "查看日志文件内容"
 
 msgid "ViewAllImages"
-msgstr "ViewAllImages"
+msgstr "视图 全部 图片"
 
 msgid "ViewFileDetails"
-msgstr "ViewFileDetails"
+msgstr "视图 文件 详情"
 
 msgid "Viewer"
 msgstr "查看器"
 
 msgid "Viewer configuration"
-msgstr "查看器配置"
+msgstr "查看器 配置"
 
 msgid "Virtual Filesystems"
 msgstr "虚拟文件系统 (VFS)"
@@ -5494,7 +5494,7 @@ msgid "Visit Homepage"
 msgstr "访问主页"
 
 msgid "Visit homepage"
-msgstr "访问主页"
+msgstr "访问 主页"
 
 msgid "WCX Plugin Configuration"
 msgstr "WCX 插件配置"
@@ -5503,25 +5503,25 @@ msgid "WCX config view mode:"
 msgstr "WCX 配置视图模式:"
 
 msgid "WCX plugin config"
-msgstr "WCX插件配置"
+msgstr "WCX 插件 配置"
 
 msgid "WDX Plugin Configuration"
 msgstr "WDX 插件配置"
 
 msgid "WDX plugin config"
-msgstr "WDX插件配置"
+msgstr "WDX 插件 配置"
 
 msgid "WFX Plugin Configuration"
 msgstr "WFX 插件配置"
 
 msgid "WFX plugin config"
-msgstr "WFX插件配置"
+msgstr "WFX 插件 配置"
 
 msgid "WLX Plugin Configuration"
 msgstr "WLX 插件配置"
 
 msgid "WLX plugin config"
-msgstr "WLX插件配置"
+msgstr "WLX 插件 配置"
 
 msgid "Wait time before open:"
 msgstr "打开前的等待时间:"
@@ -5611,13 +5611,13 @@ msgid "Zoom Out"
 msgstr "缩小"
 
 msgid "ZoomIn"
-msgstr "ZoomIn"
+msgstr "缩放 在"
 
 msgid "ZoomOut"
-msgstr "ZoomOut"
+msgstr "缩放 缩小"
 
 msgid "ZoomReset"
-msgstr "ZoomReset"
+msgstr "缩放 重置"
 
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=扩展名, [C]=计数器"

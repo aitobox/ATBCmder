@@ -4531,3 +4531,1992 @@ msgstr "自动换行"
 
 msgid "Caculate Space"
 msgstr "计算空间"
+
+msgid "100 Percent"
+msgstr "100Percent"
+
+msgid "50 Percent"
+msgstr "50Percent"
+
+msgid "A"
+msgstr "A"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Activate Tab By Index"
+msgstr "Activate标签页按Index"
+
+msgid "Add Path To Cmdline"
+msgstr "添加Path到命令行"
+
+msgid "Add To Queue"
+msgstr "添加到队列"
+
+msgid "Add To Stash"
+msgstr "添加到暂存"
+
+msgid "Administer Server"
+msgstr "管理服务器"
+
+msgid "Air Drop"
+msgstr "AirDrop"
+
+msgid "Any Ext Mask"
+msgstr "任意扩展名掩码"
+
+msgid "Any Name Mask"
+msgstr "任意名称掩码"
+
+msgid "Associate"
+msgstr "关联"
+
+msgid "Auto Reload"
+msgstr "自动重新加载"
+
+msgid "Button Config"
+msgstr "按钮配置"
+
+msgid "C"
+msgstr "C"
+
+msgid "C Dtree"
+msgstr "CDtree"
+
+msgid "CR Ccheck"
+msgstr "CRCcheck"
+
+msgid "CR Ccreate"
+msgstr "CRCcreate"
+
+msgid "Change Encoding"
+msgstr "Change编码"
+
+msgid "Change Start Menu"
+msgstr "ChangeStart菜单"
+
+msgid "Check Sum Calc"
+msgstr "检查SumCalc"
+
+msgid "Check Sum Verify"
+msgstr "检查Sum验证"
+
+msgid "Clear All Cfg"
+msgstr "清除全部Cfg"
+
+msgid "Clear All Files"
+msgstr "清除全部Files"
+
+msgid "Clear All Folders"
+msgstr "清除全部Folders"
+
+msgid "Clear Cmd Line"
+msgstr "清除Cmd行"
+
+msgid "Clear Ext Mask"
+msgstr "清除扩展名掩码"
+
+msgid "Clear Files"
+msgstr "清除Files"
+
+msgid "Clear Folders"
+msgstr "清除Folders"
+
+msgid "Clear Log File"
+msgstr "清除日志文件"
+
+msgid "Clear Log Window"
+msgstr "清除日志窗口"
+
+msgid "Clear Name Mask"
+msgstr "清除名称掩码"
+
+msgid "Clear Sel Cfg"
+msgstr "清除SelCfg"
+
+msgid "Cmd Line Next"
+msgstr "Cmd行下一个"
+
+msgid "Cmd Line Prev"
+msgstr "Cmd行上一个"
+
+msgid "Color Config"
+msgstr "颜色配置"
+
+msgid "Command Browser"
+msgstr "命令Browser"
+
+msgid "Compare Dirs"
+msgstr "比较Dirs"
+
+msgid "Compare Dirs With Subdirs"
+msgstr "比较Dirs使用Subdirs"
+
+msgid "Compare Files By Content"
+msgstr "比较Files按内容"
+
+msgid "Conf High"
+msgstr "ConfHigh"
+
+msgid "Conf Tab Change"
+msgstr "Conf标签页Change"
+
+msgid "Config"
+msgstr "配置"
+
+msgid "Config2"
+msgstr "Config2"
+
+msgid "Config Archivers"
+msgstr "配置Archivers"
+
+msgid "Config Change Ini Files"
+msgstr "配置ChangeIniFiles"
+
+msgid "Config Favorite Tabs"
+msgstr "配置Favorite标签页"
+
+msgid "Config File Search Hot Keys"
+msgstr "配置文件搜索HotKeys"
+
+msgid "Config Folder Tabs"
+msgstr "配置文件夹标签页"
+
+msgid "Config Hot Keys"
+msgstr "配置HotKeys"
+
+msgid "Config Plugins"
+msgstr "配置插件"
+
+msgid "Config Save Dir History"
+msgstr "配置保存目录历史"
+
+msgid "Config Save Pos"
+msgstr "配置保存Pos"
+
+msgid "Config Save Settings"
+msgstr "配置保存设置"
+
+msgid "Config Searches"
+msgstr "配置Searches"
+
+msgid "Config Toolbars"
+msgstr "配置Toolbars"
+
+msgid "Config Tooltip"
+msgstr "配置Tooltip"
+
+msgid "Config Tooltips"
+msgstr "配置Tooltips"
+
+msgid "Config Tree View Menus"
+msgstr "配置树形查看Menus"
+
+msgid "Config Tree View Menus Colors"
+msgstr "配置树形查看MenusColors"
+
+msgid "Confirmation"
+msgstr "Confirmation"
+
+msgid "Content Stop Load Fields"
+msgstr "内容停止加载Fields"
+
+msgid "Context Menu Internal"
+msgstr "Context菜单Internal"
+
+msgid "Context Menu Internal Cursor"
+msgstr "Context菜单InternalCursor"
+
+msgid "Copy All Tabs To Opposite"
+msgstr "复制全部标签页到Opposite"
+
+msgid "Copy Config"
+msgstr "复制配置"
+
+msgid "Copy File"
+msgstr "复制文件"
+
+msgid "Copy File Details To Clip"
+msgstr "复制文件详细信息到Clip"
+
+msgid "Copy Fp File Details To Clip"
+msgstr "复制Fp文件详细信息到Clip"
+
+msgid "Copy Net File Details To Clip"
+msgstr "复制Net文件详细信息到Clip"
+
+msgid "Copy Net Names To Clip"
+msgstr "复制NetNames到Clip"
+
+msgid "Copy No Ask"
+msgstr "复制NoAsk"
+
+msgid "Copy Otherpanel"
+msgstr "复制Otherpanel"
+
+msgid "Copy Path No Sep Of Files To Clip"
+msgstr "复制PathNoSepOfFiles到Clip"
+
+msgid "Copy Path Of Files To Clip"
+msgstr "复制PathOfFiles到Clip"
+
+msgid "Copy Samepanel"
+msgstr "复制Samepanel"
+
+msgid "Copy Src Path To Clip"
+msgstr "复制SrcPath到Clip"
+
+msgid "Copy To Clipboard Formatted"
+msgstr "复制到ClipboardFormatted"
+
+msgid "Copy Trg Path To Clip"
+msgstr "复制TrgPath到Clip"
+
+msgid "Create Shortcut"
+msgstr "创建Shortcut"
+
+msgid "Ctr Ext Mask"
+msgstr "Ctr扩展名掩码"
+
+msgid "Ctr Name Mask"
+msgstr "Ctr名称掩码"
+
+msgid "Custom Column Config"
+msgstr "自定义Column配置"
+
+msgid "Custom Column Dlg"
+msgstr "自定义ColumnDlg"
+
+msgid "D"
+msgstr "D"
+
+msgid "Date Ext Mask"
+msgstr "日期扩展名掩码"
+
+msgid "Date Name Mask"
+msgstr "日期名称掩码"
+
+msgid "Debug Show Command Parameters"
+msgstr "Debug显示命令Parameters"
+
+msgid "Decode"
+msgstr "Decode"
+
+msgid "Delete Both"
+msgstr "删除Both"
+
+msgid "Delete File"
+msgstr "删除文件"
+
+msgid "Delete Left"
+msgstr "删除左侧"
+
+msgid "Delete Preset"
+msgstr "删除Preset"
+
+msgid "Delete Right"
+msgstr "删除右侧"
+
+msgid "Delete Searches"
+msgstr "删除Searches"
+
+msgid "Dir Branch"
+msgstr "目录Branch"
+
+msgid "Dir Branch Sel"
+msgstr "目录BranchSel"
+
+msgid "Dir Match"
+msgstr "目录匹配"
+
+msgid "Dir Tabs Config"
+msgstr "目录标签页配置"
+
+msgid "Dir Tabs Show Menu"
+msgstr "目录标签页显示菜单"
+
+msgid "Direct Cable Connect"
+msgstr "DirectCable连接"
+
+msgid "Directory History"
+msgstr "目录历史"
+
+msgid "Display Config"
+msgstr "Display配置"
+
+msgid "Drop Down Preset List"
+msgstr "Drop向下Preset列表"
+
+msgid "Edit Audit Info"
+msgstr "编辑Audit信息"
+
+msgid "Edit Config"
+msgstr "编辑配置"
+
+msgid "Edit Delete"
+msgstr "编辑删除"
+
+msgid "Edit Goto Line"
+msgstr "编辑转到行"
+
+msgid "Edit Line End Cr"
+msgstr "编辑行EndCr"
+
+msgid "Edit Line End Cr Lf"
+msgstr "编辑行EndCrLf"
+
+msgid "Edit Line End Lf"
+msgstr "编辑行EndLf"
+
+msgid "Edit Names"
+msgstr "编辑Names"
+
+msgid "Edit New Names"
+msgstr "编辑新建Names"
+
+msgid "Edit Owner Info"
+msgstr "编辑所有者信息"
+
+msgid "Edit Path"
+msgstr "编辑Path"
+
+msgid "Edit Permission Info"
+msgstr "编辑Permission信息"
+
+msgid "Edit Persmission Info"
+msgstr "编辑Persmission信息"
+
+msgid "Edit Rplc"
+msgstr "编辑Rplc"
+
+msgid "Edit Time Date"
+msgstr "编辑时间日期"
+
+msgid "Empty Stash"
+msgstr "Empty暂存"
+
+msgid "Encode"
+msgstr "Encode"
+
+msgid "Exchange Sel Both"
+msgstr "ExchangeSelBoth"
+
+msgid "Exchange Sel Files"
+msgstr "ExchangeSelFiles"
+
+msgid "Exchange Sel Folders"
+msgstr "ExchangeSelFolders"
+
+msgid "Exchange Selection"
+msgstr "ExchangeSelection"
+
+msgid "Exchange With Tabs"
+msgstr "Exchange使用标签页"
+
+msgid "Execute DOS"
+msgstr "执行DOS"
+
+msgid "Execute Script"
+msgstr "执行脚本"
+
+msgid "Execute Toolbar Item"
+msgstr "执行工具栏Item"
+
+msgid "Ext Ext Mask"
+msgstr "扩展名扩展名掩码"
+
+msgid "Ext Name Mask"
+msgstr "扩展名名称掩码"
+
+msgid "Feed To Listbox"
+msgstr "Feed到Listbox"
+
+msgid "File Linker"
+msgstr "文件Linker"
+
+msgid "File New"
+msgstr "文件新建"
+
+msgid "File New Execute"
+msgstr "文件新建执行"
+
+msgid "File Open"
+msgstr "文件打开"
+
+msgid "File Open Execute"
+msgstr "文件打开执行"
+
+msgid "File Reload"
+msgstr "文件重新加载"
+
+msgid "File Save As"
+msgstr "文件保存As"
+
+msgid "File Spliter"
+msgstr "文件Spliter"
+
+msgid "File Sync"
+msgstr "文件同步"
+
+msgid "Find Replace"
+msgstr "查找替换"
+
+msgid "Focus Button Bar"
+msgstr "焦点按钮栏"
+
+msgid "Focus Left"
+msgstr "焦点左侧"
+
+msgid "Focus Right"
+msgstr "焦点右侧"
+
+msgid "Font Config"
+msgstr "字体配置"
+
+msgid "Free From Mem"
+msgstr "Free从Mem"
+
+msgid "Free From Mem All Others"
+msgstr "Free从Mem全部Others"
+
+msgid "Ftp Abort"
+msgstr "FtpAbort"
+
+msgid "Ftp Add To List"
+msgstr "Ftp添加到列表"
+
+msgid "Ftp Config"
+msgstr "Ftp配置"
+
+msgid "Ftp Connect"
+msgstr "Ftp连接"
+
+msgid "Ftp Disconnect"
+msgstr "Ftp断开连接"
+
+msgid "Ftp Download List"
+msgstr "FtpDownload列表"
+
+msgid "Ftp Hidden Files"
+msgstr "FtpHiddenFiles"
+
+msgid "Ftp New"
+msgstr "Ftp新建"
+
+msgid "Ftp Resume Download"
+msgstr "Ftp恢复Download"
+
+msgid "Ftp Select Transfer Mode"
+msgstr "Ftp选择TransferMode"
+
+msgid "Get File Space"
+msgstr "Get文件空间"
+
+msgid "Go To Dir"
+msgstr "转到到目录"
+
+msgid "Go To First Entry"
+msgstr "转到到FirstEntry"
+
+msgid "Go To First File"
+msgstr "转到到First文件"
+
+msgid "Go To Last Entry"
+msgstr "转到到LastEntry"
+
+msgid "Go To Last File"
+msgstr "转到到Last文件"
+
+msgid "Go To Locked Dir"
+msgstr "转到到Locked目录"
+
+msgid "Go To Next Entry"
+msgstr "转到到下一个Entry"
+
+msgid "Go To Prev Entry"
+msgstr "转到到上一个Entry"
+
+msgid "Goto Drive A"
+msgstr "转到驱动器A"
+
+msgid "Goto Drive C"
+msgstr "转到驱动器C"
+
+msgid "Goto Drive D"
+msgstr "转到驱动器D"
+
+msgid "Goto Drive E"
+msgstr "转到驱动器E"
+
+msgid "Goto Drive F"
+msgstr "转到驱动器F"
+
+msgid "Goto Drive Z"
+msgstr "转到驱动器Z"
+
+msgid "Goto File"
+msgstr "转到文件"
+
+msgid "Goto Line"
+msgstr "转到行"
+
+msgid "Goto Next Dir"
+msgstr "转到下一个目录"
+
+msgid "Goto Next Drive"
+msgstr "转到下一个驱动器"
+
+msgid "Goto Next Local Dir"
+msgstr "转到下一个Local目录"
+
+msgid "Goto Next Selected"
+msgstr "转到下一个Selected"
+
+msgid "Goto Prev Selected"
+msgstr "转到上一个Selected"
+
+msgid "Goto Previous Dir"
+msgstr "转到上一个目录"
+
+msgid "Goto Previous Drive"
+msgstr "转到上一个驱动器"
+
+msgid "Goto Previous Local Dir"
+msgstr "转到上一个Local目录"
+
+msgid "Icon Config"
+msgstr "图标配置"
+
+msgid "Ignore Config"
+msgstr "忽略配置"
+
+msgid "Int Compare Files By Content"
+msgstr "Int比较Files按内容"
+
+msgid "Int Run Command From Bar File"
+msgstr "Int运行命令从栏文件"
+
+msgid "Intelli Focus"
+msgstr "Intelli焦点"
+
+msgid "Internal Associate"
+msgstr "Internal关联"
+
+msgid "L"
+msgstr "L"
+
+msgid "Language Config"
+msgstr "语言配置"
+
+msgid "Left Activate Tab1"
+msgstr "左侧ActivateTab1"
+
+msgid "Left Activate Tab10"
+msgstr "左侧ActivateTab10"
+
+msgid "Left Activate Tab2"
+msgstr "左侧ActivateTab2"
+
+msgid "Left Activate Tab3"
+msgstr "左侧ActivateTab3"
+
+msgid "Left Activate Tab4"
+msgstr "左侧ActivateTab4"
+
+msgid "Left Activate Tab5"
+msgstr "左侧ActivateTab5"
+
+msgid "Left Activate Tab6"
+msgstr "左侧ActivateTab6"
+
+msgid "Left Activate Tab7"
+msgstr "左侧ActivateTab7"
+
+msgid "Left Activate Tab8"
+msgstr "左侧ActivateTab8"
+
+msgid "Left Activate Tab9"
+msgstr "左侧ActivateTab9"
+
+msgid "Left All Files"
+msgstr "左侧全部Files"
+
+msgid "Left Brief View"
+msgstr "左侧简略查看"
+
+msgid "Left By Date Time"
+msgstr "左侧按日期时间"
+
+msgid "Left By Ext"
+msgstr "左侧按扩展名"
+
+msgid "Left By Name"
+msgstr "左侧按名称"
+
+msgid "Left By Size"
+msgstr "左侧按大小"
+
+msgid "Left Columns View"
+msgstr "左侧列查看"
+
+msgid "Left Comments"
+msgstr "左侧Comments"
+
+msgid "Left Custom View1"
+msgstr "左侧自定义View1"
+
+msgid "Left Custom View2"
+msgstr "左侧自定义View2"
+
+msgid "Left Custom View3"
+msgstr "左侧自定义View3"
+
+msgid "Left Custom View4"
+msgstr "左侧自定义View4"
+
+msgid "Left Custom View5"
+msgstr "左侧自定义View5"
+
+msgid "Left Custom View6"
+msgstr "左侧自定义View6"
+
+msgid "Left Custom View7"
+msgstr "左侧自定义View7"
+
+msgid "Left Custom View8"
+msgstr "左侧自定义View8"
+
+msgid "Left Custom View9"
+msgstr "左侧自定义View9"
+
+msgid "Left Custom View Menu"
+msgstr "左侧自定义查看菜单"
+
+msgid "Left Dir Branch"
+msgstr "左侧目录Branch"
+
+msgid "Left Dir Branch Sel"
+msgstr "左侧目录BranchSel"
+
+msgid "Left Equal Right"
+msgstr "左侧相等右侧"
+
+msgid "Left Execs"
+msgstr "左侧Execs"
+
+msgid "Left Flat View"
+msgstr "左侧平铺查看"
+
+msgid "Left Hide Quickview"
+msgstr "左侧隐藏Quickview"
+
+msgid "Left Long"
+msgstr "左侧Long"
+
+msgid "Left Neg Order"
+msgstr "左侧NegOrder"
+
+msgid "Left Next Custom View"
+msgstr "左侧下一个自定义查看"
+
+msgid "Left Path Focus"
+msgstr "左侧Path焦点"
+
+msgid "Left Prev Custom View"
+msgstr "左侧上一个自定义查看"
+
+msgid "Left Quick Internal Only"
+msgstr "左侧快速Internal仅"
+
+msgid "Left Quickview"
+msgstr "左侧Quickview"
+
+msgid "Left Reverse Order"
+msgstr "左侧反转Order"
+
+msgid "Left Short"
+msgstr "左侧Short"
+
+msgid "Left Sort By Attr"
+msgstr "左侧排序按属性"
+
+msgid "Left Sort By Col1"
+msgstr "左侧排序按Col1"
+
+msgid "Left Sort By Col10"
+msgstr "左侧排序按Col10"
+
+msgid "Left Sort By Col2"
+msgstr "左侧排序按Col2"
+
+msgid "Left Sort By Col3"
+msgstr "左侧排序按Col3"
+
+msgid "Left Sort By Col4"
+msgstr "左侧排序按Col4"
+
+msgid "Left Sort By Col5"
+msgstr "左侧排序按Col5"
+
+msgid "Left Sort By Col6"
+msgstr "左侧排序按Col6"
+
+msgid "Left Sort By Col7"
+msgstr "左侧排序按Col7"
+
+msgid "Left Sort By Col8"
+msgstr "左侧排序按Col8"
+
+msgid "Left Sort By Col9"
+msgstr "左侧排序按Col9"
+
+msgid "Left Sort By Col99"
+msgstr "左侧排序按Col99"
+
+msgid "Left Sort By Date"
+msgstr "左侧排序按日期"
+
+msgid "Left Sort By Ext"
+msgstr "左侧排序按扩展名"
+
+msgid "Left Sort By Name"
+msgstr "左侧排序按名称"
+
+msgid "Left Sort By Size"
+msgstr "左侧排序按大小"
+
+msgid "Left Tabs List"
+msgstr "左侧标签页列表"
+
+msgid "Left Thumb View"
+msgstr "左侧Thumb查看"
+
+msgid "Left Thumbs"
+msgstr "左侧Thumbs"
+
+msgid "Left Tree"
+msgstr "左侧树形"
+
+msgid "Left Unsorted"
+msgstr "左侧Unsorted"
+
+msgid "Left User Def"
+msgstr "左侧UserDef"
+
+msgid "Left User Spec"
+msgstr "左侧UserSpec"
+
+msgid "List"
+msgstr "列表"
+
+msgid "List Internal Only"
+msgstr "列表Internal仅"
+
+msgid "Load All On Demand Fields"
+msgstr "加载全部OnDemandFields"
+
+msgid "Load Last Preset"
+msgstr "加载LastPreset"
+
+msgid "Load List"
+msgstr "加载列表"
+
+msgid "Load Names From Clipboard"
+msgstr "加载Names从Clipboard"
+
+msgid "Load Next"
+msgstr "加载下一个"
+
+msgid "Load Next File"
+msgstr "加载下一个文件"
+
+msgid "Load Preset"
+msgstr "加载Preset"
+
+msgid "Load Preset1"
+msgstr "加载Preset1"
+
+msgid "Load Preset2"
+msgstr "加载Preset2"
+
+msgid "Load Preset3"
+msgstr "加载Preset3"
+
+msgid "Load Preset4"
+msgstr "加载Preset4"
+
+msgid "Load Preset5"
+msgstr "加载Preset5"
+
+msgid "Load Preset6"
+msgstr "加载Preset6"
+
+msgid "Load Preset7"
+msgstr "加载Preset7"
+
+msgid "Load Preset8"
+msgstr "加载Preset8"
+
+msgid "Load Preset9"
+msgstr "加载Preset9"
+
+msgid "Load Prev"
+msgstr "加载上一个"
+
+msgid "Load Prev File"
+msgstr "加载上一个文件"
+
+msgid "Load Sel On Demand Fields"
+msgstr "加载SelOnDemandFields"
+
+msgid "Load Selection From Clip"
+msgstr "加载Selection从Clip"
+
+msgid "Log Config"
+msgstr "日志配置"
+
+msgid "M"
+msgstr "M"
+
+msgid "Main Font Zoom In"
+msgstr "主界面字体Zoom在"
+
+msgid "Main Font Zoom Out"
+msgstr "主界面字体ZoomOut"
+
+msgid "Mark Current Name Ext"
+msgstr "标记当前名称扩展名"
+
+msgid "Mark Current Path"
+msgstr "标记当前Path"
+
+msgid "Match Src"
+msgstr "匹配Src"
+
+msgid "Maximize"
+msgstr "最大化"
+
+msgid "Minimize"
+msgstr "最小化"
+
+msgid "Mirror Horz"
+msgstr "MirrorHorz"
+
+msgid "Mirror Vert"
+msgstr "MirrorVert"
+
+msgid "Move File"
+msgstr "移动文件"
+
+msgid "Move Only"
+msgstr "移动仅"
+
+msgid "Multi Rename Files"
+msgstr "Multi重命名Files"
+
+msgid "N Tinstall Driver"
+msgstr "NTinstallDriver"
+
+msgid "N Tremove Driver"
+msgstr "NTremoveDriver"
+
+msgid "Name Ext Mask"
+msgstr "名称扩展名掩码"
+
+msgid "Name Name Mask"
+msgstr "名称名称掩码"
+
+msgid "Net Connect"
+msgstr "Net连接"
+
+msgid "Net Disconnect"
+msgstr "Net断开连接"
+
+msgid "Net Share Dir"
+msgstr "NetShare目录"
+
+msgid "Net Unshare Dir"
+msgstr "NetUnshare目录"
+
+msgid "Next Command"
+msgstr "下一个命令"
+
+msgid "Next Favorite Tabs"
+msgstr "下一个Favorite标签页"
+
+msgid "Next Group"
+msgstr "下一个组"
+
+msgid "Open As User"
+msgstr "打开AsUser"
+
+msgid "Open Bar"
+msgstr "打开栏"
+
+msgid "Open Controls"
+msgstr "打开Controls"
+
+msgid "Open Desktop"
+msgstr "打开Desktop"
+
+msgid "Open Dir In New Tab"
+msgstr "打开目录在新建标签页"
+
+msgid "Open Dir In New Tab Other"
+msgstr "打开目录在新建标签页其他"
+
+msgid "Open Drive By Index"
+msgstr "打开驱动器按Index"
+
+msgid "Open Drives"
+msgstr "打开驱动器"
+
+msgid "Open Fonts"
+msgstr "打开Fonts"
+
+msgid "Open Network"
+msgstr "打开网络"
+
+msgid "Open New Tab Bg"
+msgstr "打开新建标签页Bg"
+
+msgid "Open Printers"
+msgstr "打开Printers"
+
+msgid "Open Recycled"
+msgstr "打开Recycled"
+
+msgid "Open Stash"
+msgstr "打开暂存"
+
+msgid "Open Transfer Manager"
+msgstr "打开TransferManager"
+
+msgid "Open Virtual File System List"
+msgstr "打开Virtual文件系统列表"
+
+msgid "Openi Cloud"
+msgstr "OpeniCloud"
+
+msgid "Page Advanced"
+msgstr "PageAdvanced"
+
+msgid "Page Load Save"
+msgstr "Page加载保存"
+
+msgid "Page Next"
+msgstr "Page下一个"
+
+msgid "Page Plugins"
+msgstr "Page插件"
+
+msgid "Page Prev"
+msgstr "Page上一个"
+
+msgid "Page Results"
+msgstr "PageResults"
+
+msgid "Page Standard"
+msgstr "PageStandard"
+
+msgid "Panels Splitter Per Pos"
+msgstr "面板SplitterPerPos"
+
+msgid "Plgn Ext Mask"
+msgstr "Plgn扩展名掩码"
+
+msgid "Plgn Name Mask"
+msgstr "Plgn名称掩码"
+
+msgid "Plugins Config"
+msgstr "插件配置"
+
+msgid "Prev Command"
+msgstr "上一个命令"
+
+msgid "Previous Favorite Tabs"
+msgstr "上一个Favorite标签页"
+
+msgid "Print"
+msgstr "Print"
+
+msgid "Print Dir"
+msgstr "Print目录"
+
+msgid "Print Dir Sub"
+msgstr "Print目录Sub"
+
+msgid "Print Setup"
+msgstr "PrintSetup"
+
+msgid "Quick Search Config"
+msgstr "快速搜索配置"
+
+msgid "R"
+msgstr "R"
+
+msgid "Refresh Config"
+msgstr "刷新配置"
+
+msgid "Register"
+msgstr "Register"
+
+msgid "Reload Favorite Tabs"
+msgstr "重新加载Favorite标签页"
+
+msgid "Reload Sel Thumbs"
+msgstr "重新加载SelThumbs"
+
+msgid "Remove All Tabs"
+msgstr "Remove全部标签页"
+
+msgid "Remove From Stash"
+msgstr "Remove从暂存"
+
+msgid "Remove Tab"
+msgstr "Remove标签页"
+
+msgid "Ren Mov"
+msgstr "RenMov"
+
+msgid "Rename No Ask"
+msgstr "重命名NoAsk"
+
+msgid "Rename Only"
+msgstr "重命名仅"
+
+msgid "Rename Preset"
+msgstr "重命名Preset"
+
+msgid "Rename Single File"
+msgstr "重命名Single文件"
+
+msgid "Reread Source"
+msgstr "Reread源"
+
+msgid "Resave Favorite Tabs"
+msgstr "ResaveFavorite标签页"
+
+msgid "Restore"
+msgstr "还原"
+
+msgid "Return"
+msgstr "Return"
+
+msgid "Reveal In System File Manager"
+msgstr "Reveal在系统文件Manager"
+
+msgid "Right Activate Tab1"
+msgstr "右侧ActivateTab1"
+
+msgid "Right Activate Tab10"
+msgstr "右侧ActivateTab10"
+
+msgid "Right Activate Tab2"
+msgstr "右侧ActivateTab2"
+
+msgid "Right Activate Tab3"
+msgstr "右侧ActivateTab3"
+
+msgid "Right Activate Tab4"
+msgstr "右侧ActivateTab4"
+
+msgid "Right Activate Tab5"
+msgstr "右侧ActivateTab5"
+
+msgid "Right Activate Tab6"
+msgstr "右侧ActivateTab6"
+
+msgid "Right Activate Tab7"
+msgstr "右侧ActivateTab7"
+
+msgid "Right Activate Tab8"
+msgstr "右侧ActivateTab8"
+
+msgid "Right Activate Tab9"
+msgstr "右侧ActivateTab9"
+
+msgid "Right All Files"
+msgstr "右侧全部Files"
+
+msgid "Right Brief View"
+msgstr "右侧简略查看"
+
+msgid "Right By Date Time"
+msgstr "右侧按日期时间"
+
+msgid "Right By Ext"
+msgstr "右侧按扩展名"
+
+msgid "Right By Name"
+msgstr "右侧按名称"
+
+msgid "Right By Size"
+msgstr "右侧按大小"
+
+msgid "Right Columns View"
+msgstr "右侧列查看"
+
+msgid "Right Comments"
+msgstr "右侧Comments"
+
+msgid "Right Custom View1"
+msgstr "右侧自定义View1"
+
+msgid "Right Custom View2"
+msgstr "右侧自定义View2"
+
+msgid "Right Custom View3"
+msgstr "右侧自定义View3"
+
+msgid "Right Custom View4"
+msgstr "右侧自定义View4"
+
+msgid "Right Custom View5"
+msgstr "右侧自定义View5"
+
+msgid "Right Custom View6"
+msgstr "右侧自定义View6"
+
+msgid "Right Custom View7"
+msgstr "右侧自定义View7"
+
+msgid "Right Custom View8"
+msgstr "右侧自定义View8"
+
+msgid "Right Custom View9"
+msgstr "右侧自定义View9"
+
+msgid "Right Custom View Menu"
+msgstr "右侧自定义查看菜单"
+
+msgid "Right Dir Branch"
+msgstr "右侧目录Branch"
+
+msgid "Right Dir Branch Sel"
+msgstr "右侧目录BranchSel"
+
+msgid "Right Equal Left"
+msgstr "右侧相等左侧"
+
+msgid "Right Execs"
+msgstr "右侧Execs"
+
+msgid "Right Flat View"
+msgstr "右侧平铺查看"
+
+msgid "Right Hide Quickview"
+msgstr "右侧隐藏Quickview"
+
+msgid "Right Long"
+msgstr "右侧Long"
+
+msgid "Right Neg Order"
+msgstr "右侧NegOrder"
+
+msgid "Right Next Custom View"
+msgstr "右侧下一个自定义查看"
+
+msgid "Right Path Focus"
+msgstr "右侧Path焦点"
+
+msgid "Right Prev Custom View"
+msgstr "右侧上一个自定义查看"
+
+msgid "Right Quick Internal Only"
+msgstr "右侧快速Internal仅"
+
+msgid "Right Quickview"
+msgstr "右侧Quickview"
+
+msgid "Right Reverse Order"
+msgstr "右侧反转Order"
+
+msgid "Right Short"
+msgstr "右侧Short"
+
+msgid "Right Sort By Attr"
+msgstr "右侧排序按属性"
+
+msgid "Right Sort By Col1"
+msgstr "右侧排序按Col1"
+
+msgid "Right Sort By Col10"
+msgstr "右侧排序按Col10"
+
+msgid "Right Sort By Col2"
+msgstr "右侧排序按Col2"
+
+msgid "Right Sort By Col3"
+msgstr "右侧排序按Col3"
+
+msgid "Right Sort By Col4"
+msgstr "右侧排序按Col4"
+
+msgid "Right Sort By Col5"
+msgstr "右侧排序按Col5"
+
+msgid "Right Sort By Col6"
+msgstr "右侧排序按Col6"
+
+msgid "Right Sort By Col7"
+msgstr "右侧排序按Col7"
+
+msgid "Right Sort By Col8"
+msgstr "右侧排序按Col8"
+
+msgid "Right Sort By Col9"
+msgstr "右侧排序按Col9"
+
+msgid "Right Sort By Col99"
+msgstr "右侧排序按Col99"
+
+msgid "Right Sort By Date"
+msgstr "右侧排序按日期"
+
+msgid "Right Sort By Ext"
+msgstr "右侧排序按扩展名"
+
+msgid "Right Sort By Name"
+msgstr "右侧排序按名称"
+
+msgid "Right Sort By Size"
+msgstr "右侧排序按大小"
+
+msgid "Right Tabs List"
+msgstr "右侧标签页列表"
+
+msgid "Right Thumb View"
+msgstr "右侧Thumb查看"
+
+msgid "Right Thumbs"
+msgstr "右侧Thumbs"
+
+msgid "Right Tree"
+msgstr "右侧树形"
+
+msgid "Right Unsorted"
+msgstr "右侧Unsorted"
+
+msgid "Right User Def"
+msgstr "右侧UserDef"
+
+msgid "Right User Spec"
+msgstr "右侧UserSpec"
+
+msgid "Rotate180"
+msgstr "Rotate180"
+
+msgid "Rotate270"
+msgstr "Rotate270"
+
+msgid "Rotate90"
+msgstr "Rotate90"
+
+msgid "S"
+msgstr "S"
+
+msgid "Save As"
+msgstr "保存As"
+
+msgid "Save Description"
+msgstr "保存Description"
+
+msgid "Save Details To File"
+msgstr "保存详细信息到文件"
+
+msgid "Save Details To File A"
+msgstr "保存详细信息到文件A"
+
+msgid "Save Details To File W"
+msgstr "保存详细信息到文件W"
+
+msgid "Save File Details To File"
+msgstr "保存文件详细信息到文件"
+
+msgid "Save Left"
+msgstr "保存左侧"
+
+msgid "Save Preset"
+msgstr "保存Preset"
+
+msgid "Save Preset As"
+msgstr "保存PresetAs"
+
+msgid "Save Right"
+msgstr "保存右侧"
+
+msgid "Save Selection To File A"
+msgstr "保存Selection到文件A"
+
+msgid "Save Selection To File W"
+msgstr "保存Selection到文件W"
+
+msgid "Screenshot"
+msgstr "Screenshot"
+
+msgid "Screenshot Delay3sec"
+msgstr "ScreenshotDelay3sec"
+
+msgid "Screenshot Delay5sec"
+msgstr "ScreenshotDelay5sec"
+
+msgid "Screenshot With Delay"
+msgstr "Screenshot使用Delay"
+
+msgid "Search For"
+msgstr "搜索For"
+
+msgid "Search Standalone"
+msgstr "搜索Standalone"
+
+msgid "Select All Both"
+msgstr "选择全部Both"
+
+msgid "Select All Folders"
+msgstr "选择全部Folders"
+
+msgid "Select Both"
+msgstr "选择Both"
+
+msgid "Select Clear"
+msgstr "选择清除"
+
+msgid "Select Copy Default"
+msgstr "选择复制默认"
+
+msgid "Select Copy Left To Right"
+msgstr "选择复制左侧到右侧"
+
+msgid "Select Copy Reverse"
+msgstr "选择复制反转"
+
+msgid "Select Copy Right To Left"
+msgstr "选择复制右侧到左侧"
+
+msgid "Select Current Extension"
+msgstr "选择当前扩展名"
+
+msgid "Select Current Name"
+msgstr "选择当前名称"
+
+msgid "Select Current Name Ext"
+msgstr "选择当前名称扩展名"
+
+msgid "Select Current Path"
+msgstr "选择当前Path"
+
+msgid "Select Delete Both"
+msgstr "选择删除Both"
+
+msgid "Select Delete Left"
+msgstr "选择删除左侧"
+
+msgid "Select Delete Right"
+msgstr "选择删除右侧"
+
+msgid "Select Files"
+msgstr "选择Files"
+
+msgid "Select Folders"
+msgstr "选择Folders"
+
+msgid "Separate Tree1"
+msgstr "分离Tree1"
+
+msgid "Separate Tree2"
+msgstr "分离Tree2"
+
+msgid "Separate Tree Off"
+msgstr "分离树形Off"
+
+msgid "Set All Tabs Option Dirs In New Tab"
+msgstr "Set全部标签页OptionDirs在新建标签页"
+
+msgid "Set All Tabs Option Normal"
+msgstr "Set全部标签页OptionNormal"
+
+msgid "Set All Tabs Option Path Locked"
+msgstr "Set全部标签页OptionPathLocked"
+
+msgid "Set All Tabs Option Path Resets"
+msgstr "Set全部标签页OptionPathResets"
+
+msgid "Set Attrib"
+msgstr "SetAttrib"
+
+msgid "Set Sort Mode"
+msgstr "Set排序Mode"
+
+msgid "Set Tab Option Dirs In New Tab"
+msgstr "Set标签页OptionDirs在新建标签页"
+
+msgid "Set Tab Option Normal"
+msgstr "Set标签页OptionNormal"
+
+msgid "Set Tab Option Path Locked"
+msgstr "Set标签页OptionPathLocked"
+
+msgid "Set Tab Option Path Resets"
+msgstr "Set标签页OptionPathResets"
+
+msgid "Share"
+msgstr "Share"
+
+msgid "Show As Wrap Text"
+msgstr "显示AsWrap文本"
+
+msgid "Show Button Menu"
+msgstr "显示按钮菜单"
+
+msgid "Show File User"
+msgstr "显示文件User"
+
+msgid "Show Hint"
+msgstr "显示Hint"
+
+msgid "Show Main Menu"
+msgstr "显示主界面菜单"
+
+msgid "Show Only Selected"
+msgstr "显示仅Selected"
+
+msgid "Show Presets Menu"
+msgstr "显示Presets菜单"
+
+msgid "Show Quick Search"
+msgstr "显示快速搜索"
+
+msgid "Show Remote Menu"
+msgstr "显示Remote菜单"
+
+msgid "Show Transparency"
+msgstr "显示Transparency"
+
+msgid "Shrink Selection"
+msgstr "ShrinkSelection"
+
+msgid "Sort Presets"
+msgstr "排序Presets"
+
+msgid "Spread Selection"
+msgstr "SpreadSelection"
+
+msgid "Src Activate Tab1"
+msgstr "SrcActivateTab1"
+
+msgid "Src Activate Tab10"
+msgstr "SrcActivateTab10"
+
+msgid "Src Activate Tab2"
+msgstr "SrcActivateTab2"
+
+msgid "Src Activate Tab3"
+msgstr "SrcActivateTab3"
+
+msgid "Src Activate Tab4"
+msgstr "SrcActivateTab4"
+
+msgid "Src Activate Tab5"
+msgstr "SrcActivateTab5"
+
+msgid "Src Activate Tab6"
+msgstr "SrcActivateTab6"
+
+msgid "Src Activate Tab7"
+msgstr "SrcActivateTab7"
+
+msgid "Src Activate Tab8"
+msgstr "SrcActivateTab8"
+
+msgid "Src Activate Tab9"
+msgstr "SrcActivateTab9"
+
+msgid "Src All Files"
+msgstr "Src全部Files"
+
+msgid "Src By Date Time"
+msgstr "Src按日期时间"
+
+msgid "Src By Ext"
+msgstr "Src按扩展名"
+
+msgid "Src By Name"
+msgstr "Src按名称"
+
+msgid "Src By Size"
+msgstr "Src按大小"
+
+msgid "Src Comments"
+msgstr "SrcComments"
+
+msgid "Src Custom View1"
+msgstr "Src自定义View1"
+
+msgid "Src Custom View2"
+msgstr "Src自定义View2"
+
+msgid "Src Custom View3"
+msgstr "Src自定义View3"
+
+msgid "Src Custom View4"
+msgstr "Src自定义View4"
+
+msgid "Src Custom View5"
+msgstr "Src自定义View5"
+
+msgid "Src Custom View6"
+msgstr "Src自定义View6"
+
+msgid "Src Custom View7"
+msgstr "Src自定义View7"
+
+msgid "Src Custom View8"
+msgstr "Src自定义View8"
+
+msgid "Src Custom View9"
+msgstr "Src自定义View9"
+
+msgid "Src Custom View Menu"
+msgstr "Src自定义查看菜单"
+
+msgid "Src Execs"
+msgstr "SrcExecs"
+
+msgid "Src Hide Quickview"
+msgstr "Src隐藏Quickview"
+
+msgid "Src Long"
+msgstr "SrcLong"
+
+msgid "Src Neg Order"
+msgstr "SrcNegOrder"
+
+msgid "Src Next Custom View"
+msgstr "Src下一个自定义查看"
+
+msgid "Src Open Drives"
+msgstr "Src打开驱动器"
+
+msgid "Src Path Focus"
+msgstr "SrcPath焦点"
+
+msgid "Src Prev Custom View"
+msgstr "Src上一个自定义查看"
+
+msgid "Src Quick Internal Only"
+msgstr "Src快速Internal仅"
+
+msgid "Src Quickview"
+msgstr "SrcQuickview"
+
+msgid "Src Short"
+msgstr "SrcShort"
+
+msgid "Src Sort By Col1"
+msgstr "Src排序按Col1"
+
+msgid "Src Sort By Col10"
+msgstr "Src排序按Col10"
+
+msgid "Src Sort By Col2"
+msgstr "Src排序按Col2"
+
+msgid "Src Sort By Col3"
+msgstr "Src排序按Col3"
+
+msgid "Src Sort By Col4"
+msgstr "Src排序按Col4"
+
+msgid "Src Sort By Col5"
+msgstr "Src排序按Col5"
+
+msgid "Src Sort By Col6"
+msgstr "Src排序按Col6"
+
+msgid "Src Sort By Col7"
+msgstr "Src排序按Col7"
+
+msgid "Src Sort By Col8"
+msgstr "Src排序按Col8"
+
+msgid "Src Sort By Col9"
+msgstr "Src排序按Col9"
+
+msgid "Src Sort By Col99"
+msgstr "Src排序按Col99"
+
+msgid "Src Tabs List"
+msgstr "Src标签页列表"
+
+msgid "Src Thumbs"
+msgstr "SrcThumbs"
+
+msgid "Src Tree"
+msgstr "Src树形"
+
+msgid "Src Unsorted"
+msgstr "SrcUnsorted"
+
+msgid "Src User Def"
+msgstr "SrcUserDef"
+
+msgid "Src User Spec"
+msgstr "SrcUserSpec"
+
+msgid "Switch83 Names"
+msgstr "Switch83Names"
+
+msgid "Switch Dir Sort"
+msgstr "切换目录排序"
+
+msgid "Switch Hid"
+msgstr "切换Hid"
+
+msgid "Switch Hid Sys"
+msgstr "切换HidSys"
+
+msgid "Switch Ignore List"
+msgstr "切换忽略列表"
+
+msgid "Switch Long Names"
+msgstr "切换LongNames"
+
+msgid "Switch Overlay Icons"
+msgstr "切换OverlayIcons"
+
+msgid "Switch Separate Tree"
+msgstr "切换分离树形"
+
+msgid "Switch Sys"
+msgstr "切换Sys"
+
+msgid "Switch To Next Tab"
+msgstr "切换到下一个标签页"
+
+msgid "Switch To Previous Tab"
+msgstr "切换到上一个标签页"
+
+msgid "Switch Watch Dirs"
+msgstr "切换WatchDirs"
+
+msgid "Switch X64 Redirection"
+msgstr "切换X64Redirection"
+
+msgid "Sync Change Dir"
+msgstr "同步Change目录"
+
+msgid "Sys Info"
+msgstr "Sys信息"
+
+msgid "Thumbnails Config"
+msgstr "缩略图配置"
+
+msgid "Time Ext Mask"
+msgstr "时间扩展名掩码"
+
+msgid "Time Name Mask"
+msgstr "时间名称掩码"
+
+msgid "Toggle Lock Current Tab"
+msgstr "切换Lock当前标签页"
+
+msgid "Toggle Lock Dca Current Tab"
+msgstr "切换LockDca当前标签页"
+
+msgid "Toggle Selection In Name"
+msgstr "切换Selection在名称"
+
+msgid "Toggle Separate Tree1"
+msgstr "切换分离Tree1"
+
+msgid "Toggle Separate Tree2"
+msgstr "切换分离Tree2"
+
+msgid "Trg Activate Tab1"
+msgstr "TrgActivateTab1"
+
+msgid "Trg Activate Tab10"
+msgstr "TrgActivateTab10"
+
+msgid "Trg Activate Tab2"
+msgstr "TrgActivateTab2"
+
+msgid "Trg Activate Tab3"
+msgstr "TrgActivateTab3"
+
+msgid "Trg Activate Tab4"
+msgstr "TrgActivateTab4"
+
+msgid "Trg Activate Tab5"
+msgstr "TrgActivateTab5"
+
+msgid "Trg Activate Tab6"
+msgstr "TrgActivateTab6"
+
+msgid "Trg Activate Tab7"
+msgstr "TrgActivateTab7"
+
+msgid "Trg Activate Tab8"
+msgstr "TrgActivateTab8"
+
+msgid "Trg Activate Tab9"
+msgstr "TrgActivateTab9"
+
+msgid "Trg Next Custom View"
+msgstr "Trg下一个自定义查看"
+
+msgid "Trg Prev Custom View"
+msgstr "Trg上一个自定义查看"
+
+msgid "Trg Sort By Col1"
+msgstr "Trg排序按Col1"
+
+msgid "Trg Sort By Col10"
+msgstr "Trg排序按Col10"
+
+msgid "Trg Sort By Col2"
+msgstr "Trg排序按Col2"
+
+msgid "Trg Sort By Col3"
+msgstr "Trg排序按Col3"
+
+msgid "Trg Sort By Col4"
+msgstr "Trg排序按Col4"
+
+msgid "Trg Sort By Col5"
+msgstr "Trg排序按Col5"
+
+msgid "Trg Sort By Col6"
+msgstr "Trg排序按Col6"
+
+msgid "Trg Sort By Col7"
+msgstr "Trg排序按Col7"
+
+msgid "Trg Sort By Col8"
+msgstr "Trg排序按Col8"
+
+msgid "Trg Sort By Col9"
+msgstr "Trg排序按Col9"
+
+msgid "Trg Sort By Col99"
+msgstr "Trg排序按Col99"
+
+msgid "Trg Tabs List"
+msgstr "Trg标签页列表"
+
+msgid "Undo"
+msgstr "Undo"
+
+msgid "Universal Single Direct Sort"
+msgstr "UniversalSingleDirect排序"
+
+msgid "Unload Plugins"
+msgstr "Unload插件"
+
+msgid "Unmark Current Name Ext"
+msgstr "取消标记当前名称扩展名"
+
+msgid "Unmark Current Path"
+msgstr "取消标记当前Path"
+
+msgid "Unpack Files"
+msgstr "UnpackFiles"
+
+msgid "Unselect Current Extension"
+msgstr "Unselect当前扩展名"
+
+msgid "Unselect Current Name"
+msgstr "Unselect当前名称"
+
+msgid "Unselect Current Name Ext"
+msgstr "Unselect当前名称扩展名"
+
+msgid "Unselect Current Path"
+msgstr "Unselect当前Path"
+
+msgid "User Menu1"
+msgstr "UserMenu1"
+
+msgid "User Menu10"
+msgstr "UserMenu10"
+
+msgid "User Menu2"
+msgstr "UserMenu2"
+
+msgid "User Menu3"
+msgstr "UserMenu3"
+
+msgid "User Menu4"
+msgstr "UserMenu4"
+
+msgid "User Menu5"
+msgstr "UserMenu5"
+
+msgid "User Menu6"
+msgstr "UserMenu6"
+
+msgid "User Menu7"
+msgstr "UserMenu7"
+
+msgid "User Menu8"
+msgstr "UserMenu8"
+
+msgid "User Menu9"
+msgstr "UserMenu9"
+
+msgid "Version Info"
+msgstr "Version信息"
+
+msgid "Vertical Panels"
+msgstr "垂直面板"
+
+msgid "View History"
+msgstr "查看历史"
+
+msgid "View Log File"
+msgstr "查看日志文件"
+
+msgid "View Rename Log File"
+msgstr "查看重命名日志文件"
+
+msgid "View Searches"
+msgstr "查看Searches"
+
+msgid "Vis Bread Crumbs"
+msgstr "VisBreadCrumbs"
+
+msgid "Vis Cmd Line"
+msgstr "VisCmd行"
+
+msgid "Vis Cur Dir"
+msgstr "VisCur目录"
+
+msgid "Vis Dir Tabs"
+msgstr "Vis目录标签页"
+
+msgid "Vis Drive Buttons"
+msgstr "Vis驱动器Buttons"
+
+msgid "Vis Drive Combo"
+msgstr "Vis驱动器Combo"
+
+msgid "Vis Flat Drive Buttons"
+msgstr "Vis平铺驱动器Buttons"
+
+msgid "Vis Flat Interface"
+msgstr "Vis平铺Interface"
+
+msgid "Vis Hist Hot Buttons"
+msgstr "VisHistHotButtons"
+
+msgid "Vis Key Buttons"
+msgstr "VisKeyButtons"
+
+msgid "Vis Statusbar"
+msgstr "Vis状态栏"
+
+msgid "Vis Tab Header"
+msgstr "Vis标签页Header"
+
+msgid "Vis Two Drive Buttons"
+msgstr "VisTwo驱动器Buttons"
+
+msgid "Vis XP Theme Background"
+msgstr "VisXP主题后台"
+
+msgid "Visit Home Page"
+msgstr "Visit主目录Page"
+
+msgid "Volume Id"
+msgstr "卷Id"
+
+msgid "Word Wrap"
+msgstr "WordWrap"
+
+msgid "Work With Directory Hotlist"
+msgstr "Work使用目录Hotlist"
+
+msgid "Z"
+msgstr "Z"
+
+msgid "Zip Packer Config"
+msgstr "Zip打包器配置"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "about"
+msgstr "about"
+
+msgid "algo"
+msgstr "algo"
+
+msgid "configdirhotlist"
+msgstr "configdirhotlist"
+
+msgid "configtoolbars"
+msgstr "configtoolbars"
+
+msgid "dirhotlist"
+msgstr "dirhotlist"
+
+msgid "doanycmcommand"
+msgstr "doanycmcommand"
+
+msgid "extractfiles"
+msgstr "extractfiles"
+
+msgid "fileassoc"
+msgstr "fileassoc"
+
+msgid "iets"
+msgstr "iets"
+
+msgid "ime"
+msgstr "ime"
+
+msgid "jak"
+msgstr "jak"
+
+msgid "markunmarkall"
+msgstr "markunmarkall"
+
+msgid "n"
+msgstr "n"
+
+msgid "name"
+msgstr "name"
+
+msgid "navn"
+msgstr "navn"
+
+msgid "nek ukaz"
+msgstr "nekukaz"
+
+msgid "noget"
+msgstr "noget"
+
+msgid "openstash"
+msgstr "openstash"
+
+msgid "runterm"
+msgstr "runterm"
+
+msgid "something"
+msgstr "something"
+
+msgid "somthing"
+msgstr "somthing"
+
+msgid "srcopendrives"
+msgstr "srcopendrives"
+
+msgid "textchaged"
+msgstr "textchaged"
+
+msgid "valami"
+msgstr "valami"
+
+msgid "view"
+msgstr "view"

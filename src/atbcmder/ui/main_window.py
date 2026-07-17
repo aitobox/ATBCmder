@@ -2646,6 +2646,10 @@ class MainWindow(QMainWindow):
             # (refresh is async; re-fit using the entries already in memory so
             # toggling auto-fit / fixed widths takes effect without a reload).
             for panel in (self.left_panel, self.right_panel):
+                for tab in panel.tabs:
+                    if hasattr(tab, 'model') and tab.model:
+                        tab.model.apply_auto_refresh_config()
+                
                 panel.quick_search_overlay.load_options()
                 view = panel.current_view()
                 if view is not None and hasattr(view, "_apply_column_widths"):

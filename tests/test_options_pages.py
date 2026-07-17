@@ -1,5 +1,6 @@
 """Tests for options pages and config defaults."""
 import pytest
+from typing import Any
 from atbcmder.core.config import Config
 
 
@@ -426,7 +427,7 @@ class TestOptionsDialogIntegration:
         assert len(dlg._pages) == 16
 
 
-def test_page_auto_refresh(qtbot):
+def test_page_auto_refresh(qtbot: Any) -> None:
     from atbcmder.ui.options.page_auto_refresh import AutoRefreshPage
     from atbcmder.core.config import Config
     

@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import (
     QVBoxLayout, QGroupBox, QCheckBox, QLabel, QSpinBox, QHBoxLayout,
-    QTextEdit
+    QTextEdit, QWidget
 )
 from .base_page import BaseOptionsPage
 from ...core.i18n import tr
@@ -9,7 +9,7 @@ class AutoRefreshPage(BaseOptionsPage):
     page_title = "Auto refresh"
     page_category = "General"
     
-    def __init__(self, parent=None):
+    def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         
         layout = QVBoxLayout(self)
@@ -62,11 +62,11 @@ class AutoRefreshPage(BaseOptionsPage):
         self.cb_exclude.toggled.connect(self.mark_dirty)
         self.txt_exclude.textChanged.connect(self.mark_dirty)
         
-    def _on_enable_changed(self):
+    def _on_enable_changed(self) -> None:
         enabled = self.cb_file_name.isChecked() or self.cb_attributes.isChecked()
         self.gb_disable.setEnabled(enabled)
 
-    def load_settings(self):
+    def load_settings(self) -> None:
         self.cb_file_name.setChecked(self._cfg.get("auto_refresh", "watch_file_name_change", default=True))
         self.cb_attributes.setChecked(self._cfg.get("auto_refresh", "watch_attributes_change", default=True))
         self.sp_poll.setValue(self._cfg.get("auto_refresh", "attr_poll_interval", default=5))
@@ -78,7 +78,7 @@ class AutoRefreshPage(BaseOptionsPage):
         self.txt_exclude.setEnabled(self.cb_exclude.isChecked())
         self.mark_clean()
 
-    def save_settings(self):
+    def save_settings(self) -> None:
         if not self.is_dirty():
             return
             
@@ -90,13 +90,3 @@ class AutoRefreshPage(BaseOptionsPage):
         self._cfg.set("auto_refresh", "exclude_dirs_list", self.txt_exclude.toPlainText())
         
         self.mark_clean()
-        
-        # Notify active models
-        from PySide6.QtWidgets import QApplication
-        from ...ui.main_window import MainWindow
-        for w in QApplication.topLevelWidgets():
-            if isinstance(w, MainWindow):
-                if w.left_panel.current_model():
-                    w.left_panel.current_model().apply_auto_refresh_config()
-                if w.right_panel.current_model():
-                    w.right_panel.current_model().apply_auto_refresh_config()

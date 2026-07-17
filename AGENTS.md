@@ -43,7 +43,7 @@ PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_xxx.py -v
 ATBCmder/
 ├── .doublecmd/          # The code of the replicated project
 ├── pyproject.toml       # Python packaging configuration
-├── docs/                # Feature gap analysis and tasks
+├── docs/wiki/design     # Feature design docs
 ├── scripts/             # Ad-hoc dev scripts (patch_*, fix_*, build)
 ├── tests/               # Pytest files
 └── src/

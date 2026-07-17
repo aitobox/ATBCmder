@@ -509,8 +509,22 @@ def _cmd_desc(cmd: str) -> str:
         "cm_ZoomOut": tr("Zoom Out"),
         "cm_ZoomReset": tr("Reset Zoom"),
     }
-    return _DESC.get(cmd, cmd)
-
+    desc = _DESC.get(cmd)
+    if desc is not None:
+        return desc
+        
+    if cmd.startswith("cm_"):
+        import re
+        name = cmd[3:]
+        # Split CamelCase: "CalculateSpace" -> "Calculate Space"
+        parts = re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', name)
+        # Handle consecutive capitals if any (e.g. FTPConnect -> FTP Connect)
+        parts = re.sub(r'([A-Z])([A-Z][a-z])', r'\1 \2', parts)
+        parts = parts.replace("_", " ")
+        # Call tr() so if a translation is added later, it will be translated
+        return tr(parts.strip())
+        
+    return cmd
 
 class HotkeysPage(QWidget):
     """Hotkeys Preferences Page."""

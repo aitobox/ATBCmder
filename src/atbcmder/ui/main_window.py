@@ -176,6 +176,7 @@ class MainWindow(QMainWindow):
         # Track focus globally to always know which panel is active
         from PySide6.QtWidgets import QApplication
         QApplication.instance().focusChanged.connect(self._on_focus_changed)
+        QApplication.instance().applicationStateChanged.connect(self._on_app_state_changed)
 
         # Set equal click signals
         self.left_panel.equal_clicked.connect(self._on_left_equal_clicked)
@@ -476,6 +477,13 @@ class MainWindow(QMainWindow):
         set_checked("cm_ColumnsView", is_cols)
         set_checked("cm_ThumbnailsView", is_thumb)
         set_checked("cm_FlatView", is_flat)
+
+    def _on_app_state_changed(self, state: Qt.ApplicationState) -> None:
+        active = (state == Qt.ApplicationState.ApplicationActive)
+        if self.left_panel.current_model():
+            self.left_panel.current_model().set_app_active(active)
+        if self.right_panel.current_model():
+            self.right_panel.current_model().set_app_active(active)
 
     def _on_focus_changed(self, old: QWidget | None, now: QWidget | None) -> None:
         if not now:

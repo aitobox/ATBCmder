@@ -57,3 +57,16 @@ def test_open_with_other(main_win):
         else:
             from pathlib import Path
             assert call_args[2] == str(Path.home())
+
+def test_app_state_change_notifies_models(app, main_win):
+    from PySide6.QtCore import Qt, QCoreApplication
+    
+    with patch.object(main_win.left_panel.current_model(), 'set_app_active') as mock_left:
+        # Simulate inactive state
+        QCoreApplication.instance().applicationStateChanged.emit(Qt.ApplicationState.ApplicationInactive)
+        mock_left.assert_called_with(False)
+        
+        # Simulate active state
+        QCoreApplication.instance().applicationStateChanged.emit(Qt.ApplicationState.ApplicationActive)
+        mock_left.assert_called_with(True)
+

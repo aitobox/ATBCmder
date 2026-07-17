@@ -480,10 +480,10 @@ class MainWindow(QMainWindow):
 
     def _on_app_state_changed(self, state: Qt.ApplicationState) -> None:
         active = (state == Qt.ApplicationState.ApplicationActive)
-        if self.left_panel.current_model():
-            self.left_panel.current_model().set_app_active(active)
-        if self.right_panel.current_model():
-            self.right_panel.current_model().set_app_active(active)
+        for panel in (self.left_panel, self.right_panel):
+            for tab in panel.tabs:
+                if hasattr(tab, 'model') and tab.model:
+                    tab.model.set_app_active(active)
 
     def _on_focus_changed(self, old: QWidget | None, now: QWidget | None) -> None:
         if not now:

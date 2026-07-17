@@ -61,12 +61,15 @@ def test_open_with_other(main_win):
 def test_app_state_change_notifies_models(app, main_win):
     from PySide6.QtCore import Qt, QCoreApplication
     
-    with patch.object(main_win.left_panel.current_model(), 'set_app_active') as mock_left:
+    with patch.object(main_win.left_panel.current_model(), 'set_app_active') as mock_left, \
+         patch.object(main_win.right_panel.current_model(), 'set_app_active') as mock_right:
         # Simulate inactive state
         QCoreApplication.instance().applicationStateChanged.emit(Qt.ApplicationState.ApplicationInactive)
         mock_left.assert_called_with(False)
+        mock_right.assert_called_with(False)
         
         # Simulate active state
         QCoreApplication.instance().applicationStateChanged.emit(Qt.ApplicationState.ApplicationActive)
         mock_left.assert_called_with(True)
+        mock_right.assert_called_with(True)
 

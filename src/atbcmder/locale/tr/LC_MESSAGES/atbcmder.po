@@ -2,47 +2,47 @@ msgid ""
 msgstr ""
 
 msgid "\n[Process exited with code %d]"
-msgstr ""
+msgstr "[%d koduyla işlemden çıkıldı]"
 
 msgid " bytes"
-msgstr ""
+msgstr "bayt"
 
 msgid " ms"
-msgstr ""
+msgstr "Bayan"
 
 msgid "%d differences"
 msgstr "%d fark"
 
 msgid "%d items"
-msgstr ""
+msgstr "%d öğe"
 
 msgid "%d items in %s"
-msgstr ""
+msgstr "%s'de %d öğe"
 
 msgid "%d of %d files completed (%s of %s)"
-msgstr ""
+msgstr "%d dosyadan %d'si tamamlandı (%s / %s)"
 
 msgid "%d of %d files completed."
-msgstr ""
+msgstr "%d dosyadan %d tanesi tamamlandı."
 
 msgid "%d results via %s"
-msgstr ""
+msgstr "%s aracılığıyla %d sonuç"
 
 msgid "%s $"
-msgstr ""
+msgstr "%s $"
 
 msgid "%s %d matching items"
-msgstr ""
+msgstr "%s %d eşleşen öğe"
 
 msgid "%s Progress"
-msgstr ""
+msgstr "%s İlerleme"
 
 #: src/atbcmder/ui/main_window.py:1306
 msgid "&About"
 msgstr "&Hakkında"
 
 msgid "&Close Tab"
-msgstr ""
+msgstr "&Sekmeyi Kapat"
 
 #: src/atbcmder/ui/main_window.py:1290
 msgid "&Contents"
@@ -52,14 +52,14 @@ msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Tüm sekmeleri karşı panele kopyala (&C)"
 
 msgid "&Export Configuration..."
-msgstr ""
+msgstr "&Yapılandırmayı Dışa Aktar..."
 
 #: src/atbcmder/ui/main_window.py:795
 msgid "&Extract Files..."
 msgstr "&Dosyaları Ayıkla"
 
 msgid "&Flat view"
-msgstr ""
+msgstr "&Düz görünüm"
 
 #: src/atbcmder/ui/main_window.py:1289
 msgid "&Help"
@@ -70,14 +70,14 @@ msgid "&Horizontal Panels Mode"
 msgstr "&Panoları yatay bölme modu"
 
 msgid "&Import Configuration..."
-msgstr ""
+msgstr "&Yapılandırmayı İçe Aktar..."
 
 #: src/atbcmder/ui/main_window.py:1295
 msgid "&Keyboard"
 msgstr "&Klavye"
 
 msgid "&Load Tabs from File"
-msgstr ""
+msgstr "&Dosyadan Sekmeleri Yükle"
 
 msgid "&Manage Connections..."
 msgstr "Bağlantıları Yönet (&M)..."
@@ -106,7 +106,7 @@ msgid "&Rename Tab"
 msgstr "Sekmeyi &Yeniden Adlandır"
 
 msgid "&Save Tabs to File"
-msgstr ""
+msgstr "&Sekmeleri Dosyaya Kaydet"
 
 msgid "&Saved Connections"
 msgstr "Kayıtlı Bağlantılar (&S)"
@@ -131,7 +131,7 @@ msgid "&Verify Checksum..."
 msgstr "Sağlama toplamı doğrula..."
 
 msgid "&Visit ATBCmder Website"
-msgstr ""
+msgstr "&ATBCmder Web Sitesini Ziyaret Edin"
 
 msgid "(No history yet)"
 msgstr "(Henüz geçmiş yok)"
@@ -140,115 +140,115 @@ msgid "(No saved connections)"
 msgstr "(Kayıtlı bağlantı yok)"
 
 msgid "(unknown)"
-msgstr ""
+msgstr "(bilinmiyor)"
 
 msgid "... and %d more errors."
-msgstr ""
+msgstr "... ve %d hata daha."
 
 msgid "1.44 MB (Floppy)"
-msgstr ""
+msgstr "1,44 MB (Disket)"
 
 msgid "100 MB (ZIP Drive)"
-msgstr ""
+msgstr "100 MB (ZIP Sürücüsü)"
 
 msgid "10s ⏩"
-msgstr ""
+msgstr "10sn ⏩"
 
 msgid "1:1"
 msgstr "1:1"
 
 msgid "4.7 GB (DVD)"
-msgstr ""
+msgstr "4,7 GB (DVD)"
 
 msgid "650 MB (CD)"
-msgstr ""
+msgstr "650 MB (CD)"
 
 msgid "700 MB (CD)"
-msgstr ""
+msgstr "700 MB (CD)"
 
 msgid "7za/7z path:"
-msgstr ""
+msgstr "7za/7z yolu:"
 
 msgid "<b>Destination info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>Hedef bilgisi:</b> %s<br><br>"
 
 msgid "<b>Destination:</b> %s<br>"
-msgstr ""
+msgstr "<b>Hedef:</b> %s<br>"
 
 msgid "<b>File already exists at the destination.</b><br><br>"
-msgstr ""
+msgstr "<b>Dosya hedefte zaten mevcut.</b><br><br>"
 
 msgid "<b>Source info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>Kaynak bilgisi:</b> %s<br><br>"
 
 msgid "<b>Source:</b> %s<br>"
-msgstr ""
+msgstr "<b>Kaynak:</b> %s<br>"
 
 msgid "A connection named '%s' already exists.\nUse a different label."
-msgstr ""
+msgstr "'%s' adlı bir bağlantı zaten mevcut.\nFarklı bir etiket kullanın."
 
 msgid "A dual-pane file manager for macOS."
-msgstr ""
+msgstr "MacOS için çift bölmeli bir dosya yöneticisi."
 
 msgid "AI"
-msgstr ""
+msgstr "yapay zeka"
 
 msgid "AI Provider"
-msgstr ""
+msgstr "Yapay Zeka Sağlayıcı"
 
 msgid "AI request (seconds):"
-msgstr ""
+msgstr "AI isteği (saniye):"
 
 msgid "API base URL:"
-msgstr ""
+msgstr "API temel URL'si:"
 
 msgid "API key, base URL, and model are required for testing."
-msgstr ""
+msgstr "Test için API anahtarı, temel URL ve model gereklidir."
 
 msgid "API key:"
-msgstr ""
+msgstr "API anahtarı:"
 
 msgid "ATBCmder"
-msgstr ""
+msgstr "ATBCmder"
 
 msgid "About"
-msgstr ""
+msgstr "Hakkında"
 
 msgid "About ATBCmder"
-msgstr ""
+msgstr "ATBCmder Hakkında"
 
 msgid "Absolute"
-msgstr ""
+msgstr "Mutlak"
 
 msgid "Activate Tab By Index 1"
-msgstr ""
+msgstr "Dizine Göre Sekmeyi Etkinleştir 1"
 
 msgid "Activate Tab By Index 2"
-msgstr ""
+msgstr "Dizine Göre Sekme 2'yi Etkinleştir"
 
 msgid "Activate Tab By Index 3"
-msgstr ""
+msgstr "Dizine Göre Sekmeyi Etkinleştir 3"
 
 msgid "Activate Tab By Index 4"
-msgstr ""
+msgstr "Dizine Göre Sekmeyi Etkinleştir 4"
 
 msgid "Activate Tab By Index 5"
-msgstr ""
+msgstr "Dizine Göre Sekmeyi Etkinleştir 5"
 
 msgid "Activate Tab By Index 6"
-msgstr ""
+msgstr "Dizine Göre Sekmeyi Etkinleştir 6"
 
 msgid "Activate Tab By Index 7"
-msgstr ""
+msgstr "Dizine Göre Sekmeyi Etkinleştir 7"
 
 msgid "Activate Tab By Index 8"
-msgstr ""
+msgstr "Dizine Göre Sekmeyi Etkinleştir 8"
 
 msgid "Activate Tab By Index 9"
-msgstr ""
+msgstr "Dizine Göre Sekmeyi Etkinleştir 9"
 
 msgid "Activate panel on tab click"
-msgstr ""
+msgstr "Sekme tıklamasıyla paneli etkinleştirin"
 
 msgid "Active Searches"
 msgstr "Aktif Aramalar"
@@ -261,95 +261,95 @@ msgid "Add"
 msgstr "&Ekle"
 
 msgid "Add Connection..."
-msgstr ""
+msgstr "Bağlantı Ekle..."
 
 msgid "Add Current Directory"
-msgstr ""
+msgstr "Geçerli Dizini Ekle"
 
 msgid "Add Current Directory to Hotlist"
-msgstr ""
+msgstr "Geçerli Dizini Hotlist'e Ekle"
 
 msgid "Add Filename To Command Line"
-msgstr ""
+msgstr "Dosya Adını Komut Satırına Ekle"
 
 msgid "Add New Search"
-msgstr ""
+msgstr "Yeni Arama Ekle"
 
 msgid "Add Path And Filename To Command Line"
-msgstr ""
+msgstr "Komut Satırına Yol ve Dosya Adı Ekleme"
 
 msgid "Add Path to Command Line"
-msgstr ""
+msgstr "Komut Satırına Yol Ekle"
 
 msgid "Add Plugin"
-msgstr ""
+msgstr "Eklenti Ekle"
 
 msgid "Add To Queue #1"
-msgstr ""
+msgstr "Sıra #1'e Ekle"
 
 msgid "Add a new connection"
-msgstr ""
+msgstr "Yeni bir bağlantı ekle"
 
 msgid "Add current dir to hotlist"
-msgstr ""
+msgstr "Geçerli dizini sıcak listeye ekle"
 
 msgid "Add path to command line"
-msgstr ""
+msgstr "Komut satırına yol ekleyin"
 
 msgid "Add target panel to hotlist entries"
-msgstr ""
+msgstr "Hotlist girişlerine hedef paneli ekleyin"
 
 msgid "Add to Directory Hotlist"
-msgstr ""
+msgstr "Dizin Etkin Listesine Ekle"
 
 msgid "Add to selection"
-msgstr ""
+msgstr "Seçime ekle"
 
 msgid "Add..."
-msgstr ""
+msgstr "Ekle..."
 
 msgid "Advanced Filters"
-msgstr ""
+msgstr "Gelişmiş Filtreler"
 
 msgid "All Files (*)"
-msgstr ""
+msgstr "Tüm Dosyalar (*)"
 
 msgid "All search dialogs closed"
 msgstr "Tüm arama pencereleri kapatıldı"
 
 msgid "AllFileOperations"
-msgstr ""
+msgstr "TümDosyaİşlemleri"
 
 msgid "Always show tab bar"
-msgstr ""
+msgstr "Her zaman sekme çubuğunu göster"
 
 #: src/atbcmder/ui/options/page_toolbar.py:163
 msgid "Appearance"
 msgstr "Görünüm"
 
 msgid "Application Theme:"
-msgstr ""
+msgstr "Uygulama Teması:"
 
 msgid "Applications"
-msgstr ""
+msgstr "Uygulamalar"
 
 msgid "Apply File Attributes"
-msgstr ""
+msgstr "Dosya Niteliklerini Uygula"
 
 msgid "Apply File Command"
-msgstr ""
+msgstr "Dosya Komutunu Uygula"
 
 msgid "Apply shell command to file"
-msgstr ""
+msgstr "Dosyaya kabuk komutunu uygula"
 
 msgid "ApplyFileAttr"
-msgstr ""
+msgstr "ApplyFileAttr"
 
 msgid "Archive Format:"
-msgstr ""
+msgstr "Arşiv Formatı:"
 
 msgid "Archive Parameters"
-msgstr ""
+msgstr "Arşiv Parametreleri"
 
 msgid "Archive test FAILED for:\n%s"
 msgstr "Arşiv testi BAŞARISIZ oldu:\n%s"
@@ -358,148 +358,152 @@ msgid "Archive test passed for:\n%s"
 msgstr "Arşiv testi başarıyla geçildi:\n%s"
 
 msgid "Archive to extract:"
-msgstr ""
+msgstr "Çıkarılacak arşiv:"
 
 msgid "Archives"
-msgstr ""
+msgstr "Arşivler"
 
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
 ".txz *.7z)"
 msgstr ""
+"Arşivler (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z)"
 
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr ""
+"%d öğeyi KALICI OLARAK SİLMEK (güvenli silme) istediğinizden emi"
+"n misiniz? Veriler kurtarılamaz."
 
 msgid "Are you sure you want to delete %d item(s)?"
-msgstr ""
+msgstr "%d öğeyi silmek istediğinizden emin misiniz?"
 
 msgid "Are you sure you want to delete connection '%s'?"
-msgstr ""
+msgstr "'%s' bağlantısını silmek istediğinizden emin misiniz?"
 
 msgid "Are you sure you want to synchronize the directories?"
-msgstr ""
+msgstr "Dizinleri senkronize etmek istediğinizden emin misiniz?"
 
 msgid "Args:"
-msgstr ""
+msgstr "Argümanlar:"
 
 msgid "Ascending"
-msgstr ""
+msgstr "Artan"
 
 msgid "Ask"
-msgstr ""
+msgstr "Sor"
 
 msgid "Asymmetric (Delete target if missing in source)"
-msgstr ""
+msgstr "Asimetrik (Kaynakta eksikse hedefi silin)"
 
 #: src/atbcmder/ui/main_window.py:1488
 msgid "Attributes"
 msgstr "Öznitelikleri"
 
 msgid "Audio"
-msgstr ""
+msgstr "Ses"
 
 msgid "Audio Player"
-msgstr ""
+msgstr "Ses Çalar"
 
 msgid "Auto-copy selection"
-msgstr ""
+msgstr "Otomatik kopyalama seçimi"
 
 msgid "Auto-rename"
-msgstr ""
+msgstr "Otomatik yeniden adlandır"
 
 msgid "Auto-rename target"
-msgstr ""
+msgstr "Hedefi otomatik olarak yeniden adlandır"
 
 msgid "Auto-rotate by EXIF"
-msgstr ""
+msgstr "EXIF'e göre otomatik döndürme"
 
 msgid "Auto-tweak plugins on startup"
-msgstr ""
+msgstr "Başlangıçta eklentileri otomatik olarak ayarla"
 
 msgid "Average"
-msgstr ""
+msgstr "Ortalama"
 
 msgid "Average mode"
-msgstr ""
+msgstr "Ortalama mod"
 
 msgid "Average mode padding factor:"
-msgstr ""
+msgstr "Ortalama mod dolgu faktörü:"
 
 msgid "Average size: %d bytes"
-msgstr ""
+msgstr "Ortalama boyut: %d bayt"
 
 msgid "Background"
 msgstr "Arka Plan"
 
 msgid "Background &Operations..."
-msgstr ""
+msgstr "Arka Plan veİşlemler..."
 
 msgid "Background Operations"
-msgstr ""
+msgstr "Arka Plan İşlemleri"
 
 msgid "Backup"
-msgstr ""
+msgstr "Yedekleme"
 
 msgid "Backup Files"
-msgstr ""
+msgstr "Dosyaları Yedekle"
 
 msgid "BackupRestore"
-msgstr ""
+msgstr "YedeklemeGeri Yükleme"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Çubuk Dosyaları (*.bar);;Tüm Dosyalar (*)"
 
 msgid "Bar size:"
-msgstr ""
+msgstr "Çubuk boyutu:"
 
 msgid "Beginning (name must start with first typed character)"
-msgstr ""
+msgstr "Başlangıç (ad ilk yazılan karakterle başlamalıdır)"
 
 msgid "Benchmark"
-msgstr ""
+msgstr "Karşılaştırma"
 
 msgid "Block indent:"
-msgstr ""
+msgstr "Girintiyi engelle:"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Yer imleri"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Alt"
 
 msgid "Brief View Mode"
-msgstr ""
+msgstr "Kısa Görünüm Modu"
 
 msgid "Brief view"
-msgstr ""
+msgstr "Kısa görünüm"
 
 msgid "Browse network shares"
-msgstr ""
+msgstr "Ağ paylaşımlarına göz atın"
 
 msgid "Buffer size (bytes):"
-msgstr ""
+msgstr "Arabellek boyutu (bayt):"
 
 msgid "Building Flat View..."
-msgstr ""
+msgstr "Bina Düz Görünümü..."
 
 msgid "Buttons bar configuration"
-msgstr ""
+msgstr "Düğme çubuğu yapılandırması"
 
 msgid "By archive format"
-msgstr ""
+msgstr "Arşiv formatına göre"
 
 msgid "By plugin"
-msgstr ""
+msgstr "Eklentiye göre"
 
 #: src/atbcmder/ui/main_window.py:1228
 msgid "C&onfiguration"
 msgstr "&Yapılandır"
 
 msgid "Calculate"
-msgstr ""
+msgstr "Hesapla"
 
 #: src/atbcmder/ui/main_window.py:773
 msgid "Calculate &Occupied Space"
@@ -510,19 +514,19 @@ msgid "Calculate Check&sum..."
 msgstr "Sağlama toplamı hesapla..."
 
 msgid "Calculate File Checksums"
-msgstr ""
+msgstr "Dosya Sağlama Toplamlarını Hesapla"
 
 msgid "Calculate Space"
-msgstr ""
+msgstr "Alanı Hesapla"
 
 msgid "Calculate checksum"
-msgstr ""
+msgstr "Sağlama toplamını hesapla"
 
 msgid "Calculate space"
-msgstr ""
+msgstr "Alanı hesapla"
 
 msgid "Calculate statistics"
-msgstr ""
+msgstr "İstatistikleri hesapla"
 
 msgid "Calculation cancelled"
 msgstr "Hesaplama iptal edildi"
@@ -540,164 +544,166 @@ msgid "Cancel"
 msgstr "İptal"
 
 msgid "Cancel Close"
-msgstr ""
+msgstr "İptal Kapat"
 
 msgid "Cancel Copy Operation"
-msgstr ""
+msgstr "Kopyalama İşlemini İptal Et"
 
 msgid "Cancel Copy Progress"
-msgstr ""
+msgstr "Kopyalama İlerlemesini İptal Et"
 
 msgid "Cancel Current File Operation"
-msgstr ""
+msgstr "Geçerli Dosya İşlemini İptal Et"
 
 msgid "Cancel File Search"
-msgstr ""
+msgstr "Dosya Aramayı İptal Et"
 
 msgid "Cancel Task"
-msgstr ""
+msgstr "Görevi İptal Et"
 
 msgid "CancelCopy"
-msgstr ""
+msgstr "İptalKopyala"
 
 msgid "CancelFileOperation"
-msgstr ""
+msgstr "Dosya İşlemini İptal Et"
 
 msgid "CancelFileSearch"
-msgstr ""
+msgstr "İptalDosyaAra"
 
 msgid "Cancelled."
-msgstr ""
+msgstr "İptal edildi."
 
 msgid "Cancelling... Please wait."
-msgstr ""
+msgstr "İptal ediliyor... Lütfen bekleyin."
 
 msgid "Cannot load image:\n%s"
 msgstr "Resim yüklenemiyor:\n%s"
 
 msgid "Cannot preview: %s"
-msgstr ""
+msgstr "Önizleme yapılamıyor: %s"
 
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Arşiv test edilemiyor:\n%s\n\n%s"
 
 msgid "Case Conversion"
-msgstr ""
+msgstr "Vaka Dönüşümü"
 
 msgid "Case Sensitive"
-msgstr ""
+msgstr "Büyük/küçük harfe duyarlı"
 
 msgid "Case Sensitive Sorting"
-msgstr ""
+msgstr "Büyük/Küçük Harfe Duyarlı Sıralama"
 
 msgid "Case sensitive content search"
-msgstr ""
+msgstr "Büyük/küçük harfe duyarlı içerik arama"
 
 msgid "Case sensitive sorting"
-msgstr ""
+msgstr "Büyük/küçük harfe duyarlı sıralama"
 
 msgid "Center images"
-msgstr ""
+msgstr "Resimleri ortala"
 
 #: src/atbcmder/ui/main_window.py:763
 msgid "Change &Attributes..."
 msgstr "Öznitelikleri &Değiştir"
 
 msgid "Change Directory"
-msgstr ""
+msgstr "Dizini Değiştir"
 
 msgid "Change File Attributes"
-msgstr ""
+msgstr "Dosya Niteliklerini Değiştir"
 
 msgid "Change Panel Root Directory"
-msgstr ""
+msgstr "Panel Kök Dizinini Değiştir"
 
 msgid "Change directory"
-msgstr ""
+msgstr "Dizini değiştir"
 
 msgid "Change to home directory"
-msgstr ""
+msgstr "Ana dizine değiştir"
 
 msgid "Change to parent"
-msgstr ""
+msgstr "Ebeveyn olarak değiştir"
 
 msgid "Change to root"
-msgstr ""
+msgstr "Kök olarak değiştir"
 
 msgid "ChangeFileAttr"
-msgstr ""
+msgstr "DosyaAttr'yi Değiştir"
 
 msgid "ChangePanelRoot"
-msgstr ""
+msgstr "PanelKökünü Değiştir"
 
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr ""
+"Değişiklikler hemen uygulanır. İstediğiniz zaman buradan geri dö"
+"nebilirsiniz."
 
 msgid "Check for New Version"
-msgstr ""
+msgstr "Yeni Sürümü Kontrol Et"
 
 msgid "Check for Updates"
-msgstr ""
+msgstr "Güncellemeleri Kontrol Et"
 
 msgid "Check for Updates Options"
-msgstr ""
+msgstr "Güncelleme Seçeneklerini Kontrol Et"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "Güncellemeleri kontrol edin"
 
 msgid "Check for updates dialog"
-msgstr ""
+msgstr "Güncellemeleri kontrol et iletişim kutusu"
 
 msgid "Check free space"
-msgstr ""
+msgstr "Boş alanı kontrol edin"
 
 msgid "CheckForNewVersion"
-msgstr ""
+msgstr "Yeni Sürümü Kontrol Et"
 
 msgid "Checksum Calculator"
-msgstr ""
+msgstr "Sağlama Hesaplayıcı"
 
 msgid "Checksum Files (*.%s)"
-msgstr ""
+msgstr "Sağlama Toplamı Dosyaları (*.%s)"
 
 msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
-msgstr ""
+msgstr "Sağlama Toplamı Dosyaları (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
 
 msgid "Checksum file saved successfully."
-msgstr ""
+msgstr "Sağlama toplamı dosyası başarıyla kaydedildi."
 
 msgid "Choose..."
-msgstr ""
+msgstr "Seç..."
 
 msgid "Chunk Size Preset:"
-msgstr ""
+msgstr "Parça Boyutu Ön Ayarı:"
 
 msgid "Clear All Selections"
-msgstr ""
+msgstr "Tüm Seçimleri Temizle"
 
 msgid "Clear Completed"
-msgstr ""
+msgstr "Tamamlananları Temizle"
 
 msgid "Clear File Filter"
-msgstr ""
+msgstr "Dosya Filtresini Temizle"
 
 msgid "Clear Shortcuts"
-msgstr ""
+msgstr "Kısayolları Temizle"
 
 msgid "Clear all marks"
-msgstr ""
+msgstr "Tüm işaretleri temizle"
 
 msgid "Clear filter"
-msgstr ""
+msgstr "Filtreyi temizle"
 
 msgid "Clear grouping"
-msgstr ""
+msgstr "Gruplandırmayı temizle"
 
 msgid "Client Parameters"
-msgstr ""
+msgstr "İstemci Parametreleri"
 
 msgid "ClientParameters"
-msgstr ""
+msgstr "İstemciParametreleri"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
 #: src/atbcmder/ui/image_viewer.py:142
@@ -709,71 +715,71 @@ msgid "Close"
 msgstr "Kapat"
 
 msgid "Close &All Tabs"
-msgstr ""
+msgstr "&Tüm Sekmeleri Kapat"
 
 msgid "Close All Tabs"
-msgstr ""
+msgstr "Tüm Sekmeleri Kapat"
 
 msgid "Close Current Tab"
-msgstr ""
+msgstr "Geçerli Sekmeyi Kapat"
 
 msgid "Close Duplicate Tabs"
-msgstr ""
+msgstr "Yinelenen Sekmeleri Kapat"
 
 msgid "Close Other Tabs"
-msgstr ""
+msgstr "Diğer Sekmeleri Kapat"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Pencereyi Kapat"
 
 msgid "Close all tabs"
-msgstr ""
+msgstr "Tüm sekmeleri kapat"
 
 msgid "Close filter panel"
-msgstr ""
+msgstr "Filtre panelini kapat"
 
 msgid "Close other tabs"
-msgstr ""
+msgstr "Diğer sekmeleri kapat"
 
 msgid "Close tab"
-msgstr ""
+msgstr "Sekmeyi kapat"
 
 msgid "Close tab on double-click"
-msgstr ""
+msgstr "Çift tıklamayla sekmeyi kapat"
 
 msgid "CloseWindow"
-msgstr ""
+msgstr "Pencereyi Kapat"
 
 msgid "CmdLineInPath"
-msgstr ""
+msgstr "CmdLineInPath"
 
 msgid "Colors configuration"
-msgstr ""
+msgstr "Renk yapılandırması"
 
 msgid "Column Widths"
-msgstr ""
+msgstr "Sütun Genişlikleri"
 
 msgid "Column auto-fit mode:"
-msgstr ""
+msgstr "Sütun otomatik sığdırma modu:"
 
 msgid "Columns View Mode"
-msgstr ""
+msgstr "Sütun Görünümü Modu"
 
 msgid "Columns view"
-msgstr ""
+msgstr "Sütun görünümü"
 
 #: src/atbcmder/ui/main_window.py:805
 msgid "Com&bine Files..."
 msgstr "&Dosya(ları) birleştir"
 
 msgid "Combine Files"
-msgstr ""
+msgstr "Dosyaları Birleştir"
 
 msgid "Combine split files"
-msgstr ""
+msgstr "Bölünmüş dosyaları birleştirme"
 
 msgid "Combining files..."
-msgstr ""
+msgstr "Dosyalar birleştiriliyor..."
 
 msgid "Command"
 msgstr ""
@@ -963,121 +969,123 @@ msgid "Configure Packer Plugins"
 msgstr ""
 
 msgid "Configure Panels"
-msgstr ""
+msgstr "Panelleri Yapılandır"
 
 msgid "Configure Plugins"
-msgstr ""
+msgstr "Eklentileri Yapılandır"
 
 msgid "Configure Preview"
-msgstr ""
+msgstr "Önizlemeyi Yapılandır"
 
 msgid "Configure Right Panel"
-msgstr ""
+msgstr "Sağ Paneli Yapılandır"
 
 msgid "Configure Tabs"
-msgstr ""
+msgstr "Sekmeleri Yapılandır"
 
 msgid "Configure Terminal"
-msgstr ""
+msgstr "Terminali Yapılandır"
 
 msgid "Configure Toolbar"
-msgstr ""
+msgstr "Araç Çubuğunu Yapılandır"
 
 msgid "Configure Tree View"
-msgstr ""
+msgstr "Ağaç Görünümünü Yapılandır"
 
 msgid "Configure View Options"
-msgstr ""
+msgstr "Görünüm Seçeneklerini Yapılandır"
 
 msgid "Configure Viewer"
-msgstr ""
+msgstr "Görüntüleyiciyi Yapılandır"
 
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr ""
+"Anlamsal Filtreyi kullanmadan önce bir AI sağlayıcısını yapıland"
+"ırın."
 
 msgid "Configure..."
-msgstr ""
+msgstr "Yapılandır..."
 
 msgid "Confirm Delete"
-msgstr ""
+msgstr "Silmeyi Onayla"
 
 msgid "Confirm Exit"
-msgstr ""
+msgstr "Çıkışı Onayla"
 
 msgid "Confirm File Overwrite"
-msgstr ""
+msgstr "Dosyanın Üzerine Yazmayı Onayla"
 
 msgid "Confirm Synchronization"
-msgstr ""
+msgstr "Senkronizasyonu Onayla"
 
 msgid "Confirm Wipe"
-msgstr ""
+msgstr "Silme İşlemini Onayla"
 
 msgid "Confirm close all tabs"
-msgstr ""
+msgstr "Tüm sekmeleri kapatmayı onaylayın"
 
 msgid "Confirm close locked tabs"
-msgstr ""
+msgstr "Kilitli sekmeleri kapatmayı onaylayın"
 
 msgid "Confirm delete operations"
-msgstr ""
+msgstr "Silme işlemlerini onaylayın"
 
 msgid "Confirm file overwrite conflicts"
-msgstr ""
+msgstr "Dosyanın üzerine yazma çakışmalarını onaylayın"
 
 msgid "Conflict"
-msgstr ""
+msgstr "Çatışma"
 
 msgid "Conflict Resolution"
-msgstr ""
+msgstr "Çatışma Çözümü"
 
 msgid "Connect"
-msgstr ""
+msgstr "Bağlan"
 
 msgid "Connect to FTP"
-msgstr ""
+msgstr "FTP'ye bağlan"
 
 msgid "Connect to FTP Server"
-msgstr ""
+msgstr "FTP Sunucusuna bağlanın"
 
 msgid "Connect to Google Drive"
-msgstr ""
+msgstr "Google Drive'a bağlanın"
 
 msgid "Connect to Network Drive"
-msgstr ""
+msgstr "Ağ Sürücüsüne Bağlan"
 
 msgid "Connect to Network Server"
-msgstr ""
+msgstr "Ağ Sunucusuna Bağlan"
 
 msgid "Connect to SFTP Server"
-msgstr ""
+msgstr "SFTP Sunucusuna bağlanın"
 
 msgid "Connect to Samba Share"
-msgstr ""
+msgstr "Samba Share'e bağlanın"
 
 msgid "Connect to Samba share"
-msgstr ""
+msgstr "Samba paylaşımına bağlanın"
 
 msgid "Connect to WebDAV"
-msgstr ""
+msgstr "WebDAV'a bağlanın"
 
 msgid "Connect via SFTP"
-msgstr ""
+msgstr "SFTP aracılığıyla bağlanın"
 
 msgid "Connection '%s' saved."
-msgstr ""
+msgstr "'%s' bağlantısı kaydedildi."
 
 msgid "Connection Details"
-msgstr ""
+msgstr "Bağlantı Detayları"
 
 msgid "Connection failed: %s"
-msgstr ""
+msgstr "Bağlantı başarısız oldu: %s"
 
 msgid "Context Menu"
-msgstr ""
+msgstr "İçerik Menüsü"
 
 msgid "Convert Case:"
-msgstr ""
+msgstr "Büyük Harfi Dönüştür:"
 
 #: src/atbcmder/ui/main_window.py:718
 #: src/atbcmder/ui/main_window.py:1424
@@ -1091,88 +1099,88 @@ msgid "Copy"
 msgstr "Kopyala"
 
 msgid "Copy (to clipboard)"
-msgstr ""
+msgstr "Kopyala (panoya)"
 
 msgid "Copy Buffer"
-msgstr ""
+msgstr "Tamponu Kopyala"
 
 msgid "Copy File Details"
-msgstr ""
+msgstr "Dosya Ayrıntılarını Kopyala"
 
 msgid "Copy File Name to Clipboard"
-msgstr ""
+msgstr "Dosya Adını Panoya Kopyala"
 
 msgid "Copy Filenames to Clipboard"
-msgstr ""
+msgstr "Dosya Adlarını Panoya Kopyala"
 
 msgid "Copy Files"
-msgstr ""
+msgstr "Dosyaları Kopyala"
 
 msgid "Copy Full File Path to Clipboard"
-msgstr ""
+msgstr "Tam Dosya Yolunu Panoya Kopyala"
 
 msgid "Copy Full Names to Clipboard"
-msgstr ""
+msgstr "Tam Adları Panoya Kopyala"
 
 msgid "Copy Full Path"
-msgstr ""
+msgstr "Tam Yolu Kopyala"
 
 msgid "Copy Full Paths to Clipboard"
-msgstr ""
+msgstr "Tam Yolları Panoya Kopyala"
 
 msgid "Copy Left To Right"
-msgstr ""
+msgstr "Soldan Sağa Kopyala"
 
 msgid "Copy Names"
-msgstr ""
+msgstr "Adları Kopyala"
 
 msgid "Copy Names to Clipboard"
-msgstr ""
+msgstr "Adları Panoya Kopyala"
 
 msgid "Copy Progress"
-msgstr ""
+msgstr "Kopyalama İlerlemesi"
 
 msgid "Copy Right Panel"
-msgstr ""
+msgstr "Sağ Paneli Kopyala"
 
 msgid "Copy Right To Left"
-msgstr ""
+msgstr "Sağdan Sola Kopyala"
 
 msgid "Copy Same Panel"
-msgstr ""
+msgstr "Aynı Paneli Kopyala"
 
 msgid "Copy Selected File Names"
-msgstr ""
+msgstr "Seçilen Dosya Adlarını Kopyala"
 
 msgid "Copy Selected to Clipboard"
-msgstr ""
+msgstr "Seçileni Panoya Kopyala"
 
 msgid "Copy Selection"
-msgstr ""
+msgstr "Seçimi Kopyala"
 
 msgid "Copy Tab to Other Panel"
-msgstr ""
+msgstr "Sekmeyi Diğer Panele Kopyala"
 
 msgid "Copy Using Panel 1"
-msgstr ""
+msgstr "Panel 1'i Kullanarak Kopyalama"
 
 msgid "Copy Using Panel 2"
-msgstr ""
+msgstr "Panel 2'yi Kullanarak Kopyalama"
 
 msgid "Copy Without Confirmation"
-msgstr ""
+msgstr "Onaylamadan Kopyala"
 
 msgid "Copy all shown &columns"
-msgstr ""
+msgstr "Gösterilen tüm &sütunları kopyala"
 
 msgid "Copy attributes"
-msgstr ""
+msgstr "Nitelikleri kopyala"
 
 msgid "Copy attributes (xattr)"
-msgstr ""
+msgstr "Nitelikleri kopyala (xattr)"
 
 msgid "Copy date/time"
-msgstr ""
+msgstr "Tarihi/saati kopyala"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -1180,184 +1188,184 @@ msgid "Copy file(s)"
 msgstr "Dosya(ları) Kopyala"
 
 msgid "Copy filename to clipboard"
-msgstr ""
+msgstr "Dosya adını panoya kopyala"
 
 msgid "Copy full file path to clipboard"
-msgstr ""
+msgstr "Tam dosya yolunu panoya kopyala"
 
 msgid "Copy full names to clipboard"
-msgstr ""
+msgstr "Tam adları panoya kopyala"
 
 msgid "Copy full path to clipboard"
-msgstr ""
+msgstr "Tam yolu panoya kopyala"
 
 msgid "Copy marked names"
-msgstr ""
+msgstr "İşaretli adları kopyala"
 
 msgid "Copy names to clipboard"
-msgstr ""
+msgstr "Adları panoya kopyala"
 
 msgid "Copy ownership"
-msgstr ""
+msgstr "Sahipliği kopyala"
 
 msgid "Copy selected %d files?"
-msgstr ""
+msgstr "Seçilen %d dosya kopyalansın mı?"
 
 msgid "Copy selected %s?"
-msgstr ""
+msgstr "Seçilen %s kopyalansın mı?"
 
 msgid "Copy selected files"
-msgstr ""
+msgstr "Seçilen dosyaları kopyala"
 
 msgid "Copy tab to other panel"
-msgstr ""
+msgstr "Sekmeyi diğer panele kopyala"
 
 msgid "Copy to Left"
-msgstr ""
+msgstr "Sola Kopyala"
 
 msgid "Copy to Right"
-msgstr ""
+msgstr "Sağa Kopyala"
 
 msgid "Copy without confirmation"
-msgstr ""
+msgstr "Onaylamadan kopyala"
 
 msgid "Copy/Move Buffer Size:"
-msgstr ""
+msgstr "Arabellek Boyutunu Kopyala/Taşı:"
 
 msgid "Copy/Move/Create link/symlink"
-msgstr ""
+msgstr "Kopyala/Taşı/Bağlantı/sembolik bağlantı oluştur"
 
 msgid "CopyByPanel 1"
-msgstr ""
+msgstr "CopyByPanel 1"
 
 msgid "CopyByPanel 2"
-msgstr ""
+msgstr "CopyByPanel 2"
 
 msgid "CopyDetails"
-msgstr ""
+msgstr "Ayrıntıları Kopyala"
 
 msgid "CopyDialog"
-msgstr ""
+msgstr "CopyDialog"
 
 msgid "CopyNames"
-msgstr ""
+msgstr "İsimleri Kopyala"
 
 msgid "CopyProgressCancel"
-msgstr ""
+msgstr "Kopyalamaİlerlemeİptal"
 
 msgid "CopyRightPanel"
-msgstr ""
+msgstr "Sağ Paneli Kopyala"
 
 msgid "CopyToClipboard"
-msgstr ""
+msgstr "Panoya Kopyala"
 
 msgid "Correct links"
-msgstr ""
+msgstr "Doğru bağlantılar"
 
 msgid "Could not create link for %s:\n%s"
-msgstr ""
+msgstr "%s için bağlantı oluşturulamadı:\n%s"
 
 msgid "Could not load file:\n%s"
-msgstr ""
+msgstr "Dosya yüklenemedi:\n%s"
 
 msgid "Could not read properties:\n%s"
-msgstr ""
+msgstr "Özellikler okunamadı:\n%s"
 
 msgid "Could not save file:\n%s"
-msgstr ""
+msgstr "Dosya kaydedilemedi:\n%s"
 
 msgid "Count"
-msgstr ""
+msgstr "Sayım"
 
 msgid "Count Directory Content"
-msgstr ""
+msgstr "Dizin İçeriğini Say"
 
 msgid "Counter Settings"
-msgstr ""
+msgstr "Sayaç Ayarları"
 
 #: src/atbcmder/ui/main_window.py:757
 msgid "Create &Hard Link..."
 msgstr "&Sabit bağlantı oluştur"
 
 msgid "Create Directory"
-msgstr ""
+msgstr "Dizin Oluştur"
 
 msgid "Create File Link"
-msgstr ""
+msgstr "Dosya Bağlantısı Oluştur"
 
 msgid "Create Hard Link"
-msgstr ""
+msgstr "Sabit Bağlantı Oluştur"
 
 #: src/atbcmder/ui/main_window.py:752
 msgid "Create Symbolic &Link..."
 msgstr "Simgesel bağlantı &Oluştur"
 
 msgid "Create Symbolic Link"
-msgstr ""
+msgstr "Sembolik Bağlantı Oluştur"
 
 msgid "Create a log file:"
-msgstr ""
+msgstr "Bir günlük dosyası oluşturun:"
 
 msgid "Create and Edit New File"
-msgstr ""
+msgstr "Yeni Dosya Oluşturun ve Düzenleyin"
 
 msgid "Create archive file:"
-msgstr ""
+msgstr "Arşiv dosyası oluştur:"
 
 msgid "Create directory"
-msgstr ""
+msgstr "Dizin oluştur"
 
 msgid "Create file link"
-msgstr ""
+msgstr "Dosya bağlantısı oluştur"
 
 msgid "Create hard link"
-msgstr ""
+msgstr "Sabit bağlantı oluştur"
 
 msgid "Create symbolic link"
-msgstr ""
+msgstr "Sembolik bağlantı oluştur"
 
 msgid "Create/Delete directories"
-msgstr ""
+msgstr "Dizin Oluştur/Sil"
 
 msgid "Created"
-msgstr ""
+msgstr "Oluşturuldu"
 
 msgid "Current directory"
-msgstr ""
+msgstr "Geçerli dizin"
 
 msgid "Custom Size..."
-msgstr ""
+msgstr "Özel Boyut..."
 
 msgid "Custom Size:"
-msgstr ""
+msgstr "Özel Boyut:"
 
 msgid "Custom columns configuration"
-msgstr ""
+msgstr "Özel sütun yapılandırması"
 
 #: src/atbcmder/ui/main_window.py:1441
 msgid "Cut"
 msgstr "Kes"
 
 msgid "Cut Selected to Clipboard"
-msgstr ""
+msgstr "Seçileni Panoya Kes"
 
 msgid "Cut Selection"
-msgstr ""
+msgstr "Kesim Seçimi"
 
 msgid "CutToClipboard"
-msgstr ""
+msgstr "Panoya Kes"
 
 msgid "DSX Plugin Configuration"
-msgstr ""
+msgstr "DSX Eklenti Yapılandırması"
 
 msgid "DSX Plugin Options"
-msgstr ""
+msgstr "DSX Eklenti Seçenekleri"
 
 msgid "DSX plugin config"
-msgstr ""
+msgstr "DSX eklenti yapılandırması"
 
 msgid "DSX plugin options"
-msgstr ""
+msgstr "DSX eklenti seçenekleri"
 
 #: src/atbcmder/ui/main_window.py:1484
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1365,28 +1373,28 @@ msgid "Date"
 msgstr "Tarih"
 
 msgid "Date/Time Format"
-msgstr ""
+msgstr "Tarih/Saat Formatı"
 
 msgid "Debug"
-msgstr ""
+msgstr "Hata ayıklama"
 
 msgid "Debug Mode"
-msgstr ""
+msgstr "Hata Ayıklama Modu"
 
 msgid "Default"
-msgstr ""
+msgstr "Varsayılan"
 
 msgid "Default Archive Format"
-msgstr ""
+msgstr "Varsayılan Arşiv Formatı"
 
 msgid "Default Font Size:"
-msgstr ""
+msgstr "Varsayılan Yazı Tipi Boyutu:"
 
 msgid "Default compression level:"
-msgstr ""
+msgstr "Varsayılan sıkıştırma düzeyi:"
 
 msgid "Default format:"
-msgstr ""
+msgstr "Varsayılan format:"
 
 #: src/atbcmder/ui/main_window.py:733
 #: src/atbcmder/ui/main_window.py:1434
@@ -1397,103 +1405,103 @@ msgid "Delete"
 msgstr "&Sil"
 
 msgid "Delete Connection"
-msgstr ""
+msgstr "Bağlantıyı Sil"
 
 msgid "Delete Files"
-msgstr ""
+msgstr "Dosyaları Sil"
 
 msgid "Delete Full Files List"
-msgstr ""
+msgstr "Tam Dosya Listesini Sil"
 
 msgid "Delete Progress"
-msgstr ""
+msgstr "İlerlemeyi Sil"
 
 msgid "Delete Selected Files List"
-msgstr ""
+msgstr "Seçilen Dosya Listesini Sil"
 
 msgid "Delete connection '%s'?"
-msgstr ""
+msgstr "'%s' bağlantısı silinsin mi?"
 
 msgid "Delete from Right"
-msgstr ""
+msgstr "Sağdan Sil"
 
 msgid "Delete selected connection"
-msgstr ""
+msgstr "Seçilen bağlantıyı sil"
 
 msgid "Delete selected files"
-msgstr ""
+msgstr "Seçilen dosyaları sil"
 
 msgid "Delete..."
-msgstr ""
+msgstr "Sil..."
 
 msgid "DeleteFullFilesList"
-msgstr ""
+msgstr "Tam Dosya Listesini Sil"
 
 msgid "DeleteSelectedFilesList"
-msgstr ""
+msgstr "Seçilen Dosya Listesini Sil"
 
 msgid "Describe files to find..."
-msgstr ""
+msgstr "Bulunacak dosyaları açıklayın..."
 
 msgid "Description"
-msgstr ""
+msgstr "Açıklama"
 
 msgid "Deselect All"
-msgstr ""
+msgstr "Tümünün Seçimini Kaldır"
 
 msgid "Deselect All Files"
-msgstr ""
+msgstr "Tüm Dosyaların Seçimini Kaldır"
 
 msgid "Deselect All with Current Extension"
-msgstr ""
+msgstr "Geçerli Uzantıya Sahip Tümünün Seçimini Kaldır"
 
 msgid "Deselect All with Current Name"
-msgstr ""
+msgstr "Geçerli Addaki Tümünün Seçimini Kaldır"
 
 msgid "Deselect Everything"
-msgstr ""
+msgstr "Her Şeyin Seçimini Kaldır"
 
 msgid "Deselect Group"
-msgstr ""
+msgstr "Grubun Seçimini Kaldır"
 
 msgid "Deselect Group (Wildcard)..."
-msgstr ""
+msgstr "Grubun Seçimini Kaldır (Joker Karakter)..."
 
 msgid "Deselect Group by Pattern"
-msgstr ""
+msgstr "Desene Göre Gruplandırma Seçimini Kaldır"
 
 msgid "Deselect Matching Extension"
-msgstr ""
+msgstr "Eşleşen Uzantının Seçimini Kaldır"
 
 msgid "Deselect Pattern"
-msgstr ""
+msgstr "Desen Seçimini Kaldır"
 
 msgid "Deselect all"
-msgstr ""
+msgstr "Tümünün seçimini kaldır"
 
 msgid "Deselected"
-msgstr ""
+msgstr "Seçim kaldırıldı"
 
 msgid "Details"
-msgstr ""
+msgstr "Ayrıntılar"
 
 msgid "Detected system language: %s"
-msgstr ""
+msgstr "Algılanan sistem dili: %s"
 
 msgid "Differ"
-msgstr ""
+msgstr "Farklı"
 
 msgid "Difference %d of %d"
 msgstr "Fark %d / %d"
 
 msgid "Digits:"
-msgstr ""
+msgstr "Rakamlar:"
 
 msgid "Dir/File Conflict"
-msgstr ""
+msgstr "Dizin/Dosya Çakışması"
 
 msgid "Directories"
-msgstr ""
+msgstr "Dizinler"
 
 #: src/atbcmder/ui/multi_rename.py:38
 #: src/atbcmder/ui/multi_rename.py:313
@@ -1510,124 +1518,124 @@ msgid "Directory Hotlist"
 msgstr "Önemli Liste Dizini"
 
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr ""
+msgstr "Dizin Hotlist (sürükle ve bırak yöntemiyle yeniden sıralayın)"
 
 msgid "Directory hotlist configuration"
-msgstr ""
+msgstr "Dizin etkin listesi yapılandırması"
 
 msgid "DirectoryHotlist"
-msgstr ""
+msgstr "Dizin Hotlist'i"
 
 msgid "DirectoryHotlistAdd"
-msgstr ""
+msgstr "DizinHotlistEkle"
 
 msgid "DirectoryHotlistConfigure"
-msgstr ""
+msgstr "DizinHotlistYapılandır"
 
 msgid "DirectoryHotlistExpandAll"
-msgstr ""
+msgstr "DizinHotlistExpandAll"
 
 msgid "DirectoryHotlistInsert"
-msgstr ""
+msgstr "DizinHotlistEkle"
 
 msgid "DirectoryHotlistRefresh"
-msgstr ""
+msgstr "DizinHotlistYenile"
 
 msgid "DirectoryHotlistSortBy"
-msgstr ""
+msgstr "DizinHotlistSıralama Ölçütü"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Bağlantıyı kes"
 
 msgid "Disconnect FTP"
-msgstr ""
+msgstr "FTP bağlantısını kes"
 
 msgid "Disconnect Google Drive"
-msgstr ""
+msgstr "Google Drive'ın bağlantısını kesin"
 
 msgid "Disconnect SFTP"
-msgstr ""
+msgstr "SFTP'nin bağlantısını kesin"
 
 msgid "Disconnect Samba"
-msgstr ""
+msgstr "Samba'nın bağlantısını kes"
 
 msgid "Disconnect WebDAV"
-msgstr ""
+msgstr "WebDAV'ın bağlantısını kesin"
 
 msgid "Disconnect from FTP Server"
-msgstr ""
+msgstr "FTP Sunucusuyla Bağlantıyı Kes"
 
 msgid "Disconnect from Google Drive"
-msgstr ""
+msgstr "Google Drive'la bağlantıyı kes"
 
 msgid "Disconnect from Network Drive"
-msgstr ""
+msgstr "Ağ Sürücüsünden Bağlantıyı Kes"
 
 msgid "Disconnect from SFTP Server"
-msgstr ""
+msgstr "SFTP Sunucusuyla Bağlantıyı Kes"
 
 msgid "Disconnect from Samba Share"
-msgstr ""
+msgstr "Samba Paylaşımından Bağlantıyı Kes"
 
 msgid "Disconnect from WebDAV"
-msgstr ""
+msgstr "WebDAV bağlantısını kes"
 
 msgid "Disk Benchmark"
-msgstr ""
+msgstr "Disk Karşılaştırması"
 
 msgid "Disk Operation"
-msgstr ""
+msgstr "Disk Operasyonu"
 
 msgid "Disk benchmark"
-msgstr ""
+msgstr "Disk karşılaştırması"
 
 msgid "Disk images"
-msgstr ""
+msgstr "Disk görüntüleri"
 
 msgid "DiskOperation"
-msgstr ""
+msgstr "Diskİşlemi"
 
 msgid "Do Any Cm Command"
-msgstr ""
+msgstr "Herhangi Bir Cm Komutunu Yapın"
 
 msgid "Do you really want to delete log file (%s)?"
-msgstr ""
+msgstr "Günlük dosyasını (%s) gerçekten silmek istiyor musunuz?"
 
 msgid "Documents"
-msgstr ""
+msgstr "Belgeler"
 
 msgid "Double-click action:"
-msgstr ""
+msgstr "Çift tıklama eylemi:"
 
 msgid "Download Files"
-msgstr ""
+msgstr "Dosyaları İndir"
 
 msgid "DownloadFiles"
-msgstr ""
+msgstr "Dosyaları İndir"
 
 msgid "Drop readonly flag"
-msgstr ""
+msgstr "Salt okunur bayrağını bırak"
 
 msgid "Dual View"
-msgstr ""
+msgstr "Çift Görünüm"
 
 msgid "Duplicate Current Tab"
-msgstr ""
+msgstr "Geçerli Sekmeyi Çoğalt"
 
 msgid "Duplicate selected connection"
-msgstr ""
+msgstr "Seçilen bağlantıyı kopyala"
 
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Sekmeyi kopyala"
 
 msgid "ETA: %s"
-msgstr ""
+msgstr "Tahmini varış tarihi: %s"
 
 msgid "ETA: --"
-msgstr ""
+msgstr "Tahmini varış tarihi: --"
 
 msgid "ETA: N/A"
-msgstr ""
+msgstr "Tahmini varış tarihi: Yok"
 
 #: src/atbcmder/ui/main_window.py:713
 #: src/atbcmder/ui/options/page_hotkeys.py:90
@@ -1635,185 +1643,185 @@ msgid "Edit"
 msgstr "Düzenle"
 
 msgid "Edit - %s"
-msgstr ""
+msgstr "Düzenle - %s"
 
 msgid "Edit - %s*"
-msgstr ""
+msgstr "Düzenle - %s*"
 
 msgid "Edit Comment"
 msgstr "Yorumu Düzenle"
 
 msgid "Edit File"
-msgstr ""
+msgstr "Dosyayı Düzenle"
 
 msgid "Edit Find"
-msgstr ""
+msgstr "Bulmayı Düzenle"
 
 msgid "Edit Find Next"
-msgstr ""
+msgstr "Sonrakini Bul'u Düzenle"
 
 msgid "Edit Find Previous"
-msgstr ""
+msgstr "Düzenle Öncekini Bul"
 
 msgid "Edit Hotkey"
-msgstr ""
+msgstr "Kısayol Tuşunu Düzenle"
 
 msgid "Edit Script"
-msgstr ""
+msgstr "Komut Dosyasını Düzenle"
 
 msgid "Edit Select All"
-msgstr ""
+msgstr "Düzenle Tümünü Seç"
 
 msgid "Edit as Plain Text"
-msgstr ""
+msgstr "Düz Metin Olarak Düzenle"
 
 msgid "Edit file"
-msgstr ""
+msgstr "Dosyayı düzenle"
 
 msgid "Edit script"
-msgstr ""
+msgstr "Komut dosyasını düzenle"
 
 msgid "Edit..."
-msgstr ""
+msgstr "Düzenle..."
 
 msgid "EditCopy"
-msgstr ""
+msgstr "DüzenleKopyala"
 
 msgid "EditCut"
-msgstr ""
+msgstr "DüzenleKes"
 
 msgid "EditNew"
-msgstr ""
+msgstr "DüzenleYeni"
 
 msgid "EditPaste"
-msgstr ""
+msgstr "DüzenleYapıştır"
 
 msgid "EditPlainText"
-msgstr ""
+msgstr "Düz Metni Düzenle"
 
 msgid "EditRedo"
-msgstr ""
+msgstr "DüzenleYeniden Yap"
 
 msgid "EditUndo"
-msgstr ""
+msgstr "DüzenleGeri Al"
 
 #: src/atbcmder/ui/options/page_editor.py:16
 msgid "Editor"
 msgstr "Araç Düzenleyicisi"
 
 msgid "Editor configuration"
-msgstr ""
+msgstr "Düzenleyici yapılandırması"
 
 msgid "Eject"
-msgstr ""
+msgstr "Çıkar"
 
 msgid "Eject Disk"
-msgstr ""
+msgstr "Diski Çıkar"
 
 msgid "Eject Media"
-msgstr ""
+msgstr "Medyayı Çıkar"
 
 msgid "EjectDisk"
-msgstr ""
+msgstr "Diski Çıkar"
 
 msgid "Enable AI fallback"
-msgstr ""
+msgstr "AI geri dönüşünü etkinleştir"
 
 msgid "Enable Maximize Window"
-msgstr ""
+msgstr "Pencereyi Büyüt'ü Etkinleştir"
 
 msgid "Enable Minimize Window"
-msgstr ""
+msgstr "Pencereyi Küçült'ü Etkinleştir"
 
 msgid "Enable Restore Window"
-msgstr ""
+msgstr "Geri Yükleme Penceresini Etkinleştir"
 
 msgid "Enable Semantic Filter"
-msgstr ""
+msgstr "Anlamsal Filtreyi Etkinleştir"
 
 msgid "Enable command templates"
-msgstr ""
+msgstr "Komut şablonlarını etkinleştir"
 
 msgid "Enable size-based log rotation"
-msgstr ""
+msgstr "Boyuta dayalı günlük döndürmeyi etkinleştir"
 
 msgid "EnableMaximizeWindow"
-msgstr ""
+msgstr "EnableMaximizeWindow'u Etkinleştir"
 
 msgid "EnableMinimizeWindow"
-msgstr ""
+msgstr "Pencereyi Küçült'ü Etkinleştir"
 
 msgid "EnableRestoreWindow"
-msgstr ""
+msgstr "RestorePencereyi Etkinleştir"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Etkin"
 
 msgid "Encrypt archive header"
-msgstr ""
+msgstr "Arşiv başlığını şifrele"
 
 msgid "Ending (last character before a typed dot . must match)"
-msgstr ""
+msgstr "Bitiş (yazılan noktadan önceki son karakter eşleşmelidir)"
 
 msgid "Enter Spotlight query:"
-msgstr ""
+msgstr "Spotlight sorgusunu girin:"
 
 msgid "Enter filename:"
-msgstr ""
+msgstr "Dosya adını girin:"
 
 msgid "Enter folder name:"
-msgstr ""
+msgstr "Klasör adını girin:"
 
 msgid "Enter name for tab set:"
 msgstr "Sekme grubu için ad girin:"
 
 msgid "Enter name of new file:"
-msgstr ""
+msgstr "Yeni dosyanın adını girin:"
 
 msgid "Enter new tab name:"
-msgstr ""
+msgstr "Yeni sekme adını girin:"
 
 msgid "Enter shell command here..."
-msgstr ""
+msgstr "Kabuk komutunu buraya girin..."
 
 msgid "Enter wildcard pattern (e.g. *.txt):"
-msgstr ""
+msgstr "Joker karakter desenini girin (ör. *.txt):"
 
 msgid "Equal"
-msgstr ""
+msgstr "Eşit"
 
 msgid "Error"
-msgstr ""
+msgstr "Hata"
 
 msgid "Error Applying Permissions"
-msgstr ""
+msgstr "İzinler Uygulamada Hata"
 
 msgid "Error Creating %s"
-msgstr ""
+msgstr "%s oluşturulurken hata oluştu"
 
 msgid "Error Reading File"
-msgstr ""
+msgstr "Dosya Okuma Hatası"
 
 msgid "Error Running Command"
-msgstr ""
+msgstr "Komut Çalıştırma Hatası"
 
 msgid "Error Saving File"
-msgstr ""
+msgstr "Dosya Kaydedilirken Hata Oluştu"
 
 msgid "Exact name match"
-msgstr ""
+msgstr "Tam ad eşleşmesi"
 
 msgid "Exchange Panels"
-msgstr ""
+msgstr "Değişim Panelleri"
 
 msgid "Exchange left/right panels"
-msgstr ""
+msgstr "Sol/sağ panelleri değiştirin"
 
 msgid "Exclude empty directories"
-msgstr ""
+msgstr "Boş dizinleri hariç tut"
 
 msgid "Executable files"
-msgstr ""
+msgstr "Yürütülebilir dosyalar"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -1825,19 +1833,19 @@ msgid "Execute"
 msgstr "Yürüt"
 
 msgid "Execute DOS Command"
-msgstr ""
+msgstr "DOS Komutunu Çalıştır"
 
 msgid "Execute Shell Command"
-msgstr ""
+msgstr "Kabuk Komutunu Yürüt"
 
 msgid "Execute shell command"
-msgstr ""
+msgstr "Kabuk komutunu çalıştır"
 
 msgid "ExecuteDOSCommand"
-msgstr ""
+msgstr "DOSKomutunu Çalıştır"
 
 msgid "Executed"
-msgstr ""
+msgstr "Yürütüldü"
 
 #: src/atbcmder/ui/main_window.py:830
 #: src/atbcmder/ui/options/page_hotkeys.py:107
@@ -1845,37 +1853,37 @@ msgid "Exit"
 msgstr "Çıkış F10"
 
 msgid "Exit Application"
-msgstr ""
+msgstr "Uygulamadan Çık"
 
 msgid "Exit Application Gracefully"
-msgstr ""
+msgstr "Uygulamadan Zarif Bir Şekilde Çıkın"
 
 msgid "Exit Viewer"
-msgstr ""
+msgstr "Görüntüleyiciden Çık"
 
 msgid "Exit application"
-msgstr ""
+msgstr "Uygulamadan çık"
 
 msgid "ExitGracefully"
-msgstr ""
+msgstr "Zarif bir şekilde çıkın"
 
 msgid "Expand All Directories"
-msgstr ""
+msgstr "Tüm Dizinleri Genişlet"
 
 msgid "Expand All in Directory Hotlist"
-msgstr ""
+msgstr "Dizin Erişim Listesindekilerin Tümünü Genişlet"
 
 msgid "Expand Tag"
-msgstr ""
+msgstr "Etiketi Genişlet"
 
 msgid "ExpandAll"
-msgstr ""
+msgstr "Tümünü Genişlet"
 
 msgid "Export Configuration"
-msgstr ""
+msgstr "Yapılandırmayı Dışa Aktar"
 
 msgid "Export configuration to file"
-msgstr ""
+msgstr "Yapılandırmayı dosyaya aktar"
 
 #: src/atbcmder/core/fs_model.py:65
 msgid "Ext"
@@ -1886,94 +1894,94 @@ msgid "Extension"
 msgstr "Uzantı"
 
 msgid "Extension Template:"
-msgstr ""
+msgstr "Uzantı Şablonu:"
 
 msgid "External Archive Programs"
-msgstr ""
+msgstr "Harici Arşiv Programları"
 
 msgid "External Editor"
-msgstr ""
+msgstr "Harici Düzenleyici"
 
 msgid "External Viewer"
-msgstr ""
+msgstr "Harici Görüntüleyici"
 
 msgid "External command"
-msgstr ""
+msgstr "Harici komut"
 
 msgid "External command line execution"
-msgstr ""
+msgstr "Harici komut satırı yürütme"
 
 msgid "Extract Files"
-msgstr ""
+msgstr "Dosyaları Çıkart"
 
 msgid "Extract Files from Archive"
-msgstr ""
+msgstr "Arşivden Dosya Çıkarma"
 
 msgid "Extract files from archive"
-msgstr ""
+msgstr "Dosyaları arşivden çıkarın"
 
 msgid "Extract here..."
-msgstr ""
+msgstr "Buradan çıkartın..."
 
 msgid "Extract to directory:"
-msgstr ""
+msgstr "Dizine çıkart:"
 
 msgid "ExtractFilesFromArchive"
-msgstr ""
+msgstr "Dosyaları Arşivden Çıkart"
 
 msgid "Extracting archive..."
-msgstr ""
+msgstr "Arşiv çıkarılıyor..."
 
 msgid "Extraction completed successfully."
-msgstr ""
+msgstr "Çıkarma başarıyla tamamlandı."
 
 msgid "F&avorites"
-msgstr ""
+msgstr "Favoriler"
 
 msgid "F10 Exit"
-msgstr ""
+msgstr "F10 Çıkışı"
 
 msgid "F3 View"
-msgstr ""
+msgstr "F3 Görünümü"
 
 msgid "F4 Edit"
-msgstr ""
+msgstr "F4 Düzenle"
 
 msgid "F5 Copy"
-msgstr ""
+msgstr "F5 Kopyala"
 
 msgid "F6 Move"
-msgstr ""
+msgstr "F6 Taşı"
 
 msgid "F7 Mkdir"
-msgstr ""
+msgstr "F7 Mkdir"
 
 msgid "F8 Delete"
-msgstr ""
+msgstr "F8 Sil"
 
 msgid "F9 Refresh"
-msgstr ""
+msgstr "F9 Yenile"
 
 msgid "Failed"
-msgstr ""
+msgstr "Başarısız"
 
 msgid "Failed to export configuration: {0}"
-msgstr ""
+msgstr "Yapılandırma dışa aktarılamadı: {0}"
 
 msgid "Failed to import configuration: {0}"
-msgstr ""
+msgstr "Yapılandırma içe aktarılamadı: {0}"
 
 msgid "Failed: %s"
-msgstr ""
+msgstr "Başarısız: %s"
 
 msgid "Fast"
-msgstr ""
+msgstr "Hızlı"
 
 msgid "Favorite Tabs"
-msgstr ""
+msgstr "Favori Sekmeler"
 
 msgid "Favorites configuration"
-msgstr ""
+msgstr "Sık kullanılanlar yapılandırması"
 
 #: src/atbcmder/ui/main_window.py:706
 #: src/atbcmder/ui/main_window.py:1508
@@ -1984,146 +1992,146 @@ msgid "File '%s' not found in opposite panel."
 msgstr "'%s' dosyası karşı panelde bulunamadı."
 
 msgid "File Associations"
-msgstr ""
+msgstr "Dosya İlişkilendirmeleri"
 
 msgid "File Attributes"
-msgstr ""
+msgstr "Dosya Nitelikleri"
 
 msgid "File Conflict"
-msgstr ""
+msgstr "Dosya Çakışması"
 
 msgid "File Exit"
-msgstr ""
+msgstr "Dosya Çıkışı"
 
 msgid "File Lists"
-msgstr ""
+msgstr "Dosya Listeleri"
 
 msgid "File Name Template:"
-msgstr ""
+msgstr "Dosya Adı Şablonu:"
 
 msgid "File Operations Configuration"
-msgstr ""
+msgstr "Dosya İşlemleri Yapılandırması"
 
 msgid "File Ops"
-msgstr ""
+msgstr "Dosya İşlemleri"
 
 msgid "File Panel"
-msgstr ""
+msgstr "Dosya Paneli"
 
 msgid "File Properties"
-msgstr ""
+msgstr "Dosya Özellikleri"
 
 msgid "File Properties / Attributes"
 msgstr "Dosya Özellikleri / Öznitelikler"
 
 msgid "File Save"
-msgstr ""
+msgstr "Dosya Kaydetme"
 
 msgid "File Views"
-msgstr ""
+msgstr "Dosya Görünümleri"
 
 msgid "File already exists: %s"
-msgstr ""
+msgstr "Dosya zaten mevcut: %s"
 
 msgid "File association"
-msgstr ""
+msgstr "Dosya ilişkilendirmesi"
 
 msgid "File associations"
-msgstr ""
+msgstr "Dosya ilişkilendirmeleri"
 
 msgid "File names pattern:"
-msgstr ""
+msgstr "Dosya adları modeli:"
 
 #: src/atbcmder/ui/options/page_log.py:146
 msgid "File operation log file"
 msgstr "Günlük dosyası İşlemi"
 
 msgid "File operations settings"
-msgstr ""
+msgstr "Dosya işlemleri ayarları"
 
 msgid "File size:"
-msgstr ""
+msgstr "Dosya boyutu:"
 
 msgid "File system plugins"
-msgstr ""
+msgstr "Dosya sistemi eklentileri"
 
 msgid "FileAssoc"
-msgstr ""
+msgstr "DosyaAssoc"
 
 msgid "FileInfo"
-msgstr ""
+msgstr "Dosya Bilgileri"
 
 msgid "Filename style:"
-msgstr ""
+msgstr "Dosya adı stili:"
 
 msgid "FilenameList"
-msgstr ""
+msgstr "Dosya Adı Listesi"
 
 msgid "Files"
-msgstr ""
+msgstr "Dosyalar"
 
 msgid "Files and Directories"
-msgstr ""
+msgstr "Dosyalar ve Dizinler"
 
 msgid "Files are identical"
 msgstr "Dosyalar aynı"
 
 msgid "Files first"
-msgstr ""
+msgstr "Önce dosyalar"
 
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
-msgstr ""
+msgstr "Dosyalar: %d, Dizinler: %d, Boyut: %s (%d bayt)"
 
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr ""
+msgstr "Dosyalar: %d, Dizinler: %d, Boyut: ??? (???)"
 
 msgid "Filter & Verification"
-msgstr ""
+msgstr "Filtreleme ve Doğrulama"
 
 msgid "Filter Files by Date"
-msgstr ""
+msgstr "Dosyaları Tarihe Göre Filtrele"
 
 msgid "Filter Files by Extension"
-msgstr ""
+msgstr "Dosyaları Uzantıya Göre Filtrele"
 
 msgid "Filter Files by Name"
-msgstr ""
+msgstr "Dosyaları Ada Göre Filtrele"
 
 msgid "Filter Files by Pattern"
-msgstr ""
+msgstr "Dosyaları Desene Göre Filtrele"
 
 msgid "Filter cleared"
-msgstr ""
+msgstr "Filtre temizlendi"
 
 msgid "Filter commands..."
 msgstr "Komutları filtrele..."
 
 msgid "Filter icons by name…"
-msgstr ""
+msgstr "Simgeleri ada göre filtreleyin…"
 
 msgid "FilterByDate"
-msgstr ""
+msgstr "Tarihe Göre Filtrele"
 
 msgid "FilterByExt"
-msgstr ""
+msgstr "FiltrelemeByExt"
 
 msgid "FilterByName"
-msgstr ""
+msgstr "Ada Göre Filtrele"
 
 msgid "FilterByPattern"
-msgstr ""
+msgstr "Desene Göre Filtrele"
 
 msgid "FilterClear"
-msgstr ""
+msgstr "FiltreTemizle"
 
 msgid "Find"
-msgstr ""
+msgstr "Bul"
 
 msgid "Find & Replace"
-msgstr ""
+msgstr "Bul ve Değiştir"
 
 msgid "Find Duplicate Files"
-msgstr ""
+msgstr "Yinelenen Dosyaları Bul"
 
 #: src/atbcmder/ui/search_dlg.py:120
 #: src/atbcmder/ui/search_dlg.py:321
@@ -2140,100 +2148,102 @@ msgid "Find Next"
 msgstr "Sonrakini Bul"
 
 msgid "Find Prev"
-msgstr ""
+msgstr "Öncekini Bul"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Öncekini Bul"
 
 msgid "Find text inside files..."
-msgstr ""
+msgstr "Dosyaların içindeki metni bulun..."
 
 msgid "Find text..."
-msgstr ""
+msgstr "Metin bul..."
 
 msgid "Find word at cursor"
-msgstr ""
+msgstr "İmlecin bulunduğu kelimeyi bul"
 
 msgid "Find:"
-msgstr ""
+msgstr "Bul:"
 
 msgid "FindDupes"
-msgstr ""
+msgstr "Çiftleri Bul"
 
 msgid "First"
-msgstr ""
+msgstr "İlk"
 
 msgid "First Difference"
-msgstr ""
+msgstr "Birinci Fark"
 
 msgid "First letter uppercase"
-msgstr ""
+msgstr "İlk harf büyük"
 
 msgid "First split file must end with .001 extension."
-msgstr ""
+msgstr "İlk bölünmüş dosya .001 uzantısıyla bitmelidir."
 
 msgid "Fit"
 msgstr "Sığdır"
 
 msgid "Fit height"
-msgstr ""
+msgstr "Uygun yükseklik"
 
 msgid "Fit width"
-msgstr ""
+msgstr "Genişliğe sığdır"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Sabit"
 
 msgid "Flat View Selection"
-msgstr ""
+msgstr "Düz Görünüm Seçimi"
 
 msgid "Flat buttons"
-msgstr ""
+msgstr "Düz düğmeler"
 
 msgid "Flat view"
-msgstr ""
+msgstr "Düz görünüm"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
+"Düz görünüm %d dosyada kesildi - kapsamı daraltın veya ayarlarda"
+" soft_cap'ı artırın"
 
 msgid "Focus Command Line"
-msgstr ""
+msgstr "Odak Komut Satırı"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "Odak Ağacı Görünümü"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "Komut satırına odaklan"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "En Güvenli Öğeye Odaklanın"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "En güvenlisine odaklanın"
 
 msgid "Folder"
-msgstr ""
+msgstr "Klasör"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "Klasör sekmeleri"
 
 msgid "Folder sort mode:"
-msgstr ""
+msgstr "Klasör sıralama modu:"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Önce klasörler"
 
 msgid "Follow links"
-msgstr ""
+msgstr "Bağlantıları takip edin"
 
 msgid "Follow links (tri-state)"
-msgstr ""
+msgstr "Bağlantıları takip edin (üç durumlu)"
 
 msgid "Font size:"
-msgstr ""
+msgstr "Yazı tipi boyutu:"
 
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
@@ -2245,33 +2255,35 @@ msgid "Fonts"
 msgstr "Yazı tipleri"
 
 msgid "Fonts configuration"
-msgstr ""
+msgstr "Yazı tipi yapılandırması"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
 msgstr ""
+"Format Python strftime kalıplarını kullanır: %Y=yıl, %m=ay, %d=g"
+"ün, %H=saat, %M=dakika, %S=saniye"
 
 msgid "Found %d item(s)..."
-msgstr ""
+msgstr "%d öğe bulundu..."
 
 msgid "Full"
-msgstr ""
+msgstr "Tam"
 
 msgid "Full Path:"
-msgstr ""
+msgstr "Tam Yol:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Tam ekran"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "Açık durumda etkin liste ağacını tamamen genişlet"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "GUI Ayarları"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "GUIAyarları"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2286,103 +2298,103 @@ msgid "General"
 msgstr "Genel"
 
 msgid "General Layout"
-msgstr ""
+msgstr "Genel Düzen"
 
 msgid "General Plugin Settings"
-msgstr ""
+msgstr "Genel Eklenti Ayarları"
 
 msgid "Go To File"
-msgstr ""
+msgstr "Dosyaya Git"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Bir Dizinde Yukarı Git"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "İlk Öğeye Git"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "Ana Dizine Git"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "Son Öğeye Git"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "Sonraki Drive'a git"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "Sonraki Alana Git"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "Sonraki Dosyaya Git"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "Sonraki Öğeye Git"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "Sonraki Seçilen Öğeye Git"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "Sonraki Sekmeye Git"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "Sonraki Sekmeye Git (Ctrl)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "Ana Dizine Git"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "Önceki Drive'a git"
 
 msgid "Go to Previous Field"
-msgstr ""
+msgstr "Önceki Alana Git"
 
 msgid "Go to Previous File"
-msgstr ""
+msgstr "Önceki Dosyaya Git"
 
 msgid "Go to Previous Item"
-msgstr ""
+msgstr "Önceki Öğeye Git"
 
 msgid "Go to Previous Tab"
-msgstr ""
+msgstr "Önceki Sekmeye Git"
 
 msgid "Go to Previous Tab (Ctrl)"
-msgstr ""
+msgstr "Önceki Sekmeye Git (Ctrl)"
 
 msgid "Go to Root Directory"
-msgstr ""
+msgstr "Kök Dizine Git"
 
 msgid "Go to first file"
-msgstr ""
+msgstr "İlk dosyaya git"
 
 msgid "Go to home directory"
-msgstr ""
+msgstr "Ana dizine git"
 
 msgid "Go to last file"
-msgstr ""
+msgstr "Son dosyaya git"
 
 msgid "Go to next drive"
-msgstr ""
+msgstr "Sonraki sürücüye git"
 
 msgid "Go to next file"
-msgstr ""
+msgstr "Sonraki dosyaya git"
 
 msgid "Go to parent directory"
-msgstr ""
+msgstr "Ana dizine git"
 
 msgid "Go to previous drive"
-msgstr ""
+msgstr "Önceki sürücüye git"
 
 msgid "Go to previous file"
-msgstr ""
+msgstr "Önceki dosyaya git"
 
 msgid "Go to root directory"
-msgstr ""
+msgstr "Kök dizine git"
 
 msgid "GotoNextFile"
-msgstr ""
+msgstr "SonrakiDosyaya Git"
 
 msgid "GotoPrevFile"
-msgstr ""
+msgstr "ÖncekiDosyaya Git"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2391,95 +2403,95 @@ msgid "Group"
 msgstr "Grup"
 
 msgid "GroupRename"
-msgstr ""
+msgstr "GrupYeniden Adlandır"
 
 msgid "Grouping applied"
-msgstr ""
+msgstr "Gruplandırma uygulandı"
 
 msgid "Grouping cleared"
-msgstr ""
+msgstr "Gruplandırma temizlendi"
 
 msgid "Hard Link"
-msgstr ""
+msgstr "Sabit Bağlantı"
 
 msgid "Hash Algorithm:"
-msgstr ""
+msgstr "Hash Algoritması:"
 
 msgid "Hashing cancelled."
-msgstr ""
+msgstr "Hashing iptal edildi."
 
 msgid "Hashing completed."
-msgstr ""
+msgstr "Hashing tamamlandı."
 
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Hashing: %s"
 
 msgid "Help"
-msgstr ""
+msgstr "Yardım"
 
 msgid "Help Contents"
-msgstr ""
+msgstr "Yardım İçeriği"
 
 msgid "Help Index"
-msgstr ""
+msgstr "Yardım Dizini"
 
 msgid "Help contents"
-msgstr ""
+msgstr "Yardım içeriği"
 
 msgid "Help index"
-msgstr ""
+msgstr "Yardım dizini"
 
 msgid "Help — ATBCmder"
-msgstr ""
+msgstr "Yardım – ATBCmder"
 
 msgid "Hex View"
-msgstr ""
+msgstr "Onaltılı Görünüm"
 
 msgid "Hide filter panel when not focused"
-msgstr ""
+msgstr "Odaklanılmadığında filtre panelini gizle"
 
 msgid "Hide matching items"
-msgstr ""
+msgstr "Eşleşen öğeleri gizle"
 
 msgid "History next"
-msgstr ""
+msgstr "Sonraki geçmiş"
 
 msgid "History prev"
-msgstr ""
+msgstr "Geçmiş"
 
 msgid "Horizontal File Panels"
-msgstr ""
+msgstr "Yatay Dosya Panelleri"
 
 msgid "Host is required."
-msgstr ""
+msgstr "Ana makine gerekli."
 
 msgid "Host:"
-msgstr ""
+msgstr "Ev sahibi:"
 
 msgid "Hotkey Context:"
-msgstr ""
+msgstr "Kısayol Tuşu İçeriği:"
 
 msgid "Hotkey configuration"
-msgstr ""
+msgstr "Kısayol tuşu yapılandırması"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
 msgstr "Kısayol tuşları"
 
 msgid "ICoConfig"
-msgstr ""
+msgstr "ICoYapılandırması"
 
 msgid "Icon Configuration"
-msgstr ""
+msgstr "Simge Yapılandırması"
 
 msgid "Icon size:"
-msgstr ""
+msgstr "Simge boyutu:"
 
 msgid "Icon:"
-msgstr ""
+msgstr "Simge:"
 
 msgid "Icons configuration"
-msgstr ""
+msgstr "Simge yapılandırması"
 
 msgid "Ignore &blank lines"
 msgstr "Boş satırları yoksay (&B)"
@@ -2491,123 +2503,125 @@ msgid "Ignore &whitespace"
 msgstr "Boşlukları yoksay (&W)"
 
 msgid "Ignore date"
-msgstr ""
+msgstr "Tarihi yoksay"
 
 msgid "Image Center"
-msgstr ""
+msgstr "Görüntü Merkezi"
 
 msgid "Image View — %s"
 msgstr "Resim Görünümü — %s"
 
 msgid "Image Viewing"
-msgstr ""
+msgstr "Resim Görüntüleme"
 
 msgid "Images"
-msgstr ""
+msgstr "Görseller"
 
 msgid "Import Configuration"
-msgstr ""
+msgstr "Yapılandırmayı İçe Aktar"
 
 msgid "Import configuration from file"
-msgstr ""
+msgstr "Yapılandırmayı dosyadan içe aktar"
 
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
 msgstr ""
+"İçe aktarma, tüm geçerli ayarları seçilen dosyanın içeriğiyle de"
+"ğiştirecektir. Devam etmek?"
 
 msgid "Include date in log filename"
-msgstr ""
+msgstr "Günlük dosya adına tarih ekle"
 
 msgid "Index"
-msgstr ""
+msgstr "Dizin"
 
 msgid "Initializing..."
-msgstr ""
+msgstr "Başlatılıyor..."
 
 msgid "Input File:"
-msgstr ""
+msgstr "Giriş Dosyası:"
 
 msgid "Insensitive"
-msgstr ""
+msgstr "Duyarsız"
 
 msgid "Insert File Entry"
-msgstr ""
+msgstr "Dosya Girişi Ekle"
 
 msgid "Insert into Directory Hotlist"
-msgstr ""
+msgstr "Dizin Erişim Listesine Ekle"
 
 msgid "InsertFileEntry"
-msgstr ""
+msgstr "Dosya Girişini Ekle"
 
 msgid "Inspired by ATBCmder / Total Commander."
-msgstr ""
+msgstr "ATBCmder / Total Commander'dan ilham alındı."
 
 msgid "Install"
-msgstr ""
+msgstr "Yükle"
 
 msgid "Install Application/Plugin"
-msgstr ""
+msgstr "Uygulamayı/Eklentiyi Yükle"
 
 msgid "Install DSX Plugin"
-msgstr ""
+msgstr "DSX Eklentisini Yükleyin"
 
 msgid "Install DSX plugin"
-msgstr ""
+msgstr "DSX eklentisini yükleyin"
 
 msgid "InstallDSXPlugin"
-msgstr ""
+msgstr "DSX Eklentisini Yükleyin"
 
 msgid "Internal Editor"
-msgstr ""
+msgstr "Dahili Editör"
 
 msgid "Internal Viewer"
-msgstr ""
+msgstr "Dahili Görüntüleyici"
 
 msgid "Internal command"
-msgstr ""
+msgstr "Dahili komut"
 
 msgid "InternalViewer"
-msgstr ""
+msgstr "Dahili Görüntüleyici"
 
 msgid "Invert Selection"
-msgstr ""
+msgstr "Seçimi Ters Çevir"
 
 msgid "Invert selection"
-msgstr ""
+msgstr "Seçimi tersine çevir"
 
 msgid "Inverted"
-msgstr ""
+msgstr "Ters çevrilmiş"
 
 msgid "Invoke Editor"
-msgstr ""
+msgstr "Düzenleyiciyi Çağır"
 
 msgid "Items"
-msgstr ""
+msgstr "Öğeler"
 
 msgid "Keep saving setting modifications for next session"
-msgstr ""
+msgstr "Sonraki oturum için ayar değişikliklerini kaydetmeye devam edin"
 
 msgid "Keep terminal open"
-msgstr ""
+msgstr "Terminali açık tut"
 
 msgid "Keyboard Settings"
-msgstr ""
+msgstr "Klavye Ayarları"
 
 msgid "Keyboard Shortcuts"
 msgstr "Klavye Kısayolları"
 
 msgid "Keyboard Shortcuts Help"
-msgstr ""
+msgstr "Klavye Kısayolları Yardımı"
 
 msgid "Keyboard reference"
-msgstr ""
+msgstr "Klavye referansı"
 
 msgid "Keyboard shortcuts help"
-msgstr ""
+msgstr "Klavye kısayolları yardımı"
 
 msgid "Label:"
-msgstr ""
+msgstr "Etiket:"
 
 #: src/atbcmder/ui/options/page_language.py:44
 #: src/atbcmder/ui/options/page_language.py:14
@@ -2615,55 +2629,55 @@ msgid "Language"
 msgstr "lisan "
 
 msgid "Language selection"
-msgstr ""
+msgstr "Dil seçimi"
 
 msgid "Language:"
-msgstr ""
+msgstr "Dil:"
 
 msgid "Last"
-msgstr ""
+msgstr "Son"
 
 msgid "Last Accessed:"
-msgstr ""
+msgstr "Son Erişim:"
 
 msgid "Last Difference"
-msgstr ""
+msgstr "Son Fark"
 
 msgid "Last Modified:"
-msgstr ""
+msgstr "Son Değiştirilme Tarihi:"
 
 msgid "Last Search"
-msgstr ""
+msgstr "Son Arama"
 
 msgid "Last access"
-msgstr ""
+msgstr "Son erişim"
 
 msgid "Layout configuration"
-msgstr ""
+msgstr "Düzen yapılandırması"
 
 msgid "Left Directory: <b>%s</b>"
-msgstr ""
+msgstr "Sol Dizin: <b>%s</b>"
 
 msgid "Left Open Drives"
-msgstr ""
+msgstr "Sol Açık Sürücüler"
 
 msgid "Left is newer"
-msgstr ""
+msgstr "Sol daha yeni"
 
 msgid "Left margin:"
-msgstr ""
+msgstr "Sol kenar boşluğu:"
 
 msgid "Left missing"
-msgstr ""
+msgstr "Eksik kaldı"
 
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Sol: %d satır  |  Sağ: %d satır  |  %d fark"
 
 msgid "List View Mode"
-msgstr ""
+msgstr "Liste Görünümü Modu"
 
 msgid "List view"
-msgstr ""
+msgstr "Liste görünümü"
 
 msgid "Load Favorite Tabs"
 msgstr "Favori Sekmeleri Yükle"
@@ -2672,37 +2686,37 @@ msgid "Load List File"
 msgstr "Liste Dosyasını Yükle"
 
 msgid "Load Names From File"
-msgstr ""
+msgstr "Adları Dosyadan Yükle"
 
 msgid "Load Selection from Clipboard"
-msgstr ""
+msgstr "Seçimi Panodan Yükle"
 
 msgid "Load Selection from File"
-msgstr ""
+msgstr "Seçimi Dosyadan Yükle"
 
 msgid "Load Selection from File..."
-msgstr ""
+msgstr "Seçimi Dosyadan Yükle..."
 
 msgid "Load Tab"
-msgstr ""
+msgstr "Yük Sekmesi"
 
 msgid "Load Tabs"
 msgstr "Sekmeleri Yükle"
 
 msgid "Load Tabs from File"
-msgstr ""
+msgstr "Sekmeleri Dosyadan Yükle"
 
 msgid "Load saved tab"
-msgstr ""
+msgstr "Kaydedilen sekmeyi yükle"
 
 msgid "Load tabs from Favorite Tabs"
-msgstr ""
+msgstr "Favori Sekmelerden sekmeleri yükle"
 
 msgid "LoadSelectionFromFile"
-msgstr ""
+msgstr "SelectionFromFile'ı Yükle"
 
 msgid "LoadTabs"
-msgstr ""
+msgstr "Yükleme Sekmeleri"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -2710,13 +2724,13 @@ msgid "Log"
 msgstr "Günlük"
 
 msgid "Log Command Line Parameters"
-msgstr ""
+msgstr "Komut Satırı Parametrelerini Günlüğe Kaydet"
 
 msgid "Log File"
 msgstr "Günlük Dosyası"
 
 msgid "Log errors"
-msgstr ""
+msgstr "Hataları günlüğe kaydet"
 
 msgid "Log file cleared"
 msgstr "Günlük dosyası temizlendi"
@@ -2728,215 +2742,215 @@ msgid "Log file does not exist."
 msgstr "Günlük dosyası mevcut değil."
 
 msgid "Log files"
-msgstr ""
+msgstr "Günlük dosyaları"
 
 msgid "Log files (*.log);;All files (*)"
-msgstr ""
+msgstr "Günlük dosyaları (*.log);;Tüm dosyalar (*)"
 
 msgid "Log information messages"
-msgstr ""
+msgstr "Bilgi mesajlarını günlüğe kaydet"
 
 msgid "Log operations"
-msgstr ""
+msgstr "Günlük işlemleri"
 
 msgid "Log rotation"
-msgstr ""
+msgstr "Günlük döndürme"
 
 msgid "Log successful operations"
-msgstr ""
+msgstr "Başarılı işlemleri günlüğe kaydedin"
 
 msgid "Log window cleared"
 msgstr "Günlük penceresi temizlendi"
 
 msgid "LogCmdLineParameters"
-msgstr ""
+msgstr "LogCmdLineParametreler"
 
 msgid "Logging Setup"
-msgstr ""
+msgstr "Günlük Kurulumu"
 
 msgid "LoggingSetup"
-msgstr ""
+msgstr "Günlük Kurulumu"
 
 msgid "Long datetime format:"
-msgstr ""
+msgstr "Uzun tarihsaat biçimi:"
 
 msgid "Main"
-msgstr ""
+msgstr "Ana Sayfa"
 
 msgid "Make Directory"
-msgstr ""
+msgstr "Dizin Oluştur"
 
 msgid "Manage Connections..."
 msgstr "Bağlantıları Yönet..."
 
 msgid "Manage Network Connections"
-msgstr ""
+msgstr "Ağ Bağlantılarını Yönetin"
 
 msgid "Map Network Drive"
 msgstr "Ağ Sürücüsüne Bağlan"
 
 msgid "Mark"
-msgstr ""
+msgstr "işaret"
 
 msgid "Mark Current Extension"
-msgstr ""
+msgstr "Geçerli Uzantıyı İşaretle"
 
 msgid "Mark Unmark All"
-msgstr ""
+msgstr "İşaretle Tümünün İşaretini Kaldır"
 
 msgid "Mark all files"
-msgstr ""
+msgstr "Tüm dosyaları işaretle"
 
 msgid "Mark all with same extension"
-msgstr ""
+msgstr "Tümünü aynı uzantıya sahip olarak işaretle"
 
 msgid "Mark all with same name"
-msgstr ""
+msgstr "Tümünü aynı adla işaretle"
 
 msgid "Mark by attributes"
-msgstr ""
+msgstr "Niteliklere göre işaretle"
 
 msgid "Mark by content"
-msgstr ""
+msgstr "İçeriğe göre işaretle"
 
 msgid "Mark by date"
-msgstr ""
+msgstr "Tarihe göre işaretle"
 
 msgid "Mark by size"
-msgstr ""
+msgstr "Boyuta göre işaretle"
 
 msgid "Mark group"
-msgstr ""
+msgstr "Grubu işaretle"
 
 msgid "Mark group by pattern"
-msgstr ""
+msgstr "Grubu desene göre işaretle"
 
 msgid "MarkEverything"
-msgstr ""
+msgstr "Herşeyi İşaretle"
 
 msgid "MarkExtension check"
-msgstr ""
+msgstr "MarkExtension kontrolü"
 
 msgid "MarkExtension uncheck"
-msgstr ""
+msgstr "MarkExtension'ın işaretini kaldırın"
 
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "MarkMarkTüm eksi"
 
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "MarkMarkTüm artı"
 
 msgid "MarkMarkGroup"
-msgstr ""
+msgstr "MarkMarkGroup"
 
 msgid "MarkUnMarkAll"
-msgstr ""
+msgstr "İşaretleİşareti KaldırTümünü"
 
 msgid "Match Beginning"
-msgstr ""
+msgstr "Maç Başlangıcı"
 
 msgid "Match Ending"
-msgstr ""
+msgstr "Maç Bitişi"
 
 msgid "Match Pattern"
-msgstr ""
+msgstr "Maç Deseni"
 
 msgid "Match beginning of filename"
-msgstr ""
+msgstr "Dosya adının başlangıcını eşleştir"
 
 msgid "Match ending of filename"
-msgstr ""
+msgstr "Dosya adının bitişiyle eşleş"
 
 msgid "Match in Selection"
-msgstr ""
+msgstr "Seçimde Eşleştir"
 
 msgid "MatchInSelection"
-msgstr ""
+msgstr "MatchInSelection"
 
 msgid "MatchPattern"
-msgstr ""
+msgstr "Eşleştirme Deseni"
 
 msgid "Max size (0=unlimited):"
-msgstr ""
+msgstr "Maksimum boyut (0=sınırsız):"
 
 msgid "Max tab name length:"
-msgstr ""
+msgstr "Maksimum sekme adı uzunluğu:"
 
 msgid "Max text width:"
-msgstr ""
+msgstr "Maksimum metin genişliği:"
 
 msgid "Maximize Current Panel"
-msgstr ""
+msgstr "Mevcut Paneli En Üst Düzeye Çıkar"
 
 msgid "Maximize Window"
-msgstr ""
+msgstr "Pencereyi Büyüt"
 
 msgid "Maximize panel"
-msgstr ""
+msgstr "Paneli büyüt"
 
 msgid "Maximize window"
-msgstr ""
+msgstr "Pencereyi büyüt"
 
 msgid "Maximum"
-msgstr ""
+msgstr "Maksimum"
 
 msgid "Maximum log file count"
-msgstr ""
+msgstr "Maksimum günlük dosyası sayısı"
 
 msgid "Maximum log file size:"
-msgstr ""
+msgstr "Maksimum günlük dosyası boyutu:"
 
 msgid "Maximum log files to retain (including current):"
-msgstr ""
+msgstr "Saklanacak maksimum günlük dosyaları (geçerli olanlar dahil):"
 
 msgid "Maximum results:"
-msgstr ""
+msgstr "Maksimum sonuçlar:"
 
 msgid "Maximum width"
-msgstr ""
+msgstr "Maksimum genişlik"
 
 #: src/atbcmder/ui/options/page_toolbar.py:240
 msgid "Menu"
 msgstr "Menü F9"
 
 msgid "Merge"
-msgstr ""
+msgstr "Birleştir"
 
 msgid "Metadata"
-msgstr ""
+msgstr "Meta veriler"
 
 msgid "Min size:"
-msgstr ""
+msgstr "Minimum boyut:"
 
 msgid "Minimize Window"
-msgstr ""
+msgstr "Pencereyi Küçült"
 
 msgid "Minimize window"
-msgstr ""
+msgstr "Pencereyi simge durumuna küçült"
 
 msgid "Mixed"
-msgstr ""
+msgstr "Karışık"
 
 msgid "Model API test failed: %s"
-msgstr ""
+msgstr "Model API testi başarısız oldu: %s"
 
 msgid "Model API test succeeded."
-msgstr ""
+msgstr "Model API testi başarılı oldu."
 
 msgid "Model:"
-msgstr ""
+msgstr "Modeli:"
 
 msgid "Modified"
-msgstr ""
+msgstr "Değiştirildi"
 
 msgid "Modified within last:"
-msgstr ""
+msgstr "Son olarak değiştirildi:"
 
 msgid "Mouse Options"
-msgstr ""
+msgstr "Fare Seçenekleri"
 
 msgid "MouseOptions"
-msgstr ""
+msgstr "FareSeçenekleri"
 
 #: src/atbcmder/ui/main_window.py:723
 #: src/atbcmder/ui/main_window.py:1419
@@ -2949,25 +2963,25 @@ msgid "Move"
 msgstr "Taşı"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Aşağı Taşı"
 
 msgid "Move Files"
-msgstr ""
+msgstr "Dosyaları Taşı"
 
 msgid "Move Tab Left"
-msgstr ""
+msgstr "Sekmeyi Sola Taşı"
 
 msgid "Move Tab Right"
-msgstr ""
+msgstr "Sekmeyi Sağa Taşı"
 
 msgid "Move Tab to Other Panel"
-msgstr ""
+msgstr "Sekmeyi Diğer Panele Taşı"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Yukarı Taşı"
 
 msgid "Move Without Confirmation"
-msgstr ""
+msgstr "Onaylamadan Taşı"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -2975,35 +2989,35 @@ msgid "Move file(s)"
 msgstr "Dosya(ları) Taşı"
 
 msgid "Move selected %d files?"
-msgstr ""
+msgstr "Seçilen %d dosya taşınsın mı?"
 
 msgid "Move selected %s?"
-msgstr ""
+msgstr "Seçilen %s taşınsın mı?"
 
 msgid "Move selected files"
-msgstr ""
+msgstr "Seçilen dosyaları taşı"
 
 msgid "Move tab to left"
-msgstr ""
+msgstr "Sekmeyi sola taşı"
 
 msgid "Move tab to other panel"
-msgstr ""
+msgstr "Sekmeyi diğer panele taşı"
 
 msgid "Move tab to right"
-msgstr ""
+msgstr "Sekmeyi sağa taşı"
 
 msgid "Move without confirmation"
-msgstr ""
+msgstr "Onay olmadan taşı"
 
 #: src/atbcmder/ui/main_window.py:783
 msgid "Multi-&Rename Tool"
 msgstr "Çoklu &yeniden adlandırma aracı"
 
 msgid "Multi-Rename"
-msgstr ""
+msgstr "Çoklu Yeniden Adlandırma"
 
 msgid "Multi-Rename Group"
-msgstr ""
+msgstr "Çoklu Yeniden Adlandırma Grubu"
 
 #: src/atbcmder/ui/multi_rename.py:29
 #: src/atbcmder/ui/multi_rename.py:311
@@ -3011,13 +3025,13 @@ msgid "Multi-Rename Tool"
 msgstr "Çoklu yeniden adlandırma"
 
 msgid "Multi-rename tool"
-msgstr ""
+msgstr "Çoklu yeniden adlandırma aracı"
 
 msgid "My Server  (optional — auto-generated if blank)"
-msgstr ""
+msgstr "Sunucum (isteğe bağlı — boşsa otomatik olarak oluşturulur)"
 
 msgid "My Server (optional)"
-msgstr ""
+msgstr "Sunucum (isteğe bağlı)"
 
 #: src/atbcmder/ui/main_window.py:1472
 #: src/atbcmder/core/fs_model.py:64
@@ -3031,10 +3045,10 @@ msgid "Name:"
 msgstr "İsim:"
 
 msgid "Natural (numeric) sorting"
-msgstr ""
+msgstr "Doğal (sayısal) sıralama"
 
 msgid "Navigate up"
-msgstr ""
+msgstr "Yukarı git"
 
 msgid "Navigation History"
 msgstr "Gezinme Geçmişi"
@@ -3044,7 +3058,7 @@ msgid "Network &Disconnect"
 msgstr "Ağ  &Bağlantısını kes"
 
 msgid "Network Browser"
-msgstr ""
+msgstr "Ağ Tarayıcısı"
 
 msgid "Network Disconnect"
 msgstr "Ağ Bağlantısını Kes"
@@ -3053,10 +3067,10 @@ msgid "Network VFS"
 msgstr "Ağ VFS"
 
 msgid "Network connect (general)"
-msgstr ""
+msgstr "Ağ bağlantısı (genel)"
 
 msgid "Network disconnect (general)"
-msgstr ""
+msgstr "Ağ bağlantısının kesilmesi (genel)"
 
 msgid "Network disconnect is not yet implemented."
 msgstr "Ağ bağlantısını kesme henüz uygulanmadı."
@@ -3069,10 +3083,10 @@ msgid "New"
 msgstr "Yeni"
 
 msgid "New Bookmark"
-msgstr ""
+msgstr "Yeni Yer İşareti"
 
 msgid "New Directory"
-msgstr ""
+msgstr "Yeni Dizin"
 
 #: src/atbcmder/ui/main_window.py:2150
 #: src/atbcmder/ui/main_window.py:2842
@@ -3080,64 +3094,64 @@ msgid "New File"
 msgstr "Yeni dosya"
 
 msgid "New Name"
-msgstr ""
+msgstr "Yeni Ad"
 
 msgid "New Search"
-msgstr ""
+msgstr "Yeni Arama"
 
 msgid "New Search Clear Filters"
-msgstr ""
+msgstr "Yeni Arama Filtrelerini Temizle"
 
 msgid "New files position:"
-msgstr ""
+msgstr "Yeni dosya konumu:"
 
 msgid "New tab"
-msgstr ""
+msgstr "Yeni sekme"
 
 msgid "New tab in left panel"
-msgstr ""
+msgstr "Sol paneldeki yeni sekme"
 
 msgid "New tab in right panel"
-msgstr ""
+msgstr "Sağ paneldeki yeni sekme"
 
 msgid "Next"
-msgstr ""
+msgstr "Sonraki"
 
 msgid "Next 1MB ⏩"
-msgstr ""
+msgstr "Sonraki 1MB ⏩"
 
 msgid "Next Difference"
-msgstr ""
+msgstr "Sonraki Fark"
 
 msgid "Next Page"
-msgstr ""
+msgstr "Sonraki Sayfa"
 
 msgid "Next in History"
-msgstr ""
+msgstr "Tarihte Sonraki"
 
 msgid "Next tab"
-msgstr ""
+msgstr "Sonraki sekme"
 
 msgid "Next tab (Ctrl)"
-msgstr ""
+msgstr "Sonraki sekme (Ctrl)"
 
 msgid "Next →"
 msgstr "Sonraki →"
 
 msgid "NextField"
-msgstr ""
+msgstr "SonrakiAlan"
 
 msgid "NextSelected"
-msgstr ""
+msgstr "SonrakiSeçili"
 
 msgid "NextView"
-msgstr ""
+msgstr "Sonraki Görünüm"
 
 msgid "No Semantic Command history"
-msgstr ""
+msgstr "Anlamsal Komut geçmişi yok"
 
 msgid "No Sorting"
-msgstr ""
+msgstr "Sıralama Yok"
 
 msgid "No VFS plugins available"
 msgstr "Kullanılabilir VFS eklentisi yok"
@@ -3146,7 +3160,7 @@ msgid "No active search dialogs."
 msgstr "Aktif arama penceresi yok."
 
 msgid "No change"
-msgstr ""
+msgstr "Değişiklik yok"
 
 msgid "No differences"
 msgstr "Fark yok"
@@ -3158,13 +3172,13 @@ msgid "No directories to calculate"
 msgstr "Hesaplanacak dizin yok"
 
 msgid "No filter is active"
-msgstr ""
+msgstr "Hiçbir filtre etkin değil"
 
 msgid "No matching split parts found."
-msgstr ""
+msgstr "Eşleşen bölünmüş parça bulunamadı."
 
 msgid "No results found."
-msgstr ""
+msgstr "Sonuç bulunamadı."
 
 msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
 msgstr ""
@@ -3172,37 +3186,37 @@ msgstr ""
 " Kaydet'i kullanın."
 
 msgid "No sorting"
-msgstr ""
+msgstr "Sıralama yok"
 
 msgid "No track selected"
-msgstr ""
+msgstr "Parça seçilmedi"
 
 msgid "NoFilter"
-msgstr ""
+msgstr "Filtre Yok"
 
 msgid "Normal (Deflated)"
-msgstr ""
+msgstr "Normal (Sönük)"
 
 msgid "Not Available"
-msgstr ""
+msgstr "Mevcut Değil"
 
 msgid "Numlock"
-msgstr ""
+msgstr "Numlock"
 
 msgid "OK"
-msgstr ""
+msgstr "tamam"
 
 msgid "Occupied Space"
-msgstr ""
+msgstr "İşgal Edilen Alan"
 
 msgid "Octal Mode:"
-msgstr ""
+msgstr "Sekizli Mod:"
 
 msgid "Offset: 0"
-msgstr ""
+msgstr "Ofset: 0"
 
 msgid "Old Name"
-msgstr ""
+msgstr "Eski Ad"
 
 #: src/atbcmder/ui/main_window.py:1386
 #: src/atbcmder/ui/options/page_hotkeys.py:220
@@ -3214,49 +3228,49 @@ msgid "Open &Folder in a New Tab"
 msgstr "Klasörü &Yeni Sekmede Aç"
 
 msgid "Open Archive"
-msgstr ""
+msgstr "Arşivi Aç"
 
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Sağlama Toplamı Dosyasını Aç"
 
 msgid "Open Drive Selection"
-msgstr ""
+msgstr "Sürücü Seçimini Aç"
 
 msgid "Open File in Left Panel"
-msgstr ""
+msgstr "Dosyayı Sol Panelde Aç"
 
 msgid "Open File in Right Panel"
-msgstr ""
+msgstr "Dosyayı Sağ Panelde Aç"
 
 msgid "Open File/Directory"
-msgstr ""
+msgstr "Dosya/Dizin Aç"
 
 msgid "Open Internal Viewer"
-msgstr ""
+msgstr "Dahili Görüntüleyiciyi Aç"
 
 msgid "Open New Tab"
-msgstr ""
+msgstr "Yeni Sekme Aç"
 
 msgid "Open New Tab in Left Panel"
-msgstr ""
+msgstr "Sol Panelde Yeni Sekme Aç"
 
 msgid "Open New Tab in Right Panel"
-msgstr ""
+msgstr "Sağ Panelde Yeni Sekme Aç"
 
 msgid "Open Options Dialog"
-msgstr ""
+msgstr "Seçenekler İletişim Kutusunu Aç"
 
 msgid "Open Path from History"
-msgstr ""
+msgstr "Geçmişten Yolu Aç"
 
 msgid "Open Preferences"
-msgstr ""
+msgstr "Tercihleri Aç"
 
 msgid "Open Tab Barrier"
-msgstr ""
+msgstr "Sekme Bariyerini Aç"
 
 msgid "Open Terminal Window"
-msgstr ""
+msgstr "Terminal Penceresini Aç"
 
 msgid "Open Toolbar File"
 msgstr "Çubuk Dosyasını Aç"
@@ -3266,67 +3280,67 @@ msgid "Open With"
 msgstr "Birlikte aç..."
 
 msgid "Open drive"
-msgstr ""
+msgstr "Sürücüyü aç"
 
 msgid "Open file/folder"
-msgstr ""
+msgstr "Dosyayı/klasörü aç"
 
 msgid "Open in left panel"
-msgstr ""
+msgstr "Sol panelde aç"
 
 msgid "Open in right panel"
-msgstr ""
+msgstr "Sağ panelde aç"
 
 msgid "Open path from history"
-msgstr ""
+msgstr "Geçmişten yolu aç"
 
 msgid "Open tab"
-msgstr ""
+msgstr "Sekmeyi aç"
 
 msgid "Open tab barrier"
-msgstr ""
+msgstr "Sekme bariyerini aç"
 
 msgid "Open with Associated Application"
-msgstr ""
+msgstr "İlişkili Uygulamayla Aç"
 
 msgid "Open with associated program"
-msgstr ""
+msgstr "İlgili programla aç"
 
 msgid "Operation"
-msgstr ""
+msgstr "Operasyon"
 
 msgid "Operation Failed"
-msgstr ""
+msgstr "İşlem Başarısız"
 
 msgid "Operation failed."
-msgstr ""
+msgstr "İşlem başarısız oldu."
 
 msgid "Operation status"
-msgstr ""
+msgstr "Operasyon durumu"
 
 msgid "Operation stopped by user."
-msgstr ""
+msgstr "İşlem kullanıcı tarafından durduruldu."
 
 msgid "Operation stopped."
-msgstr ""
+msgstr "Operasyon durduruldu."
 
 msgid "Operations"
-msgstr ""
+msgstr "Operasyonlar"
 
 msgid "Operations & Confirmations"
-msgstr ""
+msgstr "Operasyonlar ve Onaylar"
 
 msgid "Operations Viewer"
 msgstr "İşlemler İzleyici"
 
 msgid "OperationsConfig"
-msgstr ""
+msgstr "Operasyon Yapılandırması"
 
 msgid "OperationsPanel"
-msgstr ""
+msgstr "Operasyon Paneli"
 
 msgid "Optional (ZIP only)"
-msgstr ""
+msgstr "İsteğe bağlı (yalnızca ZIP)"
 
 #: src/atbcmder/ui/copy_dialog.py:99
 #: src/atbcmder/ui/copy_dialog.py:134
@@ -3338,61 +3352,61 @@ msgid "Options"
 msgstr "Seçenekler"
 
 msgid "OptionsDirectory SortCheck"
-msgstr ""
+msgstr "Seçenekler Dizin Sıralama Kontrolü"
 
 msgid "OptionsFileHotlist"
-msgstr ""
+msgstr "SeçeneklerDosyaHotlist"
 
 msgid "OptionsIgnoreList"
-msgstr ""
+msgstr "SeçenekYoksayListesi"
 
 msgid "OptionsLeftPanel"
-msgstr ""
+msgstr "SeçeneklerSolPanel"
 
 msgid "OptionsMisc"
-msgstr ""
+msgstr "SeçeneklerÇeşitli"
 
 msgid "OptionsPanel"
-msgstr ""
+msgstr "SeçeneklerPanel"
 
 msgid "OptionsPreview"
-msgstr ""
+msgstr "SeçeneklerÖnizleme"
 
 msgid "OptionsRightPanel"
-msgstr ""
+msgstr "SeçeneklerSağPanel"
 
 msgid "OptionsTabs"
-msgstr ""
+msgstr "SeçeneklerSekmeler"
 
 msgid "OptionsTree"
-msgstr ""
+msgstr "SeçeneklerAğaç"
 
 msgid "OptionsView"
-msgstr ""
+msgstr "SeçeneklerGörünüm"
 
 msgid "Other options"
-msgstr ""
+msgstr "Diğer seçenekler"
 
 msgid "Other..."
-msgstr ""
+msgstr "Diğer..."
 
 msgid "Others"
-msgstr ""
+msgstr "Diğerleri"
 
 msgid "Output Destination:"
-msgstr ""
+msgstr "Çıkış Hedefi:"
 
 msgid "Overwrite"
-msgstr ""
+msgstr "Üzerine yaz"
 
 msgid "Overwrite All"
-msgstr ""
+msgstr "Tümünün Üzerine Yaz"
 
 msgid "Overwrite older"
-msgstr ""
+msgstr "Daha eski olanın üzerine yaz"
 
 msgid "Overwrite on extract by default"
-msgstr ""
+msgstr "Varsayılan olarak ayıklamanın üzerine yaz"
 
 #: src/atbcmder/ui/properties_dlg.py:84
 #: src/atbcmder/ui/properties_dlg.py:225
@@ -3402,7 +3416,7 @@ msgid "Owner"
 msgstr "Sahibi"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF'ler"
 
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
@@ -3410,26 +3424,26 @@ msgid "Pack Files"
 msgstr "Sıkıştırılmış dosyalar"
 
 msgid "Pack Files into Archive"
-msgstr ""
+msgstr "Dosyaları Arşive Paketleme"
 
 msgid "Pack files into archive"
-msgstr ""
+msgstr "Dosyaları arşive paketleyin"
 
 msgid "Pack here..."
-msgstr ""
+msgstr "Buraya topla..."
 
 msgid "Pack/Unpack"
-msgstr ""
+msgstr "Paketleme/Paketleme"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
 msgstr "Sıkıştırıcı"
 
 msgid "Packer configuration"
-msgstr ""
+msgstr "Paketleyici yapılandırması"
 
 msgid "Packing files..."
-msgstr ""
+msgstr "Dosyalar paketleniyor..."
 
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
@@ -3450,10 +3464,10 @@ msgid "Paste"
 msgstr "Yapıştır"
 
 msgid "Paste From Clipboard"
-msgstr ""
+msgstr "Panodan Yapıştır"
 
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "Panodan yapıştır"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/ui/options/page_plugins.py:90
@@ -3462,112 +3476,112 @@ msgid "Path"
 msgstr "Yol"
 
 msgid "Path relative to:"
-msgstr ""
+msgstr "Şuna göre yol:"
 
 #: src/atbcmder/ui/options/page_hotlist.py:69
 msgid "Path:"
 msgstr "Yol:"
 
 msgid "Pause"
-msgstr ""
+msgstr "Duraklat"
 
 msgid "Pause Copy Operation"
-msgstr ""
+msgstr "Kopyalama İşlemini Duraklat"
 
 msgid "PauseCopy"
-msgstr ""
+msgstr "Kopyalamayı Duraklat"
 
 msgid "Paused."
-msgstr ""
+msgstr "Duraklatıldı."
 
 msgid "Permissions"
-msgstr ""
+msgstr "İzinler"
 
 msgid "Permissions (UNIX)"
-msgstr ""
+msgstr "İzinler (UNIX)"
 
 msgid "Play"
-msgstr ""
+msgstr "Oyna"
 
 msgid "Play Wave File"
-msgstr ""
+msgstr "Wave Dosyasını Oynat"
 
 msgid "Please select files to rename first."
-msgstr ""
+msgstr "Lütfen önce yeniden adlandırılacak dosyaları seçin."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
 msgstr "Eklentiler"
 
 msgid "Plugins configuration"
-msgstr ""
+msgstr "Eklenti yapılandırması"
 
 msgid "Port:"
-msgstr ""
+msgstr "Liman:"
 
 msgid "Preferences"
-msgstr ""
+msgstr "Tercihler"
 
 msgid "Preferences..."
-msgstr ""
+msgstr "Tercihler..."
 
 msgid "Presentations"
-msgstr ""
+msgstr "Sunumlar"
 
 msgid "Prev"
 msgstr "Önceki"
 
 msgid "PrevField"
-msgstr ""
+msgstr "ÖncekiAlan"
 
 msgid "PrevView"
-msgstr ""
+msgstr "ÖncekiGörünüm"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
 msgstr "Önizleme"
 
 msgid "Preview Contents:"
-msgstr ""
+msgstr "İçeriğin Önizlemesi:"
 
 msgid "Previous Difference"
-msgstr ""
+msgstr "Önceki Fark"
 
 msgid "Previous Page"
-msgstr ""
+msgstr "Önceki Sayfa"
 
 msgid "Previous in History"
-msgstr ""
+msgstr "Tarihte Önceki"
 
 msgid "Previous tab"
-msgstr ""
+msgstr "Önceki sekme"
 
 msgid "Previous tab (Ctrl)"
-msgstr ""
+msgstr "Önceki sekme (Ctrl)"
 
 msgid "Primary Shortcut"
-msgstr ""
+msgstr "Birincil Kısayol"
 
 msgid "Primary Shortcut:"
-msgstr ""
+msgstr "Birincil Kısayol:"
 
 msgid "Print File"
-msgstr ""
+msgstr "Dosyayı Yazdır"
 
 msgid "Printer"
-msgstr ""
+msgstr "Yazıcı"
 
 msgid "Priority"
-msgstr ""
+msgstr "Öncelik"
 
 msgid "Processing: %s"
-msgstr ""
+msgstr "İşleniyor: %s"
 
 msgid "Program path:"
-msgstr ""
+msgstr "Program yolu:"
 
 msgid "Programs"
-msgstr ""
+msgstr "Programlar"
 
 #: src/atbcmder/ui/main_window.py:1458
 #: src/atbcmder/ui/main_window.py:1515
@@ -3577,87 +3591,87 @@ msgid "Properties"
 msgstr "Özellikleri"
 
 msgid "Properties - %s"
-msgstr ""
+msgstr "Özellikler - %s"
 
 msgid "Properties / attributes"
-msgstr ""
+msgstr "Özellikler / nitelikler"
 
 msgid "Protocol:"
-msgstr ""
+msgstr "Protokol:"
 
 msgid "Provider:"
-msgstr ""
+msgstr "Sağlayıcı:"
 
 msgid "PySide6.QtPdf is not available in this environment."
-msgstr ""
+msgstr "PySide6.QtPdf bu ortamda mevcut değildir."
 
 msgid "Queue #%d"
-msgstr ""
+msgstr "Sıra #%d"
 
 msgid "Queue #1"
-msgstr ""
+msgstr "Sıra #1"
 
 msgid "Queue #2"
-msgstr ""
+msgstr "Sıra #2"
 
 msgid "Queue #3"
-msgstr ""
+msgstr "Sıra #3"
 
 msgid "Quick Connect to FTP"
-msgstr ""
+msgstr "FTP'ye Hızlı Bağlantı"
 
 msgid "Quick FTP connect"
-msgstr ""
+msgstr "Hızlı FTP bağlantısı"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Quick Filter"
 msgstr "Hızlı süzgeç"
 
 msgid "Quick Filter: Check All"
-msgstr ""
+msgstr "Hızlı Filtre: Tümünü Kontrol Et"
 
 msgid "Quick Filter: Uncheck All"
-msgstr ""
+msgstr "Hızlı Filtre: Tümünün İşaretini Kaldır"
 
 msgid "Quick Options Menu"
-msgstr ""
+msgstr "Hızlı Seçenekler Menüsü"
 
 msgid "Quick Search"
-msgstr ""
+msgstr "Hızlı Arama"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:19
 msgid "Quick Search/Filter"
 msgstr "Hızlı arama/süzgeç"
 
 msgid "Quick Search: Check All"
-msgstr ""
+msgstr "Hızlı Arama: Tümünü Kontrol Et"
 
 msgid "Quick Search: Uncheck All"
-msgstr ""
+msgstr "Hızlı Arama: Tümünün İşaretini Kaldır"
 
 msgid "Quick filter"
-msgstr ""
+msgstr "Hızlı filtre"
 
 msgid "Quick options"
-msgstr ""
+msgstr "Hızlı seçenekler"
 
 msgid "Quick search"
-msgstr ""
+msgstr "Hızlı arama"
 
 msgid "Quick view (preview)"
-msgstr ""
+msgstr "Hızlı görünüm (önizleme)"
 
 msgid "QuickFilter checkAll"
-msgstr ""
+msgstr "Hızlı Filtre kontrolüTümü"
 
 msgid "QuickFilter uncheckAll"
-msgstr ""
+msgstr "QuickFilter işaretini kaldırTümü"
 
 msgid "QuickSearch checkAll"
-msgstr ""
+msgstr "Hızlı Arama checkTümü"
 
 msgid "QuickSearch uncheckAll"
-msgstr ""
+msgstr "Hızlı Arama Tümünün işaretini kaldırın"
 
 #: src/atbcmder/ui/main_window.py:1104
 msgid "Re&verse Order"
@@ -3679,70 +3693,70 @@ msgid "Ready"
 msgstr "Hazır"
 
 msgid "Ready."
-msgstr ""
+msgstr "Hazır."
 
 msgid "Reason"
-msgstr ""
+msgstr "Sebep"
 
 msgid "Redo Last Action"
-msgstr ""
+msgstr "Son Eylemi Yeniden Yap"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Yenile"
 
 msgid "Refresh Active Panel"
-msgstr ""
+msgstr "Aktif Paneli Yenile"
 
 msgid "Refresh Directory Hotlist"
-msgstr ""
+msgstr "Dizin Etkin Listesini Yenile"
 
 msgid "Refresh Network Drive"
-msgstr ""
+msgstr "Ağ Sürücüsünü Yenile"
 
 msgid "Refresh Tree List"
-msgstr ""
+msgstr "Ağaç Listesini Yenile"
 
 msgid "Refresh Without Clearing Selection"
-msgstr ""
+msgstr "Seçimi Temizlemeden Yenile"
 
 msgid "Refresh network connections"
-msgstr ""
+msgstr "Ağ bağlantılarını yenileyin"
 
 msgid "Refresh panel"
-msgstr ""
+msgstr "Paneli yenile"
 
 msgid "RefreshNoClear"
-msgstr ""
+msgstr "YenileHayırTemizle"
 
 msgid "Relative"
-msgstr ""
+msgstr "akraba"
 
 msgid "Relative Path"
-msgstr ""
+msgstr "Göreli Yol"
 
 msgid "Reload"
-msgstr ""
+msgstr "Yeniden yükle"
 
 msgid "Reload the last Favorite Tabs loaded"
-msgstr ""
+msgstr "Yüklenen son Favori Sekmeleri yeniden yükle"
 
 msgid "Remember password"
-msgstr ""
+msgstr "Şifreyi hatırla"
 
 msgid "Remember password (stored in system keychain)"
-msgstr ""
+msgstr "Şifreyi hatırla (sistem anahtarlığında saklanır)"
 
 msgid "Remote Path:"
-msgstr ""
+msgstr "Uzak Yol:"
 
 msgid "Remove"
-msgstr ""
+msgstr "Kaldır"
 
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr ""
+msgstr "İlgisiz Erişim Listesi Girişlerini Kaldır"
 
 msgid "Remove irrelevant dir hotlist"
-msgstr ""
+msgstr "İlgisiz dizin sıcak listesini kaldırın"
 
 #: src/atbcmder/ui/main_window.py:739
 #: src/atbcmder/ui/main_window.py:744
@@ -3754,135 +3768,135 @@ msgid "Rename"
 msgstr "Yeniden Adlandır"
 
 msgid "Rename '%s' to:"
-msgstr ""
+msgstr "'%s' adını şu şekilde yeniden adlandırın:"
 
 msgid "Rename Errors"
-msgstr ""
+msgstr "Hataları Yeniden Adlandır"
 
 msgid "Rename File"
-msgstr ""
+msgstr "Dosyayı Yeniden Adlandır"
 
 msgid "Rename File In-Place"
-msgstr ""
+msgstr "Dosyayı Yerinde Yeniden Adlandırın"
 
 #: src/atbcmder/ui/main_window.py:1910
 msgid "Rename Tab"
 msgstr "Sekmeyi yeniden adlandır"
 
 msgid "Rename Templates"
-msgstr ""
+msgstr "Şablonları Yeniden Adlandırın"
 
 msgid "Rename copied"
-msgstr ""
+msgstr "Kopyalananı yeniden adlandır"
 
 msgid "Rename selected file"
-msgstr ""
+msgstr "Seçilen dosyayı yeniden adlandır"
 
 msgid "RenameNoDialog"
-msgstr ""
+msgstr "NoDialog'u yeniden adlandır"
 
 msgid "Repeat password when packing"
-msgstr ""
+msgstr "Paketleme sırasında şifreyi tekrarlayın"
 
 msgid "Replace with:"
-msgstr ""
+msgstr "Şununla değiştirin:"
 
 msgid "Resave on the last Favorite Tabs loaded"
-msgstr ""
+msgstr "Yüklenen son Favori Sekmelerde yeniden kaydet"
 
 msgid "Reserve space"
-msgstr ""
+msgstr "Yer ayır"
 
 msgid "Reset All"
-msgstr ""
+msgstr "Tümünü Sıfırla"
 
 msgid "Reset Defaults"
-msgstr ""
+msgstr "Varsayılanları Sıfırla"
 
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Yakınlaştırmayı Sıfırla"
 
 msgid "Restore Backup"
-msgstr ""
+msgstr "Yedeklemeyi Geri Yükle"
 
 msgid "Restore Default Toolbar"
-msgstr ""
+msgstr "Varsayılan Araç Çubuğunu Geri Yükle"
 
 msgid "Restore Default UI Font"
-msgstr ""
+msgstr "Varsayılan Kullanıcı Arayüzü Yazı Tipini Geri Yükle"
 
 msgid "Restore Previous Selection"
-msgstr ""
+msgstr "Önceki Seçimi Geri Yükle"
 
 msgid "Restore Selection"
-msgstr ""
+msgstr "Seçimi Geri Yükle"
 
 msgid "Restore Tabs"
-msgstr ""
+msgstr "Sekmeleri Geri Yükle"
 
 msgid "Restore Window"
-msgstr ""
+msgstr "Pencereyi Geri Yükle"
 
 msgid "Restore default sorting"
-msgstr ""
+msgstr "Varsayılan sıralamayı geri yükle"
 
 msgid "Restore window"
-msgstr ""
+msgstr "Pencereyi geri yükle"
 
 msgid "RestoreSelection"
-msgstr ""
+msgstr "Seçimi Geri Yükle"
 
 msgid "RestoreTabs"
-msgstr ""
+msgstr "Sekmeleri Geri Yükle"
 
 msgid "Resume"
-msgstr ""
+msgstr "Devam et"
 
 msgid "Resuming... Please wait."
-msgstr ""
+msgstr "Sürdürülüyor... Lütfen bekleyin."
 
 msgid "Reuse existing tab when possible"
-msgstr ""
+msgstr "Mümkün olduğunda mevcut sekmeyi yeniden kullanın"
 
 msgid "Reverse Sort Order"
-msgstr ""
+msgstr "Sıralama Düzenini Ters Çevir"
 
 msgid "Reverse Sorting Order"
-msgstr ""
+msgstr "Ters Sıralama Düzeni"
 
 msgid "Reverse sort order"
-msgstr ""
+msgstr "Ters sıralama düzeni"
 
 msgid "ReverseOrder"
-msgstr ""
+msgstr "Ters Sıralama"
 
 msgid "Right Directory: <b>%s</b>"
-msgstr ""
+msgstr "Sağ Dizin: <b>%s</b>"
 
 msgid "Right Open Drives"
-msgstr ""
+msgstr "Sağ Açık Sürücüler"
 
 msgid "Right is newer"
-msgstr ""
+msgstr "Sağ daha yeni"
 
 msgid "Right margin:"
-msgstr ""
+msgstr "Sağ kenar boşluğu:"
 
 msgid "Right missing"
-msgstr ""
+msgstr "Sağ eksik"
 
 #: src/atbcmder/ui/main_window.py:969
 msgid "Run &Terminal"
 msgstr "Komut istemi penceresini aç"
 
 msgid "Run Lua script"
-msgstr ""
+msgstr "Lua betiğini çalıştır"
 
 msgid "Run Script"
-msgstr ""
+msgstr "Komut Dosyasını Çalıştır"
 
 msgid "Run Terminal"
-msgstr ""
+msgstr "Terminali Çalıştır"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -3890,7 +3904,7 @@ msgid "Run in terminal"
 msgstr "Konsol penceresinde çalıştırın"
 
 msgid "Runtime properties"
-msgstr ""
+msgstr "Çalışma zamanı özellikleri"
 
 msgid "SMB VFS"
 msgstr "SMB VFS"
@@ -3901,106 +3915,106 @@ msgid "Save"
 msgstr "Kaydet"
 
 msgid "Save All Tabs"
-msgstr ""
+msgstr "Tüm Sekmeleri Kaydet"
 
 msgid "Save Archive"
-msgstr ""
+msgstr "Arşivi Kaydet"
 
 msgid "Save Checksums"
-msgstr ""
+msgstr "Sağlama Toplamlarını Kaydet"
 
 msgid "Save Command Line History"
-msgstr ""
+msgstr "Komut Satırı Geçmişini Kaydet"
 
 msgid "Save Connection"
-msgstr ""
+msgstr "Bağlantıyı Kaydet"
 
 msgid "Save Current Selection"
-msgstr ""
+msgstr "Mevcut Seçimi Kaydet"
 
 msgid "Save Favorite Tabs"
 msgstr "Favori Sekmeleri Kaydet"
 
 msgid "Save File Position"
-msgstr ""
+msgstr "Dosya Konumunu Kaydet"
 
 msgid "Save Position"
-msgstr ""
+msgstr "Konumu Kaydet"
 
 msgid "Save Selection"
-msgstr ""
+msgstr "Seçimi Kaydet"
 
 msgid "Save Selection State"
-msgstr ""
+msgstr "Seçim Durumunu Kaydet"
 
 msgid "Save Selection to File"
-msgstr ""
+msgstr "Seçimi Dosyaya Kaydet"
 
 msgid "Save Selection to File..."
-msgstr ""
+msgstr "Seçimi Dosyaya Kaydet..."
 
 msgid "Save Settings"
-msgstr ""
+msgstr "Ayarları Kaydet"
 
 msgid "Save Tab"
-msgstr ""
+msgstr "Sekmeyi Kaydet"
 
 msgid "Save Tabs"
 msgstr "Sekmeleri Kaydet"
 
 msgid "Save and connect to this server"
-msgstr ""
+msgstr "Bu sunucuyu kaydedin ve bağlanın"
 
 msgid "Save changes to this connection"
-msgstr ""
+msgstr "Değişiklikleri bu bağlantıya kaydet"
 
 msgid "Save current tabs to a New Favorite Tabs"
-msgstr ""
+msgstr "Geçerli sekmeleri Yeni Favori Sekmelere kaydet"
 
 msgid "Save tab"
-msgstr ""
+msgstr "Sekmeyi kaydet"
 
 msgid "Save these options as default"
-msgstr ""
+msgstr "Bu seçenekleri varsayılan olarak kaydet"
 
 msgid "Save to File"
-msgstr ""
+msgstr "Dosyaya Kaydet"
 
 msgid "SaveCommandLine"
-msgstr ""
+msgstr "Komut Satırını Kaydet"
 
 msgid "SaveFilePosition"
-msgstr ""
+msgstr "Dosya Konumunu Kaydet"
 
 msgid "SaveSelection"
-msgstr ""
+msgstr "Seçimi Kaydet"
 
 msgid "SaveSelectionToFile"
-msgstr ""
+msgstr "SeçimiDosyaya Kaydet"
 
 msgid "SaveTabs"
-msgstr ""
+msgstr "Kaydetme Sekmeleri"
 
 msgid "Saved"
-msgstr ""
+msgstr "Kaydedildi"
 
 msgid "Saved Connections"
-msgstr ""
+msgstr "Kayıtlı Bağlantılar"
 
 msgid "Saved tab sets:\n\n"
 msgstr "Kayıtlı sekme grupları:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
-msgstr ""
+msgstr "Taranıyor... %d dizin, %d dosya"
 
 msgid "Scanning: %s"
-msgstr ""
+msgstr "Taranıyor: %s"
 
 msgid "Script Manager"
-msgstr ""
+msgstr "Komut Dosyası Yöneticisi"
 
 msgid "Script manager"
-msgstr ""
+msgstr "Komut dosyası yöneticisi"
 
 #: src/atbcmder/ui/viewer.py:103
 #: src/atbcmder/ui/editor.py:116
@@ -4011,92 +4025,92 @@ msgid "Search Configuration"
 msgstr "Arama Yapılandırması"
 
 msgid "Search case"
-msgstr ""
+msgstr "Arama durumu"
 
 msgid "Search configuration is available via the search dialog options."
 msgstr "Arama yapılandırması, arama penceresi seçeneklerinden yapılabilir."
 
 msgid "Search finished. %d %s found."
-msgstr ""
+msgstr "Arama tamamlandı. %d %s bulundu."
 
 msgid "Search for Files"
-msgstr ""
+msgstr "Dosya Ara"
 
 msgid "Search for files"
-msgstr ""
+msgstr "Dosyaları ara"
 
 msgid "Search for text:"
-msgstr ""
+msgstr "Metin arayın:"
 
 msgid "Search for these items"
-msgstr ""
+msgstr "Bu öğeleri arayın"
 
 msgid "Search in Files"
-msgstr ""
+msgstr "Dosyalarda Ara"
 
 msgid "Search in Next Item"
-msgstr ""
+msgstr "Sonraki Öğede Ara"
 
 msgid "Search in Previous Item"
-msgstr ""
+msgstr "Önceki Öğede Ara"
 
 msgid "Search in directory:"
-msgstr ""
+msgstr "Dizinde ara:"
 
 msgid "Search in files"
-msgstr ""
+msgstr "Dosyalarda ara"
 
 msgid "Search results"
-msgstr ""
+msgstr "Arama sonuçları"
 
 msgid "Search stopped. %d %s found."
-msgstr ""
+msgstr "Arama durduruldu. %d %s bulundu."
 
 msgid "Search..."
-msgstr ""
+msgstr "Ara..."
 
 msgid "Search:"
-msgstr ""
+msgstr "Arama:"
 
 msgid "SearchInNext"
-msgstr ""
+msgstr "SearchInNext"
 
 msgid "SearchInPrev"
-msgstr ""
+msgstr "SearchInPrev"
 
 msgid "Searching with Spotlight..."
-msgstr ""
+msgstr "Spotlight ile aranıyor..."
 
 msgid "Secondary Shortcut"
-msgstr ""
+msgstr "İkincil Kısayol"
 
 msgid "Secondary Shortcut:"
-msgstr ""
+msgstr "İkincil Kısayol:"
 
 msgid "Secure Delete (Wipe) Files"
-msgstr ""
+msgstr "Dosyaları Güvenli Silme (Silme)"
 
 msgid "Secure Delete (Wipe)..."
-msgstr ""
+msgstr "Güvenli Silme (Silme)..."
 
 msgid "Securely delete (wipe)"
-msgstr ""
+msgstr "Güvenli bir şekilde silin (silin)"
 
 #: src/atbcmder/ui/main_window.py:838
 msgid "Select All"
 msgstr "Tümünü Seç"
 
 msgid "Select All (Plus)"
-msgstr ""
+msgstr "Tümünü Seç (Artı)"
 
 msgid "Select All Files"
-msgstr ""
+msgstr "Tüm Dosyaları Seç"
 
 msgid "Select All with Current Extension"
-msgstr ""
+msgstr "Geçerli Uzantıya Sahip Tümünü Seç"
 
 msgid "Select All with Current Name"
-msgstr ""
+msgstr "Geçerli Adla Tümünü Seç"
 
 msgid "Select All with Same &Name"
 msgstr "Aynı &İsme Sahip Olanların Tümünü Seç"
@@ -4105,49 +4119,49 @@ msgid "Select All with Same Name and E&xtension"
 msgstr "Aynı İsim ve &Uzantıya Sahip Olanların Tümünü Seç"
 
 msgid "Select Application"
-msgstr ""
+msgstr "Uygulamayı Seçin"
 
 msgid "Select Archive"
-msgstr ""
+msgstr "Arşivi Seç"
 
 msgid "Select Combined Destination"
-msgstr ""
+msgstr "Birleşik Hedef Seçin"
 
 msgid "Select Destination Directory"
-msgstr ""
+msgstr "Hedef Dizini Seçin"
 
 msgid "Select Directory"
-msgstr ""
+msgstr "Dizin Seçin"
 
 msgid "Select Everything"
-msgstr ""
+msgstr "Herşeyi Seç"
 
 msgid "Select Group"
-msgstr ""
+msgstr "Grup Seç"
 
 msgid "Select Group (Wildcard)..."
-msgstr ""
+msgstr "Grup Seç (Wildcard)..."
 
 msgid "Select Group by Pattern"
-msgstr ""
+msgstr "Desene Göre Grupla'yı seçin"
 
 msgid "Select Icon"
-msgstr ""
+msgstr "Simge Seç"
 
 msgid "Select Input File"
-msgstr ""
+msgstr "Giriş Dosyasını Seçin"
 
 msgid "Select Matching Extension"
-msgstr ""
+msgstr "Eşleşen Uzantıyı Seçin"
 
 msgid "Select Output Directory"
-msgstr ""
+msgstr "Çıkış Dizinini Seçin"
 
 msgid "Select Pattern"
-msgstr ""
+msgstr "Desen Seçin"
 
 msgid "Select Search Start Directory"
-msgstr ""
+msgstr "Arama Başlangıç Dizini'ni seçin"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:306
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4155,205 +4169,207 @@ msgid "Select all"
 msgstr "Tümünü Seç"
 
 msgid "Select by Attributes"
-msgstr ""
+msgstr "Niteliklere göre seç"
 
 msgid "Select by Content"
-msgstr ""
+msgstr "İçeriğe Göre Seç"
 
 msgid "Select by Date"
-msgstr ""
+msgstr "Tarihe Göre Seç"
 
 msgid "Select by Extension (Check)"
-msgstr ""
+msgstr "Uzantıya Göre Seç (Kontrol Et)"
 
 msgid "Select by Extension (Uncheck)"
-msgstr ""
+msgstr "Uzantıya göre seç (İşareti kaldır)"
 
 msgid "Select by Size"
-msgstr ""
+msgstr "Boyuta Göre Seç"
 
 msgid "Select destination"
-msgstr ""
+msgstr "Hedef seçin"
 
 msgid "Select executable"
-msgstr ""
+msgstr "Yürütülebilir dosyayı seçin"
 
 msgid "Select log file"
-msgstr ""
+msgstr "Günlük dosyasını seçin"
 
 msgid "Select or deselect file"
-msgstr ""
+msgstr "Dosyayı seçin veya seçimi kaldırın"
 
 msgid "Select program"
-msgstr ""
+msgstr "Programı seç"
 
 msgid "Select tab set:"
 msgstr "Sekme grubunu seçin:"
 
 msgid "SelectSave"
-msgstr ""
+msgstr "Kaydet'i seçin"
 
 msgid "Selected"
-msgstr ""
+msgstr "Seçildi"
 
 msgid "Selected %d visible items"
-msgstr ""
+msgstr "Seçilen %d görünür öğe"
 
 msgid "Selected items"
-msgstr ""
+msgstr "Seçilen öğeler"
 
 msgid "Selection cleared"
-msgstr ""
+msgstr "Seçim temizlendi"
 
 msgid "Selection inverted"
-msgstr ""
+msgstr "Seçim tersine çevrildi"
 
 msgid "Semantic Command Help"
-msgstr ""
+msgstr "Anlamsal Komut Yardımı"
 
 msgid "Semantic Command History"
-msgstr ""
+msgstr "Anlamsal Komut Geçmişi"
 
 msgid "Semantic Filter"
-msgstr ""
+msgstr "Anlamsal Filtre"
 
 msgid "Semantic Filter cancelled after navigation"
-msgstr ""
+msgstr "Gezinmeden sonra Anlamsal Filtre iptal edildi"
 
 msgid "Semantic Filter closed"
-msgstr ""
+msgstr "Anlamsal Filtre kapatıldı"
 
 msgid "Semantic Filter is disabled in Preferences"
-msgstr ""
+msgstr "Anlamsal Filtre Tercihler'de devre dışı bırakıldı"
 
 msgid "Semantic Filter only supports local macOS folders"
-msgstr ""
+msgstr "Anlamsal Filtre yalnızca yerel macOS klasörlerini destekler"
 
 msgid "Semantic: %s"
-msgstr ""
+msgstr "Anlamsal: %s"
 
 msgid "Send Selected via Email"
-msgstr ""
+msgstr "Seçilenleri E-postayla Gönder"
 
 msgid "SendByEmail"
-msgstr ""
+msgstr "E-postayla Gönder"
 
 msgid "Sensitive"
-msgstr ""
+msgstr "Hassas"
 
 msgid "Separator"
-msgstr ""
+msgstr "Ayırıcı"
 
 msgid "Set All File Properties"
-msgstr ""
+msgstr "Tüm Dosya Özelliklerini Ayarla"
 
 msgid "Set Application Locale"
-msgstr ""
+msgstr "Uygulama Yerel Ayarını Ayarlayın"
 
 msgid "Set Bookmarks"
-msgstr ""
+msgstr "Yer İşaretlerini Ayarla"
 
 msgid "Set Current Directory"
-msgstr ""
+msgstr "Geçerli Dizini Ayarla"
 
 msgid "Set Export Command"
-msgstr ""
+msgstr "Dışa Aktarma Komutunu Ayarla"
 
 msgid "Set File Date/Time"
-msgstr ""
+msgstr "Dosya Tarihini/Saatini Ayarla"
 
 msgid "Set File Properties"
-msgstr ""
+msgstr "Dosya Özelliklerini Ayarla"
 
 msgid "Set Home Directory"
-msgstr ""
+msgstr "Ana Dizini Ayarla"
 
 msgid "Set Import Command"
-msgstr ""
+msgstr "İçe Aktarma Komutunu Ayarla"
 
 msgid "Set Mark Selection"
-msgstr ""
+msgstr "İşaret Seçimini Ayarla"
 
 msgid "Set New Directory"
-msgstr ""
+msgstr "Yeni Dizin Ayarla"
 
 msgid "Set Path"
-msgstr ""
+msgstr "Yolu Ayarla"
 
 msgid "Set Path from History"
-msgstr ""
+msgstr "Geçmişten Yolu Ayarla"
 
 msgid "Set Path from Panel"
-msgstr ""
+msgstr "Panelden Yolu Ayarla"
 
 msgid "Set Relative Path"
-msgstr ""
+msgstr "Göreli Yolu Ayarla"
 
 msgid "Set Target Directory Equal to Source"
-msgstr ""
+msgstr "Hedef Dizini Kaynağa Eşit Olarak Ayarla"
 
 msgid "Set UI Font"
-msgstr ""
+msgstr "Kullanıcı Arayüzü Yazı Tipini Ayarla"
 
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr ""
+"Tercihler'de bir API anahtarı, modeli ve API temel URL'si ayarla"
+"yın."
 
 msgid "Set current directory"
-msgstr ""
+msgstr "Geçerli dizini ayarla"
 
 msgid "Set file date/time"
-msgstr ""
+msgstr "Dosya tarihini/saatini ayarla"
 
 msgid "Set filename color"
-msgstr ""
+msgstr "Dosya adı rengini ayarla"
 
 msgid "SetAllFileProperties"
-msgstr ""
+msgstr "Tüm Dosya Özelliklerini Ayarla"
 
 msgid "SetBookmarks"
-msgstr ""
+msgstr "Yer İmlerini Ayarla"
 
 msgid "SetExportCommand"
-msgstr ""
+msgstr "SetExportCommand"
 
 msgid "SetHomeDir"
-msgstr ""
+msgstr "SetHomeDir"
 
 msgid "SetImportCommand"
-msgstr ""
+msgstr "SetImportCommand"
 
 msgid "SetLocale"
-msgstr ""
+msgstr "Yerel Ayarla"
 
 msgid "SetMarkSelection"
-msgstr ""
+msgstr "SetMarkSelection"
 
 msgid "SetNewDir"
-msgstr ""
+msgstr "Yeni Dizini Ayarla"
 
 msgid "SetPath"
-msgstr ""
+msgstr "Yol Ayarla"
 
 msgid "SetPathFromHistory"
-msgstr ""
+msgstr "SetPathFromHistory"
 
 msgid "SetPathFromPanel"
-msgstr ""
+msgstr "PathFromPanel'ı Ayarla"
 
 msgid "SetRelativePath"
-msgstr ""
+msgstr "GöreliYolu Ayarla"
 
 msgid "Settings"
-msgstr ""
+msgstr "Ayarlar"
 
 msgid "Settings saved"
 msgstr "Ayarlar kaydedildi"
 
 msgid "Setup Plugins"
-msgstr ""
+msgstr "Eklentileri Kur"
 
 msgid "Shell Execute"
-msgstr ""
+msgstr "Kabuk Yürütme"
 
 #: src/atbcmder/ui/main_window.py:986
 msgid "Sho&w Occupied Space"
@@ -4363,7 +4379,7 @@ msgid "Shortcut Conflict"
 msgstr "Kısayol Çakışması"
 
 msgid "ShortcutBar"
-msgstr ""
+msgstr "Kısayol Çubuğu"
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -4374,310 +4390,310 @@ msgid "Show &Hidden/System Files"
 msgstr "Gizli/sistem &dosyalarını göster"
 
 msgid "Show All File Operations"
-msgstr ""
+msgstr "Tüm Dosya İşlemlerini Göster"
 
 msgid "Show As Binary"
-msgstr ""
+msgstr "İkili Olarak Göster"
 
 msgid "Show As Book"
-msgstr ""
+msgstr "Kitap Olarak Göster"
 
 msgid "Show As Decimal"
-msgstr ""
+msgstr "Ondalık Olarak Göster"
 
 msgid "Show As Hexadecimal"
-msgstr ""
+msgstr "Onaltılı Olarak Göster"
 
 msgid "Show As Text"
-msgstr ""
+msgstr "Metin Olarak Göster"
 
 msgid "Show Buttons"
-msgstr ""
+msgstr "Düğmeleri Göster"
 
 msgid "Show Caret"
-msgstr ""
+msgstr "İmleci Göster"
 
 msgid "Show Checkboxes"
-msgstr ""
+msgstr "Onay Kutularını Göster"
 
 msgid "Show Code"
-msgstr ""
+msgstr "Kodu Göster"
 
 msgid "Show Command Line"
-msgstr ""
+msgstr "Komut Satırını Göster"
 
 msgid "Show Command Line History"
-msgstr ""
+msgstr "Komut Satırı Geçmişini Göster"
 
 msgid "Show Context Menu"
-msgstr ""
+msgstr "İçerik Menüsünü Göster"
 
 msgid "Show Copy Dialog"
-msgstr ""
+msgstr "Kopyalama İletişim Kutusunu Göster"
 
 msgid "Show Custom Fields Dialog"
-msgstr ""
+msgstr "Özel Alanlar İletişim Kutusunu Göster"
 
 msgid "Show Differences"
-msgstr ""
+msgstr "Farklılıkları Göster"
 
 msgid "Show Directory History"
-msgstr ""
+msgstr "Dizin Geçmişini Göster"
 
 msgid "Show Directory Hotlist"
-msgstr ""
+msgstr "Dizin Erişim Listesini Göster"
 
 msgid "Show Directory Tree Panel"
-msgstr ""
+msgstr "Dizin Ağacı Panelini Göster"
 
 msgid "Show Drive Buttons"
-msgstr ""
+msgstr "Sürüş Düğmelerini Göster"
 
 msgid "Show Drives List"
-msgstr ""
+msgstr "Sürücü Listesini Göster"
 
 msgid "Show Extended Selection by Pattern"
-msgstr ""
+msgstr "Genişletilmiş Seçimi Desene Göre Göster"
 
 msgid "Show Extended View"
-msgstr ""
+msgstr "Genişletilmiş Görünümü Göster"
 
 msgid "Show File Information"
-msgstr ""
+msgstr "Dosya Bilgilerini Göster"
 
 msgid "Show File Properties"
-msgstr ""
+msgstr "Dosya Özelliklerini Göster"
 
 msgid "Show Filename List"
-msgstr ""
+msgstr "Dosya Adı Listesini Göster"
 
 msgid "Show Files"
-msgstr ""
+msgstr "Dosyaları Göster"
 
 msgid "Show Filter"
-msgstr ""
+msgstr "Filtreyi Göster"
 
 msgid "Show Folder Information"
-msgstr ""
+msgstr "Klasör Bilgilerini Göster"
 
 msgid "Show Graphics"
-msgstr ""
+msgstr "Grafikleri Göster"
 
 msgid "Show Horizontal Tabs"
-msgstr ""
+msgstr "Yatay Sekmeleri Göster"
 
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "Menü Çubuğunu Göster"
 
 msgid "Show Message"
-msgstr ""
+msgstr "Mesajı Göster"
 
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "Fare Mesajını Göster"
 
 msgid "Show Move Dialog"
-msgstr ""
+msgstr "Taşıma İletişim Kutusunu Göster"
 
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "Yeni Sekme İletişim Kutusunu Göster"
 
 msgid "Show Office"
-msgstr ""
+msgstr "Ofisi Göster"
 
 msgid "Show Operations Log"
-msgstr ""
+msgstr "İşlem Günlüğünü Göster"
 
 msgid "Show Options Dialog"
-msgstr ""
+msgstr "Seçenekler İletişim Kutusunu Göster"
 
 msgid "Show Panel"
-msgstr ""
+msgstr "Paneli Göster"
 
 msgid "Show Path"
-msgstr ""
+msgstr "Yolu Göster"
 
 msgid "Show Plugins"
-msgstr ""
+msgstr "Eklentileri Göster"
 
 msgid "Show Progress Bar"
-msgstr ""
+msgstr "İlerleme Çubuğunu Göster"
 
 msgid "Show Quick Filter Bar"
-msgstr ""
+msgstr "Hızlı Filtre Çubuğunu Göster"
 
 msgid "Show Rename Dialog"
-msgstr ""
+msgstr "Yeniden Adlandırma İletişim Kutusunu Göster"
 
 msgid "Show Shortcut Bar"
-msgstr ""
+msgstr "Kısayol Çubuğunu Göster"
 
 msgid "Show Status Bar"
-msgstr ""
+msgstr "Durum Çubuğunu Göster"
 
 msgid "Show String"
-msgstr ""
+msgstr "Dizeyi Göster"
 
 msgid "Show System Information"
-msgstr ""
+msgstr "Sistem Bilgilerini Göster"
 
 msgid "Show Tab Bar"
-msgstr ""
+msgstr "Sekme Çubuğunu Göster"
 
 msgid "Show Tab Options"
-msgstr ""
+msgstr "Sekme Seçeneklerini Göster"
 
 msgid "Show Tabs"
-msgstr ""
+msgstr "Sekmeleri Göster"
 
 msgid "Show Tabs List"
-msgstr ""
+msgstr "Sekme Listesini Göster"
 
 msgid "Show Tabs Popup"
-msgstr ""
+msgstr "Sekmeler Açılır Penceresini Göster"
 
 msgid "Show Toolbar"
-msgstr ""
+msgstr "Araç Çubuğunu Göster"
 
 msgid "Show Tree Panel"
-msgstr ""
+msgstr "Ağaç Panelini Göster"
 
 msgid "Show Two Drives"
-msgstr ""
+msgstr "İki Sürücüyü Göster"
 
 msgid "Show Vertical Tabs"
-msgstr ""
+msgstr "Dikey Sekmeleri Göster"
 
 msgid "Show asterisk (*) for locked tabs"
-msgstr ""
+msgstr "Kilitli sekmeler için yıldız işaretini (*) göster"
 
 msgid "Show captions"
-msgstr ""
+msgstr "Altyazıları göster"
 
 msgid "Show caret"
-msgstr ""
+msgstr "İmleci göster"
 
 msgid "Show changelog"
-msgstr ""
+msgstr "Değişiklik günlüğünü göster"
 
 msgid "Show directory history"
-msgstr ""
+msgstr "Dizin geçmişini göster"
 
 msgid "Show directory hotlist"
-msgstr ""
+msgstr "Dizin etkin listesini göster"
 
 msgid "Show drive list"
-msgstr ""
+msgstr "Sürücü listesini göster"
 
 msgid "Show file and directory icons"
-msgstr ""
+msgstr "Dosya ve dizin simgelerini göster"
 
 msgid "Show hidden files and folders"
-msgstr ""
+msgstr "Gizli dosya ve klasörleri göster"
 
 msgid "Show log window"
-msgstr ""
+msgstr "Günlük penceresini göster"
 
 msgid "Show only valid environment variables"
-msgstr ""
+msgstr "Yalnızca geçerli ortam değişkenlerini göster"
 
 msgid "Show operations log"
-msgstr ""
+msgstr "İşlem günlüğünü göster"
 
 msgid "Show options menu"
-msgstr ""
+msgstr "Seçenekler menüsünü göster"
 
 msgid "Show path in hotlist popup"
-msgstr ""
+msgstr "Hotlist açılır penceresinde yolu göster"
 
 msgid "Show system info"
-msgstr ""
+msgstr "Sistem bilgilerini göster"
 
 msgid "Show tab options"
-msgstr ""
+msgstr "Sekme seçeneklerini göster"
 
 msgid "Show transparency"
-msgstr ""
+msgstr "Şeffaflığı göster"
 
 msgid "Show/Hide &Toolbar"
-msgstr ""
+msgstr "&Araç Çubuğunu Göster/Gizle"
 
 msgid "Show/Hide Semantic Command"
-msgstr ""
+msgstr "Anlamsal Komutu Göster/Gizle"
 
 msgid "Show/Hide Toolbar"
-msgstr ""
+msgstr "Araç Çubuğunu Göster/Gizle"
 
 msgid "ShowCheckBoxes"
-msgstr ""
+msgstr "Kontrol Kutularını Göster"
 
 msgid "ShowContextMenu"
-msgstr ""
+msgstr "Bağlam Menüsünü Göster"
 
 msgid "ShowCopyDialog"
-msgstr ""
+msgstr "KopyalaDialog'u Göster"
 
 msgid "ShowCustomFieldsDialog"
-msgstr ""
+msgstr "Özel Alanları Göster İletişim Kutusu"
 
 msgid "ShowDifferences"
-msgstr ""
+msgstr "Farklılıkları Göster"
 
 msgid "ShowExtendedByPattern"
-msgstr ""
+msgstr "ShowExtulatedByPattern"
 
 msgid "ShowExtendedView"
-msgstr ""
+msgstr "Genişletilmiş Görünümü Göster"
 
 msgid "ShowFilter"
-msgstr ""
+msgstr "Filtreyi Göster"
 
 msgid "ShowFolderInfo"
-msgstr ""
+msgstr "Klasör Bilgilerini Göster"
 
 msgid "ShowHorizontalTab"
-msgstr ""
+msgstr "Yatay Sekmeyi Göster"
 
 msgid "ShowMessage"
-msgstr ""
+msgstr "Mesajı Göster"
 
 msgid "ShowMouseMessage"
-msgstr ""
+msgstr "FareMesajını Göster"
 
 msgid "ShowMoveDialog"
-msgstr ""
+msgstr "ShowMoveDialog'u göster"
 
 msgid "ShowNewTabDialog"
-msgstr ""
+msgstr "Yeni Sekme İletişim Kutusunu Göster"
 
 msgid "ShowOptions"
-msgstr ""
+msgstr "Seçenekleri Göster"
 
 msgid "ShowPanel"
-msgstr ""
+msgstr "Gösteri Paneli"
 
 msgid "ShowPath"
-msgstr ""
+msgstr "Gösteri Yolu"
 
 msgid "ShowProgressBar"
-msgstr ""
+msgstr "İlerleme Çubuğunu Göster"
 
 msgid "ShowRenameDialog"
-msgstr ""
+msgstr "GösterYeniden AdlandırDialog"
 
 msgid "ShowString"
-msgstr ""
+msgstr "ShowString"
 
 msgid "ShowTabBar"
-msgstr ""
+msgstr "Sekme Çubuğunu Göster"
 
 msgid "ShowTreePanel"
-msgstr ""
+msgstr "ShowTreePanel"
 
 msgid "ShowVerticalTabs"
-msgstr ""
+msgstr "Dikey Sekmeleri Göster"
 
 msgid "Single Page"
-msgstr ""
+msgstr "Tek Sayfa"
 
 #: src/atbcmder/ui/main_window.py:1480
 #: src/atbcmder/core/fs_model.py:66
@@ -4686,7 +4702,7 @@ msgid "Size"
 msgstr "Boyut"
 
 msgid "Size range: %d to %d bytes"
-msgstr ""
+msgstr "Boyut aralığı: %d ila %d bayt"
 
 #: src/atbcmder/ui/properties_dlg.py:57
 #: src/atbcmder/ui/properties_dlg.py:220
@@ -4694,22 +4710,22 @@ msgid "Size:"
 msgstr "Boyut:"
 
 msgid "Skip"
-msgstr ""
+msgstr "Atla"
 
 msgid "Skip All"
-msgstr ""
+msgstr "Tümünü Atla"
 
 msgid "Sort By..."
-msgstr ""
+msgstr "Sırala..."
 
 msgid "Sort Descending"
-msgstr ""
+msgstr "Azalan Sıralama"
 
 msgid "Sort Directory Hotlist"
-msgstr ""
+msgstr "Dizin Etkin Listesini Sırala"
 
 msgid "Sort Folders First"
-msgstr ""
+msgstr "Önce Klasörleri Sırala"
 
 #: src/atbcmder/ui/main_window.py:1470
 #: src/atbcmder/ui/options/page_hotkeys.py:363
@@ -4737,55 +4753,55 @@ msgid "Sort by &Size"
 msgstr "Boyutuna &Göre Sırala"
 
 msgid "Sort by Attributes"
-msgstr ""
+msgstr "Niteliklere göre sırala"
 
 msgid "Sort by Content"
-msgstr ""
+msgstr "İçeriğe Göre Sırala"
 
 msgid "Sort by Date"
-msgstr ""
+msgstr "Tarihe Göre Sırala"
 
 msgid "Sort by Default"
-msgstr ""
+msgstr "Varsayılana Göre Sırala"
 
 msgid "Sort by Extension"
-msgstr ""
+msgstr "Uzantıya göre sırala"
 
 msgid "Sort by Name"
-msgstr ""
+msgstr "Ada Göre Sırala"
 
 msgid "Sort by Size"
-msgstr ""
+msgstr "Boyuta Göre Sırala"
 
 msgid "Sort by attributes"
-msgstr ""
+msgstr "Niteliklere göre sırala"
 
 msgid "Sort by content"
-msgstr ""
+msgstr "İçeriğe göre sırala"
 
 msgid "Sort by date"
-msgstr ""
+msgstr "Tarihe göre sırala"
 
 msgid "Sort by extension"
-msgstr ""
+msgstr "Uzantıya göre sırala"
 
 msgid "Sort by name"
-msgstr ""
+msgstr "Ada göre sırala"
 
 msgid "Sort by size"
-msgstr ""
+msgstr "Boyuta göre sırala"
 
 msgid "Sort descending"
-msgstr ""
+msgstr "Azalan sıralama"
 
 msgid "SortBy"
-msgstr ""
+msgstr "Sıralama ölçütü"
 
 msgid "SortByByDefault"
-msgstr ""
+msgstr "Varsayılana Göre Sırala"
 
 msgid "Sorted"
-msgstr ""
+msgstr "Sıralanmış"
 
 #: src/atbcmder/ui/options/page_fileview.py:111
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4793,65 +4809,65 @@ msgid "Sorting"
 msgstr "Sınıflandır"
 
 msgid "Sorting applied"
-msgstr ""
+msgstr "Sıralama uygulandı"
 
 msgid "Source code"
-msgstr ""
+msgstr "Kaynak kodu"
 
 msgid "Special sorting"
-msgstr ""
+msgstr "Özel sıralama"
 
 msgid "Speed: %s/s"
-msgstr ""
+msgstr "Hız: %s/s"
 
 msgid "Speed: --"
-msgstr ""
+msgstr "Hız: --"
 
 msgid "Speed: N/A"
-msgstr ""
+msgstr "Hız: Yok"
 
 #: src/atbcmder/ui/main_window.py:800
 msgid "Spl&it File..."
 msgstr "&Dosyayı Parçala"
 
 msgid "Split / Combine Files"
-msgstr ""
+msgstr "Dosyaları Böl / Birleştir"
 
 msgid "Split File"
-msgstr ""
+msgstr "Dosyayı Böl"
 
 msgid "Split Settings"
-msgstr ""
+msgstr "Bölünmüş Ayarlar"
 
 msgid "Split file"
-msgstr ""
+msgstr "Dosyayı böl"
 
 msgid "Split to Files"
-msgstr ""
+msgstr "Dosyalara Böl"
 
 msgid "SplitToFiles"
-msgstr ""
+msgstr "Dosyalara Böl"
 
 msgid "Splitting file..."
-msgstr ""
+msgstr "Dosya bölünüyor..."
 
 msgid "Spotlight Search"
-msgstr ""
+msgstr "Gündem Araması"
 
 msgid "Spotlight Search – %d result(s)"
-msgstr ""
+msgstr "Spotlight Araması – %d sonuç"
 
 msgid "Spotlight Search..."
-msgstr ""
+msgstr "Spotlight Araması..."
 
 msgid "Spotlight search (seconds):"
-msgstr ""
+msgstr "Spotlight araması (saniye):"
 
 msgid "Spotlight search is only available on macOS."
-msgstr ""
+msgstr "Spotlight araması yalnızca macOS'ta kullanılabilir."
 
 msgid "Spreadsheets"
-msgstr ""
+msgstr "E-tablolar"
 
 #: src/atbcmder/ui/archive_dlg.py:301
 #: src/atbcmder/ui/archive_dlg.py:476
@@ -4863,77 +4879,77 @@ msgid "Start"
 msgstr "Başlat"
 
 msgid "Start At:"
-msgstr ""
+msgstr "Başlangıç Tarihi:"
 
 msgid "Start Rename"
-msgstr ""
+msgstr "Yeniden Adlandırmayı Başlat"
 
 msgid "Start Search"
-msgstr ""
+msgstr "Aramayı Başlat"
 
 msgid "Start/shutdown"
-msgstr ""
+msgstr "Başlat/kapat"
 
 msgid "Status"
 msgstr "Durum"
 
 msgid "Step:"
-msgstr ""
+msgstr "Adım:"
 
 msgid "Stop"
-msgstr ""
+msgstr "Durdur"
 
 msgid "Stop Copy Operation"
-msgstr ""
+msgstr "Kopyalama İşlemini Durdurun"
 
 msgid "StopCopy"
-msgstr ""
+msgstr "Kopyalamayı Durdur"
 
 msgid "Store"
-msgstr ""
+msgstr "Mağaza"
 
 msgid "Stretch Image"
-msgstr ""
+msgstr "Görüntüyü Uzat"
 
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Yalnızca Streç Büyük"
 
 msgid "Stretch images"
-msgstr ""
+msgstr "Görselleri uzat"
 
 msgid "Stretch only large images"
-msgstr ""
+msgstr "Yalnızca büyük resimleri uzat"
 
 msgid "StringToFile"
-msgstr ""
+msgstr "DizedenDosyaya"
 
 msgid "Success"
-msgstr ""
+msgstr "Başarı"
 
 msgid "Successfully combined parts."
-msgstr ""
+msgstr "Parçaları başarıyla birleştirdi."
 
 msgid "Successfully created archive: %s"
-msgstr ""
+msgstr "Arşiv başarıyla oluşturuldu: %s"
 
 msgid "Successfully renamed %d file."
-msgstr ""
+msgstr "%d dosya başarıyla yeniden adlandırıldı."
 
 msgid "Successfully split into %d parts."
-msgstr ""
+msgstr "Başarıyla %d parçaya bölündü."
 
 #: src/atbcmder/ui/main_window.py:975
 msgid "Swap &Panels"
 msgstr "Panoları &Değiştir"
 
 msgid "Swap Focus Between Panels"
-msgstr ""
+msgstr "Odağı Paneller Arasında Değiştir"
 
 msgid "Swap focus between panels"
-msgstr ""
+msgstr "Odağı paneller arasında değiştir"
 
 msgid "Swap focus between panels (alias)"
-msgstr ""
+msgstr "Odağı paneller (takma ad) arasında değiştir"
 
 #: src/atbcmder/ui/main_window.py:1179
 msgid "Switch to &Previous Tab"
@@ -4944,147 +4960,147 @@ msgid "Switch to Nex&t Tab"
 msgstr "Sonraki &Sekmeye Geç"
 
 msgid "Switch to Next View Mode"
-msgstr ""
+msgstr "Sonraki Görünüm Moduna Geç"
 
 msgid "Switch to Other Panel"
-msgstr ""
+msgstr "Diğer Panele Geç"
 
 msgid "Switch to Previous View Mode"
-msgstr ""
+msgstr "Önceki Görünüm Moduna Geç"
 
 #: src/atbcmder/ui/main_window.py:2595
 msgid "Symbolic Link"
 msgstr "Sembolik bağlantı"
 
 msgid "Symbolic links"
-msgstr ""
+msgstr "Sembolik bağlantılar"
 
 msgid "Syn&chronize dirs..."
-msgstr ""
+msgstr "&Dizinleri senkronize et..."
 
 msgid "Sync dirs format:"
-msgstr ""
+msgstr "Dizin formatını senkronize et:"
 
 msgid "Sync target dir with source"
-msgstr ""
+msgstr "Hedef dizini kaynakla senkronize edin"
 
 msgid "SyncDirList"
-msgstr ""
+msgstr "Senkronizasyon Dizini Listesi"
 
 msgid "SyncWithExternal"
-msgstr ""
+msgstr "Harici İle Senkronizasyon"
 
 msgid "Synchronize"
-msgstr ""
+msgstr "Senkronize et"
 
 msgid "Synchronize Directories"
-msgstr ""
+msgstr "Dizinleri Senkronize Et"
 
 msgid "Synchronize Directory List"
-msgstr ""
+msgstr "Dizin Listesini Senkronize Et"
 
 msgid "Synchronize Settings"
-msgstr ""
+msgstr "Ayarları Senkronize Et"
 
 msgid "Synchronize Slave Directory"
-msgstr ""
+msgstr "Slave Dizinini Senkronize Et"
 
 msgid "Synchronize directories"
-msgstr ""
+msgstr "Dizinleri senkronize et"
 
 msgid "Synchronize with External Tool"
-msgstr ""
+msgstr "Harici Araçla Senkronize Et"
 
 msgid "Synchronized %d %s successfully."
-msgstr ""
+msgstr "%d %s başarıyla senkronize edildi."
 
 msgid "Synchronizing: %s"
-msgstr ""
+msgstr "Senkronizasyon: %s"
 
 msgid "System Benchmark"
-msgstr ""
+msgstr "Sistem Karşılaştırması"
 
 msgid "System Language"
-msgstr ""
+msgstr "Sistem Dili"
 
 msgid "Tab Appearance"
-msgstr ""
+msgstr "Sekme Görünümü"
 
 msgid "Tab Behavior"
-msgstr ""
+msgstr "Sekme Davranışı"
 
 msgid "Tab Files (*.json)"
 msgstr "Sekme Dosyaları (*.json)"
 
 msgid "Tab position:"
-msgstr ""
+msgstr "Sekme konumu:"
 
 msgid "Tab size:"
-msgstr ""
+msgstr "Sekme boyutu:"
 
 msgid "Tab width:"
-msgstr ""
+msgstr "Sekme genişliği:"
 
 msgid "TabsList"
-msgstr ""
+msgstr "SekmelerListesi"
 
 msgid "TabsPopup"
-msgstr ""
+msgstr "SekmelerAçılır Pencere"
 
 msgid "Tag"
-msgstr ""
+msgstr "Etiket"
 
 msgid "Tag Expand"
-msgstr ""
+msgstr "Etiket Genişlet"
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
 msgstr "Hedef &= Kaynak"
 
 msgid "Target = source directory"
-msgstr ""
+msgstr "Hedef = kaynak dizin"
 
 msgid "Terminal configuration"
-msgstr ""
+msgstr "Terminal konfigürasyonu"
 
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Test"
-msgstr ""
+msgstr "testi"
 
 msgid "Test Archive"
 msgstr "Arşivi Test Et"
 
 msgid "Test Connection"
-msgstr ""
+msgstr "Bağlantıyı Test Et"
 
 msgid "Test Current Selection"
-msgstr ""
+msgstr "Mevcut Seçimi Test Et"
 
 msgid "Test Model API"
-msgstr ""
+msgstr "Test Modeli API'si"
 
 msgid "Test Result"
-msgstr ""
+msgstr "Test Sonucu"
 
 msgid "Testing Model API..."
-msgstr ""
+msgstr "Model API'si test ediliyor..."
 
 msgid "Testing..."
-msgstr ""
+msgstr "Test ediliyor..."
 
 msgid "Testing…"
-msgstr ""
+msgstr "Test ediliyor…"
 
 msgid "Text '%s' not found."
-msgstr ""
+msgstr "'%s' metni bulunamadı."
 
 msgid "Text Files"
-msgstr ""
+msgstr "Metin Dosyaları"
 
 msgid "Text Files (*.txt)"
-msgstr ""
+msgstr "Metin Dosyaları (*.txt)"
 
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Metin Dosyaları (*.txt);;Tüm Dosyalar (*)"
@@ -5101,20 +5117,25 @@ msgid ""
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
 " permanently delete this item?"
 msgstr ""
+"Birimin Çöp Kutusu (geri dönüşüm kutusu) yok.\n\n\"%s\" kalıcı o"
+"larak silinecek ve kurtarılamaz.\n\nBu öğeyi kalıcı olarak silme"
+"k istiyor musunuz?"
 
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr ""
+"Hala devam eden %d dosya işlemi var.\n\nAra verip çıkmak istediğ"
+"inizden emin misiniz?"
 
 msgid "Thumbnails View Mode"
-msgstr ""
+msgstr "Küçük Resim Görüntüleme Modu"
 
 msgid "Thumbnails view"
-msgstr ""
+msgstr "Küçük resimler görünümü"
 
 msgid "Timeouts"
-msgstr ""
+msgstr "Zaman Aşımları"
 
 #: src/atbcmder/ui/copy_dialog.py:84
 #: src/atbcmder/ui/copy_dialog.py:369
@@ -5122,100 +5143,100 @@ msgid "To:"
 msgstr "Sonra:"
 
 msgid "Toggle Between Panels"
-msgstr ""
+msgstr "Paneller Arasında Geçiş Yapın"
 
 msgid "Toggle Button Bar Visibility"
-msgstr ""
+msgstr "Düğme Çubuğu Görünürlüğünü Değiştir"
 
 msgid "Toggle File Selection"
-msgstr ""
+msgstr "Dosya Seçimini Değiştir"
 
 msgid "Toggle Flat View Mode"
-msgstr ""
+msgstr "Düz Görünüm Modunu Değiştir"
 
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "Tam Ekrana Geçiş Yap"
 
 msgid "Toggle Fullscreen Console"
-msgstr ""
+msgstr "Tam Ekran Konsolunu Değiştir"
 
 msgid "Toggle Hidden Files"
-msgstr ""
+msgstr "Gizli Dosyaları Değiştir"
 
 msgid "Toggle Numlock"
-msgstr ""
+msgstr "Numlock'u aç/kapat"
 
 msgid "Toggle Quick View Panel"
-msgstr ""
+msgstr "Hızlı Görünüm Panelini Değiştir"
 
 msgid "Toggle Show/Hide Files"
-msgstr ""
+msgstr "Dosyaları Göster/Gizle seçeneğini etkinleştirin"
 
 msgid "Toggle System Files"
-msgstr ""
+msgstr "Sistem Dosyalarını Değiştir"
 
 msgid "Toggle between panels"
-msgstr ""
+msgstr "Paneller arasında geçiş yap"
 
 msgid "Toggle between search or filter"
-msgstr ""
+msgstr "Arama veya filtreleme arasında geçiş yapın"
 
 msgid "Toggle buttons"
-msgstr ""
+msgstr "Düğmeleri aç/kapat"
 
 msgid "Toggle case-sensitive sort"
-msgstr ""
+msgstr "Büyük/küçük harfe duyarlı sıralamayı aç/kapat"
 
 msgid "Toggle command line"
-msgstr ""
+msgstr "Komut satırını değiştir"
 
 msgid "Toggle directory tree"
-msgstr ""
+msgstr "Dizin ağacını değiştir"
 
 msgid "Toggle drive buttons"
-msgstr ""
+msgstr "Sürüş düğmelerini değiştir"
 
 msgid "Toggle full screen"
-msgstr ""
+msgstr "Tam ekrana geçiş yap"
 
 msgid "Toggle hidden files"
-msgstr ""
+msgstr "Gizli dosyaları değiştir"
 
 msgid "Toggle mark all"
-msgstr ""
+msgstr "Tümünü işaretlemeyi aç / kapat"
 
 msgid "Toggle menu bar"
-msgstr ""
+msgstr "Menü çubuğunu değiştir"
 
 msgid "Toggle quick filter panel"
-msgstr ""
+msgstr "Hızlı filtre panelini değiştir"
 
 msgid "Toggle status bar"
-msgstr ""
+msgstr "Durum çubuğunu değiştir"
 
 msgid "Toggle system files"
-msgstr ""
+msgstr "Sistem dosyalarını değiştir"
 
 msgid "Toggle tabs bar"
-msgstr ""
+msgstr "Sekme çubuğunu değiştir"
 
 msgid "ToggleHidden"
-msgstr ""
+msgstr "GeçişGizli"
 
 msgid "ToggleShowHide"
-msgstr ""
+msgstr "GösterGizle'yi aç/kapat"
 
 msgid "ToolBar"
-msgstr ""
+msgstr "Araç Çubuğu"
 
 msgid "Toolbar"
-msgstr ""
+msgstr "Araç Çubuğu"
 
 msgid "Toolbar customization"
-msgstr ""
+msgstr "Araç çubuğu özelleştirmesi"
 
 msgid "ToolbarRestoreDefault"
-msgstr ""
+msgstr "Araç ÇubuğuRestoreDefault"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -5224,49 +5245,49 @@ msgid "Tools"
 msgstr "Araçlar"
 
 msgid "Tooltip:"
-msgstr ""
+msgstr "Araç ipucu:"
 
 msgid "Top"
-msgstr ""
+msgstr "Üst"
 
 msgid "Total size: %d bytes"
-msgstr ""
+msgstr "Toplam boyut: %d bayt"
 
 msgid "Transfer Left"
-msgstr ""
+msgstr "Sola Aktar"
 
 msgid "Transfer Right"
-msgstr ""
+msgstr "Aktarım Hakkı"
 
 msgid "Translate"
-msgstr ""
+msgstr "Çevir"
 
 msgid "Translate Application"
-msgstr ""
+msgstr "Uygulamayı Çevir"
 
 msgid "Trash Unavailable"
-msgstr ""
+msgstr "Çöp Kutusu Kullanılamıyor"
 
 msgid "Tree View (Both Panels)"
-msgstr ""
+msgstr "Ağaç Görünümü (Her İki Panel)"
 
 msgid "Tree View (Replace)"
-msgstr ""
+msgstr "Ağaç Görünümü (Değiştir)"
 
 msgid "Tree View (Split)"
-msgstr ""
+msgstr "Ağaç Görünümü (Bölünmüş)"
 
 msgid "Tree View Menu Colors"
-msgstr ""
+msgstr "Ağaç Görünümü Menü Renkleri"
 
 msgid "Tree View Menus"
 msgstr "Ağaç Görünümü Menüleri"
 
 msgid "Tree View Mode"
-msgstr ""
+msgstr "Ağaç Görünümü Modu"
 
 msgid "Tree view"
-msgstr ""
+msgstr "Ağaç görünümü"
 
 msgid "Tree view menu color configuration is not yet available."
 msgstr "Ağaç görünümü menüsü renk yapılandırması henüz mevcut değil."
@@ -5275,10 +5296,10 @@ msgid "Tree view menu configuration is not yet available."
 msgstr "Ağaç görünümü menüsü yapılandırması henüz mevcut değil."
 
 msgid "TreeList refresh"
-msgstr ""
+msgstr "Ağaç Listesi yenileme"
 
 msgid "Two drives view"
-msgstr ""
+msgstr "İki sürücü görünümü"
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5286,58 +5307,58 @@ msgid "Type"
 msgstr "Türü"
 
 msgid "UI SetFont"
-msgstr ""
+msgstr "Kullanıcı Arayüzü SetFont"
 
 msgid "UI SetFont defaults"
-msgstr ""
+msgstr "Kullanıcı Arayüzü SetFont varsayılanları"
 
 msgid "UPPERCASE"
-msgstr ""
+msgstr "BÜYÜK HARF"
 
 msgid "Undo Last Action"
-msgstr ""
+msgstr "Son Eylemi Geri Al"
 
 msgid "Undo Last Selection"
-msgstr ""
+msgstr "Son Seçimi Geri Al"
 
 msgid "UndoSelection"
-msgstr ""
+msgstr "Seçimi Geri Al"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Bilinmiyor"
 
 msgid "Unknown Album"
-msgstr ""
+msgstr "Bilinmeyen Albüm"
 
 msgid "Unknown Artist"
-msgstr ""
+msgstr "Bilinmeyen Sanatçı"
 
 msgid "Unknown Title"
-msgstr ""
+msgstr "Bilinmeyen Başlık"
 
 msgid "Unmark Current Extension"
-msgstr ""
+msgstr "Mevcut Uzantının İşaretini Kaldır"
 
 msgid "Unmark all files"
-msgstr ""
+msgstr "Tüm dosyaların işaretini kaldır"
 
 msgid "Unmark all with same extension"
-msgstr ""
+msgstr "Aynı uzantıya sahip olanların tümünün işaretini kaldır"
 
 msgid "Unmark all with same name"
-msgstr ""
+msgstr "Aynı adı taşıyanların tümünün işaretini kaldır"
 
 msgid "Unmark group"
-msgstr ""
+msgstr "Grubun işaretini kaldır"
 
 msgid "Unmark group by pattern"
-msgstr ""
+msgstr "Desene göre grubun işaretini kaldır"
 
 msgid "UnmarkEverything"
-msgstr ""
+msgstr "Her Şeyin İşaretini Kaldır"
 
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Kaydedilmemiş Değişiklikler"
 
 msgid "Unselect All with Same &Name"
 msgstr "Aynı &İsme Sahip Olanların Tümünün Seçimini Kaldır"
@@ -5346,61 +5367,61 @@ msgid "Unselect All with Same Name and E&xtension"
 msgstr "Aynı İsim ve &Uzantıya Sahip Olanların Tümünün Seçimini Kaldır"
 
 msgid "Updated files position:"
-msgstr ""
+msgstr "Güncellenen dosyaların konumu:"
 
 msgid "Upload Files"
-msgstr ""
+msgstr "Dosyaları Yükle"
 
 msgid "UploadFiles"
-msgstr ""
+msgstr "Dosyaları Yükle"
 
 msgid "Use Regular Expressions (Regex)"
-msgstr ""
+msgstr "Normal İfadeler Kullanın (Regex)"
 
 msgid "Use System Trash when deleting"
-msgstr ""
+msgstr "Silerken Sistem Çöp Kutusu'nu kullanın"
 
 msgid "Use configuration path"
-msgstr ""
+msgstr "Yapılandırma yolunu kullan"
 
 msgid "Use external editor"
-msgstr ""
+msgstr "Harici düzenleyiciyi kullan"
 
 msgid "Use external viewer"
-msgstr ""
+msgstr "Harici görüntüleyiciyi kullan"
 
 msgid "Username:"
-msgstr ""
+msgstr "Kullanıcı adı:"
 
 msgid "VFS plugin installation is not yet implemented."
 msgstr "VFS eklentisi yükleme henüz uygulanmadı."
 
 msgid "Validation"
-msgstr ""
+msgstr "Doğrulama"
 
 msgid "Verification complete: %d passed, %d failed."
-msgstr ""
+msgstr "Doğrulama tamamlandı: %d başarılı oldu, %d başarısız oldu."
 
 msgid "Verify Checksums"
-msgstr ""
+msgstr "Sağlama Toplamlarını Doğrulayın"
 
 msgid "Verify File"
-msgstr ""
+msgstr "Dosyayı Doğrula"
 
 msgid "Verify after copy"
-msgstr ""
+msgstr "Kopyaladıktan sonra doğrula"
 
 msgid "Verify algorithm:"
-msgstr ""
+msgstr "Algoritmayı doğrulayın:"
 
 msgid "Verify checksum"
-msgstr ""
+msgstr "Sağlama toplamını doğrula"
 
 msgid "Version: 1.0.0 (Beta)"
-msgstr ""
+msgstr "Sürüm: 1.0.0 (Beta)"
 
 msgid "Video"
-msgstr ""
+msgstr "video"
 
 #: src/atbcmder/ui/main_window.py:708
 #: src/atbcmder/ui/options/page_hotkeys.py:411
@@ -5408,155 +5429,158 @@ msgid "View"
 msgstr "Göster"
 
 msgid "View - %s"
-msgstr ""
+msgstr "Görüntüle - %s"
 
 msgid "View All Images"
-msgstr ""
+msgstr "Tüm Görselleri Görüntüle"
 
 msgid "View Archive"
-msgstr ""
+msgstr "Arşivi Görüntüle"
 
 msgid "View Changelog"
-msgstr ""
+msgstr "Değişiklik Günlüğünü Görüntüle"
 
 msgid "View File"
-msgstr ""
+msgstr "Dosyayı Görüntüle"
 
 msgid "View File Details"
-msgstr ""
+msgstr "Dosya Ayrıntılarını Görüntüle"
 
 msgid "View History Next"
-msgstr ""
+msgstr "Geçmişi Görüntüle Sonraki"
 
 msgid "View History Previous"
-msgstr ""
+msgstr "Geçmişi Görüntüle Önceki"
 
 msgid "View Operations Log"
-msgstr ""
+msgstr "Operasyon Günlüğünü Görüntüle"
 
 msgid "View Operations Panel"
-msgstr ""
+msgstr "Operasyon Panelini Görüntüle"
 
 msgid "View Runtime Properties"
-msgstr ""
+msgstr "Çalışma Zamanı Özelliklerini Görüntüle"
 
 msgid "View as archive"
-msgstr ""
+msgstr "Arşiv olarak görüntüle"
 
 msgid "View file"
-msgstr ""
+msgstr "Dosyayı görüntüle"
 
 msgid "View log file content"
-msgstr ""
+msgstr "Günlük dosyası içeriğini görüntüle"
 
 msgid "ViewAllImages"
-msgstr ""
+msgstr "Tüm Resimleri Görüntüle"
 
 msgid "ViewFileDetails"
-msgstr ""
+msgstr "Dosya Ayrıntılarını Görüntüle"
 
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
 msgstr "Göster"
 
 msgid "Viewer configuration"
-msgstr ""
+msgstr "Görüntüleyici yapılandırması"
 
 msgid "Virtual Filesystems"
 msgstr "Sanal Dosya Sistemleri (VFS)"
 
 msgid "Visible items"
-msgstr ""
+msgstr "Görünür öğeler"
 
 msgid "Visit Homepage"
-msgstr ""
+msgstr "Ana Sayfayı Ziyaret Et"
 
 msgid "Visit homepage"
-msgstr ""
+msgstr "Ana sayfayı ziyaret edin"
 
 msgid "WCX Plugin Configuration"
-msgstr ""
+msgstr "WCX Eklenti Yapılandırması"
 
 msgid "WCX config view mode:"
-msgstr ""
+msgstr "WCX yapılandırma görüntüleme modu:"
 
 msgid "WCX plugin config"
-msgstr ""
+msgstr "WCX eklenti yapılandırması"
 
 msgid "WDX Plugin Configuration"
-msgstr ""
+msgstr "WDX Eklenti Yapılandırması"
 
 msgid "WDX plugin config"
-msgstr ""
+msgstr "WDX eklenti yapılandırması"
 
 msgid "WFX Plugin Configuration"
-msgstr ""
+msgstr "WFX Eklenti Yapılandırması"
 
 msgid "WFX plugin config"
-msgstr ""
+msgstr "WFX eklentisi yapılandırması"
 
 msgid "WLX Plugin Configuration"
-msgstr ""
+msgstr "WLX Eklenti Yapılandırması"
 
 msgid "WLX plugin config"
-msgstr ""
+msgstr "WLX eklenti yapılandırması"
 
 msgid "Wait time before open:"
-msgstr ""
+msgstr "Açmadan önce bekleme süresi:"
 
 msgid "Wave"
-msgstr ""
+msgstr "Dalga"
 
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
-msgstr ""
+msgstr "Ne yapmak istersin?"
 
 msgid "When &directory exists:"
-msgstr ""
+msgstr "&dizin mevcut olduğunda:"
 
 msgid "When cannot set &property:"
-msgstr ""
+msgstr "&Özellik ne zaman ayarlanamıyor:"
 
 msgid "When cannot set property:"
-msgstr ""
+msgstr "Özellik ne zaman ayarlanamıyor:"
 
 msgid "When directory exists:"
-msgstr ""
+msgstr "Dizin mevcut olduğunda:"
 
 msgid "When f&ile exists:"
-msgstr ""
+msgstr "Dosya&dosya mevcut olduğunda:"
 
 msgid "When file exists:"
-msgstr ""
+msgstr "Dosya mevcut olduğunda:"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "
 "the file panel to set fixed widths; they are saved automatically"
 "."
 msgstr ""
+"İşaretlenmediğinde sütun genişlikleri sabitlenir. Sabit genişlik"
+"leri ayarlamak için dosya panelindeki sütun kenarlıklarını sürük"
+"leyin; otomatik olarak kaydedilirler."
 
 msgid "Where to add new entries:"
-msgstr ""
+msgstr "Yeni girişlerin nereye ekleneceği:"
 
 msgid "Window position saved"
 msgstr "Pencere konumu kaydedildi"
 
 msgid "Wipe Progress"
-msgstr ""
+msgstr "İlerlemeyi Sil"
 
 msgid "Word wrap"
-msgstr ""
+msgstr "Kelime kaydırma"
 
 msgid "Would you like to overwrite it?"
-msgstr ""
+msgstr "Üzerine yazmak ister misiniz?"
 
 msgid "Wrap Text"
-msgstr ""
+msgstr "Metni Sar"
 
 msgid "Wrap text"
-msgstr ""
+msgstr "Metni kaydır"
 
 #: src/atbcmder/ui/properties_dlg.py:87
 #: src/atbcmder/ui/properties_dlg.py:98
@@ -5568,115 +5592,119 @@ msgid "Write"
 msgstr "Yazma"
 
 msgid "Write String to File"
-msgstr ""
+msgstr "Dizeyi Dosyaya Yaz"
 
 msgid "XML Files (*.xml);;All Files (*)"
-msgstr ""
+msgstr "XML Dosyaları (*.xml);;Tüm Dosyalar (*)"
 
 msgid "You have unsaved changes. Do you want to save them before closing?"
 msgstr ""
+"Kaydedilmemiş değişiklikleriniz var. Kapatmadan önce bunları kay"
+"detmek ister misiniz?"
 
 msgid "Your system language (%s) is not supported — displaying in English"
-msgstr ""
+msgstr "Sistem diliniz (%s) desteklenmiyor — İngilizce görüntüleniyor"
 
 msgid "Zoom (Control + Mouse Wheel)"
-msgstr ""
+msgstr "Yakınlaştırma (Kontrol + Fare Tekerleği)"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Yakınlaştır"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Uzaklaştır"
 
 msgid "ZoomIn"
-msgstr ""
+msgstr "Yakınlaştır"
 
 msgid "ZoomOut"
-msgstr ""
+msgstr "Uzaklaştır"
 
 msgid "ZoomReset"
-msgstr ""
+msgstr "YakınlaştırmaSıfırla"
 
 msgid "[E]=Extension, [C]=Counter"
-msgstr ""
+msgstr "[E]=Uzantı, [C]=Sayaç"
 
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
 ", [h][m][s]=Time"
 msgstr ""
+"[N]=Ad, [N1-5]=Karakter 1-5, [E]=Harici, [C]=Sayaç, [Y][M][D]=Ta"
+"rih, [h][m][s]=Zaman"
 
 msgid "[Semantic] %s $"
-msgstr ""
+msgstr "[Anlamsal] %s $"
 
 msgid "bzip2 path:"
-msgstr ""
+msgstr "bzip2 yolu:"
 
 msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr ""
+msgstr "örneğin *.txt; *.py (noktalı virgülle ayrılmış)"
 
 msgid "file"
-msgstr ""
+msgstr "dosya"
 
 msgid "gzip path:"
-msgstr ""
+msgstr "gzip yolu:"
 
 msgid "hostname or IP"
-msgstr ""
+msgstr "ana bilgisayar adı veya IP"
 
 msgid "item"
-msgstr ""
+msgstr "öğe"
 
 msgid "local rules"
-msgstr ""
+msgstr "yerel kurallar"
 
 msgid "lowercase"
-msgstr ""
+msgstr "küçük harf"
 
 msgid "password (not stored unless 'Remember' is checked)"
-msgstr ""
+msgstr "şifre ('Hatırla' işaretli olmadığı sürece saklanmaz)"
 
 msgid "tar path:"
-msgstr ""
+msgstr "katran yolu:"
 
 msgid "username"
-msgstr ""
+msgstr "kullanıcı adı"
 
 msgid "xz path:"
-msgstr ""
+msgstr "xz yolu:"
 
 msgid "zip path:"
-msgstr ""
+msgstr "zip yolu:"
 
 msgid "… and %d more"
-msgstr ""
+msgstr "… ve %d tane daha"
 
 msgid "← Prev"
 msgstr "← Önceki"
 
 msgid "⏪ 10s"
-msgstr ""
+msgstr "⏪ 10s"
 
 msgid "⏪ Prev 1MB"
-msgstr ""
+msgstr "⏪ Önceki 1MB"
 
 msgid "➕ New"
-msgstr ""
+msgstr "➕ Yeni"
 
 msgid "⧉ Duplicate"
-msgstr ""
+msgstr "⧉ Çoğalt"
 
 msgid "🎵 Audio Playing"
-msgstr ""
+msgstr "🎵 Ses Çalma"
 
 msgid "💾 Save"
-msgstr ""
+msgstr "💾 Kaydet"
 
 msgid "🔍 Test Connection"
-msgstr ""
+msgstr "🔍 Bağlantıyı Test Et"
 
 msgid "🔗 Connect"
-msgstr ""
+msgstr "🔗 Bağlan"
 
 msgid "🗑 Delete"
-msgstr ""
+msgstr "🗑 Sil"
 

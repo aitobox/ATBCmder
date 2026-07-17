@@ -2,40 +2,40 @@ msgid ""
 msgstr ""
 
 msgid "\n[Process exited with code %d]"
-msgstr ""
+msgstr "[Proces afgesloten met code %d]"
 
 msgid " bytes"
-msgstr ""
+msgstr "bytes"
 
 msgid " ms"
-msgstr ""
+msgstr "mevrouw"
 
 msgid "%d differences"
 msgstr "%d verschillen"
 
 msgid "%d items"
-msgstr ""
+msgstr "%d artikelen"
 
 msgid "%d items in %s"
-msgstr ""
+msgstr "%d artikelen in %s"
 
 msgid "%d of %d files completed (%s of %s)"
-msgstr ""
+msgstr "%d van %d bestanden voltooid (%s van %s)"
 
 msgid "%d of %d files completed."
-msgstr ""
+msgstr "%d van %d bestanden voltooid."
 
 msgid "%d results via %s"
-msgstr ""
+msgstr "%d resultaten via %s"
 
 msgid "%s $"
-msgstr ""
+msgstr "%s $"
 
 msgid "%s %d matching items"
-msgstr ""
+msgstr "%s %d overeenkomende items"
 
 msgid "%s Progress"
-msgstr ""
+msgstr "%s Vooruitgang"
 
 #: src/atbcmder/ui/main_window.py:1306
 msgid "&About"
@@ -53,7 +53,7 @@ msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Kopieer alle tabbladen naar het tegenoverliggende paneel (&C)"
 
 msgid "&Export Configuration..."
-msgstr ""
+msgstr "&Configuratie exporteren..."
 
 #: src/atbcmder/ui/main_window.py:795
 msgid "&Extract Files..."
@@ -73,7 +73,7 @@ msgid "&Horizontal Panels Mode"
 msgstr "&Horizontale paneelmodus"
 
 msgid "&Import Configuration..."
-msgstr ""
+msgstr "&Configuratie importeren..."
 
 #: src/atbcmder/ui/main_window.py:1295
 msgid "&Keyboard"
@@ -136,7 +136,7 @@ msgid "&Verify Checksum..."
 msgstr "Verifieer checksum..."
 
 msgid "&Visit ATBCmder Website"
-msgstr ""
+msgstr "&Bezoek de ATBCMder-website"
 
 msgid "(No history yet)"
 msgstr "(Nog geen geschiedenis)"
@@ -145,115 +145,117 @@ msgid "(No saved connections)"
 msgstr "(Geen opgeslagen verbindingen)"
 
 msgid "(unknown)"
-msgstr ""
+msgstr "(onbekend)"
 
 msgid "... and %d more errors."
-msgstr ""
+msgstr "... en %d meer fouten."
 
 msgid "1.44 MB (Floppy)"
-msgstr ""
+msgstr "1,44 MB (diskette)"
 
 msgid "100 MB (ZIP Drive)"
-msgstr ""
+msgstr "100 MB (ZIP-schijf)"
 
 msgid "10s ⏩"
-msgstr ""
+msgstr "10s ⏩"
 
 msgid "1:1"
 msgstr "1:1"
 
 msgid "4.7 GB (DVD)"
-msgstr ""
+msgstr "4,7 GB (dvd)"
 
 msgid "650 MB (CD)"
-msgstr ""
+msgstr "650 MB (cd)"
 
 msgid "700 MB (CD)"
-msgstr ""
+msgstr "700 MB (cd)"
 
 msgid "7za/7z path:"
-msgstr ""
+msgstr "7za/7z-pad:"
 
 msgid "<b>Destination info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>Bestemmingsinformatie:</b> %s<br><br>"
 
 msgid "<b>Destination:</b> %s<br>"
-msgstr ""
+msgstr "<b>Bestemming:</b> %s<br>"
 
 msgid "<b>File already exists at the destination.</b><br><br>"
-msgstr ""
+msgstr "<b>Bestand bestaat al op de bestemming.</b><br><br>"
 
 msgid "<b>Source info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>Broninformatie:</b> %s<br><br>"
 
 msgid "<b>Source:</b> %s<br>"
-msgstr ""
+msgstr "<b>Bron:</b> %s<br>"
 
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr ""
+"Er bestaat al een verbinding met de naam '%s'.\nGebruik een ande"
+"r etiket."
 
 msgid "A dual-pane file manager for macOS."
-msgstr ""
+msgstr "Een bestandsbeheerder met twee vensters voor macOS."
 
 msgid "AI"
-msgstr ""
+msgstr "AI"
 
 msgid "AI Provider"
-msgstr ""
+msgstr "AI-aanbieder"
 
 msgid "AI request (seconds):"
-msgstr ""
+msgstr "AI-verzoek (seconden):"
 
 msgid "API base URL:"
-msgstr ""
+msgstr "API-basis-URL:"
 
 msgid "API key, base URL, and model are required for testing."
-msgstr ""
+msgstr "Voor het testen zijn API-sleutel, basis-URL en model vereist."
 
 msgid "API key:"
-msgstr ""
+msgstr "API-sleutel:"
 
 msgid "ATBCmder"
-msgstr ""
+msgstr "ATBCMder"
 
 msgid "About"
-msgstr ""
+msgstr "Over"
 
 msgid "About ATBCmder"
-msgstr ""
+msgstr "Over ATBCMder"
 
 msgid "Absolute"
-msgstr ""
+msgstr "Absoluut"
 
 msgid "Activate Tab By Index 1"
-msgstr ""
+msgstr "Activeer tabblad op index 1"
 
 msgid "Activate Tab By Index 2"
-msgstr ""
+msgstr "Activeer tabblad op index 2"
 
 msgid "Activate Tab By Index 3"
-msgstr ""
+msgstr "Activeer tabblad op index 3"
 
 msgid "Activate Tab By Index 4"
-msgstr ""
+msgstr "Activeer tabblad op index 4"
 
 msgid "Activate Tab By Index 5"
-msgstr ""
+msgstr "Activeer tabblad op index 5"
 
 msgid "Activate Tab By Index 6"
-msgstr ""
+msgstr "Activeer tabblad op index 6"
 
 msgid "Activate Tab By Index 7"
-msgstr ""
+msgstr "Activeer tabblad op index 7"
 
 msgid "Activate Tab By Index 8"
-msgstr ""
+msgstr "Activeer tabblad op index 8"
 
 msgid "Activate Tab By Index 9"
-msgstr ""
+msgstr "Activeer tabblad op index 9"
 
 msgid "Activate panel on tab click"
-msgstr ""
+msgstr "Activeer het paneel door op het tabblad te klikken"
 
 msgid "Active Searches"
 msgstr "Actieve zoekopdrachten"
@@ -266,50 +268,50 @@ msgid "Add"
 msgstr "Toe&voegen"
 
 msgid "Add Connection..."
-msgstr ""
+msgstr "Verbinding toevoegen..."
 
 msgid "Add Current Directory"
-msgstr ""
+msgstr "Voeg huidige map toe"
 
 msgid "Add Current Directory to Hotlist"
-msgstr ""
+msgstr "Voeg huidige directory toe aan hotlist"
 
 msgid "Add Filename To Command Line"
-msgstr ""
+msgstr "Bestandsnaam toevoegen aan opdrachtregel"
 
 msgid "Add New Search"
-msgstr ""
+msgstr "Nieuwe zoekopdracht toevoegen"
 
 msgid "Add Path And Filename To Command Line"
-msgstr ""
+msgstr "Voeg pad en bestandsnaam toe aan de opdrachtregel"
 
 msgid "Add Path to Command Line"
-msgstr ""
+msgstr "Pad toevoegen aan opdrachtregel"
 
 #: src/atbcmder/ui/main_window.py:3727
 msgid "Add Plugin"
 msgstr "Invoegsel toevoegen"
 
 msgid "Add To Queue #1"
-msgstr ""
+msgstr "Toevoegen aan wachtrij #1"
 
 msgid "Add a new connection"
-msgstr ""
+msgstr "Voeg een nieuwe verbinding toe"
 
 msgid "Add current dir to hotlist"
-msgstr ""
+msgstr "Voeg huidige map toe aan hotlist"
 
 msgid "Add path to command line"
-msgstr ""
+msgstr "Voeg pad toe aan de opdrachtregel"
 
 msgid "Add target panel to hotlist entries"
-msgstr ""
+msgstr "Doelpaneel toevoegen aan hotlist-items"
 
 msgid "Add to Directory Hotlist"
-msgstr ""
+msgstr "Toevoegen aan Directory-hotlist"
 
 msgid "Add to selection"
-msgstr ""
+msgstr "Toevoegen aan selectie"
 
 #: src/atbcmder/ui/options/page_hotlist.py:37
 #: src/atbcmder/ui/options/page_plugins.py:91
@@ -317,47 +319,47 @@ msgid "Add..."
 msgstr "Toevoegen..."
 
 msgid "Advanced Filters"
-msgstr ""
+msgstr "Geavanceerde filters"
 
 msgid "All Files (*)"
-msgstr ""
+msgstr "Alle bestanden (*)"
 
 msgid "All search dialogs closed"
 msgstr "Alle zoekdialogen gesloten"
 
 msgid "AllFileOperations"
-msgstr ""
+msgstr "AlleBestandsbewerkingen"
 
 msgid "Always show tab bar"
-msgstr ""
+msgstr "Toon altijd de tabbalk"
 
 #: src/atbcmder/ui/options/page_toolbar.py:163
 msgid "Appearance"
 msgstr "Uiterlijk"
 
 msgid "Application Theme:"
-msgstr ""
+msgstr "Toepassingsthema:"
 
 msgid "Applications"
-msgstr ""
+msgstr "Toepassingen"
 
 msgid "Apply File Attributes"
-msgstr ""
+msgstr "Bestandskenmerken toepassen"
 
 msgid "Apply File Command"
-msgstr ""
+msgstr "Bestandsopdracht toepassen"
 
 msgid "Apply shell command to file"
-msgstr ""
+msgstr "Pas de shell-opdracht toe op het bestand"
 
 msgid "ApplyFileAttr"
-msgstr ""
+msgstr "ToepassenBestandAttr"
 
 msgid "Archive Format:"
-msgstr ""
+msgstr "Archiefformaat:"
 
 msgid "Archive Parameters"
-msgstr ""
+msgstr "Archiefparameters"
 
 msgid "Archive test FAILED for:\n%s"
 msgstr "Archieftest MISLUKT voor:\n%s"
@@ -366,120 +368,124 @@ msgid "Archive test passed for:\n%s"
 msgstr "Archieftest geslaagd voor:\n%s"
 
 msgid "Archive to extract:"
-msgstr ""
+msgstr "Archief om uit te pakken:"
 
 msgid "Archives"
-msgstr ""
+msgstr "Archief"
 
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
 ".txz *.7z)"
 msgstr ""
+"Archief (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *."
+"txz *.7z)"
 
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr ""
+"Weet u zeker dat u %d item(s) PERMANENT WISSEN (veilig verwijder"
+"en)? Gegevens kunnen niet worden hersteld."
 
 msgid "Are you sure you want to delete %d item(s)?"
-msgstr ""
+msgstr "Weet u zeker dat u %d item(s) wilt verwijderen?"
 
 msgid "Are you sure you want to delete connection '%s'?"
-msgstr ""
+msgstr "Weet u zeker dat u verbinding '%s' wilt verwijderen?"
 
 msgid "Are you sure you want to synchronize the directories?"
-msgstr ""
+msgstr "Weet u zeker dat u de mappen wilt synchroniseren?"
 
 msgid "Args:"
-msgstr ""
+msgstr "Argumenten:"
 
 msgid "Ascending"
-msgstr ""
+msgstr "Oplopend"
 
 msgid "Ask"
-msgstr ""
+msgstr "Vraag"
 
 msgid "Asymmetric (Delete target if missing in source)"
-msgstr ""
+msgstr "Asymmetrisch (Verwijder doel als het ontbreekt in de bron)"
 
 #: src/atbcmder/ui/main_window.py:1488
 msgid "Attributes"
 msgstr "Attributen"
 
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 msgid "Audio Player"
-msgstr ""
+msgstr "Audiospeler"
 
 msgid "Auto-copy selection"
-msgstr ""
+msgstr "Selectie automatisch kopiëren"
 
 msgid "Auto-rename"
-msgstr ""
+msgstr "Automatisch hernoemen"
 
 msgid "Auto-rename target"
-msgstr ""
+msgstr "Doel automatisch hernoemen"
 
 msgid "Auto-rotate by EXIF"
-msgstr ""
+msgstr "Automatisch roteren door EXIF"
 
 msgid "Auto-tweak plugins on startup"
-msgstr ""
+msgstr "Plug-ins automatisch aanpassen bij het opstarten"
 
 msgid "Average"
-msgstr ""
+msgstr "Gemiddeld"
 
 msgid "Average mode"
-msgstr ""
+msgstr "Gemiddelde modus"
 
 msgid "Average mode padding factor:"
-msgstr ""
+msgstr "Gemiddelde opvulfactor voor modus:"
 
 msgid "Average size: %d bytes"
-msgstr ""
+msgstr "Gemiddelde grootte: %d bytes"
 
 msgid "Background"
 msgstr "Achtergrond"
 
 msgid "Background &Operations..."
-msgstr ""
+msgstr "Achtergrond & Operaties..."
 
 msgid "Background Operations"
-msgstr ""
+msgstr "Achtergrondoperaties"
 
 msgid "Backup"
-msgstr ""
+msgstr "Back-up"
 
 msgid "Backup Files"
-msgstr ""
+msgstr "Back-upbestanden"
 
 msgid "BackupRestore"
-msgstr ""
+msgstr "Back-upHerstellen"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Bar-bestanden (*.bar);;Alle bestanden (*)"
 
 msgid "Bar size:"
-msgstr ""
+msgstr "Maat staaf:"
 
 msgid "Beginning (name must start with first typed character)"
-msgstr ""
+msgstr "Begin (naam moet beginnen met het eerste getypte teken)"
 
 msgid "Benchmark"
-msgstr ""
+msgstr "Benchmark"
 
 msgid "Block indent:"
-msgstr ""
+msgstr "Inspringing blokkeren:"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Bladwijzers"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Onderkant"
 
 msgid "Brief View Mode"
-msgstr ""
+msgstr "Korte weergavemodus"
 
 #: src/atbcmder/ui/main_window.py:1015
 #: src/atbcmder/ui/options/page_hotkeys.py:25
@@ -487,19 +493,19 @@ msgid "Brief view"
 msgstr "Korte weergave"
 
 msgid "Browse network shares"
-msgstr ""
+msgstr "Blader door netwerkshares"
 
 msgid "Buffer size (bytes):"
-msgstr ""
+msgstr "Buffergrootte (bytes):"
 
 msgid "Building Flat View..."
-msgstr ""
+msgstr "Gebouw plat uitzicht..."
 
 msgid "Buttons bar configuration"
-msgstr ""
+msgstr "Configuratie van de knoppenbalk"
 
 msgid "By archive format"
-msgstr ""
+msgstr "Per archiefformaat"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "By plugin"
@@ -510,7 +516,7 @@ msgid "C&onfiguration"
 msgstr "&Instellingen"
 
 msgid "Calculate"
-msgstr ""
+msgstr "Bereken"
 
 #: src/atbcmder/ui/main_window.py:773
 msgid "Calculate &Occupied Space"
@@ -521,19 +527,19 @@ msgid "Calculate Check&sum..."
 msgstr "Bereken checksum..."
 
 msgid "Calculate File Checksums"
-msgstr ""
+msgstr "Bereken bestandscontrolesommen"
 
 msgid "Calculate Space"
-msgstr ""
+msgstr "Bereken de ruimte"
 
 msgid "Calculate checksum"
-msgstr ""
+msgstr "Bereken de controlesom"
 
 msgid "Calculate space"
-msgstr ""
+msgstr "Bereken de ruimte"
 
 msgid "Calculate statistics"
-msgstr ""
+msgstr "Bereken statistieken"
 
 msgid "Calculation cancelled"
 msgstr "Berekening geannuleerd"
@@ -551,49 +557,49 @@ msgid "Cancel"
 msgstr "Annuleren"
 
 msgid "Cancel Close"
-msgstr ""
+msgstr "Annuleren Sluiten"
 
 msgid "Cancel Copy Operation"
-msgstr ""
+msgstr "Kopieerbewerking annuleren"
 
 msgid "Cancel Copy Progress"
-msgstr ""
+msgstr "Annuleer de kopieervoortgang"
 
 msgid "Cancel Current File Operation"
-msgstr ""
+msgstr "Annuleer huidige bestandsbewerking"
 
 msgid "Cancel File Search"
-msgstr ""
+msgstr "Annuleer het zoeken naar bestanden"
 
 msgid "Cancel Task"
-msgstr ""
+msgstr "Taak annuleren"
 
 msgid "CancelCopy"
-msgstr ""
+msgstr "AnnulerenKopiëren"
 
 msgid "CancelFileOperation"
-msgstr ""
+msgstr "Bestandsbewerking annuleren"
 
 msgid "CancelFileSearch"
-msgstr ""
+msgstr "Bestand zoeken annuleren"
 
 msgid "Cancelled."
-msgstr ""
+msgstr "Geannuleerd."
 
 msgid "Cancelling... Please wait."
-msgstr ""
+msgstr "Annuleren... Een ogenblik geduld."
 
 msgid "Cannot load image:\n%s"
 msgstr "Kan afbeelding niet laden:\n%s"
 
 msgid "Cannot preview: %s"
-msgstr ""
+msgstr "Kan geen voorbeeld bekijken: %s"
 
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Kan archief niet testen:\n%s\n\n%s"
 
 msgid "Case Conversion"
-msgstr ""
+msgstr "Casusconversie"
 
 #: src/atbcmder/ui/quick_search_overlay.py:45
 #: src/atbcmder/ui/multi_rename.py:100
@@ -602,116 +608,118 @@ msgid "Case Sensitive"
 msgstr "Hoofdlettergevoelig"
 
 msgid "Case Sensitive Sorting"
-msgstr ""
+msgstr "Hoofdlettergevoelig sorteren"
 
 msgid "Case sensitive content search"
-msgstr ""
+msgstr "Zoeken naar hoofdlettergevoelige inhoud"
 
 msgid "Case sensitive sorting"
-msgstr ""
+msgstr "Hoofdlettergevoelig sorteren"
 
 msgid "Center images"
-msgstr ""
+msgstr "Afbeeldingen centreren"
 
 #: src/atbcmder/ui/main_window.py:763
 msgid "Change &Attributes..."
 msgstr "Wijzig attributen..."
 
 msgid "Change Directory"
-msgstr ""
+msgstr "Wijzig map"
 
 msgid "Change File Attributes"
-msgstr ""
+msgstr "Bestandskenmerken wijzigen"
 
 msgid "Change Panel Root Directory"
-msgstr ""
+msgstr "Wijzig de hoofdmap van het paneel"
 
 msgid "Change directory"
-msgstr ""
+msgstr "Wijzig map"
 
 msgid "Change to home directory"
-msgstr ""
+msgstr "Ga naar de thuismap"
 
 msgid "Change to parent"
-msgstr ""
+msgstr "Verander naar ouder"
 
 msgid "Change to root"
-msgstr ""
+msgstr "Wijzig naar root"
 
 msgid "ChangeFileAttr"
-msgstr ""
+msgstr "WijzigBestandAttr"
 
 msgid "ChangePanelRoot"
-msgstr ""
+msgstr "WijzigPanelRoot"
 
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr ""
+"Wijzigingen zijn onmiddellijk van toepassing. Schakel hier op el"
+"k gewenst moment terug."
 
 msgid "Check for New Version"
-msgstr ""
+msgstr "Controleer op nieuwe versie"
 
 msgid "Check for Updates"
-msgstr ""
+msgstr "Controleer op updates"
 
 msgid "Check for Updates Options"
-msgstr ""
+msgstr "Controleer op updatesopties"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "Controleer op updates"
 
 msgid "Check for updates dialog"
-msgstr ""
+msgstr "Dialoogvenster Controleer op updates"
 
 msgid "Check free space"
-msgstr ""
+msgstr "Controleer vrije ruimte"
 
 msgid "CheckForNewVersion"
-msgstr ""
+msgstr "ControleerVoorNieuweVersie"
 
 msgid "Checksum Calculator"
-msgstr ""
+msgstr "Controlesomcalculator"
 
 msgid "Checksum Files (*.%s)"
-msgstr ""
+msgstr "Controlesombestanden (*.%s)"
 
 msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
-msgstr ""
+msgstr "Controlesombestanden (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
 
 msgid "Checksum file saved successfully."
-msgstr ""
+msgstr "Checksum-bestand is succesvol opgeslagen."
 
 msgid "Choose..."
-msgstr ""
+msgstr "Kies..."
 
 msgid "Chunk Size Preset:"
-msgstr ""
+msgstr "Vooraf ingestelde chunkgrootte:"
 
 msgid "Clear All Selections"
-msgstr ""
+msgstr "Wis alle selecties"
 
 msgid "Clear Completed"
-msgstr ""
+msgstr "Wissen Voltooid"
 
 msgid "Clear File Filter"
-msgstr ""
+msgstr "Bestandsfilter wissen"
 
 msgid "Clear Shortcuts"
-msgstr ""
+msgstr "Wis snelkoppelingen"
 
 msgid "Clear all marks"
-msgstr ""
+msgstr "Wis alle markeringen"
 
 msgid "Clear filter"
-msgstr ""
+msgstr "Wis filter"
 
 msgid "Clear grouping"
-msgstr ""
+msgstr "Duidelijke groepering"
 
 msgid "Client Parameters"
-msgstr ""
+msgstr "Klantparameters"
 
 msgid "ClientParameters"
-msgstr ""
+msgstr "Klantparameters"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
 #: src/atbcmder/ui/image_viewer.py:142
@@ -727,70 +735,70 @@ msgid "Close &All Tabs"
 msgstr "Sluit alle tabbladen"
 
 msgid "Close All Tabs"
-msgstr ""
+msgstr "Sluit alle tabbladen"
 
 msgid "Close Current Tab"
-msgstr ""
+msgstr "Sluit huidig tabblad"
 
 #: src/atbcmder/ui/main_window.py:1168
 msgid "Close Duplicate Tabs"
 msgstr "Sluit dubbele tabbladen"
 
 msgid "Close Other Tabs"
-msgstr ""
+msgstr "Sluit andere tabbladen"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Sluit venster"
 
 msgid "Close all tabs"
-msgstr ""
+msgstr "Sluit alle tabbladen"
 
 #: src/atbcmder/ui/quick_search_overlay.py:59
 msgid "Close filter panel"
 msgstr "Sluit filterpaneel"
 
 msgid "Close other tabs"
-msgstr ""
+msgstr "Sluit andere tabbladen"
 
 msgid "Close tab"
-msgstr ""
+msgstr "Tabblad sluiten"
 
 msgid "Close tab on double-click"
-msgstr ""
+msgstr "Sluit het tabblad door te dubbelklikken"
 
 msgid "CloseWindow"
-msgstr ""
+msgstr "SluitVenster"
 
 msgid "CmdLineInPath"
-msgstr ""
+msgstr "CmdLineInPath"
 
 msgid "Colors configuration"
-msgstr ""
+msgstr "Kleurenconfiguratie"
 
 msgid "Column Widths"
-msgstr ""
+msgstr "Kolombreedten"
 
 msgid "Column auto-fit mode:"
-msgstr ""
+msgstr "Modus voor automatisch aanpassen van kolommen:"
 
 msgid "Columns View Mode"
-msgstr ""
+msgstr "Kolommenweergavemodus"
 
 msgid "Columns view"
-msgstr ""
+msgstr "Kolommenweergave"
 
 #: src/atbcmder/ui/main_window.py:805
 msgid "Com&bine Files..."
 msgstr "Combineer bestanden..."
 
 msgid "Combine Files"
-msgstr ""
+msgstr "Combineer bestanden"
 
 msgid "Combine split files"
-msgstr ""
+msgstr "Combineer gesplitste bestanden"
 
 msgid "Combining files..."
-msgstr ""
+msgstr "Bestanden combineren..."
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:499
@@ -798,16 +806,16 @@ msgid "Command"
 msgstr "Opdracht"
 
 msgid "Command Line in Current Path"
-msgstr ""
+msgstr "Commandoregel in huidig pad"
 
 msgid "Command Parameters (Debug)"
 msgstr "Opdrachtparameters (Foutopsporing)"
 
 msgid "Command history"
-msgstr ""
+msgstr "Commandogeschiedenis"
 
 msgid "Command history entries:"
-msgstr ""
+msgstr "Invoer in de opdrachtgeschiedenis:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:710
 #: src/atbcmder/ui/options/page_toolbar.py:268
@@ -834,72 +842,72 @@ msgid "Compare Directories"
 msgstr "Vergelijk mappen"
 
 msgid "Compare File Differences"
-msgstr ""
+msgstr "Vergelijk bestandsverschillen"
 
 msgid "Compare File Entries"
-msgstr ""
+msgstr "Vergelijk bestandsinvoer"
 
 msgid "Compare Files"
-msgstr ""
+msgstr "Vergelijk bestanden"
 
 msgid "Compare Files by Content"
-msgstr ""
+msgstr "Vergelijk bestanden op inhoud"
 
 #: src/atbcmder/ui/main_window.py:778
 msgid "Compare by &Contents"
 msgstr "Vergelijk op inhoud"
 
 msgid "Compare by content"
-msgstr ""
+msgstr "Vergelijk op inhoud"
 
 msgid "Compare directories"
-msgstr ""
+msgstr "Vergelijk mappen"
 
 msgid "Compare files"
-msgstr ""
+msgstr "Vergelijk bestanden"
 
 msgid "Compare subdirectories"
-msgstr ""
+msgstr "Vergelijk submappen"
 
 msgid "Compare — %s ↔ %s"
 msgstr "Vergelijken — %s ↔ %s"
 
 msgid "CompareFileEntries"
-msgstr ""
+msgstr "Vergelijk FileEntries"
 
 msgid "CompareFiles"
-msgstr ""
+msgstr "Vergelijk bestanden"
 
 msgid "Comparing: %s"
-msgstr ""
+msgstr "Vergelijken: %s"
 
 msgid "Comparison finished. Found %d differences."
-msgstr ""
+msgstr "Vergelijking voltooid. %d verschillen gevonden."
 
 msgid "Completion candidates:"
-msgstr ""
+msgstr "Voltooiing kandidaten:"
 
 msgid "Compression"
-msgstr ""
+msgstr "Compressie"
 
 msgid "Compression Level:"
-msgstr ""
+msgstr "Compressieniveau:"
 
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "Directory-hotlist configureren"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "Instellingen"
 
 msgid "Configuration / options"
-msgstr ""
+msgstr "Configuratie / opties"
 
 msgid "Configuration exported to {0}"
-msgstr ""
+msgstr "Configuratie geëxporteerd naar {0}"
 
 msgid "Configuration imported from {0}"
-msgstr ""
+msgstr "Configuratie geïmporteerd uit {0}"
 
 #: src/atbcmder/ui/main_window.py:1249
 msgid "Configuration of Archivers"
@@ -922,188 +930,188 @@ msgid "Configuration of folder tabs"
 msgstr "Instellingen van maptabbladen"
 
 msgid "Configure Button Bar"
-msgstr ""
+msgstr "Configureer de knoppenbalk"
 
 msgid "Configure Colors"
-msgstr ""
+msgstr "Configureer kleuren"
 
 msgid "Configure Custom Columns"
-msgstr ""
+msgstr "Configureer aangepaste kolommen"
 
 msgid "Configure Directory Hotlist"
-msgstr ""
+msgstr "Configureer Directory-hotlist"
 
 msgid "Configure Directory Hotlist..."
 msgstr "Mappenlijst configureren..."
 
 msgid "Configure Directory Sorting"
-msgstr ""
+msgstr "Configureer het sorteren van mappen"
 
 msgid "Configure Editor"
-msgstr ""
+msgstr "Configureer de editor"
 
 msgid "Configure Favorites"
-msgstr ""
+msgstr "Configureer favorieten"
 
 msgid "Configure File Associations"
-msgstr ""
+msgstr "Bestandsassociaties configureren"
 
 msgid "Configure File Hotlist"
-msgstr ""
+msgstr "Configureer de bestandshotlist"
 
 msgid "Configure File Name Colors"
-msgstr ""
+msgstr "Configureer bestandsnaamkleuren"
 
 msgid "Configure File Operations"
-msgstr ""
+msgstr "Bestandsbewerkingen configureren"
 
 msgid "Configure Fonts"
-msgstr ""
+msgstr "Configureer lettertypen"
 
 msgid "Configure Hotkeys"
-msgstr ""
+msgstr "Configureer sneltoetsen"
 
 msgid "Configure Icons"
-msgstr ""
+msgstr "Configureer pictogrammen"
 
 msgid "Configure Ignore List"
-msgstr ""
+msgstr "Configureer de negeerlijst"
 
 msgid "Configure Language"
-msgstr ""
+msgstr "Configureer Taal"
 
 msgid "Configure Layout"
-msgstr ""
+msgstr "Configureer de lay-out"
 
 msgid "Configure Left Panel"
-msgstr ""
+msgstr "Configureer het linkerpaneel"
 
 msgid "Configure Menu"
-msgstr ""
+msgstr "Configureer menu"
 
 msgid "Configure Miscellaneous Options"
-msgstr ""
+msgstr "Configureer diverse opties"
 
 msgid "Configure Packer Plugins"
-msgstr ""
+msgstr "Configureer Packer-plug-ins"
 
 msgid "Configure Panels"
-msgstr ""
+msgstr "Configureer panelen"
 
 msgid "Configure Plugins"
-msgstr ""
+msgstr "Configureer plug-ins"
 
 msgid "Configure Preview"
-msgstr ""
+msgstr "Configureer Voorbeeld"
 
 msgid "Configure Right Panel"
-msgstr ""
+msgstr "Configureer rechterpaneel"
 
 msgid "Configure Tabs"
-msgstr ""
+msgstr "Configureer tabbladen"
 
 msgid "Configure Terminal"
-msgstr ""
+msgstr "Configureer Terminal"
 
 msgid "Configure Toolbar"
-msgstr ""
+msgstr "Werkbalk configureren"
 
 msgid "Configure Tree View"
-msgstr ""
+msgstr "Configureer de boomweergave"
 
 msgid "Configure View Options"
-msgstr ""
+msgstr "Configureer weergaveopties"
 
 msgid "Configure Viewer"
-msgstr ""
+msgstr "Configureer Kijker"
 
 msgid "Configure an AI provider before using Semantic Filter."
-msgstr ""
+msgstr "Configureer een AI-provider voordat u Semantisch filter gebruikt."
 
 msgid "Configure..."
-msgstr ""
+msgstr "Configureer..."
 
 msgid "Confirm Delete"
-msgstr ""
+msgstr "Bevestig verwijderen"
 
 msgid "Confirm Exit"
-msgstr ""
+msgstr "Bevestig Afsluiten"
 
 msgid "Confirm File Overwrite"
-msgstr ""
+msgstr "Bevestig bestandsoverschrijving"
 
 msgid "Confirm Synchronization"
-msgstr ""
+msgstr "Bevestig Synchronisatie"
 
 msgid "Confirm Wipe"
-msgstr ""
+msgstr "Bevestig Wissen"
 
 msgid "Confirm close all tabs"
-msgstr ""
+msgstr "Bevestig dat u alle tabbladen sluit"
 
 #: src/atbcmder/ui/options/page_tabs.py:91
 msgid "Confirm close locked tabs"
 msgstr "Bevestig het sluiten van vergrendelde tabbladen"
 
 msgid "Confirm delete operations"
-msgstr ""
+msgstr "Bevestig de verwijderbewerkingen"
 
 msgid "Confirm file overwrite conflicts"
-msgstr ""
+msgstr "Bevestig conflicten over het overschrijven van bestanden"
 
 msgid "Conflict"
-msgstr ""
+msgstr "Conflicten"
 
 msgid "Conflict Resolution"
-msgstr ""
+msgstr "Conflictoplossing"
 
 msgid "Connect"
-msgstr ""
+msgstr "Verbinden"
 
 msgid "Connect to FTP"
-msgstr ""
+msgstr "Maak verbinding met FTP"
 
 msgid "Connect to FTP Server"
-msgstr ""
+msgstr "Maak verbinding met de FTP-server"
 
 msgid "Connect to Google Drive"
-msgstr ""
+msgstr "Maak verbinding met Google Drive"
 
 msgid "Connect to Network Drive"
-msgstr ""
+msgstr "Maak verbinding met netwerkschijf"
 
 msgid "Connect to Network Server"
-msgstr ""
+msgstr "Maak verbinding met netwerkserver"
 
 msgid "Connect to SFTP Server"
-msgstr ""
+msgstr "Maak verbinding met de SFTP-server"
 
 msgid "Connect to Samba Share"
-msgstr ""
+msgstr "Maak verbinding met Samba Share"
 
 msgid "Connect to Samba share"
-msgstr ""
+msgstr "Maak verbinding met Samba-share"
 
 msgid "Connect to WebDAV"
-msgstr ""
+msgstr "Maak verbinding met WebDAV"
 
 msgid "Connect via SFTP"
-msgstr ""
+msgstr "Maak verbinding via SFTP"
 
 msgid "Connection '%s' saved."
-msgstr ""
+msgstr "Verbinding '%s' opgeslagen."
 
 msgid "Connection Details"
-msgstr ""
+msgstr "Verbindingsdetails"
 
 msgid "Connection failed: %s"
-msgstr ""
+msgstr "Verbinding mislukt: %s"
 
 msgid "Context Menu"
-msgstr ""
+msgstr "Contextmenu"
 
 msgid "Convert Case:"
-msgstr ""
+msgstr "Omzetten zaak:"
 
 #: src/atbcmder/ui/main_window.py:718
 #: src/atbcmder/ui/main_window.py:1424
@@ -1117,89 +1125,89 @@ msgid "Copy"
 msgstr "Kopiëren"
 
 msgid "Copy (to clipboard)"
-msgstr ""
+msgstr "Kopiëren (naar klembord)"
 
 msgid "Copy Buffer"
-msgstr ""
+msgstr "Kopieerbuffer"
 
 msgid "Copy File Details"
-msgstr ""
+msgstr "Bestandsdetails kopiëren"
 
 msgid "Copy File Name to Clipboard"
-msgstr ""
+msgstr "Kopieer de bestandsnaam naar het klembord"
 
 msgid "Copy Filenames to Clipboard"
-msgstr ""
+msgstr "Kopieer bestandsnamen naar het klembord"
 
 msgid "Copy Files"
-msgstr ""
+msgstr "Kopieer bestanden"
 
 msgid "Copy Full File Path to Clipboard"
-msgstr ""
+msgstr "Kopieer het volledige bestandspad naar het klembord"
 
 msgid "Copy Full Names to Clipboard"
-msgstr ""
+msgstr "Kopieer volledige namen naar het klembord"
 
 msgid "Copy Full Path"
-msgstr ""
+msgstr "Kopieer het volledige pad"
 
 msgid "Copy Full Paths to Clipboard"
-msgstr ""
+msgstr "Kopieer volledige paden naar het klembord"
 
 msgid "Copy Left To Right"
-msgstr ""
+msgstr "Kopieer van links naar rechts"
 
 msgid "Copy Names"
-msgstr ""
+msgstr "Kopieer namen"
 
 msgid "Copy Names to Clipboard"
-msgstr ""
+msgstr "Kopieer namen naar het klembord"
 
 msgid "Copy Progress"
-msgstr ""
+msgstr "Kopieer de voortgang"
 
 msgid "Copy Right Panel"
-msgstr ""
+msgstr "Kopieer rechterpaneel"
 
 msgid "Copy Right To Left"
-msgstr ""
+msgstr "Kopieer van rechts naar links"
 
 msgid "Copy Same Panel"
-msgstr ""
+msgstr "Kopieer hetzelfde paneel"
 
 msgid "Copy Selected File Names"
-msgstr ""
+msgstr "Kopieer geselecteerde bestandsnamen"
 
 msgid "Copy Selected to Clipboard"
-msgstr ""
+msgstr "Kopieer de geselecteerde naar het klembord"
 
 msgid "Copy Selection"
-msgstr ""
+msgstr "Kopieer selectie"
 
 msgid "Copy Tab to Other Panel"
-msgstr ""
+msgstr "Kopieer het tabblad naar een ander paneel"
 
 msgid "Copy Using Panel 1"
-msgstr ""
+msgstr "Kopiëren via paneel 1"
 
 msgid "Copy Using Panel 2"
-msgstr ""
+msgstr "Kopiëren met behulp van paneel 2"
 
 msgid "Copy Without Confirmation"
-msgstr ""
+msgstr "Kopiëren zonder bevestiging"
 
 #: src/atbcmder/ui/main_window.py:918
 msgid "Copy all shown &columns"
 msgstr "Kopieer alle getoonde kolommen"
 
 msgid "Copy attributes"
-msgstr ""
+msgstr "Kopieer attributen"
 
 msgid "Copy attributes (xattr)"
-msgstr ""
+msgstr "Attributen kopiëren (xattr)"
 
 msgid "Copy date/time"
-msgstr ""
+msgstr "Kopieer datum/tijd"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -1207,184 +1215,184 @@ msgid "Copy file(s)"
 msgstr "Kopieer bestand(en)"
 
 msgid "Copy filename to clipboard"
-msgstr ""
+msgstr "Kopieer de bestandsnaam naar het klembord"
 
 msgid "Copy full file path to clipboard"
-msgstr ""
+msgstr "Kopieer het volledige bestandspad naar het klembord"
 
 msgid "Copy full names to clipboard"
-msgstr ""
+msgstr "Kopieer volledige namen naar het klembord"
 
 msgid "Copy full path to clipboard"
-msgstr ""
+msgstr "Kopieer het volledige pad naar het klembord"
 
 msgid "Copy marked names"
-msgstr ""
+msgstr "Kopieer gemarkeerde namen"
 
 msgid "Copy names to clipboard"
-msgstr ""
+msgstr "Kopieer namen naar klembord"
 
 msgid "Copy ownership"
-msgstr ""
+msgstr "Eigendom kopiëren"
 
 msgid "Copy selected %d files?"
-msgstr ""
+msgstr "Geselecteerde %d bestanden kopiëren?"
 
 msgid "Copy selected %s?"
-msgstr ""
+msgstr "Geselecteerde %s kopiëren?"
 
 msgid "Copy selected files"
-msgstr ""
+msgstr "Kopieer geselecteerde bestanden"
 
 msgid "Copy tab to other panel"
-msgstr ""
+msgstr "Kopieer het tabblad naar een ander paneel"
 
 msgid "Copy to Left"
-msgstr ""
+msgstr "Kopieer naar links"
 
 msgid "Copy to Right"
-msgstr ""
+msgstr "Kopieer naar rechts"
 
 msgid "Copy without confirmation"
-msgstr ""
+msgstr "Kopieer zonder bevestiging"
 
 msgid "Copy/Move Buffer Size:"
-msgstr ""
+msgstr "Buffergrootte kopiëren/verplaatsen:"
 
 msgid "Copy/Move/Create link/symlink"
-msgstr ""
+msgstr "Kopieer/Verplaats/Maak link/symlink"
 
 msgid "CopyByPanel 1"
-msgstr ""
+msgstr "KopiërenDoorPanel 1"
 
 msgid "CopyByPanel 2"
-msgstr ""
+msgstr "KopieerDoorPanel 2"
 
 msgid "CopyDetails"
-msgstr ""
+msgstr "Kopieerdetails"
 
 msgid "CopyDialog"
-msgstr ""
+msgstr "KopieerDialoog"
 
 msgid "CopyNames"
-msgstr ""
+msgstr "Kopieernamen"
 
 msgid "CopyProgressCancel"
-msgstr ""
+msgstr "KopiërenVoortgangAnnuleren"
 
 msgid "CopyRightPanel"
-msgstr ""
+msgstr "CopyRightPanel"
 
 msgid "CopyToClipboard"
-msgstr ""
+msgstr "Kopiëren naar klembord"
 
 msgid "Correct links"
-msgstr ""
+msgstr "Correcte koppelingen"
 
 msgid "Could not create link for %s:\n%s"
-msgstr ""
+msgstr "Kan geen link maken voor %s:\n%s"
 
 msgid "Could not load file:\n%s"
-msgstr ""
+msgstr "Kan bestand niet laden:\n%s"
 
 msgid "Could not read properties:\n%s"
-msgstr ""
+msgstr "Kon eigenschappen niet lezen:\n%s"
 
 msgid "Could not save file:\n%s"
-msgstr ""
+msgstr "Kan bestand niet opslaan:\n%s"
 
 msgid "Count"
-msgstr ""
+msgstr "Tel"
 
 msgid "Count Directory Content"
-msgstr ""
+msgstr "Tel mapinhoud"
 
 msgid "Counter Settings"
-msgstr ""
+msgstr "Tellerinstellingen"
 
 #: src/atbcmder/ui/main_window.py:757
 msgid "Create &Hard Link..."
 msgstr "Maak harde koppeling..."
 
 msgid "Create Directory"
-msgstr ""
+msgstr "Directory maken"
 
 msgid "Create File Link"
-msgstr ""
+msgstr "Bestandslink maken"
 
 msgid "Create Hard Link"
-msgstr ""
+msgstr "Maak een harde link"
 
 #: src/atbcmder/ui/main_window.py:752
 msgid "Create Symbolic &Link..."
 msgstr "Maak symbolische koppeling..."
 
 msgid "Create Symbolic Link"
-msgstr ""
+msgstr "Maak een symbolische link"
 
 msgid "Create a log file:"
-msgstr ""
+msgstr "Maak een logbestand:"
 
 msgid "Create and Edit New File"
-msgstr ""
+msgstr "Nieuw bestand maken en bewerken"
 
 msgid "Create archive file:"
-msgstr ""
+msgstr "Archiefbestand maken:"
 
 msgid "Create directory"
-msgstr ""
+msgstr "Directory maken"
 
 msgid "Create file link"
-msgstr ""
+msgstr "Bestandslink maken"
 
 msgid "Create hard link"
-msgstr ""
+msgstr "Maak een harde link"
 
 msgid "Create symbolic link"
-msgstr ""
+msgstr "Maak een symbolische link"
 
 msgid "Create/Delete directories"
-msgstr ""
+msgstr "Mappen maken/verwijderen"
 
 msgid "Created"
-msgstr ""
+msgstr "Gemaakt"
 
 msgid "Current directory"
-msgstr ""
+msgstr "Huidige map"
 
 msgid "Custom Size..."
-msgstr ""
+msgstr "Aangepast formaat..."
 
 msgid "Custom Size:"
-msgstr ""
+msgstr "Aangepast formaat:"
 
 msgid "Custom columns configuration"
-msgstr ""
+msgstr "Aangepaste kolommenconfiguratie"
 
 #: src/atbcmder/ui/main_window.py:1441
 msgid "Cut"
 msgstr "Knippen"
 
 msgid "Cut Selected to Clipboard"
-msgstr ""
+msgstr "Geselecteerd naar klembord knippen"
 
 msgid "Cut Selection"
-msgstr ""
+msgstr "Selectie knippen"
 
 msgid "CutToClipboard"
-msgstr ""
+msgstr "KnipNaarKlembord"
 
 msgid "DSX Plugin Configuration"
-msgstr ""
+msgstr "Configuratie van DSX-plug-in"
 
 msgid "DSX Plugin Options"
-msgstr ""
+msgstr "DSX-plug-inopties"
 
 msgid "DSX plugin config"
-msgstr ""
+msgstr "Configuratie van DSX-plug-in"
 
 msgid "DSX plugin options"
-msgstr ""
+msgstr "DSX-plug-in-opties"
 
 #: src/atbcmder/ui/main_window.py:1484
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1392,28 +1400,28 @@ msgid "Date"
 msgstr "Datum"
 
 msgid "Date/Time Format"
-msgstr ""
+msgstr "Datum-/tijdformaat"
 
 msgid "Debug"
-msgstr ""
+msgstr "Foutopsporing"
 
 msgid "Debug Mode"
-msgstr ""
+msgstr "Foutopsporingsmodus"
 
 msgid "Default"
-msgstr ""
+msgstr "Standaard"
 
 msgid "Default Archive Format"
-msgstr ""
+msgstr "Standaard archiefformaat"
 
 msgid "Default Font Size:"
-msgstr ""
+msgstr "Standaard lettergrootte:"
 
 msgid "Default compression level:"
-msgstr ""
+msgstr "Standaard compressieniveau:"
 
 msgid "Default format:"
-msgstr ""
+msgstr "Standaardformaat:"
 
 #: src/atbcmder/ui/main_window.py:733
 #: src/atbcmder/ui/main_window.py:1434
@@ -1424,44 +1432,44 @@ msgid "Delete"
 msgstr "Verwijderen"
 
 msgid "Delete Connection"
-msgstr ""
+msgstr "Verbinding verwijderen"
 
 msgid "Delete Files"
-msgstr ""
+msgstr "Bestanden verwijderen"
 
 msgid "Delete Full Files List"
-msgstr ""
+msgstr "Volledige bestandenlijst verwijderen"
 
 msgid "Delete Progress"
-msgstr ""
+msgstr "Voortgang verwijderen"
 
 msgid "Delete Selected Files List"
-msgstr ""
+msgstr "Verwijder de lijst met geselecteerde bestanden"
 
 msgid "Delete connection '%s'?"
-msgstr ""
+msgstr "Verbinding '%s' verwijderen?"
 
 msgid "Delete from Right"
-msgstr ""
+msgstr "Verwijder van rechts"
 
 msgid "Delete selected connection"
-msgstr ""
+msgstr "Geselecteerde verbinding verwijderen"
 
 msgid "Delete selected files"
-msgstr ""
+msgstr "Verwijder geselecteerde bestanden"
 
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "Verwijderen..."
 
 msgid "DeleteFullFilesList"
-msgstr ""
+msgstr "VerwijderVolledigeBestandenLijst"
 
 msgid "DeleteSelectedFilesList"
-msgstr ""
+msgstr "VerwijderSelectedFilesList"
 
 msgid "Describe files to find..."
-msgstr ""
+msgstr "Beschrijf bestanden om te vinden..."
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/semantic_help_dialog.py:45
@@ -1470,58 +1478,58 @@ msgid "Description"
 msgstr "Beschrijving"
 
 msgid "Deselect All"
-msgstr ""
+msgstr "Deselecteer Alles"
 
 msgid "Deselect All Files"
-msgstr ""
+msgstr "Deselecteer alle bestanden"
 
 msgid "Deselect All with Current Extension"
-msgstr ""
+msgstr "Deselecteer Alles met huidige extensie"
 
 msgid "Deselect All with Current Name"
-msgstr ""
+msgstr "Deselecteer Alles met huidige naam"
 
 msgid "Deselect Everything"
-msgstr ""
+msgstr "Deselecteer Alles"
 
 msgid "Deselect Group"
-msgstr ""
+msgstr "Deselecteer Groep"
 
 msgid "Deselect Group (Wildcard)..."
-msgstr ""
+msgstr "Deselecteer Groep (Wildcard)..."
 
 msgid "Deselect Group by Pattern"
-msgstr ""
+msgstr "Deselecteer Groeperen op patroon"
 
 msgid "Deselect Matching Extension"
-msgstr ""
+msgstr "Deselecteer Overeenkomende extensie"
 
 msgid "Deselect Pattern"
-msgstr ""
+msgstr "Deselecteer Patroon"
 
 msgid "Deselect all"
-msgstr ""
+msgstr "Deselecteer alles"
 
 msgid "Deselected"
-msgstr ""
+msgstr "Gedeselecteerd"
 
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
 msgid "Detected system language: %s"
-msgstr ""
+msgstr "Gedetecteerde systeemtaal: %s"
 
 msgid "Differ"
-msgstr ""
+msgstr "Verschillen"
 
 msgid "Difference %d of %d"
 msgstr "Verschil %d van %d"
 
 msgid "Digits:"
-msgstr ""
+msgstr "Cijfers:"
 
 msgid "Dir/File Conflict"
-msgstr ""
+msgstr "Dir/bestandsconflict"
 
 #: src/atbcmder/ui/quick_search_overlay.py:47
 #: src/atbcmder/ui/options/page_quicksearch.py:91
@@ -1543,124 +1551,124 @@ msgid "Directory Hotlist"
 msgstr "Lijst met favoriete mappen"
 
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr ""
+msgstr "Directory Hotlist (herschikken door slepen en neerzetten)"
 
 msgid "Directory hotlist configuration"
-msgstr ""
+msgstr "Configuratie van directory-hotlist"
 
 msgid "DirectoryHotlist"
-msgstr ""
+msgstr "DirectoryHotlist"
 
 msgid "DirectoryHotlistAdd"
-msgstr ""
+msgstr "DirectoryHotlistToevoegen"
 
 msgid "DirectoryHotlistConfigure"
-msgstr ""
+msgstr "DirectoryHotlistConfigure"
 
 msgid "DirectoryHotlistExpandAll"
-msgstr ""
+msgstr "DirectoryHotlistExpandAll"
 
 msgid "DirectoryHotlistInsert"
-msgstr ""
+msgstr "DirectoryHotlistInsert"
 
 msgid "DirectoryHotlistRefresh"
-msgstr ""
+msgstr "DirectoryHotlistVernieuwen"
 
 msgid "DirectoryHotlistSortBy"
-msgstr ""
+msgstr "DirectoryHotlistSorterenOp"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Verbreek de verbinding"
 
 msgid "Disconnect FTP"
-msgstr ""
+msgstr "Koppel FTP los"
 
 msgid "Disconnect Google Drive"
-msgstr ""
+msgstr "Ontkoppel Google Drive"
 
 msgid "Disconnect SFTP"
-msgstr ""
+msgstr "Ontkoppel SFTP"
 
 msgid "Disconnect Samba"
-msgstr ""
+msgstr "Ontkoppel Samba"
 
 msgid "Disconnect WebDAV"
-msgstr ""
+msgstr "Koppel WebDAV los"
 
 msgid "Disconnect from FTP Server"
-msgstr ""
+msgstr "Verbinding met FTP-server verbreken"
 
 msgid "Disconnect from Google Drive"
-msgstr ""
+msgstr "Ontkoppel de verbinding met Google Drive"
 
 msgid "Disconnect from Network Drive"
-msgstr ""
+msgstr "Verbreek de verbinding met de netwerkschijf"
 
 msgid "Disconnect from SFTP Server"
-msgstr ""
+msgstr "Verbreek de verbinding met de SFTP-server"
 
 msgid "Disconnect from Samba Share"
-msgstr ""
+msgstr "Verbreek de verbinding met Samba Share"
 
 msgid "Disconnect from WebDAV"
-msgstr ""
+msgstr "Verbreek de verbinding met WebDAV"
 
 msgid "Disk Benchmark"
-msgstr ""
+msgstr "Schijfbenchmark"
 
 msgid "Disk Operation"
-msgstr ""
+msgstr "Schijfbediening"
 
 msgid "Disk benchmark"
-msgstr ""
+msgstr "Schijfbenchmark"
 
 msgid "Disk images"
-msgstr ""
+msgstr "Schijfkopieën"
 
 msgid "DiskOperation"
-msgstr ""
+msgstr "Schijfbediening"
 
 msgid "Do Any Cm Command"
-msgstr ""
+msgstr "Voer een cm-opdracht uit"
 
 msgid "Do you really want to delete log file (%s)?"
-msgstr ""
+msgstr "Wilt u het logbestand (%s) echt verwijderen?"
 
 msgid "Documents"
-msgstr ""
+msgstr "Documenten"
 
 msgid "Double-click action:"
-msgstr ""
+msgstr "Dubbelklikactie:"
 
 msgid "Download Files"
-msgstr ""
+msgstr "Bestanden downloaden"
 
 msgid "DownloadFiles"
-msgstr ""
+msgstr "Bestanden downloaden"
 
 msgid "Drop readonly flag"
-msgstr ""
+msgstr "Zet de alleen-lezen-vlag neer"
 
 msgid "Dual View"
-msgstr ""
+msgstr "Dubbele weergave"
 
 msgid "Duplicate Current Tab"
-msgstr ""
+msgstr "Dupliceer het huidige tabblad"
 
 msgid "Duplicate selected connection"
-msgstr ""
+msgstr "Dupliceer de geselecteerde verbinding"
 
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Dubbeltabblad"
 
 msgid "ETA: %s"
-msgstr ""
+msgstr "Verwachte aankomsttijd: %s"
 
 msgid "ETA: --"
-msgstr ""
+msgstr "verwachte aankomsttijd: --"
 
 msgid "ETA: N/A"
-msgstr ""
+msgstr "verwachte aankomsttijd: n.v.t"
 
 #: src/atbcmder/ui/main_window.py:713
 #: src/atbcmder/ui/options/page_hotkeys.py:90
@@ -1668,152 +1676,152 @@ msgid "Edit"
 msgstr "Bewerken"
 
 msgid "Edit - %s"
-msgstr ""
+msgstr "Bewerken - %s"
 
 msgid "Edit - %s*"
-msgstr ""
+msgstr "Bewerken - %s*"
 
 msgid "Edit Comment"
 msgstr "Opmerking bewerken"
 
 msgid "Edit File"
-msgstr ""
+msgstr "Bestand bewerken"
 
 msgid "Edit Find"
-msgstr ""
+msgstr "Zoek bewerken"
 
 msgid "Edit Find Next"
-msgstr ""
+msgstr "Bewerken Zoek volgende"
 
 msgid "Edit Find Previous"
-msgstr ""
+msgstr "Bewerken Zoek vorige"
 
 msgid "Edit Hotkey"
-msgstr ""
+msgstr "Sneltoets bewerken"
 
 msgid "Edit Script"
-msgstr ""
+msgstr "Script bewerken"
 
 msgid "Edit Select All"
-msgstr ""
+msgstr "Bewerken Alles selecteren"
 
 msgid "Edit as Plain Text"
-msgstr ""
+msgstr "Bewerken als platte tekst"
 
 msgid "Edit file"
-msgstr ""
+msgstr "Bestand bewerken"
 
 msgid "Edit script"
-msgstr ""
+msgstr "Script bewerken"
 
 msgid "Edit..."
-msgstr ""
+msgstr "Bewerken..."
 
 msgid "EditCopy"
-msgstr ""
+msgstr "BewerkenKopiëren"
 
 msgid "EditCut"
-msgstr ""
+msgstr "Bewerken Knippen"
 
 msgid "EditNew"
-msgstr ""
+msgstr "BewerkenNieuw"
 
 msgid "EditPaste"
-msgstr ""
+msgstr "BewerkenPlakken"
 
 msgid "EditPlainText"
-msgstr ""
+msgstr "Bewerk Platte tekst"
 
 msgid "EditRedo"
-msgstr ""
+msgstr "BewerkenOpnieuw"
 
 msgid "EditUndo"
-msgstr ""
+msgstr "BewerkenOngedaan maken"
 
 #: src/atbcmder/ui/options/page_editor.py:16
 msgid "Editor"
 msgstr "Bewerker"
 
 msgid "Editor configuration"
-msgstr ""
+msgstr "Editor-configuratie"
 
 msgid "Eject"
-msgstr ""
+msgstr "Uitwerpen"
 
 msgid "Eject Disk"
-msgstr ""
+msgstr "Schijf uitwerpen"
 
 msgid "Eject Media"
-msgstr ""
+msgstr "Media uitwerpen"
 
 msgid "EjectDisk"
-msgstr ""
+msgstr "Schijf uitwerpen"
 
 msgid "Enable AI fallback"
-msgstr ""
+msgstr "Schakel AI-fallback in"
 
 msgid "Enable Maximize Window"
-msgstr ""
+msgstr "Schakel Venster maximaliseren in"
 
 msgid "Enable Minimize Window"
-msgstr ""
+msgstr "Schakel Venster minimaliseren in"
 
 msgid "Enable Restore Window"
-msgstr ""
+msgstr "Schakel het herstelvenster in"
 
 msgid "Enable Semantic Filter"
-msgstr ""
+msgstr "Semantisch filter inschakelen"
 
 msgid "Enable command templates"
-msgstr ""
+msgstr "Schakel opdrachtsjablonen in"
 
 msgid "Enable size-based log rotation"
-msgstr ""
+msgstr "Schakel op grootte gebaseerde logboekrotatie in"
 
 msgid "EnableMaximizeWindow"
-msgstr ""
+msgstr "SchakelMaximizeWindow in"
 
 msgid "EnableMinimizeWindow"
-msgstr ""
+msgstr "Schakel MinimalizeWindow in"
 
 msgid "EnableRestoreWindow"
-msgstr ""
+msgstr "SchakelRestoreWindow in"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Ingeschakeld"
 
 msgid "Encrypt archive header"
-msgstr ""
+msgstr "Versleutel archiefkop"
 
 msgid "Ending (last character before a typed dot . must match)"
-msgstr ""
+msgstr "Einde (laatste teken vóór een getypte punt . moet overeenkomen)"
 
 msgid "Enter Spotlight query:"
-msgstr ""
+msgstr "Voer een Spotlight-query in:"
 
 msgid "Enter filename:"
-msgstr ""
+msgstr "Voer bestandsnaam in:"
 
 msgid "Enter folder name:"
-msgstr ""
+msgstr "Voer mapnaam in:"
 
 msgid "Enter name for tab set:"
 msgstr "Voer naam in voor tabbladgroep:"
 
 msgid "Enter name of new file:"
-msgstr ""
+msgstr "Voer de naam van het nieuwe bestand in:"
 
 msgid "Enter new tab name:"
-msgstr ""
+msgstr "Voer een nieuwe tabbladnaam in:"
 
 msgid "Enter shell command here..."
-msgstr ""
+msgstr "Voer hier het shell-commando in..."
 
 msgid "Enter wildcard pattern (e.g. *.txt):"
-msgstr ""
+msgstr "Voer een jokertekenpatroon in (bijvoorbeeld *.txt):"
 
 msgid "Equal"
-msgstr ""
+msgstr "Gelijk"
 
 #: src/atbcmder/ui/main_window.py:1339
 #: src/atbcmder/ui/main_window.py:2510
@@ -1830,35 +1838,35 @@ msgid "Error"
 msgstr "Fout"
 
 msgid "Error Applying Permissions"
-msgstr ""
+msgstr "Fout bij het toepassen van machtigingen"
 
 msgid "Error Creating %s"
-msgstr ""
+msgstr "Fout bij aanmaken van %s"
 
 msgid "Error Reading File"
-msgstr ""
+msgstr "Fout bij lezen bestand"
 
 msgid "Error Running Command"
-msgstr ""
+msgstr "Fout bij uitvoeren opdracht"
 
 msgid "Error Saving File"
-msgstr ""
+msgstr "Fout bij opslaan van bestand"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
 msgstr "Exacte naamovereenkomst"
 
 msgid "Exchange Panels"
-msgstr ""
+msgstr "Wisselpanelen"
 
 msgid "Exchange left/right panels"
-msgstr ""
+msgstr "Wissel links/rechts panelen uit"
 
 msgid "Exclude empty directories"
-msgstr ""
+msgstr "Sluit lege mappen uit"
 
 msgid "Executable files"
-msgstr ""
+msgstr "Uitvoerbare bestanden"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -1870,19 +1878,19 @@ msgid "Execute"
 msgstr "Uitvoeren"
 
 msgid "Execute DOS Command"
-msgstr ""
+msgstr "Voer het DOS-commando uit"
 
 msgid "Execute Shell Command"
-msgstr ""
+msgstr "Voer het Shell-commando uit"
 
 msgid "Execute shell command"
-msgstr ""
+msgstr "Voer het shell-commando uit"
 
 msgid "ExecuteDOSCommand"
-msgstr ""
+msgstr "VoerDOSCommand uit"
 
 msgid "Executed"
-msgstr ""
+msgstr "Geëxecuteerd"
 
 #: src/atbcmder/ui/main_window.py:830
 #: src/atbcmder/ui/options/page_hotkeys.py:107
@@ -1890,37 +1898,37 @@ msgid "Exit"
 msgstr "Afsluiten"
 
 msgid "Exit Application"
-msgstr ""
+msgstr "Sluit de applicatie af"
 
 msgid "Exit Application Gracefully"
-msgstr ""
+msgstr "Sluit de toepassing netjes af"
 
 msgid "Exit Viewer"
-msgstr ""
+msgstr "Sluit de kijker af"
 
 msgid "Exit application"
-msgstr ""
+msgstr "Sluit de applicatie af"
 
 msgid "ExitGracefully"
-msgstr ""
+msgstr "AfsluitenGracefully"
 
 msgid "Expand All Directories"
-msgstr ""
+msgstr "Vouw Alle mappen uit"
 
 msgid "Expand All in Directory Hotlist"
-msgstr ""
+msgstr "Vouw Alles in Directory Hotlist uit"
 
 msgid "Expand Tag"
-msgstr ""
+msgstr "Vouw Tag uit"
 
 msgid "ExpandAll"
-msgstr ""
+msgstr "Alles uitvouwen"
 
 msgid "Export Configuration"
-msgstr ""
+msgstr "Configuratie exporteren"
 
 msgid "Export configuration to file"
-msgstr ""
+msgstr "Configuratie exporteren naar bestand"
 
 #: src/atbcmder/core/fs_model.py:65
 msgid "Ext"
@@ -1931,91 +1939,91 @@ msgid "Extension"
 msgstr "Achtervoegsel"
 
 msgid "Extension Template:"
-msgstr ""
+msgstr "Extensiesjabloon:"
 
 msgid "External Archive Programs"
-msgstr ""
+msgstr "Externe archiefprogramma's"
 
 msgid "External Editor"
-msgstr ""
+msgstr "Externe redacteur"
 
 msgid "External Viewer"
-msgstr ""
+msgstr "Externe kijker"
 
 msgid "External command"
-msgstr ""
+msgstr "Externe opdracht"
 
 #: src/atbcmder/ui/options/page_log.py:168
 msgid "External command line execution"
 msgstr "Externe uitvoering van opdrachtregel"
 
 msgid "Extract Files"
-msgstr ""
+msgstr "Bestanden uitpakken"
 
 msgid "Extract Files from Archive"
-msgstr ""
+msgstr "Bestanden uit het archief extraheren"
 
 msgid "Extract files from archive"
-msgstr ""
+msgstr "Bestanden uit het archief extraheren"
 
 #: src/atbcmder/ui/main_window.py:1413
 msgid "Extract here..."
 msgstr "Pak hier uit..."
 
 msgid "Extract to directory:"
-msgstr ""
+msgstr "Uitpakken naar map:"
 
 msgid "ExtractFilesFromArchive"
-msgstr ""
+msgstr "Bestanden uit archief extraheren"
 
 msgid "Extracting archive..."
-msgstr ""
+msgstr "Archief uitpakken..."
 
 msgid "Extraction completed successfully."
-msgstr ""
+msgstr "Extractie is succesvol voltooid."
 
 #: src/atbcmder/ui/main_window.py:1211
 msgid "F&avorites"
 msgstr "Favorieten"
 
 msgid "F10 Exit"
-msgstr ""
+msgstr "F10 Afsluiten"
 
 msgid "F3 View"
-msgstr ""
+msgstr "F3 Weergave"
 
 msgid "F4 Edit"
-msgstr ""
+msgstr "F4 Bewerken"
 
 msgid "F5 Copy"
-msgstr ""
+msgstr "F5 Kopiëren"
 
 msgid "F6 Move"
-msgstr ""
+msgstr "F6 Verplaatsen"
 
 msgid "F7 Mkdir"
-msgstr ""
+msgstr "F7 Mkdir"
 
 msgid "F8 Delete"
-msgstr ""
+msgstr "F8 Verwijderen"
 
 msgid "F9 Refresh"
-msgstr ""
+msgstr "F9 Vernieuwen"
 
 msgid "Failed"
-msgstr ""
+msgstr "Mislukt"
 
 msgid "Failed to export configuration: {0}"
-msgstr ""
+msgstr "Kan configuratie niet exporteren: {0}"
 
 msgid "Failed to import configuration: {0}"
-msgstr ""
+msgstr "Kan configuratie niet importeren: {0}"
 
 msgid "Failed: %s"
-msgstr ""
+msgstr "Mislukt: %s"
 
 msgid "Fast"
-msgstr ""
+msgstr "Snel"
 
 #: src/atbcmder/ui/main_window.py:3761
 #: src/atbcmder/ui/main_window.py:3765
@@ -2023,7 +2031,7 @@ msgid "Favorite Tabs"
 msgstr "Favoriete tabbladen"
 
 msgid "Favorites configuration"
-msgstr ""
+msgstr "Favorieten configuratie"
 
 #: src/atbcmder/ui/main_window.py:706
 #: src/atbcmder/ui/main_window.py:1508
@@ -2034,80 +2042,80 @@ msgid "File '%s' not found in opposite panel."
 msgstr "Bestand '%s' niet gevonden in het tegenoverliggende paneel."
 
 msgid "File Associations"
-msgstr ""
+msgstr "Bestandsassociaties"
 
 msgid "File Attributes"
-msgstr ""
+msgstr "Bestandskenmerken"
 
 msgid "File Conflict"
-msgstr ""
+msgstr "Bestandsconflict"
 
 msgid "File Exit"
-msgstr ""
+msgstr "Bestand afsluiten"
 
 msgid "File Lists"
-msgstr ""
+msgstr "Bestandslijsten"
 
 msgid "File Name Template:"
-msgstr ""
+msgstr "Bestandsnaamsjabloon:"
 
 msgid "File Operations Configuration"
-msgstr ""
+msgstr "Configuratie van bestandsbewerkingen"
 
 msgid "File Ops"
-msgstr ""
+msgstr "Bestandsbeheer"
 
 msgid "File Panel"
-msgstr ""
+msgstr "Bestandspaneel"
 
 msgid "File Properties"
-msgstr ""
+msgstr "Bestandseigenschappen"
 
 msgid "File Properties / Attributes"
 msgstr "Bestandseigenschappen / Attributen"
 
 msgid "File Save"
-msgstr ""
+msgstr "Bestand opslaan"
 
 msgid "File Views"
-msgstr ""
+msgstr "Bestandsweergaven"
 
 msgid "File already exists: %s"
-msgstr ""
+msgstr "Bestand bestaat al: %s"
 
 msgid "File association"
-msgstr ""
+msgstr "Bestandsassociatie"
 
 msgid "File associations"
-msgstr ""
+msgstr "Bestandsassociaties"
 
 msgid "File names pattern:"
-msgstr ""
+msgstr "Patroon bestandsnamen:"
 
 #: src/atbcmder/ui/options/page_log.py:146
 msgid "File operation log file"
 msgstr "Logboekbestand voor bestandbewerking"
 
 msgid "File operations settings"
-msgstr ""
+msgstr "Instellingen voor bestandsbewerkingen"
 
 msgid "File size:"
-msgstr ""
+msgstr "Bestandsgrootte:"
 
 msgid "File system plugins"
-msgstr ""
+msgstr "Plug-ins voor bestandssysteem"
 
 msgid "FileAssoc"
-msgstr ""
+msgstr "BestandAssoc"
 
 msgid "FileInfo"
-msgstr ""
+msgstr "BestandInfo"
 
 msgid "Filename style:"
-msgstr ""
+msgstr "Bestandsnaamstijl:"
 
 msgid "FilenameList"
-msgstr ""
+msgstr "BestandsnaamLijst"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -2118,67 +2126,67 @@ msgid "Files"
 msgstr "Bestanden"
 
 msgid "Files and Directories"
-msgstr ""
+msgstr "Bestanden en mappen"
 
 msgid "Files are identical"
 msgstr "Bestanden zijn identiek"
 
 msgid "Files first"
-msgstr ""
+msgstr "Bestanden eerst"
 
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
-msgstr ""
+msgstr "Bestanden: %d, mappen: %d, grootte: %s (%d bytes)"
 
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr ""
+msgstr "Bestanden: %d, mappen: %d, grootte: ??? (???)"
 
 msgid "Filter & Verification"
-msgstr ""
+msgstr "Filteren & Verificatie"
 
 msgid "Filter Files by Date"
-msgstr ""
+msgstr "Filter bestanden op datum"
 
 msgid "Filter Files by Extension"
-msgstr ""
+msgstr "Filter bestanden op extensie"
 
 msgid "Filter Files by Name"
-msgstr ""
+msgstr "Filter bestanden op naam"
 
 msgid "Filter Files by Pattern"
-msgstr ""
+msgstr "Filter bestanden op patroon"
 
 msgid "Filter cleared"
-msgstr ""
+msgstr "Filter gewist"
 
 msgid "Filter commands..."
 msgstr "Opdrachten filteren..."
 
 msgid "Filter icons by name…"
-msgstr ""
+msgstr "Pictogrammen filteren op naam…"
 
 msgid "FilterByDate"
-msgstr ""
+msgstr "FilterOpDatum"
 
 msgid "FilterByExt"
-msgstr ""
+msgstr "FilterByExt"
 
 msgid "FilterByName"
-msgstr ""
+msgstr "FilterOpNaam"
 
 msgid "FilterByPattern"
-msgstr ""
+msgstr "Filteren op patroon"
 
 msgid "FilterClear"
-msgstr ""
+msgstr "FilterWissen"
 
 msgid "Find"
-msgstr ""
+msgstr "Vind"
 
 msgid "Find & Replace"
-msgstr ""
+msgstr "Zoek en vervang"
 
 msgid "Find Duplicate Files"
-msgstr ""
+msgstr "Zoek dubbele bestanden"
 
 #: src/atbcmder/ui/search_dlg.py:120
 #: src/atbcmder/ui/search_dlg.py:321
@@ -2195,100 +2203,102 @@ msgid "Find Next"
 msgstr "Zoek volgende"
 
 msgid "Find Prev"
-msgstr ""
+msgstr "Zoek vorige"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Zoek Vorige"
 
 msgid "Find text inside files..."
-msgstr ""
+msgstr "Tekst in bestanden zoeken..."
 
 msgid "Find text..."
-msgstr ""
+msgstr "Zoek tekst..."
 
 msgid "Find word at cursor"
-msgstr ""
+msgstr "Zoek het woord bij de cursor"
 
 msgid "Find:"
-msgstr ""
+msgstr "Vind:"
 
 msgid "FindDupes"
-msgstr ""
+msgstr "Zoek Dupes"
 
 msgid "First"
-msgstr ""
+msgstr "Ten eerste"
 
 msgid "First Difference"
-msgstr ""
+msgstr "Eerste verschil"
 
 msgid "First letter uppercase"
-msgstr ""
+msgstr "Eerste letter hoofdletter"
 
 msgid "First split file must end with .001 extension."
-msgstr ""
+msgstr "Het eerste gesplitste bestand moet eindigen met de extensie .001."
 
 msgid "Fit"
 msgstr "Passend"
 
 msgid "Fit height"
-msgstr ""
+msgstr "Pas hoogte"
 
 msgid "Fit width"
-msgstr ""
+msgstr "Pasbreedte"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Vast"
 
 msgid "Flat View Selection"
-msgstr ""
+msgstr "Selectie van platte weergave"
 
 msgid "Flat buttons"
-msgstr ""
+msgstr "Platte knoppen"
 
 msgid "Flat view"
-msgstr ""
+msgstr "Vlak zicht"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
+"Platte weergave afgekapt bij %d bestanden - verklein de reikwijd"
+"te of verhoog de soft_cap in de instellingen"
 
 msgid "Focus Command Line"
-msgstr ""
+msgstr "Focusopdrachtregel"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "Focusboomweergave"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "Focus-opdrachtregel"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "Focus op het veiligste item"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "Focus op het veiligst"
 
 msgid "Folder"
-msgstr ""
+msgstr "Map"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "Maptabbladen"
 
 msgid "Folder sort mode:"
-msgstr ""
+msgstr "Mapsorteermodus:"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Mappen eerst"
 
 msgid "Follow links"
-msgstr ""
+msgstr "Volg koppelingen"
 
 msgid "Follow links (tri-state)"
-msgstr ""
+msgstr "Links volgen (drie staten)"
 
 msgid "Font size:"
-msgstr ""
+msgstr "Lettergrootte:"
 
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
@@ -2300,34 +2310,36 @@ msgid "Fonts"
 msgstr "Lettertypes"
 
 msgid "Fonts configuration"
-msgstr ""
+msgstr "Configuratie van lettertypen"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
 msgstr ""
+"Formaat gebruikt Python strftime-patronen: %Y=jaar, %m=maand, %d"
+"=dag, %H=uur, %M=minuut, %S=seconde"
 
 msgid "Found %d item(s)..."
-msgstr ""
+msgstr "%d item(s) gevonden..."
 
 #: src/atbcmder/ui/main_window.py:1020
 msgid "Full"
 msgstr "Volledig"
 
 msgid "Full Path:"
-msgstr ""
+msgstr "Volledig pad:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Volledig scherm"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "Vouw de hotlistboom volledig uit bij openen"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "GUI-instellingen"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "GUI-instellingen"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2342,103 +2354,103 @@ msgid "General"
 msgstr "Algemeen"
 
 msgid "General Layout"
-msgstr ""
+msgstr "Algemene indeling"
 
 msgid "General Plugin Settings"
-msgstr ""
+msgstr "Algemene plug-ininstellingen"
 
 msgid "Go To File"
-msgstr ""
+msgstr "Ga naar bestand"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Ga één map omhoog"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "Ga naar het eerste item"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "Ga naar de thuismap"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "Ga naar het laatste item"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "Ga naar Volgende schijf"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "Ga naar volgend veld"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "Ga naar volgend bestand"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "Ga naar volgend item"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "Ga naar het volgende geselecteerde item"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "Ga naar het volgende tabblad"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "Ga naar volgend tabblad (Ctrl)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "Ga naar de ouderlijst"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "Ga naar Vorige rit"
 
 msgid "Go to Previous Field"
-msgstr ""
+msgstr "Ga naar Vorig veld"
 
 msgid "Go to Previous File"
-msgstr ""
+msgstr "Ga naar Vorig bestand"
 
 msgid "Go to Previous Item"
-msgstr ""
+msgstr "Ga naar vorig item"
 
 msgid "Go to Previous Tab"
-msgstr ""
+msgstr "Ga naar het vorige tabblad"
 
 msgid "Go to Previous Tab (Ctrl)"
-msgstr ""
+msgstr "Ga naar vorig tabblad (Ctrl)"
 
 msgid "Go to Root Directory"
-msgstr ""
+msgstr "Ga naar de hoofdmap"
 
 msgid "Go to first file"
-msgstr ""
+msgstr "Ga naar het eerste bestand"
 
 msgid "Go to home directory"
-msgstr ""
+msgstr "Ga naar de thuismap"
 
 msgid "Go to last file"
-msgstr ""
+msgstr "Ga naar het laatste bestand"
 
 msgid "Go to next drive"
-msgstr ""
+msgstr "Ga naar de volgende rit"
 
 msgid "Go to next file"
-msgstr ""
+msgstr "Ga naar het volgende bestand"
 
 msgid "Go to parent directory"
-msgstr ""
+msgstr "Ga naar de bovenliggende map"
 
 msgid "Go to previous drive"
-msgstr ""
+msgstr "Ga naar de vorige rit"
 
 msgid "Go to previous file"
-msgstr ""
+msgstr "Ga naar het vorige bestand"
 
 msgid "Go to root directory"
-msgstr ""
+msgstr "Ga naar de hoofdmap"
 
 msgid "GotoNextFile"
-msgstr ""
+msgstr "Ga naarVolgendeBestand"
 
 msgid "GotoPrevFile"
-msgstr ""
+msgstr "Ga naarVorigeBestand"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2447,95 +2459,95 @@ msgid "Group"
 msgstr "Groep"
 
 msgid "GroupRename"
-msgstr ""
+msgstr "GroepHernoemen"
 
 msgid "Grouping applied"
-msgstr ""
+msgstr "Groepering toegepast"
 
 msgid "Grouping cleared"
-msgstr ""
+msgstr "Groepering gewist"
 
 msgid "Hard Link"
-msgstr ""
+msgstr "Harde koppeling"
 
 msgid "Hash Algorithm:"
-msgstr ""
+msgstr "Hash-algoritme:"
 
 msgid "Hashing cancelled."
-msgstr ""
+msgstr "Hashing geannuleerd."
 
 msgid "Hashing completed."
-msgstr ""
+msgstr "Hashing voltooid."
 
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Hashing: %s"
 
 msgid "Help"
-msgstr ""
+msgstr "Hulp"
 
 msgid "Help Contents"
-msgstr ""
+msgstr "Help-inhoud"
 
 msgid "Help Index"
-msgstr ""
+msgstr "Help-index"
 
 msgid "Help contents"
-msgstr ""
+msgstr "Help-inhoud"
 
 msgid "Help index"
-msgstr ""
+msgstr "Help-index"
 
 msgid "Help — ATBCmder"
-msgstr ""
+msgstr "Help — ATBCMder"
 
 msgid "Hex View"
-msgstr ""
+msgstr "Hex-weergave"
 
 msgid "Hide filter panel when not focused"
-msgstr ""
+msgstr "Verberg het filterpaneel wanneer niet scherpgesteld"
 
 msgid "Hide matching items"
-msgstr ""
+msgstr "Overeenkomende items verbergen"
 
 msgid "History next"
-msgstr ""
+msgstr "Geschiedenis hierna"
 
 msgid "History prev"
-msgstr ""
+msgstr "Geschiedenis vorige"
 
 msgid "Horizontal File Panels"
-msgstr ""
+msgstr "Horizontale dossierpanelen"
 
 msgid "Host is required."
-msgstr ""
+msgstr "Gastheer is vereist."
 
 msgid "Host:"
-msgstr ""
+msgstr "Gastheer:"
 
 msgid "Hotkey Context:"
-msgstr ""
+msgstr "Sneltoetscontext:"
 
 msgid "Hotkey configuration"
-msgstr ""
+msgstr "Sneltoetsconfiguratie"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
 msgstr "Sneltoetsen"
 
 msgid "ICoConfig"
-msgstr ""
+msgstr "ICoConfig"
 
 msgid "Icon Configuration"
-msgstr ""
+msgstr "Pictogramconfiguratie"
 
 msgid "Icon size:"
-msgstr ""
+msgstr "Pictogramgrootte:"
 
 msgid "Icon:"
-msgstr ""
+msgstr "Icoon:"
 
 msgid "Icons configuration"
-msgstr ""
+msgstr "Configuratie van pictogrammen"
 
 msgid "Ignore &blank lines"
 msgstr "Lege regels negeren (&B)"
@@ -2552,121 +2564,123 @@ msgid "Ignore date"
 msgstr "negeer datum"
 
 msgid "Image Center"
-msgstr ""
+msgstr "Afbeelding centrum"
 
 msgid "Image View — %s"
 msgstr "Afbeelding weergeven — %s"
 
 msgid "Image Viewing"
-msgstr ""
+msgstr "Beeld bekijken"
 
 msgid "Images"
-msgstr ""
+msgstr "Afbeeldingen"
 
 msgid "Import Configuration"
-msgstr ""
+msgstr "Configuratie importeren"
 
 msgid "Import configuration from file"
-msgstr ""
+msgstr "Configuratie uit bestand importeren"
 
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
 msgstr ""
+"Bij het importeren worden alle huidige instellingen vervangen do"
+"or de inhoud van het geselecteerde bestand. Doorgaan?"
 
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Neem datum op in naam van logboekbestand"
 
 msgid "Index"
-msgstr ""
+msgstr "Indexering"
 
 msgid "Initializing..."
-msgstr ""
+msgstr "Initialiseren..."
 
 msgid "Input File:"
-msgstr ""
+msgstr "Invoerbestand:"
 
 msgid "Insensitive"
-msgstr ""
+msgstr "Ongevoelig"
 
 msgid "Insert File Entry"
-msgstr ""
+msgstr "Bestandsinvoer invoegen"
 
 msgid "Insert into Directory Hotlist"
-msgstr ""
+msgstr "Invoegen in Directory Hotlist"
 
 msgid "InsertFileEntry"
-msgstr ""
+msgstr "Bestandinvoer invoegen"
 
 msgid "Inspired by ATBCmder / Total Commander."
-msgstr ""
+msgstr "Geïnspireerd door ATBCMder / Total Commander."
 
 msgid "Install"
-msgstr ""
+msgstr "Installeren"
 
 msgid "Install Application/Plugin"
-msgstr ""
+msgstr "Installeer applicatie/plug-in"
 
 msgid "Install DSX Plugin"
-msgstr ""
+msgstr "Installeer de DSX-plug-in"
 
 msgid "Install DSX plugin"
-msgstr ""
+msgstr "Installeer de DSX-plug-in"
 
 msgid "InstallDSXPlugin"
-msgstr ""
+msgstr "InstalleerDSXPlugin"
 
 msgid "Internal Editor"
-msgstr ""
+msgstr "Interne redacteur"
 
 msgid "Internal Viewer"
-msgstr ""
+msgstr "Interne kijker"
 
 msgid "Internal command"
-msgstr ""
+msgstr "Interne opdracht"
 
 msgid "InternalViewer"
-msgstr ""
+msgstr "Interne Viewer"
 
 msgid "Invert Selection"
-msgstr ""
+msgstr "Selectie omkeren"
 
 msgid "Invert selection"
-msgstr ""
+msgstr "Selectie omkeren"
 
 msgid "Inverted"
-msgstr ""
+msgstr "Omgekeerd"
 
 msgid "Invoke Editor"
-msgstr ""
+msgstr "Roep de Editor aan"
 
 msgid "Items"
-msgstr ""
+msgstr "Artikelen"
 
 msgid "Keep saving setting modifications for next session"
-msgstr ""
+msgstr "Blijf instellingenwijzigingen opslaan voor de volgende sessie"
 
 msgid "Keep terminal open"
-msgstr ""
+msgstr "Houd de terminal open"
 
 msgid "Keyboard Settings"
-msgstr ""
+msgstr "Toetsenbordinstellingen"
 
 msgid "Keyboard Shortcuts"
 msgstr "Sneltoetsen"
 
 msgid "Keyboard Shortcuts Help"
-msgstr ""
+msgstr "Hulp bij sneltoetsen"
 
 msgid "Keyboard reference"
-msgstr ""
+msgstr "Toetsenbordreferentie"
 
 msgid "Keyboard shortcuts help"
-msgstr ""
+msgstr "Sneltoetsen helpen"
 
 msgid "Label:"
-msgstr ""
+msgstr "Etiket:"
 
 #: src/atbcmder/ui/options/page_language.py:44
 #: src/atbcmder/ui/options/page_language.py:14
@@ -2674,55 +2688,55 @@ msgid "Language"
 msgstr "Taal"
 
 msgid "Language selection"
-msgstr ""
+msgstr "Taalkeuze"
 
 msgid "Language:"
-msgstr ""
+msgstr "Taal:"
 
 msgid "Last"
-msgstr ""
+msgstr "Laatste"
 
 msgid "Last Accessed:"
-msgstr ""
+msgstr "Laatst geopend:"
 
 msgid "Last Difference"
-msgstr ""
+msgstr "Laatste verschil"
 
 msgid "Last Modified:"
-msgstr ""
+msgstr "Laatst gewijzigd:"
 
 msgid "Last Search"
-msgstr ""
+msgstr "Laatste zoekopdracht"
 
 msgid "Last access"
-msgstr ""
+msgstr "Laatste toegang"
 
 msgid "Layout configuration"
-msgstr ""
+msgstr "Lay-outconfiguratie"
 
 msgid "Left Directory: <b>%s</b>"
-msgstr ""
+msgstr "Linkermap: <b>%s</b>"
 
 msgid "Left Open Drives"
-msgstr ""
+msgstr "Opengelaten schijven"
 
 msgid "Left is newer"
-msgstr ""
+msgstr "Links is nieuwer"
 
 msgid "Left margin:"
-msgstr ""
+msgstr "Linkermarge:"
 
 msgid "Left missing"
-msgstr ""
+msgstr "Vermist achtergelaten"
 
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Links: %d regels  |  Rechts: %d regels  |  %d verschillen"
 
 msgid "List View Mode"
-msgstr ""
+msgstr "Lijstweergavemodus"
 
 msgid "List view"
-msgstr ""
+msgstr "Lijstweergave"
 
 msgid "Load Favorite Tabs"
 msgstr "Favoriete tabbladen laden"
@@ -2731,38 +2745,38 @@ msgid "Load List File"
 msgstr "Lijstbestand laden"
 
 msgid "Load Names From File"
-msgstr ""
+msgstr "Namen uit bestand laden"
 
 msgid "Load Selection from Clipboard"
-msgstr ""
+msgstr "Selectie laden vanaf klembord"
 
 msgid "Load Selection from File"
-msgstr ""
+msgstr "Selectie uit bestand laden"
 
 msgid "Load Selection from File..."
-msgstr ""
+msgstr "Selectie uit bestand laden..."
 
 msgid "Load Tab"
-msgstr ""
+msgstr "Tabblad laden"
 
 msgid "Load Tabs"
 msgstr "Tabbladen laden"
 
 msgid "Load Tabs from File"
-msgstr ""
+msgstr "Laad tabbladen uit bestand"
 
 msgid "Load saved tab"
-msgstr ""
+msgstr "Laad het opgeslagen tabblad"
 
 #: src/atbcmder/ui/main_window.py:1200
 msgid "Load tabs from Favorite Tabs"
 msgstr "Laad tabbladen van favoriete tabbladen"
 
 msgid "LoadSelectionFromFile"
-msgstr ""
+msgstr "LoadSelectionFromFile"
 
 msgid "LoadTabs"
-msgstr ""
+msgstr "Laadtabbladen"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -2770,13 +2784,13 @@ msgid "Log"
 msgstr "Logboek"
 
 msgid "Log Command Line Parameters"
-msgstr ""
+msgstr "Commandoregelparameters loggen"
 
 msgid "Log File"
 msgstr "Logbestand"
 
 msgid "Log errors"
-msgstr ""
+msgstr "Log fouten"
 
 msgid "Log file cleared"
 msgstr "Logbestand gewist"
@@ -2788,110 +2802,110 @@ msgid "Log file does not exist."
 msgstr "Logbestand bestaat niet."
 
 msgid "Log files"
-msgstr ""
+msgstr "Logbestanden"
 
 msgid "Log files (*.log);;All files (*)"
-msgstr ""
+msgstr "Logbestanden (*.log);;Alle bestanden (*)"
 
 msgid "Log information messages"
-msgstr ""
+msgstr "Log informatieberichten"
 
 #: src/atbcmder/ui/options/page_log.py:161
 msgid "Log operations"
 msgstr "Bewerkingen vastleggen in logboek"
 
 msgid "Log rotation"
-msgstr ""
+msgstr "Logrotatie"
 
 msgid "Log successful operations"
-msgstr ""
+msgstr "Succesvolle bewerkingen registreren"
 
 msgid "Log window cleared"
 msgstr "Logvenster gewist"
 
 msgid "LogCmdLineParameters"
-msgstr ""
+msgstr "LogCmdLineParameters"
 
 msgid "Logging Setup"
-msgstr ""
+msgstr "Logboekinstellingen"
 
 msgid "LoggingSetup"
-msgstr ""
+msgstr "Logboekinstellingen"
 
 msgid "Long datetime format:"
-msgstr ""
+msgstr "Lange datetime-notatie:"
 
 msgid "Main"
-msgstr ""
+msgstr "Belangrijkste"
 
 msgid "Make Directory"
-msgstr ""
+msgstr "Directory maken"
 
 msgid "Manage Connections..."
 msgstr "Verbindingen beheren..."
 
 msgid "Manage Network Connections"
-msgstr ""
+msgstr "Beheer netwerkverbindingen"
 
 msgid "Map Network Drive"
 msgstr "Netwerkverbinding maken"
 
 msgid "Mark"
-msgstr ""
+msgstr "Markeer"
 
 msgid "Mark Current Extension"
-msgstr ""
+msgstr "Markeer huidige extensie"
 
 msgid "Mark Unmark All"
-msgstr ""
+msgstr "Markeer Markeer alles"
 
 msgid "Mark all files"
-msgstr ""
+msgstr "Markeer alle bestanden"
 
 msgid "Mark all with same extension"
-msgstr ""
+msgstr "Markeer alles met dezelfde extensie"
 
 msgid "Mark all with same name"
-msgstr ""
+msgstr "Markeer alles met dezelfde naam"
 
 msgid "Mark by attributes"
-msgstr ""
+msgstr "Markeer op attributen"
 
 msgid "Mark by content"
-msgstr ""
+msgstr "Markeer op inhoud"
 
 msgid "Mark by date"
-msgstr ""
+msgstr "Markeer op datum"
 
 msgid "Mark by size"
-msgstr ""
+msgstr "Markeer op maat"
 
 msgid "Mark group"
-msgstr ""
+msgstr "Groep markeren"
 
 msgid "Mark group by pattern"
-msgstr ""
+msgstr "Markeer groep op patroon"
 
 msgid "MarkEverything"
-msgstr ""
+msgstr "Markeer alles"
 
 msgid "MarkExtension check"
-msgstr ""
+msgstr "MarkExtension-controle"
 
 msgid "MarkExtension uncheck"
-msgstr ""
+msgstr "MarkExtension uitvinken"
 
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "MarkMarkAll min"
 
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "MarkMarkAll plus"
 
 msgid "MarkMarkGroup"
-msgstr ""
+msgstr "MarkMarkGroep"
 
 msgid "MarkUnMarkAll"
-msgstr ""
+msgstr "MarkeerAlles markeren"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -2902,105 +2916,105 @@ msgid "Match Ending"
 msgstr "Overeenkomend met einde"
 
 msgid "Match Pattern"
-msgstr ""
+msgstr "Overeenkomen met patroon"
 
 msgid "Match beginning of filename"
-msgstr ""
+msgstr "Match het begin van de bestandsnaam"
 
 msgid "Match ending of filename"
-msgstr ""
+msgstr "Match het einde van de bestandsnaam"
 
 msgid "Match in Selection"
-msgstr ""
+msgstr "Match in selectie"
 
 msgid "MatchInSelection"
-msgstr ""
+msgstr "MatchInSelectie"
 
 msgid "MatchPattern"
-msgstr ""
+msgstr "MatchPatroon"
 
 msgid "Max size (0=unlimited):"
-msgstr ""
+msgstr "Maximale grootte (0=onbeperkt):"
 
 msgid "Max tab name length:"
-msgstr ""
+msgstr "Maximale lengte van tabbladnaam:"
 
 msgid "Max text width:"
-msgstr ""
+msgstr "Maximale tekstbreedte:"
 
 msgid "Maximize Current Panel"
-msgstr ""
+msgstr "Maximaliseer het huidige paneel"
 
 msgid "Maximize Window"
-msgstr ""
+msgstr "Maximaliseer venster"
 
 msgid "Maximize panel"
-msgstr ""
+msgstr "Maximaliseer paneel"
 
 msgid "Maximize window"
-msgstr ""
+msgstr "Venster maximaliseren"
 
 msgid "Maximum"
-msgstr ""
+msgstr "Maximaal"
 
 #: src/atbcmder/ui/options/page_log.py:149
 msgid "Maximum log file count"
 msgstr "Maximaal aantal logboekbestanden"
 
 msgid "Maximum log file size:"
-msgstr ""
+msgstr "Maximale logbestandsgrootte:"
 
 msgid "Maximum log files to retain (including current):"
-msgstr ""
+msgstr "Maximaal aantal te bewaren logbestanden (inclusief actueel):"
 
 msgid "Maximum results:"
-msgstr ""
+msgstr "Maximale resultaten:"
 
 msgid "Maximum width"
-msgstr ""
+msgstr "Maximale breedte"
 
 #: src/atbcmder/ui/options/page_toolbar.py:240
 msgid "Menu"
 msgstr "Menu"
 
 msgid "Merge"
-msgstr ""
+msgstr "Samenvoegen"
 
 msgid "Metadata"
-msgstr ""
+msgstr "Metagegevens"
 
 msgid "Min size:"
-msgstr ""
+msgstr "Minimale maat:"
 
 msgid "Minimize Window"
-msgstr ""
+msgstr "Minimaliseer venster"
 
 msgid "Minimize window"
-msgstr ""
+msgstr "Minimaliseer het venster"
 
 msgid "Mixed"
-msgstr ""
+msgstr "Gemengd"
 
 msgid "Model API test failed: %s"
-msgstr ""
+msgstr "Model-API-test mislukt: %s"
 
 msgid "Model API test succeeded."
-msgstr ""
+msgstr "Model-API-test geslaagd."
 
 msgid "Model:"
-msgstr ""
+msgstr "Model:"
 
 msgid "Modified"
-msgstr ""
+msgstr "Gewijzigd"
 
 msgid "Modified within last:"
-msgstr ""
+msgstr "Gewijzigd binnen laatste:"
 
 msgid "Mouse Options"
-msgstr ""
+msgstr "Muis Opties"
 
 msgid "MouseOptions"
-msgstr ""
+msgstr "Muisopties"
 
 #: src/atbcmder/ui/main_window.py:723
 #: src/atbcmder/ui/main_window.py:1419
@@ -3013,25 +3027,25 @@ msgid "Move"
 msgstr "Verplaatsen"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Ga naar beneden"
 
 msgid "Move Files"
-msgstr ""
+msgstr "Verplaats bestanden"
 
 msgid "Move Tab Left"
-msgstr ""
+msgstr "Verplaats het tabblad naar links"
 
 msgid "Move Tab Right"
-msgstr ""
+msgstr "Verplaats het tabblad naar rechts"
 
 msgid "Move Tab to Other Panel"
-msgstr ""
+msgstr "Verplaats het tabblad naar een ander paneel"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Ga omhoog"
 
 msgid "Move Without Confirmation"
-msgstr ""
+msgstr "Verplaatsen zonder bevestiging"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -3039,35 +3053,35 @@ msgid "Move file(s)"
 msgstr "Verplaats bestand(en)"
 
 msgid "Move selected %d files?"
-msgstr ""
+msgstr "Geselecteerde %d bestanden verplaatsen?"
 
 msgid "Move selected %s?"
-msgstr ""
+msgstr "Geselecteerde %s verplaatsen?"
 
 msgid "Move selected files"
-msgstr ""
+msgstr "Verplaats geselecteerde bestanden"
 
 msgid "Move tab to left"
-msgstr ""
+msgstr "Verplaats het tabblad naar links"
 
 msgid "Move tab to other panel"
-msgstr ""
+msgstr "Verplaats het tabblad naar een ander paneel"
 
 msgid "Move tab to right"
-msgstr ""
+msgstr "Verplaats het tabblad naar rechts"
 
 msgid "Move without confirmation"
-msgstr ""
+msgstr "Verplaats zonder bevestiging"
 
 #: src/atbcmder/ui/main_window.py:783
 msgid "Multi-&Rename Tool"
 msgstr "Gereedschap voor meervoudig hernoemen"
 
 msgid "Multi-Rename"
-msgstr ""
+msgstr "Meerdere hernoemen"
 
 msgid "Multi-Rename Group"
-msgstr ""
+msgstr "Groep meerdere namen hernoemen"
 
 #: src/atbcmder/ui/multi_rename.py:29
 #: src/atbcmder/ui/multi_rename.py:311
@@ -3075,13 +3089,13 @@ msgid "Multi-Rename Tool"
 msgstr "Meervoudig hernoemen"
 
 msgid "Multi-rename tool"
-msgstr ""
+msgstr "Hulpmiddel voor meerdere hernoemen"
 
 msgid "My Server  (optional — auto-generated if blank)"
-msgstr ""
+msgstr "Mijn server (optioneel — automatisch gegenereerd indien leeg)"
 
 msgid "My Server (optional)"
-msgstr ""
+msgstr "Mijn server (optioneel)"
 
 #: src/atbcmder/ui/main_window.py:1472
 #: src/atbcmder/core/fs_model.py:64
@@ -3095,10 +3109,10 @@ msgid "Name:"
 msgstr "Naam:"
 
 msgid "Natural (numeric) sorting"
-msgstr ""
+msgstr "Natuurlijke (numerieke) sortering"
 
 msgid "Navigate up"
-msgstr ""
+msgstr "Navigeer omhoog"
 
 msgid "Navigation History"
 msgstr "Navigatiegeschiedenis"
@@ -3108,7 +3122,7 @@ msgid "Network &Disconnect"
 msgstr "Netwerk verbreken"
 
 msgid "Network Browser"
-msgstr ""
+msgstr "Netwerkbrowser"
 
 msgid "Network Disconnect"
 msgstr "Netwerkverbinding verbreken"
@@ -3117,10 +3131,10 @@ msgid "Network VFS"
 msgstr "Netwerk-VFS"
 
 msgid "Network connect (general)"
-msgstr ""
+msgstr "Netwerkverbinding (algemeen)"
 
 msgid "Network disconnect (general)"
-msgstr ""
+msgstr "Netwerkverbinding verbroken (algemeen)"
 
 msgid "Network disconnect is not yet implemented."
 msgstr "Netwerkverbinding verbreken is nog niet geïmplementeerd."
@@ -3135,10 +3149,10 @@ msgid "New"
 msgstr "Nieuw"
 
 msgid "New Bookmark"
-msgstr ""
+msgstr "Nieuwe bladwijzer"
 
 msgid "New Directory"
-msgstr ""
+msgstr "Nieuwe map"
 
 #: src/atbcmder/ui/main_window.py:2150
 #: src/atbcmder/ui/main_window.py:2842
@@ -3151,22 +3165,22 @@ msgid "New Name"
 msgstr "Nieuwe naam"
 
 msgid "New Search"
-msgstr ""
+msgstr "Nieuwe zoekopdracht"
 
 msgid "New Search Clear Filters"
-msgstr ""
+msgstr "Nieuwe zoekopdracht Filters wissen"
 
 msgid "New files position:"
-msgstr ""
+msgstr "Positie nieuwe bestanden:"
 
 msgid "New tab"
-msgstr ""
+msgstr "Nieuw tabblad"
 
 msgid "New tab in left panel"
-msgstr ""
+msgstr "Nieuw tabblad in het linkerpaneel"
 
 msgid "New tab in right panel"
-msgstr ""
+msgstr "Nieuw tabblad in rechterpaneel"
 
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:355
@@ -3174,40 +3188,40 @@ msgid "Next"
 msgstr "Volgende"
 
 msgid "Next 1MB ⏩"
-msgstr ""
+msgstr "Volgende 1MB ⏩"
 
 msgid "Next Difference"
-msgstr ""
+msgstr "Volgende verschil"
 
 msgid "Next Page"
-msgstr ""
+msgstr "Volgende pagina"
 
 msgid "Next in History"
-msgstr ""
+msgstr "Volgende in Geschiedenis"
 
 msgid "Next tab"
-msgstr ""
+msgstr "Volgende tabblad"
 
 msgid "Next tab (Ctrl)"
-msgstr ""
+msgstr "Volgende tabblad (Ctrl)"
 
 msgid "Next →"
 msgstr "Volgende →"
 
 msgid "NextField"
-msgstr ""
+msgstr "VolgendeVeld"
 
 msgid "NextSelected"
-msgstr ""
+msgstr "VolgendeGeselecteerd"
 
 msgid "NextView"
-msgstr ""
+msgstr "VolgendeBekijk"
 
 msgid "No Semantic Command history"
-msgstr ""
+msgstr "Geen semantische commandogeschiedenis"
 
 msgid "No Sorting"
-msgstr ""
+msgstr "Geen sortering"
 
 msgid "No VFS plugins available"
 msgstr "Geen VFS-plug-ins beschikbaar"
@@ -3216,7 +3230,7 @@ msgid "No active search dialogs."
 msgstr "Geen actieve zoekdialogen."
 
 msgid "No change"
-msgstr ""
+msgstr "Geen verandering"
 
 msgid "No differences"
 msgstr "Geen verschillen"
@@ -3228,13 +3242,13 @@ msgid "No directories to calculate"
 msgstr "Geen mappen om te berekenen"
 
 msgid "No filter is active"
-msgstr ""
+msgstr "Er is geen filter actief"
 
 msgid "No matching split parts found."
-msgstr ""
+msgstr "Geen overeenkomende gesplitste onderdelen gevonden."
 
 msgid "No results found."
-msgstr ""
+msgstr "Geen resultaten gevonden."
 
 msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
 msgstr ""
@@ -3242,37 +3256,37 @@ msgstr ""
 " > Favoriete tabbladen opslaan."
 
 msgid "No sorting"
-msgstr ""
+msgstr "Geen sortering"
 
 msgid "No track selected"
-msgstr ""
+msgstr "Geen nummer geselecteerd"
 
 msgid "NoFilter"
-msgstr ""
+msgstr "GeenFilter"
 
 msgid "Normal (Deflated)"
-msgstr ""
+msgstr "Normaal (leeggelopen)"
 
 msgid "Not Available"
-msgstr ""
+msgstr "Niet beschikbaar"
 
 msgid "Numlock"
-msgstr ""
+msgstr "Numlock"
 
 msgid "OK"
-msgstr ""
+msgstr "Oké"
 
 msgid "Occupied Space"
-msgstr ""
+msgstr "Bezette ruimte"
 
 msgid "Octal Mode:"
-msgstr ""
+msgstr "Octale modus:"
 
 msgid "Offset: 0"
-msgstr ""
+msgstr "Offset: 0"
 
 msgid "Old Name"
-msgstr ""
+msgstr "Oude naam"
 
 #: src/atbcmder/ui/main_window.py:1386
 #: src/atbcmder/ui/options/page_hotkeys.py:220
@@ -3284,49 +3298,49 @@ msgid "Open &Folder in a New Tab"
 msgstr "Open map in een nieuw tabblad"
 
 msgid "Open Archive"
-msgstr ""
+msgstr "Archief openen"
 
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Open het controlesombestand"
 
 msgid "Open Drive Selection"
-msgstr ""
+msgstr "Open Drive-selectie"
 
 msgid "Open File in Left Panel"
-msgstr ""
+msgstr "Open bestand in het linkerpaneel"
 
 msgid "Open File in Right Panel"
-msgstr ""
+msgstr "Open het bestand in het rechterpaneel"
 
 msgid "Open File/Directory"
-msgstr ""
+msgstr "Open bestand/map"
 
 msgid "Open Internal Viewer"
-msgstr ""
+msgstr "Open de interne viewer"
 
 msgid "Open New Tab"
-msgstr ""
+msgstr "Nieuw tabblad openen"
 
 msgid "Open New Tab in Left Panel"
-msgstr ""
+msgstr "Open een nieuw tabblad in het linkerpaneel"
 
 msgid "Open New Tab in Right Panel"
-msgstr ""
+msgstr "Open een nieuw tabblad in het rechterpaneel"
 
 msgid "Open Options Dialog"
-msgstr ""
+msgstr "Dialoogvenster Opties openen"
 
 msgid "Open Path from History"
-msgstr ""
+msgstr "Open pad vanuit de geschiedenis"
 
 msgid "Open Preferences"
-msgstr ""
+msgstr "Voorkeuren openen"
 
 msgid "Open Tab Barrier"
-msgstr ""
+msgstr "Open tabbladbarrière"
 
 msgid "Open Terminal Window"
-msgstr ""
+msgstr "Open het terminalvenster"
 
 msgid "Open Toolbar File"
 msgstr "Bar-bestand openen"
@@ -3336,68 +3350,68 @@ msgid "Open With"
 msgstr "Open met"
 
 msgid "Open drive"
-msgstr ""
+msgstr "Open schijf"
 
 msgid "Open file/folder"
-msgstr ""
+msgstr "Bestand/map openen"
 
 msgid "Open in left panel"
-msgstr ""
+msgstr "Open in het linkerpaneel"
 
 msgid "Open in right panel"
-msgstr ""
+msgstr "Open in het rechterpaneel"
 
 msgid "Open path from history"
-msgstr ""
+msgstr "Open pad vanuit de geschiedenis"
 
 msgid "Open tab"
-msgstr ""
+msgstr "Tabblad openen"
 
 msgid "Open tab barrier"
-msgstr ""
+msgstr "Open tabbladbarrière"
 
 msgid "Open with Associated Application"
-msgstr ""
+msgstr "Openen met bijbehorende applicatie"
 
 msgid "Open with associated program"
-msgstr ""
+msgstr "Openen met bijbehorend programma"
 
 msgid "Operation"
-msgstr ""
+msgstr "Operatie"
 
 msgid "Operation Failed"
-msgstr ""
+msgstr "Operatie mislukt"
 
 msgid "Operation failed."
-msgstr ""
+msgstr "Operatie mislukt."
 
 #: src/atbcmder/ui/options/page_log.py:170
 msgid "Operation status"
 msgstr "Bewerkingsstatus"
 
 msgid "Operation stopped by user."
-msgstr ""
+msgstr "Bewerking gestopt door gebruiker."
 
 msgid "Operation stopped."
-msgstr ""
+msgstr "De werking is gestopt."
 
 msgid "Operations"
-msgstr ""
+msgstr "Operaties"
 
 msgid "Operations & Confirmations"
-msgstr ""
+msgstr "Operaties & Bevestigingen"
 
 msgid "Operations Viewer"
 msgstr "Bewerkingenweergave"
 
 msgid "OperationsConfig"
-msgstr ""
+msgstr "OperationsConfig"
 
 msgid "OperationsPanel"
-msgstr ""
+msgstr "Operatiepaneel"
 
 msgid "Optional (ZIP only)"
-msgstr ""
+msgstr "Optioneel (alleen ZIP)"
 
 #: src/atbcmder/ui/copy_dialog.py:99
 #: src/atbcmder/ui/copy_dialog.py:134
@@ -3409,37 +3423,37 @@ msgid "Options"
 msgstr "Opties"
 
 msgid "OptionsDirectory SortCheck"
-msgstr ""
+msgstr "OptiesMap SorterenCheck"
 
 msgid "OptionsFileHotlist"
-msgstr ""
+msgstr "OptiesBestandHotlist"
 
 msgid "OptionsIgnoreList"
-msgstr ""
+msgstr "OptiesIgnoreLijst"
 
 msgid "OptionsLeftPanel"
-msgstr ""
+msgstr "OptiesLinkerpaneel"
 
 msgid "OptionsMisc"
-msgstr ""
+msgstr "OptiesDivers"
 
 msgid "OptionsPanel"
-msgstr ""
+msgstr "OptiesPaneel"
 
 msgid "OptionsPreview"
-msgstr ""
+msgstr "OptiesVoorbeeld"
 
 msgid "OptionsRightPanel"
-msgstr ""
+msgstr "OptiesRechtspaneel"
 
 msgid "OptionsTabs"
-msgstr ""
+msgstr "OptiesTabbladen"
 
 msgid "OptionsTree"
-msgstr ""
+msgstr "OptiesBoom"
 
 msgid "OptionsView"
-msgstr ""
+msgstr "OptiesBekijken"
 
 #: src/atbcmder/ui/options/page_hotlist.py:75
 msgid "Other options"
@@ -3455,19 +3469,19 @@ msgid "Others"
 msgstr "Overige"
 
 msgid "Output Destination:"
-msgstr ""
+msgstr "Uitvoerbestemming:"
 
 msgid "Overwrite"
-msgstr ""
+msgstr "Overschrijven"
 
 msgid "Overwrite All"
-msgstr ""
+msgstr "Alles overschrijven"
 
 msgid "Overwrite older"
-msgstr ""
+msgstr "Overschrijf ouder"
 
 msgid "Overwrite on extract by default"
-msgstr ""
+msgstr "Standaard overschrijven bij uitpakken"
 
 #: src/atbcmder/ui/properties_dlg.py:84
 #: src/atbcmder/ui/properties_dlg.py:225
@@ -3477,7 +3491,7 @@ msgid "Owner"
 msgstr "Eigenaar"
 
 msgid "PDF"
-msgstr ""
+msgstr "Pdf"
 
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
@@ -3485,27 +3499,27 @@ msgid "Pack Files"
 msgstr "Bestanden inpakken"
 
 msgid "Pack Files into Archive"
-msgstr ""
+msgstr "Verpak bestanden in archief"
 
 msgid "Pack files into archive"
-msgstr ""
+msgstr "Verpak bestanden in archief"
 
 #: src/atbcmder/ui/main_window.py:1408
 msgid "Pack here..."
 msgstr "Pak hier in..."
 
 msgid "Pack/Unpack"
-msgstr ""
+msgstr "Inpakken/uitpakken"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
 msgstr "Inpakker"
 
 msgid "Packer configuration"
-msgstr ""
+msgstr "Packer-configuratie"
 
 msgid "Packing files..."
-msgstr ""
+msgstr "Bestanden inpakken..."
 
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
@@ -3526,10 +3540,10 @@ msgid "Paste"
 msgstr "Plakken"
 
 msgid "Paste From Clipboard"
-msgstr ""
+msgstr "Plakken vanaf klembord"
 
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "Plakken vanaf klembord"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/ui/options/page_plugins.py:90
@@ -3538,112 +3552,112 @@ msgid "Path"
 msgstr "Pad"
 
 msgid "Path relative to:"
-msgstr ""
+msgstr "Pad relatief ten opzichte van:"
 
 #: src/atbcmder/ui/options/page_hotlist.py:69
 msgid "Path:"
 msgstr "Pad:"
 
 msgid "Pause"
-msgstr ""
+msgstr "Pauze"
 
 msgid "Pause Copy Operation"
-msgstr ""
+msgstr "Pauzeer de kopieerbewerking"
 
 msgid "PauseCopy"
-msgstr ""
+msgstr "PauzeKopiëren"
 
 msgid "Paused."
-msgstr ""
+msgstr "Gepauzeerd."
 
 msgid "Permissions"
-msgstr ""
+msgstr "Machtigingen"
 
 msgid "Permissions (UNIX)"
-msgstr ""
+msgstr "Machtigingen (UNIX)"
 
 msgid "Play"
-msgstr ""
+msgstr "Spelen"
 
 msgid "Play Wave File"
-msgstr ""
+msgstr "Wave-bestand afspelen"
 
 msgid "Please select files to rename first."
-msgstr ""
+msgstr "Selecteer eerst de bestanden waarvan u de naam wilt wijzigen."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
 msgstr "Invoegtoepassingen"
 
 msgid "Plugins configuration"
-msgstr ""
+msgstr "Configuratie van plug-ins"
 
 msgid "Port:"
-msgstr ""
+msgstr "Haven:"
 
 msgid "Preferences"
-msgstr ""
+msgstr "Voorkeuren"
 
 msgid "Preferences..."
-msgstr ""
+msgstr "Voorkeuren..."
 
 msgid "Presentations"
-msgstr ""
+msgstr "Presentaties"
 
 msgid "Prev"
 msgstr "Vorige"
 
 msgid "PrevField"
-msgstr ""
+msgstr "VorigeVeld"
 
 msgid "PrevView"
-msgstr ""
+msgstr "VorigeBekijk"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
 msgstr "Voorbeeldweergave"
 
 msgid "Preview Contents:"
-msgstr ""
+msgstr "Voorbeeldinhoud:"
 
 msgid "Previous Difference"
-msgstr ""
+msgstr "Vorig verschil"
 
 msgid "Previous Page"
-msgstr ""
+msgstr "Vorige pagina"
 
 msgid "Previous in History"
-msgstr ""
+msgstr "Vorige in Geschiedenis"
 
 msgid "Previous tab"
-msgstr ""
+msgstr "Vorig tabblad"
 
 msgid "Previous tab (Ctrl)"
-msgstr ""
+msgstr "Vorig tabblad (Ctrl)"
 
 msgid "Primary Shortcut"
-msgstr ""
+msgstr "Primaire snelkoppeling"
 
 msgid "Primary Shortcut:"
-msgstr ""
+msgstr "Primaire snelkoppeling:"
 
 msgid "Print File"
-msgstr ""
+msgstr "Bestand afdrukken"
 
 msgid "Printer"
-msgstr ""
+msgstr "Printer"
 
 msgid "Priority"
-msgstr ""
+msgstr "Prioriteit"
 
 msgid "Processing: %s"
-msgstr ""
+msgstr "Verwerking: %s"
 
 msgid "Program path:"
-msgstr ""
+msgstr "Programmapad:"
 
 msgid "Programs"
-msgstr ""
+msgstr "Programma's"
 
 #: src/atbcmder/ui/main_window.py:1458
 #: src/atbcmder/ui/main_window.py:1515
@@ -3653,87 +3667,87 @@ msgid "Properties"
 msgstr "Eigenschappen"
 
 msgid "Properties - %s"
-msgstr ""
+msgstr "Eigenschappen - %s"
 
 msgid "Properties / attributes"
-msgstr ""
+msgstr "Eigenschappen / attributen"
 
 msgid "Protocol:"
-msgstr ""
+msgstr "Protocol:"
 
 msgid "Provider:"
-msgstr ""
+msgstr "Aanbieder:"
 
 msgid "PySide6.QtPdf is not available in this environment."
-msgstr ""
+msgstr "PySide6.QtPdf is niet beschikbaar in deze omgeving."
 
 msgid "Queue #%d"
-msgstr ""
+msgstr "Wachtrij #%d"
 
 msgid "Queue #1"
-msgstr ""
+msgstr "Wachtrij #1"
 
 msgid "Queue #2"
-msgstr ""
+msgstr "Wachtrij #2"
 
 msgid "Queue #3"
-msgstr ""
+msgstr "Wachtrij #3"
 
 msgid "Quick Connect to FTP"
-msgstr ""
+msgstr "Snelle verbinding met FTP"
 
 msgid "Quick FTP connect"
-msgstr ""
+msgstr "Snelle FTP-verbinding"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Quick Filter"
 msgstr "Snelfilter"
 
 msgid "Quick Filter: Check All"
-msgstr ""
+msgstr "Snelfilter: Alles controleren"
 
 msgid "Quick Filter: Uncheck All"
-msgstr ""
+msgstr "Snelfilter: Schakel alles uit"
 
 msgid "Quick Options Menu"
-msgstr ""
+msgstr "Menu Snelle opties"
 
 msgid "Quick Search"
-msgstr ""
+msgstr "Snel zoeken"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:19
 msgid "Quick Search/Filter"
 msgstr "Snelzoeken/filter"
 
 msgid "Quick Search: Check All"
-msgstr ""
+msgstr "Snel zoeken: Alles controleren"
 
 msgid "Quick Search: Uncheck All"
-msgstr ""
+msgstr "Snel zoeken: Schakel alles uit"
 
 msgid "Quick filter"
-msgstr ""
+msgstr "Snelfilter"
 
 msgid "Quick options"
-msgstr ""
+msgstr "Snelle opties"
 
 msgid "Quick search"
-msgstr ""
+msgstr "Snel zoeken"
 
 msgid "Quick view (preview)"
-msgstr ""
+msgstr "Snelle weergave (voorbeeld)"
 
 msgid "QuickFilter checkAll"
-msgstr ""
+msgstr "SnelFilter checkAll"
 
 msgid "QuickFilter uncheckAll"
-msgstr ""
+msgstr "QuickFilter schakelt alles uit"
 
 msgid "QuickSearch checkAll"
-msgstr ""
+msgstr "Snel zoeken checkAll"
 
 msgid "QuickSearch uncheckAll"
-msgstr ""
+msgstr "Snel zoeken, schakel Alles uit"
 
 #: src/atbcmder/ui/main_window.py:1104
 msgid "Re&verse Order"
@@ -3755,71 +3769,71 @@ msgid "Ready"
 msgstr "Gereed"
 
 msgid "Ready."
-msgstr ""
+msgstr "Klaar."
 
 msgid "Reason"
-msgstr ""
+msgstr "Reden"
 
 msgid "Redo Last Action"
-msgstr ""
+msgstr "Laatste actie opnieuw uitvoeren"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Vernieuwen"
 
 msgid "Refresh Active Panel"
-msgstr ""
+msgstr "Vernieuw actief paneel"
 
 msgid "Refresh Directory Hotlist"
-msgstr ""
+msgstr "Directory-hotlist vernieuwen"
 
 msgid "Refresh Network Drive"
-msgstr ""
+msgstr "Ververs netwerkschijf"
 
 msgid "Refresh Tree List"
-msgstr ""
+msgstr "Boomlijst vernieuwen"
 
 msgid "Refresh Without Clearing Selection"
-msgstr ""
+msgstr "Vernieuwen zonder selectie te wissen"
 
 msgid "Refresh network connections"
-msgstr ""
+msgstr "Vernieuw netwerkverbindingen"
 
 msgid "Refresh panel"
-msgstr ""
+msgstr "Ververs paneel"
 
 msgid "RefreshNoClear"
-msgstr ""
+msgstr "VernieuwenNeeClear"
 
 msgid "Relative"
-msgstr ""
+msgstr "Relatief"
 
 msgid "Relative Path"
-msgstr ""
+msgstr "Relatief pad"
 
 msgid "Reload"
-msgstr ""
+msgstr "Herladen"
 
 #: src/atbcmder/ui/main_window.py:1222
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Herlaad de laatst geladen favoriete tabbladen"
 
 msgid "Remember password"
-msgstr ""
+msgstr "Wachtwoord onthouden"
 
 msgid "Remember password (stored in system keychain)"
-msgstr ""
+msgstr "Wachtwoord onthouden (opgeslagen in systeemsleutelhanger)"
 
 msgid "Remote Path:"
-msgstr ""
+msgstr "Afstandspad:"
 
 msgid "Remove"
-msgstr ""
+msgstr "Verwijderen"
 
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr ""
+msgstr "Verwijder irrelevante hotlistvermeldingen"
 
 msgid "Remove irrelevant dir hotlist"
-msgstr ""
+msgstr "Verwijder irrelevante dir-hotlist"
 
 #: src/atbcmder/ui/main_window.py:739
 #: src/atbcmder/ui/main_window.py:744
@@ -3831,138 +3845,138 @@ msgid "Rename"
 msgstr "Hernoemen"
 
 msgid "Rename '%s' to:"
-msgstr ""
+msgstr "Hernoem '%s' naar:"
 
 msgid "Rename Errors"
-msgstr ""
+msgstr "Fouten hernoemen"
 
 msgid "Rename File"
-msgstr ""
+msgstr "Bestand hernoemen"
 
 msgid "Rename File In-Place"
-msgstr ""
+msgstr "Hernoem het bestand ter plaatse"
 
 #: src/atbcmder/ui/main_window.py:1910
 msgid "Rename Tab"
 msgstr "Hernoem tabblad"
 
 msgid "Rename Templates"
-msgstr ""
+msgstr "Hernoem sjablonen"
 
 msgid "Rename copied"
-msgstr ""
+msgstr "Hernoeming gekopieerd"
 
 msgid "Rename selected file"
-msgstr ""
+msgstr "Hernoem het geselecteerde bestand"
 
 msgid "RenameNoDialog"
-msgstr ""
+msgstr "Naam wijzigenGeenDialoog"
 
 msgid "Repeat password when packing"
-msgstr ""
+msgstr "Herhaal het wachtwoord bij het inpakken"
 
 msgid "Replace with:"
-msgstr ""
+msgstr "Vervangen door:"
 
 #: src/atbcmder/ui/main_window.py:1217
 msgid "Resave on the last Favorite Tabs loaded"
 msgstr "Sla opnieuw op, op de laatst geladen favoriete tabbladen"
 
 msgid "Reserve space"
-msgstr ""
+msgstr "Reserveer ruimte"
 
 msgid "Reset All"
-msgstr ""
+msgstr "Alles resetten"
 
 msgid "Reset Defaults"
-msgstr ""
+msgstr "Standaardwaarden opnieuw instellen"
 
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Zoom opnieuw instellen"
 
 msgid "Restore Backup"
-msgstr ""
+msgstr "Back-up herstellen"
 
 msgid "Restore Default Toolbar"
-msgstr ""
+msgstr "Standaardwerkbalk herstellen"
 
 msgid "Restore Default UI Font"
-msgstr ""
+msgstr "Herstel het standaard UI-lettertype"
 
 msgid "Restore Previous Selection"
-msgstr ""
+msgstr "Herstel vorige selectie"
 
 msgid "Restore Selection"
-msgstr ""
+msgstr "Selectie herstellen"
 
 msgid "Restore Tabs"
-msgstr ""
+msgstr "Tabbladen herstellen"
 
 msgid "Restore Window"
-msgstr ""
+msgstr "Venster herstellen"
 
 msgid "Restore default sorting"
-msgstr ""
+msgstr "Standaardsortering herstellen"
 
 msgid "Restore window"
-msgstr ""
+msgstr "Venster herstellen"
 
 msgid "RestoreSelection"
-msgstr ""
+msgstr "Selectie herstellen"
 
 msgid "RestoreTabs"
-msgstr ""
+msgstr "Tabbladen herstellen"
 
 msgid "Resume"
-msgstr ""
+msgstr "Hervatten"
 
 msgid "Resuming... Please wait."
-msgstr ""
+msgstr "Hervatten... Een ogenblik geduld."
 
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Hergebruik bestaand tabblad wanneer mogelijk"
 
 msgid "Reverse Sort Order"
-msgstr ""
+msgstr "Omgekeerde sorteervolgorde"
 
 msgid "Reverse Sorting Order"
-msgstr ""
+msgstr "Omgekeerde sorteervolgorde"
 
 msgid "Reverse sort order"
-msgstr ""
+msgstr "Omgekeerde sorteervolgorde"
 
 msgid "ReverseOrder"
-msgstr ""
+msgstr "Omgekeerde volgorde"
 
 msgid "Right Directory: <b>%s</b>"
-msgstr ""
+msgstr "Rechter map: <b>%s</b>"
 
 msgid "Right Open Drives"
-msgstr ""
+msgstr "Rechts open schijven"
 
 msgid "Right is newer"
-msgstr ""
+msgstr "Rechts is nieuwer"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
 msgstr "Rechterkantlijn:"
 
 msgid "Right missing"
-msgstr ""
+msgstr "Rechts ontbreekt"
 
 #: src/atbcmder/ui/main_window.py:969
 msgid "Run &Terminal"
 msgstr "Start terminalvenster"
 
 msgid "Run Lua script"
-msgstr ""
+msgstr "Voer het Lua-script uit"
 
 msgid "Run Script"
-msgstr ""
+msgstr "Script uitvoeren"
 
 msgid "Run Terminal"
-msgstr ""
+msgstr "Voer Terminal uit"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -3970,7 +3984,7 @@ msgid "Run in terminal"
 msgstr "Voer uit in terminalvenster"
 
 msgid "Runtime properties"
-msgstr ""
+msgstr "Runtime-eigenschappen"
 
 msgid "SMB VFS"
 msgstr "SMB-VFS"
@@ -3981,60 +3995,60 @@ msgid "Save"
 msgstr "Opslaan"
 
 msgid "Save All Tabs"
-msgstr ""
+msgstr "Bewaar alle tabbladen"
 
 msgid "Save Archive"
-msgstr ""
+msgstr "Archief opslaan"
 
 msgid "Save Checksums"
-msgstr ""
+msgstr "Bewaar controlesommen"
 
 msgid "Save Command Line History"
-msgstr ""
+msgstr "Bewaar opdrachtregelgeschiedenis"
 
 msgid "Save Connection"
-msgstr ""
+msgstr "Verbinding opslaan"
 
 msgid "Save Current Selection"
-msgstr ""
+msgstr "Bewaar huidige selectie"
 
 msgid "Save Favorite Tabs"
 msgstr "Favoriete tabbladen opslaan"
 
 msgid "Save File Position"
-msgstr ""
+msgstr "Bestandspositie opslaan"
 
 #: src/atbcmder/ui/main_window.py:1255
 msgid "Save Position"
 msgstr "Positie opslaan"
 
 msgid "Save Selection"
-msgstr ""
+msgstr "Selectie opslaan"
 
 msgid "Save Selection State"
-msgstr ""
+msgstr "Selectiestatus opslaan"
 
 msgid "Save Selection to File"
-msgstr ""
+msgstr "Selectie opslaan in bestand"
 
 msgid "Save Selection to File..."
-msgstr ""
+msgstr "Selectie opslaan in bestand..."
 
 #: src/atbcmder/ui/main_window.py:1260
 msgid "Save Settings"
 msgstr "Sla instellingen op"
 
 msgid "Save Tab"
-msgstr ""
+msgstr "Tabblad opslaan"
 
 msgid "Save Tabs"
 msgstr "Tabbladen opslaan"
 
 msgid "Save and connect to this server"
-msgstr ""
+msgstr "Bewaar en maak verbinding met deze server"
 
 msgid "Save changes to this connection"
-msgstr ""
+msgstr "Sla de wijzigingen in deze verbinding op"
 
 #: src/atbcmder/ui/main_window.py:1195
 #: src/atbcmder/ui/main_window.py:1212
@@ -4042,49 +4056,49 @@ msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Sla huidige tabbladen op naar nieuwe favoriete tabbladen"
 
 msgid "Save tab"
-msgstr ""
+msgstr "Tabblad opslaan"
 
 msgid "Save these options as default"
-msgstr ""
+msgstr "Sla deze opties op als standaard"
 
 msgid "Save to File"
-msgstr ""
+msgstr "Opslaan in bestand"
 
 msgid "SaveCommandLine"
-msgstr ""
+msgstr "Bewaar CommandLine"
 
 msgid "SaveFilePosition"
-msgstr ""
+msgstr "Bestandspositie opslaan"
 
 msgid "SaveSelection"
-msgstr ""
+msgstr "Selectie opslaan"
 
 msgid "SaveSelectionToFile"
-msgstr ""
+msgstr "Selectie opslaan in bestand"
 
 msgid "SaveTabs"
-msgstr ""
+msgstr "Tabbladen opslaan"
 
 msgid "Saved"
-msgstr ""
+msgstr "Opgeslagen"
 
 msgid "Saved Connections"
-msgstr ""
+msgstr "Opgeslagen verbindingen"
 
 msgid "Saved tab sets:\n\n"
 msgstr "Opgeslagen tabbladgroepen:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
-msgstr ""
+msgstr "Scannen... %d mappen, %d bestanden"
 
 msgid "Scanning: %s"
-msgstr ""
+msgstr "Scannen: %s"
 
 msgid "Script Manager"
-msgstr ""
+msgstr "Scriptbeheerder"
 
 msgid "Script manager"
-msgstr ""
+msgstr "Scriptbeheerder"
 
 #: src/atbcmder/ui/viewer.py:103
 #: src/atbcmder/ui/editor.py:116
@@ -4102,87 +4116,87 @@ msgid "Search configuration is available via the search dialog options."
 msgstr "Zoekconfiguratie is beschikbaar via de opties van de zoekdialoog."
 
 msgid "Search finished. %d %s found."
-msgstr ""
+msgstr "Zoeken voltooid. %d %s gevonden."
 
 msgid "Search for Files"
-msgstr ""
+msgstr "Zoeken naar bestanden"
 
 msgid "Search for files"
-msgstr ""
+msgstr "Zoeken naar bestanden"
 
 msgid "Search for text:"
-msgstr ""
+msgstr "Zoeken naar tekst:"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:89
 msgid "Search for these items"
 msgstr "Zoek naar deze elementen"
 
 msgid "Search in Files"
-msgstr ""
+msgstr "Zoek in Bestanden"
 
 msgid "Search in Next Item"
-msgstr ""
+msgstr "Zoek in Volgend item"
 
 msgid "Search in Previous Item"
-msgstr ""
+msgstr "Zoek in vorig item"
 
 msgid "Search in directory:"
-msgstr ""
+msgstr "Zoeken in map:"
 
 msgid "Search in files"
-msgstr ""
+msgstr "Zoeken in bestanden"
 
 msgid "Search results"
-msgstr ""
+msgstr "Zoekresultaten"
 
 msgid "Search stopped. %d %s found."
-msgstr ""
+msgstr "Zoeken gestopt. %d %s gevonden."
 
 msgid "Search..."
-msgstr ""
+msgstr "Zoeken..."
 
 msgid "Search:"
-msgstr ""
+msgstr "Zoeken:"
 
 msgid "SearchInNext"
-msgstr ""
+msgstr "ZoekInVolgende"
 
 msgid "SearchInPrev"
-msgstr ""
+msgstr "ZoekenInVorige"
 
 msgid "Searching with Spotlight..."
-msgstr ""
+msgstr "Zoeken met Spotlight..."
 
 msgid "Secondary Shortcut"
-msgstr ""
+msgstr "Secundaire snelkoppeling"
 
 msgid "Secondary Shortcut:"
-msgstr ""
+msgstr "Secundaire snelkoppeling:"
 
 msgid "Secure Delete (Wipe) Files"
-msgstr ""
+msgstr "Bestanden veilig verwijderen (wissen)."
 
 msgid "Secure Delete (Wipe)..."
-msgstr ""
+msgstr "Veilig verwijderen (wissen)..."
 
 msgid "Securely delete (wipe)"
-msgstr ""
+msgstr "Veilig verwijderen (wissen)"
 
 #: src/atbcmder/ui/main_window.py:838
 msgid "Select All"
 msgstr "Selecteer alles"
 
 msgid "Select All (Plus)"
-msgstr ""
+msgstr "Selecteer alles (plus)"
 
 msgid "Select All Files"
-msgstr ""
+msgstr "Selecteer Alle bestanden"
 
 msgid "Select All with Current Extension"
-msgstr ""
+msgstr "Selecteer Alles met huidige extensie"
 
 msgid "Select All with Current Name"
-msgstr ""
+msgstr "Selecteer Alles met huidige naam"
 
 msgid "Select All with Same &Name"
 msgstr "Alles met dezelfde &naam selecteren"
@@ -4191,49 +4205,49 @@ msgid "Select All with Same Name and E&xtension"
 msgstr "Alles met dezelfde naam en &extensie selecteren"
 
 msgid "Select Application"
-msgstr ""
+msgstr "Selecteer Toepassing"
 
 msgid "Select Archive"
-msgstr ""
+msgstr "Selecteer Archief"
 
 msgid "Select Combined Destination"
-msgstr ""
+msgstr "Selecteer Gecombineerde bestemming"
 
 msgid "Select Destination Directory"
-msgstr ""
+msgstr "Selecteer Bestemmingsmap"
 
 msgid "Select Directory"
-msgstr ""
+msgstr "Selecteer Telefoonboek"
 
 msgid "Select Everything"
-msgstr ""
+msgstr "Selecteer Alles"
 
 msgid "Select Group"
-msgstr ""
+msgstr "Selecteer Groep"
 
 msgid "Select Group (Wildcard)..."
-msgstr ""
+msgstr "Groep selecteren (wildcard)..."
 
 msgid "Select Group by Pattern"
-msgstr ""
+msgstr "Selecteer Groeperen op patroon"
 
 msgid "Select Icon"
-msgstr ""
+msgstr "Selecteer Pictogram"
 
 msgid "Select Input File"
-msgstr ""
+msgstr "Selecteer Invoerbestand"
 
 msgid "Select Matching Extension"
-msgstr ""
+msgstr "Selecteer Overeenkomende extensie"
 
 msgid "Select Output Directory"
-msgstr ""
+msgstr "Selecteer Uitvoermap"
 
 msgid "Select Pattern"
-msgstr ""
+msgstr "Selecteer Patroon"
 
 msgid "Select Search Start Directory"
-msgstr ""
+msgstr "Selecteer Zoeken in Startmap"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:306
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4241,194 +4255,194 @@ msgid "Select all"
 msgstr "Selecteer alles"
 
 msgid "Select by Attributes"
-msgstr ""
+msgstr "Selecteer op attributen"
 
 msgid "Select by Content"
-msgstr ""
+msgstr "Selecteer op inhoud"
 
 msgid "Select by Date"
-msgstr ""
+msgstr "Selecteer op datum"
 
 msgid "Select by Extension (Check)"
-msgstr ""
+msgstr "Selecteer op extensie (vink aan)"
 
 msgid "Select by Extension (Uncheck)"
-msgstr ""
+msgstr "Selecteer op extensie (verwijder het vinkje)"
 
 msgid "Select by Size"
-msgstr ""
+msgstr "Selecteer op maat"
 
 msgid "Select destination"
-msgstr ""
+msgstr "Selecteer bestemming"
 
 msgid "Select executable"
-msgstr ""
+msgstr "Selecteer uitvoerbaar bestand"
 
 msgid "Select log file"
-msgstr ""
+msgstr "Selecteer logbestand"
 
 msgid "Select or deselect file"
-msgstr ""
+msgstr "Bestand selecteren of deselecteren"
 
 msgid "Select program"
-msgstr ""
+msgstr "Selecteer programma"
 
 msgid "Select tab set:"
 msgstr "Selecteer tabbladgroep:"
 
 msgid "SelectSave"
-msgstr ""
+msgstr "Selecteer Opslaan"
 
 msgid "Selected"
-msgstr ""
+msgstr "Geselecteerd"
 
 msgid "Selected %d visible items"
-msgstr ""
+msgstr "%d zichtbare items geselecteerd"
 
 msgid "Selected items"
-msgstr ""
+msgstr "Geselecteerde artikelen"
 
 msgid "Selection cleared"
-msgstr ""
+msgstr "Selectie gewist"
 
 msgid "Selection inverted"
-msgstr ""
+msgstr "Selectie omgekeerd"
 
 msgid "Semantic Command Help"
-msgstr ""
+msgstr "Hulp bij semantische opdrachten"
 
 msgid "Semantic Command History"
-msgstr ""
+msgstr "Semantische commandogeschiedenis"
 
 msgid "Semantic Filter"
-msgstr ""
+msgstr "Semantisch filter"
 
 msgid "Semantic Filter cancelled after navigation"
-msgstr ""
+msgstr "Semantisch filter geannuleerd na navigatie"
 
 msgid "Semantic Filter closed"
-msgstr ""
+msgstr "Semantisch filter gesloten"
 
 msgid "Semantic Filter is disabled in Preferences"
-msgstr ""
+msgstr "Semantisch filter is uitgeschakeld in Voorkeuren"
 
 msgid "Semantic Filter only supports local macOS folders"
-msgstr ""
+msgstr "Semantisch filter ondersteunt alleen lokale macOS-mappen"
 
 msgid "Semantic: %s"
-msgstr ""
+msgstr "Semantisch: %s"
 
 msgid "Send Selected via Email"
-msgstr ""
+msgstr "Verzend geselecteerd via e-mail"
 
 msgid "SendByEmail"
-msgstr ""
+msgstr "Verzenden per e-mail"
 
 msgid "Sensitive"
-msgstr ""
+msgstr "Gevoelig"
 
 #: src/atbcmder/ui/options/page_toolbar.py:237
 msgid "Separator"
 msgstr "Scheidingsteken"
 
 msgid "Set All File Properties"
-msgstr ""
+msgstr "Stel alle bestandseigenschappen in"
 
 msgid "Set Application Locale"
-msgstr ""
+msgstr "Stel de toepassingslandinstelling in"
 
 msgid "Set Bookmarks"
-msgstr ""
+msgstr "Bladwijzers instellen"
 
 msgid "Set Current Directory"
-msgstr ""
+msgstr "Stel de huidige map in"
 
 msgid "Set Export Command"
-msgstr ""
+msgstr "Stel de exportopdracht in"
 
 msgid "Set File Date/Time"
-msgstr ""
+msgstr "Bestandsdatum/-tijd instellen"
 
 msgid "Set File Properties"
-msgstr ""
+msgstr "Bestandseigenschappen instellen"
 
 msgid "Set Home Directory"
-msgstr ""
+msgstr "Stel de thuismap in"
 
 msgid "Set Import Command"
-msgstr ""
+msgstr "Importopdracht instellen"
 
 msgid "Set Mark Selection"
-msgstr ""
+msgstr "Stel Markselectie in"
 
 msgid "Set New Directory"
-msgstr ""
+msgstr "Stel een nieuwe map in"
 
 msgid "Set Path"
-msgstr ""
+msgstr "Pad instellen"
 
 msgid "Set Path from History"
-msgstr ""
+msgstr "Pad vanuit de geschiedenis instellen"
 
 msgid "Set Path from Panel"
-msgstr ""
+msgstr "Stel pad vanaf paneel in"
 
 msgid "Set Relative Path"
-msgstr ""
+msgstr "Relatief pad instellen"
 
 msgid "Set Target Directory Equal to Source"
-msgstr ""
+msgstr "Stel de doelmap gelijk aan de bron"
 
 msgid "Set UI Font"
-msgstr ""
+msgstr "Stel het UI-lettertype in"
 
 msgid "Set an API key, model, and API base URL in Preferences."
-msgstr ""
+msgstr "Stel een API-sleutel, model en API-basis-URL in in Voorkeuren."
 
 msgid "Set current directory"
-msgstr ""
+msgstr "Stel de huidige map in"
 
 msgid "Set file date/time"
-msgstr ""
+msgstr "Bestandsdatum/-tijd instellen"
 
 msgid "Set filename color"
-msgstr ""
+msgstr "Kleur van de bestandsnaam instellen"
 
 msgid "SetAllFileProperties"
-msgstr ""
+msgstr "SetAllFileProperties"
 
 msgid "SetBookmarks"
-msgstr ""
+msgstr "Stel bladwijzers in"
 
 msgid "SetExportCommand"
-msgstr ""
+msgstr "SetExportCommand"
 
 msgid "SetHomeDir"
-msgstr ""
+msgstr "SetHomeDir"
 
 msgid "SetImportCommand"
-msgstr ""
+msgstr "SetImportCommand"
 
 msgid "SetLocale"
-msgstr ""
+msgstr "Lokaal instellen"
 
 msgid "SetMarkSelection"
-msgstr ""
+msgstr "MarkSelectie instellen"
 
 msgid "SetNewDir"
-msgstr ""
+msgstr "SetNieuwDir"
 
 msgid "SetPath"
-msgstr ""
+msgstr "Pad instellen"
 
 msgid "SetPathFromHistory"
-msgstr ""
+msgstr "SetPathFromGeschiedenis"
 
 msgid "SetPathFromPanel"
-msgstr ""
+msgstr "SetPathFromPanel"
 
 msgid "SetRelativePath"
-msgstr ""
+msgstr "Stel het relatieve pad in"
 
 #: src/atbcmder/ui/checksum_dlg.py:80
 #: src/atbcmder/ui/checksum_dlg.py:257
@@ -4439,10 +4453,10 @@ msgid "Settings saved"
 msgstr "Instellingen opgeslagen"
 
 msgid "Setup Plugins"
-msgstr ""
+msgstr "Plug-ins instellen"
 
 msgid "Shell Execute"
-msgstr ""
+msgstr "Shell uitvoeren"
 
 #: src/atbcmder/ui/main_window.py:986
 msgid "Sho&w Occupied Space"
@@ -4452,7 +4466,7 @@ msgid "Shortcut Conflict"
 msgstr "Sneltoetsconflict"
 
 msgid "ShortcutBar"
-msgstr ""
+msgstr "Snelkoppelingsbalk"
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -4463,310 +4477,310 @@ msgid "Show &Hidden/System Files"
 msgstr "Toon verborgen-/systeembestanden"
 
 msgid "Show All File Operations"
-msgstr ""
+msgstr "Toon alle bestandsbewerkingen"
 
 msgid "Show As Binary"
-msgstr ""
+msgstr "Weergeven als binair"
 
 msgid "Show As Book"
-msgstr ""
+msgstr "Toon als boek"
 
 msgid "Show As Decimal"
-msgstr ""
+msgstr "Weergeven als decimaal"
 
 msgid "Show As Hexadecimal"
-msgstr ""
+msgstr "Weergeven als hexadecimaal"
 
 msgid "Show As Text"
-msgstr ""
+msgstr "Weergeven als tekst"
 
 msgid "Show Buttons"
-msgstr ""
+msgstr "Knoppen weergeven"
 
 msgid "Show Caret"
-msgstr ""
+msgstr "Toon Caret"
 
 msgid "Show Checkboxes"
-msgstr ""
+msgstr "Toon selectievakjes"
 
 msgid "Show Code"
-msgstr ""
+msgstr "Toon code"
 
 msgid "Show Command Line"
-msgstr ""
+msgstr "Opdrachtregel weergeven"
 
 msgid "Show Command Line History"
-msgstr ""
+msgstr "Toon opdrachtregelgeschiedenis"
 
 msgid "Show Context Menu"
-msgstr ""
+msgstr "Contextmenu tonen"
 
 msgid "Show Copy Dialog"
-msgstr ""
+msgstr "Dialoogvenster Kopiëren weergeven"
 
 msgid "Show Custom Fields Dialog"
-msgstr ""
+msgstr "Dialoogvenster Aangepaste velden weergeven"
 
 msgid "Show Differences"
-msgstr ""
+msgstr "Toon verschillen"
 
 msgid "Show Directory History"
-msgstr ""
+msgstr "Directorygeschiedenis weergeven"
 
 msgid "Show Directory Hotlist"
-msgstr ""
+msgstr "Directory-hotlist weergeven"
 
 msgid "Show Directory Tree Panel"
-msgstr ""
+msgstr "Mapstructuurpaneel weergeven"
 
 msgid "Show Drive Buttons"
-msgstr ""
+msgstr "Toon Drive-knoppen"
 
 msgid "Show Drives List"
-msgstr ""
+msgstr "Toon stationslijst"
 
 msgid "Show Extended Selection by Pattern"
-msgstr ""
+msgstr "Toon uitgebreide selectie per patroon"
 
 msgid "Show Extended View"
-msgstr ""
+msgstr "Uitgebreide weergave tonen"
 
 msgid "Show File Information"
-msgstr ""
+msgstr "Toon bestandsinformatie"
 
 msgid "Show File Properties"
-msgstr ""
+msgstr "Bestandseigenschappen tonen"
 
 msgid "Show Filename List"
-msgstr ""
+msgstr "Toon bestandsnaamlijst"
 
 msgid "Show Files"
-msgstr ""
+msgstr "Bestanden tonen"
 
 msgid "Show Filter"
-msgstr ""
+msgstr "Filter tonen"
 
 msgid "Show Folder Information"
-msgstr ""
+msgstr "Mapinformatie weergeven"
 
 msgid "Show Graphics"
-msgstr ""
+msgstr "Toon afbeeldingen"
 
 msgid "Show Horizontal Tabs"
-msgstr ""
+msgstr "Horizontale tabbladen weergeven"
 
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "Menubalk weergeven"
 
 msgid "Show Message"
-msgstr ""
+msgstr "Toon bericht"
 
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "Muisbericht weergeven"
 
 msgid "Show Move Dialog"
-msgstr ""
+msgstr "Dialoogvenster Verplaatsen tonen"
 
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "Dialoogvenster Nieuw tabblad weergeven"
 
 msgid "Show Office"
-msgstr ""
+msgstr "Toon kantoor"
 
 msgid "Show Operations Log"
-msgstr ""
+msgstr "Bewerkingslogboek tonen"
 
 msgid "Show Options Dialog"
-msgstr ""
+msgstr "Dialoogvenster Opties tonen"
 
 msgid "Show Panel"
-msgstr ""
+msgstr "Paneel tonen"
 
 msgid "Show Path"
-msgstr ""
+msgstr "Toon pad"
 
 msgid "Show Plugins"
-msgstr ""
+msgstr "Plug-ins weergeven"
 
 msgid "Show Progress Bar"
-msgstr ""
+msgstr "Voortgangsbalk weergeven"
 
 msgid "Show Quick Filter Bar"
-msgstr ""
+msgstr "Toon snelle filterbalk"
 
 msgid "Show Rename Dialog"
-msgstr ""
+msgstr "Dialoogvenster Naam wijzigen weergeven"
 
 msgid "Show Shortcut Bar"
-msgstr ""
+msgstr "Snelkoppelingsbalk tonen"
 
 msgid "Show Status Bar"
-msgstr ""
+msgstr "Statusbalk weergeven"
 
 msgid "Show String"
-msgstr ""
+msgstr "Tekenreeks tonen"
 
 msgid "Show System Information"
-msgstr ""
+msgstr "Systeeminformatie weergeven"
 
 msgid "Show Tab Bar"
-msgstr ""
+msgstr "Tabbladbalk tonen"
 
 msgid "Show Tab Options"
-msgstr ""
+msgstr "Tabbladopties weergeven"
 
 msgid "Show Tabs"
-msgstr ""
+msgstr "Tabbladen weergeven"
 
 msgid "Show Tabs List"
-msgstr ""
+msgstr "Lijst met tabbladen weergeven"
 
 msgid "Show Tabs Popup"
-msgstr ""
+msgstr "Pop-up tabbladen weergeven"
 
 msgid "Show Toolbar"
-msgstr ""
+msgstr "Werkbalk tonen"
 
 msgid "Show Tree Panel"
-msgstr ""
+msgstr "Boompaneel tonen"
 
 msgid "Show Two Drives"
-msgstr ""
+msgstr "Toon twee schijven"
 
 msgid "Show Vertical Tabs"
-msgstr ""
+msgstr "Toon verticale tabbladen"
 
 msgid "Show asterisk (*) for locked tabs"
-msgstr ""
+msgstr "Toon asterisk (*) voor vergrendelde tabbladen"
 
 msgid "Show captions"
-msgstr ""
+msgstr "Onderschriften weergeven"
 
 msgid "Show caret"
-msgstr ""
+msgstr "Toon caret"
 
 msgid "Show changelog"
-msgstr ""
+msgstr "Wijzigingenlog tonen"
 
 msgid "Show directory history"
-msgstr ""
+msgstr "Directorygeschiedenis weergeven"
 
 msgid "Show directory hotlist"
-msgstr ""
+msgstr "Directory-hotlist weergeven"
 
 msgid "Show drive list"
-msgstr ""
+msgstr "Drivelijst weergeven"
 
 msgid "Show file and directory icons"
-msgstr ""
+msgstr "Toon bestands- en mappictogrammen"
 
 msgid "Show hidden files and folders"
-msgstr ""
+msgstr "Toon verborgen bestanden en mappen"
 
 msgid "Show log window"
-msgstr ""
+msgstr "Toon logvenster"
 
 msgid "Show only valid environment variables"
-msgstr ""
+msgstr "Toon alleen geldige omgevingsvariabelen"
 
 msgid "Show operations log"
-msgstr ""
+msgstr "Bewerkingslogboek weergeven"
 
 msgid "Show options menu"
-msgstr ""
+msgstr "Optiemenu weergeven"
 
 msgid "Show path in hotlist popup"
-msgstr ""
+msgstr "Toon pad in hotlist-pop-up"
 
 msgid "Show system info"
-msgstr ""
+msgstr "Systeeminformatie weergeven"
 
 msgid "Show tab options"
-msgstr ""
+msgstr "Tabbladopties weergeven"
 
 msgid "Show transparency"
-msgstr ""
+msgstr "Toon transparantie"
 
 msgid "Show/Hide &Toolbar"
-msgstr ""
+msgstr "&Werkbalk tonen/verbergen"
 
 msgid "Show/Hide Semantic Command"
-msgstr ""
+msgstr "Semantische opdracht tonen/verbergen"
 
 msgid "Show/Hide Toolbar"
-msgstr ""
+msgstr "Werkbalk tonen/verbergen"
 
 msgid "ShowCheckBoxes"
-msgstr ""
+msgstr "ToonCheckBoxen"
 
 msgid "ShowContextMenu"
-msgstr ""
+msgstr "ToonContextMenu"
 
 msgid "ShowCopyDialog"
-msgstr ""
+msgstr "ToonKopiërenDialoog"
 
 msgid "ShowCustomFieldsDialog"
-msgstr ""
+msgstr "Dialoogvenster Aangepaste velden weergeven"
 
 msgid "ShowDifferences"
-msgstr ""
+msgstr "Toon verschillen"
 
 msgid "ShowExtendedByPattern"
-msgstr ""
+msgstr "ToonExtendedByPattern"
 
 msgid "ShowExtendedView"
-msgstr ""
+msgstr "Toon uitgebreide weergave"
 
 msgid "ShowFilter"
-msgstr ""
+msgstr "ToonFilter"
 
 msgid "ShowFolderInfo"
-msgstr ""
+msgstr "ToonMapInfo"
 
 msgid "ShowHorizontalTab"
-msgstr ""
+msgstr "ToonHorizontaalTabblad"
 
 msgid "ShowMessage"
-msgstr ""
+msgstr "Toon bericht"
 
 msgid "ShowMouseMessage"
-msgstr ""
+msgstr "ShowMouseBericht"
 
 msgid "ShowMoveDialog"
-msgstr ""
+msgstr "ShowMoveDialoog"
 
 msgid "ShowNewTabDialog"
-msgstr ""
+msgstr "ToonNieuwTabDialoogvenster"
 
 msgid "ShowOptions"
-msgstr ""
+msgstr "Toon Opties"
 
 msgid "ShowPanel"
-msgstr ""
+msgstr "ShowPanel"
 
 msgid "ShowPath"
-msgstr ""
+msgstr "ToonPath"
 
 msgid "ShowProgressBar"
-msgstr ""
+msgstr "ToonVoortgangsbalk"
 
 msgid "ShowRenameDialog"
-msgstr ""
+msgstr "ToonHernoemDialoog"
 
 msgid "ShowString"
-msgstr ""
+msgstr "ShowString"
 
 msgid "ShowTabBar"
-msgstr ""
+msgstr "Tabblad tonen"
 
 msgid "ShowTreePanel"
-msgstr ""
+msgstr "ToonBoomPanel"
 
 msgid "ShowVerticalTabs"
-msgstr ""
+msgstr "Toon verticale tabbladen"
 
 msgid "Single Page"
-msgstr ""
+msgstr "Enkele pagina"
 
 #: src/atbcmder/ui/main_window.py:1480
 #: src/atbcmder/core/fs_model.py:66
@@ -4775,7 +4789,7 @@ msgid "Size"
 msgstr "Grootte"
 
 msgid "Size range: %d to %d bytes"
-msgstr ""
+msgstr "Groottebereik: %d tot %d bytes"
 
 #: src/atbcmder/ui/properties_dlg.py:57
 #: src/atbcmder/ui/properties_dlg.py:220
@@ -4783,22 +4797,22 @@ msgid "Size:"
 msgstr "Grootte:"
 
 msgid "Skip"
-msgstr ""
+msgstr "Overslaan"
 
 msgid "Skip All"
-msgstr ""
+msgstr "Alles overslaan"
 
 msgid "Sort By..."
-msgstr ""
+msgstr "Sorteren op..."
 
 msgid "Sort Descending"
-msgstr ""
+msgstr "Sorteer aflopend"
 
 msgid "Sort Directory Hotlist"
-msgstr ""
+msgstr "Directory-hotlist sorteren"
 
 msgid "Sort Folders First"
-msgstr ""
+msgstr "Sorteer eerst mappen"
 
 #: src/atbcmder/ui/main_window.py:1470
 #: src/atbcmder/ui/options/page_hotkeys.py:363
@@ -4826,55 +4840,55 @@ msgid "Sort by &Size"
 msgstr "Sorteer op grootte"
 
 msgid "Sort by Attributes"
-msgstr ""
+msgstr "Sorteer op attributen"
 
 msgid "Sort by Content"
-msgstr ""
+msgstr "Sorteer op inhoud"
 
 msgid "Sort by Date"
-msgstr ""
+msgstr "Sorteer op datum"
 
 msgid "Sort by Default"
-msgstr ""
+msgstr "Sorteer op standaard"
 
 msgid "Sort by Extension"
-msgstr ""
+msgstr "Sorteer op extensie"
 
 msgid "Sort by Name"
-msgstr ""
+msgstr "Sorteer op naam"
 
 msgid "Sort by Size"
-msgstr ""
+msgstr "Sorteer op maat"
 
 msgid "Sort by attributes"
-msgstr ""
+msgstr "Sorteer op attributen"
 
 msgid "Sort by content"
-msgstr ""
+msgstr "Sorteer op inhoud"
 
 msgid "Sort by date"
-msgstr ""
+msgstr "Sorteer op datum"
 
 msgid "Sort by extension"
-msgstr ""
+msgstr "Sorteer op extensie"
 
 msgid "Sort by name"
-msgstr ""
+msgstr "Sorteer op naam"
 
 msgid "Sort by size"
-msgstr ""
+msgstr "Sorteer op maat"
 
 msgid "Sort descending"
-msgstr ""
+msgstr "Sorteer aflopend"
 
 msgid "SortBy"
-msgstr ""
+msgstr "Sorteren op"
 
 msgid "SortByByDefault"
-msgstr ""
+msgstr "SortByByDefault"
 
 msgid "Sorted"
-msgstr ""
+msgstr "Gesorteerd"
 
 #: src/atbcmder/ui/options/page_fileview.py:111
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4882,65 +4896,65 @@ msgid "Sorting"
 msgstr "Rangschikken"
 
 msgid "Sorting applied"
-msgstr ""
+msgstr "Sortering toegepast"
 
 msgid "Source code"
-msgstr ""
+msgstr "Broncode"
 
 msgid "Special sorting"
-msgstr ""
+msgstr "Speciale sortering"
 
 msgid "Speed: %s/s"
-msgstr ""
+msgstr "Snelheid: %s/s"
 
 msgid "Speed: --"
-msgstr ""
+msgstr "Snelheid: --"
 
 msgid "Speed: N/A"
-msgstr ""
+msgstr "Snelheid: n.v.t"
 
 #: src/atbcmder/ui/main_window.py:800
 msgid "Spl&it File..."
 msgstr "Splits bestand..."
 
 msgid "Split / Combine Files"
-msgstr ""
+msgstr "Bestanden splitsen/combineren"
 
 msgid "Split File"
-msgstr ""
+msgstr "Bestand splitsen"
 
 msgid "Split Settings"
-msgstr ""
+msgstr "Instellingen splitsen"
 
 msgid "Split file"
-msgstr ""
+msgstr "Bestand splitsen"
 
 msgid "Split to Files"
-msgstr ""
+msgstr "Splitsen naar bestanden"
 
 msgid "SplitToFiles"
-msgstr ""
+msgstr "Splitsennaarbestanden"
 
 msgid "Splitting file..."
-msgstr ""
+msgstr "Bestand splitsen..."
 
 msgid "Spotlight Search"
-msgstr ""
+msgstr "Spotlight-zoekopdracht"
 
 msgid "Spotlight Search – %d result(s)"
-msgstr ""
+msgstr "Spotlight-zoekopdracht – %d resultaat(en)"
 
 msgid "Spotlight Search..."
-msgstr ""
+msgstr "Spotlight-zoekopdracht..."
 
 msgid "Spotlight search (seconds):"
-msgstr ""
+msgstr "Spotlight-zoeken (seconden):"
 
 msgid "Spotlight search is only available on macOS."
-msgstr ""
+msgstr "Spotlight-zoeken is alleen beschikbaar op macOS."
 
 msgid "Spreadsheets"
-msgstr ""
+msgstr "Spreadsheets"
 
 #: src/atbcmder/ui/archive_dlg.py:301
 #: src/atbcmder/ui/archive_dlg.py:476
@@ -4952,13 +4966,13 @@ msgid "Start"
 msgstr "Beginnen"
 
 msgid "Start At:"
-msgstr ""
+msgstr "Begin bij:"
 
 msgid "Start Rename"
-msgstr ""
+msgstr "Begin met Hernoemen"
 
 msgid "Start Search"
-msgstr ""
+msgstr "Zoekopdracht starten"
 
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
@@ -4968,62 +4982,62 @@ msgid "Status"
 msgstr "Status"
 
 msgid "Step:"
-msgstr ""
+msgstr "Stap:"
 
 msgid "Stop"
-msgstr ""
+msgstr "Stop"
 
 msgid "Stop Copy Operation"
-msgstr ""
+msgstr "Stop de kopieerbewerking"
 
 msgid "StopCopy"
-msgstr ""
+msgstr "Stop Kopiëren"
 
 msgid "Store"
-msgstr ""
+msgstr "Winkel"
 
 msgid "Stretch Image"
-msgstr ""
+msgstr "Afbeelding uitrekken"
 
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Stretch alleen groot"
 
 msgid "Stretch images"
-msgstr ""
+msgstr "Afbeeldingen uitrekken"
 
 msgid "Stretch only large images"
-msgstr ""
+msgstr "Rek alleen grote afbeeldingen uit"
 
 msgid "StringToFile"
-msgstr ""
+msgstr "StringToFile"
 
 msgid "Success"
-msgstr ""
+msgstr "Succes"
 
 msgid "Successfully combined parts."
-msgstr ""
+msgstr "Onderdelen succesvol gecombineerd."
 
 msgid "Successfully created archive: %s"
-msgstr ""
+msgstr "Archief succesvol aangemaakt: %s"
 
 msgid "Successfully renamed %d file."
-msgstr ""
+msgstr "De naam van %d bestand is succesvol gewijzigd."
 
 msgid "Successfully split into %d parts."
-msgstr ""
+msgstr "Succesvol opgesplitst in %d delen."
 
 #: src/atbcmder/ui/main_window.py:975
 msgid "Swap &Panels"
 msgstr "Wissel panelen om"
 
 msgid "Swap Focus Between Panels"
-msgstr ""
+msgstr "Wissel de focus tussen panelen"
 
 msgid "Swap focus between panels"
-msgstr ""
+msgstr "Wissel de focus tussen panelen"
 
 msgid "Swap focus between panels (alias)"
-msgstr ""
+msgstr "Focus wisselen tussen panelen (alias)"
 
 #: src/atbcmder/ui/main_window.py:1179
 msgid "Switch to &Previous Tab"
@@ -5034,36 +5048,36 @@ msgid "Switch to Nex&t Tab"
 msgstr "Spring naar volgende tabblad"
 
 msgid "Switch to Next View Mode"
-msgstr ""
+msgstr "Schakel over naar de volgende weergavemodus"
 
 msgid "Switch to Other Panel"
-msgstr ""
+msgstr "Schakel over naar ander paneel"
 
 msgid "Switch to Previous View Mode"
-msgstr ""
+msgstr "Schakel over naar de vorige weergavemodus"
 
 #: src/atbcmder/ui/main_window.py:2595
 msgid "Symbolic Link"
 msgstr "Symbolische koppeling"
 
 msgid "Symbolic links"
-msgstr ""
+msgstr "Symbolische koppelingen"
 
 #: src/atbcmder/ui/main_window.py:963
 msgid "Syn&chronize dirs..."
 msgstr "Synchroniseer mappen..."
 
 msgid "Sync dirs format:"
-msgstr ""
+msgstr "Dirs-formaat synchroniseren:"
 
 msgid "Sync target dir with source"
-msgstr ""
+msgstr "Synchroniseer de doelmap met de bron"
 
 msgid "SyncDirList"
-msgstr ""
+msgstr "SyncDirLijst"
 
 msgid "SyncWithExternal"
-msgstr ""
+msgstr "Synchroniseren met externe"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:309
 #: src/atbcmder/ui/sync_dirs_dlg.py:452
@@ -5076,111 +5090,111 @@ msgid "Synchronize Directories"
 msgstr "Mappen synchroniseren"
 
 msgid "Synchronize Directory List"
-msgstr ""
+msgstr "Synchroniseer de directorylijst"
 
 msgid "Synchronize Settings"
-msgstr ""
+msgstr "Synchroniseer instellingen"
 
 msgid "Synchronize Slave Directory"
-msgstr ""
+msgstr "Synchroniseer de slavedirectory"
 
 msgid "Synchronize directories"
-msgstr ""
+msgstr "Synchroniseer mappen"
 
 msgid "Synchronize with External Tool"
-msgstr ""
+msgstr "Synchroniseren met externe tool"
 
 msgid "Synchronized %d %s successfully."
-msgstr ""
+msgstr "Gesynchroniseerd %d %s succesvol."
 
 msgid "Synchronizing: %s"
-msgstr ""
+msgstr "Synchroniseren: %s"
 
 msgid "System Benchmark"
-msgstr ""
+msgstr "Systeembenchmark"
 
 msgid "System Language"
-msgstr ""
+msgstr "Systeemtaal"
 
 msgid "Tab Appearance"
-msgstr ""
+msgstr "Tabbladuiterlijk"
 
 msgid "Tab Behavior"
-msgstr ""
+msgstr "Tabbladgedrag"
 
 msgid "Tab Files (*.json)"
 msgstr "Tabbladenbestanden (*.json)"
 
 msgid "Tab position:"
-msgstr ""
+msgstr "Tabpositie:"
 
 msgid "Tab size:"
-msgstr ""
+msgstr "Tabbladgrootte:"
 
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
 msgstr "Tabbreedte:"
 
 msgid "TabsList"
-msgstr ""
+msgstr "TabbladenLijst"
 
 msgid "TabsPopup"
-msgstr ""
+msgstr "Tabbladen Pop-up"
 
 msgid "Tag"
-msgstr ""
+msgstr "Label"
 
 msgid "Tag Expand"
-msgstr ""
+msgstr "Label uitvouwen"
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
 msgstr "Doel is bron"
 
 msgid "Target = source directory"
-msgstr ""
+msgstr "Doel = bronmap"
 
 msgid "Terminal configuration"
-msgstr ""
+msgstr "Terminalconfiguratie"
 
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Test"
-msgstr ""
+msgstr "Testen"
 
 msgid "Test Archive"
 msgstr "Archief testen"
 
 msgid "Test Connection"
-msgstr ""
+msgstr "Verbinding testen"
 
 msgid "Test Current Selection"
-msgstr ""
+msgstr "Test huidige selectie"
 
 msgid "Test Model API"
-msgstr ""
+msgstr "Testmodel-API"
 
 msgid "Test Result"
-msgstr ""
+msgstr "Testresultaat"
 
 msgid "Testing Model API..."
-msgstr ""
+msgstr "Model-API testen..."
 
 msgid "Testing..."
-msgstr ""
+msgstr "Testen..."
 
 msgid "Testing…"
-msgstr ""
+msgstr "Testen…"
 
 msgid "Text '%s' not found."
-msgstr ""
+msgstr "Tekst '%s' niet gevonden."
 
 msgid "Text Files"
-msgstr ""
+msgstr "Tekstbestanden"
 
 msgid "Text Files (*.txt)"
-msgstr ""
+msgstr "Tekstbestanden (*.txt)"
 
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Tekstbestanden (*.txt);;Alle bestanden (*)"
@@ -5197,20 +5211,25 @@ msgid ""
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
 " permanently delete this item?"
 msgstr ""
+"Het volume heeft geen prullenbak (prullenbak).\n\n\"%s\" wordt p"
+"ermanent verwijderd en kan niet worden hersteld.\n\nWil je dit i"
+"tem definitief verwijderen?"
 
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr ""
+"Er zijn nog %d bestandsbewerking(en) in uitvoering.\n\nWeet u ze"
+"ker dat u wilt onderbreken en afsluiten?"
 
 msgid "Thumbnails View Mode"
-msgstr ""
+msgstr "Miniaturenweergavemodus"
 
 msgid "Thumbnails view"
-msgstr ""
+msgstr "Miniaturen bekijken"
 
 msgid "Timeouts"
-msgstr ""
+msgstr "Time-outs"
 
 #: src/atbcmder/ui/copy_dialog.py:84
 #: src/atbcmder/ui/copy_dialog.py:369
@@ -5218,102 +5237,102 @@ msgid "To:"
 msgstr "Naar:"
 
 msgid "Toggle Between Panels"
-msgstr ""
+msgstr "Schakel tussen panelen"
 
 msgid "Toggle Button Bar Visibility"
-msgstr ""
+msgstr "Zichtbaarheid van de knoppenbalk in- of uitschakelen"
 
 msgid "Toggle File Selection"
-msgstr ""
+msgstr "Schakel bestandsselectie in"
 
 msgid "Toggle Flat View Mode"
-msgstr ""
+msgstr "Schakel de platte weergavemodus in"
 
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "Schakel Volledig scherm in"
 
 msgid "Toggle Fullscreen Console"
-msgstr ""
+msgstr "Schakel Console op volledig scherm in"
 
 msgid "Toggle Hidden Files"
-msgstr ""
+msgstr "Schakel verborgen bestanden in"
 
 msgid "Toggle Numlock"
-msgstr ""
+msgstr "Schakel Numlock in"
 
 msgid "Toggle Quick View Panel"
-msgstr ""
+msgstr "Schakel het Snelle weergavepaneel in"
 
 msgid "Toggle Show/Hide Files"
-msgstr ""
+msgstr "Schakel tussen bestanden tonen/verbergen"
 
 msgid "Toggle System Files"
-msgstr ""
+msgstr "Schakel Systeembestanden in"
 
 msgid "Toggle between panels"
-msgstr ""
+msgstr "Schakelen tussen panelen"
 
 #: src/atbcmder/ui/quick_search_overlay.py:39
 msgid "Toggle between search or filter"
 msgstr "Schakel tussen zoeken of filteren"
 
 msgid "Toggle buttons"
-msgstr ""
+msgstr "Schakelknoppen"
 
 msgid "Toggle case-sensitive sort"
-msgstr ""
+msgstr "Schakel hoofdlettergevoelig sorteren in of uit"
 
 msgid "Toggle command line"
-msgstr ""
+msgstr "Schakel de opdrachtregel in"
 
 msgid "Toggle directory tree"
-msgstr ""
+msgstr "Schakel de directorystructuur in"
 
 msgid "Toggle drive buttons"
-msgstr ""
+msgstr "Schakel de drive-knoppen in"
 
 msgid "Toggle full screen"
-msgstr ""
+msgstr "Schakel over naar volledig scherm"
 
 msgid "Toggle hidden files"
-msgstr ""
+msgstr "Schakel verborgen bestanden in"
 
 msgid "Toggle mark all"
-msgstr ""
+msgstr "Schakel alles markeren in"
 
 msgid "Toggle menu bar"
-msgstr ""
+msgstr "Schakel menubalk in"
 
 msgid "Toggle quick filter panel"
-msgstr ""
+msgstr "Schakel snelfilterpaneel in"
 
 msgid "Toggle status bar"
-msgstr ""
+msgstr "Statusbalk omschakelen"
 
 msgid "Toggle system files"
-msgstr ""
+msgstr "Schakel systeembestanden in"
 
 msgid "Toggle tabs bar"
-msgstr ""
+msgstr "Schakel tussen tabbladen"
 
 msgid "ToggleHidden"
-msgstr ""
+msgstr "Schakel Verborgen"
 
 msgid "ToggleShowHide"
-msgstr ""
+msgstr "SchakelToonVerbergen"
 
 msgid "ToolBar"
-msgstr ""
+msgstr "Werkbalk"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
 msgstr "Werkbalk"
 
 msgid "Toolbar customization"
-msgstr ""
+msgstr "Aanpassing van de werkbalk"
 
 msgid "ToolbarRestoreDefault"
-msgstr ""
+msgstr "WerkbalkHerstellenDefault"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -5322,37 +5341,37 @@ msgid "Tools"
 msgstr "Gereedschappen"
 
 msgid "Tooltip:"
-msgstr ""
+msgstr "Tooltip:"
 
 msgid "Top"
-msgstr ""
+msgstr "Boven"
 
 msgid "Total size: %d bytes"
-msgstr ""
+msgstr "Totale grootte: %d bytes"
 
 msgid "Transfer Left"
-msgstr ""
+msgstr "Links overbrengen"
 
 msgid "Transfer Right"
-msgstr ""
+msgstr "Overdrachtsrecht"
 
 msgid "Translate"
-msgstr ""
+msgstr "Vertalen"
 
 msgid "Translate Application"
-msgstr ""
+msgstr "Applicatie vertalen"
 
 msgid "Trash Unavailable"
-msgstr ""
+msgstr "Prullenbak niet beschikbaar"
 
 msgid "Tree View (Both Panels)"
-msgstr ""
+msgstr "Boomweergave (beide panelen)"
 
 msgid "Tree View (Replace)"
-msgstr ""
+msgstr "Boomweergave (vervangen)"
 
 msgid "Tree View (Split)"
-msgstr ""
+msgstr "Boomstructuur (gesplitst)"
 
 #: src/atbcmder/ui/main_window.py:3861
 msgid "Tree View Menu Colors"
@@ -5362,10 +5381,10 @@ msgid "Tree View Menus"
 msgstr "Boomstructuurmenu's"
 
 msgid "Tree View Mode"
-msgstr ""
+msgstr "Boomweergavemodus"
 
 msgid "Tree view"
-msgstr ""
+msgstr "Boomweergave"
 
 msgid "Tree view menu color configuration is not yet available."
 msgstr "Kleurconfiguratie van boomstructuurmenu is nog niet beschikbaar."
@@ -5374,10 +5393,10 @@ msgid "Tree view menu configuration is not yet available."
 msgstr "Configuratie van boomstructuurmenu is nog niet beschikbaar."
 
 msgid "TreeList refresh"
-msgstr ""
+msgstr "Boomlijst vernieuwen"
 
 msgid "Two drives view"
-msgstr ""
+msgstr "Twee schijven bekijken"
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5385,58 +5404,58 @@ msgid "Type"
 msgstr "Soort"
 
 msgid "UI SetFont"
-msgstr ""
+msgstr "UI SetFont"
 
 msgid "UI SetFont defaults"
-msgstr ""
+msgstr "UI SetFont-standaardinstellingen"
 
 msgid "UPPERCASE"
-msgstr ""
+msgstr "HOOFDLETTERS"
 
 msgid "Undo Last Action"
-msgstr ""
+msgstr "Laatste actie ongedaan maken"
 
 msgid "Undo Last Selection"
-msgstr ""
+msgstr "Laatste selectie ongedaan maken"
 
 msgid "UndoSelection"
-msgstr ""
+msgstr "Selectie ongedaan maken"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Onbekend"
 
 msgid "Unknown Album"
-msgstr ""
+msgstr "Onbekend album"
 
 msgid "Unknown Artist"
-msgstr ""
+msgstr "Onbekende artiest"
 
 msgid "Unknown Title"
-msgstr ""
+msgstr "Onbekende titel"
 
 msgid "Unmark Current Extension"
-msgstr ""
+msgstr "Schakel de markering van de huidige extensie uit"
 
 msgid "Unmark all files"
-msgstr ""
+msgstr "Demarkeer alle bestanden"
 
 msgid "Unmark all with same extension"
-msgstr ""
+msgstr "Demarkeer alles met dezelfde extensie"
 
 msgid "Unmark all with same name"
-msgstr ""
+msgstr "Deselecteer alles met dezelfde naam"
 
 msgid "Unmark group"
-msgstr ""
+msgstr "Groep uitvinken"
 
 msgid "Unmark group by pattern"
-msgstr ""
+msgstr "Deselecteer groeperen op patroon"
 
 msgid "UnmarkEverything"
-msgstr ""
+msgstr "Markeer alles"
 
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Niet-opgeslagen wijzigingen"
 
 msgid "Unselect All with Same &Name"
 msgstr "Alles met dezelfde &naam deselecteren"
@@ -5445,61 +5464,61 @@ msgid "Unselect All with Same Name and E&xtension"
 msgstr "Alles met dezelfde naam en &extensie deselecteren"
 
 msgid "Updated files position:"
-msgstr ""
+msgstr "Bijgewerkte bestandspositie:"
 
 msgid "Upload Files"
-msgstr ""
+msgstr "Bestanden uploaden"
 
 msgid "UploadFiles"
-msgstr ""
+msgstr "Bestanden uploaden"
 
 msgid "Use Regular Expressions (Regex)"
-msgstr ""
+msgstr "Gebruik reguliere expressies (Regex)"
 
 msgid "Use System Trash when deleting"
-msgstr ""
+msgstr "Gebruik Systeemprullenbak bij het verwijderen"
 
 msgid "Use configuration path"
-msgstr ""
+msgstr "Gebruik configuratiepad"
 
 msgid "Use external editor"
-msgstr ""
+msgstr "Gebruik een externe editor"
 
 msgid "Use external viewer"
-msgstr ""
+msgstr "Externe viewer gebruiken"
 
 msgid "Username:"
-msgstr ""
+msgstr "Gebruikersnaam:"
 
 msgid "VFS plugin installation is not yet implemented."
 msgstr "VFS-plug-in installatie is nog niet geïmplementeerd."
 
 msgid "Validation"
-msgstr ""
+msgstr "Validatie"
 
 msgid "Verification complete: %d passed, %d failed."
-msgstr ""
+msgstr "Verificatie voltooid: %d geslaagd, %d mislukt."
 
 msgid "Verify Checksums"
-msgstr ""
+msgstr "Controlesommen verifiëren"
 
 msgid "Verify File"
-msgstr ""
+msgstr "Bestand verifiëren"
 
 msgid "Verify after copy"
-msgstr ""
+msgstr "Verifieer na kopiëren"
 
 msgid "Verify algorithm:"
-msgstr ""
+msgstr "Algoritme verifiëren:"
 
 msgid "Verify checksum"
-msgstr ""
+msgstr "Controleer de controlesom"
 
 msgid "Version: 1.0.0 (Beta)"
-msgstr ""
+msgstr "Versie: 1.0.0 (bèta)"
 
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/atbcmder/ui/main_window.py:708
 #: src/atbcmder/ui/options/page_hotkeys.py:411
@@ -5507,156 +5526,159 @@ msgid "View"
 msgstr "Overzicht"
 
 msgid "View - %s"
-msgstr ""
+msgstr "Bekijk - %s"
 
 msgid "View All Images"
-msgstr ""
+msgstr "Bekijk alle afbeeldingen"
 
 msgid "View Archive"
-msgstr ""
+msgstr "Bekijk archief"
 
 msgid "View Changelog"
-msgstr ""
+msgstr "Bekijk de wijzigingslog"
 
 msgid "View File"
-msgstr ""
+msgstr "Bestand bekijken"
 
 msgid "View File Details"
-msgstr ""
+msgstr "Bestandsdetails bekijken"
 
 msgid "View History Next"
-msgstr ""
+msgstr "Geschiedenis bekijken Volgende"
 
 msgid "View History Previous"
-msgstr ""
+msgstr "Geschiedenis bekijken Vorige"
 
 msgid "View Operations Log"
-msgstr ""
+msgstr "Bekijk het operatielogboek"
 
 msgid "View Operations Panel"
-msgstr ""
+msgstr "Bekijk het Bedieningspaneel"
 
 msgid "View Runtime Properties"
-msgstr ""
+msgstr "Runtime-eigenschappen bekijken"
 
 msgid "View as archive"
-msgstr ""
+msgstr "Bekijk als archief"
 
 msgid "View file"
-msgstr ""
+msgstr "Bestand bekijken"
 
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Toon inhoud van logboekbestand"
 
 msgid "ViewAllImages"
-msgstr ""
+msgstr "BekijkAlleAfbeeldingen"
 
 msgid "ViewFileDetails"
-msgstr ""
+msgstr "BekijkBestandsdetails"
 
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
 msgstr "Kijker"
 
 msgid "Viewer configuration"
-msgstr ""
+msgstr "Viewer-configuratie"
 
 msgid "Virtual Filesystems"
 msgstr "Virtuele bestandssystemen (VFS)"
 
 msgid "Visible items"
-msgstr ""
+msgstr "Zichtbare artikelen"
 
 msgid "Visit Homepage"
-msgstr ""
+msgstr "Bezoek de startpagina"
 
 msgid "Visit homepage"
-msgstr ""
+msgstr "Bezoek de startpagina"
 
 msgid "WCX Plugin Configuration"
-msgstr ""
+msgstr "WCX-plug-inconfiguratie"
 
 msgid "WCX config view mode:"
-msgstr ""
+msgstr "WCX-configuratieweergavemodus:"
 
 msgid "WCX plugin config"
-msgstr ""
+msgstr "WCX-plug-inconfiguratie"
 
 msgid "WDX Plugin Configuration"
-msgstr ""
+msgstr "WDX-plug-inconfiguratie"
 
 msgid "WDX plugin config"
-msgstr ""
+msgstr "WDX-plug-inconfiguratie"
 
 msgid "WFX Plugin Configuration"
-msgstr ""
+msgstr "WFX-plug-inconfiguratie"
 
 msgid "WFX plugin config"
-msgstr ""
+msgstr "WFX-plug-inconfiguratie"
 
 msgid "WLX Plugin Configuration"
-msgstr ""
+msgstr "WLX-plug-inconfiguratie"
 
 msgid "WLX plugin config"
-msgstr ""
+msgstr "WLX-plug-inconfiguratie"
 
 msgid "Wait time before open:"
-msgstr ""
+msgstr "Wachttijd vóór opening:"
 
 msgid "Wave"
-msgstr ""
+msgstr "Golf"
 
 msgid "WebDAV VFS"
 msgstr "WebDAV-VFS"
 
 msgid "What would you like to do?"
-msgstr ""
+msgstr "Wat zou je graag willen doen?"
 
 msgid "When &directory exists:"
-msgstr ""
+msgstr "Wanneer &directory bestaat:"
 
 msgid "When cannot set &property:"
-msgstr ""
+msgstr "Wanneer kan &eigenschap niet worden ingesteld:"
 
 msgid "When cannot set property:"
-msgstr ""
+msgstr "Wanneer kan de eigenschap niet worden ingesteld:"
 
 msgid "When directory exists:"
-msgstr ""
+msgstr "Wanneer map bestaat:"
 
 msgid "When f&ile exists:"
-msgstr ""
+msgstr "Wanneer f&ile bestaat:"
 
 msgid "When file exists:"
-msgstr ""
+msgstr "Wanneer het bestand bestaat:"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "
 "the file panel to set fixed widths; they are saved automatically"
 "."
 msgstr ""
+"Indien uitgeschakeld, zijn de kolombreedtes vast. Versleep de ko"
+"lomranden in het bestandspaneel om vaste breedtes in te stellen;"
+" ze worden automatisch opgeslagen."
 
 msgid "Where to add new entries:"
-msgstr ""
+msgstr "Waar nieuwe vermeldingen toevoegen:"
 
 msgid "Window position saved"
 msgstr "Vensterpositie opgeslagen"
 
 msgid "Wipe Progress"
-msgstr ""
+msgstr "Wis de voortgang"
 
 msgid "Word wrap"
-msgstr ""
+msgstr "Woordomslag"
 
 msgid "Would you like to overwrite it?"
-msgstr ""
+msgstr "Wilt u het overschrijven?"
 
 msgid "Wrap Text"
-msgstr ""
+msgstr "Tekst omwikkelen"
 
 msgid "Wrap text"
-msgstr ""
+msgstr "Tekst omwikkelen"
 
 #: src/atbcmder/ui/properties_dlg.py:87
 #: src/atbcmder/ui/properties_dlg.py:98
@@ -5668,115 +5690,119 @@ msgid "Write"
 msgstr "Schrijven"
 
 msgid "Write String to File"
-msgstr ""
+msgstr "Tekenreeks naar bestand schrijven"
 
 msgid "XML Files (*.xml);;All Files (*)"
-msgstr ""
+msgstr "XML-bestanden (*.xml);;Alle bestanden (*)"
 
 msgid "You have unsaved changes. Do you want to save them before closing?"
 msgstr ""
+"U heeft niet-opgeslagen wijzigingen. Wilt u ze opslaan voordat u"
+" ze afsluit?"
 
 msgid "Your system language (%s) is not supported — displaying in English"
-msgstr ""
+msgstr "Uw systeemtaal (%s) wordt niet ondersteund: weergave in het Engels"
 
 msgid "Zoom (Control + Mouse Wheel)"
-msgstr ""
+msgstr "Zoom (Controle + muiswiel)"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Inzoomen"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Uitzoomen"
 
 msgid "ZoomIn"
-msgstr ""
+msgstr "Inzoomen"
 
 msgid "ZoomOut"
-msgstr ""
+msgstr "Uitzoomen"
 
 msgid "ZoomReset"
-msgstr ""
+msgstr "ZoomReset"
 
 msgid "[E]=Extension, [C]=Counter"
-msgstr ""
+msgstr "[E]=Extensie, [C]=Teller"
 
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
 ", [h][m][s]=Time"
 msgstr ""
+"[N]=Naam, [N1-5]=Karakters 1-5, [E]=Ext, [C]=Teller, [Y][M][D]=D"
+"atum, [h][m][s]=Tijd"
 
 msgid "[Semantic] %s $"
-msgstr ""
+msgstr "[Semantisch] %s $"
 
 msgid "bzip2 path:"
-msgstr ""
+msgstr "bzip2-pad:"
 
 msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr ""
+msgstr "bijv. *.txt; *.py (puntkomma gescheiden)"
 
 msgid "file"
-msgstr ""
+msgstr "bestand"
 
 msgid "gzip path:"
-msgstr ""
+msgstr "gzip-pad:"
 
 msgid "hostname or IP"
-msgstr ""
+msgstr "hostnaam of IP"
 
 msgid "item"
-msgstr ""
+msgstr "artikel"
 
 msgid "local rules"
-msgstr ""
+msgstr "lokale regels"
 
 msgid "lowercase"
-msgstr ""
+msgstr "kleine letters"
 
 msgid "password (not stored unless 'Remember' is checked)"
-msgstr ""
+msgstr "wachtwoord (niet opgeslagen tenzij 'Onthouden' is aangevinkt)"
 
 msgid "tar path:"
-msgstr ""
+msgstr "teerpad:"
 
 msgid "username"
-msgstr ""
+msgstr "gebruikersnaam"
 
 msgid "xz path:"
-msgstr ""
+msgstr "xz-pad:"
 
 msgid "zip path:"
-msgstr ""
+msgstr "zip-pad:"
 
 msgid "… and %d more"
-msgstr ""
+msgstr "… en %d meer"
 
 msgid "← Prev"
 msgstr "← Vorige"
 
 msgid "⏪ 10s"
-msgstr ""
+msgstr "⏪ 10s"
 
 msgid "⏪ Prev 1MB"
-msgstr ""
+msgstr "⏪ Vorige 1MB"
 
 msgid "➕ New"
-msgstr ""
+msgstr "➕ Nieuw"
 
 msgid "⧉ Duplicate"
-msgstr ""
+msgstr "⧉ Dupliceren"
 
 msgid "🎵 Audio Playing"
-msgstr ""
+msgstr "🎵 Audio afspelen"
 
 msgid "💾 Save"
-msgstr ""
+msgstr "💾Opslaan"
 
 msgid "🔍 Test Connection"
-msgstr ""
+msgstr "🔍 Verbinding testen"
 
 msgid "🔗 Connect"
-msgstr ""
+msgstr "🔗Verbind"
 
 msgid "🗑 Delete"
-msgstr ""
+msgstr "🗑 Verwijderen"
 

@@ -2,40 +2,40 @@ msgid ""
 msgstr ""
 
 msgid "\n[Process exited with code %d]"
-msgstr ""
+msgstr "[Prozess mit Code %d beendet]"
 
 msgid " bytes"
-msgstr ""
+msgstr "Bytes"
 
 msgid " ms"
-msgstr ""
+msgstr "Frau"
 
 msgid "%d differences"
 msgstr "%d Unterschiede"
 
 msgid "%d items"
-msgstr ""
+msgstr "%d Artikel"
 
 msgid "%d items in %s"
-msgstr ""
+msgstr "%d Elemente in %s"
 
 msgid "%d of %d files completed (%s of %s)"
-msgstr ""
+msgstr "%d von %d Dateien abgeschlossen (%s von %s)"
 
 msgid "%d of %d files completed."
-msgstr ""
+msgstr "%d von %d Dateien abgeschlossen."
 
 msgid "%d results via %s"
-msgstr ""
+msgstr "%d Ergebnisse über %s"
 
 msgid "%s $"
-msgstr ""
+msgstr "%s $"
 
 msgid "%s %d matching items"
-msgstr ""
+msgstr "%s %d passende Artikel"
 
 msgid "%s Progress"
-msgstr ""
+msgstr "%s Fortschritt"
 
 #: src/atbcmder/ui/main_window.py:1306
 msgid "&About"
@@ -53,7 +53,7 @@ msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Alle Tabs in das andere Panel kopieren (&C)"
 
 msgid "&Export Configuration..."
-msgstr ""
+msgstr "&Konfiguration exportieren..."
 
 #: src/atbcmder/ui/main_window.py:795
 msgid "&Extract Files..."
@@ -73,7 +73,7 @@ msgid "&Horizontal Panels Mode"
 msgstr "&Horizontal getrennte Dateifenster"
 
 msgid "&Import Configuration..."
-msgstr ""
+msgstr "&Konfiguration importieren..."
 
 #: src/atbcmder/ui/main_window.py:1295
 msgid "&Keyboard"
@@ -136,7 +136,7 @@ msgid "&Verify Checksum..."
 msgstr "Prüfsumme verifizieren …"
 
 msgid "&Visit ATBCmder Website"
-msgstr ""
+msgstr "&Besuchen Sie die ATBCmder-Website"
 
 msgid "(No history yet)"
 msgstr "(Noch kein Verlauf)"
@@ -145,115 +145,117 @@ msgid "(No saved connections)"
 msgstr "(Keine gespeicherten Verbindungen)"
 
 msgid "(unknown)"
-msgstr ""
+msgstr "(unbekannt)"
 
 msgid "... and %d more errors."
-msgstr ""
+msgstr "... und %d weitere Fehler."
 
 msgid "1.44 MB (Floppy)"
-msgstr ""
+msgstr "1,44 MB (Diskette)"
 
 msgid "100 MB (ZIP Drive)"
-msgstr ""
+msgstr "100 MB (ZIP-Laufwerk)"
 
 msgid "10s ⏩"
-msgstr ""
+msgstr "10s ⏩"
 
 msgid "1:1"
 msgstr "1:1"
 
 msgid "4.7 GB (DVD)"
-msgstr ""
+msgstr "4,7 GB (DVD)"
 
 msgid "650 MB (CD)"
-msgstr ""
+msgstr "650 MB (CD)"
 
 msgid "700 MB (CD)"
-msgstr ""
+msgstr "700 MB (CD)"
 
 msgid "7za/7z path:"
-msgstr ""
+msgstr "7za/7z-Pfad:"
 
 msgid "<b>Destination info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>Zielinformationen:</b> %s<br><br>"
 
 msgid "<b>Destination:</b> %s<br>"
-msgstr ""
+msgstr "<b>Ziel:</b> %s<br>"
 
 msgid "<b>File already exists at the destination.</b><br><br>"
-msgstr ""
+msgstr "<b>Die Datei ist am Ziel bereits vorhanden.</b><br><br>"
 
 msgid "<b>Source info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>Quelleninformationen:</b> %s<br><br>"
 
 msgid "<b>Source:</b> %s<br>"
-msgstr ""
+msgstr "<b>Quelle:</b> %s<br>"
 
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr ""
+"Eine Verbindung mit dem Namen „%s“ existiert bereits.\nVerwenden"
+" Sie ein anderes Etikett."
 
 msgid "A dual-pane file manager for macOS."
-msgstr ""
+msgstr "Ein Dateimanager mit zwei Fenstern für macOS."
 
 msgid "AI"
-msgstr ""
+msgstr "KI"
 
 msgid "AI Provider"
-msgstr ""
+msgstr "KI-Anbieter"
 
 msgid "AI request (seconds):"
-msgstr ""
+msgstr "KI-Anfrage (Sekunden):"
 
 msgid "API base URL:"
-msgstr ""
+msgstr "API-Basis-URL:"
 
 msgid "API key, base URL, and model are required for testing."
-msgstr ""
+msgstr "Zum Testen sind API-Schlüssel, Basis-URL und Modell erforderlich."
 
 msgid "API key:"
-msgstr ""
+msgstr "API-Schlüssel:"
 
 msgid "ATBCmder"
-msgstr ""
+msgstr "ATBCmder"
 
 msgid "About"
-msgstr ""
+msgstr "Über"
 
 msgid "About ATBCmder"
-msgstr ""
+msgstr "Über ATBCmder"
 
 msgid "Absolute"
-msgstr ""
+msgstr "Absolut"
 
 msgid "Activate Tab By Index 1"
-msgstr ""
+msgstr "Aktivieren Sie Tab nach Index 1"
 
 msgid "Activate Tab By Index 2"
-msgstr ""
+msgstr "Aktivieren Sie Tab nach Index 2"
 
 msgid "Activate Tab By Index 3"
-msgstr ""
+msgstr "Aktivieren Sie Tab nach Index 3"
 
 msgid "Activate Tab By Index 4"
-msgstr ""
+msgstr "Aktivieren Sie Tab nach Index 4"
 
 msgid "Activate Tab By Index 5"
-msgstr ""
+msgstr "Aktivieren Sie Tab nach Index 5"
 
 msgid "Activate Tab By Index 6"
-msgstr ""
+msgstr "Aktivieren Sie Tab nach Index 6"
 
 msgid "Activate Tab By Index 7"
-msgstr ""
+msgstr "Aktivieren Sie Tab nach Index 7"
 
 msgid "Activate Tab By Index 8"
-msgstr ""
+msgstr "Aktivieren Sie Tab nach Index 8"
 
 msgid "Activate Tab By Index 9"
-msgstr ""
+msgstr "Aktivieren Sie Tab nach Index 9"
 
 msgid "Activate panel on tab click"
-msgstr ""
+msgstr "Aktivieren Sie das Bedienfeld beim Klicken auf die Registerkarte"
 
 msgid "Active Searches"
 msgstr "Aktive Suchen"
@@ -266,50 +268,50 @@ msgid "Add"
 msgstr "&Hinzufügen"
 
 msgid "Add Connection..."
-msgstr ""
+msgstr "Verbindung hinzufügen..."
 
 msgid "Add Current Directory"
-msgstr ""
+msgstr "Aktuelles Verzeichnis hinzufügen"
 
 msgid "Add Current Directory to Hotlist"
-msgstr ""
+msgstr "Aktuelles Verzeichnis zur Hotlist hinzufügen"
 
 msgid "Add Filename To Command Line"
-msgstr ""
+msgstr "Dateinamen zur Befehlszeile hinzufügen"
 
 msgid "Add New Search"
-msgstr ""
+msgstr "Neue Suche hinzufügen"
 
 msgid "Add Path And Filename To Command Line"
-msgstr ""
+msgstr "Pfad und Dateinamen zur Befehlszeile hinzufügen"
 
 msgid "Add Path to Command Line"
-msgstr ""
+msgstr "Pfad zur Befehlszeile hinzufügen"
 
 #: src/atbcmder/ui/main_window.py:3727
 msgid "Add Plugin"
 msgstr "Plugin hinzufügen"
 
 msgid "Add To Queue #1"
-msgstr ""
+msgstr "Zur Warteschlange Nr. 1 hinzufügen"
 
 msgid "Add a new connection"
-msgstr ""
+msgstr "Fügen Sie eine neue Verbindung hinzu"
 
 msgid "Add current dir to hotlist"
-msgstr ""
+msgstr "Aktuelles Verzeichnis zur Hotlist hinzufügen"
 
 msgid "Add path to command line"
-msgstr ""
+msgstr "Pfad zur Befehlszeile hinzufügen"
 
 msgid "Add target panel to hotlist entries"
-msgstr ""
+msgstr "Zielpanel zu Hotlist-Einträgen hinzufügen"
 
 msgid "Add to Directory Hotlist"
-msgstr ""
+msgstr "Zur Verzeichnis-Hotlist hinzufügen"
 
 msgid "Add to selection"
-msgstr ""
+msgstr "Zur Auswahl hinzufügen"
 
 #: src/atbcmder/ui/options/page_hotlist.py:37
 #: src/atbcmder/ui/options/page_plugins.py:91
@@ -317,48 +319,48 @@ msgid "Add..."
 msgstr "Hinzufügen …"
 
 msgid "Advanced Filters"
-msgstr ""
+msgstr "Erweiterte Filter"
 
 msgid "All Files (*)"
-msgstr ""
+msgstr "Alle Dateien (*)"
 
 msgid "All search dialogs closed"
 msgstr "Alle Suchdialoge geschlossen"
 
 msgid "AllFileOperations"
-msgstr ""
+msgstr "AlleDateioperationen"
 
 msgid "Always show tab bar"
-msgstr ""
+msgstr "Tab-Leiste immer anzeigen"
 
 #: src/atbcmder/ui/options/page_toolbar.py:163
 msgid "Appearance"
 msgstr "Aussehen"
 
 msgid "Application Theme:"
-msgstr ""
+msgstr "Anwendungsthema:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
 msgstr "Anwendungen (Apps)"
 
 msgid "Apply File Attributes"
-msgstr ""
+msgstr "Dateiattribute anwenden"
 
 msgid "Apply File Command"
-msgstr ""
+msgstr "Dateibefehl anwenden"
 
 msgid "Apply shell command to file"
-msgstr ""
+msgstr "Wenden Sie den Shell-Befehl auf die Datei an"
 
 msgid "ApplyFileAttr"
-msgstr ""
+msgstr "ApplyFileAttr"
 
 msgid "Archive Format:"
-msgstr ""
+msgstr "Archivformat:"
 
 msgid "Archive Parameters"
-msgstr ""
+msgstr "Archivparameter"
 
 msgid "Archive test FAILED for:\n%s"
 msgstr "Archivtest FEHLGESCHLAGEN für:\n%s"
@@ -367,121 +369,127 @@ msgid "Archive test passed for:\n%s"
 msgstr "Archivtest erfolgreich für:\n%s"
 
 msgid "Archive to extract:"
-msgstr ""
+msgstr "Archiv zum Extrahieren:"
 
 msgid "Archives"
-msgstr ""
+msgstr "Archive"
 
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
 ".txz *.7z)"
 msgstr ""
+"Archive (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *."
+"txz *.7z)"
 
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr ""
+"Sind Sie sicher, dass Sie %d Elemente DAUERHAFT LÖSCHEN (sicher "
+"löschen) möchten? Daten können nicht wiederhergestellt werden."
 
 msgid "Are you sure you want to delete %d item(s)?"
-msgstr ""
+msgstr "Sind Sie sicher, dass Sie %d Artikel löschen möchten?"
 
 msgid "Are you sure you want to delete connection '%s'?"
-msgstr ""
+msgstr "Sind Sie sicher, dass Sie die Verbindung „%s“ löschen möchten?"
 
 msgid "Are you sure you want to synchronize the directories?"
 msgstr ""
+"Sind Sie sicher, dass Sie die Verzeichnisse synchronisieren möch"
+"ten?"
 
 msgid "Args:"
-msgstr ""
+msgstr "Argumente:"
 
 msgid "Ascending"
-msgstr ""
+msgstr "Aufsteigend"
 
 msgid "Ask"
-msgstr ""
+msgstr "Fragen Sie"
 
 msgid "Asymmetric (Delete target if missing in source)"
-msgstr ""
+msgstr "Asymmetrisch (Ziel löschen, wenn es in der Quelle fehlt)"
 
 #: src/atbcmder/ui/main_window.py:1488
 msgid "Attributes"
 msgstr "Attribute"
 
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 msgid "Audio Player"
-msgstr ""
+msgstr "Audio-Player"
 
 msgid "Auto-copy selection"
-msgstr ""
+msgstr "Auswahl für automatisches Kopieren"
 
 msgid "Auto-rename"
-msgstr ""
+msgstr "Automatisch umbenennen"
 
 msgid "Auto-rename target"
-msgstr ""
+msgstr "Ziel automatisch umbenennen"
 
 msgid "Auto-rotate by EXIF"
-msgstr ""
+msgstr "Automatisches Drehen per EXIF"
 
 msgid "Auto-tweak plugins on startup"
-msgstr ""
+msgstr "Plugins beim Start automatisch optimieren"
 
 msgid "Average"
-msgstr ""
+msgstr "Durchschnittlich"
 
 msgid "Average mode"
-msgstr ""
+msgstr "Durchschnittsmodus"
 
 msgid "Average mode padding factor:"
-msgstr ""
+msgstr "Durchschnittlicher Modus-Auffüllfaktor:"
 
 msgid "Average size: %d bytes"
-msgstr ""
+msgstr "Durchschnittliche Größe: %d Bytes"
 
 msgid "Background"
 msgstr "Hintergrund"
 
 msgid "Background &Operations..."
-msgstr ""
+msgstr "Hintergrund und Betrieb..."
 
 msgid "Background Operations"
-msgstr ""
+msgstr "Hintergrundoperationen"
 
 msgid "Backup"
-msgstr ""
+msgstr "Sicherung"
 
 msgid "Backup Files"
-msgstr ""
+msgstr "Sicherungsdateien"
 
 msgid "BackupRestore"
-msgstr ""
+msgstr "BackupRestore"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Leistendateien (*.bar);;Alle Dateien (*)"
 
 msgid "Bar size:"
-msgstr ""
+msgstr "Balkengröße:"
 
 msgid "Beginning (name must start with first typed character)"
-msgstr ""
+msgstr "Anfang (Name muss mit dem ersten eingegebenen Zeichen beginnen)"
 
 msgid "Benchmark"
-msgstr ""
+msgstr "Benchmark"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
 msgstr "Absatzeinzug:"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Lesezeichen"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Unten"
 
 msgid "Brief View Mode"
-msgstr ""
+msgstr "Kurzansichtsmodus"
 
 #: src/atbcmder/ui/main_window.py:1015
 #: src/atbcmder/ui/options/page_hotkeys.py:25
@@ -489,19 +497,19 @@ msgid "Brief view"
 msgstr "Kompakte Ansicht"
 
 msgid "Browse network shares"
-msgstr ""
+msgstr "Durchsuchen Sie Netzwerkfreigaben"
 
 msgid "Buffer size (bytes):"
-msgstr ""
+msgstr "Puffergröße (Byte):"
 
 msgid "Building Flat View..."
-msgstr ""
+msgstr "Gebäude mit flacher Aussicht..."
 
 msgid "Buttons bar configuration"
-msgstr ""
+msgstr "Konfiguration der Schaltflächenleiste"
 
 msgid "By archive format"
-msgstr ""
+msgstr "Nach Archivformat"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "By plugin"
@@ -512,7 +520,7 @@ msgid "C&onfiguration"
 msgstr "K&onfigurieren"
 
 msgid "Calculate"
-msgstr ""
+msgstr "Berechnen"
 
 #: src/atbcmder/ui/main_window.py:773
 msgid "Calculate &Occupied Space"
@@ -523,19 +531,19 @@ msgid "Calculate Check&sum..."
 msgstr "Prüf&summe berechnen …"
 
 msgid "Calculate File Checksums"
-msgstr ""
+msgstr "Berechnen Sie Dateiprüfsummen"
 
 msgid "Calculate Space"
-msgstr ""
+msgstr "Raum berechnen"
 
 msgid "Calculate checksum"
-msgstr ""
+msgstr "Prüfsumme berechnen"
 
 msgid "Calculate space"
-msgstr ""
+msgstr "Raum berechnen"
 
 msgid "Calculate statistics"
-msgstr ""
+msgstr "Berechnen Sie Statistiken"
 
 msgid "Calculation cancelled"
 msgstr "Berechnung abgebrochen"
@@ -553,49 +561,49 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 msgid "Cancel Close"
-msgstr ""
+msgstr "Abbrechen Schließen"
 
 msgid "Cancel Copy Operation"
-msgstr ""
+msgstr "Kopiervorgang abbrechen"
 
 msgid "Cancel Copy Progress"
-msgstr ""
+msgstr "Kopiervorgang abbrechen"
 
 msgid "Cancel Current File Operation"
-msgstr ""
+msgstr "Aktuellen Dateivorgang abbrechen"
 
 msgid "Cancel File Search"
-msgstr ""
+msgstr "Dateisuche abbrechen"
 
 msgid "Cancel Task"
-msgstr ""
+msgstr "Aufgabe abbrechen"
 
 msgid "CancelCopy"
-msgstr ""
+msgstr "AbbrechenKopieren"
 
 msgid "CancelFileOperation"
-msgstr ""
+msgstr "CancelFileOperation"
 
 msgid "CancelFileSearch"
-msgstr ""
+msgstr "CancelFileSearch"
 
 msgid "Cancelled."
-msgstr ""
+msgstr "Abgesagt."
 
 msgid "Cancelling... Please wait."
-msgstr ""
+msgstr "Abbruch... Bitte warten."
 
 msgid "Cannot load image:\n%s"
 msgstr "Bild kann nicht geladen werden:\n%s"
 
 msgid "Cannot preview: %s"
-msgstr ""
+msgstr "Vorschau nicht möglich: %s"
 
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Archiv kann nicht getestet werden:\n%s\n\n%s"
 
 msgid "Case Conversion"
-msgstr ""
+msgstr "Fallkonvertierung"
 
 #: src/atbcmder/ui/quick_search_overlay.py:45
 #: src/atbcmder/ui/multi_rename.py:100
@@ -604,116 +612,118 @@ msgid "Case Sensitive"
 msgstr "Groß-/Kleinschreibung beachten"
 
 msgid "Case Sensitive Sorting"
-msgstr ""
+msgstr "Groß- und Kleinschreibung beachten"
 
 msgid "Case sensitive content search"
 msgstr ""
+"Bei der Suche nach Inhalten muss die Groß-/Kleinschreibung beach"
+"tet werden"
 
 msgid "Case sensitive sorting"
-msgstr ""
+msgstr "Sortierung nach Groß- und Kleinschreibung"
 
 msgid "Center images"
-msgstr ""
+msgstr "Bilder zentrieren"
 
 #: src/atbcmder/ui/main_window.py:763
 msgid "Change &Attributes..."
 msgstr "Dateieigensch&aften ändern …"
 
 msgid "Change Directory"
-msgstr ""
+msgstr "Verzeichnis ändern"
 
 msgid "Change File Attributes"
-msgstr ""
+msgstr "Dateiattribute ändern"
 
 msgid "Change Panel Root Directory"
-msgstr ""
+msgstr "Ändern Sie das Panel-Stammverzeichnis"
 
 msgid "Change directory"
-msgstr ""
+msgstr "Verzeichnis wechseln"
 
 msgid "Change to home directory"
-msgstr ""
+msgstr "Wechseln Sie in das Home-Verzeichnis"
 
 msgid "Change to parent"
-msgstr ""
+msgstr "Wechseln Sie zum übergeordneten Element"
 
 msgid "Change to root"
-msgstr ""
+msgstr "Wechseln Sie zu root"
 
 msgid "ChangeFileAttr"
-msgstr ""
+msgstr "ChangeFileAttr"
 
 msgid "ChangePanelRoot"
-msgstr ""
+msgstr "ChangePanelRoot"
 
 msgid "Changes apply immediately. Switch back anytime here."
-msgstr ""
+msgstr "Änderungen gelten sofort. Wechseln Sie hier jederzeit zurück."
 
 msgid "Check for New Version"
-msgstr ""
+msgstr "Suchen Sie nach einer neuen Version"
 
 msgid "Check for Updates"
-msgstr ""
+msgstr "Suchen Sie nach Updates"
 
 msgid "Check for Updates Options"
-msgstr ""
+msgstr "Suchen Sie nach Update-Optionen"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "Suchen Sie nach Updates"
 
 msgid "Check for updates dialog"
-msgstr ""
+msgstr "Dialogfeld „Nach Updates suchen“."
 
 msgid "Check free space"
-msgstr ""
+msgstr "Überprüfen Sie den freien Speicherplatz"
 
 msgid "CheckForNewVersion"
-msgstr ""
+msgstr "CheckForNewVersion"
 
 msgid "Checksum Calculator"
-msgstr ""
+msgstr "Prüfsummenrechner"
 
 msgid "Checksum Files (*.%s)"
-msgstr ""
+msgstr "Prüfsummendateien (*.%s)"
 
 msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
-msgstr ""
+msgstr "Prüfsummendateien (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
 
 msgid "Checksum file saved successfully."
-msgstr ""
+msgstr "Prüfsummendatei erfolgreich gespeichert."
 
 msgid "Choose..."
-msgstr ""
+msgstr "Wählen Sie..."
 
 msgid "Chunk Size Preset:"
-msgstr ""
+msgstr "Voreingestellte Stückgröße:"
 
 msgid "Clear All Selections"
-msgstr ""
+msgstr "Alle Auswahl löschen"
 
 msgid "Clear Completed"
-msgstr ""
+msgstr "Löschen abgeschlossen"
 
 msgid "Clear File Filter"
-msgstr ""
+msgstr "Dateifilter löschen"
 
 msgid "Clear Shortcuts"
-msgstr ""
+msgstr "Klare Verknüpfungen"
 
 msgid "Clear all marks"
-msgstr ""
+msgstr "Löschen Sie alle Markierungen"
 
 msgid "Clear filter"
-msgstr ""
+msgstr "Filter löschen"
 
 msgid "Clear grouping"
-msgstr ""
+msgstr "Klare Gruppierung"
 
 msgid "Client Parameters"
-msgstr ""
+msgstr "Client-Parameter"
 
 msgid "ClientParameters"
-msgstr ""
+msgstr "ClientParameter"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
 #: src/atbcmder/ui/image_viewer.py:142
@@ -729,70 +739,70 @@ msgid "Close &All Tabs"
 msgstr "&Alle Tabs schließen"
 
 msgid "Close All Tabs"
-msgstr ""
+msgstr "Alle Tabs schließen"
 
 msgid "Close Current Tab"
-msgstr ""
+msgstr "Aktuelle Registerkarte schließen"
 
 #: src/atbcmder/ui/main_window.py:1168
 msgid "Close Duplicate Tabs"
 msgstr "Doppelte Tabs schließen"
 
 msgid "Close Other Tabs"
-msgstr ""
+msgstr "Andere Tabs schließen"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Fenster schließen"
 
 msgid "Close all tabs"
-msgstr ""
+msgstr "Schließen Sie alle Tabs"
 
 #: src/atbcmder/ui/quick_search_overlay.py:59
 msgid "Close filter panel"
 msgstr "Filter-Dialog schließen"
 
 msgid "Close other tabs"
-msgstr ""
+msgstr "Andere Tabs schließen"
 
 msgid "Close tab"
-msgstr ""
+msgstr "Tab schließen"
 
 msgid "Close tab on double-click"
-msgstr ""
+msgstr "Tab durch Doppelklick schließen"
 
 msgid "CloseWindow"
-msgstr ""
+msgstr "Fenster schließen"
 
 msgid "CmdLineInPath"
-msgstr ""
+msgstr "CmdLineInPath"
 
 msgid "Colors configuration"
-msgstr ""
+msgstr "Farbkonfiguration"
 
 msgid "Column Widths"
-msgstr ""
+msgstr "Spaltenbreiten"
 
 msgid "Column auto-fit mode:"
-msgstr ""
+msgstr "Automatischer Spaltenanpassungsmodus:"
 
 msgid "Columns View Mode"
-msgstr ""
+msgstr "Spaltenansichtsmodus"
 
 msgid "Columns view"
-msgstr ""
+msgstr "Spaltenansicht"
 
 #: src/atbcmder/ui/main_window.py:805
 msgid "Com&bine Files..."
 msgstr "Dateien zusammenfügen …"
 
 msgid "Combine Files"
-msgstr ""
+msgstr "Dateien kombinieren"
 
 msgid "Combine split files"
-msgstr ""
+msgstr "Geteilte Dateien kombinieren"
 
 msgid "Combining files..."
-msgstr ""
+msgstr "Dateien kombinieren..."
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:499
@@ -800,16 +810,16 @@ msgid "Command"
 msgstr "Befehl"
 
 msgid "Command Line in Current Path"
-msgstr ""
+msgstr "Befehlszeile im aktuellen Pfad"
 
 msgid "Command Parameters (Debug)"
 msgstr "Befehlsparameter (Debug)"
 
 msgid "Command history"
-msgstr ""
+msgstr "Befehlsverlauf"
 
 msgid "Command history entries:"
-msgstr ""
+msgstr "Einträge im Befehlsverlauf:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:710
 #: src/atbcmder/ui/options/page_toolbar.py:268
@@ -836,72 +846,72 @@ msgid "Compare Directories"
 msgstr "Verzeichnisse vergleichen"
 
 msgid "Compare File Differences"
-msgstr ""
+msgstr "Vergleichen Sie Dateiunterschiede"
 
 msgid "Compare File Entries"
-msgstr ""
+msgstr "Dateieinträge vergleichen"
 
 msgid "Compare Files"
-msgstr ""
+msgstr "Dateien vergleichen"
 
 msgid "Compare Files by Content"
-msgstr ""
+msgstr "Vergleichen Sie Dateien nach Inhalt"
 
 #: src/atbcmder/ui/main_window.py:778
 msgid "Compare by &Contents"
 msgstr "Vergleiche nach &Inhalt"
 
 msgid "Compare by content"
-msgstr ""
+msgstr "Vergleichen Sie nach Inhalt"
 
 msgid "Compare directories"
-msgstr ""
+msgstr "Verzeichnisse vergleichen"
 
 msgid "Compare files"
-msgstr ""
+msgstr "Dateien vergleichen"
 
 msgid "Compare subdirectories"
-msgstr ""
+msgstr "Unterverzeichnisse vergleichen"
 
 msgid "Compare — %s ↔ %s"
 msgstr "Vergleiche — %s ↔ %s"
 
 msgid "CompareFileEntries"
-msgstr ""
+msgstr "CompareFileEntries"
 
 msgid "CompareFiles"
-msgstr ""
+msgstr "CompareFiles"
 
 msgid "Comparing: %s"
-msgstr ""
+msgstr "Vergleich: %s"
 
 msgid "Comparison finished. Found %d differences."
-msgstr ""
+msgstr "Vergleich beendet. %d Unterschiede gefunden."
 
 msgid "Completion candidates:"
-msgstr ""
+msgstr "Abschlusskandidaten:"
 
 msgid "Compression"
-msgstr ""
+msgstr "Komprimierung"
 
 msgid "Compression Level:"
-msgstr ""
+msgstr "Komprimierungsstufe:"
 
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "Hotlist des Konfigurationsverzeichnisses"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "Einstellungen"
 
 msgid "Configuration / options"
-msgstr ""
+msgstr "Konfiguration / Optionen"
 
 msgid "Configuration exported to {0}"
-msgstr ""
+msgstr "Konfiguration nach {0} exportiert"
 
 msgid "Configuration imported from {0}"
-msgstr ""
+msgstr "Konfiguration importiert von {0}"
 
 #: src/atbcmder/ui/main_window.py:1249
 msgid "Configuration of Archivers"
@@ -924,188 +934,190 @@ msgid "Configuration of folder tabs"
 msgstr "Konfiguration der Tabs"
 
 msgid "Configure Button Bar"
-msgstr ""
+msgstr "Schaltflächenleiste konfigurieren"
 
 msgid "Configure Colors"
-msgstr ""
+msgstr "Farben konfigurieren"
 
 msgid "Configure Custom Columns"
-msgstr ""
+msgstr "Konfigurieren Sie benutzerdefinierte Spalten"
 
 msgid "Configure Directory Hotlist"
-msgstr ""
+msgstr "Verzeichnis-Hotlist konfigurieren"
 
 msgid "Configure Directory Hotlist..."
 msgstr "Schnellzugriff konfigurieren..."
 
 msgid "Configure Directory Sorting"
-msgstr ""
+msgstr "Konfigurieren Sie die Verzeichnissortierung"
 
 msgid "Configure Editor"
-msgstr ""
+msgstr "Editor konfigurieren"
 
 msgid "Configure Favorites"
-msgstr ""
+msgstr "Favoriten konfigurieren"
 
 msgid "Configure File Associations"
-msgstr ""
+msgstr "Konfigurieren Sie Dateizuordnungen"
 
 msgid "Configure File Hotlist"
-msgstr ""
+msgstr "Datei-Hotlist konfigurieren"
 
 msgid "Configure File Name Colors"
-msgstr ""
+msgstr "Konfigurieren Sie die Farben für Dateinamen"
 
 msgid "Configure File Operations"
-msgstr ""
+msgstr "Konfigurieren Sie Dateivorgänge"
 
 msgid "Configure Fonts"
-msgstr ""
+msgstr "Schriftarten konfigurieren"
 
 msgid "Configure Hotkeys"
-msgstr ""
+msgstr "Konfigurieren Sie Hotkeys"
 
 msgid "Configure Icons"
-msgstr ""
+msgstr "Konfigurieren Sie Symbole"
 
 msgid "Configure Ignore List"
-msgstr ""
+msgstr "Konfigurieren Sie die Ignorierliste"
 
 msgid "Configure Language"
-msgstr ""
+msgstr "Sprache konfigurieren"
 
 msgid "Configure Layout"
-msgstr ""
+msgstr "Layout konfigurieren"
 
 msgid "Configure Left Panel"
-msgstr ""
+msgstr "Konfigurieren Sie den linken Bereich"
 
 msgid "Configure Menu"
-msgstr ""
+msgstr "Menü konfigurieren"
 
 msgid "Configure Miscellaneous Options"
-msgstr ""
+msgstr "Konfigurieren Sie verschiedene Optionen"
 
 msgid "Configure Packer Plugins"
-msgstr ""
+msgstr "Konfigurieren Sie Packer-Plugins"
 
 msgid "Configure Panels"
-msgstr ""
+msgstr "Panels konfigurieren"
 
 msgid "Configure Plugins"
-msgstr ""
+msgstr "Plugins konfigurieren"
 
 msgid "Configure Preview"
-msgstr ""
+msgstr "Vorschau konfigurieren"
 
 msgid "Configure Right Panel"
-msgstr ""
+msgstr "Rechtes Panel konfigurieren"
 
 msgid "Configure Tabs"
-msgstr ""
+msgstr "Registerkarten konfigurieren"
 
 msgid "Configure Terminal"
-msgstr ""
+msgstr "Terminal konfigurieren"
 
 msgid "Configure Toolbar"
-msgstr ""
+msgstr "Symbolleiste konfigurieren"
 
 msgid "Configure Tree View"
-msgstr ""
+msgstr "Baumansicht konfigurieren"
 
 msgid "Configure View Options"
-msgstr ""
+msgstr "Ansichtsoptionen konfigurieren"
 
 msgid "Configure Viewer"
-msgstr ""
+msgstr "Viewer konfigurieren"
 
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr ""
+"Konfigurieren Sie einen KI-Anbieter, bevor Sie Semantic Filter v"
+"erwenden."
 
 msgid "Configure..."
-msgstr ""
+msgstr "Konfigurieren..."
 
 msgid "Confirm Delete"
-msgstr ""
+msgstr "Bestätigen Sie Löschen"
 
 msgid "Confirm Exit"
-msgstr ""
+msgstr "Bestätigen Sie das Beenden"
 
 msgid "Confirm File Overwrite"
-msgstr ""
+msgstr "Bestätigen Sie das Überschreiben der Datei"
 
 msgid "Confirm Synchronization"
-msgstr ""
+msgstr "Bestätigen Sie die Synchronisierung"
 
 msgid "Confirm Wipe"
-msgstr ""
+msgstr "Bestätigen Sie das Löschen"
 
 msgid "Confirm close all tabs"
-msgstr ""
+msgstr "Bestätigen Sie, dass alle Registerkarten geschlossen sind"
 
 #: src/atbcmder/ui/options/page_tabs.py:91
 msgid "Confirm close locked tabs"
 msgstr "Schließen von gesperrten Tabs bestätigen"
 
 msgid "Confirm delete operations"
-msgstr ""
+msgstr "Bestätigen Sie die Löschvorgänge"
 
 msgid "Confirm file overwrite conflicts"
-msgstr ""
+msgstr "Bestätigen Sie Konflikte beim Überschreiben von Dateien"
 
 msgid "Conflict"
-msgstr ""
+msgstr "Konflikt"
 
 msgid "Conflict Resolution"
-msgstr ""
+msgstr "Konfliktlösung"
 
 msgid "Connect"
-msgstr ""
+msgstr "Verbinden"
 
 msgid "Connect to FTP"
-msgstr ""
+msgstr "Stellen Sie eine Verbindung zu FTP her"
 
 msgid "Connect to FTP Server"
-msgstr ""
+msgstr "Stellen Sie eine Verbindung zum FTP-Server her"
 
 msgid "Connect to Google Drive"
-msgstr ""
+msgstr "Stellen Sie eine Verbindung zu Google Drive her"
 
 msgid "Connect to Network Drive"
-msgstr ""
+msgstr "Stellen Sie eine Verbindung zum Netzlaufwerk her"
 
 msgid "Connect to Network Server"
-msgstr ""
+msgstr "Stellen Sie eine Verbindung zum Netzwerkserver her"
 
 msgid "Connect to SFTP Server"
-msgstr ""
+msgstr "Stellen Sie eine Verbindung zum SFTP-Server her"
 
 msgid "Connect to Samba Share"
-msgstr ""
+msgstr "Stellen Sie eine Verbindung zu Samba Share her"
 
 msgid "Connect to Samba share"
-msgstr ""
+msgstr "Stellen Sie eine Verbindung zur Samba-Freigabe her"
 
 msgid "Connect to WebDAV"
-msgstr ""
+msgstr "Stellen Sie eine Verbindung zu WebDAV her"
 
 msgid "Connect via SFTP"
-msgstr ""
+msgstr "Verbinden Sie sich über SFTP"
 
 msgid "Connection '%s' saved."
-msgstr ""
+msgstr "Verbindung „%s“ gespeichert."
 
 msgid "Connection Details"
-msgstr ""
+msgstr "Verbindungsdetails"
 
 msgid "Connection failed: %s"
-msgstr ""
+msgstr "Verbindung fehlgeschlagen: %s"
 
 msgid "Context Menu"
-msgstr ""
+msgstr "Kontextmenü"
 
 msgid "Convert Case:"
-msgstr ""
+msgstr "Fall umwandeln:"
 
 #: src/atbcmder/ui/main_window.py:718
 #: src/atbcmder/ui/main_window.py:1424
@@ -1119,89 +1131,89 @@ msgid "Copy"
 msgstr "Kopieren"
 
 msgid "Copy (to clipboard)"
-msgstr ""
+msgstr "Kopieren (in die Zwischenablage)"
 
 msgid "Copy Buffer"
-msgstr ""
+msgstr "Puffer kopieren"
 
 msgid "Copy File Details"
-msgstr ""
+msgstr "Dateidetails kopieren"
 
 msgid "Copy File Name to Clipboard"
-msgstr ""
+msgstr "Dateinamen in die Zwischenablage kopieren"
 
 msgid "Copy Filenames to Clipboard"
-msgstr ""
+msgstr "Dateinamen in die Zwischenablage kopieren"
 
 msgid "Copy Files"
-msgstr ""
+msgstr "Dateien kopieren"
 
 msgid "Copy Full File Path to Clipboard"
-msgstr ""
+msgstr "Vollständigen Dateipfad in die Zwischenablage kopieren"
 
 msgid "Copy Full Names to Clipboard"
-msgstr ""
+msgstr "Vollständige Namen in die Zwischenablage kopieren"
 
 msgid "Copy Full Path"
-msgstr ""
+msgstr "Vollständigen Pfad kopieren"
 
 msgid "Copy Full Paths to Clipboard"
-msgstr ""
+msgstr "Vollständige Pfade in die Zwischenablage kopieren"
 
 msgid "Copy Left To Right"
-msgstr ""
+msgstr "Von links nach rechts kopieren"
 
 msgid "Copy Names"
-msgstr ""
+msgstr "Namen kopieren"
 
 msgid "Copy Names to Clipboard"
-msgstr ""
+msgstr "Namen in die Zwischenablage kopieren"
 
 msgid "Copy Progress"
-msgstr ""
+msgstr "Kopierfortschritt"
 
 msgid "Copy Right Panel"
-msgstr ""
+msgstr "Rechtes Feld kopieren"
 
 msgid "Copy Right To Left"
-msgstr ""
+msgstr "Von rechts nach links kopieren"
 
 msgid "Copy Same Panel"
-msgstr ""
+msgstr "Gleiches Panel kopieren"
 
 msgid "Copy Selected File Names"
-msgstr ""
+msgstr "Ausgewählte Dateinamen kopieren"
 
 msgid "Copy Selected to Clipboard"
-msgstr ""
+msgstr "Ausgewählte in die Zwischenablage kopieren"
 
 msgid "Copy Selection"
-msgstr ""
+msgstr "Auswahl kopieren"
 
 msgid "Copy Tab to Other Panel"
-msgstr ""
+msgstr "Registerkarte in anderes Bedienfeld kopieren"
 
 msgid "Copy Using Panel 1"
-msgstr ""
+msgstr "Kopieren mit Panel 1"
 
 msgid "Copy Using Panel 2"
-msgstr ""
+msgstr "Kopieren mit Panel 2"
 
 msgid "Copy Without Confirmation"
-msgstr ""
+msgstr "Ohne Bestätigung kopieren"
 
 #: src/atbcmder/ui/main_window.py:918
 msgid "Copy all shown &columns"
 msgstr "Alle markierten Daten in die Zwischenablage kopieren"
 
 msgid "Copy attributes"
-msgstr ""
+msgstr "Attribute kopieren"
 
 msgid "Copy attributes (xattr)"
-msgstr ""
+msgstr "Attribute kopieren (xattr)"
 
 msgid "Copy date/time"
-msgstr ""
+msgstr "Datum/Uhrzeit kopieren"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -1209,184 +1221,184 @@ msgid "Copy file(s)"
 msgstr "Datei(en) kopieren"
 
 msgid "Copy filename to clipboard"
-msgstr ""
+msgstr "Dateinamen in die Zwischenablage kopieren"
 
 msgid "Copy full file path to clipboard"
-msgstr ""
+msgstr "Kopieren Sie den vollständigen Dateipfad in die Zwischenablage"
 
 msgid "Copy full names to clipboard"
-msgstr ""
+msgstr "Vollständige Namen in die Zwischenablage kopieren"
 
 msgid "Copy full path to clipboard"
-msgstr ""
+msgstr "Vollständigen Pfad in die Zwischenablage kopieren"
 
 msgid "Copy marked names"
-msgstr ""
+msgstr "Markierte Namen kopieren"
 
 msgid "Copy names to clipboard"
-msgstr ""
+msgstr "Namen in die Zwischenablage kopieren"
 
 msgid "Copy ownership"
-msgstr ""
+msgstr "Eigentum kopieren"
 
 msgid "Copy selected %d files?"
-msgstr ""
+msgstr "Ausgewählte %d Dateien kopieren?"
 
 msgid "Copy selected %s?"
-msgstr ""
+msgstr "Ausgewähltes %s kopieren?"
 
 msgid "Copy selected files"
-msgstr ""
+msgstr "Ausgewählte Dateien kopieren"
 
 msgid "Copy tab to other panel"
-msgstr ""
+msgstr "Registerkarte in anderes Panel kopieren"
 
 msgid "Copy to Left"
-msgstr ""
+msgstr "Nach links kopieren"
 
 msgid "Copy to Right"
-msgstr ""
+msgstr "Nach rechts kopieren"
 
 msgid "Copy without confirmation"
-msgstr ""
+msgstr "Ohne Bestätigung kopieren"
 
 msgid "Copy/Move Buffer Size:"
-msgstr ""
+msgstr "Puffergröße kopieren/verschieben:"
 
 msgid "Copy/Move/Create link/symlink"
-msgstr ""
+msgstr "Link/Symlink kopieren/verschieben/erstellen"
 
 msgid "CopyByPanel 1"
-msgstr ""
+msgstr "CopyByPanel 1"
 
 msgid "CopyByPanel 2"
-msgstr ""
+msgstr "CopyByPanel 2"
 
 msgid "CopyDetails"
-msgstr ""
+msgstr "CopyDetails"
 
 msgid "CopyDialog"
-msgstr ""
+msgstr "CopyDialog"
 
 msgid "CopyNames"
-msgstr ""
+msgstr "CopyNames"
 
 msgid "CopyProgressCancel"
-msgstr ""
+msgstr "CopyProgressCancel"
 
 msgid "CopyRightPanel"
-msgstr ""
+msgstr "CopyRightPanel"
 
 msgid "CopyToClipboard"
-msgstr ""
+msgstr "CopyToClipboard"
 
 msgid "Correct links"
-msgstr ""
+msgstr "Richtige Links"
 
 msgid "Could not create link for %s:\n%s"
-msgstr ""
+msgstr "Für %s konnte kein Link erstellt werden:\n%s"
 
 msgid "Could not load file:\n%s"
-msgstr ""
+msgstr "Datei konnte nicht geladen werden:\n%s"
 
 msgid "Could not read properties:\n%s"
-msgstr ""
+msgstr "Eigenschaften konnten nicht gelesen werden:\n%s"
 
 msgid "Could not save file:\n%s"
-msgstr ""
+msgstr "Datei konnte nicht gespeichert werden:\n%s"
 
 msgid "Count"
-msgstr ""
+msgstr "Zählen"
 
 msgid "Count Directory Content"
-msgstr ""
+msgstr "Verzeichnisinhalt zählen"
 
 msgid "Counter Settings"
-msgstr ""
+msgstr "Zählereinstellungen"
 
 #: src/atbcmder/ui/main_window.py:757
 msgid "Create &Hard Link..."
 msgstr "&Hardlink erstellen …"
 
 msgid "Create Directory"
-msgstr ""
+msgstr "Verzeichnis erstellen"
 
 msgid "Create File Link"
-msgstr ""
+msgstr "Dateilink erstellen"
 
 msgid "Create Hard Link"
-msgstr ""
+msgstr "Erstellen Sie einen Hardlink"
 
 #: src/atbcmder/ui/main_window.py:752
 msgid "Create Symbolic &Link..."
 msgstr "Symlink erstellen …"
 
 msgid "Create Symbolic Link"
-msgstr ""
+msgstr "Erstellen Sie einen symbolischen Link"
 
 msgid "Create a log file:"
-msgstr ""
+msgstr "Erstellen Sie eine Protokolldatei:"
 
 msgid "Create and Edit New File"
-msgstr ""
+msgstr "Neue Datei erstellen und bearbeiten"
 
 msgid "Create archive file:"
-msgstr ""
+msgstr "Archivdatei erstellen:"
 
 msgid "Create directory"
-msgstr ""
+msgstr "Verzeichnis erstellen"
 
 msgid "Create file link"
-msgstr ""
+msgstr "Dateilink erstellen"
 
 msgid "Create hard link"
-msgstr ""
+msgstr "Erstellen Sie einen harten Link"
 
 msgid "Create symbolic link"
-msgstr ""
+msgstr "Erstellen Sie einen symbolischen Link"
 
 msgid "Create/Delete directories"
-msgstr ""
+msgstr "Verzeichnisse erstellen/löschen"
 
 msgid "Created"
-msgstr ""
+msgstr "Erstellt"
 
 msgid "Current directory"
-msgstr ""
+msgstr "Aktuelles Verzeichnis"
 
 msgid "Custom Size..."
-msgstr ""
+msgstr "Benutzerdefinierte Größe..."
 
 msgid "Custom Size:"
-msgstr ""
+msgstr "Benutzerdefinierte Größe:"
 
 msgid "Custom columns configuration"
-msgstr ""
+msgstr "Benutzerdefinierte Spaltenkonfiguration"
 
 #: src/atbcmder/ui/main_window.py:1441
 msgid "Cut"
 msgstr "Ausschneiden"
 
 msgid "Cut Selected to Clipboard"
-msgstr ""
+msgstr "Ausgewählte Datei in die Zwischenablage ausschneiden"
 
 msgid "Cut Selection"
-msgstr ""
+msgstr "Schnittauswahl"
 
 msgid "CutToClipboard"
-msgstr ""
+msgstr "CutToClipboard"
 
 msgid "DSX Plugin Configuration"
-msgstr ""
+msgstr "DSX-Plugin-Konfiguration"
 
 msgid "DSX Plugin Options"
-msgstr ""
+msgstr "DSX-Plugin-Optionen"
 
 msgid "DSX plugin config"
-msgstr ""
+msgstr "DSX-Plugin-Konfiguration"
 
 msgid "DSX plugin options"
-msgstr ""
+msgstr "DSX-Plugin-Optionen"
 
 #: src/atbcmder/ui/main_window.py:1484
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1394,28 +1406,28 @@ msgid "Date"
 msgstr "Datum"
 
 msgid "Date/Time Format"
-msgstr ""
+msgstr "Datums-/Uhrzeitformat"
 
 msgid "Debug"
-msgstr ""
+msgstr "Debuggen"
 
 msgid "Debug Mode"
-msgstr ""
+msgstr "Debug-Modus"
 
 msgid "Default"
-msgstr ""
+msgstr "Standard"
 
 msgid "Default Archive Format"
-msgstr ""
+msgstr "Standardarchivformat"
 
 msgid "Default Font Size:"
-msgstr ""
+msgstr "Standardschriftgröße:"
 
 msgid "Default compression level:"
-msgstr ""
+msgstr "Standardkomprimierungsstufe:"
 
 msgid "Default format:"
-msgstr ""
+msgstr "Standardformat:"
 
 #: src/atbcmder/ui/main_window.py:733
 #: src/atbcmder/ui/main_window.py:1434
@@ -1426,44 +1438,44 @@ msgid "Delete"
 msgstr "&Löschen"
 
 msgid "Delete Connection"
-msgstr ""
+msgstr "Verbindung löschen"
 
 msgid "Delete Files"
-msgstr ""
+msgstr "Dateien löschen"
 
 msgid "Delete Full Files List"
-msgstr ""
+msgstr "Vollständige Dateiliste löschen"
 
 msgid "Delete Progress"
-msgstr ""
+msgstr "Fortschritt löschen"
 
 msgid "Delete Selected Files List"
-msgstr ""
+msgstr "Liste ausgewählter Dateien löschen"
 
 msgid "Delete connection '%s'?"
-msgstr ""
+msgstr "Verbindung „%s“ löschen?"
 
 msgid "Delete from Right"
-msgstr ""
+msgstr "Von rechts löschen"
 
 msgid "Delete selected connection"
-msgstr ""
+msgstr "Ausgewählte Verbindung löschen"
 
 msgid "Delete selected files"
-msgstr ""
+msgstr "Ausgewählte Dateien löschen"
 
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "Löschen …"
 
 msgid "DeleteFullFilesList"
-msgstr ""
+msgstr "Vollständige Dateiliste löschen"
 
 msgid "DeleteSelectedFilesList"
-msgstr ""
+msgstr "DeleteSelectedFilesList"
 
 msgid "Describe files to find..."
-msgstr ""
+msgstr "Beschreiben Sie die zu findenden Dateien..."
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/semantic_help_dialog.py:45
@@ -1472,58 +1484,58 @@ msgid "Description"
 msgstr "Beschreibung"
 
 msgid "Deselect All"
-msgstr ""
+msgstr "Alle abwählen"
 
 msgid "Deselect All Files"
-msgstr ""
+msgstr "Deaktivieren Sie „Alle Dateien“."
 
 msgid "Deselect All with Current Extension"
-msgstr ""
+msgstr "Deaktivieren Sie „Alle mit aktueller Durchwahl“."
 
 msgid "Deselect All with Current Name"
-msgstr ""
+msgstr "Deaktivieren Sie „Alle mit aktuellem Namen“."
 
 msgid "Deselect Everything"
-msgstr ""
+msgstr "Alles abwählen"
 
 msgid "Deselect Group"
-msgstr ""
+msgstr "Gruppe abwählen"
 
 msgid "Deselect Group (Wildcard)..."
-msgstr ""
+msgstr "Gruppe abwählen (Platzhalter)..."
 
 msgid "Deselect Group by Pattern"
-msgstr ""
+msgstr "Deaktivieren Sie „Nach Muster gruppieren“."
 
 msgid "Deselect Matching Extension"
-msgstr ""
+msgstr "Deaktivieren Sie „Übereinstimmende Erweiterung“."
 
 msgid "Deselect Pattern"
-msgstr ""
+msgstr "Deaktivieren Sie „Muster“."
 
 msgid "Deselect all"
-msgstr ""
+msgstr "Alle abwählen"
 
 msgid "Deselected"
-msgstr ""
+msgstr "Abgewählt"
 
 msgid "Details"
-msgstr ""
+msgstr "Einzelheiten"
 
 msgid "Detected system language: %s"
-msgstr ""
+msgstr "Erkannte Systemsprache: %s"
 
 msgid "Differ"
-msgstr ""
+msgstr "Unterscheiden"
 
 msgid "Difference %d of %d"
 msgstr "Unterschied %d von %d"
 
 msgid "Digits:"
-msgstr ""
+msgstr "Ziffern:"
 
 msgid "Dir/File Conflict"
-msgstr ""
+msgstr "Verzeichnis-/Dateikonflikt"
 
 #: src/atbcmder/ui/quick_search_overlay.py:47
 #: src/atbcmder/ui/options/page_quicksearch.py:91
@@ -1545,124 +1557,124 @@ msgid "Directory Hotlist"
 msgstr "☆-Verzeichnisliste"
 
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr ""
+msgstr "Verzeichnis-Hotlist (Neuordnung per Drag & Drop)"
 
 msgid "Directory hotlist configuration"
-msgstr ""
+msgstr "Konfiguration der Verzeichnis-Hotlist"
 
 msgid "DirectoryHotlist"
-msgstr ""
+msgstr "VerzeichnisHotlist"
 
 msgid "DirectoryHotlistAdd"
-msgstr ""
+msgstr "DirectoryHotlistAdd"
 
 msgid "DirectoryHotlistConfigure"
-msgstr ""
+msgstr "DirectoryHotlistConfigure"
 
 msgid "DirectoryHotlistExpandAll"
-msgstr ""
+msgstr "DirectoryHotlistExpandAll"
 
 msgid "DirectoryHotlistInsert"
-msgstr ""
+msgstr "DirectoryHotlistInsert"
 
 msgid "DirectoryHotlistRefresh"
-msgstr ""
+msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
-msgstr ""
+msgstr "DirectoryHotlistSortBy"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Trennen"
 
 msgid "Disconnect FTP"
-msgstr ""
+msgstr "Trennen Sie die FTP-Verbindung"
 
 msgid "Disconnect Google Drive"
-msgstr ""
+msgstr "Trennen Sie Google Drive"
 
 msgid "Disconnect SFTP"
-msgstr ""
+msgstr "Trennen Sie SFTP"
 
 msgid "Disconnect Samba"
-msgstr ""
+msgstr "Samba-Verbindung trennen"
 
 msgid "Disconnect WebDAV"
-msgstr ""
+msgstr "Trennen Sie WebDAV"
 
 msgid "Disconnect from FTP Server"
-msgstr ""
+msgstr "Trennen Sie die Verbindung zum FTP-Server"
 
 msgid "Disconnect from Google Drive"
-msgstr ""
+msgstr "Trennen Sie die Verbindung zu Google Drive"
 
 msgid "Disconnect from Network Drive"
-msgstr ""
+msgstr "Trennen Sie die Verbindung zum Netzwerklaufwerk"
 
 msgid "Disconnect from SFTP Server"
-msgstr ""
+msgstr "Trennen Sie die Verbindung zum SFTP-Server"
 
 msgid "Disconnect from Samba Share"
-msgstr ""
+msgstr "Trennen Sie die Verbindung zur Samba-Freigabe"
 
 msgid "Disconnect from WebDAV"
-msgstr ""
+msgstr "Trennen Sie die Verbindung zu WebDAV"
 
 msgid "Disk Benchmark"
-msgstr ""
+msgstr "Festplatten-Benchmark"
 
 msgid "Disk Operation"
-msgstr ""
+msgstr "Festplattenbetrieb"
 
 msgid "Disk benchmark"
-msgstr ""
+msgstr "Festplatten-Benchmark"
 
 msgid "Disk images"
-msgstr ""
+msgstr "Disk-Images"
 
 msgid "DiskOperation"
-msgstr ""
+msgstr "DiskOperation"
 
 msgid "Do Any Cm Command"
-msgstr ""
+msgstr "Führen Sie einen beliebigen Cm-Befehl aus"
 
 msgid "Do you really want to delete log file (%s)?"
-msgstr ""
+msgstr "Möchten Sie die Protokolldatei (%s) wirklich löschen?"
 
 msgid "Documents"
-msgstr ""
+msgstr "Dokumente"
 
 msgid "Double-click action:"
-msgstr ""
+msgstr "Doppelklick-Aktion:"
 
 msgid "Download Files"
-msgstr ""
+msgstr "Dateien herunterladen"
 
 msgid "DownloadFiles"
-msgstr ""
+msgstr "Dateien herunterladen"
 
 msgid "Drop readonly flag"
-msgstr ""
+msgstr "Schreibgeschützt-Flag löschen"
 
 msgid "Dual View"
-msgstr ""
+msgstr "Duale Ansicht"
 
 msgid "Duplicate Current Tab"
-msgstr ""
+msgstr "Aktuelle Registerkarte duplizieren"
 
 msgid "Duplicate selected connection"
-msgstr ""
+msgstr "Ausgewählte Verbindung duplizieren"
 
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Registerkarte „Duplizieren“."
 
 msgid "ETA: %s"
-msgstr ""
+msgstr "voraussichtliche Ankunftszeit: %s"
 
 msgid "ETA: --"
-msgstr ""
+msgstr "voraussichtliche Ankunftszeit: --"
 
 msgid "ETA: N/A"
-msgstr ""
+msgstr "ETA: N/A"
 
 #: src/atbcmder/ui/main_window.py:713
 #: src/atbcmder/ui/options/page_hotkeys.py:90
@@ -1670,43 +1682,43 @@ msgid "Edit"
 msgstr "Bea&rbeiten"
 
 msgid "Edit - %s"
-msgstr ""
+msgstr "Bearbeiten – %s"
 
 msgid "Edit - %s*"
-msgstr ""
+msgstr "Bearbeiten – %s*"
 
 msgid "Edit Comment"
 msgstr "Kommentar bearbeiten"
 
 msgid "Edit File"
-msgstr ""
+msgstr "Datei bearbeiten"
 
 msgid "Edit Find"
-msgstr ""
+msgstr "Suchen bearbeiten"
 
 msgid "Edit Find Next"
-msgstr ""
+msgstr "Bearbeiten Sie „Weitersuchen“."
 
 msgid "Edit Find Previous"
-msgstr ""
+msgstr "Bearbeiten Vorheriges suchen"
 
 msgid "Edit Hotkey"
-msgstr ""
+msgstr "Hotkey bearbeiten"
 
 msgid "Edit Script"
-msgstr ""
+msgstr "Skript bearbeiten"
 
 msgid "Edit Select All"
-msgstr ""
+msgstr "Bearbeiten Alles auswählen"
 
 msgid "Edit as Plain Text"
-msgstr ""
+msgstr "Als einfachen Text bearbeiten"
 
 msgid "Edit file"
-msgstr ""
+msgstr "Datei bearbeiten"
 
 msgid "Edit script"
-msgstr ""
+msgstr "Skript bearbeiten"
 
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:500
@@ -1714,110 +1726,112 @@ msgid "Edit..."
 msgstr "Bearbeiten …"
 
 msgid "EditCopy"
-msgstr ""
+msgstr "BearbeitenKopieren"
 
 msgid "EditCut"
-msgstr ""
+msgstr "BearbeitenSchnitt"
 
 msgid "EditNew"
-msgstr ""
+msgstr "BearbeitenNeu"
 
 msgid "EditPaste"
-msgstr ""
+msgstr "BearbeitenEinfügen"
 
 msgid "EditPlainText"
-msgstr ""
+msgstr "EditPlainText"
 
 msgid "EditRedo"
-msgstr ""
+msgstr "BearbeitenWiederholen"
 
 msgid "EditUndo"
-msgstr ""
+msgstr "BearbeitenRückgängig machen"
 
 #: src/atbcmder/ui/options/page_editor.py:16
 msgid "Editor"
 msgstr "Texteditor"
 
 msgid "Editor configuration"
-msgstr ""
+msgstr "Editor-Konfiguration"
 
 msgid "Eject"
-msgstr ""
+msgstr "Auswerfen"
 
 msgid "Eject Disk"
-msgstr ""
+msgstr "Diskette auswerfen"
 
 msgid "Eject Media"
-msgstr ""
+msgstr "Medien auswerfen"
 
 msgid "EjectDisk"
-msgstr ""
+msgstr "EjectDisk"
 
 msgid "Enable AI fallback"
-msgstr ""
+msgstr "Aktivieren Sie den KI-Fallback"
 
 msgid "Enable Maximize Window"
-msgstr ""
+msgstr "Aktivieren Sie „Fenster maximieren“."
 
 msgid "Enable Minimize Window"
-msgstr ""
+msgstr "Aktivieren Sie „Fenster minimieren“."
 
 msgid "Enable Restore Window"
-msgstr ""
+msgstr "Aktivieren Sie das Wiederherstellungsfenster"
 
 msgid "Enable Semantic Filter"
-msgstr ""
+msgstr "Semantischen Filter aktivieren"
 
 msgid "Enable command templates"
-msgstr ""
+msgstr "Befehlsvorlagen aktivieren"
 
 msgid "Enable size-based log rotation"
-msgstr ""
+msgstr "Aktivieren Sie die größenbasierte Protokollrotation"
 
 msgid "EnableMaximizeWindow"
-msgstr ""
+msgstr "EnableMaximizeWindow"
 
 msgid "EnableMinimizeWindow"
-msgstr ""
+msgstr "EnableMinimizeWindow"
 
 msgid "EnableRestoreWindow"
-msgstr ""
+msgstr "EnableRestoreWindow"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Aktiviert"
 
 msgid "Encrypt archive header"
-msgstr ""
+msgstr "Archiv-Header verschlüsseln"
 
 msgid "Ending (last character before a typed dot . must match)"
 msgstr ""
+"Endung (letztes Zeichen vor einem eingegebenen Punkt. muss übere"
+"instimmen)"
 
 msgid "Enter Spotlight query:"
-msgstr ""
+msgstr "Geben Sie die Spotlight-Abfrage ein:"
 
 msgid "Enter filename:"
-msgstr ""
+msgstr "Dateinamen eingeben:"
 
 msgid "Enter folder name:"
-msgstr ""
+msgstr "Geben Sie den Ordnernamen ein:"
 
 msgid "Enter name for tab set:"
 msgstr "Name für Tab-Gruppe eingeben:"
 
 msgid "Enter name of new file:"
-msgstr ""
+msgstr "Geben Sie den Namen der neuen Datei ein:"
 
 msgid "Enter new tab name:"
-msgstr ""
+msgstr "Geben Sie einen neuen Tab-Namen ein:"
 
 msgid "Enter shell command here..."
-msgstr ""
+msgstr "Geben Sie hier den Shell-Befehl ein..."
 
 msgid "Enter wildcard pattern (e.g. *.txt):"
-msgstr ""
+msgstr "Geben Sie ein Platzhaltermuster ein (z. B. *.txt):"
 
 msgid "Equal"
-msgstr ""
+msgstr "Gleich"
 
 #: src/atbcmder/ui/main_window.py:1339
 #: src/atbcmder/ui/main_window.py:2510
@@ -1834,35 +1848,35 @@ msgid "Error"
 msgstr "Fehler"
 
 msgid "Error Applying Permissions"
-msgstr ""
+msgstr "Fehler beim Anwenden der Berechtigungen"
 
 msgid "Error Creating %s"
-msgstr ""
+msgstr "Fehler beim Erstellen von %s"
 
 msgid "Error Reading File"
-msgstr ""
+msgstr "Fehler beim Lesen der Datei"
 
 msgid "Error Running Command"
-msgstr ""
+msgstr "Fehler beim Ausführen des Befehls"
 
 msgid "Error Saving File"
-msgstr ""
+msgstr "Fehler beim Speichern der Datei"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
 msgstr "Exakte Übereinstimmung des &Namens"
 
 msgid "Exchange Panels"
-msgstr ""
+msgstr "Austauschplatten"
 
 msgid "Exchange left/right panels"
-msgstr ""
+msgstr "Tauschen Sie die linken/rechten Paneele aus"
 
 msgid "Exclude empty directories"
-msgstr ""
+msgstr "Leere Verzeichnisse ausschließen"
 
 msgid "Executable files"
-msgstr ""
+msgstr "Ausführbare Dateien"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -1874,19 +1888,19 @@ msgid "Execute"
 msgstr "  Ausführen"
 
 msgid "Execute DOS Command"
-msgstr ""
+msgstr "Führen Sie den DOS-Befehl aus"
 
 msgid "Execute Shell Command"
-msgstr ""
+msgstr "Shell-Befehl ausführen"
 
 msgid "Execute shell command"
-msgstr ""
+msgstr "Shell-Befehl ausführen"
 
 msgid "ExecuteDOSCommand"
-msgstr ""
+msgstr "Führen Sie den DOS-Befehl aus"
 
 msgid "Executed"
-msgstr ""
+msgstr "Ausgeführt"
 
 #: src/atbcmder/ui/main_window.py:830
 #: src/atbcmder/ui/options/page_hotkeys.py:107
@@ -1894,37 +1908,37 @@ msgid "Exit"
 msgstr "Beenden"
 
 msgid "Exit Application"
-msgstr ""
+msgstr "Anwendung beenden"
 
 msgid "Exit Application Gracefully"
-msgstr ""
+msgstr "Beenden Sie die Anwendung ordnungsgemäß"
 
 msgid "Exit Viewer"
-msgstr ""
+msgstr "Beenden Sie den Viewer"
 
 msgid "Exit application"
-msgstr ""
+msgstr "Anwendung beenden"
 
 msgid "ExitGracefully"
-msgstr ""
+msgstr "Verlassen Sie sich anmutig"
 
 msgid "Expand All Directories"
-msgstr ""
+msgstr "Erweitern Sie „Alle Verzeichnisse“."
 
 msgid "Expand All in Directory Hotlist"
-msgstr ""
+msgstr "Erweitern Sie „Alle“ in der Verzeichnis-Hotlist"
 
 msgid "Expand Tag"
-msgstr ""
+msgstr "Tag erweitern"
 
 msgid "ExpandAll"
-msgstr ""
+msgstr "Alles erweitern"
 
 msgid "Export Configuration"
-msgstr ""
+msgstr "Konfiguration exportieren"
 
 msgid "Export configuration to file"
-msgstr ""
+msgstr "Konfiguration in eine Datei exportieren"
 
 #: src/atbcmder/core/fs_model.py:65
 msgid "Ext"
@@ -1935,91 +1949,91 @@ msgid "Extension"
 msgstr "Erweiterung"
 
 msgid "Extension Template:"
-msgstr ""
+msgstr "Erweiterungsvorlage:"
 
 msgid "External Archive Programs"
-msgstr ""
+msgstr "Externe Archivprogramme"
 
 msgid "External Editor"
-msgstr ""
+msgstr "Externer Redakteur"
 
 msgid "External Viewer"
-msgstr ""
+msgstr "Externer Betrachter"
 
 msgid "External command"
-msgstr ""
+msgstr "Externer Befehl"
 
 #: src/atbcmder/ui/options/page_log.py:168
 msgid "External command line execution"
 msgstr "Externe Ausführung einer Befehlszeile"
 
 msgid "Extract Files"
-msgstr ""
+msgstr "Dateien extrahieren"
 
 msgid "Extract Files from Archive"
-msgstr ""
+msgstr "Extrahieren Sie Dateien aus dem Archiv"
 
 msgid "Extract files from archive"
-msgstr ""
+msgstr "Extrahieren Sie Dateien aus dem Archiv"
 
 #: src/atbcmder/ui/main_window.py:1413
 msgid "Extract here..."
 msgstr "Archiv hier entpacken …"
 
 msgid "Extract to directory:"
-msgstr ""
+msgstr "In Verzeichnis extrahieren:"
 
 msgid "ExtractFilesFromArchive"
-msgstr ""
+msgstr "ExtractFilesFromArchive"
 
 msgid "Extracting archive..."
-msgstr ""
+msgstr "Archiv wird extrahiert..."
 
 msgid "Extraction completed successfully."
-msgstr ""
+msgstr "Die Extraktion wurde erfolgreich abgeschlossen."
 
 #: src/atbcmder/ui/main_window.py:1211
 msgid "F&avorites"
 msgstr "☆-&Tabs"
 
 msgid "F10 Exit"
-msgstr ""
+msgstr "F10 Beenden"
 
 msgid "F3 View"
-msgstr ""
+msgstr "F3-Ansicht"
 
 msgid "F4 Edit"
-msgstr ""
+msgstr "F4 Bearbeiten"
 
 msgid "F5 Copy"
-msgstr ""
+msgstr "F5 Kopieren"
 
 msgid "F6 Move"
-msgstr ""
+msgstr "F6 Bewegen"
 
 msgid "F7 Mkdir"
-msgstr ""
+msgstr "F7 Mkdir"
 
 msgid "F8 Delete"
-msgstr ""
+msgstr "F8 Löschen"
 
 msgid "F9 Refresh"
-msgstr ""
+msgstr "F9 Aktualisieren"
 
 msgid "Failed"
-msgstr ""
+msgstr "Fehlgeschlagen"
 
 msgid "Failed to export configuration: {0}"
-msgstr ""
+msgstr "Konfiguration konnte nicht exportiert werden: {0}"
 
 msgid "Failed to import configuration: {0}"
-msgstr ""
+msgstr "Konfiguration konnte nicht importiert werden: {0}"
 
 msgid "Failed: %s"
-msgstr ""
+msgstr "Fehlgeschlagen: %s"
 
 msgid "Fast"
-msgstr ""
+msgstr "Schnell"
 
 #: src/atbcmder/ui/main_window.py:3761
 #: src/atbcmder/ui/main_window.py:3765
@@ -2027,7 +2041,7 @@ msgid "Favorite Tabs"
 msgstr "☆-Tabs"
 
 msgid "Favorites configuration"
-msgstr ""
+msgstr "Favoritenkonfiguration"
 
 #: src/atbcmder/ui/main_window.py:706
 #: src/atbcmder/ui/main_window.py:1508
@@ -2038,81 +2052,81 @@ msgid "File '%s' not found in opposite panel."
 msgstr "Datei '%s' im gegenüberliegenden Panel nicht gefunden."
 
 msgid "File Associations"
-msgstr ""
+msgstr "Dateizuordnungen"
 
 msgid "File Attributes"
-msgstr ""
+msgstr "Dateiattribute"
 
 msgid "File Conflict"
-msgstr ""
+msgstr "Dateikonflikt"
 
 msgid "File Exit"
-msgstr ""
+msgstr "Dateiausgang"
 
 msgid "File Lists"
-msgstr ""
+msgstr "Dateilisten"
 
 msgid "File Name Template:"
-msgstr ""
+msgstr "Dateinamenvorlage:"
 
 msgid "File Operations Configuration"
-msgstr ""
+msgstr "Konfiguration von Dateioperationen"
 
 msgid "File Ops"
-msgstr ""
+msgstr "Dateioperationen"
 
 msgid "File Panel"
-msgstr ""
+msgstr "Dateibereich"
 
 msgid "File Properties"
-msgstr ""
+msgstr "Dateieigenschaften"
 
 msgid "File Properties / Attributes"
 msgstr "Dateieigenschaften / Attribute"
 
 msgid "File Save"
-msgstr ""
+msgstr "Datei speichern"
 
 msgid "File Views"
-msgstr ""
+msgstr "Dateiansichten"
 
 msgid "File already exists: %s"
-msgstr ""
+msgstr "Datei existiert bereits: %s"
 
 msgid "File association"
-msgstr ""
+msgstr "Dateizuordnung"
 
 msgid "File associations"
-msgstr ""
+msgstr "Dateizuordnungen"
 
 msgid "File names pattern:"
-msgstr ""
+msgstr "Muster für Dateinamen:"
 
 #: src/atbcmder/ui/options/page_log.py:146
 msgid "File operation log file"
 msgstr "Dateioperation Logdatei"
 
 msgid "File operations settings"
-msgstr ""
+msgstr "Einstellungen für Dateivorgänge"
 
 msgid "File size:"
-msgstr ""
+msgstr "Dateigröße:"
 
 #: src/atbcmder/ui/options/page_log.py:166
 msgid "File system plugins"
 msgstr "Dateisystem-Plugins"
 
 msgid "FileAssoc"
-msgstr ""
+msgstr "FileAssoc"
 
 msgid "FileInfo"
-msgstr ""
+msgstr "FileInfo"
 
 msgid "Filename style:"
-msgstr ""
+msgstr "Dateinamenstil:"
 
 msgid "FilenameList"
-msgstr ""
+msgstr "Dateinamenliste"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -2123,22 +2137,22 @@ msgid "Files"
 msgstr "Dateien"
 
 msgid "Files and Directories"
-msgstr ""
+msgstr "Dateien und Verzeichnisse"
 
 msgid "Files are identical"
 msgstr "Dateien sind identisch"
 
 msgid "Files first"
-msgstr ""
+msgstr "Dateien zuerst"
 
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
-msgstr ""
+msgstr "Dateien: %d, Verzeichnisse: %d, Größe: %s (%d Bytes)"
 
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr ""
+msgstr "Dateien: %d, Verzeichnisse: %d, Größe: ??? (???)"
 
 msgid "Filter & Verification"
-msgstr ""
+msgstr "Filtern und Verifizieren"
 
 msgid "Filter Files by Date"
 msgstr ""
@@ -2500,47 +2514,47 @@ msgid "Hide filter panel when not focused"
 msgstr ""
 
 msgid "Hide matching items"
-msgstr ""
+msgstr "Passende Artikel ausblenden"
 
 msgid "History next"
-msgstr ""
+msgstr "Geschichte als nächstes"
 
 msgid "History prev"
-msgstr ""
+msgstr "Geschichte vor"
 
 msgid "Horizontal File Panels"
-msgstr ""
+msgstr "Horizontale Aktentafeln"
 
 msgid "Host is required."
-msgstr ""
+msgstr "Gastgeber ist erforderlich."
 
 msgid "Host:"
-msgstr ""
+msgstr "Gastgeber:"
 
 msgid "Hotkey Context:"
-msgstr ""
+msgstr "Hotkey-Kontext:"
 
 msgid "Hotkey configuration"
-msgstr ""
+msgstr "Hotkey-Konfiguration"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
 msgstr "Tastaturkürzel"
 
 msgid "ICoConfig"
-msgstr ""
+msgstr "ICoConfig"
 
 msgid "Icon Configuration"
-msgstr ""
+msgstr "Symbolkonfiguration"
 
 msgid "Icon size:"
-msgstr ""
+msgstr "Symbolgröße:"
 
 msgid "Icon:"
-msgstr ""
+msgstr "Symbol:"
 
 msgid "Icons configuration"
-msgstr ""
+msgstr "Konfiguration der Symbole"
 
 msgid "Ignore &blank lines"
 msgstr "Leerzeilen ignorieren (&B)"
@@ -2557,121 +2571,125 @@ msgid "Ignore date"
 msgstr "Datum ignorieren"
 
 msgid "Image Center"
-msgstr ""
+msgstr "Bildzentrum"
 
 msgid "Image View — %s"
 msgstr "Bildansicht — %s"
 
 msgid "Image Viewing"
-msgstr ""
+msgstr "Bildbetrachtung"
 
 msgid "Images"
-msgstr ""
+msgstr "Bilder"
 
 msgid "Import Configuration"
-msgstr ""
+msgstr "Konfiguration importieren"
 
 msgid "Import configuration from file"
-msgstr ""
+msgstr "Konfiguration aus Datei importieren"
 
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
 msgstr ""
+"Durch den Import werden alle aktuellen Einstellungen durch den I"
+"nhalt der ausgewählten Datei ersetzt. Weitermachen?"
 
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Datum im Namen der Logdatei"
 
 msgid "Index"
-msgstr ""
+msgstr "Index"
 
 msgid "Initializing..."
-msgstr ""
+msgstr "Initialisierung..."
 
 msgid "Input File:"
-msgstr ""
+msgstr "Eingabedatei:"
 
 msgid "Insensitive"
-msgstr ""
+msgstr "Unempfindlich"
 
 msgid "Insert File Entry"
-msgstr ""
+msgstr "Dateieintrag einfügen"
 
 msgid "Insert into Directory Hotlist"
-msgstr ""
+msgstr "In Verzeichnis-Hotlist einfügen"
 
 msgid "InsertFileEntry"
-msgstr ""
+msgstr "Dateieintrag einfügen"
 
 msgid "Inspired by ATBCmder / Total Commander."
-msgstr ""
+msgstr "Inspiriert von ATBCmder / Total Commander."
 
 msgid "Install"
-msgstr ""
+msgstr "Installieren"
 
 msgid "Install Application/Plugin"
-msgstr ""
+msgstr "Anwendung/Plugin installieren"
 
 msgid "Install DSX Plugin"
-msgstr ""
+msgstr "Installieren Sie das DSX-Plugin"
 
 msgid "Install DSX plugin"
-msgstr ""
+msgstr "Installieren Sie das DSX-Plugin"
 
 msgid "InstallDSXPlugin"
-msgstr ""
+msgstr "InstallDSXPlugin"
 
 msgid "Internal Editor"
-msgstr ""
+msgstr "Interner Redakteur"
 
 msgid "Internal Viewer"
-msgstr ""
+msgstr "Interner Betrachter"
 
 msgid "Internal command"
-msgstr ""
+msgstr "Interner Befehl"
 
 msgid "InternalViewer"
-msgstr ""
+msgstr "InternalViewer"
 
 msgid "Invert Selection"
-msgstr ""
+msgstr "Auswahl umkehren"
 
 msgid "Invert selection"
-msgstr ""
+msgstr "Auswahl umkehren"
 
 msgid "Inverted"
-msgstr ""
+msgstr "Invertiert"
 
 msgid "Invoke Editor"
-msgstr ""
+msgstr "Editor aufrufen"
 
 msgid "Items"
-msgstr ""
+msgstr "Artikel"
 
 msgid "Keep saving setting modifications for next session"
 msgstr ""
+"Speichern Sie die Einstellungsänderungen weiterhin für die nächs"
+"te Sitzung"
 
 msgid "Keep terminal open"
-msgstr ""
+msgstr "Halten Sie das Terminal geöffnet"
 
 msgid "Keyboard Settings"
-msgstr ""
+msgstr "Tastatureinstellungen"
 
 msgid "Keyboard Shortcuts"
 msgstr "Tastaturkürzel"
 
 msgid "Keyboard Shortcuts Help"
-msgstr ""
+msgstr "Hilfe zu Tastaturkürzeln"
 
 msgid "Keyboard reference"
-msgstr ""
+msgstr "Tastaturreferenz"
 
 msgid "Keyboard shortcuts help"
-msgstr ""
+msgstr "Tastaturkürzel helfen"
 
 msgid "Label:"
-msgstr ""
+msgstr "Etikett:"
 
 #: src/atbcmder/ui/options/page_language.py:44
 #: src/atbcmder/ui/options/page_language.py:14
@@ -2679,55 +2697,55 @@ msgid "Language"
 msgstr "Sprache"
 
 msgid "Language selection"
-msgstr ""
+msgstr "Sprachauswahl"
 
 msgid "Language:"
-msgstr ""
+msgstr "Sprache:"
 
 msgid "Last"
-msgstr ""
+msgstr "Zuletzt"
 
 msgid "Last Accessed:"
-msgstr ""
+msgstr "Letzter Zugriff:"
 
 msgid "Last Difference"
-msgstr ""
+msgstr "Letzter Unterschied"
 
 msgid "Last Modified:"
-msgstr ""
+msgstr "Letzte Änderung:"
 
 msgid "Last Search"
-msgstr ""
+msgstr "Letzte Suche"
 
 msgid "Last access"
-msgstr ""
+msgstr "Letzter Zugriff"
 
 msgid "Layout configuration"
-msgstr ""
+msgstr "Layoutkonfiguration"
 
 msgid "Left Directory: <b>%s</b>"
-msgstr ""
+msgstr "Linkes Verzeichnis: <b>%s</b>"
 
 msgid "Left Open Drives"
-msgstr ""
+msgstr "Offene Laufwerke gelassen"
 
 msgid "Left is newer"
-msgstr ""
+msgstr "Links ist neuer"
 
 msgid "Left margin:"
-msgstr ""
+msgstr "Linker Rand:"
 
 msgid "Left missing"
-msgstr ""
+msgstr "Wird vermisst"
 
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Links: %d Zeilen  |  Rechts: %d Zeilen  |  %d Unterschiede"
 
 msgid "List View Mode"
-msgstr ""
+msgstr "Listenansichtsmodus"
 
 msgid "List view"
-msgstr ""
+msgstr "Listenansicht"
 
 msgid "Load Favorite Tabs"
 msgstr "Gespeicherte Tabs laden"
@@ -2736,38 +2754,38 @@ msgid "Load List File"
 msgstr "Listendatei laden"
 
 msgid "Load Names From File"
-msgstr ""
+msgstr "Namen aus Datei laden"
 
 msgid "Load Selection from Clipboard"
-msgstr ""
+msgstr "Auswahl aus der Zwischenablage laden"
 
 msgid "Load Selection from File"
-msgstr ""
+msgstr "Auswahl aus Datei laden"
 
 msgid "Load Selection from File..."
-msgstr ""
+msgstr "Auswahl aus Datei laden..."
 
 msgid "Load Tab"
-msgstr ""
+msgstr "Registerkarte „Laden“."
 
 msgid "Load Tabs"
 msgstr "Tabs laden"
 
 msgid "Load Tabs from File"
-msgstr ""
+msgstr "Tabs aus Datei laden"
 
 msgid "Load saved tab"
-msgstr ""
+msgstr "Gespeicherte Registerkarte laden"
 
 #: src/atbcmder/ui/main_window.py:1200
 msgid "Load tabs from Favorite Tabs"
 msgstr "Tabs von ☆-Tabs laden"
 
 msgid "LoadSelectionFromFile"
-msgstr ""
+msgstr "LoadSelectionFromFile"
 
 msgid "LoadTabs"
-msgstr ""
+msgstr "LoadTabs"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -2775,13 +2793,13 @@ msgid "Log"
 msgstr "Log"
 
 msgid "Log Command Line Parameters"
-msgstr ""
+msgstr "Befehlszeilenparameter protokollieren"
 
 msgid "Log File"
 msgstr "Log-Datei"
 
 msgid "Log errors"
-msgstr ""
+msgstr "Protokollfehler"
 
 msgid "Log file cleared"
 msgstr "Log-Datei gelöscht"
@@ -2793,110 +2811,110 @@ msgid "Log file does not exist."
 msgstr "Log-Datei existiert nicht."
 
 msgid "Log files"
-msgstr ""
+msgstr "Protokolldateien"
 
 msgid "Log files (*.log);;All files (*)"
-msgstr ""
+msgstr "Protokolldateien (*.log);;Alle Dateien (*)"
 
 msgid "Log information messages"
-msgstr ""
+msgstr "Informationsmeldungen protokollieren"
 
 #: src/atbcmder/ui/options/page_log.py:161
 msgid "Log operations"
 msgstr "Folgende Vorgänge aufzeichnen"
 
 msgid "Log rotation"
-msgstr ""
+msgstr "Protokollrotation"
 
 msgid "Log successful operations"
-msgstr ""
+msgstr "Protokollieren Sie erfolgreiche Vorgänge"
 
 msgid "Log window cleared"
 msgstr "Protokollfenster gelöscht"
 
 msgid "LogCmdLineParameters"
-msgstr ""
+msgstr "LogCmdLineParameters"
 
 msgid "Logging Setup"
-msgstr ""
+msgstr "Protokollierungs-Setup"
 
 msgid "LoggingSetup"
-msgstr ""
+msgstr "LoggingSetup"
 
 msgid "Long datetime format:"
-msgstr ""
+msgstr "Langes Datetime-Format:"
 
 msgid "Main"
-msgstr ""
+msgstr "Hauptsächlich"
 
 msgid "Make Directory"
-msgstr ""
+msgstr "Verzeichnis erstellen"
 
 msgid "Manage Connections..."
 msgstr "Verbindungen verwalten..."
 
 msgid "Manage Network Connections"
-msgstr ""
+msgstr "Netzwerkverbindungen verwalten"
 
 msgid "Map Network Drive"
 msgstr "Netzlaufwerk verbinden"
 
 msgid "Mark"
-msgstr ""
+msgstr "Mark"
 
 msgid "Mark Current Extension"
-msgstr ""
+msgstr "Aktuelle Durchwahl markieren"
 
 msgid "Mark Unmark All"
-msgstr ""
+msgstr "Markieren Sie „Markierung für alle aufheben“."
 
 msgid "Mark all files"
-msgstr ""
+msgstr "Markieren Sie alle Dateien"
 
 msgid "Mark all with same extension"
-msgstr ""
+msgstr "Markieren Sie alle mit derselben Erweiterung"
 
 msgid "Mark all with same name"
-msgstr ""
+msgstr "Markieren Sie alle mit demselben Namen"
 
 msgid "Mark by attributes"
-msgstr ""
+msgstr "Markieren Sie nach Attributen"
 
 msgid "Mark by content"
-msgstr ""
+msgstr "Nach Inhalt markieren"
 
 msgid "Mark by date"
-msgstr ""
+msgstr "Nach Datum markieren"
 
 msgid "Mark by size"
-msgstr ""
+msgstr "Nach Größe markieren"
 
 msgid "Mark group"
-msgstr ""
+msgstr "Gruppe markieren"
 
 msgid "Mark group by pattern"
-msgstr ""
+msgstr "Gruppe nach Muster markieren"
 
 msgid "MarkEverything"
-msgstr ""
+msgstr "Alles markieren"
 
 msgid "MarkExtension check"
-msgstr ""
+msgstr "MarkExtension-Prüfung"
 
 msgid "MarkExtension uncheck"
-msgstr ""
+msgstr "MarkExtension deaktivieren"
 
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "MarkMarkAll minus"
 
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "MarkMarkAll plus"
 
 msgid "MarkMarkGroup"
-msgstr ""
+msgstr "MarkMarkGroup"
 
 msgid "MarkUnMarkAll"
-msgstr ""
+msgstr "MarkUnMarkAll"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -2907,93 +2925,95 @@ msgid "Match Ending"
 msgstr "Ende vergleichen"
 
 msgid "Match Pattern"
-msgstr ""
+msgstr "Übereinstimmungsmuster"
 
 msgid "Match beginning of filename"
-msgstr ""
+msgstr "Übereinstimmung mit dem Anfang des Dateinamens"
 
 msgid "Match ending of filename"
-msgstr ""
+msgstr "Übereinstimmende Endung des Dateinamens"
 
 msgid "Match in Selection"
-msgstr ""
+msgstr "Übereinstimmung in der Auswahl"
 
 msgid "MatchInSelection"
-msgstr ""
+msgstr "MatchInSelection"
 
 msgid "MatchPattern"
-msgstr ""
+msgstr "MatchPattern"
 
 msgid "Max size (0=unlimited):"
-msgstr ""
+msgstr "Maximale Größe (0=unbegrenzt):"
 
 msgid "Max tab name length:"
-msgstr ""
+msgstr "Maximale Länge des Tab-Namens:"
 
 msgid "Max text width:"
-msgstr ""
+msgstr "Maximale Textbreite:"
 
 msgid "Maximize Current Panel"
-msgstr ""
+msgstr "Aktuelles Panel maximieren"
 
 msgid "Maximize Window"
-msgstr ""
+msgstr "Fenster maximieren"
 
 msgid "Maximize panel"
-msgstr ""
+msgstr "Panel maximieren"
 
 msgid "Maximize window"
-msgstr ""
+msgstr "Fenster maximieren"
 
 msgid "Maximum"
-msgstr ""
+msgstr "Maximal"
 
 #: src/atbcmder/ui/options/page_log.py:149
 msgid "Maximum log file count"
 msgstr "Maximale Anzahl Logdateien"
 
 msgid "Maximum log file size:"
-msgstr ""
+msgstr "Maximale Größe der Protokolldatei:"
 
 msgid "Maximum log files to retain (including current):"
 msgstr ""
+"Maximal aufzubewahrende Protokolldateien (einschließlich aktuell"
+"er):"
 
 msgid "Maximum results:"
-msgstr ""
+msgstr "Maximale Ergebnisse:"
 
 msgid "Maximum width"
-msgstr ""
+msgstr "Maximale Breite"
 
 #: src/atbcmder/ui/options/page_toolbar.py:240
 msgid "Menu"
 msgstr "Menü"
 
 msgid "Merge"
-msgstr ""
+msgstr "Zusammenführen"
 
 msgid "Metadata"
-msgstr ""
+msgstr "Metadaten"
 
 msgid "Min size:"
-msgstr ""
+msgstr "Mindestgröße:"
 
 msgid "Minimize Window"
-msgstr ""
+msgstr "Fenster minimieren"
 
 msgid "Minimize window"
-msgstr ""
+msgstr "Fenster minimieren"
 
 msgid "Mixed"
-msgstr ""
+msgstr "Gemischt"
 
 msgid "Model API test failed: %s"
-msgstr ""
+msgstr "Modell-API-Test fehlgeschlagen: %s"
 
 msgid "Model API test succeeded."
-msgstr ""
+msgstr "Modell-API-Test erfolgreich."
 
 msgid "Model:"
-msgstr ""
+msgstr "Modell:"
 
 #: src/atbcmder/core/fs_model.py:67
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -3001,13 +3021,13 @@ msgid "Modified"
 msgstr "Geändert"
 
 msgid "Modified within last:"
-msgstr ""
+msgstr "Zuletzt geändert:"
 
 msgid "Mouse Options"
-msgstr ""
+msgstr "Mausoptionen"
 
 msgid "MouseOptions"
-msgstr ""
+msgstr "Mausoptionen"
 
 #: src/atbcmder/ui/main_window.py:723
 #: src/atbcmder/ui/main_window.py:1419
@@ -3020,25 +3040,25 @@ msgid "Move"
 msgstr "Verschieben"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Nach unten bewegen"
 
 msgid "Move Files"
-msgstr ""
+msgstr "Dateien verschieben"
 
 msgid "Move Tab Left"
-msgstr ""
+msgstr "Tab nach links verschieben"
 
 msgid "Move Tab Right"
-msgstr ""
+msgstr "Tab nach rechts verschieben"
 
 msgid "Move Tab to Other Panel"
-msgstr ""
+msgstr "Tab in anderes Panel verschieben"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Nach oben bewegen"
 
 msgid "Move Without Confirmation"
-msgstr ""
+msgstr "Umzug ohne Bestätigung"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -3046,35 +3066,35 @@ msgid "Move file(s)"
 msgstr "Datei(en) verschieben"
 
 msgid "Move selected %d files?"
-msgstr ""
+msgstr "Ausgewählte %d Dateien verschieben?"
 
 msgid "Move selected %s?"
-msgstr ""
+msgstr "Ausgewähltes %s verschieben?"
 
 msgid "Move selected files"
-msgstr ""
+msgstr "Ausgewählte Dateien verschieben"
 
 msgid "Move tab to left"
-msgstr ""
+msgstr "Tab nach links verschieben"
 
 msgid "Move tab to other panel"
-msgstr ""
+msgstr "Tab in anderes Panel verschieben"
 
 msgid "Move tab to right"
-msgstr ""
+msgstr "Tab nach rechts verschieben"
 
 msgid "Move without confirmation"
-msgstr ""
+msgstr "Ohne Bestätigung verschieben"
 
 #: src/atbcmder/ui/main_window.py:783
 msgid "Multi-&Rename Tool"
 msgstr "Meh&rfaches umbenennen"
 
 msgid "Multi-Rename"
-msgstr ""
+msgstr "Mehrfachumbenennung"
 
 msgid "Multi-Rename Group"
-msgstr ""
+msgstr "Gruppe mit mehreren Umbenennungen"
 
 #: src/atbcmder/ui/multi_rename.py:29
 #: src/atbcmder/ui/multi_rename.py:311
@@ -3082,13 +3102,13 @@ msgid "Multi-Rename Tool"
 msgstr "Mehrfaches Umbenennen"
 
 msgid "Multi-rename tool"
-msgstr ""
+msgstr "Tool zum mehrfachen Umbenennen"
 
 msgid "My Server  (optional — auto-generated if blank)"
-msgstr ""
+msgstr "Mein Server (optional – automatisch generiert, wenn leer)"
 
 msgid "My Server (optional)"
-msgstr ""
+msgstr "Mein Server (optional)"
 
 #: src/atbcmder/ui/main_window.py:1472
 #: src/atbcmder/core/fs_model.py:64
@@ -3102,10 +3122,10 @@ msgid "Name:"
 msgstr "Name:"
 
 msgid "Natural (numeric) sorting"
-msgstr ""
+msgstr "Natürliche (numerische) Sortierung"
 
 msgid "Navigate up"
-msgstr ""
+msgstr "Navigieren Sie nach oben"
 
 msgid "Navigation History"
 msgstr "Navigationsverlauf"
@@ -3115,7 +3135,7 @@ msgid "Network &Disconnect"
 msgstr "Netzwerk &trennen"
 
 msgid "Network Browser"
-msgstr ""
+msgstr "Netzwerkbrowser"
 
 msgid "Network Disconnect"
 msgstr "Netzwerkverbindung trennen"
@@ -3124,10 +3144,10 @@ msgid "Network VFS"
 msgstr "Netzwerk VFS"
 
 msgid "Network connect (general)"
-msgstr ""
+msgstr "Netzwerkverbindung (allgemein)"
 
 msgid "Network disconnect (general)"
-msgstr ""
+msgstr "Netzwerkunterbrechung (allgemein)"
 
 msgid "Network disconnect is not yet implemented."
 msgstr "Netzwerkverbindung trennen ist noch nicht implementiert."
@@ -3142,10 +3162,10 @@ msgid "New"
 msgstr "Neu"
 
 msgid "New Bookmark"
-msgstr ""
+msgstr "Neues Lesezeichen"
 
 msgid "New Directory"
-msgstr ""
+msgstr "Neues Verzeichnis"
 
 #: src/atbcmder/ui/main_window.py:2150
 #: src/atbcmder/ui/main_window.py:2842
@@ -3158,22 +3178,22 @@ msgid "New Name"
 msgstr "Neuer Name"
 
 msgid "New Search"
-msgstr ""
+msgstr "Neue Suche"
 
 msgid "New Search Clear Filters"
-msgstr ""
+msgstr "Neue Suche Filter löschen"
 
 msgid "New files position:"
-msgstr ""
+msgstr "Neue Dateiposition:"
 
 msgid "New tab"
-msgstr ""
+msgstr "Neuer Tab"
 
 msgid "New tab in left panel"
-msgstr ""
+msgstr "Neue Registerkarte im linken Bereich"
 
 msgid "New tab in right panel"
-msgstr ""
+msgstr "Neue Registerkarte im rechten Bereich"
 
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:355
@@ -3181,40 +3201,40 @@ msgid "Next"
 msgstr "Nächstes"
 
 msgid "Next 1MB ⏩"
-msgstr ""
+msgstr "Weiter 1 MB ⏩"
 
 msgid "Next Difference"
-msgstr ""
+msgstr "Nächster Unterschied"
 
 msgid "Next Page"
-msgstr ""
+msgstr "Nächste Seite"
 
 msgid "Next in History"
-msgstr ""
+msgstr "Als nächstes in der Geschichte"
 
 msgid "Next tab"
-msgstr ""
+msgstr "Nächste Registerkarte"
 
 msgid "Next tab (Ctrl)"
-msgstr ""
+msgstr "Nächster Tab (Strg)"
 
 msgid "Next →"
 msgstr "Weiter →"
 
 msgid "NextField"
-msgstr ""
+msgstr "NextField"
 
 msgid "NextSelected"
-msgstr ""
+msgstr "NextSelected"
 
 msgid "NextView"
-msgstr ""
+msgstr "NextView"
 
 msgid "No Semantic Command history"
-msgstr ""
+msgstr "Kein semantischer Befehlsverlauf"
 
 msgid "No Sorting"
-msgstr ""
+msgstr "Keine Sortierung"
 
 msgid "No VFS plugins available"
 msgstr "Keine VFS-Plugins verfügbar"
@@ -3223,7 +3243,7 @@ msgid "No active search dialogs."
 msgstr "Keine aktiven Suchdialoge."
 
 msgid "No change"
-msgstr ""
+msgstr "Keine Änderung"
 
 msgid "No differences"
 msgstr "Keine Unterschiede"
@@ -3235,13 +3255,13 @@ msgid "No directories to calculate"
 msgstr "Keine Verzeichnisse zu berechnen"
 
 msgid "No filter is active"
-msgstr ""
+msgstr "Es ist kein Filter aktiv"
 
 msgid "No matching split parts found."
-msgstr ""
+msgstr "Keine passenden geteilten Teile gefunden."
 
 msgid "No results found."
-msgstr ""
+msgstr "Keine Ergebnisse gefunden."
 
 msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
 msgstr ""
@@ -3249,37 +3269,37 @@ msgstr ""
 "abs > Gespeicherte Tabs speichern."
 
 msgid "No sorting"
-msgstr ""
+msgstr "Keine Sortierung"
 
 msgid "No track selected"
-msgstr ""
+msgstr "Kein Titel ausgewählt"
 
 msgid "NoFilter"
-msgstr ""
+msgstr "Kein Filter"
 
 msgid "Normal (Deflated)"
-msgstr ""
+msgstr "Normal (deflationiert)"
 
 msgid "Not Available"
-msgstr ""
+msgstr "Nicht verfügbar"
 
 msgid "Numlock"
-msgstr ""
+msgstr "Numlock"
 
 msgid "OK"
-msgstr ""
+msgstr "Okay"
 
 msgid "Occupied Space"
-msgstr ""
+msgstr "Besetzter Raum"
 
 msgid "Octal Mode:"
-msgstr ""
+msgstr "Oktalmodus:"
 
 msgid "Offset: 0"
-msgstr ""
+msgstr "Versatz: 0"
 
 msgid "Old Name"
-msgstr ""
+msgstr "Alter Name"
 
 #: src/atbcmder/ui/main_window.py:1386
 #: src/atbcmder/ui/options/page_hotkeys.py:220
@@ -3291,49 +3311,49 @@ msgid "Open &Folder in a New Tab"
 msgstr "Verzeichnis in neue&m Tab öffnen"
 
 msgid "Open Archive"
-msgstr ""
+msgstr "Archiv öffnen"
 
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Öffnen Sie die Prüfsummendatei"
 
 msgid "Open Drive Selection"
-msgstr ""
+msgstr "Öffnen Sie die Laufwerksauswahl"
 
 msgid "Open File in Left Panel"
-msgstr ""
+msgstr "Öffnen Sie die Datei im linken Bereich"
 
 msgid "Open File in Right Panel"
-msgstr ""
+msgstr "Öffnen Sie die Datei im rechten Bereich"
 
 msgid "Open File/Directory"
-msgstr ""
+msgstr "Datei/Verzeichnis öffnen"
 
 msgid "Open Internal Viewer"
-msgstr ""
+msgstr "Öffnen Sie den internen Viewer"
 
 msgid "Open New Tab"
-msgstr ""
+msgstr "Neuen Tab öffnen"
 
 msgid "Open New Tab in Left Panel"
-msgstr ""
+msgstr "Öffnen Sie einen neuen Tab im linken Bereich"
 
 msgid "Open New Tab in Right Panel"
-msgstr ""
+msgstr "Öffnen Sie einen neuen Tab im rechten Bereich"
 
 msgid "Open Options Dialog"
-msgstr ""
+msgstr "Öffnen Sie den Optionsdialog"
 
 msgid "Open Path from History"
-msgstr ""
+msgstr "Offener Pfad aus der Geschichte"
 
 msgid "Open Preferences"
-msgstr ""
+msgstr "Öffnen Sie die Einstellungen"
 
 msgid "Open Tab Barrier"
-msgstr ""
+msgstr "Tab-Barriere öffnen"
 
 msgid "Open Terminal Window"
-msgstr ""
+msgstr "Öffnen Sie das Terminalfenster"
 
 msgid "Open Toolbar File"
 msgstr "Leistendatei öffnen"
@@ -3343,68 +3363,68 @@ msgid "Open With"
 msgstr "Öffnen mit"
 
 msgid "Open drive"
-msgstr ""
+msgstr "Laufwerk öffnen"
 
 msgid "Open file/folder"
-msgstr ""
+msgstr "Datei/Ordner öffnen"
 
 msgid "Open in left panel"
-msgstr ""
+msgstr "Im linken Bereich öffnen"
 
 msgid "Open in right panel"
-msgstr ""
+msgstr "Im rechten Bereich öffnen"
 
 msgid "Open path from history"
-msgstr ""
+msgstr "Offener Weg aus der Geschichte"
 
 msgid "Open tab"
-msgstr ""
+msgstr "Tab öffnen"
 
 msgid "Open tab barrier"
-msgstr ""
+msgstr "Tab-Barriere öffnen"
 
 msgid "Open with Associated Application"
-msgstr ""
+msgstr "Mit zugehöriger Anwendung öffnen"
 
 msgid "Open with associated program"
-msgstr ""
+msgstr "Mit zugehörigem Programm öffnen"
 
 msgid "Operation"
-msgstr ""
+msgstr "Betrieb"
 
 msgid "Operation Failed"
-msgstr ""
+msgstr "Vorgang fehlgeschlagen"
 
 msgid "Operation failed."
-msgstr ""
+msgstr "Der Vorgang ist fehlgeschlagen."
 
 #: src/atbcmder/ui/options/page_log.py:170
 msgid "Operation status"
 msgstr "Status der Vorgänge"
 
 msgid "Operation stopped by user."
-msgstr ""
+msgstr "Der Vorgang wurde vom Benutzer gestoppt."
 
 msgid "Operation stopped."
-msgstr ""
+msgstr "Der Vorgang wurde gestoppt."
 
 msgid "Operations"
-msgstr ""
+msgstr "Operationen"
 
 msgid "Operations & Confirmations"
-msgstr ""
+msgstr "Operationen und Bestätigungen"
 
 msgid "Operations Viewer"
 msgstr "Operations-Viewer"
 
 msgid "OperationsConfig"
-msgstr ""
+msgstr "OperationsConfig"
 
 msgid "OperationsPanel"
-msgstr ""
+msgstr "OperationsPanel"
 
 msgid "Optional (ZIP only)"
-msgstr ""
+msgstr "Optional (nur ZIP)"
 
 #: src/atbcmder/ui/copy_dialog.py:99
 #: src/atbcmder/ui/copy_dialog.py:134
@@ -3416,37 +3436,37 @@ msgid "Options"
 msgstr "Optionen"
 
 msgid "OptionsDirectory SortCheck"
-msgstr ""
+msgstr "OptionsDirectory SortCheck"
 
 msgid "OptionsFileHotlist"
-msgstr ""
+msgstr "OptionsFileHotlist"
 
 msgid "OptionsIgnoreList"
-msgstr ""
+msgstr "OptionsIgnoreList"
 
 msgid "OptionsLeftPanel"
-msgstr ""
+msgstr "OptionsLeftPanel"
 
 msgid "OptionsMisc"
-msgstr ""
+msgstr "OptionenVerschiedenes"
 
 msgid "OptionsPanel"
-msgstr ""
+msgstr "OptionsPanel"
 
 msgid "OptionsPreview"
-msgstr ""
+msgstr "OptionenVorschau"
 
 msgid "OptionsRightPanel"
-msgstr ""
+msgstr "OptionsRightPanel"
 
 msgid "OptionsTabs"
-msgstr ""
+msgstr "OptionsTabs"
 
 msgid "OptionsTree"
-msgstr ""
+msgstr "OptionsTree"
 
 msgid "OptionsView"
-msgstr ""
+msgstr "OptionsView"
 
 #: src/atbcmder/ui/options/page_hotlist.py:75
 msgid "Other options"
@@ -3462,19 +3482,19 @@ msgid "Others"
 msgstr "Sonstiges"
 
 msgid "Output Destination:"
-msgstr ""
+msgstr "Ausgabeziel:"
 
 msgid "Overwrite"
-msgstr ""
+msgstr "Überschreiben"
 
 msgid "Overwrite All"
-msgstr ""
+msgstr "Alles überschreiben"
 
 msgid "Overwrite older"
-msgstr ""
+msgstr "Ältere überschreiben"
 
 msgid "Overwrite on extract by default"
-msgstr ""
+msgstr "Beim Extrahieren standardmäßig überschreiben"
 
 #: src/atbcmder/ui/properties_dlg.py:84
 #: src/atbcmder/ui/properties_dlg.py:225
@@ -3484,7 +3504,7 @@ msgid "Owner"
 msgstr "Besitzer"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
@@ -3492,27 +3512,27 @@ msgid "Pack Files"
 msgstr "Dateien packen"
 
 msgid "Pack Files into Archive"
-msgstr ""
+msgstr "Packen Sie Dateien ins Archiv"
 
 msgid "Pack files into archive"
-msgstr ""
+msgstr "Packen Sie Dateien ins Archiv"
 
 #: src/atbcmder/ui/main_window.py:1408
 msgid "Pack here..."
 msgstr "Archiv hier erstellen …"
 
 msgid "Pack/Unpack"
-msgstr ""
+msgstr "Ein-/Auspacken"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
 msgstr "Packer"
 
 msgid "Packer configuration"
-msgstr ""
+msgstr "Packer-Konfiguration"
 
 msgid "Packing files..."
-msgstr ""
+msgstr "Dateien packen..."
 
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
@@ -3533,10 +3553,10 @@ msgid "Paste"
 msgstr "Einfügen"
 
 msgid "Paste From Clipboard"
-msgstr ""
+msgstr "Aus der Zwischenablage einfügen"
 
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "Aus der Zwischenablage einfügen"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/ui/options/page_plugins.py:90
@@ -3545,112 +3565,112 @@ msgid "Path"
 msgstr "Pfad"
 
 msgid "Path relative to:"
-msgstr ""
+msgstr "Pfad relativ zu:"
 
 #: src/atbcmder/ui/options/page_hotlist.py:69
 msgid "Path:"
 msgstr "Pfad:"
 
 msgid "Pause"
-msgstr ""
+msgstr "Pause"
 
 msgid "Pause Copy Operation"
-msgstr ""
+msgstr "Kopiervorgang unterbrechen"
 
 msgid "PauseCopy"
-msgstr ""
+msgstr "PauseKopieren"
 
 msgid "Paused."
-msgstr ""
+msgstr "Angehalten."
 
 msgid "Permissions"
-msgstr ""
+msgstr "Berechtigungen"
 
 msgid "Permissions (UNIX)"
-msgstr ""
+msgstr "Berechtigungen (UNIX)"
 
 msgid "Play"
-msgstr ""
+msgstr "Spielen"
 
 msgid "Play Wave File"
-msgstr ""
+msgstr "Wave-Datei abspielen"
 
 msgid "Please select files to rename first."
-msgstr ""
+msgstr "Bitte wählen Sie zuerst die umzubenennenden Dateien aus."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
 msgstr "Plugins"
 
 msgid "Plugins configuration"
-msgstr ""
+msgstr "Plugins-Konfiguration"
 
 msgid "Port:"
-msgstr ""
+msgstr "Hafen:"
 
 msgid "Preferences"
-msgstr ""
+msgstr "Präferenzen"
 
 msgid "Preferences..."
-msgstr ""
+msgstr "Präferenzen..."
 
 msgid "Presentations"
-msgstr ""
+msgstr "Präsentationen"
 
 msgid "Prev"
 msgstr "Zurück"
 
 msgid "PrevField"
-msgstr ""
+msgstr "VorherigesFeld"
 
 msgid "PrevView"
-msgstr ""
+msgstr "VorherigeAnsicht"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
 msgstr "Vorschau"
 
 msgid "Preview Contents:"
-msgstr ""
+msgstr "Vorschauinhalt:"
 
 msgid "Previous Difference"
-msgstr ""
+msgstr "Vorheriger Unterschied"
 
 msgid "Previous Page"
-msgstr ""
+msgstr "Vorherige Seite"
 
 msgid "Previous in History"
-msgstr ""
+msgstr "Zurück in der Geschichte"
 
 msgid "Previous tab"
-msgstr ""
+msgstr "Vorheriger Tab"
 
 msgid "Previous tab (Ctrl)"
-msgstr ""
+msgstr "Vorheriger Tab (Strg)"
 
 msgid "Primary Shortcut"
-msgstr ""
+msgstr "Primäre Verknüpfung"
 
 msgid "Primary Shortcut:"
-msgstr ""
+msgstr "Primäre Verknüpfung:"
 
 msgid "Print File"
-msgstr ""
+msgstr "Datei drucken"
 
 msgid "Printer"
-msgstr ""
+msgstr "Drucker"
 
 msgid "Priority"
-msgstr ""
+msgstr "Priorität"
 
 msgid "Processing: %s"
-msgstr ""
+msgstr "Verarbeitung: %s"
 
 msgid "Program path:"
-msgstr ""
+msgstr "Programmpfad:"
 
 msgid "Programs"
-msgstr ""
+msgstr "Programme"
 
 #: src/atbcmder/ui/main_window.py:1458
 #: src/atbcmder/ui/main_window.py:1515
@@ -3660,87 +3680,87 @@ msgid "Properties"
 msgstr "Eigenschaften"
 
 msgid "Properties - %s"
-msgstr ""
+msgstr "Eigenschaften – %s"
 
 msgid "Properties / attributes"
-msgstr ""
+msgstr "Eigenschaften / Attribute"
 
 msgid "Protocol:"
-msgstr ""
+msgstr "Protokoll:"
 
 msgid "Provider:"
-msgstr ""
+msgstr "Anbieter:"
 
 msgid "PySide6.QtPdf is not available in this environment."
-msgstr ""
+msgstr "PySide6.QtPdf ist in dieser Umgebung nicht verfügbar."
 
 msgid "Queue #%d"
-msgstr ""
+msgstr "Warteschlange #%d"
 
 msgid "Queue #1"
-msgstr ""
+msgstr "Warteschlange Nr. 1"
 
 msgid "Queue #2"
-msgstr ""
+msgstr "Warteschlange Nr. 2"
 
 msgid "Queue #3"
-msgstr ""
+msgstr "Warteschlange Nr. 3"
 
 msgid "Quick Connect to FTP"
-msgstr ""
+msgstr "Schnelle Verbindung zu FTP"
 
 msgid "Quick FTP connect"
-msgstr ""
+msgstr "Schnelle FTP-Verbindung"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Quick Filter"
 msgstr "Schneller Filter"
 
 msgid "Quick Filter: Check All"
-msgstr ""
+msgstr "Schnellfilter: Alle markieren"
 
 msgid "Quick Filter: Uncheck All"
-msgstr ""
+msgstr "Schnellfilter: Alle deaktivieren"
 
 msgid "Quick Options Menu"
-msgstr ""
+msgstr "Schnelloptionen-Menü"
 
 msgid "Quick Search"
-msgstr ""
+msgstr "Schnellsuche"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:19
 msgid "Quick Search/Filter"
 msgstr "Schnelle Suche/Filter"
 
 msgid "Quick Search: Check All"
-msgstr ""
+msgstr "Schnellsuche: Alle markieren"
 
 msgid "Quick Search: Uncheck All"
-msgstr ""
+msgstr "Schnellsuche: Deaktivieren Sie „Alle“."
 
 msgid "Quick filter"
-msgstr ""
+msgstr "Schnellfilter"
 
 msgid "Quick options"
-msgstr ""
+msgstr "Schnelle Optionen"
 
 msgid "Quick search"
-msgstr ""
+msgstr "Schnellsuche"
 
 msgid "Quick view (preview)"
-msgstr ""
+msgstr "Schnellansicht (Vorschau)"
 
 msgid "QuickFilter checkAll"
-msgstr ""
+msgstr "QuickFilter checkAll"
 
 msgid "QuickFilter uncheckAll"
-msgstr ""
+msgstr "QuickFilter uncheckAll"
 
 msgid "QuickSearch checkAll"
-msgstr ""
+msgstr "QuickSearch checkAll"
 
 msgid "QuickSearch uncheckAll"
-msgstr ""
+msgstr "QuickSearch alle Häkchen entfernen"
 
 #: src/atbcmder/ui/main_window.py:1104
 msgid "Re&verse Order"
@@ -3762,13 +3782,13 @@ msgid "Ready"
 msgstr "Bereit"
 
 msgid "Ready."
-msgstr ""
+msgstr "Bereit."
 
 msgid "Reason"
-msgstr ""
+msgstr "Grund"
 
 msgid "Redo Last Action"
-msgstr ""
+msgstr "Letzte Aktion wiederholen"
 
 #: src/atbcmder/ui/main_window.py:1465
 #: src/atbcmder/ui/options/page_hotkeys.py:279
@@ -3776,59 +3796,59 @@ msgid "Refresh"
 msgstr "Aktualisieren"
 
 msgid "Refresh Active Panel"
-msgstr ""
+msgstr "Aktives Panel aktualisieren"
 
 msgid "Refresh Directory Hotlist"
-msgstr ""
+msgstr "Verzeichnis-Hotlist aktualisieren"
 
 msgid "Refresh Network Drive"
-msgstr ""
+msgstr "Netzlaufwerk aktualisieren"
 
 msgid "Refresh Tree List"
-msgstr ""
+msgstr "Baumliste aktualisieren"
 
 msgid "Refresh Without Clearing Selection"
-msgstr ""
+msgstr "Aktualisieren, ohne die Auswahl zu löschen"
 
 msgid "Refresh network connections"
-msgstr ""
+msgstr "Netzwerkverbindungen aktualisieren"
 
 msgid "Refresh panel"
-msgstr ""
+msgstr "Bedienfeld aktualisieren"
 
 msgid "RefreshNoClear"
-msgstr ""
+msgstr "AktualisierenNeinKlar"
 
 msgid "Relative"
-msgstr ""
+msgstr "Relativ"
 
 msgid "Relative Path"
-msgstr ""
+msgstr "Relativer Pfad"
 
 msgid "Reload"
-msgstr ""
+msgstr "Neu laden"
 
 #: src/atbcmder/ui/main_window.py:1222
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Zuletzt geladenen ☆-Tab erneut laden"
 
 msgid "Remember password"
-msgstr ""
+msgstr "Passwort merken"
 
 msgid "Remember password (stored in system keychain)"
-msgstr ""
+msgstr "Passwort merken (im System-Schlüsselbund gespeichert)"
 
 msgid "Remote Path:"
-msgstr ""
+msgstr "Remote-Pfad:"
 
 msgid "Remove"
-msgstr ""
+msgstr "Entfernen"
 
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr ""
+msgstr "Entfernen Sie irrelevante Hotlist-Einträge"
 
 msgid "Remove irrelevant dir hotlist"
-msgstr ""
+msgstr "Entfernen Sie irrelevante Verzeichnis-Hotlists"
 
 #: src/atbcmder/ui/main_window.py:739
 #: src/atbcmder/ui/main_window.py:744
@@ -3840,138 +3860,138 @@ msgid "Rename"
 msgstr "Umbenennen"
 
 msgid "Rename '%s' to:"
-msgstr ""
+msgstr "Benennen Sie „%s“ um in:"
 
 msgid "Rename Errors"
-msgstr ""
+msgstr "Fehler umbenennen"
 
 msgid "Rename File"
-msgstr ""
+msgstr "Datei umbenennen"
 
 msgid "Rename File In-Place"
-msgstr ""
+msgstr "Datei direkt umbenennen"
 
 #: src/atbcmder/ui/main_window.py:1910
 msgid "Rename Tab"
 msgstr "Tab umbenennen"
 
 msgid "Rename Templates"
-msgstr ""
+msgstr "Vorlagen umbenennen"
 
 msgid "Rename copied"
-msgstr ""
+msgstr "Kopiert umbenennen"
 
 msgid "Rename selected file"
-msgstr ""
+msgstr "Ausgewählte Datei umbenennen"
 
 msgid "RenameNoDialog"
-msgstr ""
+msgstr "RenameNoDialog"
 
 msgid "Repeat password when packing"
-msgstr ""
+msgstr "Beim Packen Passwort wiederholen"
 
 msgid "Replace with:"
-msgstr ""
+msgstr "Ersetzen durch:"
 
 #: src/atbcmder/ui/main_window.py:1217
 msgid "Resave on the last Favorite Tabs loaded"
 msgstr "Erneut in zuletzt geladenem ☆-Tab speichern"
 
 msgid "Reserve space"
-msgstr ""
+msgstr "Platz reservieren"
 
 msgid "Reset All"
-msgstr ""
+msgstr "Alles zurücksetzen"
 
 msgid "Reset Defaults"
-msgstr ""
+msgstr "Standardeinstellungen zurücksetzen"
 
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Zoom zurücksetzen"
 
 msgid "Restore Backup"
-msgstr ""
+msgstr "Sicherung wiederherstellen"
 
 msgid "Restore Default Toolbar"
-msgstr ""
+msgstr "Standardsymbolleiste wiederherstellen"
 
 msgid "Restore Default UI Font"
-msgstr ""
+msgstr "Standard-UI-Schriftart wiederherstellen"
 
 msgid "Restore Previous Selection"
-msgstr ""
+msgstr "Vorherige Auswahl wiederherstellen"
 
 msgid "Restore Selection"
-msgstr ""
+msgstr "Auswahl wiederherstellen"
 
 msgid "Restore Tabs"
-msgstr ""
+msgstr "Tabs wiederherstellen"
 
 msgid "Restore Window"
-msgstr ""
+msgstr "Fenster wiederherstellen"
 
 msgid "Restore default sorting"
-msgstr ""
+msgstr "Standardsortierung wiederherstellen"
 
 msgid "Restore window"
-msgstr ""
+msgstr "Fenster wiederherstellen"
 
 msgid "RestoreSelection"
-msgstr ""
+msgstr "Auswahl wiederherstellen"
 
 msgid "RestoreTabs"
-msgstr ""
+msgstr "Tabs wiederherstellen"
 
 msgid "Resume"
-msgstr ""
+msgstr "Lebenslauf"
 
 msgid "Resuming... Please wait."
-msgstr ""
+msgstr "Fortsetzung... Bitte warten."
 
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Bestehenden Tab wiederverwenden, wenn möglich"
 
 msgid "Reverse Sort Order"
-msgstr ""
+msgstr "Sortierreihenfolge umkehren"
 
 msgid "Reverse Sorting Order"
-msgstr ""
+msgstr "Sortierreihenfolge umkehren"
 
 msgid "Reverse sort order"
-msgstr ""
+msgstr "Sortierreihenfolge umkehren"
 
 msgid "ReverseOrder"
-msgstr ""
+msgstr "ReverseOrder"
 
 msgid "Right Directory: <b>%s</b>"
-msgstr ""
+msgstr "Richtiges Verzeichnis: <b>%s</b>"
 
 msgid "Right Open Drives"
-msgstr ""
+msgstr "Rechte Laufwerke öffnen"
 
 msgid "Right is newer"
-msgstr ""
+msgstr "Rechts ist neuer"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
 msgstr "Rechter Rand:"
 
 msgid "Right missing"
-msgstr ""
+msgstr "Richtig fehlt"
 
 #: src/atbcmder/ui/main_window.py:969
 msgid "Run &Terminal"
 msgstr "Terminalemulation öffnen"
 
 msgid "Run Lua script"
-msgstr ""
+msgstr "Führen Sie das Lua-Skript aus"
 
 msgid "Run Script"
-msgstr ""
+msgstr "Skript ausführen"
 
 msgid "Run Terminal"
-msgstr ""
+msgstr "Führen Sie das Terminal aus"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -3979,7 +3999,7 @@ msgid "Run in terminal"
 msgstr "In der Terminalemulation ausführen"
 
 msgid "Runtime properties"
-msgstr ""
+msgstr "Laufzeiteigenschaften"
 
 msgid "SMB VFS"
 msgstr "SMB VFS"
@@ -3990,60 +4010,60 @@ msgid "Save"
 msgstr "Speichern"
 
 msgid "Save All Tabs"
-msgstr ""
+msgstr "Alle Registerkarten speichern"
 
 msgid "Save Archive"
-msgstr ""
+msgstr "Archiv speichern"
 
 msgid "Save Checksums"
-msgstr ""
+msgstr "Prüfsummen speichern"
 
 msgid "Save Command Line History"
-msgstr ""
+msgstr "Befehlszeilenverlauf speichern"
 
 msgid "Save Connection"
-msgstr ""
+msgstr "Verbindung speichern"
 
 msgid "Save Current Selection"
-msgstr ""
+msgstr "Aktuelle Auswahl speichern"
 
 msgid "Save Favorite Tabs"
 msgstr "Gespeicherte Tabs speichern"
 
 msgid "Save File Position"
-msgstr ""
+msgstr "Dateiposition speichern"
 
 #: src/atbcmder/ui/main_window.py:1255
 msgid "Save Position"
 msgstr "Position und Größe von DC merken"
 
 msgid "Save Selection"
-msgstr ""
+msgstr "Auswahl speichern"
 
 msgid "Save Selection State"
-msgstr ""
+msgstr "Auswahlstatus speichern"
 
 msgid "Save Selection to File"
-msgstr ""
+msgstr "Auswahl in Datei speichern"
 
 msgid "Save Selection to File..."
-msgstr ""
+msgstr "Auswahl in Datei speichern..."
 
 #: src/atbcmder/ui/main_window.py:1260
 msgid "Save Settings"
 msgstr "Einstellungen speichern"
 
 msgid "Save Tab"
-msgstr ""
+msgstr "Tab speichern"
 
 msgid "Save Tabs"
 msgstr "Tabs speichern"
 
 msgid "Save and connect to this server"
-msgstr ""
+msgstr "Speichern Sie und stellen Sie eine Verbindung zu diesem Server her"
 
 msgid "Save changes to this connection"
-msgstr ""
+msgstr "Änderungen an dieser Verbindung speichern"
 
 #: src/atbcmder/ui/main_window.py:1195
 #: src/atbcmder/ui/main_window.py:1212
@@ -4051,49 +4071,49 @@ msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Aktuelle Tabs als neuen ☆-Tab speichern"
 
 msgid "Save tab"
-msgstr ""
+msgstr "Registerkarte „Speichern“."
 
 msgid "Save these options as default"
-msgstr ""
+msgstr "Speichern Sie diese Optionen als Standard"
 
 msgid "Save to File"
-msgstr ""
+msgstr "In Datei speichern"
 
 msgid "SaveCommandLine"
-msgstr ""
+msgstr "SaveCommandLine"
 
 msgid "SaveFilePosition"
-msgstr ""
+msgstr "SaveFilePosition"
 
 msgid "SaveSelection"
-msgstr ""
+msgstr "Auswahl speichern"
 
 msgid "SaveSelectionToFile"
-msgstr ""
+msgstr "SaveSelectionToFile"
 
 msgid "SaveTabs"
-msgstr ""
+msgstr "Tabs speichern"
 
 msgid "Saved"
-msgstr ""
+msgstr "Gespeichert"
 
 msgid "Saved Connections"
-msgstr ""
+msgstr "Gespeicherte Verbindungen"
 
 msgid "Saved tab sets:\n\n"
 msgstr "Gespeicherte Tab-Gruppen:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
-msgstr ""
+msgstr "Scannt... %d Verzeichnisse, %d Dateien"
 
 msgid "Scanning: %s"
-msgstr ""
+msgstr "Scannen: %s"
 
 msgid "Script Manager"
-msgstr ""
+msgstr "Skriptmanager"
 
 msgid "Script manager"
-msgstr ""
+msgstr "Skriptmanager"
 
 #: src/atbcmder/ui/viewer.py:103
 #: src/atbcmder/ui/editor.py:116
@@ -4113,87 +4133,87 @@ msgstr ""
 "ügbar."
 
 msgid "Search finished. %d %s found."
-msgstr ""
+msgstr "Suche beendet. %d %s gefunden."
 
 msgid "Search for Files"
-msgstr ""
+msgstr "Nach Dateien suchen"
 
 msgid "Search for files"
-msgstr ""
+msgstr "Nach Dateien suchen"
 
 msgid "Search for text:"
-msgstr ""
+msgstr "Nach Text suchen:"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:89
 msgid "Search for these items"
 msgstr "Suche nach diesen Elementen"
 
 msgid "Search in Files"
-msgstr ""
+msgstr "In Dateien suchen"
 
 msgid "Search in Next Item"
-msgstr ""
+msgstr "Suchen Sie im nächsten Element"
 
 msgid "Search in Previous Item"
-msgstr ""
+msgstr "Im vorherigen Element suchen"
 
 msgid "Search in directory:"
-msgstr ""
+msgstr "Suche im Verzeichnis:"
 
 msgid "Search in files"
-msgstr ""
+msgstr "In Dateien suchen"
 
 msgid "Search results"
-msgstr ""
+msgstr "Suchergebnisse"
 
 msgid "Search stopped. %d %s found."
-msgstr ""
+msgstr "Die Suche wurde gestoppt. %d %s gefunden."
 
 msgid "Search..."
-msgstr ""
+msgstr "Suchen..."
 
 msgid "Search:"
-msgstr ""
+msgstr "Suche:"
 
 msgid "SearchInNext"
-msgstr ""
+msgstr "SearchInNext"
 
 msgid "SearchInPrev"
-msgstr ""
+msgstr "SearchInPrev"
 
 msgid "Searching with Spotlight..."
-msgstr ""
+msgstr "Suche mit Spotlight..."
 
 msgid "Secondary Shortcut"
-msgstr ""
+msgstr "Sekundäre Verknüpfung"
 
 msgid "Secondary Shortcut:"
-msgstr ""
+msgstr "Sekundäre Verknüpfung:"
 
 msgid "Secure Delete (Wipe) Files"
-msgstr ""
+msgstr "Sicheres Löschen (Löschen) von Dateien"
 
 msgid "Secure Delete (Wipe)..."
-msgstr ""
+msgstr "Sicheres Löschen (Löschen)..."
 
 msgid "Securely delete (wipe)"
-msgstr ""
+msgstr "Sicher löschen (löschen)"
 
 #: src/atbcmder/ui/main_window.py:838
 msgid "Select All"
 msgstr "Alle wählen"
 
 msgid "Select All (Plus)"
-msgstr ""
+msgstr "Alle auswählen (Plus)"
 
 msgid "Select All Files"
-msgstr ""
+msgstr "Wählen Sie „Alle Dateien“ aus"
 
 msgid "Select All with Current Extension"
-msgstr ""
+msgstr "Wählen Sie „Alle mit aktueller Durchwahl“ aus"
 
 msgid "Select All with Current Name"
-msgstr ""
+msgstr "Wählen Sie „Alle mit aktuellem Namen“ aus"
 
 msgid "Select All with Same &Name"
 msgstr "Alle mit gleichem &Namen markieren"
@@ -4202,49 +4222,49 @@ msgid "Select All with Same Name and E&xtension"
 msgstr "Alle mit gleichem Namen und &Erweiterung markieren"
 
 msgid "Select Application"
-msgstr ""
+msgstr "Wählen Sie Anwendung"
 
 msgid "Select Archive"
-msgstr ""
+msgstr "Wählen Sie Archiv"
 
 msgid "Select Combined Destination"
-msgstr ""
+msgstr "Wählen Sie „Kombiniertes Ziel“ aus"
 
 msgid "Select Destination Directory"
-msgstr ""
+msgstr "Wählen Sie Zielverzeichnis"
 
 msgid "Select Directory"
-msgstr ""
+msgstr "Wählen Sie Verzeichnis aus"
 
 msgid "Select Everything"
-msgstr ""
+msgstr "Wählen Sie Alles aus"
 
 msgid "Select Group"
-msgstr ""
+msgstr "Wählen Sie Gruppe aus"
 
 msgid "Select Group (Wildcard)..."
-msgstr ""
+msgstr "Gruppe auswählen (Platzhalter)..."
 
 msgid "Select Group by Pattern"
-msgstr ""
+msgstr "Wählen Sie „Nach Muster gruppieren“."
 
 msgid "Select Icon"
-msgstr ""
+msgstr "Wählen Sie Symbol"
 
 msgid "Select Input File"
-msgstr ""
+msgstr "Wählen Sie Eingabedatei"
 
 msgid "Select Matching Extension"
-msgstr ""
+msgstr "Wählen Sie „Passende Erweiterung“ aus"
 
 msgid "Select Output Directory"
-msgstr ""
+msgstr "Wählen Sie Ausgabeverzeichnis"
 
 msgid "Select Pattern"
-msgstr ""
+msgstr "Wählen Sie Muster"
 
 msgid "Select Search Start Directory"
-msgstr ""
+msgstr "Wählen Sie „Startverzeichnis durchsuchen“."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:306
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4252,194 +4272,196 @@ msgid "Select all"
 msgstr "Alle wählen"
 
 msgid "Select by Attributes"
-msgstr ""
+msgstr "Nach Attributen auswählen"
 
 msgid "Select by Content"
-msgstr ""
+msgstr "Nach Inhalt auswählen"
 
 msgid "Select by Date"
-msgstr ""
+msgstr "Nach Datum auswählen"
 
 msgid "Select by Extension (Check)"
-msgstr ""
+msgstr "Nach Erweiterung auswählen (Ankreuzen)"
 
 msgid "Select by Extension (Uncheck)"
-msgstr ""
+msgstr "Nach Erweiterung auswählen (Deaktivieren)"
 
 msgid "Select by Size"
-msgstr ""
+msgstr "Nach Größe auswählen"
 
 msgid "Select destination"
-msgstr ""
+msgstr "Ziel auswählen"
 
 msgid "Select executable"
-msgstr ""
+msgstr "Wählen Sie die ausführbare Datei aus"
 
 msgid "Select log file"
-msgstr ""
+msgstr "Protokolldatei auswählen"
 
 msgid "Select or deselect file"
-msgstr ""
+msgstr "Datei auswählen oder abwählen"
 
 msgid "Select program"
-msgstr ""
+msgstr "Programm auswählen"
 
 msgid "Select tab set:"
 msgstr "Tab-Gruppe auswählen:"
 
 msgid "SelectSave"
-msgstr ""
+msgstr "Wählen Sie Speichern"
 
 msgid "Selected"
-msgstr ""
+msgstr "Ausgewählt"
 
 msgid "Selected %d visible items"
-msgstr ""
+msgstr "%d sichtbare Elemente ausgewählt"
 
 msgid "Selected items"
-msgstr ""
+msgstr "Ausgewählte Artikel"
 
 msgid "Selection cleared"
-msgstr ""
+msgstr "Auswahl gelöscht"
 
 msgid "Selection inverted"
-msgstr ""
+msgstr "Auswahl invertiert"
 
 msgid "Semantic Command Help"
-msgstr ""
+msgstr "Semantische Befehlshilfe"
 
 msgid "Semantic Command History"
-msgstr ""
+msgstr "Semantische Befehlsgeschichte"
 
 msgid "Semantic Filter"
-msgstr ""
+msgstr "Semantischer Filter"
 
 msgid "Semantic Filter cancelled after navigation"
-msgstr ""
+msgstr "Semantischer Filter nach der Navigation abgebrochen"
 
 msgid "Semantic Filter closed"
-msgstr ""
+msgstr "Semantischer Filter geschlossen"
 
 msgid "Semantic Filter is disabled in Preferences"
-msgstr ""
+msgstr "Der semantische Filter ist in den Einstellungen deaktiviert"
 
 msgid "Semantic Filter only supports local macOS folders"
-msgstr ""
+msgstr "Semantic Filter unterstützt nur lokale macOS-Ordner"
 
 msgid "Semantic: %s"
-msgstr ""
+msgstr "Semantik: %s"
 
 msgid "Send Selected via Email"
-msgstr ""
+msgstr "Ausgewählte per E-Mail senden"
 
 msgid "SendByEmail"
-msgstr ""
+msgstr "SendByEmail"
 
 msgid "Sensitive"
-msgstr ""
+msgstr "Empfindlich"
 
 #: src/atbcmder/ui/options/page_toolbar.py:237
 msgid "Separator"
 msgstr "Trennzeichen"
 
 msgid "Set All File Properties"
-msgstr ""
+msgstr "Legen Sie alle Dateieigenschaften fest"
 
 msgid "Set Application Locale"
-msgstr ""
+msgstr "Legen Sie das Anwendungsgebietsschema fest"
 
 msgid "Set Bookmarks"
-msgstr ""
+msgstr "Lesezeichen setzen"
 
 msgid "Set Current Directory"
-msgstr ""
+msgstr "Aktuelles Verzeichnis festlegen"
 
 msgid "Set Export Command"
-msgstr ""
+msgstr "Exportbefehl festlegen"
 
 msgid "Set File Date/Time"
-msgstr ""
+msgstr "Legen Sie Datum/Uhrzeit der Datei fest"
 
 msgid "Set File Properties"
-msgstr ""
+msgstr "Legen Sie die Dateieigenschaften fest"
 
 msgid "Set Home Directory"
-msgstr ""
+msgstr "Home-Verzeichnis festlegen"
 
 msgid "Set Import Command"
-msgstr ""
+msgstr "Legen Sie den Importbefehl fest"
 
 msgid "Set Mark Selection"
-msgstr ""
+msgstr "Markieren Sie die Auswahl"
 
 msgid "Set New Directory"
-msgstr ""
+msgstr "Neues Verzeichnis festlegen"
 
 msgid "Set Path"
-msgstr ""
+msgstr "Pfad festlegen"
 
 msgid "Set Path from History"
-msgstr ""
+msgstr "Pfad aus Verlauf festlegen"
 
 msgid "Set Path from Panel"
-msgstr ""
+msgstr "Legen Sie den Pfad im Bedienfeld fest"
 
 msgid "Set Relative Path"
-msgstr ""
+msgstr "Relativen Pfad festlegen"
 
 msgid "Set Target Directory Equal to Source"
-msgstr ""
+msgstr "Setzen Sie das Zielverzeichnis auf „Quelle“."
 
 msgid "Set UI Font"
-msgstr ""
+msgstr "Legen Sie die Schriftart der Benutzeroberfläche fest"
 
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr ""
+"Legen Sie in den Einstellungen einen API-Schlüssel, ein Modell u"
+"nd eine API-Basis-URL fest."
 
 msgid "Set current directory"
-msgstr ""
+msgstr "Aktuelles Verzeichnis festlegen"
 
 msgid "Set file date/time"
-msgstr ""
+msgstr "Datum/Uhrzeit der Datei festlegen"
 
 msgid "Set filename color"
-msgstr ""
+msgstr "Legen Sie die Farbe des Dateinamens fest"
 
 msgid "SetAllFileProperties"
-msgstr ""
+msgstr "SetAllFileProperties"
 
 msgid "SetBookmarks"
-msgstr ""
+msgstr "Lesezeichen setzen"
 
 msgid "SetExportCommand"
-msgstr ""
+msgstr "SetExportCommand"
 
 msgid "SetHomeDir"
-msgstr ""
+msgstr "SetHomeDir"
 
 msgid "SetImportCommand"
-msgstr ""
+msgstr "SetImportCommand"
 
 msgid "SetLocale"
-msgstr ""
+msgstr "SetLocale"
 
 msgid "SetMarkSelection"
-msgstr ""
+msgstr "SetMarkSelection"
 
 msgid "SetNewDir"
-msgstr ""
+msgstr "SetNewDir"
 
 msgid "SetPath"
-msgstr ""
+msgstr "SetPath"
 
 msgid "SetPathFromHistory"
-msgstr ""
+msgstr "SetPathFromHistory"
 
 msgid "SetPathFromPanel"
-msgstr ""
+msgstr "SetPathFromPanel"
 
 msgid "SetRelativePath"
-msgstr ""
+msgstr "SetRelativePath"
 
 #: src/atbcmder/ui/checksum_dlg.py:80
 #: src/atbcmder/ui/checksum_dlg.py:257
@@ -4450,10 +4472,10 @@ msgid "Settings saved"
 msgstr "Einstellungen gespeichert"
 
 msgid "Setup Plugins"
-msgstr ""
+msgstr "Plugins einrichten"
 
 msgid "Shell Execute"
-msgstr ""
+msgstr "Shell-Ausführung"
 
 #: src/atbcmder/ui/main_window.py:986
 msgid "Sho&w Occupied Space"
@@ -4463,7 +4485,7 @@ msgid "Shortcut Conflict"
 msgstr "Tastaturkürzel-Konflikt"
 
 msgid "ShortcutBar"
-msgstr ""
+msgstr "ShortcutBar"
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -4474,310 +4496,310 @@ msgid "Show &Hidden/System Files"
 msgstr "Versteckte und Systemdateien anzeigen"
 
 msgid "Show All File Operations"
-msgstr ""
+msgstr "Alle Dateioperationen anzeigen"
 
 msgid "Show As Binary"
-msgstr ""
+msgstr "Als Binär anzeigen"
 
 msgid "Show As Book"
-msgstr ""
+msgstr "Als Buch anzeigen"
 
 msgid "Show As Decimal"
-msgstr ""
+msgstr "Als Dezimalzahl anzeigen"
 
 msgid "Show As Hexadecimal"
-msgstr ""
+msgstr "Als Hexadezimalzahl anzeigen"
 
 msgid "Show As Text"
-msgstr ""
+msgstr "Als Text anzeigen"
 
 msgid "Show Buttons"
-msgstr ""
+msgstr "Schaltflächen anzeigen"
 
 msgid "Show Caret"
-msgstr ""
+msgstr "Caret anzeigen"
 
 msgid "Show Checkboxes"
-msgstr ""
+msgstr "Kontrollkästchen anzeigen"
 
 msgid "Show Code"
-msgstr ""
+msgstr "Code anzeigen"
 
 msgid "Show Command Line"
-msgstr ""
+msgstr "Befehlszeile anzeigen"
 
 msgid "Show Command Line History"
-msgstr ""
+msgstr "Befehlszeilenverlauf anzeigen"
 
 msgid "Show Context Menu"
-msgstr ""
+msgstr "Kontextmenü anzeigen"
 
 msgid "Show Copy Dialog"
-msgstr ""
+msgstr "Dialogfeld „Kopieren“ anzeigen"
 
 msgid "Show Custom Fields Dialog"
-msgstr ""
+msgstr "Dialogfeld „Benutzerdefinierte Felder“ anzeigen"
 
 msgid "Show Differences"
-msgstr ""
+msgstr "Unterschiede zeigen"
 
 msgid "Show Directory History"
-msgstr ""
+msgstr "Verzeichnisverlauf anzeigen"
 
 msgid "Show Directory Hotlist"
-msgstr ""
+msgstr "Verzeichnis-Hotlist anzeigen"
 
 msgid "Show Directory Tree Panel"
-msgstr ""
+msgstr "Verzeichnisbaumfenster anzeigen"
 
 msgid "Show Drive Buttons"
-msgstr ""
+msgstr "Laufwerksschaltflächen anzeigen"
 
 msgid "Show Drives List"
-msgstr ""
+msgstr "Laufwerksliste anzeigen"
 
 msgid "Show Extended Selection by Pattern"
-msgstr ""
+msgstr "Erweiterte Auswahl nach Muster anzeigen"
 
 msgid "Show Extended View"
-msgstr ""
+msgstr "Erweiterte Ansicht anzeigen"
 
 msgid "Show File Information"
-msgstr ""
+msgstr "Dateiinformationen anzeigen"
 
 msgid "Show File Properties"
-msgstr ""
+msgstr "Dateieigenschaften anzeigen"
 
 msgid "Show Filename List"
-msgstr ""
+msgstr "Dateinamenliste anzeigen"
 
 msgid "Show Files"
-msgstr ""
+msgstr "Dateien anzeigen"
 
 msgid "Show Filter"
-msgstr ""
+msgstr "Filter anzeigen"
 
 msgid "Show Folder Information"
-msgstr ""
+msgstr "Ordnerinformationen anzeigen"
 
 msgid "Show Graphics"
-msgstr ""
+msgstr "Grafiken anzeigen"
 
 msgid "Show Horizontal Tabs"
-msgstr ""
+msgstr "Horizontale Tabs anzeigen"
 
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "Menüleiste anzeigen"
 
 msgid "Show Message"
-msgstr ""
+msgstr "Nachricht anzeigen"
 
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "Mausnachricht anzeigen"
 
 msgid "Show Move Dialog"
-msgstr ""
+msgstr "Dialog zum Verschieben anzeigen"
 
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "Dialogfeld „Neuer Tab“ anzeigen"
 
 msgid "Show Office"
-msgstr ""
+msgstr "Büro anzeigen"
 
 msgid "Show Operations Log"
-msgstr ""
+msgstr "Betriebsprotokoll anzeigen"
 
 msgid "Show Options Dialog"
-msgstr ""
+msgstr "Optionsdialog anzeigen"
 
 msgid "Show Panel"
-msgstr ""
+msgstr "Panel anzeigen"
 
 msgid "Show Path"
-msgstr ""
+msgstr "Pfad anzeigen"
 
 msgid "Show Plugins"
-msgstr ""
+msgstr "Plugins anzeigen"
 
 msgid "Show Progress Bar"
-msgstr ""
+msgstr "Fortschrittsbalken anzeigen"
 
 msgid "Show Quick Filter Bar"
-msgstr ""
+msgstr "Schnellfilterleiste anzeigen"
 
 msgid "Show Rename Dialog"
-msgstr ""
+msgstr "Dialogfeld „Umbenennen“ anzeigen"
 
 msgid "Show Shortcut Bar"
-msgstr ""
+msgstr "Shortcut-Leiste anzeigen"
 
 msgid "Show Status Bar"
-msgstr ""
+msgstr "Statusleiste anzeigen"
 
 msgid "Show String"
-msgstr ""
+msgstr "Zeichenfolge anzeigen"
 
 msgid "Show System Information"
-msgstr ""
+msgstr "Systeminformationen anzeigen"
 
 msgid "Show Tab Bar"
-msgstr ""
+msgstr "Tab-Leiste anzeigen"
 
 msgid "Show Tab Options"
-msgstr ""
+msgstr "Registerkartenoptionen anzeigen"
 
 msgid "Show Tabs"
-msgstr ""
+msgstr "Tabs anzeigen"
 
 msgid "Show Tabs List"
-msgstr ""
+msgstr "Registerkartenliste anzeigen"
 
 msgid "Show Tabs Popup"
-msgstr ""
+msgstr "Tabs-Popup anzeigen"
 
 msgid "Show Toolbar"
-msgstr ""
+msgstr "Symbolleiste anzeigen"
 
 msgid "Show Tree Panel"
-msgstr ""
+msgstr "Baumfenster anzeigen"
 
 msgid "Show Two Drives"
-msgstr ""
+msgstr "Zwei Laufwerke anzeigen"
 
 msgid "Show Vertical Tabs"
-msgstr ""
+msgstr "Vertikale Tabs anzeigen"
 
 msgid "Show asterisk (*) for locked tabs"
-msgstr ""
+msgstr "Sternchen (*) für gesperrte Tabs anzeigen"
 
 msgid "Show captions"
-msgstr ""
+msgstr "Untertitel anzeigen"
 
 msgid "Show caret"
-msgstr ""
+msgstr "Caret anzeigen"
 
 msgid "Show changelog"
-msgstr ""
+msgstr "Änderungsprotokoll anzeigen"
 
 msgid "Show directory history"
-msgstr ""
+msgstr "Verzeichnisverlauf anzeigen"
 
 msgid "Show directory hotlist"
-msgstr ""
+msgstr "Verzeichnis-Hotlist anzeigen"
 
 msgid "Show drive list"
-msgstr ""
+msgstr "Laufwerksliste anzeigen"
 
 msgid "Show file and directory icons"
-msgstr ""
+msgstr "Datei- und Verzeichnissymbole anzeigen"
 
 msgid "Show hidden files and folders"
-msgstr ""
+msgstr "Versteckte Dateien und Ordner anzeigen"
 
 msgid "Show log window"
-msgstr ""
+msgstr "Protokollfenster anzeigen"
 
 msgid "Show only valid environment variables"
-msgstr ""
+msgstr "Nur gültige Umgebungsvariablen anzeigen"
 
 msgid "Show operations log"
-msgstr ""
+msgstr "Betriebsprotokoll anzeigen"
 
 msgid "Show options menu"
-msgstr ""
+msgstr "Optionsmenü anzeigen"
 
 msgid "Show path in hotlist popup"
-msgstr ""
+msgstr "Pfad im Hotlist-Popup anzeigen"
 
 msgid "Show system info"
-msgstr ""
+msgstr "Systeminformationen anzeigen"
 
 msgid "Show tab options"
-msgstr ""
+msgstr "Registerkartenoptionen anzeigen"
 
 msgid "Show transparency"
-msgstr ""
+msgstr "Zeigen Sie Transparenz"
 
 msgid "Show/Hide &Toolbar"
-msgstr ""
+msgstr "Symbolleiste ein-/ausblenden"
 
 msgid "Show/Hide Semantic Command"
-msgstr ""
+msgstr "Semantischen Befehl ein-/ausblenden"
 
 msgid "Show/Hide Toolbar"
-msgstr ""
+msgstr "Symbolleiste ein-/ausblenden"
 
 msgid "ShowCheckBoxes"
-msgstr ""
+msgstr "CheckBoxen anzeigen"
 
 msgid "ShowContextMenu"
-msgstr ""
+msgstr "ShowContextMenu"
 
 msgid "ShowCopyDialog"
-msgstr ""
+msgstr "ShowCopyDialog"
 
 msgid "ShowCustomFieldsDialog"
-msgstr ""
+msgstr "ShowCustomFieldsDialog"
 
 msgid "ShowDifferences"
-msgstr ""
+msgstr "Unterschiede anzeigen"
 
 msgid "ShowExtendedByPattern"
-msgstr ""
+msgstr "ShowExtendedByPattern"
 
 msgid "ShowExtendedView"
-msgstr ""
+msgstr "ShowExtendedView"
 
 msgid "ShowFilter"
-msgstr ""
+msgstr "Filter anzeigen"
 
 msgid "ShowFolderInfo"
-msgstr ""
+msgstr "OrdnerInfo anzeigen"
 
 msgid "ShowHorizontalTab"
-msgstr ""
+msgstr "ShowHorizontalTab"
 
 msgid "ShowMessage"
-msgstr ""
+msgstr "Nachricht anzeigen"
 
 msgid "ShowMouseMessage"
-msgstr ""
+msgstr "ShowMouseMessage"
 
 msgid "ShowMoveDialog"
-msgstr ""
+msgstr "ShowMoveDialog"
 
 msgid "ShowNewTabDialog"
-msgstr ""
+msgstr "ShowNewTabDialog"
 
 msgid "ShowOptions"
-msgstr ""
+msgstr "ShowOptions"
 
 msgid "ShowPanel"
-msgstr ""
+msgstr "ShowPanel"
 
 msgid "ShowPath"
-msgstr ""
+msgstr "ShowPath"
 
 msgid "ShowProgressBar"
-msgstr ""
+msgstr "ShowProgressBar"
 
 msgid "ShowRenameDialog"
-msgstr ""
+msgstr "ShowRenameDialog"
 
 msgid "ShowString"
-msgstr ""
+msgstr "ShowString"
 
 msgid "ShowTabBar"
-msgstr ""
+msgstr "ShowTabBar"
 
 msgid "ShowTreePanel"
-msgstr ""
+msgstr "ShowTreePanel"
 
 msgid "ShowVerticalTabs"
-msgstr ""
+msgstr "ShowVerticalTabs"
 
 msgid "Single Page"
-msgstr ""
+msgstr "Einzelne Seite"
 
 #: src/atbcmder/ui/main_window.py:1480
 #: src/atbcmder/core/fs_model.py:66
@@ -4786,7 +4808,7 @@ msgid "Size"
 msgstr "Größe"
 
 msgid "Size range: %d to %d bytes"
-msgstr ""
+msgstr "Größenbereich: %d bis %d Bytes"
 
 #: src/atbcmder/ui/properties_dlg.py:57
 #: src/atbcmder/ui/properties_dlg.py:220
@@ -4794,22 +4816,22 @@ msgid "Size:"
 msgstr "Größe:"
 
 msgid "Skip"
-msgstr ""
+msgstr "Überspringen"
 
 msgid "Skip All"
-msgstr ""
+msgstr "Alles überspringen"
 
 msgid "Sort By..."
-msgstr ""
+msgstr "Sortieren nach..."
 
 msgid "Sort Descending"
-msgstr ""
+msgstr "Absteigend sortieren"
 
 msgid "Sort Directory Hotlist"
-msgstr ""
+msgstr "Verzeichnis-Hotlist sortieren"
 
 msgid "Sort Folders First"
-msgstr ""
+msgstr "Sortieren Sie zuerst die Ordner"
 
 #: src/atbcmder/ui/main_window.py:1470
 #: src/atbcmder/ui/options/page_hotkeys.py:363
@@ -4837,55 +4859,55 @@ msgid "Sort by &Size"
 msgstr "Nach &Größe sortieren"
 
 msgid "Sort by Attributes"
-msgstr ""
+msgstr "Nach Attributen sortieren"
 
 msgid "Sort by Content"
-msgstr ""
+msgstr "Nach Inhalt sortieren"
 
 msgid "Sort by Date"
-msgstr ""
+msgstr "Nach Datum sortieren"
 
 msgid "Sort by Default"
-msgstr ""
+msgstr "Nach Standard sortieren"
 
 msgid "Sort by Extension"
-msgstr ""
+msgstr "Nach Erweiterung sortieren"
 
 msgid "Sort by Name"
-msgstr ""
+msgstr "Nach Name sortieren"
 
 msgid "Sort by Size"
-msgstr ""
+msgstr "Nach Größe sortieren"
 
 msgid "Sort by attributes"
-msgstr ""
+msgstr "Nach Attributen sortieren"
 
 msgid "Sort by content"
-msgstr ""
+msgstr "Nach Inhalt sortieren"
 
 msgid "Sort by date"
-msgstr ""
+msgstr "Nach Datum sortieren"
 
 msgid "Sort by extension"
-msgstr ""
+msgstr "Nach Erweiterung sortieren"
 
 msgid "Sort by name"
-msgstr ""
+msgstr "Nach Namen sortieren"
 
 msgid "Sort by size"
-msgstr ""
+msgstr "Nach Größe sortieren"
 
 msgid "Sort descending"
-msgstr ""
+msgstr "Absteigend sortieren"
 
 msgid "SortBy"
-msgstr ""
+msgstr "Sortieren nach"
 
 msgid "SortByByDefault"
-msgstr ""
+msgstr "SortByByDefault"
 
 msgid "Sorted"
-msgstr ""
+msgstr "Sortiert"
 
 #: src/atbcmder/ui/options/page_fileview.py:111
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4893,65 +4915,65 @@ msgid "Sorting"
 msgstr "Sortierung"
 
 msgid "Sorting applied"
-msgstr ""
+msgstr "Sortierung angewendet"
 
 msgid "Source code"
-msgstr ""
+msgstr "Quellcode"
 
 msgid "Special sorting"
-msgstr ""
+msgstr "Sondersortierung"
 
 msgid "Speed: %s/s"
-msgstr ""
+msgstr "Geschwindigkeit: %s/s"
 
 msgid "Speed: --"
-msgstr ""
+msgstr "Geschwindigkeit: --"
 
 msgid "Speed: N/A"
-msgstr ""
+msgstr "Geschwindigkeit: N/A"
 
 #: src/atbcmder/ui/main_window.py:800
 msgid "Spl&it File..."
 msgstr "Datei aufteilen …"
 
 msgid "Split / Combine Files"
-msgstr ""
+msgstr "Dateien teilen/kombinieren"
 
 msgid "Split File"
-msgstr ""
+msgstr "Datei teilen"
 
 msgid "Split Settings"
-msgstr ""
+msgstr "Split-Einstellungen"
 
 msgid "Split file"
-msgstr ""
+msgstr "Datei teilen"
 
 msgid "Split to Files"
-msgstr ""
+msgstr "In Dateien aufteilen"
 
 msgid "SplitToFiles"
-msgstr ""
+msgstr "SplitToFiles"
 
 msgid "Splitting file..."
-msgstr ""
+msgstr "Datei wird geteilt..."
 
 msgid "Spotlight Search"
-msgstr ""
+msgstr "Spotlight-Suche"
 
 msgid "Spotlight Search – %d result(s)"
-msgstr ""
+msgstr "Spotlight-Suche – %d Ergebnis(se)"
 
 msgid "Spotlight Search..."
-msgstr ""
+msgstr "Spotlight-Suche..."
 
 msgid "Spotlight search (seconds):"
-msgstr ""
+msgstr "Spotlight-Suche (Sekunden):"
 
 msgid "Spotlight search is only available on macOS."
-msgstr ""
+msgstr "Die Spotlight-Suche ist nur unter macOS verfügbar."
 
 msgid "Spreadsheets"
-msgstr ""
+msgstr "Tabellenkalkulationen"
 
 #: src/atbcmder/ui/archive_dlg.py:301
 #: src/atbcmder/ui/archive_dlg.py:476
@@ -4963,13 +4985,13 @@ msgid "Start"
 msgstr "Start"
 
 msgid "Start At:"
-msgstr ""
+msgstr "Beginnen Sie bei:"
 
 msgid "Start Rename"
-msgstr ""
+msgstr "Starten Sie Umbenennen"
 
 msgid "Start Search"
-msgstr ""
+msgstr "Starten Sie die Suche"
 
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
@@ -4979,13 +5001,13 @@ msgid "Status"
 msgstr "Status"
 
 msgid "Step:"
-msgstr ""
+msgstr "Schritt:"
 
 msgid "Stop"
-msgstr ""
+msgstr "Stopp"
 
 msgid "Stop Copy Operation"
-msgstr ""
+msgstr "Stoppen Sie den Kopiervorgang"
 
 msgid "StopCopy"
 msgstr ""
@@ -5188,13 +5210,13 @@ msgid "Testing…"
 msgstr ""
 
 msgid "Text '%s' not found."
-msgstr ""
+msgstr "Text „%s“ nicht gefunden."
 
 msgid "Text Files"
-msgstr ""
+msgstr "Textdateien"
 
 msgid "Text Files (*.txt)"
-msgstr ""
+msgstr "Textdateien (*.txt)"
 
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Textdateien (*.txt);;Alle Dateien (*)"
@@ -5211,20 +5233,25 @@ msgid ""
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
 " permanently delete this item?"
 msgstr ""
+"Das Volume verfügt über keinen Papierkorb.\n\n„%s“ wird dauerhaf"
+"t gelöscht und kann nicht wiederhergestellt werden.\n\nMöchten S"
+"ie dieses Element dauerhaft löschen?"
 
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr ""
+"Es sind noch %d Dateivorgänge im Gange.\n\nSind Sie sicher, dass"
+" Sie unterbrechen und beenden möchten?"
 
 msgid "Thumbnails View Mode"
-msgstr ""
+msgstr "Miniaturansicht-Ansichtsmodus"
 
 msgid "Thumbnails view"
-msgstr ""
+msgstr "Miniaturansicht"
 
 msgid "Timeouts"
-msgstr ""
+msgstr "Auszeiten"
 
 #: src/atbcmder/ui/copy_dialog.py:84
 #: src/atbcmder/ui/copy_dialog.py:369
@@ -5232,102 +5259,102 @@ msgid "To:"
 msgstr "Nach:"
 
 msgid "Toggle Between Panels"
-msgstr ""
+msgstr "Zwischen Panels wechseln"
 
 msgid "Toggle Button Bar Visibility"
-msgstr ""
+msgstr "Schalten Sie die Sichtbarkeit der Schaltflächenleiste um"
 
 msgid "Toggle File Selection"
-msgstr ""
+msgstr "Dateiauswahl umschalten"
 
 msgid "Toggle Flat View Mode"
-msgstr ""
+msgstr "Schalten Sie den flachen Ansichtsmodus um"
 
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "Vollbild umschalten"
 
 msgid "Toggle Fullscreen Console"
-msgstr ""
+msgstr "Vollbildkonsole umschalten"
 
 msgid "Toggle Hidden Files"
-msgstr ""
+msgstr "Versteckte Dateien umschalten"
 
 msgid "Toggle Numlock"
-msgstr ""
+msgstr "Numlock umschalten"
 
 msgid "Toggle Quick View Panel"
-msgstr ""
+msgstr "Schalten Sie den Schnellansichtsbereich um"
 
 msgid "Toggle Show/Hide Files"
-msgstr ""
+msgstr "Schalten Sie Dateien ein-/ausblenden um"
 
 msgid "Toggle System Files"
-msgstr ""
+msgstr "Systemdateien umschalten"
 
 msgid "Toggle between panels"
-msgstr ""
+msgstr "Wechseln Sie zwischen den Panels"
 
 #: src/atbcmder/ui/quick_search_overlay.py:39
 msgid "Toggle between search or filter"
 msgstr "Umschalten zwischen Suchen und Filtern"
 
 msgid "Toggle buttons"
-msgstr ""
+msgstr "Umschalttasten"
 
 msgid "Toggle case-sensitive sort"
-msgstr ""
+msgstr "Sortierung nach Groß- und Kleinschreibung umschalten"
 
 msgid "Toggle command line"
-msgstr ""
+msgstr "Befehlszeile umschalten"
 
 msgid "Toggle directory tree"
-msgstr ""
+msgstr "Verzeichnisbaum umschalten"
 
 msgid "Toggle drive buttons"
-msgstr ""
+msgstr "Fahrtasten umschalten"
 
 msgid "Toggle full screen"
-msgstr ""
+msgstr "Vollbild umschalten"
 
 msgid "Toggle hidden files"
-msgstr ""
+msgstr "Versteckte Dateien umschalten"
 
 msgid "Toggle mark all"
-msgstr ""
+msgstr "Alle markieren umschalten"
 
 msgid "Toggle menu bar"
-msgstr ""
+msgstr "Menüleiste umschalten"
 
 msgid "Toggle quick filter panel"
-msgstr ""
+msgstr "Schalten Sie das Schnellfilterfeld um"
 
 msgid "Toggle status bar"
-msgstr ""
+msgstr "Statusleiste umschalten"
 
 msgid "Toggle system files"
-msgstr ""
+msgstr "Systemdateien umschalten"
 
 msgid "Toggle tabs bar"
-msgstr ""
+msgstr "Tabs-Leiste umschalten"
 
 msgid "ToggleHidden"
-msgstr ""
+msgstr "ToggleAusgeblendet"
 
 msgid "ToggleShowHide"
-msgstr ""
+msgstr "ToggleShowHide"
 
 msgid "ToolBar"
-msgstr ""
+msgstr "Symbolleiste"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
 msgstr "Symbolleisten"
 
 msgid "Toolbar customization"
-msgstr ""
+msgstr "Anpassung der Symbolleiste"
 
 msgid "ToolbarRestoreDefault"
-msgstr ""
+msgstr "ToolbarRestoreDefault"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -5336,37 +5363,37 @@ msgid "Tools"
 msgstr "Tools"
 
 msgid "Tooltip:"
-msgstr ""
+msgstr "Kurzinfo:"
 
 msgid "Top"
-msgstr ""
+msgstr "Top"
 
 msgid "Total size: %d bytes"
-msgstr ""
+msgstr "Gesamtgröße: %d Bytes"
 
 msgid "Transfer Left"
-msgstr ""
+msgstr "Transfer nach links"
 
 msgid "Transfer Right"
-msgstr ""
+msgstr "Übertragungsrecht"
 
 msgid "Translate"
-msgstr ""
+msgstr "Übersetzen"
 
 msgid "Translate Application"
-msgstr ""
+msgstr "Anwendung übersetzen"
 
 msgid "Trash Unavailable"
-msgstr ""
+msgstr "Papierkorb nicht verfügbar"
 
 msgid "Tree View (Both Panels)"
-msgstr ""
+msgstr "Baumansicht (beide Panels)"
 
 msgid "Tree View (Replace)"
-msgstr ""
+msgstr "Baumansicht (Ersetzen)"
 
 msgid "Tree View (Split)"
-msgstr ""
+msgstr "Baumansicht (geteilt)"
 
 #: src/atbcmder/ui/main_window.py:3861
 msgid "Tree View Menu Colors"
@@ -5376,7 +5403,7 @@ msgid "Tree View Menus"
 msgstr "Baumansicht-Menüs"
 
 msgid "Tree View Mode"
-msgstr ""
+msgstr "Baumansichtsmodus"
 
 msgid "Tree view"
 msgstr ""
@@ -5554,123 +5581,126 @@ msgid "View Runtime Properties"
 msgstr ""
 
 msgid "View as archive"
-msgstr ""
+msgstr "Als Archiv anzeigen"
 
 msgid "View file"
-msgstr ""
+msgstr "Datei ansehen"
 
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Inhalt der Logdatei anzeigen"
 
 msgid "ViewAllImages"
-msgstr ""
+msgstr "AlleBilder anzeigen"
 
 msgid "ViewFileDetails"
-msgstr ""
+msgstr "ViewFileDetails"
 
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
 msgstr "Schnellansicht"
 
 msgid "Viewer configuration"
-msgstr ""
+msgstr "Viewer-Konfiguration"
 
 msgid "Virtual Filesystems"
 msgstr "Virtuelle Dateisysteme (VFS)"
 
 msgid "Visible items"
-msgstr ""
+msgstr "Sichtbare Gegenstände"
 
 msgid "Visit Homepage"
-msgstr ""
+msgstr "Besuchen Sie die Homepage"
 
 msgid "Visit homepage"
-msgstr ""
+msgstr "Besuchen Sie die Homepage"
 
 msgid "WCX Plugin Configuration"
-msgstr ""
+msgstr "WCX-Plugin-Konfiguration"
 
 msgid "WCX config view mode:"
-msgstr ""
+msgstr "WCX-Konfigurationsansichtsmodus:"
 
 msgid "WCX plugin config"
-msgstr ""
+msgstr "WCX-Plugin-Konfiguration"
 
 msgid "WDX Plugin Configuration"
-msgstr ""
+msgstr "WDX-Plugin-Konfiguration"
 
 msgid "WDX plugin config"
-msgstr ""
+msgstr "WDX-Plugin-Konfiguration"
 
 msgid "WFX Plugin Configuration"
-msgstr ""
+msgstr "WFX-Plugin-Konfiguration"
 
 msgid "WFX plugin config"
-msgstr ""
+msgstr "WFX-Plugin-Konfiguration"
 
 msgid "WLX Plugin Configuration"
-msgstr ""
+msgstr "WLX-Plugin-Konfiguration"
 
 msgid "WLX plugin config"
-msgstr ""
+msgstr "WLX-Plugin-Konfiguration"
 
 msgid "Wait time before open:"
-msgstr ""
+msgstr "Wartezeit vor Öffnung:"
 
 msgid "Wave"
-msgstr ""
+msgstr "Welle"
 
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
-msgstr ""
+msgstr "Was möchten Sie tun?"
 
 msgid "When &directory exists:"
-msgstr ""
+msgstr "Wenn &directory vorhanden ist:"
 
 msgid "When cannot set &property:"
-msgstr ""
+msgstr "Wenn &property nicht festgelegt werden kann:"
 
 msgid "When cannot set property:"
-msgstr ""
+msgstr "Wenn die Eigenschaft nicht festgelegt werden kann:"
 
 msgid "When directory exists:"
-msgstr ""
+msgstr "Wenn ein Verzeichnis vorhanden ist:"
 
 msgid "When f&ile exists:"
-msgstr ""
+msgstr "Wenn Datei vorhanden ist:"
 
 msgid "When file exists:"
-msgstr ""
+msgstr "Wenn die Datei vorhanden ist:"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "
 "the file panel to set fixed widths; they are saved automatically"
 "."
 msgstr ""
+"Wenn diese Option deaktiviert ist, sind die Spaltenbreiten festg"
+"elegt. Ziehen Sie die Spaltenränder im Dateifenster, um feste Br"
+"eiten festzulegen. sie werden automatisch gespeichert."
 
 msgid "Where to add new entries:"
-msgstr ""
+msgstr "Wo können neue Einträge hinzugefügt werden:"
 
 msgid "Window position saved"
 msgstr "Fensterposition gespeichert"
 
 msgid "Wipe Progress"
-msgstr ""
+msgstr "Fortschritt löschen"
 
 msgid "Word wrap"
-msgstr ""
+msgstr "Zeilenumbruch"
 
 msgid "Would you like to overwrite it?"
-msgstr ""
+msgstr "Möchten Sie es überschreiben?"
 
 msgid "Wrap Text"
-msgstr ""
+msgstr "Text umbrechen"
 
 msgid "Wrap text"
-msgstr ""
+msgstr "Text umbrechen"
 
 #: src/atbcmder/ui/properties_dlg.py:87
 #: src/atbcmder/ui/properties_dlg.py:98
@@ -5682,115 +5712,123 @@ msgid "Write"
 msgstr "Schreiben"
 
 msgid "Write String to File"
-msgstr ""
+msgstr "String in Datei schreiben"
 
 msgid "XML Files (*.xml);;All Files (*)"
-msgstr ""
+msgstr "XML-Dateien (*.xml);;Alle Dateien (*)"
 
 msgid "You have unsaved changes. Do you want to save them before closing?"
 msgstr ""
+"Sie haben nicht gespeicherte Änderungen. Möchten Sie sie vor dem"
+" Schließen speichern?"
 
 msgid "Your system language (%s) is not supported — displaying in English"
 msgstr ""
+"Ihre Systemsprache (%s) wird nicht unterstützt – Anzeige auf Eng"
+"lisch"
 
 msgid "Zoom (Control + Mouse Wheel)"
-msgstr ""
+msgstr "Zoom (Strg + Mausrad)"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Vergrößern"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Herauszoomen"
 
 msgid "ZoomIn"
-msgstr ""
+msgstr "Vergrößern"
 
 msgid "ZoomOut"
-msgstr ""
+msgstr "ZoomOut"
 
 msgid "ZoomReset"
-msgstr ""
+msgstr "ZoomReset"
 
 msgid "[E]=Extension, [C]=Counter"
-msgstr ""
+msgstr "[E]=Erweiterung, [C]=Zähler"
 
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
 ", [h][m][s]=Time"
 msgstr ""
+"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Zähler, [Y][M][D]=Datum"
+", [h][m][s]=Uhrzeit"
 
 msgid "[Semantic] %s $"
-msgstr ""
+msgstr "[Semantisch] %s $"
 
 msgid "bzip2 path:"
-msgstr ""
+msgstr "bzip2-Pfad:"
 
 msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr ""
+msgstr "z.B. *.txt; *.py (durch Semikolon getrennt)"
 
 msgid "file"
-msgstr ""
+msgstr "Datei"
 
 msgid "gzip path:"
-msgstr ""
+msgstr "gzip-Pfad:"
 
 msgid "hostname or IP"
-msgstr ""
+msgstr "Hostname oder IP"
 
 msgid "item"
-msgstr ""
+msgstr "Artikel"
 
 msgid "local rules"
-msgstr ""
+msgstr "lokale Regeln"
 
 msgid "lowercase"
-msgstr ""
+msgstr "Kleinbuchstaben"
 
 msgid "password (not stored unless 'Remember' is checked)"
 msgstr ""
+"Passwort (wird nicht gespeichert, es sei denn, „Speichern“ ist a"
+"ktiviert)"
 
 msgid "tar path:"
-msgstr ""
+msgstr "Teerweg:"
 
 msgid "username"
-msgstr ""
+msgstr "Benutzername"
 
 msgid "xz path:"
-msgstr ""
+msgstr "xz-Pfad:"
 
 msgid "zip path:"
-msgstr ""
+msgstr "Zip-Pfad:"
 
 msgid "… and %d more"
-msgstr ""
+msgstr "… und %d mehr"
 
 msgid "← Prev"
 msgstr "← Zurück"
 
 msgid "⏪ 10s"
-msgstr ""
+msgstr "⏪ 10s"
 
 msgid "⏪ Prev 1MB"
-msgstr ""
+msgstr "⏪ Vorherige 1 MB"
 
 msgid "➕ New"
-msgstr ""
+msgstr "➕ Neu"
 
 msgid "⧉ Duplicate"
-msgstr ""
+msgstr "⧉ Duplizieren"
 
 msgid "🎵 Audio Playing"
-msgstr ""
+msgstr "🎵 Audiowiedergabe"
 
 msgid "💾 Save"
-msgstr ""
+msgstr "💾 Speichern"
 
 msgid "🔍 Test Connection"
-msgstr ""
+msgstr "🔍 Testverbindung"
 
 msgid "🔗 Connect"
-msgstr ""
+msgstr "🔗 Verbinden"
 
 msgid "🗑 Delete"
-msgstr ""
+msgstr "🗑 Löschen"
 

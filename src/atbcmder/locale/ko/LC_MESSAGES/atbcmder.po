@@ -2,40 +2,40 @@ msgid ""
 msgstr ""
 
 msgid "\n[Process exited with code %d]"
-msgstr ""
+msgstr "[프로세스가 %d 코드로 종료되었습니다.]"
 
 msgid " bytes"
-msgstr ""
+msgstr "바이트"
 
 msgid " ms"
-msgstr ""
+msgstr "ms"
 
 msgid "%d differences"
 msgstr "%d개 차이점"
 
 msgid "%d items"
-msgstr ""
+msgstr "%d개의 항목"
 
 msgid "%d items in %s"
-msgstr ""
+msgstr "%s의 %d개 항목"
 
 msgid "%d of %d files completed (%s of %s)"
-msgstr ""
+msgstr "%d/%d개 파일 완료(%s/%s)"
 
 msgid "%d of %d files completed."
-msgstr ""
+msgstr "%d개 파일 중 %d개가 완료되었습니다."
 
 msgid "%d results via %s"
-msgstr ""
+msgstr "%s을(를) 통해 %d개의 결과"
 
 msgid "%s $"
-msgstr ""
+msgstr "%s$"
 
 msgid "%s %d matching items"
-msgstr ""
+msgstr "%s %d개의 일치하는 항목"
 
 msgid "%s Progress"
-msgstr ""
+msgstr "%s 진행"
 
 #: src/atbcmder/ui/main_window.py:1306
 msgid "&About"
@@ -53,7 +53,7 @@ msgid "&Copy All Tabs to Opposite Panel"
 msgstr "모든 탭을 반대쪽 패널로 복사 (&C)"
 
 msgid "&Export Configuration..."
-msgstr ""
+msgstr "구성 내보내기(&E)..."
 
 #: src/atbcmder/ui/main_window.py:795
 msgid "&Extract Files..."
@@ -73,7 +73,7 @@ msgid "&Horizontal Panels Mode"
 msgstr "수평 패널 모드(&H)"
 
 msgid "&Import Configuration..."
-msgstr ""
+msgstr "구성 가져오기(&I)..."
 
 #: src/atbcmder/ui/main_window.py:1295
 msgid "&Keyboard"
@@ -136,7 +136,7 @@ msgid "&Verify Checksum..."
 msgstr "체크섬 검증(&V)..."
 
 msgid "&Visit ATBCmder Website"
-msgstr ""
+msgstr "&ATBCmder 웹사이트 방문"
 
 msgid "(No history yet)"
 msgstr "(히스토리 없음)"
@@ -145,115 +145,115 @@ msgid "(No saved connections)"
 msgstr "(저장된 연결 없음)"
 
 msgid "(unknown)"
-msgstr ""
+msgstr "(알 수 없음)"
 
 msgid "... and %d more errors."
-msgstr ""
+msgstr "... 그리고 %d개 이상의 오류가 발생했습니다."
 
 msgid "1.44 MB (Floppy)"
-msgstr ""
+msgstr "1.44MB(플로피)"
 
 msgid "100 MB (ZIP Drive)"
-msgstr ""
+msgstr "100MB(ZIP 드라이브)"
 
 msgid "10s ⏩"
-msgstr ""
+msgstr "10대 ⏩"
 
 msgid "1:1"
 msgstr "1:1"
 
 msgid "4.7 GB (DVD)"
-msgstr ""
+msgstr "4.7GB(DVD)"
 
 msgid "650 MB (CD)"
-msgstr ""
+msgstr "650MB(CD)"
 
 msgid "700 MB (CD)"
-msgstr ""
+msgstr "700MB(CD)"
 
 msgid "7za/7z path:"
-msgstr ""
+msgstr "7za/7z 경로:"
 
 msgid "<b>Destination info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>대상 정보:</b> %s<br><br>"
 
 msgid "<b>Destination:</b> %s<br>"
-msgstr ""
+msgstr "<b>대상:</b> %s<br>"
 
 msgid "<b>File already exists at the destination.</b><br><br>"
-msgstr ""
+msgstr "<b>파일이 대상에 이미 존재합니다.</b><br><br>"
 
 msgid "<b>Source info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>소스 정보:</b> %s<br><br>"
 
 msgid "<b>Source:</b> %s<br>"
-msgstr ""
+msgstr "<b>출처:</b> %s<br>"
 
 msgid "A connection named '%s' already exists.\nUse a different label."
-msgstr ""
+msgstr "이름이 '%s'인 연결이 이미 존재합니다.\n다른 라벨을 사용하세요."
 
 msgid "A dual-pane file manager for macOS."
-msgstr ""
+msgstr "macOS용 이중 창 파일 관리자입니다."
 
 msgid "AI"
-msgstr ""
+msgstr "AI"
 
 msgid "AI Provider"
-msgstr ""
+msgstr "AI 제공업체"
 
 msgid "AI request (seconds):"
-msgstr ""
+msgstr "AI 요청(초):"
 
 msgid "API base URL:"
-msgstr ""
+msgstr "API 기본 URL:"
 
 msgid "API key, base URL, and model are required for testing."
-msgstr ""
+msgstr "테스트를 위해서는 API 키, 기본 URL, 모델이 필요합니다."
 
 msgid "API key:"
-msgstr ""
+msgstr "API 키:"
 
 msgid "ATBCmder"
-msgstr ""
+msgstr "ATBCMder"
 
 msgid "About"
-msgstr ""
+msgstr "소개"
 
 msgid "About ATBCmder"
-msgstr ""
+msgstr "ATBCMder 소개"
 
 msgid "Absolute"
-msgstr ""
+msgstr "절대"
 
 msgid "Activate Tab By Index 1"
-msgstr ""
+msgstr "인덱스 1로 탭 활성화"
 
 msgid "Activate Tab By Index 2"
-msgstr ""
+msgstr "인덱스 2로 탭 활성화"
 
 msgid "Activate Tab By Index 3"
-msgstr ""
+msgstr "인덱스별로 탭 활성화 3"
 
 msgid "Activate Tab By Index 4"
-msgstr ""
+msgstr "인덱스별로 탭 활성화 4"
 
 msgid "Activate Tab By Index 5"
-msgstr ""
+msgstr "색인별로 탭 활성화 5"
 
 msgid "Activate Tab By Index 6"
-msgstr ""
+msgstr "인덱스별로 탭 활성화 6"
 
 msgid "Activate Tab By Index 7"
-msgstr ""
+msgstr "인덱스별로 탭 활성화 7"
 
 msgid "Activate Tab By Index 8"
-msgstr ""
+msgstr "인덱스별로 탭 활성화 8"
 
 msgid "Activate Tab By Index 9"
-msgstr ""
+msgstr "인덱스별로 탭 활성화 9"
 
 msgid "Activate panel on tab click"
-msgstr ""
+msgstr "탭 클릭 시 패널 활성화"
 
 msgid "Active Searches"
 msgstr "활성 검색"
@@ -266,50 +266,50 @@ msgid "Add"
 msgstr "추가"
 
 msgid "Add Connection..."
-msgstr ""
+msgstr "연결 추가..."
 
 msgid "Add Current Directory"
-msgstr ""
+msgstr "현재 디렉터리 추가"
 
 msgid "Add Current Directory to Hotlist"
-msgstr ""
+msgstr "핫리스트에 현재 디렉토리 추가"
 
 msgid "Add Filename To Command Line"
-msgstr ""
+msgstr "명령줄에 파일 이름 추가"
 
 msgid "Add New Search"
-msgstr ""
+msgstr "새 검색 추가"
 
 msgid "Add Path And Filename To Command Line"
-msgstr ""
+msgstr "명령줄에 경로 및 파일 이름 추가"
 
 msgid "Add Path to Command Line"
-msgstr ""
+msgstr "명령줄에 경로 추가"
 
 #: src/atbcmder/ui/main_window.py:3727
 msgid "Add Plugin"
 msgstr "플러그인 추가"
 
 msgid "Add To Queue #1"
-msgstr ""
+msgstr "대기열 #1에 추가"
 
 msgid "Add a new connection"
-msgstr ""
+msgstr "새 연결 추가"
 
 msgid "Add current dir to hotlist"
-msgstr ""
+msgstr "현재 디렉토리를 핫리스트에 추가"
 
 msgid "Add path to command line"
-msgstr ""
+msgstr "명령줄에 경로 추가"
 
 msgid "Add target panel to hotlist entries"
-msgstr ""
+msgstr "핫리스트 항목에 대상 패널 추가"
 
 msgid "Add to Directory Hotlist"
-msgstr ""
+msgstr "디렉토리 핫리스트에 추가"
 
 msgid "Add to selection"
-msgstr ""
+msgstr "선택 항목에 추가"
 
 #: src/atbcmder/ui/options/page_hotlist.py:37
 #: src/atbcmder/ui/options/page_plugins.py:91
@@ -317,48 +317,48 @@ msgid "Add..."
 msgstr "추가..."
 
 msgid "Advanced Filters"
-msgstr ""
+msgstr "고급 필터"
 
 msgid "All Files (*)"
-msgstr ""
+msgstr "모든 파일(*)"
 
 msgid "All search dialogs closed"
 msgstr "모든 검색 대화 상자가 닫혔습니다"
 
 msgid "AllFileOperations"
-msgstr ""
+msgstr "모든파일작업"
 
 msgid "Always show tab bar"
-msgstr ""
+msgstr "항상 탭 표시줄 표시"
 
 #: src/atbcmder/ui/options/page_toolbar.py:163
 msgid "Appearance"
 msgstr "모양"
 
 msgid "Application Theme:"
-msgstr ""
+msgstr "응용 테마:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
 msgstr "응용 프로그램"
 
 msgid "Apply File Attributes"
-msgstr ""
+msgstr "파일 속성 적용"
 
 msgid "Apply File Command"
-msgstr ""
+msgstr "파일 명령 적용"
 
 msgid "Apply shell command to file"
-msgstr ""
+msgstr "파일에 쉘 명령 적용"
 
 msgid "ApplyFileAttr"
-msgstr ""
+msgstr "적용파일속성"
 
 msgid "Archive Format:"
-msgstr ""
+msgstr "아카이브 형식:"
 
 msgid "Archive Parameters"
-msgstr ""
+msgstr "아카이브 매개변수"
 
 msgid "Archive test FAILED for:\n%s"
 msgstr "아카이브 테스트 실패:\n%s"
@@ -367,121 +367,123 @@ msgid "Archive test passed for:\n%s"
 msgstr "아카이브 테스트 통과:\n%s"
 
 msgid "Archive to extract:"
-msgstr ""
+msgstr "추출할 아카이브:"
 
 msgid "Archives"
-msgstr ""
+msgstr "아카이브"
 
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
 ".txz *.7z)"
 msgstr ""
+"아카이브(*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz "
+"*.7z)"
 
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
-msgstr ""
+msgstr "%d개 항목을 영구 삭제(보안 삭제)하시겠습니까? 데이터를 복구할 수 없습니다."
 
 msgid "Are you sure you want to delete %d item(s)?"
-msgstr ""
+msgstr "%d개의 항목을 삭제하시겠습니까?"
 
 msgid "Are you sure you want to delete connection '%s'?"
-msgstr ""
+msgstr "연결 '%s'을(를) 삭제하시겠습니까?"
 
 msgid "Are you sure you want to synchronize the directories?"
-msgstr ""
+msgstr "디렉터리를 동기화하시겠습니까?"
 
 msgid "Args:"
-msgstr ""
+msgstr "인수:"
 
 msgid "Ascending"
-msgstr ""
+msgstr "오름차순"
 
 msgid "Ask"
-msgstr ""
+msgstr "물어보세요"
 
 msgid "Asymmetric (Delete target if missing in source)"
-msgstr ""
+msgstr "비대칭(소스에 누락된 경우 대상 삭제)"
 
 #: src/atbcmder/ui/main_window.py:1488
 msgid "Attributes"
 msgstr "속성"
 
 msgid "Audio"
-msgstr ""
+msgstr "오디오"
 
 msgid "Audio Player"
-msgstr ""
+msgstr "오디오 플레이어"
 
 msgid "Auto-copy selection"
-msgstr ""
+msgstr "자동 복사 선택"
 
 msgid "Auto-rename"
-msgstr ""
+msgstr "자동 이름 바꾸기"
 
 msgid "Auto-rename target"
-msgstr ""
+msgstr "대상 자동 이름 바꾸기"
 
 msgid "Auto-rotate by EXIF"
-msgstr ""
+msgstr "EXIF로 자동 회전"
 
 msgid "Auto-tweak plugins on startup"
-msgstr ""
+msgstr "시작 시 자동 조정 플러그인"
 
 msgid "Average"
-msgstr ""
+msgstr "평균"
 
 msgid "Average mode"
-msgstr ""
+msgstr "평균 모드"
 
 msgid "Average mode padding factor:"
-msgstr ""
+msgstr "평균 모드 패딩 계수:"
 
 msgid "Average size: %d bytes"
-msgstr ""
+msgstr "평균 크기: %d바이트"
 
 msgid "Background"
 msgstr "배경"
 
 msgid "Background &Operations..."
-msgstr ""
+msgstr "배경 및 작업..."
 
 msgid "Background Operations"
-msgstr ""
+msgstr "백그라운드 작업"
 
 msgid "Backup"
-msgstr ""
+msgstr "백업"
 
 msgid "Backup Files"
-msgstr ""
+msgstr "백업 파일"
 
 msgid "BackupRestore"
-msgstr ""
+msgstr "백업복원"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "바 파일 (*.bar);;모든 파일 (*)"
 
 msgid "Bar size:"
-msgstr ""
+msgstr "바 크기:"
 
 msgid "Beginning (name must start with first typed character)"
-msgstr ""
+msgstr "시작(이름은 처음 입력한 문자로 시작해야 함)"
 
 msgid "Benchmark"
-msgstr ""
+msgstr "벤치마크"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
 msgstr "블록 들여쓰기:"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "북마크"
 
 msgid "Bottom"
-msgstr ""
+msgstr "바닥"
 
 msgid "Brief View Mode"
-msgstr ""
+msgstr "간략히 보기 모드"
 
 #: src/atbcmder/ui/main_window.py:1015
 #: src/atbcmder/ui/options/page_hotkeys.py:25
@@ -489,19 +491,19 @@ msgid "Brief view"
 msgstr "간단히 보기"
 
 msgid "Browse network shares"
-msgstr ""
+msgstr "네트워크 공유 찾아보기"
 
 msgid "Buffer size (bytes):"
-msgstr ""
+msgstr "버퍼 크기(바이트):"
 
 msgid "Building Flat View..."
-msgstr ""
+msgstr "평면뷰 건물..."
 
 msgid "Buttons bar configuration"
-msgstr ""
+msgstr "버튼바 구성"
 
 msgid "By archive format"
-msgstr ""
+msgstr "아카이브 형식별"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "By plugin"
@@ -512,7 +514,7 @@ msgid "C&onfiguration"
 msgstr "구성(&O)"
 
 msgid "Calculate"
-msgstr ""
+msgstr "계산하다"
 
 #: src/atbcmder/ui/main_window.py:773
 msgid "Calculate &Occupied Space"
@@ -523,19 +525,19 @@ msgid "Calculate Check&sum..."
 msgstr "체크섬 계산(&S)..."
 
 msgid "Calculate File Checksums"
-msgstr ""
+msgstr "파일 체크섬 계산"
 
 msgid "Calculate Space"
-msgstr ""
+msgstr "공간 계산"
 
 msgid "Calculate checksum"
-msgstr ""
+msgstr "체크섬 계산"
 
 msgid "Calculate space"
-msgstr ""
+msgstr "공간 계산"
 
 msgid "Calculate statistics"
-msgstr ""
+msgstr "통계 계산"
 
 msgid "Calculation cancelled"
 msgstr "계산 취소됨"
@@ -553,49 +555,49 @@ msgid "Cancel"
 msgstr "취소"
 
 msgid "Cancel Close"
-msgstr ""
+msgstr "취소 닫기"
 
 msgid "Cancel Copy Operation"
-msgstr ""
+msgstr "복사 작업 취소"
 
 msgid "Cancel Copy Progress"
-msgstr ""
+msgstr "복사 진행 취소"
 
 msgid "Cancel Current File Operation"
-msgstr ""
+msgstr "현재 파일 작업 취소"
 
 msgid "Cancel File Search"
-msgstr ""
+msgstr "파일 검색 취소"
 
 msgid "Cancel Task"
-msgstr ""
+msgstr "작업 취소"
 
 msgid "CancelCopy"
-msgstr ""
+msgstr "취소복사"
 
 msgid "CancelFileOperation"
-msgstr ""
+msgstr "취소파일작업"
 
 msgid "CancelFileSearch"
-msgstr ""
+msgstr "취소파일검색"
 
 msgid "Cancelled."
-msgstr ""
+msgstr "취소되었습니다."
 
 msgid "Cancelling... Please wait."
-msgstr ""
+msgstr "취소 중... 잠시 기다려 주세요."
 
 msgid "Cannot load image:\n%s"
 msgstr "이미지를 불러올 수 없습니다:\n%s"
 
 msgid "Cannot preview: %s"
-msgstr ""
+msgstr "미리 볼 수 없습니다: %s"
 
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "아카이브를 테스트할 수 없습니다:\n%s\n\n%s"
 
 msgid "Case Conversion"
-msgstr ""
+msgstr "케이스 변환"
 
 #: src/atbcmder/ui/quick_search_overlay.py:45
 #: src/atbcmder/ui/multi_rename.py:100
@@ -604,116 +606,116 @@ msgid "Case Sensitive"
 msgstr "대소문자 구분"
 
 msgid "Case Sensitive Sorting"
-msgstr ""
+msgstr "대소문자 구분 정렬"
 
 msgid "Case sensitive content search"
-msgstr ""
+msgstr "대소문자 구분 콘텐츠 검색"
 
 msgid "Case sensitive sorting"
-msgstr ""
+msgstr "대소문자 구분 정렬"
 
 msgid "Center images"
-msgstr ""
+msgstr "센터 이미지"
 
 #: src/atbcmder/ui/main_window.py:763
 msgid "Change &Attributes..."
 msgstr "속성 변경(&A)..."
 
 msgid "Change Directory"
-msgstr ""
+msgstr "디렉토리 변경"
 
 msgid "Change File Attributes"
-msgstr ""
+msgstr "파일 속성 변경"
 
 msgid "Change Panel Root Directory"
-msgstr ""
+msgstr "패널 루트 디렉토리 변경"
 
 msgid "Change directory"
-msgstr ""
+msgstr "디렉토리 변경"
 
 msgid "Change to home directory"
-msgstr ""
+msgstr "홈디렉토리로 변경"
 
 msgid "Change to parent"
-msgstr ""
+msgstr "부모로 변경"
 
 msgid "Change to root"
-msgstr ""
+msgstr "루트로 변경"
 
 msgid "ChangeFileAttr"
-msgstr ""
+msgstr "변경파일속성"
 
 msgid "ChangePanelRoot"
-msgstr ""
+msgstr "변경패널루트"
 
 msgid "Changes apply immediately. Switch back anytime here."
-msgstr ""
+msgstr "변경사항은 즉시 적용됩니다. 여기에서 언제든지 다시 전환하세요."
 
 msgid "Check for New Version"
-msgstr ""
+msgstr "새 버전 확인"
 
 msgid "Check for Updates"
-msgstr ""
+msgstr "업데이트 확인"
 
 msgid "Check for Updates Options"
-msgstr ""
+msgstr "업데이트 옵션 확인"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "업데이트 확인"
 
 msgid "Check for updates dialog"
-msgstr ""
+msgstr "업데이트 대화 상자 확인"
 
 msgid "Check free space"
-msgstr ""
+msgstr "여유 공간 확인"
 
 msgid "CheckForNewVersion"
-msgstr ""
+msgstr "새 버전 확인"
 
 msgid "Checksum Calculator"
-msgstr ""
+msgstr "체크섬 계산기"
 
 msgid "Checksum Files (*.%s)"
-msgstr ""
+msgstr "체크섬 파일(*.%s)"
 
 msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
-msgstr ""
+msgstr "체크섬 파일(*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
 
 msgid "Checksum file saved successfully."
-msgstr ""
+msgstr "체크섬 파일이 성공적으로 저장되었습니다."
 
 msgid "Choose..."
-msgstr ""
+msgstr "선택하세요..."
 
 msgid "Chunk Size Preset:"
-msgstr ""
+msgstr "청크 크기 사전 설정:"
 
 msgid "Clear All Selections"
-msgstr ""
+msgstr "모든 선택 사항 지우기"
 
 msgid "Clear Completed"
-msgstr ""
+msgstr "클리어 완료"
 
 msgid "Clear File Filter"
-msgstr ""
+msgstr "파일 필터 지우기"
 
 msgid "Clear Shortcuts"
-msgstr ""
+msgstr "단축키 지우기"
 
 msgid "Clear all marks"
-msgstr ""
+msgstr "모든 표시 지우기"
 
 msgid "Clear filter"
-msgstr ""
+msgstr "필터 지우기"
 
 msgid "Clear grouping"
-msgstr ""
+msgstr "그룹화 지우기"
 
 msgid "Client Parameters"
-msgstr ""
+msgstr "클라이언트 매개변수"
 
 msgid "ClientParameters"
-msgstr ""
+msgstr "클라이언트 매개변수"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
 #: src/atbcmder/ui/image_viewer.py:142
@@ -729,70 +731,70 @@ msgid "Close &All Tabs"
 msgstr "모든 탭 닫기(&A)"
 
 msgid "Close All Tabs"
-msgstr ""
+msgstr "모든 탭 닫기"
 
 msgid "Close Current Tab"
-msgstr ""
+msgstr "현재 탭 닫기"
 
 #: src/atbcmder/ui/main_window.py:1168
 msgid "Close Duplicate Tabs"
 msgstr "중복 탭 닫기"
 
 msgid "Close Other Tabs"
-msgstr ""
+msgstr "다른 탭 닫기"
 
 msgid "Close Window"
-msgstr ""
+msgstr "창 닫기"
 
 msgid "Close all tabs"
-msgstr ""
+msgstr "모든 탭 닫기"
 
 #: src/atbcmder/ui/quick_search_overlay.py:59
 msgid "Close filter panel"
 msgstr "필터 패널 닫기"
 
 msgid "Close other tabs"
-msgstr ""
+msgstr "다른 탭 닫기"
 
 msgid "Close tab"
-msgstr ""
+msgstr "탭 닫기"
 
 msgid "Close tab on double-click"
-msgstr ""
+msgstr "더블클릭 시 탭 닫기"
 
 msgid "CloseWindow"
-msgstr ""
+msgstr "창 닫기"
 
 msgid "CmdLineInPath"
-msgstr ""
+msgstr "CmdLineInPath"
 
 msgid "Colors configuration"
-msgstr ""
+msgstr "색상 구성"
 
 msgid "Column Widths"
-msgstr ""
+msgstr "열 너비"
 
 msgid "Column auto-fit mode:"
-msgstr ""
+msgstr "열 자동 맞춤 모드:"
 
 msgid "Columns View Mode"
-msgstr ""
+msgstr "열 보기 모드"
 
 msgid "Columns view"
-msgstr ""
+msgstr "열 보기"
 
 #: src/atbcmder/ui/main_window.py:805
 msgid "Com&bine Files..."
 msgstr "파일 결합(&B)..."
 
 msgid "Combine Files"
-msgstr ""
+msgstr "파일 결합"
 
 msgid "Combine split files"
-msgstr ""
+msgstr "분할된 파일 결합"
 
 msgid "Combining files..."
-msgstr ""
+msgstr "파일 결합 중..."
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:499
@@ -800,16 +802,16 @@ msgid "Command"
 msgstr "명령"
 
 msgid "Command Line in Current Path"
-msgstr ""
+msgstr "현재 경로의 명령줄"
 
 msgid "Command Parameters (Debug)"
 msgstr "명령 매개변수 (디버그)"
 
 msgid "Command history"
-msgstr ""
+msgstr "명령 내역"
 
 msgid "Command history entries:"
-msgstr ""
+msgstr "명령 기록 항목:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:710
 #: src/atbcmder/ui/options/page_toolbar.py:268
@@ -836,50 +838,50 @@ msgid "Compare Directories"
 msgstr "디렉터리 비교"
 
 msgid "Compare File Differences"
-msgstr ""
+msgstr "파일 차이점 비교"
 
 msgid "Compare File Entries"
-msgstr ""
+msgstr "파일 항목 비교"
 
 msgid "Compare Files"
-msgstr ""
+msgstr "파일 비교"
 
 msgid "Compare Files by Content"
-msgstr ""
+msgstr "콘텐츠별로 파일 비교"
 
 #: src/atbcmder/ui/main_window.py:778
 msgid "Compare by &Contents"
 msgstr "내용별 비교(&C)"
 
 msgid "Compare by content"
-msgstr ""
+msgstr "내용별 비교"
 
 msgid "Compare directories"
-msgstr ""
+msgstr "디렉토리 비교"
 
 msgid "Compare files"
-msgstr ""
+msgstr "파일 비교"
 
 msgid "Compare subdirectories"
-msgstr ""
+msgstr "하위 디렉터리 비교"
 
 msgid "Compare — %s ↔ %s"
 msgstr "비교 — %s ↔ %s"
 
 msgid "CompareFileEntries"
-msgstr ""
+msgstr "비교파일항목"
 
 msgid "CompareFiles"
-msgstr ""
+msgstr "파일 비교"
 
 msgid "Comparing: %s"
-msgstr ""
+msgstr "비교 중: %s"
 
 msgid "Comparison finished. Found %d differences."
-msgstr ""
+msgstr "비교가 끝났습니다. %d개의 차이점을 발견했습니다."
 
 msgid "Completion candidates:"
-msgstr ""
+msgstr "수료 후보자:"
 
 msgid "Compression"
 msgstr "압축"
@@ -888,20 +890,20 @@ msgid "Compression Level:"
 msgstr "압축 레벨:"
 
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "구성 디렉터리 핫 목록"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "구성"
 
 msgid "Configuration / options"
-msgstr ""
+msgstr "구성/옵션"
 
 msgid "Configuration exported to {0}"
-msgstr ""
+msgstr "구성을 {0}(으)로 내보냈습니다."
 
 msgid "Configuration imported from {0}"
-msgstr ""
+msgstr "{0}에서 가져온 구성"
 
 #: src/atbcmder/ui/main_window.py:1249
 msgid "Configuration of Archivers"
@@ -924,188 +926,188 @@ msgid "Configuration of folder tabs"
 msgstr "폴더 탭 구성"
 
 msgid "Configure Button Bar"
-msgstr ""
+msgstr "버튼바 구성"
 
 msgid "Configure Colors"
-msgstr ""
+msgstr "색상 구성"
 
 msgid "Configure Custom Columns"
-msgstr ""
+msgstr "사용자 정의 열 구성"
 
 msgid "Configure Directory Hotlist"
-msgstr ""
+msgstr "디렉터리 핫리스트 구성"
 
 msgid "Configure Directory Hotlist..."
 msgstr "디렉터리 단축 목록 구성..."
 
 msgid "Configure Directory Sorting"
-msgstr ""
+msgstr "디렉터리 정렬 구성"
 
 msgid "Configure Editor"
-msgstr ""
+msgstr "편집기 구성"
 
 msgid "Configure Favorites"
-msgstr ""
+msgstr "즐겨찾기 구성"
 
 msgid "Configure File Associations"
-msgstr ""
+msgstr "파일 연결 구성"
 
 msgid "Configure File Hotlist"
-msgstr ""
+msgstr "파일 핫리스트 구성"
 
 msgid "Configure File Name Colors"
-msgstr ""
+msgstr "파일 이름 색상 구성"
 
 msgid "Configure File Operations"
-msgstr ""
+msgstr "파일 작업 구성"
 
 msgid "Configure Fonts"
-msgstr ""
+msgstr "글꼴 구성"
 
 msgid "Configure Hotkeys"
-msgstr ""
+msgstr "단축키 구성"
 
 msgid "Configure Icons"
-msgstr ""
+msgstr "아이콘 구성"
 
 msgid "Configure Ignore List"
-msgstr ""
+msgstr "무시 목록 구성"
 
 msgid "Configure Language"
-msgstr ""
+msgstr "언어 구성"
 
 msgid "Configure Layout"
-msgstr ""
+msgstr "레이아웃 구성"
 
 msgid "Configure Left Panel"
-msgstr ""
+msgstr "왼쪽 패널 구성"
 
 msgid "Configure Menu"
-msgstr ""
+msgstr "메뉴 구성"
 
 msgid "Configure Miscellaneous Options"
-msgstr ""
+msgstr "기타 옵션 구성"
 
 msgid "Configure Packer Plugins"
-msgstr ""
+msgstr "패커 플러그인 구성"
 
 msgid "Configure Panels"
-msgstr ""
+msgstr "패널 구성"
 
 msgid "Configure Plugins"
-msgstr ""
+msgstr "플러그인 구성"
 
 msgid "Configure Preview"
-msgstr ""
+msgstr "미리보기 구성"
 
 msgid "Configure Right Panel"
-msgstr ""
+msgstr "오른쪽 패널 구성"
 
 msgid "Configure Tabs"
-msgstr ""
+msgstr "탭 구성"
 
 msgid "Configure Terminal"
-msgstr ""
+msgstr "터미널 구성"
 
 msgid "Configure Toolbar"
-msgstr ""
+msgstr "도구 모음 구성"
 
 msgid "Configure Tree View"
-msgstr ""
+msgstr "트리 보기 구성"
 
 msgid "Configure View Options"
-msgstr ""
+msgstr "보기 옵션 구성"
 
 msgid "Configure Viewer"
-msgstr ""
+msgstr "뷰어 구성"
 
 msgid "Configure an AI provider before using Semantic Filter."
-msgstr ""
+msgstr "의미 체계 필터를 사용하기 전에 AI 공급자를 구성하세요."
 
 msgid "Configure..."
-msgstr ""
+msgstr "구성..."
 
 msgid "Confirm Delete"
-msgstr ""
+msgstr "삭제 확인"
 
 msgid "Confirm Exit"
-msgstr ""
+msgstr "종료 확인"
 
 msgid "Confirm File Overwrite"
-msgstr ""
+msgstr "파일 덮어쓰기 확인"
 
 msgid "Confirm Synchronization"
-msgstr ""
+msgstr "동기화 확인"
 
 msgid "Confirm Wipe"
-msgstr ""
+msgstr "초기화 확인"
 
 msgid "Confirm close all tabs"
-msgstr ""
+msgstr "모든 탭 닫기 확인"
 
 #: src/atbcmder/ui/options/page_tabs.py:91
 msgid "Confirm close locked tabs"
 msgstr "잠긴 탭 닫기 확인"
 
 msgid "Confirm delete operations"
-msgstr ""
+msgstr "삭제 작업 확인"
 
 msgid "Confirm file overwrite conflicts"
-msgstr ""
+msgstr "파일 덮어쓰기 충돌 확인"
 
 msgid "Conflict"
-msgstr ""
+msgstr "갈등"
 
 msgid "Conflict Resolution"
-msgstr ""
+msgstr "갈등 해결"
 
 msgid "Connect"
-msgstr ""
+msgstr "연결하다"
 
 msgid "Connect to FTP"
-msgstr ""
+msgstr "FTP에 연결"
 
 msgid "Connect to FTP Server"
-msgstr ""
+msgstr "FTP 서버에 연결"
 
 msgid "Connect to Google Drive"
-msgstr ""
+msgstr "Google 드라이브에 연결"
 
 msgid "Connect to Network Drive"
-msgstr ""
+msgstr "네트워크 드라이브에 연결"
 
 msgid "Connect to Network Server"
-msgstr ""
+msgstr "네트워크 서버에 연결"
 
 msgid "Connect to SFTP Server"
-msgstr ""
+msgstr "SFTP 서버에 연결"
 
 msgid "Connect to Samba Share"
-msgstr ""
+msgstr "Samba 공유에 연결"
 
 msgid "Connect to Samba share"
-msgstr ""
+msgstr "Samba 공유에 연결"
 
 msgid "Connect to WebDAV"
-msgstr ""
+msgstr "WebDAV에 연결"
 
 msgid "Connect via SFTP"
-msgstr ""
+msgstr "SFTP를 통해 연결"
 
 msgid "Connection '%s' saved."
-msgstr ""
+msgstr "'%s' 연결이 저장되었습니다."
 
 msgid "Connection Details"
-msgstr ""
+msgstr "연결 세부정보"
 
 msgid "Connection failed: %s"
-msgstr ""
+msgstr "연결 실패: %s"
 
 msgid "Context Menu"
-msgstr ""
+msgstr "상황에 맞는 메뉴"
 
 msgid "Convert Case:"
-msgstr ""
+msgstr "케이스 변환:"
 
 #: src/atbcmder/ui/main_window.py:718
 #: src/atbcmder/ui/main_window.py:1424
@@ -1119,89 +1121,89 @@ msgid "Copy"
 msgstr "복사"
 
 msgid "Copy (to clipboard)"
-msgstr ""
+msgstr "복사(클립보드로)"
 
 msgid "Copy Buffer"
-msgstr ""
+msgstr "버퍼 복사"
 
 msgid "Copy File Details"
-msgstr ""
+msgstr "파일 세부정보 복사"
 
 msgid "Copy File Name to Clipboard"
-msgstr ""
+msgstr "파일 이름을 클립보드에 복사"
 
 msgid "Copy Filenames to Clipboard"
-msgstr ""
+msgstr "파일 이름을 클립보드에 복사"
 
 msgid "Copy Files"
-msgstr ""
+msgstr "파일 복사"
 
 msgid "Copy Full File Path to Clipboard"
-msgstr ""
+msgstr "전체 파일 경로를 클립보드에 복사"
 
 msgid "Copy Full Names to Clipboard"
-msgstr ""
+msgstr "전체 이름을 클립보드에 복사"
 
 msgid "Copy Full Path"
-msgstr ""
+msgstr "전체 경로 복사"
 
 msgid "Copy Full Paths to Clipboard"
-msgstr ""
+msgstr "전체 경로를 클립보드에 복사"
 
 msgid "Copy Left To Right"
-msgstr ""
+msgstr "왼쪽에서 오른쪽으로 복사"
 
 msgid "Copy Names"
-msgstr ""
+msgstr "이름 복사"
 
 msgid "Copy Names to Clipboard"
-msgstr ""
+msgstr "클립보드에 이름 복사"
 
 msgid "Copy Progress"
-msgstr ""
+msgstr "복사 진행"
 
 msgid "Copy Right Panel"
-msgstr ""
+msgstr "오른쪽 패널 복사"
 
 msgid "Copy Right To Left"
-msgstr ""
+msgstr "오른쪽에서 왼쪽으로 복사"
 
 msgid "Copy Same Panel"
-msgstr ""
+msgstr "동일한 패널 복사"
 
 msgid "Copy Selected File Names"
-msgstr ""
+msgstr "선택한 파일 이름 복사"
 
 msgid "Copy Selected to Clipboard"
-msgstr ""
+msgstr "선택한 항목을 클립보드에 복사"
 
 msgid "Copy Selection"
-msgstr ""
+msgstr "선택 항목 복사"
 
 msgid "Copy Tab to Other Panel"
-msgstr ""
+msgstr "탭을 다른 패널로 복사"
 
 msgid "Copy Using Panel 1"
-msgstr ""
+msgstr "패널 1을 사용하여 복사"
 
 msgid "Copy Using Panel 2"
-msgstr ""
+msgstr "패널 2를 사용하여 복사"
 
 msgid "Copy Without Confirmation"
-msgstr ""
+msgstr "확인 없이 복사"
 
 #: src/atbcmder/ui/main_window.py:918
 msgid "Copy all shown &columns"
 msgstr "표시된 모든 열 복사(&C)"
 
 msgid "Copy attributes"
-msgstr ""
+msgstr "속성 복사"
 
 msgid "Copy attributes (xattr)"
-msgstr ""
+msgstr "속성 복사(xattr)"
 
 msgid "Copy date/time"
-msgstr ""
+msgstr "날짜/시간 복사"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -1209,97 +1211,97 @@ msgid "Copy file(s)"
 msgstr "파일 복사"
 
 msgid "Copy filename to clipboard"
-msgstr ""
+msgstr "파일 이름을 클립보드에 복사"
 
 msgid "Copy full file path to clipboard"
-msgstr ""
+msgstr "전체 파일 경로를 클립보드에 복사"
 
 msgid "Copy full names to clipboard"
-msgstr ""
+msgstr "전체 이름을 클립보드에 복사"
 
 msgid "Copy full path to clipboard"
-msgstr ""
+msgstr "전체 경로를 클립보드에 복사"
 
 msgid "Copy marked names"
-msgstr ""
+msgstr "표시된 이름 복사"
 
 msgid "Copy names to clipboard"
-msgstr ""
+msgstr "클립보드에 이름 복사"
 
 msgid "Copy ownership"
-msgstr ""
+msgstr "소유권 복사"
 
 msgid "Copy selected %d files?"
-msgstr ""
+msgstr "선택한 %d개 파일을 복사하시겠습니까?"
 
 msgid "Copy selected %s?"
-msgstr ""
+msgstr "선택한 %s을(를) 복사하시겠습니까?"
 
 msgid "Copy selected files"
-msgstr ""
+msgstr "선택한 파일 복사"
 
 msgid "Copy tab to other panel"
-msgstr ""
+msgstr "탭을 다른 패널로 복사"
 
 msgid "Copy to Left"
-msgstr ""
+msgstr "왼쪽으로 복사"
 
 msgid "Copy to Right"
-msgstr ""
+msgstr "오른쪽으로 복사"
 
 msgid "Copy without confirmation"
-msgstr ""
+msgstr "확인 없이 복사"
 
 msgid "Copy/Move Buffer Size:"
-msgstr ""
+msgstr "버퍼 크기 복사/이동:"
 
 msgid "Copy/Move/Create link/symlink"
-msgstr ""
+msgstr "복사/이동/링크 생성/symlink"
 
 msgid "CopyByPanel 1"
-msgstr ""
+msgstr "CopyByPanel 1"
 
 msgid "CopyByPanel 2"
-msgstr ""
+msgstr "CopyByPanel 2"
 
 msgid "CopyDetails"
-msgstr ""
+msgstr "세부정보 복사"
 
 msgid "CopyDialog"
-msgstr ""
+msgstr "복사대화상자"
 
 msgid "CopyNames"
-msgstr ""
+msgstr "이름 복사"
 
 msgid "CopyProgressCancel"
-msgstr ""
+msgstr "복사진행취소"
 
 msgid "CopyRightPanel"
-msgstr ""
+msgstr "복사오른쪽패널"
 
 msgid "CopyToClipboard"
-msgstr ""
+msgstr "클립보드로 복사"
 
 msgid "Correct links"
-msgstr ""
+msgstr "올바른 링크"
 
 msgid "Could not create link for %s:\n%s"
-msgstr ""
+msgstr "%s에 대한 링크를 생성할 수 없습니다:\n%s"
 
 msgid "Could not load file:\n%s"
-msgstr ""
+msgstr "파일을 로드할 수 없습니다:\n%s"
 
 msgid "Could not read properties:\n%s"
-msgstr ""
+msgstr "속성을 읽을 수 없습니다.\n%s"
 
 msgid "Could not save file:\n%s"
-msgstr ""
+msgstr "파일을 저장할 수 없습니다:\n%s"
 
 msgid "Count"
-msgstr ""
+msgstr "개수"
 
 msgid "Count Directory Content"
-msgstr ""
+msgstr "디렉터리 콘텐츠 개수"
 
 msgid "Counter Settings"
 msgstr "카운터 설정"
@@ -1309,50 +1311,50 @@ msgid "Create &Hard Link..."
 msgstr "하드 링크 만들기(&H)..."
 
 msgid "Create Directory"
-msgstr ""
+msgstr "디렉토리 생성"
 
 msgid "Create File Link"
-msgstr ""
+msgstr "파일 링크 생성"
 
 msgid "Create Hard Link"
-msgstr ""
+msgstr "하드 링크 생성"
 
 #: src/atbcmder/ui/main_window.py:752
 msgid "Create Symbolic &Link..."
 msgstr "심볼릭 링크 만들기(&L)..."
 
 msgid "Create Symbolic Link"
-msgstr ""
+msgstr "심볼릭 링크 생성"
 
 msgid "Create a log file:"
-msgstr ""
+msgstr "로그 파일을 생성합니다:"
 
 msgid "Create and Edit New File"
-msgstr ""
+msgstr "새 파일 생성 및 편집"
 
 msgid "Create archive file:"
-msgstr ""
+msgstr "아카이브 파일 생성:"
 
 msgid "Create directory"
-msgstr ""
+msgstr "디렉터리 생성"
 
 msgid "Create file link"
-msgstr ""
+msgstr "파일 링크 생성"
 
 msgid "Create hard link"
-msgstr ""
+msgstr "하드 링크 생성"
 
 msgid "Create symbolic link"
-msgstr ""
+msgstr "심볼릭 링크 생성"
 
 msgid "Create/Delete directories"
-msgstr ""
+msgstr "디렉토리 생성/삭제"
 
 msgid "Created"
-msgstr ""
+msgstr "생성됨"
 
 msgid "Current directory"
-msgstr ""
+msgstr "현재 디렉토리"
 
 msgid "Custom Size..."
 msgstr "사용자 정의 크기..."
@@ -1361,32 +1363,32 @@ msgid "Custom Size:"
 msgstr "사용자 정의 크기:"
 
 msgid "Custom columns configuration"
-msgstr ""
+msgstr "맞춤 열 구성"
 
 #: src/atbcmder/ui/main_window.py:1441
 msgid "Cut"
 msgstr "잘라내기"
 
 msgid "Cut Selected to Clipboard"
-msgstr ""
+msgstr "선택한 항목을 클립보드로 잘라내기"
 
 msgid "Cut Selection"
-msgstr ""
+msgstr "컷 선택"
 
 msgid "CutToClipboard"
-msgstr ""
+msgstr "클립보드로 잘라내기"
 
 msgid "DSX Plugin Configuration"
-msgstr ""
+msgstr "DSX 플러그인 구성"
 
 msgid "DSX Plugin Options"
-msgstr ""
+msgstr "DSX 플러그인 옵션"
 
 msgid "DSX plugin config"
-msgstr ""
+msgstr "DSX 플러그인 구성"
 
 msgid "DSX plugin options"
-msgstr ""
+msgstr "DSX 플러그인 옵션"
 
 #: src/atbcmder/ui/main_window.py:1484
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1394,28 +1396,28 @@ msgid "Date"
 msgstr "날짜"
 
 msgid "Date/Time Format"
-msgstr ""
+msgstr "날짜/시간 형식"
 
 msgid "Debug"
-msgstr ""
+msgstr "디버그"
 
 msgid "Debug Mode"
-msgstr ""
+msgstr "디버그 모드"
 
 msgid "Default"
-msgstr ""
+msgstr "기본값"
 
 msgid "Default Archive Format"
-msgstr ""
+msgstr "기본 아카이브 형식"
 
 msgid "Default Font Size:"
-msgstr ""
+msgstr "기본 글꼴 크기:"
 
 msgid "Default compression level:"
-msgstr ""
+msgstr "기본 압축 수준:"
 
 msgid "Default format:"
-msgstr ""
+msgstr "기본 형식:"
 
 #: src/atbcmder/ui/main_window.py:733
 #: src/atbcmder/ui/main_window.py:1434
@@ -1426,44 +1428,44 @@ msgid "Delete"
 msgstr "삭제"
 
 msgid "Delete Connection"
-msgstr ""
+msgstr "연결 삭제"
 
 msgid "Delete Files"
-msgstr ""
+msgstr "파일 삭제"
 
 msgid "Delete Full Files List"
-msgstr ""
+msgstr "전체 파일 목록 삭제"
 
 msgid "Delete Progress"
-msgstr ""
+msgstr "진행상황 삭제"
 
 msgid "Delete Selected Files List"
-msgstr ""
+msgstr "선택한 파일 목록 삭제"
 
 msgid "Delete connection '%s'?"
-msgstr ""
+msgstr "연결 '%s'을(를) 삭제하시겠습니까?"
 
 msgid "Delete from Right"
-msgstr ""
+msgstr "오른쪽에서 삭제"
 
 msgid "Delete selected connection"
-msgstr ""
+msgstr "선택한 연결 삭제"
 
 msgid "Delete selected files"
-msgstr ""
+msgstr "선택한 파일 삭제"
 
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "삭제..."
 
 msgid "DeleteFullFilesList"
-msgstr ""
+msgstr "전체파일목록삭제"
 
 msgid "DeleteSelectedFilesList"
-msgstr ""
+msgstr "선택한파일목록삭제"
 
 msgid "Describe files to find..."
-msgstr ""
+msgstr "찾을 파일 설명..."
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/semantic_help_dialog.py:45
@@ -1472,58 +1474,58 @@ msgid "Description"
 msgstr "설명"
 
 msgid "Deselect All"
-msgstr ""
+msgstr "모두 선택 취소"
 
 msgid "Deselect All Files"
-msgstr ""
+msgstr "모든 파일 선택 취소"
 
 msgid "Deselect All with Current Extension"
-msgstr ""
+msgstr "현재 내선 번호가 있는 항목 모두 선택 취소"
 
 msgid "Deselect All with Current Name"
-msgstr ""
+msgstr "현재 이름이 있는 항목 모두 선택 취소"
 
 msgid "Deselect Everything"
-msgstr ""
+msgstr "모두 선택 취소"
 
 msgid "Deselect Group"
-msgstr ""
+msgstr "그룹 선택 해제"
 
 msgid "Deselect Group (Wildcard)..."
-msgstr ""
+msgstr "그룹 선택 취소(와일드카드)..."
 
 msgid "Deselect Group by Pattern"
-msgstr ""
+msgstr "패턴별 그룹 선택 해제"
 
 msgid "Deselect Matching Extension"
-msgstr ""
+msgstr "일치하는 확장 프로그램 선택 취소"
 
 msgid "Deselect Pattern"
-msgstr ""
+msgstr "패턴 선택 해제"
 
 msgid "Deselect all"
-msgstr ""
+msgstr "모두 선택 취소"
 
 msgid "Deselected"
-msgstr ""
+msgstr "선택 해제됨"
 
 msgid "Details"
-msgstr ""
+msgstr "세부정보"
 
 msgid "Detected system language: %s"
-msgstr ""
+msgstr "감지된 시스템 언어: %s"
 
 msgid "Differ"
-msgstr ""
+msgstr "다르다"
 
 msgid "Difference %d of %d"
 msgstr "차이점 %d / %d"
 
 msgid "Digits:"
-msgstr ""
+msgstr "숫자:"
 
 msgid "Dir/File Conflict"
-msgstr ""
+msgstr "디렉터리/파일 충돌"
 
 #: src/atbcmder/ui/quick_search_overlay.py:47
 #: src/atbcmder/ui/options/page_quicksearch.py:91
@@ -1545,124 +1547,124 @@ msgid "Directory Hotlist"
 msgstr "자주 찾는 디렉터리 목록"
 
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr ""
+msgstr "디렉토리 핫리스트(드래그 앤 드롭으로 재정렬)"
 
 msgid "Directory hotlist configuration"
-msgstr ""
+msgstr "디렉토리 핫리스트 구성"
 
 msgid "DirectoryHotlist"
-msgstr ""
+msgstr "디렉토리핫리스트"
 
 msgid "DirectoryHotlistAdd"
-msgstr ""
+msgstr "디렉토리핫리스트추가"
 
 msgid "DirectoryHotlistConfigure"
-msgstr ""
+msgstr "디렉토리핫리스트구성"
 
 msgid "DirectoryHotlistExpandAll"
-msgstr ""
+msgstr "디렉토리핫리스트확장모두"
 
 msgid "DirectoryHotlistInsert"
-msgstr ""
+msgstr "디렉토리핫리스트삽입"
 
 msgid "DirectoryHotlistRefresh"
-msgstr ""
+msgstr "디렉토리핫리스트새로고침"
 
 msgid "DirectoryHotlistSortBy"
-msgstr ""
+msgstr "디렉토리핫리스트정렬 기준"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "연결 끊기"
 
 msgid "Disconnect FTP"
-msgstr ""
+msgstr "FTP 연결 끊기"
 
 msgid "Disconnect Google Drive"
-msgstr ""
+msgstr "Google 드라이브 연결 해제"
 
 msgid "Disconnect SFTP"
-msgstr ""
+msgstr "SFTP 연결 끊기"
 
 msgid "Disconnect Samba"
-msgstr ""
+msgstr "삼바 연결 끊기"
 
 msgid "Disconnect WebDAV"
-msgstr ""
+msgstr "WebDAV 연결 끊기"
 
 msgid "Disconnect from FTP Server"
-msgstr ""
+msgstr "FTP 서버에서 연결 끊기"
 
 msgid "Disconnect from Google Drive"
-msgstr ""
+msgstr "Google 드라이브에서 연결 해제"
 
 msgid "Disconnect from Network Drive"
-msgstr ""
+msgstr "네트워크 드라이브 연결 끊기"
 
 msgid "Disconnect from SFTP Server"
-msgstr ""
+msgstr "SFTP 서버 연결 끊기"
 
 msgid "Disconnect from Samba Share"
-msgstr ""
+msgstr "Samba 공유 연결 끊기"
 
 msgid "Disconnect from WebDAV"
-msgstr ""
+msgstr "WebDAV 연결 끊기"
 
 msgid "Disk Benchmark"
-msgstr ""
+msgstr "디스크 벤치마크"
 
 msgid "Disk Operation"
-msgstr ""
+msgstr "디스크 작업"
 
 msgid "Disk benchmark"
-msgstr ""
+msgstr "디스크 벤치마크"
 
 msgid "Disk images"
-msgstr ""
+msgstr "디스크 이미지"
 
 msgid "DiskOperation"
-msgstr ""
+msgstr "디스크작업"
 
 msgid "Do Any Cm Command"
-msgstr ""
+msgstr "Cm 명령을 수행하십시오."
 
 msgid "Do you really want to delete log file (%s)?"
-msgstr ""
+msgstr "로그 파일(%s)을 삭제하시겠습니까?"
 
 msgid "Documents"
-msgstr ""
+msgstr "문서"
 
 msgid "Double-click action:"
-msgstr ""
+msgstr "두 번 클릭 동작:"
 
 msgid "Download Files"
-msgstr ""
+msgstr "파일 다운로드"
 
 msgid "DownloadFiles"
-msgstr ""
+msgstr "파일 다운로드"
 
 msgid "Drop readonly flag"
-msgstr ""
+msgstr "읽기 전용 플래그 삭제"
 
 msgid "Dual View"
-msgstr ""
+msgstr "듀얼 뷰"
 
 msgid "Duplicate Current Tab"
-msgstr ""
+msgstr "현재 탭 복제"
 
 msgid "Duplicate selected connection"
-msgstr ""
+msgstr "선택한 연결 복제"
 
 msgid "Duplicatetab"
-msgstr ""
+msgstr "복제탭"
 
 msgid "ETA: %s"
-msgstr ""
+msgstr "예상 시간: %s"
 
 msgid "ETA: --"
-msgstr ""
+msgstr "도착 예정 시간: --"
 
 msgid "ETA: N/A"
-msgstr ""
+msgstr "예상 시간: 해당 없음"
 
 #: src/atbcmder/ui/main_window.py:713
 #: src/atbcmder/ui/options/page_hotkeys.py:90
@@ -1679,34 +1681,34 @@ msgid "Edit Comment"
 msgstr "설명 편집"
 
 msgid "Edit File"
-msgstr ""
+msgstr "파일 편집"
 
 msgid "Edit Find"
-msgstr ""
+msgstr "편집 찾기"
 
 msgid "Edit Find Next"
-msgstr ""
+msgstr "편집 다음 찾기"
 
 msgid "Edit Find Previous"
-msgstr ""
+msgstr "편집 이전 찾기"
 
 msgid "Edit Hotkey"
-msgstr ""
+msgstr "단축키 편집"
 
 msgid "Edit Script"
-msgstr ""
+msgstr "스크립트 편집"
 
 msgid "Edit Select All"
-msgstr ""
+msgstr "편집 모두 선택"
 
 msgid "Edit as Plain Text"
-msgstr ""
+msgstr "일반 텍스트로 편집"
 
 msgid "Edit file"
-msgstr ""
+msgstr "파일 편집"
 
 msgid "Edit script"
-msgstr ""
+msgstr "스크립트 편집"
 
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:500
@@ -1714,110 +1716,110 @@ msgid "Edit..."
 msgstr "편집..."
 
 msgid "EditCopy"
-msgstr ""
+msgstr "편집복사"
 
 msgid "EditCut"
-msgstr ""
+msgstr "편집컷"
 
 msgid "EditNew"
-msgstr ""
+msgstr "편집새로 만들기"
 
 msgid "EditPaste"
-msgstr ""
+msgstr "편집붙여넣기"
 
 msgid "EditPlainText"
-msgstr ""
+msgstr "편집일반텍스트"
 
 msgid "EditRedo"
-msgstr ""
+msgstr "편집다시 실행"
 
 msgid "EditUndo"
-msgstr ""
+msgstr "편집실행 취소"
 
 #: src/atbcmder/ui/options/page_editor.py:16
 msgid "Editor"
 msgstr "편집기"
 
 msgid "Editor configuration"
-msgstr ""
+msgstr "편집기 구성"
 
 msgid "Eject"
-msgstr ""
+msgstr "꺼내기"
 
 msgid "Eject Disk"
-msgstr ""
+msgstr "디스크 꺼내기"
 
 msgid "Eject Media"
-msgstr ""
+msgstr "미디어 꺼내기"
 
 msgid "EjectDisk"
-msgstr ""
+msgstr "디스크 꺼내기"
 
 msgid "Enable AI fallback"
-msgstr ""
+msgstr "AI 대체 활성화"
 
 msgid "Enable Maximize Window"
-msgstr ""
+msgstr "최대화 창 활성화"
 
 msgid "Enable Minimize Window"
-msgstr ""
+msgstr "창 최소화 활성화"
 
 msgid "Enable Restore Window"
-msgstr ""
+msgstr "복원 창 활성화"
 
 msgid "Enable Semantic Filter"
-msgstr ""
+msgstr "의미 필터 활성화"
 
 msgid "Enable command templates"
-msgstr ""
+msgstr "명령 템플릿 활성화"
 
 msgid "Enable size-based log rotation"
-msgstr ""
+msgstr "크기 기반 로그 회전 활성화"
 
 msgid "EnableMaximizeWindow"
-msgstr ""
+msgstr "활성화최대화 창"
 
 msgid "EnableMinimizeWindow"
-msgstr ""
+msgstr "최소화 창 활성화"
 
 msgid "EnableRestoreWindow"
-msgstr ""
+msgstr "복원 창 활성화"
 
 msgid "Enabled"
-msgstr ""
+msgstr "활성화됨"
 
 msgid "Encrypt archive header"
-msgstr ""
+msgstr "아카이브 헤더 암호화"
 
 msgid "Ending (last character before a typed dot . must match)"
-msgstr ""
+msgstr "끝(입력한 점 앞의 마지막 문자. 일치해야 함)"
 
 msgid "Enter Spotlight query:"
-msgstr ""
+msgstr "Spotlight 쿼리를 입력하세요."
 
 msgid "Enter filename:"
-msgstr ""
+msgstr "파일 이름 입력:"
 
 msgid "Enter folder name:"
-msgstr ""
+msgstr "폴더 이름 입력:"
 
 msgid "Enter name for tab set:"
 msgstr "탭 세트 이름 입력:"
 
 msgid "Enter name of new file:"
-msgstr ""
+msgstr "새 파일 이름 입력:"
 
 msgid "Enter new tab name:"
-msgstr ""
+msgstr "새 탭 이름 입력:"
 
 msgid "Enter shell command here..."
-msgstr ""
+msgstr "여기에 쉘 명령을 입력하세요..."
 
 msgid "Enter wildcard pattern (e.g. *.txt):"
-msgstr ""
+msgstr "와일드카드 패턴 입력(예: *.txt):"
 
 msgid "Equal"
-msgstr ""
+msgstr "같음"
 
 #: src/atbcmder/ui/main_window.py:1339
 #: src/atbcmder/ui/main_window.py:2510
@@ -1834,35 +1836,35 @@ msgid "Error"
 msgstr "오류"
 
 msgid "Error Applying Permissions"
-msgstr ""
+msgstr "권한을 적용하는 중 오류가 발생했습니다."
 
 msgid "Error Creating %s"
-msgstr ""
+msgstr "%s 생성 중 오류 발생"
 
 msgid "Error Reading File"
-msgstr ""
+msgstr "파일을 읽는 중 오류가 발생했습니다."
 
 msgid "Error Running Command"
-msgstr ""
+msgstr "명령 실행 중 오류 발생"
 
 msgid "Error Saving File"
-msgstr ""
+msgstr "파일 저장 오류"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
 msgstr "정확한 이름 일치"
 
 msgid "Exchange Panels"
-msgstr ""
+msgstr "패널 교환"
 
 msgid "Exchange left/right panels"
-msgstr ""
+msgstr "왼쪽/오른쪽 패널 교환"
 
 msgid "Exclude empty directories"
-msgstr ""
+msgstr "빈 디렉터리 제외"
 
 msgid "Executable files"
-msgstr ""
+msgstr "실행 파일"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -1874,19 +1876,19 @@ msgid "Execute"
 msgstr "실행"
 
 msgid "Execute DOS Command"
-msgstr ""
+msgstr "DOS 명령 실행"
 
 msgid "Execute Shell Command"
-msgstr ""
+msgstr "쉘 명령 실행"
 
 msgid "Execute shell command"
-msgstr ""
+msgstr "쉘 명령 실행"
 
 msgid "ExecuteDOSCommand"
-msgstr ""
+msgstr "DOS 명령 실행"
 
 msgid "Executed"
-msgstr ""
+msgstr "실행됨"
 
 #: src/atbcmder/ui/main_window.py:830
 #: src/atbcmder/ui/options/page_hotkeys.py:107
@@ -1894,37 +1896,37 @@ msgid "Exit"
 msgstr "종료"
 
 msgid "Exit Application"
-msgstr ""
+msgstr "애플리케이션 종료"
 
 msgid "Exit Application Gracefully"
-msgstr ""
+msgstr "정상적으로 애플리케이션 종료"
 
 msgid "Exit Viewer"
-msgstr ""
+msgstr "뷰어 종료"
 
 msgid "Exit application"
-msgstr ""
+msgstr "애플리케이션 종료"
 
 msgid "ExitGracefully"
-msgstr ""
+msgstr "정상적으로 종료"
 
 msgid "Expand All Directories"
-msgstr ""
+msgstr "모든 디렉터리 확장"
 
 msgid "Expand All in Directory Hotlist"
-msgstr ""
+msgstr "디렉토리 핫리스트에서 모두 확장"
 
 msgid "Expand Tag"
-msgstr ""
+msgstr "태그 확장"
 
 msgid "ExpandAll"
-msgstr ""
+msgstr "모두 확장"
 
 msgid "Export Configuration"
-msgstr ""
+msgstr "구성 내보내기"
 
 msgid "Export configuration to file"
-msgstr ""
+msgstr "구성을 파일로 내보내기"
 
 #: src/atbcmder/core/fs_model.py:65
 msgid "Ext"
@@ -1938,88 +1940,88 @@ msgid "Extension Template:"
 msgstr "확장자 템플릿:"
 
 msgid "External Archive Programs"
-msgstr ""
+msgstr "외부 아카이브 프로그램"
 
 msgid "External Editor"
-msgstr ""
+msgstr "외부 편집자"
 
 msgid "External Viewer"
-msgstr ""
+msgstr "외부 뷰어"
 
 msgid "External command"
-msgstr ""
+msgstr "외부 명령"
 
 #: src/atbcmder/ui/options/page_log.py:168
 msgid "External command line execution"
 msgstr "외부 명령줄 실행"
 
 msgid "Extract Files"
-msgstr ""
+msgstr "파일 추출"
 
 msgid "Extract Files from Archive"
-msgstr ""
+msgstr "아카이브에서 파일 추출"
 
 msgid "Extract files from archive"
-msgstr ""
+msgstr "아카이브에서 파일 추출"
 
 #: src/atbcmder/ui/main_window.py:1413
 msgid "Extract here..."
 msgstr "여기에 추출..."
 
 msgid "Extract to directory:"
-msgstr ""
+msgstr "디렉토리에 추출:"
 
 msgid "ExtractFilesFromArchive"
-msgstr ""
+msgstr "ExtractFilesFromArchive"
 
 msgid "Extracting archive..."
-msgstr ""
+msgstr "아카이브 추출 중..."
 
 msgid "Extraction completed successfully."
-msgstr ""
+msgstr "추출이 성공적으로 완료되었습니다."
 
 #: src/atbcmder/ui/main_window.py:1211
 msgid "F&avorites"
 msgstr "즐겨찾기(&A)"
 
 msgid "F10 Exit"
-msgstr ""
+msgstr "F10 종료"
 
 msgid "F3 View"
-msgstr ""
+msgstr "F3 보기"
 
 msgid "F4 Edit"
-msgstr ""
+msgstr "F4 편집"
 
 msgid "F5 Copy"
-msgstr ""
+msgstr "F5 복사"
 
 msgid "F6 Move"
-msgstr ""
+msgstr "F6 이동"
 
 msgid "F7 Mkdir"
-msgstr ""
+msgstr "F7 마크디르"
 
 msgid "F8 Delete"
-msgstr ""
+msgstr "F8 삭제"
 
 msgid "F9 Refresh"
-msgstr ""
+msgstr "F9 새로 고침"
 
 msgid "Failed"
-msgstr ""
+msgstr "실패"
 
 msgid "Failed to export configuration: {0}"
-msgstr ""
+msgstr "구성 내보내기 실패: {0}"
 
 msgid "Failed to import configuration: {0}"
-msgstr ""
+msgstr "구성을 가져오지 못했습니다: {0}"
 
 msgid "Failed: %s"
-msgstr ""
+msgstr "실패: %s"
 
 msgid "Fast"
-msgstr ""
+msgstr "빠르게"
 
 #: src/atbcmder/ui/main_window.py:3761
 #: src/atbcmder/ui/main_window.py:3765
@@ -2027,7 +2029,7 @@ msgid "Favorite Tabs"
 msgstr "즐겨찾기 탭"
 
 msgid "Favorites configuration"
-msgstr ""
+msgstr "즐겨찾기 구성"
 
 #: src/atbcmder/ui/main_window.py:706
 #: src/atbcmder/ui/main_window.py:1508
@@ -2038,81 +2040,81 @@ msgid "File '%s' not found in opposite panel."
 msgstr "반대쪽 패널에서 '%s' 파일을 찾을 수 없습니다."
 
 msgid "File Associations"
-msgstr ""
+msgstr "파일 연결"
 
 msgid "File Attributes"
-msgstr ""
+msgstr "파일 속성"
 
 msgid "File Conflict"
-msgstr ""
+msgstr "파일 충돌"
 
 msgid "File Exit"
-msgstr ""
+msgstr "파일 종료"
 
 msgid "File Lists"
-msgstr ""
+msgstr "파일 목록"
 
 msgid "File Name Template:"
-msgstr ""
+msgstr "파일 이름 템플릿:"
 
 msgid "File Operations Configuration"
-msgstr ""
+msgstr "파일 작업 구성"
 
 msgid "File Ops"
-msgstr ""
+msgstr "파일 운영"
 
 msgid "File Panel"
-msgstr ""
+msgstr "파일 패널"
 
 msgid "File Properties"
-msgstr ""
+msgstr "파일 속성"
 
 msgid "File Properties / Attributes"
 msgstr "파일 속성 / 특성"
 
 msgid "File Save"
-msgstr ""
+msgstr "파일 저장"
 
 msgid "File Views"
-msgstr ""
+msgstr "파일 보기"
 
 msgid "File already exists: %s"
-msgstr ""
+msgstr "파일이 이미 존재합니다: %s"
 
 msgid "File association"
-msgstr ""
+msgstr "파일 연결"
 
 msgid "File associations"
-msgstr ""
+msgstr "파일 연결"
 
 msgid "File names pattern:"
-msgstr ""
+msgstr "파일 이름 패턴:"
 
 #: src/atbcmder/ui/options/page_log.py:146
 msgid "File operation log file"
 msgstr "파일 작업 로그 파일"
 
 msgid "File operations settings"
-msgstr ""
+msgstr "파일 작업 설정"
 
 msgid "File size:"
-msgstr ""
+msgstr "파일 크기:"
 
 #: src/atbcmder/ui/options/page_log.py:166
 msgid "File system plugins"
 msgstr "파일 시스템 플러그인"
 
 msgid "FileAssoc"
-msgstr ""
+msgstr "파일연결"
 
 msgid "FileInfo"
-msgstr ""
+msgstr "파일정보"
 
 msgid "Filename style:"
-msgstr ""
+msgstr "파일 이름 스타일:"
 
 msgid "FilenameList"
-msgstr ""
+msgstr "파일 이름목록"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -2123,67 +2125,67 @@ msgid "Files"
 msgstr "파일"
 
 msgid "Files and Directories"
-msgstr ""
+msgstr "파일 및 디렉터리"
 
 msgid "Files are identical"
 msgstr "파일이 동일합니다"
 
 msgid "Files first"
-msgstr ""
+msgstr "파일 우선"
 
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
-msgstr ""
+msgstr "파일: %d, 디렉터리: %d, 크기: %s(%d바이트)"
 
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr ""
+msgstr "파일: %d, 디렉터리: %d, 크기: ??? (???)"
 
 msgid "Filter & Verification"
-msgstr ""
+msgstr "필터링 및 검증"
 
 msgid "Filter Files by Date"
-msgstr ""
+msgstr "날짜별로 파일 필터링"
 
 msgid "Filter Files by Extension"
-msgstr ""
+msgstr "확장자로 파일 필터링"
 
 msgid "Filter Files by Name"
-msgstr ""
+msgstr "이름으로 파일 필터링"
 
 msgid "Filter Files by Pattern"
-msgstr ""
+msgstr "패턴으로 파일 필터링"
 
 msgid "Filter cleared"
-msgstr ""
+msgstr "필터가 삭제되었습니다."
 
 msgid "Filter commands..."
 msgstr "명령 필터링..."
 
 msgid "Filter icons by name…"
-msgstr ""
+msgstr "이름으로 아이콘 필터링…"
 
 msgid "FilterByDate"
-msgstr ""
+msgstr "날짜별 필터링"
 
 msgid "FilterByExt"
-msgstr ""
+msgstr "FilterByExt"
 
 msgid "FilterByName"
-msgstr ""
+msgstr "이름별 필터"
 
 msgid "FilterByPattern"
-msgstr ""
+msgstr "필터 기준 패턴"
 
 msgid "FilterClear"
-msgstr ""
+msgstr "필터지우기"
 
 msgid "Find"
-msgstr ""
+msgstr "찾기"
 
 msgid "Find & Replace"
-msgstr ""
+msgstr "찾기 및 바꾸기"
 
 msgid "Find Duplicate Files"
-msgstr ""
+msgstr "중복 파일 찾기"
 
 #: src/atbcmder/ui/search_dlg.py:120
 #: src/atbcmder/ui/search_dlg.py:321
@@ -2200,100 +2202,100 @@ msgid "Find Next"
 msgstr "다음 찾기"
 
 msgid "Find Prev"
-msgstr ""
+msgstr "이전 찾기"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "이전 찾기"
 
 msgid "Find text inside files..."
-msgstr ""
+msgstr "파일 내에서 텍스트 찾기..."
 
 msgid "Find text..."
-msgstr ""
+msgstr "텍스트 찾기..."
 
 msgid "Find word at cursor"
-msgstr ""
+msgstr "커서에서 단어 찾기"
 
 msgid "Find:"
-msgstr ""
+msgstr "찾기:"
 
 msgid "FindDupes"
-msgstr ""
+msgstr "FindDupes"
 
 msgid "First"
-msgstr ""
+msgstr "첫 번째"
 
 msgid "First Difference"
-msgstr ""
+msgstr "첫 번째 차이점"
 
 msgid "First letter uppercase"
 msgstr "첫 글자 대문자"
 
 msgid "First split file must end with .001 extension."
-msgstr ""
+msgstr "첫 번째 분할 파일은 .001 확장자로 끝나야 합니다."
 
 msgid "Fit"
 msgstr "맞춤"
 
 msgid "Fit height"
-msgstr ""
+msgstr "맞는 높이"
 
 msgid "Fit width"
-msgstr ""
+msgstr "너비에 맞게"
 
 msgid "Fixed"
-msgstr ""
+msgstr "고정"
 
 msgid "Flat View Selection"
-msgstr ""
+msgstr "평면 보기 선택"
 
 msgid "Flat buttons"
-msgstr ""
+msgstr "플랫 버튼"
 
 msgid "Flat view"
-msgstr ""
+msgstr "평면도"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
-msgstr ""
+msgstr "평면 보기가 %d개의 파일에서 잘렸습니다. 범위를 좁히거나 설정에서 Soft_cap을 높이세요."
 
 msgid "Focus Command Line"
-msgstr ""
+msgstr "포커스 명령줄"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "포커스 트리 보기"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "포커스 명령줄"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "가장 안전한 품목에 집중"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "가장 안전한 것에 집중"
 
 msgid "Folder"
-msgstr ""
+msgstr "폴더"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "폴더 탭"
 
 msgid "Folder sort mode:"
-msgstr ""
+msgstr "폴더 정렬 모드:"
 
 msgid "Folders first"
-msgstr ""
+msgstr "폴더 먼저"
 
 msgid "Follow links"
-msgstr ""
+msgstr "링크 따라가기"
 
 msgid "Follow links (tri-state)"
-msgstr ""
+msgstr "링크 따라가기(3단계)"
 
 msgid "Font size:"
-msgstr ""
+msgstr "글꼴 크기:"
 
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
@@ -2305,7 +2307,7 @@ msgid "Fonts"
 msgstr "글꼴"
 
 msgid "Fonts configuration"
-msgstr ""
+msgstr "글꼴 구성"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -2313,26 +2315,26 @@ msgid ""
 msgstr "형식은 Python strftime 패턴을 사용합니다: %Y=년, %m=월, %d=일, %H=시, %M=분, %S=초"
 
 msgid "Found %d item(s)..."
-msgstr ""
+msgstr "%d개의 항목을 찾았습니다..."
 
 #: src/atbcmder/ui/main_window.py:1020
 msgid "Full"
 msgstr "자세히"
 
 msgid "Full Path:"
-msgstr ""
+msgstr "전체 경로:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "전체 화면"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "열 때 핫리스트 트리를 완전히 확장합니다."
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "GUI 설정"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "GUI설정"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2347,103 +2349,103 @@ msgid "General"
 msgstr "일반"
 
 msgid "General Layout"
-msgstr ""
+msgstr "일반 레이아웃"
 
 msgid "General Plugin Settings"
-msgstr ""
+msgstr "일반 플러그인 설정"
 
 msgid "Go To File"
-msgstr ""
+msgstr "파일로 이동"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "한 디렉토리 위로 이동"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "첫 번째 항목으로 이동"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "홈 디렉토리로 이동"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "마지막 항목으로 이동"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "다음 드라이브로 이동"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "다음 필드로 이동"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "다음 파일로 이동"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "다음 항목으로 이동"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "선택한 다음 항목으로 이동"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "다음 탭으로 이동"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "다음 탭으로 이동(Ctrl)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "학부모 디렉토리로 이동"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "이전 드라이브로 이동"
 
 msgid "Go to Previous Field"
-msgstr ""
+msgstr "이전 필드로 이동"
 
 msgid "Go to Previous File"
-msgstr ""
+msgstr "이전 파일로 이동"
 
 msgid "Go to Previous Item"
-msgstr ""
+msgstr "이전 항목으로 이동"
 
 msgid "Go to Previous Tab"
-msgstr ""
+msgstr "이전 탭으로 이동"
 
 msgid "Go to Previous Tab (Ctrl)"
-msgstr ""
+msgstr "이전 탭으로 이동(Ctrl)"
 
 msgid "Go to Root Directory"
-msgstr ""
+msgstr "루트 디렉토리로 이동"
 
 msgid "Go to first file"
-msgstr ""
+msgstr "첫 번째 파일로 이동"
 
 msgid "Go to home directory"
-msgstr ""
+msgstr "홈 디렉토리로 이동"
 
 msgid "Go to last file"
-msgstr ""
+msgstr "마지막 파일로 이동"
 
 msgid "Go to next drive"
-msgstr ""
+msgstr "다음 드라이브로 이동"
 
 msgid "Go to next file"
-msgstr ""
+msgstr "다음 파일로 이동"
 
 msgid "Go to parent directory"
-msgstr ""
+msgstr "상위 디렉터리로 이동"
 
 msgid "Go to previous drive"
-msgstr ""
+msgstr "이전 드라이브로 이동"
 
 msgid "Go to previous file"
-msgstr ""
+msgstr "이전 파일로 이동"
 
 msgid "Go to root directory"
-msgstr ""
+msgstr "루트 디렉토리로 이동"
 
 msgid "GotoNextFile"
-msgstr ""
+msgstr "다음파일로 이동"
 
 msgid "GotoPrevFile"
-msgstr ""
+msgstr "이전파일로 이동"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2452,95 +2454,95 @@ msgid "Group"
 msgstr "그룹"
 
 msgid "GroupRename"
-msgstr ""
+msgstr "그룹이름 바꾸기"
 
 msgid "Grouping applied"
-msgstr ""
+msgstr "그룹화 적용됨"
 
 msgid "Grouping cleared"
-msgstr ""
+msgstr "그룹화가 삭제되었습니다."
 
 msgid "Hard Link"
-msgstr ""
+msgstr "하드링크"
 
 msgid "Hash Algorithm:"
-msgstr ""
+msgstr "해시 알고리즘:"
 
 msgid "Hashing cancelled."
-msgstr ""
+msgstr "해싱이 취소되었습니다."
 
 msgid "Hashing completed."
-msgstr ""
+msgstr "해싱이 완료되었습니다."
 
 msgid "Hashing: %s"
-msgstr ""
+msgstr "해싱: %s"
 
 msgid "Help"
-msgstr ""
+msgstr "도움말"
 
 msgid "Help Contents"
-msgstr ""
+msgstr "도움말 목차"
 
 msgid "Help Index"
-msgstr ""
+msgstr "도움말 색인"
 
 msgid "Help contents"
-msgstr ""
+msgstr "도움말 내용"
 
 msgid "Help index"
-msgstr ""
+msgstr "도움말 색인"
 
 msgid "Help — ATBCmder"
-msgstr ""
+msgstr "도움말 — ATBCMder"
 
 msgid "Hex View"
-msgstr ""
+msgstr "16진수 보기"
 
 msgid "Hide filter panel when not focused"
-msgstr ""
+msgstr "초점이 맞지 않을 때 필터 패널 숨기기"
 
 msgid "Hide matching items"
-msgstr ""
+msgstr "일치하는 항목 숨기기"
 
 msgid "History next"
-msgstr ""
+msgstr "다음 역사"
 
 msgid "History prev"
-msgstr ""
+msgstr "역사 이전"
 
 msgid "Horizontal File Panels"
-msgstr ""
+msgstr "수평 파일 패널"
 
 msgid "Host is required."
-msgstr ""
+msgstr "호스트가 필요합니다."
 
 msgid "Host:"
-msgstr ""
+msgstr "호스트:"
 
 msgid "Hotkey Context:"
 msgstr "단축키 컨텍스트:"
 
 msgid "Hotkey configuration"
-msgstr ""
+msgstr "단축키 구성"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
 msgstr "단축키"
 
 msgid "ICoConfig"
-msgstr ""
+msgstr "ICoConfig"
 
 msgid "Icon Configuration"
-msgstr ""
+msgstr "아이콘 구성"
 
 msgid "Icon size:"
-msgstr ""
+msgstr "아이콘 크기:"
 
 msgid "Icon:"
-msgstr ""
+msgstr "아이콘:"
 
 msgid "Icons configuration"
-msgstr ""
+msgstr "아이콘 구성"
 
 msgid "Ignore &blank lines"
 msgstr "빈 줄 무시 (&B)"
@@ -2557,121 +2559,121 @@ msgid "Ignore date"
 msgstr "날짜 무시"
 
 msgid "Image Center"
-msgstr ""
+msgstr "이미지 센터"
 
 msgid "Image View — %s"
 msgstr "이미지 보기 — %s"
 
 msgid "Image Viewing"
-msgstr ""
+msgstr "이미지 보기"
 
 msgid "Images"
-msgstr ""
+msgstr "이미지"
 
 msgid "Import Configuration"
-msgstr ""
+msgstr "구성 가져오기"
 
 msgid "Import configuration from file"
-msgstr ""
+msgstr "파일에서 구성 가져오기"
 
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
-msgstr ""
+msgstr "가져오면 현재 설정이 모두 선택한 파일의 내용으로 대체됩니다. 계속하다?"
 
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "로그 파일 이름에 날짜 포함"
 
 msgid "Index"
-msgstr ""
+msgstr "색인"
 
 msgid "Initializing..."
-msgstr ""
+msgstr "초기화 중..."
 
 msgid "Input File:"
-msgstr ""
+msgstr "입력 파일:"
 
 msgid "Insensitive"
-msgstr ""
+msgstr "둔감함"
 
 msgid "Insert File Entry"
-msgstr ""
+msgstr "파일 항목 삽입"
 
 msgid "Insert into Directory Hotlist"
-msgstr ""
+msgstr "디렉토리 핫리스트에 삽입"
 
 msgid "InsertFileEntry"
-msgstr ""
+msgstr "삽입파일항목"
 
 msgid "Inspired by ATBCmder / Total Commander."
 msgstr "ATBCmder / Total Commander에서 영감을 받음."
 
 msgid "Install"
-msgstr ""
+msgstr "설치"
 
 msgid "Install Application/Plugin"
-msgstr ""
+msgstr "애플리케이션/플러그인 설치"
 
 msgid "Install DSX Plugin"
-msgstr ""
+msgstr "DSX 플러그인 설치"
 
 msgid "Install DSX plugin"
-msgstr ""
+msgstr "DSX 플러그인 설치"
 
 msgid "InstallDSXPlugin"
-msgstr ""
+msgstr "DSX 플러그인 설치"
 
 msgid "Internal Editor"
-msgstr ""
+msgstr "내부 편집자"
 
 msgid "Internal Viewer"
-msgstr ""
+msgstr "내부 뷰어"
 
 msgid "Internal command"
-msgstr ""
+msgstr "내부 명령"
 
 msgid "InternalViewer"
-msgstr ""
+msgstr "내부 뷰어"
 
 msgid "Invert Selection"
 msgstr "선택 반전"
 
 msgid "Invert selection"
-msgstr ""
+msgstr "선택 반전"
 
 msgid "Inverted"
-msgstr ""
+msgstr "거꾸로"
 
 msgid "Invoke Editor"
-msgstr ""
+msgstr "편집기 호출"
 
 msgid "Items"
-msgstr ""
+msgstr "품목"
 
 msgid "Keep saving setting modifications for next session"
-msgstr ""
+msgstr "다음 세션을 위해 설정 수정 사항을 계속 저장합니다."
 
 msgid "Keep terminal open"
-msgstr ""
+msgstr "터미널을 열어두세요"
 
 msgid "Keyboard Settings"
-msgstr ""
+msgstr "키보드 설정"
 
 msgid "Keyboard Shortcuts"
 msgstr "키보드 단축키"
 
 msgid "Keyboard Shortcuts Help"
-msgstr ""
+msgstr "키보드 단축키 도움말"
 
 msgid "Keyboard reference"
-msgstr ""
+msgstr "키보드 참조"
 
 msgid "Keyboard shortcuts help"
-msgstr ""
+msgstr "키보드 단축키 도움말"
 
 msgid "Label:"
-msgstr ""
+msgstr "라벨:"
 
 #: src/atbcmder/ui/options/page_language.py:44
 #: src/atbcmder/ui/options/page_language.py:14
@@ -2679,55 +2681,55 @@ msgid "Language"
 msgstr "언어"
 
 msgid "Language selection"
-msgstr ""
+msgstr "언어 선택"
 
 msgid "Language:"
-msgstr ""
+msgstr "언어:"
 
 msgid "Last"
-msgstr ""
+msgstr "마지막"
 
 msgid "Last Accessed:"
-msgstr ""
+msgstr "마지막 액세스:"
 
 msgid "Last Difference"
-msgstr ""
+msgstr "마지막 차이"
 
 msgid "Last Modified:"
-msgstr ""
+msgstr "최종 수정 날짜:"
 
 msgid "Last Search"
-msgstr ""
+msgstr "마지막 검색"
 
 msgid "Last access"
-msgstr ""
+msgstr "마지막 액세스"
 
 msgid "Layout configuration"
-msgstr ""
+msgstr "레이아웃 구성"
 
 msgid "Left Directory: <b>%s</b>"
-msgstr ""
+msgstr "왼쪽 디렉토리: <b>%s</b>"
 
 msgid "Left Open Drives"
-msgstr ""
+msgstr "왼쪽 열린 드라이브"
 
 msgid "Left is newer"
-msgstr ""
+msgstr "왼쪽이 더 최신"
 
 msgid "Left margin:"
-msgstr ""
+msgstr "왼쪽 여백:"
 
 msgid "Left missing"
-msgstr ""
+msgstr "왼쪽 누락"
 
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "왼쪽: %d줄  |  오른쪽: %d줄  |  %d개 차이점"
 
 msgid "List View Mode"
-msgstr ""
+msgstr "목록 보기 모드"
 
 msgid "List view"
-msgstr ""
+msgstr "목록 보기"
 
 msgid "Load Favorite Tabs"
 msgstr "즐겨찾는 탭 불러오기"
@@ -2736,38 +2738,38 @@ msgid "Load List File"
 msgstr "목록 파일 불러오기"
 
 msgid "Load Names From File"
-msgstr ""
+msgstr "파일에서 이름 로드"
 
 msgid "Load Selection from Clipboard"
-msgstr ""
+msgstr "클립보드에서 선택 항목 로드"
 
 msgid "Load Selection from File"
-msgstr ""
+msgstr "파일에서 선택 항목 로드"
 
 msgid "Load Selection from File..."
-msgstr ""
+msgstr "파일에서 선택 항목 로드..."
 
 msgid "Load Tab"
-msgstr ""
+msgstr "로드 탭"
 
 msgid "Load Tabs"
 msgstr "탭 불러오기"
 
 msgid "Load Tabs from File"
-msgstr ""
+msgstr "파일에서 탭 로드"
 
 msgid "Load saved tab"
-msgstr ""
+msgstr "저장된 탭 로드"
 
 #: src/atbcmder/ui/main_window.py:1200
 msgid "Load tabs from Favorite Tabs"
 msgstr "즐겨찾기 탭에서 탭 불러오기"
 
 msgid "LoadSelectionFromFile"
-msgstr ""
+msgstr "파일에서 선택 로드"
 
 msgid "LoadTabs"
-msgstr ""
+msgstr "로드 탭"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -2775,13 +2777,13 @@ msgid "Log"
 msgstr "로그"
 
 msgid "Log Command Line Parameters"
-msgstr ""
+msgstr "로그 명령줄 매개변수"
 
 msgid "Log File"
 msgstr "로그 파일"
 
 msgid "Log errors"
-msgstr ""
+msgstr "오류 기록"
 
 msgid "Log file cleared"
 msgstr "로그 파일이 지워졌습니다"
@@ -2793,110 +2795,110 @@ msgid "Log file does not exist."
 msgstr "로그 파일이 존재하지 않습니다."
 
 msgid "Log files"
-msgstr ""
+msgstr "로그 파일"
 
 msgid "Log files (*.log);;All files (*)"
-msgstr ""
+msgstr "로그 파일(*.log);;모든 파일(*)"
 
 msgid "Log information messages"
-msgstr ""
+msgstr "로그 정보 메시지"
 
 #: src/atbcmder/ui/options/page_log.py:161
 msgid "Log operations"
 msgstr "로그 작업"
 
 msgid "Log rotation"
-msgstr ""
+msgstr "로그 회전"
 
 msgid "Log successful operations"
-msgstr ""
+msgstr "성공적인 작업 기록"
 
 msgid "Log window cleared"
 msgstr "로그 창이 지워졌습니다"
 
 msgid "LogCmdLineParameters"
-msgstr ""
+msgstr "LogCmdLine매개변수"
 
 msgid "Logging Setup"
-msgstr ""
+msgstr "로깅 설정"
 
 msgid "LoggingSetup"
-msgstr ""
+msgstr "로깅 설정"
 
 msgid "Long datetime format:"
-msgstr ""
+msgstr "긴 날짜/시간 형식:"
 
 msgid "Main"
-msgstr ""
+msgstr "메인"
 
 msgid "Make Directory"
-msgstr ""
+msgstr "디렉토리 만들기"
 
 msgid "Manage Connections..."
 msgstr "연결 관리..."
 
 msgid "Manage Network Connections"
-msgstr ""
+msgstr "네트워크 연결 관리"
 
 msgid "Map Network Drive"
 msgstr "네트워크 드라이브 연결"
 
 msgid "Mark"
-msgstr ""
+msgstr "마크"
 
 msgid "Mark Current Extension"
-msgstr ""
+msgstr "현재 확장 표시"
 
 msgid "Mark Unmark All"
-msgstr ""
+msgstr "표시 모두 표시 취소"
 
 msgid "Mark all files"
-msgstr ""
+msgstr "모든 파일 표시"
 
 msgid "Mark all with same extension"
-msgstr ""
+msgstr "모두 동일한 확장자로 표시"
 
 msgid "Mark all with same name"
-msgstr ""
+msgstr "모두 같은 이름으로 표시"
 
 msgid "Mark by attributes"
-msgstr ""
+msgstr "속성으로 표시"
 
 msgid "Mark by content"
-msgstr ""
+msgstr "내용으로 표시"
 
 msgid "Mark by date"
-msgstr ""
+msgstr "날짜별로 표시"
 
 msgid "Mark by size"
-msgstr ""
+msgstr "사이즈별로 표시"
 
 msgid "Mark group"
-msgstr ""
+msgstr "마크 그룹"
 
 msgid "Mark group by pattern"
-msgstr ""
+msgstr "패턴별로 그룹 표시"
 
 msgid "MarkEverything"
-msgstr ""
+msgstr "마크에브리씽"
 
 msgid "MarkExtension check"
-msgstr ""
+msgstr "MarkExtension 확인"
 
 msgid "MarkExtension uncheck"
-msgstr ""
+msgstr "MarkExtension 선택 취소"
 
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "마크마크올 마이너스"
 
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "마크마크올 플러스"
 
 msgid "MarkMarkGroup"
-msgstr ""
+msgstr "마크마크그룹"
 
 msgid "MarkUnMarkAll"
-msgstr ""
+msgstr "모두 표시해제"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -2907,93 +2909,93 @@ msgid "Match Ending"
 msgstr "일치 끝"
 
 msgid "Match Pattern"
-msgstr ""
+msgstr "일치 패턴"
 
 msgid "Match beginning of filename"
-msgstr ""
+msgstr "파일 이름의 시작 부분과 일치"
 
 msgid "Match ending of filename"
-msgstr ""
+msgstr "파일 이름 끝 일치"
 
 msgid "Match in Selection"
-msgstr ""
+msgstr "선택 항목 일치"
 
 msgid "MatchInSelection"
-msgstr ""
+msgstr "일치 선택"
 
 msgid "MatchPattern"
-msgstr ""
+msgstr "일치 패턴"
 
 msgid "Max size (0=unlimited):"
-msgstr ""
+msgstr "최대 크기(0=무제한):"
 
 msgid "Max tab name length:"
-msgstr ""
+msgstr "최대 탭 이름 길이:"
 
 msgid "Max text width:"
-msgstr ""
+msgstr "최대 텍스트 너비:"
 
 msgid "Maximize Current Panel"
-msgstr ""
+msgstr "현재 패널 최대화"
 
 msgid "Maximize Window"
-msgstr ""
+msgstr "창 최대화"
 
 msgid "Maximize panel"
-msgstr ""
+msgstr "패널 최대화"
 
 msgid "Maximize window"
-msgstr ""
+msgstr "창 최대화"
 
 msgid "Maximum"
-msgstr ""
+msgstr "최대"
 
 #: src/atbcmder/ui/options/page_log.py:149
 msgid "Maximum log file count"
 msgstr "최대 로그 파일 수"
 
 msgid "Maximum log file size:"
-msgstr ""
+msgstr "최대 로그 파일 크기:"
 
 msgid "Maximum log files to retain (including current):"
-msgstr ""
+msgstr "보유할 최대 로그 파일(현재 포함):"
 
 msgid "Maximum results:"
-msgstr ""
+msgstr "최대 결과:"
 
 msgid "Maximum width"
-msgstr ""
+msgstr "최대 너비"
 
 #: src/atbcmder/ui/options/page_toolbar.py:240
 msgid "Menu"
 msgstr "메뉴"
 
 msgid "Merge"
-msgstr ""
+msgstr "병합"
 
 msgid "Metadata"
-msgstr ""
+msgstr "메타데이터"
 
 msgid "Min size:"
-msgstr ""
+msgstr "최소 크기:"
 
 msgid "Minimize Window"
-msgstr ""
+msgstr "창 최소화"
 
 msgid "Minimize window"
-msgstr ""
+msgstr "창 최소화"
 
 msgid "Mixed"
-msgstr ""
+msgstr "혼합"
 
 msgid "Model API test failed: %s"
-msgstr ""
+msgstr "모델 API 테스트 실패: %s"
 
 msgid "Model API test succeeded."
-msgstr ""
+msgstr "모델 API 테스트에 성공했습니다."
 
 msgid "Model:"
-msgstr ""
+msgstr "모델:"
 
 #: src/atbcmder/core/fs_model.py:67
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -3001,13 +3003,13 @@ msgid "Modified"
 msgstr "수정한 날짜"
 
 msgid "Modified within last:"
-msgstr ""
+msgstr "최근에 수정됨:"
 
 msgid "Mouse Options"
-msgstr ""
+msgstr "마우스 옵션"
 
 msgid "MouseOptions"
-msgstr ""
+msgstr "마우스옵션"
 
 #: src/atbcmder/ui/main_window.py:723
 #: src/atbcmder/ui/main_window.py:1419
@@ -3020,25 +3022,25 @@ msgid "Move"
 msgstr "이동"
 
 msgid "Move Down"
-msgstr ""
+msgstr "아래로 이동"
 
 msgid "Move Files"
-msgstr ""
+msgstr "파일 이동"
 
 msgid "Move Tab Left"
-msgstr ""
+msgstr "탭을 왼쪽으로 이동"
 
 msgid "Move Tab Right"
-msgstr ""
+msgstr "탭을 오른쪽으로 이동"
 
 msgid "Move Tab to Other Panel"
-msgstr ""
+msgstr "탭을 다른 패널로 이동"
 
 msgid "Move Up"
-msgstr ""
+msgstr "위로 이동"
 
 msgid "Move Without Confirmation"
-msgstr ""
+msgstr "확인 없이 이동"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -3046,35 +3048,35 @@ msgid "Move file(s)"
 msgstr "파일 이동"
 
 msgid "Move selected %d files?"
-msgstr ""
+msgstr "선택한 %d개 파일을 이동하시겠습니까?"
 
 msgid "Move selected %s?"
-msgstr ""
+msgstr "선택한 %s을(를) 이동하시겠습니까?"
 
 msgid "Move selected files"
-msgstr ""
+msgstr "선택한 파일 이동"
 
 msgid "Move tab to left"
-msgstr ""
+msgstr "탭을 왼쪽으로 이동"
 
 msgid "Move tab to other panel"
-msgstr ""
+msgstr "탭을 다른 패널로 이동"
 
 msgid "Move tab to right"
-msgstr ""
+msgstr "탭을 오른쪽으로 이동"
 
 msgid "Move without confirmation"
-msgstr ""
+msgstr "확인 없이 이동"
 
 #: src/atbcmder/ui/main_window.py:783
 msgid "Multi-&Rename Tool"
 msgstr "다중 이름 바꾸기 도구(&R)"
 
 msgid "Multi-Rename"
-msgstr ""
+msgstr "다중 이름 바꾸기"
 
 msgid "Multi-Rename Group"
-msgstr ""
+msgstr "다중 이름 바꾸기 그룹"
 
 #: src/atbcmder/ui/multi_rename.py:29
 #: src/atbcmder/ui/multi_rename.py:311
@@ -3082,13 +3084,13 @@ msgid "Multi-Rename Tool"
 msgstr "다중 이름 바꾸기 도구"
 
 msgid "Multi-rename tool"
-msgstr ""
+msgstr "다중 이름 바꾸기 도구"
 
 msgid "My Server  (optional — auto-generated if blank)"
-msgstr ""
+msgstr "내 서버(선택 사항 - 비어 있는 경우 자동 생성됨)"
 
 msgid "My Server (optional)"
-msgstr ""
+msgstr "내 서버(선택 사항)"
 
 #: src/atbcmder/ui/main_window.py:1472
 #: src/atbcmder/core/fs_model.py:64
@@ -3102,10 +3104,10 @@ msgid "Name:"
 msgstr "이름:"
 
 msgid "Natural (numeric) sorting"
-msgstr ""
+msgstr "자연(숫자) 정렬"
 
 msgid "Navigate up"
-msgstr ""
+msgstr "위로 탐색"
 
 msgid "Navigation History"
 msgstr "탐색 기록"
@@ -3115,7 +3117,7 @@ msgid "Network &Disconnect"
 msgstr "네트워크 연결 끊기(&D)"
 
 msgid "Network Browser"
-msgstr ""
+msgstr "네트워크 브라우저"
 
 msgid "Network Disconnect"
 msgstr "네트워크 연결 끊기"
@@ -3124,10 +3126,10 @@ msgid "Network VFS"
 msgstr "네트워크 VFS"
 
 msgid "Network connect (general)"
-msgstr ""
+msgstr "네트워크 연결(일반)"
 
 msgid "Network disconnect (general)"
-msgstr ""
+msgstr "네트워크 연결 해제(일반)"
 
 msgid "Network disconnect is not yet implemented."
 msgstr "네트워크 연결 끊기는 아직 구현되지 않았습니다."
@@ -3140,7 +3142,7 @@ msgid "New"
 msgstr "새로 만들기"
 
 msgid "New Bookmark"
-msgstr ""
+msgstr "새 북마크"
 
 msgid "New Directory"
 msgstr "새 디렉터리"
@@ -3154,22 +3156,22 @@ msgid "New Name"
 msgstr "새 이름"
 
 msgid "New Search"
-msgstr ""
+msgstr "새로운 검색"
 
 msgid "New Search Clear Filters"
-msgstr ""
+msgstr "새로운 검색 필터 지우기"
 
 msgid "New files position:"
-msgstr ""
+msgstr "새 파일 위치:"
 
 msgid "New tab"
-msgstr ""
+msgstr "새 탭"
 
 msgid "New tab in left panel"
-msgstr ""
+msgstr "왼쪽 패널의 새 탭"
 
 msgid "New tab in right panel"
-msgstr ""
+msgstr "오른쪽 패널의 새 탭"
 
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:355
@@ -3177,40 +3179,40 @@ msgid "Next"
 msgstr "다음"
 
 msgid "Next 1MB ⏩"
-msgstr ""
+msgstr "다음 1MB ⏩"
 
 msgid "Next Difference"
-msgstr ""
+msgstr "다음 차이점"
 
 msgid "Next Page"
-msgstr ""
+msgstr "다음 페이지"
 
 msgid "Next in History"
-msgstr ""
+msgstr "역사상 다음"
 
 msgid "Next tab"
-msgstr ""
+msgstr "다음 탭"
 
 msgid "Next tab (Ctrl)"
-msgstr ""
+msgstr "다음 탭(Ctrl)"
 
 msgid "Next →"
 msgstr "다음 →"
 
 msgid "NextField"
-msgstr ""
+msgstr "다음 필드"
 
 msgid "NextSelected"
-msgstr ""
+msgstr "다음선택됨"
 
 msgid "NextView"
-msgstr ""
+msgstr "다음보기"
 
 msgid "No Semantic Command history"
-msgstr ""
+msgstr "의미 명령 내역 없음"
 
 msgid "No Sorting"
-msgstr ""
+msgstr "정렬 없음"
 
 msgid "No VFS plugins available"
 msgstr "사용 가능한 VFS 플러그인이 없습니다"
@@ -3219,7 +3221,7 @@ msgid "No active search dialogs."
 msgstr "활성 검색 대화 상자가 없습니다."
 
 msgid "No change"
-msgstr ""
+msgstr "변화 없음"
 
 msgid "No differences"
 msgstr "차이점 없음"
@@ -3231,49 +3233,49 @@ msgid "No directories to calculate"
 msgstr "계산할 디렉터리가 없습니다"
 
 msgid "No filter is active"
-msgstr ""
+msgstr "활성화된 필터가 없습니다."
 
 msgid "No matching split parts found."
-msgstr ""
+msgstr "일치하는 분할 부품을 찾을 수 없습니다."
 
 msgid "No results found."
-msgstr ""
+msgstr "검색된 결과가 없습니다."
 
 msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
 msgstr "저장된 탭 세트를 찾을 수 없습니다. 먼저 탭 > 즐겨찾는 탭 저장을 사용하십시오."
 
 msgid "No sorting"
-msgstr ""
+msgstr "정렬 없음"
 
 msgid "No track selected"
-msgstr ""
+msgstr "선택한 트랙이 없습니다."
 
 msgid "NoFilter"
-msgstr ""
+msgstr "필터 없음"
 
 msgid "Normal (Deflated)"
 msgstr "일반 (압축됨)"
 
 msgid "Not Available"
-msgstr ""
+msgstr "사용할 수 없음"
 
 msgid "Numlock"
-msgstr ""
+msgstr "숫자 잠금"
 
 msgid "OK"
-msgstr ""
+msgstr "알았어"
 
 msgid "Occupied Space"
-msgstr ""
+msgstr "점유 공간"
 
 msgid "Octal Mode:"
-msgstr ""
+msgstr "옥탈 모드:"
 
 msgid "Offset: 0"
-msgstr ""
+msgstr "오프셋: 0"
 
 msgid "Old Name"
-msgstr ""
+msgstr "옛 이름"
 
 #: src/atbcmder/ui/main_window.py:1386
 #: src/atbcmder/ui/options/page_hotkeys.py:220
@@ -3285,49 +3287,49 @@ msgid "Open &Folder in a New Tab"
 msgstr "새 탭에 폴더 열기(&F)"
 
 msgid "Open Archive"
-msgstr ""
+msgstr "아카이브 열기"
 
 msgid "Open Checksum File"
-msgstr ""
+msgstr "체크섬 파일 열기"
 
 msgid "Open Drive Selection"
-msgstr ""
+msgstr "드라이브 선택 열기"
 
 msgid "Open File in Left Panel"
-msgstr ""
+msgstr "왼쪽 패널에서 파일 열기"
 
 msgid "Open File in Right Panel"
-msgstr ""
+msgstr "오른쪽 패널에서 파일 열기"
 
 msgid "Open File/Directory"
-msgstr ""
+msgstr "파일/디렉토리 열기"
 
 msgid "Open Internal Viewer"
-msgstr ""
+msgstr "내부 뷰어 열기"
 
 msgid "Open New Tab"
-msgstr ""
+msgstr "새 탭 열기"
 
 msgid "Open New Tab in Left Panel"
-msgstr ""
+msgstr "왼쪽 패널에서 새 탭 열기"
 
 msgid "Open New Tab in Right Panel"
-msgstr ""
+msgstr "오른쪽 패널에서 새 탭 열기"
 
 msgid "Open Options Dialog"
-msgstr ""
+msgstr "옵션 대화상자 열기"
 
 msgid "Open Path from History"
-msgstr ""
+msgstr "역사로부터의 열린 길"
 
 msgid "Open Preferences"
-msgstr ""
+msgstr "환경설정 열기"
 
 msgid "Open Tab Barrier"
-msgstr ""
+msgstr "오픈 탭 장벽"
 
 msgid "Open Terminal Window"
-msgstr ""
+msgstr "터미널 창 열기"
 
 msgid "Open Toolbar File"
 msgstr "바 파일 열기"
@@ -3337,53 +3339,53 @@ msgid "Open With"
 msgstr "다음으로 열기"
 
 msgid "Open drive"
-msgstr ""
+msgstr "드라이브 열기"
 
 msgid "Open file/folder"
-msgstr ""
+msgstr "파일/폴더 열기"
 
 msgid "Open in left panel"
-msgstr ""
+msgstr "왼쪽 패널에서 열기"
 
 msgid "Open in right panel"
-msgstr ""
+msgstr "오른쪽 패널에서 열기"
 
 msgid "Open path from history"
-msgstr ""
+msgstr "역사로부터 열린 길"
 
 msgid "Open tab"
-msgstr ""
+msgstr "탭 열기"
 
 msgid "Open tab barrier"
-msgstr ""
+msgstr "탭 장벽 열기"
 
 msgid "Open with Associated Application"
-msgstr ""
+msgstr "관련 애플리케이션으로 열기"
 
 msgid "Open with associated program"
-msgstr ""
+msgstr "관련 프로그램으로 열기"
 
 msgid "Operation"
-msgstr ""
+msgstr "작동"
 
 msgid "Operation Failed"
-msgstr ""
+msgstr "작업 실패"
 
 msgid "Operation failed."
-msgstr ""
+msgstr "작업이 실패했습니다."
 
 #: src/atbcmder/ui/options/page_log.py:170
 msgid "Operation status"
 msgstr "작업 상태"
 
 msgid "Operation stopped by user."
-msgstr ""
+msgstr "사용자에 의해 작업이 중지되었습니다."
 
 msgid "Operation stopped."
-msgstr ""
+msgstr "작업이 중지되었습니다."
 
 msgid "Operations"
-msgstr ""
+msgstr "운영"
 
 msgid "Operations & Confirmations"
 msgstr "작업 및 확인"
@@ -3392,13 +3394,13 @@ msgid "Operations Viewer"
 msgstr "작업 뷰어"
 
 msgid "OperationsConfig"
-msgstr ""
+msgstr "작업 구성"
 
 msgid "OperationsPanel"
-msgstr ""
+msgstr "운영패널"
 
 msgid "Optional (ZIP only)"
-msgstr ""
+msgstr "선택사항(ZIP으로만 가능)"
 
 #: src/atbcmder/ui/copy_dialog.py:99
 #: src/atbcmder/ui/copy_dialog.py:134
@@ -3410,37 +3412,37 @@ msgid "Options"
 msgstr "옵션"
 
 msgid "OptionsDirectory SortCheck"
-msgstr ""
+msgstr "옵션디렉터리 정렬 확인"
 
 msgid "OptionsFileHotlist"
-msgstr ""
+msgstr "옵션파일핫리스트"
 
 msgid "OptionsIgnoreList"
-msgstr ""
+msgstr "옵션무시목록"
 
 msgid "OptionsLeftPanel"
-msgstr ""
+msgstr "옵션왼쪽패널"
 
 msgid "OptionsMisc"
-msgstr ""
+msgstr "옵션기타"
 
 msgid "OptionsPanel"
-msgstr ""
+msgstr "옵션패널"
 
 msgid "OptionsPreview"
-msgstr ""
+msgstr "옵션미리보기"
 
 msgid "OptionsRightPanel"
-msgstr ""
+msgstr "옵션오른쪽패널"
 
 msgid "OptionsTabs"
-msgstr ""
+msgstr "옵션탭"
 
 msgid "OptionsTree"
-msgstr ""
+msgstr "옵션트리"
 
 msgid "OptionsView"
-msgstr ""
+msgstr "옵션보기"
 
 #: src/atbcmder/ui/options/page_hotlist.py:75
 msgid "Other options"
@@ -3456,19 +3458,19 @@ msgid "Others"
 msgstr "기타"
 
 msgid "Output Destination:"
-msgstr ""
+msgstr "출력 대상:"
 
 msgid "Overwrite"
-msgstr ""
+msgstr "덮어쓰기"
 
 msgid "Overwrite All"
-msgstr ""
+msgstr "모두 덮어쓰기"
 
 msgid "Overwrite older"
-msgstr ""
+msgstr "이전 덮어쓰기"
 
 msgid "Overwrite on extract by default"
-msgstr ""
+msgstr "기본적으로 추출 시 덮어쓰기"
 
 #: src/atbcmder/ui/properties_dlg.py:84
 #: src/atbcmder/ui/properties_dlg.py:225
@@ -3478,7 +3480,7 @@ msgid "Owner"
 msgstr "소유자"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
@@ -3486,27 +3488,27 @@ msgid "Pack Files"
 msgstr "파일 압축"
 
 msgid "Pack Files into Archive"
-msgstr ""
+msgstr "파일을 아카이브로 압축"
 
 msgid "Pack files into archive"
-msgstr ""
+msgstr "파일을 아카이브로 압축"
 
 #: src/atbcmder/ui/main_window.py:1408
 msgid "Pack here..."
 msgstr "여기에 압축..."
 
 msgid "Pack/Unpack"
-msgstr ""
+msgstr "포장/포장 풀기"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
 msgstr "압축기"
 
 msgid "Packer configuration"
-msgstr ""
+msgstr "패커 구성"
 
 msgid "Packing files..."
-msgstr ""
+msgstr "파일 압축 중..."
 
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
@@ -3527,10 +3529,10 @@ msgid "Paste"
 msgstr "붙여넣기"
 
 msgid "Paste From Clipboard"
-msgstr ""
+msgstr "클립보드에서 붙여넣기"
 
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "클립보드에서 붙여넣기"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/ui/options/page_plugins.py:90
@@ -3539,7 +3541,7 @@ msgid "Path"
 msgstr "경로"
 
 msgid "Path relative to:"
-msgstr ""
+msgstr "상대 경로:"
 
 #: src/atbcmder/ui/options/page_hotlist.py:69
 msgid "Path:"
@@ -3549,102 +3551,102 @@ msgid "Pause"
 msgstr "일시 중지"
 
 msgid "Pause Copy Operation"
-msgstr ""
+msgstr "복사 작업 일시 중지"
 
 msgid "PauseCopy"
-msgstr ""
+msgstr "일시중지복사"
 
 msgid "Paused."
-msgstr ""
+msgstr "일시중지되었습니다."
 
 msgid "Permissions"
-msgstr ""
+msgstr "권한"
 
 msgid "Permissions (UNIX)"
-msgstr ""
+msgstr "권한(UNIX)"
 
 msgid "Play"
-msgstr ""
+msgstr "플레이"
 
 msgid "Play Wave File"
-msgstr ""
+msgstr "웨이브 파일 재생"
 
 msgid "Please select files to rename first."
-msgstr ""
+msgstr "먼저 이름을 바꿀 파일을 선택하세요."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
 msgstr "플러그인"
 
 msgid "Plugins configuration"
-msgstr ""
+msgstr "플러그인 구성"
 
 msgid "Port:"
-msgstr ""
+msgstr "포트:"
 
 msgid "Preferences"
-msgstr ""
+msgstr "환경설정"
 
 msgid "Preferences..."
-msgstr ""
+msgstr "환경설정..."
 
 msgid "Presentations"
-msgstr ""
+msgstr "프리젠테이션"
 
 msgid "Prev"
 msgstr "이전"
 
 msgid "PrevField"
-msgstr ""
+msgstr "이전필드"
 
 msgid "PrevView"
-msgstr ""
+msgstr "이전보기"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
 msgstr "미리보기"
 
 msgid "Preview Contents:"
-msgstr ""
+msgstr "미리보기 내용:"
 
 msgid "Previous Difference"
-msgstr ""
+msgstr "이전 차이"
 
 msgid "Previous Page"
-msgstr ""
+msgstr "이전 페이지"
 
 msgid "Previous in History"
-msgstr ""
+msgstr "역사의 이전"
 
 msgid "Previous tab"
-msgstr ""
+msgstr "이전 탭"
 
 msgid "Previous tab (Ctrl)"
-msgstr ""
+msgstr "이전 탭(Ctrl)"
 
 msgid "Primary Shortcut"
-msgstr ""
+msgstr "기본 바로가기"
 
 msgid "Primary Shortcut:"
-msgstr ""
+msgstr "기본 단축키:"
 
 msgid "Print File"
-msgstr ""
+msgstr "파일 인쇄"
 
 msgid "Printer"
-msgstr ""
+msgstr "프린터"
 
 msgid "Priority"
-msgstr ""
+msgstr "우선순위"
 
 msgid "Processing: %s"
-msgstr ""
+msgstr "처리 중: %s"
 
 msgid "Program path:"
-msgstr ""
+msgstr "프로그램 경로:"
 
 msgid "Programs"
-msgstr ""
+msgstr "프로그램"
 
 #: src/atbcmder/ui/main_window.py:1458
 #: src/atbcmder/ui/main_window.py:1515
@@ -3654,87 +3656,87 @@ msgid "Properties"
 msgstr "속성"
 
 msgid "Properties - %s"
-msgstr ""
+msgstr "속성 - %s"
 
 msgid "Properties / attributes"
-msgstr ""
+msgstr "속성/속성"
 
 msgid "Protocol:"
-msgstr ""
+msgstr "프로토콜:"
 
 msgid "Provider:"
-msgstr ""
+msgstr "제공자:"
 
 msgid "PySide6.QtPdf is not available in this environment."
-msgstr ""
+msgstr "이 환경에서는 PySide6.QtPdf를 사용할 수 없습니다."
 
 msgid "Queue #%d"
-msgstr ""
+msgstr "대기열 #%d"
 
 msgid "Queue #1"
-msgstr ""
+msgstr "대기열 #1"
 
 msgid "Queue #2"
-msgstr ""
+msgstr "대기열 #2"
 
 msgid "Queue #3"
-msgstr ""
+msgstr "대기열 #3"
 
 msgid "Quick Connect to FTP"
-msgstr ""
+msgstr "FTP에 빠른 연결"
 
 msgid "Quick FTP connect"
-msgstr ""
+msgstr "빠른 FTP 연결"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Quick Filter"
 msgstr "빠른 필터"
 
 msgid "Quick Filter: Check All"
-msgstr ""
+msgstr "빠른 필터: 모두 선택"
 
 msgid "Quick Filter: Uncheck All"
-msgstr ""
+msgstr "빠른 필터: 모두 선택 취소"
 
 msgid "Quick Options Menu"
-msgstr ""
+msgstr "빠른 옵션 메뉴"
 
 msgid "Quick Search"
-msgstr ""
+msgstr "빠른 검색"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:19
 msgid "Quick Search/Filter"
 msgstr "빠른 검색/필터"
 
 msgid "Quick Search: Check All"
-msgstr ""
+msgstr "빠른 검색: 모두 선택"
 
 msgid "Quick Search: Uncheck All"
-msgstr ""
+msgstr "빠른 검색: 모두 선택 취소"
 
 msgid "Quick filter"
-msgstr ""
+msgstr "빠른 필터"
 
 msgid "Quick options"
-msgstr ""
+msgstr "빠른 옵션"
 
 msgid "Quick search"
-msgstr ""
+msgstr "빠른 검색"
 
 msgid "Quick view (preview)"
-msgstr ""
+msgstr "빠른 보기(미리보기)"
 
 msgid "QuickFilter checkAll"
-msgstr ""
+msgstr "QuickFilter checkAll"
 
 msgid "QuickFilter uncheckAll"
-msgstr ""
+msgstr "QuickFilter uncheckAll"
 
 msgid "QuickSearch checkAll"
-msgstr ""
+msgstr "QuickSearch 체크모두"
 
 msgid "QuickSearch uncheckAll"
-msgstr ""
+msgstr "QuickSearch 선택 취소모두"
 
 #: src/atbcmder/ui/main_window.py:1104
 msgid "Re&verse Order"
@@ -3756,13 +3758,13 @@ msgid "Ready"
 msgstr "준비"
 
 msgid "Ready."
-msgstr ""
+msgstr "준비되었습니다."
 
 msgid "Reason"
-msgstr ""
+msgstr "이유"
 
 msgid "Redo Last Action"
-msgstr ""
+msgstr "마지막 작업 다시 실행"
 
 #: src/atbcmder/ui/main_window.py:1465
 #: src/atbcmder/ui/options/page_hotkeys.py:279
@@ -3770,59 +3772,59 @@ msgid "Refresh"
 msgstr "새로 고침"
 
 msgid "Refresh Active Panel"
-msgstr ""
+msgstr "활성 패널 새로 고침"
 
 msgid "Refresh Directory Hotlist"
-msgstr ""
+msgstr "디렉토리 핫리스트 새로 고침"
 
 msgid "Refresh Network Drive"
-msgstr ""
+msgstr "네트워크 드라이브 새로 고침"
 
 msgid "Refresh Tree List"
-msgstr ""
+msgstr "트리 목록 새로 고침"
 
 msgid "Refresh Without Clearing Selection"
-msgstr ""
+msgstr "선택을 지우지 않고 새로 고침"
 
 msgid "Refresh network connections"
-msgstr ""
+msgstr "네트워크 연결 새로 고침"
 
 msgid "Refresh panel"
-msgstr ""
+msgstr "패널 새로고침"
 
 msgid "RefreshNoClear"
-msgstr ""
+msgstr "새로 고침 없음지우기"
 
 msgid "Relative"
-msgstr ""
+msgstr "친척"
 
 msgid "Relative Path"
-msgstr ""
+msgstr "상대 경로"
 
 msgid "Reload"
-msgstr ""
+msgstr "새로고침"
 
 #: src/atbcmder/ui/main_window.py:1222
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "마지막으로 불러온 즐겨찾기 탭 다시 불러오기"
 
 msgid "Remember password"
-msgstr ""
+msgstr "비밀번호 기억하기"
 
 msgid "Remember password (stored in system keychain)"
-msgstr ""
+msgstr "비밀번호 기억(시스템 키체인에 저장됨)"
 
 msgid "Remote Path:"
-msgstr ""
+msgstr "원격 경로:"
 
 msgid "Remove"
-msgstr ""
+msgstr "제거"
 
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr ""
+msgstr "관련 없는 핫리스트 항목 제거"
 
 msgid "Remove irrelevant dir hotlist"
-msgstr ""
+msgstr "관련 없는 디렉토리 핫리스트 제거"
 
 #: src/atbcmder/ui/main_window.py:739
 #: src/atbcmder/ui/main_window.py:744
@@ -3834,138 +3836,138 @@ msgid "Rename"
 msgstr "이름 바꾸기"
 
 msgid "Rename '%s' to:"
-msgstr ""
+msgstr "'%s' 이름을 다음으로 바꾸세요:"
 
 msgid "Rename Errors"
-msgstr ""
+msgstr "오류 이름 바꾸기"
 
 msgid "Rename File"
-msgstr ""
+msgstr "파일 이름 바꾸기"
 
 msgid "Rename File In-Place"
-msgstr ""
+msgstr "파일 이름 바꾸기"
 
 #: src/atbcmder/ui/main_window.py:1910
 msgid "Rename Tab"
 msgstr "탭 이름 바꾸기"
 
 msgid "Rename Templates"
-msgstr ""
+msgstr "템플릿 이름 바꾸기"
 
 msgid "Rename copied"
-msgstr ""
+msgstr "복사된 이름 바꾸기"
 
 msgid "Rename selected file"
-msgstr ""
+msgstr "선택한 파일 이름 바꾸기"
 
 msgid "RenameNoDialog"
-msgstr ""
+msgstr "이름 바꾸기NoDialog"
 
 msgid "Repeat password when packing"
-msgstr ""
+msgstr "짐을 꾸릴 때 비밀번호를 반복하세요"
 
 msgid "Replace with:"
-msgstr ""
+msgstr "다음으로 교체:"
 
 #: src/atbcmder/ui/main_window.py:1217
 msgid "Resave on the last Favorite Tabs loaded"
 msgstr "마지막으로 불러온 즐겨찾기 탭에 저장"
 
 msgid "Reserve space"
-msgstr ""
+msgstr "공간 확보"
 
 msgid "Reset All"
-msgstr ""
+msgstr "모두 재설정"
 
 msgid "Reset Defaults"
-msgstr ""
+msgstr "기본값 재설정"
 
 msgid "Reset Zoom"
-msgstr ""
+msgstr "줌 재설정"
 
 msgid "Restore Backup"
-msgstr ""
+msgstr "백업 복원"
 
 msgid "Restore Default Toolbar"
-msgstr ""
+msgstr "기본 도구 모음 복원"
 
 msgid "Restore Default UI Font"
-msgstr ""
+msgstr "기본 UI 글꼴 복원"
 
 msgid "Restore Previous Selection"
-msgstr ""
+msgstr "이전 선택 복원"
 
 msgid "Restore Selection"
-msgstr ""
+msgstr "선택 복원"
 
 msgid "Restore Tabs"
-msgstr ""
+msgstr "탭 복원"
 
 msgid "Restore Window"
-msgstr ""
+msgstr "복원 창"
 
 msgid "Restore default sorting"
-msgstr ""
+msgstr "기본 정렬 복원"
 
 msgid "Restore window"
-msgstr ""
+msgstr "복원 창"
 
 msgid "RestoreSelection"
-msgstr ""
+msgstr "복원선택"
 
 msgid "RestoreTabs"
-msgstr ""
+msgstr "복원 탭"
 
 msgid "Resume"
-msgstr ""
+msgstr "이력서"
 
 msgid "Resuming... Please wait."
-msgstr ""
+msgstr "재개하는 중... 잠시 기다려 주세요."
 
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "가능한 경우 기존 탭 재사용"
 
 msgid "Reverse Sort Order"
-msgstr ""
+msgstr "역방향 정렬 순서"
 
 msgid "Reverse Sorting Order"
-msgstr ""
+msgstr "역순 정렬"
 
 msgid "Reverse sort order"
-msgstr ""
+msgstr "역순 정렬"
 
 msgid "ReverseOrder"
-msgstr ""
+msgstr "역순"
 
 msgid "Right Directory: <b>%s</b>"
-msgstr ""
+msgstr "오른쪽 디렉토리: <b>%s</b>"
 
 msgid "Right Open Drives"
-msgstr ""
+msgstr "오른쪽 열린 드라이브"
 
 msgid "Right is newer"
-msgstr ""
+msgstr "오른쪽이 더 최신이에요"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
 msgstr "오른쪽 여백:"
 
 msgid "Right missing"
-msgstr ""
+msgstr "오른쪽 누락"
 
 #: src/atbcmder/ui/main_window.py:969
 msgid "Run &Terminal"
 msgstr "터미널 실행(&T)"
 
 msgid "Run Lua script"
-msgstr ""
+msgstr "Lua 스크립트 실행"
 
 msgid "Run Script"
-msgstr ""
+msgstr "스크립트 실행"
 
 msgid "Run Terminal"
-msgstr ""
+msgstr "터미널 실행"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -3973,7 +3975,7 @@ msgid "Run in terminal"
 msgstr "터미널에서 실행"
 
 msgid "Runtime properties"
-msgstr ""
+msgstr "런타임 속성"
 
 msgid "SMB VFS"
 msgstr "SMB VFS"
@@ -3984,60 +3986,60 @@ msgid "Save"
 msgstr "저장"
 
 msgid "Save All Tabs"
-msgstr ""
+msgstr "모든 탭 저장"
 
 msgid "Save Archive"
-msgstr ""
+msgstr "아카이브 저장"
 
 msgid "Save Checksums"
-msgstr ""
+msgstr "체크섬 저장"
 
 msgid "Save Command Line History"
-msgstr ""
+msgstr "명령줄 기록 저장"
 
 msgid "Save Connection"
-msgstr ""
+msgstr "연결 저장"
 
 msgid "Save Current Selection"
-msgstr ""
+msgstr "현재 선택 저장"
 
 msgid "Save Favorite Tabs"
 msgstr "즐겨찾는 탭 저장"
 
 msgid "Save File Position"
-msgstr ""
+msgstr "파일 위치 저장"
 
 #: src/atbcmder/ui/main_window.py:1255
 msgid "Save Position"
 msgstr "위치 저장"
 
 msgid "Save Selection"
-msgstr ""
+msgstr "선택 저장"
 
 msgid "Save Selection State"
-msgstr ""
+msgstr "선택 상태 저장"
 
 msgid "Save Selection to File"
-msgstr ""
+msgstr "선택 항목을 파일에 저장"
 
 msgid "Save Selection to File..."
-msgstr ""
+msgstr "선택 항목을 파일에 저장..."
 
 #: src/atbcmder/ui/main_window.py:1260
 msgid "Save Settings"
 msgstr "설정 저장"
 
 msgid "Save Tab"
-msgstr ""
+msgstr "저장 탭"
 
 msgid "Save Tabs"
 msgstr "탭 저장"
 
 msgid "Save and connect to this server"
-msgstr ""
+msgstr "저장하고 이 서버에 연결"
 
 msgid "Save changes to this connection"
-msgstr ""
+msgstr "이 연결에 대한 변경 사항 저장"
 
 #: src/atbcmder/ui/main_window.py:1195
 #: src/atbcmder/ui/main_window.py:1212
@@ -4045,49 +4047,49 @@ msgid "Save current tabs to a New Favorite Tabs"
 msgstr "현재 탭을 새 즐겨찾기에 저장"
 
 msgid "Save tab"
-msgstr ""
+msgstr "저장 탭"
 
 msgid "Save these options as default"
-msgstr ""
+msgstr "이 옵션을 기본값으로 저장"
 
 msgid "Save to File"
-msgstr ""
+msgstr "파일에 저장"
 
 msgid "SaveCommandLine"
-msgstr ""
+msgstr "저장명령줄"
 
 msgid "SaveFilePosition"
-msgstr ""
+msgstr "저장파일 위치"
 
 msgid "SaveSelection"
-msgstr ""
+msgstr "선택 저장"
 
 msgid "SaveSelectionToFile"
-msgstr ""
+msgstr "선택을파일로저장"
 
 msgid "SaveTabs"
-msgstr ""
+msgstr "탭 저장"
 
 msgid "Saved"
-msgstr ""
+msgstr "저장됨"
 
 msgid "Saved Connections"
-msgstr ""
+msgstr "저장된 연결"
 
 msgid "Saved tab sets:\n\n"
 msgstr "저장된 탭 세트:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
-msgstr ""
+msgstr "검색 중... %d개 디렉토리, %d개 파일"
 
 msgid "Scanning: %s"
-msgstr ""
+msgstr "스캔 중: %s"
 
 msgid "Script Manager"
-msgstr ""
+msgstr "스크립트 관리자"
 
 msgid "Script manager"
-msgstr ""
+msgstr "스크립트 관리자"
 
 #: src/atbcmder/ui/viewer.py:103
 #: src/atbcmder/ui/editor.py:116
@@ -4105,87 +4107,87 @@ msgid "Search configuration is available via the search dialog options."
 msgstr "검색 설정은 검색 대화 상자의 옵션을 통해 사용할 수 있습니다."
 
 msgid "Search finished. %d %s found."
-msgstr ""
+msgstr "검색이 완료되었습니다. %d%s을(를) 찾았습니다."
 
 msgid "Search for Files"
-msgstr ""
+msgstr "파일 검색"
 
 msgid "Search for files"
-msgstr ""
+msgstr "파일 검색"
 
 msgid "Search for text:"
-msgstr ""
+msgstr "텍스트 검색:"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:89
 msgid "Search for these items"
 msgstr "이러한 항목 검색"
 
 msgid "Search in Files"
-msgstr ""
+msgstr "파일에서 검색"
 
 msgid "Search in Next Item"
-msgstr ""
+msgstr "다음 항목에서 검색"
 
 msgid "Search in Previous Item"
-msgstr ""
+msgstr "이전 항목에서 검색"
 
 msgid "Search in directory:"
-msgstr ""
+msgstr "디렉토리에서 검색:"
 
 msgid "Search in files"
-msgstr ""
+msgstr "파일에서 검색"
 
 msgid "Search results"
-msgstr ""
+msgstr "검색결과"
 
 msgid "Search stopped. %d %s found."
-msgstr ""
+msgstr "검색이 중지되었습니다. %d%s을(를) 찾았습니다."
 
 msgid "Search..."
-msgstr ""
+msgstr "검색..."
 
 msgid "Search:"
-msgstr ""
+msgstr "검색:"
 
 msgid "SearchInNext"
-msgstr ""
+msgstr "다음에서 검색"
 
 msgid "SearchInPrev"
-msgstr ""
+msgstr "이전 검색"
 
 msgid "Searching with Spotlight..."
-msgstr ""
+msgstr "Spotlight로 검색 중..."
 
 msgid "Secondary Shortcut"
-msgstr ""
+msgstr "보조 단축키"
 
 msgid "Secondary Shortcut:"
-msgstr ""
+msgstr "보조 단축키:"
 
 msgid "Secure Delete (Wipe) Files"
-msgstr ""
+msgstr "보안 삭제(지우기) 파일"
 
 msgid "Secure Delete (Wipe)..."
-msgstr ""
+msgstr "보안 삭제(완전 삭제)..."
 
 msgid "Securely delete (wipe)"
-msgstr ""
+msgstr "안전하게 삭제(완전히 삭제)"
 
 #: src/atbcmder/ui/main_window.py:838
 msgid "Select All"
 msgstr "모두 선택"
 
 msgid "Select All (Plus)"
-msgstr ""
+msgstr "모두 선택(더하기)"
 
 msgid "Select All Files"
-msgstr ""
+msgstr "모든 파일 선택"
 
 msgid "Select All with Current Extension"
-msgstr ""
+msgstr "현재 내선 번호가 있는 항목 모두 선택"
 
 msgid "Select All with Current Name"
-msgstr ""
+msgstr "현재 이름으로 모두 선택"
 
 msgid "Select All with Same &Name"
 msgstr "이름이 같은 파일 모두 선택 (&N)"
@@ -4194,49 +4196,49 @@ msgid "Select All with Same Name and E&xtension"
 msgstr "이름과 확장자가 같은 파일 모두 선택 (&X)"
 
 msgid "Select Application"
-msgstr ""
+msgstr "애플리케이션 선택"
 
 msgid "Select Archive"
-msgstr ""
+msgstr "아카이브 선택"
 
 msgid "Select Combined Destination"
-msgstr ""
+msgstr "결합 목적지 선택"
 
 msgid "Select Destination Directory"
-msgstr ""
+msgstr "대상 디렉토리 선택"
 
 msgid "Select Directory"
-msgstr ""
+msgstr "디렉토리 선택"
 
 msgid "Select Everything"
-msgstr ""
+msgstr "모두 선택"
 
 msgid "Select Group"
-msgstr ""
+msgstr "그룹 선택"
 
 msgid "Select Group (Wildcard)..."
-msgstr ""
+msgstr "그룹 선택(와일드카드)..."
 
 msgid "Select Group by Pattern"
-msgstr ""
+msgstr "패턴별 그룹 선택"
 
 msgid "Select Icon"
-msgstr ""
+msgstr "아이콘 선택"
 
 msgid "Select Input File"
-msgstr ""
+msgstr "입력 파일 선택"
 
 msgid "Select Matching Extension"
-msgstr ""
+msgstr "일치하는 확장 프로그램 선택"
 
 msgid "Select Output Directory"
-msgstr ""
+msgstr "출력 디렉터리 선택"
 
 msgid "Select Pattern"
-msgstr ""
+msgstr "패턴 선택"
 
 msgid "Select Search Start Directory"
-msgstr ""
+msgstr "검색 시작 디렉터리 선택"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:306
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4244,194 +4246,194 @@ msgid "Select all"
 msgstr "모두 선택"
 
 msgid "Select by Attributes"
-msgstr ""
+msgstr "속성으로 선택"
 
 msgid "Select by Content"
-msgstr ""
+msgstr "콘텐츠로 선택"
 
 msgid "Select by Date"
-msgstr ""
+msgstr "날짜별로 선택"
 
 msgid "Select by Extension (Check)"
-msgstr ""
+msgstr "확장자별 선택(체크)"
 
 msgid "Select by Extension (Uncheck)"
-msgstr ""
+msgstr "확장자별 선택(선택 취소)"
 
 msgid "Select by Size"
-msgstr ""
+msgstr "사이즈별로 선택"
 
 msgid "Select destination"
-msgstr ""
+msgstr "목적지 선택"
 
 msgid "Select executable"
-msgstr ""
+msgstr "실행 파일 선택"
 
 msgid "Select log file"
-msgstr ""
+msgstr "로그 파일 선택"
 
 msgid "Select or deselect file"
-msgstr ""
+msgstr "파일 선택 또는 선택 취소"
 
 msgid "Select program"
-msgstr ""
+msgstr "프로그램 선택"
 
 msgid "Select tab set:"
 msgstr "탭 세트 선택:"
 
 msgid "SelectSave"
-msgstr ""
+msgstr "선택저장"
 
 msgid "Selected"
-msgstr ""
+msgstr "선택됨"
 
 msgid "Selected %d visible items"
-msgstr ""
+msgstr "%d개의 표시 항목을 선택했습니다."
 
 msgid "Selected items"
-msgstr ""
+msgstr "선택한 항목"
 
 msgid "Selection cleared"
-msgstr ""
+msgstr "선택이 취소되었습니다."
 
 msgid "Selection inverted"
-msgstr ""
+msgstr "선택 반전"
 
 msgid "Semantic Command Help"
-msgstr ""
+msgstr "의미론적 명령 도움말"
 
 msgid "Semantic Command History"
-msgstr ""
+msgstr "의미론적 명령 내역"
 
 msgid "Semantic Filter"
-msgstr ""
+msgstr "의미 필터"
 
 msgid "Semantic Filter cancelled after navigation"
-msgstr ""
+msgstr "탐색 후 의미 체계 필터가 취소되었습니다."
 
 msgid "Semantic Filter closed"
-msgstr ""
+msgstr "시맨틱 필터가 닫혔습니다."
 
 msgid "Semantic Filter is disabled in Preferences"
-msgstr ""
+msgstr "기본 설정에서 의미 필터가 비활성화되었습니다."
 
 msgid "Semantic Filter only supports local macOS folders"
-msgstr ""
+msgstr "의미 체계 필터는 로컬 macOS 폴더만 지원합니다."
 
 msgid "Semantic: %s"
-msgstr ""
+msgstr "의미: %s"
 
 msgid "Send Selected via Email"
-msgstr ""
+msgstr "선택한 항목을 이메일로 보내기"
 
 msgid "SendByEmail"
-msgstr ""
+msgstr "이메일로 보내기"
 
 msgid "Sensitive"
-msgstr ""
+msgstr "민감한"
 
 #: src/atbcmder/ui/options/page_toolbar.py:237
 msgid "Separator"
 msgstr "구분자"
 
 msgid "Set All File Properties"
-msgstr ""
+msgstr "모든 파일 속성 설정"
 
 msgid "Set Application Locale"
-msgstr ""
+msgstr "애플리케이션 로케일 설정"
 
 msgid "Set Bookmarks"
-msgstr ""
+msgstr "북마크 설정"
 
 msgid "Set Current Directory"
-msgstr ""
+msgstr "현재 디렉터리 설정"
 
 msgid "Set Export Command"
-msgstr ""
+msgstr "내보내기 명령 설정"
 
 msgid "Set File Date/Time"
-msgstr ""
+msgstr "파일 날짜/시간 설정"
 
 msgid "Set File Properties"
-msgstr ""
+msgstr "파일 속성 설정"
 
 msgid "Set Home Directory"
-msgstr ""
+msgstr "홈 디렉토리 설정"
 
 msgid "Set Import Command"
-msgstr ""
+msgstr "가져오기 명령 설정"
 
 msgid "Set Mark Selection"
-msgstr ""
+msgstr "마크 선택 설정"
 
 msgid "Set New Directory"
-msgstr ""
+msgstr "새 디렉토리 설정"
 
 msgid "Set Path"
-msgstr ""
+msgstr "경로 설정"
 
 msgid "Set Path from History"
-msgstr ""
+msgstr "기록에서 경로 설정"
 
 msgid "Set Path from Panel"
-msgstr ""
+msgstr "패널에서 경로 설정"
 
 msgid "Set Relative Path"
-msgstr ""
+msgstr "상대 경로 설정"
 
 msgid "Set Target Directory Equal to Source"
-msgstr ""
+msgstr "대상 디렉터리를 소스와 동일하게 설정"
 
 msgid "Set UI Font"
-msgstr ""
+msgstr "UI 글꼴 설정"
 
 msgid "Set an API key, model, and API base URL in Preferences."
-msgstr ""
+msgstr "환경설정에서 API 키, 모델, API 기본 URL을 설정하세요."
 
 msgid "Set current directory"
-msgstr ""
+msgstr "현재 디렉터리 설정"
 
 msgid "Set file date/time"
-msgstr ""
+msgstr "파일 날짜/시간 설정"
 
 msgid "Set filename color"
-msgstr ""
+msgstr "파일 이름 색상 설정"
 
 msgid "SetAllFileProperties"
-msgstr ""
+msgstr "모든파일속성설정"
 
 msgid "SetBookmarks"
-msgstr ""
+msgstr "북마크 설정"
 
 msgid "SetExportCommand"
-msgstr ""
+msgstr "SetExport명령"
 
 msgid "SetHomeDir"
-msgstr ""
+msgstr "홈 디렉터리 설정"
 
 msgid "SetImportCommand"
-msgstr ""
+msgstr "SetImport명령"
 
 msgid "SetLocale"
-msgstr ""
+msgstr "로케일 설정"
 
 msgid "SetMarkSelection"
-msgstr ""
+msgstr "마크선택 설정"
 
 msgid "SetNewDir"
-msgstr ""
+msgstr "새 디렉터리 설정"
 
 msgid "SetPath"
-msgstr ""
+msgstr "경로 설정"
 
 msgid "SetPathFromHistory"
-msgstr ""
+msgstr "SetPathFromHistory"
 
 msgid "SetPathFromPanel"
-msgstr ""
+msgstr "SetPathFromPanel"
 
 msgid "SetRelativePath"
-msgstr ""
+msgstr "상대 경로 설정"
 
 #: src/atbcmder/ui/checksum_dlg.py:80
 #: src/atbcmder/ui/checksum_dlg.py:257
@@ -4442,10 +4444,10 @@ msgid "Settings saved"
 msgstr "설정 저장됨"
 
 msgid "Setup Plugins"
-msgstr ""
+msgstr "플러그인 설치"
 
 msgid "Shell Execute"
-msgstr ""
+msgstr "쉘 실행"
 
 #: src/atbcmder/ui/main_window.py:986
 msgid "Sho&w Occupied Space"
@@ -4455,7 +4457,7 @@ msgid "Shortcut Conflict"
 msgstr "단축키 충돌"
 
 msgid "ShortcutBar"
-msgstr ""
+msgstr "바로가기바"
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -4466,58 +4468,58 @@ msgid "Show &Hidden/System Files"
 msgstr "숨김/시스템 파일 표시(&H)"
 
 msgid "Show All File Operations"
-msgstr ""
+msgstr "모든 파일 작업 표시"
 
 msgid "Show As Binary"
-msgstr ""
+msgstr "바이너리로 표시"
 
 msgid "Show As Book"
-msgstr ""
+msgstr "책으로 표시"
 
 msgid "Show As Decimal"
-msgstr ""
+msgstr "소수로 표시"
 
 msgid "Show As Hexadecimal"
-msgstr ""
+msgstr "16진수로 표시"
 
 msgid "Show As Text"
-msgstr ""
+msgstr "텍스트로 표시"
 
 msgid "Show Buttons"
-msgstr ""
+msgstr "버튼 표시"
 
 msgid "Show Caret"
-msgstr ""
+msgstr "캐럿 표시"
 
 msgid "Show Checkboxes"
-msgstr ""
+msgstr "체크박스 표시"
 
 msgid "Show Code"
-msgstr ""
+msgstr "코드 표시"
 
 msgid "Show Command Line"
-msgstr ""
+msgstr "명령줄 표시"
 
 msgid "Show Command Line History"
-msgstr ""
+msgstr "명령줄 기록 표시"
 
 msgid "Show Context Menu"
-msgstr ""
+msgstr "상황에 맞는 메뉴 표시"
 
 msgid "Show Copy Dialog"
-msgstr ""
+msgstr "복사 대화상자 표시"
 
 msgid "Show Custom Fields Dialog"
-msgstr ""
+msgstr "사용자 정의 필드 대화 상자 표시"
 
 msgid "Show Differences"
-msgstr ""
+msgstr "차이점 표시"
 
 msgid "Show Directory History"
-msgstr ""
+msgstr "디렉토리 기록 표시"
 
 msgid "Show Directory Hotlist"
-msgstr ""
+msgstr "디렉토리 핫리스트 표시"
 
 msgid "Show Directory Tree Panel"
 msgstr ""
@@ -4670,106 +4672,106 @@ msgid "Show log window"
 msgstr ""
 
 msgid "Show only valid environment variables"
-msgstr ""
+msgstr "유효한 환경 변수만 표시"
 
 msgid "Show operations log"
-msgstr ""
+msgstr "작업 로그 표시"
 
 msgid "Show options menu"
-msgstr ""
+msgstr "옵션 메뉴 표시"
 
 msgid "Show path in hotlist popup"
-msgstr ""
+msgstr "핫리스트 팝업에 경로 표시"
 
 msgid "Show system info"
-msgstr ""
+msgstr "시스템 정보 표시"
 
 msgid "Show tab options"
-msgstr ""
+msgstr "탭 옵션 표시"
 
 msgid "Show transparency"
-msgstr ""
+msgstr "투명도 표시"
 
 msgid "Show/Hide &Toolbar"
-msgstr ""
+msgstr "도구 모음 표시/숨기기(&T)"
 
 msgid "Show/Hide Semantic Command"
-msgstr ""
+msgstr "의미론적 명령 표시/숨기기"
 
 msgid "Show/Hide Toolbar"
-msgstr ""
+msgstr "도구 모음 표시/숨기기"
 
 msgid "ShowCheckBoxes"
-msgstr ""
+msgstr "CheckBox 표시"
 
 msgid "ShowContextMenu"
-msgstr ""
+msgstr "ShowContextMenu"
 
 msgid "ShowCopyDialog"
-msgstr ""
+msgstr "표시복사대화상자"
 
 msgid "ShowCustomFieldsDialog"
-msgstr ""
+msgstr "사용자 정의 필드 표시 대화 상자"
 
 msgid "ShowDifferences"
-msgstr ""
+msgstr "차이점 표시"
 
 msgid "ShowExtendedByPattern"
-msgstr ""
+msgstr "패턴별로 확장 표시"
 
 msgid "ShowExtendedView"
-msgstr ""
+msgstr "확장 보기 표시"
 
 msgid "ShowFilter"
-msgstr ""
+msgstr "표시필터"
 
 msgid "ShowFolderInfo"
-msgstr ""
+msgstr "폴더정보 표시"
 
 msgid "ShowHorizontalTab"
-msgstr ""
+msgstr "가로 탭 표시"
 
 msgid "ShowMessage"
-msgstr ""
+msgstr "메시지 표시"
 
 msgid "ShowMouseMessage"
-msgstr ""
+msgstr "마우스메시지표시"
 
 msgid "ShowMoveDialog"
-msgstr ""
+msgstr "이동대화상자 표시"
 
 msgid "ShowNewTabDialog"
-msgstr ""
+msgstr "새 탭 표시 대화 상자"
 
 msgid "ShowOptions"
-msgstr ""
+msgstr "표시옵션"
 
 msgid "ShowPanel"
-msgstr ""
+msgstr "패널 표시"
 
 msgid "ShowPath"
-msgstr ""
+msgstr "표시 경로"
 
 msgid "ShowProgressBar"
-msgstr ""
+msgstr "진행률 표시줄 표시"
 
 msgid "ShowRenameDialog"
-msgstr ""
+msgstr "이름 바꾸기 대화 상자 표시"
 
 msgid "ShowString"
-msgstr ""
+msgstr "표시문자열"
 
 msgid "ShowTabBar"
-msgstr ""
+msgstr "표시탭바"
 
 msgid "ShowTreePanel"
-msgstr ""
+msgstr "쇼트리패널"
 
 msgid "ShowVerticalTabs"
-msgstr ""
+msgstr "세로 탭 표시"
 
 msgid "Single Page"
-msgstr ""
+msgstr "단일 페이지"
 
 #: src/atbcmder/ui/main_window.py:1480
 #: src/atbcmder/core/fs_model.py:66
@@ -4778,7 +4780,7 @@ msgid "Size"
 msgstr "크기"
 
 msgid "Size range: %d to %d bytes"
-msgstr ""
+msgstr "크기 범위: %d~%d바이트"
 
 #: src/atbcmder/ui/properties_dlg.py:57
 #: src/atbcmder/ui/properties_dlg.py:220
@@ -4786,22 +4788,22 @@ msgid "Size:"
 msgstr "크기:"
 
 msgid "Skip"
-msgstr ""
+msgstr "건너뛰기"
 
 msgid "Skip All"
-msgstr ""
+msgstr "모두 건너뛰기"
 
 msgid "Sort By..."
-msgstr ""
+msgstr "정렬 기준..."
 
 msgid "Sort Descending"
-msgstr ""
+msgstr "내림차순 정렬"
 
 msgid "Sort Directory Hotlist"
-msgstr ""
+msgstr "디렉토리 핫리스트 정렬"
 
 msgid "Sort Folders First"
-msgstr ""
+msgstr "폴더를 먼저 정렬하세요"
 
 #: src/atbcmder/ui/main_window.py:1470
 #: src/atbcmder/ui/options/page_hotkeys.py:363
@@ -4829,55 +4831,55 @@ msgid "Sort by &Size"
 msgstr "크기별 정렬(&S)"
 
 msgid "Sort by Attributes"
-msgstr ""
+msgstr "속성별로 정렬"
 
 msgid "Sort by Content"
-msgstr ""
+msgstr "콘텐츠별로 정렬"
 
 msgid "Sort by Date"
-msgstr ""
+msgstr "날짜순으로 정렬"
 
 msgid "Sort by Default"
-msgstr ""
+msgstr "기본 정렬"
 
 msgid "Sort by Extension"
-msgstr ""
+msgstr "확장자별 정렬"
 
 msgid "Sort by Name"
-msgstr ""
+msgstr "이름으로 정렬"
 
 msgid "Sort by Size"
-msgstr ""
+msgstr "크기별로 정렬"
 
 msgid "Sort by attributes"
-msgstr ""
+msgstr "속성별로 정렬"
 
 msgid "Sort by content"
-msgstr ""
+msgstr "내용별로 정렬"
 
 msgid "Sort by date"
-msgstr ""
+msgstr "날짜순으로 정렬"
 
 msgid "Sort by extension"
-msgstr ""
+msgstr "확장자로 정렬"
 
 msgid "Sort by name"
-msgstr ""
+msgstr "이름순으로 정렬"
 
 msgid "Sort by size"
-msgstr ""
+msgstr "크기별로 정렬"
 
 msgid "Sort descending"
-msgstr ""
+msgstr "내림차순 정렬"
 
 msgid "SortBy"
-msgstr ""
+msgstr "정렬 기준"
 
 msgid "SortByByDefault"
-msgstr ""
+msgstr "정렬 기준 기준"
 
 msgid "Sorted"
-msgstr ""
+msgstr "정렬됨"
 
 #: src/atbcmder/ui/options/page_fileview.py:111
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4885,65 +4887,65 @@ msgid "Sorting"
 msgstr "정렬"
 
 msgid "Sorting applied"
-msgstr ""
+msgstr "정렬 적용됨"
 
 msgid "Source code"
-msgstr ""
+msgstr "소스 코드"
 
 msgid "Special sorting"
-msgstr ""
+msgstr "특수 정렬"
 
 msgid "Speed: %s/s"
-msgstr ""
+msgstr "속도: %s/s"
 
 msgid "Speed: --"
-msgstr ""
+msgstr "속도: --"
 
 msgid "Speed: N/A"
-msgstr ""
+msgstr "속도: 해당 없음"
 
 #: src/atbcmder/ui/main_window.py:800
 msgid "Spl&it File..."
 msgstr "파일 분할(&I)..."
 
 msgid "Split / Combine Files"
-msgstr ""
+msgstr "파일 분할/결합"
 
 msgid "Split File"
-msgstr ""
+msgstr "파일 분할"
 
 msgid "Split Settings"
-msgstr ""
+msgstr "분할 설정"
 
 msgid "Split file"
-msgstr ""
+msgstr "파일 분할"
 
 msgid "Split to Files"
-msgstr ""
+msgstr "파일로 분할"
 
 msgid "SplitToFiles"
-msgstr ""
+msgstr "SplitToFiles"
 
 msgid "Splitting file..."
-msgstr ""
+msgstr "파일 분할 중..."
 
 msgid "Spotlight Search"
-msgstr ""
+msgstr "스포트라이트 검색"
 
 msgid "Spotlight Search – %d result(s)"
-msgstr ""
+msgstr "스포트라이트 검색 – %d개의 결과"
 
 msgid "Spotlight Search..."
-msgstr ""
+msgstr "스포트라이트 검색..."
 
 msgid "Spotlight search (seconds):"
-msgstr ""
+msgstr "스포트라이트 검색(초):"
 
 msgid "Spotlight search is only available on macOS."
-msgstr ""
+msgstr "Spotlight 검색은 macOS에서만 사용할 수 있습니다."
 
 msgid "Spreadsheets"
-msgstr ""
+msgstr "스프레드시트"
 
 #: src/atbcmder/ui/archive_dlg.py:301
 #: src/atbcmder/ui/archive_dlg.py:476
@@ -4955,13 +4957,13 @@ msgid "Start"
 msgstr "시작"
 
 msgid "Start At:"
-msgstr ""
+msgstr "시작 시간:"
 
 msgid "Start Rename"
-msgstr ""
+msgstr "이름 바꾸기 시작"
 
 msgid "Start Search"
-msgstr ""
+msgstr "검색 시작"
 
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
@@ -4974,59 +4976,59 @@ msgid "Step:"
 msgstr "단계:"
 
 msgid "Stop"
-msgstr ""
+msgstr "중지"
 
 msgid "Stop Copy Operation"
-msgstr ""
+msgstr "복사 작업 중지"
 
 msgid "StopCopy"
-msgstr ""
+msgstr "복사 중지"
 
 msgid "Store"
-msgstr ""
+msgstr "매장"
 
 msgid "Stretch Image"
-msgstr ""
+msgstr "이미지 늘이기"
 
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "대형만 늘이기"
 
 msgid "Stretch images"
-msgstr ""
+msgstr "이미지 늘이기"
 
 msgid "Stretch only large images"
-msgstr ""
+msgstr "큰 이미지만 늘이기"
 
 msgid "StringToFile"
-msgstr ""
+msgstr "문자열로파일"
 
 msgid "Success"
 msgstr "성공"
 
 msgid "Successfully combined parts."
-msgstr ""
+msgstr "부품을 성공적으로 결합했습니다."
 
 msgid "Successfully created archive: %s"
 msgstr "보관 파일이 성공적으로 생성됨: %s"
 
 msgid "Successfully renamed %d file."
-msgstr ""
+msgstr "%d개의 파일 이름을 성공적으로 변경했습니다."
 
 msgid "Successfully split into %d parts."
-msgstr ""
+msgstr "%d개의 부분으로 성공적으로 분할되었습니다."
 
 #: src/atbcmder/ui/main_window.py:975
 msgid "Swap &Panels"
 msgstr "패널 교환(&P)"
 
 msgid "Swap Focus Between Panels"
-msgstr ""
+msgstr "패널 간 포커스 교환"
 
 msgid "Swap focus between panels"
-msgstr ""
+msgstr "패널 간 포커스 교환"
 
 msgid "Swap focus between panels (alias)"
-msgstr ""
+msgstr "패널 간 포커스 교환(별칭)"
 
 #: src/atbcmder/ui/main_window.py:1179
 msgid "Switch to &Previous Tab"
@@ -5037,36 +5039,36 @@ msgid "Switch to Nex&t Tab"
 msgstr "다음 탭으로 전환(&T)"
 
 msgid "Switch to Next View Mode"
-msgstr ""
+msgstr "다음 보기 모드로 전환"
 
 msgid "Switch to Other Panel"
-msgstr ""
+msgstr "다른 패널로 전환"
 
 msgid "Switch to Previous View Mode"
-msgstr ""
+msgstr "이전 보기 모드로 전환"
 
 #: src/atbcmder/ui/main_window.py:2595
 msgid "Symbolic Link"
 msgstr "심볼 링크"
 
 msgid "Symbolic links"
-msgstr ""
+msgstr "심볼릭 링크"
 
 #: src/atbcmder/ui/main_window.py:963
 msgid "Syn&chronize dirs..."
 msgstr "디렉터리 동기화(&C)..."
 
 msgid "Sync dirs format:"
-msgstr ""
+msgstr "동기화 디렉토리 형식:"
 
 msgid "Sync target dir with source"
-msgstr ""
+msgstr "대상 디렉토리를 소스와 동기화"
 
 msgid "SyncDirList"
-msgstr ""
+msgstr "동기화 디렉터리 목록"
 
 msgid "SyncWithExternal"
-msgstr ""
+msgstr "외부와 동기화"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:309
 #: src/atbcmder/ui/sync_dirs_dlg.py:452
@@ -5079,75 +5081,75 @@ msgid "Synchronize Directories"
 msgstr "디렉터리 동기화"
 
 msgid "Synchronize Directory List"
-msgstr ""
+msgstr "디렉토리 목록 동기화"
 
 msgid "Synchronize Settings"
-msgstr ""
+msgstr "설정 동기화"
 
 msgid "Synchronize Slave Directory"
-msgstr ""
+msgstr "슬레이브 디렉터리 동기화"
 
 msgid "Synchronize directories"
-msgstr ""
+msgstr "디렉터리 동기화"
 
 msgid "Synchronize with External Tool"
-msgstr ""
+msgstr "외부 도구와 동기화"
 
 msgid "Synchronized %d %s successfully."
-msgstr ""
+msgstr "%d %s을(를) 성공적으로 동기화했습니다."
 
 msgid "Synchronizing: %s"
-msgstr ""
+msgstr "동기화 중: %s"
 
 msgid "System Benchmark"
-msgstr ""
+msgstr "시스템 벤치마크"
 
 msgid "System Language"
-msgstr ""
+msgstr "시스템 언어"
 
 msgid "Tab Appearance"
-msgstr ""
+msgstr "탭 모양"
 
 msgid "Tab Behavior"
-msgstr ""
+msgstr "탭 동작"
 
 msgid "Tab Files (*.json)"
 msgstr "탭 파일 (*.json)"
 
 msgid "Tab position:"
-msgstr ""
+msgstr "탭 위치:"
 
 msgid "Tab size:"
-msgstr ""
+msgstr "탭 크기:"
 
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
 msgstr "탭 너비:"
 
 msgid "TabsList"
-msgstr ""
+msgstr "탭목록"
 
 msgid "TabsPopup"
-msgstr ""
+msgstr "탭팝업"
 
 msgid "Tag"
-msgstr ""
+msgstr "태그"
 
 msgid "Tag Expand"
-msgstr ""
+msgstr "태그 확장"
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
 msgstr "대상 = 원본(&=)"
 
 msgid "Target = source directory"
-msgstr ""
+msgstr "대상 = 소스 디렉터리"
 
 msgid "Terminal configuration"
-msgstr ""
+msgstr "터미널 구성"
 
 msgid "Terminal:"
-msgstr ""
+msgstr "터미널:"
 
 #: src/atbcmder/ui/network_connection_dialog.py:165
 #: src/atbcmder/ui/network_connection_dialog.py:167
@@ -5159,34 +5161,34 @@ msgid "Test Archive"
 msgstr "아카이브 테스트"
 
 msgid "Test Connection"
-msgstr ""
+msgstr "연결 테스트"
 
 msgid "Test Current Selection"
-msgstr ""
+msgstr "테스트 전류 선택"
 
 msgid "Test Model API"
-msgstr ""
+msgstr "테스트 모델 API"
 
 msgid "Test Result"
-msgstr ""
+msgstr "테스트 결과"
 
 msgid "Testing Model API..."
-msgstr ""
+msgstr "모델 API 테스트 중..."
 
 msgid "Testing..."
-msgstr ""
+msgstr "테스트 중..."
 
 msgid "Testing…"
-msgstr ""
+msgstr "테스트 중…"
 
 msgid "Text '%s' not found."
-msgstr ""
+msgstr "텍스트 '%s'을(를) 찾을 수 없습니다."
 
 msgid "Text Files"
-msgstr ""
+msgstr "텍스트 파일"
 
 msgid "Text Files (*.txt)"
-msgstr ""
+msgstr "텍스트 파일(*.txt)"
 
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "텍스트 파일 (*.txt);;모든 파일 (*)"
@@ -5201,20 +5203,22 @@ msgid ""
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
 " permanently delete this item?"
 msgstr ""
+"볼륨에 휴지통(휴지통)이 없습니다.\n\n\"%s\"은(는) 영구적으로 삭제되며 복구할 수 없습니다.\n\n이 항목"
+"을 영구적으로 삭제하시겠습니까?"
 
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
-msgstr ""
+msgstr "%d개의 파일 작업이 아직 진행 중입니다.\n\n중단하고 종료하시겠습니까?"
 
 msgid "Thumbnails View Mode"
-msgstr ""
+msgstr "썸네일 보기 모드"
 
 msgid "Thumbnails view"
-msgstr ""
+msgstr "썸네일 보기"
 
 msgid "Timeouts"
-msgstr ""
+msgstr "시간 초과"
 
 #: src/atbcmder/ui/copy_dialog.py:84
 #: src/atbcmder/ui/copy_dialog.py:369
@@ -5222,102 +5226,102 @@ msgid "To:"
 msgstr "압축 위치:"
 
 msgid "Toggle Between Panels"
-msgstr ""
+msgstr "패널 간 전환"
 
 msgid "Toggle Button Bar Visibility"
-msgstr ""
+msgstr "버튼 표시줄 가시성 전환"
 
 msgid "Toggle File Selection"
-msgstr ""
+msgstr "파일 선택 전환"
 
 msgid "Toggle Flat View Mode"
-msgstr ""
+msgstr "평면 보기 모드 전환"
 
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "전체 화면 전환"
 
 msgid "Toggle Fullscreen Console"
-msgstr ""
+msgstr "전체 화면 콘솔 전환"
 
 msgid "Toggle Hidden Files"
-msgstr ""
+msgstr "숨겨진 파일 전환"
 
 msgid "Toggle Numlock"
-msgstr ""
+msgstr "Numlock 전환"
 
 msgid "Toggle Quick View Panel"
-msgstr ""
+msgstr "빠른 보기 패널 전환"
 
 msgid "Toggle Show/Hide Files"
-msgstr ""
+msgstr "파일 표시/숨기기 전환"
 
 msgid "Toggle System Files"
-msgstr ""
+msgstr "Toggle 시스템 파일"
 
 msgid "Toggle between panels"
-msgstr ""
+msgstr "패널 간 전환"
 
 #: src/atbcmder/ui/quick_search_overlay.py:39
 msgid "Toggle between search or filter"
 msgstr "검색 또는 필터 간 전환"
 
 msgid "Toggle buttons"
-msgstr ""
+msgstr "토글 버튼"
 
 msgid "Toggle case-sensitive sort"
-msgstr ""
+msgstr "대소문자 구분 정렬 전환"
 
 msgid "Toggle command line"
-msgstr ""
+msgstr "명령줄 전환"
 
 msgid "Toggle directory tree"
-msgstr ""
+msgstr "디렉토리 트리 전환"
 
 msgid "Toggle drive buttons"
-msgstr ""
+msgstr "드라이브 버튼 전환"
 
 msgid "Toggle full screen"
-msgstr ""
+msgstr "전체 화면 전환"
 
 msgid "Toggle hidden files"
-msgstr ""
+msgstr "숨겨진 파일 전환"
 
 msgid "Toggle mark all"
-msgstr ""
+msgstr "모두 표시 전환"
 
 msgid "Toggle menu bar"
-msgstr ""
+msgstr "메뉴바 전환"
 
 msgid "Toggle quick filter panel"
-msgstr ""
+msgstr "빠른 필터 패널 전환"
 
 msgid "Toggle status bar"
-msgstr ""
+msgstr "상태 표시줄 전환"
 
 msgid "Toggle system files"
-msgstr ""
+msgstr "시스템 파일 전환"
 
 msgid "Toggle tabs bar"
-msgstr ""
+msgstr "탭 표시줄 전환"
 
 msgid "ToggleHidden"
-msgstr ""
+msgstr "토글숨김"
 
 msgid "ToggleShowHide"
-msgstr ""
+msgstr "ToggleShow숨기기"
 
 msgid "ToolBar"
-msgstr ""
+msgstr "툴바"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
 msgstr "도구 모음"
 
 msgid "Toolbar customization"
-msgstr ""
+msgstr "도구 모음 사용자 정의"
 
 msgid "ToolbarRestoreDefault"
-msgstr ""
+msgstr "도구 모음복원기본값"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -5326,37 +5330,37 @@ msgid "Tools"
 msgstr "도구"
 
 msgid "Tooltip:"
-msgstr ""
+msgstr "툴팁:"
 
 msgid "Top"
-msgstr ""
+msgstr "탑"
 
 msgid "Total size: %d bytes"
-msgstr ""
+msgstr "총 크기: %d바이트"
 
 msgid "Transfer Left"
-msgstr ""
+msgstr "왼쪽으로 환승"
 
 msgid "Transfer Right"
-msgstr ""
+msgstr "양도권"
 
 msgid "Translate"
-msgstr ""
+msgstr "번역하다"
 
 msgid "Translate Application"
-msgstr ""
+msgstr "신청서 번역"
 
 msgid "Trash Unavailable"
-msgstr ""
+msgstr "휴지통을 사용할 수 없음"
 
 msgid "Tree View (Both Panels)"
-msgstr ""
+msgstr "트리 보기(두 패널 모두)"
 
 msgid "Tree View (Replace)"
-msgstr ""
+msgstr "트리 보기(교체)"
 
 msgid "Tree View (Split)"
-msgstr ""
+msgstr "트리 뷰(분할)"
 
 #: src/atbcmder/ui/main_window.py:3861
 msgid "Tree View Menu Colors"
@@ -5366,10 +5370,10 @@ msgid "Tree View Menus"
 msgstr "트리 보기 메뉴"
 
 msgid "Tree View Mode"
-msgstr ""
+msgstr "트리 보기 모드"
 
 msgid "Tree view"
-msgstr ""
+msgstr "트리 보기"
 
 msgid "Tree view menu color configuration is not yet available."
 msgstr "트리 보기 메뉴 색상 설정은 아직 사용할 수 없습니다."
@@ -5378,10 +5382,10 @@ msgid "Tree view menu configuration is not yet available."
 msgstr "트리 보기 메뉴 설정은 아직 사용할 수 없습니다."
 
 msgid "TreeList refresh"
-msgstr ""
+msgstr "트리리스트 새로고침"
 
 msgid "Two drives view"
-msgstr ""
+msgstr "두 개의 드라이브 보기"
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5389,58 +5393,58 @@ msgid "Type"
 msgstr "유형"
 
 msgid "UI SetFont"
-msgstr ""
+msgstr "UI 설정글꼴"
 
 msgid "UI SetFont defaults"
-msgstr ""
+msgstr "UI SetFont 기본값"
 
 msgid "UPPERCASE"
-msgstr ""
+msgstr "대문자"
 
 msgid "Undo Last Action"
-msgstr ""
+msgstr "마지막 작업 실행 취소"
 
 msgid "Undo Last Selection"
-msgstr ""
+msgstr "마지막 선택 취소"
 
 msgid "UndoSelection"
-msgstr ""
+msgstr "선택 취소"
 
 msgid "Unknown"
 msgstr "알 수 없음"
 
 msgid "Unknown Album"
-msgstr ""
+msgstr "알 수 없는 앨범"
 
 msgid "Unknown Artist"
-msgstr ""
+msgstr "알 수 없는 아티스트"
 
 msgid "Unknown Title"
-msgstr ""
+msgstr "알 수 없는 제목"
 
 msgid "Unmark Current Extension"
-msgstr ""
+msgstr "현재 확장 표시 해제"
 
 msgid "Unmark all files"
-msgstr ""
+msgstr "모든 파일 표시 해제"
 
 msgid "Unmark all with same extension"
-msgstr ""
+msgstr "동일한 확장자로 모두 표시 해제"
 
 msgid "Unmark all with same name"
-msgstr ""
+msgstr "같은 이름을 가진 모든 항목의 표시를 해제하세요."
 
 msgid "Unmark group"
-msgstr ""
+msgstr "그룹 표시 해제"
 
 msgid "Unmark group by pattern"
-msgstr ""
+msgstr "패턴별 그룹 표시 해제"
 
 msgid "UnmarkEverything"
-msgstr ""
+msgstr "모든 항목 표시 해제"
 
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "저장되지 않은 변경사항"
 
 msgid "Unselect All with Same &Name"
 msgstr "이름이 같은 파일 모두 선택 해제 (&N)"
@@ -5449,61 +5453,61 @@ msgid "Unselect All with Same Name and E&xtension"
 msgstr "이름과 확장자가 같은 파일 모두 선택 해제 (&X)"
 
 msgid "Updated files position:"
-msgstr ""
+msgstr "업데이트된 파일 위치:"
 
 msgid "Upload Files"
-msgstr ""
+msgstr "파일 업로드"
 
 msgid "UploadFiles"
-msgstr ""
+msgstr "파일 업로드"
 
 msgid "Use Regular Expressions (Regex)"
-msgstr ""
+msgstr "정규식 사용(Regex)"
 
 msgid "Use System Trash when deleting"
-msgstr ""
+msgstr "삭제 시 시스템 휴지통 사용"
 
 msgid "Use configuration path"
-msgstr ""
+msgstr "구성 경로 사용"
 
 msgid "Use external editor"
-msgstr ""
+msgstr "외부 편집기 사용"
 
 msgid "Use external viewer"
-msgstr ""
+msgstr "외부 뷰어 사용"
 
 msgid "Username:"
-msgstr ""
+msgstr "사용자 이름:"
 
 msgid "VFS plugin installation is not yet implemented."
 msgstr "VFS 플러그인 설치는 아직 구현되지 않았습니다."
 
 msgid "Validation"
-msgstr ""
+msgstr "검증"
 
 msgid "Verification complete: %d passed, %d failed."
-msgstr ""
+msgstr "확인 완료: %d번 통과, %d번 실패했습니다."
 
 msgid "Verify Checksums"
-msgstr ""
+msgstr "체크섬 확인"
 
 msgid "Verify File"
-msgstr ""
+msgstr "파일 확인"
 
 msgid "Verify after copy"
-msgstr ""
+msgstr "복사 후 확인"
 
 msgid "Verify algorithm:"
-msgstr ""
+msgstr "알고리즘 확인:"
 
 msgid "Verify checksum"
-msgstr ""
+msgstr "체크섬 확인"
 
 msgid "Version: 1.0.0 (Beta)"
-msgstr ""
+msgstr "버전: 1.0.0(베타)"
 
 msgid "Video"
-msgstr ""
+msgstr "비디오"
 
 #: src/atbcmder/ui/main_window.py:708
 #: src/atbcmder/ui/options/page_hotkeys.py:411
@@ -5514,153 +5518,155 @@ msgid "View - %s"
 msgstr "보기 - %s"
 
 msgid "View All Images"
-msgstr ""
+msgstr "모든 이미지 보기"
 
 msgid "View Archive"
-msgstr ""
+msgstr "아카이브 보기"
 
 msgid "View Changelog"
-msgstr ""
+msgstr "변경 내역 보기"
 
 msgid "View File"
-msgstr ""
+msgstr "파일 보기"
 
 msgid "View File Details"
-msgstr ""
+msgstr "파일 세부정보 보기"
 
 msgid "View History Next"
-msgstr ""
+msgstr "기록 보기 다음"
 
 msgid "View History Previous"
-msgstr ""
+msgstr "이전 기록 보기"
 
 msgid "View Operations Log"
-msgstr ""
+msgstr "작업 로그 보기"
 
 msgid "View Operations Panel"
-msgstr ""
+msgstr "작업 패널 보기"
 
 msgid "View Runtime Properties"
-msgstr ""
+msgstr "런타임 속성 보기"
 
 msgid "View as archive"
-msgstr ""
+msgstr "아카이브로 보기"
 
 msgid "View file"
-msgstr ""
+msgstr "파일 보기"
 
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "로그 파일 내용 보기"
 
 msgid "ViewAllImages"
-msgstr ""
+msgstr "모든 이미지 보기"
 
 msgid "ViewFileDetails"
-msgstr ""
+msgstr "파일 세부정보 보기"
 
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
 msgstr "뷰어"
 
 msgid "Viewer configuration"
-msgstr ""
+msgstr "뷰어 구성"
 
 msgid "Virtual Filesystems"
 msgstr "가상 파일 시스템 (VFS)"
 
 msgid "Visible items"
-msgstr ""
+msgstr "보이는 항목"
 
 msgid "Visit Homepage"
-msgstr ""
+msgstr "홈페이지 방문"
 
 msgid "Visit homepage"
-msgstr ""
+msgstr "홈페이지 방문"
 
 msgid "WCX Plugin Configuration"
-msgstr ""
+msgstr "WCX 플러그인 구성"
 
 msgid "WCX config view mode:"
-msgstr ""
+msgstr "WCX 구성 보기 모드:"
 
 msgid "WCX plugin config"
-msgstr ""
+msgstr "WCX 플러그인 구성"
 
 msgid "WDX Plugin Configuration"
-msgstr ""
+msgstr "WDX 플러그인 구성"
 
 msgid "WDX plugin config"
-msgstr ""
+msgstr "WDX 플러그인 구성"
 
 msgid "WFX Plugin Configuration"
-msgstr ""
+msgstr "WFX 플러그인 구성"
 
 msgid "WFX plugin config"
-msgstr ""
+msgstr "WFX 플러그인 구성"
 
 msgid "WLX Plugin Configuration"
-msgstr ""
+msgstr "WLX 플러그인 구성"
 
 msgid "WLX plugin config"
-msgstr ""
+msgstr "WLX 플러그인 구성"
 
 msgid "Wait time before open:"
-msgstr ""
+msgstr "오픈 전 대기 시간:"
 
 msgid "Wave"
-msgstr ""
+msgstr "웨이브"
 
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
-msgstr ""
+msgstr "무엇을 하고 싶나요?"
 
 msgid "When &directory exists:"
-msgstr ""
+msgstr "&디렉토리가 존재하는 경우:"
 
 msgid "When cannot set &property:"
-msgstr ""
+msgstr "속성을 설정할 수 없는 경우:"
 
 msgid "When cannot set property:"
-msgstr ""
+msgstr "속성을 설정할 수 없는 경우:"
 
 msgid "When directory exists:"
-msgstr ""
+msgstr "디렉토리가 존재하는 경우:"
 
 msgid "When f&ile exists:"
-msgstr ""
+msgstr "파일이 존재하는 경우:"
 
 msgid "When file exists:"
-msgstr ""
+msgstr "파일이 존재하는 경우:"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "
 "the file panel to set fixed widths; they are saved automatically"
 "."
 msgstr ""
+"선택을 취소하면 열 너비가 고정됩니다. 고정 너비를 설정하려면 파일 패널에서 열 테두리를 드래그하세요. 자동으로 저"
+"장됩니다."
 
 msgid "Where to add new entries:"
-msgstr ""
+msgstr "새 항목을 추가할 위치:"
 
 msgid "Window position saved"
 msgstr "창 위치 저장됨"
 
 msgid "Wipe Progress"
-msgstr ""
+msgstr "진행 상황 지우기"
 
 msgid "Word wrap"
-msgstr ""
+msgstr "줄 바꿈"
 
 msgid "Would you like to overwrite it?"
-msgstr ""
+msgstr "덮어쓰시겠습니까?"
 
 msgid "Wrap Text"
-msgstr ""
+msgstr "텍스트 줄 바꿈"
 
 msgid "Wrap text"
-msgstr ""
+msgstr "텍스트 줄 바꿈"
 
 #: src/atbcmder/ui/properties_dlg.py:87
 #: src/atbcmder/ui/properties_dlg.py:98
@@ -5672,78 +5678,78 @@ msgid "Write"
 msgstr "쓰기"
 
 msgid "Write String to File"
-msgstr ""
+msgstr "파일에 문자열 쓰기"
 
 msgid "XML Files (*.xml);;All Files (*)"
-msgstr ""
+msgstr "XML 파일(*.xml);;모든 파일(*)"
 
 msgid "You have unsaved changes. Do you want to save them before closing?"
-msgstr ""
+msgstr "저장되지 않은 변경사항이 있습니다. 닫기 전에 저장하시겠습니까?"
 
 msgid "Your system language (%s) is not supported — displaying in English"
-msgstr ""
+msgstr "귀하의 시스템 언어(%s)는 지원되지 않습니다 — 영어로 표시됩니다"
 
 msgid "Zoom (Control + Mouse Wheel)"
-msgstr ""
+msgstr "확대/축소(Ctrl + 마우스 휠)"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "확대"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "축소"
 
 msgid "ZoomIn"
-msgstr ""
+msgstr "확대"
 
 msgid "ZoomOut"
-msgstr ""
+msgstr "축소"
 
 msgid "ZoomReset"
-msgstr ""
+msgstr "확대/축소 재설정"
 
 msgid "[E]=Extension, [C]=Counter"
-msgstr ""
+msgstr "[E]=확장, [C]=카운터"
 
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
 ", [h][m][s]=Time"
-msgstr ""
+msgstr "[N]=이름, [N1-5]=문자 1-5, [E]=외부, [C]=카운터, [Y][M][D]=날짜, [h][m][s]=시간"
 
 msgid "[Semantic] %s $"
-msgstr ""
+msgstr "[의미] %s $"
 
 msgid "bzip2 path:"
 msgstr "bzip2 경로:"
 
 msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr ""
+msgstr "예를 들어 *.txt; *.py(세미콜론으로 구분)"
 
 msgid "file"
-msgstr ""
+msgstr "파일"
 
 msgid "gzip path:"
 msgstr "gzip 경로:"
 
 msgid "hostname or IP"
-msgstr ""
+msgstr "호스트 이름 또는 IP"
 
 msgid "item"
-msgstr ""
+msgstr "아이템"
 
 msgid "local rules"
-msgstr ""
+msgstr "지역 규칙"
 
 msgid "lowercase"
-msgstr ""
+msgstr "소문자"
 
 msgid "password (not stored unless 'Remember' is checked)"
-msgstr ""
+msgstr "비밀번호('기억'을 선택하지 않으면 저장되지 않음)"
 
 msgid "tar path:"
 msgstr "tar 경로:"
 
 msgid "username"
-msgstr ""
+msgstr "사용자 이름"
 
 msgid "xz path:"
 msgstr "xz 경로:"
@@ -5752,35 +5758,35 @@ msgid "zip path:"
 msgstr "zip 경로:"
 
 msgid "… and %d more"
-msgstr ""
+msgstr "...그리고 %d개 더"
 
 msgid "← Prev"
 msgstr "← 이전"
 
 msgid "⏪ 10s"
-msgstr ""
+msgstr "⏪ 10초"
 
 msgid "⏪ Prev 1MB"
-msgstr ""
+msgstr "⏪ 이전 1MB"
 
 msgid "➕ New"
-msgstr ""
+msgstr "➕ 신규"
 
 msgid "⧉ Duplicate"
-msgstr ""
+msgstr "⧉ 중복"
 
 msgid "🎵 Audio Playing"
-msgstr ""
+msgstr "🎵 오디오 재생"
 
 msgid "💾 Save"
-msgstr ""
+msgstr "💾 저장"
 
 msgid "🔍 Test Connection"
-msgstr ""
+msgstr "🔍 연결 테스트"
 
 msgid "🔗 Connect"
-msgstr ""
+msgstr "🔗 연결"
 
 msgid "🗑 Delete"
-msgstr ""
+msgstr "🗑 삭제"
 

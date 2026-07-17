@@ -2,40 +2,40 @@ msgid ""
 msgstr ""
 
 msgid "\n[Process exited with code %d]"
-msgstr ""
+msgstr "[Έξοδος από τη διαδικασία με κωδικό %d]"
 
 msgid " bytes"
-msgstr ""
+msgstr "byte"
 
 msgid " ms"
-msgstr ""
+msgstr "ms"
 
 msgid "%d differences"
 msgstr "%d διαφορές"
 
 msgid "%d items"
-msgstr ""
+msgstr "%d στοιχεία"
 
 msgid "%d items in %s"
-msgstr ""
+msgstr "%d στοιχεία σε %s"
 
 msgid "%d of %d files completed (%s of %s)"
-msgstr ""
+msgstr "%d από %d αρχεία ολοκληρώθηκαν (%s από %s)"
 
 msgid "%d of %d files completed."
-msgstr ""
+msgstr "%d από %d αρχεία ολοκληρώθηκαν."
 
 msgid "%d results via %s"
-msgstr ""
+msgstr "%d αποτελέσματα μέσω %s"
 
 msgid "%s $"
-msgstr ""
+msgstr "%s $"
 
 msgid "%s %d matching items"
-msgstr ""
+msgstr "%s %d αντιστοιχούν στοιχεία"
 
 msgid "%s Progress"
-msgstr ""
+msgstr "%s Πρόοδος"
 
 #: src/atbcmder/ui/main_window.py:1306
 msgid "&About"
@@ -53,7 +53,7 @@ msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Αντιγραφή όλων των καρτελών στο αντίθετο πάνελ (&C)"
 
 msgid "&Export Configuration..."
-msgstr ""
+msgstr "&Εξαγωγή διαμόρφωσης..."
 
 #: src/atbcmder/ui/main_window.py:795
 msgid "&Extract Files..."
@@ -73,7 +73,7 @@ msgid "&Horizontal Panels Mode"
 msgstr "Λειτουργία οριζοντίων πάνελ"
 
 msgid "&Import Configuration..."
-msgstr ""
+msgstr "&Εισαγωγή διαμόρφωσης..."
 
 #: src/atbcmder/ui/main_window.py:1295
 msgid "&Keyboard"
@@ -136,7 +136,7 @@ msgid "&Verify Checksum..."
 msgstr "Επιβεβαίωση αθροίσματος ελέγχου..."
 
 msgid "&Visit ATBCmder Website"
-msgstr ""
+msgstr "&Επισκεφτείτε τον ιστότοπο ATBCmder"
 
 msgid "(No history yet)"
 msgstr "(Δεν υπάρχει ιστορικό ακόμα)"
@@ -145,115 +145,119 @@ msgid "(No saved connections)"
 msgstr "(Δεν υπάρχουν αποθηκευμένες συνδέσεις)"
 
 msgid "(unknown)"
-msgstr ""
+msgstr "(άγνωστο)"
 
 msgid "... and %d more errors."
-msgstr ""
+msgstr "... και %d ακόμη σφάλματα."
 
 msgid "1.44 MB (Floppy)"
-msgstr ""
+msgstr "1,44 MB (δισκέτα)"
 
 msgid "100 MB (ZIP Drive)"
-msgstr ""
+msgstr "100 MB (ZIP Drive)"
 
 msgid "10s ⏩"
-msgstr ""
+msgstr "10 ⏩"
 
 msgid "1:1"
 msgstr "1:1"
 
 msgid "4.7 GB (DVD)"
-msgstr ""
+msgstr "4,7 GB (DVD)"
 
 msgid "650 MB (CD)"
-msgstr ""
+msgstr "650 MB (CD)"
 
 msgid "700 MB (CD)"
-msgstr ""
+msgstr "700 MB (CD)"
 
 msgid "7za/7z path:"
-msgstr ""
+msgstr "Διαδρομή 7za/7z:"
 
 msgid "<b>Destination info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>Πληροφορίες προορισμού:</b> %s<br><br>"
 
 msgid "<b>Destination:</b> %s<br>"
-msgstr ""
+msgstr "<b>Προορισμός:</b> %s<br>"
 
 msgid "<b>File already exists at the destination.</b><br><br>"
-msgstr ""
+msgstr "<b>Το αρχείο υπάρχει ήδη στον προορισμό.</b><br><br>"
 
 msgid "<b>Source info:</b> %s<br><br>"
-msgstr ""
+msgstr "<b>Πληροφορίες πηγής:</b> %s<br><br>"
 
 msgid "<b>Source:</b> %s<br>"
-msgstr ""
+msgstr "<b>Πηγή:</b> %s<br>"
 
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr ""
+"Υπάρχει ήδη μια σύνδεση με το όνομα '%s'.\nΧρησιμοποιήστε διαφορ"
+"ετική ετικέτα."
 
 msgid "A dual-pane file manager for macOS."
-msgstr ""
+msgstr "Ένας διαχειριστής αρχείων διπλού παραθύρου για macOS."
 
 msgid "AI"
-msgstr ""
+msgstr "AI"
 
 msgid "AI Provider"
-msgstr ""
+msgstr "Πάροχος AI"
 
 msgid "AI request (seconds):"
-msgstr ""
+msgstr "Αίτημα AI (δευτερόλεπτα):"
 
 msgid "API base URL:"
-msgstr ""
+msgstr "URL βάσης API:"
 
 msgid "API key, base URL, and model are required for testing."
 msgstr ""
+"Το κλειδί API, το βασικό URL και το μοντέλο απαιτούνται για τη δ"
+"οκιμή."
 
 msgid "API key:"
-msgstr ""
+msgstr "Κλειδί API:"
 
 msgid "ATBCmder"
-msgstr ""
+msgstr "ATBCmder"
 
 msgid "About"
-msgstr ""
+msgstr "Περίπου"
 
 msgid "About ATBCmder"
-msgstr ""
+msgstr "Σχετικά με το ATBCmder"
 
 msgid "Absolute"
-msgstr ""
+msgstr "Απόλυτο"
 
 msgid "Activate Tab By Index 1"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 1"
 
 msgid "Activate Tab By Index 2"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 2"
 
 msgid "Activate Tab By Index 3"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 3"
 
 msgid "Activate Tab By Index 4"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 4"
 
 msgid "Activate Tab By Index 5"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 5"
 
 msgid "Activate Tab By Index 6"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 6"
 
 msgid "Activate Tab By Index 7"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 7"
 
 msgid "Activate Tab By Index 8"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 8"
 
 msgid "Activate Tab By Index 9"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 9"
 
 msgid "Activate panel on tab click"
-msgstr ""
+msgstr "Ενεργοποίηση του πίνακα με κλικ στην καρτέλα"
 
 msgid "Active Searches"
 msgstr "Ενεργές αναζητήσεις"
@@ -453,35 +457,37 @@ msgid "Backup"
 msgstr ""
 
 msgid "Backup Files"
-msgstr ""
+msgstr "Δημιουργία αντιγράφων ασφαλείας αρχείων"
 
 msgid "BackupRestore"
-msgstr ""
+msgstr "BackupRestore"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Αρχεία γραμμής (*.bar);;Όλα τα αρχεία (*)"
 
 msgid "Bar size:"
-msgstr ""
+msgstr "Μέγεθος ράβδου:"
 
 msgid "Beginning (name must start with first typed character)"
 msgstr ""
+"Αρχή (το όνομα πρέπει να ξεκινά με τον πρώτο πληκτρολογημένο χαρ"
+"ακτήρα)"
 
 msgid "Benchmark"
-msgstr ""
+msgstr "Σημείο αναφοράς"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
 msgstr "Μπλοκ εσοχών:"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Σελιδοδείκτες"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Κάτω"
 
 msgid "Brief View Mode"
-msgstr ""
+msgstr "Λειτουργία σύντομης προβολής"
 
 #: src/atbcmder/ui/main_window.py:1015
 #: src/atbcmder/ui/options/page_hotkeys.py:25
@@ -489,19 +495,19 @@ msgid "Brief view"
 msgstr "Σύντομη προβολή"
 
 msgid "Browse network shares"
-msgstr ""
+msgstr "Περιηγηθείτε σε κοινόχρηστα στοιχεία δικτύου"
 
 msgid "Buffer size (bytes):"
-msgstr ""
+msgstr "Μέγεθος buffer (byte):"
 
 msgid "Building Flat View..."
-msgstr ""
+msgstr "Κτήριο Επίπεδη θέα..."
 
 msgid "Buttons bar configuration"
-msgstr ""
+msgstr "Διαμόρφωση γραμμής κουμπιών"
 
 msgid "By archive format"
-msgstr ""
+msgstr "Με μορφή αρχείου"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "By plugin"
@@ -512,7 +518,7 @@ msgid "C&onfiguration"
 msgstr "Διαμόρφωση"
 
 msgid "Calculate"
-msgstr ""
+msgstr "Υπολογίστε"
 
 #: src/atbcmder/ui/main_window.py:773
 msgid "Calculate &Occupied Space"
@@ -523,19 +529,19 @@ msgid "Calculate Check&sum..."
 msgstr "Υπολογισμός αθροίσματος ελέγχου..."
 
 msgid "Calculate File Checksums"
-msgstr ""
+msgstr "Υπολογισμός αθροίσματος ελέγχου αρχείων"
 
 msgid "Calculate Space"
-msgstr ""
+msgstr "Υπολογισμός χώρου"
 
 msgid "Calculate checksum"
-msgstr ""
+msgstr "Υπολογίστε το άθροισμα ελέγχου"
 
 msgid "Calculate space"
-msgstr ""
+msgstr "Υπολογίστε χώρο"
 
 msgid "Calculate statistics"
-msgstr ""
+msgstr "Υπολογίστε στατιστικά στοιχεία"
 
 msgid "Calculation cancelled"
 msgstr "Ο υπολογισμός ακυρώθηκε"
@@ -553,49 +559,49 @@ msgid "Cancel"
 msgstr "Ακύρωση"
 
 msgid "Cancel Close"
-msgstr ""
+msgstr "Ακύρωση Κλείσιμο"
 
 msgid "Cancel Copy Operation"
-msgstr ""
+msgstr "Ακύρωση λειτουργίας αντιγραφής"
 
 msgid "Cancel Copy Progress"
-msgstr ""
+msgstr "Ακύρωση προόδου αντιγραφής"
 
 msgid "Cancel Current File Operation"
-msgstr ""
+msgstr "Ακύρωση τρέχουσας λειτουργίας αρχείου"
 
 msgid "Cancel File Search"
-msgstr ""
+msgstr "Ακύρωση αναζήτησης αρχείου"
 
 msgid "Cancel Task"
-msgstr ""
+msgstr "Ακύρωση εργασίας"
 
 msgid "CancelCopy"
-msgstr ""
+msgstr "CancelCopy"
 
 msgid "CancelFileOperation"
-msgstr ""
+msgstr "CancelFileOperation"
 
 msgid "CancelFileSearch"
-msgstr ""
+msgstr "CancelFileSearch"
 
 msgid "Cancelled."
-msgstr ""
+msgstr "Ακυρώθηκε."
 
 msgid "Cancelling... Please wait."
-msgstr ""
+msgstr "Ακύρωση... Περιμένετε."
 
 msgid "Cannot load image:\n%s"
 msgstr "Αδυναμία φόρτωσης εικόνας:\n%s"
 
 msgid "Cannot preview: %s"
-msgstr ""
+msgstr "Δεν είναι δυνατή η προεπισκόπηση: %s"
 
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Αδυναμία δοκιμής του αρχείου:\n%s\n\n%s"
 
 msgid "Case Conversion"
-msgstr ""
+msgstr "Μετατροπή υπόθεσης"
 
 #: src/atbcmder/ui/quick_search_overlay.py:45
 #: src/atbcmder/ui/multi_rename.py:100
@@ -604,116 +610,116 @@ msgid "Case Sensitive"
 msgstr "Διάκριση Πεζών-Κεφαλαίων"
 
 msgid "Case Sensitive Sorting"
-msgstr ""
+msgstr "Ταξινόμηση με διάκριση πεζών-κεφαλαίων"
 
 msgid "Case sensitive content search"
-msgstr ""
+msgstr "Αναζήτηση περιεχομένου με διάκριση πεζών-κεφαλαίων"
 
 msgid "Case sensitive sorting"
-msgstr ""
+msgstr "Ταξινόμηση πεζών-κεφαλαίων"
 
 msgid "Center images"
-msgstr ""
+msgstr "Κέντρο εικόνων"
 
 #: src/atbcmder/ui/main_window.py:763
 msgid "Change &Attributes..."
 msgstr "Αλλαγή Ιδιοτήτων..."
 
 msgid "Change Directory"
-msgstr ""
+msgstr "Αλλαγή καταλόγου"
 
 msgid "Change File Attributes"
-msgstr ""
+msgstr "Αλλαγή χαρακτηριστικών αρχείου"
 
 msgid "Change Panel Root Directory"
-msgstr ""
+msgstr "Αλλαγή καταλόγου ρίζας πίνακα"
 
 msgid "Change directory"
-msgstr ""
+msgstr "Αλλαγή καταλόγου"
 
 msgid "Change to home directory"
-msgstr ""
+msgstr "Αλλαγή στον αρχικό κατάλογο"
 
 msgid "Change to parent"
-msgstr ""
+msgstr "Αλλαγή σε γονέα"
 
 msgid "Change to root"
-msgstr ""
+msgstr "Αλλαγή σε root"
 
 msgid "ChangeFileAttr"
-msgstr ""
+msgstr "ChangeFileAttr"
 
 msgid "ChangePanelRoot"
-msgstr ""
+msgstr "ChangePanelRoot"
 
 msgid "Changes apply immediately. Switch back anytime here."
-msgstr ""
+msgstr "Οι αλλαγές ισχύουν άμεσα. Κάντε εναλλαγή ανά πάσα στιγμή εδώ."
 
 msgid "Check for New Version"
-msgstr ""
+msgstr "Ελέγξτε για νέα έκδοση"
 
 msgid "Check for Updates"
-msgstr ""
+msgstr "Ελέγξτε για Ενημερώσεις"
 
 msgid "Check for Updates Options"
-msgstr ""
+msgstr "Ελέγξτε για Επιλογές ενημερώσεων"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "Ελέγξτε για ενημερώσεις"
 
 msgid "Check for updates dialog"
-msgstr ""
+msgstr "Έλεγχος για ενημερώσεις διαλόγου"
 
 msgid "Check free space"
-msgstr ""
+msgstr "Ελέγξτε τον ελεύθερο χώρο"
 
 msgid "CheckForNewVersion"
-msgstr ""
+msgstr "CheckForNewVersion"
 
 msgid "Checksum Calculator"
-msgstr ""
+msgstr "Υπολογιστής Checksum"
 
 msgid "Checksum Files (*.%s)"
-msgstr ""
+msgstr "Αρχεία αθροίσματος ελέγχου (*.%s)"
 
 msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
-msgstr ""
+msgstr "Αρχεία αθροίσματος ελέγχου (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
 
 msgid "Checksum file saved successfully."
-msgstr ""
+msgstr "Το αρχείο Checksum αποθηκεύτηκε με επιτυχία."
 
 msgid "Choose..."
-msgstr ""
+msgstr "Επιλέξτε..."
 
 msgid "Chunk Size Preset:"
-msgstr ""
+msgstr "Προκαθορισμένο μέγεθος κομματιού:"
 
 msgid "Clear All Selections"
-msgstr ""
+msgstr "Εκκαθάριση όλων των επιλογών"
 
 msgid "Clear Completed"
-msgstr ""
+msgstr "Εκκαθάριση Ολοκληρώθηκε"
 
 msgid "Clear File Filter"
-msgstr ""
+msgstr "Εκκαθάριση φίλτρου αρχείου"
 
 msgid "Clear Shortcuts"
-msgstr ""
+msgstr "Εκκαθάριση συντομεύσεων"
 
 msgid "Clear all marks"
-msgstr ""
+msgstr "Διαγράψτε όλα τα σημάδια"
 
 msgid "Clear filter"
-msgstr ""
+msgstr "Καθαρίστε το φίλτρο"
 
 msgid "Clear grouping"
-msgstr ""
+msgstr "Σαφής ομαδοποίηση"
 
 msgid "Client Parameters"
-msgstr ""
+msgstr "Παράμετροι πελάτη"
 
 msgid "ClientParameters"
-msgstr ""
+msgstr "ClientParameters"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
 #: src/atbcmder/ui/image_viewer.py:142
@@ -729,70 +735,70 @@ msgid "Close &All Tabs"
 msgstr "Κλείσιμο όλων των Καρτελών"
 
 msgid "Close All Tabs"
-msgstr ""
+msgstr "Κλείστε όλες τις καρτέλες"
 
 msgid "Close Current Tab"
-msgstr ""
+msgstr "Κλείστε την τρέχουσα καρτέλα"
 
 #: src/atbcmder/ui/main_window.py:1168
 msgid "Close Duplicate Tabs"
 msgstr "Κλείσιμο των διπλασιασμένων καταλόγων"
 
 msgid "Close Other Tabs"
-msgstr ""
+msgstr "Κλείστε άλλες καρτέλες"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Κλείσιμο παραθύρου"
 
 msgid "Close all tabs"
-msgstr ""
+msgstr "Κλείστε όλες τις καρτέλες"
 
 #: src/atbcmder/ui/quick_search_overlay.py:59
 msgid "Close filter panel"
 msgstr "Κλείσιμο πάνελ φίλτρου"
 
 msgid "Close other tabs"
-msgstr ""
+msgstr "Κλείστε άλλες καρτέλες"
 
 msgid "Close tab"
-msgstr ""
+msgstr "Κλείσιμο καρτέλας"
 
 msgid "Close tab on double-click"
-msgstr ""
+msgstr "Κλείστε την καρτέλα με διπλό κλικ"
 
 msgid "CloseWindow"
-msgstr ""
+msgstr "Κλείσιμο παραθύρου"
 
 msgid "CmdLineInPath"
-msgstr ""
+msgstr "CmdLineInPath"
 
 msgid "Colors configuration"
-msgstr ""
+msgstr "Διαμόρφωση χρωμάτων"
 
 msgid "Column Widths"
-msgstr ""
+msgstr "Πλάτος στηλών"
 
 msgid "Column auto-fit mode:"
-msgstr ""
+msgstr "Λειτουργία αυτόματης προσαρμογής στήλης:"
 
 msgid "Columns View Mode"
-msgstr ""
+msgstr "Λειτουργία προβολής στηλών"
 
 msgid "Columns view"
-msgstr ""
+msgstr "Προβολή στηλών"
 
 #: src/atbcmder/ui/main_window.py:805
 msgid "Com&bine Files..."
 msgstr "Συνδιασμός Αρχείων..."
 
 msgid "Combine Files"
-msgstr ""
+msgstr "Συνδυάστε αρχεία"
 
 msgid "Combine split files"
-msgstr ""
+msgstr "Συνδυάστε split αρχεία"
 
 msgid "Combining files..."
-msgstr ""
+msgstr "Συνδυασμός αρχείων..."
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:499
@@ -800,16 +806,16 @@ msgid "Command"
 msgstr "Εντολή"
 
 msgid "Command Line in Current Path"
-msgstr ""
+msgstr "Γραμμή εντολών στην τρέχουσα διαδρομή"
 
 msgid "Command Parameters (Debug)"
 msgstr "Παράμετροι εντολής (Αποσφαλμάτωση)"
 
 msgid "Command history"
-msgstr ""
+msgstr "Ιστορικό εντολών"
 
 msgid "Command history entries:"
-msgstr ""
+msgstr "Εγγραφές ιστορικού εντολών:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:710
 #: src/atbcmder/ui/options/page_toolbar.py:268
@@ -836,72 +842,72 @@ msgid "Compare Directories"
 msgstr "Σύγκριση Καταλόγων"
 
 msgid "Compare File Differences"
-msgstr ""
+msgstr "Συγκρίνετε τις διαφορές αρχείων"
 
 msgid "Compare File Entries"
-msgstr ""
+msgstr "Συγκρίνετε καταχωρήσεις αρχείων"
 
 msgid "Compare Files"
-msgstr ""
+msgstr "Συγκρίνετε αρχεία"
 
 msgid "Compare Files by Content"
-msgstr ""
+msgstr "Συγκρίνετε αρχεία ανά περιεχόμενο"
 
 #: src/atbcmder/ui/main_window.py:778
 msgid "Compare by &Contents"
 msgstr "Σύγκριση κατά Περιεχόμενα"
 
 msgid "Compare by content"
-msgstr ""
+msgstr "Συγκρίνετε κατά περιεχόμενο"
 
 msgid "Compare directories"
-msgstr ""
+msgstr "Συγκρίνετε καταλόγους"
 
 msgid "Compare files"
-msgstr ""
+msgstr "Συγκρίνετε αρχεία"
 
 msgid "Compare subdirectories"
-msgstr ""
+msgstr "Συγκρίνετε υποκαταλόγους"
 
 msgid "Compare — %s ↔ %s"
 msgstr "Σύγκριση — %s ↔ %s"
 
 msgid "CompareFileEntries"
-msgstr ""
+msgstr "CompareFileEntries"
 
 msgid "CompareFiles"
-msgstr ""
+msgstr "Συγκρίνετε Αρχεία"
 
 msgid "Comparing: %s"
-msgstr ""
+msgstr "Σύγκριση: %s"
 
 msgid "Comparison finished. Found %d differences."
-msgstr ""
+msgstr "Η σύγκριση ολοκληρώθηκε. Βρέθηκαν %d διαφορές."
 
 msgid "Completion candidates:"
-msgstr ""
+msgstr "Completion candidates:"
 
 msgid "Compression"
-msgstr ""
+msgstr "Συμπίεση"
 
 msgid "Compression Level:"
-msgstr ""
+msgstr "Compression Level:"
 
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "Config Directory Hot List"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "Διαμόρφωση"
 
 msgid "Configuration / options"
-msgstr ""
+msgstr "Configuration / options"
 
 msgid "Configuration exported to {0}"
-msgstr ""
+msgstr "Configuration exported to {0}"
 
 msgid "Configuration imported from {0}"
-msgstr ""
+msgstr "Configuration imported from {0}"
 
 #: src/atbcmder/ui/main_window.py:1249
 msgid "Configuration of Archivers"
@@ -924,188 +930,188 @@ msgid "Configuration of folder tabs"
 msgstr "Διαμόρφωση των Καρτελών Φακέλων"
 
 msgid "Configure Button Bar"
-msgstr ""
+msgstr "Configure Button Bar"
 
 msgid "Configure Colors"
-msgstr ""
+msgstr "Configure Colors"
 
 msgid "Configure Custom Columns"
-msgstr ""
+msgstr "Διαμόρφωση προσαρμοσμένων στηλών"
 
 msgid "Configure Directory Hotlist"
-msgstr ""
+msgstr "Configure Directory Hotlist"
 
 msgid "Configure Directory Hotlist..."
 msgstr "Διαμόρφωση λίστας φακέλων..."
 
 msgid "Configure Directory Sorting"
-msgstr ""
+msgstr "Configure Directory Sorting"
 
 msgid "Configure Editor"
-msgstr ""
+msgstr "Διαμόρφωση Επεξεργαστή"
 
 msgid "Configure Favorites"
-msgstr ""
+msgstr "Configure Favorites"
 
 msgid "Configure File Associations"
-msgstr ""
+msgstr "Configure File Associations"
 
 msgid "Configure File Hotlist"
-msgstr ""
+msgstr "Διαμόρφωση λίστας αρχείων"
 
 msgid "Configure File Name Colors"
-msgstr ""
+msgstr "Configure File Name Colors"
 
 msgid "Configure File Operations"
-msgstr ""
+msgstr "Configure File Operations"
 
 msgid "Configure Fonts"
-msgstr ""
+msgstr "Διαμόρφωση γραμματοσειρών"
 
 msgid "Configure Hotkeys"
-msgstr ""
+msgstr "Configure Hotkeys"
 
 msgid "Configure Icons"
-msgstr ""
+msgstr "Configure Icons"
 
 msgid "Configure Ignore List"
-msgstr ""
+msgstr "Configure Ignore List"
 
 msgid "Configure Language"
-msgstr ""
+msgstr "Configure Language"
 
 msgid "Configure Layout"
-msgstr ""
+msgstr "Διαμόρφωση διάταξης"
 
 msgid "Configure Left Panel"
-msgstr ""
+msgstr "Διαμόρφωση αριστερού πίνακα"
 
 msgid "Configure Menu"
-msgstr ""
+msgstr "Configure Menu"
 
 msgid "Configure Miscellaneous Options"
-msgstr ""
+msgstr "Configure Miscellaneous Options"
 
 msgid "Configure Packer Plugins"
-msgstr ""
+msgstr "Διαμόρφωση προσθηκών Packer"
 
 msgid "Configure Panels"
-msgstr ""
+msgstr "Configure Panels"
 
 msgid "Configure Plugins"
-msgstr ""
+msgstr "Διαμόρφωση προσθηκών"
 
 msgid "Configure Preview"
-msgstr ""
+msgstr "Διαμόρφωση προεπισκόπησης"
 
 msgid "Configure Right Panel"
-msgstr ""
+msgstr "Διαμόρφωση δεξιού πίνακα"
 
 msgid "Configure Tabs"
-msgstr ""
+msgstr "Configure Tabs"
 
 msgid "Configure Terminal"
-msgstr ""
+msgstr "Configure Terminal"
 
 msgid "Configure Toolbar"
-msgstr ""
+msgstr "Διαμόρφωση γραμμής εργαλείων"
 
 msgid "Configure Tree View"
-msgstr ""
+msgstr "Διαμόρφωση δενδρικής προβολής"
 
 msgid "Configure View Options"
-msgstr ""
+msgstr "Configure View Options"
 
 msgid "Configure Viewer"
-msgstr ""
+msgstr "Ρύθμιση παραμέτρων προβολής"
 
 msgid "Configure an AI provider before using Semantic Filter."
-msgstr ""
+msgstr "Configure an AI provider before using Semantic Filter."
 
 msgid "Configure..."
-msgstr ""
+msgstr "Διαμόρφωση..."
 
 msgid "Confirm Delete"
-msgstr ""
+msgstr "Επιβεβαίωση Διαγραφής"
 
 msgid "Confirm Exit"
-msgstr ""
+msgstr "Επιβεβαιώστε την έξοδο"
 
 msgid "Confirm File Overwrite"
-msgstr ""
+msgstr "Confirm File Overwrite"
 
 msgid "Confirm Synchronization"
-msgstr ""
+msgstr "Επιβεβαίωση συγχρονισμού"
 
 msgid "Confirm Wipe"
-msgstr ""
+msgstr "Επιβεβαιώστε το Wipe"
 
 msgid "Confirm close all tabs"
-msgstr ""
+msgstr "Επιβεβαιώστε το κλείσιμο όλων των καρτελών"
 
 #: src/atbcmder/ui/options/page_tabs.py:91
 msgid "Confirm close locked tabs"
 msgstr "Επιβεβαίωση κλεισίματος κλειδωμένων καρτελών"
 
 msgid "Confirm delete operations"
-msgstr ""
+msgstr "Confirm delete operations"
 
 msgid "Confirm file overwrite conflicts"
-msgstr ""
+msgstr "Confirm file overwrite conflicts"
 
 msgid "Conflict"
-msgstr ""
+msgstr "Σύγκρουση"
 
 msgid "Conflict Resolution"
-msgstr ""
+msgstr "Conflict Resolution"
 
 msgid "Connect"
-msgstr ""
+msgstr "Connect"
 
 msgid "Connect to FTP"
-msgstr ""
+msgstr "Συνδεθείτε στο FTP"
 
 msgid "Connect to FTP Server"
-msgstr ""
+msgstr "Connect to FTP Server"
 
 msgid "Connect to Google Drive"
-msgstr ""
+msgstr "Connect to Google Drive"
 
 msgid "Connect to Network Drive"
-msgstr ""
+msgstr "Συνδεθείτε στη μονάδα δίσκου δικτύου"
 
 msgid "Connect to Network Server"
-msgstr ""
+msgstr "Σύνδεση στον διακομιστή δικτύου"
 
 msgid "Connect to SFTP Server"
-msgstr ""
+msgstr "Συνδεθείτε στον διακομιστή SFTP"
 
 msgid "Connect to Samba Share"
-msgstr ""
+msgstr "Connect to Samba Share"
 
 msgid "Connect to Samba share"
-msgstr ""
+msgstr "Connect to Samba share"
 
 msgid "Connect to WebDAV"
-msgstr ""
+msgstr "Connect to WebDAV"
 
 msgid "Connect via SFTP"
-msgstr ""
+msgstr "Connect via SFTP"
 
 msgid "Connection '%s' saved."
-msgstr ""
+msgstr "Connection '%s' saved."
 
 msgid "Connection Details"
-msgstr ""
+msgstr "Στοιχεία σύνδεσης"
 
 msgid "Connection failed: %s"
-msgstr ""
+msgstr "Η σύνδεση απέτυχε: %s"
 
 msgid "Context Menu"
-msgstr ""
+msgstr "Μενού περιβάλλοντος"
 
 msgid "Convert Case:"
-msgstr ""
+msgstr "Μετατροπή υπόθεσης:"
 
 #: src/atbcmder/ui/main_window.py:718
 #: src/atbcmder/ui/main_window.py:1424
@@ -1119,89 +1125,89 @@ msgid "Copy"
 msgstr "Αντιγραφή"
 
 msgid "Copy (to clipboard)"
-msgstr ""
+msgstr "Αντιγραφή (στο πρόχειρο)"
 
 msgid "Copy Buffer"
-msgstr ""
+msgstr "Αντιγραφή Buffer"
 
 msgid "Copy File Details"
-msgstr ""
+msgstr "Αντιγραφή λεπτομερειών αρχείου"
 
 msgid "Copy File Name to Clipboard"
-msgstr ""
+msgstr "Αντιγράψτε το όνομα αρχείου στο Πρόχειρο"
 
 msgid "Copy Filenames to Clipboard"
-msgstr ""
+msgstr "Αντιγραφή ονομάτων αρχείων στο Πρόχειρο"
 
 msgid "Copy Files"
-msgstr ""
+msgstr "Αντιγραφή αρχείων"
 
 msgid "Copy Full File Path to Clipboard"
-msgstr ""
+msgstr "Αντιγραφή πλήρους διαδρομής αρχείου στο Πρόχειρο"
 
 msgid "Copy Full Names to Clipboard"
-msgstr ""
+msgstr "Αντιγράψτε τα πλήρη ονόματα στο Πρόχειρο"
 
 msgid "Copy Full Path"
-msgstr ""
+msgstr "Αντιγραφή πλήρους διαδρομής"
 
 msgid "Copy Full Paths to Clipboard"
-msgstr ""
+msgstr "Αντιγράψτε πλήρεις διαδρομές στο πρόχειρο"
 
 msgid "Copy Left To Right"
-msgstr ""
+msgstr "Αντιγραφή από αριστερά προς τα δεξιά"
 
 msgid "Copy Names"
-msgstr ""
+msgstr "Copy Names"
 
 msgid "Copy Names to Clipboard"
-msgstr ""
+msgstr "Αντιγραφή ονομάτων στο Πρόχειρο"
 
 msgid "Copy Progress"
-msgstr ""
+msgstr "Αντιγραφή προόδου"
 
 msgid "Copy Right Panel"
-msgstr ""
+msgstr "Copy Right Panel"
 
 msgid "Copy Right To Left"
-msgstr ""
+msgstr "Αντιγραφή από δεξιά προς τα αριστερά"
 
 msgid "Copy Same Panel"
-msgstr ""
+msgstr "Αντιγράψτε τον ίδιο πίνακα"
 
 msgid "Copy Selected File Names"
-msgstr ""
+msgstr "Αντιγράψτε τα επιλεγμένα ονόματα αρχείων"
 
 msgid "Copy Selected to Clipboard"
-msgstr ""
+msgstr "Αντιγραφή Επιλεγμένο στο Πρόχειρο"
 
 msgid "Copy Selection"
-msgstr ""
+msgstr "Επιλογή αντιγραφής"
 
 msgid "Copy Tab to Other Panel"
-msgstr ""
+msgstr "Αντιγραφή καρτέλας σε άλλο πλαίσιο"
 
 msgid "Copy Using Panel 1"
-msgstr ""
+msgstr "Αντιγραφή χρησιμοποιώντας τον πίνακα 1"
 
 msgid "Copy Using Panel 2"
-msgstr ""
+msgstr "Αντιγραφή χρησιμοποιώντας τον πίνακα 2"
 
 msgid "Copy Without Confirmation"
-msgstr ""
+msgstr "Αντιγραφή χωρίς επιβεβαίωση"
 
 #: src/atbcmder/ui/main_window.py:918
 msgid "Copy all shown &columns"
 msgstr "Αντιγραφή όλων των εμφανισμένων στηλών"
 
 msgid "Copy attributes"
-msgstr ""
+msgstr "Αντιγραφή χαρακτηριστικών"
 
 msgid "Copy attributes (xattr)"
-msgstr ""
+msgstr "Αντιγραφή χαρακτηριστικών (xattr)"
 
 msgid "Copy date/time"
-msgstr ""
+msgstr "Αντιγραφή ημερομηνίας/ώρας"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -1209,22 +1215,22 @@ msgid "Copy file(s)"
 msgstr "Αντιγραφή αρχείου(ων)"
 
 msgid "Copy filename to clipboard"
-msgstr ""
+msgstr "Αντιγραφή ονόματος αρχείου στο πρόχειρο"
 
 msgid "Copy full file path to clipboard"
-msgstr ""
+msgstr "Αντιγράψτε την πλήρη διαδρομή αρχείου στο πρόχειρο"
 
 msgid "Copy full names to clipboard"
-msgstr ""
+msgstr "Αντιγράψτε τα πλήρη ονόματα στο πρόχειρο"
 
 msgid "Copy full path to clipboard"
-msgstr ""
+msgstr "Αντιγράψτε την πλήρη διαδρομή στο πρόχειρο"
 
 msgid "Copy marked names"
-msgstr ""
+msgstr "Αντιγράψτε τα επισημασμένα ονόματα"
 
 msgid "Copy names to clipboard"
-msgstr ""
+msgstr "Αντιγραφή ονομάτων στο πρόχειρο"
 
 msgid "Copy ownership"
 msgstr ""
@@ -1394,28 +1400,28 @@ msgid "Date"
 msgstr "Ημερομηνία"
 
 msgid "Date/Time Format"
-msgstr ""
+msgstr "Μορφή ημερομηνίας/ώρας"
 
 msgid "Debug"
-msgstr ""
+msgstr "Εντοπισμός σφαλμάτων"
 
 msgid "Debug Mode"
-msgstr ""
+msgstr "Λειτουργία εντοπισμού σφαλμάτων"
 
 msgid "Default"
-msgstr ""
+msgstr "Προεπιλογή"
 
 msgid "Default Archive Format"
-msgstr ""
+msgstr "Προεπιλεγμένη μορφή αρχείου"
 
 msgid "Default Font Size:"
-msgstr ""
+msgstr "Προεπιλεγμένο μέγεθος γραμματοσειράς:"
 
 msgid "Default compression level:"
-msgstr ""
+msgstr "Προεπιλεγμένο επίπεδο συμπίεσης:"
 
 msgid "Default format:"
-msgstr ""
+msgstr "Προεπιλεγμένη μορφή:"
 
 #: src/atbcmder/ui/main_window.py:733
 #: src/atbcmder/ui/main_window.py:1434
@@ -1426,44 +1432,44 @@ msgid "Delete"
 msgstr "Διαγραφή"
 
 msgid "Delete Connection"
-msgstr ""
+msgstr "Διαγραφή σύνδεσης"
 
 msgid "Delete Files"
-msgstr ""
+msgstr "Διαγραφή Αρχείων"
 
 msgid "Delete Full Files List"
-msgstr ""
+msgstr "Διαγραφή πλήρους λίστας αρχείων"
 
 msgid "Delete Progress"
-msgstr ""
+msgstr "Διαγραφή προόδου"
 
 msgid "Delete Selected Files List"
-msgstr ""
+msgstr "Διαγραφή λίστας επιλεγμένων αρχείων"
 
 msgid "Delete connection '%s'?"
-msgstr ""
+msgstr "Διαγραφή σύνδεσης '%s';"
 
 msgid "Delete from Right"
-msgstr ""
+msgstr "Διαγραφή από δεξιά"
 
 msgid "Delete selected connection"
-msgstr ""
+msgstr "Διαγραφή επιλεγμένης σύνδεσης"
 
 msgid "Delete selected files"
-msgstr ""
+msgstr "Διαγραφή επιλεγμένων αρχείων"
 
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "Διαγραφή..."
 
 msgid "DeleteFullFilesList"
-msgstr ""
+msgstr "DeleteFullFilesList"
 
 msgid "DeleteSelectedFilesList"
-msgstr ""
+msgstr "DeleteSelectedFilesList"
 
 msgid "Describe files to find..."
-msgstr ""
+msgstr "Περιγράψτε τα αρχεία για να βρείτε..."
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/semantic_help_dialog.py:45
@@ -1472,58 +1478,58 @@ msgid "Description"
 msgstr "Περιγραφή"
 
 msgid "Deselect All"
-msgstr ""
+msgstr "Καταργήστε την επιλογή όλων"
 
 msgid "Deselect All Files"
-msgstr ""
+msgstr "Καταργήστε την επιλογή όλων των αρχείων"
 
 msgid "Deselect All with Current Extension"
-msgstr ""
+msgstr "Καταργήστε την επιλογή όλων με την τρέχουσα επέκταση"
 
 msgid "Deselect All with Current Name"
-msgstr ""
+msgstr "Καταργήστε την επιλογή όλων με το τρέχον όνομα"
 
 msgid "Deselect Everything"
-msgstr ""
+msgstr "Αποεπιλέξτε τα πάντα"
 
 msgid "Deselect Group"
-msgstr ""
+msgstr "Αποεπιλογή ομάδας"
 
 msgid "Deselect Group (Wildcard)..."
-msgstr ""
+msgstr "Αποεπιλογή ομάδας (μπαλαντέρ)..."
 
 msgid "Deselect Group by Pattern"
-msgstr ""
+msgstr "Καταργήστε την επιλογή Ομάδα κατά μοτίβο"
 
 msgid "Deselect Matching Extension"
-msgstr ""
+msgstr "Καταργήστε την επιλογή Αντιστοίχισης επέκτασης"
 
 msgid "Deselect Pattern"
-msgstr ""
+msgstr "Αποεπιλέξτε το Μοτίβο"
 
 msgid "Deselect all"
-msgstr ""
+msgstr "Αποεπιλογή όλων"
 
 msgid "Deselected"
-msgstr ""
+msgstr "Καταργήθηκε η επιλογή"
 
 msgid "Details"
-msgstr ""
+msgstr "Λεπτομέρειες"
 
 msgid "Detected system language: %s"
-msgstr ""
+msgstr "Γλώσσα συστήματος που εντοπίστηκε: %s"
 
 msgid "Differ"
-msgstr ""
+msgstr "Διαφέρουν"
 
 msgid "Difference %d of %d"
 msgstr "Διαφορά %d από %d"
 
 msgid "Digits:"
-msgstr ""
+msgstr "Ψηφία:"
 
 msgid "Dir/File Conflict"
-msgstr ""
+msgstr "Διένεξη σκηνοθεσίας/αρχείου"
 
 #: src/atbcmder/ui/quick_search_overlay.py:47
 #: src/atbcmder/ui/options/page_quicksearch.py:91
@@ -1545,124 +1551,124 @@ msgid "Directory Hotlist"
 msgstr "Κατάλογος Hotlist"
 
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr ""
+msgstr "Hotlist καταλόγου (αναδιάταξη με μεταφορά και απόθεση)"
 
 msgid "Directory hotlist configuration"
-msgstr ""
+msgstr "Διαμόρφωση λίστας πρόσβασης καταλόγου"
 
 msgid "DirectoryHotlist"
-msgstr ""
+msgstr "DirectoryHotlist"
 
 msgid "DirectoryHotlistAdd"
-msgstr ""
+msgstr "DirectoryHotlistAdd"
 
 msgid "DirectoryHotlistConfigure"
-msgstr ""
+msgstr "DirectoryHotlistConfigure"
 
 msgid "DirectoryHotlistExpandAll"
-msgstr ""
+msgstr "DirectoryHotlistExpandAll"
 
 msgid "DirectoryHotlistInsert"
-msgstr ""
+msgstr "DirectoryHotlistΕισαγωγή"
 
 msgid "DirectoryHotlistRefresh"
-msgstr ""
+msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
-msgstr ""
+msgstr "DirectoryHotlistSortBy"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Αποσύνδεση"
 
 msgid "Disconnect FTP"
-msgstr ""
+msgstr "Αποσυνδέστε το FTP"
 
 msgid "Disconnect Google Drive"
-msgstr ""
+msgstr "Αποσυνδέστε το Google Drive"
 
 msgid "Disconnect SFTP"
-msgstr ""
+msgstr "Αποσυνδέστε το SFTP"
 
 msgid "Disconnect Samba"
-msgstr ""
+msgstr "Αποσυνδέστε τη Samba"
 
 msgid "Disconnect WebDAV"
-msgstr ""
+msgstr "Αποσυνδέστε το WebDAV"
 
 msgid "Disconnect from FTP Server"
-msgstr ""
+msgstr "Αποσύνδεση από τον διακομιστή FTP"
 
 msgid "Disconnect from Google Drive"
-msgstr ""
+msgstr "Αποσύνδεση από το Google Drive"
 
 msgid "Disconnect from Network Drive"
-msgstr ""
+msgstr "Αποσύνδεση από τη μονάδα δίσκου δικτύου"
 
 msgid "Disconnect from SFTP Server"
-msgstr ""
+msgstr "Αποσύνδεση από τον διακομιστή SFTP"
 
 msgid "Disconnect from Samba Share"
-msgstr ""
+msgstr "Αποσύνδεση από το Samba Share"
 
 msgid "Disconnect from WebDAV"
-msgstr ""
+msgstr "Αποσύνδεση από το WebDAV"
 
 msgid "Disk Benchmark"
-msgstr ""
+msgstr "Δίσκος συγκριτικής αξιολόγησης"
 
 msgid "Disk Operation"
-msgstr ""
+msgstr "Λειτουργία δίσκου"
 
 msgid "Disk benchmark"
-msgstr ""
+msgstr "Δίσκος αναφοράς"
 
 msgid "Disk images"
-msgstr ""
+msgstr "Εικόνες δίσκου"
 
 msgid "DiskOperation"
-msgstr ""
+msgstr "DiskOperation"
 
 msgid "Do Any Cm Command"
-msgstr ""
+msgstr "Εκτελέστε οποιαδήποτε εντολή Cm"
 
 msgid "Do you really want to delete log file (%s)?"
-msgstr ""
+msgstr "Θέλετε πραγματικά να διαγράψετε το αρχείο καταγραφής (%s);"
 
 msgid "Documents"
-msgstr ""
+msgstr "Έγγραφα"
 
 msgid "Double-click action:"
-msgstr ""
+msgstr "Ενέργεια διπλού κλικ:"
 
 msgid "Download Files"
-msgstr ""
+msgstr "Λήψη Αρχείων"
 
 msgid "DownloadFiles"
-msgstr ""
+msgstr "Λήψη Αρχείων"
 
 msgid "Drop readonly flag"
-msgstr ""
+msgstr "Απόθεση σημαίας μόνο για ανάγνωση"
 
 msgid "Dual View"
-msgstr ""
+msgstr "Διπλή όψη"
 
 msgid "Duplicate Current Tab"
-msgstr ""
+msgstr "Διπλότυπη τρέχουσα καρτέλα"
 
 msgid "Duplicate selected connection"
-msgstr ""
+msgstr "Διπλότυπο επιλεγμένης σύνδεσης"
 
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Duplicatetab"
 
 msgid "ETA: %s"
-msgstr ""
+msgstr "ETA: %s"
 
 msgid "ETA: --"
-msgstr ""
+msgstr "ETA: --"
 
 msgid "ETA: N/A"
-msgstr ""
+msgstr "ETA: N/A"
 
 #: src/atbcmder/ui/main_window.py:713
 #: src/atbcmder/ui/options/page_hotkeys.py:90
@@ -1670,43 +1676,43 @@ msgid "Edit"
 msgstr "Επεξεργασία"
 
 msgid "Edit - %s"
-msgstr ""
+msgstr "Επεξεργασία - %s"
 
 msgid "Edit - %s*"
-msgstr ""
+msgstr "Επεξεργασία - %s*"
 
 msgid "Edit Comment"
 msgstr "Επεξεργασία σχολίου"
 
 msgid "Edit File"
-msgstr ""
+msgstr "Επεξεργασία αρχείου"
 
 msgid "Edit Find"
-msgstr ""
+msgstr "Επεξεργασία Εύρεση"
 
 msgid "Edit Find Next"
-msgstr ""
+msgstr "Επεξεργασία Εύρεση επόμενου"
 
 msgid "Edit Find Previous"
-msgstr ""
+msgstr "Επεξεργασία Εύρεση Προηγούμενου"
 
 msgid "Edit Hotkey"
-msgstr ""
+msgstr "Επεξεργασία πλήκτρου πρόσβασης"
 
 msgid "Edit Script"
-msgstr ""
+msgstr "Επεξεργασία σεναρίου"
 
 msgid "Edit Select All"
-msgstr ""
+msgstr "Επεξεργασία Επιλογή όλων"
 
 msgid "Edit as Plain Text"
-msgstr ""
+msgstr "Επεξεργασία ως απλού κειμένου"
 
 msgid "Edit file"
-msgstr ""
+msgstr "Επεξεργασία αρχείου"
 
 msgid "Edit script"
-msgstr ""
+msgstr "Επεξεργασία σεναρίου"
 
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:500
@@ -1714,110 +1720,112 @@ msgid "Edit..."
 msgstr "Επεξεργασία..."
 
 msgid "EditCopy"
-msgstr ""
+msgstr "Επεξεργασία αντιγράφου"
 
 msgid "EditCut"
-msgstr ""
+msgstr "EditCut"
 
 msgid "EditNew"
-msgstr ""
+msgstr "Επεξεργασία Νέο"
 
 msgid "EditPaste"
-msgstr ""
+msgstr "Επεξεργασία Επικόλληση"
 
 msgid "EditPlainText"
-msgstr ""
+msgstr "EditPlainText"
 
 msgid "EditRedo"
-msgstr ""
+msgstr "EditRedo"
 
 msgid "EditUndo"
-msgstr ""
+msgstr "Επεξεργασία Αναίρεση"
 
 #: src/atbcmder/ui/options/page_editor.py:16
 msgid "Editor"
 msgstr "Επεξεργαστής"
 
 msgid "Editor configuration"
-msgstr ""
+msgstr "Διαμόρφωση επεξεργαστή"
 
 msgid "Eject"
-msgstr ""
+msgstr "Εξαγωγή"
 
 msgid "Eject Disk"
-msgstr ""
+msgstr "Εξαγωγή δίσκου"
 
 msgid "Eject Media"
-msgstr ""
+msgstr "Εξαγωγή πολυμέσων"
 
 msgid "EjectDisk"
-msgstr ""
+msgstr "EjectDisk"
 
 msgid "Enable AI fallback"
-msgstr ""
+msgstr "Ενεργοποίηση εναλλακτικής τεχνητής νοημοσύνης"
 
 msgid "Enable Maximize Window"
-msgstr ""
+msgstr "Ενεργοποίηση Μεγιστοποίησης παραθύρου"
 
 msgid "Enable Minimize Window"
-msgstr ""
+msgstr "Ενεργοποίηση Ελαχιστοποίησης παραθύρου"
 
 msgid "Enable Restore Window"
-msgstr ""
+msgstr "Ενεργοποίηση παραθύρου επαναφοράς"
 
 msgid "Enable Semantic Filter"
-msgstr ""
+msgstr "Ενεργοποίηση Σημασιολογικού Φίλτρου"
 
 msgid "Enable command templates"
-msgstr ""
+msgstr "Ενεργοποίηση προτύπων εντολών"
 
 msgid "Enable size-based log rotation"
-msgstr ""
+msgstr "Ενεργοποιήστε την εναλλαγή αρχείων καταγραφής βάσει μεγέθους"
 
 msgid "EnableMaximizeWindow"
-msgstr ""
+msgstr "EnableMaximizeWindow"
 
 msgid "EnableMinimizeWindow"
-msgstr ""
+msgstr "EnableMinimizeWindow"
 
 msgid "EnableRestoreWindow"
-msgstr ""
+msgstr "EnableRestoreWindow"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Ενεργοποιημένο"
 
 msgid "Encrypt archive header"
-msgstr ""
+msgstr "Κρυπτογράφηση κεφαλίδας αρχείου"
 
 msgid "Ending (last character before a typed dot . must match)"
 msgstr ""
+"Λήξη (ο τελευταίος χαρακτήρας πριν από μια πληκτρολογημένη κουκκ"
+"ίδα . πρέπει να ταιριάζει)"
 
 msgid "Enter Spotlight query:"
-msgstr ""
+msgstr "Εισαγάγετε το ερώτημα Spotlight:"
 
 msgid "Enter filename:"
-msgstr ""
+msgstr "Εισαγάγετε όνομα αρχείου:"
 
 msgid "Enter folder name:"
-msgstr ""
+msgstr "Εισαγάγετε όνομα φακέλου:"
 
 msgid "Enter name for tab set:"
 msgstr "Εισαγάγετε όνομα για το σύνολο καρτελών:"
 
 msgid "Enter name of new file:"
-msgstr ""
+msgstr "Εισαγάγετε το όνομα του νέου αρχείου:"
 
 msgid "Enter new tab name:"
-msgstr ""
+msgstr "Εισαγάγετε όνομα νέας καρτέλας:"
 
 msgid "Enter shell command here..."
-msgstr ""
+msgstr "Εισαγάγετε εδώ την εντολή shell..."
 
 msgid "Enter wildcard pattern (e.g. *.txt):"
-msgstr ""
+msgstr "Εισαγάγετε μοτίβο μπαλαντέρ (π.χ. *.txt):"
 
 msgid "Equal"
-msgstr ""
+msgstr "Ίσο"
 
 #: src/atbcmder/ui/main_window.py:1339
 #: src/atbcmder/ui/main_window.py:2510
@@ -1834,35 +1842,35 @@ msgid "Error"
 msgstr "Λάθος"
 
 msgid "Error Applying Permissions"
-msgstr ""
+msgstr "Σφάλμα κατά την εφαρμογή των δικαιωμάτων"
 
 msgid "Error Creating %s"
-msgstr ""
+msgstr "Σφάλμα κατά τη δημιουργία %s"
 
 msgid "Error Reading File"
-msgstr ""
+msgstr "Σφάλμα κατά την ανάγνωση του αρχείου"
 
 msgid "Error Running Command"
-msgstr ""
+msgstr "Σφάλμα κατά την εκτέλεση της εντολής"
 
 msgid "Error Saving File"
-msgstr ""
+msgstr "Σφάλμα κατά την αποθήκευση αρχείου"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
 msgstr "Ακριβής Ταύτιση Ονόματος"
 
 msgid "Exchange Panels"
-msgstr ""
+msgstr "Πίνακες ανταλλαγής"
 
 msgid "Exchange left/right panels"
-msgstr ""
+msgstr "Ανταλλάξτε αριστερό/δεξιό πάνελ"
 
 msgid "Exclude empty directories"
-msgstr ""
+msgstr "Εξαίρεση κενών καταλόγων"
 
 msgid "Executable files"
-msgstr ""
+msgstr "Εκτελέσιμα αρχεία"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -1874,19 +1882,19 @@ msgid "Execute"
 msgstr "Εκτέλεση"
 
 msgid "Execute DOS Command"
-msgstr ""
+msgstr "Εκτελέστε την εντολή DOS"
 
 msgid "Execute Shell Command"
-msgstr ""
+msgstr "Εκτελέστε την εντολή Shell"
 
 msgid "Execute shell command"
-msgstr ""
+msgstr "Εκτέλεση εντολής φλοιού"
 
 msgid "ExecuteDOSCommand"
-msgstr ""
+msgstr "ExecuteDOSCommand"
 
 msgid "Executed"
-msgstr ""
+msgstr "Εκτελέστηκε"
 
 #: src/atbcmder/ui/main_window.py:830
 #: src/atbcmder/ui/options/page_hotkeys.py:107
@@ -1894,37 +1902,37 @@ msgid "Exit"
 msgstr "Έξοδος"
 
 msgid "Exit Application"
-msgstr ""
+msgstr "Έξοδος από την εφαρμογή"
 
 msgid "Exit Application Gracefully"
-msgstr ""
+msgstr "Έξοδος από την εφαρμογή Gracefully"
 
 msgid "Exit Viewer"
-msgstr ""
+msgstr "Έξοδος από το πρόγραμμα προβολής"
 
 msgid "Exit application"
-msgstr ""
+msgstr "Έξοδος από την εφαρμογή"
 
 msgid "ExitGracefully"
-msgstr ""
+msgstr "Έξοδος με χάρη"
 
 msgid "Expand All Directories"
-msgstr ""
+msgstr "Αναπτύξτε όλους τους καταλόγους"
 
 msgid "Expand All in Directory Hotlist"
-msgstr ""
+msgstr "Αναπτύξτε το All in Directory Hotlist"
 
 msgid "Expand Tag"
-msgstr ""
+msgstr "Αναπτύξτε την ετικέτα"
 
 msgid "ExpandAll"
-msgstr ""
+msgstr "ExpandAll"
 
 msgid "Export Configuration"
-msgstr ""
+msgstr "Εξαγωγή διαμόρφωσης"
 
 msgid "Export configuration to file"
-msgstr ""
+msgstr "Εξαγωγή διαμόρφωσης σε αρχείο"
 
 #: src/atbcmder/core/fs_model.py:65
 msgid "Ext"
@@ -1935,13 +1943,13 @@ msgid "Extension"
 msgstr "Επέκταση"
 
 msgid "Extension Template:"
-msgstr ""
+msgstr "Πρότυπο επέκτασης:"
 
 msgid "External Archive Programs"
-msgstr ""
+msgstr "Προγράμματα Εξωτερικών Αρχείων"
 
 msgid "External Editor"
-msgstr ""
+msgstr "Εξωτερικός επεξεργαστής"
 
 msgid "External Viewer"
 msgstr ""
@@ -2141,49 +2149,49 @@ msgid "Filter & Verification"
 msgstr ""
 
 msgid "Filter Files by Date"
-msgstr ""
+msgstr "Φιλτράρισμα αρχείων κατά ημερομηνία"
 
 msgid "Filter Files by Extension"
-msgstr ""
+msgstr "Φιλτράρισμα αρχείων κατά επέκταση"
 
 msgid "Filter Files by Name"
-msgstr ""
+msgstr "Φιλτράρισμα αρχείων κατά όνομα"
 
 msgid "Filter Files by Pattern"
-msgstr ""
+msgstr "Φιλτράρισμα αρχείων κατά μοτίβο"
 
 msgid "Filter cleared"
-msgstr ""
+msgstr "Το φίλτρο διαγράφηκε"
 
 msgid "Filter commands..."
 msgstr "Φιλτράρισμα εντολών..."
 
 msgid "Filter icons by name…"
-msgstr ""
+msgstr "Φιλτράρισμα εικονιδίων με βάση το όνομα…"
 
 msgid "FilterByDate"
-msgstr ""
+msgstr "FilterByDate"
 
 msgid "FilterByExt"
-msgstr ""
+msgstr "FilterByExt"
 
 msgid "FilterByName"
-msgstr ""
+msgstr "FilterByName"
 
 msgid "FilterByPattern"
-msgstr ""
+msgstr "FilterByPattern"
 
 msgid "FilterClear"
-msgstr ""
+msgstr "FilterClear"
 
 msgid "Find"
-msgstr ""
+msgstr "Βρείτε"
 
 msgid "Find & Replace"
-msgstr ""
+msgstr "Εύρεση & Αντικατάσταση"
 
 msgid "Find Duplicate Files"
-msgstr ""
+msgstr "Βρείτε Διπλότυπα Αρχεία"
 
 #: src/atbcmder/ui/search_dlg.py:120
 #: src/atbcmder/ui/search_dlg.py:321
@@ -2200,100 +2208,102 @@ msgid "Find Next"
 msgstr "Εύρεση επόμενου"
 
 msgid "Find Prev"
-msgstr ""
+msgstr "Εύρεση Προηγ"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Εύρεση Προηγούμενου"
 
 msgid "Find text inside files..."
-msgstr ""
+msgstr "Εύρεση κειμένου μέσα στα αρχεία..."
 
 msgid "Find text..."
-msgstr ""
+msgstr "Εύρεση κειμένου..."
 
 msgid "Find word at cursor"
-msgstr ""
+msgstr "Βρείτε λέξη στον κέρσορα"
 
 msgid "Find:"
-msgstr ""
+msgstr "Εύρεση:"
 
 msgid "FindDupes"
-msgstr ""
+msgstr "FindDupes"
 
 msgid "First"
-msgstr ""
+msgstr "Πρώτα"
 
 msgid "First Difference"
-msgstr ""
+msgstr "Πρώτη Διαφορά"
 
 msgid "First letter uppercase"
-msgstr ""
+msgstr "Πρώτο γράμμα κεφαλαίο"
 
 msgid "First split file must end with .001 extension."
-msgstr ""
+msgstr "Το πρώτο αρχείο διαχωρισμού πρέπει να τελειώνει με επέκταση .001."
 
 msgid "Fit"
 msgstr "Προσαρμογή"
 
 msgid "Fit height"
-msgstr ""
+msgstr "Κατάλληλο ύψος"
 
 msgid "Fit width"
-msgstr ""
+msgstr "Προσαρμογή πλάτους"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Διορθώθηκε"
 
 msgid "Flat View Selection"
-msgstr ""
+msgstr "Επιλογή επίπεδης θέας"
 
 msgid "Flat buttons"
-msgstr ""
+msgstr "Επίπεδα κουμπιά"
 
 msgid "Flat view"
-msgstr ""
+msgstr "Επίπεδη θέα"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
+"Επίπεδη προβολή περικομμένη σε %d αρχεία - περιορίστε το εύρος ή"
+" αυξήστε το soft_cap στις ρυθμίσεις"
 
 msgid "Focus Command Line"
-msgstr ""
+msgstr "Εστίαση γραμμής εντολών"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "Εστίαση στο δέντρο"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "Εστίαση γραμμής εντολών"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "Εστίαση στο πιο ασφαλές αντικείμενο"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "Επικεντρωθείτε στο πιο ασφαλές"
 
 msgid "Folder"
-msgstr ""
+msgstr "Φάκελος"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "Καρτέλες Φακέλων"
 
 msgid "Folder sort mode:"
-msgstr ""
+msgstr "Λειτουργία ταξινόμησης φακέλων:"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Φάκελοι πρώτα"
 
 msgid "Follow links"
-msgstr ""
+msgstr "Ακολουθήστε συνδέσμους"
 
 msgid "Follow links (tri-state)"
-msgstr ""
+msgstr "Ακολουθήστε τους συνδέσμους (τριών πολιτειών)"
 
 msgid "Font size:"
-msgstr ""
+msgstr "Μέγεθος γραμματοσειράς:"
 
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
@@ -2305,34 +2315,36 @@ msgid "Fonts"
 msgstr "Γραμματοσειρές"
 
 msgid "Fonts configuration"
-msgstr ""
+msgstr "Διαμόρφωση γραμματοσειρών"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
 msgstr ""
+"Η μορφή χρησιμοποιεί μοτίβα Python strftime: %Y=year, %m=month, "
+"%d=day, %H=hour, %M=minute, %S=second"
 
 msgid "Found %d item(s)..."
-msgstr ""
+msgstr "Βρέθηκαν %d στοιχεία..."
 
 #: src/atbcmder/ui/main_window.py:1020
 msgid "Full"
 msgstr "Πλήρες"
 
 msgid "Full Path:"
-msgstr ""
+msgstr "Πλήρης διαδρομή:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Πλήρης οθόνη"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "Πλήρης επέκταση δέντρου hotlist στο ανοιχτό"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "Ρυθμίσεις GUI"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "Ρυθμίσεις GUIS"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2347,103 +2359,103 @@ msgid "General"
 msgstr "Γενικά"
 
 msgid "General Layout"
-msgstr ""
+msgstr "Γενική Διάταξη"
 
 msgid "General Plugin Settings"
-msgstr ""
+msgstr "Γενικές ρυθμίσεις προσθηκών"
 
 msgid "Go To File"
-msgstr ""
+msgstr "Μετάβαση στο αρχείο"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Ανεβείτε έναν κατάλογο"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "Μεταβείτε στο Πρώτο Στοιχείο"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "Μεταβείτε στον Κατάλογο Αρχικής σελίδας"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "Μεταβείτε στο τελευταίο στοιχείο"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "Μεταβείτε στην Επόμενη μονάδα δίσκου"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "Μεταβείτε στο Επόμενο Πεδίο"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "Μεταβείτε στο Επόμενο αρχείο"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "Μεταβείτε στο επόμενο στοιχείο"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "Μεταβείτε στο Επόμενο επιλεγμένο αντικείμενο"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "Μεταβείτε στην Επόμενη καρτέλα"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "Μετάβαση στην επόμενη καρτέλα (Ctrl)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "Μεταβείτε στον Κατάλογο Γονέων"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "Μεταβείτε στην Προηγούμενη μονάδα δίσκου"
 
 msgid "Go to Previous Field"
-msgstr ""
+msgstr "Μεταβείτε στο Προηγούμενο Πεδίο"
 
 msgid "Go to Previous File"
-msgstr ""
+msgstr "Μεταβείτε στο Προηγούμενο αρχείο"
 
 msgid "Go to Previous Item"
-msgstr ""
+msgstr "Μεταβείτε στο Προηγούμενο Στοιχείο"
 
 msgid "Go to Previous Tab"
-msgstr ""
+msgstr "Μεταβείτε στην Προηγούμενη καρτέλα"
 
 msgid "Go to Previous Tab (Ctrl)"
-msgstr ""
+msgstr "Μετάβαση στην Προηγούμενη καρτέλα (Ctrl)"
 
 msgid "Go to Root Directory"
-msgstr ""
+msgstr "Μεταβείτε στον Κατάλογο Ρίζας"
 
 msgid "Go to first file"
-msgstr ""
+msgstr "Μεταβείτε στο πρώτο αρχείο"
 
 msgid "Go to home directory"
-msgstr ""
+msgstr "Μεταβείτε στον αρχικό κατάλογο"
 
 msgid "Go to last file"
-msgstr ""
+msgstr "Μετάβαση στο τελευταίο αρχείο"
 
 msgid "Go to next drive"
-msgstr ""
+msgstr "Μεταβείτε στην επόμενη μονάδα δίσκου"
 
 msgid "Go to next file"
-msgstr ""
+msgstr "Μεταβείτε στο επόμενο αρχείο"
 
 msgid "Go to parent directory"
-msgstr ""
+msgstr "Μεταβείτε στον γονικό κατάλογο"
 
 msgid "Go to previous drive"
-msgstr ""
+msgstr "Μεταβείτε στην προηγούμενη μονάδα δίσκου"
 
 msgid "Go to previous file"
-msgstr ""
+msgstr "Μεταβείτε στο προηγούμενο αρχείο"
 
 msgid "Go to root directory"
-msgstr ""
+msgstr "Μεταβείτε στον ριζικό κατάλογο"
 
 msgid "GotoNextFile"
-msgstr ""
+msgstr "GotoNextFile"
 
 msgid "GotoPrevFile"
-msgstr ""
+msgstr "GotoPrevFile"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2452,52 +2464,52 @@ msgid "Group"
 msgstr "Γκρουπ"
 
 msgid "GroupRename"
-msgstr ""
+msgstr "GroupRename"
 
 msgid "Grouping applied"
-msgstr ""
+msgstr "Εφαρμόστηκε ομαδοποίηση"
 
 msgid "Grouping cleared"
-msgstr ""
+msgstr "Η ομαδοποίηση διαγράφηκε"
 
 msgid "Hard Link"
-msgstr ""
+msgstr "Σκληρός σύνδεσμος"
 
 msgid "Hash Algorithm:"
-msgstr ""
+msgstr "Αλγόριθμος κατακερματισμού:"
 
 msgid "Hashing cancelled."
-msgstr ""
+msgstr "Ο κατακερματισμός ακυρώθηκε."
 
 msgid "Hashing completed."
-msgstr ""
+msgstr "Ο κατακερματισμός ολοκληρώθηκε."
 
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Κατακερματισμός: %s"
 
 msgid "Help"
-msgstr ""
+msgstr "Βοήθεια"
 
 msgid "Help Contents"
-msgstr ""
+msgstr "Περιεχόμενα βοήθειας"
 
 msgid "Help Index"
-msgstr ""
+msgstr "Ευρετήριο βοήθειας"
 
 msgid "Help contents"
-msgstr ""
+msgstr "Περιεχόμενα βοήθειας"
 
 msgid "Help index"
-msgstr ""
+msgstr "Ευρετήριο βοήθειας"
 
 msgid "Help — ATBCmder"
-msgstr ""
+msgstr "Βοήθεια — ATBCmder"
 
 msgid "Hex View"
-msgstr ""
+msgstr "Hex View"
 
 msgid "Hide filter panel when not focused"
-msgstr ""
+msgstr "Απόκρυψη του πίνακα φίλτρου όταν δεν είναι εστιασμένο"
 
 msgid "Hide matching items"
 msgstr ""
@@ -2687,49 +2699,49 @@ msgid "Language:"
 msgstr ""
 
 msgid "Last"
-msgstr ""
+msgstr "Τελευταίο"
 
 msgid "Last Accessed:"
-msgstr ""
+msgstr "Τελευταία πρόσβαση:"
 
 msgid "Last Difference"
-msgstr ""
+msgstr "Τελευταία Διαφορά"
 
 msgid "Last Modified:"
-msgstr ""
+msgstr "Τελευταία Τροποποίηση:"
 
 msgid "Last Search"
-msgstr ""
+msgstr "Τελευταία Αναζήτηση"
 
 msgid "Last access"
-msgstr ""
+msgstr "Τελευταία πρόσβαση"
 
 msgid "Layout configuration"
-msgstr ""
+msgstr "Διαμόρφωση διάταξης"
 
 msgid "Left Directory: <b>%s</b>"
-msgstr ""
+msgstr "Αριστερός κατάλογος: <b>%s</b>"
 
 msgid "Left Open Drives"
-msgstr ""
+msgstr "Αριστερά ανοιχτές μονάδες δίσκου"
 
 msgid "Left is newer"
-msgstr ""
+msgstr "Το αριστερό είναι νεότερο"
 
 msgid "Left margin:"
-msgstr ""
+msgstr "Αριστερό περιθώριο:"
 
 msgid "Left missing"
-msgstr ""
+msgstr "Λείπει"
 
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Αριστερά: %d γραμμές  |  Δεξιά: %d γραμμές  |  %d διαφορές"
 
 msgid "List View Mode"
-msgstr ""
+msgstr "Λειτουργία προβολής λίστας"
 
 msgid "List view"
-msgstr ""
+msgstr "Προβολή λίστας"
 
 msgid "Load Favorite Tabs"
 msgstr "Φόρτωση αγαπημένων καρτελών"
@@ -2738,38 +2750,38 @@ msgid "Load List File"
 msgstr "Φόρτωση αρχείου λίστας"
 
 msgid "Load Names From File"
-msgstr ""
+msgstr "Φόρτωση ονομάτων από αρχείο"
 
 msgid "Load Selection from Clipboard"
-msgstr ""
+msgstr "Φόρτωση επιλογής από το Πρόχειρο"
 
 msgid "Load Selection from File"
-msgstr ""
+msgstr "Φόρτωση επιλογής από αρχείο"
 
 msgid "Load Selection from File..."
-msgstr ""
+msgstr "Φόρτωση επιλογής από αρχείο..."
 
 msgid "Load Tab"
-msgstr ""
+msgstr "Φόρτωση καρτέλας"
 
 msgid "Load Tabs"
 msgstr "Φόρτωση καρτελών"
 
 msgid "Load Tabs from File"
-msgstr ""
+msgstr "Φόρτωση καρτελών από το αρχείο"
 
 msgid "Load saved tab"
-msgstr ""
+msgstr "Φόρτωση αποθηκευμένης καρτέλας"
 
 #: src/atbcmder/ui/main_window.py:1200
 msgid "Load tabs from Favorite Tabs"
 msgstr "Φόρτωση καρτελών από Αγαπημένες Καρτέλες"
 
 msgid "LoadSelectionFromFile"
-msgstr ""
+msgstr "LoadSelectionFromFile"
 
 msgid "LoadTabs"
-msgstr ""
+msgstr "LoadTabs"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -2777,13 +2789,13 @@ msgid "Log"
 msgstr "Καταγραφή"
 
 msgid "Log Command Line Parameters"
-msgstr ""
+msgstr "Καταγραφή παραμέτρων γραμμής εντολών"
 
 msgid "Log File"
 msgstr "Αρχείο καταγραφής"
 
 msgid "Log errors"
-msgstr ""
+msgstr "Λάθη καταγραφής"
 
 msgid "Log file cleared"
 msgstr "Το αρχείο καταγραφής εκκαθαρίστηκε"
@@ -2795,110 +2807,110 @@ msgid "Log file does not exist."
 msgstr "Το αρχείο καταγραφής δεν υπάρχει."
 
 msgid "Log files"
-msgstr ""
+msgstr "Αρχεία καταγραφής"
 
 msgid "Log files (*.log);;All files (*)"
-msgstr ""
+msgstr "Αρχεία καταγραφής (*.log);;Όλα τα αρχεία (*)"
 
 msgid "Log information messages"
-msgstr ""
+msgstr "Μηνύματα καταγραφής πληροφοριών"
 
 #: src/atbcmder/ui/options/page_log.py:161
 msgid "Log operations"
 msgstr "Εργασίες Καταγραφής"
 
 msgid "Log rotation"
-msgstr ""
+msgstr "Περιστροφή ημερολογίου"
 
 msgid "Log successful operations"
-msgstr ""
+msgstr "Καταγραφή επιτυχημένων λειτουργιών"
 
 msgid "Log window cleared"
 msgstr "Το παράθυρο καταγραφής εκκαθαρίστηκε"
 
 msgid "LogCmdLineParameters"
-msgstr ""
+msgstr "LogCmdLineParameters"
 
 msgid "Logging Setup"
-msgstr ""
+msgstr "Εγκατάσταση καταγραφής"
 
 msgid "LoggingSetup"
-msgstr ""
+msgstr "LoggingSetup"
 
 msgid "Long datetime format:"
-msgstr ""
+msgstr "Μορφή μακράς ημερομηνίας:"
 
 msgid "Main"
-msgstr ""
+msgstr "Κύρια"
 
 msgid "Make Directory"
-msgstr ""
+msgstr "Δημιουργία καταλόγου"
 
 msgid "Manage Connections..."
 msgstr "Διαχείριση συνδέσεων..."
 
 msgid "Manage Network Connections"
-msgstr ""
+msgstr "Διαχείριση συνδέσεων δικτύου"
 
 msgid "Map Network Drive"
 msgstr "Αντιστοίχιση δίσκου δικτύου"
 
 msgid "Mark"
-msgstr ""
+msgstr "Mark"
 
 msgid "Mark Current Extension"
-msgstr ""
+msgstr "Επισήμανση τρέχουσας επέκτασης"
 
 msgid "Mark Unmark All"
-msgstr ""
+msgstr "Επισήμανση κατάργησης επισήμανσης όλων"
 
 msgid "Mark all files"
-msgstr ""
+msgstr "Επισήμανση όλων των αρχείων"
 
 msgid "Mark all with same extension"
-msgstr ""
+msgstr "Σημειώστε όλα με την ίδια επέκταση"
 
 msgid "Mark all with same name"
-msgstr ""
+msgstr "Σημειώστε όλα με το ίδιο όνομα"
 
 msgid "Mark by attributes"
-msgstr ""
+msgstr "Επισήμανση με χαρακτηριστικά"
 
 msgid "Mark by content"
-msgstr ""
+msgstr "Επισήμανση κατά περιεχόμενο"
 
 msgid "Mark by date"
-msgstr ""
+msgstr "Επισήμανση κατά ημερομηνία"
 
 msgid "Mark by size"
-msgstr ""
+msgstr "Επισήμανση κατά μέγεθος"
 
 msgid "Mark group"
-msgstr ""
+msgstr "Επισήμανση ομάδας"
 
 msgid "Mark group by pattern"
-msgstr ""
+msgstr "Επισήμανση ομάδας ανά μοτίβο"
 
 msgid "MarkEverything"
-msgstr ""
+msgstr "MarkEverything"
 
 msgid "MarkExtension check"
-msgstr ""
+msgstr "Έλεγχος MarkExtension"
 
 msgid "MarkExtension uncheck"
-msgstr ""
+msgstr "Καταργήστε την επιλογή του MarkExtension"
 
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "MarkMarkΌλα μείον"
 
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "MarkMarkAll plus"
 
 msgid "MarkMarkGroup"
-msgstr ""
+msgstr "MarkMarkGroup"
 
 msgid "MarkUnMarkAll"
-msgstr ""
+msgstr "MarkUnMarkAll"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -2909,93 +2921,95 @@ msgid "Match Ending"
 msgstr "Αντιστοίχηση που Τελειώνει"
 
 msgid "Match Pattern"
-msgstr ""
+msgstr "Μοτίβο αντιστοίχισης"
 
 msgid "Match beginning of filename"
-msgstr ""
+msgstr "Ταίριασμα αρχής ονόματος αρχείου"
 
 msgid "Match ending of filename"
-msgstr ""
+msgstr "Ταίριασμα κατάληξης ονόματος αρχείου"
 
 msgid "Match in Selection"
-msgstr ""
+msgstr "Ταίριασμα στην επιλογή"
 
 msgid "MatchInSelection"
-msgstr ""
+msgstr "MatchInSelection"
 
 msgid "MatchPattern"
-msgstr ""
+msgstr "MatchPattern"
 
 msgid "Max size (0=unlimited):"
-msgstr ""
+msgstr "Μέγιστο μέγεθος (0=απεριόριστο):"
 
 msgid "Max tab name length:"
-msgstr ""
+msgstr "Μέγιστο μήκος ονόματος καρτέλας:"
 
 msgid "Max text width:"
-msgstr ""
+msgstr "Μέγιστο πλάτος κειμένου:"
 
 msgid "Maximize Current Panel"
-msgstr ""
+msgstr "Μεγιστοποίηση τρέχοντος πίνακα"
 
 msgid "Maximize Window"
-msgstr ""
+msgstr "Μεγιστοποίηση παραθύρου"
 
 msgid "Maximize panel"
-msgstr ""
+msgstr "Μεγιστοποίηση πίνακα"
 
 msgid "Maximize window"
-msgstr ""
+msgstr "Μεγιστοποίηση παραθύρου"
 
 msgid "Maximum"
-msgstr ""
+msgstr "Μέγιστο"
 
 #: src/atbcmder/ui/options/page_log.py:149
 msgid "Maximum log file count"
 msgstr "Μέγιστος αριθμός αρχείου καταγραφής"
 
 msgid "Maximum log file size:"
-msgstr ""
+msgstr "Μέγιστο μέγεθος αρχείου καταγραφής:"
 
 msgid "Maximum log files to retain (including current):"
 msgstr ""
+"Μέγιστα αρχεία καταγραφής προς διατήρηση (συμπεριλαμβανομένου το"
+"υ τρέχοντος):"
 
 msgid "Maximum results:"
-msgstr ""
+msgstr "Μέγιστα αποτελέσματα:"
 
 msgid "Maximum width"
-msgstr ""
+msgstr "Μέγιστο πλάτος"
 
 #: src/atbcmder/ui/options/page_toolbar.py:240
 msgid "Menu"
 msgstr "Μενού"
 
 msgid "Merge"
-msgstr ""
+msgstr "Συγχώνευση"
 
 msgid "Metadata"
-msgstr ""
+msgstr "Μεταδεδομένα"
 
 msgid "Min size:"
-msgstr ""
+msgstr "Ελάχιστο μέγεθος:"
 
 msgid "Minimize Window"
-msgstr ""
+msgstr "Ελαχιστοποίηση παραθύρου"
 
 msgid "Minimize window"
-msgstr ""
+msgstr "Ελαχιστοποίηση παραθύρου"
 
 msgid "Mixed"
-msgstr ""
+msgstr "Μικτή"
 
 msgid "Model API test failed: %s"
-msgstr ""
+msgstr "Η δοκιμή API μοντέλου απέτυχε: %s"
 
 msgid "Model API test succeeded."
-msgstr ""
+msgstr "Η δοκιμή μοντέλου API πέτυχε."
 
 msgid "Model:"
-msgstr ""
+msgstr "Μοντέλο:"
 
 #: src/atbcmder/core/fs_model.py:67
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -3003,13 +3017,13 @@ msgid "Modified"
 msgstr "Τροποποιημένο"
 
 msgid "Modified within last:"
-msgstr ""
+msgstr "Τροποποιήθηκε στο τελευταίο:"
 
 msgid "Mouse Options"
-msgstr ""
+msgstr "Επιλογές ποντικιού"
 
 msgid "MouseOptions"
-msgstr ""
+msgstr "Επιλογές ποντικιού"
 
 #: src/atbcmder/ui/main_window.py:723
 #: src/atbcmder/ui/main_window.py:1419
@@ -3022,25 +3036,25 @@ msgid "Move"
 msgstr "Μετακίνηση"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Μετακίνηση προς τα κάτω"
 
 msgid "Move Files"
-msgstr ""
+msgstr "Μετακίνηση αρχείων"
 
 msgid "Move Tab Left"
-msgstr ""
+msgstr "Μετακίνηση καρτέλας αριστερά"
 
 msgid "Move Tab Right"
-msgstr ""
+msgstr "Μετακίνηση καρτέλας δεξιά"
 
 msgid "Move Tab to Other Panel"
-msgstr ""
+msgstr "Μετακίνηση καρτέλας στον άλλο πίνακα"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Μετακίνηση προς τα επάνω"
 
 msgid "Move Without Confirmation"
-msgstr ""
+msgstr "Μετακίνηση χωρίς επιβεβαίωση"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -3048,35 +3062,35 @@ msgid "Move file(s)"
 msgstr "Μετακίνηση αρχείου(ων)"
 
 msgid "Move selected %d files?"
-msgstr ""
+msgstr "Μετακίνηση επιλεγμένων %d αρχείων;"
 
 msgid "Move selected %s?"
-msgstr ""
+msgstr "Μετακίνηση επιλεγμένων %s;"
 
 msgid "Move selected files"
-msgstr ""
+msgstr "Μετακίνηση επιλεγμένων αρχείων"
 
 msgid "Move tab to left"
-msgstr ""
+msgstr "Μετακίνηση καρτέλας προς τα αριστερά"
 
 msgid "Move tab to other panel"
-msgstr ""
+msgstr "Μετακίνηση καρτέλας σε άλλο πίνακα"
 
 msgid "Move tab to right"
-msgstr ""
+msgstr "Μετακινήστε την καρτέλα προς τα δεξιά"
 
 msgid "Move without confirmation"
-msgstr ""
+msgstr "Μετακίνηση χωρίς επιβεβαίωση"
 
 #: src/atbcmder/ui/main_window.py:783
 msgid "Multi-&Rename Tool"
 msgstr "Εργαλείο Μετονομασίας Πολλών"
 
 msgid "Multi-Rename"
-msgstr ""
+msgstr "Πολλαπλή μετονομασία"
 
 msgid "Multi-Rename Group"
-msgstr ""
+msgstr "Ομάδα πολλαπλών μετονομασιών"
 
 #: src/atbcmder/ui/multi_rename.py:29
 #: src/atbcmder/ui/multi_rename.py:311
@@ -3084,13 +3098,15 @@ msgid "Multi-Rename Tool"
 msgstr "Μετονομασία Πολλών"
 
 msgid "Multi-rename tool"
-msgstr ""
+msgstr "Εργαλείο πολλαπλής μετονομασίας"
 
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr ""
+"Ο διακομιστής μου (προαιρετικό — δημιουργείται αυτόματα εάν είνα"
+"ι κενός)"
 
 msgid "My Server (optional)"
-msgstr ""
+msgstr "Ο διακομιστής μου (προαιρετικό)"
 
 #: src/atbcmder/ui/main_window.py:1472
 #: src/atbcmder/core/fs_model.py:64
@@ -3104,10 +3120,10 @@ msgid "Name:"
 msgstr "Όνομα:"
 
 msgid "Natural (numeric) sorting"
-msgstr ""
+msgstr "Φυσική (αριθμητική) ταξινόμηση"
 
 msgid "Navigate up"
-msgstr ""
+msgstr "Πλοηγηθείτε προς τα πάνω"
 
 msgid "Navigation History"
 msgstr "Ιστορικό πλοήγησης"
@@ -3117,7 +3133,7 @@ msgid "Network &Disconnect"
 msgstr "Αποσύνδεση από το Δίκτυο"
 
 msgid "Network Browser"
-msgstr ""
+msgstr "Πρόγραμμα περιήγησης δικτύου"
 
 msgid "Network Disconnect"
 msgstr "Αποσύνδεση δίσκου δικτύου"
@@ -3126,10 +3142,10 @@ msgid "Network VFS"
 msgstr "Δικτυακό VFS"
 
 msgid "Network connect (general)"
-msgstr ""
+msgstr "Σύνδεση δικτύου (γενικά)"
 
 msgid "Network disconnect (general)"
-msgstr ""
+msgstr "Αποσύνδεση δικτύου (γενικά)"
 
 msgid "Network disconnect is not yet implemented."
 msgstr "Η αποσύνδεση δικτύου δεν έχει υλοποιηθεί ακόμα."
@@ -3144,10 +3160,10 @@ msgid "New"
 msgstr "Νέο"
 
 msgid "New Bookmark"
-msgstr ""
+msgstr "Νέος σελιδοδείκτης"
 
 msgid "New Directory"
-msgstr ""
+msgstr "Νέος Κατάλογος"
 
 #: src/atbcmder/ui/main_window.py:2150
 #: src/atbcmder/ui/main_window.py:2842
@@ -3160,22 +3176,22 @@ msgid "New Name"
 msgstr "Νέα Ονομασία"
 
 msgid "New Search"
-msgstr ""
+msgstr "Νέα Αναζήτηση"
 
 msgid "New Search Clear Filters"
-msgstr ""
+msgstr "Νέα αναζήτηση Εκκαθάριση φίλτρων"
 
 msgid "New files position:"
-msgstr ""
+msgstr "Θέση νέων αρχείων:"
 
 msgid "New tab"
-msgstr ""
+msgstr "Νέα καρτέλα"
 
 msgid "New tab in left panel"
-msgstr ""
+msgstr "Νέα καρτέλα στον αριστερό πίνακα"
 
 msgid "New tab in right panel"
-msgstr ""
+msgstr "Νέα καρτέλα στο δεξιό πλαίσιο"
 
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:355
@@ -3183,40 +3199,40 @@ msgid "Next"
 msgstr "Επόμενο"
 
 msgid "Next 1MB ⏩"
-msgstr ""
+msgstr "Επόμενο 1MB ⏩"
 
 msgid "Next Difference"
-msgstr ""
+msgstr "Επόμενη Διαφορά"
 
 msgid "Next Page"
-msgstr ""
+msgstr "Επόμενη Σελίδα"
 
 msgid "Next in History"
-msgstr ""
+msgstr "Επόμενο στην Ιστορία"
 
 msgid "Next tab"
-msgstr ""
+msgstr "Επόμενη καρτέλα"
 
 msgid "Next tab (Ctrl)"
-msgstr ""
+msgstr "Επόμενη καρτέλα (Ctrl)"
 
 msgid "Next →"
 msgstr "Επόμενο →"
 
 msgid "NextField"
-msgstr ""
+msgstr "Επόμενο Πεδίο"
 
 msgid "NextSelected"
-msgstr ""
+msgstr "Επόμενο Επιλεγμένο"
 
 msgid "NextView"
-msgstr ""
+msgstr "Επόμενη Προβολή"
 
 msgid "No Semantic Command history"
-msgstr ""
+msgstr "Χωρίς ιστορικό Σημασιολογικών Εντολών"
 
 msgid "No Sorting"
-msgstr ""
+msgstr "Χωρίς ταξινόμηση"
 
 msgid "No VFS plugins available"
 msgstr "Δεν υπάρχουν διαθέσιμα πρόσθετα VFS"
@@ -3225,7 +3241,7 @@ msgid "No active search dialogs."
 msgstr "Δεν υπάρχουν ενεργά παράθυρα διαλόγου αναζήτησης."
 
 msgid "No change"
-msgstr ""
+msgstr "Καμία αλλαγή"
 
 msgid "No differences"
 msgstr "Δεν υπάρχουν διαφορές"
@@ -3237,13 +3253,13 @@ msgid "No directories to calculate"
 msgstr "Δεν υπάρχουν φάκελοι προς υπολογισμό"
 
 msgid "No filter is active"
-msgstr ""
+msgstr "Κανένα φίλτρο δεν είναι ενεργό"
 
 msgid "No matching split parts found."
-msgstr ""
+msgstr "Δεν βρέθηκαν ταιριαστά διαχωρισμένα μέρη."
 
 msgid "No results found."
-msgstr ""
+msgstr "Δεν βρέθηκαν αποτελέσματα."
 
 msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
 msgstr ""
@@ -3251,37 +3267,37 @@ msgstr ""
 "το Καρτέλες > Αποθήκευση αγαπημένων καρτελών."
 
 msgid "No sorting"
-msgstr ""
+msgstr "Χωρίς ταξινόμηση"
 
 msgid "No track selected"
-msgstr ""
+msgstr "Δεν έχει επιλεγεί κομμάτι"
 
 msgid "NoFilter"
-msgstr ""
+msgstr "NoFilter"
 
 msgid "Normal (Deflated)"
-msgstr ""
+msgstr "Κανονικό (ξεφουσκωμένο)"
 
 msgid "Not Available"
-msgstr ""
+msgstr "Μη Διαθέσιμο"
 
 msgid "Numlock"
-msgstr ""
+msgstr "Numlock"
 
 msgid "OK"
-msgstr ""
+msgstr "ΟΚ"
 
 msgid "Occupied Space"
-msgstr ""
+msgstr "Κατεχόμενο Χώρο"
 
 msgid "Octal Mode:"
-msgstr ""
+msgstr "Οκταδική λειτουργία:"
 
 msgid "Offset: 0"
-msgstr ""
+msgstr "Μετατόπιση: 0"
 
 msgid "Old Name"
-msgstr ""
+msgstr "Παλιό όνομα"
 
 #: src/atbcmder/ui/main_window.py:1386
 #: src/atbcmder/ui/options/page_hotkeys.py:220
@@ -3293,49 +3309,49 @@ msgid "Open &Folder in a New Tab"
 msgstr "Άνοιγμα Φακέλου σε Νέα Καρτέλα"
 
 msgid "Open Archive"
-msgstr ""
+msgstr "Ανοίξτε το Αρχείο"
 
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Ανοίξτε το αρχείο Checksum"
 
 msgid "Open Drive Selection"
-msgstr ""
+msgstr "Ανοίξτε την Επιλογή μονάδας δίσκου"
 
 msgid "Open File in Left Panel"
-msgstr ""
+msgstr "Ανοίξτε το Αρχείο στον αριστερό πίνακα"
 
 msgid "Open File in Right Panel"
-msgstr ""
+msgstr "Ανοίξτε το Αρχείο στον δεξιό πίνακα"
 
 msgid "Open File/Directory"
-msgstr ""
+msgstr "Ανοίξτε Αρχείο/Κατάλογο"
 
 msgid "Open Internal Viewer"
-msgstr ""
+msgstr "Ανοίξτε το Internal Viewer"
 
 msgid "Open New Tab"
-msgstr ""
+msgstr "Ανοίξτε τη νέα καρτέλα"
 
 msgid "Open New Tab in Left Panel"
-msgstr ""
+msgstr "Ανοίξτε τη νέα καρτέλα στον αριστερό πίνακα"
 
 msgid "Open New Tab in Right Panel"
-msgstr ""
+msgstr "Ανοίξτε τη νέα καρτέλα στο δεξιό πλαίσιο"
 
 msgid "Open Options Dialog"
-msgstr ""
+msgstr "Ανοίξτε το παράθυρο διαλόγου επιλογών"
 
 msgid "Open Path from History"
-msgstr ""
+msgstr "Ανοιχτό μονοπάτι από την ιστορία"
 
 msgid "Open Preferences"
-msgstr ""
+msgstr "Ανοίξτε τις Προτιμήσεις"
 
 msgid "Open Tab Barrier"
-msgstr ""
+msgstr "Ανοίξτε το φράγμα καρτελών"
 
 msgid "Open Terminal Window"
-msgstr ""
+msgstr "Ανοίξτε το παράθυρο τερματικού"
 
 msgid "Open Toolbar File"
 msgstr "Άνοιγμα αρχείου γραμμής"
@@ -3345,68 +3361,68 @@ msgid "Open With"
 msgstr "Άνοιγμα με"
 
 msgid "Open drive"
-msgstr ""
+msgstr "Ανοίξτε τη μονάδα δίσκου"
 
 msgid "Open file/folder"
-msgstr ""
+msgstr "Άνοιγμα αρχείου/φάκελου"
 
 msgid "Open in left panel"
-msgstr ""
+msgstr "Άνοιγμα στον αριστερό πίνακα"
 
 msgid "Open in right panel"
-msgstr ""
+msgstr "Άνοιγμα στο δεξιό πλαίσιο"
 
 msgid "Open path from history"
-msgstr ""
+msgstr "Ανοιχτό μονοπάτι από την ιστορία"
 
 msgid "Open tab"
-msgstr ""
+msgstr "Άνοιγμα καρτέλας"
 
 msgid "Open tab barrier"
-msgstr ""
+msgstr "Ανοίξτε το φράγμα καρτέλας"
 
 msgid "Open with Associated Application"
-msgstr ""
+msgstr "Άνοιγμα με συσχετισμένη εφαρμογή"
 
 msgid "Open with associated program"
-msgstr ""
+msgstr "Άνοιγμα με σχετικό πρόγραμμα"
 
 msgid "Operation"
-msgstr ""
+msgstr "Λειτουργία"
 
 msgid "Operation Failed"
-msgstr ""
+msgstr "Η λειτουργία απέτυχε"
 
 msgid "Operation failed."
-msgstr ""
+msgstr "Η λειτουργία απέτυχε."
 
 #: src/atbcmder/ui/options/page_log.py:170
 msgid "Operation status"
 msgstr "Κατάσταση Λειτουργίας"
 
 msgid "Operation stopped by user."
-msgstr ""
+msgstr "Η λειτουργία σταμάτησε από τον χρήστη."
 
 msgid "Operation stopped."
-msgstr ""
+msgstr "Η λειτουργία σταμάτησε."
 
 msgid "Operations"
-msgstr ""
+msgstr "Λειτουργίες"
 
 msgid "Operations & Confirmations"
-msgstr ""
+msgstr "Λειτουργίες & Επιβεβαιώσεις"
 
 msgid "Operations Viewer"
 msgstr "Προβολή διεργασιών"
 
 msgid "OperationsConfig"
-msgstr ""
+msgstr "OperationsConfig"
 
 msgid "OperationsPanel"
-msgstr ""
+msgstr "Πίνακας Λειτουργιών"
 
 msgid "Optional (ZIP only)"
-msgstr ""
+msgstr "Προαιρετικό (μόνο ZIP)"
 
 #: src/atbcmder/ui/copy_dialog.py:99
 #: src/atbcmder/ui/copy_dialog.py:134
@@ -3418,37 +3434,37 @@ msgid "Options"
 msgstr "Επιλογές"
 
 msgid "OptionsDirectory SortCheck"
-msgstr ""
+msgstr "OptionsDirectory SortCheck"
 
 msgid "OptionsFileHotlist"
-msgstr ""
+msgstr "OptionsFileHotlist"
 
 msgid "OptionsIgnoreList"
-msgstr ""
+msgstr "OptionsIgnoreList"
 
 msgid "OptionsLeftPanel"
-msgstr ""
+msgstr "OptionsLeftPanel"
 
 msgid "OptionsMisc"
-msgstr ""
+msgstr "Επιλογές Διάφορα"
 
 msgid "OptionsPanel"
-msgstr ""
+msgstr "Πίνακας Επιλογών"
 
 msgid "OptionsPreview"
-msgstr ""
+msgstr "ΕπιλογέςΠροεπισκόπηση"
 
 msgid "OptionsRightPanel"
-msgstr ""
+msgstr "OptionsRightPanel"
 
 msgid "OptionsTabs"
-msgstr ""
+msgstr "OptionsTabs"
 
 msgid "OptionsTree"
-msgstr ""
+msgstr "OptionsTree"
 
 msgid "OptionsView"
-msgstr ""
+msgstr "OptionsView"
 
 #: src/atbcmder/ui/options/page_hotlist.py:75
 msgid "Other options"
@@ -3464,19 +3480,19 @@ msgid "Others"
 msgstr "Άλλα"
 
 msgid "Output Destination:"
-msgstr ""
+msgstr "Προορισμός εξόδου:"
 
 msgid "Overwrite"
-msgstr ""
+msgstr "Αντικατάσταση"
 
 msgid "Overwrite All"
-msgstr ""
+msgstr "Αντικατάσταση όλων"
 
 msgid "Overwrite older"
-msgstr ""
+msgstr "Αντικατάσταση παλαιότερων"
 
 msgid "Overwrite on extract by default"
-msgstr ""
+msgstr "Αντικατάσταση στο απόσπασμα από προεπιλογή"
 
 #: src/atbcmder/ui/properties_dlg.py:84
 #: src/atbcmder/ui/properties_dlg.py:225
@@ -3486,7 +3502,7 @@ msgid "Owner"
 msgstr "Ιδιοκτήτης"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
@@ -3494,27 +3510,27 @@ msgid "Pack Files"
 msgstr "Συμπίεση αρχείων"
 
 msgid "Pack Files into Archive"
-msgstr ""
+msgstr "Συσκευάστε τα αρχεία στο Αρχείο"
 
 msgid "Pack files into archive"
-msgstr ""
+msgstr "Συσκευάστε τα αρχεία στο αρχείο"
 
 #: src/atbcmder/ui/main_window.py:1408
 msgid "Pack here..."
 msgstr "Συμπίεση εδώ..."
 
 msgid "Pack/Unpack"
-msgstr ""
+msgstr "Συσκευασία/Αποσυσκευασία"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
 msgstr "Εφαρμογή Συμπίεσης"
 
 msgid "Packer configuration"
-msgstr ""
+msgstr "Διαμόρφωση συσκευαστή"
 
 msgid "Packing files..."
-msgstr ""
+msgstr "Συσκευασία αρχείων..."
 
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
@@ -4134,68 +4150,68 @@ msgid "Search in Files"
 msgstr ""
 
 msgid "Search in Next Item"
-msgstr ""
+msgstr "Αναζήτηση στο Επόμενο Στοιχείο"
 
 msgid "Search in Previous Item"
-msgstr ""
+msgstr "Αναζήτηση στο προηγούμενο στοιχείο"
 
 msgid "Search in directory:"
-msgstr ""
+msgstr "Αναζήτηση στον κατάλογο:"
 
 msgid "Search in files"
-msgstr ""
+msgstr "Αναζήτηση σε αρχεία"
 
 msgid "Search results"
-msgstr ""
+msgstr "Αποτελέσματα αναζήτησης"
 
 msgid "Search stopped. %d %s found."
-msgstr ""
+msgstr "Η αναζήτηση σταμάτησε. Βρέθηκε %d %s."
 
 msgid "Search..."
-msgstr ""
+msgstr "Αναζήτηση..."
 
 msgid "Search:"
-msgstr ""
+msgstr "Αναζήτηση:"
 
 msgid "SearchInNext"
-msgstr ""
+msgstr "SearchInNext"
 
 msgid "SearchInPrev"
-msgstr ""
+msgstr "SearchInPrev"
 
 msgid "Searching with Spotlight..."
-msgstr ""
+msgstr "Αναζήτηση με το Spotlight..."
 
 msgid "Secondary Shortcut"
-msgstr ""
+msgstr "Δευτερεύουσα συντόμευση"
 
 msgid "Secondary Shortcut:"
-msgstr ""
+msgstr "Δευτερεύουσα συντόμευση:"
 
 msgid "Secure Delete (Wipe) Files"
-msgstr ""
+msgstr "Ασφαλής Διαγραφή (Σβήσιμο) Αρχείων"
 
 msgid "Secure Delete (Wipe)..."
-msgstr ""
+msgstr "Ασφαλής διαγραφή (διαγραφή)..."
 
 msgid "Securely delete (wipe)"
-msgstr ""
+msgstr "Ασφαλής διαγραφή (σκουπίστε)"
 
 #: src/atbcmder/ui/main_window.py:838
 msgid "Select All"
 msgstr "Επιλογή όλων"
 
 msgid "Select All (Plus)"
-msgstr ""
+msgstr "Επιλογή όλων (Συν)"
 
 msgid "Select All Files"
-msgstr ""
+msgstr "Επιλέξτε Όλα τα αρχεία"
 
 msgid "Select All with Current Extension"
-msgstr ""
+msgstr "Επιλέξτε Όλα με την τρέχουσα επέκταση"
 
 msgid "Select All with Current Name"
-msgstr ""
+msgstr "Επιλέξτε Όλα με το τρέχον όνομα"
 
 msgid "Select All with Same &Name"
 msgstr "Επιλογή όλων με το ίδιο ό&νομα"
@@ -4204,49 +4220,49 @@ msgid "Select All with Same Name and E&xtension"
 msgstr "Επιλογή όλων με το ίδιο όνομα και &επέκταση"
 
 msgid "Select Application"
-msgstr ""
+msgstr "Επιλέξτε Εφαρμογή"
 
 msgid "Select Archive"
-msgstr ""
+msgstr "Επιλέξτε Αρχείο"
 
 msgid "Select Combined Destination"
-msgstr ""
+msgstr "Επιλέξτε Συνδυασμένος προορισμός"
 
 msgid "Select Destination Directory"
-msgstr ""
+msgstr "Επιλέξτε Κατάλογος προορισμού"
 
 msgid "Select Directory"
-msgstr ""
+msgstr "Επιλέξτε Κατάλογος"
 
 msgid "Select Everything"
-msgstr ""
+msgstr "Επιλέξτε Όλα"
 
 msgid "Select Group"
-msgstr ""
+msgstr "Επιλέξτε Ομάδα"
 
 msgid "Select Group (Wildcard)..."
-msgstr ""
+msgstr "Επιλέξτε ομάδα (μπαλαντέρ)..."
 
 msgid "Select Group by Pattern"
-msgstr ""
+msgstr "Επιλέξτε Ομάδα ανά μοτίβο"
 
 msgid "Select Icon"
-msgstr ""
+msgstr "Επιλέξτε Εικονίδιο"
 
 msgid "Select Input File"
-msgstr ""
+msgstr "Επιλέξτε Αρχείο εισαγωγής"
 
 msgid "Select Matching Extension"
-msgstr ""
+msgstr "Επιλέξτε Αντιστοίχιση επέκτασης"
 
 msgid "Select Output Directory"
-msgstr ""
+msgstr "Επιλέξτε Κατάλογος εξόδου"
 
 msgid "Select Pattern"
-msgstr ""
+msgstr "Επιλέξτε Μοτίβο"
 
 msgid "Select Search Start Directory"
-msgstr ""
+msgstr "Επιλέξτε Κατάλογος έναρξης αναζήτησης"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:306
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4254,52 +4270,52 @@ msgid "Select all"
 msgstr "Επιλογή όλων"
 
 msgid "Select by Attributes"
-msgstr ""
+msgstr "Επιλογή κατά Ιδιότητες"
 
 msgid "Select by Content"
-msgstr ""
+msgstr "Επιλέξτε ανά Περιεχόμενο"
 
 msgid "Select by Date"
-msgstr ""
+msgstr "Επιλέξτε κατά Ημερομηνία"
 
 msgid "Select by Extension (Check)"
-msgstr ""
+msgstr "Επιλογή κατά επέκταση (Έλεγχος)"
 
 msgid "Select by Extension (Uncheck)"
-msgstr ""
+msgstr "Επιλογή κατά επέκταση (Αποεπιλέξτε)"
 
 msgid "Select by Size"
-msgstr ""
+msgstr "Επιλέξτε κατά Μέγεθος"
 
 msgid "Select destination"
-msgstr ""
+msgstr "Επιλέξτε προορισμό"
 
 msgid "Select executable"
-msgstr ""
+msgstr "Επιλέξτε εκτελέσιμο"
 
 msgid "Select log file"
-msgstr ""
+msgstr "Επιλέξτε αρχείο καταγραφής"
 
 msgid "Select or deselect file"
-msgstr ""
+msgstr "Επιλέξτε ή αποεπιλέξτε αρχείο"
 
 msgid "Select program"
-msgstr ""
+msgstr "Επιλέξτε πρόγραμμα"
 
 msgid "Select tab set:"
 msgstr "Επιλογή συνόλου καρτελών:"
 
 msgid "SelectSave"
-msgstr ""
+msgstr "Επιλέξτε Αποθήκευση"
 
 msgid "Selected"
-msgstr ""
+msgstr "Επιλεγμένο"
 
 msgid "Selected %d visible items"
-msgstr ""
+msgstr "Επιλέχθηκαν %d ορατά στοιχεία"
 
 msgid "Selected items"
-msgstr ""
+msgstr "Επιλεγμένα στοιχεία"
 
 msgid "Selection cleared"
 msgstr ""
@@ -4479,307 +4495,307 @@ msgid "Show All File Operations"
 msgstr ""
 
 msgid "Show As Binary"
-msgstr ""
+msgstr "Εμφάνιση ως δυαδικό"
 
 msgid "Show As Book"
-msgstr ""
+msgstr "Εμφάνιση ως βιβλίο"
 
 msgid "Show As Decimal"
-msgstr ""
+msgstr "Εμφάνιση ως δεκαδικό"
 
 msgid "Show As Hexadecimal"
-msgstr ""
+msgstr "Εμφάνιση ως δεκαεξαδικό"
 
 msgid "Show As Text"
-msgstr ""
+msgstr "Εμφάνιση ως κείμενο"
 
 msgid "Show Buttons"
-msgstr ""
+msgstr "Εμφάνιση κουμπιών"
 
 msgid "Show Caret"
-msgstr ""
+msgstr "Εμφάνιση Caret"
 
 msgid "Show Checkboxes"
-msgstr ""
+msgstr "Εμφάνιση πλαισίων ελέγχου"
 
 msgid "Show Code"
-msgstr ""
+msgstr "Εμφάνιση κωδικού"
 
 msgid "Show Command Line"
-msgstr ""
+msgstr "Εμφάνιση γραμμής εντολών"
 
 msgid "Show Command Line History"
-msgstr ""
+msgstr "Εμφάνιση ιστορικού γραμμής εντολών"
 
 msgid "Show Context Menu"
-msgstr ""
+msgstr "Εμφάνιση μενού περιβάλλοντος"
 
 msgid "Show Copy Dialog"
-msgstr ""
+msgstr "Εμφάνιση διαλόγου αντιγραφής"
 
 msgid "Show Custom Fields Dialog"
-msgstr ""
+msgstr "Εμφάνιση διαλόγου προσαρμοσμένων πεδίων"
 
 msgid "Show Differences"
-msgstr ""
+msgstr "Εμφάνιση διαφορών"
 
 msgid "Show Directory History"
-msgstr ""
+msgstr "Εμφάνιση ιστορικού καταλόγου"
 
 msgid "Show Directory Hotlist"
-msgstr ""
+msgstr "Εμφάνιση Hotlist καταλόγου"
 
 msgid "Show Directory Tree Panel"
-msgstr ""
+msgstr "Εμφάνιση πίνακα δέντρου καταλόγου"
 
 msgid "Show Drive Buttons"
-msgstr ""
+msgstr "Εμφάνιση κουμπιών κίνησης"
 
 msgid "Show Drives List"
-msgstr ""
+msgstr "Εμφάνιση λίστας μονάδων δίσκου"
 
 msgid "Show Extended Selection by Pattern"
-msgstr ""
+msgstr "Εμφάνιση εκτεταμένης επιλογής ανά μοτίβο"
 
 msgid "Show Extended View"
-msgstr ""
+msgstr "Εμφάνιση εκτεταμένης προβολής"
 
 msgid "Show File Information"
-msgstr ""
+msgstr "Εμφάνιση πληροφοριών αρχείου"
 
 msgid "Show File Properties"
-msgstr ""
+msgstr "Εμφάνιση ιδιοτήτων αρχείου"
 
 msgid "Show Filename List"
-msgstr ""
+msgstr "Εμφάνιση λίστας ονομάτων αρχείου"
 
 msgid "Show Files"
-msgstr ""
+msgstr "Εμφάνιση αρχείων"
 
 msgid "Show Filter"
-msgstr ""
+msgstr "Εμφάνιση φίλτρου"
 
 msgid "Show Folder Information"
-msgstr ""
+msgstr "Εμφάνιση πληροφοριών φακέλου"
 
 msgid "Show Graphics"
-msgstr ""
+msgstr "Εμφάνιση γραφικών"
 
 msgid "Show Horizontal Tabs"
-msgstr ""
+msgstr "Εμφάνιση οριζόντιων καρτελών"
 
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "Εμφάνιση γραμμής μενού"
 
 msgid "Show Message"
-msgstr ""
+msgstr "Εμφάνιση μηνύματος"
 
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "Εμφάνιση μηνύματος ποντικιού"
 
 msgid "Show Move Dialog"
-msgstr ""
+msgstr "Εμφάνιση διαλόγου μετακίνησης"
 
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "Εμφάνιση διαλόγου νέας καρτέλας"
 
 msgid "Show Office"
-msgstr ""
+msgstr "Show Office"
 
 msgid "Show Operations Log"
-msgstr ""
+msgstr "Εμφάνιση αρχείου καταγραφής λειτουργιών"
 
 msgid "Show Options Dialog"
-msgstr ""
+msgstr "Εμφάνιση διαλόγου επιλογών"
 
 msgid "Show Panel"
-msgstr ""
+msgstr "Εμφάνιση πίνακα"
 
 msgid "Show Path"
-msgstr ""
+msgstr "Εμφάνιση διαδρομής"
 
 msgid "Show Plugins"
-msgstr ""
+msgstr "Εμφάνιση προσθηκών"
 
 msgid "Show Progress Bar"
-msgstr ""
+msgstr "Εμφάνιση γραμμής προόδου"
 
 msgid "Show Quick Filter Bar"
-msgstr ""
+msgstr "Εμφάνιση γραμμής γρήγορης φίλτρου"
 
 msgid "Show Rename Dialog"
-msgstr ""
+msgstr "Εμφάνιση διαλόγου Μετονομασίας"
 
 msgid "Show Shortcut Bar"
-msgstr ""
+msgstr "Εμφάνιση γραμμής συντομεύσεων"
 
 msgid "Show Status Bar"
-msgstr ""
+msgstr "Εμφάνιση γραμμής κατάστασης"
 
 msgid "Show String"
-msgstr ""
+msgstr "Εμφάνιση συμβολοσειράς"
 
 msgid "Show System Information"
-msgstr ""
+msgstr "Εμφάνιση πληροφοριών συστήματος"
 
 msgid "Show Tab Bar"
-msgstr ""
+msgstr "Εμφάνιση γραμμής καρτελών"
 
 msgid "Show Tab Options"
-msgstr ""
+msgstr "Εμφάνιση επιλογών καρτέλας"
 
 msgid "Show Tabs"
-msgstr ""
+msgstr "Εμφάνιση καρτελών"
 
 msgid "Show Tabs List"
-msgstr ""
+msgstr "Εμφάνιση λίστας καρτελών"
 
 msgid "Show Tabs Popup"
-msgstr ""
+msgstr "Εμφάνιση αναδυόμενων καρτελών"
 
 msgid "Show Toolbar"
-msgstr ""
+msgstr "Εμφάνιση γραμμής εργαλείων"
 
 msgid "Show Tree Panel"
-msgstr ""
+msgstr "Εμφάνιση πίνακα δέντρου"
 
 msgid "Show Two Drives"
-msgstr ""
+msgstr "Εμφάνιση δύο μονάδων δίσκου"
 
 msgid "Show Vertical Tabs"
-msgstr ""
+msgstr "Εμφάνιση κάθετων καρτελών"
 
 msgid "Show asterisk (*) for locked tabs"
-msgstr ""
+msgstr "Εμφάνιση αστερίσκου (*) για κλειδωμένες καρτέλες"
 
 msgid "Show captions"
-msgstr ""
+msgstr "Εμφάνιση υπότιτλων"
 
 msgid "Show caret"
-msgstr ""
+msgstr "Δείξε καρέ"
 
 msgid "Show changelog"
-msgstr ""
+msgstr "Εμφάνιση αρχείου καταγραφής αλλαγών"
 
 msgid "Show directory history"
-msgstr ""
+msgstr "Εμφάνιση ιστορικού καταλόγου"
 
 msgid "Show directory hotlist"
-msgstr ""
+msgstr "Εμφάνιση λίστας καταλόγου"
 
 msgid "Show drive list"
-msgstr ""
+msgstr "Εμφάνιση λίστας μονάδων δίσκου"
 
 msgid "Show file and directory icons"
-msgstr ""
+msgstr "Εμφάνιση εικονιδίων αρχείου και καταλόγου"
 
 msgid "Show hidden files and folders"
-msgstr ""
+msgstr "Εμφάνιση κρυφών αρχείων και φακέλων"
 
 msgid "Show log window"
-msgstr ""
+msgstr "Εμφάνιση παραθύρου καταγραφής"
 
 msgid "Show only valid environment variables"
-msgstr ""
+msgstr "Εμφάνιση μόνο έγκυρων μεταβλητών περιβάλλοντος"
 
 msgid "Show operations log"
-msgstr ""
+msgstr "Εμφάνιση αρχείου καταγραφής λειτουργιών"
 
 msgid "Show options menu"
-msgstr ""
+msgstr "Εμφάνιση μενού επιλογών"
 
 msgid "Show path in hotlist popup"
-msgstr ""
+msgstr "Εμφάνιση διαδρομής στο αναδυόμενο παράθυρο hotlist"
 
 msgid "Show system info"
-msgstr ""
+msgstr "Εμφάνιση πληροφοριών συστήματος"
 
 msgid "Show tab options"
-msgstr ""
+msgstr "Εμφάνιση επιλογών καρτέλας"
 
 msgid "Show transparency"
-msgstr ""
+msgstr "Δείξτε διαφάνεια"
 
 msgid "Show/Hide &Toolbar"
-msgstr ""
+msgstr "Εμφάνιση/Απόκρυψη &γραμμής εργαλείων"
 
 msgid "Show/Hide Semantic Command"
-msgstr ""
+msgstr "Εμφάνιση/Απόκρυψη Σημασιολογικής Εντολής"
 
 msgid "Show/Hide Toolbar"
-msgstr ""
+msgstr "Εμφάνιση/Απόκρυψη γραμμής εργαλείων"
 
 msgid "ShowCheckBoxes"
-msgstr ""
+msgstr "Εμφάνιση πλαισίων ελέγχου"
 
 msgid "ShowContextMenu"
-msgstr ""
+msgstr "ShowContextMenu"
 
 msgid "ShowCopyDialog"
-msgstr ""
+msgstr "ShowCopyDialog"
 
 msgid "ShowCustomFieldsDialog"
-msgstr ""
+msgstr "ShowCustomFieldsDialog"
 
 msgid "ShowDifferences"
-msgstr ""
+msgstr "ShowDifferences"
 
 msgid "ShowExtendedByPattern"
-msgstr ""
+msgstr "ShowExtendedByPattern"
 
 msgid "ShowExtendedView"
-msgstr ""
+msgstr "ShowExtendedView"
 
 msgid "ShowFilter"
-msgstr ""
+msgstr "ShowFilter"
 
 msgid "ShowFolderInfo"
-msgstr ""
+msgstr "ShowFolderInfo"
 
 msgid "ShowHorizontalTab"
-msgstr ""
+msgstr "Εμφάνιση Οριζόντιας καρτέλας"
 
 msgid "ShowMessage"
-msgstr ""
+msgstr "ShowMessage"
 
 msgid "ShowMouseMessage"
-msgstr ""
+msgstr "ShowMouseMessage"
 
 msgid "ShowMoveDialog"
-msgstr ""
+msgstr "ShowMoveDialog"
 
 msgid "ShowNewTabDialog"
-msgstr ""
+msgstr "ShowNewTabDialog"
 
 msgid "ShowOptions"
-msgstr ""
+msgstr "Εμφάνιση Επιλογών"
 
 msgid "ShowPanel"
-msgstr ""
+msgstr "ShowPanel"
 
 msgid "ShowPath"
-msgstr ""
+msgstr "ShowPath"
 
 msgid "ShowProgressBar"
-msgstr ""
+msgstr "ShowProgressBar"
 
 msgid "ShowRenameDialog"
-msgstr ""
+msgstr "ShowRenameDialog"
 
 msgid "ShowString"
-msgstr ""
+msgstr "ShowString"
 
 msgid "ShowTabBar"
-msgstr ""
+msgstr "ShowTabBar"
 
 msgid "ShowTreePanel"
-msgstr ""
+msgstr "ShowTreePanel"
 
 msgid "ShowVerticalTabs"
-msgstr ""
+msgstr "ΕμφάνισηΚάθετων καρτελών"
 
 msgid "Single Page"
-msgstr ""
+msgstr "Ενιαία Σελίδα"
 
 #: src/atbcmder/ui/main_window.py:1480
 #: src/atbcmder/core/fs_model.py:66
@@ -4788,7 +4804,7 @@ msgid "Size"
 msgstr "Μέγεθος"
 
 msgid "Size range: %d to %d bytes"
-msgstr ""
+msgstr "Εύρος μεγεθών: %d έως %d byte"
 
 #: src/atbcmder/ui/properties_dlg.py:57
 #: src/atbcmder/ui/properties_dlg.py:220
@@ -4796,22 +4812,22 @@ msgid "Size:"
 msgstr "Μέγεθος:"
 
 msgid "Skip"
-msgstr ""
+msgstr "Παράλειψη"
 
 msgid "Skip All"
-msgstr ""
+msgstr "Παράλειψη όλων"
 
 msgid "Sort By..."
-msgstr ""
+msgstr "Ταξινόμηση κατά..."
 
 msgid "Sort Descending"
-msgstr ""
+msgstr "Ταξινόμηση Φθίνουσα"
 
 msgid "Sort Directory Hotlist"
-msgstr ""
+msgstr "Ταξινόμηση Hotlist καταλόγου"
 
 msgid "Sort Folders First"
-msgstr ""
+msgstr "Ταξινόμηση φακέλων πρώτα"
 
 #: src/atbcmder/ui/main_window.py:1470
 #: src/atbcmder/ui/options/page_hotkeys.py:363
@@ -4839,55 +4855,55 @@ msgid "Sort by &Size"
 msgstr "Ταξινόμηση κατά Μέγεθος"
 
 msgid "Sort by Attributes"
-msgstr ""
+msgstr "Ταξινόμηση κατά Ιδιότητες"
 
 msgid "Sort by Content"
-msgstr ""
+msgstr "Ταξινόμηση κατά Περιεχόμενο"
 
 msgid "Sort by Date"
-msgstr ""
+msgstr "Ταξινόμηση κατά Ημερομηνία"
 
 msgid "Sort by Default"
-msgstr ""
+msgstr "Ταξινόμηση κατά προεπιλογή"
 
 msgid "Sort by Extension"
-msgstr ""
+msgstr "Ταξινόμηση κατά επέκταση"
 
 msgid "Sort by Name"
-msgstr ""
+msgstr "Ταξινόμηση κατά Όνομα"
 
 msgid "Sort by Size"
-msgstr ""
+msgstr "Ταξινόμηση κατά Μέγεθος"
 
 msgid "Sort by attributes"
-msgstr ""
+msgstr "Ταξινόμηση κατά χαρακτηριστικά"
 
 msgid "Sort by content"
-msgstr ""
+msgstr "Ταξινόμηση κατά περιεχόμενο"
 
 msgid "Sort by date"
-msgstr ""
+msgstr "Ταξινόμηση κατά ημερομηνία"
 
 msgid "Sort by extension"
-msgstr ""
+msgstr "Ταξινόμηση κατά επέκταση"
 
 msgid "Sort by name"
-msgstr ""
+msgstr "Ταξινόμηση κατά όνομα"
 
 msgid "Sort by size"
-msgstr ""
+msgstr "Ταξινόμηση κατά μέγεθος"
 
 msgid "Sort descending"
-msgstr ""
+msgstr "Ταξινόμηση φθίνουσα"
 
 msgid "SortBy"
-msgstr ""
+msgstr "Ταξινόμηση κατά"
 
 msgid "SortByByDefault"
-msgstr ""
+msgstr "SortByByDefault"
 
 msgid "Sorted"
-msgstr ""
+msgstr "Ταξινομημένο"
 
 #: src/atbcmder/ui/options/page_fileview.py:111
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4895,65 +4911,65 @@ msgid "Sorting"
 msgstr "Ταξινόμηση"
 
 msgid "Sorting applied"
-msgstr ""
+msgstr "Εφαρμόστηκε ταξινόμηση"
 
 msgid "Source code"
-msgstr ""
+msgstr "Πηγαίος κώδικας"
 
 msgid "Special sorting"
-msgstr ""
+msgstr "Ειδική διαλογή"
 
 msgid "Speed: %s/s"
-msgstr ""
+msgstr "Ταχύτητα: %s/s"
 
 msgid "Speed: --"
-msgstr ""
+msgstr "Ταχύτητα: --"
 
 msgid "Speed: N/A"
-msgstr ""
+msgstr "Ταχύτητα: N/A"
 
 #: src/atbcmder/ui/main_window.py:800
 msgid "Spl&it File..."
 msgstr "Διαμερισμός Αρχείου..."
 
 msgid "Split / Combine Files"
-msgstr ""
+msgstr "Διαχωρισμός / Συνδυασμός Αρχείων"
 
 msgid "Split File"
-msgstr ""
+msgstr "Διαίρεση αρχείου"
 
 msgid "Split Settings"
-msgstr ""
+msgstr "Διαχωρισμός ρυθμίσεων"
 
 msgid "Split file"
-msgstr ""
+msgstr "Διαίρεση αρχείου"
 
 msgid "Split to Files"
-msgstr ""
+msgstr "Διαίρεση σε Αρχεία"
 
 msgid "SplitToFiles"
-msgstr ""
+msgstr "SplitToFiles"
 
 msgid "Splitting file..."
-msgstr ""
+msgstr "Διαίρεση αρχείου..."
 
 msgid "Spotlight Search"
-msgstr ""
+msgstr "Αναζήτηση στο επίκεντρο"
 
 msgid "Spotlight Search – %d result(s)"
-msgstr ""
+msgstr "Αναζήτηση Spotlight – %d αποτέλεσμα(α)"
 
 msgid "Spotlight Search..."
-msgstr ""
+msgstr "Αναζήτηση στο επίκεντρο..."
 
 msgid "Spotlight search (seconds):"
-msgstr ""
+msgstr "Αναζήτηση στο επίκεντρο (δευτερόλεπτα):"
 
 msgid "Spotlight search is only available on macOS."
-msgstr ""
+msgstr "Η αναζήτηση Spotlight είναι διαθέσιμη μόνο στο macOS."
 
 msgid "Spreadsheets"
-msgstr ""
+msgstr "Υπολογιστικά φύλλα"
 
 #: src/atbcmder/ui/archive_dlg.py:301
 #: src/atbcmder/ui/archive_dlg.py:476
@@ -4965,13 +4981,13 @@ msgid "Start"
 msgstr "Εκκίνηση"
 
 msgid "Start At:"
-msgstr ""
+msgstr "Έναρξη στο:"
 
 msgid "Start Rename"
-msgstr ""
+msgstr "Έναρξη Μετονομασία"
 
 msgid "Start Search"
-msgstr ""
+msgstr "Ξεκινήστε την Αναζήτηση"
 
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
@@ -4981,62 +4997,62 @@ msgid "Status"
 msgstr "Κατάσταση"
 
 msgid "Step:"
-msgstr ""
+msgstr "Βήμα:"
 
 msgid "Stop"
-msgstr ""
+msgstr "Σταμάτα"
 
 msgid "Stop Copy Operation"
-msgstr ""
+msgstr "Διακοπή λειτουργίας αντιγραφής"
 
 msgid "StopCopy"
-msgstr ""
+msgstr "StopCopy"
 
 msgid "Store"
-msgstr ""
+msgstr "Κατάστημα"
 
 msgid "Stretch Image"
-msgstr ""
+msgstr "Τεντώστε την εικόνα"
 
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Stretch Only Large"
 
 msgid "Stretch images"
-msgstr ""
+msgstr "Τεντώστε τις εικόνες"
 
 msgid "Stretch only large images"
-msgstr ""
+msgstr "Επεκτείνετε μόνο μεγάλες εικόνες"
 
 msgid "StringToFile"
-msgstr ""
+msgstr "StringToFile"
 
 msgid "Success"
-msgstr ""
+msgstr "Επιτυχία"
 
 msgid "Successfully combined parts."
-msgstr ""
+msgstr "Επιτυχής συνδυασμός εξαρτημάτων."
 
 msgid "Successfully created archive: %s"
-msgstr ""
+msgstr "Το αρχείο δημιουργήθηκε με επιτυχία: %s"
 
 msgid "Successfully renamed %d file."
-msgstr ""
+msgstr "Μετονομάστηκε με επιτυχία %d αρχείο."
 
 msgid "Successfully split into %d parts."
-msgstr ""
+msgstr "Επιτυχής διαχωρισμός σε %d μέρη."
 
 #: src/atbcmder/ui/main_window.py:975
 msgid "Swap &Panels"
 msgstr "Εναλλαγή Πάνελ"
 
 msgid "Swap Focus Between Panels"
-msgstr ""
+msgstr "Εναλλαγή εστίασης μεταξύ των πάνελ"
 
 msgid "Swap focus between panels"
-msgstr ""
+msgstr "Εναλλάξτε την εστίαση μεταξύ των πάνελ"
 
 msgid "Swap focus between panels (alias)"
-msgstr ""
+msgstr "Εναλλαγή εστίασης μεταξύ των πλαισίων (ψευδώνυμο)"
 
 #: src/atbcmder/ui/main_window.py:1179
 msgid "Switch to &Previous Tab"
@@ -5047,36 +5063,36 @@ msgid "Switch to Nex&t Tab"
 msgstr "Μετάβαση στην Επόμενη Καρτέλα"
 
 msgid "Switch to Next View Mode"
-msgstr ""
+msgstr "Μετάβαση στη λειτουργία επόμενης προβολής"
 
 msgid "Switch to Other Panel"
-msgstr ""
+msgstr "Μετάβαση σε άλλο πίνακα"
 
 msgid "Switch to Previous View Mode"
-msgstr ""
+msgstr "Μετάβαση στη Λειτουργία Προηγούμενης Προβολής"
 
 #: src/atbcmder/ui/main_window.py:2595
 msgid "Symbolic Link"
 msgstr "Συμβολoδεσμός"
 
 msgid "Symbolic links"
-msgstr ""
+msgstr "Συμβολικοί σύνδεσμοι"
 
 #: src/atbcmder/ui/main_window.py:963
 msgid "Syn&chronize dirs..."
 msgstr "Συγχρονισμός καταλόγων..."
 
 msgid "Sync dirs format:"
-msgstr ""
+msgstr "Συγχρονισμός μορφής dir:"
 
 msgid "Sync target dir with source"
-msgstr ""
+msgstr "Συγχρονισμός σκηνοθεσίας στόχου με την πηγή"
 
 msgid "SyncDirList"
-msgstr ""
+msgstr "SyncDirList"
 
 msgid "SyncWithExternal"
-msgstr ""
+msgstr "SyncWithExternal"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:309
 #: src/atbcmder/ui/sync_dirs_dlg.py:452
@@ -5089,75 +5105,75 @@ msgid "Synchronize Directories"
 msgstr "Συγχρονισμός Καταλόγων"
 
 msgid "Synchronize Directory List"
-msgstr ""
+msgstr "Συγχρονισμός λίστας καταλόγου"
 
 msgid "Synchronize Settings"
-msgstr ""
+msgstr "Συγχρονισμός ρυθμίσεων"
 
 msgid "Synchronize Slave Directory"
-msgstr ""
+msgstr "Συγχρονισμός καταλόγου Slave"
 
 msgid "Synchronize directories"
-msgstr ""
+msgstr "Συγχρονισμός καταλόγων"
 
 msgid "Synchronize with External Tool"
-msgstr ""
+msgstr "Συγχρονισμός με Εξωτερικό Εργαλείο"
 
 msgid "Synchronized %d %s successfully."
-msgstr ""
+msgstr "%d %s συγχρονίστηκε με επιτυχία."
 
 msgid "Synchronizing: %s"
-msgstr ""
+msgstr "Συγχρονισμός: %s"
 
 msgid "System Benchmark"
-msgstr ""
+msgstr "Σημείο αναφοράς συστήματος"
 
 msgid "System Language"
-msgstr ""
+msgstr "Γλώσσα συστήματος"
 
 msgid "Tab Appearance"
-msgstr ""
+msgstr "Καρτέλα Εμφάνιση"
 
 msgid "Tab Behavior"
-msgstr ""
+msgstr "Καρτέλα Συμπεριφορά"
 
 msgid "Tab Files (*.json)"
 msgstr "Αρχεία καρτελών (*.json)"
 
 msgid "Tab position:"
-msgstr ""
+msgstr "Θέση καρτέλας:"
 
 msgid "Tab size:"
-msgstr ""
+msgstr "Μέγεθος καρτέλας:"
 
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
 msgstr "Φάρδος Tab:"
 
 msgid "TabsList"
-msgstr ""
+msgstr "Λίστα καρτελών"
 
 msgid "TabsPopup"
-msgstr ""
+msgstr "TabsPopup"
 
 msgid "Tag"
-msgstr ""
+msgstr "Ετικέτα"
 
 msgid "Tag Expand"
-msgstr ""
+msgstr "Ανάπτυξη ετικέτας"
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
 msgstr "Στόχος = Πηγή"
 
 msgid "Target = source directory"
-msgstr ""
+msgstr "Στόχος = κατάλογος πηγής"
 
 msgid "Terminal configuration"
-msgstr ""
+msgstr "Διαμόρφωση τερματικού"
 
 msgid "Terminal:"
-msgstr ""
+msgstr "Τερματικό:"
 
 #: src/atbcmder/ui/network_connection_dialog.py:165
 #: src/atbcmder/ui/network_connection_dialog.py:167
@@ -5169,34 +5185,34 @@ msgid "Test Archive"
 msgstr "Δοκιμή αρχείου"
 
 msgid "Test Connection"
-msgstr ""
+msgstr "Δοκιμή σύνδεσης"
 
 msgid "Test Current Selection"
-msgstr ""
+msgstr "Δοκιμή τρέχουσας επιλογής"
 
 msgid "Test Model API"
-msgstr ""
+msgstr "Test Model API"
 
 msgid "Test Result"
-msgstr ""
+msgstr "Αποτέλεσμα δοκιμής"
 
 msgid "Testing Model API..."
-msgstr ""
+msgstr "Δοκιμή μοντέλου API..."
 
 msgid "Testing..."
-msgstr ""
+msgstr "Δοκιμή..."
 
 msgid "Testing…"
-msgstr ""
+msgstr "Δοκιμή…"
 
 msgid "Text '%s' not found."
-msgstr ""
+msgstr "Το κείμενο '%s' δεν βρέθηκε."
 
 msgid "Text Files"
-msgstr ""
+msgstr "Αρχεία κειμένου"
 
 msgid "Text Files (*.txt)"
-msgstr ""
+msgstr "Αρχεία κειμένου (*.txt)"
 
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*)"
@@ -5213,20 +5229,25 @@ msgid ""
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
 " permanently delete this item?"
 msgstr ""
+"Ο τόμος δεν έχει κάδο απορριμμάτων (κάδος ανακύκλωσης).\n\nΤο \""
+"%s\" θα διαγραφεί οριστικά και δεν μπορεί να ανακτηθεί.\n\nΘέλετ"
+"ε να διαγράψετε οριστικά αυτό το στοιχείο;"
 
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr ""
+"Υπάρχουν %d λειτουργίες αρχείου ακόμη σε εξέλιξη.\n\nΕίστε βέβαι"
+"οι ότι θέλετε να διακόψετε και να βγείτε;"
 
 msgid "Thumbnails View Mode"
-msgstr ""
+msgstr "Λειτουργία προβολής μικρογραφιών"
 
 msgid "Thumbnails view"
-msgstr ""
+msgstr "Προβολή μικρογραφιών"
 
 msgid "Timeouts"
-msgstr ""
+msgstr "Τάιμ άουτ"
 
 #: src/atbcmder/ui/copy_dialog.py:84
 #: src/atbcmder/ui/copy_dialog.py:369
@@ -5234,102 +5255,102 @@ msgid "To:"
 msgstr "Σε:"
 
 msgid "Toggle Between Panels"
-msgstr ""
+msgstr "Εναλλαγή μεταξύ των πινάκων"
 
 msgid "Toggle Button Bar Visibility"
-msgstr ""
+msgstr "Ορατότητα γραμμής κουμπιού εναλλαγής"
 
 msgid "Toggle File Selection"
-msgstr ""
+msgstr "Εναλλαγή επιλογής αρχείου"
 
 msgid "Toggle Flat View Mode"
-msgstr ""
+msgstr "Εναλλαγή λειτουργίας επίπεδης προβολής"
 
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "Εναλλαγή πλήρους οθόνης"
 
 msgid "Toggle Fullscreen Console"
-msgstr ""
+msgstr "Εναλλαγή Κονσόλας πλήρους οθόνης"
 
 msgid "Toggle Hidden Files"
-msgstr ""
+msgstr "Εναλλαγή κρυφών αρχείων"
 
 msgid "Toggle Numlock"
-msgstr ""
+msgstr "Εναλλαγή Numlock"
 
 msgid "Toggle Quick View Panel"
-msgstr ""
+msgstr "Εναλλαγή του πίνακα γρήγορης προβολής"
 
 msgid "Toggle Show/Hide Files"
-msgstr ""
+msgstr "Εναλλαγή Εμφάνιση/Απόκρυψη αρχείων"
 
 msgid "Toggle System Files"
-msgstr ""
+msgstr "Εναλλαγή αρχείων συστήματος"
 
 msgid "Toggle between panels"
-msgstr ""
+msgstr "Εναλλαγή μεταξύ των πινάκων"
 
 #: src/atbcmder/ui/quick_search_overlay.py:39
 msgid "Toggle between search or filter"
 msgstr "Εναλλαγή μεταξύ αναζήτησης και φίλτρου"
 
 msgid "Toggle buttons"
-msgstr ""
+msgstr "Κουμπιά εναλλαγής"
 
 msgid "Toggle case-sensitive sort"
-msgstr ""
+msgstr "Εναλλαγή ταξινόμησης με διάκριση πεζών-κεφαλαίων"
 
 msgid "Toggle command line"
-msgstr ""
+msgstr "Εναλλαγή γραμμής εντολών"
 
 msgid "Toggle directory tree"
-msgstr ""
+msgstr "Εναλλαγή δέντρου καταλόγου"
 
 msgid "Toggle drive buttons"
-msgstr ""
+msgstr "Εναλλαγή κουμπιών μονάδας δίσκου"
 
 msgid "Toggle full screen"
-msgstr ""
+msgstr "Εναλλαγή πλήρους οθόνης"
 
 msgid "Toggle hidden files"
-msgstr ""
+msgstr "Εναλλαγή κρυφών αρχείων"
 
 msgid "Toggle mark all"
-msgstr ""
+msgstr "Εναλλαγή επισήμανσης όλων"
 
 msgid "Toggle menu bar"
-msgstr ""
+msgstr "Εναλλαγή γραμμής μενού"
 
 msgid "Toggle quick filter panel"
-msgstr ""
+msgstr "Εναλλαγή του πίνακα γρήγορου φίλτρου"
 
 msgid "Toggle status bar"
-msgstr ""
+msgstr "Εναλλαγή γραμμής κατάστασης"
 
 msgid "Toggle system files"
-msgstr ""
+msgstr "Εναλλαγή αρχείων συστήματος"
 
 msgid "Toggle tabs bar"
-msgstr ""
+msgstr "Εναλλαγή γραμμής καρτελών"
 
 msgid "ToggleHidden"
-msgstr ""
+msgstr "ToggleHidden"
 
 msgid "ToggleShowHide"
-msgstr ""
+msgstr "ToggleShowHide"
 
 msgid "ToolBar"
-msgstr ""
+msgstr "Γραμμή εργαλείων"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
 msgstr "Γραμμή εργαλείων"
 
 msgid "Toolbar customization"
-msgstr ""
+msgstr "Προσαρμογή γραμμής εργαλείων"
 
 msgid "ToolbarRestoreDefault"
-msgstr ""
+msgstr "ToolbarRestoreDefault"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -5338,37 +5359,37 @@ msgid "Tools"
 msgstr "Εργαλεία"
 
 msgid "Tooltip:"
-msgstr ""
+msgstr "Επεξήγηση εργαλείου:"
 
 msgid "Top"
-msgstr ""
+msgstr "Κορυφή"
 
 msgid "Total size: %d bytes"
-msgstr ""
+msgstr "Συνολικό μέγεθος: %d byte"
 
 msgid "Transfer Left"
-msgstr ""
+msgstr "Μεταφορά Αριστερά"
 
 msgid "Transfer Right"
-msgstr ""
+msgstr "Δικαίωμα Μεταβίβασης"
 
 msgid "Translate"
-msgstr ""
+msgstr "Μετάφραση"
 
 msgid "Translate Application"
-msgstr ""
+msgstr "Εφαρμογή Μετάφρασης"
 
 msgid "Trash Unavailable"
-msgstr ""
+msgstr "Ο Κάδος δεν είναι διαθέσιμος"
 
 msgid "Tree View (Both Panels)"
-msgstr ""
+msgstr "Προβολή δέντρου (και τα δύο πλαίσια)"
 
 msgid "Tree View (Replace)"
-msgstr ""
+msgstr "Προβολή δέντρου (Αντικατάσταση)"
 
 msgid "Tree View (Split)"
-msgstr ""
+msgstr "Προβολή δέντρου (Split)"
 
 #: src/atbcmder/ui/main_window.py:3861
 msgid "Tree View Menu Colors"
@@ -5378,10 +5399,10 @@ msgid "Tree View Menus"
 msgstr "Μενού προβολής δέντρου"
 
 msgid "Tree View Mode"
-msgstr ""
+msgstr "Λειτουργία προβολής δέντρου"
 
 msgid "Tree view"
-msgstr ""
+msgstr "Θέα δέντρου"
 
 msgid "Tree view menu color configuration is not yet available."
 msgstr ""
@@ -5392,10 +5413,10 @@ msgid "Tree view menu configuration is not yet available."
 msgstr "Η διαμόρφωση μενού προβολής δέντρου δεν είναι ακόμα διαθέσιμη."
 
 msgid "TreeList refresh"
-msgstr ""
+msgstr "Ανανέωση TreeList"
 
 msgid "Two drives view"
-msgstr ""
+msgstr "Άποψη δύο δίσκων"
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5403,58 +5424,58 @@ msgid "Type"
 msgstr "Τύπος"
 
 msgid "UI SetFont"
-msgstr ""
+msgstr "UI SetFont"
 
 msgid "UI SetFont defaults"
-msgstr ""
+msgstr "Προεπιλογές UI SetFont"
 
 msgid "UPPERCASE"
-msgstr ""
+msgstr "ΚΕΦΑΛΑΙΟ"
 
 msgid "Undo Last Action"
-msgstr ""
+msgstr "Αναίρεση τελευταίας ενέργειας"
 
 msgid "Undo Last Selection"
-msgstr ""
+msgstr "Αναίρεση τελευταίας επιλογής"
 
 msgid "UndoSelection"
-msgstr ""
+msgstr "Αναίρεση επιλογής"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Άγνωστο"
 
 msgid "Unknown Album"
-msgstr ""
+msgstr "Άγνωστο άλμπουμ"
 
 msgid "Unknown Artist"
-msgstr ""
+msgstr "Άγνωστος καλλιτέχνης"
 
 msgid "Unknown Title"
-msgstr ""
+msgstr "Άγνωστος τίτλος"
 
 msgid "Unmark Current Extension"
-msgstr ""
+msgstr "Καταργήστε την επισήμανση της τρέχουσας επέκτασης"
 
 msgid "Unmark all files"
-msgstr ""
+msgstr "Καταργήστε την επισήμανση όλων των αρχείων"
 
 msgid "Unmark all with same extension"
-msgstr ""
+msgstr "Καταργήστε την επισήμανση όλων με την ίδια επέκταση"
 
 msgid "Unmark all with same name"
-msgstr ""
+msgstr "Καταργήστε την επισήμανση όλων με το ίδιο όνομα"
 
 msgid "Unmark group"
-msgstr ""
+msgstr "Κατάργηση επισήμανσης ομάδας"
 
 msgid "Unmark group by pattern"
-msgstr ""
+msgstr "Καταργήστε την επισήμανση της ομάδας κατά μοτίβο"
 
 msgid "UnmarkEverything"
-msgstr ""
+msgstr "Ξεμαρκάρετε τα πάντα"
 
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Μη αποθηκευμένες αλλαγές"
 
 msgid "Unselect All with Same &Name"
 msgstr "Αποεπιλογή όλων με το ίδιο ό&νομα"
@@ -5463,61 +5484,61 @@ msgid "Unselect All with Same Name and E&xtension"
 msgstr "Αποεπιλογή όλων με το ίδιο όνομα και &επέκταση"
 
 msgid "Updated files position:"
-msgstr ""
+msgstr "Ενημερωμένη θέση αρχείων:"
 
 msgid "Upload Files"
-msgstr ""
+msgstr "Μεταφόρτωση Αρχείων"
 
 msgid "UploadFiles"
-msgstr ""
+msgstr "Μεταφόρτωση Αρχείων"
 
 msgid "Use Regular Expressions (Regex)"
-msgstr ""
+msgstr "Χρήση κανονικών εκφράσεων (Regex)"
 
 msgid "Use System Trash when deleting"
-msgstr ""
+msgstr "Χρησιμοποιήστε το System Trash κατά τη διαγραφή"
 
 msgid "Use configuration path"
-msgstr ""
+msgstr "Χρησιμοποιήστε τη διαδρομή διαμόρφωσης"
 
 msgid "Use external editor"
-msgstr ""
+msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα επεξεργασίας"
 
 msgid "Use external viewer"
-msgstr ""
+msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα προβολής"
 
 msgid "Username:"
-msgstr ""
+msgstr "Όνομα χρήστη:"
 
 msgid "VFS plugin installation is not yet implemented."
 msgstr "Η εγκατάσταση πρόσθετου VFS δεν έχει υλοποιηθεί ακόμα."
 
 msgid "Validation"
-msgstr ""
+msgstr "Επικύρωση"
 
 msgid "Verification complete: %d passed, %d failed."
-msgstr ""
+msgstr "Η επαλήθευση ολοκληρώθηκε: %d πέρασε, %d απέτυχε."
 
 msgid "Verify Checksums"
-msgstr ""
+msgstr "Επαληθεύστε τα αθροίσματα ελέγχου"
 
 msgid "Verify File"
-msgstr ""
+msgstr "Επαλήθευση αρχείου"
 
 msgid "Verify after copy"
-msgstr ""
+msgstr "Επαλήθευση μετά την αντιγραφή"
 
 msgid "Verify algorithm:"
-msgstr ""
+msgstr "Επαλήθευση αλγόριθμου:"
 
 msgid "Verify checksum"
-msgstr ""
+msgstr "Επαληθεύστε το άθροισμα ελέγχου"
 
 msgid "Version: 1.0.0 (Beta)"
-msgstr ""
+msgstr "Έκδοση: 1.0.0 (Beta)"
 
 msgid "Video"
-msgstr ""
+msgstr "Βίντεο"
 
 #: src/atbcmder/ui/main_window.py:708
 #: src/atbcmder/ui/options/page_hotkeys.py:411
@@ -5525,156 +5546,159 @@ msgid "View"
 msgstr "Προβολή"
 
 msgid "View - %s"
-msgstr ""
+msgstr "Προβολή - %s"
 
 msgid "View All Images"
-msgstr ""
+msgstr "Προβολή όλων των εικόνων"
 
 msgid "View Archive"
-msgstr ""
+msgstr "Προβολή αρχείου"
 
 msgid "View Changelog"
-msgstr ""
+msgstr "Προβολή καταγραφής αλλαγών"
 
 msgid "View File"
-msgstr ""
+msgstr "Προβολή αρχείου"
 
 msgid "View File Details"
-msgstr ""
+msgstr "Προβολή λεπτομερειών αρχείου"
 
 msgid "View History Next"
-msgstr ""
+msgstr "Προβολή ιστορικού στη συνέχεια"
 
 msgid "View History Previous"
-msgstr ""
+msgstr "Προβολή Ιστορικού Προηγούμενου"
 
 msgid "View Operations Log"
-msgstr ""
+msgstr "Προβολή αρχείου καταγραφής λειτουργιών"
 
 msgid "View Operations Panel"
-msgstr ""
+msgstr "Προβολή Πίνακα Λειτουργιών"
 
 msgid "View Runtime Properties"
-msgstr ""
+msgstr "Προβολή Ιδιοτήτων χρόνου εκτέλεσης"
 
 msgid "View as archive"
-msgstr ""
+msgstr "Προβολή ως αρχείο"
 
 msgid "View file"
-msgstr ""
+msgstr "Προβολή αρχείου"
 
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Προβολή περιεχομένων αρχείου καταγραφής"
 
 msgid "ViewAllImages"
-msgstr ""
+msgstr "Προβολή όλων των εικόνων"
 
 msgid "ViewFileDetails"
-msgstr ""
+msgstr "ViewFileDetails"
 
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
 msgstr "Προβολέας"
 
 msgid "Viewer configuration"
-msgstr ""
+msgstr "Διαμόρφωση προβολής"
 
 msgid "Virtual Filesystems"
 msgstr "Εικονικά συστήματα αρχείων (VFS)"
 
 msgid "Visible items"
-msgstr ""
+msgstr "Ορατά αντικείμενα"
 
 msgid "Visit Homepage"
-msgstr ""
+msgstr "Επισκεφτείτε την αρχική σελίδα"
 
 msgid "Visit homepage"
-msgstr ""
+msgstr "Επισκεφτείτε την αρχική σελίδα"
 
 msgid "WCX Plugin Configuration"
-msgstr ""
+msgstr "WCX Plugin Configuration"
 
 msgid "WCX config view mode:"
-msgstr ""
+msgstr "Λειτουργία προβολής διαμόρφωσης WCX:"
 
 msgid "WCX plugin config"
-msgstr ""
+msgstr "Ρύθμιση προσθήκης WCX"
 
 msgid "WDX Plugin Configuration"
-msgstr ""
+msgstr "Διαμόρφωση πρόσθετου WDX"
 
 msgid "WDX plugin config"
-msgstr ""
+msgstr "Ρύθμιση προσθήκης WDX"
 
 msgid "WFX Plugin Configuration"
-msgstr ""
+msgstr "Διαμόρφωση πρόσθετου WFX"
 
 msgid "WFX plugin config"
-msgstr ""
+msgstr "Ρύθμιση προσθήκης WFX"
 
 msgid "WLX Plugin Configuration"
-msgstr ""
+msgstr "Διαμόρφωση πρόσθετου WLX"
 
 msgid "WLX plugin config"
-msgstr ""
+msgstr "Ρύθμιση προσθήκης WLX"
 
 msgid "Wait time before open:"
-msgstr ""
+msgstr "Χρόνος αναμονής πριν ανοίξει:"
 
 msgid "Wave"
-msgstr ""
+msgstr "Κύμα"
 
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
-msgstr ""
+msgstr "Τι θα ήθελες να κάνεις;"
 
 msgid "When &directory exists:"
-msgstr ""
+msgstr "Όταν υπάρχει &κατάλογος:"
 
 msgid "When cannot set &property:"
-msgstr ""
+msgstr "Πότε δεν είναι δυνατή η ρύθμιση &ιδιότητας:"
 
 msgid "When cannot set property:"
-msgstr ""
+msgstr "Πότε δεν μπορεί να οριστεί η ιδιότητα:"
 
 msgid "When directory exists:"
-msgstr ""
+msgstr "Όταν υπάρχει κατάλογος:"
 
 msgid "When f&ile exists:"
-msgstr ""
+msgstr "Όταν υπάρχει f&ile:"
 
 msgid "When file exists:"
-msgstr ""
+msgstr "Όταν υπάρχει αρχείο:"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "
 "the file panel to set fixed widths; they are saved automatically"
 "."
 msgstr ""
+"Όταν δεν είναι επιλεγμένο, τα πλάτη των στηλών είναι σταθερά. Σύ"
+"ρετε τα περιγράμματα στηλών στον πίνακα αρχείων για να ορίσετε σ"
+"ταθερά πλάτη. αποθηκεύονται αυτόματα."
 
 msgid "Where to add new entries:"
-msgstr ""
+msgstr "Πού μπορείτε να προσθέσετε νέες καταχωρήσεις:"
 
 msgid "Window position saved"
 msgstr "Η θέση του παραθύρου αποθηκεύτηκε"
 
 msgid "Wipe Progress"
-msgstr ""
+msgstr "Σκουπίστε την πρόοδο"
 
 msgid "Word wrap"
-msgstr ""
+msgstr "Αναδίπλωση λέξεων"
 
 msgid "Would you like to overwrite it?"
-msgstr ""
+msgstr "Θα θέλατε να το αντικαταστήσετε;"
 
 msgid "Wrap Text"
-msgstr ""
+msgstr "Αναδίπλωση κειμένου"
 
 msgid "Wrap text"
-msgstr ""
+msgstr "Αναδίπλωση κειμένου"
 
 #: src/atbcmder/ui/properties_dlg.py:87
 #: src/atbcmder/ui/properties_dlg.py:98
@@ -5686,115 +5710,123 @@ msgid "Write"
 msgstr "Εγγραφή"
 
 msgid "Write String to File"
-msgstr ""
+msgstr "Γράψτε τη συμβολοσειρά σε αρχείο"
 
 msgid "XML Files (*.xml);;All Files (*)"
-msgstr ""
+msgstr "Αρχεία XML (*.xml);;Όλα τα αρχεία (*)"
 
 msgid "You have unsaved changes. Do you want to save them before closing?"
 msgstr ""
+"Έχετε μη αποθηκευμένες αλλαγές. Θέλετε να τα αποθηκεύσετε πριν κ"
+"λείσετε;"
 
 msgid "Your system language (%s) is not supported — displaying in English"
 msgstr ""
+"Η γλώσσα του συστήματός σας (%s) δεν υποστηρίζεται — εμφανίζεται"
+" στα Αγγλικά"
 
 msgid "Zoom (Control + Mouse Wheel)"
-msgstr ""
+msgstr "Ζουμ (Έλεγχος + Τροχός ποντικιού)"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Μεγέθυνση"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Σμίκρυνση"
 
 msgid "ZoomIn"
-msgstr ""
+msgstr "ZoomIn"
 
 msgid "ZoomOut"
-msgstr ""
+msgstr "Σμίκρυνση"
 
 msgid "ZoomReset"
-msgstr ""
+msgstr "Επαναφορά ζουμ"
 
 msgid "[E]=Extension, [C]=Counter"
-msgstr ""
+msgstr "[E]=Επέκταση, [C]=Μετρητής"
 
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
 ", [h][m][s]=Time"
 msgstr ""
+"[N]=Όνομα, [N1-5]=Χάρτες 1-5, [E]=Έξοδος, [C]=Μετρητής, [Y][M][D"
+"]=Ημερομηνία, [h][m][s]=Ώρα"
 
 msgid "[Semantic] %s $"
-msgstr ""
+msgstr "[Σημασιολογική] %s $"
 
 msgid "bzip2 path:"
-msgstr ""
+msgstr "Διαδρομή bzip2:"
 
 msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr ""
+msgstr "π.χ. *.txt; *.py (διαχωρίζεται το ερωτηματικό)"
 
 msgid "file"
-msgstr ""
+msgstr "αρχείο"
 
 msgid "gzip path:"
-msgstr ""
+msgstr "διαδρομή gzip:"
 
 msgid "hostname or IP"
-msgstr ""
+msgstr "όνομα κεντρικού υπολογιστή ή IP"
 
 msgid "item"
-msgstr ""
+msgstr "αντικείμενο"
 
 msgid "local rules"
-msgstr ""
+msgstr "τοπικούς κανόνες"
 
 msgid "lowercase"
-msgstr ""
+msgstr "πεζά"
 
 msgid "password (not stored unless 'Remember' is checked)"
 msgstr ""
+"κωδικός πρόσβασης (δεν αποθηκεύεται εκτός αν έχει επιλεγεί το \""
+"Απομνημόνευση\")"
 
 msgid "tar path:"
-msgstr ""
+msgstr "διαδρομή πίσσας:"
 
 msgid "username"
-msgstr ""
+msgstr "όνομα χρήστη"
 
 msgid "xz path:"
-msgstr ""
+msgstr "Διαδρομή xz:"
 
 msgid "zip path:"
-msgstr ""
+msgstr "διαδρομή zip:"
 
 msgid "… and %d more"
-msgstr ""
+msgstr "… και %d ακόμη"
 
 msgid "← Prev"
 msgstr "← Προηγούμενο"
 
 msgid "⏪ 10s"
-msgstr ""
+msgstr "⏪ 10 δευτ"
 
 msgid "⏪ Prev 1MB"
-msgstr ""
+msgstr "⏪ Προηγούμενο 1MB"
 
 msgid "➕ New"
-msgstr ""
+msgstr "➕ Νέο"
 
 msgid "⧉ Duplicate"
-msgstr ""
+msgstr "⧉ Διπλότυπο"
 
 msgid "🎵 Audio Playing"
-msgstr ""
+msgstr "🎵 Αναπαραγωγή ήχου"
 
 msgid "💾 Save"
-msgstr ""
+msgstr "💾 Αποθήκευση"
 
 msgid "🔍 Test Connection"
-msgstr ""
+msgstr "🔍 Δοκιμή σύνδεσης"
 
 msgid "🔗 Connect"
-msgstr ""
+msgstr "🔗 Σύνδεση"
 
 msgid "🗑 Delete"
-msgstr ""
+msgstr "🗑 Διαγραφή"
 

@@ -190,7 +190,7 @@ msgid "<b>Source:</b> %s<br>"
 msgstr "<b>Forrás:</b> %s<br>"
 
 msgid "A connection named '%s' already exists.\nUse a different label."
-msgstr ""
+msgstr "A „%s” nevű kapcsolat már létezik.\nHasználjon másik címkét."
 
 msgid "A dual-pane file manager for macOS."
 msgstr "Kétpaneles fájlkezelő macOS-hez."
@@ -217,43 +217,43 @@ msgid "ATBCmder"
 msgstr "ATBCmder"
 
 msgid "About"
-msgstr ""
+msgstr "Körülbelül"
 
 msgid "About ATBCmder"
 msgstr "Névjegy: ATBCmder"
 
 msgid "Absolute"
-msgstr ""
+msgstr "Abszolút"
 
 msgid "Activate Tab By Index 1"
-msgstr ""
+msgstr "Tabulátor aktiválása index szerint 1"
 
 msgid "Activate Tab By Index 2"
-msgstr ""
+msgstr "Tabulátor aktiválása index szerint 2"
 
 msgid "Activate Tab By Index 3"
-msgstr ""
+msgstr "Tabulátor aktiválása index szerint 3"
 
 msgid "Activate Tab By Index 4"
-msgstr ""
+msgstr "Tabulátor aktiválása index szerint 4"
 
 msgid "Activate Tab By Index 5"
-msgstr ""
+msgstr "Tabulátor aktiválása index szerint 5"
 
 msgid "Activate Tab By Index 6"
-msgstr ""
+msgstr "Tabulátor aktiválása index szerint 6"
 
 msgid "Activate Tab By Index 7"
-msgstr ""
+msgstr "Tabulátor aktiválása index szerint 7"
 
 msgid "Activate Tab By Index 8"
-msgstr ""
+msgstr "Tabulátor aktiválása index szerint 8"
 
 msgid "Activate Tab By Index 9"
-msgstr ""
+msgstr "Tabulátor aktiválása index szerint 9"
 
 msgid "Activate panel on tab click"
-msgstr ""
+msgstr "A panel aktiválása a fülre kattintva"
 
 msgid "Active Searches"
 msgstr "Aktív keresések"
@@ -272,19 +272,19 @@ msgid "Add Current Directory"
 msgstr "Aktuális könyvtár hozzáadása"
 
 msgid "Add Current Directory to Hotlist"
-msgstr ""
+msgstr "Adja hozzá az aktuális könyvtárat a Hotlisthez"
 
 msgid "Add Filename To Command Line"
-msgstr ""
+msgstr "Fájlnév hozzáadása a parancssorhoz"
 
 msgid "Add New Search"
-msgstr ""
+msgstr "Új keresés hozzáadása"
 
 msgid "Add Path And Filename To Command Line"
-msgstr ""
+msgstr "Adjon hozzá elérési utat és fájlnevet a parancssorhoz"
 
 msgid "Add Path to Command Line"
-msgstr ""
+msgstr "Adja hozzá az elérési utat a parancssorhoz"
 
 #: src/atbcmder/ui/main_window.py:3727
 msgid "Add Plugin"
@@ -300,16 +300,16 @@ msgid "Add current dir to hotlist"
 msgstr "Jelenlegi könyvtár hozzáadása a kedvencekhez"
 
 msgid "Add path to command line"
-msgstr ""
+msgstr "Adjon hozzá elérési utat a parancssorhoz"
 
 msgid "Add target panel to hotlist entries"
 msgstr "Célpanel hozzáadása a kedvencekhez"
 
 msgid "Add to Directory Hotlist"
-msgstr ""
+msgstr "Hozzáadás a Directory Hotlisthez"
 
 msgid "Add to selection"
-msgstr ""
+msgstr "Hozzáadás a kijelöléshez"
 
 #: src/atbcmder/ui/options/page_hotlist.py:37
 #: src/atbcmder/ui/options/page_plugins.py:91
@@ -317,19 +317,19 @@ msgid "Add..."
 msgstr "Hozzáadás..."
 
 msgid "Advanced Filters"
-msgstr ""
+msgstr "Speciális szűrők"
 
 msgid "All Files (*)"
-msgstr ""
+msgstr "Minden fájl (*)"
 
 msgid "All search dialogs closed"
 msgstr "Minden keresési párbeszédpanel bezárva"
 
 msgid "AllFileOperations"
-msgstr ""
+msgstr "AllFileOperations"
 
 msgid "Always show tab bar"
-msgstr ""
+msgstr "Mindig mutasd a tabulátorsávot"
 
 #: src/atbcmder/ui/options/page_toolbar.py:163
 msgid "Appearance"
@@ -343,19 +343,19 @@ msgid "Applications"
 msgstr "Alkalmazások"
 
 msgid "Apply File Attributes"
-msgstr ""
+msgstr "Fájl attribútumok alkalmazása"
 
 msgid "Apply File Command"
-msgstr ""
+msgstr "Alkalmazza a Fájl parancsot"
 
 msgid "Apply shell command to file"
-msgstr ""
+msgstr "Alkalmazza a shell parancsot a fájlra"
 
 msgid "ApplyFileAttr"
-msgstr ""
+msgstr "ApplyFileAttr"
 
 msgid "Archive Format:"
-msgstr ""
+msgstr "Archívum formátum:"
 
 msgid "Archive Parameters"
 msgstr "Archívum paraméterei"
@@ -370,7 +370,7 @@ msgid "Archive to extract:"
 msgstr "Kibontandó archívum:"
 
 msgid "Archives"
-msgstr ""
+msgstr "Archívum"
 
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
@@ -399,7 +399,7 @@ msgid "Args:"
 msgstr "Argumentumok:"
 
 msgid "Ascending"
-msgstr ""
+msgstr "Emelkedő"
 
 msgid "Ask"
 msgstr "Kérdez"
@@ -412,7 +412,7 @@ msgid "Attributes"
 msgstr "Attribútumok"
 
 msgid "Audio"
-msgstr ""
+msgstr "Hang"
 
 msgid "Audio Player"
 msgstr "Zenelejátszó"
@@ -433,10 +433,10 @@ msgid "Auto-tweak plugins on startup"
 msgstr "Bővítmények automatikus finomhangolása indításkor"
 
 msgid "Average"
-msgstr ""
+msgstr "Átlagos"
 
 msgid "Average mode"
-msgstr ""
+msgstr "Átlagos mód"
 
 msgid "Average mode padding factor:"
 msgstr "Átlagos mód kitöltési tényező:"
@@ -454,13 +454,13 @@ msgid "Background Operations"
 msgstr "Háttérműveletek"
 
 msgid "Backup"
-msgstr ""
+msgstr "Biztonsági mentés"
 
 msgid "Backup Files"
-msgstr ""
+msgstr "Biztonsági mentés fájlok"
 
 msgid "BackupRestore"
-msgstr ""
+msgstr "BackupRestore"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Eszköztár fájlok (*.bar);;Minden fájl (*)"
@@ -472,20 +472,20 @@ msgid "Beginning (name must start with first typed character)"
 msgstr "Kezdet (a névnek az első beírt karakterrel kell kezdődnie)"
 
 msgid "Benchmark"
-msgstr ""
+msgstr "Benchmark"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
 msgstr "Blokk behúzás:"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Könyvjelzők"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Alul"
 
 msgid "Brief View Mode"
-msgstr ""
+msgstr "Rövid nézet mód"
 
 #: src/atbcmder/ui/main_window.py:1015
 #: src/atbcmder/ui/options/page_hotkeys.py:25
@@ -505,7 +505,7 @@ msgid "Buttons bar configuration"
 msgstr "Gombsor beállítása"
 
 msgid "By archive format"
-msgstr ""
+msgstr "Archív formátum szerint"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "By plugin"
@@ -516,7 +516,7 @@ msgid "C&onfiguration"
 msgstr "B&eállítások"
 
 msgid "Calculate"
-msgstr ""
+msgstr "Számítsa ki"
 
 #: src/atbcmder/ui/main_window.py:773
 msgid "Calculate &Occupied Space"
@@ -527,19 +527,19 @@ msgid "Calculate Check&sum..."
 msgstr "Ellenőrző&összeg számítása..."
 
 msgid "Calculate File Checksums"
-msgstr ""
+msgstr "Számítsa ki a fájl ellenőrző összegeit"
 
 msgid "Calculate Space"
-msgstr ""
+msgstr "Számítsa ki a helyet"
 
 msgid "Calculate checksum"
 msgstr "Ellenőrző összeg számítása"
 
 msgid "Calculate space"
-msgstr ""
+msgstr "Számítsa ki a helyet"
 
 msgid "Calculate statistics"
-msgstr ""
+msgstr "Statisztikák számítása"
 
 msgid "Calculation cancelled"
 msgstr "Számítás megszakítva"
@@ -557,37 +557,37 @@ msgid "Cancel"
 msgstr "Mégse"
 
 msgid "Cancel Close"
-msgstr ""
+msgstr "Mégse Bezárás"
 
 msgid "Cancel Copy Operation"
-msgstr ""
+msgstr "A másolási művelet megszakítása"
 
 msgid "Cancel Copy Progress"
-msgstr ""
+msgstr "A másolási folyamat megszakítása"
 
 msgid "Cancel Current File Operation"
-msgstr ""
+msgstr "Az aktuális fájlművelet megszakítása"
 
 msgid "Cancel File Search"
-msgstr ""
+msgstr "Fájlkeresés megszakítása"
 
 msgid "Cancel Task"
 msgstr "Feladat megszakítása"
 
 msgid "CancelCopy"
-msgstr ""
+msgstr "MégseMásolás"
 
 msgid "CancelFileOperation"
-msgstr ""
+msgstr "CancelFileOperation"
 
 msgid "CancelFileSearch"
-msgstr ""
+msgstr "Mégse FileSearch"
 
 msgid "Cancelled."
-msgstr ""
+msgstr "Törölve."
 
 msgid "Cancelling... Please wait."
-msgstr ""
+msgstr "Lemondás... Kérem, várjon."
 
 msgid "Cannot load image:\n%s"
 msgstr "Kép nem tölthető be:\n%s"
@@ -608,7 +608,7 @@ msgid "Case Sensitive"
 msgstr "Nagy- és kisbetű érzékeny"
 
 msgid "Case Sensitive Sorting"
-msgstr ""
+msgstr "Kis- és nagybetűk megkülönböztetése"
 
 msgid "Case sensitive content search"
 msgstr "Kis- és nagybetűérzékeny tartalomkeresés"
@@ -624,16 +624,16 @@ msgid "Change &Attributes..."
 msgstr "Attribútumok módosítá&sa..."
 
 msgid "Change Directory"
-msgstr ""
+msgstr "Címtár módosítása"
 
 msgid "Change File Attributes"
-msgstr ""
+msgstr "Fájl attribútumok módosítása"
 
 msgid "Change Panel Root Directory"
-msgstr ""
+msgstr "Módosítsa a panel gyökérkönyvtárát"
 
 msgid "Change directory"
-msgstr ""
+msgstr "Címtár módosítása"
 
 msgid "Change to home directory"
 msgstr "Váltás a saját könyvtárba"
@@ -645,34 +645,34 @@ msgid "Change to root"
 msgstr "Váltás a gyökérkönyvtárba"
 
 msgid "ChangeFileAttr"
-msgstr ""
+msgstr "ChangeFileAttr"
 
 msgid "ChangePanelRoot"
-msgstr ""
+msgstr "ChangePanelRoot"
 
 msgid "Changes apply immediately. Switch back anytime here."
-msgstr ""
+msgstr "A változások azonnal hatályba lépnek. Itt bármikor visszaválthat."
 
 msgid "Check for New Version"
-msgstr ""
+msgstr "Ellenőrizze az új verziót"
 
 msgid "Check for Updates"
-msgstr ""
+msgstr "Ellenőrizze a frissítéseket"
 
 msgid "Check for Updates Options"
-msgstr ""
+msgstr "Ellenőrizze a frissítési lehetőségeket"
 
 msgid "Check for updates"
 msgstr "Frissítések keresése"
 
 msgid "Check for updates dialog"
-msgstr ""
+msgstr "Ellenőrizze a frissítéseket párbeszédpanelen"
 
 msgid "Check free space"
 msgstr "Szabad hely ellenőrzése"
 
 msgid "CheckForNewVersion"
-msgstr ""
+msgstr "CheckForNewVersion"
 
 msgid "Checksum Calculator"
 msgstr "Ellenőrző összeg számító"
@@ -693,13 +693,13 @@ msgid "Chunk Size Preset:"
 msgstr "Darabméret előbeállítás:"
 
 msgid "Clear All Selections"
-msgstr ""
+msgstr "Minden kijelölés törlése"
 
 msgid "Clear Completed"
 msgstr "Befejezettek törlése"
 
 msgid "Clear File Filter"
-msgstr ""
+msgstr "Fájlszűrő törlése"
 
 msgid "Clear Shortcuts"
 msgstr "Gyorsbillentyűk törlése"
@@ -708,16 +708,16 @@ msgid "Clear all marks"
 msgstr "Összes kijelölés törlése"
 
 msgid "Clear filter"
-msgstr ""
+msgstr "Tiszta szűrő"
 
 msgid "Clear grouping"
-msgstr ""
+msgstr "Tiszta csoportosítás"
 
 msgid "Client Parameters"
-msgstr ""
+msgstr "Ügyfél paraméterei"
 
 msgid "ClientParameters"
-msgstr ""
+msgstr "ClientParameters"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
 #: src/atbcmder/ui/image_viewer.py:142
@@ -733,20 +733,20 @@ msgid "Close &All Tabs"
 msgstr "Összes lap &bezárása"
 
 msgid "Close All Tabs"
-msgstr ""
+msgstr "Zárja be az összes lapot"
 
 msgid "Close Current Tab"
-msgstr ""
+msgstr "Zárja be az Aktuális lapot"
 
 #: src/atbcmder/ui/main_window.py:1168
 msgid "Close Duplicate Tabs"
 msgstr "Duplikált lapok bezárása"
 
 msgid "Close Other Tabs"
-msgstr ""
+msgstr "Zárja be az Egyéb lapokat"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Zárja be az ablakot"
 
 msgid "Close all tabs"
 msgstr "Összes fül bezárása"
@@ -765,10 +765,10 @@ msgid "Close tab on double-click"
 msgstr "Fül bezárása dupla kattintással"
 
 msgid "CloseWindow"
-msgstr ""
+msgstr "Ablak bezárása"
 
 msgid "CmdLineInPath"
-msgstr ""
+msgstr "CmdLineInPath"
 
 msgid "Colors configuration"
 msgstr "Színek beállítása"
@@ -780,7 +780,7 @@ msgid "Column auto-fit mode:"
 msgstr "Oszlop automatikus illesztési mód:"
 
 msgid "Columns View Mode"
-msgstr ""
+msgstr "Oszlopok Nézet mód"
 
 msgid "Columns view"
 msgstr "Oszlopnézet"
@@ -790,7 +790,7 @@ msgid "Com&bine Files..."
 msgstr "Fájlok &összefésülése..."
 
 msgid "Combine Files"
-msgstr ""
+msgstr "Fájlok kombinálása"
 
 msgid "Combine split files"
 msgstr "Darabolt fájlok egyesítése"
@@ -804,13 +804,13 @@ msgid "Command"
 msgstr "Parancs"
 
 msgid "Command Line in Current Path"
-msgstr ""
+msgstr "Parancssor az aktuális útvonalban"
 
 msgid "Command Parameters (Debug)"
 msgstr "Parancs paraméterek (Hibakeresés)"
 
 msgid "Command history"
-msgstr ""
+msgstr "Parancstörténet"
 
 msgid "Command history entries:"
 msgstr "Parancselőzmények bejegyzései:"
@@ -840,16 +840,16 @@ msgid "Compare Directories"
 msgstr "Könyvtárak összehasonlítása"
 
 msgid "Compare File Differences"
-msgstr ""
+msgstr "Hasonlítsa össze a fájlok különbségeit"
 
 msgid "Compare File Entries"
-msgstr ""
+msgstr "Fájlbejegyzések összehasonlítása"
 
 msgid "Compare Files"
-msgstr ""
+msgstr "Fájlok összehasonlítása"
 
 msgid "Compare Files by Content"
-msgstr ""
+msgstr "Hasonlítsa össze a fájlokat tartalom szerint"
 
 #: src/atbcmder/ui/main_window.py:778
 msgid "Compare by &Contents"
@@ -859,10 +859,10 @@ msgid "Compare by content"
 msgstr "Összehasonlítás tartalom szerint"
 
 msgid "Compare directories"
-msgstr ""
+msgstr "Hasonlítsa össze a könyvtárakat"
 
 msgid "Compare files"
-msgstr ""
+msgstr "Hasonlítsa össze a fájlokat"
 
 msgid "Compare subdirectories"
 msgstr "Alkonyvtárak összehasonlítása"
@@ -871,10 +871,10 @@ msgid "Compare — %s ↔ %s"
 msgstr "Összehasonlítás — %s ↔ %s"
 
 msgid "CompareFileEntries"
-msgstr ""
+msgstr "CompareFileEntries"
 
 msgid "CompareFiles"
-msgstr ""
+msgstr "Fájlok összehasonlítása"
 
 msgid "Comparing: %s"
 msgstr "Összehasonlítás: %s"
@@ -886,13 +886,13 @@ msgid "Completion candidates:"
 msgstr "Kiegészítési jelöltek:"
 
 msgid "Compression"
-msgstr ""
+msgstr "Tömörítés"
 
 msgid "Compression Level:"
-msgstr ""
+msgstr "Tömörítési szint:"
 
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "Config Directory Hot List"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -928,100 +928,100 @@ msgid "Configuration of folder tabs"
 msgstr "Mappalapok beállítása"
 
 msgid "Configure Button Bar"
-msgstr ""
+msgstr "Gombsor konfigurálása"
 
 msgid "Configure Colors"
-msgstr ""
+msgstr "Színek konfigurálása"
 
 msgid "Configure Custom Columns"
-msgstr ""
+msgstr "Egyéni oszlopok konfigurálása"
 
 msgid "Configure Directory Hotlist"
-msgstr ""
+msgstr "Címtár Hotlist konfigurálása"
 
 msgid "Configure Directory Hotlist..."
 msgstr "Könyvtár gyorslista beállítása..."
 
 msgid "Configure Directory Sorting"
-msgstr ""
+msgstr "Címtárrendezés konfigurálása"
 
 msgid "Configure Editor"
-msgstr ""
+msgstr "Szerkesztő konfigurálása"
 
 msgid "Configure Favorites"
-msgstr ""
+msgstr "Konfigurálja a Kedvenceket"
 
 msgid "Configure File Associations"
-msgstr ""
+msgstr "Fájltársítások konfigurálása"
 
 msgid "Configure File Hotlist"
-msgstr ""
+msgstr "Fájl Hotlist konfigurálása"
 
 msgid "Configure File Name Colors"
-msgstr ""
+msgstr "Állítsa be a fájlnév színeit"
 
 msgid "Configure File Operations"
-msgstr ""
+msgstr "Fájlműveletek konfigurálása"
 
 msgid "Configure Fonts"
-msgstr ""
+msgstr "Betűtípusok konfigurálása"
 
 msgid "Configure Hotkeys"
-msgstr ""
+msgstr "Gyorsbillentyűk konfigurálása"
 
 msgid "Configure Icons"
-msgstr ""
+msgstr "Ikonok konfigurálása"
 
 msgid "Configure Ignore List"
-msgstr ""
+msgstr "Ignore List konfigurálása"
 
 msgid "Configure Language"
-msgstr ""
+msgstr "Nyelv konfigurálása"
 
 msgid "Configure Layout"
-msgstr ""
+msgstr "Elrendezés konfigurálása"
 
 msgid "Configure Left Panel"
-msgstr ""
+msgstr "Bal oldali panel konfigurálása"
 
 msgid "Configure Menu"
-msgstr ""
+msgstr "Konfigurálás menü"
 
 msgid "Configure Miscellaneous Options"
-msgstr ""
+msgstr "Egyéb beállítások konfigurálása"
 
 msgid "Configure Packer Plugins"
-msgstr ""
+msgstr "Konfigurálja a Packer beépülő modulokat"
 
 msgid "Configure Panels"
-msgstr ""
+msgstr "Panelek konfigurálása"
 
 msgid "Configure Plugins"
-msgstr ""
+msgstr "Beépülő modulok konfigurálása"
 
 msgid "Configure Preview"
-msgstr ""
+msgstr "Előnézet konfigurálása"
 
 msgid "Configure Right Panel"
-msgstr ""
+msgstr "Konfigurálja a jobb oldali panelt"
 
 msgid "Configure Tabs"
-msgstr ""
+msgstr "Lapok konfigurálása"
 
 msgid "Configure Terminal"
-msgstr ""
+msgstr "Terminál konfigurálása"
 
 msgid "Configure Toolbar"
-msgstr ""
+msgstr "Eszköztár konfigurálása"
 
 msgid "Configure Tree View"
-msgstr ""
+msgstr "Fanézet konfigurálása"
 
 msgid "Configure View Options"
-msgstr ""
+msgstr "Nézetbeállítások konfigurálása"
 
 msgid "Configure Viewer"
-msgstr ""
+msgstr "A Viewer konfigurálása"
 
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr ""
@@ -1032,13 +1032,13 @@ msgid "Configure..."
 msgstr "Beállítás..."
 
 msgid "Confirm Delete"
-msgstr ""
+msgstr "Erősítse meg a Törlést"
 
 msgid "Confirm Exit"
 msgstr "Kilépés megerősítése"
 
 msgid "Confirm File Overwrite"
-msgstr ""
+msgstr "Erősítse meg a fájl felülírását"
 
 msgid "Confirm Synchronization"
 msgstr "Szinkronizálás megerősítése"
@@ -1072,22 +1072,22 @@ msgid "Connect to FTP"
 msgstr "Kapcsolódás FTP-hez"
 
 msgid "Connect to FTP Server"
-msgstr ""
+msgstr "Csatlakozzon az FTP szerverhez"
 
 msgid "Connect to Google Drive"
 msgstr "Kapcsolódás Google Drive-hoz"
 
 msgid "Connect to Network Drive"
-msgstr ""
+msgstr "Csatlakozzon a hálózati meghajtóhoz"
 
 msgid "Connect to Network Server"
 msgstr "Csatlakozás hálózati szerverhez"
 
 msgid "Connect to SFTP Server"
-msgstr ""
+msgstr "Csatlakozzon az SFTP szerverhez"
 
 msgid "Connect to Samba Share"
-msgstr ""
+msgstr "Csatlakozzon a Samba Share szolgáltatáshoz"
 
 msgid "Connect to Samba share"
 msgstr "Kapcsolódás Samba megosztáshoz"
@@ -1108,7 +1108,7 @@ msgid "Connection failed: %s"
 msgstr "Csatlakozás sikertelen: %s"
 
 msgid "Context Menu"
-msgstr ""
+msgstr "Helyi menü"
 
 msgid "Convert Case:"
 msgstr "Kis-/nagybetű konvertálás:"
@@ -1131,70 +1131,70 @@ msgid "Copy Buffer"
 msgstr "Másolási puffer"
 
 msgid "Copy File Details"
-msgstr ""
+msgstr "Fájl részleteinek másolása"
 
 msgid "Copy File Name to Clipboard"
-msgstr ""
+msgstr "Másolja a fájl nevét a vágólapra"
 
 msgid "Copy Filenames to Clipboard"
 msgstr "Fájlnevek másolása a vágólapra"
 
 msgid "Copy Files"
-msgstr ""
+msgstr "Fájlok másolása"
 
 msgid "Copy Full File Path to Clipboard"
-msgstr ""
+msgstr "A teljes fájl elérési út másolása a vágólapra"
 
 msgid "Copy Full Names to Clipboard"
-msgstr ""
+msgstr "Teljes nevek másolása a vágólapra"
 
 msgid "Copy Full Path"
-msgstr ""
+msgstr "Teljes elérési út másolása"
 
 msgid "Copy Full Paths to Clipboard"
 msgstr "Teljes útvonalak másolása a vágólapra"
 
 msgid "Copy Left To Right"
-msgstr ""
+msgstr "Másolás balról jobbra"
 
 msgid "Copy Names"
-msgstr ""
+msgstr "Nevek másolása"
 
 msgid "Copy Names to Clipboard"
-msgstr ""
+msgstr "Másolja a neveket a vágólapra"
 
 msgid "Copy Progress"
-msgstr ""
+msgstr "Másolás folyamata"
 
 msgid "Copy Right Panel"
-msgstr ""
+msgstr "Jobb oldali panel másolása"
 
 msgid "Copy Right To Left"
-msgstr ""
+msgstr "Másolás jobbról balra"
 
 msgid "Copy Same Panel"
-msgstr ""
+msgstr "Ugyanazon panel másolása"
 
 msgid "Copy Selected File Names"
-msgstr ""
+msgstr "Másolja a kiválasztott fájlneveket"
 
 msgid "Copy Selected to Clipboard"
-msgstr ""
+msgstr "A kijelöltek másolása a vágólapra"
 
 msgid "Copy Selection"
-msgstr ""
+msgstr "Kijelölés másolása"
 
 msgid "Copy Tab to Other Panel"
-msgstr ""
+msgstr "Lap másolása az Egyéb panelre"
 
 msgid "Copy Using Panel 1"
-msgstr ""
+msgstr "Másolás az 1. panel használatával"
 
 msgid "Copy Using Panel 2"
-msgstr ""
+msgstr "Másolás a 2. panel használatával"
 
 msgid "Copy Without Confirmation"
-msgstr ""
+msgstr "Másolás megerősítés nélkül"
 
 #: src/atbcmder/ui/main_window.py:918
 msgid "Copy all shown &columns"
@@ -1263,28 +1263,28 @@ msgid "Copy/Move/Create link/symlink"
 msgstr "Másolás/Áthelyezés/Link/Szimlink létrehozása"
 
 msgid "CopyByPanel 1"
-msgstr ""
+msgstr "CopyByPanel 1"
 
 msgid "CopyByPanel 2"
-msgstr ""
+msgstr "CopyByPanel 2"
 
 msgid "CopyDetails"
-msgstr ""
+msgstr "CopyDetails"
 
 msgid "CopyDialog"
-msgstr ""
+msgstr "CopyDialog"
 
 msgid "CopyNames"
-msgstr ""
+msgstr "CopyNames"
 
 msgid "CopyProgressCancel"
-msgstr ""
+msgstr "CopyProgressCancel"
 
 msgid "CopyRightPanel"
-msgstr ""
+msgstr "CopyRightPanel"
 
 msgid "CopyToClipboard"
-msgstr ""
+msgstr "CopyToClipboard"
 
 msgid "Correct links"
 msgstr "Linkek javítása"
@@ -1302,10 +1302,10 @@ msgid "Could not save file:\n%s"
 msgstr "Nem sikerült menteni a fájlt:\n%s"
 
 msgid "Count"
-msgstr ""
+msgstr "Gróf"
 
 msgid "Count Directory Content"
-msgstr ""
+msgstr "Könyvtártartalom számlálása"
 
 msgid "Counter Settings"
 msgstr "Számláló beállításai"
@@ -1315,26 +1315,26 @@ msgid "Create &Hard Link..."
 msgstr "&Hardlink létrehozása..."
 
 msgid "Create Directory"
-msgstr ""
+msgstr "Könyvtár létrehozása"
 
 msgid "Create File Link"
-msgstr ""
+msgstr "Fájlhivatkozás létrehozása"
 
 msgid "Create Hard Link"
-msgstr ""
+msgstr "Hozzon létre kemény hivatkozást"
 
 #: src/atbcmder/ui/main_window.py:752
 msgid "Create Symbolic &Link..."
 msgstr "Szimbolikus &hivatkozás létrehozása..."
 
 msgid "Create Symbolic Link"
-msgstr ""
+msgstr "Szimbolikus link létrehozása"
 
 msgid "Create a log file:"
 msgstr "Naplófájl létrehozása:"
 
 msgid "Create and Edit New File"
-msgstr ""
+msgstr "Új fájl létrehozása és szerkesztése"
 
 msgid "Create archive file:"
 msgstr "Archívum létrehozása:"
@@ -1343,22 +1343,22 @@ msgid "Create directory"
 msgstr "Könyvtár létrehozása"
 
 msgid "Create file link"
-msgstr ""
+msgstr "Fájlhivatkozás létrehozása"
 
 msgid "Create hard link"
-msgstr ""
+msgstr "Hozzon létre kemény linket"
 
 msgid "Create symbolic link"
-msgstr ""
+msgstr "Szimbolikus link létrehozása"
 
 msgid "Create/Delete directories"
 msgstr "Könyvtárak létrehozása/törlése"
 
 msgid "Created"
-msgstr ""
+msgstr "Létrehozva"
 
 msgid "Current directory"
-msgstr ""
+msgstr "Aktuális könyvtár"
 
 msgid "Custom Size..."
 msgstr "Egyéni méret..."
@@ -1374,25 +1374,25 @@ msgid "Cut"
 msgstr "Kivágás"
 
 msgid "Cut Selected to Clipboard"
-msgstr ""
+msgstr "A kijelöltek kivágása a vágólapra"
 
 msgid "Cut Selection"
-msgstr ""
+msgstr "Kijelölés kivágása"
 
 msgid "CutToClipboard"
-msgstr ""
+msgstr "CutToClipboard"
 
 msgid "DSX Plugin Configuration"
-msgstr ""
+msgstr "DSX beépülő modul konfigurációja"
 
 msgid "DSX Plugin Options"
-msgstr ""
+msgstr "DSX beépülő modul beállításai"
 
 msgid "DSX plugin config"
-msgstr ""
+msgstr "DSX plugin konfigurációja"
 
 msgid "DSX plugin options"
-msgstr ""
+msgstr "DSX plugin opciók"
 
 #: src/atbcmder/ui/main_window.py:1484
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1403,19 +1403,19 @@ msgid "Date/Time Format"
 msgstr "Dátum/idő formátum"
 
 msgid "Debug"
-msgstr ""
+msgstr "Hibakeresés"
 
 msgid "Debug Mode"
-msgstr ""
+msgstr "Hibakeresési mód"
 
 msgid "Default"
 msgstr "Alapértelmezett"
 
 msgid "Default Archive Format"
-msgstr ""
+msgstr "Alapértelmezett archív formátum"
 
 msgid "Default Font Size:"
-msgstr ""
+msgstr "Alapértelmezett betűméret:"
 
 msgid "Default compression level:"
 msgstr "Alapértelmezett tömörítési szint:"
@@ -1435,16 +1435,16 @@ msgid "Delete Connection"
 msgstr "Kapcsolat törlése"
 
 msgid "Delete Files"
-msgstr ""
+msgstr "Fájlok törlése"
 
 msgid "Delete Full Files List"
-msgstr ""
+msgstr "A teljes fájllista törlése"
 
 msgid "Delete Progress"
-msgstr ""
+msgstr "Folyamat törlése"
 
 msgid "Delete Selected Files List"
-msgstr ""
+msgstr "Törölje a kiválasztott fájlok listáját"
 
 msgid "Delete connection '%s'?"
 msgstr "Törli a(z) '%s' kapcsolatot?"
@@ -1463,10 +1463,10 @@ msgid "Delete..."
 msgstr "Törlés..."
 
 msgid "DeleteFullFilesList"
-msgstr ""
+msgstr "DeleteFullFilesList"
 
 msgid "DeleteSelectedFilesList"
-msgstr ""
+msgstr "DeleteSelectedFilesList"
 
 msgid "Describe files to find..."
 msgstr "Írja le a keresendő fájlokat..."
@@ -1478,19 +1478,19 @@ msgid "Description"
 msgstr "Leírás"
 
 msgid "Deselect All"
-msgstr ""
+msgstr "Törölje az Összes kijelölését"
 
 msgid "Deselect All Files"
-msgstr ""
+msgstr "Törölje az Összes fájl kijelölését"
 
 msgid "Deselect All with Current Extension"
-msgstr ""
+msgstr "Törölje az Összes aktuális kiterjesztéssel jelölőnégyzetet"
 
 msgid "Deselect All with Current Name"
-msgstr ""
+msgstr "Törölje az Összes jelenlegi névvel jelölőnégyzetet"
 
 msgid "Deselect Everything"
-msgstr ""
+msgstr "Törölje a Minden kijelölését"
 
 msgid "Deselect Group"
 msgstr "Csoport kijelölésének megszüntetése"
@@ -1499,13 +1499,13 @@ msgid "Deselect Group (Wildcard)..."
 msgstr "Csoport kijelölésének megszüntetése (helyettesítő karakter)..."
 
 msgid "Deselect Group by Pattern"
-msgstr ""
+msgstr "Törölje a Csoportosítás minta szerint jelölőnégyzetet"
 
 msgid "Deselect Matching Extension"
 msgstr "Azonos kiterjesztés kijelölésének megszüntetése"
 
 msgid "Deselect Pattern"
-msgstr ""
+msgstr "Törölje a Minta kijelölését"
 
 msgid "Deselect all"
 msgstr "Összes kijelölés megszüntetése"
@@ -1514,13 +1514,13 @@ msgid "Deselected"
 msgstr "Kijelölés megszüntetve"
 
 msgid "Details"
-msgstr ""
+msgstr "Részletek"
 
 msgid "Detected system language: %s"
-msgstr ""
+msgstr "Az észlelt rendszernyelv: %s"
 
 msgid "Differ"
-msgstr ""
+msgstr "Különbözik"
 
 msgid "Difference %d of %d"
 msgstr "%d. különbség (összesen: %d)"
@@ -1557,25 +1557,25 @@ msgid "Directory hotlist configuration"
 msgstr "Könyvtár kedvencek konfigurációja"
 
 msgid "DirectoryHotlist"
-msgstr ""
+msgstr "DirectoryHotlist"
 
 msgid "DirectoryHotlistAdd"
-msgstr ""
+msgstr "DirectoryHotlistAdd"
 
 msgid "DirectoryHotlistConfigure"
-msgstr ""
+msgstr "DirectoryHotlistConfigure"
 
 msgid "DirectoryHotlistExpandAll"
-msgstr ""
+msgstr "DirectoryHotlistExpandAll"
 
 msgid "DirectoryHotlistInsert"
-msgstr ""
+msgstr "DirectoryHotlistInsert"
 
 msgid "DirectoryHotlistRefresh"
-msgstr ""
+msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
-msgstr ""
+msgstr "DirectoryHotlistSortBy"
 
 msgid "Disconnect"
 msgstr "Szétkapcsolás"
@@ -1596,55 +1596,55 @@ msgid "Disconnect WebDAV"
 msgstr "WebDAV kapcsolat bontása"
 
 msgid "Disconnect from FTP Server"
-msgstr ""
+msgstr "Szüntesse meg a kapcsolatot az FTP szerverrel"
 
 msgid "Disconnect from Google Drive"
-msgstr ""
+msgstr "Válassza le a kapcsolatot a Google Drive-val"
 
 msgid "Disconnect from Network Drive"
-msgstr ""
+msgstr "Bontsa le a kapcsolatot a hálózati meghajtóval"
 
 msgid "Disconnect from SFTP Server"
-msgstr ""
+msgstr "Szüntesse meg a kapcsolatot az SFTP-kiszolgálóval"
 
 msgid "Disconnect from Samba Share"
-msgstr ""
+msgstr "Kapcsolja le a Samba Share szolgáltatást"
 
 msgid "Disconnect from WebDAV"
-msgstr ""
+msgstr "Bontsa le a kapcsolatot a WebDAV-val"
 
 msgid "Disk Benchmark"
-msgstr ""
+msgstr "Lemez-benchmark"
 
 msgid "Disk Operation"
-msgstr ""
+msgstr "Lemezművelet"
 
 msgid "Disk benchmark"
 msgstr "Lemez sebességteszt"
 
 msgid "Disk images"
-msgstr ""
+msgstr "Lemezképek"
 
 msgid "DiskOperation"
-msgstr ""
+msgstr "DiskOperation"
 
 msgid "Do Any Cm Command"
-msgstr ""
+msgstr "Adjon ki bármilyen Cm parancsot"
 
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Biztosan törölni szeretné a naplófájlt (%s)?"
 
 msgid "Documents"
-msgstr ""
+msgstr "Dokumentumok"
 
 msgid "Double-click action:"
 msgstr "Dupla kattintás akció:"
 
 msgid "Download Files"
-msgstr ""
+msgstr "Fájlok letöltése"
 
 msgid "DownloadFiles"
-msgstr ""
+msgstr "Fájlok letöltése"
 
 msgid "Drop readonly flag"
 msgstr "Csak olvasható jelző eltávolítása"
@@ -1653,13 +1653,13 @@ msgid "Dual View"
 msgstr "Kettős nézet"
 
 msgid "Duplicate Current Tab"
-msgstr ""
+msgstr "Az aktuális lap megkettőzése"
 
 msgid "Duplicate selected connection"
 msgstr "Kijelölt kapcsolat duplikálása"
 
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Duplicatetab"
 
 msgid "ETA: %s"
 msgstr "Várható idő: %s"
@@ -1685,58 +1685,58 @@ msgid "Edit Comment"
 msgstr "Megjegyzés szerkesztése"
 
 msgid "Edit File"
-msgstr ""
+msgstr "Fájl szerkesztése"
 
 msgid "Edit Find"
-msgstr ""
+msgstr "Keresés szerkesztése"
 
 msgid "Edit Find Next"
-msgstr ""
+msgstr "Szerkesztés Következő keresése"
 
 msgid "Edit Find Previous"
-msgstr ""
+msgstr "Szerkesztés Előző keresése"
 
 msgid "Edit Hotkey"
 msgstr "Gyorsbillentyű szerkesztése"
 
 msgid "Edit Script"
-msgstr ""
+msgstr "Szkript szerkesztése"
 
 msgid "Edit Select All"
-msgstr ""
+msgstr "Szerkesztés Az összes kijelölése"
 
 msgid "Edit as Plain Text"
-msgstr ""
+msgstr "Szerkesztés egyszerű szövegként"
 
 msgid "Edit file"
 msgstr "Fájl szerkesztése"
 
 msgid "Edit script"
-msgstr ""
+msgstr "Szkript szerkesztése"
 
 msgid "Edit..."
 msgstr "Szerkesztés..."
 
 msgid "EditCopy"
-msgstr ""
+msgstr "EditCopy"
 
 msgid "EditCut"
-msgstr ""
+msgstr "EditCut"
 
 msgid "EditNew"
-msgstr ""
+msgstr "Szerkesztés Új"
 
 msgid "EditPaste"
-msgstr ""
+msgstr "EditPaste"
 
 msgid "EditPlainText"
-msgstr ""
+msgstr "EditPlainText"
 
 msgid "EditRedo"
-msgstr ""
+msgstr "EditRedo"
 
 msgid "EditUndo"
-msgstr ""
+msgstr "Szerkesztés visszavonása"
 
 #: src/atbcmder/ui/options/page_editor.py:16
 msgid "Editor"
@@ -1746,28 +1746,28 @@ msgid "Editor configuration"
 msgstr "Szerkesztő beállítása"
 
 msgid "Eject"
-msgstr ""
+msgstr "Kidobás"
 
 msgid "Eject Disk"
-msgstr ""
+msgstr "Lemez kiadása"
 
 msgid "Eject Media"
-msgstr ""
+msgstr "Adathordozó kiadása"
 
 msgid "EjectDisk"
-msgstr ""
+msgstr "EjectDisk"
 
 msgid "Enable AI fallback"
 msgstr "AI tartalék engedélyezése"
 
 msgid "Enable Maximize Window"
-msgstr ""
+msgstr "Engedélyezze az Ablak maximalizálását"
 
 msgid "Enable Minimize Window"
-msgstr ""
+msgstr "Engedélyezze az Ablak minimalizálását"
 
 msgid "Enable Restore Window"
-msgstr ""
+msgstr "Engedélyezze a visszaállítási ablakot"
 
 msgid "Enable Semantic Filter"
 msgstr "Szemantikus szűrő engedélyezése"
@@ -1779,16 +1779,16 @@ msgid "Enable size-based log rotation"
 msgstr "Méretalapú naplóforgatás engedélyezése"
 
 msgid "EnableMaximizeWindow"
-msgstr ""
+msgstr "EnableMaximizeWindow"
 
 msgid "EnableMinimizeWindow"
-msgstr ""
+msgstr "EnableMinimizeWindow"
 
 msgid "EnableRestoreWindow"
-msgstr ""
+msgstr "EnableRestoreWindow"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Engedélyezve"
 
 msgid "Encrypt archive header"
 msgstr "Archívum fejléc titkosítása"
@@ -1857,7 +1857,7 @@ msgid "Exact name match"
 msgstr "Pontos név egyezés"
 
 msgid "Exchange Panels"
-msgstr ""
+msgstr "Csere panelek"
 
 msgid "Exchange left/right panels"
 msgstr "Bal/jobb panel cseréje"
@@ -1866,7 +1866,7 @@ msgid "Exclude empty directories"
 msgstr "Üres könyvtárak kizárása"
 
 msgid "Executable files"
-msgstr ""
+msgstr "Futtatható fájlok"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -1878,16 +1878,16 @@ msgid "Execute"
 msgstr "Végrehajtás"
 
 msgid "Execute DOS Command"
-msgstr ""
+msgstr "Hajtsa végre a DOS parancsot"
 
 msgid "Execute Shell Command"
-msgstr ""
+msgstr "Hajtsa végre a Shell parancsot"
 
 msgid "Execute shell command"
-msgstr ""
+msgstr "A shell parancs végrehajtása"
 
 msgid "ExecuteDOSCommand"
-msgstr ""
+msgstr "Végezze el a DOSParancsot"
 
 msgid "Executed"
 msgstr "Végrehajtva"
@@ -1898,37 +1898,37 @@ msgid "Exit"
 msgstr "Kilépés"
 
 msgid "Exit Application"
-msgstr ""
+msgstr "Kilépés az alkalmazásból"
 
 msgid "Exit Application Gracefully"
-msgstr ""
+msgstr "Lépjen ki az alkalmazásból"
 
 msgid "Exit Viewer"
-msgstr ""
+msgstr "Lépjen ki a Viewerből"
 
 msgid "Exit application"
 msgstr "Kilépés az alkalmazásból"
 
 msgid "ExitGracefully"
-msgstr ""
+msgstr "Exit Gracefully"
 
 msgid "Expand All Directories"
-msgstr ""
+msgstr "Bontsa ki az Összes könyvtárat"
 
 msgid "Expand All in Directory Hotlist"
-msgstr ""
+msgstr "Bontsa ki az Összes elemet a Címtár Hotlistában"
 
 msgid "Expand Tag"
-msgstr ""
+msgstr "Bontsa ki a Címke elemet"
 
 msgid "ExpandAll"
-msgstr ""
+msgstr "Expand All"
 
 msgid "Export Configuration"
 msgstr "Konfiguráció exportálása"
 
 msgid "Export configuration to file"
-msgstr ""
+msgstr "Konfiguráció exportálása fájlba"
 
 #: src/atbcmder/core/fs_model.py:65
 msgid "Ext"
@@ -1958,10 +1958,10 @@ msgid "External command line execution"
 msgstr "Külső parancssori futtatás"
 
 msgid "Extract Files"
-msgstr ""
+msgstr "Fájlok kibontása"
 
 msgid "Extract Files from Archive"
-msgstr ""
+msgstr "Fájlok kibontása az archívumból"
 
 msgid "Extract files from archive"
 msgstr "Fájlok kibontása az archívumból"
@@ -1974,7 +1974,7 @@ msgid "Extract to directory:"
 msgstr "Kibontás könyvtárba:"
 
 msgid "ExtractFilesFromArchive"
-msgstr ""
+msgstr "ExtractFilesFromArchive"
 
 msgid "Extracting archive..."
 msgstr "Archívum kibontása..."
@@ -1987,31 +1987,31 @@ msgid "F&avorites"
 msgstr "Ked&vencek"
 
 msgid "F10 Exit"
-msgstr ""
+msgstr "F10 Kilépés"
 
 msgid "F3 View"
-msgstr ""
+msgstr "F3 nézet"
 
 msgid "F4 Edit"
-msgstr ""
+msgstr "F4 Szerkesztés"
 
 msgid "F5 Copy"
-msgstr ""
+msgstr "F5 Másolás"
 
 msgid "F6 Move"
-msgstr ""
+msgstr "F6 Mozgás"
 
 msgid "F7 Mkdir"
-msgstr ""
+msgstr "F7 Mkdir"
 
 msgid "F8 Delete"
-msgstr ""
+msgstr "F8 Törlés"
 
 msgid "F9 Refresh"
-msgstr ""
+msgstr "F9 Frissítés"
 
 msgid "Failed"
-msgstr ""
+msgstr "Sikertelen"
 
 msgid "Failed to export configuration: {0}"
 msgstr "Nem sikerült exportálni a konfigurációt: {0}"
@@ -2023,7 +2023,7 @@ msgid "Failed: %s"
 msgstr "Sikertelen: %s"
 
 msgid "Fast"
-msgstr ""
+msgstr "Gyors"
 
 #: src/atbcmder/ui/main_window.py:3761
 #: src/atbcmder/ui/main_window.py:3765
@@ -2042,16 +2042,16 @@ msgid "File '%s' not found in opposite panel."
 msgstr "A(z) '%s' fájl nem található a szemközti panelen."
 
 msgid "File Associations"
-msgstr ""
+msgstr "Fájltársítások"
 
 msgid "File Attributes"
 msgstr "Fájl attribútumok"
 
 msgid "File Conflict"
-msgstr ""
+msgstr "Fájlkonfliktus"
 
 msgid "File Exit"
-msgstr ""
+msgstr "Fájl Kilépés"
 
 msgid "File Lists"
 msgstr "Fájllisták"
@@ -2060,22 +2060,22 @@ msgid "File Name Template:"
 msgstr "Fájlnév sablon:"
 
 msgid "File Operations Configuration"
-msgstr ""
+msgstr "Fájlműveletek konfigurációja"
 
 msgid "File Ops"
 msgstr "Fájlműveletek"
 
 msgid "File Panel"
-msgstr ""
+msgstr "Fájl panel"
 
 msgid "File Properties"
-msgstr ""
+msgstr "Fájl tulajdonságai"
 
 msgid "File Properties / Attributes"
 msgstr "Fájl tulajdonságok / attribútumok"
 
 msgid "File Save"
-msgstr ""
+msgstr "Fájl Mentés"
 
 msgid "File Views"
 msgstr "Fájlnézetek"
@@ -2084,10 +2084,10 @@ msgid "File already exists: %s"
 msgstr "A fájl már létezik: %s"
 
 msgid "File association"
-msgstr ""
+msgstr "Fájltársítás"
 
 msgid "File associations"
-msgstr ""
+msgstr "Fájltársítások"
 
 msgid "File names pattern:"
 msgstr "Fájlnevek mintája:"
@@ -2107,16 +2107,16 @@ msgid "File system plugins"
 msgstr "Fájlrendszer bővítmények"
 
 msgid "FileAssoc"
-msgstr ""
+msgstr "FileAssoc"
 
 msgid "FileInfo"
-msgstr ""
+msgstr "FileInfo"
 
 msgid "Filename style:"
 msgstr "Fájlnév stílus:"
 
 msgid "FilenameList"
-msgstr ""
+msgstr "Fájlnévlista"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -2133,7 +2133,7 @@ msgid "Files are identical"
 msgstr "A fájlok megegyeznek"
 
 msgid "Files first"
-msgstr ""
+msgstr "Először a fájlok"
 
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "Fájlok: %d, Könyvtárak: %d, Méret: %s (%d bájt)"
@@ -2145,16 +2145,16 @@ msgid "Filter & Verification"
 msgstr "Szűrő és Ellenőrzés"
 
 msgid "Filter Files by Date"
-msgstr ""
+msgstr "Fájlok szűrése dátum szerint"
 
 msgid "Filter Files by Extension"
-msgstr ""
+msgstr "Fájlok szűrése kiterjesztés szerint"
 
 msgid "Filter Files by Name"
-msgstr ""
+msgstr "Fájlok szűrése név szerint"
 
 msgid "Filter Files by Pattern"
-msgstr ""
+msgstr "Fájlok szűrése minta szerint"
 
 msgid "Filter cleared"
 msgstr "Szűrő törölve"
@@ -2166,28 +2166,28 @@ msgid "Filter icons by name…"
 msgstr "Ikonok szűrése név alapján..."
 
 msgid "FilterByDate"
-msgstr ""
+msgstr "FilterByDate"
 
 msgid "FilterByExt"
-msgstr ""
+msgstr "FilterByExt"
 
 msgid "FilterByName"
-msgstr ""
+msgstr "FilterByName"
 
 msgid "FilterByPattern"
-msgstr ""
+msgstr "FilterByPattern"
 
 msgid "FilterClear"
-msgstr ""
+msgstr "FilterClear"
 
 msgid "Find"
-msgstr ""
+msgstr "Keresse meg"
 
 msgid "Find & Replace"
 msgstr "Keresés és csere"
 
 msgid "Find Duplicate Files"
-msgstr ""
+msgstr "Keresse meg az ismétlődő fájlokat"
 
 #: src/atbcmder/ui/search_dlg.py:120
 #: src/atbcmder/ui/search_dlg.py:321
@@ -2207,7 +2207,7 @@ msgid "Find Prev"
 msgstr "Előző keresése"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Keresse meg az Előzőt"
 
 msgid "Find text inside files..."
 msgstr "Szöveg keresése a fájlokban..."
@@ -2222,13 +2222,13 @@ msgid "Find:"
 msgstr "Keresés:"
 
 msgid "FindDupes"
-msgstr ""
+msgstr "FindDupes"
 
 msgid "First"
-msgstr ""
+msgstr "Először is"
 
 msgid "First Difference"
-msgstr ""
+msgstr "Első különbség"
 
 msgid "First letter uppercase"
 msgstr "Első betű nagybetűs"
@@ -2246,36 +2246,38 @@ msgid "Fit width"
 msgstr "Igazítás szélességhez"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Javítva"
 
 msgid "Flat View Selection"
-msgstr ""
+msgstr "Lapos nézet kiválasztása"
 
 msgid "Flat buttons"
 msgstr "Lapos gombok"
 
 msgid "Flat view"
-msgstr ""
+msgstr "Lapos kilátás"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
+"Lapos nézet %d fájlnál csonkolva – szűkítse a hatókört, vagy eme"
+"lje fel a soft_cap értéket a beállításokban"
 
 msgid "Focus Command Line"
-msgstr ""
+msgstr "Fókusz Parancssor"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "Fókusz fa nézet"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "Fókusz parancssor"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "Koncentráljon a legbiztonságosabb tételre"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "Koncentrálj a legbiztonságosabbra"
 
 msgid "Folder"
 msgstr "Mappa"
@@ -2335,10 +2337,10 @@ msgid "Fully expand hotlist tree on open"
 msgstr "Kedvencek fa teljes kibontása megnyitáskor"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "GUI beállítások"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "GUISbeállítások"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2353,7 +2355,7 @@ msgid "General"
 msgstr "Általános"
 
 msgid "General Layout"
-msgstr ""
+msgstr "Általános elrendezés"
 
 msgid "General Plugin Settings"
 msgstr "Általános bővítmény beállítások"
@@ -2362,67 +2364,67 @@ msgid "Go To File"
 msgstr "Ugrás a fájlra"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Ugrás egy könyvtárba"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "Lépjen az Első elemre"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "Lépjen a Főkönyvtárba"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "Ugrás az Utolsó elemre"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "Lépjen a Következő meghajtóra"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "Lépjen a Következő mezőre"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "Lépjen a Következő fájlra"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "Ugrás a Következő elemre"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "Ugrás a Következő kiválasztott elemre"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "Lépjen a Következő lapra"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "Ugrás a következő lapra (Ctrl)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "Lépjen a Szülőkönyvtárba"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "Ugrás az Előző meghajtóhoz"
 
 msgid "Go to Previous Field"
-msgstr ""
+msgstr "Lépjen az Előző mezőre"
 
 msgid "Go to Previous File"
-msgstr ""
+msgstr "Ugrás az Előző fájlhoz"
 
 msgid "Go to Previous Item"
-msgstr ""
+msgstr "Ugrás az Előző elemre"
 
 msgid "Go to Previous Tab"
-msgstr ""
+msgstr "Lépjen az Előző lapra"
 
 msgid "Go to Previous Tab (Ctrl)"
-msgstr ""
+msgstr "Ugrás az előző lapra (Ctrl)"
 
 msgid "Go to Root Directory"
-msgstr ""
+msgstr "Lépjen a gyökérkönyvtárba"
 
 msgid "Go to first file"
 msgstr "Ugrás az első fájlra"
 
 msgid "Go to home directory"
-msgstr ""
+msgstr "Menjen a kezdőkönyvtárba"
 
 msgid "Go to last file"
 msgstr "Ugrás az utolsó fájlra"
@@ -2434,7 +2436,7 @@ msgid "Go to next file"
 msgstr "Ugrás a következő fájlra"
 
 msgid "Go to parent directory"
-msgstr ""
+msgstr "Lépjen a szülőkönyvtárba"
 
 msgid "Go to previous drive"
 msgstr "Ugrás az előző meghajtóra"
@@ -2443,13 +2445,13 @@ msgid "Go to previous file"
 msgstr "Ugrás az előző fájlra"
 
 msgid "Go to root directory"
-msgstr ""
+msgstr "Menjen a gyökérkönyvtárba"
 
 msgid "GotoNextFile"
-msgstr ""
+msgstr "GotoNextFile"
 
 msgid "GotoPrevFile"
-msgstr ""
+msgstr "Ugrás az Előző fájlhoz"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2458,7 +2460,7 @@ msgid "Group"
 msgstr "Csoport"
 
 msgid "GroupRename"
-msgstr ""
+msgstr "GroupRename"
 
 msgid "Grouping applied"
 msgstr "Csoportosítás alkalmazva"
@@ -2482,13 +2484,13 @@ msgid "Hashing: %s"
 msgstr "Hashelés: %s"
 
 msgid "Help"
-msgstr ""
+msgstr "Segítség"
 
 msgid "Help Contents"
-msgstr ""
+msgstr "Súgó Tartalom"
 
 msgid "Help Index"
-msgstr ""
+msgstr "Súgó Index"
 
 msgid "Help contents"
 msgstr "Súgó tartalma"
@@ -2500,22 +2502,22 @@ msgid "Help — ATBCmder"
 msgstr "Súgó — ATBCmder"
 
 msgid "Hex View"
-msgstr ""
+msgstr "Hex nézet"
 
 msgid "Hide filter panel when not focused"
 msgstr "Szűrőpanel elrejtése, ha nincs fókuszban"
 
 msgid "Hide matching items"
-msgstr ""
+msgstr "A megfelelő elemek elrejtése"
 
 msgid "History next"
-msgstr ""
+msgstr "Következő történelem"
 
 msgid "History prev"
-msgstr ""
+msgstr "Történelem előz"
 
 msgid "Horizontal File Panels"
-msgstr ""
+msgstr "Vízszintes fájlpanelek"
 
 msgid "Host is required."
 msgstr "Host megadása kötelező."
@@ -2534,10 +2536,10 @@ msgid "Hotkeys"
 msgstr "Gyorsbillentyűk"
 
 msgid "ICoConfig"
-msgstr ""
+msgstr "ICoConfig"
 
 msgid "Icon Configuration"
-msgstr ""
+msgstr "Ikon konfiguráció"
 
 msgid "Icon size:"
 msgstr "Ikon mérete:"
@@ -2561,7 +2563,7 @@ msgid "Ignore date"
 msgstr "Dátum figyelmen kívül hagyása"
 
 msgid "Image Center"
-msgstr ""
+msgstr "Képközpont"
 
 msgid "Image View — %s"
 msgstr "Képnéző — %s"
@@ -2570,25 +2572,27 @@ msgid "Image Viewing"
 msgstr "Képmegtekintés"
 
 msgid "Images"
-msgstr ""
+msgstr "Képek"
 
 msgid "Import Configuration"
 msgstr "Konfiguráció importálása"
 
 msgid "Import configuration from file"
-msgstr ""
+msgstr "Konfiguráció importálása fájlból"
 
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
 msgstr ""
+"Az importálás az összes jelenlegi beállítást lecseréli a kiválas"
+"ztott fájl tartalmára. Folytatja?"
 
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Dátum felvétele a naplófájl nevébe"
 
 msgid "Index"
-msgstr ""
+msgstr "Index"
 
 msgid "Initializing..."
 msgstr "Inicializálás..."
@@ -2600,43 +2604,43 @@ msgid "Insensitive"
 msgstr "Kis- és nagybetűkre nem érzékeny"
 
 msgid "Insert File Entry"
-msgstr ""
+msgstr "Fájlbejegyzés beszúrása"
 
 msgid "Insert into Directory Hotlist"
-msgstr ""
+msgstr "Beszúrás a Directory Hotlistba"
 
 msgid "InsertFileEntry"
-msgstr ""
+msgstr "InsertFileEntry"
 
 msgid "Inspired by ATBCmder / Total Commander."
 msgstr "Az ATBCmder / Total Commander ihlette."
 
 msgid "Install"
-msgstr ""
+msgstr "Telepítés"
 
 msgid "Install Application/Plugin"
-msgstr ""
+msgstr "Alkalmazás/bővítmény telepítése"
 
 msgid "Install DSX Plugin"
-msgstr ""
+msgstr "Telepítse a DSX plugint"
 
 msgid "Install DSX plugin"
-msgstr ""
+msgstr "Telepítse a DSX bővítményt"
 
 msgid "InstallDSXPlugin"
-msgstr ""
+msgstr "Telepítse a DSX bővítményt"
 
 msgid "Internal Editor"
-msgstr ""
+msgstr "Belső szerkesztő"
 
 msgid "Internal Viewer"
-msgstr ""
+msgstr "Belső néző"
 
 msgid "Internal command"
 msgstr "Belső parancs"
 
 msgid "InternalViewer"
-msgstr ""
+msgstr "InternalViewer"
 
 msgid "Invert Selection"
 msgstr "Kijelölés megfordítása"
@@ -2648,10 +2652,10 @@ msgid "Inverted"
 msgstr "Invertált"
 
 msgid "Invoke Editor"
-msgstr ""
+msgstr "Szerkesztő meghívása"
 
 msgid "Items"
-msgstr ""
+msgstr "Tételek"
 
 msgid "Keep saving setting modifications for next session"
 msgstr "A beállítások módosításainak megtartása a következő munkamenetre"
@@ -2660,16 +2664,16 @@ msgid "Keep terminal open"
 msgstr "Terminál nyitva tartása"
 
 msgid "Keyboard Settings"
-msgstr ""
+msgstr "Billentyűzet beállításai"
 
 msgid "Keyboard Shortcuts"
 msgstr "Billentyűparancsok"
 
 msgid "Keyboard Shortcuts Help"
-msgstr ""
+msgstr "Billentyűparancsok súgója"
 
 msgid "Keyboard reference"
-msgstr ""
+msgstr "Billentyűzet hivatkozás"
 
 msgid "Keyboard shortcuts help"
 msgstr "Billentyűparancsok súgója"
@@ -2689,22 +2693,22 @@ msgid "Language:"
 msgstr "Nyelv:"
 
 msgid "Last"
-msgstr ""
+msgstr "Utolsó"
 
 msgid "Last Accessed:"
 msgstr "Utolsó hozzáférés:"
 
 msgid "Last Difference"
-msgstr ""
+msgstr "Utolsó különbség"
 
 msgid "Last Modified:"
 msgstr "Utolsó módosítás:"
 
 msgid "Last Search"
-msgstr ""
+msgstr "Utolsó keresés"
 
 msgid "Last access"
-msgstr ""
+msgstr "Utolsó hozzáférés"
 
 msgid "Layout configuration"
 msgstr "Elrendezés konfigurációja"
@@ -2713,7 +2717,7 @@ msgid "Left Directory: <b>%s</b>"
 msgstr "Bal könyvtár: <b>%s</b>"
 
 msgid "Left Open Drives"
-msgstr ""
+msgstr "Nyissa meg a meghajtókat"
 
 msgid "Left is newer"
 msgstr "Bal oldali az újabb"
@@ -2728,7 +2732,7 @@ msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Bal: %d sor  |  Jobb: %d sor  |  %d különbség"
 
 msgid "List View Mode"
-msgstr ""
+msgstr "Listanézet mód"
 
 msgid "List view"
 msgstr "Listanézet"
@@ -2740,7 +2744,7 @@ msgid "Load List File"
 msgstr "Listafájl betöltése"
 
 msgid "Load Names From File"
-msgstr ""
+msgstr "Nevek betöltése fájlból"
 
 msgid "Load Selection from Clipboard"
 msgstr "Kijelölés betöltése a vágólapról"
@@ -2752,13 +2756,13 @@ msgid "Load Selection from File..."
 msgstr "Kijelölés betöltése fájlból..."
 
 msgid "Load Tab"
-msgstr ""
+msgstr "Lap betöltése"
 
 msgid "Load Tabs"
 msgstr "Fülek betöltése"
 
 msgid "Load Tabs from File"
-msgstr ""
+msgstr "Lapok betöltése fájlból"
 
 msgid "Load saved tab"
 msgstr "Mentett fül betöltése"
@@ -2768,10 +2772,10 @@ msgid "Load tabs from Favorite Tabs"
 msgstr "Lapok betöltése a Kedvenc lapokból"
 
 msgid "LoadSelectionFromFile"
-msgstr ""
+msgstr "LoadSelectionFromFile"
 
 msgid "LoadTabs"
-msgstr ""
+msgstr "LoadTabs"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -2779,7 +2783,7 @@ msgid "Log"
 msgstr "Napló"
 
 msgid "Log Command Line Parameters"
-msgstr ""
+msgstr "Parancssori paraméterek naplózása"
 
 msgid "Log File"
 msgstr "Naplófájl"
@@ -2797,7 +2801,7 @@ msgid "Log file does not exist."
 msgstr "A naplófájl nem létezik."
 
 msgid "Log files"
-msgstr ""
+msgstr "Naplófájlok"
 
 msgid "Log files (*.log);;All files (*)"
 msgstr "Naplófájlok (*.log);;Minden fájl (*)"
@@ -2819,22 +2823,22 @@ msgid "Log window cleared"
 msgstr "Naplóablak kiürítve"
 
 msgid "LogCmdLineParameters"
-msgstr ""
+msgstr "LogCmdLineParameters"
 
 msgid "Logging Setup"
-msgstr ""
+msgstr "Naplózás beállítása"
 
 msgid "LoggingSetup"
-msgstr ""
+msgstr "LoggingSetup"
 
 msgid "Long datetime format:"
 msgstr "Hosszú dátum formátum:"
 
 msgid "Main"
-msgstr ""
+msgstr "Fő"
 
 msgid "Make Directory"
-msgstr ""
+msgstr "Készítsen könyvtárat"
 
 msgid "Manage Connections..."
 msgstr "Kapcsolatok kezelése..."
@@ -2846,13 +2850,13 @@ msgid "Map Network Drive"
 msgstr "Hálózati meghajtó csatlakoztatása"
 
 msgid "Mark"
-msgstr ""
+msgstr "Mark"
 
 msgid "Mark Current Extension"
-msgstr ""
+msgstr "Jelölje meg az aktuális kiterjesztést"
 
 msgid "Mark Unmark All"
-msgstr ""
+msgstr "Kijelölés Összes kijelölésének megszüntetése"
 
 msgid "Mark all files"
 msgstr "Minden fájl kijelölése"
@@ -2882,25 +2886,25 @@ msgid "Mark group by pattern"
 msgstr "Csoport kijelölése minta szerint"
 
 msgid "MarkEverything"
-msgstr ""
+msgstr "MarkEverything"
 
 msgid "MarkExtension check"
-msgstr ""
+msgstr "MarkExtension ellenőrzés"
 
 msgid "MarkExtension uncheck"
-msgstr ""
+msgstr "MarkExtension törölje a jelölést"
 
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "MarkMarkAll mínusz"
 
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "MarkMarkAll plus"
 
 msgid "MarkMarkGroup"
-msgstr ""
+msgstr "MarkMarkGroup"
 
 msgid "MarkUnMarkAll"
-msgstr ""
+msgstr "MarkUnMarkAll"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -2911,7 +2915,7 @@ msgid "Match Ending"
 msgstr "Végén egyező"
 
 msgid "Match Pattern"
-msgstr ""
+msgstr "Match Pattern"
 
 msgid "Match beginning of filename"
 msgstr "Illeszkedés a fájlnév elejére"
@@ -2920,13 +2924,13 @@ msgid "Match ending of filename"
 msgstr "Illeszkedés a fájlnév végére"
 
 msgid "Match in Selection"
-msgstr ""
+msgstr "Match in Selection"
 
 msgid "MatchInSelection"
-msgstr ""
+msgstr "MatchInSelection"
 
 msgid "MatchPattern"
-msgstr ""
+msgstr "MatchPattern"
 
 msgid "Max size (0=unlimited):"
 msgstr "Max méret (0=korlátlan):"
@@ -2938,10 +2942,10 @@ msgid "Max text width:"
 msgstr "Max szövegszélesség:"
 
 msgid "Maximize Current Panel"
-msgstr ""
+msgstr "Aktuális panel maximalizálása"
 
 msgid "Maximize Window"
-msgstr ""
+msgstr "Ablak maximalizálása"
 
 msgid "Maximize panel"
 msgstr "Panel maximalizálása"
@@ -2966,7 +2970,7 @@ msgid "Maximum results:"
 msgstr "Maximális találat:"
 
 msgid "Maximum width"
-msgstr ""
+msgstr "Maximális szélesség"
 
 #: src/atbcmder/ui/options/page_toolbar.py:240
 msgid "Menu"
@@ -2982,13 +2986,13 @@ msgid "Min size:"
 msgstr "Min méret:"
 
 msgid "Minimize Window"
-msgstr ""
+msgstr "Az ablak kicsinyítése"
 
 msgid "Minimize window"
-msgstr ""
+msgstr "Az ablak kicsinyítése"
 
 msgid "Mixed"
-msgstr ""
+msgstr "Vegyes"
 
 msgid "Model API test failed: %s"
 msgstr "Modell API teszt sikertelen: %s"
@@ -3006,10 +3010,10 @@ msgid "Modified within last:"
 msgstr "Módosítva az utóbbi időben:"
 
 msgid "Mouse Options"
-msgstr ""
+msgstr "Egér beállításai"
 
 msgid "MouseOptions"
-msgstr ""
+msgstr "MouseOptions"
 
 #: src/atbcmder/ui/main_window.py:723
 #: src/atbcmder/ui/main_window.py:1419
@@ -3025,22 +3029,22 @@ msgid "Move Down"
 msgstr "Mozgatás le"
 
 msgid "Move Files"
-msgstr ""
+msgstr "Fájlok áthelyezése"
 
 msgid "Move Tab Left"
-msgstr ""
+msgstr "Lap mozgatása balra"
 
 msgid "Move Tab Right"
-msgstr ""
+msgstr "Tabulátor mozgatása jobbra"
 
 msgid "Move Tab to Other Panel"
-msgstr ""
+msgstr "A lap áthelyezése az Egyéb panelre"
 
 msgid "Move Up"
 msgstr "Mozgatás fel"
 
 msgid "Move Without Confirmation"
-msgstr ""
+msgstr "Mozgás megerősítés nélkül"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -3073,10 +3077,10 @@ msgid "Multi-&Rename Tool"
 msgstr "(Több)fájl átnevezése"
 
 msgid "Multi-Rename"
-msgstr ""
+msgstr "Többszörös átnevezés"
 
 msgid "Multi-Rename Group"
-msgstr ""
+msgstr "Több csoport átnevezése"
 
 #: src/atbcmder/ui/multi_rename.py:29
 #: src/atbcmder/ui/multi_rename.py:311
@@ -3117,7 +3121,7 @@ msgid "Network &Disconnect"
 msgstr "Hálózat &leválasztás"
 
 msgid "Network Browser"
-msgstr ""
+msgstr "Hálózati böngésző"
 
 msgid "Network Disconnect"
 msgstr "Hálózati meghajtó leválasztása"
@@ -3156,10 +3160,10 @@ msgid "New Name"
 msgstr "Új név"
 
 msgid "New Search"
-msgstr ""
+msgstr "Új keresés"
 
 msgid "New Search Clear Filters"
-msgstr ""
+msgstr "Új keresés Szűrők törlése"
 
 msgid "New files position:"
 msgstr "Új fájlok pozíciója:"
@@ -3168,10 +3172,10 @@ msgid "New tab"
 msgstr "Új fül"
 
 msgid "New tab in left panel"
-msgstr ""
+msgstr "Új lap a bal oldali panelen"
 
 msgid "New tab in right panel"
-msgstr ""
+msgstr "Új lap a jobb oldali panelen"
 
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:355
@@ -3182,37 +3186,37 @@ msgid "Next 1MB ⏩"
 msgstr "Következő 1MB ⏩"
 
 msgid "Next Difference"
-msgstr ""
+msgstr "Következő különbség"
 
 msgid "Next Page"
 msgstr "Következő oldal"
 
 msgid "Next in History"
-msgstr ""
+msgstr "Következő a történelemben"
 
 msgid "Next tab"
 msgstr "Következő fül"
 
 msgid "Next tab (Ctrl)"
-msgstr ""
+msgstr "Következő lap (Ctrl)"
 
 msgid "Next →"
 msgstr "Következő →"
 
 msgid "NextField"
-msgstr ""
+msgstr "Következő mező"
 
 msgid "NextSelected"
-msgstr ""
+msgstr "KövetkezőKiválasztva"
 
 msgid "NextView"
-msgstr ""
+msgstr "Következőnézet"
 
 msgid "No Semantic Command history"
 msgstr "Nincs szemantikus parancselőzmény"
 
 msgid "No Sorting"
-msgstr ""
+msgstr "Nincs válogatás"
 
 msgid "No VFS plugins available"
 msgstr "Nem érhető el VFS beépülő modul"
@@ -3253,7 +3257,7 @@ msgid "No track selected"
 msgstr "Nincs kiválasztott sáv"
 
 msgid "NoFilter"
-msgstr ""
+msgstr "NoFilter"
 
 msgid "Normal (Deflated)"
 msgstr "Normál (Tömörített)"
@@ -3262,10 +3266,10 @@ msgid "Not Available"
 msgstr "Nem elérhető"
 
 msgid "Numlock"
-msgstr ""
+msgstr "Numlock"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Occupied Space"
 msgstr "Foglalt hely"
@@ -3289,49 +3293,49 @@ msgid "Open &Folder in a New Tab"
 msgstr "Mappa megnyitása ú&j lapon"
 
 msgid "Open Archive"
-msgstr ""
+msgstr "Nyissa meg az Archívumot"
 
 msgid "Open Checksum File"
 msgstr "Ellenőrző összeg fájl megnyitása"
 
 msgid "Open Drive Selection"
-msgstr ""
+msgstr "Nyissa meg a Drive Selection elemet"
 
 msgid "Open File in Left Panel"
-msgstr ""
+msgstr "Nyissa meg a fájlt a bal oldali panelen"
 
 msgid "Open File in Right Panel"
-msgstr ""
+msgstr "Nyissa meg a fájlt a jobb oldali panelen"
 
 msgid "Open File/Directory"
-msgstr ""
+msgstr "Nyissa meg a Fájl/könyvtárat"
 
 msgid "Open Internal Viewer"
-msgstr ""
+msgstr "Nyissa meg a Belső megjelenítőt"
 
 msgid "Open New Tab"
-msgstr ""
+msgstr "Nyissa meg az Új lapot"
 
 msgid "Open New Tab in Left Panel"
-msgstr ""
+msgstr "Nyissa meg az Új lapot a bal oldali panelen"
 
 msgid "Open New Tab in Right Panel"
-msgstr ""
+msgstr "Nyissa meg az Új lapot a jobb oldali panelen"
 
 msgid "Open Options Dialog"
-msgstr ""
+msgstr "Nyissa meg a Beállítások párbeszédpanelt"
 
 msgid "Open Path from History"
-msgstr ""
+msgstr "Nyissa meg az Útvonalat a történelemből"
 
 msgid "Open Preferences"
 msgstr "Beállítások megnyitása"
 
 msgid "Open Tab Barrier"
-msgstr ""
+msgstr "Nyissa meg a Tabulátort"
 
 msgid "Open Terminal Window"
-msgstr ""
+msgstr "Nyissa meg a Terminál ablakot"
 
 msgid "Open Toolbar File"
 msgstr "Eszköztár fájl megnyitása"
@@ -3346,25 +3350,25 @@ msgid "Open file/folder"
 msgstr "Fájl/mappa megnyitása"
 
 msgid "Open in left panel"
-msgstr ""
+msgstr "Nyissa meg a bal oldali panelen"
 
 msgid "Open in right panel"
-msgstr ""
+msgstr "Nyissa meg a jobb oldali panelen"
 
 msgid "Open path from history"
 msgstr "Útvonal megnyitása az előzményekből"
 
 msgid "Open tab"
-msgstr ""
+msgstr "Lap megnyitása"
 
 msgid "Open tab barrier"
-msgstr ""
+msgstr "Nyissa meg a fület"
 
 msgid "Open with Associated Application"
-msgstr ""
+msgstr "Megnyitás a társított alkalmazással"
 
 msgid "Open with associated program"
-msgstr ""
+msgstr "Megnyitás a kapcsolódó programmal"
 
 msgid "Operation"
 msgstr "Művelet"
@@ -3395,10 +3399,10 @@ msgid "Operations Viewer"
 msgstr "Műveletfigyelő"
 
 msgid "OperationsConfig"
-msgstr ""
+msgstr "OperationsConfig"
 
 msgid "OperationsPanel"
-msgstr ""
+msgstr "OperationsPanel"
 
 msgid "Optional (ZIP only)"
 msgstr "Opcionális (csak ZIP)"
@@ -3413,37 +3417,37 @@ msgid "Options"
 msgstr "Beállítások"
 
 msgid "OptionsDirectory SortCheck"
-msgstr ""
+msgstr "OptionsDirectory SortCheck"
 
 msgid "OptionsFileHotlist"
-msgstr ""
+msgstr "OptionsFileHotlist"
 
 msgid "OptionsIgnoreList"
-msgstr ""
+msgstr "OptionsIgnoreList"
 
 msgid "OptionsLeftPanel"
-msgstr ""
+msgstr "OptionsLeftPanel"
 
 msgid "OptionsMisc"
-msgstr ""
+msgstr "OptionsMisc"
 
 msgid "OptionsPanel"
-msgstr ""
+msgstr "Options Panel"
 
 msgid "OptionsPreview"
-msgstr ""
+msgstr "OptionsPreview"
 
 msgid "OptionsRightPanel"
-msgstr ""
+msgstr "OptionsRightPanel"
 
 msgid "OptionsTabs"
-msgstr ""
+msgstr "Beállítások lapok"
 
 msgid "OptionsTree"
-msgstr ""
+msgstr "OptionsTree"
 
 msgid "OptionsView"
-msgstr ""
+msgstr "OptionsView"
 
 #: src/atbcmder/ui/options/page_hotlist.py:75
 msgid "Other options"
@@ -3481,7 +3485,7 @@ msgid "Owner"
 msgstr "Tulajdonos"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
@@ -3489,7 +3493,7 @@ msgid "Pack Files"
 msgstr "Fájlok becsomagolása"
 
 msgid "Pack Files into Archive"
-msgstr ""
+msgstr "Csomagolja be a fájlokat az archívumba"
 
 msgid "Pack files into archive"
 msgstr "Fájlok csomagolása archívumba"
@@ -3506,7 +3510,7 @@ msgid "Packer"
 msgstr "Csomagoló"
 
 msgid "Packer configuration"
-msgstr ""
+msgstr "Packer konfiguráció"
 
 msgid "Packing files..."
 msgstr "Fájlok csomagolása..."
@@ -3530,10 +3534,10 @@ msgid "Paste"
 msgstr "Beillesztés"
 
 msgid "Paste From Clipboard"
-msgstr ""
+msgstr "Beillesztés a vágólapról"
 
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "Beillesztés a vágólapról"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/ui/options/page_plugins.py:90
@@ -3552,16 +3556,16 @@ msgid "Pause"
 msgstr "Szünet"
 
 msgid "Pause Copy Operation"
-msgstr ""
+msgstr "A másolási művelet szüneteltetése"
 
 msgid "PauseCopy"
-msgstr ""
+msgstr "PauseCopy"
 
 msgid "Paused."
 msgstr "Felfüggesztve."
 
 msgid "Permissions"
-msgstr ""
+msgstr "Engedélyek"
 
 msgid "Permissions (UNIX)"
 msgstr "Jogosultságok (UNIX)"
@@ -3570,7 +3574,7 @@ msgid "Play"
 msgstr "Lejátszás"
 
 msgid "Play Wave File"
-msgstr ""
+msgstr "Játssz Wave fájlt"
 
 msgid "Please select files to rename first."
 msgstr "Kérjük, előbb jelölje ki az átnevezendő fájlokat."
@@ -3586,22 +3590,22 @@ msgid "Port:"
 msgstr "Port:"
 
 msgid "Preferences"
-msgstr ""
+msgstr "Preferences"
 
 msgid "Preferences..."
-msgstr ""
+msgstr "Beállítások..."
 
 msgid "Presentations"
-msgstr ""
+msgstr "Előadások"
 
 msgid "Prev"
 msgstr "Előző"
 
 msgid "PrevField"
-msgstr ""
+msgstr "PrevField"
 
 msgid "PrevView"
-msgstr ""
+msgstr "PrevView"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
@@ -3611,19 +3615,19 @@ msgid "Preview Contents:"
 msgstr "Tartalom előnézete:"
 
 msgid "Previous Difference"
-msgstr ""
+msgstr "Előző különbség"
 
 msgid "Previous Page"
 msgstr "Előző oldal"
 
 msgid "Previous in History"
-msgstr ""
+msgstr "Előző a történelemben"
 
 msgid "Previous tab"
 msgstr "Előző fül"
 
 msgid "Previous tab (Ctrl)"
-msgstr ""
+msgstr "Előző lap (Ctrl)"
 
 msgid "Primary Shortcut"
 msgstr "Elsődleges gyorsbillentyű"
@@ -3632,10 +3636,10 @@ msgid "Primary Shortcut:"
 msgstr "Elsődleges gyorsbillentyű:"
 
 msgid "Print File"
-msgstr ""
+msgstr "Fájl nyomtatása"
 
 msgid "Printer"
-msgstr ""
+msgstr "Nyomtató"
 
 msgid "Priority"
 msgstr "Prioritás"
@@ -3684,7 +3688,7 @@ msgid "Queue #3"
 msgstr "3. Várólista"
 
 msgid "Quick Connect to FTP"
-msgstr ""
+msgstr "Gyors csatlakozás FTP-hez"
 
 msgid "Quick FTP connect"
 msgstr "Gyors FTP kapcsolódás"
@@ -3694,49 +3698,49 @@ msgid "Quick Filter"
 msgstr "Gyorsszűrő"
 
 msgid "Quick Filter: Check All"
-msgstr ""
+msgstr "Gyorsszűrő: Mindent kijelöl"
 
 msgid "Quick Filter: Uncheck All"
-msgstr ""
+msgstr "Gyorsszűrő: Törölje az Összes bejelölését"
 
 msgid "Quick Options Menu"
-msgstr ""
+msgstr "Gyors opciók menü"
 
 msgid "Quick Search"
-msgstr ""
+msgstr "Gyors keresés"
 
 msgid "Quick Search/Filter"
 msgstr "Gyorskeresés/Szűrő"
 
 msgid "Quick Search: Check All"
-msgstr ""
+msgstr "Gyorskeresés: Mindent kijelöl"
 
 msgid "Quick Search: Uncheck All"
-msgstr ""
+msgstr "Gyorskeresés: Törölje az Összes bejelölését"
 
 msgid "Quick filter"
-msgstr ""
+msgstr "Gyors szűrő"
 
 msgid "Quick options"
 msgstr "Gyorsbeállítások"
 
 msgid "Quick search"
-msgstr ""
+msgstr "Gyors keresés"
 
 msgid "Quick view (preview)"
 msgstr "Gyorsnézet (előnézet)"
 
 msgid "QuickFilter checkAll"
-msgstr ""
+msgstr "QuickFilter check All"
 
 msgid "QuickFilter uncheckAll"
-msgstr ""
+msgstr "A QuickFilter törölje az Összes bejelölését"
 
 msgid "QuickSearch checkAll"
-msgstr ""
+msgstr "QuickSearch check All"
 
 msgid "QuickSearch uncheckAll"
-msgstr ""
+msgstr "Gyorskeresés törölje az Összes jelölést"
 
 #: src/atbcmder/ui/main_window.py:1104
 msgid "Re&verse Order"
@@ -3758,13 +3762,13 @@ msgid "Ready"
 msgstr "Kész"
 
 msgid "Ready."
-msgstr ""
+msgstr "Kész."
 
 msgid "Reason"
 msgstr "Indok"
 
 msgid "Redo Last Action"
-msgstr ""
+msgstr "Utolsó akció újraindítása"
 
 #: src/atbcmder/ui/main_window.py:1465
 #: src/atbcmder/ui/options/page_hotkeys.py:279
@@ -3772,37 +3776,37 @@ msgid "Refresh"
 msgstr "Frissítés"
 
 msgid "Refresh Active Panel"
-msgstr ""
+msgstr "Aktív panel frissítése"
 
 msgid "Refresh Directory Hotlist"
-msgstr ""
+msgstr "A Directory Hotlist frissítése"
 
 msgid "Refresh Network Drive"
-msgstr ""
+msgstr "Frissítse a hálózati meghajtót"
 
 msgid "Refresh Tree List"
-msgstr ""
+msgstr "Frissítse a falistát"
 
 msgid "Refresh Without Clearing Selection"
-msgstr ""
+msgstr "Frissítés a kijelölés törlése nélkül"
 
 msgid "Refresh network connections"
-msgstr ""
+msgstr "Frissítse a hálózati kapcsolatokat"
 
 msgid "Refresh panel"
 msgstr "Panel frissítése"
 
 msgid "RefreshNoClear"
-msgstr ""
+msgstr "RefreshNoClear"
 
 msgid "Relative"
-msgstr ""
+msgstr "Rokon"
 
 msgid "Relative Path"
 msgstr "Relatív útvonal"
 
 msgid "Reload"
-msgstr ""
+msgstr "Újratöltés"
 
 #: src/atbcmder/ui/main_window.py:1222
 msgid "Reload the last Favorite Tabs loaded"
@@ -3818,13 +3822,13 @@ msgid "Remote Path:"
 msgstr "Távoli útvonal:"
 
 msgid "Remove"
-msgstr ""
+msgstr "Távolítsa el"
 
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr ""
+msgstr "Távolítsa el az irreleváns Hotlist bejegyzéseket"
 
 msgid "Remove irrelevant dir hotlist"
-msgstr ""
+msgstr "Irreleváns dir hotlist eltávolítása"
 
 #: src/atbcmder/ui/main_window.py:739
 #: src/atbcmder/ui/main_window.py:744
@@ -3845,7 +3849,7 @@ msgid "Rename File"
 msgstr "Fájl átnevezése"
 
 msgid "Rename File In-Place"
-msgstr ""
+msgstr "Helyben nevezze át a fájlt"
 
 msgid "Rename Tab"
 msgstr "Fül átnevezése"
@@ -3860,7 +3864,7 @@ msgid "Rename selected file"
 msgstr "Kijelölt fájl átnevezése"
 
 msgid "RenameNoDialog"
-msgstr ""
+msgstr "RenameNoDialog"
 
 msgid "Repeat password when packing"
 msgstr "Jelszó megismétlése csomagoláskor"
@@ -3876,49 +3880,49 @@ msgid "Reserve space"
 msgstr "Helyfoglalás"
 
 msgid "Reset All"
-msgstr ""
+msgstr "Összes visszaállítása"
 
 msgid "Reset Defaults"
-msgstr ""
+msgstr "Alapértékek visszaállítása"
 
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Állítsa vissza a nagyítást"
 
 msgid "Restore Backup"
-msgstr ""
+msgstr "Biztonsági másolat visszaállítása"
 
 msgid "Restore Default Toolbar"
-msgstr ""
+msgstr "Alapértelmezett eszköztár visszaállítása"
 
 msgid "Restore Default UI Font"
-msgstr ""
+msgstr "Visszaállítja az alapértelmezett felhasználói felület betűtípust"
 
 msgid "Restore Previous Selection"
-msgstr ""
+msgstr "Előző kijelölés visszaállítása"
 
 msgid "Restore Selection"
 msgstr "Kijelölés visszaállítása"
 
 msgid "Restore Tabs"
-msgstr ""
+msgstr "Lapok visszaállítása"
 
 msgid "Restore Window"
-msgstr ""
+msgstr "Ablak visszaállítása"
 
 msgid "Restore default sorting"
-msgstr ""
+msgstr "Az alapértelmezett rendezés visszaállítása"
 
 msgid "Restore window"
 msgstr "Ablak visszaállítása"
 
 msgid "RestoreSelection"
-msgstr ""
+msgstr "RestoreSelection"
 
 msgid "RestoreTabs"
-msgstr ""
+msgstr "RestoreTabs"
 
 msgid "Resume"
-msgstr ""
+msgstr "Folytatás"
 
 msgid "Resuming... Please wait."
 msgstr "Folytatás... Kérjük, várjon."
@@ -3928,22 +3932,22 @@ msgid "Reuse existing tab when possible"
 msgstr "Meglévő lap újrafelhasználása lehetőség szerint"
 
 msgid "Reverse Sort Order"
-msgstr ""
+msgstr "Fordított rendezési sorrend"
 
 msgid "Reverse Sorting Order"
-msgstr ""
+msgstr "Fordított rendezési sorrend"
 
 msgid "Reverse sort order"
 msgstr "Fordított rendezési sorrend"
 
 msgid "ReverseOrder"
-msgstr ""
+msgstr "ReverseOrder"
 
 msgid "Right Directory: <b>%s</b>"
 msgstr "Jobb könyvtár: <b>%s</b>"
 
 msgid "Right Open Drives"
-msgstr ""
+msgstr "Jobb oldali nyitott meghajtók"
 
 msgid "Right is newer"
 msgstr "Jobb oldali az újabb"
@@ -3960,13 +3964,13 @@ msgid "Run &Terminal"
 msgstr "&Terminál indítása"
 
 msgid "Run Lua script"
-msgstr ""
+msgstr "Futtassa a Lua szkriptet"
 
 msgid "Run Script"
-msgstr ""
+msgstr "Futtassa a szkriptet"
 
 msgid "Run Terminal"
-msgstr ""
+msgstr "Futtassa a Terminált"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -3974,7 +3978,7 @@ msgid "Run in terminal"
 msgstr "Futtatás terminálban"
 
 msgid "Runtime properties"
-msgstr ""
+msgstr "Futásidejű tulajdonságok"
 
 msgid "SMB VFS"
 msgstr "SMB VFS"
@@ -3985,7 +3989,7 @@ msgid "Save"
 msgstr "Mentés"
 
 msgid "Save All Tabs"
-msgstr ""
+msgstr "Mentse az összes lapot"
 
 msgid "Save Archive"
 msgstr "Archívum mentése"
@@ -3994,19 +3998,19 @@ msgid "Save Checksums"
 msgstr "Ellenőrző összegek mentése"
 
 msgid "Save Command Line History"
-msgstr ""
+msgstr "Parancssori előzmények mentése"
 
 msgid "Save Connection"
 msgstr "Kapcsolat mentése"
 
 msgid "Save Current Selection"
-msgstr ""
+msgstr "Az aktuális kijelölés mentése"
 
 msgid "Save Favorite Tabs"
 msgstr "Kedvenc fülek mentése"
 
 msgid "Save File Position"
-msgstr ""
+msgstr "Mentse el a fájl pozícióját"
 
 #: src/atbcmder/ui/main_window.py:1255
 msgid "Save Position"
@@ -4016,7 +4020,7 @@ msgid "Save Selection"
 msgstr "Kijelölés mentése"
 
 msgid "Save Selection State"
-msgstr ""
+msgstr "Kijelölés állapotának mentése"
 
 msgid "Save Selection to File"
 msgstr "Kijelölés mentése fájlba"
@@ -4029,7 +4033,7 @@ msgid "Save Settings"
 msgstr "Beállítások mentése"
 
 msgid "Save Tab"
-msgstr ""
+msgstr "Lap mentése"
 
 msgid "Save Tabs"
 msgstr "Fülek mentése"
@@ -4055,19 +4059,19 @@ msgid "Save to File"
 msgstr "Mentés fájlba"
 
 msgid "SaveCommandLine"
-msgstr ""
+msgstr "SaveCommandLine"
 
 msgid "SaveFilePosition"
-msgstr ""
+msgstr "SaveFilePosition"
 
 msgid "SaveSelection"
-msgstr ""
+msgstr "SaveSelection"
 
 msgid "SaveSelectionToFile"
-msgstr ""
+msgstr "SaveSelectionToFile"
 
 msgid "SaveTabs"
-msgstr ""
+msgstr "SaveTabs"
 
 msgid "Saved"
 msgstr "Mentve"
@@ -4085,10 +4089,10 @@ msgid "Scanning: %s"
 msgstr "Szkennelés: %s"
 
 msgid "Script Manager"
-msgstr ""
+msgstr "Script Manager"
 
 msgid "Script manager"
-msgstr ""
+msgstr "Szkriptkezelő"
 
 #: src/atbcmder/ui/viewer.py:103
 #: src/atbcmder/ui/editor.py:116
@@ -4111,7 +4115,7 @@ msgid "Search finished. %d %s found."
 msgstr "Keresés befejeződött. %d %s találat."
 
 msgid "Search for Files"
-msgstr ""
+msgstr "Keresse meg a Fájlokat"
 
 msgid "Search for files"
 msgstr "Fájlok keresése"
@@ -4124,13 +4128,13 @@ msgid "Search for these items"
 msgstr "Keresés ezekben az elemekben"
 
 msgid "Search in Files"
-msgstr ""
+msgstr "Keresés a Fájlokban"
 
 msgid "Search in Next Item"
-msgstr ""
+msgstr "Keresés a következő tételben"
 
 msgid "Search in Previous Item"
-msgstr ""
+msgstr "Keresés az előző tételben"
 
 msgid "Search in directory:"
 msgstr "Keresés könyvtárban:"
@@ -4139,7 +4143,7 @@ msgid "Search in files"
 msgstr "Keresés a fájlokban"
 
 msgid "Search results"
-msgstr ""
+msgstr "Keresési eredmények"
 
 msgid "Search stopped. %d %s found."
 msgstr "Keresés megszakítva. %d %s találat."
@@ -4151,10 +4155,10 @@ msgid "Search:"
 msgstr "Keresés:"
 
 msgid "SearchInNext"
-msgstr ""
+msgstr "SearchInNext"
 
 msgid "SearchInPrev"
-msgstr ""
+msgstr "SearchInPrev"
 
 msgid "Searching with Spotlight..."
 msgstr "Keresés Spotlight segítségével..."
@@ -4166,7 +4170,7 @@ msgid "Secondary Shortcut:"
 msgstr "Másodlagos gyorsbillentyű:"
 
 msgid "Secure Delete (Wipe) Files"
-msgstr ""
+msgstr "Fájlok biztonságos törlése (törlése)."
 
 msgid "Secure Delete (Wipe)..."
 msgstr "Biztonságos törlés (Megsemmisítés)..."
@@ -4179,16 +4183,16 @@ msgid "Select All"
 msgstr "Összes kijelölése"
 
 msgid "Select All (Plus)"
-msgstr ""
+msgstr "Az összes kijelölése (plusz)"
 
 msgid "Select All Files"
-msgstr ""
+msgstr "Válassza az Összes fájl lehetőséget"
 
 msgid "Select All with Current Extension"
-msgstr ""
+msgstr "Válassza az Összes aktuális kiterjesztéssel lehetőséget"
 
 msgid "Select All with Current Name"
-msgstr ""
+msgstr "Válassza az Összes jelenlegi névvel lehetőséget"
 
 msgid "Select All with Same &Name"
 msgstr "Összes azonos &nevű kijelölése"
@@ -4212,7 +4216,7 @@ msgid "Select Directory"
 msgstr "Könyvtár kiválasztása"
 
 msgid "Select Everything"
-msgstr ""
+msgstr "Válassza a Mindent"
 
 msgid "Select Group"
 msgstr "Csoport kijelölése"
@@ -4221,7 +4225,7 @@ msgid "Select Group (Wildcard)..."
 msgstr "Csoport kijelölése (helyettesítő karakter)..."
 
 msgid "Select Group by Pattern"
-msgstr ""
+msgstr "Válassza a Csoportosítás minta szerint lehetőséget"
 
 msgid "Select Icon"
 msgstr "Ikon kiválasztása"
@@ -4236,7 +4240,7 @@ msgid "Select Output Directory"
 msgstr "Kimeneti könyvtár kiválasztása"
 
 msgid "Select Pattern"
-msgstr ""
+msgstr "Válassza a Minta lehetőséget"
 
 msgid "Select Search Start Directory"
 msgstr "Keresés indító könyvtár kiválasztása"
@@ -4245,22 +4249,22 @@ msgid "Select all"
 msgstr "Összes kijelölése"
 
 msgid "Select by Attributes"
-msgstr ""
+msgstr "Válassza ki az attribútumok alapján"
 
 msgid "Select by Content"
-msgstr ""
+msgstr "Válasszon tartalom szerint"
 
 msgid "Select by Date"
-msgstr ""
+msgstr "Válasszon dátum szerint"
 
 msgid "Select by Extension (Check)"
-msgstr ""
+msgstr "Kiterjesztés szerinti kijelölés (ellenőrzés)"
 
 msgid "Select by Extension (Uncheck)"
-msgstr ""
+msgstr "Kiterjesztés szerinti kijelölés (törölje a bejelölést)"
 
 msgid "Select by Size"
-msgstr ""
+msgstr "Válasszon méret szerint"
 
 msgid "Select destination"
 msgstr "Cél kiválasztása"
@@ -4272,7 +4276,7 @@ msgid "Select log file"
 msgstr "Naplófájl kiválasztása"
 
 msgid "Select or deselect file"
-msgstr ""
+msgstr "Válassza ki vagy törölje a fájl kijelölését"
 
 msgid "Select program"
 msgstr "Program kiválasztása"
@@ -4281,7 +4285,7 @@ msgid "Select tab set:"
 msgstr "Fülkészlet kiválasztása:"
 
 msgid "SelectSave"
-msgstr ""
+msgstr "Válassza a Mentés lehetőséget"
 
 msgid "Selected"
 msgstr "Kijelölt"
@@ -4290,7 +4294,7 @@ msgid "Selected %d visible items"
 msgstr "Kijelölve %d látható elem"
 
 msgid "Selected items"
-msgstr ""
+msgstr "Kiválasztott elemek"
 
 msgid "Selection cleared"
 msgstr "Kijelölés törölve"
@@ -4323,10 +4327,10 @@ msgid "Semantic: %s"
 msgstr "Szemantika: %s"
 
 msgid "Send Selected via Email"
-msgstr ""
+msgstr "Kiválasztott küldése e-mailben"
 
 msgid "SendByEmail"
-msgstr ""
+msgstr "SendByEmail"
 
 msgid "Sensitive"
 msgstr "Kis- és nagybetűkre érzékeny"
@@ -4336,103 +4340,103 @@ msgid "Separator"
 msgstr "Elválasztó"
 
 msgid "Set All File Properties"
-msgstr ""
+msgstr "Állítsa be az összes fájltulajdonságot"
 
 msgid "Set Application Locale"
-msgstr ""
+msgstr "Állítsa be az Alkalmazás területi beállítását"
 
 msgid "Set Bookmarks"
-msgstr ""
+msgstr "Állítsa be a könyvjelzőket"
 
 msgid "Set Current Directory"
-msgstr ""
+msgstr "Állítsa be az aktuális könyvtárat"
 
 msgid "Set Export Command"
-msgstr ""
+msgstr "Állítsa be az Exportálási parancsot"
 
 msgid "Set File Date/Time"
-msgstr ""
+msgstr "Állítsa be a fájl dátumát/idejét"
 
 msgid "Set File Properties"
-msgstr ""
+msgstr "Állítsa be a Fájl tulajdonságait"
 
 msgid "Set Home Directory"
-msgstr ""
+msgstr "Állítsa be a kezdőkönyvtárat"
 
 msgid "Set Import Command"
-msgstr ""
+msgstr "Állítsa be az Import parancsot"
 
 msgid "Set Mark Selection"
-msgstr ""
+msgstr "Jelölés kiválasztása"
 
 msgid "Set New Directory"
-msgstr ""
+msgstr "Új könyvtár beállítása"
 
 msgid "Set Path"
-msgstr ""
+msgstr "Útvonal beállítása"
 
 msgid "Set Path from History"
-msgstr ""
+msgstr "Útvonal beállítása a történelemből"
 
 msgid "Set Path from Panel"
-msgstr ""
+msgstr "Útvonal beállítása a panelről"
 
 msgid "Set Relative Path"
-msgstr ""
+msgstr "Relatív útvonal beállítása"
 
 msgid "Set Target Directory Equal to Source"
-msgstr ""
+msgstr "Állítsa be a célkönyvtárat a Forrás értékre"
 
 msgid "Set UI Font"
-msgstr ""
+msgstr "Állítsa be a felhasználói felület betűtípusát"
 
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr "Állítsa be az API-kulcsot, modellt és alap URL-t a beállításokban."
 
 msgid "Set current directory"
-msgstr ""
+msgstr "Állítsa be az aktuális könyvtárat"
 
 msgid "Set file date/time"
 msgstr "Fájl dátumának/idejének beállítása"
 
 msgid "Set filename color"
-msgstr ""
+msgstr "Állítsa be a fájlnév színét"
 
 msgid "SetAllFileProperties"
-msgstr ""
+msgstr "SetAllFileProperties"
 
 msgid "SetBookmarks"
-msgstr ""
+msgstr "Könyvjelzők beállítása"
 
 msgid "SetExportCommand"
-msgstr ""
+msgstr "SetExportCommand"
 
 msgid "SetHomeDir"
-msgstr ""
+msgstr "SetHomeDir"
 
 msgid "SetImportCommand"
-msgstr ""
+msgstr "SetImportCommand"
 
 msgid "SetLocale"
-msgstr ""
+msgstr "SetLocale"
 
 msgid "SetMarkSelection"
-msgstr ""
+msgstr "SetMarkSelection"
 
 msgid "SetNewDir"
-msgstr ""
+msgstr "SetNewDir"
 
 msgid "SetPath"
-msgstr ""
+msgstr "SetPath"
 
 msgid "SetPathFromHistory"
-msgstr ""
+msgstr "SetPathFromHistory"
 
 msgid "SetPathFromPanel"
-msgstr ""
+msgstr "SetPathFromPanel"
 
 msgid "SetRelativePath"
-msgstr ""
+msgstr "SetRelativePath"
 
 #: src/atbcmder/ui/checksum_dlg.py:80
 #: src/atbcmder/ui/checksum_dlg.py:257
@@ -4443,10 +4447,10 @@ msgid "Settings saved"
 msgstr "Beállítások elmentve"
 
 msgid "Setup Plugins"
-msgstr ""
+msgstr "Beépülő bővítmények"
 
 msgid "Shell Execute"
-msgstr ""
+msgstr "Shell Végrehajtás"
 
 #: src/atbcmder/ui/main_window.py:986
 msgid "Sho&w Occupied Space"
@@ -4456,7 +4460,7 @@ msgid "Shortcut Conflict"
 msgstr "Billentyűparancs ütközés"
 
 msgid "ShortcutBar"
-msgstr ""
+msgstr "ShortcutBar"
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -4467,178 +4471,178 @@ msgid "Show &Hidden/System Files"
 msgstr "&Rejtett/Rendszerfájlok mutatása"
 
 msgid "Show All File Operations"
-msgstr ""
+msgstr "Összes fájlművelet megjelenítése"
 
 msgid "Show As Binary"
-msgstr ""
+msgstr "Megjelenítés binárisként"
 
 msgid "Show As Book"
-msgstr ""
+msgstr "Megjelenítés könyvként"
 
 msgid "Show As Decimal"
-msgstr ""
+msgstr "Megjelenítés tizedesként"
 
 msgid "Show As Hexadecimal"
-msgstr ""
+msgstr "Megjelenítés hexadecimálisként"
 
 msgid "Show As Text"
-msgstr ""
+msgstr "Megjelenítés szövegként"
 
 msgid "Show Buttons"
-msgstr ""
+msgstr "Gombok megjelenítése"
 
 msgid "Show Caret"
-msgstr ""
+msgstr "Mutasd meg Caret"
 
 msgid "Show Checkboxes"
-msgstr ""
+msgstr "Jelölőnégyzetek megjelenítése"
 
 msgid "Show Code"
-msgstr ""
+msgstr "Kód megjelenítése"
 
 msgid "Show Command Line"
-msgstr ""
+msgstr "Parancssor megjelenítése"
 
 msgid "Show Command Line History"
-msgstr ""
+msgstr "Parancssori előzmények megjelenítése"
 
 msgid "Show Context Menu"
-msgstr ""
+msgstr "Helyi menü megjelenítése"
 
 msgid "Show Copy Dialog"
-msgstr ""
+msgstr "Másolás párbeszédpanel megjelenítése"
 
 msgid "Show Custom Fields Dialog"
-msgstr ""
+msgstr "Egyéni mezők párbeszédpanel megjelenítése"
 
 msgid "Show Differences"
-msgstr ""
+msgstr "Különbségek megjelenítése"
 
 msgid "Show Directory History"
-msgstr ""
+msgstr "Címtárelőzmények megjelenítése"
 
 msgid "Show Directory Hotlist"
-msgstr ""
+msgstr "Címtár Hotlist megjelenítése"
 
 msgid "Show Directory Tree Panel"
-msgstr ""
+msgstr "Címtárfa panel megjelenítése"
 
 msgid "Show Drive Buttons"
-msgstr ""
+msgstr "Meghajtó gombok megjelenítése"
 
 msgid "Show Drives List"
-msgstr ""
+msgstr "Meghajtólista megjelenítése"
 
 msgid "Show Extended Selection by Pattern"
-msgstr ""
+msgstr "Kibővített kijelölés megjelenítése minta szerint"
 
 msgid "Show Extended View"
-msgstr ""
+msgstr "Kibővített nézet megjelenítése"
 
 msgid "Show File Information"
-msgstr ""
+msgstr "Fájlinformációk megjelenítése"
 
 msgid "Show File Properties"
-msgstr ""
+msgstr "Fájl tulajdonságainak megjelenítése"
 
 msgid "Show Filename List"
-msgstr ""
+msgstr "Fájlnévlista megjelenítése"
 
 msgid "Show Files"
 msgstr "Fájlok megjelenítése"
 
 msgid "Show Filter"
-msgstr ""
+msgstr "Szűrő megjelenítése"
 
 msgid "Show Folder Information"
-msgstr ""
+msgstr "Mappainformációk megjelenítése"
 
 msgid "Show Graphics"
-msgstr ""
+msgstr "Grafika megjelenítése"
 
 msgid "Show Horizontal Tabs"
-msgstr ""
+msgstr "Vízszintes lapok megjelenítése"
 
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "Menüsor megjelenítése"
 
 msgid "Show Message"
-msgstr ""
+msgstr "Üzenet megjelenítése"
 
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "Mutasd az egérüzenetet"
 
 msgid "Show Move Dialog"
-msgstr ""
+msgstr "Áthelyezés párbeszédpanel megjelenítése"
 
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "Új lap párbeszédpanel megjelenítése"
 
 msgid "Show Office"
-msgstr ""
+msgstr "Mutasd az Office-t"
 
 msgid "Show Operations Log"
-msgstr ""
+msgstr "Műveleti napló megjelenítése"
 
 msgid "Show Options Dialog"
-msgstr ""
+msgstr "Beállítások párbeszédpanel megjelenítése"
 
 msgid "Show Panel"
-msgstr ""
+msgstr "Panel megjelenítése"
 
 msgid "Show Path"
-msgstr ""
+msgstr "Útvonal megjelenítése"
 
 msgid "Show Plugins"
-msgstr ""
+msgstr "Beépülő modulok megjelenítése"
 
 msgid "Show Progress Bar"
-msgstr ""
+msgstr "A folyamatjelző sáv megjelenítése"
 
 msgid "Show Quick Filter Bar"
-msgstr ""
+msgstr "Gyors szűrősáv megjelenítése"
 
 msgid "Show Rename Dialog"
-msgstr ""
+msgstr "Átnevezési párbeszédpanel megjelenítése"
 
 msgid "Show Shortcut Bar"
-msgstr ""
+msgstr "Parancsikonsor megjelenítése"
 
 msgid "Show Status Bar"
-msgstr ""
+msgstr "Állapotsor megjelenítése"
 
 msgid "Show String"
-msgstr ""
+msgstr "Karakterlánc megjelenítése"
 
 msgid "Show System Information"
-msgstr ""
+msgstr "Rendszerinformációk megjelenítése"
 
 msgid "Show Tab Bar"
-msgstr ""
+msgstr "Lapsáv megjelenítése"
 
 msgid "Show Tab Options"
-msgstr ""
+msgstr "Lapbeállítások megjelenítése"
 
 msgid "Show Tabs"
-msgstr ""
+msgstr "Lapok megjelenítése"
 
 msgid "Show Tabs List"
-msgstr ""
+msgstr "Lapok listája megjelenítése"
 
 msgid "Show Tabs Popup"
-msgstr ""
+msgstr "Lapok megjelenítése előugró ablak"
 
 msgid "Show Toolbar"
-msgstr ""
+msgstr "Eszköztár megjelenítése"
 
 msgid "Show Tree Panel"
-msgstr ""
+msgstr "Fa panel megjelenítése"
 
 msgid "Show Two Drives"
-msgstr ""
+msgstr "Két meghajtó megjelenítése"
 
 msgid "Show Vertical Tabs"
-msgstr ""
+msgstr "Függőleges lapok megjelenítése"
 
 msgid "Show asterisk (*) for locked tabs"
 msgstr "Csillag (*) mutatása zárolt füleknél"
@@ -4677,7 +4681,7 @@ msgid "Show operations log"
 msgstr "Műveleti napló"
 
 msgid "Show options menu"
-msgstr ""
+msgstr "Beállítások menü megjelenítése"
 
 msgid "Show path in hotlist popup"
 msgstr "Útvonal mutatása a kedvencek felugró ablakban"
@@ -4686,7 +4690,7 @@ msgid "Show system info"
 msgstr "Rendszerinformációk"
 
 msgid "Show tab options"
-msgstr ""
+msgstr "Lapbeállítások megjelenítése"
 
 msgid "Show transparency"
 msgstr "Átlátszóság mutatása"
@@ -4698,76 +4702,76 @@ msgid "Show/Hide Semantic Command"
 msgstr "Szemantikus parancs megjelenítése/elrejtése"
 
 msgid "Show/Hide Toolbar"
-msgstr ""
+msgstr "Eszköztár megjelenítése/elrejtése"
 
 msgid "ShowCheckBoxes"
-msgstr ""
+msgstr "ShowCheckBoxes"
 
 msgid "ShowContextMenu"
-msgstr ""
+msgstr "ShowContextMenu"
 
 msgid "ShowCopyDialog"
-msgstr ""
+msgstr "ShowCopyDialog"
 
 msgid "ShowCustomFieldsDialog"
-msgstr ""
+msgstr "ShowCustomFieldsDialog"
 
 msgid "ShowDifferences"
-msgstr ""
+msgstr "ShowDifferences"
 
 msgid "ShowExtendedByPattern"
-msgstr ""
+msgstr "ShowExtendedByPattern"
 
 msgid "ShowExtendedView"
-msgstr ""
+msgstr "ShowExtendedView"
 
 msgid "ShowFilter"
-msgstr ""
+msgstr "ShowFilter"
 
 msgid "ShowFolderInfo"
-msgstr ""
+msgstr "ShowFolderInfo"
 
 msgid "ShowHorizontalTab"
-msgstr ""
+msgstr "ShowHorizontalTab"
 
 msgid "ShowMessage"
-msgstr ""
+msgstr "ShowMessage"
 
 msgid "ShowMouseMessage"
-msgstr ""
+msgstr "ShowMouseMessage"
 
 msgid "ShowMoveDialog"
-msgstr ""
+msgstr "ShowMoveDialog"
 
 msgid "ShowNewTabDialog"
-msgstr ""
+msgstr "ShowNewTabDialog"
 
 msgid "ShowOptions"
-msgstr ""
+msgstr "ShowOptions"
 
 msgid "ShowPanel"
-msgstr ""
+msgstr "ShowPanel"
 
 msgid "ShowPath"
-msgstr ""
+msgstr "ShowPath"
 
 msgid "ShowProgressBar"
-msgstr ""
+msgstr "ShowProgressBar"
 
 msgid "ShowRenameDialog"
-msgstr ""
+msgstr "ShowRenameDialog"
 
 msgid "ShowString"
-msgstr ""
+msgstr "ShowString"
 
 msgid "ShowTabBar"
-msgstr ""
+msgstr "ShowTabBar"
 
 msgid "ShowTreePanel"
-msgstr ""
+msgstr "ShowTreePanel"
 
 msgid "ShowVerticalTabs"
-msgstr ""
+msgstr "ShowVerticalTabs"
 
 msgid "Single Page"
 msgstr "Egyetlen oldal"
@@ -4787,22 +4791,22 @@ msgid "Size:"
 msgstr "Méret:"
 
 msgid "Skip"
-msgstr ""
+msgstr "Kihagyás"
 
 msgid "Skip All"
-msgstr ""
+msgstr "Mindent kihagy"
 
 msgid "Sort By..."
-msgstr ""
+msgstr "Rendezés..."
 
 msgid "Sort Descending"
-msgstr ""
+msgstr "Csökkenő rendezés"
 
 msgid "Sort Directory Hotlist"
-msgstr ""
+msgstr "Címtár Hotlist rendezése"
 
 msgid "Sort Folders First"
-msgstr ""
+msgstr "Először rendezze a mappákat"
 
 #: src/atbcmder/ui/main_window.py:1470
 #: src/atbcmder/ui/options/page_hotkeys.py:363
@@ -4830,25 +4834,25 @@ msgid "Sort by &Size"
 msgstr "Rendezés mé&ret szerint"
 
 msgid "Sort by Attributes"
-msgstr ""
+msgstr "Rendezés attribútumok szerint"
 
 msgid "Sort by Content"
-msgstr ""
+msgstr "Rendezés Tartalom szerint"
 
 msgid "Sort by Date"
-msgstr ""
+msgstr "Rendezés dátum szerint"
 
 msgid "Sort by Default"
-msgstr ""
+msgstr "Rendezés alapértelmezés szerint"
 
 msgid "Sort by Extension"
-msgstr ""
+msgstr "Rendezés kiterjesztés szerint"
 
 msgid "Sort by Name"
-msgstr ""
+msgstr "Rendezés Név szerint"
 
 msgid "Sort by Size"
-msgstr ""
+msgstr "Rendezés Méret szerint"
 
 msgid "Sort by attributes"
 msgstr "Rendezés attribútumok szerint"
@@ -4872,13 +4876,13 @@ msgid "Sort descending"
 msgstr "Rendezés csökkenő sorrendben"
 
 msgid "SortBy"
-msgstr ""
+msgstr "Rendezés"
 
 msgid "SortByByDefault"
-msgstr ""
+msgstr "SortByDefault"
 
 msgid "Sorted"
-msgstr ""
+msgstr "Rendezett"
 
 #: src/atbcmder/ui/options/page_fileview.py:111
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4889,7 +4893,7 @@ msgid "Sorting applied"
 msgstr "Rendezés alkalmazva"
 
 msgid "Source code"
-msgstr ""
+msgstr "Forráskód"
 
 msgid "Special sorting"
 msgstr "Speciális rendezés"
@@ -4920,10 +4924,10 @@ msgid "Split file"
 msgstr "Fájl darabolása"
 
 msgid "Split to Files"
-msgstr ""
+msgstr "Felosztás Fájlokra"
 
 msgid "SplitToFiles"
-msgstr ""
+msgstr "SplitToFiles"
 
 msgid "Splitting file..."
 msgstr "Fájl darabolása..."
@@ -4944,7 +4948,7 @@ msgid "Spotlight search is only available on macOS."
 msgstr "A Spotlight keresés csak macOS rendszeren érhető el."
 
 msgid "Spreadsheets"
-msgstr ""
+msgstr "Táblázatok"
 
 #: src/atbcmder/ui/archive_dlg.py:301
 #: src/atbcmder/ui/archive_dlg.py:476
@@ -4975,22 +4979,22 @@ msgid "Step:"
 msgstr "Lépés:"
 
 msgid "Stop"
-msgstr ""
+msgstr "Állj"
 
 msgid "Stop Copy Operation"
-msgstr ""
+msgstr "A másolási művelet leállítása"
 
 msgid "StopCopy"
-msgstr ""
+msgstr "StopCopy"
 
 msgid "Store"
 msgstr "Tárolás"
 
 msgid "Stretch Image"
-msgstr ""
+msgstr "Kép nyújtása"
 
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Csak nagy nyújtás"
 
 msgid "Stretch images"
 msgstr "Képek nyújtása"
@@ -4999,7 +5003,7 @@ msgid "Stretch only large images"
 msgstr "Csak nagy képek nyújtása"
 
 msgid "StringToFile"
-msgstr ""
+msgstr "StringToFile"
 
 msgid "Success"
 msgstr "Sikerült"
@@ -5021,13 +5025,13 @@ msgid "Swap &Panels"
 msgstr "Panelek &cseréje"
 
 msgid "Swap Focus Between Panels"
-msgstr ""
+msgstr "Cserélje ki a fókuszt a panelek között"
 
 msgid "Swap focus between panels"
 msgstr "Fókusz váltása a panelek között"
 
 msgid "Swap focus between panels (alias)"
-msgstr ""
+msgstr "Fókusz váltása a panelek között (alias)"
 
 #: src/atbcmder/ui/main_window.py:1179
 msgid "Switch to &Previous Tab"
@@ -5038,19 +5042,19 @@ msgid "Switch to Nex&t Tab"
 msgstr "Ugrás a köve&tkező lapra"
 
 msgid "Switch to Next View Mode"
-msgstr ""
+msgstr "Váltson a Következő nézet módba"
 
 msgid "Switch to Other Panel"
-msgstr ""
+msgstr "Váltson az Egyéb panelre"
 
 msgid "Switch to Previous View Mode"
-msgstr ""
+msgstr "Váltson előző nézet módba"
 
 msgid "Symbolic Link"
 msgstr "Szimbolikus link"
 
 msgid "Symbolic links"
-msgstr ""
+msgstr "Szimbolikus linkek"
 
 #: src/atbcmder/ui/main_window.py:963
 msgid "Syn&chronize dirs..."
@@ -5063,10 +5067,10 @@ msgid "Sync target dir with source"
 msgstr "Célkönyvtár szinkronizálása a forrással"
 
 msgid "SyncDirList"
-msgstr ""
+msgstr "SyncDirList"
 
 msgid "SyncWithExternal"
-msgstr ""
+msgstr "SyncWithExternal"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:309
 #: src/atbcmder/ui/sync_dirs_dlg.py:452
@@ -5079,19 +5083,19 @@ msgid "Synchronize Directories"
 msgstr "Könyvtárak szinkronizálása"
 
 msgid "Synchronize Directory List"
-msgstr ""
+msgstr "Címtárlista szinkronizálása"
 
 msgid "Synchronize Settings"
 msgstr "Beállítások szinkronizálása"
 
 msgid "Synchronize Slave Directory"
-msgstr ""
+msgstr "Slave Directory szinkronizálása"
 
 msgid "Synchronize directories"
-msgstr ""
+msgstr "Könyvtárak szinkronizálása"
 
 msgid "Synchronize with External Tool"
-msgstr ""
+msgstr "Szinkronizálás külső eszközzel"
 
 msgid "Synchronized %d %s successfully."
 msgstr "%d %s sikeresen szinkronizálva."
@@ -5100,10 +5104,10 @@ msgid "Synchronizing: %s"
 msgstr "Szinkronizálás: %s"
 
 msgid "System Benchmark"
-msgstr ""
+msgstr "Rendszer Benchmark"
 
 msgid "System Language"
-msgstr ""
+msgstr "Rendszer nyelve"
 
 msgid "Tab Appearance"
 msgstr "Fül megjelenése"
@@ -5125,16 +5129,16 @@ msgid "Tab width:"
 msgstr "Tabulátor szélessége:"
 
 msgid "TabsList"
-msgstr ""
+msgstr "TabsList"
 
 msgid "TabsPopup"
-msgstr ""
+msgstr "TabsPopup"
 
 msgid "Tag"
-msgstr ""
+msgstr "Címke"
 
 msgid "Tag Expand"
-msgstr ""
+msgstr "Címke kibontása"
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
@@ -5150,7 +5154,7 @@ msgid "Terminal:"
 msgstr "Terminál:"
 
 msgid "Test"
-msgstr ""
+msgstr "Teszt"
 
 msgid "Test Archive"
 msgstr "Archívum tesztelése"
@@ -5159,7 +5163,7 @@ msgid "Test Connection"
 msgstr "Kapcsolat tesztelése"
 
 msgid "Test Current Selection"
-msgstr ""
+msgstr "Tesztáram kiválasztása"
 
 msgid "Test Model API"
 msgstr "Modell API tesztelése"
@@ -5180,7 +5184,7 @@ msgid "Text '%s' not found."
 msgstr "A(z) '%s' szöveg nem található."
 
 msgid "Text Files"
-msgstr ""
+msgstr "Szöveges fájlok"
 
 msgid "Text Files (*.txt)"
 msgstr "Szöveges fájlok (*.txt)"
@@ -5200,14 +5204,19 @@ msgid ""
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
 " permanently delete this item?"
 msgstr ""
+"A kötetben nincs kuka (lomtár).\n\nA „%s” véglegesen törlődik, é"
+"s nem állítható vissza.\n\nSzeretné véglegesen törölni ezt az el"
+"emet?"
 
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr ""
+"%d fájlművelet van még folyamatban.\n\nBiztosan meg akarja szakí"
+"tani és ki akar lépni?"
 
 msgid "Thumbnails View Mode"
-msgstr ""
+msgstr "Miniatűrök megtekintése mód"
 
 msgid "Thumbnails view"
 msgstr "Bélyegkép nézet"
@@ -5221,37 +5230,37 @@ msgid "To:"
 msgstr "Cél:"
 
 msgid "Toggle Between Panels"
-msgstr ""
+msgstr "Váltás a panelek között"
 
 msgid "Toggle Button Bar Visibility"
-msgstr ""
+msgstr "A gombsor láthatóságának váltása"
 
 msgid "Toggle File Selection"
-msgstr ""
+msgstr "Fájlkiválasztás váltása"
 
 msgid "Toggle Flat View Mode"
-msgstr ""
+msgstr "Lapos nézet mód váltása"
 
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "Teljes képernyő váltás"
 
 msgid "Toggle Fullscreen Console"
-msgstr ""
+msgstr "Teljes képernyős konzol váltása"
 
 msgid "Toggle Hidden Files"
-msgstr ""
+msgstr "Rejtett fájlok váltása"
 
 msgid "Toggle Numlock"
-msgstr ""
+msgstr "Numlock váltása"
 
 msgid "Toggle Quick View Panel"
-msgstr ""
+msgstr "Kapcsolja be a Gyorsnézet panelt"
 
 msgid "Toggle Show/Hide Files"
-msgstr ""
+msgstr "Fájlok megjelenítése/elrejtése"
 
 msgid "Toggle System Files"
-msgstr ""
+msgstr "Kapcsolja be a rendszerfájlokat"
 
 msgid "Toggle between panels"
 msgstr "Váltás a panelek között"
@@ -5294,19 +5303,19 @@ msgid "Toggle status bar"
 msgstr "Állapotsor váltása"
 
 msgid "Toggle system files"
-msgstr ""
+msgstr "Váltsd át a rendszerfájlokat"
 
 msgid "Toggle tabs bar"
 msgstr "Fülsor váltása"
 
 msgid "ToggleHidden"
-msgstr ""
+msgstr "ToggleHidden"
 
 msgid "ToggleShowHide"
-msgstr ""
+msgstr "ToggleShowHide"
 
 msgid "ToolBar"
-msgstr ""
+msgstr "Eszköztár"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
@@ -5316,7 +5325,7 @@ msgid "Toolbar customization"
 msgstr "Eszköztár testreszabása"
 
 msgid "ToolbarRestoreDefault"
-msgstr ""
+msgstr "ToolbarRestoreDefault"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -5328,25 +5337,25 @@ msgid "Tooltip:"
 msgstr "Eszközleírás:"
 
 msgid "Top"
-msgstr ""
+msgstr "Top"
 
 msgid "Total size: %d bytes"
 msgstr "Teljes méret: %d bájt"
 
 msgid "Transfer Left"
-msgstr ""
+msgstr "Transzfer balra"
 
 msgid "Transfer Right"
-msgstr ""
+msgstr "Átadási jog"
 
 msgid "Translate"
-msgstr ""
+msgstr "Fordítás"
 
 msgid "Translate Application"
-msgstr ""
+msgstr "Alkalmazás fordítása"
 
 msgid "Trash Unavailable"
-msgstr ""
+msgstr "A kuka nem érhető el"
 
 msgid "Tree View (Both Panels)"
 msgstr "Fanézet (mindkét panel)"
@@ -5365,7 +5374,7 @@ msgid "Tree View Menus"
 msgstr "Fa nézet menük"
 
 msgid "Tree View Mode"
-msgstr ""
+msgstr "Fanézet mód"
 
 msgid "Tree view"
 msgstr "Fa nézet"
@@ -5377,10 +5386,10 @@ msgid "Tree view menu configuration is not yet available."
 msgstr "A fa nézet menü beállítása még nem érhető el."
 
 msgid "TreeList refresh"
-msgstr ""
+msgstr "TreeList frissítés"
 
 msgid "Two drives view"
-msgstr ""
+msgstr "Két meghajtó nézet"
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5388,22 +5397,22 @@ msgid "Type"
 msgstr "Típus"
 
 msgid "UI SetFont"
-msgstr ""
+msgstr "UI SetFont"
 
 msgid "UI SetFont defaults"
-msgstr ""
+msgstr "UI SetFont alapértelmezett beállításai"
 
 msgid "UPPERCASE"
 msgstr "CSUPA NAGYBETŰ"
 
 msgid "Undo Last Action"
-msgstr ""
+msgstr "Utolsó művelet visszavonása"
 
 msgid "Undo Last Selection"
-msgstr ""
+msgstr "Utolsó kijelölés visszavonása"
 
 msgid "UndoSelection"
-msgstr ""
+msgstr "Kijelölés visszavonása"
 
 msgid "Unknown"
 msgstr "Ismeretlen"
@@ -5418,7 +5427,7 @@ msgid "Unknown Title"
 msgstr "Ismeretlen cím"
 
 msgid "Unmark Current Extension"
-msgstr ""
+msgstr "Törölje az Aktuális kiterjesztés jelölését"
 
 msgid "Unmark all files"
 msgstr "Kijelölések megszüntetése minden fájlnál"
@@ -5436,10 +5445,10 @@ msgid "Unmark group by pattern"
 msgstr "Csoport kijelölésének megszüntetése minta szerint"
 
 msgid "UnmarkEverything"
-msgstr ""
+msgstr "Minden jelölés törlése"
 
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Nem mentett módosítások"
 
 msgid "Unselect All with Same &Name"
 msgstr "Összes azonos &nevű kijelölésének megszüntetése"
@@ -5451,10 +5460,10 @@ msgid "Updated files position:"
 msgstr "Frissített fájlok pozíciója:"
 
 msgid "Upload Files"
-msgstr ""
+msgstr "Fájlok feltöltése"
 
 msgid "UploadFiles"
-msgstr ""
+msgstr "Fájlok feltöltése"
 
 msgid "Use Regular Expressions (Regex)"
 msgstr "Reguláris kifejezések használata (Regex)"
@@ -5496,13 +5505,13 @@ msgid "Verify algorithm:"
 msgstr "Ellenőrzési algoritmus:"
 
 msgid "Verify checksum"
-msgstr ""
+msgstr "Ellenőrző összeg ellenőrzése"
 
 msgid "Version: 1.0.0 (Beta)"
 msgstr "Verzió: 1.0.0 (Beta)"
 
 msgid "Video"
-msgstr ""
+msgstr "Videó"
 
 #: src/atbcmder/ui/main_window.py:708
 #: src/atbcmder/ui/options/page_hotkeys.py:411
@@ -5513,37 +5522,37 @@ msgid "View - %s"
 msgstr "Megtekintés - %s"
 
 msgid "View All Images"
-msgstr ""
+msgstr "Összes kép megtekintése"
 
 msgid "View Archive"
-msgstr ""
+msgstr "Archívum megtekintése"
 
 msgid "View Changelog"
-msgstr ""
+msgstr "Változásnapló megtekintése"
 
 msgid "View File"
-msgstr ""
+msgstr "Fájl megtekintése"
 
 msgid "View File Details"
-msgstr ""
+msgstr "Fájl részleteinek megtekintése"
 
 msgid "View History Next"
-msgstr ""
+msgstr "Előzmények megtekintése Tovább"
 
 msgid "View History Previous"
-msgstr ""
+msgstr "Előzmények megtekintése Előző"
 
 msgid "View Operations Log"
-msgstr ""
+msgstr "Műveleti napló megtekintése"
 
 msgid "View Operations Panel"
-msgstr ""
+msgstr "Műveleti panel megtekintése"
 
 msgid "View Runtime Properties"
-msgstr ""
+msgstr "Tekintse meg a futásidejű tulajdonságokat"
 
 msgid "View as archive"
-msgstr ""
+msgstr "Megtekintés archívumként"
 
 msgid "View file"
 msgstr "Fájl megtekintése"
@@ -5553,10 +5562,10 @@ msgid "View log file content"
 msgstr "Naplófájl tartalmának megtekintése"
 
 msgid "ViewAllImages"
-msgstr ""
+msgstr "Összes kép megtekintése"
 
 msgid "ViewFileDetails"
-msgstr ""
+msgstr "ViewFileDetails"
 
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
@@ -5569,46 +5578,46 @@ msgid "Virtual Filesystems"
 msgstr "Virtuális fájlrendszerek (VFS)"
 
 msgid "Visible items"
-msgstr ""
+msgstr "Látható elemek"
 
 msgid "Visit Homepage"
-msgstr ""
+msgstr "Látogassa meg a kezdőlapot"
 
 msgid "Visit homepage"
 msgstr "Honlap meglátogatása"
 
 msgid "WCX Plugin Configuration"
-msgstr ""
+msgstr "WCX beépülő modul konfigurációja"
 
 msgid "WCX config view mode:"
 msgstr "WCX konfigurációs nézet mód:"
 
 msgid "WCX plugin config"
-msgstr ""
+msgstr "WCX plugin konfigurációja"
 
 msgid "WDX Plugin Configuration"
-msgstr ""
+msgstr "WDX beépülő modul konfigurációja"
 
 msgid "WDX plugin config"
-msgstr ""
+msgstr "WDX plugin konfigurációja"
 
 msgid "WFX Plugin Configuration"
-msgstr ""
+msgstr "WFX beépülő modul konfigurációja"
 
 msgid "WFX plugin config"
-msgstr ""
+msgstr "WFX plugin konfigurációja"
 
 msgid "WLX Plugin Configuration"
-msgstr ""
+msgstr "WLX beépülő modul konfigurációja"
 
 msgid "WLX plugin config"
-msgstr ""
+msgstr "WLX bővítmény konfigurációja"
 
 msgid "Wait time before open:"
 msgstr "Várakozási idő megnyitás előtt:"
 
 msgid "Wave"
-msgstr ""
+msgstr "Hullám"
 
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
@@ -5639,6 +5648,9 @@ msgid ""
 "the file panel to set fixed widths; they are saved automatically"
 "."
 msgstr ""
+"Ha nincs bejelölve, az oszlopszélességek rögzítettek. A rögzítet"
+"t szélességek beállításához húzza az oszlopszegélyeket a fájlpan"
+"elen; automatikusan mentésre kerülnek."
 
 msgid "Where to add new entries:"
 msgstr "Hova vegyük fel az új bejegyzéseket:"
@@ -5656,7 +5668,7 @@ msgid "Would you like to overwrite it?"
 msgstr "Szeretné felülírni?"
 
 msgid "Wrap Text"
-msgstr ""
+msgstr "Szöveg tördelése"
 
 msgid "Wrap text"
 msgstr "Szöveg tördelése"
@@ -5671,7 +5683,7 @@ msgid "Write"
 msgstr "Írás"
 
 msgid "Write String to File"
-msgstr ""
+msgstr "Írja be a karakterláncot a fájlba"
 
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr "XML fájlok (*.xml);;Minden fájl (*)"
@@ -5680,25 +5692,25 @@ msgid "You have unsaved changes. Do you want to save them before closing?"
 msgstr "Mentetlen módosításai vannak. Szeretné menteni őket bezárás előtt?"
 
 msgid "Your system language (%s) is not supported — displaying in English"
-msgstr ""
+msgstr "A rendszer nyelve (%s) nem támogatott – angolul jelenik meg"
 
 msgid "Zoom (Control + Mouse Wheel)"
 msgstr "Nagyítás (Control + Egérgörgő)"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Nagyítás"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Kicsinyítés"
 
 msgid "ZoomIn"
-msgstr ""
+msgstr "Nagyítás"
 
 msgid "ZoomOut"
-msgstr ""
+msgstr "Kicsinyítés"
 
 msgid "ZoomReset"
-msgstr ""
+msgstr "ZoomReset"
 
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=Kiterjesztés, [C]=Számláló"

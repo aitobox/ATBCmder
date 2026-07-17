@@ -27,8 +27,22 @@ def _resolve_language(cfg: Config) -> str | None:
 
 def _initialize_configuration() -> Config:
     ensure_config_directory()
+    cfg_file = config_file_path()
+
+    if not cfg_file.exists():
+        try:
+            import importlib.resources
+            import shutil
+
+            ref = importlib.resources.files("atbcmder.resources").joinpath("default_config.xml")
+            with importlib.resources.as_file(ref) as path:
+                if path.exists():
+                    shutil.copy2(path, cfg_file)
+        except Exception as e:
+            print(f"Failed to copy default config: {e}")
+
     cfg = Config()
-    if not config_file_path().exists():
+    if not cfg_file.exists():
         cfg.save()
     return cfg
 

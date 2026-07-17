@@ -411,8 +411,8 @@ def main(argv: list[str] | None = None) -> int:
         prog="extract_strings",
         description="Extract tr()/ntr() strings into a gettext .pot template.",
     )
-    parser.add_argument("--source", default="atbcmder",
-                        help="Source root to walk (default: atbcmder)")
+    parser.add_argument("--source", default="src/atbcmder",
+                        help="Source root to walk (default: src/atbcmder)")
     parser.add_argument("--output", default="src/atbcmder/locale/atbcmder.pot",
                         help="Output .pot file path (default: atbcmder/locale/atbcmder.pot)")
     parser.add_argument("--skip", nargs="*", default=["scripts", "tests", "locale"],

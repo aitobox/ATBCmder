@@ -17,7 +17,7 @@ import os
 import sys
 from pathlib import Path
 from typing import Callable, Optional
-
+from PySide6.QtCore import QCoreApplication, QTranslator, QLibraryInfo
 
 # ---------------------------------------------------------------------------
 # Module-level translation state
@@ -26,6 +26,7 @@ from typing import Callable, Optional
 _translation = _gettext.NullTranslations()  # default: no-op translation
 _current_language: str = "en"
 _locale_dir: str = str(Path(__file__).parent.parent / "locale")
+_qt_translator: Optional[QTranslator] = None
 
 # Subscribers notified on live language switches (see ``change_language``).
 _subscribers: list[Callable[[str], None]] = []
@@ -54,6 +55,22 @@ def _apply_language(lang: str) -> str:
 
     # Install in builtins for convenience
     _translation.install()
+
+    # Update Qt standard translations
+    global _qt_translator
+    app = QCoreApplication.instance()
+    if app is not None:
+        if _qt_translator is not None:
+            app.removeTranslator(_qt_translator)
+            _qt_translator = None
+        
+        if lang:
+            translator = QTranslator()
+            qm_name = f"qtbase_{lang}"
+            qm_dir = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
+            if translator.load(qm_name, qm_dir):
+                app.installTranslator(translator)
+                _qt_translator = translator
 
     return _current_language
 

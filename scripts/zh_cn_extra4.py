@@ -760,3 +760,14 @@ _ZH_CN_EXTRA4.update({
     "F9 Refresh": "F9 刷新",
     "F10 Exit": "F10 退出",
 })
+
+_ZH_CN_EXTRA4.update({
+    "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)": "压缩包 (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)",
+    "Are you sure you want to PERMANENTLY WIPE (secure delete) %d item(s)? Data cannot be recovered.": "您确定要彻底擦除(安全删除) %d 个项目吗？数据将无法恢复。",
+    "Flat view truncated at %d files - narrow scope or raise soft_cap in settings": "平面视图在 %d 个文件处截断 - 请缩小范围或在设置中提高 soft_cap",
+    "Importing will replace all current settings with the contents of the selected file. Continue?": "导入操作将使用所选文件的内容替换当前所有设置。是否继续？",
+    "The shortcut '%s' is already assigned to '%s' in this context.\nDo you want to overwrite it?": "在此上下文中，快捷键 '%s' 已分配给 '%s'。\n您要覆盖它吗？",
+    "There are %d file operation(s) still in progress.\n\nAre you sure you want to interrupt and exit?": "仍有 %d 个文件操作在进行中。\n\n您确定要中断并退出吗？",
+    "When unchecked, column widths are fixed. Drag column borders in the file panel to set fixed widths; they are saved automatically.": "取消选中时，列宽固定。在文件面板中拖动列边界以设置固定宽度；它们会自动保存。",
+    "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date, [h][m][s]=Time": "[N]=名称, [N1-5]=字符 1-5, [E]=扩展名, [C]=计数器, [Y][M][D]=日期, [h][m][s]=时间"
+})

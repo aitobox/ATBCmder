@@ -11,7 +11,8 @@ from .page_editor import EditorPage
 from .page_hotlist import DirectoryHotlistPage
 from .page_quicksearch import QuickSearchPage
 from .page_semantic_filter import SemanticFilterPage
-from .page_plugins import PluginsPage
+# TODO: We have not implemented this feature yet, implement in the next version
+# from .page_plugins import PluginsPage
 from .page_tabs import TabsPage
 from .page_fileview import FileViewPage
 from .page_toolbar import ToolbarOptionsPage
@@ -60,7 +61,8 @@ class OptionsDialog(QDialog):
         self._add_page(QuickSearchPage())
         self.semantic_filter_page = SemanticFilterPage(self)
         self._add_page(self.semantic_filter_page)
-        self._add_page(PluginsPage())
+        # TODO: We have not implemented this feature yet, implement in the next version
+        # self._add_page(PluginsPage())
         self._add_page(TabsPage())
         self._add_page(ToolbarOptionsPage(self))
         self._add_page(OperationsPage())

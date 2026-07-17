@@ -317,6 +317,7 @@ class CopyDialog(QDialog):
         visible = self.options_btn.isChecked()
         self.advanced_group.setVisible(visible)
         self.save_default_btn.setVisible(visible)
+        self.adjustSize()
 
     def _on_browse(self) -> None:
         """Open directory browser for destination."""

@@ -3753,11 +3753,13 @@ from scripts.zh_cn_extra import _ZH_CN_EXTRA
 from scripts.zh_cn_extra2 import _ZH_CN_EXTRA2
 from scripts.zh_cn_extra3 import _ZH_CN_EXTRA3
 from scripts.zh_cn_extra4 import _ZH_CN_EXTRA4
+from scripts.zh_cn_extra5 import _ZH_CN_EXTRA5
 
 _ZH_CN.update(_ZH_CN_EXTRA)
 _ZH_CN.update(_ZH_CN_EXTRA2)
 _ZH_CN.update(_ZH_CN_EXTRA3)
 _ZH_CN.update(_ZH_CN_EXTRA4)
+_ZH_CN.update(_ZH_CN_EXTRA5)
 
 from scripts.pl_pl_extra import _PL_PL_EXTRA
 from scripts.hu_hu_extra import _HU_HU_EXTRA

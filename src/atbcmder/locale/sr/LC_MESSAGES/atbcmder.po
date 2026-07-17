@@ -1,52 +1,39 @@
 msgid ""
 msgstr ""
 
-#: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:80
 msgid " bytes"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_editor.py:121
 msgid " ms"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d разлика"
 
-#: src/atbcmder/ui/main_window.py:4490
 msgid "%d items"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:1309
 msgid "%d items in %s"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:156
 msgid "%d of %d files completed (%s of %s)"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:137
-#: src/atbcmder/ui/dialogs.py:162
 msgid "%d of %d files completed."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4591
 msgid "%d results via %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:499
 msgid "%s $"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4557
 msgid "%s %d matching items"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2429
 msgid "%s Progress"
 msgstr ""
 
@@ -62,11 +49,9 @@ msgstr "&Затвори лист"
 msgid "&Contents"
 msgstr "&Садржај"
 
-#: src/atbcmder/ui/main_window.py:1205
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Копирај све картице на супротни панел (&C)"
 
-#: src/atbcmder/ui/main_window.py:1266
 msgid "&Export Configuration..."
 msgstr ""
 
@@ -87,7 +72,6 @@ msgstr "&Помоћ"
 msgid "&Horizontal Panels Mode"
 msgstr "&Водораван приказ површи"
 
-#: src/atbcmder/ui/main_window.py:1271
 msgid "&Import Configuration..."
 msgstr ""
 
@@ -99,7 +83,6 @@ msgstr "&Пречице"
 msgid "&Load Tabs from File"
 msgstr "&Учитај листове из датотеке"
 
-#: src/atbcmder/ui/main_window.py:1123
 msgid "&Manage Connections..."
 msgstr "Управљање везама (&M)..."
 
@@ -115,7 +98,6 @@ msgstr "&Нови лист"
 msgid "&Pack Files..."
 msgstr "&Сажми датотеке..."
 
-#: src/atbcmder/ui/main_window.py:1117
 msgid "&Quick Connect..."
 msgstr "Брзо повезивање (&Q)..."
 
@@ -131,7 +113,6 @@ msgstr "&Преименуј лист"
 msgid "&Save Tabs to File"
 msgstr "&Сачувај листове у датотеку"
 
-#: src/atbcmder/ui/main_window.py:1137
 msgid "&Saved Connections"
 msgstr "Сачуване везе (&S)"
 
@@ -147,7 +128,6 @@ msgstr "Прикажи&"
 msgid "&Tabs"
 msgstr "Листови&"
 
-#: src/atbcmder/ui/main_window.py:1025
 msgid "&Thumbnails view"
 msgstr "Приказ сличица (&T)"
 
@@ -155,150 +135,103 @@ msgstr "Приказ сличица (&T)"
 msgid "&Verify Checksum..."
 msgstr "Провера збира..."
 
-#: src/atbcmder/ui/main_window.py:1300
 msgid "&Visit ATBCmder Website"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:977
 msgid "(No history yet)"
 msgstr "(Још нема историје)"
 
-#: src/atbcmder/ui/main_window.py:3702
 msgid "(No saved connections)"
 msgstr "(Нема сачуваних веза)"
 
-#: src/atbcmder/ui/dialogs.py:280
 msgid "(unknown)"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:300
 msgid "... and %d more errors."
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:192
-#: src/atbcmder/ui/split_link_dlg.py:352
 msgid "1.44 MB (Floppy)"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:193
-#: src/atbcmder/ui/split_link_dlg.py:353
 msgid "100 MB (ZIP Drive)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:198
-#: src/atbcmder/ui/universal_viewer/media_panel.py:310
 msgid "10s ⏩"
 msgstr ""
 
-#: src/atbcmder/ui/image_viewer.py:138
 msgid "1:1"
 msgstr "1:1"
 
-#: src/atbcmder/ui/split_link_dlg.py:196
-#: src/atbcmder/ui/split_link_dlg.py:356
 msgid "4.7 GB (DVD)"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:194
-#: src/atbcmder/ui/split_link_dlg.py:354
 msgid "650 MB (CD)"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:195
-#: src/atbcmder/ui/split_link_dlg.py:355
 msgid "700 MB (CD)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:101
 msgid "7za/7z path:"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:290
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:289
 msgid "<b>Destination:</b> %s<br>"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:286
 msgid "<b>File already exists at the destination.</b><br><br>"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:288
 msgid "<b>Source info:</b> %s<br><br>"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:287
 msgid "<b>Source:</b> %s<br>"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:449
-#: src/atbcmder/ui/connection_manager_dialog.py:464
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:34
-#: src/atbcmder/ui/dialogs.py:51
 msgid "A dual-pane file manager for macOS."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4589
 msgid "AI"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4212
-#: src/atbcmder/ui/options/page_semantic_filter.py:191
 msgid "AI Provider"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "AI request (seconds):"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:194
 msgid "API base URL:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:247
 msgid "API key, base URL, and model are required for testing."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:195
 msgid "API key:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:128
-#: src/atbcmder/ui/main_window.py:531
-#: src/atbcmder/ui/dialogs.py:27
-#: src/atbcmder/ui/dialogs.py:49
 msgid "ATBCmder"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:177
+#: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "About"
 msgstr "О програму"
 
-#: src/atbcmder/ui/dialogs.py:21
-#: src/atbcmder/ui/dialogs.py:48
-#: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "About ATBCmder"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_plugins.py:99
 msgid "Absolute"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_tabs.py:92
 msgid "Activate panel on tab click"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3221
-#: src/atbcmder/ui/main_window.py:3224
 msgid "Active Searches"
 msgstr "Активне претраге"
 
-#: src/atbcmder/ui/main_window.py:3224
 msgid "Active search dialogs:\n\n"
 msgstr "Активни дијалози претраживања:\n\n"
 
@@ -306,11 +239,9 @@ msgstr "Активни дијалози претраживања:\n\n"
 msgid "Add"
 msgstr "Додај&"
 
-#: src/atbcmder/ui/network_sidebar.py:61
 msgid "Add Connection..."
 msgstr ""
 
-#: src/atbcmder/ui/hotlist_popup.py:37
 msgid "Add Current Directory"
 msgstr ""
 
@@ -318,24 +249,21 @@ msgstr ""
 msgid "Add Plugin"
 msgstr "Додај прикључак"
 
-#: src/atbcmder/ui/copy_dialog.py:110
-#: src/atbcmder/ui/copy_dialog.py:371
 msgid "Add To Queue #1"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:271
 msgid "Add a new connection"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:51
-msgid "Add current dir to hotlist"
+msgid "Add dir to hotlist"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotlist.py:78
+msgid "Add path to cmd line"
+msgstr ""
+
 msgid "Add target panel to hotlist entries"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
 msgstr ""
 
@@ -344,20 +272,18 @@ msgstr ""
 msgid "Add..."
 msgstr "Додај..."
 
-#: src/atbcmder/ui/search_dlg.py:157
-#: src/atbcmder/ui/search_dlg.py:326
 msgid "Advanced Filters"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:321
 msgid "All Files (*)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3232
+msgid "All file operations"
+msgstr ""
+
 msgid "All search dialogs closed"
 msgstr "Сви дијалози претраживања затворени"
 
-#: src/atbcmder/ui/options/page_tabs.py:89
 msgid "Always show tab bar"
 msgstr ""
 
@@ -365,87 +291,67 @@ msgstr ""
 msgid "Appearance"
 msgstr "Приказ"
 
-#: src/atbcmder/ui/options/page_general.py:83
 msgid "Application Theme:"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:268
-#: src/atbcmder/ui/archive_dlg.py:459
+msgid "Apply file attr"
+msgstr ""
+
+msgid "Apply file command"
+msgstr ""
+
 msgid "Archive Format:"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:220
-#: src/atbcmder/ui/archive_dlg.py:447
 msgid "Archive Parameters"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3078
 msgid "Archive test FAILED for:\n%s"
 msgstr "Тест архиве НИЈЕ УСПЕО за:\n%s"
 
-#: src/atbcmder/ui/main_window.py:3071
 msgid "Archive test passed for:\n%s"
 msgstr "Тест архиве је успео за:\n%s"
 
-#: src/atbcmder/ui/archive_dlg.py:233
-#: src/atbcmder/ui/archive_dlg.py:450
 msgid "Archive to extract:"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "Archive view"
+msgstr ""
+
 msgid "Archives"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:319
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
 ".txz *.7z)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2671
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2454
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr ""
 
-#: src/atbcmder/ui/network_sidebar.py:110
 msgid "Are you sure you want to delete connection '%s'?"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:384
 msgid "Are you sure you want to synchronize the directories?"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_toolbar.py:273
 msgid "Args:"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Ascending"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:142
-#: src/atbcmder/ui/copy_dialog.py:150
-#: src/atbcmder/ui/copy_dialog.py:156
-#: src/atbcmder/ui/options/page_operations.py:39
-#: src/atbcmder/ui/options/page_operations.py:47
-#: src/atbcmder/ui/options/page_operations.py:53
-#: src/atbcmder/ui/options/page_operations.py:132
-#: src/atbcmder/ui/options/page_operations.py:138
-#: src/atbcmder/ui/options/page_operations.py:142
 msgid "Ask"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:277
-#: src/atbcmder/ui/sync_dirs_dlg.py:446
 msgid "Asymmetric (Delete target if missing in source)"
 msgstr ""
 
@@ -453,115 +359,88 @@ msgstr ""
 msgid "Attributes"
 msgstr "Својства"
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Audio"
 msgstr ""
 
-#: src/atbcmder/ui/audio_player_dialog.py:30
 msgid "Audio Player"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:250
-#: src/atbcmder/ui/dialogs.py:302
 msgid "Auto-rename"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:143
-#: src/atbcmder/ui/options/page_operations.py:40
-#: src/atbcmder/ui/options/page_operations.py:137
 msgid "Auto-rename target"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:159
 msgid "Auto-rotate by EXIF"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_plugins.py:105
 msgid "Auto-tweak plugins on startup"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:128
 msgid "Average mode"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:139
 msgid "Average mode padding factor:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4483
 msgid "Average size: %d bytes"
 msgstr ""
 
-#: src/atbcmder/ui/audio_player_dialog.py:128
-#: src/atbcmder/ui/dialogs.py:100
 msgid "Background"
 msgstr "Позадина"
 
-#: src/atbcmder/ui/main_window.py:1283
 msgid "Background &Operations..."
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:39
-#: src/atbcmder/ui/queue_viewer.py:118
 msgid "Background Operations"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3578
+msgid "Backup"
+msgstr ""
+
+msgid "Backup restore"
+msgstr ""
+
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Датотеке трака (*.bar);;Све датотеке (*)"
 
-#: src/atbcmder/ui/options/page_toolbar.py:167
 msgid "Bar size:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
 msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:24
+msgid "Benchmark"
+msgstr "Опити"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
 msgstr "Увлачење блока:"
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:82
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:502
 msgid "Bookmarks"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:123
-#: src/atbcmder/ui/options/page_fileview.py:126
 msgid "Bottom"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1015
-#: src/atbcmder/ui/options/page_hotkeys.py:103
+#: src/atbcmder/ui/options/page_hotkeys.py:25
 msgid "Brief view"
 msgstr "Сажети преглед"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:173
-msgid "Browse network shares"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_operations.py:162
 msgid "Buffer size (bytes):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4335
 msgid "Building Flat View..."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:155
-msgid "Buttons bar configuration"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_plugins.py:102
 msgid "By archive format"
 msgstr ""
 
@@ -573,8 +452,6 @@ msgstr "По прикључку"
 msgid "C&onfiguration"
 msgstr "&Поставке"
 
-#: src/atbcmder/ui/checksum_dlg.py:109
-#: src/atbcmder/ui/checksum_dlg.py:261
 msgid "Calculate"
 msgstr ""
 
@@ -586,19 +463,15 @@ msgstr "Израчунај заузеће простора"
 msgid "Calculate Check&sum..."
 msgstr "Рачунање збирне& провере..."
 
-#: src/atbcmder/ui/options/page_hotkeys.py:31
 msgid "Calculate checksum"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate space"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate statistics"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2997
 msgid "Calculation cancelled"
 msgstr "Прорачун отказан"
 
@@ -614,36 +487,33 @@ msgstr "Прорачун отказан"
 msgid "Cancel"
 msgstr "Откажи"
 
-#: src/atbcmder/ui/queue_viewer.py:68
 msgid "Cancel Task"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:70
-#: src/atbcmder/ui/archive_dlg.py:167
-#: src/atbcmder/ui/sync_dirs_dlg.py:234
-#: src/atbcmder/ui/split_link_dlg.py:65
-#: src/atbcmder/ui/split_link_dlg.py:130
+msgid "Cancel copy"
+msgstr ""
+
+msgid "Cancel file operation"
+msgstr ""
+
+msgid "Cancel file search"
+msgstr ""
+
 msgid "Cancelled."
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:212
 msgid "Cancelling... Please wait."
 msgstr ""
 
-#: src/atbcmder/ui/image_viewer.py:182
 msgid "Cannot load image:\n%s"
 msgstr "Не може се учитати слика:\n%s"
 
-#: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3085
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Не можа се тестирати архива:\n%s\n\n%s"
 
-#: src/atbcmder/ui/multi_rename.py:114
-#: src/atbcmder/ui/multi_rename.py:325
 msgid "Case Conversion"
 msgstr ""
 
@@ -653,16 +523,12 @@ msgstr ""
 msgid "Case Sensitive"
 msgstr "Осетљиво на величину слова"
 
-#: src/atbcmder/ui/search_dlg.py:162
-#: src/atbcmder/ui/search_dlg.py:328
 msgid "Case sensitive content search"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:112
 msgid "Case sensitive sorting"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:161
 msgid "Center images"
 msgstr ""
 
@@ -670,79 +536,73 @@ msgstr ""
 msgid "Change &Attributes..."
 msgstr "Промени &својства..."
 
-#: src/atbcmder/ui/options/page_hotkeys.py:52
-msgid "Change directory"
-msgstr "Промени фасциклу"
-
-#: src/atbcmder/ui/options/page_hotkeys.py:54
-msgid "Change to home directory"
+msgid "Change dir"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:53
-msgid "Change to parent"
+msgid "Change dir to home"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:55
-msgid "Change to root"
+msgid "Change dir to parent"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_language.py:46
+msgid "Change dir to root"
+msgstr ""
+
+msgid "Change file attr"
+msgstr ""
+
+msgid "Change panel root"
+msgstr ""
+
+msgid "Changelog"
+msgstr ""
+
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:184
-msgid "Check for updates"
+msgid "Check for new version"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:169
-#: src/atbcmder/ui/options/page_operations.py:147
+msgid "Check for update"
+msgstr ""
+
 msgid "Check free space"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:73
-#: src/atbcmder/ui/checksum_dlg.py:255
 msgid "Checksum Calculator"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:174
 msgid "Checksum Files (*.%s)"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:187
 msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:180
 msgid "Checksum file saved successfully."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_toolbar.py:286
 msgid "Choose..."
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:201
-#: src/atbcmder/ui/split_link_dlg.py:365
 msgid "Chunk Size Preset:"
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:70
 msgid "Clear Completed"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:271
 msgid "Clear Shortcuts"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:79
-msgid "Clear all marks"
+msgid "Clear all"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Clear filter"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Clear grouping"
+msgstr ""
+
+msgid "Client parameters"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
@@ -762,7 +622,6 @@ msgstr "Затвори &све листове"
 msgid "Close Duplicate Tabs"
 msgstr "Затвори двоструке листове"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:127
 msgid "Close all tabs"
 msgstr ""
 
@@ -770,31 +629,28 @@ msgstr ""
 msgid "Close filter panel"
 msgstr "Затвори површ пропусника"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:128
 msgid "Close other tabs"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:126
 msgid "Close tab"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_tabs.py:93
 msgid "Close tab on double-click"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:146
-msgid "Colors configuration"
+msgid "Close window"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:137
+msgid "Cmd line in path"
+msgstr ""
+
 msgid "Column Widths"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:138
 msgid "Column auto-fit mode:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:104
+#: src/atbcmder/ui/options/page_hotkeys.py:46
 msgid "Columns view"
 msgstr "Преглед у виду стубаца"
 
@@ -802,37 +658,30 @@ msgstr "Преглед у виду стубаца"
 msgid "Com&bine Files..."
 msgstr "&Споји датотеке..."
 
-#: src/atbcmder/ui/split_link_dlg.py:155
-#: src/atbcmder/ui/split_link_dlg.py:346
+msgid "Combine"
+msgstr ""
+
 msgid "Combine Files"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:29
-msgid "Combine split files"
-msgstr ""
-
-#: src/atbcmder/ui/split_link_dlg.py:311
 msgid "Combining files..."
 msgstr ""
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
-#: src/atbcmder/ui/options/page_hotkeys.py:269
+#: src/atbcmder/ui/options/page_hotkeys.py:499
 msgid "Command"
 msgstr "Наредба"
 
-#: src/atbcmder/ui/main_window.py:3479
 msgid "Command Parameters (Debug)"
 msgstr "Параметри наредби (Дебаг)"
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Command history"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Command history entries:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:480
+#: src/atbcmder/ui/options/page_hotkeys.py:710
 #: src/atbcmder/ui/options/page_toolbar.py:268
 msgid "Command:"
 msgstr "Наредба:"
@@ -841,7 +690,6 @@ msgstr "Наредба:"
 msgid "Commands"
 msgstr "Наредбе"
 
-#: src/atbcmder/ui/main_window.py:2870
 msgid "Comment for %s:"
 msgstr "Коментар за %s:"
 
@@ -850,7 +698,6 @@ msgstr "Коментар за %s:"
 msgid "Compare"
 msgstr "Упореди"
 
-#: src/atbcmder/ui/main_window.py:3110
 msgid "Compare Contents"
 msgstr "Упореди садржај"
 
@@ -862,40 +709,38 @@ msgstr "Упореди фасцикле"
 msgid "Compare by &Contents"
 msgstr "Упореди по &садржају"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:274
-#: src/atbcmder/ui/sync_dirs_dlg.py:444
-#: src/atbcmder/ui/options/page_hotkeys.py:35
 msgid "Compare by content"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:271
-#: src/atbcmder/ui/sync_dirs_dlg.py:443
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+#: src/atbcmder/ui/options/page_hotkeys.py:49
+msgid "Compare directories"
+msgstr "Упореди фасцикле"
+
+msgid "Compare file entries"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:51
+msgid "Compare files"
+msgstr "Упореди датотеке"
+
 msgid "Compare subdirectories"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
 msgstr "Упореди — %s ↔ %s"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:54
 msgid "Comparing: %s"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:376
 msgid "Comparison finished. Found %d differences."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:188
 msgid "Completion candidates:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:280
-#: src/atbcmder/ui/archive_dlg.py:461
 msgid "Compression Level:"
 msgstr ""
 
@@ -903,15 +748,9 @@ msgstr ""
 msgid "Configuration"
 msgstr "Поставке"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:143
-msgid "Configuration / options"
-msgstr ""
-
-#: src/atbcmder/ui/main_window.py:3817
 msgid "Configuration exported to {0}"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3847
 msgid "Configuration imported from {0}"
 msgstr ""
 
@@ -935,42 +774,30 @@ msgstr "Поставке придруживања &датотека"
 msgid "Configuration of folder tabs"
 msgstr "Поставке листова фасцикли"
 
-#: src/atbcmder/ui/main_window.py:3197
 msgid "Configure Directory Hotlist..."
 msgstr "Конфигуриши брзи списак директоријума..."
 
-#: src/atbcmder/ui/main_window.py:4214
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr ""
 
-#: src/atbcmder/ui/hotlist_popup.py:41
-#: src/atbcmder/ui/options/page_plugins.py:93
 msgid "Configure..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2453
-#: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4776
 msgid "Confirm Exit"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:228
-#: src/atbcmder/ui/dialogs.py:295
 msgid "Confirm File Overwrite"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:383
 msgid "Confirm Synchronization"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2670
 msgid "Confirm Wipe"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_tabs.py:90
 msgid "Confirm close all tabs"
 msgstr ""
 
@@ -978,67 +805,33 @@ msgstr ""
 msgid "Confirm close locked tabs"
 msgstr "Потврди затварање закључаних листова"
 
-#: src/atbcmder/ui/options/page_general.py:76
 msgid "Confirm delete operations"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:77
 msgid "Confirm file overwrite conflicts"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:117
-#: src/atbcmder/ui/sync_dirs_dlg.py:372
 msgid "Conflict"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
 msgstr ""
 
-#: src/atbcmder/ui/network_sidebar.py:70
-#: src/atbcmder/ui/network_connection_dialog.py:99
 msgid "Connect"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:162
-msgid "Connect to FTP"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:171
-msgid "Connect to Google Drive"
-msgstr ""
-
-#: src/atbcmder/ui/network_connection_dialog.py:53
 msgid "Connect to Network Server"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:167
-msgid "Connect to Samba share"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:169
-msgid "Connect to WebDAV"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:165
-msgid "Connect via SFTP"
-msgstr ""
-
-#: src/atbcmder/ui/connection_manager_dialog.py:470
-#: src/atbcmder/ui/network_connection_dialog.py:180
 msgid "Connection '%s' saved."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:95
 msgid "Connection Details"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:167
 msgid "Connection failed: %s"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:124
-#: src/atbcmder/ui/multi_rename.py:326
 msgid "Convert Case:"
 msgstr ""
 
@@ -1049,27 +842,22 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2420
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:357
+#: src/atbcmder/ui/options/page_hotkeys.py:52
 msgid "Copy"
 msgstr "Умножи"
 
-#: src/atbcmder/ui/main_window.py:1446
 msgid "Copy (to clipboard)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:908
 msgid "Copy Filenames to Clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:913
 msgid "Copy Full Paths to Clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2826
-#: src/atbcmder/ui/main_window.py:2833
 msgid "Copy Progress"
 msgstr ""
 
@@ -1077,17 +865,28 @@ msgstr ""
 msgid "Copy all shown &columns"
 msgstr "Умножи све приказане &ступце"
 
-#: src/atbcmder/ui/copy_dialog.py:182
 msgid "Copy attributes"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:151
 msgid "Copy attributes (xattr)"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:190
-#: src/atbcmder/ui/options/page_operations.py:153
+msgid "Copy by panel 1"
+msgstr ""
+
+msgid "Copy by panel 2"
+msgstr ""
+
 msgid "Copy date/time"
+msgstr ""
+
+msgid "Copy details"
+msgstr ""
+
+msgid "Copy dialog"
+msgstr ""
+
+msgid "Copy file name to clip"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:57
@@ -1095,101 +894,76 @@ msgstr ""
 msgid "Copy file(s)"
 msgstr "Умножи датотеку(е)"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:86
-msgid "Copy filename to clipboard"
+msgid "Copy full file path to clip"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:87
-msgid "Copy full file path to clipboard"
+msgid "Copy full names to clip"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:85
-msgid "Copy full names to clipboard"
+msgid "Copy full path"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:190
-msgid "Copy full path to clipboard"
+msgid "Copy names"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:88
-msgid "Copy marked names"
+msgid "Copy names to clip"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:84
-msgid "Copy names to clipboard"
+msgid "Copy no confirm"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:193
-#: src/atbcmder/ui/options/page_operations.py:154
 msgid "Copy ownership"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:76
-#: src/atbcmder/ui/copy_dialog.py:366
+msgid "Copy progress cancel"
+msgstr ""
+
+msgid "Copy right panel"
+msgstr ""
+
 msgid "Copy selected %d files?"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:74
-#: src/atbcmder/ui/copy_dialog.py:362
 msgid "Copy selected %s?"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:18
-msgid "Copy selected files"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:135
 msgid "Copy tab to other panel"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:369
 msgid "Copy to Left"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:365
 msgid "Copy to Right"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:188
-msgid "Copy without confirmation"
-msgstr ""
+#: src/atbcmder/ui/options/page_hotkeys.py:67
+msgid "Copy to clipboard"
+msgstr "Умножи у оставу исечака"
 
-#: src/atbcmder/ui/options/page_general.py:79
 msgid "Copy/Move Buffer Size:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_log.py:162
 msgid "Copy/Move/Create link/symlink"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:179
-#: src/atbcmder/ui/options/page_operations.py:150
 msgid "Correct links"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2618
 msgid "Could not create link for %s:\n%s"
 msgstr ""
 
-#: src/atbcmder/ui/viewer.py:85
-#: src/atbcmder/ui/editor.py:82
 msgid "Could not load file:\n%s"
 msgstr ""
 
-#: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
 msgstr ""
 
-#: src/atbcmder/ui/editor.py:95
 msgid "Could not save file:\n%s"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:59
-#: src/atbcmder/ui/multi_rename.py:318
 msgid "Counter Settings"
 msgstr ""
 
@@ -1197,8 +971,6 @@ msgstr ""
 msgid "Create &Hard Link..."
 msgstr "Направи &чврсту везу..."
 
-#: src/atbcmder/ui/main_window.py:728
-#: src/atbcmder/ui/main_window.py:2505
 msgid "Create Directory"
 msgstr ""
 
@@ -1206,172 +978,129 @@ msgstr ""
 msgid "Create Symbolic &Link..."
 msgstr "Направи симболичку &везу..."
 
-#: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:260
-#: src/atbcmder/ui/archive_dlg.py:457
 msgid "Create archive file:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:22
-msgid "Create directory"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:24
-msgid "Create hard link"
-msgstr "Направи чврсту везу"
-
-#: src/atbcmder/ui/options/page_hotkeys.py:23
-msgid "Create symbolic link"
-msgstr "Направи симболичку везу"
-
-#: src/atbcmder/ui/options/page_log.py:164
 msgid "Create/Delete directories"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Created"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Current directory"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:197
-#: src/atbcmder/ui/split_link_dlg.py:357
 msgid "Custom Size..."
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:209
-#: src/atbcmder/ui/split_link_dlg.py:366
 msgid "Custom Size:"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:156
-msgid "Custom columns configuration"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1441
 msgid "Cut"
 msgstr "Исеци"
 
+msgid "Cut to clipboard"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1484
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
 msgstr "Датум"
 
-#: src/atbcmder/ui/options/page_fileview.py:132
 msgid "Date/Time Format"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:124
-#: src/atbcmder/ui/network_connection_dialog.py:70
+msgid "Debug"
+msgstr ""
+
 msgid "Default"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:97
 msgid "Default Archive Format"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:84
 msgid "Default Font Size:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:109
 msgid "Default compression level:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:98
 msgid "Default format:"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:733
 #: src/atbcmder/ui/main_window.py:1434
 #: src/atbcmder/ui/network_sidebar.py:73
+#: src/atbcmder/ui/options/page_hotkeys.py:70
 #: src/atbcmder/ui/options/page_log.py:163
 msgid "Delete"
 msgstr "Избриши"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:429
 msgid "Delete Connection"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2463
 msgid "Delete Progress"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:430
 msgid "Delete connection '%s'?"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:368
 msgid "Delete from Right"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:282
+msgid "Delete full files list"
+msgstr ""
+
 msgid "Delete selected connection"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:21
-msgid "Delete selected files"
+msgid "Delete selected files list"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "_Избриши..."
 
-#: src/atbcmder/ui/main_window.py:4181
 msgid "Describe files to find..."
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/semantic_help_dialog.py:45
-#: src/atbcmder/ui/options/page_hotkeys.py:269
+#: src/atbcmder/ui/options/page_hotkeys.py:499
 msgid "Description"
 msgstr "Опис"
 
-#: src/atbcmder/ui/main_window.py:843
 msgid "Deselect All"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4036
 msgid "Deselect Group"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:860
 msgid "Deselect Group (Wildcard)..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:872
 msgid "Deselect Matching Extension"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:66
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Deselect all"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4553
 msgid "Deselected"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:291
-#: src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Details"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:318
 msgid "Difference %d of %d"
 msgstr "Разлика %d од %d"
 
-#: src/atbcmder/ui/multi_rename.py:79
-#: src/atbcmder/ui/multi_rename.py:321
 msgid "Digits:"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:119
 msgid "Dir/File Conflict"
 msgstr ""
 
@@ -1394,114 +1123,133 @@ msgstr "Брзи списак &фасцикли"
 msgid "Directory Hotlist"
 msgstr "Брзи списак фасцикли"
 
-#: src/atbcmder/ui/options/page_hotlist.py:25
 msgid "Directory Hotlist (reorder by drag & drop)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:159
-msgid "Directory hotlist configuration"
+#: src/atbcmder/ui/options/page_hotkeys.py:74
+msgid "Directory history"
+msgstr "Историја фасцикле"
+
+msgid "Directory hot list"
 msgstr ""
 
-#: src/atbcmder/ui/network_sidebar.py:71
+#: src/atbcmder/ui/options/page_hotkeys.py:76
+msgid "Directory hotlist"
+msgstr "Брзи списак фасцикли"
+
+msgid "Directory hotlist add"
+msgstr ""
+
+msgid "Directory hotlist configure"
+msgstr ""
+
+msgid "Directory hotlist expand all"
+msgstr ""
+
+msgid "Directory hotlist insert"
+msgstr ""
+
+msgid "Directory hotlist refresh"
+msgstr ""
+
+msgid "Directory hotlist sort by"
+msgstr ""
+
 msgid "Disconnect"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:163
-msgid "Disconnect FTP"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:172
-msgid "Disconnect Google Drive"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:166
-msgid "Disconnect SFTP"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:168
-msgid "Disconnect Samba"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:170
-msgid "Disconnect WebDAV"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:194
 msgid "Disk benchmark"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Disk images"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3516
+msgid "Disk operation"
+msgstr ""
+
 msgid "Do you really want to delete log file (%s)?"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:186
-#: src/atbcmder/ui/options/page_operations.py:152
+msgid "Download files"
+msgstr ""
+
+msgid "Drives"
+msgstr ""
+
 msgid "Drop readonly flag"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:89
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:504
+msgid "Dsx config"
+msgstr ""
+
+msgid "Dsx options"
+msgstr ""
+
 msgid "Dual View"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:276
 msgid "Duplicate selected connection"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:172
+msgid "Duplicatetab"
+msgstr ""
+
 msgid "ETA: %s"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: --"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:86
-#: src/atbcmder/ui/dialogs.py:119
 msgid "ETA: N/A"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:713
+#: src/atbcmder/ui/options/page_hotkeys.py:90
 msgid "Edit"
 msgstr "Уреди"
 
-#: src/atbcmder/ui/editor.py:24
-#: src/atbcmder/ui/editor.py:93
-#: src/atbcmder/ui/editor.py:145
 msgid "Edit - %s"
 msgstr ""
 
-#: src/atbcmder/ui/editor.py:103
-#: src/atbcmder/ui/editor.py:143
 msgid "Edit - %s*"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2870
 msgid "Edit Comment"
 msgstr "Уреди коментар"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Edit Hotkey"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:17
-msgid "Edit file"
+msgid "Edit copy"
 msgstr ""
 
-#: src/atbcmder/ui/network_sidebar.py:72
-#: src/atbcmder/ui/options/page_hotkeys.py:270
+msgid "Edit cut"
+msgstr ""
+
+msgid "Edit new"
+msgstr ""
+
+msgid "Edit paste"
+msgstr ""
+
+msgid "Edit plain text"
+msgstr ""
+
+msgid "Edit redo"
+msgstr ""
+
+msgid "Edit script"
+msgstr ""
+
+msgid "Edit undo"
+msgstr ""
+
 msgid "Edit..."
 msgstr ""
 
@@ -1509,74 +1257,67 @@ msgstr ""
 msgid "Editor"
 msgstr "Уређивач"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:151
-msgid "Editor configuration"
+#: src/atbcmder/ui/options/page_hotkeys.py:99
+msgid "Eject"
+msgstr "Избаци"
+
+msgid "Eject disk"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:187
 msgid "Enable AI fallback"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:185
 msgid "Enable Semantic Filter"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:186
 msgid "Enable command templates"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_log.py:155
+msgid "Enable maximize window"
+msgstr ""
+
+msgid "Enable minimize window"
+msgstr ""
+
+msgid "Enable restore window"
+msgstr ""
+
 msgid "Enable size-based log rotation"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Enabled"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:110
 msgid "Encrypt archive header"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_quicksearch.py:88
 msgid "Ending (last character before a typed dot . must match)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2111
 msgid "Enter Spotlight query:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2842
 msgid "Enter filename:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2505
 msgid "Enter folder name:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3252
 msgid "Enter name for tab set:"
 msgstr "Унесите назив скупа картица:"
 
-#: src/atbcmder/ui/main_window.py:2150
 msgid "Enter name of new file:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1910
 msgid "Enter new tab name:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:213
-#: src/atbcmder/ui/main_window.py:4288
-#: src/atbcmder/ui/main_window.py:4502
 msgid "Enter shell command here..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4031
-#: src/atbcmder/ui/main_window.py:4036
 msgid "Enter wildcard pattern (e.g. *.txt):"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:106
 msgid "Equal"
 msgstr ""
 
@@ -1594,23 +1335,18 @@ msgstr ""
 msgid "Error"
 msgstr "Грешка"
 
-#: src/atbcmder/ui/properties_dlg.py:214
 msgid "Error Applying Permissions"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2618
 msgid "Error Creating %s"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:200
 msgid "Error Reading File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4680
 msgid "Error Running Command"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:182
 msgid "Error Saving File"
 msgstr ""
 
@@ -1618,17 +1354,12 @@ msgstr ""
 msgid "Exact name match"
 msgstr "Потпуно слагање имена"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:58
-msgid "Exchange left/right panels"
+msgid "Exchange"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:163
-#: src/atbcmder/ui/copy_dialog.py:378
-#: src/atbcmder/ui/options/page_operations.py:157
 msgid "Exclude empty directories"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Executable files"
 msgstr ""
 
@@ -1641,21 +1372,30 @@ msgstr ""
 msgid "Execute"
 msgstr "Изврши"
 
-#: src/atbcmder/ui/main_window.py:4409
+msgid "Execute d o s command"
+msgstr ""
+
+msgid "Execute shell command"
+msgstr ""
+
 msgid "Executed"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:830
+#: src/atbcmder/ui/options/page_hotkeys.py:107
 msgid "Exit"
 msgstr "Излаз"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:186
-msgid "Exit application"
+msgid "Exit gracefully"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3807
-#: src/atbcmder/ui/main_window.py:3814
+msgid "Expand all"
+msgstr ""
+
 msgid "Export Configuration"
+msgstr ""
+
+msgid "Export configuration"
 msgstr ""
 
 #: src/atbcmder/core/fs_model.py:65
@@ -1666,24 +1406,18 @@ msgstr "Наставак"
 msgid "Extension"
 msgstr "Наставак"
 
-#: src/atbcmder/ui/multi_rename.py:54
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Extension Template:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:100
 msgid "External Archive Programs"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_editor.py:106
 msgid "External Editor"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:139
 msgid "External Viewer"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_toolbar.py:239
 msgid "External command"
 msgstr ""
 
@@ -1691,12 +1425,12 @@ msgstr ""
 msgid "External command line execution"
 msgstr "Извршавање спољње наредбене линије"
 
-#: src/atbcmder/ui/archive_dlg.py:213
-#: src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:27
+msgid "Extract files"
+msgstr ""
+
 msgid "Extract files from archive"
 msgstr ""
 
@@ -1704,16 +1438,12 @@ msgstr ""
 msgid "Extract here..."
 msgstr "Извуци овде..."
 
-#: src/atbcmder/ui/archive_dlg.py:242
-#: src/atbcmder/ui/archive_dlg.py:452
 msgid "Extract to directory:"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:370
 msgid "Extracting archive..."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:174
 msgid "Extraction completed successfully."
 msgstr ""
 
@@ -1721,26 +1451,18 @@ msgstr ""
 msgid "F&avorites"
 msgstr "Омиљено"
 
-#: src/atbcmder/ui/archive_dlg.py:432
-#: src/atbcmder/ui/sync_dirs_dlg.py:419
-#: src/atbcmder/ui/split_link_dlg.py:326
 msgid "Failed"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3815
 msgid "Failed to export configuration: {0}"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3838
 msgid "Failed to import configuration: {0}"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:493
 msgid "Failed: %s"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:277
-#: src/atbcmder/ui/archive_dlg.py:466
 msgid "Fast"
 msgstr ""
 
@@ -1749,58 +1471,56 @@ msgstr ""
 msgid "Favorite Tabs"
 msgstr "Омиљени листови"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:160
-msgid "Favorites configuration"
-msgstr ""
-
 #: src/atbcmder/ui/main_window.py:706
 #: src/atbcmder/ui/main_window.py:1508
 msgid "File"
 msgstr "Датотека"
 
-#: src/atbcmder/ui/main_window.py:3111
 msgid "File '%s' not found in opposite panel."
 msgstr "Датотека '%s' није пронађена на супротном панелу."
 
-#: src/atbcmder/ui/options/page_operations.py:146
 msgid "File Attributes"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:394
 msgid "File Conflict"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:71
 msgid "File Lists"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:49
 msgid "File Name Template:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:23
 msgid "File Ops"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:998
 msgid "File Properties / Attributes"
 msgstr "Својства датотеке / Атрибути"
 
-#: src/atbcmder/ui/options/page_fileview.py:14
 msgid "File Views"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:395
 msgid "File already exists: %s"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:157
-msgid "File associations"
-msgstr "Придруживање датотека"
+msgid "File assoc"
+msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:151
-#: src/atbcmder/ui/search_dlg.py:325
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "File association"
+msgstr ""
+
+msgid "File diff"
+msgstr ""
+
+msgid "File info"
+msgstr ""
+
+msgid "File link"
+msgstr ""
+
+msgid "File name color"
+msgstr ""
+
 msgid "File names pattern:"
 msgstr ""
 
@@ -1808,21 +1528,19 @@ msgstr ""
 msgid "File operation log file"
 msgstr "Датотека дневника радњи над датотекама"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:158
-msgid "File operations settings"
-msgstr ""
+#: src/atbcmder/ui/options/page_hotkeys.py:122
+msgid "File search"
+msgstr "Претрага датотека"
 
-#: src/atbcmder/ui/search_dlg.py:185
-#: src/atbcmder/ui/search_dlg.py:332
 msgid "File size:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_log.py:166
 msgid "File system plugins"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotlist.py:102
-#: src/atbcmder/ui/options/page_plugins.py:98
+msgid "Filename list"
+msgstr ""
+
 msgid "Filename style:"
 msgstr ""
 
@@ -1834,45 +1552,48 @@ msgstr ""
 msgid "Files"
 msgstr "Датотеке"
 
-#: src/atbcmder/ui/options/page_quicksearch.py:92
 msgid "Files and Directories"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
 msgstr "Датотеке су идентичне"
 
-#: src/atbcmder/ui/options/page_fileview.py:119
 msgid "Files first"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2657
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2661
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:156
 msgid "Filter & Verification"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4382
+msgid "Filter by date"
+msgstr ""
+
+msgid "Filter by ext"
+msgstr ""
+
+msgid "Filter by name"
+msgstr ""
+
+msgid "Filter by pattern"
+msgstr ""
+
+msgid "Filter clear"
+msgstr ""
+
 msgid "Filter cleared"
 msgstr ""
 
-#: src/atbcmder/ui/semantic_help_dialog.py:37
-#: src/atbcmder/ui/options/page_hotkeys.py:268
 msgid "Filter commands..."
 msgstr "Филтрирај наредбе..."
 
-#: src/atbcmder/ui/options/page_toolbar.py:48
 msgid "Filter icons by name…"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:90
-#: src/atbcmder/ui/multi_rename.py:322
 msgid "Find & Replace"
 msgstr ""
 
@@ -1890,81 +1611,65 @@ msgstr "Пронађи датотеке"
 msgid "Find Next"
 msgstr "Нађи следеће"
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:142
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:518
 msgid "Find Prev"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:161
-#: src/atbcmder/ui/search_dlg.py:327
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "Find dupes"
+msgstr ""
+
 msgid "Find text inside files..."
 msgstr ""
 
-#: src/atbcmder/ui/viewer.py:29
-#: src/atbcmder/ui/viewer.py:58
-#: src/atbcmder/ui/editor.py:35
-#: src/atbcmder/ui/editor.py:147
 msgid "Find text..."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:103
 msgid "Find:"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "First"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:121
 msgid "First letter uppercase"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:94
 msgid "First split file must end with .001 extension."
 msgstr ""
 
-#: src/atbcmder/ui/image_viewer.py:134
-#: src/atbcmder/ui/image_viewer.py:356
 msgid "Fit"
 msgstr "Уклопи"
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:124
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:422
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:448
 msgid "Fit height"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:124
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:126
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:419
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:446
 msgid "Fit width"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_toolbar.py:182
 msgid "Flat buttons"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:1231
+msgid "Flat view"
+msgstr ""
+
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:61
-msgid "Focus command line"
-msgstr "Жижа на наредбену линију"
+msgid "Focus cmd line"
+msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1503
+msgid "Focus on safest"
+msgstr ""
+
+msgid "Focus swap"
+msgstr ""
+
 msgid "Folder"
 msgstr ""
 
@@ -1972,25 +1677,18 @@ msgstr ""
 msgid "Folder Tabs"
 msgstr "Листови датотека"
 
-#: src/atbcmder/ui/options/page_fileview.py:115
 msgid "Folder sort mode:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:118
-#: src/atbcmder/ui/options/page_hotkeys.py:97
 msgid "Folders first"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:175
 msgid "Follow links"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:149
 msgid "Follow links (tri-state)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:148
-#: src/atbcmder/ui/options/page_editor.py:114
 msgid "Font size:"
 msgstr ""
 
@@ -2003,36 +1701,47 @@ msgstr "Словни лик:"
 msgid "Fonts"
 msgstr "Словни ликови"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:147
-msgid "Fonts configuration"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:281
 msgid "Found %d item(s)..."
+msgstr ""
+
+msgid "Ftp connect"
+msgstr ""
+
+msgid "Ftp disconnect"
+msgstr ""
+
+msgid "Ftp quick connect"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1020
 msgid "Full"
 msgstr "Потпуно"
 
-#: src/atbcmder/ui/properties_dlg.py:39
-#: src/atbcmder/ui/properties_dlg.py:219
 msgid "Full Path:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:201
-#: src/atbcmder/ui/universal_viewer/media_panel.py:312
+#: src/atbcmder/ui/options/page_hotkeys.py:134
+msgid "Full screen"
+msgstr "Преко целог заслона"
+
 msgid "Fullscreen"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotlist.py:82
 msgid "Fully expand hotlist tree on open"
+msgstr ""
+
+msgid "G drive connect"
+msgstr ""
+
+msgid "G drive disconnect"
+msgstr ""
+
+msgid "G ui settings"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:137
@@ -2047,54 +1756,50 @@ msgstr ""
 msgid "General"
 msgstr "Опште"
 
-#: src/atbcmder/ui/options/page_general.py:82
 msgid "General Layout"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_plugins.py:97
 msgid "General Plugin Settings"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:222
-#: src/atbcmder/ui/search_dlg.py:337
 msgid "Go To File"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:42
-msgid "Go to first file"
+msgid "Go to first"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:41
-msgid "Go to home directory"
-msgstr "Иди у домаћу фасциклу"
-
-#: src/atbcmder/ui/options/page_hotkeys.py:43
-msgid "Go to last file"
+msgid "Go to home"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:47
+msgid "Go to last"
+msgstr ""
+
+msgid "Go to next"
+msgstr ""
+
 msgid "Go to next drive"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:44
-msgid "Go to next file"
+msgid "Go to parent"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:39
-msgid "Go to parent directory"
-msgstr "Иди у родитељску фасциклу"
-
-#: src/atbcmder/ui/options/page_hotkeys.py:48
-msgid "Go to previous drive"
+msgid "Go to prev"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:45
-msgid "Go to previous file"
+msgid "Go to prev drive"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:40
-msgid "Go to root directory"
-msgstr "Иди у корену фасциклу"
+msgid "Go to root"
+msgstr ""
+
+msgid "Go to up"
+msgstr ""
+
+msgid "Goto next file"
+msgstr ""
+
+msgid "Goto prev file"
+msgstr ""
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2102,108 +1807,91 @@ msgstr "Иди у корену фасциклу"
 msgid "Group"
 msgstr "Удружење"
 
-#: src/atbcmder/ui/main_window.py:4474
+msgid "Group rename"
+msgstr ""
+
 msgid "Grouping applied"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4461
 msgid "Grouping cleared"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2595
 msgid "Hard Link"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:87
-#: src/atbcmder/ui/checksum_dlg.py:258
+msgid "Hard link"
+msgstr ""
+
 msgid "Hash Algorithm:"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:166
 msgid "Hashing cancelled."
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:158
 msgid "Hashing completed."
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:149
 msgid "Hashing: %s"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:178
+msgid "Help about"
+msgstr ""
+
 msgid "Help contents"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:179
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Help index"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3441
+msgid "Help keyboard"
+msgstr ""
+
 msgid "Help — ATBCmder"
 msgstr ""
 
-#: src/atbcmder/ui/viewer.py:35
-#: src/atbcmder/ui/viewer.py:60
 msgid "Hex View"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Hide matching items"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:443
-#: src/atbcmder/ui/connection_manager_dialog.py:479
-#: src/atbcmder/ui/connection_manager_dialog.py:498
-#: src/atbcmder/ui/network_connection_dialog.py:151
-#: src/atbcmder/ui/network_connection_dialog.py:172
-#: src/atbcmder/ui/network_connection_dialog.py:185
+msgid "History next"
+msgstr ""
+
+msgid "History prev"
+msgstr ""
+
 msgid "Host is required."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:121
-#: src/atbcmder/ui/network_connection_dialog.py:83
 msgid "Host:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:267
 msgid "Hotkey Context:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:144
-msgid "Hotkey configuration"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:204
+#: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
 msgstr "Пречице"
 
-#: src/atbcmder/ui/options/page_toolbar.py:173
+msgid "I co config"
+msgstr ""
+
 msgid "Icon size:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_toolbar.py:290
 msgid "Icon:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:154
-msgid "Icons configuration"
-msgstr ""
-
-#: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
 msgstr "Игнорыши празне редове (&B)"
 
-#: src/atbcmder/ui/diff_viewer.py:181
 msgid "Ignore &case"
 msgstr "Игнорыши регистар (&C)"
 
-#: src/atbcmder/ui/diff_viewer.py:176
 msgid "Ignore &whitespace"
 msgstr "Игнорыши празнине (&W)"
 
@@ -2212,27 +1900,21 @@ msgstr "Игнорыши празнине (&W)"
 msgid "Ignore date"
 msgstr "занемари датум"
 
-#: src/atbcmder/ui/image_viewer.py:55
-#: src/atbcmder/ui/image_viewer.py:178
-#: src/atbcmder/ui/image_viewer.py:353
 msgid "Image View — %s"
 msgstr "Приказ слике — %s"
 
-#: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Images"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3822
-#: src/atbcmder/ui/main_window.py:3827
-#: src/atbcmder/ui/main_window.py:3837
 msgid "Import Configuration"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3828
+msgid "Import configuration"
+msgstr ""
+
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
@@ -2242,73 +1924,69 @@ msgstr ""
 msgid "Include date in log filename"
 msgstr "Обухвати приказ датума у имену датотеке"
 
-#: src/atbcmder/ui/dialogs.py:75
-#: src/atbcmder/ui/dialogs.py:117
+msgid "Index"
+msgstr ""
+
 msgid "Initializing..."
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:172
-#: src/atbcmder/ui/split_link_dlg.py:348
 msgid "Input File:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_quicksearch.py:95
 msgid "Insensitive"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:35
-#: src/atbcmder/ui/dialogs.py:52
+msgid "Insert file entry"
+msgstr ""
+
 msgid "Inspired by ATBCmder / Total Commander."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_editor.py:112
+msgid "Install"
+msgstr ""
+
+msgid "Install dsx"
+msgstr ""
+
+msgid "Install dsx plugin"
+msgstr ""
+
 msgid "Internal Editor"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:146
 msgid "Internal Viewer"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_toolbar.py:238
 msgid "Internal command"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:848
+msgid "Internal viewer"
+msgstr ""
+
 msgid "Invert Selection"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:67
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Invert selection"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4544
 msgid "Inverted"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_quicksearch.py:98
 msgid "Keep saving setting modifications for next session"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:144
 msgid "Keep terminal open"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3401
+msgid "Keyboard"
+msgstr ""
+
 msgid "Keyboard Shortcuts"
 msgstr "Пречице на тастатури"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:180
-msgid "Keyboard shortcuts help"
-msgstr ""
-
-#: src/atbcmder/ui/connection_manager_dialog.py:112
-#: src/atbcmder/ui/network_connection_dialog.py:81
-#: src/atbcmder/ui/options/page_toolbar.py:295
 msgid "Label:"
 msgstr ""
 
@@ -2317,87 +1995,67 @@ msgstr ""
 msgid "Language"
 msgstr "Језик"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:148
-msgid "Language selection"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_language.py:45
 msgid "Language:"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Last"
 msgstr ""
 
-#: src/atbcmder/ui/properties_dlg.py:59
-#: src/atbcmder/ui/properties_dlg.py:222
 msgid "Last Accessed:"
 msgstr ""
 
-#: src/atbcmder/ui/properties_dlg.py:58
-#: src/atbcmder/ui/properties_dlg.py:221
 msgid "Last Modified:"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Last access"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:149
-msgid "Layout configuration"
-msgstr ""
-
-#: src/atbcmder/ui/sync_dirs_dlg.py:261
-#: src/atbcmder/ui/sync_dirs_dlg.py:440
 msgid "Left Directory: <b>%s</b>"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:113
 msgid "Left is newer"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:152
 msgid "Left margin:"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:138
 msgid "Left missing"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:282
+msgid "Left open"
+msgstr ""
+
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Лево: %d редова  |  Десно: %d редова  |  %d разлика"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "List view"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3271
 msgid "Load Favorite Tabs"
 msgstr "Учитај омиљене картице"
 
-#: src/atbcmder/ui/main_window.py:3534
 msgid "Load List File"
 msgstr "Учитај датотеку списка"
 
-#: src/atbcmder/ui/main_window.py:900
 msgid "Load Selection from Clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2717
 msgid "Load Selection from File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:895
 msgid "Load Selection from File..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3550
 msgid "Load Tabs"
 msgstr "Учитај картице"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:134
-msgid "Load saved tab"
+msgid "Load selection from file"
+msgstr ""
+
+msgid "Load tab"
+msgstr ""
+
+msgid "Load tabs"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1200
@@ -2409,40 +2067,30 @@ msgstr "Учитај листове из омиљених листова"
 msgid "Log"
 msgstr "Дневник"
 
-#: src/atbcmder/ui/main_window.py:3507
-#: src/atbcmder/ui/main_window.py:3515
-#: src/atbcmder/ui/main_window.py:3525
-#: src/atbcmder/ui/main_window.py:3527
-#: src/atbcmder/ui/options/page_log.py:232
 msgid "Log File"
 msgstr "Датотека лога"
 
-#: src/atbcmder/ui/options/page_log.py:172
+msgid "Log cmd line parameters"
+msgstr ""
+
 msgid "Log errors"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3523
 msgid "Log file cleared"
 msgstr "Датотека лога је очишћена"
 
-#: src/atbcmder/ui/main_window.py:3507
-#: src/atbcmder/ui/options/page_log.py:233
 msgid "Log file does not exist yet."
 msgstr "Датотека лога још увек не постоји."
 
-#: src/atbcmder/ui/main_window.py:3527
 msgid "Log file does not exist."
 msgstr "Датотека лога не постоји."
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Log files"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_log.py:197
 msgid "Log files (*.log);;All files (*)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
 msgstr ""
 
@@ -2450,72 +2098,91 @@ msgstr ""
 msgid "Log operations"
 msgstr "Уписуј радње у дневник"
 
-#: src/atbcmder/ui/options/page_log.py:154
 msgid "Log rotation"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_log.py:171
 msgid "Log successful operations"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3531
 msgid "Log window cleared"
 msgstr "Прозор лога је очишћен"
 
-#: src/atbcmder/ui/options/page_fileview.py:133
+msgid "Logging setup"
+msgstr ""
+
 msgid "Long datetime format:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3717
 msgid "Manage Connections..."
 msgstr "Управљање везама..."
 
-#: src/atbcmder/ui/connection_manager_dialog.py:229
 msgid "Manage Network Connections"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3657
 msgid "Map Network Drive"
 msgstr "Мапирај мрежни диск"
 
-#: src/atbcmder/ui/main_window.py:836
 msgid "Mark"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:76
-msgid "Mark all files"
+msgid "Mark all"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:70
-msgid "Mark all with same extension"
+msgid "Mark by attr"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:72
-msgid "Mark all with same name"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:80
-msgid "Mark by attributes"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:81
 msgid "Mark by content"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:82
 msgid "Mark by date"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:83
 msgid "Mark by size"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:68
+msgid "Mark copy names"
+msgstr ""
+
+msgid "Mark current ext"
+msgstr ""
+
+msgid "Mark current name"
+msgstr ""
+
+msgid "Mark everything"
+msgstr ""
+
+msgid "Mark extension check"
+msgstr ""
+
+msgid "Mark extension uncheck"
+msgstr ""
+
 msgid "Mark group"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:74
-msgid "Mark group by pattern"
+msgid "Mark invert"
+msgstr ""
+
+msgid "Mark mark all"
+msgstr ""
+
+msgid "Mark mark all minus"
+msgstr ""
+
+msgid "Mark mark all plus"
+msgstr ""
+
+msgid "Mark mark group"
+msgstr ""
+
+msgid "Mark minus"
+msgstr ""
+
+msgid "Mark plus"
+msgstr ""
+
+msgid "Mark un mark all"
 msgstr ""
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
@@ -2526,38 +2193,33 @@ msgstr "Почетак поклапања"
 msgid "Match Ending"
 msgstr "Завршетак поклапања"
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Match beginning of filename"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Match ending of filename"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:180
-#: src/atbcmder/ui/search_dlg.py:331
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "Match in selection"
+msgstr ""
+
+msgid "Match pattern"
+msgstr ""
+
 msgid "Max size (0=unlimited):"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_tabs.py:98
 msgid "Max tab name length:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:151
 msgid "Max text width:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:120
 msgid "Maximize panel"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:121
 msgid "Maximize window"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:278
-#: src/atbcmder/ui/archive_dlg.py:467
 msgid "Maximum"
 msgstr ""
 
@@ -2565,19 +2227,15 @@ msgstr ""
 msgid "Maximum log file count"
 msgstr "Највећи број датотека дневника"
 
-#: src/atbcmder/ui/options/page_log.py:156
 msgid "Maximum log file size:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_log.py:158
 msgid "Maximum log files to retain (including current):"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:190
 msgid "Maximum results:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:129
 msgid "Maximum width"
 msgstr ""
 
@@ -2585,51 +2243,41 @@ msgstr ""
 msgid "Menu"
 msgstr "Изборник"
 
-#: src/atbcmder/ui/copy_dialog.py:150
-#: src/atbcmder/ui/options/page_operations.py:47
-#: src/atbcmder/ui/options/page_operations.py:141
 msgid "Merge"
 msgstr ""
 
-#: src/atbcmder/ui/properties_dlg.py:34
-#: src/atbcmder/ui/properties_dlg.py:218
 msgid "Metadata"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:179
-#: src/atbcmder/ui/search_dlg.py:330
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Min size:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:122
+#: src/atbcmder/ui/options/page_hotkeys.py:198
 msgid "Minimize window"
 msgstr "Умањи прозор"
 
-#: src/atbcmder/ui/options/page_fileview.py:120
 msgid "Mixed"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:276
+msgid "Mk dir"
+msgstr ""
+
 msgid "Model API test failed: %s"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:272
 msgid "Model API test succeeded."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:193
 msgid "Model:"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:67
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Modified"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:192
-#: src/atbcmder/ui/search_dlg.py:333
 msgid "Modified within last:"
+msgstr ""
+
+msgid "Mouse options"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:723
@@ -2638,16 +2286,13 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2420
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:357
+#: src/atbcmder/ui/options/page_hotkeys.py:201
 msgid "Move"
 msgstr "Премести"
 
-#: src/atbcmder/ui/options/page_hotlist.py:43
-#: src/atbcmder/ui/options/page_toolbar.py:214
 msgid "Move Down"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotlist.py:41
-#: src/atbcmder/ui/options/page_toolbar.py:213
 msgid "Move Up"
 msgstr ""
 
@@ -2656,41 +2301,31 @@ msgstr ""
 msgid "Move file(s)"
 msgstr "Премести датотеку(е)"
 
-#: src/atbcmder/ui/copy_dialog.py:76
-#: src/atbcmder/ui/copy_dialog.py:366
+msgid "Move no confirm"
+msgstr ""
+
 msgid "Move selected %d files?"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:74
-#: src/atbcmder/ui/copy_dialog.py:362
 msgid "Move selected %s?"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:19
-msgid "Move selected files"
+msgid "Move tab left"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:131
-msgid "Move tab to left"
+msgid "Move tab right"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:136
 msgid "Move tab to other panel"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:132
-msgid "Move tab to right"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:189
-msgid "Move without confirmation"
+msgid "Multi rename"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:783
 msgid "Multi-&Rename Tool"
 msgstr "Прибор за масовно &преименовање"
 
-#: src/atbcmder/ui/main_window.py:3954
 msgid "Multi-Rename"
 msgstr ""
 
@@ -2699,15 +2334,9 @@ msgstr ""
 msgid "Multi-Rename Tool"
 msgstr "Вишеструко преименовање"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:30
-msgid "Multi-rename tool"
-msgstr "Вишеструко преименовање"
-
-#: src/atbcmder/ui/connection_manager_dialog.py:111
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:63
 msgid "My Server (optional)"
 msgstr ""
 
@@ -2722,15 +2351,9 @@ msgstr "Име"
 msgid "Name:"
 msgstr "Име:"
 
-#: src/atbcmder/ui/options/page_fileview.py:113
 msgid "Natural (numeric) sorting"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:46
-msgid "Navigate up"
-msgstr ""
-
-#: src/atbcmder/ui/file_panel.py:974
 msgid "Navigation History"
 msgstr "Историја навигације"
 
@@ -2738,27 +2361,24 @@ msgstr "Историја навигације"
 msgid "Network &Disconnect"
 msgstr "Прекини мрежну &везу"
 
-#: src/atbcmder/ui/main_window.py:3723
 msgid "Network Disconnect"
 msgstr "Прекини мрежну везу"
 
-#: src/atbcmder/ui/main_window.py:3611
 msgid "Network VFS"
 msgstr "Мрежни ВФС"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:174
-msgid "Network connect (general)"
+msgid "Network browser"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:175
-msgid "Network disconnect (general)"
+msgid "Network connect"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3723
+msgid "Network disconnect"
+msgstr ""
+
 msgid "Network disconnect is not yet implemented."
 msgstr "Прекид мрежне везе још увек није имплементиран."
 
-#: src/atbcmder/ui/main_window.py:3657
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "Мапирање мрежних дискова није подржано на овој платформи."
 
@@ -2766,15 +2386,9 @@ msgstr "Мапирање мрежних дискова није подржано
 msgid "New"
 msgstr "Нови"
 
-#: src/atbcmder/ui/options/page_hotlist.py:151
-#: src/atbcmder/ui/options/page_hotlist.py:153
 msgid "New Bookmark"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:124
-#: src/atbcmder/ui/sync_dirs_dlg.py:127
-#: src/atbcmder/ui/sync_dirs_dlg.py:133
-#: src/atbcmder/ui/sync_dirs_dlg.py:136
 msgid "New Directory"
 msgstr ""
 
@@ -2788,12 +2402,16 @@ msgstr "Нова датотека"
 msgid "New Name"
 msgstr "Ново име"
 
-#: src/atbcmder/ui/options/page_fileview.py:116
 msgid "New files position:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:125
 msgid "New tab"
+msgstr ""
+
+msgid "New tab left"
+msgstr ""
+
+msgid "New tab right"
 msgstr ""
 
 #: src/atbcmder/ui/image_viewer.py:117
@@ -2801,111 +2419,97 @@ msgstr ""
 msgid "Next"
 msgstr "Следеће"
 
-#: src/atbcmder/ui/universal_viewer/text_panel.py:73
 msgid "Next 1MB ⏩"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:118
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:510
 msgid "Next Page"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:129
+msgid "Next field"
+msgstr ""
+
+msgid "Next selected"
+msgstr ""
+
 msgid "Next tab"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:197
+msgid "Next tab ctrl"
+msgstr ""
+
+msgid "Next view"
+msgstr ""
+
 msgid "Next →"
 msgstr "Следеће →"
 
-#: src/atbcmder/ui/main_window.py:4403
 msgid "No Semantic Command history"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3622
 msgid "No VFS plugins available"
 msgstr "Нема доступних ВФС додатака"
 
-#: src/atbcmder/ui/main_window.py:3221
 msgid "No active search dialogs."
 msgstr "Нема активних дијалога претраживања."
 
-#: src/atbcmder/ui/multi_rename.py:118
-#: src/atbcmder/ui/options/page_fileview.py:124
 msgid "No change"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:203
 msgid "No differences"
 msgstr "Нема разлика"
 
-#: src/atbcmder/ui/diff_viewer.py:278
 msgid "No differences found"
 msgstr "Нису пронађене разлике"
 
-#: src/atbcmder/ui/main_window.py:2944
 msgid "No directories to calculate"
 msgstr "Нема директоријума за прорачун"
 
-#: src/atbcmder/ui/main_window.py:4382
+msgid "No filter"
+msgstr ""
+
 msgid "No filter is active"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:110
 msgid "No matching split parts found."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2120
 msgid "No results found."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3761
 msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
 msgstr ""
 "Нису пронађени сачувани скупови картица. Најпре користите Картиц"
 "е > Сачувај омиљене картице."
 
-#: src/atbcmder/ui/options/page_hotkeys.py:99
-msgid "No sorting"
-msgstr ""
-
-#: src/atbcmder/ui/audio_player_dialog.py:106
 msgid "No track selected"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:275
-#: src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2106
 msgid "Not Available"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:37
-#: src/atbcmder/ui/dialogs.py:53
+msgid "Numlock"
+msgstr ""
+
 msgid "OK"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2663
 msgid "Occupied Space"
 msgstr ""
 
-#: src/atbcmder/ui/properties_dlg.py:75
-#: src/atbcmder/ui/properties_dlg.py:224
 msgid "Octal Mode:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/text_panel.py:76
 msgid "Offset: 0"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:38
-#: src/atbcmder/ui/multi_rename.py:313
 msgid "Old Name"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1386
+#: src/atbcmder/ui/options/page_hotkeys.py:220
 msgid "Open"
 msgstr "Отвори"
 
@@ -2913,15 +2517,12 @@ msgstr "Отвори"
 msgid "Open &Folder in a New Tab"
 msgstr "Отвори &фасциклу у новом листу"
 
-#: src/atbcmder/ui/checksum_dlg.py:187
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4221
 msgid "Open Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3578
 msgid "Open Toolbar File"
 msgstr "Отвори датотеку траке"
 
@@ -2929,31 +2530,27 @@ msgstr "Отвори датотеку траке"
 msgid "Open With"
 msgstr "Отвори са"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:57
+msgid "Open assoc"
+msgstr ""
+
 msgid "Open drive"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:38
-msgid "Open file/folder"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:63
 msgid "Open path from history"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:291
-#: src/atbcmder/ui/sync_dirs_dlg.py:448
-#: src/atbcmder/ui/split_link_dlg.py:152
-#: src/atbcmder/ui/split_link_dlg.py:344
+msgid "Open tab"
+msgstr ""
+
+msgid "Open tab barrier"
+msgstr ""
+
 msgid "Operation"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2489
 msgid "Operation Failed"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:433
-#: src/atbcmder/ui/split_link_dlg.py:327
 msgid "Operation failed."
 msgstr ""
 
@@ -2961,26 +2558,27 @@ msgstr ""
 msgid "Operation status"
 msgstr "Стање радње"
 
-#: src/atbcmder/ui/archive_dlg.py:439
-#: src/atbcmder/ui/split_link_dlg.py:336
 msgid "Operation stopped by user."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:432
 msgid "Operation stopped."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:22
 msgid "Operations"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:75
 msgid "Operations & Confirmations"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:251
-#: src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
+msgid "Operations config"
+msgstr ""
+
+msgid "Operations log"
+msgstr ""
+
+msgid "Operations panel"
+msgstr ""
+
 msgid "Optional (ZIP only)"
 msgstr ""
 
@@ -2988,9 +2586,103 @@ msgstr ""
 #: src/atbcmder/ui/copy_dialog.py:134
 #: src/atbcmder/ui/copy_dialog.py:370
 #: src/atbcmder/ui/copy_dialog.py:374
+#: src/atbcmder/ui/options/page_hotkeys.py:229
 #: src/atbcmder/ui/options/page_quicksearch.py:96
 msgid "Options"
 msgstr "Могућности"
+
+msgid "Options buttons"
+msgstr ""
+
+msgid "Options check for update"
+msgstr ""
+
+msgid "Options colors"
+msgstr ""
+
+msgid "Options columns"
+msgstr ""
+
+msgid "Options directory  sort check"
+msgstr ""
+
+msgid "Options directory hotlist"
+msgstr ""
+
+msgid "Options directory hotlist  remove irrelevant"
+msgstr ""
+
+msgid "Options editor"
+msgstr ""
+
+msgid "Options favorites"
+msgstr ""
+
+msgid "Options file associations"
+msgstr ""
+
+msgid "Options file hotlist"
+msgstr ""
+
+msgid "Options file operations"
+msgstr ""
+
+msgid "Options fonts"
+msgstr ""
+
+msgid "Options hot keys"
+msgstr ""
+
+msgid "Options icons"
+msgstr ""
+
+msgid "Options ignore list"
+msgstr ""
+
+msgid "Options language"
+msgstr ""
+
+msgid "Options layout"
+msgstr ""
+
+msgid "Options left panel"
+msgstr ""
+
+msgid "Options menu"
+msgstr ""
+
+msgid "Options misc"
+msgstr ""
+
+msgid "Options panel"
+msgstr ""
+
+msgid "Options plugins"
+msgstr ""
+
+msgid "Options preview"
+msgstr ""
+
+msgid "Options right panel"
+msgstr ""
+
+msgid "Options tabs"
+msgstr ""
+
+msgid "Options terminal"
+msgstr ""
+
+msgid "Options toolbar"
+msgstr ""
+
+msgid "Options tree"
+msgstr ""
+
+msgid "Options view"
+msgstr ""
+
+msgid "Options viewer"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:75
 msgid "Other options"
@@ -3005,36 +2697,18 @@ msgstr "Друго..."
 msgid "Others"
 msgstr "Остало"
 
-#: src/atbcmder/ui/split_link_dlg.py:181
-#: src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:398
-#: src/atbcmder/ui/copy_dialog.py:142
-#: src/atbcmder/ui/copy_dialog.py:150
-#: src/atbcmder/ui/dialogs.py:245
-#: src/atbcmder/ui/dialogs.py:297
-#: src/atbcmder/ui/options/page_operations.py:39
-#: src/atbcmder/ui/options/page_operations.py:47
-#: src/atbcmder/ui/options/page_operations.py:133
-#: src/atbcmder/ui/options/page_operations.py:139
 msgid "Overwrite"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:400
-#: src/atbcmder/ui/dialogs.py:246
-#: src/atbcmder/ui/dialogs.py:298
 msgid "Overwrite All"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:142
-#: src/atbcmder/ui/options/page_operations.py:39
-#: src/atbcmder/ui/options/page_operations.py:135
 msgid "Overwrite older"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:112
 msgid "Overwrite on extract by default"
 msgstr ""
 
@@ -3045,7 +2719,6 @@ msgstr ""
 msgid "Owner"
 msgstr "Власник"
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "PDF"
 msgstr ""
 
@@ -3054,15 +2727,14 @@ msgstr ""
 msgid "Pack Files"
 msgstr "Сажми датотеке"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:26
-msgid "Pack files into archive"
-msgstr ""
+#: src/atbcmder/ui/options/page_hotkeys.py:261
+msgid "Pack files"
+msgstr "Сажми датотеке"
 
 #: src/atbcmder/ui/main_window.py:1408
 msgid "Pack here..."
 msgstr "Сажми овде..."
 
-#: src/atbcmder/ui/options/page_log.py:165
 msgid "Pack/Unpack"
 msgstr ""
 
@@ -3070,7 +2742,9 @@ msgstr ""
 msgid "Packer"
 msgstr "Сажималац"
 
-#: src/atbcmder/ui/archive_dlg.py:376
+msgid "Packer config"
+msgstr ""
+
 msgid "Packing files..."
 msgstr ""
 
@@ -3098,8 +2772,6 @@ msgstr "Налепи"
 msgid "Path"
 msgstr "Путања"
 
-#: src/atbcmder/ui/options/page_hotlist.py:106
-#: src/atbcmder/ui/options/page_plugins.py:104
 msgid "Path relative to:"
 msgstr ""
 
@@ -3107,34 +2779,24 @@ msgstr ""
 msgid "Path:"
 msgstr "Путања:"
 
-#: src/atbcmder/ui/dialogs.py:94
-#: src/atbcmder/ui/dialogs.py:121
-#: src/atbcmder/ui/dialogs.py:199
-#: src/atbcmder/ui/universal_viewer/media_panel.py:268
-#: src/atbcmder/ui/universal_viewer/media_panel.py:303
 msgid "Pause"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:205
+msgid "Pause copy"
+msgstr ""
+
 msgid "Paused."
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:68
 msgid "Permissions"
 msgstr ""
 
-#: src/atbcmder/ui/properties_dlg.py:67
-#: src/atbcmder/ui/properties_dlg.py:223
 msgid "Permissions (UNIX)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:192
-#: src/atbcmder/ui/universal_viewer/media_panel.py:270
-#: src/atbcmder/ui/universal_viewer/media_panel.py:305
 msgid "Play"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3954
 msgid "Please select files to rename first."
 msgstr ""
 
@@ -3142,125 +2804,96 @@ msgstr ""
 msgid "Plugins"
 msgstr "Прикључци"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:150
-msgid "Plugins configuration"
+msgid "Plugins setup"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:125
-#: src/atbcmder/ui/network_connection_dialog.py:84
 msgid "Port:"
 msgstr ""
 
-#: src/atbcmder/ui/options/options_dialog.py:100
 msgid "Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1277
 msgid "Preferences..."
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Presentations"
 msgstr ""
 
-#: src/atbcmder/ui/image_viewer.py:113
-#: src/atbcmder/ui/image_viewer.py:354
 msgid "Prev"
 msgstr "Претходно"
+
+msgid "Prev field"
+msgstr ""
+
+msgid "Prev tab"
+msgstr ""
+
+msgid "Prev tab ctrl"
+msgstr ""
+
+msgid "Prev view"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
 msgstr "Преглед"
 
-#: src/atbcmder/ui/archive_dlg.py:246
-#: src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:105
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:508
 msgid "Previous Page"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:130
-msgid "Previous tab"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:269
 msgid "Primary Shortcut"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:481
 msgid "Primary Shortcut:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_plugins.py:90
+msgid "Printer"
+msgstr ""
+
 msgid "Priority"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:419
-#: src/atbcmder/ui/dialogs.py:133
-#: src/atbcmder/ui/dialogs.py:151
 msgid "Processing: %s"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:141
-#: src/atbcmder/ui/options/page_editor.py:108
 msgid "Program path:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_plugins.py:18
-#: src/atbcmder/ui/options/page_packer.py:19
 msgid "Programs"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1458
 #: src/atbcmder/ui/main_window.py:1515
+#: src/atbcmder/ui/options/page_hotkeys.py:270
 #: src/atbcmder/ui/options/page_toolbar.py:225
 msgid "Properties"
 msgstr "Својства"
 
-#: src/atbcmder/ui/properties_dlg.py:28
-#: src/atbcmder/ui/properties_dlg.py:217
 msgid "Properties - %s"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:33
-msgid "Properties / attributes"
-msgstr ""
-
-#: src/atbcmder/ui/connection_manager_dialog.py:117
-#: src/atbcmder/ui/network_connection_dialog.py:82
 msgid "Protocol:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:192
 msgid "Provider:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:42
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:77
-#: src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:113
 msgid "Queue #1"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:115
 msgid "Queue #2"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:117
 msgid "Queue #3"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:164
-msgid "Quick FTP connect"
 msgstr ""
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -3271,20 +2904,30 @@ msgstr "Брзи пропусник"
 msgid "Quick Search/Filter"
 msgstr "Брза претрага/услов"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:141
+#: src/atbcmder/ui/options/page_hotkeys.py:271
 msgid "Quick filter"
 msgstr "Брзи пропусник"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:191
+msgid "Quick filter check all"
+msgstr ""
+
+msgid "Quick filter uncheck all"
+msgstr ""
+
 msgid "Quick options"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:140
+#: src/atbcmder/ui/options/page_hotkeys.py:275
 msgid "Quick search"
 msgstr "Брза претрага"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:107
-msgid "Quick view (preview)"
+msgid "Quick search check all"
+msgstr ""
+
+msgid "Quick search uncheck all"
+msgstr ""
+
+msgid "Quick view"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1104
@@ -3300,48 +2943,30 @@ msgstr "&Обрнути редослед"
 msgid "Read"
 msgstr "Читај"
 
-#: src/atbcmder/ui/main_window.py:3610
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
 msgstr "Архивни ВФС само за читање"
 
-#: src/atbcmder/ui/diff_viewer.py:241
 msgid "Ready"
 msgstr "Спремно"
 
-#: src/atbcmder/ui/checksum_dlg.py:102
-#: src/atbcmder/ui/checksum_dlg.py:259
-#: src/atbcmder/ui/archive_dlg.py:294
-#: src/atbcmder/ui/archive_dlg.py:475
-#: src/atbcmder/ui/search_dlg.py:210
-#: src/atbcmder/ui/search_dlg.py:334
-#: src/atbcmder/ui/sync_dirs_dlg.py:299
-#: src/atbcmder/ui/sync_dirs_dlg.py:420
-#: src/atbcmder/ui/sync_dirs_dlg.py:450
-#: src/atbcmder/ui/split_link_dlg.py:217
-#: src/atbcmder/ui/split_link_dlg.py:367
 msgid "Ready."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:291
-#: src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Reason"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1465
 msgid "Refresh"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:187
-msgid "Refresh panel"
+msgid "Refresh network"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_plugins.py:100
+msgid "Refresh no clear"
+msgstr ""
+
 msgid "Relative"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:291
-#: src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Relative Path"
 msgstr ""
 
@@ -3349,21 +2974,15 @@ msgstr ""
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Поново учитај последње учитане омиљене листове"
 
-#: src/atbcmder/ui/network_connection_dialog.py:79
 msgid "Remember password"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:140
 msgid "Remember password (stored in system keychain)"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:138
-#: src/atbcmder/ui/network_connection_dialog.py:87
 msgid "Remote Path:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_plugins.py:92
-#: src/atbcmder/ui/options/page_toolbar.py:212
 msgid "Remove"
 msgstr ""
 
@@ -3372,18 +2991,16 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:1429
 #: src/atbcmder/ui/dialogs.py:249
 #: src/atbcmder/ui/dialogs.py:301
+#: src/atbcmder/ui/options/page_hotkeys.py:282
 msgid "Rename"
 msgstr "Преименуј"
 
-#: src/atbcmder/ui/main_window.py:2527
 msgid "Rename '%s' to:"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:301
 msgid "Rename Errors"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2526
 msgid "Rename File"
 msgstr ""
 
@@ -3391,26 +3008,18 @@ msgstr ""
 msgid "Rename Tab"
 msgstr "Преименуј лист"
 
-#: src/atbcmder/ui/multi_rename.py:43
-#: src/atbcmder/ui/multi_rename.py:315
 msgid "Rename Templates"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:143
-#: src/atbcmder/ui/options/page_operations.py:40
-#: src/atbcmder/ui/options/page_operations.py:136
 msgid "Rename copied"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:20
-msgid "Rename selected file"
+msgid "Rename no dialog"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:111
 msgid "Repeat password when packing"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:104
 msgid "Replace with:"
 msgstr ""
 
@@ -3418,33 +3027,30 @@ msgstr ""
 msgid "Resave on the last Favorite Tabs loaded"
 msgstr "Поново сачувај последње учитане омиљене листове"
 
-#: src/atbcmder/ui/copy_dialog.py:172
-#: src/atbcmder/ui/options/page_operations.py:148
 msgid "Reserve space"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:272
 msgid "Reset Defaults"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:885
 msgid "Restore Selection"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Restore default sorting"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:123
+msgid "Restore selection"
+msgstr ""
+
+msgid "Restore tabs"
+msgstr ""
+
 msgid "Restore window"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:123
-#: src/atbcmder/ui/dialogs.py:204
 msgid "Resume"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:200
 msgid "Resuming... Please wait."
 msgstr ""
 
@@ -3452,16 +3058,12 @@ msgstr ""
 msgid "Reuse existing tab when possible"
 msgstr "Поново употребљавај постојећи лист када је могуће"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:100
-msgid "Reverse sort order"
+msgid "Reverse order"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:262
-#: src/atbcmder/ui/sync_dirs_dlg.py:441
 msgid "Right Directory: <b>%s</b>"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:115
 msgid "Right is newer"
 msgstr ""
 
@@ -3469,8 +3071,10 @@ msgstr ""
 msgid "Right margin:"
 msgstr "Десни обод:"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:129
 msgid "Right missing"
+msgstr ""
+
+msgid "Right open"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:969
@@ -3482,28 +3086,44 @@ msgstr "Покрени у &терминалу"
 msgid "Run in terminal"
 msgstr "Покрени у терминалу"
 
-#: src/atbcmder/ui/main_window.py:3612
+msgid "Run script"
+msgstr ""
+
+msgid "Run term"
+msgstr ""
+
+msgid "Runtime properties"
+msgstr ""
+
+msgid "S ftp connect"
+msgstr ""
+
+msgid "S ftp disconnect"
+msgstr ""
+
 msgid "SMB VFS"
 msgstr "СМБ ВФС"
+
+msgid "Samba connect"
+msgstr ""
+
+msgid "Samba disconnect"
+msgstr ""
 
 #: src/atbcmder/ui/editor.py:31
 #: src/atbcmder/ui/editor.py:146
 msgid "Save"
 msgstr "Сачувај"
 
-#: src/atbcmder/ui/archive_dlg.py:321
 msgid "Save Archive"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:174
 msgid "Save Checksums"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:96
 msgid "Save Connection"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3252
 msgid "Save Favorite Tabs"
 msgstr "Сачувај омиљене картице"
 
@@ -3511,15 +3131,12 @@ msgstr "Сачувај омиљене картице"
 msgid "Save Position"
 msgstr "Сачувај положај"
 
-#: src/atbcmder/ui/main_window.py:880
 msgid "Save Selection"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2709
 msgid "Save Selection to File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:890
 msgid "Save Selection to File..."
 msgstr ""
 
@@ -3527,16 +3144,16 @@ msgstr ""
 msgid "Save Settings"
 msgstr "Сачувај поставке"
 
-#: src/atbcmder/ui/main_window.py:3566
 msgid "Save Tabs"
 msgstr "Сачувај картице"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:314
 msgid "Save and connect to this server"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:308
 msgid "Save changes to this connection"
+msgstr ""
+
+msgid "Save command line"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1195
@@ -3544,39 +3161,43 @@ msgstr ""
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Сачувај тренутне листове у нове омиљене листове"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:133
+msgid "Save file position"
+msgstr ""
+
+msgid "Save selection"
+msgstr ""
+
+msgid "Save selection to file"
+msgstr ""
+
 msgid "Save tab"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:219
-#: src/atbcmder/ui/copy_dialog.py:379
+msgid "Save tabs"
+msgstr ""
+
 msgid "Save these options as default"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:114
-#: src/atbcmder/ui/checksum_dlg.py:264
 msgid "Save to File"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:470
-#: src/atbcmder/ui/network_connection_dialog.py:180
 msgid "Saved"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:256
 msgid "Saved Connections"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3765
 msgid "Saved tab sets:\n\n"
 msgstr "Сачувани скупові картица:\n\n"
 
-#: src/atbcmder/core/fs_model.py:1251
 msgid "Scanning... %d dirs, %d files"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:59
 msgid "Scanning: %s"
+msgstr ""
+
+msgid "Script manager"
 msgstr ""
 
 #: src/atbcmder/ui/viewer.py:103
@@ -3584,7 +3205,6 @@ msgstr ""
 msgid "Search"
 msgstr "Тражи"
 
-#: src/atbcmder/ui/main_window.py:3778
 msgid "Search Configuration"
 msgstr "Настройка претраге"
 
@@ -3592,20 +3212,12 @@ msgstr "Настройка претраге"
 msgid "Search case"
 msgstr "Величина слова претраге"
 
-#: src/atbcmder/ui/main_window.py:3778
 msgid "Search configuration is available via the search dialog options."
 msgstr "Настройка претраге је доступна преко опција дијалога претраге."
 
-#: src/atbcmder/ui/search_dlg.py:296
 msgid "Search finished. %d %s found."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:138
-msgid "Search for files"
-msgstr ""
-
-#: src/atbcmder/ui/search_dlg.py:167
-#: src/atbcmder/ui/search_dlg.py:329
 msgid "Search for text:"
 msgstr ""
 
@@ -3613,200 +3225,159 @@ msgstr ""
 msgid "Search for these items"
 msgstr "Тражи ове ставке"
 
-#: src/atbcmder/ui/search_dlg.py:146
-#: src/atbcmder/ui/search_dlg.py:324
 msgid "Search in directory:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:139
 msgid "Search in files"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "Search in next"
+msgstr ""
+
+msgid "Search in prev"
+msgstr ""
+
 msgid "Search results"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:292
 msgid "Search stopped. %d %s found."
 msgstr ""
 
-#: src/atbcmder/ui/hotlist_popup.py:24
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:140
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:516
 msgid "Search..."
 msgstr ""
 
-#: src/atbcmder/ui/viewer.py:38
-#: src/atbcmder/ui/viewer.py:61
-#: src/atbcmder/ui/editor.py:41
-#: src/atbcmder/ui/editor.py:149
-#: src/atbcmder/ui/options/page_toolbar.py:46
 msgid "Search:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4355
 msgid "Searching with Spotlight..."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:269
 msgid "Secondary Shortcut"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:482
 msgid "Secondary Shortcut:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:823
 msgid "Secure Delete (Wipe)..."
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:25
-msgid "Securely delete (wipe)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:838
 msgid "Select All"
 msgstr "Означи све"
 
-#: src/atbcmder/ui/main_window.py:924
 msgid "Select All with Same &Name"
 msgstr "Означи све са истим &именом"
 
-#: src/atbcmder/ui/main_window.py:929
 msgid "Select All with Same Name and E&xtension"
 msgstr "Означи све са истим именом и &екстензијом"
 
-#: src/atbcmder/ui/main_window.py:1351
 msgid "Select Application"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:319
 msgid "Select Archive"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:261
 msgid "Select Combined Destination"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:343
 msgid "Select Destination Directory"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotlist.py:183
 msgid "Select Directory"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4031
 msgid "Select Group"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:855
 msgid "Select Group (Wildcard)..."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_toolbar.py:32
 msgid "Select Icon"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:248
 msgid "Select Input File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:867
 msgid "Select Matching Extension"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:257
 msgid "Select Output Directory"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:238
 msgid "Select Search Start Directory"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:65
+#: src/atbcmder/ui/options/page_hotkeys.py:306
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Select all"
 msgstr "Означи све"
 
-#: src/atbcmder/ui/copy_dialog.py:324
 msgid "Select destination"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:131
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Select executable"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_log.py:150
-#: src/atbcmder/ui/options/page_log.py:195
 msgid "Select log file"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:164
+msgid "Select or deselect file"
+msgstr ""
+
 msgid "Select program"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3271
+msgid "Select save"
+msgstr ""
+
 msgid "Select tab set:"
 msgstr "Изаберите скуп картица:"
 
-#: src/atbcmder/ui/main_window.py:4553
 msgid "Selected"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4426
 msgid "Selected %d visible items"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Selected items"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4429
 msgid "Selection cleared"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4435
 msgid "Selection inverted"
 msgstr ""
 
-#: src/atbcmder/ui/semantic_help_dialog.py:29
 msgid "Semantic Command Help"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4408
 msgid "Semantic Command History"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4185
-#: src/atbcmder/ui/options/page_semantic_filter.py:184
-#: src/atbcmder/ui/options/page_semantic_filter.py:91
 msgid "Semantic Filter"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4521
 msgid "Semantic Filter cancelled after navigation"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4300
 msgid "Semantic Filter closed"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4174
 msgid "Semantic Filter is disabled in Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4313
 msgid "Semantic Filter only supports local macOS folders"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4473
-#: src/atbcmder/ui/main_window.py:4581
+msgid "Semantic filter"
+msgstr ""
+
 msgid "Semantic: %s"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_quicksearch.py:94
+msgid "Send by email"
+msgstr ""
+
 msgid "Sensitive"
 msgstr ""
 
@@ -3814,12 +3385,52 @@ msgstr ""
 msgid "Separator"
 msgstr "Раздвајач"
 
-#: src/atbcmder/ui/main_window.py:4218
+msgid "Set all file properties"
+msgstr ""
+
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:34
-msgid "Set file date/time"
+msgid "Set bookmarks"
+msgstr ""
+
+msgid "Set cur dir"
+msgstr ""
+
+msgid "Set export command"
+msgstr ""
+
+msgid "Set file date"
+msgstr ""
+
+msgid "Set file properties"
+msgstr ""
+
+msgid "Set home dir"
+msgstr ""
+
+msgid "Set import command"
+msgstr ""
+
+msgid "Set locale"
+msgstr ""
+
+msgid "Set mark selection"
+msgstr ""
+
+msgid "Set new dir"
+msgstr ""
+
+msgid "Set path"
+msgstr ""
+
+msgid "Set path from history"
+msgstr ""
+
+msgid "Set path from panel"
+msgstr ""
+
+msgid "Set relative path"
 msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:80
@@ -3827,7 +3438,6 @@ msgstr ""
 msgid "Settings"
 msgstr "Поставке"
 
-#: src/atbcmder/ui/main_window.py:3802
 msgid "Settings saved"
 msgstr "Подешавања сачувана"
 
@@ -3835,9 +3445,11 @@ msgstr "Подешавања сачувана"
 msgid "Sho&w Occupied Space"
 msgstr "&Прикажи заузеће меморије"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:371
 msgid "Shortcut Conflict"
 msgstr "Конфликт пречица"
+
+msgid "Shortcut bar"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -3847,81 +3459,148 @@ msgstr "Прикажи својства &датотека"
 msgid "Show &Hidden/System Files"
 msgstr "Приказуј &скривене и системске датотеке"
 
-#: src/atbcmder/ui/tree_view.py:24
 msgid "Show Files"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_tabs.py:95
 msgid "Show asterisk (*) for locked tabs"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_toolbar.py:185
+msgid "Show buttons"
+msgstr ""
+
 msgid "Show captions"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:153
 msgid "Show caret"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:182
-msgid "Show changelog"
+msgid "Show check boxes"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:49
-msgid "Show directory history"
+msgid "Show command line"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:50
-msgid "Show directory hotlist"
+#: src/atbcmder/ui/options/page_hotkeys.py:330
+msgid "Show context menu"
+msgstr "Прикажи приручни изборник"
+
+msgid "Show copy dialog"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:56
-msgid "Show drive list"
+msgid "Show custom fields dialog"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:73
+msgid "Show differences"
+msgstr ""
+
+msgid "Show dir tree"
+msgstr ""
+
+msgid "Show drive buttons"
+msgstr ""
+
+msgid "Show extended by pattern"
+msgstr ""
+
+msgid "Show extended view"
+msgstr ""
+
 msgid "Show file and directory icons"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:72
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "Show filter"
+msgstr ""
+
+msgid "Show folder info"
+msgstr ""
+
+msgid "Show hidden files"
+msgstr ""
+
 msgid "Show hidden files and folders"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:192
-msgid "Show log window"
+msgid "Show horizontal tab"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotlist.py:90
+msgid "Show log"
+msgstr ""
+
+msgid "Show menu bar"
+msgstr ""
+
+msgid "Show message"
+msgstr ""
+
+msgid "Show mouse message"
+msgstr ""
+
+msgid "Show move dialog"
+msgstr ""
+
+msgid "Show new tab dialog"
+msgstr ""
+
 msgid "Show only valid environment variables"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:195
-msgid "Show operations log"
+msgid "Show options"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotlist.py:86
+msgid "Show panel"
+msgstr ""
+
+msgid "Show path"
+msgstr ""
+
 msgid "Show path in hotlist popup"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:193
-msgid "Show system info"
+msgid "Show progress bar"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:160
+msgid "Show quick filter"
+msgstr ""
+
+msgid "Show rename dialog"
+msgstr ""
+
+msgid "Show status bar"
+msgstr ""
+
+msgid "Show string"
+msgstr ""
+
+msgid "Show sys files"
+msgstr ""
+
+msgid "Show sys info"
+msgstr ""
+
+msgid "Show tab bar"
+msgstr ""
+
+msgid "Show tab options"
+msgstr ""
+
+msgid "Show tabs"
+msgstr ""
+
 msgid "Show transparency"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1058
+msgid "Show tree panel"
+msgstr ""
+
+msgid "Show vertical tabs"
+msgstr ""
+
 msgid "Show/Hide &Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1064
 msgid "Show/Hide Semantic Command"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:95
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:506
 msgid "Single Page"
 msgstr ""
 
@@ -3931,7 +3610,6 @@ msgstr ""
 msgid "Size"
 msgstr "Величина"
 
-#: src/atbcmder/ui/main_window.py:4486
 msgid "Size range: %d to %d bytes"
 msgstr ""
 
@@ -3940,28 +3618,14 @@ msgstr ""
 msgid "Size:"
 msgstr "Величина:"
 
-#: src/atbcmder/ui/archive_dlg.py:399
-#: src/atbcmder/ui/copy_dialog.py:142
-#: src/atbcmder/ui/copy_dialog.py:150
-#: src/atbcmder/ui/copy_dialog.py:156
-#: src/atbcmder/ui/dialogs.py:247
-#: src/atbcmder/ui/dialogs.py:299
-#: src/atbcmder/ui/options/page_operations.py:39
-#: src/atbcmder/ui/options/page_operations.py:47
-#: src/atbcmder/ui/options/page_operations.py:53
-#: src/atbcmder/ui/options/page_operations.py:134
-#: src/atbcmder/ui/options/page_operations.py:140
-#: src/atbcmder/ui/options/page_operations.py:143
 msgid "Skip"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:401
-#: src/atbcmder/ui/dialogs.py:248
-#: src/atbcmder/ui/dialogs.py:300
 msgid "Skip All"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1470
+#: src/atbcmder/ui/options/page_hotkeys.py:363
 msgid "Sort by"
 msgstr "Разврстај по"
 
@@ -3985,40 +3649,45 @@ msgstr "Поређај по &имену"
 msgid "Sort by &Size"
 msgstr "Поређај по &величини"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:94
-msgid "Sort by attributes"
+msgid "Sort by attr"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:95
+msgid "Sort by by default"
+msgstr ""
+
 msgid "Sort by content"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:93
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Sort by date"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:91
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "Sort by ext"
+msgstr ""
+
 msgid "Sort by extension"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:90
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Sort by name"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:92
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Sort by size"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:96
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "Sort case sensitive"
+msgstr ""
+
 msgid "Sort descending"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:121
+msgid "Sort folder first"
+msgstr ""
+
+msgid "Sort none"
+msgstr ""
+
+msgid "Sort reverse"
+msgstr ""
+
 msgid "Sorted"
 msgstr ""
 
@@ -4027,28 +3696,21 @@ msgstr ""
 msgid "Sorting"
 msgstr "Ређање"
 
-#: src/atbcmder/ui/main_window.py:4456
 msgid "Sorting applied"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:114
 msgid "Special sorting"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:166
 msgid "Speed: %s/s"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:168
 msgid "Speed: --"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:85
-#: src/atbcmder/ui/dialogs.py:118
 msgid "Speed: N/A"
 msgstr ""
 
@@ -4056,51 +3718,39 @@ msgstr ""
 msgid "Spl&it File..."
 msgstr "Подели& датотеку..."
 
-#: src/atbcmder/ui/split_link_dlg.py:144
-#: src/atbcmder/ui/split_link_dlg.py:343
+msgid "Split"
+msgstr ""
+
 msgid "Split / Combine Files"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:154
-#: src/atbcmder/ui/split_link_dlg.py:345
 msgid "Split File"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:187
-#: src/atbcmder/ui/split_link_dlg.py:350
 msgid "Split Settings"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:28
-msgid "Split file"
+msgid "Split to files"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:304
 msgid "Splitting file..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2111
-#: src/atbcmder/ui/main_window.py:2119
 msgid "Spotlight Search"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2132
 msgid "Spotlight Search – %d result(s)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1007
 msgid "Spotlight Search..."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:199
 msgid "Spotlight search (seconds):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2107
 msgid "Spotlight search is only available on macOS."
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Spreadsheets"
 msgstr ""
 
@@ -4113,18 +3763,12 @@ msgstr ""
 msgid "Start"
 msgstr "Почетак"
 
-#: src/atbcmder/ui/multi_rename.py:77
-#: src/atbcmder/ui/multi_rename.py:319
 msgid "Start At:"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:132
-#: src/atbcmder/ui/multi_rename.py:327
 msgid "Start Rename"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:217
-#: src/atbcmder/ui/search_dlg.py:335
 msgid "Start Search"
 msgstr ""
 
@@ -4132,66 +3776,42 @@ msgstr ""
 msgid "Start/shutdown"
 msgstr "Укључи/искључи"
 
-#: src/atbcmder/ui/main_window.py:3608
 msgid "Status"
 msgstr "Статус"
 
-#: src/atbcmder/ui/multi_rename.py:78
-#: src/atbcmder/ui/multi_rename.py:320
 msgid "Step:"
 msgstr ""
 
-#: src/atbcmder/ui/terminal_widget.py:74
-#: src/atbcmder/ui/terminal_widget.py:152
-#: src/atbcmder/ui/checksum_dlg.py:111
-#: src/atbcmder/ui/checksum_dlg.py:263
-#: src/atbcmder/ui/archive_dlg.py:303
-#: src/atbcmder/ui/archive_dlg.py:477
-#: src/atbcmder/ui/search_dlg.py:219
-#: src/atbcmder/ui/search_dlg.py:336
-#: src/atbcmder/ui/sync_dirs_dlg.py:313
-#: src/atbcmder/ui/sync_dirs_dlg.py:453
-#: src/atbcmder/ui/split_link_dlg.py:226
-#: src/atbcmder/ui/split_link_dlg.py:369
 msgid "Stop"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:276
-#: src/atbcmder/ui/archive_dlg.py:465
+msgid "Stop copy"
+msgstr ""
+
 msgid "Store"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:157
 msgid "Stretch images"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:180
-#: src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:305
-#: src/atbcmder/ui/sync_dirs_dlg.py:415
-#: src/atbcmder/ui/split_link_dlg.py:323
+msgid "String to file"
+msgstr ""
+
 msgid "Success"
 msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:306
 msgid "Successfully renamed %d file."
-msgid_plural "Successfully renamed %d files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr ""
 
-#: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
 msgstr ""
 
@@ -4199,8 +3819,7 @@ msgstr ""
 msgid "Swap &Panels"
 msgstr "Замени површи"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:62
-msgid "Swap focus between panels"
+msgid "Switch panel"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1179
@@ -4211,11 +3830,13 @@ msgstr "Пређи на &претходни лист"
 msgid "Switch to Nex&t Tab"
 msgstr "Пређи на &следећи лист"
 
+msgid "Sym link"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:2595
 msgid "Symbolic Link"
 msgstr "Симболичка веза"
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Symbolic links"
 msgstr ""
 
@@ -4223,12 +3844,19 @@ msgstr ""
 msgid "Syn&chronize dirs..."
 msgstr "Усклади фасцикле..."
 
-#: src/atbcmder/ui/options/page_fileview.py:134
+msgid "Sync dir list"
+msgstr ""
+
+msgid "Sync dirs"
+msgstr ""
+
 msgid "Sync dirs format:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:60
-msgid "Sync target dir with source"
+msgid "Sync slave dir"
+msgstr ""
+
+msgid "Sync with external"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:309
@@ -4241,41 +3869,27 @@ msgstr "Усклади"
 msgid "Synchronize Directories"
 msgstr "Усклади фасцикле"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:268
-#: src/atbcmder/ui/sync_dirs_dlg.py:442
 msgid "Synchronize Settings"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:36
-msgid "Synchronize directories"
-msgstr "Усклађене фасцикле"
-
-#: src/atbcmder/ui/sync_dirs_dlg.py:238
 msgid "Synchronized %d %s successfully."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:405
 msgid "Synchronizing: %s"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_tabs.py:88
 msgid "Tab Behavior"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3550
-#: src/atbcmder/ui/main_window.py:3566
 msgid "Tab Files (*.json)"
 msgstr "Датотеке картица (*.json)"
 
-#: src/atbcmder/ui/options/page_tabs.py:99
 msgid "Tab position:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:150
 msgid "Tab size:"
 msgstr ""
 
@@ -4283,83 +3897,64 @@ msgstr ""
 msgid "Tab width:"
 msgstr "Ширина празнине:"
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "Tabs list"
+msgstr ""
+
+msgid "Tabs popup"
+msgstr ""
+
 msgid "Tag"
+msgstr ""
+
+msgid "Tag  expand"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
 msgstr "Циљ &= извор"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:59
-msgid "Target = source directory"
+msgid "Target equal source"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:153
-msgid "Terminal configuration"
-msgstr ""
-
-#: src/atbcmder/ui/terminal_widget.py:70
-#: src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:165
-#: src/atbcmder/ui/network_connection_dialog.py:167
 msgid "Test"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3071
-#: src/atbcmder/ui/main_window.py:3078
-#: src/atbcmder/ui/main_window.py:3085
 msgid "Test Archive"
 msgstr "Тестирај архиву"
 
-#: src/atbcmder/ui/network_connection_dialog.py:93
-#: src/atbcmder/ui/network_connection_dialog.py:163
 msgid "Test Connection"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:196
 msgid "Test Model API"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:491
-#: src/atbcmder/ui/connection_manager_dialog.py:493
 msgid "Test Result"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:260
 msgid "Testing Model API..."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:155
 msgid "Testing..."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:482
 msgid "Testing…"
 msgstr ""
 
-#: src/atbcmder/ui/viewer.py:103
-#: src/atbcmder/ui/editor.py:116
 msgid "Text '%s' not found."
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Text Files"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2709
-#: src/atbcmder/ui/main_window.py:2717
 msgid "Text Files (*.txt)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3534
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Текстуалне датотеке (*.txt);;Све датотеке (*)"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:372
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
 "Do you want to overwrite it?"
@@ -4367,17 +3962,15 @@ msgstr ""
 "Пречица '%s' је већ додељена за '%s' у овом контексту.\nЖелите л"
 "и да је препишете?"
 
-#: src/atbcmder/ui/main_window.py:4779
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:105
+#: src/atbcmder/ui/options/page_hotkeys.py:391
 msgid "Thumbnails view"
 msgstr "Преглед умањених сличица"
 
-#: src/atbcmder/ui/options/page_semantic_filter.py:197
 msgid "Timeouts"
 msgstr ""
 
@@ -4386,7 +3979,6 @@ msgstr ""
 msgid "To:"
 msgstr "Ка:"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:196
 msgid "Toggle between panels"
 msgstr ""
 
@@ -4394,64 +3986,20 @@ msgstr ""
 msgid "Toggle between search or filter"
 msgstr "Замена претраге и услова"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:112
-msgid "Toggle buttons"
+msgid "Toggle hidden"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:98
-msgid "Toggle case-sensitive sort"
+msgid "Toggle show hide"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:115
-msgid "Toggle command line"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:116
-msgid "Toggle directory tree"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:117
-msgid "Toggle drive buttons"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:119
-msgid "Toggle full screen"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:109
-msgid "Toggle hidden files"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:78
-msgid "Toggle mark all"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:110
-msgid "Toggle menu bar"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:118
-msgid "Toggle quick filter panel"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:113
-msgid "Toggle status bar"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:114
-msgid "Toggle tabs bar"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_hotkeys.py:111
-msgid "Toggle toolbar"
+msgid "Tool bar"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
 msgstr "Трака алата"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:145
-msgid "Toolbar customization"
+msgid "Toolbar restore default"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
@@ -4460,28 +4008,24 @@ msgstr ""
 msgid "Tools"
 msgstr "Алатке"
 
-#: src/atbcmder/ui/options/page_toolbar.py:300
 msgid "Tooltip:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:122
-#: src/atbcmder/ui/options/page_fileview.py:125
 msgid "Top"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4488
 msgid "Total size: %d bytes"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1045
+msgid "Translate"
+msgstr ""
+
 msgid "Tree View (Both Panels)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1035
 msgid "Tree View (Replace)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1040
 msgid "Tree View (Split)"
 msgstr ""
 
@@ -4489,176 +4033,144 @@ msgstr ""
 msgid "Tree View Menu Colors"
 msgstr "Боје изборника гранања"
 
-#: src/atbcmder/ui/main_window.py:3858
 msgid "Tree View Menus"
 msgstr "Менији стабла папки"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:106
+msgid "Tree list refresh"
+msgstr ""
+
 msgid "Tree view"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3861
 msgid "Tree view menu color configuration is not yet available."
 msgstr "Настройка боја менија стабла папки још увек није доступна."
 
-#: src/atbcmder/ui/main_window.py:3858
 msgid "Tree view menu configuration is not yet available."
 msgstr "Настройка менија стабла папки још увек није доступна."
+
+msgid "Two drives"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr "Врста"
 
-#: src/atbcmder/ui/multi_rename.py:120
 msgid "UPPERCASE"
 msgstr ""
 
-#: src/atbcmder/ui/options/base_page.py:13
+msgid "Ui  set font"
+msgstr ""
+
+msgid "Ui  set font defaults"
+msgstr ""
+
+msgid "Undo selection"
+msgstr ""
+
 msgid "Unknown"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:70
-#: src/atbcmder/ui/universal_viewer/media_panel.py:96
-#: src/atbcmder/ui/universal_viewer/media_panel.py:298
-#: src/atbcmder/ui/universal_viewer/media_panel.py:299
 msgid "Unknown Album"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:63
-#: src/atbcmder/ui/universal_viewer/media_panel.py:95
-#: src/atbcmder/ui/universal_viewer/media_panel.py:296
-#: src/atbcmder/ui/universal_viewer/media_panel.py:297
 msgid "Unknown Artist"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:56
 msgid "Unknown Title"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:77
-msgid "Unmark all files"
+msgid "Unmark all"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:71
-msgid "Unmark all with same extension"
+msgid "Unmark current ext"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:73
-msgid "Unmark all with same name"
+msgid "Unmark current name"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:69
+msgid "Unmark everything"
+msgstr ""
+
 msgid "Unmark group"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:75
-msgid "Unmark group by pattern"
-msgstr ""
-
-#: src/atbcmder/ui/editor.py:122
 msgid "Unsaved Changes"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:934
 msgid "Unselect All with Same &Name"
 msgstr "Одозначи све са истим &именом"
 
-#: src/atbcmder/ui/main_window.py:939
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Одозначи све са истим именом и &екстензијом"
 
-#: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:98
-#: src/atbcmder/ui/multi_rename.py:323
+msgid "Upload files"
+msgstr ""
+
 msgid "Use Regular Expressions (Regex)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:78
 msgid "Use System Trash when deleting"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_log.py:151
 msgid "Use configuration path"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_editor.py:107
 msgid "Use external editor"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:140
 msgid "Use external viewer"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:129
-#: src/atbcmder/ui/network_connection_dialog.py:85
 msgid "Username:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3727
 msgid "VFS plugin installation is not yet implemented."
 msgstr "Инсталација ВФС додатака још увек није имплементирана."
 
-#: src/atbcmder/ui/connection_manager_dialog.py:443
-#: src/atbcmder/ui/connection_manager_dialog.py:448
-#: src/atbcmder/ui/connection_manager_dialog.py:463
-#: src/atbcmder/ui/connection_manager_dialog.py:479
-#: src/atbcmder/ui/connection_manager_dialog.py:498
 msgid "Validation"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:73
-#: src/atbcmder/ui/checksum_dlg.py:255
 msgid "Verify Checksums"
 msgstr ""
 
-#: src/atbcmder/ui/checksum_dlg.py:109
-#: src/atbcmder/ui/checksum_dlg.py:261
 msgid "Verify File"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:198
-#: src/atbcmder/ui/options/page_operations.py:158
 msgid "Verify after copy"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:159
 msgid "Verify algorithm:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:32
+#: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Verify checksum"
 msgstr "Провери збир"
 
-#: src/atbcmder/ui/dialogs.py:33
-#: src/atbcmder/ui/dialogs.py:50
 msgid "Version: 1.0.0 (Beta)"
 msgstr ""
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Video"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:708
+#: src/atbcmder/ui/options/page_hotkeys.py:411
 msgid "View"
 msgstr "Прикажи"
 
-#: src/atbcmder/ui/viewer.py:21
-#: src/atbcmder/ui/viewer.py:57
-#: src/atbcmder/ui/universal_viewer/dialog.py:17
-#: src/atbcmder/ui/universal_viewer/dialog.py:32
 msgid "View - %s"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:16
-msgid "View file"
+msgid "View all images"
+msgstr ""
+
+msgid "View file details"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_log.py:152
@@ -4669,93 +4181,94 @@ msgstr "Прегледај дневник садржаја датотеке"
 msgid "Viewer"
 msgstr "Прегледник"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:152
-msgid "Viewer configuration"
-msgstr ""
-
-#: src/atbcmder/ui/main_window.py:3605
 msgid "Virtual Filesystems"
 msgstr "Виртуелни системи датотека (ВФС)"
 
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+msgid "Vis buttonbar"
+msgstr ""
+
 msgid "Visible items"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:183
 msgid "Visit homepage"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_plugins.py:106
 msgid "WCX config view mode:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_editor.py:120
 msgid "Wait time before open:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3613
+msgid "Wave"
+msgstr ""
+
+msgid "Wcx config"
+msgstr ""
+
+msgid "Wdx config"
+msgstr ""
+
+msgid "Web d a v connect"
+msgstr ""
+
+msgid "Web d a v disconnect"
+msgstr ""
+
 msgid "WebDAV VFS"
 msgstr "ВебДАВ ВФС"
 
-#: src/atbcmder/ui/archive_dlg.py:396
+msgid "Wfx config"
+msgstr ""
+
 msgid "What would you like to do?"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:152
-#: src/atbcmder/ui/copy_dialog.py:376
 msgid "When &directory exists:"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:157
-#: src/atbcmder/ui/copy_dialog.py:377
 msgid "When cannot set &property:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:131
 msgid "When cannot set property:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:130
 msgid "When directory exists:"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:145
-#: src/atbcmder/ui/copy_dialog.py:375
 msgid "When f&ile exists:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_operations.py:129
 msgid "When file exists:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:140
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "
 "the file panel to set fixed widths; they are saved automatically"
 "."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotlist.py:97
 msgid "Where to add new entries:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3797
 msgid "Window position saved"
 msgstr "Положај прозора је сачуван"
 
-#: src/atbcmder/ui/main_window.py:2678
+#: src/atbcmder/ui/options/page_hotkeys.py:422
+msgid "Wipe"
+msgstr "Бриши потпуно"
+
 msgid "Wipe Progress"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_editor.py:118
+msgid "Wlx config"
+msgstr ""
+
 msgid "Word wrap"
 msgstr ""
 
-#: src/atbcmder/ui/dialogs.py:291
 msgid "Would you like to overwrite it?"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_viewer.py:149
 msgid "Wrap text"
 msgstr ""
 
@@ -4768,138 +4281,106 @@ msgstr ""
 msgid "Write"
 msgstr "Пиши"
 
-#: src/atbcmder/ui/main_window.py:3808
-#: src/atbcmder/ui/main_window.py:3823
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr ""
 
-#: src/atbcmder/ui/editor.py:123
 msgid "You have unsaved changes. Do you want to save them before closing?"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:127
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:135
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:512
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:514
 msgid "Zoom (Control + Mouse Wheel)"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:52
-#: src/atbcmder/ui/multi_rename.py:317
+#: src/atbcmder/ui/options/page_hotkeys.py:424
+msgid "Zoom in"
+msgstr "Приближи"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:425
+msgid "Zoom out"
+msgstr "Удаљи"
+
+msgid "Zoom reset"
+msgstr ""
+
 msgid "[E]=Extension, [C]=Counter"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:47
-#: src/atbcmder/ui/multi_rename.py:316
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
 ", [h][m][s]=Time"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:499
 msgid "[Semantic] %s $"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:104
 msgid "bzip2 path:"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:150
-#: src/atbcmder/ui/search_dlg.py:323
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:289
 msgid "file"
-msgid_plural "files"
-msgstr[0] "Датотека"
-msgstr[1] ""
+msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:120
 msgid "hostname or IP"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:236
 msgid "item"
-msgid_plural "items"
-msgstr[0] "Ставка"
-msgstr[1] ""
+msgstr ""
 
-#: src/atbcmder/ui/main_window.py:4589
 msgid "local rules"
 msgstr ""
 
-#: src/atbcmder/ui/multi_rename.py:119
 msgid "lowercase"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:133
 msgid "password (not stored unless 'Remember' is checked)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:102
 msgid "tar path:"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:128
 msgid "username"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:105
 msgid "xz path:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:106
 msgid "zip path:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2129
 msgid "… and %d more"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:193
 msgid "← Prev"
 msgstr "← Претходно"
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:195
-#: src/atbcmder/ui/universal_viewer/media_panel.py:308
 msgid "⏪ 10s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/text_panel.py:66
 msgid "⏪ Prev 1MB"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:270
 msgid "➕ New"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:275
 msgid "⧉ Duplicate"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2041
 msgid "🎵 Audio Playing"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:307
 msgid "💾 Save"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:300
-#: src/atbcmder/ui/connection_manager_dialog.py:489
 msgid "🔍 Test Connection"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:313
 msgid "🔗 Connect"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:281
 msgid "🗑 Delete"
 msgstr ""
 

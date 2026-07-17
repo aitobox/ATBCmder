@@ -41,7 +41,11 @@ class SourceASTPlugin:
                     doc = ast_module.get_docstring(node)
                     if doc:
                         yield doc
-        except SyntaxError:
+        except SyntaxError as e:
+            import logging
+            logging.warning(f"SyntaxError in {path}: {e}")
             return
-        except Exception:
+        except Exception as e:
+            import logging
+            logging.warning(f"Exception parsing {path}: {e}")
             return

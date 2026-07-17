@@ -60,6 +60,10 @@ class TestI18n:
         # Test valid locale
         monkeypatch.setattr(locale, "getlocale", lambda: ("zh_CN", "UTF-8"))
         assert detect_system_language() == "zh_CN"
+
+        # Test None fallback (e.g. LANG not set)
+        monkeypatch.setattr(locale, "getlocale", lambda: (None, None))
+        assert detect_system_language() == "en"
         
         # Test exception fallback
         def raise_err():

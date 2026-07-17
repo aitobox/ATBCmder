@@ -94,11 +94,7 @@ def setup(locale_dir: Optional[str] = None, language: Optional[str] = None) -> s
 
     # Determine language
     if language is None:
-        # Auto-detect from system locale
-        try:
-            lang_code, _ = _locale.getlocale()
-        except Exception:
-            lang_code = "en"
+        lang_code = detect_system_language()
     else:
         lang_code = language
 

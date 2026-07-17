@@ -138,7 +138,7 @@ _DEFAULTS: dict[str, Any] = {
         "terminal": "",
     },
     "language": {
-        "po_file": "en",
+        "po_file": "auto",
         "help_lang": "en",
     },
     "toolbar": {

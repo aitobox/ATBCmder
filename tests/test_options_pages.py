@@ -17,7 +17,7 @@ def _isolate_config(tmp_path, monkeypatch):
 class TestConfigDefaults:
     def test_language_defaults(self):
         cfg = Config()
-        assert cfg.get("language", "po_file", default=None) == "en"
+        assert cfg.get("language", "po_file", default=None) == "auto"
 
     def test_packer_defaults(self):
         cfg = Config()

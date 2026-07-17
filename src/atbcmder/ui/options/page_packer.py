@@ -111,21 +111,12 @@ class PackerPage(BaseOptionsPage):
         self._repeat_pw_check.setText(tr("Repeat password when packing"))
         self._overwrite_check.setText(tr("Overwrite on extract by default"))
 
-    def _make_browse_edit(self) -> QLineEdit:
+    def _make_browse_edit(self) -> _BrowseWrapper:
         """Create a QLineEdit with a browse button."""
-        edit = QLineEdit()
-        edit.textChanged.connect(self.mark_dirty)
-        # Browse button is created lazily; its caption is translated on demand.
-        btn = QPushButton("...")
-        btn.setMaximumWidth(30)
-        btn.clicked.connect(lambda: self._browse(edit))
-        # Wrap in a container widget
         wrapper = _BrowseWrapper(self)
-        wlayout = QHBoxLayout(wrapper)
-        wlayout.setContentsMargins(0, 0, 0, 0)
-        wlayout.addWidget(edit)
-        wlayout.addWidget(btn)
-        return edit
+        wrapper.edit.textChanged.connect(self.mark_dirty)
+        wrapper.btn.clicked.connect(lambda: self._browse(wrapper.edit))
+        return wrapper
 
     def _browse(self, edit: QLineEdit) -> None:
         path, _ = QFileDialog.getOpenFileName(self, tr("Select executable"))
@@ -171,4 +162,18 @@ class PackerPage(BaseOptionsPage):
 
 class _BrowseWrapper(QWidget):
     """Wrapper widget for QLineEdit + browse button."""
-    pass
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.edit = QLineEdit()
+        self.btn = QPushButton("...")
+        self.btn.setMaximumWidth(30)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.edit)
+        layout.addWidget(self.btn)
+
+    def text(self) -> str:
+        return self.edit.text()
+
+    def setText(self, text: str) -> None:
+        self.edit.setText(text)

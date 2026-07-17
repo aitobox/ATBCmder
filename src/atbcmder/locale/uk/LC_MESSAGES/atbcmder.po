@@ -216,6 +216,9 @@ msgstr ""
 msgid "ATBCmder"
 msgstr ""
 
+msgid "About"
+msgstr ""
+
 msgid "About ATBCmder"
 msgstr ""
 
@@ -293,6 +296,12 @@ msgstr ""
 msgid "Add a new connection"
 msgstr ""
 
+msgid "Add current dir to hotlist"
+msgstr ""
+
+msgid "Add path to command line"
+msgstr ""
+
 msgid "Add target panel to hotlist entries"
 msgstr ""
 
@@ -316,6 +325,9 @@ msgstr ""
 msgid "All search dialogs closed"
 msgstr "Усі діалогові вікна пошуку закриті"
 
+msgid "AllFileOperations"
+msgstr ""
+
 msgid "Always show tab bar"
 msgstr ""
 
@@ -333,6 +345,12 @@ msgid "Apply File Attributes"
 msgstr ""
 
 msgid "Apply File Command"
+msgstr ""
+
+msgid "Apply shell command to file"
+msgstr ""
+
+msgid "ApplyFileAttr"
 msgstr ""
 
 msgid "Archive Format:"
@@ -430,7 +448,13 @@ msgstr ""
 msgid "Background Operations"
 msgstr ""
 
+msgid "Backup"
+msgstr ""
+
 msgid "Backup Files"
+msgstr ""
+
+msgid "BackupRestore"
 msgstr ""
 
 msgid "Bar Files (*.bar);;All Files (*)"
@@ -440,6 +464,9 @@ msgid "Bar size:"
 msgstr ""
 
 msgid "Beginning (name must start with first typed character)"
+msgstr ""
+
+msgid "Benchmark"
 msgstr ""
 
 msgid "Block indent:"
@@ -459,10 +486,16 @@ msgstr ""
 msgid "Brief view"
 msgstr "Короткий"
 
+msgid "Browse network shares"
+msgstr ""
+
 msgid "Buffer size (bytes):"
 msgstr ""
 
 msgid "Building Flat View..."
+msgstr ""
+
+msgid "Buttons bar configuration"
 msgstr ""
 
 msgid "By archive format"
@@ -491,6 +524,9 @@ msgid "Calculate File Checksums"
 msgstr ""
 
 msgid "Calculate Space"
+msgstr ""
+
+msgid "Calculate checksum"
 msgstr ""
 
 msgid "Calculate space"
@@ -530,6 +566,15 @@ msgid "Cancel File Search"
 msgstr ""
 
 msgid "Cancel Task"
+msgstr ""
+
+msgid "CancelCopy"
+msgstr ""
+
+msgid "CancelFileOperation"
+msgstr ""
+
+msgid "CancelFileSearch"
 msgstr ""
 
 msgid "Cancelled."
@@ -581,6 +626,24 @@ msgstr ""
 msgid "Change Panel Root Directory"
 msgstr ""
 
+msgid "Change directory"
+msgstr ""
+
+msgid "Change to home directory"
+msgstr ""
+
+msgid "Change to parent"
+msgstr ""
+
+msgid "Change to root"
+msgstr ""
+
+msgid "ChangeFileAttr"
+msgstr ""
+
+msgid "ChangePanelRoot"
+msgstr ""
+
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr ""
 
@@ -593,7 +656,16 @@ msgstr ""
 msgid "Check for Updates Options"
 msgstr ""
 
+msgid "Check for updates"
+msgstr ""
+
+msgid "Check for updates dialog"
+msgstr ""
+
 msgid "Check free space"
+msgstr ""
+
+msgid "CheckForNewVersion"
 msgstr ""
 
 msgid "Checksum Calculator"
@@ -626,6 +698,9 @@ msgstr ""
 msgid "Clear Shortcuts"
 msgstr ""
 
+msgid "Clear all marks"
+msgstr ""
+
 msgid "Clear filter"
 msgstr ""
 
@@ -633,6 +708,9 @@ msgid "Clear grouping"
 msgstr ""
 
 msgid "Client Parameters"
+msgstr ""
+
+msgid "ClientParameters"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
@@ -664,11 +742,29 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Close all tabs"
+msgstr ""
+
 #: src/atbcmder/ui/quick_search_overlay.py:59
 msgid "Close filter panel"
 msgstr "Закрити панель фільтрів"
 
+msgid "Close other tabs"
+msgstr ""
+
+msgid "Close tab"
+msgstr ""
+
 msgid "Close tab on double-click"
+msgstr ""
+
+msgid "CloseWindow"
+msgstr ""
+
+msgid "CmdLineInPath"
+msgstr ""
+
+msgid "Colors configuration"
 msgstr ""
 
 msgid "Column Widths"
@@ -680,11 +776,17 @@ msgstr ""
 msgid "Columns View Mode"
 msgstr ""
 
+msgid "Columns view"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:805
 msgid "Com&bine Files..."
 msgstr "Ск&леїти файли..."
 
 msgid "Combine Files"
+msgstr ""
+
+msgid "Combine split files"
 msgstr ""
 
 msgid "Combining files..."
@@ -750,11 +852,23 @@ msgstr "Порівняти за &вмістом"
 msgid "Compare by content"
 msgstr ""
 
+msgid "Compare directories"
+msgstr ""
+
+msgid "Compare files"
+msgstr ""
+
 msgid "Compare subdirectories"
 msgstr ""
 
 msgid "Compare — %s ↔ %s"
 msgstr "Порівняння — %s ↔ %s"
+
+msgid "CompareFileEntries"
+msgstr ""
+
+msgid "CompareFiles"
+msgstr ""
 
 msgid "Comparing: %s"
 msgstr ""
@@ -777,6 +891,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "Конфігурація"
+
+msgid "Configuration / options"
+msgstr ""
 
 msgid "Configuration exported to {0}"
 msgstr ""
@@ -943,6 +1060,9 @@ msgstr ""
 msgid "Connect"
 msgstr ""
 
+msgid "Connect to FTP"
+msgstr ""
+
 msgid "Connect to FTP Server"
 msgstr ""
 
@@ -961,7 +1081,13 @@ msgstr ""
 msgid "Connect to Samba Share"
 msgstr ""
 
+msgid "Connect to Samba share"
+msgstr ""
+
 msgid "Connect to WebDAV"
+msgstr ""
+
+msgid "Connect via SFTP"
 msgstr ""
 
 msgid "Connection '%s' saved."
@@ -1080,6 +1206,24 @@ msgstr ""
 msgid "Copy file(s)"
 msgstr "Копіювання файлу(ів)"
 
+msgid "Copy filename to clipboard"
+msgstr ""
+
+msgid "Copy full file path to clipboard"
+msgstr ""
+
+msgid "Copy full names to clipboard"
+msgstr ""
+
+msgid "Copy full path to clipboard"
+msgstr ""
+
+msgid "Copy marked names"
+msgstr ""
+
+msgid "Copy names to clipboard"
+msgstr ""
+
 msgid "Copy ownership"
 msgstr ""
 
@@ -1089,16 +1233,49 @@ msgstr ""
 msgid "Copy selected %s?"
 msgstr ""
 
+msgid "Copy selected files"
+msgstr ""
+
+msgid "Copy tab to other panel"
+msgstr ""
+
 msgid "Copy to Left"
 msgstr ""
 
 msgid "Copy to Right"
 msgstr ""
 
+msgid "Copy without confirmation"
+msgstr ""
+
 msgid "Copy/Move Buffer Size:"
 msgstr ""
 
 msgid "Copy/Move/Create link/symlink"
+msgstr ""
+
+msgid "CopyByPanel 1"
+msgstr ""
+
+msgid "CopyByPanel 2"
+msgstr ""
+
+msgid "CopyDetails"
+msgstr ""
+
+msgid "CopyDialog"
+msgstr ""
+
+msgid "CopyNames"
+msgstr ""
+
+msgid "CopyProgressCancel"
+msgstr ""
+
+msgid "CopyRightPanel"
+msgstr ""
+
+msgid "CopyToClipboard"
 msgstr ""
 
 msgid "Correct links"
@@ -1154,6 +1331,18 @@ msgstr ""
 msgid "Create archive file:"
 msgstr ""
 
+msgid "Create directory"
+msgstr ""
+
+msgid "Create file link"
+msgstr ""
+
+msgid "Create hard link"
+msgstr ""
+
+msgid "Create symbolic link"
+msgstr ""
+
 msgid "Create/Delete directories"
 msgstr ""
 
@@ -1169,6 +1358,9 @@ msgstr ""
 msgid "Custom Size:"
 msgstr ""
 
+msgid "Custom columns configuration"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1441
 msgid "Cut"
 msgstr "Вирізати"
@@ -1179,10 +1371,19 @@ msgstr ""
 msgid "Cut Selection"
 msgstr ""
 
+msgid "CutToClipboard"
+msgstr ""
+
 msgid "DSX Plugin Configuration"
 msgstr ""
 
 msgid "DSX Plugin Options"
+msgstr ""
+
+msgid "DSX plugin config"
+msgstr ""
+
+msgid "DSX plugin options"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1484
@@ -1191,6 +1392,9 @@ msgid "Date"
 msgstr "Дата"
 
 msgid "Date/Time Format"
+msgstr ""
+
+msgid "Debug"
 msgstr ""
 
 msgid "Debug Mode"
@@ -1243,9 +1447,18 @@ msgstr ""
 msgid "Delete selected connection"
 msgstr ""
 
+msgid "Delete selected files"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "Видалити..."
+
+msgid "DeleteFullFilesList"
+msgstr ""
+
+msgid "DeleteSelectedFilesList"
+msgstr ""
 
 msgid "Describe files to find..."
 msgstr ""
@@ -1332,7 +1545,46 @@ msgstr "Вибрані каталоги"
 msgid "Directory Hotlist (reorder by drag & drop)"
 msgstr ""
 
+msgid "Directory hotlist configuration"
+msgstr ""
+
+msgid "DirectoryHotlist"
+msgstr ""
+
+msgid "DirectoryHotlistAdd"
+msgstr ""
+
+msgid "DirectoryHotlistConfigure"
+msgstr ""
+
+msgid "DirectoryHotlistExpandAll"
+msgstr ""
+
+msgid "DirectoryHotlistInsert"
+msgstr ""
+
+msgid "DirectoryHotlistRefresh"
+msgstr ""
+
+msgid "DirectoryHotlistSortBy"
+msgstr ""
+
 msgid "Disconnect"
+msgstr ""
+
+msgid "Disconnect FTP"
+msgstr ""
+
+msgid "Disconnect Google Drive"
+msgstr ""
+
+msgid "Disconnect SFTP"
+msgstr ""
+
+msgid "Disconnect Samba"
+msgstr ""
+
+msgid "Disconnect WebDAV"
 msgstr ""
 
 msgid "Disconnect from FTP Server"
@@ -1359,7 +1611,13 @@ msgstr ""
 msgid "Disk Operation"
 msgstr ""
 
+msgid "Disk benchmark"
+msgstr ""
+
 msgid "Disk images"
+msgstr ""
+
+msgid "DiskOperation"
 msgstr ""
 
 msgid "Do Any Cm Command"
@@ -1377,6 +1635,9 @@ msgstr ""
 msgid "Download Files"
 msgstr ""
 
+msgid "DownloadFiles"
+msgstr ""
+
 msgid "Drop readonly flag"
 msgstr ""
 
@@ -1387,6 +1648,9 @@ msgid "Duplicate Current Tab"
 msgstr ""
 
 msgid "Duplicate selected connection"
+msgstr ""
+
+msgid "Duplicatetab"
 msgstr ""
 
 msgid "ETA: %s"
@@ -1436,17 +1700,53 @@ msgstr ""
 msgid "Edit as Plain Text"
 msgstr ""
 
+msgid "Edit file"
+msgstr ""
+
+msgid "Edit script"
+msgstr ""
+
 msgid "Edit..."
+msgstr ""
+
+msgid "EditCopy"
+msgstr ""
+
+msgid "EditCut"
+msgstr ""
+
+msgid "EditNew"
+msgstr ""
+
+msgid "EditPaste"
+msgstr ""
+
+msgid "EditPlainText"
+msgstr ""
+
+msgid "EditRedo"
+msgstr ""
+
+msgid "EditUndo"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_editor.py:16
 msgid "Editor"
 msgstr "Редактор"
 
+msgid "Editor configuration"
+msgstr ""
+
+msgid "Eject"
+msgstr ""
+
 msgid "Eject Disk"
 msgstr ""
 
 msgid "Eject Media"
+msgstr ""
+
+msgid "EjectDisk"
 msgstr ""
 
 msgid "Enable AI fallback"
@@ -1468,6 +1768,15 @@ msgid "Enable command templates"
 msgstr ""
 
 msgid "Enable size-based log rotation"
+msgstr ""
+
+msgid "EnableMaximizeWindow"
+msgstr ""
+
+msgid "EnableMinimizeWindow"
+msgstr ""
+
+msgid "EnableRestoreWindow"
 msgstr ""
 
 msgid "Enabled"
@@ -1542,6 +1851,9 @@ msgstr "Точне співпадіння імені"
 msgid "Exchange Panels"
 msgstr ""
 
+msgid "Exchange left/right panels"
+msgstr ""
+
 msgid "Exclude empty directories"
 msgstr ""
 
@@ -1563,6 +1875,12 @@ msgstr ""
 msgid "Execute Shell Command"
 msgstr ""
 
+msgid "Execute shell command"
+msgstr ""
+
+msgid "ExecuteDOSCommand"
+msgstr ""
+
 msgid "Executed"
 msgstr ""
 
@@ -1580,6 +1898,12 @@ msgstr ""
 msgid "Exit Viewer"
 msgstr ""
 
+msgid "Exit application"
+msgstr ""
+
+msgid "ExitGracefully"
+msgstr ""
+
 msgid "Expand All Directories"
 msgstr ""
 
@@ -1589,7 +1913,13 @@ msgstr ""
 msgid "Expand Tag"
 msgstr ""
 
+msgid "ExpandAll"
+msgstr ""
+
 msgid "Export Configuration"
+msgstr ""
+
+msgid "Export configuration to file"
 msgstr ""
 
 #: src/atbcmder/core/fs_model.py:65
@@ -1625,11 +1955,17 @@ msgstr ""
 msgid "Extract Files from Archive"
 msgstr ""
 
+msgid "Extract files from archive"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1413
 msgid "Extract here..."
 msgstr "Розпакувати тут..."
 
 msgid "Extract to directory:"
+msgstr ""
+
+msgid "ExtractFilesFromArchive"
 msgstr ""
 
 msgid "Extracting archive..."
@@ -1686,6 +2022,9 @@ msgstr ""
 msgid "Favorite Tabs"
 msgstr "Улюблені вкладки"
 
+msgid "Favorites configuration"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:706
 #: src/atbcmder/ui/main_window.py:1508
 msgid "File"
@@ -1736,6 +2075,12 @@ msgstr ""
 msgid "File already exists: %s"
 msgstr ""
 
+msgid "File association"
+msgstr ""
+
+msgid "File associations"
+msgstr ""
+
 msgid "File names pattern:"
 msgstr ""
 
@@ -1743,13 +2088,25 @@ msgstr ""
 msgid "File operation log file"
 msgstr "Звіт про операції з файлами"
 
+msgid "File operations settings"
+msgstr ""
+
 msgid "File size:"
 msgstr ""
 
 msgid "File system plugins"
 msgstr ""
 
+msgid "FileAssoc"
+msgstr ""
+
+msgid "FileInfo"
+msgstr ""
+
 msgid "Filename style:"
+msgstr ""
+
+msgid "FilenameList"
 msgstr ""
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
@@ -1799,6 +2156,21 @@ msgstr "Фільтрувати команди..."
 msgid "Filter icons by name…"
 msgstr ""
 
+msgid "FilterByDate"
+msgstr ""
+
+msgid "FilterByExt"
+msgstr ""
+
+msgid "FilterByName"
+msgstr ""
+
+msgid "FilterByPattern"
+msgstr ""
+
+msgid "FilterClear"
+msgstr ""
+
 msgid "Find"
 msgstr ""
 
@@ -1840,6 +2212,9 @@ msgstr ""
 msgid "Find:"
 msgstr ""
 
+msgid "FindDupes"
+msgstr ""
+
 msgid "First"
 msgstr ""
 
@@ -1870,6 +2245,9 @@ msgstr ""
 msgid "Flat buttons"
 msgstr ""
 
+msgid "Flat view"
+msgstr ""
+
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
@@ -1881,7 +2259,13 @@ msgstr ""
 msgid "Focus Tree View"
 msgstr ""
 
+msgid "Focus command line"
+msgstr ""
+
 msgid "Focus on Safest Item"
+msgstr ""
+
+msgid "Focus on safest"
 msgstr ""
 
 msgid "Folder"
@@ -1915,6 +2299,9 @@ msgstr "Шрифт:"
 msgid "Fonts"
 msgstr "Шрифти"
 
+msgid "Fonts configuration"
+msgstr ""
+
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
@@ -1937,6 +2324,9 @@ msgid "Fully expand hotlist tree on open"
 msgstr ""
 
 msgid "GUI Settings"
+msgstr ""
+
+msgid "GUISettings"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:137
@@ -2017,11 +2407,47 @@ msgstr ""
 msgid "Go to Root Directory"
 msgstr ""
 
+msgid "Go to first file"
+msgstr ""
+
+msgid "Go to home directory"
+msgstr ""
+
+msgid "Go to last file"
+msgstr ""
+
+msgid "Go to next drive"
+msgstr ""
+
+msgid "Go to next file"
+msgstr ""
+
+msgid "Go to parent directory"
+msgstr ""
+
+msgid "Go to previous drive"
+msgstr ""
+
+msgid "Go to previous file"
+msgstr ""
+
+msgid "Go to root directory"
+msgstr ""
+
+msgid "GotoNextFile"
+msgstr ""
+
+msgid "GotoPrevFile"
+msgstr ""
+
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Group"
 msgstr "Група"
+
+msgid "GroupRename"
+msgstr ""
 
 msgid "Grouping applied"
 msgstr ""
@@ -2053,6 +2479,9 @@ msgstr ""
 msgid "Help Index"
 msgstr ""
 
+msgid "Help contents"
+msgstr ""
+
 msgid "Help index"
 msgstr ""
 
@@ -2068,6 +2497,12 @@ msgstr ""
 msgid "Hide matching items"
 msgstr ""
 
+msgid "History next"
+msgstr ""
+
+msgid "History prev"
+msgstr ""
+
 msgid "Horizontal File Panels"
 msgstr ""
 
@@ -2080,9 +2515,15 @@ msgstr ""
 msgid "Hotkey Context:"
 msgstr ""
 
+msgid "Hotkey configuration"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
 msgstr "Гарячі клавіші"
+
+msgid "ICoConfig"
+msgstr ""
 
 msgid "Icon Configuration"
 msgstr ""
@@ -2091,6 +2532,9 @@ msgid "Icon size:"
 msgstr ""
 
 msgid "Icon:"
+msgstr ""
+
+msgid "Icons configuration"
 msgstr ""
 
 msgid "Ignore &blank lines"
@@ -2122,6 +2566,9 @@ msgstr ""
 msgid "Import Configuration"
 msgstr ""
 
+msgid "Import configuration from file"
+msgstr ""
+
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
@@ -2130,6 +2577,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Додавати дату до імені звіту"
+
+msgid "Index"
+msgstr ""
 
 msgid "Initializing..."
 msgstr ""
@@ -2146,13 +2596,25 @@ msgstr ""
 msgid "Insert into Directory Hotlist"
 msgstr ""
 
+msgid "InsertFileEntry"
+msgstr ""
+
 msgid "Inspired by ATBCmder / Total Commander."
+msgstr ""
+
+msgid "Install"
 msgstr ""
 
 msgid "Install Application/Plugin"
 msgstr ""
 
 msgid "Install DSX Plugin"
+msgstr ""
+
+msgid "Install DSX plugin"
+msgstr ""
+
+msgid "InstallDSXPlugin"
 msgstr ""
 
 msgid "Internal Editor"
@@ -2162,6 +2624,9 @@ msgid "Internal Viewer"
 msgstr ""
 
 msgid "Internal command"
+msgstr ""
+
+msgid "InternalViewer"
 msgstr ""
 
 msgid "Invert Selection"
@@ -2194,6 +2659,12 @@ msgstr "Гарячі клавіші"
 msgid "Keyboard Shortcuts Help"
 msgstr ""
 
+msgid "Keyboard reference"
+msgstr ""
+
+msgid "Keyboard shortcuts help"
+msgstr ""
+
 msgid "Label:"
 msgstr ""
 
@@ -2201,6 +2672,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_language.py:14
 msgid "Language"
 msgstr "Мова"
+
+msgid "Language selection"
+msgstr ""
 
 msgid "Language:"
 msgstr ""
@@ -2223,6 +2697,9 @@ msgstr ""
 msgid "Last access"
 msgstr ""
 
+msgid "Layout configuration"
+msgstr ""
+
 msgid "Left Directory: <b>%s</b>"
 msgstr ""
 
@@ -2242,6 +2719,9 @@ msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Зліва: %d рядків  |  Справа: %d рядків  |  %d відмінностей"
 
 msgid "List View Mode"
+msgstr ""
+
+msgid "List view"
 msgstr ""
 
 msgid "Load Favorite Tabs"
@@ -2271,9 +2751,18 @@ msgstr "Завантажити вкладки"
 msgid "Load Tabs from File"
 msgstr ""
 
+msgid "Load saved tab"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1200
 msgid "Load tabs from Favorite Tabs"
 msgstr "Завантажити вкладки з обраних вкладок"
+
+msgid "LoadSelectionFromFile"
+msgstr ""
+
+msgid "LoadTabs"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -2320,7 +2809,13 @@ msgstr ""
 msgid "Log window cleared"
 msgstr "Вікно журналу очищено"
 
+msgid "LogCmdLineParameters"
+msgstr ""
+
 msgid "Logging Setup"
+msgstr ""
+
+msgid "LoggingSetup"
 msgstr ""
 
 msgid "Long datetime format:"
@@ -2350,6 +2845,54 @@ msgstr ""
 msgid "Mark Unmark All"
 msgstr ""
 
+msgid "Mark all files"
+msgstr ""
+
+msgid "Mark all with same extension"
+msgstr ""
+
+msgid "Mark all with same name"
+msgstr ""
+
+msgid "Mark by attributes"
+msgstr ""
+
+msgid "Mark by content"
+msgstr ""
+
+msgid "Mark by date"
+msgstr ""
+
+msgid "Mark by size"
+msgstr ""
+
+msgid "Mark group"
+msgstr ""
+
+msgid "Mark group by pattern"
+msgstr ""
+
+msgid "MarkEverything"
+msgstr ""
+
+msgid "MarkExtension check"
+msgstr ""
+
+msgid "MarkExtension uncheck"
+msgstr ""
+
+msgid "MarkMarkAll minus"
+msgstr ""
+
+msgid "MarkMarkAll plus"
+msgstr ""
+
+msgid "MarkMarkGroup"
+msgstr ""
+
+msgid "MarkUnMarkAll"
+msgstr ""
+
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
 msgstr "Початок співпадіння"
@@ -2370,6 +2913,12 @@ msgstr ""
 msgid "Match in Selection"
 msgstr ""
 
+msgid "MatchInSelection"
+msgstr ""
+
+msgid "MatchPattern"
+msgstr ""
+
 msgid "Max size (0=unlimited):"
 msgstr ""
 
@@ -2383,6 +2932,12 @@ msgid "Maximize Current Panel"
 msgstr ""
 
 msgid "Maximize Window"
+msgstr ""
+
+msgid "Maximize panel"
+msgstr ""
+
+msgid "Maximize window"
 msgstr ""
 
 msgid "Maximum"
@@ -2419,6 +2974,9 @@ msgstr ""
 msgid "Minimize Window"
 msgstr ""
 
+msgid "Minimize window"
+msgstr ""
+
 msgid "Mixed"
 msgstr ""
 
@@ -2438,6 +2996,9 @@ msgid "Modified within last:"
 msgstr ""
 
 msgid "Mouse Options"
+msgstr ""
+
+msgid "MouseOptions"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:723
@@ -2482,6 +3043,21 @@ msgstr ""
 msgid "Move selected %s?"
 msgstr ""
 
+msgid "Move selected files"
+msgstr ""
+
+msgid "Move tab to left"
+msgstr ""
+
+msgid "Move tab to other panel"
+msgstr ""
+
+msgid "Move tab to right"
+msgstr ""
+
+msgid "Move without confirmation"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:783
 msgid "Multi-&Rename Tool"
 msgstr "&Мультиперейменування"
@@ -2496,6 +3072,9 @@ msgstr ""
 #: src/atbcmder/ui/multi_rename.py:311
 msgid "Multi-Rename Tool"
 msgstr "Групове перейменування"
+
+msgid "Multi-rename tool"
+msgstr ""
 
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr ""
@@ -2517,6 +3096,9 @@ msgstr "Ім'я:"
 msgid "Natural (numeric) sorting"
 msgstr ""
 
+msgid "Navigate up"
+msgstr ""
+
 msgid "Navigation History"
 msgstr "Історія навігації"
 
@@ -2532,6 +3114,12 @@ msgstr "Відключити мережевий диск"
 
 msgid "Network VFS"
 msgstr "Мережева VFS"
+
+msgid "Network connect (general)"
+msgstr ""
+
+msgid "Network disconnect (general)"
+msgstr ""
 
 msgid "Network disconnect is not yet implemented."
 msgstr "Відключення мережі ще не реалізовано."
@@ -2568,6 +3156,15 @@ msgstr ""
 msgid "New files position:"
 msgstr ""
 
+msgid "New tab"
+msgstr ""
+
+msgid "New tab in left panel"
+msgstr ""
+
+msgid "New tab in right panel"
+msgstr ""
+
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:355
 msgid "Next"
@@ -2585,8 +3182,23 @@ msgstr ""
 msgid "Next in History"
 msgstr ""
 
+msgid "Next tab"
+msgstr ""
+
+msgid "Next tab (Ctrl)"
+msgstr ""
+
 msgid "Next →"
 msgstr "Далі →"
+
+msgid "NextField"
+msgstr ""
+
+msgid "NextSelected"
+msgstr ""
+
+msgid "NextView"
+msgstr ""
 
 msgid "No Semantic Command history"
 msgstr ""
@@ -2626,13 +3238,22 @@ msgstr ""
 "Не знайдено збережених наборів вкладок. Спочатку скористайтеся В"
 "кладки > Зберегти вибрані вкладки."
 
+msgid "No sorting"
+msgstr ""
+
 msgid "No track selected"
+msgstr ""
+
+msgid "NoFilter"
 msgstr ""
 
 msgid "Normal (Deflated)"
 msgstr ""
 
 msgid "Not Available"
+msgstr ""
+
+msgid "Numlock"
 msgstr ""
 
 msgid "OK"
@@ -2711,7 +3332,31 @@ msgstr "Відкрити файл панелі"
 msgid "Open With"
 msgstr "Відкрити з допомогою..."
 
+msgid "Open drive"
+msgstr ""
+
+msgid "Open file/folder"
+msgstr ""
+
+msgid "Open in left panel"
+msgstr ""
+
+msgid "Open in right panel"
+msgstr ""
+
+msgid "Open path from history"
+msgstr ""
+
+msgid "Open tab"
+msgstr ""
+
+msgid "Open tab barrier"
+msgstr ""
+
 msgid "Open with Associated Application"
+msgstr ""
+
+msgid "Open with associated program"
 msgstr ""
 
 msgid "Operation"
@@ -2742,6 +3387,12 @@ msgstr ""
 msgid "Operations Viewer"
 msgstr "Перегляд операцій"
 
+msgid "OperationsConfig"
+msgstr ""
+
+msgid "OperationsPanel"
+msgstr ""
+
 msgid "Optional (ZIP only)"
 msgstr ""
 
@@ -2753,6 +3404,39 @@ msgstr ""
 #: src/atbcmder/ui/options/page_quicksearch.py:96
 msgid "Options"
 msgstr "Налаштування"
+
+msgid "OptionsDirectory SortCheck"
+msgstr ""
+
+msgid "OptionsFileHotlist"
+msgstr ""
+
+msgid "OptionsIgnoreList"
+msgstr ""
+
+msgid "OptionsLeftPanel"
+msgstr ""
+
+msgid "OptionsMisc"
+msgstr ""
+
+msgid "OptionsPanel"
+msgstr ""
+
+msgid "OptionsPreview"
+msgstr ""
+
+msgid "OptionsRightPanel"
+msgstr ""
+
+msgid "OptionsTabs"
+msgstr ""
+
+msgid "OptionsTree"
+msgstr ""
+
+msgid "OptionsView"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:75
 msgid "Other options"
@@ -2800,6 +3484,9 @@ msgstr "Упакування файлів"
 msgid "Pack Files into Archive"
 msgstr ""
 
+msgid "Pack files into archive"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1408
 msgid "Pack here..."
 msgstr "Упакувати тут..."
@@ -2810,6 +3497,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
 msgstr "Пакувальник"
+
+msgid "Packer configuration"
+msgstr ""
 
 msgid "Packing files..."
 msgstr ""
@@ -2857,6 +3547,9 @@ msgstr ""
 msgid "Pause Copy Operation"
 msgstr ""
 
+msgid "PauseCopy"
+msgstr ""
+
 msgid "Paused."
 msgstr ""
 
@@ -2879,6 +3572,9 @@ msgstr ""
 msgid "Plugins"
 msgstr "Плагіни"
 
+msgid "Plugins configuration"
+msgstr ""
+
 msgid "Port:"
 msgstr ""
 
@@ -2893,6 +3589,12 @@ msgstr ""
 
 msgid "Prev"
 msgstr "Попередній"
+
+msgid "PrevField"
+msgstr ""
+
+msgid "PrevView"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
@@ -2910,6 +3612,12 @@ msgstr ""
 msgid "Previous in History"
 msgstr ""
 
+msgid "Previous tab"
+msgstr ""
+
+msgid "Previous tab (Ctrl)"
+msgstr ""
+
 msgid "Primary Shortcut"
 msgstr ""
 
@@ -2917,6 +3625,9 @@ msgid "Primary Shortcut:"
 msgstr ""
 
 msgid "Print File"
+msgstr ""
+
+msgid "Printer"
 msgstr ""
 
 msgid "Priority"
@@ -2939,6 +3650,9 @@ msgid "Properties"
 msgstr "Властивості"
 
 msgid "Properties - %s"
+msgstr ""
+
+msgid "Properties / attributes"
 msgstr ""
 
 msgid "Protocol:"
@@ -2965,6 +3679,9 @@ msgstr ""
 msgid "Quick Connect to FTP"
 msgstr ""
 
+msgid "Quick FTP connect"
+msgstr ""
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Quick Filter"
 msgstr "Швидкий фільтр"
@@ -2989,6 +3706,30 @@ msgid "Quick Search: Check All"
 msgstr ""
 
 msgid "Quick Search: Uncheck All"
+msgstr ""
+
+msgid "Quick filter"
+msgstr ""
+
+msgid "Quick options"
+msgstr ""
+
+msgid "Quick search"
+msgstr ""
+
+msgid "Quick view (preview)"
+msgstr ""
+
+msgid "QuickFilter checkAll"
+msgstr ""
+
+msgid "QuickFilter uncheckAll"
+msgstr ""
+
+msgid "QuickSearch checkAll"
+msgstr ""
+
+msgid "QuickSearch uncheckAll"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1104
@@ -3037,6 +3778,15 @@ msgstr ""
 msgid "Refresh Without Clearing Selection"
 msgstr ""
 
+msgid "Refresh network connections"
+msgstr ""
+
+msgid "Refresh panel"
+msgstr ""
+
+msgid "RefreshNoClear"
+msgstr ""
+
 msgid "Relative"
 msgstr ""
 
@@ -3063,6 +3813,9 @@ msgid "Remove"
 msgstr ""
 
 msgid "Remove Irrelevant Hotlist Entries"
+msgstr ""
+
+msgid "Remove irrelevant dir hotlist"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:739
@@ -3094,6 +3847,12 @@ msgid "Rename Templates"
 msgstr ""
 
 msgid "Rename copied"
+msgstr ""
+
+msgid "Rename selected file"
+msgstr ""
+
+msgid "RenameNoDialog"
 msgstr ""
 
 msgid "Repeat password when packing"
@@ -3142,6 +3901,15 @@ msgstr ""
 msgid "Restore default sorting"
 msgstr ""
 
+msgid "Restore window"
+msgstr ""
+
+msgid "RestoreSelection"
+msgstr ""
+
+msgid "RestoreTabs"
+msgstr ""
+
 msgid "Resume"
 msgstr ""
 
@@ -3156,6 +3924,12 @@ msgid "Reverse Sort Order"
 msgstr ""
 
 msgid "Reverse Sorting Order"
+msgstr ""
+
+msgid "Reverse sort order"
+msgstr ""
+
+msgid "ReverseOrder"
 msgstr ""
 
 msgid "Right Directory: <b>%s</b>"
@@ -3177,13 +3951,22 @@ msgstr ""
 msgid "Run &Terminal"
 msgstr "Запуск &терміналу"
 
+msgid "Run Lua script"
+msgstr ""
+
 msgid "Run Script"
+msgstr ""
+
+msgid "Run Terminal"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
 msgstr "Запустити у терміналі"
+
+msgid "Runtime properties"
+msgstr ""
 
 msgid "SMB VFS"
 msgstr "SMB VFS"
@@ -3254,10 +4037,28 @@ msgstr ""
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Зберегти поточні як нові обрані вкладки"
 
+msgid "Save tab"
+msgstr ""
+
 msgid "Save these options as default"
 msgstr ""
 
 msgid "Save to File"
+msgstr ""
+
+msgid "SaveCommandLine"
+msgstr ""
+
+msgid "SaveFilePosition"
+msgstr ""
+
+msgid "SaveSelection"
+msgstr ""
+
+msgid "SaveSelectionToFile"
+msgstr ""
+
+msgid "SaveTabs"
 msgstr ""
 
 msgid "Saved"
@@ -3276,6 +4077,9 @@ msgid "Scanning: %s"
 msgstr ""
 
 msgid "Script Manager"
+msgstr ""
+
+msgid "Script manager"
 msgstr ""
 
 #: src/atbcmder/ui/viewer.py:103
@@ -3301,6 +4105,9 @@ msgstr ""
 msgid "Search for Files"
 msgstr ""
 
+msgid "Search for files"
+msgstr ""
+
 msgid "Search for text:"
 msgstr ""
 
@@ -3320,6 +4127,9 @@ msgstr ""
 msgid "Search in directory:"
 msgstr ""
 
+msgid "Search in files"
+msgstr ""
+
 msgid "Search results"
 msgstr ""
 
@@ -3330,6 +4140,12 @@ msgid "Search..."
 msgstr ""
 
 msgid "Search:"
+msgstr ""
+
+msgid "SearchInNext"
+msgstr ""
+
+msgid "SearchInPrev"
 msgstr ""
 
 msgid "Searching with Spotlight..."
@@ -3345,6 +4161,9 @@ msgid "Secure Delete (Wipe) Files"
 msgstr ""
 
 msgid "Secure Delete (Wipe)..."
+msgstr ""
+
+msgid "Securely delete (wipe)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:838
@@ -3446,11 +4265,17 @@ msgstr ""
 msgid "Select log file"
 msgstr ""
 
+msgid "Select or deselect file"
+msgstr ""
+
 msgid "Select program"
 msgstr ""
 
 msgid "Select tab set:"
 msgstr "Виберіть набір вкладок:"
+
+msgid "SelectSave"
+msgstr ""
 
 msgid "Selected"
 msgstr ""
@@ -3492,6 +4317,9 @@ msgid "Semantic: %s"
 msgstr ""
 
 msgid "Send Selected via Email"
+msgstr ""
+
+msgid "SendByEmail"
 msgstr ""
 
 msgid "Sensitive"
@@ -3554,6 +4382,51 @@ msgstr ""
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr ""
 
+msgid "Set current directory"
+msgstr ""
+
+msgid "Set file date/time"
+msgstr ""
+
+msgid "Set filename color"
+msgstr ""
+
+msgid "SetAllFileProperties"
+msgstr ""
+
+msgid "SetBookmarks"
+msgstr ""
+
+msgid "SetExportCommand"
+msgstr ""
+
+msgid "SetHomeDir"
+msgstr ""
+
+msgid "SetImportCommand"
+msgstr ""
+
+msgid "SetLocale"
+msgstr ""
+
+msgid "SetMarkSelection"
+msgstr ""
+
+msgid "SetNewDir"
+msgstr ""
+
+msgid "SetPath"
+msgstr ""
+
+msgid "SetPathFromHistory"
+msgstr ""
+
+msgid "SetPathFromPanel"
+msgstr ""
+
+msgid "SetRelativePath"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:80
 #: src/atbcmder/ui/checksum_dlg.py:257
 msgid "Settings"
@@ -3574,6 +4447,9 @@ msgstr "&Показати зайнятий простір"
 
 msgid "Shortcut Conflict"
 msgstr "Конфлікт гарячих клавіш"
+
+msgid "ShortcutBar"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -3766,16 +4642,43 @@ msgstr ""
 msgid "Show caret"
 msgstr ""
 
+msgid "Show changelog"
+msgstr ""
+
+msgid "Show directory history"
+msgstr ""
+
+msgid "Show directory hotlist"
+msgstr ""
+
+msgid "Show drive list"
+msgstr ""
+
 msgid "Show file and directory icons"
 msgstr ""
 
 msgid "Show hidden files and folders"
 msgstr ""
 
+msgid "Show log window"
+msgstr ""
+
 msgid "Show only valid environment variables"
 msgstr ""
 
+msgid "Show operations log"
+msgstr ""
+
+msgid "Show options menu"
+msgstr ""
+
 msgid "Show path in hotlist popup"
+msgstr ""
+
+msgid "Show system info"
+msgstr ""
+
+msgid "Show tab options"
 msgstr ""
 
 msgid "Show transparency"
@@ -3785,6 +4688,78 @@ msgid "Show/Hide &Toolbar"
 msgstr ""
 
 msgid "Show/Hide Semantic Command"
+msgstr ""
+
+msgid "Show/Hide Toolbar"
+msgstr ""
+
+msgid "ShowCheckBoxes"
+msgstr ""
+
+msgid "ShowContextMenu"
+msgstr ""
+
+msgid "ShowCopyDialog"
+msgstr ""
+
+msgid "ShowCustomFieldsDialog"
+msgstr ""
+
+msgid "ShowDifferences"
+msgstr ""
+
+msgid "ShowExtendedByPattern"
+msgstr ""
+
+msgid "ShowExtendedView"
+msgstr ""
+
+msgid "ShowFilter"
+msgstr ""
+
+msgid "ShowFolderInfo"
+msgstr ""
+
+msgid "ShowHorizontalTab"
+msgstr ""
+
+msgid "ShowMessage"
+msgstr ""
+
+msgid "ShowMouseMessage"
+msgstr ""
+
+msgid "ShowMoveDialog"
+msgstr ""
+
+msgid "ShowNewTabDialog"
+msgstr ""
+
+msgid "ShowOptions"
+msgstr ""
+
+msgid "ShowPanel"
+msgstr ""
+
+msgid "ShowPath"
+msgstr ""
+
+msgid "ShowProgressBar"
+msgstr ""
+
+msgid "ShowRenameDialog"
+msgstr ""
+
+msgid "ShowString"
+msgstr ""
+
+msgid "ShowTabBar"
+msgstr ""
+
+msgid "ShowTreePanel"
+msgstr ""
+
+msgid "ShowVerticalTabs"
 msgstr ""
 
 msgid "Single Page"
@@ -3868,6 +4843,12 @@ msgstr ""
 msgid "Sort by Size"
 msgstr ""
 
+msgid "Sort by attributes"
+msgstr ""
+
+msgid "Sort by content"
+msgstr ""
+
 msgid "Sort by date"
 msgstr ""
 
@@ -3881,6 +4862,12 @@ msgid "Sort by size"
 msgstr ""
 
 msgid "Sort descending"
+msgstr ""
+
+msgid "SortBy"
+msgstr ""
+
+msgid "SortByByDefault"
 msgstr ""
 
 msgid "Sorted"
@@ -3922,7 +4909,13 @@ msgstr ""
 msgid "Split Settings"
 msgstr ""
 
+msgid "Split file"
+msgstr ""
+
 msgid "Split to Files"
+msgstr ""
+
+msgid "SplitToFiles"
 msgstr ""
 
 msgid "Splitting file..."
@@ -3980,6 +4973,9 @@ msgstr ""
 msgid "Stop Copy Operation"
 msgstr ""
 
+msgid "StopCopy"
+msgstr ""
+
 msgid "Store"
 msgstr ""
 
@@ -3993,6 +4989,9 @@ msgid "Stretch images"
 msgstr ""
 
 msgid "Stretch only large images"
+msgstr ""
+
+msgid "StringToFile"
 msgstr ""
 
 msgid "Success"
@@ -4015,6 +5014,12 @@ msgid "Swap &Panels"
 msgstr "Поміняти панелі місцями"
 
 msgid "Swap Focus Between Panels"
+msgstr ""
+
+msgid "Swap focus between panels"
+msgstr ""
+
+msgid "Swap focus between panels (alias)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1179
@@ -4048,6 +5053,15 @@ msgstr "Синхронізація тек..."
 msgid "Sync dirs format:"
 msgstr ""
 
+msgid "Sync target dir with source"
+msgstr ""
+
+msgid "SyncDirList"
+msgstr ""
+
+msgid "SyncWithExternal"
+msgstr ""
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:309
 #: src/atbcmder/ui/sync_dirs_dlg.py:452
 msgid "Synchronize"
@@ -4065,6 +5079,9 @@ msgid "Synchronize Settings"
 msgstr ""
 
 msgid "Synchronize Slave Directory"
+msgstr ""
+
+msgid "Synchronize directories"
 msgstr ""
 
 msgid "Synchronize with External Tool"
@@ -4101,12 +5118,27 @@ msgstr ""
 msgid "Tab width:"
 msgstr "Ширина табуляції:"
 
+msgid "TabsList"
+msgstr ""
+
+msgid "TabsPopup"
+msgstr ""
+
 msgid "Tag"
+msgstr ""
+
+msgid "Tag Expand"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
 msgstr "Ціль &= Джерелу"
+
+msgid "Target = source directory"
+msgstr ""
+
+msgid "Terminal configuration"
+msgstr ""
 
 msgid "Terminal:"
 msgstr ""
@@ -4171,6 +5203,9 @@ msgstr ""
 msgid "Thumbnails View Mode"
 msgstr ""
 
+msgid "Thumbnails view"
+msgstr ""
+
 msgid "Timeouts"
 msgstr ""
 
@@ -4212,13 +5247,70 @@ msgstr ""
 msgid "Toggle System Files"
 msgstr ""
 
+msgid "Toggle between panels"
+msgstr ""
+
 #: src/atbcmder/ui/quick_search_overlay.py:39
 msgid "Toggle between search or filter"
 msgstr "Перемикання між режимами пошуку або фільтра"
 
+msgid "Toggle buttons"
+msgstr ""
+
+msgid "Toggle case-sensitive sort"
+msgstr ""
+
+msgid "Toggle command line"
+msgstr ""
+
+msgid "Toggle directory tree"
+msgstr ""
+
+msgid "Toggle drive buttons"
+msgstr ""
+
+msgid "Toggle full screen"
+msgstr ""
+
+msgid "Toggle hidden files"
+msgstr ""
+
+msgid "Toggle mark all"
+msgstr ""
+
+msgid "Toggle menu bar"
+msgstr ""
+
+msgid "Toggle quick filter panel"
+msgstr ""
+
+msgid "Toggle status bar"
+msgstr ""
+
+msgid "Toggle system files"
+msgstr ""
+
+msgid "Toggle tabs bar"
+msgstr ""
+
+msgid "ToggleHidden"
+msgstr ""
+
+msgid "ToggleShowHide"
+msgstr ""
+
+msgid "ToolBar"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
 msgstr "Панель інструментів"
+
+msgid "Toolbar customization"
+msgstr ""
+
+msgid "ToolbarRestoreDefault"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -4239,6 +5331,9 @@ msgid "Transfer Left"
 msgstr ""
 
 msgid "Transfer Right"
+msgstr ""
+
+msgid "Translate"
 msgstr ""
 
 msgid "Translate Application"
@@ -4266,16 +5361,31 @@ msgstr "Меню дерева папок"
 msgid "Tree View Mode"
 msgstr ""
 
+msgid "Tree view"
+msgstr ""
+
 msgid "Tree view menu color configuration is not yet available."
 msgstr "Налаштування кольору меню дерева папок ще не доступне."
 
 msgid "Tree view menu configuration is not yet available."
 msgstr "Налаштування меню дерева папок ще не доступне."
 
+msgid "TreeList refresh"
+msgstr ""
+
+msgid "Two drives view"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr "Тип"
+
+msgid "UI SetFont"
+msgstr ""
+
+msgid "UI SetFont defaults"
+msgstr ""
 
 msgid "UPPERCASE"
 msgstr ""
@@ -4284,6 +5394,9 @@ msgid "Undo Last Action"
 msgstr ""
 
 msgid "Undo Last Selection"
+msgstr ""
+
+msgid "UndoSelection"
 msgstr ""
 
 msgid "Unknown"
@@ -4301,6 +5414,24 @@ msgstr ""
 msgid "Unmark Current Extension"
 msgstr ""
 
+msgid "Unmark all files"
+msgstr ""
+
+msgid "Unmark all with same extension"
+msgstr ""
+
+msgid "Unmark all with same name"
+msgstr ""
+
+msgid "Unmark group"
+msgstr ""
+
+msgid "Unmark group by pattern"
+msgstr ""
+
+msgid "UnmarkEverything"
+msgstr ""
+
 msgid "Unsaved Changes"
 msgstr ""
 
@@ -4314,6 +5445,9 @@ msgid "Updated files position:"
 msgstr ""
 
 msgid "Upload Files"
+msgstr ""
+
+msgid "UploadFiles"
 msgstr ""
 
 msgid "Use Regular Expressions (Regex)"
@@ -4353,6 +5487,9 @@ msgid "Verify after copy"
 msgstr ""
 
 msgid "Verify algorithm:"
+msgstr ""
+
+msgid "Verify checksum"
 msgstr ""
 
 msgid "Version: 1.0.0 (Beta)"
@@ -4399,13 +5536,28 @@ msgstr ""
 msgid "View Runtime Properties"
 msgstr ""
 
+msgid "View as archive"
+msgstr ""
+
+msgid "View file"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Переглянути вміст звіту"
 
+msgid "ViewAllImages"
+msgstr ""
+
+msgid "ViewFileDetails"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
 msgstr "Переглядач"
+
+msgid "Viewer configuration"
+msgstr ""
 
 msgid "Virtual Filesystems"
 msgstr "Віртуальні файлові системи (VFS)"
@@ -4416,22 +5568,40 @@ msgstr ""
 msgid "Visit Homepage"
 msgstr ""
 
+msgid "Visit homepage"
+msgstr ""
+
 msgid "WCX Plugin Configuration"
 msgstr ""
 
 msgid "WCX config view mode:"
 msgstr ""
 
+msgid "WCX plugin config"
+msgstr ""
+
 msgid "WDX Plugin Configuration"
+msgstr ""
+
+msgid "WDX plugin config"
 msgstr ""
 
 msgid "WFX Plugin Configuration"
 msgstr ""
 
+msgid "WFX plugin config"
+msgstr ""
+
 msgid "WLX Plugin Configuration"
 msgstr ""
 
+msgid "WLX plugin config"
+msgstr ""
+
 msgid "Wait time before open:"
+msgstr ""
+
+msgid "Wave"
 msgstr ""
 
 msgid "WebDAV VFS"
@@ -4513,6 +5683,15 @@ msgid "Zoom In"
 msgstr ""
 
 msgid "Zoom Out"
+msgstr ""
+
+msgid "ZoomIn"
+msgstr ""
+
+msgid "ZoomOut"
+msgstr ""
+
+msgid "ZoomReset"
 msgstr ""
 
 msgid "[E]=Extension, [C]=Counter"

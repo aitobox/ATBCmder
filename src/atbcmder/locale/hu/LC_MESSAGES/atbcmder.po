@@ -216,6 +216,9 @@ msgstr "API kulcs:"
 msgid "ATBCmder"
 msgstr "ATBCmder"
 
+msgid "About"
+msgstr ""
+
 msgid "About ATBCmder"
 msgstr "Névjegy: ATBCmder"
 
@@ -293,6 +296,12 @@ msgstr "Hozzáadás az 1. várólistához"
 msgid "Add a new connection"
 msgstr "Új kapcsolat hozzáadása"
 
+msgid "Add current dir to hotlist"
+msgstr "Jelenlegi könyvtár hozzáadása a kedvencekhez"
+
+msgid "Add path to command line"
+msgstr ""
+
 msgid "Add target panel to hotlist entries"
 msgstr "Célpanel hozzáadása a kedvencekhez"
 
@@ -316,6 +325,9 @@ msgstr ""
 msgid "All search dialogs closed"
 msgstr "Minden keresési párbeszédpanel bezárva"
 
+msgid "AllFileOperations"
+msgstr ""
+
 msgid "Always show tab bar"
 msgstr ""
 
@@ -334,6 +346,12 @@ msgid "Apply File Attributes"
 msgstr ""
 
 msgid "Apply File Command"
+msgstr ""
+
+msgid "Apply shell command to file"
+msgstr ""
+
+msgid "ApplyFileAttr"
 msgstr ""
 
 msgid "Archive Format:"
@@ -435,7 +453,13 @@ msgstr "Háttérműveletek(&O)..."
 msgid "Background Operations"
 msgstr "Háttérműveletek"
 
+msgid "Backup"
+msgstr ""
+
 msgid "Backup Files"
+msgstr ""
+
+msgid "BackupRestore"
 msgstr ""
 
 msgid "Bar Files (*.bar);;All Files (*)"
@@ -446,6 +470,9 @@ msgstr "Sáv mérete:"
 
 msgid "Beginning (name must start with first typed character)"
 msgstr "Kezdet (a névnek az első beírt karakterrel kell kezdődnie)"
+
+msgid "Benchmark"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
@@ -465,11 +492,17 @@ msgstr ""
 msgid "Brief view"
 msgstr "Rövid nézet"
 
+msgid "Browse network shares"
+msgstr "Hálózati megosztások böngészése"
+
 msgid "Buffer size (bytes):"
 msgstr "Puffer mérete (bájt):"
 
 msgid "Building Flat View..."
 msgstr "Sík nézet felépítése..."
+
+msgid "Buttons bar configuration"
+msgstr "Gombsor beállítása"
 
 msgid "By archive format"
 msgstr ""
@@ -498,6 +531,9 @@ msgstr ""
 
 msgid "Calculate Space"
 msgstr ""
+
+msgid "Calculate checksum"
+msgstr "Ellenőrző összeg számítása"
 
 msgid "Calculate space"
 msgstr ""
@@ -537,6 +573,15 @@ msgstr ""
 
 msgid "Cancel Task"
 msgstr "Feladat megszakítása"
+
+msgid "CancelCopy"
+msgstr ""
+
+msgid "CancelFileOperation"
+msgstr ""
+
+msgid "CancelFileSearch"
+msgstr ""
 
 msgid "Cancelled."
 msgstr ""
@@ -587,6 +632,24 @@ msgstr ""
 msgid "Change Panel Root Directory"
 msgstr ""
 
+msgid "Change directory"
+msgstr ""
+
+msgid "Change to home directory"
+msgstr "Váltás a saját könyvtárba"
+
+msgid "Change to parent"
+msgstr "Váltás a szülőkönyvtárba"
+
+msgid "Change to root"
+msgstr "Váltás a gyökérkönyvtárba"
+
+msgid "ChangeFileAttr"
+msgstr ""
+
+msgid "ChangePanelRoot"
+msgstr ""
+
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr ""
 
@@ -599,8 +662,17 @@ msgstr ""
 msgid "Check for Updates Options"
 msgstr ""
 
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+msgid "Check for updates dialog"
+msgstr ""
+
 msgid "Check free space"
 msgstr "Szabad hely ellenőrzése"
+
+msgid "CheckForNewVersion"
+msgstr ""
 
 msgid "Checksum Calculator"
 msgstr "Ellenőrző összeg számító"
@@ -632,6 +704,9 @@ msgstr ""
 msgid "Clear Shortcuts"
 msgstr "Gyorsbillentyűk törlése"
 
+msgid "Clear all marks"
+msgstr "Összes kijelölés törlése"
+
 msgid "Clear filter"
 msgstr ""
 
@@ -639,6 +714,9 @@ msgid "Clear grouping"
 msgstr ""
 
 msgid "Client Parameters"
+msgstr ""
+
+msgid "ClientParameters"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
@@ -670,12 +748,30 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Close all tabs"
+msgstr "Összes fül bezárása"
+
 #: src/atbcmder/ui/quick_search_overlay.py:59
 msgid "Close filter panel"
 msgstr "Szűrőpanel bezárása"
 
+msgid "Close other tabs"
+msgstr "Többi fül bezárása"
+
+msgid "Close tab"
+msgstr "Fül bezárása"
+
 msgid "Close tab on double-click"
 msgstr "Fül bezárása dupla kattintással"
+
+msgid "CloseWindow"
+msgstr ""
+
+msgid "CmdLineInPath"
+msgstr ""
+
+msgid "Colors configuration"
+msgstr "Színek beállítása"
 
 msgid "Column Widths"
 msgstr "Ozlopszélességek"
@@ -686,12 +782,18 @@ msgstr "Oszlop automatikus illesztési mód:"
 msgid "Columns View Mode"
 msgstr ""
 
+msgid "Columns view"
+msgstr "Oszlopnézet"
+
 #: src/atbcmder/ui/main_window.py:805
 msgid "Com&bine Files..."
 msgstr "Fájlok &összefésülése..."
 
 msgid "Combine Files"
 msgstr ""
+
+msgid "Combine split files"
+msgstr "Darabolt fájlok egyesítése"
 
 msgid "Combining files..."
 msgstr "Fájlok egyesítése..."
@@ -756,11 +858,23 @@ msgstr "Összehasonlítás &tartalom alapján"
 msgid "Compare by content"
 msgstr "Összehasonlítás tartalom szerint"
 
+msgid "Compare directories"
+msgstr ""
+
+msgid "Compare files"
+msgstr ""
+
 msgid "Compare subdirectories"
 msgstr "Alkonyvtárak összehasonlítása"
 
 msgid "Compare — %s ↔ %s"
 msgstr "Összehasonlítás — %s ↔ %s"
+
+msgid "CompareFileEntries"
+msgstr ""
+
+msgid "CompareFiles"
+msgstr ""
 
 msgid "Comparing: %s"
 msgstr "Összehasonlítás: %s"
@@ -783,6 +897,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "Beállítások"
+
+msgid "Configuration / options"
+msgstr "Beállítások / opciók"
 
 msgid "Configuration exported to {0}"
 msgstr "Konfiguráció exportálva ide: {0}"
@@ -951,6 +1068,9 @@ msgstr "Konfliktusfeloldás"
 msgid "Connect"
 msgstr "Kapcsolódás"
 
+msgid "Connect to FTP"
+msgstr "Kapcsolódás FTP-hez"
+
 msgid "Connect to FTP Server"
 msgstr ""
 
@@ -969,8 +1089,14 @@ msgstr ""
 msgid "Connect to Samba Share"
 msgstr ""
 
+msgid "Connect to Samba share"
+msgstr "Kapcsolódás Samba megosztáshoz"
+
 msgid "Connect to WebDAV"
 msgstr "Kapcsolódás WebDAV-hoz"
+
+msgid "Connect via SFTP"
+msgstr "Kapcsolódás SFTP-n keresztül"
 
 msgid "Connection '%s' saved."
 msgstr "A(z) '%s' kapcsolat mentve."
@@ -1088,6 +1214,24 @@ msgstr "Dátum/idő másolása"
 msgid "Copy file(s)"
 msgstr "Fájl(ok) másolása"
 
+msgid "Copy filename to clipboard"
+msgstr "Fájlnév másolása a vágólapra"
+
+msgid "Copy full file path to clipboard"
+msgstr "Teljes fájlútvonal másolása a vágólapra"
+
+msgid "Copy full names to clipboard"
+msgstr "Teljes nevek másolása a vágólapra"
+
+msgid "Copy full path to clipboard"
+msgstr "Teljes útvonal másolása a vágólapra"
+
+msgid "Copy marked names"
+msgstr "Kijelöltek másolása a vágólapra"
+
+msgid "Copy names to clipboard"
+msgstr "Nevek másolása a vágólapra"
+
 msgid "Copy ownership"
 msgstr "Tulajdonos másolása"
 
@@ -1097,17 +1241,50 @@ msgstr "Másolja a kijelölt %d fájlt?"
 msgid "Copy selected %s?"
 msgstr "Másolja a kijelölt %s-t?"
 
+msgid "Copy selected files"
+msgstr "Kijelölt fájlok másolása"
+
+msgid "Copy tab to other panel"
+msgstr "Lap másolása a másik panelre"
+
 msgid "Copy to Left"
 msgstr "Másolás balra"
 
 msgid "Copy to Right"
 msgstr "Másolás jobbra"
 
+msgid "Copy without confirmation"
+msgstr "Másolás megerősítés nélkül"
+
 msgid "Copy/Move Buffer Size:"
 msgstr "Másolási/Áthelyezési puffer mérete:"
 
 msgid "Copy/Move/Create link/symlink"
 msgstr "Másolás/Áthelyezés/Link/Szimlink létrehozása"
+
+msgid "CopyByPanel 1"
+msgstr ""
+
+msgid "CopyByPanel 2"
+msgstr ""
+
+msgid "CopyDetails"
+msgstr ""
+
+msgid "CopyDialog"
+msgstr ""
+
+msgid "CopyNames"
+msgstr ""
+
+msgid "CopyProgressCancel"
+msgstr ""
+
+msgid "CopyRightPanel"
+msgstr ""
+
+msgid "CopyToClipboard"
+msgstr ""
 
 msgid "Correct links"
 msgstr "Linkek javítása"
@@ -1162,6 +1339,18 @@ msgstr ""
 msgid "Create archive file:"
 msgstr "Archívum létrehozása:"
 
+msgid "Create directory"
+msgstr "Könyvtár létrehozása"
+
+msgid "Create file link"
+msgstr ""
+
+msgid "Create hard link"
+msgstr ""
+
+msgid "Create symbolic link"
+msgstr ""
+
 msgid "Create/Delete directories"
 msgstr "Könyvtárak létrehozása/törlése"
 
@@ -1177,6 +1366,9 @@ msgstr "Egyéni méret..."
 msgid "Custom Size:"
 msgstr "Egyéni méret:"
 
+msgid "Custom columns configuration"
+msgstr "Egyéni oszlopok beállítása"
+
 #: src/atbcmder/ui/main_window.py:1441
 msgid "Cut"
 msgstr "Kivágás"
@@ -1187,10 +1379,19 @@ msgstr ""
 msgid "Cut Selection"
 msgstr ""
 
+msgid "CutToClipboard"
+msgstr ""
+
 msgid "DSX Plugin Configuration"
 msgstr ""
 
 msgid "DSX Plugin Options"
+msgstr ""
+
+msgid "DSX plugin config"
+msgstr ""
+
+msgid "DSX plugin options"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1484
@@ -1200,6 +1401,9 @@ msgstr "Dátum"
 
 msgid "Date/Time Format"
 msgstr "Dátum/idő formátum"
+
+msgid "Debug"
+msgstr ""
 
 msgid "Debug Mode"
 msgstr ""
@@ -1251,9 +1455,18 @@ msgstr "Törlés jobbról"
 msgid "Delete selected connection"
 msgstr "Kijelölt kapcsolat törlése"
 
+msgid "Delete selected files"
+msgstr "Kijelölt fájlok törlése"
+
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "Törlés..."
+
+msgid "DeleteFullFilesList"
+msgstr ""
+
+msgid "DeleteSelectedFilesList"
+msgstr ""
 
 msgid "Describe files to find..."
 msgstr "Írja le a keresendő fájlokat..."
@@ -1340,8 +1553,47 @@ msgstr "Könyvtár gyorslista"
 msgid "Directory Hotlist (reorder by drag & drop)"
 msgstr "Könyvtár gyorslista (átrendezés fogd és vidd módszerrel)"
 
+msgid "Directory hotlist configuration"
+msgstr "Könyvtár kedvencek konfigurációja"
+
+msgid "DirectoryHotlist"
+msgstr ""
+
+msgid "DirectoryHotlistAdd"
+msgstr ""
+
+msgid "DirectoryHotlistConfigure"
+msgstr ""
+
+msgid "DirectoryHotlistExpandAll"
+msgstr ""
+
+msgid "DirectoryHotlistInsert"
+msgstr ""
+
+msgid "DirectoryHotlistRefresh"
+msgstr ""
+
+msgid "DirectoryHotlistSortBy"
+msgstr ""
+
 msgid "Disconnect"
 msgstr "Szétkapcsolás"
+
+msgid "Disconnect FTP"
+msgstr "FTP kapcsolat bontása"
+
+msgid "Disconnect Google Drive"
+msgstr "Google Drive kapcsolat bontása"
+
+msgid "Disconnect SFTP"
+msgstr "SFTP kapcsolat bontása"
+
+msgid "Disconnect Samba"
+msgstr "Samba kapcsolat bontása"
+
+msgid "Disconnect WebDAV"
+msgstr "WebDAV kapcsolat bontása"
 
 msgid "Disconnect from FTP Server"
 msgstr ""
@@ -1367,7 +1619,13 @@ msgstr ""
 msgid "Disk Operation"
 msgstr ""
 
+msgid "Disk benchmark"
+msgstr "Lemez sebességteszt"
+
 msgid "Disk images"
+msgstr ""
+
+msgid "DiskOperation"
 msgstr ""
 
 msgid "Do Any Cm Command"
@@ -1385,6 +1643,9 @@ msgstr "Dupla kattintás akció:"
 msgid "Download Files"
 msgstr ""
 
+msgid "DownloadFiles"
+msgstr ""
+
 msgid "Drop readonly flag"
 msgstr "Csak olvasható jelző eltávolítása"
 
@@ -1396,6 +1657,9 @@ msgstr ""
 
 msgid "Duplicate selected connection"
 msgstr "Kijelölt kapcsolat duplikálása"
+
+msgid "Duplicatetab"
+msgstr ""
 
 msgid "ETA: %s"
 msgstr "Várható idő: %s"
@@ -1444,17 +1708,53 @@ msgstr ""
 msgid "Edit as Plain Text"
 msgstr ""
 
+msgid "Edit file"
+msgstr "Fájl szerkesztése"
+
+msgid "Edit script"
+msgstr ""
+
 msgid "Edit..."
 msgstr "Szerkesztés..."
+
+msgid "EditCopy"
+msgstr ""
+
+msgid "EditCut"
+msgstr ""
+
+msgid "EditNew"
+msgstr ""
+
+msgid "EditPaste"
+msgstr ""
+
+msgid "EditPlainText"
+msgstr ""
+
+msgid "EditRedo"
+msgstr ""
+
+msgid "EditUndo"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_editor.py:16
 msgid "Editor"
 msgstr "Szerkesztő"
 
+msgid "Editor configuration"
+msgstr "Szerkesztő beállítása"
+
+msgid "Eject"
+msgstr ""
+
 msgid "Eject Disk"
 msgstr ""
 
 msgid "Eject Media"
+msgstr ""
+
+msgid "EjectDisk"
 msgstr ""
 
 msgid "Enable AI fallback"
@@ -1477,6 +1777,15 @@ msgstr "Parancssablonok engedélyezése"
 
 msgid "Enable size-based log rotation"
 msgstr "Méretalapú naplóforgatás engedélyezése"
+
+msgid "EnableMaximizeWindow"
+msgstr ""
+
+msgid "EnableMinimizeWindow"
+msgstr ""
+
+msgid "EnableRestoreWindow"
+msgstr ""
 
 msgid "Enabled"
 msgstr ""
@@ -1550,6 +1859,9 @@ msgstr "Pontos név egyezés"
 msgid "Exchange Panels"
 msgstr ""
 
+msgid "Exchange left/right panels"
+msgstr "Bal/jobb panel cseréje"
+
 msgid "Exclude empty directories"
 msgstr "Üres könyvtárak kizárása"
 
@@ -1571,6 +1883,12 @@ msgstr ""
 msgid "Execute Shell Command"
 msgstr ""
 
+msgid "Execute shell command"
+msgstr ""
+
+msgid "ExecuteDOSCommand"
+msgstr ""
+
 msgid "Executed"
 msgstr "Végrehajtva"
 
@@ -1588,6 +1906,12 @@ msgstr ""
 msgid "Exit Viewer"
 msgstr ""
 
+msgid "Exit application"
+msgstr "Kilépés az alkalmazásból"
+
+msgid "ExitGracefully"
+msgstr ""
+
 msgid "Expand All Directories"
 msgstr ""
 
@@ -1597,8 +1921,14 @@ msgstr ""
 msgid "Expand Tag"
 msgstr ""
 
+msgid "ExpandAll"
+msgstr ""
+
 msgid "Export Configuration"
 msgstr "Konfiguráció exportálása"
+
+msgid "Export configuration to file"
+msgstr ""
 
 #: src/atbcmder/core/fs_model.py:65
 msgid "Ext"
@@ -1633,12 +1963,18 @@ msgstr ""
 msgid "Extract Files from Archive"
 msgstr ""
 
+msgid "Extract files from archive"
+msgstr "Fájlok kibontása az archívumból"
+
 #: src/atbcmder/ui/main_window.py:1413
 msgid "Extract here..."
 msgstr "Kibontás ide..."
 
 msgid "Extract to directory:"
 msgstr "Kibontás könyvtárba:"
+
+msgid "ExtractFilesFromArchive"
+msgstr ""
 
 msgid "Extracting archive..."
 msgstr "Archívum kibontása..."
@@ -1694,6 +2030,9 @@ msgstr ""
 msgid "Favorite Tabs"
 msgstr "Kedvenc lapok"
 
+msgid "Favorites configuration"
+msgstr "Kedvencek konfigurációja"
+
 #: src/atbcmder/ui/main_window.py:706
 #: src/atbcmder/ui/main_window.py:1508
 msgid "File"
@@ -1744,12 +2083,21 @@ msgstr "Fájlnézetek"
 msgid "File already exists: %s"
 msgstr "A fájl már létezik: %s"
 
+msgid "File association"
+msgstr ""
+
+msgid "File associations"
+msgstr ""
+
 msgid "File names pattern:"
 msgstr "Fájlnevek mintája:"
 
 #: src/atbcmder/ui/options/page_log.py:146
 msgid "File operation log file"
 msgstr "Fájlműveletek naplófájlja"
+
+msgid "File operations settings"
+msgstr "Fájlműveletek beállításai"
 
 msgid "File size:"
 msgstr "Fájlméret:"
@@ -1758,8 +2106,17 @@ msgstr "Fájlméret:"
 msgid "File system plugins"
 msgstr "Fájlrendszer bővítmények"
 
+msgid "FileAssoc"
+msgstr ""
+
+msgid "FileInfo"
+msgstr ""
+
 msgid "Filename style:"
 msgstr "Fájlnév stílus:"
+
+msgid "FilenameList"
+msgstr ""
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -1808,6 +2165,21 @@ msgstr "Parancsok szűrése..."
 msgid "Filter icons by name…"
 msgstr "Ikonok szűrése név alapján..."
 
+msgid "FilterByDate"
+msgstr ""
+
+msgid "FilterByExt"
+msgstr ""
+
+msgid "FilterByName"
+msgstr ""
+
+msgid "FilterByPattern"
+msgstr ""
+
+msgid "FilterClear"
+msgstr ""
+
 msgid "Find"
 msgstr ""
 
@@ -1849,6 +2221,9 @@ msgstr "Szó keresése a kurzornál"
 msgid "Find:"
 msgstr "Keresés:"
 
+msgid "FindDupes"
+msgstr ""
+
 msgid "First"
 msgstr ""
 
@@ -1879,6 +2254,9 @@ msgstr ""
 msgid "Flat buttons"
 msgstr "Lapos gombok"
 
+msgid "Flat view"
+msgstr ""
+
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
@@ -1890,7 +2268,13 @@ msgstr ""
 msgid "Focus Tree View"
 msgstr ""
 
+msgid "Focus command line"
+msgstr ""
+
 msgid "Focus on Safest Item"
+msgstr ""
+
+msgid "Focus on safest"
 msgstr ""
 
 msgid "Folder"
@@ -1924,6 +2308,9 @@ msgstr "Betűtípus:"
 msgid "Fonts"
 msgstr "Betűtípusok"
 
+msgid "Fonts configuration"
+msgstr "Betűtípusok beállítása"
+
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
@@ -1948,6 +2335,9 @@ msgid "Fully expand hotlist tree on open"
 msgstr "Kedvencek fa teljes kibontása megnyitáskor"
 
 msgid "GUI Settings"
+msgstr ""
+
+msgid "GUISettings"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:137
@@ -2028,11 +2418,47 @@ msgstr ""
 msgid "Go to Root Directory"
 msgstr ""
 
+msgid "Go to first file"
+msgstr "Ugrás az első fájlra"
+
+msgid "Go to home directory"
+msgstr ""
+
+msgid "Go to last file"
+msgstr "Ugrás az utolsó fájlra"
+
+msgid "Go to next drive"
+msgstr "Ugrás a következő meghajtóra"
+
+msgid "Go to next file"
+msgstr "Ugrás a következő fájlra"
+
+msgid "Go to parent directory"
+msgstr ""
+
+msgid "Go to previous drive"
+msgstr "Ugrás az előző meghajtóra"
+
+msgid "Go to previous file"
+msgstr "Ugrás az előző fájlra"
+
+msgid "Go to root directory"
+msgstr ""
+
+msgid "GotoNextFile"
+msgstr ""
+
+msgid "GotoPrevFile"
+msgstr ""
+
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Group"
 msgstr "Csoport"
+
+msgid "GroupRename"
+msgstr ""
 
 msgid "Grouping applied"
 msgstr "Csoportosítás alkalmazva"
@@ -2064,6 +2490,9 @@ msgstr ""
 msgid "Help Index"
 msgstr ""
 
+msgid "Help contents"
+msgstr "Súgó tartalma"
+
 msgid "Help index"
 msgstr "Súgó index"
 
@@ -2079,6 +2508,12 @@ msgstr "Szűrőpanel elrejtése, ha nincs fókuszban"
 msgid "Hide matching items"
 msgstr ""
 
+msgid "History next"
+msgstr ""
+
+msgid "History prev"
+msgstr ""
+
 msgid "Horizontal File Panels"
 msgstr ""
 
@@ -2091,9 +2526,15 @@ msgstr "Host:"
 msgid "Hotkey Context:"
 msgstr "Gyorsbillentyű kontextus:"
 
+msgid "Hotkey configuration"
+msgstr "Gyorsbillentyűk beállítása"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
 msgstr "Gyorsbillentyűk"
+
+msgid "ICoConfig"
+msgstr ""
 
 msgid "Icon Configuration"
 msgstr ""
@@ -2103,6 +2544,9 @@ msgstr "Ikon mérete:"
 
 msgid "Icon:"
 msgstr "Ikon:"
+
+msgid "Icons configuration"
+msgstr "Ikonok beállítása"
 
 msgid "Ignore &blank lines"
 msgstr "Üres sorok figyelmen kívül hagyása (&B)"
@@ -2131,6 +2575,9 @@ msgstr ""
 msgid "Import Configuration"
 msgstr "Konfiguráció importálása"
 
+msgid "Import configuration from file"
+msgstr ""
+
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
@@ -2139,6 +2586,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Dátum felvétele a naplófájl nevébe"
+
+msgid "Index"
+msgstr ""
 
 msgid "Initializing..."
 msgstr "Inicializálás..."
@@ -2155,13 +2605,25 @@ msgstr ""
 msgid "Insert into Directory Hotlist"
 msgstr ""
 
+msgid "InsertFileEntry"
+msgstr ""
+
 msgid "Inspired by ATBCmder / Total Commander."
 msgstr "Az ATBCmder / Total Commander ihlette."
+
+msgid "Install"
+msgstr ""
 
 msgid "Install Application/Plugin"
 msgstr ""
 
 msgid "Install DSX Plugin"
+msgstr ""
+
+msgid "Install DSX plugin"
+msgstr ""
+
+msgid "InstallDSXPlugin"
 msgstr ""
 
 msgid "Internal Editor"
@@ -2172,6 +2634,9 @@ msgstr ""
 
 msgid "Internal command"
 msgstr "Belső parancs"
+
+msgid "InternalViewer"
+msgstr ""
 
 msgid "Invert Selection"
 msgstr "Kijelölés megfordítása"
@@ -2203,6 +2668,12 @@ msgstr "Billentyűparancsok"
 msgid "Keyboard Shortcuts Help"
 msgstr ""
 
+msgid "Keyboard reference"
+msgstr ""
+
+msgid "Keyboard shortcuts help"
+msgstr "Billentyűparancsok súgója"
+
 msgid "Label:"
 msgstr "Címke:"
 
@@ -2210,6 +2681,9 @@ msgstr "Címke:"
 #: src/atbcmder/ui/options/page_language.py:14
 msgid "Language"
 msgstr "Nyelv"
+
+msgid "Language selection"
+msgstr "Nyelv kiválasztása"
 
 msgid "Language:"
 msgstr "Nyelv:"
@@ -2232,6 +2706,9 @@ msgstr ""
 msgid "Last access"
 msgstr ""
 
+msgid "Layout configuration"
+msgstr "Elrendezés konfigurációja"
+
 msgid "Left Directory: <b>%s</b>"
 msgstr "Bal könyvtár: <b>%s</b>"
 
@@ -2252,6 +2729,9 @@ msgstr "Bal: %d sor  |  Jobb: %d sor  |  %d különbség"
 
 msgid "List View Mode"
 msgstr ""
+
+msgid "List view"
+msgstr "Listanézet"
 
 msgid "Load Favorite Tabs"
 msgstr "Kedvenc fülek betöltése"
@@ -2280,9 +2760,18 @@ msgstr "Fülek betöltése"
 msgid "Load Tabs from File"
 msgstr ""
 
+msgid "Load saved tab"
+msgstr "Mentett fül betöltése"
+
 #: src/atbcmder/ui/main_window.py:1200
 msgid "Load tabs from Favorite Tabs"
 msgstr "Lapok betöltése a Kedvenc lapokból"
+
+msgid "LoadSelectionFromFile"
+msgstr ""
+
+msgid "LoadTabs"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -2329,7 +2818,13 @@ msgstr "Sikeres műveletek naplózása"
 msgid "Log window cleared"
 msgstr "Naplóablak kiürítve"
 
+msgid "LogCmdLineParameters"
+msgstr ""
+
 msgid "Logging Setup"
+msgstr ""
+
+msgid "LoggingSetup"
 msgstr ""
 
 msgid "Long datetime format:"
@@ -2359,6 +2854,54 @@ msgstr ""
 msgid "Mark Unmark All"
 msgstr ""
 
+msgid "Mark all files"
+msgstr "Minden fájl kijelölése"
+
+msgid "Mark all with same extension"
+msgstr "Azonos kiterjesztésűek kijelölése"
+
+msgid "Mark all with same name"
+msgstr "Azonos nevűek kijelölése"
+
+msgid "Mark by attributes"
+msgstr "Kijelölés attribútumok szerint"
+
+msgid "Mark by content"
+msgstr "Kijelölés tartalom szerint"
+
+msgid "Mark by date"
+msgstr "Kijelölés dátum szerint"
+
+msgid "Mark by size"
+msgstr "Kijelölés méret szerint"
+
+msgid "Mark group"
+msgstr "Csoport kijelölése"
+
+msgid "Mark group by pattern"
+msgstr "Csoport kijelölése minta szerint"
+
+msgid "MarkEverything"
+msgstr ""
+
+msgid "MarkExtension check"
+msgstr ""
+
+msgid "MarkExtension uncheck"
+msgstr ""
+
+msgid "MarkMarkAll minus"
+msgstr ""
+
+msgid "MarkMarkAll plus"
+msgstr ""
+
+msgid "MarkMarkGroup"
+msgstr ""
+
+msgid "MarkUnMarkAll"
+msgstr ""
+
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
 msgstr "Elején egyező"
@@ -2379,6 +2922,12 @@ msgstr "Illeszkedés a fájlnév végére"
 msgid "Match in Selection"
 msgstr ""
 
+msgid "MatchInSelection"
+msgstr ""
+
+msgid "MatchPattern"
+msgstr ""
+
 msgid "Max size (0=unlimited):"
 msgstr "Max méret (0=korlátlan):"
 
@@ -2393,6 +2942,12 @@ msgstr ""
 
 msgid "Maximize Window"
 msgstr ""
+
+msgid "Maximize panel"
+msgstr "Panel maximalizálása"
+
+msgid "Maximize window"
+msgstr "Ablak maximalizálása"
 
 msgid "Maximum"
 msgstr "Maximum"
@@ -2429,6 +2984,9 @@ msgstr "Min méret:"
 msgid "Minimize Window"
 msgstr ""
 
+msgid "Minimize window"
+msgstr ""
+
 msgid "Mixed"
 msgstr ""
 
@@ -2448,6 +3006,9 @@ msgid "Modified within last:"
 msgstr "Módosítva az utóbbi időben:"
 
 msgid "Mouse Options"
+msgstr ""
+
+msgid "MouseOptions"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:723
@@ -2492,6 +3053,21 @@ msgstr "Áthelyezi a kijelölt %d fájlt?"
 msgid "Move selected %s?"
 msgstr "Áthelyezi a kijelölt %s-t?"
 
+msgid "Move selected files"
+msgstr "Kijelölt fájlok áthelyezése"
+
+msgid "Move tab to left"
+msgstr "Fül mozgatása balra"
+
+msgid "Move tab to other panel"
+msgstr "Fül áthelyezése a másik panelre"
+
+msgid "Move tab to right"
+msgstr "Fül mozgatása jobbra"
+
+msgid "Move without confirmation"
+msgstr "Áthelyezés megerősítés nélkül"
+
 #: src/atbcmder/ui/main_window.py:783
 msgid "Multi-&Rename Tool"
 msgstr "(Több)fájl átnevezése"
@@ -2506,6 +3082,9 @@ msgstr ""
 #: src/atbcmder/ui/multi_rename.py:311
 msgid "Multi-Rename Tool"
 msgstr "Többszörös átnevező eszköz"
+
+msgid "Multi-rename tool"
+msgstr "Csoportos átnevező eszköz"
 
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr "Saját szerver (opcionális — automatikusan generálva, ha üres)"
@@ -2527,6 +3106,9 @@ msgstr "Név:"
 msgid "Natural (numeric) sorting"
 msgstr "Természetes (numerikus) rendezés"
 
+msgid "Navigate up"
+msgstr "Ugrás feljebb"
+
 msgid "Navigation History"
 msgstr "Navigációs előzmények"
 
@@ -2542,6 +3124,12 @@ msgstr "Hálózati meghajtó leválasztása"
 
 msgid "Network VFS"
 msgstr "Hálózati VFS"
+
+msgid "Network connect (general)"
+msgstr "Hálózati kapcsolódás (általános)"
+
+msgid "Network disconnect (general)"
+msgstr "Hálózati kapcsolat bontása (általános)"
 
 msgid "Network disconnect is not yet implemented."
 msgstr "Hálózati leválasztás még nincs megvalósítva."
@@ -2576,6 +3164,15 @@ msgstr ""
 msgid "New files position:"
 msgstr "Új fájlok pozíciója:"
 
+msgid "New tab"
+msgstr "Új fül"
+
+msgid "New tab in left panel"
+msgstr ""
+
+msgid "New tab in right panel"
+msgstr ""
+
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:355
 msgid "Next"
@@ -2593,8 +3190,23 @@ msgstr "Következő oldal"
 msgid "Next in History"
 msgstr ""
 
+msgid "Next tab"
+msgstr "Következő fül"
+
+msgid "Next tab (Ctrl)"
+msgstr ""
+
 msgid "Next →"
 msgstr "Következő →"
+
+msgid "NextField"
+msgstr ""
+
+msgid "NextSelected"
+msgstr ""
+
+msgid "NextView"
+msgstr ""
 
 msgid "No Semantic Command history"
 msgstr "Nincs szemantikus parancselőzmény"
@@ -2634,14 +3246,23 @@ msgstr ""
 "Nem találhatók mentett fülkészletek. Használja előbb a Fülek > K"
 "edvenc fülek mentése menüpontot."
 
+msgid "No sorting"
+msgstr "Nincs rendezés"
+
 msgid "No track selected"
 msgstr "Nincs kiválasztott sáv"
+
+msgid "NoFilter"
+msgstr ""
 
 msgid "Normal (Deflated)"
 msgstr "Normál (Tömörített)"
 
 msgid "Not Available"
 msgstr "Nem elérhető"
+
+msgid "Numlock"
+msgstr ""
 
 msgid "OK"
 msgstr ""
@@ -2718,7 +3339,31 @@ msgstr "Eszköztár fájl megnyitása"
 msgid "Open With"
 msgstr "Társítás"
 
+msgid "Open drive"
+msgstr "Meghajtó megnyitása"
+
+msgid "Open file/folder"
+msgstr "Fájl/mappa megnyitása"
+
+msgid "Open in left panel"
+msgstr ""
+
+msgid "Open in right panel"
+msgstr ""
+
+msgid "Open path from history"
+msgstr "Útvonal megnyitása az előzményekből"
+
+msgid "Open tab"
+msgstr ""
+
+msgid "Open tab barrier"
+msgstr ""
+
 msgid "Open with Associated Application"
+msgstr ""
+
+msgid "Open with associated program"
 msgstr ""
 
 msgid "Operation"
@@ -2749,6 +3394,12 @@ msgstr "Műveletek és megerősítések"
 msgid "Operations Viewer"
 msgstr "Műveletfigyelő"
 
+msgid "OperationsConfig"
+msgstr ""
+
+msgid "OperationsPanel"
+msgstr ""
+
 msgid "Optional (ZIP only)"
 msgstr "Opcionális (csak ZIP)"
 
@@ -2760,6 +3411,39 @@ msgstr "Opcionális (csak ZIP)"
 #: src/atbcmder/ui/options/page_quicksearch.py:96
 msgid "Options"
 msgstr "Beállítások"
+
+msgid "OptionsDirectory SortCheck"
+msgstr ""
+
+msgid "OptionsFileHotlist"
+msgstr ""
+
+msgid "OptionsIgnoreList"
+msgstr ""
+
+msgid "OptionsLeftPanel"
+msgstr ""
+
+msgid "OptionsMisc"
+msgstr ""
+
+msgid "OptionsPanel"
+msgstr ""
+
+msgid "OptionsPreview"
+msgstr ""
+
+msgid "OptionsRightPanel"
+msgstr ""
+
+msgid "OptionsTabs"
+msgstr ""
+
+msgid "OptionsTree"
+msgstr ""
+
+msgid "OptionsView"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:75
 msgid "Other options"
@@ -2807,6 +3491,9 @@ msgstr "Fájlok becsomagolása"
 msgid "Pack Files into Archive"
 msgstr ""
 
+msgid "Pack files into archive"
+msgstr "Fájlok csomagolása archívumba"
+
 #: src/atbcmder/ui/main_window.py:1408
 msgid "Pack here..."
 msgstr "Csomagolás ide..."
@@ -2817,6 +3504,9 @@ msgstr "Becsomagolás/Kicsomagolás"
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
 msgstr "Csomagoló"
+
+msgid "Packer configuration"
+msgstr ""
 
 msgid "Packing files..."
 msgstr "Fájlok csomagolása..."
@@ -2864,6 +3554,9 @@ msgstr "Szünet"
 msgid "Pause Copy Operation"
 msgstr ""
 
+msgid "PauseCopy"
+msgstr ""
+
 msgid "Paused."
 msgstr "Felfüggesztve."
 
@@ -2886,6 +3579,9 @@ msgstr "Kérjük, előbb jelölje ki az átnevezendő fájlokat."
 msgid "Plugins"
 msgstr "Bővítmények"
 
+msgid "Plugins configuration"
+msgstr "Bővítmények konfigurációja"
+
 msgid "Port:"
 msgstr "Port:"
 
@@ -2900,6 +3596,12 @@ msgstr ""
 
 msgid "Prev"
 msgstr "Előző"
+
+msgid "PrevField"
+msgstr ""
+
+msgid "PrevView"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
@@ -2917,6 +3619,12 @@ msgstr "Előző oldal"
 msgid "Previous in History"
 msgstr ""
 
+msgid "Previous tab"
+msgstr "Előző fül"
+
+msgid "Previous tab (Ctrl)"
+msgstr ""
+
 msgid "Primary Shortcut"
 msgstr "Elsődleges gyorsbillentyű"
 
@@ -2924,6 +3632,9 @@ msgid "Primary Shortcut:"
 msgstr "Elsődleges gyorsbillentyű:"
 
 msgid "Print File"
+msgstr ""
+
+msgid "Printer"
 msgstr ""
 
 msgid "Priority"
@@ -2947,6 +3658,9 @@ msgstr "Tulajdonságok"
 
 msgid "Properties - %s"
 msgstr "Tulajdonságok - %s"
+
+msgid "Properties / attributes"
+msgstr "Tulajdonságok / attribútumok"
 
 msgid "Protocol:"
 msgstr "Protokoll:"
@@ -2972,6 +3686,9 @@ msgstr "3. Várólista"
 msgid "Quick Connect to FTP"
 msgstr ""
 
+msgid "Quick FTP connect"
+msgstr "Gyors FTP kapcsolódás"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Quick Filter"
 msgstr "Gyorsszűrő"
@@ -2995,6 +3712,30 @@ msgid "Quick Search: Check All"
 msgstr ""
 
 msgid "Quick Search: Uncheck All"
+msgstr ""
+
+msgid "Quick filter"
+msgstr ""
+
+msgid "Quick options"
+msgstr "Gyorsbeállítások"
+
+msgid "Quick search"
+msgstr ""
+
+msgid "Quick view (preview)"
+msgstr "Gyorsnézet (előnézet)"
+
+msgid "QuickFilter checkAll"
+msgstr ""
+
+msgid "QuickFilter uncheckAll"
+msgstr ""
+
+msgid "QuickSearch checkAll"
+msgstr ""
+
+msgid "QuickSearch uncheckAll"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1104
@@ -3045,6 +3786,15 @@ msgstr ""
 msgid "Refresh Without Clearing Selection"
 msgstr ""
 
+msgid "Refresh network connections"
+msgstr ""
+
+msgid "Refresh panel"
+msgstr "Panel frissítése"
+
+msgid "RefreshNoClear"
+msgstr ""
+
 msgid "Relative"
 msgstr ""
 
@@ -3071,6 +3821,9 @@ msgid "Remove"
 msgstr ""
 
 msgid "Remove Irrelevant Hotlist Entries"
+msgstr ""
+
+msgid "Remove irrelevant dir hotlist"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:739
@@ -3102,6 +3855,12 @@ msgstr "Átnevezési sablonok"
 
 msgid "Rename copied"
 msgstr "Másolt fájlok átnevezése"
+
+msgid "Rename selected file"
+msgstr "Kijelölt fájl átnevezése"
+
+msgid "RenameNoDialog"
+msgstr ""
 
 msgid "Repeat password when packing"
 msgstr "Jelszó megismétlése csomagoláskor"
@@ -3149,6 +3908,15 @@ msgstr ""
 msgid "Restore default sorting"
 msgstr ""
 
+msgid "Restore window"
+msgstr "Ablak visszaállítása"
+
+msgid "RestoreSelection"
+msgstr ""
+
+msgid "RestoreTabs"
+msgstr ""
+
 msgid "Resume"
 msgstr ""
 
@@ -3163,6 +3931,12 @@ msgid "Reverse Sort Order"
 msgstr ""
 
 msgid "Reverse Sorting Order"
+msgstr ""
+
+msgid "Reverse sort order"
+msgstr "Fordított rendezési sorrend"
+
+msgid "ReverseOrder"
 msgstr ""
 
 msgid "Right Directory: <b>%s</b>"
@@ -3185,13 +3959,22 @@ msgstr "Jobb oldali hiányzik"
 msgid "Run &Terminal"
 msgstr "&Terminál indítása"
 
+msgid "Run Lua script"
+msgstr ""
+
 msgid "Run Script"
+msgstr ""
+
+msgid "Run Terminal"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
 msgstr "Futtatás terminálban"
+
+msgid "Runtime properties"
+msgstr ""
 
 msgid "SMB VFS"
 msgstr "SMB VFS"
@@ -3262,11 +4045,29 @@ msgstr "Változtatások mentése erre a kapcsolatra"
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Aktuális lapok mentése új kedvenc lapokként"
 
+msgid "Save tab"
+msgstr "Fül mentése"
+
 msgid "Save these options as default"
 msgstr "Ezen beállítások mentése alapértelmezettként"
 
 msgid "Save to File"
 msgstr "Mentés fájlba"
+
+msgid "SaveCommandLine"
+msgstr ""
+
+msgid "SaveFilePosition"
+msgstr ""
+
+msgid "SaveSelection"
+msgstr ""
+
+msgid "SaveSelectionToFile"
+msgstr ""
+
+msgid "SaveTabs"
+msgstr ""
 
 msgid "Saved"
 msgstr "Mentve"
@@ -3284,6 +4085,9 @@ msgid "Scanning: %s"
 msgstr "Szkennelés: %s"
 
 msgid "Script Manager"
+msgstr ""
+
+msgid "Script manager"
 msgstr ""
 
 #: src/atbcmder/ui/viewer.py:103
@@ -3309,6 +4113,9 @@ msgstr "Keresés befejeződött. %d %s találat."
 msgid "Search for Files"
 msgstr ""
 
+msgid "Search for files"
+msgstr "Fájlok keresése"
+
 msgid "Search for text:"
 msgstr "Szöveg keresése:"
 
@@ -3328,6 +4135,9 @@ msgstr ""
 msgid "Search in directory:"
 msgstr "Keresés könyvtárban:"
 
+msgid "Search in files"
+msgstr "Keresés a fájlokban"
+
 msgid "Search results"
 msgstr ""
 
@@ -3339,6 +4149,12 @@ msgstr "Keresés..."
 
 msgid "Search:"
 msgstr "Keresés:"
+
+msgid "SearchInNext"
+msgstr ""
+
+msgid "SearchInPrev"
+msgstr ""
 
 msgid "Searching with Spotlight..."
 msgstr "Keresés Spotlight segítségével..."
@@ -3354,6 +4170,9 @@ msgstr ""
 
 msgid "Secure Delete (Wipe)..."
 msgstr "Biztonságos törlés (Megsemmisítés)..."
+
+msgid "Securely delete (wipe)"
+msgstr "Biztonságos törlés (megsemmisítés)"
 
 #: src/atbcmder/ui/main_window.py:838
 msgid "Select All"
@@ -3452,11 +4271,17 @@ msgstr "Futtatható fájl kiválasztása"
 msgid "Select log file"
 msgstr "Naplófájl kiválasztása"
 
+msgid "Select or deselect file"
+msgstr ""
+
 msgid "Select program"
 msgstr "Program kiválasztása"
 
 msgid "Select tab set:"
 msgstr "Fülkészlet kiválasztása:"
+
+msgid "SelectSave"
+msgstr ""
 
 msgid "Selected"
 msgstr "Kijelölt"
@@ -3498,6 +4323,9 @@ msgid "Semantic: %s"
 msgstr "Szemantika: %s"
 
 msgid "Send Selected via Email"
+msgstr ""
+
+msgid "SendByEmail"
 msgstr ""
 
 msgid "Sensitive"
@@ -3561,6 +4389,51 @@ msgstr ""
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr "Állítsa be az API-kulcsot, modellt és alap URL-t a beállításokban."
 
+msgid "Set current directory"
+msgstr ""
+
+msgid "Set file date/time"
+msgstr "Fájl dátumának/idejének beállítása"
+
+msgid "Set filename color"
+msgstr ""
+
+msgid "SetAllFileProperties"
+msgstr ""
+
+msgid "SetBookmarks"
+msgstr ""
+
+msgid "SetExportCommand"
+msgstr ""
+
+msgid "SetHomeDir"
+msgstr ""
+
+msgid "SetImportCommand"
+msgstr ""
+
+msgid "SetLocale"
+msgstr ""
+
+msgid "SetMarkSelection"
+msgstr ""
+
+msgid "SetNewDir"
+msgstr ""
+
+msgid "SetPath"
+msgstr ""
+
+msgid "SetPathFromHistory"
+msgstr ""
+
+msgid "SetPathFromPanel"
+msgstr ""
+
+msgid "SetRelativePath"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:80
 #: src/atbcmder/ui/checksum_dlg.py:257
 msgid "Settings"
@@ -3581,6 +4454,9 @@ msgstr "Foglalt tár&hely mutatása"
 
 msgid "Shortcut Conflict"
 msgstr "Billentyűparancs ütközés"
+
+msgid "ShortcutBar"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -3773,17 +4649,44 @@ msgstr "Feliratok megjelenítése"
 msgid "Show caret"
 msgstr "Kurzor mutatása"
 
+msgid "Show changelog"
+msgstr "Változások listája"
+
+msgid "Show directory history"
+msgstr "Könyvtár előzmények"
+
+msgid "Show directory hotlist"
+msgstr "Könyvtár kedvencek"
+
+msgid "Show drive list"
+msgstr "Meghajtólista"
+
 msgid "Show file and directory icons"
 msgstr "Fájl és könyvtár ikonok mutatása"
 
 msgid "Show hidden files and folders"
 msgstr "Rejtett fájlok és mappák mutatása"
 
+msgid "Show log window"
+msgstr "Naplóablak"
+
 msgid "Show only valid environment variables"
 msgstr "Csak érvényes környezeti változók mutatása"
 
+msgid "Show operations log"
+msgstr "Műveleti napló"
+
+msgid "Show options menu"
+msgstr ""
+
 msgid "Show path in hotlist popup"
 msgstr "Útvonal mutatása a kedvencek felugró ablakban"
+
+msgid "Show system info"
+msgstr "Rendszerinformációk"
+
+msgid "Show tab options"
+msgstr ""
 
 msgid "Show transparency"
 msgstr "Átlátszóság mutatása"
@@ -3793,6 +4696,78 @@ msgstr "Eszköztár megjelenítése/elrejtése(&T)"
 
 msgid "Show/Hide Semantic Command"
 msgstr "Szemantikus parancs megjelenítése/elrejtése"
+
+msgid "Show/Hide Toolbar"
+msgstr ""
+
+msgid "ShowCheckBoxes"
+msgstr ""
+
+msgid "ShowContextMenu"
+msgstr ""
+
+msgid "ShowCopyDialog"
+msgstr ""
+
+msgid "ShowCustomFieldsDialog"
+msgstr ""
+
+msgid "ShowDifferences"
+msgstr ""
+
+msgid "ShowExtendedByPattern"
+msgstr ""
+
+msgid "ShowExtendedView"
+msgstr ""
+
+msgid "ShowFilter"
+msgstr ""
+
+msgid "ShowFolderInfo"
+msgstr ""
+
+msgid "ShowHorizontalTab"
+msgstr ""
+
+msgid "ShowMessage"
+msgstr ""
+
+msgid "ShowMouseMessage"
+msgstr ""
+
+msgid "ShowMoveDialog"
+msgstr ""
+
+msgid "ShowNewTabDialog"
+msgstr ""
+
+msgid "ShowOptions"
+msgstr ""
+
+msgid "ShowPanel"
+msgstr ""
+
+msgid "ShowPath"
+msgstr ""
+
+msgid "ShowProgressBar"
+msgstr ""
+
+msgid "ShowRenameDialog"
+msgstr ""
+
+msgid "ShowString"
+msgstr ""
+
+msgid "ShowTabBar"
+msgstr ""
+
+msgid "ShowTreePanel"
+msgstr ""
+
+msgid "ShowVerticalTabs"
+msgstr ""
 
 msgid "Single Page"
 msgstr "Egyetlen oldal"
@@ -3875,6 +4850,12 @@ msgstr ""
 msgid "Sort by Size"
 msgstr ""
 
+msgid "Sort by attributes"
+msgstr "Rendezés attribútumok szerint"
+
+msgid "Sort by content"
+msgstr "Rendezés tartalom szerint"
+
 msgid "Sort by date"
 msgstr "Rendezés dátum szerint"
 
@@ -3889,6 +4870,12 @@ msgstr "Rendezés méret szerint"
 
 msgid "Sort descending"
 msgstr "Rendezés csökkenő sorrendben"
+
+msgid "SortBy"
+msgstr ""
+
+msgid "SortByByDefault"
+msgstr ""
 
 msgid "Sorted"
 msgstr ""
@@ -3929,7 +4916,13 @@ msgstr "Fájl darabolása"
 msgid "Split Settings"
 msgstr "Darabolás beállításai"
 
+msgid "Split file"
+msgstr "Fájl darabolása"
+
 msgid "Split to Files"
+msgstr ""
+
+msgid "SplitToFiles"
 msgstr ""
 
 msgid "Splitting file..."
@@ -3987,6 +4980,9 @@ msgstr ""
 msgid "Stop Copy Operation"
 msgstr ""
 
+msgid "StopCopy"
+msgstr ""
+
 msgid "Store"
 msgstr "Tárolás"
 
@@ -4001,6 +4997,9 @@ msgstr "Képek nyújtása"
 
 msgid "Stretch only large images"
 msgstr "Csak nagy képek nyújtása"
+
+msgid "StringToFile"
+msgstr ""
 
 msgid "Success"
 msgstr "Sikerült"
@@ -4022,6 +5021,12 @@ msgid "Swap &Panels"
 msgstr "Panelek &cseréje"
 
 msgid "Swap Focus Between Panels"
+msgstr ""
+
+msgid "Swap focus between panels"
+msgstr "Fókusz váltása a panelek között"
+
+msgid "Swap focus between panels (alias)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1179
@@ -4054,6 +5059,15 @@ msgstr "Könyvtárak szinkronizálása..."
 msgid "Sync dirs format:"
 msgstr "Könyvtárak szinkronizálási formátuma:"
 
+msgid "Sync target dir with source"
+msgstr "Célkönyvtár szinkronizálása a forrással"
+
+msgid "SyncDirList"
+msgstr ""
+
+msgid "SyncWithExternal"
+msgstr ""
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:309
 #: src/atbcmder/ui/sync_dirs_dlg.py:452
 msgid "Synchronize"
@@ -4071,6 +5085,9 @@ msgid "Synchronize Settings"
 msgstr "Beállítások szinkronizálása"
 
 msgid "Synchronize Slave Directory"
+msgstr ""
+
+msgid "Synchronize directories"
 msgstr ""
 
 msgid "Synchronize with External Tool"
@@ -4107,12 +5124,27 @@ msgstr "Fül mérete:"
 msgid "Tab width:"
 msgstr "Tabulátor szélessége:"
 
+msgid "TabsList"
+msgstr ""
+
+msgid "TabsPopup"
+msgstr ""
+
 msgid "Tag"
+msgstr ""
+
+msgid "Tag Expand"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
 msgstr "Cél &= Forrás"
+
+msgid "Target = source directory"
+msgstr "Cél = forráskönyvtár"
+
+msgid "Terminal configuration"
+msgstr "Terminál konfigurációja"
 
 msgid "Terminal:"
 msgstr "Terminál:"
@@ -4177,6 +5209,9 @@ msgstr ""
 msgid "Thumbnails View Mode"
 msgstr ""
 
+msgid "Thumbnails view"
+msgstr "Bélyegkép nézet"
+
 msgid "Timeouts"
 msgstr "Időtúllépések"
 
@@ -4218,13 +5253,70 @@ msgstr ""
 msgid "Toggle System Files"
 msgstr ""
 
+msgid "Toggle between panels"
+msgstr "Váltás a panelek között"
+
 #: src/atbcmder/ui/quick_search_overlay.py:39
 msgid "Toggle between search or filter"
 msgstr "Váltás keresés és szűrés között"
 
+msgid "Toggle buttons"
+msgstr "Gombok váltása"
+
+msgid "Toggle case-sensitive sort"
+msgstr "Kis-/nagybetűérzékeny rendezés váltása"
+
+msgid "Toggle command line"
+msgstr "Parancssor váltása"
+
+msgid "Toggle directory tree"
+msgstr "Könyvtárfa váltása"
+
+msgid "Toggle drive buttons"
+msgstr "Meghajtógombok váltása"
+
+msgid "Toggle full screen"
+msgstr "Teljes képernyő váltása"
+
+msgid "Toggle hidden files"
+msgstr "Rejtett fájlok váltása"
+
+msgid "Toggle mark all"
+msgstr "Kijelölés megfordítása"
+
+msgid "Toggle menu bar"
+msgstr "Menüsor váltása"
+
+msgid "Toggle quick filter panel"
+msgstr "Gyorsszűrő panel váltása"
+
+msgid "Toggle status bar"
+msgstr "Állapotsor váltása"
+
+msgid "Toggle system files"
+msgstr ""
+
+msgid "Toggle tabs bar"
+msgstr "Fülsor váltása"
+
+msgid "ToggleHidden"
+msgstr ""
+
+msgid "ToggleShowHide"
+msgstr ""
+
+msgid "ToolBar"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
 msgstr "Eszköztár"
+
+msgid "Toolbar customization"
+msgstr "Eszköztár testreszabása"
+
+msgid "ToolbarRestoreDefault"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -4245,6 +5337,9 @@ msgid "Transfer Left"
 msgstr ""
 
 msgid "Transfer Right"
+msgstr ""
+
+msgid "Translate"
 msgstr ""
 
 msgid "Translate Application"
@@ -4272,16 +5367,31 @@ msgstr "Fa nézet menük"
 msgid "Tree View Mode"
 msgstr ""
 
+msgid "Tree view"
+msgstr "Fa nézet"
+
 msgid "Tree view menu color configuration is not yet available."
 msgstr "A fa nézet menü színbeállítása még nem érhető el."
 
 msgid "Tree view menu configuration is not yet available."
 msgstr "A fa nézet menü beállítása még nem érhető el."
 
+msgid "TreeList refresh"
+msgstr ""
+
+msgid "Two drives view"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr "Típus"
+
+msgid "UI SetFont"
+msgstr ""
+
+msgid "UI SetFont defaults"
+msgstr ""
 
 msgid "UPPERCASE"
 msgstr "CSUPA NAGYBETŰ"
@@ -4290,6 +5400,9 @@ msgid "Undo Last Action"
 msgstr ""
 
 msgid "Undo Last Selection"
+msgstr ""
+
+msgid "UndoSelection"
 msgstr ""
 
 msgid "Unknown"
@@ -4307,6 +5420,24 @@ msgstr "Ismeretlen cím"
 msgid "Unmark Current Extension"
 msgstr ""
 
+msgid "Unmark all files"
+msgstr "Kijelölések megszüntetése minden fájlnál"
+
+msgid "Unmark all with same extension"
+msgstr "Azonos kiterjesztésűek kijelölésének megszüntetése"
+
+msgid "Unmark all with same name"
+msgstr "Azonos nevűek kijelölésének megszüntetése"
+
+msgid "Unmark group"
+msgstr "Csoport kijelölésének megszüntetése"
+
+msgid "Unmark group by pattern"
+msgstr "Csoport kijelölésének megszüntetése minta szerint"
+
+msgid "UnmarkEverything"
+msgstr ""
+
 msgid "Unsaved Changes"
 msgstr ""
 
@@ -4320,6 +5451,9 @@ msgid "Updated files position:"
 msgstr "Frissített fájlok pozíciója:"
 
 msgid "Upload Files"
+msgstr ""
+
+msgid "UploadFiles"
 msgstr ""
 
 msgid "Use Regular Expressions (Regex)"
@@ -4360,6 +5494,9 @@ msgstr "Ellenőrzés másolás után"
 
 msgid "Verify algorithm:"
 msgstr "Ellenőrzési algoritmus:"
+
+msgid "Verify checksum"
+msgstr ""
 
 msgid "Version: 1.0.0 (Beta)"
 msgstr "Verzió: 1.0.0 (Beta)"
@@ -4405,13 +5542,28 @@ msgstr ""
 msgid "View Runtime Properties"
 msgstr ""
 
+msgid "View as archive"
+msgstr ""
+
+msgid "View file"
+msgstr "Fájl megtekintése"
+
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Naplófájl tartalmának megtekintése"
 
+msgid "ViewAllImages"
+msgstr ""
+
+msgid "ViewFileDetails"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
 msgstr "Nézegető"
+
+msgid "Viewer configuration"
+msgstr "Nézegető konfigurációja"
 
 msgid "Virtual Filesystems"
 msgstr "Virtuális fájlrendszerek (VFS)"
@@ -4422,23 +5574,41 @@ msgstr ""
 msgid "Visit Homepage"
 msgstr ""
 
+msgid "Visit homepage"
+msgstr "Honlap meglátogatása"
+
 msgid "WCX Plugin Configuration"
 msgstr ""
 
 msgid "WCX config view mode:"
 msgstr "WCX konfigurációs nézet mód:"
 
+msgid "WCX plugin config"
+msgstr ""
+
 msgid "WDX Plugin Configuration"
+msgstr ""
+
+msgid "WDX plugin config"
 msgstr ""
 
 msgid "WFX Plugin Configuration"
 msgstr ""
 
+msgid "WFX plugin config"
+msgstr ""
+
 msgid "WLX Plugin Configuration"
+msgstr ""
+
+msgid "WLX plugin config"
 msgstr ""
 
 msgid "Wait time before open:"
 msgstr "Várakozási idő megnyitás előtt:"
+
+msgid "Wave"
+msgstr ""
 
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
@@ -4519,6 +5689,15 @@ msgid "Zoom In"
 msgstr ""
 
 msgid "Zoom Out"
+msgstr ""
+
+msgid "ZoomIn"
+msgstr ""
+
+msgid "ZoomOut"
+msgstr ""
+
+msgid "ZoomReset"
 msgstr ""
 
 msgid "[E]=Extension, [C]=Counter"

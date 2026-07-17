@@ -449,8 +449,9 @@ class HotkeysPage(QWidget):
         self._ctx_label = QLabel()
         ctx_layout.addWidget(self._ctx_label)
         self.context_combo = QComboBox(self)
-        # Context items are keys — left unwrapped.
-        self.context_combo.addItems(["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"])
+        # Context items are keys — we add them with data so we can translate the display text
+        for ctx in ["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"]:
+            self.context_combo.addItem(ctx, ctx)
         self.context_combo.currentIndexChanged.connect(self._on_context_changed)
         ctx_layout.addWidget(self.context_combo)
         ctx_layout.addStretch()
@@ -500,6 +501,21 @@ class HotkeysPage(QWidget):
         self.edit_btn.setText(tr("Edit..."))
         self.remove_btn.setText(tr("Clear Shortcuts"))
         self.reset_btn.setText(tr("Reset Defaults"))
+
+        ctx_map = {
+            "Main": tr("Main"),
+            "FilePanel": tr("File Panel"),
+            "Viewer": tr("Viewer"),
+            "Editor": tr("Editor"),
+            "Differ": tr("Differ"),
+            "FindFiles": tr("Find Files"),
+            "MultiRename": tr("Multi-Rename Tool")
+        }
+        for i in range(self.context_combo.count()):
+            key = self.context_combo.itemData(i)
+            if key in ctx_map:
+                self.context_combo.setItemText(i, ctx_map[key])
+
         # Refresh tooltips on visible rows
         for row in range(self.table.rowCount()):
             item = self.table.item(row, 0)
@@ -518,7 +534,7 @@ class HotkeysPage(QWidget):
         if isinstance(index, int):
             if index < 0:
                 return
-            context = self.context_combo.itemText(index)
+            context = self.context_combo.itemData(index)
         else:
             context = index
             
@@ -587,7 +603,7 @@ class HotkeysPage(QWidget):
         pri_key = self.table.item(row, 2).text()
         sec_key = self.table.item(row, 3).text()
 
-        ctx = self.context_combo.currentText()
+        ctx = self.context_combo.currentData()
         dlg = HotkeyEditDialog(ctx, cmd, pri_key, sec_key, parent=self)
         if dlg.exec() == QDialog.DialogCode.Accepted:
             _, new_pri, new_sec = dlg.get_data()
@@ -625,7 +641,7 @@ class HotkeysPage(QWidget):
             return
         row = selected[0].topRow()
         cmd = self.table.item(row, 0).text()
-        ctx = self.context_combo.currentText()
+        ctx = self.context_combo.currentData()
         
         # Unbind old keys for this cmd
         keys_to_remove = [k for k, v in self._bindings[ctx].items() if v == cmd]
@@ -641,7 +657,7 @@ class HotkeysPage(QWidget):
         Config()._data["hotkeys"] = copy.deepcopy(_DEFAULTS.get("hotkeys", {}))
         self.mgr._reset_instance()
         temp_mgr = HotkeyManager()
-        ctx = self.context_combo.currentText()
+        ctx = self.context_combo.currentData()
         self._bindings[ctx] = temp_mgr.all_bindings(ctx)
         Config()._data["hotkeys"] = orig_hotkeys
         self.mgr._reset_instance()

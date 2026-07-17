@@ -1172,7 +1172,7 @@ msgid "Describe files to find..."
 msgstr "描述要尋找的檔案..."
 
 msgid "Description"
-msgstr "Description"
+msgstr "描述"
 
 msgid "Deselect All"
 msgstr "取消全选"
@@ -1662,7 +1662,7 @@ msgid "Filter cleared"
 msgstr "过滤已清除"
 
 msgid "Filter commands..."
-msgstr "过滤commands..."
+msgstr "過濾命令..."
 
 msgid "Filter icons by name…"
 msgstr "按名稱过滤圖示…"
@@ -1925,7 +1925,7 @@ msgid "Host:"
 msgstr "主机:"
 
 msgid "Hotkey Context:"
-msgstr "HotkeyContext:"
+msgstr "快捷鍵上下文:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
@@ -2304,7 +2304,7 @@ msgid "Multi-Rename Group"
 msgstr "批量重命名组"
 
 msgid "Multi-Rename Tool"
-msgstr "批量重命名工具"
+msgstr "批次重新命名工具"
 
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr "我的服务器 (可选 — 为空则自動生成)"
@@ -4250,3 +4250,12 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
+
+msgid "Main"
+msgstr "主介面"
+
+msgid "File Panel"
+msgstr "檔案面板"
+
+msgid "Differ"
+msgstr "比較器"

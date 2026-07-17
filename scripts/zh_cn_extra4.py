@@ -2,7 +2,7 @@ _ZH_CN_EXTRA4 = {
     "\n[Process exited with code %d]": "\n[进程已退出，代码 %d]",
     " bytes": " 字节",
     " ms": " 毫秒",
-    "%d items in %s": "%s 中有 %d 个项目",
+    "%d items in %s": "%d 个项目在 %s 中",
     "%d of %d files completed (%s of %s)": "已完成 %d / %d 个文件 (%s / %s)",
     "%d of %d files completed.": "已完成 %d / %d 个文件。",
     "%s $": "%s $",

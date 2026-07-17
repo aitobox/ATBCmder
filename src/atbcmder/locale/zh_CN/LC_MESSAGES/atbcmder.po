@@ -17,7 +17,7 @@ msgid "%d items"
 msgstr "%d 个项目"
 
 msgid "%d items in %s"
-msgstr "%s 中有 %d 个项目"
+msgstr "%d 个项目在 %s 中"
 
 msgid "%d of %d files completed (%s of %s)"
 msgstr "已完成 %d / %d 个文件 (%s / %s)"

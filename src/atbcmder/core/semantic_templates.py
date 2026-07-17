@@ -584,8 +584,16 @@ class SemanticTemplateCatalog(QObject):
                 ))
 
         locale_order = (locale, "en") if locale != "en" else ("en",)
+        
+        localized_actions = {
+            example.action_id for example in self.examples
+            if example.locale == locale and locale != "en"
+        }
+
         for example in self.examples:
             if example.locale not in locale_order:
+                continue
+            if example.locale == "en" and locale != "en" and example.action_id in localized_actions:
                 continue
             score = self._example_score(normalized, normalize_template_text(example.text))
             if score <= 0:

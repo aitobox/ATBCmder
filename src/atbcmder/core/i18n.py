@@ -172,7 +172,9 @@ def detect_system_language() -> str:
     """Return the raw system locale language code, e.g. 'zh_CN' or 'en'."""
     try:
         lang_code, _ = _locale.getlocale()
-        return lang_code or "en"
+        if not lang_code or lang_code == "C":
+            return "en"
+        return lang_code
     except Exception:
         return "en"
 

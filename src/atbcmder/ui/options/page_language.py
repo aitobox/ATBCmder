@@ -64,12 +64,6 @@ class LanguagePage(BaseOptionsPage):
         sys_item.setData("auto", Qt.ItemDataRole.UserRole)
         model.appendRow(sys_item)
         
-        # Add Separator
-        sep_item = QStandardItem("─────")
-        sep_item.setEnabled(False)
-        sep_item.setSelectable(False)
-        model.appendRow(sep_item)
-        
         # Add actual languages
         for lang in langs:
             item = QStandardItem(lang)
@@ -77,6 +71,7 @@ class LanguagePage(BaseOptionsPage):
             model.appendRow(item)
             
         self._lang_combo.setModel(model)
+        self._lang_combo.insertSeparator(1)
 
         current = cfg.get("language", "po_file", default="auto")
         if current in ("auto", "", None):
@@ -94,7 +89,8 @@ class LanguagePage(BaseOptionsPage):
         if data == "auto":
             sys_lang = detect_system_language()
             avail = list_available_languages()
-            if sys_lang in avail:
+            lang_base = sys_lang.split('_')[0] if sys_lang else "en"
+            if sys_lang in avail or lang_base in avail:
                 self._lang_hint.setStyleSheet("color: #2196F3; font-weight: bold;")
                 self._lang_hint.setText(tr("Detected system language: %s") % sys_lang)
             else:

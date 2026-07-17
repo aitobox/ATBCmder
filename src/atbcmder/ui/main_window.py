@@ -1218,21 +1218,29 @@ class MainWindow(QMainWindow):
         add_act("cm_CopyAllTabsToOpposite", act_copy_tabs)
 
         # 7. Favorites Menu
-        fav_menu = menubar.addMenu(tr("F&avorites"))
-        act_fav_save = QAction(tr("Save current tabs to a New Favorite Tabs"), self)
-        act_fav_save.triggered.connect(self.cmd_SaveFavoriteTabs)
-        fav_menu.addAction(act_fav_save)
-        add_act("cm_SaveFavoriteTabs", act_fav_save)
+        self._fav_menu = menubar.addMenu(tr("F&avorites"))
+        
+        self._act_fav_save = QAction(tr("Save current tabs to a New Favorite Tabs"), self)
+        self._act_fav_save.triggered.connect(self.cmd_SaveFavoriteTabs)
+        self._fav_menu.addAction(self._act_fav_save)
+        add_act("cm_SaveFavoriteTabs", self._act_fav_save)
 
-        act_fav_resave = QAction(tr("Resave on the last Favorite Tabs loaded"), self)
-        act_fav_resave.triggered.connect(self.cmd_ResaveFavoriteTabs)
-        fav_menu.addAction(act_fav_resave)
-        add_act("cm_ResaveFavoriteTabs", act_fav_resave)
+        self._act_fav_resave = QAction(tr("Resave on the last Favorite Tabs loaded"), self)
+        self._act_fav_resave.triggered.connect(self.cmd_ResaveFavoriteTabs)
+        self._fav_menu.addAction(self._act_fav_resave)
+        add_act("cm_ResaveFavoriteTabs", self._act_fav_resave)
 
-        act_fav_reload = QAction(tr("Reload the last Favorite Tabs loaded"), self)
-        act_fav_reload.triggered.connect(self.cmd_ReloadFavoriteTabs)
-        fav_menu.addAction(act_fav_reload)
-        add_act("cm_ReloadFavoriteTabs", act_fav_reload)
+        self._act_fav_reload = QAction(tr("Reload the last Favorite Tabs loaded"), self)
+        self._act_fav_reload.triggered.connect(self.cmd_ReloadFavoriteTabs)
+        self._fav_menu.addAction(self._act_fav_reload)
+        add_act("cm_ReloadFavoriteTabs", self._act_fav_reload)
+
+        self._act_conf_favtabs = QAction(tr("Configuration of Favorite Tabs"), self)
+        self._act_conf_favtabs.triggered.connect(self.cmd_ConfigFavoriteTabs)
+        self._fav_menu.addAction(self._act_conf_favtabs)
+        add_act("cm_ConfigFavoriteTabs", self._act_conf_favtabs)
+        
+        self._build_favorites_menu()
 
         # 8. Configuration Menu
         config_menu = menubar.addMenu(tr("C&onfiguration"))
@@ -1240,11 +1248,6 @@ class MainWindow(QMainWindow):
         act_conf_hotlist.triggered.connect(self.cmd_ConfigDirHotList)
         config_menu.addAction(act_conf_hotlist)
         add_act("cm_ConfigDirHotList", act_conf_hotlist)
-
-        act_conf_favtabs = QAction(tr("Configuration of Favorite Tabs"), self)
-        act_conf_favtabs.triggered.connect(self.cmd_ConfigFavoriteTabs)
-        config_menu.addAction(act_conf_favtabs)
-        add_act("cm_ConfigFavoriteTabs", act_conf_favtabs)
 
         act_conf_assoc = QAction(tr("Configuration of File &Associations"), self)
         act_conf_assoc.triggered.connect(self.cmd_FileAssoc)
@@ -1333,6 +1336,32 @@ class MainWindow(QMainWindow):
                     action.setShortcut(QKeySequence(keys[0]))
                 else:
                     action.setShortcut(QKeySequence())
+
+    def _build_favorites_menu(self) -> None:
+        self._fav_menu.clear()
+        
+        # Re-add standard actions
+        self._fav_menu.addAction(self._act_fav_save)
+        self._fav_menu.addAction(self._act_fav_resave)
+        self._fav_menu.addAction(self._act_fav_reload)
+        self._fav_menu.addAction(self._act_conf_favtabs)
+        
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        manager = FavoriteTabsManager()
+        sets = manager.list_sets()
+        
+        if sets:
+            self._fav_menu.addSeparator()
+            
+            # Show active one with a checkmark if we can determine it
+            last_loaded = self._cfg.get("favorite_tabs", "last_loaded", default="")
+            
+            for s in sets:
+                act = self._fav_menu.addAction(s.name)
+                act.setCheckable(True)
+                if s.name == last_loaded:
+                    act.setChecked(True)
+                act.triggered.connect(lambda checked=False, name=s.name: self._load_favorite_set(name))
 
 
 
@@ -3280,128 +3309,121 @@ class MainWindow(QMainWindow):
         self._search_dialogs.append(dlg)
         dlg.show()
 
-    def _tabs_state_file(self, name: str) -> Path:
-        """Get path for saved tabs state file under config dir."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
-        tabs_dir = cfg_dir / "tabs"
-        tabs_dir.mkdir(parents=True, exist_ok=True)
-        return tabs_dir / f"{name}.json"
-
     def cmd_SaveFavoriteTabs(self) -> None:
-        """Save current panel's tabs as a named favorite tabs set."""
-        panel = self.active_panel
+        """Save both panels' tabs as a named favorite tabs set."""
         name, ok = QInputDialog.getText(self, tr("Save Favorite Tabs"), tr("Enter name for tab set:"))
         if not (ok and name):
             return
-        tabs_data = [{"path": tab.model.current_path, "lock_mode": getattr(tab, "lock_mode", "normal")} for tab in panel.tabs]
-        import json
-        filepath = self._tabs_state_file(name)
-        filepath.write_text(json.dumps({"name": name, "tabs": tabs_data}, indent=2), encoding="utf-8")
-        self._cfg.set("Favorites", "LastFavoriteTabs", name)
+        
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet, FavoriteTabEntry
+        manager = FavoriteTabsManager()
+        
+        left_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.left_panel.tabs]
+        right_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.right_panel.tabs]
+        
+        fav = FavoriteTabSet(name=name, left_tabs=left_tabs, right_tabs=right_tabs)
+        manager.add_set(fav)
+        self._cfg.set("favorite_tabs", "last_loaded", name)
+        self._build_favorites_menu()
 
     def cmd_LoadFavoriteTabs(self) -> None:
-        """Load a named favorite tabs set into active panel."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
-        tabs_dir = cfg_dir / "tabs"
-        if not tabs_dir.exists():
+        """Load a named favorite tabs set into both panels."""
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        manager = FavoriteTabsManager()
+        sets = manager.list_sets()
+        if not sets:
+            QMessageBox.information(self, tr("Favorite Tabs"), tr("No saved tab sets found."))
             return
-        files = sorted(tabs_dir.glob("*.json"))
-        if not files:
-            return
-        names = [f.stem for f in files]
+            
+        names = [s.name for s in sets]
         name, ok = QInputDialog.getItem(self, tr("Load Favorite Tabs"), tr("Select tab set:"), names, 0, False)
         if not (ok and name):
             return
-        import json
-        filepath = tabs_dir / f"{name}.json"
-        data = json.loads(filepath.read_text(encoding="utf-8"))
-        panel = self.active_panel
-        while panel.tab_widget.count() > 0:
-            panel.close_tab(0)
-        for tab_data in data.get("tabs", []):
-            panel.add_tab(tab_data["path"])
-            tab = panel.current_tab()
-            if tab and "lock_mode" in tab_data:
-                tab.lock_mode = tab_data["lock_mode"]
+            
+        self._load_favorite_set(name)
+
+    def _load_favorite_set(self, name: str) -> None:
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        manager = FavoriteTabsManager()
+        fav = manager.get_set(name)
+        if not fav:
+            return
+            
+        for panel, tabs_data in [(self.left_panel, fav.left_tabs), (self.right_panel, fav.right_tabs)]:
+            if not tabs_data:
+                continue
+                
+            # Close all but the first tab
+            while len(panel.tabs) > 1:
+                panel.close_tab(1)
+                
+            # Add all the new tabs
+            for tab_data in tabs_data:
+                panel.add_tab(tab_data.path)
+                tab = panel.current_tab()
+                if tab:
+                    tab.lock_mode = tab_data.lock_mode
+                    
+            # Remove the old tab that was originally left open
+            if len(panel.tabs) > len(tabs_data):
+                panel.close_tab(0)
+                    
+        self._cfg.set("favorite_tabs", "last_loaded", name)
+        self._build_favorites_menu()
 
     def cmd_NextFavoriteTabs(self) -> None:
         """Cycle to next favorite tabs set."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
-        tabs_dir = cfg_dir / "tabs"
-        if not tabs_dir.exists():
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        manager = FavoriteTabsManager()
+        sets = manager.list_sets()
+        if len(sets) < 2:
             return
-        files = sorted(tabs_dir.glob("*.json"))
-        if len(files) < 2:
-            return
-        current = self._cfg.get("Favorites", "LastFavoriteTabs", default="")
-        names = [f.stem for f in files]
+        current = self._cfg.get("favorite_tabs", "last_loaded", default="")
+        names = [s.name for s in sets]
         try:
             idx = names.index(current)
         except ValueError:
             idx = -1
         next_idx = (idx + 1) % len(names)
-        import json
-        filepath = files[next_idx]
-        data = json.loads(filepath.read_text(encoding="utf-8"))
-        panel = self.active_panel
-        while panel.tab_widget.count() > 0:
-            panel.close_tab(0)
-        for tab_data in data.get("tabs", []):
-            panel.add_tab(tab_data["path"])
-        self._cfg.set("Favorites", "LastFavoriteTabs", filepath.stem)
+        self._load_favorite_set(names[next_idx])
 
     def cmd_PreviousFavoriteTabs(self) -> None:
         """Cycle to previous favorite tabs set."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
-        tabs_dir = cfg_dir / "tabs"
-        if not tabs_dir.exists():
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        manager = FavoriteTabsManager()
+        sets = manager.list_sets()
+        if len(sets) < 2:
             return
-        files = sorted(tabs_dir.glob("*.json"))
-        if len(files) < 2:
-            return
-        current = self._cfg.get("Favorites", "LastFavoriteTabs", default="")
-        names = [f.stem for f in files]
+        current = self._cfg.get("favorite_tabs", "last_loaded", default="")
+        names = [s.name for s in sets]
         try:
             idx = names.index(current)
         except ValueError:
             idx = 0
         prev_idx = (idx - 1) % len(names)
-        import json
-        filepath = files[prev_idx]
-        data = json.loads(filepath.read_text(encoding="utf-8"))
-        panel = self.active_panel
-        while panel.tab_widget.count() > 0:
-            panel.close_tab(0)
-        for tab_data in data.get("tabs", []):
-            panel.add_tab(tab_data["path"])
-        self._cfg.set("Favorites", "LastFavoriteTabs", filepath.stem)
+        self._load_favorite_set(names[prev_idx])
 
     def cmd_ReloadFavoriteTabs(self) -> None:
         """Reload the current favorite tabs set (reset to saved state)."""
-        current = self._cfg.get("Favorites", "LastFavoriteTabs", default="")
+        current = self._cfg.get("favorite_tabs", "last_loaded", default="")
         if current:
-            cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
-            filepath = cfg_dir / "tabs" / f"{current}.json"
-            if filepath.exists():
-                import json
-                data = json.loads(filepath.read_text(encoding="utf-8"))
-                panel = self.active_panel
-                while panel.tab_widget.count() > 0:
-                    panel.close_tab(0)
-                for tab_data in data.get("tabs", []):
-                    panel.add_tab(tab_data["path"])
+            self._load_favorite_set(current)
 
     def cmd_ResaveFavoriteTabs(self) -> None:
         """Resave current tabs into the current favorite tabs set."""
-        current = self._cfg.get("Favorites", "LastFavoriteTabs", default="")
+        current = self._cfg.get("favorite_tabs", "last_loaded", default="")
         if not current:
             self.cmd_SaveFavoriteTabs()
             return
-        panel = self.active_panel
-        tabs_data = [{"path": tab.model.current_path, "lock_mode": getattr(tab, "lock_mode", "normal")} for tab in panel.tabs]
-        import json
-        filepath = self._tabs_state_file(current)
-        filepath.write_text(json.dumps({"name": current, "tabs": tabs_data}, indent=2), encoding="utf-8")
+            
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet, FavoriteTabEntry
+        manager = FavoriteTabsManager()
+        
+        left_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.left_panel.tabs]
+        right_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.right_panel.tabs]
+        
+        fav = FavoriteTabSet(name=current, left_tabs=left_tabs, right_tabs=right_tabs)
+        manager.update_set(fav)
 
     def cmd_MainFontZoomIn(self) -> None:
         size = self._cfg.get("view", "font_size", default=13)
@@ -3795,15 +3817,14 @@ originally written in Pascal (Lazarus/FPC).</p>
         self.cmd_DirHotList()
 
     def cmd_ConfigFavoriteTabs(self) -> None:
-        """Manage favorite tabs sets — show list with delete/rename options."""
-        cfg_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder")))
-        tabs_dir = cfg_dir / "tabs"
-        if not tabs_dir.exists() or not list(tabs_dir.glob("*.json")):
-            QMessageBox.information(self, tr("Favorite Tabs"), tr("No saved tab sets found. Use Tabs > Save Favorite Tabs first."))
-            return
-        files = sorted(tabs_dir.glob("*.json"))
-        names = "\n".join(f"{i+1}. {f.stem}" for i, f in enumerate(files))
-        QMessageBox.information(self, tr("Favorite Tabs"), tr("Saved tab sets:\n\n") + names)
+        """Manage favorite tabs sets — open Preferences to Favorite Tabs page."""
+        from atbcmder.ui.options.options_dialog import OptionsDialog
+        dlg = OptionsDialog(self)
+        try:
+            dlg._switch_to_page("Favorite Tabs")
+        except Exception:
+            pass
+        dlg.exec()
 
     def cmd_ConfigFolderTabs(self) -> None:
         """Configure folder tab options."""

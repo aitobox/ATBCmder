@@ -64,6 +64,9 @@ class OptionsDialog(QDialog):
         # TODO: We have not implemented this feature yet, implement in the next version
         # self._add_page(PluginsPage())
         self._add_page(TabsPage())
+        
+        from .page_favorite_tabs import FavoriteTabsPage
+        self._add_page(FavoriteTabsPage(self))
         self._add_page(ToolbarOptionsPage(self))
         self._add_page(OperationsPage())
         self.log_page = LogPage(self)

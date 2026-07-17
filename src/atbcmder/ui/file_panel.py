@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QMimeData, QUrl, QItemSelectionModel, QTimer
+from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint
 from PySide6.QtGui import (
     QKeyEvent, QKeySequence, QAction, QMouseEvent,
     QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics
@@ -763,6 +763,8 @@ class FilePanel(QWidget):
         self.tab_widget = QTabWidget(self)
         self.tab_widget.setTabsClosable(True)
         self.tab_widget.setMovable(True)
+        self.tab_widget.tabBar().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.tab_widget.tabBar().customContextMenuRequested.connect(self._show_tab_bar_context_menu)
         
         self.status_label = QLabel(self)
         self.status_label.setStyleSheet("QLabel { background: #F0F0F0; border-top: 1px solid #CCC; padding: 2px 5px; }")
@@ -1017,6 +1019,73 @@ class FilePanel(QWidget):
             self.drive_info_label.setText(f"{free_gb:.1f}GB / {total_gb:.1f}GB Free")
         else:
             self.drive_info_label.setText("")
+
+    def _show_tab_bar_context_menu(self, pos: QPoint) -> None:
+        from PySide6.QtWidgets import QMenu
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        
+        tab_idx = self.tab_widget.tabBar().tabAt(pos)
+        
+        menu = QMenu(self)
+        
+        # Standard tab actions
+        act_new = menu.addAction(tr("New Tab"))
+        if hasattr(self.window(), "cmd_NewTab"):
+            act_new.triggered.connect(self.window().cmd_NewTab)
+            
+        act_rename = menu.addAction(tr("Rename Tab"))
+        if tab_idx >= 0 and hasattr(self.window(), "cmd_RenameTab"):
+            # We would ideally select the tab first, or pass the index
+            act_rename.triggered.connect(lambda: (self.tab_widget.setCurrentIndex(tab_idx), self.window().cmd_RenameTab()))
+            
+        menu.addSeparator()
+        
+        act_close = menu.addAction(tr("Close Tab"))
+        if tab_idx >= 0:
+            act_close.triggered.connect(lambda: self.close_tab(tab_idx))
+            
+        if hasattr(self.window(), "cmd_CloseAllTabs"):
+            act_close_all = menu.addAction(tr("Close All Tabs"))
+            act_close_all.triggered.connect(self.window().cmd_CloseAllTabs)
+            
+        menu.addSeparator()
+        
+        # Save / Load standard tabs
+        if hasattr(self.window(), "cmd_SaveTabs"):
+            act_save = menu.addAction(tr("Save Tabs to File"))
+            act_save.triggered.connect(self.window().cmd_SaveTabs)
+            
+        if hasattr(self.window(), "cmd_LoadTabs"):
+            act_load = menu.addAction(tr("Load Tabs from File"))
+            act_load.triggered.connect(self.window().cmd_LoadTabs)
+            
+        menu.addSeparator()
+        
+        # Favorite Tabs
+        if hasattr(self.window(), "cmd_SaveFavoriteTabs"):
+            act_fav_save = menu.addAction(tr("Save current tabs to a New Favorite Tabs"))
+            act_fav_save.triggered.connect(self.window().cmd_SaveFavoriteTabs)
+            
+        if hasattr(self.window(), "_load_favorite_set"):
+            fav_menu = menu.addMenu(tr("Load tabs from Favorite Tabs"))
+            manager = FavoriteTabsManager()
+            for s in manager.list_sets():
+                act = fav_menu.addAction(s.name)
+                # Capture the name in lambda closure
+                act.triggered.connect(lambda checked=False, name=s.name: self.window()._load_favorite_set(name))
+                
+        menu.addSeparator()
+        
+        # Configurations
+        if hasattr(self.window(), "cmd_ConfigFolderTabs"):
+            act_conf_tabs = menu.addAction(tr("Configuration of folder tabs"))
+            act_conf_tabs.triggered.connect(self.window().cmd_ConfigFolderTabs)
+            
+        if hasattr(self.window(), "cmd_ConfigFavoriteTabs"):
+            act_conf_fav = menu.addAction(tr("Configuration of Favorite Tabs"))
+            act_conf_fav.triggered.connect(self.window().cmd_ConfigFavoriteTabs)
+
+        menu.exec(self.tab_widget.tabBar().mapToGlobal(pos))
 
     def current_tab(self) -> FilePanelTab | None:
         idx = self.tab_widget.currentIndex()

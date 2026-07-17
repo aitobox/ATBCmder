@@ -170,6 +170,28 @@ def current_language() -> str:
 
 def detect_system_language() -> str:
     """Return the raw system locale language code, e.g. 'zh_CN' or 'en'."""
+    if sys.platform == "darwin":
+        import subprocess
+        try:
+            result = subprocess.run(
+                ["defaults", "read", "-g", "AppleLanguages"],
+                capture_output=True,
+                text=True,
+                timeout=1
+            )
+            if result.returncode == 0:
+                for line in result.stdout.splitlines():
+                    line = line.strip().strip('",')
+                    if line and line not in ('(', ')'):
+                        lang = line.replace("-", "_")
+                        if "zh_Hans" in lang:
+                            return "zh_CN"
+                        if "zh_Hant" in lang:
+                            return "zh_TW"
+                        return lang
+        except Exception:
+            pass
+
     try:
         lang_code, _ = _locale.getlocale()
         if not lang_code or lang_code == "C":

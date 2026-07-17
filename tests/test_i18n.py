@@ -56,11 +56,15 @@ class TestI18n:
     def test_detect_system_language(self, monkeypatch):
         from atbcmder.core.i18n import detect_system_language
         import locale
-        
+        import sys
+
+        # Mock sys.platform to bypass darwin specific logic for the generic getlocale test
+        monkeypatch.setattr(sys, "platform", "linux")
+
         # Test valid locale
         monkeypatch.setattr(locale, "getlocale", lambda: ("zh_CN", "UTF-8"))
         assert detect_system_language() == "zh_CN"
-
+    
         # Test None fallback (e.g. LANG not set)
         monkeypatch.setattr(locale, "getlocale", lambda: (None, None))
         assert detect_system_language() == "en"

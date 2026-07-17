@@ -17,6 +17,7 @@ from .page_tabs import TabsPage
 from .page_fileview import FileViewPage
 from .page_toolbar import ToolbarOptionsPage
 from .page_operations import OperationsPage
+from .page_auto_refresh import AutoRefreshPage
 from .page_log import LogPage
 from ...core.i18n import tr
 
@@ -54,6 +55,7 @@ class OptionsDialog(QDialog):
         # Register new pages
         self._add_page(LanguagePage())
         self._add_page(FileViewPage())
+        self._add_page(AutoRefreshPage(self))
         self._add_page(PackerPage())
         self._add_page(ViewerPage())
         self._add_page(EditorPage())

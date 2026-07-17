@@ -408,9 +408,9 @@ class TestOptionsDialogIntegration:
         assert "Directory Hotlist" in page_titles
         assert "Quick Search/Filter" in page_titles
         assert "Semantic Filter" in page_titles
-        assert "Plugins" in page_titles
         assert "Folder Tabs" in page_titles
         assert "File Views" in page_titles
+        assert "Auto refresh" in page_titles
 
     def test_page_switching(self, qtbot):
         from atbcmder.ui.options.options_dialog import OptionsDialog
@@ -423,4 +423,24 @@ class TestOptionsDialogIntegration:
         from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
-        assert len(dlg._pages) == 15
+        assert len(dlg._pages) == 16
+
+
+def test_page_auto_refresh(qtbot):
+    from atbcmder.ui.options.page_auto_refresh import AutoRefreshPage
+    from atbcmder.core.config import Config
+    
+    cfg = Config()
+    cfg.set("auto_refresh", "watch_file_name_change", False)
+    
+    page = AutoRefreshPage()
+    qtbot.addWidget(page)
+    
+    page.load_settings()
+    assert not page.cb_file_name.isChecked()
+    
+    page.cb_file_name.setChecked(True)
+    page.save_settings()
+    
+    assert cfg.get("auto_refresh", "watch_file_name_change") is True
+

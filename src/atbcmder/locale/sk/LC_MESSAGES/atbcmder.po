@@ -222,6 +222,33 @@ msgstr ""
 msgid "Absolute"
 msgstr ""
 
+msgid "Activate Tab By Index 1"
+msgstr ""
+
+msgid "Activate Tab By Index 2"
+msgstr ""
+
+msgid "Activate Tab By Index 3"
+msgstr ""
+
+msgid "Activate Tab By Index 4"
+msgstr ""
+
+msgid "Activate Tab By Index 5"
+msgstr ""
+
+msgid "Activate Tab By Index 6"
+msgstr ""
+
+msgid "Activate Tab By Index 7"
+msgstr ""
+
+msgid "Activate Tab By Index 8"
+msgstr ""
+
+msgid "Activate Tab By Index 9"
+msgstr ""
+
 msgid "Activate panel on tab click"
 msgstr ""
 
@@ -242,6 +269,15 @@ msgid "Add Current Directory"
 msgstr ""
 
 msgid "Add Current Directory to Hotlist"
+msgstr ""
+
+msgid "Add Filename To Command Line"
+msgstr ""
+
+msgid "Add New Search"
+msgstr ""
+
+msgid "Add Path And Filename To Command Line"
 msgstr ""
 
 msgid "Add Path to Command Line"
@@ -456,6 +492,9 @@ msgstr "Vypočítať kontrolný súčet..."
 msgid "Calculate File Checksums"
 msgstr ""
 
+msgid "Calculate Space"
+msgstr ""
+
 msgid "Calculate space"
 msgstr ""
 
@@ -476,6 +515,9 @@ msgstr "Výpočet zrušený"
 #: src/atbcmder/ui/network_connection_dialog.py:103
 msgid "Cancel"
 msgstr "Zrušiť"
+
+msgid "Cancel Close"
+msgstr ""
 
 msgid "Cancel Copy Operation"
 msgstr ""
@@ -731,6 +773,9 @@ msgstr ""
 msgid "Compression Level:"
 msgstr ""
 
+msgid "Config Directory Hot List"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "Nastavenie"
@@ -930,6 +975,9 @@ msgstr ""
 msgid "Connection failed: %s"
 msgstr ""
 
+msgid "Context Menu"
+msgstr ""
+
 msgid "Convert Case:"
 msgstr ""
 
@@ -974,6 +1022,9 @@ msgstr ""
 msgid "Copy Full Paths to Clipboard"
 msgstr ""
 
+msgid "Copy Left To Right"
+msgstr ""
+
 msgid "Copy Names"
 msgstr ""
 
@@ -984,6 +1035,12 @@ msgid "Copy Progress"
 msgstr ""
 
 msgid "Copy Right Panel"
+msgstr ""
+
+msgid "Copy Right To Left"
+msgstr ""
+
+msgid "Copy Same Panel"
 msgstr ""
 
 msgid "Copy Selected File Names"
@@ -1062,6 +1119,9 @@ msgid "Could not save file:\n%s"
 msgstr ""
 
 msgid "Count"
+msgstr ""
+
+msgid "Count Directory Content"
 msgstr ""
 
 msgid "Counter Settings"
@@ -1237,6 +1297,12 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
+msgid "Detected system language: %s"
+msgstr ""
+
+msgid "Differ"
+msgstr ""
+
 msgid "Difference %d of %d"
 msgstr "Rozdiel %d z %d"
 
@@ -1298,6 +1364,9 @@ msgstr ""
 msgid "Disk images"
 msgstr ""
 
+msgid "Do Any Cm Command"
+msgstr ""
+
 msgid "Do you really want to delete log file (%s)?"
 msgstr ""
 
@@ -1348,10 +1417,22 @@ msgstr "Upraviť komentár"
 msgid "Edit File"
 msgstr ""
 
+msgid "Edit Find"
+msgstr ""
+
+msgid "Edit Find Next"
+msgstr ""
+
+msgid "Edit Find Previous"
+msgstr ""
+
 msgid "Edit Hotkey"
 msgstr ""
 
 msgid "Edit Script"
+msgstr ""
+
+msgid "Edit Select All"
 msgstr ""
 
 msgid "Edit as Plain Text"
@@ -1500,6 +1581,9 @@ msgstr ""
 msgid "Exit Application Gracefully"
 msgstr ""
 
+msgid "Exit Viewer"
+msgstr ""
+
 msgid "Expand All Directories"
 msgstr ""
 
@@ -1623,6 +1707,9 @@ msgstr ""
 msgid "File Conflict"
 msgstr ""
 
+msgid "File Exit"
+msgstr ""
+
 msgid "File Lists"
 msgstr ""
 
@@ -1635,8 +1722,17 @@ msgstr ""
 msgid "File Ops"
 msgstr ""
 
+msgid "File Panel"
+msgstr ""
+
+msgid "File Properties"
+msgstr ""
+
 msgid "File Properties / Attributes"
 msgstr "Vlastnosti / Atribúty súboru"
+
+msgid "File Save"
+msgstr ""
 
 msgid "File Views"
 msgstr ""
@@ -1708,6 +1804,9 @@ msgstr "Filtrovať príkazy..."
 msgid "Filter icons by name…"
 msgstr ""
 
+msgid "Find"
+msgstr ""
+
 msgid "Find & Replace"
 msgstr ""
 
@@ -1731,6 +1830,9 @@ msgstr "Hľadať ďalší"
 msgid "Find Prev"
 msgstr ""
 
+msgid "Find Previous"
+msgstr ""
+
 msgid "Find text inside files..."
 msgstr ""
 
@@ -1744,6 +1846,9 @@ msgid "Find:"
 msgstr ""
 
 msgid "First"
+msgstr ""
+
+msgid "First Difference"
 msgstr ""
 
 msgid "First letter uppercase"
@@ -1764,6 +1869,9 @@ msgstr ""
 msgid "Fixed"
 msgstr ""
 
+msgid "Flat View Selection"
+msgstr ""
+
 msgid "Flat buttons"
 msgstr ""
 
@@ -1773,6 +1881,9 @@ msgid ""
 msgstr ""
 
 msgid "Focus Command Line"
+msgstr ""
+
+msgid "Focus Tree View"
 msgstr ""
 
 msgid "Focus on Safest Item"
@@ -1938,6 +2049,9 @@ msgstr ""
 msgid "Hashing: %s"
 msgstr ""
 
+msgid "Help"
+msgstr ""
+
 msgid "Help Contents"
 msgstr ""
 
@@ -1957,6 +2071,9 @@ msgid "Hide filter panel when not focused"
 msgstr ""
 
 msgid "Hide matching items"
+msgstr ""
+
+msgid "Horizontal File Panels"
 msgstr ""
 
 msgid "Host is required."
@@ -1994,6 +2111,9 @@ msgstr "Ignorovať prázdne znaky (&W)"
 #: src/atbcmder/ui/sync_dirs_dlg.py:445
 msgid "Ignore date"
 msgstr "ignorovať dátum"
+
+msgid "Image Center"
+msgstr ""
 
 msgid "Image View — %s"
 msgstr "Zobrazenie obrázku — %s"
@@ -2058,6 +2178,9 @@ msgstr ""
 msgid "Inverted"
 msgstr ""
 
+msgid "Invoke Editor"
+msgstr ""
+
 msgid "Items"
 msgstr ""
 
@@ -2093,13 +2216,22 @@ msgstr ""
 msgid "Last Accessed:"
 msgstr ""
 
+msgid "Last Difference"
+msgstr ""
+
 msgid "Last Modified:"
+msgstr ""
+
+msgid "Last Search"
 msgstr ""
 
 msgid "Last access"
 msgstr ""
 
 msgid "Left Directory: <b>%s</b>"
+msgstr ""
+
+msgid "Left Open Drives"
 msgstr ""
 
 msgid "Left is newer"
@@ -2122,6 +2254,9 @@ msgstr "Načítať obľúbené karty"
 
 msgid "Load List File"
 msgstr "Načítať súbor zoznamu"
+
+msgid "Load Names From File"
+msgstr ""
 
 msgid "Load Selection from Clipboard"
 msgstr ""
@@ -2196,6 +2331,12 @@ msgstr ""
 msgid "Long datetime format:"
 msgstr ""
 
+msgid "Main"
+msgstr ""
+
+msgid "Make Directory"
+msgstr ""
+
 msgid "Manage Connections..."
 msgstr "Správa pripojení..."
 
@@ -2206,6 +2347,12 @@ msgid "Map Network Drive"
 msgstr "Pripojiť sieťovú jednotku"
 
 msgid "Mark"
+msgstr ""
+
+msgid "Mark Current Extension"
+msgstr ""
+
+msgid "Mark Unmark All"
 msgstr ""
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
@@ -2422,6 +2569,12 @@ msgstr "Nový súbor"
 msgid "New Name"
 msgstr "Nový názov"
 
+msgid "New Search"
+msgstr ""
+
+msgid "New Search Clear Filters"
+msgstr ""
+
 msgid "New files position:"
 msgstr ""
 
@@ -2431,6 +2584,9 @@ msgid "Next"
 msgstr "Ďalšia"
 
 msgid "Next 1MB ⏩"
+msgstr ""
+
+msgid "Next Difference"
 msgstr ""
 
 msgid "Next Page"
@@ -2513,6 +2669,9 @@ msgstr "Otvoriť"
 msgid "Open &Folder in a New Tab"
 msgstr "Otvoriť priečinok v novej karte"
 
+msgid "Open Archive"
+msgstr ""
+
 msgid "Open Checksum File"
 msgstr ""
 
@@ -2589,6 +2748,9 @@ msgstr ""
 
 msgid "Operations & Confirmations"
 msgstr ""
+
+msgid "Operations Viewer"
+msgstr "Zobrazenie operácií"
 
 msgid "Optional (ZIP only)"
 msgstr ""
@@ -2680,6 +2842,9 @@ msgstr "Heslo:"
 msgid "Paste"
 msgstr "Vložiť"
 
+msgid "Paste From Clipboard"
+msgstr ""
+
 msgid "Paste from Clipboard"
 msgstr ""
 
@@ -2744,6 +2909,9 @@ msgid "Preview"
 msgstr "Náhľad"
 
 msgid "Preview Contents:"
+msgstr ""
+
+msgid "Previous Difference"
 msgstr ""
 
 msgid "Previous Page"
@@ -2887,6 +3055,9 @@ msgstr ""
 msgid "Relative Path"
 msgstr ""
 
+msgid "Reload"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1222
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Znovunačítať posledné otvorené obľúbené karty"
@@ -2950,6 +3121,9 @@ msgstr "Znovuuložiť na posledné otvorené obľúbené karty"
 msgid "Reserve space"
 msgstr ""
 
+msgid "Reset All"
+msgstr ""
+
 msgid "Reset Defaults"
 msgstr ""
 
@@ -2997,6 +3171,9 @@ msgid "Reverse Sorting Order"
 msgstr ""
 
 msgid "Right Directory: <b>%s</b>"
+msgstr ""
+
+msgid "Right Open Drives"
 msgstr ""
 
 msgid "Right is newer"
@@ -3402,6 +3579,9 @@ msgstr "Nastavenie uložené"
 msgid "Setup Plugins"
 msgstr ""
 
+msgid "Shell Execute"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:986
 msgid "Sho&w Occupied Space"
 msgstr "Zo&braziť obsadené miesto"
@@ -3420,13 +3600,37 @@ msgstr "Zobraziť skryté/systémové súbory"
 msgid "Show All File Operations"
 msgstr ""
 
+msgid "Show As Binary"
+msgstr ""
+
+msgid "Show As Book"
+msgstr ""
+
+msgid "Show As Decimal"
+msgstr ""
+
+msgid "Show As Hexadecimal"
+msgstr ""
+
+msgid "Show As Text"
+msgstr ""
+
 msgid "Show Buttons"
+msgstr ""
+
+msgid "Show Caret"
 msgstr ""
 
 msgid "Show Checkboxes"
 msgstr ""
 
+msgid "Show Code"
+msgstr ""
+
 msgid "Show Command Line"
+msgstr ""
+
+msgid "Show Command Line History"
 msgstr ""
 
 msgid "Show Context Menu"
@@ -3480,6 +3684,9 @@ msgstr ""
 msgid "Show Folder Information"
 msgstr ""
 
+msgid "Show Graphics"
+msgstr ""
+
 msgid "Show Horizontal Tabs"
 msgstr ""
 
@@ -3498,6 +3705,9 @@ msgstr ""
 msgid "Show New Tab Dialog"
 msgstr ""
 
+msgid "Show Office"
+msgstr ""
+
 msgid "Show Operations Log"
 msgstr ""
 
@@ -3508,6 +3718,9 @@ msgid "Show Panel"
 msgstr ""
 
 msgid "Show Path"
+msgstr ""
+
+msgid "Show Plugins"
 msgstr ""
 
 msgid "Show Progress Bar"
@@ -3784,6 +3997,12 @@ msgstr ""
 msgid "Store"
 msgstr ""
 
+msgid "Stretch Image"
+msgstr ""
+
+msgid "Stretch Only Large"
+msgstr ""
+
 msgid "Stretch images"
 msgstr ""
 
@@ -3874,6 +4093,9 @@ msgstr ""
 msgid "System Benchmark"
 msgstr ""
 
+msgid "System Language"
+msgstr ""
+
 msgid "Tab Appearance"
 msgstr ""
 
@@ -3953,6 +4175,12 @@ msgstr ""
 "nChcete ju prepísať?"
 
 msgid ""
+"The volume does not have a Trash (recycle bin).\n\n\"%s\" will b"
+"e permanently deleted and cannot be recovered.\n\nDo you want to"
+" permanently delete this item?"
+msgstr ""
+
+msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr ""
@@ -3981,6 +4209,9 @@ msgid "Toggle Flat View Mode"
 msgstr ""
 
 msgid "Toggle Full Screen"
+msgstr ""
+
+msgid "Toggle Fullscreen Console"
 msgstr ""
 
 msgid "Toggle Hidden Files"
@@ -4021,7 +4252,16 @@ msgstr ""
 msgid "Total size: %d bytes"
 msgstr ""
 
+msgid "Transfer Left"
+msgstr ""
+
+msgid "Transfer Right"
+msgstr ""
+
 msgid "Translate Application"
+msgstr ""
+
+msgid "Trash Unavailable"
 msgstr ""
 
 msgid "Tree View (Both Panels)"
@@ -4073,6 +4313,9 @@ msgid "Unknown Artist"
 msgstr ""
 
 msgid "Unknown Title"
+msgstr ""
+
+msgid "Unmark Current Extension"
 msgstr ""
 
 msgid "Unsaved Changes"
@@ -4156,6 +4399,12 @@ msgid "View File"
 msgstr ""
 
 msgid "View File Details"
+msgstr ""
+
+msgid "View History Next"
+msgstr ""
+
+msgid "View History Previous"
 msgstr ""
 
 msgid "View Operations Log"
@@ -4247,6 +4496,9 @@ msgstr ""
 msgid "Would you like to overwrite it?"
 msgstr ""
 
+msgid "Wrap Text"
+msgstr ""
+
 msgid "Wrap text"
 msgstr ""
 
@@ -4266,6 +4518,9 @@ msgid "XML Files (*.xml);;All Files (*)"
 msgstr ""
 
 msgid "You have unsaved changes. Do you want to save them before closing?"
+msgstr ""
+
+msgid "Your system language (%s) is not supported — displaying in English"
 msgstr ""
 
 msgid "Zoom (Control + Mouse Wheel)"

@@ -2514,16 +2514,17 @@ class MainWindow(QMainWindow):
                "\"%s\" will be permanently deleted and cannot be recovered.\n\n"
                "Do you want to permanently delete this item?") % name
         )
-        msg.setStandardButtons(
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
-        )
-        msg.setDefaultButton(QMessageBox.StandardButton.No)
+        
+        btn_delete = msg.addButton(tr("Delete"), QMessageBox.ButtonRole.DestructiveRole)
+        btn_cancel = msg.addButton(tr("Cancel"), QMessageBox.ButtonRole.RejectRole)
+        msg.setDefaultButton(btn_cancel)
+        
         for btn in msg.buttons():
             btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        result = msg.exec()
+        msg.exec()
 
         if self._op_worker:
-            if result == QMessageBox.StandardButton.Yes:
+            if msg.clickedButton() == btn_delete:
                 self._op_worker.resolve_no_trash("delete")
             else:
                 self._op_worker.resolve_no_trash("skip")

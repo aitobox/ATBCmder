@@ -1,4 +1,6 @@
 _ZH_CN_EXTRA4 = {
+    "Trash Unavailable": "回收站不可用",
+    "The volume does not have a Trash (recycle bin).\n\n\"%s\" will be permanently deleted and cannot be recovered.\n\nDo you want to permanently delete this item?": "该卷（磁盘）没有回收站（废纸篓）。\n\n“%s” 将被彻底删除，无法恢复。\n\n您确定要彻底删除此项目吗？",
     "\n[Process exited with code %d]": "\n[进程已退出，代码 %d]",
     " bytes": " 字节",
     " ms": " 毫秒",

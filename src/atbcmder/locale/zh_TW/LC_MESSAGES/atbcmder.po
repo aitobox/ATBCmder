@@ -1,10 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: ATBCmder\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-
+"Project-Id-Version: ATBCmder\nMIME-Version: 1.0\nContent-Type: t"
+"ext/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 msgid "\n[Process exited with code %d]"
 msgstr "\n[进程已退出，代码 %d]"
@@ -227,6 +224,33 @@ msgstr "关于 ATBCmder"
 msgid "Absolute"
 msgstr "绝对"
 
+msgid "Activate Tab By Index 1"
+msgstr "啟用標籤頁 1"
+
+msgid "Activate Tab By Index 2"
+msgstr "啟用標籤頁 2"
+
+msgid "Activate Tab By Index 3"
+msgstr "啟用標籤頁 3"
+
+msgid "Activate Tab By Index 4"
+msgstr "啟用標籤頁 4"
+
+msgid "Activate Tab By Index 5"
+msgstr "啟用標籤頁 5"
+
+msgid "Activate Tab By Index 6"
+msgstr "啟用標籤頁 6"
+
+msgid "Activate Tab By Index 7"
+msgstr "啟用標籤頁 7"
+
+msgid "Activate Tab By Index 8"
+msgstr "啟用標籤頁 8"
+
+msgid "Activate Tab By Index 9"
+msgstr "啟用標籤頁 9"
+
 msgid "Activate panel on tab click"
 msgstr "点击標籤激活面板"
 
@@ -248,6 +272,15 @@ msgstr "添加目前目錄"
 
 msgid "Add Current Directory to Hotlist"
 msgstr "将目前目錄添加到热列表"
+
+msgid "Add Filename To Command Line"
+msgstr "新增檔案名到命令列"
+
+msgid "Add New Search"
+msgstr "新增新搜索"
+
+msgid "Add Path And Filename To Command Line"
+msgstr "新增路径和檔案名到命令列"
 
 msgid "Add Path to Command Line"
 msgstr "将路徑添加到命令行"
@@ -457,6 +490,9 @@ msgstr "計算驗證碼... (&S)"
 msgid "Calculate File Checksums"
 msgstr "計算檔案校验和"
 
+msgid "Calculate Space"
+msgstr "计算空间"
+
 msgid "Calculate space"
 msgstr "計算空间"
 
@@ -477,6 +513,9 @@ msgstr "計算已取消"
 #: src/atbcmder/ui/network_connection_dialog.py:103
 msgid "Cancel"
 msgstr "取消"
+
+msgid "Cancel Close"
+msgstr "取消关闭"
 
 msgid "Cancel Copy Operation"
 msgstr "取消複製操作"
@@ -730,6 +769,9 @@ msgstr "壓縮"
 msgid "Compression Level:"
 msgstr "壓縮级别:"
 
+msgid "Config Directory Hot List"
+msgstr "設定目錄常用列表"
+
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "設定檔"
@@ -928,6 +970,9 @@ msgstr "连接详情"
 msgid "Connection failed: %s"
 msgstr "连接失敗: %s"
 
+msgid "Context Menu"
+msgstr "上下文菜单"
+
 msgid "Convert Case:"
 msgstr "轉換大小寫:"
 
@@ -964,6 +1009,9 @@ msgstr "複製完整路徑"
 msgid "Copy Full Paths to Clipboard"
 msgstr "複製完整路徑到剪贴板"
 
+msgid "Copy Left To Right"
+msgstr "从左向右复制"
+
 msgid "Copy Names"
 msgstr "複製名稱"
 
@@ -975,6 +1023,12 @@ msgstr "複製進度"
 
 msgid "Copy Right Panel"
 msgstr "複製右侧面板"
+
+msgid "Copy Right To Left"
+msgstr "从右向左复制"
+
+msgid "Copy Same Panel"
+msgstr "复制到相同面板"
 
 msgid "Copy Selected File Names"
 msgstr "複製选定檔案名"
@@ -1053,6 +1107,9 @@ msgstr "无法儲存檔案:\n%s"
 
 msgid "Count"
 msgstr "计数"
+
+msgid "Count Directory Content"
+msgstr "统计目錄内容"
 
 msgid "Counter Settings"
 msgstr "计数器設定"
@@ -1177,7 +1234,7 @@ msgid "Describe files to find..."
 msgstr "描述要尋找的檔案..."
 
 msgid "Description"
-msgstr "描述"
+msgstr "Description"
 
 msgid "Deselect All"
 msgstr "取消全选"
@@ -1217,6 +1274,12 @@ msgstr "已取消選擇"
 
 msgid "Details"
 msgstr "详情"
+
+msgid "Detected system language: %s"
+msgstr "偵測到系統語言：%s"
+
+msgid "Differ"
+msgstr "比較器"
 
 msgid "Difference %d of %d"
 msgstr "差异 %d / %d"
@@ -1278,6 +1341,9 @@ msgstr "磁盘操作"
 msgid "Disk images"
 msgstr "磁盘镜像"
 
+msgid "Do Any Cm Command"
+msgstr "執行任何Cm命令"
+
 msgid "Do you really want to delete log file (%s)?"
 msgstr "您真的要刪除日志檔案 (%s) 吗？"
 
@@ -1326,11 +1392,23 @@ msgstr "編輯注释"
 msgid "Edit File"
 msgstr "編輯檔案"
 
+msgid "Edit Find"
+msgstr "编辑尋找"
+
+msgid "Edit Find Next"
+msgstr "编辑尋找下一个"
+
+msgid "Edit Find Previous"
+msgstr "编辑尋找上一个"
+
 msgid "Edit Hotkey"
 msgstr "編輯Hotkey"
 
 msgid "Edit Script"
 msgstr "編輯脚本"
+
+msgid "Edit Select All"
+msgstr "编辑全选"
 
 msgid "Edit as Plain Text"
 msgstr "作为纯文字編輯"
@@ -1465,6 +1543,9 @@ msgstr "退出套用程序"
 msgid "Exit Application Gracefully"
 msgstr "优雅退出套用程序"
 
+msgid "Exit Viewer"
+msgstr "結束查看器"
+
 msgid "Expand All Directories"
 msgstr "展开所有目錄"
 
@@ -1587,6 +1668,9 @@ msgstr "檔案屬性"
 msgid "File Conflict"
 msgstr "檔案冲突"
 
+msgid "File Exit"
+msgstr "檔案結束"
+
 msgid "File Lists"
 msgstr "檔案列表"
 
@@ -1599,8 +1683,17 @@ msgstr "檔案操作配置"
 msgid "File Ops"
 msgstr "檔案操作"
 
+msgid "File Panel"
+msgstr "檔案面板"
+
+msgid "File Properties"
+msgstr "檔案屬性"
+
 msgid "File Properties / Attributes"
 msgstr "檔案屬性 / 屬性值"
+
+msgid "File Save"
+msgstr "檔案儲存"
 
 msgid "File Views"
 msgstr "檔案视图"
@@ -1667,10 +1760,13 @@ msgid "Filter cleared"
 msgstr "过滤已清除"
 
 msgid "Filter commands..."
-msgstr "過濾命令..."
+msgstr "过滤commands..."
 
 msgid "Filter icons by name…"
 msgstr "按名稱过滤圖示…"
+
+msgid "Find"
+msgstr "尋找"
 
 msgid "Find & Replace"
 msgstr "尋找和替換"
@@ -1695,6 +1791,9 @@ msgstr "找下一個"
 msgid "Find Prev"
 msgstr "尋找上一个"
 
+msgid "Find Previous"
+msgstr "尋找上一个"
+
 msgid "Find text inside files..."
 msgstr "在檔案内尋找文字..."
 
@@ -1709,6 +1808,9 @@ msgstr "尋找:"
 
 msgid "First"
 msgstr "第一个"
+
+msgid "First Difference"
+msgstr "第一个不同点"
 
 msgid "First letter uppercase"
 msgstr "首字母大寫"
@@ -1728,6 +1830,9 @@ msgstr "适应宽度"
 msgid "Fixed"
 msgstr "固定"
 
+msgid "Flat View Selection"
+msgstr "平铺檢視选择"
+
 msgid "Flat buttons"
 msgstr "扁平按钮"
 
@@ -1738,6 +1843,9 @@ msgstr "平面视图在 %d 个檔案处截断 - 请缩小范围或在設定中�
 
 msgid "Focus Command Line"
 msgstr "聚焦命令行"
+
+msgid "Focus Tree View"
+msgstr "聚焦树形檢視"
 
 msgid "Focus on Safest Item"
 msgstr "聚焦最安全的項目"
@@ -1902,6 +2010,9 @@ msgstr "哈希計算完成。"
 msgid "Hashing: %s"
 msgstr "正在計算哈希: %s"
 
+msgid "Help"
+msgstr "說明"
+
 msgid "Help Contents"
 msgstr "帮助內容"
 
@@ -1923,6 +2034,9 @@ msgstr "未获得焦点时隱藏过滤面板"
 msgid "Hide matching items"
 msgstr "隱藏匹配項目"
 
+msgid "Horizontal File Panels"
+msgstr "水平檔案面板"
+
 msgid "Host is required."
 msgstr "需要主机名。"
 
@@ -1930,7 +2044,7 @@ msgid "Host:"
 msgstr "主机:"
 
 msgid "Hotkey Context:"
-msgstr "快捷鍵上下文:"
+msgstr "HotkeyContext:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
@@ -1958,6 +2072,9 @@ msgstr "忽略空格 (&W)"
 #: src/atbcmder/ui/sync_dirs_dlg.py:445
 msgid "Ignore date"
 msgstr "忽略日期"
+
+msgid "Image Center"
+msgstr "图片居中"
 
 msgid "Image View — %s"
 msgstr "查看圖片 — %s"
@@ -2021,6 +2138,9 @@ msgstr "反向選擇"
 msgid "Inverted"
 msgstr "反转"
 
+msgid "Invoke Editor"
+msgstr "调用编辑器"
+
 msgid "Items"
 msgstr "項目"
 
@@ -2056,14 +2176,23 @@ msgstr "最后一个"
 msgid "Last Accessed:"
 msgstr "最后访问:"
 
+msgid "Last Difference"
+msgstr "最后一个不同点"
+
 msgid "Last Modified:"
 msgstr "最后修改:"
+
+msgid "Last Search"
+msgstr "上次搜索"
 
 msgid "Last access"
 msgstr "最后访问"
 
 msgid "Left Directory: <b>%s</b>"
 msgstr "左侧目錄: <b>%s</b>"
+
+msgid "Left Open Drives"
+msgstr "左侧打开驱动器"
 
 msgid "Left is newer"
 msgstr "左侧较新"
@@ -2085,6 +2214,9 @@ msgstr "加载收藏的標籤组"
 
 msgid "Load List File"
 msgstr "加载列表檔案"
+
+msgid "Load Names From File"
+msgstr "从檔案加载名称"
 
 msgid "Load Selection from Clipboard"
 msgstr "从剪贴板加载選擇"
@@ -2159,6 +2291,12 @@ msgstr "日志設定"
 msgid "Long datetime format:"
 msgstr "长日期格式:"
 
+msgid "Main"
+msgstr "主介面"
+
+msgid "Make Directory"
+msgstr "创建目錄"
+
 msgid "Manage Connections..."
 msgstr "管理连接..."
 
@@ -2170,6 +2308,12 @@ msgstr "映射网络驱动器"
 
 msgid "Mark"
 msgstr "标记"
+
+msgid "Mark Current Extension"
+msgstr "标记当前副檔名"
+
+msgid "Mark Unmark All"
+msgstr "标记/取消标记所有"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -2309,7 +2453,7 @@ msgid "Multi-Rename Group"
 msgstr "批量重命名组"
 
 msgid "Multi-Rename Tool"
-msgstr "批次重新命名工具"
+msgstr "批量重命名工具"
 
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr "我的服务器 (可选 — 为空则自動生成)"
@@ -2371,6 +2515,12 @@ msgstr "新增檔案"
 msgid "New Name"
 msgstr ""
 
+msgid "New Search"
+msgstr "新搜索"
+
+msgid "New Search Clear Filters"
+msgstr "新搜索并清除过滤器"
+
 msgid "New files position:"
 msgstr "新檔案位置:"
 
@@ -2379,6 +2529,9 @@ msgstr ""
 
 msgid "Next 1MB ⏩"
 msgstr "下一个 1MB ⏩"
+
+msgid "Next Difference"
+msgstr "下一个不同点"
 
 msgid "Next Page"
 msgstr "下一页"
@@ -2456,6 +2609,9 @@ msgstr "開啟"
 msgid "Open &Folder in a New Tab"
 msgstr "在新分頁開啟資料夾 (&F)"
 
+msgid "Open Archive"
+msgstr "打开壓縮檔"
+
 msgid "Open Checksum File"
 msgstr "開啟校验和檔案"
 
@@ -2531,6 +2687,9 @@ msgstr "操作"
 
 msgid "Operations & Confirmations"
 msgstr "操作与確認"
+
+msgid "Operations Viewer"
+msgstr "操作查看器"
 
 msgid "Optional (ZIP only)"
 msgstr "可选 (仅 ZIP)"
@@ -2613,6 +2772,9 @@ msgstr "密碼:"
 msgid "Paste"
 msgstr "貼上"
 
+msgid "Paste From Clipboard"
+msgstr "从剪貼簿粘贴"
+
 msgid "Paste from Clipboard"
 msgstr "从剪贴板粘贴"
 
@@ -2677,6 +2839,9 @@ msgstr "預覽"
 
 msgid "Preview Contents:"
 msgstr "预览內容:"
+
+msgid "Previous Difference"
+msgstr "上一个不同点"
 
 msgid "Previous Page"
 msgstr "上一页"
@@ -2812,6 +2977,9 @@ msgstr "相对"
 msgid "Relative Path"
 msgstr "相对路徑"
 
+msgid "Reload"
+msgstr "重新加载"
+
 #: src/atbcmder/ui/main_window.py:1222
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "重新載入上次加載的「我的最愛」分頁"
@@ -2869,6 +3037,9 @@ msgstr "重新儲存上次加載的「我的最愛」分頁"
 msgid "Reserve space"
 msgstr "预留空间"
 
+msgid "Reset All"
+msgstr "重設所有"
+
 msgid "Reset Defaults"
 msgstr "重置預設"
 
@@ -2916,6 +3087,9 @@ msgstr "反转排序顺序"
 
 msgid "Right Directory: <b>%s</b>"
 msgstr "右侧目錄: <b>%s</b>"
+
+msgid "Right Open Drives"
+msgstr "右侧打开驱动器"
 
 msgid "Right is newer"
 msgstr "右侧较新"
@@ -3311,6 +3485,9 @@ msgstr "設定已儲存"
 msgid "Setup Plugins"
 msgstr "設定插件"
 
+msgid "Shell Execute"
+msgstr "執行Shell"
+
 #: src/atbcmder/ui/main_window.py:986
 msgid "Sho&w Occupied Space"
 msgstr "顯示佔用空間 (&W)"
@@ -3329,14 +3506,38 @@ msgstr "顯示/隱藏系統檔案 (&H)"
 msgid "Show All File Operations"
 msgstr "顯示所有檔案操作"
 
+msgid "Show As Binary"
+msgstr "显示为二进制"
+
+msgid "Show As Book"
+msgstr "显示为书本"
+
+msgid "Show As Decimal"
+msgstr "显示为十进制"
+
+msgid "Show As Hexadecimal"
+msgstr "显示为十六进制"
+
+msgid "Show As Text"
+msgstr "显示为文本"
+
 msgid "Show Buttons"
 msgstr "顯示按钮"
+
+msgid "Show Caret"
+msgstr "显示游標"
 
 msgid "Show Checkboxes"
 msgstr "顯示复选框"
 
+msgid "Show Code"
+msgstr "显示程式碼"
+
 msgid "Show Command Line"
 msgstr "顯示命令行"
+
+msgid "Show Command Line History"
+msgstr "显示命令列歷史"
 
 msgid "Show Context Menu"
 msgstr "顯示上下文菜单"
@@ -3389,6 +3590,9 @@ msgstr "顯示过滤器"
 msgid "Show Folder Information"
 msgstr "顯示檔案夹資訊"
 
+msgid "Show Graphics"
+msgstr "显示圖形"
+
 msgid "Show Horizontal Tabs"
 msgstr "顯示水平標籤"
 
@@ -3407,6 +3611,9 @@ msgstr "顯示移動对话框"
 msgid "Show New Tab Dialog"
 msgstr "顯示新標籤对话框"
 
+msgid "Show Office"
+msgstr "显示Office"
+
 msgid "Show Operations Log"
 msgstr "顯示操作日志"
 
@@ -3418,6 +3625,9 @@ msgstr "顯示面板"
 
 msgid "Show Path"
 msgstr "顯示路徑"
+
+msgid "Show Plugins"
+msgstr "显示外掛程式"
 
 msgid "Show Progress Bar"
 msgstr "顯示進度条"
@@ -3688,6 +3898,12 @@ msgstr "停止複製操作"
 msgid "Store"
 msgstr "存储"
 
+msgid "Stretch Image"
+msgstr "拉伸图片"
+
+msgid "Stretch Only Large"
+msgstr "仅拉伸大图片"
+
 msgid "Stretch images"
 msgstr "拉伸图像"
 
@@ -3778,6 +3994,9 @@ msgstr "正在同步: %s"
 msgid "System Benchmark"
 msgstr "系统基准测试"
 
+msgid "System Language"
+msgstr "系統語言"
+
 msgid "Tab Appearance"
 msgstr "標籤页外观"
 
@@ -3851,6 +4070,12 @@ msgid ""
 msgstr "在此上下文中，快捷键 '%s' 已分配给 '%s'。\n您要覆寫它吗？"
 
 msgid ""
+"The volume does not have a Trash (recycle bin).\n\n\"%s\" will b"
+"e permanently deleted and cannot be recovered.\n\nDo you want to"
+" permanently delete this item?"
+msgstr "该卷（磁盘）没有回收站（废纸篓）。\n\n“%s” 将被彻底刪除，无法還原。\n\n您確定要彻底刪除此項目吗？"
+
+msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr "仍有 %d 个檔案操作在进行中。\n\n您確定要中断并退出吗？"
@@ -3880,6 +4105,9 @@ msgstr "切换平铺视图模式"
 
 msgid "Toggle Full Screen"
 msgstr "切换全屏"
+
+msgid "Toggle Fullscreen Console"
+msgstr "切换全螢幕控制台"
 
 msgid "Toggle Hidden Files"
 msgstr "切换隱藏檔案"
@@ -3919,8 +4147,17 @@ msgstr "顶部"
 msgid "Total size: %d bytes"
 msgstr "总大小: %d 字节"
 
+msgid "Transfer Left"
+msgstr "向左傳輸"
+
+msgid "Transfer Right"
+msgstr "向右傳輸"
+
 msgid "Translate Application"
 msgstr "翻译套用程序"
+
+msgid "Trash Unavailable"
+msgstr "回收站不可用"
 
 msgid "Tree View (Both Panels)"
 msgstr "树状视图 (双面板)"
@@ -3972,6 +4209,9 @@ msgstr "未知艺术家"
 
 msgid "Unknown Title"
 msgstr "未知标题"
+
+msgid "Unmark Current Extension"
+msgstr "取消标记当前副檔名"
 
 msgid "Unsaved Changes"
 msgstr "未儲存的更改"
@@ -4053,6 +4293,12 @@ msgstr "查看檔案"
 
 msgid "View File Details"
 msgstr "查看檔案详情"
+
+msgid "View History Next"
+msgstr "查看歷史下一个"
+
+msgid "View History Previous"
+msgstr "查看歷史上一个"
 
 msgid "View Operations Log"
 msgstr "查看操作日志"
@@ -4142,6 +4388,9 @@ msgstr "自動换行"
 msgid "Would you like to overwrite it?"
 msgstr "您想要覆寫它吗？"
 
+msgid "Wrap Text"
+msgstr "自動換行"
+
 msgid "Wrap text"
 msgstr "换行"
 
@@ -4162,6 +4411,9 @@ msgstr "XML 檔案 (*.xml);;所有檔案 (*)"
 
 msgid "You have unsaved changes. Do you want to save them before closing?"
 msgstr "您有未儲存的更改。您想在關閉之前儲存它们吗？"
+
+msgid "Your system language (%s) is not supported — displaying in English"
+msgstr "您的系統語言（%s）尚未支援，已改以英文顯示"
 
 msgid "Zoom (Control + Mouse Wheel)"
 msgstr "缩放 (Control + 鼠标滚轮)"
@@ -4255,2241 +4507,3 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
-
-msgid "Main"
-msgstr "主介面"
-
-msgid "File Panel"
-msgstr "檔案面板"
-
-msgid "Differ"
-msgstr "比較器"
-
-msgid "Activate Tab By Index 1"
-msgstr "啟用標籤頁 1"
-
-msgid "Activate Tab By Index 2"
-msgstr "啟用標籤頁 2"
-
-msgid "Activate Tab By Index 3"
-msgstr "啟用標籤頁 3"
-
-msgid "Activate Tab By Index 4"
-msgstr "啟用標籤頁 4"
-
-msgid "Activate Tab By Index 5"
-msgstr "啟用標籤頁 5"
-
-msgid "Activate Tab By Index 6"
-msgstr "啟用標籤頁 6"
-
-msgid "Activate Tab By Index 7"
-msgstr "啟用標籤頁 7"
-
-msgid "Activate Tab By Index 8"
-msgstr "啟用標籤頁 8"
-
-msgid "Activate Tab By Index 9"
-msgstr "啟用標籤頁 9"
-
-msgid "Add Filename To Command Line"
-msgstr "新增檔案名到命令列"
-
-msgid "Add New Search"
-msgstr "新增新搜索"
-
-msgid "Add Path And Filename To Command Line"
-msgstr "新增路径和檔案名到命令列"
-
-msgid "Calculate Space"
-msgstr "计算空间"
-
-msgid "Cancel Close"
-msgstr "取消关闭"
-
-msgid "Config Directory Hot List"
-msgstr "設定目錄常用列表"
-
-msgid "Context Menu"
-msgstr "上下文菜单"
-
-msgid "Copy Left To Right"
-msgstr "从左向右复制"
-
-msgid "Copy Right To Left"
-msgstr "从右向左复制"
-
-msgid "Copy Same Panel"
-msgstr "复制到相同面板"
-
-msgid "Count Directory Content"
-msgstr "统计目錄内容"
-
-msgid "Do Any Cm Command"
-msgstr "執行任何Cm命令"
-
-msgid "Edit Find"
-msgstr "编辑尋找"
-
-msgid "Edit Find Next"
-msgstr "编辑尋找下一个"
-
-msgid "Edit Find Previous"
-msgstr "编辑尋找上一个"
-
-msgid "Edit Select All"
-msgstr "编辑全选"
-
-msgid "Exit Viewer"
-msgstr "結束查看器"
-
-msgid "File Exit"
-msgstr "檔案結束"
-
-msgid "File Properties"
-msgstr "檔案屬性"
-
-msgid "File Save"
-msgstr "檔案儲存"
-
-msgid "Find"
-msgstr "尋找"
-
-msgid "Find Previous"
-msgstr "尋找上一个"
-
-msgid "First Difference"
-msgstr "第一个不同点"
-
-msgid "Flat View Selection"
-msgstr "平铺檢視选择"
-
-msgid "Focus Tree View"
-msgstr "聚焦树形檢視"
-
-msgid "Help"
-msgstr "說明"
-
-msgid "Horizontal File Panels"
-msgstr "水平檔案面板"
-
-msgid "Image Center"
-msgstr "图片居中"
-
-msgid "Invoke Editor"
-msgstr "调用编辑器"
-
-msgid "Last Difference"
-msgstr "最后一个不同点"
-
-msgid "Last Search"
-msgstr "上次搜索"
-
-msgid "Left Open Drives"
-msgstr "左侧打开驱动器"
-
-msgid "Load Names From File"
-msgstr "从檔案加载名称"
-
-msgid "Make Directory"
-msgstr "创建目錄"
-
-msgid "Mark Current Extension"
-msgstr "标记当前副檔名"
-
-msgid "Mark Unmark All"
-msgstr "标记/取消标记所有"
-
-msgid "New Search"
-msgstr "新搜索"
-
-msgid "New Search Clear Filters"
-msgstr "新搜索并清除过滤器"
-
-msgid "Next Difference"
-msgstr "下一个不同点"
-
-msgid "Open Archive"
-msgstr "打开壓縮檔"
-
-msgid "Operations Viewer"
-msgstr "操作查看器"
-
-msgid "Paste From Clipboard"
-msgstr "从剪貼簿粘贴"
-
-msgid "Previous Difference"
-msgstr "上一个不同点"
-
-msgid "Reload"
-msgstr "重新加载"
-
-msgid "Reset All"
-msgstr "重設所有"
-
-msgid "Right Open Drives"
-msgstr "右侧打开驱动器"
-
-msgid "Shell Execute"
-msgstr "執行Shell"
-
-msgid "Show As Binary"
-msgstr "显示为二进制"
-
-msgid "Show As Book"
-msgstr "显示为书本"
-
-msgid "Show As Decimal"
-msgstr "显示为十进制"
-
-msgid "Show As Hexadecimal"
-msgstr "显示为十六进制"
-
-msgid "Show As Text"
-msgstr "显示为文本"
-
-msgid "Show Caret"
-msgstr "显示游標"
-
-msgid "Show Command Line History"
-msgstr "显示命令列歷史"
-
-msgid "Show Code"
-msgstr "显示程式碼"
-
-msgid "Show Graphics"
-msgstr "显示圖形"
-
-msgid "Show Office"
-msgstr "显示Office"
-
-msgid "Show Plugins"
-msgstr "显示外掛程式"
-
-msgid "Stretch Image"
-msgstr "拉伸图片"
-
-msgid "Stretch Only Large"
-msgstr "仅拉伸大图片"
-
-msgid "Toggle Fullscreen Console"
-msgstr "切换全螢幕控制台"
-
-msgid "Transfer Left"
-msgstr "向左傳輸"
-
-msgid "Transfer Right"
-msgstr "向右傳輸"
-
-msgid "Unmark Current Extension"
-msgstr "取消标记当前副檔名"
-
-msgid "View History Next"
-msgstr "查看歷史下一个"
-
-msgid "View History Previous"
-msgstr "查看歷史上一个"
-
-msgid "Wrap Text"
-msgstr "自動換行"
-
-msgid "Caculate Space"
-msgstr "計算空間"
-
-msgid "100 Percent"
-msgstr "100Percent"
-
-msgid "50 Percent"
-msgstr "50Percent"
-
-msgid "A"
-msgstr "A"
-
-msgid "Actions"
-msgstr "Actions"
-
-msgid "Activate Tab By Index"
-msgstr "Activate標籤頁按Index"
-
-msgid "Add Path To Cmdline"
-msgstr "新增Path到命令列"
-
-msgid "Add To Queue"
-msgstr "新增到队列"
-
-msgid "Add To Stash"
-msgstr "新增到暂存"
-
-msgid "Administer Server"
-msgstr "管理服务器"
-
-msgid "Air Drop"
-msgstr "AirDrop"
-
-msgid "Any Ext Mask"
-msgstr "任意副檔名掩码"
-
-msgid "Any Name Mask"
-msgstr "任意名称掩码"
-
-msgid "Associate"
-msgstr "关联"
-
-msgid "Auto Reload"
-msgstr "自动重新加载"
-
-msgid "Button Config"
-msgstr "按钮設定"
-
-msgid "C"
-msgstr "C"
-
-msgid "C Dtree"
-msgstr "CDtree"
-
-msgid "CR Ccheck"
-msgstr "CRCcheck"
-
-msgid "CR Ccreate"
-msgstr "CRCcreate"
-
-msgid "Change Encoding"
-msgstr "Change编码"
-
-msgid "Change Start Menu"
-msgstr "ChangeStart菜单"
-
-msgid "Check Sum Calc"
-msgstr "检查SumCalc"
-
-msgid "Check Sum Verify"
-msgstr "检查Sum验证"
-
-msgid "Clear All Cfg"
-msgstr "清除全部Cfg"
-
-msgid "Clear All Files"
-msgstr "清除全部Files"
-
-msgid "Clear All Folders"
-msgstr "清除全部Folders"
-
-msgid "Clear Cmd Line"
-msgstr "清除Cmd行"
-
-msgid "Clear Ext Mask"
-msgstr "清除副檔名掩码"
-
-msgid "Clear Files"
-msgstr "清除Files"
-
-msgid "Clear Folders"
-msgstr "清除Folders"
-
-msgid "Clear Log File"
-msgstr "清除日志檔案"
-
-msgid "Clear Log Window"
-msgstr "清除日志窗口"
-
-msgid "Clear Name Mask"
-msgstr "清除名称掩码"
-
-msgid "Clear Sel Cfg"
-msgstr "清除SelCfg"
-
-msgid "Cmd Line Next"
-msgstr "Cmd行下一个"
-
-msgid "Cmd Line Prev"
-msgstr "Cmd行上一个"
-
-msgid "Color Config"
-msgstr "颜色設定"
-
-msgid "Command Browser"
-msgstr "命令Browser"
-
-msgid "Compare Dirs"
-msgstr "比较Dirs"
-
-msgid "Compare Dirs With Subdirs"
-msgstr "比较Dirs使用Subdirs"
-
-msgid "Compare Files By Content"
-msgstr "比较Files按内容"
-
-msgid "Conf High"
-msgstr "ConfHigh"
-
-msgid "Conf Tab Change"
-msgstr "Conf標籤頁Change"
-
-msgid "Config"
-msgstr "設定"
-
-msgid "Config2"
-msgstr "Config2"
-
-msgid "Config Archivers"
-msgstr "設定Archivers"
-
-msgid "Config Change Ini Files"
-msgstr "設定ChangeIniFiles"
-
-msgid "Config Favorite Tabs"
-msgstr "設定Favorite標籤頁"
-
-msgid "Config File Search Hot Keys"
-msgstr "設定檔案搜索HotKeys"
-
-msgid "Config Folder Tabs"
-msgstr "設定檔案夹標籤頁"
-
-msgid "Config Hot Keys"
-msgstr "設定HotKeys"
-
-msgid "Config Plugins"
-msgstr "設定外掛程式"
-
-msgid "Config Save Dir History"
-msgstr "設定儲存目錄歷史"
-
-msgid "Config Save Pos"
-msgstr "設定儲存Pos"
-
-msgid "Config Save Settings"
-msgstr "設定儲存设置"
-
-msgid "Config Searches"
-msgstr "設定Searches"
-
-msgid "Config Toolbars"
-msgstr "設定Toolbars"
-
-msgid "Config Tooltip"
-msgstr "設定Tooltip"
-
-msgid "Config Tooltips"
-msgstr "設定Tooltips"
-
-msgid "Config Tree View Menus"
-msgstr "設定树形查看Menus"
-
-msgid "Config Tree View Menus Colors"
-msgstr "設定树形查看MenusColors"
-
-msgid "Confirmation"
-msgstr "Confirmation"
-
-msgid "Content Stop Load Fields"
-msgstr "内容停止加载Fields"
-
-msgid "Context Menu Internal"
-msgstr "Context菜单Internal"
-
-msgid "Context Menu Internal Cursor"
-msgstr "Context菜单InternalCursor"
-
-msgid "Copy All Tabs To Opposite"
-msgstr "复制全部標籤頁到Opposite"
-
-msgid "Copy Config"
-msgstr "复制設定"
-
-msgid "Copy File"
-msgstr "复制檔案"
-
-msgid "Copy File Details To Clip"
-msgstr "复制檔案详细信息到Clip"
-
-msgid "Copy Fp File Details To Clip"
-msgstr "复制Fp檔案详细信息到Clip"
-
-msgid "Copy Net File Details To Clip"
-msgstr "复制Net檔案详细信息到Clip"
-
-msgid "Copy Net Names To Clip"
-msgstr "复制NetNames到Clip"
-
-msgid "Copy No Ask"
-msgstr "复制NoAsk"
-
-msgid "Copy Otherpanel"
-msgstr "复制Otherpanel"
-
-msgid "Copy Path No Sep Of Files To Clip"
-msgstr "复制PathNoSepOfFiles到Clip"
-
-msgid "Copy Path Of Files To Clip"
-msgstr "复制PathOfFiles到Clip"
-
-msgid "Copy Samepanel"
-msgstr "复制Samepanel"
-
-msgid "Copy Src Path To Clip"
-msgstr "复制SrcPath到Clip"
-
-msgid "Copy To Clipboard Formatted"
-msgstr "复制到ClipboardFormatted"
-
-msgid "Copy Trg Path To Clip"
-msgstr "复制TrgPath到Clip"
-
-msgid "Create Shortcut"
-msgstr "建立Shortcut"
-
-msgid "Ctr Ext Mask"
-msgstr "Ctr副檔名掩码"
-
-msgid "Ctr Name Mask"
-msgstr "Ctr名称掩码"
-
-msgid "Custom Column Config"
-msgstr "自定义Column設定"
-
-msgid "Custom Column Dlg"
-msgstr "自定义ColumnDlg"
-
-msgid "D"
-msgstr "D"
-
-msgid "Date Ext Mask"
-msgstr "日期副檔名掩码"
-
-msgid "Date Name Mask"
-msgstr "日期名称掩码"
-
-msgid "Debug Show Command Parameters"
-msgstr "Debug显示命令Parameters"
-
-msgid "Decode"
-msgstr "Decode"
-
-msgid "Delete Both"
-msgstr "删除Both"
-
-msgid "Delete File"
-msgstr "删除檔案"
-
-msgid "Delete Left"
-msgstr "删除左侧"
-
-msgid "Delete Preset"
-msgstr "删除Preset"
-
-msgid "Delete Right"
-msgstr "删除右侧"
-
-msgid "Delete Searches"
-msgstr "删除Searches"
-
-msgid "Dir Branch"
-msgstr "目錄Branch"
-
-msgid "Dir Branch Sel"
-msgstr "目錄BranchSel"
-
-msgid "Dir Match"
-msgstr "目錄匹配"
-
-msgid "Dir Tabs Config"
-msgstr "目錄標籤頁設定"
-
-msgid "Dir Tabs Show Menu"
-msgstr "目錄標籤頁显示菜单"
-
-msgid "Direct Cable Connect"
-msgstr "DirectCable连接"
-
-msgid "Directory History"
-msgstr "目錄歷史"
-
-msgid "Display Config"
-msgstr "Display設定"
-
-msgid "Drop Down Preset List"
-msgstr "Drop向下Preset列表"
-
-msgid "Edit Audit Info"
-msgstr "编辑Audit信息"
-
-msgid "Edit Config"
-msgstr "编辑設定"
-
-msgid "Edit Delete"
-msgstr "编辑删除"
-
-msgid "Edit Goto Line"
-msgstr "编辑转到行"
-
-msgid "Edit Line End Cr"
-msgstr "编辑行EndCr"
-
-msgid "Edit Line End Cr Lf"
-msgstr "编辑行EndCrLf"
-
-msgid "Edit Line End Lf"
-msgstr "编辑行EndLf"
-
-msgid "Edit Names"
-msgstr "编辑Names"
-
-msgid "Edit New Names"
-msgstr "编辑新建Names"
-
-msgid "Edit Owner Info"
-msgstr "编辑所有者信息"
-
-msgid "Edit Path"
-msgstr "编辑Path"
-
-msgid "Edit Permission Info"
-msgstr "编辑Permission信息"
-
-msgid "Edit Persmission Info"
-msgstr "编辑Persmission信息"
-
-msgid "Edit Rplc"
-msgstr "编辑Rplc"
-
-msgid "Edit Time Date"
-msgstr "编辑时间日期"
-
-msgid "Empty Stash"
-msgstr "Empty暂存"
-
-msgid "Encode"
-msgstr "Encode"
-
-msgid "Exchange Sel Both"
-msgstr "ExchangeSelBoth"
-
-msgid "Exchange Sel Files"
-msgstr "ExchangeSelFiles"
-
-msgid "Exchange Sel Folders"
-msgstr "ExchangeSelFolders"
-
-msgid "Exchange Selection"
-msgstr "ExchangeSelection"
-
-msgid "Exchange With Tabs"
-msgstr "Exchange使用標籤頁"
-
-msgid "Execute DOS"
-msgstr "執行DOS"
-
-msgid "Execute Script"
-msgstr "執行脚本"
-
-msgid "Execute Toolbar Item"
-msgstr "執行工具栏Item"
-
-msgid "Ext Ext Mask"
-msgstr "副檔名副檔名掩码"
-
-msgid "Ext Name Mask"
-msgstr "副檔名名称掩码"
-
-msgid "Feed To Listbox"
-msgstr "Feed到Listbox"
-
-msgid "File Linker"
-msgstr "檔案Linker"
-
-msgid "File New"
-msgstr "檔案新建"
-
-msgid "File New Execute"
-msgstr "檔案新建執行"
-
-msgid "File Open"
-msgstr "檔案打开"
-
-msgid "File Open Execute"
-msgstr "檔案打开執行"
-
-msgid "File Reload"
-msgstr "檔案重新加载"
-
-msgid "File Save As"
-msgstr "檔案儲存As"
-
-msgid "File Spliter"
-msgstr "檔案Spliter"
-
-msgid "File Sync"
-msgstr "檔案同步"
-
-msgid "Find Replace"
-msgstr "尋找替换"
-
-msgid "Focus Button Bar"
-msgstr "焦点按钮栏"
-
-msgid "Focus Left"
-msgstr "焦点左侧"
-
-msgid "Focus Right"
-msgstr "焦点右侧"
-
-msgid "Font Config"
-msgstr "字体設定"
-
-msgid "Free From Mem"
-msgstr "Free从Mem"
-
-msgid "Free From Mem All Others"
-msgstr "Free从Mem全部Others"
-
-msgid "Ftp Abort"
-msgstr "FtpAbort"
-
-msgid "Ftp Add To List"
-msgstr "Ftp新增到列表"
-
-msgid "Ftp Config"
-msgstr "Ftp設定"
-
-msgid "Ftp Connect"
-msgstr "Ftp连接"
-
-msgid "Ftp Disconnect"
-msgstr "Ftp断开连接"
-
-msgid "Ftp Download List"
-msgstr "FtpDownload列表"
-
-msgid "Ftp Hidden Files"
-msgstr "FtpHiddenFiles"
-
-msgid "Ftp New"
-msgstr "Ftp新建"
-
-msgid "Ftp Resume Download"
-msgstr "Ftp恢复Download"
-
-msgid "Ftp Select Transfer Mode"
-msgstr "Ftp选择TransferMode"
-
-msgid "Get File Space"
-msgstr "Get檔案空间"
-
-msgid "Go To Dir"
-msgstr "转到到目錄"
-
-msgid "Go To First Entry"
-msgstr "转到到FirstEntry"
-
-msgid "Go To First File"
-msgstr "转到到First檔案"
-
-msgid "Go To Last Entry"
-msgstr "转到到LastEntry"
-
-msgid "Go To Last File"
-msgstr "转到到Last檔案"
-
-msgid "Go To Locked Dir"
-msgstr "转到到Locked目錄"
-
-msgid "Go To Next Entry"
-msgstr "转到到下一个Entry"
-
-msgid "Go To Prev Entry"
-msgstr "转到到上一个Entry"
-
-msgid "Goto Drive A"
-msgstr "转到驱动器A"
-
-msgid "Goto Drive C"
-msgstr "转到驱动器C"
-
-msgid "Goto Drive D"
-msgstr "转到驱动器D"
-
-msgid "Goto Drive E"
-msgstr "转到驱动器E"
-
-msgid "Goto Drive F"
-msgstr "转到驱动器F"
-
-msgid "Goto Drive Z"
-msgstr "转到驱动器Z"
-
-msgid "Goto File"
-msgstr "转到檔案"
-
-msgid "Goto Line"
-msgstr "转到行"
-
-msgid "Goto Next Dir"
-msgstr "转到下一个目錄"
-
-msgid "Goto Next Drive"
-msgstr "转到下一个驱动器"
-
-msgid "Goto Next Local Dir"
-msgstr "转到下一个Local目錄"
-
-msgid "Goto Next Selected"
-msgstr "转到下一个Selected"
-
-msgid "Goto Prev Selected"
-msgstr "转到上一个Selected"
-
-msgid "Goto Previous Dir"
-msgstr "转到上一个目錄"
-
-msgid "Goto Previous Drive"
-msgstr "转到上一个驱动器"
-
-msgid "Goto Previous Local Dir"
-msgstr "转到上一个Local目錄"
-
-msgid "Icon Config"
-msgstr "图标設定"
-
-msgid "Ignore Config"
-msgstr "忽略設定"
-
-msgid "Int Compare Files By Content"
-msgstr "Int比较Files按内容"
-
-msgid "Int Run Command From Bar File"
-msgstr "Int运行命令从栏檔案"
-
-msgid "Intelli Focus"
-msgstr "Intelli焦点"
-
-msgid "Internal Associate"
-msgstr "Internal关联"
-
-msgid "L"
-msgstr "L"
-
-msgid "Language Config"
-msgstr "语言設定"
-
-msgid "Left Activate Tab1"
-msgstr "左侧ActivateTab1"
-
-msgid "Left Activate Tab10"
-msgstr "左侧ActivateTab10"
-
-msgid "Left Activate Tab2"
-msgstr "左侧ActivateTab2"
-
-msgid "Left Activate Tab3"
-msgstr "左侧ActivateTab3"
-
-msgid "Left Activate Tab4"
-msgstr "左侧ActivateTab4"
-
-msgid "Left Activate Tab5"
-msgstr "左侧ActivateTab5"
-
-msgid "Left Activate Tab6"
-msgstr "左侧ActivateTab6"
-
-msgid "Left Activate Tab7"
-msgstr "左侧ActivateTab7"
-
-msgid "Left Activate Tab8"
-msgstr "左侧ActivateTab8"
-
-msgid "Left Activate Tab9"
-msgstr "左侧ActivateTab9"
-
-msgid "Left All Files"
-msgstr "左侧全部Files"
-
-msgid "Left Brief View"
-msgstr "左侧简略查看"
-
-msgid "Left By Date Time"
-msgstr "左侧按日期时间"
-
-msgid "Left By Ext"
-msgstr "左侧按副檔名"
-
-msgid "Left By Name"
-msgstr "左侧按名称"
-
-msgid "Left By Size"
-msgstr "左侧按大小"
-
-msgid "Left Columns View"
-msgstr "左侧列查看"
-
-msgid "Left Comments"
-msgstr "左侧Comments"
-
-msgid "Left Custom View1"
-msgstr "左侧自定义View1"
-
-msgid "Left Custom View2"
-msgstr "左侧自定义View2"
-
-msgid "Left Custom View3"
-msgstr "左侧自定义View3"
-
-msgid "Left Custom View4"
-msgstr "左侧自定义View4"
-
-msgid "Left Custom View5"
-msgstr "左侧自定义View5"
-
-msgid "Left Custom View6"
-msgstr "左侧自定义View6"
-
-msgid "Left Custom View7"
-msgstr "左侧自定义View7"
-
-msgid "Left Custom View8"
-msgstr "左侧自定义View8"
-
-msgid "Left Custom View9"
-msgstr "左侧自定义View9"
-
-msgid "Left Custom View Menu"
-msgstr "左侧自定义查看菜单"
-
-msgid "Left Dir Branch"
-msgstr "左侧目錄Branch"
-
-msgid "Left Dir Branch Sel"
-msgstr "左侧目錄BranchSel"
-
-msgid "Left Equal Right"
-msgstr "左侧相等右侧"
-
-msgid "Left Execs"
-msgstr "左侧Execs"
-
-msgid "Left Flat View"
-msgstr "左侧平铺查看"
-
-msgid "Left Hide Quickview"
-msgstr "左侧隐藏Quickview"
-
-msgid "Left Long"
-msgstr "左侧Long"
-
-msgid "Left Neg Order"
-msgstr "左侧NegOrder"
-
-msgid "Left Next Custom View"
-msgstr "左侧下一个自定义查看"
-
-msgid "Left Path Focus"
-msgstr "左侧Path焦点"
-
-msgid "Left Prev Custom View"
-msgstr "左侧上一个自定义查看"
-
-msgid "Left Quick Internal Only"
-msgstr "左侧快速Internal仅"
-
-msgid "Left Quickview"
-msgstr "左侧Quickview"
-
-msgid "Left Reverse Order"
-msgstr "左侧反转Order"
-
-msgid "Left Short"
-msgstr "左侧Short"
-
-msgid "Left Sort By Attr"
-msgstr "左侧排序按屬性"
-
-msgid "Left Sort By Col1"
-msgstr "左侧排序按Col1"
-
-msgid "Left Sort By Col10"
-msgstr "左侧排序按Col10"
-
-msgid "Left Sort By Col2"
-msgstr "左侧排序按Col2"
-
-msgid "Left Sort By Col3"
-msgstr "左侧排序按Col3"
-
-msgid "Left Sort By Col4"
-msgstr "左侧排序按Col4"
-
-msgid "Left Sort By Col5"
-msgstr "左侧排序按Col5"
-
-msgid "Left Sort By Col6"
-msgstr "左侧排序按Col6"
-
-msgid "Left Sort By Col7"
-msgstr "左侧排序按Col7"
-
-msgid "Left Sort By Col8"
-msgstr "左侧排序按Col8"
-
-msgid "Left Sort By Col9"
-msgstr "左侧排序按Col9"
-
-msgid "Left Sort By Col99"
-msgstr "左侧排序按Col99"
-
-msgid "Left Sort By Date"
-msgstr "左侧排序按日期"
-
-msgid "Left Sort By Ext"
-msgstr "左侧排序按副檔名"
-
-msgid "Left Sort By Name"
-msgstr "左侧排序按名称"
-
-msgid "Left Sort By Size"
-msgstr "左侧排序按大小"
-
-msgid "Left Tabs List"
-msgstr "左侧標籤頁列表"
-
-msgid "Left Thumb View"
-msgstr "左侧Thumb查看"
-
-msgid "Left Thumbs"
-msgstr "左侧Thumbs"
-
-msgid "Left Tree"
-msgstr "左侧树形"
-
-msgid "Left Unsorted"
-msgstr "左侧Unsorted"
-
-msgid "Left User Def"
-msgstr "左侧UserDef"
-
-msgid "Left User Spec"
-msgstr "左侧UserSpec"
-
-msgid "List"
-msgstr "列表"
-
-msgid "List Internal Only"
-msgstr "列表Internal仅"
-
-msgid "Load All On Demand Fields"
-msgstr "加载全部OnDemandFields"
-
-msgid "Load Last Preset"
-msgstr "加载LastPreset"
-
-msgid "Load List"
-msgstr "加载列表"
-
-msgid "Load Names From Clipboard"
-msgstr "加载Names从Clipboard"
-
-msgid "Load Next"
-msgstr "加载下一个"
-
-msgid "Load Next File"
-msgstr "加载下一个檔案"
-
-msgid "Load Preset"
-msgstr "加载Preset"
-
-msgid "Load Preset1"
-msgstr "加载Preset1"
-
-msgid "Load Preset2"
-msgstr "加载Preset2"
-
-msgid "Load Preset3"
-msgstr "加载Preset3"
-
-msgid "Load Preset4"
-msgstr "加载Preset4"
-
-msgid "Load Preset5"
-msgstr "加载Preset5"
-
-msgid "Load Preset6"
-msgstr "加载Preset6"
-
-msgid "Load Preset7"
-msgstr "加载Preset7"
-
-msgid "Load Preset8"
-msgstr "加载Preset8"
-
-msgid "Load Preset9"
-msgstr "加载Preset9"
-
-msgid "Load Prev"
-msgstr "加载上一个"
-
-msgid "Load Prev File"
-msgstr "加载上一个檔案"
-
-msgid "Load Sel On Demand Fields"
-msgstr "加载SelOnDemandFields"
-
-msgid "Load Selection From Clip"
-msgstr "加载Selection从Clip"
-
-msgid "Log Config"
-msgstr "日志設定"
-
-msgid "M"
-msgstr "M"
-
-msgid "Main Font Zoom In"
-msgstr "主界面字体Zoom在"
-
-msgid "Main Font Zoom Out"
-msgstr "主界面字体ZoomOut"
-
-msgid "Mark Current Name Ext"
-msgstr "标记当前名称副檔名"
-
-msgid "Mark Current Path"
-msgstr "标记当前Path"
-
-msgid "Match Src"
-msgstr "匹配Src"
-
-msgid "Maximize"
-msgstr "最大化"
-
-msgid "Minimize"
-msgstr "最小化"
-
-msgid "Mirror Horz"
-msgstr "MirrorHorz"
-
-msgid "Mirror Vert"
-msgstr "MirrorVert"
-
-msgid "Move File"
-msgstr "移动檔案"
-
-msgid "Move Only"
-msgstr "移动仅"
-
-msgid "Multi Rename Files"
-msgstr "Multi重命名Files"
-
-msgid "N Tinstall Driver"
-msgstr "NTinstallDriver"
-
-msgid "N Tremove Driver"
-msgstr "NTremoveDriver"
-
-msgid "Name Ext Mask"
-msgstr "名称副檔名掩码"
-
-msgid "Name Name Mask"
-msgstr "名称名称掩码"
-
-msgid "Net Connect"
-msgstr "Net连接"
-
-msgid "Net Disconnect"
-msgstr "Net断开连接"
-
-msgid "Net Share Dir"
-msgstr "NetShare目錄"
-
-msgid "Net Unshare Dir"
-msgstr "NetUnshare目錄"
-
-msgid "Next Command"
-msgstr "下一个命令"
-
-msgid "Next Favorite Tabs"
-msgstr "下一个Favorite標籤頁"
-
-msgid "Next Group"
-msgstr "下一个组"
-
-msgid "Open As User"
-msgstr "打开AsUser"
-
-msgid "Open Bar"
-msgstr "打开栏"
-
-msgid "Open Controls"
-msgstr "打开Controls"
-
-msgid "Open Desktop"
-msgstr "打开Desktop"
-
-msgid "Open Dir In New Tab"
-msgstr "打开目錄在新建標籤頁"
-
-msgid "Open Dir In New Tab Other"
-msgstr "打开目錄在新建標籤頁其它"
-
-msgid "Open Drive By Index"
-msgstr "打开驱动器按Index"
-
-msgid "Open Drives"
-msgstr "打开驱动器"
-
-msgid "Open Fonts"
-msgstr "打开Fonts"
-
-msgid "Open Network"
-msgstr "打开網路"
-
-msgid "Open New Tab Bg"
-msgstr "打开新建標籤頁Bg"
-
-msgid "Open Printers"
-msgstr "打开Printers"
-
-msgid "Open Recycled"
-msgstr "打开Recycled"
-
-msgid "Open Stash"
-msgstr "打开暂存"
-
-msgid "Open Transfer Manager"
-msgstr "打开TransferManager"
-
-msgid "Open Virtual File System List"
-msgstr "打开Virtual檔案系统列表"
-
-msgid "Openi Cloud"
-msgstr "OpeniCloud"
-
-msgid "Page Advanced"
-msgstr "PageAdvanced"
-
-msgid "Page Load Save"
-msgstr "Page加载儲存"
-
-msgid "Page Next"
-msgstr "Page下一个"
-
-msgid "Page Plugins"
-msgstr "Page外掛程式"
-
-msgid "Page Prev"
-msgstr "Page上一个"
-
-msgid "Page Results"
-msgstr "PageResults"
-
-msgid "Page Standard"
-msgstr "PageStandard"
-
-msgid "Panels Splitter Per Pos"
-msgstr "面板SplitterPerPos"
-
-msgid "Plgn Ext Mask"
-msgstr "Plgn副檔名掩码"
-
-msgid "Plgn Name Mask"
-msgstr "Plgn名称掩码"
-
-msgid "Plugins Config"
-msgstr "外掛程式設定"
-
-msgid "Prev Command"
-msgstr "上一个命令"
-
-msgid "Previous Favorite Tabs"
-msgstr "上一个Favorite標籤頁"
-
-msgid "Print"
-msgstr "Print"
-
-msgid "Print Dir"
-msgstr "Print目錄"
-
-msgid "Print Dir Sub"
-msgstr "Print目錄Sub"
-
-msgid "Print Setup"
-msgstr "PrintSetup"
-
-msgid "Quick Search Config"
-msgstr "快速搜索設定"
-
-msgid "R"
-msgstr "R"
-
-msgid "Refresh Config"
-msgstr "刷新設定"
-
-msgid "Register"
-msgstr "Register"
-
-msgid "Reload Favorite Tabs"
-msgstr "重新加载Favorite標籤頁"
-
-msgid "Reload Sel Thumbs"
-msgstr "重新加载SelThumbs"
-
-msgid "Remove All Tabs"
-msgstr "Remove全部標籤頁"
-
-msgid "Remove From Stash"
-msgstr "Remove从暂存"
-
-msgid "Remove Tab"
-msgstr "Remove標籤頁"
-
-msgid "Ren Mov"
-msgstr "RenMov"
-
-msgid "Rename No Ask"
-msgstr "重命名NoAsk"
-
-msgid "Rename Only"
-msgstr "重命名仅"
-
-msgid "Rename Preset"
-msgstr "重命名Preset"
-
-msgid "Rename Single File"
-msgstr "重命名Single檔案"
-
-msgid "Reread Source"
-msgstr "Reread源"
-
-msgid "Resave Favorite Tabs"
-msgstr "ResaveFavorite標籤頁"
-
-msgid "Restore"
-msgstr "还原"
-
-msgid "Return"
-msgstr "Return"
-
-msgid "Reveal In System File Manager"
-msgstr "Reveal在系统檔案Manager"
-
-msgid "Right Activate Tab1"
-msgstr "右侧ActivateTab1"
-
-msgid "Right Activate Tab10"
-msgstr "右侧ActivateTab10"
-
-msgid "Right Activate Tab2"
-msgstr "右侧ActivateTab2"
-
-msgid "Right Activate Tab3"
-msgstr "右侧ActivateTab3"
-
-msgid "Right Activate Tab4"
-msgstr "右侧ActivateTab4"
-
-msgid "Right Activate Tab5"
-msgstr "右侧ActivateTab5"
-
-msgid "Right Activate Tab6"
-msgstr "右侧ActivateTab6"
-
-msgid "Right Activate Tab7"
-msgstr "右侧ActivateTab7"
-
-msgid "Right Activate Tab8"
-msgstr "右侧ActivateTab8"
-
-msgid "Right Activate Tab9"
-msgstr "右侧ActivateTab9"
-
-msgid "Right All Files"
-msgstr "右侧全部Files"
-
-msgid "Right Brief View"
-msgstr "右侧简略查看"
-
-msgid "Right By Date Time"
-msgstr "右侧按日期时间"
-
-msgid "Right By Ext"
-msgstr "右侧按副檔名"
-
-msgid "Right By Name"
-msgstr "右侧按名称"
-
-msgid "Right By Size"
-msgstr "右侧按大小"
-
-msgid "Right Columns View"
-msgstr "右侧列查看"
-
-msgid "Right Comments"
-msgstr "右侧Comments"
-
-msgid "Right Custom View1"
-msgstr "右侧自定义View1"
-
-msgid "Right Custom View2"
-msgstr "右侧自定义View2"
-
-msgid "Right Custom View3"
-msgstr "右侧自定义View3"
-
-msgid "Right Custom View4"
-msgstr "右侧自定义View4"
-
-msgid "Right Custom View5"
-msgstr "右侧自定义View5"
-
-msgid "Right Custom View6"
-msgstr "右侧自定义View6"
-
-msgid "Right Custom View7"
-msgstr "右侧自定义View7"
-
-msgid "Right Custom View8"
-msgstr "右侧自定义View8"
-
-msgid "Right Custom View9"
-msgstr "右侧自定义View9"
-
-msgid "Right Custom View Menu"
-msgstr "右侧自定义查看菜单"
-
-msgid "Right Dir Branch"
-msgstr "右侧目錄Branch"
-
-msgid "Right Dir Branch Sel"
-msgstr "右侧目錄BranchSel"
-
-msgid "Right Equal Left"
-msgstr "右侧相等左侧"
-
-msgid "Right Execs"
-msgstr "右侧Execs"
-
-msgid "Right Flat View"
-msgstr "右侧平铺查看"
-
-msgid "Right Hide Quickview"
-msgstr "右侧隐藏Quickview"
-
-msgid "Right Long"
-msgstr "右侧Long"
-
-msgid "Right Neg Order"
-msgstr "右侧NegOrder"
-
-msgid "Right Next Custom View"
-msgstr "右侧下一个自定义查看"
-
-msgid "Right Path Focus"
-msgstr "右侧Path焦点"
-
-msgid "Right Prev Custom View"
-msgstr "右侧上一个自定义查看"
-
-msgid "Right Quick Internal Only"
-msgstr "右侧快速Internal仅"
-
-msgid "Right Quickview"
-msgstr "右侧Quickview"
-
-msgid "Right Reverse Order"
-msgstr "右侧反转Order"
-
-msgid "Right Short"
-msgstr "右侧Short"
-
-msgid "Right Sort By Attr"
-msgstr "右侧排序按屬性"
-
-msgid "Right Sort By Col1"
-msgstr "右侧排序按Col1"
-
-msgid "Right Sort By Col10"
-msgstr "右侧排序按Col10"
-
-msgid "Right Sort By Col2"
-msgstr "右侧排序按Col2"
-
-msgid "Right Sort By Col3"
-msgstr "右侧排序按Col3"
-
-msgid "Right Sort By Col4"
-msgstr "右侧排序按Col4"
-
-msgid "Right Sort By Col5"
-msgstr "右侧排序按Col5"
-
-msgid "Right Sort By Col6"
-msgstr "右侧排序按Col6"
-
-msgid "Right Sort By Col7"
-msgstr "右侧排序按Col7"
-
-msgid "Right Sort By Col8"
-msgstr "右侧排序按Col8"
-
-msgid "Right Sort By Col9"
-msgstr "右侧排序按Col9"
-
-msgid "Right Sort By Col99"
-msgstr "右侧排序按Col99"
-
-msgid "Right Sort By Date"
-msgstr "右侧排序按日期"
-
-msgid "Right Sort By Ext"
-msgstr "右侧排序按副檔名"
-
-msgid "Right Sort By Name"
-msgstr "右侧排序按名称"
-
-msgid "Right Sort By Size"
-msgstr "右侧排序按大小"
-
-msgid "Right Tabs List"
-msgstr "右侧標籤頁列表"
-
-msgid "Right Thumb View"
-msgstr "右侧Thumb查看"
-
-msgid "Right Thumbs"
-msgstr "右侧Thumbs"
-
-msgid "Right Tree"
-msgstr "右侧树形"
-
-msgid "Right Unsorted"
-msgstr "右侧Unsorted"
-
-msgid "Right User Def"
-msgstr "右侧UserDef"
-
-msgid "Right User Spec"
-msgstr "右侧UserSpec"
-
-msgid "Rotate180"
-msgstr "Rotate180"
-
-msgid "Rotate270"
-msgstr "Rotate270"
-
-msgid "Rotate90"
-msgstr "Rotate90"
-
-msgid "S"
-msgstr "S"
-
-msgid "Save As"
-msgstr "儲存As"
-
-msgid "Save Description"
-msgstr "儲存Description"
-
-msgid "Save Details To File"
-msgstr "儲存详细信息到檔案"
-
-msgid "Save Details To File A"
-msgstr "儲存详细信息到檔案A"
-
-msgid "Save Details To File W"
-msgstr "儲存详细信息到檔案W"
-
-msgid "Save File Details To File"
-msgstr "儲存檔案详细信息到檔案"
-
-msgid "Save Left"
-msgstr "儲存左侧"
-
-msgid "Save Preset"
-msgstr "儲存Preset"
-
-msgid "Save Preset As"
-msgstr "儲存PresetAs"
-
-msgid "Save Right"
-msgstr "儲存右侧"
-
-msgid "Save Selection To File A"
-msgstr "儲存Selection到檔案A"
-
-msgid "Save Selection To File W"
-msgstr "儲存Selection到檔案W"
-
-msgid "Screenshot"
-msgstr "Screenshot"
-
-msgid "Screenshot Delay3sec"
-msgstr "ScreenshotDelay3sec"
-
-msgid "Screenshot Delay5sec"
-msgstr "ScreenshotDelay5sec"
-
-msgid "Screenshot With Delay"
-msgstr "Screenshot使用Delay"
-
-msgid "Search For"
-msgstr "搜索For"
-
-msgid "Search Standalone"
-msgstr "搜索Standalone"
-
-msgid "Select All Both"
-msgstr "选择全部Both"
-
-msgid "Select All Folders"
-msgstr "选择全部Folders"
-
-msgid "Select Both"
-msgstr "选择Both"
-
-msgid "Select Clear"
-msgstr "选择清除"
-
-msgid "Select Copy Default"
-msgstr "选择复制默认"
-
-msgid "Select Copy Left To Right"
-msgstr "选择复制左侧到右侧"
-
-msgid "Select Copy Reverse"
-msgstr "选择复制反转"
-
-msgid "Select Copy Right To Left"
-msgstr "选择复制右侧到左侧"
-
-msgid "Select Current Extension"
-msgstr "选择当前副檔名"
-
-msgid "Select Current Name"
-msgstr "选择当前名称"
-
-msgid "Select Current Name Ext"
-msgstr "选择当前名称副檔名"
-
-msgid "Select Current Path"
-msgstr "选择当前Path"
-
-msgid "Select Delete Both"
-msgstr "选择删除Both"
-
-msgid "Select Delete Left"
-msgstr "选择删除左侧"
-
-msgid "Select Delete Right"
-msgstr "选择删除右侧"
-
-msgid "Select Files"
-msgstr "选择Files"
-
-msgid "Select Folders"
-msgstr "选择Folders"
-
-msgid "Separate Tree1"
-msgstr "分离Tree1"
-
-msgid "Separate Tree2"
-msgstr "分离Tree2"
-
-msgid "Separate Tree Off"
-msgstr "分离树形Off"
-
-msgid "Set All Tabs Option Dirs In New Tab"
-msgstr "Set全部標籤頁OptionDirs在新建標籤頁"
-
-msgid "Set All Tabs Option Normal"
-msgstr "Set全部標籤頁OptionNormal"
-
-msgid "Set All Tabs Option Path Locked"
-msgstr "Set全部標籤頁OptionPathLocked"
-
-msgid "Set All Tabs Option Path Resets"
-msgstr "Set全部標籤頁OptionPathResets"
-
-msgid "Set Attrib"
-msgstr "SetAttrib"
-
-msgid "Set Sort Mode"
-msgstr "Set排序Mode"
-
-msgid "Set Tab Option Dirs In New Tab"
-msgstr "Set標籤頁OptionDirs在新建標籤頁"
-
-msgid "Set Tab Option Normal"
-msgstr "Set標籤頁OptionNormal"
-
-msgid "Set Tab Option Path Locked"
-msgstr "Set標籤頁OptionPathLocked"
-
-msgid "Set Tab Option Path Resets"
-msgstr "Set標籤頁OptionPathResets"
-
-msgid "Share"
-msgstr "Share"
-
-msgid "Show As Wrap Text"
-msgstr "显示AsWrap文本"
-
-msgid "Show Button Menu"
-msgstr "显示按钮菜单"
-
-msgid "Show File User"
-msgstr "显示檔案User"
-
-msgid "Show Hint"
-msgstr "显示Hint"
-
-msgid "Show Main Menu"
-msgstr "显示主界面菜单"
-
-msgid "Show Only Selected"
-msgstr "显示仅Selected"
-
-msgid "Show Presets Menu"
-msgstr "显示Presets菜单"
-
-msgid "Show Quick Search"
-msgstr "显示快速搜索"
-
-msgid "Show Remote Menu"
-msgstr "显示Remote菜单"
-
-msgid "Show Transparency"
-msgstr "显示Transparency"
-
-msgid "Shrink Selection"
-msgstr "ShrinkSelection"
-
-msgid "Sort Presets"
-msgstr "排序Presets"
-
-msgid "Spread Selection"
-msgstr "SpreadSelection"
-
-msgid "Src Activate Tab1"
-msgstr "SrcActivateTab1"
-
-msgid "Src Activate Tab10"
-msgstr "SrcActivateTab10"
-
-msgid "Src Activate Tab2"
-msgstr "SrcActivateTab2"
-
-msgid "Src Activate Tab3"
-msgstr "SrcActivateTab3"
-
-msgid "Src Activate Tab4"
-msgstr "SrcActivateTab4"
-
-msgid "Src Activate Tab5"
-msgstr "SrcActivateTab5"
-
-msgid "Src Activate Tab6"
-msgstr "SrcActivateTab6"
-
-msgid "Src Activate Tab7"
-msgstr "SrcActivateTab7"
-
-msgid "Src Activate Tab8"
-msgstr "SrcActivateTab8"
-
-msgid "Src Activate Tab9"
-msgstr "SrcActivateTab9"
-
-msgid "Src All Files"
-msgstr "Src全部Files"
-
-msgid "Src By Date Time"
-msgstr "Src按日期时间"
-
-msgid "Src By Ext"
-msgstr "Src按副檔名"
-
-msgid "Src By Name"
-msgstr "Src按名称"
-
-msgid "Src By Size"
-msgstr "Src按大小"
-
-msgid "Src Comments"
-msgstr "SrcComments"
-
-msgid "Src Custom View1"
-msgstr "Src自定义View1"
-
-msgid "Src Custom View2"
-msgstr "Src自定义View2"
-
-msgid "Src Custom View3"
-msgstr "Src自定义View3"
-
-msgid "Src Custom View4"
-msgstr "Src自定义View4"
-
-msgid "Src Custom View5"
-msgstr "Src自定义View5"
-
-msgid "Src Custom View6"
-msgstr "Src自定义View6"
-
-msgid "Src Custom View7"
-msgstr "Src自定义View7"
-
-msgid "Src Custom View8"
-msgstr "Src自定义View8"
-
-msgid "Src Custom View9"
-msgstr "Src自定义View9"
-
-msgid "Src Custom View Menu"
-msgstr "Src自定义查看菜单"
-
-msgid "Src Execs"
-msgstr "SrcExecs"
-
-msgid "Src Hide Quickview"
-msgstr "Src隐藏Quickview"
-
-msgid "Src Long"
-msgstr "SrcLong"
-
-msgid "Src Neg Order"
-msgstr "SrcNegOrder"
-
-msgid "Src Next Custom View"
-msgstr "Src下一个自定义查看"
-
-msgid "Src Open Drives"
-msgstr "Src打开驱动器"
-
-msgid "Src Path Focus"
-msgstr "SrcPath焦点"
-
-msgid "Src Prev Custom View"
-msgstr "Src上一个自定义查看"
-
-msgid "Src Quick Internal Only"
-msgstr "Src快速Internal仅"
-
-msgid "Src Quickview"
-msgstr "SrcQuickview"
-
-msgid "Src Short"
-msgstr "SrcShort"
-
-msgid "Src Sort By Col1"
-msgstr "Src排序按Col1"
-
-msgid "Src Sort By Col10"
-msgstr "Src排序按Col10"
-
-msgid "Src Sort By Col2"
-msgstr "Src排序按Col2"
-
-msgid "Src Sort By Col3"
-msgstr "Src排序按Col3"
-
-msgid "Src Sort By Col4"
-msgstr "Src排序按Col4"
-
-msgid "Src Sort By Col5"
-msgstr "Src排序按Col5"
-
-msgid "Src Sort By Col6"
-msgstr "Src排序按Col6"
-
-msgid "Src Sort By Col7"
-msgstr "Src排序按Col7"
-
-msgid "Src Sort By Col8"
-msgstr "Src排序按Col8"
-
-msgid "Src Sort By Col9"
-msgstr "Src排序按Col9"
-
-msgid "Src Sort By Col99"
-msgstr "Src排序按Col99"
-
-msgid "Src Tabs List"
-msgstr "Src標籤頁列表"
-
-msgid "Src Thumbs"
-msgstr "SrcThumbs"
-
-msgid "Src Tree"
-msgstr "Src树形"
-
-msgid "Src Unsorted"
-msgstr "SrcUnsorted"
-
-msgid "Src User Def"
-msgstr "SrcUserDef"
-
-msgid "Src User Spec"
-msgstr "SrcUserSpec"
-
-msgid "Switch83 Names"
-msgstr "Switch83Names"
-
-msgid "Switch Dir Sort"
-msgstr "切换目錄排序"
-
-msgid "Switch Hid"
-msgstr "切换Hid"
-
-msgid "Switch Hid Sys"
-msgstr "切换HidSys"
-
-msgid "Switch Ignore List"
-msgstr "切换忽略列表"
-
-msgid "Switch Long Names"
-msgstr "切换LongNames"
-
-msgid "Switch Overlay Icons"
-msgstr "切换OverlayIcons"
-
-msgid "Switch Separate Tree"
-msgstr "切换分离树形"
-
-msgid "Switch Sys"
-msgstr "切换Sys"
-
-msgid "Switch To Next Tab"
-msgstr "切换到下一个標籤頁"
-
-msgid "Switch To Previous Tab"
-msgstr "切换到上一个標籤頁"
-
-msgid "Switch Watch Dirs"
-msgstr "切换WatchDirs"
-
-msgid "Switch X64 Redirection"
-msgstr "切换X64Redirection"
-
-msgid "Sync Change Dir"
-msgstr "同步Change目錄"
-
-msgid "Sys Info"
-msgstr "Sys信息"
-
-msgid "Thumbnails Config"
-msgstr "缩略图設定"
-
-msgid "Time Ext Mask"
-msgstr "时间副檔名掩码"
-
-msgid "Time Name Mask"
-msgstr "时间名称掩码"
-
-msgid "Toggle Lock Current Tab"
-msgstr "切换Lock当前標籤頁"
-
-msgid "Toggle Lock Dca Current Tab"
-msgstr "切换LockDca当前標籤頁"
-
-msgid "Toggle Selection In Name"
-msgstr "切换Selection在名称"
-
-msgid "Toggle Separate Tree1"
-msgstr "切换分离Tree1"
-
-msgid "Toggle Separate Tree2"
-msgstr "切换分离Tree2"
-
-msgid "Trg Activate Tab1"
-msgstr "TrgActivateTab1"
-
-msgid "Trg Activate Tab10"
-msgstr "TrgActivateTab10"
-
-msgid "Trg Activate Tab2"
-msgstr "TrgActivateTab2"
-
-msgid "Trg Activate Tab3"
-msgstr "TrgActivateTab3"
-
-msgid "Trg Activate Tab4"
-msgstr "TrgActivateTab4"
-
-msgid "Trg Activate Tab5"
-msgstr "TrgActivateTab5"
-
-msgid "Trg Activate Tab6"
-msgstr "TrgActivateTab6"
-
-msgid "Trg Activate Tab7"
-msgstr "TrgActivateTab7"
-
-msgid "Trg Activate Tab8"
-msgstr "TrgActivateTab8"
-
-msgid "Trg Activate Tab9"
-msgstr "TrgActivateTab9"
-
-msgid "Trg Next Custom View"
-msgstr "Trg下一个自定义查看"
-
-msgid "Trg Prev Custom View"
-msgstr "Trg上一个自定义查看"
-
-msgid "Trg Sort By Col1"
-msgstr "Trg排序按Col1"
-
-msgid "Trg Sort By Col10"
-msgstr "Trg排序按Col10"
-
-msgid "Trg Sort By Col2"
-msgstr "Trg排序按Col2"
-
-msgid "Trg Sort By Col3"
-msgstr "Trg排序按Col3"
-
-msgid "Trg Sort By Col4"
-msgstr "Trg排序按Col4"
-
-msgid "Trg Sort By Col5"
-msgstr "Trg排序按Col5"
-
-msgid "Trg Sort By Col6"
-msgstr "Trg排序按Col6"
-
-msgid "Trg Sort By Col7"
-msgstr "Trg排序按Col7"
-
-msgid "Trg Sort By Col8"
-msgstr "Trg排序按Col8"
-
-msgid "Trg Sort By Col9"
-msgstr "Trg排序按Col9"
-
-msgid "Trg Sort By Col99"
-msgstr "Trg排序按Col99"
-
-msgid "Trg Tabs List"
-msgstr "Trg標籤頁列表"
-
-msgid "Undo"
-msgstr "Undo"
-
-msgid "Universal Single Direct Sort"
-msgstr "UniversalSingleDirect排序"
-
-msgid "Unload Plugins"
-msgstr "Unload外掛程式"
-
-msgid "Unmark Current Name Ext"
-msgstr "取消标记当前名称副檔名"
-
-msgid "Unmark Current Path"
-msgstr "取消标记当前Path"
-
-msgid "Unpack Files"
-msgstr "UnpackFiles"
-
-msgid "Unselect Current Extension"
-msgstr "Unselect当前副檔名"
-
-msgid "Unselect Current Name"
-msgstr "Unselect当前名称"
-
-msgid "Unselect Current Name Ext"
-msgstr "Unselect当前名称副檔名"
-
-msgid "Unselect Current Path"
-msgstr "Unselect当前Path"
-
-msgid "User Menu1"
-msgstr "UserMenu1"
-
-msgid "User Menu10"
-msgstr "UserMenu10"
-
-msgid "User Menu2"
-msgstr "UserMenu2"
-
-msgid "User Menu3"
-msgstr "UserMenu3"
-
-msgid "User Menu4"
-msgstr "UserMenu4"
-
-msgid "User Menu5"
-msgstr "UserMenu5"
-
-msgid "User Menu6"
-msgstr "UserMenu6"
-
-msgid "User Menu7"
-msgstr "UserMenu7"
-
-msgid "User Menu8"
-msgstr "UserMenu8"
-
-msgid "User Menu9"
-msgstr "UserMenu9"
-
-msgid "Version Info"
-msgstr "Version信息"
-
-msgid "Vertical Panels"
-msgstr "垂直面板"
-
-msgid "View History"
-msgstr "查看歷史"
-
-msgid "View Log File"
-msgstr "查看日志檔案"
-
-msgid "View Rename Log File"
-msgstr "查看重命名日志檔案"
-
-msgid "View Searches"
-msgstr "查看Searches"
-
-msgid "Vis Bread Crumbs"
-msgstr "VisBreadCrumbs"
-
-msgid "Vis Cmd Line"
-msgstr "VisCmd行"
-
-msgid "Vis Cur Dir"
-msgstr "VisCur目錄"
-
-msgid "Vis Dir Tabs"
-msgstr "Vis目錄標籤頁"
-
-msgid "Vis Drive Buttons"
-msgstr "Vis驱动器Buttons"
-
-msgid "Vis Drive Combo"
-msgstr "Vis驱动器Combo"
-
-msgid "Vis Flat Drive Buttons"
-msgstr "Vis平铺驱动器Buttons"
-
-msgid "Vis Flat Interface"
-msgstr "Vis平铺Interface"
-
-msgid "Vis Hist Hot Buttons"
-msgstr "VisHistHotButtons"
-
-msgid "Vis Key Buttons"
-msgstr "VisKeyButtons"
-
-msgid "Vis Statusbar"
-msgstr "Vis状态栏"
-
-msgid "Vis Tab Header"
-msgstr "Vis標籤頁Header"
-
-msgid "Vis Two Drive Buttons"
-msgstr "VisTwo驱动器Buttons"
-
-msgid "Vis XP Theme Background"
-msgstr "VisXP主题后台"
-
-msgid "Visit Home Page"
-msgstr "Visit主目錄Page"
-
-msgid "Volume Id"
-msgstr "卷Id"
-
-msgid "Word Wrap"
-msgstr "WordWrap"
-
-msgid "Work With Directory Hotlist"
-msgstr "Work使用目錄Hotlist"
-
-msgid "Z"
-msgstr "Z"
-
-msgid "Zip Packer Config"
-msgstr "Zip打包器設定"
-
-msgid "Zoom"
-msgstr "Zoom"
-
-msgid "about"
-msgstr "about"
-
-msgid "algo"
-msgstr "algo"
-
-msgid "configdirhotlist"
-msgstr "configdirhotlist"
-
-msgid "configtoolbars"
-msgstr "configtoolbars"
-
-msgid "dirhotlist"
-msgstr "dirhotlist"
-
-msgid "doanycmcommand"
-msgstr "doanycmcommand"
-
-msgid "extractfiles"
-msgstr "extractfiles"
-
-msgid "fileassoc"
-msgstr "fileassoc"
-
-msgid "iets"
-msgstr "iets"
-
-msgid "ime"
-msgstr "ime"
-
-msgid "jak"
-msgstr "jak"
-
-msgid "markunmarkall"
-msgstr "markunmarkall"
-
-msgid "n"
-msgstr "n"
-
-msgid "name"
-msgstr "name"
-
-msgid "navn"
-msgstr "navn"
-
-msgid "nek ukaz"
-msgstr "nekukaz"
-
-msgid "noget"
-msgstr "noget"
-
-msgid "openstash"
-msgstr "openstash"
-
-msgid "runterm"
-msgstr "runterm"
-
-msgid "something"
-msgstr "something"
-
-msgid "somthing"
-msgstr "somthing"
-
-msgid "srcopendrives"
-msgstr "srcopendrives"
-
-msgid "textchaged"
-msgstr "textchaged"
-
-msgid "valami"
-msgstr "valami"
-
-msgid "view"
-msgstr "view"
-
-msgid "System Language"
-msgstr "系統語言"
-
-msgid "Detected system language: %s"
-msgstr "偵測到系統語言：%s"
-
-msgid "Your system language (%s) is not supported — displaying in English"
-msgstr "您的系統語言（%s）尚未支援，已改以英文顯示"

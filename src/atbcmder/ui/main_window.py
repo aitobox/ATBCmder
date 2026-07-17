@@ -2465,6 +2465,7 @@ class MainWindow(QMainWindow):
 
         self._op_worker.progress.connect(self._op_dialog.update_progress)
         self._op_worker.finished.connect(self._on_operation_finished)
+        self._op_worker.trash_unavailable.connect(self._on_trash_unavailable)
         self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
 
         self._op_worker.start()
@@ -2497,6 +2498,35 @@ class MainWindow(QMainWindow):
         choice = dlg.resolution
         if self._op_worker:
             self._op_worker.resolve_conflict(choice)
+
+    def _on_trash_unavailable(self, path: str, error_message: str) -> None:
+        """Handle trash-unavailable signal from DeleteWorker.
+
+        Shows a dialog informing the user that the volume (e.g. Samba mount)
+        does not have a trash/recycle bin and asks whether to permanently delete.
+        """
+        name = os.path.basename(path)
+        msg = QMessageBox(self)
+        msg.setWindowTitle(tr("Trash Unavailable"))
+        msg.setIcon(QMessageBox.Icon.Warning)
+        msg.setText(
+            tr("The volume does not have a Trash (recycle bin).\n\n"
+               "\"%s\" will be permanently deleted and cannot be recovered.\n\n"
+               "Do you want to permanently delete this item?") % name
+        )
+        msg.setStandardButtons(
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+        )
+        msg.setDefaultButton(QMessageBox.StandardButton.No)
+        for btn in msg.buttons():
+            btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        result = msg.exec()
+
+        if self._op_worker:
+            if result == QMessageBox.StandardButton.Yes:
+                self._op_worker.resolve_no_trash("delete")
+            else:
+                self._op_worker.resolve_no_trash("skip")
 
     def cmd_MakeDir(self) -> None:
         model = self.active_panel.current_model()

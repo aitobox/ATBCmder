@@ -172,6 +172,15 @@ def current_language() -> str:
     return _current_language
 
 
+def detect_system_language() -> str:
+    """Return the raw system locale language code, e.g. 'zh_CN' or 'en'."""
+    try:
+        lang_code, _ = _locale.getlocale()
+        return lang_code or "en"
+    except Exception:
+        return "en"
+
+
 def list_available_languages(locale_dir: Optional[str] = None) -> list[str]:
     """Return a list of available language codes from *locale_dir*."""
     if locale_dir is None:

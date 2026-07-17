@@ -53,6 +53,20 @@ class TestI18n:
         langs = list_available_languages("/nonexistent/path")
         assert "en" in langs
 
+    def test_detect_system_language(self, monkeypatch):
+        from atbcmder.core.i18n import detect_system_language
+        import locale
+        
+        # Test valid locale
+        monkeypatch.setattr(locale, "getlocale", lambda: ("zh_CN", "UTF-8"))
+        assert detect_system_language() == "zh_CN"
+        
+        # Test exception fallback
+        def raise_err():
+            raise ValueError("Unknown locale")
+        monkeypatch.setattr(locale, "getlocale", raise_err)
+        assert detect_system_language() == "en"
+
 
 def test_change_language_swaps_translation():
     from atbcmder.core import i18n

@@ -1520,19 +1520,19 @@ class MainWindow(QMainWindow):
 
     def _init_fkeys(self) -> None:
         fkeys = [
-            ("F3 View", self.cmd_View),
-            ("F4 Edit", self.cmd_Edit),
-            ("F5 Copy", self.cmd_Copy),
-            ("F6 Move", self.cmd_Move),
-            ("F7 Mkdir", self.cmd_MakeDir),
-            ("F8 Delete", self.cmd_Delete),
-            ("F9 Refresh", self.cmd_Refresh),
-            ("F10 Exit", self.close)
+            (tr("F3 View"), self.cmd_View),
+            (tr("F4 Edit"), self.cmd_Edit),
+            (tr("F5 Copy"), self.cmd_Copy),
+            (tr("F6 Move"), self.cmd_Move),
+            (tr("F7 Mkdir"), self.cmd_MakeDir),
+            (tr("F8 Delete"), self.cmd_Delete),
+            (tr("F9 Refresh"), self.cmd_Refresh),
+            (tr("F10 Exit"), self.close)
         ]
 
         self._fkey_buttons = []
         for label, slot in fkeys:
-            btn = QPushButton(tr(label), self)
+            btn = QPushButton(label, self)
             btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             btn.clicked.connect(slot)
             self.fkeys_layout.addWidget(btn)

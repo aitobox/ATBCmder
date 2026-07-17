@@ -749,3 +749,14 @@ _ZH_CN_EXTRA4.update({
     "View File": "查看文件",
     "View File Details": "查看文件详情",
 })
+
+_ZH_CN_EXTRA4.update({
+    "F3 View": "F3 查看",
+    "F4 Edit": "F4 编辑",
+    "F5 Copy": "F5 复制",
+    "F6 Move": "F6 移动",
+    "F7 Mkdir": "F7 新建目录",
+    "F8 Delete": "F8 删除",
+    "F9 Refresh": "F9 刷新",
+    "F10 Exit": "F10 退出",
+})

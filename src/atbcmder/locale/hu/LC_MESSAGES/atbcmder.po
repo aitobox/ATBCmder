@@ -1566,6 +1566,30 @@ msgstr "Kibontás sikeresen befejeződött."
 msgid "F&avorites"
 msgstr "Ked&vencek"
 
+msgid "F10 Exit"
+msgstr ""
+
+msgid "F3 View"
+msgstr ""
+
+msgid "F4 Edit"
+msgstr ""
+
+msgid "F5 Copy"
+msgstr ""
+
+msgid "F6 Move"
+msgstr ""
+
+msgid "F7 Mkdir"
+msgstr ""
+
+msgid "F8 Delete"
+msgstr ""
+
+msgid "F9 Refresh"
+msgstr ""
+
 msgid "Failed"
 msgstr ""
 

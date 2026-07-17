@@ -2070,6 +2070,38 @@ msgstr ""
 msgid "F&avorites"
 msgstr ""
 
+#: src/atbcmder/ui/main_window.py:1530
+msgid "F10 Exit"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1523
+msgid "F3 View"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1524
+msgid "F4 Edit"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1525
+msgid "F5 Copy"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1526
+msgid "F6 Move"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1527
+msgid "F7 Mkdir"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1528
+msgid "F8 Delete"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1529
+msgid "F9 Refresh"
+msgstr ""
+
 #: src/atbcmder/ui/archive_dlg.py:432
 #: src/atbcmder/ui/sync_dirs_dlg.py:419
 #: src/atbcmder/ui/split_link_dlg.py:326

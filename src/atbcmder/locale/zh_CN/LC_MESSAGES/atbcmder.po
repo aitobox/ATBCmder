@@ -1538,6 +1538,30 @@ msgstr "解压成功完成。"
 msgid "F&avorites"
 msgstr "收藏夹(&A)"
 
+msgid "F10 Exit"
+msgstr "F10 退出"
+
+msgid "F3 View"
+msgstr "F3 查看"
+
+msgid "F4 Edit"
+msgstr "F4 编辑"
+
+msgid "F5 Copy"
+msgstr "F5 复制"
+
+msgid "F6 Move"
+msgstr "F6 移动"
+
+msgid "F7 Mkdir"
+msgstr "F7 新建目录"
+
+msgid "F8 Delete"
+msgstr "F8 删除"
+
+msgid "F9 Refresh"
+msgstr "F9 刷新"
+
 msgid "Failed"
 msgstr "失败"
 

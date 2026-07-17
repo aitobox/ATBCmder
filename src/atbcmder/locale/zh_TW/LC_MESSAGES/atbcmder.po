@@ -4264,3 +4264,231 @@ msgstr "檔案面板"
 
 msgid "Differ"
 msgstr "比較器"
+
+msgid "Activate Tab By Index 1"
+msgstr "啟用標籤頁 1"
+
+msgid "Activate Tab By Index 2"
+msgstr "啟用標籤頁 2"
+
+msgid "Activate Tab By Index 3"
+msgstr "啟用標籤頁 3"
+
+msgid "Activate Tab By Index 4"
+msgstr "啟用標籤頁 4"
+
+msgid "Activate Tab By Index 5"
+msgstr "啟用標籤頁 5"
+
+msgid "Activate Tab By Index 6"
+msgstr "啟用標籤頁 6"
+
+msgid "Activate Tab By Index 7"
+msgstr "啟用標籤頁 7"
+
+msgid "Activate Tab By Index 8"
+msgstr "啟用標籤頁 8"
+
+msgid "Activate Tab By Index 9"
+msgstr "啟用標籤頁 9"
+
+msgid "Add Filename To Command Line"
+msgstr "新增檔案名到命令列"
+
+msgid "Add New Search"
+msgstr "新增新搜索"
+
+msgid "Add Path And Filename To Command Line"
+msgstr "新增路径和檔案名到命令列"
+
+msgid "Calculate Space"
+msgstr "计算空间"
+
+msgid "Cancel Close"
+msgstr "取消关闭"
+
+msgid "Config Directory Hot List"
+msgstr "設定目錄常用列表"
+
+msgid "Context Menu"
+msgstr "上下文菜单"
+
+msgid "Copy Left To Right"
+msgstr "从左向右复制"
+
+msgid "Copy Right To Left"
+msgstr "从右向左复制"
+
+msgid "Copy Same Panel"
+msgstr "复制到相同面板"
+
+msgid "Count Directory Content"
+msgstr "统计目錄内容"
+
+msgid "Do Any Cm Command"
+msgstr "執行任何Cm命令"
+
+msgid "Edit Find"
+msgstr "编辑尋找"
+
+msgid "Edit Find Next"
+msgstr "编辑尋找下一个"
+
+msgid "Edit Find Previous"
+msgstr "编辑尋找上一个"
+
+msgid "Edit Select All"
+msgstr "编辑全选"
+
+msgid "Exit Viewer"
+msgstr "結束查看器"
+
+msgid "File Exit"
+msgstr "檔案結束"
+
+msgid "File Properties"
+msgstr "檔案屬性"
+
+msgid "File Save"
+msgstr "檔案儲存"
+
+msgid "Find"
+msgstr "尋找"
+
+msgid "Find Previous"
+msgstr "尋找上一个"
+
+msgid "First Difference"
+msgstr "第一个不同点"
+
+msgid "Flat View Selection"
+msgstr "平铺檢視选择"
+
+msgid "Focus Tree View"
+msgstr "聚焦树形檢視"
+
+msgid "Help"
+msgstr "說明"
+
+msgid "Horizontal File Panels"
+msgstr "水平檔案面板"
+
+msgid "Image Center"
+msgstr "图片居中"
+
+msgid "Invoke Editor"
+msgstr "调用编辑器"
+
+msgid "Last Difference"
+msgstr "最后一个不同点"
+
+msgid "Last Search"
+msgstr "上次搜索"
+
+msgid "Left Open Drives"
+msgstr "左侧打开驱动器"
+
+msgid "Load Names From File"
+msgstr "从檔案加载名称"
+
+msgid "Make Directory"
+msgstr "创建目錄"
+
+msgid "Mark Current Extension"
+msgstr "标记当前副檔名"
+
+msgid "Mark Unmark All"
+msgstr "标记/取消标记所有"
+
+msgid "New Search"
+msgstr "新搜索"
+
+msgid "New Search Clear Filters"
+msgstr "新搜索并清除过滤器"
+
+msgid "Next Difference"
+msgstr "下一个不同点"
+
+msgid "Open Archive"
+msgstr "打开壓縮檔"
+
+msgid "Operations Viewer"
+msgstr "操作查看器"
+
+msgid "Paste From Clipboard"
+msgstr "从剪貼簿粘贴"
+
+msgid "Previous Difference"
+msgstr "上一个不同点"
+
+msgid "Reload"
+msgstr "重新加载"
+
+msgid "Reset All"
+msgstr "重設所有"
+
+msgid "Right Open Drives"
+msgstr "右侧打开驱动器"
+
+msgid "Shell Execute"
+msgstr "執行Shell"
+
+msgid "Show As Binary"
+msgstr "显示为二进制"
+
+msgid "Show As Book"
+msgstr "显示为书本"
+
+msgid "Show As Decimal"
+msgstr "显示为十进制"
+
+msgid "Show As Hexadecimal"
+msgstr "显示为十六进制"
+
+msgid "Show As Text"
+msgstr "显示为文本"
+
+msgid "Show Caret"
+msgstr "显示游標"
+
+msgid "Show Command Line History"
+msgstr "显示命令列歷史"
+
+msgid "Show Code"
+msgstr "显示程式碼"
+
+msgid "Show Graphics"
+msgstr "显示圖形"
+
+msgid "Show Office"
+msgstr "显示Office"
+
+msgid "Show Plugins"
+msgstr "显示外掛程式"
+
+msgid "Stretch Image"
+msgstr "拉伸图片"
+
+msgid "Stretch Only Large"
+msgstr "仅拉伸大图片"
+
+msgid "Toggle Fullscreen Console"
+msgstr "切换全螢幕控制台"
+
+msgid "Transfer Left"
+msgstr "向左傳輸"
+
+msgid "Transfer Right"
+msgstr "向右傳輸"
+
+msgid "Unmark Current Extension"
+msgstr "取消标记当前副檔名"
+
+msgid "View History Next"
+msgstr "查看歷史下一个"
+
+msgid "View History Previous"
+msgstr "查看歷史上一个"
+
+msgid "Wrap Text"
+msgstr "自動換行"

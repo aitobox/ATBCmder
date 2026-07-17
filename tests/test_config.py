@@ -228,3 +228,14 @@ def test_export_import_roundtrip_preserves_lists(tmp_path):
     cfg2.import_from(export_path)
     assert cfg2.get("panels", "left_tabs") == ["a", "b", "c"]
     assert cfg2.get("view", "columns_left") == ["name", "size", "ext"]
+
+def test_auto_refresh_defaults():
+    from atbcmder.core.config import Config
+    cfg = Config()
+    assert cfg.get("auto_refresh", "watch_file_name_change") is True
+    assert cfg.get("auto_refresh", "watch_attributes_change") is True
+    assert cfg.get("auto_refresh", "watch_only_foreground") is False
+    assert cfg.get("auto_refresh", "watch_exclude_dirs") is False
+    assert cfg.get("auto_refresh", "exclude_dirs_list") == ""
+    assert cfg.get("auto_refresh", "attr_poll_interval") == 5
+

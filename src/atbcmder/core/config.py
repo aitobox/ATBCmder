@@ -62,6 +62,14 @@ _DEFAULTS: dict[str, Any] = {
         "maximized": False,
         "splitter_ratio": 0.5,
     },
+    "auto_refresh": {
+        "watch_file_name_change": True,
+        "watch_attributes_change": True,
+        "watch_only_foreground": False,
+        "watch_exclude_dirs": False,
+        "exclude_dirs_list": "",
+        "attr_poll_interval": 5,
+    },
     "panels": {
         "left_path": str(Path.home()),
         "right_path": str(Path.home()),

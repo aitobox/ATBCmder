@@ -6520,3 +6520,12 @@ msgstr "valami"
 
 msgid "view"
 msgstr "view"
+
+msgid "System Language"
+msgstr "系统语言"
+
+msgid "Detected system language: %s"
+msgstr "检测到系统语言：%s"
+
+msgid "Your system language (%s) is not supported — displaying in English"
+msgstr "您的系统语言（%s）暂不支持，已回退至英文显示"

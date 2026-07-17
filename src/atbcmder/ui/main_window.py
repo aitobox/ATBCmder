@@ -1298,6 +1298,7 @@ class MainWindow(QMainWindow):
         config_menu.addSeparator()
 
         act_options = QAction(tr("Preferences..."), self)
+        act_options.setMenuRole(QAction.MenuRole.NoRole)
         act_options.triggered.connect(self.cmd_Options)
         config_menu.addAction(act_options)
         add_act("cm_Options", act_options)

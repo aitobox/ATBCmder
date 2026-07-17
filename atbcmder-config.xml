@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-  <!-- ATBCmder 1.0.0 exported 2026-07-15T23:04:44 -->
+  <!-- ATBCmder 1.0.0 exported 2026-07-17T21:28:32 -->
 <CONFIG>
   <window>
     <width Value="1920"/>
@@ -7,11 +7,19 @@
     <x Value="-1"/>
     <y Value="-1"/>
     <maximized Value="true"/>
-    <splitter_ratio Value="0.49526315789473685"/>
+    <splitter_ratio Value="0.5"/>
   </window>
+  <auto_refresh>
+    <watch_file_name_change Value="true"/>
+    <watch_attributes_change Value="true"/>
+    <watch_only_foreground Value="false"/>
+    <watch_exclude_dirs Value="false"/>
+    <exclude_dirs_list Value=""/>
+    <attr_poll_interval Value="1"/>
+  </auto_refresh>
   <panels>
-    <left_path Value="/Users/brainzhang/Downloads"/>
-    <right_path Value="/Volumes/NASPool/work/AI/resource/图片/林唯一"/>
+    <left_path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
+    <right_path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
     <left_tabs/>
     <right_tabs/>
     <active_panel Value="left"/>
@@ -36,22 +44,23 @@
       <Item Value="permissions"/>
     </columns_right>
     <column_widths_left>
-      <name Value="316"/>
-      <ext Value="59"/>
-      <size Value="76"/>
-      <modified Value="131"/>
-      <permissions Value="88"/>
-      <owner Value="261"/>
+      <name Value="506"/>
+      <ext Value="60"/>
+      <size Value="90"/>
+      <modified Value="140"/>
+      <permissions Value="100"/>
+      <owner Value="296"/>
+      <path Value="200"/>
     </column_widths_left>
     <column_widths_right>
-      <name Value="107"/>
-      <ext Value="59"/>
-      <size Value="75"/>
-      <modified Value="127"/>
-      <permissions Value="85"/>
-      <owner Value="496"/>
+      <name Value="940"/>
+      <ext Value="60"/>
+      <size Value="90"/>
+      <modified Value="140"/>
+      <permissions Value="100"/>
+      <owner Value="100"/>
     </column_widths_right>
-    <auto_fit_mode Value="max"/>
+    <auto_fit_mode Value="fixed"/>
     <auto_fit_padding Value="3.0"/>
     <sort_case_sensitive Value="false"/>
     <sort_natural Value="false"/>
@@ -83,7 +92,7 @@
     <verify_algorithm Value="sha256"/>
   </operations>
   <ui>
-    <theme Value="auto"/>
+    <theme Value=""/>
     <font_size Value="13"/>
     <toolbar_visible Value="true"/>
     <statusbar_visible Value="true"/>
@@ -102,7 +111,7 @@
             <icon_name Value="view-refresh"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -110,7 +119,7 @@
             <icon_name Value="utilities-terminal"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -118,13 +127,13 @@
             <icon_name Value="preferences-system"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="separator"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -132,7 +141,7 @@
             <icon_name Value="view-list-icons"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -140,7 +149,7 @@
             <icon_name Value="view-list-details"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -148,13 +157,13 @@
             <icon_name Value="view-preview"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="separator"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -162,7 +171,7 @@
             <icon_name Value="view-list-tree"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -170,13 +179,13 @@
             <icon_name Value="view-refresh"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="separator"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -184,7 +193,7 @@
             <icon_name Value="go-top"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -192,13 +201,13 @@
             <icon_name Value="go-up"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="separator"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -206,7 +215,7 @@
             <icon_name Value="package-x-generic"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -214,7 +223,7 @@
             <icon_name Value="package-x-generic-unzip"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -222,13 +231,13 @@
             <icon_name Value="edit-find"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="separator"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -236,7 +245,7 @@
             <icon_name Value="edit-rename"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -244,13 +253,13 @@
             <icon_name Value="folder-sync"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="separator"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -258,7 +267,7 @@
             <icon_name Value="edit-copy"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -266,7 +275,7 @@
             <icon_name Value="edit-cut"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -274,7 +283,7 @@
             <icon_name Value="edit-delete"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -282,7 +291,7 @@
             <icon_name Value="edit-rename"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -290,7 +299,7 @@
             <icon_name Value="folder-new"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -298,7 +307,7 @@
             <icon_name Value="document-preview"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
           <Item>
             <item_type Value="button"/>
@@ -306,15 +315,7 @@
             <icon_name Value="document-edit"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
-            <children/>
-          </Item>
-          <Item>
-            <item_type Value="button"/>
-            <command_id Value="cm_FileProperties"/>
-            <icon_name Value="document-properties"/>
-            <show_mode Value="both"/>
-            <command_args Value=""/>
-            <children/>
+            <children Value=""/>
           </Item>
         </items>
       </Item>
@@ -329,16 +330,16 @@
       <Item Value="cm_ChangeDirToParent" Key="Ctrl+PgUp"/>
       <Item Value="cm_ChangeDirToParent" Key="Backspace"/>
       <Item Value="cm_ChangeDirToRoot" Key="Ctrl+\"/>
-      <Item Value="cm_CalculateSpace" Key="Ctrl+L"/>
+      <Item Value="cm_ClearAll" Key="Ctrl+L"/>
       <Item Value="cm_CloseTab" Key="Ctrl+W"/>
       <Item Value="cm_ColumnsView" Key="Ctrl+F2"/>
-      <Item Value="cm_Search" Key="Alt+F7"/>
+      <Item Value="cm_FileSearch" Key="Alt+F7"/>
       <Item Value="cm_Copy" Key="F5"/>
       <Item Value="cm_CopyFullNamesToClip" Key="Ctrl+Shift+C"/>
       <Item Value="cm_CopyNamesToClip" Key="Ctrl+Shift+X"/>
       <Item Value="cm_Delete" Key="F8"/>
       <Item Value="cm_Delete" Key="Delete"/>
-      <Item Value="cm_DirHistory" Key="Ctrl+H"/>
+      <Item Value="cm_ShowHiddenFiles" Key="Ctrl+H"/>
       <Item Value="cm_DirHistory" Key="Alt+Down"/>
       <Item Value="cm_DirHotList" Key="Ctrl+D"/>
       <Item Value="cm_Drives" Key="Alt+D"/>
@@ -357,26 +358,26 @@
       <Item Value="cm_GoToHome" Key="Alt+Home"/>
       <Item Value="cm_GoToLast" Key="End"/>
       <Item Value="cm_GoToRoot" Key="\\"/>
-      <Item Value="cm_Help" Key="F1"/>
+      <Item Value="cm_HelpIndex" Key="F1"/>
       <Item Value="cm_MarkAll" Key="Ctrl+A"/>
-      <Item Value="cm_ShowCmdLineHistory" Key="Alt+F8"/>
-      <Item Value="cm_MakeDir" Key="F7"/>
+      <Item Value="cm_MarkCurrentExt" Key="Alt+F8"/>
+      <Item Value="cm_MkDir" Key="F7"/>
       <Item Value="cm_Move" Key="F6"/>
       <Item Value="cm_MultiRename" Key="Ctrl+M"/>
       <Item Value="cm_NewTab" Key="Ctrl+T"/>
-      <Item Value="cm_NextTab" Key="Ctrl+Tab"/>
-      <Item Value="cm_ShowCmdLineHistory" Key="Ctrl+Down"/>
+      <Item Value="cm_NextTabCtrl" Key="Ctrl+Tab"/>
+      <Item Value="cm_Open" Key="Ctrl+Down"/>
       <Item Value="cm_Open" Key="Enter"/>
       <Item Value="cm_Options" Key="Ctrl+,"/>
       <Item Value="cm_PackFiles" Key="Alt+F5"/>
-      <Item Value="cm_PrevTab" Key="Ctrl+Shift+Tab"/>
-      <Item Value="cm_QuickSearch" Key="Ctrl+F"/>
+      <Item Value="cm_PrevTabCtrl" Key="Ctrl+Shift+Tab"/>
       <Item Value="cm_QuickView" Key="Ctrl+Q"/>
       <Item Value="cm_Refresh" Key="Ctrl+R"/>
       <Item Value="cm_Rename" Key="F2"/>
       <Item Value="cm_Rename" Key="Shift+F6"/>
       <Item Value="cm_RunTerm" Key="Ctrl+J"/>
-      <Item Value="cm_Properties" Key="Alt+Enter"/>
+      <Item Value="cm_SemanticFilter" Key="Ctrl+F"/>
+      <Item Value="cm_SetFileProperties" Key="Alt+Enter"/>
       <Item Value="cm_ShowSysFiles" Key="Ctrl+."/>
       <Item Value="cm_SortByDate" Key="Ctrl+F5"/>
       <Item Value="cm_SortByExt" Key="Ctrl+F4"/>
@@ -388,35 +389,15 @@
       <Item Value="cm_TargetEqualSource" Key="Alt+Z"/>
       <Item Value="cm_ThumbnailsView" Key="Ctrl+Shift+F1"/>
       <Item Value="cm_TreeView" Key="Ctrl+Shift+F8"/>
-      <Item Value="cm_ShowTabsList" Key="Ctrl+Shift+A"/>
+      <Item Value="cm_UnmarkAll" Key="Ctrl+Shift+A"/>
       <Item Value="cm_View" Key="F3"/>
-      <Item Value="cm_ToggleFullscreenConsole" Key="Ctrl+O"/>
-      <Item Value="cm_FlatViewSel" Key="Ctrl+Shift+B"/>
-      <Item Value="cm_ConfigDirHotList" Key="Ctrl+Shift+D"/>
-      <Item Value="cm_HorizontalFilePanels" Key="Ctrl+Shift+H"/>
       <Item Value="cm_LeftOpenDrives" Key="Alt+F1"/>
       <Item Value="cm_RightOpenDrives" Key="Alt+F2"/>
-      <Item Value="cm_ViewHistoryPrev" Key="Alt+Left"/>
-      <Item Value="cm_ViewHistoryNext" Key="Alt+Right"/>
-      <Item Value="cm_OperationsViewer" Key="Alt+V"/>
-      <Item Value="cm_Properties" Key="Alt+Return"/>
-      <Item Value="cm_CountDirContent" Key="Alt+Shift+Enter"/>
-      <Item Value="cm_CompareContents" Key="Shift+F3"/>
-      <Item Value="cm_EditNew" Key="Shift+F4"/>
-      <Item Value="cm_CopySamePanel" Key="Shift+F5"/>
-      <Item Value="cm_ContextMenu" Key="Shift+F10"/>
-      <Item Value="cm_DoAnyCmCommand" Key="Shift+F12"/>
-      <Item Value="cm_ViewHistoryPrev" Key="Ctrl+["/>
-      <Item Value="cm_ViewHistoryNext" Key="Ctrl+]"/>
-      <Item Value="cm_AddFilenameToCmdLine" Key="Ctrl+Enter"/>
-      <Item Value="cm_OpenArchive" Key="Ctrl+PgDn"/>
-      <Item Value="cm_ShellExecute" Key="Ctrl+Alt+Enter"/>
-      <Item Value="cm_AddPathAndFilenameToCmdLine" Key="Ctrl+Shift+Enter"/>
-      <Item Value="cm_AddNewSearch" Key="Ctrl+Shift+F7"/>
-      <Item Value="cm_FocusTreeView" Key="Shift+Tab"/>
-      <Item Value="cm_TestArchive" Key="Alt+Shift+F9"/>
-      <Item Value="cm_RunTerm" Key="F9"/>
-      <Item Value="cm_OptionsTerminal" Key="Ctrl+3"/>
+      <Item Value="cm_SelectAll" Key="Meta+A"/>
+      <Item Value="" Key="Editor"/>
+      <Item Value="" Key="Differ"/>
+      <Item Value="" Key="FindFiles"/>
+      <Item Value="" Key="MultiRename"/>
     </Main>
     <FilePanel>
       <Item Value="cm_ChangeDirToHome" Key="Ctrl+Shift+Home"/>
@@ -429,89 +410,10 @@
       <Item Value="cm_SelectOrDeselectFile" Key="Insert"/>
       <Item Value="cm_Wipe" Key="Shift+Delete"/>
       <Item Value="cm_Wipe" Key="Alt+Delete"/>
-      <Item Value="cm_Delete" Key="Delete"/>
-      <Item Value="cm_ChangeDirToParent" Key="Backspace"/>
-      <Item Value="cm_Open" Key="Enter"/>
-      <Item Value="cm_SwitchPanel" Key="Tab"/>
-      <Item Value="cm_EditComment" Key="Ctrl+Z"/>
-      <Item Value="cm_MarkUnmarkAll" Key="Ctrl+Num-"/>
-      <Item Value="cm_MarkCurrentExtension" Key="Shift+Num+"/>
-      <Item Value="cm_UnmarkCurrentExtension" Key="Shift+Num-"/>
-      <Item Value="cm_MarkCurrentExtension" Key="Alt+Num+"/>
-      <Item Value="cm_UnmarkCurrentExtension" Key="Alt+Num-"/>
-      <Item Value="cm_TransferLeft" Key="Ctrl+Left"/>
-      <Item Value="cm_TransferRight" Key="Ctrl+Right"/>
-      <Item Value="cm_CopyToClipboard" Key="Ctrl+C"/>
-      <Item Value="cm_PasteFromClipboard" Key="Ctrl+V"/>
-      <Item Value="cm_CutToClipboard" Key="Ctrl+X"/>
     </FilePanel>
     <Viewer>
       <Item Value="cm_SelectAll" Key="Ctrl+A"/>
-      <Item Value="cm_ShowAsText" Key="1"/>
-      <Item Value="cm_ShowAsBin" Key="2"/>
-      <Item Value="cm_ShowAsHex" Key="3"/>
-      <Item Value="cm_ShowAsDec" Key="4"/>
-      <Item Value="cm_ShowAsBook" Key="5"/>
-      <Item Value="cm_ShowGraphics" Key="6"/>
-      <Item Value="cm_ShowPlugins" Key="7"/>
-      <Item Value="cm_ShowOffice" Key="8"/>
-      <Item Value="cm_ShowCode" Key="9"/>
-      <Item Value="cm_ImageCenter" Key="C"/>
-      <Item Value="cm_StretchImage" Key="F"/>
-      <Item Value="cm_StretchOnlyLarge" Key="L"/>
-      <Item Value="cm_WrapText" Key="W"/>
-      <Item Value="cm_ExitViewer" Key="Q"/>
-      <Item Value="cm_ExitViewer" Key="Escape"/>
-      <Item Value="cm_FindNext" Key="F3"/>
-      <Item Value="cm_FindPrev" Key="Shift+F3"/>
-      <Item Value="cm_ShowCaret" Key="F6"/>
-      <Item Value="cm_Find" Key="F7"/>
-      <Item Value="cm_ZoomIn" Key="Num+"/>
-      <Item Value="cm_ZoomOut" Key="Num-"/>
-      <Item Value="cm_Fullscreen" Key="Alt+Enter"/>
-      <Item Value="cm_CopyToClipboard" Key="Ctrl+C"/>
     </Viewer>
-    <Editor>
-      <Item Value="cm_EditFind" Key="F7"/>
-      <Item Value="cm_FileSave" Key="F2"/>
-      <Item Value="cm_EditFindNext" Key="F3"/>
-      <Item Value="cm_EditFindPrevious" Key="Shift+F3"/>
-      <Item Value="cm_EditCut" Key="Ctrl+X"/>
-      <Item Value="cm_EditCopy" Key="Ctrl+C"/>
-      <Item Value="cm_EditUndo" Key="Ctrl+Z"/>
-      <Item Value="cm_EditPaste" Key="Ctrl+V"/>
-      <Item Value="cm_EditSelectAll" Key="Ctrl+A"/>
-      <Item Value="cm_EditRedo" Key="Ctrl+Shift+Z"/>
-      <Item Value="cm_FileExit" Key="Esc"/>
-      <Item Value="cm_FileExit" Key="Alt+X"/>
-    </Editor>
-    <Differ>
-      <Item Value="cm_Find" Key="F7"/>
-      <Item Value="cm_FindNext" Key="F3"/>
-      <Item Value="cm_FindPrev" Key="Shift+F3"/>
-      <Item Value="cm_NextDifference" Key="Alt+Down"/>
-      <Item Value="cm_PrevDifference" Key="Alt+Up"/>
-      <Item Value="cm_FirstDifference" Key="Alt+Home"/>
-      <Item Value="cm_LastDifference" Key="Alt+End"/>
-      <Item Value="cm_CopyRightToLeft" Key="Alt+Left"/>
-      <Item Value="cm_CopyLeftToRight" Key="Alt+Right"/>
-      <Item Value="cm_Exit" Key="Alt+X"/>
-      <Item Value="cm_Reload" Key="Ctrl+R"/>
-    </Differ>
-    <FindFiles>
-      <Item Value="cm_View" Key="F3"/>
-      <Item Value="cm_Edit" Key="F4"/>
-      <Item Value="cm_Start" Key="F9"/>
-      <Item Value="cm_CancelClose" Key="Esc"/>
-      <Item Value="cm_NewSearch" Key="Ctrl+N"/>
-      <Item Value="cm_NewSearchClearFilters" Key="Ctrl+Shift+N"/>
-      <Item Value="cm_LastSearch" Key="Ctrl+L"/>
-    </FindFiles>
-    <MultiRename>
-      <Item Value="cm_ResetAll" Key="Ctrl+R"/>
-      <Item Value="cm_InvokeEditor" Key="Ctrl+I"/>
-      <Item Value="cm_LoadNamesFromFile" Key="F3"/>
-    </MultiRename>
   </hotkeys>
   <tools>
     <viewer Value=""/>
@@ -529,7 +431,7 @@
     <terminal Value=""/>
   </tools>
   <language>
-    <po_file Value="zh_CN"/>
+    <po_file Value="en"/>
     <help_lang Value="en"/>
   </language>
   <toolbar>
@@ -585,8 +487,8 @@
   <hotlist>
     <items>
       <Item>
-        <name Value="resource"/>
-        <path Value="/Volumes/NASPool/work/AI/resource"/>
+        <name Value="Downloads"/>
+        <path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
       </Item>
     </items>
     <add_target Value="false"/>
@@ -599,16 +501,47 @@
   </hotlist>
   <quick_search>
     <match_beginning Value="true"/>
-    <match_ending Value="false"/>
+    <match_ending Value="true"/>
     <case_sensitive Value="false"/>
     <items Value="files_and_directories"/>
     <diacritics Value="true"/>
-    <trigger_mode Value="letter_explicit"/>
   </quick_search>
   <quick_filter>
     <auto_hide Value="true"/>
     <save_session Value="false"/>
   </quick_filter>
+  <semantic_filter>
+    <enabled Value="true"/>
+    <templates_enabled Value="true"/>
+    <completion_limit Value="8"/>
+    <history_limit Value="1000"/>
+    <ai_enabled Value="true"/>
+    <provider Value="gemini"/>
+    <gemini_model Value="gemini-3.1-flash-lite"/>
+    <gemini_api_key Value="AQ.Ab8RN6IyShH0DyfM7bR7C_i4VA_R0X9tg3sdeXK7Cm5T9tzTYg"/>
+    <gemini_base_url Value="https://generativelanguage.googleapis.com/v1beta"/>
+    <openai_model Value="gpt-4.1-mini"/>
+    <openai_api_key Value=""/>
+    <openai_base_url Value="https://api.openai.com/v1"/>
+    <deepseek_model Value="deepseek-chat"/>
+    <deepseek_api_key Value=""/>
+    <deepseek_base_url Value="https://api.deepseek.com/v1"/>
+    <github_model Value="gpt-4.1-mini"/>
+    <github_api_key Value=""/>
+    <github_base_url Value="https://models.github.ai/inference"/>
+    <groq_model Value="llama-3.3-70b-versatile"/>
+    <groq_api_key Value=""/>
+    <groq_base_url Value="https://api.groq.com/openai/v1"/>
+    <openrouter_model Value="deepseek/deepseek-chat"/>
+    <openrouter_api_key Value=""/>
+    <openrouter_base_url Value="https://openrouter.ai/api/v1"/>
+    <custom_model Value=""/>
+    <custom_api_key Value=""/>
+    <custom_base_url Value=""/>
+    <ai_timeout_seconds Value="20"/>
+    <mdfind_timeout_seconds Value="30"/>
+    <max_results Value="5000"/>
+  </semantic_filter>
   <plugins>
     <filename_style Value="absolute"/>
     <path_relative_to Value="%COMMANDER_PATH%"/>
@@ -632,20 +565,81 @@
     <position Value="top"/>
     <action_on_double_click Value="favorite_tabs"/>
   </tabs>
+  <favorite_tabs>
+    <last_loaded Value="test"/>
+    <sets>
+      <Item>
+        <name Value="test"/>
+        <left_tabs>
+          <Item>
+            <path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
+            <lock_mode Value="normal"/>
+          </Item>
+        </left_tabs>
+        <right_tabs>
+          <Item>
+            <path Value="/System/Volumes"/>
+            <lock_mode Value="normal"/>
+          </Item>
+        </right_tabs>
+      </Item>
+      <Item>
+        <name Value="test2"/>
+        <left_tabs>
+          <Item>
+            <path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
+            <lock_mode Value="normal"/>
+          </Item>
+          <Item>
+            <path Value="/System/Volumes/Data/Users"/>
+            <lock_mode Value="normal"/>
+          </Item>
+        </left_tabs>
+        <right_tabs>
+          <Item>
+            <path Value="/System/Volumes"/>
+            <lock_mode Value="normal"/>
+          </Item>
+        </right_tabs>
+      </Item>
+    </sets>
+  </favorite_tabs>
   <flat_view>
     <exclude_dirs/>
     <soft_cap Value="50000"/>
     <batch_size Value="400"/>
   </flat_view>
+  <log>
+    <enabled Value="true"/>
+    <filename Value="%ATMCMDER_CONFIG_PATH%/atbcmder.log"/>
+    <include_date Value="false"/>
+    <file_count Value="0"/>
+    <rotation_enabled Value="true"/>
+    <rotation_size_mb Value="10"/>
+    <rotation_file_count Value="5"/>
+    <copy_move_link Value="true"/>
+    <delete Value="true"/>
+    <directory_operations Value="true"/>
+    <pack_unpack Value="true"/>
+    <filesystem_plugins Value="true"/>
+    <start_shutdown Value="true"/>
+    <command_line_execution Value="true"/>
+    <success Value="true"/>
+    <errors Value="true"/>
+    <information Value="true"/>
+  </log>
   <history_size Value="50"/>
+  <Favorites>
+    <LastFavoriteTabs Value="Test"/>
+  </Favorites>
   <MainWindow>
     <x Value="0"/>
     <y Value="30"/>
     <width Value="1920"/>
     <height Value="1022"/>
     <splitter>
-      <Item Value="941"/>
-      <Item Value="959"/>
+      <Item Value="950"/>
+      <Item Value="950"/>
     </splitter>
   </MainWindow>
 </CONFIG>

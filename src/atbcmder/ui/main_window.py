@@ -1274,6 +1274,8 @@ class MainWindow(QMainWindow):
         config_menu.addSeparator()
 
         act_save_pos = QAction(tr("Save Position"), self)
+        act_save_pos.setToolTip(tr("Save current window position, size and splitter proportions"))
+        act_save_pos.setStatusTip(tr("Save current window position, size and splitter proportions"))
         act_save_pos.triggered.connect(self.cmd_ConfigSavePos)
         config_menu.addAction(act_save_pos)
         add_act("cm_ConfigSavePos", act_save_pos)
@@ -4699,9 +4701,9 @@ originally written in Pascal (Lazarus/FPC).</p>
             candidate = self._semantic_completion.current_candidate()
             if candidate is not None:
                 self._accept_semantic_completion()
+                self._semantic_completion.close_popup()
                 if not candidate.executable:
                     return
-                self._semantic_completion.hide()
 
         cmd = self.cmd_edit.text().strip()
         if not cmd:

@@ -5671,3 +5671,6 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "儲存目前視窗位置、大小以及面板分割比例"

@@ -412,3 +412,14 @@ _ZH_CN_EXTRA5 = {
     "ZoomOut": "缩放 缩小",
     "ZoomReset": "缩放 重置",
 }
+
+_ZH_CN_EXTRA5.update({
+    "Auto refresh": "自动刷新",
+    "Refresh file list": "刷新文件列表",
+    "When files are created, deleted or renamed": "当文件被创建、删除或重命名时",
+    "When size, date or attributes change": "当大小、日期或属性改变时",
+    "Polling interval (seconds):": "轮询间隔（秒）：",
+    "Disable auto-refresh": "禁用自动刷新",
+    "When application is in the background": "当应用程序在后台运行时",
+    "For the following paths and their subdirectories:": "对于以下路径及其子目录："
+})

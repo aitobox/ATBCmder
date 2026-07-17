@@ -408,6 +408,9 @@ msgstr "Ses"
 msgid "Audio Player"
 msgstr "Ses Çalar"
 
+msgid "Auto refresh"
+msgstr "Otomatik yenileme"
+
 msgid "Auto-copy selection"
 msgstr "Otomatik kopyalama seçimi"
 
@@ -729,6 +732,9 @@ msgstr "Yinelenen Sekmeleri Kapat"
 msgid "Close Other Tabs"
 msgstr "Diğer Sekmeleri Kapat"
 
+msgid "Close Tab"
+msgstr "Sekmeyi Kapat"
+
 msgid "Close Window"
 msgstr "Pencereyi Kapat"
 
@@ -782,19 +788,19 @@ msgid "Combining files..."
 msgstr "Dosyalar birleştiriliyor..."
 
 msgid "Command"
-msgstr ""
+msgstr "Komut"
 
 msgid "Command Line in Current Path"
-msgstr ""
+msgstr "Geçerli Yoldaki Komut Satırı"
 
 msgid "Command Parameters (Debug)"
 msgstr "Komut Parametreleri (Hata Ayıklama)"
 
 msgid "Command history"
-msgstr ""
+msgstr "Komut geçmişi"
 
 msgid "Command history entries:"
-msgstr ""
+msgstr "Komut geçmişi girişleri:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:710
 #: src/atbcmder/ui/options/page_toolbar.py:268
@@ -802,7 +808,7 @@ msgid "Command:"
 msgstr "Komut:"
 
 msgid "Commands"
-msgstr ""
+msgstr "Komutlar"
 
 msgid "Comment for %s:"
 msgstr "%s için yorum:"
@@ -816,151 +822,151 @@ msgid "Compare Contents"
 msgstr "İçeriği Karşılaştır"
 
 msgid "Compare Directories"
-msgstr ""
+msgstr "Dizinleri Karşılaştır"
 
 msgid "Compare File Differences"
-msgstr ""
+msgstr "Dosya Farklılıklarını Karşılaştırın"
 
 msgid "Compare File Entries"
-msgstr ""
+msgstr "Dosya Girişlerini Karşılaştırın"
 
 msgid "Compare Files"
-msgstr ""
+msgstr "Dosyaları Karşılaştır"
 
 msgid "Compare Files by Content"
-msgstr ""
+msgstr "Dosyaları İçeriğe Göre Karşılaştırın"
 
 #: src/atbcmder/ui/main_window.py:778
 msgid "Compare by &Contents"
 msgstr "Içeriğine göre karşılaştır"
 
 msgid "Compare by content"
-msgstr ""
+msgstr "İçeriğe göre karşılaştır"
 
 msgid "Compare directories"
-msgstr ""
+msgstr "Dizinleri karşılaştır"
 
 msgid "Compare files"
-msgstr ""
+msgstr "Dosyaları karşılaştır"
 
 msgid "Compare subdirectories"
-msgstr ""
+msgstr "Alt dizinleri karşılaştır"
 
 msgid "Compare — %s ↔ %s"
 msgstr "Karşılaştır — %s ↔ %s"
 
 msgid "CompareFileEntries"
-msgstr ""
+msgstr "Dosya Girişlerini Karşılaştır"
 
 msgid "CompareFiles"
-msgstr ""
+msgstr "Dosyaları Karşılaştır"
 
 msgid "Comparing: %s"
-msgstr ""
+msgstr "Karşılaştırma: %s"
 
 msgid "Comparison finished. Found %d differences."
-msgstr ""
+msgstr "Karşılaştırma bitti. %d fark bulundu."
 
 msgid "Completion candidates:"
-msgstr ""
+msgstr "Tamamlama adayları:"
 
 msgid "Compression"
-msgstr ""
+msgstr "Sıkıştırma"
 
 msgid "Compression Level:"
-msgstr ""
+msgstr "Sıkıştırma Seviyesi:"
 
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "Yapılandırma Dizini Sıcak Listesi"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "Yapılandırma"
 
 msgid "Configuration / options"
-msgstr ""
+msgstr "Yapılandırma / seçenekler"
 
 msgid "Configuration exported to {0}"
-msgstr ""
+msgstr "Yapılandırma {0}'a aktarıldı"
 
 msgid "Configuration imported from {0}"
-msgstr ""
+msgstr "{0} kaynağından içe aktarılan yapılandırma"
 
 msgid "Configuration of Archivers"
-msgstr ""
+msgstr "Arşivleyicilerin Yapılandırması"
 
 msgid "Configuration of Directory Hotlist"
-msgstr ""
+msgstr "Dizin Erişim Listesinin Yapılandırılması"
 
 msgid "Configuration of Favorite Tabs"
-msgstr ""
+msgstr "Favori Sekmelerin Yapılandırması"
 
 #: src/atbcmder/ui/main_window.py:1239
 msgid "Configuration of File &Associations"
 msgstr "Dosya &ilişkileri"
 
 msgid "Configuration of folder tabs"
-msgstr ""
+msgstr "Klasör sekmelerinin yapılandırılması"
 
 msgid "Configure Button Bar"
-msgstr ""
+msgstr "Düğme Çubuğunu Yapılandır"
 
 msgid "Configure Colors"
-msgstr ""
+msgstr "Renkleri Yapılandır"
 
 msgid "Configure Custom Columns"
-msgstr ""
+msgstr "Özel Sütunları Yapılandırma"
 
 msgid "Configure Directory Hotlist"
-msgstr ""
+msgstr "Dizin Erişim Listesini Yapılandır"
 
 msgid "Configure Directory Hotlist..."
 msgstr "Dizin Hotlist'ini Yapılandır..."
 
 msgid "Configure Directory Sorting"
-msgstr ""
+msgstr "Dizin Sıralamasını Yapılandırma"
 
 msgid "Configure Editor"
-msgstr ""
+msgstr "Düzenleyiciyi Yapılandır"
 
 msgid "Configure Favorites"
-msgstr ""
+msgstr "Sık Kullanılanları Yapılandır"
 
 msgid "Configure File Associations"
-msgstr ""
+msgstr "Dosya İlişkilendirmelerini Yapılandırma"
 
 msgid "Configure File Hotlist"
-msgstr ""
+msgstr "Dosya Erişim Listesini Yapılandır"
 
 msgid "Configure File Name Colors"
-msgstr ""
+msgstr "Dosya Adı Renklerini Yapılandırma"
 
 msgid "Configure File Operations"
-msgstr ""
+msgstr "Dosya İşlemlerini Yapılandırma"
 
 msgid "Configure Fonts"
-msgstr ""
+msgstr "Yazı Tiplerini Yapılandır"
 
 msgid "Configure Hotkeys"
-msgstr ""
+msgstr "Kısayol Tuşlarını Yapılandır"
 
 msgid "Configure Icons"
-msgstr ""
+msgstr "Simgeleri Yapılandır"
 
 msgid "Configure Ignore List"
-msgstr ""
+msgstr "Yoksay Listesini Yapılandır"
 
 msgid "Configure Language"
-msgstr ""
+msgstr "Dili Yapılandır"
 
 msgid "Configure Layout"
-msgstr ""
+msgstr "Düzeni Yapılandır"
 
 msgid "Configure Left Panel"
-msgstr ""
+msgstr "Sol Paneli Yapılandır"
 
 msgid "Configure Menu"
-msgstr ""
+msgstr "Menüyü Yapılandır"
 
 msgid "Configure Miscellaneous Options"
 msgstr ""
@@ -1005,6 +1011,9 @@ msgstr ""
 
 msgid "Configure..."
 msgstr "Yapılandır..."
+
+msgid "Confirm"
+msgstr ""
 
 msgid "Confirm Delete"
 msgstr "Silmeyi Onayla"
@@ -1543,6 +1552,9 @@ msgstr "DizinHotlistYenile"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DizinHotlistSıralama Ölçütü"
+
+msgid "Disable auto-refresh"
+msgstr ""
 
 msgid "Disconnect"
 msgstr "Bağlantıyı kes"
@@ -2233,6 +2245,9 @@ msgstr "Klasör sekmeleri"
 msgid "Folder sort mode:"
 msgstr "Klasör sıralama modu:"
 
+msgid "Folder tabs"
+msgstr ""
+
 msgid "Folders first"
 msgstr "Önce klasörler"
 
@@ -2256,6 +2271,9 @@ msgstr "Yazı tipleri"
 
 msgid "Fonts configuration"
 msgstr "Yazı tipi yapılandırması"
+
+msgid "For the following paths and their subdirectories:"
+msgstr ""
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3040,6 +3058,9 @@ msgstr "Sunucum (isteğe bağlı)"
 msgid "Name"
 msgstr "Adı"
 
+msgid "Name already exists or invalid."
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "İsim:"
@@ -3102,8 +3123,14 @@ msgstr "Yeni Arama"
 msgid "New Search Clear Filters"
 msgstr "Yeni Arama Filtrelerini Temizle"
 
+msgid "New Tab"
+msgstr ""
+
 msgid "New files position:"
 msgstr "Yeni dosya konumu:"
+
+msgid "New name:"
+msgstr ""
 
 msgid "New tab"
 msgstr "Yeni sekme"
@@ -3180,10 +3207,8 @@ msgstr "Eşleşen bölünmüş parça bulunamadı."
 msgid "No results found."
 msgstr "Sonuç bulunamadı."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
+msgid "No saved tab sets found."
 msgstr ""
-"Kayıtlı sekme grubu bulunamadı. Önce Sekmeler > Favori Sekmeleri"
-" Kaydet'i kullanın."
 
 msgid "No sorting"
 msgstr "Sıralama yok"
@@ -3516,6 +3541,9 @@ msgstr "Eklentiler"
 msgid "Plugins configuration"
 msgstr "Eklenti yapılandırması"
 
+msgid "Polling interval (seconds):"
+msgstr ""
+
 msgid "Port:"
 msgstr "Liman:"
 
@@ -3718,6 +3746,9 @@ msgstr "Ağaç Listesini Yenile"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Seçimi Temizlemeden Yenile"
+
+msgid "Refresh file list"
+msgstr ""
 
 msgid "Refresh network connections"
 msgstr "Ağ bağlantılarını yenileyin"
@@ -3962,6 +3993,9 @@ msgstr "Sekmeyi Kaydet"
 msgid "Save Tabs"
 msgstr "Sekmeleri Kaydet"
 
+msgid "Save Tabs to File"
+msgstr ""
+
 msgid "Save and connect to this server"
 msgstr "Bu sunucuyu kaydedin ve bağlanın"
 
@@ -3970,6 +4004,9 @@ msgstr "Değişiklikleri bu bağlantıya kaydet"
 
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Geçerli sekmeleri Yeni Favori Sekmelere kaydet"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
 
 msgid "Save tab"
 msgstr "Sekmeyi kaydet"
@@ -4000,9 +4037,6 @@ msgstr "Kaydedildi"
 
 msgid "Saved Connections"
 msgstr "Kayıtlı Bağlantılar"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Kayıtlı sekme grupları:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Taranıyor... %d dizin, %d dosya"
@@ -4794,6 +4828,9 @@ msgstr "Boyuta göre sırala"
 msgid "Sort descending"
 msgstr "Azalan sıralama"
 
+msgid "Sort..."
+msgstr ""
+
 msgid "SortBy"
 msgstr "Sıralama ölçütü"
 
@@ -5537,6 +5574,9 @@ msgstr "Ne yapmak istersin?"
 msgid "When &directory exists:"
 msgstr "&dizin mevcut olduğunda:"
 
+msgid "When application is in the background"
+msgstr ""
+
 msgid "When cannot set &property:"
 msgstr "&Özellik ne zaman ayarlanamıyor:"
 
@@ -5551,6 +5591,12 @@ msgstr "Dosya&dosya mevcut olduğunda:"
 
 msgid "When file exists:"
 msgstr "Dosya mevcut olduğunda:"
+
+msgid "When files are created, deleted or renamed"
+msgstr ""
+
+msgid "When size, date or attributes change"
+msgstr ""
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

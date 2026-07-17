@@ -416,6 +416,9 @@ msgstr "Аўдыё"
 msgid "Audio Player"
 msgstr "Аўдыяплэер"
 
+msgid "Auto refresh"
+msgstr "Аўтаматычнае абнаўленне"
+
 msgid "Auto-copy selection"
 msgstr "Выбар аўтакапіравання"
 
@@ -743,6 +746,9 @@ msgstr "Закрыць дублікаты ўкладак"
 msgid "Close Other Tabs"
 msgstr "Зачыніце іншыя ўкладкі"
 
+msgid "Close Tab"
+msgstr "Закрыць укладку"
+
 msgid "Close Window"
 msgstr "Зачыніць акно"
 
@@ -1026,6 +1032,9 @@ msgstr "Перад выкарыстаннем семантычнага філь�
 
 msgid "Configure..."
 msgstr "Наладзіць..."
+
+msgid "Confirm"
+msgstr "Пацвердзіць"
 
 msgid "Confirm Delete"
 msgstr "Пацвердзіце выдаленне"
@@ -1572,6 +1581,9 @@ msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Адключыць аўтаматычнае абнаўленне"
 
 msgid "Disconnect"
 msgstr "Адключыцца"
@@ -2284,6 +2296,9 @@ msgstr "Укладкі каталогаў"
 msgid "Folder sort mode:"
 msgstr "Рэжым сартавання тэчак:"
 
+msgid "Folder tabs"
+msgstr "Укладкі тэчак"
+
 msgid "Folders first"
 msgstr "Спачатку тэчкі"
 
@@ -2307,6 +2322,9 @@ msgstr "Шрыфты"
 
 msgid "Fonts configuration"
 msgstr "Канфігурацыя шрыфтоў"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Для наступных шляхоў і іх падкаталогаў:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3104,6 +3122,9 @@ msgstr "Мой сервер (неабавязкова)"
 msgid "Name"
 msgstr "Назва"
 
+msgid "Name already exists or invalid."
+msgstr "Назва ўжо існуе або несапраўдная."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Назва:"
@@ -3168,8 +3189,14 @@ msgstr "Новы пошук"
 msgid "New Search Clear Filters"
 msgstr "Новы пошук Ачысціць фільтры"
 
+msgid "New Tab"
+msgstr "Новая ўкладка"
+
 msgid "New files position:"
 msgstr "Новая пазіцыя файлаў:"
+
+msgid "New name:"
+msgstr "Новая назва:"
 
 msgid "New tab"
 msgstr "Новая ўкладка"
@@ -3248,10 +3275,8 @@ msgstr "Адпаведныя часткі не знойдзены."
 msgid "No results found."
 msgstr "Вынікаў не знойдзена."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Захаваныя наборы ўкладак не знойдзены. Спачатку выкарыстоўвайце "
-"Укладкі > Захаваць выбраныя ўкладкі."
+msgid "No saved tab sets found."
+msgstr "Захаваных набораў укладак не знойдзена."
 
 msgid "No sorting"
 msgstr "Няма сартавання"
@@ -3590,6 +3615,9 @@ msgstr "Убудовы"
 msgid "Plugins configuration"
 msgstr "Канфігурацыя плагінаў"
 
+msgid "Polling interval (seconds):"
+msgstr "Інтэрвал апытання (секунды):"
+
 msgid "Port:"
 msgstr "Порт:"
 
@@ -3792,6 +3820,9 @@ msgstr "Абнавіць спіс дрэва"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Абнавіць без выдалення выбару"
+
+msgid "Refresh file list"
+msgstr "Абнавіць спіс файлаў"
 
 msgid "Refresh network connections"
 msgstr "Абнавіць сеткавыя злучэнні"
@@ -4042,6 +4073,9 @@ msgstr "Захаваць укладку"
 msgid "Save Tabs"
 msgstr "Захаваць укладкі"
 
+msgid "Save Tabs to File"
+msgstr "Захаваць укладкі ў файл"
+
 msgid "Save and connect to this server"
 msgstr "Захавайце і падключыцеся да гэтага сервера"
 
@@ -4052,6 +4086,9 @@ msgstr "Захавайце змены ў гэтым злучэнні"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Захаваць бягучыя ўкладкі як новыя улюбёныя"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "Захаваць бягучае становішча акна, памер і прапорцыі падзельніка"
 
 msgid "Save tab"
 msgstr "Захаваць укладку"
@@ -4082,9 +4119,6 @@ msgstr "Захавана"
 
 msgid "Saved Connections"
 msgstr "Захаваныя злучэнні"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Захаваныя наборы ўкладак:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Сканаванне... Дырэкторый: %d, файлаў: %d"
@@ -4879,6 +4913,9 @@ msgstr "Сартаваць па памеры"
 msgid "Sort descending"
 msgstr "Сартаванне па змяншэнні"
 
+msgid "Sort..."
+msgstr "Сартаваць..."
+
 msgid "SortBy"
 msgstr "Сартаваць па"
 
@@ -5354,22 +5391,22 @@ msgid "Transfer Right"
 msgstr "Перадача справа"
 
 msgid "Translate"
-msgstr ""
+msgstr "Перакласці"
 
 msgid "Translate Application"
-msgstr ""
+msgstr "Прыкладанне для перакладу"
 
 msgid "Trash Unavailable"
-msgstr ""
+msgstr "Сметніца недаступная"
 
 msgid "Tree View (Both Panels)"
-msgstr ""
+msgstr "Выгляд дрэва (абедзве панэлі)"
 
 msgid "Tree View (Replace)"
-msgstr ""
+msgstr "Выгляд дрэва (замяніць)"
 
 msgid "Tree View (Split)"
-msgstr ""
+msgstr "Выгляд дрэва (раздзелены)"
 
 #: src/atbcmder/ui/main_window.py:3861
 msgid "Tree View Menu Colors"
@@ -5379,10 +5416,10 @@ msgid "Tree View Menus"
 msgstr "Меню дрэва папак"
 
 msgid "Tree View Mode"
-msgstr ""
+msgstr "Рэжым прагляду дрэва"
 
 msgid "Tree view"
-msgstr ""
+msgstr "Выгляд дрэва"
 
 msgid "Tree view menu color configuration is not yet available."
 msgstr "Налада колеру меню дрэва папак яшчэ не даступная."
@@ -5391,10 +5428,10 @@ msgid "Tree view menu configuration is not yet available."
 msgstr "Налада меню дрэва папак яшчэ не даступная."
 
 msgid "TreeList refresh"
-msgstr ""
+msgstr "Абнаўленне TreeList"
 
 msgid "Two drives view"
-msgstr ""
+msgstr "Выгляд на два дыскі"
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5402,58 +5439,58 @@ msgid "Type"
 msgstr "Тып"
 
 msgid "UI SetFont"
-msgstr ""
+msgstr "UI SetFont"
 
 msgid "UI SetFont defaults"
-msgstr ""
+msgstr "UI SetFont па змаўчанні"
 
 msgid "UPPERCASE"
-msgstr ""
+msgstr "ВЯЛІКАЯ ЛІТАРА"
 
 msgid "Undo Last Action"
-msgstr ""
+msgstr "Адмяніць апошняе дзеянне"
 
 msgid "Undo Last Selection"
-msgstr ""
+msgstr "Адмяніць апошні выбар"
 
 msgid "UndoSelection"
-msgstr ""
+msgstr "Адмяніць выбар"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Невядомы"
 
 msgid "Unknown Album"
-msgstr ""
+msgstr "Невядомы альбом"
 
 msgid "Unknown Artist"
-msgstr ""
+msgstr "Невядомы выканаўца"
 
 msgid "Unknown Title"
-msgstr ""
+msgstr "Невядомая назва"
 
 msgid "Unmark Current Extension"
-msgstr ""
+msgstr "Зняць адзнаку бягучага пашырэння"
 
 msgid "Unmark all files"
-msgstr ""
+msgstr "Зняць пазнаку з усіх файлаў"
 
 msgid "Unmark all with same extension"
-msgstr ""
+msgstr "Зняць пазнаку ўсіх з аднолькавым пашырэннем"
 
 msgid "Unmark all with same name"
-msgstr ""
+msgstr "Зняць пазнаку з усіх з такім жа імем"
 
 msgid "Unmark group"
-msgstr ""
+msgstr "Зняць пазнаку групы"
 
 msgid "Unmark group by pattern"
-msgstr ""
+msgstr "Зняць пазнаку групы па шаблоне"
 
 msgid "UnmarkEverything"
-msgstr ""
+msgstr "Зняць адзнаку з усяго"
 
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Незахаваныя змены"
 
 msgid "Unselect All with Same &Name"
 msgstr "Зняць вылучэнне з усяго з той жа &назваю"
@@ -5462,61 +5499,61 @@ msgid "Unselect All with Same Name and E&xtension"
 msgstr "Зняць вылучэнне з усяго з той жа назваю і &пашырэннем"
 
 msgid "Updated files position:"
-msgstr ""
+msgstr "Абноўленая пазіцыя файлаў:"
 
 msgid "Upload Files"
-msgstr ""
+msgstr "Загрузіць файлы"
 
 msgid "UploadFiles"
-msgstr ""
+msgstr "UploadFiles"
 
 msgid "Use Regular Expressions (Regex)"
-msgstr ""
+msgstr "Выкарыстоўвайце рэгулярныя выразы (Regex)"
 
 msgid "Use System Trash when deleting"
-msgstr ""
+msgstr "Пры выдаленні выкарыстоўвайце сістэмны сметнік"
 
 msgid "Use configuration path"
-msgstr ""
+msgstr "Выкарыстоўвайце шлях канфігурацыі"
 
 msgid "Use external editor"
-msgstr ""
+msgstr "Выкарыстоўвайце знешні рэдактар"
 
 msgid "Use external viewer"
-msgstr ""
+msgstr "Выкарыстоўвайце знешні праглядальнік"
 
 msgid "Username:"
-msgstr ""
+msgstr "імя карыстальніка:"
 
 msgid "VFS plugin installation is not yet implemented."
 msgstr "Устаноўка плагінаў VFS яшчэ не рэалізавана."
 
 msgid "Validation"
-msgstr ""
+msgstr "Праверка"
 
 msgid "Verification complete: %d passed, %d failed."
-msgstr ""
+msgstr "Праверка завершана: %d прайшло, %d не прайшло."
 
 msgid "Verify Checksums"
-msgstr ""
+msgstr "Праверце кантрольныя сумы"
 
 msgid "Verify File"
-msgstr ""
+msgstr "Праверка файла"
 
 msgid "Verify after copy"
-msgstr ""
+msgstr "Праверыць пасля капіравання"
 
 msgid "Verify algorithm:"
-msgstr ""
+msgstr "Праверце алгарытм:"
 
 msgid "Verify checksum"
-msgstr ""
+msgstr "Праверце кантрольную суму"
 
 msgid "Version: 1.0.0 (Beta)"
-msgstr ""
+msgstr "Версія: 1.0.0 (бэта)"
 
 msgid "Video"
-msgstr ""
+msgstr "Відэа"
 
 #: src/atbcmder/ui/main_window.py:708
 #: src/atbcmder/ui/options/page_hotkeys.py:411
@@ -5524,16 +5561,16 @@ msgid "View"
 msgstr "Праглядзець"
 
 msgid "View - %s"
-msgstr ""
+msgstr "Прагляд - %s"
 
 msgid "View All Images"
-msgstr ""
+msgstr "Праглядзець усе выявы"
 
 msgid "View Archive"
-msgstr ""
+msgstr "Прагляд архіва"
 
 msgid "View Changelog"
-msgstr ""
+msgstr "Праглядзець журнал змяненняў"
 
 msgid "View File"
 msgstr "Прагляд файла"
@@ -5633,6 +5670,9 @@ msgstr "Чым бы ты хацеў займацца?"
 msgid "When &directory exists:"
 msgstr "Калі &каталог існуе:"
 
+msgid "When application is in the background"
+msgstr "Калі праграма працуе ў фонавым рэжыме"
+
 msgid "When cannot set &property:"
 msgstr "Калі немагчыма ўсталяваць &уласцівасць:"
 
@@ -5647,6 +5687,12 @@ msgstr "Калі файл існуе:"
 
 msgid "When file exists:"
 msgstr "Калі файл існуе:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Пры стварэнні, выдаленні або перайменаванні файлаў"
+
+msgid "When size, date or attributes change"
+msgstr "Пры змене памеру, даты або атрыбутаў"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

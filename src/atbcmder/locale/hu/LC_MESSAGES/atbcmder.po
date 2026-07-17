@@ -417,6 +417,9 @@ msgstr "Hang"
 msgid "Audio Player"
 msgstr "Zenelejátszó"
 
+msgid "Auto refresh"
+msgstr "Automatikus frissítés"
+
 msgid "Auto-copy selection"
 msgstr "Kijelölés automatikus másolása"
 
@@ -745,6 +748,9 @@ msgstr "Duplikált lapok bezárása"
 msgid "Close Other Tabs"
 msgstr "Zárja be az Egyéb lapokat"
 
+msgid "Close Tab"
+msgstr "Lap bezárása"
+
 msgid "Close Window"
 msgstr "Zárja be az ablakot"
 
@@ -1030,6 +1036,9 @@ msgstr ""
 
 msgid "Configure..."
 msgstr "Beállítás..."
+
+msgid "Confirm"
+msgstr "Erősítse meg"
 
 msgid "Confirm Delete"
 msgstr "Erősítse meg a Törlést"
@@ -1576,6 +1585,9 @@ msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Az automatikus frissítés letiltása"
 
 msgid "Disconnect"
 msgstr "Szétkapcsolás"
@@ -2289,6 +2301,9 @@ msgstr "Mappa lapok"
 msgid "Folder sort mode:"
 msgstr "Mappa rendezési mód:"
 
+msgid "Folder tabs"
+msgstr "Mappafülek"
+
 msgid "Folders first"
 msgstr "Könyvtárak előre"
 
@@ -2312,6 +2327,9 @@ msgstr "Betűtípusok"
 
 msgid "Fonts configuration"
 msgstr "Betűtípusok beállítása"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "A következő elérési utakhoz és alkönyvtáraikhoz:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3103,6 +3121,9 @@ msgstr "Saját szerver (opcionális)"
 msgid "Name"
 msgstr "Név"
 
+msgid "Name already exists or invalid."
+msgstr "A név már létezik vagy érvénytelen."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Név:"
@@ -3165,8 +3186,14 @@ msgstr "Új keresés"
 msgid "New Search Clear Filters"
 msgstr "Új keresés Szűrők törlése"
 
+msgid "New Tab"
+msgstr "Új lap"
+
 msgid "New files position:"
 msgstr "Új fájlok pozíciója:"
+
+msgid "New name:"
+msgstr "Új név:"
 
 msgid "New tab"
 msgstr "Új fül"
@@ -3245,10 +3272,8 @@ msgstr "Nem találhatók megfelelő darabolt részek."
 msgid "No results found."
 msgstr "Nincs találat."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Nem találhatók mentett fülkészletek. Használja előbb a Fülek > K"
-"edvenc fülek mentése menüpontot."
+msgid "No saved tab sets found."
+msgstr "Nem található mentett lapkészlet."
 
 msgid "No sorting"
 msgstr "Nincs rendezés"
@@ -3586,6 +3611,9 @@ msgstr "Bővítmények"
 msgid "Plugins configuration"
 msgstr "Bővítmények konfigurációja"
 
+msgid "Polling interval (seconds):"
+msgstr "Lekérdezési intervallum (másodperc):"
+
 msgid "Port:"
 msgstr "Port:"
 
@@ -3789,6 +3817,9 @@ msgstr "Frissítse a falistát"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Frissítés a kijelölés törlése nélkül"
+
+msgid "Refresh file list"
+msgstr "Fájllista frissítése"
 
 msgid "Refresh network connections"
 msgstr "Frissítse a hálózati kapcsolatokat"
@@ -4038,6 +4069,9 @@ msgstr "Lap mentése"
 msgid "Save Tabs"
 msgstr "Fülek mentése"
 
+msgid "Save Tabs to File"
+msgstr "Lapok mentése fájlba"
+
 msgid "Save and connect to this server"
 msgstr "Mentés és csatlakozás ehhez a szerverhez"
 
@@ -4048,6 +4082,9 @@ msgstr "Változtatások mentése erre a kapcsolatra"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Aktuális lapok mentése új kedvenc lapokként"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "Mentse az ablak aktuális pozícióját, méretét és az elosztó arányait"
 
 msgid "Save tab"
 msgstr "Fül mentése"
@@ -4078,9 +4115,6 @@ msgstr "Mentve"
 
 msgid "Saved Connections"
 msgstr "Mentett kapcsolatok"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Mentett fülkészletek:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Szkennelés... %d könyvtár, %d fájl"
@@ -4875,6 +4909,9 @@ msgstr "Rendezés méret szerint"
 msgid "Sort descending"
 msgstr "Rendezés csökkenő sorrendben"
 
+msgid "Sort..."
+msgstr "Rendezés..."
+
 msgid "SortBy"
 msgstr "Rendezés"
 
@@ -5628,6 +5665,9 @@ msgstr "Mit szeretne tenni?"
 msgid "When &directory exists:"
 msgstr "Ha a könyvtár létezik(&D):"
 
+msgid "When application is in the background"
+msgstr "Amikor az alkalmazás a háttérben van"
+
 msgid "When cannot set &property:"
 msgstr "Ha nem lehet beállítani a tulajdonságot(&P):"
 
@@ -5642,6 +5682,12 @@ msgstr "Ha a fájl létezik(&I):"
 
 msgid "When file exists:"
 msgstr "Ha a fájl létezik:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Fájlok létrehozásakor, törlésekor vagy átnevezésekor"
+
+msgid "When size, date or attributes change"
+msgstr "Amikor a méret, a dátum vagy az attribútumok megváltoznak"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

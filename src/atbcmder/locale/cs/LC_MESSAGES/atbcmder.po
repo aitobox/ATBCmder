@@ -416,6 +416,9 @@ msgstr "Zvuk"
 msgid "Audio Player"
 msgstr "Audio přehrávač"
 
+msgid "Auto refresh"
+msgstr "Automatické obnovení"
+
 msgid "Auto-copy selection"
 msgstr "Výběr automatického kopírování"
 
@@ -453,37 +456,37 @@ msgid "Background Operations"
 msgstr "Operace na pozadí"
 
 msgid "Backup"
-msgstr ""
+msgstr "Zálohování"
 
 msgid "Backup Files"
-msgstr ""
+msgstr "Zálohování souborů"
 
 msgid "BackupRestore"
-msgstr ""
+msgstr "BackupRestore"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Soubory panelů (*.bar);;Všechny soubory (*)"
 
 msgid "Bar size:"
-msgstr ""
+msgstr "Velikost lišty:"
 
 msgid "Beginning (name must start with first typed character)"
-msgstr ""
+msgstr "Začátek (jméno musí začínat prvním napsaným znakem)"
 
 msgid "Benchmark"
-msgstr ""
+msgstr "Benchmark"
 
 msgid "Block indent:"
-msgstr ""
+msgstr "Blokové odsazení:"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Záložky"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Spodní"
 
 msgid "Brief View Mode"
-msgstr ""
+msgstr "Režim krátkého zobrazení"
 
 #: src/atbcmder/ui/main_window.py:1015
 #: src/atbcmder/ui/options/page_hotkeys.py:25
@@ -491,19 +494,19 @@ msgid "Brief view"
 msgstr "Seznam"
 
 msgid "Browse network shares"
-msgstr ""
+msgstr "Procházet síťové sdílené položky"
 
 msgid "Buffer size (bytes):"
-msgstr ""
+msgstr "Velikost vyrovnávací paměti (bajty):"
 
 msgid "Building Flat View..."
-msgstr ""
+msgstr "Byt Pohled na budovu..."
 
 msgid "Buttons bar configuration"
-msgstr ""
+msgstr "Konfigurace lišty tlačítek"
 
 msgid "By archive format"
-msgstr ""
+msgstr "Podle formátu archivu"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "By plugin"
@@ -514,7 +517,7 @@ msgid "C&onfiguration"
 msgstr "N&astavení"
 
 msgid "Calculate"
-msgstr ""
+msgstr "Vypočítejte"
 
 #: src/atbcmder/ui/main_window.py:773
 msgid "Calculate &Occupied Space"
@@ -525,19 +528,19 @@ msgid "Calculate Check&sum..."
 msgstr "Spočítat kontrolní &součet..."
 
 msgid "Calculate File Checksums"
-msgstr ""
+msgstr "Vypočítat kontrolní součty souborů"
 
 msgid "Calculate Space"
-msgstr ""
+msgstr "Vypočítat prostor"
 
 msgid "Calculate checksum"
-msgstr ""
+msgstr "Vypočítejte kontrolní součet"
 
 msgid "Calculate space"
-msgstr ""
+msgstr "Vypočítejte prostor"
 
 msgid "Calculate statistics"
-msgstr ""
+msgstr "Vypočítat statistiky"
 
 msgid "Calculation cancelled"
 msgstr "Výpočet zrušen"
@@ -555,49 +558,49 @@ msgid "Cancel"
 msgstr "Zrušit"
 
 msgid "Cancel Close"
-msgstr ""
+msgstr "Zrušit Zavřít"
 
 msgid "Cancel Copy Operation"
-msgstr ""
+msgstr "Zrušit operaci kopírování"
 
 msgid "Cancel Copy Progress"
-msgstr ""
+msgstr "Zrušit průběh kopírování"
 
 msgid "Cancel Current File Operation"
-msgstr ""
+msgstr "Zrušit aktuální operaci se souborem"
 
 msgid "Cancel File Search"
-msgstr ""
+msgstr "Zrušit hledání souborů"
 
 msgid "Cancel Task"
-msgstr ""
+msgstr "Zrušit úkol"
 
 msgid "CancelCopy"
-msgstr ""
+msgstr "CancelCopy"
 
 msgid "CancelFileOperation"
-msgstr ""
+msgstr "CancelFileOperation"
 
 msgid "CancelFileSearch"
-msgstr ""
+msgstr "CancelFileSearch"
 
 msgid "Cancelled."
-msgstr ""
+msgstr "Zrušeno."
 
 msgid "Cancelling... Please wait."
-msgstr ""
+msgstr "Rušení... Čekejte prosím."
 
 msgid "Cannot load image:\n%s"
 msgstr "Nelze načíst obrázek:\n%s"
 
 msgid "Cannot preview: %s"
-msgstr ""
+msgstr "Nelze zobrazit náhled: %s"
 
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Nelze otestovat archiv:\n%s\n\n%s"
 
 msgid "Case Conversion"
-msgstr ""
+msgstr "Konverze případu"
 
 #: src/atbcmder/ui/quick_search_overlay.py:45
 #: src/atbcmder/ui/multi_rename.py:100
@@ -606,56 +609,56 @@ msgid "Case Sensitive"
 msgstr "Rozlišovat velikost"
 
 msgid "Case Sensitive Sorting"
-msgstr ""
+msgstr "Třídění rozlišující malá a velká písmena"
 
 msgid "Case sensitive content search"
-msgstr ""
+msgstr "Vyhledávání obsahu rozlišující malá a velká písmena"
 
 msgid "Case sensitive sorting"
-msgstr ""
+msgstr "Třídění citlivé na malá a velká písmena"
 
 msgid "Center images"
-msgstr ""
+msgstr "Středové obrázky"
 
 #: src/atbcmder/ui/main_window.py:763
 msgid "Change &Attributes..."
 msgstr "Změnit &atributy..."
 
 msgid "Change Directory"
-msgstr ""
+msgstr "Změnit adresář"
 
 msgid "Change File Attributes"
-msgstr ""
+msgstr "Změnit atributy souboru"
 
 msgid "Change Panel Root Directory"
-msgstr ""
+msgstr "Změnit kořenový adresář panelu"
 
 msgid "Change directory"
-msgstr ""
+msgstr "Změnit adresář"
 
 msgid "Change to home directory"
-msgstr ""
+msgstr "Přejděte do domovského adresáře"
 
 msgid "Change to parent"
-msgstr ""
+msgstr "Změnit na rodiče"
 
 msgid "Change to root"
-msgstr ""
+msgstr "Změnit na root"
 
 msgid "ChangeFileAttr"
-msgstr ""
+msgstr "ChangeFileAttr"
 
 msgid "ChangePanelRoot"
-msgstr ""
+msgstr "ChangePanelRoot"
 
 msgid "Changes apply immediately. Switch back anytime here."
-msgstr ""
+msgstr "Změny platí okamžitě. Zde můžete kdykoli přejít zpět."
 
 msgid "Check for New Version"
-msgstr ""
+msgstr "Zkontrolujte novou verzi"
 
 msgid "Check for Updates"
-msgstr ""
+msgstr "Zkontrolujte aktualizace"
 
 msgid "Check for Updates Options"
 msgstr "Zkontrolujte možnosti aktualizací"
@@ -742,6 +745,9 @@ msgstr "Zavřít duplicitní záložky"
 
 msgid "Close Other Tabs"
 msgstr "Zavřete další karty"
+
+msgid "Close Tab"
+msgstr "Zavřít kartu"
 
 msgid "Close Window"
 msgstr "Zavřít okno"
@@ -1026,6 +1032,9 @@ msgstr "Před použitím sémantického filtru nakonfigurujte poskytovatele AI."
 
 msgid "Configure..."
 msgstr "Konfigurovat..."
+
+msgid "Confirm"
+msgstr "Potvrďte"
 
 msgid "Confirm Delete"
 msgstr "Potvrďte Smazat"
@@ -1572,6 +1581,9 @@ msgstr "AdresářHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "AdresářHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Zakázat automatické obnovení"
 
 msgid "Disconnect"
 msgstr "Odpojit"
@@ -2284,6 +2296,9 @@ msgstr "Záložky"
 msgid "Folder sort mode:"
 msgstr "Režim řazení složek:"
 
+msgid "Folder tabs"
+msgstr "Karty složek"
+
 msgid "Folders first"
 msgstr "Nejprve složky"
 
@@ -2308,6 +2323,9 @@ msgstr "Písmo"
 msgid "Fonts configuration"
 msgstr "Konfigurace písem"
 
+msgid "For the following paths and their subdirectories:"
+msgstr "Pro následující cesty a jejich podadresáře:"
+
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
@@ -2323,19 +2341,19 @@ msgid "Full"
 msgstr "Podrobnosti"
 
 msgid "Full Path:"
-msgstr ""
+msgstr "Celá cesta:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Celá obrazovka"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "Při otevření plně rozbalte strom hotlistů"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "Nastavení GUI"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "Nastavení GUI"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2350,103 +2368,103 @@ msgid "General"
 msgstr "Obecné"
 
 msgid "General Layout"
-msgstr ""
+msgstr "Obecné rozložení"
 
 msgid "General Plugin Settings"
-msgstr ""
+msgstr "Obecná nastavení pluginu"
 
 msgid "Go To File"
-msgstr ""
+msgstr "Přejít do souboru"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Přejít o jeden adresář nahoru"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "Přejděte na první položku"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "Přejděte do domovského adresáře"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "Přejít na Poslední položku"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "Přejděte na Další disk"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "Přejděte na Další pole"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "Přejděte na Další soubor"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "Přejděte na Další položku"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "Přejít na další vybranou položku"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "Přejděte na Další kartu"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "Přejít na další kartu (Ctrl)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "Přejděte do nadřazeného adresáře"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "Přejděte na Předchozí disk"
 
 msgid "Go to Previous Field"
-msgstr ""
+msgstr "Přejděte na předchozí pole"
 
 msgid "Go to Previous File"
-msgstr ""
+msgstr "Přejděte na Předchozí soubor"
 
 msgid "Go to Previous Item"
-msgstr ""
+msgstr "Přejděte na předchozí položku"
 
 msgid "Go to Previous Tab"
-msgstr ""
+msgstr "Přejděte na předchozí kartu"
 
 msgid "Go to Previous Tab (Ctrl)"
-msgstr ""
+msgstr "Přejít na předchozí kartu (Ctrl)"
 
 msgid "Go to Root Directory"
-msgstr ""
+msgstr "Přejděte do kořenového adresáře"
 
 msgid "Go to first file"
-msgstr ""
+msgstr "Přejděte na první soubor"
 
 msgid "Go to home directory"
-msgstr ""
+msgstr "Přejděte do domovského adresáře"
 
 msgid "Go to last file"
-msgstr ""
+msgstr "Přejít na poslední soubor"
 
 msgid "Go to next drive"
-msgstr ""
+msgstr "Přejděte na další jízdu"
 
 msgid "Go to next file"
-msgstr ""
+msgstr "Přejít na další soubor"
 
 msgid "Go to parent directory"
-msgstr ""
+msgstr "Přejděte do nadřazeného adresáře"
 
 msgid "Go to previous drive"
-msgstr ""
+msgstr "Přejít na předchozí jízdu"
 
 msgid "Go to previous file"
-msgstr ""
+msgstr "Přejít na předchozí soubor"
 
 msgid "Go to root directory"
-msgstr ""
+msgstr "Přejděte do kořenového adresáře"
 
 msgid "GotoNextFile"
-msgstr ""
+msgstr "GotoNextFile"
 
 msgid "GotoPrevFile"
-msgstr ""
+msgstr "GotoPrevFile"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2455,40 +2473,40 @@ msgid "Group"
 msgstr "Skupina"
 
 msgid "GroupRename"
-msgstr ""
+msgstr "GroupRename"
 
 msgid "Grouping applied"
-msgstr ""
+msgstr "Bylo použito seskupení"
 
 msgid "Grouping cleared"
-msgstr ""
+msgstr "Seskupování bylo vymazáno"
 
 msgid "Hard Link"
-msgstr ""
+msgstr "Pevný odkaz"
 
 msgid "Hash Algorithm:"
-msgstr ""
+msgstr "Hash algoritmus:"
 
 msgid "Hashing cancelled."
-msgstr ""
+msgstr "Hašování zrušeno."
 
 msgid "Hashing completed."
-msgstr ""
+msgstr "Hašování dokončeno."
 
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Hašování: %s"
 
 msgid "Help"
-msgstr ""
+msgstr "Pomoc"
 
 msgid "Help Contents"
-msgstr ""
+msgstr "Obsah nápovědy"
 
 msgid "Help Index"
-msgstr ""
+msgstr "Rejstřík nápovědy"
 
 msgid "Help contents"
-msgstr ""
+msgstr "Obsah nápovědy"
 
 msgid "Help index"
 msgstr "Index nápovědy"
@@ -3100,6 +3118,9 @@ msgstr "Můj server (volitelné)"
 msgid "Name"
 msgstr "Název"
 
+msgid "Name already exists or invalid."
+msgstr "Název již existuje nebo je neplatný."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Název:"
@@ -3166,8 +3187,14 @@ msgstr "Nové vyhledávání"
 msgid "New Search Clear Filters"
 msgstr "Nové vyhledávání Vymazat filtry"
 
+msgid "New Tab"
+msgstr "Nová karta"
+
 msgid "New files position:"
 msgstr "Pozice nových souborů:"
+
+msgid "New name:"
+msgstr "Nové jméno:"
 
 msgid "New tab"
 msgstr "Nová karta"
@@ -3246,10 +3273,8 @@ msgstr "Nebyly nalezeny žádné odpovídající rozdělené díly."
 msgid "No results found."
 msgstr "Nebyly nalezeny žádné výsledky."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Nebyly nalezeny žádné uložené sady karet. Použijte nejprve Karty"
-" > Uložit oblíbené karty."
+msgid "No saved tab sets found."
+msgstr "Nebyly nalezeny žádné uložené sady karet."
 
 msgid "No sorting"
 msgstr "Žádné třídění"
@@ -3588,6 +3613,9 @@ msgstr "Doplňky"
 msgid "Plugins configuration"
 msgstr "Konfigurace pluginů"
 
+msgid "Polling interval (seconds):"
+msgstr "Interval dotazování (v sekundách):"
+
 msgid "Port:"
 msgstr "Port:"
 
@@ -3790,6 +3818,9 @@ msgstr "Obnovit seznam stromů"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Obnovit bez vymazání výběru"
+
+msgid "Refresh file list"
+msgstr "Obnovit seznam souborů"
 
 msgid "Refresh network connections"
 msgstr "Obnovte síťová připojení"
@@ -4040,6 +4071,9 @@ msgstr "Uložit kartu"
 msgid "Save Tabs"
 msgstr "Uložit karty"
 
+msgid "Save Tabs to File"
+msgstr "Uložit karty do souboru"
+
 msgid "Save and connect to this server"
 msgstr "Uložte a připojte se k tomuto serveru"
 
@@ -4050,6 +4084,9 @@ msgstr "Uložte změny tohoto připojení"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Uložit aktuální záložku do oblíbených"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "Uložte aktuální polohu okna, velikost a proporce rozdělovače"
 
 msgid "Save tab"
 msgstr "Karta Uložit"
@@ -4080,9 +4117,6 @@ msgstr "Uloženo"
 
 msgid "Saved Connections"
 msgstr "Uložená připojení"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Uložené sady karet:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Skenování... %d adresářů, %d souborů"
@@ -4439,10 +4473,10 @@ msgid "SetPathFromHistory"
 msgstr "SetPathFromHistory"
 
 msgid "SetPathFromPanel"
-msgstr ""
+msgstr "SetPathFromPanel"
 
 msgid "SetRelativePath"
-msgstr ""
+msgstr "SetRelativePath"
 
 #: src/atbcmder/ui/checksum_dlg.py:80
 #: src/atbcmder/ui/checksum_dlg.py:257
@@ -4453,10 +4487,10 @@ msgid "Settings saved"
 msgstr "Nastavení uloženo"
 
 msgid "Setup Plugins"
-msgstr ""
+msgstr "Nastavení pluginů"
 
 msgid "Shell Execute"
-msgstr ""
+msgstr "Shell Execute"
 
 #: src/atbcmder/ui/main_window.py:986
 msgid "Sho&w Occupied Space"
@@ -4466,7 +4500,7 @@ msgid "Shortcut Conflict"
 msgstr "Konflikt klávesových zkratek"
 
 msgid "ShortcutBar"
-msgstr ""
+msgstr "Panel zástupců"
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -4477,97 +4511,97 @@ msgid "Show &Hidden/System Files"
 msgstr "&Zobrazit skryté/systémové soubory"
 
 msgid "Show All File Operations"
-msgstr ""
+msgstr "Zobrazit všechny operace se soubory"
 
 msgid "Show As Binary"
-msgstr ""
+msgstr "Zobrazit jako binární"
 
 msgid "Show As Book"
-msgstr ""
+msgstr "Zobrazit jako knihu"
 
 msgid "Show As Decimal"
-msgstr ""
+msgstr "Zobrazit jako desítkové"
 
 msgid "Show As Hexadecimal"
-msgstr ""
+msgstr "Zobrazit jako hexadecimální"
 
 msgid "Show As Text"
-msgstr ""
+msgstr "Zobrazit jako text"
 
 msgid "Show Buttons"
-msgstr ""
+msgstr "Zobrazit tlačítka"
 
 msgid "Show Caret"
-msgstr ""
+msgstr "Zobrazit Caret"
 
 msgid "Show Checkboxes"
-msgstr ""
+msgstr "Zobrazit zaškrtávací políčka"
 
 msgid "Show Code"
-msgstr ""
+msgstr "Zobrazit kód"
 
 msgid "Show Command Line"
-msgstr ""
+msgstr "Zobrazit příkazový řádek"
 
 msgid "Show Command Line History"
-msgstr ""
+msgstr "Zobrazit historii příkazového řádku"
 
 msgid "Show Context Menu"
-msgstr ""
+msgstr "Zobrazit kontextovou nabídku"
 
 msgid "Show Copy Dialog"
-msgstr ""
+msgstr "Zobrazit dialogové okno Kopírovat"
 
 msgid "Show Custom Fields Dialog"
-msgstr ""
+msgstr "Zobrazit dialogové okno Vlastní pole"
 
 msgid "Show Differences"
-msgstr ""
+msgstr "Zobrazit rozdíly"
 
 msgid "Show Directory History"
-msgstr ""
+msgstr "Zobrazit historii adresáře"
 
 msgid "Show Directory Hotlist"
-msgstr ""
+msgstr "Zobrazit hotlist adresáře"
 
 msgid "Show Directory Tree Panel"
-msgstr ""
+msgstr "Zobrazit panel stromu adresáře"
 
 msgid "Show Drive Buttons"
-msgstr ""
+msgstr "Zobrazit tlačítka pohonu"
 
 msgid "Show Drives List"
-msgstr ""
+msgstr "Zobrazit seznam disků"
 
 msgid "Show Extended Selection by Pattern"
-msgstr ""
+msgstr "Zobrazit rozšířený výběr podle vzoru"
 
 msgid "Show Extended View"
-msgstr ""
+msgstr "Zobrazit rozšířené zobrazení"
 
 msgid "Show File Information"
-msgstr ""
+msgstr "Zobrazit informace o souboru"
 
 msgid "Show File Properties"
-msgstr ""
+msgstr "Zobrazit vlastnosti souboru"
 
 msgid "Show Filename List"
-msgstr ""
+msgstr "Zobrazit seznam názvů souborů"
 
 msgid "Show Files"
-msgstr ""
+msgstr "Zobrazit soubory"
 
 msgid "Show Filter"
-msgstr ""
+msgstr "Zobrazit filtr"
 
 msgid "Show Folder Information"
-msgstr ""
+msgstr "Zobrazit informace o složce"
 
 msgid "Show Graphics"
-msgstr ""
+msgstr "Zobrazit grafiku"
 
 msgid "Show Horizontal Tabs"
-msgstr ""
+msgstr "Zobrazit vodorovné záložky"
 
 msgid "Show Menu Bar"
 msgstr ""
@@ -4880,6 +4914,9 @@ msgstr "Seřadit podle velikosti"
 
 msgid "Sort descending"
 msgstr "Seřadit sestupně"
+
+msgid "Sort..."
+msgstr ""
 
 msgid "SortBy"
 msgstr "Řadit podle"
@@ -5634,6 +5671,9 @@ msgstr "co bys chtěl dělat?"
 msgid "When &directory exists:"
 msgstr "Když &adresář existuje:"
 
+msgid "When application is in the background"
+msgstr ""
+
 msgid "When cannot set &property:"
 msgstr "Kdy nelze nastavit &vlastnost:"
 
@@ -5648,6 +5688,12 @@ msgstr "Když soubor existuje:"
 
 msgid "When file exists:"
 msgstr "Když soubor existuje:"
+
+msgid "When files are created, deleted or renamed"
+msgstr ""
+
+msgid "When size, date or attributes change"
+msgstr ""
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

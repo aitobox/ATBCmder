@@ -417,6 +417,9 @@ msgstr "Аудио"
 msgid "Audio Player"
 msgstr "Аудиоплеер"
 
+msgid "Auto refresh"
+msgstr "Автоматическое обновление"
+
 msgid "Auto-copy selection"
 msgstr "Выбор автокопирования"
 
@@ -747,6 +750,9 @@ msgstr "Закрыть &дубликаты вкладок"
 msgid "Close Other Tabs"
 msgstr "Закрыть другие вкладки"
 
+msgid "Close Tab"
+msgstr "Закрыть вкладку"
+
 msgid "Close Window"
 msgstr "Закрыть окно"
 
@@ -1032,6 +1038,9 @@ msgstr ""
 
 msgid "Configure..."
 msgstr "Настроить..."
+
+msgid "Confirm"
+msgstr "Подтвердить"
 
 msgid "Confirm Delete"
 msgstr "Подтвердить удаление"
@@ -1578,6 +1587,9 @@ msgstr "КаталогГорячий списокОбновить"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "КаталогHotlistСортировать по"
+
+msgid "Disable auto-refresh"
+msgstr "Отключить автоматическое обновление"
 
 msgid "Disconnect"
 msgstr "Отключить"
@@ -2295,6 +2307,9 @@ msgstr "Вкладки каталогов"
 msgid "Folder sort mode:"
 msgstr "Режим сортировки папок:"
 
+msgid "Folder tabs"
+msgstr "Вкладки папок"
+
 msgid "Folders first"
 msgstr "Сначала папки"
 
@@ -2318,6 +2333,9 @@ msgstr "Шрифты"
 
 msgid "Fonts configuration"
 msgstr "Настройка шрифтов"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Для следующих путей и их подкаталогов:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3115,6 +3133,9 @@ msgstr "Мой сервер (необязательно)"
 msgid "Name"
 msgstr "Имя"
 
+msgid "Name already exists or invalid."
+msgstr "Имя уже существует или недействительно."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Имя:"
@@ -3177,8 +3198,14 @@ msgstr "Новый поиск"
 msgid "New Search Clear Filters"
 msgstr "Новый поиск Очистить фильтры"
 
+msgid "New Tab"
+msgstr "Новая вкладка"
+
 msgid "New files position:"
 msgstr "Новая позиция файлов:"
+
+msgid "New name:"
+msgstr "Новое имя:"
 
 msgid "New tab"
 msgstr "Новая вкладка"
@@ -3257,10 +3284,8 @@ msgstr "Подходящих разъёмных частей не найдено
 msgid "No results found."
 msgstr "Результаты не найдены."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Сохраненные наборы вкладок не найдены. Сначала используйте Вклад"
-"ки > Сохранить избранные вкладки."
+msgid "No saved tab sets found."
+msgstr "Сохраненных наборов вкладок не найдено."
 
 msgid "No sorting"
 msgstr "Нет сортировки"
@@ -3599,6 +3624,9 @@ msgstr "Плагины"
 msgid "Plugins configuration"
 msgstr "Настройка плагинов"
 
+msgid "Polling interval (seconds):"
+msgstr "Интервал опроса (секунды):"
+
 msgid "Port:"
 msgstr "Порт:"
 
@@ -3804,6 +3832,9 @@ msgstr "Обновить список деревьев"
 msgid "Refresh Without Clearing Selection"
 msgstr "Обновить без очистки выделения"
 
+msgid "Refresh file list"
+msgstr "Обновить список файлов"
+
 msgid "Refresh network connections"
 msgstr "Обновить сетевые подключения"
 
@@ -3907,85 +3938,85 @@ msgid "Restore Backup"
 msgstr "Восстановить резервную копию"
 
 msgid "Restore Default Toolbar"
-msgstr ""
+msgstr "Восстановить панель инструментов по умолчанию"
 
 msgid "Restore Default UI Font"
-msgstr ""
+msgstr "Восстановить шрифт пользовательского интерфейса по умолчанию"
 
 msgid "Restore Previous Selection"
-msgstr ""
+msgstr "Восстановить предыдущий выбор"
 
 msgid "Restore Selection"
-msgstr ""
+msgstr "Восстановить выделение"
 
 msgid "Restore Tabs"
-msgstr ""
+msgstr "Восстановить вкладки"
 
 msgid "Restore Window"
-msgstr ""
+msgstr "Восстановить окно"
 
 msgid "Restore default sorting"
-msgstr ""
+msgstr "Восстановить сортировку по умолчанию"
 
 msgid "Restore window"
-msgstr ""
+msgstr "Окно восстановления"
 
 msgid "RestoreSelection"
-msgstr ""
+msgstr "Восстановить выбор"
 
 msgid "RestoreTabs"
-msgstr ""
+msgstr "Восстановить вкладки"
 
 msgid "Resume"
-msgstr ""
+msgstr "Резюме"
 
 msgid "Resuming... Please wait."
-msgstr ""
+msgstr "Возобновление... Пожалуйста, подождите."
 
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "По возможности использовать существующие вкладки"
 
 msgid "Reverse Sort Order"
-msgstr ""
+msgstr "Обратный порядок сортировки"
 
 msgid "Reverse Sorting Order"
-msgstr ""
+msgstr "Обратный порядок сортировки"
 
 msgid "Reverse sort order"
-msgstr ""
+msgstr "Обратный порядок сортировки"
 
 msgid "ReverseOrder"
-msgstr ""
+msgstr "Обратный порядок"
 
 msgid "Right Directory: <b>%s</b>"
-msgstr ""
+msgstr "Правый каталог: <b>%s</b>"
 
 msgid "Right Open Drives"
-msgstr ""
+msgstr "Право открытые диски"
 
 msgid "Right is newer"
-msgstr ""
+msgstr "Правильно, новее"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
 msgstr "Правая граница:"
 
 msgid "Right missing"
-msgstr ""
+msgstr "Право отсутствует"
 
 #: src/atbcmder/ui/main_window.py:969
 msgid "Run &Terminal"
 msgstr "Пуск &терминала"
 
 msgid "Run Lua script"
-msgstr ""
+msgstr "Запустить Lua-скрипт"
 
 msgid "Run Script"
-msgstr ""
+msgstr "Запустить сценарий"
 
 msgid "Run Terminal"
-msgstr ""
+msgstr "Запустить терминал"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -3993,7 +4024,7 @@ msgid "Run in terminal"
 msgstr "Запустить в терминале"
 
 msgid "Runtime properties"
-msgstr ""
+msgstr "Свойства времени выполнения"
 
 msgid "SMB VFS"
 msgstr "SMB VFS"
@@ -4004,104 +4035,107 @@ msgid "Save"
 msgstr "Сохранить"
 
 msgid "Save All Tabs"
-msgstr ""
+msgstr "Сохранить все вкладки"
 
 msgid "Save Archive"
-msgstr ""
+msgstr "Сохранить архив"
 
 msgid "Save Checksums"
-msgstr ""
+msgstr "Сохранить контрольные суммы"
 
 msgid "Save Command Line History"
-msgstr ""
+msgstr "Сохранить историю командной строки"
 
 msgid "Save Connection"
-msgstr ""
+msgstr "Сохранить соединение"
 
 msgid "Save Current Selection"
-msgstr ""
+msgstr "Сохранить текущий выбор"
 
 msgid "Save Favorite Tabs"
 msgstr "Сохранить избранные вкладки"
 
 msgid "Save File Position"
-msgstr ""
+msgstr "Сохранить позицию файла"
 
 #: src/atbcmder/ui/main_window.py:1255
 msgid "Save Position"
 msgstr "Сохранить позицию"
 
 msgid "Save Selection"
-msgstr ""
+msgstr "Сохранить выбор"
 
 msgid "Save Selection State"
-msgstr ""
+msgstr "Сохранить состояние выделения"
 
 msgid "Save Selection to File"
-msgstr ""
+msgstr "Сохранить выделение в файл"
 
 msgid "Save Selection to File..."
-msgstr ""
+msgstr "Сохранить выделение в файл..."
 
 #: src/atbcmder/ui/main_window.py:1260
 msgid "Save Settings"
 msgstr "Со&хранить настройки"
 
 msgid "Save Tab"
-msgstr ""
+msgstr "Вкладка «Сохранить»"
 
 msgid "Save Tabs"
 msgstr "Сохранить вкладки"
 
+msgid "Save Tabs to File"
+msgstr "Сохранить вкладки в файл"
+
 msgid "Save and connect to this server"
-msgstr ""
+msgstr "Сохраните и подключитесь к этому серверу"
 
 msgid "Save changes to this connection"
-msgstr ""
+msgstr "Сохранить изменения для этого подключения"
 
 #: src/atbcmder/ui/main_window.py:1195
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Сохранить текущие как новые избранные вкладки"
 
+msgid "Save current window position, size and splitter proportions"
+msgstr "Сохраните текущее положение, размер и пропорции разделителя окна."
+
 msgid "Save tab"
-msgstr ""
+msgstr "Вкладка «Сохранить»"
 
 msgid "Save these options as default"
-msgstr ""
+msgstr "Сохраните эти параметры по умолчанию"
 
 msgid "Save to File"
-msgstr ""
+msgstr "Сохранить в файл"
 
 msgid "SaveCommandLine"
-msgstr ""
+msgstr "Сохранитькомандную строку"
 
 msgid "SaveFilePosition"
-msgstr ""
+msgstr "СохранитьФайлПозицию"
 
 msgid "SaveSelection"
-msgstr ""
+msgstr "Сохранить выбор"
 
 msgid "SaveSelectionToFile"
-msgstr ""
+msgstr "Сохранить выбор в файл"
 
 msgid "SaveTabs"
-msgstr ""
+msgstr "Сохранить вкладки"
 
 msgid "Saved"
-msgstr ""
+msgstr "Сохранено"
 
 msgid "Saved Connections"
-msgstr ""
-
-msgid "Saved tab sets:\n\n"
-msgstr "Сохраненные наборы вкладок:\n\n"
+msgstr "Сохраненные соединения"
 
 msgid "Scanning... %d dirs, %d files"
-msgstr ""
+msgstr "Сканирование... %d каталогов, %d файлов"
 
 msgid "Scanning: %s"
-msgstr ""
+msgstr "Сканирование: %s"
 
 msgid "Script Manager"
 msgstr "Менеджер сценариев"
@@ -4890,6 +4924,9 @@ msgstr "Сортировать по размеру"
 msgid "Sort descending"
 msgstr "Сортировать по убыванию"
 
+msgid "Sort..."
+msgstr "Сортировать..."
+
 msgid "SortBy"
 msgstr "Сортировать по"
 
@@ -5647,6 +5684,9 @@ msgstr "Что бы вы хотели сделать?"
 msgid "When &directory exists:"
 msgstr "Когда &directory существует:"
 
+msgid "When application is in the background"
+msgstr "Когда приложение находится в фоновом режиме"
+
 msgid "When cannot set &property:"
 msgstr "Когда невозможно установить &свойство:"
 
@@ -5661,6 +5701,12 @@ msgstr "Когда &файл существует:"
 
 msgid "When file exists:"
 msgstr "Когда файл существует:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Когда файлы создаются, удаляются или переименовываются"
+
+msgid "When size, date or attributes change"
+msgstr "При изменении размера, даты или атрибутов"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

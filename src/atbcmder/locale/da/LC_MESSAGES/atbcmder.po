@@ -417,6 +417,9 @@ msgstr "Lyd"
 msgid "Audio Player"
 msgstr "Lydafspiller"
 
+msgid "Auto refresh"
+msgstr "Automatisk opdatering"
+
 msgid "Auto-copy selection"
 msgstr "Auto-kopi valg"
 
@@ -744,6 +747,9 @@ msgstr "Luk dublerede faneblade"
 msgid "Close Other Tabs"
 msgstr "Luk Andre faner"
 
+msgid "Close Tab"
+msgstr "Luk fanen"
+
 msgid "Close Window"
 msgstr "Luk vinduet"
 
@@ -1027,6 +1033,9 @@ msgstr "Konfigurer en AI-udbyder, før du bruger Semantic Filter."
 msgid "Configure..."
 msgstr "Konfigurer..."
 
+msgid "Confirm"
+msgstr "Bekræft"
+
 msgid "Confirm Delete"
 msgstr "Bekræft sletning"
 
@@ -1043,71 +1052,71 @@ msgid "Confirm Wipe"
 msgstr "Bekræft sletning"
 
 msgid "Confirm close all tabs"
-msgstr ""
+msgstr "Bekræft at lukke alle faner"
 
 #: src/atbcmder/ui/options/page_tabs.py:91
 msgid "Confirm close locked tabs"
 msgstr "Bekr&æft lukning af låste faneblade"
 
 msgid "Confirm delete operations"
-msgstr ""
+msgstr "Bekræft sletningshandlinger"
 
 msgid "Confirm file overwrite conflicts"
-msgstr ""
+msgstr "Bekræft filoverskrivningskonflikter"
 
 msgid "Conflict"
-msgstr ""
+msgstr "Konflikt"
 
 msgid "Conflict Resolution"
-msgstr ""
+msgstr "Konfliktløsning"
 
 msgid "Connect"
-msgstr ""
+msgstr "Forbind"
 
 msgid "Connect to FTP"
-msgstr ""
+msgstr "Opret forbindelse til FTP"
 
 msgid "Connect to FTP Server"
-msgstr ""
+msgstr "Opret forbindelse til FTP-server"
 
 msgid "Connect to Google Drive"
-msgstr ""
+msgstr "Opret forbindelse til Google Drev"
 
 msgid "Connect to Network Drive"
-msgstr ""
+msgstr "Opret forbindelse til netværksdrev"
 
 msgid "Connect to Network Server"
-msgstr ""
+msgstr "Opret forbindelse til netværksserver"
 
 msgid "Connect to SFTP Server"
-msgstr ""
+msgstr "Opret forbindelse til SFTP-server"
 
 msgid "Connect to Samba Share"
-msgstr ""
+msgstr "Opret forbindelse til Samba Share"
 
 msgid "Connect to Samba share"
-msgstr ""
+msgstr "Opret forbindelse til Samba-deling"
 
 msgid "Connect to WebDAV"
-msgstr ""
+msgstr "Opret forbindelse til WebDAV"
 
 msgid "Connect via SFTP"
-msgstr ""
+msgstr "Tilslut via SFTP"
 
 msgid "Connection '%s' saved."
-msgstr ""
+msgstr "Forbindelsen '%s' er gemt."
 
 msgid "Connection Details"
-msgstr ""
+msgstr "Tilslutningsdetaljer"
 
 msgid "Connection failed: %s"
-msgstr ""
+msgstr "Forbindelsen mislykkedes: %s"
 
 msgid "Context Menu"
-msgstr ""
+msgstr "Kontekstmenu"
 
 msgid "Convert Case:"
-msgstr ""
+msgstr "Konverter sag:"
 
 #: src/atbcmder/ui/main_window.py:718
 #: src/atbcmder/ui/main_window.py:1424
@@ -1121,89 +1130,89 @@ msgid "Copy"
 msgstr "Kopier"
 
 msgid "Copy (to clipboard)"
-msgstr ""
+msgstr "Kopiér (til udklipsholder)"
 
 msgid "Copy Buffer"
-msgstr ""
+msgstr "Kopier buffer"
 
 msgid "Copy File Details"
-msgstr ""
+msgstr "Kopier filoplysninger"
 
 msgid "Copy File Name to Clipboard"
-msgstr ""
+msgstr "Kopier filnavnet til udklipsholderen"
 
 msgid "Copy Filenames to Clipboard"
-msgstr ""
+msgstr "Kopier filnavne til udklipsholder"
 
 msgid "Copy Files"
-msgstr ""
+msgstr "Kopier filer"
 
 msgid "Copy Full File Path to Clipboard"
-msgstr ""
+msgstr "Kopier hele filstien til udklipsholderen"
 
 msgid "Copy Full Names to Clipboard"
-msgstr ""
+msgstr "Kopier fulde navne til udklipsholder"
 
 msgid "Copy Full Path"
-msgstr ""
+msgstr "Kopier den fulde sti"
 
 msgid "Copy Full Paths to Clipboard"
-msgstr ""
+msgstr "Kopier fulde stier til udklipsholder"
 
 msgid "Copy Left To Right"
-msgstr ""
+msgstr "Kopier fra venstre mod højre"
 
 msgid "Copy Names"
-msgstr ""
+msgstr "Kopier navne"
 
 msgid "Copy Names to Clipboard"
-msgstr ""
+msgstr "Kopier navne til udklipsholder"
 
 msgid "Copy Progress"
-msgstr ""
+msgstr "Kopier fremskridt"
 
 msgid "Copy Right Panel"
-msgstr ""
+msgstr "Kopier højre panel"
 
 msgid "Copy Right To Left"
-msgstr ""
+msgstr "Kopier højre mod venstre"
 
 msgid "Copy Same Panel"
-msgstr ""
+msgstr "Kopier samme panel"
 
 msgid "Copy Selected File Names"
-msgstr ""
+msgstr "Kopier valgte filnavne"
 
 msgid "Copy Selected to Clipboard"
-msgstr ""
+msgstr "Kopier valgt til udklipsholder"
 
 msgid "Copy Selection"
-msgstr ""
+msgstr "Kopier markering"
 
 msgid "Copy Tab to Other Panel"
-msgstr ""
+msgstr "Kopier fanen til andet panel"
 
 msgid "Copy Using Panel 1"
-msgstr ""
+msgstr "Kopier ved hjælp af panel 1"
 
 msgid "Copy Using Panel 2"
-msgstr ""
+msgstr "Kopier ved hjælp af panel 2"
 
 msgid "Copy Without Confirmation"
-msgstr ""
+msgstr "Kopier uden bekræftelse"
 
 #: src/atbcmder/ui/main_window.py:918
 msgid "Copy all shown &columns"
 msgstr "Kopier alle viste &kolonner"
 
 msgid "Copy attributes"
-msgstr ""
+msgstr "Kopier attributter"
 
 msgid "Copy attributes (xattr)"
-msgstr ""
+msgstr "Kopiér attributter (xattr)"
 
 msgid "Copy date/time"
-msgstr ""
+msgstr "Kopiér dato/tid"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -1211,10 +1220,10 @@ msgid "Copy file(s)"
 msgstr "Kopier fil(er)"
 
 msgid "Copy filename to clipboard"
-msgstr ""
+msgstr "Kopier filnavnet til udklipsholderen"
 
 msgid "Copy full file path to clipboard"
-msgstr ""
+msgstr "Kopier den fulde filsti til udklipsholderen"
 
 msgid "Copy full names to clipboard"
 msgstr "Kopier fulde navne til udklipsholder"
@@ -1572,6 +1581,9 @@ msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Deaktiver automatisk opdatering"
 
 msgid "Disconnect"
 msgstr "Afbryd forbindelsen"
@@ -2284,6 +2296,9 @@ msgstr "Faneblade"
 msgid "Folder sort mode:"
 msgstr "Mappesorteringstilstand:"
 
+msgid "Folder tabs"
+msgstr "Mappefaner"
+
 msgid "Folders first"
 msgstr "Mapper først"
 
@@ -2307,6 +2322,9 @@ msgstr "Skrifttyper"
 
 msgid "Fonts configuration"
 msgstr "Font konfiguration"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "For følgende stier og deres undermapper:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3097,6 +3115,9 @@ msgstr "Min server (valgfrit)"
 msgid "Name"
 msgstr "Navn"
 
+msgid "Name already exists or invalid."
+msgstr "Navnet findes allerede eller er ugyldigt."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Navn:"
@@ -3163,8 +3184,14 @@ msgstr "Ny søgning"
 msgid "New Search Clear Filters"
 msgstr "Ny søgning Ryd filtre"
 
+msgid "New Tab"
+msgstr "Ny fane"
+
 msgid "New files position:"
 msgstr "Ny filposition:"
+
+msgid "New name:"
+msgstr "Nyt navn:"
 
 msgid "New tab"
 msgstr "Ny fane"
@@ -3243,8 +3270,8 @@ msgstr "Ingen matchende opdelte dele fundet."
 msgid "No results found."
 msgstr "Ingen resultater fundet."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr "Ingen gemte fanesæt fundet. Brug Faner > Gem yndlingsfaner først."
+msgid "No saved tab sets found."
+msgstr "Der blev ikke fundet nogen gemte fanesæt."
 
 msgid "No sorting"
 msgstr "Ingen sortering"
@@ -3583,6 +3610,9 @@ msgstr "Plugin"
 msgid "Plugins configuration"
 msgstr "Plugins konfiguration"
 
+msgid "Polling interval (seconds):"
+msgstr "Polling-interval (sekunder):"
+
 msgid "Port:"
 msgstr "Port:"
 
@@ -3785,6 +3815,9 @@ msgstr "Opdater træliste"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Opdater uden at rydde markering"
+
+msgid "Refresh file list"
+msgstr "Opdater fillisten"
 
 msgid "Refresh network connections"
 msgstr "Opdater netværksforbindelser"
@@ -4034,6 +4067,9 @@ msgstr "Fanen Gem"
 msgid "Save Tabs"
 msgstr "Gem faner"
 
+msgid "Save Tabs to File"
+msgstr "Gem faner til fil"
+
 msgid "Save and connect to this server"
 msgstr "Gem og opret forbindelse til denne server"
 
@@ -4044,6 +4080,9 @@ msgstr "Gem ændringer af denne forbindelse"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Gem aktuelt faneblad som nyt Favoritfaneblad"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "Gem den aktuelle vinduesposition, størrelse og splitterproportioner"
 
 msgid "Save tab"
 msgstr "Fanen Gem"
@@ -4074,9 +4113,6 @@ msgstr "Gemt"
 
 msgid "Saved Connections"
 msgstr "Gemte forbindelser"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Gemte fanesæt:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Scanner... %d dirs, %d filer"
@@ -4870,6 +4906,9 @@ msgstr "Sorter efter størrelse"
 msgid "Sort descending"
 msgstr "Sorter faldende"
 
+msgid "Sort..."
+msgstr "Sorter..."
+
 msgid "SortBy"
 msgstr "SortBy"
 
@@ -5624,6 +5663,9 @@ msgstr "Hvad vil du gerne lave?"
 msgid "When &directory exists:"
 msgstr "Når &katalog eksisterer:"
 
+msgid "When application is in the background"
+msgstr "Når applikationen er i baggrunden"
+
 msgid "When cannot set &property:"
 msgstr "Når kan ikke indstille &egenskab:"
 
@@ -5638,6 +5680,12 @@ msgstr "Når fil eksisterer:"
 
 msgid "When file exists:"
 msgstr "Når filen eksisterer:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Når filer oprettes, slettes eller omdøbes"
+
+msgid "When size, date or attributes change"
+msgstr "Når størrelse, dato eller attributter ændres"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

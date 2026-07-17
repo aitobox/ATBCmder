@@ -415,6 +415,9 @@ msgstr "Àudio"
 msgid "Audio Player"
 msgstr "Reproductor d'àudio"
 
+msgid "Auto refresh"
+msgstr "Actualització automàtica"
+
 msgid "Auto-copy selection"
 msgstr "Selecció de còpia automàtica"
 
@@ -744,6 +747,9 @@ msgstr "Tanca les pestanyes duplicades"
 msgid "Close Other Tabs"
 msgstr "Tanca les altres pestanyes"
 
+msgid "Close Tab"
+msgstr "Tanca la pestanya"
+
 msgid "Close Window"
 msgstr "Tanca la finestra"
 
@@ -1021,6 +1027,9 @@ msgstr "Configureu un proveïdor d'IA abans d'utilitzar el filtre semàntic."
 
 msgid "Configure..."
 msgstr "Configura..."
+
+msgid "Confirm"
+msgstr "Confirmeu"
 
 msgid "Confirm Delete"
 msgstr "Confirmeu la supressió"
@@ -1564,6 +1573,9 @@ msgstr "DirectoriHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoriHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Desactiva l'actualització automàtica"
 
 msgid "Disconnect"
 msgstr "Desconnecta"
@@ -2260,6 +2272,9 @@ msgstr "Pestanyes de carpeta"
 msgid "Folder sort mode:"
 msgstr "Mode d'ordenació de carpetes:"
 
+msgid "Folder tabs"
+msgstr "Pestanyes de carpetes"
+
 msgid "Folders first"
 msgstr "Primer les carpetes"
 
@@ -2283,6 +2298,9 @@ msgstr "Fonts"
 
 msgid "Fonts configuration"
 msgstr "Configuració de fonts"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Per als camins següents i els seus subdirectoris:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3075,6 +3093,9 @@ msgstr "El meu servidor (opcional)"
 msgid "Name"
 msgstr "Nom"
 
+msgid "Name already exists or invalid."
+msgstr "El nom ja existeix o no és vàlid."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Nom:"
@@ -3139,8 +3160,14 @@ msgstr "Nova cerca"
 msgid "New Search Clear Filters"
 msgstr "Nova cerca Esborra els filtres"
 
+msgid "New Tab"
+msgstr "Pestanya nova"
+
 msgid "New files position:"
 msgstr "Nova posició dels fitxers:"
+
+msgid "New name:"
+msgstr "Nom nou:"
 
 msgid "New tab"
 msgstr "Pestanya nova"
@@ -3155,40 +3182,40 @@ msgid "Next"
 msgstr "A continuació"
 
 msgid "Next 1MB ⏩"
-msgstr ""
+msgstr "Següent 1MB ⏩"
 
 msgid "Next Difference"
-msgstr ""
+msgstr "Següent Diferència"
 
 msgid "Next Page"
-msgstr ""
+msgstr "Pàgina següent"
 
 msgid "Next in History"
-msgstr ""
+msgstr "Següent a la Història"
 
 msgid "Next tab"
-msgstr ""
+msgstr "Següent pestanya"
 
 msgid "Next tab (Ctrl)"
-msgstr ""
+msgstr "Pestanya següent (Ctrl)"
 
 msgid "Next →"
 msgstr "Següent →"
 
 msgid "NextField"
-msgstr ""
+msgstr "Camp següent"
 
 msgid "NextSelected"
-msgstr ""
+msgstr "SegüentSeleccionat"
 
 msgid "NextView"
-msgstr ""
+msgstr "NextView"
 
 msgid "No Semantic Command history"
-msgstr ""
+msgstr "No hi ha historial de comandaments semàntics"
 
 msgid "No Sorting"
-msgstr ""
+msgstr "Sense classificació"
 
 msgid "No VFS plugins available"
 msgstr "No hi ha cap connector VFS disponible"
@@ -3197,7 +3224,7 @@ msgid "No active search dialogs."
 msgstr "Sense diàlegs de cerca actius."
 
 msgid "No change"
-msgstr ""
+msgstr "Cap canvi"
 
 msgid "No differences"
 msgstr "Sense diferències"
@@ -3209,51 +3236,49 @@ msgid "No directories to calculate"
 msgstr "No hi ha directoris per calcular"
 
 msgid "No filter is active"
-msgstr ""
+msgstr "No hi ha cap filtre actiu"
 
 msgid "No matching split parts found."
-msgstr ""
+msgstr "No s'han trobat parts dividides coincidents."
 
 msgid "No results found."
-msgstr ""
+msgstr "No s'han trobat resultats."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"No s'ha trobat cap grup de pestanyes desat. Utilitzeu primer Pes"
-"tanyes > Desa les pestanyes preferides."
+msgid "No saved tab sets found."
+msgstr "No s'han trobat conjunts de pestanyes desats."
 
 msgid "No sorting"
-msgstr ""
+msgstr "Sense classificació"
 
 msgid "No track selected"
-msgstr ""
+msgstr "No s'ha seleccionat cap pista"
 
 msgid "NoFilter"
-msgstr ""
+msgstr "Sense filtre"
 
 msgid "Normal (Deflated)"
-msgstr ""
+msgstr "Normal (desinflat)"
 
 msgid "Not Available"
-msgstr ""
+msgstr "No disponible"
 
 msgid "Numlock"
-msgstr ""
+msgstr "Bloq Numèric"
 
 msgid "OK"
-msgstr ""
+msgstr "D'acord"
 
 msgid "Occupied Space"
-msgstr ""
+msgstr "Espai Ocupat"
 
 msgid "Octal Mode:"
-msgstr ""
+msgstr "Mode octal:"
 
 msgid "Offset: 0"
-msgstr ""
+msgstr "Desplaçament: 0"
 
 msgid "Old Name"
-msgstr ""
+msgstr "Nom Antic"
 
 #: src/atbcmder/ui/main_window.py:1386
 #: src/atbcmder/ui/options/page_hotkeys.py:220
@@ -3265,49 +3290,49 @@ msgid "Open &Folder in a New Tab"
 msgstr "Obre carpeta a nova pestanya"
 
 msgid "Open Archive"
-msgstr ""
+msgstr "Arxiu obert"
 
 msgid "Open Checksum File"
-msgstr ""
+msgstr "Obriu el fitxer de suma de comprovació"
 
 msgid "Open Drive Selection"
-msgstr ""
+msgstr "Obriu Selecció de la unitat"
 
 msgid "Open File in Left Panel"
-msgstr ""
+msgstr "Obriu el fitxer al tauler esquerre"
 
 msgid "Open File in Right Panel"
-msgstr ""
+msgstr "Obriu el fitxer al tauler dret"
 
 msgid "Open File/Directory"
-msgstr ""
+msgstr "Obriu Fitxer/Directori"
 
 msgid "Open Internal Viewer"
-msgstr ""
+msgstr "Obriu el visualitzador intern"
 
 msgid "Open New Tab"
-msgstr ""
+msgstr "Obriu una pestanya nova"
 
 msgid "Open New Tab in Left Panel"
-msgstr ""
+msgstr "Obriu una pestanya nova al tauler esquerre"
 
 msgid "Open New Tab in Right Panel"
-msgstr ""
+msgstr "Obriu una pestanya nova al tauler dret"
 
 msgid "Open Options Dialog"
-msgstr ""
+msgstr "Obriu el diàleg d'opcions"
 
 msgid "Open Path from History"
-msgstr ""
+msgstr "Camí obert des de la història"
 
 msgid "Open Preferences"
-msgstr ""
+msgstr "Obriu Preferències"
 
 msgid "Open Tab Barrier"
-msgstr ""
+msgstr "Obriu la barrera de la pestanya"
 
 msgid "Open Terminal Window"
-msgstr ""
+msgstr "Obre la finestra del terminal"
 
 msgid "Open Toolbar File"
 msgstr "Obre l'arxiu de barra"
@@ -3317,68 +3342,68 @@ msgid "Open With"
 msgstr "Obre amb ..."
 
 msgid "Open drive"
-msgstr ""
+msgstr "Unitat oberta"
 
 msgid "Open file/folder"
-msgstr ""
+msgstr "Obre fitxer/carpeta"
 
 msgid "Open in left panel"
-msgstr ""
+msgstr "Obre al panell esquerre"
 
 msgid "Open in right panel"
-msgstr ""
+msgstr "Obre al panell dret"
 
 msgid "Open path from history"
-msgstr ""
+msgstr "Camí obert des de la història"
 
 msgid "Open tab"
-msgstr ""
+msgstr "Obre la pestanya"
 
 msgid "Open tab barrier"
-msgstr ""
+msgstr "Barrera de pestanya oberta"
 
 msgid "Open with Associated Application"
-msgstr ""
+msgstr "Obriu amb l'aplicació associada"
 
 msgid "Open with associated program"
-msgstr ""
+msgstr "Obriu amb el programa associat"
 
 msgid "Operation"
-msgstr ""
+msgstr "Funcionament"
 
 msgid "Operation Failed"
-msgstr ""
+msgstr "L'operació ha fallat"
 
 msgid "Operation failed."
-msgstr ""
+msgstr "L'operació ha fallat."
 
 #: src/atbcmder/ui/options/page_log.py:170
 msgid "Operation status"
 msgstr "Estat de les operacions"
 
 msgid "Operation stopped by user."
-msgstr ""
+msgstr "Operació aturada per l'usuari."
 
 msgid "Operation stopped."
-msgstr ""
+msgstr "Operació aturada."
 
 msgid "Operations"
-msgstr ""
+msgstr "Operacions"
 
 msgid "Operations & Confirmations"
-msgstr ""
+msgstr "Operacions i confirmacions"
 
 msgid "Operations Viewer"
 msgstr "Visualitzador d'operacions"
 
 msgid "OperationsConfig"
-msgstr ""
+msgstr "Configuració d'operacions"
 
 msgid "OperationsPanel"
-msgstr ""
+msgstr "Panell d'operacions"
 
 msgid "Optional (ZIP only)"
-msgstr ""
+msgstr "Opcional (només ZIP)"
 
 #: src/atbcmder/ui/copy_dialog.py:99
 #: src/atbcmder/ui/copy_dialog.py:134
@@ -3390,62 +3415,62 @@ msgid "Options"
 msgstr "Opcions"
 
 msgid "OptionsDirectory SortCheck"
-msgstr ""
+msgstr "Opcions Directori SortCheck"
 
 msgid "OptionsFileHotlist"
-msgstr ""
+msgstr "OptionsFileHotlist"
 
 msgid "OptionsIgnoreList"
-msgstr ""
+msgstr "OpcionsIgnoreLlista"
 
 msgid "OptionsLeftPanel"
-msgstr ""
+msgstr "OpcionsLeftPanel"
 
 msgid "OptionsMisc"
-msgstr ""
+msgstr "OpcionsMisc"
 
 msgid "OptionsPanel"
-msgstr ""
+msgstr "Panell d'opcions"
 
 msgid "OptionsPreview"
-msgstr ""
+msgstr "Opcions Vista prèvia"
 
 msgid "OptionsRightPanel"
-msgstr ""
+msgstr "OpcionsRightPanel"
 
 msgid "OptionsTabs"
-msgstr ""
+msgstr "Pestanyes d'Opcions"
 
 msgid "OptionsTree"
-msgstr ""
+msgstr "Arbre d'opcions"
 
 msgid "OptionsView"
-msgstr ""
+msgstr "Visualització d'opcions"
 
 msgid "Other options"
-msgstr ""
+msgstr "Altres opcions"
 
 #: src/atbcmder/ui/main_window.py:1403
 msgid "Other..."
 msgstr "Un altre..."
 
 msgid "Others"
-msgstr ""
+msgstr "Altres"
 
 msgid "Output Destination:"
-msgstr ""
+msgstr "Destinació de sortida:"
 
 msgid "Overwrite"
-msgstr ""
+msgstr "Sobreescriure"
 
 msgid "Overwrite All"
-msgstr ""
+msgstr "Sobreescriu-ho tot"
 
 msgid "Overwrite older"
-msgstr ""
+msgstr "Sobreescriu més antics"
 
 msgid "Overwrite on extract by default"
-msgstr ""
+msgstr "Sobreescriu a l'extracció per defecte"
 
 #: src/atbcmder/ui/properties_dlg.py:84
 #: src/atbcmder/ui/properties_dlg.py:225
@@ -3455,7 +3480,7 @@ msgid "Owner"
 msgstr "Propietari"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
@@ -3463,26 +3488,26 @@ msgid "Pack Files"
 msgstr "Comprimeix fitxers"
 
 msgid "Pack Files into Archive"
-msgstr ""
+msgstr "Empaqueta els fitxers a l'arxiu"
 
 msgid "Pack files into archive"
-msgstr ""
+msgstr "Empaqueta fitxers a l'arxiu"
 
 msgid "Pack here..."
-msgstr ""
+msgstr "Empaqueta aquí..."
 
 msgid "Pack/Unpack"
-msgstr ""
+msgstr "Empaquetar/desembalar"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
 msgstr "Compressor"
 
 msgid "Packer configuration"
-msgstr ""
+msgstr "Configuració de l'empaquetador"
 
 msgid "Packing files..."
-msgstr ""
+msgstr "S'està empaquetant fitxers..."
 
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
@@ -3503,10 +3528,10 @@ msgid "Paste"
 msgstr "Enganxa"
 
 msgid "Paste From Clipboard"
-msgstr ""
+msgstr "Enganxa des del porta-retalls"
 
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "Enganxa des del porta-retalls"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/ui/options/page_plugins.py:90
@@ -3515,51 +3540,54 @@ msgid "Path"
 msgstr "Ruta"
 
 msgid "Path relative to:"
-msgstr ""
+msgstr "Camí relatiu a:"
 
 #: src/atbcmder/ui/options/page_hotlist.py:69
 msgid "Path:"
 msgstr "Ruta:"
 
 msgid "Pause"
-msgstr ""
+msgstr "Pausa"
 
 msgid "Pause Copy Operation"
-msgstr ""
+msgstr "Posa en pausa l'operació de còpia"
 
 msgid "PauseCopy"
-msgstr ""
+msgstr "PauseCopy"
 
 msgid "Paused."
-msgstr ""
+msgstr "En pausa."
 
 msgid "Permissions"
-msgstr ""
+msgstr "Permisos"
 
 msgid "Permissions (UNIX)"
-msgstr ""
+msgstr "Permisos (UNIX)"
 
 msgid "Play"
-msgstr ""
+msgstr "Jugar"
 
 msgid "Play Wave File"
-msgstr ""
+msgstr "Reprodueix Wave File"
 
 msgid "Please select files to rename first."
-msgstr ""
+msgstr "Seleccioneu primer els fitxers per canviar el nom."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
 msgstr "Complements"
 
 msgid "Plugins configuration"
-msgstr ""
+msgstr "Configuració de connectors"
+
+msgid "Polling interval (seconds):"
+msgstr "Interval de sondeig (segons):"
 
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 msgid "Preferences"
-msgstr ""
+msgstr "Preferències"
 
 msgid "Preferences..."
 msgstr "Preferències..."
@@ -3757,6 +3785,9 @@ msgstr "Actualitza la llista d'arbres"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Actualitza sense esborrar la selecció"
+
+msgid "Refresh file list"
+msgstr "Actualitza la llista de fitxers"
 
 msgid "Refresh network connections"
 msgstr "Actualitza les connexions de xarxa"
@@ -4001,6 +4032,9 @@ msgstr "Desa la pestanya"
 msgid "Save Tabs"
 msgstr "Desa les pestanyes"
 
+msgid "Save Tabs to File"
+msgstr "Desa les pestanyes al fitxer"
+
 msgid "Save and connect to this server"
 msgstr "Desa i connecta't a aquest servidor"
 
@@ -4009,6 +4043,11 @@ msgstr "Desa els canvis en aquesta connexió"
 
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Desa les pestanyes actuals a una nova pestanya preferida"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
+"Desa la posició actual de la finestra, la mida i les proporcions"
+" del divisor"
 
 msgid "Save tab"
 msgstr "Desa la pestanya"
@@ -4039,9 +4078,6 @@ msgstr "Desat"
 
 msgid "Saved Connections"
 msgstr "Connexions desades"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Grups de pestanyes desats:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "S'estan explorant... %d directoris, %d fitxers"
@@ -4837,6 +4873,9 @@ msgstr "Ordena per mida"
 msgid "Sort descending"
 msgstr "Ordena descendent"
 
+msgid "Sort..."
+msgstr "Ordena..."
+
 msgid "SortBy"
 msgstr "Ordenar per"
 
@@ -5586,6 +5625,9 @@ msgstr "Què t'agradaria fer?"
 msgid "When &directory exists:"
 msgstr "Quan &directori existeix:"
 
+msgid "When application is in the background"
+msgstr "Quan l'aplicació està en segon pla"
+
 msgid "When cannot set &property:"
 msgstr "Quan no es pot establir la &propietat:"
 
@@ -5600,6 +5642,12 @@ msgstr "Quan existeix el fitxer:"
 
 msgid "When file exists:"
 msgstr "Quan el fitxer existeix:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Quan es creen, s'eliminen o es canvien el nom dels fitxers"
+
+msgid "When size, date or attributes change"
+msgstr "Quan canvien la mida, la data o els atributs"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

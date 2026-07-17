@@ -415,6 +415,9 @@ msgstr "аудио"
 msgid "Audio Player"
 msgstr "Аудио плейър"
 
+msgid "Auto refresh"
+msgstr "Автоматично опресняване"
+
 msgid "Auto-copy selection"
 msgstr "Избор на автоматично копиране"
 
@@ -743,6 +746,9 @@ msgstr "Затваряне на повтарящите се подпрозорц
 msgid "Close Other Tabs"
 msgstr "Затваряне на други раздели"
 
+msgid "Close Tab"
+msgstr "Затваряне на раздела"
+
 msgid "Close Window"
 msgstr "Затваряне на прозореца"
 
@@ -1025,6 +1031,9 @@ msgstr ""
 
 msgid "Configure..."
 msgstr "Конфигуриране..."
+
+msgid "Confirm"
+msgstr "Потвърдете"
 
 msgid "Confirm Delete"
 msgstr "Потвърдете Изтриване"
@@ -1570,6 +1579,9 @@ msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Деактивирайте автоматичното опресняване"
 
 msgid "Disconnect"
 msgstr "Прекъснете връзката"
@@ -2272,6 +2284,9 @@ msgstr "Папкови подпрозорци"
 msgid "Folder sort mode:"
 msgstr "Режим на сортиране на папки:"
 
+msgid "Folder tabs"
+msgstr "Раздели на папки"
+
 msgid "Folders first"
 msgstr "Първо папките"
 
@@ -2295,6 +2310,9 @@ msgstr "Шрифтове"
 
 msgid "Fonts configuration"
 msgstr "Конфигурация на шрифтове"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "За следните пътища и техните поддиректории:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3082,6 +3100,9 @@ msgstr "Моят сървър (по избор)"
 msgid "Name"
 msgstr "Име"
 
+msgid "Name already exists or invalid."
+msgstr "Името вече съществува или е невалидно."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Име"
@@ -3146,8 +3167,14 @@ msgstr "Ново търсене"
 msgid "New Search Clear Filters"
 msgstr "Ново търсене Изчистване на филтри"
 
+msgid "New Tab"
+msgstr "Нов раздел"
+
 msgid "New files position:"
 msgstr "Позиция на нови файлове:"
+
+msgid "New name:"
+msgstr "Ново име:"
 
 msgid "New tab"
 msgstr "Нов раздел"
@@ -3224,10 +3251,8 @@ msgstr "Няма намерени съответстващи разделени 
 msgid "No results found."
 msgstr "Няма намерени резултати."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Няма намерени запазени набори от раздели. Първо използвайте Разд"
-"ели > Запазване на любими раздели."
+msgid "No saved tab sets found."
+msgstr "Няма намерени запазени набори от раздели."
 
 msgid "No sorting"
 msgstr "Без сортиране"
@@ -3564,6 +3589,9 @@ msgstr "Приставки"
 msgid "Plugins configuration"
 msgstr "Конфигурация на плъгини"
 
+msgid "Polling interval (seconds):"
+msgstr "Интервал на запитване (секунди):"
+
 msgid "Port:"
 msgstr "Порт:"
 
@@ -3766,6 +3794,9 @@ msgstr "Обновяване на дървовидния списък"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Опресняване без изчистване на селекцията"
+
+msgid "Refresh file list"
+msgstr "Обновяване на списъка с файлове"
 
 msgid "Refresh network connections"
 msgstr "Обновяване на мрежовите връзки"
@@ -4013,6 +4044,9 @@ msgstr "Раздел Запазване"
 msgid "Save Tabs"
 msgstr "Запазване на раздели"
 
+msgid "Save Tabs to File"
+msgstr "Запазване на раздели във файл"
+
 msgid "Save and connect to this server"
 msgstr "Запазете и се свържете с този сървър"
 
@@ -4023,6 +4057,11 @@ msgstr "Запазете промените в тази връзка"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Съхраняване на текущите подпрозорци в нов списък с предпочитания"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
+"Запазете текущата позиция на прозореца, размера и пропорциите на"
+" разделителя"
 
 msgid "Save tab"
 msgstr "Раздел Запазване"
@@ -4053,9 +4092,6 @@ msgstr "Запазено"
 
 msgid "Saved Connections"
 msgstr "Запазени връзки"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Запазени набори от раздели:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Сканиране... %d директории, %d файла"
@@ -4847,6 +4883,9 @@ msgstr "Подреди по размер"
 msgid "Sort descending"
 msgstr "Сортиране в низходящ ред"
 
+msgid "Sort..."
+msgstr "Сортиране..."
+
 msgid "SortBy"
 msgstr "Сортиране по"
 
@@ -5398,28 +5437,28 @@ msgid "Unknown Title"
 msgstr "Неизвестно заглавие"
 
 msgid "Unmark Current Extension"
-msgstr ""
+msgstr "Демаркирайте текущото разширение"
 
 msgid "Unmark all files"
-msgstr ""
+msgstr "Демаркирайте всички файлове"
 
 msgid "Unmark all with same extension"
-msgstr ""
+msgstr "Демаркирайте всички с едно и също разширение"
 
 msgid "Unmark all with same name"
-msgstr ""
+msgstr "Демаркирайте всички с едно и също име"
 
 msgid "Unmark group"
-msgstr ""
+msgstr "Демаркиране на групата"
 
 msgid "Unmark group by pattern"
-msgstr ""
+msgstr "Демаркиране на група по модел"
 
 msgid "UnmarkEverything"
-msgstr ""
+msgstr "Демаркирайте всичко"
 
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Незапазени промени"
 
 msgid "Unselect All with Same &Name"
 msgstr "Отмаркиране на всички със същото &име"
@@ -5428,61 +5467,61 @@ msgid "Unselect All with Same Name and E&xtension"
 msgstr "Отмаркиране на всички със същото име и &разширение"
 
 msgid "Updated files position:"
-msgstr ""
+msgstr "Актуализирана позиция на файловете:"
 
 msgid "Upload Files"
-msgstr ""
+msgstr "Качване на файлове"
 
 msgid "UploadFiles"
-msgstr ""
+msgstr "Качване на файлове"
 
 msgid "Use Regular Expressions (Regex)"
-msgstr ""
+msgstr "Използване на регулярни изрази (Regex)"
 
 msgid "Use System Trash when deleting"
-msgstr ""
+msgstr "Използвайте System Trash при изтриване"
 
 msgid "Use configuration path"
-msgstr ""
+msgstr "Използвайте конфигурационния път"
 
 msgid "Use external editor"
-msgstr ""
+msgstr "Използвайте външен редактор"
 
 msgid "Use external viewer"
-msgstr ""
+msgstr "Използвайте външен визуализатор"
 
 msgid "Username:"
-msgstr ""
+msgstr "потребителско име:"
 
 msgid "VFS plugin installation is not yet implemented."
 msgstr "Инсталирането на VFS плъгин все още не е внедрено."
 
 msgid "Validation"
-msgstr ""
+msgstr "Валидиране"
 
 msgid "Verification complete: %d passed, %d failed."
-msgstr ""
+msgstr "Проверката е завършена: %d успешно, %d неуспешно."
 
 msgid "Verify Checksums"
-msgstr ""
+msgstr "Проверете контролните суми"
 
 msgid "Verify File"
-msgstr ""
+msgstr "Проверете файла"
 
 msgid "Verify after copy"
-msgstr ""
+msgstr "Проверете след копиране"
 
 msgid "Verify algorithm:"
-msgstr ""
+msgstr "Проверете алгоритъма:"
 
 msgid "Verify checksum"
-msgstr ""
+msgstr "Проверете контролната сума"
 
 msgid "Version: 1.0.0 (Beta)"
-msgstr ""
+msgstr "Версия: 1.0.0 (Бета)"
 
 msgid "Video"
-msgstr ""
+msgstr "видео"
 
 #: src/atbcmder/ui/main_window.py:708
 #: src/atbcmder/ui/options/page_hotkeys.py:411
@@ -5490,155 +5529,167 @@ msgid "View"
 msgstr "Преглед"
 
 msgid "View - %s"
-msgstr ""
+msgstr "Изглед - %s"
 
 msgid "View All Images"
-msgstr ""
+msgstr "Вижте всички изображения"
 
 msgid "View Archive"
-msgstr ""
+msgstr "Преглед на архива"
 
 msgid "View Changelog"
-msgstr ""
+msgstr "Преглед на регистъра на промените"
 
 msgid "View File"
-msgstr ""
+msgstr "Преглед на файла"
 
 msgid "View File Details"
-msgstr ""
+msgstr "Преглед на подробностите за файла"
 
 msgid "View History Next"
-msgstr ""
+msgstr "Вижте хронологията Следваща"
 
 msgid "View History Previous"
-msgstr ""
+msgstr "Преглед на предишната история"
 
 msgid "View Operations Log"
-msgstr ""
+msgstr "Преглед на регистъра на операциите"
 
 msgid "View Operations Panel"
-msgstr ""
+msgstr "Преглед на операционния панел"
 
 msgid "View Runtime Properties"
-msgstr ""
+msgstr "Преглед на свойствата по време на изпълнение"
 
 msgid "View as archive"
-msgstr ""
+msgstr "Преглед като архив"
 
 msgid "View file"
-msgstr ""
+msgstr "Преглед на файла"
 
 msgid "View log file content"
-msgstr ""
+msgstr "Вижте съдържанието на регистрационния файл"
 
 msgid "ViewAllImages"
-msgstr ""
+msgstr "Преглед на всички изображения"
 
 msgid "ViewFileDetails"
-msgstr ""
+msgstr "ViewFileDetails"
 
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
 msgstr "Преглед"
 
 msgid "Viewer configuration"
-msgstr ""
+msgstr "Конфигурация на зрителя"
 
 msgid "Virtual Filesystems"
 msgstr "Виртуални файлови системи (VFS)"
 
 msgid "Visible items"
-msgstr ""
+msgstr "Видими елементи"
 
 msgid "Visit Homepage"
-msgstr ""
+msgstr "Посетете началната страница"
 
 msgid "Visit homepage"
-msgstr ""
+msgstr "Посетете началната страница"
 
 msgid "WCX Plugin Configuration"
-msgstr ""
+msgstr "WCX Plugin Configuration"
 
 msgid "WCX config view mode:"
-msgstr ""
+msgstr "WCX режим на преглед на конфигурацията:"
 
 msgid "WCX plugin config"
-msgstr ""
+msgstr "WCX конфигурация на приставката"
 
 msgid "WDX Plugin Configuration"
-msgstr ""
+msgstr "WDX Plugin Configuration"
 
 msgid "WDX plugin config"
-msgstr ""
+msgstr "Конфигурация на WDX плъгин"
 
 msgid "WFX Plugin Configuration"
-msgstr ""
+msgstr "WFX Plugin Configuration"
 
 msgid "WFX plugin config"
-msgstr ""
+msgstr "Конфигурация на приставката WFX"
 
 msgid "WLX Plugin Configuration"
-msgstr ""
+msgstr "WLX Plugin Configuration"
 
 msgid "WLX plugin config"
-msgstr ""
+msgstr "Конфигурация на плъгин WLX"
 
 msgid "Wait time before open:"
-msgstr ""
+msgstr "Време за изчакване преди отваряне:"
 
 msgid "Wave"
-msgstr ""
+msgstr "вълна"
 
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
-msgstr ""
+msgstr "Какво бихте искали да правите?"
 
 msgid "When &directory exists:"
-msgstr ""
+msgstr "Когато &директорията съществува:"
+
+msgid "When application is in the background"
+msgstr "Когато приложението е във фонов режим"
 
 msgid "When cannot set &property:"
-msgstr ""
+msgstr "Когато не може да се зададе &свойство:"
 
 msgid "When cannot set property:"
-msgstr ""
+msgstr "Когато не може да се зададе свойство:"
 
 msgid "When directory exists:"
-msgstr ""
+msgstr "Когато директорията съществува:"
 
 msgid "When f&ile exists:"
-msgstr ""
+msgstr "Когато файлът съществува:"
 
 msgid "When file exists:"
-msgstr ""
+msgstr "Когато файлът съществува:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Когато файловете се създават, изтриват или преименуват"
+
+msgid "When size, date or attributes change"
+msgstr "При промяна на размера, датата или атрибутите"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "
 "the file panel to set fixed widths; they are saved automatically"
 "."
 msgstr ""
+"Когато не е отметнато, ширините на колоните са фиксирани. Плъзне"
+"те границите на колоните във файловия панел, за да зададете фикс"
+"ирани ширини; те се записват автоматично."
 
 msgid "Where to add new entries:"
-msgstr ""
+msgstr "Къде да добавите нови записи:"
 
 msgid "Window position saved"
 msgstr "Позицията на прозореца е запазена"
 
 msgid "Wipe Progress"
-msgstr ""
+msgstr "Изтриване на напредъка"
 
 msgid "Word wrap"
-msgstr ""
+msgstr "Пренасяне на думи"
 
 msgid "Would you like to overwrite it?"
-msgstr ""
+msgstr "Искате ли да го презапишете?"
 
 msgid "Wrap Text"
-msgstr ""
+msgstr "Обвиване на текст"
 
 msgid "Wrap text"
-msgstr ""
+msgstr "Обвиване на текст"
 
 #: src/atbcmder/ui/properties_dlg.py:87
 #: src/atbcmder/ui/properties_dlg.py:98
@@ -5650,96 +5701,100 @@ msgid "Write"
 msgstr "Четене"
 
 msgid "Write String to File"
-msgstr ""
+msgstr "Записване на низ във файл"
 
 msgid "XML Files (*.xml);;All Files (*)"
-msgstr ""
+msgstr "XML файлове (*.xml);;Всички файлове (*)"
 
 msgid "You have unsaved changes. Do you want to save them before closing?"
 msgstr ""
+"Имате незапазени промени. Искате ли да ги запазите, преди да зат"
+"ворите?"
 
 msgid "Your system language (%s) is not supported — displaying in English"
-msgstr ""
+msgstr "Вашият системен език (%s) не се поддържа — показва се на английски"
 
 msgid "Zoom (Control + Mouse Wheel)"
-msgstr ""
+msgstr "Мащабиране (контрол + колелце на мишката)"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Увеличете"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Намаляване"
 
 msgid "ZoomIn"
-msgstr ""
+msgstr "Увеличаване"
 
 msgid "ZoomOut"
-msgstr ""
+msgstr "Намаляване"
 
 msgid "ZoomReset"
-msgstr ""
+msgstr "ZoomReset"
 
 msgid "[E]=Extension, [C]=Counter"
-msgstr ""
+msgstr "[E]=Разширение, [C]=Брояч"
 
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
 ", [h][m][s]=Time"
 msgstr ""
+"[N]=Име, [N1-5]=Знаци 1-5, [E]=Външен, [C]=Брояч, [Y][M][D]=Дата"
+", [h][m][s]=Час"
 
 msgid "[Semantic] %s $"
-msgstr ""
+msgstr "[Семантично] %s $"
 
 msgid "bzip2 path:"
-msgstr ""
+msgstr "bzip2 път:"
 
 msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr ""
+msgstr "напр. *.txt; *.py (разделени с точка и запетая)"
 
 msgid "file"
-msgstr ""
+msgstr "файл"
 
 msgid "gzip path:"
-msgstr ""
+msgstr "gzip път:"
 
 msgid "hostname or IP"
-msgstr ""
+msgstr "име на хост или IP"
 
 msgid "item"
-msgstr ""
+msgstr "елемент"
 
 msgid "local rules"
-msgstr ""
+msgstr "местни правила"
 
 msgid "lowercase"
-msgstr ""
+msgstr "малка буква"
 
 msgid "password (not stored unless 'Remember' is checked)"
-msgstr ""
+msgstr "парола (не се съхранява, освен ако не е отметнато „Запомни“)"
 
 msgid "tar path:"
-msgstr ""
+msgstr "tar път:"
 
 msgid "username"
-msgstr ""
+msgstr "потребителско име"
 
 msgid "xz path:"
-msgstr ""
+msgstr "xz път:"
 
 msgid "zip path:"
-msgstr ""
+msgstr "zip път:"
 
 msgid "… and %d more"
-msgstr ""
+msgstr "… и още %d"
 
 msgid "← Prev"
 msgstr "← Предишен"
 
 msgid "⏪ 10s"
-msgstr ""
+msgstr "⏪ 10 сек"
 
 msgid "⏪ Prev 1MB"
-msgstr ""
+msgstr "⏪ Предишна 1MB"
 
 msgid "➕ New"
 msgstr "➕ Ново"

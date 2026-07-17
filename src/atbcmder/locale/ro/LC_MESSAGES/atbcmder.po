@@ -417,6 +417,9 @@ msgstr "Audio"
 msgid "Audio Player"
 msgstr "Audio Player"
 
+msgid "Auto refresh"
+msgstr "Reîmprospătare automată"
+
 msgid "Auto-copy selection"
 msgstr "Auto-copy selection"
 
@@ -744,6 +747,9 @@ msgstr "Închideți filele duplicate"
 msgid "Close Other Tabs"
 msgstr "Închideți alte file"
 
+msgid "Close Tab"
+msgstr "Închideți fila"
+
 msgid "Close Window"
 msgstr "Închide fereastra"
 
@@ -1022,6 +1028,9 @@ msgstr "Configurați un furnizor AI înainte de a utiliza filtrul semantic."
 
 msgid "Configure..."
 msgstr "Configurați..."
+
+msgid "Confirm"
+msgstr "Confirmați"
 
 msgid "Confirm Delete"
 msgstr "Confirmați ștergerea"
@@ -1349,41 +1358,41 @@ msgid "Created"
 msgstr "Creat"
 
 msgid "Current directory"
-msgstr ""
+msgstr "Directorul curent"
 
 msgid "Custom Size..."
-msgstr ""
+msgstr "Dimensiune personalizata..."
 
 msgid "Custom Size:"
-msgstr ""
+msgstr "Dimensiune personalizată:"
 
 msgid "Custom columns configuration"
-msgstr ""
+msgstr "Configurare personalizată a coloanelor"
 
 #: src/atbcmder/ui/main_window.py:1441
 msgid "Cut"
 msgstr "Taie"
 
 msgid "Cut Selected to Clipboard"
-msgstr ""
+msgstr "Tăiați selectat în Clipboard"
 
 msgid "Cut Selection"
-msgstr ""
+msgstr "Tăiați selecția"
 
 msgid "CutToClipboard"
-msgstr ""
+msgstr "CutToClipboard"
 
 msgid "DSX Plugin Configuration"
-msgstr ""
+msgstr "Configurarea pluginului DSX"
 
 msgid "DSX Plugin Options"
-msgstr ""
+msgstr "Opțiuni pentru pluginul DSX"
 
 msgid "DSX plugin config"
-msgstr ""
+msgstr "Configurare plugin DSX"
 
 msgid "DSX plugin options"
-msgstr ""
+msgstr "Opțiuni pentru pluginul DSX"
 
 #: src/atbcmder/ui/main_window.py:1484
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1391,28 +1400,28 @@ msgid "Date"
 msgstr "Dată"
 
 msgid "Date/Time Format"
-msgstr ""
+msgstr "Format data/ora"
 
 msgid "Debug"
-msgstr ""
+msgstr "Depanați"
 
 msgid "Debug Mode"
-msgstr ""
+msgstr "Modul de depanare"
 
 msgid "Default"
-msgstr ""
+msgstr "Implicit"
 
 msgid "Default Archive Format"
-msgstr ""
+msgstr "Format de arhivă implicit"
 
 msgid "Default Font Size:"
-msgstr ""
+msgstr "Dimensiunea implicită a fontului:"
 
 msgid "Default compression level:"
-msgstr ""
+msgstr "Nivel de compresie implicit:"
 
 msgid "Default format:"
-msgstr ""
+msgstr "Format implicit:"
 
 #: src/atbcmder/ui/main_window.py:733
 #: src/atbcmder/ui/main_window.py:1434
@@ -1423,44 +1432,44 @@ msgid "Delete"
 msgstr "Șterge"
 
 msgid "Delete Connection"
-msgstr ""
+msgstr "Ștergeți conexiunea"
 
 msgid "Delete Files"
-msgstr ""
+msgstr "Ștergeți fișierele"
 
 msgid "Delete Full Files List"
-msgstr ""
+msgstr "Ștergeți lista completă de fișiere"
 
 msgid "Delete Progress"
-msgstr ""
+msgstr "Ștergeți progresul"
 
 msgid "Delete Selected Files List"
-msgstr ""
+msgstr "Ștergeți lista de fișiere selectate"
 
 msgid "Delete connection '%s'?"
-msgstr ""
+msgstr "Ștergeți conexiunea „%s”?"
 
 msgid "Delete from Right"
-msgstr ""
+msgstr "Șterge din dreapta"
 
 msgid "Delete selected connection"
-msgstr ""
+msgstr "Ștergeți conexiunea selectată"
 
 msgid "Delete selected files"
-msgstr ""
+msgstr "Ștergeți fișierele selectate"
 
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "Șterge..."
 
 msgid "DeleteFullFilesList"
-msgstr ""
+msgstr "DeleteFullFilesList"
 
 msgid "DeleteSelectedFilesList"
-msgstr ""
+msgstr "DeleteSelectedFilesList"
 
 msgid "Describe files to find..."
-msgstr ""
+msgstr "Descrieți fișierele pentru a găsi..."
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/semantic_help_dialog.py:45
@@ -1469,58 +1478,58 @@ msgid "Description"
 msgstr "Descriere"
 
 msgid "Deselect All"
-msgstr ""
+msgstr "Deselectați Toate"
 
 msgid "Deselect All Files"
-msgstr ""
+msgstr "Deselectați Toate fișierele"
 
 msgid "Deselect All with Current Extension"
-msgstr ""
+msgstr "Deselectați Toate cu extensia curentă"
 
 msgid "Deselect All with Current Name"
-msgstr ""
+msgstr "Deselectați Toate cu numele curent"
 
 msgid "Deselect Everything"
-msgstr ""
+msgstr "Deselectați Totul"
 
 msgid "Deselect Group"
-msgstr ""
+msgstr "Deselectați Grup"
 
 msgid "Deselect Group (Wildcard)..."
-msgstr ""
+msgstr "Deselectați grupul (caracterul metalic)..."
 
 msgid "Deselect Group by Pattern"
-msgstr ""
+msgstr "Deselectați Grupare după model"
 
 msgid "Deselect Matching Extension"
-msgstr ""
+msgstr "Deselectați Extensia potrivită"
 
 msgid "Deselect Pattern"
-msgstr ""
+msgstr "Deselectați Model"
 
 msgid "Deselect all"
-msgstr ""
+msgstr "Deselectați toate"
 
 msgid "Deselected"
-msgstr ""
+msgstr "Deselectat"
 
 msgid "Details"
-msgstr ""
+msgstr "Detalii"
 
 msgid "Detected system language: %s"
-msgstr ""
+msgstr "Limba de sistem detectată: %s"
 
 msgid "Differ"
-msgstr ""
+msgstr "Diferă"
 
 msgid "Difference %d of %d"
 msgstr "Diferența %d din %d"
 
 msgid "Digits:"
-msgstr ""
+msgstr "Cifre:"
 
 msgid "Dir/File Conflict"
-msgstr ""
+msgstr "Conflict Dir/Fișier"
 
 #: src/atbcmder/ui/quick_search_overlay.py:47
 #: src/atbcmder/ui/options/page_quicksearch.py:91
@@ -1542,10 +1551,10 @@ msgid "Directory Hotlist"
 msgstr "Listă dosare"
 
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr ""
+msgstr "Lista directă a directorului (reordonare prin glisare și plasare)"
 
 msgid "Directory hotlist configuration"
-msgstr ""
+msgstr "Configurarea listei de preferințe din director"
 
 msgid "DirectoryHotlist"
 msgstr "DirectoryHotlist"
@@ -1567,6 +1576,9 @@ msgstr "DirectorHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectorHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Dezactivați reîmprospătarea automată"
 
 msgid "Disconnect"
 msgstr "Deconectați-vă"
@@ -2265,6 +2277,9 @@ msgstr "Filele dosarelor"
 msgid "Folder sort mode:"
 msgstr "Mod sortare folder:"
 
+msgid "Folder tabs"
+msgstr "File de foldere"
+
 msgid "Folders first"
 msgstr "Mai întâi dosarele"
 
@@ -2288,6 +2303,9 @@ msgstr "Fonturi"
 
 msgid "Fonts configuration"
 msgstr "Configurarea fonturilor"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Pentru următoarele căi și subdirectoarele acestora:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3080,6 +3098,9 @@ msgstr "Serverul meu (opțional)"
 msgid "Name"
 msgstr "Nume"
 
+msgid "Name already exists or invalid."
+msgstr "Numele există deja sau este invalid."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Nume:"
@@ -3144,8 +3165,14 @@ msgstr "Căutare nouă"
 msgid "New Search Clear Filters"
 msgstr "Căutare nouă Ștergeți filtrele"
 
+msgid "New Tab"
+msgstr "Filă nouă"
+
 msgid "New files position:"
 msgstr "Poziția fișierelor noi:"
+
+msgid "New name:"
+msgstr "Nume nou:"
 
 msgid "New tab"
 msgstr "Filă nouă"
@@ -3222,10 +3249,8 @@ msgstr "Nu s-au găsit piese împărțite care se potrivesc."
 msgid "No results found."
 msgstr "Nu s-au găsit rezultate."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Nu s-au găsit seturi de file salvate. Utilizați mai întâi File >"
-" Salvare file favorite."
+msgid "No saved tab sets found."
+msgstr "Nu au fost găsite seturi de file salvate."
 
 msgid "No sorting"
 msgstr "No sorting"
@@ -3561,6 +3586,9 @@ msgstr "Module"
 msgid "Plugins configuration"
 msgstr "Configurarea pluginurilor"
 
+msgid "Polling interval (seconds):"
+msgstr "Interval de sondare (secunde):"
+
 msgid "Port:"
 msgstr "Port:"
 
@@ -3763,6 +3791,9 @@ msgstr "Refresh Tree List"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Refresh Without Clearing Selection"
+
+msgid "Refresh file list"
+msgstr "Actualizează lista de fișiere"
 
 msgid "Refresh network connections"
 msgstr "Refresh network connections"
@@ -4007,6 +4038,9 @@ msgstr "Fila Salvare"
 msgid "Save Tabs"
 msgstr "Salvare file"
 
+msgid "Save Tabs to File"
+msgstr "Salvați filele în fișier"
+
 msgid "Save and connect to this server"
 msgstr "Salvați și conectați-vă la acest server"
 
@@ -4015,6 +4049,11 @@ msgstr "Salvați modificările aduse acestei conexiuni"
 
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Salvați filele curente într-o filă nouă preferată"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
+"Salvați poziția curentă a ferestrei, dimensiunea și proporțiile "
+"separatorului"
 
 msgid "Save tab"
 msgstr "Fila Salvare"
@@ -4045,9 +4084,6 @@ msgstr "Salvat"
 
 msgid "Saved Connections"
 msgstr "Saved Connections"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Seturi de file salvate:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Se scanează... %d directori, %d fișiere"
@@ -4841,6 +4877,9 @@ msgstr "Sortați după mărime"
 msgid "Sort descending"
 msgstr "Sortați descendent"
 
+msgid "Sort..."
+msgstr "Sortați..."
+
 msgid "SortBy"
 msgstr "SortBy"
 
@@ -5379,40 +5418,40 @@ msgid "UndoSelection"
 msgstr "UndoSelection"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Necunoscut"
 
 msgid "Unknown Album"
-msgstr ""
+msgstr "Album necunoscut"
 
 msgid "Unknown Artist"
-msgstr ""
+msgstr "Artist necunoscut"
 
 msgid "Unknown Title"
-msgstr ""
+msgstr "Titlu necunoscut"
 
 msgid "Unmark Current Extension"
-msgstr ""
+msgstr "Anulați marcarea extensiei curente"
 
 msgid "Unmark all files"
-msgstr ""
+msgstr "Demarcați toate fișierele"
 
 msgid "Unmark all with same extension"
-msgstr ""
+msgstr "Demarcați toate cu aceeași extensie"
 
 msgid "Unmark all with same name"
-msgstr ""
+msgstr "Demarcați toate cu același nume"
 
 msgid "Unmark group"
-msgstr ""
+msgstr "Anulați marcarea grupului"
 
 msgid "Unmark group by pattern"
-msgstr ""
+msgstr "Anulați marcarea grupului după model"
 
 msgid "UnmarkEverything"
-msgstr ""
+msgstr "Demarcați totul"
 
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Modificări nesalvate"
 
 msgid "Unselect All with Same &Name"
 msgstr "Deselectează tot cu același &nume"
@@ -5421,61 +5460,61 @@ msgid "Unselect All with Same Name and E&xtension"
 msgstr "Deselectează tot cu același nume și e&xtensie"
 
 msgid "Updated files position:"
-msgstr ""
+msgstr "Poziția fișierelor actualizată:"
 
 msgid "Upload Files"
-msgstr ""
+msgstr "Încărcați fișiere"
 
 msgid "UploadFiles"
-msgstr ""
+msgstr "Încărcați fișiere"
 
 msgid "Use Regular Expressions (Regex)"
-msgstr ""
+msgstr "Utilizați expresii regulate (regex)"
 
 msgid "Use System Trash when deleting"
-msgstr ""
+msgstr "Utilizați Coșul de gunoi de sistem când ștergeți"
 
 msgid "Use configuration path"
-msgstr ""
+msgstr "Utilizați calea de configurare"
 
 msgid "Use external editor"
-msgstr ""
+msgstr "Utilizați un editor extern"
 
 msgid "Use external viewer"
-msgstr ""
+msgstr "Utilizați vizualizator extern"
 
 msgid "Username:"
-msgstr ""
+msgstr "Nume utilizator:"
 
 msgid "VFS plugin installation is not yet implemented."
 msgstr "Instalarea pluginului VFS nu este încă implementată."
 
 msgid "Validation"
-msgstr ""
+msgstr "Validare"
 
 msgid "Verification complete: %d passed, %d failed."
-msgstr ""
+msgstr "Verificare finalizată: %d a trecut, %d a eșuat."
 
 msgid "Verify Checksums"
-msgstr ""
+msgstr "Verificați sumele de verificare"
 
 msgid "Verify File"
-msgstr ""
+msgstr "Verificați fișierul"
 
 msgid "Verify after copy"
-msgstr ""
+msgstr "Verificați după copie"
 
 msgid "Verify algorithm:"
-msgstr ""
+msgstr "Verificați algoritmul:"
 
 msgid "Verify checksum"
-msgstr ""
+msgstr "Verificați suma de control"
 
 msgid "Version: 1.0.0 (Beta)"
-msgstr ""
+msgstr "Versiune: 1.0.0 (Beta)"
 
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/atbcmder/ui/main_window.py:708
 #: src/atbcmder/ui/options/page_hotkeys.py:411
@@ -5483,71 +5522,71 @@ msgid "View"
 msgstr "Vizualizează"
 
 msgid "View - %s"
-msgstr ""
+msgstr "Vizualizare - %s"
 
 msgid "View All Images"
-msgstr ""
+msgstr "Vezi toate imaginile"
 
 msgid "View Archive"
-msgstr ""
+msgstr "Vezi arhiva"
 
 msgid "View Changelog"
-msgstr ""
+msgstr "Vedeți jurnalul de modificări"
 
 msgid "View File"
-msgstr ""
+msgstr "Vizualizați fișierul"
 
 msgid "View File Details"
-msgstr ""
+msgstr "Vedeți detaliile fișierului"
 
 msgid "View History Next"
-msgstr ""
+msgstr "Vezi istoricul în continuare"
 
 msgid "View History Previous"
-msgstr ""
+msgstr "Vezi istoricul precedent"
 
 msgid "View Operations Log"
-msgstr ""
+msgstr "Vizualizați jurnalul de operațiuni"
 
 msgid "View Operations Panel"
-msgstr ""
+msgstr "Vizualizați panoul de operații"
 
 msgid "View Runtime Properties"
-msgstr ""
+msgstr "Vedeți proprietățile runtime"
 
 msgid "View as archive"
-msgstr ""
+msgstr "Vizualizați ca arhivă"
 
 msgid "View file"
-msgstr ""
+msgstr "Vizualizați fișierul"
 
 msgid "View log file content"
-msgstr ""
+msgstr "Vizualizați conținutul fișierului jurnal"
 
 msgid "ViewAllImages"
-msgstr ""
+msgstr "VizualizațiToateImaginile"
 
 msgid "ViewFileDetails"
-msgstr ""
+msgstr "ViewFileDetails"
 
 #: src/atbcmder/ui/options/page_viewer.py:15
 msgid "Viewer"
 msgstr "Vizualizator"
 
 msgid "Viewer configuration"
-msgstr ""
+msgstr "Configurarea vizualizatorului"
 
 msgid "Virtual Filesystems"
 msgstr "Sisteme de fișiere virtuale (VFS)"
 
 msgid "Visible items"
-msgstr ""
+msgstr "Articole vizibile"
 
 msgid "Visit Homepage"
-msgstr ""
+msgstr "Vizitați pagina de pornire"
 
 msgid "Visit homepage"
-msgstr ""
+msgstr "Vizitați pagina principală"
 
 msgid "WCX Plugin Configuration"
 msgstr "Configurare plugin WCX"
@@ -5591,6 +5630,9 @@ msgstr "Ce ai vrea sa faci?"
 msgid "When &directory exists:"
 msgstr "Când &directorul există:"
 
+msgid "When application is in the background"
+msgstr "Când aplicația este în fundal"
+
 msgid "When cannot set &property:"
 msgstr "Când nu se poate seta &proprietatea:"
 
@@ -5605,6 +5647,12 @@ msgstr "Când există f&file:"
 
 msgid "When file exists:"
 msgstr "When file exists:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Când fișierele sunt create, șterse sau redenumite"
+
+msgid "When size, date or attributes change"
+msgstr "Când dimensiunea, data sau atributele se schimbă"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

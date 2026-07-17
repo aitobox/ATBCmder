@@ -697,6 +697,16 @@ class MainWindow(QMainWindow):
 
     def _init_menu(self) -> None:
         menubar = self.menuBar()
+
+        import sys
+        if sys.platform == "darwin":
+            # macOS automatically injects "Emoji & Symbols", "Start Dictation", etc.
+            # into the first menu if there is no "Edit" menu.
+            # We create a dummy invisible "Edit" menu to capture these items
+            # so they don't clutter the "File" menu.
+            dummy_edit_menu = menubar.addMenu("Edit")
+            dummy_edit_menu.menuAction().setVisible(False)
+
         self._cmd_actions = {}
 
         def add_act(cmd_id: str, action: QAction) -> None:

@@ -4528,3 +4528,6 @@ msgstr "查看历史上一个"
 
 msgid "Wrap Text"
 msgstr "自动换行"
+
+msgid "Caculate Space"
+msgstr "计算空间"

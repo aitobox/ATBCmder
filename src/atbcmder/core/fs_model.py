@@ -618,7 +618,8 @@ class FileSystemModel(QAbstractTableModel):
         excludes = cfg.get("auto_refresh", "exclude_dirs_list", default="").splitlines()
         excludes = [x.strip() for x in excludes if x.strip()]
         for excl in excludes:
-            if excl in path: # simple check; real impl should be path prefix check
+            # Check if path starts with excl or is exactly excl
+            if path == excl or path.startswith(excl + os.sep):
                 return True
         return False
 

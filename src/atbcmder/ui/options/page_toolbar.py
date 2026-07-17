@@ -349,13 +349,25 @@ class ToolbarOptionsPage(QWidget):
     def _update_item_text(self, node: QTreeWidgetItem, item: ToolbarItem) -> None:
         if item.item_type == "separator":
             label = "--- Separator ---"
-        else:
-            label = item.label_override or item.tooltip or item.command_id or item.item_type
+            node.setText(0, label)
+            node.setIcon(0, get_action_icon(None, None))
+            node.setText(1, "")
+            node.setText(2, "")
+            return
+
+        tooltip = item.tooltip
+        if not tooltip and item.command_id:
+            reg = get_registry()
+            cmd_info = reg.get_info(item.command_id)
+            if cmd_info and cmd_info.description:
+                tooltip = tr(cmd_info.description)
+
+        label = item.label_override or tooltip or item.command_id or item.item_type
             
         node.setText(0, label)
         node.setIcon(0, get_action_icon(item.command_id, item.icon_name))
         node.setText(1, item.command_id or "")
-        node.setText(2, item.tooltip or "")
+        node.setText(2, tooltip or "")
             
     def _add_tree_node(self, parent: QTreeWidget | QTreeWidgetItem, item: ToolbarItem) -> None:
         node = QTreeWidgetItem()
@@ -378,6 +390,14 @@ class ToolbarOptionsPage(QWidget):
         
         self._block_form_signals = True
         
+        default_tooltip = ""
+        if not item.tooltip and item.command_id:
+            reg = get_registry()
+            cmd_info = reg.get_info(item.command_id)
+            if cmd_info and cmd_info.description:
+                default_tooltip = tr(cmd_info.description)
+                
+        self.tooltip_edit.setPlaceholderText(default_tooltip)
         self.tooltip_edit.setText(item.tooltip or "")
         self.label_edit.setText(item.label_override or "")
         self.icon_name_edit.setText(item.icon_name or "")
@@ -471,6 +491,14 @@ class ToolbarOptionsPage(QWidget):
             item.command_id = self.command_id_ext.text() or None
         else:
             item.command_id = None
+            
+        default_tooltip = ""
+        if not item.tooltip and item.command_id:
+            reg = get_registry()
+            cmd_info = reg.get_info(item.command_id)
+            if cmd_info and cmd_info.description:
+                default_tooltip = tr(cmd_info.description)
+        self.tooltip_edit.setPlaceholderText(default_tooltip)
             
         self.icon_preview.setIcon(get_action_icon(item.command_id, item.icon_name))
         

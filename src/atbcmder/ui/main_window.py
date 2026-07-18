@@ -1485,6 +1485,19 @@ class MainWindow(QMainWindow):
         if app_path:
             self._open_with_app(app_path, selected_paths)
 
+    def _reveal_in_finder(self, selected_paths: list[str]) -> None:
+        """Reveal the selected paths in macOS Finder."""
+        if sys.platform != "darwin" or not selected_paths:
+            return
+            
+        import subprocess
+        import logging
+        for path in selected_paths:
+            try:
+                subprocess.run(["open", "-R", path], check=False)
+            except Exception as e:
+                logging.getLogger(__name__).error(f"Failed to reveal {path} in Finder: {e}")
+
     def show_context_menu(self, pos, panel=None, background: bool = False) -> None:
         if not panel:
             panel = self.active_panel
@@ -1591,6 +1604,14 @@ class MainWindow(QMainWindow):
             act_props.setShortcut(QKeySequence("Alt+Enter"))
             act_props.triggered.connect(self.cmd_FileProperties)
             menu.addAction(act_props)
+
+            if sys.platform == "darwin":
+                menu.addSeparator()
+                act_reveal = QAction(tr("在 Finder 中打开此路径"), self)
+                act_reveal.triggered.connect(
+                    lambda checked=False, paths=selected_paths: self._reveal_in_finder(paths)
+                )
+                menu.addAction(act_reveal)
 
         else:
             # --- Background Menu (Empty Space) ---

@@ -392,13 +392,33 @@
       <Item Value="cm_TreeView" Key="Ctrl+Shift+F8"/>
       <Item Value="cm_UnmarkAll" Key="Ctrl+Shift+A"/>
       <Item Value="cm_View" Key="F3"/>
+      <Item Value="cm_ToggleFullscreenConsole" Key="Ctrl+O"/>
+      <Item Value="cm_FlatViewSel" Key="Ctrl+Shift+B"/>
+      <Item Value="cm_ConfigDirHotList" Key="Ctrl+Shift+D"/>
+      <Item Value="cm_HorizontalFilePanels" Key="Ctrl+Shift+H"/>
       <Item Value="cm_LeftOpenDrives" Key="Alt+F1"/>
       <Item Value="cm_RightOpenDrives" Key="Alt+F2"/>
-      <Item Value="cm_SelectAll" Key="Meta+A"/>
-      <Item Value="" Key="Editor"/>
-      <Item Value="" Key="Differ"/>
-      <Item Value="" Key="FindFiles"/>
-      <Item Value="" Key="MultiRename"/>
+      <Item Value="cm_ViewHistoryPrev" Key="Alt+Left"/>
+      <Item Value="cm_ViewHistoryNext" Key="Alt+Right"/>
+      <Item Value="cm_OperationsViewer" Key="Alt+V"/>
+      <Item Value="cm_Properties" Key="Alt+Return"/>
+      <Item Value="cm_CountDirContent" Key="Alt+Shift+Enter"/>
+      <Item Value="cm_CompareContents" Key="Shift+F3"/>
+      <Item Value="cm_EditNew" Key="Shift+F4"/>
+      <Item Value="cm_CopySamePanel" Key="Shift+F5"/>
+      <Item Value="cm_ContextMenu" Key="Shift+F10"/>
+      <Item Value="cm_DoAnyCmCommand" Key="Shift+F12"/>
+      <Item Value="cm_ViewHistoryPrev" Key="Ctrl+["/>
+      <Item Value="cm_ViewHistoryNext" Key="Ctrl+]"/>
+      <Item Value="cm_AddFilenameToCmdLine" Key="Ctrl+Enter"/>
+      <Item Value="cm_OpenArchive" Key="Ctrl+PgDn"/>
+      <Item Value="cm_ShellExecute" Key="Ctrl+Alt+Enter"/>
+      <Item Value="cm_AddPathAndFilenameToCmdLine" Key="Ctrl+Shift+Enter"/>
+      <Item Value="cm_AddNewSearch" Key="Ctrl+Shift+F7"/>
+      <Item Value="cm_FocusTreeView" Key="Shift+Tab"/>
+      <Item Value="cm_TestArchive" Key="Alt+Shift+F9"/>
+      <Item Value="cm_RunTerm" Key="F9"/>
+      <Item Value="cm_OptionsTerminal" Key="Ctrl+3"/>
     </Main>
     <FilePanel>
       <Item Value="cm_ChangeDirToHome" Key="Ctrl+Shift+Home"/>
@@ -411,10 +431,89 @@
       <Item Value="cm_SelectOrDeselectFile" Key="Insert"/>
       <Item Value="cm_Wipe" Key="Shift+Delete"/>
       <Item Value="cm_Wipe" Key="Alt+Delete"/>
+      <Item Value="cm_Delete" Key="Delete"/>
+      <Item Value="cm_ChangeDirToParent" Key="Backspace"/>
+      <Item Value="cm_Open" Key="Enter"/>
+      <Item Value="cm_SwitchPanel" Key="Tab"/>
+      <Item Value="cm_EditComment" Key="Ctrl+Z"/>
+      <Item Value="cm_MarkUnmarkAll" Key="Ctrl+Num-"/>
+      <Item Value="cm_MarkCurrentExtension" Key="Shift+Num+"/>
+      <Item Value="cm_UnmarkCurrentExtension" Key="Shift+Num-"/>
+      <Item Value="cm_MarkCurrentExtension" Key="Alt+Num+"/>
+      <Item Value="cm_UnmarkCurrentExtension" Key="Alt+Num-"/>
+      <Item Value="cm_TransferLeft" Key="Ctrl+Left"/>
+      <Item Value="cm_TransferRight" Key="Ctrl+Right"/>
+      <Item Value="cm_CopyToClipboard" Key="Ctrl+C"/>
+      <Item Value="cm_PasteFromClipboard" Key="Ctrl+V"/>
+      <Item Value="cm_CutToClipboard" Key="Ctrl+X"/>
     </FilePanel>
     <Viewer>
       <Item Value="cm_SelectAll" Key="Ctrl+A"/>
+      <Item Value="cm_ShowAsText" Key="1"/>
+      <Item Value="cm_ShowAsBin" Key="2"/>
+      <Item Value="cm_ShowAsHex" Key="3"/>
+      <Item Value="cm_ShowAsDec" Key="4"/>
+      <Item Value="cm_ShowAsBook" Key="5"/>
+      <Item Value="cm_ShowGraphics" Key="6"/>
+      <Item Value="cm_ShowPlugins" Key="7"/>
+      <Item Value="cm_ShowOffice" Key="8"/>
+      <Item Value="cm_ShowCode" Key="9"/>
+      <Item Value="cm_ImageCenter" Key="C"/>
+      <Item Value="cm_StretchImage" Key="F"/>
+      <Item Value="cm_StretchOnlyLarge" Key="L"/>
+      <Item Value="cm_WrapText" Key="W"/>
+      <Item Value="cm_ExitViewer" Key="Q"/>
+      <Item Value="cm_ExitViewer" Key="Escape"/>
+      <Item Value="cm_FindNext" Key="F3"/>
+      <Item Value="cm_FindPrev" Key="Shift+F3"/>
+      <Item Value="cm_ShowCaret" Key="F6"/>
+      <Item Value="cm_Find" Key="F7"/>
+      <Item Value="cm_ZoomIn" Key="Num+"/>
+      <Item Value="cm_ZoomOut" Key="Num-"/>
+      <Item Value="cm_Fullscreen" Key="Alt+Enter"/>
+      <Item Value="cm_CopyToClipboard" Key="Ctrl+C"/>
     </Viewer>
+    <Editor>
+      <Item Value="cm_EditFind" Key="F7"/>
+      <Item Value="cm_FileSave" Key="F2"/>
+      <Item Value="cm_EditFindNext" Key="F3"/>
+      <Item Value="cm_EditFindPrevious" Key="Shift+F3"/>
+      <Item Value="cm_EditCut" Key="Ctrl+X"/>
+      <Item Value="cm_EditCopy" Key="Ctrl+C"/>
+      <Item Value="cm_EditUndo" Key="Ctrl+Z"/>
+      <Item Value="cm_EditPaste" Key="Ctrl+V"/>
+      <Item Value="cm_EditSelectAll" Key="Ctrl+A"/>
+      <Item Value="cm_EditRedo" Key="Ctrl+Shift+Z"/>
+      <Item Value="cm_FileExit" Key="Esc"/>
+      <Item Value="cm_FileExit" Key="Alt+X"/>
+    </Editor>
+    <Differ>
+      <Item Value="cm_Find" Key="F7"/>
+      <Item Value="cm_FindNext" Key="F3"/>
+      <Item Value="cm_FindPrev" Key="Shift+F3"/>
+      <Item Value="cm_NextDifference" Key="Alt+Down"/>
+      <Item Value="cm_PrevDifference" Key="Alt+Up"/>
+      <Item Value="cm_FirstDifference" Key="Alt+Home"/>
+      <Item Value="cm_LastDifference" Key="Alt+End"/>
+      <Item Value="cm_CopyRightToLeft" Key="Alt+Left"/>
+      <Item Value="cm_CopyLeftToRight" Key="Alt+Right"/>
+      <Item Value="cm_Exit" Key="Alt+X"/>
+      <Item Value="cm_Reload" Key="Ctrl+R"/>
+    </Differ>
+    <FindFiles>
+      <Item Value="cm_View" Key="F3"/>
+      <Item Value="cm_Edit" Key="F4"/>
+      <Item Value="cm_Start" Key="F9"/>
+      <Item Value="cm_CancelClose" Key="Esc"/>
+      <Item Value="cm_NewSearch" Key="Ctrl+N"/>
+      <Item Value="cm_NewSearchClearFilters" Key="Ctrl+Shift+N"/>
+      <Item Value="cm_LastSearch" Key="Ctrl+L"/>
+    </FindFiles>
+    <MultiRename>
+      <Item Value="cm_ResetAll" Key="Ctrl+R"/>
+      <Item Value="cm_InvokeEditor" Key="Ctrl+I"/>
+      <Item Value="cm_LoadNamesFromFile" Key="F3"/>
+    </MultiRename>
   </hotkeys>
   <tools>
     <viewer Value=""/>
@@ -506,6 +605,7 @@
     <case_sensitive Value="false"/>
     <items Value="files_and_directories"/>
     <diacritics Value="true"/>
+    <trigger_mode Value="letter_explicit"/>
   </quick_search>
   <quick_filter>
     <auto_hide Value="true"/>
@@ -631,7 +731,6 @@
   </log>
   <history_size Value="50"/>
   <Favorites>
-    <LastFavoriteTabs Value="Test"/>
   </Favorites>
   <MainWindow>
     <x Value="0"/>

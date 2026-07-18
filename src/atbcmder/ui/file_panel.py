@@ -773,12 +773,25 @@ class FilePanel(QWidget):
         self.quick_status_label.setStyleSheet("QLabel { background: #F0F0F0; padding: 2px 5px; }")
         self.quick_status_label.hide()
 
+        # Dedicated right-side label for temporary notification messages.
+        # Lives independently of status_label so the left-side model info
+        # is never overwritten by notifications.
+        self.status_notify_label = QLabel(self)
+        self.status_notify_label.setAlignment(
+            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+        )
+        self.status_notify_label.setStyleSheet(
+            "QLabel { background: #F0F0F0; color: #555; padding: 2px 8px; }"
+        )
+        self.status_notify_label.hide()
+
         self.status_container = QWidget(self)
         status_layout = QHBoxLayout(self.status_container)
         status_layout.setContentsMargins(0, 0, 0, 0)
         status_layout.setSpacing(0)
         status_layout.addWidget(self.status_label, 1)
         status_layout.addWidget(self.quick_status_label)
+        status_layout.addWidget(self.status_notify_label)
         
         self.quick_search_overlay = QuickSearchOverlay(self)
         self.quick_search_overlay.hide()
@@ -1019,6 +1032,30 @@ class FilePanel(QWidget):
             self.drive_info_label.setText(f"{free_gb:.1f}GB / {total_gb:.1f}GB Free")
         else:
             self.drive_info_label.setText("")
+
+    def show_status_message(self, msg: str, timeout_ms: int = 5000) -> None:
+        """Show *msg* in the right-side notification label of this panel's status bar.
+
+        The left-side *status_label* (which shows the model's file/selection
+        counts) is never touched.  After *timeout_ms* milliseconds the
+        notification label is cleared and hidden automatically.
+        Repeated calls before the timer fires simply reset the countdown.
+        """
+        self.status_notify_label.setText(msg)
+        self.status_notify_label.show()
+
+        # Create the restore timer lazily so we don't add overhead at init time.
+        if not hasattr(self, "_status_restore_timer"):
+            self._status_restore_timer = QTimer(self)
+            self._status_restore_timer.setSingleShot(True)
+            self._status_restore_timer.timeout.connect(self._restore_model_status)
+
+        self._status_restore_timer.start(timeout_ms)
+
+    def _restore_model_status(self) -> None:
+        """Clear and hide the notification label; *status_label* is not touched."""
+        self.status_notify_label.setText("")
+        self.status_notify_label.hide()
 
     def _show_tab_bar_context_menu(self, pos: QPoint) -> None:
         from PySide6.QtWidgets import QMenu

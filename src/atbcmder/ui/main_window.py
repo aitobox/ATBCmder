@@ -273,6 +273,13 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(self.cmd_line_widget)
         main_layout.addLayout(self.fkeys_layout)
 
+        # Configure status bar: permanently hidden.
+        # All status notifications are routed to the active panel's own
+        # status label via _show_panel_message() instead.
+        _sb = self.statusBar()
+        _sb.setSizeGripEnabled(False)
+        _sb.hide()
+
         # Initialize and build Main Toolbar
         self.main_toolbar = QToolBar("Main Toolbar", self)
         self.main_toolbar.setObjectName("MainToolBar")
@@ -2815,7 +2822,7 @@ class MainWindow(QMainWindow):
             )
         else:
             msg = tr("Files: %d, Dirs: %d, Size: ??? (???)") % (total_files, total_dirs)
-        self.statusBar().showMessage(msg, 5000)
+        self.active_panel.show_status_message(msg, 5000)
         QMessageBox.information(self, tr("Occupied Space"), msg)
 
     def cmd_Wipe(self) -> None:
@@ -3097,7 +3104,7 @@ class MainWindow(QMainWindow):
                 self._dcs_size += max(entry.size, 0)
 
         if not jobs:
-            self.statusBar().showMessage(tr("No directories to calculate"), 3000)
+            self._show_panel_message(tr("No directories to calculate"), 3000)
             return
 
         # Suppress QFileSystemWatcher refreshes while workers are
@@ -3145,12 +3152,12 @@ class MainWindow(QMainWindow):
                     f"Files: {self._dcs_files}, Dirs: {self._dcs_dirs}, "
                     "Size: ??? (???)"
                 )
-            self.statusBar().showMessage(msg, 5000)
+            self._show_panel_message(msg, 5000)
             _cleanup()
 
         def _on_path_changed(new_path: str) -> None:
             if new_path != current_path and not calc._cancelled:
-                self.statusBar().showMessage(tr("Calculation cancelled"), 2000)
+                self._show_panel_message(tr("Calculation cancelled"), 2000)
                 calc.cancel()
                 for j in jobs:
                     e2 = model.entry_at(j.row)
@@ -3385,7 +3392,7 @@ class MainWindow(QMainWindow):
             if dlg.isVisible():
                 dlg.close()
         self._search_dialogs.clear()
-        self.statusBar().showMessage(tr("All search dialogs closed"), 3000)
+        self._show_panel_message(tr("All search dialogs closed"), 3000)
 
     def cmd_AddNewSearch(self) -> None:
         """Open a new independent search dialog instance."""
@@ -3637,7 +3644,7 @@ originally written in Pascal (Lazarus/FPC).</p>
             if answer == QMessageBox.StandardButton.Yes:
                 try:
                     log_path.unlink()
-                    self.statusBar().showMessage(tr("Log file cleared"), 3000)
+                    self._show_panel_message(tr("Log file cleared"), 3000)
                 except OSError as error:
                     QMessageBox.critical(self, tr("Log File"), str(error))
         else:
@@ -3645,7 +3652,7 @@ originally written in Pascal (Lazarus/FPC).</p>
 
     def cmd_ClearLogWindow(self) -> None:
         """Clear the log window (if visible)."""
-        self.statusBar().showMessage(tr("Log window cleared"), 3000)
+        self._show_panel_message(tr("Log window cleared"), 3000)
     def cmd_LoadList(self) -> None:
         """Load a file list (one path per line) into the active panel as a flat list."""
         filename, _ = QFileDialog.getOpenFileName(self, tr("Load List File"), "", tr("Text Files (*.txt);;All Files (*)"))
@@ -3910,12 +3917,12 @@ originally written in Pascal (Lazarus/FPC).</p>
         self._cfg.set("MainWindow", "height", self.height())
         self._cfg.set("MainWindow", "splitter", self.splitter.sizes())
         self._cfg.save()
-        self.statusBar().showMessage(tr("Window position saved"), 3000)
+        self._show_panel_message(tr("Window position saved"), 3000)
 
     def cmd_ConfigSaveSettings(self) -> None:
         """Save all current settings to config."""
         self._cfg.save()
-        self.statusBar().showMessage(tr("Settings saved"), 3000)
+        self._show_panel_message(tr("Settings saved"), 3000)
 
     def cmd_ExportConfiguration(self) -> None:
         """Export the full configuration to an XML backup file."""
@@ -3930,7 +3937,7 @@ originally written in Pascal (Lazarus/FPC).</p>
             QMessageBox.critical(self, tr("Export Configuration"),
                                  tr("Failed to export configuration: {0}").format(str(exc)))
             return
-        self.statusBar().showMessage(tr("Configuration exported to {0}").format(filename), 5000)
+        self._show_panel_message(tr("Configuration exported to {0}").format(filename), 5000)
 
     def cmd_ImportConfiguration(self) -> None:
         """Import configuration from an XML file, replacing current settings."""
@@ -3960,7 +3967,7 @@ originally written in Pascal (Lazarus/FPC).</p>
             view = panel.current_view()
             if view is not None and hasattr(view, "_apply_column_widths"):
                 view._apply_column_widths()
-        self.statusBar().showMessage(tr("Configuration imported from {0}").format(filename), 5000)
+        self._show_panel_message(tr("Configuration imported from {0}").format(filename), 5000)
 
     def cmd_OpenConfigDirectory(self) -> None:
         """Open the configuration directory in the active panel."""
@@ -4309,10 +4316,19 @@ originally written in Pascal (Lazarus/FPC).</p>
         self.cmd_edit.setCursorPosition(len(initial_text))
         self._show_semantic_status(tr("Semantic Filter"), 2000)
 
+    def _show_panel_message(self, message: str, timeout_ms: int = 3000) -> None:
+        """Display *message* in the active panel's status label (right-aligned).
+
+        This is the single routing point for all status notifications that
+        previously went to the now-permanently-hidden global QStatusBar.
+        Falls back silently if no panel is active.
+        """
+        panel = getattr(self, "active_panel", None)
+        if panel is not None:
+            panel.show_status_message(message, timeout_ms)
+
     def _show_semantic_status(self, message: str, timeout: int = 0) -> None:
-        status_bar = self.findChild(QStatusBar)
-        if status_bar is not None and status_bar.isVisible():
-            status_bar.showMessage(message, timeout)
+        self._show_panel_message(message, timeout if timeout > 0 else 3000)
 
     def _show_ai_provider_setup_prompt(self) -> None:
         prompt = self._provider_setup_prompt

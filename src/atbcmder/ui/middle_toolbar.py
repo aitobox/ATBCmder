@@ -110,7 +110,8 @@ class MiddleToolBarWidget(QWidget):
                     tooltip = cmd_id
                     
                 if tooltip:
-                    btn.setToolTip(tooltip)
+                    from atbcmder.locale import tr
+                    btn.setToolTip(tr(tooltip))
                     
                 btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
                 self.layout.addWidget(btn)

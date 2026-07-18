@@ -18,8 +18,8 @@
     <attr_poll_interval Value="1"/>
   </auto_refresh>
   <panels>
-    <left_path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
-    <right_path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
+    <left_path Value="/System/Volumes/Data/Users/"/>
+    <right_path Value="/System/Volumes/Data/Users/"/>
     <left_tabs/>
     <right_tabs/>
     <active_panel Value="left"/>
@@ -488,7 +488,7 @@
     <items>
       <Item>
         <name Value="Downloads"/>
-        <path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
+        <path Value="/System/Volumes/Data/Users/"/>
       </Item>
     </items>
     <add_target Value="false"/>
@@ -518,7 +518,7 @@
     <ai_enabled Value="true"/>
     <provider Value="gemini"/>
     <gemini_model Value="gemini-3.1-flash-lite"/>
-    <gemini_api_key Value="AQ.Ab8RN6IyShH0DyfM7bR7C_i4VA_R0X9tg3sdeXK7Cm5T9tzTYg"/>
+    <gemini_api_key Value=""/>
     <gemini_base_url Value="https://generativelanguage.googleapis.com/v1beta"/>
     <openai_model Value="gpt-4.1-mini"/>
     <openai_api_key Value=""/>
@@ -572,7 +572,7 @@
         <name Value="test"/>
         <left_tabs>
           <Item>
-            <path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
+            <path Value="/System/Volumes/Data/Users/"/>
             <lock_mode Value="normal"/>
           </Item>
         </left_tabs>
@@ -587,7 +587,7 @@
         <name Value="test2"/>
         <left_tabs>
           <Item>
-            <path Value="/System/Volumes/Data/Users/brainzhang/Downloads"/>
+            <path Value="/System/Volumes/Data/Users/"/>
             <lock_mode Value="normal"/>
           </Item>
           <Item>

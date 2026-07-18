@@ -49,3 +49,4 @@ build/
 *.pkg
 *.dmg
 *.iconset
+tests/.test

@@ -1314,6 +1314,12 @@ class MainWindow(QMainWindow):
         add_act("cm_ImportConfiguration", act_import)
         config_menu.addSeparator()
 
+        act_open_config_dir = QAction(tr("Open Configuration Directory"), self)
+        act_open_config_dir.triggered.connect(self.cmd_OpenConfigDirectory)
+        config_menu.addAction(act_open_config_dir)
+        add_act("cm_OpenConfigDirectory", act_open_config_dir)
+        config_menu.addSeparator()
+
         act_options = QAction(tr("Preferences..."), self)
         act_options.setMenuRole(QAction.MenuRole.NoRole)
         act_options.triggered.connect(self.cmd_Options)
@@ -2663,8 +2669,10 @@ class MainWindow(QMainWindow):
         if self.active_panel and self.active_panel.current_model():
             self.active_panel.current_model().refresh()
 
-    def cmd_Options(self) -> None:
+    def cmd_Options(self, initial_page: str = None) -> None:
         dlg = OptionsDialog(self)
+        if isinstance(initial_page, str):
+            dlg._switch_to_page(initial_page)
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.left_panel.current_model().refresh()
             self.right_panel.current_model().refresh()
@@ -3496,44 +3504,8 @@ class MainWindow(QMainWindow):
             getattr(self, method_name)(*args)
 
     def cmd_Keyboard(self) -> None:
-        """Show keyboard shortcuts reference dialog."""
-        from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser
-        dlg = QDialog(self)
-        dlg.setWindowTitle(tr("Keyboard Shortcuts"))
-        dlg.resize(600, 500)
-        layout = QVBoxLayout(dlg)
-        browser = QTextBrowser(dlg)
-        html = "<h2>Keyboard Shortcuts Reference</h2><table border='1' cellpadding='4' cellspacing='0'>"
-        html += "<tr><th>Action</th><th>Shortcut</th></tr>"
-        html += "<tr><td>F3</td><td>View file</td></tr>"
-        html += "<tr><td>F4</td><td>Edit file</td></tr>"
-        html += "<tr><td>F5</td><td>Copy</td></tr>"
-        html += "<tr><td>F6</td><td>Move/Rename</td></tr>"
-        html += "<tr><td>F7</td><td>Create directory</td></tr>"
-        html += "<tr><td>F8 / Delete</td><td>Delete</td></tr>"
-        html += "<tr><td>Alt+Enter</td><td>File properties</td></tr>"
-        html += "<tr><td>Ctrl+D</td><td>Directory hotlist</td></tr>"
-        html += "<tr><td>Ctrl+M</td><td>Multi-rename</td></tr>"
-        html += "<tr><td>Ctrl+X</td><td>Checksum</td></tr>"
-        html += "<tr><td>Ctrl+S</td><td>Save selection</td></tr>"
-        html += "<tr><td>Ctrl+R</td><td>Refresh</td></tr>"
-        html += "<tr><td>Ctrl+L/R</td><td>Focus left/right panel</td></tr>"
-        html += "<tr><td>Ctrl+Tab</td><td>Next tab</td></tr>"
-        html += "<tr><td>Ctrl+Shift+Tab</td><td>Previous tab</td></tr>"
-        html += "<tr><td>Ctrl+N</td><td>New tab</td></tr>"
-        html += "<tr><td>Ctrl+W</td><td>Close tab</td></tr>"
-        html += "<tr><td>Tab</td><td>Switch panel</td></tr>"
-        html += "<tr><td>Ctrl+A</td><td>Select all</td></tr>"
-        html += "<tr><td>Ctrl+Shift+A</td><td>Invert selection</td></tr>"
-        html += "<tr><td>Ctrl+=</td><td>Mark group</td></tr>"
-        html += "<tr><td>Ctrl+-</td><td>Unmark group</td></tr>"
-        html += "</table>"
-        browser.setHtml(html)
-        layout.addWidget(browser)
-        btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
-        btn_box.rejected.connect(dlg.reject)
-        layout.addWidget(btn_box)
-        dlg.exec()
+        """Show keyboard shortcuts configuration."""
+        self.cmd_Options("Hotkeys")
 
     def cmd_CheckForNewVersion(self) -> None:
         self._show_whats_new()
@@ -3948,6 +3920,13 @@ originally written in Pascal (Lazarus/FPC).</p>
             if view is not None and hasattr(view, "_apply_column_widths"):
                 view._apply_column_widths()
         self.statusBar().showMessage(tr("Configuration imported from {0}").format(filename), 5000)
+
+    def cmd_OpenConfigDirectory(self) -> None:
+        """Open the configuration directory in the active panel."""
+        from atbcmder.core.config import config_directory
+        config_dir = config_directory()
+        if self.active_panel and config_dir.exists():
+            self.active_panel.navigate_to(str(config_dir))
 
     def cmd_ConfigTooltip(self) -> None:
         """Toggle file tooltips."""

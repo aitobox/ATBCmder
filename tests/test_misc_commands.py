@@ -10,7 +10,7 @@ def test_misc_commands(qtbot):
     temp_dir = tempfile.mkdtemp()
 
     def mock_get(section, option, default=None):
-        if "path" in option:
+        if option in ["left_path", "right_path"]:
             return temp_dir
         return default
 

@@ -13,6 +13,7 @@ _COMMANDS = [
     ("cm_QuickOptions", "Quick options", [], "Main", ""),
     ("cm_OptionsCheckForUpdate", "Check for updates dialog", [], "Main", ""),
     ("cm_OptionsHotKeys", "Hotkey configuration", [], "Main", ""),
+    ("cm_OpenConfigDirectory", "Open Configuration Directory", [], "Main", ""),
     ("cm_OptionsToolbar", "Toolbar customization", [], "Main", ""),
     ("cm_OptionsColumns", "Custom columns configuration", [], "Main", ""),
     ("cm_OptionsFileAssociations", "File associations", [], "Main", ""),

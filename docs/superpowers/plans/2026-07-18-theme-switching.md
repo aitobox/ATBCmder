@@ -28,24 +28,24 @@
 
 - [ ] **Step 1: Add to requirements.txt**
 
-Modify `requirements.txt` to include `qdarktheme`.
+Modify `requirements.txt` to include `pyqtdarktheme-fork`.
 
 ```text
  qrcode==8.2
-+qdarktheme==2.1.0
++pyqtdarktheme-fork==2.3.6
  requests==2.32.3
 ```
 
 - [ ] **Step 2: Add to environment.yml**
 
-Modify `environment.yml` to include `qdarktheme` under the pip section.
+Modify `environment.yml` to include `pyqtdarktheme-fork` under the pip section.
 
 ```yaml
        - pytest-qt==4.5.0
        - python-dateutil==2.9.0.post0
        - python-docx==1.2.0
        - python-pptx==1.0.2
-+      - qdarktheme==2.1.0
++      - pyqtdarktheme-fork==2.3.6
        - requests==2.32.3
        - rsa==4.9
 ```

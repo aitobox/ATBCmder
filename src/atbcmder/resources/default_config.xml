@@ -587,7 +587,7 @@
   <hotlist>
     <items>
       <Item>
-        <name Value="Downloads"/>
+        <name Value="Users"/>
         <path Value="/System/Volumes/Data/Users/"/>
       </Item>
     </items>
@@ -667,32 +667,13 @@
     <action_on_double_click Value="favorite_tabs"/>
   </tabs>
   <favorite_tabs>
-    <last_loaded Value="test"/>
+    <last_loaded Value="ATBCmderTabs"/>
     <sets>
       <Item>
-        <name Value="test"/>
+        <name Value="ATBCmderTabs"/>
         <left_tabs>
           <Item>
             <path Value="/System/Volumes/Data/Users/"/>
-            <lock_mode Value="normal"/>
-          </Item>
-        </left_tabs>
-        <right_tabs>
-          <Item>
-            <path Value="/System/Volumes"/>
-            <lock_mode Value="normal"/>
-          </Item>
-        </right_tabs>
-      </Item>
-      <Item>
-        <name Value="test2"/>
-        <left_tabs>
-          <Item>
-            <path Value="/System/Volumes/Data/Users/"/>
-            <lock_mode Value="normal"/>
-          </Item>
-          <Item>
-            <path Value="/System/Volumes/Data/Users"/>
             <lock_mode Value="normal"/>
           </Item>
         </left_tabs>

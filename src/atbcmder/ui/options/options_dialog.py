@@ -158,12 +158,13 @@ class OptionsDialog(QDialog):
         new_lang = Config().get("language", "po_file", default="en")
 
         if new_lang and new_lang != old_lang:
-            change_language(new_lang)
-            self.retranslate_ui()
-            for page in self._pages:
-                method = getattr(page, "retranslate_ui", None)
-                if callable(method):
-                    method()
+            resolved_lang = change_language(new_lang)
+            if resolved_lang != old_lang:
+                self.retranslate_ui()
+                for page in self._pages:
+                    method = getattr(page, "retranslate_ui", None)
+                    if callable(method):
+                        method()
 
         # Apply new theme
         new_theme = Config().get("ui", "theme", default="classic")

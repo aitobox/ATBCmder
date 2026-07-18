@@ -82,7 +82,7 @@ def setup(locale_dir: Optional[str] = None, language: Optional[str] = None) -> s
                   Defaults to ``atbcmder/locale``.
 
     *language*: target language code (e.g. ``"zh_CN"``, ``"de"``).
-                If ``None``, auto-detect from system locale.
+                If ``None`` or ``"auto"``, auto-detect from system locale.
 
     Returns the actually-set language code. Does not fire subscribers
     (use :func:`change_language` for live retranslation).
@@ -93,7 +93,7 @@ def setup(locale_dir: Optional[str] = None, language: Optional[str] = None) -> s
         _locale_dir = locale_dir
 
     # Determine language
-    if language is None:
+    if language in (None, "", "auto"):
         lang_code = detect_system_language()
     else:
         lang_code = language
@@ -121,7 +121,7 @@ def on_language_changed(callback: Callable[[str], None]) -> Callable[[], None]:
     return _unsubscribe
 
 
-def change_language(language: str) -> str:
+def change_language(language: Optional[str]) -> str:
     """Switch to *language* at runtime and notify subscribers.
 
     If *language* equals the currently cached language (``_current_language``),
@@ -135,6 +135,9 @@ def change_language(language: str) -> str:
 
     Returns the resolved language code.
     """
+    if language in (None, "", "auto"):
+        language = detect_system_language()
+
     if language == _current_language:
         return _current_language
 

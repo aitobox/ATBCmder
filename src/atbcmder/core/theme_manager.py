@@ -1,7 +1,10 @@
 """Theme manager for handling application styles and QSS."""
 from __future__ import annotations
 
+import logging
 from PySide6.QtWidgets import QApplication
+
+logger = logging.getLogger(__name__)
 
 
 class ThemeManager:
@@ -28,7 +31,11 @@ class ThemeManager:
                 import qdarktheme
                 qdarktheme.setup_theme(theme)
             except ImportError:
-                print(f"Warning: qdarktheme not installed, cannot apply {theme} theme.")
+                logger.warning(f"qdarktheme not installed, cannot apply {theme} theme. Falling back to classic.")
                 # Fallback to classic
                 app.setStyle("Fusion")
                 app.setStyleSheet("")
+        else:
+            logger.warning(f"Unrecognized theme: '{theme}'. Falling back to classic.")
+            app.setStyle("Fusion")
+            app.setStyleSheet("")

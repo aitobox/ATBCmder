@@ -22,6 +22,7 @@ from atbcmder.core.semantic_filter import (
     fallback_text_query,
     looks_like_semantic_filter,
 )
+from atbcmder.core.i18n import tr
 
 
 def test_rule_parser_combines_time_size_and_pdf() -> None:
@@ -175,7 +176,7 @@ def test_provider_options_supports_custom_endpoint_and_background_test(qtbot) ->
     ):
         page._test_provider()
         qtbot.waitUntil(
-            lambda: page._test_result_label.text() == "Model API test succeeded.",
+            lambda: page._test_result_label.text() in ("Model API test succeeded.", tr("Model API test succeeded.")),
             timeout=3000,
         )
 

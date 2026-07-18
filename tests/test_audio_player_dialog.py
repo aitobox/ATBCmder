@@ -2,9 +2,10 @@ from atbcmder.ui.audio_player_dialog import AudioPlayerDialog
 from typing import Any
 
 def test_audio_player_dialog_initialization(qtbot: Any) -> None:
+    from atbcmder.core.i18n import tr
     dlg = AudioPlayerDialog(["/dummy/path.mp3"], 0)
     qtbot.addWidget(dlg)
-    assert dlg.windowTitle() == "Audio Player"
+    assert dlg.windowTitle() in ("Audio Player", tr("Audio Player"))
     # Basic components should exist
     assert hasattr(dlg, "playlist_widget")
     assert hasattr(dlg, "play_btn")

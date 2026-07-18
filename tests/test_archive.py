@@ -24,8 +24,9 @@ def test_conflict_dialog_integration(qtbot, tmp_path, monkeypatch):
         return 0
 
     def mock_clickedButton(self):
+        from atbcmder.core.i18n import tr
         for btn in self.buttons():
-            if btn.text() == "Overwrite All":
+            if btn.text() in ("Overwrite All", tr("Overwrite All")):
                 return btn
         return None
 

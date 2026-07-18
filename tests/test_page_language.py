@@ -2,6 +2,7 @@ import pytest
 from PySide6.QtWidgets import QApplication
 from atbcmder.ui.options.page_language import LanguagePage
 from atbcmder.core.config import Config
+from atbcmder.core.i18n import tr
 
 def test_language_page_auto_option(qtbot):
     # Setup isolated config
@@ -15,11 +16,14 @@ def test_language_page_auto_option(qtbot):
     
     # Auto should be selected
     assert page._lang_combo.currentData() == "auto"
-    assert "System Language" in page._lang_combo.currentText()
+    assert "System Language" in page._lang_combo.currentText() or tr("System Language") in page._lang_combo.currentText()
     
     # Label hint should be visible for "auto"
     assert page._lang_hint.isVisible()
-    assert "Detected system language" in page._lang_hint.text() or "is not supported" in page._lang_hint.text()
+    from atbcmder.core.i18n import detect_system_language
+    sys_lang = detect_system_language()
+    text = page._lang_hint.text()
+    assert text == tr("Detected system language: %s") % sys_lang or text == tr("Your system language (%s) is not supported — displaying in English") % sys_lang
     
     # Save should write "auto"
     page.save_settings()
@@ -41,7 +45,7 @@ def test_language_page_hint_logic(qtbot, monkeypatch):
     assert page._lang_combo.currentData() == "auto"
     assert page._lang_hint.isVisible()
     # It should detect 'en' from 'en_US'
-    assert "Detected system language" in page._lang_hint.text()
+    assert page._lang_hint.text() == tr("Detected system language: %s") % "en_US"
     
     # Switch to non-auto
     idx = page._lang_combo.findData("en")

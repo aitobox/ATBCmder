@@ -28,12 +28,14 @@ def dialog(qtbot):
 
 class TestCopyDialogInit:
     def test_title_copy(self, dialog) -> None:
-        assert "Copy" in dialog.windowTitle()
+        from atbcmder.core.i18n import tr
+        assert "Copy" in dialog.windowTitle() or tr("Copy") in dialog.windowTitle()
 
     def test_title_move(self, qtbot) -> None:
+        from atbcmder.core.i18n import tr
         dlg = CopyDialog(sources=["/tmp/a"], dest_dir="/tmp/b", move=True)
         qtbot.addWidget(dlg)
-        assert "Move" in dlg.windowTitle()
+        assert "Move" in dlg.windowTitle() or tr("Move") in dlg.windowTitle()
 
     def test_single_file_prompt(self, dialog) -> None:
         assert "test.txt" in dialog.prompt_label.text()

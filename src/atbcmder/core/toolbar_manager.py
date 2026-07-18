@@ -58,12 +58,14 @@ class ToolbarManager:
     def load(self) -> None:
         """Load toolbar definitions from config."""
         self._toolbars.clear()
+        
+        # Load defaults first so newly added toolbars (like middle) exist even if not in config
+        self._load_defaults()
 
         cfg = Config()
         raw = cfg.get("ui", "toolbars", default=None)
 
         if raw is None:
-            self._load_defaults()
             return
 
         if isinstance(raw, list):

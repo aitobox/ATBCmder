@@ -8,12 +8,16 @@ When you select files in the panel and press `F3`, ATBCmder launches specialized
 
 ### Audio Player
 
+![Audio Player](images/audio_player.png)
+
 The dedicated Audio Player handles `.mp3`, `.wav`, `.flac`, `.ogg`, `.m4a`, and `.aac` files.
 - **Playlist:** Automatically builds a playlist. If you select multiple files, they are queued up. If you select a single file, siblings in the same directory are automatically queued.
 - **Background Playback:** You can click the "Background" button to minimize the player. A background indicator will appear in the right panel, allowing uninterrupted music playback while you continue working.
 - **Append Mode:** Selecting more audio files and pressing `F3` while the player is in the background will seamlessly append them to the existing playlist.
 
 ### PDF Viewer
+
+![PDF Viewer](images/pdf_viewer.png)
 
 The PDF viewer provides a unified top toolbar to maximize your vertical reading space.
 - **View Controls:** Toggle the left-hand Bookmarks panel and switch between Single Page and Multi-Page continuous scrolling modes.
@@ -23,11 +27,13 @@ The PDF viewer provides a unified top toolbar to maximize your vertical reading 
 
 ## Thumbnails
 
-When browsing images, ATBCmder generates high-quality thumbnails using native Pillow (PIL) mapping. This ensures robust rendering without static noise or color artifacts, supporting both standard RGB and RGBA formats natively.
+When browsing images, ATBCmder automatically generates clear, high-quality thumbnails for a smooth and visually pleasing experience. This makes it easy to visually identify your photos and graphics without having to open them individually.
 
-## Massive Tooltips (Self-Documenting UI)
+## Helpful Tooltips
 
-ATBCmder features a "Self-Documenting UI". Whenever you are unsure about a button, menu, or input field, simply hover over it to reveal a comprehensive tooltip.
+![Helpful Tooltips](images/helpful_tooltips.png)
+
+ATBCmder features highly informative tooltips designed to help you quickly understand the interface. Whenever you are unsure about a button, menu, or input field, simply hover over it to reveal a comprehensive explanation.
 - **Feature Description:** Explains what the element does.
 - **Trigger / Shortcut:** Shows associated keyboard shortcuts (e.g., `Ctrl+D` for Hotlist).
 - **Advanced Help:** Provides deep explanations of behavior, placeholders, or edge cases.

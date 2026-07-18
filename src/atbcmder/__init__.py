@@ -1,5 +1,6 @@
 # ATBCmder Python Edition
-__version__ = "1.0.0"
+from .core.version_manager import get_current_version
+__version__ = get_current_version()
 __app_name__ = "ATBCmder"
 
 # Apply global QMessageBox / QDialog keyboard focus patch

@@ -8,11 +8,10 @@ def test_general_page_theme_options(qtbot):
     qtbot.addWidget(page)
     
     # Check combo box items
-    items = [page.theme_combo.itemText(i) for i in range(page.theme_combo.count())]
-    # We can't strictly assert translated strings easily without context, but we can check count
-    assert page.theme_combo.count() == 3
+    items = [page.theme_combo.itemData(i) for i in range(page.theme_combo.count())]
+    assert items == ["classic", "light", "dark"]
     
-    # Test save_settings triggers theme manager (mock it)
+    # Test theme change updates config via save_settings
     page.theme_combo.setCurrentIndex(1) # Light
     page.save_settings()
     

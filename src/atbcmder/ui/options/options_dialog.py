@@ -94,7 +94,7 @@ class OptionsDialog(QDialog):
             self
         )
         self._button_box.accepted.connect(self._on_save)
-        self._button_box.rejected.connect(self._on_reject)
+        self._button_box.rejected.connect(self.reject)
         apply_button = self._button_box.button(QDialogButtonBox.StandardButton.Apply)
         apply_button.clicked.connect(self._on_apply)
         main_layout.addWidget(self._button_box)
@@ -141,9 +141,9 @@ class OptionsDialog(QDialog):
     def _on_apply(self) -> None:
         self._save_pages()
 
-    def _on_reject(self) -> None:
+    def reject(self) -> None:
         ThemeManager.instance().apply(self._original_theme)
-        self.reject()
+        super().reject()
 
     def _save_pages(self) -> None:
         old_lang = current_language()

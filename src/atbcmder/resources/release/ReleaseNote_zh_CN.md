@@ -5,4 +5,4 @@ Release Note:
 
 ## 1.0.0 (2026-07-18)
 
-> Initial implementation of the Python port of ATBCmder.
+> TotalCommander MacOS移植版的初始实现。

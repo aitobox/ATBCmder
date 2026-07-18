@@ -6,13 +6,18 @@ Parses application version and release notes from the resources directory.
 """
 import re
 from pathlib import Path
+from .i18n import current_language
 
-def _get_note_path() -> Path:
-    return Path(__file__).parent.parent / "resources" / "ReleaseNote.md"
+def _get_note_path(lang: str = "en") -> Path:
+    base_dir = Path(__file__).parent.parent / "resources" / "release"
+    target_path = base_dir / f"ReleaseNote_{lang}.md"
+    if target_path.exists():
+        return target_path
+    return base_dir / "ReleaseNote_en.md"
 
-def _read_notes_text() -> str:
+def _read_notes_text(lang: str = "en") -> str:
     try:
-        return _get_note_path().read_text(encoding="utf-8")
+        return _get_note_path(lang).read_text(encoding="utf-8")
     except (OSError, UnicodeError):
         return ""
 
@@ -26,13 +31,15 @@ def _parse_release_notes(text: str, version: str) -> str:
     return match.group(1).strip() if match else ""
 
 def get_current_version() -> str:
-    text = _read_notes_text()
+    lang = current_language()
+    text = _read_notes_text(lang)
     if not text:
         return "0.0.0"
     return _parse_current_version(text)
 
 def get_release_notes(version: str) -> str:
-    text = _read_notes_text()
+    lang = current_language()
+    text = _read_notes_text(lang)
     if not text:
         return ""
     return _parse_release_notes(text, version)

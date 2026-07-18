@@ -1,7 +1,8 @@
 from __future__ import annotations
 import os
 from pathlib import Path
-from PySide6.QtWidgets import QDialog, QVBoxLayout, QStackedWidget, QMessageBox, QLabel
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QStackedWidget, QMessageBox, QLabel
 from .base_panel import BaseViewerPanel
 from .text_panel import TextPanel
 from .media_panel import MediaPanel
@@ -10,20 +11,33 @@ from .data_panel import DataPanel
 from .pdf_panel import PdfPanel
 from atbcmder.core.i18n import tr
 
-class UniversalViewerDialog(QDialog):
+
+class UniversalViewerDialog(QMainWindow):
+    """Non-modal, multi-instance file viewer window.
+
+    Replaces the old QDialog-based modal viewer.  Multiple instances can be
+    open at the same time.  Pass ``parent`` so Qt keeps a proper object-tree
+    reference; the window uses ``Qt.Window`` flags so it appears as an
+    independent top-level window, not a child sheet.
+    """
+
     def __init__(self, filepath: str, parent=None):
-        super().__init__(parent)
+        super().__init__(parent, Qt.WindowType.Window)
         self.filepath = filepath
         self.setWindowTitle(tr("View - %s") % os.path.basename(filepath))
         self.resize(800, 600)
 
-        self.layout = QVBoxLayout(self)
-        
-        self.stack = QStackedWidget(self)
-        self.layout.addWidget(self.stack)
+        # Central widget + layout
+        central = QWidget(self)
+        self.setCentralWidget(central)
+        layout = QVBoxLayout(central)
+        layout.setContentsMargins(0, 0, 0, 0)
+
+        self.stack = QStackedWidget(central)
+        layout.addWidget(self.stack)
 
         self._load_file()
-        
+
         from atbcmder.core.i18n import on_language_changed
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
@@ -41,7 +55,7 @@ class UniversalViewerDialog(QDialog):
         self.stack.setCurrentWidget(panel)
         try:
             panel.load(self.filepath)
-        except Exception as e:
+        except Exception:
             fallback = TextPanel(self)
             self.stack.addWidget(fallback)
             self.stack.setCurrentWidget(fallback)
@@ -50,7 +64,7 @@ class UniversalViewerDialog(QDialog):
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
         if ext in PdfPanel.SUPPORTED_EXTENSIONS:
             try:
-                from PySide6.QtPdfWidgets import QPdfView
+                from PySide6.QtPdfWidgets import QPdfView  # noqa: F401
                 return PdfPanel(self)
             except ImportError:
                 pass
@@ -58,7 +72,7 @@ class UniversalViewerDialog(QDialog):
             return MediaPanel(self)
         if ext in DocumentPanel.SUPPORTED_EXTENSIONS:
             try:
-                import docx
+                import docx  # noqa: F401
                 return DocumentPanel(self)
             except ImportError:
                 pass
@@ -69,21 +83,23 @@ class UniversalViewerDialog(QDialog):
     def closeEvent(self, event):
         if hasattr(self, '_unsubscribe_i18n'):
             self._unsubscribe_i18n()
-            
+
         for i in range(self.stack.count()):
             widget = self.stack.widget(i)
             if isinstance(widget, BaseViewerPanel):
                 widget.cleanup()
         super().closeEvent(event)
-        
+
     def keyPressEvent(self, event):
-        from PySide6.QtCore import Qt
         if event.key() == Qt.Key.Key_Escape and self.isFullScreen():
             current = self.stack.currentWidget()
             if hasattr(current, 'toggle_fullscreen'):
                 current.toggle_fullscreen()
             else:
                 self.showNormal()
+            event.accept()
+        elif event.key() == Qt.Key.Key_Escape:
+            self.close()
             event.accept()
         else:
             super().keyPressEvent(event)

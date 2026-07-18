@@ -152,6 +152,9 @@ class MainWindow(QMainWindow):
         # Dual Panels in Splitter or Container
         self._search_dialogs = []
         self._active_audio_player: AudioPlayerDialog | None = None
+        # Non-modal viewer windows: keep strong references so Python's GC
+        # doesn't destroy them immediately after creation.
+        self._open_viewers: list = []
         
         # Load paths from config
         left_path = self._cfg.get("panels", "left_path", default=str(Path.home()))
@@ -1723,21 +1726,32 @@ class MainWindow(QMainWindow):
                     respect_status_filter=False,
                 )
 
+    def _show_viewer(self, viewer) -> None:
+        """Show a non-modal viewer window and track it so GC doesn't destroy it.
+
+        Closed windows are pruned from the list each time a new viewer opens,
+        keeping memory usage bounded.
+        """
+        # Prune already-closed windows
+        self._open_viewers = [v for v in self._open_viewers if v.isVisible()]
+        self._open_viewers.append(viewer)
+        viewer.show()
+        viewer.raise_()
+        viewer.activateWindow()
+
     def _open_file(self, filepath: str) -> None:
         """Open a file — images use ImageViewerDialog, everything else uses UniversalViewerDialog."""
         if is_image_file(filepath):
             image_list, current_idx = self._build_image_list(filepath)
-            dlg = ImageViewerDialog(filepath, image_list, current_idx, self)
-            dlg.exec()
+            self._show_viewer(ImageViewerDialog(filepath, image_list, current_idx, self))
             return
-            
+
         if filepath.lower().endswith(AUDIO_EXTS):
             self.cmd_View()
             return
-            
+
         from atbcmder.ui.universal_viewer import UniversalViewerDialog
-        dlg = UniversalViewerDialog(filepath, self)
-        dlg.exec()
+        self._show_viewer(UniversalViewerDialog(filepath, self))
 
     def _build_image_list(self, filepath: str) -> tuple[list[str], int]:
         """Build a list of image files for next/prev navigation.
@@ -2143,11 +2157,9 @@ class MainWindow(QMainWindow):
             # Image files → ImageViewerDialog with next/prev navigation
             if is_image_file(entry.path):
                 image_list, current_idx = self._build_image_list(entry.path)
-                dlg = ImageViewerDialog(entry.path, image_list, current_idx, self)
-                dlg.exec()
+                self._show_viewer(ImageViewerDialog(entry.path, image_list, current_idx, self))
                 return
-            dlg = UniversalViewerDialog(entry.path, self)
-            dlg.exec()
+            self._show_viewer(UniversalViewerDialog(entry.path, self))
 
     def _build_audio_list(self, current_path: str, model: FileSystemModel) -> tuple[list[str], int]:
         audio_list = []
@@ -3626,7 +3638,7 @@ originally written in Pascal (Lazarus/FPC).</p>
         log_path = self._log_file_path()
         if log_path.exists():
             dlg = ViewerDialog(str(log_path), self)
-            dlg.exec()
+            dlg.show()
         else:
             QMessageBox.information(self, tr("Log File"), tr("Log file does not exist yet."))
 

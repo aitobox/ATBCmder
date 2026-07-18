@@ -1,12 +1,12 @@
 """
-Read-only text file viewer (F3).
+Read-only text file viewer — non-modal, multiple instances allowed.
 """
 from __future__ import annotations
 
 import os
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QPlainTextEdit,
+    QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QPlainTextEdit,
     QPushButton, QLabel, QLineEdit, QMessageBox, QCheckBox
 )
 
@@ -14,28 +14,32 @@ from ..core.i18n import tr
 from .highlighter import CodeHighlighter
 
 
-class ViewerDialog(QDialog):
+class ViewerDialog(QMainWindow):
+    """Non-modal text viewer window (used for log files and similar plain text)."""
+
     def __init__(self, filepath: str, parent=None) -> None:
-        super().__init__(parent)
+        super().__init__(parent, Qt.WindowType.Window)
         self.filepath = filepath
         self.setWindowTitle(tr("View - %s") % os.path.basename(filepath))
         self.resize(700, 500)
 
-        layout = QVBoxLayout(self)
+        central = QWidget(self)
+        self.setCentralWidget(central)
+        layout = QVBoxLayout(central)
 
         # Search panel
         search_layout = QHBoxLayout()
-        self.search_input = QLineEdit(self)
+        self.search_input = QLineEdit(central)
         self.search_input.setPlaceholderText(tr("Find text..."))
         self.search_input.returnPressed.connect(self._find_text)
 
-        self.find_btn = QPushButton(tr("Find Next"), self)
+        self.find_btn = QPushButton(tr("Find Next"), central)
         self.find_btn.clicked.connect(self._find_text)
 
-        self.hex_toggle = QCheckBox(tr("Hex View"), self)
+        self.hex_toggle = QCheckBox(tr("Hex View"), central)
         self.hex_toggle.toggled.connect(self._toggle_hex_view)
 
-        self.search_label = QLabel(tr("Search:"), self)
+        self.search_label = QLabel(tr("Search:"), central)
         search_layout.addWidget(self.search_label)
         search_layout.addWidget(self.search_input)
         search_layout.addWidget(self.find_btn)
@@ -43,7 +47,7 @@ class ViewerDialog(QDialog):
         search_layout.addStretch()
 
         # Text view
-        self.text_edit = QPlainTextEdit(self)
+        self.text_edit = QPlainTextEdit(central)
         self.text_edit.setReadOnly(True)
         self.text_edit.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
         self.highlighter = CodeHighlighter(self.text_edit.document())
@@ -52,6 +56,13 @@ class ViewerDialog(QDialog):
         layout.addWidget(self.text_edit)
 
         self._load_file()
+
+    def keyPressEvent(self, event) -> None:
+        if event.key() == Qt.Key.Key_Escape:
+            self.close()
+            event.accept()
+        else:
+            super().keyPressEvent(event)
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("View - %s") % os.path.basename(self.filepath))
@@ -83,8 +94,7 @@ class ViewerDialog(QDialog):
                 self.text_edit.setPlainText(content)
         except OSError as e:
             QMessageBox.critical(self, tr("Error"), tr("Could not load file:\n%s") % str(e))
-            if not self.isVisible():
-                self.reject()
+            self.close()
 
     def _find_text(self) -> None:
         text = self.search_input.text()

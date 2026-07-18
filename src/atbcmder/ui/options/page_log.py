@@ -225,7 +225,8 @@ class LogPage(BaseOptionsPage):
     def _view_log_file(self) -> None:
         path = actual_log_path(config=Config())
         if path.exists():
-            ViewerDialog(str(path), self).exec()
+            dlg = ViewerDialog(str(path), self)
+            dlg.show()
         else:
             QMessageBox.information(
                 self,

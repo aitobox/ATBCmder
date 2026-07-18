@@ -1,6 +1,7 @@
 """
-Image viewer dialog — displays image files with zoom and next/prev navigation.
+Image viewer window — displays image files with zoom and next/prev navigation.
 
+Non-modal: multiple instances can be open simultaneously.
 Uses QLabel inside QScrollArea for scrollable image display.
 Arrow keys navigate between sibling image files in the same directory.
 +/- or Ctrl+wheel adjusts zoom level.
@@ -13,8 +14,8 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QSize, QEvent, QTimer
 from PySide6.QtGui import QPixmap, QKeyEvent, QWheelEvent
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea,
-    QPushButton, QMessageBox, QSizePolicy, QWidget,
+    QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea,
+    QPushButton, QMessageBox, QSizePolicy,
 )
 
 from ..core.i18n import tr
@@ -29,14 +30,14 @@ def is_image_file(filepath: str) -> bool:
     return Path(filepath).suffix.lower() in IMAGE_EXTS
 
 
-class ImageViewerDialog(QDialog):
+class ImageViewerDialog(QMainWindow):
     """
-    Image viewer with next/prev navigation among sibling image files.
+    Non-modal image viewer with next/prev navigation among sibling image files.
 
-    Pass ``file_list`` (list of image paths in the same directory) and
-    ``current_index`` (index of the file to show first).  If no list is
-    passed, the dialog auto-discovers sibling images from the directory
-    of ``filepath``.
+    Multiple instances can be open at the same time.  Pass ``file_list``
+    (list of image paths in the same directory) and ``current_index``
+    (index of the file to show first).  If no list is passed, the window
+    auto-discovers sibling images from the directory of ``filepath``.
     """
 
     MIN_ZOOM = 0.1
@@ -50,7 +51,7 @@ class ImageViewerDialog(QDialog):
         current_index: int = 0,
         parent=None,
     ) -> None:
-        super().__init__(parent)
+        super().__init__(parent, Qt.WindowType.Window)
         self.filepath = filepath
         self.setWindowTitle(tr("Image View — %s") % os.path.basename(filepath))
         self.resize(900, 700)
@@ -86,19 +87,22 @@ class ImageViewerDialog(QDialog):
         self._pixmap = QPixmap()
         self._auto_fit = True  # default: auto-fit on load and resize
 
-        layout = QVBoxLayout(self)
+        # Central widget
+        central = QWidget(self)
+        self.setCentralWidget(central)
+        layout = QVBoxLayout(central)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
         # --- Image display area ---
-        self.scroll_area = QScrollArea(self)
+        self.scroll_area = QScrollArea(central)
         self.scroll_area.setWidgetResizable(False)
         self.scroll_area.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.scroll_area.setFocusPolicy(Qt.FocusPolicy.NoFocus)  # don't steal keyboard focus
 
-        self.image_label = QLabel(self)
+        self.image_label = QLabel(central)
         self.image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.image_label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
         self.image_label.setMinimumSize(1, 1)
@@ -110,37 +114,37 @@ class ImageViewerDialog(QDialog):
         bottom_layout = QHBoxLayout()
         bottom_layout.setContentsMargins(8, 4, 8, 4)
 
-        self.prev_btn = QPushButton("◀ " + tr("Prev"), self)
+        self.prev_btn = QPushButton("◀ " + tr("Prev"), central)
         self.prev_btn.clicked.connect(self._prev_image)
-        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)  # never steal keyboard focus
+        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
-        self.next_btn = QPushButton(tr("Next") + " ▶", self)
+        self.next_btn = QPushButton(tr("Next") + " ▶", central)
         self.next_btn.clicked.connect(self._next_image)
         self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
-        self.info_label = QLabel(self)
+        self.info_label = QLabel(central)
         self.info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        self.zoom_out_btn = QPushButton("−", self)
+        self.zoom_out_btn = QPushButton("−", central)
         self.zoom_out_btn.setMaximumWidth(30)
         self.zoom_out_btn.clicked.connect(lambda: self._set_zoom(self._zoom / self.ZOOM_STEP))
         self.zoom_out_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
-        self.zoom_in_btn = QPushButton("+", self)
+        self.zoom_in_btn = QPushButton("+", central)
         self.zoom_in_btn.setMaximumWidth(30)
         self.zoom_in_btn.clicked.connect(lambda: self._set_zoom(self._zoom * self.ZOOM_STEP))
         self.zoom_in_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
-        self.fit_btn = QPushButton(tr("Fit"), self)
+        self.fit_btn = QPushButton(tr("Fit"), central)
         self.fit_btn.clicked.connect(self._fit_to_window)
         self.fit_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
-        self.actual_btn = QPushButton(tr("1:1"), self)
+        self.actual_btn = QPushButton(tr("1:1"), central)
         self.actual_btn.clicked.connect(lambda: self._set_zoom(1.0))
         self.actual_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
-        self.close_btn = QPushButton(tr("Close"), self)
-        self.close_btn.clicked.connect(self.accept)
+        self.close_btn = QPushButton(tr("Close"), central)
+        self.close_btn.clicked.connect(self.close)
         self.close_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
         bottom_layout.addWidget(self.prev_btn)
@@ -152,14 +156,15 @@ class ImageViewerDialog(QDialog):
         bottom_layout.addWidget(self.actual_btn)
         bottom_layout.addWidget(self.close_btn)
 
-        layout.addLayout(bottom_layout)
+        bottom_widget = QWidget(central)
+        bottom_widget.setLayout(bottom_layout)
+        layout.addWidget(bottom_widget)
 
-        # The dialog itself must receive all key events.
-        # NoFocus buttons ensure clicks don't steal keyboard focus.
+        # The window itself must receive all key events.
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
         # Install event filter on ALL child widgets so arrow keys are always
-        # intercepted by the dialog — QScrollArea would otherwise use them for
+        # intercepted by the window — QScrollArea would otherwise use them for
         # scrolling, preventing image navigation.
         for child in self.findChildren(QWidget):
             child.installEventFilter(self)
@@ -264,7 +269,7 @@ class ImageViewerDialog(QDialog):
             return
 
         if key == Qt.Key.Key_Escape:
-            self.accept()
+            self.close()
             event.accept()
             return
 
@@ -311,12 +316,10 @@ class ImageViewerDialog(QDialog):
     # -- window resize --------------------------------------------------------
 
     def showEvent(self, event) -> None:
-        """After the dialog is shown, grab focus and refit the image."""
+        """After the window is shown, grab focus and refit the image."""
         super().showEvent(event)
-        # Ensure the dialog itself has keyboard focus, not any child widget
         self.setFocus()
         if self._auto_fit and not self._pixmap.isNull():
-            # Defer to next event loop iteration so layout is fully settled
             QTimer.singleShot(0, self._do_auto_fit)
 
     def _do_auto_fit(self) -> None:
@@ -328,7 +331,6 @@ class ImageViewerDialog(QDialog):
         """Auto-refit the image when the window is resized."""
         super().resizeEvent(event)
         if self._auto_fit and not self._pixmap.isNull():
-            # Defer so viewport has updated size
             QTimer.singleShot(0, self._do_auto_fit)
 
     # -- event filter for child widgets ---------------------------------------

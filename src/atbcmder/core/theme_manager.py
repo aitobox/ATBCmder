@@ -29,6 +29,9 @@ class ThemeManager:
         if app is None:
             return
 
+        if not theme:
+            theme = "classic"
+
         if theme == "classic":
             self._current_theme = theme
             app.setStyle("Fusion")

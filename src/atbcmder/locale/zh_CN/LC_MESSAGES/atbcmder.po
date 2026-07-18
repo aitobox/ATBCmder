@@ -1035,7 +1035,7 @@ msgid "Configure..."
 msgstr "配置..."
 
 msgid "Confirm"
-msgstr ""
+msgstr "确认"
 
 msgid "Confirm Delete"
 msgstr "确认删除"
@@ -2269,7 +2269,7 @@ msgid "Folder sort mode:"
 msgstr "文件夹排序模式:"
 
 msgid "Folder tabs"
-msgstr ""
+msgstr "文件夹标签页"
 
 msgid "Folders first"
 msgstr "文件夹 首个"
@@ -2649,9 +2649,6 @@ msgstr "保持终端打开"
 msgid "Keyboard Settings"
 msgstr "键盘设置"
 
-msgid "Keyboard Shortcuts"
-msgstr "键盘快捷键"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "键盘快捷键帮助"
 
@@ -2965,6 +2962,9 @@ msgstr "合并"
 msgid "Metadata"
 msgstr "元数据"
 
+msgid "Middle Toolbar"
+msgstr "垂直工具栏"
+
 msgid "Min size:"
 msgstr "最小大小:"
 
@@ -3080,7 +3080,7 @@ msgid "Name"
 msgstr "名称"
 
 msgid "Name already exists or invalid."
-msgstr ""
+msgstr "名称已存在或无效。"
 
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
@@ -3147,13 +3147,13 @@ msgid "New Search Clear Filters"
 msgstr "新搜索清除Filters"
 
 msgid "New Tab"
-msgstr ""
+msgstr "新建标签页"
 
 msgid "New files position:"
 msgstr "新文件位置:"
 
 msgid "New name:"
-msgstr ""
+msgstr "新名称："
 
 msgid "New tab"
 msgstr "新建标签页"
@@ -3229,11 +3229,14 @@ msgstr "没有处于活动状态的过滤"
 msgid "No matching split parts found."
 msgstr "未找到匹配的拆分部分。"
 
+msgid "No release notes found for version %s."
+msgstr "未找到版本 %s 的发行说明。"
+
 msgid "No results found."
 msgstr "未找到结果。"
 
 msgid "No saved tab sets found."
-msgstr ""
+msgstr "未找到已保存的标签页集。"
 
 msgid "No sorting"
 msgstr "不 sorting"
@@ -3280,6 +3283,9 @@ msgstr "打开压缩包"
 
 msgid "Open Checksum File"
 msgstr "打开校验和文件"
+
+msgid "Open Configuration Directory"
+msgstr "打开配置目录"
 
 msgid "Open Drive Selection"
 msgstr "打开驱动器选择"
@@ -3902,6 +3908,9 @@ msgstr "正在恢复... 请稍候。"
 msgid "Reuse existing tab when possible"
 msgstr "尽可能重复使用现有标签"
 
+msgid "Reveal in Finder"
+msgstr "在 Finder 中打开"
+
 msgid "Reverse Sort Order"
 msgstr "反转排序顺序"
 
@@ -4010,7 +4019,7 @@ msgid "Save Tabs"
 msgstr "保存标签组"
 
 msgid "Save Tabs to File"
-msgstr ""
+msgstr "将标签页保存到文件"
 
 msgid "Save and connect to this server"
 msgstr "保存并连接到此服务器"
@@ -4843,7 +4852,7 @@ msgid "Sort descending"
 msgstr "排序 descending"
 
 msgid "Sort..."
-msgstr ""
+msgstr "排序..."
 
 msgid "SortBy"
 msgstr "排序 按"
@@ -5425,6 +5434,9 @@ msgstr "使用正则表达式 (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "删除时使用系统垃圾箱"
 
+msgid "Use classic splitter (restart required)"
+msgstr "使用经典分割条(需要重启)"
+
 msgid "Use configuration path"
 msgstr "使用配置路径"
 
@@ -5461,8 +5473,8 @@ msgstr "验证算法:"
 msgid "Verify checksum"
 msgstr "验证 校验和"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "版本: 1.0.0 (测试版)"
+msgid "Version:"
+msgstr "版本："
 
 msgid "Video"
 msgstr "视频"
@@ -5575,6 +5587,9 @@ msgstr "WebDAV 虚拟文件系统 (VFS)"
 
 msgid "What would you like to do?"
 msgstr "您想做什么？"
+
+msgid "What's New in ATBCmder"
+msgstr "ATBCmder 更新内容"
 
 msgid "When &directory exists:"
 msgstr "当目录存在时(&D):"
@@ -5752,10 +5767,3 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 删除"
 
-
-
-msgid "Middle Toolbar"
-msgstr "垂直工具栏"
-
-msgid "Use classic splitter (restart required)"
-msgstr "使用经典分割条(需要重启)"

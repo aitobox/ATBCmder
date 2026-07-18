@@ -969,10 +969,10 @@ msgid "Configure Menu"
 msgstr "Menüyü Yapılandır"
 
 msgid "Configure Miscellaneous Options"
-msgstr ""
+msgstr "Çeşitli Seçenekleri Yapılandırma"
 
 msgid "Configure Packer Plugins"
-msgstr ""
+msgstr "Packer Eklentilerini Yapılandırma"
 
 msgid "Configure Panels"
 msgstr "Panelleri Yapılandır"
@@ -1013,7 +1013,7 @@ msgid "Configure..."
 msgstr "Yapılandır..."
 
 msgid "Confirm"
-msgstr ""
+msgstr "Onayla"
 
 msgid "Confirm Delete"
 msgstr "Silmeyi Onayla"
@@ -1554,7 +1554,7 @@ msgid "DirectoryHotlistSortBy"
 msgstr "DizinHotlistSıralama Ölçütü"
 
 msgid "Disable auto-refresh"
-msgstr ""
+msgstr "Otomatik yenilemeyi devre dışı bırak"
 
 msgid "Disconnect"
 msgstr "Bağlantıyı kes"
@@ -2246,7 +2246,7 @@ msgid "Folder sort mode:"
 msgstr "Klasör sıralama modu:"
 
 msgid "Folder tabs"
-msgstr ""
+msgstr "Klasör sekmeleri"
 
 msgid "Folders first"
 msgstr "Önce klasörler"
@@ -2273,7 +2273,7 @@ msgid "Fonts configuration"
 msgstr "Yazı tipi yapılandırması"
 
 msgid "For the following paths and their subdirectories:"
-msgstr ""
+msgstr "Aşağıdaki yollar ve alt dizinleri için:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -2626,9 +2626,6 @@ msgstr "Terminali açık tut"
 msgid "Keyboard Settings"
 msgstr "Klavye Ayarları"
 
-msgid "Keyboard Shortcuts"
-msgstr "Klavye Kısayolları"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Klavye Kısayolları Yardımı"
 
@@ -2937,6 +2934,9 @@ msgstr "Birleştir"
 msgid "Metadata"
 msgstr "Meta veriler"
 
+msgid "Middle Toolbar"
+msgstr "Orta Araç Çubuğu"
+
 msgid "Min size:"
 msgstr "Minimum boyut:"
 
@@ -3059,7 +3059,7 @@ msgid "Name"
 msgstr "Adı"
 
 msgid "Name already exists or invalid."
-msgstr ""
+msgstr "Ad zaten mevcut veya geçersiz."
 
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
@@ -3124,13 +3124,13 @@ msgid "New Search Clear Filters"
 msgstr "Yeni Arama Filtrelerini Temizle"
 
 msgid "New Tab"
-msgstr ""
+msgstr "Yeni Sekme"
 
 msgid "New files position:"
 msgstr "Yeni dosya konumu:"
 
 msgid "New name:"
-msgstr ""
+msgstr "Yeni isim:"
 
 msgid "New tab"
 msgstr "Yeni sekme"
@@ -3204,11 +3204,14 @@ msgstr "Hiçbir filtre etkin değil"
 msgid "No matching split parts found."
 msgstr "Eşleşen bölünmüş parça bulunamadı."
 
+msgid "No release notes found for version %s."
+msgstr "%s sürümü için sürüm notu bulunamadı."
+
 msgid "No results found."
 msgstr "Sonuç bulunamadı."
 
 msgid "No saved tab sets found."
-msgstr ""
+msgstr "Kaydedilmiş sekme seti bulunamadı."
 
 msgid "No sorting"
 msgstr "Sıralama yok"
@@ -3257,6 +3260,9 @@ msgstr "Arşivi Aç"
 
 msgid "Open Checksum File"
 msgstr "Sağlama Toplamı Dosyasını Aç"
+
+msgid "Open Configuration Directory"
+msgstr "Yapılandırma Dizinini Aç"
 
 msgid "Open Drive Selection"
 msgstr "Sürücü Seçimini Aç"
@@ -3542,7 +3548,7 @@ msgid "Plugins configuration"
 msgstr "Eklenti yapılandırması"
 
 msgid "Polling interval (seconds):"
-msgstr ""
+msgstr "Yoklama aralığı (saniye):"
 
 msgid "Port:"
 msgstr "Liman:"
@@ -3748,7 +3754,7 @@ msgid "Refresh Without Clearing Selection"
 msgstr "Seçimi Temizlemeden Yenile"
 
 msgid "Refresh file list"
-msgstr ""
+msgstr "Dosya listesini yenile"
 
 msgid "Refresh network connections"
 msgstr "Ağ bağlantılarını yenileyin"
@@ -3889,6 +3895,9 @@ msgstr "Sürdürülüyor... Lütfen bekleyin."
 msgid "Reuse existing tab when possible"
 msgstr "Mümkün olduğunda mevcut sekmeyi yeniden kullanın"
 
+msgid "Reveal in Finder"
+msgstr "Finder'da Göster"
+
 msgid "Reverse Sort Order"
 msgstr "Sıralama Düzenini Ters Çevir"
 
@@ -3994,7 +4003,7 @@ msgid "Save Tabs"
 msgstr "Sekmeleri Kaydet"
 
 msgid "Save Tabs to File"
-msgstr ""
+msgstr "Sekmeleri Dosyaya Kaydet"
 
 msgid "Save and connect to this server"
 msgstr "Bu sunucuyu kaydedin ve bağlanın"
@@ -4006,7 +4015,7 @@ msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Geçerli sekmeleri Yeni Favori Sekmelere kaydet"
 
 msgid "Save current window position, size and splitter proportions"
-msgstr ""
+msgstr "Geçerli pencere konumunu, boyutunu ve ayırıcı oranlarını kaydedin"
 
 msgid "Save tab"
 msgstr "Sekmeyi kaydet"
@@ -4829,7 +4838,7 @@ msgid "Sort descending"
 msgstr "Azalan sıralama"
 
 msgid "Sort..."
-msgstr ""
+msgstr "Sırala..."
 
 msgid "SortBy"
 msgstr "Sıralama ölçütü"
@@ -5418,6 +5427,9 @@ msgstr "Normal İfadeler Kullanın (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Silerken Sistem Çöp Kutusu'nu kullanın"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Klasik ayırıcıyı kullan (yeniden başlatma gerekir)"
+
 msgid "Use configuration path"
 msgstr "Yapılandırma yolunu kullan"
 
@@ -5454,8 +5466,8 @@ msgstr "Algoritmayı doğrulayın:"
 msgid "Verify checksum"
 msgstr "Sağlama toplamını doğrula"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Sürüm: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Sürüm:"
 
 msgid "Video"
 msgstr "video"
@@ -5571,11 +5583,14 @@ msgstr "WebDAV VFS"
 msgid "What would you like to do?"
 msgstr "Ne yapmak istersin?"
 
+msgid "What's New in ATBCmder"
+msgstr "ATBCmder'daki Yenilikler"
+
 msgid "When &directory exists:"
 msgstr "&dizin mevcut olduğunda:"
 
 msgid "When application is in the background"
-msgstr ""
+msgstr "Uygulama arka planda olduğunda"
 
 msgid "When cannot set &property:"
 msgstr "&Özellik ne zaman ayarlanamıyor:"
@@ -5594,9 +5609,11 @@ msgstr "Dosya mevcut olduğunda:"
 
 msgid "When files are created, deleted or renamed"
 msgstr ""
+"Dosyalar oluşturulduğunda, silindiğinde veya yeniden adlandırıld"
+"ığında"
 
 msgid "When size, date or attributes change"
-msgstr ""
+msgstr "Boyut, tarih veya özellikler değiştiğinde"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

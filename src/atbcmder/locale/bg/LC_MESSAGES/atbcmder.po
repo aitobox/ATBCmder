@@ -2666,9 +2666,6 @@ msgstr "Дръжте терминала отворен"
 msgid "Keyboard Settings"
 msgstr "Настройки на клавиатурата"
 
-msgid "Keyboard Shortcuts"
-msgstr "Клавишни комбинации"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Помощ за клавишни комбинации"
 
@@ -2979,6 +2976,9 @@ msgstr "Обединяване"
 msgid "Metadata"
 msgstr "Метаданни"
 
+msgid "Middle Toolbar"
+msgstr "Средна лента с инструменти"
+
 msgid "Min size:"
 msgstr "Минимален размер:"
 
@@ -3248,6 +3248,9 @@ msgstr "Няма активен филтър"
 msgid "No matching split parts found."
 msgstr "Няма намерени съответстващи разделени части."
 
+msgid "No release notes found for version %s."
+msgstr "Няма открити бележки за изданието за версия %s."
+
 msgid "No results found."
 msgstr "Няма намерени резултати."
 
@@ -3301,6 +3304,9 @@ msgstr "Отворете архива"
 
 msgid "Open Checksum File"
 msgstr "Отворете файл с контролна сума"
+
+msgid "Open Configuration Directory"
+msgstr "Отворете конфигурационната директория"
 
 msgid "Open Drive Selection"
 msgstr "Отворете Избор на диск"
@@ -3939,6 +3945,9 @@ msgstr "Възобновява се... Моля, изчакайте."
 
 msgid "Reuse existing tab when possible"
 msgstr "Използвайте повторно съществуващия раздел, когато е възможно"
+
+msgid "Reveal in Finder"
+msgstr "Разкриване във Finder"
 
 msgid "Reverse Sort Order"
 msgstr "Обратен ред на сортиране"
@@ -5481,6 +5490,9 @@ msgstr "Използване на регулярни изрази (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Използвайте System Trash при изтриване"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Използвайте класически сплитер (изисква се рестартиране)"
+
 msgid "Use configuration path"
 msgstr "Използвайте конфигурационния път"
 
@@ -5517,8 +5529,8 @@ msgstr "Проверете алгоритъма:"
 msgid "Verify checksum"
 msgstr "Проверете контролната сума"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Версия: 1.0.0 (Бета)"
+msgid "Version:"
+msgstr "Версия:"
 
 msgid "Video"
 msgstr "видео"
@@ -5633,6 +5645,9 @@ msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
 msgstr "Какво бихте искали да правите?"
+
+msgid "What's New in ATBCmder"
+msgstr "Какво е новото в ATBCmder"
 
 msgid "When &directory exists:"
 msgstr "Когато &директорията съществува:"

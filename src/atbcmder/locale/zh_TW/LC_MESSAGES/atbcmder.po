@@ -519,6 +519,11 @@ msgstr "按壓縮格式"
 
 msgid "By plugin"
 msgstr ""
+"透過插件\n～|～\n 關閉選項卡\n～|～\n 命令\n～|～\n 確認關閉鎖定的標籤頁\n～|～\n 刪除...\n～|～\"
+"n 錯誤\n～|～\n 外部命令列執行\n～|～\n 在日誌檔案名稱中包含日期\n～|～\n 最大日誌檔數\n～|～\n 中間工"
+"具列\n～|～\n 新名稱\n～|～\n 下一步\n～|～\n 其他選項\n～|～\n 其他\n～|～\n 盡可能重複使用現有選"
+"項卡\n～|～\n 右邊距：\n～|～\n 分離器\n～|～\n 設定\n～|～\n 啟動/關閉\n～|～\n 標籤寬度：\n～"
+"|～\n 使用經典分離器（需要重新啟動）\n～|～\n 查看日誌檔案內容"
 
 #: src/atbcmder/ui/main_window.py:1228
 msgid "C&onfiguration"
@@ -1040,7 +1045,7 @@ msgid "Configure..."
 msgstr "配置..."
 
 msgid "Confirm"
-msgstr ""
+msgstr "確認"
 
 msgid "Confirm Delete"
 msgstr "確認刪除"
@@ -2260,7 +2265,7 @@ msgid "Folder sort mode:"
 msgstr "檔案夹排序模式:"
 
 msgid "Folder tabs"
-msgstr ""
+msgstr "檔案夹標籤页"
 
 msgid "Folders first"
 msgstr "檔案夹 首个"
@@ -2639,9 +2644,6 @@ msgstr "保持終端開啟"
 msgid "Keyboard Settings"
 msgstr "键盘設定"
 
-msgid "Keyboard Shortcuts"
-msgstr "键盘快捷键"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "键盘快捷键帮助"
 
@@ -2954,6 +2956,9 @@ msgstr "合併"
 msgid "Metadata"
 msgstr "元数据"
 
+msgid "Middle Toolbar"
+msgstr ""
+
 msgid "Min size:"
 msgstr "最小大小:"
 
@@ -3069,7 +3074,7 @@ msgid "Name"
 msgstr "名稱"
 
 msgid "Name already exists or invalid."
-msgstr ""
+msgstr "名稱已存在或无效。"
 
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
@@ -3134,13 +3139,13 @@ msgid "New Search Clear Filters"
 msgstr "新搜尋清除Filters"
 
 msgid "New Tab"
-msgstr ""
+msgstr "新建標籤页"
 
 msgid "New files position:"
 msgstr "新檔案位置:"
 
 msgid "New name:"
-msgstr ""
+msgstr "新名稱："
 
 msgid "New tab"
 msgstr "新建標籤页"
@@ -3214,11 +3219,14 @@ msgstr "没有处于活动状态的过滤"
 msgid "No matching split parts found."
 msgstr "未找到匹配的拆分部分。"
 
+msgid "No release notes found for version %s."
+msgstr "未找到版本 %s 的发行说明。"
+
 msgid "No results found."
 msgstr "未找到结果。"
 
 msgid "No saved tab sets found."
-msgstr ""
+msgstr "未找到已儲存的標籤页集。"
 
 msgid "No sorting"
 msgstr "不 sorting"
@@ -3265,6 +3273,9 @@ msgstr "開啟壓縮包"
 
 msgid "Open Checksum File"
 msgstr "開啟校验和檔案"
+
+msgid "Open Configuration Directory"
+msgstr "開啟配置目錄"
 
 msgid "Open Drive Selection"
 msgstr "開啟驱动器選擇"
@@ -3883,6 +3894,9 @@ msgstr "正在還原... 请稍候。"
 msgid "Reuse existing tab when possible"
 msgstr ""
 
+msgid "Reveal in Finder"
+msgstr "在 Finder 中開啟"
+
 msgid "Reverse Sort Order"
 msgstr "反转排序顺序"
 
@@ -3990,7 +4004,7 @@ msgid "Save Tabs"
 msgstr "儲存標籤组"
 
 msgid "Save Tabs to File"
-msgstr ""
+msgstr "将標籤页儲存到檔案"
 
 msgid "Save and connect to this server"
 msgstr "儲存并连接到此服务器"
@@ -4820,7 +4834,7 @@ msgid "Sort descending"
 msgstr "排序 descending"
 
 msgid "Sort..."
-msgstr ""
+msgstr "排序..."
 
 msgid "SortBy"
 msgstr "排序 按"
@@ -5400,6 +5414,9 @@ msgstr "使用正则表达式 (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "刪除时使用系统垃圾箱"
 
+msgid "Use classic splitter (restart required)"
+msgstr ""
+
 msgid "Use configuration path"
 msgstr "使用配置路徑"
 
@@ -5436,8 +5453,8 @@ msgstr "驗證算法:"
 msgid "Verify checksum"
 msgstr "驗證 校验和"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "版本: 1.0.0 (测试版)"
+msgid "Version:"
+msgstr "版本："
 
 msgid "Video"
 msgstr "视频"
@@ -5549,6 +5566,9 @@ msgstr "WebDAV 虚拟檔案系统 (VFS)"
 
 msgid "What would you like to do?"
 msgstr "您想做什么？"
+
+msgid "What's New in ATBCmder"
+msgstr "ATBCmder 更新內容"
 
 msgid "When &directory exists:"
 msgstr "当目錄存在时(&D):"

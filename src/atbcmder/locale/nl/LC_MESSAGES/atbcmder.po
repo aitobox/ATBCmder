@@ -2685,9 +2685,6 @@ msgstr "Houd de terminal open"
 msgid "Keyboard Settings"
 msgstr "Toetsenbordinstellingen"
 
-msgid "Keyboard Shortcuts"
-msgstr "Sneltoetsen"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Hulp bij sneltoetsen"
 
@@ -3001,6 +2998,9 @@ msgstr "Samenvoegen"
 msgid "Metadata"
 msgstr "Metagegevens"
 
+msgid "Middle Toolbar"
+msgstr "Middelste werkbalk"
+
 msgid "Min size:"
 msgstr "Minimale maat:"
 
@@ -3274,6 +3274,9 @@ msgstr "Er is geen filter actief"
 msgid "No matching split parts found."
 msgstr "Geen overeenkomende gesplitste onderdelen gevonden."
 
+msgid "No release notes found for version %s."
+msgstr "Geen releaseopmerkingen gevonden voor versie %s."
+
 msgid "No results found."
 msgstr "Geen resultaten gevonden."
 
@@ -3327,6 +3330,9 @@ msgstr "Archief openen"
 
 msgid "Open Checksum File"
 msgstr "Open het controlesombestand"
+
+msgid "Open Configuration Directory"
+msgstr "Open de configuratiedirectory"
 
 msgid "Open Drive Selection"
 msgstr "Open Drive-selectie"
@@ -3967,6 +3973,9 @@ msgstr "Hervatten... Een ogenblik geduld."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Hergebruik bestaand tabblad wanneer mogelijk"
+
+msgid "Reveal in Finder"
+msgstr "Onthul in Finder"
 
 msgid "Reverse Sort Order"
 msgstr "Omgekeerde sorteervolgorde"
@@ -5515,6 +5524,9 @@ msgstr "Gebruik reguliere expressies (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Gebruik Systeemprullenbak bij het verwijderen"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Gebruik klassieke splitter (herstart vereist)"
+
 msgid "Use configuration path"
 msgstr "Gebruik configuratiepad"
 
@@ -5551,8 +5563,8 @@ msgstr "Algoritme verifiëren:"
 msgid "Verify checksum"
 msgstr "Controleer de controlesom"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Versie: 1.0.0 (bèta)"
+msgid "Version:"
+msgstr "Versie:"
 
 msgid "Video"
 msgstr "Video"
@@ -5668,6 +5680,9 @@ msgstr "WebDAV-VFS"
 
 msgid "What would you like to do?"
 msgstr "Wat zou je graag willen doen?"
+
+msgid "What's New in ATBCmder"
+msgstr "Wat is er nieuw in ATBCMder"
 
 msgid "When &directory exists:"
 msgstr "Wanneer &directory bestaat:"

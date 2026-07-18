@@ -2684,9 +2684,6 @@ msgstr "Terminál nyitva tartása"
 msgid "Keyboard Settings"
 msgstr "Billentyűzet beállításai"
 
-msgid "Keyboard Shortcuts"
-msgstr "Billentyűparancsok"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Billentyűparancsok súgója"
 
@@ -3000,6 +2997,9 @@ msgstr "Egyesítés"
 msgid "Metadata"
 msgstr "Metaadat"
 
+msgid "Middle Toolbar"
+msgstr "Középső eszköztár"
+
 msgid "Min size:"
 msgstr "Min méret:"
 
@@ -3269,6 +3269,9 @@ msgstr "Nincs aktív szűrő"
 msgid "No matching split parts found."
 msgstr "Nem találhatók megfelelő darabolt részek."
 
+msgid "No release notes found for version %s."
+msgstr "Nem találhatók kiadási megjegyzések a %s verzióhoz."
+
 msgid "No results found."
 msgstr "Nincs találat."
 
@@ -3322,6 +3325,9 @@ msgstr "Nyissa meg az Archívumot"
 
 msgid "Open Checksum File"
 msgstr "Ellenőrző összeg fájl megnyitása"
+
+msgid "Open Configuration Directory"
+msgstr "Nyissa meg a konfigurációs könyvtárat"
 
 msgid "Open Drive Selection"
 msgstr "Nyissa meg a Drive Selection elemet"
@@ -3961,6 +3967,9 @@ msgstr "Folytatás... Kérjük, várjon."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Meglévő lap újrafelhasználása lehetőség szerint"
+
+msgid "Reveal in Finder"
+msgstr "Fedezd fel a Finderben"
 
 msgid "Reverse Sort Order"
 msgstr "Fordított rendezési sorrend"
@@ -5508,6 +5517,9 @@ msgstr "Reguláris kifejezések használata (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Rendszer Kuka használata törléskor"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Klasszikus elosztó használata (újraindítás szükséges)"
+
 msgid "Use configuration path"
 msgstr "Konfigurációs útvonal használata"
 
@@ -5544,8 +5556,8 @@ msgstr "Ellenőrzési algoritmus:"
 msgid "Verify checksum"
 msgstr "Ellenőrző összeg ellenőrzése"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Verzió: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Verzió:"
 
 msgid "Video"
 msgstr "Videó"
@@ -5661,6 +5673,9 @@ msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
 msgstr "Mit szeretne tenni?"
+
+msgid "What's New in ATBCmder"
+msgstr "Az ATBCmder újdonságai"
 
 msgid "When &directory exists:"
 msgstr "Ha a könyvtár létezik(&D):"

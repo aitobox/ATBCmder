@@ -662,7 +662,7 @@ msgid "Check for Updates"
 msgstr "Preverite posodobitve"
 
 msgid "Check for Updates Options"
-msgstr ""
+msgstr "Preverite možnosti posodobitev"
 
 msgid "Check for updates"
 msgstr "Preverite posodobitve"
@@ -748,7 +748,7 @@ msgid "Close Other Tabs"
 msgstr "Zaprite druge zavihke"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Zapri zavihek"
 
 msgid "Close Window"
 msgstr "Zapri okno"
@@ -1035,7 +1035,7 @@ msgid "Configure..."
 msgstr "Konfiguriraj ..."
 
 msgid "Confirm"
-msgstr ""
+msgstr "Potrdi"
 
 msgid "Confirm Delete"
 msgstr "Potrdite Izbriši"
@@ -1398,7 +1398,7 @@ msgid "DSX plugin config"
 msgstr "Konfiguracija vtičnika DSX"
 
 msgid "DSX plugin options"
-msgstr ""
+msgstr "Možnosti vtičnika DSX"
 
 #: src/atbcmder/ui/main_window.py:1484
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1406,28 +1406,28 @@ msgid "Date"
 msgstr "Datum"
 
 msgid "Date/Time Format"
-msgstr ""
+msgstr "Oblika datuma/časa"
 
 msgid "Debug"
-msgstr ""
+msgstr "Odpravljanje napak"
 
 msgid "Debug Mode"
-msgstr ""
+msgstr "Način odpravljanja napak"
 
 msgid "Default"
-msgstr ""
+msgstr "Privzeto"
 
 msgid "Default Archive Format"
-msgstr ""
+msgstr "Privzeti arhivski format"
 
 msgid "Default Font Size:"
-msgstr ""
+msgstr "Privzeta velikost pisave:"
 
 msgid "Default compression level:"
-msgstr ""
+msgstr "Privzeta stopnja stiskanja:"
 
 msgid "Default format:"
-msgstr ""
+msgstr "Privzeti format:"
 
 #: src/atbcmder/ui/main_window.py:733
 #: src/atbcmder/ui/main_window.py:1434
@@ -1438,44 +1438,44 @@ msgid "Delete"
 msgstr "Izbriši"
 
 msgid "Delete Connection"
-msgstr ""
+msgstr "Izbriši povezavo"
 
 msgid "Delete Files"
-msgstr ""
+msgstr "Izbriši datoteke"
 
 msgid "Delete Full Files List"
-msgstr ""
+msgstr "Izbriši celoten seznam datotek"
 
 msgid "Delete Progress"
-msgstr ""
+msgstr "Izbriši napredek"
 
 msgid "Delete Selected Files List"
-msgstr ""
+msgstr "Izbriši seznam izbranih datotek"
 
 msgid "Delete connection '%s'?"
-msgstr ""
+msgstr "Želite izbrisati povezavo '%s'?"
 
 msgid "Delete from Right"
-msgstr ""
+msgstr "Izbriši z desne"
 
 msgid "Delete selected connection"
-msgstr ""
+msgstr "Izbriši izbrano povezavo"
 
 msgid "Delete selected files"
-msgstr ""
+msgstr "Izbriši izbrane datoteke"
 
 #: src/atbcmder/ui/options/page_hotlist.py:39
 msgid "Delete..."
 msgstr "Izbriši ..."
 
 msgid "DeleteFullFilesList"
-msgstr ""
+msgstr "DeleteFullFilesList"
 
 msgid "DeleteSelectedFilesList"
-msgstr ""
+msgstr "DeleteSelectedFilesList"
 
 msgid "Describe files to find..."
-msgstr ""
+msgstr "Opišite datoteke za iskanje ..."
 
 #: src/atbcmder/ui/main_window.py:3608
 #: src/atbcmder/ui/semantic_help_dialog.py:45
@@ -1484,58 +1484,58 @@ msgid "Description"
 msgstr "Opis"
 
 msgid "Deselect All"
-msgstr ""
+msgstr "Prekliči izbiro vseh"
 
 msgid "Deselect All Files"
-msgstr ""
+msgstr "Prekličite izbiro vseh datotek"
 
 msgid "Deselect All with Current Extension"
-msgstr ""
+msgstr "Počistite izbiro Vse s trenutno razširitvijo"
 
 msgid "Deselect All with Current Name"
-msgstr ""
+msgstr "Prekličite izbor vseh s trenutnim imenom"
 
 msgid "Deselect Everything"
-msgstr ""
+msgstr "Počisti izbor Vse"
 
 msgid "Deselect Group"
-msgstr ""
+msgstr "Prekliči izbiro skupine"
 
 msgid "Deselect Group (Wildcard)..."
-msgstr ""
+msgstr "Prekliči izbor skupine (nadomestni znak) ..."
 
 msgid "Deselect Group by Pattern"
-msgstr ""
+msgstr "Prekličite izbiro Združi po vzorcu"
 
 msgid "Deselect Matching Extension"
-msgstr ""
+msgstr "Prekličite izbor ujemajoče se razširitve"
 
 msgid "Deselect Pattern"
-msgstr ""
+msgstr "Prekliči izbiro vzorca"
 
 msgid "Deselect all"
-msgstr ""
+msgstr "Počisti vse"
 
 msgid "Deselected"
-msgstr ""
+msgstr "Preklican izbor"
 
 msgid "Details"
-msgstr ""
+msgstr "Podrobnosti"
 
 msgid "Detected system language: %s"
-msgstr ""
+msgstr "Zaznan jezik sistema: %s"
 
 msgid "Differ"
-msgstr ""
+msgstr "Razlikovati"
 
 msgid "Difference %d of %d"
 msgstr "Razlika %d od %d"
 
 msgid "Digits:"
-msgstr ""
+msgstr "Številke:"
 
 msgid "Dir/File Conflict"
-msgstr ""
+msgstr "Dir/Datoteka Konflikt"
 
 #: src/atbcmder/ui/quick_search_overlay.py:47
 #: src/atbcmder/ui/options/page_quicksearch.py:91
@@ -1557,31 +1557,31 @@ msgid "Directory Hotlist"
 msgstr "Seznam hitrih map"
 
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr ""
+msgstr "Imenik vročih seznamov (preurejanje z povleci in spusti)"
 
 msgid "Directory hotlist configuration"
-msgstr ""
+msgstr "Konfiguracija vročega seznama imenikov"
 
 msgid "DirectoryHotlist"
-msgstr ""
+msgstr "DirectoryHotlist"
 
 msgid "DirectoryHotlistAdd"
-msgstr ""
+msgstr "DirectoryHotlistAdd"
 
 msgid "DirectoryHotlistConfigure"
-msgstr ""
+msgstr "DirectoryHotlistConfigure"
 
 msgid "DirectoryHotlistExpandAll"
-msgstr ""
+msgstr "DirectoryHotlistExpandAll"
 
 msgid "DirectoryHotlistInsert"
-msgstr ""
+msgstr "DirectoryHotlistInsert"
 
 msgid "DirectoryHotlistRefresh"
-msgstr ""
+msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
-msgstr ""
+msgstr "DirectoryHotlistSortBy"
 
 msgid "Disable auto-refresh"
 msgstr "Onemogoči samodejno osveževanje"
@@ -2682,9 +2682,6 @@ msgstr "Naj bo terminal odprt"
 msgid "Keyboard Settings"
 msgstr "Nastavitve tipkovnice"
 
-msgid "Keyboard Shortcuts"
-msgstr "Bližnjice na tipkovnici"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Pomoč za bližnjice na tipkovnici"
 
@@ -3000,6 +2997,9 @@ msgstr "Spoji"
 msgid "Metadata"
 msgstr "Metapodatki"
 
+msgid "Middle Toolbar"
+msgstr "Srednja orodna vrstica"
+
 msgid "Min size:"
 msgstr "Najmanjša velikost:"
 
@@ -3271,6 +3271,9 @@ msgstr "Noben filter ni aktiven"
 msgid "No matching split parts found."
 msgstr "Ni ujemajočih se razdeljenih delov."
 
+msgid "No release notes found for version %s."
+msgstr "Za različico %s ni bilo mogoče najti opomb ob izdaji."
+
 msgid "No results found."
 msgstr "Ni rezultatov."
 
@@ -3324,6 +3327,9 @@ msgstr "Odpri arhiv"
 
 msgid "Open Checksum File"
 msgstr "Odprite datoteko s kontrolno vsoto"
+
+msgid "Open Configuration Directory"
+msgstr "Odprite imenik konfiguracije"
 
 msgid "Open Drive Selection"
 msgstr "Odprite izbiro pogona"
@@ -3964,6 +3970,9 @@ msgstr "Nadaljevanje ... Počakajte."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Uporabi obstoječi zavihek, ko je le mogoče"
+
+msgid "Reveal in Finder"
+msgstr "Razkrij v Finderju"
 
 msgid "Reverse Sort Order"
 msgstr "Obratni vrstni red"
@@ -5513,6 +5522,9 @@ msgstr "Uporabite regularne izraze (regex)"
 msgid "Use System Trash when deleting"
 msgstr "Pri brisanju uporabite System Trash"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Uporabi klasični razdelilnik (potreben je ponovni zagon)"
+
 msgid "Use configuration path"
 msgstr "Uporabi konfiguracijsko pot"
 
@@ -5549,8 +5561,8 @@ msgstr "Preverite algoritem:"
 msgid "Verify checksum"
 msgstr "Preverite kontrolno vsoto"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Različica: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Različica:"
 
 msgid "Video"
 msgstr "Video"
@@ -5666,6 +5678,9 @@ msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
 msgstr "Kaj bi rad počel?"
+
+msgid "What's New in ATBCmder"
+msgstr "Kaj je novega v ATBCmder"
 
 msgid "When &directory exists:"
 msgstr "Ko &imenik obstaja:"

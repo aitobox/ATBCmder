@@ -423,3 +423,23 @@ _ZH_CN_EXTRA5.update({
     "When application is in the background": "当应用程序在后台运行时",
     "For the following paths and their subdirectories:": "对于以下路径及其子目录："
 })
+
+_ZH_CN_EXTRA5.update({
+    "Confirm": "确认",
+    "Folder tabs": "文件夹标签页",
+    "Name already exists or invalid.": "名称已存在或无效。",
+    "New Tab": "新建标签页",
+    "New name:": "新名称：",
+    "No release notes found for version %s.": "未找到版本 %s 的发行说明。",
+    "No saved tab sets found.": "未找到已保存的标签页集。",
+    "Open Configuration Directory": "打开配置目录",
+    "Save Tabs to File": "将标签页保存到文件",
+    "Sort...": "排序...",
+    "Version:": "版本：",
+    "What's New in ATBCmder": "ATBCmder 更新内容",
+    "在 Finder 中打开此路径": "在 Finder 中打开此路径",
+})
+
+_ZH_CN_EXTRA5.update({
+    "Reveal in Finder": "在 Finder 中打开",
+})

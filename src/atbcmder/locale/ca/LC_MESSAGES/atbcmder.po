@@ -2656,9 +2656,6 @@ msgstr "Mantenir el terminal obert"
 msgid "Keyboard Settings"
 msgstr "Configuració del teclat"
 
-msgid "Keyboard Shortcuts"
-msgstr "Dreceres de teclat"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Ajuda de tecles de drecera"
 
@@ -2972,6 +2969,9 @@ msgstr "Fusionar"
 msgid "Metadata"
 msgstr "Metadades"
 
+msgid "Middle Toolbar"
+msgstr "Barra d'eines del mig"
+
 msgid "Min size:"
 msgstr "Mida mínima:"
 
@@ -3241,6 +3241,9 @@ msgstr "No hi ha cap filtre actiu"
 msgid "No matching split parts found."
 msgstr "No s'han trobat parts dividides coincidents."
 
+msgid "No release notes found for version %s."
+msgstr "No s'han trobat notes de llançament per a la versió %s."
+
 msgid "No results found."
 msgstr "No s'han trobat resultats."
 
@@ -3294,6 +3297,9 @@ msgstr "Arxiu obert"
 
 msgid "Open Checksum File"
 msgstr "Obriu el fitxer de suma de comprovació"
+
+msgid "Open Configuration Directory"
+msgstr "Obriu el Directori de configuració"
 
 msgid "Open Drive Selection"
 msgstr "Obriu Selecció de la unitat"
@@ -3927,6 +3933,9 @@ msgstr "S'està reprenent... Espereu."
 
 msgid "Reuse existing tab when possible"
 msgstr "Reutilitza la pestanya existent quan sigui possible"
+
+msgid "Reveal in Finder"
+msgstr "Revela al Finder"
 
 msgid "Reverse Sort Order"
 msgstr "Ordre d'ordenació inversa"
@@ -5469,6 +5478,9 @@ msgstr "Utilitza expressions regulars (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Utilitzeu la paperera del sistema quan suprimiu"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Utilitzeu el divisor clàssic (cal reiniciar)"
+
 msgid "Use configuration path"
 msgstr "Utilitzeu el camí de configuració"
 
@@ -5505,8 +5517,8 @@ msgstr "Verifica l'algoritme:"
 msgid "Verify checksum"
 msgstr "Verifiqueu la suma de comprovació"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Versió: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Versió:"
 
 msgid "Video"
 msgstr "Vídeo"
@@ -5621,6 +5633,9 @@ msgstr "VFS WebDAV"
 
 msgid "What would you like to do?"
 msgstr "Què t'agradaria fer?"
+
+msgid "What's New in ATBCmder"
+msgstr "Novetats a ATBCmder"
 
 msgid "When &directory exists:"
 msgstr "Quan &directori existeix:"

@@ -2681,9 +2681,6 @@ msgstr "Трымайце тэрмінал адкрытым"
 msgid "Keyboard Settings"
 msgstr "Налады клавіятуры"
 
-msgid "Keyboard Shortcuts"
-msgstr "Гарачыя клавішы"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Даведка па спалучэннях клавіш"
 
@@ -2999,6 +2996,9 @@ msgstr "Аб'яднаць"
 msgid "Metadata"
 msgstr "Метададзеныя"
 
+msgid "Middle Toolbar"
+msgstr "Сярэдняя панэль інструментаў"
+
 msgid "Min size:"
 msgstr "Мінімальны памер:"
 
@@ -3272,6 +3272,9 @@ msgstr "Няма актыўных фільтраў"
 msgid "No matching split parts found."
 msgstr "Адпаведныя часткі не знойдзены."
 
+msgid "No release notes found for version %s."
+msgstr "Нататкі да выпуску для версіі %s не знойдзены."
+
 msgid "No results found."
 msgstr "Вынікаў не знойдзена."
 
@@ -3325,6 +3328,9 @@ msgstr "Адкрыць архіў"
 
 msgid "Open Checksum File"
 msgstr "Адкрыйце файл кантрольнай сумы"
+
+msgid "Open Configuration Directory"
+msgstr "Адкрыйце каталог канфігурацыі"
 
 msgid "Open Drive Selection"
 msgstr "Адкрыйце выбар дыска"
@@ -3965,6 +3971,9 @@ msgstr "Аднаўленне... Калі ласка, пачакайце."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Выкарыстоўваць бягучыя ўкладкі па магчымасці"
+
+msgid "Reveal in Finder"
+msgstr "Паказаць у Finder"
 
 msgid "Reverse Sort Order"
 msgstr "Зваротны парадак сартавання"
@@ -5513,6 +5522,9 @@ msgstr "Выкарыстоўвайце рэгулярныя выразы (Regex)
 msgid "Use System Trash when deleting"
 msgstr "Пры выдаленні выкарыстоўвайце сістэмны сметнік"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Выкарыстоўваць класічны раздзяляльнік (патрабуецца перазапуск)"
+
 msgid "Use configuration path"
 msgstr "Выкарыстоўвайце шлях канфігурацыі"
 
@@ -5549,8 +5561,8 @@ msgstr "Праверце алгарытм:"
 msgid "Verify checksum"
 msgstr "Праверце кантрольную суму"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Версія: 1.0.0 (бэта)"
+msgid "Version:"
+msgstr "Версія:"
 
 msgid "Video"
 msgstr "Відэа"
@@ -5666,6 +5678,9 @@ msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
 msgstr "Чым бы ты хацеў займацца?"
+
+msgid "What's New in ATBCmder"
+msgstr "Што новага ў ATBCmder"
 
 msgid "When &directory exists:"
 msgstr "Калі &каталог існуе:"

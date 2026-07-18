@@ -2335,25 +2335,27 @@ msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
 msgstr ""
+"Formát používa vzory strftime Pythonu: %Y=rok, %m=mesiac, %d=deň"
+", %H=hodina, %M=minúta, %S=sekunda"
 
 msgid "Found %d item(s)..."
-msgstr ""
+msgstr "Našlo sa %d položiek..."
 
 #: src/atbcmder/ui/main_window.py:1020
 msgid "Full"
 msgstr "Plné"
 
 msgid "Full Path:"
-msgstr ""
+msgstr "Celá cesta:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Celá obrazovka"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "Pri otvorení úplne rozbaľte strom hotlistov"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "Nastavenia GUI"
 
 msgid "GUISettings"
 msgstr "Nastavenia GUI"
@@ -2684,9 +2686,6 @@ msgstr "Nechajte terminál otvorený"
 msgid "Keyboard Settings"
 msgstr "Nastavenia klávesnice"
 
-msgid "Keyboard Shortcuts"
-msgstr "Klávesové skratky"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Pomocník pre klávesové skratky"
 
@@ -3002,6 +3001,9 @@ msgstr "Zlúčiť"
 msgid "Metadata"
 msgstr "Metadáta"
 
+msgid "Middle Toolbar"
+msgstr "Stredný panel s nástrojmi"
+
 msgid "Min size:"
 msgstr "Minimálna veľkosť:"
 
@@ -3126,7 +3128,7 @@ msgid "Name"
 msgstr "Meno"
 
 msgid "Name already exists or invalid."
-msgstr ""
+msgstr "Názov už existuje alebo je neplatný."
 
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
@@ -3195,13 +3197,13 @@ msgid "New Search Clear Filters"
 msgstr "Nové vyhľadávanie Vymazať filtre"
 
 msgid "New Tab"
-msgstr ""
+msgstr "Nová karta"
 
 msgid "New files position:"
 msgstr "Nové umiestnenie súborov:"
 
 msgid "New name:"
-msgstr ""
+msgstr "Nový názov:"
 
 msgid "New tab"
 msgstr "Nová karta"
@@ -3277,11 +3279,14 @@ msgstr "Nie je aktívny žiadny filter"
 msgid "No matching split parts found."
 msgstr "Nenašli sa žiadne zodpovedajúce rozdelené diely."
 
+msgid "No release notes found for version %s."
+msgstr "Pre verziu %s sa nenašli žiadne poznámky k vydaniu."
+
 msgid "No results found."
 msgstr "Nenašli sa žiadne výsledky."
 
 msgid "No saved tab sets found."
-msgstr ""
+msgstr "Nenašli sa žiadne uložené skupiny kariet."
 
 msgid "No sorting"
 msgstr "Žiadne triedenie"
@@ -3330,6 +3335,9 @@ msgstr "Otvoriť archív"
 
 msgid "Open Checksum File"
 msgstr "Otvorte súbor kontrolného súčtu"
+
+msgid "Open Configuration Directory"
+msgstr "Otvorte konfiguračný adresár"
 
 msgid "Open Drive Selection"
 msgstr "Otvorte výber disku"
@@ -3621,7 +3629,7 @@ msgid "Plugins configuration"
 msgstr "Konfigurácia pluginov"
 
 msgid "Polling interval (seconds):"
-msgstr ""
+msgstr "Interval hlasovania (sekundy):"
 
 msgid "Port:"
 msgstr "Port:"
@@ -3829,7 +3837,7 @@ msgid "Refresh Without Clearing Selection"
 msgstr "Obnoviť bez vymazania výberu"
 
 msgid "Refresh file list"
-msgstr ""
+msgstr "Obnoviť zoznam súborov"
 
 msgid "Refresh network connections"
 msgstr "Obnovte sieťové pripojenia"
@@ -3973,6 +3981,9 @@ msgstr "Obnovuje sa... Čakajte prosím."
 msgid "Reuse existing tab when possible"
 msgstr "Znovu-použiť existujúce karty, ak je to možné"
 
+msgid "Reveal in Finder"
+msgstr "Odhaliť vo Finderi"
+
 msgid "Reverse Sort Order"
 msgstr "Obrátené poradie zoradenia"
 
@@ -4081,7 +4092,7 @@ msgid "Save Tabs"
 msgstr "Uložiť karty"
 
 msgid "Save Tabs to File"
-msgstr ""
+msgstr "Uložiť karty do súboru"
 
 msgid "Save and connect to this server"
 msgstr "Uložte a pripojte sa k tomuto serveru"
@@ -4095,7 +4106,7 @@ msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Uložiť aktuálne karty do nových obľúbených kariet"
 
 msgid "Save current window position, size and splitter proportions"
-msgstr ""
+msgstr "Uložte aktuálnu polohu okna, veľkosť a proporcie rozdeľovača"
 
 msgid "Save tab"
 msgstr "Uložiť kartu"
@@ -4925,7 +4936,7 @@ msgid "Sort descending"
 msgstr "Zoradiť zostupne"
 
 msgid "Sort..."
-msgstr ""
+msgstr "Zoradiť..."
 
 msgid "SortBy"
 msgstr "Zoradiť podľa"
@@ -5526,6 +5537,9 @@ msgstr "Používanie regulárnych výrazov (regex)"
 msgid "Use System Trash when deleting"
 msgstr "Pri odstraňovaní použite systémový kôš"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Použite klasický rozdeľovač (vyžaduje sa reštart)"
+
 msgid "Use configuration path"
 msgstr "Použite konfiguračnú cestu"
 
@@ -5562,8 +5576,8 @@ msgstr "Overiť algoritmus:"
 msgid "Verify checksum"
 msgstr "Overte kontrolný súčet"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Verzia: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Verzia:"
 
 msgid "Video"
 msgstr "Video"
@@ -5680,11 +5694,14 @@ msgstr "WebDAV VFS"
 msgid "What would you like to do?"
 msgstr "čo by ste chceli robiť?"
 
+msgid "What's New in ATBCmder"
+msgstr "Čo je nové v ATBCmder"
+
 msgid "When &directory exists:"
 msgstr "Keď &adresár existuje:"
 
 msgid "When application is in the background"
-msgstr ""
+msgstr "Keď je aplikácia na pozadí"
 
 msgid "When cannot set &property:"
 msgstr "Kedy nie je možné nastaviť &vlastnosť:"
@@ -5702,10 +5719,10 @@ msgid "When file exists:"
 msgstr "Keď súbor existuje:"
 
 msgid "When files are created, deleted or renamed"
-msgstr ""
+msgstr "Keď sú súbory vytvorené, odstránené alebo premenované"
 
 msgid "When size, date or attributes change"
-msgstr ""
+msgstr "Keď sa zmení veľkosť, dátum alebo atribúty"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

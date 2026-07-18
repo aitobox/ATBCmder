@@ -2692,9 +2692,6 @@ msgstr "Mantieni il terminale aperto"
 msgid "Keyboard Settings"
 msgstr "Impostazioni della tastiera"
 
-msgid "Keyboard Shortcuts"
-msgstr "Scorciatoie da tastiera"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Aiuto per le scorciatoie da tastiera"
 
@@ -3010,6 +3007,9 @@ msgstr "Unisci"
 msgid "Metadata"
 msgstr "Metadati"
 
+msgid "Middle Toolbar"
+msgstr "Barra degli strumenti centrale"
+
 msgid "Min size:"
 msgstr "Dimensione minima:"
 
@@ -3281,6 +3281,9 @@ msgstr "Nessun filtro è attivo"
 msgid "No matching split parts found."
 msgstr "Nessuna parte divisa corrispondente trovata."
 
+msgid "No release notes found for version %s."
+msgstr "Nessuna nota di rilascio trovata per la versione %s."
+
 msgid "No results found."
 msgstr "Nessun risultato trovato"
 
@@ -3334,6 +3337,9 @@ msgstr "Apri archivio"
 
 msgid "Open Checksum File"
 msgstr "Apri il file del checksum"
+
+msgid "Open Configuration Directory"
+msgstr "Apri la directory di configurazione"
 
 msgid "Open Drive Selection"
 msgstr "Apri Selezione unità"
@@ -3974,6 +3980,9 @@ msgstr "Ripresa in corso... Attendi."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Riutilizza la scheda esistente quando possibile"
+
+msgid "Reveal in Finder"
+msgstr "Rivela nel Finder"
 
 msgid "Reverse Sort Order"
 msgstr "Ordinamento inverso"
@@ -5532,6 +5541,9 @@ msgstr "Utilizza espressioni regolari (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Utilizza il Cestino di sistema durante l'eliminazione"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Utilizza lo splitter classico (riavvio richiesto)"
+
 msgid "Use configuration path"
 msgstr "Utilizza il percorso di configurazione"
 
@@ -5568,8 +5580,8 @@ msgstr "Verifica algoritmo:"
 msgid "Verify checksum"
 msgstr "Verifica il checksum"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Versione: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Versione:"
 
 msgid "Video"
 msgstr "Video"
@@ -5685,6 +5697,9 @@ msgstr "VFS WebDAV"
 
 msgid "What would you like to do?"
 msgstr "Cosa ti piacerebbe fare?"
+
+msgid "What's New in ATBCmder"
+msgstr "Novità in ATBCmder"
 
 msgid "When &directory exists:"
 msgstr "Quando &la directory esiste:"

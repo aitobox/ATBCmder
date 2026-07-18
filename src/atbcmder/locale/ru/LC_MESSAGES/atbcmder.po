@@ -2692,9 +2692,6 @@ msgstr "Держите терминал открытым"
 msgid "Keyboard Settings"
 msgstr "Настройки клавиатуры"
 
-msgid "Keyboard Shortcuts"
-msgstr "Сочетания клавиш"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Справка по сочетаниям клавиш"
 
@@ -3010,6 +3007,9 @@ msgstr "Объединить"
 msgid "Metadata"
 msgstr "Метаданные"
 
+msgid "Middle Toolbar"
+msgstr "Средняя панель инструментов"
+
 msgid "Min size:"
 msgstr "Минимальный размер:"
 
@@ -3281,6 +3281,9 @@ msgstr "Ни один фильтр не активен"
 msgid "No matching split parts found."
 msgstr "Подходящих разъёмных частей не найдено."
 
+msgid "No release notes found for version %s."
+msgstr "Примечания к выпуску для версии %s не найдены."
+
 msgid "No results found."
 msgstr "Результаты не найдены."
 
@@ -3334,6 +3337,9 @@ msgstr "Открыть архив"
 
 msgid "Open Checksum File"
 msgstr "Открыть файл контрольной суммы"
+
+msgid "Open Configuration Directory"
+msgstr "Открыть каталог конфигурации"
 
 msgid "Open Drive Selection"
 msgstr "Открыть выбор диска"
@@ -3976,6 +3982,9 @@ msgstr "Возобновление... Пожалуйста, подождите."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "По возможности использовать существующие вкладки"
+
+msgid "Reveal in Finder"
+msgstr "Показать в Finder"
 
 msgid "Reverse Sort Order"
 msgstr "Обратный порядок сортировки"
@@ -5527,6 +5536,9 @@ msgstr "Используйте регулярные выражения (регу
 msgid "Use System Trash when deleting"
 msgstr "Использовать системную корзину при удалении"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Использовать классический сплиттер (требуется перезагрузка)"
+
 msgid "Use configuration path"
 msgstr "Использовать путь конфигурации"
 
@@ -5563,8 +5575,8 @@ msgstr "Проверьте алгоритм:"
 msgid "Verify checksum"
 msgstr "Проверьте контрольную сумму"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Версия: 1.0.0 (Бета)"
+msgid "Version:"
+msgstr "Версия:"
 
 msgid "Video"
 msgstr "Видео"
@@ -5680,6 +5692,9 @@ msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
 msgstr "Что бы вы хотели сделать?"
+
+msgid "What's New in ATBCmder"
+msgstr "Что нового в ATBCmder"
 
 msgid "When &directory exists:"
 msgstr "Когда &directory существует:"

@@ -2684,9 +2684,6 @@ msgstr "Држите терминал отворен"
 msgid "Keyboard Settings"
 msgstr "Подешавања тастатуре"
 
-msgid "Keyboard Shortcuts"
-msgstr "Пречице на тастатури"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Помоћ за пречице на тастатури"
 
@@ -3002,6 +2999,9 @@ msgstr "Споји"
 msgid "Metadata"
 msgstr "Метаподаци"
 
+msgid "Middle Toolbar"
+msgstr "Средња трака са алаткама"
+
 msgid "Min size:"
 msgstr "Минимална величина:"
 
@@ -3273,6 +3273,9 @@ msgstr "Ниједан филтер није активан"
 msgid "No matching split parts found."
 msgstr "Нису пронађени одговарајући подељени делови."
 
+msgid "No release notes found for version %s."
+msgstr "Нису пронађене белешке о издању за верзију %с."
+
 msgid "No results found."
 msgstr "Нема пронађених резултата."
 
@@ -3326,6 +3329,9 @@ msgstr "Отворите архиву"
 
 msgid "Open Checksum File"
 msgstr "Отворите датотеку контролне суме"
+
+msgid "Open Configuration Directory"
+msgstr "Отворите директоријум конфигурације"
 
 msgid "Open Drive Selection"
 msgstr "Отворите избор диска"
@@ -3966,6 +3972,9 @@ msgstr "Наставак... Молимо сачекајте."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Поново употребљавај постојећи лист када је могуће"
+
+msgid "Reveal in Finder"
+msgstr "Откријте у Финдер-у"
 
 msgid "Reverse Sort Order"
 msgstr "Обрнути редослед сортирања"
@@ -5516,6 +5525,9 @@ msgstr "Користите регуларне изразе (Регек)"
 msgid "Use System Trash when deleting"
 msgstr "Користите системско смеће када бришете"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Користите класични разделник (потребно је поновно покретање)"
+
 msgid "Use configuration path"
 msgstr "Користите путању за конфигурацију"
 
@@ -5552,8 +5564,8 @@ msgstr "Провери алгоритам:"
 msgid "Verify checksum"
 msgstr "Проверите контролни збир"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Верзија: 1.0.0 (Бета)"
+msgid "Version:"
+msgstr "верзија:"
 
 msgid "Video"
 msgstr "Видео"
@@ -5669,6 +5681,9 @@ msgstr "ВебДАВ ВФС"
 
 msgid "What would you like to do?"
 msgstr "Шта би волео да радиш?"
+
+msgid "What's New in ATBCmder"
+msgstr "Шта је ново у АТБЦмдер-у"
 
 msgid "When &directory exists:"
 msgstr "Када &директоријум постоји:"

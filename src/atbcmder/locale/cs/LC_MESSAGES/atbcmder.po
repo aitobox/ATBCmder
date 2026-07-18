@@ -2681,9 +2681,6 @@ msgstr "Nechte terminál otevřený"
 msgid "Keyboard Settings"
 msgstr "Nastavení klávesnice"
 
-msgid "Keyboard Shortcuts"
-msgstr "Klávesové zkratky"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Nápověda ke klávesovým zkratkám"
 
@@ -2997,6 +2994,9 @@ msgstr "Sloučit"
 msgid "Metadata"
 msgstr "Metadata"
 
+msgid "Middle Toolbar"
+msgstr "Střední panel nástrojů"
+
 msgid "Min size:"
 msgstr "Minimální velikost:"
 
@@ -3270,6 +3270,9 @@ msgstr "Není aktivní žádný filtr"
 msgid "No matching split parts found."
 msgstr "Nebyly nalezeny žádné odpovídající rozdělené díly."
 
+msgid "No release notes found for version %s."
+msgstr "Pro verzi %s nebyly nalezeny žádné poznámky k vydání."
+
 msgid "No results found."
 msgstr "Nebyly nalezeny žádné výsledky."
 
@@ -3323,6 +3326,9 @@ msgstr "Otevřít archiv"
 
 msgid "Open Checksum File"
 msgstr "Otevřete soubor kontrolního součtu"
+
+msgid "Open Configuration Directory"
+msgstr "Otevřete konfigurační adresář"
 
 msgid "Open Drive Selection"
 msgstr "Otevřete Výběr disku"
@@ -3964,6 +3970,9 @@ msgstr "Obnovování... Čekejte prosím."
 msgid "Reuse existing tab when possible"
 msgstr "Znovu použít existující záložku, pokud je to možné"
 
+msgid "Reveal in Finder"
+msgstr "Odhalit ve Finderu"
+
 msgid "Reverse Sort Order"
 msgstr "Opačné pořadí řazení"
 
@@ -4604,46 +4613,46 @@ msgid "Show Horizontal Tabs"
 msgstr "Zobrazit vodorovné záložky"
 
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "Zobrazit panel nabídek"
 
 msgid "Show Message"
-msgstr ""
+msgstr "Zobrazit zprávu"
 
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "Zobrazit zprávu myši"
 
 msgid "Show Move Dialog"
-msgstr ""
+msgstr "Zobrazit dialog přesunutí"
 
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "Zobrazit dialogové okno Nová karta"
 
 msgid "Show Office"
-msgstr ""
+msgstr "Zobrazit kancelář"
 
 msgid "Show Operations Log"
-msgstr ""
+msgstr "Zobrazit protokol operací"
 
 msgid "Show Options Dialog"
-msgstr ""
+msgstr "Zobrazit dialogové okno Možnosti"
 
 msgid "Show Panel"
-msgstr ""
+msgstr "Zobrazit panel"
 
 msgid "Show Path"
-msgstr ""
+msgstr "Zobrazit cestu"
 
 msgid "Show Plugins"
-msgstr ""
+msgstr "Zobrazit pluginy"
 
 msgid "Show Progress Bar"
-msgstr ""
+msgstr "Zobrazit ukazatel průběhu"
 
 msgid "Show Quick Filter Bar"
-msgstr ""
+msgstr "Zobrazit panel rychlého filtru"
 
 msgid "Show Rename Dialog"
-msgstr ""
+msgstr "Zobrazit dialogové okno Přejmenovat"
 
 msgid "Show Shortcut Bar"
 msgstr "Zobrazit panel zástupců"
@@ -4916,7 +4925,7 @@ msgid "Sort descending"
 msgstr "Seřadit sestupně"
 
 msgid "Sort..."
-msgstr ""
+msgstr "Seřadit..."
 
 msgid "SortBy"
 msgstr "Řadit podle"
@@ -5514,6 +5523,9 @@ msgstr "Použít regulární výrazy (regex)"
 msgid "Use System Trash when deleting"
 msgstr "Při mazání použijte systémový koš"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Použijte klasický rozdělovač (vyžaduje restart)"
+
 msgid "Use configuration path"
 msgstr "Použít konfigurační cestu"
 
@@ -5550,8 +5562,8 @@ msgstr "Ověřit algoritmus:"
 msgid "Verify checksum"
 msgstr "Ověřte kontrolní součet"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Verze: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Verze:"
 
 msgid "Video"
 msgstr "Video"
@@ -5668,11 +5680,14 @@ msgstr "WebDAV VFS"
 msgid "What would you like to do?"
 msgstr "co bys chtěl dělat?"
 
+msgid "What's New in ATBCmder"
+msgstr "Co je nového v ATBCmder"
+
 msgid "When &directory exists:"
 msgstr "Když &adresář existuje:"
 
 msgid "When application is in the background"
-msgstr ""
+msgstr "Když je aplikace na pozadí"
 
 msgid "When cannot set &property:"
 msgstr "Kdy nelze nastavit &vlastnost:"
@@ -5690,10 +5705,10 @@ msgid "When file exists:"
 msgstr "Když soubor existuje:"
 
 msgid "When files are created, deleted or renamed"
-msgstr ""
+msgstr "Při vytváření, odstraňování nebo přejmenování souborů"
 
 msgid "When size, date or attributes change"
-msgstr ""
+msgstr "Když se změní velikost, datum nebo atributy"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

@@ -1615,7 +1615,7 @@ class MainWindow(QMainWindow):
 
             if sys.platform == "darwin":
                 menu.addSeparator()
-                act_reveal = QAction(tr("在 Finder 中打开此路径"), self)
+                act_reveal = QAction(tr("Reveal in Finder"), self)
                 act_reveal.triggered.connect(
                     lambda checked=False, paths=selected_paths: self._reveal_in_finder(paths)
                 )

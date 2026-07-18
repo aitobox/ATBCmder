@@ -2049,19 +2049,19 @@ msgid "File Operations Configuration"
 msgstr "Конфигурација операција датотека"
 
 msgid "File Ops"
-msgstr ""
+msgstr "Филе Опс"
 
 msgid "File Panel"
-msgstr ""
+msgstr "Филе Панел"
 
 msgid "File Properties"
-msgstr ""
+msgstr "Филе Пропертиес"
 
 msgid "File Properties / Attributes"
 msgstr "Svojstva datoteke / Atributi"
 
 msgid "File Save"
-msgstr ""
+msgstr "Филе Саве"
 
 msgid "File Views"
 msgstr "Филе Виевс"
@@ -2253,41 +2253,41 @@ msgid "Focus Command Line"
 msgstr "Фокус командна линија"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "Фокус Трее Виев"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "Фокусирајте командну линију"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "Фокусирајте се на најсигурнију ставку"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "Фокусирајте се на најбезбедније"
 
 msgid "Folder"
-msgstr ""
+msgstr "Фолдер"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "Kartice datoteka"
 
 msgid "Folder sort mode:"
-msgstr ""
+msgstr "Режим сортирања фолдера:"
 
 msgid "Folder tabs"
-msgstr ""
+msgstr "Картице фасцикле"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Прво фасцикле"
 
 msgid "Follow links"
-msgstr ""
+msgstr "Пратите везе"
 
 msgid "Follow links (tri-state)"
-msgstr ""
+msgstr "Пратите везе (три државе)"
 
 msgid "Font size:"
-msgstr ""
+msgstr "Величина фонта:"
 
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
@@ -2299,37 +2299,39 @@ msgid "Fonts"
 msgstr "Slovni likovi"
 
 msgid "Fonts configuration"
-msgstr ""
+msgstr "Конфигурација фонтова"
 
 msgid "For the following paths and their subdirectories:"
-msgstr ""
+msgstr "За следеће путање и њихове поддиректорије:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
 msgstr ""
+"Формат користи Питхон стрфтиме обрасце: %И=година, %м=месец, %д="
+"дан, %Х=сат, %М=минута, %С=секунда"
 
 msgid "Found %d item(s)..."
-msgstr ""
+msgstr "Пронађен %д артикала(е)..."
 
 #: src/atbcmder/ui/main_window.py:1020
 msgid "Full"
 msgstr "Potpuno"
 
 msgid "Full Path:"
-msgstr ""
+msgstr "Пуна путања:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Фуллсцреен"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "Потпуно проширите стабло хотлист на отвореном"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "ГУИ подешавања"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "ГУИСеттингс"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2344,100 +2346,100 @@ msgid "General"
 msgstr "Opšte"
 
 msgid "General Layout"
-msgstr ""
+msgstr "Генерал Лаиоут"
 
 msgid "General Plugin Settings"
-msgstr ""
+msgstr "Општа подешавања додатака"
 
 msgid "Go To File"
-msgstr ""
+msgstr "Иди на датотеку"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Иди горе за један директориј"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "Идите на прву ставку"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "Идите на Хоме Дирецтори"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "Иди на последњу ставку"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "Идите на Следећи диск"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "Идите на следеће поље"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "Идите на следећу датотеку"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "Идите на следећу ставку"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "Идите на следећу изабрану ставку"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "Идите на следећу картицу"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "Иди на следећу картицу (Цтрл)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "Идите на родитељски именик"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "Идите на претходни диск"
 
 msgid "Go to Previous Field"
-msgstr ""
+msgstr "Идите на претходно поље"
 
 msgid "Go to Previous File"
-msgstr ""
+msgstr "Идите на претходну датотеку"
 
 msgid "Go to Previous Item"
-msgstr ""
+msgstr "Иди на претходну ставку"
 
 msgid "Go to Previous Tab"
-msgstr ""
+msgstr "Идите на претходну картицу"
 
 msgid "Go to Previous Tab (Ctrl)"
-msgstr ""
+msgstr "Иди на претходну картицу (Цтрл)"
 
 msgid "Go to Root Directory"
-msgstr ""
+msgstr "Идите у Роот Дирецтори"
 
 msgid "Go to first file"
-msgstr ""
+msgstr "Иди на прву датотеку"
 
 msgid "Go to home directory"
-msgstr ""
+msgstr "Идите у почетни директоријум"
 
 msgid "Go to last file"
-msgstr ""
+msgstr "Иди на последњу датотеку"
 
 msgid "Go to next drive"
-msgstr ""
+msgstr "Иди на следећу вожњу"
 
 msgid "Go to next file"
-msgstr ""
+msgstr "Иди на следећу датотеку"
 
 msgid "Go to parent directory"
-msgstr ""
+msgstr "Идите на родитељски директоријум"
 
 msgid "Go to previous drive"
-msgstr ""
+msgstr "Иди на претходни погон"
 
 msgid "Go to previous file"
-msgstr ""
+msgstr "Иди на претходну датотеку"
 
 msgid "Go to root directory"
-msgstr ""
+msgstr "Идите у основни директоријум"
 
 msgid "GotoNextFile"
-msgstr ""
+msgstr "ГотоНектФиле"
 
 msgid "GotoPrevFile"
 msgstr "ГотоПревФиле"
@@ -2655,9 +2657,6 @@ msgstr "Држите терминал отворен"
 
 msgid "Keyboard Settings"
 msgstr "Подешавања тастатуре"
-
-msgid "Keyboard Shortcuts"
-msgstr "Prečice na tastaturi"
 
 msgid "Keyboard Shortcuts Help"
 msgstr "Помоћ за пречице на тастатури"
@@ -2972,6 +2971,9 @@ msgstr "Споји"
 msgid "Metadata"
 msgstr "Метаподаци"
 
+msgid "Middle Toolbar"
+msgstr "Средња трака са алаткама"
+
 msgid "Min size:"
 msgstr "Минимална величина:"
 
@@ -3094,7 +3096,7 @@ msgid "Name"
 msgstr "Ime"
 
 msgid "Name already exists or invalid."
-msgstr ""
+msgstr "Име већ постоји или је неважеће."
 
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
@@ -3159,13 +3161,13 @@ msgid "New Search Clear Filters"
 msgstr "Нова претрага Обриши филтере"
 
 msgid "New Tab"
-msgstr ""
+msgstr "Нова картица"
 
 msgid "New files position:"
 msgstr "Позиција нове датотеке:"
 
 msgid "New name:"
-msgstr ""
+msgstr "Ново име:"
 
 msgid "New tab"
 msgstr "Нова картица"
@@ -3239,11 +3241,14 @@ msgstr "Ниједан филтер није активан"
 msgid "No matching split parts found."
 msgstr "Нису пронађени одговарајући подељени делови."
 
+msgid "No release notes found for version %s."
+msgstr "Нису пронађене белешке о издању за верзију %с."
+
 msgid "No results found."
 msgstr "Нема пронађених резултата."
 
 msgid "No saved tab sets found."
-msgstr ""
+msgstr "Није пронађен ниједан сачувани скуп картица."
 
 msgid "No sorting"
 msgstr "Нема сортирања"
@@ -3292,6 +3297,9 @@ msgstr "Отворите архиву"
 
 msgid "Open Checksum File"
 msgstr "Отворите датотеку контролне суме"
+
+msgid "Open Configuration Directory"
+msgstr "Отворите директоријум конфигурације"
 
 msgid "Open Drive Selection"
 msgstr "Отворите избор диска"
@@ -3580,7 +3588,7 @@ msgid "Plugins configuration"
 msgstr "Конфигурација додатака"
 
 msgid "Polling interval (seconds):"
-msgstr ""
+msgstr "Интервал анкетирања (секунде):"
 
 msgid "Port:"
 msgstr "Порт:"
@@ -3786,7 +3794,7 @@ msgid "Refresh Without Clearing Selection"
 msgstr "Освежи без брисања избора"
 
 msgid "Refresh file list"
-msgstr ""
+msgstr "Освежите листу датотека"
 
 msgid "Refresh network connections"
 msgstr "Освежите мрежне везе"
@@ -3927,6 +3935,9 @@ msgstr "Наставак... Молимо сачекајте."
 msgid "Reuse existing tab when possible"
 msgstr "Поново користите постојећу картицу када је то могуће"
 
+msgid "Reveal in Finder"
+msgstr "Откријте у Финдер-у"
+
 msgid "Reverse Sort Order"
 msgstr "Обрнути редослед сортирања"
 
@@ -4032,7 +4043,7 @@ msgid "Save Tabs"
 msgstr "Sačuvaj kartice"
 
 msgid "Save Tabs to File"
-msgstr ""
+msgstr "Сачувај картице у датотеку"
 
 msgid "Save and connect to this server"
 msgstr "Сачувајте и повежите се на овај сервер"
@@ -4045,6 +4056,8 @@ msgstr "Сачувајте тренутне картице у нове омиљ�
 
 msgid "Save current window position, size and splitter proportions"
 msgstr ""
+"Сачувајте тренутну позицију прозора, величину и пропорције разде"
+"лника"
 
 msgid "Save tab"
 msgstr "Сачувај картицу"
@@ -4867,7 +4880,7 @@ msgid "Sort descending"
 msgstr "Сортирај опадајуће"
 
 msgid "Sort..."
-msgstr ""
+msgstr "сортирај..."
 
 msgid "SortBy"
 msgstr "СортБи"
@@ -5461,6 +5474,9 @@ msgstr "Користите регуларне изразе (Регек)"
 msgid "Use System Trash when deleting"
 msgstr "Користите системско смеће када бришете"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Користите класични разделник (потребно је поновно покретање)"
+
 msgid "Use configuration path"
 msgstr "Користите путању за конфигурацију"
 
@@ -5497,8 +5513,8 @@ msgstr "Провери алгоритам:"
 msgid "Verify checksum"
 msgstr "Проверите контролни збир"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Верзија: 1.0.0 (Бета)"
+msgid "Version:"
+msgstr "верзија:"
 
 msgid "Video"
 msgstr "Видео"
@@ -5614,11 +5630,14 @@ msgstr "WebDAV VFS"
 msgid "What would you like to do?"
 msgstr "Шта би волео да радиш?"
 
+msgid "What's New in ATBCmder"
+msgstr "Шта је ново у АТБЦмдер-у"
+
 msgid "When &directory exists:"
 msgstr "Када &директоријум постоји:"
 
 msgid "When application is in the background"
-msgstr ""
+msgstr "Када је апликација у позадини"
 
 msgid "When cannot set &property:"
 msgstr "Када се не може подесити &својство:"
@@ -5636,10 +5655,10 @@ msgid "When file exists:"
 msgstr "Када датотека постоји:"
 
 msgid "When files are created, deleted or renamed"
-msgstr ""
+msgstr "Када се датотеке креирају, бришу или преименују"
 
 msgid "When size, date or attributes change"
-msgstr ""
+msgstr "Када се величина, датум или атрибути промене"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

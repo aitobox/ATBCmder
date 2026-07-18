@@ -2681,9 +2681,6 @@ msgstr "Hold terminalen åben"
 msgid "Keyboard Settings"
 msgstr "Tastaturindstillinger"
 
-msgid "Keyboard Shortcuts"
-msgstr "Tastaturgenveje"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Hjælp til tastaturgenveje"
 
@@ -2996,6 +2993,9 @@ msgstr "Flet sammen"
 msgid "Metadata"
 msgstr "Metadata"
 
+msgid "Middle Toolbar"
+msgstr "Midterste værktøjslinje"
+
 msgid "Min size:"
 msgstr "Min størrelse:"
 
@@ -3267,6 +3267,9 @@ msgstr "Intet filter er aktivt"
 msgid "No matching split parts found."
 msgstr "Ingen matchende opdelte dele fundet."
 
+msgid "No release notes found for version %s."
+msgstr "Ingen udgivelsesbemærkninger fundet for version %s."
+
 msgid "No results found."
 msgstr "Ingen resultater fundet."
 
@@ -3320,6 +3323,9 @@ msgstr "Åbn Arkiv"
 
 msgid "Open Checksum File"
 msgstr "Åbn Checksum-fil"
+
+msgid "Open Configuration Directory"
+msgstr "Åbn Configuration Directory"
 
 msgid "Open Drive Selection"
 msgstr "Åbn Drevvalg"
@@ -3960,6 +3966,9 @@ msgstr "Genoptager... Vent venligst."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "&Genbrug eksisterende faneblad, hvis muligt"
+
+msgid "Reveal in Finder"
+msgstr "Afsløre i Finder"
 
 msgid "Reverse Sort Order"
 msgstr "Omvendt sorteringsrækkefølge"
@@ -5506,6 +5515,9 @@ msgstr "Brug regulære udtryk (regex)"
 msgid "Use System Trash when deleting"
 msgstr "Brug System Trash, når du sletter"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Brug klassisk splitter (genstart påkrævet)"
+
 msgid "Use configuration path"
 msgstr "Brug konfigurationssti"
 
@@ -5542,8 +5554,8 @@ msgstr "Bekræft algoritme:"
 msgid "Verify checksum"
 msgstr "Bekræft kontrolsum"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Version: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Version:"
 
 msgid "Video"
 msgstr "Video"
@@ -5659,6 +5671,9 @@ msgstr "WebDAV-VFS"
 
 msgid "What would you like to do?"
 msgstr "Hvad vil du gerne lave?"
+
+msgid "What's New in ATBCmder"
+msgstr "Hvad er nyt i ATBCmder"
 
 msgid "When &directory exists:"
 msgstr "Når &katalog eksisterer:"

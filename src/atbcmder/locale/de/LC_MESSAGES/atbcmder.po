@@ -422,7 +422,7 @@ msgid "Audio Player"
 msgstr "Audio-Player"
 
 msgid "Auto refresh"
-msgstr ""
+msgstr "Automatische Aktualisierung"
 
 msgid "Auto-copy selection"
 msgstr "Auswahl für automatisches Kopieren"
@@ -755,7 +755,7 @@ msgid "Close Other Tabs"
 msgstr "Andere Tabs schließen"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Tab schließen"
 
 msgid "Close Window"
 msgstr "Fenster schließen"
@@ -1044,7 +1044,7 @@ msgid "Configure..."
 msgstr "Konfigurieren..."
 
 msgid "Confirm"
-msgstr ""
+msgstr "Bestätigen"
 
 msgid "Confirm Delete"
 msgstr "Bestätigen Sie Löschen"
@@ -1593,7 +1593,7 @@ msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
 
 msgid "Disable auto-refresh"
-msgstr ""
+msgstr "Deaktivieren Sie die automatische Aktualisierung"
 
 msgid "Disconnect"
 msgstr "Trennen"
@@ -2167,49 +2167,49 @@ msgid "Filter & Verification"
 msgstr "Filtern und Verifizieren"
 
 msgid "Filter Files by Date"
-msgstr ""
+msgstr "Dateien nach Datum filtern"
 
 msgid "Filter Files by Extension"
-msgstr ""
+msgstr "Filtern Sie Dateien nach Erweiterung"
 
 msgid "Filter Files by Name"
-msgstr ""
+msgstr "Filtern Sie Dateien nach Namen"
 
 msgid "Filter Files by Pattern"
-msgstr ""
+msgstr "Filtern Sie Dateien nach Muster"
 
 msgid "Filter cleared"
-msgstr ""
+msgstr "Filter gelöscht"
 
 msgid "Filter commands..."
 msgstr "Befehle filtern..."
 
 msgid "Filter icons by name…"
-msgstr ""
+msgstr "Symbole nach Namen filtern…"
 
 msgid "FilterByDate"
-msgstr ""
+msgstr "FilterByDate"
 
 msgid "FilterByExt"
-msgstr ""
+msgstr "FilterByExt"
 
 msgid "FilterByName"
-msgstr ""
+msgstr "FilterByName"
 
 msgid "FilterByPattern"
-msgstr ""
+msgstr "FilterByPattern"
 
 msgid "FilterClear"
-msgstr ""
+msgstr "FilterClear"
 
 msgid "Find"
-msgstr ""
+msgstr "Finden"
 
 msgid "Find & Replace"
-msgstr ""
+msgstr "Suchen und Ersetzen"
 
 msgid "Find Duplicate Files"
-msgstr ""
+msgstr "Suchen Sie nach doppelten Dateien"
 
 #: src/atbcmder/ui/search_dlg.py:120
 #: src/atbcmder/ui/search_dlg.py:321
@@ -2226,103 +2226,105 @@ msgid "Find Next"
 msgstr "Nächstes suchen"
 
 msgid "Find Prev"
-msgstr ""
+msgstr "Finden Sie Vorheriges"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Vorheriges suchen"
 
 msgid "Find text inside files..."
-msgstr ""
+msgstr "Text in Dateien finden..."
 
 msgid "Find text..."
-msgstr ""
+msgstr "Text finden..."
 
 msgid "Find word at cursor"
-msgstr ""
+msgstr "Wort am Cursor finden"
 
 msgid "Find:"
-msgstr ""
+msgstr "Finden:"
 
 msgid "FindDupes"
-msgstr ""
+msgstr "FindDupes"
 
 msgid "First"
-msgstr ""
+msgstr "Erstens"
 
 msgid "First Difference"
-msgstr ""
+msgstr "Erster Unterschied"
 
 msgid "First letter uppercase"
-msgstr ""
+msgstr "Anfangsbuchstabe großgeschrieben"
 
 msgid "First split file must end with .001 extension."
-msgstr ""
+msgstr "Die erste geteilte Datei muss mit der Erweiterung .001 enden."
 
 msgid "Fit"
 msgstr "Einpassen"
 
 msgid "Fit height"
-msgstr ""
+msgstr "Passhöhe"
 
 msgid "Fit width"
-msgstr ""
+msgstr "Breite anpassen"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Behoben"
 
 msgid "Flat View Selection"
-msgstr ""
+msgstr "Auswahl der flachen Ansicht"
 
 msgid "Flat buttons"
-msgstr ""
+msgstr "Flache Knöpfe"
 
 msgid "Flat view"
-msgstr ""
+msgstr "Flache Ansicht"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
+"Flache Ansicht bei %d Dateien abgeschnitten – Bereich einschränk"
+"en oder Soft_Cap in den Einstellungen erhöhen"
 
 msgid "Focus Command Line"
-msgstr ""
+msgstr "Focus-Befehlszeile"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "Fokusbaumansicht"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "Focus-Befehlszeile"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "Konzentrieren Sie sich auf den sichersten Artikel"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "Konzentrieren Sie sich auf das Sicherste"
 
 msgid "Folder"
-msgstr ""
+msgstr "Ordner"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "Tabs"
 
 msgid "Folder sort mode:"
-msgstr ""
+msgstr "Ordnersortiermodus:"
 
 msgid "Folder tabs"
-msgstr ""
+msgstr "Ordnerregisterkarten"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Ordner zuerst"
 
 msgid "Follow links"
-msgstr ""
+msgstr "Folgen Sie den Links"
 
 msgid "Follow links (tri-state)"
-msgstr ""
+msgstr "Folgen Sie den Links (Tri-State)"
 
 msgid "Font size:"
-msgstr ""
+msgstr "Schriftgröße:"
 
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
@@ -2334,37 +2336,39 @@ msgid "Fonts"
 msgstr "Schriftarten"
 
 msgid "Fonts configuration"
-msgstr ""
+msgstr "Schriftartenkonfiguration"
 
 msgid "For the following paths and their subdirectories:"
-msgstr ""
+msgstr "Für die folgenden Pfade und deren Unterverzeichnisse:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
 msgstr ""
+"Das Format verwendet Python-Strftime-Muster: %Y=Jahr, %m=Monat, "
+"%d=Tag, %H=Stunde, %M=Minute, %S=Sekunde"
 
 msgid "Found %d item(s)..."
-msgstr ""
+msgstr "%d Artikel gefunden..."
 
 #: src/atbcmder/ui/main_window.py:1020
 msgid "Full"
 msgstr "Ausführlich"
 
 msgid "Full Path:"
-msgstr ""
+msgstr "Vollständiger Pfad:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Vollbild"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "Erweitern Sie den Hotlist-Baum beim Öffnen vollständig"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "GUI-Einstellungen"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "GUISettings"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2379,103 +2383,103 @@ msgid "General"
 msgstr "Allgemein"
 
 msgid "General Layout"
-msgstr ""
+msgstr "Allgemeines Layout"
 
 msgid "General Plugin Settings"
-msgstr ""
+msgstr "Allgemeine Plugin-Einstellungen"
 
 msgid "Go To File"
-msgstr ""
+msgstr "Gehen Sie zu Datei"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Gehen Sie ein Verzeichnis nach oben"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "Gehen Sie zum ersten Element"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "Gehen Sie zum Home-Verzeichnis"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "Gehen Sie zum letzten Element"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "Gehen Sie zum nächsten Laufwerk"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "Gehen Sie zum nächsten Feld"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "Gehen Sie zur nächsten Datei"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "Gehen Sie zum nächsten Element"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "Gehen Sie zum nächsten ausgewählten Element"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "Gehen Sie zur nächsten Registerkarte"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "Zur nächsten Registerkarte gehen (Strg)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "Gehen Sie zum übergeordneten Verzeichnis"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "Gehen Sie zum vorherigen Laufwerk"
 
 msgid "Go to Previous Field"
-msgstr ""
+msgstr "Gehen Sie zum vorherigen Feld"
 
 msgid "Go to Previous File"
-msgstr ""
+msgstr "Gehen Sie zur vorherigen Datei"
 
 msgid "Go to Previous Item"
-msgstr ""
+msgstr "Gehen Sie zum vorherigen Element"
 
 msgid "Go to Previous Tab"
-msgstr ""
+msgstr "Gehen Sie zur vorherigen Registerkarte"
 
 msgid "Go to Previous Tab (Ctrl)"
-msgstr ""
+msgstr "Zur vorherigen Registerkarte gehen (Strg)"
 
 msgid "Go to Root Directory"
-msgstr ""
+msgstr "Gehen Sie zum Stammverzeichnis"
 
 msgid "Go to first file"
-msgstr ""
+msgstr "Gehen Sie zur ersten Datei"
 
 msgid "Go to home directory"
-msgstr ""
+msgstr "Gehen Sie zum Home-Verzeichnis"
 
 msgid "Go to last file"
-msgstr ""
+msgstr "Gehen Sie zur letzten Datei"
 
 msgid "Go to next drive"
-msgstr ""
+msgstr "Gehen Sie zur nächsten Fahrt"
 
 msgid "Go to next file"
-msgstr ""
+msgstr "Gehen Sie zur nächsten Datei"
 
 msgid "Go to parent directory"
-msgstr ""
+msgstr "Gehen Sie zum übergeordneten Verzeichnis"
 
 msgid "Go to previous drive"
-msgstr ""
+msgstr "Gehen Sie zum vorherigen Laufwerk"
 
 msgid "Go to previous file"
-msgstr ""
+msgstr "Gehen Sie zur vorherigen Datei"
 
 msgid "Go to root directory"
-msgstr ""
+msgstr "Gehen Sie zum Stammverzeichnis"
 
 msgid "GotoNextFile"
-msgstr ""
+msgstr "Gehe zur nächsten Datei"
 
 msgid "GotoPrevFile"
-msgstr ""
+msgstr "GehezuVorherigeDatei"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2484,34 +2488,34 @@ msgid "Group"
 msgstr "Gruppe"
 
 msgid "GroupRename"
-msgstr ""
+msgstr "Gruppe umbenennen"
 
 msgid "Grouping applied"
-msgstr ""
+msgstr "Gruppierung angewendet"
 
 msgid "Grouping cleared"
-msgstr ""
+msgstr "Gruppierung gelöscht"
 
 msgid "Hard Link"
-msgstr ""
+msgstr "Harter Link"
 
 msgid "Hash Algorithm:"
-msgstr ""
+msgstr "Hash-Algorithmus:"
 
 msgid "Hashing cancelled."
-msgstr ""
+msgstr "Hashing abgebrochen."
 
 msgid "Hashing completed."
-msgstr ""
+msgstr "Hashing abgeschlossen."
 
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Hashing: %s"
 
 msgid "Help"
-msgstr ""
+msgstr "Hilfe"
 
 msgid "Help Contents"
-msgstr ""
+msgstr "Hilfeinhalte"
 
 msgid "Help Index"
 msgstr "Hilfeindex"
@@ -2693,9 +2697,6 @@ msgstr "Halten Sie das Terminal geöffnet"
 
 msgid "Keyboard Settings"
 msgstr "Tastatureinstellungen"
-
-msgid "Keyboard Shortcuts"
-msgstr "Tastaturkürzel"
 
 msgid "Keyboard Shortcuts Help"
 msgstr "Hilfe zu Tastaturkürzeln"
@@ -3012,6 +3013,9 @@ msgstr "Zusammenführen"
 msgid "Metadata"
 msgstr "Metadaten"
 
+msgid "Middle Toolbar"
+msgstr "Mittlere Symbolleiste"
+
 msgid "Min size:"
 msgstr "Mindestgröße:"
 
@@ -3287,6 +3291,9 @@ msgstr "Es ist kein Filter aktiv"
 msgid "No matching split parts found."
 msgstr "Keine passenden geteilten Teile gefunden."
 
+msgid "No release notes found for version %s."
+msgstr "Für Version %s wurden keine Versionshinweise gefunden."
+
 msgid "No results found."
 msgstr "Keine Ergebnisse gefunden."
 
@@ -3340,6 +3347,9 @@ msgstr "Archiv öffnen"
 
 msgid "Open Checksum File"
 msgstr "Öffnen Sie die Prüfsummendatei"
+
+msgid "Open Configuration Directory"
+msgstr "Öffnen Sie das Konfigurationsverzeichnis"
 
 msgid "Open Drive Selection"
 msgstr "Öffnen Sie die Laufwerksauswahl"
@@ -3982,6 +3992,9 @@ msgstr "Fortsetzung... Bitte warten."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Bestehenden Tab wiederverwenden, wenn möglich"
+
+msgid "Reveal in Finder"
+msgstr "Im Finder anzeigen"
 
 msgid "Reverse Sort Order"
 msgstr "Sortierreihenfolge umkehren"
@@ -5539,6 +5552,9 @@ msgstr "Verwenden Sie reguläre Ausdrücke (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Verwenden Sie beim Löschen den Systempapierkorb"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Klassischen Splitter verwenden (Neustart erforderlich)"
+
 msgid "Use configuration path"
 msgstr "Konfigurationspfad verwenden"
 
@@ -5575,8 +5591,8 @@ msgstr "Algorithmus überprüfen:"
 msgid "Verify checksum"
 msgstr "Prüfsumme überprüfen"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Version: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Version:"
 
 msgid "Video"
 msgstr "Video"
@@ -5692,6 +5708,9 @@ msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
 msgstr "Was möchten Sie tun?"
+
+msgid "What's New in ATBCmder"
+msgstr "Was ist neu in ATBCmder?"
 
 msgid "When &directory exists:"
 msgstr "Wenn &directory vorhanden ist:"

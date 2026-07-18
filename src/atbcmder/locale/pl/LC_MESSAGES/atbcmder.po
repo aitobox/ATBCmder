@@ -417,7 +417,7 @@ msgid "Audio Player"
 msgstr "Odtwarzacz audio"
 
 msgid "Auto refresh"
-msgstr ""
+msgstr "Automatyczne odświeżanie"
 
 msgid "Auto-copy selection"
 msgstr "Wybór automatycznego kopiowania"
@@ -750,7 +750,7 @@ msgid "Close Other Tabs"
 msgstr "Zamknij inne karty"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Zamknij kartę"
 
 msgid "Close Window"
 msgstr "Zamknij okno"
@@ -1037,7 +1037,7 @@ msgid "Configure..."
 msgstr "Skonfiguruj..."
 
 msgid "Confirm"
-msgstr ""
+msgstr "Potwierdź"
 
 msgid "Confirm Delete"
 msgstr "Potwierdź usunięcie"
@@ -1586,7 +1586,7 @@ msgid "DirectoryHotlistSortBy"
 msgstr "KatalogHotlistSortuj według"
 
 msgid "Disable auto-refresh"
-msgstr ""
+msgstr "Wyłącz automatyczne odświeżanie"
 
 msgid "Disconnect"
 msgstr "Rozłącz"
@@ -2300,7 +2300,7 @@ msgid "Folder sort mode:"
 msgstr "Tryb sortowania folderów:"
 
 msgid "Folder tabs"
-msgstr ""
+msgstr "Zakładki folderów"
 
 msgid "Folders first"
 msgstr "Najpierw foldery"
@@ -2327,7 +2327,7 @@ msgid "Fonts configuration"
 msgstr "Konfiguracja czcionek"
 
 msgid "For the following paths and their subdirectories:"
-msgstr ""
+msgstr "Dla następujących ścieżek i ich podkatalogów:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -2684,9 +2684,6 @@ msgstr "Pozostaw terminal otwarty"
 msgid "Keyboard Settings"
 msgstr "Ustawienia klawiatury"
 
-msgid "Keyboard Shortcuts"
-msgstr "Skróty klawiszowe"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Pomoc dotycząca skrótów klawiaturowych"
 
@@ -3000,6 +2997,9 @@ msgstr "Scal"
 msgid "Metadata"
 msgstr "Metadane"
 
+msgid "Middle Toolbar"
+msgstr "Środkowy pasek narzędzi"
+
 msgid "Min size:"
 msgstr "Minimalny rozmiar:"
 
@@ -3122,7 +3122,7 @@ msgid "Name"
 msgstr "Nazwa"
 
 msgid "Name already exists or invalid."
-msgstr ""
+msgstr "Nazwa już istnieje lub jest nieprawidłowa."
 
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
@@ -3191,13 +3191,13 @@ msgid "New Search Clear Filters"
 msgstr "Nowe wyszukiwanie Wyczyść filtry"
 
 msgid "New Tab"
-msgstr ""
+msgstr "Nowa karta"
 
 msgid "New files position:"
 msgstr "Nowa pozycja plików:"
 
 msgid "New name:"
-msgstr ""
+msgstr "Nowa nazwa:"
 
 msgid "New tab"
 msgstr "Nowa karta"
@@ -3273,11 +3273,14 @@ msgstr "Brak aktywnego filtru"
 msgid "No matching split parts found."
 msgstr "Nie znaleziono pasujących części podzielonych."
 
+msgid "No release notes found for version %s."
+msgstr "Nie znaleziono informacji o wersji dla wersji %s."
+
 msgid "No results found."
 msgstr "Nie znaleziono żadnych wyników."
 
 msgid "No saved tab sets found."
-msgstr ""
+msgstr "Nie znaleziono zapisanych zestawów kart."
 
 msgid "No sorting"
 msgstr "Bez sortowania"
@@ -3326,6 +3329,9 @@ msgstr "Otwórz archiwum"
 
 msgid "Open Checksum File"
 msgstr "Otwórz plik sumy kontrolnej"
+
+msgid "Open Configuration Directory"
+msgstr "Otwórz katalog konfiguracyjny"
 
 msgid "Open Drive Selection"
 msgstr "Otwórz wybór dysku"
@@ -3616,7 +3622,7 @@ msgid "Plugins configuration"
 msgstr "Konfiguracja wtyczek"
 
 msgid "Polling interval (seconds):"
-msgstr ""
+msgstr "Interwał odpytywania (sekundy):"
 
 msgid "Port:"
 msgstr "Port:"
@@ -3822,7 +3828,7 @@ msgid "Refresh Without Clearing Selection"
 msgstr "Odśwież bez usuwania zaznaczenia"
 
 msgid "Refresh file list"
-msgstr ""
+msgstr "Odśwież listę plików"
 
 msgid "Refresh network connections"
 msgstr "Odśwież połączenia sieciowe"
@@ -3966,6 +3972,9 @@ msgstr "Wznawianie... Proszę czekać."
 msgid "Reuse existing tab when possible"
 msgstr "Użyj ponownie istniejącej zakładki, jeśli to możliwe"
 
+msgid "Reveal in Finder"
+msgstr "Pokaż w Finderze"
+
 msgid "Reverse Sort Order"
 msgstr "Odwrócona kolejność sortowania"
 
@@ -4074,7 +4083,7 @@ msgid "Save Tabs"
 msgstr "Zapisz karty"
 
 msgid "Save Tabs to File"
-msgstr ""
+msgstr "Zapisz karty do pliku"
 
 msgid "Save and connect to this server"
 msgstr "Zapisz i połącz z tym serwerem"
@@ -4088,7 +4097,7 @@ msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Zapisz bieżące zakładki do nowych ulubionych zakładek"
 
 msgid "Save current window position, size and splitter proportions"
-msgstr ""
+msgstr "Zapisz aktualne położenie okna, jego rozmiar i proporcje podziału"
 
 msgid "Save tab"
 msgstr "Zapisz kartę"
@@ -4914,7 +4923,7 @@ msgid "Sort descending"
 msgstr "Sortuj malejąco"
 
 msgid "Sort..."
-msgstr ""
+msgstr "Sortuj..."
 
 msgid "SortBy"
 msgstr "Sortuj według"
@@ -5513,6 +5522,9 @@ msgstr "Używaj wyrażeń regularnych (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Podczas usuwania użyj Kosza systemowego"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Użyj klasycznego rozdzielacza (wymagane ponowne uruchomienie)"
+
 msgid "Use configuration path"
 msgstr "Użyj ścieżki konfiguracji"
 
@@ -5549,8 +5561,8 @@ msgstr "Algorytm weryfikacji:"
 msgid "Verify checksum"
 msgstr "Sprawdź sumę kontrolną"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Wersja: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Wersja:"
 
 msgid "Video"
 msgstr "Wideo"
@@ -5667,11 +5679,14 @@ msgstr "WebDAV VFS"
 msgid "What would you like to do?"
 msgstr "Co chciałbyś zrobić?"
 
+msgid "What's New in ATBCmder"
+msgstr "Co nowego w ATBCmder"
+
 msgid "When &directory exists:"
 msgstr "Gdy katalog istnieje(&D):"
 
 msgid "When application is in the background"
-msgstr ""
+msgstr "Gdy aplikacja działa w tle"
 
 msgid "When cannot set &property:"
 msgstr "Gdy nie można ustawić atrybutu(&P):"
@@ -5689,10 +5704,10 @@ msgid "When file exists:"
 msgstr "Gdy plik istnieje:"
 
 msgid "When files are created, deleted or renamed"
-msgstr ""
+msgstr "Kiedy pliki są tworzone, usuwane lub zmieniane nazwy"
 
 msgid "When size, date or attributes change"
-msgstr ""
+msgstr "W przypadku zmiany rozmiaru, daty lub atrybutów"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

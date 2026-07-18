@@ -2703,9 +2703,6 @@ msgstr "Gardez le terminal ouvert"
 msgid "Keyboard Settings"
 msgstr "Paramètres du clavier"
 
-msgid "Keyboard Shortcuts"
-msgstr "Raccourcis clavier"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Aide sur les raccourcis clavier"
 
@@ -3021,6 +3018,9 @@ msgstr "Fusionner"
 msgid "Metadata"
 msgstr "Métadonnées"
 
+msgid "Middle Toolbar"
+msgstr "Barre d'outils centrale"
+
 msgid "Min size:"
 msgstr "Taille minimale :"
 
@@ -3294,6 +3294,9 @@ msgstr "Aucun filtre n'est actif"
 msgid "No matching split parts found."
 msgstr "Aucune pièce divisée correspondante trouvée."
 
+msgid "No release notes found for version %s."
+msgstr "Aucune note de version trouvée pour la version %s."
+
 msgid "No results found."
 msgstr "Aucun résultat trouvé."
 
@@ -3347,6 +3350,9 @@ msgstr "Ouvrir les archives"
 
 msgid "Open Checksum File"
 msgstr "Ouvrir le fichier de somme de contrôle"
+
+msgid "Open Configuration Directory"
+msgstr "Ouvrir le répertoire de configuration"
 
 msgid "Open Drive Selection"
 msgstr "Ouvrir la sélection du lecteur"
@@ -3991,6 +3997,9 @@ msgstr "Reprise... Veuillez patienter."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Réutiliser les onglets existants quand c'est possible"
+
+msgid "Reveal in Finder"
+msgstr "Révéler dans le Finder"
 
 msgid "Reverse Sort Order"
 msgstr "Ordre de tri inversé"
@@ -5555,6 +5564,9 @@ msgstr "Utiliser des expressions régulières (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Utiliser la corbeille système lors de la suppression"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Utiliser le séparateur classique (redémarrage requis)"
+
 msgid "Use configuration path"
 msgstr "Utiliser le chemin de configuration"
 
@@ -5591,8 +5603,8 @@ msgstr "Vérifier l'algorithme :"
 msgid "Verify checksum"
 msgstr "Vérifier la somme de contrôle"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Version : 1.0.0 (bêta)"
+msgid "Version:"
+msgstr "Version :"
 
 msgid "Video"
 msgstr "Vidéo"
@@ -5708,6 +5720,9 @@ msgstr "VFS WebDAV"
 
 msgid "What would you like to do?"
 msgstr "Qu'aimeriez-vous faire ?"
+
+msgid "What's New in ATBCmder"
+msgstr "Quoi de neuf dans ATBCmder"
 
 msgid "When &directory exists:"
 msgstr "Lorsque le &répertoire existe :"

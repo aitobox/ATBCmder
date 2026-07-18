@@ -2663,9 +2663,6 @@ msgstr "Țineți terminalul deschis"
 msgid "Keyboard Settings"
 msgstr "Setările tastaturii"
 
-msgid "Keyboard Shortcuts"
-msgstr "Scurtături de tastatură"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "Ajutor pentru comenzi rapide de la tastatură"
 
@@ -2977,6 +2974,9 @@ msgstr "Îmbinați"
 msgid "Metadata"
 msgstr "Metadate"
 
+msgid "Middle Toolbar"
+msgstr "Bara de instrumente din mijloc"
+
 msgid "Min size:"
 msgstr "Dimensiune minima:"
 
@@ -3246,6 +3246,9 @@ msgstr "No filter is active"
 msgid "No matching split parts found."
 msgstr "Nu s-au găsit piese împărțite care se potrivesc."
 
+msgid "No release notes found for version %s."
+msgstr "Nu s-au găsit note de lansare pentru versiunea %s."
+
 msgid "No results found."
 msgstr "Nu s-au găsit rezultate."
 
@@ -3299,6 +3302,9 @@ msgstr "Open Archive"
 
 msgid "Open Checksum File"
 msgstr "Deschideți fișierul Checksum"
+
+msgid "Open Configuration Directory"
+msgstr "Deschideți directorul de configurare"
 
 msgid "Open Drive Selection"
 msgstr "Open Drive Selection"
@@ -3933,6 +3939,9 @@ msgstr "Se reia... Vă rugăm să așteptați."
 
 msgid "Reuse existing tab when possible"
 msgstr "Reutilizați fila existentă atunci când este posibil"
+
+msgid "Reveal in Finder"
+msgstr "Dezvăluie în Finder"
 
 msgid "Reverse Sort Order"
 msgstr "Ordinea de sortare inversă"
@@ -5474,6 +5483,9 @@ msgstr "Utilizați expresii regulate (regex)"
 msgid "Use System Trash when deleting"
 msgstr "Utilizați Coșul de gunoi de sistem când ștergeți"
 
+msgid "Use classic splitter (restart required)"
+msgstr "Utilizați splitter clasic (repornire necesară)"
+
 msgid "Use configuration path"
 msgstr "Utilizați calea de configurare"
 
@@ -5510,8 +5522,8 @@ msgstr "Verificați algoritmul:"
 msgid "Verify checksum"
 msgstr "Verificați suma de control"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "Versiune: 1.0.0 (Beta)"
+msgid "Version:"
+msgstr "Versiune:"
 
 msgid "Video"
 msgstr "Video"
@@ -5626,6 +5638,9 @@ msgstr "VFS WebDAV"
 
 msgid "What would you like to do?"
 msgstr "Ce ai vrea sa faci?"
+
+msgid "What's New in ATBCmder"
+msgstr "Ce este nou în ATBCmder"
 
 msgid "When &directory exists:"
 msgstr "Când &directorul există:"

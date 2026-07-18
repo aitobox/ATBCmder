@@ -2673,9 +2673,6 @@ msgstr "ターミナルを開いたままにしておきます"
 msgid "Keyboard Settings"
 msgstr "キーボードの設定"
 
-msgid "Keyboard Shortcuts"
-msgstr "キーボードショートカット"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "キーボード ショートカットのヘルプ"
 
@@ -2989,6 +2986,9 @@ msgstr "マージ"
 msgid "Metadata"
 msgstr "メタデータ"
 
+msgid "Middle Toolbar"
+msgstr "中央のツールバー"
+
 msgid "Min size:"
 msgstr "最小サイズ:"
 
@@ -3258,6 +3258,9 @@ msgstr "アクティブなフィルターはありません"
 msgid "No matching split parts found."
 msgstr "一致する分割パーツが見つかりません。"
 
+msgid "No release notes found for version %s."
+msgstr "バージョン %s のリリース ノートが見つかりません。"
+
 msgid "No results found."
 msgstr "結果が見つかりませんでした。"
 
@@ -3311,6 +3314,9 @@ msgstr "アーカイブを開く"
 
 msgid "Open Checksum File"
 msgstr "チェックサムファイルを開く"
+
+msgid "Open Configuration Directory"
+msgstr "構成ディレクトリを開く"
 
 msgid "Open Drive Selection"
 msgstr "ドライブ選択を開く"
@@ -3951,6 +3957,9 @@ msgstr "再開します...お待ちください。"
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "可能であれば既存のタブを再利用する"
+
+msgid "Reveal in Finder"
+msgstr "ファインダーで表示"
 
 msgid "Reverse Sort Order"
 msgstr "逆ソート順序"
@@ -5494,6 +5503,9 @@ msgstr "正規表現 (Regex) を使用する"
 msgid "Use System Trash when deleting"
 msgstr "削除する場合はシステムのゴミ箱を使用する"
 
+msgid "Use classic splitter (restart required)"
+msgstr "従来のスプリッターを使用する (再起動が必要)"
+
 msgid "Use configuration path"
 msgstr "構成パスを使用する"
 
@@ -5530,8 +5542,8 @@ msgstr "アルゴリズムを検証します:"
 msgid "Verify checksum"
 msgstr "チェックサムを検証する"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "バージョン: 1.0.0 (ベータ版)"
+msgid "Version:"
+msgstr "バージョン:"
 
 msgid "Video"
 msgstr "ビデオ"
@@ -5647,6 +5659,9 @@ msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
 msgstr "何をしたいですか?"
+
+msgid "What's New in ATBCmder"
+msgstr "ATBCmder の新機能"
 
 msgid "When &directory exists:"
 msgstr "ディレクトリが存在する場合:"

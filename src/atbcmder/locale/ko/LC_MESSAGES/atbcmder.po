@@ -2678,9 +2678,6 @@ msgstr "터미널을 열어두세요"
 msgid "Keyboard Settings"
 msgstr "키보드 설정"
 
-msgid "Keyboard Shortcuts"
-msgstr "키보드 단축키"
-
 msgid "Keyboard Shortcuts Help"
 msgstr "키보드 단축키 도움말"
 
@@ -2994,6 +2991,9 @@ msgstr "병합"
 msgid "Metadata"
 msgstr "메타데이터"
 
+msgid "Middle Toolbar"
+msgstr "중간 도구 모음"
+
 msgid "Min size:"
 msgstr "최소 크기:"
 
@@ -3265,6 +3265,9 @@ msgstr "활성화된 필터가 없습니다."
 msgid "No matching split parts found."
 msgstr "일치하는 분할 부품을 찾을 수 없습니다."
 
+msgid "No release notes found for version %s."
+msgstr "버전 %s에 대한 릴리스 노트가 없습니다."
+
 msgid "No results found."
 msgstr "검색된 결과가 없습니다."
 
@@ -3318,6 +3321,9 @@ msgstr "아카이브 열기"
 
 msgid "Open Checksum File"
 msgstr "체크섬 파일 열기"
+
+msgid "Open Configuration Directory"
+msgstr "구성 디렉터리 열기"
 
 msgid "Open Drive Selection"
 msgstr "드라이브 선택 열기"
@@ -3960,6 +3966,9 @@ msgstr "재개하는 중... 잠시 기다려 주세요."
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "가능한 경우 기존 탭 재사용"
+
+msgid "Reveal in Finder"
+msgstr "Finder에 공개"
 
 msgid "Reverse Sort Order"
 msgstr "역방향 정렬 순서"
@@ -5506,6 +5515,9 @@ msgstr "정규식 사용(Regex)"
 msgid "Use System Trash when deleting"
 msgstr "삭제 시 시스템 휴지통 사용"
 
+msgid "Use classic splitter (restart required)"
+msgstr "클래식 스플리터 사용(다시 시작해야 함)"
+
 msgid "Use configuration path"
 msgstr "구성 경로 사용"
 
@@ -5542,8 +5554,8 @@ msgstr "알고리즘 확인:"
 msgid "Verify checksum"
 msgstr "체크섬 확인"
 
-msgid "Version: 1.0.0 (Beta)"
-msgstr "버전: 1.0.0(베타)"
+msgid "Version:"
+msgstr "버전:"
 
 msgid "Video"
 msgstr "비디오"
@@ -5659,6 +5671,9 @@ msgstr "WebDAV VFS"
 
 msgid "What would you like to do?"
 msgstr "무엇을 하고 싶나요?"
+
+msgid "What's New in ATBCmder"
+msgstr "ATBCMder의 새로운 기능"
 
 msgid "When &directory exists:"
 msgstr "&디렉토리가 존재하는 경우:"

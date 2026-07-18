@@ -12,3 +12,16 @@ def test_toolbar_manager_middle_defaults(tmp_path, monkeypatch):
     assert middle.name == "middle"
     assert len(middle.items) > 5
     assert middle.items[0].command_id == "cm_Copy"
+
+def test_middle_toolbar_widget(qtbot):
+    from PySide6.QtWidgets import QWidget
+    from atbcmder.ui.middle_toolbar import MiddleToolBarWidget
+    
+    left = QWidget()
+    right = QWidget()
+    widget = MiddleToolBarWidget(left, right)
+    qtbot.addWidget(widget)
+    
+    assert widget.get_ratio() == 0.5
+    widget.set_ratio(0.3)
+    assert widget.get_ratio() == 0.3

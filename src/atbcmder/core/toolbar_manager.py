@@ -134,6 +134,25 @@ class ToolbarManager:
                 ToolbarItem(item_type="button", command_id="cm_FileProperties", icon_name="document-properties"),
             ],
         )
+        self._toolbars["middle"] = ToolbarDef(
+            name="middle",
+            visible=True,
+            items=[
+                ToolbarItem(item_type="button", command_id="cm_Copy", icon_name="edit-copy"),
+                ToolbarItem(item_type="button", command_id="cm_Move", icon_name="edit-cut"),
+                ToolbarItem(item_type="button", command_id="cm_Delete", icon_name="edit-delete"),
+                ToolbarItem(item_type="separator"),
+                ToolbarItem(item_type="button", command_id="cm_MkDir", icon_name="folder-new"),
+                ToolbarItem(item_type="button", command_id="cm_Rename", icon_name="edit-rename"),
+                ToolbarItem(item_type="separator"),
+                ToolbarItem(item_type="button", command_id="cm_View", icon_name="document-preview"),
+                ToolbarItem(item_type="button", command_id="cm_Edit", icon_name="document-edit"),
+                ToolbarItem(item_type="separator"),
+                ToolbarItem(item_type="button", command_id="cm_Exchange", icon_name="view-refresh"),
+                ToolbarItem(item_type="button", command_id="cm_SyncDirs", icon_name="folder-sync"),
+                ToolbarItem(item_type="button", command_id="cm_FileSearch", icon_name="edit-find"),
+            ],
+        )
 
 
     # --- CRUD ---

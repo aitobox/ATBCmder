@@ -50,6 +50,7 @@ class GeneralPage(QWidget):
         # 3. User Interface / General Layout
         self._ui_box = QGroupBox(self)
         ui_layout = QFormLayout(self._ui_box)
+        ui_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
 
         self.theme_combo = QComboBox(self._ui_box)
         self.theme_combo.addItem("Classic", "classic")
@@ -122,5 +123,6 @@ class GeneralPage(QWidget):
     def _on_theme_changed(self) -> None:
         from atbcmder.core.theme_manager import ThemeManager
         theme = self.theme_combo.currentData()
-        if theme:
-            ThemeManager.instance().apply(theme)
+        if not theme:
+            theme = "classic"
+        ThemeManager.instance().apply(theme)

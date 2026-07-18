@@ -34,6 +34,8 @@ class OptionsDialog(QDialog):
         self._pages: list = []
         
         self._original_theme = Config().get("ui", "theme", default="classic")
+        if not self._original_theme:
+            self._original_theme = "classic"
 
         main_layout = QVBoxLayout(self)
 

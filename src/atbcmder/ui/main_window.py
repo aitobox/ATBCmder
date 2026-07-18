@@ -3967,7 +3967,9 @@ originally written in Pascal (Lazarus/FPC).</p>
         from atbcmder.core.config import config_directory
         config_dir = config_directory()
         if self.active_panel and config_dir.exists():
-            self.active_panel.navigate_to(str(config_dir))
+            model = self.active_panel.current_model()
+            if model:
+                model.navigate_to(str(config_dir))
 
     def cmd_ConfigTooltip(self) -> None:
         """Toggle file tooltips."""

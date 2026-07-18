@@ -162,8 +162,8 @@ class ToolbarEditorBase(QWidget):
         layout = QVBoxLayout(self)
         
         # Appearance Group
-        app_group = QGroupBox(tr("Appearance"))
-        app_layout = QVBoxLayout(app_group)
+        self.app_group = QGroupBox(tr("Appearance"))
+        app_layout = QVBoxLayout(self.app_group)
         
         sliders_layout = QHBoxLayout()
         sliders_layout.addWidget(QLabel(tr("Bar size:")))
@@ -192,7 +192,7 @@ class ToolbarEditorBase(QWidget):
         checks_layout.addStretch()
         
         app_layout.addLayout(checks_layout)
-        layout.addWidget(app_group)
+        layout.addWidget(self.app_group)
         
         # --- Tree + buttons in a splitter so it stretches with dialog ---
         splitter = QSplitter(Qt.Orientation.Vertical)
@@ -618,9 +618,8 @@ class MiddleToolbarOptionsPage(ToolbarEditorBase):
         self.use_classic_check.setChecked(self.cfg.get("middle_toolbar", "use_classic_splitter", default=True))
         
         # Add checkbox to the top of the appearance group
-        app_group = self.findChild(QGroupBox, "Appearance")
-        if app_group and app_group.layout():
-            app_group.layout().insertWidget(0, self.use_classic_check)
+        if hasattr(self, 'app_group') and self.app_group.layout():
+            self.app_group.layout().insertWidget(0, self.use_classic_check)
 
     def save_settings(self) -> None:
         super().save_settings()

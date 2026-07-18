@@ -1417,18 +1417,19 @@ class MainWindow(QMainWindow):
         # Sync all menu shortcuts
         self._sync_menu_shortcuts()
 
+        # Listen for hotkey changes
+        from atbcmder.core.hotkeys import HotkeySignals
+        HotkeySignals().hotkeys_changed.connect(self._sync_menu_shortcuts)
+
     def _sync_menu_shortcuts(self) -> None:
         from atbcmder.core.hotkeys import HotkeyManager
+        from PySide6.QtGui import QKeySequence
         mgr = HotkeyManager()
         for cmd, actions in self._cmd_actions.items():
             keys = mgr.keys_for_command(cmd, "Main")
-            for i, action in enumerate(actions):
-                if i < len(keys):
-                    action.setShortcut(QKeySequence(keys[i]))
-                elif i == 0 and keys:
-                    action.setShortcut(QKeySequence(keys[0]))
-                else:
-                    action.setShortcut(QKeySequence())
+            primary = keys[0] if keys else ""
+            for action in actions:
+                action.setShortcut(QKeySequence(primary) if primary else QKeySequence())
 
     def _build_favorites_menu(self) -> None:
         self._fav_menu.clear()

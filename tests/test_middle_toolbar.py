@@ -25,3 +25,17 @@ def test_middle_toolbar_widget(qtbot):
     assert widget.get_ratio() == 0.5
     widget.set_ratio(0.3)
     assert widget.get_ratio() == 0.3
+
+def test_main_window_classic_splitter_toggle(qtbot):
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.core.config import Config
+    
+    cfg = Config()
+    cfg.set("middle_toolbar", "use_classic_splitter", False)
+    w = MainWindow()
+    assert hasattr(w, "middle_toolbar_bar")
+    
+    cfg.set("middle_toolbar", "use_classic_splitter", True)
+    w2 = MainWindow()
+    assert hasattr(w2, "splitter")
+    assert not hasattr(w2, "middle_toolbar_bar")

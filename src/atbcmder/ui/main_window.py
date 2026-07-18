@@ -55,6 +55,7 @@ from ..core.semantic_history import SemanticCommandHistory
 from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
 from .semantic_help_dialog import SemanticHelpDialog
+from .middle_toolbar import MiddleToolBarWidget
 from .utils import get_action_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, WhatsNewDialog
 from .viewer import ViewerDialog
@@ -148,8 +149,7 @@ class MainWindow(QMainWindow):
         main_layout.setContentsMargins(8, 8, 8, 8)
         main_layout.setSpacing(8)
 
-        # Dual Panels in Splitter
-        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        # Dual Panels in Splitter or Container
         self._search_dialogs = []
         self._active_audio_player: AudioPlayerDialog | None = None
         
@@ -157,17 +157,42 @@ class MainWindow(QMainWindow):
         left_path = self._cfg.get("panels", "left_path", default=str(Path.home()))
         right_path = self._cfg.get("panels", "right_path", default=str(Path.home()))
         self.left_panel = FilePanel(left_path, self, side="left")
-
         self.right_panel = FilePanel(right_path, self, side="right")
 
-        self.splitter.addWidget(self.left_panel)
-        self.splitter.addWidget(self.right_panel)
-        self.splitter.setStretchFactor(0, 1)
-        self.splitter.setStretchFactor(1, 1)
+        self.use_classic_splitter = self._cfg.get("middle_toolbar", "use_classic_splitter", default=True)
+        
+        if self.use_classic_splitter:
+            self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+            self.splitter.addWidget(self.left_panel)
+            self.splitter.addWidget(self.right_panel)
+            main_layout.addWidget(self.splitter)
+            
+            ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
+            self.splitter.setSizes([int(self.width() * ratio), int(self.width() * (1 - ratio))])
+            self.splitter.setChildrenCollapsible(False)
+            self.splitter.setHandleWidth(2)
+        else:
+            self.panels_container = QWidget(self)
+            panels_layout = QHBoxLayout(self.panels_container)
+            panels_layout.setContentsMargins(0, 0, 0, 0)
+            panels_layout.setSpacing(0)
+            
+            self.middle_toolbar_bar = MiddleToolBarWidget(self.left_panel, self.right_panel, self.panels_container)
+            self.middle_toolbar_bar.panel_ratio_changed.connect(self._on_middle_toolbar_panel_ratio_changed)
 
-        # Splitter ratio
-        ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
-        self.splitter.setSizes([int(self.width() * ratio), int(self.width() * (1 - ratio))])
+            panels_layout.addWidget(self.left_panel)
+            panels_layout.addWidget(self.middle_toolbar_bar)
+            panels_layout.addWidget(self.right_panel)
+            
+            ratio = self._cfg.get("window", "panel_ratio", default=None)
+            if ratio is None:
+                 ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
+            self.middle_toolbar_bar.set_ratio(ratio)
+            # Apply initial stretch factors (we use 1000 base for finer granularity)
+            panels_layout.setStretch(0, int(ratio * 1000))
+            panels_layout.setStretch(2, int((1 - ratio) * 1000))
+            
+            main_layout.addWidget(self.panels_container)
 
         # Track active panel
         self.active_panel = self.left_panel
@@ -242,7 +267,6 @@ class MainWindow(QMainWindow):
         self._init_fkeys()
 
         # Main layout construction
-        main_layout.addWidget(self.splitter)
         self.cmd_line_widget.setVisible(
             self._cfg.get("ui", "cmdline_visible", default=True)
         )
@@ -321,6 +345,7 @@ class MainWindow(QMainWindow):
         self.toolbar_mgr = ToolbarManager()
         self.populate_toolbar()
         self.apply_toolbar_appearance()
+        self.apply_middle_toolbar_appearance()
 
         # Clear all hardcoded QAction shortcuts to let keyPressEvent resolve them contextually
         for action in self.findChildren(QAction):
@@ -636,6 +661,21 @@ class MainWindow(QMainWindow):
             self.main_toolbar.setStyleSheet("QToolButton { border: 1px solid gray; border-radius: 2px; background: #e0e0e0; margin: 2px; }")
         else:
             self.main_toolbar.setStyleSheet("")
+
+    def populate_middle_toolbar(self) -> None:
+        if hasattr(self, 'middle_toolbar_bar'):
+            tb_def = self.toolbar_mgr.get_toolbar("middle")
+            if tb_def:
+                self.middle_toolbar_bar.populate(tb_def, self.execute_command, self)
+
+    def apply_middle_toolbar_appearance(self) -> None:
+        if hasattr(self, 'middle_toolbar_bar'):
+            self.toolbar_mgr.load()
+            self.populate_middle_toolbar()
+            self.middle_toolbar_bar.apply_appearance(self._cfg)
+
+    def _on_middle_toolbar_panel_ratio_changed(self, ratio: float) -> None:
+        self._cfg.set("window", "panel_ratio", ratio)
 
     def _create_toolbar_action(self, item: ToolbarItem, parent: QWidget | QMenu) -> QAction | None:
         if item.item_type == "separator":
@@ -3487,10 +3527,11 @@ class MainWindow(QMainWindow):
             self.setFont(font)
 
     def cmd_HorizontalFilePanels(self, checked: bool) -> None:
-        if checked:
-            self.splitter.setOrientation(Qt.Orientation.Vertical)
-        else:
-            self.splitter.setOrientation(Qt.Orientation.Horizontal)
+        if hasattr(self, 'splitter'):
+            if checked:
+                self.splitter.setOrientation(Qt.Orientation.Vertical)
+            else:
+                self.splitter.setOrientation(Qt.Orientation.Horizontal)
 
     def cmd_PanelsSplitterPerPos(self) -> None:
         pass
@@ -4881,9 +4922,15 @@ originally written in Pascal (Lazarus/FPC).</p>
         self._cfg.set("window", "height", self.height())
         self._cfg.set("window", "maximized", self.isMaximized())
 
-        sizes = self.splitter.sizes()
-        if sum(sizes) > 0:
-            ratio = sizes[0] / sum(sizes)
+        if hasattr(self, 'splitter'):
+            sizes = self.splitter.sizes()
+            if sum(sizes) > 0:
+                ratio = sizes[0] / sum(sizes)
+                self._cfg.set("window", "splitter_ratio", ratio)
+                self._cfg.set("window", "panel_ratio", ratio)
+        elif hasattr(self, 'middle_toolbar_bar'):
+            ratio = self.middle_toolbar_bar.get_ratio()
+            self._cfg.set("window", "panel_ratio", ratio)
             self._cfg.set("window", "splitter_ratio", ratio)
 
         self._cfg.save()

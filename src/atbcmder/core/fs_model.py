@@ -25,6 +25,7 @@ from .config import Config
 from .quick_search import QuickSearchOptions, item_type_matches, matches_name
 from .navigation_history import NavigationHistory
 from .i18n import tr
+from .theme_manager import ThemeManager
 
 logger = logging.getLogger(__name__)
 
@@ -722,23 +723,27 @@ class FileSystemModel(QAbstractTableModel):
             return _icon_for_entry(entry)
 
         if role == Qt.ItemDataRole.ForegroundRole:
+            is_dark = ThemeManager.instance().get_theme() == "dark"
             if row in self._selected:
                 return QColor("#FFFFFF")
             if entry.is_link:
-                return QColor("#E74C3C" if entry.is_dir else "#2980B9")
+                if entry.is_dir:
+                    return QColor("#E74C3C" if not is_dark else "#F1948A")
+                return QColor("#2980B9" if not is_dark else "#5DADE2")
             if entry.is_dir:
-                return QColor("#2C3E50")
-            return QColor("#555555")
+                return QColor("#2C3E50" if not is_dark else "#85C1E9")
+            return QColor("#555555" if not is_dark else "#D0D3D4")
 
         if role == Qt.ItemDataRole.BackgroundRole:
+            is_dark = ThemeManager.instance().get_theme() == "dark"
             is_sel = row in self._selected
             is_act = row == self._active_row
             if is_sel and is_act:
-                return QColor("#E67E22")  # Active selected: bright orange
+                return QColor("#E67E22" if not is_dark else "#CA6F1E")  # Active selected
             elif is_sel:
-                return QColor("#D35400")  # Selected: orange
+                return QColor("#D35400" if not is_dark else "#BA4A00")  # Selected
             elif is_act:
-                return QColor("#EAEDED")  # Active focused: light gray
+                return QColor("#EAEDED" if not is_dark else "#2C3E50")  # Active focused
             return None
 
         if role == Qt.ItemDataRole.TextAlignmentRole:

@@ -200,7 +200,7 @@ class MainWindow(QMainWindow):
         # Track active panel
         self.active_panel = self.left_panel
         self.left_panel.path_edit.setStyleSheet(
-            "QLineEdit { background: #D5F5E3; border: 1px solid #2ECC71; padding: 2px; }"
+            "QLineEdit { border: 1px solid #2ECC71; padding: 2px; }"
         )
         # Track focus globally to always know which panel is active
         from PySide6.QtWidgets import QApplication
@@ -495,13 +495,13 @@ class MainWindow(QMainWindow):
         if self.active_panel != panel:
             if self.active_panel:
                 self.active_panel.path_edit.setStyleSheet(
-                    "QLineEdit { background: #EAEAEA; border: 1px solid #CCC; padding: 2px; }"
+                    "QLineEdit { border: 1px solid #CCC; padding: 2px; }"
                 )
             self.active_panel = panel
             self._update_cmd_prompt()
             if self.active_panel:
                 self.active_panel.path_edit.setStyleSheet(
-                    "QLineEdit { background: #D5F5E3; border: 1px solid #2ECC71; padding: 2px; }"
+                    "QLineEdit { border: 1px solid #2ECC71; padding: 2px; }"
                 )
 
             if hasattr(self, '_update_view_actions_state'):

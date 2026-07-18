@@ -480,6 +480,9 @@ class MainWindow(QMainWindow):
     def cmd_SwitchPanel(self) -> None:
         self.toggle_panel_focus()
 
+    def cmd_ToggleBetweenPanels(self) -> None:
+        self.toggle_panel_focus()
+
     def keyPressEvent(self, event: QKeyEvent) -> None:
         cmd = HotkeyManager().resolve_key("Main", event)
         if cmd:

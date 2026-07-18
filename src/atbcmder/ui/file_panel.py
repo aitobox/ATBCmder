@@ -39,6 +39,10 @@ class FileTableView(QTableView):
     files_dropped = Signal(list, str, bool)
     quick_search_triggered = Signal(str)
 
+    def focusNextPrevChild(self, next: bool) -> bool:
+        """Prevent Qt from swallowing Tab for widget focus navigation."""
+        return False
+
     def __init__(self, model: FileSystemModel, parent: QWidget | None = None, side: str = "left") -> None:
         super().__init__(parent)
         self.setModel(model)

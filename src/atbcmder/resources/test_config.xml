@@ -352,6 +352,7 @@
       <Item Value="cm_FlatView" Key="Ctrl+B"/>
       <Item Value="cm_FocusCmdLine" Key="Shift+F2"/>
       <Item Value="cm_ToggleBetweenPanels" Key="Tab"/>
+      <Item Value="cm_FocusSwap" Key="Tab"/>
       <Item Value="cm_FullScreen" Key="F11"/>
       <Item Value="cm_GoToFirst" Key="Home"/>
       <Item Value="cm_GoToHome" Key="Alt+Home"/>

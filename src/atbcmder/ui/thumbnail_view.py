@@ -34,6 +34,10 @@ class ThumbnailView(QListView):
     GRID_W = 140
     GRID_H = 140
 
+    def focusNextPrevChild(self, next: bool) -> bool:
+        """Prevent Qt from swallowing Tab for widget focus navigation."""
+        return False
+
     def __init__(self, model: FileSystemModel, parent=None) -> None:
         super().__init__(parent)
         self.setModel(model)

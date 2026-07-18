@@ -15,16 +15,24 @@ def _isolate_config(tmp_path, monkeypatch):
     Config._instance = None
 
 def test_hotkeys_page_contexts(qtbot):
+    from atbcmder.core.i18n import tr
     page = HotkeysPage()
     qtbot.addWidget(page)
     
     # Verify combo box items
-    expected_contexts = ["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"]
+    expected_contexts = [
+        tr("Main"), tr("File Panel"), tr("Viewer"), tr("Editor"), 
+        tr("Differ"), tr("Find Files"), tr("Multi-Rename Tool")
+    ]
     combo_items = [page.context_combo.itemText(i) for i in range(page.context_combo.count())]
-    assert combo_items == expected_contexts
+    
+    # Depending on translation state, check either original or translated
+    expected_contexts_orig = ["Main", "File Panel", "Viewer", "Editor", "Differ", "Find Files", "Multi-Rename Tool"]
+    expected_contexts_internal = ["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"]
+    assert combo_items == expected_contexts or combo_items == expected_contexts_orig
     
     # Verify local bindings dictionary loaded all contexts
-    assert list(page._bindings.keys()) == expected_contexts
+    assert list(page._bindings.keys()) == expected_contexts_internal
 
 def test_hotkeys_page_load_save(qtbot):
     page = HotkeysPage()

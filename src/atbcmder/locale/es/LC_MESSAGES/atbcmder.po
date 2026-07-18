@@ -417,6 +417,9 @@ msgstr "Audio"
 msgid "Audio Player"
 msgstr "Reproductor de audio"
 
+msgid "Auto refresh"
+msgstr "Actualización automática"
+
 msgid "Auto-copy selection"
 msgstr "Selección de copia automática"
 
@@ -747,6 +750,9 @@ msgstr "Cerrar las pestañas duplicadas"
 msgid "Close Other Tabs"
 msgstr "Cerrar otras pestañas"
 
+msgid "Close Tab"
+msgstr "Cerrar pestaña"
+
 msgid "Close Window"
 msgstr "Cerrar ventana"
 
@@ -1028,6 +1034,9 @@ msgstr "Configure un proveedor de IA antes de usar el filtro semántico."
 
 msgid "Configure..."
 msgstr "Configurar..."
+
+msgid "Confirm"
+msgstr "Confirmar"
 
 msgid "Confirm Delete"
 msgstr "Confirmar eliminación"
@@ -1575,6 +1584,9 @@ msgstr "DirectorioHotlistActualizar"
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectorioHotlistOrdenar por"
 
+msgid "Disable auto-refresh"
+msgstr "Desactivar la actualización automática"
+
 msgid "Disconnect"
 msgstr "Desconectar"
 
@@ -1986,31 +1998,31 @@ msgid "F5 Copy"
 msgstr "F5 Copiar"
 
 msgid "F6 Move"
-msgstr ""
+msgstr "F6 Mover"
 
 msgid "F7 Mkdir"
-msgstr ""
+msgstr "F7 Mkdir"
 
 msgid "F8 Delete"
-msgstr ""
+msgstr "F8 Eliminar"
 
 msgid "F9 Refresh"
-msgstr ""
+msgstr "F9 Actualizar"
 
 msgid "Failed"
-msgstr ""
+msgstr "Fallido"
 
 msgid "Failed to export configuration: {0}"
-msgstr ""
+msgstr "No se pudo exportar la configuración: {0}"
 
 msgid "Failed to import configuration: {0}"
-msgstr ""
+msgstr "No se pudo importar la configuración: {0}"
 
 msgid "Failed: %s"
-msgstr ""
+msgstr "Error: %s"
 
 msgid "Fast"
-msgstr ""
+msgstr "Rápido"
 
 #: src/atbcmder/ui/main_window.py:3761
 #: src/atbcmder/ui/main_window.py:3765
@@ -2029,55 +2041,55 @@ msgid "File '%s' not found in opposite panel."
 msgstr "Archivo '%s' no encontrado en el panel opuesto."
 
 msgid "File Associations"
-msgstr ""
+msgstr "Asociaciones de archivos"
 
 msgid "File Attributes"
-msgstr ""
+msgstr "Atributos de archivo"
 
 msgid "File Conflict"
-msgstr ""
+msgstr "Conflicto de archivos"
 
 msgid "File Exit"
-msgstr ""
+msgstr "Salir del archivo"
 
 msgid "File Lists"
-msgstr ""
+msgstr "Listas de archivos"
 
 msgid "File Name Template:"
-msgstr ""
+msgstr "Plantilla de nombre de archivo:"
 
 msgid "File Operations Configuration"
-msgstr ""
+msgstr "Configuración de operaciones de archivos"
 
 msgid "File Ops"
-msgstr ""
+msgstr "Operaciones de archivos"
 
 msgid "File Panel"
-msgstr ""
+msgstr "Panel de archivos"
 
 msgid "File Properties"
-msgstr ""
+msgstr "Propiedades del archivo"
 
 msgid "File Properties / Attributes"
 msgstr "Propiedades / Atributos del archivo"
 
 msgid "File Save"
-msgstr ""
+msgstr "Guardar archivo"
 
 msgid "File Views"
-msgstr ""
+msgstr "Vistas de archivos"
 
 msgid "File already exists: %s"
-msgstr ""
+msgstr "El archivo ya existe: %s"
 
 msgid "File association"
-msgstr ""
+msgstr "Asociación de archivos"
 
 msgid "File associations"
-msgstr ""
+msgstr "Asociaciones de archivos"
 
 msgid "File names pattern:"
-msgstr ""
+msgstr "Patrón de nombres de archivos:"
 
 #: src/atbcmder/ui/options/page_log.py:146
 msgid "File operation log file"
@@ -2087,22 +2099,22 @@ msgid "File operations settings"
 msgstr "Ajustes de operaciones de archivo"
 
 msgid "File size:"
-msgstr ""
+msgstr "Tamaño del archivo:"
 
 msgid "File system plugins"
-msgstr ""
+msgstr "Complementos del sistema de archivos"
 
 msgid "FileAssoc"
-msgstr ""
+msgstr "ArchivoAssoc"
 
 msgid "FileInfo"
-msgstr ""
+msgstr "Información de archivo"
 
 msgid "Filename style:"
-msgstr ""
+msgstr "Estilo de nombre de archivo:"
 
 msgid "FilenameList"
-msgstr ""
+msgstr "Lista de nombres de archivos"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -2113,67 +2125,67 @@ msgid "Files"
 msgstr "Archivos"
 
 msgid "Files and Directories"
-msgstr ""
+msgstr "Archivos y directorios"
 
 msgid "Files are identical"
 msgstr "Los archivos son idénticos"
 
 msgid "Files first"
-msgstr ""
+msgstr "Archivos primero"
 
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
-msgstr ""
+msgstr "Archivos: %d, Directorios: %d, Tamaño: %s (%d bytes)"
 
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr ""
+msgstr "Archivos: %d, Directorios: %d, Tamaño: ??? (???)"
 
 msgid "Filter & Verification"
-msgstr ""
+msgstr "Filtro y verificación"
 
 msgid "Filter Files by Date"
-msgstr ""
+msgstr "Filtrar archivos por fecha"
 
 msgid "Filter Files by Extension"
-msgstr ""
+msgstr "Filtrar archivos por extensión"
 
 msgid "Filter Files by Name"
-msgstr ""
+msgstr "Filtrar archivos por nombre"
 
 msgid "Filter Files by Pattern"
-msgstr ""
+msgstr "Filtrar archivos por patrón"
 
 msgid "Filter cleared"
-msgstr ""
+msgstr "Filtro borrado"
 
 msgid "Filter commands..."
 msgstr "Filtrar comandos..."
 
 msgid "Filter icons by name…"
-msgstr ""
+msgstr "Filtrar iconos por nombre..."
 
 msgid "FilterByDate"
-msgstr ""
+msgstr "Filtrar por fecha"
 
 msgid "FilterByExt"
-msgstr ""
+msgstr "Filtrar por extensión"
 
 msgid "FilterByName"
-msgstr ""
+msgstr "Filtrar por nombre"
 
 msgid "FilterByPattern"
-msgstr ""
+msgstr "Filtrar por patrón"
 
 msgid "FilterClear"
-msgstr ""
+msgstr "FiltroBorrar"
 
 msgid "Find"
-msgstr ""
+msgstr "encontrar"
 
 msgid "Find & Replace"
-msgstr ""
+msgstr "Buscar y reemplazar"
 
 msgid "Find Duplicate Files"
-msgstr ""
+msgstr "Buscar archivos duplicados"
 
 #: src/atbcmder/ui/search_dlg.py:120
 #: src/atbcmder/ui/search_dlg.py:321
@@ -2190,100 +2202,105 @@ msgid "Find Next"
 msgstr "Buscar siguiente"
 
 msgid "Find Prev"
-msgstr ""
+msgstr "Buscar anterior"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Buscar anterior"
 
 msgid "Find text inside files..."
-msgstr ""
+msgstr "Buscar texto dentro de archivos..."
 
 msgid "Find text..."
-msgstr ""
+msgstr "Buscar texto..."
 
 msgid "Find word at cursor"
-msgstr ""
+msgstr "Buscar palabra en el cursor"
 
 msgid "Find:"
-msgstr ""
+msgstr "Encontrar:"
 
 msgid "FindDupes"
-msgstr ""
+msgstr "encontrardupes"
 
 msgid "First"
-msgstr ""
+msgstr "primero"
 
 msgid "First Difference"
-msgstr ""
+msgstr "Primera diferencia"
 
 msgid "First letter uppercase"
 msgstr "Primera letra en mayúscula"
 
 msgid "First split file must end with .001 extension."
-msgstr ""
+msgstr "El primer archivo dividido debe terminar con la extensión .001."
 
 msgid "Fit"
 msgstr "Ajustar"
 
 msgid "Fit height"
-msgstr ""
+msgstr "Altura de ajuste"
 
 msgid "Fit width"
-msgstr ""
+msgstr "Ancho de ajuste"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Fijo"
 
 msgid "Flat View Selection"
-msgstr ""
+msgstr "Selección de vista plana"
 
 msgid "Flat buttons"
-msgstr ""
+msgstr "Botones planos"
 
 msgid "Flat view"
-msgstr ""
+msgstr "Vista plana"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
+"Vista plana truncada en %d archivos: alcance reducido o aumente "
+"soft_cap en la configuración"
 
 msgid "Focus Command Line"
-msgstr ""
+msgstr "Línea de comando de enfoque"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "Vista de árbol de enfoque"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "Línea de comando de enfoque"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "Centrarse en el artículo más seguro"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "Centrarse en lo más seguro"
 
 msgid "Folder"
-msgstr ""
+msgstr "Carpeta"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "Pestañas"
 
 msgid "Folder sort mode:"
-msgstr ""
+msgstr "Modo de clasificación de carpetas:"
+
+msgid "Folder tabs"
+msgstr "Pestañas de carpetas"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Carpetas primero"
 
 msgid "Follow links"
-msgstr ""
+msgstr "Seguir enlaces"
 
 msgid "Follow links (tri-state)"
-msgstr ""
+msgstr "Siga los enlaces (tri-estatales)"
 
 msgid "Font size:"
-msgstr ""
+msgstr "Tamaño de fuente:"
 
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
@@ -2297,6 +2314,9 @@ msgstr "Tipografías"
 msgid "Fonts configuration"
 msgstr "Configuración de fuentes"
 
+msgid "For the following paths and their subdirectories:"
+msgstr "Para las siguientes rutas y sus subdirectorios:"
+
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
@@ -2305,26 +2325,26 @@ msgstr ""
 "ía, %H=hora, %M=minuto, %S=segundo"
 
 msgid "Found %d item(s)..."
-msgstr ""
+msgstr "Se encontraron %d artículos..."
 
 #: src/atbcmder/ui/main_window.py:1020
 msgid "Full"
 msgstr "Columnas"
 
 msgid "Full Path:"
-msgstr ""
+msgstr "Ruta completa:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Pantalla completa"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "Expandir completamente el árbol de listas activas al abrir"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "Configuración de la interfaz gráfica de usuario"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "Configuración GUI"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2339,52 +2359,52 @@ msgid "General"
 msgstr "General"
 
 msgid "General Layout"
-msgstr ""
+msgstr "Diseño general"
 
 msgid "General Plugin Settings"
-msgstr ""
+msgstr "Configuración general del complemento"
 
 msgid "Go To File"
-msgstr ""
+msgstr "Ir al archivo"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Subir un directorio"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "Ir al primer elemento"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "Ir al directorio de inicio"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "Ir al último elemento"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "Ir a la siguiente unidad"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "Ir al siguiente campo"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "Ir al siguiente archivo"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "Ir al siguiente elemento"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "Ir al siguiente elemento seleccionado"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "Ir a la pestaña siguiente"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "Ir a la pestaña siguiente (Ctrl)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "Ir al directorio de padres"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "Ir a la unidad anterior"
 
 msgid "Go to Previous Field"
 msgstr "Ir al campo anterior"
@@ -3092,6 +3112,9 @@ msgstr "Mi servidor (opcional)"
 msgid "Name"
 msgstr "Nombre"
 
+msgid "Name already exists or invalid."
+msgstr "El nombre ya existe o no es válido."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Nombre:"
@@ -3156,8 +3179,14 @@ msgstr "Nueva búsqueda"
 msgid "New Search Clear Filters"
 msgstr "Nueva búsqueda Borrar filtros"
 
+msgid "New Tab"
+msgstr "Nueva pestaña"
+
 msgid "New files position:"
 msgstr "Nueva posición de archivos:"
+
+msgid "New name:"
+msgstr "Nuevo nombre:"
 
 msgid "New tab"
 msgstr "Nueva pestaña"
@@ -3236,10 +3265,8 @@ msgstr "No se encontraron piezas divididas coincidentes."
 msgid "No results found."
 msgstr "No se encontraron resultados."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"No se han encontrado grupos de pestañas guardadas. Utilice prime"
-"ro Pestañas > Guardar pestañas favoritas."
+msgid "No saved tab sets found."
+msgstr "No se encontraron conjuntos de pestañas guardados."
 
 msgid "No sorting"
 msgstr "Sin clasificación"
@@ -3578,6 +3605,9 @@ msgstr "Complementos"
 msgid "Plugins configuration"
 msgstr "Configuración de complementos"
 
+msgid "Polling interval (seconds):"
+msgstr "Intervalo de sondeo (segundos):"
+
 msgid "Port:"
 msgstr "Puerto:"
 
@@ -3780,6 +3810,9 @@ msgstr "Actualizar lista de árbol"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Actualizar sin borrar la selección"
+
+msgid "Refresh file list"
+msgstr "Actualizar lista de archivos"
 
 msgid "Refresh network connections"
 msgstr "Actualizar conexiones de red"
@@ -4028,6 +4061,9 @@ msgstr "Guardar pestaña"
 msgid "Save Tabs"
 msgstr "Guardar pestañas"
 
+msgid "Save Tabs to File"
+msgstr "Guardar pestañas en un archivo"
+
 msgid "Save and connect to this server"
 msgstr "Guarde y conéctese a este servidor"
 
@@ -4038,6 +4074,11 @@ msgstr "Guardar cambios en esta conexión"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Guardar las pestañas actuales como favoritas"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
+"Guarde la posición, el tamaño y las proporciones del divisor act"
+"ual de la ventana"
 
 msgid "Save tab"
 msgstr "Guardar pestaña"
@@ -4068,9 +4109,6 @@ msgstr "Guardado"
 
 msgid "Saved Connections"
 msgstr "Conexiones guardadas"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Grupos de pestañas guardados:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Escaneando... %d directorios, %d archivos"
@@ -4866,6 +4904,9 @@ msgstr "Ordenar por tamaño"
 msgid "Sort descending"
 msgstr "Orden descendente"
 
+msgid "Sort..."
+msgstr "Ordenar..."
+
 msgid "SortBy"
 msgstr "Ordenar por"
 
@@ -5621,6 +5662,9 @@ msgstr "¿Qué te gustaría hacer?"
 msgid "When &directory exists:"
 msgstr "Cuando existe &directorio:"
 
+msgid "When application is in the background"
+msgstr "Cuando la aplicación está en segundo plano"
+
 msgid "When cannot set &property:"
 msgstr "Cuando no se puede establecer &propiedad:"
 
@@ -5635,6 +5679,12 @@ msgstr "Cuando el archivo existe:"
 
 msgid "When file exists:"
 msgstr "Cuando el archivo existe:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Cuando se crean, eliminan o renombran archivos"
+
+msgid "When size, date or attributes change"
+msgstr "Cuando el tamaño, la fecha o los atributos cambian"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

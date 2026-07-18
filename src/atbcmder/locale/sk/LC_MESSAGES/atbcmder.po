@@ -417,6 +417,9 @@ msgstr "Zvuk"
 msgid "Audio Player"
 msgstr "Prehrávač zvuku"
 
+msgid "Auto refresh"
+msgstr "Automatické obnovenie"
+
 msgid "Auto-copy selection"
 msgstr "Výber automatického kopírovania"
 
@@ -745,6 +748,9 @@ msgstr "Zatvoriť zdvojené karty"
 msgid "Close Other Tabs"
 msgstr "Zatvorte ďalšie karty"
 
+msgid "Close Tab"
+msgstr "Zavrieť kartu"
+
 msgid "Close Window"
 msgstr "Zavrieť okno"
 
@@ -1028,6 +1034,9 @@ msgstr "Pred použitím sémantického filtra nakonfigurujte poskytovateľa AI."
 
 msgid "Configure..."
 msgstr "Konfigurovať..."
+
+msgid "Confirm"
+msgstr "Potvrďte"
 
 msgid "Confirm Delete"
 msgstr "Potvrďte Odstrániť"
@@ -1574,6 +1583,9 @@ msgstr "AdresárHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "AdresárHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Zakázať automatické obnovenie"
 
 msgid "Disconnect"
 msgstr "Odpojiť"
@@ -2145,49 +2157,49 @@ msgid "Filter & Verification"
 msgstr "Filtrovanie a overenie"
 
 msgid "Filter Files by Date"
-msgstr ""
+msgstr "Filtrovať súbory podľa dátumu"
 
 msgid "Filter Files by Extension"
-msgstr ""
+msgstr "Filtrovať súbory podľa prípony"
 
 msgid "Filter Files by Name"
-msgstr ""
+msgstr "Filtrovať súbory podľa názvu"
 
 msgid "Filter Files by Pattern"
-msgstr ""
+msgstr "Filtrovať súbory podľa vzoru"
 
 msgid "Filter cleared"
-msgstr ""
+msgstr "Filter je vyčistený"
 
 msgid "Filter commands..."
 msgstr "Filtrovať príkazy..."
 
 msgid "Filter icons by name…"
-msgstr ""
+msgstr "Filtrovať ikony podľa názvu…"
 
 msgid "FilterByDate"
-msgstr ""
+msgstr "FilterByDate"
 
 msgid "FilterByExt"
-msgstr ""
+msgstr "FilterByExt"
 
 msgid "FilterByName"
-msgstr ""
+msgstr "FilterByName"
 
 msgid "FilterByPattern"
-msgstr ""
+msgstr "FilterPodľaVzoru"
 
 msgid "FilterClear"
-msgstr ""
+msgstr "FilterClear"
 
 msgid "Find"
-msgstr ""
+msgstr "Nájsť"
 
 msgid "Find & Replace"
-msgstr ""
+msgstr "Nájsť a nahradiť"
 
 msgid "Find Duplicate Files"
-msgstr ""
+msgstr "Nájsť duplicitné súbory"
 
 #: src/atbcmder/ui/search_dlg.py:120
 #: src/atbcmder/ui/search_dlg.py:321
@@ -2204,100 +2216,105 @@ msgid "Find Next"
 msgstr "Hľadať ďalší"
 
 msgid "Find Prev"
-msgstr ""
+msgstr "Nájsť Predch"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Nájsť predchádzajúce"
 
 msgid "Find text inside files..."
-msgstr ""
+msgstr "Nájsť text v súboroch..."
 
 msgid "Find text..."
-msgstr ""
+msgstr "Nájsť text..."
 
 msgid "Find word at cursor"
-msgstr ""
+msgstr "Nájdite slovo na kurzore"
 
 msgid "Find:"
-msgstr ""
+msgstr "Nájsť:"
 
 msgid "FindDupes"
-msgstr ""
+msgstr "FindDupes"
 
 msgid "First"
-msgstr ""
+msgstr "Po prvé"
 
 msgid "First Difference"
-msgstr ""
+msgstr "Prvý rozdiel"
 
 msgid "First letter uppercase"
-msgstr ""
+msgstr "Prvé písmeno veľké"
 
 msgid "First split file must end with .001 extension."
-msgstr ""
+msgstr "Prvý rozdelený súbor musí končiť príponou .001."
 
 msgid "Fit"
 msgstr "Prispôsobiť"
 
 msgid "Fit height"
-msgstr ""
+msgstr "Prispôsobená výška"
 
 msgid "Fit width"
-msgstr ""
+msgstr "Prispôsobiť šírku"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Opravené"
 
 msgid "Flat View Selection"
-msgstr ""
+msgstr "Výber plochého zobrazenia"
 
 msgid "Flat buttons"
-msgstr ""
+msgstr "Ploché gombíky"
 
 msgid "Flat view"
-msgstr ""
+msgstr "Plochý výhľad"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
+"Ploché zobrazenie skrátené pri %d súboroch – zúžiť rozsah alebo "
+"zvýšiť soft_cap v nastaveniach"
 
 msgid "Focus Command Line"
-msgstr ""
+msgstr "Príkazový riadok Focus"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "Zamerajte sa na stromový pohľad"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "Príkazový riadok zamerania"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "Zamerajte sa na najbezpečnejšiu položku"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "Zamerajte sa na najbezpečnejšie"
 
 msgid "Folder"
-msgstr ""
+msgstr "Priečinok"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "Karty priečinkov"
 
 msgid "Folder sort mode:"
-msgstr ""
+msgstr "Režim triedenia priečinkov:"
+
+msgid "Folder tabs"
+msgstr "Karty priečinkov"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Najprv priečinky"
 
 msgid "Follow links"
-msgstr ""
+msgstr "Postupujte podľa odkazov"
 
 msgid "Follow links (tri-state)"
-msgstr ""
+msgstr "Sledovať odkazy (trojštátne)"
 
 msgid "Font size:"
-msgstr ""
+msgstr "Veľkosť písma:"
 
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
@@ -2309,7 +2326,10 @@ msgid "Fonts"
 msgstr "Písma"
 
 msgid "Fonts configuration"
-msgstr ""
+msgstr "Konfigurácia písiem"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Pre nasledujúce cesty a ich podadresáre:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3105,6 +3125,9 @@ msgstr "Môj server (voliteľné)"
 msgid "Name"
 msgstr "Meno"
 
+msgid "Name already exists or invalid."
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Meno:"
@@ -3171,8 +3194,14 @@ msgstr "Nové vyhľadávanie"
 msgid "New Search Clear Filters"
 msgstr "Nové vyhľadávanie Vymazať filtre"
 
+msgid "New Tab"
+msgstr ""
+
 msgid "New files position:"
 msgstr "Nové umiestnenie súborov:"
+
+msgid "New name:"
+msgstr ""
 
 msgid "New tab"
 msgstr "Nová karta"
@@ -3251,10 +3280,8 @@ msgstr "Nenašli sa žiadne zodpovedajúce rozdelené diely."
 msgid "No results found."
 msgstr "Nenašli sa žiadne výsledky."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
+msgid "No saved tab sets found."
 msgstr ""
-"Neboli nájdené žiadne uložené sady kariet. Použite najprv Karty "
-"> Uložiť obľúbené karty."
 
 msgid "No sorting"
 msgstr "Žiadne triedenie"
@@ -3593,6 +3620,9 @@ msgstr "Zásuvné moduly"
 msgid "Plugins configuration"
 msgstr "Konfigurácia pluginov"
 
+msgid "Polling interval (seconds):"
+msgstr ""
+
 msgid "Port:"
 msgstr "Port:"
 
@@ -3797,6 +3827,9 @@ msgstr "Obnoviť zoznam stromov"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Obnoviť bez vymazania výberu"
+
+msgid "Refresh file list"
+msgstr ""
 
 msgid "Refresh network connections"
 msgstr "Obnovte sieťové pripojenia"
@@ -4047,6 +4080,9 @@ msgstr "Uložiť kartu"
 msgid "Save Tabs"
 msgstr "Uložiť karty"
 
+msgid "Save Tabs to File"
+msgstr ""
+
 msgid "Save and connect to this server"
 msgstr "Uložte a pripojte sa k tomuto serveru"
 
@@ -4057,6 +4093,9 @@ msgstr "Uložte zmeny tohto pripojenia"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Uložiť aktuálne karty do nových obľúbených kariet"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
 
 msgid "Save tab"
 msgstr "Uložiť kartu"
@@ -4087,9 +4126,6 @@ msgstr "Uložené"
 
 msgid "Saved Connections"
 msgstr "Uložené pripojenia"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Uložené sady kariet:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Skenuje sa... %d adresárov, %d súborov"
@@ -4888,6 +4924,9 @@ msgstr "Zoradiť podľa veľkosti"
 msgid "Sort descending"
 msgstr "Zoradiť zostupne"
 
+msgid "Sort..."
+msgstr ""
+
 msgid "SortBy"
 msgstr "Zoradiť podľa"
 
@@ -5644,6 +5683,9 @@ msgstr "čo by ste chceli robiť?"
 msgid "When &directory exists:"
 msgstr "Keď &adresár existuje:"
 
+msgid "When application is in the background"
+msgstr ""
+
 msgid "When cannot set &property:"
 msgstr "Kedy nie je možné nastaviť &vlastnosť:"
 
@@ -5658,6 +5700,12 @@ msgstr "Keď súbor existuje:"
 
 msgid "When file exists:"
 msgstr "Keď súbor existuje:"
+
+msgid "When files are created, deleted or renamed"
+msgstr ""
+
+msgid "When size, date or attributes change"
+msgstr ""
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

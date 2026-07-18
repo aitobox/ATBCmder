@@ -415,6 +415,9 @@ msgstr "오디오"
 msgid "Audio Player"
 msgstr "오디오 플레이어"
 
+msgid "Auto refresh"
+msgstr "자동 새로고침"
+
 msgid "Auto-copy selection"
 msgstr "자동 복사 선택"
 
@@ -743,6 +746,9 @@ msgstr "중복 탭 닫기"
 msgid "Close Other Tabs"
 msgstr "다른 탭 닫기"
 
+msgid "Close Tab"
+msgstr "탭 닫기"
+
 msgid "Close Window"
 msgstr "창 닫기"
 
@@ -1026,6 +1032,9 @@ msgstr "의미 체계 필터를 사용하기 전에 AI 공급자를 구성하세
 
 msgid "Configure..."
 msgstr "구성..."
+
+msgid "Confirm"
+msgstr "확인"
 
 msgid "Confirm Delete"
 msgstr "삭제 확인"
@@ -1572,6 +1581,9 @@ msgstr "디렉토리핫리스트새로고침"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "디렉토리핫리스트정렬 기준"
+
+msgid "Disable auto-refresh"
+msgstr "자동 새로고침 비활성화"
 
 msgid "Disconnect"
 msgstr "연결 끊기"
@@ -2285,6 +2297,9 @@ msgstr "폴더 탭"
 msgid "Folder sort mode:"
 msgstr "폴더 정렬 모드:"
 
+msgid "Folder tabs"
+msgstr "폴더 탭"
+
 msgid "Folders first"
 msgstr "폴더 먼저"
 
@@ -2308,6 +2323,9 @@ msgstr "글꼴"
 
 msgid "Fonts configuration"
 msgstr "글꼴 구성"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "다음 경로 및 해당 하위 디렉터리의 경우:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3099,6 +3117,9 @@ msgstr "내 서버(선택 사항)"
 msgid "Name"
 msgstr "이름"
 
+msgid "Name already exists or invalid."
+msgstr "이름이 이미 존재하거나 유효하지 않습니다."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "이름:"
@@ -3161,8 +3182,14 @@ msgstr "새로운 검색"
 msgid "New Search Clear Filters"
 msgstr "새로운 검색 필터 지우기"
 
+msgid "New Tab"
+msgstr "새 탭"
+
 msgid "New files position:"
 msgstr "새 파일 위치:"
+
+msgid "New name:"
+msgstr "새 이름:"
 
 msgid "New tab"
 msgstr "새 탭"
@@ -3241,8 +3268,8 @@ msgstr "일치하는 분할 부품을 찾을 수 없습니다."
 msgid "No results found."
 msgstr "검색된 결과가 없습니다."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr "저장된 탭 세트를 찾을 수 없습니다. 먼저 탭 > 즐겨찾는 탭 저장을 사용하십시오."
+msgid "No saved tab sets found."
+msgstr "저장된 탭 세트가 없습니다."
 
 msgid "No sorting"
 msgstr "정렬 없음"
@@ -3581,6 +3608,9 @@ msgstr "플러그인"
 msgid "Plugins configuration"
 msgstr "플러그인 구성"
 
+msgid "Polling interval (seconds):"
+msgstr "폴링 간격(초):"
+
 msgid "Port:"
 msgstr "포트:"
 
@@ -3785,6 +3815,9 @@ msgstr "트리 목록 새로 고침"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "선택을 지우지 않고 새로 고침"
+
+msgid "Refresh file list"
+msgstr "파일 목록 새로 고침"
 
 msgid "Refresh network connections"
 msgstr "네트워크 연결 새로 고침"
@@ -4035,6 +4068,9 @@ msgstr "저장 탭"
 msgid "Save Tabs"
 msgstr "탭 저장"
 
+msgid "Save Tabs to File"
+msgstr "탭을 파일에 저장"
+
 msgid "Save and connect to this server"
 msgstr "저장하고 이 서버에 연결"
 
@@ -4045,6 +4081,9 @@ msgstr "이 연결에 대한 변경 사항 저장"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "현재 탭을 새 즐겨찾기에 저장"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "현재 창 위치, 크기 및 분배기 비율 저장"
 
 msgid "Save tab"
 msgstr "저장 탭"
@@ -4075,9 +4114,6 @@ msgstr "저장됨"
 
 msgid "Saved Connections"
 msgstr "저장된 연결"
-
-msgid "Saved tab sets:\n\n"
-msgstr "저장된 탭 세트:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "검색 중... %d개 디렉토리, %d개 파일"
@@ -4522,154 +4558,154 @@ msgid "Show Directory Hotlist"
 msgstr "디렉토리 핫리스트 표시"
 
 msgid "Show Directory Tree Panel"
-msgstr ""
+msgstr "디렉토리 트리 패널 표시"
 
 msgid "Show Drive Buttons"
-msgstr ""
+msgstr "드라이브 버튼 표시"
 
 msgid "Show Drives List"
-msgstr ""
+msgstr "드라이브 목록 표시"
 
 msgid "Show Extended Selection by Pattern"
-msgstr ""
+msgstr "패턴별로 확장된 선택 표시"
 
 msgid "Show Extended View"
-msgstr ""
+msgstr "확장된 보기 표시"
 
 msgid "Show File Information"
-msgstr ""
+msgstr "파일 정보 표시"
 
 msgid "Show File Properties"
-msgstr ""
+msgstr "파일 속성 표시"
 
 msgid "Show Filename List"
-msgstr ""
+msgstr "파일 이름 목록 표시"
 
 msgid "Show Files"
-msgstr ""
+msgstr "파일 표시"
 
 msgid "Show Filter"
-msgstr ""
+msgstr "필터 표시"
 
 msgid "Show Folder Information"
-msgstr ""
+msgstr "폴더 정보 표시"
 
 msgid "Show Graphics"
-msgstr ""
+msgstr "그래픽 표시"
 
 msgid "Show Horizontal Tabs"
-msgstr ""
+msgstr "가로 탭 표시"
 
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "메뉴바 표시"
 
 msgid "Show Message"
-msgstr ""
+msgstr "메시지 표시"
 
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "마우스 메시지 표시"
 
 msgid "Show Move Dialog"
-msgstr ""
+msgstr "이동 대화상자 표시"
 
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "새 탭 대화 상자 표시"
 
 msgid "Show Office"
-msgstr ""
+msgstr "쇼 오피스"
 
 msgid "Show Operations Log"
-msgstr ""
+msgstr "작업 로그 표시"
 
 msgid "Show Options Dialog"
-msgstr ""
+msgstr "옵션 대화 상자 표시"
 
 msgid "Show Panel"
-msgstr ""
+msgstr "패널 표시"
 
 msgid "Show Path"
-msgstr ""
+msgstr "경로 표시"
 
 msgid "Show Plugins"
-msgstr ""
+msgstr "플러그인 표시"
 
 msgid "Show Progress Bar"
-msgstr ""
+msgstr "진행률 표시줄 표시"
 
 msgid "Show Quick Filter Bar"
-msgstr ""
+msgstr "빠른 필터 표시줄 표시"
 
 msgid "Show Rename Dialog"
-msgstr ""
+msgstr "이름 바꾸기 대화 상자 표시"
 
 msgid "Show Shortcut Bar"
-msgstr ""
+msgstr "바로가기 바 표시"
 
 msgid "Show Status Bar"
-msgstr ""
+msgstr "상태 표시줄 표시"
 
 msgid "Show String"
-msgstr ""
+msgstr "문자열 표시"
 
 msgid "Show System Information"
-msgstr ""
+msgstr "시스템 정보 표시"
 
 msgid "Show Tab Bar"
-msgstr ""
+msgstr "탭 표시줄 표시"
 
 msgid "Show Tab Options"
-msgstr ""
+msgstr "탭 옵션 표시"
 
 msgid "Show Tabs"
-msgstr ""
+msgstr "탭 표시"
 
 msgid "Show Tabs List"
-msgstr ""
+msgstr "탭 목록 표시"
 
 msgid "Show Tabs Popup"
-msgstr ""
+msgstr "탭 팝업 표시"
 
 msgid "Show Toolbar"
-msgstr ""
+msgstr "툴바 표시"
 
 msgid "Show Tree Panel"
-msgstr ""
+msgstr "트리 패널 표시"
 
 msgid "Show Two Drives"
-msgstr ""
+msgstr "두 개의 드라이브 표시"
 
 msgid "Show Vertical Tabs"
-msgstr ""
+msgstr "세로 탭 표시"
 
 msgid "Show asterisk (*) for locked tabs"
-msgstr ""
+msgstr "잠긴 탭에 별표(*) 표시"
 
 msgid "Show captions"
-msgstr ""
+msgstr "캡션 표시"
 
 msgid "Show caret"
-msgstr ""
+msgstr "캐럿 표시"
 
 msgid "Show changelog"
-msgstr ""
+msgstr "변경 내역 표시"
 
 msgid "Show directory history"
-msgstr ""
+msgstr "디렉토리 기록 표시"
 
 msgid "Show directory hotlist"
-msgstr ""
+msgstr "디렉토리 핫리스트 표시"
 
 msgid "Show drive list"
-msgstr ""
+msgstr "드라이브 목록 표시"
 
 msgid "Show file and directory icons"
-msgstr ""
+msgstr "파일 및 디렉터리 아이콘 표시"
 
 msgid "Show hidden files and folders"
-msgstr ""
+msgstr "숨겨진 파일 및 폴더 표시"
 
 msgid "Show log window"
-msgstr ""
+msgstr "로그 창 표시"
 
 msgid "Show only valid environment variables"
 msgstr "유효한 환경 변수만 표시"
@@ -4871,6 +4907,9 @@ msgstr "크기별로 정렬"
 
 msgid "Sort descending"
 msgstr "내림차순 정렬"
+
+msgid "Sort..."
+msgstr "정렬..."
 
 msgid "SortBy"
 msgstr "정렬 기준"
@@ -5624,6 +5663,9 @@ msgstr "무엇을 하고 싶나요?"
 msgid "When &directory exists:"
 msgstr "&디렉토리가 존재하는 경우:"
 
+msgid "When application is in the background"
+msgstr "애플리케이션이 백그라운드에 있을 때"
+
 msgid "When cannot set &property:"
 msgstr "속성을 설정할 수 없는 경우:"
 
@@ -5638,6 +5680,12 @@ msgstr "파일이 존재하는 경우:"
 
 msgid "When file exists:"
 msgstr "파일이 존재하는 경우:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "파일이 생성되거나 삭제되거나 이름이 변경된 경우"
+
+msgid "When size, date or attributes change"
+msgstr "크기, 날짜 또는 속성이 변경되는 경우"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

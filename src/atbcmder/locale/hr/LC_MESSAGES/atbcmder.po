@@ -415,6 +415,9 @@ msgstr "Audio"
 msgid "Audio Player"
 msgstr "Audio Player"
 
+msgid "Auto refresh"
+msgstr "Automatsko osvježavanje"
+
 msgid "Auto-copy selection"
 msgstr "Odabir automatskog kopiranja"
 
@@ -745,6 +748,9 @@ msgstr "Zatvori duple kartice"
 msgid "Close Other Tabs"
 msgstr "Zatvori ostale kartice"
 
+msgid "Close Tab"
+msgstr "Zatvori karticu"
+
 msgid "Close Window"
 msgstr "Zatvori prozor"
 
@@ -1028,6 +1034,9 @@ msgstr ""
 
 msgid "Configure..."
 msgstr "Konfiguriraj..."
+
+msgid "Confirm"
+msgstr "Potvrdi"
 
 msgid "Confirm Delete"
 msgstr "Potvrdite brisanje"
@@ -1574,6 +1583,9 @@ msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Onemogući automatsko osvježavanje"
 
 msgid "Disconnect"
 msgstr "Prekini vezu"
@@ -2275,6 +2287,9 @@ msgstr "Kartice datoteka"
 msgid "Folder sort mode:"
 msgstr "Način sortiranja mapa:"
 
+msgid "Folder tabs"
+msgstr "Kartice mapa"
+
 msgid "Folders first"
 msgstr "Prvo mape"
 
@@ -2298,6 +2313,9 @@ msgstr "Oblik slova"
 
 msgid "Fonts configuration"
 msgstr "Konfiguracija fontova"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Za sljedeće staze i njihove poddirektorije:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3092,6 +3110,9 @@ msgstr "Moj poslužitelj (izborno)"
 msgid "Name"
 msgstr "Ime"
 
+msgid "Name already exists or invalid."
+msgstr "Naziv već postoji ili nije valjan."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Ime:"
@@ -3154,8 +3175,14 @@ msgstr "Nova pretraga"
 msgid "New Search Clear Filters"
 msgstr "Nova pretraga Očisti filtre"
 
+msgid "New Tab"
+msgstr "Nova kartica"
+
 msgid "New files position:"
 msgstr "Novi položaj datoteka:"
+
+msgid "New name:"
+msgstr "Novo ime:"
 
 msgid "New tab"
 msgstr "Nova kartica"
@@ -3232,10 +3259,8 @@ msgstr "Nisu pronađeni odgovarajući podijeljeni dijelovi."
 msgid "No results found."
 msgstr "Nema rezultata."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Nisu pronađeni spremljeni skupovi kartica. Najprije koristite Ka"
-"rtice > Spremi omiljene kartice."
+msgid "No saved tab sets found."
+msgstr "Nisu pronađeni spremljeni skupovi kartica."
 
 msgid "No sorting"
 msgstr "Nema sortiranja"
@@ -3572,6 +3597,9 @@ msgstr "Priključci"
 msgid "Plugins configuration"
 msgstr "Konfiguracija dodataka"
 
+msgid "Polling interval (seconds):"
+msgstr "Interval prozivanja (sekunde):"
+
 msgid "Port:"
 msgstr "Luka:"
 
@@ -3774,6 +3802,9 @@ msgstr "Osvježi popis stabala"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Osvježi bez brisanja odabira"
+
+msgid "Refresh file list"
+msgstr "Osvježi popis datoteka"
 
 msgid "Refresh network connections"
 msgstr "Osvježi mrežne veze"
@@ -4021,6 +4052,9 @@ msgstr "Spremi karticu"
 msgid "Save Tabs"
 msgstr "Spremi kartice"
 
+msgid "Save Tabs to File"
+msgstr "Spremi kartice u datoteku"
+
 msgid "Save and connect to this server"
 msgstr "Spremite i povežite se s ovim poslužiteljem"
 
@@ -4031,6 +4065,11 @@ msgstr "Spremite promjene ove veze"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Spremi otvorenu karticu u novu omiljenu"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
+"Spremite trenutni položaj prozora, veličinu i proporcije razdjel"
+"nika"
 
 msgid "Save tab"
 msgstr "Spremi karticu"
@@ -4061,9 +4100,6 @@ msgstr "Spremljeno"
 
 msgid "Saved Connections"
 msgstr "Spremljene veze"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Spremljeni skupovi kartica:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Skeniranje... %d direktorija, %d datoteka"
@@ -4546,154 +4582,154 @@ msgid "Show Horizontal Tabs"
 msgstr "Prikaži vodoravne kartice"
 
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "Prikaži traku izbornika"
 
 msgid "Show Message"
-msgstr ""
+msgstr "Prikaži poruku"
 
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "Prikaži poruku miša"
 
 msgid "Show Move Dialog"
-msgstr ""
+msgstr "Prikaži dijaloški okvir za premještanje"
 
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "Prikaži dijaloški okvir nove kartice"
 
 msgid "Show Office"
-msgstr ""
+msgstr "Show Office"
 
 msgid "Show Operations Log"
-msgstr ""
+msgstr "Prikaži dnevnik operacija"
 
 msgid "Show Options Dialog"
-msgstr ""
+msgstr "Prikaži dijaloški okvir opcija"
 
 msgid "Show Panel"
-msgstr ""
+msgstr "Prikaži ploču"
 
 msgid "Show Path"
-msgstr ""
+msgstr "Prikaži put"
 
 msgid "Show Plugins"
-msgstr ""
+msgstr "Prikaži dodatke"
 
 msgid "Show Progress Bar"
-msgstr ""
+msgstr "Prikaži traku napretka"
 
 msgid "Show Quick Filter Bar"
-msgstr ""
+msgstr "Prikaži traku brzog filtra"
 
 msgid "Show Rename Dialog"
-msgstr ""
+msgstr "Prikaži dijaloški okvir za preimenovanje"
 
 msgid "Show Shortcut Bar"
-msgstr ""
+msgstr "Prikaži traku prečaca"
 
 msgid "Show Status Bar"
-msgstr ""
+msgstr "Prikaži statusnu traku"
 
 msgid "Show String"
-msgstr ""
+msgstr "Prikaži niz"
 
 msgid "Show System Information"
-msgstr ""
+msgstr "Prikaži informacije o sustavu"
 
 msgid "Show Tab Bar"
-msgstr ""
+msgstr "Prikaži traku kartica"
 
 msgid "Show Tab Options"
-msgstr ""
+msgstr "Prikaži opcije kartice"
 
 msgid "Show Tabs"
-msgstr ""
+msgstr "Prikaži kartice"
 
 msgid "Show Tabs List"
-msgstr ""
+msgstr "Prikaži popis kartica"
 
 msgid "Show Tabs Popup"
-msgstr ""
+msgstr "Prikaži skočni prozor s karticama"
 
 msgid "Show Toolbar"
-msgstr ""
+msgstr "Prikaži alatnu traku"
 
 msgid "Show Tree Panel"
-msgstr ""
+msgstr "Prikaži ploču stabla"
 
 msgid "Show Two Drives"
-msgstr ""
+msgstr "Prikaži dva pogona"
 
 msgid "Show Vertical Tabs"
-msgstr ""
+msgstr "Prikaži okomite kartice"
 
 msgid "Show asterisk (*) for locked tabs"
-msgstr ""
+msgstr "Prikaži zvjezdicu (*) za zaključane kartice"
 
 msgid "Show captions"
-msgstr ""
+msgstr "Prikaži naslove"
 
 msgid "Show caret"
-msgstr ""
+msgstr "Prikaži znak za umetanje"
 
 msgid "Show changelog"
-msgstr ""
+msgstr "Prikaži dnevnik promjena"
 
 msgid "Show directory history"
-msgstr ""
+msgstr "Prikaži povijest imenika"
 
 msgid "Show directory hotlist"
-msgstr ""
+msgstr "Prikaži vruću listu imenika"
 
 msgid "Show drive list"
-msgstr ""
+msgstr "Prikaži popis pogona"
 
 msgid "Show file and directory icons"
-msgstr ""
+msgstr "Prikaži ikone datoteka i direktorija"
 
 msgid "Show hidden files and folders"
-msgstr ""
+msgstr "Prikaži skrivene datoteke i mape"
 
 msgid "Show log window"
-msgstr ""
+msgstr "Prikaži prozor dnevnika"
 
 msgid "Show only valid environment variables"
-msgstr ""
+msgstr "Prikaži samo važeće varijable okoline"
 
 msgid "Show operations log"
-msgstr ""
+msgstr "Prikaži dnevnik operacija"
 
 msgid "Show options menu"
-msgstr ""
+msgstr "Prikaži izbornik opcija"
 
 msgid "Show path in hotlist popup"
-msgstr ""
+msgstr "Prikaži put u skočnom prozoru liste vrućih"
 
 msgid "Show system info"
-msgstr ""
+msgstr "Prikaži informacije o sustavu"
 
 msgid "Show tab options"
-msgstr ""
+msgstr "Prikaži opcije kartice"
 
 msgid "Show transparency"
-msgstr ""
+msgstr "Pokažite transparentnost"
 
 msgid "Show/Hide &Toolbar"
-msgstr ""
+msgstr "Prikaži/sakrij &alatnu traku"
 
 msgid "Show/Hide Semantic Command"
-msgstr ""
+msgstr "Prikaži/sakrij semantičku naredbu"
 
 msgid "Show/Hide Toolbar"
-msgstr ""
+msgstr "Prikaži/sakrij alatnu traku"
 
 msgid "ShowCheckBoxes"
-msgstr ""
+msgstr "ShowCheckBoxes"
 
 msgid "ShowContextMenu"
-msgstr ""
+msgstr "ShowContextMenu"
 
 msgid "ShowCopyDialog"
-msgstr ""
+msgstr "ShowCopyDialog"
 
 msgid "ShowCustomFieldsDialog"
 msgstr "ShowCustomFieldsDialog"
@@ -4856,6 +4892,9 @@ msgstr "Poredaj po veličini"
 
 msgid "Sort descending"
 msgstr "Poredaj silazno"
+
+msgid "Sort..."
+msgstr "Poredaj..."
 
 msgid "SortBy"
 msgstr "Poredaj po"
@@ -5606,6 +5645,9 @@ msgstr "Što biste željeli raditi?"
 msgid "When &directory exists:"
 msgstr "Kada &direktorij postoji:"
 
+msgid "When application is in the background"
+msgstr "Kada je aplikacija u pozadini"
+
 msgid "When cannot set &property:"
 msgstr "Kada se ne može postaviti &svojstvo:"
 
@@ -5620,6 +5662,12 @@ msgstr "Kad datoteka postoji:"
 
 msgid "When file exists:"
 msgstr "Kada datoteka postoji:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Kada se datoteke stvaraju, brišu ili preimenuju"
+
+msgid "When size, date or attributes change"
+msgstr "Kada se promijeni veličina, datum ili atributi"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

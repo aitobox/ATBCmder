@@ -417,6 +417,9 @@ msgstr "Lyd"
 msgid "Audio Player"
 msgstr "Lydspiller"
 
+msgid "Auto refresh"
+msgstr "Automatisk oppdatering"
+
 msgid "Auto-copy selection"
 msgstr "Autokopier valg"
 
@@ -744,6 +747,9 @@ msgstr "Lukk dupliserte faner"
 msgid "Close Other Tabs"
 msgstr "Lukk Andre faner"
 
+msgid "Close Tab"
+msgstr "Lukk fanen"
+
 msgid "Close Window"
 msgstr "Lukk vinduet"
 
@@ -1026,6 +1032,9 @@ msgstr "Konfigurer en AI-leverandør før du bruker Semantic Filter."
 
 msgid "Configure..."
 msgstr "Konfigurer..."
+
+msgid "Confirm"
+msgstr "Bekreft"
 
 msgid "Confirm Delete"
 msgstr "Bekreft sletting"
@@ -1573,6 +1582,9 @@ msgstr "DirectoryHotlistRefresh"
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
 
+msgid "Disable auto-refresh"
+msgstr "Deaktiver automatisk oppdatering"
+
 msgid "Disconnect"
 msgstr "Koble fra"
 
@@ -1921,10 +1933,10 @@ msgid "ExpandAll"
 msgstr "Utvid Alle"
 
 msgid "Export Configuration"
-msgstr ""
+msgstr "Eksporter konfigurasjon"
 
 msgid "Export configuration to file"
-msgstr ""
+msgstr "Eksporter konfigurasjon til fil"
 
 #: src/atbcmder/core/fs_model.py:65
 msgid "Ext"
@@ -1935,91 +1947,91 @@ msgid "Extension"
 msgstr "Ending"
 
 msgid "Extension Template:"
-msgstr ""
+msgstr "Utvidelsesmal:"
 
 msgid "External Archive Programs"
-msgstr ""
+msgstr "Eksterne arkivprogrammer"
 
 msgid "External Editor"
-msgstr ""
+msgstr "Ekstern redaktør"
 
 msgid "External Viewer"
-msgstr ""
+msgstr "Ekstern Viewer"
 
 msgid "External command"
-msgstr ""
+msgstr "Ekstern kommando"
 
 #: src/atbcmder/ui/options/page_log.py:168
 msgid "External command line execution"
 msgstr "Utføring av ekstern kommandolinje"
 
 msgid "Extract Files"
-msgstr ""
+msgstr "Pakk ut filer"
 
 msgid "Extract Files from Archive"
-msgstr ""
+msgstr "Trekk ut filer fra arkivet"
 
 msgid "Extract files from archive"
-msgstr ""
+msgstr "Pakk ut filer fra arkivet"
 
 #: src/atbcmder/ui/main_window.py:1413
 msgid "Extract here..."
 msgstr "Pakk ut her..."
 
 msgid "Extract to directory:"
-msgstr ""
+msgstr "Pakk ut til katalogen:"
 
 msgid "ExtractFilesFromArchive"
-msgstr ""
+msgstr "Trekk ut filer fra arkivet"
 
 msgid "Extracting archive..."
-msgstr ""
+msgstr "Trekker ut arkiv..."
 
 msgid "Extraction completed successfully."
-msgstr ""
+msgstr "Utvinning fullført."
 
 #: src/atbcmder/ui/main_window.py:1211
 msgid "F&avorites"
 msgstr "Favo&ritter"
 
 msgid "F10 Exit"
-msgstr ""
+msgstr "F10 Avslutt"
 
 msgid "F3 View"
-msgstr ""
+msgstr "F3 Vis"
 
 msgid "F4 Edit"
-msgstr ""
+msgstr "F4 Rediger"
 
 msgid "F5 Copy"
-msgstr ""
+msgstr "F5 Kopi"
 
 msgid "F6 Move"
-msgstr ""
+msgstr "F6 Flytt"
 
 msgid "F7 Mkdir"
-msgstr ""
+msgstr "F7 Mkdir"
 
 msgid "F8 Delete"
-msgstr ""
+msgstr "F8 Slett"
 
 msgid "F9 Refresh"
-msgstr ""
+msgstr "F9 Oppdater"
 
 msgid "Failed"
-msgstr ""
+msgstr "Mislyktes"
 
 msgid "Failed to export configuration: {0}"
-msgstr ""
+msgstr "Kunne ikke eksportere konfigurasjon: {0}"
 
 msgid "Failed to import configuration: {0}"
-msgstr ""
+msgstr "Kunne ikke importere konfigurasjon: {0}"
 
 msgid "Failed: %s"
-msgstr ""
+msgstr "Mislyktes: %s"
 
 msgid "Fast"
-msgstr ""
+msgstr "Rask"
 
 #: src/atbcmder/ui/main_window.py:3761
 #: src/atbcmder/ui/main_window.py:3765
@@ -2027,7 +2039,7 @@ msgid "Favorite Tabs"
 msgstr "Favorittfane"
 
 msgid "Favorites configuration"
-msgstr ""
+msgstr "Favorittkonfigurasjon"
 
 #: src/atbcmder/ui/main_window.py:706
 #: src/atbcmder/ui/main_window.py:1508
@@ -2038,80 +2050,80 @@ msgid "File '%s' not found in opposite panel."
 msgstr "Filen '%s' ble ikke funnet i motsatt panel."
 
 msgid "File Associations"
-msgstr ""
+msgstr "Filforeninger"
 
 msgid "File Attributes"
-msgstr ""
+msgstr "Filattributter"
 
 msgid "File Conflict"
-msgstr ""
+msgstr "Filkonflikt"
 
 msgid "File Exit"
-msgstr ""
+msgstr "Fil Avslutt"
 
 msgid "File Lists"
-msgstr ""
+msgstr "Fillister"
 
 msgid "File Name Template:"
-msgstr ""
+msgstr "Filnavnmal:"
 
 msgid "File Operations Configuration"
-msgstr ""
+msgstr "Konfigurasjon av filoperasjoner"
 
 msgid "File Ops"
-msgstr ""
+msgstr "Fil Ops"
 
 msgid "File Panel"
-msgstr ""
+msgstr "Filpanel"
 
 msgid "File Properties"
-msgstr ""
+msgstr "Filegenskaper"
 
 msgid "File Properties / Attributes"
 msgstr "Filegenskaper / Attributter"
 
 msgid "File Save"
-msgstr ""
+msgstr "Fil Lagre"
 
 msgid "File Views"
-msgstr ""
+msgstr "Filvisninger"
 
 msgid "File already exists: %s"
-msgstr ""
+msgstr "Filen eksisterer allerede: %s"
 
 msgid "File association"
-msgstr ""
+msgstr "Filtilknytning"
 
 msgid "File associations"
-msgstr ""
+msgstr "Filassosiasjoner"
 
 msgid "File names pattern:"
-msgstr ""
+msgstr "Filnavnmønster:"
 
 #: src/atbcmder/ui/options/page_log.py:146
 msgid "File operation log file"
 msgstr "Loggfil for filoperasjoner"
 
 msgid "File operations settings"
-msgstr ""
+msgstr "Innstillinger for filoperasjoner"
 
 msgid "File size:"
-msgstr ""
+msgstr "Filstørrelse:"
 
 msgid "File system plugins"
-msgstr ""
+msgstr "Filsystem-plugins"
 
 msgid "FileAssoc"
-msgstr ""
+msgstr "FileAssoc"
 
 msgid "FileInfo"
-msgstr ""
+msgstr "FileInfo"
 
 msgid "Filename style:"
-msgstr ""
+msgstr "Filnavn stil:"
 
 msgid "FilenameList"
-msgstr ""
+msgstr "Filnavnliste"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -2122,67 +2134,67 @@ msgid "Files"
 msgstr "Filer"
 
 msgid "Files and Directories"
-msgstr ""
+msgstr "Filer og kataloger"
 
 msgid "Files are identical"
 msgstr "Filerne er identiske"
 
 msgid "Files first"
-msgstr ""
+msgstr "Filer først"
 
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
-msgstr ""
+msgstr "Filer: %d, Dirs: %d, Størrelse: %s (%d byte)"
 
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr ""
+msgstr "Filer: %d, Dirs: %d, Størrelse: ??? (???)"
 
 msgid "Filter & Verification"
-msgstr ""
+msgstr "Filter og bekreftelse"
 
 msgid "Filter Files by Date"
-msgstr ""
+msgstr "Filtrer filer etter dato"
 
 msgid "Filter Files by Extension"
-msgstr ""
+msgstr "Filtrer filer etter utvidelse"
 
 msgid "Filter Files by Name"
-msgstr ""
+msgstr "Filtrer filer etter navn"
 
 msgid "Filter Files by Pattern"
-msgstr ""
+msgstr "Filtrer filer etter mønster"
 
 msgid "Filter cleared"
-msgstr ""
+msgstr "Filter tømt"
 
 msgid "Filter commands..."
 msgstr "Filtrer kommandoer..."
 
 msgid "Filter icons by name…"
-msgstr ""
+msgstr "Filtrer ikoner etter navn..."
 
 msgid "FilterByDate"
-msgstr ""
+msgstr "FilterByDate"
 
 msgid "FilterByExt"
-msgstr ""
+msgstr "FilterByExt"
 
 msgid "FilterByName"
-msgstr ""
+msgstr "FilterByName"
 
 msgid "FilterByPattern"
-msgstr ""
+msgstr "FilterByPattern"
 
 msgid "FilterClear"
-msgstr ""
+msgstr "FilterClear"
 
 msgid "Find"
-msgstr ""
+msgstr "Finn"
 
 msgid "Find & Replace"
-msgstr ""
+msgstr "Finn og erstatt"
 
 msgid "Find Duplicate Files"
-msgstr ""
+msgstr "Finn dupliserte filer"
 
 #: src/atbcmder/ui/search_dlg.py:120
 #: src/atbcmder/ui/search_dlg.py:321
@@ -2199,100 +2211,105 @@ msgid "Find Next"
 msgstr "Finn neste"
 
 msgid "Find Prev"
-msgstr ""
+msgstr "Finn forrige"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Finn forrige"
 
 msgid "Find text inside files..."
-msgstr ""
+msgstr "Finn tekst i filer..."
 
 msgid "Find text..."
-msgstr ""
+msgstr "Finn tekst..."
 
 msgid "Find word at cursor"
-msgstr ""
+msgstr "Finn ord ved markøren"
 
 msgid "Find:"
-msgstr ""
+msgstr "Finn:"
 
 msgid "FindDupes"
-msgstr ""
+msgstr "Finn Dupes"
 
 msgid "First"
-msgstr ""
+msgstr "Først"
 
 msgid "First Difference"
-msgstr ""
+msgstr "Første forskjell"
 
 msgid "First letter uppercase"
-msgstr ""
+msgstr "Første bokstav med stor bokstav"
 
 msgid "First split file must end with .001 extension."
-msgstr ""
+msgstr "Første delte fil må slutte med filtypen .001."
 
 msgid "Fit"
 msgstr "Tilpass"
 
 msgid "Fit height"
-msgstr ""
+msgstr "Tilpass høyde"
 
 msgid "Fit width"
-msgstr ""
+msgstr "Tilpass bredde"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Fikset"
 
 msgid "Flat View Selection"
-msgstr ""
+msgstr "Flat View Selection"
 
 msgid "Flat buttons"
-msgstr ""
+msgstr "Flate knapper"
 
 msgid "Flat view"
-msgstr ""
+msgstr "Flat utsikt"
 
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
+"Flat visning avkortet ved %d filer – begrense omfanget eller hev"
+"e soft_cap i innstillingene"
 
 msgid "Focus Command Line"
-msgstr ""
+msgstr "Fokus kommandolinje"
 
 msgid "Focus Tree View"
-msgstr ""
+msgstr "Fokus på trevisning"
 
 msgid "Focus command line"
-msgstr ""
+msgstr "Fokus kommandolinje"
 
 msgid "Focus on Safest Item"
-msgstr ""
+msgstr "Fokuser på det sikreste elementet"
 
 msgid "Focus on safest"
-msgstr ""
+msgstr "Fokuser på det sikreste"
 
 msgid "Folder"
-msgstr ""
+msgstr "Mappe"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "Fane"
 
 msgid "Folder sort mode:"
-msgstr ""
+msgstr "Mappesorteringsmodus:"
+
+msgid "Folder tabs"
+msgstr "Mappefaner"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Mapper først"
 
 msgid "Follow links"
-msgstr ""
+msgstr "Følg lenker"
 
 msgid "Follow links (tri-state)"
-msgstr ""
+msgstr "Følg lenker (tri-state)"
 
 msgid "Font size:"
-msgstr ""
+msgstr "Skriftstørrelse:"
 
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
@@ -2304,7 +2321,10 @@ msgid "Fonts"
 msgstr "Fonter"
 
 msgid "Fonts configuration"
-msgstr ""
+msgstr "Skriftkonfigurasjon"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "For følgende stier og deres underkataloger:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3095,6 +3115,9 @@ msgstr "Min server (valgfritt)"
 msgid "Name"
 msgstr "Navn"
 
+msgid "Name already exists or invalid."
+msgstr "Navnet finnes allerede eller er ugyldig."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Navn:"
@@ -3161,8 +3184,14 @@ msgstr "Nytt søk"
 msgid "New Search Clear Filters"
 msgstr "Nytt søk Tøm filtre"
 
+msgid "New Tab"
+msgstr "Ny fane"
+
 msgid "New files position:"
 msgstr "Ny filposisjon:"
+
+msgid "New name:"
+msgstr "Nytt navn:"
 
 msgid "New tab"
 msgstr "Ny fane"
@@ -3241,10 +3270,8 @@ msgstr "Ingen samsvarende delte deler funnet."
 msgid "No results found."
 msgstr "Ingen resultater funnet."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Ingen lagrede fanesett funnet. Bruk Faner > Lagre favorittfaner "
-"først."
+msgid "No saved tab sets found."
+msgstr "Fant ingen lagrede fanesett."
 
 msgid "No sorting"
 msgstr "Ingen sortering"
@@ -3583,6 +3610,9 @@ msgstr "Pluginer"
 msgid "Plugins configuration"
 msgstr "Konfigurasjon av plugins"
 
+msgid "Polling interval (seconds):"
+msgstr "Polling-intervall (sekunder):"
+
 msgid "Port:"
 msgstr "Port:"
 
@@ -3785,6 +3815,9 @@ msgstr "Oppdater trelisten"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Oppdater uten å slette utvalget"
+
+msgid "Refresh file list"
+msgstr "Oppdater fillisten"
 
 msgid "Refresh network connections"
 msgstr "Oppdater nettverkstilkoblinger"
@@ -4034,6 +4067,9 @@ msgstr "Lagre-fanen"
 msgid "Save Tabs"
 msgstr "Lagre faner"
 
+msgid "Save Tabs to File"
+msgstr "Lagre faner til fil"
+
 msgid "Save and connect to this server"
 msgstr "Lagre og koble til denne serveren"
 
@@ -4044,6 +4080,9 @@ msgstr "Lagre endringer i denne tilkoblingen"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Lagr aktiv fane som ny favorittfane"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "Lagre gjeldende vindusposisjon, størrelse og splitterproporsjoner"
 
 msgid "Save tab"
 msgstr "Lagre-fanen"
@@ -4074,9 +4113,6 @@ msgstr "Lagret"
 
 msgid "Saved Connections"
 msgstr "Lagrede tilkoblinger"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Lagrede fanesett:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Skanner ... %d dirs, %d filer"
@@ -4870,6 +4906,9 @@ msgstr "Sorter etter størrelse"
 msgid "Sort descending"
 msgstr "Sorter synkende"
 
+msgid "Sort..."
+msgstr "Sorter..."
+
 msgid "SortBy"
 msgstr "SortBy"
 
@@ -5131,59 +5170,59 @@ msgid "TabsPopup"
 msgstr "TabsPopup"
 
 msgid "Tag"
-msgstr ""
+msgstr "Tag"
 
 msgid "Tag Expand"
-msgstr ""
+msgstr "Tag Utvid"
 
 #: src/atbcmder/ui/main_window.py:980
 msgid "Target &= Source"
 msgstr "Mål &= kilde"
 
 msgid "Target = source directory"
-msgstr ""
+msgstr "Mål = kildekatalog"
 
 msgid "Terminal configuration"
-msgstr ""
+msgstr "Terminalkonfigurasjon"
 
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Test"
-msgstr ""
+msgstr "Test"
 
 msgid "Test Archive"
 msgstr "Test arkiv"
 
 msgid "Test Connection"
-msgstr ""
+msgstr "Test tilkobling"
 
 msgid "Test Current Selection"
-msgstr ""
+msgstr "Test gjeldende valg"
 
 msgid "Test Model API"
-msgstr ""
+msgstr "Test modell API"
 
 msgid "Test Result"
-msgstr ""
+msgstr "Testresultat"
 
 msgid "Testing Model API..."
-msgstr ""
+msgstr "Tester modell-API..."
 
 msgid "Testing..."
-msgstr ""
+msgstr "Tester..."
 
 msgid "Testing…"
-msgstr ""
+msgstr "Tester …"
 
 msgid "Text '%s' not found."
-msgstr ""
+msgstr "Teksten «%s» ble ikke funnet."
 
 msgid "Text Files"
-msgstr ""
+msgstr "Tekstfiler"
 
 msgid "Text Files (*.txt)"
-msgstr ""
+msgstr "Tekstfiler (*.txt)"
 
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Tekstfiler (*.txt);;Alle filer (*)"
@@ -5200,20 +5239,25 @@ msgid ""
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
 " permanently delete this item?"
 msgstr ""
+"Volumet har ikke papirkurv (papirkurv).\n\n\"%s\" vil bli slette"
+"t permanent og kan ikke gjenopprettes.\n\nVil du slette dette el"
+"ementet permanent?"
 
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr ""
+"Det er %d filoperasjon(er) som fortsatt pågår.\n\nEr du sikker p"
+"å at du vil avbryte og avslutte?"
 
 msgid "Thumbnails View Mode"
-msgstr ""
+msgstr "Visningsmodus for miniatyrbilder"
 
 msgid "Thumbnails view"
-msgstr ""
+msgstr "Miniatyrbilder"
 
 msgid "Timeouts"
-msgstr ""
+msgstr "Tidsavbrudd"
 
 #: src/atbcmder/ui/copy_dialog.py:84
 #: src/atbcmder/ui/copy_dialog.py:369
@@ -5221,99 +5265,99 @@ msgid "To:"
 msgstr "Til:"
 
 msgid "Toggle Between Panels"
-msgstr ""
+msgstr "Veksle mellom paneler"
 
 msgid "Toggle Button Bar Visibility"
-msgstr ""
+msgstr "Synlighet for knappelinje"
 
 msgid "Toggle File Selection"
-msgstr ""
+msgstr "Veksle filvalg"
 
 msgid "Toggle Flat View Mode"
-msgstr ""
+msgstr "Veksle Flat View Mode"
 
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "Slå på fullskjerm"
 
 msgid "Toggle Fullscreen Console"
-msgstr ""
+msgstr "Slå av fullskjermkonsoll"
 
 msgid "Toggle Hidden Files"
-msgstr ""
+msgstr "Slå på skjulte filer"
 
 msgid "Toggle Numlock"
-msgstr ""
+msgstr "Slå på Numlock"
 
 msgid "Toggle Quick View Panel"
-msgstr ""
+msgstr "Bytt hurtigvisningspanel"
 
 msgid "Toggle Show/Hide Files"
-msgstr ""
+msgstr "Slå Vis/Skjul filer"
 
 msgid "Toggle System Files"
-msgstr ""
+msgstr "Bytt systemfiler"
 
 msgid "Toggle between panels"
-msgstr ""
+msgstr "Veksle mellom paneler"
 
 #: src/atbcmder/ui/quick_search_overlay.py:39
 msgid "Toggle between search or filter"
 msgstr "Skift mellem søking og filtrering"
 
 msgid "Toggle buttons"
-msgstr ""
+msgstr "Veksleknapper"
 
 msgid "Toggle case-sensitive sort"
-msgstr ""
+msgstr "Veksle mellom små og store bokstaver"
 
 msgid "Toggle command line"
-msgstr ""
+msgstr "Bytt kommandolinje"
 
 msgid "Toggle directory tree"
-msgstr ""
+msgstr "Slå av/på katalogtreet"
 
 msgid "Toggle drive buttons"
-msgstr ""
+msgstr "Veksle mellom kjøreknapper"
 
 msgid "Toggle full screen"
-msgstr ""
+msgstr "Slå på fullskjerm"
 
 msgid "Toggle hidden files"
-msgstr ""
+msgstr "Veksle skjulte filer"
 
 msgid "Toggle mark all"
-msgstr ""
+msgstr "Veksle merk alle"
 
 msgid "Toggle menu bar"
-msgstr ""
+msgstr "Bytt menylinje"
 
 msgid "Toggle quick filter panel"
-msgstr ""
+msgstr "Bytt hurtigfilterpanel"
 
 msgid "Toggle status bar"
-msgstr ""
+msgstr "Slå på statuslinjen"
 
 msgid "Toggle system files"
-msgstr ""
+msgstr "Bytt systemfiler"
 
 msgid "Toggle tabs bar"
-msgstr ""
+msgstr "Slå på fanelinjen"
 
 msgid "ToggleHidden"
-msgstr ""
+msgstr "ToggleSkjult"
 
 msgid "ToggleShowHide"
-msgstr ""
+msgstr "ToggleShowHide"
 
 msgid "ToolBar"
-msgstr ""
+msgstr "Verktøylinje"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 msgid "Toolbar"
 msgstr "Verktøylinje"
 
 msgid "Toolbar customization"
-msgstr ""
+msgstr "Tilpasning av verktøylinjen"
 
 msgid "ToolbarRestoreDefault"
 msgstr "ToolbarRestoreDefault"
@@ -5619,6 +5663,9 @@ msgstr "Hva vil du gjøre?"
 msgid "When &directory exists:"
 msgstr "Når &katalog eksisterer:"
 
+msgid "When application is in the background"
+msgstr "Når programmet er i bakgrunnen"
+
 msgid "When cannot set &property:"
 msgstr "Når kan ikke angi &egenskap:"
 
@@ -5633,6 +5680,12 @@ msgstr "Når fil eksisterer:"
 
 msgid "When file exists:"
 msgstr "Når filen eksisterer:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Når filer opprettes, slettes eller får nytt navn"
+
+msgid "When size, date or attributes change"
+msgstr "Når størrelse, dato eller attributter endres"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

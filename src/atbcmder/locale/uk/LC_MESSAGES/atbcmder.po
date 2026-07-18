@@ -418,6 +418,9 @@ msgstr "Аудіо"
 msgid "Audio Player"
 msgstr "Аудіоплеєр"
 
+msgid "Auto refresh"
+msgstr "Автоматичне оновлення"
+
 msgid "Auto-copy selection"
 msgstr "Вибір автокопіювання"
 
@@ -745,6 +748,9 @@ msgstr "Закрити &дублікати вкладок"
 msgid "Close Other Tabs"
 msgstr "Закрийте інші вкладки"
 
+msgid "Close Tab"
+msgstr "Закрити вкладку"
+
 msgid "Close Window"
 msgstr "Закрити вікно"
 
@@ -1030,6 +1036,9 @@ msgstr ""
 
 msgid "Configure..."
 msgstr "Налаштувати..."
+
+msgid "Confirm"
+msgstr "Підтвердити"
 
 msgid "Confirm Delete"
 msgstr "Підтвердьте видалення"
@@ -1576,6 +1585,9 @@ msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Вимкнути автоматичне оновлення"
 
 msgid "Disconnect"
 msgstr "Відключити"
@@ -2288,6 +2300,9 @@ msgstr "Вкладки тек"
 msgid "Folder sort mode:"
 msgstr "Режим сортування папок:"
 
+msgid "Folder tabs"
+msgstr "Вкладки папок"
+
 msgid "Folders first"
 msgstr "Спочатку папки"
 
@@ -2311,6 +2326,9 @@ msgstr "Шрифти"
 
 msgid "Fonts configuration"
 msgstr "Налаштування шрифтів"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Для наступних шляхів та їхніх підкаталогів:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3107,6 +3125,9 @@ msgstr "Мій сервер (необов'язково)"
 msgid "Name"
 msgstr "Ім'я"
 
+msgid "Name already exists or invalid."
+msgstr "Назва вже існує або недійсна."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Ім'я:"
@@ -3171,8 +3192,14 @@ msgstr "Новий пошук"
 msgid "New Search Clear Filters"
 msgstr "Новий пошук Очистити фільтри"
 
+msgid "New Tab"
+msgstr "Нова вкладка"
+
 msgid "New files position:"
 msgstr "Нова позиція файлів:"
+
+msgid "New name:"
+msgstr "Нова назва:"
 
 msgid "New tab"
 msgstr "Нова вкладка"
@@ -3251,10 +3278,8 @@ msgstr "Не знайдено відповідних розділених час
 msgid "No results found."
 msgstr "Результатів не знайдено."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Не знайдено збережених наборів вкладок. Спочатку скористайтеся В"
-"кладки > Зберегти вибрані вкладки."
+msgid "No saved tab sets found."
+msgstr "Не знайдено збережених наборів вкладок."
 
 msgid "No sorting"
 msgstr "Без сортування"
@@ -3593,6 +3618,9 @@ msgstr "Плагіни"
 msgid "Plugins configuration"
 msgstr "Конфігурація плагінів"
 
+msgid "Polling interval (seconds):"
+msgstr "Інтервал опитування (секунди):"
+
 msgid "Port:"
 msgstr "Порт:"
 
@@ -3795,6 +3823,9 @@ msgstr "Оновити список дерева"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Оновити без очищення вибору"
+
+msgid "Refresh file list"
+msgstr "Оновити список файлів"
 
 msgid "Refresh network connections"
 msgstr "Оновити мережеві підключення"
@@ -4044,6 +4075,9 @@ msgstr "Зберегти вкладку"
 msgid "Save Tabs"
 msgstr "Зберегти вкладки"
 
+msgid "Save Tabs to File"
+msgstr "Зберегти вкладки у файл"
+
 msgid "Save and connect to this server"
 msgstr "Збережіть і підключіться до цього сервера"
 
@@ -4054,6 +4088,9 @@ msgstr "Збережіть зміни цього підключення"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Зберегти поточні як нові обрані вкладки"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "Зберегти поточне положення вікна, розмір і пропорції роздільника"
 
 msgid "Save tab"
 msgstr "Зберегти вкладку"
@@ -4084,9 +4121,6 @@ msgstr "Збережено"
 
 msgid "Saved Connections"
 msgstr "Збережені підключення"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Збережені набори вкладок:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Сканування... %d каталогів, %d файлів"
@@ -4882,6 +4916,9 @@ msgstr "Сортувати за розміром"
 msgid "Sort descending"
 msgstr "Сортувати за спаданням"
 
+msgid "Sort..."
+msgstr "Сортувати..."
+
 msgid "SortBy"
 msgstr "Сортувати за"
 
@@ -5636,6 +5673,9 @@ msgstr "Що б ти хотіла зробити?"
 msgid "When &directory exists:"
 msgstr "Коли &каталог існує:"
 
+msgid "When application is in the background"
+msgstr "Коли програма працює у фоновому режимі"
+
 msgid "When cannot set &property:"
 msgstr "Коли неможливо встановити &властивість:"
 
@@ -5650,6 +5690,12 @@ msgstr "Коли файл&файл існує:"
 
 msgid "When file exists:"
 msgstr "Коли файл існує:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Коли файли створюються, видаляються або перейменовуються"
+
+msgid "When size, date or attributes change"
+msgstr "Коли змінюється розмір, дата чи атрибути"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

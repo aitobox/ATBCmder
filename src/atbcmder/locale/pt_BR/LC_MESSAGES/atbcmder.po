@@ -415,6 +415,9 @@ msgstr "Áudio"
 msgid "Audio Player"
 msgstr "Reprodutor de áudio"
 
+msgid "Auto refresh"
+msgstr "Atualização automática"
+
 msgid "Auto-copy selection"
 msgstr "Seleção de cópia automática"
 
@@ -745,6 +748,9 @@ msgstr "Fechar Guias Duplicatas."
 msgid "Close Other Tabs"
 msgstr "Fechar outras guias"
 
+msgid "Close Tab"
+msgstr "Fechar guia"
+
 msgid "Close Window"
 msgstr "Fechar janela"
 
@@ -1026,6 +1032,9 @@ msgstr "Configure um provedor de IA antes de usar o Filtro Semântico."
 
 msgid "Configure..."
 msgstr "Configurar..."
+
+msgid "Confirm"
+msgstr "Confirmar"
 
 msgid "Confirm Delete"
 msgstr "Confirmar exclusão"
@@ -1572,6 +1581,9 @@ msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr "Desativar atualização automática"
 
 msgid "Disconnect"
 msgstr "Desconectar"
@@ -2275,6 +2287,9 @@ msgstr "Guia de pastas."
 msgid "Folder sort mode:"
 msgstr "Modo de classificação de pasta:"
 
+msgid "Folder tabs"
+msgstr "Guias de pasta"
+
 msgid "Folders first"
 msgstr "Pastas primeiro"
 
@@ -2298,6 +2313,9 @@ msgstr "Tipos de letra."
 
 msgid "Fonts configuration"
 msgstr "Configuração de fontes"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Para os seguintes caminhos e seus subdiretórios:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3094,6 +3112,9 @@ msgstr "Meu servidor (opcional)"
 msgid "Name"
 msgstr "Nome"
 
+msgid "Name already exists or invalid."
+msgstr "O nome já existe ou é inválido."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Nome:"
@@ -3158,8 +3179,14 @@ msgstr "Nova pesquisa"
 msgid "New Search Clear Filters"
 msgstr "Novos filtros de limpeza de pesquisa"
 
+msgid "New Tab"
+msgstr "Nova guia"
+
 msgid "New files position:"
 msgstr "Posição dos novos arquivos:"
+
+msgid "New name:"
+msgstr "Novo nome:"
 
 msgid "New tab"
 msgstr "Nova guia"
@@ -3238,10 +3265,8 @@ msgstr "Nenhuma peça dividida correspondente encontrada."
 msgid "No results found."
 msgstr "Nenhum resultado encontrado."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Nenhum conjunto de abas salvo encontrado. Use Abas > Salvar abas"
-" favoritas primeiro."
+msgid "No saved tab sets found."
+msgstr "Nenhum conjunto de guias salvo foi encontrado."
 
 msgid "No sorting"
 msgstr "Sem classificação"
@@ -3578,6 +3603,9 @@ msgstr "Suplementos"
 msgid "Plugins configuration"
 msgstr "Configuração de plug-ins"
 
+msgid "Polling interval (seconds):"
+msgstr "Intervalo de pesquisa (segundos):"
+
 msgid "Port:"
 msgstr "Porto:"
 
@@ -3780,6 +3808,9 @@ msgstr "Atualizar lista de árvores"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Atualizar sem limpar a seleção"
+
+msgid "Refresh file list"
+msgstr "Atualizar lista de arquivos"
 
 msgid "Refresh network connections"
 msgstr "Atualizar conexões de rede"
@@ -4027,6 +4058,9 @@ msgstr "Salvar guia"
 msgid "Save Tabs"
 msgstr "Salvar abas"
 
+msgid "Save Tabs to File"
+msgstr "Salvar guias em arquivo"
+
 msgid "Save and connect to this server"
 msgstr "Salve e conecte-se a este servidor"
 
@@ -4037,6 +4071,9 @@ msgstr "Salvar alterações nesta conexão"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Salvar guias atuais para uma nova guia Favoritos."
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "Salve a posição atual da janela, tamanho e proporções do divisor"
 
 msgid "Save tab"
 msgstr "Salvar guia"
@@ -4067,9 +4104,6 @@ msgstr "Salvo"
 
 msgid "Saved Connections"
 msgstr "Conexões salvas"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Conjuntos de abas salvos:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Verificando... %d diretórios, %d arquivos"
@@ -4865,6 +4899,9 @@ msgstr "Classificar por tamanho"
 msgid "Sort descending"
 msgstr "Classificar em ordem decrescente"
 
+msgid "Sort..."
+msgstr "Classificar..."
+
 msgid "SortBy"
 msgstr "Classificar por"
 
@@ -5619,6 +5656,9 @@ msgstr "O que você gostaria de fazer?"
 msgid "When &directory exists:"
 msgstr "Quando o &diretório existe:"
 
+msgid "When application is in the background"
+msgstr "Quando o aplicativo está em segundo plano"
+
 msgid "When cannot set &property:"
 msgstr "Quando não é possível definir &propriedade:"
 
@@ -5633,6 +5673,12 @@ msgstr "Quando o arquivo existe:"
 
 msgid "When file exists:"
 msgstr "Quando o arquivo existe:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Quando os arquivos são criados, excluídos ou renomeados"
+
+msgid "When size, date or attributes change"
+msgstr "Quando o tamanho, a data ou os atributos mudam"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

@@ -2,10 +2,14 @@ import os
 from PySide6.QtCore import QCoreApplication
 from atbcmder.core.fs_model import FileSystemModel
 
-def test_parent_directory_entry_exists(qtbot):
+def test_parent_directory_entry_exists(qtbot, tmp_path):
     model = FileSystemModel()
-    temp_dir = os.path.expanduser("~")
-    model.navigate_to(temp_dir)
+    
+    # Create a sub-directory inside tmp_path so there's a valid parent
+    sub_dir = tmp_path / "subdir"
+    sub_dir.mkdir()
+    
+    model.navigate_to(str(sub_dir))
     
     # Wait for the model to finish loading asynchronously
     def check_loaded():
@@ -50,10 +54,11 @@ def test_file_entry_rel_dir_default_empty():
 
 def test_path_column_metadata():
     from atbcmder.core.fs_model import COLUMNS, COL_IDX, NUM_COLS, _col_names
+    from atbcmder.core.i18n import tr
     assert COLUMNS["path"] == (6, "Path")
     assert COL_IDX["path"] == 6
     assert NUM_COLS == 7
-    assert "Path" in _col_names()
+    assert "Path" in _col_names() or tr("Path") in _col_names()
 
 
 def test_cell_text_path_returns_rel_dir(tmp_path):

@@ -420,6 +420,9 @@ msgstr "音频"
 msgid "Audio Player"
 msgstr "音频播放器"
 
+msgid "Auto refresh"
+msgstr "自動重新整理"
+
 msgid "Auto-copy selection"
 msgstr "自動複製選擇"
 
@@ -479,6 +482,13 @@ msgstr "基准测试"
 
 msgid "Block indent:"
 msgstr ""
+"區塊縮排：\n～|～\n 透過插件\n～|～\n 關閉選項卡\n～|～\n 命令\n～|～\n 確認\n～|～\n 確認關閉鎖定"
+"的標籤頁\n～|～\n 刪除...\n～|～\n 錯誤\n～|～\n 外部命令列執行\n～|～\n 資料夾選項卡\n～|～\n "
+"在日誌檔案名稱中包含日期\n～|～\n 最大日誌檔數\n～|～\n 名稱已存在或無效。 \n～|～\n 新名稱\n～|～\n 新"
+"標籤\n～|～\n 新名稱：\n～|～\n 下一步\n～|～\n 未找到已儲存的選項卡集。 \n～|～\n 其他選項\n～|～\"
+"n 其他\n～|～\n 盡可能重複使用現有選項卡\n～|～\n 右邊距：\n～|～\n 將選項卡儲存到文件\n～|～\n 分離器"
+"\n～|～\n 設定\n～|～\n 排序...\n～|～\n 啟動/關閉\n～|～\n 標籤寬度：\n～|～\n 查看日誌檔案內"
+"容"
 
 msgid "Bookmarks"
 msgstr "書籤"
@@ -743,6 +753,9 @@ msgstr "關閉重復分頁"
 
 msgid "Close Other Tabs"
 msgstr "關閉其他標籤页"
+
+msgid "Close Tab"
+msgstr ""
 
 msgid "Close Window"
 msgstr "關閉視窗"
@@ -1025,6 +1038,9 @@ msgstr "在使用语义过滤前配置 AI 提供商。"
 
 msgid "Configure..."
 msgstr "配置..."
+
+msgid "Confirm"
+msgstr ""
 
 msgid "Confirm Delete"
 msgstr "確認刪除"
@@ -1553,6 +1569,9 @@ msgstr "目錄 常用目錄列表 重新整理"
 msgid "DirectoryHotlistSortBy"
 msgstr "目錄 常用目錄列表 排序 按"
 
+msgid "Disable auto-refresh"
+msgstr "禁用自動重新整理"
+
 msgid "Disconnect"
 msgstr "断开连接"
 
@@ -1656,7 +1675,7 @@ msgid "Edit - %s*"
 msgstr "編輯 - %s*"
 
 msgid "Edit Comment"
-msgstr "編輯Comment"
+msgstr "編輯注释"
 
 msgid "Edit File"
 msgstr "編輯檔案"
@@ -2240,6 +2259,9 @@ msgstr "資料夾分頁"
 msgid "Folder sort mode:"
 msgstr "檔案夹排序模式:"
 
+msgid "Folder tabs"
+msgstr ""
+
 msgid "Folders first"
 msgstr "檔案夹 首个"
 
@@ -2264,6 +2286,9 @@ msgstr "字型"
 msgid "Fonts configuration"
 msgstr "字型 配置"
 
+msgid "For the following paths and their subdirectories:"
+msgstr "对于以下路徑及其子目錄："
+
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
@@ -2280,7 +2305,7 @@ msgid "Full Path:"
 msgstr "完整路徑:"
 
 msgid "Fullscreen"
-msgstr "Fullscreen"
+msgstr "全屏"
 
 msgid "Fully expand hotlist tree on open"
 msgstr "開啟时完全展开热列表树"
@@ -3043,6 +3068,9 @@ msgstr "我的服务器 (可选)"
 msgid "Name"
 msgstr "名稱"
 
+msgid "Name already exists or invalid."
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "名稱:"
@@ -3105,8 +3133,14 @@ msgstr "新搜尋"
 msgid "New Search Clear Filters"
 msgstr "新搜尋清除Filters"
 
+msgid "New Tab"
+msgstr ""
+
 msgid "New files position:"
 msgstr "新檔案位置:"
+
+msgid "New name:"
+msgstr ""
 
 msgid "New tab"
 msgstr "新建標籤页"
@@ -3183,8 +3217,8 @@ msgstr "未找到匹配的拆分部分。"
 msgid "No results found."
 msgstr "未找到结果。"
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr "未找到儲存的標籤组。请先使用 標籤组 > 收藏目前標籤组 功能。"
+msgid "No saved tab sets found."
+msgstr ""
 
 msgid "No sorting"
 msgstr "不 sorting"
@@ -3510,6 +3544,9 @@ msgstr "插件"
 msgid "Plugins configuration"
 msgstr "插件 配置"
 
+msgid "Polling interval (seconds):"
+msgstr "轮询间隔（秒）："
+
 msgid "Port:"
 msgstr "端口:"
 
@@ -3707,6 +3744,9 @@ msgstr "重新整理树列表"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "重新整理且不清除選擇"
+
+msgid "Refresh file list"
+msgstr "重新整理檔案列表"
 
 msgid "Refresh network connections"
 msgstr "重新整理 网络 connections"
@@ -3949,6 +3989,9 @@ msgstr "儲存標籤页"
 msgid "Save Tabs"
 msgstr "儲存標籤组"
 
+msgid "Save Tabs to File"
+msgstr ""
+
 msgid "Save and connect to this server"
 msgstr "儲存并连接到此服务器"
 
@@ -3959,6 +4002,9 @@ msgstr "儲存对此连接的更改"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "將當前分頁保存到新的「我的最愛」分頁"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "儲存目前視窗位置、大小以及面板分割比例"
 
 msgid "Save tab"
 msgstr "儲存 標籤页"
@@ -3989,9 +4035,6 @@ msgstr "已儲存"
 
 msgid "Saved Connections"
 msgstr "已儲存的连接"
-
-msgid "Saved tab sets:\n\n"
-msgstr "已儲存的標籤组：\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "正在扫描... %d 个目錄, %d 个檔案"
@@ -4776,6 +4819,9 @@ msgstr "按大小排序"
 msgid "Sort descending"
 msgstr "排序 descending"
 
+msgid "Sort..."
+msgstr ""
+
 msgid "SortBy"
 msgstr "排序 按"
 
@@ -5507,6 +5553,9 @@ msgstr "您想做什么？"
 msgid "When &directory exists:"
 msgstr "当目錄存在时(&D):"
 
+msgid "When application is in the background"
+msgstr "当套用程序在后台运行时"
+
 msgid "When cannot set &property:"
 msgstr "当无法設定屬性时(&P):"
 
@@ -5521,6 +5570,12 @@ msgstr "当檔案存在时(&I):"
 
 msgid "When file exists:"
 msgstr "当檔案存在时:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "当檔案被建立、刪除或重命名时"
+
+msgid "When size, date or attributes change"
+msgstr "当大小、日期或屬性改变时"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "
@@ -5671,6 +5726,3 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
-
-msgid "Save current window position, size and splitter proportions"
-msgstr "儲存目前視窗位置、大小以及面板分割比例"

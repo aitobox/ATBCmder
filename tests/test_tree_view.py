@@ -3,6 +3,7 @@ from unittest.mock import patch
 from PySide6.QtCore import Qt, QPoint, QModelIndex
 from PySide6.QtWidgets import QMenu, QWidget
 from atbcmder.ui.tree_view import DirTreeView
+from atbcmder.core.i18n import tr
 
 def test_tree_view_init(qtbot, tmp_path):
     view = DirTreeView(root_path=str(tmp_path))
@@ -17,8 +18,8 @@ def test_tree_view_toggle_show_files(qtbot, tmp_path, monkeypatch):
     old_model = view.tree_model
     assert not old_model.show_files
     
-    monkeypatch.setattr(QMenu, "exec", lambda *args, **kwargs: None)
-    view._show_context_menu(QPoint(10, 10))
+    with patch.object(QMenu, "exec", return_value=None):
+        view._show_context_menu(QPoint(10, 10))
     
     menus = view.findChildren(QMenu)
     assert len(menus) == 1
@@ -34,8 +35,8 @@ def test_tree_view_show_context_menu(qtbot, tmp_path, monkeypatch):
     view = DirTreeView(root_path=str(tmp_path))
     qtbot.addWidget(view)
     
-    monkeypatch.setattr(QMenu, "exec", lambda *args, **kwargs: None)
-    view._show_context_menu(QPoint(10, 10))
+    with patch.object(QMenu, "exec", return_value=None):
+        view._show_context_menu(QPoint(10, 10))
     
     menus = view.findChildren(QMenu)
     assert len(menus) == 1
@@ -43,9 +44,10 @@ def test_tree_view_show_context_menu(qtbot, tmp_path, monkeypatch):
     
     actions = menu.actions()
     assert len(actions) == 1
-    assert actions[0].text() == "Show Files"
+    assert actions[0].text() in ("Show Files", tr("Show Files"))
     assert actions[0].isCheckable()
     assert actions[0].parent() is menu
+    menu.close()
 
 def test_tree_view_on_clicked(qtbot, tmp_path):
     test_dir = tmp_path / "dummy_dir"

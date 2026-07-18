@@ -418,6 +418,9 @@ msgstr "Audio"
 msgid "Audio Player"
 msgstr "Audiospeler"
 
+msgid "Auto refresh"
+msgstr "Automatisch vernieuwen"
+
 msgid "Auto-copy selection"
 msgstr "Selectie automatisch kopiëren"
 
@@ -747,6 +750,9 @@ msgstr "Sluit dubbele tabbladen"
 msgid "Close Other Tabs"
 msgstr "Sluit andere tabbladen"
 
+msgid "Close Tab"
+msgstr "Tabblad sluiten"
+
 msgid "Close Window"
 msgstr "Sluit venster"
 
@@ -1030,6 +1036,9 @@ msgstr "Configureer een AI-provider voordat u Semantisch filter gebruikt."
 
 msgid "Configure..."
 msgstr "Configureer..."
+
+msgid "Confirm"
+msgstr "Bevestig"
 
 msgid "Confirm Delete"
 msgstr "Bevestig verwijderen"
@@ -1576,6 +1585,9 @@ msgstr "DirectoryHotlistVernieuwen"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSorterenOp"
+
+msgid "Disable auto-refresh"
+msgstr "Schakel automatisch vernieuwen uit"
 
 msgid "Disconnect"
 msgstr "Verbreek de verbinding"
@@ -2288,6 +2300,9 @@ msgstr "Maptabbladen"
 msgid "Folder sort mode:"
 msgstr "Mapsorteermodus:"
 
+msgid "Folder tabs"
+msgstr "Maptabbladen"
+
 msgid "Folders first"
 msgstr "Mappen eerst"
 
@@ -2311,6 +2326,9 @@ msgstr "Lettertypes"
 
 msgid "Fonts configuration"
 msgstr "Configuratie van lettertypen"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Voor de volgende paden en hun submappen:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3104,6 +3122,9 @@ msgstr "Mijn server (optioneel)"
 msgid "Name"
 msgstr "Naam"
 
+msgid "Name already exists or invalid."
+msgstr "Naam bestaat al of is ongeldig."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Naam:"
@@ -3170,8 +3191,14 @@ msgstr "Nieuwe zoekopdracht"
 msgid "New Search Clear Filters"
 msgstr "Nieuwe zoekopdracht Filters wissen"
 
+msgid "New Tab"
+msgstr "Nieuw tabblad"
+
 msgid "New files position:"
 msgstr "Positie nieuwe bestanden:"
+
+msgid "New name:"
+msgstr "Nieuwe naam:"
 
 msgid "New tab"
 msgstr "Nieuw tabblad"
@@ -3250,10 +3277,8 @@ msgstr "Geen overeenkomende gesplitste onderdelen gevonden."
 msgid "No results found."
 msgstr "Geen resultaten gevonden."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Geen opgeslagen tabbladgroepen gevonden. Gebruik eerst Tabbladen"
-" > Favoriete tabbladen opslaan."
+msgid "No saved tab sets found."
+msgstr "Geen opgeslagen tabbladsets gevonden."
 
 msgid "No sorting"
 msgstr "Geen sortering"
@@ -3592,6 +3617,9 @@ msgstr "Invoegtoepassingen"
 msgid "Plugins configuration"
 msgstr "Configuratie van plug-ins"
 
+msgid "Polling interval (seconds):"
+msgstr "Polling-interval (seconden):"
+
 msgid "Port:"
 msgstr "Haven:"
 
@@ -3794,6 +3822,9 @@ msgstr "Boomlijst vernieuwen"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Vernieuwen zonder selectie te wissen"
+
+msgid "Refresh file list"
+msgstr "Bestandenlijst vernieuwen"
 
 msgid "Refresh network connections"
 msgstr "Vernieuw netwerkverbindingen"
@@ -4044,6 +4075,9 @@ msgstr "Tabblad opslaan"
 msgid "Save Tabs"
 msgstr "Tabbladen opslaan"
 
+msgid "Save Tabs to File"
+msgstr "Tabbladen opslaan in bestand"
+
 msgid "Save and connect to this server"
 msgstr "Bewaar en maak verbinding met deze server"
 
@@ -4054,6 +4088,9 @@ msgstr "Sla de wijzigingen in deze verbinding op"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Sla huidige tabbladen op naar nieuwe favoriete tabbladen"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "Bewaar de huidige vensterpositie, grootte en splitterverhoudingen"
 
 msgid "Save tab"
 msgstr "Tabblad opslaan"
@@ -4084,9 +4121,6 @@ msgstr "Opgeslagen"
 
 msgid "Saved Connections"
 msgstr "Opgeslagen verbindingen"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Opgeslagen tabbladgroepen:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Scannen... %d mappen, %d bestanden"
@@ -4881,6 +4915,9 @@ msgstr "Sorteer op maat"
 msgid "Sort descending"
 msgstr "Sorteer aflopend"
 
+msgid "Sort..."
+msgstr "Sorteren..."
+
 msgid "SortBy"
 msgstr "Sorteren op"
 
@@ -5635,6 +5672,9 @@ msgstr "Wat zou je graag willen doen?"
 msgid "When &directory exists:"
 msgstr "Wanneer &directory bestaat:"
 
+msgid "When application is in the background"
+msgstr "Wanneer de toepassing zich op de achtergrond bevindt"
+
 msgid "When cannot set &property:"
 msgstr "Wanneer kan &eigenschap niet worden ingesteld:"
 
@@ -5649,6 +5689,12 @@ msgstr "Wanneer f&ile bestaat:"
 
 msgid "When file exists:"
 msgstr "Wanneer het bestand bestaat:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Wanneer bestanden worden gemaakt, verwijderd of hernoemd"
+
+msgid "When size, date or attributes change"
+msgstr "Wanneer grootte, datum of kenmerken veranderen"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

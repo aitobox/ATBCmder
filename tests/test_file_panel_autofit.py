@@ -31,6 +31,7 @@ def _make_model_with_files(qtbot, tmp_path, names):
 
 
 def test_auto_fit_width_matches_average_times_padding(qtbot, tmp_path):
+    from atbcmder.core.i18n import tr
     names = ["aaa.txt", "bbbbbb.txt", "cccccccccc.txt"]
     model = _make_model_with_files(qtbot, tmp_path, names)
     view = FileTableView(model, side="left")
@@ -43,7 +44,7 @@ def test_auto_fit_width_matches_average_times_padding(qtbot, tmp_path):
 
     name_col = 0
     fm = QFontMetrics(view.font())
-    header_w = fm.horizontalAdvance("Name")
+    header_w = fm.horizontalAdvance(tr("Name"))
     # Model includes the ".." parent entry in addition to the files.
     all_names = [".."] + names
     cell_ws = [fm.horizontalAdvance(n) for n in all_names]

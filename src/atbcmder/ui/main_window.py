@@ -4664,9 +4664,12 @@ originally written in Pascal (Lazarus/FPC).</p>
                     self._semantic_path_column_hidden[panel] = view.isColumnHidden(path_column)
                 view.setColumnHidden(path_column, False)
         parser_name = tr("AI") if result.used_ai else tr("local rules")
-        self._finish_semantic_input(
-            tr("%d results via %s") % (len(entries), parser_name)
-        )
+        msg = tr("%d results via %s")
+        try:
+            formatted_msg = msg % (len(entries), parser_name)
+        except TypeError:
+            formatted_msg = msg % (parser_name, len(entries))
+        self._finish_semantic_input(formatted_msg)
 
     def _on_semantic_search_failed(
         self,

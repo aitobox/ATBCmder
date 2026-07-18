@@ -417,6 +417,9 @@ msgstr "Lyd"
 msgid "Audio Player"
 msgstr "Lydspiller"
 
+msgid "Auto refresh"
+msgstr ""
+
 msgid "Auto-copy selection"
 msgstr "Autokopier valg"
 
@@ -744,6 +747,9 @@ msgstr "Lukk dupliserte faner"
 msgid "Close Other Tabs"
 msgstr "Lukk Andre faner"
 
+msgid "Close Tab"
+msgstr ""
+
 msgid "Close Window"
 msgstr "Lukk vinduet"
 
@@ -1026,6 +1032,9 @@ msgstr "Konfigurer en AI-leverandør før du bruker Semantic Filter."
 
 msgid "Configure..."
 msgstr "Konfigurer..."
+
+msgid "Confirm"
+msgstr ""
 
 msgid "Confirm Delete"
 msgstr "Bekreft sletting"
@@ -1572,6 +1581,9 @@ msgstr "DirectoryHotlistRefresh"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
+
+msgid "Disable auto-refresh"
+msgstr ""
 
 msgid "Disconnect"
 msgstr "Koble fra"
@@ -2284,6 +2296,9 @@ msgstr "Fane"
 msgid "Folder sort mode:"
 msgstr "Mappesorteringsmodus:"
 
+msgid "Folder tabs"
+msgstr ""
+
 msgid "Folders first"
 msgstr "Mapper først"
 
@@ -2307,6 +2322,9 @@ msgstr "Fontar"
 
 msgid "Fonts configuration"
 msgstr "Skriftkonfigurasjon"
+
+msgid "For the following paths and their subdirectories:"
+msgstr ""
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3097,6 +3115,9 @@ msgstr "Min server (valgfritt)"
 msgid "Name"
 msgstr "Namn"
 
+msgid "Name already exists or invalid."
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Namn:"
@@ -3163,8 +3184,14 @@ msgstr "Nytt søk"
 msgid "New Search Clear Filters"
 msgstr "Nytt søk Tøm filtre"
 
+msgid "New Tab"
+msgstr ""
+
 msgid "New files position:"
 msgstr "Ny filposisjon:"
+
+msgid "New name:"
+msgstr ""
 
 msgid "New tab"
 msgstr "Ny fane"
@@ -3243,8 +3270,8 @@ msgstr "Ingen samsvarende delte deler funnet."
 msgid "No results found."
 msgstr "Ingen resultater funnet."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr "Ingen lagra fanesett funne. Bruk Faner > Lagre favorittfaner først."
+msgid "No saved tab sets found."
+msgstr ""
 
 msgid "No sorting"
 msgstr "Ingen sortering"
@@ -3583,6 +3610,9 @@ msgstr "Pluginar"
 msgid "Plugins configuration"
 msgstr "Konfigurasjon av plugins"
 
+msgid "Polling interval (seconds):"
+msgstr ""
+
 msgid "Port:"
 msgstr "Port:"
 
@@ -3785,6 +3815,9 @@ msgstr "Oppdater trelisten"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Oppdater uten å slette utvalget"
+
+msgid "Refresh file list"
+msgstr ""
 
 msgid "Refresh network connections"
 msgstr "Oppdater nettverkstilkoblinger"
@@ -4034,6 +4067,9 @@ msgstr "Lagre-fanen"
 msgid "Save Tabs"
 msgstr "Lagre faner"
 
+msgid "Save Tabs to File"
+msgstr ""
+
 msgid "Save and connect to this server"
 msgstr "Lagre og koble til denne serveren"
 
@@ -4044,6 +4080,9 @@ msgstr "Lagre endringer i denne tilkoblingen"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Lagr aktiv fane som ny favorittfane"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
 
 msgid "Save tab"
 msgstr "Lagre-fanen"
@@ -4074,9 +4113,6 @@ msgstr "Lagret"
 
 msgid "Saved Connections"
 msgstr "Lagrede tilkoblinger"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Lagra fanesett:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Skanner ... %d dirs, %d filer"
@@ -4872,6 +4908,9 @@ msgstr "Sorter etter størrelse"
 msgid "Sort descending"
 msgstr "Sorter synkende"
 
+msgid "Sort..."
+msgstr ""
+
 msgid "SortBy"
 msgstr "SortBy"
 
@@ -5626,6 +5665,9 @@ msgstr "Hva vil du gjøre?"
 msgid "When &directory exists:"
 msgstr "Når &katalog eksisterer:"
 
+msgid "When application is in the background"
+msgstr ""
+
 msgid "When cannot set &property:"
 msgstr "Når kan ikke angi &egenskap:"
 
@@ -5640,6 +5682,12 @@ msgstr "Når fil eksisterer:"
 
 msgid "When file exists:"
 msgstr "Når filen eksisterer:"
+
+msgid "When files are created, deleted or renamed"
+msgstr ""
+
+msgid "When size, date or attributes change"
+msgstr ""
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

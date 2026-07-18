@@ -276,44 +276,44 @@ msgid "Add Current Directory"
 msgstr "Aggiungi directory corrente"
 
 msgid "Add Current Directory to Hotlist"
-msgstr ""
+msgstr "Aggiungi la directory corrente alla hotlist"
 
 msgid "Add Filename To Command Line"
-msgstr ""
+msgstr "Aggiungi nome file alla riga di comando"
 
 msgid "Add New Search"
-msgstr ""
+msgstr "Aggiungi nuova ricerca"
 
 msgid "Add Path And Filename To Command Line"
-msgstr ""
+msgstr "Aggiungi percorso e nome file alla riga di comando"
 
 msgid "Add Path to Command Line"
-msgstr ""
+msgstr "Aggiungi percorso alla riga di comando"
 
 #: src/atbcmder/ui/main_window.py:3727
 msgid "Add Plugin"
 msgstr "Aggiungi Plugin"
 
 msgid "Add To Queue #1"
-msgstr ""
+msgstr "Aggiungi alla coda n. 1"
 
 msgid "Add a new connection"
-msgstr ""
+msgstr "Aggiungi una nuova connessione"
 
 msgid "Add current dir to hotlist"
-msgstr ""
+msgstr "Aggiungi la directory corrente alla hotlist"
 
 msgid "Add path to command line"
-msgstr ""
+msgstr "Aggiungi il percorso alla riga di comando"
 
 msgid "Add target panel to hotlist entries"
-msgstr ""
+msgstr "Aggiungi il pannello di destinazione alle voci della hotlist"
 
 msgid "Add to Directory Hotlist"
-msgstr ""
+msgstr "Aggiungi alla lista dei preferiti"
 
 msgid "Add to selection"
-msgstr ""
+msgstr "Aggiungi alla selezione"
 
 #: src/atbcmder/ui/options/page_hotlist.py:37
 #: src/atbcmder/ui/options/page_plugins.py:91
@@ -321,47 +321,47 @@ msgid "Add..."
 msgstr "Aggiungi..."
 
 msgid "Advanced Filters"
-msgstr ""
+msgstr "Filtri avanzati"
 
 msgid "All Files (*)"
-msgstr ""
+msgstr "Tutti i file (*)"
 
 msgid "All search dialogs closed"
 msgstr "Tutte le finestre di ricerca chiuse"
 
 msgid "AllFileOperations"
-msgstr ""
+msgstr "AllFileOperations"
 
 msgid "Always show tab bar"
-msgstr ""
+msgstr "Mostra sempre la barra delle schede"
 
 #: src/atbcmder/ui/options/page_toolbar.py:163
 msgid "Appearance"
 msgstr "Aspetto"
 
 msgid "Application Theme:"
-msgstr ""
+msgstr "Tema dell'applicazione:"
 
 msgid "Applications"
-msgstr ""
+msgstr "Applicazioni"
 
 msgid "Apply File Attributes"
-msgstr ""
+msgstr "Applica attributi di file"
 
 msgid "Apply File Command"
-msgstr ""
+msgstr "Applica comando file"
 
 msgid "Apply shell command to file"
-msgstr ""
+msgstr "Applica il comando shell al file"
 
 msgid "ApplyFileAttr"
-msgstr ""
+msgstr "ApplicaFileAttr"
 
 msgid "Archive Format:"
-msgstr ""
+msgstr "Formato archivio:"
 
 msgid "Archive Parameters"
-msgstr ""
+msgstr "Parametri di archivio"
 
 msgid "Archive test FAILED for:\n%s"
 msgstr "Test archivio FALLITO per:\n%s"
@@ -370,93 +370,100 @@ msgid "Archive test passed for:\n%s"
 msgstr "Test archivio superato per:\n%s"
 
 msgid "Archive to extract:"
-msgstr ""
+msgstr "Archivio da estrarre:"
 
 msgid "Archives"
-msgstr ""
+msgstr "Archivi"
 
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
 ".txz *.7z)"
 msgstr ""
+"Archivi (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *."
+"txz *.7z)"
 
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr ""
+"Sei sicuro di voler CANCELLARE PERMANENTEMENTE (eliminazione sic"
+"ura) %d elemento/i? I dati non possono essere recuperati."
 
 msgid "Are you sure you want to delete %d item(s)?"
-msgstr ""
+msgstr "Sei sicuro di voler eliminare %d elemento/i?"
 
 msgid "Are you sure you want to delete connection '%s'?"
-msgstr ""
+msgstr "Sei sicuro di voler eliminare la connessione '%s'?"
 
 msgid "Are you sure you want to synchronize the directories?"
-msgstr ""
+msgstr "Sei sicuro di voler sincronizzare le directory?"
 
 msgid "Args:"
-msgstr ""
+msgstr "Argomenti:"
 
 msgid "Ascending"
-msgstr ""
+msgstr "Ascendente"
 
 msgid "Ask"
-msgstr ""
+msgstr "Chiedi"
 
 msgid "Asymmetric (Delete target if missing in source)"
-msgstr ""
+msgstr "Asimmetrico (elimina destinazione se manca nell'origine)"
 
 #: src/atbcmder/ui/main_window.py:1488
 msgid "Attributes"
 msgstr "Attributi"
 
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 msgid "Audio Player"
-msgstr ""
+msgstr "Lettore audio"
+
+msgid "Auto refresh"
+msgstr "Aggiornamento automatico"
 
 msgid "Auto-copy selection"
-msgstr ""
+msgstr "Selezione della copia automatica"
 
 msgid "Auto-rename"
-msgstr ""
+msgstr "Rinomina automatica"
 
 msgid "Auto-rename target"
-msgstr ""
+msgstr "Destinazione con ridenominazione automatica"
 
 msgid "Auto-rotate by EXIF"
-msgstr ""
+msgstr "Rotazione automatica tramite EXIF"
 
 msgid "Auto-tweak plugins on startup"
-msgstr ""
+msgstr "Ottimizza automaticamente i plugin all'avvio"
 
 msgid "Average"
-msgstr ""
+msgstr "Nella media"
 
 msgid "Average mode"
-msgstr ""
+msgstr "Modalità media"
 
 msgid "Average mode padding factor:"
-msgstr ""
+msgstr "Fattore di riempimento medio della modalità:"
 
 msgid "Average size: %d bytes"
-msgstr ""
+msgstr "Dimensione media: %d byte"
 
 msgid "Background"
 msgstr "Sottofondo"
 
 msgid "Background &Operations..."
-msgstr ""
+msgstr "Sfondo e operazioni..."
 
 msgid "Background Operations"
-msgstr ""
+msgstr "Operazioni in background"
 
 msgid "Backup"
-msgstr ""
+msgstr "Backup"
 
 msgid "Backup Files"
-msgstr ""
+msgstr "File di backup"
 
 msgid "BackupRestore"
 msgstr "BackupRipristina"
@@ -746,6 +753,9 @@ msgstr "Chiudi le schede duplicate"
 msgid "Close Other Tabs"
 msgstr "Chiudi altre schede"
 
+msgid "Close Tab"
+msgstr "Chiudi scheda"
+
 msgid "Close Window"
 msgstr "Chiudi finestra"
 
@@ -887,26 +897,26 @@ msgid "Completion candidates:"
 msgstr "Candidati al completamento:"
 
 msgid "Compression"
-msgstr ""
+msgstr "Compressione"
 
 msgid "Compression Level:"
-msgstr ""
+msgstr "Livello di compressione:"
 
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "Hot list della directory di configurazione"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
 msgstr "Configurazione"
 
 msgid "Configuration / options"
-msgstr ""
+msgstr "Configurazione/opzioni"
 
 msgid "Configuration exported to {0}"
-msgstr ""
+msgstr "Configurazione esportata in {0}"
 
 msgid "Configuration imported from {0}"
-msgstr ""
+msgstr "Configurazione importata da {0}"
 
 #: src/atbcmder/ui/main_window.py:1249
 msgid "Configuration of Archivers"
@@ -929,143 +939,146 @@ msgid "Configuration of folder tabs"
 msgstr "Configurazione delle Schede Cartelle"
 
 msgid "Configure Button Bar"
-msgstr ""
+msgstr "Configura la barra dei pulsanti"
 
 msgid "Configure Colors"
-msgstr ""
+msgstr "Configura i colori"
 
 msgid "Configure Custom Columns"
-msgstr ""
+msgstr "Configura colonne personalizzate"
 
 msgid "Configure Directory Hotlist"
-msgstr ""
+msgstr "Configura la hotlist della directory"
 
 msgid "Configure Directory Hotlist..."
 msgstr "Configura hotlist cartelle..."
 
 msgid "Configure Directory Sorting"
-msgstr ""
+msgstr "Configura l'ordinamento delle directory"
 
 msgid "Configure Editor"
-msgstr ""
+msgstr "Configura editore"
 
 msgid "Configure Favorites"
-msgstr ""
+msgstr "Configura Preferiti"
 
 msgid "Configure File Associations"
-msgstr ""
+msgstr "Configura associazioni di file"
 
 msgid "Configure File Hotlist"
-msgstr ""
+msgstr "Configura la lista dei file preferiti"
 
 msgid "Configure File Name Colors"
-msgstr ""
+msgstr "Configura i colori dei nomi dei file"
 
 msgid "Configure File Operations"
-msgstr ""
+msgstr "Configurare le operazioni sui file"
 
 msgid "Configure Fonts"
-msgstr ""
+msgstr "Configura caratteri"
 
 msgid "Configure Hotkeys"
-msgstr ""
+msgstr "Configura i tasti di scelta rapida"
 
 msgid "Configure Icons"
-msgstr ""
+msgstr "Configura icone"
 
 msgid "Configure Ignore List"
-msgstr ""
+msgstr "Configura l'elenco da ignorare"
 
 msgid "Configure Language"
-msgstr ""
+msgstr "Configura lingua"
 
 msgid "Configure Layout"
-msgstr ""
+msgstr "Configura layout"
 
 msgid "Configure Left Panel"
-msgstr ""
+msgstr "Configura il pannello sinistro"
 
 msgid "Configure Menu"
-msgstr ""
+msgstr "Configura Menù"
 
 msgid "Configure Miscellaneous Options"
-msgstr ""
+msgstr "Configura opzioni varie"
 
 msgid "Configure Packer Plugins"
-msgstr ""
+msgstr "Configura i plugin Packer"
 
 msgid "Configure Panels"
-msgstr ""
+msgstr "Configura pannelli"
 
 msgid "Configure Plugins"
-msgstr ""
+msgstr "Configura plugin"
 
 msgid "Configure Preview"
-msgstr ""
+msgstr "Configura anteprima"
 
 msgid "Configure Right Panel"
-msgstr ""
+msgstr "Configura pannello destro"
 
 msgid "Configure Tabs"
-msgstr ""
+msgstr "Configura schede"
 
 msgid "Configure Terminal"
-msgstr ""
+msgstr "Configura terminale"
 
 msgid "Configure Toolbar"
-msgstr ""
+msgstr "Configura la barra degli strumenti"
 
 msgid "Configure Tree View"
-msgstr ""
+msgstr "Configura la visualizzazione ad albero"
 
 msgid "Configure View Options"
-msgstr ""
+msgstr "Configura le opzioni di visualizzazione"
 
 msgid "Configure Viewer"
-msgstr ""
+msgstr "Configura visualizzatore"
 
 msgid "Configure an AI provider before using Semantic Filter."
-msgstr ""
+msgstr "Configura un provider AI prima di utilizzare il filtro semantico."
 
 msgid "Configure..."
-msgstr ""
+msgstr "Configura..."
+
+msgid "Confirm"
+msgstr "Conferma"
 
 msgid "Confirm Delete"
-msgstr ""
+msgstr "Conferma eliminazione"
 
 msgid "Confirm Exit"
-msgstr ""
+msgstr "Conferma l'uscita"
 
 msgid "Confirm File Overwrite"
-msgstr ""
+msgstr "Conferma la sovrascrittura del file"
 
 msgid "Confirm Synchronization"
-msgstr ""
+msgstr "Conferma la sincronizzazione"
 
 msgid "Confirm Wipe"
-msgstr ""
+msgstr "Conferma cancellazione"
 
 msgid "Confirm close all tabs"
-msgstr ""
+msgstr "Conferma la chiusura di tutte le schede"
 
 #: src/atbcmder/ui/options/page_tabs.py:91
 msgid "Confirm close locked tabs"
 msgstr "Conferma la chiusura delle schede bloccate"
 
 msgid "Confirm delete operations"
-msgstr ""
+msgstr "Conferma le operazioni di eliminazione"
 
 msgid "Confirm file overwrite conflicts"
-msgstr ""
+msgstr "Conferma i conflitti di sovrascrittura dei file"
 
 msgid "Conflict"
-msgstr ""
+msgstr "Conflitto"
 
 msgid "Conflict Resolution"
-msgstr ""
+msgstr "Risoluzione dei conflitti"
 
 msgid "Connect"
-msgstr ""
+msgstr "Connettiti"
 
 msgid "Connect to FTP"
 msgstr "Connettiti all'FTP"
@@ -1575,6 +1588,9 @@ msgstr "DirectoryHotlistAggiorna"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistOrdina per"
+
+msgid "Disable auto-refresh"
+msgstr "Disattiva l'aggiornamento automatico"
 
 msgid "Disconnect"
 msgstr "Disconnetti"
@@ -2289,6 +2305,9 @@ msgstr "Schede"
 msgid "Folder sort mode:"
 msgstr "Modalità di ordinamento delle cartelle:"
 
+msgid "Folder tabs"
+msgstr "Schede delle cartelle"
+
 msgid "Folders first"
 msgstr "Prima le cartelle"
 
@@ -2312,6 +2331,9 @@ msgstr "Caratteri"
 
 msgid "Fonts configuration"
 msgstr "Configurazione caratteri"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Per i seguenti percorsi e le relative sottodirectory:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3109,6 +3131,9 @@ msgstr "Il mio server (facoltativo)"
 msgid "Name"
 msgstr "Nome"
 
+msgid "Name already exists or invalid."
+msgstr "Il nome esiste già o non è valido."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Nome:"
@@ -3173,8 +3198,14 @@ msgstr "Nuova ricerca"
 msgid "New Search Clear Filters"
 msgstr "Nuova ricerca Cancella filtri"
 
+msgid "New Tab"
+msgstr "Nuova scheda"
+
 msgid "New files position:"
 msgstr "Nuova posizione dei file:"
+
+msgid "New name:"
+msgstr "Nuovo nome:"
 
 msgid "New tab"
 msgstr "Nuova scheda"
@@ -3253,10 +3284,8 @@ msgstr "Nessuna parte divisa corrispondente trovata."
 msgid "No results found."
 msgstr "Nessun risultato trovato"
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Nessun gruppo di schede salvato trovato. Usa prima Schede > Salv"
-"a schede preferite."
+msgid "No saved tab sets found."
+msgstr "Nessun set di schede salvato trovato."
 
 msgid "No sorting"
 msgstr "Nessun ordinamento"
@@ -3595,6 +3624,9 @@ msgstr "Plugin"
 msgid "Plugins configuration"
 msgstr "Configurazione plugin"
 
+msgid "Polling interval (seconds):"
+msgstr "Intervallo di polling (secondi):"
+
 msgid "Port:"
 msgstr "Porto:"
 
@@ -3797,6 +3829,9 @@ msgstr "Aggiorna elenco alberi"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Aggiorna senza cancellare la selezione"
+
+msgid "Refresh file list"
+msgstr "Aggiorna l'elenco dei file"
 
 msgid "Refresh network connections"
 msgstr "Aggiorna le connessioni di rete"
@@ -4047,6 +4082,9 @@ msgstr "Salva scheda"
 msgid "Save Tabs"
 msgstr "Salva schede"
 
+msgid "Save Tabs to File"
+msgstr "Salva le schede su file"
+
 msgid "Save and connect to this server"
 msgstr "Salva e connettiti a questo server"
 
@@ -4057,6 +4095,11 @@ msgstr "Salva le modifiche a questa connessione"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Salva le schede correnti in un Nuovo Schede Preferite"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
+"Salva la posizione corrente della finestra, le dimensioni e le p"
+"roporzioni di divisione"
 
 msgid "Save tab"
 msgstr "Scheda Salva"
@@ -4087,9 +4130,6 @@ msgstr "Salvato"
 
 msgid "Saved Connections"
 msgstr "Connessioni salvate"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Gruppi di schede salvati:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Scansione in corso... %d directory, %d file"
@@ -4888,6 +4928,9 @@ msgstr "Ordina per dimensione"
 msgid "Sort descending"
 msgstr "Ordina discendente"
 
+msgid "Sort..."
+msgstr "Ordina..."
+
 msgid "SortBy"
 msgstr "Ordina per"
 
@@ -5646,6 +5689,9 @@ msgstr "Cosa ti piacerebbe fare?"
 msgid "When &directory exists:"
 msgstr "Quando &la directory esiste:"
 
+msgid "When application is in the background"
+msgstr "Quando l'applicazione è in background"
+
 msgid "When cannot set &property:"
 msgstr "Quando non è possibile impostare &property:"
 
@@ -5660,6 +5706,12 @@ msgstr "Quando esiste il f&file:"
 
 msgid "When file exists:"
 msgstr "Quando il file esiste:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Quando i file vengono creati, eliminati o rinominati"
+
+msgid "When size, date or attributes change"
+msgstr "Quando cambiano dimensioni, data o attributi"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

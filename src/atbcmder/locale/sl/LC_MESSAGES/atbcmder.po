@@ -416,6 +416,9 @@ msgstr "Avdio"
 msgid "Audio Player"
 msgstr "Avdio predvajalnik"
 
+msgid "Auto refresh"
+msgstr "Samodejno osveževanje"
+
 msgid "Auto-copy selection"
 msgstr "Izbira samodejnega kopiranja"
 
@@ -453,38 +456,38 @@ msgid "Background Operations"
 msgstr "Operacije v ozadju"
 
 msgid "Backup"
-msgstr ""
+msgstr "Varnostno kopiranje"
 
 msgid "Backup Files"
-msgstr ""
+msgstr "Varnostne kopije datotek"
 
 msgid "BackupRestore"
-msgstr ""
+msgstr "BackupRestore"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Datoteke vrstice (*.bar);;Vse datoteke (*)"
 
 msgid "Bar size:"
-msgstr ""
+msgstr "Velikost vrstice:"
 
 msgid "Beginning (name must start with first typed character)"
-msgstr ""
+msgstr "Začetek (ime se mora začeti s prvim vtipkanim znakom)"
 
 msgid "Benchmark"
-msgstr ""
+msgstr "Benchmark"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
 msgstr "Zamik besedila:"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Zaznamki"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Spodaj"
 
 msgid "Brief View Mode"
-msgstr ""
+msgstr "Način kratkega pogleda"
 
 #: src/atbcmder/ui/main_window.py:1015
 #: src/atbcmder/ui/options/page_hotkeys.py:25
@@ -492,19 +495,19 @@ msgid "Brief view"
 msgstr "Datotečni pogled"
 
 msgid "Browse network shares"
-msgstr ""
+msgstr "Brskajte po omrežnih skupnih rabah"
 
 msgid "Buffer size (bytes):"
-msgstr ""
+msgstr "Velikost medpomnilnika (bajti):"
 
 msgid "Building Flat View..."
-msgstr ""
+msgstr "Pogled na stanovanje stavbe..."
 
 msgid "Buttons bar configuration"
-msgstr ""
+msgstr "Konfiguracija vrstice z gumbi"
 
 msgid "By archive format"
-msgstr ""
+msgstr "Po arhivski obliki"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "By plugin"
@@ -515,7 +518,7 @@ msgid "C&onfiguration"
 msgstr "&Nastavitve"
 
 msgid "Calculate"
-msgstr ""
+msgstr "Izračunaj"
 
 #: src/atbcmder/ui/main_window.py:773
 msgid "Calculate &Occupied Space"
@@ -526,19 +529,19 @@ msgid "Calculate Check&sum..."
 msgstr "Izračunaj &nadzorno vsoto ..."
 
 msgid "Calculate File Checksums"
-msgstr ""
+msgstr "Izračunajte kontrolne vsote datotek"
 
 msgid "Calculate Space"
-msgstr ""
+msgstr "Izračunajte prostor"
 
 msgid "Calculate checksum"
-msgstr ""
+msgstr "Izračunaj kontrolno vsoto"
 
 msgid "Calculate space"
-msgstr ""
+msgstr "Izračunaj prostor"
 
 msgid "Calculate statistics"
-msgstr ""
+msgstr "Izračunajte statistiko"
 
 msgid "Calculation cancelled"
 msgstr "Izračun preklican"
@@ -556,49 +559,49 @@ msgid "Cancel"
 msgstr "Prekliči"
 
 msgid "Cancel Close"
-msgstr ""
+msgstr "Prekliči Zapri"
 
 msgid "Cancel Copy Operation"
-msgstr ""
+msgstr "Prekliči operacijo kopiranja"
 
 msgid "Cancel Copy Progress"
-msgstr ""
+msgstr "Prekliči napredek kopiranja"
 
 msgid "Cancel Current File Operation"
-msgstr ""
+msgstr "Prekliči trenutno operacijo datoteke"
 
 msgid "Cancel File Search"
-msgstr ""
+msgstr "Prekliči iskanje datotek"
 
 msgid "Cancel Task"
-msgstr ""
+msgstr "Prekliči nalogo"
 
 msgid "CancelCopy"
-msgstr ""
+msgstr "Prekliči kopiranje"
 
 msgid "CancelFileOperation"
-msgstr ""
+msgstr "CancelFileOperation"
 
 msgid "CancelFileSearch"
-msgstr ""
+msgstr "CancelFileSearch"
 
 msgid "Cancelled."
-msgstr ""
+msgstr "Preklicano."
 
 msgid "Cancelling... Please wait."
-msgstr ""
+msgstr "Preklic ... Počakajte."
 
 msgid "Cannot load image:\n%s"
 msgstr "Slike ni mogoče naložiti:\n%s"
 
 msgid "Cannot preview: %s"
-msgstr ""
+msgstr "Ni mogoče predogledati: %s"
 
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Arhiva ni mogoče preizkusiti:\n%s\n\n%s"
 
 msgid "Case Conversion"
-msgstr ""
+msgstr "Pretvorba velikih in malih črk"
 
 #: src/atbcmder/ui/quick_search_overlay.py:45
 #: src/atbcmder/ui/multi_rename.py:100
@@ -607,56 +610,56 @@ msgid "Case Sensitive"
 msgstr "Razlikuj velikosti črk"
 
 msgid "Case Sensitive Sorting"
-msgstr ""
+msgstr "Razvrščanje glede na velike in male črke"
 
 msgid "Case sensitive content search"
-msgstr ""
+msgstr "Iskanje vsebine, občutljivo na velike in male črke"
 
 msgid "Case sensitive sorting"
-msgstr ""
+msgstr "Razvrščanje, občutljivo na velike in male črke"
 
 msgid "Center images"
-msgstr ""
+msgstr "Središčne slike"
 
 #: src/atbcmder/ui/main_window.py:763
 msgid "Change &Attributes..."
 msgstr "Spremeni &atribute ..."
 
 msgid "Change Directory"
-msgstr ""
+msgstr "Spremeni imenik"
 
 msgid "Change File Attributes"
-msgstr ""
+msgstr "Spremenite atribute datoteke"
 
 msgid "Change Panel Root Directory"
-msgstr ""
+msgstr "Spremenite korenski imenik plošče"
 
 msgid "Change directory"
-msgstr ""
+msgstr "Spremeni imenik"
 
 msgid "Change to home directory"
-msgstr ""
+msgstr "Spremeni v domači imenik"
 
 msgid "Change to parent"
-msgstr ""
+msgstr "Spremeni v starša"
 
 msgid "Change to root"
-msgstr ""
+msgstr "Spremeni v root"
 
 msgid "ChangeFileAttr"
-msgstr ""
+msgstr "ChangeFileAttr"
 
 msgid "ChangePanelRoot"
-msgstr ""
+msgstr "ChangePanelRoot"
 
 msgid "Changes apply immediately. Switch back anytime here."
-msgstr ""
+msgstr "Spremembe veljajo takoj. Tukaj kadar koli preklopite nazaj."
 
 msgid "Check for New Version"
-msgstr ""
+msgstr "Preverite novo različico"
 
 msgid "Check for Updates"
-msgstr ""
+msgstr "Preverite posodobitve"
 
 msgid "Check for Updates Options"
 msgstr ""
@@ -743,6 +746,9 @@ msgstr "Zapri podvojene zavihke"
 
 msgid "Close Other Tabs"
 msgstr "Zaprite druge zavihke"
+
+msgid "Close Tab"
+msgstr ""
 
 msgid "Close Window"
 msgstr "Zapri okno"
@@ -1027,6 +1033,9 @@ msgstr "Pred uporabo semantičnega filtra konfigurirajte ponudnika AI."
 
 msgid "Configure..."
 msgstr "Konfiguriraj ..."
+
+msgid "Confirm"
+msgstr ""
 
 msgid "Confirm Delete"
 msgstr "Potrdite Izbriši"
@@ -1574,14 +1583,17 @@ msgstr ""
 msgid "DirectoryHotlistSortBy"
 msgstr ""
 
+msgid "Disable auto-refresh"
+msgstr "Onemogoči samodejno osveževanje"
+
 msgid "Disconnect"
-msgstr ""
+msgstr "Prekini povezavo"
 
 msgid "Disconnect FTP"
-msgstr ""
+msgstr "Prekini povezavo FTP"
 
 msgid "Disconnect Google Drive"
-msgstr ""
+msgstr "Odklopite Google Drive"
 
 msgid "Disconnect SFTP"
 msgstr "Prekinite povezavo SFTP"
@@ -2285,6 +2297,9 @@ msgstr "Zavihki map"
 msgid "Folder sort mode:"
 msgstr "Način razvrščanja map:"
 
+msgid "Folder tabs"
+msgstr "Zavihki mape"
+
 msgid "Folders first"
 msgstr "Najprej mape"
 
@@ -2309,6 +2324,9 @@ msgstr "Pisave"
 msgid "Fonts configuration"
 msgstr "Konfiguracija pisav"
 
+msgid "For the following paths and their subdirectories:"
+msgstr "Za naslednje poti in njihove podimenike:"
+
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
@@ -2327,16 +2345,16 @@ msgid "Full Path:"
 msgstr "Celotna pot:"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Cel zaslon"
 
 msgid "Fully expand hotlist tree on open"
-msgstr ""
+msgstr "Popolnoma razširite drevo vročih seznamov ob odprtju"
 
 msgid "GUI Settings"
-msgstr ""
+msgstr "Nastavitve GUI"
 
 msgid "GUISettings"
-msgstr ""
+msgstr "GUISettings"
 
 #: src/atbcmder/ui/search_dlg.py:137
 #: src/atbcmder/ui/search_dlg.py:322
@@ -2351,103 +2369,103 @@ msgid "General"
 msgstr "Splošno"
 
 msgid "General Layout"
-msgstr ""
+msgstr "Splošna postavitev"
 
 msgid "General Plugin Settings"
-msgstr ""
+msgstr "Splošne nastavitve vtičnika"
 
 msgid "Go To File"
-msgstr ""
+msgstr "Pojdite na datoteko"
 
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Pojdi navzgor za en imenik"
 
 msgid "Go to First Item"
-msgstr ""
+msgstr "Pojdite na prvi element"
 
 msgid "Go to Home Directory"
-msgstr ""
+msgstr "Pojdite v domači imenik"
 
 msgid "Go to Last Item"
-msgstr ""
+msgstr "Pojdi na zadnji element"
 
 msgid "Go to Next Drive"
-msgstr ""
+msgstr "Pojdite na naslednji pogon"
 
 msgid "Go to Next Field"
-msgstr ""
+msgstr "Pojdite na naslednje polje"
 
 msgid "Go to Next File"
-msgstr ""
+msgstr "Pojdite na naslednjo datoteko"
 
 msgid "Go to Next Item"
-msgstr ""
+msgstr "Pojdi na naslednji element"
 
 msgid "Go to Next Selected Item"
-msgstr ""
+msgstr "Pojdite na naslednji izbrani element"
 
 msgid "Go to Next Tab"
-msgstr ""
+msgstr "Pojdite na naslednji zavihek"
 
 msgid "Go to Next Tab (Ctrl)"
-msgstr ""
+msgstr "Pojdi na naslednji zavihek (Ctrl)"
 
 msgid "Go to Parent Directory"
-msgstr ""
+msgstr "Pojdite v Nadrejeni imenik"
 
 msgid "Go to Previous Drive"
-msgstr ""
+msgstr "Pojdite na Prejšnji disk"
 
 msgid "Go to Previous Field"
-msgstr ""
+msgstr "Pojdite na prejšnje polje"
 
 msgid "Go to Previous File"
-msgstr ""
+msgstr "Pojdite na prejšnjo datoteko"
 
 msgid "Go to Previous Item"
-msgstr ""
+msgstr "Pojdi na prejšnji element"
 
 msgid "Go to Previous Tab"
-msgstr ""
+msgstr "Pojdite na prejšnji zavihek"
 
 msgid "Go to Previous Tab (Ctrl)"
-msgstr ""
+msgstr "Pojdi na prejšnji zavihek (Ctrl)"
 
 msgid "Go to Root Directory"
-msgstr ""
+msgstr "Pojdite v korenski imenik"
 
 msgid "Go to first file"
-msgstr ""
+msgstr "Pojdite na prvo datoteko"
 
 msgid "Go to home directory"
-msgstr ""
+msgstr "Pojdite v domači imenik"
 
 msgid "Go to last file"
-msgstr ""
+msgstr "Pojdi na zadnjo datoteko"
 
 msgid "Go to next drive"
-msgstr ""
+msgstr "Pojdi na naslednjo vožnjo"
 
 msgid "Go to next file"
-msgstr ""
+msgstr "Pojdi na naslednjo datoteko"
 
 msgid "Go to parent directory"
-msgstr ""
+msgstr "Pojdite v nadrejeni imenik"
 
 msgid "Go to previous drive"
-msgstr ""
+msgstr "Pojdi na prejšnjo vožnjo"
 
 msgid "Go to previous file"
-msgstr ""
+msgstr "Pojdi na prejšnjo datoteko"
 
 msgid "Go to root directory"
-msgstr ""
+msgstr "Pojdite v korenski imenik"
 
 msgid "GotoNextFile"
-msgstr ""
+msgstr "Pojdi na naslednjo datoteko"
 
 msgid "GotoPrevFile"
-msgstr ""
+msgstr "GotoPrevFile"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -2456,95 +2474,95 @@ msgid "Group"
 msgstr "Skupina"
 
 msgid "GroupRename"
-msgstr ""
+msgstr "GroupRename"
 
 msgid "Grouping applied"
-msgstr ""
+msgstr "Uporabljeno združevanje"
 
 msgid "Grouping cleared"
-msgstr ""
+msgstr "Združevanje je počiščeno"
 
 msgid "Hard Link"
-msgstr ""
+msgstr "Trda povezava"
 
 msgid "Hash Algorithm:"
-msgstr ""
+msgstr "Algoritem zgoščevanja:"
 
 msgid "Hashing cancelled."
-msgstr ""
+msgstr "Zgoščevanje preklicano."
 
 msgid "Hashing completed."
-msgstr ""
+msgstr "Zgoščevanje končano."
 
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Zgoščevanje: %s"
 
 msgid "Help"
-msgstr ""
+msgstr "pomoč"
 
 msgid "Help Contents"
-msgstr ""
+msgstr "Vsebina pomoči"
 
 msgid "Help Index"
-msgstr ""
+msgstr "Indeks pomoči"
 
 msgid "Help contents"
-msgstr ""
+msgstr "Vsebina pomoči"
 
 msgid "Help index"
-msgstr ""
+msgstr "Indeks pomoči"
 
 msgid "Help — ATBCmder"
-msgstr ""
+msgstr "Pomoč — ATBCmder"
 
 msgid "Hex View"
-msgstr ""
+msgstr "Hex pogled"
 
 msgid "Hide filter panel when not focused"
-msgstr ""
+msgstr "Skrij ploščo s filtri, ko ni izostrena"
 
 msgid "Hide matching items"
-msgstr ""
+msgstr "Skrij ujemajoče se elemente"
 
 msgid "History next"
-msgstr ""
+msgstr "Zgodovina naprej"
 
 msgid "History prev"
-msgstr ""
+msgstr "Zgodovina pred"
 
 msgid "Horizontal File Panels"
-msgstr ""
+msgstr "Horizontalne plošče datotek"
 
 msgid "Host is required."
-msgstr ""
+msgstr "Potreben je gostitelj."
 
 msgid "Host:"
-msgstr ""
+msgstr "Gostitelj:"
 
 msgid "Hotkey Context:"
-msgstr ""
+msgstr "Kontekst bližnjične tipke:"
 
 msgid "Hotkey configuration"
-msgstr ""
+msgstr "Konfiguracija bližnjičnih tipk"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:434
 msgid "Hotkeys"
 msgstr "Hitre tipke"
 
 msgid "ICoConfig"
-msgstr ""
+msgstr "ICoConfig"
 
 msgid "Icon Configuration"
-msgstr ""
+msgstr "Konfiguracija ikon"
 
 msgid "Icon size:"
-msgstr ""
+msgstr "Velikost ikone:"
 
 msgid "Icon:"
-msgstr ""
+msgstr "Ikona:"
 
 msgid "Icons configuration"
-msgstr ""
+msgstr "Konfiguracija ikon"
 
 msgid "Ignore &blank lines"
 msgstr "Prezri prazne vrstice (&B)"
@@ -2561,118 +2579,120 @@ msgid "Ignore date"
 msgstr "Prezri datum"
 
 msgid "Image Center"
-msgstr ""
+msgstr "Center za slike"
 
 msgid "Image View — %s"
 msgstr "Pogled slike — %s"
 
 msgid "Image Viewing"
-msgstr ""
+msgstr "Ogled slik"
 
 msgid "Images"
-msgstr ""
+msgstr "Slike"
 
 msgid "Import Configuration"
-msgstr ""
+msgstr "Uvozi konfiguracijo"
 
 msgid "Import configuration from file"
-msgstr ""
+msgstr "Uvoz konfiguracije iz datoteke"
 
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
 msgstr ""
+"Uvoz bo zamenjal vse trenutne nastavitve z vsebino izbrane datot"
+"eke. Nadaljevati?"
 
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Vključi datum v ime dnevniške datoteke"
 
 msgid "Index"
-msgstr ""
+msgstr "Kazalo"
 
 msgid "Initializing..."
-msgstr ""
+msgstr "Inicializacija ..."
 
 msgid "Input File:"
-msgstr ""
+msgstr "Vhodna datoteka:"
 
 msgid "Insensitive"
-msgstr ""
+msgstr "Neobčutljiv"
 
 msgid "Insert File Entry"
-msgstr ""
+msgstr "Vstavi vnos datoteke"
 
 msgid "Insert into Directory Hotlist"
-msgstr ""
+msgstr "Vstavi v vroč seznam imenikov"
 
 msgid "InsertFileEntry"
-msgstr ""
+msgstr "InsertFileEntry"
 
 msgid "Inspired by ATBCmder / Total Commander."
-msgstr ""
+msgstr "Po navdihu ATBCmder / Total Commander."
 
 msgid "Install"
-msgstr ""
+msgstr "Namestite"
 
 msgid "Install Application/Plugin"
-msgstr ""
+msgstr "Namestite aplikacijo/vtičnik"
 
 msgid "Install DSX Plugin"
-msgstr ""
+msgstr "Namestite vtičnik DSX"
 
 msgid "Install DSX plugin"
-msgstr ""
+msgstr "Namestite vtičnik DSX"
 
 msgid "InstallDSXPlugin"
-msgstr ""
+msgstr "Namestite vtičnik DSX"
 
 msgid "Internal Editor"
-msgstr ""
+msgstr "Notranji urejevalnik"
 
 msgid "Internal Viewer"
-msgstr ""
+msgstr "Notranji pregledovalnik"
 
 msgid "Internal command"
-msgstr ""
+msgstr "Interni ukaz"
 
 msgid "InternalViewer"
-msgstr ""
+msgstr "InternalViewer"
 
 msgid "Invert Selection"
-msgstr ""
+msgstr "Obrni izbor"
 
 msgid "Invert selection"
-msgstr ""
+msgstr "Obrni izbor"
 
 msgid "Inverted"
-msgstr ""
+msgstr "Obrnjeno"
 
 msgid "Invoke Editor"
-msgstr ""
+msgstr "Prikličite urejevalnik"
 
 msgid "Items"
-msgstr ""
+msgstr "Predmeti"
 
 msgid "Keep saving setting modifications for next session"
-msgstr ""
+msgstr "Spremembe nastavitev shranite za naslednjo sejo"
 
 msgid "Keep terminal open"
-msgstr ""
+msgstr "Naj bo terminal odprt"
 
 msgid "Keyboard Settings"
-msgstr ""
+msgstr "Nastavitve tipkovnice"
 
 msgid "Keyboard Shortcuts"
 msgstr "Bližnjice na tipkovnici"
 
 msgid "Keyboard Shortcuts Help"
-msgstr ""
+msgstr "Pomoč za bližnjice na tipkovnici"
 
 msgid "Keyboard reference"
-msgstr ""
+msgstr "Referenca tipkovnice"
 
 msgid "Keyboard shortcuts help"
-msgstr ""
+msgstr "Pomoč z bližnjicami na tipkovnici"
 
 msgid "Label:"
 msgstr "Oznaka:"
@@ -2876,31 +2896,31 @@ msgid "Mark by size"
 msgstr "Označite po velikosti"
 
 msgid "Mark group"
-msgstr ""
+msgstr "Označi skupino"
 
 msgid "Mark group by pattern"
-msgstr ""
+msgstr "Označi skupino po vzorcu"
 
 msgid "MarkEverything"
-msgstr ""
+msgstr "MarkEverything"
 
 msgid "MarkExtension check"
-msgstr ""
+msgstr "Preverjanje MarkExtension"
 
 msgid "MarkExtension uncheck"
-msgstr ""
+msgstr "Počistite polje MarkExtension"
 
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "OznačiOznači vse minus"
 
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "OznačiOznačiVse plus"
 
 msgid "MarkMarkGroup"
-msgstr ""
+msgstr "MarkMarkGroup"
 
 msgid "MarkUnMarkAll"
-msgstr ""
+msgstr "MarkUnMarkAll"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -2911,105 +2931,107 @@ msgid "Match Ending"
 msgstr "Poišči na koncu imena"
 
 msgid "Match Pattern"
-msgstr ""
+msgstr "Ujemaj vzorec"
 
 msgid "Match beginning of filename"
-msgstr ""
+msgstr "Ujemanje z začetkom imena datoteke"
 
 msgid "Match ending of filename"
-msgstr ""
+msgstr "Ujemanje konca imena datoteke"
 
 msgid "Match in Selection"
-msgstr ""
+msgstr "Ujemanje v izboru"
 
 msgid "MatchInSelection"
-msgstr ""
+msgstr "MatchInSelection"
 
 msgid "MatchPattern"
-msgstr ""
+msgstr "MatchPattern"
 
 msgid "Max size (0=unlimited):"
-msgstr ""
+msgstr "Največja velikost (0=neomejeno):"
 
 msgid "Max tab name length:"
-msgstr ""
+msgstr "Največja dolžina imena zavihka:"
 
 msgid "Max text width:"
-msgstr ""
+msgstr "Največja širina besedila:"
 
 msgid "Maximize Current Panel"
-msgstr ""
+msgstr "Povečanje trenutne plošče"
 
 msgid "Maximize Window"
-msgstr ""
+msgstr "Povečanje okna"
 
 msgid "Maximize panel"
-msgstr ""
+msgstr "Povečanje plošče"
 
 msgid "Maximize window"
-msgstr ""
+msgstr "Povečanje okna"
 
 msgid "Maximum"
-msgstr ""
+msgstr "Največ"
 
 #: src/atbcmder/ui/options/page_log.py:149
 msgid "Maximum log file count"
 msgstr "Največji števec dnevniške datoteke"
 
 msgid "Maximum log file size:"
-msgstr ""
+msgstr "Največja velikost dnevniške datoteke:"
 
 msgid "Maximum log files to retain (including current):"
 msgstr ""
+"Največje dovoljeno število dnevniških datotek (vključno s trenut"
+"nimi):"
 
 msgid "Maximum results:"
-msgstr ""
+msgstr "Največji rezultati:"
 
 msgid "Maximum width"
-msgstr ""
+msgstr "Največja širina"
 
 #: src/atbcmder/ui/options/page_toolbar.py:240
 msgid "Menu"
 msgstr "Meni"
 
 msgid "Merge"
-msgstr ""
+msgstr "Spoji"
 
 msgid "Metadata"
-msgstr ""
+msgstr "Metapodatki"
 
 msgid "Min size:"
-msgstr ""
+msgstr "Najmanjša velikost:"
 
 msgid "Minimize Window"
-msgstr ""
+msgstr "Pomanjšaj okno"
 
 msgid "Minimize window"
-msgstr ""
+msgstr "Pomanjšaj okno"
 
 msgid "Mixed"
-msgstr ""
+msgstr "Mešano"
 
 msgid "Model API test failed: %s"
-msgstr ""
+msgstr "Test API modela ni uspel: %s"
 
 msgid "Model API test succeeded."
-msgstr ""
+msgstr "Preizkus API-ja za model je uspel."
 
 msgid "Model:"
-msgstr ""
+msgstr "Model:"
 
 msgid "Modified"
-msgstr ""
+msgstr "Spremenjeno"
 
 msgid "Modified within last:"
-msgstr ""
+msgstr "Spremenjeno v zadnjih:"
 
 msgid "Mouse Options"
-msgstr ""
+msgstr "Možnosti miške"
 
 msgid "MouseOptions"
-msgstr ""
+msgstr "MouseOptions"
 
 #: src/atbcmder/ui/main_window.py:723
 #: src/atbcmder/ui/main_window.py:1419
@@ -3022,25 +3044,25 @@ msgid "Move"
 msgstr "Premakni"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Premakni navzdol"
 
 msgid "Move Files"
-msgstr ""
+msgstr "Premikanje datotek"
 
 msgid "Move Tab Left"
-msgstr ""
+msgstr "Premakni zavihek levo"
 
 msgid "Move Tab Right"
-msgstr ""
+msgstr "Premakni zavihek desno"
 
 msgid "Move Tab to Other Panel"
-msgstr ""
+msgstr "Move Tab to Other Panel"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Premakni gor"
 
 msgid "Move Without Confirmation"
-msgstr ""
+msgstr "Premakni brez potrditve"
 
 #: src/atbcmder/ui/copy_dialog.py:57
 #: src/atbcmder/ui/copy_dialog.py:368
@@ -3048,13 +3070,13 @@ msgid "Move file(s)"
 msgstr "Premakni datoteke"
 
 msgid "Move selected %d files?"
-msgstr ""
+msgstr "Želite premakniti izbrane %d datoteke?"
 
 msgid "Move selected %s?"
-msgstr ""
+msgstr "Move selected %s?"
 
 msgid "Move selected files"
-msgstr ""
+msgstr "Premakni izbrane datoteke"
 
 msgid "Move tab to left"
 msgstr "Premakni zavihek v levo"
@@ -3098,6 +3120,9 @@ msgstr "Moj strežnik (neobvezno)"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Name"
 msgstr "Ime"
+
+msgid "Name already exists or invalid."
+msgstr "Ime že obstaja ali ni veljavno."
 
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
@@ -3163,8 +3188,14 @@ msgstr "Novo iskanje"
 msgid "New Search Clear Filters"
 msgstr "Novo iskanje Počisti filtre"
 
+msgid "New Tab"
+msgstr "Nov zavihek"
+
 msgid "New files position:"
 msgstr "Položaj novih datotek:"
+
+msgid "New name:"
+msgstr "New name:"
 
 msgid "New tab"
 msgstr "Nov zavihek"
@@ -3243,10 +3274,8 @@ msgstr "Ni ujemajočih se razdeljenih delov."
 msgid "No results found."
 msgstr "Ni rezultatov."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Ni najdenih shranjenih naborov zavihkov. Najprej uporabite Zavih"
-"ki > Shrani priljubljene zavihke."
+msgid "No saved tab sets found."
+msgstr "Ni shranjenih naborov zavihkov."
 
 msgid "No sorting"
 msgstr "Brez razvrščanja"
@@ -3585,6 +3614,9 @@ msgstr "Vstavki"
 msgid "Plugins configuration"
 msgstr "Konfiguracija vtičnikov"
 
+msgid "Polling interval (seconds):"
+msgstr "Interval anketiranja (sekunde):"
+
 msgid "Port:"
 msgstr "vrata:"
 
@@ -3787,6 +3819,9 @@ msgstr "Osveži drevesni seznam"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Osveži brez brisanja izbora"
+
+msgid "Refresh file list"
+msgstr "Refresh file list"
 
 msgid "Refresh network connections"
 msgstr "Osveži omrežne povezave"
@@ -4037,6 +4072,9 @@ msgstr "Shrani zavihek"
 msgid "Save Tabs"
 msgstr "Shrani zavihke"
 
+msgid "Save Tabs to File"
+msgstr "Shrani zavihke v datoteko"
+
 msgid "Save and connect to this server"
 msgstr "Shranite in se povežite s tem strežnikom"
 
@@ -4047,6 +4085,9 @@ msgstr "Shranite spremembe te povezave"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Shrani trenutne zavihke med priljubljene"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr "Shranite trenutni položaj okna, velikost in razmerja razdelilnika"
 
 msgid "Save tab"
 msgstr "Shrani zavihek"
@@ -4078,9 +4119,6 @@ msgstr "Shranjeno"
 msgid "Saved Connections"
 msgstr "Shranjene povezave"
 
-msgid "Saved tab sets:\n\n"
-msgstr "Shranjeni nabori zavihkov:\n\n"
-
 msgid "Scanning... %d dirs, %d files"
 msgstr "Pregledovanje ... %d imenikov, %d datotek"
 
@@ -4111,87 +4149,87 @@ msgstr ""
 " za iskanje."
 
 msgid "Search finished. %d %s found."
-msgstr ""
+msgstr "Iskanje končano. %d %s najden."
 
 msgid "Search for Files"
-msgstr ""
+msgstr "Search for Files"
 
 msgid "Search for files"
-msgstr ""
+msgstr "Search for files"
 
 msgid "Search for text:"
-msgstr ""
+msgstr "Iskanje besedila:"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:89
 msgid "Search for these items"
 msgstr "Iskanje predmetov"
 
 msgid "Search in Files"
-msgstr ""
+msgstr "Iskanje v datotekah"
 
 msgid "Search in Next Item"
-msgstr ""
+msgstr "Išči v naslednjem elementu"
 
 msgid "Search in Previous Item"
-msgstr ""
+msgstr "Iskanje v prejšnjem elementu"
 
 msgid "Search in directory:"
-msgstr ""
+msgstr "Search in directory:"
 
 msgid "Search in files"
-msgstr ""
+msgstr "Iskanje v datotekah"
 
 msgid "Search results"
-msgstr ""
+msgstr "Rezultati iskanja"
 
 msgid "Search stopped. %d %s found."
-msgstr ""
+msgstr "Iskanje ustavljeno. %d %s najden."
 
 msgid "Search..."
-msgstr ""
+msgstr "Iskanje ..."
 
 msgid "Search:"
-msgstr ""
+msgstr "Iskanje:"
 
 msgid "SearchInNext"
-msgstr ""
+msgstr "SearchInNext"
 
 msgid "SearchInPrev"
-msgstr ""
+msgstr "SearchInPrev"
 
 msgid "Searching with Spotlight..."
-msgstr ""
+msgstr "Iskanje s Spotlight ..."
 
 msgid "Secondary Shortcut"
-msgstr ""
+msgstr "Sekundarna bližnjica"
 
 msgid "Secondary Shortcut:"
-msgstr ""
+msgstr "Sekundarna bližnjica:"
 
 msgid "Secure Delete (Wipe) Files"
-msgstr ""
+msgstr "Varno brisanje (brisanje) datotek"
 
 msgid "Secure Delete (Wipe)..."
-msgstr ""
+msgstr "Secure Delete (Wipe)..."
 
 msgid "Securely delete (wipe)"
-msgstr ""
+msgstr "Varno brisanje (brisanje)"
 
 #: src/atbcmder/ui/main_window.py:838
 msgid "Select All"
 msgstr "Izberi vse"
 
 msgid "Select All (Plus)"
-msgstr ""
+msgstr "Select All (Plus)"
 
 msgid "Select All Files"
-msgstr ""
+msgstr "Izberite Vse datoteke"
 
 msgid "Select All with Current Extension"
-msgstr ""
+msgstr "Izberite Vse s trenutno razširitvijo"
 
 msgid "Select All with Current Name"
-msgstr ""
+msgstr "Izberite Vse s trenutnim imenom"
 
 msgid "Select All with Same &Name"
 msgstr "Izberi vse z enakim ime&nom"
@@ -4200,49 +4238,49 @@ msgid "Select All with Same Name and E&xtension"
 msgstr "Izberi vse z enakim imenom in &končnico"
 
 msgid "Select Application"
-msgstr ""
+msgstr "Select Application"
 
 msgid "Select Archive"
-msgstr ""
+msgstr "Izberite Arhiv"
 
 msgid "Select Combined Destination"
-msgstr ""
+msgstr "Izberite Kombinirani cilj"
 
 msgid "Select Destination Directory"
-msgstr ""
+msgstr "Izberite ciljni imenik"
 
 msgid "Select Directory"
-msgstr ""
+msgstr "Select Directory"
 
 msgid "Select Everything"
-msgstr ""
+msgstr "Select Everything"
 
 msgid "Select Group"
-msgstr ""
+msgstr "Izberite Skupina"
 
 msgid "Select Group (Wildcard)..."
-msgstr ""
+msgstr "Izberite skupino (nadomestni znak) ..."
 
 msgid "Select Group by Pattern"
-msgstr ""
+msgstr "Select Group by Pattern"
 
 msgid "Select Icon"
-msgstr ""
+msgstr "Izberite Ikona"
 
 msgid "Select Input File"
-msgstr ""
+msgstr "Select Input File"
 
 msgid "Select Matching Extension"
-msgstr ""
+msgstr "Izberite Ustrezna razširitev"
 
 msgid "Select Output Directory"
-msgstr ""
+msgstr "Izberite Izhodni imenik"
 
 msgid "Select Pattern"
-msgstr ""
+msgstr "Izberite Vzorec"
 
 msgid "Select Search Start Directory"
-msgstr ""
+msgstr "Izberite Search Start Directory"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:306
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4250,34 +4288,34 @@ msgid "Select all"
 msgstr "Izberi vse"
 
 msgid "Select by Attributes"
-msgstr ""
+msgstr "Izberite po atributih"
 
 msgid "Select by Content"
-msgstr ""
+msgstr "Izberite po vsebini"
 
 msgid "Select by Date"
-msgstr ""
+msgstr "Izberite po datumu"
 
 msgid "Select by Extension (Check)"
-msgstr ""
+msgstr "Izberi po razširitvi (preveri)"
 
 msgid "Select by Extension (Uncheck)"
-msgstr ""
+msgstr "Izberite po razširitvi (počistite)"
 
 msgid "Select by Size"
-msgstr ""
+msgstr "Izberite po velikosti"
 
 msgid "Select destination"
-msgstr ""
+msgstr "Izberite destinacijo"
 
 msgid "Select executable"
-msgstr ""
+msgstr "Izberite izvršljivo datoteko"
 
 msgid "Select log file"
-msgstr ""
+msgstr "Izberite dnevniško datoteko"
 
 msgid "Select or deselect file"
-msgstr ""
+msgstr "Izberite ali prekličite izbor datoteke"
 
 msgid "Select program"
 msgstr "Izberite program"
@@ -4437,7 +4475,7 @@ msgid "SetPathFromPanel"
 msgstr "SetPathFromPanel"
 
 msgid "SetRelativePath"
-msgstr ""
+msgstr "SetRelativePath"
 
 #: src/atbcmder/ui/checksum_dlg.py:80
 #: src/atbcmder/ui/checksum_dlg.py:257
@@ -4448,10 +4486,10 @@ msgid "Settings saved"
 msgstr "Nastavitve shranjene"
 
 msgid "Setup Plugins"
-msgstr ""
+msgstr "Nastavitveni vtičniki"
 
 msgid "Shell Execute"
-msgstr ""
+msgstr "Shell Execute"
 
 #: src/atbcmder/ui/main_window.py:986
 msgid "Sho&w Occupied Space"
@@ -4461,7 +4499,7 @@ msgid "Shortcut Conflict"
 msgstr "Bližnjica v konfliktu"
 
 msgid "ShortcutBar"
-msgstr ""
+msgstr "Bližnjična vrstica"
 
 #: src/atbcmder/ui/main_window.py:768
 msgid "Show &File Properties"
@@ -4472,142 +4510,142 @@ msgid "Show &Hidden/System Files"
 msgstr "Pokaži &skrite in sistemske datoteke"
 
 msgid "Show All File Operations"
-msgstr ""
+msgstr "Prikaži vse operacije datotek"
 
 msgid "Show As Binary"
-msgstr ""
+msgstr "Pokaži kot binarno"
 
 msgid "Show As Book"
-msgstr ""
+msgstr "Pokaži kot knjigo"
 
 msgid "Show As Decimal"
-msgstr ""
+msgstr "Pokaži kot decimalno"
 
 msgid "Show As Hexadecimal"
-msgstr ""
+msgstr "Prikaži kot šestnajstiško"
 
 msgid "Show As Text"
-msgstr ""
+msgstr "Pokaži kot besedilo"
 
 msgid "Show Buttons"
-msgstr ""
+msgstr "Pokaži gumbe"
 
 msgid "Show Caret"
-msgstr ""
+msgstr "Pokaži Caret"
 
 msgid "Show Checkboxes"
-msgstr ""
+msgstr "Pokaži potrditvena polja"
 
 msgid "Show Code"
-msgstr ""
+msgstr "Prikaži kodo"
 
 msgid "Show Command Line"
-msgstr ""
+msgstr "Pokaži ukazno vrstico"
 
 msgid "Show Command Line History"
-msgstr ""
+msgstr "Prikaži zgodovino ukazne vrstice"
 
 msgid "Show Context Menu"
-msgstr ""
+msgstr "Prikaži kontekstni meni"
 
 msgid "Show Copy Dialog"
-msgstr ""
+msgstr "Prikaži pogovorno okno za kopiranje"
 
 msgid "Show Custom Fields Dialog"
-msgstr ""
+msgstr "Prikaži pogovorno okno Polja po meri"
 
 msgid "Show Differences"
-msgstr ""
+msgstr "Pokaži razlike"
 
 msgid "Show Directory History"
-msgstr ""
+msgstr "Pokaži zgodovino imenika"
 
 msgid "Show Directory Hotlist"
-msgstr ""
+msgstr "Prikaži vroč seznam imenikov"
 
 msgid "Show Directory Tree Panel"
-msgstr ""
+msgstr "Pokaži podokno drevesa imenika"
 
 msgid "Show Drive Buttons"
-msgstr ""
+msgstr "Pokaži gumbe Drive"
 
 msgid "Show Drives List"
-msgstr ""
+msgstr "Pokaži seznam pogonov"
 
 msgid "Show Extended Selection by Pattern"
-msgstr ""
+msgstr "Prikaži razširjen izbor po vzorcu"
 
 msgid "Show Extended View"
-msgstr ""
+msgstr "Prikaži razširjeni pogled"
 
 msgid "Show File Information"
-msgstr ""
+msgstr "Prikaži informacije o datoteki"
 
 msgid "Show File Properties"
-msgstr ""
+msgstr "Pokaži lastnosti datoteke"
 
 msgid "Show Filename List"
-msgstr ""
+msgstr "Pokaži seznam imen datotek"
 
 msgid "Show Files"
-msgstr ""
+msgstr "Prikaži datoteke"
 
 msgid "Show Filter"
-msgstr ""
+msgstr "Prikaži filter"
 
 msgid "Show Folder Information"
-msgstr ""
+msgstr "Pokaži informacije o mapi"
 
 msgid "Show Graphics"
-msgstr ""
+msgstr "Prikaži grafiko"
 
 msgid "Show Horizontal Tabs"
-msgstr ""
+msgstr "Pokaži vodoravne zavihke"
 
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "Pokaži menijsko vrstico"
 
 msgid "Show Message"
-msgstr ""
+msgstr "Pokaži sporočilo"
 
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "Prikaži sporočilo miške"
 
 msgid "Show Move Dialog"
-msgstr ""
+msgstr "Pokaži pogovorno okno za premikanje"
 
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "Prikaži pogovorno okno Nov zavihek"
 
 msgid "Show Office"
-msgstr ""
+msgstr "Prikaži Office"
 
 msgid "Show Operations Log"
-msgstr ""
+msgstr "Pokaži dnevnik operacij"
 
 msgid "Show Options Dialog"
-msgstr ""
+msgstr "Prikaži pogovorno okno z možnostmi"
 
 msgid "Show Panel"
-msgstr ""
+msgstr "Pokaži ploščo"
 
 msgid "Show Path"
-msgstr ""
+msgstr "Pokaži pot"
 
 msgid "Show Plugins"
-msgstr ""
+msgstr "Prikaži vtičnike"
 
 msgid "Show Progress Bar"
-msgstr ""
+msgstr "Pokaži vrstico napredka"
 
 msgid "Show Quick Filter Bar"
-msgstr ""
+msgstr "Prikaži vrstico hitrega filtra"
 
 msgid "Show Rename Dialog"
-msgstr ""
+msgstr "Prikaži pogovorno okno za preimenovanje"
 
 msgid "Show Shortcut Bar"
-msgstr ""
+msgstr "Prikaži vrstico z bližnjicami"
 
 msgid "Show Status Bar"
 msgstr "Prikaži vrstico stanja"
@@ -4760,22 +4798,22 @@ msgid "ShowProgressBar"
 msgstr "ShowProgressBar"
 
 msgid "ShowRenameDialog"
-msgstr ""
+msgstr "Prikaži pogovorno okno za preimenovanje"
 
 msgid "ShowString"
-msgstr ""
+msgstr "ShowString"
 
 msgid "ShowTabBar"
-msgstr ""
+msgstr "ShowTabBar"
 
 msgid "ShowTreePanel"
-msgstr ""
+msgstr "ShowTreePanel"
 
 msgid "ShowVerticalTabs"
-msgstr ""
+msgstr "Prikaži navpične zavihke"
 
 msgid "Single Page"
-msgstr ""
+msgstr "Ena stran"
 
 #: src/atbcmder/ui/main_window.py:1480
 #: src/atbcmder/core/fs_model.py:66
@@ -4784,7 +4822,7 @@ msgid "Size"
 msgstr "Velikost"
 
 msgid "Size range: %d to %d bytes"
-msgstr ""
+msgstr "Razpon velikosti: %d do %d bajtov"
 
 #: src/atbcmder/ui/properties_dlg.py:57
 #: src/atbcmder/ui/properties_dlg.py:220
@@ -4792,22 +4830,22 @@ msgid "Size:"
 msgstr "Velikost:"
 
 msgid "Skip"
-msgstr ""
+msgstr "Preskoči"
 
 msgid "Skip All"
-msgstr ""
+msgstr "Preskoči vse"
 
 msgid "Sort By..."
-msgstr ""
+msgstr "Razvrsti po..."
 
 msgid "Sort Descending"
-msgstr ""
+msgstr "Razvrsti padajoče"
 
 msgid "Sort Directory Hotlist"
-msgstr ""
+msgstr "Razvrsti seznam vročih imenikov"
 
 msgid "Sort Folders First"
-msgstr ""
+msgstr "Najprej razvrsti mape"
 
 #: src/atbcmder/ui/main_window.py:1470
 #: src/atbcmder/ui/options/page_hotkeys.py:363
@@ -4835,55 +4873,58 @@ msgid "Sort by &Size"
 msgstr "Razvrsti po &velikosti"
 
 msgid "Sort by Attributes"
-msgstr ""
+msgstr "Razvrsti po atributih"
 
 msgid "Sort by Content"
-msgstr ""
+msgstr "Razvrsti po vsebini"
 
 msgid "Sort by Date"
-msgstr ""
+msgstr "Razvrsti po datumu"
 
 msgid "Sort by Default"
-msgstr ""
+msgstr "Razvrsti po privzeto"
 
 msgid "Sort by Extension"
-msgstr ""
+msgstr "Razvrsti po razširitvi"
 
 msgid "Sort by Name"
-msgstr ""
+msgstr "Razvrsti po imenu"
 
 msgid "Sort by Size"
-msgstr ""
+msgstr "Razvrsti po velikosti"
 
 msgid "Sort by attributes"
-msgstr ""
+msgstr "Razvrsti po atributih"
 
 msgid "Sort by content"
-msgstr ""
+msgstr "Razvrsti po vsebini"
 
 msgid "Sort by date"
-msgstr ""
+msgstr "Razvrsti po datumu"
 
 msgid "Sort by extension"
-msgstr ""
+msgstr "Razvrsti po razširitvi"
 
 msgid "Sort by name"
-msgstr ""
+msgstr "Razvrsti po imenu"
 
 msgid "Sort by size"
-msgstr ""
+msgstr "Razvrsti po velikosti"
 
 msgid "Sort descending"
-msgstr ""
+msgstr "Razvrsti padajoče"
+
+msgid "Sort..."
+msgstr "Razvrsti ..."
 
 msgid "SortBy"
-msgstr ""
+msgstr "Razvrsti po"
 
 msgid "SortByByDefault"
-msgstr ""
+msgstr "RazvrstiPoPrivzeto"
 
 msgid "Sorted"
-msgstr ""
+msgstr "Razvrščeno"
 
 #: src/atbcmder/ui/options/page_fileview.py:111
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4891,65 +4932,65 @@ msgid "Sorting"
 msgstr "Razvrščanje"
 
 msgid "Sorting applied"
-msgstr ""
+msgstr "Uporabljeno je razvrščanje"
 
 msgid "Source code"
-msgstr ""
+msgstr "Izvorna koda"
 
 msgid "Special sorting"
-msgstr ""
+msgstr "Posebno sortiranje"
 
 msgid "Speed: %s/s"
-msgstr ""
+msgstr "Hitrost: %s/s"
 
 msgid "Speed: --"
-msgstr ""
+msgstr "Hitrost: --"
 
 msgid "Speed: N/A"
-msgstr ""
+msgstr "Hitrost: N/A"
 
 #: src/atbcmder/ui/main_window.py:800
 msgid "Spl&it File..."
 msgstr "Raz&deli datoteko ..."
 
 msgid "Split / Combine Files"
-msgstr ""
+msgstr "Razdeli/združi datoteke"
 
 msgid "Split File"
-msgstr ""
+msgstr "Razdeli datoteko"
 
 msgid "Split Settings"
-msgstr ""
+msgstr "Nastavitve razdelitve"
 
 msgid "Split file"
-msgstr ""
+msgstr "Razdeli datoteko"
 
 msgid "Split to Files"
-msgstr ""
+msgstr "Razdeli v datoteke"
 
 msgid "SplitToFiles"
-msgstr ""
+msgstr "SplitToFiles"
 
 msgid "Splitting file..."
-msgstr ""
+msgstr "Razdelitev datoteke ..."
 
 msgid "Spotlight Search"
-msgstr ""
+msgstr "Iskanje v središču pozornosti"
 
 msgid "Spotlight Search – %d result(s)"
-msgstr ""
+msgstr "Iskanje v središču pozornosti – %d rezultat(ov)"
 
 msgid "Spotlight Search..."
-msgstr ""
+msgstr "Iskanje v središču pozornosti ..."
 
 msgid "Spotlight search (seconds):"
-msgstr ""
+msgstr "Iskanje v središču pozornosti (sekunde):"
 
 msgid "Spotlight search is only available on macOS."
-msgstr ""
+msgstr "Iskanje Spotlight je na voljo samo v sistemu macOS."
 
 msgid "Spreadsheets"
-msgstr ""
+msgstr "Preglednice"
 
 #: src/atbcmder/ui/archive_dlg.py:301
 #: src/atbcmder/ui/archive_dlg.py:476
@@ -4961,7 +5002,7 @@ msgid "Start"
 msgstr "Začni"
 
 msgid "Start At:"
-msgstr ""
+msgstr "Začetek pri:"
 
 msgid "Start Rename"
 msgstr "Začnite Preimenuj"
@@ -5629,6 +5670,9 @@ msgstr "Kaj bi rad počel?"
 msgid "When &directory exists:"
 msgstr "Ko &imenik obstaja:"
 
+msgid "When application is in the background"
+msgstr "Ko je aplikacija v ozadju"
+
 msgid "When cannot set &property:"
 msgstr "Ko ni mogoče nastaviti &lastnosti:"
 
@@ -5643,6 +5687,12 @@ msgstr "Ko datoteka obstaja:"
 
 msgid "When file exists:"
 msgstr "Ko datoteka obstaja:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Ko so datoteke ustvarjene, izbrisane ali preimenovane"
+
+msgid "When size, date or attributes change"
+msgstr "Ko se spremeni velikost, datum ali atributi"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

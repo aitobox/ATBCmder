@@ -416,6 +416,9 @@ msgstr "Dźwięk"
 msgid "Audio Player"
 msgstr "Odtwarzacz audio"
 
+msgid "Auto refresh"
+msgstr ""
+
 msgid "Auto-copy selection"
 msgstr "Wybór automatycznego kopiowania"
 
@@ -746,6 +749,9 @@ msgstr "Zamknij zduplikowane zakładki"
 msgid "Close Other Tabs"
 msgstr "Zamknij inne karty"
 
+msgid "Close Tab"
+msgstr ""
+
 msgid "Close Window"
 msgstr "Zamknij okno"
 
@@ -1029,6 +1035,9 @@ msgstr "Skonfiguruj dostawcę AI przed użyciem filtru semantycznego."
 
 msgid "Configure..."
 msgstr "Skonfiguruj..."
+
+msgid "Confirm"
+msgstr ""
 
 msgid "Confirm Delete"
 msgstr "Potwierdź usunięcie"
@@ -1575,6 +1584,9 @@ msgstr "KatalogHotlistOdśwież"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "KatalogHotlistSortuj według"
+
+msgid "Disable auto-refresh"
+msgstr ""
 
 msgid "Disconnect"
 msgstr "Rozłącz"
@@ -2287,6 +2299,9 @@ msgstr "Zakładki katalogów"
 msgid "Folder sort mode:"
 msgstr "Tryb sortowania folderów:"
 
+msgid "Folder tabs"
+msgstr ""
+
 msgid "Folders first"
 msgstr "Najpierw foldery"
 
@@ -2310,6 +2325,9 @@ msgstr "Czcionki"
 
 msgid "Fonts configuration"
 msgstr "Konfiguracja czcionek"
+
+msgid "For the following paths and their subdirectories:"
+msgstr ""
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3103,6 +3121,9 @@ msgstr "Mój serwer (opcjonalnie)"
 msgid "Name"
 msgstr "Nazwa"
 
+msgid "Name already exists or invalid."
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Nazwa:"
@@ -3169,8 +3190,14 @@ msgstr "Nowe wyszukiwanie"
 msgid "New Search Clear Filters"
 msgstr "Nowe wyszukiwanie Wyczyść filtry"
 
+msgid "New Tab"
+msgstr ""
+
 msgid "New files position:"
 msgstr "Nowa pozycja plików:"
+
+msgid "New name:"
+msgstr ""
 
 msgid "New tab"
 msgstr "Nowa karta"
@@ -3249,10 +3276,8 @@ msgstr "Nie znaleziono pasujących części podzielonych."
 msgid "No results found."
 msgstr "Nie znaleziono żadnych wyników."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
+msgid "No saved tab sets found."
 msgstr ""
-"Nie znaleziono zapisanych zestawów kart. Najpierw użyj Karty > Z"
-"apisz ulubione karty."
 
 msgid "No sorting"
 msgstr "Bez sortowania"
@@ -3590,6 +3615,9 @@ msgstr "Wtyczki"
 msgid "Plugins configuration"
 msgstr "Konfiguracja wtyczek"
 
+msgid "Polling interval (seconds):"
+msgstr ""
+
 msgid "Port:"
 msgstr "Port:"
 
@@ -3792,6 +3820,9 @@ msgstr "Odśwież listę drzew"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Odśwież bez usuwania zaznaczenia"
+
+msgid "Refresh file list"
+msgstr ""
 
 msgid "Refresh network connections"
 msgstr "Odśwież połączenia sieciowe"
@@ -4042,6 +4073,9 @@ msgstr "Zapisz zakładkę"
 msgid "Save Tabs"
 msgstr "Zapisz karty"
 
+msgid "Save Tabs to File"
+msgstr ""
+
 msgid "Save and connect to this server"
 msgstr "Zapisz i połącz z tym serwerem"
 
@@ -4052,6 +4086,9 @@ msgstr "Zapisz zmiany w tym połączeniu"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Zapisz bieżące zakładki do nowych ulubionych zakładek"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
 
 msgid "Save tab"
 msgstr "Zapisz kartę"
@@ -4082,9 +4119,6 @@ msgstr "Zapisane"
 
 msgid "Saved Connections"
 msgstr "Zapisane połączenia"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Zapisane zestawy kart:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Skanowanie... %d katalogów, %d plików"
@@ -4879,6 +4913,9 @@ msgstr "Sortuj według rozmiaru"
 msgid "Sort descending"
 msgstr "Sortuj malejąco"
 
+msgid "Sort..."
+msgstr ""
+
 msgid "SortBy"
 msgstr "Sortuj według"
 
@@ -5633,6 +5670,9 @@ msgstr "Co chciałbyś zrobić?"
 msgid "When &directory exists:"
 msgstr "Gdy katalog istnieje(&D):"
 
+msgid "When application is in the background"
+msgstr ""
+
 msgid "When cannot set &property:"
 msgstr "Gdy nie można ustawić atrybutu(&P):"
 
@@ -5647,6 +5687,12 @@ msgstr "Gdy plik istnieje(&I):"
 
 msgid "When file exists:"
 msgstr "Gdy plik istnieje:"
+
+msgid "When files are created, deleted or renamed"
+msgstr ""
+
+msgid "When size, date or attributes change"
+msgstr ""
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

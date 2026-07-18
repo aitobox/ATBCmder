@@ -416,6 +416,9 @@ msgstr "Аудио"
 msgid "Audio Player"
 msgstr "Аудио плејер"
 
+msgid "Auto refresh"
+msgstr "Аутоматско освежавање"
+
 msgid "Auto-copy selection"
 msgstr "Избор аутоматског копирања"
 
@@ -744,6 +747,9 @@ msgstr "Затвори двоструке листове"
 msgid "Close Other Tabs"
 msgstr "Затворите друге картице"
 
+msgid "Close Tab"
+msgstr "Затвори картицу"
+
 msgid "Close Window"
 msgstr "Затвори прозор"
 
@@ -1029,6 +1035,9 @@ msgstr ""
 
 msgid "Configure..."
 msgstr "Конфигуришите..."
+
+msgid "Confirm"
+msgstr "Потврди"
 
 msgid "Confirm Delete"
 msgstr "Потврдите брисање"
@@ -1575,6 +1584,9 @@ msgstr "ДирецториХотлистРефресх"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "ДирецториХотлистСортБи"
+
+msgid "Disable auto-refresh"
+msgstr "Онемогућите аутоматско освежавање"
 
 msgid "Disconnect"
 msgstr "Прекини везу"
@@ -2287,6 +2299,9 @@ msgstr "Листови датотека"
 msgid "Folder sort mode:"
 msgstr "Режим сортирања фолдера:"
 
+msgid "Folder tabs"
+msgstr "Картице фасцикле"
+
 msgid "Folders first"
 msgstr "Прво фасцикле"
 
@@ -2310,6 +2325,9 @@ msgstr "Словни ликови"
 
 msgid "Fonts configuration"
 msgstr "Конфигурација фонтова"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "За следеће путање и њихове поддиректорије:"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3105,6 +3123,9 @@ msgstr "Мој сервер (опционо)"
 msgid "Name"
 msgstr "Име"
 
+msgid "Name already exists or invalid."
+msgstr "Име већ постоји или је неважеће."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Име:"
@@ -3169,8 +3190,14 @@ msgstr "Нова претрага"
 msgid "New Search Clear Filters"
 msgstr "Нова претрага Обриши филтере"
 
+msgid "New Tab"
+msgstr "Нова картица"
+
 msgid "New files position:"
 msgstr "Позиција нове датотеке:"
+
+msgid "New name:"
+msgstr "Ново име:"
 
 msgid "New tab"
 msgstr "Нова картица"
@@ -3249,10 +3276,8 @@ msgstr "Нису пронађени одговарајући подељени д
 msgid "No results found."
 msgstr "Нема пронађених резултата."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Нису пронађени сачувани скупови картица. Најпре користите Картиц"
-"е > Сачувај омиљене картице."
+msgid "No saved tab sets found."
+msgstr "Није пронађен ниједан сачувани скуп картица."
 
 msgid "No sorting"
 msgstr "Нема сортирања"
@@ -3591,6 +3616,9 @@ msgstr "Прикључци"
 msgid "Plugins configuration"
 msgstr "Конфигурација додатака"
 
+msgid "Polling interval (seconds):"
+msgstr "Интервал анкетирања (секунде):"
+
 msgid "Port:"
 msgstr "Порт:"
 
@@ -3793,6 +3821,9 @@ msgstr "Освежите листу стабала"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Освежи без брисања избора"
+
+msgid "Refresh file list"
+msgstr "Освежите листу датотека"
 
 msgid "Refresh network connections"
 msgstr "Освежите мрежне везе"
@@ -4043,6 +4074,9 @@ msgstr "Сачувај картицу"
 msgid "Save Tabs"
 msgstr "Сачувај картице"
 
+msgid "Save Tabs to File"
+msgstr "Сачувај картице у датотеку"
+
 msgid "Save and connect to this server"
 msgstr "Сачувајте и повежите се на овај сервер"
 
@@ -4053,6 +4087,11 @@ msgstr "Сачувајте промене ове везе"
 #: src/atbcmder/ui/main_window.py:1212
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Сачувај тренутне листове у нове омиљене листове"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
+"Сачувајте тренутну позицију прозора, величину и пропорције разде"
+"лника"
 
 msgid "Save tab"
 msgstr "Сачувај картицу"
@@ -4083,9 +4122,6 @@ msgstr "Сачувано"
 
 msgid "Saved Connections"
 msgstr "Сачуване везе"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Сачувани скупові картица:\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Скенирање... %д директоријума, %д датотека"
@@ -4880,6 +4916,9 @@ msgstr "Сортирај по величини"
 msgid "Sort descending"
 msgstr "Сортирај опадајуће"
 
+msgid "Sort..."
+msgstr "сортирај..."
+
 msgid "SortBy"
 msgstr "СортБи"
 
@@ -5634,6 +5673,9 @@ msgstr "Шта би волео да радиш?"
 msgid "When &directory exists:"
 msgstr "Када &директоријум постоји:"
 
+msgid "When application is in the background"
+msgstr "Када је апликација у позадини"
+
 msgid "When cannot set &property:"
 msgstr "Када се не може подесити &својство:"
 
@@ -5648,6 +5690,12 @@ msgstr "Када фајл постоји:"
 
 msgid "When file exists:"
 msgstr "Када датотека постоји:"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Када се датотеке креирају, бришу или преименују"
+
+msgid "When size, date or attributes change"
+msgstr "Када се величина, датум или атрибути промене"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

@@ -423,6 +423,9 @@ msgstr "Audio"
 msgid "Audio Player"
 msgstr "Lecteur audio"
 
+msgid "Auto refresh"
+msgstr "Actualisation automatique"
+
 msgid "Auto-copy selection"
 msgstr "Sélection de copie automatique"
 
@@ -755,6 +758,9 @@ msgstr "Fermer les onglets doublons"
 msgid "Close Other Tabs"
 msgstr "Fermer les autres onglets"
 
+msgid "Close Tab"
+msgstr "Fermer l'onglet"
+
 msgid "Close Window"
 msgstr "Fermer la fenêtre"
 
@@ -1040,6 +1046,9 @@ msgstr ""
 
 msgid "Configure..."
 msgstr "Configurer..."
+
+msgid "Confirm"
+msgstr "Confirmer"
 
 msgid "Confirm Delete"
 msgstr "Confirmer la suppression"
@@ -1586,6 +1595,9 @@ msgstr "RépertoireHotlistActualiser"
 
 msgid "DirectoryHotlistSortBy"
 msgstr "AnnuaireHotlistTrierPar"
+
+msgid "Disable auto-refresh"
+msgstr "Désactiver l'actualisation automatique"
 
 msgid "Disconnect"
 msgstr "Déconnecter"
@@ -2300,6 +2312,9 @@ msgstr "Onglets"
 msgid "Folder sort mode:"
 msgstr "Mode de tri des dossiers :"
 
+msgid "Folder tabs"
+msgstr "Onglets de dossier"
+
 msgid "Folders first"
 msgstr "Les dossiers d'abord"
 
@@ -2323,6 +2338,9 @@ msgstr "Polices"
 
 msgid "Fonts configuration"
 msgstr "Configuration des polices"
+
+msgid "For the following paths and their subdirectories:"
+msgstr "Pour les chemins suivants et leurs sous-répertoires :"
 
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
@@ -3124,6 +3142,9 @@ msgstr "Mon serveur (facultatif)"
 msgid "Name"
 msgstr "Nom"
 
+msgid "Name already exists or invalid."
+msgstr "Le nom existe déjà ou n'est pas valide."
+
 #: src/atbcmder/ui/options/page_hotlist.py:68
 msgid "Name:"
 msgstr "Nom :"
@@ -3190,8 +3211,14 @@ msgstr "Nouvelle recherche"
 msgid "New Search Clear Filters"
 msgstr "Nouvelle recherche Effacer les filtres"
 
+msgid "New Tab"
+msgstr "Nouvel onglet"
+
 msgid "New files position:"
 msgstr "Nouvel emplacement des fichiers :"
+
+msgid "New name:"
+msgstr "Nouveau nom :"
 
 msgid "New tab"
 msgstr "Nouvel onglet"
@@ -3270,10 +3297,8 @@ msgstr "Aucune pièce divisée correspondante trouvée."
 msgid "No results found."
 msgstr "Aucun résultat trouvé."
 
-msgid "No saved tab sets found. Use Tabs > Save Favorite Tabs first."
-msgstr ""
-"Aucun jeu d'onglets enregistré trouvé. Utilisez d'abord Onglets "
-"> Enregistrer les onglets favoris."
+msgid "No saved tab sets found."
+msgstr "Aucun jeu d'onglets enregistré n'a été trouvé."
 
 msgid "No sorting"
 msgstr "Pas de tri"
@@ -3612,6 +3637,9 @@ msgstr "Plugins"
 msgid "Plugins configuration"
 msgstr "Configuration des plugins"
 
+msgid "Polling interval (seconds):"
+msgstr "Intervalle d'interrogation (secondes) :"
+
 msgid "Port:"
 msgstr "Port :"
 
@@ -3814,6 +3842,9 @@ msgstr "Actualiser la liste de l'arborescence"
 
 msgid "Refresh Without Clearing Selection"
 msgstr "Actualiser sans effacer la sélection"
+
+msgid "Refresh file list"
+msgstr "Actualiser la liste des fichiers"
 
 msgid "Refresh network connections"
 msgstr "Actualiser les connexions réseau"
@@ -4068,6 +4099,9 @@ msgstr "Onglet Enregistrer"
 msgid "Save Tabs"
 msgstr "Enregistrer les onglets"
 
+msgid "Save Tabs to File"
+msgstr "Enregistrer les onglets dans un fichier"
+
 msgid "Save and connect to this server"
 msgstr "Enregistrez et connectez-vous à ce serveur"
 
@@ -4080,6 +4114,11 @@ msgid "Save current tabs to a New Favorite Tabs"
 msgstr ""
 "Enregistrer les onglets courants dans un nouveau groupe d'onglet"
 "s favoris"
+
+msgid "Save current window position, size and splitter proportions"
+msgstr ""
+"Enregistrer la position actuelle de la fenêtre, la taille et les"
+" proportions du séparateur"
 
 msgid "Save tab"
 msgstr "Onglet Enregistrer"
@@ -4110,9 +4149,6 @@ msgstr "Enregistré"
 
 msgid "Saved Connections"
 msgstr "Connexions enregistrées"
-
-msgid "Saved tab sets:\n\n"
-msgstr "Jeux d'onglets enregistrés :\n\n"
 
 msgid "Scanning... %d dirs, %d files"
 msgstr "Analyse... %d répertoires, %d fichiers"
@@ -4915,6 +4951,9 @@ msgstr "Trier par taille"
 msgid "Sort descending"
 msgstr "Trier par ordre décroissant"
 
+msgid "Sort..."
+msgstr "Trier..."
+
 msgid "SortBy"
 msgstr "Trier par"
 
@@ -5673,6 +5712,9 @@ msgstr "Qu'aimeriez-vous faire ?"
 msgid "When &directory exists:"
 msgstr "Lorsque le &répertoire existe :"
 
+msgid "When application is in the background"
+msgstr "Lorsque l'application est en arrière-plan"
+
 msgid "When cannot set &property:"
 msgstr "Lorsqu'il est impossible de définir la &propriété :"
 
@@ -5687,6 +5729,12 @@ msgstr "Lorsque le fichier existe :"
 
 msgid "When file exists:"
 msgstr "Lorsque le fichier existe :"
+
+msgid "When files are created, deleted or renamed"
+msgstr "Lorsque des fichiers sont créés, supprimés ou renommés"
+
+msgid "When size, date or attributes change"
+msgstr "Lorsque la taille, la date ou les attributs changent"
 
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "

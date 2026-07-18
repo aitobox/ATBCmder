@@ -762,7 +762,7 @@ class FilePanel(QWidget):
         
         # Setup widgets
         self.path_edit = QLineEdit(self)
-        self.path_edit.setStyleSheet("QLineEdit { background: #EAEAEA; color: #000; border: 1px solid #CCC; padding: 2px; }")
+        self.path_edit.setStyleSheet("QLineEdit { border: 1px solid #CCC; padding: 2px; }")
         
         self.tab_widget = QTabWidget(self)
         self.tab_widget.setTabsClosable(True)
@@ -771,10 +771,10 @@ class FilePanel(QWidget):
         self.tab_widget.tabBar().customContextMenuRequested.connect(self._show_tab_bar_context_menu)
         
         self.status_label = QLabel(self)
-        self.status_label.setStyleSheet("QLabel { background: #F0F0F0; color: #000; border-top: 1px solid #CCC; padding: 2px 5px; }")
+        self.status_label.setStyleSheet("QLabel { border-top: 1px solid #CCC; padding: 2px 5px; }")
         self.quick_status_label = QLabel(self)
         self.quick_status_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-        self.quick_status_label.setStyleSheet("QLabel { background: #F0F0F0; color: #000; padding: 2px 5px; }")
+        self.quick_status_label.setStyleSheet("QLabel { padding: 2px 5px; }")
         self.quick_status_label.hide()
 
         # Dedicated right-side label for temporary notification messages.
@@ -785,7 +785,7 @@ class FilePanel(QWidget):
             Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
         )
         self.status_notify_label.setStyleSheet(
-            "QLabel { background: #F0F0F0; color: #555; padding: 2px 8px; }"
+            "QLabel { padding: 2px 8px; }"
         )
         self.status_notify_label.hide()
 
@@ -865,7 +865,7 @@ class FilePanel(QWidget):
         
         # Space info label
         self.drive_info_label = QLabel(self)
-        self.drive_info_label.setStyleSheet("QLabel { color: #555; font-size: 11px; margin-left: 5px; }")
+        self.drive_info_label.setStyleSheet("QLabel { font-size: 11px; margin-left: 5px; }")
         self.drive_layout.addWidget(self.drive_info_label)
         
         self.drive_layout.addStretch()
@@ -1389,11 +1389,11 @@ class FilePanel(QWidget):
         super().focusInEvent(event)
         self.focused.emit(self)
         # Highlight path edit slightly when panel is active
-        self.path_edit.setStyleSheet("QLineEdit { background: #D5F5E3; color: #000; border: 1px solid #2ECC71; padding: 2px; }")
+        self.path_edit.setStyleSheet("QLineEdit { border: 1px solid #2ECC71; padding: 2px; }")
 
     def focusOutEvent(self, event: QEvent) -> None:
         super().focusOutEvent(event)
-        self.path_edit.setStyleSheet("QLineEdit { background: #EAEAEA; color: #000; border: 1px solid #CCC; padding: 2px; }")
+        self.path_edit.setStyleSheet("QLineEdit { border: 1px solid #CCC; padding: 2px; }")
 
     def set_brief_view(self, enabled: bool) -> None:
         self._brief_view = enabled

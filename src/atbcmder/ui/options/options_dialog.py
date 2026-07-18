@@ -15,7 +15,7 @@ from .page_semantic_filter import SemanticFilterPage
 # from .page_plugins import PluginsPage
 from .page_tabs import TabsPage
 from .page_fileview import FileViewPage
-from .page_toolbar import ToolbarOptionsPage
+from .page_toolbar import ToolbarOptionsPage, MiddleToolbarOptionsPage
 from .page_operations import OperationsPage
 from .page_auto_refresh import AutoRefreshPage
 from .page_log import LogPage
@@ -70,6 +70,7 @@ class OptionsDialog(QDialog):
         from .page_favorite_tabs import FavoriteTabsPage
         self._add_page(FavoriteTabsPage(self))
         self._add_page(ToolbarOptionsPage(self))
+        self._add_page(MiddleToolbarOptionsPage(self))
         self._add_page(OperationsPage())
         self.log_page = LogPage(self)
         self._add_page(self.log_page)

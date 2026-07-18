@@ -148,9 +148,11 @@ class IconPickerDialog(QDialog):
             self.selected_icon_name = selected[0].data(Qt.ItemDataRole.UserRole)
         super().accept()
 
-class ToolbarOptionsPage(QWidget):
-    """Options page for configuring toolbar appearance and behavior."""
+class ToolbarEditorBase(QWidget):
+    """Base class for configuring toolbar appearance and behavior."""
     page_title: str = "Toolbar"
+    toolbar_name: str = "main"
+    config_section: str = "toolbar"
 
     def __init__(self, parent: QWidget | None = None) -> None:
         """Initialize the Toolbar options page."""
@@ -167,23 +169,23 @@ class ToolbarOptionsPage(QWidget):
         sliders_layout.addWidget(QLabel(tr("Bar size:")))
         self.bar_slider = QSlider(Qt.Orientation.Horizontal)
         self.bar_slider.setRange(16, 64)
-        self.bar_slider.setValue(self.cfg.get("toolbar", "bar_size", default=24))
+        self.bar_slider.setValue(self.cfg.get(self.config_section, "bar_size", default=24))
         sliders_layout.addWidget(self.bar_slider)
         
         sliders_layout.addWidget(QLabel(tr("Icon size:")))
         self.icon_slider = QSlider(Qt.Orientation.Horizontal)
         self.icon_slider.setRange(16, 64)
-        self.icon_slider.setValue(self.cfg.get("toolbar", "icon_size", default=24))
+        self.icon_slider.setValue(self.cfg.get(self.config_section, "icon_size", default=24))
         sliders_layout.addWidget(self.icon_slider)
         
         app_layout.addLayout(sliders_layout)
         
         checks_layout = QHBoxLayout()
         self.flat_check = QCheckBox(tr("Flat buttons"))
-        self.flat_check.setChecked(self.cfg.get("toolbar", "flat_buttons", default=True))
+        self.flat_check.setChecked(self.cfg.get(self.config_section, "flat_buttons", default=True))
         
         self.captions_check = QCheckBox(tr("Show captions"))
-        self.captions_check.setChecked(self.cfg.get("toolbar", "show_captions", default=False))
+        self.captions_check.setChecked(self.cfg.get(self.config_section, "show_captions", default=False))
         
         checks_layout.addWidget(self.flat_check)
         checks_layout.addWidget(self.captions_check)
@@ -337,7 +339,7 @@ class ToolbarOptionsPage(QWidget):
                 self._on_field_edited()
 
     def _load_tree(self) -> None:
-        tb = self.toolbar_mgr.get_toolbar("main")
+        tb = self.toolbar_mgr.get_toolbar(self.toolbar_name)
         if not tb: return
         for item in tb.items:
             self._add_tree_node(self.tree, item)
@@ -575,12 +577,12 @@ class ToolbarOptionsPage(QWidget):
 
     def save_settings(self) -> None:
         """Save settings from the UI to the global configuration and apply updates."""
-        self.cfg.set("toolbar", "bar_size", self.bar_slider.value())
-        self.cfg.set("toolbar", "icon_size", self.icon_slider.value())
-        self.cfg.set("toolbar", "flat_buttons", self.flat_check.isChecked())
-        self.cfg.set("toolbar", "show_captions", self.captions_check.isChecked())
+        self.cfg.set(self.config_section, "bar_size", self.bar_slider.value())
+        self.cfg.set(self.config_section, "icon_size", self.icon_slider.value())
+        self.cfg.set(self.config_section, "flat_buttons", self.flat_check.isChecked())
+        self.cfg.set(self.config_section, "show_captions", self.captions_check.isChecked())
         
-        tb = self.toolbar_mgr.get_toolbar("main")
+        tb = self.toolbar_mgr.get_toolbar(self.toolbar_name)
         if tb:
             tb.items = []
             for i in range(self.tree.topLevelItemCount()):
@@ -591,5 +593,40 @@ class ToolbarOptionsPage(QWidget):
         # Apply appearance updates to MainWindow
         from PySide6.QtWidgets import QApplication
         for top_widget in QApplication.topLevelWidgets():
-            if hasattr(top_widget, "apply_toolbar_appearance"):
-                top_widget.apply_toolbar_appearance()
+            self._apply_appearance(top_widget)
+
+    def _apply_appearance(self, main_window) -> None:
+        pass
+
+class ToolbarOptionsPage(ToolbarEditorBase):
+    page_title = "Toolbar"
+    toolbar_name = "main"
+    config_section = "toolbar"
+    
+    def _apply_appearance(self, main_window) -> None:
+        if hasattr(main_window, "apply_toolbar_appearance"):
+            main_window.apply_toolbar_appearance()
+
+class MiddleToolbarOptionsPage(ToolbarEditorBase):
+    page_title = "Middle Toolbar"
+    toolbar_name = "middle"
+    config_section = "middle_toolbar"
+    
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.use_classic_check = QCheckBox(tr("Use classic splitter (restart required)"))
+        self.use_classic_check.setChecked(self.cfg.get("middle_toolbar", "use_classic_splitter", default=True))
+        
+        # Add checkbox to the top of the appearance group
+        app_group = self.findChild(QGroupBox, "Appearance")
+        if app_group and app_group.layout():
+            app_group.layout().insertWidget(0, self.use_classic_check)
+
+    def save_settings(self) -> None:
+        super().save_settings()
+        self.cfg.set("middle_toolbar", "use_classic_splitter", self.use_classic_check.isChecked())
+        self.cfg.save()
+
+    def _apply_appearance(self, main_window) -> None:
+        if hasattr(main_window, "apply_middle_toolbar_appearance"):
+            main_window.apply_middle_toolbar_appearance()

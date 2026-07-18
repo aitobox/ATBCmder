@@ -98,10 +98,17 @@ class MiddleToolBarWidget(QWidget):
                 btn.setIcon(icon)
                 
                 cmd_id = tb_item.command_id
+                cmd_info = main_window.command_registry.get_info(cmd_id) if cmd_id and hasattr(main_window, 'command_registry') else None
+                
                 if cmd_id:
                     btn.clicked.connect(lambda _, c=cmd_id: command_executor(c))
                     
-                tooltip = tb_item.tooltip or tb_item.label_override or tb_item.command_id
+                tooltip = tb_item.tooltip or tb_item.label_override
+                if not tooltip and cmd_info:
+                    tooltip = cmd_info.description
+                if not tooltip:
+                    tooltip = cmd_id
+                    
                 if tooltip:
                     btn.setToolTip(tooltip)
                     

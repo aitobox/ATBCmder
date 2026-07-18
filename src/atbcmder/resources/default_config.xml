@@ -531,7 +531,7 @@
     <terminal Value=""/>
   </tools>
   <language>
-    <po_file Value="en"/>
+    <po_file Value="auto"/>
     <help_lang Value="en"/>
   </language>
   <toolbar>

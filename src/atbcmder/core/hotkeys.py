@@ -4,9 +4,25 @@ Hotkey manager - maps key sequences to command names.
 from __future__ import annotations
 
 from PySide6.QtGui import QKeySequence, QKeyEvent
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QObject, Signal
 
 from .config import Config
+
+class HotkeySignals(QObject):
+    """Qt signal carrier for HotkeyManager events."""
+    hotkeys_changed = Signal()
+
+    _instance: "HotkeySignals | None" = None
+
+    def __new__(cls) -> "HotkeySignals":
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+    def __init__(self) -> None:
+        if not hasattr(self, "_initialized"):
+            super().__init__()
+            self._initialized = True
 
 
 class HotkeyManager:

@@ -69,3 +69,17 @@ def test_set_keys_for_command():
         assert keys == ["F4", "Ctrl+V"]
     finally:
         HotkeyManager._reset_instance()
+
+
+def test_hotkey_signals_singleton():
+    from atbcmder.core.hotkeys import HotkeySignals
+    from PySide6.QtCore import QObject
+    
+    # Test singleton property
+    sig1 = HotkeySignals()
+    sig2 = HotkeySignals()
+    assert sig1 is sig2
+    
+    # Test inheritance and signal existence
+    assert isinstance(sig1, QObject)
+    assert hasattr(sig1, "hotkeys_changed")

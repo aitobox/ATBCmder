@@ -101,7 +101,9 @@ class GeneralPage(QWidget):
         theme = self._cfg.get("ui", "theme", default="classic").lower()
         idx = self.theme_combo.findData(theme)
         if idx >= 0:
+            self.theme_combo.blockSignals(True)
             self.theme_combo.setCurrentIndex(idx)
+            self.theme_combo.blockSignals(False)
         self.font_spin.setValue(self._cfg.get("ui", "font_size", default=13))
 
     def save_settings(self) -> None:

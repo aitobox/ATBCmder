@@ -19,8 +19,9 @@ from .page_toolbar import ToolbarOptionsPage, MiddleToolbarOptionsPage
 from .page_operations import OperationsPage
 from .page_auto_refresh import AutoRefreshPage
 from .page_log import LogPage
-from ...core.i18n import tr
-
+from ...core.i18n import tr, current_language, change_language
+from ...core.config import Config
+from ...core.theme_manager import ThemeManager
 
 class OptionsDialog(QDialog):
     """
@@ -32,7 +33,6 @@ class OptionsDialog(QDialog):
 
         self._pages: list = []
         
-        from ...core.config import Config
         self._original_theme = Config().get("ui", "theme", default="classic")
 
         main_layout = QVBoxLayout(self)
@@ -142,13 +142,10 @@ class OptionsDialog(QDialog):
         self._save_pages()
 
     def _on_reject(self) -> None:
-        from ...core.theme_manager import ThemeManager
         ThemeManager.instance().apply(self._original_theme)
         self.reject()
 
     def _save_pages(self) -> None:
-        from ...core.i18n import current_language, change_language
-        from ...core.config import Config
         old_lang = current_language()
         old_theme = Config().get("ui", "theme", default="classic")
 
@@ -169,6 +166,4 @@ class OptionsDialog(QDialog):
         # Apply new theme
         new_theme = Config().get("ui", "theme", default="classic")
         if new_theme != old_theme:
-            from ...core.theme_manager import ThemeManager
-            ThemeManager.instance().apply(new_theme)
             self._original_theme = new_theme

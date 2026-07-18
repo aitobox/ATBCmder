@@ -33,7 +33,7 @@ class AboutDialog(QDialog):
         font.setBold(True)
         self.title_label.setFont(font)
 
-        self.ver_label = QLabel(tr(f"Version: {__version__}"), self)
+        self.ver_label = QLabel(f"{tr('Version:')} {__version__}", self)
         self.desc_label = QLabel(tr("A dual-pane file manager for macOS."), self)
         self.author_label = QLabel(tr("Inspired by ATBCmder / Total Commander."), self)
 
@@ -50,7 +50,7 @@ class AboutDialog(QDialog):
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("About ATBCmder"))
         self.title_label.setText(tr("ATBCmder"))
-        self.ver_label.setText(tr(f"Version: {__version__}"))
+        self.ver_label.setText(f"{tr('Version:')} {__version__}")
         self.desc_label.setText(tr("A dual-pane file manager for macOS."))
         self.author_label.setText(tr("Inspired by ATBCmder / Total Commander."))
         self.ok_btn.setText(tr("OK"))
@@ -318,18 +318,19 @@ class WhatsNewDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("What's New in ATBCmder"))
         self.setFixedSize(500, 400)
+        self._version = version
         
         layout = QVBoxLayout(self)
         
         self.browser = QTextBrowser(self)
         self.browser.setOpenExternalLinks(True)
         
-        if version is None:
-            version = __version__
+        if self._version is None:
+            self._version = __version__
             
-        notes = get_release_notes(version)
+        notes = get_release_notes(self._version)
         if not notes:
-            notes = f"No release notes found for version {version}."
+            notes = tr("No release notes found for version %s.") % self._version
             
         self.browser.setMarkdown(notes)
         layout.addWidget(self.browser)
@@ -342,3 +343,12 @@ class WhatsNewDialog(QDialog):
         btn_layout.addWidget(self.ok_btn)
         btn_layout.addStretch()
         layout.addLayout(btn_layout)
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("What's New in ATBCmder"))
+        self.ok_btn.setText(tr("OK"))
+        # Update notes translation if it's the fallback message
+        notes = get_release_notes(self._version)
+        if not notes:
+            notes = tr("No release notes found for version %s.") % self._version
+            self.browser.setMarkdown(notes)

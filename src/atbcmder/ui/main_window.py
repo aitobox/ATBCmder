@@ -25,6 +25,7 @@ from ..core.config import Config
 from ..core import i18n
 from ..core.i18n import tr
 from ..core.retranslate import retranslate_all
+from .. import __version__
 from ..locale.tooltips_text import TooltipsMainWindow
 from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel, _path_match_key
 from ..core.file_ops import (
@@ -55,7 +56,7 @@ from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
 from .semantic_help_dialog import SemanticHelpDialog
 from .utils import get_action_icon
-from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog
+from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, WhatsNewDialog
 from .viewer import ViewerDialog
 from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
@@ -352,6 +353,22 @@ class MainWindow(QMainWindow):
             status=LogStatus.INFORMATION,
             respect_status_filter=False,
         )
+
+        self._check_for_updates_on_startup()
+
+    def _check_for_updates_on_startup(self) -> None:
+        last_version = self._cfg.get("System/LastVersion", "")
+        if last_version and last_version != __version__:
+            # Upgrade detected
+            self._cfg.set("System/LastVersion", __version__)
+            QTimer.singleShot(500, self.cmd_CheckForNewVersion)
+        elif not last_version:
+            # First run
+            self._cfg.set("System/LastVersion", __version__)
+
+    def cmd_CheckForNewVersion(self) -> None:
+        dlg = WhatsNewDialog(self)
+        dlg.exec()
 
     def _setup_mac_toolbar(self):
         """配置 macOS 原生融合工具栏"""
@@ -1326,6 +1343,11 @@ class MainWindow(QMainWindow):
         help_menu.addAction(act_visit)
         add_act("cm_VisitHomePage", act_visit)
         help_menu.addSeparator()
+
+        act_check = QAction(tr("Check for Updates"), self)
+        act_check.triggered.connect(self.cmd_CheckForNewVersion)
+        help_menu.addAction(act_check)
+        add_act("cm_CheckForNewVersion", act_check)
 
         act_about = QAction(tr("&About"), self)
         act_about.triggered.connect(self.cmd_About)

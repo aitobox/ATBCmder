@@ -19,7 +19,6 @@ _COMMANDS: list[str] = [
     "cm_CancelFileOperation",
     "cm_ChangeFileAttr",
     "cm_ChangePanelRoot",
-    "cm_CheckForNewVersion",
     "cm_ClientParameters",
     "cm_CloseWindow",
     "cm_CmdLineInPath",

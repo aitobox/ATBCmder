@@ -1333,6 +1333,11 @@ class MainWindow(QMainWindow):
         help_menu.addAction(act_contents)
         add_act("cm_HelpIndex", act_contents)
 
+        act_whats_new = QAction(tr("Check for New Version"), self)
+        act_whats_new.triggered.connect(self.cmd_CheckForNewVersion)
+        help_menu.addAction(act_whats_new)
+        add_act("cm_CheckForNewVersion", act_whats_new)
+
         act_keyboard = QAction(tr("&Keyboard"), self)
         act_keyboard.triggered.connect(self.cmd_Keyboard)
         help_menu.addAction(act_keyboard)
@@ -3529,6 +3534,9 @@ class MainWindow(QMainWindow):
         btn_box.rejected.connect(dlg.reject)
         layout.addWidget(btn_box)
         dlg.exec()
+
+    def cmd_CheckForNewVersion(self) -> None:
+        self._show_whats_new()
 
     def cmd_HelpIndex(self) -> None:
         """Show help index dialog."""

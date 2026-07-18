@@ -361,12 +361,12 @@ class MainWindow(QMainWindow):
         if last_version and last_version != __version__:
             # Upgrade detected
             self._cfg.set("System/LastVersion", __version__)
-            QTimer.singleShot(500, self.cmd_CheckForNewVersion)
+            QTimer.singleShot(500, self._show_whats_new)
         elif not last_version:
             # First run
             self._cfg.set("System/LastVersion", __version__)
 
-    def cmd_CheckForNewVersion(self) -> None:
+    def _show_whats_new(self) -> None:
         dlg = WhatsNewDialog(self)
         dlg.exec()
 
@@ -1344,10 +1344,6 @@ class MainWindow(QMainWindow):
         add_act("cm_VisitHomePage", act_visit)
         help_menu.addSeparator()
 
-        act_check = QAction(tr("Check for Updates"), self)
-        act_check.triggered.connect(self.cmd_CheckForNewVersion)
-        help_menu.addAction(act_check)
-        add_act("cm_CheckForNewVersion", act_check)
 
         act_about = QAction(tr("&About"), self)
         act_about.triggered.connect(self.cmd_About)

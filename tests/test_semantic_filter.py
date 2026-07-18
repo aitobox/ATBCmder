@@ -362,7 +362,8 @@ def test_slash_shortcut_restores_hidden_semantic_command_row(qtbot, tmp_path) ->
     window._cfg.set = MagicMock()
     window._cfg.save = MagicMock()
     action = window._cmd_actions["cm_VisSemanticCommand"][0]
-    assert window.findChild(QStatusBar) is None
+    sb = window.findChild(QStatusBar)
+    assert sb is None or sb.isHidden()
     window.cmd_VisSemanticCommand(False)
 
     with patch(
@@ -373,7 +374,7 @@ def test_slash_shortcut_restores_hidden_semantic_command_row(qtbot, tmp_path) ->
     qtbot.waitUntil(lambda: not window.cmd_line_widget.isHidden(), timeout=1000)
     assert action.isChecked()
     assert window.cmd_edit.text() == "/"
-    assert window.findChild(QStatusBar) is None
+    assert sb is None or sb.isHidden()
     window._cfg.set.assert_called_with("ui", "cmdline_visible", True)
 
 

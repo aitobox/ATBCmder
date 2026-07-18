@@ -769,13 +769,9 @@ class HotkeysPage(QWidget):
             Config().set("hotkeys", ctx, dict(bindings))
         Config().save()
 
-        # Try to find MainWindow to sync shortcuts
-        parent = self.parent()
-        while parent is not None:
-            if hasattr(parent, "_sync_menu_shortcuts"):
-                parent._sync_menu_shortcuts()
-                break
-            parent = parent.parent()
+        # Emit signal to notify interested components (e.g. MainWindow menu)
+        from atbcmder.core.hotkeys import HotkeySignals
+        HotkeySignals().hotkeys_changed.emit()
 
 
 class HotkeyEditDialog(QDialog):

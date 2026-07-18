@@ -135,3 +135,4 @@ This is a port, not a redesign. When implementing a Pascal feature:
 2. Match the behavior, not the implementation language
 3. Use idiomatic Python + Qt patterns, not transliterated Pascal
 4. Add tests alongside implementation
+5. No matter what function you complete, please don't forget to include multilingual support and do a good job with i18n.

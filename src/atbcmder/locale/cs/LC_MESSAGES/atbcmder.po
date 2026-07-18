@@ -416,7 +416,7 @@ msgstr "Zvuk"
 msgid "Audio Player"
 msgstr "Audio přehrávač"
 
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr "Automatické obnovení"
 
 msgid "Auto-copy selection"

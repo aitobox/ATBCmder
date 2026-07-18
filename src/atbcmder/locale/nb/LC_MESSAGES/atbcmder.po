@@ -417,7 +417,7 @@ msgstr "Lyd"
 msgid "Audio Player"
 msgstr "Lydspiller"
 
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr "Automatisk oppdatering"
 
 msgid "Auto-copy selection"

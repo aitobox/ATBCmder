@@ -423,7 +423,7 @@ msgstr "Audio"
 msgid "Audio Player"
 msgstr "Lecteur audio"
 
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr "Actualisation automatique"
 
 msgid "Auto-copy selection"

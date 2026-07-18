@@ -564,7 +564,7 @@ msgid "Audio Player"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_viewer.py:154

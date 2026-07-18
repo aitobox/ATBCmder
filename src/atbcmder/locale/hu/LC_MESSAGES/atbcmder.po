@@ -417,7 +417,7 @@ msgstr "Hang"
 msgid "Audio Player"
 msgstr "Zenelejátszó"
 
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr "Automatikus frissítés"
 
 msgid "Auto-copy selection"

@@ -408,8 +408,8 @@ msgstr "Ses"
 msgid "Audio Player"
 msgstr "Ses Çalar"
 
-msgid "Auto refresh"
-msgstr "Otomatik yenileme"
+msgid "Auto Refresh"
+msgstr "Otomatik Yenileme"
 
 msgid "Auto-copy selection"
 msgstr "Otomatik kopyalama seçimi"

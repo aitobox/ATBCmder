@@ -421,7 +421,7 @@ msgstr "Audio"
 msgid "Audio Player"
 msgstr "Audio-Player"
 
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr "Automatische Aktualisierung"
 
 msgid "Auto-copy selection"

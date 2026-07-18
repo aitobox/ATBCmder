@@ -420,7 +420,7 @@ msgstr "音频"
 msgid "Audio Player"
 msgstr "音频播放器"
 
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr "自動重新整理"
 
 msgid "Auto-copy selection"
@@ -761,6 +761,11 @@ msgstr "關閉其他標籤页"
 
 msgid "Close Tab"
 msgstr ""
+"關閉選項卡\n～|～\n 命令\n～|～\n 確認關閉鎖定的標籤頁\n～|～\n 刪除...\n～|～\n 錯誤\n～|～\n "
+"外部命令列執行\n～|～\n 在日誌檔案名稱中包含日期\n～|～\n 最大日誌檔數\n～|～\n 中間工具列\n～|～\n 新名"
+"稱\n～|～\n 下一步\n～|～\n 其他選項\n～|～\n 其他\n～|～\n 盡可能重複使用現有選項卡\n～|～\n 右邊"
+"距：\n～|～\n 分離器\n～|～\n 設定\n～|～\n 啟動/關閉\n～|～\n 標籤寬度：\n～|～\n 使用經典分離器"
+"（需要重新啟動）\n～|～\n 查看日誌檔案內容"
 
 msgid "Close Window"
 msgstr "關閉視窗"

@@ -6,7 +6,7 @@ from .base_page import BaseOptionsPage
 from ...core.i18n import tr
 
 class AutoRefreshPage(BaseOptionsPage):
-    page_title = "Auto refresh"
+    page_title = "Auto Refresh"
     page_category = "General"
     
     def __init__(self, parent: QWidget | None = None) -> None:

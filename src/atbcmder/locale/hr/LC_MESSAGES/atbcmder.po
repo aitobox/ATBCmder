@@ -415,7 +415,7 @@ msgstr "Audio"
 msgid "Audio Player"
 msgstr "Audio Player"
 
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr "Automatsko osvježavanje"
 
 msgid "Auto-copy selection"

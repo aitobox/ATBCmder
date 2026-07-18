@@ -420,7 +420,7 @@ msgstr "Audio"
 msgid "Audio Player"
 msgstr "Lettore audio"
 
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr "Aggiornamento automatico"
 
 msgid "Auto-copy selection"

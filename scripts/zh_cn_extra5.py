@@ -443,3 +443,7 @@ _ZH_CN_EXTRA5.update({
 _ZH_CN_EXTRA5.update({
     "Reveal in Finder": "在 Finder 中打开",
 })
+
+_ZH_CN_EXTRA5.update({
+    "Auto Refresh": "自动刷新",
+})

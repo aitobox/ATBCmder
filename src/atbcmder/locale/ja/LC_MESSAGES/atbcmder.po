@@ -414,7 +414,7 @@ msgstr "オーディオ"
 msgid "Audio Player"
 msgstr "オーディオプレーヤー"
 
-msgid "Auto refresh"
+msgid "Auto Refresh"
 msgstr "自動更新"
 
 msgid "Auto-copy selection"

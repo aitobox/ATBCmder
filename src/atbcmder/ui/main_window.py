@@ -1427,9 +1427,16 @@ class MainWindow(QMainWindow):
         mgr = HotkeyManager()
         for cmd, actions in self._cmd_actions.items():
             keys = mgr.keys_for_command(cmd, "Main")
-            primary = keys[0] if keys else ""
-            for action in actions:
-                action.setShortcut(QKeySequence(primary) if primary else QKeySequence())
+            if not actions:
+                continue
+            
+            # Register all shortcuts on the first QAction so they all work
+            qkeys = [QKeySequence(k) for k in keys]
+            actions[0].setShortcuts(qkeys)
+            
+            # Clear shortcuts on duplicate actions to prevent ambiguity
+            for action in actions[1:]:
+                action.setShortcut(QKeySequence())
 
     def _build_favorites_menu(self) -> None:
         self._fav_menu.clear()

@@ -60,10 +60,11 @@ def main() -> None:
         from PySide6.QtCore import Qt
         app.setAttribute(Qt.ApplicationAttribute.AA_DontUseNativeMenuBar, False)
 
-    # Configure Fusion style for cross-platform consistency
-    app.setStyle("Fusion")
-
     cfg = _initialize_configuration()
+
+    from .core.theme_manager import ThemeManager
+    theme = cfg.get("ui", "theme", default="classic")
+    ThemeManager.instance().apply(theme)
 
     # Initialise gettext before any widget is built so tr() resolves correctly.
     i18n.setup(language=_resolve_language(cfg))

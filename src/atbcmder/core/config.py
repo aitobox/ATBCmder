@@ -120,7 +120,7 @@ _DEFAULTS: dict[str, Any] = {
         "verify_algorithm": "sha256",
     },
     "ui": {
-        "theme": "auto",  # auto, light, dark
+        "theme": "classic",  # classic, light, dark
         "font_size": 13,
         "toolbar_visible": True,
         "statusbar_visible": True,

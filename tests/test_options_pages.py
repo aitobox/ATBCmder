@@ -411,7 +411,7 @@ class TestOptionsDialogIntegration:
         assert "Semantic Filter" in page_titles
         assert "Folder Tabs" in page_titles
         assert "File Views" in page_titles
-        assert "Auto refresh" in page_titles
+        assert "Auto Refresh" in page_titles
 
     def test_page_switching(self, qtbot):
         from atbcmder.ui.options.options_dialog import OptionsDialog

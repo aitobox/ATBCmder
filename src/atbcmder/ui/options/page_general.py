@@ -52,7 +52,9 @@ class GeneralPage(QWidget):
         ui_layout = QFormLayout(self._ui_box)
 
         self.theme_combo = QComboBox(self._ui_box)
-        for k in ["Auto", "Light", "Dark"]: self.theme_combo.addItem("", k)
+        for k in ["classic", "light", "dark"]:
+            self.theme_combo.addItem("", k)
+        self.theme_combo.currentIndexChanged.connect(self._on_theme_changed)
 
         self.font_spin = QSpinBox(self._ui_box)
         self.font_spin.setRange(8, 24)
@@ -82,6 +84,10 @@ class GeneralPage(QWidget):
         self._ui_box.setTitle(tr("General Layout"))
         self._theme_label.setText(tr("Application Theme:"))
         self._font_label.setText(tr("Default Font Size:"))
+        
+        self.theme_combo.setItemText(0, tr("Classic"))
+        self.theme_combo.setItemText(1, tr("Light"))
+        self.theme_combo.setItemText(2, tr("Dark"))
 
     def load_settings(self) -> None:
         self.show_hidden_cb.setChecked(self._cfg.get("view", "show_hidden", default=False))
@@ -92,7 +98,10 @@ class GeneralPage(QWidget):
         self.use_trash_cb.setChecked(self._cfg.get("operations", "use_trash", default=True))
         self.buffer_spin.setValue(self._cfg.get("operations", "copy_buffer_size", default=524288))
 
-        self.theme_combo.setCurrentText(self._cfg.get("ui", "theme", default="Auto").capitalize())
+        theme = self._cfg.get("ui", "theme", default="classic").lower()
+        idx = self.theme_combo.findData(theme)
+        if idx >= 0:
+            self.theme_combo.setCurrentIndex(idx)
         self.font_spin.setValue(self._cfg.get("ui", "font_size", default=13))
 
     def save_settings(self) -> None:
@@ -104,5 +113,11 @@ class GeneralPage(QWidget):
         self._cfg.set("operations", "use_trash", self.use_trash_cb.isChecked())
         self._cfg.set("operations", "copy_buffer_size", self.buffer_spin.value())
 
-        self._cfg.set("ui", "theme", self.theme_combo.currentText().lower())
+        self._cfg.set("ui", "theme", self.theme_combo.currentData())
         self._cfg.set("ui", "font_size", self.font_spin.value())
+
+    def _on_theme_changed(self) -> None:
+        from atbcmder.core.theme_manager import ThemeManager
+        theme = self.theme_combo.currentData()
+        if theme:
+            ThemeManager.instance().apply(theme)

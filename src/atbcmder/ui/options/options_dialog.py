@@ -31,6 +31,9 @@ class OptionsDialog(QDialog):
         self.setMinimumSize(950, 560)
 
         self._pages: list = []
+        
+        from ...core.config import Config
+        self._original_theme = Config().get("ui", "theme", default="classic")
 
         main_layout = QVBoxLayout(self)
 
@@ -91,7 +94,7 @@ class OptionsDialog(QDialog):
             self
         )
         self._button_box.accepted.connect(self._on_save)
-        self._button_box.rejected.connect(self.reject)
+        self._button_box.rejected.connect(self._on_reject)
         apply_button = self._button_box.button(QDialogButtonBox.StandardButton.Apply)
         apply_button.clicked.connect(self._on_apply)
         main_layout.addWidget(self._button_box)
@@ -138,15 +141,21 @@ class OptionsDialog(QDialog):
     def _on_apply(self) -> None:
         self._save_pages()
 
+    def _on_reject(self) -> None:
+        from ...core.theme_manager import ThemeManager
+        ThemeManager.instance().apply(self._original_theme)
+        self.reject()
+
     def _save_pages(self) -> None:
         from ...core.i18n import current_language, change_language
+        from ...core.config import Config
         old_lang = current_language()
+        old_theme = Config().get("ui", "theme", default="classic")
 
         for page in self._pages:
             page.save_settings()
 
         # Read new language AFTER saving
-        from ...core.config import Config
         new_lang = Config().get("language", "po_file", default="en")
 
         if new_lang and new_lang != old_lang:
@@ -156,3 +165,10 @@ class OptionsDialog(QDialog):
                 method = getattr(page, "retranslate_ui", None)
                 if callable(method):
                     method()
+
+        # Apply new theme
+        new_theme = Config().get("ui", "theme", default="classic")
+        if new_theme != old_theme:
+            from ...core.theme_manager import ThemeManager
+            ThemeManager.instance().apply(new_theme)
+            self._original_theme = new_theme

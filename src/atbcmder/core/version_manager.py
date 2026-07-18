@@ -1,4 +1,9 @@
 # src/atbcmder/core/version_manager.py
+"""
+Version management module.
+
+Parses application version and release notes from the resources directory.
+"""
 import re
 from pathlib import Path
 
@@ -18,12 +23,12 @@ def get_current_version() -> str:
     try:
         text = _get_note_path().read_text(encoding="utf-8")
         return _parse_current_version(text)
-    except Exception:
+    except OSError:
         return "0.0.0"
 
 def get_release_notes(version: str) -> str:
     try:
         text = _get_note_path().read_text(encoding="utf-8")
         return _parse_release_notes(text, version)
-    except Exception:
+    except OSError:
         return ""

@@ -50,3 +50,4 @@ build/
 *.dmg
 *.iconset
 tests/.test_config
+scripts/upload_store.sh

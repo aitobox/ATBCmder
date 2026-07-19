@@ -51,3 +51,4 @@ build/
 *.iconset
 tests/.test_config
 scripts/upload_store.sh
+.atb_env

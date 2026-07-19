@@ -909,17 +909,38 @@ class FilePanel(QWidget):
     def _refresh_drive_list(self) -> None:
         self.drive_combo.blockSignals(True)
         self.drive_combo.clear()
-        
+
         try:
             import psutil
-            partitions = psutil.disk_partitions(all=True)
-            seen_mounts = set()
-            ignore_fs = {"devfs", "autofs", "nullfs"}
-            for p in partitions:
-                if p.fstype not in ignore_fs and p.mountpoint not in seen_mounts:
-                    self.drive_combo.addItem(f"[{p.device}] {p.mountpoint}", p.mountpoint)
-                    seen_mounts.add(p.mountpoint)
+
+            # Filesystem types that are purely virtual / kernel bookkeeping
+            ignore_fs = {"devfs", "autofs", "nullfs", "synthfs"}
+
+            # Mount-point prefixes that are internal macOS implementation details
+            # and are not useful to end users in a file manager:
+            #   /System/Volumes/*  — APFS internal sub-volumes (VM, Preboot, Update,
+            #                        xarts, iSCPreboot, Hardware, Data, …)
+            #   /Library/Developer/CoreSimulator/  — Xcode simulator disk images
+            ignore_prefixes = (
+                "/System/Volumes/",
+                "/Library/Developer/CoreSimulator/",
+                "/private/var/folders/",    # macOS tmp overlays
+            )
+
+            seen_mounts: set[str] = set()
+            for p in psutil.disk_partitions(all=True):
+                if p.fstype in ignore_fs:
+                    continue
+                mp = p.mountpoint
+                if any(mp.startswith(pfx) for pfx in ignore_prefixes):
+                    continue
+                if mp in seen_mounts:
+                    continue
+                seen_mounts.add(mp)
+                self.drive_combo.addItem(f"[{p.device}] {mp}", mp)
+
         except ImportError:
+            # Fallback when psutil is unavailable
             self.drive_combo.addItem("Root (/) ", "/")
             self.drive_combo.addItem("Home (~)", str(Path.home()))
             try:

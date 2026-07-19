@@ -51,10 +51,12 @@ PYTHONPATH=src python -m nuitka \
     --macos-app-name="$APP_NAME" \
     --macos-app-version="$APP_VERSION" \
     --enable-plugin=pyside6 \
+    --macos-disable-console \
     --include-qt-plugins=sensible,multimedia \
     --noinclude-qt-translations \
     --include-package-data=atbcmder \
     --include-package-data=pypinyin \
+    --include-package-data=qdarktheme \
     --include-data-dir=resource=resource \
     --nofollow-import-to=PySide6.QtWebEngineWidgets \
     --nofollow-import-to=PySide6.QtWebEngineCore \
@@ -76,6 +78,22 @@ fi
 # ==========================================
 echo "🔧 [2/5] Injecting App Store metadata and Provisioning Profile..."
 
+# ==========================================
+# 3. App Store 资质注入与沙盒配置
+# ==========================================
+echo "🔧 [2/5] Injecting App Store metadata and Provisioning Profile..."
+
+# 🚀 极其关键的 PySide6 沙盒崩溃修复补丁 🚀
+# 创建 qt.conf 阻止 Qt 在沙盒中违规查询 Bundle ID 导致空指针段错误
+mkdir -p "$APP_BUNDLE/Contents/Resources"
+cat <<EOF > "$APP_BUNDLE/Contents/Resources/qt.conf"
+[Paths]
+Prefix = ../MacOS
+Plugins = PySide6/qt-plugins
+Imports = PySide6
+Qml2Imports = PySide6/qml
+EOF
+
 # 注入描述文件
 if [ -f "$PROVISION_FILE" ]; then
     cp "$PROVISION_FILE" "$APP_BUNDLE/Contents/embedded.provisionprofile"
@@ -88,7 +106,7 @@ fi
 INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
 plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
 plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
-plutil -replace CFBundleVersion -string "4" "$INFO_PLIST" # Build Number
+plutil -replace CFBundleVersion -string "6" "$INFO_PLIST" # Build Number
 
 # 设置应用分类（效率工具）
 plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"
@@ -147,11 +165,11 @@ EOF
 # ==========================================
 echo "🔐 [3/5] Performing deep code signing..."
 
-# 强行清除系统中可能存在的下载隔离属性 (解决 91109 错误)
+# 1. 清除隔离属性
 echo "   -> Removing quarantine attributes..."
 xattr -cr "$APP_BUNDLE"
 
-# 剥离非二进制数据文件的可执行权限，防止苹果静态分析误判
+# 2. 剥离非二进制数据文件的可执行权限 (防止被误认为代码)
 echo "   -> Fixing permissions for non-code files..."
 find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
     if ! file "$filepath" | grep -q "Mach-O"; then
@@ -159,31 +177,31 @@ find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
     fi
 done
 
-# 清理无用头文件
+# 3. 清理会导致苹果拒审的无用文件
 find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
-
-# 🚀 新增：清理 Nuitka 产生的 0 字节占位文件，防止 codesign 崩溃
 find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 
-# 🚀 核心修复：由内而外签名所有内部文件（取消 Mach-O 限制，所有文件全部签名！）
+# 🚀 4. 核心修复：由内而外签名所有文件 (合并了解决 90238 错误与 pem/po 未签名错误)
+# ⚠️ 注意：取消 Mach-O 限制，对 MacOS 目录下所有文件签名，但绝对不加 --options runtime！
 echo "   -> Signing internal libraries and data files..."
 find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
-    # 跳过主程序（主程序要在最后单独带权限签名）
+    # 跳过主程序 (主程序必须留到最后签)
     if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-        codesign --force --options runtime --sign "$APP_CERT_NAME" "$filepath"
+        codesign --force --sign "$APP_CERT_NAME" "$filepath"
     fi
 done
 
-# 签所有的 Frameworks
+# 签所有的 Frameworks (同样绝对不能加 --options runtime)
 echo "   -> Signing frameworks..."
 if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
     find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
-        codesign --force --options runtime --sign "$APP_CERT_NAME" "$framework"
+        codesign --force --sign "$APP_CERT_NAME" "$framework"
     done
 fi
 
-# 最后，给最外层的主程序签名（全村唯一带 entitlements 的地方！）
+# 🚀 5. 最后，给最外层的主程序签名
+# 全村唯一一个需要带 --options runtime 和 entitlements 的地方！
 echo "   -> Signing main application..."
 codesign --force --verify --verbose --sign "$APP_CERT_NAME" --options runtime --entitlements "$ENTITLEMENTS_FILE" "$APP_BUNDLE"
 

@@ -2636,7 +2636,7 @@ msgstr "Programas de archivo externo"
 
 #: src/atbcmder/ui/permission_onboarding.py:61
 msgid "External Disks Granted"
-msgstr ""
+msgstr "Acceso a discos externos otorgado"
 
 #: src/atbcmder/ui/options/page_editor.py:106
 msgid "External Editor"
@@ -3161,7 +3161,7 @@ msgstr "Columnas"
 
 #: src/atbcmder/ui/permission_onboarding.py:53
 msgid "Full Disk Access Granted"
-msgstr ""
+msgstr "Acceso total al disco otorgado"
 
 #: src/atbcmder/ui/properties_dlg.py:39
 #: src/atbcmder/ui/properties_dlg.py:219
@@ -3337,15 +3337,15 @@ msgstr "Ir a archivo anterior"
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid "Grant Access to External Disks (/Volumes)"
-msgstr ""
+msgstr "Otorgar acceso a discos externos (/Volumes)"
 
 #: src/atbcmder/ui/permission_onboarding.py:16
 msgid "Grant Filesystem Access"
-msgstr ""
+msgstr "Otorgar acceso al sistema de archivos"
 
 #: src/atbcmder/ui/permission_onboarding.py:35
 msgid "Grant Full Disk Access (/)"
-msgstr ""
+msgstr "Otorgar acceso total al disco (/)"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -4885,7 +4885,7 @@ msgstr "En pausa."
 #: src/atbcmder/ui/permission_onboarding.py:55
 #: src/atbcmder/ui/permission_onboarding.py:63
 msgid "Permission was not granted."
-msgstr ""
+msgstr "No se otorgó el permiso."
 
 #: src/atbcmder/core/fs_model.py:69
 msgid "Permissions"
@@ -7724,7 +7724,7 @@ msgstr "VFS WebDAV"
 
 #: src/atbcmder/ui/permission_onboarding.py:22
 msgid "Welcome to ATBCmder!"
-msgstr ""
+msgstr "¡Bienvenido a ATBCmder!"
 
 #: src/atbcmder/ui/archive_dlg.py:396
 msgid "What would you like to do?"

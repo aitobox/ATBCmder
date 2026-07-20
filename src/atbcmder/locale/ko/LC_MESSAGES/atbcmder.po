@@ -2628,7 +2628,7 @@ msgstr "외부 아카이브 프로그램"
 
 #: src/atbcmder/ui/permission_onboarding.py:61
 msgid "External Disks Granted"
-msgstr ""
+msgstr "외부 디스크 접근 권한이 부여되었습니다"
 
 #: src/atbcmder/ui/options/page_editor.py:106
 msgid "External Editor"
@@ -3149,7 +3149,7 @@ msgstr "자세히"
 
 #: src/atbcmder/ui/permission_onboarding.py:53
 msgid "Full Disk Access Granted"
-msgstr ""
+msgstr "전체 디스크 접근 권한이 부여되었습니다"
 
 #: src/atbcmder/ui/properties_dlg.py:39
 #: src/atbcmder/ui/properties_dlg.py:219
@@ -3325,15 +3325,15 @@ msgstr "이전파일로 이동"
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid "Grant Access to External Disks (/Volumes)"
-msgstr ""
+msgstr "외부 디스크 접근 권한 부여 (/Volumes)"
 
 #: src/atbcmder/ui/permission_onboarding.py:16
 msgid "Grant Filesystem Access"
-msgstr ""
+msgstr "파일 시스템 접근 권한 부여"
 
 #: src/atbcmder/ui/permission_onboarding.py:35
 msgid "Grant Full Disk Access (/)"
-msgstr ""
+msgstr "전체 디스크 접근 권한 부여 (/)"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -4865,7 +4865,7 @@ msgstr "일시중지되었습니다."
 #: src/atbcmder/ui/permission_onboarding.py:55
 #: src/atbcmder/ui/permission_onboarding.py:63
 msgid "Permission was not granted."
-msgstr ""
+msgstr "권한이 부여되지 않았습니다."
 
 #: src/atbcmder/core/fs_model.py:69
 msgid "Permissions"
@@ -7689,7 +7689,7 @@ msgstr "WebDAV VFS"
 
 #: src/atbcmder/ui/permission_onboarding.py:22
 msgid "Welcome to ATBCmder!"
-msgstr ""
+msgstr "ATBCmder에 오신 것을 환영합니다!"
 
 #: src/atbcmder/ui/archive_dlg.py:396
 msgid "What would you like to do?"

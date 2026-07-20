@@ -2636,7 +2636,7 @@ msgstr "Программы внешнего архивирования"
 
 #: src/atbcmder/ui/permission_onboarding.py:61
 msgid "External Disks Granted"
-msgstr ""
+msgstr "Доступ к внешним дискам предоставлен"
 
 #: src/atbcmder/ui/options/page_editor.py:106
 msgid "External Editor"
@@ -3161,7 +3161,7 @@ msgstr "Подробный"
 
 #: src/atbcmder/ui/permission_onboarding.py:53
 msgid "Full Disk Access Granted"
-msgstr ""
+msgstr "Полный доступ к диску предоставлен"
 
 #: src/atbcmder/ui/properties_dlg.py:39
 #: src/atbcmder/ui/properties_dlg.py:219
@@ -3337,15 +3337,15 @@ msgstr "ГотоПредыдущийФайл"
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid "Grant Access to External Disks (/Volumes)"
-msgstr ""
+msgstr "Предоставить доступ к внешним дискам (/Volumes)"
 
 #: src/atbcmder/ui/permission_onboarding.py:16
 msgid "Grant Filesystem Access"
-msgstr ""
+msgstr "Предоставить доступ к файловой системе"
 
 #: src/atbcmder/ui/permission_onboarding.py:35
 msgid "Grant Full Disk Access (/)"
-msgstr ""
+msgstr "Предоставить полный доступ к диску (/)"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -4881,7 +4881,7 @@ msgstr "Пауза."
 #: src/atbcmder/ui/permission_onboarding.py:55
 #: src/atbcmder/ui/permission_onboarding.py:63
 msgid "Permission was not granted."
-msgstr ""
+msgstr "Разрешение не предоставлено."
 
 #: src/atbcmder/core/fs_model.py:69
 msgid "Permissions"
@@ -7710,7 +7710,7 @@ msgstr "WebDAV VFS"
 
 #: src/atbcmder/ui/permission_onboarding.py:22
 msgid "Welcome to ATBCmder!"
-msgstr ""
+msgstr "Добро пожаловать в ATBCmder!"
 
 #: src/atbcmder/ui/archive_dlg.py:396
 msgid "What would you like to do?"

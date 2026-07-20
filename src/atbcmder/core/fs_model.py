@@ -843,6 +843,25 @@ class FileSystemModel(QAbstractTableModel):
         is_vfs = path.startswith("vfs://")
         if not is_vfs:
             path = os.path.normpath(path)
+            
+            if push_history:
+                from atbcmder.platform.macos_sandbox import is_sandboxed
+                if is_sandboxed():
+                    from atbcmder.core.config import Config
+                    from pathlib import Path
+                    cfg = Config()
+                    if not cfg.get("sandbox_first_run_done", default=False):
+                        home_dir = str(Path.home())
+                        if path == "/" or path.startswith("/Volumes") or path.startswith(home_dir) or path.startswith("/Users"):
+                            from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
+                            from PySide6.QtWidgets import QApplication
+                            active_win = QApplication.activeWindow()
+                            if active_win:
+                                dlg = PermissionOnboardingDialog(active_win)
+                                dlg.exec()
+                                cfg.set("sandbox_first_run_done", True)
+                                cfg.save()
+
         if not is_vfs and not os.path.isdir(path):
             self.load_error.emit(f"Not a directory: {path}")
             return

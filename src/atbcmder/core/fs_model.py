@@ -555,7 +555,9 @@ class FileSystemModel(QAbstractTableModel):
         if cfg.get("auto_refresh", "watch_attributes_change"):
             interval = cfg.get("auto_refresh", "attr_poll_interval", default=5)
             self._attr_poll_timer.setInterval(interval * 1000)
-            if not self._attr_poll_timer.isActive() and not self._flat_view and os.path.isdir(self._path):
+            if self._flat_view or not os.path.isdir(self._path):
+                self._attr_poll_timer.stop()
+            elif not self._attr_poll_timer.isActive():
                 self._update_attr_snapshot()
                 self._attr_poll_timer.start()
         else:
@@ -566,9 +568,10 @@ class FileSystemModel(QAbstractTableModel):
         cfg = Config()
         if cfg.get("auto_refresh", "watch_only_foreground"):
             if active and cfg.get("auto_refresh", "watch_attributes_change"):
-                self._update_attr_snapshot()
-                self._attr_poll_timer.start()
-                self._do_refresh()
+                if not self._flat_view and os.path.isdir(self._path):
+                    self._update_attr_snapshot()
+                    self._attr_poll_timer.start()
+                    self._do_refresh()
             else:
                 self._attr_poll_timer.stop()
 
@@ -578,7 +581,7 @@ class FileSystemModel(QAbstractTableModel):
         }
 
     def _poll_attributes(self) -> None:
-        if self.is_loading or self._calc_in_progress or self._is_editing:
+        if self._flat_view or self.is_loading or self._calc_in_progress or self._is_editing:
             return
             
         cfg = Config()
@@ -1169,6 +1172,7 @@ class FileSystemModel(QAbstractTableModel):
         if self._flat_view != val:
             self._flat_view = val
             self._is_navigation = True
+            self.apply_auto_refresh_config()
             self.flat_view_changed.emit(val)
             self.refresh()
 

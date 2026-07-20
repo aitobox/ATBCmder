@@ -221,6 +221,10 @@ class MainWindow(QMainWindow):
         self.left_panel.activated_file.connect(self._open_file)
         self.right_panel.activated_file.connect(self._open_file)
 
+        # Update Semantic prompt when path changes
+        self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
+        self.right_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
+
         # Command line shell executor
         self.cmd_line_widget = QWidget(self)
         self.cmd_line_widget.setSizePolicy(

@@ -80,13 +80,6 @@ def main() -> None:
         bm = get_bookmark_manager()
         bm.restore_all()
         app.aboutToQuit.connect(bm.stop_all)
-        
-        if not cfg.get("sandbox_first_run_done", default=False):
-            from .ui.permission_onboarding import PermissionOnboardingDialog
-            dlg = PermissionOnboardingDialog()
-            dlg.exec()
-            cfg.set("sandbox_first_run_done", True)
-            cfg.save()
 
     # Launch main window
     window = MainWindow()

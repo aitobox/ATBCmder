@@ -235,6 +235,10 @@ class DirectoryLoader(QThread):
         if self._path.startswith("vfs://"):
             self._load_vfs()
             return
+        if self._is_network_vfs_uri(self._path):
+            entries = self._load_network_vfs()
+            self.loaded.emit(entries, self._path)
+            return
         if self._path.startswith("smb://"):
             entries = self._load_network_vfs()
             self.loaded.emit(entries, self._path)
@@ -257,8 +261,16 @@ class DirectoryLoader(QThread):
         except OSError as e:
             self.error.emit(str(e), self._path)
             return
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            self.error.emit(str(e), self._path)
+            return
 
-        entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
+        try:
+            entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
+        except Exception:
+            pass
 
         if not self._flat_view:
             parent = os.path.dirname(self._path)
@@ -486,6 +498,14 @@ class DirectoryLoader(QThread):
 
 
 class FileSystemModel(QAbstractTableModel):
+    @property
+    def _is_loading_flag(self) -> bool:
+        return self._internal_is_loading_flag
+
+    @_is_loading_flag.setter
+    def _is_loading_flag(self, value: bool) -> None:
+        self._internal_is_loading_flag = value
+
     """
     Table model that displays the contents of a single directory.
     Supports sorting, filtering, and background reloading.
@@ -508,7 +528,8 @@ class FileSystemModel(QAbstractTableModel):
         self._filter_options: QuickSearchOptions | None = None
         self._selected: set[int] = set()   # row indices
         self._loader: DirectoryLoader | None = None
-        self._loader_token: int = 0        # incremented on every new load
+        self._loader_token: int = 0
+        self._internal_is_loading_flag = False        # incremented on every new load
         self._loading = False
         self._flat_view = False
         self._pending_entries: list[FileEntry] = []
@@ -1185,7 +1206,7 @@ class FileSystemModel(QAbstractTableModel):
 
     @property
     def is_loading(self) -> bool:
-        return self._loader is not None and self._loader.isRunning()
+        return self._is_loading_flag or bool(self._pending_entries)
 
     def set_flat_view(self, val: bool) -> None:
         if self._flat_view != val:
@@ -1303,17 +1324,18 @@ class FileSystemModel(QAbstractTableModel):
                 import shiboken6
                 if shiboken6.isValid(obj):
                     obj._on_progress(nd, nf, cur)
-        def _on_error_weakref(msg, path):
+        def _on_error_weakref(msg, path, t=token):
             obj = weak_self()
             if obj is not None:
                 import shiboken6
                 if shiboken6.isValid(obj):
-                    obj._on_load_error(msg, path)
+                    obj._on_load_error(msg, path, t)
         loader.loaded.connect(_on_loaded_weakref)
         loader.batch.connect(_on_batch_weakref)
         loader.progress.connect(_on_progress_weakref)
         loader.error.connect(_on_error_weakref)
         self._loader = loader
+        self._is_loading_flag = True
         loader.start()
 
     def _cleanup_orphaned_loader(self, loader: DirectoryLoader) -> None:
@@ -1365,6 +1387,7 @@ class FileSystemModel(QAbstractTableModel):
             return
         if path != self._path:
             return
+        self._is_loading_flag = False
         # pending batches were progressive preview; loaded is authoritative
         self._pending_entries = []
         if self._flat_capped:
@@ -1507,7 +1530,10 @@ class FileSystemModel(QAbstractTableModel):
             self._watcher.addPath(self._path)
         self._emit_selection_changed()
 
-    def _on_load_error(self, msg: str, path: str) -> None:
+    def _on_load_error(self, msg: str, path: str, token: int = -1) -> None:
+        if token != -1 and token != self._loader_token:
+            return
+        self._is_loading_flag = False
         self.load_error.emit(msg)
 
     def _on_dir_changed(self, path: str) -> None:

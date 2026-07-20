@@ -198,7 +198,7 @@ class MainWindow(QMainWindow):
             main_layout.addWidget(self.panels_container)
 
         # Track active panel
-        self.active_panel = self.left_panel
+        self._last_active_panel = self.left_panel
         self.left_panel.path_edit.setStyleSheet(
             "QLineEdit { border: 1px solid #2ECC71; padding: 2px; }"
         )
@@ -496,15 +496,15 @@ class MainWindow(QMainWindow):
         super().keyPressEvent(event)
 
     def _set_active_panel(self, panel: FilePanel) -> None:
-        if self.active_panel != panel:
-            if self.active_panel:
-                self.active_panel.path_edit.setStyleSheet(
+        if self._last_active_panel != panel:
+            if self._last_active_panel:
+                self._last_active_panel.path_edit.setStyleSheet(
                     "QLineEdit { border: 1px solid #CCC; padding: 2px; }"
                 )
-            self.active_panel = panel
+            self._last_active_panel = panel
             self._update_cmd_prompt()
-            if self.active_panel:
-                self.active_panel.path_edit.setStyleSheet(
+            if self._last_active_panel:
+                self._last_active_panel.path_edit.setStyleSheet(
                     "QLineEdit { border: 1px solid #2ECC71; padding: 2px; }"
                 )
 
@@ -581,7 +581,19 @@ class MainWindow(QMainWindow):
             self.cmd_prompt.setFixedWidth(prompt_width)
             self.cmd_prompt.setText(prefix + display_path + suffix)
 
-    def _opposite_panel(self) -> FilePanel:
+    @property
+    def active_panel(self) -> FilePanel | None:
+        if self.right_panel.hasFocus() or self.right_panel.isAncestorOf(QApplication.focusWidget()):
+            return self.right_panel
+        if self.left_panel.hasFocus() or self.left_panel.isAncestorOf(QApplication.focusWidget()):
+            return self.left_panel
+        return getattr(self, '_last_active_panel', self.left_panel)
+
+    @active_panel.setter
+    def active_panel(self, panel: "FilePanel | None") -> None:
+        self._last_active_panel = panel
+
+    def _opposite_panel(self) -> FilePanel | None:
         return self.right_panel if self.active_panel == self.left_panel else self.left_panel
 
     def _on_left_equal_clicked(self) -> None:
@@ -4734,7 +4746,10 @@ originally written in Pascal (Lazarus/FPC).</p>
         is_selection = result.intent.operation in (
             "select", "select_add", "deselect", "selection_invert"
         )
-        if is_selection and not result.intent.global_scope:
+        # For non-recursive selection (current directory), select within existing model entries.
+        # For recursive_scope, fall through to set_semantic_results first so the model is
+        # populated with all found files before set_paths_selected runs.
+        if is_selection and not result.intent.global_scope and not result.intent.recursive_scope:
             if model.is_semantic_results:
                 model.exit_semantic_results()
             if result.intent.operation == "selection_invert":

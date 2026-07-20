@@ -1373,6 +1373,12 @@ class MainWindow(QMainWindow):
         add_act("cm_OpenConfigDirectory", act_open_config_dir)
         config_menu.addSeparator()
 
+        act_permission = QAction(tr("Grant Filesystem Access"), self)
+        act_permission.triggered.connect(self.cmd_GrantFilesystemAccess)
+        config_menu.addAction(act_permission)
+        add_act("cm_GrantFilesystemAccess", act_permission)
+        config_menu.addSeparator()
+
         act_options = QAction(tr("Preferences..."), self)
         act_options.setMenuRole(QAction.MenuRole.NoRole)
         act_options.triggered.connect(self.cmd_Options)
@@ -4021,6 +4027,12 @@ originally written in Pascal (Lazarus/FPC).</p>
             model = self.active_panel.current_model()
             if model:
                 model.navigate_to(str(config_dir))
+
+    def cmd_GrantFilesystemAccess(self) -> None:
+        """Open the permission onboarding dialog manually."""
+        from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
+        dlg = PermissionOnboardingDialog(self)
+        dlg.exec()
 
     def cmd_ConfigTooltip(self) -> None:
         """Toggle file tooltips."""

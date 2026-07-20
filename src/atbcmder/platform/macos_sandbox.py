@@ -104,7 +104,7 @@ class SandboxBookmarkManager:
             for path, data_bytes in self._bookmarks.items():
                 try:
                     ns_data = NSData.dataWithBytes_length_(data_bytes, len(data_bytes))
-                    url, _is_stale, error = (
+                    url, is_stale, error = (
                         NSURL.URLByResolvingBookmarkData_options_relativeToURL_bookmarkDataIsStale_error_(
                             ns_data,
                             resolution_flags,
@@ -114,9 +114,21 @@ class SandboxBookmarkManager:
                         )
                     )
                     if url and not error:
+                        resolved_path: str = url.path() or path
                         if url.startAccessingSecurityScopedResource():
                             self._accessed_urls.append(url)
-                            valid_bookmarks[path] = data_bytes
+                        # After successful resolution, check for staleness
+                        if is_stale and url:
+                            # Refresh the bookmark
+                            refreshed, err = url.bookmarkDataWithOptions_includingResourceValuesForKeys_relativeToURL_error_(
+                                NSURLBookmarkCreationWithSecurityScope, None, None, None
+                            )
+                            if refreshed and not err:
+                                valid_bookmarks[resolved_path] = bytes(refreshed)
+                            else:
+                                valid_bookmarks[resolved_path] = data_bytes  # keep old if refresh fails
+                        else:
+                            valid_bookmarks[resolved_path] = data_bytes
                 except Exception as inner_exc:  # noqa: BLE001
                     print(f"[SandboxBookmarkManager] Skipping bookmark for {path!r}: {inner_exc}")
 

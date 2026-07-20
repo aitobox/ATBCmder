@@ -106,7 +106,7 @@ fi
 INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
 plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
 plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
-plutil -replace CFBundleVersion -string "6" "$INFO_PLIST" # Build Number
+plutil -replace CFBundleVersion -string "7" "$INFO_PLIST" # Build Number
 
 # 设置应用分类（效率工具）
 plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"
@@ -138,6 +138,19 @@ cat <<EOF > "$ENTITLEMENTS_FILE"
     <key>com.apple.security.files.user-selected.read-write</key>
     <true/>
     <key>com.apple.security.network.client</key>
+    <true/>
+
+    <!-- 允许读写用户的“下载”文件夹 -->
+    <key>com.apple.security.files.downloads.read-write</key>
+    <true/>
+    <!-- 允许读写用户的“图片”文件夹 -->
+    <key>com.apple.security.assets.pictures.read-write</key>
+    <true/>
+    <!-- 允许读写用户的“音乐”文件夹 -->
+    <key>com.apple.security.assets.music.read-write</key>
+    <true/>
+    <!-- 允许读写用户的“影片”文件夹 -->
+    <key>com.apple.security.assets.movies.read-write</key>
     <true/>
 
     <!-- TestFlight 强制要求的应用标识符 -->

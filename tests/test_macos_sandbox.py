@@ -11,27 +11,14 @@ Covers:
 """
 from __future__ import annotations
 
-import importlib
 import os
 import plistlib
 import sys
 from pathlib import Path
-from types import ModuleType
 from unittest.mock import MagicMock, patch
 
 import pytest
 
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
-def _reload_module():
-    """Reload macos_sandbox so the module-level singleton is reset."""
-    import atbcmder.platform.macos_sandbox as mod
-    # Reset singleton
-    mod._instance = None
-    return mod
 
 
 # ---------------------------------------------------------------------------
@@ -49,10 +36,9 @@ class TestIsSandboxed:
         from atbcmder.platform.macos_sandbox import is_sandboxed
         assert is_sandboxed() is True
 
-    @pytest.mark.skipif(sys.platform == "darwin", reason="Only relevant on non-macOS")
     def test_not_sandboxed_on_non_darwin(self, monkeypatch):
         monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.example.app")
-        with patch("sys.platform", "linux"):
+        with patch("atbcmder.platform.macos_sandbox.sys.platform", "linux"):
             # We need to re-check with patched platform
             import atbcmder.platform.macos_sandbox as mod
             assert mod.is_sandboxed() is False

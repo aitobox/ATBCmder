@@ -20,7 +20,7 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:80
+#: src/atbcmder/ui/options/page_general.py:84
 msgid " bytes"
 msgstr ""
 
@@ -36,7 +36,7 @@ msgstr ""
 msgid "%d items"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:1390
+#: src/atbcmder/core/fs_model.py:1395
 msgid "%d items in %s"
 msgstr ""
 
@@ -174,7 +174,7 @@ msgstr ""
 msgid "&Visit ATBCmder Website"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:996
+#: src/atbcmder/ui/file_panel.py:1017
 msgid "(No history yet)"
 msgstr ""
 
@@ -304,6 +304,12 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:99
 msgid "Absolute"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:55
+#: src/atbcmder/ui/permission_onboarding.py:63
+#: src/atbcmder/ui/file_panel.py:1239
+msgid "Access Denied"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:15
@@ -451,7 +457,7 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:83
+#: src/atbcmder/ui/options/page_general.py:87
 msgid "Application Theme:"
 msgstr ""
 
@@ -638,6 +644,14 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_toolbar.py:169
 msgid "Bar size:"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:26
+msgid ""
+"Because this version of ATBCmder is distributed via the Mac App "
+"Store, it runs inside a secure Sandbox.\n\nTo function properly "
+"as a file manager, it needs your permission to access critical f"
+"olders. Please click the buttons below to grant access."
 msgstr ""
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
@@ -937,6 +951,10 @@ msgstr ""
 msgid "Chunk Size Preset:"
 msgstr ""
 
+#: src/atbcmder/ui/options/page_general.py:90
+msgid "Classic"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
 msgstr ""
@@ -987,7 +1005,7 @@ msgstr ""
 msgid "Close &All Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1089
+#: src/atbcmder/ui/file_panel.py:1110
 #: src/atbcmder/ui/options/page_hotkeys.py:125
 msgid "Close All Tabs"
 msgstr ""
@@ -1004,7 +1022,7 @@ msgstr ""
 msgid "Close Other Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1084
+#: src/atbcmder/ui/file_panel.py:1105
 msgid "Close Tab"
 msgstr ""
 
@@ -1229,7 +1247,7 @@ msgid "Configuration of Directory Hotlist"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1316
-#: src/atbcmder/ui/file_panel.py:1126
+#: src/atbcmder/ui/file_panel.py:1147
 msgid "Configuration of Favorite Tabs"
 msgstr ""
 
@@ -1238,7 +1256,7 @@ msgid "Configuration of File &Associations"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1335
-#: src/atbcmder/ui/file_panel.py:1122
+#: src/atbcmder/ui/file_panel.py:1143
 msgid "Configuration of folder tabs"
 msgstr ""
 
@@ -1415,11 +1433,11 @@ msgstr ""
 msgid "Confirm close locked tabs"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:76
+#: src/atbcmder/ui/options/page_general.py:80
 msgid "Confirm delete operations"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:77
+#: src/atbcmder/ui/options/page_general.py:81
 msgid "Confirm file overwrite conflicts"
 msgstr ""
 
@@ -1689,7 +1707,7 @@ msgstr ""
 msgid "Copy without confirmation"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:79
+#: src/atbcmder/ui/options/page_general.py:83
 msgid "Copy/Move Buffer Size:"
 msgstr ""
 
@@ -1877,6 +1895,10 @@ msgstr ""
 msgid "DSX plugin options"
 msgstr ""
 
+#: src/atbcmder/ui/options/page_general.py:92
+msgid "Dark"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1645
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
@@ -1903,7 +1925,7 @@ msgstr ""
 msgid "Default Archive Format"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:84
+#: src/atbcmder/ui/options/page_general.py:88
 msgid "Default Font Size:"
 msgstr ""
 
@@ -2200,6 +2222,10 @@ msgstr ""
 msgid "Documents"
 msgstr ""
 
+#: src/atbcmder/ui/permission_onboarding.py:45
+msgid "Done"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"
 msgstr ""
@@ -2466,7 +2492,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:151
 #: src/atbcmder/ui/network_connection_dialog.py:172
 #: src/atbcmder/ui/network_connection_dialog.py:185
-#: src/atbcmder/core/fs_model.py:786
+#: src/atbcmder/core/fs_model.py:791
 #: src/atbcmder/ui/options/page_favorite_tabs.py:110
 msgid "Error"
 msgstr ""
@@ -2489,6 +2515,10 @@ msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:182
 msgid "Error Saving File"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:1253
+msgid "Error loading directory"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
@@ -2592,7 +2622,7 @@ msgstr ""
 msgid "Export configuration to file"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:65
+#: src/atbcmder/core/fs_model.py:66
 msgid "Ext"
 msgstr ""
 
@@ -2607,6 +2637,10 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_packer.py:100
 msgid "External Archive Programs"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:61
+msgid "External Disks Granted"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_editor.py:106
@@ -2753,7 +2787,7 @@ msgstr ""
 msgid "File Exit"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:71
+#: src/atbcmder/ui/options/page_general.py:75
 msgid "File Lists"
 msgstr ""
 
@@ -3035,7 +3069,7 @@ msgstr ""
 msgid "Flat view"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:1312
+#: src/atbcmder/core/fs_model.py:1317
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
@@ -3126,6 +3160,10 @@ msgstr ""
 msgid "Full"
 msgstr ""
 
+#: src/atbcmder/ui/permission_onboarding.py:53
+msgid "Full Disk Access Granted"
+msgstr ""
+
 #: src/atbcmder/ui/properties_dlg.py:39
 #: src/atbcmder/ui/properties_dlg.py:219
 msgid "Full Path:"
@@ -3162,7 +3200,7 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:82
+#: src/atbcmder/ui/options/page_general.py:86
 msgid "General Layout"
 msgstr ""
 
@@ -3296,6 +3334,18 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:138
 msgid "GotoPrevFile"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:39
+msgid "Grant Access to External Disks (/Volumes)"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:16
+msgid "Grant Filesystem Access"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:35
+msgid "Grant Full Disk Access (/)"
 msgstr ""
 
 #: src/atbcmder/ui/properties_dlg.py:95
@@ -3682,6 +3732,10 @@ msgstr ""
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr ""
 
+#: src/atbcmder/ui/options/page_general.py:91
+msgid "Light"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:252
 msgid "List View Mode"
 msgstr ""
@@ -3723,7 +3777,7 @@ msgstr ""
 msgid "Load Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1100
+#: src/atbcmder/ui/file_panel.py:1121
 #: src/atbcmder/ui/options/page_hotkeys.py:255
 msgid "Load Tabs from File"
 msgstr ""
@@ -3733,7 +3787,7 @@ msgid "Load saved tab"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1288
-#: src/atbcmder/ui/file_panel.py:1111
+#: src/atbcmder/ui/file_panel.py:1132
 msgid "Load tabs from Favorite Tabs"
 msgstr ""
 
@@ -4055,7 +4109,7 @@ msgstr ""
 msgid "Model:"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:67
+#: src/atbcmder/core/fs_model.py:68
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Modified"
 msgstr ""
@@ -4179,7 +4233,7 @@ msgid "My Server (optional)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1633
-#: src/atbcmder/core/fs_model.py:64
+#: src/atbcmder/core/fs_model.py:65
 #: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Name"
@@ -4201,7 +4255,7 @@ msgstr ""
 msgid "Navigate up"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:993
+#: src/atbcmder/ui/file_panel.py:1014
 msgid "Navigation History"
 msgstr ""
 
@@ -4271,7 +4325,7 @@ msgstr ""
 msgid "New Search Clear Filters"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1073
+#: src/atbcmder/ui/file_panel.py:1094
 msgid "New Tab"
 msgstr ""
 
@@ -4596,7 +4650,7 @@ msgstr ""
 msgid "Operations"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:75
+#: src/atbcmder/ui/options/page_general.py:79
 msgid "Operations & Confirmations"
 msgstr ""
 
@@ -4718,7 +4772,7 @@ msgstr ""
 
 #: src/atbcmder/ui/properties_dlg.py:84
 #: src/atbcmder/ui/properties_dlg.py:225
-#: src/atbcmder/core/fs_model.py:69
+#: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Owner"
 msgstr ""
@@ -4786,7 +4840,7 @@ msgstr ""
 msgid "Paste from Clipboard"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:70
+#: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Path"
@@ -4821,7 +4875,12 @@ msgstr ""
 msgid "Paused."
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:68
+#: src/atbcmder/ui/permission_onboarding.py:55
+#: src/atbcmder/ui/permission_onboarding.py:63
+msgid "Permission was not granted."
+msgstr ""
+
+#: src/atbcmder/core/fs_model.py:69
 msgid "Permissions"
 msgstr ""
 
@@ -4862,7 +4921,7 @@ msgstr ""
 msgid "Port:"
 msgstr ""
 
-#: src/atbcmder/ui/options/options_dialog.py:108
+#: src/atbcmder/ui/options/options_dialog.py:113
 msgid "Preferences"
 msgstr ""
 
@@ -5228,7 +5287,7 @@ msgid "Rename File In-Place"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:2082
-#: src/atbcmder/ui/file_panel.py:1077
+#: src/atbcmder/ui/file_panel.py:1098
 msgid "Rename Tab"
 msgstr ""
 
@@ -5477,7 +5536,7 @@ msgstr ""
 msgid "Save Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1096
+#: src/atbcmder/ui/file_panel.py:1117
 msgid "Save Tabs to File"
 msgstr ""
 
@@ -5491,7 +5550,7 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1283
 #: src/atbcmder/ui/main_window.py:1301
-#: src/atbcmder/ui/file_panel.py:1107
+#: src/atbcmder/ui/file_panel.py:1128
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr ""
 
@@ -5543,7 +5602,7 @@ msgstr ""
 msgid "Saved Connections"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:1332
+#: src/atbcmder/core/fs_model.py:1337
 msgid "Scanning... %d dirs, %d files"
 msgstr ""
 
@@ -6327,11 +6386,11 @@ msgstr ""
 msgid "Show drive list"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:73
+#: src/atbcmder/ui/options/page_general.py:77
 msgid "Show file and directory icons"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:72
+#: src/atbcmder/ui/options/page_general.py:76
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Show hidden files and folders"
 msgstr ""
@@ -6478,7 +6537,7 @@ msgid "Single Page"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1641
-#: src/atbcmder/core/fs_model.py:66
+#: src/atbcmder/core/fs_model.py:67
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Size"
 msgstr ""
@@ -7421,7 +7480,7 @@ msgstr ""
 msgid "Use Regular Expressions (Regex)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:78
+#: src/atbcmder/ui/options/page_general.py:82
 msgid "Use System Trash when deleting"
 msgstr ""
 
@@ -7639,6 +7698,10 @@ msgstr ""
 msgid "WebDAV VFS"
 msgstr ""
 
+#: src/atbcmder/ui/permission_onboarding.py:22
+msgid "Welcome to ATBCmder!"
+msgstr ""
+
 #: src/atbcmder/ui/archive_dlg.py:396
 msgid "What would you like to do?"
 msgstr ""
@@ -7738,6 +7801,12 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:3975
 #: src/atbcmder/ui/main_window.py:3990
 msgid "XML Files (*.xml);;All Files (*)"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:1240
+msgid ""
+"You do not have permission to access:\n\n%s\n\nWould you like to"
+" request access?"
 msgstr ""
 
 #: src/atbcmder/ui/editor.py:123

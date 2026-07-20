@@ -295,7 +295,7 @@ msgstr "절대"
 #: src/atbcmder/ui/permission_onboarding.py:63
 #: src/atbcmder/ui/file_panel.py:1239
 msgid "Access Denied"
-msgstr ""
+msgstr "접근 거부됨"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
@@ -639,7 +639,7 @@ msgid ""
 "Store, it runs inside a secure Sandbox.\n\nTo function properly "
 "as a file manager, it needs your permission to access critical f"
 "olders. Please click the buttons below to grant access."
-msgstr ""
+msgstr "이 버전의 ATBCmder는 Mac App Store를 통해 배포되므로 안전한 샌드박스 내부에서 실행됩니다.\n\n파일 관리자로 제대로 작동하려면 중요한 폴더에 액세스할 수 있는 권한이 필요합니다. 아래 버튼을 클릭하여 접근을 허용해 주세요."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
@@ -2211,7 +2211,7 @@ msgstr "문서"
 
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid "Done"
-msgstr ""
+msgstr "완료"
 
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"

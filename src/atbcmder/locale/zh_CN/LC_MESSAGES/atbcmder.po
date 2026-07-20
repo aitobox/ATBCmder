@@ -295,7 +295,7 @@ msgstr "绝对"
 #: src/atbcmder/ui/permission_onboarding.py:63
 #: src/atbcmder/ui/file_panel.py:1239
 msgid "Access Denied"
-msgstr ""
+msgstr "访问被拒绝"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
@@ -639,7 +639,7 @@ msgid ""
 "Store, it runs inside a secure Sandbox.\n\nTo function properly "
 "as a file manager, it needs your permission to access critical f"
 "olders. Please click the buttons below to grant access."
-msgstr ""
+msgstr "因为此版本的 ATBCmder 是通过 Mac App Store 分发的，所以它在一个安全的沙盒中运行。\n\n为了能够作为文件管理器正常工作，它需要您的权限来访问关键文件夹。请点击下方的按钮授予访问权限。"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
@@ -2213,7 +2213,7 @@ msgstr "文档"
 
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"
@@ -4867,7 +4867,7 @@ msgstr "已暂停。"
 #: src/atbcmder/ui/permission_onboarding.py:55
 #: src/atbcmder/ui/permission_onboarding.py:63
 msgid "Permission was not granted."
-msgstr "未授予权限。"
+msgstr "未授予访问权限。"
 
 #: src/atbcmder/core/fs_model.py:69
 msgid "Permissions"

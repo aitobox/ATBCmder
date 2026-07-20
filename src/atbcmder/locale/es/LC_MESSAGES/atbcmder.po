@@ -297,7 +297,7 @@ msgstr "absoluto"
 #: src/atbcmder/ui/permission_onboarding.py:63
 #: src/atbcmder/ui/file_panel.py:1239
 msgid "Access Denied"
-msgstr ""
+msgstr "Acceso denegado"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
@@ -643,7 +643,7 @@ msgid ""
 "Store, it runs inside a secure Sandbox.\n\nTo function properly "
 "as a file manager, it needs your permission to access critical f"
 "olders. Please click the buttons below to grant access."
-msgstr ""
+msgstr "Debido a que esta versión de ATBCmder se distribuye a través de la Mac App Store, se ejecuta dentro de un Sandbox seguro.\n\nPara funcionar correctamente como administrador de archivos, necesita su permiso para acceder a carpetas críticas. Haga clic en los botones a continuación para otorgar acceso."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
@@ -2219,7 +2219,7 @@ msgstr "Documentos"
 
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid "Done"
-msgstr ""
+msgstr "Hecho"
 
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"

@@ -318,3 +318,39 @@ def test_quick_search_restores_background_filter(qtbot, tmp_path, monkeypatch, r
     assert model._filter_text == "txt"
     assert model._filter_options == options
     assert [entry.name for entry in model.entries] == ["..", "alpha.txt"]
+
+
+def test_file_panel_on_demand_access_request(qtbot, tmp_path, monkeypatch):
+    from atbcmder.ui.file_panel import FilePanel
+    from atbcmder.platform import macos_sandbox
+    from PySide6.QtWidgets import QMessageBox
+
+    monkeypatch.setattr(macos_sandbox, "is_sandboxed", lambda: True)
+
+    class MockBookmarkManager:
+        def __init__(self):
+            self.request_access_called = False
+            self.requested_path = ""
+
+        def request_access(self, path, widget):
+            self.request_access_called = True
+            self.requested_path = path
+            return True
+
+    mock_mgr = MockBookmarkManager()
+    monkeypatch.setattr(macos_sandbox, "get_bookmark_manager", lambda: mock_mgr)
+    monkeypatch.setattr(QMessageBox, "question", lambda *args, **kwargs: QMessageBox.StandardButton.Yes)
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.show()
+
+    model = panel.current_model()
+    model._path = "/restricted/path"
+    
+    # Emit a load error that contains "Permission denied"
+    model.load_error.emit("Permission denied: '/restricted/path'")
+
+    assert mock_mgr.request_access_called
+    assert mock_mgr.requested_path == "/restricted/path"
+

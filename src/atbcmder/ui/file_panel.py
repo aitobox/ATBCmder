@@ -1178,6 +1178,7 @@ class FilePanel(QWidget):
         tab.model.status_changed.connect(self.status_label.setText)
         tab.files_dropped.connect(self.files_dropped.emit)
         tab.quick_search_triggered.connect(self._on_quick_search_triggered)
+        tab.model.load_error.connect(self._on_load_error)
         
         self.tabs.append(tab)
         self.tab_widget.addTab(tab, os.path.basename(path) or path)
@@ -1224,6 +1225,32 @@ class FilePanel(QWidget):
 
     def _on_entry_activated(self, entry: FileEntry) -> None:
         self.activated_file.emit(entry.path)
+
+    def _on_load_error(self, msg: str) -> None:
+        """Handle errors emitted when loading a directory (e.g., PermissionError)."""
+        from ..platform.macos_sandbox import is_sandboxed, get_bookmark_manager
+        
+        if is_sandboxed() and "Permission denied" in msg:
+            model = self.current_model()
+            if model:
+                path = model.current_path
+                reply = QMessageBox.question(
+                    self, 
+                    tr("Access Denied"), 
+                    tr("You do not have permission to access:\n\n%s\n\nWould you like to request access?") % path,
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+                )
+                if reply == QMessageBox.StandardButton.Yes:
+                    mgr = get_bookmark_manager()
+                    if mgr.request_access(path, self):
+                        # Retry loading the directory
+                        model.refresh()
+                        return
+                else:
+                    return
+        
+        # Fallback to standard error display if not handled
+        QMessageBox.warning(self, tr("Error loading directory"), msg)
 
     def _on_quick_search_triggered(self, text: str) -> None:
         self._remember_background_filter()

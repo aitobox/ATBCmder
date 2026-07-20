@@ -106,7 +106,7 @@ fi
 INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
 plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
 plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
-plutil -replace CFBundleVersion -string "7" "$INFO_PLIST" # Build Number
+plutil -replace CFBundleVersion -string "8" "$INFO_PLIST" # Build Number
 
 # 设置应用分类（效率工具）
 plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"
@@ -118,6 +118,8 @@ plutil -replace CFBundlePackageType -string "APPL" "$INFO_PLIST"
 plutil -replace LSMinimumSystemVersion -string "12.0" "$INFO_PLIST"
 # 3. 极其重要：声明这是一个 macOS 平台的应用
 plutil -replace CFBundleSupportedPlatforms -json '["MacOSX"]' "$INFO_PLIST"
+# 4. 声明出口合规证明，表明未使用需要豁免的加密算法
+plutil -replace ITSAppUsesNonExemptEncryption -bool false "$INFO_PLIST"
 
 # 声明多媒体框架依赖，使用纯英文精准应付苹果静态扫描机器人与海外审核员
 plutil -replace NSCameraUsageDescription -string "ATBCmder requires camera access to initialize the QtMultimedia framework used for local video file rendering and preview." "$INFO_PLIST"

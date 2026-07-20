@@ -14,41 +14,40 @@ def test_permission_dialog_initial_state(qtbot):
     qtbot.addWidget(dialog)
     
     assert dialog.windowTitle() == "Grant Filesystem Access"
-    assert dialog.btn_home.isEnabled()
+    assert dialog.btn_root.isEnabled()
     assert dialog.btn_volumes.isEnabled()
-    assert dialog.btn_home.text() == "Grant Access to Home (~)"
+    assert dialog.btn_root.text() == "Grant Full Disk Access (/)"
     assert dialog.btn_volumes.text() == "Grant Access to External Disks (/Volumes)"
 
 
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_home_success(mock_get_manager, qtbot):
+def test_grant_root_success(mock_get_manager, qtbot):
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
     
     mock_mgr = mock_get_manager.return_value
     mock_mgr.request_access.return_value = True
     
-    qtbot.mouseClick(dialog.btn_home, Qt.MouseButton.LeftButton)
+    qtbot.mouseClick(dialog.btn_root, Qt.MouseButton.LeftButton)
     
-    assert not dialog.btn_home.isEnabled()
-    assert dialog.btn_home.text() == "Home Access Granted"
-    mock_mgr.request_access.assert_called_once()
-    assert mock_mgr.request_access.call_args[0][0].endswith("brainzhang") or mock_mgr.request_access.call_args[0][0].startswith("/Users/")
+    assert not dialog.btn_root.isEnabled()
+    assert dialog.btn_root.text() == "Full Disk Access Granted"
+    mock_mgr.request_access.assert_called_once_with("/", dialog)
 
 
 @patch("atbcmder.ui.permission_onboarding.QMessageBox.warning")
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_home_failure(mock_get_manager, mock_warning, qtbot):
+def test_grant_root_failure(mock_get_manager, mock_warning, qtbot):
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
     
     mock_mgr = mock_get_manager.return_value
     mock_mgr.request_access.return_value = False
     
-    qtbot.mouseClick(dialog.btn_home, Qt.MouseButton.LeftButton)
+    qtbot.mouseClick(dialog.btn_root, Qt.MouseButton.LeftButton)
     
-    assert dialog.btn_home.isEnabled()
-    assert dialog.btn_home.text() == "Grant Access to Home (~)"
+    assert dialog.btn_root.isEnabled()
+    assert dialog.btn_root.text() == "Grant Full Disk Access (/)"
     mock_warning.assert_called_once()
 
 

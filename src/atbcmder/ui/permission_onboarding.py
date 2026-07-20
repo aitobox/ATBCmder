@@ -32,9 +32,9 @@ class PermissionOnboardingDialog(QDialog):
         lbl_desc.setWordWrap(True)
         layout.addWidget(lbl_desc)
         
-        self.btn_home = QPushButton(tr("Grant Access to Home (~)"))
-        self.btn_home.clicked.connect(self._grant_home)
-        layout.addWidget(self.btn_home)
+        self.btn_root = QPushButton(tr("Grant Full Disk Access (/)"))
+        self.btn_root.clicked.connect(self._grant_root)
+        layout.addWidget(self.btn_root)
         
         self.btn_volumes = QPushButton(tr("Grant Access to External Disks (/Volumes)"))
         self.btn_volumes.clicked.connect(self._grant_volumes)
@@ -46,11 +46,11 @@ class PermissionOnboardingDialog(QDialog):
         btn_close.clicked.connect(self.accept)
         layout.addWidget(btn_close, alignment=Qt.AlignmentFlag.AlignRight)
 
-    def _grant_home(self) -> None:
+    def _grant_root(self) -> None:
         mgr = get_bookmark_manager()
-        if mgr.request_access(str(Path.home()), self):
-            self.btn_home.setEnabled(False)
-            self.btn_home.setText(tr("Home Access Granted"))
+        if mgr.request_access("/", self):
+            self.btn_root.setEnabled(False)
+            self.btn_root.setText(tr("Full Disk Access Granted"))
         else:
             QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
 

@@ -1794,7 +1794,7 @@ class MainWindow(QMainWindow):
         viewer.activateWindow()
 
     def _open_file(self, filepath: str) -> None:
-        """Open a file — images use ImageViewerDialog, everything else uses UniversalViewerDialog."""
+        """Open a file — images use ImageViewerDialog, everything else uses UniversalViewerDialog or ViewerDialog."""
         if is_image_file(filepath):
             image_list, current_idx = self._build_image_list(filepath)
             self._show_viewer(ImageViewerDialog(filepath, image_list, current_idx, self))
@@ -1802,6 +1802,12 @@ class MainWindow(QMainWindow):
 
         if filepath.lower().endswith(AUDIO_EXTS):
             self.cmd_View()
+            return
+            
+        ext = Path(filepath).suffix.lower()
+        if ext in {".txt", ".csv", ".json", ".xml", ".ini", ".log"} or not ext:
+            from atbcmder.ui.viewer import ViewerDialog
+            self._show_viewer(ViewerDialog(filepath, self))
             return
 
         from atbcmder.ui.universal_viewer import UniversalViewerDialog
@@ -2213,6 +2219,13 @@ class MainWindow(QMainWindow):
                 image_list, current_idx = self._build_image_list(entry.path)
                 self._show_viewer(ImageViewerDialog(entry.path, image_list, current_idx, self))
                 return
+                
+            ext = Path(entry.path).suffix.lower()
+            if ext in {".txt", ".csv", ".json", ".xml", ".ini", ".log"} or not ext:
+                from atbcmder.ui.viewer import ViewerDialog
+                self._show_viewer(ViewerDialog(entry.path, self))
+                return
+                
             self._show_viewer(UniversalViewerDialog(entry.path, self))
 
     def _build_audio_list(self, current_path: str, model: FileSystemModel) -> tuple[list[str], int]:

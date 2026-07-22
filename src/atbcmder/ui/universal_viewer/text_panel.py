@@ -229,13 +229,17 @@ def _decode_bytes(raw: bytes) -> str:
     if not raw:
         return ""
 
-    # For huge files, detecting encoding on the whole chunk is extremely slow.
     # We sample just the first 64KB for chardet.
     sample = raw[:65536]
-    detected = chardet.detect(sample)
-    encoding: str = detected.get("encoding") or "utf-8"
+    try:
+        detected = chardet.detect(sample)
+        encoding: str = detected.get("encoding") or "utf-8"
+    except Exception:
+        # Nuitka packaged apps may fail to load chardet models in App Store sandbox
+        encoding = "utf-8"
 
     try:
         return raw.decode(encoding, errors="replace")
-    except (LookupError, UnicodeDecodeError):
+    except LookupError:
+        # fallback if chardet gives an unknown encoding string
         return raw.decode("utf-8", errors="replace")

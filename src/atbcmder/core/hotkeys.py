@@ -66,9 +66,10 @@ class HotkeyManager:
     @staticmethod
     def _normalize_key(key: str) -> str:
         """Normalize key sequence, mapping Cmd+ to Ctrl+ for macOS compatibility."""
-        if key.startswith("Cmd+"):
-            return "Ctrl+" + key[4:]
-        return key
+        if not key:
+            return ""
+        return key.replace("Cmd+", "Ctrl+").replace("cmd+", "Ctrl+")
+
 
     def _load(self) -> None:
         # Ensure we start with clean contextual bindings

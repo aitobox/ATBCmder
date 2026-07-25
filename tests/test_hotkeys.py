@@ -38,7 +38,10 @@ def test_hotkey_manager_contexts():
     finally:
         HotkeyManager._reset_instance()
 
-
+def test_key_normalization():
+    assert HotkeyManager._normalize_key("Cmd+F") == "Ctrl+F"
+    assert HotkeyManager._normalize_key("Shift+Cmd+.") == "Shift+Ctrl+."
+    assert HotkeyManager._normalize_key("cmd+a") == "Ctrl+a"
 
 def test_set_keys_for_command():
     HotkeyManager._reset_instance()

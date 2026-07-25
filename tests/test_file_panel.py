@@ -354,3 +354,11 @@ def test_file_panel_on_demand_access_request(qtbot, tmp_path, monkeypatch):
     assert mock_mgr.request_access_called
     assert mock_mgr.requested_path == "/restricted/path"
 
+
+def test_file_table_view_alternating_row_colors_disabled(qtbot):
+    model = FileSystemModel()
+    view = FileTableView(model)
+    qtbot.addWidget(view)
+    assert view.alternatingRowColors() is False
+
+

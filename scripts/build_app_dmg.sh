@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build ATBCmder into a signed .app and .dmg for Direct Distribution (Non-App-Store)
 
-set -e
+set -eo pipefail
 
 PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$PROJECT_ROOT"
@@ -171,7 +171,9 @@ EOF
     echo "   -> Signing internal dynamic libraries and executables..."
     find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-            codesign --force --sign "$DEV_ID_CERT" --options runtime "$filepath"
+            if file "$filepath" | grep -q "Mach-O"; then
+                codesign --force --sign "$DEV_ID_CERT" --options runtime "$filepath"
+            fi
         fi
     done
 
@@ -191,12 +193,14 @@ EOF
     echo "📦 [4/5] Packaging signed App into DMG..."
 
     TMP_DIR=$(mktemp -d)
+    trap 'rm -rf "$TMP_DIR"' EXIT INT TERM
     cp -a "$APP_BUNDLE" "$TMP_DIR/"
     ln -s /Applications "$TMP_DIR/Applications"
 
     rm -f "$DMG_PATH"
     hdiutil create -volname "$APP_NAME" -srcfolder "$TMP_DIR" -ov -format UDZO "$DMG_PATH"
     rm -rf "$TMP_DIR"
+    trap - EXIT INT TERM
 
     echo "   -> Signing DMG image..."
     codesign --force --sign "$DEV_ID_CERT" "$DMG_PATH"

@@ -277,32 +277,25 @@ def test_copy_move_worker_confirm_overwrite_false(tmp_path):
 
 def test_hotkeys_page_reset_defaults(qtbot):
     from atbcmder.ui.options.page_hotkeys import HotkeysPage
-    from atbcmder.core.config import Config, _DEFAULTS
     from atbcmder.core.hotkeys import HotkeyManager
-    
-    # Reset Config & HotkeyManager singleton to clean state
-    Config._instance = None
+
     HotkeyManager._reset_instance()
-    
-    # Instantiate HotkeyManager once to convert config hotkeys to nested structure
-    _ = HotkeyManager()
-    
-    # Set a customized hotkey in active Config
-    Config().set("hotkeys", "Main", "F3", "custom_command")
-    HotkeyManager._reset_instance()
-    
+
+    mgr = HotkeyManager()
+    mgr.bind("Main", "F3", "custom_command")
+
     # Initialize the page (it will load settings, including the customized one)
     page = HotkeysPage()
     qtbot.addWidget(page)
-    
+
     # Verify the customized key is loaded
     assert page._bindings["Main"]["F3"] == "custom_command"
-    
+
     # Change the context combo to "Main"
     page.context_combo.setCurrentText("Main")
-    
+
     # Now trigger reset defaults
     page._on_reset()
-    
+
     # Verify that "F3" has been reset to the default value from CommandRegistry instead of "custom_command"
     assert page._bindings["Main"]["F3"] == "cm_View"

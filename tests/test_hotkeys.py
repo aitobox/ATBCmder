@@ -30,19 +30,11 @@ def test_hotkeys_resolution():
         HotkeyManager._reset_instance()
 
 def test_hotkey_manager_contexts():
-    from unittest.mock import patch
-    # Mock config defaults to be empty for hotkeys, to ensure that the pre-defined contexts
-    # are always initialized by the HotkeyManager itself, regardless of defaults/user config.
+    HotkeyManager._reset_instance()
     try:
-        with patch("atbcmder.core.hotkeys.Config") as mock_config_cls:
-            # Mock Config().get() to return empty dict
-            mock_config_cls.return_value.get.return_value = {}
-            
-            with patch("atbcmder.core.config._DEFAULTS", {"hotkeys": {"Main": {}}}):
-                HotkeyManager._reset_instance()
-                mgr = HotkeyManager()
-                for ctx in ["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"]:
-                    assert ctx in mgr._bindings
+        mgr = HotkeyManager()
+        for ctx in ["Main", "FilePanel", "Viewer", "Editor", "Differ", "FindFiles", "MultiRename"]:
+            assert ctx in mgr._bindings
     finally:
         HotkeyManager._reset_instance()
 
@@ -83,3 +75,24 @@ def test_hotkey_signals_singleton():
     # Test inheritance and signal existence
     assert isinstance(sig1, QObject)
     assert hasattr(sig1, "hotkeys_changed")
+
+
+def test_standalone_hotkeys_xml(tmp_path, monkeypatch):
+    monkeypatch.setenv("ATBCMDER_CONFIG_PATH", str(tmp_path))
+    HotkeyManager._reset_instance()
+    mgr = HotkeyManager()
+
+    hotkey_file = tmp_path / "atbcmder_hotkeys.xml"
+    assert not hotkey_file.exists()
+
+    # Bind custom shortcut
+    mgr.bind("Main", "Ctrl+Alt+K", "cm_NewTab")
+    mgr.save_user_hotkeys()
+
+    assert hotkey_file.exists()
+
+    # Reset and reload
+    HotkeyManager._reset_instance()
+    new_mgr = HotkeyManager()
+    assert new_mgr.command_for_key("Ctrl+Alt+K", "Main") == "cm_NewTab"
+

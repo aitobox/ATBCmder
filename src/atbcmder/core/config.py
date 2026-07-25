@@ -129,7 +129,6 @@ _DEFAULTS: dict[str, Any] = {
         "drive_bar_visible": True,
         "tabs_position": "top",
     },
-    "hotkeys": {},
     "tools": {
         "viewer": "",
         "viewer_enabled": False,

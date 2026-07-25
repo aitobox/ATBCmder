@@ -113,8 +113,7 @@ def test_xml_to_dict_heuristics():
 
 def test_new_hotkey_defaults():
     from atbcmder.core.config import _DEFAULTS
-    hotkeys = _DEFAULTS["hotkeys"]
-    assert hotkeys == {}
+    assert "hotkeys" not in _DEFAULTS
 
 
 def test_semantic_history_default_limit() -> None:

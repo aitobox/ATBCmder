@@ -3,10 +3,19 @@ Hotkey manager - maps key sequences to command names.
 """
 from __future__ import annotations
 
+from pathlib import Path
+import xml.etree.ElementTree as ET
+from xml.dom import minidom
+
 from PySide6.QtGui import QKeySequence, QKeyEvent
 from PySide6.QtCore import Qt, QObject, Signal
 
-from .config import Config
+from .config import resolve_config_directory
+
+
+def hotkey_config_path() -> Path:
+    return resolve_config_directory() / "atbcmder_hotkeys.xml"
+
 
 class HotkeySignals(QObject):
     """Qt signal carrier for HotkeyManager events."""
@@ -45,6 +54,7 @@ class HotkeyManager:
                 "FindFiles": {},
                 "MultiRename": {},
             }
+            cls._instance._user_overrides = {}
             cls._instance._load()
         return cls._instance
 
@@ -53,18 +63,14 @@ class HotkeyManager:
         """Reset singleton instance (useful for testing)."""
         cls._instance = None
 
-    def _load(self) -> None:
-        try:
-            raw = Config().get("hotkeys", default={})
-        except TypeError:
-            try:
-                raw = Config().get("hotkeys", "all", default={})
-            except Exception:
-                raw = {}
-        
-        if not raw or not isinstance(raw, dict):
-            raw = {}
+    @staticmethod
+    def _normalize_key(key: str) -> str:
+        """Normalize key sequence, mapping Cmd+ to Ctrl+ for macOS compatibility."""
+        if key.startswith("Cmd+"):
+            return "Ctrl+" + key[4:]
+        return key
 
+    def _load(self) -> None:
         # Ensure we start with clean contextual bindings
         self._bindings = {
             "Main": {},
@@ -75,12 +81,7 @@ class HotkeyManager:
             "FindFiles": {},
             "MultiRename": {},
         }
-
-        # Helper to normalize key sequences, mapping "Cmd+" -> "Ctrl+" to support macOS native Command modifiers
-        def normalize_key(key: str) -> str:
-            if key.startswith("Cmd+"):
-                return "Ctrl+" + key[4:]
-            return key
+        self._user_overrides = {}
 
         # 1. Load defaults from CommandRegistry
         from .cmd_registry import get_registry
@@ -92,59 +93,66 @@ class HotkeyManager:
                 if ctx not in self._bindings:
                     self._bindings[ctx] = {}
                 for key in info.default_shortcuts:
-                    self._bindings[ctx][normalize_key(key)] = cmd_id
+                    self._bindings[ctx][self._normalize_key(key)] = cmd_id
 
-        # 2. Apply user overrides from config
-        cleaned_raw = {}
-        for ctx_or_key, v in raw.items():
-            if isinstance(v, dict):
-                ctx = ctx_or_key
-                if ctx not in self._bindings:
-                    self._bindings[ctx] = {}
-                cleaned_raw[ctx] = {}
-                for key, cmd_id in v.items():
-                    norm_key = normalize_key(key)
-                    cleaned_raw[ctx][norm_key] = cmd_id
-                    if cmd_id == "":
-                        self._bindings[ctx].pop(norm_key, None)
+        # 2. Apply user overrides from standalone XML
+        self.load_user_hotkeys()
+
+    def load_user_hotkeys(self) -> None:
+        path = hotkey_config_path()
+        if not path.exists():
+            return
+        try:
+            tree = ET.parse(path)
+            root = tree.getroot()
+            for ctx_node in root.findall("context"):
+                ctx_name = ctx_node.attrib.get("name", "Main")
+                if ctx_name not in self._bindings:
+                    self._bindings[ctx_name] = {}
+                for sc_node in ctx_node.findall("shortcut"):
+                    key = self._normalize_key(sc_node.attrib.get("key", ""))
+                    cmd = sc_node.attrib.get("command", "")
+                    if not key:
+                        continue
+                    if cmd == "":
+                        self._bindings[ctx_name].pop(key, None)
+                        self._user_overrides.setdefault(ctx_name, {})[key] = ""
                     else:
-                        self._bindings[ctx][norm_key] = cmd_id
-            elif isinstance(v, str):
-                # Legacy flat key fallback
-                norm_key = normalize_key(ctx_or_key)
-                if "Main" not in cleaned_raw:
-                    cleaned_raw["Main"] = {}
-                cleaned_raw["Main"][norm_key] = v
-                
-                if v == "":
-                    self._bindings["Main"].pop(norm_key, None)
-                else:
-                    self._bindings["Main"][norm_key] = v
+                        self._bindings[ctx_name][key] = cmd
+                        self._user_overrides.setdefault(ctx_name, {})[key] = cmd
+        except Exception as e:
+            print(f"Error loading {path}: {e}")
 
-        # Update Config's in-memory data to the structured, cleaned user overrides (without saving all defaults)
-        Config()._data["hotkeys"] = cleaned_raw
+    def save_user_hotkeys(self) -> None:
+        path = hotkey_config_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        root = ET.Element("atbcmder_hotkeys", version="1.0")
+        for ctx, bindings in self._user_overrides.items():
+            ctx_elem = ET.SubElement(root, "context", name=ctx)
+            for key, cmd in bindings.items():
+                ET.SubElement(ctx_elem, "shortcut", key=key, command=cmd)
+        
+        xml_str = minidom.parseString(ET.tostring(root)).toprettyxml(indent="  ")
+        path.write_text(xml_str, encoding="utf-8")
 
     def command_for_key(self, key_seq: str, context: str = "Main") -> str | None:
-        if key_seq.startswith("Cmd+"):
-            key_seq = "Ctrl+" + key_seq[4:]
+        key_seq = self._normalize_key(key_seq)
         if context in self._bindings:
             return self._bindings[context].get(key_seq)
         return None
 
     def bind(self, context: str, key_seq: str, command: str) -> None:
-        if key_seq.startswith("Cmd+"):
-            key_seq = "Ctrl+" + key_seq[4:]
+        key_seq = self._normalize_key(key_seq)
         if context not in self._bindings:
             self._bindings[context] = {}
         self._bindings[context][key_seq] = command
-        Config().set("hotkeys", context, key_seq, command)
+        self._user_overrides.setdefault(context, {})[key_seq] = command
 
     def unbind(self, key_seq: str, context: str = "Main") -> None:
-        if key_seq.startswith("Cmd+"):
-            key_seq = "Ctrl+" + key_seq[4:]
+        key_seq = self._normalize_key(key_seq)
         if context in self._bindings:
             self._bindings[context].pop(key_seq, None)
-            Config().set("hotkeys", context, key_seq, "")
+            self._user_overrides.setdefault(context, {})[key_seq] = ""
 
     def all_bindings(self, context: str = "Main") -> dict[str, str]:
         return dict(self._bindings.get(context, {}))
@@ -164,12 +172,9 @@ class HotkeyManager:
 
     def resolve_key(self, context: str, event: QKeyEvent | str) -> str | None:
         if isinstance(event, str):
-            key_seq = event
+            key_seq = self._normalize_key(event)
         else:
-            key_seq = QKeySequence(event.keyCombination()).toString()
-        
-        if key_seq.startswith("Cmd+"):
-            key_seq = "Ctrl+" + key_seq[4:]
+            key_seq = self._normalize_key(QKeySequence(event.keyCombination()).toString())
         
         # Check context
         if context in self._bindings:

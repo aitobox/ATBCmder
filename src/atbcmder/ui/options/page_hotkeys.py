@@ -5,7 +5,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QKeySequence
 from atbcmder.core.hotkeys import HotkeyManager
-from atbcmder.core.config import Config, _DEFAULTS
+from atbcmder.core.config import Config
 from atbcmder.core.i18n import tr
 
 
@@ -749,25 +749,29 @@ class HotkeysPage(QWidget):
         self._on_context_changed(self.context_combo.currentIndex())
 
     def _on_reset(self) -> None:
-        # Reset current context's bindings to defaults
-        import copy
-        orig_hotkeys = copy.deepcopy(Config().get("hotkeys"))
-        Config()._data["hotkeys"] = copy.deepcopy(_DEFAULTS.get("hotkeys", {}))
-        self.mgr._reset_instance()
-        temp_mgr = HotkeyManager()
+        # Reset current context's bindings to built-in defaults from CommandRegistry
+        from atbcmder.core.cmd_registry import get_registry
+        reg = get_registry()
         ctx = self.context_combo.currentData()
-        self._bindings[ctx] = temp_mgr.all_bindings(ctx)
-        Config()._data["hotkeys"] = orig_hotkeys
-        self.mgr._reset_instance()
-        self.mgr = HotkeyManager()
+        
+        default_ctx_bindings = {}
+        for cmd_id in reg.list_all():
+            info = reg.get_info(cmd_id)
+            if info.default_shortcuts and info.hotkey_context == ctx:
+                for key in info.default_shortcuts:
+                    norm_key = HotkeyManager._normalize_key(key)
+                    default_ctx_bindings[norm_key] = cmd_id
+        
+        self._bindings[ctx] = default_ctx_bindings
+        if ctx in self.mgr._user_overrides:
+            del self.mgr._user_overrides[ctx]
         self._on_context_changed(self.context_combo.currentIndex())
 
     def save_settings(self) -> None:
-        # Write back local copy to Config and HotkeyManager
+        # Write back local copy to HotkeyManager and save
         for ctx, bindings in self._bindings.items():
             self.mgr._bindings[ctx] = dict(bindings)
-            Config().set("hotkeys", ctx, dict(bindings))
-        Config().save()
+        self.mgr.save_user_hotkeys()
 
         # Emit signal to notify interested components (e.g. MainWindow menu)
         from atbcmder.core.hotkeys import HotkeySignals

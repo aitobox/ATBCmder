@@ -22,13 +22,13 @@ DEV_ID_CERT="${DEV_ID_CERT:-$DEFAULT_DEV_ID_CERT}"
 
 resolve_signing_identity() {
     local target_cert="$1"
-    # Check if exact specified certificate is in Keychain
+    # 1. Check if exact specified certificate is in Keychain
     if security find-identity -v -p codesigning 2>/dev/null | grep -F "$target_cert" >/dev/null 2>&1; then
         echo "$target_cert"
         return
     fi
 
-    # Try to find any Developer ID Application certificate
+    # 2. Try to find Developer ID Application certificate
     local found_cert
     found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
     if [ -n "$found_cert" ]; then
@@ -36,8 +36,29 @@ resolve_signing_identity() {
         return
     fi
 
-    # Fallback to ad-hoc signing if no certificate found in Keychain
-    echo "-"
+    # 3. Try to find 3rd Party Mac Developer Application certificate (App Store Dev cert)
+    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep "3rd Party Mac Developer Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+    if [ -n "$found_cert" ]; then
+        echo "$found_cert"
+        return
+    fi
+
+    # 4. Try to find Apple Development / Distribution certificate
+    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep -E "Apple Development:|Apple Distribution:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+    if [ -n "$found_cert" ]; then
+        echo "$found_cert"
+        return
+    fi
+
+    # 5. Try to find any certificate matching Team ID or Company Name
+    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep -E "${TEAM_ID}|Shanghai Tianzhi Cloud" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+    if [ -n "$found_cert" ]; then
+        echo "$found_cert"
+        return
+    fi
+
+    # Fallback to exact default cert string if user forces it, else "-"
+    echo "$target_cert"
 }
 
 parse_arch() {

@@ -8,11 +8,17 @@ from atbcmder.core.config import Config
 def _isolate_config(tmp_path, monkeypatch):
     """Isolate config to a temp file so tests don't pollute the real config."""
     import atbcmder.core.config as cfg_mod
+    import atbcmder.core.hotkeys as hk_mod
+    monkeypatch.setenv("ATBCMDER_CONFIG_PATH", str(tmp_path))
+    monkeypatch.setenv("ATMCMDER_CONFIG_PATH", str(tmp_path))
     monkeypatch.setattr(cfg_mod, "_CONFIG_DIR", tmp_path)
     monkeypatch.setattr(cfg_mod, "_CONFIG_FILE", tmp_path / "test_config.xml")
+    monkeypatch.setattr(hk_mod, "hotkey_config_path", lambda: tmp_path / "atbcmder_hotkeys.xml")
     Config._instance = None
+    hk_mod.HotkeyManager._reset_instance()
     yield
     Config._instance = None
+    hk_mod.HotkeyManager._reset_instance()
 
 def test_hotkeys_page_contexts(qtbot):
     from atbcmder.core.i18n import tr
@@ -132,3 +138,46 @@ def test_no_conflict_on_edit_same_key(qtbot):
         mock_question.assert_not_called()
         assert page._bindings["Main"]["Ctrl+E"] == "cm_Edit"
         assert page._bindings["Main"]["Ctrl+Shift+E"] == "cm_Edit"
+
+
+def test_hotkeys_page_saves_user_overrides_to_xml(qtbot, tmp_path, monkeypatch):
+    import atbcmder.core.hotkeys as hk_mod
+    monkeypatch.setattr(hk_mod, "hotkey_config_path", lambda: tmp_path / "atbcmder_hotkeys.xml")
+    hk_mod.HotkeyManager._reset_instance()
+
+    page = HotkeysPage()
+    qtbot.addWidget(page)
+
+    page._bindings["Main"]["Ctrl+Alt+Shift+Z"] = "cm_About"
+    page.save_settings()
+
+    xml_path = tmp_path / "atbcmder_hotkeys.xml"
+    assert xml_path.exists()
+    content = xml_path.read_text(encoding="utf-8")
+    assert "Ctrl+Alt+Shift+Z" in content
+    assert "cm_About" in content
+    assert hk_mod.HotkeyManager().command_for_key("Ctrl+Alt+Shift+Z", "Main") == "cm_About"
+
+
+def test_hotkeys_page_reset_defaults_saves_clean_xml(qtbot, tmp_path, monkeypatch):
+    import atbcmder.core.hotkeys as hk_mod
+    monkeypatch.setattr(hk_mod, "hotkey_config_path", lambda: tmp_path / "atbcmder_hotkeys.xml")
+    hk_mod.HotkeyManager._reset_instance()
+
+    page = HotkeysPage()
+    qtbot.addWidget(page)
+
+    page._bindings["Main"]["Ctrl+Alt+Shift+Z"] = "cm_About"
+    page.save_settings()
+
+    # Now reset Main context
+    page.context_combo.setCurrentIndex(0)  # Main
+    page._on_reset()
+    page.save_settings()
+
+    xml_path = tmp_path / "atbcmder_hotkeys.xml"
+    assert xml_path.exists()
+    content = xml_path.read_text(encoding="utf-8")
+    assert "Ctrl+Alt+Shift+Z" not in content
+    assert hk_mod.HotkeyManager().command_for_key("Ctrl+Alt+Shift+Z", "Main") is None
+

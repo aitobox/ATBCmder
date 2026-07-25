@@ -768,12 +768,46 @@ class HotkeysPage(QWidget):
         self._on_context_changed(self.context_combo.currentIndex())
 
     def save_settings(self) -> None:
-        # Write back local copy to HotkeyManager and save
-        for ctx, bindings in self._bindings.items():
-            self.mgr._bindings[ctx] = dict(bindings)
+        from atbcmder.core.cmd_registry import get_registry
+        reg = get_registry()
+
+        # 1. Compute default bindings for all contexts from CommandRegistry
+        defaults = {}
+        for cmd_id in reg.list_all():
+            info = reg.get_info(cmd_id)
+            if info.default_shortcuts:
+                ctx = info.hotkey_context
+                if ctx not in defaults:
+                    defaults[ctx] = {}
+                for key in info.default_shortcuts:
+                    defaults[ctx][HotkeyManager._normalize_key(key)] = cmd_id
+
+        # 2. Update HotkeyManager active bindings and user overrides
+        for ctx, cur_bindings in self._bindings.items():
+            self.mgr._bindings[ctx] = dict(cur_bindings)
+            def_bindings = defaults.get(ctx, {})
+
+            overrides = {}
+            for key, def_cmd in def_bindings.items():
+                cur_cmd = cur_bindings.get(key)
+                if cur_cmd is None:
+                    overrides[key] = ""
+                elif cur_cmd != def_cmd:
+                    overrides[key] = cur_cmd
+
+            for key, cur_cmd in cur_bindings.items():
+                if key not in def_bindings:
+                    overrides[key] = cur_cmd
+
+            if overrides:
+                self.mgr._user_overrides[ctx] = overrides
+            else:
+                self.mgr._user_overrides.pop(ctx, None)
+
+        # 3. Save to atbcmder_hotkeys.xml
         self.mgr.save_user_hotkeys()
 
-        # Emit signal to notify interested components (e.g. MainWindow menu)
+        # 4. Emit signal to notify interested components (e.g. MainWindow menu)
         from atbcmder.core.hotkeys import HotkeySignals
         HotkeySignals().hotkeys_changed.emit()
 

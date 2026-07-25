@@ -213,19 +213,17 @@ EOF
     find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
     find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 
-    echo "   -> Signing internal dynamic libraries and executables..."
+    echo "   -> Signing internal dynamic libraries and data files..."
     find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-            if file "$filepath" | grep -q "Mach-O"; then
-                codesign --force --sign "$SIGN_IDENTITY" --options runtime "$filepath"
-            fi
+            codesign --force --sign "$SIGN_IDENTITY" "$filepath"
         fi
     done
 
     if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
         echo "   -> Signing frameworks..."
         find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
-            codesign --force --sign "$SIGN_IDENTITY" --options runtime "$framework"
+            codesign --force --sign "$SIGN_IDENTITY" "$framework"
         done
     fi
 

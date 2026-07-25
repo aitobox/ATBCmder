@@ -14,7 +14,7 @@ TEAM_ID="WC7C59Q92T"
 # ==========================================
 APP_NAME="ATBCmder"
 BUNDLE_ID="com.aitobox.atbcmder"
-APP_VERSION="1.0.0" # App Store 要求标准的三段式版本号
+APP_VERSION="1.0.1" # App Store 要求标准的三段式版本号
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
 OUTPUT_DIR="build"
@@ -106,7 +106,7 @@ fi
 INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
 plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
 plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
-plutil -replace CFBundleVersion -string "12" "$INFO_PLIST" # Build Number
+plutil -replace CFBundleVersion -string "1" "$INFO_PLIST" # Build Number
 
 # 设置应用分类（效率工具）
 plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"

@@ -17,15 +17,30 @@ ICON_PATH="resource/AppIcon.icns"
 TEAM_ID="WC7C59Q92T"
 
 # Code signing certificate for Direct Distribution (Developer ID Application)
-DEV_ID_CERT="${DEV_ID_CERT:-Developer ID Application: Shanghai Tianzhi Cloud Information Technology Co., LTD (${TEAM_ID})}"
+DEFAULT_DEV_ID_CERT="Developer ID Application: Shanghai Tianzhi Cloud Information Technology Co., LTD (${TEAM_ID})"
+DEV_ID_CERT="${DEV_ID_CERT:-$DEFAULT_DEV_ID_CERT}"
 
-# Apple Notarization credentials (optional environment variables)
-NOTARY_PROFILE="${NOTARY_PROFILE:-}"
+resolve_signing_identity() {
+    local target_cert="$1"
+    # Check if exact specified certificate is in Keychain
+    if security find-identity -v -p codesigning 2>/dev/null | grep -F "$target_cert" >/dev/null 2>&1; then
+        echo "$target_cert"
+        return
+    fi
 
-# Parse architecture parameter
-CLI_ARCH="${1:-}"
+    # Try to find any Developer ID Application certificate
+    local found_cert
+    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+    if [ -n "$found_cert" ]; then
+        echo "$found_cert"
+        return
+    fi
 
-resolve_arch() {
+    # Fallback to ad-hoc signing if no certificate found in Keychain
+    echo "-"
+}
+
+parse_arch() {
     local input_arch="$1"
     if [ -z "$input_arch" ]; then
         input_arch=$(uname -m)
@@ -47,13 +62,23 @@ resolve_arch() {
     esac
 }
 
-TARGET_ARCH_MODE=$(resolve_arch "$CLI_ARCH")
+TARGET_ARCH_MODE=$(parse_arch "$CLI_ARCH")
 
 build_single_arch() {
     local TARGET_ARCH="$1"
     echo "=========================================="
     echo "🚀 Starting DMG build for architecture: ${TARGET_ARCH}"
     echo "=========================================="
+
+    local SIGN_IDENTITY
+    SIGN_IDENTITY=$(resolve_signing_identity "$DEV_ID_CERT")
+    if [ "$SIGN_IDENTITY" = "-" ]; then
+        echo "⚠️  No Developer ID certificate found in Keychain."
+        echo "   Falling back to Ad-hoc signing (-)..."
+        echo "   (To produce official distribution builds, install your Developer ID certificate into macOS Keychain)"
+    else
+        echo "🔐 Using signing identity: $SIGN_IDENTITY"
+    fi
 
     local ARCH_OUTPUT_DIR="build/${TARGET_ARCH}"
     local APP_BUNDLE="${ARCH_OUTPUT_DIR}/${APP_NAME}.app"
@@ -80,7 +105,6 @@ build_single_arch() {
         --macos-app-version="$APP_VERSION" \
         --macos-target-arch="$TARGET_ARCH" \
         --enable-plugin=pyside6 \
-        --macos-disable-console \
         --include-qt-plugins=sensible,multimedia \
         --noinclude-qt-translations \
         --include-package-data=atbcmder \
@@ -172,7 +196,7 @@ EOF
     find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
             if file "$filepath" | grep -q "Mach-O"; then
-                codesign --force --sign "$DEV_ID_CERT" --options runtime "$filepath"
+                codesign --force --sign "$SIGN_IDENTITY" --options runtime "$filepath"
             fi
         fi
     done
@@ -180,12 +204,12 @@ EOF
     if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
         echo "   -> Signing frameworks..."
         find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
-            codesign --force --sign "$DEV_ID_CERT" --options runtime "$framework"
+            codesign --force --sign "$SIGN_IDENTITY" --options runtime "$framework"
         done
     fi
 
     echo "   -> Signing main application bundle..."
-    codesign --force --verify --verbose --sign "$DEV_ID_CERT" --options runtime --entitlements "$ENTITLEMENTS_FILE" "$APP_BUNDLE"
+    codesign --force --verify --verbose --sign "$SIGN_IDENTITY" --options runtime --entitlements "$ENTITLEMENTS_FILE" "$APP_BUNDLE"
 
     # ==========================================
     # 5. DMG Packaging & Signing
@@ -203,7 +227,7 @@ EOF
     trap - EXIT INT TERM
 
     echo "   -> Signing DMG image..."
-    codesign --force --sign "$DEV_ID_CERT" "$DMG_PATH"
+    codesign --force --sign "$SIGN_IDENTITY" "$DMG_PATH"
 
     # ==========================================
     # 6. Apple Notarization Pipeline

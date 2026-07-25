@@ -11,7 +11,7 @@ _COMMANDS = [
     ("cm_MarkMinus", "Unmark group", ['Num-'], "FilePanel", "list-remove"),
     ("cm_SelectOrDeselectFile", "Select or deselect file", ['Space', 'Insert'], "FilePanel", ""),
     ("cm_MarkAll", "Mark all files", ['Ctrl+A'], "Main", "edit-select-all"),
-    ("cm_UnmarkAll", "Unmark all files", ['Ctrl+Shift+A'], "Main", ""),
+    ("cm_UnmarkAll", "Unmark all files", ['Ctrl+Num-'], "Main", ""),
     ("cm_MarkCurrentExt", "Mark all with same extension", ['Alt+F8'], "Main", ""),
     ("cm_UnmarkCurrentExt", "Unmark all with same extension", [], "Main", ""),
     ("cm_MarkCurrentName", "Mark all with same name", [], "Main", ""),

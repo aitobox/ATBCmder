@@ -32,6 +32,8 @@ _COMMANDS = [
     ("cm_SyncSlaveDir", "Sync target dir with source", [], "Main", ""),
     ("cm_AddPathToCmdLine", "Add path to command line", ['Ctrl+P'], "Main", ""),
     ("cm_FocusCmdLine", "Focus command line", ['Shift+F2'], "Main", ""),
+    ("cm_ShowCmdLineHistory", "Show command line history", ['Alt+F8', 'Ctrl+Down'], "Main", ""),
+    ("cm_ShowTabsList", "Show tabs list", ['Ctrl+Shift+A'], "Main", ""),
     ("cm_FocusOn safest", "Focus on safest", [], "Main", ""),
     ("cm_LeftOpen", "Open in left panel", [], "Main", ""),
     ("cm_RightOpen", "Open in right panel", [], "Main", ""),

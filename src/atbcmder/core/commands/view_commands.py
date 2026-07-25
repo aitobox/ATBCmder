@@ -11,6 +11,7 @@ _COMMANDS = [
     ("cm_ColumnsView", "Columns view", ['Ctrl+F2'], "Main", "view-columns"),
     ("cm_ThumbnailsView", "Thumbnails view", ['Ctrl+Shift+F1'], "Main", "view-grid"),
     ("cm_FlatView", "Flat view", ['Ctrl+B'], "Main", "view-list-tree"),
+    ("cm_FlatViewSel", "Flat view (selected directories)", ['Ctrl+Shift+B'], "Main", "view-list-tree"),
     ("cm_TreeView", "Tree view", ['Ctrl+Shift+F8'], "Main", "view-tree"),
     ("cm_QuickView", "Quick view (preview)", ['Ctrl+Q'], "Main", "document-preview"),
     ("cm_ListView", "List view", [], "Main", "view-list-details"),

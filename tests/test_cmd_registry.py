@@ -69,7 +69,7 @@ def test_complemented_default_shortcuts():
     # Check cm_ShowTabsList
     info = reg.get_info("cm_ShowTabsList")
     assert info is not None
-    assert "Ctrl+Shift+A" in info.default_shortcuts
+    assert "Ctrl+Shift+L" in info.default_shortcuts
 
     # Check cm_Delete primary and secondary shortcuts
     info = reg.get_info("cm_Delete")

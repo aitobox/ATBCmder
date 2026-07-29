@@ -38,7 +38,7 @@ _COMMANDS = [
     ("cm_AddPathToCmdLine", "Add path to command line", ['Ctrl+P'], "Main", ""),
     ("cm_FocusCmdLine", "Focus command line", ['Shift+F2'], "Main", ""),
     ("cm_ShowCmdLineHistory", "Show command line history", ['Alt+F8', 'Ctrl+Down'], "Main", ""),
-    ("cm_ShowTabsList", "Show tabs list", ['Ctrl+Shift+A'], "Main", ""),
+    ("cm_ShowTabsList", "Show tabs list", ['Ctrl+Shift+L'], "Main", ""),
     ("cm_CalculateSpace", "Calculate selected directory space", ['Ctrl+L'], "Main", ""),
     ("cm_MultiRename", "Multi-rename tool", ['Ctrl+M'], "Main", ""),
     ("cm_FocusOn safest", "Focus on safest", [], "Main", ""),

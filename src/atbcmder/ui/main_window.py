@@ -956,11 +956,15 @@ class MainWindow(QMainWindow):
         act_sel_all.triggered.connect(lambda: self.active_panel.current_model().select_all())
         mark_menu.addAction(act_sel_all)
         add_act("cm_MarkMarkAll", act_sel_all)
+        add_act("cm_MarkAll", act_sel_all)
 
         act_desel_all = QAction(tr("Deselect All"), self)
         act_desel_all.triggered.connect(lambda: self.active_panel.current_model().deselect_all())
         mark_menu.addAction(act_desel_all)
         add_act("cm_MarkUnmarkAll", act_desel_all)
+        add_act("cm_MarkUnMarkAll", act_desel_all)
+        add_act("cm_UnmarkAll", act_desel_all)
+        add_act("cm_DeselectAll", act_desel_all)
 
         act_invert = QAction(tr("Invert Selection"), self)
         act_invert.triggered.connect(lambda: self.active_panel.current_model().invert_selection())

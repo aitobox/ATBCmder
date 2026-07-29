@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer, QEvent
+from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop
 from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
 from PySide6.QtMultimedia import QMediaPlayer
 from PySide6.QtWidgets import (
@@ -79,9 +79,65 @@ from .copy_dialog import CopyDialog
 from .queue_viewer import QueueViewerDialog
 from ..core.transfer_queue import TransferTask, get_queue_manager
 from ..vfs.session_cache import VFSSessionCache
-from ..vfs.base_network import parse_vfs_url
+from ..vfs.base_network import parse_vfs_url, BaseNetworkVFS
 
 AUDIO_EXTS = (".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac")
+
+
+class VFSDownloadWorker(QThread):
+    """Background thread worker for downloading a remote VFS file to a local temp path."""
+    finished_signal = Signal(bool, str)
+
+    def __init__(self, driver: BaseNetworkVFS, remote_path: str, local_path: str, parent=None) -> None:
+        super().__init__(parent)
+        self.driver = driver
+        self.remote_path = remote_path
+        self.local_path = local_path
+        self.success = False
+        self.error_msg = ""
+
+    def run(self) -> None:
+        try:
+            ok = self.driver.download(self.remote_path, self.local_path)
+            if ok:
+                self.success = True
+                self.finished_signal.emit(True, "")
+            else:
+                self.success = False
+                self.error_msg = tr("Failed to download remote file: %s") % self.remote_path
+                self.finished_signal.emit(False, self.error_msg)
+        except Exception as e:
+            self.success = False
+            self.error_msg = str(e)
+            self.finished_signal.emit(False, self.error_msg)
+
+
+class VFSUploadWorker(QThread):
+    """Background thread worker for uploading a local temp file back to a remote VFS path."""
+    finished_signal = Signal(bool, str)
+
+    def __init__(self, driver: BaseNetworkVFS, local_path: str, remote_path: str, parent=None) -> None:
+        super().__init__(parent)
+        self.driver = driver
+        self.local_path = local_path
+        self.remote_path = remote_path
+        self.success = False
+        self.error_msg = ""
+
+    def run(self) -> None:
+        try:
+            ok = self.driver.upload(self.local_path, self.remote_path)
+            if ok:
+                self.success = True
+                self.finished_signal.emit(True, "")
+            else:
+                self.success = False
+                self.error_msg = tr("Failed to upload file to remote server: %s") % self.remote_path
+                self.finished_signal.emit(False, self.error_msg)
+        except Exception as e:
+            self.success = False
+            self.error_msg = str(e)
+            self.finished_signal.emit(False, self.error_msg)
 
 
 class SemanticCommandEdit(QLineEdit):
@@ -1844,7 +1900,7 @@ class MainWindow(QMainWindow):
         viewer.activateWindow()
 
     def _download_vfs_temp(self, vfs_path: str) -> str | None:
-        """Download a remote VFS file to a local temporary file."""
+        """Download a remote VFS file to a local temporary file asynchronously via QThread worker."""
         url_obj = parse_vfs_url(vfs_path)
         if not url_obj:
             QMessageBox.critical(self, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
@@ -1861,14 +1917,67 @@ class MainWindow(QMainWindow):
             tmp_path = tmp.name
             tmp.close()
 
+            worker = VFSDownloadWorker(driver, url_obj.path, tmp_path, self)
+            loop = QEventLoop(self)
+            worker.finished_signal.connect(lambda ok, err: loop.quit())
+
             self.setCursor(Qt.CursorShape.WaitCursor)
-            driver.download(url_obj.path, tmp_path)
-            self.setCursor(Qt.CursorShape.ArrowCursor)
+            try:
+                worker.start()
+                loop.exec()
+                worker.wait()
+            finally:
+                self.setCursor(Qt.CursorShape.ArrowCursor)
+
+            if not worker.success:
+                if os.path.exists(tmp_path):
+                    try:
+                        os.unlink(tmp_path)
+                    except OSError:
+                        pass
+                QMessageBox.critical(self, tr("Download Error"), worker.error_msg or tr("Failed to download remote file."))
+                return None
+
             return tmp_path
         except Exception as e:
             self.setCursor(Qt.CursorShape.ArrowCursor)
             QMessageBox.critical(self, tr("Download Error"), str(e))
             return None
+
+    def _upload_vfs_temp(self, vfs_path: str, local_path: str) -> bool:
+        """Upload a local temporary file back to a remote VFS path asynchronously via QThread worker."""
+        url_obj = parse_vfs_url(vfs_path)
+        if not url_obj:
+            QMessageBox.critical(self, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
+            return False
+
+        driver = VFSSessionCache.get_or_connect(vfs_path)
+        if not driver:
+            QMessageBox.critical(self, tr("Error"), tr("Could not connect to network share."))
+            return False
+
+        try:
+            worker = VFSUploadWorker(driver, local_path, url_obj.path, self)
+            loop = QEventLoop(self)
+            worker.finished_signal.connect(lambda ok, err: loop.quit())
+
+            self.setCursor(Qt.CursorShape.WaitCursor)
+            try:
+                worker.start()
+                loop.exec()
+                worker.wait()
+            finally:
+                self.setCursor(Qt.CursorShape.ArrowCursor)
+
+            if not worker.success:
+                QMessageBox.critical(self, tr("Upload Error"), worker.error_msg or tr("Failed to upload remote file."))
+                return False
+
+            return True
+        except Exception as e:
+            self.setCursor(Qt.CursorShape.ArrowCursor)
+            QMessageBox.critical(self, tr("Upload Error"), str(e))
+            return False
 
     def _open_vfs_file(self, vfs_path: str) -> None:
         """Download and open a remote VFS file for viewing."""
@@ -1876,17 +1985,33 @@ class MainWindow(QMainWindow):
         if not tmp_path:
             return
 
+        def _cleanup_temp() -> None:
+            if os.path.exists(tmp_path):
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+
         if is_image_file(tmp_path):
-            self._show_viewer(ImageViewerDialog(tmp_path, [tmp_path], 0, self))
+            dlg = ImageViewerDialog(tmp_path, [tmp_path], 0, self)
+            dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+            dlg.destroyed.connect(lambda: _cleanup_temp())
+            self._show_viewer(dlg)
             return
 
         ext = Path(tmp_path).suffix.lower()
         if ext in {".txt", ".csv", ".json", ".xml", ".ini", ".log"} or not ext:
             from atbcmder.ui.viewer import ViewerDialog
-            self._show_viewer(ViewerDialog(tmp_path, self))
+            dlg = ViewerDialog(tmp_path, self)
+            dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+            dlg.destroyed.connect(lambda: _cleanup_temp())
+            self._show_viewer(dlg)
         else:
             from atbcmder.ui.universal_viewer import UniversalViewerDialog
-            self._show_viewer(UniversalViewerDialog(tmp_path, self))
+            dlg = UniversalViewerDialog(tmp_path, self)
+            dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+            dlg.destroyed.connect(lambda: _cleanup_temp())
+            self._show_viewer(dlg)
 
     def _open_file(self, filepath: str) -> None:
         """Open a file — images use ImageViewerDialog, everything else uses UniversalViewerDialog or ViewerDialog."""
@@ -2457,6 +2582,28 @@ class MainWindow(QMainWindow):
             name, ok = QInputDialog.getText(self, tr("New File"), tr("Enter name of new file:"))
             if ok and name:
                 filepath = os.path.join(model.current_path, name)
+                if filepath.startswith("vfs://") and "://" in filepath[6:]:
+                    vfs_path = filepath
+                    ext = Path(name).suffix
+                    tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
+                    tmp_path = tmp.name
+                    tmp.close()
+
+                    initial_mtime = os.path.getmtime(tmp_path) if os.path.exists(tmp_path) else 0.0
+                    dlg = EditorDialog(tmp_path, self)
+                    dlg.exec()
+
+                    if os.path.exists(tmp_path):
+                        current_mtime = os.path.getmtime(tmp_path)
+                        if current_mtime != initial_mtime:
+                            self._upload_vfs_temp(vfs_path, tmp_path)
+                        try:
+                            os.unlink(tmp_path)
+                        except OSError:
+                            pass
+                    model.refresh()
+                    return
+
                 dlg = EditorDialog(filepath, self)
                 dlg.exec()
                 model.refresh()
@@ -2466,9 +2613,26 @@ class MainWindow(QMainWindow):
         if entry and not entry.is_dir:
             filepath = entry.path
             if filepath.startswith("vfs://") and "://" in filepath[6:]:
-                filepath = self._download_vfs_temp(filepath)
-                if not filepath:
+                vfs_path = filepath
+                tmp_path = self._download_vfs_temp(vfs_path)
+                if not tmp_path:
                     return
+
+                initial_mtime = os.path.getmtime(tmp_path) if os.path.exists(tmp_path) else 0.0
+                dlg = EditorDialog(tmp_path, self)
+                dlg.exec()
+
+                if os.path.exists(tmp_path):
+                    current_mtime = os.path.getmtime(tmp_path)
+                    if current_mtime != initial_mtime:
+                        self._upload_vfs_temp(vfs_path, tmp_path)
+                    try:
+                        os.unlink(tmp_path)
+                    except OSError:
+                        pass
+                model.refresh()
+                return
+
             dlg = EditorDialog(filepath, self)
             dlg.exec()
             model.refresh()

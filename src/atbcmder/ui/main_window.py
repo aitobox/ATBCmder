@@ -9,6 +9,7 @@ import os
 import platform
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer, QEvent
@@ -77,6 +78,8 @@ from .diff_viewer import DiffViewerDialog
 from .copy_dialog import CopyDialog
 from .queue_viewer import QueueViewerDialog
 from ..core.transfer_queue import TransferTask, get_queue_manager
+from ..vfs.session_cache import VFSSessionCache
+from ..vfs.base_network import parse_vfs_url
 
 AUDIO_EXTS = (".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac")
 
@@ -1840,8 +1843,57 @@ class MainWindow(QMainWindow):
         viewer.raise_()
         viewer.activateWindow()
 
+    def _download_vfs_temp(self, vfs_path: str) -> str | None:
+        """Download a remote VFS file to a local temporary file."""
+        url_obj = parse_vfs_url(vfs_path)
+        if not url_obj:
+            QMessageBox.critical(self, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
+            return None
+
+        driver = VFSSessionCache.get_or_connect(vfs_path)
+        if not driver:
+            QMessageBox.critical(self, tr("Error"), tr("Could not connect to network share."))
+            return None
+
+        ext = Path(url_obj.path).suffix
+        try:
+            tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
+            tmp_path = tmp.name
+            tmp.close()
+
+            self.setCursor(Qt.CursorShape.WaitCursor)
+            driver.download(url_obj.path, tmp_path)
+            self.setCursor(Qt.CursorShape.ArrowCursor)
+            return tmp_path
+        except Exception as e:
+            self.setCursor(Qt.CursorShape.ArrowCursor)
+            QMessageBox.critical(self, tr("Download Error"), str(e))
+            return None
+
+    def _open_vfs_file(self, vfs_path: str) -> None:
+        """Download and open a remote VFS file for viewing."""
+        tmp_path = self._download_vfs_temp(vfs_path)
+        if not tmp_path:
+            return
+
+        if is_image_file(tmp_path):
+            self._show_viewer(ImageViewerDialog(tmp_path, [tmp_path], 0, self))
+            return
+
+        ext = Path(tmp_path).suffix.lower()
+        if ext in {".txt", ".csv", ".json", ".xml", ".ini", ".log"} or not ext:
+            from atbcmder.ui.viewer import ViewerDialog
+            self._show_viewer(ViewerDialog(tmp_path, self))
+        else:
+            from atbcmder.ui.universal_viewer import UniversalViewerDialog
+            self._show_viewer(UniversalViewerDialog(tmp_path, self))
+
     def _open_file(self, filepath: str) -> None:
         """Open a file — images use ImageViewerDialog, everything else uses UniversalViewerDialog or ViewerDialog."""
+        if filepath.startswith("vfs://") and "://" in filepath[6:]:
+            self._open_vfs_file(filepath)
+            return
+
         if is_image_file(filepath):
             image_list, current_idx = self._build_image_list(filepath)
             self._show_viewer(ImageViewerDialog(filepath, image_list, current_idx, self))
@@ -2261,18 +2313,21 @@ class MainWindow(QMainWindow):
 
         entry = model.entry_at(row)
         if entry and not entry.is_dir:
-            # Image files → ImageViewerDialog with next/prev navigation
+            if entry.path.startswith("vfs://") and "://" in entry.path[6:]:
+                self._open_vfs_file(entry.path)
+                return
+
             if is_image_file(entry.path):
                 image_list, current_idx = self._build_image_list(entry.path)
                 self._show_viewer(ImageViewerDialog(entry.path, image_list, current_idx, self))
                 return
-                
+
             ext = Path(entry.path).suffix.lower()
             if ext in {".txt", ".csv", ".json", ".xml", ".ini", ".log"} or not ext:
                 from atbcmder.ui.viewer import ViewerDialog
                 self._show_viewer(ViewerDialog(entry.path, self))
                 return
-                
+
             self._show_viewer(UniversalViewerDialog(entry.path, self))
 
     def _build_audio_list(self, current_path: str, model: FileSystemModel) -> tuple[list[str], int]:
@@ -2409,7 +2464,12 @@ class MainWindow(QMainWindow):
 
         entry = model.entry_at(row)
         if entry and not entry.is_dir:
-            dlg = EditorDialog(entry.path, self)
+            filepath = entry.path
+            if filepath.startswith("vfs://") and "://" in filepath[6:]:
+                filepath = self._download_vfs_temp(filepath)
+                if not filepath:
+                    return
+            dlg = EditorDialog(filepath, self)
             dlg.exec()
             model.refresh()
 

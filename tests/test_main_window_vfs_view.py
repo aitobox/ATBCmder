@@ -1,0 +1,137 @@
+import pytest
+from unittest.mock import patch, MagicMock
+from PySide6.QtWidgets import QMainWindow
+from atbcmder.ui.main_window import MainWindow
+from atbcmder.core.fs_model import FileEntry
+
+@patch("atbcmder.ui.main_window.VFSSessionCache")
+@patch("tempfile.NamedTemporaryFile")
+def test_open_vfs_file(mock_tempfile, mock_cache, qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+    
+    mock_driver = MagicMock()
+    mock_cache.get_or_connect.return_value = mock_driver
+    
+    mock_temp = MagicMock()
+    mock_temp.name = "/tmp/test.txt"
+    mock_tempfile.return_value = mock_temp
+    
+    with patch.object(window, '_show_viewer') as mock_show_viewer:
+        window._open_file("vfs://sftp://user@host/path/file.txt")
+        
+        mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/file.txt")
+        mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt")
+        mock_show_viewer.assert_called()
+
+@patch("atbcmder.ui.main_window.VFSSessionCache")
+@patch("tempfile.NamedTemporaryFile")
+def test_cmd_view_vfs_file(mock_tempfile, mock_cache, qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+
+    mock_driver = MagicMock()
+    mock_cache.get_or_connect.return_value = mock_driver
+
+    mock_temp = MagicMock()
+    mock_temp.name = "/tmp/test.txt"
+    mock_tempfile.return_value = mock_temp
+
+    vfs_entry = FileEntry.virtual("file.txt", is_dir=False, size=100, path="vfs://sftp://user@host/path/file.txt")
+    model = window.active_panel.current_model()
+    model._entries = [vfs_entry]
+    view = window.active_panel.current_view()
+    view.setCurrentIndex(model.index(0, 0))
+
+    with patch.object(window, '_show_viewer') as mock_show_viewer:
+        window.cmd_View()
+        
+        mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/file.txt")
+        mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt")
+        mock_show_viewer.assert_called()
+
+@patch("atbcmder.ui.main_window.VFSSessionCache")
+@patch("tempfile.NamedTemporaryFile")
+@patch("atbcmder.ui.main_window.EditorDialog")
+def test_cmd_edit_vfs_file(mock_editor, mock_tempfile, mock_cache, qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+
+    mock_driver = MagicMock()
+    mock_cache.get_or_connect.return_value = mock_driver
+
+    mock_temp = MagicMock()
+    mock_temp.name = "/tmp/test.txt"
+    mock_tempfile.return_value = mock_temp
+
+    mock_dlg = MagicMock()
+    mock_editor.return_value = mock_dlg
+
+    vfs_entry = FileEntry.virtual("file.txt", is_dir=False, size=100, path="vfs://sftp://user@host/path/file.txt")
+    model = window.active_panel.current_model()
+    model._entries = [vfs_entry]
+    view = window.active_panel.current_view()
+    view.setCurrentIndex(model.index(0, 0))
+
+    window.cmd_Edit()
+    
+    mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/file.txt")
+    mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt")
+    mock_editor.assert_called_with("/tmp/test.txt", window)
+    mock_dlg.exec.assert_called_once()
+
+@patch("atbcmder.ui.main_window.QMessageBox.critical")
+def test_open_vfs_file_invalid_path(mock_critical, qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+    
+    window._open_file("vfs://invalid_path_without_scheme")
+    mock_critical.assert_called_once()
+
+@patch("atbcmder.ui.main_window.VFSSessionCache")
+@patch("atbcmder.ui.main_window.QMessageBox.critical")
+def test_open_vfs_file_connect_failed(mock_critical, mock_cache, qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+    mock_cache.get_or_connect.return_value = None
+
+    window._open_file("vfs://sftp://user@host/path/file.txt")
+    mock_critical.assert_called_once()
+
+@patch("atbcmder.ui.main_window.VFSSessionCache")
+@patch("tempfile.NamedTemporaryFile")
+@patch("atbcmder.ui.main_window.QMessageBox.critical")
+def test_open_vfs_file_download_exception(mock_critical, mock_tempfile, mock_cache, qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+
+    mock_driver = MagicMock()
+    mock_driver.download.side_effect = RuntimeError("Connection timed out")
+    mock_cache.get_or_connect.return_value = mock_driver
+
+    mock_temp = MagicMock()
+    mock_temp.name = "/tmp/test.txt"
+    mock_tempfile.return_value = mock_temp
+
+    window._open_file("vfs://sftp://user@host/path/file.txt")
+    mock_critical.assert_called_once()
+
+@patch("atbcmder.ui.main_window.VFSSessionCache")
+@patch("tempfile.NamedTemporaryFile")
+def test_open_vfs_image_file(mock_tempfile, mock_cache, qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+
+    mock_driver = MagicMock()
+    mock_cache.get_or_connect.return_value = mock_driver
+
+    mock_temp = MagicMock()
+    mock_temp.name = "/tmp/photo.jpg"
+    mock_tempfile.return_value = mock_temp
+
+    with patch.object(window, '_show_viewer') as mock_show_viewer:
+        window._open_file("vfs://sftp://user@host/path/photo.jpg")
+
+        mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/photo.jpg")
+        mock_driver.download.assert_called_with("/path/photo.jpg", "/tmp/photo.jpg")
+        mock_show_viewer.assert_called_once()

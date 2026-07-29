@@ -407,12 +407,14 @@ class DirectoryLoader(QThread):
 
         entries: list[FileEntry] = []
         for rentry in remote_entries:
+            if not self._show_hidden and rentry.is_hidden:
+                continue
             if url_obj:
                 new_url = dataclasses.replace(url_obj, path=rentry.path)
                 full_path = new_url.uri
             else:
                 full_path = rentry.path
-                
+
             fe = FileEntry.virtual(
                 name=rentry.name,
                 path=full_path,

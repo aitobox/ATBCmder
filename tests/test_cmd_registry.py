@@ -114,8 +114,12 @@ def test_complemented_default_shortcuts():
     info = reg.get_info("cm_CompareFiles")
     assert info is not None and "Meta+Shift+F12" in info.default_shortcuts
 
-    info = reg.get_info("cm_MarkUnmarkAll")
-    assert info is not None and "Ctrl+Shift+A" in info.default_shortcuts
+    info = reg.get_info("cm_NextTab")
+    assert info is not None and "Meta+Tab" in info.default_shortcuts
+
+    info = reg.get_info("cm_PrevTab")
+    assert info is not None and "Meta+Shift+Tab" in info.default_shortcuts
+
 
 
 

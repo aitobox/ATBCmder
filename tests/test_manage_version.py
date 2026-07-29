@@ -1,0 +1,66 @@
+import pytest
+from pathlib import Path
+from scripts.manage_version import VersionManager, parse_semver, bump_semver
+
+def test_parse_semver():
+    assert parse_semver("1.0.1") == (1, 0, 1)
+    assert parse_semver("2.3.4") == (2, 3, 4)
+    with pytest.raises(ValueError):
+        parse_semver("invalid")
+
+def test_bump_semver():
+    assert bump_semver("1.0.1", "patch") == "1.0.2"
+    assert bump_semver("1.0.1", "minor") == "1.1.0"
+    assert bump_semver("1.0.1", "major") == "2.0.0"
+
+def test_version_manager_read_and_set(tmp_path):
+    rel_en = tmp_path / "ReleaseNote_en.md"
+    rel_en.write_text("CurrentVersion: 1.0.1\n\n## 1.0.1 (2026-07-22)\n- Initial release\n", encoding="utf-8")
+    
+    pyproj = tmp_path / "pyproject.toml"
+    pyproj.write_text('[project]\nname = "atbcmder"\nversion = "1.0.1"\n', encoding="utf-8")
+    
+    dmg_sh = tmp_path / "build_app_dmg.sh"
+    dmg_sh.write_text('APP_VERSION="1.0.1"\n', encoding="utf-8")
+
+    vm = VersionManager(root_dir=tmp_path)
+    vm.targets = [
+        vm.create_target(rel_en, "ReleaseNote EN", r"^CurrentVersion:\s*([^\s]+)", "CurrentVersion: {version}"),
+        vm.create_target(pyproj, "pyproject.toml", r'^version\s*=\s*"([^"]+)"', 'version = "{version}"'),
+        vm.create_target(dmg_sh, "build_app_dmg.sh", r'^APP_VERSION="([^"]+)"', 'APP_VERSION="{version}"'),
+    ]
+
+    status = vm.get_status()
+    assert len(status) == 3
+    assert all(s["version"] == "1.0.1" for s in status)
+    assert vm.is_consistent()
+
+    # Test update to 1.0.2
+    results = vm.set_version("1.0.2", dry_run=False)
+    assert all(r["success"] for r in results)
+
+    assert "CurrentVersion: 1.0.2" in rel_en.read_text(encoding="utf-8")
+    assert 'version = "1.0.2"' in pyproj.read_text(encoding="utf-8")
+    assert 'APP_VERSION="1.0.2"' in dmg_sh.read_text(encoding="utf-8")
+
+def test_release_note_header_update(tmp_path):
+    rel_en = tmp_path / "ReleaseNote_en.md"
+    rel_en.write_text("CurrentVersion: 1.0.1\n\n## 1.0.1 (2026-07-22)\n- Initial release\n", encoding="utf-8")
+    
+    vm = VersionManager(root_dir=tmp_path)
+    vm.update_release_note_header(rel_en, "1.0.2")
+    content = rel_en.read_text(encoding="utf-8")
+    assert "## 1.0.2 (" in content
+
+def test_dry_run_does_not_modify(tmp_path):
+    pyproj = tmp_path / "pyproject.toml"
+    pyproj.write_text('[project]\nversion = "1.0.1"\n', encoding="utf-8")
+    
+    vm = VersionManager(root_dir=tmp_path)
+    vm.targets = [
+        vm.create_target(pyproj, "pyproject.toml", r'^version\s*=\s*"([^"]+)"', 'version = "{version}"'),
+    ]
+    
+    results = vm.set_version("1.0.2", dry_run=True)
+    assert results[0]["success"]
+    assert 'version = "1.0.1"' in pyproj.read_text(encoding="utf-8")

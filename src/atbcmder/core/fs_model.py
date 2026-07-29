@@ -1212,12 +1212,30 @@ class FileSystemModel(QAbstractTableModel):
     def set_filter(self, filter_text: str, options: QuickSearchOptions | None = None) -> None:
         new_options = options or QuickSearchOptions.from_config(self._cfg)
         if self._filter_text != filter_text or getattr(self, "_filter_options", None) != new_options:
+            active_name = self._active_entry_name()
+
             self._filter_text = filter_text
             self._filter_options = new_options
             self.beginResetModel()
             self._apply_filter(emit_reset=False)
             self._sort_entries()
+
+            new_active_row = -1
+            if active_name:
+                for i, entry in enumerate(self._entries):
+                    if entry.name == active_name:
+                        new_active_row = i
+                        break
+
             self.endResetModel()
+
+            if new_active_row >= 0:
+                self._active_row = new_active_row
+                self.cursor_restored.emit(self._active_row)
+            else:
+                self._active_row = 0 if len(self._entries) > 0 else -1
+                if self._active_row >= 0:
+                    self.cursor_restored.emit(self._active_row)
 
     def _apply_filter(self, emit_reset: bool = True) -> None:
         if not self._filter_text:
@@ -1568,7 +1586,16 @@ class FileSystemModel(QAbstractTableModel):
                 return (prefix, e.rel_dir, e.name.lower())
             return (prefix, e.pinyin_full, e.name.lower())
 
+        parent_entry = None
+        for i, e in enumerate(self._entries):
+            if e.name == "..":
+                parent_entry = self._entries.pop(i)
+                break
+
         self._entries.sort(key=key, reverse=reverse)
+
+        if parent_entry:
+            self._entries.insert(0, parent_entry)
 
     def _cell_text(self, entry: FileEntry, col: int) -> str:
         if col == COL_IDX.get("name", 0):

@@ -31,7 +31,7 @@ from .. import __version__
 from ..locale.tooltips_text import TooltipsMainWindow
 from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel, _path_match_key
 from ..core.file_ops import (
-    CopyMoveWorker, DeleteWorker, WipeWorker, make_directory, rename_file
+    CopyMoveWorker, DeleteWorker, VFSDeleteWorker, WipeWorker, make_directory, rename_file
 )
 from ..core.commands import CommandRegistry
 from ..core.cmd_registry import get_registry
@@ -2924,28 +2924,51 @@ class MainWindow(QMainWindow):
         if not sources:
             return
 
-        if self._cfg.get("operations", "confirm_delete", default=True):
-            msg = QMessageBox(self)
-            msg.setWindowTitle(tr("Confirm Delete"))
-            msg.setText(tr("Are you sure you want to delete %d item(s)?") % len(sources))
-            msg.setIcon(QMessageBox.Icon.Question)
-            msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
-            msg.setDefaultButton(QMessageBox.StandardButton.No)
-            for btn in msg.buttons():
-                btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-            if msg.exec() != QMessageBox.StandardButton.Yes:
-                return
+        local_paths = [p for p in sources if not p.startswith("vfs://")]
+        vfs_paths = [p for p in sources if p.startswith("vfs://")]
 
-        self._op_dialog = FileOpProgressDialog(tr("Delete Progress"), self)
-        self._op_worker = DeleteWorker(sources, use_trash=self._cfg.get("operations", "use_trash", default=True))
+        if local_paths:
+            if self._cfg.get("operations", "confirm_delete", default=True):
+                msg = QMessageBox(self)
+                msg.setWindowTitle(tr("Confirm Delete"))
+                msg.setText(tr("Are you sure you want to delete %d item(s)?") % len(local_paths))
+                msg.setIcon(QMessageBox.Icon.Question)
+                msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+                msg.setDefaultButton(QMessageBox.StandardButton.No)
+                for btn in msg.buttons():
+                    btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+                if msg.exec() != QMessageBox.StandardButton.Yes:
+                    return
 
-        self._op_worker.progress.connect(self._op_dialog.update_progress)
-        self._op_worker.finished.connect(self._on_operation_finished)
-        self._op_worker.trash_unavailable.connect(self._on_trash_unavailable)
-        self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
+            self._op_dialog = FileOpProgressDialog(tr("Delete Progress"), self)
+            self._op_worker = DeleteWorker(local_paths, use_trash=self._cfg.get("operations", "use_trash", default=True))
 
-        self._op_worker.start()
-        self._op_dialog.exec()
+            self._op_worker.progress.connect(self._op_dialog.update_progress)
+            self._op_worker.finished.connect(self._on_operation_finished)
+            self._op_worker.trash_unavailable.connect(self._on_trash_unavailable)
+            self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
+
+            self._op_worker.start()
+            self._op_dialog.exec()
+
+        if vfs_paths:
+            msg = tr("Are you sure you want to PERMANENTLY delete the selected files from the network share?\n(Network files cannot be sent to the Trash)")
+            reply = QMessageBox.warning(
+                self, tr("Confirm Network Delete"), msg,
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No
+            )
+            if reply == QMessageBox.StandardButton.Yes:
+                self._op_dialog = FileOpProgressDialog(tr("Delete Network Files"), self)
+                self._op_worker = VFSDeleteWorker(vfs_paths)
+
+                self._op_worker.progress.connect(self._op_dialog.update_progress)
+                self._op_worker.finished.connect(self._on_operation_finished)
+                self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
+
+                self._op_worker.start()
+                self._op_dialog.exec()
+
 
     def _on_operation_finished(self, success: bool, message: str) -> None:
         worker = self.sender()

@@ -16,6 +16,8 @@ from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
+from atbcmder.vfs.session_cache import VFSSessionCache
+from atbcmder.vfs.base_network import parse_vfs_url
 
 
 class FileOpResult:
@@ -957,3 +959,88 @@ def _format_size(size: int) -> str:
         if size < 1024:
             return f"{size:.1f} {unit}"
     return f"{size:.1f} EB"
+
+
+class VFSDeleteWorker(QThread):
+    """Background worker for VFS (network share) delete operations."""
+
+    progress = Signal(str, int, int)
+    finished = Signal(bool, str)
+
+    def __init__(self, paths: list[str]) -> None:
+        super().__init__()
+        self._paths = paths
+        self._cancelled = False
+
+    def cancel(self) -> None:
+        self._cancelled = True
+
+    def _recursive_delete(self, driver, path: str) -> None:
+        if self._cancelled:
+            return
+        stat = driver.stat(path)
+        if not stat:
+            return
+
+        if stat.is_dir:
+            children = driver.listdir_attr(path)
+            for child in children:
+                if child.name in ('.', '..'):
+                    continue
+                child_path = f"{path.rstrip('/')}/{child.name}"
+                self._recursive_delete(driver, child_path)
+            if not self._cancelled:
+                driver.rmdir(path)
+                log_operation(
+                    f"Remove remote directory {path}",
+                    [LogCategory.DELETE, LogCategory.DIRECTORY_OPERATIONS],
+                    LogStatus.SUCCESS,
+                )
+        else:
+            driver.remove(path)
+            log_operation(
+                f"Delete remote file {path}",
+                [LogCategory.DELETE],
+                LogStatus.SUCCESS,
+            )
+
+    def run(self) -> None:
+        total = len(self._paths)
+        errors: list[str] = []
+
+        for i, path in enumerate(self._paths):
+            if self._cancelled:
+                self.finished.emit(False, "Cancelled")
+                return
+
+            name = os.path.basename(path.rstrip('/'))
+            self.progress.emit(name, i, total)
+
+            url_obj = parse_vfs_url(path)
+            if not url_obj:
+                errors.append(f"Invalid path: {path}")
+                log_operation(f"Delete remote path invalid: {path}", [LogCategory.DELETE], LogStatus.ERROR)
+                continue
+
+            driver = VFSSessionCache.get_or_connect(path)
+
+            if not driver:
+                errors.append(f"Could not connect to {path}")
+                log_operation(f"Delete remote path error connecting: {path}", [LogCategory.DELETE], LogStatus.ERROR)
+                continue
+
+            try:
+                self._recursive_delete(driver, url_obj.path)
+            except Exception as e:
+                errors.append(f"Failed to delete {url_obj.path}: {e}")
+                log_operation(f"Delete remote path failed {url_obj.path}: {e}", [LogCategory.DELETE], LogStatus.ERROR)
+
+        if self._cancelled:
+            self.finished.emit(False, "Cancelled")
+            return
+
+        if errors:
+            self.finished.emit(False, "\n".join(errors))
+        else:
+            self.finished.emit(True, f"Deleted {total} item(s)")
+

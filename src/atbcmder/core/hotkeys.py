@@ -99,6 +99,7 @@ class HotkeyManager:
         # 2. Apply user overrides from standalone XML
         self.load_user_hotkeys()
 
+
     def load_user_hotkeys(self) -> None:
         path = hotkey_config_path()
         if not path.exists():

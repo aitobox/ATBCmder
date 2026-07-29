@@ -488,6 +488,11 @@ class Config:
             except Exception:
                 pass
 
+            # Migration: purge legacy hotkeys block from atbcmder.xml
+            if "hotkeys" in self._data:
+                del self._data["hotkeys"]
+                self.save()
+
             # Migration: bookmarks -> hotlist
             if "bookmarks" in self._data and isinstance(self._data["bookmarks"], list):
                 old_bookmarks = self._data["bookmarks"]

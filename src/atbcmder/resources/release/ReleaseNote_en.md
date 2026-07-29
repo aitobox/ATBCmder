@@ -5,11 +5,11 @@ Release Note:
 
 ## 1.1.0 (2026-07-29)
 
-- Update version to 1.1.0
-
-## 1.0.2 (2026-07-29)
-
-- Update version to 1.0.2
+- Fix release note entry order to ensure reverse chronological sorting below Release Note header
+- Fix version manager script to support System/LastVersion XML node in default_config.xml
+- Hotkeys: add Meta+Tab and Meta+Shift+Tab default shortcuts for tab navigation
+- Favorite Tabs: add auto-migration and cleanup for legacy favorite tabs from main config
+- File Viewer: optimize large file loading performance and memory usage
 
 ## 1.0.1 (2026-07-22)
 

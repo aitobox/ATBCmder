@@ -2,6 +2,7 @@
 Favorite Tabs configuration management singleton.
 Stores and retrieves favorite tabs settings from atbfavtab.xml.
 """
+import logging
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
@@ -34,8 +35,8 @@ class FavTabConfig:
                 if isinstance(saved, dict):
                     coerced = coerce_types(saved, self._data)
                     self._data.update(coerced)
-            except Exception:
-                pass
+            except Exception as e:
+                logging.warning("Failed to load favorite tabs config from %s: %s", path, e)
 
         # JSON migration logic moved from config.py
         tabs_dir = config_directory() / "tabs"
@@ -59,8 +60,8 @@ class FavTabConfig:
                             }
                             self._data["sets"].append(new_set)
                             migrated = True
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        logging.warning("Failed to migrate tab file %s: %s", json_file, e)
             if migrated:
                 self.save()
 

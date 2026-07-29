@@ -1,4 +1,5 @@
 import json
+import logging
 from pathlib import Path
 
 import pytest
@@ -8,16 +9,15 @@ from atbcmder.core.fav_tab_config import FavTabConfig
 
 
 @pytest.fixture(autouse=True)
-def mock_config_path(tmp_path: Path):
-    orig_dir = config_mod._CONFIG_DIR
-    config_mod._CONFIG_DIR = tmp_path
+def mock_config_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("ATBCMDER_CONFIG_PATH", str(tmp_path))
+    monkeypatch.setattr(config_mod, "_CONFIG_DIR", config_mod.resolve_config_directory())
 
     # Reset singletons
     FavTabConfig._instance = None
 
     yield
 
-    config_mod._CONFIG_DIR = orig_dir
     FavTabConfig._instance = None
 
 
@@ -66,3 +66,29 @@ def test_fav_tab_config_json_migration(tmp_path: Path):
     assert sets[0]["left_tabs"] == [{"path": "/home/user/code", "lock_mode": "normal"}]
     assert sets[0]["right_tabs"] == []
     assert (tmp_path / "atbfavtab.xml").exists()
+
+
+def test_fav_tab_config_corrupted_xml_logging(tmp_path: Path, caplog: pytest.LogCaptureFixture):
+    xml_file = tmp_path / "atbfavtab.xml"
+    xml_file.write_text("<invalid xml>", encoding="utf-8")
+
+    FavTabConfig._instance = None
+    with caplog.at_level(logging.WARNING):
+        cfg = FavTabConfig()
+
+    assert cfg.get_sets() == []
+    assert "Failed to load favorite tabs config from" in caplog.text
+
+
+def test_fav_tab_config_corrupted_json_migration_logging(tmp_path: Path, caplog: pytest.LogCaptureFixture):
+    tabs_dir = tmp_path / "tabs"
+    tabs_dir.mkdir(parents=True, exist_ok=True)
+    bad_json = tabs_dir / "BadSet.json"
+    bad_json.write_text("not json content", encoding="utf-8")
+
+    FavTabConfig._instance = None
+    with caplog.at_level(logging.WARNING):
+        cfg = FavTabConfig()
+
+    assert cfg.get_sets() == []
+    assert "Failed to migrate tab file" in caplog.text

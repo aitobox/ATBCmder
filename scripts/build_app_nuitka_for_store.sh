@@ -142,19 +142,6 @@ cat <<EOF > "$ENTITLEMENTS_FILE"
     <key>com.apple.security.network.client</key>
     <true/>
 
-    <!-- 允许读写用户的“下载”文件夹 -->
-    <key>com.apple.security.files.downloads.read-write</key>
-    <true/>
-    <!-- 允许读写用户的“图片”文件夹 -->
-    <key>com.apple.security.assets.pictures.read-write</key>
-    <true/>
-    <!-- 允许读写用户的“音乐”文件夹 -->
-    <key>com.apple.security.assets.music.read-write</key>
-    <true/>
-    <!-- 允许读写用户的“影片”文件夹 -->
-    <key>com.apple.security.assets.movies.read-write</key>
-    <true/>
-
     <!-- TestFlight 强制要求的应用标识符 -->
     <key>com.apple.application-identifier</key>
     <string>${TEAM_ID}.${BUNDLE_ID}</string>

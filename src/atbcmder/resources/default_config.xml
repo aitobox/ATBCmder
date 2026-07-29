@@ -44,7 +44,7 @@
       <Item Value="permissions"/>
     </columns_right>
     <column_widths_left>
-      <name Value="941"/>
+      <name Value="237"/>
       <ext Value="60"/>
       <size Value="90"/>
       <modified Value="140"/>
@@ -60,7 +60,7 @@
       <permissions Value="115"/>
       <owner Value="217"/>
     </column_widths_right>
-    <auto_fit_mode Value="fixed"/>
+    <auto_fit_mode Value="max"/>
     <auto_fit_padding Value="3.0"/>
     <sort_case_sensitive Value="false"/>
     <sort_natural Value="false"/>
@@ -638,6 +638,6 @@
     <icon_size Value="24"/>
     <flat_buttons Value="true"/>
     <show_captions Value="false"/>
-    <use_classic_splitter Value="true"/>
+    <use_classic_splitter Value="false"/>
   </Item>
 </CONFIG>

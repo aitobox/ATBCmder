@@ -462,6 +462,15 @@ def coerce_types(parsed: Any, default: Any) -> Any:
         return parsed
 
 
+class Singleton(type):
+    """Metaclass for singleton classes."""
+
+    def __call__(cls, *args: Any, **kwargs: Any) -> Any:
+        if getattr(cls, "_instance", None) is None:
+            cls._instance = super().__call__(*args, **kwargs)
+        return cls._instance
+
+
 class Config:
     """Application configuration singleton."""
 

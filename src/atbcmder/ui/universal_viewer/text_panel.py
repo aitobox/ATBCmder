@@ -12,9 +12,10 @@ into 10MB pages and providing a slider/navigation bar.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import chardet
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QPlainTextEdit, QSlider, QPushButton, QLabel, QWidget
@@ -22,6 +23,62 @@ from PySide6.QtWidgets import (
 
 from .base_panel import BaseViewerPanel
 from atbcmder.ui.highlighter import CodeHighlighter
+
+class FileLoaderWorker(QThread):
+    chunk_ready = Signal(str)
+    error = Signal(str)
+    encoding_detected = Signal(str)
+    hex_mode_detected = Signal(bool)
+
+    def __init__(self, filepath: str, offset: int, size: int, encoding: str | None = None, hex_mode: bool = False, parent=None):
+        super().__init__(parent)
+        self.filepath = filepath
+        self.offset = offset
+        self.size = size
+        self.encoding = encoding
+        self.hex_mode = hex_mode
+        self._cancelled = False
+
+    def cancel(self):
+        self._cancelled = True
+
+    def run(self):
+        try:
+            with open(self.filepath, "rb") as fh:
+                fh.seek(self.offset)
+                raw = fh.read(self.size)
+            
+            if self._cancelled: return
+
+            if b'\x00' in raw:
+                self.hex_mode = True
+                self.hex_mode_detected.emit(True)
+
+            if self.hex_mode:
+                content = _build_hex_dump(raw, start_offset=self.offset)
+            else:
+                if self.encoding is None:
+                    sample = raw[:65536]
+                    try:
+                        import chardet
+                        detected = chardet.detect(sample)
+                        self.encoding = detected.get("encoding") or "utf-8"
+                    except Exception:
+                        self.encoding = "utf-8"
+                    self.encoding_detected.emit(self.encoding)
+                
+                if self._cancelled: return
+                content = raw.decode(self.encoding, errors="replace")
+                
+                if len(content) > 10000 and content.find('\n') == -1:
+                    content = '\n'.join(content[i:i+500] for i in range(0, len(content), 500))
+
+            if self._cancelled: return
+            self.chunk_ready.emit(content)
+        except Exception as e:
+            if not self._cancelled:
+                self.error.emit(str(e))
+
 
 # Files larger than this limit are chunked/streamed.
 # 1MB is a safe limit to prevent QPlainTextEdit from freezing on massive blocks.
@@ -39,6 +96,8 @@ class TextPanel(BaseViewerPanel):
         self._file_size: int = 0
         self._current_offset: int = 0
         self._hex_mode: bool = False
+        self._detected_encoding = None
+        self._active_worker = None
 
         self.layout = QVBoxLayout(self)
         self.layout.setContentsMargins(0, 0, 0, 0)
@@ -57,6 +116,11 @@ class TextPanel(BaseViewerPanel):
         self.highlighter = CodeHighlighter(self.text_edit.document())
 
         self.layout.addWidget(self.text_edit)
+
+        self.overlay_label = QLabel(self.text_edit)
+        self.overlay_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.overlay_label.setStyleSheet("background-color: rgba(0, 0, 0, 128); color: white; font-weight: bold;")
+        self.overlay_label.hide()
 
         # Pagination/Chunking Navigation Bar
         self.nav_widget = QWidget(self)
@@ -89,9 +153,16 @@ class TextPanel(BaseViewerPanel):
 
     def load(self, filepath: str, hex_mode: bool = False) -> None:  # type: ignore[override]
         """Load *filepath* and display its content."""
+        self._is_loaded = True
         self._filepath = filepath
         self._hex_mode = hex_mode
         self._current_offset = 0
+
+        ext = Path(filepath).suffix.lower()
+        if ext in {'.log', '.txt', '.csv', '.tsv', '.out', '.err', '.trace', '.syslog', '.access', '.combined'}:
+            self.highlighter.setDocument(None)
+        else:
+            self.highlighter.setDocument(self.text_edit.document())
 
         try:
             self._file_size = os.path.getsize(filepath)
@@ -112,10 +183,19 @@ class TextPanel(BaseViewerPanel):
         self._load_current_chunk()
 
     def cleanup(self) -> None:
+        if self._active_worker:
+            self._active_worker.cancel()
+            self._active_worker.wait()
+            self._active_worker = None
+        self._detected_encoding = None
         self.text_edit.clear()
         self._filepath = ""
         self._file_size = 0
         self._current_offset = 0
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.overlay_label.resize(self.text_edit.size())
 
     # ------------------------------------------------------------------
     # Chunking / Streaming Logic
@@ -157,34 +237,49 @@ class TextPanel(BaseViewerPanel):
         if self._hex_mode:
             offset = offset - (offset % 16)
 
-        try:
-            with open(self._filepath, "rb") as fh:
-                fh.seek(offset)
-                raw = fh.read(MAX_TEXT_SIZE)
-        except OSError as exc:
-            self.text_edit.setPlainText(f"[Error reading chunk: {exc}]")
-            return
+        if self._active_worker:
+            self._active_worker.cancel()
+            self._active_worker.wait()
+            self._active_worker = None
 
-        # Auto-detect binary data to prevent massive single-line freezes in text layout
-        # and disable the syntax highlighter which chokes on binary data.
-        if b'\x00' in raw:
+        mb_total = self._file_size / (1024 * 1024) if self._file_size else 0
+        self.overlay_label.setText(f"⏳ Loading... ({mb_total:.1f} MB)")
+        
+        # Center the label manually
+        self.overlay_label.resize(self.text_edit.size())
+        self.overlay_label.show()
+
+        self._active_worker = FileLoaderWorker(
+            filepath=self._filepath,
+            offset=offset,
+            size=MAX_TEXT_SIZE,
+            encoding=self._detected_encoding,
+            hex_mode=self._hex_mode,
+            parent=self
+        )
+        self._active_worker.chunk_ready.connect(self._on_chunk_ready)
+        self._active_worker.error.connect(self._on_error)
+        self._active_worker.encoding_detected.connect(self._on_encoding_detected)
+        self._active_worker.hex_mode_detected.connect(self._on_hex_mode_detected)
+        self._active_worker.start()
+
+    def _on_hex_mode_detected(self, detected: bool):
+        if detected:
             self._hex_mode = True
-            if self.highlighter:
-                self.highlighter.setDocument(None)
 
-        if self._hex_mode:
-            content = _build_hex_dump(raw, start_offset=offset)
-        else:
-            content = _decode_bytes(raw)
-            # Break up incredibly long lines that crash Qt's text engine
-            if len(content) > 10000 and content.find('\n') == -1:
-                content = '\n'.join(content[i:i+500] for i in range(0, len(content), 500))
-            
+    def _on_encoding_detected(self, encoding: str):
+        self._detected_encoding = encoding
+
+    def _on_chunk_ready(self, content: str):
+        self.overlay_label.hide()
         if self._file_size > MAX_TEXT_SIZE:
-            header = f"--- [CHUNK PREVIEW: {offset} - {offset + len(raw)} bytes] ---\n\n"
+            header = f"--- [CHUNK PREVIEW: {self._current_offset} bytes] ---\n\n"
             content = header + content
-
         self.text_edit.setPlainText(content)
+
+    def _on_error(self, error_msg: str):
+        self.overlay_label.hide()
+        self.text_edit.setPlainText(f"[Error reading file: {error_msg}]")
 
 
 # ---------------------------------------------------------------------------

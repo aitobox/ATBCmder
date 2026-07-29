@@ -226,6 +226,7 @@ class MediaPanel(BaseViewerPanel):
         self.player.playbackStateChanged.connect(self._state_changed)
 
     def load(self, filepath: str) -> None:
+        self._is_loaded = True
         ext = os.path.splitext(filepath)[1].lower()
         if ext in self.AUDIO_EXTENSIONS:
             self.display_stack.setCurrentWidget(self.audio_widget)

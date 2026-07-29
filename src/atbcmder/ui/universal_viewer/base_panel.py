@@ -23,6 +23,15 @@ class BaseViewerPanel(QWidget):
     #: Third-party PyPI packages required by this panel (for diagnostics/install hints).
     REQUIRED_PACKAGES: list[str] = []
 
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._is_loaded: bool = False
+
+    @property
+    def is_loaded(self) -> bool:
+        """Return True if this panel has loaded its content."""
+        return self._is_loaded
+
     def load(self, filepath: str) -> None:
         """Load and display the file at *filepath*.
 

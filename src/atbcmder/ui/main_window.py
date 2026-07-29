@@ -60,7 +60,6 @@ from .semantic_help_dialog import SemanticHelpDialog
 from .middle_toolbar import MiddleToolBarWidget
 from .utils import get_action_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, WhatsNewDialog
-from .viewer import ViewerDialog
 from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
 from .editor import EditorDialog
@@ -2028,12 +2027,6 @@ class MainWindow(QMainWindow):
             self.cmd_View()
             return
             
-        ext = Path(filepath).suffix.lower()
-        if ext in {".txt", ".csv", ".json", ".xml", ".ini", ".log"} or not ext:
-            from atbcmder.ui.viewer import ViewerDialog
-            self._show_viewer(ViewerDialog(filepath, self))
-            return
-
         from atbcmder.ui.universal_viewer import UniversalViewerDialog
         self._show_viewer(UniversalViewerDialog(filepath, self))
 
@@ -2445,12 +2438,6 @@ class MainWindow(QMainWindow):
             if is_image_file(entry.path):
                 image_list, current_idx = self._build_image_list(entry.path)
                 self._show_viewer(ImageViewerDialog(entry.path, image_list, current_idx, self))
-                return
-
-            ext = Path(entry.path).suffix.lower()
-            if ext in {".txt", ".csv", ".json", ".xml", ".ini", ".log"} or not ext:
-                from atbcmder.ui.viewer import ViewerDialog
-                self._show_viewer(ViewerDialog(entry.path, self))
                 return
 
             self._show_viewer(UniversalViewerDialog(entry.path, self))
@@ -3974,7 +3961,7 @@ originally written in Pascal (Lazarus/FPC).</p>
         """View the application log file in the internal viewer."""
         log_path = self._log_file_path()
         if log_path.exists():
-            dlg = ViewerDialog(str(log_path), self)
+            dlg = UniversalViewerDialog(str(log_path), self)
             dlg.show()
         else:
             QMessageBox.information(self, tr("Log File"), tr("Log file does not exist yet."))

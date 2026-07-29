@@ -85,54 +85,63 @@ class TestTextPanelConstruction:
 # ===========================================================================
 
 class TestTextPanelLoad:
-    def test_load_simple_text(self, qapp, tmp_path):
+    def test_load_simple_text(self, qtbot, tmp_path):
         """Basic smoke test — from the task brief."""
         test_file = tmp_path / "test.txt"
         test_file.write_text("hello world", encoding="utf-8")
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(test_file))
-        assert "hello world" in panel.text_edit.toPlainText()
+        qtbot.waitUntil(lambda: "hello world" in panel.text_edit.toPlainText(), timeout=2000)
 
-    def test_load_utf8_file(self, qapp, tmp_path):
+    def test_load_utf8_file(self, qtbot, tmp_path):
         content = "日本語テキスト\nLine 2"
         f = tmp_path / "utf8.txt"
         f.write_text(content, encoding="utf-8")
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(f))
-        assert "Line 2" in panel.text_edit.toPlainText()
+        qtbot.waitUntil(lambda: "Line 2" in panel.text_edit.toPlainText(), timeout=2000)
 
-    def test_load_empty_file(self, qapp, tmp_path):
+    def test_load_empty_file(self, qtbot, tmp_path):
         f = tmp_path / "empty.txt"
         f.write_bytes(b"")
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(f))
+        # Worker emits empty chunk_ready
+        qtbot.waitUntil(lambda: panel.overlay_label.isHidden(), timeout=2000)
         assert panel.text_edit.toPlainText() == ""
+        panel.cleanup()
 
-    def test_load_nonexistent_file_shows_error(self, qapp, tmp_path):
+    def test_load_nonexistent_file_shows_error(self, qtbot, tmp_path):
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(tmp_path / "does_not_exist.txt"))
-        text = panel.text_edit.toPlainText()
-        assert "Error" in text or "error" in text.lower()
+        qtbot.waitUntil(lambda: "error" in panel.text_edit.toPlainText().lower(), timeout=2000)
 
-    def test_load_replaces_previous_content(self, qapp, tmp_path):
+    def test_load_replaces_previous_content(self, qtbot, tmp_path):
         f1 = tmp_path / "first.txt"
         f2 = tmp_path / "second.txt"
         f1.write_text("first content", encoding="utf-8")
         f2.write_text("second content", encoding="utf-8")
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(f1))
+        qtbot.waitUntil(lambda: "first content" in panel.text_edit.toPlainText(), timeout=2000)
         panel.load(str(f2))
-        assert "second content" in panel.text_edit.toPlainText()
+        qtbot.waitUntil(lambda: "second content" in panel.text_edit.toPlainText(), timeout=2000)
         assert "first content" not in panel.text_edit.toPlainText()
+        panel.cleanup()
 
-    def test_load_large_file_shows_truncation_notice(self, qapp, tmp_path):
+    def test_load_large_file_shows_truncation_notice(self, qtbot, tmp_path):
         big = tmp_path / "big.bin"
         # Write slightly more than MAX_TEXT_SIZE bytes.
         big.write_bytes(b"x" * (MAX_TEXT_SIZE + 1))
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(big))
-        text = panel.text_edit.toPlainText()
-        assert "chunk preview" in text.lower()
+        qtbot.waitUntil(lambda: "chunk preview" in panel.text_edit.toPlainText().lower(), timeout=2000)
 
 
 # ===========================================================================
@@ -140,39 +149,42 @@ class TestTextPanelLoad:
 # ===========================================================================
 
 class TestTextPanelHexMode:
-    def test_hex_mode_shows_offset(self, qapp, tmp_path):
+    def test_hex_mode_shows_offset(self, qtbot, tmp_path):
         f = tmp_path / "data.bin"
         f.write_bytes(b"\x00\x01\x02\x03" * 4)
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(f), hex_mode=True)
-        text = panel.text_edit.toPlainText()
-        # First line should start with the hex offset "00000000"
-        assert text.startswith("00000000")
+        qtbot.waitUntil(lambda: panel.text_edit.toPlainText().startswith("00000000"), timeout=2000)
+        panel.cleanup()
 
-    def test_hex_mode_shows_ascii_column(self, qapp, tmp_path):
+    def test_hex_mode_shows_ascii_column(self, qtbot, tmp_path):
         f = tmp_path / "ascii.bin"
         f.write_bytes(b"hello")
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(f), hex_mode=True)
-        text = panel.text_edit.toPlainText()
-        # ASCII representation column should contain the printable chars
-        assert "hello" in text
+        qtbot.waitUntil(lambda: "hello" in panel.text_edit.toPlainText(), timeout=2000)
+        panel.cleanup()
 
-    def test_hex_mode_non_printable_replaced_by_dot(self, qapp, tmp_path):
+    def test_hex_mode_non_printable_replaced_by_dot(self, qtbot, tmp_path):
         f = tmp_path / "nonprint.bin"
         f.write_bytes(b"\x00\x01\x02")
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(f), hex_mode=True)
-        text = panel.text_edit.toPlainText()
-        # Non-printable bytes should appear as dots in the ASCII column
-        assert "..." in text
+        qtbot.waitUntil(lambda: "..." in panel.text_edit.toPlainText(), timeout=2000)
+        panel.cleanup()
 
-    def test_hex_mode_empty_file(self, qapp, tmp_path):
+    def test_hex_mode_empty_file(self, qtbot, tmp_path):
         f = tmp_path / "empty.bin"
         f.write_bytes(b"")
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(f), hex_mode=True)
+        qtbot.waitUntil(lambda: panel.overlay_label.isHidden(), timeout=2000)
         assert panel.text_edit.toPlainText() == ""
+        panel.cleanup()
 
 
 # ===========================================================================
@@ -180,14 +192,16 @@ class TestTextPanelHexMode:
 # ===========================================================================
 
 class TestTextPanelCleanup:
-    def test_cleanup_clears_text_edit(self, qapp, tmp_path):
+    def test_cleanup_clears_text_edit(self, qtbot, tmp_path):
         f = tmp_path / "file.txt"
         f.write_text("some content", encoding="utf-8")
         panel = TextPanel()
+        qtbot.addWidget(panel)
         panel.load(str(f))
-        assert panel.text_edit.toPlainText() != ""
+        qtbot.waitUntil(lambda: panel.text_edit.toPlainText() != "", timeout=2000)
         panel.cleanup()
         assert panel.text_edit.toPlainText() == ""
+        panel.cleanup()
 
 
 # ===========================================================================

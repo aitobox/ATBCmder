@@ -17,6 +17,7 @@ class DataPanel(BaseViewerPanel):
         self.layout.addWidget(self.tree)
 
     def load(self, filepath: str) -> None:
+        self._is_loaded = True
         with open(filepath, "r", encoding="utf-8") as f:
             data = json.load(f)
         

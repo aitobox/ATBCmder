@@ -53,13 +53,18 @@ class UniversalViewerDialog(QMainWindow):
         panel = self._detect_panel(ext)
         self.stack.addWidget(panel)
         self.stack.setCurrentWidget(panel)
-        try:
-            panel.load(self.filepath)
-        except Exception:
-            fallback = TextPanel(self)
-            self.stack.addWidget(fallback)
-            self.stack.setCurrentWidget(fallback)
-            fallback.load(self.filepath)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        panel = self.stack.currentWidget()
+        if isinstance(panel, BaseViewerPanel) and not panel.is_loaded:
+            try:
+                panel.load(self.filepath)
+            except Exception:
+                fallback = TextPanel(self)
+                self.stack.addWidget(fallback)
+                self.stack.setCurrentWidget(fallback)
+                fallback.load(self.filepath)
 
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
         if ext in PdfPanel.SUPPORTED_EXTENSIONS:

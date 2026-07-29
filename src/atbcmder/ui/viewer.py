@@ -1,7 +1,10 @@
 """
+WARNING: This file is DEPRECATED. Use UniversalViewerDialog instead.
+
 Read-only text file viewer — non-modal, multiple instances allowed.
 """
 from __future__ import annotations
+import warnings
 
 import os
 from PySide6.QtCore import Qt
@@ -18,6 +21,7 @@ class ViewerDialog(QMainWindow):
     """Non-modal text viewer window (used for log files and similar plain text)."""
 
     def __init__(self, filepath: str, parent=None) -> None:
+        warnings.warn("ViewerDialog is deprecated, use UniversalViewerDialog", DeprecationWarning, stacklevel=2)
         super().__init__(parent, Qt.WindowType.Window)
         self.filepath = filepath
         self.setWindowTitle(tr("View - %s") % os.path.basename(filepath))

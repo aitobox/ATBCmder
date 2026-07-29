@@ -297,6 +297,7 @@ class PdfPanel(BaseViewerPanel):
         return super().eventFilter(obj, event)
 
     def load(self, filepath: str) -> None:
+        self._is_loaded = True
         if not QTPDF_AVAILABLE or not self.doc:
             return
         

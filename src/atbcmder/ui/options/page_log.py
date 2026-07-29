@@ -23,7 +23,7 @@ from atbcmder.core.config import Config
 from atbcmder.core.i18n import tr
 from atbcmder.core.operation_log import actual_log_path
 from atbcmder.ui.options.base_page import BaseOptionsPage
-from atbcmder.ui.viewer import ViewerDialog
+from atbcmder.ui.universal_viewer import UniversalViewerDialog
 
 
 class LogPage(BaseOptionsPage):
@@ -225,7 +225,7 @@ class LogPage(BaseOptionsPage):
     def _view_log_file(self) -> None:
         path = actual_log_path(config=Config())
         if path.exists():
-            dlg = ViewerDialog(str(path), self)
+            dlg = UniversalViewerDialog(str(path), self)
             dlg.show()
         else:
             QMessageBox.information(

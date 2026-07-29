@@ -14,6 +14,7 @@ class DocumentPanel(BaseViewerPanel):
         self.layout.addWidget(self.browser)
 
     def load(self, filepath: str) -> None:
+        self._is_loaded = True
         import docx
         doc = docx.Document(filepath)
         html = "<html><body>"

@@ -47,6 +47,39 @@ def _initialize_configuration() -> Config:
     return cfg
 
 
+def _initialize_favtab_config() -> None:
+    from .core.config import config_directory, Config
+    from .core.fav_tab_config import FavTabConfig
+    import importlib.resources
+    import shutil
+
+    favtab_file = config_directory() / "atbfavtab.xml"
+    if not favtab_file.exists():
+        cfg = Config()
+        old_sets = cfg.get("favorite_tabs", "sets", default=[])
+        old_last = cfg.get("favorite_tabs", "last_loaded", default="")
+
+        if old_sets:
+            # Migration
+            fav_cfg = FavTabConfig()
+            fav_cfg.set_sets(old_sets)
+            fav_cfg.set_last_loaded(old_last)
+            fav_cfg.save()
+            # Clear old data
+            cfg.set("favorite_tabs", "sets", [])
+            cfg.set("favorite_tabs", "last_loaded", "")
+            cfg.save()
+        else:
+            # New install
+            try:
+                ref = importlib.resources.files("atbcmder.resources").joinpath("default_favtab.xml")
+                with importlib.resources.as_file(ref) as path:
+                    if path.exists():
+                        shutil.copy2(path, favtab_file)
+            except Exception as e:
+                print(f"Failed to copy default favtab config: {e}")
+
+
 def main() -> None:
     app = QApplication(sys.argv)
 
@@ -61,6 +94,7 @@ def main() -> None:
         app.setAttribute(Qt.ApplicationAttribute.AA_DontUseNativeMenuBar, False)
 
     cfg = _initialize_configuration()
+    _initialize_favtab_config()
 
     from .core.theme_manager import ThemeManager
     theme = cfg.get("ui", "theme", default="classic")

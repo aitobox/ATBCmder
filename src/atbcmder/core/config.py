@@ -293,10 +293,6 @@ _DEFAULTS: dict[str, Any] = {
         "position": "top",
         "action_on_double_click": "favorite_tabs",
     },
-    "favorite_tabs": {
-        "last_loaded": "",
-        "sets": [],
-    },
     "flat_view": {
         "exclude_dirs": [],
         "soft_cap": 50000,
@@ -526,31 +522,6 @@ class Config:
                     view_data["auto_fit_mode"] = "fixed"
                 del view_data["auto_fit_columns"]
                 self.save()
-
-            # Migration: JSON favorite tabs -> XML config
-            tabs_dir = _CONFIG_DIR / "tabs"
-            if tabs_dir.exists() and "favorite_tabs" in self._data:
-                existing_sets = {s.get("name") for s in self._data["favorite_tabs"].get("sets", [])}
-                migrated = False
-                for json_file in sorted(tabs_dir.glob("*.json")):
-                    if json_file.stem not in existing_sets:
-                        try:
-                            import json
-                            with open(json_file, "r", encoding="utf-8") as f:
-                                data = json.load(f)
-                            if "tabs" in data:
-                                # Older implementation only saved active panel tabs, assume left panel for migration
-                                new_set = {
-                                    "name": json_file.stem,
-                                    "left_tabs": data["tabs"],
-                                    "right_tabs": []
-                                }
-                                self._data["favorite_tabs"]["sets"].append(new_set)
-                                migrated = True
-                        except Exception:
-                            pass
-                if migrated:
-                    self.save()
 
     def load(self) -> None:
         """Load config from disk (alias for _load)."""

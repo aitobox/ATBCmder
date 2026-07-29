@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-  <!-- ATBCmder 1.0.0 exported 2026-07-17T21:28:32 -->
 <CONFIG>
-  <window>
+  <Item Key="window">
     <width Value="1920"/>
     <height Value="1022"/>
     <x Value="-1"/>
     <y Value="-1"/>
     <maximized Value="true"/>
     <splitter_ratio Value="0.5"/>
-  </window>
-  <auto_refresh>
+    <panel_ratio Value="0.5"/>
+  </Item>
+  <Item Key="auto_refresh">
     <watch_file_name_change Value="true"/>
     <watch_attributes_change Value="true"/>
     <watch_only_foreground Value="false"/>
     <watch_exclude_dirs Value="false"/>
     <exclude_dirs_list Value=""/>
     <attr_poll_interval Value="1"/>
-  </auto_refresh>
-  <panels>
-    <left_path Value="/System/Volumes/Data/Users/"/>
-    <right_path Value="/System/Volumes/Data/Users/"/>
+  </Item>
+  <Item Key="panels">
+    <left_path Value="/Volumes"/>
+    <right_path Value="/Volumes"/>
     <left_tabs/>
     <right_tabs/>
     <active_panel Value="left"/>
-  </panels>
-  <view>
+  </Item>
+  <Item Key="view">
     <show_hidden Value="false"/>
     <sort_column Value="name"/>
     <sort_reverse Value="false"/>
@@ -44,21 +44,21 @@
       <Item Value="permissions"/>
     </columns_right>
     <column_widths_left>
-      <name Value="506"/>
+      <name Value="941"/>
       <ext Value="60"/>
       <size Value="90"/>
       <modified Value="140"/>
       <permissions Value="100"/>
-      <owner Value="296"/>
+      <owner Value="314"/>
       <path Value="200"/>
     </column_widths_left>
     <column_widths_right>
-      <name Value="940"/>
-      <ext Value="60"/>
-      <size Value="90"/>
-      <modified Value="140"/>
-      <permissions Value="100"/>
-      <owner Value="100"/>
+      <name Value="270"/>
+      <ext Value="89"/>
+      <size Value="87"/>
+      <modified Value="163"/>
+      <permissions Value="115"/>
+      <owner Value="217"/>
     </column_widths_right>
     <auto_fit_mode Value="fixed"/>
     <auto_fit_padding Value="3.0"/>
@@ -70,8 +70,8 @@
     <updated_files_position Value="no_change"/>
     <datetime_format_long Value="%Y-%m-%d %H:%M:%S"/>
     <datetime_format_sync Value="%Y.%m.%d %H:%M:%S"/>
-  </view>
-  <operations>
+  </Item>
+  <Item Key="operations">
     <confirm_delete Value="true"/>
     <confirm_overwrite Value="true"/>
     <use_trash Value="true"/>
@@ -90,9 +90,9 @@
     <exclude_empty_dirs Value="true"/>
     <verify Value="false"/>
     <verify_algorithm Value="sha256"/>
-  </operations>
-  <ui>
-    <theme Value=""/>
+  </Item>
+  <Item Key="ui">
+    <theme Value="classic"/>
     <font_size Value="13"/>
     <toolbar_visible Value="true"/>
     <statusbar_visible Value="true"/>
@@ -319,10 +319,113 @@
           </Item>
         </items>
       </Item>
+      <Item>
+        <name Value="middle"/>
+        <visible Value="true"/>
+        <items>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_Copy"/>
+            <icon_name Value="edit-copy"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_Move"/>
+            <icon_name Value="edit-cut"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_Delete"/>
+            <icon_name Value="edit-delete"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="separator"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_MkDir"/>
+            <icon_name Value="folder-new"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_Rename"/>
+            <icon_name Value="edit-rename"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="separator"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_View"/>
+            <icon_name Value="document-preview"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_Edit"/>
+            <icon_name Value="document-edit"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="separator"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_Exchange"/>
+            <icon_name Value="view-refresh"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_SyncDirs"/>
+            <icon_name Value="folder-sync"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_FileSearch"/>
+            <icon_name Value="edit-find"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+        </items>
+      </Item>
     </toolbars>
-  </ui>
-
-  <tools>
+  </Item>
+  <Item Key="tools">
     <viewer Value=""/>
     <viewer_enabled Value="false"/>
     <viewer_params Value=""/>
@@ -336,18 +439,18 @@
     <differ_params Value=""/>
     <differ_run_in_terminal Value="false"/>
     <terminal Value=""/>
-  </tools>
-  <language>
+  </Item>
+  <Item Key="language">
     <po_file Value="auto"/>
     <help_lang Value="en"/>
-  </language>
-  <toolbar>
+  </Item>
+  <Item Key="toolbar">
     <bar_size Value="24"/>
     <icon_size Value="24"/>
     <flat_buttons Value="true"/>
     <show_captions Value="false"/>
-  </toolbar>
-  <packer>
+  </Item>
+  <Item Key="packer">
     <default_format Value="zip"/>
     <seven_zip_path Value="7z"/>
     <tar_path Value="tar"/>
@@ -360,8 +463,8 @@
     <encrypt_header Value="false"/>
     <repeat_password Value="true"/>
     <extract_overwrite Value="false"/>
-  </packer>
-  <viewer>
+  </Item>
+  <Item Key="viewer">
     <wrap_text Value="false"/>
     <tab_size Value="8"/>
     <max_text_width Value="1024"/>
@@ -379,8 +482,8 @@
     <image_center Value="true"/>
     <preview_visible Value="false"/>
     <jpeg_quality Value="80"/>
-  </viewer>
-  <editor>
+  </Item>
+  <Item Key="editor">
     <tab_width Value="8"/>
     <right_edge Value="80"/>
     <block_indent Value="2"/>
@@ -390,8 +493,8 @@
     <font_size Value="14"/>
     <wait_time_ms Value="2000"/>
     <auto_indent Value="true"/>
-  </editor>
-  <hotlist>
+  </Item>
+  <Item Key="hotlist">
     <items>
       <Item>
         <name Value="Users"/>
@@ -405,20 +508,20 @@
     <insert_position Value="smart"/>
     <filename_style Value="absolute"/>
     <path_relative_to Value="%COMMANDER_PATH%"/>
-  </hotlist>
-  <quick_search>
+  </Item>
+  <Item Key="quick_search">
     <match_beginning Value="true"/>
     <match_ending Value="true"/>
     <case_sensitive Value="false"/>
     <items Value="files_and_directories"/>
     <diacritics Value="true"/>
     <trigger_mode Value="letter_explicit"/>
-  </quick_search>
-  <quick_filter>
+  </Item>
+  <Item Key="quick_filter">
     <auto_hide Value="true"/>
     <save_session Value="false"/>
-  </quick_filter>
-  <semantic_filter>
+  </Item>
+  <Item Key="semantic_filter">
     <enabled Value="true"/>
     <templates_enabled Value="true"/>
     <completion_limit Value="8"/>
@@ -449,8 +552,8 @@
     <ai_timeout_seconds Value="20"/>
     <mdfind_timeout_seconds Value="30"/>
     <max_results Value="5000"/>
-  </semantic_filter>
-  <plugins>
+  </Item>
+  <Item Key="plugins">
     <filename_style Value="absolute"/>
     <path_relative_to Value="%COMMANDER_PATH%"/>
     <auto_tweak Value="false"/>
@@ -460,8 +563,8 @@
     <wdx_list/>
     <wfx_list/>
     <wlx_list/>
-  </plugins>
-  <tabs>
+  </Item>
+  <Item Key="tabs">
     <always_visible Value="true"/>
     <confirm_close_all Value="true"/>
     <confirm_close_locked Value="true"/>
@@ -472,8 +575,8 @@
     <limit Value="32"/>
     <position Value="top"/>
     <action_on_double_click Value="favorite_tabs"/>
-  </tabs>
-  <favorite_tabs>
+  </Item>
+  <Item Key="favorite_tabs">
     <last_loaded Value="ATBCmderTabs"/>
     <sets>
       <Item>
@@ -492,13 +595,13 @@
         </right_tabs>
       </Item>
     </sets>
-  </favorite_tabs>
-  <flat_view>
+  </Item>
+  <Item Key="flat_view">
     <exclude_dirs/>
     <soft_cap Value="50000"/>
     <batch_size Value="400"/>
-  </flat_view>
-  <log>
+  </Item>
+  <Item Key="log">
     <enabled Value="true"/>
     <filename Value="%ATMCMDER_CONFIG_PATH%/atbcmder.log"/>
     <include_date Value="false"/>
@@ -516,11 +619,10 @@
     <success Value="true"/>
     <errors Value="true"/>
     <information Value="true"/>
-  </log>
-  <history_size Value="50"/>
-  <Favorites>
-  </Favorites>
-  <MainWindow>
+  </Item>
+  <Item Value="50" Key="history_size"/>
+  <Item Value="" Key="Favorites"/>
+  <Item Key="MainWindow">
     <x Value="0"/>
     <y Value="30"/>
     <width Value="1920"/>
@@ -529,5 +631,13 @@
       <Item Value="950"/>
       <Item Value="950"/>
     </splitter>
-  </MainWindow>
+  </Item>
+  <Item Value="1.0.1" Key="System/LastVersion"/>
+  <Item Key="middle_toolbar">
+    <bar_size Value="24"/>
+    <icon_size Value="24"/>
+    <flat_buttons Value="true"/>
+    <show_captions Value="false"/>
+    <use_classic_splitter Value="true"/>
+  </Item>
 </CONFIG>

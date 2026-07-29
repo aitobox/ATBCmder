@@ -566,6 +566,8 @@ class DeleteWorker(QThread):
         self._no_trash_mutex = QMutex()
         self._no_trash_cond = QWaitCondition()
         self._no_trash_resolution: str | None = None  # "delete" or "skip"
+        self._no_trash_apply_all = False
+        self._no_trash_all_resolution: str | None = None
 
     def cancel(self) -> None:
         self._cancelled = True
@@ -575,14 +577,18 @@ class DeleteWorker(QThread):
         self._no_trash_cond.wakeAll()
         self._no_trash_mutex.unlock()
 
-    def resolve_no_trash(self, resolution: str) -> None:
+    def resolve_no_trash(self, resolution: str, apply_to_all: bool = False) -> None:
         """Called from the UI thread to resolve a trash-unavailable prompt.
 
         Args:
             resolution: ``"delete"`` to permanently delete, ``"skip"`` to skip.
+            apply_to_all: If True, apply resolution to all remaining items without prompting.
         """
         self._no_trash_mutex.lock()
         self._no_trash_resolution = resolution
+        if apply_to_all:
+            self._no_trash_apply_all = True
+            self._no_trash_all_resolution = resolution
         self._no_trash_cond.wakeAll()
         self._no_trash_mutex.unlock()
 
@@ -600,9 +606,17 @@ class DeleteWorker(QThread):
     def _is_trash_unavailable_error(exc: Exception) -> bool:
         """Return True if the exception indicates the volume has no trash."""
         msg = str(exc).lower()
-        # Common messages from macOS / send2trash / Finder on network volumes
-        return ("trash" in msg and ("volume" in msg or "support" in msg)) or \
-               "operation not supported" in msg
+        keywords = (
+            "trash",
+            "volume",
+            "support",
+            "no trash",
+            "operation not supported",
+            "废纸篓",
+            "宗卷",
+            "回收站",
+        )
+        return any(kw in msg for kw in keywords)
 
     def run(self) -> None:
         total = len(self._paths)
@@ -655,9 +669,12 @@ class DeleteWorker(QThread):
 
                     # Trash failed — check if it is a "no trash on volume" error.
                     if trash_error is not None and self._is_trash_unavailable_error(trash_error):
-                        # Ask the UI for confirmation to permanently delete.
-                        self.trash_unavailable.emit(path, str(trash_error))
-                        resolution = self._wait_for_no_trash_resolution()
+                        if self._no_trash_apply_all and self._no_trash_all_resolution:
+                            resolution = self._no_trash_all_resolution
+                        else:
+                            # Ask the UI for confirmation to permanently delete.
+                            self.trash_unavailable.emit(path, str(trash_error))
+                            resolution = self._wait_for_no_trash_resolution()
                         if self._cancelled or resolution != "delete":
                             self._log_result(path, is_directory, LogStatus.INFORMATION
                                              if not self._cancelled else LogStatus.ERROR,

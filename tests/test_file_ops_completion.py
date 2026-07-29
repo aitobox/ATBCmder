@@ -299,3 +299,27 @@ def test_hotkeys_page_reset_defaults(qtbot):
 
     # Verify that "F3" has been reset to the default value from CommandRegistry instead of "custom_command"
     assert page._bindings["Main"]["F3"] == "cm_View"
+
+
+def test_is_trash_unavailable_error_chinese_macos():
+    from atbcmder.core.file_ops import DeleteWorker
+
+    exc1 = Exception("ch.protonmail.desktop.plist: 该宗卷没有废纸篓。")
+    exc2 = Exception("Directory has no trash bin / 没有废纸篓")
+
+    assert DeleteWorker._is_trash_unavailable_error(exc1) is True
+    assert DeleteWorker._is_trash_unavailable_error(exc2) is True
+
+
+def test_delete_worker_batch_no_trash_resolution():
+    from atbcmder.core.file_ops import DeleteWorker
+
+    worker = DeleteWorker(["/dummy/path"])
+    assert worker._no_trash_apply_all is False
+    assert worker._no_trash_all_resolution is None
+
+    worker.resolve_no_trash("delete", apply_to_all=True)
+
+    assert worker._no_trash_apply_all is True
+    assert worker._no_trash_all_resolution == "delete"
+

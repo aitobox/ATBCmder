@@ -9,7 +9,7 @@ import shutil
 import stat
 import time
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 
 from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
 
@@ -975,7 +975,7 @@ class VFSDeleteWorker(QThread):
     def cancel(self) -> None:
         self._cancelled = True
 
-    def _recursive_delete(self, driver, path: str) -> None:
+    def _recursive_delete(self, driver: Any, path: str) -> None:
         if self._cancelled:
             return
         stat = driver.stat(path)

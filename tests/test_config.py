@@ -238,3 +238,10 @@ def test_auto_refresh_defaults():
     assert cfg.get("auto_refresh", "exclude_dirs_list") == ""
     assert cfg.get("auto_refresh", "attr_poll_interval") == 5
 
+
+def test_write_xml_public(tmp_path):
+    target = tmp_path / "test.xml"
+    Config.write_xml(target, {"key": "value"}, with_meta=False)
+    assert target.exists()
+    assert "<key Value=\"value\"" in target.read_text(encoding="utf-8")
+

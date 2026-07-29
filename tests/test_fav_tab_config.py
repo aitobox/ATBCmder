@@ -92,3 +92,24 @@ def test_fav_tab_config_corrupted_json_migration_logging(tmp_path: Path, caplog:
 
     assert cfg.get_sets() == []
     assert "Failed to migrate tab file" in caplog.text
+
+
+def test_fav_tab_config_json_migration_sorted(tmp_path: Path):
+    tabs_dir = tmp_path / "tabs"
+    tabs_dir.mkdir(parents=True, exist_ok=True)
+    (tabs_dir / "SetB.json").write_text(
+        json.dumps({"tabs": [{"path": "/b", "lock_mode": "normal"}]}),
+        encoding="utf-8",
+    )
+    (tabs_dir / "SetA.json").write_text(
+        json.dumps({"tabs": [{"path": "/a", "lock_mode": "normal"}]}),
+        encoding="utf-8",
+    )
+
+    FavTabConfig._instance = None
+    cfg = FavTabConfig()
+
+    sets = cfg.get_sets()
+    assert len(sets) == 2
+    assert sets[0]["name"] == "SetA"
+    assert sets[1]["name"] == "SetB"

@@ -45,7 +45,7 @@ class FavTabConfig:
                 s.get("name") for s in self._data.get("sets", []) if isinstance(s, dict)
             }
             migrated = False
-            for json_file in tabs_dir.glob("*.json"):
+            for json_file in sorted(tabs_dir.glob("*.json")):
                 if json_file.stem not in existing_sets:
                     try:
                         import json
@@ -71,7 +71,7 @@ class FavTabConfig:
     def save(self) -> None:
         path = self._get_file_path()
         path.parent.mkdir(parents=True, exist_ok=True)
-        Config._write_xml(path, self._data, with_meta=False)
+        Config.write_xml(path, self._data, with_meta=False)
 
     def get_sets(self) -> list[dict[str, Any]]:
         return self._data.get("sets", [])

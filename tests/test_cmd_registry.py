@@ -77,3 +77,34 @@ def test_complemented_default_shortcuts():
     assert info.default_shortcuts[0] == "F8"
     assert info.default_shortcuts[-1] == "Shift+Delete"
 
+    # Check cm_RenameOnly primary and secondary shortcuts
+    info = reg.get_info("cm_RenameOnly")
+    assert info is not None
+    assert info.default_shortcuts[0] == "F2"
+    assert info.default_shortcuts[-1] == "Shift+F6"
+
+    # Check cm_ViewHistoryPrev primary and secondary shortcuts
+    info = reg.get_info("cm_ViewHistoryPrev")
+    assert info is not None
+    assert info.default_shortcuts[0] == "Alt+Left"
+    assert info.default_shortcuts[-1] == "Cmd+["
+
+    # Check cm_ViewHistoryNext primary and secondary shortcuts
+    info = reg.get_info("cm_ViewHistoryNext")
+    assert info is not None
+    assert info.default_shortcuts[0] == "Alt+Right"
+    assert info.default_shortcuts[-1] == "Cmd+]"
+
+    # Check cm_ChangeDirToParent primary and secondary shortcuts
+    info = reg.get_info("cm_ChangeDirToParent")
+    assert info is not None
+    assert info.default_shortcuts[0] == "Ctrl+PgUp"
+    assert info.default_shortcuts[-1] == "Backspace"
+
+    # Check cm_MarkMarkAll primary and secondary shortcuts
+    info = reg.get_info("cm_MarkMarkAll")
+    assert info is not None
+    assert info.default_shortcuts[0] == "Ctrl+A"
+    assert info.default_shortcuts[-1] == "Ctrl+Num+"
+
+

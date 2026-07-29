@@ -16,7 +16,7 @@ _COMMANDS = [
     ("cm_QuickView", "Quick view (preview)", ['Ctrl+Q'], "Main", "document-preview"),
     ("cm_ListView", "List view", [], "Main", "view-list-details"),
     ("cm_ShowHiddenFiles", "Toggle hidden files", ['Ctrl+H'], "Main", ""),
-    ("cm_ShowSysFiles", "Toggle system files", ['Ctrl+.'], "Main", ""),
+    ("cm_ShowSysFiles", "Toggle system files", ['Ctrl+.', 'Shift+Cmd+.'], "Main", ""),
     ("cm_SemanticFilter", "Semantic Filter", ['Ctrl+F'], "Main", "system-search"),
     ("cm_QuickFilter", "Quick filter", [], "Main", ""),
     ("cm_QuickSearch", "Quick search", ['Ctrl+S'], "Main", ""),

@@ -9,12 +9,14 @@ from atbcmder.core.cmd_registry import CommandRegistry
 # (id, description, shortcut, icon)
 _COMMANDS = [
     ("cm_Copy", "Copy selected files", ['F5'], "Main", "edit-copy"),
+    ("cm_CopySamePanel", "Copy to same panel", ['Shift+F5'], "Main", "edit-copy"),
     ("cm_Move", "Move selected files", ['F6'], "Main", "edit-cut"),
     ("cm_Delete", "Delete selected files", ['F8', 'Delete', 'Shift+Delete'], "Main", "edit-delete"),
     ("cm_Rename", "Rename selected file", ['F6'], "Main", "edit-rename"),
     ("cm_RenameOnly", "Rename selected file (inline)", ['F2', 'Shift+F6'], "Main", "edit-rename"),
     ("cm_MkDir", "Create directory", ['F7'], "Main", "folder-new"),
     ("cm_Edit", "Edit file", ['F4'], "Main", "document-edit"),
+    ("cm_EditNew", "Create and edit new file", ['Shift+F4'], "Main", "document-new"),
     ("cm_View", "View file", ['F3', 'Shift+F3'], "Main", "document-preview"),
     ("cm_PackFiles", "Pack files into archive", ['Alt+F5'], "Main", "archive-insert"),
     ("cm_ExtractFiles", "Extract files from archive", ['Alt+F9'], "Main", "archive-extract"),
@@ -31,10 +33,11 @@ _COMMANDS = [
     ("cm_CopyNamesToClip", "Copy filenames to clipboard", ['Ctrl+Shift+X'], "Main", ""),
     ("cm_CountDirContent", "Calculate space occupied by directories", ['Alt+Shift+Enter'], "FilePanel", ""),
     ("cm_Open", "Open file/folder", ['Cmd+Down', 'Enter'], "Main", "document-open"),
+    ("cm_Search", "Search files", ['Alt+F7'], "Main", "edit-find"),
     ("cm_OpenAssoc", "Open with associated program", [], "Main", ""),
     ("cm_ExecuteShellCommand", "Execute shell command", [], "Main", ""),
     ("cm_QuickSearch", "Quick search in panel", ['Ctrl+S'], "Main", ""),
-    ("cm_QuickFilter", "Quick filter in panel", [], "Main", ""),
+    ("cm_QuickFilter", "Quick filter in panel", ['Ctrl+F'], "Main", ""),
     ("cm_CopyNoConfirm", "Copy without confirmation", [], "Main", ""),
     ("cm_MoveNoConfirm", "Move without confirmation", [], "Main", ""),
 ]

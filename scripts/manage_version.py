@@ -104,6 +104,12 @@ class VersionManager:
                 "<!-- ATBCmder {version} exported",
             ),
             VersionTarget(
+                self.root_dir / "src/atbcmder/resources/default_config.xml",
+                "default_config.xml System/LastVersion",
+                r'<Item\s+Value="([^"]+)"\s+Key="System/LastVersion"\s*/>',
+                '<Item Value="{version}" Key="System/LastVersion"/>',
+            ),
+            VersionTarget(
                 self.root_dir / "src/atbcmder/resources/test_config.xml",
                 "test_config.xml header",
                 r"<!-- ATBCmder ([^\s]+) exported",
@@ -143,7 +149,7 @@ class VersionManager:
 
     def is_consistent(self) -> bool:
         status = self.get_status()
-        versions = {s["version"] for s in status if s["exists"]}
+        versions = {s["version"] for s in status if s["exists"] and s["version"] != "NOT FOUND"}
         return len(versions) <= 1
 
     def update_release_note_header(self, path: Path, new_version: str, dry_run: bool = False) -> None:

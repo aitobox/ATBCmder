@@ -64,3 +64,24 @@ def test_dry_run_does_not_modify(tmp_path):
     results = vm.set_version("1.0.2", dry_run=True)
     assert results[0]["success"]
     assert 'version = "1.0.1"' in pyproj.read_text(encoding="utf-8")
+
+def test_xml_last_version_update(tmp_path):
+    xml_file = tmp_path / "default_config.xml"
+    xml_file.write_text('<?xml version="1.0"?>\n<CONFIG>\n  <Item Value="1.0.1" Key="System/LastVersion"/>\n</CONFIG>\n', encoding="utf-8")
+    
+    vm = VersionManager(root_dir=tmp_path)
+    vm.targets = [
+        vm.create_target(
+            xml_file,
+            "default_config.xml System/LastVersion",
+            r'<Item\s+Value="([^"]+)"\s+Key="System/LastVersion"\s*/>',
+            '<Item Value="{version}" Key="System/LastVersion"/>',
+        )
+    ]
+    
+    status = vm.get_status()
+    assert status[0]["version"] == "1.0.1"
+    
+    vm.set_version("1.0.2", dry_run=False)
+    assert '<Item Value="1.0.2" Key="System/LastVersion"/>' in xml_file.read_text(encoding="utf-8")
+

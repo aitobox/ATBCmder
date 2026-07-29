@@ -1,5 +1,9 @@
-CurrentVersion: 1.0.1
+CurrentVersion: 1.1.0
 
+
+## 1.1.0 (2026-07-29)
+
+- Update version to 1.1.0
 Release Note:
 ===========
 ## 1.0.1 (2026-07-22)

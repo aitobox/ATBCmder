@@ -1251,16 +1251,16 @@ class FilePanel(QWidget):
             model = self.current_model()
             if model:
                 path = model.current_path
-                mgr = get_bookmark_manager()
-                # Directly show NSOpenPanel – no intermediate confirmation.
-                if mgr.request_access(path, self):
-                    # Access granted & bookmark saved → retry loading.
+                from .permission_onboarding import PermissionOnboardingDialog
+                dlg = PermissionOnboardingDialog(self, target_path=path)
+                dlg.exec()
+
+                if os.access(path, os.R_OK):
+                    # Access granted → retry loading.
                     model.refresh()
                     return
 
-                # User cancelled the panel → fall back to the sandbox
-                # container path so the panel shows *something* useful
-                # instead of an error dialog.
+                # User cancelled or did not grant access → fall back to safe sandbox container path
                 from ..core.config import _default_panel_path
                 fallback = _default_panel_path()
                 if fallback != path:

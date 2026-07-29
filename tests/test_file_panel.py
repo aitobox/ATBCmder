@@ -323,23 +323,18 @@ def test_quick_search_restores_background_filter(qtbot, tmp_path, monkeypatch, r
 def test_file_panel_on_demand_access_request(qtbot, tmp_path, monkeypatch):
     from atbcmder.ui.file_panel import FilePanel
     from atbcmder.platform import macos_sandbox
-    from PySide6.QtWidgets import QMessageBox
+    from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
 
     monkeypatch.setattr(macos_sandbox, "is_sandboxed", lambda: True)
 
-    class MockBookmarkManager:
-        def __init__(self):
-            self.request_access_called = False
-            self.requested_path = ""
+    dialog_info = {}
 
-        def request_access(self, path, widget):
-            self.request_access_called = True
-            self.requested_path = path
-            return True
+    def mock_exec(self):
+        dialog_info["exec_called"] = True
+        dialog_info["target_path"] = self.target_path
+        return 1
 
-    mock_mgr = MockBookmarkManager()
-    monkeypatch.setattr(macos_sandbox, "get_bookmark_manager", lambda: mock_mgr)
-    monkeypatch.setattr(QMessageBox, "question", lambda *args, **kwargs: QMessageBox.StandardButton.Yes)
+    monkeypatch.setattr(PermissionOnboardingDialog, "exec", mock_exec)
 
     panel = FilePanel(str(tmp_path))
     qtbot.addWidget(panel)
@@ -347,12 +342,44 @@ def test_file_panel_on_demand_access_request(qtbot, tmp_path, monkeypatch):
 
     model = panel.current_model()
     model._path = "/restricted/path"
-    
+
     # Emit a load error that contains "Permission denied"
     model.load_error.emit("Permission denied: '/restricted/path'")
 
-    assert mock_mgr.request_access_called
-    assert mock_mgr.requested_path == "/restricted/path"
+    assert dialog_info.get("exec_called") is True
+    assert dialog_info.get("target_path") == "/restricted/path"
+
+
+def test_permission_onboarding_dialog_buttons(qtbot, monkeypatch):
+    from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
+    from atbcmder.platform import macos_sandbox
+
+    monkeypatch.setattr("atbcmder.ui.permission_onboarding.os.access", lambda path, mode: False)
+
+    class MockBookmarkManager:
+        def __init__(self):
+            self.requested = []
+        def request_access(self, path, widget):
+            self.requested.append(path)
+            return True
+
+    mock_mgr = MockBookmarkManager()
+    monkeypatch.setattr("atbcmder.ui.permission_onboarding.get_bookmark_manager", lambda: mock_mgr)
+
+    dlg = PermissionOnboardingDialog(target_path="/custom/restricted")
+    qtbot.addWidget(dlg)
+
+    assert dlg.target_path == "/custom/restricted"
+    assert dlg.btn_target is not None
+
+    dlg._grant_root()
+    assert "/" in mock_mgr.requested
+
+    dlg._grant_volumes()
+    assert "/Volumes" in mock_mgr.requested
+
+    dlg._grant_target()
+    assert "/custom/restricted" in mock_mgr.requested
 
 
 def test_file_table_view_alternating_row_colors_disabled(qtbot):

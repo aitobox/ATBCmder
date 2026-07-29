@@ -10,6 +10,8 @@ _COMMANDS = [
     ("cm_Refresh", "Refresh panel", ['Ctrl+R'], "Main", "view-refresh"),
     ("cm_ChangeDir", "Change directory", [], "Main", ""),
     ("cm_Drives", "Show drive list", ['Alt+D'], "Main", "drive-harddisk"),
+    ("cm_LeftOpenDrives", "Open drive list on left panel", ['Alt+F1'], "Main", "drive-harddisk"),
+    ("cm_RightOpenDrives", "Open drive list on right panel", ['Alt+F2'], "Main", "drive-harddisk"),
     ("cm_GoToRoot", "Go to root directory", ['\\\\'], "Main", ""),
     ("cm_GoToParent", "Go to parent directory", [], "Main", "go-up"),
     ("cm_GoToHome", "Go to home directory", ['Alt+Home'], "Main", "go-home"),

@@ -101,10 +101,21 @@ def test_complemented_default_shortcuts():
     assert info.default_shortcuts[0] == "Ctrl+PgUp"
     assert info.default_shortcuts[-1] == "Backspace"
 
-    # Check cm_MarkMarkAll primary and secondary shortcuts
-    info = reg.get_info("cm_MarkMarkAll")
-    assert info is not None
-    assert info.default_shortcuts[0] == "Ctrl+A"
-    assert info.default_shortcuts[-1] == "Ctrl+Num+"
+    # Check new user added default shortcuts
+    info = reg.get_info("cm_LeftOpenDrives")
+    assert info is not None and "Alt+F1" in info.default_shortcuts
+
+    info = reg.get_info("cm_RightOpenDrives")
+    assert info is not None and "Alt+F2" in info.default_shortcuts
+
+    info = reg.get_info("cm_SyncDirs")
+    assert info is not None and "Shift+F12" in info.default_shortcuts
+
+    info = reg.get_info("cm_CompareFiles")
+    assert info is not None and "Meta+Shift+F12" in info.default_shortcuts
+
+    info = reg.get_info("cm_MarkUnmarkAll")
+    assert info is not None and "Ctrl+Shift+A" in info.default_shortcuts
+
 
 

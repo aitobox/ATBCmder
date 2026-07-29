@@ -1,6 +1,6 @@
 from dataclasses import dataclass, asdict
 from typing import Any
-from atbcmder.core.config import Config
+from atbcmder.core.fav_tab_config import FavTabConfig
 
 @dataclass
 class FavoriteTabEntry:
@@ -15,10 +15,10 @@ class FavoriteTabSet:
 
 class FavoriteTabsManager:
     def __init__(self) -> None:
-        self._cfg = Config()
+        self._fav_cfg = FavTabConfig()
 
     def list_sets(self) -> list[FavoriteTabSet]:
-        sets_data = self._cfg.get("favorite_tabs", "sets", default=[])
+        sets_data = self._fav_cfg.get_sets()
         result = []
         for s in sets_data:
             left = [FavoriteTabEntry(**t) for t in s.get("left_tabs", [])]
@@ -80,5 +80,5 @@ class FavoriteTabsManager:
                 "left_tabs": [asdict(t) for t in s.left_tabs],
                 "right_tabs": [asdict(t) for t in s.right_tabs]
             })
-        self._cfg.set("favorite_tabs", "sets", data)
-        self._cfg.save()
+        self._fav_cfg.set_sets(data)
+        self._fav_cfg.save()

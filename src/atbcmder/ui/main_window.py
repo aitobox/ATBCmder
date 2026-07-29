@@ -1524,7 +1524,8 @@ class MainWindow(QMainWindow):
             self._fav_menu.addSeparator()
             
             # Show active one with a checkmark if we can determine it
-            last_loaded = self._cfg.get("favorite_tabs", "last_loaded", default="")
+            from atbcmder.core.fav_tab_config import FavTabConfig
+            last_loaded = FavTabConfig().get_last_loaded()
             
             for s in sets:
                 act = self._fav_menu.addAction(s.name)
@@ -3518,7 +3519,10 @@ class MainWindow(QMainWindow):
         
         fav = FavoriteTabSet(name=name, left_tabs=left_tabs, right_tabs=right_tabs)
         manager.add_set(fav)
-        self._cfg.set("favorite_tabs", "last_loaded", name)
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        fav_cfg = FavTabConfig()
+        fav_cfg.set_last_loaded(name)
+        fav_cfg.save()
         self._build_favorites_menu()
 
     def cmd_LoadFavoriteTabs(self) -> None:
@@ -3563,7 +3567,10 @@ class MainWindow(QMainWindow):
             if len(panel.tabs) > len(tabs_data):
                 panel.close_tab(0)
                     
-        self._cfg.set("favorite_tabs", "last_loaded", name)
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        fav_cfg = FavTabConfig()
+        fav_cfg.set_last_loaded(name)
+        fav_cfg.save()
         self._build_favorites_menu()
 
     def cmd_NextFavoriteTabs(self) -> None:
@@ -3573,7 +3580,8 @@ class MainWindow(QMainWindow):
         sets = manager.list_sets()
         if len(sets) < 2:
             return
-        current = self._cfg.get("favorite_tabs", "last_loaded", default="")
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        current = FavTabConfig().get_last_loaded()
         names = [s.name for s in sets]
         try:
             idx = names.index(current)
@@ -3589,7 +3597,8 @@ class MainWindow(QMainWindow):
         sets = manager.list_sets()
         if len(sets) < 2:
             return
-        current = self._cfg.get("favorite_tabs", "last_loaded", default="")
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        current = FavTabConfig().get_last_loaded()
         names = [s.name for s in sets]
         try:
             idx = names.index(current)
@@ -3600,13 +3609,15 @@ class MainWindow(QMainWindow):
 
     def cmd_ReloadFavoriteTabs(self) -> None:
         """Reload the current favorite tabs set (reset to saved state)."""
-        current = self._cfg.get("favorite_tabs", "last_loaded", default="")
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        current = FavTabConfig().get_last_loaded()
         if current:
             self._load_favorite_set(current)
 
     def cmd_ResaveFavoriteTabs(self) -> None:
         """Resave current tabs into the current favorite tabs set."""
-        current = self._cfg.get("favorite_tabs", "last_loaded", default="")
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        current = FavTabConfig().get_last_loaded()
         if not current:
             self.cmd_SaveFavoriteTabs()
             return

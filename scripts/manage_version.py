@@ -152,6 +152,41 @@ class VersionManager:
         versions = {s["version"] for s in status if s["exists"] and s["version"] != "NOT FOUND"}
         return len(versions) <= 1
 
+    def get_git_commit_notes(self) -> str:
+        """Fetch and format git commit summary notes from the last git tag up to HEAD."""
+        import subprocess
+        try:
+            res_tag = subprocess.run(
+                ["git", "describe", "--tags", "--abbrev=0"],
+                cwd=self.root_dir, capture_output=True, text=True
+            )
+            latest_tag = res_tag.stdout.strip() if res_tag.returncode == 0 else None
+
+            if latest_tag:
+                cmd = ["git", "log", f"{latest_tag}..HEAD", "--pretty=format:%s", "--no-merges"]
+            else:
+                cmd = ["git", "log", "-n", "10", "--pretty=format:%s", "--no-merges"]
+
+            res_log = subprocess.run(cmd, cwd=self.root_dir, capture_output=True, text=True)
+            if res_log.returncode != 0 or not res_log.stdout.strip():
+                return ""
+
+            lines = res_log.stdout.strip().split("\n")
+            items = []
+            for line in lines:
+                line = line.strip()
+                if not line:
+                    continue
+                if any(k in line.lower() for k in ["manage_version", "bump version", "release version"]):
+                    continue
+                items.append(f"- {line}")
+
+            if items:
+                return "\n".join(items)
+        except Exception:
+            pass
+        return ""
+
     def update_release_note_header(self, path: Path, new_version: str, dry_run: bool = False) -> None:
         if not path.exists():
             return
@@ -159,7 +194,10 @@ class VersionManager:
         header_pattern = rf"^## {re.escape(new_version)}(?:\s+|$)"
         if not re.search(header_pattern, content, re.MULTILINE):
             today = datetime.now().strftime("%Y-%m-%d")
-            new_block = f"## {new_version} ({today})\n\n- Update version to {new_version}\n\n"
+            commit_notes = self.get_git_commit_notes()
+            if not commit_notes:
+                commit_notes = f"- Update version to {new_version}"
+            new_block = f"## {new_version} ({today})\n\n{commit_notes}\n\n"
 
             # 1. Try to insert before the first existing '## ' header
             m_first_header = re.search(r"^(##\s+[^\n]+)", content, re.MULTILINE)

@@ -90,3 +90,10 @@ def test_xml_last_version_update(tmp_path):
     vm.set_version("1.0.2", dry_run=False)
     assert '<Item Value="1.0.2" Key="System/LastVersion"/>' in xml_file.read_text(encoding="utf-8")
 
+def test_git_commit_notes(tmp_path):
+    vm = VersionManager(root_dir=tmp_path)
+    notes = vm.get_git_commit_notes()
+    # When not a git repo or no tags, returns string or empty string gracefully
+    assert isinstance(notes, str)
+
+

@@ -40,7 +40,12 @@ rm -rf $PROJECT_ROOT/$OUTPUT_DIR/
 # 解决方法：在 Nuitka 编译前将该字符串拆分，使其不再以完整形式出现在
 # 编译后的 .app bundle 中，同时不影响 Python 在运行时的正常 URL 解析功能。
 echo "🩹 [0/5] Patching Python stdlib to remove itms-services literal (Apple scanner fix)..."
-URLLIB_PARSE=$(conda run -n ATBCmder python -c "import urllib.parse; print(urllib.parse.__file__)" 2>/dev/null || python -c "import urllib.parse; print(urllib.parse.__file__)")
+VENV_PYTHON="$PROJECT_ROOT/.atb_env/bin/python"
+if [ ! -f "$VENV_PYTHON" ]; then
+    echo "   ⚠️  Warning: virtualenv not found at $VENV_PYTHON, falling back to system python."
+    VENV_PYTHON="python3"
+fi
+URLLIB_PARSE=$("$VENV_PYTHON" -c "import urllib.parse; print(urllib.parse.__file__)")
 if [ -f "$URLLIB_PARSE" ]; then
     # 仅在还未打补丁时才执行（避免重复应用造成语法错误）
     if grep -q "'itms-services'" "$URLLIB_PARSE"; then

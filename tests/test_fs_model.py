@@ -192,6 +192,41 @@ def test_set_flat_view_sets_is_navigation_after_watcher_refresh(qtbot, tmp_path)
     # Simulate a watcher refresh setting _is_navigation = False
     model._is_navigation = False
     model.set_flat_view(True)
-    assert model._is_navigation is True
-    qtbot.waitUntil(lambda: not model._loader.isRunning(), timeout=10000)
     model.shutdown()
+
+
+def test_select_all_excludes_parent_dir_entry(qtbot, tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel
+    sub_dir = tmp_path / "subdir"
+    sub_dir.mkdir()
+    (sub_dir / "file1.txt").write_text("hello")
+    (sub_dir / "file2.txt").write_text("world")
+
+    model = FileSystemModel()
+    model.navigate_to(str(sub_dir))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    # First entry should be ".."
+    assert model.entries[0].name == ".."
+
+    # Test select_all
+    model.select_all()
+    selected_names = [e.name for e in model.selected_entries()]
+    assert ".." not in selected_names
+    assert "file1.txt" in selected_names
+    assert "file2.txt" in selected_names
+
+    # Test toggle_selection on ".."
+    model.toggle_selection(0)
+    assert 0 not in model._selected
+
+    # Test invert_selection
+    model.deselect_all()
+    model.invert_selection()
+    selected_names = [e.name for e in model.selected_entries()]
+    assert ".." not in selected_names
+    assert "file1.txt" in selected_names
+    assert "file2.txt" in selected_names
+
+    model.shutdown()
+

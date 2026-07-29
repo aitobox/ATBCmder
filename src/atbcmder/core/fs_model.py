@@ -1051,19 +1051,26 @@ class FileSystemModel(QAbstractTableModel):
         return True
 
     def toggle_selection(self, row: int) -> None:
-        if row in self._selected:
-            self._selected.discard(row)
-        else:
-            self._selected.add(row)
-        self._emit_row_changed(row)
-        self._emit_selection_changed()
+        if 0 <= row < len(self._entries):
+            if self._entries[row].name == "..":
+                return
+            if row in self._selected:
+                self._selected.discard(row)
+            else:
+                self._selected.add(row)
+            self._emit_row_changed(row)
+            self._emit_selection_changed()
 
     def select_all(self) -> None:
-        self._selected = set(range(len(self._entries)))
-        self.dataChanged.emit(
-            self.index(0, 0),
-            self.index(len(self._entries) - 1, NUM_COLS - 1),
-        )
+        self._selected = {
+            i for i, entry in enumerate(self._entries)
+            if entry.name != ".."
+        }
+        if self._entries:
+            self.dataChanged.emit(
+                self.index(0, 0),
+                self.index(len(self._entries) - 1, NUM_COLS - 1),
+            )
         self._emit_selection_changed()
 
     def set_paths_selected(
@@ -1148,26 +1155,33 @@ class FileSystemModel(QAbstractTableModel):
         self._emit_selection_changed()
 
     def invert_selection(self) -> None:
-        all_rows = set(range(len(self._entries)))
-        self._selected = all_rows - self._selected
-        self.dataChanged.emit(
-            self.index(0, 0),
-            self.index(len(self._entries) - 1, NUM_COLS - 1),
-        )
+        all_selectable = {
+            i for i, entry in enumerate(self._entries)
+            if entry.name != ".."
+        }
+        self._selected = all_selectable - self._selected
+        if self._entries:
+            self.dataChanged.emit(
+                self.index(0, 0),
+                self.index(len(self._entries) - 1, NUM_COLS - 1),
+            )
         self._emit_selection_changed()
 
     def select_by_pattern(self, pattern: str, select: bool = True) -> None:
         import fnmatch
         for i, entry in enumerate(self._entries):
+            if entry.name == "..":
+                continue
             if fnmatch.fnmatch(entry.name, pattern):
                 if select:
                     self._selected.add(i)
                 else:
                     self._selected.discard(i)
-        self.dataChanged.emit(
-            self.index(0, 0),
-            self.index(len(self._entries) - 1, NUM_COLS - 1),
-        )
+        if self._entries:
+            self.dataChanged.emit(
+                self.index(0, 0),
+                self.index(len(self._entries) - 1, NUM_COLS - 1),
+            )
         self._emit_selection_changed()
 
     def deselect_by_pattern(self, pattern: str) -> None:

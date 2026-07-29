@@ -20,10 +20,9 @@ try:
 except ImportError:
     HAS_KEYRING = False
 
-from atbcmder.core.config import Config
+from atbcmder.vfs.vfs_config import VFSConfig
 
 
-CONF_SECTION = "network_connections"
 KEYRING_SERVICE = "ATBCmder_VFS"
 
 
@@ -67,18 +66,10 @@ class ConnectionManager:
     # --- persistence ---------------------------------------------------------
 
     def load(self) -> None:
-        """Load connections from app config."""
-        cfg = Config()
-        raw = cfg.get("network", "connections", default="[]")
-        if isinstance(raw, str):
-            try:
-                items = json.loads(raw)
-            except (json.JSONDecodeError, TypeError):
-                items = []
-        elif isinstance(raw, list):
-            items = raw
-        else:
-            items = []
+        """Load connections from VFSConfig."""
+        cfg = VFSConfig()
+        cfg.load()
+        items = cfg.get_connections()
 
         self._connections = []
         for item in items:
@@ -99,14 +90,15 @@ class ConnectionManager:
                 self._connections.append(conn)
 
     def save(self) -> None:
-        """Persist connections to app config."""
-        cfg = Config()
+        """Persist connections to VFSConfig."""
+        cfg = VFSConfig()
         data = []
         for c in self._connections:
             d = asdict(c)
             d["password"] = ""  # Never save to xml
             data.append(d)
-        cfg.set("network", "connections", data)
+        cfg.set_connections(data)
+        cfg.save()
 
     # --- CRUD ----------------------------------------------------------------
 

@@ -3,20 +3,17 @@ import pytest
 from unittest.mock import patch, MagicMock
 
 from atbcmder.vfs.connection_manager import ConnectionManager, ConnectionConfig
-from atbcmder.core.config import Config
+from atbcmder.vfs.vfs_config import VFSConfig
 
 @pytest.fixture
-def mock_config():
-    with patch("atbcmder.vfs.connection_manager.Config") as mock_cfg_cls:
+def mock_vfs_config():
+    with patch("atbcmder.vfs.connection_manager.VFSConfig") as mock_cfg_cls:
         mock_cfg = MagicMock()
         mock_cfg_cls.return_value = mock_cfg
-        
-        # Setup get to return empty list string by default
-        mock_cfg.get.return_value = "[]"
-        
+        mock_cfg.get_connections.return_value = []
         yield mock_cfg
 
-def test_connection_manager_crud(mock_config):
+def test_connection_manager_crud(mock_vfs_config):
     mgr = ConnectionManager()
     
     # Initially empty
@@ -68,7 +65,7 @@ def test_connection_manager_crud(mock_config):
     assert len(mgr) == 1
     assert list(mgr)[0].label == "MySFTP"
 
-def test_connection_manager_persistence(mock_config):
+def test_connection_manager_persistence(mock_vfs_config):
     # Setup the mock to return a pre-existing connection
     saved_data = [
         {
@@ -81,12 +78,12 @@ def test_connection_manager_persistence(mock_config):
             "save_password": False
         }
     ]
-    mock_config.get.return_value = json.dumps(saved_data)
+    mock_vfs_config.get_connections.return_value = saved_data
     
     mgr = ConnectionManager()
     
     # Verify load
-    mock_config.get.assert_called_with("network", "connections", default="[]")
+    assert mock_vfs_config.load.called
     assert len(mgr) == 1
     c = mgr.get_connection("SavedConn")
     assert c.scheme == "webdav"
@@ -96,14 +93,14 @@ def test_connection_manager_persistence(mock_config):
     conn2 = ConnectionConfig(label="NewConn", scheme="smb", host="smb.local")
     mgr.add_connection(conn2)
     
-    assert mock_config.set.called
-    args, kwargs = mock_config.set.call_args
-    assert args[0] == "network"
-    assert args[1] == "connections"
-    saved_list = args[2]
+    assert mock_vfs_config.set_connections.called
+    args, kwargs = mock_vfs_config.set_connections.call_args
+    saved_list = args[0]
     
     assert len(saved_list) == 2
     assert saved_list[0]["label"] == "SavedConn"
     assert saved_list[1]["label"] == "NewConn"
     assert saved_list[1]["scheme"] == "smb"
-    assert saved_list[1]["password"] == "" # Password should be wiped from xml config
+    assert saved_list[1].get("password", "") == ""  # Password should be wiped from xml config
+    assert mock_vfs_config.save.called
+

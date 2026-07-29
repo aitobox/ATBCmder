@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CONFIG>
+  <last_loaded Value="macOS 常用目录"/>
+  <sets>
+    <Item>
+      <name Value="macOS 常用目录"/>
+      <left_tabs>
+        <Item>
+          <path Value="~/Desktop"/>
+          <lock_mode Value="normal"/>
+        </Item>
+        <Item>
+          <path Value="~/Downloads"/>
+          <lock_mode Value="normal"/>
+        </Item>
+        <Item>
+          <path Value="~/Documents"/>
+          <lock_mode Value="normal"/>
+        </Item>
+        <Item>
+          <path Value="~/Pictures"/>
+          <lock_mode Value="normal"/>
+        </Item>
+        <Item>
+          <path Value="~/Movies"/>
+          <lock_mode Value="normal"/>
+        </Item>
+      </left_tabs>
+      <right_tabs>
+        <Item>
+          <path Value="/Applications"/>
+          <lock_mode Value="normal"/>
+        </Item>
+        <Item>
+          <path Value="~/Music"/>
+          <lock_mode Value="normal"/>
+        </Item>
+        <Item>
+          <path Value="~/Library/CloudStorage"/>
+          <lock_mode Value="normal"/>
+        </Item>
+        <Item>
+          <path Value="/Volumes"/>
+          <lock_mode Value="normal"/>
+        </Item>
+        <Item>
+          <path Value="~"/>
+          <lock_mode Value="normal"/>
+        </Item>
+      </right_tabs>
+    </Item>
+  </sets>
+</CONFIG>

@@ -1,11 +1,11 @@
 import pytest
-from atbcmder.core.config import Config
+from atbcmder.core.fav_tab_config import FavTabConfig
 from atbcmder.core.favorite_tabs import FavoriteTabEntry, FavoriteTabSet, FavoriteTabsManager
 
 def test_favorite_tabs_manager():
-    config = Config()
+    fav_cfg = FavTabConfig()
     # Ensure starting clean
-    config.set("favorite_tabs", "sets", [])
+    fav_cfg.set_sets([])
     
     manager = FavoriteTabsManager()
     

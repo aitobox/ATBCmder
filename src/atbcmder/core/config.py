@@ -293,10 +293,6 @@ _DEFAULTS: dict[str, Any] = {
         "position": "top",
         "action_on_double_click": "favorite_tabs",
     },
-    "favorite_tabs": {
-        "last_loaded": "",
-        "sets": [],
-    },
     "flat_view": {
         "exclude_dirs": [],
         "soft_cap": 50000,
@@ -527,31 +523,6 @@ class Config:
                 del view_data["auto_fit_columns"]
                 self.save()
 
-            # Migration: JSON favorite tabs -> XML config
-            tabs_dir = _CONFIG_DIR / "tabs"
-            if tabs_dir.exists() and "favorite_tabs" in self._data:
-                existing_sets = {s.get("name") for s in self._data["favorite_tabs"].get("sets", [])}
-                migrated = False
-                for json_file in tabs_dir.glob("*.json"):
-                    if json_file.stem not in existing_sets:
-                        try:
-                            import json
-                            with open(json_file, "r", encoding="utf-8") as f:
-                                data = json.load(f)
-                            if "tabs" in data:
-                                # Older implementation only saved active panel tabs, assume left panel for migration
-                                new_set = {
-                                    "name": json_file.stem,
-                                    "left_tabs": data["tabs"],
-                                    "right_tabs": []
-                                }
-                                self._data["favorite_tabs"]["sets"].append(new_set)
-                                migrated = True
-                        except Exception:
-                            pass
-                if migrated:
-                    self.save()
-
     def load(self) -> None:
         """Load config from disk (alias for _load)."""
         self._load()
@@ -559,7 +530,7 @@ class Config:
     def save(self) -> None:
         """Persist current config to disk in XML format."""
         _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        self._write_xml(_CONFIG_FILE, self._data, with_meta=False)
+        self.write_xml(_CONFIG_FILE, self._data, with_meta=False)
 
     def export_to(self, path: str | Path) -> None:
         """Export the full configuration to an XML file at *path*.
@@ -568,7 +539,7 @@ class Config:
         prepended so the backup is self-identifying. The on-disk config
         file is not touched.
         """
-        self._write_xml(Path(path), self._data, with_meta=True)
+        self.write_xml(Path(path), self._data, with_meta=True)
 
     def import_from(self, path: str | Path) -> None:
         """Replace the current configuration with the contents of *path*.
@@ -590,7 +561,7 @@ class Config:
         self.save()
 
     @staticmethod
-    def _write_xml(path: Path, data: dict[str, Any], *, with_meta: bool) -> None:
+    def write_xml(path: Path, data: dict[str, Any], *, with_meta: bool) -> None:
         """Serialise *data* to *path* as pretty-printed XML."""
         path.parent.mkdir(parents=True, exist_ok=True)
         root_elem = dict_to_xml(data, "CONFIG")

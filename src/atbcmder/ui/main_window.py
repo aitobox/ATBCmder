@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
     QInputDialog, QMenu, QApplication, QFileDialog, QToolBar,
     QToolButton, QWidgetAction, QSizePolicy, QProgressBar, QStatusBar,
+    QCheckBox, QDialogButtonBox,
 )
 
 from ..core.config import Config
@@ -113,6 +114,39 @@ try:
     _MACOS_AVAILABLE = True
 except ImportError:
     _MACOS_AVAILABLE = False
+
+
+class TrashUnavailableDialog(QDialog):
+    def __init__(self, path: str, error_message: str = "", parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(tr("Trash Unavailable"))
+        self.resolution = "skip"
+        self.apply_to_all = False
+
+        layout = QVBoxLayout(self)
+        name = os.path.basename(path)
+        lbl = QLabel(
+            tr("The volume does not have a Trash (recycle bin).\n\n"
+               "\"%s\" will be permanently deleted and cannot be recovered.\n\n"
+               "Do you want to permanently delete this item?") % name
+        )
+        lbl.setWordWrap(True)
+        layout.addWidget(lbl)
+
+        self.checkbox_apply_all = QCheckBox(tr("Do the same for all remaining items"), self)
+        layout.addWidget(self.checkbox_apply_all)
+
+        btn_box = QDialogButtonBox(self)
+        self.btn_delete = btn_box.addButton(tr("Delete"), QDialogButtonBox.ButtonRole.AcceptRole)
+        self.btn_cancel = btn_box.addButton(tr("Cancel"), QDialogButtonBox.ButtonRole.RejectRole)
+        btn_box.accepted.connect(self._on_accept)
+        btn_box.rejected.connect(self.reject)
+        layout.addWidget(btn_box)
+
+    def _on_accept(self) -> None:
+        self.resolution = "delete"
+        self.apply_to_all = self.checkbox_apply_all.isChecked()
+        self.accept()
 
 
 class MainWindow(QMainWindow):
@@ -2718,34 +2752,10 @@ class MainWindow(QMainWindow):
             self._op_worker.resolve_conflict(choice)
 
     def _on_trash_unavailable(self, path: str, error_message: str) -> None:
-        """Handle trash-unavailable signal from DeleteWorker.
-
-        Shows a dialog informing the user that the volume (e.g. Samba mount)
-        does not have a trash/recycle bin and asks whether to permanently delete.
-        """
-        name = os.path.basename(path)
-        msg = QMessageBox(self)
-        msg.setWindowTitle(tr("Trash Unavailable"))
-        msg.setIcon(QMessageBox.Icon.Warning)
-        msg.setText(
-            tr("The volume does not have a Trash (recycle bin).\n\n"
-               "\"%s\" will be permanently deleted and cannot be recovered.\n\n"
-               "Do you want to permanently delete this item?") % name
-        )
-        
-        btn_delete = msg.addButton(tr("Delete"), QMessageBox.ButtonRole.DestructiveRole)
-        btn_cancel = msg.addButton(tr("Cancel"), QMessageBox.ButtonRole.RejectRole)
-        msg.setDefaultButton(btn_cancel)
-        
-        for btn in msg.buttons():
-            btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        msg.exec()
-
+        dlg = TrashUnavailableDialog(path, error_message, self)
+        dlg.exec()
         if self._op_worker:
-            if msg.clickedButton() == btn_delete:
-                self._op_worker.resolve_no_trash("delete")
-            else:
-                self._op_worker.resolve_no_trash("skip")
+            self._op_worker.resolve_no_trash(dlg.resolution, dlg.apply_to_all)
 
     def cmd_MakeDir(self) -> None:
         model = self.active_panel.current_model()

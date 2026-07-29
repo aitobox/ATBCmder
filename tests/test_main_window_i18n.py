@@ -132,3 +132,17 @@ def test_main_window_toolbar_features(qapp):
         if shiboken6.isValid(window):
             shiboken6.delete(window)
         qapp.processEvents()
+
+
+def test_trash_unavailable_dialog(qtbot):
+    from atbcmder.ui.main_window import TrashUnavailableDialog
+    dlg = TrashUnavailableDialog("/path/to/test.txt", "No trash on volume")
+    qtbot.add_widget(dlg)
+    assert dlg.checkbox_apply_all is not None
+    assert dlg.checkbox_apply_all.text() != ""
+    assert dlg.btn_delete is not None
+    
+    dlg.checkbox_apply_all.setChecked(True)
+    dlg._on_accept()
+    assert dlg.resolution == "delete"
+    assert dlg.apply_to_all is True

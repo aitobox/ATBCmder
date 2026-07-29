@@ -159,14 +159,28 @@ class VersionManager:
         header_pattern = rf"^## {re.escape(new_version)}(?:\s+|$)"
         if not re.search(header_pattern, content, re.MULTILINE):
             today = datetime.now().strftime("%Y-%m-%d")
-            new_section = f"\n\n## {new_version} ({today})\n\n- Update version to {new_version}"
-            # Insert after the CurrentVersion line
-            m = re.search(r"^(CurrentVersion:[^\n]*\n)", content, re.MULTILINE)
-            if m:
-                pos = m.end()
-                content = content[:pos] + new_section + content[pos:]
+            new_block = f"## {new_version} ({today})\n\n- Update version to {new_version}\n\n"
+
+            # 1. Try to insert before the first existing '## ' header
+            m_first_header = re.search(r"^(##\s+[^\n]+)", content, re.MULTILINE)
+            if m_first_header:
+                pos = m_first_header.start()
+                content = content[:pos] + new_block + content[pos:]
             else:
-                content = new_section + "\n" + content
+                # 2. Try to insert after 'Release Note:' section header
+                m_rn = re.search(r"^(Release Note:\s*\n=+\s*\n)", content, re.MULTILINE | re.IGNORECASE)
+                if m_rn:
+                    pos = m_rn.end()
+                    content = content[:pos] + new_block + content[pos:]
+                else:
+                    # 3. Fallback: insert after 'CurrentVersion:' line
+                    m_cv = re.search(r"^(CurrentVersion:[^\n]*\n)", content, re.MULTILINE)
+                    if m_cv:
+                        pos = m_cv.end()
+                        content = content[:pos] + "\nRelease Note:\n===========\n\n" + new_block + content[pos:]
+                    else:
+                        content = content + "\n\n" + new_block
+
             if not dry_run:
                 path.write_text(content, encoding="utf-8")
 

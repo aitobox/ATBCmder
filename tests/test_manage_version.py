@@ -45,12 +45,17 @@ def test_version_manager_read_and_set(tmp_path):
 
 def test_release_note_header_update(tmp_path):
     rel_en = tmp_path / "ReleaseNote_en.md"
-    rel_en.write_text("CurrentVersion: 1.0.1\n\n## 1.0.1 (2026-07-22)\n- Initial release\n", encoding="utf-8")
+    rel_en.write_text("CurrentVersion: 1.0.1\n\nRelease Note:\n===========\n\n## 1.0.1 (2026-07-22)\n- Initial release\n", encoding="utf-8")
     
     vm = VersionManager(root_dir=tmp_path)
     vm.update_release_note_header(rel_en, "1.0.2")
     content = rel_en.read_text(encoding="utf-8")
     assert "## 1.0.2 (" in content
+    # Assert 1.0.2 header comes before 1.0.1 header (reverse chronological order)
+    pos_102 = content.index("## 1.0.2")
+    pos_101 = content.index("## 1.0.1")
+    pos_title = content.index("Release Note:")
+    assert pos_title < pos_102 < pos_101
 
 def test_dry_run_does_not_modify(tmp_path):
     pyproj = tmp_path / "pyproject.toml"

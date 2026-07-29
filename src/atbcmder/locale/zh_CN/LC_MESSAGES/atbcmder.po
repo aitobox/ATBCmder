@@ -1999,10 +1999,14 @@ msgstr "Description"
 msgid "Deselect All"
 msgstr "取消全选"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:157
-#: src/atbcmder/ui/options/page_hotkeys.py:488
+msgid "Deselect All (TC Alias)"
+msgstr "取消全选 (TC 兼容别名)"
+
 msgid "Deselect All Files"
 msgstr "取消全选文件"
+
+msgid "Deselect All Files (TC Alias)"
+msgstr "取消全选文件 (TC 兼容别名)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:489
 msgid "Deselect All with Current Extension"
@@ -5726,14 +5730,26 @@ msgstr "安全 删除 (擦除)"
 msgid "Select All"
 msgstr "全选"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:273
+msgid "Select All Items (Core Command)"
+msgstr "全选所有项 (核心主命令)"
+
+msgid "Deselect All Items (Core Command)"
+msgstr "取消全选 (核心主命令)"
+
 msgid "Select All (Plus)"
 msgstr "全选 (加)"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:258
-#: src/atbcmder/ui/options/page_hotkeys.py:390
+msgid "Select All Items / Add to Selection"
+msgstr "加选所有项 (追加全选)"
+
+msgid "Deselect All Items / Remove from Selection"
+msgstr "减选所有项 (强制清除)"
+
 msgid "Select All Files"
 msgstr "选择所有文件"
+
+msgid "Select All Files (TC Alias)"
+msgstr "全选所有文件 (TC 兼容别名)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:264
 msgid "Select All with Current Extension"

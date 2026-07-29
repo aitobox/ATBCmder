@@ -157,8 +157,21 @@ class MainWindow(QMainWindow):
         self._open_viewers: list = []
         
         # Load paths from config
-        left_path = self._cfg.get("panels", "left_path", default=str(Path.home()))
-        right_path = self._cfg.get("panels", "right_path", default=str(Path.home()))
+        from ..core.config import _default_panel_path
+        _safe_fallback = _default_panel_path()
+        left_path = self._cfg.get("panels", "left_path", default=_safe_fallback)
+        right_path = self._cfg.get("panels", "right_path", default=_safe_fallback)
+
+        # Sandbox safety: if a saved path is not readable, fall back to a
+        # path that is guaranteed to work inside the sandbox container so the
+        # app launches silently without error dialogs.
+        for _label, _path_val in [("left", left_path), ("right", right_path)]:
+            if not os.path.isdir(_path_val) or not os.access(_path_val, os.R_OK):
+                if _label == "left":
+                    left_path = _safe_fallback
+                else:
+                    right_path = _safe_fallback
+
         self.left_panel = FilePanel(left_path, self, side="left")
         self.right_panel = FilePanel(right_path, self, side="right")
 

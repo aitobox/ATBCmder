@@ -53,6 +53,25 @@ _CONFIG_DIR = resolve_config_directory()
 
 _CONFIG_FILE = _CONFIG_DIR / "atbcmder.xml"
 
+
+def _default_panel_path() -> str:
+    """Return a safe default path for file panels.
+
+    In the macOS App Sandbox the user's home directory is not accessible
+    without an explicit security-scoped bookmark.  Return the sandbox
+    container ``Data`` directory instead – it is always readable/writable
+    without any entitlements.  Outside the sandbox, fall back to
+    ``Path.home()`` as before.
+    """
+    if sys.platform == "darwin" and "APP_SANDBOX_CONTAINER_ID" in os.environ:
+        container = os.path.expanduser(
+            "~/Library/Containers/com.aitobox.atbcmder/Data"
+        )
+        if os.path.isdir(container):
+            return container
+    return str(Path.home())
+
+
 _DEFAULTS: dict[str, Any] = {
     "window": {
         "width": 1200,
@@ -71,8 +90,8 @@ _DEFAULTS: dict[str, Any] = {
         "attr_poll_interval": 5,
     },
     "panels": {
-        "left_path": str(Path.home()),
-        "right_path": str(Path.home()),
+        "left_path": _default_panel_path(),
+        "right_path": _default_panel_path(),
         "left_tabs": [],
         "right_tabs": [],
         "active_panel": "left",

@@ -1227,29 +1227,47 @@ class FilePanel(QWidget):
         self.activated_file.emit(entry.path)
 
     def _on_load_error(self, msg: str) -> None:
-        """Handle errors emitted when loading a directory (e.g., PermissionError)."""
+        """Handle errors emitted when loading a directory (e.g., PermissionError).
+
+        In the macOS App Sandbox, permission errors manifest as either
+        ``[Errno 1] Operation not permitted`` or ``[Errno 13] Permission
+        denied``.  When detected, we directly invoke the system
+        ``NSOpenPanel`` so the user can grant access with a single click.
+        The resulting security-scoped bookmark is persisted so subsequent
+        launches do not require re-authorization.
+        """
         from ..platform.macos_sandbox import is_sandboxed, get_bookmark_manager
-        
-        if is_sandboxed() and "Permission denied" in msg:
+
+        # Broad pattern match for sandbox permission errors.
+        _PERMISSION_MARKERS = (
+            "Errno 1",
+            "Operation not permitted",
+            "Permission denied",
+            "Errno 13",
+        )
+        is_permission_error = any(m in msg for m in _PERMISSION_MARKERS)
+
+        if is_sandboxed() and is_permission_error:
             model = self.current_model()
             if model:
                 path = model.current_path
-                reply = QMessageBox.question(
-                    self, 
-                    tr("Access Denied"), 
-                    tr("You do not have permission to access:\n\n%s\n\nWould you like to request access?") % path,
-                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
-                )
-                if reply == QMessageBox.StandardButton.Yes:
-                    mgr = get_bookmark_manager()
-                    if mgr.request_access(path, self):
-                        # Retry loading the directory
-                        model.refresh()
-                        return
-                else:
+                mgr = get_bookmark_manager()
+                # Directly show NSOpenPanel – no intermediate confirmation.
+                if mgr.request_access(path, self):
+                    # Access granted & bookmark saved → retry loading.
+                    model.refresh()
                     return
-        
-        # Fallback to standard error display if not handled
+
+                # User cancelled the panel → fall back to the sandbox
+                # container path so the panel shows *something* useful
+                # instead of an error dialog.
+                from ..core.config import _default_panel_path
+                fallback = _default_panel_path()
+                if fallback != path:
+                    model.navigate_to(fallback)
+                return
+
+        # Non-sandbox or non-permission error → standard warning.
         QMessageBox.warning(self, tr("Error loading directory"), msg)
 
     def _on_quick_search_triggered(self, text: str) -> None:

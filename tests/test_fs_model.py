@@ -153,6 +153,7 @@ def test_flat_model_soft_cap(qtbot, tmp_path, monkeypatch):
     _make_tree(tmp_path, n_files=60)
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
     model.set_flat_view(True)
     # Override the soft cap AFTER _load_directory has read config (which
     # may have soft_cap=50000 from the on-disk config file) but before
@@ -229,4 +230,45 @@ def test_select_all_excludes_parent_dir_entry(qtbot, tmp_path):
     assert "file2.txt" in selected_names
 
     model.shutdown()
+
+
+def test_is_dir_checker_valid_and_invalid(qtbot, tmp_path):
+    from atbcmder.core.fs_model import IsDirChecker
+
+    sub_dir = tmp_path / "valid_dir"
+    sub_dir.mkdir()
+    non_existent = tmp_path / "no_such_dir"
+
+    results = []
+
+    checker1 = IsDirChecker(str(sub_dir))
+    checker1.result_ready.connect(lambda p, is_d: results.append((p, is_d)))
+    checker1.start()
+    qtbot.waitUntil(lambda: len(results) == 1, timeout=5000)
+    assert results[0] == (str(sub_dir), True)
+    checker1.wait()
+
+    results.clear()
+    checker2 = IsDirChecker(str(non_existent))
+    checker2.result_ready.connect(lambda p, is_d: results.append((p, is_d)))
+    checker2.start()
+    qtbot.waitUntil(lambda: len(results) == 1, timeout=5000)
+    assert results[0] == (str(non_existent), False)
+    checker2.wait()
+
+
+def test_navigate_to_invalid_directory_emits_load_error(qtbot, tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel
+
+    model = FileSystemModel()
+    errors = []
+    model.load_error.connect(lambda msg: errors.append(msg))
+
+    invalid_path = str(tmp_path / "invalid_path_12345")
+    model.navigate_to(invalid_path)
+
+    qtbot.waitUntil(lambda: len(errors) > 0, timeout=5000)
+    assert f"Not a directory: {invalid_path}" in errors[0]
+    model.shutdown()
+
 

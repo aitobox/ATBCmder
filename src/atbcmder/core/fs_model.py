@@ -26,6 +26,7 @@ from .quick_search import QuickSearchOptions, item_type_matches, matches_name
 from .navigation_history import NavigationHistory
 from .i18n import tr
 from .theme_manager import ThemeManager
+from .io_worker_pool import get_io_pool, do_isdir
 from atbcmder.utils.path_utils import expand_path
 
 logger = logging.getLogger(__name__)
@@ -197,6 +198,30 @@ class FileEntry:
     def perm_str(self) -> str:
 
         return stat.filemode(self.mode) if self.mode else "----------"
+
+
+class IsDirChecker(QThread):
+    """
+    Background worker that checks if a path is a directory
+    using the global IO process pool. Emits the result when done.
+    """
+    result_ready = Signal(str, bool)  # path, is_dir
+
+    def __init__(self, path: str, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self.path = path
+
+    def run(self) -> None:
+        try:
+            pool = get_io_pool()
+            # Submit to process pool
+            future = pool.submit(do_isdir, self.path)
+            # Wait for result (blocks this QThread, but NOT the main GUI thread)
+            is_dir = future.result()
+            self.result_ready.emit(self.path, is_dir)
+        except Exception:
+            # On exception, assume false (or handle safely)
+            self.result_ready.emit(self.path, False)
 
 
 class DirectoryLoader(QThread):
@@ -568,6 +593,8 @@ class FileSystemModel(QAbstractTableModel):
         self._attr_poll_timer = QTimer(self)
         self._attr_poll_timer.timeout.connect(self._poll_attributes)
         self._last_attr_snapshot: dict[str, tuple[int, int]] = {}
+        self._isdir_checker: IsDirChecker | None = None
+        self._nav_token: int = 0
         self.apply_auto_refresh_config()
 
     # ------------------------------------------------------------------
@@ -674,6 +701,17 @@ class FileSystemModel(QAbstractTableModel):
                 loader.cancel()
                 loader.wait()
         self._orphaned_loaders.clear()
+
+        if self._isdir_checker is not None:
+            import shiboken6
+            if shiboken6.isValid(self._isdir_checker):
+                if self._isdir_checker.isRunning():
+                    try:
+                        self._isdir_checker.result_ready.disconnect()
+                    except (TypeError, RuntimeError):
+                        pass
+                    self._isdir_checker.wait()
+            self._isdir_checker = None
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
         return len(self._entries)
@@ -868,15 +906,47 @@ class FileSystemModel(QAbstractTableModel):
         if not is_vfs:
             path = os.path.normpath(expand_path(path))
 
-        if not is_vfs and not os.path.isdir(path):
-            self.load_error.emit(f"Not a directory: {path}")
-            return
         if self._path == path:
             return
+
         # Auto-exit flat view when navigating to a different directory.
         if self._flat_view:
             self._flat_view = False
             self.flat_view_changed.emit(False)
+
+        self._nav_token += 1
+        token = self._nav_token
+        self._is_loading_flag = True
+
+        if is_vfs:
+            self._on_isdir_result(path, True, push_history, token)
+        else:
+            if self._isdir_checker is not None:
+                import shiboken6
+                if shiboken6.isValid(self._isdir_checker):
+                    if self._isdir_checker.isRunning():
+                        try:
+                            self._isdir_checker.result_ready.disconnect()
+                        except (TypeError, RuntimeError):
+                            pass
+                self._isdir_checker = None
+
+            checker = IsDirChecker(path, self)
+            self._isdir_checker = checker
+            checker.result_ready.connect(
+                lambda p, is_d, ph=push_history, t=token: self._on_isdir_result(p, is_d, ph, t)
+            )
+            checker.finished.connect(checker.deleteLater)
+            checker.start()
+
+    def _on_isdir_result(self, path: str, is_dir: bool, push_history: bool, token: int) -> None:
+        if token != self._nav_token:
+            return
+        if not is_dir:
+            self._is_loading_flag = False
+            self.load_error.emit(f"Not a directory: {path}")
+            return
+
         if push_history:
             self._nav_history.push(
                 path,

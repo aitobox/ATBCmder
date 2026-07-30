@@ -17,7 +17,7 @@ def test_vfs_path_parsing_and_loading(qtbot, tmp_path):
     vfs_path = f"vfs://{archive_path}/"
     model.navigate_to(vfs_path)
 
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
 
     entries = model.entries
     assert len(entries) > 0
@@ -26,7 +26,7 @@ def test_vfs_path_parsing_and_loading(qtbot, tmp_path):
     assert "folder1" in names
 
     model.navigate_to(f"vfs://{archive_path}/folder1/")
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
     names = [e.name for e in model.entries]
     assert "file.txt" in names
 
@@ -47,13 +47,13 @@ def test_vfs_tar_support(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(f"vfs://{archive_path}/")
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
 
     names = [e.name for e in model.entries]
     assert "folder1" in names
 
     model.navigate_to(f"vfs://{archive_path}/folder1/")
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
     names = [e.name for e in model.entries]
     assert "file.txt" in names
 
@@ -66,7 +66,7 @@ def test_vfs_invalid_path(qtbot):
     model.load_error.connect(errors.append)
 
     model.navigate_to("vfs:///nonexistent/file.zip/")
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
 
     assert len(errors) > 0 or len(model.entries) == 0
 
@@ -82,7 +82,7 @@ def test_vfs_unknown_format(qtbot, tmp_path):
     model.load_error.connect(errors.append)
 
     model.navigate_to(f"vfs://{archive_path}/")
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
 
     assert len(errors) > 0 or len(model.entries) == 0
 
@@ -100,11 +100,11 @@ def test_vfs_navigate_back_from_root(qtbot, tmp_path):
     model = FileSystemModel()
     vfs_path = f"vfs://{archive_path}/"
     model.navigate_to(vfs_path)
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
     assert len(model.entries) > 0
 
     model.navigate_parent()
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
     assert model.current_path == str(tmp_path)
     names = [e.name for e in model.entries]
     assert "test.zip" in names
@@ -124,22 +124,22 @@ def test_vfs_navigate_inside_subdirectory_and_back(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(f"vfs://{archive_path}/")
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
 
     model.navigate_to(f"vfs://{archive_path}/folder1/")
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
     names = [e.name for e in model.entries]
     assert "file.txt" in names
     assert "sub" in names
 
     model.navigate_parent()
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
     assert model.current_path == f"vfs://{archive_path}/"
     names = [e.name for e in model.entries]
     assert "folder1" in names
 
     model.navigate_parent()
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
     assert model.current_path == str(tmp_path)
 
 

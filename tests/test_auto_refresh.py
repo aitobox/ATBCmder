@@ -37,6 +37,7 @@ def test_attr_polling_setup(qtbot, tmp_path):
     
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model._attr_poll_timer.isActive(), timeout=5000)
     
     assert hasattr(model, '_attr_poll_timer')
     assert model._attr_poll_timer.isActive()

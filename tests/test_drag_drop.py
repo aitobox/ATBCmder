@@ -47,21 +47,24 @@ def test_drop_event_emits_signal(qtbot):
     
     try:
         emitted = []
-        view.files_dropped.connect(lambda p, d, m: emitted.append((p, d, m)))
+        # FileTableView.dropEvent now emits drop_requested (not files_dropped)
+        view.drop_requested.connect(lambda p, d, a: emitted.append((p, d, a)))
         
         event = Mock()
         mime_data = QMimeData()
         mime_data.setUrls([QUrl.fromLocalFile("/tmp/file1.txt"), QUrl.fromLocalFile("/tmp/file2.txt")])
         event.mimeData.return_value = mime_data
         event.modifiers.return_value = Qt.KeyboardModifier.NoModifier
+        event.dropAction.return_value = Qt.DropAction.CopyAction
         
         view.dropEvent(event)
         
         assert len(emitted) == 1
-        paths, dest, move = emitted[0]
+        paths, dest, action = emitted[0]
         assert paths == ["/tmp/file1.txt", "/tmp/file2.txt"]
         assert dest == "/tmp"
-        assert move is False
+        # No modifiers → CopyAction (default)
+        assert action == Qt.DropAction.CopyAction
         event.acceptProposedAction.assert_called_once()
     finally:
         if model._loader:
@@ -74,31 +77,34 @@ def test_drop_event_with_modifiers(qtbot):
     qtbot.addWidget(view)
     
     try:
-        # Test Shift Modifier
         emitted = []
-        view.files_dropped.connect(lambda p, d, m: emitted.append((p, d, m)))
+        # FileTableView.dropEvent now emits drop_requested (not files_dropped)
+        view.drop_requested.connect(lambda p, d, a: emitted.append((p, d, a)))
         
-        event_shift = Mock()
-        mime_data_shift = QMimeData()
-        mime_data_shift.setUrls([QUrl.fromLocalFile("/tmp/file1.txt")])
-        event_shift.mimeData.return_value = mime_data_shift
-        event_shift.modifiers.return_value = Qt.KeyboardModifier.ShiftModifier
-        
-        view.dropEvent(event_shift)
-        assert len(emitted) == 1
-        assert emitted[0][2] is True
-        
-        # Test Control Modifier
-        emitted.clear()
+        # Test ControlModifier (Cmd on macOS) → MoveAction
         event_ctrl = Mock()
         mime_data_ctrl = QMimeData()
         mime_data_ctrl.setUrls([QUrl.fromLocalFile("/tmp/file1.txt")])
         event_ctrl.mimeData.return_value = mime_data_ctrl
         event_ctrl.modifiers.return_value = Qt.KeyboardModifier.ControlModifier
+        event_ctrl.dropAction.return_value = Qt.DropAction.CopyAction
         
         view.dropEvent(event_ctrl)
         assert len(emitted) == 1
-        assert emitted[0][2] is True
+        assert emitted[0][2] == Qt.DropAction.MoveAction
+
+        # Test AltModifier (Option on macOS) → CopyAction
+        emitted.clear()
+        event_alt = Mock()
+        mime_data_alt = QMimeData()
+        mime_data_alt.setUrls([QUrl.fromLocalFile("/tmp/file1.txt")])
+        event_alt.mimeData.return_value = mime_data_alt
+        event_alt.modifiers.return_value = Qt.KeyboardModifier.AltModifier
+        event_alt.dropAction.return_value = Qt.DropAction.CopyAction
+        
+        view.dropEvent(event_alt)
+        assert len(emitted) == 1
+        assert emitted[0][2] == Qt.DropAction.CopyAction
     finally:
         if model._loader:
             model._loader.wait()

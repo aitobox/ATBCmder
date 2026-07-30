@@ -620,8 +620,11 @@ class FileTableView(QTableView):
     def dragMoveEvent(self, event: QDragMoveEvent) -> None:
         if event.mimeData().hasFormat("text/uri-list"):
             try:
-                if event.modifiers() & Qt.KeyboardModifier.AltModifier:
+                modifiers = event.modifiers()
+                if modifiers & Qt.KeyboardModifier.ControlModifier:   # Cmd on macOS → Move
                     event.setDropAction(Qt.DropAction.MoveAction)
+                elif modifiers & Qt.KeyboardModifier.AltModifier:     # Option on macOS → Copy
+                    event.setDropAction(Qt.DropAction.CopyAction)
             except TypeError:
                 pass
 
@@ -658,8 +661,12 @@ class FileTableView(QTableView):
                 action = event.dropAction()
                 try:
                     modifiers = event.modifiers()
-                    if modifiers & (Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.AltModifier):
+                    if modifiers & Qt.KeyboardModifier.ControlModifier:   # Cmd on macOS → Move
                         action = Qt.DropAction.MoveAction
+                    elif modifiers & Qt.KeyboardModifier.AltModifier:     # Option on macOS → Copy
+                        action = Qt.DropAction.CopyAction
+                    else:
+                        action = Qt.DropAction.CopyAction  # default
                 except TypeError:
                     pass
 
@@ -675,7 +682,6 @@ class FileTableView(QTableView):
                     pass
 
                 move = (action == Qt.DropAction.MoveAction)
-                self.files_dropped.emit(paths, dest_dir, move)
                 self.drop_requested.emit(paths, dest_dir, action)
                 event.acceptProposedAction()
                 return
@@ -1289,8 +1295,11 @@ class FilePanel(QWidget):
     def dragMoveEvent(self, event: QDragMoveEvent) -> None:
         if event.mimeData().hasFormat("text/uri-list"):
             try:
-                if event.modifiers() & Qt.KeyboardModifier.AltModifier:
+                modifiers = event.modifiers()
+                if modifiers & Qt.KeyboardModifier.ControlModifier:   # Cmd on macOS → Move
                     event.setDropAction(Qt.DropAction.MoveAction)
+                elif modifiers & Qt.KeyboardModifier.AltModifier:     # Option on macOS → Copy
+                    event.setDropAction(Qt.DropAction.CopyAction)
             except TypeError:
                 pass
             event.acceptProposedAction()
@@ -1305,8 +1314,12 @@ class FilePanel(QWidget):
                 action = event.dropAction()
                 try:
                     modifiers = event.modifiers()
-                    if modifiers & (Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.AltModifier):
+                    if modifiers & Qt.KeyboardModifier.ControlModifier:   # Cmd on macOS → Move
                         action = Qt.DropAction.MoveAction
+                    elif modifiers & Qt.KeyboardModifier.AltModifier:     # Option on macOS → Copy
+                        action = Qt.DropAction.CopyAction
+                    else:
+                        action = Qt.DropAction.CopyAction  # default
                 except TypeError:
                     pass
                 dest_dir = self.current_model().current_path if self.current_model() else ""

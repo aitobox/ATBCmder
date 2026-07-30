@@ -118,6 +118,10 @@ class ClipboardService(QObject):
         """Get current set of cut file paths."""
         return frozenset(self._cut_paths)
 
+    def is_path_cut(self, path: str) -> bool:
+        """O(1) membership check — use in hot paths like paint()."""
+        return path in self._cut_paths
+
     def get_clipboard_state(self) -> tuple[list[str], bool]:
         """Consult bridge to get current clipboard (paths, is_cut)."""
         files = self._bridge.read_clipboard_files()

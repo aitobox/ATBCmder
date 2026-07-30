@@ -1,6 +1,6 @@
 """Protocol interface for macOS Finder integration bridge."""
 
-from typing import Protocol, runtime_checkable
+from typing import Callable, Protocol, runtime_checkable
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QApplication
 
@@ -21,6 +21,10 @@ class FinderBridge(Protocol):
         """Get system icon for file, used for drag preview."""
         ...
 
-    def register_services(self, app: QApplication) -> None:
+    def register_services(
+        self,
+        app: QApplication | None = None,
+        on_open_files: Callable[[list[str]], None] | None = None,
+    ) -> None:
         """Register macOS Services menu handler."""
         ...

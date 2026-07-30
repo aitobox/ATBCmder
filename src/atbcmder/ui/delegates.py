@@ -31,7 +31,7 @@ class RenameDelegate(QStyledItemDelegate):
             try:
                 cfg = Config()
                 if hasattr(cfg, "clipboard_service") and cfg.clipboard_service:
-                    is_cut = path in cfg.clipboard_service.get_cut_paths()
+                    is_cut = cfg.clipboard_service.is_path_cut(path)
             except Exception:
                 is_cut = False
 

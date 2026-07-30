@@ -1,6 +1,7 @@
 """Fallback/Stub implementation of FinderBridge protocol."""
 
 import os
+from typing import Callable
 from PySide6.QtCore import QUrl, QMimeData
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QApplication
@@ -37,5 +38,9 @@ class StubFinder(FinderBridge):
     def get_file_icon_pixmap(self, path: str, size: int = 32) -> QPixmap | None:
         return None
 
-    def register_services(self, app: QApplication) -> None:
+    def register_services(
+        self,
+        app: QApplication | None = None,
+        on_open_files: Callable[[list[str]], None] | None = None,
+    ) -> None:
         pass

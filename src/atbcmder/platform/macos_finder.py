@@ -1,6 +1,7 @@
 """macOS specific implementation of FinderBridge protocol using PyObjC."""
 
 import os
+from typing import Callable
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import QApplication
 
@@ -22,6 +23,9 @@ try:
     class ATBCmderServiceHandler(NSObject):
         """Service provider for macOS Services menu integration."""
 
+        # Class-level callback set by MacOSFinder.register_services
+        _on_open_files: Callable[[list[str]], None] | None = None
+
         @objc.typedSelector(b"v@:@@o^@")
         def openFiles_userData_error_(self, pasteboard, userData, error):
             types = pasteboard.types()
@@ -31,7 +35,8 @@ try:
                 urls = pasteboard.readObjectsForClasses_options_(classes, options)
                 if urls:
                     paths = [url.path() for url in urls if url.path()]
-                    # Service provider handler hook for openFiles
+                    if paths and self._on_open_files is not None:
+                        self._on_open_files(paths)
             return None
 
 except ImportError:
@@ -107,10 +112,23 @@ class MacOSFinder(FinderBridge):
             return QPixmap.fromImage(image)
         return None
 
-    def register_services(self, app: QApplication) -> None:
-        """Register macOS Services menu provider."""
+    def register_services(
+        self,
+        app: QApplication | None = None,
+        on_open_files: Callable[[list[str]], None] | None = None,
+    ) -> None:
+        """Register macOS Services menu provider.
+
+        Args:
+            app: QApplication instance (unused, kept for signature compatibility).
+            on_open_files: Optional callback invoked with a list of file paths
+                when the user triggers the Services → Open Files action.
+        """
         if not HAS_APPKIT or "ATBCmderServiceHandler" not in globals():
             return
+
+        # Store callback on the class so the ObjC handler can reach it
+        ATBCmderServiceHandler._on_open_files = on_open_files  # type: ignore[assignment]
 
         ns_app = NSApplication.sharedApplication()
         self._service_handler = ATBCmderServiceHandler.alloc().init()

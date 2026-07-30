@@ -319,9 +319,17 @@ class MainWindow(QMainWindow):
         self.left_panel.switch_panel_requested.connect(self.toggle_panel_focus)
         self.right_panel.switch_panel_requested.connect(self.toggle_panel_focus)
 
-        # Connect drag and drop signals
+        # Connect drag and drop signals.
+        # files_dropped: legacy bool-based signal (thumbnail_view still emits it).
+        # drop_requested: newer DropAction-based signal (FileTableView canonical path).
         self.left_panel.files_dropped.connect(self._on_files_dropped)
         self.right_panel.files_dropped.connect(self._on_files_dropped)
+        self.left_panel.drop_requested.connect(
+            lambda paths, dest, action: self._on_files_dropped(paths, dest, action == Qt.DropAction.MoveAction)
+        )
+        self.right_panel.drop_requested.connect(
+            lambda paths, dest, action: self._on_files_dropped(paths, dest, action == Qt.DropAction.MoveAction)
+        )
 
         # Connect activated file signals
         self.left_panel.activated_file.connect(self._open_file)

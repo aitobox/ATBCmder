@@ -1,53 +1,30 @@
-# Task 1 Report: Hotlist Configuration Core
+# Task 1 Report: Platform Abstraction Layer (Interfaces and Stub)
 
-## Implemented
-- Created `HotlistConfig` singleton class in `src/atbcmder/core/hotlist_config.py` to manage `<config_dir>/atbhotlist.xml`.
-- Implemented `get(*keys, default=None)` and `set(*keys_and_value)` supporting calls with or without the `"hotlist"` section prefix for complete backwards compatibility.
-- Created `src/atbcmder/resources/default_hotlist.xml` seeded with macOS default directories (Home, Desktop, Downloads, Documents, Applications).
-- Added legacy bookmarks migration logic to automatically migrate legacy `bookmarks` list from `Config()` into `HotlistConfig`.
-- Added `_initialize_hotlist_config()` in `src/atbcmder/main.py` to mirror `_initialize_favtab_config()`.
+## Summary of Work
+Implemented Task 1 of the Finder Drag & Drop feature plan. Created the platform abstraction layer foundation (`FinderBridge` protocol and `StubFinder` implementation) along with comprehensive unit tests without requiring a Qt event loop.
 
-## TDD Evidence
+## Files Created
+- `src/atbcmder/platform/finder_bridge.py`: Defines `@runtime_checkable` `FinderBridge(Protocol)` interface.
+- `src/atbcmder/platform/stub_finder.py`: Implements `StubFinder` plain class adhering to `FinderBridge` protocol.
+- `tests/test_stub_finder.py`: Unit tests mocking `QApplication.clipboard()` to verify pure logic without initializing `QApplication`.
 
-### RED
-Command run:
-```bash
-PYTHONPATH=src pytest tests/test_hotlist_config.py -v
-```
-Failing output:
-```
-ImportError while importing test module 'tests/test_hotlist_config.py'.
-...
-E   ModuleNotFoundError: No module named 'atbcmder.core.hotlist_config'
-```
-*Why expected:* `HotlistConfig` class and module did not exist yet before implementation.
+## Key Implementation Details
+1. `FinderBridge`: Defined as a `typing.Protocol` with `@runtime_checkable` decorator to allow type checking and runtime validation.
+2. `StubFinder`: Plain Python class (NOT a QObject) implementing all four methods:
+   - `read_clipboard_files()`: Safely handles null clipboard / mimeData, parses `QUrl`s and extracts local files as `(path, False)`.
+   - `write_clipboard_files()`: Instantiates a **fresh** `QMimeData` object (avoiding null reference issues), filters existing local file paths using `os.path.exists()`, sets `QUrl.fromLocalFile()`, and passes it to `clipboard().setMimeData()`.
+   - `get_file_icon_pixmap()`: Returns `None` as fallback.
+   - `register_services()`: No-op stub.
 
-### GREEN
-Command run:
-```bash
-PYTHONPATH=src pytest tests/test_hotlist_config.py -v
-```
-Passing output:
-```
-tests/test_hotlist_config.py::test_hotlist_config_singleton PASSED       [ 20%]
-tests/test_hotlist_config.py::test_hotlist_config_get_and_set PASSED     [ 40%]
-tests/test_hotlist_config.py::test_hotlist_config_save_and_load PASSED   [ 60%]
-tests/test_hotlist_config.py::test_hotlist_config_legacy_bookmarks_migration PASSED [ 80%]
-tests/test_hotlist_config.py::test_hotlist_config_corrupted_xml_logging PASSED [100%]
+## Test Results
+- Unit test suite `tests/test_stub_finder.py`: 7/7 passed.
+- Full pytest suite `PYTHONPATH=src pytest tests/ -v`: 465 passed, 1 pre-existing failure (`test_tab_panel_focus_navigation`).
 
-============================== 5 passed in 0.05s ===============================
-```
+## Self-Review
+- Checked `StubFinder` inherits from `FinderBridge` / implements all protocol methods cleanly.
+- Verified `write_clipboard_files` instantiates a new `QMimeData` instance.
+- Verified unit tests do not spawn a `QApplication` event loop and mock Qt clipboard calls appropriately.
+- Verified git status is clean and changes committed cleanly.
 
-## Files Changed
-- `src/atbcmder/core/hotlist_config.py` (New)
-- `src/atbcmder/resources/default_hotlist.xml` (New)
-- `tests/test_hotlist_config.py` (New)
-- `src/atbcmder/main.py` (Modified)
-
-## Self-Review Findings
-- Completeness: All requirements met. Singleton, defaults, `get`/`set` parity, and migration fully covered.
-- Quality: Standard type hints and clean docstrings added.
-- Testing: 5/5 new tests passing; full suite clean.
-
-## Issues / Concerns
-- None.
+## Commits
+- `4535dbf`: feat: add FinderBridge protocol and stub implementation

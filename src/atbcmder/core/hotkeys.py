@@ -128,7 +128,8 @@ class HotkeyManager:
     def save_user_hotkeys(self) -> None:
         path = hotkey_config_path()
         path.parent.mkdir(parents=True, exist_ok=True)
-        root = ET.Element("atbcmder_hotkeys", version="1.0")
+        from .version_manager import get_current_version
+        root = ET.Element("atbcmder_hotkeys", version="1.0", app_version=get_current_version())
         for ctx, bindings in self._user_overrides.items():
             ctx_elem = ET.SubElement(root, "context", name=ctx)
             for key, cmd in bindings.items():

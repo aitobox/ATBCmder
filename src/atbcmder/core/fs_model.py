@@ -26,6 +26,7 @@ from .quick_search import QuickSearchOptions, item_type_matches, matches_name
 from .navigation_history import NavigationHistory
 from .i18n import tr
 from .theme_manager import ThemeManager
+from atbcmder.utils.path_utils import expand_path
 
 logger = logging.getLogger(__name__)
 
@@ -865,7 +866,7 @@ class FileSystemModel(QAbstractTableModel):
             self.exit_semantic_results()
         is_vfs = path.startswith("vfs://")
         if not is_vfs:
-            path = os.path.normpath(os.path.expanduser(path))
+            path = os.path.normpath(expand_path(path))
 
         if not is_vfs and not os.path.isdir(path):
             self.load_error.emit(f"Not a directory: {path}")

@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Literal, Optional
 
+from atbcmder.utils.path_utils import expand_path
+
 from atbcmder.core.cmd_registry import get_registry
 
 
@@ -135,10 +137,8 @@ def _looks_like_path(text: str) -> bool:
 
 
 def _expand_path(path: str) -> str:
-    """Expand ~ and environment variables in *path*."""
-    path = os.path.expanduser(path)
-    path = os.path.expandvars(path)
-    return path
+    """Expand ~, $VAR, and %VAR% variables in *path* (delegates to shared utility)."""
+    return expand_path(path)
 
 
 # ---------------------------------------------------------------------------

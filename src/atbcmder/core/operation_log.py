@@ -1,10 +1,7 @@
 """Double Commander compatible file-operation logging."""
 from __future__ import annotations
 
-import getpass
-import os
 import re
-import tempfile
 import threading
 from datetime import datetime
 from enum import Enum
@@ -13,6 +10,7 @@ from typing import Iterable
 
 from atbcmder.core import config as config_module
 from atbcmder.core.config import Config
+from atbcmder.utils.path_utils import expand_path as _expand_path_base, _PERCENT_VAR_RE
 
 
 class LogCategory(str, Enum):
@@ -37,27 +35,22 @@ _STATUS_PREFIX = {
     LogStatus.ERROR: "Error: ",
 }
 _WRITE_LOCK = threading.RLock()
-_PERCENT_ENV_RE = re.compile(r"%([^%]+)%")
 
 
 def expand_log_filename(filename: str) -> str:
-    config_dir = str(config_module.config_directory())
-    replacements = {
-        "ATMCMDER_CONFIG_PATH": config_dir,
-        "COMMANDER_PATH": str(Path(__file__).resolve().parents[3]),
-        "HOME": str(Path.home()),
-        "TEMP": tempfile.gettempdir(),
-        "TMP": tempfile.gettempdir(),
-        "TODAYSDATE": datetime.now().strftime("%Y-%m-%d"),
-        "CURRENTUSER": getpass.getuser(),
-    }
+    """Expand all path variables in a log filename, including %TODAYSDATE%."""
+    # Expand the log-specific %TODAYSDATE% token before handing off to the
+    # shared expand_path utility (which handles all other built-in variables).
+    todays_date = datetime.now().strftime("%Y-%m-%d")
 
-    def replace_percent(match: re.Match[str]) -> str:
-        name = match.group(1)
-        return replacements.get(name.upper(), os.environ.get(name, match.group(0)))
+    def _replace_date(match: re.Match[str]) -> str:
+        name = match.group(1).upper()
+        if name == "TODAYSDATE":
+            return todays_date
+        return match.group(0)  # leave others for expand_path
 
-    expanded = _PERCENT_ENV_RE.sub(replace_percent, filename)
-    return os.path.expanduser(os.path.expandvars(expanded))
+    filename = _PERCENT_VAR_RE.sub(_replace_date, filename)
+    return _expand_path_base(filename)
 
 
 def actual_log_path(

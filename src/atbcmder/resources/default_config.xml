@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-  <!-- ATBCmder 1.1.0 exported -->
+  <!-- ATBCmder 1.2.0 exported -->
 <CONFIG>
   <Item Key="window">
     <width Value="1920"/>
@@ -613,7 +613,7 @@
       <Item Value="950"/>
     </splitter>
   </Item>
-  <Item Value="1.1.0" Key="System/LastVersion"/>
+  <Item Value="1.2.0" Key="System/LastVersion"/>
   <Item Key="middle_toolbar">
     <bar_size Value="24"/>
     <icon_size Value="24"/>

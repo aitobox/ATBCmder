@@ -575,6 +575,15 @@ class Config:
         """Recursively update configuration with a dictionary of changes."""
         _deep_merge(self._data, overrides)
 
+    @property
+    def clipboard_service(self) -> Any:
+        """Lazy-instantiated ClipboardService singleton access point."""
+        if not hasattr(self, "_clipboard_service"):
+            from atbcmder.core.clipboard_service import ClipboardService
+            self._clipboard_service = ClipboardService()
+        return self._clipboard_service
+
+
 
 def config_directory() -> Path:
     return _CONFIG_DIR

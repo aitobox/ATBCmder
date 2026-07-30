@@ -37,6 +37,7 @@ class FileTableView(QTableView):
     activated_entry = Signal(FileEntry)
     space_pressed = Signal(int)
     files_dropped = Signal(list, str, bool)
+    drop_requested = Signal(list, str, Qt.DropAction)
     quick_search_triggered = Signal(str)
 
     def focusNextPrevChild(self, next: bool) -> bool:
@@ -109,6 +110,19 @@ class FileTableView(QTableView):
         self._right_click_timer.timeout.connect(self._on_right_click_timeout)
         self._right_click_pos = None
         self._is_background_click = False
+
+        # Spring-loaded folder timer
+        self._spring_timer = QTimer(self)
+        self._spring_timer.setSingleShot(True)
+        self._spring_timer.timeout.connect(self._on_spring_timer_timeout)
+        self._spring_target_dir: str | None = None
+
+        try:
+            cs = self._cfg.clipboard_service
+            if cs:
+                cs.clipboard_changed.connect(self.viewport().update)
+        except Exception:
+            pass
 
         # Detect manual user drags to auto-disable auto-fit and persist widths.
         # Connected LAST, after all programmatic column setup (sorting, dnd,
@@ -541,6 +555,17 @@ class FileTableView(QTableView):
 
         super().keyPressEvent(event)
 
+    def _stop_spring_loaded_timer(self) -> None:
+        if hasattr(self, "_spring_timer") and self._spring_timer.isActive():
+            self._spring_timer.stop()
+        self._spring_target_dir = None
+
+    def _on_spring_timer_timeout(self) -> None:
+        if self._spring_target_dir:
+            path = self._spring_target_dir
+            self._stop_spring_loaded_timer()
+            self.model().navigate_to(path)
+
     def startDrag(self, supportedActions: Qt.DropAction) -> None:
         model = self.model()
         if not model:
@@ -566,7 +591,24 @@ class FileTableView(QTableView):
         
         drag = QDrag(self)
         drag.setMimeData(mime_data)
-        
+
+        pixmap = None
+        if len(paths) == 1:
+            try:
+                cfg = Config()
+                if hasattr(cfg, "clipboard_service") and cfg.clipboard_service and cfg.clipboard_service.finder:
+                    pixmap = cfg.clipboard_service.finder.get_file_icon_pixmap(paths[0], 32)
+            except Exception:
+                pixmap = None
+
+        if not pixmap or pixmap.isNull():
+            from PySide6.QtWidgets import QStyle
+            pixmap = self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon).pixmap(32, 32)
+
+        if pixmap and not pixmap.isNull():
+            drag.setPixmap(pixmap)
+            drag.setHotSpot(QPoint(pixmap.width() // 2, pixmap.height() // 2))
+
         drag.exec(supportedActions)
 
     def dragEnterEvent(self, event: QDragEnterEvent) -> None:
@@ -577,19 +619,64 @@ class FileTableView(QTableView):
 
     def dragMoveEvent(self, event: QDragMoveEvent) -> None:
         if event.mimeData().hasFormat("text/uri-list"):
+            try:
+                if event.modifiers() & Qt.KeyboardModifier.AltModifier:
+                    event.setDropAction(Qt.DropAction.MoveAction)
+            except TypeError:
+                pass
+
+            try:
+                pos = event.position().toPoint()
+                index = self.indexAt(pos)
+                if index.isValid():
+                    entry = self.model().entry_at(index.row())
+                    if entry and entry.is_dir and entry.name != "..":
+                        if self._spring_target_dir != entry.path:
+                            self._spring_target_dir = entry.path
+                            self._spring_timer.start(750)
+                    else:
+                        self._stop_spring_loaded_timer()
+                else:
+                    self._stop_spring_loaded_timer()
+            except (AttributeError, TypeError):
+                self._stop_spring_loaded_timer()
+
             event.acceptProposedAction()
         else:
             super().dragMoveEvent(event)
 
+    def dragLeaveEvent(self, event) -> None:
+        self._stop_spring_loaded_timer()
+        super().dragLeaveEvent(event)
+
     def dropEvent(self, event: QDropEvent) -> None:
+        self._stop_spring_loaded_timer()
         if event.mimeData().hasFormat("text/uri-list"):
             urls = event.mimeData().urls()
             paths = [url.toLocalFile() for url in urls if url.isLocalFile()]
             if paths:
-                modifiers = event.modifiers()
-                move = bool(modifiers & (Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.ControlModifier))
+                action = event.dropAction()
+                try:
+                    modifiers = event.modifiers()
+                    if modifiers & (Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.AltModifier):
+                        action = Qt.DropAction.MoveAction
+                except TypeError:
+                    pass
+
                 dest_dir = self.model().current_path
+                try:
+                    pos = event.position().toPoint()
+                    index = self.indexAt(pos)
+                    if index.isValid():
+                        entry = self.model().entry_at(index.row())
+                        if entry and entry.is_dir and entry.name != "..":
+                            dest_dir = entry.path
+                except (AttributeError, TypeError):
+                    pass
+
+                move = (action == Qt.DropAction.MoveAction)
                 self.files_dropped.emit(paths, dest_dir, move)
+                self.drop_requested.emit(paths, dest_dir, action)
                 event.acceptProposedAction()
                 return
         super().dropEvent(event)
@@ -602,6 +689,7 @@ class FilePanelTab(QWidget):
     path_changed = Signal(str)
     activated_entry = Signal(FileEntry)
     files_dropped = Signal(list, str, bool)
+    drop_requested = Signal(list, str, Qt.DropAction)
     quick_search_triggered = Signal(str)
 
     def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left") -> None:
@@ -645,6 +733,8 @@ class FilePanelTab(QWidget):
             v.activated_entry.connect(self._on_activated_entry)
             v.space_pressed.connect(self.model.toggle_selection)
             v.files_dropped.connect(self.files_dropped.emit)
+            if hasattr(v, "drop_requested"):
+                v.drop_requested.connect(self.drop_requested.emit)
             if hasattr(v, "quick_search_triggered"):
                 v.quick_search_triggered.connect(self.quick_search_triggered.emit)
 
@@ -749,6 +839,7 @@ class FilePanel(QWidget):
     path_changed = Signal(str)
     activated_file = Signal(str)  # filepath
     files_dropped = Signal(list, str, bool)
+    drop_requested = Signal(list, str, Qt.DropAction)
     switch_panel_requested = Signal()
 
     def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left") -> None:
@@ -898,6 +989,9 @@ class FilePanel(QWidget):
         self.tab_widget.currentChanged.connect(self._on_tab_changed)
         self.path_edit.returnPressed.connect(self._on_path_edit_return_pressed)
         
+        # Enable drag and drop on panel container
+        self.setAcceptDrops(True)
+
         # Init first tab
         self.add_tab(initial_path)
         
@@ -1177,12 +1271,49 @@ class FilePanel(QWidget):
         tab.activated_entry.connect(self._on_entry_activated)
         tab.model.status_changed.connect(self.status_label.setText)
         tab.files_dropped.connect(self.files_dropped.emit)
+        if hasattr(tab, "drop_requested"):
+            tab.drop_requested.connect(self.drop_requested.emit)
         tab.quick_search_triggered.connect(self._on_quick_search_triggered)
         tab.model.load_error.connect(self._on_load_error)
         
         self.tabs.append(tab)
         self.tab_widget.addTab(tab, os.path.basename(path) or path)
         self.tab_widget.setCurrentWidget(tab)
+
+    def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            event.acceptProposedAction()
+        else:
+            super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event: QDragMoveEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            try:
+                if event.modifiers() & Qt.KeyboardModifier.AltModifier:
+                    event.setDropAction(Qt.DropAction.MoveAction)
+            except TypeError:
+                pass
+            event.acceptProposedAction()
+        else:
+            super().dragMoveEvent(event)
+
+    def dropEvent(self, event: QDropEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            urls = event.mimeData().urls()
+            paths = [url.toLocalFile() for url in urls if url.isLocalFile()]
+            if paths:
+                action = event.dropAction()
+                try:
+                    modifiers = event.modifiers()
+                    if modifiers & (Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.AltModifier):
+                        action = Qt.DropAction.MoveAction
+                except TypeError:
+                    pass
+                dest_dir = self.current_model().current_path if self.current_model() else ""
+                self.drop_requested.emit(paths, dest_dir, action)
+                event.acceptProposedAction()
+                return
+        super().dropEvent(event)
 
     def close_tab(self, index: int) -> None:
         if len(self.tabs) <= 1:

@@ -217,16 +217,6 @@ _DEFAULTS: dict[str, Any] = {
         "wait_time_ms": 2000,
         "auto_indent": True,
     },
-    "hotlist": {
-        "items": [],
-        "add_target": False,
-        "full_expand": False,
-        "show_path_in_popup": False,
-        "show_only_valid_env": True,
-        "insert_position": "smart",
-        "filename_style": "absolute",
-        "path_relative_to": "%COMMANDER_PATH%",
-    },
     "quick_search": {
         "match_beginning": True,
         "match_ending": True,
@@ -496,20 +486,6 @@ class Config:
             # Migration: purge legacy hotkeys block from atbcmder.xml
             if "hotkeys" in self._data:
                 del self._data["hotkeys"]
-                self.save()
-
-            # Migration: bookmarks -> hotlist
-            if "bookmarks" in self._data and isinstance(self._data["bookmarks"], list):
-                old_bookmarks = self._data["bookmarks"]
-                items = self._data.get("hotlist", {}).get("items", [])
-                for p in old_bookmarks:
-                    if isinstance(p, str) and p:
-                        items.append({"name": os.path.basename(p), "path": p})
-                
-                if "hotlist" not in self._data:
-                    self._data["hotlist"] = {}
-                self._data["hotlist"]["items"] = items
-                del self._data["bookmarks"]
                 self.save()
 
             # Migration: auto_fit_columns -> auto_fit_mode

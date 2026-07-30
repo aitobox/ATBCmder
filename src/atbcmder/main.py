@@ -80,6 +80,38 @@ def _initialize_favtab_config() -> None:
                 print(f"Failed to copy default favtab config: {e}")
 
 
+def _initialize_hotlist_config() -> None:
+    from .core.config import config_directory, Config
+    from .core.hotlist_config import HotlistConfig
+    import importlib.resources
+    import shutil
+
+    hotlist_file = config_directory() / "atbhotlist.xml"
+    if not hotlist_file.exists():
+        cfg = Config()
+        old_hotlist = cfg.get("hotlist")
+        old_bookmarks = cfg.get("bookmarks")
+
+        if old_hotlist or old_bookmarks:
+            # Migration
+            HotlistConfig()
+            if "hotlist" in cfg._data:
+                del cfg._data["hotlist"]
+            if "bookmarks" in cfg._data:
+                del cfg._data["bookmarks"]
+            cfg.save()
+        else:
+            # New install
+            try:
+                ref = importlib.resources.files("atbcmder.resources").joinpath("default_hotlist.xml")
+                with importlib.resources.as_file(ref) as path:
+                    if path.exists():
+                        shutil.copy2(path, hotlist_file)
+            except Exception as e:
+                print(f"Failed to copy default hotlist config: {e}")
+            HotlistConfig()
+
+
 def main() -> None:
     app = QApplication(sys.argv)
 
@@ -95,6 +127,7 @@ def main() -> None:
 
     cfg = _initialize_configuration()
     _initialize_favtab_config()
+    _initialize_hotlist_config()
 
     from .core.theme_manager import ThemeManager
     theme = cfg.get("ui", "theme", default="classic")

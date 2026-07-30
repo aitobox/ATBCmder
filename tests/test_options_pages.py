@@ -2,6 +2,7 @@
 import pytest
 from typing import Any
 from atbcmder.core.config import Config
+from atbcmder.core.hotlist_config import HotlistConfig
 
 
 
@@ -36,7 +37,7 @@ class TestConfigDefaults:
         assert cfg.get("editor", "auto_indent", default=None) is True
 
     def test_hotlist_defaults(self):
-        cfg = Config()
+        cfg = HotlistConfig()
         assert cfg.get("hotlist", "add_target", default=None) is False
         assert cfg.get("hotlist", "full_expand", default=None) is False
         assert cfg.get("hotlist", "show_path_in_popup", default=None) is False

@@ -156,3 +156,47 @@ def test_legacy_config_hotlist_migration(temp_config_dir):
     assert hotlist_cfg.get("hotlist", "full_expand") is True
     items = hotlist_cfg.get("hotlist", "items")
     assert any(i["name"] == "LegacyDir" for i in items)
+
+
+def test_defaults_dict_no_hotlist():
+    from atbcmder.core.config import _DEFAULTS
+    assert "hotlist" not in _DEFAULTS
+
+
+def test_main_initialize_hotlist_config_migration(temp_config_dir):
+    from atbcmder.main import _initialize_hotlist_config
+    main_cfg = Config()
+    legacy_hotlist = {
+        "items": [{"name": "LegacyDir", "path": "/var/legacy"}],
+        "add_target": True,
+    }
+    main_cfg.set("hotlist", legacy_hotlist)
+    main_cfg.save()
+
+    hotlist_file = temp_config_dir / "atbhotlist.xml"
+    if hotlist_file.exists():
+        hotlist_file.unlink()
+
+    _initialize_hotlist_config()
+
+    assert hotlist_file.exists()
+    hotlist_cfg = HotlistConfig()
+    assert hotlist_cfg.get("hotlist", "add_target") is True
+    items = hotlist_cfg.get("hotlist", "items")
+    assert any(i["name"] == "LegacyDir" for i in items)
+    assert main_cfg.get("hotlist") is None
+
+
+def test_main_initialize_hotlist_config_new_install(temp_config_dir):
+    from atbcmder.main import _initialize_hotlist_config
+    hotlist_file = temp_config_dir / "atbhotlist.xml"
+    if hotlist_file.exists():
+        hotlist_file.unlink()
+
+    _initialize_hotlist_config()
+
+    assert hotlist_file.exists()
+    hotlist_cfg = HotlistConfig()
+    items = hotlist_cfg.get("hotlist", "items")
+    assert len(items) > 0
+

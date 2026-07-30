@@ -609,7 +609,7 @@ class FileTableView(QTableView):
             drag.setPixmap(pixmap)
             drag.setHotSpot(QPoint(pixmap.width() // 2, pixmap.height() // 2))
 
-        drag.exec(supportedActions)
+        drag.exec(supportedActions, Qt.DropAction.CopyAction)
 
     def dragEnterEvent(self, event: QDragEnterEvent) -> None:
         if event.mimeData().hasFormat("text/uri-list"):

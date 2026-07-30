@@ -922,7 +922,7 @@ class FileSystemModel(QAbstractTableModel):
         if is_vfs:
             self._on_isdir_result(path, True, push_history, token)
         else:
-            checker = IsDirChecker(path)
+            checker = IsDirChecker(path, self)
             self._isdir_checkers.append(checker)
             checker.result_ready.connect(
                 lambda p, is_d, ph=push_history, t=token: self._on_isdir_result(p, is_d, ph, t)
@@ -1469,7 +1469,8 @@ class FileSystemModel(QAbstractTableModel):
             return
         if path != self._path:
             return
-        self._is_loading_flag = False
+        if not getattr(self, '_isdir_checkers', []):
+            self._is_loading_flag = False
         # pending batches were progressive preview; loaded is authoritative
         self._pending_entries = []
         if self._flat_capped:

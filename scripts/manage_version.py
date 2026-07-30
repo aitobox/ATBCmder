@@ -115,6 +115,24 @@ class VersionManager:
                 r"<!-- ATBCmder ([^\s]+) exported",
                 "<!-- ATBCmder {version} exported",
             ),
+            VersionTarget(
+                self.root_dir / "src/atbcmder/resources/default_config.xml",
+                "default_config.xml app_version",
+                r'<CONFIG\s+app_version="([^"]+)">',
+                '<CONFIG app_version="{version}">',
+            ),
+            VersionTarget(
+                self.root_dir / "src/atbcmder/resources/default_favtab.xml",
+                "default_favtab.xml app_version",
+                r'<CONFIG\s+app_version="([^"]+)">',
+                '<CONFIG app_version="{version}">',
+            ),
+            VersionTarget(
+                self.root_dir / "src/atbcmder/resources/default_hotlist.xml",
+                "default_hotlist.xml app_version",
+                r'<CONFIG\s+app_version="([^"]+)">',
+                '<CONFIG app_version="{version}">',
+            ),
         ]
 
     def read_version(self, target: VersionTarget) -> Optional[str]:

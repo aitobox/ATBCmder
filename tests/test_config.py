@@ -245,3 +245,32 @@ def test_write_xml_public(tmp_path):
     assert target.exists()
     assert "<key Value=\"value\"" in target.read_text(encoding="utf-8")
 
+
+def test_config_versioning_load(tmp_path, monkeypatch):
+    # Create an old config XML
+    config_file = tmp_path / "atbcmder.xml"
+    config_file.write_text('<CONFIG app_version="1.0.0"><Item Key="window"><width Value="100"/></Item></CONFIG>')
+    
+    import atbcmder.core.config as config_mod
+    monkeypatch.setattr(config_mod, "_CONFIG_FILE", config_file)
+    monkeypatch.setattr(config_mod, "_CONFIG_DIR", tmp_path)
+    
+    # Mock current version to 2.0.0
+    monkeypatch.setattr(config_mod, "get_current_version", lambda: "2.0.0")
+    
+    # Mock a migration
+    import atbcmder.core.config_migrations as migrations
+    def dummy_migration(data):
+        data["migrated"] = True
+        return data
+    monkeypatch.setattr(migrations, "_MIGRATION_REGISTRY", {(2, 0, 0): dummy_migration})
+    
+    config = Config()
+    # Ensure instance is recreated for tests
+    config._instance = None
+    config = Config()
+    
+    assert config.get("migrated") is True
+    # Verify save was triggered, writing the new version
+    tree = ET.parse(config_file)
+    assert tree.getroot().attrib.get("app_version") == "2.0.0"

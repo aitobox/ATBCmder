@@ -11,6 +11,8 @@ from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
+from .version_manager import get_current_version
+from .config_migrations import run_migrations, _parse_version
 
 
 _CONFIG_PATH_ENV = "ATBCMDER_CONFIG_PATH"
@@ -472,12 +474,21 @@ class Config:
     def _load(self) -> None:
         """Load config from disk, merging with defaults."""
         self._data = _deep_copy(_DEFAULTS)
+        needs_save = False
         if _CONFIG_FILE.exists():
             try:
                 tree = ET.parse(_CONFIG_FILE)
                 root = tree.getroot()
+                loaded_version = root.attrib.get("app_version", "0.0.0")
+                current_version = get_current_version()
+                
                 saved = xml_to_dict(root)
                 if isinstance(saved, dict):
+                    # Run migrations if older version
+                    if _parse_version(loaded_version) < _parse_version(current_version):
+                        saved = run_migrations(saved, loaded_version, current_version)
+                        needs_save = True
+
                     coerced = coerce_types(saved, _DEFAULTS)
                     _deep_merge(self._data, coerced)
             except Exception:
@@ -486,7 +497,7 @@ class Config:
             # Migration: purge legacy hotkeys block from atbcmder.xml
             if "hotkeys" in self._data:
                 del self._data["hotkeys"]
-                self.save()
+                needs_save = True
 
             # Migration: auto_fit_columns -> auto_fit_mode
             view_data = self._data.get("view", {})
@@ -497,6 +508,9 @@ class Config:
                 elif legacy_val is False:
                     view_data["auto_fit_mode"] = "fixed"
                 del view_data["auto_fit_columns"]
+                needs_save = True
+            
+            if needs_save:
                 self.save()
 
     def load(self) -> None:
@@ -506,7 +520,7 @@ class Config:
     def save(self) -> None:
         """Persist current config to disk in XML format."""
         _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        self.write_xml(_CONFIG_FILE, self._data, with_meta=False)
+        self.write_xml(_CONFIG_FILE, self._data, with_meta=False, app_version=get_current_version())
 
     def export_to(self, path: str | Path) -> None:
         """Export the full configuration to an XML file at *path*.
@@ -515,7 +529,7 @@ class Config:
         prepended so the backup is self-identifying. The on-disk config
         file is not touched.
         """
-        self.write_xml(Path(path), self._data, with_meta=True)
+        self.write_xml(Path(path), self._data, with_meta=True, app_version=get_current_version())
 
     def import_from(self, path: str | Path) -> None:
         """Replace the current configuration with the contents of *path*.
@@ -528,19 +542,29 @@ class Config:
         if not p.exists():
             raise FileNotFoundError(f"Config file not found: {p}")
         tree = ET.parse(p)
-        saved = xml_to_dict(tree.getroot())
+        root = tree.getroot()
+        loaded_version = root.attrib.get("app_version", "0.0.0")
+        current_version = get_current_version()
+        
+        saved = xml_to_dict(root)
         if not isinstance(saved, dict):
             raise ValueError("Config file does not contain a valid config structure")
+            
+        if _parse_version(loaded_version) < _parse_version(current_version):
+            saved = run_migrations(saved, loaded_version, current_version)
+            
         coerced = coerce_types(saved, _DEFAULTS)
         self._data = _deep_copy(_DEFAULTS)
         _deep_merge(self._data, coerced)
         self.save()
 
     @staticmethod
-    def write_xml(path: Path, data: dict[str, Any], *, with_meta: bool) -> None:
+    def write_xml(path: Path, data: dict[str, Any], *, with_meta: bool, app_version: str | None = None) -> None:
         """Serialise *data* to *path* as pretty-printed XML."""
         path.parent.mkdir(parents=True, exist_ok=True)
         root_elem = dict_to_xml(data, "CONFIG")
+        if app_version:
+            root_elem.set("app_version", app_version)
         xml_str = ET.tostring(root_elem, encoding="utf-8")
         parsed = minidom.parseString(xml_str)
         pretty_xml = parsed.toprettyxml(indent="  ", encoding="utf-8")

@@ -4,6 +4,7 @@ Initializes PySide6 application, sets up styling/themes, and launches MainWindow
 """
 from __future__ import annotations
 
+import multiprocessing
 import sys
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QFont
@@ -173,8 +174,12 @@ def main() -> None:
         bm.restore_all()
         app.aboutToQuit.connect(bm.stop_all)
 
+    # IoWorkerPool uses lazy initialisation: the executor is created on first
+    # submit() call, so we only need to register the shutdown hook here.
+    # NOTE: Do NOT call io_pool.start() at startup – spawning worker threads
+    # (or, historically, processes) before the main window exists can cause
+    # silent crashes in the macOS App Sandbox.
     io_pool = get_io_pool()
-    io_pool.start()
     app.aboutToQuit.connect(io_pool.stop)
 
     # Launch main window
@@ -193,4 +198,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # freeze_support() MUST be called before any other code when the application
+    # is packaged with Nuitka / PyInstaller on macOS.  Without it, the `spawn`
+    # start-method used by multiprocessing causes every worker process to
+    # re-execute this entry point, leading to an infinite fork-bomb that the
+    # macOS sandbox kills instantly with no log output.
+    multiprocessing.freeze_support()
     main()

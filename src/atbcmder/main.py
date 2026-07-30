@@ -10,6 +10,7 @@ from PySide6.QtGui import QFont
 
 from .core import i18n
 from .core.config import Config, config_file_path, ensure_config_directory
+from .core.io_worker_pool import get_io_pool
 from .ui.main_window import MainWindow
 
 
@@ -172,6 +173,10 @@ def main() -> None:
         bm.restore_all()
         app.aboutToQuit.connect(bm.stop_all)
 
+    io_pool = get_io_pool()
+    io_pool.start()
+    app.aboutToQuit.connect(io_pool.stop)
+
     # Launch main window
     window = MainWindow()
     _window_ref.append(window)  # allow Services callback to reach the window
@@ -182,7 +187,9 @@ def main() -> None:
     else:
         window.show()
 
-    sys.exit(app.exec())
+    ret = app.exec()
+    io_pool.stop()
+    sys.exit(ret)
 
 
 if __name__ == "__main__":

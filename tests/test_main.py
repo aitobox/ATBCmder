@@ -36,7 +36,7 @@ def test_main_sandboxed_first_run(
         
     # Assertions
     mock_bm.restore_all.assert_called_once()
-    mock_app.aboutToQuit.connect.assert_called_once_with(mock_bm.stop_all)
+    mock_app.aboutToQuit.connect.assert_any_call(mock_bm.stop_all)
 
 @patch("atbcmder.main.QApplication")
 @patch("atbcmder.main.MainWindow")

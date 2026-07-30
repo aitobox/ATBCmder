@@ -593,7 +593,7 @@ class FileSystemModel(QAbstractTableModel):
         self._attr_poll_timer = QTimer(self)
         self._attr_poll_timer.timeout.connect(self._poll_attributes)
         self._last_attr_snapshot: dict[str, tuple[int, int]] = {}
-        self._isdir_checker: IsDirChecker | None = None
+        self._isdir_checkers: list[IsDirChecker] = []
         self._nav_token: int = 0
         self.apply_auto_refresh_config()
 
@@ -680,6 +680,13 @@ class FileSystemModel(QAbstractTableModel):
 
     def shutdown(self) -> None:
         """Cancel and wait for all background loaders to prevent QThread destroyed while running."""
+        self._nav_token += 1
+        try:
+            self._attr_poll_timer.stop()
+            self._refresh_timer.stop()
+        except (TypeError, RuntimeError, AttributeError):
+            pass
+
         try:
             self._watcher.directoryChanged.disconnect(self._on_dir_changed)
         except (TypeError, RuntimeError):
@@ -702,16 +709,10 @@ class FileSystemModel(QAbstractTableModel):
                 loader.wait()
         self._orphaned_loaders.clear()
 
-        if self._isdir_checker is not None:
-            import shiboken6
-            if shiboken6.isValid(self._isdir_checker):
-                if self._isdir_checker.isRunning():
-                    try:
-                        self._isdir_checker.result_ready.disconnect()
-                    except (TypeError, RuntimeError):
-                        pass
-                    self._isdir_checker.wait()
-            self._isdir_checker = None
+        for checker in list(self._isdir_checkers):
+            if checker.isRunning():
+                checker.wait()
+        self._isdir_checkers.clear()
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
         return len(self._entries)
@@ -921,22 +922,16 @@ class FileSystemModel(QAbstractTableModel):
         if is_vfs:
             self._on_isdir_result(path, True, push_history, token)
         else:
-            if self._isdir_checker is not None:
-                import shiboken6
-                if shiboken6.isValid(self._isdir_checker):
-                    if self._isdir_checker.isRunning():
-                        try:
-                            self._isdir_checker.result_ready.disconnect()
-                        except (TypeError, RuntimeError):
-                            pass
-                self._isdir_checker = None
-
-            checker = IsDirChecker(path, self)
-            self._isdir_checker = checker
+            checker = IsDirChecker(path)
+            self._isdir_checkers.append(checker)
             checker.result_ready.connect(
                 lambda p, is_d, ph=push_history, t=token: self._on_isdir_result(p, is_d, ph, t)
             )
-            checker.finished.connect(checker.deleteLater)
+            def _on_finished(c: IsDirChecker = checker) -> None:
+                if c in self._isdir_checkers:
+                    self._isdir_checkers.remove(c)
+                c.deleteLater()
+            checker.finished.connect(_on_finished)
             checker.start()
 
     def _on_isdir_result(self, path: str, is_dir: bool, push_history: bool, token: int) -> None:

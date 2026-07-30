@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CONFIG>
-  <last_loaded Value="macOS 常用目录"/>
+  <last_loaded Value="macOS Common Directories"/>
   <sets>
     <Item>
-      <name Value="macOS 常用目录"/>
+      <name Value="macOS Common Directories"/>
       <left_tabs>
         <Item>
           <path Value="~/Desktop"/>

@@ -129,6 +129,12 @@ def main() -> None:
     _initialize_favtab_config()
     _initialize_hotlist_config()
 
+    # Register macOS Finder services provider if available
+    try:
+        cfg.clipboard_service.finder.register_services(app)
+    except Exception as e:
+        print(f"Failed to register Finder services: {e}")
+
     from .core.theme_manager import ThemeManager
     theme = cfg.get("ui", "theme", default="classic")
     ThemeManager.instance().apply(theme)

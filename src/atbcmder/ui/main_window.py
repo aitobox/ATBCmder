@@ -219,6 +219,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setUnifiedTitleAndToolBarOnMac(True)
         self._cfg = Config()
+        self.clipboard_service = self._cfg.clipboard_service
         self.setWindowTitle(tr("ATBCmder"))
         # Register live re-translation: when language changes at runtime,
         # re-apply tr() to every widget tree under this window.
@@ -3238,18 +3239,28 @@ class MainWindow(QMainWindow):
             QApplication.clipboard().setText("\n".join(names))
 
     def cmd_CopyToClipboard(self) -> None:
-        self.cmd_CopyFullNamesToClip()
+        """Copy selected file path(s) to system clipboard."""
+        paths = self._get_selected_or_current_paths()
+        if paths:
+            self.clipboard_service.copy(paths)
 
     def cmd_CutToClipboard(self) -> None:
-        self.cmd_CopyToClipboard()
+        """Cut selected file path(s) to system clipboard."""
+        paths = self._get_selected_or_current_paths()
+        if paths:
+            self.clipboard_service.cut(paths)
 
     def cmd_PasteFromClipboard(self) -> None:
-        clip_text = QApplication.clipboard().text()
-        if clip_text:
-            files = [f.strip() for f in clip_text.split("\n") if f.strip() and os.path.exists(f.strip())]
-            if files:
-                dest = self.active_panel.current_model().current_path
-                self._execute_copy_move(files, dest, move=False)
+        """Paste file(s) from system clipboard to active panel directory."""
+        if self.active_panel and self.active_panel.current_model():
+            target_dir = self.active_panel.current_model().current_path
+            self.clipboard_service.paste(target_dir, callback=self._execute_copy_move)
+
+    def cmd_PasteAsMove(self) -> None:
+        """Paste file(s) from system clipboard as move operation."""
+        if self.active_panel and self.active_panel.current_model():
+            target_dir = self.active_panel.current_model().current_path
+            self.clipboard_service.paste_as_move(target_dir, callback=self._execute_copy_move)
 
     def cmd_CopyPathOfFilesToClip(self) -> None:
         paths = self._get_selected_or_current_paths()

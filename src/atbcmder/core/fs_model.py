@@ -710,6 +710,15 @@ class FileSystemModel(QAbstractTableModel):
         self._orphaned_loaders.clear()
 
         for checker in list(self._isdir_checkers):
+            try:
+                checker.result_ready.disconnect()
+            except (TypeError, RuntimeError):
+                pass
+            try:
+                checker.finished.disconnect()
+                checker.deleteLater()
+            except (TypeError, RuntimeError):
+                pass
             if checker.isRunning():
                 checker.wait()
         self._isdir_checkers.clear()
@@ -910,10 +919,6 @@ class FileSystemModel(QAbstractTableModel):
         if self._path == path:
             return
 
-        # Auto-exit flat view when navigating to a different directory.
-        if self._flat_view:
-            self._flat_view = False
-            self.flat_view_changed.emit(False)
 
         self._nav_token += 1
         token = self._nav_token
@@ -941,6 +946,11 @@ class FileSystemModel(QAbstractTableModel):
             self._is_loading_flag = False
             self.load_error.emit(f"Not a directory: {path}")
             return
+
+        # Auto-exit flat view when navigating to a different directory.
+        if self._flat_view:
+            self._flat_view = False
+            self.flat_view_changed.emit(False)
 
         if push_history:
             self._nav_history.push(

@@ -23,7 +23,6 @@ def test_tab_navigation_shortcuts(qtbot):
     panel.keyPressEvent(key_event)
     assert panel.tab_widget.currentIndex() == 0
 
-    # Explicitly wait for active loader threads to finish
+    # Explicitly wait for active threads to finish and cleanup
     for tab in panel.tabs:
-        if tab.model._loader:
-            tab.model._loader.wait()
+        tab.model.shutdown()

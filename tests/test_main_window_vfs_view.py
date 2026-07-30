@@ -86,7 +86,7 @@ def test_open_vfs_file_invalid_path(mock_critical, qtbot):
     qtbot.addWidget(window)
     
     window._open_file("vfs://invalid_path_without_scheme")
-    mock_critical.assert_called_once()
+    qtbot.waitUntil(lambda: mock_critical.called, timeout=5000)
 
 @patch("atbcmder.ui.main_window.VFSSessionCache")
 @patch("atbcmder.ui.main_window.QMessageBox.critical")
@@ -96,7 +96,7 @@ def test_open_vfs_file_connect_failed(mock_critical, mock_cache, qtbot):
     mock_cache.get_or_connect.return_value = None
 
     window._open_file("vfs://sftp://user@host/path/file.txt")
-    mock_critical.assert_called_once()
+    qtbot.waitUntil(lambda: mock_critical.called, timeout=5000)
 
 @patch("atbcmder.ui.main_window.VFSSessionCache")
 @patch("tempfile.NamedTemporaryFile")

@@ -10,7 +10,9 @@ from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
 from atbcmder.core.i18n import tr
 
 
-def test_permission_dialog_initial_state(qtbot):
+@patch("atbcmder.ui.permission_onboarding.os.access")
+def test_permission_dialog_initial_state(mock_access, qtbot):
+    mock_access.return_value = False
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
     
@@ -21,24 +23,29 @@ def test_permission_dialog_initial_state(qtbot):
     assert dialog.btn_volumes.text() == tr("Grant Access to External Disks (/Volumes)")
 
 
+@patch("atbcmder.ui.permission_onboarding.os.access")
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_root_success(mock_get_manager, qtbot):
+def test_grant_root_success(mock_get_manager, mock_access, qtbot):
+    mock_access.return_value = False
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
     
     mock_mgr = mock_get_manager.return_value
     mock_mgr.request_access.return_value = True
+    mock_access.return_value = True
     
     qtbot.mouseClick(dialog.btn_root, Qt.MouseButton.LeftButton)
     
     assert not dialog.btn_root.isEnabled()
-    assert dialog.btn_root.text() == tr("Full Disk Access Granted")
+    assert dialog.btn_root.text() == tr("Full Disk Access Granted (/)")
     mock_mgr.request_access.assert_called_once_with("/", dialog)
 
 
+@patch("atbcmder.ui.permission_onboarding.os.access")
 @patch("atbcmder.ui.permission_onboarding.QMessageBox.warning")
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_root_failure(mock_get_manager, mock_warning, qtbot):
+def test_grant_root_failure(mock_get_manager, mock_warning, mock_access, qtbot):
+    mock_access.return_value = False
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
     
@@ -52,23 +59,29 @@ def test_grant_root_failure(mock_get_manager, mock_warning, qtbot):
     mock_warning.assert_called_once()
 
 
+@patch("atbcmder.ui.permission_onboarding.os.access")
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_volumes_success(mock_get_manager, qtbot):
+def test_grant_volumes_success(mock_get_manager, mock_access, qtbot):
+    mock_access.return_value = False
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
     
     mock_mgr = mock_get_manager.return_value
     mock_mgr.request_access.return_value = True
+    mock_access.return_value = True
     
     qtbot.mouseClick(dialog.btn_volumes, Qt.MouseButton.LeftButton)
     
     assert not dialog.btn_volumes.isEnabled()
-    assert dialog.btn_volumes.text() == tr("External Disks Granted")
+    assert dialog.btn_volumes.text() == tr("External Disks Access Granted (/Volumes)")
     mock_mgr.request_access.assert_called_once_with("/Volumes", dialog)
 
+
+@patch("atbcmder.ui.permission_onboarding.os.access")
 @patch("atbcmder.ui.permission_onboarding.QMessageBox.warning")
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_volumes_failure(mock_get_manager, mock_warning, qtbot):
+def test_grant_volumes_failure(mock_get_manager, mock_warning, mock_access, qtbot):
+    mock_access.return_value = False
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
     
@@ -80,3 +93,4 @@ def test_grant_volumes_failure(mock_get_manager, mock_warning, qtbot):
     assert dialog.btn_volumes.isEnabled()
     assert dialog.btn_volumes.text() == tr("Grant Access to External Disks (/Volumes)")
     mock_warning.assert_called_once()
+

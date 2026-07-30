@@ -430,7 +430,7 @@ def test_model_selects_only_matching_direct_file_paths(qtbot, tmp_path) -> None:
     nested.write_bytes(b"x")
     model = FileSystemModel()
     model.navigate_to(str(tmp_path), push_history=False)
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
 
     count = model.set_paths_selected(
         (str(direct), str(nested), str(nested_dir)),

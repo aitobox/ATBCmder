@@ -186,6 +186,7 @@ def test_backspace_exits_flat_view(qtbot, tmp_path):
     from PySide6.QtGui import QKeyEvent
     tab = FilePanelTab(str(tmp_path))
     qtbot.addWidget(tab)
+    qtbot.waitUntil(lambda: not tab.model._is_loading_flag, timeout=2000)
     try:
         tab.set_flat_view(True)
         qtbot.wait(200)

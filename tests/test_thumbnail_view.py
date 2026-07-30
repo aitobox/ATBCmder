@@ -47,9 +47,8 @@ def temp_dir_with_images(tmp_path):
 
 
 def _cleanup_model(model):
-    """Wait for background loader thread to finish to avoid segfault."""
-    if model._loader and model._loader.isRunning():
-        model._loader.wait(3000)
+    """Shutdown background loader threads to avoid segfault."""
+    model.shutdown()
 
 
 def _cleanup_panel(panel):

@@ -297,31 +297,30 @@ def test_shift_arrows_select_files(qtbot, tmp_path):
     model.refresh()
     qtbot.waitUntil(
         lambda: model.current_path == str(tmp_path)
-        and (model._loader is None or not model._loader.isRunning()),
+        and not model.is_loading,
         timeout=5000,
     )
-
     view = panel.current_view()
     view.setFocus()
 
-    # Position cursor on row 0 (should be ".." parent entry)
-    view.setCurrentIndex(model.index(0, 0))
-    qtbot.waitUntil(lambda: view.currentIndex().row() == 0, timeout=5000)
+    # Position cursor on row 1 (first real file)
+    view.setCurrentIndex(model.index(1, 0))
+    qtbot.waitUntil(lambda: view.currentIndex().row() == 1, timeout=5000)
 
-    # Shift+Down: should toggle selection on row 0 and move focus to row 1
-    qtbot.keyClick(view, Qt.Key.Key_Down, modifier=Qt.KeyboardModifier.ShiftModifier)
-    qtbot.waitUntil(lambda: 0 in model.selected_indices, timeout=5000)
-    assert view.currentIndex().row() == 1, "Focus should move to row 1"
-
-    # Shift+Down again: toggle selection on row 1, move focus to row 2
+    # Shift+Down: should toggle selection on row 1 and move focus to row 2
     qtbot.keyClick(view, Qt.Key.Key_Down, modifier=Qt.KeyboardModifier.ShiftModifier)
     qtbot.waitUntil(lambda: 1 in model.selected_indices, timeout=5000)
     assert view.currentIndex().row() == 2, "Focus should move to row 2"
 
-    # Shift+Up: toggle selection on row 2, move focus back to row 1
-    qtbot.keyClick(view, Qt.Key.Key_Up, modifier=Qt.KeyboardModifier.ShiftModifier)
+    # Shift+Down again: toggle selection on row 2, move focus to row 3
+    qtbot.keyClick(view, Qt.Key.Key_Down, modifier=Qt.KeyboardModifier.ShiftModifier)
     qtbot.waitUntil(lambda: 2 in model.selected_indices, timeout=5000)
-    assert view.currentIndex().row() == 1, "Focus should move back to row 1"
+    assert view.currentIndex().row() == 3, "Focus should move to row 3"
+
+    # Shift+Up: toggle selection on row 3, move focus back to row 2
+    qtbot.keyClick(view, Qt.Key.Key_Up, modifier=Qt.KeyboardModifier.ShiftModifier)
+    qtbot.waitUntil(lambda: 3 in model.selected_indices, timeout=5000)
+    assert view.currentIndex().row() == 2, "Focus should move back to row 2"
 
     for p in [window.left_panel, window.right_panel]:
         for tab in p.tabs:

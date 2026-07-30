@@ -173,11 +173,13 @@ def test_flat_view_entries_have_absolute_path(qtbot, tmp_path):
     _make_tree(tmp_path, n_files=20)
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=10000)
     model.set_flat_view(True)
-    qtbot.waitUntil(lambda: not model._loader.isRunning(), timeout=10000)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=10000)
     for e in model.entries:
         assert os.path.isabs(e.path)
         assert e.path.startswith(str(tmp_path))
+    model.shutdown()
     model.select_all()
     for e in model.selected_entries():
         assert os.path.isabs(e.path)

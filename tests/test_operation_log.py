@@ -358,12 +358,14 @@ def test_options_dialog_registers_log_page_and_apply_does_not_close(
 ) -> None:
     from PySide6.QtWidgets import QDialog
 
+    from unittest.mock import patch
     from atbcmder.ui.options.options_dialog import OptionsDialog
 
-    dialog = OptionsDialog()
-    qtbot.addWidget(dialog)
-    assert "Log" in dialog._get_page_titles()
-    dialog.log_page._enabled_check.setChecked(True)
-    dialog._on_apply()
-    assert dialog.result() == QDialog.DialogCode.Rejected
-    assert Config().get("log", "enabled") is True
+    with patch("atbcmder.core.hotkeys.HotkeyManager.save_user_hotkeys"):
+        dialog = OptionsDialog()
+        qtbot.addWidget(dialog)
+        assert "Log" in dialog._get_page_titles()
+        dialog.log_page._enabled_check.setChecked(True)
+        dialog._on_apply()
+        assert dialog.result() == QDialog.DialogCode.Rejected
+        assert Config().get("log", "enabled") is True

@@ -12,8 +12,7 @@ def test_drag_drop_enabled(qtbot):
         assert view.dragEnabled() is True
         assert view.acceptDrops() is True
     finally:
-        if model._loader:
-            model._loader.wait()
+        model.shutdown()
 
 def test_drag_enter_move_accepts_uri_list(qtbot):
     model = FileSystemModel()
@@ -36,8 +35,7 @@ def test_drag_enter_move_accepts_uri_list(qtbot):
         view.dragMoveEvent(event)
         event.acceptProposedAction.assert_called_once()
     finally:
-        if model._loader:
-            model._loader.wait()
+        model.shutdown()
 
 def test_drop_event_emits_signal(qtbot):
     model = FileSystemModel()
@@ -67,8 +65,7 @@ def test_drop_event_emits_signal(qtbot):
         assert action == Qt.DropAction.CopyAction
         event.acceptProposedAction.assert_called_once()
     finally:
-        if model._loader:
-            model._loader.wait()
+        model.shutdown()
 
 def test_drop_event_with_modifiers(qtbot):
     model = FileSystemModel()
@@ -106,8 +103,7 @@ def test_drop_event_with_modifiers(qtbot):
         assert len(emitted) == 1
         assert emitted[0][2] == Qt.DropAction.CopyAction
     finally:
-        if model._loader:
-            model._loader.wait()
+        model.shutdown()
 
 def test_signal_bubble_up(qtbot):
     panel = FilePanel("/tmp")
@@ -126,5 +122,4 @@ def test_signal_bubble_up(qtbot):
         assert emitted[0] == (["/tmp/test.txt"], "/dest", True)
     finally:
         for tab in panel.tabs:
-            if tab.model._loader:
-                tab.model._loader.wait()
+            tab.model.shutdown()

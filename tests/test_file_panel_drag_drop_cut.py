@@ -34,13 +34,16 @@ def test_file_table_view_drop_requested_signal(qtbot):
     event.dropAction.return_value = Qt.DropAction.CopyAction
     event.position.return_value.toPoint.return_value = QPoint(0, 0)
 
-    view.dropEvent(event)
+    try:
+        view.dropEvent(event)
 
-    assert len(emitted_drop_req) == 1
-    paths, dest, action = emitted_drop_req[0]
-    assert paths == ["/tmp/file1.txt"]
-    assert dest == "/tmp/testdir"
-    assert action == Qt.DropAction.CopyAction
+        assert len(emitted_drop_req) == 1
+        paths, dest, action = emitted_drop_req[0]
+        assert paths == ["/tmp/file1.txt"]
+        assert dest == "/tmp/testdir"
+        assert action == Qt.DropAction.CopyAction
+    finally:
+        model.shutdown()
 
 
 def test_file_panel_drop_requested_signal_bubble(qtbot):
@@ -53,10 +56,14 @@ def test_file_panel_drop_requested_signal_bubble(qtbot):
     tab = panel.current_tab()
     view = tab.view
 
-    view.drop_requested.emit(["/tmp/file1.txt"], "/tmp/testdir", Qt.DropAction.MoveAction)
+    try:
+        view.drop_requested.emit(["/tmp/file1.txt"], "/tmp/testdir", Qt.DropAction.MoveAction)
 
-    assert len(emitted_panel_drop) == 1
-    assert emitted_panel_drop[0] == (["/tmp/file1.txt"], "/tmp/testdir", Qt.DropAction.MoveAction)
+        assert len(emitted_panel_drop) == 1
+        assert emitted_panel_drop[0] == (["/tmp/file1.txt"], "/tmp/testdir", Qt.DropAction.MoveAction)
+    finally:
+        for tab in panel.tabs:
+            tab.model.shutdown()
 
 
 def test_spring_loaded_folder(qtbot):
@@ -80,12 +87,15 @@ def test_spring_loaded_folder(qtbot):
     event.modifiers.return_value = Qt.KeyboardModifier.NoModifier
     event.position.return_value.toPoint.return_value = QPoint(0, 0)
 
-    with patch.object(view, "indexAt", return_value=model.index(0, 0)):
-        view.dragMoveEvent(event)
-        assert view._spring_timer.isActive()
-        # Trigger spring timer
-        view._spring_timer.timeout.emit()
-        assert navigate_calls == ["/tmp/folder1"]
+    try:
+        with patch.object(view, "indexAt", return_value=model.index(0, 0)):
+            view.dragMoveEvent(event)
+            assert view._spring_timer.isActive()
+            # Trigger spring timer
+            view._spring_timer.timeout.emit()
+            assert navigate_calls == ["/tmp/folder1"]
+    finally:
+        model.shutdown()
 
 
 def test_cut_file_delegate_opacity(qtbot):
@@ -113,6 +123,7 @@ def test_cut_file_delegate_opacity(qtbot):
         assert painter.opacity() == 1.0
     finally:
         painter.end()
+        model.shutdown()
 
     # Clean up clipboard cut state
     cs.clear()

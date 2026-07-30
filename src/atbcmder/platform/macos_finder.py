@@ -42,7 +42,7 @@ class MacOSFinder(FinderBridge):
     """macOS Finder integration bridge powered by PyObjC / AppKit."""
 
     def __init__(self) -> None:
-        pass
+        self._service_handler: object | None = None
 
     def read_clipboard_files(self) -> list[tuple[str, bool]]:
         """Return list of (path, is_cut) from macOS general pasteboard."""
@@ -113,5 +113,5 @@ class MacOSFinder(FinderBridge):
             return
 
         ns_app = NSApplication.sharedApplication()
-        handler = ATBCmderServiceHandler.alloc().init()
-        ns_app.setServicesProvider_(handler)
+        self._service_handler = ATBCmderServiceHandler.alloc().init()
+        ns_app.setServicesProvider_(self._service_handler)

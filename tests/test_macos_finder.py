@@ -62,8 +62,11 @@ def test_get_file_icon_pixmap_valid_file(qapp, tmp_path) -> None:
 def test_register_services() -> None:
     """Test register_services runs without crashing."""
     finder = MacOSFinder()
+    assert finder._service_handler is None
     mock_app = MagicMock()
     finder.register_services(mock_app)
+    if HAS_APPKIT:
+        assert finder._service_handler is not None
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="macOS specific test")

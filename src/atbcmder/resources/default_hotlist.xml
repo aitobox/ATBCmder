@@ -2,12 +2,64 @@
 <CONFIG>
   <items>
     <Item>
+      <name Value="Home"/>
+      <path Value="~/"/>
+    </Item>
+    <Item>
+      <name Value="Desktop"/>
+      <path Value="~/Desktop"/>
+    </Item>
+    <Item>
+      <name Value="Downloads"/>
+      <path Value="~/Downloads"/>
+    </Item>
+    <Item>
+      <name Value="Documents"/>
+      <path Value="~/Documents"/>
+    </Item>
+    <Item>
+      <name Value="Pictures"/>
+      <path Value="~/Pictures"/>
+    </Item>
+    <Item>
+      <name Value="Movies"/>
+      <path Value="~/Movies"/>
+    </Item>
+    <Item>
+      <name Value="Music"/>
+      <path Value="~/Music"/>
+    </Item>
+    <Item>
+      <name Value="Developer"/>
+      <path Value="~/Developer"/>
+    </Item>
+    <Item>
+      <name Value="iCloud Drive"/>
+      <path Value="~/Library/Mobile Documents/com~apple~CloudDocs"/>
+    </Item>
+    <Item>
+      <name Value="Cloud Storage"/>
+      <path Value="~/Library/CloudStorage"/>
+    </Item>
+    <Item>
       <name Value="Users"/>
       <path Value="/Users/"/>
     </Item>
     <Item>
       <name Value="Applications"/>
       <path Value="/Applications"/>
+    </Item>
+    <Item>
+      <name Value="Volumes"/>
+      <path Value="/Volumes"/>
+    </Item>
+    <Item>
+      <name Value="System Library"/>
+      <path Value="/Library"/>
+    </Item>
+    <Item>
+      <name Value="Temp"/>
+      <path Value="/private/tmp"/>
     </Item>
   </items>
   <add_target Value="false"/>

@@ -247,15 +247,15 @@ class TestHotlistPage:
 
     def test_load_save(self, qtbot):
         from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
-        from atbcmder.core.config import Config
+        from atbcmder.core.hotlist_config import HotlistConfig
         page = DirectoryHotlistPage()
         qtbot.addWidget(page)
         page.load_settings()
         assert page._add_target_check.isChecked() is False
         page._add_target_check.setChecked(True)
         page.save_settings()
-        assert Config().get("hotlist", "add_target") is True
-        Config().set("hotlist", "add_target", False)
+        assert HotlistConfig().get("hotlist", "add_target") is True
+        HotlistConfig().set("hotlist", "add_target", False)
 
 
 class TestQuickSearchPage:

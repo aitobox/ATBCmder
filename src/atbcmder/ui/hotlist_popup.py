@@ -3,18 +3,18 @@ import posixpath
 from PySide6.QtWidgets import QFrame, QVBoxLayout, QLineEdit, QListWidget, QListWidgetItem, QPushButton, QWidget, QHBoxLayout, QApplication
 from PySide6.QtCore import Qt, Signal, QEvent, QObject
 from atbcmder.core.i18n import tr
-from atbcmder.core.config import Config
+from atbcmder.core.hotlist_config import HotlistConfig
 
 class HotlistPopup(QFrame):
     navigate_requested = Signal(str)
     configure_requested = Signal()
 
-    def __init__(self, cfg: Config, current_path: str, parent: QWidget | None = None) -> None:
+    def __init__(self, cfg: HotlistConfig | None = None, current_path: str = "", parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setWindowFlags(Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.setMinimumWidth(300)
-        self._cfg = cfg
+        self._cfg = cfg if isinstance(cfg, HotlistConfig) else HotlistConfig()
         self._current_path = current_path
         
         layout = QVBoxLayout(self)

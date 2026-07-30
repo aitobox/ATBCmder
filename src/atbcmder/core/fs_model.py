@@ -865,7 +865,7 @@ class FileSystemModel(QAbstractTableModel):
             self.exit_semantic_results()
         is_vfs = path.startswith("vfs://")
         if not is_vfs:
-            path = os.path.normpath(path)
+            path = os.path.normpath(os.path.expanduser(path))
 
         if not is_vfs and not os.path.isdir(path):
             self.load_error.emit(f"Not a directory: {path}")

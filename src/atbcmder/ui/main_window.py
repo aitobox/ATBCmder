@@ -2024,7 +2024,7 @@ class MainWindow(QMainWindow):
 
     def _open_file(self, filepath: str) -> None:
         """Open a file — images use ImageViewerDialog, everything else uses UniversalViewerDialog or ViewerDialog."""
-        if filepath.startswith("vfs://") and "://" in filepath[6:]:
+        if filepath.startswith("vfs://"):
             self._open_vfs_file(filepath)
             return
 

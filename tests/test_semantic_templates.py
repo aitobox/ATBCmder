@@ -225,10 +225,10 @@ def test_local_template_actions_update_panel(qtbot, tmp_path: Path) -> None:
         window = MainWindow()
     qtbot.addWidget(window)
     model = window.active_panel.current_model()
-    qtbot.waitUntil(lambda: len(model.entries) >= 2, timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading and len(model.entries) >= 2, timeout=5000)
 
     assert window._run_local_semantic_action("selection.all_visible", "select all visible")
-    assert len(model.selected_entries()) == len(model.entries)
+    assert len(model.selected_entries()) == len([e for e in model.entries if e.name != ".."])
     assert window._run_local_semantic_action("selection.clear", "clear selection")
     assert model.selected_entries() == []
     assert window._run_local_semantic_action("sort.apply", "sort size descending")

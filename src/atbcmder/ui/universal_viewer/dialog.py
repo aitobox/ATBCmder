@@ -41,7 +41,7 @@ class UniversalViewerDialog(QMainWindow):
         from atbcmder.core.i18n import on_language_changed
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
-    def retranslate_ui(self) -> None:
+    def retranslate_ui(self, lang: str = None) -> None:
         """Re-apply translations."""
         self.setWindowTitle(tr("View - %s") % os.path.basename(self.filepath))
         current = self.stack.currentWidget()

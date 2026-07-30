@@ -2,12 +2,13 @@
 import pytest
 from PySide6.QtWidgets import QWidget
 from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
-from atbcmder.core.config import Config
+from atbcmder.core.hotlist_config import HotlistConfig
 
 def test_page_hotlist_crud(qtbot, tmp_path):
-    cfg = Config()
-    cfg.config_file = tmp_path / "test.xml"
-    cfg.set("hotlist", "items", [
+    HotlistConfig._reset_instance()
+    cfg = HotlistConfig()
+    cfg._get_file_path = lambda: tmp_path / "atbhotlist.xml"
+    cfg.set("items", [
         {"name": "Downloads", "path": "/dl"}
     ])
     
@@ -30,7 +31,8 @@ def test_page_hotlist_crud(qtbot, tmp_path):
     page.save_settings()
     
     # Verify config
-    items = cfg.get("hotlist", "items")
+    items = cfg.get("items")
     assert len(items) == 2
     assert items[1]["name"] == "NewName"
     assert items[1]["path"] == "/new/path"
+

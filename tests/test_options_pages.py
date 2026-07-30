@@ -2,6 +2,7 @@
 import pytest
 from typing import Any
 from atbcmder.core.config import Config
+from atbcmder.core.hotlist_config import HotlistConfig
 
 
 
@@ -36,7 +37,7 @@ class TestConfigDefaults:
         assert cfg.get("editor", "auto_indent", default=None) is True
 
     def test_hotlist_defaults(self):
-        cfg = Config()
+        cfg = HotlistConfig()
         assert cfg.get("hotlist", "add_target", default=None) is False
         assert cfg.get("hotlist", "full_expand", default=None) is False
         assert cfg.get("hotlist", "show_path_in_popup", default=None) is False
@@ -247,15 +248,15 @@ class TestHotlistPage:
 
     def test_load_save(self, qtbot):
         from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
-        from atbcmder.core.config import Config
+        from atbcmder.core.hotlist_config import HotlistConfig
         page = DirectoryHotlistPage()
         qtbot.addWidget(page)
         page.load_settings()
         assert page._add_target_check.isChecked() is False
         page._add_target_check.setChecked(True)
         page.save_settings()
-        assert Config().get("hotlist", "add_target") is True
-        Config().set("hotlist", "add_target", False)
+        assert HotlistConfig().get("hotlist", "add_target") is True
+        HotlistConfig().set("hotlist", "add_target", False)
 
 
 class TestQuickSearchPage:

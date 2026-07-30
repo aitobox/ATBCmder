@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CONFIG>
+  <items>
+    <Item>
+      <name Value="Users"/>
+      <path Value="/Users/"/>
+    </Item>
+    <Item>
+      <name Value="Applications"/>
+      <path Value="/Applications"/>
+    </Item>
+  </items>
+  <add_target Value="false"/>
+  <full_expand Value="false"/>
+  <show_path_in_popup Value="false"/>
+  <show_only_valid_env Value="true"/>
+  <insert_position Value="smart"/>
+  <filename_style Value="absolute"/>
+  <path_relative_to Value="%COMMANDER_PATH%"/>
+</CONFIG>

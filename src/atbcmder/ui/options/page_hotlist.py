@@ -8,6 +8,7 @@ from PySide6.QtCore import Qt
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.i18n import tr
+from atbcmder.core.hotlist_config import HotlistConfig
 
 class DirectoryHotlistPage(BaseOptionsPage):
     page_title = "Directory Hotlist"
@@ -15,6 +16,7 @@ class DirectoryHotlistPage(BaseOptionsPage):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
+        self._cfg = HotlistConfig()
         self._build_ui()
         self.load_settings()
 

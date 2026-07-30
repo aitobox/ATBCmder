@@ -39,15 +39,25 @@ def test_singleton_behavior():
 
 def test_default_values():
     cfg = HotlistConfig()
+    # Test positional default arguments (mimicking Config.get behavior)
+    assert cfg.get("hotlist", "add_target", False) is False
+    assert cfg.get("add_target", False) is False
+    assert cfg.get("hotlist", "full_expand", False) is False
+    assert cfg.get("hotlist", "show_path_in_popup", False) is False
+    assert cfg.get("hotlist", "show_only_valid_env", True) is True
+    assert cfg.get("hotlist", "insert_position", "") == "smart"
+    assert cfg.get("hotlist", "filename_style", "") == "absolute"
+    assert cfg.get("hotlist", "path_relative_to", "") == "%COMMANDER_PATH%"
+    assert isinstance(cfg.get("hotlist", "items", []), list)
+
+    # Test positional default fallback for non-existent key
+    assert cfg.get("hotlist", "non_existent_key", "pos_fallback") == "pos_fallback"
+    assert cfg.get("non_existent_key", "pos_fallback") == "pos_fallback"
+
+    # Test keyword default arguments
     assert cfg.get("hotlist", "add_target", default=False) is False
     assert cfg.get("add_target", default=False) is False
-    assert cfg.get("hotlist", "full_expand", default=False) is False
-    assert cfg.get("hotlist", "show_path_in_popup", default=False) is False
-    assert cfg.get("hotlist", "show_only_valid_env", default=True) is True
-    assert cfg.get("hotlist", "insert_position", default="") == "smart"
-    assert cfg.get("hotlist", "filename_style", default="") == "absolute"
-    assert cfg.get("hotlist", "path_relative_to", default="") == "%COMMANDER_PATH%"
-    assert isinstance(cfg.get("hotlist", "items", default=[]), list)
+    assert cfg.get("hotlist", "non_existent_key", default="kw_fallback") == "kw_fallback"
 
 
 def test_get_and_set():
@@ -57,13 +67,19 @@ def test_get_and_set():
     cfg.set("hotlist", "add_target", True)
     assert cfg.get("hotlist", "add_target") is True
     assert cfg.get("add_target") is True
+    assert cfg.get("hotlist", "add_target", False) is True
+    assert cfg.get("add_target", False) is True
 
     # Test setting without 'hotlist' prefix
     cfg.set("full_expand", True)
     assert cfg.get("hotlist", "full_expand") is True
     assert cfg.get("full_expand") is True
+    assert cfg.get("hotlist", "full_expand", False) is True
+    assert cfg.get("full_expand", False) is True
 
     # Test default value fallback for non-existent key
+    assert cfg.get("hotlist", "non_existent_key", "fallback") == "fallback"
+    assert cfg.get("non_existent_key", "fallback") == "fallback"
     assert cfg.get("hotlist", "non_existent_key", default="fallback") == "fallback"
     assert cfg.get("non_existent_key", default="fallback") == "fallback"
 

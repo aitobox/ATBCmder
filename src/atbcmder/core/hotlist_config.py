@@ -16,7 +16,7 @@ from .config import Config, _deep_copy, _deep_merge, coerce_types, config_direct
 
 DEFAULT_HOTLIST: dict[str, Any] = {
     "items": [
-        {"name": "Users", "path": "/System/Volumes/Data/Users/"},
+        {"name": "Users", "path": "/Users/"},
         {"name": "Applications", "path": "/Applications"},
     ],
     "add_target": False,
@@ -124,30 +124,36 @@ class HotlistConfig:
         path.parent.mkdir(parents=True, exist_ok=True)
         Config.write_xml(path, self._data, with_meta=False)
 
-    def get(self, *keys: str, default: Any = None) -> Any:
+    def get(self, *args: Any, default: Any = None) -> Any:
         """
         Retrieve config value. Supports:
           get("hotlist", "items", default=[])
           get("items", default=[])
+          get("hotlist", "add_target", False)
+          get("add_target", False)
           get("hotlist") -> returns entire hotlist dict
           get() -> returns entire hotlist dict
         """
-        if not keys:
+        if not args:
             return self._data
 
-        target_keys = keys
-        if target_keys[0] == "hotlist":
-            target_keys = target_keys[1:]
-            if not target_keys:
+        keys = list(args)
+        if keys[0] == "hotlist":
+            keys.pop(0)
+            if not keys:
                 return self._data
 
         node: Any = self._data
-        for k in target_keys:
-            if not isinstance(node, dict):
-                return default
-            if k not in node:
-                return default
-            node = node[k]
+        for i, k in enumerate(keys):
+            if isinstance(node, dict) and k in node:
+                node = node[k]
+            else:
+                if i == len(keys) - 1 and not isinstance(node, dict):
+                    return node
+                elif i == len(keys) - 2:
+                    return default if default is not None else keys[-1]
+                else:
+                    return default
         return node
 
     def set(self, *keys_and_value: Any) -> None:

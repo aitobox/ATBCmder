@@ -3,7 +3,7 @@
   <items>
     <Item>
       <name Value="Users"/>
-      <path Value="/System/Volumes/Data/Users/"/>
+      <path Value="/Users/"/>
     </Item>
     <Item>
       <name Value="Applications"/>

@@ -16,7 +16,7 @@ from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer, QE
 from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
 from PySide6.QtMultimedia import QMediaPlayer
 from PySide6.QtWidgets import (
-    QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout,
+    QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
     QInputDialog, QMenu, QApplication, QFileDialog, QToolBar,
     QToolButton, QWidgetAction, QSizePolicy, QProgressBar, QStatusBar,
@@ -269,37 +269,43 @@ class MainWindow(QMainWindow):
         self.right_panel = FilePanel(right_path, self, side="right")
 
         self.use_classic_splitter = self._cfg.get("middle_toolbar", "use_classic_splitter", default=True)
+        self._horizontal_mode = self._cfg.get("view", "horizontal_panels", default=False)
         
         if self.use_classic_splitter:
-            self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+            orient = Qt.Orientation.Vertical if self._horizontal_mode else Qt.Orientation.Horizontal
+            self.splitter = QSplitter(orient, self)
             self.splitter.addWidget(self.left_panel)
             self.splitter.addWidget(self.right_panel)
             main_layout.addWidget(self.splitter)
             
             ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
-            self.splitter.setSizes([int(self.width() * ratio), int(self.width() * (1 - ratio))])
+            total_size = self.height() if self._horizontal_mode else self.width()
+            self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
             self.splitter.setChildrenCollapsible(False)
             self.splitter.setHandleWidth(2)
         else:
             self.panels_container = QWidget(self)
-            panels_layout = QHBoxLayout(self.panels_container)
-            panels_layout.setContentsMargins(0, 0, 0, 0)
-            panels_layout.setSpacing(0)
+            self.panels_layout = QBoxLayout(
+                QBoxLayout.Direction.TopToBottom if self._horizontal_mode else QBoxLayout.Direction.LeftToRight,
+                self.panels_container
+            )
+            self.panels_layout.setContentsMargins(0, 0, 0, 0)
+            self.panels_layout.setSpacing(0)
             
             self.middle_toolbar_bar = MiddleToolBarWidget(self.left_panel, self.right_panel, self.panels_container)
+            self.middle_toolbar_bar.set_horizontal_panels_mode(self._horizontal_mode)
             self.middle_toolbar_bar.panel_ratio_changed.connect(self._on_middle_toolbar_panel_ratio_changed)
 
-            panels_layout.addWidget(self.left_panel)
-            panels_layout.addWidget(self.middle_toolbar_bar)
-            panels_layout.addWidget(self.right_panel)
+            self.panels_layout.addWidget(self.left_panel)
+            self.panels_layout.addWidget(self.middle_toolbar_bar)
+            self.panels_layout.addWidget(self.right_panel)
             
             ratio = self._cfg.get("window", "panel_ratio", default=None)
             if ratio is None:
                  ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
             self.middle_toolbar_bar.set_ratio(ratio)
-            # Apply initial stretch factors (we use 1000 base for finer granularity)
-            panels_layout.setStretch(0, int(ratio * 1000))
-            panels_layout.setStretch(2, int((1 - ratio) * 1000))
+            self.panels_layout.setStretch(0, int(ratio * 1000))
+            self.panels_layout.setStretch(2, int((1 - ratio) * 1000))
             
             main_layout.addWidget(self.panels_container)
 
@@ -1321,9 +1327,11 @@ class MainWindow(QMainWindow):
         show_menu.addSeparator()
 
         act_horiz = QAction(tr("&Horizontal Panels Mode"), self, checkable=True)
+        act_horiz.setChecked(self._horizontal_mode)
         act_horiz.triggered.connect(self.cmd_HorizontalFilePanels)
         show_menu.addAction(act_horiz)
         add_act("cm_HorizontalFilePanels", act_horiz)
+        self.act_horiz = act_horiz
 
         # 5. Network Menu
         network_menu = menubar.addMenu(tr("&Network"))
@@ -3913,12 +3921,28 @@ class MainWindow(QMainWindow):
             font.setPointSize(size - 1)
             self.setFont(font)
 
-    def cmd_HorizontalFilePanels(self, checked: bool) -> None:
-        if hasattr(self, 'splitter'):
-            if checked:
-                self.splitter.setOrientation(Qt.Orientation.Vertical)
-            else:
-                self.splitter.setOrientation(Qt.Orientation.Horizontal)
+    def cmd_HorizontalFilePanels(self, checked: bool | None = None) -> None:
+        if not isinstance(checked, bool):
+            checked = not self._cfg.get("view", "horizontal_panels", default=False)
+
+        self._horizontal_mode = checked
+        self._cfg.set("view", "horizontal_panels", checked)
+        self._cfg.save()
+
+        if hasattr(self, 'act_horiz') and self.act_horiz.isChecked() != checked:
+            self.act_horiz.setChecked(checked)
+
+        if self.use_classic_splitter and hasattr(self, 'splitter'):
+            orient = Qt.Orientation.Vertical if checked else Qt.Orientation.Horizontal
+            self.splitter.setOrientation(orient)
+            ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
+            total_size = self.height() if checked else self.width()
+            self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
+        elif hasattr(self, 'panels_container') and hasattr(self, 'panels_layout'):
+            dir_mode = QBoxLayout.Direction.TopToBottom if checked else QBoxLayout.Direction.LeftToRight
+            self.panels_layout.setDirection(dir_mode)
+            if hasattr(self, 'middle_toolbar_bar'):
+                self.middle_toolbar_bar.set_horizontal_panels_mode(checked)
 
     def cmd_PanelsSplitterPerPos(self) -> None:
         pass

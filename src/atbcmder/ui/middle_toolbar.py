@@ -4,7 +4,7 @@ Middle ToolBar Widget acting as a vertical toolbar and a draggable splitter.
 from __future__ import annotations
 
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QToolButton, QFrame, QSizePolicy
+    QWidget, QVBoxLayout, QBoxLayout, QToolButton, QFrame, QSizePolicy
 )
 from PySide6.QtCore import Qt, Signal, QSize
 from PySide6.QtGui import QMouseEvent
@@ -19,20 +19,46 @@ class MiddleToolBarWidget(QWidget):
         super().__init__(parent)
         self._left_panel = left_panel
         self._right_panel = right_panel
+        self._is_horizontal_panels = False
         
         self.setCursor(Qt.CursorShape.SplitHCursor)
         self.setFixedWidth(40)
         self.setMinimumHeight(100)
         
-        self.layout = QVBoxLayout(self)
+        self.layout = QBoxLayout(QBoxLayout.Direction.TopToBottom, self)
         self.layout.setContentsMargins(2, 2, 2, 2)
         self.layout.setSpacing(2)
         
         self._dragging = False
-        self._drag_start_x = 0
-        self._start_left_width = 0
-        self._start_right_width = 0
+        self._drag_start_pos = 0
+        self._start_left_size = 0
+        self._start_right_size = 0
         self._ratio = 0.5
+
+    def set_horizontal_panels_mode(self, is_horizontal: bool) -> None:
+        self._is_horizontal_panels = is_horizontal
+        dir_mode = QBoxLayout.Direction.LeftToRight if is_horizontal else QBoxLayout.Direction.TopToBottom
+        self.layout.setDirection(dir_mode)
+
+        if is_horizontal:
+            self.setCursor(Qt.CursorShape.SplitVCursor)
+            self.setFixedHeight(36)
+            self.setMinimumWidth(100)
+            self.setMaximumWidth(16777215)
+            self.setMinimumHeight(0)
+            self.setMaximumHeight(36)
+        else:
+            self.setCursor(Qt.CursorShape.SplitHCursor)
+            self.setFixedWidth(40)
+            self.setMinimumHeight(100)
+            self.setMaximumHeight(16777215)
+            self.setMinimumWidth(0)
+            self.setMaximumWidth(40)
+
+        for i in range(self.layout.count()):
+            item = self.layout.itemAt(i)
+            if item and item.widget() and isinstance(item.widget(), QFrame):
+                item.widget().setFrameShape(QFrame.Shape.VLine if is_horizontal else QFrame.Shape.HLine)
 
     def get_ratio(self) -> float:
         return self._ratio
@@ -43,24 +69,30 @@ class MiddleToolBarWidget(QWidget):
     def mousePressEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
             self._dragging = True
-            self._drag_start_x = event.globalPosition().x()
-            self._start_left_width = self._left_panel.width()
-            self._start_right_width = self._right_panel.width()
+            if self._is_horizontal_panels:
+                self._drag_start_pos = event.globalPosition().y()
+                self._start_left_size = self._left_panel.height()
+                self._start_right_size = self._right_panel.height()
+            else:
+                self._drag_start_pos = event.globalPosition().x()
+                self._start_left_size = self._left_panel.width()
+                self._start_right_size = self._right_panel.width()
             event.accept()
         else:
             super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
         if self._dragging:
-            delta = event.globalPosition().x() - self._drag_start_x
-            total_width = self._start_left_width + self._start_right_width
-            if total_width == 0:
+            curr_pos = event.globalPosition().y() if self._is_horizontal_panels else event.globalPosition().x()
+            delta = curr_pos - self._drag_start_pos
+            total_size = self._start_left_size + self._start_right_size
+            if total_size == 0:
                 return
                 
-            new_left_width = self._start_left_width + delta
-            new_left_width = max(50, min(new_left_width, total_width - 50))
+            new_left_size = self._start_left_size + delta
+            new_left_size = max(50, min(new_left_size, total_size - 50))
             
-            self._ratio = new_left_width / total_width
+            self._ratio = new_left_size / total_size
             
             parent_layout = self.parentWidget().layout() if self.parentWidget() else None
             if parent_layout:
@@ -88,7 +120,7 @@ class MiddleToolBarWidget(QWidget):
         for tb_item in toolbar_def.items:
             if tb_item.item_type == "separator":
                 line = QFrame()
-                line.setFrameShape(QFrame.Shape.HLine)
+                line.setFrameShape(QFrame.Shape.VLine if self._is_horizontal_panels else QFrame.Shape.HLine)
                 line.setFrameShadow(QFrame.Shadow.Sunken)
                 self.layout.addWidget(line)
             elif tb_item.item_type == "button":
@@ -124,7 +156,18 @@ class MiddleToolBarWidget(QWidget):
         flat_buttons = cfg.get("middle_toolbar", "flat_buttons", default=True)
         show_captions = cfg.get("middle_toolbar", "show_captions", default=False)
         
-        self.setFixedWidth(button_size + 6)
+        if self._is_horizontal_panels:
+            self.setFixedHeight(button_size + 6)
+            self.setMinimumWidth(100)
+            self.setMaximumWidth(16777215)
+            self.setMinimumHeight(0)
+            self.setMaximumHeight(button_size + 6)
+        else:
+            self.setFixedWidth(button_size + 6)
+            self.setMinimumHeight(100)
+            self.setMaximumHeight(16777215)
+            self.setMinimumWidth(0)
+            self.setMaximumWidth(button_size + 6)
         
         for i in range(self.layout.count()):
             item = self.layout.itemAt(i)

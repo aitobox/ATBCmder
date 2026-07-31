@@ -48,7 +48,7 @@ def test_samba_mounter_connect(mock_subprocess_run, mock_ismount, base_mount_dir
     cmd = args[0]
     
     assert cmd[0] == "mount_smbfs"
-    assert cmd[1] == "//user:pass@server/share"
+    assert cmd[1] == "//user@server/share"
     assert cmd[2] == mounter.local_mount_path
     assert "shell=True" not in kwargs or not kwargs.get("shell")
     

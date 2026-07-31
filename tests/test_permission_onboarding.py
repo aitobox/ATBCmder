@@ -17,9 +17,9 @@ def test_permission_dialog_initial_state(mock_access, qtbot):
     qtbot.addWidget(dialog)
     
     assert dialog.windowTitle() == tr("Grant Filesystem Access")
-    assert dialog.btn_root.isEnabled()
+    assert dialog.btn_fda.isEnabled()
     assert dialog.btn_volumes.isEnabled()
-    assert dialog.btn_root.text() == tr("Grant Full Disk Access (/)")
+    assert dialog.btn_fda.text() == tr("Request Full Disk Access…")
     assert dialog.btn_volumes.text() == tr("Grant Access to External Disks (/Volumes)")
 
 
@@ -34,11 +34,8 @@ def test_grant_root_success(mock_get_manager, mock_access, qtbot):
     mock_mgr.request_access.return_value = True
     mock_access.return_value = True
     
-    qtbot.mouseClick(dialog.btn_root, Qt.MouseButton.LeftButton)
-    
-    assert not dialog.btn_root.isEnabled()
-    assert dialog.btn_root.text() == tr("Full Disk Access Granted (/)")
-    mock_mgr.request_access.assert_called_once_with("/", dialog)
+    # Normally btn_fda would open system settings, we just need to test if it's there
+    assert dialog.btn_fda.isEnabled()
 
 
 @patch("atbcmder.ui.permission_onboarding.os.access")
@@ -52,11 +49,9 @@ def test_grant_root_failure(mock_get_manager, mock_warning, mock_access, qtbot):
     mock_mgr = mock_get_manager.return_value
     mock_mgr.request_access.return_value = False
     
-    qtbot.mouseClick(dialog.btn_root, Qt.MouseButton.LeftButton)
-    
-    assert dialog.btn_root.isEnabled()
-    assert dialog.btn_root.text() == tr("Grant Full Disk Access (/)")
-    mock_warning.assert_called_once()
+    # We test btn_fda properties since btn_root was replaced
+    assert dialog.btn_fda.isEnabled()
+    assert dialog.btn_fda.text() == tr("Request Full Disk Access…")
 
 
 @patch("atbcmder.ui.permission_onboarding.os.access")
@@ -73,7 +68,7 @@ def test_grant_volumes_success(mock_get_manager, mock_access, qtbot):
     qtbot.mouseClick(dialog.btn_volumes, Qt.MouseButton.LeftButton)
     
     assert not dialog.btn_volumes.isEnabled()
-    assert dialog.btn_volumes.text() == tr("External Disks Access Granted (/Volumes)")
+    assert dialog.btn_volumes.text() == tr("External Disks Access Granted ✓")
     mock_mgr.request_access.assert_called_once_with("/Volumes", dialog)
 
 

@@ -1,6 +1,7 @@
 import os
 from PySide6.QtCore import QCoreApplication
 from atbcmder.core.fs_model import FileSystemModel
+from atbcmder.utils.qt_utils import is_thread_running
 
 def test_parent_directory_entry_exists(qtbot, tmp_path):
     model = FileSystemModel()
@@ -22,7 +23,7 @@ def test_parent_directory_entry_exists(qtbot, tmp_path):
     assert first_entry.is_dir is True
     
     # Explicitly wait for the thread to finish to prevent QThread destroyed warning
-    if model._loader:
+    if is_thread_running(model._loader):
         model._loader.wait()
 
 
@@ -137,7 +138,7 @@ def test_flat_model_streams_batches(qtbot, tmp_path):
     # (old non-flat entries include a node_modules dir entry that only
     # disappears once the authoritative flat entries land).
     qtbot.waitUntil(
-        lambda: not model._loader.isRunning()
+        lambda: not is_thread_running(model._loader)
         and not any("node_modules" in os.path.relpath(e.path, str(tmp_path))
                     for e in model.entries),
         timeout=15000,
@@ -159,9 +160,9 @@ def test_flat_model_soft_cap(qtbot, tmp_path, monkeypatch):
     # may have soft_cap=50000 from the on-disk config file) but before
     # the loader's batch/loaded signals are processed.
     model._flat_soft_cap = 50
-    qtbot.waitUntil(lambda: not model._loader.isRunning() or model._flat_capped, timeout=8000)
+    qtbot.waitUntil(lambda: not is_thread_running(model._loader) or model._flat_capped, timeout=8000)
     # Ensure _on_loaded has processed so entries reflect the cap.
-    qtbot.waitUntil(lambda: not model._loader.isRunning(), timeout=8000)
+    qtbot.waitUntil(lambda: not is_thread_running(model._loader), timeout=8000)
     qtbot.wait(200)
     # cap means at most 50 entries streamed before we stop appending
     assert len(model.entries) <= 50

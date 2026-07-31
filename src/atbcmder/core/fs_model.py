@@ -29,6 +29,7 @@ from .i18n import tr
 from .theme_manager import ThemeManager
 from .io_worker_pool import get_io_pool, do_isdir
 from atbcmder.utils.path_utils import expand_path
+from atbcmder.utils.qt_utils import is_thread_running
 
 logger = logging.getLogger(__name__)
 
@@ -743,21 +744,26 @@ class FileSystemModel(QAbstractTableModel):
         except (TypeError, RuntimeError):
             pass
 
-        if self._loader is not None:
-            for sig_name in ("batch", "progress"):
+        if is_thread_running(self._loader):
+            for sig_name in ("loaded", "batch", "progress", "error"):
                 try:
                     getattr(self._loader, sig_name).disconnect()
                 except (TypeError, RuntimeError):
                     pass
+            try:
+                self._loader.cancel()
+                self._loader.wait()
+            except (TypeError, RuntimeError):
+                pass
+        self._loader = None
 
-        if self._loader and self._loader.isRunning():
-            self._loader.cancel()
-            self._loader.wait()
-            
-        for loader in self._orphaned_loaders:
-            if loader.isRunning():
-                loader.cancel()
-                loader.wait()
+        for loader in list(self._orphaned_loaders):
+            if is_thread_running(loader):
+                try:
+                    loader.cancel()
+                    loader.wait()
+                except (TypeError, RuntimeError):
+                    pass
         self._orphaned_loaders.clear()
 
         for checker in list(self._isdir_checkers):
@@ -770,8 +776,11 @@ class FileSystemModel(QAbstractTableModel):
                 checker.deleteLater()
             except (TypeError, RuntimeError):
                 pass
-            if checker.isRunning():
-                checker.wait()
+            if is_thread_running(checker):
+                try:
+                    checker.wait()
+                except (TypeError, RuntimeError):
+                    pass
         self._isdir_checkers.clear()
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
@@ -1124,8 +1133,11 @@ class FileSystemModel(QAbstractTableModel):
                 self._filter_options,
             )
         self._loader_token += 1
-        if self._loader and self._loader.isRunning():
-            self._loader.cancel()
+        if is_thread_running(self._loader):
+            try:
+                self._loader.cancel()
+            except (TypeError, RuntimeError):
+                pass
         watched = self._watcher.directories()
         if watched:
             self._watcher.removePaths(watched)
@@ -1410,8 +1422,11 @@ class FileSystemModel(QAbstractTableModel):
     # ------------------------------------------------------------------
 
     def _load_directory(self) -> None:
-        if self._loader and self._loader.isRunning():
-            self._loader.loaded.disconnect()
+        if is_thread_running(self._loader):
+            try:
+                self._loader.loaded.disconnect()
+            except (TypeError, RuntimeError):
+                pass
             try:
                 self._loader.batch.disconnect()
             except (TypeError, RuntimeError):
@@ -1420,10 +1435,22 @@ class FileSystemModel(QAbstractTableModel):
                 self._loader.progress.disconnect()
             except (TypeError, RuntimeError):
                 pass
-            self._loader.cancel()
+            try:
+                self._loader.error.disconnect()
+            except (TypeError, RuntimeError):
+                pass
+            try:
+                self._loader.cancel()
+            except (TypeError, RuntimeError):
+                pass
             old_loader = self._loader
             self._orphaned_loaders.append(old_loader)
-            old_loader.finished.connect(lambda l=old_loader: self._cleanup_orphaned_loader(l))
+            try:
+                old_loader.finished.connect(lambda l=old_loader: self._cleanup_orphaned_loader(l))
+            except (TypeError, RuntimeError):
+                pass
+        else:
+            self._loader = None
 
         self._loader_token += 1
         token = self._loader_token
@@ -1472,10 +1499,21 @@ class FileSystemModel(QAbstractTableModel):
                 import shiboken6
                 if shiboken6.isValid(obj):
                     obj._on_load_error(msg, path, t)
+        def _on_loader_finished(l=loader):
+            obj = weak_self()
+            if obj is not None:
+                import shiboken6
+                if shiboken6.isValid(obj):
+                    if obj._loader is l:
+                        obj._loader = None
+                    if l in obj._orphaned_loaders:
+                        obj._orphaned_loaders.remove(l)
+
         loader.loaded.connect(_on_loaded_weakref)
         loader.batch.connect(_on_batch_weakref)
         loader.progress.connect(_on_progress_weakref)
         loader.error.connect(_on_error_weakref)
+        loader.finished.connect(_on_loader_finished)
         loader.finished.connect(loader.deleteLater)
         self._loader = loader
         self._is_loading_flag = True
@@ -1484,7 +1522,12 @@ class FileSystemModel(QAbstractTableModel):
     def _cleanup_orphaned_loader(self, loader: DirectoryLoader) -> None:
         if loader in self._orphaned_loaders:
             self._orphaned_loaders.remove(loader)
-        loader.deleteLater()
+        import shiboken6
+        if shiboken6.isValid(loader):
+            try:
+                loader.deleteLater()
+            except (TypeError, RuntimeError):
+                pass
 
     def _do_refresh(self) -> None:
         """Actually reload, called by the debounce timer (watcher-triggered)."""
@@ -1506,7 +1549,7 @@ class FileSystemModel(QAbstractTableModel):
                 tr("Flat view truncated at %d files - narrow scope or raise soft_cap in settings")
                 % cap
             )
-            if self._loader:
+            if is_thread_running(self._loader):
                 self._loader.cancel()
             return
         self._pending_entries.extend(entries)

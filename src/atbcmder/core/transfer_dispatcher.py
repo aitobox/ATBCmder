@@ -1,0 +1,134 @@
+"""Transfer Dispatcher selecting between QThread and Subprocess Worker."""
+from __future__ import annotations
+
+import sys
+import subprocess
+import os
+import time
+from PySide6.QtCore import QThread, Signal
+from atbcmder.core.file_ops import CopyMoveWorker
+from atbcmder.core.copy_options import CopyOptions
+from atbcmder.worker.ipc_protocol import serialize_ipc_message, deserialize_ipc_message, IPCMessageType
+
+LARGE_FILE_THRESHOLD_BYTES = 100 * 1024 * 1024  # 100 MB
+
+def should_use_process_worker(
+    sources: list[str],
+    dest_dir: str,
+    total_size: int = 0,
+    low_impact: bool = False,
+) -> bool:
+    if low_impact:
+        return True
+    if total_size >= LARGE_FILE_THRESHOLD_BYTES:
+        return True
+    for s in sources + [dest_dir]:
+        if "smb" in s.lower() or "/volumes/" in s.lower() or s.startswith("vfs://"):
+            return True
+    return False
+
+class ProcessTransferWorker(QThread):
+    progress_detailed = Signal(str, float, float, int, int, float, float)
+    finished = Signal(bool, str)
+
+    def __init__(
+        self,
+        sources: list[str],
+        dest_dir: str,
+        move: bool = False,
+        options: CopyOptions | None = None,
+        low_impact: bool = False,
+    ) -> None:
+        super().__init__()
+        self.sources = sources
+        self.dest_dir = dest_dir
+        self.move = move
+        self.options = options or CopyOptions()
+        self.low_impact = low_impact
+        self.process: subprocess.Popen | None = None
+
+        self._last_emit_time = 0.0
+
+    def run(self) -> None:
+        cmd = [sys.executable, "-m", "atbcmder.worker.process_main"]
+        self.process = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            env={"PYTHONPATH": "src"}
+        )
+
+        start_msg = serialize_ipc_message(
+            IPCMessageType.COMMAND,
+            {
+                "cmd": "start",
+                "sources": self.sources,
+                "dest": self.dest_dir,
+                "low_impact": self.low_impact,
+            }
+        )
+        self.process.stdin.write(start_msg)
+        self.process.stdin.flush()
+
+        for line in self.process.stdout:
+            try:
+                _, payload = deserialize_ipc_message(line)
+                evt = payload.get("evt")
+                if evt == "progress":
+                    now = time.time()
+                    if now - self._last_emit_time >= 0.1:  # 100ms Rate Limit
+                        self._last_emit_time = now
+                        self.progress_detailed.emit(
+                            payload.get("file", ""),
+                            payload.get("bytes", 0),
+                            payload.get("total_bytes", 0),
+                            1, 1, 0.0, 0.0
+                        )
+                elif evt == "finished":
+                    success = payload.get("success", False)
+                    msg = payload.get("message", "")
+                    self.finished.emit(success, msg)
+                    break
+            except Exception as e:
+                self.finished.emit(False, str(e))
+                break
+
+    def cancel(self) -> None:
+        if self.process and self.process.poll() is None:
+            try:
+                cancel_msg = serialize_ipc_message(IPCMessageType.COMMAND, {"cmd": "cancel"})
+                self.process.stdin.write(cancel_msg)
+                self.process.stdin.flush()
+                time.sleep(0.2)
+                if self.process.poll() is None:
+                    self.process.kill()
+            except Exception:
+                if self.process:
+                    self.process.kill()
+
+class TransferDispatcher:
+    """Dispatcher selecting between in-process QThread worker and subprocess ProcessTransferWorker."""
+
+    @staticmethod
+    def should_use_process(
+        sources: list[str],
+        dest_dir: str,
+        total_size: int = 0,
+        low_impact: bool = False,
+    ) -> bool:
+        return should_use_process_worker(sources, dest_dir, total_size, low_impact)
+
+    @staticmethod
+    def create_worker(
+        sources: list[str],
+        dest_dir: str,
+        move: bool = False,
+        options: CopyOptions | None = None,
+        low_impact: bool = False,
+        total_size: int = 0,
+    ) -> QThread:
+        if should_use_process_worker(sources, dest_dir, total_size, low_impact):
+            return ProcessTransferWorker(sources, dest_dir, move=move, options=options, low_impact=low_impact)
+        return CopyMoveWorker(sources, dest_dir, move=move, options=options)

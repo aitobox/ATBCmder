@@ -357,6 +357,12 @@ def test_permission_onboarding_dialog_buttons(qtbot, monkeypatch):
 
     monkeypatch.setattr("atbcmder.ui.permission_onboarding.os.access", lambda path, mode: False)
 
+    # Stub out subprocess.Popen so FDA button doesn't actually open System Settings
+    monkeypatch.setattr("atbcmder.ui.permission_onboarding.subprocess.Popen", lambda *a, **kw: None)
+    # Stub out QMessageBox.information so the guidance dialog doesn't block
+    from PySide6.QtWidgets import QMessageBox
+    monkeypatch.setattr(QMessageBox, "information", lambda *a, **kw: None)
+
     class MockBookmarkManager:
         def __init__(self):
             self.requested = []
@@ -372,13 +378,16 @@ def test_permission_onboarding_dialog_buttons(qtbot, monkeypatch):
 
     assert dlg.target_path == "/custom/restricted"
     assert dlg.btn_target is not None
+    # btn_fda replaces old btn_root — it opens System Settings, not NSOpenPanel
+    assert hasattr(dlg, "btn_fda")
 
-    dlg._grant_root()
-    assert "/" in mock_mgr.requested
+    # Clicking FDA button opens System Settings (stubbed above)
+    dlg._request_full_disk_access()
 
     dlg._grant_volumes()
     assert "/Volumes" in mock_mgr.requested
 
+    # _grant_target is the actual NSOpenPanel call (deferred by _grant_target_deferred)
     dlg._grant_target()
     assert "/custom/restricted" in mock_mgr.requested
 

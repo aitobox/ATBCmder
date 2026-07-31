@@ -576,6 +576,7 @@ class FileSystemModel(QAbstractTableModel):
         self._thumb_mgr = None  # lazy-init ThumbnailManager
         self._calc_in_progress = False  # suppress watcher refreshes during dir-size calc
         self._file_op_in_progress = False  # suppress watcher refreshes during file ops
+        self._muted_paths: set[str] = set()  # paths muted from dir_watcher events
         self._is_navigation = True        # True for navigate_to, False for watcher refresh
         self._is_editing = False
         self._semantic_snapshot: tuple[
@@ -1678,7 +1679,21 @@ class FileSystemModel(QAbstractTableModel):
         self._is_loading_flag = False
         self.load_error.emit(msg)
 
+    def mute_path(self, path: str) -> None:
+        """Mute watcher events for a path (e.g. during active Samba background transfers)."""
+        self._muted_paths.add(path)
+
+    def unmute_path(self, path: str) -> None:
+        """Unmute watcher events for a path."""
+        self._muted_paths.discard(path)
+
+    def is_path_muted(self, path: str) -> bool:
+        """Return True if watcher events are muted for path."""
+        return path in self._muted_paths
+
     def _on_dir_changed(self, path: str) -> None:
+        if self.is_path_muted(path):
+            return
         # Flat view is a point-in-time snapshot — don't auto-refresh on
         # filesystem changes.  The user can manually refresh (Ctrl+R).
         if self._flat_view:

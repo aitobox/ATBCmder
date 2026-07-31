@@ -1932,6 +1932,7 @@ class MainWindow(QMainWindow):
                 worker.wait()
             finally:
                 self.setCursor(Qt.CursorShape.ArrowCursor)
+                worker.deleteLater()
 
             if not worker.success:
                 if os.path.exists(tmp_path):
@@ -1972,6 +1973,7 @@ class MainWindow(QMainWindow):
                 worker.wait()
             finally:
                 self.setCursor(Qt.CursorShape.ArrowCursor)
+                worker.deleteLater()
 
             if not worker.success:
                 QMessageBox.critical(self, tr("Upload Error"), worker.error_msg or tr("Failed to upload remote file."))
@@ -2972,6 +2974,8 @@ class MainWindow(QMainWindow):
         worker = self.sender()
         if worker in getattr(self, '_active_workers', set()):
             self._active_workers.discard(worker)
+            if hasattr(worker, "deleteLater"):
+                worker.deleteLater()
 
         # Clean up any background indicator for this worker
         for entry in list(self._background_ops):
@@ -2981,6 +2985,7 @@ class MainWindow(QMainWindow):
 
         if self._op_dialog and worker == self._op_worker:
             self._op_dialog.accept()
+            self._op_dialog.deleteLater()
             self._op_worker = None
             self._op_dialog = None
         if not success and message != "Cancelled":

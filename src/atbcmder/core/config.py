@@ -2,9 +2,13 @@
 Application configuration management.
 Stores and retrieves settings from an XML config file compatible with atbcmder.xml.
 """
+import logging
 import os
 import re
 import sys
+import threading
+
+logger = logging.getLogger(__name__)
 from collections.abc import MutableMapping
 from datetime import datetime
 from pathlib import Path
@@ -124,7 +128,7 @@ _DEFAULTS: dict[str, Any] = {
         "confirm_delete": True,
         "confirm_overwrite": True,
         "use_trash": True,
-        "copy_buffer_size": 524288,
+        "copy_buffer_size": 1048576,
         "conflict_file": "ask",
         "conflict_dir": "ask",
         "conflict_attr": "ask",
@@ -452,10 +456,13 @@ def coerce_types(parsed: Any, default: Any) -> Any:
 
 class Singleton(type):
     """Metaclass for singleton classes."""
+    _lock = threading.Lock()
 
     def __call__(cls, *args: Any, **kwargs: Any) -> Any:
         if getattr(cls, "_instance", None) is None:
-            cls._instance = super().__call__(*args, **kwargs)
+            with cls._lock:
+                if getattr(cls, "_instance", None) is None:
+                    cls._instance = super().__call__(*args, **kwargs)
         return cls._instance
 
 
@@ -463,12 +470,15 @@ class Config:
     """Application configuration singleton."""
 
     _instance: "Config | None" = None
+    _lock = threading.Lock()
 
     def __new__(cls) -> "Config":
         if cls._instance is None:
-            cls._instance = super().__new__(cls)
-            cls._instance._data = {}
-            cls._instance._load()
+            with cls._lock:
+                if cls._instance is None:
+                    cls._instance = super().__new__(cls)
+                    cls._instance._data = {}
+                    cls._instance._load()
         return cls._instance
 
     def _load(self) -> None:
@@ -491,8 +501,15 @@ class Config:
 
                     coerced = coerce_types(saved, _DEFAULTS)
                     _deep_merge(self._data, coerced)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.error("Failed to parse config XML %s: %s", _CONFIG_FILE, exc)
+                try:
+                    import shutil, time
+                    backup_path = _CONFIG_FILE.with_suffix(f".xml.bak.{int(time.time())}")
+                    shutil.copy2(_CONFIG_FILE, backup_path)
+                    logger.warning("Corrupt config backed up to %s", backup_path)
+                except Exception as backup_exc:
+                    logger.error("Failed to backup corrupt config: %s", backup_exc)
 
             # Migration: purge legacy hotkeys block from atbcmder.xml
             if "hotkeys" in self._data:

@@ -51,7 +51,10 @@ class SyncCompareWorker(QThread):
         l_dir = os.path.join(left_base, rel_path)
         r_dir = os.path.join(right_base, rel_path)
         
-        self.progress.emit(tr("Comparing: %s") % (rel_path or "/"))
+        try:
+            self.progress.emit(tr("Comparing: %s") % (rel_path or "/"))
+        except (TypeError, ValueError):
+            self.progress.emit(f"Comparing: {rel_path or '/'}")
         
         # Gather all items
         try:

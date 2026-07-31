@@ -15,7 +15,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Optional
 
-from PySide6.QtCore import QObject, QThread, Signal, Qt
+from PySide6.QtCore import QObject, QThread, Signal, Qt, QMutex, QMutexLocker
 
 from atbcmder.core.copy_options import CopyOptions
 
@@ -61,7 +61,7 @@ class TransferQueue(QThread):
         self._tasks: deque[TransferTask] = deque()
         self._current: Optional[TransferTask] = None
         self._running = False
-        self._mutex_lock = False  # guard for internal state
+        self._mutex = QMutex()
 
     @property
     def queue_id(self) -> int:
@@ -70,11 +70,12 @@ class TransferQueue(QThread):
     @property
     def tasks(self) -> list[TransferTask]:
         """Return all tasks (queued + current) as a list for display."""
-        result: list[TransferTask] = []
-        if self._current is not None:
-            result.append(self._current)
-        result.extend(self._tasks)
-        return result
+        with QMutexLocker(self._mutex):
+            result: list[TransferTask] = []
+            if self._current is not None:
+                result.append(self._current)
+            result.extend(self._tasks)
+            return result
 
     @property
     def is_busy(self) -> bool:
@@ -83,37 +84,51 @@ class TransferQueue(QThread):
     def enqueue(self, task: TransferTask) -> None:
         """Add a task to the end of the queue."""
         task.status = STATUS_QUEUED
-        self._tasks.append(task)
+        with QMutexLocker(self._mutex):
+            self._tasks.append(task)
+            should_start = not self._running
+            if should_start:
+                self._running = True
         self.queue_changed.emit()
-        if not self._running:
-            self._running = True
+        if should_start:
             self.start()
 
     def cancel_task(self, task: TransferTask) -> None:
         """Cancel a queued or running task."""
-        # If it's the current running task, cancel its worker.
-        if self._current is not None and self._current is task:
+        is_current = False
+        is_in_queue = False
+        with QMutexLocker(self._mutex):
+            if self._current is not None and self._current is task:
+                is_current = True
+            elif task in self._tasks:
+                is_in_queue = True
+                self._tasks.remove(task)
+
+        if is_current:
             if task.worker is not None:
                 task.worker.cancel()
             task.status = STATUS_CANCELLED
-        # If it's in the queue, just remove it.
-        elif task in self._tasks:
-            self._tasks.remove(task)
+        elif is_in_queue:
             task.status = STATUS_CANCELLED
             self.queue_changed.emit()
 
     def remove_completed(self) -> None:
         """Remove all completed/failed/cancelled tasks from the queue."""
-        self._tasks = deque(
-            t for t in self._tasks
-            if t.status in (STATUS_QUEUED, STATUS_RUNNING)
-        )
+        with QMutexLocker(self._mutex):
+            self._tasks = deque(
+                t for t in self._tasks
+                if t.status in (STATUS_QUEUED, STATUS_RUNNING)
+            )
         self.queue_changed.emit()
 
     def run(self) -> None:
         """Process tasks from the queue sequentially."""
-        while self._tasks:
-            task = self._tasks.popleft()
+        while True:
+            with QMutexLocker(self._mutex):
+                if not self._tasks:
+                    self._running = False
+                    break
+                task = self._tasks.popleft()
             if task.status == STATUS_CANCELLED:
                 continue
 

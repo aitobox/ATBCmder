@@ -64,13 +64,18 @@ class _VFSSessionCache:
                     if existing_driver.is_connected:
                         driver_to_close = driver
                     else:
+                        driver_to_close = existing_driver
                         self._sessions[key] = driver
                 else:
                     self._sessions[key] = driver
             
             if driver_to_close:
-                driver_to_close.close()
-                return existing_driver
+                try:
+                    driver_to_close.close()
+                except Exception:
+                    pass
+                if driver_to_close is driver and 'existing_driver' in locals():
+                    return existing_driver
             return driver
         return None
 

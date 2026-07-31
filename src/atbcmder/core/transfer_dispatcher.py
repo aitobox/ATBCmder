@@ -28,8 +28,10 @@ def should_use_process_worker(
     return False
 
 class ProcessTransferWorker(QThread):
+    progress = Signal(str, int, int)
     progress_detailed = Signal(str, float, float, int, int, float, float)
     finished = Signal(bool, str)
+    conflict_detected = Signal(str, str)
 
     def __init__(
         self,

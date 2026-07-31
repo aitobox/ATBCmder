@@ -2731,6 +2731,8 @@ class MainWindow(QMainWindow):
         self._op_dialog.background_requested.connect(self._on_background_requested)
 
         self._active_workers.add(worker)
+        self.left_panel.current_model().set_file_op_in_progress(True)
+        self.right_panel.current_model().set_file_op_in_progress(True)
         self._op_worker.start()
         self._op_dialog.exec()
 
@@ -2940,6 +2942,8 @@ class MainWindow(QMainWindow):
             self._op_worker.trash_unavailable.connect(self._on_trash_unavailable)
             self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
 
+            self.left_panel.current_model().set_file_op_in_progress(True)
+            self.right_panel.current_model().set_file_op_in_progress(True)
             self._op_worker.start()
             self._op_dialog.exec()
 
@@ -2958,6 +2962,8 @@ class MainWindow(QMainWindow):
                 self._op_worker.finished.connect(self._on_operation_finished)
                 self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
 
+                self.left_panel.current_model().set_file_op_in_progress(True)
+                self.right_panel.current_model().set_file_op_in_progress(True)
                 self._op_worker.start()
                 self._op_dialog.exec()
 
@@ -2980,6 +2986,8 @@ class MainWindow(QMainWindow):
         if not success and message != "Cancelled":
             QMessageBox.critical(self, tr("Operation Failed"), message)
 
+        self.left_panel.current_model().set_file_op_in_progress(False)
+        self.right_panel.current_model().set_file_op_in_progress(False)
         self.left_panel.current_model().refresh()
         self.right_panel.current_model().refresh()
 
@@ -3186,9 +3194,13 @@ class MainWindow(QMainWindow):
         self._op_worker.finished.connect(self._on_operation_finished)
         self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
 
+        self.left_panel.current_model().set_file_op_in_progress(True)
+        self.right_panel.current_model().set_file_op_in_progress(True)
         self._op_worker.start()
         self._op_dialog.exec()
 
+        self.left_panel.current_model().set_file_op_in_progress(False)
+        self.right_panel.current_model().set_file_op_in_progress(False)
         self.left_panel.current_model().refresh()
         self.right_panel.current_model().refresh()
 

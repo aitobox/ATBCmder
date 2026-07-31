@@ -4,6 +4,7 @@ Provides a QAbstractTableModel backed by os.scandir for speed.
 """
 from __future__ import annotations
 
+import sys
 import logging
 import os
 import stat
@@ -574,6 +575,7 @@ class FileSystemModel(QAbstractTableModel):
         self._thumbnail_mode = False
         self._thumb_mgr = None  # lazy-init ThumbnailManager
         self._calc_in_progress = False  # suppress watcher refreshes during dir-size calc
+        self._file_op_in_progress = False  # suppress watcher refreshes during file ops
         self._is_navigation = True        # True for navigate_to, False for watcher refresh
         self._is_editing = False
         self._semantic_snapshot: tuple[
@@ -601,30 +603,63 @@ class FileSystemModel(QAbstractTableModel):
     # Qt model interface
     # ------------------------------------------------------------------
 
+    def set_file_op_in_progress(self, in_progress: bool) -> None:
+        self._file_op_in_progress = in_progress
+        if in_progress:
+            self._refresh_timer.stop()
+            self._attr_poll_timer.stop()
+            watched = self._watcher.directories()
+            if watched:
+                self._watcher.removePaths(watched)
+        else:
+            self.apply_auto_refresh_config()
+
     def apply_auto_refresh_config(self) -> None:
         cfg = Config()
         if cfg.get("auto_refresh", "watch_attributes_change"):
             interval = cfg.get("auto_refresh", "attr_poll_interval", default=5)
             self._attr_poll_timer.setInterval(interval * 1000)
-            if self._flat_view or not os.path.isdir(self._path):
+            if self._flat_view or not os.path.isdir(self._path) or self._is_path_excluded(self._path) or self._file_op_in_progress:
                 self._attr_poll_timer.stop()
             elif not self._attr_poll_timer.isActive():
                 self._update_attr_snapshot()
                 self._attr_poll_timer.start()
         else:
             self._attr_poll_timer.stop()
-            
+        self._update_watcher_path()
+
+    def _update_watcher_path(self) -> None:
+        watched = self._watcher.directories()
+        if watched:
+            self._watcher.removePaths(watched)
+
+        if self._flat_view or not os.path.isdir(self._path) or self._file_op_in_progress:
+            return
+
+        cfg = Config()
+        if not cfg.get("auto_refresh", "watch_file_name_change"):
+            return
+
+        if cfg.get("auto_refresh", "watch_only_foreground") and not self._app_is_active:
+            return
+
+        if self._is_path_excluded(self._path):
+            return
+
+        self._watcher.addPath(self._path)
+
     def set_app_active(self, active: bool) -> None:
         self._app_is_active = active
         cfg = Config()
         if cfg.get("auto_refresh", "watch_only_foreground"):
             if active and cfg.get("auto_refresh", "watch_attributes_change"):
-                if not self._flat_view and os.path.isdir(self._path):
+                if not self._flat_view and os.path.isdir(self._path) and not self._is_path_excluded(self._path) and not self._file_op_in_progress:
                     self._update_attr_snapshot()
                     self._attr_poll_timer.start()
                     self._do_refresh()
             else:
                 self._attr_poll_timer.stop()
+        self._update_watcher_path()
 
     def _update_attr_snapshot(self) -> None:
         self._last_attr_snapshot = {
@@ -632,7 +667,7 @@ class FileSystemModel(QAbstractTableModel):
         }
 
     def _poll_attributes(self) -> None:
-        if self._flat_view or self.is_loading or self._calc_in_progress or self._is_editing:
+        if self._flat_view or self.is_loading or self._calc_in_progress or self._is_editing or self._file_op_in_progress:
             return
             
         cfg = Config()
@@ -660,6 +695,7 @@ class FileSystemModel(QAbstractTableModel):
                 changed = True
                 
             if changed:
+                self._update_attr_snapshot()
                 self._do_refresh()
             else:
                 self._update_attr_snapshot()
@@ -670,11 +706,25 @@ class FileSystemModel(QAbstractTableModel):
         cfg = Config()
         if not cfg.get("auto_refresh", "watch_exclude_dirs"):
             return False
-        excludes = cfg.get("auto_refresh", "exclude_dirs_list", default="").splitlines()
-        excludes = [x.strip() for x in excludes if x.strip()]
+        excludes_raw = cfg.get("auto_refresh", "exclude_dirs_list", default="").splitlines()
+        excludes = [x.strip() for x in excludes_raw if x.strip()]
+        if not excludes:
+            return False
+
+        norm_path = os.path.normpath(os.path.abspath(path))
+        if sys.platform in ("darwin", "win32"):
+            norm_path_cmp = norm_path.lower()
+        else:
+            norm_path_cmp = norm_path
+
         for excl in excludes:
-            # Check if path starts with excl or is exactly excl
-            if path == excl or path.startswith(excl + os.sep):
+            norm_excl = os.path.normpath(os.path.abspath(excl))
+            if sys.platform in ("darwin", "win32"):
+                norm_excl_cmp = norm_excl.lower()
+            else:
+                norm_excl_cmp = norm_excl
+
+            if norm_path_cmp == norm_excl_cmp or norm_path_cmp.startswith(norm_excl_cmp + os.sep):
                 return True
         return False
 
@@ -1121,8 +1171,7 @@ class FileSystemModel(QAbstractTableModel):
         self._emit_selection_changed()
         if self._active_row >= 0:
             self.cursor_restored.emit(self._active_row)
-        if os.path.isdir(self._path) and not self._flat_view:
-            self._watcher.addPath(self._path)
+        self._update_watcher_path()
         self.status_changed.emit(
             f"{len(self._entries)} items in {os.path.basename(self._path) or self._path}"
         )
@@ -1527,8 +1576,8 @@ class FileSystemModel(QAbstractTableModel):
                 self.cursor_restored.emit(self._active_row)
         self.path_changed.emit(self._path)
         self._emit_selection_changed()
-        if os.path.isdir(self._path) and not self._flat_view:
-            self._watcher.addPath(self._path)
+        self._update_attr_snapshot()
+        self._update_watcher_path()
         from .i18n import tr
         self.status_changed.emit(
             tr("%d items in %s") % (len(self._entries), os.path.basename(self._path) or self._path)
@@ -1619,8 +1668,8 @@ class FileSystemModel(QAbstractTableModel):
             elif self._active_row >= len(self._entries):
                 self._active_row = max(len(self._entries) - 1, 0)
 
-        if os.path.isdir(self._path) and not self._flat_view:
-            self._watcher.addPath(self._path)
+        self._update_attr_snapshot()
+        self._update_watcher_path()
         self._emit_selection_changed()
 
     def _on_load_error(self, msg: str, path: str, token: int = -1) -> None:
@@ -1638,9 +1687,8 @@ class FileSystemModel(QAbstractTableModel):
         if self.is_loading or self._is_editing:
             return
             
-        # Ignore watcher events if a DirSizeCalculator is actively working here, 
-        # because the calculator will trigger a full refresh when it finishes anyway.
-        if self._calc_in_progress:
+        # Ignore watcher events if a DirSizeCalculator or File Operation is actively working here.
+        if self._calc_in_progress or self._file_op_in_progress:
             return
 
         cfg = Config()

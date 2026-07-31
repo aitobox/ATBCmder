@@ -274,3 +274,56 @@ def test_navigate_to_invalid_directory_emits_load_error(qtbot, tmp_path):
     model.shutdown()
 
 
+def test_is_path_excluded_normalization(monkeypatch, tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.core.config import Config
+
+    model = FileSystemModel()
+
+    def mock_get(self, *keys, default=None):
+        if keys == ("auto_refresh", "watch_exclude_dirs"):
+            return True
+        if keys == ("auto_refresh", "exclude_dirs_list"):
+            return "/Volumes/NASPool/\n/tmp/excluded"
+        return default
+
+    monkeypatch.setattr(Config, "get", mock_get)
+
+    assert model._is_path_excluded("/Volumes/NASPool") is True
+    assert model._is_path_excluded("/Volumes/NASPool/soft") is True
+    assert model._is_path_excluded("/Volumes/NASPool/soft/nested") is True
+    assert model._is_path_excluded("/Volumes/Other") is False
+    model.shutdown()
+
+
+def test_file_op_in_progress_suppresses_auto_refresh(qtbot, tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel
+
+    sub_dir = tmp_path / "op_dir"
+    sub_dir.mkdir()
+    (sub_dir / "f1.txt").write_text("hello")
+
+    model = FileSystemModel()
+    model.navigate_to(str(sub_dir))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    # Enable file operation in progress mode
+    model.set_file_op_in_progress(True)
+    assert model._file_op_in_progress is True
+    assert not model._attr_poll_timer.isActive()
+    assert len(model._watcher.directories()) == 0
+
+    # Simulate watcher directoryChanged event during file operation
+    refresh_called = []
+    model._refresh_timer.timeout.connect(lambda: refresh_called.append(True))
+    model._on_dir_changed(str(sub_dir))
+
+    qtbot.wait(500)
+    assert len(refresh_called) == 0
+
+    model.set_file_op_in_progress(False)
+    assert model._file_op_in_progress is False
+    model.shutdown()
+
+
+

@@ -136,7 +136,7 @@ fi
 INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
 plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
 plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
-plutil -replace CFBundleVersion -string "2" "$INFO_PLIST" # Build Number
+plutil -replace CFBundleVersion -string "3" "$INFO_PLIST" # Build Number
 
 # 设置应用分类（效率工具）
 plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"

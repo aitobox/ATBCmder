@@ -12,7 +12,7 @@ _COMMANDS = [
     ("cm_CopySamePanel", "Copy to same panel", ['Shift+F5'], "Main", "edit-copy"),
     ("cm_Move", "Move selected files", ['F6'], "Main", "edit-cut"),
     ("cm_Delete", "Delete selected files", ['F8', 'Delete', 'Shift+Delete'], "Main", "edit-delete"),
-    ("cm_Rename", "Rename selected file", ['F6'], "Main", "edit-rename"),
+    ("cm_Rename", "Rename selected file", [], "Main", "edit-rename"),
     ("cm_RenameOnly", "Rename selected file (inline)", ['F2', 'Shift+F6'], "Main", "edit-rename"),
     ("cm_MkDir", "Create directory", ['F7'], "Main", "folder-new"),
     ("cm_Edit", "Edit file", ['F4'], "Main", "document-edit"),

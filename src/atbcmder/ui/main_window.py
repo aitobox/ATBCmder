@@ -957,12 +957,7 @@ class MainWindow(QMainWindow):
         act_rename = QAction(tr("Rename"), self)
         act_rename.triggered.connect(self.cmd_RenameOnly)
         file_menu.addAction(act_rename)
-        add_act("cm_Rename", act_rename)
-
-        act_rename_shift = QAction(tr("Rename"), self)
-        act_rename_shift.triggered.connect(self.cmd_RenameOnly)
-        file_menu.addAction(act_rename_shift)
-        add_act("cm_Rename", act_rename_shift)
+        add_act("cm_RenameOnly", act_rename)
 
         file_menu.addSeparator()
 

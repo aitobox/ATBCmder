@@ -1,7 +1,14 @@
-CurrentVersion: 1.3.0
+CurrentVersion: 1.3.1
 
 Release Note:
 ===========
+
+## 1.3.1 (2026-08-01)
+
+- macOS Sandbox: fix false 'Full Disk Access Granted' state caused by `os.access` check
+- Concurrent Tasks: resolve state cross-talk for concurrent background operations
+- i18n: add Chinese translation for batch checkbox in permanent delete dialog
+- Agent Skills: add and update code review optimization audit skill
 
 ## 1.3.0 (2026-08-01)
 

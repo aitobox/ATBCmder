@@ -12,6 +12,7 @@ A structured 4-phase workflow for performing thorough code reviews, categorizing
 Use when:
 - The user requests a comprehensive code review, code quality audit, or performance review
 - The user asks to find bugs, security risks, concurrency issues, memory leaks, or architectural problems
+- The user asks to check i18n completeness, hardcoded UI strings, or localized text formatting
 - The user asks for a phased "review -> plan -> execute" workflow across the ATBCmder codebase
 
 ---
@@ -19,7 +20,7 @@ Use when:
 ## 4-Phase Audit & Fix Workflow
 
 ```
-[Phase 1: Multi-Agent Code Review]
+[Phase 1: Multi-Agent Code Review & i18n Audit]
        │
        ▼
 [Phase 2: Categorized Implementation Plan]
@@ -37,9 +38,13 @@ Use when:
    - Concurrency & Threading (`core/file_ops.py`, `core/transfer_queue.py`, `vfs/network_transfer.py`)
    - VFS Protocols (`vfs/ftp_vfs.py`, `sftp_vfs.py`, `webdav_vfs.py`, `samba_mounter.py`)
    - Core Services & Security (`core/config.py`, `core/elevation.py`, `core/differ.py`)
+   - **i18n & Localization Audit**: Inspect all newly added or modified UI text, dialog titles, error messages, and status indicators:
+     - Verify every user-facing string is wrapped in `tr(...)` or `self.tr(...)` from `atbcmder.core.i18n`.
+     - Check that translated format strings with placeholders (`%s`, `%d`) use safe `try...except (TypeError, ValueError)` fallbacks to prevent localized runtime crashes.
+     - Audit for hardcoded English/Chinese text literals bypassing the translation layer.
 2. **Strict Inventory Rules**: Do **NOT** modify any source code during Phase 1.
 3. **Problem Classification**: Group identified issues into 4 standardized categories:
-   - **Category 1**: Critical Bugs, Security Risks & Data Integrity (Command injections, plain-text credential leaks, data loss, OOM crashes).
+   - **Category 1**: Critical Bugs, Security Risks & i18n/Data Integrity (Command injections, plain-text credential leaks, untranslated/broken i18n format strings, data loss, OOM crashes).
    - **Category 2**: Concurrency, Threading & Memory Leaks (Missing mutex protection on queues, QThread/QDialog leaks, socket leaks, thread-safety).
    - **Category 3**: Performance Optimizations (Syscall I/O buffer sizes, $O(N)$ vs $O(1)$ hotkey lookups, pre-compiled filter pattern matching).
    - **Category 4**: Code Architecture & Organization (Monolithic file refactoring, unified VFS exceptions, base class extraction).
@@ -91,6 +96,7 @@ Use when:
 | Mistake | Prevention |
 |---------|------------|
 | Modifying code during Phase 1 review | Keep Phase 1 strictly read-only. Present problem list first. |
+| Hardcoding untranslated UI strings in new code | Wrap all user-facing strings in `tr(...)` and guard placeholder formatting with `try...except (TypeError, ValueError)`. |
 | Placing test files directly in `tests/` root | Store all code review test suites inside `tests/codereview/<YYYYMMDD_HHMMSS>/`. |
 | Skipping automated tests per category | Write dedicated test files for every fix batch before claiming completion. |
 | Overwriting background task handles | Maintain lists of active background operations rather than scalar attributes. |

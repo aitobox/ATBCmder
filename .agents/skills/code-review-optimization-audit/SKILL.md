@@ -54,12 +54,14 @@ Use when:
 ---
 
 ### Phase 3: Phased Batch Execution & Verification
-1. **Category-by-Category Fixes**: Execute code changes sequentially by category.
-2. **Dedicated Test Suite per Category**: Create unit tests in `tests/test_category<N>_fixes.py` verifying each fix:
+1. **Directory Isolation**: All test files generated during code review MUST be stored under:
+   `tests/codereview/<YYYYMMDD_HHMMSS>/` (e.g., `tests/codereview/20260731_211500/test_category1_fixes.py`).
+2. **Category-by-Category Fixes**: Execute code changes sequentially by category.
+3. **Dedicated Test Suite per Category**: Create unit tests verifying each fix in the timestamped directory:
    ```bash
-   PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_category<N>_fixes.py -v
+   PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/codereview/<YYYYMMDD_HHMMSS>/test_category<N>_fixes.py -v
    ```
-3. **Verification Before Completion**: Ensure 100% of category tests pass before proceeding to the next category.
+4. **Verification Before Completion**: Ensure 100% of category tests pass before proceeding to the next category.
 
 ---
 
@@ -78,7 +80,7 @@ Use when:
      ```
 3. **Post-Merge Test Verification**: Re-run the test suite on `main` to guarantee zero regressions:
    ```bash
-   PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_category1_fixes.py tests/test_category2_fixes.py tests/test_category3_fixes.py tests/test_category4_fixes.py -v
+   PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/codereview/<YYYYMMDD_HHMMSS>/ -v
    ```
 4. **Clean Up Worktree/Branch**: Remove temporary feature worktree and branch once merged.
 
@@ -89,6 +91,7 @@ Use when:
 | Mistake | Prevention |
 |---------|------------|
 | Modifying code during Phase 1 review | Keep Phase 1 strictly read-only. Present problem list first. |
-| Skipping automated tests per category | Write dedicated `test_category<N>_fixes.py` for every fix batch. |
+| Placing test files directly in `tests/` root | Store all code review test suites inside `tests/codereview/<YYYYMMDD_HHMMSS>/`. |
+| Skipping automated tests per category | Write dedicated test files for every fix batch before claiming completion. |
 | Overwriting background task handles | Maintain lists of active background operations rather than scalar attributes. |
 | Neglecting post-merge test run | Always run full test suite on `main` branch after merge completes. |

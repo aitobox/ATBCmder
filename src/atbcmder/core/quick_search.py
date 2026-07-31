@@ -67,6 +67,39 @@ def prepare_mask(mask: str, options: QuickSearchOptions) -> str:
     return mask + "*"
 
 
+def prepare_filter_patterns(text: str, options: QuickSearchOptions, filter_mode: bool = False) -> list[str]:
+    if not text:
+        return []
+    return [
+        _normalise(prepare_mask(raw_mask, options), options)
+        for raw_mask in _split_masks(text, filter_mode=filter_mode)
+    ]
+
+
+def matches_prepared_patterns(
+    name: str,
+    patterns: list[str],
+    options: QuickSearchOptions,
+    *,
+    pinyin_initials: str = "",
+    pinyin_full: str = "",
+) -> bool:
+    if not patterns:
+        return True
+
+    candidates = [name]
+    if pinyin_initials:
+        candidates.append(pinyin_initials)
+    if pinyin_full:
+        candidates.append(pinyin_full)
+
+    normalised_candidates = [_normalise(candidate, options) for candidate in candidates]
+    for pattern in patterns:
+        if any(fnmatch.fnmatchcase(candidate, pattern) for candidate in normalised_candidates):
+            return True
+    return False
+
+
 def matches_name(
     name: str,
     text: str,
@@ -78,19 +111,14 @@ def matches_name(
 ) -> bool:
     if not text:
         return True
-
-    candidates = [name]
-    if pinyin_initials:
-        candidates.append(pinyin_initials)
-    if pinyin_full:
-        candidates.append(pinyin_full)
-
-    normalised_candidates = [_normalise(candidate, options) for candidate in candidates]
-    for raw_mask in _split_masks(text, filter_mode=filter_mode):
-        pattern = _normalise(prepare_mask(raw_mask, options), options)
-        if any(fnmatch.fnmatchcase(candidate, pattern) for candidate in normalised_candidates):
-            return True
-    return False
+    patterns = prepare_filter_patterns(text, options, filter_mode=filter_mode)
+    return matches_prepared_patterns(
+        name,
+        patterns,
+        options,
+        pinyin_initials=pinyin_initials,
+        pinyin_full=pinyin_full,
+    )
 
 
 def item_type_matches(is_dir: bool, items: str) -> bool:

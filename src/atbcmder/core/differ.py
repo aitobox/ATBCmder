@@ -124,12 +124,23 @@ class TextDiffer:
             total_right_lines=len(right_lines),
         )
 
+    MAX_DIFF_FILE_SIZE = 50 * 1024 * 1024  # 50 MB
+    MAX_DIFF_LINES = 200000
+
     def _read_lines(self, path: str, encoding: str) -> list[str]:
         try:
+            if not os.path.exists(path):
+                return []
+            if os.path.getsize(path) > self.MAX_DIFF_FILE_SIZE:
+                return [f"[File '{os.path.basename(path)}' exceeds maximum diff size limit]"]
+            lines = []
             with open(path, "r", encoding=encoding, errors="replace") as f:
-                return f.read().splitlines()
-        except FileNotFoundError:
-            return []
+                for idx, line in enumerate(f):
+                    if idx >= self.MAX_DIFF_LINES:
+                        lines.append(f"[Truncated: Exceeded {self.MAX_DIFF_LINES} lines limit]")
+                        break
+                    lines.append(line.rstrip("\r\n"))
+            return lines
         except Exception:
             return []
 

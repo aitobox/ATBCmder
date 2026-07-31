@@ -16,6 +16,7 @@ from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
+from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.base_network import parse_vfs_url
 
@@ -28,7 +29,7 @@ class FileOpResult:
         self.skipped = skipped
 
 
-class CopyMoveWorker(QThread):
+class CopyMoveWorker(BaseTransferWorker):
     """Background worker for copy/move operations."""
 
     progress = Signal(str, int, int)   # current_file, done, total (for compatibility)
@@ -49,7 +50,31 @@ class CopyMoveWorker(QThread):
         self._dest_dir = dest_dir
         self._move = move
         self._overwrite = overwrite
+
+        # Read buffer size from config (default 1MB for optimized NVMe throughput)
+        self._buffer_size = Config().get("operations", "copy_buffer_size", default=1048576)
+
+        # Advanced copy options from CopyDialog. When None, use defaults.
+        # If legacy `overwrite=True` is passed without options, map it to
+        # conflict_file=OVERWRITE for backward compatibility.
+        # Also honor legacy `confirm_overwrite=False` config when no options given.
+        self._options = options if options is not None else CopyOptions()
+        if overwrite and options is None:
+            self._options.conflict_file = ConflictMode.OVERWRITE
+        elif options is None:
+            if not Config().get("operations", "confirm_overwrite", default=True):
+                self._options.conflict_file = ConflictMode.OVERWRITE
+
         self._cancelled = False
+        self._errors: list[str] = []
+        self._files_copied = 0
+        self._files_total = 0
+        self._total_files = 0
+        self._bytes_copied = 0
+        self._bytes_total = 0
+        self._total_bytes = 0
+        self._start_time = time.time()
+        self._total_paused_time = 0.0
 
         self._paused = False
         self._pause_mutex = QMutex()
@@ -59,10 +84,6 @@ class CopyMoveWorker(QThread):
         self._wait_cond = QWaitCondition()
         self._resolution = None
 
-        # Read buffer size from config
-        self._buffer_size = Config().get("operations", "copy_buffer_size", default=524288)
-
-        # Advanced copy options from CopyDialog. When None, use defaults.
         # If legacy `overwrite=True` is passed without options, map it to
         # conflict_file=OVERWRITE for backward compatibility.
         # Also honor legacy `confirm_overwrite=False` config when no options given.
@@ -286,12 +307,25 @@ class CopyMoveWorker(QThread):
         elif os.path.isdir(src):
             # Directory: create only if not excluding empty dirs (lazy creation).
             if not self._options.exclude_empty_dirs:
-                os.makedirs(dest, exist_ok=True)
-            for entry in os.scandir(src):
+                try:
+                    os.makedirs(dest, exist_ok=True)
+                except OSError as exc:
+                    self._errors.append(f"Cannot create directory '{dest}': {exc}")
+                    return
+            try:
+                entries = list(os.scandir(src))
+            except OSError as exc:
+                self._errors.append(f"Cannot read directory '{src}': {exc}")
+                return
+
+            for entry in entries:
                 if self._check_pause_and_cancel():
                     return
                 child_dest = os.path.join(dest, entry.name)
-                self._copy_or_move_recursive(entry.path, child_dest, is_move)
+                try:
+                    self._copy_or_move_recursive(entry.path, child_dest, is_move)
+                except Exception as exc:
+                    self._errors.append(f"Failed to process '{entry.path}': {exc}")
 
             if is_move and not self._cancelled:
                 try:
@@ -299,15 +333,18 @@ class CopyMoveWorker(QThread):
                 except OSError:
                     pass
         else:
-            self._copy_file_chunked(src, dest)
-            if not self._cancelled:
-                self._files_copied += 1
-                self._emit_detailed_progress(src)
-                if is_move:
-                    try:
-                        os.unlink(src)
-                    except OSError:
-                        pass
+            try:
+                self._copy_file_chunked(src, dest)
+                if not self._cancelled:
+                    self._files_copied += 1
+                    self._emit_detailed_progress(src)
+                    if is_move:
+                        try:
+                            os.unlink(src)
+                        except OSError:
+                            pass
+            except Exception as exc:
+                self._errors.append(f"Failed to copy '{src}': {exc}")
 
     def _collect_verify_pairs(self, sources: list[str], dest_dir: str) -> list[tuple[str, str]]:
         """Collect (src, dest) pairs for regular files that were copied."""
@@ -525,6 +562,9 @@ class CopyMoveWorker(QThread):
                     [LogCategory.COPY_MOVE_LINK],
                     LogStatus.ERROR,
                 )
+
+        if self._errors:
+            errors.extend(self._errors)
 
         if self._cancelled:
             self.finished.emit(False, "Cancelled")

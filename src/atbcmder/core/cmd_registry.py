@@ -47,6 +47,7 @@ class CommandRegistry:
 
     def __init__(self) -> None:
         self._commands: Dict[str, CommandInfo] = {}
+        self._shortcut_map: Dict[str, str] = {}
 
     # --- registration --------------------------------------------------------
 
@@ -111,6 +112,9 @@ class CommandRegistry:
     def register_info(self, info: CommandInfo) -> None:
         """Register a pre-built :class:`CommandInfo`."""
         self._commands[info.id] = info
+        for sc in info.default_shortcuts:
+            if sc:
+                self._shortcut_map[sc.strip().lower()] = info.id
 
     def bind_handler(self, name: str, callback: Callable[..., Any]) -> None:
         """Bind a handler to an existing command stub, marking it as implemented.
@@ -140,6 +144,13 @@ class CommandRegistry:
     def is_registered(self, name: str) -> bool:
         """Check if *name* is registered."""
         return name in self._commands
+
+    def get_command_by_shortcut(self, shortcut: str) -> Optional[CommandInfo]:
+        """Return the CommandInfo matching shortcut via O(1) index lookup."""
+        cmd_id = self._shortcut_map.get(shortcut.strip().lower())
+        if cmd_id:
+            return self._commands.get(cmd_id)
+        return None
 
     def list_all(self) -> list[str]:
         """Return a sorted list of all registered command IDs."""

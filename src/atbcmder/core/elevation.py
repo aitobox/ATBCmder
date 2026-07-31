@@ -215,9 +215,10 @@ class WindowsElevator(ElevatorBase):
 
     @staticmethod
     def _quote(arg: str) -> str:
-        if " " in arg or '"' in arg:
-            return '"' + arg.replace('"', '\\"') + '"'
-        return arg
+        # Escape batch metacharacters to prevent command injection in Windows cmd
+        arg_clean = arg.replace("%", "%%").replace('"', '""')
+        return f'"{arg_clean}"'
+
 
 
 # ---------------------------------------------------------------------------

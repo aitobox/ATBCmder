@@ -7,15 +7,13 @@ from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
+from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
 
 
-class NetworkTransferWorker(QThread):
+class NetworkTransferWorker(BaseTransferWorker):
     progress = Signal(str, int, int)
-    progress_detailed = Signal(str, float, float, int, int, float, float)
-    finished = Signal(bool, str)
-    conflict_detected = Signal(str, str)
 
     def __init__(
         self,
@@ -30,17 +28,7 @@ class NetworkTransferWorker(QThread):
         self._dest_dir = dest_dir
         self._move = move
         self._overwrite = overwrite
-        self._cancelled = False
-
-        self._paused = False
-        self._pause_mutex = QMutex()
-        self._pause_cond = QWaitCondition()
-
-        self._mutex = QMutex()
-        self._wait_cond = QWaitCondition()
-        self._resolution = None
-        self._buffer_size = Config().get("operations", "copy_buffer_size", default=524288)
-        self._errors = []
+        self._buffer_size = Config().get("operations", "copy_buffer_size", default=1048576)
 
         # Advanced copy options (same pattern as CopyMoveWorker).
         self._options = options if options is not None else CopyOptions()

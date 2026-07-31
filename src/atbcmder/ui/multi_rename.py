@@ -297,13 +297,21 @@ class MultiRenameDialog(QDialog):
         if errors:
             err_msg = "\n".join(errors[:10])
             if len(errors) > 10:
-                err_msg += "\n" + tr("... and %d more errors.") % (len(errors) - 10)
+                more_cnt = len(errors) - 10
+                try:
+                    err_msg += "\n" + (tr("... and %d more errors.") % more_cnt)
+                except (TypeError, ValueError):
+                    err_msg += f"\n... and {more_cnt} more errors."
             QMessageBox.warning(self, tr("Rename Errors"), err_msg)
         else:
+            try:
+                success_msg = str(ntr("Successfully renamed %d file.", "Successfully renamed %d files.", renamed_count) % renamed_count)
+            except (TypeError, ValueError):
+                success_msg = f"Successfully renamed {renamed_count} files."
             QMessageBox.information(
                 self,
                 tr("Success"),
-                str(ntr("Successfully renamed %d file.", "Successfully renamed %d files.", renamed_count) % renamed_count),
+                success_msg,
             )
             self.accept()
 

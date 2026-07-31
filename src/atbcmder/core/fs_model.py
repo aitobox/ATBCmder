@@ -23,7 +23,7 @@ from PySide6.QtGui import QIcon, QColor
 from PySide6.QtWidgets import QApplication
 
 from .config import Config
-from .quick_search import QuickSearchOptions, item_type_matches, matches_name
+from .quick_search import QuickSearchOptions, item_type_matches, matches_name, prepare_filter_patterns, matches_prepared_patterns
 from .navigation_history import NavigationHistory
 from .i18n import tr
 from .theme_manager import ThemeManager
@@ -1385,15 +1385,15 @@ class FileSystemModel(QAbstractTableModel):
             options = self._filter_options
             if options is None:
                 options = QuickSearchOptions.from_config(self._cfg)
+            patterns = prepare_filter_patterns(self._filter_text, options, filter_mode=True)
             self._entries = [
                 e for e in self._all_entries
                 if e.name == ".." or (
                     item_type_matches(e.is_dir, options.items)
-                    and matches_name(
+                    and matches_prepared_patterns(
                         e.name,
-                        self._filter_text,
+                        patterns,
                         options,
-                        filter_mode=True,
                         pinyin_initials=e.pinyin_initials,
                         pinyin_full=e.pinyin_full,
                     )
@@ -1475,6 +1475,7 @@ class FileSystemModel(QAbstractTableModel):
         loader.batch.connect(_on_batch_weakref)
         loader.progress.connect(_on_progress_weakref)
         loader.error.connect(_on_error_weakref)
+        loader.finished.connect(loader.deleteLater)
         self._loader = loader
         self._is_loading_flag = True
         loader.start()
@@ -1482,6 +1483,7 @@ class FileSystemModel(QAbstractTableModel):
     def _cleanup_orphaned_loader(self, loader: DirectoryLoader) -> None:
         if loader in self._orphaned_loaders:
             self._orphaned_loaders.remove(loader)
+        loader.deleteLater()
 
     def _do_refresh(self) -> None:
         """Actually reload, called by the debounce timer (watcher-triggered)."""

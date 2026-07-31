@@ -2860,13 +2860,8 @@ class MainWindow(QMainWindow):
         # Mark as dead so the progress lambda stops touching deleted widgets.
         entry["_dead"] = True
 
-        # Disconnect the progress signal to prevent late callbacks.
-        worker = entry.get("worker")
-        if worker is not None:
-            try:
-                worker.progress_detailed.disconnect()
-            except (TypeError, RuntimeError):
-                pass
+        # No longer disconnecting the progress signal to prevent killing the dialog's slot.
+        # The background lambda will naturally no-op due to `entry["_dead"] = True`.
 
         container = entry.get("container")
         if container:

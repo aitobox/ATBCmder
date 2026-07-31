@@ -7968,3 +7968,8 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 删除"
 
+#: src/atbcmder/ui/main_window.py:194
+msgid "Do the same for all remaining items"
+msgstr "为所有项目执行相同操作"
+
+

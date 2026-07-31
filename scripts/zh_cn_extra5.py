@@ -1,4 +1,5 @@
 _ZH_CN_EXTRA5 = {
+    "Do the same for all remaining items": "为所有项目执行相同操作",
     "About ATBCmder": "关于 ATBCmder",
     "Add current dir to hotlist": "添加 当前 目录 到 常用目录列表",
     "Add path to command line": "添加 路径 到 命令 行",

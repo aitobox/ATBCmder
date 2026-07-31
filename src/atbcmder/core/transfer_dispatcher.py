@@ -106,6 +106,27 @@ class ProcessTransferWorker(QThread):
             except Exception:
                 pass
 
+    def pause(self) -> None:
+        if self.process and self.process.poll() is None:
+            try:
+                msg = serialize_ipc_message(IPCMessageType.COMMAND, {"cmd": "pause"})
+                self.process.stdin.write(msg)
+                self.process.stdin.flush()
+            except Exception:
+                pass
+
+    def resume(self) -> None:
+        if self.process and self.process.poll() is None:
+            try:
+                msg = serialize_ipc_message(IPCMessageType.COMMAND, {"cmd": "resume"})
+                self.process.stdin.write(msg)
+                self.process.stdin.flush()
+            except Exception:
+                pass
+
+    def resolve_conflict(self, resolution: str) -> None:
+        pass
+
 class TransferDispatcher:
     """Dispatcher selecting between in-process QThread worker and subprocess ProcessTransferWorker."""
 

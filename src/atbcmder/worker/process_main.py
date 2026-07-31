@@ -37,6 +37,12 @@ def main() -> None:
                     if state["engine"]:
                         state["engine"].cancelled = True
                     break
+                elif cmd == "pause":
+                    if state["engine"]:
+                        state["engine"].paused = True
+                elif cmd == "resume":
+                    if state["engine"]:
+                        state["engine"].paused = False
             except Exception:
                 pass
 

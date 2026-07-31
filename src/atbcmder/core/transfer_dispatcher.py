@@ -101,12 +101,8 @@ class ProcessTransferWorker(QThread):
                 cancel_msg = serialize_ipc_message(IPCMessageType.COMMAND, {"cmd": "cancel"})
                 self.process.stdin.write(cancel_msg)
                 self.process.stdin.flush()
-                time.sleep(0.2)
-                if self.process.poll() is None:
-                    self.process.kill()
             except Exception:
-                if self.process:
-                    self.process.kill()
+                pass
 
 class TransferDispatcher:
     """Dispatcher selecting between in-process QThread worker and subprocess ProcessTransferWorker."""

@@ -2896,7 +2896,8 @@ class MainWindow(QMainWindow):
             from ..vfs.network_transfer import NetworkTransferWorker
             worker = NetworkTransferWorker(sources, dest_dir, move=move, options=opts)
         else:
-            worker = CopyMoveWorker(sources, dest_dir, move=move, options=opts)
+            from ..core.transfer_dispatcher import TransferDispatcher
+            worker = TransferDispatcher.create_worker(sources, dest_dir, move=move, options=opts)
 
         self._start_copy_move_worker(worker, tr("%s Progress") % op_name)
 
@@ -3353,14 +3354,20 @@ class MainWindow(QMainWindow):
         sources = self._get_selected_or_current_paths()
         dest = self._opposite_panel().current_model().current_path
         if sources and dest:
-            worker = CopyMoveWorker(sources, dest, move=False, overwrite=True)
+            from ..core.transfer_dispatcher import TransferDispatcher
+            from ..core.copy_options import CopyOptions, ConflictMode
+            opts = CopyOptions(conflict_file=ConflictMode.OVERWRITE)
+            worker = TransferDispatcher.create_worker(sources, dest, move=False, options=opts)
             self._start_copy_move_worker(worker, tr("Copy Progress"))
 
     def cmd_CopySamePanel(self) -> None:
         sources = self._get_selected_or_current_paths()
         dest = self.active_panel.current_model().current_path
         if sources and dest:
-            worker = CopyMoveWorker(sources, dest, move=False, overwrite=True)
+            from ..core.transfer_dispatcher import TransferDispatcher
+            from ..core.copy_options import CopyOptions, ConflictMode
+            opts = CopyOptions(conflict_file=ConflictMode.OVERWRITE)
+            worker = TransferDispatcher.create_worker(sources, dest, move=False, options=opts)
             self._start_copy_move_worker(worker, tr("Copy Progress"))
 
     def cmd_RenameNoAsk(self) -> None:

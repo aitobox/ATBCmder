@@ -8,6 +8,8 @@ from atbcmder.worker.ipc_protocol import deserialize_ipc_message, serialize_ipc_
 from atbcmder.worker.io_engine import ProcessIOEngine
 from atbcmder.core.copy_options import CopyOptions
 
+import threading
+
 def send_event(evt_type: str, **kwargs) -> None:
     payload = {"evt": evt_type, **kwargs}
     msg = serialize_ipc_message(IPCMessageType.EVENT, payload)
@@ -15,42 +17,70 @@ def send_event(evt_type: str, **kwargs) -> None:
     sys.stdout.flush()
 
 def main() -> None:
-    for line in sys.stdin:
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            _, payload = deserialize_ipc_message(line)
-            cmd = payload.get("cmd")
-            if cmd == "start":
-                sources = payload.get("sources", [])
-                dest = payload.get("dest", "")
-                low_impact = payload.get("low_impact", False)
-                is_remote = any(s.startswith("vfs://") or "smb" in s for s in sources) or dest.startswith("vfs://") or "smb" in dest
+    # State shared between reader thread and main thread
+    state = {"engine": None, "should_exit": False}
 
-                def on_progress(file_path, done, total):
-                    send_event("progress", file=file_path, bytes=done, total_bytes=total)
+    def stdin_reader():
+        for line in sys.stdin:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                _, payload = deserialize_ipc_message(line)
+                cmd = payload.get("cmd")
+                if cmd == "start":
+                    # This script is designed for single-shot execution currently,
+                    # so we will just run the copy in a new thread or let the main thread do it.
+                    # Wait, if we use a thread for reading stdin, we can do the copy in the main thread.
+                    pass # Handled by main thread reading first line
+                elif cmd == "cancel":
+                    if state["engine"]:
+                        state["engine"].cancelled = True
+                    break
+            except Exception:
+                pass
 
-                engine = ProcessIOEngine(on_progress=on_progress, low_impact=low_impact, is_remote=is_remote)
-                options = CopyOptions()
+    # Read the first command synchronously to get 'start' parameters
+    first_line = sys.stdin.readline().strip()
+    if not first_line:
+        sys.exit(1)
+        
+    try:
+        _, payload = deserialize_ipc_message(first_line)
+        cmd = payload.get("cmd")
+        if cmd == "start":
+            sources = payload.get("sources", [])
+            dest = payload.get("dest", "")
+            low_impact = payload.get("low_impact", False)
+            is_remote = any(s.startswith("vfs://") or "smb" in s for s in sources) or dest.startswith("vfs://") or "smb" in dest
 
-                success_all = True
-                for src in sources:
-                    dest_file = os.path.join(dest, os.path.basename(src)) if os.path.isdir(dest) else dest
-                    ok, msg = engine.copy_file(src, dest_file, options)
-                    if not ok:
-                        success_all = False
-                        send_event("finished", success=False, message=msg)
-                        break
+            def on_progress(file_path, done, total):
+                send_event("progress", file=file_path, bytes=done, total_bytes=total)
 
-                if success_all:
-                    send_event("finished", success=True, message="Completed successfully")
-            elif cmd == "cancel":
-                send_event("finished", success=False, message="Cancelled")
-                sys.exit(0)
-        except Exception as e:
-            send_event("finished", success=False, message=str(e))
-            sys.exit(1)
+            engine = ProcessIOEngine(on_progress=on_progress, low_impact=low_impact, is_remote=is_remote)
+            state["engine"] = engine
+            
+            # Start reader thread to listen for "cancel" commands
+            reader_thread = threading.Thread(target=stdin_reader, daemon=True)
+            reader_thread.start()
+
+            options = CopyOptions()
+            success_all = True
+            for src in sources:
+                if engine.cancelled:
+                    break
+                dest_file = os.path.join(dest, os.path.basename(src)) if os.path.isdir(dest) else dest
+                ok, msg = engine.copy_file(src, dest_file, options)
+                if not ok:
+                    success_all = False
+                    send_event("finished", success=False, message=msg)
+                    break
+
+            if success_all and not engine.cancelled:
+                send_event("finished", success=True, message="Completed successfully")
+    except Exception as e:
+        send_event("finished", success=False, message=str(e))
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

@@ -149,8 +149,8 @@ class TransferQueue(QThread):
                     move=task.move, options=task.options,
                 )
             else:
-                from atbcmder.core.file_ops import CopyMoveWorker
-                worker = CopyMoveWorker(
+                from atbcmder.core.transfer_dispatcher import TransferDispatcher
+                worker = TransferDispatcher.create_worker(
                     task.sources, task.dest,
                     move=task.move, options=task.options,
                 )

@@ -1,7 +1,14 @@
-CurrentVersion: 1.2.0
+CurrentVersion: 1.3.0
 
 Release Note:
 ===========
+
+## 1.3.0 (2026-08-01)
+
+- 核心传输引擎：实现跨进程隔离的文件传输引擎 (ProcessTransferWorker & ProcessIOEngine)，彻底解决大文件/Samba 传输阻塞 UI 主线程问题
+- 传输性能优化：加入 10Hz IPC 频率限速控制与 macOS `F_NOCACHE` 文件缓存优化，显著降低 GUI 卡顿与 CPU/内存占用
+- 架构与并发重构：完成 4 阶段代码审查修复、安全硬化、并发互斥锁与底层引擎重构
+- 界面与细节修复：修复 Shiboken C++ 对象销毁异常、水平双面板布局切换与后台进度指示器信号断开问题
 
 ## 1.2.0 (2026-07-30)
 

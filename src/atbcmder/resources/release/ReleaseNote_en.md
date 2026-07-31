@@ -1,7 +1,14 @@
-CurrentVersion: 1.2.0
+CurrentVersion: 1.3.0
 
 Release Note:
 ===========
+
+## 1.3.0 (2026-08-01)
+
+- Process-isolated transfer engine: implement ProcessTransferWorker & ProcessIOEngine to offload file copy/move I/O from UI thread
+- Transfer performance & responsiveness: 10Hz IPC rate limiting, adaptive buffering, and macOS `F_NOCACHE` optimization to prevent GUI stutter
+- Code audit & hardening: 4-phase refactoring including concurrency mutex locks, security hardening, and architecture cleanups
+- UI fixes: fix Shiboken C++ deletion error, horizontal panel mode layout, and background task progress indicator signals
 
 ## 1.2.0 (2026-07-30)
 

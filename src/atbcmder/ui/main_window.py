@@ -2738,7 +2738,9 @@ class MainWindow(QMainWindow):
         self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
         self._op_dialog.pause_requested.connect(self._op_worker.pause)
         self._op_dialog.resume_requested.connect(self._op_worker.resume)
-        self._op_dialog.background_requested.connect(self._on_background_requested)
+        self._op_dialog.background_requested.connect(
+            lambda d=self._op_dialog, w=self._op_worker, t=title: self._on_background_requested(d, w, t)
+        )
 
         self._active_workers.add(worker)
         self.left_panel.current_model().set_file_op_in_progress(True)
@@ -2746,18 +2748,14 @@ class MainWindow(QMainWindow):
         self._op_worker.start()
         self._op_dialog.exec()
 
-    def _on_background_requested(self) -> None:
+    def _on_background_requested(self, dialog, worker, title: str) -> None:
         """Hide the progress dialog but keep the worker running in background.
 
         Add a small progress indicator button to the toolbar rightmost position
         so the user can click it to restore the full progress dialog.
         """
-        if not self._op_dialog or not self._op_worker:
+        if not dialog or not worker:
             return
-
-        worker = self._op_worker
-        dialog = self._op_dialog
-        title = getattr(self, '_op_dialog_title', tr("Copy"))
 
         # Disconnect the dialog's signals so closing it doesn't affect the worker
         try:
@@ -3004,14 +3002,18 @@ class MainWindow(QMainWindow):
         dlg = OverwriteDialog(src, dest, self)
         dlg.exec()
         choice = dlg.resolution
-        if self._op_worker:
-            self._op_worker.resolve_conflict(choice)
+        worker = self.sender()
+        if worker:
+            worker.resolve_conflict(choice)
 
     def _on_trash_unavailable(self, path: str, error_message: str) -> None:
         dlg = TrashUnavailableDialog(path, error_message, self)
         dlg.exec()
-        if self._op_worker:
-            self._op_worker.resolve_no_trash(dlg.resolution, dlg.apply_to_all)
+        choice = dlg.resolution
+        apply_to_all = dlg.apply_to_all
+        worker = self.sender()
+        if worker:
+            worker.resolve_no_trash(choice, apply_to_all)
 
     def cmd_MakeDir(self) -> None:
         model = self.active_panel.current_model()

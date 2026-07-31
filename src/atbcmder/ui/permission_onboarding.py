@@ -105,14 +105,15 @@ class PermissionOnboardingDialog(QDialog):
     # ------------------------------------------------------------------
 
     def _update_button_states(self) -> None:
-        # A cheap proxy for FDA: if / is readable, the user likely has FDA.
-        if os.access("/", os.R_OK):
+        from ..platform.macos_sandbox import is_dir_readable
+
+        if is_dir_readable("/"):
             self.btn_fda.setText(tr("Full Disk Access Granted ✓"))
             self.btn_fda.setEnabled(False)
-        if os.access("/Volumes", os.R_OK):
+        if is_dir_readable("/Volumes"):
             self.btn_volumes.setText(tr("External Disks Access Granted ✓"))
             self.btn_volumes.setEnabled(False)
-        if self.btn_target and self.target_path and os.access(self.target_path, os.R_OK):
+        if self.btn_target and self.target_path and is_dir_readable(self.target_path):
             self.btn_target.setText(tr("Folder Access Granted ✓"))
             self.btn_target.setEnabled(False)
 

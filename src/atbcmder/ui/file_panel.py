@@ -1380,7 +1380,7 @@ class FilePanel(QWidget):
         The resulting security-scoped bookmark is persisted so subsequent
         launches do not require re-authorization.
         """
-        from ..platform.macos_sandbox import is_sandboxed, get_bookmark_manager
+        from ..platform.macos_sandbox import is_sandboxed, get_bookmark_manager, is_dir_readable
 
         # Broad pattern match for sandbox permission errors.
         _PERMISSION_MARKERS = (
@@ -1399,7 +1399,7 @@ class FilePanel(QWidget):
                 dlg = PermissionOnboardingDialog(self, target_path=path)
                 dlg.exec()
 
-                if os.access(path, os.R_OK):
+                if is_dir_readable(path):
                     # Access granted → retry loading.
                     model.refresh()
                     return

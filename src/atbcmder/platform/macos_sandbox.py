@@ -36,6 +36,25 @@ def is_sandboxed() -> bool:
     return "APP_SANDBOX_CONTAINER_ID" in os.environ
 
 
+def is_dir_readable(path: str) -> bool:
+    """Return True if the directory path can actually be read.
+
+    In the macOS App Sandbox, os.access(path, os.R_OK) is misleading because
+    it only checks POSIX mode bits and returns True for '/' and system paths
+    even when reading the directory raises PermissionError [Errno 1].
+    """
+    if not os.path.isabs(path) and not path.startswith("vfs://"):
+        path = os.path.abspath(path)
+    if not os.path.isdir(path):
+        return False
+    try:
+        with os.scandir(path) as it:
+            next(it, None)
+        return True
+    except (PermissionError, OSError):
+        return False
+
+
 # ---------------------------------------------------------------------------
 # Bookmark flags (may be imported from Foundation; fall back to literals)
 # ---------------------------------------------------------------------------

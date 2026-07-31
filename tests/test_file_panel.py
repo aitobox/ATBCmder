@@ -399,3 +399,13 @@ def test_file_table_view_alternating_row_colors_disabled(qtbot):
     assert view.alternatingRowColors() is False
 
 
+def test_is_dir_readable(tmp_path):
+    from atbcmder.platform.macos_sandbox import is_dir_readable
+
+    # Valid readable directory returns True
+    assert is_dir_readable(str(tmp_path)) is True
+
+    # Non-existent directory returns False
+    assert is_dir_readable(str(tmp_path / "non_existent_dir")) is False
+
+

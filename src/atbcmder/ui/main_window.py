@@ -255,11 +255,9 @@ class MainWindow(QMainWindow):
         left_path = self._cfg.get("panels", "left_path", default=_safe_fallback)
         right_path = self._cfg.get("panels", "right_path", default=_safe_fallback)
 
-        # Sandbox safety: if a saved path is not readable, fall back to a
-        # path that is guaranteed to work inside the sandbox container so the
-        # app launches silently without error dialogs.
+        from ..platform.macos_sandbox import is_dir_readable
         for _label, _path_val in [("left", left_path), ("right", right_path)]:
-            if not os.path.isdir(_path_val) or not os.access(_path_val, os.R_OK):
+            if not is_dir_readable(_path_val):
                 if _label == "left":
                     left_path = _safe_fallback
                 else:

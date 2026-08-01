@@ -91,6 +91,20 @@ xcrun notarytool store-credentials "ATBCmder-Build-IMG-profile" \
 
 ```bash
 NOTARY_PROFILE="ATBCmder-Build-IMG-profile" ./scripts/build_app_dmg.sh
+
+# 脚本已经设置好了直接执行就可以
+
+# 构建 ARM64 (Apple Silicon) 架构 DMG 包
+./scripts/build_app_dmg.sh arm64
+
+# 构建 x86_64 (Intel) 架构 DMG 包
+./scripts/build_app_dmg.sh x86_64
+
+# 一键依次构建两种架构的 DMG 包
+./scripts/build_app_dmg.sh all
+
+# 不加参数：自动检测当前系统架构
+./scripts/build_app_dmg.sh
 ```
 
 **效果**：

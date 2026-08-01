@@ -242,19 +242,19 @@ EOF
     echo "   -> Signing internal dynamic libraries and data files..."
     find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-            codesign --force --sign "$SIGN_IDENTITY" "$filepath"
+            codesign --force --timestamp --sign "$SIGN_IDENTITY" "$filepath" 2>/dev/null || codesign --force --sign "$SIGN_IDENTITY" "$filepath"
         fi
     done
 
     if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
         echo "   -> Signing frameworks..."
         find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
-            codesign --force --sign "$SIGN_IDENTITY" "$framework"
+            codesign --force --timestamp --sign "$SIGN_IDENTITY" "$framework" 2>/dev/null || codesign --force --sign "$SIGN_IDENTITY" "$framework"
         done
     fi
 
     echo "   -> Signing main application bundle..."
-    codesign --force --verify --verbose --sign "$SIGN_IDENTITY" --options runtime --entitlements "$ENTITLEMENTS_FILE" "$APP_BUNDLE"
+    codesign --force --verify --verbose --timestamp --sign "$SIGN_IDENTITY" --options runtime --entitlements "$ENTITLEMENTS_FILE" "$APP_BUNDLE"
 
     # ==========================================
     # 5. DMG Packaging & Signing
@@ -272,28 +272,46 @@ EOF
     trap - EXIT INT TERM
 
     echo "   -> Signing DMG image..."
-    codesign --force --sign "$SIGN_IDENTITY" "$DMG_PATH"
+    codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG_PATH" 2>/dev/null || codesign --force --sign "$SIGN_IDENTITY" "$DMG_PATH"
 
     # ==========================================
     # 6. Apple Notarization Pipeline
     # ==========================================
     echo "🌐 [5/5] Checking Apple Notarization credentials..."
 
+    local NOTARY_CMD=""
     if [ -n "$NOTARY_PROFILE" ]; then
-        echo "   -> Submitting DMG to Apple Notary Service using keychain profile: ${NOTARY_PROFILE}..."
-        xcrun notarytool submit "$DMG_PATH" --keychain-profile "$NOTARY_PROFILE" --wait
-        echo "   -> Stapling notarization ticket to DMG..."
-        xcrun stapler staple "$DMG_PATH"
-        echo "✅ Notarization complete and ticket stapled!"
+        NOTARY_CMD="xcrun notarytool submit \"$DMG_PATH\" --keychain-profile \"$NOTARY_PROFILE\" --wait"
     elif [ -n "$APPLE_ID" ] && [ -n "$APPLE_PASSWORD" ]; then
-        echo "   -> Submitting DMG to Apple Notary Service using Apple ID..."
-        xcrun notarytool submit "$DMG_PATH" --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$TEAM_ID" --wait
-        echo "   -> Stapling notarization ticket to DMG..."
-        xcrun stapler staple "$DMG_PATH"
-        echo "✅ Notarization complete and ticket stapled!"
+        NOTARY_CMD="xcrun notarytool submit \"$DMG_PATH\" --apple-id \"$APPLE_ID\" --password \"$APPLE_PASSWORD\" --team-id \"$TEAM_ID\" --wait"
+    fi
+
+    if [ -n "$NOTARY_CMD" ]; then
+        echo "   -> Submitting DMG to Apple Notary Service..."
+        set +e
+        NOTARY_OUTPUT=$(eval "$NOTARY_CMD" 2>&1)
+        NOTARY_EXIT_CODE=$?
+        set -e
+
+        echo "$NOTARY_OUTPUT"
+
+        if [ $NOTARY_EXIT_CODE -eq 0 ] && echo "$NOTARY_OUTPUT" | grep -q "status: Accepted"; then
+            echo "   -> Stapling notarization ticket to DMG..."
+            xcrun stapler staple "$DMG_PATH"
+            echo "✅ Notarization complete and ticket stapled!"
+        else
+            echo "❌ Notarization failed or returned 'Invalid'."
+            echo "   (Note: Apple Notary Service requires signing with a 'Developer ID Application' certificate."
+            echo "    App Store certificates such as '3rd Party Mac Developer Application' will be rejected by Notary Service.)"
+            SUBMISSION_ID=$(echo "$NOTARY_OUTPUT" | grep -E "id: [0-9a-f-]+" | head -n 1 | awk '{print $2}')
+            if [ -n "$SUBMISSION_ID" ] && [ -n "$NOTARY_PROFILE" ]; then
+                echo "   To view Apple's detailed rejection log, run:"
+                echo "   xcrun notarytool log $SUBMISSION_ID --keychain-profile $NOTARY_PROFILE"
+            fi
+        fi
     else
         echo "⚠️  No Apple Notarization credentials detected (NOTARY_PROFILE or APPLE_ID/APPLE_PASSWORD)."
-        echo "   DMG has been signed with Developer ID certificate, but notarization step was skipped."
+        echo "   DMG has been signed, but notarization step was skipped."
     fi
 
     echo "🎉 Successfully built DMG for ${TARGET_ARCH}: ${DMG_PATH}"

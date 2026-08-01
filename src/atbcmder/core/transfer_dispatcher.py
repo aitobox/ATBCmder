@@ -86,6 +86,7 @@ class ProcessTransferWorker(QThread):
         self.process.stdin.write(start_msg)
         self.process.stdin.flush()
 
+        start_time = time.time()
         for line in self.process.stdout:
             try:
                 _, payload = deserialize_ipc_message(line)
@@ -94,11 +95,27 @@ class ProcessTransferWorker(QThread):
                     now = time.time()
                     if now - self._last_emit_time >= 0.1:  # 100ms Rate Limit
                         self._last_emit_time = now
+                        file_path = payload.get("file", "")
+                        bytes_done = payload.get("bytes", 0)
+                        total_bytes = payload.get("total_bytes", 0)
+
+                        elapsed = now - start_time
+                        if elapsed > 0.05 and bytes_done > 0:
+                            speed = bytes_done / elapsed
+                            remaining = max(0, total_bytes - bytes_done)
+                            eta = remaining / speed if speed > 0 else 0.0
+                        else:
+                            speed = 0.0
+                            eta = 0.0
+
+                        self.progress.emit(file_path, bytes_done, total_bytes)
                         self.progress_detailed.emit(
-                            payload.get("file", ""),
-                            payload.get("bytes", 0),
-                            payload.get("total_bytes", 0),
-                            1, 1, 0.0, 0.0
+                            file_path,
+                            bytes_done,
+                            total_bytes,
+                            1, 1,
+                            speed,
+                            eta,
                         )
                 elif evt == "finished":
                     success = payload.get("success", False)

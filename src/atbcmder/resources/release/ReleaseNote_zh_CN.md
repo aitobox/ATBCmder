@@ -1,7 +1,13 @@
-CurrentVersion: 1.3.2
+CurrentVersion: 1.3.3
 
 Release Note:
 ===========
+
+## 1.3.3 (2026-08-01)
+
+- 核心传输引擎：实现 ProcessTransferWorker 实时传输速度与剩余时间 (ETA) 准确计算
+- 权限与沙盒机制：分离 macOS 沙盒机制与完全磁盘访问权限 (Full Disk Access) 逻辑流程
+- 构建打包脚本：更新打包脚本配置，支持 1.3.3 DMG 签名构建
 
 ## 1.3.2 (2026-08-01)
 

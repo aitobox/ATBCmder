@@ -1,7 +1,13 @@
-CurrentVersion: 1.3.2
+CurrentVersion: 1.3.3
 
 Release Note:
 ===========
+
+## 1.3.3 (2026-08-01)
+
+- Transfer Engine: calculate accurate real-time transfer speed and ETA in ProcessTransferWorker
+- Permissions & Sandbox: separate macOS sandbox checks from Full Disk Access detection flow
+- Build Scripts: update build script configuration for 1.3.3 DMG signed builds
 
 ## 1.3.2 (2026-08-01)
 

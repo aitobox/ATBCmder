@@ -1,7 +1,12 @@
-CurrentVersion: 1.3.1
+CurrentVersion: 1.3.2
 
 Release Note:
 ===========
+
+## 1.3.2 (2026-08-01)
+
+- 修复 Nuitka 独立打包与 App Store 模式下传输子进程冻结/无法启动的问题
+- 代码审查 Skill：增加 i18n 多语言完整性审计检查规范
 
 ## 1.3.1 (2026-08-01)
 

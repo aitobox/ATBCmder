@@ -1,7 +1,12 @@
-CurrentVersion: 1.3.1
+CurrentVersion: 1.3.2
 
 Release Note:
 ===========
+
+## 1.3.2 (2026-08-01)
+
+- Subprocess Transfer Worker: fix freeze/startup failure under Nuitka standalone App Store bundle mode
+- Agent Skills: add i18n completeness audit check to code-review-optimization-audit skill
 
 ## 1.3.1 (2026-08-01)
 

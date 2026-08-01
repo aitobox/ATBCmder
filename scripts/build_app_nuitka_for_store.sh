@@ -23,8 +23,8 @@ OUTPUT_DIR="build"
 
 # 证书配置：请在“钥匙串访问”中找到这两张证书的精确全名
 # 注意：一定要包含括号里的 Team ID
-APP_CERT_NAME="Shanghai Tianzhi Cloud Information Technology Co., LTD (WC7C59Q92T)"
-INSTALL_CERT_NAME="Shanghai Tianzhi Cloud Information Technology Co., LTD (WC7C59Q92T)"
+APP_CERT_NAME="3rd Party Mac Developer Application: Shanghai Tianzhi Cloud Information Technology Co., LTD (WC7C59Q92T)"
+INSTALL_CERT_NAME="3rd Party Mac Developer Installer: Shanghai Tianzhi Cloud Information Technology Co., LTD (WC7C59Q92T)"
 
 # 描述文件路径 (假设你放在了项目根目录的 certs 文件夹下)
 PROVISION_FILE="$PROJECT_ROOT/certs/ATBCmder_MAC_Profile.provisionprofile"

@@ -6,6 +6,8 @@ set -eo pipefail
 PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$PROJECT_ROOT"
 
+NOTARY_PROFILE="ATBCmder-Build-IMG-profile"
+
 # ==========================================
 # 1. Configuration & Variable Setup
 # ==========================================

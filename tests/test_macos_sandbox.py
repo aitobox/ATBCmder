@@ -66,6 +66,18 @@ class TestSandboxBookmarkManagerInit:
         assert mgr._bookmarks == {}
         assert mgr._accessed_urls == []
 
+    def test_has_access_to_bookmarked_directory_and_descendants(self, tmp_path, monkeypatch):
+        import atbcmder.core.config as cfg_mod
+        monkeypatch.setattr(cfg_mod, "_CONFIG_DIR", tmp_path)
+
+        from atbcmder.platform.macos_sandbox import SandboxBookmarkManager
+        mgr = SandboxBookmarkManager()
+        mgr._bookmarks = {"/Users/example": b"bookmark"}
+
+        assert mgr.has_access_to("/Users/example") is True
+        assert mgr.has_access_to("/Users/example/Documents/report.txt") is True
+        assert mgr.has_access_to("/Users/other") is False
+
 
 # ---------------------------------------------------------------------------
 # SandboxBookmarkManager – _save() / plist round-trip

@@ -7972,4 +7972,64 @@ msgstr "🗑 删除"
 msgid "Do the same for all remaining items"
 msgstr "为所有项目执行相同操作"
 
+#: src/atbcmder/ui/permission_onboarding.py:40
+#, python-format
+msgid "ATBCmder requires your permission to access the following location:\n\n%s\n\nPlease choose an authorization option below to grant access."
+msgstr "ATBCmder 需要您的许可才能访问以下位置：\n\n%s\n\n请选择下面的授权方式以授予访问权限。"
+
+#: src/atbcmder/ui/permission_onboarding.py:53
+msgid "macOS protects some user data separately from normal filesystem permissions.\n\nYou can open System Settings below and manually allow ATBCmder to access protected data."
+msgstr "macOS 对部分用户数据实施独立于普通文件系统权限的保护。\n\n您可以在下方打开系统设置，手动允许 ATBCmder 访问受保护的数据。"
+
+#: src/atbcmder/ui/permission_onboarding.py:64
+#: src/atbcmder/ui/permission_onboarding.py:172
+msgid "Grant Access to Root Directory (/)"
+msgstr "授予根目录访问权限 (/)"
+
+#: src/atbcmder/ui/permission_onboarding.py:71
+msgid "Open Full Disk Access Settings…"
+msgstr "打开“完全磁盘访问权限”设置…"
+
+#: src/atbcmder/ui/permission_onboarding.py:74
+msgid "Opens macOS System Settings → Privacy & Security → Full Disk Access.\nmacOS requires this permission to be enabled manually."
+msgstr "打开 macOS 系统设置 → 隐私与安全性 → 完全磁盘访问权限。\nmacOS 要求手动启用此权限。"
+
+#: src/atbcmder/ui/permission_onboarding.py:96
+#: src/atbcmder/ui/permission_onboarding.py:206
+#, python-format
+msgid "Grant Access to Folder (%s)"
+msgstr "授予文件夹访问权限 (%s)"
+
+#: src/atbcmder/ui/permission_onboarding.py:104
+msgid "<i>Root directory access is required by the App Sandbox. Full Disk Access is a separate macOS permission for protected user data.</i>"
+msgstr "<i>App Sandbox 需要根目录访问权限。完全磁盘访问权限是针对受保护用户数据的另一项 macOS 权限。</i>"
+
+#: src/atbcmder/ui/permission_onboarding.py:109
+msgid "<i>macOS does not provide an API for granting Full Disk Access. It must be enabled manually in System Settings.</i>"
+msgstr "<i>macOS 不提供授予完全磁盘访问权限的 API，必须在系统设置中手动启用。</i>"
+
+#: src/atbcmder/ui/permission_onboarding.py:135
+msgid "Root Directory Access Granted"
+msgstr "已授予根目录访问权限"
+
+#: src/atbcmder/ui/permission_onboarding.py:138
+msgid "External Disks Access Granted ✓"
+msgstr "已授予外部磁盘访问权限 ✓"
+
+#: src/atbcmder/ui/permission_onboarding.py:141
+msgid "Folder Access Granted ✓"
+msgstr "已授予文件夹访问权限 ✓"
+
+#: src/atbcmder/ui/permission_onboarding.py:153
+msgid "Unable to Open System Settings"
+msgstr "无法打开系统设置"
+
+#: src/atbcmder/ui/permission_onboarding.py:155
+msgid "Open System Settings → Privacy & Security → Full Disk Access, then enable ATBCmder manually."
+msgstr "请打开系统设置 → 隐私与安全性 → 完全磁盘访问权限，然后手动启用 ATBCmder。"
+
+#: src/atbcmder/ui/permission_onboarding.py:163
+#: src/atbcmder/ui/permission_onboarding.py:193
+msgid "Opening file picker…"
+msgstr "正在打开文件选择器…"
 

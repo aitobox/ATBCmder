@@ -353,22 +353,23 @@ def test_file_panel_on_demand_access_request(qtbot, tmp_path, monkeypatch):
 
 def test_permission_onboarding_dialog_buttons(qtbot, monkeypatch):
     from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
-    from atbcmder.platform import macos_sandbox
 
-    monkeypatch.setattr("atbcmder.ui.permission_onboarding.os.access", lambda path, mode: False)
-
-    # Stub out subprocess.Popen so FDA button doesn't actually open System Settings
-    monkeypatch.setattr("atbcmder.ui.permission_onboarding.subprocess.Popen", lambda *a, **kw: None)
-    # Stub out QMessageBox.information so the guidance dialog doesn't block
-    from PySide6.QtWidgets import QMessageBox
-    monkeypatch.setattr(QMessageBox, "information", lambda *a, **kw: None)
+    monkeypatch.setattr("atbcmder.ui.permission_onboarding.is_sandboxed", lambda: True)
+    monkeypatch.setattr(
+        "atbcmder.ui.permission_onboarding.open_full_disk_access_settings",
+        lambda: True,
+    )
 
     class MockBookmarkManager:
         def __init__(self):
             self.requested = []
+
         def request_access(self, path, widget):
             self.requested.append(path)
             return True
+
+        def has_access_to(self, path):
+            return path in self.requested
 
     mock_mgr = MockBookmarkManager()
     monkeypatch.setattr("atbcmder.ui.permission_onboarding.get_bookmark_manager", lambda: mock_mgr)
@@ -378,11 +379,12 @@ def test_permission_onboarding_dialog_buttons(qtbot, monkeypatch):
 
     assert dlg.target_path == "/custom/restricted"
     assert dlg.btn_target is not None
-    # btn_fda replaces old btn_root — it opens System Settings, not NSOpenPanel
-    assert hasattr(dlg, "btn_fda")
+    assert dlg.btn_root is not None
 
-    # Clicking FDA button opens System Settings (stubbed above)
     dlg._request_full_disk_access()
+
+    dlg._grant_root()
+    assert "/" in mock_mgr.requested
 
     dlg._grant_volumes()
     assert "/Volumes" in mock_mgr.requested
@@ -407,5 +409,3 @@ def test_is_dir_readable(tmp_path):
 
     # Non-existent directory returns False
     assert is_dir_readable(str(tmp_path / "non_existent_dir")) is False
-
-

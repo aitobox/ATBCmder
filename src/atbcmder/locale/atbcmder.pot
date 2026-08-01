@@ -7964,3 +7964,63 @@ msgstr ""
 msgid "🗑 Delete"
 msgstr ""
 
+#: src/atbcmder/ui/permission_onboarding.py:40
+#, python-format
+msgid "ATBCmder requires your permission to access the following location:\n\n%s\n\nPlease choose an authorization option below to grant access."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:53
+msgid "macOS protects some user data separately from normal filesystem permissions.\n\nYou can open System Settings below and manually allow ATBCmder to access protected data."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:64
+#: src/atbcmder/ui/permission_onboarding.py:172
+msgid "Grant Access to Root Directory (/)"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:71
+msgid "Open Full Disk Access Settings…"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:74
+msgid "Opens macOS System Settings → Privacy & Security → Full Disk Access.\nmacOS requires this permission to be enabled manually."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:96
+#: src/atbcmder/ui/permission_onboarding.py:206
+#, python-format
+msgid "Grant Access to Folder (%s)"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:104
+msgid "<i>Root directory access is required by the App Sandbox. Full Disk Access is a separate macOS permission for protected user data.</i>"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:109
+msgid "<i>macOS does not provide an API for granting Full Disk Access. It must be enabled manually in System Settings.</i>"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:135
+msgid "Root Directory Access Granted"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:138
+msgid "External Disks Access Granted ✓"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:141
+msgid "Folder Access Granted ✓"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:153
+msgid "Unable to Open System Settings"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:155
+msgid "Open System Settings → Privacy & Security → Full Disk Access, then enable ATBCmder manually."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:163
+#: src/atbcmder/ui/permission_onboarding.py:193
+msgid "Opening file picker…"
+msgstr ""

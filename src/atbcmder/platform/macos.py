@@ -13,6 +13,26 @@ import sys
 from pathlib import Path
 
 
+FULL_DISK_ACCESS_SETTINGS_URL = (
+    "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+)
+
+
+def open_full_disk_access_settings() -> bool:
+    """Open the manual macOS Full Disk Access settings pane."""
+    if sys.platform != "darwin":
+        return False
+    try:
+        subprocess.Popen(
+            ["/usr/bin/open", FULL_DISK_ACCESS_SETTINGS_URL],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return True
+    except (FileNotFoundError, OSError):
+        return False
+
+
 def show_quicklook(filepath: str) -> bool:
     """Launch macOS QuickLook preview for the given file.
 

@@ -225,6 +225,18 @@ class SandboxBookmarkManager:
             print(f"[SandboxBookmarkManager] Error requesting access: {exc}")
             return False
 
+    def has_access_to(self, path: str) -> bool:
+        """Return whether an App Sandbox bookmark covers *path*."""
+        target = os.path.abspath(path)
+        for bookmarked_path in self._bookmarks:
+            granted = os.path.abspath(bookmarked_path)
+            try:
+                if os.path.commonpath((target, granted)) == granted:
+                    return True
+            except ValueError:
+                continue
+        return False
+
     def _save(self) -> None:
         """Flush in-memory bookmarks dict to the plist file on disk."""
         try:

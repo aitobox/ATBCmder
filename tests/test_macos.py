@@ -23,6 +23,46 @@ def _make_completed_process(stdout: str = "", returncode: int = 0):
 
 
 # ---------------------------------------------------------------------------
+# Full Disk Access settings
+# ---------------------------------------------------------------------------
+
+class TestOpenFullDiskAccessSettings:
+    def test_returns_false_on_non_macos(self):
+        from atbcmder.platform.macos import open_full_disk_access_settings
+        with patch("atbcmder.platform.macos.sys") as mock_sys:
+            mock_sys.platform = "linux"
+            result = open_full_disk_access_settings()
+        assert result is False
+
+    def test_opens_privacy_settings_on_macos(self):
+        from atbcmder.platform.macos import (
+            FULL_DISK_ACCESS_SETTINGS_URL,
+            open_full_disk_access_settings,
+        )
+        with patch("atbcmder.platform.macos.sys") as mock_sys, patch(
+            "atbcmder.platform.macos.subprocess.Popen"
+        ) as mock_popen:
+            mock_sys.platform = "darwin"
+            result = open_full_disk_access_settings()
+
+        assert result is True
+        assert mock_popen.call_args.args[0] == [
+            "/usr/bin/open",
+            FULL_DISK_ACCESS_SETTINGS_URL,
+        ]
+
+    def test_returns_false_when_open_fails(self):
+        from atbcmder.platform.macos import open_full_disk_access_settings
+        with patch("atbcmder.platform.macos.sys") as mock_sys, patch(
+            "atbcmder.platform.macos.subprocess.Popen",
+            side_effect=OSError("failed"),
+        ):
+            mock_sys.platform = "darwin"
+            result = open_full_disk_access_settings()
+        assert result is False
+
+
+# ---------------------------------------------------------------------------
 # show_quicklook
 # ---------------------------------------------------------------------------
 

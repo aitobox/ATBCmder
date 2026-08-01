@@ -173,11 +173,16 @@ def main() -> None:
     font.setPointSize(font_size)
     app.setFont(font)
 
+    show_sandbox_onboarding = False
     from .platform.macos_sandbox import get_bookmark_manager, is_sandboxed
     if is_sandboxed():
         bm = get_bookmark_manager()
         bm.restore_all()
         app.aboutToQuit.connect(bm.stop_all)
+        show_sandbox_onboarding = not cfg.get(
+            "sandbox_first_run_done",
+            default=False,
+        )
 
     # IoWorkerPool uses lazy initialisation: the executor is created on first
     # submit() call, so we only need to register the shutdown hook here.
@@ -196,6 +201,14 @@ def main() -> None:
         window.showMaximized()
     else:
         window.show()
+
+    if show_sandbox_onboarding:
+        from .ui.permission_onboarding import PermissionOnboardingDialog
+
+        dlg = PermissionOnboardingDialog(window)
+        dlg.exec()
+        cfg.set("sandbox_first_run_done", True)
+        cfg.save()
 
     ret = app.exec()
     io_pool.stop()

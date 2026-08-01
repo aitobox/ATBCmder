@@ -7972,3 +7972,63 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
+#: src/atbcmder/ui/permission_onboarding.py:40
+#, python-format
+msgid "ATBCmder requires your permission to access the following location:\n\n%s\n\nPlease choose an authorization option below to grant access."
+msgstr "ATBCmder 需要您的許可才能存取以下位置：\n\n%s\n\n請選擇下方的授權方式以授予存取權限。"
+
+#: src/atbcmder/ui/permission_onboarding.py:53
+msgid "macOS protects some user data separately from normal filesystem permissions.\n\nYou can open System Settings below and manually allow ATBCmder to access protected data."
+msgstr "macOS 對部分使用者資料實施獨立於一般檔案系統權限的保護。\n\n您可以在下方開啟系統設定，手動允許 ATBCmder 存取受保護的資料。"
+
+#: src/atbcmder/ui/permission_onboarding.py:64
+#: src/atbcmder/ui/permission_onboarding.py:172
+msgid "Grant Access to Root Directory (/)"
+msgstr "授予根目錄存取權限 (/)"
+
+#: src/atbcmder/ui/permission_onboarding.py:71
+msgid "Open Full Disk Access Settings…"
+msgstr "開啟「完全磁碟存取權限」設定…"
+
+#: src/atbcmder/ui/permission_onboarding.py:74
+msgid "Opens macOS System Settings → Privacy & Security → Full Disk Access.\nmacOS requires this permission to be enabled manually."
+msgstr "開啟 macOS 系統設定 → 隱私權與安全性 → 完全磁碟存取權限。\nmacOS 要求手動啟用此權限。"
+
+#: src/atbcmder/ui/permission_onboarding.py:96
+#: src/atbcmder/ui/permission_onboarding.py:206
+#, python-format
+msgid "Grant Access to Folder (%s)"
+msgstr "授予資料夾存取權限 (%s)"
+
+#: src/atbcmder/ui/permission_onboarding.py:104
+msgid "<i>Root directory access is required by the App Sandbox. Full Disk Access is a separate macOS permission for protected user data.</i>"
+msgstr "<i>App Sandbox 需要根目錄存取權限。完全磁碟存取權限是針對受保護使用者資料的另一項 macOS 權限。</i>"
+
+#: src/atbcmder/ui/permission_onboarding.py:109
+msgid "<i>macOS does not provide an API for granting Full Disk Access. It must be enabled manually in System Settings.</i>"
+msgstr "<i>macOS 不提供授予完全磁碟存取權限的 API，必須在系統設定中手動啟用。</i>"
+
+#: src/atbcmder/ui/permission_onboarding.py:135
+msgid "Root Directory Access Granted"
+msgstr "已授予根目錄存取權限"
+
+#: src/atbcmder/ui/permission_onboarding.py:138
+msgid "External Disks Access Granted ✓"
+msgstr "已授予外部磁碟存取權限 ✓"
+
+#: src/atbcmder/ui/permission_onboarding.py:141
+msgid "Folder Access Granted ✓"
+msgstr "已授予資料夾存取權限 ✓"
+
+#: src/atbcmder/ui/permission_onboarding.py:153
+msgid "Unable to Open System Settings"
+msgstr "無法開啟系統設定"
+
+#: src/atbcmder/ui/permission_onboarding.py:155
+msgid "Open System Settings → Privacy & Security → Full Disk Access, then enable ATBCmder manually."
+msgstr "請開啟系統設定 → 隱私權與安全性 → 完全磁碟存取權限，然後手動啟用 ATBCmder。"
+
+#: src/atbcmder/ui/permission_onboarding.py:163
+#: src/atbcmder/ui/permission_onboarding.py:193
+msgid "Opening file picker…"
+msgstr "正在開啟檔案選擇器…"

@@ -17,6 +17,15 @@ def send_event(evt_type: str, **kwargs) -> None:
     sys.stdout.flush()
 
 def main() -> None:
+    # In macOS App Sandbox (TestFlight / App Store), restore persisted Security-Scoped Bookmarks
+    # so the child process has access permission to sandboxed directories and Samba mounts.
+    try:
+        from atbcmder.platform.macos_sandbox import is_sandboxed, get_bookmark_manager
+        if is_sandboxed():
+            get_bookmark_manager().restore_all()
+    except Exception:
+        pass
+
     # State shared between reader thread and main thread
     state = {"engine": None, "should_exit": False}
 
@@ -82,7 +91,9 @@ def main() -> None:
                     send_event("finished", success=False, message=msg)
                     break
 
-            if success_all and not engine.cancelled:
+            if engine.cancelled:
+                send_event("finished", success=False, message="Cancelled")
+            elif success_all:
                 send_event("finished", success=True, message="Completed successfully")
     except Exception as e:
         send_event("finished", success=False, message=str(e))

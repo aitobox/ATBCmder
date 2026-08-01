@@ -52,15 +52,27 @@ class ProcessTransferWorker(QThread):
         self._last_emit_time = 0.0
 
     def run(self) -> None:
-        cmd = [sys.executable, "-m", "atbcmder.worker.process_main"]
-        self.process = subprocess.Popen(
-            cmd,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            env={"PYTHONPATH": "src"}
-        )
+        is_python = os.path.basename(sys.executable).lower().startswith("python")
+        if is_python:
+            cmd = [sys.executable, "-m", "atbcmder.worker.process_main"]
+        else:
+            cmd = [sys.executable, "--worker"]
+
+        env = dict(os.environ)
+        env["PYTHONPATH"] = "src"
+
+        try:
+            self.process = subprocess.Popen(
+                cmd,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                env=env,
+            )
+        except Exception as e:
+            self.finished.emit(False, f"Failed to spawn transfer worker process: {e}")
+            return
 
         start_msg = serialize_ipc_message(
             IPCMessageType.COMMAND,

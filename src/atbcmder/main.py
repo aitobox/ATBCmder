@@ -115,6 +115,11 @@ def _initialize_hotlist_config() -> None:
 
 
 def main() -> None:
+    if len(sys.argv) > 1 and ("--worker" in sys.argv or "process_main" in sys.argv[1]):
+        from .worker.process_main import main as worker_main
+        worker_main()
+        sys.exit(0)
+
     app = QApplication(sys.argv)
 
     # macOS-specific application metadata and behaviour

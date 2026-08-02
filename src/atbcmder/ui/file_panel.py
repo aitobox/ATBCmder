@@ -531,6 +531,36 @@ class FileTableView(QTableView):
             event.accept()
             return
 
+        # Shift+PageDown / Shift+PageUp: batch toggle selection across page range
+        if key in (Qt.Key.Key_PageUp, Qt.Key.Key_PageDown) and (mods & shift):
+            if row < 0 and self.model().rowCount() > 0:
+                row = 0
+            if row >= 0:
+                action = (
+                    QAbstractItemView.CursorAction.MovePageUp
+                    if key == Qt.Key.Key_PageUp
+                    else QAbstractItemView.CursorAction.MovePageDown
+                )
+                target_index = self.moveCursor(action, mods)
+                if target_index.isValid():
+                    target_row = target_index.row()
+                else:
+                    page_step = max(1, self.verticalScrollBar().pageStep())
+                    if key == Qt.Key.Key_PageUp:
+                        target_row = max(0, row - page_step)
+                    else:
+                        target_row = min(self.model().rowCount() - 1, row + page_step)
+
+                m = self.model()
+                from PySide6.QtCore import QSortFilterProxyModel
+                src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                if hasattr(src, "toggle_range_selection"):
+                    src.toggle_range_selection(row, target_row)
+
+                self.setCurrentIndex(self.model().index(target_row, 0))
+            event.accept()
+            return
+
         # Handle quick search activation
         trigger_mode = self._cfg.get("quick_search", "trigger_mode", default="letter_explicit")
         if trigger_mode != "disabled":

@@ -409,3 +409,29 @@ def test_is_dir_readable(tmp_path):
 
     # Non-existent directory returns False
     assert is_dir_readable(str(tmp_path / "non_existent_dir")) is False
+
+def test_file_table_view_shift_page_down(qtbot, tmp_path):
+    from PySide6.QtCore import Qt, QEvent
+    from PySide6.QtGui import QKeyEvent
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.ui.file_panel import FileTableView
+
+    for i in range(20):
+        (tmp_path / f"test_file_{i:02d}.txt").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model.rowCount() > 1, timeout=1000)
+
+    table = FileTableView(model)
+    table.resize(400, 300)
+    table.show()
+    qtbot.addWidget(table)
+
+    table.setCurrentIndex(model.index(0, 0))
+
+    # Press Shift+PageDown
+    event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_PageDown, Qt.KeyboardModifier.ShiftModifier)
+    table.keyPressEvent(event)
+
+    assert len(model.selected_indices) > 1

@@ -327,4 +327,57 @@ def test_file_op_in_progress_suppresses_auto_refresh(qtbot, tmp_path):
     model.shutdown()
 
 
+def test_toggle_range_selection(qtbot, tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel
 
+    sub_dir = tmp_path / "subdir"
+    sub_dir.mkdir()
+    for i in range(5):
+        (sub_dir / f"file{i}.txt").write_text("hello")
+
+    model = FileSystemModel()
+    model.navigate_to(str(sub_dir))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    # First entry should be ".."
+    assert model.entries[0].name == ".."
+
+    # Test valid range (1 to 3 inclusive)
+    model.toggle_range_selection(1, 3)
+    assert 1 in model._selected
+    assert 2 in model._selected
+    assert 3 in model._selected
+    assert 0 not in model._selected
+    assert 4 not in model._selected
+
+    # Test ".." skipped
+    model.deselect_all()
+    model.toggle_range_selection(0, 2)
+    assert 0 not in model._selected
+    assert 1 in model._selected
+    assert 2 in model._selected
+
+    # Test reverse order range and clamping
+    model.deselect_all()
+    model.toggle_range_selection(4, 1)
+    assert 1 in model._selected
+    assert 2 in model._selected
+    assert 3 in model._selected
+    assert 4 in model._selected
+
+    # Test out of bounds clamping
+    model.deselect_all()
+    model.toggle_range_selection(-5, 100)
+    assert 0 not in model._selected
+    for i in range(1, 6):
+        assert i in model._selected
+
+    # Test re-toggling deselects
+    model.toggle_range_selection(1, 3)
+    assert 1 not in model._selected
+    assert 2 not in model._selected
+    assert 3 not in model._selected
+    assert 4 in model._selected
+    assert 5 in model._selected
+
+    model.shutdown()

@@ -272,3 +272,28 @@ def test_cmd_thumbnails_view_active_panel_only(qtbot, temp_dir_with_images):
 
         for panel in [window.left_panel, window.right_panel]:
             _cleanup_panel(panel)
+
+def test_thumbnail_view_shift_page_down(qtbot, tmp_path):
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QKeyEvent
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.ui.thumbnail_view import ThumbnailView
+
+    for i in range(20):
+        (tmp_path / f"thumb_file_{i:02d}.jpg").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    thumb = ThumbnailView(model)
+    thumb.resize(400, 300)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    thumb.setCurrentIndex(model.index(0, 0))
+
+    event = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_PageDown, Qt.KeyboardModifier.ShiftModifier)
+    thumb.keyPressEvent(event)
+
+    assert len(model.selected_indices) > 1

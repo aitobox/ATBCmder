@@ -80,6 +80,7 @@ class ProcessTransferWorker(QThread):
                 "cmd": "start",
                 "sources": self.sources,
                 "dest": self.dest_dir,
+                "move": self.move,
                 "low_impact": self.low_impact,
             }
         )

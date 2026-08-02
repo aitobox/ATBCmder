@@ -2900,9 +2900,9 @@ class MainWindow(QMainWindow):
 
         self._start_copy_move_worker(worker, tr("%s Progress") % op_name)
 
-        # Handle copy-and-rename: after foreground copy completes, rename the file.
-        if rename_to and len(sources) == 1 and not move:
-            src_name = os.path.basename(sources[0])
+        # Handle copy/move-and-rename: after foreground copy/move completes, rename the file.
+        if rename_to and len(sources) == 1:
+            src_name = os.path.basename(sources[0].rstrip(os.sep))
             copied_path = os.path.join(dest_dir, src_name)
             renamed_path = os.path.join(dest_dir, rename_to)
             if os.path.exists(copied_path) and not os.path.exists(renamed_path):

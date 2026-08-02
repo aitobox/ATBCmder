@@ -66,6 +66,7 @@ def main() -> None:
         if cmd == "start":
             sources = payload.get("sources", [])
             dest = payload.get("dest", "")
+            move = payload.get("move", False)
             low_impact = payload.get("low_impact", False)
             is_remote = any(s.startswith("vfs://") or "smb" in s for s in sources) or dest.startswith("vfs://") or "smb" in dest
 
@@ -79,17 +80,22 @@ def main() -> None:
             reader_thread = threading.Thread(target=stdin_reader, daemon=True)
             reader_thread.start()
 
+            engine.total_bytes = sum(engine.scan_size(s) for s in sources)
+
             options = CopyOptions()
             success_all = True
             for src in sources:
                 if engine.cancelled:
                     break
-                dest_file = os.path.join(dest, os.path.basename(src)) if os.path.isdir(dest) else dest
-                ok, msg = engine.copy_file(src, dest_file, options)
+                clean_src = src.rstrip(os.sep)
+                src_name = os.path.basename(clean_src) or clean_src
+                dest_path = os.path.join(dest, src_name) if (os.path.isdir(dest) or os.path.exists(dest)) else dest
+                ok, msg = engine.copy_path(src, dest_path, options, is_move=move)
                 if not ok:
                     success_all = False
                     send_event("finished", success=False, message=msg)
                     break
+
 
             if engine.cancelled:
                 send_event("finished", success=False, message="Cancelled")

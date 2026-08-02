@@ -341,8 +341,14 @@ class CopyMoveWorker(BaseTransferWorker):
                     if is_move:
                         try:
                             os.unlink(src)
-                        except OSError:
-                            pass
+                        except PermissionError:
+                            try:
+                                os.chmod(src, stat.S_IWUSR | stat.S_IRUSR)
+                                os.unlink(src)
+                            except OSError as exc:
+                                self._errors.append(f"Failed to remove source file '{src}': {exc}")
+                        except OSError as exc:
+                            self._errors.append(f"Failed to remove source file '{src}': {exc}")
             except Exception as exc:
                 self._errors.append(f"Failed to copy '{src}': {exc}")
 
@@ -452,7 +458,8 @@ class CopyMoveWorker(BaseTransferWorker):
                 self.finished.emit(False, "Cancelled")
                 return
 
-            name = os.path.basename(src)
+            clean_src = src.rstrip(os.sep)
+            name = os.path.basename(clean_src) or clean_src
             dest = os.path.join(self._dest_dir, name)
 
             try:

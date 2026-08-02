@@ -1,7 +1,13 @@
-CurrentVersion: 1.3.3
+CurrentVersion: 1.3.4
 
 Release Note:
 ===========
+
+## 1.3.4 (2026-08-02)
+
+- File Panel UI: add Shift+PageUp / Shift+PageDown batch selection in file panel views
+- File Operations: fix F5 copy and F6 move file/directory defects
+- Build Scripts: set exact certificate identity names, add timestamping to codesign, and handle notarization invalid status gracefully
 
 ## 1.3.3 (2026-08-01)
 

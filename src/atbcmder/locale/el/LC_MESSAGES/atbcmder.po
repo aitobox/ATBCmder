@@ -17,7 +17,7 @@ msgstr "ms"
 msgid "%d differences"
 msgstr "%d διαφορές"
 
-#: src/atbcmder/ui/main_window.py:4675
+#: src/atbcmder/ui/main_window.py:4687
 msgid "%d items"
 msgstr "%d στοιχεία"
 
@@ -34,7 +34,7 @@ msgstr "%d από %d αρχεία ολοκληρώθηκαν (%s από %s)"
 msgid "%d of %d files completed."
 msgstr "%d από %d αρχεία ολοκληρώθηκαν."
 
-#: src/atbcmder/ui/main_window.py:4775
+#: src/atbcmder/ui/main_window.py:4787
 msgid "%d results via %s"
 msgstr "%d αποτελέσματα μέσω %s"
 
@@ -42,15 +42,15 @@ msgstr "%d αποτελέσματα μέσω %s"
 msgid "%s $"
 msgstr "%s $"
 
-#: src/atbcmder/ui/main_window.py:4742
+#: src/atbcmder/ui/main_window.py:4754
 msgid "%s %d matching items"
 msgstr "%s %d αντιστοιχούν στοιχεία"
 
-#: src/atbcmder/ui/main_window.py:2599
+#: src/atbcmder/ui/main_window.py:2605
 msgid "%s Progress"
 msgstr "%s Πρόοδος"
 
-#: src/atbcmder/ui/main_window.py:1412
+#: src/atbcmder/ui/main_window.py:1418
 msgid "&About"
 msgstr "Σχετικά"
 
@@ -58,7 +58,7 @@ msgstr "Σχετικά"
 msgid "&Close Tab"
 msgstr "Κλείσιμο Καρτέλας"
 
-#: src/atbcmder/ui/main_window.py:1390
+#: src/atbcmder/ui/main_window.py:1396
 msgid "&Contents"
 msgstr "Περιεχόμενα"
 
@@ -79,7 +79,7 @@ msgstr "Εξαγωγή Αρχείων..."
 msgid "&Flat view"
 msgstr "Επίπεδη Προβολή"
 
-#: src/atbcmder/ui/main_window.py:1389
+#: src/atbcmder/ui/main_window.py:1395
 msgid "&Help"
 msgstr "Βοήθεια"
 
@@ -91,7 +91,7 @@ msgstr "Λειτουργία οριζοντίων πάνελ"
 msgid "&Import Configuration..."
 msgstr "&Εισαγωγή διαμόρφωσης..."
 
-#: src/atbcmder/ui/main_window.py:1400
+#: src/atbcmder/ui/main_window.py:1406
 msgid "&Keyboard"
 msgstr "Πληκτρολόγιο"
 
@@ -155,7 +155,7 @@ msgstr "Προβολή μικρογραφιών (&T)"
 msgid "&Verify Checksum..."
 msgstr "Επιβεβαίωση αθροίσματος ελέγχου..."
 
-#: src/atbcmder/ui/main_window.py:1405
+#: src/atbcmder/ui/main_window.py:1411
 msgid "&Visit ATBCmder Website"
 msgstr "&Επισκεφτείτε τον ιστότοπο ATBCmder"
 
@@ -163,7 +163,7 @@ msgstr "&Επισκεφτείτε τον ιστότοπο ATBCmder"
 msgid "(No history yet)"
 msgstr "(Δεν υπάρχει ιστορικό ακόμα)"
 
-#: src/atbcmder/ui/main_window.py:3870
+#: src/atbcmder/ui/main_window.py:3876
 msgid "(No saved connections)"
 msgstr "(Δεν υπάρχουν αποθηκευμένες συνδέσεις)"
 
@@ -245,11 +245,11 @@ msgstr ""
 msgid "A dual-pane file manager for macOS."
 msgstr "Ένας διαχειριστής αρχείων διπλού παραθύρου για macOS."
 
-#: src/atbcmder/ui/main_window.py:4774
+#: src/atbcmder/ui/main_window.py:4786
 msgid "AI"
 msgstr "AI"
 
-#: src/atbcmder/ui/main_window.py:4397
+#: src/atbcmder/ui/main_window.py:4409
 #: src/atbcmder/ui/options/page_semantic_filter.py:191
 msgid "AI Provider"
 msgstr "Πάροχος AI"
@@ -341,12 +341,12 @@ msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 9"
 msgid "Activate panel on tab click"
 msgstr "Ενεργοποίηση του πίνακα με κλικ στην καρτέλα"
 
-#: src/atbcmder/ui/main_window.py:3428
-#: src/atbcmder/ui/main_window.py:3431
+#: src/atbcmder/ui/main_window.py:3434
+#: src/atbcmder/ui/main_window.py:3437
 msgid "Active Searches"
 msgstr "Ενεργές αναζητήσεις"
 
-#: src/atbcmder/ui/main_window.py:3431
+#: src/atbcmder/ui/main_window.py:3437
 msgid "Active search dialogs:\n\n"
 msgstr "Ενεργά παράθυρα διαλόγου αναζήτησης:\n\n"
 
@@ -382,7 +382,7 @@ msgstr "Προσθήκη διαδρομής και ονόματος αρχείο
 msgid "Add Path to Command Line"
 msgstr "Προσθήκη διαδρομής στη γραμμή εντολών"
 
-#: src/atbcmder/ui/main_window.py:3895
+#: src/atbcmder/ui/main_window.py:3901
 msgid "Add Plugin"
 msgstr "Προσθήκη Προσθέτου"
 
@@ -430,7 +430,7 @@ msgstr "Προηγμένα φίλτρα"
 msgid "All Files (*)"
 msgstr "Όλα τα αρχεία (*)"
 
-#: src/atbcmder/ui/main_window.py:3439
+#: src/atbcmder/ui/main_window.py:3445
 msgid "All search dialogs closed"
 msgstr "Όλα τα παράθυρα διαλόγου αναζήτησης έκλεισαν"
 
@@ -480,11 +480,11 @@ msgstr "Μορφή αρχείου:"
 msgid "Archive Parameters"
 msgstr "Παράμετροι αρχείου"
 
-#: src/atbcmder/ui/main_window.py:3285
+#: src/atbcmder/ui/main_window.py:3291
 msgid "Archive test FAILED for:\n%s"
 msgstr "Η δοκιμή του αρχείου ΑΠΕΤΥΧΕ για:\n%s"
 
-#: src/atbcmder/ui/main_window.py:3278
+#: src/atbcmder/ui/main_window.py:3284
 msgid "Archive test passed for:\n%s"
 msgstr "Η δοκιμή του αρχείου ολοκληρώθηκε με επιτυχία για:\n%s"
 
@@ -505,7 +505,7 @@ msgstr ""
 "Αρχεία (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.t"
 "xz *.7z)"
 
-#: src/atbcmder/ui/main_window.py:2878
+#: src/atbcmder/ui/main_window.py:2884
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
@@ -513,7 +513,7 @@ msgstr ""
 "Είστε βέβαιοι ότι θέλετε να ΣΚΟΥΡΓΗΣΕΤΕ ΜΟΝΙΜΑ (ασφαλής διαγραφή"
 ") %d στοιχείο(α); Δεν είναι δυνατή η ανάκτηση δεδομένων."
 
-#: src/atbcmder/ui/main_window.py:2624
+#: src/atbcmder/ui/main_window.py:2630
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε %d στοιχείο(α);"
 
@@ -550,7 +550,7 @@ msgstr "Ρωτήστε"
 msgid "Asymmetric (Delete target if missing in source)"
 msgstr "Ασύμμετρη (Διαγραφή στόχου εάν λείπει στην πηγή)"
 
-#: src/atbcmder/ui/main_window.py:1649
+#: src/atbcmder/ui/main_window.py:1655
 msgid "Attributes"
 msgstr "Ιδιότητες"
 
@@ -601,7 +601,7 @@ msgstr "Μέση λειτουργία"
 msgid "Average mode padding factor:"
 msgstr "Μέσος συντελεστής πλήρωσης λειτουργίας:"
 
-#: src/atbcmder/ui/main_window.py:4668
+#: src/atbcmder/ui/main_window.py:4680
 msgid "Average size: %d bytes"
 msgstr "Μέσο μέγεθος: %d byte"
 
@@ -610,7 +610,7 @@ msgstr "Μέσο μέγεθος: %d byte"
 msgid "Background"
 msgstr "Παρασκήνιο"
 
-#: src/atbcmder/ui/main_window.py:1383
+#: src/atbcmder/ui/main_window.py:1389
 msgid "Background &Operations..."
 msgstr "Ιστορικό &Λειτουργίες..."
 
@@ -631,7 +631,7 @@ msgstr "Δημιουργία αντιγράφων ασφαλείας αρχεί�
 msgid "BackupRestore"
 msgstr "BackupRestore"
 
-#: src/atbcmder/ui/main_window.py:3746
+#: src/atbcmder/ui/main_window.py:3752
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Αρχεία γραμμής (*.bar);;Όλα τα αρχεία (*)"
 
@@ -688,7 +688,7 @@ msgstr "Περιηγηθείτε σε κοινόχρηστα στοιχεία δ
 msgid "Buffer size (bytes):"
 msgstr "Μέγεθος buffer (byte):"
 
-#: src/atbcmder/ui/main_window.py:4520
+#: src/atbcmder/ui/main_window.py:4532
 msgid "Building Flat View..."
 msgstr "Κτήριο Επίπεδη θέα..."
 
@@ -741,12 +741,12 @@ msgstr "Υπολογίστε χώρο"
 msgid "Calculate statistics"
 msgstr "Υπολογίστε στατιστικά στοιχεία"
 
-#: src/atbcmder/ui/main_window.py:3204
+#: src/atbcmder/ui/main_window.py:3210
 msgid "Calculation cancelled"
 msgstr "Ο υπολογισμός ακυρώθηκε"
 
-#: src/atbcmder/ui/main_window.py:2689
-#: src/atbcmder/ui/main_window.py:4407
+#: src/atbcmder/ui/main_window.py:2695
+#: src/atbcmder/ui/main_window.py:4419
 #: src/atbcmder/ui/archive_dlg.py:402
 #: src/atbcmder/ui/copy_dialog.py:122
 #: src/atbcmder/ui/copy_dialog.py:373
@@ -814,7 +814,7 @@ msgstr "Αδυναμία φόρτωσης εικόνας:\n%s"
 msgid "Cannot preview: %s"
 msgstr "Δεν είναι δυνατή η προεπισκόπηση: %s"
 
-#: src/atbcmder/ui/main_window.py:3292
+#: src/atbcmder/ui/main_window.py:3298
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Αδυναμία δοκιμής του αρχείου:\n%s\n\n%s"
 
@@ -890,7 +890,7 @@ msgstr "ChangePanelRoot"
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "Οι αλλαγές ισχύουν άμεσα. Κάντε εναλλαγή ανά πάσα στιγμή εδώ."
 
-#: src/atbcmder/ui/main_window.py:1395
+#: src/atbcmder/ui/main_window.py:1401
 #: src/atbcmder/ui/options/page_hotkeys.py:121
 msgid "Check for New Version"
 msgstr "Ελέγξτε για νέα έκδοση"
@@ -1100,7 +1100,7 @@ msgstr "Εντολή"
 msgid "Command Line in Current Path"
 msgstr "Γραμμή εντολών στην τρέχουσα διαδρομή"
 
-#: src/atbcmder/ui/main_window.py:3647
+#: src/atbcmder/ui/main_window.py:3653
 msgid "Command Parameters (Debug)"
 msgstr "Παράμετροι εντολής (Αποσφαλμάτωση)"
 
@@ -1121,7 +1121,7 @@ msgstr "Εντολή:"
 msgid "Commands"
 msgstr "Εντολές"
 
-#: src/atbcmder/ui/main_window.py:3077
+#: src/atbcmder/ui/main_window.py:3083
 msgid "Comment for %s:"
 msgstr "Σχόλιο για %s:"
 
@@ -1130,7 +1130,7 @@ msgstr "Σχόλιο για %s:"
 msgid "Compare"
 msgstr "Σύγκριση"
 
-#: src/atbcmder/ui/main_window.py:3317
+#: src/atbcmder/ui/main_window.py:3323
 #: src/atbcmder/ui/options/page_hotkeys.py:29
 msgid "Compare Contents"
 msgstr "Σύγκριση περιεχομένων"
@@ -1225,11 +1225,11 @@ msgstr "Διαμόρφωση"
 msgid "Configuration / options"
 msgstr "Configuration / options"
 
-#: src/atbcmder/ui/main_window.py:3984
+#: src/atbcmder/ui/main_window.py:3990
 msgid "Configuration exported to {0}"
 msgstr "Configuration exported to {0}"
 
-#: src/atbcmder/ui/main_window.py:4014
+#: src/atbcmder/ui/main_window.py:4020
 msgid "Configuration imported from {0}"
 msgstr "Configuration imported from {0}"
 
@@ -1272,7 +1272,7 @@ msgstr "Διαμόρφωση προσαρμοσμένων στηλών"
 msgid "Configure Directory Hotlist"
 msgstr "Configure Directory Hotlist"
 
-#: src/atbcmder/ui/main_window.py:3404
+#: src/atbcmder/ui/main_window.py:3410
 msgid "Configure Directory Hotlist..."
 msgstr "Διαμόρφωση λίστας φακέλων..."
 
@@ -1385,7 +1385,7 @@ msgstr "Configure View Options"
 msgid "Configure Viewer"
 msgstr "Ρύθμιση παραμέτρων προβολής"
 
-#: src/atbcmder/ui/main_window.py:4399
+#: src/atbcmder/ui/main_window.py:4411
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "Configure an AI provider before using Semantic Filter."
 
@@ -1398,12 +1398,12 @@ msgstr "Διαμόρφωση..."
 msgid "Confirm"
 msgstr "Επιβεβαίωση"
 
-#: src/atbcmder/ui/main_window.py:2623
+#: src/atbcmder/ui/main_window.py:2629
 #: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
 msgstr "Επιβεβαίωση Διαγραφής"
 
-#: src/atbcmder/ui/main_window.py:4964
+#: src/atbcmder/ui/main_window.py:4976
 msgid "Confirm Exit"
 msgstr "Επιβεβαιώστε την έξοδο"
 
@@ -1416,7 +1416,7 @@ msgstr "Confirm File Overwrite"
 msgid "Confirm Synchronization"
 msgstr "Επιβεβαίωση συγχρονισμού"
 
-#: src/atbcmder/ui/main_window.py:2877
+#: src/atbcmder/ui/main_window.py:2883
 msgid "Confirm Wipe"
 msgstr "Επιβεβαιώστε το Wipe"
 
@@ -1515,16 +1515,16 @@ msgid "Convert Case:"
 msgstr "Μετατροπή υπόθεσης:"
 
 #: src/atbcmder/ui/main_window.py:806
-#: src/atbcmder/ui/main_window.py:1577
-#: src/atbcmder/ui/main_window.py:2411
-#: src/atbcmder/ui/main_window.py:2450
-#: src/atbcmder/ui/main_window.py:2590
+#: src/atbcmder/ui/main_window.py:1583
+#: src/atbcmder/ui/main_window.py:2417
+#: src/atbcmder/ui/main_window.py:2456
+#: src/atbcmder/ui/main_window.py:2596
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:358
 msgid "Copy"
 msgstr "Αντιγραφή"
 
-#: src/atbcmder/ui/main_window.py:1599
+#: src/atbcmder/ui/main_window.py:1605
 msgid "Copy (to clipboard)"
 msgstr "Αντιγραφή (στο πρόχειρο)"
 
@@ -1576,8 +1576,8 @@ msgstr "Copy Names"
 msgid "Copy Names to Clipboard"
 msgstr "Αντιγραφή ονομάτων στο Πρόχειρο"
 
-#: src/atbcmder/ui/main_window.py:3033
-#: src/atbcmder/ui/main_window.py:3040
+#: src/atbcmder/ui/main_window.py:3039
+#: src/atbcmder/ui/main_window.py:3046
 msgid "Copy Progress"
 msgstr "Αντιγραφή προόδου"
 
@@ -1747,7 +1747,7 @@ msgstr "CopyToClipboard"
 msgid "Correct links"
 msgstr "Σωστοί σύνδεσμοι"
 
-#: src/atbcmder/ui/main_window.py:2825
+#: src/atbcmder/ui/main_window.py:2831
 msgid "Could not create link for %s:\n%s"
 msgstr "Δεν ήταν δυνατή η δημιουργία συνδέσμου για %s:\n%s"
 
@@ -1782,7 +1782,7 @@ msgid "Create &Hard Link..."
 msgstr "Δημιουργία σκληρού δεσμού..."
 
 #: src/atbcmder/ui/main_window.py:816
-#: src/atbcmder/ui/main_window.py:2706
+#: src/atbcmder/ui/main_window.py:2712
 #: src/atbcmder/ui/options/page_hotkeys.py:283
 msgid "Create Directory"
 msgstr "Δημιουργία καταλόγου"
@@ -1858,7 +1858,7 @@ msgstr "Προσαρμοσμένο μέγεθος:"
 msgid "Custom columns configuration"
 msgstr "Διαμόρφωση προσαρμοσμένων στηλών"
 
-#: src/atbcmder/ui/main_window.py:1594
+#: src/atbcmder/ui/main_window.py:1600
 msgid "Cut"
 msgstr "Αποκοπή"
 
@@ -1894,7 +1894,7 @@ msgstr "Επιλογές προσθήκης DSX"
 msgid "Dark"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1645
+#: src/atbcmder/ui/main_window.py:1651
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
 msgstr "Ημερομηνία"
@@ -1933,8 +1933,8 @@ msgid "Default format:"
 msgstr "Προεπιλεγμένη μορφή:"
 
 #: src/atbcmder/ui/main_window.py:821
-#: src/atbcmder/ui/main_window.py:1587
-#: src/atbcmder/ui/main_window.py:2688
+#: src/atbcmder/ui/main_window.py:1593
+#: src/atbcmder/ui/main_window.py:2694
 #: src/atbcmder/ui/network_sidebar.py:73
 #: src/atbcmder/ui/options/page_log.py:163
 msgid "Delete"
@@ -1952,7 +1952,7 @@ msgstr "Διαγραφή Αρχείων"
 msgid "Delete Full Files List"
 msgstr "Διαγραφή πλήρους λίστας αρχείων"
 
-#: src/atbcmder/ui/main_window.py:2633
+#: src/atbcmder/ui/main_window.py:2639
 msgid "Delete Progress"
 msgstr "Διαγραφή προόδου"
 
@@ -1989,11 +1989,11 @@ msgstr "DeleteFullFilesList"
 msgid "DeleteSelectedFilesList"
 msgstr "DeleteSelectedFilesList"
 
-#: src/atbcmder/ui/main_window.py:4357
+#: src/atbcmder/ui/main_window.py:4369
 msgid "Describe files to find..."
 msgstr "Περιγράψτε τα αρχεία για να βρείτε..."
 
-#: src/atbcmder/ui/main_window.py:3776
+#: src/atbcmder/ui/main_window.py:3782
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:598
 msgid "Description"
@@ -2022,7 +2022,7 @@ msgstr "Καταργήστε την επιλογή όλων με το τρέχο
 msgid "Deselect Everything"
 msgstr "Αποεπιλέξτε τα πάντα"
 
-#: src/atbcmder/ui/main_window.py:4212
+#: src/atbcmder/ui/main_window.py:4224
 msgid "Deselect Group"
 msgstr "Αποεπιλογή ομάδας"
 
@@ -2047,7 +2047,7 @@ msgstr "Αποεπιλέξτε το Μοτίβο"
 msgid "Deselect all"
 msgstr "Αποεπιλογή όλων"
 
-#: src/atbcmder/ui/main_window.py:4738
+#: src/atbcmder/ui/main_window.py:4750
 msgid "Deselected"
 msgstr "Καταργήθηκε η επιλογή"
 
@@ -2209,7 +2209,7 @@ msgstr "DiskOperation"
 msgid "Do Any Cm Command"
 msgstr "Εκτελέστε οποιαδήποτε εντολή Cm"
 
-#: src/atbcmder/ui/main_window.py:3684
+#: src/atbcmder/ui/main_window.py:3690
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Θέλετε πραγματικά να διαγράψετε το αρχείο καταγραφής (%s);"
 
@@ -2283,7 +2283,7 @@ msgstr "Επεξεργασία - %s"
 msgid "Edit - %s*"
 msgstr "Επεξεργασία - %s*"
 
-#: src/atbcmder/ui/main_window.py:3077
+#: src/atbcmder/ui/main_window.py:3083
 #: src/atbcmder/ui/options/page_hotkeys.py:37
 msgid "Edit Comment"
 msgstr "Επεξεργασία σχολίου"
@@ -2440,38 +2440,38 @@ msgstr ""
 "Λήξη (ο τελευταίος χαρακτήρας πριν από μια πληκτρολογημένη κουκκ"
 "ίδα . πρέπει να ταιριάζει)"
 
-#: src/atbcmder/ui/main_window.py:2281
+#: src/atbcmder/ui/main_window.py:2287
 msgid "Enter Spotlight query:"
 msgstr "Εισαγάγετε το ερώτημα Spotlight:"
 
-#: src/atbcmder/ui/main_window.py:3049
+#: src/atbcmder/ui/main_window.py:3055
 msgid "Enter filename:"
 msgstr "Εισαγάγετε όνομα αρχείου:"
 
-#: src/atbcmder/ui/main_window.py:2706
+#: src/atbcmder/ui/main_window.py:2712
 msgid "Enter folder name:"
 msgstr "Εισαγάγετε όνομα φακέλου:"
 
-#: src/atbcmder/ui/main_window.py:3451
+#: src/atbcmder/ui/main_window.py:3457
 msgid "Enter name for tab set:"
 msgstr "Εισαγάγετε όνομα για το σύνολο καρτελών:"
 
-#: src/atbcmder/ui/main_window.py:2320
+#: src/atbcmder/ui/main_window.py:2326
 msgid "Enter name of new file:"
 msgstr "Εισαγάγετε το όνομα του νέου αρχείου:"
 
-#: src/atbcmder/ui/main_window.py:2082
+#: src/atbcmder/ui/main_window.py:2088
 msgid "Enter new tab name:"
 msgstr "Εισαγάγετε όνομα νέας καρτέλας:"
 
 #: src/atbcmder/ui/main_window.py:243
-#: src/atbcmder/ui/main_window.py:4473
-#: src/atbcmder/ui/main_window.py:4687
+#: src/atbcmder/ui/main_window.py:4485
+#: src/atbcmder/ui/main_window.py:4699
 msgid "Enter shell command here..."
 msgstr "Εισαγάγετε εδώ την εντολή shell..."
 
-#: src/atbcmder/ui/main_window.py:4207
-#: src/atbcmder/ui/main_window.py:4212
+#: src/atbcmder/ui/main_window.py:4219
+#: src/atbcmder/ui/main_window.py:4224
 msgid "Enter wildcard pattern (e.g. *.txt):"
 msgstr "Εισαγάγετε μοτίβο μπαλαντέρ (π.χ. *.txt):"
 
@@ -2479,9 +2479,9 @@ msgstr "Εισαγάγετε μοτίβο μπαλαντέρ (π.χ. *.txt):"
 msgid "Equal"
 msgstr "Ίσο"
 
-#: src/atbcmder/ui/main_window.py:1479
-#: src/atbcmder/ui/main_window.py:2711
-#: src/atbcmder/ui/main_window.py:2736
+#: src/atbcmder/ui/main_window.py:1485
+#: src/atbcmder/ui/main_window.py:2717
+#: src/atbcmder/ui/main_window.py:2742
 #: src/atbcmder/ui/viewer.py:96
 #: src/atbcmder/ui/editor.py:82
 #: src/atbcmder/ui/editor.py:95
@@ -2498,7 +2498,7 @@ msgstr "Λάθος"
 msgid "Error Applying Permissions"
 msgstr "Σφάλμα κατά την εφαρμογή των δικαιωμάτων"
 
-#: src/atbcmder/ui/main_window.py:2825
+#: src/atbcmder/ui/main_window.py:2831
 msgid "Error Creating %s"
 msgstr "Σφάλμα κατά τη δημιουργία %s"
 
@@ -2506,7 +2506,7 @@ msgstr "Σφάλμα κατά τη δημιουργία %s"
 msgid "Error Reading File"
 msgstr "Σφάλμα κατά την ανάγνωση του αρχείου"
 
-#: src/atbcmder/ui/main_window.py:4868
+#: src/atbcmder/ui/main_window.py:4880
 msgid "Error Running Command"
 msgstr "Σφάλμα κατά την εκτέλεση της εντολής"
 
@@ -2565,7 +2565,7 @@ msgstr "Εκτέλεση εντολής φλοιού"
 msgid "ExecuteDOSCommand"
 msgstr "ExecuteDOSCommand"
 
-#: src/atbcmder/ui/main_window.py:4594
+#: src/atbcmder/ui/main_window.py:4606
 msgid "Executed"
 msgstr "Εκτελέστηκε"
 
@@ -2609,8 +2609,8 @@ msgstr "Αναπτύξτε την ετικέτα"
 msgid "ExpandAll"
 msgstr "ExpandAll"
 
-#: src/atbcmder/ui/main_window.py:3974
-#: src/atbcmder/ui/main_window.py:3981
+#: src/atbcmder/ui/main_window.py:3980
+#: src/atbcmder/ui/main_window.py:3987
 #: src/atbcmder/ui/options/page_hotkeys.py:194
 msgid "Export Configuration"
 msgstr "Εξαγωγή διαμόρφωσης"
@@ -2623,7 +2623,7 @@ msgstr "Εξαγωγή διαμόρφωσης σε αρχείο"
 msgid "Ext"
 msgstr "Εξωτερικό"
 
-#: src/atbcmder/ui/main_window.py:1637
+#: src/atbcmder/ui/main_window.py:1643
 msgid "Extension"
 msgstr "Επέκταση"
 
@@ -2670,7 +2670,7 @@ msgstr "Εξαγωγή αρχείων από το Αρχείο"
 msgid "Extract files from archive"
 msgstr "Εξαγωγή αρχείων από το αρχείο"
 
-#: src/atbcmder/ui/main_window.py:1566
+#: src/atbcmder/ui/main_window.py:1572
 msgid "Extract here..."
 msgstr "Εξαγωγή εδώ..."
 
@@ -2695,35 +2695,35 @@ msgstr "Η εξαγωγή ολοκληρώθηκε με επιτυχία."
 msgid "F&avorites"
 msgstr "Αγαπημένα"
 
-#: src/atbcmder/ui/main_window.py:1691
+#: src/atbcmder/ui/main_window.py:1697
 msgid "F10 Exit"
 msgstr "F10 Έξοδος"
 
-#: src/atbcmder/ui/main_window.py:1684
+#: src/atbcmder/ui/main_window.py:1690
 msgid "F3 View"
 msgstr "Προβολή F3"
 
-#: src/atbcmder/ui/main_window.py:1685
+#: src/atbcmder/ui/main_window.py:1691
 msgid "F4 Edit"
 msgstr "F4 Επεξεργασία"
 
-#: src/atbcmder/ui/main_window.py:1686
+#: src/atbcmder/ui/main_window.py:1692
 msgid "F5 Copy"
 msgstr "F5 Αντίγραφο"
 
-#: src/atbcmder/ui/main_window.py:1687
+#: src/atbcmder/ui/main_window.py:1693
 msgid "F6 Move"
 msgstr "F6 Μετακίνηση"
 
-#: src/atbcmder/ui/main_window.py:1688
+#: src/atbcmder/ui/main_window.py:1694
 msgid "F7 Mkdir"
 msgstr "F7 Mkdir"
 
-#: src/atbcmder/ui/main_window.py:1689
+#: src/atbcmder/ui/main_window.py:1695
 msgid "F8 Delete"
 msgstr "F8 Διαγραφή"
 
-#: src/atbcmder/ui/main_window.py:1690
+#: src/atbcmder/ui/main_window.py:1696
 msgid "F9 Refresh"
 msgstr "F9 Ανανέωση"
 
@@ -2733,11 +2733,11 @@ msgstr "F9 Ανανέωση"
 msgid "Failed"
 msgstr "Απέτυχε"
 
-#: src/atbcmder/ui/main_window.py:3982
+#: src/atbcmder/ui/main_window.py:3988
 msgid "Failed to export configuration: {0}"
 msgstr "Απέτυχε η εξαγωγή της διαμόρφωσης: {0}"
 
-#: src/atbcmder/ui/main_window.py:4005
+#: src/atbcmder/ui/main_window.py:4011
 msgid "Failed to import configuration: {0}"
 msgstr "Αποτυχία εισαγωγής διαμόρφωσης: {0}"
 
@@ -2750,7 +2750,7 @@ msgstr "Απέτυχε: %s"
 msgid "Fast"
 msgstr "Γρήγορα"
 
-#: src/atbcmder/ui/main_window.py:3472
+#: src/atbcmder/ui/main_window.py:3478
 #: src/atbcmder/ui/options/page_favorite_tabs.py:16
 msgid "Favorite Tabs"
 msgstr "Αγαπημένες Καρτέλες"
@@ -2760,11 +2760,11 @@ msgid "Favorites configuration"
 msgstr "Διαμόρφωση αγαπημένων"
 
 #: src/atbcmder/ui/main_window.py:794
-#: src/atbcmder/ui/main_window.py:1669
+#: src/atbcmder/ui/main_window.py:1675
 msgid "File"
 msgstr "Αρχείο"
 
-#: src/atbcmder/ui/main_window.py:3318
+#: src/atbcmder/ui/main_window.py:3324
 msgid "File '%s' not found in opposite panel."
 msgstr "Το αρχείο '%s' δεν βρέθηκε στο αντίθετο πάνελ."
 
@@ -2892,11 +2892,11 @@ msgstr "Τα αρχεία είναι πανομοιότυπα"
 msgid "Files first"
 msgstr "Αρχεία πρώτα"
 
-#: src/atbcmder/ui/main_window.py:2864
+#: src/atbcmder/ui/main_window.py:2870
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "Αρχεία: %d, Διεύθυνση: %d, Μέγεθος: %s (%d byte)"
 
-#: src/atbcmder/ui/main_window.py:2868
+#: src/atbcmder/ui/main_window.py:2874
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Αρχεία: %d, Διεύθυνση: %d, Μέγεθος: ??? (???)"
 
@@ -2920,7 +2920,7 @@ msgstr "Φιλτράρισμα αρχείων κατά όνομα"
 msgid "Filter Files by Pattern"
 msgstr "Φιλτράρισμα αρχείων κατά μοτίβο"
 
-#: src/atbcmder/ui/main_window.py:4567
+#: src/atbcmder/ui/main_window.py:4579
 msgid "Filter cleared"
 msgstr "Το φίλτρο διαγράφηκε"
 
@@ -3094,7 +3094,7 @@ msgstr "Εστίαση στο πιο ασφαλές αντικείμενο"
 msgid "Focus on safest"
 msgstr "Επικεντρωθείτε στο πιο ασφαλές"
 
-#: src/atbcmder/ui/main_window.py:1664
+#: src/atbcmder/ui/main_window.py:1670
 msgid "Folder"
 msgstr "Φάκελος"
 
@@ -3341,6 +3341,7 @@ msgstr "GotoPrevFile"
 msgid "Grant Access to External Disks (/Volumes)"
 msgstr ""
 
+#: src/atbcmder/ui/main_window.py:1376
 #: src/atbcmder/ui/permission_onboarding.py:16
 msgid "Grant Filesystem Access"
 msgstr ""
@@ -3359,15 +3360,15 @@ msgstr "Γκρουπ"
 msgid "GroupRename"
 msgstr "GroupRename"
 
-#: src/atbcmder/ui/main_window.py:4659
+#: src/atbcmder/ui/main_window.py:4671
 msgid "Grouping applied"
 msgstr "Εφαρμόστηκε ομαδοποίηση"
 
-#: src/atbcmder/ui/main_window.py:4646
+#: src/atbcmder/ui/main_window.py:4658
 msgid "Grouping cleared"
 msgstr "Η ομαδοποίηση διαγράφηκε"
 
-#: src/atbcmder/ui/main_window.py:2802
+#: src/atbcmder/ui/main_window.py:2808
 msgid "Hard Link"
 msgstr "Σκληρός σύνδεσμος"
 
@@ -3410,7 +3411,7 @@ msgstr "Περιεχόμενα βοήθειας"
 msgid "Help index"
 msgstr "Ευρετήριο βοήθειας"
 
-#: src/atbcmder/ui/main_window.py:3609
+#: src/atbcmder/ui/main_window.py:3615
 msgid "Help — ATBCmder"
 msgstr "Βοήθεια — ATBCmder"
 
@@ -3520,9 +3521,9 @@ msgstr "Προβολή εικόνας"
 msgid "Images"
 msgstr "εικόνες"
 
-#: src/atbcmder/ui/main_window.py:3989
-#: src/atbcmder/ui/main_window.py:3994
-#: src/atbcmder/ui/main_window.py:4004
+#: src/atbcmder/ui/main_window.py:3995
+#: src/atbcmder/ui/main_window.py:4000
+#: src/atbcmder/ui/main_window.py:4010
 #: src/atbcmder/ui/options/page_hotkeys.py:243
 msgid "Import Configuration"
 msgstr "Εισαγωγή διαμόρφωσης"
@@ -3531,7 +3532,7 @@ msgstr "Εισαγωγή διαμόρφωσης"
 msgid "Import configuration from file"
 msgstr "Εισαγωγή ρυθμίσεων από το αρχείο"
 
-#: src/atbcmder/ui/main_window.py:3995
+#: src/atbcmder/ui/main_window.py:4001
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
@@ -3627,7 +3628,7 @@ msgstr "Αντιστροφή επιλογής"
 msgid "Invert selection"
 msgstr "Αντιστροφή επιλογής"
 
-#: src/atbcmder/ui/main_window.py:4729
+#: src/atbcmder/ui/main_window.py:4741
 msgid "Inverted"
 msgstr "Αντεστραμμένο"
 
@@ -3751,11 +3752,11 @@ msgstr "Λειτουργία προβολής λίστας"
 msgid "List view"
 msgstr "Προβολή λίστας"
 
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3482
 msgid "Load Favorite Tabs"
 msgstr "Φόρτωση αγαπημένων καρτελών"
 
-#: src/atbcmder/ui/main_window.py:3702
+#: src/atbcmder/ui/main_window.py:3708
 msgid "Load List File"
 msgstr "Φόρτωση αρχείου λίστας"
 
@@ -3767,7 +3768,7 @@ msgstr "Φόρτωση ονομάτων από αρχείο"
 msgid "Load Selection from Clipboard"
 msgstr "Φόρτωση επιλογής από το Πρόχειρο"
 
-#: src/atbcmder/ui/main_window.py:2924
+#: src/atbcmder/ui/main_window.py:2930
 #: src/atbcmder/ui/options/page_hotkeys.py:253
 msgid "Load Selection from File"
 msgstr "Φόρτωση επιλογής από αρχείο"
@@ -3780,7 +3781,7 @@ msgstr "Φόρτωση επιλογής από αρχείο..."
 msgid "Load Tab"
 msgstr "Φόρτωση καρτέλας"
 
-#: src/atbcmder/ui/main_window.py:3718
+#: src/atbcmder/ui/main_window.py:3724
 msgid "Load Tabs"
 msgstr "Φόρτωση καρτελών"
 
@@ -3815,10 +3816,10 @@ msgstr "Καταγραφή"
 msgid "Log Command Line Parameters"
 msgstr "Καταγραφή παραμέτρων γραμμής εντολών"
 
-#: src/atbcmder/ui/main_window.py:3675
-#: src/atbcmder/ui/main_window.py:3683
-#: src/atbcmder/ui/main_window.py:3693
-#: src/atbcmder/ui/main_window.py:3695
+#: src/atbcmder/ui/main_window.py:3681
+#: src/atbcmder/ui/main_window.py:3689
+#: src/atbcmder/ui/main_window.py:3699
+#: src/atbcmder/ui/main_window.py:3701
 #: src/atbcmder/ui/options/page_log.py:233
 msgid "Log File"
 msgstr "Αρχείο καταγραφής"
@@ -3827,16 +3828,16 @@ msgstr "Αρχείο καταγραφής"
 msgid "Log errors"
 msgstr "Λάθη καταγραφής"
 
-#: src/atbcmder/ui/main_window.py:3691
+#: src/atbcmder/ui/main_window.py:3697
 msgid "Log file cleared"
 msgstr "Το αρχείο καταγραφής εκκαθαρίστηκε"
 
-#: src/atbcmder/ui/main_window.py:3675
+#: src/atbcmder/ui/main_window.py:3681
 #: src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr "Το αρχείο καταγραφής δεν υπάρχει ακόμα."
 
-#: src/atbcmder/ui/main_window.py:3695
+#: src/atbcmder/ui/main_window.py:3701
 msgid "Log file does not exist."
 msgstr "Το αρχείο καταγραφής δεν υπάρχει."
 
@@ -3864,7 +3865,7 @@ msgstr "Περιστροφή ημερολογίου"
 msgid "Log successful operations"
 msgstr "Καταγραφή επιτυχημένων λειτουργιών"
 
-#: src/atbcmder/ui/main_window.py:3699
+#: src/atbcmder/ui/main_window.py:3705
 msgid "Log window cleared"
 msgstr "Το παράθυρο καταγραφής εκκαθαρίστηκε"
 
@@ -3892,7 +3893,7 @@ msgstr "Κύρια"
 msgid "Make Directory"
 msgstr "Δημιουργία καταλόγου"
 
-#: src/atbcmder/ui/main_window.py:3885
+#: src/atbcmder/ui/main_window.py:3891
 msgid "Manage Connections..."
 msgstr "Διαχείριση συνδέσεων..."
 
@@ -3900,7 +3901,7 @@ msgstr "Διαχείριση συνδέσεων..."
 msgid "Manage Network Connections"
 msgstr "Διαχείριση συνδέσεων δικτύου"
 
-#: src/atbcmder/ui/main_window.py:3825
+#: src/atbcmder/ui/main_window.py:3831
 msgid "Map Network Drive"
 msgstr "Αντιστοίχιση δίσκου δικτύου"
 
@@ -4137,9 +4138,9 @@ msgid "MouseOptions"
 msgstr "Επιλογές ποντικιού"
 
 #: src/atbcmder/ui/main_window.py:811
-#: src/atbcmder/ui/main_window.py:1572
-#: src/atbcmder/ui/main_window.py:2411
-#: src/atbcmder/ui/main_window.py:2590
+#: src/atbcmder/ui/main_window.py:1578
+#: src/atbcmder/ui/main_window.py:2417
+#: src/atbcmder/ui/main_window.py:2596
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:358
 msgid "Move"
@@ -4214,7 +4215,7 @@ msgstr "Μετακίνηση χωρίς επιβεβαίωση"
 msgid "Multi-&Rename Tool"
 msgstr "Εργαλείο Μετονομασίας Πολλών"
 
-#: src/atbcmder/ui/main_window.py:4130
+#: src/atbcmder/ui/main_window.py:4142
 msgid "Multi-Rename"
 msgstr "Πολλαπλή μετονομασία"
 
@@ -4243,7 +4244,7 @@ msgstr ""
 msgid "My Server (optional)"
 msgstr "Ο διακομιστής μου (προαιρετικό)"
 
-#: src/atbcmder/ui/main_window.py:1633
+#: src/atbcmder/ui/main_window.py:1639
 #: src/atbcmder/core/fs_model.py:65
 #: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4278,11 +4279,11 @@ msgstr "Αποσύνδεση από το Δίκτυο"
 msgid "Network Browser"
 msgstr "Πρόγραμμα περιήγησης δικτύου"
 
-#: src/atbcmder/ui/main_window.py:3891
+#: src/atbcmder/ui/main_window.py:3897
 msgid "Network Disconnect"
 msgstr "Αποσύνδεση δίσκου δικτύου"
 
-#: src/atbcmder/ui/main_window.py:3779
+#: src/atbcmder/ui/main_window.py:3785
 msgid "Network VFS"
 msgstr "Δικτυακό VFS"
 
@@ -4294,17 +4295,17 @@ msgstr "Σύνδεση δικτύου (γενικά)"
 msgid "Network disconnect (general)"
 msgstr "Αποσύνδεση δικτύου (γενικά)"
 
-#: src/atbcmder/ui/main_window.py:3891
+#: src/atbcmder/ui/main_window.py:3897
 msgid "Network disconnect is not yet implemented."
 msgstr "Η αποσύνδεση δικτύου δεν έχει υλοποιηθεί ακόμα."
 
-#: src/atbcmder/ui/main_window.py:3825
+#: src/atbcmder/ui/main_window.py:3831
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr ""
 "Η αντιστοίχιση δίσκου δικτύου δεν έχει υλοποιηθεί ακόμα σε αυτή "
 "την πλατφόρμα."
 
-#: src/atbcmder/ui/main_window.py:1662
+#: src/atbcmder/ui/main_window.py:1668
 msgid "New"
 msgstr "Νέο"
 
@@ -4320,8 +4321,8 @@ msgstr "Νέος σελιδοδείκτης"
 msgid "New Directory"
 msgstr "Νέος Κατάλογος"
 
-#: src/atbcmder/ui/main_window.py:2320
-#: src/atbcmder/ui/main_window.py:3049
+#: src/atbcmder/ui/main_window.py:2326
+#: src/atbcmder/ui/main_window.py:3055
 msgid "New File"
 msgstr "Νέο Αρχείο"
 
@@ -4408,7 +4409,7 @@ msgstr "Επόμενο Επιλεγμένο"
 msgid "NextView"
 msgstr "Επόμενη Προβολή"
 
-#: src/atbcmder/ui/main_window.py:4588
+#: src/atbcmder/ui/main_window.py:4600
 msgid "No Semantic Command history"
 msgstr "Χωρίς ιστορικό Σημασιολογικών Εντολών"
 
@@ -4416,11 +4417,11 @@ msgstr "Χωρίς ιστορικό Σημασιολογικών Εντολών"
 msgid "No Sorting"
 msgstr "Χωρίς ταξινόμηση"
 
-#: src/atbcmder/ui/main_window.py:3790
+#: src/atbcmder/ui/main_window.py:3796
 msgid "No VFS plugins available"
 msgstr "Δεν υπάρχουν διαθέσιμα πρόσθετα VFS"
 
-#: src/atbcmder/ui/main_window.py:3428
+#: src/atbcmder/ui/main_window.py:3434
 msgid "No active search dialogs."
 msgstr "Δεν υπάρχουν ενεργά παράθυρα διαλόγου αναζήτησης."
 
@@ -4437,11 +4438,11 @@ msgstr "Δεν υπάρχουν διαφορές"
 msgid "No differences found"
 msgstr "Δεν βρέθηκαν διαφορές"
 
-#: src/atbcmder/ui/main_window.py:3151
+#: src/atbcmder/ui/main_window.py:3157
 msgid "No directories to calculate"
 msgstr "Δεν υπάρχουν φάκελοι προς υπολογισμό"
 
-#: src/atbcmder/ui/main_window.py:4567
+#: src/atbcmder/ui/main_window.py:4579
 msgid "No filter is active"
 msgstr "Κανένα φίλτρο δεν είναι ενεργό"
 
@@ -4454,11 +4455,11 @@ msgstr "Δεν βρέθηκαν ταιριαστά διαχωρισμένα μέ
 msgid "No release notes found for version %s."
 msgstr "Δεν βρέθηκαν σημειώσεις έκδοσης για την έκδοση %s."
 
-#: src/atbcmder/ui/main_window.py:2290
+#: src/atbcmder/ui/main_window.py:2296
 msgid "No results found."
 msgstr "Δεν βρέθηκαν αποτελέσματα."
 
-#: src/atbcmder/ui/main_window.py:3472
+#: src/atbcmder/ui/main_window.py:3478
 msgid "No saved tab sets found."
 msgstr "Δεν βρέθηκαν αποθηκευμένα σύνολα καρτελών."
 
@@ -4479,7 +4480,7 @@ msgstr "NoFilter"
 msgid "Normal (Deflated)"
 msgstr "Κανονικό (ξεφουσκωμένο)"
 
-#: src/atbcmder/ui/main_window.py:2276
+#: src/atbcmder/ui/main_window.py:2282
 msgid "Not Available"
 msgstr "Μη Διαθέσιμο"
 
@@ -4494,7 +4495,7 @@ msgstr "Numlock"
 msgid "OK"
 msgstr "ΟΚ"
 
-#: src/atbcmder/ui/main_window.py:2870
+#: src/atbcmder/ui/main_window.py:2876
 msgid "Occupied Space"
 msgstr "Κατεχόμενο Χώρο"
 
@@ -4512,7 +4513,7 @@ msgstr "Μετατόπιση: 0"
 msgid "Old Name"
 msgstr "Παλιό όνομα"
 
-#: src/atbcmder/ui/main_window.py:1539
+#: src/atbcmder/ui/main_window.py:1545
 msgid "Open"
 msgstr "Άνοιγμα"
 
@@ -4574,7 +4575,7 @@ msgstr "Ανοίξτε το παράθυρο διαλόγου επιλογών"
 msgid "Open Path from History"
 msgstr "Ανοιχτό μονοπάτι από την ιστορία"
 
-#: src/atbcmder/ui/main_window.py:4406
+#: src/atbcmder/ui/main_window.py:4418
 msgid "Open Preferences"
 msgstr "Ανοίξτε τις Προτιμήσεις"
 
@@ -4586,11 +4587,11 @@ msgstr "Ανοίξτε το φράγμα καρτελών"
 msgid "Open Terminal Window"
 msgstr "Ανοίξτε το παράθυρο τερματικού"
 
-#: src/atbcmder/ui/main_window.py:3746
+#: src/atbcmder/ui/main_window.py:3752
 msgid "Open Toolbar File"
 msgstr "Άνοιγμα αρχείου γραμμής"
 
-#: src/atbcmder/ui/main_window.py:1544
+#: src/atbcmder/ui/main_window.py:1550
 msgid "Open With"
 msgstr "Άνοιγμα με"
 
@@ -4637,7 +4638,7 @@ msgstr "Άνοιγμα με σχετικό πρόγραμμα"
 msgid "Operation"
 msgstr "Λειτουργία"
 
-#: src/atbcmder/ui/main_window.py:2660
+#: src/atbcmder/ui/main_window.py:2666
 msgid "Operation Failed"
 msgstr "Η λειτουργία απέτυχε"
 
@@ -4741,7 +4742,7 @@ msgstr "OptionsView"
 msgid "Other options"
 msgstr "Άλλες Επιλογές"
 
-#: src/atbcmder/ui/main_window.py:1556
+#: src/atbcmder/ui/main_window.py:1562
 msgid "Other..."
 msgstr "Άλλα..."
 
@@ -4807,7 +4808,7 @@ msgstr "Συσκευάστε τα αρχεία στο Αρχείο"
 msgid "Pack files into archive"
 msgstr "Συσκευάστε τα αρχεία στο αρχείο"
 
-#: src/atbcmder/ui/main_window.py:1561
+#: src/atbcmder/ui/main_window.py:1567
 msgid "Pack here..."
 msgstr "Συμπίεση εδώ..."
 
@@ -4840,8 +4841,8 @@ msgstr "Παράμετροι:"
 msgid "Password:"
 msgstr "Συνθηματικό:"
 
-#: src/atbcmder/ui/main_window.py:1604
-#: src/atbcmder/ui/main_window.py:1655
+#: src/atbcmder/ui/main_window.py:1610
+#: src/atbcmder/ui/main_window.py:1661
 msgid "Paste"
 msgstr "Επικόλληση"
 
@@ -4912,7 +4913,7 @@ msgstr "Παίξτε"
 msgid "Play Wave File"
 msgstr "Αναπαραγωγή αρχείου Wave"
 
-#: src/atbcmder/ui/main_window.py:4130
+#: src/atbcmder/ui/main_window.py:4142
 msgid "Please select files to rename first."
 msgstr "Επιλέξτε πρώτα αρχεία για μετονομασία."
 
@@ -4938,7 +4939,7 @@ msgstr "Λιμάνι:"
 msgid "Preferences"
 msgstr "Προτιμήσεις"
 
-#: src/atbcmder/ui/main_window.py:1376
+#: src/atbcmder/ui/main_window.py:1382
 msgid "Preferences..."
 msgstr "Προτιμήσεις..."
 
@@ -5025,8 +5026,8 @@ msgstr "Διαδρομή προγράμματος:"
 msgid "Programs"
 msgstr "Προγράμματα"
 
-#: src/atbcmder/ui/main_window.py:1611
-#: src/atbcmder/ui/main_window.py:1676
+#: src/atbcmder/ui/main_window.py:1617
+#: src/atbcmder/ui/main_window.py:1682
 #: src/atbcmder/ui/options/page_toolbar.py:227
 #: src/atbcmder/core/commands/dummy_i18n.py:260
 msgid "Properties"
@@ -5157,7 +5158,7 @@ msgstr "Ανάποδη Σειρά"
 msgid "Read"
 msgstr "Ανάγνωση"
 
-#: src/atbcmder/ui/main_window.py:3778
+#: src/atbcmder/ui/main_window.py:3784
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
 msgstr "VFS αρχείου μόνο για ανάγνωση"
@@ -5189,7 +5190,7 @@ msgstr "Λόγος"
 msgid "Redo Last Action"
 msgstr "Επανάληψη της τελευταίας δράσης"
 
-#: src/atbcmder/ui/main_window.py:1626
+#: src/atbcmder/ui/main_window.py:1632
 msgid "Refresh"
 msgstr "Ανανέωση"
 
@@ -5276,7 +5277,7 @@ msgstr "Καταργήστε τη άσχετη λίστα dir"
 
 #: src/atbcmder/ui/main_window.py:827
 #: src/atbcmder/ui/main_window.py:832
-#: src/atbcmder/ui/main_window.py:1582
+#: src/atbcmder/ui/main_window.py:1588
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 #: src/atbcmder/ui/options/page_favorite_tabs.py:54
@@ -5284,7 +5285,7 @@ msgstr "Καταργήστε τη άσχετη λίστα dir"
 msgid "Rename"
 msgstr "Μετονομασία"
 
-#: src/atbcmder/ui/main_window.py:2728
+#: src/atbcmder/ui/main_window.py:2734
 msgid "Rename '%s' to:"
 msgstr "Μετονομάστε το '%s' σε:"
 
@@ -5292,7 +5293,7 @@ msgstr "Μετονομάστε το '%s' σε:"
 msgid "Rename Errors"
 msgstr "Μετονομασία σφαλμάτων"
 
-#: src/atbcmder/ui/main_window.py:2727
+#: src/atbcmder/ui/main_window.py:2733
 #: src/atbcmder/ui/options/page_hotkeys.py:366
 msgid "Rename File"
 msgstr "Μετονομασία αρχείου"
@@ -5301,7 +5302,7 @@ msgstr "Μετονομασία αρχείου"
 msgid "Rename File In-Place"
 msgstr "Μετονομασία αρχείου In-Place"
 
-#: src/atbcmder/ui/main_window.py:2082
+#: src/atbcmder/ui/main_window.py:2088
 #: src/atbcmder/ui/file_panel.py:1098
 msgid "Rename Tab"
 msgstr "Μετονομασία καρτέλας"
@@ -5411,7 +5412,7 @@ msgstr "Συνέχιση... Περιμένετε."
 msgid "Reuse existing tab when possible"
 msgstr "Επαναχρησιμοποίηση υπάρχουσας καρτέλας όταν αυτό είναι δυνατό"
 
-#: src/atbcmder/ui/main_window.py:1618
+#: src/atbcmder/ui/main_window.py:1624
 msgid "Reveal in Finder"
 msgstr "Αποκάλυψη στο Finder"
 
@@ -5477,7 +5478,7 @@ msgstr "Εκτέλεση σε Τερματικό"
 msgid "Runtime properties"
 msgstr "Ιδιότητες χρόνου εκτέλεσης"
 
-#: src/atbcmder/ui/main_window.py:3780
+#: src/atbcmder/ui/main_window.py:3786
 msgid "SMB VFS"
 msgstr "SMB VFS"
 
@@ -5510,7 +5511,7 @@ msgstr "Αποθήκευση σύνδεσης"
 msgid "Save Current Selection"
 msgstr "Αποθήκευση τρέχουσας επιλογής"
 
-#: src/atbcmder/ui/main_window.py:3451
+#: src/atbcmder/ui/main_window.py:3457
 msgid "Save Favorite Tabs"
 msgstr "Αποθήκευση αγαπημένων καρτελών"
 
@@ -5530,7 +5531,7 @@ msgstr "Αποθήκευση επιλογής"
 msgid "Save Selection State"
 msgstr "Αποθήκευση κατάστασης επιλογής"
 
-#: src/atbcmder/ui/main_window.py:2916
+#: src/atbcmder/ui/main_window.py:2922
 #: src/atbcmder/ui/options/page_hotkeys.py:383
 msgid "Save Selection to File"
 msgstr "Αποθήκευση επιλογής στο αρχείο"
@@ -5547,7 +5548,7 @@ msgstr "Αποθήκευση Ρυθμίσεων"
 msgid "Save Tab"
 msgstr "Αποθήκευση καρτέλας"
 
-#: src/atbcmder/ui/main_window.py:3734
+#: src/atbcmder/ui/main_window.py:3740
 msgid "Save Tabs"
 msgstr "Αποθήκευση καρτελών"
 
@@ -5641,7 +5642,7 @@ msgstr "Διαχειριστής σεναρίων"
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: src/atbcmder/ui/main_window.py:3945
+#: src/atbcmder/ui/main_window.py:3951
 msgid "Search Configuration"
 msgstr "Διαμόρφωση αναζήτησης"
 
@@ -5649,7 +5650,7 @@ msgstr "Διαμόρφωση αναζήτησης"
 msgid "Search case"
 msgstr "Αναζήτηση Κεφαλαίων"
 
-#: src/atbcmder/ui/main_window.py:3945
+#: src/atbcmder/ui/main_window.py:3951
 msgid "Search configuration is available via the search dialog options."
 msgstr ""
 "Η διαμόρφωση αναζήτησης είναι διαθέσιμη μέσω των επιλογών του πα"
@@ -5727,7 +5728,7 @@ msgstr "SearchInNext"
 msgid "SearchInPrev"
 msgstr "SearchInPrev"
 
-#: src/atbcmder/ui/main_window.py:4540
+#: src/atbcmder/ui/main_window.py:4552
 msgid "Searching with Spotlight..."
 msgstr "Αναζήτηση με το Spotlight..."
 
@@ -5781,7 +5782,7 @@ msgstr "Επιλογή όλων με το ίδιο ό&νομα"
 msgid "Select All with Same Name and E&xtension"
 msgstr "Επιλογή όλων με το ίδιο όνομα και &επέκταση"
 
-#: src/atbcmder/ui/main_window.py:1491
+#: src/atbcmder/ui/main_window.py:1497
 msgid "Select Application"
 msgstr "Επιλέξτε Εφαρμογή"
 
@@ -5805,7 +5806,7 @@ msgstr "Επιλέξτε Κατάλογος"
 msgid "Select Everything"
 msgstr "Επιλέξτε Όλα"
 
-#: src/atbcmder/ui/main_window.py:4207
+#: src/atbcmder/ui/main_window.py:4219
 #: src/atbcmder/ui/options/page_hotkeys.py:274
 msgid "Select Group"
 msgstr "Επιλέξτε Ομάδα"
@@ -5893,7 +5894,7 @@ msgstr "Επιλέξτε ή αποεπιλέξτε αρχείο"
 msgid "Select program"
 msgstr "Επιλέξτε πρόγραμμα"
 
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3482
 msgid "Select tab set:"
 msgstr "Επιλογή συνόλου καρτελών:"
 
@@ -5901,11 +5902,11 @@ msgstr "Επιλογή συνόλου καρτελών:"
 msgid "SelectSave"
 msgstr "Επιλέξτε Αποθήκευση"
 
-#: src/atbcmder/ui/main_window.py:4738
+#: src/atbcmder/ui/main_window.py:4750
 msgid "Selected"
 msgstr "Επιλεγμένο"
 
-#: src/atbcmder/ui/main_window.py:4611
+#: src/atbcmder/ui/main_window.py:4623
 msgid "Selected %d visible items"
 msgstr "Επιλέχθηκαν %d ορατά στοιχεία"
 
@@ -5913,11 +5914,11 @@ msgstr "Επιλέχθηκαν %d ορατά στοιχεία"
 msgid "Selected items"
 msgstr "Επιλεγμένα στοιχεία"
 
-#: src/atbcmder/ui/main_window.py:4614
+#: src/atbcmder/ui/main_window.py:4626
 msgid "Selection cleared"
 msgstr "Η επιλογή διαγράφηκε"
 
-#: src/atbcmder/ui/main_window.py:4620
+#: src/atbcmder/ui/main_window.py:4632
 msgid "Selection inverted"
 msgstr "Αντεστραμμένη επιλογή"
 
@@ -5925,11 +5926,11 @@ msgstr "Αντεστραμμένη επιλογή"
 msgid "Semantic Command Help"
 msgstr "Βοήθεια σημασιολογικής εντολής"
 
-#: src/atbcmder/ui/main_window.py:4593
+#: src/atbcmder/ui/main_window.py:4605
 msgid "Semantic Command History"
 msgstr "Ιστορία Σημασιολογικής Εντολής"
 
-#: src/atbcmder/ui/main_window.py:4361
+#: src/atbcmder/ui/main_window.py:4373
 #: src/atbcmder/ui/options/page_semantic_filter.py:184
 #: src/atbcmder/ui/options/page_semantic_filter.py:91
 #: src/atbcmder/ui/options/page_hotkeys.py:393
@@ -5937,24 +5938,24 @@ msgstr "Ιστορία Σημασιολογικής Εντολής"
 msgid "Semantic Filter"
 msgstr "Σημασιολογικό φίλτρο"
 
-#: src/atbcmder/ui/main_window.py:4706
+#: src/atbcmder/ui/main_window.py:4718
 msgid "Semantic Filter cancelled after navigation"
 msgstr "Το σημασιολογικό φίλτρο ακυρώθηκε μετά την πλοήγηση"
 
-#: src/atbcmder/ui/main_window.py:4485
+#: src/atbcmder/ui/main_window.py:4497
 msgid "Semantic Filter closed"
 msgstr "Το σημασιολογικό φίλτρο έκλεισε"
 
-#: src/atbcmder/ui/main_window.py:4350
+#: src/atbcmder/ui/main_window.py:4362
 msgid "Semantic Filter is disabled in Preferences"
 msgstr "Το σημασιολογικό φίλτρο είναι απενεργοποιημένο στις Προτιμήσεις"
 
-#: src/atbcmder/ui/main_window.py:4498
+#: src/atbcmder/ui/main_window.py:4510
 msgid "Semantic Filter only supports local macOS folders"
 msgstr "Το Semantic Filter υποστηρίζει μόνο τοπικούς φακέλους macOS"
 
-#: src/atbcmder/ui/main_window.py:4658
-#: src/atbcmder/ui/main_window.py:4766
+#: src/atbcmder/ui/main_window.py:4670
+#: src/atbcmder/ui/main_window.py:4778
 msgid "Semantic: %s"
 msgstr "Σημασιολογική: %s"
 
@@ -6042,7 +6043,7 @@ msgstr "Ορίστε τον κατάλογο στόχου ίσο με την π�
 msgid "Set UI Font"
 msgstr "Ορισμός γραμματοσειράς UI"
 
-#: src/atbcmder/ui/main_window.py:4403
+#: src/atbcmder/ui/main_window.py:4415
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr ""
 "Ορίστε ένα κλειδί API, μοντέλο και βασική διεύθυνση URL API στις"
@@ -6113,7 +6114,7 @@ msgstr "SetRelativePath"
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: src/atbcmder/ui/main_window.py:3969
+#: src/atbcmder/ui/main_window.py:3975
 msgid "Settings saved"
 msgstr "Οι ρυθμίσεις αποθηκεύτηκαν"
 
@@ -6557,13 +6558,13 @@ msgstr "ΕμφάνισηΚάθετων καρτελών"
 msgid "Single Page"
 msgstr "Ενιαία Σελίδα"
 
-#: src/atbcmder/ui/main_window.py:1641
+#: src/atbcmder/ui/main_window.py:1647
 #: src/atbcmder/core/fs_model.py:67
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Size"
 msgstr "Μέγεθος"
 
-#: src/atbcmder/ui/main_window.py:4671
+#: src/atbcmder/ui/main_window.py:4683
 msgid "Size range: %d to %d bytes"
 msgstr "Εύρος μεγεθών: %d έως %d byte"
 
@@ -6609,7 +6610,7 @@ msgstr "Ταξινόμηση Hotlist καταλόγου"
 msgid "Sort Folders First"
 msgstr "Ταξινόμηση φακέλων πρώτα"
 
-#: src/atbcmder/ui/main_window.py:1631
+#: src/atbcmder/ui/main_window.py:1637
 msgid "Sort by"
 msgstr "Ταξινόμηση κατά"
 
@@ -6715,7 +6716,7 @@ msgstr "Ταξινομημένο"
 msgid "Sorting"
 msgstr "Ταξινόμηση"
 
-#: src/atbcmder/ui/main_window.py:4641
+#: src/atbcmder/ui/main_window.py:4653
 msgid "Sorting applied"
 msgstr "Εφαρμόστηκε ταξινόμηση"
 
@@ -6776,12 +6777,12 @@ msgstr "SplitToFiles"
 msgid "Splitting file..."
 msgstr "Διαίρεση αρχείου..."
 
-#: src/atbcmder/ui/main_window.py:2281
-#: src/atbcmder/ui/main_window.py:2289
+#: src/atbcmder/ui/main_window.py:2287
+#: src/atbcmder/ui/main_window.py:2295
 msgid "Spotlight Search"
 msgstr "Αναζήτηση στο επίκεντρο"
 
-#: src/atbcmder/ui/main_window.py:2302
+#: src/atbcmder/ui/main_window.py:2308
 msgid "Spotlight Search – %d result(s)"
 msgstr "Αναζήτηση Spotlight – %d αποτέλεσμα(α)"
 
@@ -6793,7 +6794,7 @@ msgstr "Αναζήτηση στο επίκεντρο..."
 msgid "Spotlight search (seconds):"
 msgstr "Αναζήτηση στο επίκεντρο (δευτερόλεπτα):"
 
-#: src/atbcmder/ui/main_window.py:2277
+#: src/atbcmder/ui/main_window.py:2283
 msgid "Spotlight search is only available on macOS."
 msgstr "Η αναζήτηση Spotlight είναι διαθέσιμη μόνο στο macOS."
 
@@ -6830,7 +6831,7 @@ msgstr "Ξεκινήστε την Αναζήτηση"
 msgid "Start/shutdown"
 msgstr "Εκκίνηση/τερματισμός"
 
-#: src/atbcmder/ui/main_window.py:3776
+#: src/atbcmder/ui/main_window.py:3782
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -6906,7 +6907,7 @@ msgstr "Το αρχείο δημιουργήθηκε με επιτυχία: %s"
 #: src/atbcmder/ui/multi_rename.py:306
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] "Μετονομάστηκε με επιτυχία %d αρχείο."
+msgstr[0] ""
 msgstr[1] ""
 
 #: src/atbcmder/ui/split_link_dlg.py:68
@@ -6949,7 +6950,7 @@ msgstr "Μετάβαση σε άλλο πίνακα"
 msgid "Switch to Previous View Mode"
 msgstr "Μετάβαση στη Λειτουργία Προηγούμενης Προβολής"
 
-#: src/atbcmder/ui/main_window.py:2802
+#: src/atbcmder/ui/main_window.py:2808
 msgid "Symbolic Link"
 msgstr "Συμβολoδεσμός"
 
@@ -7033,8 +7034,8 @@ msgstr "Καρτέλα Εμφάνιση"
 msgid "Tab Behavior"
 msgstr "Καρτέλα Συμπεριφορά"
 
-#: src/atbcmder/ui/main_window.py:3718
-#: src/atbcmder/ui/main_window.py:3734
+#: src/atbcmder/ui/main_window.py:3724
+#: src/atbcmder/ui/main_window.py:3740
 msgid "Tab Files (*.json)"
 msgstr "Αρχεία καρτελών (*.json)"
 
@@ -7089,9 +7090,9 @@ msgstr "Τερματικό:"
 msgid "Test"
 msgstr "Δοκιμή"
 
-#: src/atbcmder/ui/main_window.py:3278
-#: src/atbcmder/ui/main_window.py:3285
-#: src/atbcmder/ui/main_window.py:3292
+#: src/atbcmder/ui/main_window.py:3284
+#: src/atbcmder/ui/main_window.py:3291
+#: src/atbcmder/ui/main_window.py:3298
 #: src/atbcmder/ui/options/page_hotkeys.py:91
 msgid "Test Archive"
 msgstr "Δοκιμή αρχείου"
@@ -7135,12 +7136,12 @@ msgstr "Το κείμενο '%s' δεν βρέθηκε."
 msgid "Text Files"
 msgstr "Αρχεία κειμένου"
 
-#: src/atbcmder/ui/main_window.py:2916
-#: src/atbcmder/ui/main_window.py:2924
+#: src/atbcmder/ui/main_window.py:2922
+#: src/atbcmder/ui/main_window.py:2930
 msgid "Text Files (*.txt)"
 msgstr "Αρχεία κειμένου (*.txt)"
 
-#: src/atbcmder/ui/main_window.py:3702
+#: src/atbcmder/ui/main_window.py:3708
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*)"
 
@@ -7152,7 +7153,7 @@ msgstr ""
 "Η συντόμευση '%s' είναι ήδη αντιστοιχισμένη στο '%s' σε αυτό το "
 "πλαίσιο.\nΘέλετε να την αντικαταστήσετε;"
 
-#: src/atbcmder/ui/main_window.py:2683
+#: src/atbcmder/ui/main_window.py:2689
 msgid ""
 "The volume does not have a Trash (recycle bin).\n\n\"%s\" will b"
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
@@ -7162,7 +7163,7 @@ msgstr ""
 "%s\" θα διαγραφεί οριστικά και δεν μπορεί να ανακτηθεί.\n\nΘέλετ"
 "ε να διαγράψετε οριστικά αυτό το στοιχείο;"
 
-#: src/atbcmder/ui/main_window.py:4967
+#: src/atbcmder/ui/main_window.py:4979
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
@@ -7332,7 +7333,7 @@ msgstr "Επεξήγηση εργαλείου:"
 msgid "Top"
 msgstr "Κορυφή"
 
-#: src/atbcmder/ui/main_window.py:4673
+#: src/atbcmder/ui/main_window.py:4685
 msgid "Total size: %d bytes"
 msgstr "Συνολικό μέγεθος: %d byte"
 
@@ -7352,7 +7353,7 @@ msgstr "Μετάφραση"
 msgid "Translate Application"
 msgstr "Εφαρμογή Μετάφρασης"
 
-#: src/atbcmder/ui/main_window.py:2680
+#: src/atbcmder/ui/main_window.py:2686
 msgid "Trash Unavailable"
 msgstr "Ο Κάδος δεν είναι διαθέσιμος"
 
@@ -7368,11 +7369,11 @@ msgstr "Προβολή δέντρου (Αντικατάσταση)"
 msgid "Tree View (Split)"
 msgstr "Προβολή δέντρου (Split)"
 
-#: src/atbcmder/ui/main_window.py:4037
+#: src/atbcmder/ui/main_window.py:4049
 msgid "Tree View Menu Colors"
 msgstr "Χρώματα Μενού Προβολής Δέντρου"
 
-#: src/atbcmder/ui/main_window.py:4034
+#: src/atbcmder/ui/main_window.py:4046
 msgid "Tree View Menus"
 msgstr "Μενού προβολής δέντρου"
 
@@ -7384,13 +7385,13 @@ msgstr "Λειτουργία προβολής δέντρου"
 msgid "Tree view"
 msgstr "Θέα δέντρου"
 
-#: src/atbcmder/ui/main_window.py:4037
+#: src/atbcmder/ui/main_window.py:4049
 msgid "Tree view menu color configuration is not yet available."
 msgstr ""
 "Η διαμόρφωση χρωμάτων μενού προβολής δέντρου δεν είναι ακόμα δια"
 "θέσιμη."
 
-#: src/atbcmder/ui/main_window.py:4034
+#: src/atbcmder/ui/main_window.py:4046
 msgid "Tree view menu configuration is not yet available."
 msgstr "Η διαμόρφωση μενού προβολής δέντρου δεν είναι ακόμα διαθέσιμη."
 
@@ -7402,7 +7403,7 @@ msgstr "Ανανέωση TreeList"
 msgid "Two drives view"
 msgstr "Άποψη δύο δίσκων"
 
-#: src/atbcmder/ui/main_window.py:3776
+#: src/atbcmder/ui/main_window.py:3782
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr "Τύπος"
@@ -7535,7 +7536,7 @@ msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα πρ�
 msgid "Username:"
 msgstr "Όνομα χρήστη:"
 
-#: src/atbcmder/ui/main_window.py:3895
+#: src/atbcmder/ui/main_window.py:3901
 msgid "VFS plugin installation is not yet implemented."
 msgstr "Η εγκατάσταση πρόσθετου VFS δεν έχει υλοποιηθεί ακόμα."
 
@@ -7664,7 +7665,7 @@ msgstr "Προβολέας"
 msgid "Viewer configuration"
 msgstr "Διαμόρφωση προβολής"
 
-#: src/atbcmder/ui/main_window.py:3773
+#: src/atbcmder/ui/main_window.py:3779
 msgid "Virtual Filesystems"
 msgstr "Εικονικά συστήματα αρχείων (VFS)"
 
@@ -7724,7 +7725,7 @@ msgstr "Χρόνος αναμονής πριν ανοίξει:"
 msgid "Wave"
 msgstr "Κύμα"
 
-#: src/atbcmder/ui/main_window.py:3781
+#: src/atbcmder/ui/main_window.py:3787
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
 
@@ -7794,11 +7795,11 @@ msgstr ""
 msgid "Where to add new entries:"
 msgstr "Πού μπορείτε να προσθέσετε νέες καταχωρήσεις:"
 
-#: src/atbcmder/ui/main_window.py:3964
+#: src/atbcmder/ui/main_window.py:3970
 msgid "Window position saved"
 msgstr "Η θέση του παραθύρου αποθηκεύτηκε"
 
-#: src/atbcmder/ui/main_window.py:2885
+#: src/atbcmder/ui/main_window.py:2891
 msgid "Wipe Progress"
 msgstr "Σκουπίστε την πρόοδο"
 
@@ -7831,8 +7832,8 @@ msgstr "Εγγραφή"
 msgid "Write String to File"
 msgstr "Γράψτε τη συμβολοσειρά σε αρχείο"
 
-#: src/atbcmder/ui/main_window.py:3975
-#: src/atbcmder/ui/main_window.py:3990
+#: src/atbcmder/ui/main_window.py:3981
+#: src/atbcmder/ui/main_window.py:3996
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr "Αρχεία XML (*.xml);;Όλα τα αρχεία (*)"
 
@@ -7911,7 +7912,7 @@ msgstr "π.χ. *.txt; *.py (διαχωρίζεται το ερωτηματικό
 #: src/atbcmder/ui/search_dlg.py:289
 msgid "file"
 msgid_plural "files"
-msgstr[0] "αρχείο"
+msgstr[0] "Αρχείο"
 msgstr[1] ""
 
 #: src/atbcmder/ui/options/page_packer.py:103
@@ -7925,10 +7926,10 @@ msgstr "όνομα κεντρικού υπολογιστή ή IP"
 #: src/atbcmder/ui/sync_dirs_dlg.py:236
 msgid "item"
 msgid_plural "items"
-msgstr[0] "αντικείμενο"
+msgstr[0] "Αντικείμενο"
 msgstr[1] ""
 
-#: src/atbcmder/ui/main_window.py:4774
+#: src/atbcmder/ui/main_window.py:4786
 msgid "local rules"
 msgstr "τοπικούς κανόνες"
 
@@ -7958,7 +7959,7 @@ msgstr "Διαδρομή xz:"
 msgid "zip path:"
 msgstr "διαδρομή zip:"
 
-#: src/atbcmder/ui/main_window.py:2299
+#: src/atbcmder/ui/main_window.py:2305
 msgid "… and %d more"
 msgstr "… και %d ακόμη"
 
@@ -7983,7 +7984,7 @@ msgstr "➕ Νέο"
 msgid "⧉ Duplicate"
 msgstr "⧉ Διπλότυπο"
 
-#: src/atbcmder/ui/main_window.py:2211
+#: src/atbcmder/ui/main_window.py:2217
 msgid "🎵 Audio Playing"
 msgstr "🎵 Αναπαραγωγή ήχου"
 
@@ -8003,4 +8004,78 @@ msgstr "🔗 Σύνδεση"
 #: src/atbcmder/ui/connection_manager_dialog.py:281
 msgid "🗑 Delete"
 msgstr "🗑 Διαγραφή"
+
+#: src/atbcmder/ui/permission_onboarding.py:40
+msgid ""
+"ATBCmder requires your permission to access the following locati"
+"on:\n\n%s\n\nPlease choose an authorization option below to gran"
+"t access."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:53
+msgid ""
+"macOS protects some user data separately from normal filesystem "
+"permissions.\n\nYou can open System Settings below and manually "
+"allow ATBCmder to access protected data."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:64
+#: src/atbcmder/ui/permission_onboarding.py:172
+msgid "Grant Access to Root Directory (/)"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:71
+msgid "Open Full Disk Access Settings…"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:74
+msgid ""
+"Opens macOS System Settings → Privacy & Security → Full Disk Acc"
+"ess.\nmacOS requires this permission to be enabled manually."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:96
+#: src/atbcmder/ui/permission_onboarding.py:206
+msgid "Grant Access to Folder (%s)"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:104
+msgid ""
+"<i>Root directory access is required by the App Sandbox. Full Di"
+"sk Access is a separate macOS permission for protected user data"
+".</i>"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:109
+msgid ""
+"<i>macOS does not provide an API for granting Full Disk Access. "
+"It must be enabled manually in System Settings.</i>"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:135
+msgid "Root Directory Access Granted"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:138
+msgid "External Disks Access Granted ✓"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:141
+msgid "Folder Access Granted ✓"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:153
+msgid "Unable to Open System Settings"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:155
+msgid ""
+"Open System Settings → Privacy & Security → Full Disk Access, th"
+"en enable ATBCmder manually."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:163
+#: src/atbcmder/ui/permission_onboarding.py:193
+msgid "Opening file picker…"
+msgstr ""
 

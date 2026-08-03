@@ -24,6 +24,7 @@ from .universal_viewer.media_panel import MediaPanel
 from .universal_viewer.pdf_panel import PdfPanel
 from .universal_viewer.data_panel import DataPanel
 from .universal_viewer.document_panel import DocumentPanel
+from .universal_viewer.image_panel import ImagePanel
 from .image_viewer import is_image_file
 
 
@@ -250,6 +251,12 @@ class QuickViewPropertiesWidget(QWidget):
             size /= 1024.0
         return f"{size:.1f} PB"
 
+    def cleanup(self) -> None:
+        if self._hash_worker and self._hash_worker.isRunning():
+            self._hash_worker.terminate()
+            self._hash_worker.wait()
+            self._hash_worker = None
+
     def retranslate_ui(self) -> None:
         self.meta_group.setTitle(tr("Metadata"))
         self.lbl_full_path_title.setText(tr("Full Path:"))
@@ -332,10 +339,8 @@ class QuickViewContainer(QWidget):
                 pass
         if ext in DataPanel.SUPPORTED_EXTENSIONS:
             return DataPanel(self)
-        if is_image_file(filepath):
-            from .image_viewer import ImageViewerDialog
-            # Return custom widget or TextPanel fallback for text-decodable files
-            return TextPanel(self)
+        if ext in ImagePanel.SUPPORTED_EXTENSIONS or is_image_file(filepath):
+            return ImagePanel(self)
         
         # Check if plain text
         try:
@@ -352,6 +357,7 @@ class QuickViewContainer(QWidget):
         self.current_filepath = ""
 
     def cleanup(self) -> None:
+        self.properties_widget.cleanup()
         if self._current_viewer_panel is not None:
             if hasattr(self._current_viewer_panel, "cleanup"):
                 self._current_viewer_panel.cleanup()

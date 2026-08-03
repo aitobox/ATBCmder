@@ -1,6 +1,6 @@
 from __future__ import annotations
 import os
-from PySide6.QtCore import QUrl, Qt
+from PySide6.QtCore import QUrl, Qt, QEvent
 from PySide6.QtGui import QPixmap, QImage, QFont
 from PySide6.QtWidgets import QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QSlider, QStyle, QWidget, QStackedWidget
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
@@ -270,23 +270,45 @@ class MediaPanel(BaseViewerPanel):
         else:
             self.play_btn.setText(tr("Play"))
 
+    def showEvent(self, event):
+        super().showEvent(event)
+        win = self.window()
+        if win and not getattr(self, "_installed_event_filter", False):
+            win.installEventFilter(self)
+            self._installed_event_filter = True
+
+    def eventFilter(self, watched, event):
+        if event.type() == QEvent.Type.WindowStateChange:
+            win = self.window()
+            if win:
+                if win.isFullScreen():
+                    self.controls_widget.hide()
+                else:
+                    self.controls_widget.show()
+        return super().eventFilter(watched, event)
+
     def toggle_fullscreen(self):
         window = self.window()
+        if not window:
+            return
         if window.isFullScreen():
             window.showNormal()
             self.controls_widget.show()
-            if hasattr(window, 'layout'):
-                window.layout.setContentsMargins(11, 11, 11, 11)
             window.raise_()
             window.activateWindow()
         else:
             window.showFullScreen()
             self.controls_widget.hide()
-            if hasattr(window, 'layout'):
-                window.layout.setContentsMargins(0, 0, 0, 0)
             self.video_widget.setFocus()
 
     def cleanup(self) -> None:
+        win = self.window()
+        if win and getattr(self, "_installed_event_filter", False):
+            try:
+                win.removeEventFilter(self)
+            except Exception:
+                pass
+            self._installed_event_filter = False
         self.player.stop()
         self.player.setVideoOutput(None)
         self.player.setAudioOutput(None)

@@ -17,7 +17,7 @@ msgstr " ms"
 msgid "%d differences"
 msgstr "%d különbség"
 
-#: src/atbcmder/ui/main_window.py:4675
+#: src/atbcmder/ui/main_window.py:4687
 msgid "%d items"
 msgstr "%d elem"
 
@@ -34,7 +34,7 @@ msgstr "%d/%d fájl kész (%s/%s)"
 msgid "%d of %d files completed."
 msgstr "%d/%d fájl kész."
 
-#: src/atbcmder/ui/main_window.py:4775
+#: src/atbcmder/ui/main_window.py:4787
 msgid "%d results via %s"
 msgstr "%d találat %s alapján"
 
@@ -42,15 +42,15 @@ msgstr "%d találat %s alapján"
 msgid "%s $"
 msgstr "%s $"
 
-#: src/atbcmder/ui/main_window.py:4742
+#: src/atbcmder/ui/main_window.py:4754
 msgid "%s %d matching items"
 msgstr "%s %d egyező elem"
 
-#: src/atbcmder/ui/main_window.py:2599
+#: src/atbcmder/ui/main_window.py:2605
 msgid "%s Progress"
 msgstr "%s Folyamat"
 
-#: src/atbcmder/ui/main_window.py:1412
+#: src/atbcmder/ui/main_window.py:1418
 msgid "&About"
 msgstr "&Névjegy"
 
@@ -58,7 +58,7 @@ msgstr "&Névjegy"
 msgid "&Close Tab"
 msgstr "Lap &bezárása"
 
-#: src/atbcmder/ui/main_window.py:1390
+#: src/atbcmder/ui/main_window.py:1396
 msgid "&Contents"
 msgstr "&Tartalom"
 
@@ -79,7 +79,7 @@ msgstr "Fájlok kibontása..."
 msgid "&Flat view"
 msgstr "Lapos nézet"
 
-#: src/atbcmder/ui/main_window.py:1389
+#: src/atbcmder/ui/main_window.py:1395
 msgid "&Help"
 msgstr "Súgó"
 
@@ -91,7 +91,7 @@ msgstr "&Vízszintes panel mód"
 msgid "&Import Configuration..."
 msgstr "Konfiguráció importálása(&I)..."
 
-#: src/atbcmder/ui/main_window.py:1400
+#: src/atbcmder/ui/main_window.py:1406
 msgid "&Keyboard"
 msgstr "&Billentyűzet"
 
@@ -155,7 +155,7 @@ msgstr "Bélyegkép nézet (&T)"
 msgid "&Verify Checksum..."
 msgstr "Ellenőrzőösszeg &ellenőrzése..."
 
-#: src/atbcmder/ui/main_window.py:1405
+#: src/atbcmder/ui/main_window.py:1411
 msgid "&Visit ATBCmder Website"
 msgstr "Látogassa meg az ATBCmder weboldalát(&V)"
 
@@ -163,7 +163,7 @@ msgstr "Látogassa meg az ATBCmder weboldalát(&V)"
 msgid "(No history yet)"
 msgstr "(Nincs még előzmény)"
 
-#: src/atbcmder/ui/main_window.py:3870
+#: src/atbcmder/ui/main_window.py:3876
 msgid "(No saved connections)"
 msgstr "(Nincs mentett kapcsolat)"
 
@@ -243,11 +243,11 @@ msgstr "A „%s” nevű kapcsolat már létezik.\nHasználjon másik címkét."
 msgid "A dual-pane file manager for macOS."
 msgstr "Kétpaneles fájlkezelő macOS-hez."
 
-#: src/atbcmder/ui/main_window.py:4774
+#: src/atbcmder/ui/main_window.py:4786
 msgid "AI"
 msgstr "AI"
 
-#: src/atbcmder/ui/main_window.py:4397
+#: src/atbcmder/ui/main_window.py:4409
 #: src/atbcmder/ui/options/page_semantic_filter.py:191
 msgid "AI Provider"
 msgstr "AI szolgáltató"
@@ -337,12 +337,12 @@ msgstr "Tabulátor aktiválása index szerint 9"
 msgid "Activate panel on tab click"
 msgstr "A panel aktiválása a fülre kattintva"
 
-#: src/atbcmder/ui/main_window.py:3428
-#: src/atbcmder/ui/main_window.py:3431
+#: src/atbcmder/ui/main_window.py:3434
+#: src/atbcmder/ui/main_window.py:3437
 msgid "Active Searches"
 msgstr "Aktív keresések"
 
-#: src/atbcmder/ui/main_window.py:3431
+#: src/atbcmder/ui/main_window.py:3437
 msgid "Active search dialogs:\n\n"
 msgstr "Aktív keresési párbeszédpanelek:\n\n"
 
@@ -378,7 +378,7 @@ msgstr "Adjon hozzá elérési utat és fájlnevet a parancssorhoz"
 msgid "Add Path to Command Line"
 msgstr "Adja hozzá az elérési utat a parancssorhoz"
 
-#: src/atbcmder/ui/main_window.py:3895
+#: src/atbcmder/ui/main_window.py:3901
 msgid "Add Plugin"
 msgstr "Bővítmény hozzáadása"
 
@@ -426,7 +426,7 @@ msgstr "Speciális szűrők"
 msgid "All Files (*)"
 msgstr "Minden fájl (*)"
 
-#: src/atbcmder/ui/main_window.py:3439
+#: src/atbcmder/ui/main_window.py:3445
 msgid "All search dialogs closed"
 msgstr "Minden keresési párbeszédpanel bezárva"
 
@@ -476,11 +476,11 @@ msgstr "Archívum formátum:"
 msgid "Archive Parameters"
 msgstr "Archívum paraméterei"
 
-#: src/atbcmder/ui/main_window.py:3285
+#: src/atbcmder/ui/main_window.py:3291
 msgid "Archive test FAILED for:\n%s"
 msgstr "Archívum teszt SIKERTELEN:\n%s"
 
-#: src/atbcmder/ui/main_window.py:3278
+#: src/atbcmder/ui/main_window.py:3284
 msgid "Archive test passed for:\n%s"
 msgstr "Archívum teszt SIKERES:\n%s"
 
@@ -501,7 +501,7 @@ msgstr ""
 "Archívumok (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz"
 " *.txz *.7z)"
 
-#: src/atbcmder/ui/main_window.py:2878
+#: src/atbcmder/ui/main_window.py:2884
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
@@ -509,7 +509,7 @@ msgstr ""
 "Biztosan VÉGLEGESEN MEGSEMMISÍTI (biztonságos törlés) a(z) %d el"
 "emet? Az adatok nem állíthatók vissza."
 
-#: src/atbcmder/ui/main_window.py:2624
+#: src/atbcmder/ui/main_window.py:2630
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Biztosan törölni szeretné a(z) %d elemet?"
 
@@ -546,7 +546,7 @@ msgstr "Kérdez"
 msgid "Asymmetric (Delete target if missing in source)"
 msgstr "Aszimmetrikus (Cél törlése, ha hiányzik a forrásból)"
 
-#: src/atbcmder/ui/main_window.py:1649
+#: src/atbcmder/ui/main_window.py:1655
 msgid "Attributes"
 msgstr "Attribútumok"
 
@@ -597,7 +597,7 @@ msgstr "Átlagos mód"
 msgid "Average mode padding factor:"
 msgstr "Átlagos mód kitöltési tényező:"
 
-#: src/atbcmder/ui/main_window.py:4668
+#: src/atbcmder/ui/main_window.py:4680
 msgid "Average size: %d bytes"
 msgstr "Átlagos méret: %d bájt"
 
@@ -606,7 +606,7 @@ msgstr "Átlagos méret: %d bájt"
 msgid "Background"
 msgstr "Háttér"
 
-#: src/atbcmder/ui/main_window.py:1383
+#: src/atbcmder/ui/main_window.py:1389
 msgid "Background &Operations..."
 msgstr "Háttérműveletek(&O)..."
 
@@ -627,7 +627,7 @@ msgstr "Biztonsági mentés fájlok"
 msgid "BackupRestore"
 msgstr "BackupRestore"
 
-#: src/atbcmder/ui/main_window.py:3746
+#: src/atbcmder/ui/main_window.py:3752
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Eszköztár fájlok (*.bar);;Minden fájl (*)"
 
@@ -682,7 +682,7 @@ msgstr "Hálózati megosztások böngészése"
 msgid "Buffer size (bytes):"
 msgstr "Puffer mérete (bájt):"
 
-#: src/atbcmder/ui/main_window.py:4520
+#: src/atbcmder/ui/main_window.py:4532
 msgid "Building Flat View..."
 msgstr "Sík nézet felépítése..."
 
@@ -735,12 +735,12 @@ msgstr "Számítsa ki a helyet"
 msgid "Calculate statistics"
 msgstr "Statisztikák számítása"
 
-#: src/atbcmder/ui/main_window.py:3204
+#: src/atbcmder/ui/main_window.py:3210
 msgid "Calculation cancelled"
 msgstr "Számítás megszakítva"
 
-#: src/atbcmder/ui/main_window.py:2689
-#: src/atbcmder/ui/main_window.py:4407
+#: src/atbcmder/ui/main_window.py:2695
+#: src/atbcmder/ui/main_window.py:4419
 #: src/atbcmder/ui/archive_dlg.py:402
 #: src/atbcmder/ui/copy_dialog.py:122
 #: src/atbcmder/ui/copy_dialog.py:373
@@ -808,7 +808,7 @@ msgstr "Kép nem tölthető be:\n%s"
 msgid "Cannot preview: %s"
 msgstr "Nem lehet előnézetet készíteni: %s"
 
-#: src/atbcmder/ui/main_window.py:3292
+#: src/atbcmder/ui/main_window.py:3298
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Archívum nem tesztelhető:\n%s\n\n%s"
 
@@ -884,7 +884,7 @@ msgstr "ChangePanelRoot"
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "A változások azonnal hatályba lépnek. Itt bármikor visszaválthat."
 
-#: src/atbcmder/ui/main_window.py:1395
+#: src/atbcmder/ui/main_window.py:1401
 #: src/atbcmder/ui/options/page_hotkeys.py:121
 msgid "Check for New Version"
 msgstr "Ellenőrizze az új verziót"
@@ -1094,7 +1094,7 @@ msgstr "Parancs"
 msgid "Command Line in Current Path"
 msgstr "Parancssor az aktuális útvonalban"
 
-#: src/atbcmder/ui/main_window.py:3647
+#: src/atbcmder/ui/main_window.py:3653
 msgid "Command Parameters (Debug)"
 msgstr "Parancs paraméterek (Hibakeresés)"
 
@@ -1115,7 +1115,7 @@ msgstr "Parancs:"
 msgid "Commands"
 msgstr "Parancsok"
 
-#: src/atbcmder/ui/main_window.py:3077
+#: src/atbcmder/ui/main_window.py:3083
 msgid "Comment for %s:"
 msgstr "Megjegyzés ehhez: %s:"
 
@@ -1124,7 +1124,7 @@ msgstr "Megjegyzés ehhez: %s:"
 msgid "Compare"
 msgstr "Összehasonlítás"
 
-#: src/atbcmder/ui/main_window.py:3317
+#: src/atbcmder/ui/main_window.py:3323
 #: src/atbcmder/ui/options/page_hotkeys.py:29
 msgid "Compare Contents"
 msgstr "Tartalom összehasonlítása"
@@ -1219,11 +1219,11 @@ msgstr "Beállítások"
 msgid "Configuration / options"
 msgstr "Beállítások / opciók"
 
-#: src/atbcmder/ui/main_window.py:3984
+#: src/atbcmder/ui/main_window.py:3990
 msgid "Configuration exported to {0}"
 msgstr "Konfiguráció exportálva ide: {0}"
 
-#: src/atbcmder/ui/main_window.py:4014
+#: src/atbcmder/ui/main_window.py:4020
 msgid "Configuration imported from {0}"
 msgstr "Konfiguráció importálva innen: {0}"
 
@@ -1266,7 +1266,7 @@ msgstr "Egyéni oszlopok konfigurálása"
 msgid "Configure Directory Hotlist"
 msgstr "Címtár Hotlist konfigurálása"
 
-#: src/atbcmder/ui/main_window.py:3404
+#: src/atbcmder/ui/main_window.py:3410
 msgid "Configure Directory Hotlist..."
 msgstr "Könyvtár gyorslista beállítása..."
 
@@ -1379,7 +1379,7 @@ msgstr "Nézetbeállítások konfigurálása"
 msgid "Configure Viewer"
 msgstr "A Viewer konfigurálása"
 
-#: src/atbcmder/ui/main_window.py:4399
+#: src/atbcmder/ui/main_window.py:4411
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr ""
 "A szemantikus szűrő használata előtt állítson be egy AI-szolgált"
@@ -1394,12 +1394,12 @@ msgstr "Beállítás..."
 msgid "Confirm"
 msgstr "Erősítse meg"
 
-#: src/atbcmder/ui/main_window.py:2623
+#: src/atbcmder/ui/main_window.py:2629
 #: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
 msgstr "Erősítse meg a Törlést"
 
-#: src/atbcmder/ui/main_window.py:4964
+#: src/atbcmder/ui/main_window.py:4976
 msgid "Confirm Exit"
 msgstr "Kilépés megerősítése"
 
@@ -1412,7 +1412,7 @@ msgstr "Erősítse meg a fájl felülírását"
 msgid "Confirm Synchronization"
 msgstr "Szinkronizálás megerősítése"
 
-#: src/atbcmder/ui/main_window.py:2877
+#: src/atbcmder/ui/main_window.py:2883
 msgid "Confirm Wipe"
 msgstr "Megsemmisítés megerősítése"
 
@@ -1511,16 +1511,16 @@ msgid "Convert Case:"
 msgstr "Kis-/nagybetű konvertálás:"
 
 #: src/atbcmder/ui/main_window.py:806
-#: src/atbcmder/ui/main_window.py:1577
-#: src/atbcmder/ui/main_window.py:2411
-#: src/atbcmder/ui/main_window.py:2450
-#: src/atbcmder/ui/main_window.py:2590
+#: src/atbcmder/ui/main_window.py:1583
+#: src/atbcmder/ui/main_window.py:2417
+#: src/atbcmder/ui/main_window.py:2456
+#: src/atbcmder/ui/main_window.py:2596
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:358
 msgid "Copy"
 msgstr "Másolás"
 
-#: src/atbcmder/ui/main_window.py:1599
+#: src/atbcmder/ui/main_window.py:1605
 msgid "Copy (to clipboard)"
 msgstr "Másolás (vágólapra)"
 
@@ -1572,8 +1572,8 @@ msgstr "Nevek másolása"
 msgid "Copy Names to Clipboard"
 msgstr "Másolja a neveket a vágólapra"
 
-#: src/atbcmder/ui/main_window.py:3033
-#: src/atbcmder/ui/main_window.py:3040
+#: src/atbcmder/ui/main_window.py:3039
+#: src/atbcmder/ui/main_window.py:3046
 msgid "Copy Progress"
 msgstr "Másolás folyamata"
 
@@ -1743,7 +1743,7 @@ msgstr "CopyToClipboard"
 msgid "Correct links"
 msgstr "Linkek javítása"
 
-#: src/atbcmder/ui/main_window.py:2825
+#: src/atbcmder/ui/main_window.py:2831
 msgid "Could not create link for %s:\n%s"
 msgstr "Nem sikerült létrehozni a linket a(z) %s számára:\n%s"
 
@@ -1778,7 +1778,7 @@ msgid "Create &Hard Link..."
 msgstr "&Hardlink létrehozása..."
 
 #: src/atbcmder/ui/main_window.py:816
-#: src/atbcmder/ui/main_window.py:2706
+#: src/atbcmder/ui/main_window.py:2712
 #: src/atbcmder/ui/options/page_hotkeys.py:283
 msgid "Create Directory"
 msgstr "Könyvtár létrehozása"
@@ -1854,7 +1854,7 @@ msgstr "Egyéni méret:"
 msgid "Custom columns configuration"
 msgstr "Egyéni oszlopok beállítása"
 
-#: src/atbcmder/ui/main_window.py:1594
+#: src/atbcmder/ui/main_window.py:1600
 msgid "Cut"
 msgstr "Kivágás"
 
@@ -1890,7 +1890,7 @@ msgstr "DSX plugin opciók"
 msgid "Dark"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1645
+#: src/atbcmder/ui/main_window.py:1651
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
 msgstr "Dátum"
@@ -1929,8 +1929,8 @@ msgid "Default format:"
 msgstr "Alapértelmezett formátum:"
 
 #: src/atbcmder/ui/main_window.py:821
-#: src/atbcmder/ui/main_window.py:1587
-#: src/atbcmder/ui/main_window.py:2688
+#: src/atbcmder/ui/main_window.py:1593
+#: src/atbcmder/ui/main_window.py:2694
 #: src/atbcmder/ui/network_sidebar.py:73
 #: src/atbcmder/ui/options/page_log.py:163
 msgid "Delete"
@@ -1948,7 +1948,7 @@ msgstr "Fájlok törlése"
 msgid "Delete Full Files List"
 msgstr "A teljes fájllista törlése"
 
-#: src/atbcmder/ui/main_window.py:2633
+#: src/atbcmder/ui/main_window.py:2639
 msgid "Delete Progress"
 msgstr "Folyamat törlése"
 
@@ -1985,11 +1985,11 @@ msgstr "DeleteFullFilesList"
 msgid "DeleteSelectedFilesList"
 msgstr "DeleteSelectedFilesList"
 
-#: src/atbcmder/ui/main_window.py:4357
+#: src/atbcmder/ui/main_window.py:4369
 msgid "Describe files to find..."
 msgstr "Írja le a keresendő fájlokat..."
 
-#: src/atbcmder/ui/main_window.py:3776
+#: src/atbcmder/ui/main_window.py:3782
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:598
 msgid "Description"
@@ -2018,7 +2018,7 @@ msgstr "Törölje az Összes jelenlegi névvel jelölőnégyzetet"
 msgid "Deselect Everything"
 msgstr "Törölje a Minden kijelölését"
 
-#: src/atbcmder/ui/main_window.py:4212
+#: src/atbcmder/ui/main_window.py:4224
 msgid "Deselect Group"
 msgstr "Csoport kijelölésének megszüntetése"
 
@@ -2043,7 +2043,7 @@ msgstr "Törölje a Minta kijelölését"
 msgid "Deselect all"
 msgstr "Összes kijelölés megszüntetése"
 
-#: src/atbcmder/ui/main_window.py:4738
+#: src/atbcmder/ui/main_window.py:4750
 msgid "Deselected"
 msgstr "Kijelölés megszüntetve"
 
@@ -2205,7 +2205,7 @@ msgstr "DiskOperation"
 msgid "Do Any Cm Command"
 msgstr "Adjon ki bármilyen Cm parancsot"
 
-#: src/atbcmder/ui/main_window.py:3684
+#: src/atbcmder/ui/main_window.py:3690
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Biztosan törölni szeretné a naplófájlt (%s)?"
 
@@ -2279,7 +2279,7 @@ msgstr "Szerkesztés - %s"
 msgid "Edit - %s*"
 msgstr "Szerkesztés - %s*"
 
-#: src/atbcmder/ui/main_window.py:3077
+#: src/atbcmder/ui/main_window.py:3083
 #: src/atbcmder/ui/options/page_hotkeys.py:37
 msgid "Edit Comment"
 msgstr "Megjegyzés szerkesztése"
@@ -2434,38 +2434,38 @@ msgstr "Archívum fejléc titkosítása"
 msgid "Ending (last character before a typed dot . must match)"
 msgstr "Végződés (a beírt pont előtti utolsó karakternek egyeznie kell)"
 
-#: src/atbcmder/ui/main_window.py:2281
+#: src/atbcmder/ui/main_window.py:2287
 msgid "Enter Spotlight query:"
 msgstr "Adja meg a Spotlight lekérdezést:"
 
-#: src/atbcmder/ui/main_window.py:3049
+#: src/atbcmder/ui/main_window.py:3055
 msgid "Enter filename:"
 msgstr "Adja meg a fájlnevet:"
 
-#: src/atbcmder/ui/main_window.py:2706
+#: src/atbcmder/ui/main_window.py:2712
 msgid "Enter folder name:"
 msgstr "Adja meg a mappa nevét:"
 
-#: src/atbcmder/ui/main_window.py:3451
+#: src/atbcmder/ui/main_window.py:3457
 msgid "Enter name for tab set:"
 msgstr "Fülkészlet neve:"
 
-#: src/atbcmder/ui/main_window.py:2320
+#: src/atbcmder/ui/main_window.py:2326
 msgid "Enter name of new file:"
 msgstr "Adja meg az új fájl nevét:"
 
-#: src/atbcmder/ui/main_window.py:2082
+#: src/atbcmder/ui/main_window.py:2088
 msgid "Enter new tab name:"
 msgstr "Adja meg az új fül nevét:"
 
 #: src/atbcmder/ui/main_window.py:243
-#: src/atbcmder/ui/main_window.py:4473
-#: src/atbcmder/ui/main_window.py:4687
+#: src/atbcmder/ui/main_window.py:4485
+#: src/atbcmder/ui/main_window.py:4699
 msgid "Enter shell command here..."
 msgstr "Adja meg a shell parancsot itt..."
 
-#: src/atbcmder/ui/main_window.py:4207
-#: src/atbcmder/ui/main_window.py:4212
+#: src/atbcmder/ui/main_window.py:4219
+#: src/atbcmder/ui/main_window.py:4224
 msgid "Enter wildcard pattern (e.g. *.txt):"
 msgstr "Adja meg a helyettesítő mintát (pl. *.txt):"
 
@@ -2473,9 +2473,9 @@ msgstr "Adja meg a helyettesítő mintát (pl. *.txt):"
 msgid "Equal"
 msgstr "Egyenlő"
 
-#: src/atbcmder/ui/main_window.py:1479
-#: src/atbcmder/ui/main_window.py:2711
-#: src/atbcmder/ui/main_window.py:2736
+#: src/atbcmder/ui/main_window.py:1485
+#: src/atbcmder/ui/main_window.py:2717
+#: src/atbcmder/ui/main_window.py:2742
 #: src/atbcmder/ui/viewer.py:96
 #: src/atbcmder/ui/editor.py:82
 #: src/atbcmder/ui/editor.py:95
@@ -2492,7 +2492,7 @@ msgstr "Hiba"
 msgid "Error Applying Permissions"
 msgstr "Hiba a jogosultságok alkalmazásakor"
 
-#: src/atbcmder/ui/main_window.py:2825
+#: src/atbcmder/ui/main_window.py:2831
 msgid "Error Creating %s"
 msgstr "Hiba a(z) %s létrehozásakor"
 
@@ -2500,7 +2500,7 @@ msgstr "Hiba a(z) %s létrehozásakor"
 msgid "Error Reading File"
 msgstr "Hiba a fájl olvasásakor"
 
-#: src/atbcmder/ui/main_window.py:4868
+#: src/atbcmder/ui/main_window.py:4880
 msgid "Error Running Command"
 msgstr "Hiba a parancs futtatásakor"
 
@@ -2559,7 +2559,7 @@ msgstr "A shell parancs végrehajtása"
 msgid "ExecuteDOSCommand"
 msgstr "Végezze el a DOSParancsot"
 
-#: src/atbcmder/ui/main_window.py:4594
+#: src/atbcmder/ui/main_window.py:4606
 msgid "Executed"
 msgstr "Végrehajtva"
 
@@ -2603,8 +2603,8 @@ msgstr "Bontsa ki a Címke elemet"
 msgid "ExpandAll"
 msgstr "Expand All"
 
-#: src/atbcmder/ui/main_window.py:3974
-#: src/atbcmder/ui/main_window.py:3981
+#: src/atbcmder/ui/main_window.py:3980
+#: src/atbcmder/ui/main_window.py:3987
 #: src/atbcmder/ui/options/page_hotkeys.py:194
 msgid "Export Configuration"
 msgstr "Konfiguráció exportálása"
@@ -2617,7 +2617,7 @@ msgstr "Konfiguráció exportálása fájlba"
 msgid "Ext"
 msgstr "Kit"
 
-#: src/atbcmder/ui/main_window.py:1637
+#: src/atbcmder/ui/main_window.py:1643
 msgid "Extension"
 msgstr "Kiterjesztés"
 
@@ -2664,7 +2664,7 @@ msgstr "Fájlok kibontása az archívumból"
 msgid "Extract files from archive"
 msgstr "Fájlok kibontása az archívumból"
 
-#: src/atbcmder/ui/main_window.py:1566
+#: src/atbcmder/ui/main_window.py:1572
 msgid "Extract here..."
 msgstr "Kibontás ide..."
 
@@ -2689,35 +2689,35 @@ msgstr "Kibontás sikeresen befejeződött."
 msgid "F&avorites"
 msgstr "Ked&vencek"
 
-#: src/atbcmder/ui/main_window.py:1691
+#: src/atbcmder/ui/main_window.py:1697
 msgid "F10 Exit"
 msgstr "F10 Kilépés"
 
-#: src/atbcmder/ui/main_window.py:1684
+#: src/atbcmder/ui/main_window.py:1690
 msgid "F3 View"
 msgstr "F3 nézet"
 
-#: src/atbcmder/ui/main_window.py:1685
+#: src/atbcmder/ui/main_window.py:1691
 msgid "F4 Edit"
 msgstr "F4 Szerkesztés"
 
-#: src/atbcmder/ui/main_window.py:1686
+#: src/atbcmder/ui/main_window.py:1692
 msgid "F5 Copy"
 msgstr "F5 Másolás"
 
-#: src/atbcmder/ui/main_window.py:1687
+#: src/atbcmder/ui/main_window.py:1693
 msgid "F6 Move"
 msgstr "F6 Mozgás"
 
-#: src/atbcmder/ui/main_window.py:1688
+#: src/atbcmder/ui/main_window.py:1694
 msgid "F7 Mkdir"
 msgstr "F7 Mkdir"
 
-#: src/atbcmder/ui/main_window.py:1689
+#: src/atbcmder/ui/main_window.py:1695
 msgid "F8 Delete"
 msgstr "F8 Törlés"
 
-#: src/atbcmder/ui/main_window.py:1690
+#: src/atbcmder/ui/main_window.py:1696
 msgid "F9 Refresh"
 msgstr "F9 Frissítés"
 
@@ -2727,11 +2727,11 @@ msgstr "F9 Frissítés"
 msgid "Failed"
 msgstr "Sikertelen"
 
-#: src/atbcmder/ui/main_window.py:3982
+#: src/atbcmder/ui/main_window.py:3988
 msgid "Failed to export configuration: {0}"
 msgstr "Nem sikerült exportálni a konfigurációt: {0}"
 
-#: src/atbcmder/ui/main_window.py:4005
+#: src/atbcmder/ui/main_window.py:4011
 msgid "Failed to import configuration: {0}"
 msgstr "Nem sikerült importálni a konfigurációt: {0}"
 
@@ -2744,7 +2744,7 @@ msgstr "Sikertelen: %s"
 msgid "Fast"
 msgstr "Gyors"
 
-#: src/atbcmder/ui/main_window.py:3472
+#: src/atbcmder/ui/main_window.py:3478
 #: src/atbcmder/ui/options/page_favorite_tabs.py:16
 msgid "Favorite Tabs"
 msgstr "Kedvenc lapok"
@@ -2754,11 +2754,11 @@ msgid "Favorites configuration"
 msgstr "Kedvencek konfigurációja"
 
 #: src/atbcmder/ui/main_window.py:794
-#: src/atbcmder/ui/main_window.py:1669
+#: src/atbcmder/ui/main_window.py:1675
 msgid "File"
 msgstr "Fájl"
 
-#: src/atbcmder/ui/main_window.py:3318
+#: src/atbcmder/ui/main_window.py:3324
 msgid "File '%s' not found in opposite panel."
 msgstr "A(z) '%s' fájl nem található a szemközti panelen."
 
@@ -2886,11 +2886,11 @@ msgstr "A fájlok megegyeznek"
 msgid "Files first"
 msgstr "Először a fájlok"
 
-#: src/atbcmder/ui/main_window.py:2864
+#: src/atbcmder/ui/main_window.py:2870
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "Fájlok: %d, Könyvtárak: %d, Méret: %s (%d bájt)"
 
-#: src/atbcmder/ui/main_window.py:2868
+#: src/atbcmder/ui/main_window.py:2874
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Fájlok: %d, Könyvtárak: %d, Méret: ??? (???)"
 
@@ -2914,7 +2914,7 @@ msgstr "Fájlok szűrése név szerint"
 msgid "Filter Files by Pattern"
 msgstr "Fájlok szűrése minta szerint"
 
-#: src/atbcmder/ui/main_window.py:4567
+#: src/atbcmder/ui/main_window.py:4579
 msgid "Filter cleared"
 msgstr "Szűrő törölve"
 
@@ -3088,7 +3088,7 @@ msgstr "Koncentráljon a legbiztonságosabb tételre"
 msgid "Focus on safest"
 msgstr "Koncentrálj a legbiztonságosabbra"
 
-#: src/atbcmder/ui/main_window.py:1664
+#: src/atbcmder/ui/main_window.py:1670
 msgid "Folder"
 msgstr "Mappa"
 
@@ -3335,6 +3335,7 @@ msgstr "Ugrás az Előző fájlhoz"
 msgid "Grant Access to External Disks (/Volumes)"
 msgstr ""
 
+#: src/atbcmder/ui/main_window.py:1376
 #: src/atbcmder/ui/permission_onboarding.py:16
 msgid "Grant Filesystem Access"
 msgstr ""
@@ -3353,15 +3354,15 @@ msgstr "Csoport"
 msgid "GroupRename"
 msgstr "GroupRename"
 
-#: src/atbcmder/ui/main_window.py:4659
+#: src/atbcmder/ui/main_window.py:4671
 msgid "Grouping applied"
 msgstr "Csoportosítás alkalmazva"
 
-#: src/atbcmder/ui/main_window.py:4646
+#: src/atbcmder/ui/main_window.py:4658
 msgid "Grouping cleared"
 msgstr "Csoportosítás törölve"
 
-#: src/atbcmder/ui/main_window.py:2802
+#: src/atbcmder/ui/main_window.py:2808
 msgid "Hard Link"
 msgstr "Hard link"
 
@@ -3404,7 +3405,7 @@ msgstr "Súgó tartalma"
 msgid "Help index"
 msgstr "Súgó index"
 
-#: src/atbcmder/ui/main_window.py:3609
+#: src/atbcmder/ui/main_window.py:3615
 msgid "Help — ATBCmder"
 msgstr "Súgó — ATBCmder"
 
@@ -3514,9 +3515,9 @@ msgstr "Képmegtekintés"
 msgid "Images"
 msgstr "Képek"
 
-#: src/atbcmder/ui/main_window.py:3989
-#: src/atbcmder/ui/main_window.py:3994
-#: src/atbcmder/ui/main_window.py:4004
+#: src/atbcmder/ui/main_window.py:3995
+#: src/atbcmder/ui/main_window.py:4000
+#: src/atbcmder/ui/main_window.py:4010
 #: src/atbcmder/ui/options/page_hotkeys.py:243
 msgid "Import Configuration"
 msgstr "Konfiguráció importálása"
@@ -3525,7 +3526,7 @@ msgstr "Konfiguráció importálása"
 msgid "Import configuration from file"
 msgstr "Konfiguráció importálása fájlból"
 
-#: src/atbcmder/ui/main_window.py:3995
+#: src/atbcmder/ui/main_window.py:4001
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
@@ -3619,7 +3620,7 @@ msgstr "Kijelölés megfordítása"
 msgid "Invert selection"
 msgstr "Kijelölés megfordítása"
 
-#: src/atbcmder/ui/main_window.py:4729
+#: src/atbcmder/ui/main_window.py:4741
 msgid "Inverted"
 msgstr "Invertált"
 
@@ -3741,11 +3742,11 @@ msgstr "Listanézet mód"
 msgid "List view"
 msgstr "Listanézet"
 
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3482
 msgid "Load Favorite Tabs"
 msgstr "Kedvenc fülek betöltése"
 
-#: src/atbcmder/ui/main_window.py:3702
+#: src/atbcmder/ui/main_window.py:3708
 msgid "Load List File"
 msgstr "Listafájl betöltése"
 
@@ -3757,7 +3758,7 @@ msgstr "Nevek betöltése fájlból"
 msgid "Load Selection from Clipboard"
 msgstr "Kijelölés betöltése a vágólapról"
 
-#: src/atbcmder/ui/main_window.py:2924
+#: src/atbcmder/ui/main_window.py:2930
 #: src/atbcmder/ui/options/page_hotkeys.py:253
 msgid "Load Selection from File"
 msgstr "Kijelölés betöltése fájlból"
@@ -3770,7 +3771,7 @@ msgstr "Kijelölés betöltése fájlból..."
 msgid "Load Tab"
 msgstr "Lap betöltése"
 
-#: src/atbcmder/ui/main_window.py:3718
+#: src/atbcmder/ui/main_window.py:3724
 msgid "Load Tabs"
 msgstr "Fülek betöltése"
 
@@ -3805,10 +3806,10 @@ msgstr "Napló"
 msgid "Log Command Line Parameters"
 msgstr "Parancssori paraméterek naplózása"
 
-#: src/atbcmder/ui/main_window.py:3675
-#: src/atbcmder/ui/main_window.py:3683
-#: src/atbcmder/ui/main_window.py:3693
-#: src/atbcmder/ui/main_window.py:3695
+#: src/atbcmder/ui/main_window.py:3681
+#: src/atbcmder/ui/main_window.py:3689
+#: src/atbcmder/ui/main_window.py:3699
+#: src/atbcmder/ui/main_window.py:3701
 #: src/atbcmder/ui/options/page_log.py:233
 msgid "Log File"
 msgstr "Naplófájl"
@@ -3817,16 +3818,16 @@ msgstr "Naplófájl"
 msgid "Log errors"
 msgstr "Hibák naplózása"
 
-#: src/atbcmder/ui/main_window.py:3691
+#: src/atbcmder/ui/main_window.py:3697
 msgid "Log file cleared"
 msgstr "Naplófájl törölve"
 
-#: src/atbcmder/ui/main_window.py:3675
+#: src/atbcmder/ui/main_window.py:3681
 #: src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr "A naplófájl még nem létezik."
 
-#: src/atbcmder/ui/main_window.py:3695
+#: src/atbcmder/ui/main_window.py:3701
 msgid "Log file does not exist."
 msgstr "A naplófájl nem létezik."
 
@@ -3854,7 +3855,7 @@ msgstr "Naplóforgatás"
 msgid "Log successful operations"
 msgstr "Sikeres műveletek naplózása"
 
-#: src/atbcmder/ui/main_window.py:3699
+#: src/atbcmder/ui/main_window.py:3705
 msgid "Log window cleared"
 msgstr "Naplóablak kiürítve"
 
@@ -3882,7 +3883,7 @@ msgstr "Fő"
 msgid "Make Directory"
 msgstr "Készítsen könyvtárat"
 
-#: src/atbcmder/ui/main_window.py:3885
+#: src/atbcmder/ui/main_window.py:3891
 msgid "Manage Connections..."
 msgstr "Kapcsolatok kezelése..."
 
@@ -3890,7 +3891,7 @@ msgstr "Kapcsolatok kezelése..."
 msgid "Manage Network Connections"
 msgstr "Hálózati kapcsolatok kezelése"
 
-#: src/atbcmder/ui/main_window.py:3825
+#: src/atbcmder/ui/main_window.py:3831
 msgid "Map Network Drive"
 msgstr "Hálózati meghajtó csatlakoztatása"
 
@@ -4125,9 +4126,9 @@ msgid "MouseOptions"
 msgstr "MouseOptions"
 
 #: src/atbcmder/ui/main_window.py:811
-#: src/atbcmder/ui/main_window.py:1572
-#: src/atbcmder/ui/main_window.py:2411
-#: src/atbcmder/ui/main_window.py:2590
+#: src/atbcmder/ui/main_window.py:1578
+#: src/atbcmder/ui/main_window.py:2417
+#: src/atbcmder/ui/main_window.py:2596
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:358
 msgid "Move"
@@ -4202,7 +4203,7 @@ msgstr "Áthelyezés megerősítés nélkül"
 msgid "Multi-&Rename Tool"
 msgstr "(Több)fájl átnevezése"
 
-#: src/atbcmder/ui/main_window.py:4130
+#: src/atbcmder/ui/main_window.py:4142
 msgid "Multi-Rename"
 msgstr "Többszörös átnevezés"
 
@@ -4229,7 +4230,7 @@ msgstr "Saját szerver (opcionális — automatikusan generálva, ha üres)"
 msgid "My Server (optional)"
 msgstr "Saját szerver (opcionális)"
 
-#: src/atbcmder/ui/main_window.py:1633
+#: src/atbcmder/ui/main_window.py:1639
 #: src/atbcmder/core/fs_model.py:65
 #: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4264,11 +4265,11 @@ msgstr "Hálózat &leválasztás"
 msgid "Network Browser"
 msgstr "Hálózati böngésző"
 
-#: src/atbcmder/ui/main_window.py:3891
+#: src/atbcmder/ui/main_window.py:3897
 msgid "Network Disconnect"
 msgstr "Hálózati meghajtó leválasztása"
 
-#: src/atbcmder/ui/main_window.py:3779
+#: src/atbcmder/ui/main_window.py:3785
 msgid "Network VFS"
 msgstr "Hálózati VFS"
 
@@ -4280,17 +4281,17 @@ msgstr "Hálózati kapcsolódás (általános)"
 msgid "Network disconnect (general)"
 msgstr "Hálózati kapcsolat bontása (általános)"
 
-#: src/atbcmder/ui/main_window.py:3891
+#: src/atbcmder/ui/main_window.py:3897
 msgid "Network disconnect is not yet implemented."
 msgstr "Hálózati leválasztás még nincs megvalósítva."
 
-#: src/atbcmder/ui/main_window.py:3825
+#: src/atbcmder/ui/main_window.py:3831
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr ""
 "Hálózati meghajtó csatlakoztatása még nincs megvalósítva ezen a "
 "platformon."
 
-#: src/atbcmder/ui/main_window.py:1662
+#: src/atbcmder/ui/main_window.py:1668
 msgid "New"
 msgstr "Új"
 
@@ -4306,8 +4307,8 @@ msgstr "Új könyvjelző"
 msgid "New Directory"
 msgstr "Új könyvtár"
 
-#: src/atbcmder/ui/main_window.py:2320
-#: src/atbcmder/ui/main_window.py:3049
+#: src/atbcmder/ui/main_window.py:2326
+#: src/atbcmder/ui/main_window.py:3055
 msgid "New File"
 msgstr "Új fájl"
 
@@ -4394,7 +4395,7 @@ msgstr "KövetkezőKiválasztva"
 msgid "NextView"
 msgstr "Következőnézet"
 
-#: src/atbcmder/ui/main_window.py:4588
+#: src/atbcmder/ui/main_window.py:4600
 msgid "No Semantic Command history"
 msgstr "Nincs szemantikus parancselőzmény"
 
@@ -4402,11 +4403,11 @@ msgstr "Nincs szemantikus parancselőzmény"
 msgid "No Sorting"
 msgstr "Nincs válogatás"
 
-#: src/atbcmder/ui/main_window.py:3790
+#: src/atbcmder/ui/main_window.py:3796
 msgid "No VFS plugins available"
 msgstr "Nem érhető el VFS beépülő modul"
 
-#: src/atbcmder/ui/main_window.py:3428
+#: src/atbcmder/ui/main_window.py:3434
 msgid "No active search dialogs."
 msgstr "Nincs aktív keresési párbeszédpanel."
 
@@ -4423,11 +4424,11 @@ msgstr "Nincs különbség"
 msgid "No differences found"
 msgstr "Nem található különbség"
 
-#: src/atbcmder/ui/main_window.py:3151
+#: src/atbcmder/ui/main_window.py:3157
 msgid "No directories to calculate"
 msgstr "Nincsenek könyvtárak a számításhoz"
 
-#: src/atbcmder/ui/main_window.py:4567
+#: src/atbcmder/ui/main_window.py:4579
 msgid "No filter is active"
 msgstr "Nincs aktív szűrő"
 
@@ -4440,11 +4441,11 @@ msgstr "Nem találhatók megfelelő darabolt részek."
 msgid "No release notes found for version %s."
 msgstr "Nem találhatók kiadási megjegyzések a %s verzióhoz."
 
-#: src/atbcmder/ui/main_window.py:2290
+#: src/atbcmder/ui/main_window.py:2296
 msgid "No results found."
 msgstr "Nincs találat."
 
-#: src/atbcmder/ui/main_window.py:3472
+#: src/atbcmder/ui/main_window.py:3478
 msgid "No saved tab sets found."
 msgstr "Nem található mentett lapkészlet."
 
@@ -4465,7 +4466,7 @@ msgstr "NoFilter"
 msgid "Normal (Deflated)"
 msgstr "Normál (Tömörített)"
 
-#: src/atbcmder/ui/main_window.py:2276
+#: src/atbcmder/ui/main_window.py:2282
 msgid "Not Available"
 msgstr "Nem elérhető"
 
@@ -4480,7 +4481,7 @@ msgstr "Numlock"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:2870
+#: src/atbcmder/ui/main_window.py:2876
 msgid "Occupied Space"
 msgstr "Foglalt hely"
 
@@ -4498,7 +4499,7 @@ msgstr "Eltolás: 0"
 msgid "Old Name"
 msgstr "Régi név"
 
-#: src/atbcmder/ui/main_window.py:1539
+#: src/atbcmder/ui/main_window.py:1545
 msgid "Open"
 msgstr "Megnyitás"
 
@@ -4560,7 +4561,7 @@ msgstr "Nyissa meg a Beállítások párbeszédpanelt"
 msgid "Open Path from History"
 msgstr "Nyissa meg az Útvonalat a történelemből"
 
-#: src/atbcmder/ui/main_window.py:4406
+#: src/atbcmder/ui/main_window.py:4418
 msgid "Open Preferences"
 msgstr "Beállítások megnyitása"
 
@@ -4572,11 +4573,11 @@ msgstr "Nyissa meg a Tabulátort"
 msgid "Open Terminal Window"
 msgstr "Nyissa meg a Terminál ablakot"
 
-#: src/atbcmder/ui/main_window.py:3746
+#: src/atbcmder/ui/main_window.py:3752
 msgid "Open Toolbar File"
 msgstr "Eszköztár fájl megnyitása"
 
-#: src/atbcmder/ui/main_window.py:1544
+#: src/atbcmder/ui/main_window.py:1550
 msgid "Open With"
 msgstr "Társítás"
 
@@ -4623,7 +4624,7 @@ msgstr "Megnyitás a kapcsolódó programmal"
 msgid "Operation"
 msgstr "Művelet"
 
-#: src/atbcmder/ui/main_window.py:2660
+#: src/atbcmder/ui/main_window.py:2666
 msgid "Operation Failed"
 msgstr "Művelet sikertelen"
 
@@ -4727,7 +4728,7 @@ msgstr "OptionsView"
 msgid "Other options"
 msgstr "Egyéb beállítások"
 
-#: src/atbcmder/ui/main_window.py:1556
+#: src/atbcmder/ui/main_window.py:1562
 msgid "Other..."
 msgstr "Egyéb..."
 
@@ -4793,7 +4794,7 @@ msgstr "Csomagolja be a fájlokat az archívumba"
 msgid "Pack files into archive"
 msgstr "Fájlok csomagolása archívumba"
 
-#: src/atbcmder/ui/main_window.py:1561
+#: src/atbcmder/ui/main_window.py:1567
 msgid "Pack here..."
 msgstr "Csomagolás ide..."
 
@@ -4826,8 +4827,8 @@ msgstr "Paraméterek:"
 msgid "Password:"
 msgstr "Jelszó:"
 
-#: src/atbcmder/ui/main_window.py:1604
-#: src/atbcmder/ui/main_window.py:1655
+#: src/atbcmder/ui/main_window.py:1610
+#: src/atbcmder/ui/main_window.py:1661
 msgid "Paste"
 msgstr "Beillesztés"
 
@@ -4898,7 +4899,7 @@ msgstr "Lejátszás"
 msgid "Play Wave File"
 msgstr "Játssz Wave fájlt"
 
-#: src/atbcmder/ui/main_window.py:4130
+#: src/atbcmder/ui/main_window.py:4142
 msgid "Please select files to rename first."
 msgstr "Kérjük, előbb jelölje ki az átnevezendő fájlokat."
 
@@ -4924,7 +4925,7 @@ msgstr "Port:"
 msgid "Preferences"
 msgstr "Preferences"
 
-#: src/atbcmder/ui/main_window.py:1376
+#: src/atbcmder/ui/main_window.py:1382
 msgid "Preferences..."
 msgstr "Beállítások..."
 
@@ -5011,8 +5012,8 @@ msgstr "Program útvonala:"
 msgid "Programs"
 msgstr "Programok"
 
-#: src/atbcmder/ui/main_window.py:1611
-#: src/atbcmder/ui/main_window.py:1676
+#: src/atbcmder/ui/main_window.py:1617
+#: src/atbcmder/ui/main_window.py:1682
 #: src/atbcmder/ui/options/page_toolbar.py:227
 #: src/atbcmder/core/commands/dummy_i18n.py:260
 msgid "Properties"
@@ -5143,7 +5144,7 @@ msgstr "Sorrend megfo&rdítása"
 msgid "Read"
 msgstr "Olvasás"
 
-#: src/atbcmder/ui/main_window.py:3778
+#: src/atbcmder/ui/main_window.py:3784
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
 msgstr "Írásvédett archív VFS"
@@ -5175,7 +5176,7 @@ msgstr "Indok"
 msgid "Redo Last Action"
 msgstr "Utolsó akció újraindítása"
 
-#: src/atbcmder/ui/main_window.py:1626
+#: src/atbcmder/ui/main_window.py:1632
 msgid "Refresh"
 msgstr "Frissítés"
 
@@ -5260,7 +5261,7 @@ msgstr "Irreleváns dir hotlist eltávolítása"
 
 #: src/atbcmder/ui/main_window.py:827
 #: src/atbcmder/ui/main_window.py:832
-#: src/atbcmder/ui/main_window.py:1582
+#: src/atbcmder/ui/main_window.py:1588
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 #: src/atbcmder/ui/options/page_favorite_tabs.py:54
@@ -5268,7 +5269,7 @@ msgstr "Irreleváns dir hotlist eltávolítása"
 msgid "Rename"
 msgstr "Átnevezés"
 
-#: src/atbcmder/ui/main_window.py:2728
+#: src/atbcmder/ui/main_window.py:2734
 msgid "Rename '%s' to:"
 msgstr "Átnevezés '%s' erre:"
 
@@ -5276,7 +5277,7 @@ msgstr "Átnevezés '%s' erre:"
 msgid "Rename Errors"
 msgstr "Átnevezési hibák"
 
-#: src/atbcmder/ui/main_window.py:2727
+#: src/atbcmder/ui/main_window.py:2733
 #: src/atbcmder/ui/options/page_hotkeys.py:366
 msgid "Rename File"
 msgstr "Fájl átnevezése"
@@ -5285,7 +5286,7 @@ msgstr "Fájl átnevezése"
 msgid "Rename File In-Place"
 msgstr "Helyben nevezze át a fájlt"
 
-#: src/atbcmder/ui/main_window.py:2082
+#: src/atbcmder/ui/main_window.py:2088
 #: src/atbcmder/ui/file_panel.py:1098
 msgid "Rename Tab"
 msgstr "Fül átnevezése"
@@ -5395,7 +5396,7 @@ msgstr "Folytatás... Kérjük, várjon."
 msgid "Reuse existing tab when possible"
 msgstr "Meglévő lap újrafelhasználása lehetőség szerint"
 
-#: src/atbcmder/ui/main_window.py:1618
+#: src/atbcmder/ui/main_window.py:1624
 msgid "Reveal in Finder"
 msgstr "Fedezd fel a Finderben"
 
@@ -5461,7 +5462,7 @@ msgstr "Futtatás terminálban"
 msgid "Runtime properties"
 msgstr "Futásidejű tulajdonságok"
 
-#: src/atbcmder/ui/main_window.py:3780
+#: src/atbcmder/ui/main_window.py:3786
 msgid "SMB VFS"
 msgstr "SMB VFS"
 
@@ -5494,7 +5495,7 @@ msgstr "Kapcsolat mentése"
 msgid "Save Current Selection"
 msgstr "Az aktuális kijelölés mentése"
 
-#: src/atbcmder/ui/main_window.py:3451
+#: src/atbcmder/ui/main_window.py:3457
 msgid "Save Favorite Tabs"
 msgstr "Kedvenc fülek mentése"
 
@@ -5514,7 +5515,7 @@ msgstr "Kijelölés mentése"
 msgid "Save Selection State"
 msgstr "Kijelölés állapotának mentése"
 
-#: src/atbcmder/ui/main_window.py:2916
+#: src/atbcmder/ui/main_window.py:2922
 #: src/atbcmder/ui/options/page_hotkeys.py:383
 msgid "Save Selection to File"
 msgstr "Kijelölés mentése fájlba"
@@ -5531,7 +5532,7 @@ msgstr "Beállítások mentése"
 msgid "Save Tab"
 msgstr "Lap mentése"
 
-#: src/atbcmder/ui/main_window.py:3734
+#: src/atbcmder/ui/main_window.py:3740
 msgid "Save Tabs"
 msgstr "Fülek mentése"
 
@@ -5623,7 +5624,7 @@ msgstr "Szkriptkezelő"
 msgid "Search"
 msgstr "Keresés"
 
-#: src/atbcmder/ui/main_window.py:3945
+#: src/atbcmder/ui/main_window.py:3951
 msgid "Search Configuration"
 msgstr "Keresési beállítások"
 
@@ -5631,7 +5632,7 @@ msgstr "Keresési beállítások"
 msgid "Search case"
 msgstr "Kis/nagybetű érzékeny keresés"
 
-#: src/atbcmder/ui/main_window.py:3945
+#: src/atbcmder/ui/main_window.py:3951
 msgid "Search configuration is available via the search dialog options."
 msgstr ""
 "A keresési beállítások a keresési párbeszédpanel opcióiban érhet"
@@ -5709,7 +5710,7 @@ msgstr "SearchInNext"
 msgid "SearchInPrev"
 msgstr "SearchInPrev"
 
-#: src/atbcmder/ui/main_window.py:4540
+#: src/atbcmder/ui/main_window.py:4552
 msgid "Searching with Spotlight..."
 msgstr "Keresés Spotlight segítségével..."
 
@@ -5763,7 +5764,7 @@ msgstr "Összes azonos &nevű kijelölése"
 msgid "Select All with Same Name and E&xtension"
 msgstr "Összes azonos nevű és &kiterjesztésű kijelölése"
 
-#: src/atbcmder/ui/main_window.py:1491
+#: src/atbcmder/ui/main_window.py:1497
 msgid "Select Application"
 msgstr "Alkalmazás kiválasztása"
 
@@ -5787,7 +5788,7 @@ msgstr "Könyvtár kiválasztása"
 msgid "Select Everything"
 msgstr "Válassza a Mindent"
 
-#: src/atbcmder/ui/main_window.py:4207
+#: src/atbcmder/ui/main_window.py:4219
 #: src/atbcmder/ui/options/page_hotkeys.py:274
 msgid "Select Group"
 msgstr "Csoport kijelölése"
@@ -5875,7 +5876,7 @@ msgstr "Válassza ki vagy törölje a fájl kijelölését"
 msgid "Select program"
 msgstr "Program kiválasztása"
 
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3482
 msgid "Select tab set:"
 msgstr "Fülkészlet kiválasztása:"
 
@@ -5883,11 +5884,11 @@ msgstr "Fülkészlet kiválasztása:"
 msgid "SelectSave"
 msgstr "Válassza a Mentés lehetőséget"
 
-#: src/atbcmder/ui/main_window.py:4738
+#: src/atbcmder/ui/main_window.py:4750
 msgid "Selected"
 msgstr "Kijelölt"
 
-#: src/atbcmder/ui/main_window.py:4611
+#: src/atbcmder/ui/main_window.py:4623
 msgid "Selected %d visible items"
 msgstr "Kijelölve %d látható elem"
 
@@ -5895,11 +5896,11 @@ msgstr "Kijelölve %d látható elem"
 msgid "Selected items"
 msgstr "Kiválasztott elemek"
 
-#: src/atbcmder/ui/main_window.py:4614
+#: src/atbcmder/ui/main_window.py:4626
 msgid "Selection cleared"
 msgstr "Kijelölés törölve"
 
-#: src/atbcmder/ui/main_window.py:4620
+#: src/atbcmder/ui/main_window.py:4632
 msgid "Selection inverted"
 msgstr "Kijelölés megfordítva"
 
@@ -5907,11 +5908,11 @@ msgstr "Kijelölés megfordítva"
 msgid "Semantic Command Help"
 msgstr "Szemantikus parancs súgó"
 
-#: src/atbcmder/ui/main_window.py:4593
+#: src/atbcmder/ui/main_window.py:4605
 msgid "Semantic Command History"
 msgstr "Szemantikus parancselőzmények"
 
-#: src/atbcmder/ui/main_window.py:4361
+#: src/atbcmder/ui/main_window.py:4373
 #: src/atbcmder/ui/options/page_semantic_filter.py:184
 #: src/atbcmder/ui/options/page_semantic_filter.py:91
 #: src/atbcmder/ui/options/page_hotkeys.py:393
@@ -5919,24 +5920,24 @@ msgstr "Szemantikus parancselőzmények"
 msgid "Semantic Filter"
 msgstr "Szemantikus szűrő"
 
-#: src/atbcmder/ui/main_window.py:4706
+#: src/atbcmder/ui/main_window.py:4718
 msgid "Semantic Filter cancelled after navigation"
 msgstr "Navigáció után a szemantikus szűrő törölve"
 
-#: src/atbcmder/ui/main_window.py:4485
+#: src/atbcmder/ui/main_window.py:4497
 msgid "Semantic Filter closed"
 msgstr "Szemantikus szűrő bezárva"
 
-#: src/atbcmder/ui/main_window.py:4350
+#: src/atbcmder/ui/main_window.py:4362
 msgid "Semantic Filter is disabled in Preferences"
 msgstr "A szemantikus szűrő le van tiltva a beállításokban"
 
-#: src/atbcmder/ui/main_window.py:4498
+#: src/atbcmder/ui/main_window.py:4510
 msgid "Semantic Filter only supports local macOS folders"
 msgstr "A szemantikus szűrő csak a helyi macOS mappákat támogatja"
 
-#: src/atbcmder/ui/main_window.py:4658
-#: src/atbcmder/ui/main_window.py:4766
+#: src/atbcmder/ui/main_window.py:4670
+#: src/atbcmder/ui/main_window.py:4778
 msgid "Semantic: %s"
 msgstr "Szemantika: %s"
 
@@ -6024,7 +6025,7 @@ msgstr "Állítsa be a célkönyvtárat a Forrás értékre"
 msgid "Set UI Font"
 msgstr "Állítsa be a felhasználói felület betűtípusát"
 
-#: src/atbcmder/ui/main_window.py:4403
+#: src/atbcmder/ui/main_window.py:4415
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr "Állítsa be az API-kulcsot, modellt és alap URL-t a beállításokban."
 
@@ -6093,7 +6094,7 @@ msgstr "SetRelativePath"
 msgid "Settings"
 msgstr "Beállítások"
 
-#: src/atbcmder/ui/main_window.py:3969
+#: src/atbcmder/ui/main_window.py:3975
 msgid "Settings saved"
 msgstr "Beállítások elmentve"
 
@@ -6537,13 +6538,13 @@ msgstr "ShowVerticalTabs"
 msgid "Single Page"
 msgstr "Egyetlen oldal"
 
-#: src/atbcmder/ui/main_window.py:1641
+#: src/atbcmder/ui/main_window.py:1647
 #: src/atbcmder/core/fs_model.py:67
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Size"
 msgstr "Méret"
 
-#: src/atbcmder/ui/main_window.py:4671
+#: src/atbcmder/ui/main_window.py:4683
 msgid "Size range: %d to %d bytes"
 msgstr "Mérettartomány: %d - %d bájt"
 
@@ -6589,7 +6590,7 @@ msgstr "Címtár Hotlist rendezése"
 msgid "Sort Folders First"
 msgstr "Először rendezze a mappákat"
 
-#: src/atbcmder/ui/main_window.py:1631
+#: src/atbcmder/ui/main_window.py:1637
 msgid "Sort by"
 msgstr "Rendezés"
 
@@ -6695,7 +6696,7 @@ msgstr "Rendezett"
 msgid "Sorting"
 msgstr "Rendezés"
 
-#: src/atbcmder/ui/main_window.py:4641
+#: src/atbcmder/ui/main_window.py:4653
 msgid "Sorting applied"
 msgstr "Rendezés alkalmazva"
 
@@ -6756,12 +6757,12 @@ msgstr "SplitToFiles"
 msgid "Splitting file..."
 msgstr "Fájl darabolása..."
 
-#: src/atbcmder/ui/main_window.py:2281
-#: src/atbcmder/ui/main_window.py:2289
+#: src/atbcmder/ui/main_window.py:2287
+#: src/atbcmder/ui/main_window.py:2295
 msgid "Spotlight Search"
 msgstr "Spotlight keresés"
 
-#: src/atbcmder/ui/main_window.py:2302
+#: src/atbcmder/ui/main_window.py:2308
 msgid "Spotlight Search – %d result(s)"
 msgstr "Spotlight keresés – %d találat"
 
@@ -6773,7 +6774,7 @@ msgstr "Spotlight keresés..."
 msgid "Spotlight search (seconds):"
 msgstr "Spotlight keresés (másodperc):"
 
-#: src/atbcmder/ui/main_window.py:2277
+#: src/atbcmder/ui/main_window.py:2283
 msgid "Spotlight search is only available on macOS."
 msgstr "A Spotlight keresés csak macOS rendszeren érhető el."
 
@@ -6810,7 +6811,7 @@ msgstr "Keresés indítása"
 msgid "Start/shutdown"
 msgstr "Indítás/leállítás"
 
-#: src/atbcmder/ui/main_window.py:3776
+#: src/atbcmder/ui/main_window.py:3782
 msgid "Status"
 msgstr "Állapot"
 
@@ -6886,7 +6887,7 @@ msgstr "Az archívum sikeresen létrejött: %s"
 #: src/atbcmder/ui/multi_rename.py:306
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] "%d fájl sikeresen átnevezve."
+msgstr[0] ""
 msgstr[1] ""
 
 #: src/atbcmder/ui/split_link_dlg.py:68
@@ -6929,7 +6930,7 @@ msgstr "Váltson az Egyéb panelre"
 msgid "Switch to Previous View Mode"
 msgstr "Váltson előző nézet módba"
 
-#: src/atbcmder/ui/main_window.py:2802
+#: src/atbcmder/ui/main_window.py:2808
 msgid "Symbolic Link"
 msgstr "Szimbolikus link"
 
@@ -7013,8 +7014,8 @@ msgstr "Fül megjelenése"
 msgid "Tab Behavior"
 msgstr "Fül viselkedése"
 
-#: src/atbcmder/ui/main_window.py:3718
-#: src/atbcmder/ui/main_window.py:3734
+#: src/atbcmder/ui/main_window.py:3724
+#: src/atbcmder/ui/main_window.py:3740
 msgid "Tab Files (*.json)"
 msgstr "Fülfájlok (*.json)"
 
@@ -7069,9 +7070,9 @@ msgstr "Terminál:"
 msgid "Test"
 msgstr "Teszt"
 
-#: src/atbcmder/ui/main_window.py:3278
-#: src/atbcmder/ui/main_window.py:3285
-#: src/atbcmder/ui/main_window.py:3292
+#: src/atbcmder/ui/main_window.py:3284
+#: src/atbcmder/ui/main_window.py:3291
+#: src/atbcmder/ui/main_window.py:3298
 #: src/atbcmder/ui/options/page_hotkeys.py:91
 msgid "Test Archive"
 msgstr "Archívum tesztelése"
@@ -7115,12 +7116,12 @@ msgstr "A(z) '%s' szöveg nem található."
 msgid "Text Files"
 msgstr "Szöveges fájlok"
 
-#: src/atbcmder/ui/main_window.py:2916
-#: src/atbcmder/ui/main_window.py:2924
+#: src/atbcmder/ui/main_window.py:2922
+#: src/atbcmder/ui/main_window.py:2930
 msgid "Text Files (*.txt)"
 msgstr "Szöveges fájlok (*.txt)"
 
-#: src/atbcmder/ui/main_window.py:3702
+#: src/atbcmder/ui/main_window.py:3708
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Szöveges fájlok (*.txt);;Minden fájl (*)"
 
@@ -7132,7 +7133,7 @@ msgstr ""
 "A(z) '%s' billentyűparancs már hozzá van rendelve ehhez: '%s' eb"
 "ben a kontextusban.\nLe akarja cserélni?"
 
-#: src/atbcmder/ui/main_window.py:2683
+#: src/atbcmder/ui/main_window.py:2689
 msgid ""
 "The volume does not have a Trash (recycle bin).\n\n\"%s\" will b"
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
@@ -7142,7 +7143,7 @@ msgstr ""
 "s nem állítható vissza.\n\nSzeretné véglegesen törölni ezt az el"
 "emet?"
 
-#: src/atbcmder/ui/main_window.py:4967
+#: src/atbcmder/ui/main_window.py:4979
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
@@ -7312,7 +7313,7 @@ msgstr "Eszközleírás:"
 msgid "Top"
 msgstr "Top"
 
-#: src/atbcmder/ui/main_window.py:4673
+#: src/atbcmder/ui/main_window.py:4685
 msgid "Total size: %d bytes"
 msgstr "Teljes méret: %d bájt"
 
@@ -7332,7 +7333,7 @@ msgstr "Fordítás"
 msgid "Translate Application"
 msgstr "Alkalmazás fordítása"
 
-#: src/atbcmder/ui/main_window.py:2680
+#: src/atbcmder/ui/main_window.py:2686
 msgid "Trash Unavailable"
 msgstr "A kuka nem érhető el"
 
@@ -7348,11 +7349,11 @@ msgstr "Fanézet (csere)"
 msgid "Tree View (Split)"
 msgstr "Fanézet (felosztás)"
 
-#: src/atbcmder/ui/main_window.py:4037
+#: src/atbcmder/ui/main_window.py:4049
 msgid "Tree View Menu Colors"
 msgstr "Fanézet menü színei"
 
-#: src/atbcmder/ui/main_window.py:4034
+#: src/atbcmder/ui/main_window.py:4046
 msgid "Tree View Menus"
 msgstr "Fa nézet menük"
 
@@ -7364,11 +7365,11 @@ msgstr "Fanézet mód"
 msgid "Tree view"
 msgstr "Fa nézet"
 
-#: src/atbcmder/ui/main_window.py:4037
+#: src/atbcmder/ui/main_window.py:4049
 msgid "Tree view menu color configuration is not yet available."
 msgstr "A fa nézet menü színbeállítása még nem érhető el."
 
-#: src/atbcmder/ui/main_window.py:4034
+#: src/atbcmder/ui/main_window.py:4046
 msgid "Tree view menu configuration is not yet available."
 msgstr "A fa nézet menü beállítása még nem érhető el."
 
@@ -7380,7 +7381,7 @@ msgstr "TreeList frissítés"
 msgid "Two drives view"
 msgstr "Két meghajtó nézet"
 
-#: src/atbcmder/ui/main_window.py:3776
+#: src/atbcmder/ui/main_window.py:3782
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr "Típus"
@@ -7513,7 +7514,7 @@ msgstr "Külső nézegető használata"
 msgid "Username:"
 msgstr "Felhasználónév:"
 
-#: src/atbcmder/ui/main_window.py:3895
+#: src/atbcmder/ui/main_window.py:3901
 msgid "VFS plugin installation is not yet implemented."
 msgstr "VFS beépülő modul telepítése még nincs megvalósítva."
 
@@ -7642,7 +7643,7 @@ msgstr "Nézegető"
 msgid "Viewer configuration"
 msgstr "Nézegető konfigurációja"
 
-#: src/atbcmder/ui/main_window.py:3773
+#: src/atbcmder/ui/main_window.py:3779
 msgid "Virtual Filesystems"
 msgstr "Virtuális fájlrendszerek (VFS)"
 
@@ -7702,7 +7703,7 @@ msgstr "Várakozási idő megnyitás előtt:"
 msgid "Wave"
 msgstr "Hullám"
 
-#: src/atbcmder/ui/main_window.py:3781
+#: src/atbcmder/ui/main_window.py:3787
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
 
@@ -7772,11 +7773,11 @@ msgstr ""
 msgid "Where to add new entries:"
 msgstr "Hova vegyük fel az új bejegyzéseket:"
 
-#: src/atbcmder/ui/main_window.py:3964
+#: src/atbcmder/ui/main_window.py:3970
 msgid "Window position saved"
 msgstr "Ablakpozíció elmentve"
 
-#: src/atbcmder/ui/main_window.py:2885
+#: src/atbcmder/ui/main_window.py:2891
 msgid "Wipe Progress"
 msgstr "Megsemmisítés folyamata"
 
@@ -7809,8 +7810,8 @@ msgstr "Írás"
 msgid "Write String to File"
 msgstr "Írja be a karakterláncot a fájlba"
 
-#: src/atbcmder/ui/main_window.py:3975
-#: src/atbcmder/ui/main_window.py:3990
+#: src/atbcmder/ui/main_window.py:3981
+#: src/atbcmder/ui/main_window.py:3996
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr "XML fájlok (*.xml);;Minden fájl (*)"
 
@@ -7885,7 +7886,7 @@ msgstr "pl. *.txt; *.py (pontosvesszővel elválasztva)"
 #: src/atbcmder/ui/search_dlg.py:289
 msgid "file"
 msgid_plural "files"
-msgstr[0] "fájl"
+msgstr[0] "Fájl"
 msgstr[1] ""
 
 #: src/atbcmder/ui/options/page_packer.py:103
@@ -7899,10 +7900,10 @@ msgstr "hosztnév vagy IP"
 #: src/atbcmder/ui/sync_dirs_dlg.py:236
 msgid "item"
 msgid_plural "items"
-msgstr[0] "elem"
+msgstr[0] "Elem"
 msgstr[1] ""
 
-#: src/atbcmder/ui/main_window.py:4774
+#: src/atbcmder/ui/main_window.py:4786
 msgid "local rules"
 msgstr "helyi szabályok"
 
@@ -7930,7 +7931,7 @@ msgstr "xz útvonal:"
 msgid "zip path:"
 msgstr "zip útvonal:"
 
-#: src/atbcmder/ui/main_window.py:2299
+#: src/atbcmder/ui/main_window.py:2305
 msgid "… and %d more"
 msgstr "… és további %d"
 
@@ -7955,7 +7956,7 @@ msgstr "➕ Új"
 msgid "⧉ Duplicate"
 msgstr "⧉ Duplikálás"
 
-#: src/atbcmder/ui/main_window.py:2211
+#: src/atbcmder/ui/main_window.py:2217
 msgid "🎵 Audio Playing"
 msgstr "🎵 Hang lejátszása"
 
@@ -7975,4 +7976,78 @@ msgstr "🔗 Csatlakozás"
 #: src/atbcmder/ui/connection_manager_dialog.py:281
 msgid "🗑 Delete"
 msgstr "🗑 Törlés"
+
+#: src/atbcmder/ui/permission_onboarding.py:40
+msgid ""
+"ATBCmder requires your permission to access the following locati"
+"on:\n\n%s\n\nPlease choose an authorization option below to gran"
+"t access."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:53
+msgid ""
+"macOS protects some user data separately from normal filesystem "
+"permissions.\n\nYou can open System Settings below and manually "
+"allow ATBCmder to access protected data."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:64
+#: src/atbcmder/ui/permission_onboarding.py:172
+msgid "Grant Access to Root Directory (/)"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:71
+msgid "Open Full Disk Access Settings…"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:74
+msgid ""
+"Opens macOS System Settings → Privacy & Security → Full Disk Acc"
+"ess.\nmacOS requires this permission to be enabled manually."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:96
+#: src/atbcmder/ui/permission_onboarding.py:206
+msgid "Grant Access to Folder (%s)"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:104
+msgid ""
+"<i>Root directory access is required by the App Sandbox. Full Di"
+"sk Access is a separate macOS permission for protected user data"
+".</i>"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:109
+msgid ""
+"<i>macOS does not provide an API for granting Full Disk Access. "
+"It must be enabled manually in System Settings.</i>"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:135
+msgid "Root Directory Access Granted"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:138
+msgid "External Disks Access Granted ✓"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:141
+msgid "Folder Access Granted ✓"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:153
+msgid "Unable to Open System Settings"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:155
+msgid ""
+"Open System Settings → Privacy & Security → Full Disk Access, th"
+"en enable ATBCmder manually."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:163
+#: src/atbcmder/ui/permission_onboarding.py:193
+msgid "Opening file picker…"
+msgstr ""
 

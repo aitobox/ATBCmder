@@ -39,6 +39,7 @@ class FileTableView(QTableView):
     files_dropped = Signal(list, str, bool)
     drop_requested = Signal(list, str, Qt.DropAction)
     quick_search_triggered = Signal(str)
+    active_item_changed = Signal(str)
 
     def focusNextPrevChild(self, next: bool) -> bool:
         """Prevent Qt from swallowing Tab for widget focus navigation."""
@@ -151,6 +152,9 @@ class FileTableView(QTableView):
     def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
         if current.isValid():
             self.model().set_active_row(current.row())
+            entry = self.model().entry_at(current.row())
+            if entry:
+                self.active_item_changed.emit(str(entry.path))
         else:
             self.model().set_active_row(-1)
 
@@ -724,6 +728,7 @@ class FilePanelTab(QWidget):
     """
     path_changed = Signal(str)
     activated_entry = Signal(FileEntry)
+    active_item_changed = Signal(str)
     files_dropped = Signal(list, str, bool)
     drop_requested = Signal(list, str, Qt.DropAction)
     quick_search_triggered = Signal(str)
@@ -769,6 +774,8 @@ class FilePanelTab(QWidget):
             v.activated_entry.connect(self._on_activated_entry)
             v.space_pressed.connect(self.model.toggle_selection)
             v.files_dropped.connect(self.files_dropped.emit)
+            if hasattr(v, "active_item_changed"):
+                v.active_item_changed.connect(self.active_item_changed.emit)
             if hasattr(v, "drop_requested"):
                 v.drop_requested.connect(self.drop_requested.emit)
             if hasattr(v, "quick_search_triggered"):
@@ -877,6 +884,7 @@ class FilePanel(QWidget):
     files_dropped = Signal(list, str, bool)
     drop_requested = Signal(list, str, Qt.DropAction)
     switch_panel_requested = Signal()
+    active_item_changed = Signal(str)
 
     def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left") -> None:
         super().__init__(parent)
@@ -1337,6 +1345,8 @@ class FilePanel(QWidget):
         tab.activated_entry.connect(self._on_entry_activated)
         tab.model.status_changed.connect(self.status_label.setText)
         tab.files_dropped.connect(self.files_dropped.emit)
+        if hasattr(tab, "active_item_changed"):
+            tab.active_item_changed.connect(self.active_item_changed.emit)
         if hasattr(tab, "drop_requested"):
             tab.drop_requested.connect(self.drop_requested.emit)
         tab.quick_search_triggered.connect(self._on_quick_search_triggered)

@@ -1016,7 +1016,7 @@ class FileSystemModel(QAbstractTableModel):
             self._nav_history.push(
                 path,
                 self._selected_entry_names(),
-                self._active_entry_name(),
+                self.active_entry_name(),
             )
         else:
             self._nav_history.set_current(path)
@@ -1084,7 +1084,7 @@ class FileSystemModel(QAbstractTableModel):
     def history_back(self) -> bool:
         if self._path:
             self._nav_history.save_selection(self._path, self._selected_entry_names())
-            active_name = self._active_entry_name()
+            active_name = self.active_entry_name()
             if active_name:
                 self._nav_history.save_cursor(self._path, active_name)
         prev = self._nav_history.back()
@@ -1098,7 +1098,7 @@ class FileSystemModel(QAbstractTableModel):
     def history_forward(self) -> bool:
         if self._path:
             self._nav_history.save_selection(self._path, self._selected_entry_names())
-            active_name = self._active_entry_name()
+            active_name = self.active_entry_name()
             if active_name:
                 self._nav_history.save_cursor(self._path, active_name)
         nxt = self._nav_history.forward()
@@ -1389,7 +1389,7 @@ class FileSystemModel(QAbstractTableModel):
     def set_filter(self, filter_text: str, options: QuickSearchOptions | None = None) -> None:
         new_options = options or QuickSearchOptions.from_config(self._cfg)
         if self._filter_text != filter_text or getattr(self, "_filter_options", None) != new_options:
-            active_name = self._active_entry_name()
+            active_name = self.active_entry_name()
 
             self._filter_text = filter_text
             self._filter_options = new_options
@@ -1687,7 +1687,7 @@ class FileSystemModel(QAbstractTableModel):
         else:
             # Files added or removed: rebuild with insertRows/removeRows
             # First remove rows not in new set
-            active_name = self._active_entry_name()
+            active_name = self.active_entry_name()
             selected_names = self._selected_entry_names()
 
             removed_names = old_name_set - new_name_set
@@ -1853,14 +1853,19 @@ class FileSystemModel(QAbstractTableModel):
 
     def _selected_entry_names(self) -> set[str]:
         return {
-            self._entries[r].name
-            for r in self._selected
-            if 0 <= r < len(self._entries)
-        }
+        self._entries[r].name
+        for r in self._selected
+        if 0 <= r < len(self._entries)
+    }
 
-    def _active_entry_name(self) -> str | None:
+    def active_entry_name(self) -> str:
         if 0 <= self._active_row < len(self._entries):
             return self._entries[self._active_row].name
+        return ""
+
+    def get_active_entry(self) -> FileEntry | None:
+        if 0 <= self._active_row < len(self._entries):
+            return self._entries[self._active_row]
         return None
 
     def _save_cursor_for_path(self, path: str, entry_name: str) -> None:

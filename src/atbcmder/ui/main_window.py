@@ -339,6 +339,15 @@ class MainWindow(QMainWindow):
         self.left_panel.activated_file.connect(self._open_file)
         self.right_panel.activated_file.connect(self._open_file)
 
+        # Quick View
+        self._quick_view_timer = QTimer(self)
+        self._quick_view_timer.setSingleShot(True)
+        self._quick_view_timer.setInterval(100)
+        self._quick_view_timer.timeout.connect(self._on_quick_view_timer_timeout)
+        self._pending_quick_view_path = ""
+        self.left_panel.active_item_changed.connect(self._on_active_item_changed)
+        self.right_panel.active_item_changed.connect(self._on_active_item_changed)
+
         # Update Semantic prompt when path changes
         self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
         self.right_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
@@ -605,6 +614,35 @@ class MainWindow(QMainWindow):
     def cmd_ToggleBetweenPanels(self) -> None:
         self.toggle_panel_focus()
 
+    def _on_active_item_changed(self, filepath: str) -> None:
+        panel = self.sender()
+        if panel == self.active_panel:
+            opp = self._opposite_panel()
+            if opp and opp.is_quick_view_active():
+                self._pending_quick_view_path = filepath
+                self._quick_view_timer.start()
+
+    def _on_quick_view_timer_timeout(self) -> None:
+        opp = self._opposite_panel()
+        if opp and opp.is_quick_view_active() and self._pending_quick_view_path:
+            opp.update_quick_view(self._pending_quick_view_path)
+
+    def cmd_QuickView(self, checked: bool | None = None) -> None:
+        if not self.active_panel:
+            return
+        opp = self._opposite_panel()
+        if not opp:
+            return
+        is_active = opp.is_quick_view_active()
+        opp.set_quick_view_mode(not is_active)
+        if not is_active:
+            # Turned on
+            entry = self.active_panel.current_model().get_active_entry()
+            if entry:
+                opp.update_quick_view(entry.path)
+        if hasattr(self, '_update_view_actions_state'):
+            self._update_view_actions_state()
+
     def keyPressEvent(self, event: QKeyEvent) -> None:
         cmd = HotkeyManager().resolve_key("Main", event)
         if cmd:
@@ -615,6 +653,16 @@ class MainWindow(QMainWindow):
 
     def _set_active_panel(self, panel: FilePanel) -> None:
         if self._last_active_panel != panel:
+            # Symmetric Flip for Quick View
+            if panel.is_quick_view_active():
+                panel.set_quick_view_mode(False)
+                opp = self.left_panel if panel == self.right_panel else self.right_panel
+                opp.set_quick_view_mode(True)
+                # Immediately load selected item
+                entry = panel.current_model().get_active_entry()
+                if entry:
+                    opp.update_quick_view(entry.path)
+
             if self._last_active_panel:
                 self._last_active_panel.path_edit.setStyleSheet(
                     "QLineEdit { border: 1px solid #CCC; padding: 2px; }"
@@ -640,6 +688,9 @@ class MainWindow(QMainWindow):
         model = self.active_panel.current_model()
         is_flat = model.flat_view if model else False
 
+        opp = self._opposite_panel()
+        is_quick = opp.is_quick_view_active() if opp else False
+
         if not hasattr(self, '_cmd_actions'):
             return
 
@@ -654,6 +705,7 @@ class MainWindow(QMainWindow):
         set_checked("cm_ColumnsView", is_cols)
         set_checked("cm_ThumbnailsView", is_thumb)
         set_checked("cm_FlatView", is_flat)
+        set_checked("cm_QuickView", is_quick)
 
     def _on_app_state_changed(self, state: Qt.ApplicationState) -> None:
         active = (state == Qt.ApplicationState.ApplicationActive)
@@ -665,13 +717,13 @@ class MainWindow(QMainWindow):
     def _on_focus_changed(self, old: QWidget | None, now: QWidget | None) -> None:
         if not now:
             return
-        p = now
+        p: QWidget | None = now
         while p:
-            if p == self.left_panel:
-                self._set_active_panel(self.left_panel)
-                break
-            elif p == self.right_panel:
-                self._set_active_panel(self.right_panel)
+            if isinstance(p, FilePanel):
+                if p.is_quick_view_active() and p._quick_view_container:
+                    if p._quick_view_container.isAncestorOf(now) or now == p._quick_view_container:
+                        break
+                self._set_active_panel(p)
                 break
             p = p.parentWidget()
 
@@ -1248,6 +1300,13 @@ class MainWindow(QMainWindow):
         act_flat.triggered.connect(self.cmd_FlatView)
         show_menu.addAction(act_flat)
         add_act("cm_FlatView", act_flat)
+
+        act_quick = QAction(tr("&Quick View Panel"), self, checkable=True)
+        act_quick.setShortcut(QKeySequence("Meta+Q"))
+        act_quick.triggered.connect(self.cmd_QuickView)
+        show_menu.addAction(act_quick)
+        add_act("cm_QuickView", act_quick)
+        self.act_quick = act_quick
 
         act_tree = QAction(tr("Tree View (Replace)"), self, checkable=True)
         act_tree.triggered.connect(self.cmd_TreeView)
@@ -4650,10 +4709,6 @@ originally written in Pascal (Lazarus/FPC).</p>
             for tab in panel.tabs:
                 tab.set_tree_mode(mode)
 
-    def cmd_QuickView(self) -> None:
-        """Toggle quick file preview in the opposite panel."""
-        target = self._opposite_panel()
-        target.toggle_quick_view()
 
     def cmd_QuickSearch(self) -> None:
         if self.active_panel:

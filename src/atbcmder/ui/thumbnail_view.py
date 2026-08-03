@@ -29,6 +29,7 @@ class ThumbnailView(QListView):
     activated_entry = Signal(FileEntry)
     space_pressed = Signal(int)
     files_dropped = Signal(list, str, bool)
+    active_item_changed = Signal(str)
 
     THUMB_SIZE = 96
     GRID_W = 140
@@ -86,6 +87,9 @@ class ThumbnailView(QListView):
     def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
         if current.isValid():
             self.model().set_active_row(current.row())
+            entry = self.model().entry_at(current.row())
+            if entry:
+                self.active_item_changed.emit(str(entry.path))
         else:
             self.model().set_active_row(-1)
 

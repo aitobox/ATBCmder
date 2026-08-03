@@ -9,6 +9,7 @@ from .media_panel import MediaPanel
 from .document_panel import DocumentPanel
 from .data_panel import DataPanel
 from .pdf_panel import PdfPanel
+from .image_panel import ImagePanel
 from atbcmder.core.i18n import tr
 
 
@@ -67,6 +68,8 @@ class UniversalViewerDialog(QMainWindow):
                 fallback.load(self.filepath)
 
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
+        if ext in ImagePanel.SUPPORTED_EXTENSIONS:
+            return ImagePanel(self)
         if ext in PdfPanel.SUPPORTED_EXTENSIONS:
             try:
                 from PySide6.QtPdfWidgets import QPdfView  # noqa: F401

@@ -17,7 +17,7 @@ msgstr "ミリ秒"
 msgid "%d differences"
 msgstr "%d 個の相违点"
 
-#: src/atbcmder/ui/main_window.py:4675
+#: src/atbcmder/ui/main_window.py:4687
 msgid "%d items"
 msgstr "%d 個のアイテム"
 
@@ -34,7 +34,7 @@ msgstr "%d/%d ファイルが完了しました (%s/%s)"
 msgid "%d of %d files completed."
 msgstr "%d/%d ファイルが完了しました。"
 
-#: src/atbcmder/ui/main_window.py:4775
+#: src/atbcmder/ui/main_window.py:4787
 msgid "%d results via %s"
 msgstr "%s 経由の %d 件の結果"
 
@@ -42,15 +42,15 @@ msgstr "%s 経由の %d 件の結果"
 msgid "%s $"
 msgstr "%s $"
 
-#: src/atbcmder/ui/main_window.py:4742
+#: src/atbcmder/ui/main_window.py:4754
 msgid "%s %d matching items"
 msgstr "%s %d 件の一致アイテム"
 
-#: src/atbcmder/ui/main_window.py:2599
+#: src/atbcmder/ui/main_window.py:2605
 msgid "%s Progress"
 msgstr "%s の進行状況"
 
-#: src/atbcmder/ui/main_window.py:1412
+#: src/atbcmder/ui/main_window.py:1418
 msgid "&About"
 msgstr "本製品について(&A)"
 
@@ -58,7 +58,7 @@ msgstr "本製品について(&A)"
 msgid "&Close Tab"
 msgstr "タブを閉じる(&C)"
 
-#: src/atbcmder/ui/main_window.py:1390
+#: src/atbcmder/ui/main_window.py:1396
 msgid "&Contents"
 msgstr "内容(&C)"
 
@@ -79,7 +79,7 @@ msgstr "ファイルを解凍・抽出(&E)…"
 msgid "&Flat view"
 msgstr "フラットビュー(&F)"
 
-#: src/atbcmder/ui/main_window.py:1389
+#: src/atbcmder/ui/main_window.py:1395
 msgid "&Help"
 msgstr "ヘルプ(&H)"
 
@@ -91,7 +91,7 @@ msgstr "水平パネル モード(&H)"
 msgid "&Import Configuration..."
 msgstr "設定をインポート(&I)..."
 
-#: src/atbcmder/ui/main_window.py:1400
+#: src/atbcmder/ui/main_window.py:1406
 msgid "&Keyboard"
 msgstr "キーボード(&K)"
 
@@ -155,7 +155,7 @@ msgstr "サムネイル表示 (&T)"
 msgid "&Verify Checksum..."
 msgstr "チェックサムを確認(&V)…"
 
-#: src/atbcmder/ui/main_window.py:1405
+#: src/atbcmder/ui/main_window.py:1411
 msgid "&Visit ATBCmder Website"
 msgstr "ATBCmder Web サイトにアクセス(&V)"
 
@@ -163,7 +163,7 @@ msgstr "ATBCmder Web サイトにアクセス(&V)"
 msgid "(No history yet)"
 msgstr "(履歴はありません)"
 
-#: src/atbcmder/ui/main_window.py:3870
+#: src/atbcmder/ui/main_window.py:3876
 msgid "(No saved connections)"
 msgstr "(保存された接続はありません)"
 
@@ -243,11 +243,11 @@ msgstr "「%s」という名前の接続はすでに存在します。\n別の�
 msgid "A dual-pane file manager for macOS."
 msgstr "macOS 用のデュアルペイン ファイル マネージャー。"
 
-#: src/atbcmder/ui/main_window.py:4774
+#: src/atbcmder/ui/main_window.py:4786
 msgid "AI"
 msgstr "AI"
 
-#: src/atbcmder/ui/main_window.py:4397
+#: src/atbcmder/ui/main_window.py:4409
 #: src/atbcmder/ui/options/page_semantic_filter.py:191
 msgid "AI Provider"
 msgstr "AIプロバイダー"
@@ -337,12 +337,12 @@ msgstr "インデックス 9 によるタブのアクティブ化"
 msgid "Activate panel on tab click"
 msgstr "タブをクリックしてパネルをアクティブにする"
 
-#: src/atbcmder/ui/main_window.py:3428
-#: src/atbcmder/ui/main_window.py:3431
+#: src/atbcmder/ui/main_window.py:3434
+#: src/atbcmder/ui/main_window.py:3437
 msgid "Active Searches"
 msgstr "アクティブな検索"
 
-#: src/atbcmder/ui/main_window.py:3431
+#: src/atbcmder/ui/main_window.py:3437
 msgid "Active search dialogs:\n\n"
 msgstr "アクティブな検索ダイアログ：\n\n"
 
@@ -378,7 +378,7 @@ msgstr "コマンドラインにパスとファイル名を追加"
 msgid "Add Path to Command Line"
 msgstr "コマンドラインにパスを追加"
 
-#: src/atbcmder/ui/main_window.py:3895
+#: src/atbcmder/ui/main_window.py:3901
 msgid "Add Plugin"
 msgstr "プラグインの追加"
 
@@ -426,7 +426,7 @@ msgstr "高度なフィルター"
 msgid "All Files (*)"
 msgstr "すべてのファイル (*)"
 
-#: src/atbcmder/ui/main_window.py:3439
+#: src/atbcmder/ui/main_window.py:3445
 msgid "All search dialogs closed"
 msgstr "すべての検索ダイアログが閉じられました"
 
@@ -476,11 +476,11 @@ msgstr "アーカイブ形式:"
 msgid "Archive Parameters"
 msgstr "アーカイブパラメータ"
 
-#: src/atbcmder/ui/main_window.py:3285
+#: src/atbcmder/ui/main_window.py:3291
 msgid "Archive test FAILED for:\n%s"
 msgstr "アーカイブテストが失敗しました：\n%s"
 
-#: src/atbcmder/ui/main_window.py:3278
+#: src/atbcmder/ui/main_window.py:3284
 msgid "Archive test passed for:\n%s"
 msgstr "アーカイブテストが合格しました：\n%s"
 
@@ -501,13 +501,13 @@ msgstr ""
 "アーカイブ (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.tx"
 "z *.7z)"
 
-#: src/atbcmder/ui/main_window.py:2878
+#: src/atbcmder/ui/main_window.py:2884
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr "%d 個のアイテムを完全にワイプ (安全な削除) してもよろしいですか?データは復元できません。"
 
-#: src/atbcmder/ui/main_window.py:2624
+#: src/atbcmder/ui/main_window.py:2630
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "%d 個のアイテムを削除してもよろしいですか?"
 
@@ -544,7 +544,7 @@ msgstr "尋ねる"
 msgid "Asymmetric (Delete target if missing in source)"
 msgstr "非対称 (ソースにない場合はターゲットを削除)"
 
-#: src/atbcmder/ui/main_window.py:1649
+#: src/atbcmder/ui/main_window.py:1655
 msgid "Attributes"
 msgstr "属性"
 
@@ -595,7 +595,7 @@ msgstr "平均モード"
 msgid "Average mode padding factor:"
 msgstr "平均モード パディング係数:"
 
-#: src/atbcmder/ui/main_window.py:4668
+#: src/atbcmder/ui/main_window.py:4680
 msgid "Average size: %d bytes"
 msgstr "平均サイズ: %d バイト"
 
@@ -604,7 +604,7 @@ msgstr "平均サイズ: %d バイト"
 msgid "Background"
 msgstr "バックグラウンド"
 
-#: src/atbcmder/ui/main_window.py:1383
+#: src/atbcmder/ui/main_window.py:1389
 msgid "Background &Operations..."
 msgstr "バックグラウンド操作(&O)..."
 
@@ -625,7 +625,7 @@ msgstr "バックアップファイル"
 msgid "BackupRestore"
 msgstr "バックアップ復元"
 
-#: src/atbcmder/ui/main_window.py:3746
+#: src/atbcmder/ui/main_window.py:3752
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "バーファイル (*.bar);;すべてのファイル (*)"
 
@@ -639,7 +639,10 @@ msgid ""
 "Store, it runs inside a secure Sandbox.\n\nTo function properly "
 "as a file manager, it needs your permission to access critical f"
 "olders. Please click the buttons below to grant access."
-msgstr "このバージョンの ATBCmder は Mac App Store 経由で配布されているため、安全なサンドボックス内で実行されます。\n\nファイルマネージャーとして正常に機能するには、重要なフォルダーへのアクセス許可が必要です。以下のボタンをクリックしてアクセスを許可してください。"
+msgstr ""
+"このバージョンの ATBCmder は Mac App Store 経由で配布されているため、安全なサンドボックス内で実行されま"
+"す。\n\nファイルマネージャーとして正常に機能するには、重要なフォルダーへのアクセス許可が必要です。以下のボタンをクリックして"
+"アクセスを許可してください。"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
@@ -680,7 +683,7 @@ msgstr "ネットワーク共有を参照する"
 msgid "Buffer size (bytes):"
 msgstr "バッファサイズ (バイト):"
 
-#: src/atbcmder/ui/main_window.py:4520
+#: src/atbcmder/ui/main_window.py:4532
 msgid "Building Flat View..."
 msgstr "建物のフラット ビュー..."
 
@@ -733,12 +736,12 @@ msgstr "スペースを計算する"
 msgid "Calculate statistics"
 msgstr "統計を計算する"
 
-#: src/atbcmder/ui/main_window.py:3204
+#: src/atbcmder/ui/main_window.py:3210
 msgid "Calculation cancelled"
 msgstr "計算がキャンセルされました"
 
-#: src/atbcmder/ui/main_window.py:2689
-#: src/atbcmder/ui/main_window.py:4407
+#: src/atbcmder/ui/main_window.py:2695
+#: src/atbcmder/ui/main_window.py:4419
 #: src/atbcmder/ui/archive_dlg.py:402
 #: src/atbcmder/ui/copy_dialog.py:122
 #: src/atbcmder/ui/copy_dialog.py:373
@@ -806,7 +809,7 @@ msgstr "画像を読み込めません：\n%s"
 msgid "Cannot preview: %s"
 msgstr "プレビューできません: %s"
 
-#: src/atbcmder/ui/main_window.py:3292
+#: src/atbcmder/ui/main_window.py:3298
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "アーカイブをテストできません：\n%s\n\n%s"
 
@@ -882,7 +885,7 @@ msgstr "変更パネルルート"
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "変更はすぐに適用されます。ここでいつでも元に戻せます。"
 
-#: src/atbcmder/ui/main_window.py:1395
+#: src/atbcmder/ui/main_window.py:1401
 #: src/atbcmder/ui/options/page_hotkeys.py:121
 msgid "Check for New Version"
 msgstr "新しいバージョンを確認する"
@@ -1092,7 +1095,7 @@ msgstr "コマンド"
 msgid "Command Line in Current Path"
 msgstr "現在のパスのコマンドライン"
 
-#: src/atbcmder/ui/main_window.py:3647
+#: src/atbcmder/ui/main_window.py:3653
 msgid "Command Parameters (Debug)"
 msgstr "コマンドパラメータ (デバッグ)"
 
@@ -1113,7 +1116,7 @@ msgstr "コマンド："
 msgid "Commands"
 msgstr "コマンド"
 
-#: src/atbcmder/ui/main_window.py:3077
+#: src/atbcmder/ui/main_window.py:3083
 msgid "Comment for %s:"
 msgstr "%s のコメント："
 
@@ -1122,7 +1125,7 @@ msgstr "%s のコメント："
 msgid "Compare"
 msgstr "比較"
 
-#: src/atbcmder/ui/main_window.py:3317
+#: src/atbcmder/ui/main_window.py:3323
 #: src/atbcmder/ui/options/page_hotkeys.py:29
 msgid "Compare Contents"
 msgstr "内容を比較"
@@ -1217,11 +1220,11 @@ msgstr "設定"
 msgid "Configuration / options"
 msgstr "構成/オプション"
 
-#: src/atbcmder/ui/main_window.py:3984
+#: src/atbcmder/ui/main_window.py:3990
 msgid "Configuration exported to {0}"
 msgstr "構成を {0} にエクスポートしました"
 
-#: src/atbcmder/ui/main_window.py:4014
+#: src/atbcmder/ui/main_window.py:4020
 msgid "Configuration imported from {0}"
 msgstr "{0} からインポートされた構成"
 
@@ -1264,7 +1267,7 @@ msgstr "カスタム列の構成"
 msgid "Configure Directory Hotlist"
 msgstr "ディレクトリホットリストの構成"
 
-#: src/atbcmder/ui/main_window.py:3404
+#: src/atbcmder/ui/main_window.py:3410
 msgid "Configure Directory Hotlist..."
 msgstr "常用ディレクトリの設定..."
 
@@ -1377,7 +1380,7 @@ msgstr "表示オプションの構成"
 msgid "Configure Viewer"
 msgstr "ビューアの設定"
 
-#: src/atbcmder/ui/main_window.py:4399
+#: src/atbcmder/ui/main_window.py:4411
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "セマンティック フィルターを使用する前に AI プロバイダーを構成します。"
 
@@ -1390,12 +1393,12 @@ msgstr "設定..."
 msgid "Confirm"
 msgstr "確認する"
 
-#: src/atbcmder/ui/main_window.py:2623
+#: src/atbcmder/ui/main_window.py:2629
 #: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
 msgstr "削除の確認"
 
-#: src/atbcmder/ui/main_window.py:4964
+#: src/atbcmder/ui/main_window.py:4976
 msgid "Confirm Exit"
 msgstr "終了の確認"
 
@@ -1408,7 +1411,7 @@ msgstr "ファイルの上書きを確認する"
 msgid "Confirm Synchronization"
 msgstr "同期の確認"
 
-#: src/atbcmder/ui/main_window.py:2877
+#: src/atbcmder/ui/main_window.py:2883
 msgid "Confirm Wipe"
 msgstr "ワイプの確認"
 
@@ -1507,16 +1510,16 @@ msgid "Convert Case:"
 msgstr "大文字と小文字を変換:"
 
 #: src/atbcmder/ui/main_window.py:806
-#: src/atbcmder/ui/main_window.py:1577
-#: src/atbcmder/ui/main_window.py:2411
-#: src/atbcmder/ui/main_window.py:2450
-#: src/atbcmder/ui/main_window.py:2590
+#: src/atbcmder/ui/main_window.py:1583
+#: src/atbcmder/ui/main_window.py:2417
+#: src/atbcmder/ui/main_window.py:2456
+#: src/atbcmder/ui/main_window.py:2596
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:358
 msgid "Copy"
 msgstr "コピー"
 
-#: src/atbcmder/ui/main_window.py:1599
+#: src/atbcmder/ui/main_window.py:1605
 msgid "Copy (to clipboard)"
 msgstr "コピー (クリップボードに)"
 
@@ -1568,8 +1571,8 @@ msgstr "名前をコピーする"
 msgid "Copy Names to Clipboard"
 msgstr "名前をクリップボードにコピー"
 
-#: src/atbcmder/ui/main_window.py:3033
-#: src/atbcmder/ui/main_window.py:3040
+#: src/atbcmder/ui/main_window.py:3039
+#: src/atbcmder/ui/main_window.py:3046
 msgid "Copy Progress"
 msgstr "コピーの進行状況"
 
@@ -1739,7 +1742,7 @@ msgstr "クリップボードにコピー"
 msgid "Correct links"
 msgstr "正しいリンク"
 
-#: src/atbcmder/ui/main_window.py:2825
+#: src/atbcmder/ui/main_window.py:2831
 msgid "Could not create link for %s:\n%s"
 msgstr "%s のリンクを作成できませんでした:\n%s"
 
@@ -1774,7 +1777,7 @@ msgid "Create &Hard Link..."
 msgstr "ハードリンクを作成(&H)"
 
 #: src/atbcmder/ui/main_window.py:816
-#: src/atbcmder/ui/main_window.py:2706
+#: src/atbcmder/ui/main_window.py:2712
 #: src/atbcmder/ui/options/page_hotkeys.py:283
 msgid "Create Directory"
 msgstr "ディレクトリの作成"
@@ -1850,7 +1853,7 @@ msgstr "カスタムサイズ:"
 msgid "Custom columns configuration"
 msgstr "カスタム列の構成"
 
-#: src/atbcmder/ui/main_window.py:1594
+#: src/atbcmder/ui/main_window.py:1600
 msgid "Cut"
 msgstr "切り取り"
 
@@ -1886,7 +1889,7 @@ msgstr "DSX プラグインのオプション"
 msgid "Dark"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1645
+#: src/atbcmder/ui/main_window.py:1651
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
 msgstr "日付"
@@ -1925,8 +1928,8 @@ msgid "Default format:"
 msgstr "デフォルトの形式:"
 
 #: src/atbcmder/ui/main_window.py:821
-#: src/atbcmder/ui/main_window.py:1587
-#: src/atbcmder/ui/main_window.py:2688
+#: src/atbcmder/ui/main_window.py:1593
+#: src/atbcmder/ui/main_window.py:2694
 #: src/atbcmder/ui/network_sidebar.py:73
 #: src/atbcmder/ui/options/page_log.py:163
 msgid "Delete"
@@ -1944,7 +1947,7 @@ msgstr "ファイルの削除"
 msgid "Delete Full Files List"
 msgstr "完全なファイルリストを削除"
 
-#: src/atbcmder/ui/main_window.py:2633
+#: src/atbcmder/ui/main_window.py:2639
 msgid "Delete Progress"
 msgstr "削除の進行状況"
 
@@ -1981,11 +1984,11 @@ msgstr "全ファイルリストの削除"
 msgid "DeleteSelectedFilesList"
 msgstr "選択したファイルリストの削除"
 
-#: src/atbcmder/ui/main_window.py:4357
+#: src/atbcmder/ui/main_window.py:4369
 msgid "Describe files to find..."
 msgstr "検索するファイルについて説明します..."
 
-#: src/atbcmder/ui/main_window.py:3776
+#: src/atbcmder/ui/main_window.py:3782
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:598
 msgid "Description"
@@ -2014,7 +2017,7 @@ msgstr "現在の名前のすべての選択を解除"
 msgid "Deselect Everything"
 msgstr "すべての選択を解除"
 
-#: src/atbcmder/ui/main_window.py:4212
+#: src/atbcmder/ui/main_window.py:4224
 msgid "Deselect Group"
 msgstr "グループの選択を解除"
 
@@ -2039,7 +2042,7 @@ msgstr "パターンの選択を解除"
 msgid "Deselect all"
 msgstr "すべての選択を解除します"
 
-#: src/atbcmder/ui/main_window.py:4738
+#: src/atbcmder/ui/main_window.py:4750
 msgid "Deselected"
 msgstr "選択解除"
 
@@ -2201,7 +2204,7 @@ msgstr "ディスク操作"
 msgid "Do Any Cm Command"
 msgstr "任意の Cm コマンドを実行する"
 
-#: src/atbcmder/ui/main_window.py:3684
+#: src/atbcmder/ui/main_window.py:3690
 msgid "Do you really want to delete log file (%s)?"
 msgstr "本当にログ ファイル (%s) を削除しますか?"
 
@@ -2275,7 +2278,7 @@ msgstr "編集 - %s"
 msgid "Edit - %s*"
 msgstr "編集 - %s*"
 
-#: src/atbcmder/ui/main_window.py:3077
+#: src/atbcmder/ui/main_window.py:3083
 #: src/atbcmder/ui/options/page_hotkeys.py:37
 msgid "Edit Comment"
 msgstr "コメントの編集"
@@ -2430,38 +2433,38 @@ msgstr "アーカイブヘッダーを暗号化する"
 msgid "Ending (last character before a typed dot . must match)"
 msgstr "終了 (入力されたドットの前の最後の文字。一致する必要があります)"
 
-#: src/atbcmder/ui/main_window.py:2281
+#: src/atbcmder/ui/main_window.py:2287
 msgid "Enter Spotlight query:"
 msgstr "Spotlight クエリを入力します。"
 
-#: src/atbcmder/ui/main_window.py:3049
+#: src/atbcmder/ui/main_window.py:3055
 msgid "Enter filename:"
 msgstr "ファイル名を入力してください:"
 
-#: src/atbcmder/ui/main_window.py:2706
+#: src/atbcmder/ui/main_window.py:2712
 msgid "Enter folder name:"
 msgstr "フォルダー名を入力してください:"
 
-#: src/atbcmder/ui/main_window.py:3451
+#: src/atbcmder/ui/main_window.py:3457
 msgid "Enter name for tab set:"
 msgstr "タブセットの名前を入力してください："
 
-#: src/atbcmder/ui/main_window.py:2320
+#: src/atbcmder/ui/main_window.py:2326
 msgid "Enter name of new file:"
 msgstr "新しいファイルの名前を入力してください:"
 
-#: src/atbcmder/ui/main_window.py:2082
+#: src/atbcmder/ui/main_window.py:2088
 msgid "Enter new tab name:"
 msgstr "新しいタブ名を入力してください:"
 
 #: src/atbcmder/ui/main_window.py:243
-#: src/atbcmder/ui/main_window.py:4473
-#: src/atbcmder/ui/main_window.py:4687
+#: src/atbcmder/ui/main_window.py:4485
+#: src/atbcmder/ui/main_window.py:4699
 msgid "Enter shell command here..."
 msgstr "ここにシェルコマンドを入力してください..."
 
-#: src/atbcmder/ui/main_window.py:4207
-#: src/atbcmder/ui/main_window.py:4212
+#: src/atbcmder/ui/main_window.py:4219
+#: src/atbcmder/ui/main_window.py:4224
 msgid "Enter wildcard pattern (e.g. *.txt):"
 msgstr "ワイルドカード パターンを入力してください (例: *.txt):"
 
@@ -2469,9 +2472,9 @@ msgstr "ワイルドカード パターンを入力してください (例: *.tx
 msgid "Equal"
 msgstr "等しい"
 
-#: src/atbcmder/ui/main_window.py:1479
-#: src/atbcmder/ui/main_window.py:2711
-#: src/atbcmder/ui/main_window.py:2736
+#: src/atbcmder/ui/main_window.py:1485
+#: src/atbcmder/ui/main_window.py:2717
+#: src/atbcmder/ui/main_window.py:2742
 #: src/atbcmder/ui/viewer.py:96
 #: src/atbcmder/ui/editor.py:82
 #: src/atbcmder/ui/editor.py:95
@@ -2488,7 +2491,7 @@ msgstr "エラー"
 msgid "Error Applying Permissions"
 msgstr "権限の適用中にエラーが発生しました"
 
-#: src/atbcmder/ui/main_window.py:2825
+#: src/atbcmder/ui/main_window.py:2831
 msgid "Error Creating %s"
 msgstr "%s の作成中にエラーが発生しました"
 
@@ -2496,7 +2499,7 @@ msgstr "%s の作成中にエラーが発生しました"
 msgid "Error Reading File"
 msgstr "ファイル読み取りエラー"
 
-#: src/atbcmder/ui/main_window.py:4868
+#: src/atbcmder/ui/main_window.py:4880
 msgid "Error Running Command"
 msgstr "コマンド実行中のエラー"
 
@@ -2555,7 +2558,7 @@ msgstr "シェルコマンドを実行する"
 msgid "ExecuteDOSCommand"
 msgstr "DOSコマンドの実行"
 
-#: src/atbcmder/ui/main_window.py:4594
+#: src/atbcmder/ui/main_window.py:4606
 msgid "Executed"
 msgstr "実行されました"
 
@@ -2599,8 +2602,8 @@ msgstr "タグを展開する"
 msgid "ExpandAll"
 msgstr "すべて展開"
 
-#: src/atbcmder/ui/main_window.py:3974
-#: src/atbcmder/ui/main_window.py:3981
+#: src/atbcmder/ui/main_window.py:3980
+#: src/atbcmder/ui/main_window.py:3987
 #: src/atbcmder/ui/options/page_hotkeys.py:194
 msgid "Export Configuration"
 msgstr "設定のエクスポート"
@@ -2613,7 +2616,7 @@ msgstr "設定をファイルにエクスポート"
 msgid "Ext"
 msgstr "拡張子"
 
-#: src/atbcmder/ui/main_window.py:1637
+#: src/atbcmder/ui/main_window.py:1643
 msgid "Extension"
 msgstr "拡張子"
 
@@ -2660,7 +2663,7 @@ msgstr "アーカイブからファイルを抽出する"
 msgid "Extract files from archive"
 msgstr "アーカイブからファイルを抽出する"
 
-#: src/atbcmder/ui/main_window.py:1566
+#: src/atbcmder/ui/main_window.py:1572
 msgid "Extract here..."
 msgstr "ここに抽出…"
 
@@ -2685,35 +2688,35 @@ msgstr "抽出は正常に完了しました。"
 msgid "F&avorites"
 msgstr "お気に入り"
 
-#: src/atbcmder/ui/main_window.py:1691
+#: src/atbcmder/ui/main_window.py:1697
 msgid "F10 Exit"
 msgstr "F10出口"
 
-#: src/atbcmder/ui/main_window.py:1684
+#: src/atbcmder/ui/main_window.py:1690
 msgid "F3 View"
 msgstr "F3ビュー"
 
-#: src/atbcmder/ui/main_window.py:1685
+#: src/atbcmder/ui/main_window.py:1691
 msgid "F4 Edit"
 msgstr "F4編集"
 
-#: src/atbcmder/ui/main_window.py:1686
+#: src/atbcmder/ui/main_window.py:1692
 msgid "F5 Copy"
 msgstr "F5 コピー"
 
-#: src/atbcmder/ui/main_window.py:1687
+#: src/atbcmder/ui/main_window.py:1693
 msgid "F6 Move"
 msgstr "F6 移動"
 
-#: src/atbcmder/ui/main_window.py:1688
+#: src/atbcmder/ui/main_window.py:1694
 msgid "F7 Mkdir"
 msgstr "F7 ムクディル"
 
-#: src/atbcmder/ui/main_window.py:1689
+#: src/atbcmder/ui/main_window.py:1695
 msgid "F8 Delete"
 msgstr "F8 削除"
 
-#: src/atbcmder/ui/main_window.py:1690
+#: src/atbcmder/ui/main_window.py:1696
 msgid "F9 Refresh"
 msgstr "F9 更新"
 
@@ -2723,11 +2726,11 @@ msgstr "F9 更新"
 msgid "Failed"
 msgstr "失敗しました"
 
-#: src/atbcmder/ui/main_window.py:3982
+#: src/atbcmder/ui/main_window.py:3988
 msgid "Failed to export configuration: {0}"
 msgstr "構成をエクスポートできませんでした: {0}"
 
-#: src/atbcmder/ui/main_window.py:4005
+#: src/atbcmder/ui/main_window.py:4011
 msgid "Failed to import configuration: {0}"
 msgstr "構成のインポートに失敗しました: {0}"
 
@@ -2740,7 +2743,7 @@ msgstr "失敗しました: %s"
 msgid "Fast"
 msgstr "速い"
 
-#: src/atbcmder/ui/main_window.py:3472
+#: src/atbcmder/ui/main_window.py:3478
 #: src/atbcmder/ui/options/page_favorite_tabs.py:16
 msgid "Favorite Tabs"
 msgstr "お気に入りのタブ"
@@ -2750,11 +2753,11 @@ msgid "Favorites configuration"
 msgstr "お気に入りの設定"
 
 #: src/atbcmder/ui/main_window.py:794
-#: src/atbcmder/ui/main_window.py:1669
+#: src/atbcmder/ui/main_window.py:1675
 msgid "File"
 msgstr "ファイル"
 
-#: src/atbcmder/ui/main_window.py:3318
+#: src/atbcmder/ui/main_window.py:3324
 msgid "File '%s' not found in opposite panel."
 msgstr "反対側のパネルにファイル '%s' が見つかりません。"
 
@@ -2882,11 +2885,11 @@ msgstr "ファイルは同一です"
 msgid "Files first"
 msgstr "最初にファイル"
 
-#: src/atbcmder/ui/main_window.py:2864
+#: src/atbcmder/ui/main_window.py:2870
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "ファイル: %d、ディレクトリ: %d、サイズ: %s (%d バイト)"
 
-#: src/atbcmder/ui/main_window.py:2868
+#: src/atbcmder/ui/main_window.py:2874
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "ファイル: %d、ディレクトリ: %d、サイズ: ??? (???)"
 
@@ -2910,7 +2913,7 @@ msgstr "ファイルを名前でフィルタリングする"
 msgid "Filter Files by Pattern"
 msgstr "パターンによるファイルのフィルタリング"
 
-#: src/atbcmder/ui/main_window.py:4567
+#: src/atbcmder/ui/main_window.py:4579
 msgid "Filter cleared"
 msgstr "フィルターがクリアされました"
 
@@ -3082,7 +3085,7 @@ msgstr "最も安全なアイテムに焦点を当てる"
 msgid "Focus on safest"
 msgstr "最も安全なものに焦点を当てる"
 
-#: src/atbcmder/ui/main_window.py:1664
+#: src/atbcmder/ui/main_window.py:1670
 msgid "Folder"
 msgstr "フォルダー"
 
@@ -3327,6 +3330,7 @@ msgstr "前のファイルに移動"
 msgid "Grant Access to External Disks (/Volumes)"
 msgstr "外部ディスクへのアクセスを許可 (/Volumes)"
 
+#: src/atbcmder/ui/main_window.py:1376
 #: src/atbcmder/ui/permission_onboarding.py:16
 msgid "Grant Filesystem Access"
 msgstr "ファイルシステムアクセスの許可"
@@ -3345,15 +3349,15 @@ msgstr "グループ"
 msgid "GroupRename"
 msgstr "グループ名の変更"
 
-#: src/atbcmder/ui/main_window.py:4659
+#: src/atbcmder/ui/main_window.py:4671
 msgid "Grouping applied"
 msgstr "グループ化が適用されました"
 
-#: src/atbcmder/ui/main_window.py:4646
+#: src/atbcmder/ui/main_window.py:4658
 msgid "Grouping cleared"
 msgstr "グループ化がクリアされました"
 
-#: src/atbcmder/ui/main_window.py:2802
+#: src/atbcmder/ui/main_window.py:2808
 msgid "Hard Link"
 msgstr "ハードリンク"
 
@@ -3396,7 +3400,7 @@ msgstr "ヘルプコンテンツ"
 msgid "Help index"
 msgstr "ヘルプインデックス"
 
-#: src/atbcmder/ui/main_window.py:3609
+#: src/atbcmder/ui/main_window.py:3615
 msgid "Help — ATBCmder"
 msgstr "ヘルプ — ATBCmder"
 
@@ -3506,9 +3510,9 @@ msgstr "画像の閲覧"
 msgid "Images"
 msgstr "画像"
 
-#: src/atbcmder/ui/main_window.py:3989
-#: src/atbcmder/ui/main_window.py:3994
-#: src/atbcmder/ui/main_window.py:4004
+#: src/atbcmder/ui/main_window.py:3995
+#: src/atbcmder/ui/main_window.py:4000
+#: src/atbcmder/ui/main_window.py:4010
 #: src/atbcmder/ui/options/page_hotkeys.py:243
 msgid "Import Configuration"
 msgstr "設定のインポート"
@@ -3517,7 +3521,7 @@ msgstr "設定のインポート"
 msgid "Import configuration from file"
 msgstr "ファイルから構成をインポートする"
 
-#: src/atbcmder/ui/main_window.py:3995
+#: src/atbcmder/ui/main_window.py:4001
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
@@ -3609,7 +3613,7 @@ msgstr "選択の反転"
 msgid "Invert selection"
 msgstr "選択範囲を反転する"
 
-#: src/atbcmder/ui/main_window.py:4729
+#: src/atbcmder/ui/main_window.py:4741
 msgid "Inverted"
 msgstr "反転した"
 
@@ -3731,11 +3735,11 @@ msgstr "リストビューモード"
 msgid "List view"
 msgstr "リストビュー"
 
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3482
 msgid "Load Favorite Tabs"
 msgstr "お気に入りのタブセットを読み込む"
 
-#: src/atbcmder/ui/main_window.py:3702
+#: src/atbcmder/ui/main_window.py:3708
 msgid "Load List File"
 msgstr "リストファイルを読み込む"
 
@@ -3747,7 +3751,7 @@ msgstr "ファイルから名前をロード"
 msgid "Load Selection from Clipboard"
 msgstr "クリップボードから選択内容をロード"
 
-#: src/atbcmder/ui/main_window.py:2924
+#: src/atbcmder/ui/main_window.py:2930
 #: src/atbcmder/ui/options/page_hotkeys.py:253
 msgid "Load Selection from File"
 msgstr "ファイルから選択範囲をロード"
@@ -3760,7 +3764,7 @@ msgstr "ファイルから選択範囲をロード..."
 msgid "Load Tab"
 msgstr "「ロード」タブ"
 
-#: src/atbcmder/ui/main_window.py:3718
+#: src/atbcmder/ui/main_window.py:3724
 msgid "Load Tabs"
 msgstr "タブを読み込む"
 
@@ -3795,10 +3799,10 @@ msgstr "ログ"
 msgid "Log Command Line Parameters"
 msgstr "ログコマンドラインパラメータ"
 
-#: src/atbcmder/ui/main_window.py:3675
-#: src/atbcmder/ui/main_window.py:3683
-#: src/atbcmder/ui/main_window.py:3693
-#: src/atbcmder/ui/main_window.py:3695
+#: src/atbcmder/ui/main_window.py:3681
+#: src/atbcmder/ui/main_window.py:3689
+#: src/atbcmder/ui/main_window.py:3699
+#: src/atbcmder/ui/main_window.py:3701
 #: src/atbcmder/ui/options/page_log.py:233
 msgid "Log File"
 msgstr "ログファイル"
@@ -3807,16 +3811,16 @@ msgstr "ログファイル"
 msgid "Log errors"
 msgstr "エラーをログに記録する"
 
-#: src/atbcmder/ui/main_window.py:3691
+#: src/atbcmder/ui/main_window.py:3697
 msgid "Log file cleared"
 msgstr "ログファイルがクリアされました"
 
-#: src/atbcmder/ui/main_window.py:3675
+#: src/atbcmder/ui/main_window.py:3681
 #: src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr "ログファイルはまだ存在しません。"
 
-#: src/atbcmder/ui/main_window.py:3695
+#: src/atbcmder/ui/main_window.py:3701
 msgid "Log file does not exist."
 msgstr "ログファイルが存在しません。"
 
@@ -3844,7 +3848,7 @@ msgstr "ログローテーション"
 msgid "Log successful operations"
 msgstr "成功した操作をログに記録する"
 
-#: src/atbcmder/ui/main_window.py:3699
+#: src/atbcmder/ui/main_window.py:3705
 msgid "Log window cleared"
 msgstr "ログウィンドウがクリアされました"
 
@@ -3872,7 +3876,7 @@ msgstr "メイン"
 msgid "Make Directory"
 msgstr "ディレクトリの作成"
 
-#: src/atbcmder/ui/main_window.py:3885
+#: src/atbcmder/ui/main_window.py:3891
 msgid "Manage Connections..."
 msgstr "接続の管理..."
 
@@ -3880,7 +3884,7 @@ msgstr "接続の管理..."
 msgid "Manage Network Connections"
 msgstr "ネットワーク接続の管理"
 
-#: src/atbcmder/ui/main_window.py:3825
+#: src/atbcmder/ui/main_window.py:3831
 msgid "Map Network Drive"
 msgstr "ネットワークドライブの割り当て"
 
@@ -4115,9 +4119,9 @@ msgid "MouseOptions"
 msgstr "マウスオプション"
 
 #: src/atbcmder/ui/main_window.py:811
-#: src/atbcmder/ui/main_window.py:1572
-#: src/atbcmder/ui/main_window.py:2411
-#: src/atbcmder/ui/main_window.py:2590
+#: src/atbcmder/ui/main_window.py:1578
+#: src/atbcmder/ui/main_window.py:2417
+#: src/atbcmder/ui/main_window.py:2596
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:358
 msgid "Move"
@@ -4192,7 +4196,7 @@ msgstr "確認せずに移動する"
 msgid "Multi-&Rename Tool"
 msgstr "複数リネーム・ツール(&R)"
 
-#: src/atbcmder/ui/main_window.py:4130
+#: src/atbcmder/ui/main_window.py:4142
 msgid "Multi-Rename"
 msgstr "複数の名前変更"
 
@@ -4219,7 +4223,7 @@ msgstr "My Server (オプション - 空白の場合は自動生成)"
 msgid "My Server (optional)"
 msgstr "私のサーバー (オプション)"
 
-#: src/atbcmder/ui/main_window.py:1633
+#: src/atbcmder/ui/main_window.py:1639
 #: src/atbcmder/core/fs_model.py:65
 #: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -4254,11 +4258,11 @@ msgstr "ネットワーク切断(&D)"
 msgid "Network Browser"
 msgstr "ネットワークブラウザ"
 
-#: src/atbcmder/ui/main_window.py:3891
+#: src/atbcmder/ui/main_window.py:3897
 msgid "Network Disconnect"
 msgstr "ネットワーク接続の切断"
 
-#: src/atbcmder/ui/main_window.py:3779
+#: src/atbcmder/ui/main_window.py:3785
 msgid "Network VFS"
 msgstr "ネットワーク VFS"
 
@@ -4270,15 +4274,15 @@ msgstr "ネットワーク接続（一般）"
 msgid "Network disconnect (general)"
 msgstr "ネットワーク切断 (一般)"
 
-#: src/atbcmder/ui/main_window.py:3891
+#: src/atbcmder/ui/main_window.py:3897
 msgid "Network disconnect is not yet implemented."
 msgstr "ネットワーク切断はまだ実装されていません。"
 
-#: src/atbcmder/ui/main_window.py:3825
+#: src/atbcmder/ui/main_window.py:3831
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "ネットワークドライブの割り当てはこのプラットフォームではまだ実装されていません。"
 
-#: src/atbcmder/ui/main_window.py:1662
+#: src/atbcmder/ui/main_window.py:1668
 msgid "New"
 msgstr "新規"
 
@@ -4294,8 +4298,8 @@ msgstr "新しいブックマーク"
 msgid "New Directory"
 msgstr "新規ディレクトリ"
 
-#: src/atbcmder/ui/main_window.py:2320
-#: src/atbcmder/ui/main_window.py:3049
+#: src/atbcmder/ui/main_window.py:2326
+#: src/atbcmder/ui/main_window.py:3055
 msgid "New File"
 msgstr "新規ファイル"
 
@@ -4382,7 +4386,7 @@ msgstr "次へ選択済み"
 msgid "NextView"
 msgstr "次のビュー"
 
-#: src/atbcmder/ui/main_window.py:4588
+#: src/atbcmder/ui/main_window.py:4600
 msgid "No Semantic Command history"
 msgstr "セマンティックコマンド履歴なし"
 
@@ -4390,11 +4394,11 @@ msgstr "セマンティックコマンド履歴なし"
 msgid "No Sorting"
 msgstr "並べ替えなし"
 
-#: src/atbcmder/ui/main_window.py:3790
+#: src/atbcmder/ui/main_window.py:3796
 msgid "No VFS plugins available"
 msgstr "利用可能な VFS プラグインはありません"
 
-#: src/atbcmder/ui/main_window.py:3428
+#: src/atbcmder/ui/main_window.py:3434
 msgid "No active search dialogs."
 msgstr "アクティブな検索ダイアログはありません。"
 
@@ -4411,11 +4415,11 @@ msgstr "相违点はありません"
 msgid "No differences found"
 msgstr "相违点が見つかりませんでした"
 
-#: src/atbcmder/ui/main_window.py:3151
+#: src/atbcmder/ui/main_window.py:3157
 msgid "No directories to calculate"
 msgstr "計算するディレクトリはありません"
 
-#: src/atbcmder/ui/main_window.py:4567
+#: src/atbcmder/ui/main_window.py:4579
 msgid "No filter is active"
 msgstr "アクティブなフィルターはありません"
 
@@ -4428,11 +4432,11 @@ msgstr "一致する分割パーツが見つかりません。"
 msgid "No release notes found for version %s."
 msgstr "バージョン %s のリリース ノートが見つかりません。"
 
-#: src/atbcmder/ui/main_window.py:2290
+#: src/atbcmder/ui/main_window.py:2296
 msgid "No results found."
 msgstr "結果が見つかりませんでした。"
 
-#: src/atbcmder/ui/main_window.py:3472
+#: src/atbcmder/ui/main_window.py:3478
 msgid "No saved tab sets found."
 msgstr "保存されたタブ セットが見つかりません。"
 
@@ -4453,7 +4457,7 @@ msgstr "フィルターなし"
 msgid "Normal (Deflated)"
 msgstr "通常 (デフレート)"
 
-#: src/atbcmder/ui/main_window.py:2276
+#: src/atbcmder/ui/main_window.py:2282
 msgid "Not Available"
 msgstr "利用できません"
 
@@ -4468,7 +4472,7 @@ msgstr "ナムロック"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:2870
+#: src/atbcmder/ui/main_window.py:2876
 msgid "Occupied Space"
 msgstr "占有スペース"
 
@@ -4486,7 +4490,7 @@ msgstr "オフセット: 0"
 msgid "Old Name"
 msgstr "旧名"
 
-#: src/atbcmder/ui/main_window.py:1539
+#: src/atbcmder/ui/main_window.py:1545
 msgid "Open"
 msgstr "開く"
 
@@ -4548,7 +4552,7 @@ msgstr "オプションダイアログを開く"
 msgid "Open Path from History"
 msgstr "歴史から道を開く"
 
-#: src/atbcmder/ui/main_window.py:4406
+#: src/atbcmder/ui/main_window.py:4418
 msgid "Open Preferences"
 msgstr "設定を開く"
 
@@ -4560,11 +4564,11 @@ msgstr "オープンタブバリア"
 msgid "Open Terminal Window"
 msgstr "ターミナルウィンドウを開く"
 
-#: src/atbcmder/ui/main_window.py:3746
+#: src/atbcmder/ui/main_window.py:3752
 msgid "Open Toolbar File"
 msgstr "バーファイルを開く"
 
-#: src/atbcmder/ui/main_window.py:1544
+#: src/atbcmder/ui/main_window.py:1550
 msgid "Open With"
 msgstr "ファイルを開くアプリケーション"
 
@@ -4611,7 +4615,7 @@ msgstr "関連プログラムで開く"
 msgid "Operation"
 msgstr "操作"
 
-#: src/atbcmder/ui/main_window.py:2660
+#: src/atbcmder/ui/main_window.py:2666
 msgid "Operation Failed"
 msgstr "操作が失敗しました"
 
@@ -4715,7 +4719,7 @@ msgstr "オプションビュー"
 msgid "Other options"
 msgstr "その他のオプション"
 
-#: src/atbcmder/ui/main_window.py:1556
+#: src/atbcmder/ui/main_window.py:1562
 msgid "Other..."
 msgstr "その他…"
 
@@ -4781,7 +4785,7 @@ msgstr "ファイルをアーカイブにパックする"
 msgid "Pack files into archive"
 msgstr "ファイルをアーカイブにパックする"
 
-#: src/atbcmder/ui/main_window.py:1561
+#: src/atbcmder/ui/main_window.py:1567
 msgid "Pack here..."
 msgstr "ここでパック…"
 
@@ -4814,8 +4818,8 @@ msgstr "パラメータ:"
 msgid "Password:"
 msgstr "パスワード："
 
-#: src/atbcmder/ui/main_window.py:1604
-#: src/atbcmder/ui/main_window.py:1655
+#: src/atbcmder/ui/main_window.py:1610
+#: src/atbcmder/ui/main_window.py:1661
 msgid "Paste"
 msgstr "貼り付け"
 
@@ -4886,7 +4890,7 @@ msgstr "遊ぶ"
 msgid "Play Wave File"
 msgstr "Wave ファイルを再生する"
 
-#: src/atbcmder/ui/main_window.py:4130
+#: src/atbcmder/ui/main_window.py:4142
 msgid "Please select files to rename first."
 msgstr "最初に名前を変更するファイルを選択してください。"
 
@@ -4912,7 +4916,7 @@ msgstr "ポート:"
 msgid "Preferences"
 msgstr "設定"
 
-#: src/atbcmder/ui/main_window.py:1376
+#: src/atbcmder/ui/main_window.py:1382
 msgid "Preferences..."
 msgstr "設定..."
 
@@ -4999,8 +5003,8 @@ msgstr "プログラムのパス:"
 msgid "Programs"
 msgstr "プログラム"
 
-#: src/atbcmder/ui/main_window.py:1611
-#: src/atbcmder/ui/main_window.py:1676
+#: src/atbcmder/ui/main_window.py:1617
+#: src/atbcmder/ui/main_window.py:1682
 #: src/atbcmder/ui/options/page_toolbar.py:227
 #: src/atbcmder/core/commands/dummy_i18n.py:260
 msgid "Properties"
@@ -5131,7 +5135,7 @@ msgstr "順序を逆転(&v)"
 msgid "Read"
 msgstr "読み取り"
 
-#: src/atbcmder/ui/main_window.py:3778
+#: src/atbcmder/ui/main_window.py:3784
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
 msgstr "読み取り専用アーカイブ VFS"
@@ -5163,7 +5167,7 @@ msgstr "理由"
 msgid "Redo Last Action"
 msgstr "最後のアクションをやり直す"
 
-#: src/atbcmder/ui/main_window.py:1626
+#: src/atbcmder/ui/main_window.py:1632
 msgid "Refresh"
 msgstr "リフレッシュ"
 
@@ -5248,7 +5252,7 @@ msgstr "無関係なディレクトリホットリストを削除する"
 
 #: src/atbcmder/ui/main_window.py:827
 #: src/atbcmder/ui/main_window.py:832
-#: src/atbcmder/ui/main_window.py:1582
+#: src/atbcmder/ui/main_window.py:1588
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 #: src/atbcmder/ui/options/page_favorite_tabs.py:54
@@ -5256,7 +5260,7 @@ msgstr "無関係なディレクトリホットリストを削除する"
 msgid "Rename"
 msgstr "名前の変更"
 
-#: src/atbcmder/ui/main_window.py:2728
+#: src/atbcmder/ui/main_window.py:2734
 msgid "Rename '%s' to:"
 msgstr "「%s」の名前を次のように変更します:"
 
@@ -5264,7 +5268,7 @@ msgstr "「%s」の名前を次のように変更します:"
 msgid "Rename Errors"
 msgstr "名前変更エラー"
 
-#: src/atbcmder/ui/main_window.py:2727
+#: src/atbcmder/ui/main_window.py:2733
 #: src/atbcmder/ui/options/page_hotkeys.py:366
 msgid "Rename File"
 msgstr "ファイル名の変更"
@@ -5273,7 +5277,7 @@ msgstr "ファイル名の変更"
 msgid "Rename File In-Place"
 msgstr "ファイルの名前をその場で変更する"
 
-#: src/atbcmder/ui/main_window.py:2082
+#: src/atbcmder/ui/main_window.py:2088
 #: src/atbcmder/ui/file_panel.py:1098
 msgid "Rename Tab"
 msgstr "タブの名前を変更"
@@ -5383,7 +5387,7 @@ msgstr "再開します...お待ちください。"
 msgid "Reuse existing tab when possible"
 msgstr "可能であれば既存のタブを再利用する"
 
-#: src/atbcmder/ui/main_window.py:1618
+#: src/atbcmder/ui/main_window.py:1624
 msgid "Reveal in Finder"
 msgstr "ファインダーで表示"
 
@@ -5449,7 +5453,7 @@ msgstr "端末内で実行"
 msgid "Runtime properties"
 msgstr "ランタイムプロパティ"
 
-#: src/atbcmder/ui/main_window.py:3780
+#: src/atbcmder/ui/main_window.py:3786
 msgid "SMB VFS"
 msgstr "SMB VFS"
 
@@ -5482,7 +5486,7 @@ msgstr "接続の保存"
 msgid "Save Current Selection"
 msgstr "現在の選択内容を保存"
 
-#: src/atbcmder/ui/main_window.py:3451
+#: src/atbcmder/ui/main_window.py:3457
 msgid "Save Favorite Tabs"
 msgstr "お気に入りのタブセットを保存"
 
@@ -5502,7 +5506,7 @@ msgstr "選択範囲を保存"
 msgid "Save Selection State"
 msgstr "選択状態の保存"
 
-#: src/atbcmder/ui/main_window.py:2916
+#: src/atbcmder/ui/main_window.py:2922
 #: src/atbcmder/ui/options/page_hotkeys.py:383
 msgid "Save Selection to File"
 msgstr "選択範囲をファイルに保存"
@@ -5519,7 +5523,7 @@ msgstr "設定を保存する"
 msgid "Save Tab"
 msgstr "保存タブ"
 
-#: src/atbcmder/ui/main_window.py:3734
+#: src/atbcmder/ui/main_window.py:3740
 msgid "Save Tabs"
 msgstr "タブを保存"
 
@@ -5611,7 +5615,7 @@ msgstr "スクリプトマネージャー"
 msgid "Search"
 msgstr "検索"
 
-#: src/atbcmder/ui/main_window.py:3945
+#: src/atbcmder/ui/main_window.py:3951
 msgid "Search Configuration"
 msgstr "検索設定"
 
@@ -5619,7 +5623,7 @@ msgstr "検索設定"
 msgid "Search case"
 msgstr "検索ケース"
 
-#: src/atbcmder/ui/main_window.py:3945
+#: src/atbcmder/ui/main_window.py:3951
 msgid "Search configuration is available via the search dialog options."
 msgstr "検索設定は、検索ダイアログのオプションから利用できます。"
 
@@ -5695,7 +5699,7 @@ msgstr "次で検索"
 msgid "SearchInPrev"
 msgstr "前で検索"
 
-#: src/atbcmder/ui/main_window.py:4540
+#: src/atbcmder/ui/main_window.py:4552
 msgid "Searching with Spotlight..."
 msgstr "スポットライトで検索しています..."
 
@@ -5749,7 +5753,7 @@ msgstr "同じ名前のファイルをすべて選択 (&N)"
 msgid "Select All with Same Name and E&xtension"
 msgstr "同じ名前と拡張子のファイルをすべて選択 (&X)"
 
-#: src/atbcmder/ui/main_window.py:1491
+#: src/atbcmder/ui/main_window.py:1497
 msgid "Select Application"
 msgstr "アプリケーションの選択"
 
@@ -5773,7 +5777,7 @@ msgstr "ディレクトリの選択"
 msgid "Select Everything"
 msgstr "すべてを選択"
 
-#: src/atbcmder/ui/main_window.py:4207
+#: src/atbcmder/ui/main_window.py:4219
 #: src/atbcmder/ui/options/page_hotkeys.py:274
 msgid "Select Group"
 msgstr "グループの選択"
@@ -5861,7 +5865,7 @@ msgstr "ファイルを選択または選択解除します"
 msgid "Select program"
 msgstr "プログラムを選択する"
 
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3482
 msgid "Select tab set:"
 msgstr "タブセットを選択してください："
 
@@ -5869,11 +5873,11 @@ msgstr "タブセットを選択してください："
 msgid "SelectSave"
 msgstr "保存を選択"
 
-#: src/atbcmder/ui/main_window.py:4738
+#: src/atbcmder/ui/main_window.py:4750
 msgid "Selected"
 msgstr "選択済み"
 
-#: src/atbcmder/ui/main_window.py:4611
+#: src/atbcmder/ui/main_window.py:4623
 msgid "Selected %d visible items"
 msgstr "%d 個の表示アイテムを選択しました"
 
@@ -5881,11 +5885,11 @@ msgstr "%d 個の表示アイテムを選択しました"
 msgid "Selected items"
 msgstr "選択されたアイテム"
 
-#: src/atbcmder/ui/main_window.py:4614
+#: src/atbcmder/ui/main_window.py:4626
 msgid "Selection cleared"
 msgstr "選択がクリアされました"
 
-#: src/atbcmder/ui/main_window.py:4620
+#: src/atbcmder/ui/main_window.py:4632
 msgid "Selection inverted"
 msgstr "選択範囲が反転されました"
 
@@ -5893,11 +5897,11 @@ msgstr "選択範囲が反転されました"
 msgid "Semantic Command Help"
 msgstr "セマンティック コマンド ヘルプ"
 
-#: src/atbcmder/ui/main_window.py:4593
+#: src/atbcmder/ui/main_window.py:4605
 msgid "Semantic Command History"
 msgstr "セマンティックコマンド履歴"
 
-#: src/atbcmder/ui/main_window.py:4361
+#: src/atbcmder/ui/main_window.py:4373
 #: src/atbcmder/ui/options/page_semantic_filter.py:184
 #: src/atbcmder/ui/options/page_semantic_filter.py:91
 #: src/atbcmder/ui/options/page_hotkeys.py:393
@@ -5905,24 +5909,24 @@ msgstr "セマンティックコマンド履歴"
 msgid "Semantic Filter"
 msgstr "セマンティックフィルター"
 
-#: src/atbcmder/ui/main_window.py:4706
+#: src/atbcmder/ui/main_window.py:4718
 msgid "Semantic Filter cancelled after navigation"
 msgstr "ナビゲーション後にセマンティック フィルターがキャンセルされました"
 
-#: src/atbcmder/ui/main_window.py:4485
+#: src/atbcmder/ui/main_window.py:4497
 msgid "Semantic Filter closed"
 msgstr "セマンティックフィルターが閉じられています"
 
-#: src/atbcmder/ui/main_window.py:4350
+#: src/atbcmder/ui/main_window.py:4362
 msgid "Semantic Filter is disabled in Preferences"
 msgstr "セマンティック フィルターが環境設定で無効になっています"
 
-#: src/atbcmder/ui/main_window.py:4498
+#: src/atbcmder/ui/main_window.py:4510
 msgid "Semantic Filter only supports local macOS folders"
 msgstr "セマンティック フィルターはローカル macOS フォルダーのみをサポートします"
 
-#: src/atbcmder/ui/main_window.py:4658
-#: src/atbcmder/ui/main_window.py:4766
+#: src/atbcmder/ui/main_window.py:4670
+#: src/atbcmder/ui/main_window.py:4778
 msgid "Semantic: %s"
 msgstr "セマンティック: %s"
 
@@ -6010,7 +6014,7 @@ msgstr "ターゲットディレクトリをソースと同じに設定"
 msgid "Set UI Font"
 msgstr "UIフォントの設定"
 
-#: src/atbcmder/ui/main_window.py:4403
+#: src/atbcmder/ui/main_window.py:4415
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr "API キー、モデル、API ベース URL を設定で設定します。"
 
@@ -6079,7 +6083,7 @@ msgstr "相対パスの設定"
 msgid "Settings"
 msgstr "設定"
 
-#: src/atbcmder/ui/main_window.py:3969
+#: src/atbcmder/ui/main_window.py:3975
 msgid "Settings saved"
 msgstr "設定が保存されました"
 
@@ -6523,13 +6527,13 @@ msgstr "垂直タブの表示"
 msgid "Single Page"
 msgstr "単一ページ"
 
-#: src/atbcmder/ui/main_window.py:1641
+#: src/atbcmder/ui/main_window.py:1647
 #: src/atbcmder/core/fs_model.py:67
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Size"
 msgstr "サイズ"
 
-#: src/atbcmder/ui/main_window.py:4671
+#: src/atbcmder/ui/main_window.py:4683
 msgid "Size range: %d to %d bytes"
 msgstr "サイズ範囲: %d ～ %d バイト"
 
@@ -6575,7 +6579,7 @@ msgstr "ディレクトリホットリストのソート"
 msgid "Sort Folders First"
 msgstr "最初にフォルダーを並べ替える"
 
-#: src/atbcmder/ui/main_window.py:1631
+#: src/atbcmder/ui/main_window.py:1637
 msgid "Sort by"
 msgstr "ソートのキー"
 
@@ -6681,7 +6685,7 @@ msgstr "ソート済み"
 msgid "Sorting"
 msgstr "ソート中"
 
-#: src/atbcmder/ui/main_window.py:4641
+#: src/atbcmder/ui/main_window.py:4653
 msgid "Sorting applied"
 msgstr "ソートが適用されました"
 
@@ -6742,12 +6746,12 @@ msgstr "ファイルへの分割"
 msgid "Splitting file..."
 msgstr "ファイルを分割しています..."
 
-#: src/atbcmder/ui/main_window.py:2281
-#: src/atbcmder/ui/main_window.py:2289
+#: src/atbcmder/ui/main_window.py:2287
+#: src/atbcmder/ui/main_window.py:2295
 msgid "Spotlight Search"
 msgstr "スポットライト検索"
 
-#: src/atbcmder/ui/main_window.py:2302
+#: src/atbcmder/ui/main_window.py:2308
 msgid "Spotlight Search – %d result(s)"
 msgstr "スポットライト検索 – %d 件の結果"
 
@@ -6759,7 +6763,7 @@ msgstr "スポットライト検索..."
 msgid "Spotlight search (seconds):"
 msgstr "スポットライト検索 (秒):"
 
-#: src/atbcmder/ui/main_window.py:2277
+#: src/atbcmder/ui/main_window.py:2283
 msgid "Spotlight search is only available on macOS."
 msgstr "Spotlight 検索は macOS でのみ利用できます。"
 
@@ -6796,7 +6800,7 @@ msgstr "検索を開始する"
 msgid "Start/shutdown"
 msgstr "起動/シャットダウン"
 
-#: src/atbcmder/ui/main_window.py:3776
+#: src/atbcmder/ui/main_window.py:3782
 msgid "Status"
 msgstr "ステータス"
 
@@ -6872,7 +6876,7 @@ msgstr "アーカイブが正常に作成されました: %s"
 #: src/atbcmder/ui/multi_rename.py:306
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] "%d ファイルの名前が正常に変更されました。"
+msgstr[0] ""
 msgstr[1] ""
 
 #: src/atbcmder/ui/split_link_dlg.py:68
@@ -6915,7 +6919,7 @@ msgstr "他のパネルに切り替える"
 msgid "Switch to Previous View Mode"
 msgstr "前の表示モードに切り替える"
 
-#: src/atbcmder/ui/main_window.py:2802
+#: src/atbcmder/ui/main_window.py:2808
 msgid "Symbolic Link"
 msgstr "シンボリックリンク"
 
@@ -6999,8 +7003,8 @@ msgstr "タブの外観"
 msgid "Tab Behavior"
 msgstr "タブの動作"
 
-#: src/atbcmder/ui/main_window.py:3718
-#: src/atbcmder/ui/main_window.py:3734
+#: src/atbcmder/ui/main_window.py:3724
+#: src/atbcmder/ui/main_window.py:3740
 msgid "Tab Files (*.json)"
 msgstr "タブファイル (*.json)"
 
@@ -7055,9 +7059,9 @@ msgstr "ターミナル:"
 msgid "Test"
 msgstr "テスト"
 
-#: src/atbcmder/ui/main_window.py:3278
-#: src/atbcmder/ui/main_window.py:3285
-#: src/atbcmder/ui/main_window.py:3292
+#: src/atbcmder/ui/main_window.py:3284
+#: src/atbcmder/ui/main_window.py:3291
+#: src/atbcmder/ui/main_window.py:3298
 #: src/atbcmder/ui/options/page_hotkeys.py:91
 msgid "Test Archive"
 msgstr "アーカイブをテスト"
@@ -7101,12 +7105,12 @@ msgstr "テキスト「%s」が見つかりません。"
 msgid "Text Files"
 msgstr "テキストファイル"
 
-#: src/atbcmder/ui/main_window.py:2916
-#: src/atbcmder/ui/main_window.py:2924
+#: src/atbcmder/ui/main_window.py:2922
+#: src/atbcmder/ui/main_window.py:2930
 msgid "Text Files (*.txt)"
 msgstr "テキスト ファイル (*.txt)"
 
-#: src/atbcmder/ui/main_window.py:3702
+#: src/atbcmder/ui/main_window.py:3708
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "テキストファイル (*.txt);;すべてのファイル (*)"
 
@@ -7116,7 +7120,7 @@ msgid ""
 "Do you want to overwrite it?"
 msgstr "ショートカット '%s' は、このコンテキストで既に '%s' に割り当てられています。\n上書きしますか？"
 
-#: src/atbcmder/ui/main_window.py:2683
+#: src/atbcmder/ui/main_window.py:2689
 msgid ""
 "The volume does not have a Trash (recycle bin).\n\n\"%s\" will b"
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
@@ -7125,7 +7129,7 @@ msgstr ""
 "ボリュームにはゴミ箱 (ごみ箱) がありません。\n\n「%s」は完全に削除されるため、復元できません。\n\nこのアイテムを完"
 "全に削除しますか?"
 
-#: src/atbcmder/ui/main_window.py:4967
+#: src/atbcmder/ui/main_window.py:4979
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
@@ -7293,7 +7297,7 @@ msgstr "ツールチップ:"
 msgid "Top"
 msgstr "トップへ"
 
-#: src/atbcmder/ui/main_window.py:4673
+#: src/atbcmder/ui/main_window.py:4685
 msgid "Total size: %d bytes"
 msgstr "合計サイズ: %d バイト"
 
@@ -7313,7 +7317,7 @@ msgstr "翻訳する"
 msgid "Translate Application"
 msgstr "アプリケーションの翻訳"
 
-#: src/atbcmder/ui/main_window.py:2680
+#: src/atbcmder/ui/main_window.py:2686
 msgid "Trash Unavailable"
 msgstr "ゴミ箱は利用できません"
 
@@ -7329,11 +7333,11 @@ msgstr "ツリービュー (置換)"
 msgid "Tree View (Split)"
 msgstr "ツリービュー(分割)"
 
-#: src/atbcmder/ui/main_window.py:4037
+#: src/atbcmder/ui/main_window.py:4049
 msgid "Tree View Menu Colors"
 msgstr "ツリー表示メニューの色"
 
-#: src/atbcmder/ui/main_window.py:4034
+#: src/atbcmder/ui/main_window.py:4046
 msgid "Tree View Menus"
 msgstr "ツリービューメニュー"
 
@@ -7345,11 +7349,11 @@ msgstr "ツリービューモード"
 msgid "Tree view"
 msgstr "ツリービュー"
 
-#: src/atbcmder/ui/main_window.py:4037
+#: src/atbcmder/ui/main_window.py:4049
 msgid "Tree view menu color configuration is not yet available."
 msgstr "ツリービューメニューの色設定はまだ利用できません。"
 
-#: src/atbcmder/ui/main_window.py:4034
+#: src/atbcmder/ui/main_window.py:4046
 msgid "Tree view menu configuration is not yet available."
 msgstr "ツリービューメニューの設定はまだ利用できません。"
 
@@ -7361,7 +7365,7 @@ msgstr "ツリーリストの更新"
 msgid "Two drives view"
 msgstr "2 つのドライブのビュー"
 
-#: src/atbcmder/ui/main_window.py:3776
+#: src/atbcmder/ui/main_window.py:3782
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr "種類"
@@ -7494,7 +7498,7 @@ msgstr "外部ビューアを使用する"
 msgid "Username:"
 msgstr "ユーザー名:"
 
-#: src/atbcmder/ui/main_window.py:3895
+#: src/atbcmder/ui/main_window.py:3901
 msgid "VFS plugin installation is not yet implemented."
 msgstr "VFS プラグインのインストールはまだ実装されていません。"
 
@@ -7623,7 +7627,7 @@ msgstr "ビューア"
 msgid "Viewer configuration"
 msgstr "ビューアの設定"
 
-#: src/atbcmder/ui/main_window.py:3773
+#: src/atbcmder/ui/main_window.py:3779
 msgid "Virtual Filesystems"
 msgstr "仮想ファイルシステム (VFS)"
 
@@ -7683,7 +7687,7 @@ msgstr "オープンまでの待ち時間："
 msgid "Wave"
 msgstr "波"
 
-#: src/atbcmder/ui/main_window.py:3781
+#: src/atbcmder/ui/main_window.py:3787
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
 
@@ -7750,11 +7754,11 @@ msgstr "チェックを外すと、列幅が固定されます。ファイル �
 msgid "Where to add new entries:"
 msgstr "新しいエントリを追加する場所:"
 
-#: src/atbcmder/ui/main_window.py:3964
+#: src/atbcmder/ui/main_window.py:3970
 msgid "Window position saved"
 msgstr "ウィンドウ位置が保存されました"
 
-#: src/atbcmder/ui/main_window.py:2885
+#: src/atbcmder/ui/main_window.py:2891
 msgid "Wipe Progress"
 msgstr "進行状況のワイプ"
 
@@ -7787,8 +7791,8 @@ msgstr "書き込み"
 msgid "Write String to File"
 msgstr "文字列をファイルに書き込む"
 
-#: src/atbcmder/ui/main_window.py:3975
-#: src/atbcmder/ui/main_window.py:3990
+#: src/atbcmder/ui/main_window.py:3981
+#: src/atbcmder/ui/main_window.py:3996
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr "XML ファイル (*.xml);;すべてのファイル (*)"
 
@@ -7878,7 +7882,7 @@ msgid_plural "items"
 msgstr[0] "アイテム"
 msgstr[1] ""
 
-#: src/atbcmder/ui/main_window.py:4774
+#: src/atbcmder/ui/main_window.py:4786
 msgid "local rules"
 msgstr "ローカルルール"
 
@@ -7906,7 +7910,7 @@ msgstr "xzのパス:"
 msgid "zip path:"
 msgstr "zipのパス:"
 
-#: src/atbcmder/ui/main_window.py:2299
+#: src/atbcmder/ui/main_window.py:2305
 msgid "… and %d more"
 msgstr "…そしてさらに %d"
 
@@ -7931,7 +7935,7 @@ msgstr "➕ 新しい"
 msgid "⧉ Duplicate"
 msgstr "⧉ 重複"
 
-#: src/atbcmder/ui/main_window.py:2211
+#: src/atbcmder/ui/main_window.py:2217
 msgid "🎵 Audio Playing"
 msgstr "🎵 オーディオの再生"
 
@@ -7951,4 +7955,78 @@ msgstr "🔗 接続する"
 #: src/atbcmder/ui/connection_manager_dialog.py:281
 msgid "🗑 Delete"
 msgstr "🗑 削除"
+
+#: src/atbcmder/ui/permission_onboarding.py:40
+msgid ""
+"ATBCmder requires your permission to access the following locati"
+"on:\n\n%s\n\nPlease choose an authorization option below to gran"
+"t access."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:53
+msgid ""
+"macOS protects some user data separately from normal filesystem "
+"permissions.\n\nYou can open System Settings below and manually "
+"allow ATBCmder to access protected data."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:64
+#: src/atbcmder/ui/permission_onboarding.py:172
+msgid "Grant Access to Root Directory (/)"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:71
+msgid "Open Full Disk Access Settings…"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:74
+msgid ""
+"Opens macOS System Settings → Privacy & Security → Full Disk Acc"
+"ess.\nmacOS requires this permission to be enabled manually."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:96
+#: src/atbcmder/ui/permission_onboarding.py:206
+msgid "Grant Access to Folder (%s)"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:104
+msgid ""
+"<i>Root directory access is required by the App Sandbox. Full Di"
+"sk Access is a separate macOS permission for protected user data"
+".</i>"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:109
+msgid ""
+"<i>macOS does not provide an API for granting Full Disk Access. "
+"It must be enabled manually in System Settings.</i>"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:135
+msgid "Root Directory Access Granted"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:138
+msgid "External Disks Access Granted ✓"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:141
+msgid "Folder Access Granted ✓"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:153
+msgid "Unable to Open System Settings"
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:155
+msgid ""
+"Open System Settings → Privacy & Security → Full Disk Access, th"
+"en enable ATBCmder manually."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:163
+#: src/atbcmder/ui/permission_onboarding.py:193
+msgid "Opening file picker…"
+msgstr ""
 

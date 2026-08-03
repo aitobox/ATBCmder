@@ -13,7 +13,7 @@ _COMMANDS = [
     ("cm_FlatView", "Flat view", ['Ctrl+B'], "Main", "view-list-tree"),
     ("cm_FlatViewSel", "Flat view (selected directories)", ['Ctrl+Shift+B'], "Main", "view-list-tree"),
     ("cm_TreeView", "Tree view", ['Ctrl+Shift+F8'], "Main", "view-tree"),
-    ("cm_QuickView", "Quick view (preview)", ['Ctrl+Q'], "Main", "document-preview"),
+    ("cm_QuickView", "Quick view (preview)", ['Meta+Q'], "Main", "document-preview"),
     ("cm_ListView", "List view", [], "Main", "view-list-details"),
     ("cm_ShowHiddenFiles", "Toggle hidden files", ['Ctrl+H'], "Main", ""),
     ("cm_ShowSysFiles", "Toggle system files", ['Ctrl+.', 'Shift+Cmd+.'], "Main", ""),

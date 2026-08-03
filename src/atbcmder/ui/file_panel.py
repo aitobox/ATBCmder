@@ -897,6 +897,11 @@ class FilePanel(QWidget):
         self.tab_widget.setMovable(True)
         self.tab_widget.tabBar().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tab_widget.tabBar().customContextMenuRequested.connect(self._show_tab_bar_context_menu)
+
+        self.main_stack = QStackedWidget(self)
+        self.main_stack.addWidget(self.tab_widget)
+        self._quick_view_active = False
+        self._quick_view_container = None
         
         self.status_label = QLabel(self)
         self.status_label.setStyleSheet("QLabel { border-top: 1px solid #CCC; padding: 2px 5px; }")
@@ -1017,7 +1022,7 @@ class FilePanel(QWidget):
         layout.setSpacing(2)
         layout.addWidget(self.drive_container)
         layout.addWidget(self.path_edit)
-        layout.addWidget(self.tab_widget)
+        layout.addWidget(self.main_stack)
         layout.addWidget(self.quick_search_overlay)
         layout.addWidget(self.status_container)
         
@@ -1036,6 +1041,30 @@ class FilePanel(QWidget):
         self.setFocusProxy(self.tab_widget)
 
     equal_clicked = Signal()
+
+    def set_quick_view_mode(self, enabled: bool) -> None:
+        from .quick_view_panel import QuickViewContainer
+        self._quick_view_active = enabled
+        if enabled:
+            if self._quick_view_container is None:
+                self._quick_view_container = QuickViewContainer(self)
+                self.main_stack.addWidget(self._quick_view_container)
+            self.main_stack.setCurrentWidget(self._quick_view_container)
+        else:
+            self.main_stack.setCurrentWidget(self.tab_widget)
+            if self._quick_view_container:
+                if hasattr(self._quick_view_container, 'cleanup'):
+                    self._quick_view_container.cleanup()
+                self.main_stack.removeWidget(self._quick_view_container)
+                self._quick_view_container.deleteLater()
+                self._quick_view_container = None
+
+    def is_quick_view_active(self) -> bool:
+        return self._quick_view_active
+
+    def update_quick_view(self, filepath: str, entry: FileEntry | None = None) -> None:
+        if self._quick_view_active and self._quick_view_container:
+            self._quick_view_container.load_file(filepath, entry)
 
     def _refresh_drive_list(self) -> None:
         self.drive_combo.blockSignals(True)

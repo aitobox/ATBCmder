@@ -55,6 +55,7 @@ class FTPVFS(BaseNetworkVFS):
             self._connected = True
             return True
         except Exception:
+            self.close()
             self._connected = False
             raise
 

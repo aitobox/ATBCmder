@@ -13,6 +13,7 @@ from typing import Any, Callable, Optional
 
 from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
 
+from atbcmder.core.i18n import tr
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
@@ -377,7 +378,7 @@ class CopyMoveWorker(BaseTransferWorker):
         import zlib
 
         algo = self._options.verify_algorithm.lower()
-        chunk_size = 65536
+        chunk_size = 1048576  # 1 MB I/O buffer for high verification throughput
         mismatches: list[str] = []
 
         for i, (src, dest) in enumerate(pairs):
@@ -589,11 +590,11 @@ class CopyMoveWorker(BaseTransferWorker):
         if errors:
             msg = "\n".join(errors[:10])
             if len(errors) > 10:
-                msg += f"\n... and {len(errors) - 10} more errors"
+                msg += "\n" + tr("... and %d more errors") % (len(errors) - 10)
             self.finished.emit(False, msg)
         else:
-            op = "Moved" if self._move else "Copied"
-            self.finished.emit(True, f"{op} {self._files_copied} item(s)")
+            op = tr("Moved") if self._move else tr("Copied")
+            self.finished.emit(True, tr("%s %d item(s)") % (op, self._files_copied))
 
 
 class DeleteWorker(QThread):
@@ -747,7 +748,7 @@ class DeleteWorker(QThread):
         if errors:
             self.finished.emit(False, "\n".join(errors[:10]))
         else:
-            self.finished.emit(True, f"Deleted {total} item(s)")
+            self.finished.emit(True, tr("Deleted %d item(s)") % total)
 
 
     @staticmethod

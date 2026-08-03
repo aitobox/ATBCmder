@@ -582,9 +582,8 @@ class Config:
         root_elem = dict_to_xml(data, "CONFIG")
         if app_version:
             root_elem.set("app_version", app_version)
-        xml_str = ET.tostring(root_elem, encoding="utf-8")
-        parsed = minidom.parseString(xml_str)
-        pretty_xml = parsed.toprettyxml(indent="  ", encoding="utf-8")
+        ET.indent(root_elem, space="  ")
+        pretty_xml = ET.tostring(root_elem, encoding="utf-8", xml_declaration=True) + b"\n"
         if with_meta:
             from atbcmder import __version__, __app_name__
             meta = (
@@ -593,8 +592,12 @@ class Config:
             ).encode("utf-8")
             first_newline = pretty_xml.index(b"\n") + 1
             pretty_xml = pretty_xml[:first_newline] + meta + pretty_xml[first_newline:]
-        with open(path, "wb") as f:
+        temp_path = path.with_suffix(f"{path.suffix}.tmp")
+        with open(temp_path, "wb") as f:
             f.write(pretty_xml)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temp_path, path)
 
     def get(self, *keys: str, default: Any = None) -> Any:
         node = self._data

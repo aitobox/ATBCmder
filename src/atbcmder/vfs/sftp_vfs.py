@@ -41,12 +41,16 @@ class SFTPVFS(BaseNetworkVFS):
             import paramiko
         except ImportError as exc:
             raise ImportError(
-                "paramiko is required for SFTP. Install with: conda install -n ATBCmder paramiko"
+                tr("paramiko is required for SFTP. Install with: conda install -n ATBCmder paramiko")
             ) from exc
 
         try:
             self._ssh = paramiko.SSHClient()
-            self._ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+            try:
+                self._ssh.load_system_host_keys()
+            except Exception:
+                pass
+            self._ssh.set_missing_host_key_policy(paramiko.RejectPolicy())
             
             user = self._url.user or ""
             pw = self._password or ""
@@ -62,8 +66,9 @@ class SFTPVFS(BaseNetworkVFS):
             self._sftp = self._ssh.open_sftp()
             self._connected = True
             return True
-        except (IOError, OSError, paramiko.SSHException) as e:
+        except Exception as e:
             logger.error("SFTP connect error: %s", e)
+            self.close()
             self._connected = False
             return False
 

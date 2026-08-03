@@ -100,7 +100,8 @@ class MacOSElevator(ElevatorBase):
 
         # Build the shell command string
         shell_cmd = " ".join(self._quote_arg(a) for a in command)
-        applescript = f'do shell script "{shell_cmd}" with administrator privileges'
+        applescript_safe = shell_cmd.replace('\\', '\\\\').replace('"', '\\"')
+        applescript = f'do shell script "{applescript_safe}" with administrator privileges'
 
         try:
             proc = subprocess.run(
@@ -215,9 +216,10 @@ class WindowsElevator(ElevatorBase):
 
     @staticmethod
     def _quote(arg: str) -> str:
-        # Escape batch metacharacters to prevent command injection in Windows cmd
-        arg_clean = arg.replace("%", "%%").replace('"', '""')
-        return f'"{arg_clean}"'
+        if not arg:
+            return '""'
+        import subprocess
+        return subprocess.list2cmdline([arg])
 
 
 

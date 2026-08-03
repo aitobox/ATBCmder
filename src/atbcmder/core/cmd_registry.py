@@ -80,6 +80,9 @@ class CommandRegistry:
             status=status,
             handler=callback,
         )
+        for sc in default_shortcuts:
+            if sc:
+                self._shortcut_map[sc.strip().lower()] = name
 
     def register_stub(
         self,
@@ -108,6 +111,9 @@ class CommandRegistry:
             status="stub",
             handler=_stub_handler,
         )
+        for sc in default_shortcuts:
+            if sc:
+                self._shortcut_map[sc.strip().lower()] = name
 
     def register_info(self, info: CommandInfo) -> None:
         """Register a pre-built :class:`CommandInfo`."""

@@ -125,7 +125,7 @@ class TextDiffer:
         )
 
     MAX_DIFF_FILE_SIZE = 50 * 1024 * 1024  # 50 MB
-    MAX_DIFF_LINES = 200000
+    MAX_DIFF_LINES = 10000  # Safe cap to prevent SequenceMatcher O(N^2) GUI freezes
 
     def _read_lines(self, path: str, encoding: str) -> list[str]:
         try:

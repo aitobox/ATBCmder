@@ -308,12 +308,12 @@ class NetworkTransferWorker(BaseTransferWorker):
             op = "Moved" if self._move else "Copied"
             self.finished.emit(True, f"{op} {self._files_copied} item(s)")
 
-    def _copy_file_chunked(self, src: str, dest: str) -> None:
+    def _copy_file_chunked(self, src: str, dest: str) -> bool:
         try:
             os.makedirs(os.path.dirname(dest), exist_ok=True)
         except OSError as e:
             self._errors.append(f"Failed to create directory for {dest}: {e}")
-            return
+            return False
             
         bytes_this_file = 0
         try:
@@ -327,7 +327,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                             except OSError:
                                 pass
                             self._bytes_copied -= bytes_this_file
-                            return
+                            return False
 
                         chunk = fsrc.read(self._buffer_size)
                         if not chunk:
@@ -341,8 +341,10 @@ class NetworkTransferWorker(BaseTransferWorker):
                 shutil.copystat(src, dest)
             except OSError:
                 pass
+            return True
         except OSError as e:
             self._errors.append(f"Copy error {src}: {e}")
+            return False
 
     def _transfer_local_to_local(self, src: str, dest_dir: str):
         name = os.path.basename(src)
@@ -461,8 +463,8 @@ class NetworkTransferWorker(BaseTransferWorker):
                 except OSError:
                     pass  # fallback to chunked copy and unlink
 
-            self._copy_file_chunked(src, dest)
-            if not self._cancelled:
+            success = self._copy_file_chunked(src, dest)
+            if success and not self._cancelled:
                 self._files_copied += 1
                 self._emit_detailed_progress(src)
                 if is_move:

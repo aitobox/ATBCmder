@@ -126,14 +126,15 @@ class TransferQueue(QThread):
         while True:
             with QMutexLocker(self._mutex):
                 if not self._tasks:
+                    self._current = None
                     self._running = False
                     break
                 task = self._tasks.popleft()
-            if task.status == STATUS_CANCELLED:
-                continue
+                if task.status == STATUS_CANCELLED:
+                    continue
+                task.status = STATUS_RUNNING
+                self._current = task
 
-            task.status = STATUS_RUNNING
-            self._current = task
             self.task_started.emit(task)
             self.queue_changed.emit()
 
@@ -155,7 +156,8 @@ class TransferQueue(QThread):
                     move=task.move, options=task.options,
                 )
 
-            task.worker = worker
+            with QMutexLocker(self._mutex):
+                task.worker = worker
 
             # Capture the worker's finished signal via DirectConnection so the
             # slot runs immediately in the worker's thread when emitted (no
@@ -173,17 +175,19 @@ class TransferQueue(QThread):
             success = result["success"]
             message = result["message"]
 
-            if not success:
-                task.status = STATUS_FAILED
-                task.error_msg = message
-            else:
-                task.status = STATUS_COMPLETED
+            with QMutexLocker(self._mutex):
+                if not success and task.status != STATUS_CANCELLED:
+                    task.status = STATUS_FAILED
+                    task.error_msg = message
+                elif success and task.status != STATUS_CANCELLED:
+                    task.status = STATUS_COMPLETED
 
             self.task_finished.emit(task, success, message)
             self.queue_changed.emit()
 
-        self._current = None
-        self._running = False
+        with QMutexLocker(self._mutex):
+            self._current = None
+            self._running = False
 
 
 class TransferQueueManager(QObject):

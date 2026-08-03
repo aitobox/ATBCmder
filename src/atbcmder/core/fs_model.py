@@ -1582,8 +1582,8 @@ class FileSystemModel(QAbstractTableModel):
         if entries:
             start = len(self._entries)
             self.beginInsertRows(QModelIndex(), start, start + len(entries) - 1)
-            self._all_entries = list(self._all_entries) + entries
-            self._entries = list(self._entries) + entries  # append, no sort/filter during streaming
+            self._all_entries.extend(entries)
+            self._entries.extend(entries)  # append, no sort/filter during streaming
             self.endInsertRows()
 
     def _on_progress(self, ndirs: int, nfiles: int, current: str) -> None:
@@ -1810,16 +1810,23 @@ class FileSystemModel(QAbstractTableModel):
                 return (prefix, e.rel_dir, e.name.lower())
             return (prefix, e.pinyin_full, e.name.lower())
 
-        parent_entry = None
-        for i, e in enumerate(self._entries):
-            if e.name == "..":
-                parent_entry = self._entries.pop(i)
-                break
+        if self._entries and self._entries[0].name == "..":
+            parent_entry = self._entries[0]
+            rest = self._entries[1:]
+        else:
+            parent_entry = None
+            rest = []
+            for e in self._entries:
+                if e.name == "..":
+                    parent_entry = e
+                else:
+                    rest.append(e)
 
-        self._entries.sort(key=key, reverse=reverse)
-
+        rest.sort(key=key, reverse=reverse)
         if parent_entry:
-            self._entries.insert(0, parent_entry)
+            self._entries = [parent_entry] + rest
+        else:
+            self._entries = rest
 
     def _cell_text(self, entry: FileEntry, col: int) -> str:
         if col == COL_IDX.get("name", 0):

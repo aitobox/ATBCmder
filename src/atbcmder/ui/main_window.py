@@ -664,15 +664,21 @@ class MainWindow(QMainWindow):
                     opp.update_quick_view(entry.path)
 
             if self._last_active_panel:
-                self._last_active_panel.path_edit.setStyleSheet(
-                    "QLineEdit { border: 1px solid #CCC; padding: 2px; }"
-                )
+                try:
+                    self._last_active_panel.path_edit.setStyleSheet(
+                        "QLineEdit { border: 1px solid #CCC; padding: 2px; }"
+                    )
+                except (RuntimeError, AttributeError):
+                    pass
             self._last_active_panel = panel
             self._update_cmd_prompt()
             if self._last_active_panel:
-                self._last_active_panel.path_edit.setStyleSheet(
-                    "QLineEdit { border: 1px solid #2ECC71; padding: 2px; }"
-                )
+                try:
+                    self._last_active_panel.path_edit.setStyleSheet(
+                        "QLineEdit { border: 1px solid #2ECC71; padding: 2px; }"
+                    )
+                except (RuntimeError, AttributeError):
+                    pass
 
             if hasattr(self, '_update_view_actions_state'):
                 self._update_view_actions_state()

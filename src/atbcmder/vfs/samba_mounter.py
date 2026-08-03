@@ -86,10 +86,19 @@ class SambaMounter(BaseNetworkVFS):
                 try:
                     result = subprocess.run(["umount", self.local_mount_path], check=False, capture_output=True, timeout=15, stdin=subprocess.DEVNULL)
                     if result.returncode != 0 and os.path.ismount(self.local_mount_path):
-                        # umount failed and it is still a mount point, do not remove the directory
-                        return
+                        if platform.system() == "Darwin":
+                            try:
+                                subprocess.run(["diskutil", "unmount", "force", self.local_mount_path], check=False, capture_output=True, timeout=10, stdin=subprocess.DEVNULL)
+                            except Exception:
+                                pass
+                        if os.path.ismount(self.local_mount_path):
+                            return
                 except Exception:
-                    # subprocess failed, check if it's still mounted
+                    if platform.system() == "Darwin" and os.path.ismount(self.local_mount_path):
+                        try:
+                            subprocess.run(["diskutil", "unmount", "force", self.local_mount_path], check=False, capture_output=True, timeout=10, stdin=subprocess.DEVNULL)
+                        except Exception:
+                            pass
                     if os.path.ismount(self.local_mount_path):
                         return
             self._connected = False
@@ -133,28 +142,23 @@ class SambaMounter(BaseNetworkVFS):
         local_path = self._get_local_path(path)
         entries = []
         try:
-            names = os.listdir(local_path)
+            with os.scandir(local_path) as it:
+                for entry in it:
+                    try:
+                        st = entry.stat(follow_symlinks=False)
+                        entries.append(RemoteEntry(
+                            name=entry.name,
+                            path=f"{path.rstrip('/')}/{entry.name}",
+                            is_dir=entry.is_dir(follow_symlinks=False),
+                            is_link=entry.is_symlink(),
+                            size=st.st_size,
+                            mtime=int(st.st_mtime),
+                            mode=st.st_mode,
+                        ))
+                    except OSError:
+                        pass
         except OSError:
             return []
-        
-        for name in names:
-            full_path = os.path.join(local_path, name)
-            remote_name = name
-            remote_full = f"{path.rstrip('/')}/{name}"
-            
-            try:
-                st = os.lstat(full_path)
-                entries.append(RemoteEntry(
-                    name=remote_name,
-                    path=remote_full,
-                    is_dir=stat.S_ISDIR(st.st_mode),
-                    is_link=stat.S_ISLNK(st.st_mode),
-                    size=st.st_size,
-                    mtime=st.st_mtime,
-                    mode=st.st_mode,
-                ))
-            except OSError:
-                continue
         return entries
 
     def stat(self, path: str) -> Optional[RemoteEntry]:

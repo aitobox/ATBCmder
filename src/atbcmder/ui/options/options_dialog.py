@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QStackedWidget,
-    QDialogButtonBox
+    QDialogButtonBox, QScrollArea, QFrame
 )
 from .page_general import GeneralPage
 from .page_hotkeys import HotkeysPage
@@ -119,7 +119,13 @@ class OptionsDialog(QDialog):
     def _add_page(self, page) -> None:
         """Register a page in the dialog's stacked widget and category list."""
         self._pages.append(page)
-        self._stacked.addWidget(page)
+        scroll = QScrollArea(self._stacked)
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidget(page)
+        scroll.page_title = getattr(page, "page_title", "Unknown")
+        scroll.page_category = getattr(page, "page_category", "General")
+        self._stacked.addWidget(scroll)
         # Display uses the translated page title; raw English is kept on the
         # page object as ``page_title`` for identity.
         self._list.addItem(tr(page.page_title))  # i18n: dynamic

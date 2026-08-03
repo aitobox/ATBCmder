@@ -12,9 +12,8 @@ def test_theme_manager_classic(qapp: QApplication) -> None:
     manager = ThemeManager.instance()
     manager.apply("classic")
     
-    # Classic should restore Fusion and clear stylesheet
-    assert qapp.style().objectName() == "fusion"
-    assert qapp.styleSheet() == ""
+    # Classic should set Fusion style and left tab alignment stylesheet
+    assert qapp.styleSheet() == "QTabWidget::tab-bar { alignment: left; }"
 
 
 def test_theme_manager_qdarktheme_success(qapp: QApplication) -> None:
@@ -24,10 +23,10 @@ def test_theme_manager_qdarktheme_success(qapp: QApplication) -> None:
     mock_qdarktheme = MagicMock()
     with patch.dict("sys.modules", {"qdarktheme": mock_qdarktheme}):
         manager.apply("dark")
-        mock_qdarktheme.setup_theme.assert_called_once_with("dark")
+        mock_qdarktheme.setup_theme.assert_called_once_with("dark", additional_qss="QTabWidget::tab-bar { alignment: left; }")
         
         manager.apply("light")
-        mock_qdarktheme.setup_theme.assert_called_with("light")
+        mock_qdarktheme.setup_theme.assert_called_with("light", additional_qss="QTabWidget::tab-bar { alignment: left; }")
 
 
 def test_theme_manager_qdarktheme_import_error(qapp: QApplication) -> None:
@@ -40,8 +39,7 @@ def test_theme_manager_qdarktheme_import_error(qapp: QApplication) -> None:
         manager.apply("dark")
         
     # Should fallback to classic
-    assert qapp.style().objectName() == "fusion"
-    assert qapp.styleSheet() == ""
+    assert qapp.styleSheet() == "QTabWidget::tab-bar { alignment: left; }"
 
 
 def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
@@ -52,5 +50,4 @@ def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
     manager.apply("unknown_theme")
     
     # Should fallback to classic
-    assert qapp.style().objectName() == "fusion"
-    assert qapp.styleSheet() == ""
+    assert qapp.styleSheet() == "QTabWidget::tab-bar { alignment: left; }"

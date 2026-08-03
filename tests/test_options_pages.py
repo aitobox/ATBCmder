@@ -427,6 +427,19 @@ class TestOptionsDialogIntegration:
         qtbot.addWidget(dlg)
         assert len(dlg._pages) == 17
 
+    def test_log_page_layout_no_squish(self, qtbot):
+        from atbcmder.ui.options.options_dialog import OptionsDialog
+        dlg = OptionsDialog()
+        qtbot.addWidget(dlg)
+        dlg.resize(950, 560)
+        dlg._switch_to_page("Log")
+        dlg.show()
+        qtbot.waitExposed(dlg)
+        
+        lp = dlg.log_page
+        assert lp._copy_move_check.height() >= 18
+        assert lp._delete_check.height() >= 18
+
 
 def test_page_auto_refresh(qtbot: Any) -> None:
     from atbcmder.ui.options.page_auto_refresh import AutoRefreshPage

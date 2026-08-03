@@ -35,20 +35,20 @@ class ThemeManager:
         if theme == "classic":
             self._current_theme = theme
             app.setStyle("Fusion")
-            app.setStyleSheet("")
+            app.setStyleSheet("QTabWidget::tab-bar { alignment: left; }")
         elif theme in ("dark", "light"):
             try:
                 import qdarktheme
-                qdarktheme.setup_theme(theme)
+                qdarktheme.setup_theme(theme, additional_qss="QTabWidget::tab-bar { alignment: left; }")
                 self._current_theme = theme
             except ImportError:
                 logger.warning(f"qdarktheme not installed, cannot apply {theme} theme. Falling back to classic.")
                 # Fallback to classic
                 self._current_theme = "classic"
                 app.setStyle("Fusion")
-                app.setStyleSheet("")
+                app.setStyleSheet("QTabWidget::tab-bar { alignment: left; }")
         else:
             logger.warning(f"Unrecognized theme: '{theme}'. Falling back to classic.")
             self._current_theme = "classic"
             app.setStyle("Fusion")
-            app.setStyleSheet("")
+            app.setStyleSheet("QTabWidget::tab-bar { alignment: left; }")

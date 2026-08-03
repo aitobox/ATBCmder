@@ -1,7 +1,13 @@
-CurrentVersion: 1.3.4
+CurrentVersion: 1.3.5
 
 Release Note:
 ===========
+
+## 1.3.5 (2026-08-03)
+
+- 快速查看面板：实现快速查看功能 (`cm_QuickView`, `Cmd+Q`/`Ctrl+Q`)，支持多格式预览、文件属性兜底展示、左右对称翻转、显示菜单集成与完整 i18n 多语言
+- 快速查看组件：新增 `QuickViewContainer` 与 `QuickViewPropertiesWidget` 容器集成至文件面板
+- 界面细节修复：修复浅色主题下标签页头部对齐及选项设置对话框页面挤压的问题
 
 ## 1.3.4 (2026-08-02)
 

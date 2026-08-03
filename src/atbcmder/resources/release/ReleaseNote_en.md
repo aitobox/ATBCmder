@@ -1,7 +1,13 @@
-CurrentVersion: 1.3.4
+CurrentVersion: 1.3.5
 
 Release Note:
 ===========
+
+## 1.3.5 (2026-08-03)
+
+- Quick View Panel: implement Quick View feature (`cm_QuickView`, `Cmd+Q`/`Ctrl+Q`) supporting multi-format previews, fallback file properties, symmetric flip, Show menu integration, and full i18n
+- Quick View Widgets: add `QuickViewContainer` and `QuickViewPropertiesWidget` integrated into FilePanel
+- UI Polish: fix tab header alignment and options dialog page squishing issues in light theme
 
 ## 1.3.4 (2026-08-02)
 

@@ -894,6 +894,27 @@ def wipe_path(path: str, passes: int = 3) -> None:
 
 
 def make_directory(path: str) -> FileOpResult:
+    is_vfs = path.startswith("vfs://") or "://" in path
+    if is_vfs:
+        try:
+            from atbcmder.vfs.vfs_manager import VFSManager
+            vm = VFSManager.get_instance()
+            fs, clean_path = vm.get_fs(path)
+            fs.makedirs(clean_path, exist_ok=True)
+            log_operation(
+                f"Create VFS directory {path}",
+                [LogCategory.DIRECTORY_OPERATIONS],
+                LogStatus.SUCCESS,
+            )
+            return FileOpResult(True, f"Created: {path}")
+        except Exception as e:
+            log_operation(
+                f"Create VFS directory {path}: {e}",
+                [LogCategory.DIRECTORY_OPERATIONS],
+                LogStatus.ERROR,
+            )
+            return FileOpResult(False, str(e))
+
     try:
         os.makedirs(path, exist_ok=False)
         log_operation(
@@ -919,6 +940,33 @@ def make_directory(path: str) -> FileOpResult:
 
 
 def rename_file(old: str, new: str) -> FileOpResult:
+    is_vfs = old.startswith("vfs://") or new.startswith("vfs://") or "://" in old or "://" in new
+    if is_vfs:
+        try:
+            from atbcmder.vfs.vfs_manager import VFSManager
+            vm = VFSManager.get_instance()
+            fs, clean_old = vm.get_fs(old)
+            _, clean_new = vm.get_fs(new)
+            if hasattr(fs, "mv"):
+                fs.mv(clean_old, clean_new)
+            elif hasattr(fs, "rename"):
+                fs.rename(clean_old, clean_new)
+            else:
+                fs.rename(clean_old, clean_new)
+            log_operation(
+                f"Rename VFS path {old} -> {new}",
+                [LogCategory.COPY_MOVE_LINK],
+                LogStatus.SUCCESS,
+            )
+            return FileOpResult(True)
+        except Exception as e:
+            log_operation(
+                f"Rename VFS path {old} -> {new}: {e}",
+                [LogCategory.COPY_MOVE_LINK],
+                LogStatus.ERROR,
+            )
+            return FileOpResult(False, str(e))
+
     try:
         os.rename(old, new)
         log_operation(

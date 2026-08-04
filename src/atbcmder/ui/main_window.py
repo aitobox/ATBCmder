@@ -3173,7 +3173,11 @@ class MainWindow(QMainWindow):
             return
         name, ok = QInputDialog.getText(self, tr("Create Directory"), tr("Enter folder name:"))
         if ok and name:
-            path = os.path.join(model.current_path, name)
+            if model.current_path.startswith("vfs://"):
+                from atbcmder.vfs.vfs_manager import make_vfs_uri
+                path = make_vfs_uri(model.current_path, name)
+            else:
+                path = os.path.join(model.current_path, name)
             res = make_directory(path)
             if not res.success:
                 QMessageBox.critical(self, tr("Error"), res.message)
@@ -3198,7 +3202,11 @@ class MainWindow(QMainWindow):
             entry.name
         )
         if ok and new_name and new_name != entry.name:
-            new_path = os.path.join(model.current_path, new_name)
+            if model.current_path.startswith("vfs://"):
+                from atbcmder.vfs.vfs_manager import make_vfs_uri
+                new_path = make_vfs_uri(model.current_path, new_name)
+            else:
+                new_path = os.path.join(model.current_path, new_name)
             res = rename_file(entry.path, new_path)
             if not res.success:
                 QMessageBox.critical(self, tr("Error"), res.message)

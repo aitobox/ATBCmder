@@ -19,13 +19,25 @@ logger = logging.getLogger(__name__)
 F = TypeVar('F', bound=Callable[..., Any])
 
 def _handle_ftp_errors(func: F) -> F:
-    def wrapper(self, *args, **kwargs):
-        if not self._ftp:
+    def wrapper(self: Any, *args: Any, **kwargs: Any) -> Any:
+        self.last_error = ""
+        if not self._ensure_connected():
+            if func.__name__ == "listdir":
+                return []
+            if func.__name__ == "stat":
+                return None
             return False
         try:
             return func(self, *args, **kwargs)
-        except ftplib.all_errors as e:
-            logger.error("FTP error in %s: %s", func.__name__, e)
+        except Exception as e:
+            err_msg = str(e)
+            logger.error("FTP error in %s: %s", func.__name__, err_msg)
+            self.last_error = err_msg
+            self.close()
+            if func.__name__ == "listdir":
+                return []
+            if func.__name__ == "stat":
+                return None
             return False
     return cast(F, wrapper)
 
@@ -38,6 +50,17 @@ class FTPVFS(BaseNetworkVFS):
         self._tls = tls or (url.scheme == "ftps")
         self._passive = passive
         self._ftp: ftplib.FTP | ftplib.FTP_TLS | None = None
+
+    def _ensure_connected(self) -> bool:
+        if self._ftp is not None and self._connected:
+            try:
+                self._ftp.voidcmd("NOOP")
+                return True
+            except Exception:
+                logger.debug("FTP connection lost (NOOP failed), attempting reconnect...")
+                self.close()
+
+        return self.connect()
 
     def connect(self) -> bool:
         try:
@@ -53,9 +76,11 @@ class FTPVFS(BaseNetworkVFS):
                 self._ftp.prot_p()  # type: ignore[attr-defined]
             self._ftp.set_pasv(self._passive)
             self._connected = True
+            self.last_error = ""
             return True
         except Exception as exc:
             logger.error("FTP connect error: %s", exc)
+            self.last_error = str(exc)
             self.close()
             self._connected = False
             return False
@@ -72,6 +97,7 @@ class FTPVFS(BaseNetworkVFS):
         self._ftp = None
         self._connected = False
 
+    @_handle_ftp_errors
     def listdir(self, path: str = "") -> list[RemoteEntry]:
         if not self._ftp:
             return []
@@ -82,7 +108,8 @@ class FTPVFS(BaseNetworkVFS):
         entries: list[RemoteEntry] = []
         try:
             # Try MLSD first (RFC 3659)
-            for name, facts in self._ftp.mlsd(remote):
+            items = list(self._ftp.mlsd(remote))
+            for name, facts in items:
                 if name in (".", ".."):
                     continue
                 is_dir = facts.get("type") in ("dir", "cdir", "pdir")
@@ -107,8 +134,8 @@ class FTPVFS(BaseNetworkVFS):
                     mtime=mtime
                 ))
             return entries
-        except ftplib.error_perm:
-            pass  # fallback to LIST
+        except Exception as exc:
+            logger.debug("FTP MLSD failed for %s (%s), falling back to LIST", remote, exc)
 
         # Fallback to LIST
         lines: list[str] = []
@@ -119,6 +146,7 @@ class FTPVFS(BaseNetworkVFS):
             self._ftp.retrlines("LIST", lines.append)
         except ftplib.all_errors as e:
             logger.error("FTP LIST error for %s: %s", remote, e)
+            self.last_error = str(e)
             return []
         finally:
             if original_pwd:

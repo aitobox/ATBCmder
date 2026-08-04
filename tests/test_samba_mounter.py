@@ -11,10 +11,13 @@ from atbcmder.vfs.samba_mounter import SambaMounter
 def mock_subprocess_run(mock_ismount):
     with patch('subprocess.run') as mock_run:
         def side_effect(*args, **kwargs):
-            if args and isinstance(args[0], list) and args[0][0] == 'umount':
-                mock_ismount.return_value = False
             mock_result = MagicMock()
             mock_result.returncode = 0
+            mock_result.stdout = ""
+            mock_result.stderr = ""
+            if args and isinstance(args[0], list):
+                if args[0][0] == 'umount':
+                    mock_ismount.return_value = False
             return mock_result
         mock_run.side_effect = side_effect
         yield mock_run
@@ -43,12 +46,13 @@ def test_samba_mounter_connect(mock_subprocess_run, mock_ismount, base_mount_dir
     assert mounter.is_connected is True
     
     # Verify mount_smbfs command
-    mock_subprocess_run.assert_called_once()
-    args, kwargs = mock_subprocess_run.call_args
+    smb_calls = [c for c in mock_subprocess_run.call_args_list if c[0][0][0] == 'mount_smbfs']
+    assert len(smb_calls) == 1
+    args, kwargs = smb_calls[0]
     cmd = args[0]
     
     assert cmd[0] == "mount_smbfs"
-    assert cmd[1] == "//user@server/share"
+    assert cmd[1] == "//user:pass@server/share"
     assert cmd[2] == mounter.local_mount_path
     assert "shell=True" not in kwargs or not kwargs.get("shell")
     

@@ -190,3 +190,18 @@ def test_cmd_edit_vfs_file_upload_on_save(mock_editor, mock_cache, tmp_path, qtb
         mock_driver.download.assert_called_with("/path/file.txt", str(temp_file))
         mock_driver.upload.assert_called_with(str(temp_file), "/path/file.txt")
 
+
+def test_show_viewer_with_deleted_cpp_object(qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+
+    mock_deleted_viewer = MagicMock()
+    mock_deleted_viewer.isVisible.side_effect = RuntimeError("libshiboken: Internal C++ object already deleted.")
+    window._open_viewers = [mock_deleted_viewer]
+
+    new_viewer = MagicMock()
+    window._show_viewer(new_viewer)
+
+    assert new_viewer in window._open_viewers
+    assert mock_deleted_viewer not in window._open_viewers
+

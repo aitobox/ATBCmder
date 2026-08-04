@@ -136,6 +136,7 @@ class BaseNetworkVFS(ABC):
         self._password = password or url.password
         self._connected = False
         self._port = url.port or self.DEFAULT_PORTS.get(url.scheme, 0)
+        self.last_error: str = ""
 
     # --- connection lifecycle -------------------------------------------------
 

@@ -416,15 +416,26 @@ class DirectoryLoader(QThread):
             
         import dataclasses
         import logging
+        from atbcmder.vfs.registry import get_driver
 
         logger = logging.getLogger(__name__)
 
-        driver = VFSSessionCache.get_or_connect(vfs_uri)
-        if not driver:
-            self.error.emit(f"DirectoryLoader: no driver for '{vfs_uri}'", vfs_uri)
+        url_obj = parse_vfs_url(vfs_uri)
+        scheme = url_obj.scheme if url_obj else ""
+
+        if scheme and get_driver(scheme) is None:
+            self.error.emit(f"DirectoryLoader: no driver registered for scheme '{scheme}'", vfs_uri)
             return []
 
-        url_obj = parse_vfs_url(vfs_uri)
+        driver = VFSSessionCache.get_or_connect(vfs_uri)
+        if not driver:
+            if scheme == "smb" and (not url_obj or url_obj.path in ("/", "//", "")):
+                msg = f"SMB connection requires a share name in path (e.g. smb://{url_obj.host if url_obj else 'host'}/ShareName)"
+            else:
+                msg = f"Could not connect to network server '{vfs_uri}'. Check host, credentials, or path."
+            self.error.emit(msg, vfs_uri)
+            return []
+
         remote_path = url_obj.path if url_obj else ""
 
         try:
@@ -1975,9 +1986,25 @@ def _icon_for_entry(entry: FileEntry) -> QIcon:
     """Return a system icon for the file entry."""
     from PySide6.QtWidgets import QFileIconProvider
     from PySide6.QtCore import QFileInfo
+    import os
+
     provider = QFileIconProvider()
-    info = QFileInfo(entry.path)
-    return provider.icon(info)
+
+    if entry.is_dir:
+        return provider.icon(QFileIconProvider.IconType.Folder)
+
+    if not entry.path.startswith("vfs://") and os.path.exists(entry.path):
+        info = QFileInfo(entry.path)
+        return provider.icon(info)
+
+    ext = os.path.splitext(entry.name)[1]
+    if ext:
+        info = QFileInfo(f"dummy{ext}")
+        ic = provider.icon(info)
+        if not ic.isNull():
+            return ic
+
+    return provider.icon(QFileIconProvider.IconType.File)
 
 
 # Module-level thumbnail manager singleton (lazy)

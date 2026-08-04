@@ -35,9 +35,10 @@ class ConnectionTestWorker(QThread):
         try:
             success = driver.connect()
             if success:
-                self.finished_test.emit(True, "Connection successful")
+                self.finished_test.emit(True, tr("Connection successful ✓"))
             else:
-                self.finished_test.emit(False, "Connection failed")
+                err_msg = getattr(driver, "last_error", "") or tr("Connection failed")
+                self.finished_test.emit(False, err_msg)
         except Exception as e:
             self.finished_test.emit(False, str(e))
         finally:
@@ -63,7 +64,7 @@ class NetworkConnectionDialog(QDialog):
         self.label_edit.setPlaceholderText(tr("My Server (optional)"))
 
         self.scheme_combo = QComboBox()
-        self.scheme_combo.addItems(["ftp", "sftp", "smb", "webdav", "gdrive"])
+        self.scheme_combo.addItems(["ftp", "ftps", "sftp", "smb", "webdav", "webdavs", "gdrive"])
 
         self.host_edit = QLineEdit()
         self.port_edit = QLineEdit()
@@ -145,10 +146,24 @@ class NetworkConnectionDialog(QDialog):
             save_password=self.remember_cb.isChecked()
         )
 
-    def test_connection(self):
-        cfg = self.build_config()
+    def _validate_config(self, cfg: ConnectionConfig) -> bool:
         if not cfg.host:
             QMessageBox.warning(self, tr("Error"), tr("Host is required."))
+            return False
+        if cfg.scheme == "smb":
+            path_parts = [p for p in cfg.remote_path.split('/') if p]
+            if not path_parts:
+                QMessageBox.warning(
+                    self,
+                    tr("Share Name Required"),
+                    tr("SMB connection requires a share name in Remote Path.\nExample: /NASPool or /share")
+                )
+                return False
+        return True
+
+    def test_connection(self):
+        cfg = self.build_config()
+        if not self._validate_config(cfg):
             return
 
         self.test_btn.setEnabled(False)
@@ -168,8 +183,7 @@ class NetworkConnectionDialog(QDialog):
 
     def do_save_connection(self):
         cfg = self.build_config()
-        if not cfg.host:
-            QMessageBox.warning(self, tr("Error"), tr("Host is required."))
+        if not self._validate_config(cfg):
             return
 
         existing = self.conn_manager.get_connection(cfg.label)
@@ -181,8 +195,7 @@ class NetworkConnectionDialog(QDialog):
 
     def do_connect(self):
         cfg = self.build_config()
-        if not cfg.host:
-            QMessageBox.warning(self, tr("Error"), tr("Host is required."))
+        if not self._validate_config(cfg):
             return
             
         self.result_url = cfg.uri

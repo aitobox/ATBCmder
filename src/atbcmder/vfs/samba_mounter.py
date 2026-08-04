@@ -4,7 +4,9 @@ Samba/SMB driver using macOS native mount_smbfs.
 
 from __future__ import annotations
 
+import logging
 import os
+import platform
 import shutil
 import stat
 import subprocess
@@ -12,6 +14,8 @@ import tempfile
 import urllib.parse
 import uuid
 from typing import Optional
+
+logger = logging.getLogger(__name__)
 
 from .base_network import BaseNetworkVFS, VFSURL, RemoteEntry
 
@@ -23,15 +27,51 @@ class SambaMounter(BaseNetworkVFS):
         super().__init__(url, password)
         self.base_mount_dir = base_mount_dir
         self.local_mount_path: Optional[str] = None
-        
+        self._is_external_mount = False
+
         path_parts = [p for p in self._url.path.split('/') if p]
         self._share = urllib.parse.unquote(path_parts[0]) if path_parts else ""
 
+    def _find_existing_smb_mount(self, host: str, share: str) -> Optional[str]:
+        """Check system `mount` output for an active SMB mount matching host and share."""
+        try:
+            res = subprocess.run(["mount"], capture_output=True, text=True, timeout=5)
+            if res.returncode == 0:
+                target_share = share.lower().strip('/')
+                target_host = host.lower()
+                for line in res.stdout.splitlines():
+                    if "smbfs" in line.lower() and " on " in line:
+                        parts = line.split(" on ", 1)
+                        device_part = parts[0].strip()
+                        rest = parts[1].split(" (", 1)[0].strip()
+                        if target_host in device_part.lower() and target_share in device_part.lower():
+                            if os.path.exists(rest) and os.path.ismount(rest):
+                                return rest
+        except Exception:
+            pass
+        return None
+
     def connect(self) -> bool:
-        """Establish connection by mounting the SMB share."""
+        """Establish connection by mounting the SMB share or reusing an existing mount."""
         if self.is_connected:
             return True
 
+        path_parts = [p for p in self._url.path.split('/') if p]
+        share = urllib.parse.quote(self._share) if self._share else ""
+        if not share:
+            self.last_error = "SMB connection requires a share name in path (e.g. smb://host/ShareName)"
+            return False
+
+        # 1. Reuse existing system/Finder mount if available
+        existing_mount = self._find_existing_smb_mount(self._url.host, self._share)
+        if existing_mount:
+            self.local_mount_path = existing_mount
+            self._is_external_mount = True
+            self._connected = True
+            self.last_error = ""
+            return True
+
+        self._is_external_mount = False
         if self.base_mount_dir:
             if not os.path.exists(self.base_mount_dir):
                 os.makedirs(self.base_mount_dir, exist_ok=True)
@@ -39,48 +79,57 @@ class SambaMounter(BaseNetworkVFS):
             self.local_mount_path = os.path.join(self.base_mount_dir, f"smb_{uid}")
             os.makedirs(self.local_mount_path, exist_ok=True)
         else:
-            # Use a secure temp directory for the mount point
             self.local_mount_path = tempfile.mkdtemp(prefix="atbcmder_smb_")
 
-        # Construct mount_smbfs command
-        # Syntax: //user:pass@host/share
-        # Note: self._url.path contains the share name and optionally a subpath
-        # Example url path: /share/path. We need to extract the share name for the mount.
-        # However, for simplicity and typical mount_smbfs usage, we can mount the root of the share.
-        
-        path_parts = [p for p in self._url.path.split('/') if p]
-        share = urllib.parse.quote(self._share) if self._share else ""
-        if not share:
-            # If no share is specified, we cannot mount it via mount_smbfs easily without listing shares
-            # But according to typical smb:// URI, it should contain a share.
-            return False
-
-        auth = ""
+        user_pass = ""
         if self._url.user:
-            auth = f"{urllib.parse.quote(self._url.user)}@"
+            if self._password:
+                user_pass = f"{urllib.parse.quote(self._url.user)}:{urllib.parse.quote(self._password)}@"
+            else:
+                user_pass = f"{urllib.parse.quote(self._url.user)}@"
 
         port_str = f":{self._port}" if self._port and self._port != 445 else ""
-        smb_url = f"//{auth}{self._url.host}{port_str}/{share}"
+        smb_url = f"//{user_pass}{self._url.host}{port_str}/{share}"
 
         cmd = ["mount_smbfs", smb_url, self.local_mount_path]
-        stdin_data = f"{self._password}\n".encode("utf-8") if self._password else None
 
         try:
             result = subprocess.run(
-                cmd, input=stdin_data, check=False, capture_output=True, timeout=15
+                cmd, check=False, capture_output=True, timeout=15
             )
             if result.returncode == 0:
                 self._connected = True
+                self.last_error = ""
                 return True
             else:
+                err_msg = result.stderr.decode("utf-8", errors="replace").strip()
+                # Fallback: if mount_smbfs returned error (e.g. "File exists"), check if system has the mount
+                fallback_mount = self._find_existing_smb_mount(self._url.host, self._share)
+                if fallback_mount:
+                    self._cleanup_temp_dir()
+                    self.local_mount_path = fallback_mount
+                    self._is_external_mount = True
+                    self._connected = True
+                    self.last_error = ""
+                    return True
+
+                logger.error("mount_smbfs failed (code %d): %s", result.returncode, err_msg)
+                self.last_error = err_msg or f"mount_smbfs failed (code {result.returncode})"
                 self.close()
                 return False
-        except Exception:
+        except Exception as exc:
+            logger.error("mount_smbfs exception: %s", exc)
+            self.last_error = str(exc)
             self.close()
             return False
 
     def close(self) -> None:
         """Unmount the share and clean up the mount directory."""
+        if self._is_external_mount:
+            self._connected = False
+            self.local_mount_path = None
+            return
+
         if self.local_mount_path:
             if os.path.ismount(self.local_mount_path):
                 try:
@@ -103,8 +152,10 @@ class SambaMounter(BaseNetworkVFS):
                         return
             self._connected = False
 
-        if self.local_mount_path:
-            # Make sure it's not a mount point before attempting to delete
+        self._cleanup_temp_dir()
+
+    def _cleanup_temp_dir(self) -> None:
+        if self.local_mount_path and not self._is_external_mount:
             if not os.path.ismount(self.local_mount_path):
                 try:
                     os.rmdir(self.local_mount_path)

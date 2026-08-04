@@ -133,6 +133,9 @@ def main() -> None:
         app.setAttribute(Qt.ApplicationAttribute.AA_DontUseNativeMenuBar, False)
 
     cfg = _initialize_configuration()
+    from .core.operation_log import setup_app_logging
+    setup_app_logging()
+
     _initialize_favtab_config()
     _initialize_hotlist_config()
 

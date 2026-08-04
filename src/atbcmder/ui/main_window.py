@@ -1967,8 +1967,15 @@ class MainWindow(QMainWindow):
         Closed windows are pruned from the list each time a new viewer opens,
         keeping memory usage bounded.
         """
-        # Prune already-closed windows
-        self._open_viewers = [v for v in self._open_viewers if v.isVisible()]
+        # Prune already-closed or deleted windows
+        valid_viewers = []
+        for v in self._open_viewers:
+            try:
+                if v.isVisible():
+                    valid_viewers.append(v)
+            except RuntimeError as exc:
+                logger.debug("Pruned closed viewer widget (C++ object deleted): %s", exc)
+        self._open_viewers = valid_viewers
         self._open_viewers.append(viewer)
         viewer.show()
         viewer.raise_()
@@ -3822,18 +3829,28 @@ class MainWindow(QMainWindow):
 
     def cmd_ViewSearches(self) -> None:
         """Show a list of active search dialog instances."""
-        self._search_dialogs = [d for d in self._search_dialogs if d.isVisible() or not d.isHidden()]
+        alive_dialogs = []
+        for d in self._search_dialogs:
+            try:
+                if d.isVisible():
+                    alive_dialogs.append(d)
+            except RuntimeError:
+                pass
+        self._search_dialogs = alive_dialogs
         if not self._search_dialogs:
             QMessageBox.information(self, tr("Active Searches"), tr("No active search dialogs."))
             return
-        names = "\n".join(f"{i+1}. {d.windowTitle()}" for i, d in enumerate(self._search_dialogs) if d.isVisible())
+        names = "\n".join(f"{i+1}. {d.windowTitle()}" for i, d in enumerate(self._search_dialogs))
         QMessageBox.information(self, tr("Active Searches"), tr("Active search dialogs:\n\n") + names)
 
     def cmd_DeleteSearches(self) -> None:
         """Close all active search dialog instances."""
         for dlg in self._search_dialogs:
-            if dlg.isVisible():
-                dlg.close()
+            try:
+                if dlg.isVisible():
+                    dlg.close()
+            except RuntimeError:
+                pass
         self._search_dialogs.clear()
         self._show_panel_message(tr("All search dialogs closed"), 3000)
 

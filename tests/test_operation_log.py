@@ -369,3 +369,33 @@ def test_options_dialog_registers_log_page_and_apply_does_not_close(
         dialog._on_apply()
         assert dialog.result() == QDialog.DialogCode.Rejected
         assert Config().get("log", "enabled") is True
+
+
+def test_setup_app_logging_records_errors_and_excepthook(tmp_path: Path) -> None:
+    import logging
+    import sys
+    from atbcmder.core.operation_log import setup_app_logging, ATBCmderLogHandler
+
+    log_path = tmp_path / "atbcmder.log"
+    _enable_log(str(log_path))
+
+    # Remove existing handler if any to re-bind
+    root_logger = logging.getLogger()
+    root_logger.handlers = [h for h in root_logger.handlers if not isinstance(h, ATBCmderLogHandler)]
+
+    setup_app_logging()
+
+    logger = logging.getLogger("test_module")
+    logger.error("Test error logging")
+
+    assert log_path.exists()
+    content = log_path.read_text(encoding="utf-8")
+    assert "Error: [test_module] ERROR: Test error logging" in content
+
+    # Test global excepthook
+    sys.excepthook(RuntimeError, RuntimeError("Simulated crash"), None)
+
+    content_after = log_path.read_text(encoding="utf-8")
+    assert "Unhandled Exception (RuntimeError): Simulated crash" in content_after
+
+    root_logger.handlers = [h for h in root_logger.handlers if not isinstance(h, ATBCmderLogHandler)]

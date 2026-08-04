@@ -12,6 +12,10 @@ class _VFSSessionCache:
         self._lock = threading.Lock()
 
     def _get_key(self, url_obj) -> str:
+        if url_obj.scheme == "smb":
+            path_parts = [p for p in url_obj.path.split('/') if p]
+            share = path_parts[0] if path_parts else ""
+            return f"{url_obj.scheme}://{url_obj.user}@{url_obj.host}:{url_obj.port}/{share}"
         return f"{url_obj.scheme}://{url_obj.user}@{url_obj.host}:{url_obj.port}"
 
     def register_temp_password(self, uri: str, password: str):

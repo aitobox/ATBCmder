@@ -51,9 +51,10 @@ class _TestWorker(QThread):
         try:
             ok = driver.connect()
             if ok:
-                self.done.emit(True, "Connection successful ✓")
+                self.done.emit(True, tr("Connection successful ✓"))
             else:
-                self.done.emit(False, "Connection refused")
+                err_msg = getattr(driver, "last_error", "") or tr("Connection failed")
+                self.done.emit(False, err_msg)
         except Exception as exc:
             self.done.emit(False, str(exc))
         finally:

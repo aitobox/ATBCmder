@@ -35,7 +35,7 @@ class FTPVFS(BaseNetworkVFS):
 
     def __init__(self, url: VFSURL, password: str = "", tls: bool = False, passive: bool = True) -> None:
         super().__init__(url, password)
-        self._tls = tls
+        self._tls = tls or (url.scheme == "ftps")
         self._passive = passive
         self._ftp: ftplib.FTP | ftplib.FTP_TLS | None = None
 
@@ -54,10 +54,11 @@ class FTPVFS(BaseNetworkVFS):
             self._ftp.set_pasv(self._passive)
             self._connected = True
             return True
-        except Exception:
+        except Exception as exc:
+            logger.error("FTP connect error: %s", exc)
             self.close()
             self._connected = False
-            raise
+            return False
 
     def close(self) -> None:
         if self._ftp:

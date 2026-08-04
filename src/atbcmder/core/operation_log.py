@@ -1,6 +1,7 @@
 """Double Commander compatible file-operation logging."""
 from __future__ import annotations
 
+import logging
 import re
 import threading
 from datetime import datetime
@@ -150,10 +151,11 @@ def write_log(
     status: LogStatus = LogStatus.INFORMATION,
     add_status_prefix: bool = False,
     respect_status_filter: bool = True,
+    ignore_enabled: bool = False,
     now: datetime | None = None,
 ) -> bool:
     cfg = Config()
-    if not cfg.get("log", "enabled", default=False):
+    if not ignore_enabled and not cfg.get("log", "enabled", default=False):
         return False
 
     category_tuple = tuple(categories)
@@ -187,6 +189,8 @@ def write_log(
                 if exceeds_limit:
                     _rotate_size_log(log_path, maximum_files)
         try:
+            # Ensure parent directory exists before writing
+            log_path.parent.mkdir(parents=True, exist_ok=True)
             with log_path.open("a", encoding="utf-8", newline="") as stream:
                 stream.write(line)
         except OSError:
@@ -210,3 +214,51 @@ def log_operation(
         add_status_prefix=True,
         respect_status_filter=True,
     )
+
+
+class ATBCmderLogHandler(logging.Handler):
+    """Custom logging handler that routes standard logging records to atbcmder.log."""
+
+    def emit(self, record: logging.LogRecord) -> None:
+        try:
+            msg = self.format(record)
+            status = LogStatus.ERROR if record.levelno >= logging.ERROR else LogStatus.INFORMATION
+            write_log(
+                msg,
+                status=status,
+                add_status_prefix=True,
+                respect_status_filter=False,
+                ignore_enabled=True if record.levelno >= logging.WARNING else False,
+            )
+        except Exception:
+            self.handleError(record)
+
+
+def setup_app_logging() -> None:
+    """Initialize root logging and global exception hook for ATBCmder."""
+    import logging
+    import sys
+    import traceback
+
+    root_logger = logging.getLogger()
+    for h in list(root_logger.handlers):
+        if isinstance(h, ATBCmderLogHandler):
+            return
+
+    handler = ATBCmderLogHandler()
+    formatter = logging.Formatter("[%(name)s] %(levelname)s: %(message)s")
+    handler.setFormatter(formatter)
+    root_logger.addHandler(handler)
+    if root_logger.level == logging.NOTSET:
+        root_logger.setLevel(logging.INFO)
+
+    def _global_excepthook(exc_type, exc_value, exc_traceback):
+        if issubclass(exc_type, KeyboardInterrupt):
+            sys.__excepthook__(exc_type, exc_value, exc_traceback)
+            return
+
+        tb_str = "".join(traceback.format_exception(exc_type, exc_value, exc_traceback))
+        error_msg = f"Unhandled Exception ({exc_type.__name__}): {exc_value}\n{tb_str}"
+        logging.getLogger("atbcmder.crash").error(error_msg)
+
+    sys.excepthook = _global_excepthook

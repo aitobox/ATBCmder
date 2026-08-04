@@ -48,6 +48,7 @@ def _register_builtins() -> None:
     register_driver("ftps", FTPVFS)
     register_driver("smb", SambaVFS)
     register_driver("webdav", WebDAVVFS)
+    register_driver("webdavs", WebDAVVFS)
     register_driver("gdrive", GDriveVFS)
 
 

@@ -50,6 +50,17 @@ class FTPVFS(BaseNetworkVFS):
         self._tls = tls or (url.scheme == "ftps")
         self._passive = passive
         self._ftp: ftplib.FTP | ftplib.FTP_TLS | None = None
+        self._encoding: str = "utf-8"
+
+    def _set_encoding(self, encoding: str) -> None:
+        self._encoding = encoding
+        if self._ftp:
+            self._ftp.encoding = encoding
+            if hasattr(self._ftp, "sock") and self._ftp.sock:
+                try:
+                    self._ftp.file = self._ftp.sock.makefile("r", encoding=encoding)
+                except Exception:
+                    pass
 
     def _ensure_connected(self) -> bool:
         if self._ftp is not None and self._connected:
@@ -75,6 +86,7 @@ class FTPVFS(BaseNetworkVFS):
             if self._tls and hasattr(self._ftp, "prot_p"):
                 self._ftp.prot_p()  # type: ignore[attr-defined]
             self._ftp.set_pasv(self._passive)
+            self._set_encoding(self._encoding or "utf-8")
             self._connected = True
             self.last_error = ""
             return True
@@ -101,13 +113,13 @@ class FTPVFS(BaseNetworkVFS):
         if not self._ftp:
             return None
         current_enc = getattr(self._ftp, "encoding", "utf-8")
-        encs = [current_enc, "utf-8", "gbk", "gb18030", "latin-1"]
+        encs = [current_enc, self._encoding, "utf-8", "gbk", "gb18030", "latin-1"]
         seen = set()
         enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
 
         for enc in enc_list:
             try:
-                self._ftp.encoding = enc
+                self._set_encoding(enc)
                 return list(self._ftp.mlsd(remote))
             except UnicodeError as ue:
                 logger.debug("FTP MLSD decoding failed with encoding %s (%s), reconnecting...", enc, ue)
@@ -170,7 +182,7 @@ class FTPVFS(BaseNetworkVFS):
             pass
 
         current_enc = getattr(self._ftp, "encoding", "utf-8") if self._ftp else "utf-8"
-        encs = [current_enc, "utf-8", "gbk", "gb18030", "latin-1"]
+        encs = [current_enc, self._encoding, "utf-8", "gbk", "gb18030", "latin-1"]
         seen = set()
         enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
 
@@ -178,7 +190,7 @@ class FTPVFS(BaseNetworkVFS):
             if not self._ftp:
                 break
             try:
-                self._ftp.encoding = enc
+                self._set_encoding(enc)
                 lines.clear()
                 self._ftp.retrlines("LIST", lines.append)
                 break
@@ -291,15 +303,59 @@ class FTPVFS(BaseNetworkVFS):
 
     @_handle_ftp_errors
     def download(self, remote_path: str, local_path: str) -> bool:
-        with open(local_path, "wb") as f:
-            self._ftp.retrbinary(f"RETR {remote_path}", f.write)
-        return True
+        if not self._ftp:
+            return False
+        encs = [self._encoding, "gbk", "utf-8", "gb18030", "latin-1"]
+        seen = set()
+        enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
+
+        last_exc: Exception | None = None
+        for enc in enc_list:
+            try:
+                self._set_encoding(enc)
+                with open(local_path, "wb") as f:
+                    self._ftp.retrbinary(f"RETR {remote_path}", f.write)
+                return True
+            except (ftplib.error_perm, UnicodeError) as exc:
+                last_exc = exc
+                logger.debug("FTP download retry with encoding %s for %s: %s", enc, remote_path, exc)
+                self.close()
+                if not self._ensure_connected():
+                    break
+            except Exception as exc:
+                last_exc = exc
+                break
+        if last_exc:
+            self.last_error = str(last_exc)
+        return False
 
     @_handle_ftp_errors
     def upload(self, local_path: str, remote_path: str) -> bool:
-        with open(local_path, "rb") as f:
-            self._ftp.storbinary(f"STOR {remote_path}", f)
-        return True
+        if not self._ftp:
+            return False
+        encs = [self._encoding, "gbk", "utf-8", "gb18030", "latin-1"]
+        seen = set()
+        enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
+
+        last_exc: Exception | None = None
+        for enc in enc_list:
+            try:
+                self._set_encoding(enc)
+                with open(local_path, "rb") as f:
+                    self._ftp.storbinary(f"STOR {remote_path}", f)
+                return True
+            except (ftplib.error_perm, UnicodeError) as exc:
+                last_exc = exc
+                logger.debug("FTP upload retry with encoding %s for %s: %s", enc, remote_path, exc)
+                self.close()
+                if not self._ensure_connected():
+                    break
+            except Exception as exc:
+                last_exc = exc
+                break
+        if last_exc:
+            self.last_error = str(last_exc)
+        return False
 
     @_handle_ftp_errors
     def rmdir(self, path: str) -> bool:

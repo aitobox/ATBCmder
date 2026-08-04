@@ -1416,16 +1416,16 @@ class FilePanel(QWidget):
             
         tab.path_changed.connect(self._on_tab_path_changed)
         tab.activated_entry.connect(self._on_entry_activated)
-        tab.model.status_changed.connect(self.status_label.setText)
+        tab.model.status_changed.connect(lambda msg, t=tab: self._on_tab_status_changed(t, msg))
         tab.files_dropped.connect(self.files_dropped.emit)
         if hasattr(tab, "active_item_changed"):
             tab.active_item_changed.connect(self.active_item_changed.emit)
         if hasattr(tab, "drop_requested"):
             tab.drop_requested.connect(self.drop_requested.emit)
         tab.quick_search_triggered.connect(self._on_quick_search_triggered)
-        tab.model.load_error.connect(self._on_load_error)
+        tab.model.load_error.connect(lambda msg, t=tab: self._on_tab_load_error(t, msg))
         tab.loading_changed.connect(lambda loading, t=tab: self._on_tab_loading_changed(t, loading))
-        tab.model_error.connect(self._on_model_error)
+        tab.model_error.connect(lambda msg, t=tab: self._on_tab_model_error(t, msg))
         
         self.tabs.append(tab)
         title = self._get_tab_title(path)
@@ -1434,6 +1434,18 @@ class FilePanel(QWidget):
         if idx >= 0:
             self.tab_widget.setTabToolTip(idx, path)
         self.tab_widget.setCurrentWidget(tab)
+
+    def _on_tab_status_changed(self, tab: FilePanelTab, msg: str) -> None:
+        if tab == self.current_tab():
+            self.status_label.setText(msg)
+
+    def _on_tab_load_error(self, tab: FilePanelTab, msg: str) -> None:
+        if tab == self.current_tab():
+            self._on_load_error(msg)
+
+    def _on_tab_model_error(self, tab: FilePanelTab, error_msg: str) -> None:
+        if tab == self.current_tab():
+            self._on_model_error(error_msg)
 
     def _on_tab_loading_changed(self, tab: FilePanelTab, loading: bool) -> None:
         if tab == self.current_tab():

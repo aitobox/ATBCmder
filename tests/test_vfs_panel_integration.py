@@ -58,6 +58,25 @@ def test_file_panel_loading_indicator_and_error(qtbot, tmp_path):
         assert "VFS Connection Failed" in panel.status_notify_label.text()
 
 
+def test_file_panel_inactive_background_tab_error_ignored(qtbot, tmp_path):
+    with patch.object(DirectoryLoader, "start"), \
+         patch("atbcmder.core.fs_model.do_isdir", return_value=True), \
+         patch("atbcmder.core.io_worker_pool.IoWorkerPool.submit"):
+        panel = FilePanel(str(tmp_path))
+        qtbot.addWidget(panel)
+
+        tab1 = panel.current_tab()
+
+        # Add a second tab which becomes active
+        panel.add_tab(str(tmp_path))
+        tab2 = panel.current_tab()
+        assert tab2 != tab1
+
+        # Emit error on background Tab 1
+        tab1.model_error.emit("Background Tab Error")
+        assert panel.status_notify_label.isHidden() or "Background Tab Error" not in panel.status_notify_label.text()
+
+
 def test_main_window_execute_copy_move_uses_stream_copy_worker(tmp_path):
     with patch.object(DirectoryLoader, "start"), \
          patch("atbcmder.core.fs_model.do_isdir", return_value=True), \

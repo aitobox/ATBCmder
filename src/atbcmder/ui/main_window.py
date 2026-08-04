@@ -585,25 +585,29 @@ class MainWindow(QMainWindow):
         if self.centralWidget():
             self.centralWidget().update()
 
-    def _update_tray_visibility(self) -> None:
+    def _update_tray_visibility(self, is_visible: bool | None = None) -> None:
+        if is_visible is None:
+            is_visible = self.isVisible()
         if hasattr(self, "tray_icon") and self.tray_icon and QSystemTrayIcon.isSystemTrayAvailable():
-            if not self.isVisible() and self._cfg.get("ui", "minimize_to_tray", default=False):
+            if not is_visible and self._cfg.get("ui", "minimize_to_tray", default=False):
                 self.tray_icon.show()
             else:
                 self.tray_icon.hide()
 
     def showEvent(self, event: QEvent) -> None:
         super().showEvent(event)
-        self._update_tray_visibility()
+        self._update_tray_visibility(is_visible=True)
 
     def hideEvent(self, event: QEvent) -> None:
         super().hideEvent(event)
-        self._update_tray_visibility()
+        self._update_tray_visibility(is_visible=False)
 
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.WindowStateChange:
             if self.isMinimized() and self._cfg.get("ui", "minimize_to_tray", default=False):
-                QTimer.singleShot(0, self._hide_to_tray)
+                # Delay hiding by 600ms to allow Cocoa minimize animation to complete, 
+                # preventing a blank grey screen when restoring.
+                QTimer.singleShot(600, self._hide_to_tray)
         super().changeEvent(event)
 
     def _setup_mac_toolbar(self):
@@ -5626,5 +5630,7 @@ originally written in Pascal (Lazarus/FPC).</p>
         
         # When closing the main window, we explicitly quit the application
         # since we set quitOnLastWindowClosed(False) for the tray icon to work.
+        # We use QTimer.singleShot to ensure the event loop finishes processing the close event safely.
         if event.isAccepted():
-            QApplication.instance().quit()
+            self.hide()
+            QTimer.singleShot(0, QApplication.instance().quit)

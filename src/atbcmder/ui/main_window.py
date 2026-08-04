@@ -3083,7 +3083,7 @@ class MainWindow(QMainWindow):
 
         is_vfs = any(s.startswith("vfs://") for s in sources) or dest_dir.startswith("vfs://") or "://" in dest_dir
         if is_vfs:
-            worker = StreamCopyWorker(sources, dest_dir, is_move=move)
+            worker = StreamCopyWorker(sources, dest_dir, is_move=move, options=opts)
         else:
             from ..core.transfer_dispatcher import TransferDispatcher
             worker = TransferDispatcher.create_worker(sources, dest_dir, move=move, options=opts)

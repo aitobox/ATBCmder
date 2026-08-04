@@ -8,9 +8,10 @@ from __future__ import annotations
 import os
 from typing import Callable, Optional, TYPE_CHECKING
 
-from PySide6.QtCore import QObject, QThread, Signal
+from PySide6.QtCore import QObject, QThread, Signal, QMutex, QWaitCondition
 
 from atbcmder.vfs.vfs_manager import VFSManager
+from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target
 
 if TYPE_CHECKING:
     from fsspec.spec import AbstractFileSystem
@@ -26,13 +27,6 @@ def stream_copy_file(
 ) -> None:
     """
     Copy a single file from src_fs at src_path to dst_fs at dst_path in streaming chunks.
-
-    :param src_fs: Source fsspec filesystem instance.
-    :param src_path: Path on source filesystem.
-    :param dst_fs: Destination fsspec filesystem instance.
-    :param dst_path: Path on destination filesystem.
-    :param chunk_size: Buffer size for streaming read/write in bytes.
-    :param progress_callback: Optional callback invoked with the number of bytes copied per chunk.
     """
     dst_dir = os.path.dirname(dst_path)
     if dst_dir and not dst_fs.exists(dst_dir):
@@ -51,10 +45,12 @@ def stream_copy_file(
 class StreamCopyWorker(QThread):
     """
     Background worker thread performing streaming file/directory copies or moves across VFS backends.
+    Supports conflict detection (overwrite/skip/auto-rename) via Qt signals.
     """
 
     progress_updated = Signal(int, int, str)  # (copied_bytes, total_bytes, current_file)
     progress_detailed = Signal(str, float, float, int, int, float, float)  # (current_file, bytes_done, total_bytes, f_done, f_total, speed, eta)
+    conflict_detected = Signal(str, str)     # (src_path, dst_path)
     operation_completed = Signal(bool, str)   # (success, message)
     operation_failed = Signal(str)            # (error_msg)
     finished = Signal(bool, str)              # (success, message) - standard Qt worker signal
@@ -65,6 +61,7 @@ class StreamCopyWorker(QThread):
         dest_dir: str,
         is_move: bool = False,
         chunk_size: int = 4 * 1024 * 1024,
+        options: Optional[CopyOptions] = None,
         parent: Optional[QObject] = None,
     ) -> None:
         super().__init__(parent)
@@ -72,8 +69,24 @@ class StreamCopyWorker(QThread):
         self.dest_dir = dest_dir
         self.is_move = is_move
         self.chunk_size = chunk_size
+        self.options = options
         self._cancelled = False
         self._paused = False
+
+        self._mutex = QMutex()
+        self._wait_cond = QWaitCondition()
+        self._resolution: Optional[str] = None
+        self._always_overwrite = False
+        self._always_skip = False
+
+    def resolve_conflict(self, resolution: str) -> None:
+        self._mutex.lock()
+        self._resolution = resolution
+        self._wait_cond.wakeAll()
+        self._mutex.unlock()
+
+    def set_resolution(self, resolution: str) -> None:
+        self.resolve_conflict(resolution)
 
     def pause(self) -> None:
         """Pause transfer operation."""
@@ -86,6 +99,77 @@ class StreamCopyWorker(QThread):
     def cancel(self) -> None:
         """Request immediate cancellation of the transfer operation."""
         self._cancelled = True
+        self._mutex.lock()
+        self._wait_cond.wakeAll()
+        self._mutex.unlock()
+
+    def _auto_rename_vfs_path(self, dst_fs: AbstractFileSystem, path: str) -> str:
+        dir_name = os.path.dirname(path)
+        base_name = os.path.basename(path)
+        name, ext = os.path.splitext(base_name)
+        counter = 1
+        new_path = f"{dir_name.rstrip('/')}/{name} ({counter}){ext}"
+        while dst_fs.exists(new_path):
+            counter += 1
+            new_path = f"{dir_name.rstrip('/')}/{name} ({counter}){ext}"
+        return new_path
+
+    def _should_copy_file(
+        self,
+        src_path: str,
+        dst_fs: AbstractFileSystem,
+        target_path: str,
+    ) -> tuple[bool, str]:
+        """Check if destination file exists and handle conflict resolution. Returns (should_copy, final_dst_path)."""
+        if not dst_fs.exists(target_path):
+            return True, target_path
+
+        if self._always_skip:
+            return False, target_path
+
+        if self._always_overwrite:
+            return True, target_path
+
+        conflict_mode = self.options.conflict_file if self.options else ConflictMode.ASK
+        if conflict_mode == ConflictMode.OVERWRITE:
+            return True, target_path
+        elif conflict_mode == ConflictMode.SKIP:
+            return False, target_path
+        elif conflict_mode == ConflictMode.AUTO_RENAME_TARGET:
+            return True, self._auto_rename_vfs_path(dst_fs, target_path)
+
+        # ConflictMode.ASK -> Emit conflict_detected and wait for UI resolution
+        self._mutex.lock()
+        self._resolution = None
+        self._mutex.unlock()
+
+        self.conflict_detected.emit(src_path, target_path)
+
+        self._mutex.lock()
+        try:
+            while self._resolution is None and not self._cancelled:
+                self._wait_cond.wait(self._mutex)
+        finally:
+            self._mutex.unlock()
+
+        if self._cancelled or self._resolution == "cancel":
+            return False, target_path
+
+        res = self._resolution
+        if res == "overwrite_all":
+            self._always_overwrite = True
+            return True, target_path
+        elif res == "skip_all":
+            self._always_skip = True
+            return False, target_path
+        elif res in ("skip", "ignore"):
+            return False, target_path
+        elif res == "auto_rename":
+            return True, self._auto_rename_vfs_path(dst_fs, target_path)
+        elif res == "overwrite":
+            return True, target_path
+
+        return True, target_path
 
     def _calculate_total_bytes(self) -> int:
         """Calculate total byte count across all source files and directories."""
@@ -110,7 +194,6 @@ class StreamCopyWorker(QThread):
                             if src_fs.isfile(f_path):
                                 total_bytes += src_fs.size(f_path)
             except Exception:
-                # If sizing fails for an entry, continue without raising to allow best-effort estimate
                 pass
 
         return total_bytes
@@ -139,6 +222,10 @@ class StreamCopyWorker(QThread):
                 target_item_path = os.path.join(clean_dest_dir, item_name.lstrip("/"))
 
                 if src_fs.isfile(clean_src):
+                    should_copy, final_dest_path = self._should_copy_file(clean_src, dst_fs, target_item_path)
+                    if not should_copy or self._cancelled:
+                        continue
+
                     def on_progress(chunk_len: int) -> None:
                         nonlocal copied_bytes
                         copied_bytes += chunk_len
@@ -149,7 +236,7 @@ class StreamCopyWorker(QThread):
                         src_fs,
                         clean_src,
                         dst_fs,
-                        target_item_path,
+                        final_dest_path,
                         chunk_size=self.chunk_size,
                         progress_callback=on_progress,
                     )
@@ -182,6 +269,10 @@ class StreamCopyWorker(QThread):
                             d_file = os.path.join(curr_dst_dir, f.lstrip("/"))
                             display_name = os.path.join(item_name, os.path.relpath(s_file, clean_src))
 
+                            should_copy, final_d_file = self._should_copy_file(s_file, dst_fs, d_file)
+                            if not should_copy or self._cancelled:
+                                continue
+
                             def on_progress(chunk_len: int, d_name: str = display_name) -> None:
                                 nonlocal copied_bytes
                                 copied_bytes += chunk_len
@@ -192,7 +283,7 @@ class StreamCopyWorker(QThread):
                                 src_fs,
                                 s_file,
                                 dst_fs,
-                                d_file,
+                                final_d_file,
                                 chunk_size=self.chunk_size,
                                 progress_callback=on_progress,
                             )

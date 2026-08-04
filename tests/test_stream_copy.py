@@ -154,3 +154,49 @@ def test_stream_copy_worker_cancel():
     assert completed[0][0] is False
     assert len(failed) == 1
     assert "cancelled" in failed[0].lower()
+
+
+def test_stream_copy_worker_conflict_resolution():
+    VFSManager.reset_instance()
+    vm = VFSManager.get_instance()
+
+    src_fs, clean_src = vm.get_fs("memory:///conflict_src/file.txt")
+    src_fs.pipe(clean_src, b"New Content")
+
+    dst_fs, clean_dst = vm.get_fs("memory:///conflict_dst/file.txt")
+    dst_fs.pipe(clean_dst, b"Old Content")
+
+    # Test Conflict Skip
+    worker1 = StreamCopyWorker(
+        sources=["memory:///conflict_src/file.txt"],
+        dest_dir="memory:///conflict_dst",
+    )
+    conflicts1 = []
+    def on_conflict1(src, dst):
+        conflicts1.append((src, dst))
+        worker1.resolve_conflict("skip")
+
+    worker1.conflict_detected.connect(on_conflict1)
+    worker1.run()
+
+    assert len(conflicts1) == 1
+    with dst_fs.open(clean_dst, "rb") as f:
+        assert f.read() == b"Old Content"
+
+    # Test Conflict Overwrite
+    worker2 = StreamCopyWorker(
+        sources=["memory:///conflict_src/file.txt"],
+        dest_dir="memory:///conflict_dst",
+    )
+    conflicts2 = []
+    def on_conflict2(src, dst):
+        conflicts2.append((src, dst))
+        worker2.resolve_conflict("overwrite")
+
+    worker2.conflict_detected.connect(on_conflict2)
+    worker2.run()
+
+    assert len(conflicts2) == 1
+    with dst_fs.open(clean_dst, "rb") as f:
+        assert f.read() == b"New Content"
+

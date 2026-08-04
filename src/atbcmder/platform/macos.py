@@ -180,3 +180,33 @@ def set_dock_icon_visible(visible: bool) -> None:
     except Exception as e:
         import logging
         logging.getLogger(__name__).warning("Failed to toggle macOS dock icon: %s", e)
+
+
+def activate_app() -> None:
+    """Activates the macOS application, bringing it to the front and making it the key app."""
+    if sys.platform != "darwin":
+        return
+    try:
+        import ctypes
+        import ctypes.util
+        appkit_path = ctypes.util.find_library('AppKit')
+        objc_path = ctypes.util.find_library('objc')
+        if not appkit_path or not objc_path:
+            return
+            
+        objc = ctypes.cdll.LoadLibrary(objc_path)
+        objc.objc_getClass.restype = ctypes.c_void_p
+        objc.objc_getClass.argtypes = [ctypes.c_char_p]
+        NSApplication = objc.objc_getClass(b'NSApplication')
+        
+        objc.sel_registerName.restype = ctypes.c_void_p
+        objc.sel_registerName.argtypes = [ctypes.c_char_p]
+        sel_sharedApplication = objc.sel_registerName(b'sharedApplication')
+        app = ctypes.cast(objc.objc_msgSend, ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p))(NSApplication, sel_sharedApplication)
+        
+        sel_activate = objc.sel_registerName(b'activateIgnoringOtherApps:')
+        msgSend_activate = ctypes.cast(objc.objc_msgSend, ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_bool))
+        msgSend_activate(app, sel_activate, True)
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).warning("Failed to activate macOS app: %s", e)

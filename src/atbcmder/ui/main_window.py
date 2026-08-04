@@ -562,7 +562,8 @@ class MainWindow(QMainWindow):
         
         self.action_tray_exit = self.tray_menu.addAction(tr("Exit"))
         self.action_tray_exit.triggered.connect(self.close)
-        self.tray_icon.setContextMenu(self.tray_menu)
+        # We DO NOT setContextMenu(self.tray_menu) because on macOS Accessory mode,
+        # native menus can get stuck. Instead, we popup manually on Context click.
         self.tray_icon.activated.connect(self._on_tray_icon_activated)
 
     def _on_tray_icon_activated(self, reason) -> None:
@@ -571,6 +572,12 @@ class MainWindow(QMainWindow):
                 self._hide_to_tray()
             else:
                 self.restore_or_activate_window()
+        elif reason == QSystemTrayIcon.ActivationReason.Context:
+            if sys.platform == "darwin":
+                from ..platform.macos import activate_app
+                activate_app()
+            from PySide6.QtGui import QCursor
+            self.tray_menu.popup(QCursor.pos())
 
     def _hide_to_tray(self) -> None:
         self.hide()

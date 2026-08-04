@@ -123,6 +123,49 @@ def _initialize_hotlist_config() -> None:
             HotlistConfig()
 
 
+def _initialize_llm_config() -> None:
+    from .core.config import config_directory, Config
+    from .core.llm_config import LlmConfig
+    import importlib.resources
+    import shutil
+
+    llm_file = config_directory() / "atbllm.xml"
+    if not llm_file.exists():
+        cfg = Config()
+        sf_data = cfg.get("semantic_filter") or {}
+
+        # Check if legacy config contains LLM fields to migrate
+        llm_keys = [
+            "ai_enabled", "provider", "ai_timeout_seconds",
+            "gemini_model", "gemini_api_key", "gemini_base_url",
+            "openai_model", "openai_api_key", "openai_base_url",
+            "deepseek_model", "deepseek_api_key", "deepseek_base_url",
+            "github_model", "github_api_key", "github_base_url",
+            "groq_model", "groq_api_key", "groq_base_url",
+            "openrouter_model", "openrouter_api_key", "openrouter_base_url",
+            "custom_model", "custom_api_key", "custom_base_url",
+        ]
+        has_legacy = any(k in sf_data for k in llm_keys)
+
+        if has_legacy:
+            llm_cfg = LlmConfig()
+            for k in llm_keys:
+                if k in sf_data:
+                    llm_cfg.set(k, sf_data[k])
+                    del cfg._data["semantic_filter"][k]
+            llm_cfg.save()
+            cfg.save()
+        else:
+            try:
+                ref = importlib.resources.files("atbcmder.resources").joinpath("default_llm.xml")
+                with importlib.resources.as_file(ref) as path:
+                    if path.exists():
+                        shutil.copy2(path, llm_file)
+            except Exception as e:
+                print(f"Failed to copy default llm config: {e}")
+            LlmConfig()
+
+
 def main() -> None:
     if len(sys.argv) > 1 and ("--worker" in sys.argv or "process_main" in sys.argv[1]):
         from .worker.process_main import main as worker_main
@@ -147,6 +190,8 @@ def main() -> None:
 
     _initialize_favtab_config()
     _initialize_hotlist_config()
+    _initialize_llm_config()
+
 
     # Register macOS Finder services provider if available.
     # The callback is defined after MainWindow is created so we use a late-binding

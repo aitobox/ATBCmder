@@ -78,3 +78,27 @@ def test_llm_config_update(tmp_path, monkeypatch):
     cfg.update({"provider": "openrouter", "openrouter_model": "anthropic/claude-3.5-sonnet"})
     assert cfg.get("provider") == "openrouter"
     assert cfg.get("openrouter_model") == "anthropic/claude-3.5-sonnet"
+
+
+def test_initialize_llm_config_migration(tmp_path, monkeypatch):
+    monkeypatch.setattr("atbcmder.core.config.config_directory", lambda: tmp_path)
+    monkeypatch.setattr("atbcmder.core.llm_config.config_directory", lambda: tmp_path)
+
+
+    from atbcmder.core.config import Config
+    Config._reset_instance()
+    LlmConfig._reset_instance()
+
+    cfg = Config()
+    cfg.set("semantic_filter", "openai_api_key", "sk-test-12345")
+    cfg.set("semantic_filter", "provider", "openai")
+    cfg.save()
+
+    from atbcmder.main import _initialize_llm_config
+    _initialize_llm_config()
+
+    llm_cfg = LlmConfig()
+    assert llm_cfg.get("openai_api_key") == "sk-test-12345"
+    assert llm_cfg.get("provider") == "openai"
+    assert (tmp_path / "atbllm.xml").exists()
+

@@ -2038,7 +2038,21 @@ class MainWindow(QMainWindow):
         viewer.activateWindow()
 
     def _download_vfs_temp(self, vfs_path: str) -> str | None:
-        """Download a remote VFS file to a local temporary file asynchronously via QThread worker."""
+        """Download a remote VFS file to a local temporary file asynchronously via VFSManager or QThread worker."""
+        try:
+            from atbcmder.vfs.vfs_manager import VFSManager
+            from atbcmder.core.stream_copy_worker import stream_copy_file
+            vm = VFSManager.get_instance()
+            fs, clean_path = vm.get_fs(vfs_path)
+            ext = Path(clean_path).suffix
+            tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
+            tmp_path = tmp.name
+            tmp.close()
+            stream_copy_file(fs, clean_path, vm._local_fs, tmp_path)
+            return tmp_path
+        except Exception as ex:
+            logger.debug("VFSManager download_vfs_temp failed, falling back to driver: %s", ex)
+
         url_obj = parse_vfs_url(vfs_path)
         if not url_obj:
             QMessageBox.critical(self, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
@@ -2084,7 +2098,17 @@ class MainWindow(QMainWindow):
             return None
 
     def _upload_vfs_temp(self, vfs_path: str, local_path: str) -> bool:
-        """Upload a local temporary file back to a remote VFS path asynchronously via QThread worker."""
+        """Upload a local temporary file back to a remote VFS path asynchronously via VFSManager or QThread worker."""
+        try:
+            from atbcmder.vfs.vfs_manager import VFSManager
+            from atbcmder.core.stream_copy_worker import stream_copy_file
+            vm = VFSManager.get_instance()
+            fs, clean_path = vm.get_fs(vfs_path)
+            stream_copy_file(vm._local_fs, local_path, fs, clean_path)
+            return True
+        except Exception as ex:
+            logger.debug("VFSManager upload_vfs_temp failed, falling back to driver: %s", ex)
+
         url_obj = parse_vfs_url(vfs_path)
         if not url_obj:
             QMessageBox.critical(self, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)

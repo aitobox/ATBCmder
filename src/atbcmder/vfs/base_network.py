@@ -195,6 +195,18 @@ class BaseNetworkVFS(ABC):
         """Create a remote directory."""
         ...
 
+    def makedirs(self, path: str) -> bool:
+        """Recursively create directories on remote VFS."""
+        parts = [p for p in path.split('/') if p]
+        curr = ""
+        for part in parts:
+            curr = f"{curr}/{part}"
+            st = self.stat(curr)
+            if not st or not st.is_dir:
+                if not self.mkdir(curr):
+                    return False
+        return True
+
     @abstractmethod
     def rename(self, old_path: str, new_path: str) -> bool:
         """Rename/mmove a remote file or directory."""

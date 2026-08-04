@@ -897,6 +897,22 @@ def make_directory(path: str) -> FileOpResult:
     is_vfs = path.startswith("vfs://") or "://" in path
     if is_vfs:
         try:
+            url_obj = parse_vfs_url(path)
+            if url_obj:
+                driver = VFSSessionCache.get_or_connect(path)
+                if driver:
+                    ok = driver.makedirs(url_obj.path) if hasattr(driver, "makedirs") else driver.mkdir(url_obj.path)
+                    if ok:
+                        log_operation(
+                            f"Create VFS directory {path}",
+                            [LogCategory.DIRECTORY_OPERATIONS],
+                            LogStatus.SUCCESS,
+                        )
+                        return FileOpResult(True, f"Created: {path}")
+        except Exception as ex:
+            logger.debug("VFSSessionCache make_directory failed, trying VFSManager fallback: %s", ex)
+
+        try:
             from atbcmder.vfs.vfs_manager import VFSManager
             vm = VFSManager.get_instance()
             fs, clean_path = vm.get_fs(path)
@@ -942,6 +958,23 @@ def make_directory(path: str) -> FileOpResult:
 def rename_file(old: str, new: str) -> FileOpResult:
     is_vfs = old.startswith("vfs://") or new.startswith("vfs://") or "://" in old or "://" in new
     if is_vfs:
+        try:
+            old_url = parse_vfs_url(old)
+            new_url = parse_vfs_url(new)
+            if old_url and new_url:
+                driver = VFSSessionCache.get_or_connect(old)
+                if driver:
+                    ok = driver.rename(old_url.path, new_url.path)
+                    if ok:
+                        log_operation(
+                            f"Rename VFS path {old} -> {new}",
+                            [LogCategory.COPY_MOVE_LINK],
+                            LogStatus.SUCCESS,
+                        )
+                        return FileOpResult(True)
+        except Exception as ex:
+            logger.debug("VFSSessionCache rename_file failed, trying VFSManager fallback: %s", ex)
+
         try:
             from atbcmder.vfs.vfs_manager import VFSManager
             vm = VFSManager.get_instance()

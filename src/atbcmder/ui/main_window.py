@@ -558,9 +558,6 @@ class MainWindow(QMainWindow):
         self.action_tray_restore = self.tray_menu.addAction(tr("Show Main Window"))
         self.action_tray_restore.triggered.connect(self.restore_or_activate_window)
         
-        self.action_tray_hide = self.tray_menu.addAction(tr("Hide Main Window"))
-        self.action_tray_hide.triggered.connect(self.hide)
-        
         self.tray_menu.addSeparator()
         
         self.action_tray_exit = self.tray_menu.addAction(tr("Exit"))
@@ -588,6 +585,12 @@ class MainWindow(QMainWindow):
     def _update_tray_visibility(self, is_visible: bool | None = None) -> None:
         if is_visible is None:
             is_visible = self.isVisible()
+        
+        if sys.platform == "darwin":
+            from ..platform.macos import set_dock_icon_visible
+            if self._cfg.get("ui", "minimize_to_tray", default=False):
+                set_dock_icon_visible(is_visible)
+                
         if hasattr(self, "tray_icon") and self.tray_icon and QSystemTrayIcon.isSystemTrayAvailable():
             if not is_visible and self._cfg.get("ui", "minimize_to_tray", default=False):
                 self.tray_icon.show()

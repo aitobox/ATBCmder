@@ -12,7 +12,6 @@ def test_main_window_tray_initialization(qtbot):
     assert win.tray_icon is not None
     assert win.tray_menu is not None
     assert hasattr(win, "action_tray_restore")
-    assert hasattr(win, "action_tray_hide")
     assert hasattr(win, "action_tray_exit")
 
 def test_main_window_tray_visibility_toggle(qtbot):

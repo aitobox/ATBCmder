@@ -138,3 +138,45 @@ def send_to_trash(filepath: str) -> None:
         dest = trash_dir / f"{path.stem}_{counter}{path.suffix}"
         counter += 1
     path.rename(dest)
+
+
+def set_dock_icon_visible(visible: bool) -> None:
+    """
+    Shows or hides the application's dock icon dynamically.
+    Uses ctypes to interface with NSApplication Activation Policy.
+    """
+    if sys.platform != "darwin":
+        return
+    try:
+        import ctypes
+        import ctypes.util
+        appkit_path = ctypes.util.find_library('AppKit')
+        objc_path = ctypes.util.find_library('objc')
+        if not appkit_path or not objc_path:
+            return
+            
+        objc = ctypes.cdll.LoadLibrary(objc_path)
+        
+        # NSApplication
+        objc.objc_getClass.restype = ctypes.c_void_p
+        objc.objc_getClass.argtypes = [ctypes.c_char_p]
+        NSApplication = objc.objc_getClass(b'NSApplication')
+        
+        # sharedApplication
+        objc.sel_registerName.restype = ctypes.c_void_p
+        objc.sel_registerName.argtypes = [ctypes.c_char_p]
+        sel_sharedApplication = objc.sel_registerName(b'sharedApplication')
+        
+        app = ctypes.cast(objc.objc_msgSend, ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p))(NSApplication, sel_sharedApplication)
+        
+        # setActivationPolicy:
+        sel_setActivationPolicy = objc.sel_registerName(b'setActivationPolicy:')
+        
+        # NSApplicationActivationPolicyRegular = 0, NSApplicationActivationPolicyAccessory = 1
+        policy = 0 if visible else 1
+        
+        msgSend_setPolicy = ctypes.cast(objc.objc_msgSend, ctypes.CFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_long))
+        msgSend_setPolicy(app, sel_setActivationPolicy, policy)
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).warning("Failed to toggle macOS dock icon: %s", e)

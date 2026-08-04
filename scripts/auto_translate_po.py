@@ -1,12 +1,14 @@
 import os
 import sys
 import json
+import re
 import urllib.request
 import urllib.parse
 from time import sleep
 
 sys.path.insert(0, os.path.abspath('src'))
 from scripts.mine_translations import parse_po, render_po
+
 
 # Mapping from our locale names to Google Translate locale codes
 GTRANS_LANG_MAP = {
@@ -70,12 +72,15 @@ def translate_bulk(texts, lang):
             # The response is a nested array. The first element contains segments of the translation.
             translated_text = "".join([segment[0] for segment in res_data[0] if segment[0]])
             
-            # Split back by our separator
-            translated_parts = [p.strip() for p in translated_text.split("~|~")]
+            # Split back by our separator (support ascii ~|~ and full-width ～|～)
+            translated_parts = [p.strip() for p in re.split(r'\s*(?:~\|~|～\|～)\s*', translated_text) if p.strip()]
             
             # Fallback if split mismatch
             if len(translated_parts) != len(texts):
                 print(f"Warning: split mismatch for {lang}. Expected {len(texts)}, got {len(translated_parts)}")
+                # If splitting completely failed, do NOT return the unsplit blob
+                if len(translated_parts) == 1 and ('~|~' in translated_parts[0] or '～|～' in translated_parts[0]):
+                    return [""] * len(texts)
                 return translated_parts[:len(texts)] + [""] * (len(texts) - len(translated_parts))
                 
             return translated_parts

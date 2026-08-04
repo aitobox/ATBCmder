@@ -415,12 +415,8 @@ msgstr "添加到選擇"
 #: src/atbcmder/ui/options/page_plugins.py:91
 #: src/atbcmder/ui/options/page_favorite_tabs.py:55
 msgid "Add..."
-msgstr ""
-"新增...\n～|～\n 區塊縮排：\n～|～\n 透過插件\n～|～\n 命令\n～|～\n 確認關閉鎖定的標籤頁\n～|～\"
-"n 刪除...\n～|～\n 錯誤\n～|～\n 外部命令列執行\n～|～\n 在日誌檔案名稱中包含日期\n～|～\n 最大日誌"
-"檔數\n～|～\n 新名稱\n～|～\n 下一步\n～|～\n 其他選項\n～|～\n 其他\n～|～\n 盡可能重複使用現有選"
-"項卡\n～|～\n 右邊距：\n～|～\n 分離器\n～|～\n 設定\n～|～\n 啟動/關閉\n～|～\n 標籤寬度：\n～"
-"|～\n 查看日誌檔案內容"
+msgstr "新增..."
+
 
 #: src/atbcmder/ui/search_dlg.py:157
 #: src/atbcmder/ui/search_dlg.py:326
@@ -658,14 +654,8 @@ msgstr "基准测试"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
-msgstr ""
-"區塊縮排：\n～|～\n 透過插件\n～|～\n 關閉選項卡\n～|～\n 命令\n～|～\n 確認\n～|～\n 確認關閉鎖定"
-"的標籤頁\n～|～\n 刪除...\n～|～\n 錯誤\n～|～\n 外部命令列執行\n～|～\n 資料夾選項卡\n～|～\n "
-"在日誌檔案名稱中包含日期\n～|～\n 最大日誌檔數\n～|～\n 名稱已存在或無效。 \n～|～\n 新名稱\n～|～\n 新"
-"標籤\n～|～\n 新名稱：\n～|～\n 下一步\n～|～\n 未找到已儲存的選項卡集。 \n～|～\n 其他選項\n～|～\"
-"n 其他\n～|～\n 盡可能重複使用現有選項卡\n～|～\n 右邊距：\n～|～\n 將選項卡儲存到文件\n～|～\n 分離器"
-"\n～|～\n 設定\n～|～\n 排序...\n～|～\n 啟動/關閉\n～|～\n 標籤寬度：\n～|～\n 查看日誌檔案內"
-"容"
+msgstr "區塊縮排："
+
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:82
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:502
@@ -708,12 +698,8 @@ msgstr "按壓縮格式"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "By plugin"
-msgstr ""
-"透過插件\n～|～\n 關閉選項卡\n～|～\n 命令\n～|～\n 確認關閉鎖定的標籤頁\n～|～\n 刪除...\n～|～\"
-"n 錯誤\n～|～\n 外部命令列執行\n～|～\n 在日誌檔案名稱中包含日期\n～|～\n 最大日誌檔數\n～|～\n 中間工"
-"具列\n～|～\n 新名稱\n～|～\n 下一步\n～|～\n 其他選項\n～|～\n 其他\n～|～\n 盡可能重複使用現有選"
-"項卡\n～|～\n 右邊距：\n～|～\n 分離器\n～|～\n 設定\n～|～\n 啟動/關閉\n～|～\n 標籤寬度：\n～"
-"|～\n 使用經典分離器（需要重新啟動）\n～|～\n 查看日誌檔案內容"
+msgstr "透過外掛"
+
 
 #: src/atbcmder/ui/main_window.py:1324
 msgid "C&onfiguration"
@@ -1030,12 +1016,8 @@ msgstr "關閉其他標籤页"
 
 #: src/atbcmder/ui/file_panel.py:1105
 msgid "Close Tab"
-msgstr ""
-"關閉選項卡\n～|～\n 命令\n～|～\n 確認關閉鎖定的標籤頁\n～|～\n 刪除...\n～|～\n 錯誤\n～|～\n "
-"外部命令列執行\n～|～\n 在日誌檔案名稱中包含日期\n～|～\n 最大日誌檔數\n～|～\n 中間工具列\n～|～\n 新名"
-"稱\n～|～\n 下一步\n～|～\n 其他選項\n～|～\n 其他\n～|～\n 盡可能重複使用現有選項卡\n～|～\n 右邊"
-"距：\n～|～\n 分離器\n～|～\n 設定\n～|～\n 啟動/關閉\n～|～\n 標籤寬度：\n～|～\n 使用經典分離器"
-"（需要重新啟動）\n～|～\n 查看日誌檔案內容"
+msgstr "關閉標籤頁"
+
 
 #: src/atbcmder/ui/options/page_hotkeys.py:128
 msgid "Close Window"

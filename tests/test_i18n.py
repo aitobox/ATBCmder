@@ -128,3 +128,20 @@ def test_on_language_changed_unsubscribe():
     setup(language="en")
     change_language("fr")
     assert called == []  # subscriber should not fire post-unsubscribe
+
+
+def test_zh_cn_close_tab_translation():
+    setup(language="zh_CN")
+    translated = tr("Close Tab")
+    assert "～|～" not in translated
+    assert "~|~" not in translated
+    assert translated in ("关闭选项卡", "关闭标签页")
+
+    setup(language="zh_TW")
+    translated_tw = tr("Close Tab")
+    assert "～|～" not in translated_tw
+    assert "~|~" not in translated_tw
+    assert translated_tw in ("關閉選項卡", "關閉標籤頁")
+    assert "～|～" not in tr("Add...")
+    assert "～|～" not in tr("Block indent:")
+    assert "～|～" not in tr("By plugin")

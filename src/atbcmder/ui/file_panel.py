@@ -1318,10 +1318,14 @@ class FilePanel(QWidget):
         menu.exec(self.tab_widget.tabBar().mapToGlobal(pos))
 
     def current_tab(self) -> FilePanelTab | None:
-        idx = self.tab_widget.currentIndex()
-        if idx >= 0 and idx < len(self.tabs):
-            return self.tabs[idx]
+        try:
+            idx = self.tab_widget.currentIndex()
+            if idx >= 0 and idx < len(self.tabs):
+                return self.tabs[idx]
+        except (RuntimeError, AttributeError):
+            return None
         return None
+
 
     def current_model(self) -> FileSystemModel | None:
         tab = self.current_tab()

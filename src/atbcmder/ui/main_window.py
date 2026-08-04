@@ -5,12 +5,15 @@ Coordinates panels, splitters, menu commands, and action buttons.
 from __future__ import annotations
 
 import getpass
+import logging
 import os
 import platform
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop
 from PySide6.QtGui import QAction, QKeySequence, QKeyEvent

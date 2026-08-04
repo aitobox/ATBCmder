@@ -1013,9 +1013,7 @@ msgstr "关闭其他标签页"
 
 #: src/atbcmder/ui/file_panel.py:1105
 msgid "Close Tab"
-msgstr ""
-"关闭选项卡 \n～|～\n 确认 \n～|～\n 文件夹选项卡 \n～|～\n 名称已存在或无效。 \n～|～\n 新标签 \n"
-"～|～\n 新名称： \n～|～\n 未找到已保存的选项卡集。 \n～|～\n 将选项卡保存到文件 \n～|～\n 排序..."
+msgstr "关闭标签页"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:128
 msgid "Close Window"

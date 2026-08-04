@@ -61,7 +61,7 @@ from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
 from .semantic_help_dialog import SemanticHelpDialog
 from .middle_toolbar import MiddleToolBarWidget
-from .utils import get_action_icon
+from .utils import get_action_icon, get_app_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, WhatsNewDialog
 from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
@@ -545,12 +545,10 @@ class MainWindow(QMainWindow):
         if app:
             app.setQuitOnLastWindowClosed(False)
 
-        icon = self.windowIcon()
+        icon = get_app_icon()
         if icon.isNull():
-            icon = get_action_icon(None, "cm_restorefromtray")
-        if icon.isNull():
-            icon = get_action_icon("cm_about")
-        if not icon.isNull() and self.windowIcon().isNull():
+            icon = self.windowIcon()
+        if not icon.isNull():
             self.setWindowIcon(icon)
 
         self.tray_icon = QSystemTrayIcon(icon, self)
@@ -580,12 +578,13 @@ class MainWindow(QMainWindow):
                 self.restore_or_activate_window()
 
     def restore_or_activate_window(self) -> None:
-        if self.isMinimized():
-            self.setWindowState(self.windowState() & ~Qt.WindowState.WindowMinimized)
-        self.show()
+        self.setWindowState(Qt.WindowState.WindowNoState)
         self.showNormal()
+        self.show()
         self.activateWindow()
         self.raise_()
+        if self.centralWidget():
+            self.centralWidget().update()
 
     def _update_tray_visibility(self) -> None:
         if QSystemTrayIcon.isSystemTrayAvailable():
@@ -597,8 +596,9 @@ class MainWindow(QMainWindow):
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.WindowStateChange:
             if self.isMinimized() and self._cfg.get("ui", "minimize_to_tray", default=False):
-                self.setWindowState(self.windowState() & ~Qt.WindowState.WindowMinimized)
-                QTimer.singleShot(0, self.hide)
+                self.setWindowState(Qt.WindowState.WindowNoState)
+                self.hide()
+                return
         super().changeEvent(event)
 
     def _setup_mac_toolbar(self):

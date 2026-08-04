@@ -44,3 +44,15 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIc
             return QIcon(str(p))
 
     return QIcon()
+
+
+def get_app_icon() -> QIcon:
+    """Return the main application icon using logo2.png."""
+    icons_dir = Path(__file__).parent.parent / "resources" / "icons"
+    p = icons_dir / "logo2.png"
+    if p.exists():
+        return QIcon(str(p))
+    root_p = Path(__file__).parent.parent.parent.parent / "resource" / "images" / "logo2.png"
+    if root_p.exists():
+        return QIcon(str(root_p))
+    return get_action_icon(None, "cm_restorefromtray")

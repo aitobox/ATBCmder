@@ -1034,6 +1034,7 @@ class FileSystemModel(QAbstractTableModel):
         self._path = path
         self._selected.clear()
         self._is_navigation = True
+        self.path_changed.emit(self._path)
         self._load_directory()
         self.apply_auto_refresh_config()
 

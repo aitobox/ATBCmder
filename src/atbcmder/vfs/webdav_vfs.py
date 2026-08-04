@@ -4,12 +4,21 @@ WebDAV VFS driver using webdavclient3.
 
 from __future__ import annotations
 
+import email.utils
 import functools
 import logging
 import os
 import stat
+import sys
 from typing import Any, Callable, Optional
-import email.utils
+
+# Fix PySide6 shibokensupport bug in Python 3.12 when inspecting six.moves importers
+try:
+    import six
+    if hasattr(six, "_SixMetaPathImporter") and not hasattr(six._SixMetaPathImporter, "_path"):
+        six._SixMetaPathImporter._path = ""
+except Exception:
+    pass
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
 
@@ -24,7 +33,9 @@ def _handle_webdav_errors(func: Callable) -> Callable:
         except Exception as e:
             if isinstance(e, ImportError):
                 raise e
-            logger.error("WebDAV error in %s: %s", func.__name__, e)
+            err_msg = str(e)
+            logger.error("WebDAV error in %s: %s", func.__name__, err_msg)
+            self.last_error = err_msg
             if func.__name__ == "listdir":
                 return []
             if func.__name__ == "stat":
@@ -50,6 +61,18 @@ class WebDAVVFS(BaseNetworkVFS):
         super().__init__(url, password)
         self._verify_ssl = verify_ssl
         self._client: Any = None
+        raw_path = self._url.path.strip('/') if self._url.path else ""
+        self._remote_root = f"/{raw_path}" if raw_path else ""
+
+    def _normalize_target_path(self, path: str) -> str:
+        if not path:
+            return "/"
+        target = path
+        if self._remote_root and target.startswith(self._remote_root):
+            target = target[len(self._remote_root):]
+        if not target.startswith("/"):
+            target = "/" + target
+        return target
 
     @_handle_webdav_errors
     def connect(self) -> bool:
@@ -70,19 +93,27 @@ class WebDAVVFS(BaseNetworkVFS):
             'webdav_login': self._url.user if self._url.user else "",
             'webdav_password': self._password
         }
+        if self._remote_root:
+            options['webdav_root'] = self._remote_root
 
         self._client = Client(options)
         self._client.verify = self._verify_ssl
 
-        self._client.check()
+        # Attempt check(); fallback to list() for WebDAV servers like Alist / OpenList that return 405 on OPTIONS /
+        try:
+            self._client.check()
+        except Exception:
+            self._client.list("")
+
         self._connected = True
+        self.last_error = ""
         return True
 
     def close(self) -> None:
         self._client = None
         self._connected = False
 
-    def _dict_to_entry(self, path: str, info: dict) -> RemoteEntry:
+    def _dict_to_entry(self, base_path: str, info: dict) -> RemoteEntry:
         name = info.get("name", "")
         if name and "/" in name.rstrip("/"):
             name = name.rstrip("/").split("/")[-1]
@@ -101,16 +132,22 @@ class WebDAVVFS(BaseNetworkVFS):
 
         mode = stat.S_IFDIR | 0o755 if isdir else stat.S_IFREG | 0o644
 
-        entry_path = info.get("path", path)
-        if not entry_path.startswith("/"):
-            if path.endswith("/"):
-                entry_path = path + name
+        rel_path = info.get("path", "")
+        if rel_path.startswith("/"):
+            if self._remote_root and not rel_path.startswith(self._remote_root):
+                full_entry_path = self._remote_root.rstrip("/") + rel_path
             else:
-                entry_path = path + "/" + name
+                full_entry_path = rel_path
+        else:
+            base = base_path.rstrip("/")
+            full_entry_path = f"{base}/{name}" if name else base
+
+        if isdir and not full_entry_path.endswith("/"):
+            full_entry_path += "/"
 
         return RemoteEntry(
-            name=name or os.path.basename(entry_path.rstrip("/")),
-            path=entry_path,
+            name=name or os.path.basename(full_entry_path.rstrip("/")),
+            path=full_entry_path,
             is_dir=isdir,
             size=size,
             mtime=mtime,
@@ -122,10 +159,7 @@ class WebDAVVFS(BaseNetworkVFS):
         if not self._client:
             return []
 
-        target = path or "/"
-        if not target.startswith("/"):
-            target = "/" + target
-
+        target = self._normalize_target_path(path)
         items = self._client.list(target, get_info=True)
         if not items:
             return []
@@ -135,10 +169,10 @@ class WebDAVVFS(BaseNetworkVFS):
 
         for item in items:
             item_path = item.get("path", "")
-            if item_path.rstrip("/") == target_norm:
+            if item_path.rstrip("/") == target_norm or item_path.rstrip("/") == self._remote_root.rstrip("/"):
                 continue
 
-            entry = self._dict_to_entry(target, item)
+            entry = self._dict_to_entry(path or self._remote_root or "/", item)
             if entry.name and entry.name not in (".", ".."):
                 entries.append(entry)
 
@@ -148,7 +182,8 @@ class WebDAVVFS(BaseNetworkVFS):
     def stat(self, path: str) -> Optional[RemoteEntry]:
         if not self._client:
             return None
-        info = self._client.info(path)
+        target = self._normalize_target_path(path)
+        info = self._client.info(target)
         if not info:
             return None
         return self._dict_to_entry(path, info)
@@ -157,40 +192,47 @@ class WebDAVVFS(BaseNetworkVFS):
     def download(self, remote_path: str, local_path: str) -> bool:
         if not self._client:
             return False
-        self._client.download_sync(remote_path, local_path)
+        target = self._normalize_target_path(remote_path)
+        self._client.download_sync(target, local_path)
         return True
 
     @_handle_webdav_errors
     def upload(self, local_path: str, remote_path: str) -> bool:
         if not self._client:
             return False
-        self._client.upload_sync(remote_path, local_path)
+        target = self._normalize_target_path(remote_path)
+        self._client.upload_sync(target, local_path)
         return True
 
     @_handle_webdav_errors
     def rmdir(self, path: str) -> bool:
         if not self._client:
             return False
-        self._client.clean(path)
+        target = self._normalize_target_path(path)
+        self._client.clean(target)
         return True
 
     @_handle_webdav_errors
     def remove(self, path: str) -> bool:
         if not self._client:
             return False
-        self._client.clean(path)
+        target = self._normalize_target_path(path)
+        self._client.clean(target)
         return True
 
     @_handle_webdav_errors
     def mkdir(self, path: str) -> bool:
         if not self._client:
             return False
-        self._client.mkdir(path)
+        target = self._normalize_target_path(path)
+        self._client.mkdir(target)
         return True
 
     @_handle_webdav_errors
     def rename(self, old_path: str, new_path: str) -> bool:
         if not self._client:
             return False
-        self._client.move(remote_path_from=old_path, remote_path_to=new_path)
+        old_target = self._normalize_target_path(old_path)
+        new_target = self._normalize_target_path(new_path)
+        self._client.move(remote_path_from=old_target, remote_path_to=new_target)
         return True

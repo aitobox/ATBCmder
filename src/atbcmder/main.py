@@ -6,6 +6,15 @@ from __future__ import annotations
 
 import multiprocessing
 import sys
+
+# Patch six._SixMetaPathImporter for Python 3.12 + PySide6 shibokensupport compatibility
+try:
+    import six
+    if hasattr(six, "_SixMetaPathImporter") and not hasattr(six._SixMetaPathImporter, "_path"):
+        six._SixMetaPathImporter._path = ""
+except Exception:
+    pass
+
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QFont
 

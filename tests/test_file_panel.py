@@ -435,3 +435,18 @@ def test_file_table_view_shift_page_down(qtbot, tmp_path):
     table.keyPressEvent(event)
 
     assert len(model.selected_indices) > 1
+
+
+def test_vfs_navigation_updates_tab_text_and_path_edit(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanel
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    vfs_path = "vfs://smb://share@192.168.100.112:445/NASPool/"
+    panel.current_model().navigate_to(vfs_path)
+
+    assert panel.path_edit.text() == vfs_path
+    assert panel.tab_widget.tabText(0) == "NASPool"
+    assert panel.tab_widget.tabToolTip(0) == vfs_path
+    panel.current_model().shutdown()

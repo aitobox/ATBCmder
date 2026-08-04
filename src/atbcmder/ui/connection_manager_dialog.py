@@ -67,19 +67,23 @@ class _TestWorker(QThread):
 # ---------------------------------------------------------------------------
 
 _SCHEME_DEFAULTS: dict[str, int] = {
-    "ftp":    21,
-    "sftp":   22,
-    "smb":    445,
-    "webdav": 80,
-    "gdrive": 0,
+    "ftp":     21,
+    "ftps":    990,
+    "sftp":    22,
+    "smb":     445,
+    "webdav":  80,
+    "webdavs": 443,
+    "gdrive":  0,
 }
 
 _SCHEME_ICONS: dict[str, str] = {
-    "sftp":   "🔐",
-    "ftp":    "📂",
-    "smb":    "🖧",
-    "webdav": "🌐",
-    "gdrive": "☁️",
+    "sftp":    "🔐",
+    "ftp":     "📂",
+    "ftps":    "🔒",
+    "smb":     "🖧",
+    "webdav":  "🌐",
+    "webdavs": "🔐",
+    "gdrive":  "☁️",
 }
 
 

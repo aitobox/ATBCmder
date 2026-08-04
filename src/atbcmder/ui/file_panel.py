@@ -1335,6 +1335,18 @@ class FilePanel(QWidget):
         tab = self.current_tab()
         return tab.view if tab else None
 
+    def _get_tab_title(self, path: str) -> str:
+        if not path:
+            return ""
+        clean_path = path.rstrip("/")
+        if clean_path.startswith("vfs://"):
+            name = os.path.basename(clean_path)
+            if name and not name.endswith(":") and not name.startswith("vfs:"):
+                return name
+            return clean_path
+        clean_path = path.rstrip(os.sep)
+        return os.path.basename(clean_path) or path
+
     def add_tab(self, path: str) -> None:
         tab = FilePanelTab(path, self, side=self._side)
         tab.set_brief_view(self._brief_view)
@@ -1357,7 +1369,11 @@ class FilePanel(QWidget):
         tab.model.load_error.connect(self._on_load_error)
         
         self.tabs.append(tab)
-        self.tab_widget.addTab(tab, os.path.basename(path) or path)
+        title = self._get_tab_title(path)
+        self.tab_widget.addTab(tab, title)
+        idx = self.tab_widget.indexOf(tab)
+        if idx >= 0:
+            self.tab_widget.setTabToolTip(idx, path)
         self.tab_widget.setCurrentWidget(tab)
 
     def dragEnterEvent(self, event: QDragEnterEvent) -> None:
@@ -1426,7 +1442,7 @@ class FilePanel(QWidget):
         sender = self.sender()
         if sender in self.tabs:
             idx = self.tabs.index(sender)
-            self.tab_widget.setTabText(idx, os.path.basename(path) or path)
+            self.tab_widget.setTabText(idx, self._get_tab_title(path))
             self.tab_widget.setTabToolTip(idx, path)
             if sender == self.current_tab():
                 self.path_edit.setText(path)

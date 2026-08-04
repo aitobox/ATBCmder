@@ -1062,6 +1062,12 @@ class FilePanel(QWidget):
         self.loading_bar.hide()
         self.drive_layout.addWidget(self.loading_bar)
 
+        # 250ms debounce timer to prevent loading bar flicker on fast directory loads
+        self._loading_timer = QTimer(self)
+        self._loading_timer.setSingleShot(True)
+        self._loading_timer.setInterval(250)
+        self._loading_timer.timeout.connect(self.loading_bar.show)
+
         # Container for background operation progress indicators (rightmost).
         self.bg_ops_container = QWidget(self)
         bg_ops_layout = QHBoxLayout(self.bg_ops_container)
@@ -1432,8 +1438,9 @@ class FilePanel(QWidget):
     def _on_tab_loading_changed(self, tab: FilePanelTab, loading: bool) -> None:
         if tab == self.current_tab():
             if loading:
-                self.loading_bar.show()
+                self._loading_timer.start()
             else:
+                self._loading_timer.stop()
                 self.loading_bar.hide()
 
     def _on_model_error(self, error_msg: str) -> None:

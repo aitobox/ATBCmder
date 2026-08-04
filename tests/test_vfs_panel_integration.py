@@ -54,17 +54,19 @@ def test_file_panel_loading_indicator_and_error(qtbot, tmp_path):
 
 
 def test_main_window_execute_copy_move_uses_stream_copy_worker(tmp_path):
-    win = MagicMock(spec=MainWindow)
-    src = "vfs://sftp://user@host/remote/file.txt"
-    dest = str(tmp_path)
+    with patch.object(DirectoryLoader, "start"):
+        win = MagicMock(spec=MainWindow)
+        src = "vfs://sftp://user@host/remote/file.txt"
+        dest = str(tmp_path)
 
-    with patch("atbcmder.ui.main_window.StreamCopyWorker") as mock_worker_cls:
-        mock_worker = MagicMock()
-        mock_worker_cls.return_value = mock_worker
+        with patch("atbcmder.ui.main_window.StreamCopyWorker") as mock_worker_cls:
+            mock_worker = MagicMock()
+            mock_worker_cls.return_value = mock_worker
 
-        MainWindow._execute_copy_move(win, [src], dest, move=False)
+            MainWindow._execute_copy_move(win, [src], dest, move=False)
 
-        mock_worker_cls.assert_called_once_with([src], dest, is_move=False)
-        assert win._start_copy_move_worker.called
-        worker_passed, title_passed = win._start_copy_move_worker.call_args[0]
-        assert worker_passed == mock_worker
+            mock_worker_cls.assert_called_once_with([src], dest, is_move=False)
+            assert win._start_copy_move_worker.called
+            worker_passed, title_passed = win._start_copy_move_worker.call_args[0]
+            assert worker_passed == mock_worker
+

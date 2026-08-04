@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
     QInputDialog, QMenu, QApplication, QFileDialog, QToolBar,
     QToolButton, QWidgetAction, QSizePolicy, QProgressBar, QStatusBar,
-    QCheckBox, QDialogButtonBox,
+    QCheckBox, QDialogButtonBox, QSystemTrayIcon,
 )
 
 from ..core.config import Config
@@ -433,6 +433,7 @@ class MainWindow(QMainWindow):
         # Initialize menu actions
         self._init_menu()
         self._update_cmd_prompt()
+        self._init_system_tray()
 
         # Status operations worker
         self._op_worker = None
@@ -538,6 +539,51 @@ class MainWindow(QMainWindow):
     def _show_whats_new(self) -> None:
         dlg = WhatsNewDialog(self)
         dlg.exec()
+
+    def _init_system_tray(self) -> None:
+        self.tray_icon = QSystemTrayIcon(self.windowIcon(), self)
+        self.tray_menu = QMenu(self)
+        
+        self.action_tray_restore = self.tray_menu.addAction(tr("Show Main Window"))
+        self.action_tray_restore.triggered.connect(self.restore_or_activate_window)
+        
+        self.action_tray_hide = self.tray_menu.addAction(tr("Hide Main Window"))
+        self.action_tray_hide.triggered.connect(self.hide)
+        
+        self.tray_menu.addSeparator()
+        
+        self.action_tray_exit = self.tray_menu.addAction(tr("Exit"))
+        self.action_tray_exit.triggered.connect(self.close)
+        
+        self.tray_icon.setContextMenu(self.tray_menu)
+        self.tray_icon.activated.connect(self._on_tray_icon_activated)
+        
+        self._update_tray_visibility()
+
+    def _on_tray_icon_activated(self, reason) -> None:
+        if reason in (QSystemTrayIcon.ActivationReason.Trigger, QSystemTrayIcon.ActivationReason.DoubleClick):
+            if self.isVisible() and not self.isMinimized() and self.isActiveWindow():
+                self.hide()
+            else:
+                self.restore_or_activate_window()
+
+    def restore_or_activate_window(self) -> None:
+        self.showNormal()
+        self.activateWindow()
+        self.raise_()
+
+    def _update_tray_visibility(self) -> None:
+        if QSystemTrayIcon.isSystemTrayAvailable():
+            if self._cfg.get("ui", "minimize_to_tray", default=False):
+                self.tray_icon.show()
+            else:
+                self.tray_icon.hide()
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.WindowStateChange:
+            if self.isMinimized() and self._cfg.get("ui", "minimize_to_tray", default=False):
+                QTimer.singleShot(0, self.hide)
+        super().changeEvent(event)
 
     def _setup_mac_toolbar(self):
         """配置 macOS 原生融合工具栏"""
@@ -790,6 +836,12 @@ class MainWindow(QMainWindow):
         self.menuBar().clear()
         self._init_menu()
         self.populate_toolbar()
+
+        if hasattr(self, "tray_icon") and self.tray_icon:
+            self.tray_icon.setToolTip(tr("ATBCmder"))
+            self.action_tray_restore.setText(tr("Show Main Window"))
+            self.action_tray_hide.setText(tr("Hide Main Window"))
+            self.action_tray_exit.setText(tr("Exit"))
 
         # Retranslate F-keys
         if hasattr(self, '_fkey_buttons'):
@@ -3154,6 +3206,7 @@ class MainWindow(QMainWindow):
         if isinstance(initial_page, str):
             dlg._switch_to_page(initial_page)
         if dlg.exec() == QDialog.DialogCode.Accepted:
+            self._update_tray_visibility()
             self.left_panel.current_model().refresh()
             self.right_panel.current_model().refresh()
             # Apply column-width mode change immediately on the current views

@@ -8035,3 +8035,12 @@ msgstr "请打开系统设置 → 隐私与安全性 → 完全磁盘访问权�
 msgid "Opening file picker…"
 msgstr "正在打开文件选择器…"
 
+msgid "Minimize to system tray"
+msgstr "最小化自动隐藏到托盘"
+
+msgid "Show Main Window"
+msgstr "打开主界面"
+
+msgid "Hide Main Window"
+msgstr "隐藏主界面"
+

@@ -61,10 +61,13 @@ class GeneralPage(QWidget):
         self.font_spin = QSpinBox(self._ui_box)
         self.font_spin.setRange(8, 24)
 
+        self.minimize_to_tray_cb = QCheckBox(self._ui_box)
+
         self._theme_label = QLabel()
         self._font_label = QLabel()
         ui_layout.addRow(self._theme_label, self.theme_combo)
         ui_layout.addRow(self._font_label, self.font_spin)
+        ui_layout.addRow(self.minimize_to_tray_cb)
         layout.addWidget(self._ui_box)
 
         layout.addStretch()
@@ -86,6 +89,7 @@ class GeneralPage(QWidget):
         self._ui_box.setTitle(tr("General Layout"))
         self._theme_label.setText(tr("Application Theme:"))
         self._font_label.setText(tr("Default Font Size:"))
+        self.minimize_to_tray_cb.setText(tr("Minimize to system tray"))
         
         self.theme_combo.setItemText(0, tr("Classic"))
         self.theme_combo.setItemText(1, tr("Light"))
@@ -107,6 +111,7 @@ class GeneralPage(QWidget):
             self.theme_combo.setCurrentIndex(idx)
             self.theme_combo.blockSignals(False)
         self.font_spin.setValue(self._cfg.get("ui", "font_size", default=13))
+        self.minimize_to_tray_cb.setChecked(self._cfg.get("ui", "minimize_to_tray", default=False))
 
     def save_settings(self) -> None:
         self._cfg.set("view", "show_hidden", self.show_hidden_cb.isChecked())
@@ -119,6 +124,7 @@ class GeneralPage(QWidget):
 
         self._cfg.set("ui", "theme", self.theme_combo.currentData())
         self._cfg.set("ui", "font_size", self.font_spin.value())
+        self._cfg.set("ui", "minimize_to_tray", self.minimize_to_tray_cb.isChecked())
 
     def _on_theme_changed(self) -> None:
         from atbcmder.core.theme_manager import ThemeManager

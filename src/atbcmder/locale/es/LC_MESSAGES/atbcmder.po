@@ -8072,3 +8072,12 @@ msgstr ""
 msgid "Opening file picker…"
 msgstr ""
 
+msgid "Minimize to system tray"
+msgstr "Minimizar a la bandeja del sistema"
+
+msgid "Show Main Window"
+msgstr "Mostrar ventana principal"
+
+msgid "Hide Main Window"
+msgstr "Ocultar ventana principal"
+

@@ -153,6 +153,7 @@ _DEFAULTS: dict[str, Any] = {
         "function_keys_visible": True,
         "drive_bar_visible": True,
         "tabs_position": "top",
+        "minimize_to_tray": False,
     },
     "tools": {
         "viewer": "",

@@ -2836,10 +2836,22 @@ class MainWindow(QMainWindow):
         # source AND the dest path is NOT an existing directory (and doesn't
         # end with a path separator). If dest is an existing dir or ends with
         # '/', treat it as a directory copy, not a rename.
-        if len(sources) == 1 and not dest_path.endswith(os.sep):
-            src_name = os.path.basename(sources[0])
-            dest_name = os.path.basename(dest_path)
-            dest_is_dir = os.path.isdir(dest_path)
+        if len(sources) == 1 and not (dest_path.endswith("/") or dest_path.endswith(os.sep)):
+            src_name = os.path.basename(sources[0].rstrip("/\\"))
+            dest_name = os.path.basename(dest_path.rstrip("/\\"))
+
+            is_vfs = dest_path.startswith("vfs://") or "://" in dest_path
+            if is_vfs:
+                try:
+                    from atbcmder.vfs.vfs_manager import VFSManager
+                    vm = VFSManager.get_instance()
+                    fs, clean_dest = vm.get_fs(dest_path)
+                    dest_is_dir = fs.isdir(clean_dest)
+                except Exception:
+                    dest_is_dir = True
+            else:
+                dest_is_dir = os.path.isdir(dest_path)
+
             if dest_name and dest_name != src_name and not dest_is_dir:
                 # dest_path is a full file path (rename target) — copy to the
                 # parent dir first, then rename.

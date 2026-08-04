@@ -77,3 +77,28 @@ def test_main_window_execute_copy_move_uses_stream_copy_worker(tmp_path):
             worker_passed, title_passed = win._start_copy_move_worker.call_args[0]
             assert worker_passed == mock_worker
 
+
+def test_main_window_handle_copy_move_vfs_dest_dir():
+    dest_path = "vfs://webdav://admin@192.168.100.112:5244/dav/kuake/Videos"
+    sources = ["/local/path/A.txt"]
+
+    mock_fs = MagicMock()
+    mock_fs.isdir.return_value = True
+
+    with patch("atbcmder.vfs.vfs_manager.VFSManager.get_fs", return_value=(mock_fs, "/dav/kuake/Videos")):
+        win = MagicMock(spec=MainWindow)
+        win._get_selected_or_current_paths.return_value = sources
+        mock_dlg = MagicMock()
+        mock_dlg.result.accepted = True
+        mock_dlg.result.dest_path = dest_path
+        mock_dlg.result.options = None
+        mock_dlg.result.queue_index = None
+
+        with patch("atbcmder.ui.main_window.CopyDialog", return_value=mock_dlg), \
+             patch.object(MainWindow, "_opposite_panel") as mock_opp:
+            mock_opp.return_value.current_model.return_value.current_path = dest_path
+
+            MainWindow._handle_copy_move(win, move=False)
+
+            win._execute_copy_move.assert_called_once_with(sources, dest_path, False, None)
+

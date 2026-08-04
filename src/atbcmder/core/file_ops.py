@@ -1031,7 +1031,7 @@ class VFSDeleteWorker(QThread):
             return
 
         if stat.is_dir:
-            children = driver.listdir_attr(path)
+            children = driver.listdir(path)
             for child in children:
                 if child.name in ('.', '..'):
                     continue
@@ -1056,6 +1056,8 @@ class VFSDeleteWorker(QThread):
         total = len(self._paths)
         errors: list[str] = []
 
+        from atbcmder.vfs.vfs_manager import VFSManager
+
         for i, path in enumerate(self._paths):
             if self._cancelled:
                 self.finished.emit(False, "Cancelled")
@@ -1063,6 +1065,16 @@ class VFSDeleteWorker(QThread):
 
             name = os.path.basename(path.rstrip('/'))
             self.progress.emit(name, i, total)
+
+            # First attempt deletion via VFSManager fsspec
+            try:
+                vm = VFSManager.get_instance()
+                fs, clean_path = vm.get_fs(path)
+                fs.rm(clean_path, recursive=True)
+                log_operation(f"Delete remote path via fsspec: {path}", [LogCategory.DELETE], LogStatus.SUCCESS)
+                continue
+            except Exception as ex:
+                logger.debug("VFSManager delete failed, trying driver fallback: %s", ex)
 
             url_obj = parse_vfs_url(path)
             if not url_obj:

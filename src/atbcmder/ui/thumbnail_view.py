@@ -225,6 +225,19 @@ class ThumbnailView(QListView):
             event.accept()
             return
 
+        meta_or_ctrl = bool(mods & (Qt.KeyboardModifier.MetaModifier | Qt.KeyboardModifier.ControlModifier))
+        if meta_or_ctrl and not bool(mods & Qt.KeyboardModifier.AltModifier):
+            if event.key() in (Qt.Key.Key_Up, Qt.Key.Key_Home):
+                if self.model().rowCount() > 0:
+                    self.setCurrentIndex(self.model().index(0, 0))
+                event.accept()
+                return
+            elif event.key() in (Qt.Key.Key_Down, Qt.Key.Key_End):
+                if self.model().rowCount() > 0:
+                    self.setCurrentIndex(self.model().index(self.model().rowCount() - 1, 0))
+                event.accept()
+                return
+
         nav_actions = {
             Qt.Key.Key_Down: QAbstractItemView.CursorAction.MoveDown,
             Qt.Key.Key_Up: QAbstractItemView.CursorAction.MoveUp,

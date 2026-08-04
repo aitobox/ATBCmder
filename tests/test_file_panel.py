@@ -450,3 +450,48 @@ def test_vfs_navigation_updates_tab_text_and_path_edit(qtbot, tmp_path):
     assert panel.tab_widget.tabText(0) == "NASPool"
     assert panel.tab_widget.tabToolTip(0) == vfs_path
     panel.current_model().shutdown()
+
+
+def test_file_table_view_home_end_navigation(qtbot, tmp_path):
+    from PySide6.QtCore import Qt, QEvent
+    from PySide6.QtGui import QKeyEvent
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.ui.file_panel import FileTableView
+
+    for i in range(25):
+        (tmp_path / f"file_{i:02d}.txt").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model.rowCount() > 20, timeout=1000)
+
+    table = FileTableView(model)
+    table.resize(400, 300)
+    table.show()
+    qtbot.addWidget(table)
+
+    total_rows = model.rowCount()
+
+    # Start at row 0
+    table.setCurrentIndex(model.index(0, 0))
+
+    # Test End (Fn+Right)
+    event_end = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_End, Qt.KeyboardModifier.NoModifier)
+    table.keyPressEvent(event_end)
+    assert table.currentIndex().row() == total_rows - 1
+
+    # Test Home (Fn+Left)
+    event_home = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Home, Qt.KeyboardModifier.NoModifier)
+    table.keyPressEvent(event_home)
+    assert table.currentIndex().row() == 0
+
+    # Test Cmd+Down
+    event_cmd_down = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Down, Qt.KeyboardModifier.MetaModifier)
+    table.keyPressEvent(event_cmd_down)
+    assert table.currentIndex().row() == total_rows - 1
+
+    # Test Cmd+Up
+    event_cmd_up = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Up, Qt.KeyboardModifier.MetaModifier)
+    table.keyPressEvent(event_cmd_up)
+    assert table.currentIndex().row() == 0
+

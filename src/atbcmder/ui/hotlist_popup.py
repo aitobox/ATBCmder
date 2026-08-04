@@ -101,9 +101,23 @@ class HotlistPopup(QFrame):
     def eventFilter(self, obj: QObject, event: QEvent) -> bool:
         if event.type() == QEvent.Type.KeyPress:
             key = event.key()
-            if obj == self.search_edit and key in (Qt.Key.Key_Up, Qt.Key.Key_Down):
-                self.list_widget.keyPressEvent(event)
-                return True
+            if obj == self.search_edit:
+                modifiers = event.modifiers()
+                has_cmd_or_ctrl = bool(modifiers & (Qt.KeyboardModifier.MetaModifier | Qt.KeyboardModifier.ControlModifier))
+
+                if has_cmd_or_ctrl:
+                    if key in (Qt.Key.Key_Home, Qt.Key.Key_Up, Qt.Key.Key_Left):
+                        if self.list_widget.count() > 0:
+                            self.list_widget.setCurrentRow(0)
+                        return True
+                    elif key in (Qt.Key.Key_End, Qt.Key.Key_Down, Qt.Key.Key_Right):
+                        if self.list_widget.count() > 0:
+                            self.list_widget.setCurrentRow(self.list_widget.count() - 1)
+                        return True
+
+                if key in (Qt.Key.Key_Up, Qt.Key.Key_Down, Qt.Key.Key_PageUp, Qt.Key.Key_PageDown, Qt.Key.Key_Home, Qt.Key.Key_End):
+                    self.list_widget.keyPressEvent(event)
+                    return True
                 
             if key in (Qt.Key.Key_Tab, Qt.Key.Key_Backtab):
                 is_back = (key == Qt.Key.Key_Backtab) or bool(event.modifiers() & Qt.KeyboardModifier.ShiftModifier)

@@ -502,6 +502,26 @@ class FileTableView(QTableView):
             event.accept()
             return
 
+        # Home (Fn+Left) / End (Fn+Right) / Cmd+Up / Cmd+Down / Cmd+Home / Cmd+End navigation to top/bottom
+        meta_or_ctrl = bool(mods & (Qt.KeyboardModifier.MetaModifier | Qt.KeyboardModifier.ControlModifier))
+        is_top_key = (key == Qt.Key.Key_Home) or (meta_or_ctrl and key in (Qt.Key.Key_Up, Qt.Key.Key_Home))
+        is_bottom_key = (key == Qt.Key.Key_End) or (meta_or_ctrl and key in (Qt.Key.Key_Down, Qt.Key.Key_End))
+
+        if (is_top_key or is_bottom_key) and not bool(mods & Qt.KeyboardModifier.AltModifier):
+            if self.model().rowCount() > 0:
+                target_row = 0 if is_top_key else self.model().rowCount() - 1
+                if mods & shift:
+                    if row < 0:
+                        row = 0
+                    m = self.model()
+                    from PySide6.QtCore import QSortFilterProxyModel
+                    src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                    if hasattr(src, "toggle_range_selection"):
+                        src.toggle_range_selection(row, target_row)
+                self.setCurrentIndex(self.model().index(target_row, 0))
+            event.accept()
+            return
+
         # Up / Down arrows: move focus manually because selectionMode is NoSelection
         # Explicitly exclude any modifier key (Alt, Ctrl, Shift, Meta) so hotkeys like
         # Alt+Down (DirHistory) are not swallowed here.

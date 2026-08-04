@@ -84,7 +84,6 @@ def test_initialize_llm_config_migration(tmp_path, monkeypatch):
     monkeypatch.setattr("atbcmder.core.config.config_directory", lambda: tmp_path)
     monkeypatch.setattr("atbcmder.core.llm_config.config_directory", lambda: tmp_path)
 
-
     from atbcmder.core.config import Config
     Config._instance = None
     LlmConfig._reset_instance()
@@ -101,4 +100,26 @@ def test_initialize_llm_config_migration(tmp_path, monkeypatch):
     assert llm_cfg.get("openai_api_key") == "sk-test-12345"
     assert llm_cfg.get("provider") == "openai"
     assert (tmp_path / "atbllm.xml").exists()
+
+    cfg_after = Config()
+    assert "openai_api_key" not in (cfg_after.get("semantic_filter") or {})
+    assert "provider" not in (cfg_after.get("semantic_filter") or {})
+
+
+def test_initialize_llm_config_clean_install(tmp_path, monkeypatch):
+    monkeypatch.setattr("atbcmder.core.config.config_directory", lambda: tmp_path)
+    monkeypatch.setattr("atbcmder.core.llm_config.config_directory", lambda: tmp_path)
+
+    from atbcmder.core.config import Config
+    Config._instance = None
+    LlmConfig._reset_instance()
+
+    from atbcmder.main import _initialize_llm_config
+    _initialize_llm_config()
+
+    target_xml = tmp_path / "atbllm.xml"
+    assert target_xml.exists()
+    llm_cfg = LlmConfig()
+    assert llm_cfg.get("ai_enabled") is True
+    assert llm_cfg.get("provider") == "gemini"
 

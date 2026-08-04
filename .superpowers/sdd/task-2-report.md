@@ -22,7 +22,7 @@ Implemented `_initialize_llm_config()` in `src/atbcmder/main.py` and called it i
    - All 6 tests passed (100%).
 
 4. **Version Control**:
-   - Committed changes in git commit `eccf3fb` (`feat(config): implement LLM config initialization and legacy migration`).
+   - Committed changes in git commit `6332a24` (`fix(test): use Config._instance = None to reset Config singleton in migration test`).
 
 ## Verification Results
 ```

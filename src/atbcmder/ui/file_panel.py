@@ -1580,8 +1580,18 @@ class FilePanel(QWidget):
                     model.navigate_to(fallback)
                 return
 
-        # Non-sandbox or non-permission error → standard warning.
-        QMessageBox.warning(self, tr("Error loading directory"), msg)
+        # Non-sandbox error: show non-blocking status message on panel status bar
+        self.show_status_message(tr("Error loading directory: %s") % msg, timeout_ms=5000)
+
+        # Fallback panel path if the current path is a broken VFS URL to prevent infinite refresh loops
+        model = self.current_model()
+        if model and (model.current_path.startswith("vfs://") or not os.path.exists(model.current_path)):
+            from ..core.config import _default_panel_path
+            prev_history = getattr(model, "_nav_history", None)
+            prev_path = prev_history.current() if (prev_history and hasattr(prev_history, "current") and prev_history.current() != model.current_path) else None
+            fallback = prev_path or _default_panel_path()
+            if model.current_path != fallback:
+                model.navigate_to(fallback, push_history=False)
 
     def _on_quick_search_triggered(self, text: str) -> None:
         self._remember_background_filter()

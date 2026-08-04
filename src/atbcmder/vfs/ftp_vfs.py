@@ -97,6 +97,30 @@ class FTPVFS(BaseNetworkVFS):
         self._ftp = None
         self._connected = False
 
+    def _mlsd_fetch(self, remote: str) -> Optional[list[tuple[str, dict]]]:
+        if not self._ftp:
+            return None
+        current_enc = getattr(self._ftp, "encoding", "utf-8")
+        encs = [current_enc, "utf-8", "gbk", "gb18030", "latin-1"]
+        seen = set()
+        enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
+
+        for enc in enc_list:
+            try:
+                self._ftp.encoding = enc
+                return list(self._ftp.mlsd(remote))
+            except UnicodeError as ue:
+                logger.debug("FTP MLSD decoding failed with encoding %s (%s), reconnecting...", enc, ue)
+                self.close()
+                if not self._ensure_connected():
+                    return None
+            except Exception as exc:
+                logger.debug("FTP MLSD failed for %s with encoding %s: %s", remote, enc, exc)
+                self.close()
+                self._ensure_connected()
+                return None
+        return None
+
     @_handle_ftp_errors
     def listdir(self, path: str = "") -> list[RemoteEntry]:
         if not self._ftp:
@@ -106,15 +130,16 @@ class FTPVFS(BaseNetworkVFS):
             remote = "/"
 
         entries: list[RemoteEntry] = []
-        try:
-            # Try MLSD first (RFC 3659)
-            items = list(self._ftp.mlsd(remote))
+
+        # 1. Try MLSD (RFC 3659) with encoding auto-detection
+        items = self._mlsd_fetch(remote)
+        if items is not None:
             for name, facts in items:
                 if name in (".", ".."):
                     continue
                 is_dir = facts.get("type") in ("dir", "cdir", "pdir")
                 size = int(facts.get("size", -1)) if not is_dir else -1
-                
+
                 mtime = 0.0
                 mod_str = facts.get("modify")
                 if mod_str and len(mod_str) >= 14:
@@ -124,7 +149,7 @@ class FTPVFS(BaseNetworkVFS):
                         mtime = dt.timestamp()
                     except ValueError:
                         pass
-                
+
                 full = f"{remote.rstrip('/')}/{name}"
                 entries.append(RemoteEntry(
                     name=name,
@@ -134,26 +159,44 @@ class FTPVFS(BaseNetworkVFS):
                     mtime=mtime
                 ))
             return entries
-        except Exception as exc:
-            logger.debug("FTP MLSD failed for %s (%s), falling back to LIST", remote, exc)
 
-        # Fallback to LIST
+        # 2. Fallback to LIST with encoding auto-detection
         lines: list[str] = []
         original_pwd = ""
         try:
             original_pwd = self._ftp.pwd()
             self._ftp.cwd(remote)
-            self._ftp.retrlines("LIST", lines.append)
-        except ftplib.all_errors as e:
-            logger.error("FTP LIST error for %s: %s", remote, e)
-            self.last_error = str(e)
-            return []
-        finally:
-            if original_pwd:
-                try:
-                    self._ftp.cwd(original_pwd)
-                except ftplib.all_errors as e:
-                    logger.error("FTP failed to restore pwd to %s: %s", original_pwd, e)
+        except Exception:
+            pass
+
+        current_enc = getattr(self._ftp, "encoding", "utf-8") if self._ftp else "utf-8"
+        encs = [current_enc, "utf-8", "gbk", "gb18030", "latin-1"]
+        seen = set()
+        enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
+
+        for enc in enc_list:
+            if not self._ftp:
+                break
+            try:
+                self._ftp.encoding = enc
+                lines.clear()
+                self._ftp.retrlines("LIST", lines.append)
+                break
+            except UnicodeError:
+                self.close()
+                if not self._ensure_connected():
+                    break
+            except Exception as e:
+                logger.error("FTP LIST error for %s with encoding %s: %s", remote, enc, e)
+                self.last_error = str(e)
+                self.close()
+                break
+
+        if original_pwd and self._ftp:
+            try:
+                self._ftp.cwd(original_pwd)
+            except Exception:
+                pass
 
         for line in lines:
             entry = self._parse_list_line(line, remote)

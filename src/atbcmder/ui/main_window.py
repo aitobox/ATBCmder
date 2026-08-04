@@ -573,9 +573,14 @@ class MainWindow(QMainWindow):
     def _on_tray_icon_activated(self, reason) -> None:
         if reason in (QSystemTrayIcon.ActivationReason.Trigger, QSystemTrayIcon.ActivationReason.DoubleClick):
             if self.isVisible() and not self.isMinimized() and self.isActiveWindow():
-                self.hide()
+                self._hide_to_tray()
             else:
                 self.restore_or_activate_window()
+
+    def _hide_to_tray(self) -> None:
+        self.hide()
+        self.setWindowState(Qt.WindowState.WindowNoState)
+        self._update_tray_visibility()
 
     def restore_or_activate_window(self) -> None:
         self.setWindowState(Qt.WindowState.WindowNoState)
@@ -583,12 +588,13 @@ class MainWindow(QMainWindow):
         self.show()
         self.activateWindow()
         self.raise_()
+        self._update_tray_visibility()
         if self.centralWidget():
             self.centralWidget().update()
 
     def _update_tray_visibility(self) -> None:
-        if QSystemTrayIcon.isSystemTrayAvailable():
-            if self._cfg.get("ui", "minimize_to_tray", default=False):
+        if hasattr(self, "tray_icon") and self.tray_icon and QSystemTrayIcon.isSystemTrayAvailable():
+            if not self.isVisible() and self._cfg.get("ui", "minimize_to_tray", default=False):
                 self.tray_icon.show()
             else:
                 self.tray_icon.hide()
@@ -596,9 +602,7 @@ class MainWindow(QMainWindow):
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.WindowStateChange:
             if self.isMinimized() and self._cfg.get("ui", "minimize_to_tray", default=False):
-                self.setWindowState(Qt.WindowState.WindowNoState)
-                self.hide()
-                return
+                QTimer.singleShot(0, self._hide_to_tray)
         super().changeEvent(event)
 
     def _setup_mac_toolbar(self):

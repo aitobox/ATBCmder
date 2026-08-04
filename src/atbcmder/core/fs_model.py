@@ -440,8 +440,12 @@ class DirectoryLoader(QThread):
 
         try:
             remote_entries = driver.listdir(remote_path)
+            if not remote_entries and getattr(driver, "last_error", None):
+                self.error.emit(f"Could not load directory: {driver.last_error}", vfs_uri)
+                return []
         except Exception as exc:
             logger.error("DirectoryLoader: listdir(%r) failed: %s", remote_path, exc)
+            self.error.emit(f"Could not load directory: {exc}", vfs_uri)
             return []
 
         entries: list[FileEntry] = []

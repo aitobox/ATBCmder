@@ -61,8 +61,8 @@ class WebDAVVFS(BaseNetworkVFS):
         super().__init__(url, password)
         self._verify_ssl = verify_ssl
         self._client: Any = None
-        raw_path = self._url.path.strip('/') if self._url.path else ""
-        self._remote_root = f"/{raw_path}" if raw_path else ""
+        raw_parts = [p for p in self._url.path.split('/') if p]
+        self._remote_root = f"/{raw_parts[0]}" if raw_parts else ""
 
     def _normalize_target_path(self, path: str) -> str:
         if not path:
@@ -156,6 +156,7 @@ class WebDAVVFS(BaseNetworkVFS):
 
     @_handle_webdav_errors
     def listdir(self, path: str = "") -> list[RemoteEntry]:
+        self.last_error = ""
         if not self._client:
             return []
 

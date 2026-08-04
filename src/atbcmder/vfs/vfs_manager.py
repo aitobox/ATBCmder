@@ -222,3 +222,25 @@ class VFSManager:
                     except Exception:
                         pass
             self._fs_cache.clear()
+
+
+def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:
+    """
+    Combine a base vfs:// URI and an fsspec relative/absolute item_path into a full vfs:// URI.
+    Preserves scheme, username, password, host, and port from base_vfs_uri.
+    """
+    if item_path.startswith("vfs://"):
+        return item_path
+    if not base_vfs_uri.startswith("vfs://"):
+        return item_path if os.path.isabs(item_path) else f"vfs://{item_path.lstrip('/')}"
+
+    rest = base_vfs_uri[6:]  # strip "vfs://"
+    if "://" in rest:
+        scheme, target = rest.split("://", 1)
+        authority = target.split("/", 1)[0]
+        prefix = f"vfs://{scheme}://{authority}"
+        clean_item = item_path.lstrip("/")
+        return f"{prefix}/{clean_item}"
+
+    return f"vfs://{item_path.lstrip('/')}"
+

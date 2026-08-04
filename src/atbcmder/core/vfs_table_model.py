@@ -18,12 +18,16 @@ from atbcmder.core.fs_model import FileEntry
 from atbcmder.core.i18n import tr
 
 
+from atbcmder.vfs.vfs_manager import make_vfs_uri
+
+
 def _parse_detail_entry(item: dict[str, Any] | str, root_path: str) -> FileEntry:
     """Construct a FileEntry from an fsspec ls detail item or string path."""
     if isinstance(item, str):
         item_path = item
         basename = item_path.rstrip("/").split("/")[-1] or item_path
-        return FileEntry.virtual(name=basename, is_dir=False, size=0, mtime=0.0, path=item_path)
+        vfs_full = make_vfs_uri(root_path, item_path)
+        return FileEntry.virtual(name=basename, is_dir=False, size=0, mtime=0.0, path=vfs_full)
 
     item_path = str(item.get("name", ""))
     if item_path:
@@ -48,7 +52,8 @@ def _parse_detail_entry(item: dict[str, Any] | str, root_path: str) -> FileEntry
     else:
         mtime = 0.0
 
-    return FileEntry.virtual(name=basename, is_dir=is_dir, size=size, mtime=mtime, path=item_path)
+    vfs_full = make_vfs_uri(root_path, item_path)
+    return FileEntry.virtual(name=basename, is_dir=is_dir, size=size, mtime=mtime, path=vfs_full)
 
 
 class DirectoryFetchWorker(QThread):

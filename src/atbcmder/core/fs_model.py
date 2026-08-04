@@ -416,7 +416,7 @@ class DirectoryLoader(QThread):
 
         import dataclasses
         import logging
-        from atbcmder.vfs.vfs_manager import VFSManager
+        from atbcmder.vfs.vfs_manager import VFSManager, make_vfs_uri
         from atbcmder.vfs.registry import get_driver
 
         logger = logging.getLogger(__name__)
@@ -439,7 +439,8 @@ class DirectoryLoader(QThread):
                 if isinstance(item, str):
                     item_path = item
                     basename = item_path.rstrip("/").split("/")[-1] or item_path
-                    fe = FileEntry.virtual(name=basename, is_dir=False, size=0, mtime=0.0, path=item_path)
+                    vfs_full = make_vfs_uri(vfs_uri, item_path)
+                    fe = FileEntry.virtual(name=basename, is_dir=False, size=0, mtime=0.0, path=vfs_full)
                 else:
                     item_path = str(item.get("name", ""))
                     basename = item_path.rstrip("/").split("/")[-1] or item_path
@@ -461,7 +462,7 @@ class DirectoryLoader(QThread):
                     else:
                         mtime = 0.0
 
-                    vfs_full = item_path if item_path.startswith("vfs://") else f"vfs://{item_path}"
+                    vfs_full = make_vfs_uri(vfs_uri, item_path)
                     fe = FileEntry.virtual(name=basename, is_dir=is_dir, size=size, mtime=mtime, path=vfs_full)
 
                 if not self._show_hidden and fe.is_hidden:

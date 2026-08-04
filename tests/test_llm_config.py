@@ -86,7 +86,7 @@ def test_initialize_llm_config_migration(tmp_path, monkeypatch):
 
 
     from atbcmder.core.config import Config
-    Config._reset_instance()
+    Config._instance = None
     LlmConfig._reset_instance()
 
     cfg = Config()

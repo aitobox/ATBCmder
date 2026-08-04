@@ -12,6 +12,7 @@ from PySide6.QtCore import QObject, QThread, Signal, QMutex, QWaitCondition
 
 from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target
+from atbcmder.core.i18n import tr
 
 if TYPE_CHECKING:
     from fsspec.spec import AbstractFileSystem
@@ -292,12 +293,12 @@ class StreamCopyWorker(QThread):
                         src_fs.rm(clean_src, recursive=True)
 
             if self._cancelled:
-                self.operation_failed.emit("Operation cancelled")
-                self.finished.emit(False, "Operation cancelled")
-                self.operation_completed.emit(False, "Operation cancelled")
+                self.operation_failed.emit(tr("Operation cancelled"))
+                self.finished.emit(False, tr("Operation cancelled"))
+                self.operation_completed.emit(False, tr("Operation cancelled"))
             else:
-                self.finished.emit(True, "Transfer completed successfully")
-                self.operation_completed.emit(True, "Transfer completed successfully")
+                self.finished.emit(True, tr("Transfer completed successfully"))
+                self.operation_completed.emit(True, tr("Transfer completed successfully"))
 
         except Exception as e:
             self.operation_failed.emit(str(e))

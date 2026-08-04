@@ -59,7 +59,8 @@ class SambaMounter(BaseNetworkVFS):
         path_parts = [p for p in self._url.path.split('/') if p]
         share = urllib.parse.quote(self._share) if self._share else ""
         if not share:
-            self.last_error = "SMB connection requires a share name in path (e.g. smb://host/ShareName)"
+            from atbcmder.core.i18n import tr
+            self.last_error = tr("SMB connection requires a share name in path (e.g. smb://host/ShareName)")
             return False
 
         # 1. Reuse existing system/Finder mount if available

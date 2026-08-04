@@ -21,7 +21,7 @@ class ConnectionTestWorker(QThread):
     def run(self):
         url_obj = parse_vfs_url(self.uri)
         if not url_obj:
-            self.finished_test.emit(False, "Invalid URI")
+            self.finished_test.emit(False, tr("Invalid URI"))
             return
             
         if self.password:
@@ -29,7 +29,7 @@ class ConnectionTestWorker(QThread):
             
         driver = create_driver(url_obj)
         if not driver:
-            self.finished_test.emit(False, f"No driver found for scheme: {url_obj.scheme}")
+            self.finished_test.emit(False, tr("No driver found for scheme: %s") % url_obj.scheme)
             return
             
         try:

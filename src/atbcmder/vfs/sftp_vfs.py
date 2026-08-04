@@ -10,6 +10,7 @@ import posixpath
 from typing import Optional, Callable, Any, TypeVar, cast
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
+from atbcmder.core.i18n import tr
 
 logger = logging.getLogger(__name__)
 

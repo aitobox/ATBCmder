@@ -91,7 +91,7 @@ def test_main_window_execute_copy_move_uses_stream_copy_worker(tmp_path):
 
             MainWindow._execute_copy_move(win, [src], dest, move=False)
 
-            mock_worker_cls.assert_called_once_with([src], dest, is_move=False)
+            mock_worker_cls.assert_called_once_with([src], dest, is_move=False, options=None)
             assert win._start_copy_move_worker.called
             worker_passed, title_passed = win._start_copy_move_worker.call_args[0]
             assert worker_passed == mock_worker

@@ -139,6 +139,12 @@ class VersionManager:
                 r'<CONFIG\s+app_version="([^"]+)">',
                 '<CONFIG app_version="{version}">',
             ),
+            VersionTarget(
+                self.root_dir / "src/atbcmder/resources/default_vfs.xml",
+                "default_vfs.xml app_version",
+                r'<VFSCONFIG\s+app_version="([^"]+)">',
+                '<VFSCONFIG app_version="{version}">',
+            ),
         ]
 
     def read_version(self, target: VersionTarget) -> Optional[str]:

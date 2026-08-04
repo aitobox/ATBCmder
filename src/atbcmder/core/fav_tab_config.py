@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import Config, coerce_types, config_directory, xml_to_dict
+from .version_manager import get_current_version
 
 
 class FavTabConfig:
@@ -71,7 +72,7 @@ class FavTabConfig:
     def save(self) -> None:
         path = self._get_file_path()
         path.parent.mkdir(parents=True, exist_ok=True)
-        Config.write_xml(path, self._data, with_meta=False)
+        Config.write_xml(path, self._data, with_meta=False, app_version=get_current_version())
 
     def get_sets(self) -> list[dict[str, Any]]:
         return self._data.get("sets", [])

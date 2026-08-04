@@ -42,3 +42,18 @@ def test_vfs_config_migration(mock_set, mock_get):
     
     # Should have cleared legacy config
     mock_set.assert_called_once_with("network", "connections", [])
+
+
+def test_vfs_config_app_version(tmp_path):
+    import xml.etree.ElementTree as ET
+    from atbcmder.core.version_manager import get_current_version
+
+    cfg = VFSConfig()
+    cfg.save()
+
+    vfs_file = tmp_path / "atbvfs.xml"
+    assert vfs_file.exists()
+    root = ET.parse(vfs_file).getroot()
+    assert root.tag == "VFSCONFIG"
+    assert root.attrib.get("app_version") == get_current_version()
+

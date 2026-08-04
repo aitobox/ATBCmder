@@ -1,11 +1,14 @@
 """Configuration specifically for VFS network connections."""
 
+import importlib.resources
 import json
+import logging
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-from atbcmder.core.config import Singleton, _CONFIG_DIR, xml_to_dict, dict_to_xml, Config
+from atbcmder.core.config import Config, Singleton, _CONFIG_DIR, xml_to_dict
+from atbcmder.core.version_manager import get_current_version
 
 _VFS_CONFIG_FILE = _CONFIG_DIR / "atbvfs.xml"
 
@@ -17,33 +20,44 @@ class VFSConfig(metaclass=Singleton):
     def __init__(self) -> None:
         self._data: dict[str, Any] = {"connections": []}
 
+    def _normalize_connections(self) -> None:
+        if not isinstance(self._data, dict):
+            self._data = {"connections": []}
+            return
+
+        conns = self._data.get("connections")
+        if isinstance(conns, list):
+            return
+        if isinstance(conns, dict) and "Item" in conns:
+            items = conns["Item"]
+            if isinstance(items, dict):
+                self._data["connections"] = [items]
+            elif isinstance(items, list):
+                self._data["connections"] = items
+            else:
+                self._data["connections"] = []
+        else:
+            self._data["connections"] = []
+
     def load(self) -> None:
         if _VFS_CONFIG_FILE.exists():
             try:
                 content = _VFS_CONFIG_FILE.read_bytes()
                 root = ET.fromstring(content)
                 self._data = xml_to_dict(root)
-                if not isinstance(self._data, dict):
-                    self._data = {"connections": []}
-
-                # Ensure connections is a list
-                if "connections" not in self._data:
-                    self._data["connections"] = []
-                elif isinstance(self._data["connections"], dict) and "Item" in self._data["connections"]:
-                    items = self._data["connections"]["Item"]
-                    if isinstance(items, dict):
-                        self._data["connections"] = [items]
-                    elif isinstance(items, list):
-                        self._data["connections"] = items
-                    else:
-                        self._data["connections"] = []
-                elif isinstance(self._data["connections"], list):
-                    pass
-                else:
-                    self._data["connections"] = []
             except Exception:
                 self._data = {"connections": []}
         else:
+            try:
+                ref = importlib.resources.files("atbcmder.resources").joinpath("default_vfs.xml")
+                if hasattr(ref, "exists") and ref.exists():
+                    with importlib.resources.as_file(ref) as res_path:
+                        if res_path.exists():
+                            root = ET.parse(res_path).getroot()
+                            self._data = xml_to_dict(root)
+            except Exception as e:
+                logging.debug("No default_vfs.xml resource loaded: %s", e)
+
             # Migration from atbcmder.xml
             main_cfg = Config()
             legacy_str = main_cfg.get("network", "connections", default="")
@@ -58,12 +72,18 @@ class VFSConfig(metaclass=Singleton):
                 except Exception:
                     pass
 
+        self._normalize_connections()
+
     def save(self) -> None:
         _VFS_CONFIG_FILE.parent.mkdir(parents=True, exist_ok=True)
         out_dict = {"connections": self._data.get("connections", [])}
-        root_elem = dict_to_xml(out_dict, "VFSCONFIG")
-        xml_bytes = ET.tostring(root_elem, encoding="utf-8")
-        _VFS_CONFIG_FILE.write_bytes(xml_bytes)
+        Config.write_xml(
+            _VFS_CONFIG_FILE,
+            out_dict,
+            with_meta=False,
+            app_version=get_current_version(),
+            root_tag="VFSCONFIG",
+        )
 
     def get_connections(self) -> list[dict[str, Any]]:
         return self._data.get("connections", [])

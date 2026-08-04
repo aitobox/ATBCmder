@@ -576,12 +576,20 @@ class Config:
         self.save()
 
     @staticmethod
-    def write_xml(path: Path, data: dict[str, Any], *, with_meta: bool, app_version: str | None = None) -> None:
+    def write_xml(
+        path: Path,
+        data: dict[str, Any],
+        *,
+        with_meta: bool,
+        app_version: str | None = None,
+        root_tag: str = "CONFIG",
+    ) -> None:
         """Serialise *data* to *path* as pretty-printed XML."""
         path.parent.mkdir(parents=True, exist_ok=True)
-        root_elem = dict_to_xml(data, "CONFIG")
-        if app_version:
-            root_elem.set("app_version", app_version)
+        root_elem = dict_to_xml(data, root_tag)
+        version_str = app_version if app_version is not None else get_current_version()
+        if version_str:
+            root_elem.set("app_version", version_str)
         ET.indent(root_elem, space="  ")
         pretty_xml = ET.tostring(root_elem, encoding="utf-8", xml_declaration=True) + b"\n"
         if with_meta:

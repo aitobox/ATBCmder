@@ -274,3 +274,34 @@ def test_config_versioning_load(tmp_path, monkeypatch):
     # Verify save was triggered, writing the new version
     tree = ET.parse(config_file)
     assert tree.getroot().attrib.get("app_version") == "2.0.0"
+
+
+def test_hotlist_config_app_version(tmp_path, monkeypatch):
+    from atbcmder.core.hotlist_config import HotlistConfig
+    from atbcmder.core.version_manager import get_current_version
+
+    hotlist_file = tmp_path / "atbhotlist.xml"
+    HotlistConfig._instance = None
+    cfg = HotlistConfig()
+    monkeypatch.setattr(cfg, "_get_file_path", lambda: hotlist_file)
+
+    cfg.save()
+    assert hotlist_file.exists()
+    root = ET.parse(hotlist_file).getroot()
+    assert root.attrib.get("app_version") == get_current_version()
+
+
+def test_favtab_config_app_version(tmp_path, monkeypatch):
+    from atbcmder.core.fav_tab_config import FavTabConfig
+    from atbcmder.core.version_manager import get_current_version
+
+    favtab_file = tmp_path / "atbfavtab.xml"
+    FavTabConfig._instance = None
+    cfg = FavTabConfig()
+    monkeypatch.setattr(cfg, "_get_file_path", lambda: favtab_file)
+
+    cfg.save()
+    assert favtab_file.exists()
+    root = ET.parse(favtab_file).getroot()
+    assert root.attrib.get("app_version") == get_current_version()
+

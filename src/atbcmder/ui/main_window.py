@@ -565,11 +565,8 @@ class MainWindow(QMainWindow):
         
         self.action_tray_exit = self.tray_menu.addAction(tr("Exit"))
         self.action_tray_exit.triggered.connect(self.close)
-        
         self.tray_icon.setContextMenu(self.tray_menu)
         self.tray_icon.activated.connect(self._on_tray_icon_activated)
-        
-        self._update_tray_visibility()
 
     def _on_tray_icon_activated(self, reason) -> None:
         if reason in (QSystemTrayIcon.ActivationReason.Trigger, QSystemTrayIcon.ActivationReason.DoubleClick):
@@ -580,16 +577,11 @@ class MainWindow(QMainWindow):
 
     def _hide_to_tray(self) -> None:
         self.hide()
-        self.setWindowState(Qt.WindowState.WindowNoState)
-        self._update_tray_visibility()
 
     def restore_or_activate_window(self) -> None:
-        self.setWindowState(Qt.WindowState.WindowNoState)
         self.showNormal()
-        self.show()
         self.activateWindow()
         self.raise_()
-        self._update_tray_visibility()
         if self.centralWidget():
             self.centralWidget().update()
 
@@ -599,6 +591,14 @@ class MainWindow(QMainWindow):
                 self.tray_icon.show()
             else:
                 self.tray_icon.hide()
+
+    def showEvent(self, event: QEvent) -> None:
+        super().showEvent(event)
+        self._update_tray_visibility()
+
+    def hideEvent(self, event: QEvent) -> None:
+        super().hideEvent(event)
+        self._update_tray_visibility()
 
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.WindowStateChange:
@@ -5623,3 +5623,8 @@ originally written in Pascal (Lazarus/FPC).</p>
         )
 
         super().closeEvent(event)
+        
+        # When closing the main window, we explicitly quit the application
+        # since we set quitOnLastWindowClosed(False) for the tray icon to work.
+        if event.isAccepted():
+            QApplication.instance().quit()

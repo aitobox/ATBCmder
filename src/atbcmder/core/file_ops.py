@@ -4,12 +4,15 @@ Uses background threads and reports progress.
 """
 from __future__ import annotations
 
+import logging
 import os
 import shutil
 import stat
 import time
 from pathlib import Path
 from typing import Any, Callable, Optional
+
+logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
 
@@ -1134,54 +1137,55 @@ class VFSDeleteWorker(QThread):
             )
 
     def run(self) -> None:
-        total = len(self._paths)
-        errors: list[str] = []
+        try:
+            total = len(self._paths)
+            errors: list[str] = []
 
-        from atbcmder.vfs.vfs_manager import VFSManager
+            from atbcmder.vfs.vfs_manager import VFSManager
 
-        for i, path in enumerate(self._paths):
+            for i, path in enumerate(self._paths):
+                if self._cancelled:
+                    self.finished.emit(False, "Cancelled")
+                    return
+
+                name = os.path.basename(path.rstrip('/'))
+                self.progress.emit(name, i, total)
+
+                # First attempt deletion via active VFSSessionCache driver
+                deleted_via_driver = False
+                try:
+                    url_obj = parse_vfs_url(path)
+                    if url_obj:
+                        driver = VFSSessionCache.get_or_connect(path)
+                        if driver:
+                            self._recursive_delete(driver, url_obj.path)
+                            deleted_via_driver = True
+                except Exception as ex:
+                    logger.debug("VFSSessionCache delete failed, trying VFSManager fallback: %s", ex)
+
+                if deleted_via_driver:
+                    continue
+
+                # Fallback: attempt deletion via VFSManager fsspec
+                try:
+                    vm = VFSManager.get_instance()
+                    fs, clean_path = vm.get_fs(path)
+                    fs.rm(clean_path, recursive=True)
+                    log_operation(f"Delete remote path via fsspec: {path}", [LogCategory.DELETE], LogStatus.SUCCESS)
+                    continue
+                except Exception as ex:
+                    logger.debug("VFSManager delete failed: %s", ex)
+                    errors.append(f"Failed to delete {path}: {ex}")
+
             if self._cancelled:
                 self.finished.emit(False, "Cancelled")
                 return
 
-            name = os.path.basename(path.rstrip('/'))
-            self.progress.emit(name, i, total)
-
-            # First attempt deletion via VFSManager fsspec
-            try:
-                vm = VFSManager.get_instance()
-                fs, clean_path = vm.get_fs(path)
-                fs.rm(clean_path, recursive=True)
-                log_operation(f"Delete remote path via fsspec: {path}", [LogCategory.DELETE], LogStatus.SUCCESS)
-                continue
-            except Exception as ex:
-                logger.debug("VFSManager delete failed, trying driver fallback: %s", ex)
-
-            url_obj = parse_vfs_url(path)
-            if not url_obj:
-                errors.append(f"Invalid path: {path}")
-                log_operation(f"Delete remote path invalid: {path}", [LogCategory.DELETE], LogStatus.ERROR)
-                continue
-
-            driver = VFSSessionCache.get_or_connect(path)
-
-            if not driver:
-                errors.append(f"Could not connect to {path}")
-                log_operation(f"Delete remote path error connecting: {path}", [LogCategory.DELETE], LogStatus.ERROR)
-                continue
-
-            try:
-                self._recursive_delete(driver, url_obj.path)
-            except Exception as e:
-                errors.append(f"Failed to delete {url_obj.path}: {e}")
-                log_operation(f"Delete remote path failed {url_obj.path}: {e}", [LogCategory.DELETE], LogStatus.ERROR)
-
-        if self._cancelled:
-            self.finished.emit(False, "Cancelled")
-            return
-
-        if errors:
-            self.finished.emit(False, "\n".join(errors))
-        else:
-            self.finished.emit(True, f"Deleted {total} item(s)")
+            if errors:
+                self.finished.emit(False, "\n".join(errors))
+            else:
+                self.finished.emit(True, f"Deleted {total} item(s)")
+        except Exception as outer_err:
+            logger.error("VFSDeleteWorker outer exception: %s", outer_err, exc_info=True)
+            self.finished.emit(False, str(outer_err))
 

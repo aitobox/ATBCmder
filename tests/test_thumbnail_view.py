@@ -297,3 +297,50 @@ def test_thumbnail_view_shift_page_down(qtbot, tmp_path):
     thumb.keyPressEvent(event)
 
     assert len(model.selected_indices) > 1
+    _cleanup_model(model)
+
+
+def test_thumbnail_view_arrow_keys_navigation(qtbot, tmp_path):
+    """Down arrow moves down in 2D grid layout, not right."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QKeyEvent
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.ui.thumbnail_view import ThumbnailView
+
+    for i in range(20):
+        (tmp_path / f"thumb_file_{i:02d}.jpg").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    thumb = ThumbnailView(model)
+    thumb.resize(400, 300)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    thumb.setCurrentIndex(model.index(0, 0))
+    assert thumb.currentIndex().row() == 0
+
+    # Down arrow -> should move to next row in grid (e.g. index > 1 for multi-column grid)
+    event_down = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Down, Qt.KeyboardModifier.NoModifier)
+    thumb.keyPressEvent(event_down)
+    row_after_down = thumb.currentIndex().row()
+    assert row_after_down > 1, f"Expected Down arrow to move down in 2D grid (row > 1), got {row_after_down}"
+
+    # Right arrow -> should move right by 1 item in grid
+    event_right = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Right, Qt.KeyboardModifier.NoModifier)
+    thumb.keyPressEvent(event_right)
+    assert thumb.currentIndex().row() == row_after_down + 1
+
+    # Up arrow -> should move up in 2D grid (back to row 0)
+    event_up = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Up, Qt.KeyboardModifier.NoModifier)
+    thumb.keyPressEvent(event_up)
+    assert thumb.currentIndex().row() == 1
+
+    # Left arrow -> should move left by 1 item in grid
+    event_left = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Left, Qt.KeyboardModifier.NoModifier)
+    thumb.keyPressEvent(event_left)
+    assert thumb.currentIndex().row() == 0
+
+    _cleanup_model(model)

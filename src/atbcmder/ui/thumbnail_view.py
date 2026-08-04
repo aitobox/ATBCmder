@@ -216,15 +216,43 @@ class ThumbnailView(QListView):
             return
 
 
-        if event.key() in (Qt.Key.Key_Down, Qt.Key.Key_Up) and not (event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier):
+        mods = event.modifiers()
+        only_alt = (mods & ~Qt.KeyboardModifier.KeypadModifier) == Qt.KeyboardModifier.AltModifier
+        if event.key() == Qt.Key.Key_Down and only_alt:
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command("cm_DirHistory", event)
+            event.accept()
+            return
+
+        nav_actions = {
+            Qt.Key.Key_Down: QAbstractItemView.CursorAction.MoveDown,
+            Qt.Key.Key_Up: QAbstractItemView.CursorAction.MoveUp,
+            Qt.Key.Key_Left: QAbstractItemView.CursorAction.MoveLeft,
+            Qt.Key.Key_Right: QAbstractItemView.CursorAction.MoveRight,
+            Qt.Key.Key_PageUp: QAbstractItemView.CursorAction.MovePageUp,
+            Qt.Key.Key_PageDown: QAbstractItemView.CursorAction.MovePageDown,
+            Qt.Key.Key_Home: QAbstractItemView.CursorAction.MoveHome,
+            Qt.Key.Key_End: QAbstractItemView.CursorAction.MoveEnd,
+        }
+
+        if event.key() in nav_actions:
+            if event.modifiers() & Qt.KeyboardModifier.ShiftModifier and event.key() in (
+                Qt.Key.Key_Down,
+                Qt.Key.Key_Up,
+                Qt.Key.Key_Left,
+                Qt.Key.Key_Right,
+            ):
+                if row >= 0:
+                    self.space_pressed.emit(row)
+
             if self.model().rowCount() > 0:
                 if row < 0:
-                    next_row = 0
-                elif event.key() == Qt.Key.Key_Down:
-                    next_row = min(row + 1, self.model().rowCount() - 1)
+                    self.setCurrentIndex(self.model().index(0, 0))
                 else:
-                    next_row = max(row - 1, 0)
-                self.setCurrentIndex(self.model().index(next_row, 0))
+                    target_index = self.moveCursor(nav_actions[event.key()], event.modifiers())
+                    if target_index.isValid():
+                        self.setCurrentIndex(target_index)
             event.accept()
             return
 

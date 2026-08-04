@@ -541,7 +541,19 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def _init_system_tray(self) -> None:
-        self.tray_icon = QSystemTrayIcon(self.windowIcon(), self)
+        app = QApplication.instance()
+        if app:
+            app.setQuitOnLastWindowClosed(False)
+
+        icon = self.windowIcon()
+        if icon.isNull():
+            icon = get_action_icon(None, "cm_restorefromtray")
+        if icon.isNull():
+            icon = get_action_icon("cm_about")
+        if not icon.isNull() and self.windowIcon().isNull():
+            self.setWindowIcon(icon)
+
+        self.tray_icon = QSystemTrayIcon(icon, self)
         self.tray_menu = QMenu(self)
         
         self.action_tray_restore = self.tray_menu.addAction(tr("Show Main Window"))
@@ -568,6 +580,9 @@ class MainWindow(QMainWindow):
                 self.restore_or_activate_window()
 
     def restore_or_activate_window(self) -> None:
+        if self.isMinimized():
+            self.setWindowState(self.windowState() & ~Qt.WindowState.WindowMinimized)
+        self.show()
         self.showNormal()
         self.activateWindow()
         self.raise_()
@@ -582,6 +597,7 @@ class MainWindow(QMainWindow):
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.WindowStateChange:
             if self.isMinimized() and self._cfg.get("ui", "minimize_to_tray", default=False):
+                self.setWindowState(self.windowState() & ~Qt.WindowState.WindowMinimized)
                 QTimer.singleShot(0, self.hide)
         super().changeEvent(event)
 

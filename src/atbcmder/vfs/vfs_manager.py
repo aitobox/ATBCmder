@@ -120,6 +120,9 @@ class VFSManager:
             port = parsed.port or DEFAULT_PORTS.get(scheme)
             clean_path = parsed.path or "/"
 
+            if not password:
+                password = _resolve_password(scheme, host, user, port)
+
             # Construct cache key: {scheme}://{user}@{host}:{port} or {scheme}://{host}:{port}
             if user:
                 cache_key = f"{scheme}://{user}@{host}:{port}"
@@ -243,4 +246,35 @@ def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:
         return f"{prefix}/{clean_item}"
 
     return f"vfs://{item_path.lstrip('/')}"
+
+
+def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> str:
+    """Look up session password or saved connection password for network VFS."""
+    try:
+        from atbcmder.vfs.session_cache import VFSSessionCache
+        from atbcmder.vfs.connection_manager import ConnectionManager
+
+        # 1. Look in VFSSessionCache._temp_passwords
+        with VFSSessionCache._lock:
+            for key, pwd in VFSSessionCache._temp_passwords.items():
+                if pwd and (f"{scheme}://" in key or scheme in key) and (not host or host in key) and (not user or user in key):
+                    return pwd
+
+        # 2. Look in VFSSessionCache._sessions active connected drivers
+        with VFSSessionCache._lock:
+            for key, driver in VFSSessionCache._sessions.items():
+                if (f"{scheme}://" in key or scheme in key) and (not host or host in key) and (not user or user in key):
+                    if hasattr(driver, "url_obj") and getattr(driver.url_obj, "password", None):
+                        return driver.url_obj.password
+
+        # 3. Look in ConnectionManager saved connections
+        cm = ConnectionManager()
+        for conn in cm.list_connections():
+            if conn.scheme == scheme and (not host or conn.host == host) and (not user or conn.user == user):
+                if conn.password:
+                    return conn.password
+    except Exception:
+        pass
+    return ""
+
 

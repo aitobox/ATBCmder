@@ -115,6 +115,21 @@ def test_zip_url_parsing():
         mock_fsspec.assert_called_once_with("zip", fo="/tmp/sample.zip")
 
 
+def test_password_resolution():
+    from atbcmder.vfs.session_cache import VFSSessionCache
+    mgr = VFSManager.get_instance()
+    smb_url = "vfs://smb://share@192.168.100.112:445/NASPool/temp"
+    
+    VFSSessionCache.register_temp_password(smb_url, "secret123")
+    try:
+        parsed = mgr.parse_url(smb_url)
+        assert parsed["password"] == "secret123"
+        assert parsed["fs_kwargs"]["password"] == "secret123"
+    finally:
+        with VFSSessionCache._lock:
+            VFSSessionCache._temp_passwords.clear()
+
+
 def test_clear_cache():
     mgr = VFSManager.get_instance()
     mock_fs = MagicMock()

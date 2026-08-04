@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CONFIG app_version="1.3.6">
+  <ai_enabled Value="true"/>
+  <provider Value="gemini"/>
+  <ai_timeout_seconds Value="20"/>
+  <gemini_model Value="gemini-3.1-flash-lite"/>
+  <gemini_api_key Value=""/>
+  <gemini_base_url Value="https://generativelanguage.googleapis.com/v1beta"/>
+  <openai_model Value="gpt-4.1-mini"/>
+  <openai_api_key Value=""/>
+  <openai_base_url Value="https://api.openai.com/v1"/>
+  <deepseek_model Value="deepseek-chat"/>
+  <deepseek_api_key Value=""/>
+  <deepseek_base_url Value="https://api.deepseek.com/v1"/>
+  <github_model Value="gpt-4.1-mini"/>
+  <github_api_key Value=""/>
+  <github_base_url Value="https://models.github.ai/inference"/>
+  <groq_model Value="llama-3.3-70b-versatile"/>
+  <groq_api_key Value=""/>
+  <groq_base_url Value="https://api.groq.com/openai/v1"/>
+  <openrouter_model Value="deepseek/deepseek-chat"/>
+  <openrouter_api_key Value=""/>
+  <openrouter_base_url Value="https://openrouter.ai/api/v1"/>
+  <custom_model Value=""/>
+  <custom_api_key Value=""/>
+  <custom_base_url Value=""/>
+</CONFIG>

@@ -17,6 +17,7 @@ from typing import Callable
 from PySide6.QtCore import QObject, QThread, Signal
 
 from .config import Config
+from .llm_config import LlmConfig
 
 
 class SemanticFilterError(RuntimeError):
@@ -34,8 +35,8 @@ _AI_PROVIDER_DEFAULTS = {
 }
 
 
-def configured_ai_providers(config: Config | None = None) -> tuple[str, ...]:
-    cfg = config or Config()
+def configured_ai_providers(config: LlmConfig | Config | None = None) -> tuple[str, ...]:
+    cfg = config or LlmConfig()
     if not cfg.get("semantic_filter", "ai_enabled", default=True):
         return ()
     configured: list[str] = []
@@ -303,8 +304,8 @@ class AIProviderSettings:
     timeout_seconds: int = 20
 
     @classmethod
-    def from_config(cls, config: Config | None = None) -> "AIProviderSettings":
-        cfg = config or Config()
+    def from_config(cls, config: LlmConfig | Config | None = None) -> "AIProviderSettings":
+        cfg = config or LlmConfig()
         provider = str(cfg.get("semantic_filter", "provider", default="gemini")).lower()
         env_name = f"ATBCMDER_{provider.upper()}_API_KEY"
         api_key = os.environ.get(env_name, "") or str(
@@ -529,17 +530,18 @@ class SemanticSearchWorker(QThread):
             intent = self.parser.parse(self.text)
             query = intent.query
             used_ai = False
-            ai_enabled = bool(self.config.get("semantic_filter", "ai_enabled", default=True))
+            llm_cfg = LlmConfig()
+            ai_enabled = bool(llm_cfg.get("ai_enabled", default=True))
             if intent.force_ai:
                 if not ai_enabled:
                     raise SemanticFilterError("AI assistance is disabled in Semantic Filter settings")
                 client = self.ai_client or SemanticAIClient(
-                    AIProviderSettings.from_config(self.config)
+                    AIProviderSettings.from_config(llm_cfg)
                 )
                 query = client.translate(intent.text)
                 used_ai = True
             elif not query:
-                settings = AIProviderSettings.from_config(self.config)
+                settings = AIProviderSettings.from_config(llm_cfg)
                 if ai_enabled and settings.api_key and len(intent.text.split()) > 1:
                     client = self.ai_client or SemanticAIClient(settings)
                     query = client.translate(intent.text)

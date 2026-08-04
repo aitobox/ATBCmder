@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
+from atbcmder.core.llm_config import LlmConfig
 from atbcmder.core.semantic_filter import AIProviderSettings, SemanticAIClient
 from atbcmder.ui.options.base_page import BaseOptionsPage
 
@@ -283,16 +284,17 @@ class SemanticFilterPage(BaseOptionsPage):
     def load_settings(self) -> None:
         self._loading = True
         self._provider_values = {}
+        llm_cfg = LlmConfig()
         for provider, (default_model, default_url, _models) in _PROVIDER_DEFAULTS.items():
             self._provider_values[provider] = {
-                "model": str(self._cfg.get(
-                    "semantic_filter", f"{provider}_model", default=default_model
+                "model": str(llm_cfg.get(
+                    f"{provider}_model", default=default_model
                 )),
-                "base_url": str(self._cfg.get(
-                    "semantic_filter", f"{provider}_base_url", default=default_url
+                "base_url": str(llm_cfg.get(
+                    f"{provider}_base_url", default=default_url
                 )),
-                "api_key": str(self._cfg.get(
-                    "semantic_filter", f"{provider}_api_key", default=""
+                "api_key": str(llm_cfg.get(
+                    f"{provider}_api_key", default=""
                 )),
             }
         self._enabled_check.setChecked(bool(
@@ -308,19 +310,19 @@ class SemanticFilterPage(BaseOptionsPage):
             self._cfg.get("semantic_filter", "history_limit", default=1000)
         ))
         self._ai_enabled_check.setChecked(bool(
-            self._cfg.get("semantic_filter", "ai_enabled", default=True)
+            llm_cfg.get("ai_enabled", default=True)
         ))
         self._max_results_spin.setValue(int(
             self._cfg.get("semantic_filter", "max_results", default=5000)
         ))
         self._ai_timeout_spin.setValue(int(
-            self._cfg.get("semantic_filter", "ai_timeout_seconds", default=20)
+            llm_cfg.get("ai_timeout_seconds", default=20)
         ))
         self._mdfind_timeout_spin.setValue(int(
             self._cfg.get("semantic_filter", "mdfind_timeout_seconds", default=30)
         ))
         self._active_provider = str(
-            self._cfg.get("semantic_filter", "provider", default="gemini")
+            llm_cfg.get("provider", default="gemini")
         ).lower()
         if self._active_provider not in _PROVIDER_DEFAULTS:
             self._active_provider = "gemini"
@@ -334,6 +336,7 @@ class SemanticFilterPage(BaseOptionsPage):
 
     def save_settings(self) -> None:
         self._capture_provider(self._active_provider)
+        llm_cfg = LlmConfig()
         self._cfg.set("semantic_filter", "enabled", self._enabled_check.isChecked())
         self._cfg.set(
             "semantic_filter", "templates_enabled", self._templates_enabled_check.isChecked()
@@ -344,16 +347,17 @@ class SemanticFilterPage(BaseOptionsPage):
         self._cfg.set(
             "semantic_filter", "history_limit", self._history_limit_spin.value()
         )
-        self._cfg.set("semantic_filter", "ai_enabled", self._ai_enabled_check.isChecked())
-        self._cfg.set("semantic_filter", "provider", self._provider_key())
+        llm_cfg.set("ai_enabled", self._ai_enabled_check.isChecked())
+        llm_cfg.set("provider", self._provider_key())
         self._cfg.set("semantic_filter", "max_results", self._max_results_spin.value())
-        self._cfg.set("semantic_filter", "ai_timeout_seconds", self._ai_timeout_spin.value())
+        llm_cfg.set("ai_timeout_seconds", self._ai_timeout_spin.value())
         self._cfg.set(
             "semantic_filter", "mdfind_timeout_seconds", self._mdfind_timeout_spin.value()
         )
         for provider, values in self._provider_values.items():
-            self._cfg.set("semantic_filter", f"{provider}_model", values["model"])
-            self._cfg.set("semantic_filter", f"{provider}_base_url", values["base_url"])
-            self._cfg.set("semantic_filter", f"{provider}_api_key", values["api_key"])
+            llm_cfg.set(f"{provider}_model", values["model"])
+            llm_cfg.set(f"{provider}_base_url", values["base_url"])
+            llm_cfg.set(f"{provider}_api_key", values["api_key"])
         self._cfg.save()
+        llm_cfg.save()
         self.mark_clean()

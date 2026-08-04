@@ -397,6 +397,54 @@ class TestFileViewPage:
         Config().save()
 
 
+class TestSemanticFilterPage:
+    def test_creation(self, qtbot):
+        from atbcmder.ui.options.page_semantic_filter import SemanticFilterPage
+        page = SemanticFilterPage()
+        qtbot.addWidget(page)
+        assert page.page_title == "Semantic Filter"
+
+    def test_load_save_llm_and_config_split(self, qtbot, tmp_path, monkeypatch):
+        from atbcmder.ui.options.page_semantic_filter import SemanticFilterPage
+        from atbcmder.core.llm_config import LlmConfig
+        from atbcmder.core.config import Config
+
+        monkeypatch.setattr("atbcmder.core.config.config_directory", lambda: tmp_path)
+        monkeypatch.setattr("atbcmder.core.llm_config.config_directory", lambda: tmp_path)
+
+        Config._instance = None
+        LlmConfig._reset_instance()
+
+        llm_cfg = LlmConfig()
+        llm_cfg.set("provider", "openai")
+        llm_cfg.set("openai_api_key", "sk-test-key-123")
+        llm_cfg.set("ai_timeout_seconds", 25)
+        llm_cfg.save()
+
+        cfg = Config()
+        cfg.set("semantic_filter", "max_results", 8500)
+        cfg.save()
+
+        page = SemanticFilterPage()
+        qtbot.addWidget(page)
+        page.load_settings()
+
+        assert page._provider_key() == "openai"
+        assert page._api_key_edit.text() == "sk-test-key-123"
+        assert page._max_results_spin.value() == 8500
+        assert page._ai_timeout_spin.value() == 25
+
+        page._api_key_edit.setText("sk-test-key-456")
+        page._max_results_spin.setValue(9200)
+        page.save_settings()
+
+        assert LlmConfig().get("openai_api_key") == "sk-test-key-456"
+        assert Config().get("semantic_filter", "max_results") == 9200
+
+        Config._instance = None
+        LlmConfig._reset_instance()
+
+
 class TestOptionsDialogIntegration:
     def test_all_pages_registered(self, qtbot):
         from atbcmder.ui.options.options_dialog import OptionsDialog

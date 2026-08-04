@@ -74,14 +74,28 @@ def test_vfs_smb_and_webdav_url_parsing():
     assert parsed_smb["clean_path"] == "/share/files"
     assert parsed_smb["cache_key"] == "smb://admin@nas.local:445"
 
-    webdav_url = "webdav://user@dav.example.com:8080/remote.php/webdav"
+    webdav_url = "vfs://webdav://admin@192.168.100.112:5244/dav/kuake/Videos/"
     parsed_dav = mgr.parse_url(webdav_url)
     assert parsed_dav["scheme"] == "webdav"
-    assert parsed_dav["user"] == "user"
-    assert parsed_dav["host"] == "dav.example.com"
-    assert parsed_dav["port"] == 8080
-    assert parsed_dav["clean_path"] == "/remote.php/webdav"
-    assert parsed_dav["cache_key"] == "webdav://user@dav.example.com:8080"
+    assert parsed_dav["user"] == "admin"
+    assert parsed_dav["host"] == "192.168.100.112"
+    assert parsed_dav["port"] == 5244
+    assert parsed_dav["clean_path"] == "/dav/kuake/Videos/"
+    assert parsed_dav["cache_key"] == "webdav://admin@192.168.100.112:5244"
+    assert parsed_dav["fs_kwargs"]["base_url"] == "http://192.168.100.112:5244/"
+    assert parsed_dav["fs_kwargs"]["trust_env"] is False
+
+
+def test_webdav_fsspec_instantiation():
+    mgr = VFSManager.get_instance()
+    webdav_url = "vfs://webdav://admin@192.168.100.112:5244/dav/kuake/Videos/"
+    mock_fs = MagicMock()
+    with patch("fsspec.filesystem", return_value=mock_fs) as mock_fsspec:
+        fs, clean_path = mgr.get_fs(webdav_url)
+        assert fs is mock_fs
+        assert clean_path == "/dav/kuake/Videos/"
+        mock_fsspec.assert_called_once_with("webdav", base_url="http://192.168.100.112:5244/", auth=("admin", ""), trust_env=False)
+
 
 
 def test_zip_url_parsing():

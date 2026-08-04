@@ -126,6 +126,31 @@ class VFSManager:
             else:
                 cache_key = f"{scheme}://{host}:{port}"
 
+            if scheme in ("webdav", "webdavs", "dav", "davs"):
+                http_scheme = "https" if scheme in ("webdavs", "davs") or port == 443 else "http"
+                port_part = f":{port}" if port and ((http_scheme == "http" and port != 80) or (http_scheme == "https" and port != 443)) else ""
+                base_url = f"{http_scheme}://{host}{port_part}/"
+                auth = (user, password) if (user or password) else None
+                cache_key = f"webdav://{user}@{host}{port_part}" if user else f"webdav://{host}{port_part}"
+
+                fs_kwargs: Dict[str, Any] = {
+                    "base_url": base_url,
+                    "trust_env": False,
+                }
+                if auth:
+                    fs_kwargs["auth"] = auth
+
+                return {
+                    "scheme": "webdav",
+                    "user": user,
+                    "password": password,
+                    "host": host,
+                    "port": port,
+                    "clean_path": clean_path,
+                    "cache_key": cache_key,
+                    "fs_kwargs": fs_kwargs,
+                }
+
             fs_kwargs: Dict[str, Any] = {}
             if host:
                 fs_kwargs["host"] = host

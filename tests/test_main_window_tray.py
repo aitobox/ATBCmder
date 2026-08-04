@@ -21,7 +21,14 @@ def test_main_window_tray_visibility_toggle(qtbot):
     qtbot.addWidget(win)
     
     Config().set("ui", "minimize_to_tray", True)
+    win.show()
     win._update_tray_visibility()
-    
-    Config().set("ui", "minimize_to_tray", False)
-    win._update_tray_visibility()
+    assert win.tray_icon.isVisible() is False
+
+    win._hide_to_tray()
+    assert win.isVisible() is False
+    assert win.tray_icon.isVisible() is True
+
+    win.restore_or_activate_window()
+    assert win.isVisible() is True
+    assert win.tray_icon.isVisible() is False

@@ -54,8 +54,10 @@ class StreamCopyWorker(QThread):
     """
 
     progress_updated = Signal(int, int, str)  # (copied_bytes, total_bytes, current_file)
+    progress_detailed = Signal(str, float, float, int, int, float, float)  # (current_file, bytes_done, total_bytes, f_done, f_total, speed, eta)
     operation_completed = Signal(bool, str)   # (success, message)
     operation_failed = Signal(str)            # (error_msg)
+    finished = Signal(bool, str)              # (success, message) - standard Qt worker signal
 
     def __init__(
         self,
@@ -71,6 +73,15 @@ class StreamCopyWorker(QThread):
         self.is_move = is_move
         self.chunk_size = chunk_size
         self._cancelled = False
+        self._paused = False
+
+    def pause(self) -> None:
+        """Pause transfer operation."""
+        self._paused = True
+
+    def resume(self) -> None:
+        """Resume transfer operation."""
+        self._paused = False
 
     def cancel(self) -> None:
         """Request immediate cancellation of the transfer operation."""
@@ -191,10 +202,13 @@ class StreamCopyWorker(QThread):
 
             if self._cancelled:
                 self.operation_failed.emit("Operation cancelled")
+                self.finished.emit(False, "Operation cancelled")
                 self.operation_completed.emit(False, "Operation cancelled")
             else:
+                self.finished.emit(True, "Transfer completed successfully")
                 self.operation_completed.emit(True, "Transfer completed successfully")
 
         except Exception as e:
             self.operation_failed.emit(str(e))
+            self.finished.emit(False, str(e))
             self.operation_completed.emit(False, str(e))

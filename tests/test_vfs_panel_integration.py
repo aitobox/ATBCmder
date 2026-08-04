@@ -1,0 +1,70 @@
+"""
+Unit tests for VFS table model, loading_changed, model_error and StreamCopyWorker integration.
+"""
+from unittest.mock import MagicMock, patch
+import pytest
+from PySide6.QtCore import Qt
+
+from atbcmder.ui.file_panel import FilePanel, FilePanelTab
+from atbcmder.core.fs_model import FileSystemModel, DirectoryLoader
+from atbcmder.core.vfs_table_model import VfsTableModel
+from atbcmder.core.stream_copy_worker import StreamCopyWorker
+from atbcmder.ui.main_window import MainWindow
+
+
+def test_file_panel_tab_vfs_model_signals(qtbot, tmp_path):
+    with patch.object(DirectoryLoader, "start"):
+        tab = FilePanelTab(str(tmp_path))
+        qtbot.addWidget(tab)
+
+        assert hasattr(tab, "vfs_model")
+        assert isinstance(tab.vfs_model, VfsTableModel)
+
+        loading_emitted = []
+        error_emitted = []
+
+        tab.loading_changed.connect(loading_emitted.append)
+        tab.model_error.connect(error_emitted.append)
+
+        tab.vfs_model.loading_changed.emit(True)
+        assert loading_emitted == [True]
+
+        tab.vfs_model.model_error.emit("VFS Test Error")
+        assert error_emitted == ["VFS Test Error"]
+
+
+def test_file_panel_loading_indicator_and_error(qtbot, tmp_path):
+    with patch.object(DirectoryLoader, "start"):
+        panel = FilePanel(str(tmp_path))
+        qtbot.addWidget(panel)
+
+        assert hasattr(panel, "loading_bar")
+        assert panel.loading_bar.isHidden()
+
+        tab = panel.current_tab()
+        tab.loading_changed.emit(True)
+        assert not panel.loading_bar.isHidden()
+
+        tab.loading_changed.emit(False)
+        assert panel.loading_bar.isHidden()
+
+        tab.model_error.emit("VFS Connection Failed")
+        assert not panel.status_notify_label.isHidden()
+        assert "VFS Connection Failed" in panel.status_notify_label.text()
+
+
+def test_main_window_execute_copy_move_uses_stream_copy_worker(tmp_path):
+    win = MagicMock(spec=MainWindow)
+    src = "vfs://sftp://user@host/remote/file.txt"
+    dest = str(tmp_path)
+
+    with patch("atbcmder.ui.main_window.StreamCopyWorker") as mock_worker_cls:
+        mock_worker = MagicMock()
+        mock_worker_cls.return_value = mock_worker
+
+        MainWindow._execute_copy_move(win, [src], dest, move=False)
+
+        mock_worker_cls.assert_called_once_with([src], dest, is_move=False)
+        assert win._start_copy_move_worker.called
+        worker_passed, title_passed = win._start_copy_move_worker.call_args[0]
+        assert worker_passed == mock_worker

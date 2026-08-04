@@ -413,12 +413,65 @@ class DirectoryLoader(QThread):
             vfs_uri = "vfs://" + path
         else:
             vfs_uri = path
-            
+
         import dataclasses
         import logging
+        from atbcmder.vfs.vfs_manager import VFSManager
         from atbcmder.vfs.registry import get_driver
 
         logger = logging.getLogger(__name__)
+
+        # First attempt via VFSManager fsspec singleton
+        try:
+            vm = VFSManager.get_instance()
+            fs, clean_path = vm.get_fs(vfs_uri)
+            raw_details = fs.ls(clean_path, detail=True)
+            if isinstance(raw_details, dict):
+                details = list(raw_details.values())
+            elif isinstance(raw_details, list):
+                details = raw_details
+            else:
+                details = []
+
+            entries: list[FileEntry] = []
+            norm_path = clean_path.rstrip("/")
+            for item in details:
+                if isinstance(item, str):
+                    item_path = item
+                    basename = item_path.rstrip("/").split("/")[-1] or item_path
+                    fe = FileEntry.virtual(name=basename, is_dir=False, size=0, mtime=0.0, path=item_path)
+                else:
+                    item_path = str(item.get("name", ""))
+                    basename = item_path.rstrip("/").split("/")[-1] or item_path
+                    if not basename or basename == ".":
+                        continue
+                    if norm_path and item_path.rstrip("/") == norm_path:
+                        continue
+                    is_dir = item.get("type", "file") in ("directory", "dir") or bool(item.get("is_dir", False))
+                    raw_size = item.get("size", 0)
+                    size = -1 if is_dir else int(raw_size if raw_size is not None else 0)
+                    raw_mtime = item.get("mtime", item.get("created", item.get("modified", 0.0)))
+                    if hasattr(raw_mtime, "timestamp"):
+                        mtime = float(raw_mtime.timestamp())
+                    elif raw_mtime is not None:
+                        try:
+                            mtime = float(raw_mtime)
+                        except (ValueError, TypeError):
+                            mtime = 0.0
+                    else:
+                        mtime = 0.0
+
+                    vfs_full = item_path if item_path.startswith("vfs://") else f"vfs://{item_path}"
+                    fe = FileEntry.virtual(name=basename, is_dir=is_dir, size=size, mtime=mtime, path=vfs_full)
+
+                if not self._show_hidden and fe.is_hidden:
+                    continue
+                entries.append(fe)
+
+            entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
+            return entries
+        except Exception as ex:
+            logger.debug("VFSManager load failed, trying VFSSessionCache fallback: %s", ex)
 
         url_obj = parse_vfs_url(vfs_uri)
         scheme = url_obj.scheme if url_obj else ""
@@ -543,28 +596,34 @@ class DirectoryLoader(QThread):
 
 
 class FileSystemModel(QAbstractTableModel):
+    path_changed = Signal(str)
+    status_changed = Signal(str)
+    load_error = Signal(str)
+    model_error = Signal(str)
+    loading_changed = Signal(bool)
+    selection_changed = Signal(int, int)  # selected_count, total_count
+    cursor_restored = Signal(int)         # new_row
+    flat_view_changed = Signal(bool)      # emitted whenever _flat_view toggles
+
     @property
     def _is_loading_flag(self) -> bool:
         return self._internal_is_loading_flag
 
     @_is_loading_flag.setter
     def _is_loading_flag(self, value: bool) -> None:
+        old = self._internal_is_loading_flag
         self._internal_is_loading_flag = value
+        if old != value:
+            self.loading_changed.emit(value)
 
     """
     Table model that displays the contents of a single directory.
     Supports sorting, filtering, and background reloading.
     """
 
-    path_changed = Signal(str)
-    status_changed = Signal(str)
-    load_error = Signal(str)
-    selection_changed = Signal(int, int)  # selected_count, total_count
-    cursor_restored = Signal(int)         # new_row
-    flat_view_changed = Signal(bool)      # emitted whenever _flat_view toggles
-
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
+        self.load_error.connect(self.model_error.emit)
         self._cfg = Config()
         self._path: str = ""
         self._all_entries: list[FileEntry] = []

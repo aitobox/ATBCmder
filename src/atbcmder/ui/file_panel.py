@@ -14,11 +14,12 @@ from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget,
     QTableView, QHeaderView, QLabel, QMenu, QMessageBox,
     QInputDialog, QAbstractItemView, QToolButton, QComboBox,
-    QStackedWidget, QSplitter, QApplication, QSizePolicy
+    QStackedWidget, QSplitter, QApplication, QSizePolicy, QProgressBar
 )
 
 from ..core.config import Config
 from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
+from ..core.vfs_table_model import VfsTableModel
 from ..core.file_ops import rename_file
 from ..core.hotkeys import HotkeyManager
 from ..core.i18n import tr
@@ -752,12 +753,24 @@ class FilePanelTab(QWidget):
     files_dropped = Signal(list, str, bool)
     drop_requested = Signal(list, str, Qt.DropAction)
     quick_search_triggered = Signal(str)
+    loading_changed = Signal(bool)
+    model_error = Signal(str)
 
     def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left") -> None:
         super().__init__(parent)
         self.lock_mode = "normal"
         self.tree_mode = "none"
         self.model = FileSystemModel(self)
+        self.vfs_model = VfsTableModel(parent=self)
+
+        # Connect model signals
+        if hasattr(self.model, "loading_changed"):
+            self.model.loading_changed.connect(self.loading_changed.emit)
+        if hasattr(self.model, "model_error"):
+            self.model.model_error.connect(self.model_error.emit)
+
+        self.vfs_model.loading_changed.connect(self.loading_changed.emit)
+        self.vfs_model.model_error.connect(self.model_error.emit)
 
         # Table view (default)
         self.table_view = FileTableView(self.model, self, side=side)
@@ -1022,14 +1035,32 @@ class FilePanel(QWidget):
         self.btn_equal.setToolTip(tr(TooltipsFilePanel.BTN_EQUAL))
         self.btn_equal.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
-        self.drive_layout.addWidget(self.btn_equal)
-        
         # Space info label
         self.drive_info_label = QLabel(self)
         self.drive_info_label.setStyleSheet("QLabel { font-size: 11px; margin-left: 5px; }")
         self.drive_layout.addWidget(self.drive_info_label)
         
         self.drive_layout.addStretch()
+
+        # Loading indicator for background VFS / directory loading
+        self.loading_bar = QProgressBar(self)
+        self.loading_bar.setFixedHeight(12)
+        self.loading_bar.setFixedWidth(60)
+        self.loading_bar.setRange(0, 0)
+        self.loading_bar.setTextVisible(False)
+        self.loading_bar.setToolTip(tr("Loading directory contents..."))
+        self.loading_bar.setStyleSheet("""
+            QProgressBar {
+                border: 1px solid #AAA;
+                border-radius: 3px;
+                background-color: #EEE;
+            }
+            QProgressBar::chunk {
+                background-color: #3498DB;
+            }
+        """)
+        self.loading_bar.hide()
+        self.drive_layout.addWidget(self.loading_bar)
 
         # Container for background operation progress indicators (rightmost).
         self.bg_ops_container = QWidget(self)
@@ -1387,6 +1418,8 @@ class FilePanel(QWidget):
             tab.drop_requested.connect(self.drop_requested.emit)
         tab.quick_search_triggered.connect(self._on_quick_search_triggered)
         tab.model.load_error.connect(self._on_load_error)
+        tab.loading_changed.connect(lambda loading, t=tab: self._on_tab_loading_changed(t, loading))
+        tab.model_error.connect(self._on_model_error)
         
         self.tabs.append(tab)
         title = self._get_tab_title(path)
@@ -1395,6 +1428,25 @@ class FilePanel(QWidget):
         if idx >= 0:
             self.tab_widget.setTabToolTip(idx, path)
         self.tab_widget.setCurrentWidget(tab)
+
+    def _on_tab_loading_changed(self, tab: FilePanelTab, loading: bool) -> None:
+        if tab == self.current_tab():
+            if loading:
+                self.loading_bar.show()
+            else:
+                self.loading_bar.hide()
+
+    def _on_model_error(self, error_msg: str) -> None:
+        import logging
+        from atbcmder.core.operation_log import write_log, LogCategory, LogStatus
+        logger = logging.getLogger(__name__)
+        logger.error("FilePanel Model Error: %s", error_msg)
+        write_log(
+            f"Model Error: {error_msg}",
+            categories=[LogCategory.DIRECTORY_OPERATIONS],
+            status=LogStatus.ERROR,
+        )
+        self.show_status_message(tr("Error: %s") % error_msg, timeout_ms=5000)
 
     def dragEnterEvent(self, event: QDragEnterEvent) -> None:
         if event.mimeData().hasFormat("text/uri-list"):

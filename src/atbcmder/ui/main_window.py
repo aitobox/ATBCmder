@@ -36,6 +36,7 @@ from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel, _path
 from ..core.file_ops import (
     CopyMoveWorker, DeleteWorker, VFSDeleteWorker, WipeWorker, make_directory, rename_file
 )
+from ..core.stream_copy_worker import StreamCopyWorker
 from ..core.commands import CommandRegistry
 from ..core.cmd_registry import get_registry
 from ..core.hotkeys import HotkeyManager
@@ -2851,25 +2852,47 @@ class MainWindow(QMainWindow):
         )
         get_queue_manager().enqueue(task, queue_index)
 
-    def _start_copy_move_worker(self, worker: CopyMoveWorker, title: str) -> None:
+    def _start_copy_move_worker(self, worker, title: str) -> None:
         self._op_dialog = FileOpProgressDialog(title, self)
         self._op_dialog.enable_detailed_metrics(True)
         self._op_worker = worker
         self._op_dialog_title = title
 
-        self._op_worker.progress_detailed.connect(self._op_dialog.update_progress_detailed)
-        self._op_worker.conflict_detected.connect(self._on_conflict_detected)
-        self._op_worker.finished.connect(self._on_operation_finished)
-        self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
-        self._op_dialog.pause_requested.connect(self._op_worker.pause)
-        self._op_dialog.resume_requested.connect(self._op_worker.resume)
+        if hasattr(self._op_worker, "progress_detailed"):
+            self._op_worker.progress_detailed.connect(self._op_dialog.update_progress_detailed)
+        elif hasattr(self._op_worker, "progress_updated"):
+            self._op_worker.progress_updated.connect(
+                lambda done, total, fname: self._op_dialog.update_progress_detailed(
+                    fname, float(done), float(total), 1, 1, 0.0, 0.0
+                )
+            )
+
+        if hasattr(self._op_worker, "conflict_detected"):
+            self._op_worker.conflict_detected.connect(self._on_conflict_detected)
+
+        if hasattr(self._op_worker, "finished"):
+            self._op_worker.finished.connect(self._on_operation_finished)
+        elif hasattr(self._op_worker, "operation_completed"):
+            self._op_worker.operation_completed.connect(
+                lambda success, msg: self._on_operation_finished(success, msg)
+            )
+
+        if hasattr(self._op_worker, "cancel"):
+            self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
+        if hasattr(self._op_worker, "pause"):
+            self._op_dialog.pause_requested.connect(self._op_worker.pause)
+        if hasattr(self._op_worker, "resume"):
+            self._op_dialog.resume_requested.connect(self._op_worker.resume)
+
         self._op_dialog.background_requested.connect(
             lambda d=self._op_dialog, w=self._op_worker, t=title: self._on_background_requested(d, w, t)
         )
 
         self._active_workers.add(worker)
-        self.left_panel.current_model().set_file_op_in_progress(True)
-        self.right_panel.current_model().set_file_op_in_progress(True)
+        if self.left_panel and self.left_panel.current_model():
+            self.left_panel.current_model().set_file_op_in_progress(True)
+        if self.right_panel and self.right_panel.current_model():
+            self.right_panel.current_model().set_file_op_in_progress(True)
         self._op_worker.start()
         self._op_dialog.exec()
 
@@ -2935,9 +2958,14 @@ class MainWindow(QMainWindow):
         self._background_ops.append(bg_entry)
 
         # Connect worker progress to update the mini bar and tooltip
-        worker.progress_detailed.connect(
-            lambda name, bd, bt, fd, ft, spd, eta, e=bg_entry: self._update_bg_progress(e, name, bd, bt)
-        )
+        if hasattr(worker, "progress_detailed"):
+            worker.progress_detailed.connect(
+                lambda name, bd, bt, fd, ft, spd, eta, e=bg_entry: self._update_bg_progress(e, name, bd, bt)
+            )
+        elif hasattr(worker, "progress_updated"):
+            worker.progress_updated.connect(
+                lambda bd, bt, name, e=bg_entry: self._update_bg_progress(e, name, float(bd), float(bt))
+            )
 
         # Click the button to restore the dialog
         btn.clicked.connect(lambda checked, e=bg_entry: self._restore_bg_dialog(e))
@@ -3017,10 +3045,9 @@ class MainWindow(QMainWindow):
     ) -> None:
         op_name = tr("Move") if move else tr("Copy")
 
-        is_vfs = any(s.startswith("vfs://") for s in sources) or dest_dir.startswith("vfs://")
+        is_vfs = any(s.startswith("vfs://") for s in sources) or dest_dir.startswith("vfs://") or "://" in dest_dir
         if is_vfs:
-            from ..vfs.network_transfer import NetworkTransferWorker
-            worker = NetworkTransferWorker(sources, dest_dir, move=move, options=opts)
+            worker = StreamCopyWorker(sources, dest_dir, is_move=move)
         else:
             from ..core.transfer_dispatcher import TransferDispatcher
             worker = TransferDispatcher.create_worker(sources, dest_dir, move=move, options=opts)
@@ -3485,20 +3512,30 @@ class MainWindow(QMainWindow):
         sources = self._get_selected_or_current_paths()
         dest = self._opposite_panel().current_model().current_path
         if sources and dest:
-            from ..core.transfer_dispatcher import TransferDispatcher
-            from ..core.copy_options import CopyOptions, ConflictMode
-            opts = CopyOptions(conflict_file=ConflictMode.OVERWRITE)
-            worker = TransferDispatcher.create_worker(sources, dest, move=False, options=opts)
+            is_vfs = any(s.startswith("vfs://") for s in sources) or dest.startswith("vfs://") or "://" in dest
+            if is_vfs:
+                from ..core.stream_copy_worker import StreamCopyWorker
+                worker = StreamCopyWorker(sources, dest, is_move=False)
+            else:
+                from ..core.transfer_dispatcher import TransferDispatcher
+                from ..core.copy_options import CopyOptions, ConflictMode
+                opts = CopyOptions(conflict_file=ConflictMode.OVERWRITE)
+                worker = TransferDispatcher.create_worker(sources, dest, move=False, options=opts)
             self._start_copy_move_worker(worker, tr("Copy Progress"))
 
     def cmd_CopySamePanel(self) -> None:
         sources = self._get_selected_or_current_paths()
         dest = self.active_panel.current_model().current_path
         if sources and dest:
-            from ..core.transfer_dispatcher import TransferDispatcher
-            from ..core.copy_options import CopyOptions, ConflictMode
-            opts = CopyOptions(conflict_file=ConflictMode.OVERWRITE)
-            worker = TransferDispatcher.create_worker(sources, dest, move=False, options=opts)
+            is_vfs = any(s.startswith("vfs://") for s in sources) or dest.startswith("vfs://") or "://" in dest
+            if is_vfs:
+                from ..core.stream_copy_worker import StreamCopyWorker
+                worker = StreamCopyWorker(sources, dest, is_move=False)
+            else:
+                from ..core.transfer_dispatcher import TransferDispatcher
+                from ..core.copy_options import CopyOptions, ConflictMode
+                opts = CopyOptions(conflict_file=ConflictMode.OVERWRITE)
+                worker = TransferDispatcher.create_worker(sources, dest, move=False, options=opts)
             self._start_copy_move_worker(worker, tr("Copy Progress"))
 
     def cmd_RenameNoAsk(self) -> None:

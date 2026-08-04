@@ -249,6 +249,12 @@ def main() -> None:
     io_pool = get_io_pool()
     app.aboutToQuit.connect(io_pool.stop)
 
+    # Set application icon (logo2.png)
+    from .ui.utils import get_app_icon
+    app_icon = get_app_icon()
+    if not app_icon.isNull():
+        app.setWindowIcon(app_icon)
+
     # Launch main window
     window = MainWindow()
     _window_ref.append(window)  # allow Services callback to reach the window

@@ -1,0 +1,112 @@
+"""
+Unit tests for VFSManager.
+"""
+
+from unittest.mock import patch, MagicMock
+import pytest
+from fsspec.implementations.local import LocalFileSystem
+from atbcmder.vfs.vfs_manager import VFSManager
+
+
+@pytest.fixture(autouse=True)
+def reset_vfs_manager():
+    VFSManager.reset_instance()
+    yield
+    VFSManager.reset_instance()
+
+
+def test_vfs_manager_singleton():
+    mgr1 = VFSManager.get_instance()
+    mgr2 = VFSManager.get_instance()
+    assert mgr1 is mgr2
+
+
+def test_local_path_parsing():
+    mgr = VFSManager.get_instance()
+    fs, clean_path = mgr.get_fs("/tmp/test_dir")
+    assert isinstance(fs, LocalFileSystem)
+    assert clean_path == "/tmp/test_dir"
+
+
+def test_file_url_parsing():
+    mgr = VFSManager.get_instance()
+    fs, clean_path = mgr.get_fs("file:///tmp/test_dir")
+    assert isinstance(fs, LocalFileSystem)
+    assert clean_path == "/tmp/test_dir"
+
+
+def test_vfs_sftp_url_parsing():
+    mgr = VFSManager.get_instance()
+    url = "vfs://sftp://user@example.com:22/home/user/docs"
+
+    parsed = mgr.parse_url(url)
+    assert parsed["scheme"] == "sftp"
+    assert parsed["user"] == "user"
+    assert parsed["host"] == "example.com"
+    assert parsed["port"] == 22
+    assert parsed["clean_path"] == "/home/user/docs"
+    assert parsed["cache_key"] == "sftp://user@example.com:22"
+
+    mock_fs = MagicMock()
+    with patch("fsspec.filesystem", return_value=mock_fs) as mock_fsspec:
+        fs1, clean_path1 = mgr.get_fs(url)
+        assert fs1 is mock_fs
+        assert clean_path1 == "/home/user/docs"
+        mock_fsspec.assert_called_once_with("sftp", host="example.com", port=22, username="user")
+
+        # Second call should return cached fs instance without re-instantiating fsspec.filesystem
+        fs2, clean_path2 = mgr.get_fs(url)
+        assert fs2 is fs1
+        assert clean_path2 == "/home/user/docs"
+        assert mock_fsspec.call_count == 1
+
+
+def test_vfs_smb_and_webdav_url_parsing():
+    mgr = VFSManager.get_instance()
+    
+    smb_url = "vfs://smb://admin:secret@nas.local:445/share/files"
+    parsed_smb = mgr.parse_url(smb_url)
+    assert parsed_smb["scheme"] == "smb"
+    assert parsed_smb["user"] == "admin"
+    assert parsed_smb["password"] == "secret"
+    assert parsed_smb["host"] == "nas.local"
+    assert parsed_smb["port"] == 445
+    assert parsed_smb["clean_path"] == "/share/files"
+    assert parsed_smb["cache_key"] == "smb://admin@nas.local:445"
+
+    webdav_url = "webdav://user@dav.example.com:8080/remote.php/webdav"
+    parsed_dav = mgr.parse_url(webdav_url)
+    assert parsed_dav["scheme"] == "webdav"
+    assert parsed_dav["user"] == "user"
+    assert parsed_dav["host"] == "dav.example.com"
+    assert parsed_dav["port"] == 8080
+    assert parsed_dav["clean_path"] == "/remote.php/webdav"
+    assert parsed_dav["cache_key"] == "webdav://user@dav.example.com:8080"
+
+
+def test_zip_url_parsing():
+    mgr = VFSManager.get_instance()
+    zip_url = "zip:///tmp/sample.zip!/docs/file.txt"
+    parsed = mgr.parse_url(zip_url)
+    assert parsed["scheme"] == "zip"
+    assert parsed["archive_path"] == "/tmp/sample.zip"
+    assert parsed["clean_path"] == "/docs/file.txt"
+    assert parsed["cache_key"] == "zip:///tmp/sample.zip"
+
+    mock_fs = MagicMock()
+    with patch("fsspec.filesystem", return_value=mock_fs) as mock_fsspec:
+        fs, clean_path = mgr.get_fs(zip_url)
+        assert fs is mock_fs
+        assert clean_path == "/docs/file.txt"
+        mock_fsspec.assert_called_once_with("zip", fo="/tmp/sample.zip")
+
+
+def test_clear_cache():
+    mgr = VFSManager.get_instance()
+    mock_fs = MagicMock()
+    with patch("fsspec.filesystem", return_value=mock_fs):
+        mgr.get_fs("vfs://sftp://user@example.com:22/home")
+        assert len(mgr._fs_cache) == 1
+        mgr.clear_cache()
+        assert len(mgr._fs_cache) == 0
+        mock_fs.close.assert_called_once()

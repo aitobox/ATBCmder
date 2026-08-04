@@ -1,0 +1,199 @@
+"""
+VFSManager: Singleton management and caching of fsspec filesystems.
+"""
+
+from __future__ import annotations
+
+import os
+import threading
+import urllib.parse
+from typing import Any, Dict, Optional, Tuple, TYPE_CHECKING
+
+import fsspec
+from fsspec.implementations.local import LocalFileSystem
+
+if TYPE_CHECKING:
+    from fsspec.spec import AbstractFileSystem
+
+# Default ports for network protocols
+DEFAULT_PORTS: Dict[str, int] = {
+    "sftp": 22,
+    "ftp": 21,
+    "smb": 445,
+    "webdav": 80,
+    "webdavs": 443,
+    "http": 80,
+    "https": 443,
+}
+
+
+class VFSManager:
+    """
+    Singleton manager for creating, caching, and retrieving fsspec AbstractFileSystem instances.
+    """
+
+    _instance: Optional["VFSManager"] = None
+    _instance_lock: threading.Lock = threading.Lock()
+
+    def __init__(self) -> None:
+        self._fs_cache: Dict[str, AbstractFileSystem] = {}
+        self._cache_lock: threading.Lock = threading.Lock()
+        self._local_fs: LocalFileSystem = LocalFileSystem()
+
+    @classmethod
+    def get_instance(cls) -> "VFSManager":
+        """
+        Get or create the singleton instance of VFSManager.
+        """
+        if cls._instance is None:
+            with cls._instance_lock:
+                if cls._instance is None:
+                    cls._instance = cls()
+        return cls._instance
+
+    @classmethod
+    def reset_instance(cls) -> None:
+        """
+        Reset the singleton instance (mainly for test teardown).
+        """
+        with cls._instance_lock:
+            if cls._instance is not None:
+                cls._instance.clear_cache()
+                cls._instance = None
+
+    def parse_url(self, path_or_url: str) -> Dict[str, Any]:
+        """
+        Parse a local path, file:// URL, vfs:// network URI, or zip:// URI.
+        Returns a dict containing scheme, user, password, host, port, clean_path, cache_key, and fs_kwargs.
+        """
+        url = path_or_url.strip()
+
+        # Handle vfs:// prefix
+        if url.startswith("vfs://"):
+            url = url[6:]
+
+        # Handle file:// or local path
+        if url.startswith("file://"):
+            parsed = urllib.parse.urlparse(url)
+            clean_path = parsed.path
+            return {
+                "scheme": "file",
+                "user": "",
+                "password": "",
+                "host": "",
+                "port": None,
+                "clean_path": clean_path,
+                "cache_key": "file://",
+                "fs_kwargs": {},
+            }
+
+        # Handle zip:// URI
+        if url.startswith("zip://"):
+            rest = url[6:]
+            if "!" in rest:
+                archive_path, inner_path = rest.split("!", 1)
+                if not inner_path.startswith("/"):
+                    inner_path = "/" + inner_path
+            else:
+                archive_path = rest
+                inner_path = "/"
+            
+            return {
+                "scheme": "zip",
+                "user": "",
+                "password": "",
+                "host": "",
+                "port": None,
+                "archive_path": archive_path,
+                "clean_path": inner_path,
+                "cache_key": f"zip://{archive_path}",
+                "fs_kwargs": {"fo": archive_path},
+            }
+
+        # Check if URL contains network scheme (e.g. sftp://, ftp://, smb://, webdav://)
+        if "://" in url:
+            parsed = urllib.parse.urlparse(url)
+            scheme = parsed.scheme.lower()
+            user = parsed.username or ""
+            password = parsed.password or ""
+            host = parsed.hostname or ""
+            port = parsed.port or DEFAULT_PORTS.get(scheme)
+            clean_path = parsed.path or "/"
+
+            # Construct cache key: {scheme}://{user}@{host}:{port} or {scheme}://{host}:{port}
+            if user:
+                cache_key = f"{scheme}://{user}@{host}:{port}"
+            else:
+                cache_key = f"{scheme}://{host}:{port}"
+
+            fs_kwargs: Dict[str, Any] = {}
+            if host:
+                fs_kwargs["host"] = host
+            if port is not None:
+                fs_kwargs["port"] = port
+            if user:
+                fs_kwargs["username"] = user
+            if password:
+                fs_kwargs["password"] = password
+
+            return {
+                "scheme": scheme,
+                "user": user,
+                "password": password,
+                "host": host,
+                "port": port,
+                "clean_path": clean_path,
+                "cache_key": cache_key,
+                "fs_kwargs": fs_kwargs,
+            }
+
+        # Default fallback: Local filesystem path
+        clean_path = os.path.abspath(url)
+        return {
+            "scheme": "file",
+            "user": "",
+            "password": "",
+            "host": "",
+            "port": None,
+            "clean_path": clean_path,
+            "cache_key": "file://",
+            "fs_kwargs": {},
+        }
+
+    def get_fs(self, path_or_url: str, **kwargs: Any) -> Tuple[AbstractFileSystem, str]:
+        """
+        Get the appropriate fsspec AbstractFileSystem instance and clean path for the given path or URL.
+        Caches network and archive filesystem instances.
+        """
+        parsed = self.parse_url(path_or_url)
+        scheme = parsed["scheme"]
+        clean_path = parsed["clean_path"]
+
+        if scheme == "file":
+            return self._local_fs, clean_path
+
+        cache_key = parsed["cache_key"]
+        with self._cache_lock:
+            if cache_key in self._fs_cache:
+                return self._fs_cache[cache_key], clean_path
+
+            fs_kwargs = dict(parsed["fs_kwargs"])
+            fs_kwargs.update(kwargs)
+
+            # Create fsspec filesystem instance
+            fs = fsspec.filesystem(scheme, **fs_kwargs)
+            self._fs_cache[cache_key] = fs
+            return fs, clean_path
+
+    def clear_cache(self) -> None:
+        """
+        Close and clear all cached filesystem connections.
+        """
+        with self._cache_lock:
+            for fs in self._fs_cache.values():
+                if hasattr(fs, "close"):
+                    try:
+                        fs.close()
+                    except Exception:
+                        pass
+            self._fs_cache.clear()

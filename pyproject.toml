@@ -11,6 +11,10 @@ dependencies = [
     "xattr>=0.10.0; sys_platform == 'darwin'",
     "pyzipper>=0.3.6",
     "py7zr>=0.20.0",
+    "fsspec>=2024.2.0",
+    "paramiko>=3.4.0",
+    "smbprotocol>=1.13.0",
+    "webdav4>=0.9.8",
 ]
 
 [tool.setuptools.packages.find]

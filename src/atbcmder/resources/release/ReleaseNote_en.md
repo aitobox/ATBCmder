@@ -1,7 +1,14 @@
-CurrentVersion: 1.3.5
+CurrentVersion: 1.3.6
 
 Release Note:
 ===========
+
+## 1.3.6 (2026-08-04)
+
+- Network VFS Enhancements: add UTF-8/GBK auto-detection, dynamic makefile encoding update, fallback handling, and socket reset for FTP; resolve timeout & reply desync
+- WebDAV & SMB Fixes: fix WebDAV/SMB root path stripping, last_error propagation, connection reliability, VFS icons & tab title displays
+- Thumbnail Navigation: implement smooth 2D grid arrow navigation for Thumbnail View
+- i18n & Code Quality: fix corrupted Close Tab translations in zh_CN/zh_TW catalogs and complete codebase optimization audit
 
 ## 1.3.5 (2026-08-03)
 

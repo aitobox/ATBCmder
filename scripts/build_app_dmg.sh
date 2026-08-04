@@ -13,7 +13,7 @@ NOTARY_PROFILE="ATBCmder-Build-IMG-profile"
 # ==========================================
 APP_NAME="ATBCmder"
 BUNDLE_ID="com.aitobox.atbcmder"
-APP_VERSION="1.3.5"
+APP_VERSION="1.3.6"
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
 TEAM_ID="WC7C59Q92T"

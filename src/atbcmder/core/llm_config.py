@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-from .config import Config, _deep_copy, _deep_merge, coerce_types, config_directory, xml_to_dict
+from .config import Config, _deep_copy, _deep_merge, coerce_types, config_directory, get_current_version, xml_to_dict
 
 DEFAULT_LLM_CONFIG: dict[str, Any] = {
     "ai_enabled": True,
@@ -97,7 +97,7 @@ class LlmConfig:
     def save(self) -> None:
         path = self._get_file_path()
         path.parent.mkdir(parents=True, exist_ok=True)
-        Config.write_xml(path, self._data, with_meta=False)
+        Config.write_xml(path, self._data, with_meta=False, app_version=get_current_version())
 
     def get(self, *args: Any, default: Any = None) -> Any:
         if not args:

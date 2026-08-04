@@ -48,6 +48,7 @@ def test_llm_config_get_set(tmp_path, monkeypatch):
 
 
 def test_llm_config_save_load(tmp_path, monkeypatch):
+    import xml.etree.ElementTree as ET
     monkeypatch.setattr("atbcmder.core.llm_config.config_directory", lambda: tmp_path)
     LlmConfig._reset_instance()
     cfg = LlmConfig()
@@ -58,6 +59,10 @@ def test_llm_config_save_load(tmp_path, monkeypatch):
 
     target_xml = tmp_path / "atbllm.xml"
     assert target_xml.exists()
+
+    tree = ET.parse(target_xml)
+    root = tree.getroot()
+    assert "app_version" in root.attrib
 
     LlmConfig._reset_instance()
     cfg_loaded = LlmConfig()

@@ -1,30 +1,38 @@
-# Task 1 Report: Platform Abstraction Layer (Interfaces and Stub)
+# Task 1 Implementation Report: Create `default_llm.xml` Resource & `LlmConfig` Singleton
 
-## Summary of Work
-Implemented Task 1 of the Finder Drag & Drop feature plan. Created the platform abstraction layer foundation (`FinderBridge` protocol and `StubFinder` implementation) along with comprehensive unit tests without requiring a Qt event loop.
+## Summary
 
-## Files Created
-- `src/atbcmder/platform/finder_bridge.py`: Defines `@runtime_checkable` `FinderBridge(Protocol)` interface.
-- `src/atbcmder/platform/stub_finder.py`: Implements `StubFinder` plain class adhering to `FinderBridge` protocol.
-- `tests/test_stub_finder.py`: Unit tests mocking `QApplication.clipboard()` to verify pure logic without initializing `QApplication`.
+Task 1 of extracting LLM configuration out of `atbcmder.xml` into an independent `atbllm.xml` file has been completed successfully following Test-Driven Development (TDD).
 
-## Key Implementation Details
-1. `FinderBridge`: Defined as a `typing.Protocol` with `@runtime_checkable` decorator to allow type checking and runtime validation.
-2. `StubFinder`: Plain Python class (NOT a QObject) implementing all four methods:
-   - `read_clipboard_files()`: Safely handles null clipboard / mimeData, parses `QUrl`s and extracts local files as `(path, False)`.
-   - `write_clipboard_files()`: Instantiates a **fresh** `QMimeData` object (avoiding null reference issues), filters existing local file paths using `os.path.exists()`, sets `QUrl.fromLocalFile()`, and passes it to `clipboard().setMimeData()`.
-   - `get_file_icon_pixmap()`: Returns `None` as fallback.
-   - `register_services()`: No-op stub.
+## Deliverables Created
 
-## Test Results
-- Unit test suite `tests/test_stub_finder.py`: 7/7 passed.
-- Full pytest suite `PYTHONPATH=src pytest tests/ -v`: 465 passed, 1 pre-existing failure (`test_tab_panel_focus_navigation`).
+1. **Default LLM Resource Template**: [`src/atbcmder/resources/default_llm.xml`](file:///Users/brainzhang/.gemini/antigravity/worktrees/ATBCmder/extract_llm_config_file/src/atbcmder/resources/default_llm.xml)
+   - Defines the baseline default XML schema containing all AI provider configuration keys (gemini, openai, deepseek, github, groq, openrouter, custom) and global AI flags (`ai_enabled`, `provider`, `ai_timeout_seconds`).
 
-## Self-Review
-- Checked `StubFinder` inherits from `FinderBridge` / implements all protocol methods cleanly.
-- Verified `write_clipboard_files` instantiates a new `QMimeData` instance.
-- Verified unit tests do not spawn a `QApplication` event loop and mock Qt clipboard calls appropriately.
-- Verified git status is clean and changes committed cleanly.
+2. **LlmConfig Singleton**: [`src/atbcmder/core/llm_config.py`](file:///Users/brainzhang/.gemini/antigravity/worktrees/ATBCmder/extract_llm_config_file/src/atbcmder/core/llm_config.py)
+   - Encapsulates configuration stored in `<config_dir>/atbllm.xml`.
+   - Features singleton instance management via `__new__` and test reset via `_reset_instance()`.
+   - Supports transparent default fallback loading from `default_llm.xml` resource if user's `atbllm.xml` is missing.
+   - Provides key-path retrieval (`get`), setting (`set`), file persistence (`save`), re-loading (`load`), and dictionary merging (`update`).
+   - Maintains backwards-compatible key resolution for legacy calls passing `"llm"` or `"semantic_filter"` prefixes.
 
-## Commits
-- `4535dbf`: feat: add FinderBridge protocol and stub implementation
+3. **Unit Tests**: [`tests/test_llm_config.py`](file:///Users/brainzhang/.gemini/antigravity/worktrees/ATBCmder/extract_llm_config_file/tests/test_llm_config.py)
+   - `test_llm_config_defaults`: Verifies default initialization values.
+   - `test_llm_config_singleton`: Verifies singleton pattern behavior and `_reset_instance()`.
+   - `test_llm_config_get_set`: Verifies getter and setter methods including legacy prefix stripping and default fallbacks.
+   - `test_llm_config_save_load`: Verifies saving to and reloading from `atbllm.xml`.
+   - `test_llm_config_update`: Verifies dictionary merging via `update()`.
+
+## Verification Results
+
+- **TDD Red Phase**: Executed `pytest tests/test_llm_config.py -v` before implementation, confirmed collection error `ModuleNotFoundError: No module named 'atbcmder.core.llm_config'`.
+- **TDD Green Phase**: Executed `pytest tests/test_llm_config.py -v` after implementation, all 5 tests passed cleanly in 0.03s.
+- **Git Commit**: Committed with commit hash `8f0097b` (`feat(llm): create default_llm.xml resource and LlmConfig singleton (Task 1)`).
+
+## Self-Review Checklist
+
+- [x] Type hints on all functions and class methods.
+- [x] No bare `except:` clauses; appropriate error handling and logging.
+- [x] Standard module-level docstring and clean imports structure.
+- [x] Full test coverage for LlmConfig operations.
+- [x] Git commit created.

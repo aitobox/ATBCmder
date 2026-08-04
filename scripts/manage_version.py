@@ -133,6 +133,12 @@ class VersionManager:
                 r'<CONFIG\s+app_version="([^"]+)">',
                 '<CONFIG app_version="{version}">',
             ),
+            VersionTarget(
+                self.root_dir / "src/atbcmder/resources/default_llm.xml",
+                "default_llm.xml app_version",
+                r'<CONFIG\s+app_version="([^"]+)">',
+                '<CONFIG app_version="{version}">',
+            ),
         ]
 
     def read_version(self, target: VersionTarget) -> Optional[str]:

@@ -96,4 +96,17 @@ def test_git_commit_notes(tmp_path):
     # When not a git repo or no tags, returns string or empty string gracefully
     assert isinstance(notes, str)
 
+def test_version_manager_includes_default_llm():
+    vm = VersionManager()
+    descriptions = [t.description for t in vm.targets]
+    assert "default_llm.xml app_version" in descriptions
+
+def test_version_manager_status():
+    vm = VersionManager()
+    status = vm.get_status()
+    llm_target = next((s for s in status if s["description"] == "default_llm.xml app_version"), None)
+    assert llm_target is not None
+    assert llm_target["exists"] is True
+
+
 

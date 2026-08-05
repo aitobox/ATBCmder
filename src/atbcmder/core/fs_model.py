@@ -202,6 +202,8 @@ class FileEntry:
         return stat.filemode(self.mode) if self.mode else "----------"
 
 
+_active_isdir_checkers: set['IsDirChecker'] = set()
+
 class IsDirChecker(QThread):
     """
     Background worker that checks if a path is a directory
@@ -478,7 +480,7 @@ class DirectoryLoader(QThread):
         scheme = url_obj.scheme if url_obj else ""
 
         if scheme and get_driver(scheme) is None:
-            self.error.emit(f"DirectoryLoader: no driver registered for scheme '{scheme}'", vfs_uri)
+            self.error.emit(tr("DirectoryLoader: no driver registered for scheme '%s'") % scheme, vfs_uri)
             return []
 
         driver = VFSSessionCache.get_or_connect(vfs_uri)
@@ -495,11 +497,11 @@ class DirectoryLoader(QThread):
         try:
             remote_entries = driver.listdir(remote_path)
             if not remote_entries and getattr(driver, "last_error", None):
-                self.error.emit(f"Could not load directory: {driver.last_error}", vfs_uri)
+                self.error.emit(tr("Could not load directory: %s") % driver.last_error, vfs_uri)
                 return []
         except Exception as exc:
             logger.error("DirectoryLoader: listdir(%r) failed: %s", remote_path, exc)
-            self.error.emit(f"Could not load directory: {exc}", vfs_uri)
+            self.error.emit(tr("Could not load directory: %s") % str(exc), vfs_uri)
             return []
 
         entries: list[FileEntry] = []
@@ -551,7 +553,7 @@ class DirectoryLoader(QThread):
                 break
 
         if not archive_path:
-            self.error.emit(f"Invalid VFS path: {self._path}", self._path)
+            self.error.emit(tr("Invalid VFS path: %s") % self._path, self._path)
             return
 
         try:
@@ -596,6 +598,12 @@ class DirectoryLoader(QThread):
             self.error.emit(str(e), self._path)
 
 
+def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, token: int) -> None:
+    try:
+        model_ref._on_isdir_result(path, is_dir, push_history, token)
+    except RuntimeError:
+        pass
+
 class FileSystemModel(QAbstractTableModel):
     path_changed = Signal(str)
     status_changed = Signal(str)
@@ -637,6 +645,8 @@ class FileSystemModel(QAbstractTableModel):
         self._internal_is_loading_flag = False        # incremented on every new load
         self._loading = False
         self._flat_view = False
+        self._isdir_checkers: list[IsDirChecker] = []
+        self._orphaned_loaders: list[DirectoryLoader] = []
         self._pending_entries: list[FileEntry] = []
         self._flat_capped = False
         self._flat_soft_cap: int = 0
@@ -666,13 +676,12 @@ class FileSystemModel(QAbstractTableModel):
         self._refresh_timer.setInterval(400)   # ms
         self._refresh_timer.timeout.connect(self._do_refresh)
         
-        self._orphaned_loaders: list[DirectoryLoader] = []
-        
         self._app_is_active = True
         self._attr_poll_timer = QTimer(self)
         self._attr_poll_timer.timeout.connect(self._poll_attributes)
         self._last_attr_snapshot: dict[str, tuple[int, int]] = {}
-        self._isdir_checkers: list[IsDirChecker] = []
+        # We don't store them in self._isdir_checkers anymore to avoid parenting them to the model,
+        # but we track them globally or rely on their finished signal.
         self._nav_token: int = 0
         self.apply_auto_refresh_config()
 
@@ -841,21 +850,11 @@ class FileSystemModel(QAbstractTableModel):
                     pass
         self._orphaned_loaders.clear()
 
-        for checker in list(self._isdir_checkers):
+        for checker in self._isdir_checkers:
             try:
-                checker.result_ready.disconnect()
+                checker.blockSignals(True)
             except (TypeError, RuntimeError):
                 pass
-            try:
-                checker.finished.disconnect()
-                checker.deleteLater()
-            except (TypeError, RuntimeError):
-                pass
-            if is_thread_running(checker):
-                try:
-                    checker.wait()
-                except (TypeError, RuntimeError):
-                    pass
         self._isdir_checkers.clear()
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
@@ -1062,24 +1061,29 @@ class FileSystemModel(QAbstractTableModel):
         if is_vfs:
             self._on_isdir_result(path, True, push_history, token)
         else:
-            checker = IsDirChecker(path, self)
-            self._isdir_checkers.append(checker)
+            checker = IsDirChecker(path)
             checker.result_ready.connect(
-                lambda p, is_d, ph=push_history, t=token: self._on_isdir_result(p, is_d, ph, t)
+                lambda p, is_d, ph=push_history, t=token, m=self: _safe_isdir_result(m, p, is_d, ph, t)
             )
-            def _on_finished(c: IsDirChecker = checker) -> None:
-                if c in self._isdir_checkers:
-                    self._isdir_checkers.remove(c)
-                c.deleteLater()
-            checker.finished.connect(_on_finished)
+            checker.finished.connect(
+                lambda ch=checker: self._remove_isdir_checker(ch)
+            )
+            self._isdir_checkers.append(checker)
             checker.start()
+
+    def _remove_isdir_checker(self, checker) -> None:
+        try:
+            self._isdir_checkers.remove(checker)
+        except ValueError:
+            pass
+        checker.deleteLater()
 
     def _on_isdir_result(self, path: str, is_dir: bool, push_history: bool, token: int) -> None:
         if token != self._nav_token:
             return
         if not is_dir:
             self._is_loading_flag = False
-            self.load_error.emit(f"Not a directory: {path}")
+            self.load_error.emit(tr("Not a directory: %s") % path)
             return
 
         # Auto-exit flat view when navigating to a different directory.

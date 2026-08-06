@@ -151,6 +151,11 @@ class VfsTableModel(QAbstractTableModel):
         self._start_fetch(path)
 
     def refresh(self) -> None:
+        if self._fs:
+            try:
+                self._fs.invalidate_cache(self._current_path)
+            except Exception:
+                pass
         self._start_fetch(self._current_path)
 
     def _start_fetch(self, path: str) -> None:

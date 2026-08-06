@@ -176,7 +176,9 @@ class _EditPanel(QWidget):
         self.host_edit.setText(conn.host)
         self.port_edit.setText(str(conn.port) if conn.port else "")
         self.user_edit.setText(conn.user)
-        self.pass_edit.setText(conn.password)
+        # Fetch password lazily from keyring (avoids prompt until actually edited/viewed)
+        actual_password = self._cm.get_password(conn.label) if self._cm else conn.password
+        self.pass_edit.setText(actual_password)
         self.path_edit.setText(conn.remote_path or "/")
         self.remember_cb.setChecked(conn.save_password)
         self.setEnabled(True)

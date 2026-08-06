@@ -312,8 +312,9 @@ def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> st
         cm = ConnectionManager()
         for conn in cm.list_connections():
             if conn.scheme == scheme and (not host or conn.host == host) and (not user or conn.user == user):
-                if conn.password:
-                    return conn.password
+                pwd = cm.get_password(conn.label)
+                if pwd:
+                    return pwd
     except Exception:
         pass
     return ""

@@ -80,13 +80,6 @@ class ConnectionManager:
                     k: v for k, v in item.items()
                     if k in ConnectionConfig.__dataclass_fields__
                 })
-                if conn.save_password and HAS_KEYRING:
-                    try:
-                        pwd = keyring.get_password(KEYRING_SERVICE, conn.label)
-                        if pwd:
-                            conn.password = pwd
-                    except Exception as e:
-                        logger.error(f"Failed to load password for {conn.label} from keyring: {e}")
                 self._connections.append(conn)
 
     def save(self) -> None:
@@ -144,25 +137,72 @@ class ConnectionManager:
                 return True
         return False
 
-    def _save_password(self, conn: ConnectionConfig) -> None:
+    def _load_all_passwords(self) -> dict:
+        if not HAS_KEYRING:
+            return {}
+        try:
+            pwd_json = keyring.get_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
+            if pwd_json:
+                return json.loads(pwd_json)
+        except Exception as e:
+            logger.error(f"Failed to load VFS passwords from keyring: {e}")
+        return {}
+
+    def _save_all_passwords(self, pwds: dict) -> None:
         if not HAS_KEYRING:
             return
         try:
-            if conn.save_password and conn.password:
-                keyring.set_password(KEYRING_SERVICE, conn.label, conn.password)
+            if not pwds:
+                keyring.delete_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
             else:
-                self._delete_password(conn.label)
+                keyring.set_password(KEYRING_SERVICE, "VFS_Passwords_JSON", json.dumps(pwds))
         except Exception as e:
-            logger.error(f"Failed to save password for {conn.label} to keyring: {e}")
+            logger.error(f"Failed to save VFS passwords to keyring: {e}")
+
+    def get_password(self, label: str) -> str:
+        """Fetch password for a given connection label lazily."""
+        conn = self.get_connection(label)
+        if not conn or not conn.save_password:
+            return ""
+        
+        pwds = self._load_all_passwords()
+        # Fallback to old individual keyring item if missing in JSON
+        if label not in pwds and HAS_KEYRING:
+            try:
+                old_pwd = keyring.get_password(KEYRING_SERVICE, label)
+                if old_pwd:
+                    pwds[label] = old_pwd
+                    self._save_all_passwords(pwds)
+                    # Optionally delete old keyring item, but maybe it's fine to leave it.
+                    keyring.delete_password(KEYRING_SERVICE, label)
+            except Exception:
+                pass
+                
+        return pwds.get(label, "")
+
+    def _save_password(self, conn: ConnectionConfig) -> None:
+        if not HAS_KEYRING:
+            return
+        pwds = self._load_all_passwords()
+        if conn.save_password and conn.password:
+            pwds[conn.label] = conn.password
+        else:
+            pwds.pop(conn.label, None)
+        self._save_all_passwords(pwds)
 
     def _delete_password(self, label: str) -> None:
         if not HAS_KEYRING:
             return
+        pwds = self._load_all_passwords()
+        if label in pwds:
+            del pwds[label]
+            self._save_all_passwords(pwds)
+        # Also clean up legacy individual keychain item
         try:
             if keyring.get_password(KEYRING_SERVICE, label):
                 keyring.delete_password(KEYRING_SERVICE, label)
-        except Exception as e:
-            logger.error(f"Failed to delete password for {label} from keyring: {e}")
+        except Exception:
+            pass
 
     # --- query ---------------------------------------------------------------
 

@@ -427,7 +427,15 @@ class DirectoryLoader(QThread):
         try:
             vm = VFSManager.get_instance()
             fs, clean_path = vm.get_fs(vfs_uri)
-            raw_details = fs.ls(clean_path, detail=True)
+            try:
+                raw_details = fs.ls(clean_path, detail=True)
+            except Exception as inner_ex:
+                # Connection might be stale/dropped. Clear from cache and retry once.
+                logger.debug("fs.ls failed on %s: %s. Retrying...", vfs_uri, inner_ex)
+                vm.remove_from_cache(vfs_uri)
+                fs, clean_path = vm.get_fs(vfs_uri)
+                raw_details = fs.ls(clean_path, detail=True)
+                
             if isinstance(raw_details, dict):
                 details = list(raw_details.values())
             elif isinstance(raw_details, list):

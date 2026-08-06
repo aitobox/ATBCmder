@@ -227,6 +227,24 @@ class VFSManager:
                         pass
             self._fs_cache.clear()
 
+    def remove_from_cache(self, path_or_url: str) -> None:
+        """
+        Remove a specific connection from the cache (e.g., if it has become stale/broken).
+        """
+        parsed = self.parse_url(path_or_url)
+        cache_key = parsed["cache_key"]
+        if cache_key == "file://":
+            return
+            
+        with self._cache_lock:
+            fs = self._fs_cache.pop(cache_key, None)
+            if fs and hasattr(fs, "close"):
+                try:
+                    fs.close()
+                except Exception:
+                    pass
+
+
 
 def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:
     """

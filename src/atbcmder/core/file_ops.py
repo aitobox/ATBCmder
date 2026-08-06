@@ -1132,10 +1132,20 @@ class VFSDeleteWorker(QThread):
                     try:
                         info = fs.info(clean_path)
                         is_dir = info.get("type") == "directory"
-                    except Exception:
-                        pass
+                    except Exception as inner_ex:
+                        # Attempt to retry connection if dropped
+                        vm.remove_from_cache(path)
+                        fs, clean_path = vm.get_fs(path)
+                        info = fs.info(clean_path)
+                        is_dir = info.get("type") == "directory"
                         
-                    fs.rm(clean_path, recursive=True)
+                    try:
+                        fs.rm(clean_path, recursive=True)
+                    except Exception as inner_ex:
+                        # Attempt to retry connection if dropped during rm
+                        vm.remove_from_cache(path)
+                        fs, clean_path = vm.get_fs(path)
+                        fs.rm(clean_path, recursive=True)
                     
                     if is_dir:
                         log_operation(

@@ -66,8 +66,10 @@ fi
 # ==========================================
 echo "🚀 [1/5] Building $APP_NAME using Nuitka..."
 
-if [ ! -f "$ICON_PATH" ]; then
-    echo "Icon not found! Generating icon first..."
+# Ensure icon exists and is up to date
+LOGO_PATH="resource/images/logo2.png"
+if [ ! -f "$ICON_PATH" ] || [ "$LOGO_PATH" -nt "$ICON_PATH" ]; then
+    echo "Icon not found or outdated! Generating icon first..."
     ./scripts/build_icons.sh
 fi
 

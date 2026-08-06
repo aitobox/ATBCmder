@@ -134,8 +134,10 @@ build_single_arch() {
     rm -rf "$ARCH_OUTPUT_DIR"
     mkdir -p "$ARCH_OUTPUT_DIR"
 
-    if [ ! -f "$ICON_PATH" ]; then
-        echo "Icon not found! Generating icon first..."
+    # Ensure icon exists and is up to date
+    local LOGO_PATH="resource/images/logo2.png"
+    if [ ! -f "$ICON_PATH" ] || [ "$LOGO_PATH" -nt "$ICON_PATH" ]; then
+        echo "Icon not found or outdated! Generating icon first..."
         ./scripts/build_icons.sh
     fi
 

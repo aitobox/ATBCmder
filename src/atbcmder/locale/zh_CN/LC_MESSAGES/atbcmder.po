@@ -2969,7 +2969,7 @@ msgid "Minimize Window"
 msgstr "最小化窗口"
 
 msgid "Minimize to system tray"
-msgstr ""
+msgstr "最小化到托盘"
 
 msgid "Minimize window"
 msgstr "最小化 窗口"
@@ -4519,7 +4519,7 @@ msgid "Show Horizontal Tabs"
 msgstr "显示水平标签"
 
 msgid "Show Main Window"
-msgstr ""
+msgstr "打开主界面"
 
 msgid "Show Menu Bar"
 msgstr "显示菜单栏"

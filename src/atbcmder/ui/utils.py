@@ -60,14 +60,7 @@ def get_app_icon() -> QIcon:
 
 def get_tray_icon() -> QIcon:
     """Return the tray icon using AppIcon.icns."""
-    import sys
     root_p = Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
     if root_p.exists():
-        icon = QIcon(str(root_p))
-    else:
-        icon = get_app_icon()
-        
-    if sys.platform == "darwin":
-        icon.setIsMask(True)
-        
-    return icon
+        return QIcon(str(root_p))
+    return get_app_icon()

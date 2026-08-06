@@ -132,7 +132,20 @@ class StreamCopyWorker(QThread):
                 except Exception:
                     pass
 
-        if not dst_fs.exists(target_path):
+        def _safe_exists(fs: AbstractFileSystem, path: str) -> bool:
+            if fs.exists(path):
+                return True
+            try:
+                parent = fs._parent(path)
+                target_norm = path.strip("/")
+                for entry in fs.ls(parent, detail=False):
+                    if entry.strip("/") == target_norm:
+                        return True
+            except Exception:
+                pass
+            return False
+
+        if not _safe_exists(dst_fs, target_path):
             return True, target_path
 
         if self._always_skip:

@@ -5,8 +5,9 @@ Supports chunked reading/writing for large files across local and network VFS im
 
 from __future__ import annotations
 
-import os
-from typing import Callable, Optional, TYPE_CHECKING
+import posixpath
+import time
+from typing import Any, Callable, Optional, TYPE_CHECKING
 
 from PySide6.QtCore import QObject, QThread, Signal, QMutex, QWaitCondition
 
@@ -29,7 +30,7 @@ def stream_copy_file(
     """
     Copy a single file from src_fs at src_path to dst_fs at dst_path in streaming chunks.
     """
-    dst_dir = os.path.dirname(dst_path)
+    dst_dir = posixpath.dirname(dst_path)
     if dst_dir and not dst_fs.exists(dst_dir):
         dst_fs.makedirs(dst_dir, exist_ok=True)
 
@@ -105,9 +106,9 @@ class StreamCopyWorker(QThread):
         self._mutex.unlock()
 
     def _auto_rename_vfs_path(self, dst_fs: AbstractFileSystem, path: str) -> str:
-        dir_name = os.path.dirname(path)
-        base_name = os.path.basename(path)
-        name, ext = os.path.splitext(base_name)
+        dir_name = posixpath.dirname(path)
+        base_name = posixpath.basename(path)
+        name, ext = posixpath.splitext(base_name)
         counter = 1
         new_path = f"{dir_name.rstrip('/')}/{name} ({counter}){ext}"
         while dst_fs.exists(new_path):
@@ -122,6 +123,15 @@ class StreamCopyWorker(QThread):
         target_path: str,
     ) -> tuple[bool, str]:
         """Check if destination file exists and handle conflict resolution. Returns (should_copy, final_dst_path)."""
+        if hasattr(dst_fs, "invalidate_cache"):
+            try:
+                dst_fs.invalidate_cache(dst_fs._parent(target_path))
+            except Exception:
+                try:
+                    dst_fs.invalidate_cache()
+                except Exception:
+                    pass
+
         if not dst_fs.exists(target_path):
             return True, target_path
 
@@ -216,11 +226,11 @@ class StreamCopyWorker(QThread):
                     break
 
                 src_fs, clean_src = vm.get_fs(src_url)
-                item_name = os.path.basename(clean_src.rstrip("/"))
+                item_name = posixpath.basename(clean_src.rstrip("/"))
                 if not item_name:
                     item_name = "item"
-
-                target_item_path = os.path.join(clean_dest_dir, item_name.lstrip("/"))
+                # VFS endpoints always use POSIX paths internally
+                target_item_path = posixpath.join(clean_dest_dir, item_name.lstrip("/"))
 
                 if src_fs.isfile(clean_src):
                     should_copy, final_dest_path = self._should_copy_file(clean_src, dst_fs, target_item_path)
@@ -253,22 +263,22 @@ class StreamCopyWorker(QThread):
                         if self._cancelled:
                             break
 
-                        rel_path = os.path.relpath(root, clean_src)
+                        rel_path = posixpath.relpath(root, clean_src)
                         if rel_path == ".":
                             curr_dst_dir = target_base_dir
                         else:
-                            curr_dst_dir = os.path.join(target_base_dir, rel_path.lstrip("/"))
+                            curr_dst_dir = posixpath.join(target_base_dir, rel_path.lstrip("/"))
 
                         for d in dirs:
-                            dst_fs.makedirs(os.path.join(curr_dst_dir, d.lstrip("/")), exist_ok=True)
+                            dst_fs.makedirs(posixpath.join(curr_dst_dir, d.lstrip("/")), exist_ok=True)
 
                         for f in files:
                             if self._cancelled:
                                 break
 
-                            s_file = os.path.join(root, f.lstrip("/"))
-                            d_file = os.path.join(curr_dst_dir, f.lstrip("/"))
-                            display_name = os.path.join(item_name, os.path.relpath(s_file, clean_src))
+                            s_file = posixpath.join(root, f.lstrip("/"))
+                            d_file = posixpath.join(curr_dst_dir, f.lstrip("/"))
+                            display_name = posixpath.join(item_name, posixpath.relpath(s_file, clean_src))
 
                             should_copy, final_d_file = self._should_copy_file(s_file, dst_fs, d_file)
                             if not should_copy or self._cancelled:

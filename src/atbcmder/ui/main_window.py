@@ -554,11 +554,24 @@ class MainWindow(QMainWindow):
         )
 
         # Global hotkey
-        self.hotkey_worker = GlobalHotkeyWorker('<alt>+<cmd>+h', self)
-        self.hotkey_worker.hotkey_triggered.connect(self._on_global_hotkey)
-        self.hotkey_worker.start()
+        self.hotkey_worker = None
+        self._update_global_hotkey_status()
 
         self._check_for_updates_on_startup()
+
+    def _update_global_hotkey_status(self) -> None:
+        """Starts or stops the global hotkey listener based on configuration."""
+        minimize_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
+        if minimize_enabled:
+            if not self.hotkey_worker or not self.hotkey_worker.isRunning():
+                self.hotkey_worker = GlobalHotkeyWorker('<alt>+<cmd>+h', self)
+                self.hotkey_worker.hotkey_triggered.connect(self._on_global_hotkey)
+                self.hotkey_worker.start()
+        else:
+            if self.hotkey_worker and self.hotkey_worker.isRunning():
+                self.hotkey_worker.stop()
+                self.hotkey_worker.wait(500)
+                self.hotkey_worker = None
 
     def _on_global_hotkey(self) -> None:
         """Toggle the visibility of the main window."""
@@ -3352,6 +3365,7 @@ class MainWindow(QMainWindow):
             dlg._switch_to_page(initial_page)
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self._update_tray_visibility()
+            self._update_global_hotkey_status()
             self.left_panel.current_model().refresh()
             self.right_panel.current_model().refresh()
             # Apply column-width mode change immediately on the current views

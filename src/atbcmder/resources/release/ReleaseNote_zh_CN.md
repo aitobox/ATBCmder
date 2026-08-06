@@ -1,7 +1,15 @@
-CurrentVersion: 1.3.6
+CurrentVersion: 1.3.7
 
 Release Note:
 ===========
+
+## 1.3.7 (2026-08-06)
+
+- 网络 VFS 引擎重构：基于 `fsspec` 深度重构网络文件系统（FTP/WebDAV/SMB），实现异步目录加载 `VfsTableModel`、流式传输 `StreamCopyWorker`、远程新建/重命名/删除/覆盖冲突提示，以及 F3/F4 远程预览与编辑
+- 系统托盘与全局热键：支持最小化到系统托盘、全局快捷键 (`Option+Cmd+H`) 切换托盘、macOS Dock 图标动态显隐与原生模板图标适配
+- LLM 配置与 AI 语义过滤：新增 `default_llm.xml` 配置单例与结构控制，集成 AI 语义过滤器及选项设置页面
+- 快捷键与导航增强：常用列表弹窗及文件面板全面支持 PageUp / PageDown / Home / End / Fn 导航快捷键
+- 国际化 i18n 补充：全面封装 VFS 错误提示、快速查看面板与托盘菜单的多语言翻译与 Catalog 编译
 
 ## 1.3.6 (2026-08-04)
 

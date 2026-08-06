@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atbcmder"
-version = "1.3.6"
+version = "1.3.7"
 description = "A modern, keyboard-native dual-panel file manager"
 dependencies = [
     "PySide6>=6.6.0",

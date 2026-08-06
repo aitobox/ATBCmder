@@ -1,7 +1,15 @@
-CurrentVersion: 1.3.6
+CurrentVersion: 1.3.7
 
 Release Note:
 ===========
+
+## 1.3.7 (2026-08-06)
+
+- Network VFS Architecture: overhaul network file systems (FTP/WebDAV/SMB) using `fsspec`, implementing async `VfsTableModel`, streaming `StreamCopyWorker`, remote file operations (mkdir/rename/delete/overwrites), and F3/F4 remote viewing/editing
+- System Tray & Hotkeys: support minimize to system tray, global shortcut (`Option+Cmd+H`), macOS Dock icon toggle, and native template icon integration
+- LLM Configuration: introduce `default_llm.xml` resource and singleton for AI semantic filtering and options UI
+- Navigation Enhancements: support PageUp / PageDown / Home / End / Fn navigation shortcuts across file panels and hotlist popups
+- Internationalization: wrap all VFS error messages, Quick View panel labels, and tray menu strings with i18n translation catalogs
 
 ## 1.3.6 (2026-08-04)
 

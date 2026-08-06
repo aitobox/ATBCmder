@@ -1107,35 +1107,6 @@ class VFSDeleteWorker(QThread):
     def cancel(self) -> None:
         self._cancelled = True
 
-    def _recursive_delete(self, driver: Any, path: str) -> None:
-        if self._cancelled:
-            return
-        stat = driver.stat(path)
-        if not stat:
-            return
-
-        if stat.is_dir:
-            children = driver.listdir(path)
-            for child in children:
-                if child.name in ('.', '..'):
-                    continue
-                child_path = f"{path.rstrip('/')}/{child.name}"
-                self._recursive_delete(driver, child_path)
-            if not self._cancelled:
-                driver.rmdir(path)
-                log_operation(
-                    f"Remove remote directory {path}",
-                    [LogCategory.DELETE, LogCategory.DIRECTORY_OPERATIONS],
-                    LogStatus.SUCCESS,
-                )
-        else:
-            driver.remove(path)
-            log_operation(
-                f"Delete remote file {path}",
-                [LogCategory.DELETE],
-                LogStatus.SUCCESS,
-            )
-
     def run(self) -> None:
         try:
             total = len(self._paths)
@@ -1151,28 +1122,33 @@ class VFSDeleteWorker(QThread):
                 name = os.path.basename(path.rstrip('/'))
                 self.progress.emit(name, i, total)
 
-                # First attempt deletion via active VFSSessionCache driver
-                deleted_via_driver = False
-                try:
-                    url_obj = parse_vfs_url(path)
-                    if url_obj:
-                        driver = VFSSessionCache.get_or_connect(path)
-                        if driver:
-                            self._recursive_delete(driver, url_obj.path)
-                            deleted_via_driver = True
-                except Exception as ex:
-                    logger.debug("VFSSessionCache delete failed, trying VFSManager fallback: %s", ex)
-
-                if deleted_via_driver:
-                    continue
-
-                # Fallback: attempt deletion via VFSManager fsspec
+                # Attempt deletion via VFSManager fsspec
                 try:
                     vm = VFSManager.get_instance()
                     fs, clean_path = vm.get_fs(path)
+                    
+                    # Try to get info to determine if directory (for logging)
+                    is_dir = False
+                    try:
+                        info = fs.info(clean_path)
+                        is_dir = info.get("type") == "directory"
+                    except Exception:
+                        pass
+                        
                     fs.rm(clean_path, recursive=True)
-                    log_operation(f"Delete remote path via fsspec: {path}", [LogCategory.DELETE], LogStatus.SUCCESS)
-                    continue
+                    
+                    if is_dir:
+                        log_operation(
+                            f"Remove remote directory {path}",
+                            [LogCategory.DELETE, LogCategory.DIRECTORY_OPERATIONS],
+                            LogStatus.SUCCESS,
+                        )
+                    else:
+                        log_operation(
+                            f"Delete remote file {path}",
+                            [LogCategory.DELETE],
+                            LogStatus.SUCCESS,
+                        )
                 except Exception as ex:
                     logger.debug("VFSManager delete failed: %s", ex)
                     errors.append(f"Failed to delete {path}: {ex}")

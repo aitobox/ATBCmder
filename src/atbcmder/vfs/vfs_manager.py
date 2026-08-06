@@ -5,6 +5,7 @@ VFSManager: Singleton management and caching of fsspec filesystems.
 from __future__ import annotations
 
 import os
+import posixpath
 import threading
 import urllib.parse
 from typing import Any, Dict, Optional, Tuple, TYPE_CHECKING
@@ -229,8 +230,9 @@ class VFSManager:
 
 def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:
     """
-    Combine a base vfs:// URI and an fsspec relative/absolute item_path into a full vfs:// URI.
+    Combine a base vfs:// URI and an fsspec absolute item_path into a full vfs:// URI.
     Preserves scheme, username, password, host, and port from base_vfs_uri.
+    This replaces the entire path component of base_vfs_uri with item_path.
     """
     if item_path.startswith("vfs://"):
         return item_path
@@ -246,6 +248,27 @@ def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:
         return f"{prefix}/{clean_item}"
 
     return f"vfs://{item_path.lstrip('/')}"
+
+
+def join_vfs_uri(base_vfs_uri: str, name: str) -> str:
+    """
+    Appends a relative name/path to the path portion of a vfs URI.
+    Unlike make_vfs_uri, this preserves the path part of base_vfs_uri.
+    """
+    if not base_vfs_uri.startswith("vfs://"):
+        return os.path.join(base_vfs_uri, name)
+        
+    rest = base_vfs_uri[6:]
+    if "://" not in rest:
+        return f"vfs://{posixpath.join(rest, name)}"
+        
+    scheme, target = rest.split("://", 1)
+    if "/" in target:
+        authority, path = target.split("/", 1)
+        new_path = posixpath.join("/" + path, name).lstrip("/")
+        return f"vfs://{scheme}://{authority}/{new_path}"
+    else:
+        return f"vfs://{scheme}://{target}/{name}"
 
 
 def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> str:

@@ -15,6 +15,7 @@ dependencies = [
     "paramiko>=3.4.0",
     "smbprotocol>=1.13.0",
     "webdav4>=0.9.8",
+    "pynput>=1.8.0",
 ]
 
 [tool.setuptools.packages.find]

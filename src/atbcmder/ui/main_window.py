@@ -143,6 +143,34 @@ class VFSUploadWorker(QThread):
             self.finished_signal.emit(False, self.error_msg)
 
 
+class GlobalHotkeyWorker(QThread):
+    """Background thread to listen for a global hotkey to toggle the main window."""
+    hotkey_triggered = Signal()
+
+    def __init__(self, hotkey_str: str, parent=None):
+        super().__init__(parent)
+        self.hotkey_str = hotkey_str
+        self._listener = None
+
+    def run(self) -> None:
+        try:
+            from pynput import keyboard
+            self._listener = keyboard.GlobalHotKeys({
+                self.hotkey_str: self._on_activate
+            })
+            self._listener.run()
+        except Exception as e:
+            logger.warning(f"Failed to start global hotkey listener: {e}")
+
+    def _on_activate(self) -> None:
+        self.hotkey_triggered.emit()
+
+    def stop(self) -> None:
+        if self._listener:
+            self._listener.stop()
+            self._listener = None
+
+
 class SemanticCommandEdit(QLineEdit):
     escape_pressed = Signal()
     completion_requested = Signal()
@@ -525,7 +553,19 @@ class MainWindow(QMainWindow):
             respect_status_filter=False,
         )
 
+        # Global hotkey
+        self.hotkey_worker = GlobalHotkeyWorker('<alt>+<cmd>+h', self)
+        self.hotkey_worker.hotkey_triggered.connect(self._on_global_hotkey)
+        self.hotkey_worker.start()
+
         self._check_for_updates_on_startup()
+
+    def _on_global_hotkey(self) -> None:
+        """Toggle the visibility of the main window."""
+        if self.isVisible() and not self.isMinimized() and self.isActiveWindow():
+            self._hide_to_tray()
+        else:
+            self.restore_or_activate_window()
 
     def _check_for_updates_on_startup(self) -> None:
         last_version = self._cfg.get("System/LastVersion", "")
@@ -5618,6 +5658,10 @@ originally written in Pascal (Lazarus/FPC).</p>
             QApplication.instance().focusChanged.disconnect(self._on_focus_changed)
         except (TypeError, RuntimeError):
             pass
+
+        if hasattr(self, 'hotkey_worker') and self.hotkey_worker:
+            self.hotkey_worker.stop()
+            self.hotkey_worker.wait(500)
 
         for worker in tuple(self._semantic_workers):
             if worker.isRunning():

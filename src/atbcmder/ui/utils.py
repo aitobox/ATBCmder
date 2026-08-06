@@ -59,9 +59,8 @@ def get_app_icon() -> QIcon:
 
 
 def get_tray_icon() -> QIcon:
-    """Return the tray icon using TrayIcon.png."""
-    icons_dir = Path(__file__).parent.parent / "resources" / "icons"
-    p = icons_dir / "TrayIcon.png"
-    if p.exists():
-        return QIcon(str(p))
+    """Return the tray icon using AppIcon.icns."""
+    root_p = Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
+    if root_p.exists():
+        return QIcon(str(root_p))
     return get_app_icon()

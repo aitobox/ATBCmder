@@ -56,3 +56,12 @@ def get_app_icon() -> QIcon:
     if root_p.exists():
         return QIcon(str(root_p))
     return get_action_icon(None, "cm_restorefromtray")
+
+
+def get_tray_icon() -> QIcon:
+    """Return the tray icon using TrayIcon.png."""
+    icons_dir = Path(__file__).parent.parent / "resources" / "icons"
+    p = icons_dir / "TrayIcon.png"
+    if p.exists():
+        return QIcon(str(p))
+    return get_app_icon()

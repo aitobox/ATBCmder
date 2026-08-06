@@ -62,7 +62,7 @@ from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
 from .semantic_help_dialog import SemanticHelpDialog
 from .middle_toolbar import MiddleToolBarWidget
-from .utils import get_action_icon, get_app_icon
+from .utils import get_action_icon, get_app_icon, get_tray_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, WhatsNewDialog
 from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
@@ -605,7 +605,10 @@ class MainWindow(QMainWindow):
         if not icon.isNull():
             self.setWindowIcon(icon)
 
-        self.tray_icon = QSystemTrayIcon(icon, self)
+        tray_icon = get_tray_icon()
+        if tray_icon.isNull():
+            tray_icon = icon
+        self.tray_icon = QSystemTrayIcon(tray_icon, self)
         self.tray_menu = QMenu(self)
         
         self.action_tray_restore = self.tray_menu.addAction(tr("Show Main Window"))

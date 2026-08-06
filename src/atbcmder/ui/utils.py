@@ -47,7 +47,12 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIc
 
 
 def get_app_icon() -> QIcon:
-    """Return the main application icon using logo2.png."""
+    """Return the main application icon using AppIcon.icns."""
+    root_p = Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
+    if root_p.exists():
+        return QIcon(str(root_p))
+        
+    # Fallbacks
     icons_dir = Path(__file__).parent.parent / "resources" / "icons"
     p = icons_dir / "logo2.png"
     if p.exists():
@@ -67,7 +72,8 @@ def get_tray_icon() -> QIcon:
     else:
         icon = get_app_icon()
         
-    if sys.platform == "darwin":
-        icon.setIsMask(True)
+    # Commented out setIsMask so the custom tray icon design shows with its original colors
+    # if sys.platform == "darwin":
+    #     icon.setIsMask(True)
         
     return icon

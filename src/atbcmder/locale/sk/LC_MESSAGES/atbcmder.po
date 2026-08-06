@@ -13,9 +13,11 @@ msgstr "bajtov"
 msgid " ms"
 msgstr "pani"
 
-#: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d rozdielov"
+
+msgid "%d files, %d folders"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:4687
 msgid "%d items"
@@ -42,6 +44,9 @@ msgstr "%d výsledkov prostredníctvom %s"
 msgid "%s $"
 msgstr "%s $"
 
+msgid "%s %d item(s)"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:4754
 msgid "%s %d matching items"
 msgstr "%s %d zodpovedajúce položky"
@@ -62,7 +67,6 @@ msgstr "Zavrieť kartu"
 msgid "&Contents"
 msgstr "Obsah"
 
-#: src/atbcmder/ui/main_window.py:1293
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Kopírovať všetky karty do protějšího panelu (&C)"
 
@@ -99,7 +103,6 @@ msgstr "&Klávesové skratky"
 msgid "&Load Tabs from File"
 msgstr "Načítať karty zo súboru"
 
-#: src/atbcmder/ui/main_window.py:1211
 msgid "&Manage Connections..."
 msgstr "Správa pripojení (&M)..."
 
@@ -115,9 +118,11 @@ msgstr "Nová karta"
 msgid "&Pack Files..."
 msgstr "Komprimovať súbory..."
 
-#: src/atbcmder/ui/main_window.py:1205
 msgid "&Quick Connect..."
 msgstr "Rýchle pripojenie (&Q)..."
+
+msgid "&Quick View Panel"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1160
 msgid "&Refresh"
@@ -131,7 +136,6 @@ msgstr "Preme&novať kartu"
 msgid "&Save Tabs to File"
 msgstr "&Uložiť karty do súboru"
 
-#: src/atbcmder/ui/main_window.py:1225
 msgid "&Saved Connections"
 msgstr "Uložené pripojenia (&S)"
 
@@ -147,7 +151,6 @@ msgstr "&Zobraziť"
 msgid "&Tabs"
 msgstr "&Karty"
 
-#: src/atbcmder/ui/main_window.py:1113
 msgid "&Thumbnails view"
 msgstr "Zobraziť miniatúry (&T)"
 
@@ -159,17 +162,18 @@ msgstr "Overiť kontrolný súčet..."
 msgid "&Visit ATBCmder Website"
 msgstr "&Navštívte webovú stránku ATBCmder"
 
-#: src/atbcmder/ui/file_panel.py:1017
 msgid "(No history yet)"
 msgstr "(Zatiaľ žiadna história)"
 
-#: src/atbcmder/ui/main_window.py:3876
 msgid "(No saved connections)"
 msgstr "(Žiadne uložené pripojenia)"
 
 #: src/atbcmder/ui/dialogs.py:283
 msgid "(unknown)"
 msgstr "(neznáme)"
+
+msgid "... and %d more errors"
+msgstr ""
 
 #: src/atbcmder/ui/multi_rename.py:300
 msgid "... and %d more errors."
@@ -190,7 +194,6 @@ msgstr "100 MB (disk ZIP)"
 msgid "10s ⏩"
 msgstr "10 s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:142
 msgid "1:1"
 msgstr "1:1"
 
@@ -232,6 +235,17 @@ msgstr "<b>Informácie o zdroji:</b> %s<br><br>"
 #: src/atbcmder/ui/dialogs.py:290
 msgid "<b>Source:</b> %s<br>"
 msgstr "<b>Zdroj:</b> %s<br>"
+
+msgid ""
+"<i>Root directory access is required by the App Sandbox. Full Di"
+"sk Access is a separate macOS permission for protected user data"
+".</i>"
+msgstr ""
+
+msgid ""
+"<i>macOS does not provide an API for granting Full Disk Access. "
+"It must be enabled manually in System Settings.</i>"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:449
 #: src/atbcmder/ui/connection_manager_dialog.py:464
@@ -275,6 +289,12 @@ msgstr "API kľúč:"
 msgid "ATBCmder"
 msgstr "ATBCmder"
 
+msgid ""
+"ATBCmder requires your permission to access the following locati"
+"on:\n\n%s\n\nPlease choose an authorization option below to gran"
+"t access."
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "O"
@@ -291,9 +311,6 @@ msgstr "O ATBCmder"
 msgid "Absolute"
 msgstr "Absolútna"
 
-#: src/atbcmder/ui/permission_onboarding.py:55
-#: src/atbcmder/ui/permission_onboarding.py:63
-#: src/atbcmder/ui/file_panel.py:1239
 msgid "Access Denied"
 msgstr ""
 
@@ -337,12 +354,9 @@ msgstr "Aktivovať kartu podľa indexu 9"
 msgid "Activate panel on tab click"
 msgstr "Aktivujte panel kliknutím na kartu"
 
-#: src/atbcmder/ui/main_window.py:3434
-#: src/atbcmder/ui/main_window.py:3437
 msgid "Active Searches"
 msgstr "Aktívne vyhľadávania"
 
-#: src/atbcmder/ui/main_window.py:3437
 msgid "Active search dialogs:\n\n"
 msgstr "Aktívne vyhľadávacie dialógy:\n\n"
 
@@ -426,7 +440,6 @@ msgstr "Pokročilé filtre"
 msgid "All Files (*)"
 msgstr "Všetky súbory (*)"
 
-#: src/atbcmder/ui/main_window.py:3445
 msgid "All search dialogs closed"
 msgstr "Všetky vyhľadávacie dialógy zatvorené"
 
@@ -476,11 +489,9 @@ msgstr "Formát archívu:"
 msgid "Archive Parameters"
 msgstr "Parametre archívu"
 
-#: src/atbcmder/ui/main_window.py:3291
 msgid "Archive test FAILED for:\n%s"
 msgstr "Test archívu ZLYHAL pre:\n%s"
 
-#: src/atbcmder/ui/main_window.py:3284
 msgid "Archive test passed for:\n%s"
 msgstr "Test archívu úspešný pre:\n%s"
 
@@ -508,6 +519,12 @@ msgid ""
 msgstr ""
 "Naozaj chcete NATRVALO VYMAZAŤ (zabezpečené odstránenie) %d polo"
 "žiek? Údaje nie je možné obnoviť."
+
+msgid ""
+"Are you sure you want to PERMANENTLY delete the selected files f"
+"rom the network share?\n(Network files cannot be sent to the Tra"
+"sh)"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:2630
 msgid "Are you sure you want to delete %d item(s)?"
@@ -601,8 +618,6 @@ msgstr "Priemerný faktor výplne režimu:"
 msgid "Average size: %d bytes"
 msgstr "Priemerná veľkosť: %d bajtov"
 
-#: src/atbcmder/ui/audio_player_dialog.py:128
-#: src/atbcmder/ui/dialogs.py:103
 msgid "Background"
 msgstr "Pozadie"
 
@@ -627,7 +642,6 @@ msgstr "Zálohovanie súborov"
 msgid "BackupRestore"
 msgstr "BackupRestore"
 
-#: src/atbcmder/ui/main_window.py:3752
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Súbory panelov (*.bar);;Všetky súbory (*)"
 
@@ -635,7 +649,6 @@ msgstr "Súbory panelov (*.bar);;Všetky súbory (*)"
 msgid "Bar size:"
 msgstr "Veľkosť lišty:"
 
-#: src/atbcmder/ui/permission_onboarding.py:26
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
 "Store, it runs inside a secure Sandbox.\n\nTo function properly "
@@ -735,7 +748,9 @@ msgstr "Vypočítajte priestor"
 msgid "Calculate statistics"
 msgstr "Vypočítajte štatistiky"
 
-#: src/atbcmder/ui/main_window.py:3210
+msgid "Calculating..."
+msgstr ""
+
 msgid "Calculation cancelled"
 msgstr "Výpočet zrušený"
 
@@ -800,7 +815,6 @@ msgstr "Zrušené."
 msgid "Cancelling... Please wait."
 msgstr "Prebieha rušenie... Čakajte prosím."
 
-#: src/atbcmder/ui/image_viewer.py:187
 msgid "Cannot load image:\n%s"
 msgstr "Nemožno načítať obrázok:\n%s"
 
@@ -808,7 +822,6 @@ msgstr "Nemožno načítať obrázok:\n%s"
 msgid "Cannot preview: %s"
 msgstr "Nie je možné zobraziť ukážku: %s"
 
-#: src/atbcmder/ui/main_window.py:3298
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Nemožno otestovať archív:\n%s\n\n%s"
 
@@ -931,6 +944,9 @@ msgstr "Súbory kontrolného súčtu (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
 msgid "Checksum file saved successfully."
 msgstr "Súbor kontrolného súčtu bol úspešne uložený."
 
+msgid "Checksums / Stats"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
 msgstr "Vyberte si..."
@@ -940,7 +956,6 @@ msgstr "Vyberte si..."
 msgid "Chunk Size Preset:"
 msgstr "Prednastavená veľkosť bloku:"
 
-#: src/atbcmder/ui/options/page_general.py:90
 msgid "Classic"
 msgstr ""
 
@@ -1094,7 +1109,6 @@ msgstr "Príkaz"
 msgid "Command Line in Current Path"
 msgstr "Príkazový riadok v aktuálnej ceste"
 
-#: src/atbcmder/ui/main_window.py:3653
 msgid "Command Parameters (Debug)"
 msgstr "Parametre príkazu (Ladenie)"
 
@@ -1115,7 +1129,6 @@ msgstr "Príkaz:"
 msgid "Commands"
 msgstr "Príkazy"
 
-#: src/atbcmder/ui/main_window.py:3083
 msgid "Comment for %s:"
 msgstr "Komentár pre %s:"
 
@@ -1124,8 +1137,6 @@ msgstr "Komentár pre %s:"
 msgid "Compare"
 msgstr "Porovnať"
 
-#: src/atbcmder/ui/main_window.py:3323
-#: src/atbcmder/ui/options/page_hotkeys.py:29
 msgid "Compare Contents"
 msgstr "Porovnať obsah"
 
@@ -1174,7 +1185,6 @@ msgstr "Porovnajte súbory"
 msgid "Compare subdirectories"
 msgstr "Porovnajte podadresáre"
 
-#: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
 msgstr "Porovnať — %s ↔ %s"
 
@@ -1266,7 +1276,6 @@ msgstr "Konfigurácia vlastných stĺpcov"
 msgid "Configure Directory Hotlist"
 msgstr "Nakonfigurujte Hotlist adresára"
 
-#: src/atbcmder/ui/main_window.py:3410
 msgid "Configure Directory Hotlist..."
 msgstr "Konfigurovať rýchly prístup..."
 
@@ -1406,6 +1415,9 @@ msgstr "Potvrďte Koniec"
 msgid "Confirm File Overwrite"
 msgstr "Potvrďte prepísanie súboru"
 
+msgid "Confirm Network Delete"
+msgstr ""
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:383
 msgid "Confirm Synchronization"
 msgstr "Potvrďte synchronizáciu"
@@ -1495,9 +1507,18 @@ msgstr "Spojenie '%s' bolo uložené."
 msgid "Connection Details"
 msgstr "Podrobnosti o pripojení"
 
+msgid "Connection failed"
+msgstr ""
+
 #: src/atbcmder/ui/network_connection_dialog.py:167
 msgid "Connection failed: %s"
 msgstr "Pripojenie zlyhalo: %s"
+
+msgid "Connection successful ✓"
+msgstr ""
+
+msgid "Contents:"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:31
 msgid "Context Menu"
@@ -1507,6 +1528,9 @@ msgstr "Kontextové menu"
 #: src/atbcmder/ui/multi_rename.py:326
 msgid "Convert Case:"
 msgstr "Previesť prípad:"
+
+msgid "Copied"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:806
 #: src/atbcmder/ui/main_window.py:1583
@@ -1741,14 +1765,23 @@ msgstr "CopyToClipboard"
 msgid "Correct links"
 msgstr "Správne odkazy"
 
+msgid "Could not connect to network share."
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:2831
 msgid "Could not create link for %s:\n%s"
 msgstr "Nepodarilo sa vytvoriť odkaz pre %s:\n%s"
+
+msgid "Could not load directory: %s"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:96
 #: src/atbcmder/ui/editor.py:82
 msgid "Could not load file:\n%s"
 msgstr "Nepodarilo sa načítať súbor:\n%s"
+
+msgid "Could not load image file."
+msgstr ""
 
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
@@ -1884,7 +1917,6 @@ msgstr "Konfigurácia doplnku DSX"
 msgid "DSX plugin options"
 msgstr "Možnosti pluginu DSX"
 
-#: src/atbcmder/ui/options/page_general.py:92
 msgid "Dark"
 msgstr ""
 
@@ -1946,6 +1978,9 @@ msgstr "Odstrániť súbory"
 msgid "Delete Full Files List"
 msgstr "Odstrániť celý zoznam súborov"
 
+msgid "Delete Network Files"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:2639
 msgid "Delete Progress"
 msgstr "Odstrániť priebeh"
@@ -1983,6 +2018,9 @@ msgstr "OdstrániťFullFilesList"
 msgid "DeleteSelectedFilesList"
 msgstr "DeleteSelectedFilesList"
 
+msgid "Deleted %d item(s)"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:4369
 msgid "Describe files to find..."
 msgstr "Popíšte súbory, aby ste našli..."
@@ -1999,10 +2037,8 @@ msgstr "Popis"
 msgid "Deselect All"
 msgstr "Zrušte výber všetkých"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:157
-#: src/atbcmder/ui/options/page_hotkeys.py:488
-msgid "Deselect All Files"
-msgstr "Zrušte výber všetkých súborov"
+msgid "Deselect All Items"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:489
 msgid "Deselect All with Current Extension"
@@ -2032,10 +2068,6 @@ msgstr "Zrušte výber Zoskupiť podľa vzoru"
 msgid "Deselect Matching Extension"
 msgstr "Zrušte výber zodpovedajúceho rozšírenia"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:275
-msgid "Deselect Pattern"
-msgstr "Zrušte výber vzoru"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:62
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Deselect all"
@@ -2058,7 +2090,6 @@ msgstr "Zistený jazyk systému: %s"
 msgid "Differ"
 msgstr "Different"
 
-#: src/atbcmder/ui/diff_viewer.py:318
 msgid "Difference %d of %d"
 msgstr "Rozdiel %d z %d"
 
@@ -2126,6 +2157,9 @@ msgstr "AdresárHotlistRefresh"
 #: src/atbcmder/core/commands/dummy_i18n.py:71
 msgid "DirectoryHotlistSortBy"
 msgstr "AdresárHotlistSortBy"
+
+msgid "DirectoryLoader: no driver registered for scheme '%s'"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
@@ -2203,6 +2237,9 @@ msgstr "DiskOperation"
 msgid "Do Any Cm Command"
 msgstr "Vykonajte ľubovoľný príkaz Cm"
 
+msgid "Do the same for all remaining items"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:3690
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Naozaj chcete odstrániť súbor denníka (%s)?"
@@ -2211,13 +2248,15 @@ msgstr "Naozaj chcete odstrániť súbor denníka (%s)?"
 msgid "Documents"
 msgstr "dokumenty"
 
-#: src/atbcmder/ui/permission_onboarding.py:45
 msgid "Done"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"
 msgstr "Akcia dvojitého kliknutia:"
+
+msgid "Download Error"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:169
 msgid "Download Files"
@@ -2277,8 +2316,6 @@ msgstr "Upraviť – %s"
 msgid "Edit - %s*"
 msgstr "Upraviť – %s*"
 
-#: src/atbcmder/ui/main_window.py:3083
-#: src/atbcmder/ui/options/page_hotkeys.py:37
 msgid "Edit Comment"
 msgstr "Upraviť komentár"
 
@@ -2444,7 +2481,6 @@ msgstr "Zadajte názov súboru:"
 msgid "Enter folder name:"
 msgstr "Zadajte názov priečinka:"
 
-#: src/atbcmder/ui/main_window.py:3457
 msgid "Enter name for tab set:"
 msgstr "Zadajte názov sady kariet:"
 
@@ -2506,8 +2542,13 @@ msgstr "Chyba pri spustení príkazu"
 msgid "Error Saving File"
 msgstr "Chyba pri ukladaní súboru"
 
-#: src/atbcmder/ui/file_panel.py:1253
-msgid "Error loading directory"
+msgid "Error loading directory: %s"
+msgstr ""
+
+msgid "Error reading file: %s"
+msgstr ""
+
+msgid "Error: %s"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
@@ -2628,8 +2669,7 @@ msgstr "Šablóna rozšírenia:"
 msgid "External Archive Programs"
 msgstr "Externé archívne programy"
 
-#: src/atbcmder/ui/permission_onboarding.py:61
-msgid "External Disks Granted"
+msgid "External Disks Access Granted ✓"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_editor.py:106
@@ -2725,6 +2765,12 @@ msgstr "F9 Obnoviť"
 msgid "Failed"
 msgstr "Nepodarilo sa"
 
+msgid "Failed to download remote file."
+msgstr ""
+
+msgid "Failed to download remote file: %s"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:3988
 msgid "Failed to export configuration: {0}"
 msgstr "Export konfigurácie zlyhal: {0}"
@@ -2732,6 +2778,12 @@ msgstr "Export konfigurácie zlyhal: {0}"
 #: src/atbcmder/ui/main_window.py:4011
 msgid "Failed to import configuration: {0}"
 msgstr "Nepodarilo sa importovať konfiguráciu: {0}"
+
+msgid "Failed to upload file to remote server: %s"
+msgstr ""
+
+msgid "Failed to upload remote file."
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:493
 msgid "Failed: %s"
@@ -2756,7 +2808,6 @@ msgstr "Obľúbená konfigurácia"
 msgid "File"
 msgstr "Súbor"
 
-#: src/atbcmder/ui/main_window.py:3324
 msgid "File '%s' not found in opposite panel."
 msgstr "Súbor '%s' nebol v protějším paneli nájdený."
 
@@ -2800,7 +2851,6 @@ msgstr "Panel súborov"
 msgid "File Properties"
 msgstr "Vlastnosti súboru"
 
-#: src/atbcmder/ui/main_window.py:1086
 msgid "File Properties / Attributes"
 msgstr "Vlastnosti / Atribúty súboru"
 
@@ -2876,7 +2926,6 @@ msgstr "Súbory"
 msgid "Files and Directories"
 msgstr "Súbory a adresáre"
 
-#: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
 msgstr "Súbory sú identické"
 
@@ -2916,8 +2965,6 @@ msgstr "Filtrovať súbory podľa vzoru"
 msgid "Filter cleared"
 msgstr "Filter je vyčistený"
 
-#: src/atbcmder/ui/semantic_help_dialog.py:37
-#: src/atbcmder/ui/options/page_hotkeys.py:597
 msgid "Filter commands..."
 msgstr "Filtrovať príkazy..."
 
@@ -3024,8 +3071,6 @@ msgstr "Prvé písmeno veľké"
 msgid "First split file must end with .001 extension."
 msgstr "Prvý rozdelený súbor musí končiť príponou .001."
 
-#: src/atbcmder/ui/image_viewer.py:138
-#: src/atbcmder/ui/image_viewer.py:358
 msgid "Fit"
 msgstr "Prispôsobiť"
 
@@ -3090,6 +3135,9 @@ msgstr "Zamerajte sa na najbezpečnejšie"
 msgid "Folder"
 msgstr "Priečinok"
 
+msgid "Folder Access Granted ✓"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
 msgstr "Karty priečinkov"
@@ -3152,10 +3200,6 @@ msgstr "Našlo sa %d položiek..."
 #: src/atbcmder/ui/main_window.py:1108
 msgid "Full"
 msgstr "Plné"
-
-#: src/atbcmder/ui/permission_onboarding.py:53
-msgid "Full Disk Access Granted"
-msgstr ""
 
 #: src/atbcmder/ui/properties_dlg.py:39
 #: src/atbcmder/ui/properties_dlg.py:219
@@ -3329,17 +3373,16 @@ msgstr "GotoNextFile"
 msgid "GotoPrevFile"
 msgstr "GotoPrevFile"
 
-#: src/atbcmder/ui/permission_onboarding.py:39
 msgid "Grant Access to External Disks (/Volumes)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1376
-#: src/atbcmder/ui/permission_onboarding.py:16
-msgid "Grant Filesystem Access"
+msgid "Grant Access to Folder (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:35
-msgid "Grant Full Disk Access (/)"
+msgid "Grant Access to Root Directory (/)"
+msgstr ""
+
+msgid "Grant Filesystem Access"
 msgstr ""
 
 #: src/atbcmder/ui/properties_dlg.py:95
@@ -3478,15 +3521,12 @@ msgstr "ikona:"
 msgid "Icons configuration"
 msgstr "Konfigurácia ikon"
 
-#: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
 msgstr "Ignorovať prázdne riadky (&B)"
 
-#: src/atbcmder/ui/diff_viewer.py:181
 msgid "Ignore &case"
 msgstr "Ignorovať veľkosť písma (&C)"
 
-#: src/atbcmder/ui/diff_viewer.py:176
 msgid "Ignore &whitespace"
 msgstr "Ignorovať prázdne znaky (&W)"
 
@@ -3499,9 +3539,6 @@ msgstr "ignorovať dátum"
 msgid "Image Center"
 msgstr "Centrum obrázkov"
 
-#: src/atbcmder/ui/image_viewer.py:56
-#: src/atbcmder/ui/image_viewer.py:183
-#: src/atbcmder/ui/image_viewer.py:355
 msgid "Image View — %s"
 msgstr "Zobrazenie obrázku — %s"
 
@@ -3607,6 +3644,12 @@ msgstr "Interný príkaz"
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
 msgstr "InternalViewer"
+
+msgid "Invalid URI"
+msgstr ""
+
+msgid "Invalid VFS path: %s"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:936
 #: src/atbcmder/ui/options/page_hotkeys.py:270
@@ -3724,11 +3767,9 @@ msgstr "Ľavý okraj:"
 msgid "Left missing"
 msgstr "Vľavo chýba"
 
-#: src/atbcmder/ui/diff_viewer.py:282
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Vľavo: %d riadkov  |  Vpravo: %d riadkov  |  %d rozdielov"
 
-#: src/atbcmder/ui/options/page_general.py:91
 msgid "Light"
 msgstr ""
 
@@ -3740,11 +3781,9 @@ msgstr "Režim zobrazenia zoznamu"
 msgid "List view"
 msgstr "Zobrazenie zoznamu"
 
-#: src/atbcmder/ui/main_window.py:3482
 msgid "Load Favorite Tabs"
 msgstr "Načítať obľúbené karty"
 
-#: src/atbcmder/ui/main_window.py:3708
 msgid "Load List File"
 msgstr "Načítať súbor zoznamu"
 
@@ -3769,7 +3808,6 @@ msgstr "Načítať výber zo súboru..."
 msgid "Load Tab"
 msgstr "Načítať Tab"
 
-#: src/atbcmder/ui/main_window.py:3724
 msgid "Load Tabs"
 msgstr "Načítať karty"
 
@@ -3795,6 +3833,9 @@ msgstr "LoadSelectionFromFile"
 msgid "LoadTabs"
 msgstr "LoadTabs"
 
+msgid "Loading directory contents..."
+msgstr ""
+
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
 msgid "Log"
@@ -3804,11 +3845,6 @@ msgstr "Záznam"
 msgid "Log Command Line Parameters"
 msgstr "Zaznamenať parametre príkazového riadku"
 
-#: src/atbcmder/ui/main_window.py:3681
-#: src/atbcmder/ui/main_window.py:3689
-#: src/atbcmder/ui/main_window.py:3699
-#: src/atbcmder/ui/main_window.py:3701
-#: src/atbcmder/ui/options/page_log.py:233
 msgid "Log File"
 msgstr "Logovací súbor"
 
@@ -3816,16 +3852,12 @@ msgstr "Logovací súbor"
 msgid "Log errors"
 msgstr "Zaznamenať chyby"
 
-#: src/atbcmder/ui/main_window.py:3697
 msgid "Log file cleared"
 msgstr "Logovací súbor vymazaný"
 
-#: src/atbcmder/ui/main_window.py:3681
-#: src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr "Logovací súbor ešte neexistuje."
 
-#: src/atbcmder/ui/main_window.py:3701
 msgid "Log file does not exist."
 msgstr "Logovací súbor neexistuje."
 
@@ -3853,7 +3885,6 @@ msgstr "Rotácia denníka"
 msgid "Log successful operations"
 msgstr "Zaznamenajte úspešné operácie"
 
-#: src/atbcmder/ui/main_window.py:3705
 msgid "Log window cleared"
 msgstr "Okno protokolu vymazané"
 
@@ -3873,6 +3904,9 @@ msgstr "Nastavenie protokolovania"
 msgid "Long datetime format:"
 msgstr "Formát dlhého dátumu a času:"
 
+msgid "MD5:"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:604
 msgid "Main"
 msgstr "Hlavné"
@@ -3881,7 +3915,6 @@ msgstr "Hlavné"
 msgid "Make Directory"
 msgstr "Vytvoriť adresár"
 
-#: src/atbcmder/ui/main_window.py:3891
 msgid "Manage Connections..."
 msgstr "Správa pripojení..."
 
@@ -3889,7 +3922,6 @@ msgstr "Správa pripojení..."
 msgid "Manage Network Connections"
 msgstr "Spravujte sieťové pripojenia"
 
-#: src/atbcmder/ui/main_window.py:3831
 msgid "Map Network Drive"
 msgstr "Pripojiť sieťovú jednotku"
 
@@ -4087,6 +4119,9 @@ msgstr "Minimálna veľkosť:"
 msgid "Minimize Window"
 msgstr "Minimalizovať okno"
 
+msgid "Minimize to system tray"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
 msgstr "Minimalizovať okno"
@@ -4199,6 +4234,9 @@ msgstr "Presuňte kartu doprava"
 msgid "Move without confirmation"
 msgstr "Pohyb bez potvrdenia"
 
+msgid "Moved"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:871
 msgid "Multi-&Rename Tool"
 msgstr "Hromadné premenovanie"
@@ -4230,6 +4268,9 @@ msgstr "Môj server (voliteľné – automaticky vygenerované, ak je prázdne)"
 msgid "My Server (optional)"
 msgstr "Môj server (voliteľné)"
 
+msgid "N/A"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1639
 #: src/atbcmder/core/fs_model.py:65
 #: src/atbcmder/ui/options/page_plugins.py:90
@@ -4253,7 +4294,6 @@ msgstr "Prirodzené (číselné) triedenie"
 msgid "Navigate up"
 msgstr "Prejdite nahor"
 
-#: src/atbcmder/ui/file_panel.py:1014
 msgid "Navigation History"
 msgstr "História navigácie"
 
@@ -4265,11 +4305,9 @@ msgstr "Odpojiť sieťový priečinok"
 msgid "Network Browser"
 msgstr "Sieťový prehliadač"
 
-#: src/atbcmder/ui/main_window.py:3897
 msgid "Network Disconnect"
 msgstr "Odpojiť sieťovú jednotku"
 
-#: src/atbcmder/ui/main_window.py:3785
 msgid "Network VFS"
 msgstr "Sieťový VFS"
 
@@ -4281,11 +4319,9 @@ msgstr "Sieťové pripojenie (všeobecné)"
 msgid "Network disconnect (general)"
 msgstr "Odpojenie siete (všeobecné)"
 
-#: src/atbcmder/ui/main_window.py:3897
 msgid "Network disconnect is not yet implemented."
 msgstr "Odpojenie siete ešte nie je naimplementované."
 
-#: src/atbcmder/ui/main_window.py:3831
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr ""
 "Pripojenie sieťových jednotiek nie je na tejto platforme ešte na"
@@ -4379,7 +4415,6 @@ msgstr "Ďalšia karta"
 msgid "Next tab (Ctrl)"
 msgstr "Ďalšia karta (Ctrl)"
 
-#: src/atbcmder/ui/diff_viewer.py:197
 msgid "Next →"
 msgstr "Ďalší →"
 
@@ -4403,11 +4438,9 @@ msgstr "Žiadna história sémantických príkazov"
 msgid "No Sorting"
 msgstr "Žiadne triedenie"
 
-#: src/atbcmder/ui/main_window.py:3796
 msgid "No VFS plugins available"
 msgstr "Nie sú dostupné žiadne pluginy VFS"
 
-#: src/atbcmder/ui/main_window.py:3434
 msgid "No active search dialogs."
 msgstr "Žiadne aktívne vyhľadávacie dialógy."
 
@@ -4416,17 +4449,20 @@ msgstr "Žiadne aktívne vyhľadávacie dialógy."
 msgid "No change"
 msgstr "Žiadna zmena"
 
-#: src/atbcmder/ui/diff_viewer.py:203
 msgid "No differences"
 msgstr "Žiadne rozdiely"
 
-#: src/atbcmder/ui/diff_viewer.py:278
 msgid "No differences found"
 msgstr "Neboli nájdené žiadne rozdiely"
 
-#: src/atbcmder/ui/main_window.py:3157
 msgid "No directories to calculate"
 msgstr "Žiadne adresáre na výpočet"
+
+msgid "No driver found for scheme: %s"
+msgstr ""
+
+msgid "No filesystem available."
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:4579
 msgid "No filter is active"
@@ -4469,6 +4505,9 @@ msgstr "Normálny (vypustený)"
 #: src/atbcmder/ui/main_window.py:2282
 msgid "Not Available"
 msgstr "Nie je k dispozícii"
+
+msgid "Not a directory: %s"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -4536,6 +4575,9 @@ msgstr "Otvorte súbor v pravom paneli"
 msgid "Open File/Directory"
 msgstr "Otvorte súbor/adresár"
 
+msgid "Open Full Disk Access Settings…"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Open Internal Viewer"
 msgstr "Otvorte interný prehliadač"
@@ -4565,6 +4607,11 @@ msgstr "Otvorte cestu z histórie"
 msgid "Open Preferences"
 msgstr "Otvorte Predvoľby"
 
+msgid ""
+"Open System Settings → Privacy & Security → Full Disk Access, th"
+"en enable ATBCmder manually."
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:309
 msgid "Open Tab Barrier"
 msgstr "Otvorte bariéru kariet"
@@ -4573,7 +4620,6 @@ msgstr "Otvorte bariéru kariet"
 msgid "Open Terminal Window"
 msgstr "Otvorte okno terminálu"
 
-#: src/atbcmder/ui/main_window.py:3752
 msgid "Open Toolbar File"
 msgstr "Otvoriť súbor panelu"
 
@@ -4617,6 +4663,14 @@ msgstr "Otvoriť s pridruženou aplikáciou"
 msgid "Open with associated program"
 msgstr "Otvoriť s pridruženým programom"
 
+msgid "Opening file picker…"
+msgstr ""
+
+msgid ""
+"Opens macOS System Settings → Privacy & Security → Full Disk Acc"
+"ess.\nmacOS requires this permission to be enabled manually."
+msgstr ""
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:291
 #: src/atbcmder/ui/sync_dirs_dlg.py:448
 #: src/atbcmder/ui/split_link_dlg.py:152
@@ -4627,6 +4681,9 @@ msgstr "Prevádzka"
 #: src/atbcmder/ui/main_window.py:2666
 msgid "Operation Failed"
 msgstr "Operácia zlyhala"
+
+msgid "Operation cancelled"
+msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:433
 #: src/atbcmder/ui/split_link_dlg.py:327
@@ -4654,7 +4711,6 @@ msgstr "Operácie"
 msgid "Operations & Confirmations"
 msgstr "Operácie a potvrdenia"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:68
 msgid "Operations Viewer"
 msgstr "Zobrazenie operácií"
 
@@ -4875,8 +4931,6 @@ msgstr "PauseCopy"
 msgid "Paused."
 msgstr "Pozastavené."
 
-#: src/atbcmder/ui/permission_onboarding.py:55
-#: src/atbcmder/ui/permission_onboarding.py:63
 msgid "Permission was not granted."
 msgstr ""
 
@@ -4933,8 +4987,6 @@ msgstr "Predvoľby..."
 msgid "Presentations"
 msgstr "Prezentácie"
 
-#: src/atbcmder/ui/image_viewer.py:117
-#: src/atbcmder/ui/image_viewer.py:356
 msgid "Prev"
 msgstr "Predchádzajúci"
 
@@ -5144,12 +5196,9 @@ msgstr "Obrátiť poradie"
 msgid "Read"
 msgstr "Čítanie"
 
-#: src/atbcmder/ui/main_window.py:3784
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
 msgstr "Archívny VFS iba na čítanie"
 
-#: src/atbcmder/ui/diff_viewer.py:241
 msgid "Ready"
 msgstr "Pripravený"
 
@@ -5437,6 +5486,9 @@ msgstr "Pravý okraj:"
 msgid "Right missing"
 msgstr "Vpravo chýba"
 
+msgid "Root Directory Access Granted"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1057
 msgid "Run &Terminal"
 msgstr "Spustiť terminál"
@@ -5462,9 +5514,21 @@ msgstr "Spustiť v terminále"
 msgid "Runtime properties"
 msgstr "Vlastnosti spustenia"
 
-#: src/atbcmder/ui/main_window.py:3786
+msgid "SHA256:"
+msgstr ""
+
 msgid "SMB VFS"
 msgstr "SMB VFS"
+
+msgid ""
+"SMB connection requires a share name in Remote Path.\nExample: /"
+"NASPool or /share"
+msgstr ""
+
+msgid ""
+"SMB connection requires a share name in path (e.g. smb://host/Sh"
+"areName)"
+msgstr ""
 
 #: src/atbcmder/ui/editor.py:31
 #: src/atbcmder/ui/editor.py:146
@@ -5495,7 +5559,6 @@ msgstr "Uložiť pripojenie"
 msgid "Save Current Selection"
 msgstr "Uložiť aktuálny výber"
 
-#: src/atbcmder/ui/main_window.py:3457
 msgid "Save Favorite Tabs"
 msgstr "Uložiť obľúbené karty"
 
@@ -5532,7 +5595,6 @@ msgstr "Uložiť nastavenia"
 msgid "Save Tab"
 msgstr "Uložiť kartu"
 
-#: src/atbcmder/ui/main_window.py:3740
 msgid "Save Tabs"
 msgstr "Uložiť karty"
 
@@ -5624,7 +5686,6 @@ msgstr "Správca skriptov"
 msgid "Search"
 msgstr "Hľadať"
 
-#: src/atbcmder/ui/main_window.py:3951
 msgid "Search Configuration"
 msgstr "Nastavenie vyhľadávania"
 
@@ -5632,7 +5693,6 @@ msgstr "Nastavenie vyhľadávania"
 msgid "Search case"
 msgstr "Vyhľadávanie podľa veľkosti písmen"
 
-#: src/atbcmder/ui/main_window.py:3951
 msgid "Search configuration is available via the search dialog options."
 msgstr ""
 "Nastavenie vyhľadávania je dostupné v možnostiach vyhľadávacieho"
@@ -5739,14 +5799,13 @@ msgstr "Bezpečne odstrániť (vymazať)"
 msgid "Select All"
 msgstr "Vybrať všetko"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:273
-msgid "Select All (Plus)"
-msgstr "Vybrať všetko (plus)"
-
 #: src/atbcmder/ui/options/page_hotkeys.py:258
 #: src/atbcmder/ui/options/page_hotkeys.py:390
 msgid "Select All Files"
 msgstr "Vyberte Všetky súbory"
+
+msgid "Select All Items"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:264
 msgid "Select All with Current Extension"
@@ -5756,11 +5815,9 @@ msgstr "Vyberte možnosť Všetko s aktuálnym rozšírením"
 msgid "Select All with Current Name"
 msgstr "Vyberte možnosť Všetky s aktuálnym názvom"
 
-#: src/atbcmder/ui/main_window.py:1012
 msgid "Select All with Same &Name"
 msgstr "Vybrať všetko so rovnakým &názvom"
 
-#: src/atbcmder/ui/main_window.py:1017
 msgid "Select All with Same Name and E&xtension"
 msgstr "Vybrať všetko so rovnakým názvom a &príponou"
 
@@ -5817,10 +5874,6 @@ msgstr "Vyberte položku Zodpovedajúce rozšírenie"
 msgid "Select Output Directory"
 msgstr "Vyberte Výstupný adresár"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:276
-msgid "Select Pattern"
-msgstr "Vyberte položku Vzor"
-
 #: src/atbcmder/ui/search_dlg.py:238
 msgid "Select Search Start Directory"
 msgstr "Vyberte položku Search Start Directory"
@@ -5876,7 +5929,6 @@ msgstr "Vyberte alebo zrušte výber súboru"
 msgid "Select program"
 msgstr "Vyberte program"
 
-#: src/atbcmder/ui/main_window.py:3482
 msgid "Select tab set:"
 msgstr "Vybrať sadu kariet:"
 
@@ -6096,13 +6148,15 @@ msgstr "SetRelativePath"
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: src/atbcmder/ui/main_window.py:3975
 msgid "Settings saved"
 msgstr "Nastavenie uložené"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:348
 msgid "Setup Plugins"
 msgstr "Nastavenie zásuvných modulov"
+
+msgid "Share Name Required"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
@@ -6112,7 +6166,6 @@ msgstr "Shell Execute"
 msgid "Sho&w Occupied Space"
 msgstr "Zo&braziť obsadené miesto"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:715
 msgid "Shortcut Conflict"
 msgstr "Konflikt klávesových skratiek"
 
@@ -6252,6 +6305,9 @@ msgstr "Zobraziť grafiku"
 #: src/atbcmder/ui/options/page_hotkeys.py:425
 msgid "Show Horizontal Tabs"
 msgstr "Zobraziť vodorovné karty"
+
+msgid "Show Main Window"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:427
 msgid "Show Menu Bar"
@@ -6813,7 +6869,6 @@ msgstr "Spustite vyhľadávanie"
 msgid "Start/shutdown"
 msgstr "Spustiť/Vypnúť"
 
-#: src/atbcmder/ui/main_window.py:3782
 msgid "Status"
 msgstr "Stav"
 
@@ -6886,11 +6941,8 @@ msgstr "Úspešne skombinované diely."
 msgid "Successfully created archive: %s"
 msgstr "Archív bol úspešne vytvorený: %s"
 
-#: src/atbcmder/ui/multi_rename.py:306
 msgid "Successfully renamed %d file."
-msgid_plural "Successfully renamed %d files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -7016,8 +7068,6 @@ msgstr "Vzhľad karty"
 msgid "Tab Behavior"
 msgstr "Správanie karty"
 
-#: src/atbcmder/ui/main_window.py:3724
-#: src/atbcmder/ui/main_window.py:3740
 msgid "Tab Files (*.json)"
 msgstr "Súbory kariet (*.json)"
 
@@ -7072,10 +7122,6 @@ msgstr "Terminál:"
 msgid "Test"
 msgstr "Vyskúšať"
 
-#: src/atbcmder/ui/main_window.py:3284
-#: src/atbcmder/ui/main_window.py:3291
-#: src/atbcmder/ui/main_window.py:3298
-#: src/atbcmder/ui/options/page_hotkeys.py:91
 msgid "Test Archive"
 msgstr "Otestovať archív"
 
@@ -7123,11 +7169,9 @@ msgstr "Textové súbory"
 msgid "Text Files (*.txt)"
 msgstr "Textové súbory (*.txt)"
 
-#: src/atbcmder/ui/main_window.py:3708
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Textové súbory (*.txt);;Všetky súbory (*)"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:716
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
 "Do you want to overwrite it?"
@@ -7326,6 +7370,9 @@ msgstr "Prestup doľava"
 msgid "Transfer Right"
 msgstr "Preniesť právo"
 
+msgid "Transfer completed successfully"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"
 msgstr "Preložiť"
@@ -7354,7 +7401,6 @@ msgstr "Stromový pohľad (rozdelený)"
 msgid "Tree View Menu Colors"
 msgstr "Farby ponuky v stromovom zobrazení"
 
-#: src/atbcmder/ui/main_window.py:4046
 msgid "Tree View Menus"
 msgstr "Ponuky stromového zobrazenia"
 
@@ -7366,11 +7412,9 @@ msgstr "Režim stromového zobrazenia"
 msgid "Tree view"
 msgstr "Pohľad na strom"
 
-#: src/atbcmder/ui/main_window.py:4049
 msgid "Tree view menu color configuration is not yet available."
 msgstr "Nastavenie farieb ponúk stromového zobrazenia nie je ešte dostupné."
 
-#: src/atbcmder/ui/main_window.py:4046
 msgid "Tree view menu configuration is not yet available."
 msgstr "Nastavenie ponúk stromového zobrazenia nie je ešte dostupné."
 
@@ -7398,6 +7442,9 @@ msgstr "Predvolené nastavenia používateľského rozhrania SetFont"
 #: src/atbcmder/ui/multi_rename.py:120
 msgid "UPPERCASE"
 msgstr "VEĽKÉ PÍSMENO"
+
+msgid "Unable to Open System Settings"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:182
 msgid "Undo Last Action"
@@ -7465,17 +7512,18 @@ msgstr "Zrušte označenie všetkého"
 msgid "Unsaved Changes"
 msgstr "Neuložené zmeny"
 
-#: src/atbcmder/ui/main_window.py:1022
 msgid "Unselect All with Same &Name"
 msgstr "Odznačiť všetko so rovnakým &názvom"
 
-#: src/atbcmder/ui/main_window.py:1027
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Odznačiť všetko so rovnakým názvom a &príponou"
 
 #: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
 msgstr "Pozícia aktualizovaných súborov:"
+
+msgid "Upload Error"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:493
 msgid "Upload Files"
@@ -7515,7 +7563,6 @@ msgstr "Použite externý prehliadač"
 msgid "Username:"
 msgstr "Používateľské meno:"
 
-#: src/atbcmder/ui/main_window.py:3901
 msgid "VFS plugin installation is not yet implemented."
 msgstr "Inštalácia pluginov VFS ešte nie je naimplementovaná."
 
@@ -7644,7 +7691,6 @@ msgstr "Prehliadač"
 msgid "Viewer configuration"
 msgstr "Konfigurácia prehliadača"
 
-#: src/atbcmder/ui/main_window.py:3779
 msgid "Virtual Filesystems"
 msgstr "Virtuálne súborové systémy (VFS)"
 
@@ -7704,13 +7750,8 @@ msgstr "Čakacia doba pred otvorením:"
 msgid "Wave"
 msgstr "Vlna"
 
-#: src/atbcmder/ui/main_window.py:3787
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
-
-#: src/atbcmder/ui/permission_onboarding.py:22
-msgid "Welcome to ATBCmder!"
-msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:396
 msgid "What would you like to do?"
@@ -7774,7 +7815,6 @@ msgstr ""
 msgid "Where to add new entries:"
 msgstr "Kde pridať nové položky:"
 
-#: src/atbcmder/ui/main_window.py:3970
 msgid "Window position saved"
 msgstr "Pozícia okna uložená"
 
@@ -7815,12 +7855,6 @@ msgstr "Napíšte reťazec do súboru"
 #: src/atbcmder/ui/main_window.py:3996
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr "Súbory XML (*.xml);;Všetky súbory (*)"
-
-#: src/atbcmder/ui/file_panel.py:1240
-msgid ""
-"You do not have permission to access:\n\n%s\n\nWould you like to"
-" request access?"
-msgstr ""
 
 #: src/atbcmder/ui/editor.py:123
 msgid "You have unsaved changes. Do you want to save them before closing?"
@@ -7886,11 +7920,8 @@ msgstr "bzip2 cesta:"
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "napr. *.txt; *.py (oddelené bodkočiarkou)"
 
-#: src/atbcmder/ui/search_dlg.py:289
 msgid "file"
-msgid_plural "files"
-msgstr[0] "Súbor"
-msgstr[1] ""
+msgstr ""
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -7900,11 +7931,8 @@ msgstr "cesta gzip:"
 msgid "hostname or IP"
 msgstr "názov hostiteľa alebo IP"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:236
 msgid "item"
-msgid_plural "items"
-msgstr[0] "Položka"
-msgstr[1] ""
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:4786
 msgid "local rules"
@@ -7913,6 +7941,17 @@ msgstr "miestnych pravidiel"
 #: src/atbcmder/ui/multi_rename.py:119
 msgid "lowercase"
 msgstr "malé písmená"
+
+msgid ""
+"macOS protects some user data separately from normal filesystem "
+"permissions.\n\nYou can open System Settings below and manually "
+"allow ATBCmder to access protected data."
+msgstr ""
+
+msgid ""
+"paramiko is required for SFTP. Install with: conda install -n AT"
+"BCmder paramiko"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:133
 msgid "password (not stored unless 'Remember' is checked)"
@@ -7938,7 +7977,6 @@ msgstr "zip cesta:"
 msgid "… and %d more"
 msgstr "… a %d ďalších"
 
-#: src/atbcmder/ui/diff_viewer.py:193
 msgid "← Prev"
 msgstr "← Predchádzajúci"
 
@@ -7979,78 +8017,4 @@ msgstr "🔗 Pripojte sa"
 #: src/atbcmder/ui/connection_manager_dialog.py:281
 msgid "🗑 Delete"
 msgstr "🗑 Odstrániť"
-
-#: src/atbcmder/ui/permission_onboarding.py:40
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nPlease choose an authorization option below to gran"
-"t access."
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:53
-msgid ""
-"macOS protects some user data separately from normal filesystem "
-"permissions.\n\nYou can open System Settings below and manually "
-"allow ATBCmder to access protected data."
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:64
-#: src/atbcmder/ui/permission_onboarding.py:172
-msgid "Grant Access to Root Directory (/)"
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:71
-msgid "Open Full Disk Access Settings…"
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:74
-msgid ""
-"Opens macOS System Settings → Privacy & Security → Full Disk Acc"
-"ess.\nmacOS requires this permission to be enabled manually."
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:96
-#: src/atbcmder/ui/permission_onboarding.py:206
-msgid "Grant Access to Folder (%s)"
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:104
-msgid ""
-"<i>Root directory access is required by the App Sandbox. Full Di"
-"sk Access is a separate macOS permission for protected user data"
-".</i>"
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:109
-msgid ""
-"<i>macOS does not provide an API for granting Full Disk Access. "
-"It must be enabled manually in System Settings.</i>"
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:135
-msgid "Root Directory Access Granted"
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:138
-msgid "External Disks Access Granted ✓"
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:141
-msgid "Folder Access Granted ✓"
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:153
-msgid "Unable to Open System Settings"
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:155
-msgid ""
-"Open System Settings → Privacy & Security → Full Disk Access, th"
-"en enable ATBCmder manually."
-msgstr ""
-
-#: src/atbcmder/ui/permission_onboarding.py:163
-#: src/atbcmder/ui/permission_onboarding.py:193
-msgid "Opening file picker…"
-msgstr ""
 

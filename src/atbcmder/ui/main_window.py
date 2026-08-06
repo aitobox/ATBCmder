@@ -253,6 +253,8 @@ class MainWindow(QMainWindow):
         self._cfg = Config()
         self.clipboard_service = self._cfg.clipboard_service
         self.setWindowTitle(tr("ATBCmder"))
+        # Freeze minimize-to-tray setting at startup so toggling it in options requires restart
+        self._minimize_to_tray_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
         # Register live re-translation: when language changes at runtime,
         # re-apply tr() to every widget tree under this window.
         self._i18n_unsub = i18n.on_language_changed(lambda _lang: retranslate_all())
@@ -561,7 +563,7 @@ class MainWindow(QMainWindow):
 
     def _update_global_hotkey_status(self) -> None:
         """Starts or stops the global hotkey listener based on configuration."""
-        minimize_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
+        minimize_enabled = self._minimize_to_tray_enabled
         if minimize_enabled:
             if not self.hotkey_worker or not self.hotkey_worker.isRunning():
                 self.hotkey_worker = GlobalHotkeyWorker('<alt>+<cmd>+h', self)
@@ -656,11 +658,11 @@ class MainWindow(QMainWindow):
         
         if sys.platform == "darwin":
             from ..platform.macos import set_dock_icon_visible
-            if self._cfg.get("ui", "minimize_to_tray", default=False):
+            if self._minimize_to_tray_enabled:
                 set_dock_icon_visible(is_visible)
                 
         if hasattr(self, "tray_icon") and self.tray_icon and QSystemTrayIcon.isSystemTrayAvailable():
-            if not is_visible and self._cfg.get("ui", "minimize_to_tray", default=False):
+            if not is_visible and self._minimize_to_tray_enabled:
                 self.tray_icon.show()
             else:
                 self.tray_icon.hide()
@@ -675,7 +677,7 @@ class MainWindow(QMainWindow):
 
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.WindowStateChange:
-            if self.isMinimized() and self._cfg.get("ui", "minimize_to_tray", default=False):
+            if self.isMinimized() and self._minimize_to_tray_enabled:
                 # Delay hiding by 600ms to allow Cocoa minimize animation to complete, 
                 # preventing a blank grey screen when restoring.
                 QTimer.singleShot(600, self._hide_to_tray)

@@ -89,7 +89,7 @@ class GeneralPage(QWidget):
         self._ui_box.setTitle(tr("General Layout"))
         self._theme_label.setText(tr("Application Theme:"))
         self._font_label.setText(tr("Default Font Size:"))
-        self.minimize_to_tray_cb.setText(tr("Minimize to system tray"))
+        self.minimize_to_tray_cb.setText(tr("Minimize to system tray (Requires Restart)"))
         
         self.theme_combo.setItemText(0, tr("Classic"))
         self.theme_combo.setItemText(1, tr("Light"))

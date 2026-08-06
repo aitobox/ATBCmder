@@ -1,5 +1,5 @@
 msgid ""
-msgstr ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -4257,8 +4257,8 @@ msgid "Minimize Window"
 msgstr "最小化窗口"
 
 #: src/atbcmder/ui/options/page_general.py:92
-msgid "Minimize to system tray"
-msgstr "最小化到托盘"
+msgid "Minimize to system tray (Requires Restart)"
+msgstr "最小化到托盘 (需要重启生效)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
@@ -8249,4 +8249,9 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:286
 msgid "🗑 Delete"
 msgstr "🗑 删除"
+
+
+#: src/atbcmder/ui/main_window.py
+msgid "Hide Main Window"
+msgstr "隐藏主界面"
 

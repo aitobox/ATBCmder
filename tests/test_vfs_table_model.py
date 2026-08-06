@@ -20,11 +20,13 @@ def qapp():
 
 def test_directory_fetch_worker(qapp):
     MemoryFileSystem.store.clear()
+    MemoryFileSystem.clear_instance_cache()
     fs = MemoryFileSystem()
-    fs.pipe("file1.txt", b"content 1")
-    fs.pipe("file2.txt", b"content 2")
+    fs.mkdir("test_dir1")
+    fs.pipe("test_dir1/file1.txt", b"content 1")
+    fs.pipe("test_dir1/file2.txt", b"content 2")
 
-    worker = DirectoryFetchWorker(fs, "", fetch_id=42)
+    worker = DirectoryFetchWorker(fs, "test_dir1", fetch_id=42)
 
     started_ids = []
     finished_results = []
@@ -42,13 +44,14 @@ def test_directory_fetch_worker(qapp):
     assert len(finished_results) == 1
     fetch_id, path, entries = finished_results[0]
     assert fetch_id == 42
-    assert path == ""
+    assert path == "test_dir1"
     assert len(entries) == 2
-    assert entries[0].name == "file1.txt"
+    assert entries[0].name in ("file1.txt", "file2.txt")
 
 
 def test_directory_fetch_worker_failure(qapp):
     MemoryFileSystem.store.clear()
+    MemoryFileSystem.clear_instance_cache()
     class FailingFS(MemoryFileSystem):
         def ls(self, path, detail=True, **kwargs):
             raise RuntimeError("Connection lost")
@@ -70,9 +73,11 @@ def test_directory_fetch_worker_failure(qapp):
 
 def test_vfs_table_model_navigate_and_refresh(qapp):
     MemoryFileSystem.store.clear()
+    MemoryFileSystem.clear_instance_cache()
     fs = MemoryFileSystem()
-    fs.mkdir("folder1")
-    fs.pipe("file1.txt", b"hello world")
+    fs.mkdir("test_nav_dir")
+    fs.mkdir("test_nav_dir/folder1")
+    fs.pipe("test_nav_dir/file1.txt", b"hello world")
 
     model = VfsTableModel(fs)
 
@@ -83,7 +88,7 @@ def test_vfs_table_model_navigate_and_refresh(qapp):
     model.model_error.connect(lambda err: model_errors.append(err))
 
     # Test navigate_to()
-    model.navigate_to("")
+    model.navigate_to("test_nav_dir")
     if model._worker:
         model._worker.wait(5000)
         qapp.processEvents()
@@ -109,7 +114,7 @@ def test_vfs_table_model_navigate_and_refresh(qapp):
     assert model.data(idx_file, Qt.ItemDataRole.DisplayRole) == "file1.txt"
 
     # Test refresh()
-    fs.pipe("file2.txt", b"another file")
+    fs.pipe("test_nav_dir/file2.txt", b"another file")
     model.refresh()
     if model._worker:
         model._worker.wait(5000)

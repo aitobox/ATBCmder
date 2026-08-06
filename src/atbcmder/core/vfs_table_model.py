@@ -56,6 +56,8 @@ def _parse_detail_entry(item: dict[str, Any] | str, root_path: str) -> FileEntry
     return FileEntry.virtual(name=basename, is_dir=is_dir, size=size, mtime=mtime, path=vfs_full)
 
 
+_active_fetch_workers: set['DirectoryFetchWorker'] = set()
+
 class DirectoryFetchWorker(QThread):
     """
     Background worker thread to list directory contents from an fsspec FileSystem.
@@ -156,12 +158,13 @@ class VfsTableModel(QAbstractTableModel):
             self.model_error.emit(tr("No filesystem available."))
             return
 
-        if self._worker is not None and self._worker.isRunning():
+        if self._worker is not None:
             try:
                 self._worker.fetch_finished.disconnect(self._on_fetch_finished)
                 self._worker.fetch_failed.disconnect(self._on_fetch_failed)
             except (TypeError, RuntimeError):
                 pass
+            self._worker = None
 
         self._fetch_id += 1
         fetch_id = self._fetch_id
@@ -169,9 +172,16 @@ class VfsTableModel(QAbstractTableModel):
         self._is_loading = True
         self.loading_changed.emit(True)
 
-        self._worker = DirectoryFetchWorker(self._fs, path, fetch_id, parent=self)
+        self._worker = DirectoryFetchWorker(self._fs, path, fetch_id)
+        _active_fetch_workers.add(self._worker)
         self._worker.fetch_finished.connect(self._on_fetch_finished)
         self._worker.fetch_failed.connect(self._on_fetch_failed)
+        
+        def _cleanup_worker(w=self._worker):
+            _active_fetch_workers.discard(w)
+            w.deleteLater()
+            
+        self._worker.finished.connect(_cleanup_worker)
         self._worker.start()
 
     def _on_fetch_finished(self, fetch_id: int, path: str, entries: list[FileEntry]) -> None:

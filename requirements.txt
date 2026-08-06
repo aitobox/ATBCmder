@@ -97,3 +97,4 @@ websockets==15.0.1
 wheel==0.45.1
 xlsxwriter==3.2.9
 fsspec==2026.7.0
+pynput==1.8.2

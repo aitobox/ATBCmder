@@ -17,9 +17,8 @@ def test_vfs_delete_worker(mock_cache):
             return RemoteEntry(name="file.txt", path=path, size=0, is_dir=False, mtime=0)
         else:
             return RemoteEntry(name="dir", path=path, size=0, is_dir=True, mtime=0)
-            
     mock_driver.stat.side_effect = mock_stat
-    mock_driver.listdir_attr.return_value = [] # Empty dir for simplicity
+    mock_driver.listdir.return_value = [] # Empty dir for simplicity
     
     worker.run()
     
@@ -41,7 +40,7 @@ def test_vfs_delete_worker_recursive(mock_cache):
             return RemoteEntry(name="child.txt", path=path, size=0, is_dir=False, mtime=0)
         return None
 
-    def mock_listdir_attr(path):
+    def mock_listdir(path):
         if path == "/path/parent_dir":
             return [
                 RemoteEntry(name=".", path="/path/parent_dir/.", size=0, is_dir=True, mtime=0),
@@ -51,7 +50,7 @@ def test_vfs_delete_worker_recursive(mock_cache):
         return []
 
     mock_driver.stat.side_effect = mock_stat
-    mock_driver.listdir_attr.side_effect = mock_listdir_attr
+    mock_driver.listdir.side_effect = mock_listdir
 
     finished_signals = []
     worker.finished.connect(lambda ok, msg: finished_signals.append((ok, msg)))

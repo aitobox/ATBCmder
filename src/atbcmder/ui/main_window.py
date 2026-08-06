@@ -931,7 +931,6 @@ class MainWindow(QMainWindow):
         if hasattr(self, "tray_icon") and self.tray_icon:
             self.tray_icon.setToolTip(tr("ATBCmder"))
             self.action_tray_restore.setText(tr("Show Main Window"))
-            self.action_tray_hide.setText(tr("Hide Main Window"))
             self.action_tray_exit.setText(tr("Exit"))
 
         # Retranslate F-keys
@@ -3224,6 +3223,7 @@ class MainWindow(QMainWindow):
             self._op_worker.trash_unavailable.connect(self._on_trash_unavailable)
             self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
 
+            self._active_workers.add(self._op_worker)
             self.left_panel.current_model().set_file_op_in_progress(True)
             self.right_panel.current_model().set_file_op_in_progress(True)
             self._op_worker.start()
@@ -3244,6 +3244,7 @@ class MainWindow(QMainWindow):
                 self._op_worker.finished.connect(self._on_operation_finished)
                 self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
 
+                self._active_workers.add(self._op_worker)
                 self.left_panel.current_model().set_file_op_in_progress(True)
                 self.right_panel.current_model().set_file_op_in_progress(True)
                 self._op_worker.start()
@@ -3300,8 +3301,8 @@ class MainWindow(QMainWindow):
         name, ok = QInputDialog.getText(self, tr("Create Directory"), tr("Enter folder name:"))
         if ok and name:
             if model.current_path.startswith("vfs://"):
-                from atbcmder.vfs.vfs_manager import make_vfs_uri
-                path = make_vfs_uri(model.current_path, name)
+                from atbcmder.vfs.vfs_manager import join_vfs_uri
+                path = join_vfs_uri(model.current_path, name)
             else:
                 path = os.path.join(model.current_path, name)
             res = make_directory(path)
@@ -3329,8 +3330,8 @@ class MainWindow(QMainWindow):
         )
         if ok and new_name and new_name != entry.name:
             if model.current_path.startswith("vfs://"):
-                from atbcmder.vfs.vfs_manager import make_vfs_uri
-                new_path = make_vfs_uri(model.current_path, new_name)
+                from atbcmder.vfs.vfs_manager import join_vfs_uri
+                new_path = join_vfs_uri(model.current_path, new_name)
             else:
                 new_path = os.path.join(model.current_path, new_name)
             res = rename_file(entry.path, new_path)
@@ -5651,6 +5652,12 @@ originally written in Pascal (Lazarus/FPC).</p>
                 return
             # User confirmed — cancel all operations and do cleanup
             self._cancel_all_operations()
+
+        try:
+            from atbcmder.vfs.vfs_manager import VFSManager
+            VFSManager.get_instance().clear_cache()
+        except Exception as e:
+            logger.debug(f"Failed to clear VFS cache on exit: {e}")
 
         self._cfg.set("panels", "left_path", self.left_panel.current_model().current_path)
         self._cfg.set("panels", "right_path", self.right_panel.current_model().current_path)

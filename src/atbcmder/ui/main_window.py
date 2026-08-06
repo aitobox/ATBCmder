@@ -616,6 +616,11 @@ class MainWindow(QMainWindow):
         
         self.tray_menu.addSeparator()
         
+        self.action_tray_options = self.tray_menu.addAction(tr("Options"))
+        self.action_tray_options.triggered.connect(self.cmd_Options)
+        
+        self.tray_menu.addSeparator()
+        
         self.action_tray_exit = self.tray_menu.addAction(tr("Exit"))
         self.action_tray_exit.triggered.connect(self.close)
         # We DO NOT setContextMenu(self.tray_menu) because on macOS Accessory mode,
@@ -931,6 +936,7 @@ class MainWindow(QMainWindow):
         if hasattr(self, "tray_icon") and self.tray_icon:
             self.tray_icon.setToolTip(tr("ATBCmder"))
             self.action_tray_restore.setText(tr("Show Main Window"))
+            self.action_tray_options.setText(tr("Options"))
             self.action_tray_exit.setText(tr("Exit"))
 
         # Retranslate F-keys

@@ -7186,12 +7186,6 @@ msgstr "切换 Numlock"
 msgid "Toggle Quick View Panel"
 msgstr "切换快速查看面板"
 
-msgid "&Quick View Panel"
-msgstr "快速查看面板(&Q)"
-
-msgid "Quick &View Panel"
-msgstr "快速查看面板(&Q)"
-
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Toggle Show/Hide Files"
 msgstr "切换显示/隐藏文件"
@@ -8035,12 +8029,12 @@ msgstr "请打开系统设置 → 隐私与安全性 → 完全磁盘访问权�
 msgid "Opening file picker…"
 msgstr "正在打开文件选择器…"
 
-msgid "Minimize to system tray"
-msgstr "最小化自动隐藏到托盘"
 
-msgid "Show Main Window"
-msgstr "打开主界面"
+msgid "Are you sure you want to PERMANENTLY delete the selected files from the network share?\n(Network files cannot be sent to the Trash)"
+msgstr "您确定要永久删除所选的网络共享文件吗？\n（网络文件无法放入回收站，删除后不可恢复）"
 
-msgid "Hide Main Window"
-msgstr "隐藏主界面"
+msgid "Confirm Network Delete"
+msgstr "确认删除网络文件"
 
+msgid "Delete Network Files"
+msgstr "删除网络文件"

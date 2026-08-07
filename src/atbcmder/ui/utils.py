@@ -48,18 +48,32 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIc
 
 def get_app_icon() -> QIcon:
     """Return the main application icon using AppIcon.icns."""
-    root_p = Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
-    if root_p.exists():
-        return QIcon(str(root_p))
-        
+    import sys
+    
+    candidates = [
+        # Packaged path
+        Path(sys.executable).parent / "resource" / "AppIcon.icns",
+        # Source path
+        Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
+    ]
+    
+    for c in candidates:
+        if c.exists():
+            return QIcon(str(c))
+            
     # Fallbacks
-    icons_dir = Path(__file__).parent.parent / "resources" / "icons"
-    p = icons_dir / "logo2.png"
-    if p.exists():
-        return QIcon(str(p))
-    root_p = Path(__file__).parent.parent.parent.parent / "resource" / "images" / "logo2.png"
-    if root_p.exists():
-        return QIcon(str(root_p))
+    fallback_pngs = [
+        Path(sys.executable).parent / "resource" / "images" / "IconComposer-iOS-Default-1024x1024@1x.png",
+        Path(__file__).parent.parent.parent.parent / "resource" / "images" / "IconComposer-iOS-Default-1024x1024@1x.png",
+        Path(__file__).parent.parent / "resources" / "icons" / "logo2.png",
+        Path(sys.executable).parent / "resource" / "images" / "logo2.png",
+        Path(__file__).parent.parent.parent.parent / "resource" / "images" / "logo2.png"
+    ]
+    
+    for p in fallback_pngs:
+        if p.exists():
+            return QIcon(str(p))
+            
     return get_action_icon(None, "cm_restorefromtray")
 
 

@@ -135,7 +135,7 @@ build_single_arch() {
     mkdir -p "$ARCH_OUTPUT_DIR"
 
     # Ensure icon exists and is up to date
-    local LOGO_PATH="resource/images/logo2.png"
+    local LOGO_PATH="resource/images/IconComposer-iOS-Default-1024x1024@1x.png"
     if [ ! -f "$ICON_PATH" ] || [ "$LOGO_PATH" -nt "$ICON_PATH" ]; then
         echo "Icon not found or outdated! Generating icon first..."
         ./scripts/build_icons.sh

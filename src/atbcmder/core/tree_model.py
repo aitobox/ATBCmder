@@ -2,7 +2,10 @@ from __future__ import annotations
 import os
 import logging
 import typing
-from PySide6.QtCore import QAbstractItemModel, QModelIndex, Qt, QObject
+from datetime import datetime
+from PySide6.QtCore import QAbstractItemModel, QModelIndex, Qt, QObject, QFileInfo
+from PySide6.QtWidgets import QFileIconProvider
+from atbcmder.core.i18n import tr
 from .fs_model import FileEntry
 from atbcmder.core.archive_drivers import get_driver
 
@@ -31,6 +34,7 @@ class DirTreeModel(QAbstractItemModel):
     def __init__(self, root_path: str = "/", show_files: bool = False, parent: QObject | None = None):
         super().__init__(parent)
         self.show_files = show_files
+        self.icon_provider = QFileIconProvider()
         self.root_entry = FileEntry(filepath=root_path, display_name=os.path.basename(root_path) or "/")
         self.root_node = TreeNode(self.root_entry)
         
@@ -110,13 +114,53 @@ class DirTreeModel(QAbstractItemModel):
         return parent_node.child_count()
 
     def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
-        return 1
+        return 4
+
+    def headerData(self, section: int, orientation: Qt.Orientation, role: int = Qt.ItemDataRole.DisplayRole) -> typing.Any:
+        if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
+            headers = [tr("Name"), tr("Date Modified"), tr("Size"), tr("Type")]
+            if 0 <= section < 4:
+                return headers[section]
+        return None
 
     def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> typing.Any:
         if not index.isValid(): return None
         node = index.internalPointer()
+        col = index.column()
+
         if role == Qt.ItemDataRole.DisplayRole:
-            return node.entry.name
+            if col == 0:
+                return node.entry.name
+            elif col == 1:
+                return datetime.fromtimestamp(node.entry.mtime).strftime("%Y/%m/%d %H:%M") if node.entry.mtime else ""
+            elif col == 2:
+                if node.entry.is_dir or node.entry.size < 0:
+                    return ""
+                size = float(node.entry.size)
+                for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
+                    if size < 1024:
+                        return f"{int(size)} {unit}" if unit == 'B' else f"{size:.1f} {unit}"
+                    size /= 1024.0
+                return f"{size:.1f} PB"
+            elif col == 3:
+                if node.entry.is_dir:
+                    return tr("Folder")
+                ext = getattr(node.entry, "extension", os.path.splitext(node.entry.name)[1])
+                return ext if ext else tr("File")
+
+        elif role == Qt.ItemDataRole.DecorationRole and col == 0:
+            if not node.entry.path.startswith("vfs://"):
+                file_info = QFileInfo(node.entry.path)
+                return self.icon_provider.icon(file_info)
+            else:
+                return self.icon_provider.icon(
+                    QFileIconProvider.IconType.Folder if node.entry.is_dir else QFileIconProvider.IconType.File
+                )
+
+        elif role == Qt.ItemDataRole.TextAlignmentRole:
+            if col == 2:
+                return Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+
         return None
 
     def hasChildren(self, parent: QModelIndex = QModelIndex()) -> bool:
@@ -141,3 +185,4 @@ class DirTreeModel(QAbstractItemModel):
             self.endInsertRows()
             
         parent_node.fetched = True
+

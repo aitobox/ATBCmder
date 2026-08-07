@@ -151,9 +151,9 @@ class _EditPanel(QWidget):
         # Connect signals for live URI preview
         for w in (self.label_edit, self.host_edit, self.port_edit,
                   self.user_edit, self.path_edit):
-            w.textChanged.connect(self.changed.emit)
-        self.scheme_combo.currentIndexChanged.connect(self.changed.emit)
-        self.remember_cb.stateChanged.connect(self.changed.emit)
+            w.textChanged.connect(lambda _: self.changed.emit())
+        self.scheme_combo.currentIndexChanged.connect(lambda _: self.changed.emit())
+        self.remember_cb.stateChanged.connect(lambda _: self.changed.emit())
 
         self.setEnabled(False)  # disabled until a connection is selected or "New" is clicked
 
@@ -177,7 +177,7 @@ class _EditPanel(QWidget):
         self.port_edit.setText(str(conn.port) if conn.port else "")
         self.user_edit.setText(conn.user)
         # Fetch password lazily from keyring (avoids prompt until actually edited/viewed)
-        actual_password = self._cm.get_password(conn.label) if self._cm else conn.password
+        actual_password = getattr(self, "_cm").get_password(conn.label) if hasattr(self, "_cm") else conn.password
         self.pass_edit.setText(actual_password)
         self.path_edit.setText(conn.remote_path or "/")
         self.remember_cb.setChecked(conn.save_password)
@@ -300,6 +300,7 @@ class ConnectionManagerDialog(QDialog):
         right_layout.setContentsMargins(4, 0, 0, 0)
 
         self._edit = _EditPanel()
+        self._edit._cm = self._cm
         right_layout.addWidget(self._edit)
 
         # Action buttons at bottom of form

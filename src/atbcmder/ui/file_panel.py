@@ -933,7 +933,33 @@ class FilePanel(QWidget):
         self.path_edit.setStyleSheet("QLineEdit { border: 1px solid #CCC; padding: 2px; }")
         
         self.tab_widget = QTabWidget(self)
-        self.tab_widget.setStyleSheet("QTabWidget::tab-bar { alignment: left; }")
+        self.tab_widget.setStyleSheet("""
+            QTabWidget::tab-bar { 
+                alignment: left; 
+            }
+            QTabWidget::pane {
+                border: 1px solid rgba(128, 128, 128, 0.3);
+                border-radius: 6px;
+                top: -1px;
+            }
+            QTabBar::tab {
+                background: transparent;
+                border: 1px solid transparent;
+                border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+                padding: 6px 14px;
+                margin-right: 2px;
+                border-top-left-radius: 6px;
+                border-top-right-radius: 6px;
+            }
+            QTabBar::tab:selected {
+                background: palette(window);
+                border: 1px solid rgba(128, 128, 128, 0.3);
+                border-bottom-color: palette(window);
+            }
+            QTabBar::tab:hover:!selected {
+                background: rgba(128, 128, 128, 0.1);
+            }
+        """)
         self.tab_widget.setTabsClosable(True)
         self.tab_widget.setMovable(True)
         self.tab_widget.tabBar().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)

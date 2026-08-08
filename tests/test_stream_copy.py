@@ -174,7 +174,7 @@ def test_stream_copy_worker_conflict_resolution():
     conflicts1 = []
     def on_conflict1(src, dst):
         conflicts1.append((src, dst))
-        worker1.resolve_conflict("skip")
+        worker1.wake_for_conflict("skip")
 
     worker1.conflict_detected.connect(on_conflict1)
     worker1.run()
@@ -191,7 +191,7 @@ def test_stream_copy_worker_conflict_resolution():
     conflicts2 = []
     def on_conflict2(src, dst):
         conflicts2.append((src, dst))
-        worker2.resolve_conflict("overwrite")
+        worker2.wake_for_conflict("overwrite")
 
     worker2.conflict_detected.connect(on_conflict2)
     worker2.run()

@@ -52,11 +52,76 @@ def test_tree_model_columns(qtbot, tmp_path):
     assert model.data(idx_file_col0, Qt.ItemDataRole.DisplayRole) == "test.txt"
     assert model.data(idx_file_col1, Qt.ItemDataRole.DisplayRole) != ""  # Date modified
     assert model.data(idx_file_col2, Qt.ItemDataRole.DisplayRole) == "5 B"  # Size of "hello"
-    assert model.data(idx_file_col3, Qt.ItemDataRole.DisplayRole) == ".txt"
+    assert model.data(idx_file_col3, Qt.ItemDataRole.DisplayRole) == "txt"
     
     # Decoration role col 0
     assert model.data(idx_file_col0, Qt.ItemDataRole.DecorationRole) is not None
     # Text alignment col 2
     assert model.data(idx_file_col2, Qt.ItemDataRole.TextAlignmentRole) == (Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+
+
+def test_tree_model_sorting(qtbot, tmp_path):
+    sub = tmp_path / "subfolder"
+    sub.mkdir()
+    (sub / "z_child.txt").write_text("child")
+    (sub / "a_child.txt").write_text("child")
+
+    z_file = tmp_path / "z_file.txt"
+    a_file = tmp_path / "a_file.bin"
+    z_file.write_text("hello world long")
+    a_file.write_text("hi")
+
+    # Set explicit mtime: a_file older, z_file newer
+    os.utime(str(a_file), (1000, 1000))
+    os.utime(str(z_file), (2000, 2000))
+    
+    model = DirTreeModel(str(tmp_path), show_files=True)
+    
+    # Fetch children of subfolder to test recursive node sorting
+    sub_idx = model.index(0, 0)
+    assert model.data(sub_idx) == "subfolder"
+    model.fetchMore(sub_idx)
+    assert model.data(model.index(0, 0, sub_idx)) == "a_child.txt"
+    assert model.data(model.index(1, 0, sub_idx)) == "z_child.txt"
+    
+    # Directories are listed first: row 0 is subfolder, row 1 & 2 are files
+    assert model.data(model.index(0, 0)) == "subfolder"
+    assert model.data(model.index(1, 0)) == "a_file.bin"
+    assert model.data(model.index(2, 0)) == "z_file.txt"
+    
+    # Sort descending by Name (column 0)
+    model.sort(0, Qt.SortOrder.DescendingOrder)
+    assert model.data(model.index(0, 0)) == "z_file.txt"
+    assert model.data(model.index(1, 0)) == "a_file.bin"
+    assert model.data(model.index(2, 0)) == "subfolder"
+    # Check recursive sort of subfolder children
+    assert model.data(model.index(0, 0, sub_idx)) == "z_child.txt"
+    assert model.data(model.index(1, 0, sub_idx)) == "a_child.txt"
+
+    # Sort ascending by Size (column 2): subfolder (size -1), a_file.bin (2 B), z_file.txt (16 B)
+    model.sort(2, Qt.SortOrder.AscendingOrder)
+    assert model.data(model.index(0, 0)) == "subfolder"
+    assert model.data(model.index(1, 0)) == "a_file.bin"
+    assert model.data(model.index(2, 0)) == "z_file.txt"
+
+    # Sort ascending by Extension (column 3): bin vs txt
+    model.sort(3, Qt.SortOrder.AscendingOrder)
+    assert model.data(model.index(0, 0)) == "subfolder"
+    assert model.data(model.index(1, 0)) == "a_file.bin"
+    assert model.data(model.index(2, 0)) == "z_file.txt"
+
+    # Sort descending by Extension (column 3): txt vs bin
+    model.sort(3, Qt.SortOrder.DescendingOrder)
+    assert model.data(model.index(0, 0)) == "z_file.txt"
+    assert model.data(model.index(1, 0)) == "a_file.bin"
+    assert model.data(model.index(2, 0)) == "subfolder"
+
+    # Sort ascending by Date Modified (column 1): a_file (mtime 1000) then z_file (mtime 2000)
+    model.sort(1, Qt.SortOrder.AscendingOrder)
+    assert model.data(model.index(0, 0)) == "subfolder"
+    assert model.data(model.index(1, 0)) == "a_file.bin"
+    assert model.data(model.index(2, 0)) == "z_file.txt"
+
+
 
 

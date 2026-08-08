@@ -80,6 +80,10 @@ class StreamCopyWorker(QThread):
         self._resolution: Optional[str] = None
         self._always_overwrite = False
         self._always_skip = False
+        
+        # Caches to drastically reduce network overhead for VFS during batch copies
+        self._dir_ls_cache: dict[str, set[str]] = {}
+        self._created_dirs: set[str] = set()
 
     def resolve_conflict(self, resolution: str) -> None:
         self._mutex.lock()
@@ -123,27 +127,24 @@ class StreamCopyWorker(QThread):
         target_path: str,
     ) -> tuple[bool, str]:
         """Check if destination file exists and handle conflict resolution. Returns (should_copy, final_dst_path)."""
-        if hasattr(dst_fs, "invalidate_cache"):
-            try:
-                dst_fs.invalidate_cache(dst_fs._parent(target_path))
-            except Exception:
-                try:
-                    dst_fs.invalidate_cache()
-                except Exception:
-                    pass
-
         def _safe_exists(fs: AbstractFileSystem, path: str) -> bool:
-            if fs.exists(path):
-                return True
-            try:
-                parent = fs._parent(path)
-                target_norm = path.strip("/")
-                for entry in fs.ls(parent, detail=False):
-                    if entry.strip("/") == target_norm:
-                        return True
-            except Exception:
-                pass
-            return False
+            parent = fs._parent(path)
+            target_norm = path.strip("/")
+            
+            # Use cached ls if available to avoid O(N) network calls per file
+            if parent not in self._dir_ls_cache:
+                if hasattr(fs, "invalidate_cache"):
+                    try:
+                        fs.invalidate_cache(parent)
+                    except Exception:
+                        pass
+                try:
+                    entries = fs.ls(parent, detail=False)
+                    self._dir_ls_cache[parent] = {e.strip("/") for e in entries}
+                except Exception:
+                    self._dir_ls_cache[parent] = set()
+                    
+            return target_norm in self._dir_ls_cache[parent]
 
         if not _safe_exists(dst_fs, target_path):
             return True, target_path
@@ -222,14 +223,24 @@ class StreamCopyWorker(QThread):
 
         return total_bytes
 
+    def _safe_makedirs(self, fs: AbstractFileSystem, path: str) -> None:
+        norm_path = path.rstrip("/")
+        if not norm_path or norm_path in self._created_dirs:
+            return
+        fs.makedirs(norm_path, exist_ok=True)
+        self._created_dirs.add(norm_path)
+
     def run(self) -> None:
         """Execute the streaming copy/move operation."""
         try:
+            # Emit early progress to prevent UI hanging on "Initializing..."
+            self.progress_updated.emit(0, 0, tr("Calculating files..."))
+
             vm = VFSManager.get_instance()
             dst_fs, clean_dest_dir = vm.get_fs(self.dest_dir)
 
-            if clean_dest_dir and not dst_fs.exists(clean_dest_dir):
-                dst_fs.makedirs(clean_dest_dir, exist_ok=True)
+            if clean_dest_dir:
+                self._safe_makedirs(dst_fs, clean_dest_dir)
 
             total_bytes = self._calculate_total_bytes()
             copied_bytes = 0
@@ -270,7 +281,7 @@ class StreamCopyWorker(QThread):
 
                 elif src_fs.isdir(clean_src):
                     target_base_dir = target_item_path
-                    dst_fs.makedirs(target_base_dir, exist_ok=True)
+                    self._safe_makedirs(dst_fs, target_base_dir)
 
                     for root, dirs, files in src_fs.walk(clean_src):
                         if self._cancelled:
@@ -283,7 +294,7 @@ class StreamCopyWorker(QThread):
                             curr_dst_dir = posixpath.join(target_base_dir, rel_path.lstrip("/"))
 
                         for d in dirs:
-                            dst_fs.makedirs(posixpath.join(curr_dst_dir, d.lstrip("/")), exist_ok=True)
+                            self._safe_makedirs(dst_fs, posixpath.join(curr_dst_dir, d.lstrip("/")))
 
                         for f in files:
                             if self._cancelled:

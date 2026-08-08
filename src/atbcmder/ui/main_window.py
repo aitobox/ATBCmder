@@ -255,6 +255,10 @@ class MainWindow(QMainWindow):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         
         self.setStyleSheet("""
+            QMainWindow {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                            stop:0 #E0EAFC, stop:1 #CFDEF3);
+            }
             QToolBar {
                 border: none;
                 border-top: 1px solid rgba(128, 128, 128, 0.2);

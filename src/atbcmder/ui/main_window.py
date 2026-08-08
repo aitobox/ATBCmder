@@ -257,6 +257,8 @@ class MainWindow(QMainWindow):
         self.setStyleSheet("""
             QToolBar {
                 border: none;
+                border-top: 1px solid rgba(128, 128, 128, 0.2);
+                border-bottom: 1px solid rgba(128, 128, 128, 0.3);
                 padding: 4px;
                 background: transparent;
             }

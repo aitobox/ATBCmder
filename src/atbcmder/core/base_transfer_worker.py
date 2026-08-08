@@ -14,9 +14,8 @@ from PySide6.QtCore import QMutex, QObject, QThread, QWaitCondition, Signal
 class BaseTransferWorker(QThread):
     """Abstract base worker thread for long-running transfer operations."""
 
-    # Signals
-    # (current_file, files_done, files_total, bytes_done, bytes_total, bytes_sec, est_sec)
-    progress_detailed = Signal(str, int, int, int, int, float, float)
+    # (current_file, bytes_done, bytes_total, files_done, files_total, speed_bps, eta_seconds)
+    progress_detailed = Signal(str, float, float, int, int, float, float)
     conflict_detected = Signal(str, str)
     finished = Signal(bool, str)
 
@@ -38,16 +37,19 @@ class BaseTransferWorker(QThread):
         self._pause_mutex = QMutex()
         self._pause_cond = QWaitCondition()
 
+        self._resolution: Optional[str] = None
         self._mutex = QMutex()
         self._wait_cond = QWaitCondition()
-        self._resolution: Optional[str] = None
 
     def cancel(self) -> None:
         """Cancel the operation immediately."""
         self._cancelled = True
-        if self._paused:
-            self.resume()
-        self.wake_for_conflict(None)
+        self.wake_for_conflict("cancel")
+        self._pause_mutex.lock()
+        try:
+            self._pause_cond.wakeAll()
+        finally:
+            self._pause_mutex.unlock()
 
     def pause(self) -> None:
         """Pause the ongoing transfer."""
@@ -111,10 +113,10 @@ class BaseTransferWorker(QThread):
 
         self.progress_detailed.emit(
             current_file,
+            float(self._bytes_copied),
+            float(self._bytes_total or self._total_bytes),
             self._files_copied,
             self._files_total or self._total_files,
-            self._bytes_copied,
-            self._bytes_total or self._total_bytes,
-            bytes_sec,
-            est_sec,
+            float(bytes_sec),
+            float(est_sec),
         )

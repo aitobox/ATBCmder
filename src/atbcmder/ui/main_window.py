@@ -249,7 +249,27 @@ class MainWindow(QMainWindow):
 
     def __init__(self) -> None:
         super().__init__()
+        
+        # MacOS native UI adjustments
         self.setUnifiedTitleAndToolBarOnMac(True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+        
+        self.setStyleSheet("""
+            QToolBar {
+                border: none;
+                padding: 4px;
+                background: transparent;
+            }
+            QStatusBar {
+                border: none;
+                background: transparent;
+                font-size: 11px;
+            }
+            QTreeView::item {
+                padding: 4px;
+            }
+        """)
+
         self._cfg = Config()
         self.clipboard_service = self._cfg.clipboard_service
         self.setWindowTitle(tr("ATBCmder"))

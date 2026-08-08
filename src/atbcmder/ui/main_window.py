@@ -259,6 +259,9 @@ class MainWindow(QMainWindow):
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                                             stop:0 #E0EAFC, stop:1 #CFDEF3);
             }
+            QWidget#centralWidget, FilePanel {
+                background: transparent;
+            }
             QToolBar {
                 border: none;
                 border-top: 1px solid rgba(128, 128, 128, 0.2);
@@ -297,6 +300,7 @@ class MainWindow(QMainWindow):
         # 3. Central widget layout (原代码)
         # Central widget layout
         central_widget = QWidget(self)
+        central_widget.setObjectName("centralWidget")
         self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
         main_layout.setContentsMargins(8, 8, 8, 8)

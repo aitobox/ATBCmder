@@ -218,8 +218,11 @@ class WindowsElevator(ElevatorBase):
     def _quote(arg: str) -> str:
         if not arg:
             return '""'
-        import subprocess
-        return subprocess.list2cmdline([arg])
+        # Escape quotes by doubling them
+        arg = arg.replace('"', '""')
+        # Escape percent signs by doubling them
+        arg = arg.replace('%', '%%')
+        return f'"{arg}"'
 
 
 

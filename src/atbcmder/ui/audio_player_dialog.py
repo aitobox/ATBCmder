@@ -30,60 +30,65 @@ class AudioPlayerDialog(QDialog):
         self.setWindowTitle(tr("Audio Player"))
         self.resize(800, 500)
         
-        # Apply premium dark styling
+        # Apply modern cool blue styling matching the main app
         self.setStyleSheet("""
             QDialog {
-                background-color: #E6F3FF; /* Light blue background */
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #E0EAFC, stop:1 #CFDEF3);
                 color: #2c3e50;
             }
             QListWidget {
-                background-color: #FFFFFF;
+                background-color: rgba(255, 255, 255, 0.4);
                 color: #2c3e50;
-                border: 1px solid #1abc9c;
+                border: 1px solid rgba(128, 128, 128, 0.3);
                 border-radius: 8px;
                 padding: 8px;
                 font-size: 14px;
             }
             QListWidget::item {
                 padding: 5px;
-                border-bottom: 1px solid #E6F3FF;
+                border-bottom: 1px solid rgba(128, 128, 128, 0.1);
             }
             QListWidget::item:selected {
-                background-color: #1abc9c;
-                color: #ffffff;
+                background-color: rgba(255, 255, 255, 0.8);
+                color: #2c3e50;
+                border-radius: 4px;
+            }
+            QListWidget::item:hover:!selected {
+                background-color: rgba(255, 255, 255, 0.3);
                 border-radius: 4px;
             }
             QPushButton {
-                background-color: #2980b9;
-                color: white;
-                border: none;
+                background-color: rgba(255, 255, 255, 0.5);
+                color: #2c3e50;
+                border: 1px solid rgba(128, 128, 128, 0.2);
                 border-radius: 6px;
-                padding: 10px 20px;
+                padding: 8px 16px;
                 font-weight: bold;
                 font-size: 14px;
             }
             QPushButton:hover {
-                background-color: #3498db;
+                background-color: rgba(255, 255, 255, 0.8);
+                border: 1px solid rgba(128, 128, 128, 0.3);
             }
             QPushButton:pressed {
-                background-color: #1f618d;
+                background-color: rgba(255, 255, 255, 0.3);
             }
             QLabel {
-                color: #34495e;
+                color: #2c3e50;
             }
             QSlider::groove:horizontal {
-                border: 1px solid #1abc9c;
-                height: 8px;
-                background: #BDC3C7;
+                border: 1px solid rgba(128, 128, 128, 0.3);
+                height: 6px;
+                background: rgba(255, 255, 255, 0.5);
                 margin: 2px 0;
-                border-radius: 4px;
+                border-radius: 3px;
             }
             QSlider::handle:horizontal {
-                background: #1abc9c;
-                border: 1px solid #16a085;
-                width: 16px;
+                background: #FFFFFF;
+                border: 1px solid rgba(128, 128, 128, 0.5);
+                width: 14px;
                 margin: -4px 0;
-                border-radius: 8px;
+                border-radius: 7px;
             }
         """)
         

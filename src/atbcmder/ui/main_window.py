@@ -249,7 +249,36 @@ class MainWindow(QMainWindow):
 
     def __init__(self) -> None:
         super().__init__()
-        self.setUnifiedTitleAndToolBarOnMac(True)
+        
+        # MacOS native UI adjustments
+        # self.setUnifiedTitleAndToolBarOnMac(True) # Removed to allow custom gradient backgrounds
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+        
+        self.setStyleSheet("""
+            QMainWindow {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                            stop:0 #E0EAFC, stop:1 #CFDEF3);
+            }
+            QWidget#centralWidget, FilePanel, QTabBar {
+                background: transparent;
+            }
+            QToolBar {
+                border: none;
+                border-top: 1px solid rgba(128, 128, 128, 0.2);
+                border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+                padding: 4px;
+                background: transparent;
+            }
+            QStatusBar {
+                border: none;
+                background: transparent;
+                font-size: 11px;
+            }
+            QTreeView::item {
+                padding: 4px;
+            }
+        """)
+
         self._cfg = Config()
         self.clipboard_service = self._cfg.clipboard_service
         self.setWindowTitle(tr("ATBCmder"))
@@ -271,6 +300,7 @@ class MainWindow(QMainWindow):
         # 3. Central widget layout (原代码)
         # Central widget layout
         central_widget = QWidget(self)
+        central_widget.setObjectName("centralWidget")
         self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
         main_layout.setContentsMargins(8, 8, 8, 8)

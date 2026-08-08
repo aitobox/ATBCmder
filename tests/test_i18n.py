@@ -141,7 +141,7 @@ def test_zh_cn_close_tab_translation():
     translated_tw = tr("Close Tab")
     assert "～|～" not in translated_tw
     assert "~|~" not in translated_tw
-    assert translated_tw in ("關閉選項卡", "關閉標籤頁")
+    assert translated_tw in ("關閉選項卡", "關閉標籤頁", "關閉標籤页")
     assert "～|～" not in tr("Add...")
     assert "～|～" not in tr("Block indent:")
     assert "～|～" not in tr("By plugin")

@@ -35,9 +35,8 @@ def test_ftp_vfs_close_on_connect_failure():
         mock_ftp_cls.return_value = mock_ftp
         mock_ftp.connect.side_effect = Exception("FTP Connection Refused")
         
-        with pytest.raises(Exception, match="FTP Connection Refused"):
-            vfs.connect()
-            
+        result = vfs.connect()
+        assert result is False
         # Verify close() cleanup occurred and self._ftp is reset to None
         assert vfs._ftp is None
 

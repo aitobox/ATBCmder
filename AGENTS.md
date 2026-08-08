@@ -116,7 +116,11 @@ Tasks tagged by priority in the filename (numbered roughly by priority). Start w
 5. **FileEntry**: `__slots__` for memory efficiency; `FileEntry.virtual()` for non-fs entries
 6. **VFS prefix**: Archive paths use `vfs://{absolute_path}/{child_name}` format
 7. **Config**: XML-based, compatible with original PASCAL `atbcmder.xml`
-8. **Error handling**: Return `FileOpResult(success, message)` from ops; no bare `except:`
+8. **Error & Edge Case Handling**: 
+   - Return `FileOpResult(success, message)` from ops; no bare `except:`.
+   - **MUST auto-handle or prompt for file collisions** (e.g., overwrite, skip, rename).
+   - **MUST gracefully handle OS limitations** (e.g., access denied, path too long).
+   - **MUST check for user cancellation** periodically during long-running tasks.
 9. **Testing**: pytest, one file per module, use `PYTHONPATH=src` when running
 
 ## Key Architecture Decisions
@@ -128,11 +132,28 @@ Tasks tagged by priority in the filename (numbered roughly by priority). Start w
 - **VFS via URI prefix** — `vfs://` paths recognized by fs_model, navigate_to, navigate_parent
 - **Fusion style** — cross-platform look, macOS native menu bar enabled
 
+## AI Execution Protocol: "Think One Step Ahead"
+
+To ensure enterprise-grade robustness, you must NEVER only implement the "happy path". Before outputting any code for a task, you must follow these steps:
+
+**Step 1: Pre-Implementation Reflection (Edge Case Analysis)**
+Before writing code, explicitly list potential edge cases and error states in a brief text response. For example:
+- **File Operations**: What happens if the target exists? (Prompt overwrite/skip/auto-rename). What if there's a permission error, disk full, or it's a symlink/hidden file?
+- **UI/UX**: Does the UI freeze? (Requires QThread/progress dialog). Can the user cancel mid-operation? 
+- **Data Integrity**: What if the network drops during a VFS operation?
+
+**Step 2: Reference Original Robustness**
+Search the original Pascal source (`.doublecmd/`) to see how it handled the edge cases you just identified. Your Python port must match or exceed that level of detail.
+
+**Step 3: Draft & Double Check**
+Do not output the code immediately. Pause and internally review your logic: "Are there any missing details? Did I fabricate any API methods? Did I include full i18n support as required?" Only generate the code after this self-correction.
+
 ## Remember
 
 This is a port, not a redesign. When implementing a Pascal feature:
-1. Read the Pascal source in `src/` or `units/` for reference
-2. Match the behavior, not the implementation language
-3. Use idiomatic Python + Qt patterns, not transliterated Pascal
-4. Add tests alongside implementation
-5. No matter what function you complete, please don't forget to include multilingual support and do a good job with i18n.
+1. Read the Pascal source in `src/` or `units/` for reference.
+2. Match the behavior, not the implementation language.
+3. Use idiomatic Python + Qt patterns, not transliterated Pascal.
+4. Add tests alongside implementation.
+5. **i18n is Mandatory**: No matter what function you complete, always wrap user-facing strings for translation.
+6. **Be Comprehensive, Not Lazy**: Anticipate problems before the user finds them. Handle name conflicts, missing permissions, and empty states proactively. Don't wait for explicit instructions to write robust code.

@@ -946,7 +946,7 @@ class FilePanel(QWidget):
                 background: transparent;
                 border: 1px solid transparent;
                 border-bottom: 1px solid rgba(128, 128, 128, 0.3);
-                padding: 6px 14px;
+                padding: 3px 12px;
                 margin-right: 2px;
                 border-top-left-radius: 6px;
                 border-top-right-radius: 6px;

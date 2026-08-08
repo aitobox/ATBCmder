@@ -38,6 +38,9 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --include-package=smbprotocol \
     --include-package=paramiko \
     --include-package=webdav4 \
+    --include-package=keyring \
+    --include-package=pynput \
+    --include-package=send2trash \
     --include-data-dir=resource=resource \
     --nofollow-import-to=PySide6.QtWebEngineWidgets \
     --nofollow-import-to=PySide6.QtWebEngineCore \

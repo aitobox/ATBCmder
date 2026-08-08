@@ -51,7 +51,6 @@ class StreamCopyWorker(QThread):
     """
 
     progress_updated = Signal(int, int, str)  # (copied_bytes, total_bytes, current_file)
-    progress_detailed = Signal(str, float, float, int, int, float, float)  # (current_file, bytes_done, total_bytes, f_done, f_total, speed, eta)
     conflict_detected = Signal(str, str)     # (src_path, dst_path)
     operation_completed = Signal(bool, str)   # (success, message)
     operation_failed = Signal(str)            # (error_msg)

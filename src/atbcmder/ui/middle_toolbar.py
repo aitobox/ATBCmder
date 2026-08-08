@@ -39,6 +39,8 @@ class MiddleToolBarWidget(QWidget):
         self._is_horizontal_panels = is_horizontal
         dir_mode = QBoxLayout.Direction.LeftToRight if is_horizontal else QBoxLayout.Direction.TopToBottom
         self.layout.setDirection(dir_mode)
+        
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
 
         if is_horizontal:
             self.setCursor(Qt.CursorShape.SplitVCursor)
@@ -47,6 +49,13 @@ class MiddleToolBarWidget(QWidget):
             self.setMaximumWidth(16777215)
             self.setMinimumHeight(0)
             self.setMaximumHeight(36)
+            self.setStyleSheet("""
+                MiddleToolBarWidget {
+                    border-top: 1px solid rgba(128, 128, 128, 0.2);
+                    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+                    background: transparent;
+                }
+            """)
         else:
             self.setCursor(Qt.CursorShape.SplitHCursor)
             self.setFixedWidth(40)
@@ -54,6 +63,13 @@ class MiddleToolBarWidget(QWidget):
             self.setMaximumHeight(16777215)
             self.setMinimumWidth(0)
             self.setMaximumWidth(40)
+            self.setStyleSheet("""
+                MiddleToolBarWidget {
+                    border-left: 1px solid rgba(128, 128, 128, 0.2);
+                    border-right: 1px solid rgba(128, 128, 128, 0.3);
+                    background: transparent;
+                }
+            """)
 
         for i in range(self.layout.count()):
             item = self.layout.itemAt(i)

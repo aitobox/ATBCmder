@@ -84,19 +84,19 @@ class SambaMounter(BaseNetworkVFS):
 
         user_pass = ""
         if self._url.user:
-            if self._password:
-                user_pass = f"{urllib.parse.quote(self._url.user)}:{urllib.parse.quote(self._password)}@"
-            else:
-                user_pass = f"{urllib.parse.quote(self._url.user)}@"
+            user_pass = f"{urllib.parse.quote(self._url.user)}@"
 
         port_str = f":{self._port}" if self._port and self._port != 445 else ""
         smb_url = f"//{user_pass}{self._url.host}{port_str}/{share}"
 
         cmd = ["mount_smbfs", smb_url, self.local_mount_path]
+        
+        # Pass password securely via stdin to prevent process list exposure
+        input_data = f"{self._password}\n".encode("utf-8") if self._password else None
 
         try:
             result = subprocess.run(
-                cmd, check=False, capture_output=True, timeout=15
+                cmd, check=False, capture_output=True, timeout=15, input=input_data
             )
             if result.returncode == 0:
                 self._connected = True

@@ -1626,7 +1626,7 @@ class FilePanel(QWidget):
         if model and (model.current_path.startswith("vfs://") or not os.path.exists(model.current_path)):
             from ..core.config import _default_panel_path
             prev_history = getattr(model, "_nav_history", None)
-            prev_path = prev_history.current() if (prev_history and hasattr(prev_history, "current") and prev_history.current() != model.current_path) else None
+            prev_path = prev_history.current if (prev_history and hasattr(prev_history, "current") and prev_history.current != model.current_path) else None
             fallback = prev_path or _default_panel_path()
             if model.current_path != fallback:
                 model.navigate_to(fallback, push_history=False)

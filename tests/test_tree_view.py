@@ -77,3 +77,25 @@ def test_tree_view_on_clicked_invalid_index(qtbot, tmp_path):
     
     with qtbot.assertNotEmitted(view.path_selected):
         view._on_clicked(invalid_index)
+
+def test_tree_view_ui_configuration(qtbot, tmp_path):
+    from PySide6.QtWidgets import QAbstractItemView, QHeaderView
+    view = DirTreeView(root_path=str(tmp_path))
+    qtbot.addWidget(view)
+
+    assert view.isSortingEnabled()
+    assert view.selectionBehavior() == QAbstractItemView.SelectionBehavior.SelectRows
+    assert view.uniformRowHeights()
+    assert not view.isHeaderHidden()
+    assert view.header().sectionsClickable()
+    assert not view.header().stretchLastSection()
+    assert view.header().sectionResizeMode(0) == QHeaderView.ResizeMode.Stretch
+
+def test_tree_view_column_widths(qtbot, tmp_path):
+    view = DirTreeView(root_path=str(tmp_path))
+    qtbot.addWidget(view)
+
+    assert view.columnWidth(1) == 150
+    assert view.columnWidth(2) == 100
+    assert view.columnWidth(3) == 100
+

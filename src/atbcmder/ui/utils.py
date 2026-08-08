@@ -7,6 +7,30 @@ from pathlib import Path
 from PySide6.QtGui import QIcon
 
 
+_THEME_FALLBACKS = {
+    "cm_makedir": "folder-new",
+    "folder-new": "folder-new",
+    "cm_rename": "edit-rename",
+    "edit-rename": "edit-rename",
+    "cm_view": "document-preview",
+    "document-preview": "document-preview",
+    "cm_syncdirs": "folder-sync",
+    "folder-sync": "folder-sync",
+    "cm_copy": "edit-copy",
+    "cm_packfiles": "archive-insert",
+    "cm_unpackfiles": "archive-extract",
+    "cm_delete": "edit-delete",
+    "cm_search": "system-search",
+    "cm_refresh": "view-refresh",
+}
+
+_FALLBACKS = {
+    "folder-new": "cm_makedir.png",
+    "edit-rename": "cm_rename.png",
+    "document-preview": "cm_view.png",
+    "folder-sync": "cm_syncdirs.png",
+}
+
 def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIcon:
     """
     Load an icon from atbcmder/resources/icons/.
@@ -17,48 +41,23 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIc
     3. Manual fallback mapping for known mismatches in default definitions.
     4. Return empty QIcon() if not found.
     """
-    theme_fallbacks = {
-        "cm_makedir": "folder-new",
-        "folder-new": "folder-new",
-        "cm_rename": "edit-rename",
-        "edit-rename": "edit-rename",
-        "cm_view": "document-preview",
-        "document-preview": "document-preview",
-        "cm_syncdirs": "folder-sync",
-        "folder-sync": "folder-sync",
-        "cm_copy": "edit-copy",
-        "cm_packfiles": "archive-insert",
-        "cm_unpackfiles": "archive-extract",
-        "cm_delete": "edit-delete",
-        "cm_search": "system-search",
-        "cm_refresh": "view-refresh",
-    }
-    
     theme_name = None
-    if command_id and command_id.lower() in theme_fallbacks:
-        theme_name = theme_fallbacks[command_id.lower()]
-    elif icon_name and icon_name in theme_fallbacks:
-        theme_name = theme_fallbacks[icon_name]
+    if command_id and command_id.lower() in _THEME_FALLBACKS:
+        theme_name = _THEME_FALLBACKS[command_id.lower()]
+    elif icon_name and icon_name in _THEME_FALLBACKS:
+        theme_name = _THEME_FALLBACKS[icon_name]
         
     if theme_name and QIcon.hasThemeIcon(theme_name):
         return QIcon.fromTheme(theme_name)
 
     icons_dir = Path(__file__).parent.parent / "resources" / "icons"
 
-    # Custom fallback mapping for common mismatch names in default toolbar definitions
-    fallbacks = {
-        "folder-new": "cm_makedir.png",
-        "edit-rename": "cm_rename.png",
-        "document-preview": "cm_view.png",
-        "folder-sync": "cm_syncdirs.png",
-    }
-
     # 1. Try icon_name
     if icon_name:
         p = icons_dir / f"{icon_name}.png"
         if p.exists():
             return QIcon(str(p))
-        mapped_name = fallbacks.get(icon_name)
+        mapped_name = _FALLBACKS.get(icon_name)
         if mapped_name:
             p = icons_dir / mapped_name
             if p.exists():

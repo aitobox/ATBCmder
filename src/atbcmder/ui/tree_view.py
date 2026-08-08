@@ -35,6 +35,11 @@ class DirTreeView(QTreeView):
             self.setColumnWidth(1, 150)  # Date
             self.setColumnWidth(2, 100)  # Size
             self.setColumnWidth(3, 100)  # Type
+            
+            # Hide columns other than Name as requested
+            self.setColumnHidden(1, True)
+            self.setColumnHidden(2, True)
+            self.setColumnHidden(3, True)
 
     def _show_context_menu(self, pos: QPoint) -> None:
         menu = QMenu(self)

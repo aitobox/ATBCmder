@@ -11,11 +11,38 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIc
     """
     Load an icon from atbcmder/resources/icons/.
     Fallback order:
+    0. Native QIcon theme for common macOS operations (monochromatic)
     1. icon_name + '.png' if icon_name is specified.
     2. command_id.lower() + '.png' if command_id is specified.
     3. Manual fallback mapping for known mismatches in default definitions.
     4. Return empty QIcon() if not found.
     """
+    theme_fallbacks = {
+        "cm_makedir": "folder-new",
+        "folder-new": "folder-new",
+        "cm_rename": "edit-rename",
+        "edit-rename": "edit-rename",
+        "cm_view": "document-preview",
+        "document-preview": "document-preview",
+        "cm_syncdirs": "folder-sync",
+        "folder-sync": "folder-sync",
+        "cm_copy": "edit-copy",
+        "cm_packfiles": "archive-insert",
+        "cm_unpackfiles": "archive-extract",
+        "cm_delete": "edit-delete",
+        "cm_search": "system-search",
+        "cm_refresh": "view-refresh",
+    }
+    
+    theme_name = None
+    if command_id and command_id.lower() in theme_fallbacks:
+        theme_name = theme_fallbacks[command_id.lower()]
+    elif icon_name and icon_name in theme_fallbacks:
+        theme_name = theme_fallbacks[icon_name]
+        
+    if theme_name and QIcon.hasThemeIcon(theme_name):
+        return QIcon.fromTheme(theme_name)
+
     icons_dir = Path(__file__).parent.parent / "resources" / "icons"
 
     # Custom fallback mapping for common mismatch names in default toolbar definitions

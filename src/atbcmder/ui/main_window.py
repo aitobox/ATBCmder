@@ -251,7 +251,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         
         # MacOS native UI adjustments
-        self.setUnifiedTitleAndToolBarOnMac(True)
+        # self.setUnifiedTitleAndToolBarOnMac(True) # Removed to allow custom gradient backgrounds
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         
         self.setStyleSheet("""
@@ -259,7 +259,7 @@ class MainWindow(QMainWindow):
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                                             stop:0 #E0EAFC, stop:1 #CFDEF3);
             }
-            QWidget#centralWidget, FilePanel {
+            QWidget#centralWidget, FilePanel, QTabBar {
                 background: transparent;
             }
             QToolBar {

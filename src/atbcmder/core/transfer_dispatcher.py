@@ -60,6 +60,7 @@ class ProcessTransferWorker(QThread):
 
         env = dict(os.environ)
         env["PYTHONPATH"] = "src"
+        env["PYTHONIOENCODING"] = "utf-8"
 
         try:
             self.process = subprocess.Popen(
@@ -68,6 +69,7 @@ class ProcessTransferWorker(QThread):
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
+                encoding="utf-8",
                 env=env,
             )
         except Exception as e:

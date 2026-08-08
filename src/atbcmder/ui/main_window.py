@@ -2993,7 +2993,7 @@ class MainWindow(QMainWindow):
 
         if hasattr(self._op_worker, "progress_detailed"):
             self._op_worker.progress_detailed.connect(self._op_dialog.update_progress_detailed)
-        elif hasattr(self._op_worker, "progress_updated"):
+        if hasattr(self._op_worker, "progress_updated"):
             self._op_worker.progress_updated.connect(
                 lambda done, total, fname: self._op_dialog.update_progress_detailed(
                     fname, float(done), float(total), 1, 1, 0.0, 0.0
@@ -3005,10 +3005,9 @@ class MainWindow(QMainWindow):
 
         if hasattr(self._op_worker, "finished"):
             self._op_worker.finished.connect(self._on_operation_finished)
-        elif hasattr(self._op_worker, "operation_completed"):
-            self._op_worker.operation_completed.connect(
-                lambda success, msg: self._on_operation_finished(success, msg)
-            )
+        if hasattr(self._op_worker, "operation_completed"):
+            self._op_worker.operation_completed.connect(self._on_operation_finished)
+
 
         if hasattr(self._op_worker, "cancel"):
             self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
@@ -3259,7 +3258,7 @@ class MainWindow(QMainWindow):
                 self._op_dialog.exec()
 
 
-    def _on_operation_finished(self, success: bool, message: str) -> None:
+    def _on_operation_finished(self, success: bool = True, message: str = "") -> None:
         worker = self.sender()
         if worker in getattr(self, '_active_workers', set()):
             self._active_workers.discard(worker)

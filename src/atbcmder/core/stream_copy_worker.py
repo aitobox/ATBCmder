@@ -25,7 +25,7 @@ def stream_copy_file(
     src_path: str,
     dst_fs: AbstractFileSystem,
     dst_path: str,
-    chunk_size: int = 4 * 1024 * 1024,
+    chunk_size: int = 1024 * 1024,
     progress_callback: Optional[Callable[[int], None]] = None,
 ) -> None:
     """
@@ -43,6 +43,8 @@ def stream_copy_file(
             df.write(chunk)
             if progress_callback:
                 progress_callback(len(chunk))
+            time.sleep(0.001)
+
 
 
 class StreamCopyWorker(BaseTransferWorker):
@@ -60,7 +62,7 @@ class StreamCopyWorker(BaseTransferWorker):
         sources: list[str],
         dest_dir: str,
         is_move: bool = False,
-        chunk_size: int = 4 * 1024 * 1024,
+        chunk_size: int = 1024 * 1024,
         options: Optional[CopyOptions] = None,
         parent: Optional[QObject] = None,
     ) -> None:
@@ -215,7 +217,7 @@ class StreamCopyWorker(BaseTransferWorker):
             if clean_dest_dir:
                 self._safe_makedirs(dst_fs, clean_dest_dir)
 
-            self._total_bytes, self._total_files = self._calculate_totals()
+            self._bytes_total, self._files_total = self._calculate_totals()
             self._start_time = time.time()
 
             for src_url in self.sources:

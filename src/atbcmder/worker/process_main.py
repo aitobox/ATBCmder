@@ -26,6 +26,10 @@ def main() -> None:
     except Exception:
         pass
 
+    # Ensure stdin and stdout use UTF-8
+    sys.stdin.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
+
     # State shared between reader thread and main thread
     state = {"engine": None, "should_exit": False}
 

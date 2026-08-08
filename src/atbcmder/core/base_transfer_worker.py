@@ -111,6 +111,9 @@ class BaseTransferWorker(QThread):
             total_remaining = max(0, self._bytes_total - self._bytes_copied)
             est_sec = total_remaining / bytes_sec if bytes_sec > 0 else 0.0
 
+        with open("/tmp/debug_emit.log", "a") as f:
+            f.write(f"Emit: {current_file}\n")
+
         self.progress_detailed.emit(
             current_file,
             float(self._bytes_copied),

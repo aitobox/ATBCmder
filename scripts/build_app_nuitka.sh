@@ -34,6 +34,10 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --noinclude-qt-translations \
     --include-package-data=atbcmder \
     --include-package-data=pypinyin \
+    --include-package=fsspec \
+    --include-package=smbprotocol \
+    --include-package=paramiko \
+    --include-package=webdav4 \
     --include-data-dir=resource=resource \
     --nofollow-import-to=PySide6.QtWebEngineWidgets \
     --nofollow-import-to=PySide6.QtWebEngineCore \

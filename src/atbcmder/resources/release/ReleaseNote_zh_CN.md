@@ -1,7 +1,13 @@
-CurrentVersion: 1.3.7
+CurrentVersion: 1.3.8
 
 Release Note:
 ===========
+
+## 1.3.8 (2026-08-08)
+
+- 树状视图 (Tree View) UI 优化
+- 深度重构基于 fsspec 的网络集成
+- 优化非法文件字符的处理逻辑
 
 ## 1.3.7 (2026-08-06)
 

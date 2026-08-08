@@ -1,7 +1,13 @@
-CurrentVersion: 1.3.7
+CurrentVersion: 1.3.8
 
 Release Note:
 ===========
+
+## 1.3.8 (2026-08-08)
+
+- Tree View UI refinement
+- Refactored fsspec network integration
+- Improved handling of invalid file characters
 
 ## 1.3.7 (2026-08-06)
 

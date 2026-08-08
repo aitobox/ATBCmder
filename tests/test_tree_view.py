@@ -95,6 +95,10 @@ def test_tree_view_column_widths(qtbot, tmp_path):
     view = DirTreeView(root_path=str(tmp_path))
     qtbot.addWidget(view)
 
+    view.setColumnHidden(1, False)
+    view.setColumnHidden(2, False)
+    view.setColumnHidden(3, False)
+    
     assert view.columnWidth(1) == 150
     assert view.columnWidth(2) == 100
     assert view.columnWidth(3) == 100

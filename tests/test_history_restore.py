@@ -148,7 +148,9 @@ def test_history_back_restores_cursor(qtbot, tmp_path):
     )
 
     # Focus on subdir2
-    sub2_row = next(i for i, e in enumerate(model.entries) if e.name == 'subdir2')
+    names = [e.name for e in model.entries]
+    assert 'subdir2' in names, f"subdir2 not found in {names}"
+    sub2_row = names.index('subdir2')
     model.set_active_row(sub2_row)
 
     # Go into subdir
@@ -167,7 +169,9 @@ def test_history_back_restores_cursor(qtbot, tmp_path):
         timeout=10000,
     )
 
-    idx = next(i for i, e in enumerate(model.entries) if e.name == 'subdir2')
+    names = [e.name for e in model.entries]
+    assert 'subdir2' in names, f"subdir2 not found in {names} after history back"
+    idx = names.index('subdir2')
     view = window.active_panel.current_view()
     assert model._active_row == idx, (
         f"Expected cursor at row {idx} (subdir2), got {model._active_row}"

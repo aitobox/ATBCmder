@@ -2,69 +2,62 @@
 import pytest
 from unittest.mock import patch, MagicMock
 from atbcmder.core.file_ops import VFSDeleteWorker
-from atbcmder.vfs.base_network import RemoteEntry
 
-@patch("atbcmder.core.file_ops.VFSSessionCache")
-def test_vfs_delete_worker(mock_cache):
+@patch("atbcmder.vfs.vfs_manager.VFSManager.get_instance")
+def test_vfs_delete_worker(mock_get_instance):
     worker = VFSDeleteWorker(["vfs://sftp://user@host/path/file.txt", "vfs://sftp://user@host/path/dir"])
     
-    mock_driver = MagicMock()
-    mock_cache.get_or_connect.return_value = mock_driver
+    mock_vm = MagicMock()
+    mock_get_instance.return_value = mock_vm
+    mock_fs = MagicMock()
     
-    # Mock stat to distinguish file/dir
-    def mock_stat(path):
+    # Return (fs, clean_path)
+    def mock_get_fs(path):
         if "file" in path:
-            return RemoteEntry(name="file.txt", path=path, size=0, is_dir=False, mtime=0)
+            return mock_fs, "/path/file.txt"
         else:
-            return RemoteEntry(name="dir", path=path, size=0, is_dir=True, mtime=0)
-    mock_driver.stat.side_effect = mock_stat
-    mock_driver.listdir.return_value = [] # Empty dir for simplicity
+            return mock_fs, "/path/dir"
+            
+    mock_vm.get_fs.side_effect = mock_get_fs
+    
+    def mock_info(path):
+        if "file" in path:
+            return {"type": "file"}
+        else:
+            return {"type": "directory"}
+            
+    mock_fs.info.side_effect = mock_info
     
     worker.run()
     
-    mock_driver.remove.assert_called_once_with("/path/file.txt")
-    mock_driver.rmdir.assert_called_once_with("/path/dir")
+    mock_fs.rm.assert_any_call("/path/file.txt", recursive=True)
+    mock_fs.rm.assert_any_call("/path/dir", recursive=True)
 
 
-@patch("atbcmder.core.file_ops.VFSSessionCache")
-def test_vfs_delete_worker_recursive(mock_cache):
+@patch("atbcmder.vfs.vfs_manager.VFSManager.get_instance")
+def test_vfs_delete_worker_recursive(mock_get_instance):
     worker = VFSDeleteWorker(["vfs://sftp://user@host/path/parent_dir"])
     
-    mock_driver = MagicMock()
-    mock_cache.get_or_connect.return_value = mock_driver
+    mock_vm = MagicMock()
+    mock_get_instance.return_value = mock_vm
+    mock_fs = MagicMock()
     
-    def mock_stat(path):
-        if path == "/path/parent_dir":
-            return RemoteEntry(name="parent_dir", path=path, size=0, is_dir=True, mtime=0)
-        elif path == "/path/parent_dir/child.txt":
-            return RemoteEntry(name="child.txt", path=path, size=0, is_dir=False, mtime=0)
-        return None
-
-    def mock_listdir(path):
-        if path == "/path/parent_dir":
-            return [
-                RemoteEntry(name=".", path="/path/parent_dir/.", size=0, is_dir=True, mtime=0),
-                RemoteEntry(name="..", path="/path/parent_dir/..", size=0, is_dir=True, mtime=0),
-                RemoteEntry(name="child.txt", path="/path/parent_dir/child.txt", size=0, is_dir=False, mtime=0),
-            ]
-        return []
-
-    mock_driver.stat.side_effect = mock_stat
-    mock_driver.listdir.side_effect = mock_listdir
+    mock_vm.get_fs.return_value = (mock_fs, "/path/parent_dir")
+    
+    mock_fs.info.return_value = {"type": "directory"}
 
     finished_signals = []
     worker.finished.connect(lambda ok, msg: finished_signals.append((ok, msg)))
 
     worker.run()
 
-    mock_driver.remove.assert_called_once_with("/path/parent_dir/child.txt")
-    mock_driver.rmdir.assert_called_once_with("/path/parent_dir")
+    mock_fs.rm.assert_called_once_with("/path/parent_dir", recursive=True)
     assert len(finished_signals) == 1
     assert finished_signals[0][0] is True
 
 
-@patch("atbcmder.core.file_ops.VFSSessionCache")
-def test_vfs_delete_worker_cancel(mock_cache):
+@patch("atbcmder.vfs.vfs_manager.VFSManager.get_instance")
+def test_vfs_delete_worker_cancel(mock_get_instance):
     worker = VFSDeleteWorker(["vfs://sftp://user@host/path/file.txt"])
     worker.cancel()
 

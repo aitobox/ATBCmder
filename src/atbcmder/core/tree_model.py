@@ -45,6 +45,18 @@ class DirTreeModel(QAbstractItemModel):
             self.root_node.children.append(TreeNode(e, self.root_node, row_idx))
         self.root_node.fetched = True
 
+    def _get_sort_key(self, entry: FileEntry) -> typing.Any:
+        if self.sort_column == 0:
+            return entry.name.lower()
+        elif self.sort_column == 1:
+            return entry.mtime
+        elif self.sort_column == 2:
+            return entry.size
+        elif self.sort_column == 3:
+            ext = getattr(entry, "ext", os.path.splitext(entry.name)[1].lstrip(".")).lower()
+            return ext
+        return entry.name.lower()
+
     def _fetch_children(self, node: TreeNode) -> list[FileEntry]:
         entries = []
         try:
@@ -60,20 +72,8 @@ class DirTreeModel(QAbstractItemModel):
             logging.error(f"Failed to access directory {node.entry.path}: {e}")
             
         reverse = (self.sort_order == Qt.SortOrder.DescendingOrder)
-        
-        def key_func(x: FileEntry):
-            if self.sort_column == 0:
-                return (not x.is_dir, x.name.lower())
-            elif self.sort_column == 1:
-                return (not x.is_dir, x.mtime)
-            elif self.sort_column == 2:
-                return (not x.is_dir, x.size)
-            elif self.sort_column == 3:
-                ext = getattr(x, "ext", os.path.splitext(x.name)[1].lstrip(".")).lower()
-                return (not x.is_dir, ext)
-            return (not x.is_dir, x.name.lower())
-
-        entries.sort(key=key_func, reverse=reverse)
+        entries.sort(key=self._get_sort_key, reverse=reverse)
+        entries.sort(key=lambda x: not x.is_dir)
         return entries
 
     def index(self, row: int, column: int, parent: QModelIndex = QModelIndex()) -> QModelIndex:
@@ -161,7 +161,7 @@ class DirTreeModel(QAbstractItemModel):
             elif col == 3:
                 if node.entry.is_dir:
                     return tr("Folder")
-                ext = getattr(node.entry, "ext", os.path.splitext(node.entry.name)[1])
+                ext = getattr(node.entry, "ext", os.path.splitext(node.entry.name)[1].lstrip("."))
                 return ext if ext else tr("File")
 
         elif role == Qt.ItemDataRole.DecorationRole and col == 0:
@@ -207,7 +207,26 @@ class DirTreeModel(QAbstractItemModel):
         self.sort_order = order
         
         self.layoutAboutToBeChanged.emit()
+        
+        # Save old persistent indexes and their target tree nodes before re-sorting
+        old_persistent = self.persistentIndexList()
+        persistent_nodes = [
+            (idx, idx.internalPointer()) for idx in old_persistent if idx.isValid()
+        ]
+        
         self._sort_node_recursive(self.root_node)
+        
+        # Build list of updated persistent indexes
+        from_indexes = []
+        to_indexes = []
+        for old_idx, node in persistent_nodes:
+            from_indexes.append(old_idx)
+            if node and node != self.root_node:
+                to_indexes.append(self.createIndex(node.row(), old_idx.column(), node))
+            else:
+                to_indexes.append(QModelIndex())
+                
+        self.changePersistentIndexList(from_indexes, to_indexes)
         self.layoutChanged.emit()
         
     def _sort_node_recursive(self, node: TreeNode) -> None:
@@ -215,23 +234,12 @@ class DirTreeModel(QAbstractItemModel):
             return
             
         reverse = (self.sort_order == Qt.SortOrder.DescendingOrder)
-        def key_func(child_node: TreeNode):
-            x = child_node.entry
-            if self.sort_column == 0:
-                return (not x.is_dir, x.name.lower())
-            elif self.sort_column == 1:
-                return (not x.is_dir, x.mtime)
-            elif self.sort_column == 2:
-                return (not x.is_dir, x.size)
-            elif self.sort_column == 3:
-                ext = getattr(x, "ext", os.path.splitext(x.name)[1].lstrip(".")).lower()
-                return (not x.is_dir, ext)
-            return (not x.is_dir, x.name.lower())
-            
-        node.children.sort(key=key_func, reverse=reverse)
+        node.children.sort(key=lambda child: self._get_sort_key(child.entry), reverse=reverse)
+        node.children.sort(key=lambda child: not child.entry.is_dir)
         
         for i, child in enumerate(node.children):
             child.row_index = i
             self._sort_node_recursive(child)
+
 
 

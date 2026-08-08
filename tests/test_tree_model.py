@@ -89,11 +89,11 @@ def test_tree_model_sorting(qtbot, tmp_path):
     assert model.data(model.index(1, 0)) == "a_file.bin"
     assert model.data(model.index(2, 0)) == "z_file.txt"
     
-    # Sort descending by Name (column 0)
+    # Sort descending by Name (column 0): folders stay on top!
     model.sort(0, Qt.SortOrder.DescendingOrder)
-    assert model.data(model.index(0, 0)) == "z_file.txt"
-    assert model.data(model.index(1, 0)) == "a_file.bin"
-    assert model.data(model.index(2, 0)) == "subfolder"
+    assert model.data(model.index(0, 0)) == "subfolder"
+    assert model.data(model.index(1, 0)) == "z_file.txt"
+    assert model.data(model.index(2, 0)) == "a_file.bin"
     # Check recursive sort of subfolder children
     assert model.data(model.index(0, 0, sub_idx)) == "z_child.txt"
     assert model.data(model.index(1, 0, sub_idx)) == "a_child.txt"
@@ -110,17 +110,29 @@ def test_tree_model_sorting(qtbot, tmp_path):
     assert model.data(model.index(1, 0)) == "a_file.bin"
     assert model.data(model.index(2, 0)) == "z_file.txt"
 
-    # Sort descending by Extension (column 3): txt vs bin
+    # Sort descending by Extension (column 3): folders on top, then txt vs bin
     model.sort(3, Qt.SortOrder.DescendingOrder)
-    assert model.data(model.index(0, 0)) == "z_file.txt"
-    assert model.data(model.index(1, 0)) == "a_file.bin"
-    assert model.data(model.index(2, 0)) == "subfolder"
+    assert model.data(model.index(0, 0)) == "subfolder"
+    assert model.data(model.index(1, 0)) == "z_file.txt"
+    assert model.data(model.index(2, 0)) == "a_file.bin"
 
     # Sort ascending by Date Modified (column 1): a_file (mtime 1000) then z_file (mtime 2000)
     model.sort(1, Qt.SortOrder.AscendingOrder)
     assert model.data(model.index(0, 0)) == "subfolder"
     assert model.data(model.index(1, 0)) == "a_file.bin"
     assert model.data(model.index(2, 0)) == "z_file.txt"
+
+    # Test QPersistentModelIndex row updates during sorting
+    from PySide6.QtCore import QPersistentModelIndex
+    p_idx = QPersistentModelIndex(model.index(1, 0))  # Currently pointing to a_file.bin at row 1
+    assert p_idx.data() == "a_file.bin"
+
+    # Sort descending by Name: a_file.bin moves to row 2
+    model.sort(0, Qt.SortOrder.DescendingOrder)
+    assert model.data(model.index(2, 0)) == "a_file.bin"
+    assert p_idx.row() == 2
+    assert p_idx.data() == "a_file.bin"
+
 
 
 

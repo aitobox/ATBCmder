@@ -133,6 +133,9 @@ class MiddleToolBarWidget(QWidget):
             if item.widget():
                 item.widget().deleteLater()
                 
+        if not self._is_horizontal_panels:
+            self.layout.addStretch(1)
+                
         for tb_item in toolbar_def.items:
             if tb_item.item_type == "separator":
                 line = QFrame()
@@ -164,7 +167,10 @@ class MiddleToolBarWidget(QWidget):
                 btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
                 self.layout.addWidget(btn)
                 
-        self.layout.addStretch()
+        if not self._is_horizontal_panels:
+            self.layout.addStretch(4)
+        else:
+            self.layout.addStretch()
 
     def apply_appearance(self, cfg) -> None:
         button_size = cfg.get("middle_toolbar", "button_size", default=24)

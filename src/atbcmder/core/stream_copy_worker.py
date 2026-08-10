@@ -79,6 +79,10 @@ class StreamCopyWorker(BaseTransferWorker):
         self._dir_ls_cache: dict[str, set[str]] = {}
         self._created_dirs: set[str] = set()
 
+    def resolve_conflict(self, resolution: str) -> None:
+        """Called by UI thread to resolve a file conflict."""
+        self.wake_for_conflict(resolution)
+
     def _auto_rename_vfs_path(self, dst_fs: AbstractFileSystem, path: str) -> str:
         dir_name = posixpath.dirname(path)
         base_name = posixpath.basename(path)

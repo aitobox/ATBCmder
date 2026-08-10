@@ -120,6 +120,8 @@ class ProcessTransferWorker(QThread):
                             speed,
                             eta,
                         )
+                elif evt == "conflict":
+                    self.conflict_detected.emit(payload.get("src", ""), payload.get("dest", ""))
                 elif evt == "finished":
                     success = payload.get("success", False)
                     msg = payload.get("message", "")
@@ -157,7 +159,13 @@ class ProcessTransferWorker(QThread):
                 pass
 
     def resolve_conflict(self, resolution: str) -> None:
-        pass
+        if self.process and self.process.poll() is None:
+            try:
+                msg = serialize_ipc_message(IPCMessageType.COMMAND, {"cmd": "resolve_conflict", "resolution": resolution})
+                self.process.stdin.write(msg)
+                self.process.stdin.flush()
+            except Exception:
+                pass
 
 class TransferDispatcher:
     """Dispatcher selecting between in-process QThread worker and subprocess ProcessTransferWorker."""

@@ -56,6 +56,10 @@ def main() -> None:
                 elif cmd == "resume":
                     if state["engine"]:
                         state["engine"].paused = False
+                elif cmd == "resolve_conflict":
+                    if state["engine"]:
+                        state["engine"].resolution = payload.get("resolution")
+
             except Exception:
                 pass
 
@@ -77,8 +81,12 @@ def main() -> None:
             def on_progress(file_path, done, total):
                 send_event("progress", file=file_path, bytes=done, total_bytes=total)
 
-            engine = ProcessIOEngine(on_progress=on_progress, low_impact=low_impact, is_remote=is_remote)
+            def on_conflict(src, dest):
+                send_event("conflict", src=src, dest=dest)
+
+            engine = ProcessIOEngine(on_progress=on_progress, on_conflict=on_conflict, low_impact=low_impact, is_remote=is_remote)
             state["engine"] = engine
+
             
             # Start reader thread to listen for "cancel" commands
             reader_thread = threading.Thread(target=stdin_reader, daemon=True)

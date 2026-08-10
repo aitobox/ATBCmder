@@ -3,22 +3,28 @@ from __future__ import annotations
 
 import os
 import shutil
+import stat
 import time
 from typing import Callable, Optional
-from atbcmder.core.copy_options import CopyOptions
+from atbcmder.core.copy_options import CopyOptions, ConflictMode
 
 class ProcessIOEngine:
     def __init__(
         self,
         on_progress: Optional[Callable[[str, int, int], None]] = None,
+        on_conflict: Optional[Callable[[str, str], None]] = None,
         low_impact: bool = False,
         is_remote: bool = False,
     ) -> None:
         self.on_progress = on_progress
+        self.on_conflict = on_conflict
         self.low_impact = low_impact
         self.is_remote = is_remote
         self.cancelled = False
         self.paused = False
+        self.resolution: Optional[str] = None
+        self.always_overwrite = False
+        self.always_skip = False
         self.bytes_copied = 0
         self.total_bytes = 0
 
@@ -74,6 +80,70 @@ class ProcessIOEngine:
         except OSError:
             pass
 
+    def _should_copy_file(self, src: str, dest: str, options: CopyOptions) -> tuple[bool, str]:
+        if not os.path.exists(dest) and not os.path.islink(dest):
+            return True, dest
+
+        if self.always_overwrite:
+            return True, dest
+        if self.always_skip:
+            return False, dest
+
+        c_file = options.conflict_file
+        if c_file == ConflictMode.OVERWRITE:
+            return True, dest
+        elif c_file == ConflictMode.SKIP:
+            return False, dest
+        elif c_file == ConflictMode.OVERWRITE_OLDER:
+            try:
+                src_mtime = os.path.getmtime(src)
+                dest_mtime = os.path.getmtime(dest)
+                return (src_mtime > dest_mtime), dest
+            except OSError:
+                return True, dest
+        elif c_file == ConflictMode.RENAME_COPIED:
+            from atbcmder.core.copy_options import auto_rename_target
+            return True, auto_rename_target(dest)
+        elif c_file == ConflictMode.AUTO_RENAME_TARGET:
+            from atbcmder.core.copy_options import auto_rename_target
+            try:
+                os.rename(dest, auto_rename_target(dest))
+            except OSError:
+                pass
+            return True, dest
+
+        if self.on_conflict:
+            self.resolution = None
+            self.on_conflict(src, dest)
+            while self.resolution is None and not self.cancelled:
+                time.sleep(0.1)
+
+            res = self.resolution
+            if self.cancelled or res == "cancel":
+                return False, dest
+            elif res == "overwrite_all":
+                self.always_overwrite = True
+                return True, dest
+            elif res == "skip_all":
+                self.always_skip = True
+                return False, dest
+            elif res in ("skip", "ignore"):
+                return False, dest
+            elif res == "rename_copied":
+                from atbcmder.core.copy_options import auto_rename_target
+                return True, auto_rename_target(dest)
+            elif res == "auto_rename":
+                from atbcmder.core.copy_options import auto_rename_target
+                try:
+                    os.rename(dest, auto_rename_target(dest))
+                except OSError:
+                    pass
+                return True, dest
+            elif res == "overwrite":
+                return True, dest
+
+        return True, dest
+
     def copy_path(self, src: str, dest: str, options: CopyOptions, is_move: bool = False) -> tuple[bool, str]:
         """Copy or move a file, symlink, or directory tree recursively."""
         if self.cancelled:
@@ -83,10 +153,24 @@ class ProcessIOEngine:
 
         # Fast path for local move on same filesystem
         if is_move and not os.path.islink(src):
+            should_copy, final_dest = self._should_copy_file(src, dest, options)
+            if self.cancelled:
+                return False, "Cancelled"
+            if not should_copy:
+                try:
+                    size = self.scan_size(src)
+                    self.bytes_copied += size
+                    if self.on_progress:
+                        tot = max(self.total_bytes, self.bytes_copied)
+                        self.on_progress(src, self.bytes_copied, tot)
+                except OSError:
+                    pass
+                return True, "Skipped"
+
             try:
-                os.makedirs(os.path.dirname(dest), exist_ok=True)
-                os.rename(src, dest)
-                size = self.scan_size(dest)
+                os.makedirs(os.path.dirname(final_dest), exist_ok=True)
+                os.rename(src, final_dest)
+                size = self.scan_size(final_dest)
                 self.bytes_copied += size
                 if self.on_progress:
                     tot = max(self.total_bytes, self.bytes_copied)
@@ -96,15 +180,29 @@ class ProcessIOEngine:
                 pass  # Fall back to recursive copy + delete across filesystems or for non-empty dir targets
 
         if os.path.islink(src) and not follow:
+            should_copy, final_dest = self._should_copy_file(src, dest, options)
+            if self.cancelled:
+                return False, "Cancelled"
+            if not should_copy:
+                try:
+                    size = self.scan_size(src)
+                    self.bytes_copied += size
+                    if self.on_progress:
+                        tot = max(self.total_bytes, self.bytes_copied)
+                        self.on_progress(src, self.bytes_copied, tot)
+                except OSError:
+                    pass
+                return True, "Skipped"
+
             try:
-                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                os.makedirs(os.path.dirname(final_dest), exist_ok=True)
                 link_target = os.readlink(src)
-                if os.path.exists(dest) or os.path.islink(dest):
-                    if os.path.isdir(dest) and not os.path.islink(dest):
-                        shutil.rmtree(dest)
+                if os.path.exists(final_dest) or os.path.islink(final_dest):
+                    if os.path.isdir(final_dest) and not os.path.islink(final_dest):
+                        shutil.rmtree(final_dest)
                     else:
-                        os.unlink(dest)
-                os.symlink(link_target, dest)
+                        os.unlink(final_dest)
+                os.symlink(link_target, final_dest)
                 try:
                     self.bytes_copied += os.lstat(src).st_size
                 except OSError:
@@ -163,7 +261,21 @@ class ProcessIOEngine:
             return True, "Success"
 
         else:
-            return self.copy_file(src, dest, options, is_move=is_move)
+            should_copy, final_dest = self._should_copy_file(src, dest, options)
+            if self.cancelled:
+                return False, "Cancelled"
+            if not should_copy:
+                try:
+                    size = self.scan_size(src)
+                    self.bytes_copied += size
+                    if self.on_progress:
+                        tot = max(self.total_bytes, self.bytes_copied)
+                        self.on_progress(src, self.bytes_copied, tot)
+                except OSError:
+                    pass
+                return True, "Skipped"
+
+            return self.copy_file(src, final_dest, options, is_move=is_move)
 
     def copy_file(self, src: str, dest: str, options: CopyOptions, is_move: bool = False) -> tuple[bool, str]:
         os.makedirs(os.path.dirname(dest), exist_ok=True)

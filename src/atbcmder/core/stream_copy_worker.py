@@ -159,8 +159,16 @@ class StreamCopyWorker(BaseTransferWorker):
             return False, target_path
         elif res in ("skip", "ignore"):
             return False, target_path
-        elif res == "auto_rename":
+        elif res == "rename_copied":
             return True, self._auto_rename_vfs_path(dst_fs, target_path)
+        elif res == "auto_rename":
+            try:
+                new_dest = self._auto_rename_vfs_path(dst_fs, target_path)
+                # Ensure the parent directory for the renamed file exists, though it should be the same
+                dst_fs.rename(target_path, new_dest)
+            except Exception:
+                pass
+            return True, target_path
         elif res == "overwrite":
             return True, target_path
 

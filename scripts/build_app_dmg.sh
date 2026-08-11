@@ -151,7 +151,7 @@ build_single_arch() {
     if [ "${BUILD_EPUB:-1}" = "1" ]; then
         EPUB_ARGS+=( "--include-package=ebooklib" )
         # PySide6 plugin usually handles webengine automatically if not excluded, but let's ensure it's included:
-        EPUB_ARGS+=( "--include-qt-plugins=webengine" )
+        # Nuitka automatically handles QtWebEngine if not excluded
     else
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )

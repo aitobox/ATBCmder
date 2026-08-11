@@ -314,8 +314,14 @@ _DEFAULTS: dict[str, Any] = {
         "errors": True,
         "information": True,
     },
+    "upgrade": {
+        "check_url": "https://storage.aitobox.com/@s/bNAshV6G/ATBCmder",
+        "download_dir": "",
+        "auto_check_on_startup": True,
+    },
     "history_size": 50,
 }
+
 
 
 def _discover_list_tags(d: Any) -> set[str]:

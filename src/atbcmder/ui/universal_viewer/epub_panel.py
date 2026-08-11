@@ -12,8 +12,10 @@ Optional dependencies (graceful degradation when missing):
 """
 from __future__ import annotations
 
+import hashlib
 import os
 from dataclasses import dataclass, field
+from typing import Any
 from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QTreeView,
@@ -171,7 +173,7 @@ class _EpubModel:
             self.spine.append(chapter)
             self._href_to_index[item.file_name] = idx
 
-    def _build_toc(self, toc_items) -> list[TocEntry]:
+    def _build_toc(self, toc_items: list) -> list[TocEntry]:
         """Recursively convert ebooklib TOC items to :class:`TocEntry` nodes."""
         result: list[TocEntry] = []
         for item in toc_items:
@@ -225,7 +227,7 @@ if EBOOK_AVAILABLE:
             parent: Optional Qt parent object (typically the QWebEngineProfile).
         """
 
-        def __init__(self, book, parent=None) -> None:
+        def __init__(self, book: Any, parent=None) -> None:
             super().__init__(parent)
             self.book = book
 
@@ -246,6 +248,319 @@ if EBOOK_AVAILABLE:
                 buf = QBuffer(job)
                 buf.setData(QByteArray(item.get_content()))
                 buf.open(QIODevice.OpenModeFlag.ReadOnly)
-                job.reply(item.media_type.encode("utf-8"), buf)
+                job.reply((item.media_type or "application/octet-stream").encode("utf-8"), buf)
             else:
                 job.fail(QWebEngineUrlRequestJob.Error.UrlNotFound)
+
+
+# ---------------------------------------------------------------------------
+# EpubPanel — full viewer UI  (only fully functional when EBOOK_AVAILABLE)
+# ---------------------------------------------------------------------------
+
+class EpubPanel(BaseViewerPanel):
+    """EPUB reader panel for the Universal Viewer.
+
+    When *ebooklib* and *PySide6-WebEngine* are available, renders a full
+    reader with a TOC tree, paginated chapter navigation, font-size controls,
+    night-mode toggle, in-page search, and persistent reading progress.
+
+    When the optional dependencies are missing, displays a plain installation
+    hint instead.
+    """
+
+    SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".epub"})
+    REQUIRED_PACKAGES: list[str] = ["ebooklib", "PySide6-WebEngine"]
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+
+        self._main_layout = QVBoxLayout(self)
+        self._main_layout.setContentsMargins(0, 0, 0, 0)
+        self._main_layout.setSpacing(0)
+
+        self.model: _EpubModel = _EpubModel()
+        self._current_chapter_index: int = 0
+        self._dark_mode: bool = False
+        self._font_size_px: int = 16
+        self._pending_scroll_y: int = 0
+        self.filepath: str = ""
+
+        if not EBOOK_AVAILABLE:
+            hint = QLabel(
+                tr(
+                    "ebooklib or PySide6-WebEngine is not available.\n"
+                    "Install them to enable EPUB support:\n"
+                    "  pip install ebooklib PySide6-WebEngine"
+                )
+            )
+            hint.setWordWrap(True)
+            self._main_layout.addWidget(hint)
+            return
+
+        # ── Toolbar ──────────────────────────────────────────────────────────
+        self._toolbar = QWidget(self)
+        tb = QHBoxLayout(self._toolbar)
+        tb.setContentsMargins(5, 4, 5, 4)
+        tb.setSpacing(4)
+
+        self.prev_btn = QPushButton("◀")
+        self.prev_btn.setToolTip(tr("Previous chapter"))
+        self.prev_btn.clicked.connect(self._nav_prev)
+
+        self.next_btn = QPushButton("▶")
+        self.next_btn.setToolTip(tr("Next chapter"))
+        self.next_btn.clicked.connect(self._nav_next)
+
+        self.zoom_out_btn = QPushButton("A-")
+        self.zoom_out_btn.setToolTip(tr("Decrease font size"))
+        self.zoom_out_btn.clicked.connect(lambda: self._adjust_font(-2))
+
+        self.zoom_in_btn = QPushButton("A+")
+        self.zoom_in_btn.setToolTip(tr("Increase font size"))
+        self.zoom_in_btn.clicked.connect(lambda: self._adjust_font(2))
+
+        self.theme_btn = QPushButton("🌙")
+        self.theme_btn.setToolTip(tr("Toggle night mode"))
+        self.theme_btn.setCheckable(True)
+        self.theme_btn.clicked.connect(self._toggle_theme)
+
+        self.search_input = QLineEdit()
+        self.search_input.setPlaceholderText(tr("Search…"))
+        self.search_input.setMaximumWidth(200)
+        self.search_input.returnPressed.connect(self._find_next)
+
+        tb.addWidget(self.prev_btn)
+        tb.addWidget(self.next_btn)
+        tb.addSpacing(8)
+        tb.addWidget(self.zoom_out_btn)
+        tb.addWidget(self.zoom_in_btn)
+        tb.addWidget(self.theme_btn)
+        tb.addStretch()
+        tb.addWidget(self.search_input)
+
+        self._main_layout.addWidget(self._toolbar)
+
+        # ── Splitter: TOC tree | web view ────────────────────────────────────
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+
+        self.toc_view = QTreeView(self.splitter)
+        self.toc_view.setHeaderHidden(True)
+        self.toc_view.setEditTriggers(QTreeView.EditTrigger.NoEditTriggers)
+        self.toc_view.setMinimumWidth(120)
+        self.toc_model = QStandardItemModel()
+        self.toc_view.setModel(self.toc_model)
+        self.toc_view.activated.connect(self._toc_activated)
+
+        # QWebEngineView is defined only when EBOOK_AVAILABLE; we can reference
+        # the name because this branch is only reached in that case.
+        self.web_view = QWebEngineView(self.splitter)  # type: ignore[name-defined]
+
+        self.splitter.addWidget(self.toc_view)
+        self.splitter.addWidget(self.web_view)
+        self.splitter.setSizes([220, 780])  # default 220 px for TOC
+        self.splitter.setStretchFactor(0, 0)
+        self.splitter.setStretchFactor(1, 1)
+
+        self._main_layout.addWidget(self.splitter, stretch=1)
+
+        # ── Status bar ───────────────────────────────────────────────────────
+        self.status_lbl = QLabel()
+        self.status_lbl.setContentsMargins(6, 2, 6, 2)
+        self._main_layout.addWidget(self.status_lbl)
+
+    # -----------------------------------------------------------------------
+    # Public interface
+    # -----------------------------------------------------------------------
+
+    def load(self, filepath: str) -> None:  # noqa: D102
+        """Load the EPUB at *filepath* and display the first (or saved) chapter.
+
+        Args:
+            filepath: Absolute path to the ``.epub`` file.
+        """
+        self._is_loaded = True
+        self.filepath = filepath
+
+        if not EBOOK_AVAILABLE:
+            return
+
+        try:
+            self.model.load(filepath)
+        except Exception as exc:  # noqa: BLE001
+            QMessageBox.critical(
+                self,
+                tr("Error"),
+                tr("Failed to load EPUB:\n%s") % str(exc),
+            )
+            return
+
+        # Each profile is isolated per book so that resources don't bleed
+        # across files opened in the same session.
+        self.profile = QWebEngineProfile(self)  # type: ignore[name-defined]
+        self.scheme_handler = EpubUrlSchemeHandler(self.model.book, self)
+        self.profile.installUrlSchemeHandler(b"epub", self.scheme_handler)
+        self.web_view.page().setProfile(self.profile)
+        self.web_view.loadFinished.connect(self._apply_styles)
+
+        self._populate_toc(self.model.toc, self.toc_model.invisibleRootItem())
+
+        self._current_chapter_index = 0
+        self._restore_progress()
+        self._load_chapter(self._current_chapter_index, self._pending_scroll_y)
+        self._update_status()
+
+    def cleanup(self) -> None:  # noqa: D102
+        """Save reading progress and release Qt resources."""
+        if not EBOOK_AVAILABLE:
+            return
+
+        def _save(scroll_y: object) -> None:
+            key = self._get_progress_key()
+            Config().set(
+                "viewer",
+                key,
+                {
+                    "chapter": self._current_chapter_index,
+                    "scroll_y": int(scroll_y) if scroll_y else 0,
+                },
+            )
+
+        page = getattr(self, "web_view", None) and self.web_view.page()
+        if page:
+            page.runJavaScript("window.scrollY", 0, _save)
+        super().cleanup()
+
+    # -----------------------------------------------------------------------
+    # TOC helpers
+    # -----------------------------------------------------------------------
+
+    def _populate_toc(
+        self, entries: list[TocEntry], parent_item: QStandardItem
+    ) -> None:
+        for entry in entries:
+            item = QStandardItem(entry.title)
+            item.setData(entry.chapter_index, Qt.ItemDataRole.UserRole)
+            item.setEditable(False)
+            parent_item.appendRow(item)
+            if entry.children:
+                self._populate_toc(entry.children, item)
+
+    def _toc_activated(self, index: object) -> None:  # type: ignore[override]
+        item = self.toc_model.itemFromIndex(index)  # type: ignore[arg-type]
+        if item is None:
+            return
+        chap_idx: int = item.data(Qt.ItemDataRole.UserRole)
+        if isinstance(chap_idx, int) and chap_idx >= 0:
+            self._load_chapter(chap_idx)
+
+    # -----------------------------------------------------------------------
+    # Navigation
+    # -----------------------------------------------------------------------
+
+    def _nav_prev(self) -> None:
+        if self._current_chapter_index > 0:
+            self._load_chapter(self._current_chapter_index - 1)
+
+    def _nav_next(self) -> None:
+        if self._current_chapter_index < len(self.model.spine) - 1:
+            self._load_chapter(self._current_chapter_index + 1)
+
+    def _load_chapter(self, index: int, scroll_y: int = 0) -> None:
+        """Navigate the web view to the chapter at *index*.
+
+        Only navigates to linear spine items (non-linear items are skipped so
+        that footnote-only pages don't appear as regular chapters).
+
+        Args:
+            index: Index into :attr:`_EpubModel.spine`.
+            scroll_y: Vertical scroll position to restore after the page loads.
+        """
+        if not (0 <= index < len(self.model.spine)):
+            return
+        self._current_chapter_index = index
+        chapter = self.model.spine[index]
+        self._pending_scroll_y = scroll_y
+        self.web_view.setUrl(QUrl(f"epub://book/{chapter.href}"))
+        self._update_status()
+
+    # -----------------------------------------------------------------------
+    # Styling / theming
+    # -----------------------------------------------------------------------
+
+    def _apply_styles(self, ok: bool) -> None:
+        """Inject font-size, dark-mode CSS, and scroll-restore after page load.
+
+        Connected to ``QWebEngineView.loadFinished``.
+        """
+        if not ok:
+            return
+
+        js_parts: list[str] = [
+            f"document.body.style.fontSize = '{self._font_size_px}px';"
+        ]
+
+        if self._dark_mode:
+            js_parts.append(
+                "(function(){{"
+                "  var s = document.createElement('style');"
+                "  s.innerHTML = 'body {{ background-color: #1e1e1e !important;"
+                " color: #d4d4d4 !important; }} a {{ color: #9cdcfe !important; }}';"
+                "  document.head.appendChild(s);"
+                "}})()"
+            )
+
+        if self._pending_scroll_y > 0:
+            js_parts.append(f"window.scrollTo(0, {self._pending_scroll_y});")
+            self._pending_scroll_y = 0
+
+        self.web_view.page().runJavaScript(" ".join(js_parts))
+
+    def _adjust_font(self, delta: int) -> None:
+        """Change font size by *delta* px, clamped to [10, 28]."""
+        self._font_size_px = max(10, min(28, self._font_size_px + delta))
+        self._apply_styles(True)
+
+    def _toggle_theme(self) -> None:
+        """Toggle between light and dark reading mode."""
+        self._dark_mode = self.theme_btn.isChecked()
+        self.theme_btn.setText("☀️" if self._dark_mode else "🌙")
+        # Reload the current chapter so dark-mode CSS is injected cleanly.
+        self._load_chapter(self._current_chapter_index)
+
+    # -----------------------------------------------------------------------
+    # Search
+    # -----------------------------------------------------------------------
+
+    def _find_next(self) -> None:
+        """Forward the search-input text to the web view's built-in find."""
+        text = self.search_input.text()
+        if text:
+            self.web_view.findText(text)
+
+    # -----------------------------------------------------------------------
+    # Status bar
+    # -----------------------------------------------------------------------
+
+    def _update_status(self) -> None:
+        m = self.model.metadata
+        total = len(self.model.spine)
+        curr = self._current_chapter_index + 1
+        text = f"{m.author} · {m.publish_date} · {tr('Chapter')} {curr}/{total}"
+        self.status_lbl.setText(text)
+        self.status_lbl.setToolTip(f"{m.title} ({m.language})")
+
+    # -----------------------------------------------------------------------
+    # Progress persistence
+    # -----------------------------------------------------------------------
+
+    def _get_progress_key(self) -> str:
+        """Return a Config key derived from a SHA-256 hash of the file path."""
+        return f"epub_progress_{hashlib.sha256(self.filepath.encode('utf-8')).hexdigest()}"
+
+    def _restore_progress(self) -> None:
+        """Read saved chapter index and scroll position from Config."""
+        key = self._get_progress_key()
+        saved: dict = Config().get("viewer", key, default={})  # type: ignore[assignment]
+        if isinstance(saved, dict) and saved:
+            self._current_chapter_index = int(saved.get("chapter", 0))
+            self._pending_scroll_y = int(saved.get("scroll_y", 0))

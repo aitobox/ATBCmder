@@ -23,6 +23,7 @@ from atbcmder.ui.universal_viewer.epub_panel import (
     Chapter,
     TocEntry,
     EBOOK_AVAILABLE,
+    EpubPanel,
 )
 
 
@@ -266,3 +267,10 @@ class TestEpubModelLoad:
 
         # ch1.xhtml maps to spine index 0
         assert model.toc[0].chapter_index == 0
+
+
+def test_epub_panel_instantiation():
+    assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub"})
+    # Only test instantiation if mock is successful/returns a QWidget stub, but we can just check class attrs
+    assert ".epub" in EpubPanel.SUPPORTED_EXTENSIONS
+

@@ -66,7 +66,7 @@ ATBCmder 目前的 Help 菜单中有一个 "Check for New Version" 菜单项，�
 "upgrade": {
     "check_url": "https://storage.aitobox.com/@s/bNAshV6G/ATBCmder",
     "download_dir": "",        # 空字符串 = 使用系统临时目录
-    "auto_check_on_startup": False,
+    "auto_check_on_startup": True,   # 启动时自动检查更新
 }
 ```
 
@@ -101,7 +101,7 @@ class VersionInfo:
 
 1. hdiutil attach -nobrowse -quiet <dmg_path> → 解析挂载点
 2. 找到挂载卷中的 ATBCmder.app
-3. rsync -a --delete 复制 .app 到 /Applications/
+3. cp -R "/Volumes/.../ATBCmder.app" "/Applications/"（直接覆盖）
 4. hdiutil detach <mount_point> -quiet
 5. 删除临时 dmg 文件
 6. 重启 APP via os.execv(sys.executable, sys.argv)

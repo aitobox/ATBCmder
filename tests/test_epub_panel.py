@@ -1,0 +1,268 @@
+"""
+tests/test_epub_panel.py — Unit tests for the EPUB data model layer.
+
+These tests use sys.modules mocking to avoid requiring ebooklib or
+PySide6-WebEngine to be installed in the test environment.
+"""
+import sys
+from unittest.mock import MagicMock, patch
+
+# ---------------------------------------------------------------------------
+# Mock optional heavy dependencies BEFORE importing epub_panel
+# ---------------------------------------------------------------------------
+sys.modules["ebooklib"] = MagicMock()
+sys.modules["ebooklib.epub"] = MagicMock()
+sys.modules["PySide6.QtWebEngineWidgets"] = MagicMock()
+sys.modules["PySide6.QtWebEngineCore"] = MagicMock()
+
+import pytest
+
+from atbcmder.ui.universal_viewer.epub_panel import (
+    _EpubModel,
+    EpubMeta,
+    Chapter,
+    TocEntry,
+    EBOOK_AVAILABLE,
+)
+
+
+# ===========================================================================
+# Structural tests (no real EPUB needed)
+# ===========================================================================
+
+class TestDataclassStructure:
+    """Verify that all required dataclass fields exist."""
+
+    def test_epub_meta_has_title(self):
+        assert hasattr(EpubMeta, "title")
+
+    def test_epub_meta_fields(self):
+        meta = EpubMeta(title="T", author="A", language="en", publish_date="2024")
+        assert meta.title == "T"
+        assert meta.author == "A"
+        assert meta.language == "en"
+        assert meta.publish_date == "2024"
+
+    def test_epub_meta_defaults(self):
+        meta = EpubMeta()
+        assert meta.title == ""
+        assert meta.author == ""
+
+    def test_chapter_has_href(self):
+        # Fields without defaults aren't on the class; check via instance
+        ch = Chapter(title="T", href="t.xhtml", content_html=b"", media_type="")
+        assert hasattr(ch, "href")
+
+    def test_chapter_fields(self):
+        ch = Chapter(title="Intro", href="intro.xhtml", content_html=b"<p>Hi</p>", media_type="application/xhtml+xml")
+        assert ch.href == "intro.xhtml"
+        assert ch.content_html == b"<p>Hi</p>"
+
+    def test_toc_entry_has_children(self):
+        entry = TocEntry(title="T", href="t.xhtml")
+        assert hasattr(entry, "children")
+
+    def test_toc_entry_defaults(self):
+        entry = TocEntry(title="Ch1", href="ch1.xhtml")
+        assert entry.children == []
+        assert entry.chapter_index == -1
+
+    def test_toc_entry_nested(self):
+        child = TocEntry(title="Sub", href="sub.xhtml")
+        parent = TocEntry(title="Ch1", href="ch1.xhtml", children=[child])
+        assert len(parent.children) == 1
+        assert parent.children[0].title == "Sub"
+
+
+class TestEpubModelStructure:
+    """Verify _EpubModel exposes the expected attributes and methods."""
+
+    def test_model_has_load(self):
+        model = _EpubModel()
+        assert hasattr(model, "load")
+        assert callable(model.load)
+
+    def test_model_initial_state(self):
+        model = _EpubModel()
+        assert isinstance(model.metadata, EpubMeta)
+        assert model.spine == []
+        assert model.toc == []
+        assert model.book is None
+
+    def test_model_load_raises_without_ebook_available(self, monkeypatch):
+        """When EBOOK_AVAILABLE is False, load() must raise RuntimeError."""
+        import atbcmder.ui.universal_viewer.epub_panel as ep
+        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", False)
+        model = _EpubModel()
+        with pytest.raises(RuntimeError, match="ebooklib"):
+            model.load("some.epub")
+
+
+# ===========================================================================
+# Functional tests (mocked ebooklib)
+# ===========================================================================
+
+class TestEpubModelLoad:
+    """Test _EpubModel.load() against a fully mocked ebooklib book."""
+
+    def _make_mock_book(self):
+        """Return a MagicMock that behaves like an ebooklib EpubBook."""
+        book = MagicMock()
+        # Metadata
+        book.get_metadata.side_effect = lambda dc, key: {
+            ("DC", "title"): [("My Book", {})],
+            ("DC", "creator"): [("Jane Doe", {})],
+            ("DC", "language"): [("en", {})],
+            ("DC", "date"): [("2023-01-01", {})],
+        }.get((dc, key), [])
+        # Spine: two items
+        item1 = MagicMock()
+        item1.title = "Chapter 1"
+        item1.file_name = "ch1.xhtml"
+        item1.get_content.return_value = b"<html>ch1</html>"
+        item1.media_type = "application/xhtml+xml"
+
+        item2 = MagicMock()
+        item2.title = "Chapter 2"
+        item2.file_name = "ch2.xhtml"
+        item2.get_content.return_value = b"<html>ch2</html>"
+        item2.media_type = "application/xhtml+xml"
+
+        book.spine = [("id1", True), ("id2", True)]
+        book.get_item_with_id.side_effect = lambda item_id: {
+            "id1": item1, "id2": item2
+        }.get(item_id)
+
+        # TOC: two flat links
+        link1 = MagicMock()
+        link1.title = "Chapter 1"
+        link1.href = "ch1.xhtml"
+        link2 = MagicMock()
+        link2.title = "Chapter 2"
+        link2.href = "ch2.xhtml"
+        book.toc = [link1, link2]
+
+        return book
+
+    def test_load_populates_metadata(self, tmp_path, monkeypatch):
+        import atbcmder.ui.universal_viewer.epub_panel as ep
+        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
+        mock_book = self._make_mock_book()
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        # Create a dummy file so os.path.isfile passes
+        epub_path = str(tmp_path / "test.epub")
+        (tmp_path / "test.epub").write_bytes(b"PK")
+
+        model = _EpubModel()
+        model.load(epub_path)
+
+        assert model.metadata.title == "My Book"
+        assert model.metadata.author == "Jane Doe"
+        assert model.metadata.language == "en"
+        assert model.metadata.publish_date == "2023-01-01"
+
+    def test_load_populates_spine(self, tmp_path, monkeypatch):
+        import atbcmder.ui.universal_viewer.epub_panel as ep
+        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
+        mock_book = self._make_mock_book()
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        epub_path = str(tmp_path / "test.epub")
+        (tmp_path / "test.epub").write_bytes(b"PK")
+
+        model = _EpubModel()
+        model.load(epub_path)
+
+        assert len(model.spine) == 2
+        assert model.spine[0].href == "ch1.xhtml"
+        assert model.spine[1].href == "ch2.xhtml"
+        assert model.spine[0].content_html == b"<html>ch1</html>"
+
+    def test_load_populates_toc(self, tmp_path, monkeypatch):
+        import atbcmder.ui.universal_viewer.epub_panel as ep
+        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
+        mock_book = self._make_mock_book()
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        epub_path = str(tmp_path / "test.epub")
+        (tmp_path / "test.epub").write_bytes(b"PK")
+
+        model = _EpubModel()
+        model.load(epub_path)
+
+        assert len(model.toc) == 2
+        assert model.toc[0].title == "Chapter 1"
+        assert model.toc[0].href == "ch1.xhtml"
+        assert model.toc[0].chapter_index == 0
+        assert model.toc[1].chapter_index == 1
+
+    def test_load_missing_file_raises(self, monkeypatch):
+        import atbcmder.ui.universal_viewer.epub_panel as ep
+        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
+        model = _EpubModel()
+        with pytest.raises(FileNotFoundError):
+            model.load("/nonexistent/path/book.epub")
+
+    def test_load_uses_basename_when_no_title(self, tmp_path, monkeypatch):
+        """When DC:title metadata is missing, use the file's basename."""
+        import atbcmder.ui.universal_viewer.epub_panel as ep
+        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
+        mock_book = self._make_mock_book()
+        # Override get_metadata to return empty for title
+        original_side_effect = mock_book.get_metadata.side_effect
+        mock_book.get_metadata.side_effect = lambda dc, key: (
+            [] if key == "title" else original_side_effect(dc, key)
+        )
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        epub_path = str(tmp_path / "mybook.epub")
+        (tmp_path / "mybook.epub").write_bytes(b"PK")
+
+        model = _EpubModel()
+        model.load(epub_path)
+        assert model.metadata.title == "mybook.epub"
+
+    def test_toc_with_nested_sections(self, tmp_path, monkeypatch):
+        """TOC items that are (Section, [children]) tuples are parsed correctly."""
+        import atbcmder.ui.universal_viewer.epub_panel as ep
+        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
+        mock_book = self._make_mock_book()
+
+        # Replace toc with a nested structure
+        section = MagicMock()
+        section.title = "Part 1"
+        section.href = "part1.xhtml"
+        child_link = MagicMock()
+        child_link.title = "Chapter 1"
+        child_link.href = "ch1.xhtml"
+        mock_book.toc = [(section, [child_link])]
+
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        epub_path = str(tmp_path / "test.epub")
+        (tmp_path / "test.epub").write_bytes(b"PK")
+
+        model = _EpubModel()
+        model.load(epub_path)
+
+        assert len(model.toc) == 1
+        assert model.toc[0].title == "Part 1"
+        assert len(model.toc[0].children) == 1
+        assert model.toc[0].children[0].title == "Chapter 1"
+
+    def test_get_index_with_fragment(self, tmp_path, monkeypatch):
+        """Href fragments (#anchor) are stripped when resolving spine index."""
+        import atbcmder.ui.universal_viewer.epub_panel as ep
+        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
+        mock_book = self._make_mock_book()
+
+        link = MagicMock()
+        link.title = "Section 1.2"
+        link.href = "ch1.xhtml#section-1-2"
+        mock_book.toc = [link]
+
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        epub_path = str(tmp_path / "test.epub")
+        (tmp_path / "test.epub").write_bytes(b"PK")
+
+        model = _EpubModel()
+        model.load(epub_path)
+
+        # ch1.xhtml maps to spine index 0
+        assert model.toc[0].chapter_index == 0

@@ -111,6 +111,8 @@ PYTHONPATH=src python -m nuitka \
         "${EPUB_ARGS[@]}" \
     --nofollow-import-to=fitz \
     --nofollow-import-to=pymupdf \
+        --nofollow-import-to=pytest \
+        --nofollow-import-to=keyring.testing \
     --output-dir="$OUTPUT_DIR" \
     --assume-yes-for-downloads \
     "$ENTRY_POINT"

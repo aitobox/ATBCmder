@@ -399,7 +399,8 @@ class EpubPanel(BaseViewerPanel):
         self.profile = QWebEngineProfile(self)  # type: ignore[name-defined]
         self.scheme_handler = EpubUrlSchemeHandler(self.model.book, self)
         self.profile.installUrlSchemeHandler(b"epub", self.scheme_handler)
-        self.web_view.page().setProfile(self.profile)
+        page = QWebEnginePage(self.profile, self.web_view)  # type: ignore[name-defined]
+        self.web_view.setPage(page)
         self.web_view.loadFinished.connect(self._apply_styles)
 
         self._populate_toc(self.model.toc, self.toc_model.invisibleRootItem())

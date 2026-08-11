@@ -440,7 +440,7 @@ class EpubPanel(BaseViewerPanel):
     ) -> None:
         for entry in entries:
             item = QStandardItem(entry.title)
-            item.setData(entry.chapter_index, Qt.ItemDataRole.UserRole)
+            item.setData(entry.href, Qt.ItemDataRole.UserRole)
             item.setEditable(False)
             parent_item.appendRow(item)
             if entry.children:
@@ -450,9 +450,11 @@ class EpubPanel(BaseViewerPanel):
         item = self.toc_model.itemFromIndex(index)  # type: ignore[arg-type]
         if item is None:
             return
-        chap_idx: int = item.data(Qt.ItemDataRole.UserRole)
-        if isinstance(chap_idx, int) and chap_idx >= 0:
-            self._load_chapter(chap_idx)
+        href: str = item.data(Qt.ItemDataRole.UserRole)
+        if isinstance(href, str):
+            chap_idx = self.model._get_index(href)
+            if chap_idx >= 0:
+                self._load_chapter(chap_idx, full_href=href)
 
     # -----------------------------------------------------------------------
     # Navigation
@@ -466,7 +468,7 @@ class EpubPanel(BaseViewerPanel):
         if self._current_chapter_index < len(self.model.spine) - 1:
             self._load_chapter(self._current_chapter_index + 1)
 
-    def _load_chapter(self, index: int, scroll_y: int = 0) -> None:
+    def _load_chapter(self, index: int, scroll_y: int = 0, full_href: str | None = None) -> None:
         """Navigate the web view to the chapter at *index*.
 
         Only navigates to linear spine items (non-linear items are skipped so
@@ -475,13 +477,16 @@ class EpubPanel(BaseViewerPanel):
         Args:
             index: Index into :attr:`_EpubModel.spine`.
             scroll_y: Vertical scroll position to restore after the page loads.
+            full_href: The full href including any `#fragment` anchor, if available.
         """
         if not (0 <= index < len(self.model.spine)):
             return
         self._current_chapter_index = index
         chapter = self.model.spine[index]
         self._pending_scroll_y = scroll_y
-        self.web_view.setUrl(QUrl(f"epub://book/{chapter.href}"))
+        
+        target_href = full_href if full_href else chapter.href
+        self.web_view.setUrl(QUrl(f"epub://book/{target_href}"))
         self._update_status()
 
     # -----------------------------------------------------------------------

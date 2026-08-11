@@ -146,6 +146,17 @@ build_single_arch() {
     # ==========================================
     echo "🛠️  [1/5] Compiling $APP_NAME (${TARGET_ARCH}) using Nuitka..."
 
+    # Prepare optional Nuitka arguments for EPUB support
+    EPUB_ARGS=()
+    if [ "${BUILD_EPUB:-1}" = "1" ]; then
+        EPUB_ARGS+=( "--include-package=ebooklib" )
+        # PySide6 plugin usually handles webengine automatically if not excluded, but let's ensure it's included:
+        EPUB_ARGS+=( "--include-qt-plugins=webengine" )
+    else
+        EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
+        EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
+        EPUB_ARGS+=( "--nofollow-import-to=ebooklib" )
+    fi
     PYTHONPATH=src python -m nuitka \
         --standalone \
         --macos-create-app-bundle \
@@ -167,8 +178,7 @@ build_single_arch() {
         --include-package=pynput \
         --include-package=send2trash \
         --include-data-dir=resource=resource \
-        --nofollow-import-to=PySide6.QtWebEngineWidgets \
-        --nofollow-import-to=PySide6.QtWebEngineCore \
+        "${EPUB_ARGS[@]}" \
         --nofollow-import-to=fitz \
         --nofollow-import-to=pymupdf \
         --output-dir="$ARCH_OUTPUT_DIR" \

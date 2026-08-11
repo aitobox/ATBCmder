@@ -18,6 +18,9 @@ dependencies = [
     "pynput>=1.8.0",
 ]
 
+[project.optional-dependencies]
+epub = ["ebooklib>=0.20", "PySide6-WebEngine"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

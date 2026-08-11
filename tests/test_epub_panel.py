@@ -149,7 +149,7 @@ class TestEpubModelLoad:
         import atbcmder.ui.universal_viewer.epub_panel as ep
         monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         mock_book = self._make_mock_book()
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
         # Create a dummy file so os.path.isfile passes
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
@@ -166,7 +166,7 @@ class TestEpubModelLoad:
         import atbcmder.ui.universal_viewer.epub_panel as ep
         monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         mock_book = self._make_mock_book()
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
 
@@ -182,7 +182,7 @@ class TestEpubModelLoad:
         import atbcmder.ui.universal_viewer.epub_panel as ep
         monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         mock_book = self._make_mock_book()
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
 
@@ -212,7 +212,7 @@ class TestEpubModelLoad:
         mock_book.get_metadata.side_effect = lambda dc, key: (
             [] if key == "title" else original_side_effect(dc, key)
         )
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
         epub_path = str(tmp_path / "mybook.epub")
         (tmp_path / "mybook.epub").write_bytes(b"PK")
 
@@ -235,7 +235,7 @@ class TestEpubModelLoad:
         child_link.href = "ch1.xhtml"
         mock_book.toc = [(section, [child_link])]
 
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
 
@@ -258,7 +258,7 @@ class TestEpubModelLoad:
         link.href = "ch1.xhtml#section-1-2"
         mock_book.toc = [link]
 
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)))
+        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
 

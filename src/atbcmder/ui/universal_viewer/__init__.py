@@ -5,5 +5,7 @@ from .media_panel import MediaPanel
 from .document_panel import DocumentPanel
 from .data_panel import DataPanel
 from .pdf_panel import PdfPanel
+from .epub_panel import EpubPanel
 
-__all__ = ["UniversalViewerDialog", "BaseViewerPanel", "TextPanel", "MediaPanel", "DocumentPanel", "DataPanel", "PdfPanel"]
+__all__ = ["UniversalViewerDialog", "BaseViewerPanel", "TextPanel", "MediaPanel", "DocumentPanel", "DataPanel", "PdfPanel", "EpubPanel"]
+

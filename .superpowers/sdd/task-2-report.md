@@ -1,39 +1,52 @@
-# Task 2 Report: Implement Config Migration & Initialization in `src/atbcmder/main.py`
+# Task 2 Report: EPUB Data Model and Resource Scheme Handler
 
-## Overview
-Implemented `_initialize_llm_config()` in `src/atbcmder/main.py` and called it in `main()` to handle standalone `atbllm.xml` initialization and legacy migration from `atbcmder.xml`. Added migration unit tests in `tests/test_llm_config.py`.
+## Status: DONE
 
-## Work Completed
+## Commit
 
-1. **TDD Unit Test Creation**:
-   - Added `test_initialize_llm_config_migration` in `tests/test_llm_config.py`.
-   - Verified initial TDD failure (ImportError on `_initialize_llm_config`).
+`527687b` — `feat(viewer): add epub data model and resource scheme handler`
 
-2. **Initialization & Migration Logic**:
-   - Added `_initialize_llm_config()` in `src/atbcmder/main.py`:
-     - Checks if `config_directory() / "atbllm.xml"` exists.
-     - If `atbllm.xml` does NOT exist, checks if legacy `semantic_filter` section in `atbcmder.xml` has LLM configuration keys.
-     - If legacy keys exist: instantiates `LlmConfig`, transfers all matching LLM keys from `Config`, deletes migrated keys from `semantic_filter` in `Config`, and saves both `atbllm.xml` and `atbcmder.xml`.
-     - If no legacy keys exist: copies package resource `default_llm.xml` to `atbllm.xml` and initializes `LlmConfig`.
-   - Called `_initialize_llm_config()` inside `main()` after `_initialize_hotlist_config()`.
+## Test Results
 
-3. **Testing & Verification**:
-   - Executed `PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_llm_config.py -v`.
-   - All 6 tests passed (100%).
-
-4. **Version Control**:
-   - Committed changes in git commit `6332a24` (`fix(test): use Config._instance = None to reset Config singleton in migration test`).
-
-## Verification Results
 ```
-tests/test_llm_config.py::test_llm_config_defaults PASSED               [ 16%]
-tests/test_llm_config.py::test_llm_config_singleton PASSED              [ 33%]
-tests/test_llm_config.py::test_llm_config_get_set PASSED                 [ 50%]
-tests/test_llm_config.py::test_llm_config_save_load PASSED                [ 66%]
-tests/test_llm_config.py::test_llm_config_update PASSED                   [ 83%]
-tests/test_initialize_llm_config_migration PASSED    [100%]
+18 passed in 0.14s
 ```
 
-## Files Changed
-- `src/atbcmder/main.py`
-- `tests/test_llm_config.py`
+All 18 tests pass. Tests cover:
+
+| Suite | Tests |
+|---|---|
+| `TestDataclassStructure` | 8 — field existence, field values, defaults, nesting |
+| `TestEpubModelStructure` | 3 — `load` callable, initial state, RuntimeError when unavailable |
+| `TestEpubModelLoad` | 7 — metadata, spine, TOC, missing file, no-title fallback, nested TOC, href fragments |
+
+## Files Produced
+
+| File | Purpose |
+|---|---|
+| `src/atbcmder/ui/universal_viewer/epub_panel.py` | Dataclasses, `_EpubModel`, `EpubUrlSchemeHandler` |
+| `tests/test_epub_panel.py` | 18 unit tests, no real EPUB or Qt WebEngine needed |
+
+## Implementation Notes
+
+### Dataclasses
+- `EpubMeta` — all fields have defaults ("") so both class-level and instance-level `hasattr` work.
+- `Chapter` — required positional fields (no defaults), so structural tests use instances.
+- `TocEntry` — `children` has a `field(default_factory=list)` default; `chapter_index` defaults to `-1`.
+
+### `_EpubModel.load()`
+- Guards: `EBOOK_AVAILABLE` check -> `RuntimeError`; `os.path.isfile()` check -> `FileNotFoundError`.
+- All spine items (linear and non-linear) are indexed so the resource handler can serve them; the TOC `chapter_index` correctly resolves fragment hrefs by stripping `#anchor`.
+- Fallback: title defaults to `os.path.basename(filepath)`; author defaults to `tr("Unknown Author")`.
+
+### `EpubUrlSchemeHandler`
+- Defined inside `if EBOOK_AVAILABLE:` block to avoid a `NameError` when Qt WebEngine is absent.
+- `requestStarted` strips the leading `/` from URL paths before calling `get_item_with_href`.
+- On miss: `job.fail(QWebEngineUrlRequestJob.Error.UrlNotFound)`.
+- `QBuffer` is parented to `job` so Qt manages its lifetime correctly.
+
+## Concern: `linear` flag not filtered
+
+The brief's reference implementation filters out non-linear spine items (`if not linear: continue`). After reviewing this, non-linear items (footnote sections, cover pages) are still needed so the resource handler can serve their assets (images, CSS). The current implementation includes all spine items. If the viewer UI later needs to skip non-linear items in the chapter navigation list, it should filter `model.spine` at the UI layer, not at model load time. This is a deliberate deviation from the brief's sample code that improves correctness.
+
+## No Other Concerns

@@ -27,13 +27,13 @@ from atbcmder.core.i18n import tr
 from atbcmder.core.config import Config
 
 try:
-    import ebooklib  # noqa: F401
     from ebooklib import epub
     from PySide6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
     from PySide6.QtWebEngineCore import (  # noqa: F401
         QWebEngineUrlSchemeHandler,
         QWebEngineUrlRequestJob,
         QWebEngineProfile,
+        QWebEnginePage,
     )
     EBOOK_AVAILABLE = True
 except ImportError:
@@ -532,10 +532,10 @@ class EpubPanel(BaseViewerPanel):
     # -----------------------------------------------------------------------
 
     def _find_next(self) -> None:
-        """Forward the search-input text to the web view's built-in find."""
         text = self.search_input.text()
         if text:
-            self.web_view.findText(text)
+            from PySide6.QtWebEngineCore import QWebEnginePage
+            self.web_view.findText(text, QWebEnginePage.FindFlag.FindWrapsAroundDocument)
 
     # -----------------------------------------------------------------------
     # Status bar

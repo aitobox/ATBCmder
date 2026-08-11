@@ -78,12 +78,7 @@ class UniversalViewerDialog(QMainWindow):
                 pass
         from .epub_panel import EpubPanel
         if ext in EpubPanel.SUPPORTED_EXTENSIONS:
-            try:
-                import ebooklib  # noqa: F401
-                from PySide6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
-                return EpubPanel(self)
-            except ImportError:
-                pass
+            return EpubPanel(self)
         if ext in MediaPanel.SUPPORTED_EXTENSIONS:
             return MediaPanel(self)
         if ext in DocumentPanel.SUPPORTED_EXTENSIONS:

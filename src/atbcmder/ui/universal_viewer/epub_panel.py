@@ -501,12 +501,12 @@ class EpubPanel(BaseViewerPanel):
 
         if self._dark_mode:
             js_parts.append(
-                "(function(){{"
+                "(function(){"
                 "  var s = document.createElement('style');"
-                "  s.innerHTML = 'body {{ background-color: #1e1e1e !important;"
-                " color: #d4d4d4 !important; }} a {{ color: #9cdcfe !important; }}';"
+                "  s.innerHTML = 'body { background-color: #1e1e1e !important;"
+                " color: #d4d4d4 !important; } a { color: #9cdcfe !important; }';"
                 "  document.head.appendChild(s);"
-                "}})()"
+                "})()"
             )
 
         if self._pending_scroll_y > 0:
@@ -534,8 +534,7 @@ class EpubPanel(BaseViewerPanel):
     def _find_next(self) -> None:
         text = self.search_input.text()
         if text:
-            from PySide6.QtWebEngineCore import QWebEnginePage
-            self.web_view.findText(text, QWebEnginePage.FindFlag.FindWrapsAroundDocument)
+            self.web_view.findText(text)
 
     # -----------------------------------------------------------------------
     # Status bar

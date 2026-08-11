@@ -1,4 +1,5 @@
 from __future__ import annotations
+import logging
 import os
 from pathlib import Path
 from PySide6.QtCore import Qt
@@ -11,6 +12,8 @@ from .data_panel import DataPanel
 from .pdf_panel import PdfPanel
 from .image_panel import ImagePanel
 from atbcmder.core.i18n import tr
+
+_log = logging.getLogger(__name__)
 
 
 class UniversalViewerDialog(QMainWindow):
@@ -62,6 +65,11 @@ class UniversalViewerDialog(QMainWindow):
             try:
                 panel.load(self.filepath)
             except Exception:
+                _log.exception(
+                    "Panel %s failed to load %r — falling back to TextPanel",
+                    type(panel).__name__,
+                    self.filepath,
+                )
                 fallback = TextPanel(self)
                 self.stack.addWidget(fallback)
                 self.stack.setCurrentWidget(fallback)

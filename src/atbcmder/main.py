@@ -172,6 +172,20 @@ def main() -> None:
         worker_main()
         sys.exit(0)
 
+    # Register custom URL schemes before QApplication is created (Qt6 requirement).
+    # epub:// is used by EpubUrlSchemeHandler to serve in-EPUB resources.
+    try:
+        from PySide6.QtWebEngineCore import QWebEngineUrlScheme
+        _epub_scheme = QWebEngineUrlScheme(b"epub")
+        _epub_scheme.setFlags(
+            QWebEngineUrlScheme.Flag.SecureScheme
+            | QWebEngineUrlScheme.Flag.LocalScheme
+            | QWebEngineUrlScheme.Flag.LocalAccessAllowed
+        )
+        QWebEngineUrlScheme.registerScheme(_epub_scheme)
+    except ImportError:
+        pass  # PySide6-WebEngine not installed — EPUB viewer will show install hint
+
     app = QApplication(sys.argv)
 
     # macOS-specific application metadata and behaviour

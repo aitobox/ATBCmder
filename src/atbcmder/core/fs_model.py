@@ -1138,10 +1138,12 @@ class FileSystemModel(QAbstractTableModel):
                 if inner_path.startswith("//"):
                     inner_path = inner_path[2:]
                 inner_path = inner_path.rstrip("/")
+                clean_target = target_url.rstrip("/")
+                
                 if not inner_path or inner_path == "/":
                     # Root of zip, return to the folder containing the archive
-                    target_parent = target_url.rsplit("/", 1)[0]
-                    self._save_cursor_for_path(f"vfs://{target_parent}/", target_url.rsplit("/", 1)[-1])
+                    target_parent = clean_target.rsplit("/", 1)[0]
+                    self._save_cursor_for_path(f"vfs://{target_parent}/", clean_target.rsplit("/", 1)[-1])
                     self.navigate_to(f"vfs://{target_parent}/")
                 else:
                     # Go up one level inside the archive
@@ -1149,7 +1151,7 @@ class FileSystemModel(QAbstractTableModel):
                         parent_inner = inner_path.rsplit("/", 1)[0]
                     else:
                         parent_inner = ""
-                    parent_url = f"vfs://{scheme}://{parent_inner}::{target_url}/"
+                    parent_url = f"vfs://{scheme}://{parent_inner}::{clean_target}/"
                     self._save_cursor_for_path(parent_url, inner_path.rsplit("/", 1)[-1])
                     self.navigate_to(parent_url)
                 return

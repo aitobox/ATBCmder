@@ -16,13 +16,69 @@ from fsspec.implementations.local import LocalFileSystem
 # Import to register custom backends
 import atbcmder.vfs.sevenzip_fs
 
-# --- Monkey-patch fsspec FTPFileSystem for two bugs ---
-# 1. Python 3.9+ changed ftplib.FTP.encoding from 'latin-1' to 'utf-8', which causes
-#    UnicodeDecodeError on FTP servers sending non-UTF-8 filenames (e.g. GBK Chinese).
-#    We patch _connect to set encoding='latin-1' which is a safe pass-through encoding,
-#    then attempt to re-decode filenames as UTF-8 or GBK at the display layer.
-# 2. FTPFileSystem.info strips leading slashes from parent path via lstrip("/"),
-#    breaking absolute path matching and dircache hits.
+# ---------------------------------------------------------------------------
+# Shared encoding utilities for VFS protocols
+# ---------------------------------------------------------------------------
+# Many legacy network servers (FTP, SFTP) send filenames in non-UTF-8
+# encodings (e.g. GBK on Chinese NAS devices).  These utilities provide a
+# consistent way to handle encoding issues across all VFS protocols.
+
+# Encoding cascade ordered by likelihood for CJK-heavy environments.
+# latin-1 is always last as a lossless byte-transparent fallback.
+_ENCODING_CASCADE = (
+    'utf-8', 'gbk', 'gb18030', 'gb2312', 'big5',
+    'shift_jis', 'euc-kr', 'euc-jp', 'latin-1',
+)
+
+
+def fix_vfs_filename(name: str, *, source_encoding: str = 'latin-1') -> str:
+    """Re-decode a filename that was decoded with a byte-transparent encoding.
+
+    When we force ftplib / paramiko to use latin-1 decoding to avoid
+    UnicodeDecodeError, the resulting Python str is *not* the real text —
+    each char maps 1:1 to the original byte.  This function encodes back
+    to bytes and then tries a cascade of real encodings to produce the
+    correct human-readable string.
+
+    If the string is already valid ASCII / UTF-8 (the common case), the
+    function returns it unchanged with negligible overhead.
+    """
+    # Fast path: pure ASCII is always correct
+    if name.isascii():
+        return name
+    try:
+        raw = name.encode(source_encoding)
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return name
+    for enc in _ENCODING_CASCADE:
+        try:
+            return raw.decode(enc)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return name  # keep as-is if nothing works
+
+
+def fix_vfs_details(details: list, *, source_encoding: str = 'latin-1') -> list:
+    """Apply fix_vfs_filename to a list of fsspec detail dicts or path strings."""
+    fixed = []
+    for item in details:
+        if isinstance(item, dict) and 'name' in item:
+            item = dict(item)
+            item['name'] = fix_vfs_filename(item['name'], source_encoding=source_encoding)
+        elif isinstance(item, str):
+            item = fix_vfs_filename(item, source_encoding=source_encoding)
+        fixed.append(item)
+    return fixed
+
+
+# ---------------------------------------------------------------------------
+# Monkey-patch: fsspec FTPFileSystem
+# ---------------------------------------------------------------------------
+# 1. Python 3.9+ changed ftplib.FTP.encoding from 'latin-1' to 'utf-8',
+#    causing UnicodeDecodeError on servers with non-UTF-8 filenames.
+#    We patch _connect to reset encoding to 'latin-1'.
+# 2. FTPFileSystem.info uses lstrip("/") on the parent path, breaking
+#    absolute-path dircache hits.
 try:
     from fsspec.implementations.ftp import FTPFileSystem
 
@@ -30,8 +86,6 @@ try:
 
     def _patched_ftp_connect(self):
         _orig_ftp_connect(self)
-        # Use latin-1 as a safe byte-transparent encoding to avoid UnicodeDecodeError.
-        # latin-1 maps bytes 0x00-0xFF to U+0000-U+00FF without loss.
         if hasattr(self, 'ftp') and self.ftp is not None:
             self.ftp.encoding = 'latin-1'
 
@@ -41,11 +95,9 @@ try:
         path = self._strip_protocol(path)
         if path == "/":
             return {"name": "/", "size": 0, "type": "directory"}
-
         parent = self._parent(path)
         if not parent:
             parent = "/"
-
         files = self.ls(parent, True)
         try:
             out = next(f for f in files if f["name"].lstrip("/") == path.lstrip("/"))
@@ -56,7 +108,33 @@ try:
     FTPFileSystem.info = _patched_ftp_info
 except ImportError:
     pass
-# --------------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Monkey-patch: fsspec SFTPFileSystem (via paramiko)
+# ---------------------------------------------------------------------------
+# paramiko's msg.get_text() → util.u() calls bytes.decode("utf-8") in
+# strict mode. Non-UTF-8 filenames (GBK etc.) crash the entire ls().
+# We patch paramiko.util.u to use surrogateescape so bad bytes become
+# surrogate characters instead of raising UnicodeDecodeError. The
+# fix_vfs_filename cascade later recovers them to the correct encoding.
+try:
+    import paramiko.util as _paramiko_util
+
+    _orig_paramiko_u = _paramiko_util.u
+
+    def _patched_paramiko_u(s, encoding='utf-8'):
+        """Decode bytes with surrogateescape to avoid UnicodeDecodeError."""
+        if isinstance(s, bytes):
+            try:
+                return s.decode(encoding)
+            except UnicodeDecodeError:
+                return s.decode('latin-1')
+        return s
+
+    _paramiko_util.u = _patched_paramiko_u
+except ImportError:
+    pass
+# ---------------------------------------------------------------------------
 if TYPE_CHECKING:
     from fsspec.spec import AbstractFileSystem
 

@@ -447,32 +447,14 @@ class DirectoryLoader(QThread):
             else:
                 details = []
 
-            # Fix encoding for FTP: we patched ftplib to use latin-1 encoding
-            # to avoid UnicodeDecodeError. Now re-decode file names to their
-            # real encoding (try UTF-8 first, then GBK/GB2312, then keep as-is).
-            is_ftp = hasattr(fs, 'ftp')
-            if is_ftp:
-                def _fix_ftp_name(name: str) -> str:
-                    try:
-                        raw = name.encode('latin-1')
-                    except (UnicodeEncodeError, UnicodeDecodeError):
-                        return name
-                    for enc in ('utf-8', 'gbk', 'gb2312', 'big5', 'shift_jis'):
-                        try:
-                            return raw.decode(enc)
-                        except (UnicodeDecodeError, LookupError):
-                            continue
-                    return name
-
-                fixed_details = []
-                for item in details:
-                    if isinstance(item, dict) and 'name' in item:
-                        item = dict(item)
-                        item['name'] = _fix_ftp_name(item['name'])
-                    elif isinstance(item, str):
-                        item = _fix_ftp_name(item)
-                    fixed_details.append(item)
-                details = fixed_details
+            # Fix encoding for protocols using byte-transparent decoding
+            # (FTP uses latin-1, SFTP may fall back to latin-1 for non-UTF-8).
+            # SMB is safe (native UTF-16LE), WebDAV is safe (HTTP/XML).
+            from atbcmder.vfs.vfs_manager import fix_vfs_details
+            needs_encoding_fix = hasattr(fs, 'ftp') or hasattr(fs, 'ftp_host') or \
+                                 type(fs).__name__ in ('SFTPFileSystem', 'FTPFileSystem')
+            if needs_encoding_fix:
+                details = fix_vfs_details(details)
 
             entries: list[FileEntry] = []
             norm_path = clean_path.rstrip("/")
@@ -547,6 +529,12 @@ class DirectoryLoader(QThread):
         for rentry in remote_entries:
             if not self._show_hidden and rentry.is_hidden:
                 continue
+
+            # Fix encoding for filenames from legacy VFS drivers that may
+            # have garbled non-UTF-8 names (e.g. FTP servers with GBK).
+            from atbcmder.vfs.vfs_manager import fix_vfs_filename
+            entry_name = fix_vfs_filename(rentry.name)
+
             if url_obj:
                 new_url = dataclasses.replace(url_obj, path=rentry.path)
                 full_path = new_url.uri
@@ -554,7 +542,7 @@ class DirectoryLoader(QThread):
                 full_path = rentry.path
 
             fe = FileEntry.virtual(
-                name=rentry.name,
+                name=entry_name,
                 path=full_path,
                 is_dir=rentry.is_dir,
                 size=rentry.size if rentry.size >= 0 else 0,

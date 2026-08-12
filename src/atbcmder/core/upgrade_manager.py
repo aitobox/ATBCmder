@@ -87,7 +87,7 @@ def fetch_latest_version(url: str, timeout: int = 10) -> "VersionInfo | None":
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            "User-Agent": "ATBCmderUpdater/1.0"
         },
     )
     ctx = ssl.create_default_context()
@@ -168,7 +168,7 @@ class DownloadWorker(QThread):
             req = urllib.request.Request(
                 self.url,
                 headers={
-                    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                    "User-Agent": "ATBCmderUpdater/1.0"
                 },
             )
             ctx = ssl.create_default_context()

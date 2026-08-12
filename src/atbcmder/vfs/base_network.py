@@ -44,9 +44,9 @@ class VFSURL:
     @property
     def uri(self) -> str:
         """Reconstruct the full vfs:// URI."""
-        userinfo = self.user or "anonymous"
+        userinfo = f"{self.user}@" if self.user else ""
         port_part = f":{self.port}" if self.port else ""
-        return f"vfs://{self.scheme}://{userinfo}@{self.host}{port_part}{self.path}"
+        return f"vfs://{self.scheme}://{userinfo}{self.host}{port_part}{self.path}"
 
 
 def parse_vfs_url(url: str) -> Optional[VFSURL]:
@@ -201,8 +201,14 @@ class BaseNetworkVFS(ABC):
         curr = ""
         for part in parts:
             curr = f"{curr}/{part}"
-            st = self.stat(curr)
-            if not st or not st.is_dir:
+            try:
+                st = self.stat(curr)
+            except Exception:
+                st = None
+            if st:
+                if not st.is_dir:
+                    return False
+            else:
                 if not self.mkdir(curr):
                     return False
         return True
@@ -224,7 +230,9 @@ class BaseNetworkVFS(ABC):
                 last_exc = exc
                 if attempt < self.MAX_RETRIES - 1:
                     time.sleep(2 ** attempt)  # exponential backoff
-        raise last_exc  # type: ignore[misc]
+        if last_exc is not None:
+            raise last_exc
+        raise RuntimeError("No retries performed")
 
     def __repr__(self) -> str:
         return f"<{self.__class__.__name__} {self._url.scheme}://{self._url.host}>"

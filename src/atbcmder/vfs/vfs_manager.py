@@ -246,6 +246,21 @@ class VFSManager:
         if "://" in url:
             parsed = urllib.parse.urlparse(url)
             scheme = parsed.scheme.lower()
+            
+            if scheme in ("zip", "tar", "sevenzip") and "!" in parsed.path:
+                archive_path, inner_path = parsed.path.split("!", 1)
+                return {
+                    "scheme": scheme,
+                    "user": "",
+                    "password": "",
+                    "host": "",
+                    "port": None,
+                    "clean_path": inner_path,
+                    "archive_path": archive_path,
+                    "cache_key": f"{scheme}://{archive_path}",
+                    "fs_kwargs": {"fo": archive_path}
+                }
+
             user = parsed.username or ""
             password = parsed.password or ""
             host = parsed.hostname or ""
@@ -337,11 +352,16 @@ class VFSManager:
             if cache_key in self._fs_cache:
                 return self._fs_cache[cache_key], clean_path
 
-            fs_kwargs = dict(parsed["fs_kwargs"])
-            fs_kwargs.update(kwargs)
+        fs_kwargs = dict(parsed["fs_kwargs"])
+        fs_kwargs.update(kwargs)
 
-            # Create fsspec filesystem instance
-            fs = fsspec.filesystem(scheme, **fs_kwargs)
+        # Create fsspec filesystem instance
+        fs = fsspec.filesystem(scheme, **fs_kwargs)
+        
+        with self._cache_lock:
+            if cache_key in self._fs_cache:
+                # Discard newly created fs if another thread created one
+                return self._fs_cache[cache_key], clean_path
             self._fs_cache[cache_key] = fs
             return fs, clean_path
 
@@ -452,23 +472,35 @@ def join_vfs_uri(base_vfs_uri: str, name: str) -> str:
         scheme, inner_path = prefix.split("://", 1) if "://" in prefix else (prefix, "")
         if inner_path.startswith("//"):
             inner_path = inner_path[2:]
-        new_path = posixpath.join("/" + inner_path, name).lstrip("/")
+        new_path = posixpath.join("/" + inner_path, name.lstrip("/")).lstrip("/")
         return f"vfs://{scheme}://{new_path}::{target}"
         
     if "://" not in rest:
-        return f"vfs://{posixpath.join(rest, name)}"
+        return f"vfs://{posixpath.join(rest, name.lstrip('/'))}"
         
     scheme, target = rest.split("://", 1)
     if "/" in target:
         authority, path = target.split("/", 1)
-        new_path = posixpath.join("/" + path, name).lstrip("/")
+        new_path = posixpath.join("/" + path, name.lstrip("/")).lstrip("/")
         return f"vfs://{scheme}://{authority}/{new_path}"
     else:
-        return f"vfs://{scheme}://{target}/{name}"
+        return f"vfs://{scheme}://{target}/{name.lstrip('/')}"
 
 
 def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> str:
     """Look up session password or saved connection password for network VFS."""
+    def matches(key: str) -> bool:
+        parsed = urllib.parse.urlparse(key)
+        if parsed.scheme.lower() != scheme.lower():
+            return False
+        if host and parsed.hostname != host:
+            return False
+        if user and parsed.username != user:
+            return False
+        if port is not None and parsed.port and parsed.port != port:
+            return False
+        return True
+
     try:
         from atbcmder.vfs.session_cache import VFSSessionCache
         from atbcmder.vfs.connection_manager import ConnectionManager
@@ -476,13 +508,13 @@ def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> st
         # 1. Look in VFSSessionCache._temp_passwords
         with VFSSessionCache._lock:
             for key, pwd in VFSSessionCache._temp_passwords.items():
-                if pwd and (f"{scheme}://" in key or scheme in key) and (not host or host in key) and (not user or user in key):
+                if pwd and matches(key):
                     return pwd
 
         # 2. Look in VFSSessionCache._sessions active connected drivers
         with VFSSessionCache._lock:
             for key, driver in VFSSessionCache._sessions.items():
-                if (f"{scheme}://" in key or scheme in key) and (not host or host in key) and (not user or user in key):
+                if matches(key):
                     if hasattr(driver, "url_obj") and getattr(driver.url_obj, "password", None):
                         return driver.url_obj.password
 

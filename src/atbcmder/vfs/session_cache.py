@@ -12,11 +12,12 @@ class _VFSSessionCache:
         self._lock = threading.Lock()
 
     def _get_key(self, url_obj) -> str:
+        user_part = f"{url_obj.user}@" if url_obj.user else ""
         if url_obj.scheme == "smb":
             path_parts = [p for p in url_obj.path.split('/') if p]
             share = path_parts[0] if path_parts else ""
-            return f"{url_obj.scheme}://{url_obj.user}@{url_obj.host}:{url_obj.port}/{share}"
-        return f"{url_obj.scheme}://{url_obj.user}@{url_obj.host}:{url_obj.port}"
+            return f"{url_obj.scheme}://{user_part}{url_obj.host}:{url_obj.port}/{share}"
+        return f"{url_obj.scheme}://{user_part}{url_obj.host}:{url_obj.port}"
 
     def register_temp_password(self, uri: str, password: str):
         url_obj = parse_vfs_url(uri)
@@ -56,6 +57,8 @@ class _VFSSessionCache:
                 driver = self._sessions[key]
                 if driver.is_connected:
                     return driver
+                else:
+                    del self._sessions[key]
                 
         # Connect outside the lock to avoid blocking other threads
         driver = create_driver(url_obj)

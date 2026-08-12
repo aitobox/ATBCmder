@@ -4,27 +4,32 @@ VFS driver registry — maps scheme → driver class for network VFS.
 
 from __future__ import annotations
 
+import threading
 from typing import Optional, Type
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL
 
 
 _DRIVER_REGISTRY: dict[str, Type[BaseNetworkVFS]] = {}
+_REGISTRY_LOCK = threading.Lock()
 
 
 def register_driver(scheme: str, driver_cls: Type[BaseNetworkVFS]) -> None:
     """Register a VFS driver for a scheme (e.g. 'sftp', 'ftp')."""
-    _DRIVER_REGISTRY[scheme] = driver_cls
+    with _REGISTRY_LOCK:
+        _DRIVER_REGISTRY[scheme.lower()] = driver_cls
 
 
 def get_driver(scheme: str) -> Optional[Type[BaseNetworkVFS]]:
     """Return the driver class for *scheme*, or None."""
-    return _DRIVER_REGISTRY.get(scheme)
+    with _REGISTRY_LOCK:
+        return _DRIVER_REGISTRY.get(scheme.lower())
 
 
 def list_schemes() -> list[str]:
     """Return all registered scheme names."""
-    return sorted(_DRIVER_REGISTRY.keys())
+    with _REGISTRY_LOCK:
+        return sorted(_DRIVER_REGISTRY.keys())
 
 
 def create_driver(url: VFSURL, password: str = "", **kwargs) -> Optional[BaseNetworkVFS]:
@@ -37,19 +42,33 @@ def create_driver(url: VFSURL, password: str = "", **kwargs) -> Optional[BaseNet
 
 # Register built-in drivers (deferred to avoid import errors when deps missing)
 def _register_builtins() -> None:
-    from atbcmder.vfs.sftp_vfs import SFTPVFS
-    from atbcmder.vfs.ftp_vfs import FTPVFS
-    from atbcmder.vfs.samba_vfs import SambaVFS
-    from atbcmder.vfs.webdav_vfs import WebDAVVFS
-    from atbcmder.vfs.gdrive_vfs import GDriveVFS
-
-    register_driver("sftp", SFTPVFS)
-    register_driver("ftp", FTPVFS)
-    register_driver("ftps", FTPVFS)
-    register_driver("smb", SambaVFS)
-    register_driver("webdav", WebDAVVFS)
-    register_driver("webdavs", WebDAVVFS)
-    register_driver("gdrive", GDriveVFS)
+    try:
+        from atbcmder.vfs.sftp_vfs import SFTPVFS
+        register_driver("sftp", SFTPVFS)
+    except ImportError:
+        pass
+    try:
+        from atbcmder.vfs.ftp_vfs import FTPVFS
+        register_driver("ftp", FTPVFS)
+        register_driver("ftps", FTPVFS)
+    except ImportError:
+        pass
+    try:
+        from atbcmder.vfs.samba_vfs import SambaVFS
+        register_driver("smb", SambaVFS)
+    except ImportError:
+        pass
+    try:
+        from atbcmder.vfs.webdav_vfs import WebDAVVFS
+        register_driver("webdav", WebDAVVFS)
+        register_driver("webdavs", WebDAVVFS)
+    except ImportError:
+        pass
+    try:
+        from atbcmder.vfs.gdrive_vfs import GDriveVFS
+        register_driver("gdrive", GDriveVFS)
+    except ImportError:
+        pass
 
 
 _register_builtins()

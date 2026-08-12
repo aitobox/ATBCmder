@@ -61,15 +61,14 @@ class WebDAVVFS(BaseNetworkVFS):
         super().__init__(url, password)
         self._verify_ssl = verify_ssl
         self._client: Any = None
-        raw_parts = [p for p in self._url.path.split('/') if p]
-        self._remote_root = f"/{raw_parts[0]}" if raw_parts else ""
+        self._remote_root = self._url.path.rstrip('/')
 
     def _normalize_target_path(self, path: str) -> str:
         if not path:
             return "/"
         target = path
-        if self._remote_root and target.startswith(self._remote_root):
-            target = target[len(self._remote_root):]
+        if self._remote_root and (target == self._remote_root or target.startswith(self._remote_root + '/')):
+            target = target[len(self._remote_root):] or '/'
         if not target.startswith("/"):
             target = "/" + target
         return target
@@ -110,6 +109,11 @@ class WebDAVVFS(BaseNetworkVFS):
         return True
 
     def close(self) -> None:
+        if self._client and hasattr(self._client, 'session') and self._client.session:
+            try:
+                self._client.session.close()
+            except Exception:
+                pass
         self._client = None
         self._connected = False
 

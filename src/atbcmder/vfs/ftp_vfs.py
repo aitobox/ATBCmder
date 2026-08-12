@@ -88,6 +88,7 @@ class FTPVFS(BaseNetworkVFS):
             self._ftp.set_pasv(self._passive)
             self._set_encoding(self._encoding or "utf-8")
             self._connected = True
+            self._has_mlsd = True
             self.last_error = ""
             return True
         except Exception as exc:
@@ -110,7 +111,7 @@ class FTPVFS(BaseNetworkVFS):
         self._connected = False
 
     def _mlsd_fetch(self, remote: str) -> Optional[list[tuple[str, dict]]]:
-        if not self._ftp:
+        if not self._ftp or not getattr(self, "_has_mlsd", True):
             return None
         current_enc = getattr(self._ftp, "encoding", "utf-8")
         encs = [current_enc, self._encoding, "utf-8", "gbk", "gb18030", "latin-1"]
@@ -126,6 +127,10 @@ class FTPVFS(BaseNetworkVFS):
                 self.close()
                 if not self._ensure_connected():
                     return None
+            except ftplib.error_perm as ep:
+                logger.debug("FTP MLSD not supported: %s", ep)
+                self._has_mlsd = False
+                return None
             except Exception as exc:
                 logger.debug("FTP MLSD failed for %s with encoding %s: %s", remote, enc, exc)
                 self.close()
@@ -174,12 +179,6 @@ class FTPVFS(BaseNetworkVFS):
 
         # 2. Fallback to LIST with encoding auto-detection
         lines: list[str] = []
-        original_pwd = ""
-        try:
-            original_pwd = self._ftp.pwd()
-            self._ftp.cwd(remote)
-        except Exception:
-            pass
 
         current_enc = getattr(self._ftp, "encoding", "utf-8") if self._ftp else "utf-8"
         encs = [current_enc, self._encoding, "utf-8", "gbk", "gb18030", "latin-1"]
@@ -192,7 +191,7 @@ class FTPVFS(BaseNetworkVFS):
             try:
                 self._set_encoding(enc)
                 lines.clear()
-                self._ftp.retrlines("LIST", lines.append)
+                self._ftp.retrlines(f"LIST {remote}", lines.append)
                 break
             except UnicodeError:
                 self.close()
@@ -203,12 +202,6 @@ class FTPVFS(BaseNetworkVFS):
                 self.last_error = str(e)
                 self.close()
                 break
-
-        if original_pwd and self._ftp:
-            try:
-                self._ftp.cwd(original_pwd)
-            except Exception:
-                pass
 
         for line in lines:
             entry = self._parse_list_line(line, remote)
@@ -251,6 +244,7 @@ class FTPVFS(BaseNetworkVFS):
             mode=0,
         )
 
+    @_handle_ftp_errors
     def stat(self, path: str) -> Optional[RemoteEntry]:
         if not self._ftp:
             return None

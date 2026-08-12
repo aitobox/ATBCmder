@@ -45,6 +45,7 @@ class SevenZipFileSystem(AbstractFileSystem):
             return self.dir_cache
         
         self.dir_cache = []
+        seen_dirs = set()
         for info in self.sz.list():
             path = info.filename
             if not path.startswith("/"):
@@ -63,16 +64,19 @@ class SevenZipFileSystem(AbstractFileSystem):
                 entry["mtime"] = info.lastwritetime.timestamp()
                 
             self.dir_cache.append(entry)
+            if info.is_directory:
+                seen_dirs.add(path)
             
             # Synthesize parent directories if missing
             parent = path.rsplit("/", 1)[0]
             while parent and parent != "/":
-                if not any(e["name"] == parent for e in self.dir_cache):
+                if parent not in seen_dirs:
                     self.dir_cache.append({
                         "name": parent,
                         "size": 0,
                         "type": "directory"
                     })
+                    seen_dirs.add(parent)
                 parent = parent.rsplit("/", 1)[0]
                 
         return self.dir_cache
@@ -80,7 +84,8 @@ class SevenZipFileSystem(AbstractFileSystem):
     def ls(self, path: str, detail: bool = True, **kwargs: Any) -> Union[List[str], List[Dict[str, Any]]]:
         if not path.startswith("/"):
             path = "/" + path
-        if path == "/":
+        path = path.rstrip("/")
+        if path == "" or path == "/":
             path = ""
             
         dirs = self._get_dirs()
@@ -101,7 +106,8 @@ class SevenZipFileSystem(AbstractFileSystem):
     def info(self, path: str, **kwargs: Any) -> Dict[str, Any]:
         if not path.startswith("/"):
             path = "/" + path
-        if path == "/":
+        path = path.rstrip("/")
+        if path == "" or path == "/":
             return {"name": "/", "size": 0, "type": "directory"}
             
         for d in self._get_dirs():
@@ -124,10 +130,6 @@ class SevenZipFileSystem(AbstractFileSystem):
         if path.startswith("/"):
             path = path[1:]
             
-        # py7zr requires extracting to a file-like object
-        out = io.BytesIO()
-        self.sz.read(targets=[path])
-        
         # We need to get the extracted data. py7zr read() returns a dict mapping filename to io.BytesIO
         extracted = self.sz.read(targets=[path])
         if not extracted or path not in extracted:

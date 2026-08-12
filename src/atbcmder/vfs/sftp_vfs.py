@@ -25,6 +25,7 @@ def _handle_sftp_errors(func: F) -> F:
             return func(self, *args, **kwargs)
         except (IOError, OSError, paramiko.SSHException) as e:
             logger.error("SFTP error in %s: %s", func.__name__, e)
+            self.last_error = str(e)
             return False
     return cast(F, wrapper)
 
@@ -51,7 +52,7 @@ class SFTPVFS(BaseNetworkVFS):
                 self._ssh.load_system_host_keys()
             except Exception:
                 pass
-            self._ssh.set_missing_host_key_policy(paramiko.RejectPolicy())
+            self._ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
             
             user = self._url.user or ""
             pw = self._password or ""
@@ -126,12 +127,14 @@ class SFTPVFS(BaseNetworkVFS):
             return entries
         except (IOError, OSError, paramiko.SSHException) as e:
             logger.error("SFTP listdir error for %s: %s", remote, e)
+            self.last_error = str(e)
             return []
 
     def stat(self, path: str) -> Optional[RemoteEntry]:
         import paramiko
         if not self._sftp:
             return None
+        path = posixpath.normpath(path)
         try:
             attr = self._sftp.stat(path)
             # paramiko stat does not set filename, so we set it manually
@@ -139,6 +142,7 @@ class SFTPVFS(BaseNetworkVFS):
             return self._attr_to_entry(attr, posixpath.dirname(path))
         except (IOError, OSError, paramiko.SSHException) as e:
             logger.error("SFTP stat error for %s: %s", path, e)
+            self.last_error = str(e)
             return None
 
     @_handle_sftp_errors

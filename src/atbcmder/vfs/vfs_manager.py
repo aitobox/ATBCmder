@@ -16,6 +16,31 @@ from fsspec.implementations.local import LocalFileSystem
 # Import to register custom backends
 import atbcmder.vfs.sevenzip_fs
 
+# --- Monkey patch fsspec FTPFileSystem.info to fix absolute path matching bug ---
+# fsspec's FTPFileSystem.info strips the leading slash when querying the parent directory
+# via `self.ls(self._parent(path).lstrip("/"))`. This causes the returned files to NOT have
+# a leading slash in their `name` property. But `info` checks `f["name"] == path`,
+# which fails if `path` is absolute (e.g. `path == "/NASPool/temp"` but `f["name"] == "NASPool/temp"`).
+try:
+    from fsspec.implementations.ftp import FTPFileSystem
+    
+    _orig_ftp_info = FTPFileSystem.info
+    
+    def _patched_ftp_info(self, path, **kwargs):
+        path = self._strip_protocol(path)
+        if path == "/":
+            return {"name": "/", "size": 0, "type": "directory"}
+        files = self.ls(self._parent(path).lstrip("/"), True)
+        try:
+            out = next(f for f in files if f["name"].lstrip("/") == path.lstrip("/"))
+        except StopIteration as exc:
+            raise FileNotFoundError(path) from exc
+        return out
+        
+    FTPFileSystem.info = _patched_ftp_info
+except ImportError:
+    pass
+# --------------------------------------------------------------------------------
 if TYPE_CHECKING:
     from fsspec.spec import AbstractFileSystem
 

@@ -1130,6 +1130,27 @@ class FileSystemModel(QAbstractTableModel):
         if self._path.startswith("vfs://"):
             # Check if this is a network VFS (vfs://scheme://...) or archive VFS (vfs:///path/to/file/...)
             path_without_vfs = self._path[6:]  # strip "vfs://"
+            
+            if "::" in path_without_vfs:
+                # Chained VFS (e.g. zip://inner::sftp://host/file.zip)
+                prefix, target_url = path_without_vfs.rsplit("::", 1)
+                scheme, inner_path = prefix.split("://", 1) if "://" in prefix else (prefix, "")
+                if inner_path.startswith("//"):
+                    inner_path = inner_path[2:]
+                inner_path = inner_path.rstrip("/")
+                if not inner_path or inner_path == "/":
+                    # Root of zip, return to the folder containing the archive
+                    target_parent = target_url.rsplit("/", 1)[0]
+                    self._save_cursor_for_path(f"vfs://{target_parent}/", target_url.rsplit("/", 1)[-1])
+                    self.navigate_to(f"vfs://{target_parent}/")
+                else:
+                    # Go up one level inside the archive
+                    parent_inner = inner_path.rsplit("/", 1)[0]
+                    parent_url = f"vfs://{scheme}://{parent_inner}::{target_url}/"
+                    self._save_cursor_for_path(parent_url, inner_path.rsplit("/", 1)[-1])
+                    self.navigate_to(parent_url)
+                return
+
             is_network_vfs = "://" in path_without_vfs
             
             if is_network_vfs:

@@ -895,15 +895,21 @@ class FilePanelTab(QWidget):
                 self.model.navigate_to(entry.path)
         else:
             ext = os.path.splitext(entry.name)[1].lower()
-            archive_exts = ('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z')
+            archive_exts = {'.zip': 'zip', '.tar': 'tar', '.gz': 'tar', '.tgz': 'tar', '.bz2': 'tar', '.xz': 'tar', '.7z': '7zip'}
             if ext in archive_exts:
-                from atbcmder.core.archive_drivers import get_driver
-                try:
-                    get_driver(entry.path)
-                    self.model.navigate_to(f"vfs://{entry.path}/")
+                if entry.path.startswith("vfs://"):
+                    scheme = archive_exts[ext]
+                    target_vfs = entry.path[6:]
+                    self.model.navigate_to(f"vfs://{scheme}://::{target_vfs}/")
                     return
-                except ValueError:
-                    pass
+                else:
+                    from atbcmder.core.archive_drivers import get_driver
+                    try:
+                        get_driver(entry.path)
+                        self.model.navigate_to(f"vfs://{entry.path}/")
+                        return
+                    except ValueError:
+                        pass
             self.activated_entry.emit(entry)
 
 class FilePanel(QWidget):

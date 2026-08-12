@@ -13,6 +13,9 @@ from typing import Any, Dict, Optional, Tuple, TYPE_CHECKING
 import fsspec
 from fsspec.implementations.local import LocalFileSystem
 
+# Import to register custom backends
+import atbcmder.vfs.sevenzip_fs
+
 if TYPE_CHECKING:
     from fsspec.spec import AbstractFileSystem
 
@@ -88,27 +91,36 @@ class VFSManager:
                 "fs_kwargs": {},
             }
 
-        # Handle zip:// URI
-        if url.startswith("zip://"):
-            rest = url[6:]
-            if "!" in rest:
-                archive_path, inner_path = rest.split("!", 1)
-                if not inner_path.startswith("/"):
-                    inner_path = "/" + inner_path
-            else:
-                archive_path = rest
-                inner_path = "/"
+        # Handle fsspec protocol chaining (e.g. zip://subdir::sftp://host/file.zip)
+        if "::" in url:
+            prefix, target_url = url.rsplit("::", 1)
             
+            if "://" in prefix:
+                scheme, inner_path = prefix.split("://", 1)
+            else:
+                scheme = prefix
+                inner_path = ""
+            
+            if not inner_path.startswith("/"):
+                inner_path = "/" + inner_path
+
+            parsed_target = self.parse_url(target_url)
+
+            fs_kwargs = {
+                "target_protocol": parsed_target["scheme"],
+                "target_options": parsed_target["fs_kwargs"],
+                "fo": parsed_target["clean_path"]
+            }
+
             return {
-                "scheme": "zip",
+                "scheme": scheme.lower(),
                 "user": "",
                 "password": "",
                 "host": "",
                 "port": None,
-                "archive_path": archive_path,
                 "clean_path": inner_path,
-                "cache_key": f"zip://{archive_path}",
-                "fs_kwargs": {"fo": archive_path},
+                "cache_key": f"{scheme}://::{parsed_target['cache_key']}_{parsed_target['clean_path']}",
+                "fs_kwargs": fs_kwargs
             }
 
         # Check if URL contains network scheme (e.g. sftp://, ftp://, smb://, webdav://)

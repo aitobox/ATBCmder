@@ -622,6 +622,36 @@ class MainWindow(QMainWindow):
             # First run
             self._cfg.set("System/LastVersion", __version__)
 
+        if self._cfg.get("upgrade", "auto_check_on_startup", default=False):
+            QTimer.singleShot(3000, self._silent_check_for_updates)
+
+    def _silent_check_for_updates(self) -> None:
+        """Background update check on startup — only prompts if an update is found."""
+        from atbcmder.core.upgrade_manager import FetchWorker, compare_versions
+        from atbcmder.core.version_manager import get_current_version
+        url = self._cfg.get("upgrade", "check_url", default="")
+        if not url:
+            return
+        self._startup_fetch_worker = FetchWorker(url)
+        self._startup_fetch_worker.result_ready.connect(self._on_startup_update_result)
+        self._startup_fetch_worker.error.connect(lambda _: None)  # Silently ignore errors
+        self._startup_fetch_worker.start()
+
+    def _on_startup_update_result(self, info: object) -> None:
+        """Called when silent startup update check completes."""
+        from atbcmder.core.upgrade_manager import compare_versions, VersionInfo
+        from atbcmder.core.version_manager import get_current_version
+        if info is None:
+            return
+        if not isinstance(info, VersionInfo):
+            return
+        current = get_current_version()
+        if compare_versions(info.version, current) > 0:
+            # Update available — open the full dialog
+            from atbcmder.ui.upgrade_dialog import CheckUpdateDialog
+            dlg = CheckUpdateDialog(self)
+            dlg.exec()
+
     def _show_whats_new(self) -> None:
         dlg = WhatsNewDialog(self)
         dlg.exec()
@@ -1777,10 +1807,15 @@ class MainWindow(QMainWindow):
         help_menu.addAction(act_contents)
         add_act("cm_HelpIndex", act_contents)
 
-        act_whats_new = QAction(tr("Check for New Version"), self)
-        act_whats_new.triggered.connect(self.cmd_CheckForNewVersion)
+        act_whats_new = QAction(tr("Release &Notes"), self)
+        act_whats_new.triggered.connect(self._show_whats_new)
         help_menu.addAction(act_whats_new)
-        add_act("cm_CheckForNewVersion", act_whats_new)
+        add_act("cm_ReleaseNotes", act_whats_new)
+
+        act_upgrade = QAction(tr("Check for &Updates"), self)
+        act_upgrade.triggered.connect(self.cmd_CheckForUpdates)
+        help_menu.addAction(act_upgrade)
+        add_act("cm_CheckForUpdates", act_upgrade)
 
         act_keyboard = QAction(tr("&Keyboard"), self)
         act_keyboard.triggered.connect(self.cmd_Keyboard)
@@ -4309,6 +4344,12 @@ class MainWindow(QMainWindow):
 
     def cmd_CheckForNewVersion(self) -> None:
         self._show_whats_new()
+
+    def cmd_CheckForUpdates(self) -> None:
+        """Show the online update checker dialog."""
+        from atbcmder.ui.upgrade_dialog import CheckUpdateDialog
+        dlg = CheckUpdateDialog(self)
+        dlg.exec()
 
     def cmd_HelpIndex(self) -> None:
         """Show help index dialog."""

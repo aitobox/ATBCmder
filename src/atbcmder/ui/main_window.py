@@ -622,6 +622,9 @@ class MainWindow(QMainWindow):
             # First run
             self._cfg.set("System/LastVersion", __version__)
 
+        if self._cfg.get("upgrade", "auto_check_on_startup", default=False):
+            QTimer.singleShot(2000, self.cmd_CheckForUpdates)
+
     def _show_whats_new(self) -> None:
         dlg = WhatsNewDialog(self)
         dlg.exec()
@@ -1777,10 +1780,15 @@ class MainWindow(QMainWindow):
         help_menu.addAction(act_contents)
         add_act("cm_HelpIndex", act_contents)
 
-        act_whats_new = QAction(tr("Check for New Version"), self)
-        act_whats_new.triggered.connect(self.cmd_CheckForNewVersion)
+        act_whats_new = QAction(tr("Release &Notes"), self)
+        act_whats_new.triggered.connect(self._show_whats_new)
         help_menu.addAction(act_whats_new)
-        add_act("cm_CheckForNewVersion", act_whats_new)
+        add_act("cm_ReleaseNotes", act_whats_new)
+
+        act_upgrade = QAction(tr("Check for &Updates"), self)
+        act_upgrade.triggered.connect(self.cmd_CheckForUpdates)
+        help_menu.addAction(act_upgrade)
+        add_act("cm_CheckForUpdates", act_upgrade)
 
         act_keyboard = QAction(tr("&Keyboard"), self)
         act_keyboard.triggered.connect(self.cmd_Keyboard)
@@ -4309,6 +4317,12 @@ class MainWindow(QMainWindow):
 
     def cmd_CheckForNewVersion(self) -> None:
         self._show_whats_new()
+
+    def cmd_CheckForUpdates(self) -> None:
+        """Show the online update checker dialog."""
+        from atbcmder.ui.upgrade_dialog import CheckUpdateDialog
+        dlg = CheckUpdateDialog(self)
+        dlg.exec()
 
     def cmd_HelpIndex(self) -> None:
         """Show help index dialog."""

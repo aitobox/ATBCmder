@@ -1,5 +1,7 @@
 """Tests for upgrade manager core parsing and comparison logic."""
 
+from unittest.mock import patch, MagicMock
+
 from atbcmder.core.upgrade_manager import (
     VersionInfo,
     compare_versions,
@@ -34,3 +36,73 @@ def test_compare_versions():
     assert compare_versions("2.0.0", "1.9.9") == 1
     assert compare_versions("1.2.3.1", "1.2.3") == 1
     assert compare_versions("1.2.3", "1.2.3.1") == -1
+
+
+# ── Task 3 tests ──────────────────────────────────────────────────────────────
+
+
+@patch("urllib.request.urlopen")
+def test_fetch_latest_version(mock_urlopen):
+    """fetch_latest_version should parse the highest-versioned .dmg href."""
+    from atbcmder.core.upgrade_manager import fetch_latest_version
+
+    mock_response = mock_urlopen.return_value.__enter__.return_value
+    mock_response.read.return_value = (
+        b'<html><a href="https://dl.com/ATBCmder-1.5.0.dmg">download</a></html>'
+    )
+
+    info = fetch_latest_version("http://fake.url", 5)
+    assert info is not None
+    assert info.version == "1.5.0"
+    assert info.download_url == "https://dl.com/ATBCmder-1.5.0.dmg"
+
+
+@patch("urllib.request.urlopen")
+def test_fetch_latest_version_picks_highest(mock_urlopen):
+    """When multiple .dmg links are present, the highest version is returned."""
+    from atbcmder.core.upgrade_manager import fetch_latest_version
+
+    mock_response = mock_urlopen.return_value.__enter__.return_value
+    mock_response.read.return_value = (
+        b'<html>'
+        b'<a href="https://dl.com/ATBCmder-1.4.0.dmg">old</a>'
+        b'<a href="https://dl.com/ATBCmder-1.5.0.dmg">new</a>'
+        b'<a href="https://dl.com/ATBCmder-1.3.0.dmg">older</a>'
+        b"</html>"
+    )
+
+    info = fetch_latest_version("http://fake.url", 5)
+    assert info is not None
+    assert info.version == "1.5.0"
+
+
+@patch("urllib.request.urlopen")
+def test_fetch_latest_version_no_dmg(mock_urlopen):
+    """Returns None when the page contains no recognisable .dmg href."""
+    from atbcmder.core.upgrade_manager import fetch_latest_version
+
+    mock_response = mock_urlopen.return_value.__enter__.return_value
+    mock_response.read.return_value = b"<html><a href=\"notes.txt\">nothing</a></html>"
+
+    info = fetch_latest_version("http://fake.url", 5)
+    assert info is None
+
+
+def test_fetch_worker_instantiation():
+    """FetchWorker can be instantiated with a URL string."""
+    from atbcmder.core.upgrade_manager import FetchWorker
+
+    worker = FetchWorker("http://example.com")
+    assert worker.url == "http://example.com"
+
+
+def test_download_worker_instantiation():
+    """DownloadWorker can be instantiated; cancel() sets _is_cancelled."""
+    from atbcmder.core.upgrade_manager import DownloadWorker
+
+    worker = DownloadWorker("http://example.com/file.dmg", "/tmp/file.dmg")
+    assert worker.url == "http://example.com/file.dmg"
+    assert worker.dest_path == "/tmp/file.dmg"
+    assert worker._is_cancelled is False
+    worker.cancel()
+    assert worker._is_cancelled is True

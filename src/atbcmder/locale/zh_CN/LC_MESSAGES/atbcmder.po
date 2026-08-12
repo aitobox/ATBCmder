@@ -1,5 +1,7 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\n"
+msgstr ""
+"Report-Msgid-Bugs-To: \nPOT-Creation-Date: \nContent-Type: text/"
+"plain; charset=UTF-8\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -21,11 +23,11 @@ msgstr "%d 处不同"
 msgid "%d files, %d folders"
 msgstr "%d 个文件，%d 个文件夹"
 
-#: src/atbcmder/ui/main_window.py:5291
+#: src/atbcmder/ui/main_window.py:5426
 msgid "%d items"
 msgstr "%d 个项目"
 
-#: src/atbcmder/core/fs_model.py:1732
+#: src/atbcmder/core/fs_model.py:1740
 msgid "%d items in %s"
 msgstr "%d 个项目在 %s 中"
 
@@ -33,16 +35,15 @@ msgstr "%d 个项目在 %s 中"
 msgid "%d of %d files completed (%s of %s)"
 msgstr "已完成 %d / %d 个文件 (%s / %s)"
 
-#: src/atbcmder/ui/dialogs.py:140
-#: src/atbcmder/ui/dialogs.py:165
+#: src/atbcmder/ui/dialogs.py:140 src/atbcmder/ui/dialogs.py:165
 msgid "%d of %d files completed."
 msgstr "已完成 %d / %d 个文件。"
 
-#: src/atbcmder/ui/main_window.py:5394
+#: src/atbcmder/ui/main_window.py:5529
 msgid "%d results via %s"
 msgstr "通过 %s 找到 %d 个结果"
 
-#: src/atbcmder/ui/main_window.py:826
+#: src/atbcmder/ui/main_window.py:949
 msgid "%s $"
 msgstr "%s $"
 
@@ -50,132 +51,131 @@ msgstr "%s $"
 msgid "%s %d item(s)"
 msgstr "%s %d 项"
 
-#: src/atbcmder/ui/main_window.py:5361
+#: src/atbcmder/ui/main_window.py:5496
 msgid "%s %d matching items"
 msgstr "%s %d 个匹配项"
 
-#: src/atbcmder/ui/main_window.py:3124
+#: src/atbcmder/ui/main_window.py:3252
 msgid "%s Progress"
 msgstr "%s 进度"
 
-#: src/atbcmder/ui/main_window.py:1703
+#: src/atbcmder/ui/main_window.py:1832
 msgid "&About"
 msgstr "关于(&A)"
 
-#: src/atbcmder/ui/main_window.py:1531
+#: src/atbcmder/ui/main_window.py:1655
 msgid "&Close Tab"
 msgstr "关闭标签(&C)"
 
-#: src/atbcmder/ui/main_window.py:1681
+#: src/atbcmder/ui/main_window.py:1805
 msgid "&Contents"
 msgstr "内容(&C)"
 
-#: src/atbcmder/ui/main_window.py:1578
+#: src/atbcmder/ui/main_window.py:1702
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "复制所有标签到对侧面板 (&C)"
 
-#: src/atbcmder/ui/main_window.py:1644
+#: src/atbcmder/ui/main_window.py:1768
 msgid "&Export Configuration..."
 msgstr "导出配置(&E)..."
 
-#: src/atbcmder/ui/main_window.py:1159
+#: src/atbcmder/ui/main_window.py:1283
 msgid "&Extract Files..."
 msgstr "解压缩文件(&E)..."
 
-#: src/atbcmder/ui/main_window.py:1356
-#: src/atbcmder/ui/main_window.py:1394
+#: src/atbcmder/ui/main_window.py:1480 src/atbcmder/ui/main_window.py:1518
 msgid "&Flat view"
 msgstr "平面视图(&F)"
 
-#: src/atbcmder/ui/main_window.py:1680
+#: src/atbcmder/ui/main_window.py:1804
 msgid "&Help"
 msgstr "帮助(&H)"
 
-#: src/atbcmder/ui/main_window.py:1481
+#: src/atbcmder/ui/main_window.py:1605
 msgid "&Horizontal Panels Mode"
 msgstr "水平面板模式(&H)"
 
-#: src/atbcmder/ui/main_window.py:1649
+#: src/atbcmder/ui/main_window.py:1773
 msgid "&Import Configuration..."
 msgstr "导入配置(&I)..."
 
-#: src/atbcmder/ui/main_window.py:1691
+#: src/atbcmder/ui/main_window.py:1820
 msgid "&Keyboard"
 msgstr "热键列表(&K)"
 
-#: src/atbcmder/ui/main_window.py:1563
+#: src/atbcmder/ui/main_window.py:1687
 msgid "&Load Tabs from File"
 msgstr "从文件加载标签(&L)"
 
-#: src/atbcmder/ui/main_window.py:1496
+#: src/atbcmder/ui/main_window.py:1620
 msgid "&Manage Connections..."
 msgstr "管理连接 (&M)..."
 
-#: src/atbcmder/ui/main_window.py:1489
+#: src/atbcmder/ui/main_window.py:1613
 msgid "&Network"
 msgstr "网络(&N)"
 
-#: src/atbcmder/ui/main_window.py:1516
+#: src/atbcmder/ui/main_window.py:1640
 msgid "&New Tab"
 msgstr "新建标签(&N)"
 
-#: src/atbcmder/ui/main_window.py:1154
+#: src/atbcmder/ui/main_window.py:1278
 msgid "&Pack Files..."
 msgstr "压缩文件(&P)..."
 
-#: src/atbcmder/ui/main_window.py:1490
+#: src/atbcmder/ui/main_window.py:1614
 msgid "&Quick Connect..."
 msgstr "快速连接 (&Q)..."
 
-#: src/atbcmder/ui/main_window.py:1399
+#: src/atbcmder/ui/main_window.py:1523
 msgid "&Quick View Panel"
 msgstr "快速查看面板(&Q)"
 
-#: src/atbcmder/ui/main_window.py:1443
+#: src/atbcmder/ui/main_window.py:1567
 msgid "&Refresh"
 msgstr "刷新(&R)"
 
-#: src/atbcmder/ui/main_window.py:1521
+#: src/atbcmder/ui/main_window.py:1645
 msgid "&Rename Tab"
 msgstr "重命名标签(&R)"
 
-#: src/atbcmder/ui/main_window.py:1558
+#: src/atbcmder/ui/main_window.py:1682
 msgid "&Save Tabs to File"
 msgstr "保存标签到文件(&S)"
 
-#: src/atbcmder/ui/main_window.py:1510
+#: src/atbcmder/ui/main_window.py:1634
 msgid "&Saved Connections"
 msgstr "已保存的连接 (&S)"
 
-#: src/atbcmder/ui/main_window.py:1317
+#: src/atbcmder/ui/main_window.py:1441
 msgid "&Search..."
 msgstr "搜索(&S)"
 
-#: src/atbcmder/ui/main_window.py:1377
+#: src/atbcmder/ui/main_window.py:1501
 msgid "&Show"
 msgstr "显示(&S)"
 
-#: src/atbcmder/ui/main_window.py:1515
+#: src/atbcmder/ui/main_window.py:1639
 msgid "&Tabs"
 msgstr "标签(&T)"
 
-#: src/atbcmder/ui/main_window.py:1389
+#: src/atbcmder/ui/main_window.py:1513
 msgid "&Thumbnails view"
 msgstr "缩略图视图 (&T)"
 
-#: src/atbcmder/ui/main_window.py:1179
+#: src/atbcmder/ui/main_window.py:1303
 msgid "&Verify Checksum..."
 msgstr "验证校验码(&V)..."
 
-#: src/atbcmder/ui/main_window.py:1696
+#: src/atbcmder/ui/main_window.py:1825
 msgid "&Visit ATBCmder Website"
 msgstr "访问 ATBCmder 网站(&V)"
 
-#: src/atbcmder/ui/file_panel.py:1242
+#: src/atbcmder/ui/file_panel.py:1268
 msgid "(No history yet)"
 msgstr "(暂无历史记录)"
 
-#: src/atbcmder/ui/main_window.py:4484
+#: src/atbcmder/ui/main_window.py:4619
 msgid "(No saved connections)"
 msgstr "(无已保存连接)"
 
@@ -191,13 +191,11 @@ msgstr "...还有 %d 个错误"
 msgid "... and %d more errors."
 msgstr "... 以及另外 %d 个错误。"
 
-#: src/atbcmder/ui/split_link_dlg.py:192
-#: src/atbcmder/ui/split_link_dlg.py:352
+#: src/atbcmder/ui/split_link_dlg.py:192 src/atbcmder/ui/split_link_dlg.py:352
 msgid "1.44 MB (Floppy)"
 msgstr "1.44 MB (软盘)"
 
-#: src/atbcmder/ui/split_link_dlg.py:193
-#: src/atbcmder/ui/split_link_dlg.py:353
+#: src/atbcmder/ui/split_link_dlg.py:193 src/atbcmder/ui/split_link_dlg.py:353
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (ZIP 驱动器)"
 
@@ -210,18 +208,15 @@ msgstr "10秒 ⏩"
 msgid "1:1"
 msgstr "1:1"
 
-#: src/atbcmder/ui/split_link_dlg.py:196
-#: src/atbcmder/ui/split_link_dlg.py:356
+#: src/atbcmder/ui/split_link_dlg.py:196 src/atbcmder/ui/split_link_dlg.py:356
 msgid "4.7 GB (DVD)"
 msgstr "4.7 GB (DVD)"
 
-#: src/atbcmder/ui/split_link_dlg.py:194
-#: src/atbcmder/ui/split_link_dlg.py:354
+#: src/atbcmder/ui/split_link_dlg.py:194 src/atbcmder/ui/split_link_dlg.py:354
 msgid "650 MB (CD)"
 msgstr "650 MB (CD)"
 
-#: src/atbcmder/ui/split_link_dlg.py:195
-#: src/atbcmder/ui/split_link_dlg.py:355
+#: src/atbcmder/ui/split_link_dlg.py:195 src/atbcmder/ui/split_link_dlg.py:355
 msgid "700 MB (CD)"
 msgstr "700 MB (CD)"
 
@@ -262,21 +257,20 @@ msgid ""
 "It must be enabled manually in System Settings.</i>"
 msgstr "<i>macOS 不提供授予完全磁盘访问权限的 API，必须在系统设置中手动启用。</i>"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:454
-#: src/atbcmder/ui/connection_manager_dialog.py:469
+#: src/atbcmder/ui/connection_manager_dialog.py:457
+#: src/atbcmder/ui/connection_manager_dialog.py:472
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr "名为 '%s' 的连接已存在。\n请使用不同的标签。"
 
-#: src/atbcmder/ui/dialogs.py:37
-#: src/atbcmder/ui/dialogs.py:54
+#: src/atbcmder/ui/dialogs.py:37 src/atbcmder/ui/dialogs.py:54
 msgid "A dual-pane file manager for macOS."
 msgstr "适用于 macOS 的双窗格文件管理器。"
 
-#: src/atbcmder/ui/main_window.py:5393
+#: src/atbcmder/ui/main_window.py:5528
 msgid "AI"
 msgstr "AI"
 
-#: src/atbcmder/ui/main_window.py:5013
+#: src/atbcmder/ui/main_window.py:5148
 #: src/atbcmder/ui/options/page_semantic_filter.py:192
 msgid "AI Provider"
 msgstr "AI 提供商"
@@ -297,10 +291,8 @@ msgstr "测试需要 API 密钥、基础 URL 和模型。"
 msgid "API key:"
 msgstr "API 密钥:"
 
-#: src/atbcmder/ui/main_window.py:227
-#: src/atbcmder/ui/main_window.py:870
-#: src/atbcmder/ui/main_window.py:876
-#: src/atbcmder/ui/dialogs.py:30
+#: src/atbcmder/ui/main_window.py:284 src/atbcmder/ui/main_window.py:993
+#: src/atbcmder/ui/main_window.py:999 src/atbcmder/ui/dialogs.py:30
 #: src/atbcmder/ui/dialogs.py:52
 msgid "ATBCmder"
 msgstr "ATBCmder"
@@ -316,8 +308,7 @@ msgstr "ATBCmder 需要您的许可才能访问以下位置：\n\n%s\n\n请选�
 msgid "About"
 msgstr "关于"
 
-#: src/atbcmder/ui/dialogs.py:24
-#: src/atbcmder/ui/dialogs.py:51
+#: src/atbcmder/ui/dialogs.py:24 src/atbcmder/ui/dialogs.py:51
 #: src/atbcmder/ui/options/page_hotkeys.py:99
 #: src/atbcmder/ui/options/page_hotkeys.py:235
 #: src/atbcmder/core/commands/dummy_i18n.py:4
@@ -374,12 +365,11 @@ msgstr "Activate标签页按索引9"
 msgid "Activate panel on tab click"
 msgstr "点击标签激活面板"
 
-#: src/atbcmder/ui/main_window.py:4013
-#: src/atbcmder/ui/main_window.py:4016
+#: src/atbcmder/ui/main_window.py:4142 src/atbcmder/ui/main_window.py:4145
 msgid "Active Searches"
 msgstr "活跃的搜索"
 
-#: src/atbcmder/ui/main_window.py:4016
+#: src/atbcmder/ui/main_window.py:4145
 msgid "Active search dialogs:\n\n"
 msgstr "活跃的搜索对话框：\n\n"
 
@@ -415,16 +405,15 @@ msgstr "添加路径和文件名到命令行"
 msgid "Add Path to Command Line"
 msgstr "将路径添加到命令行"
 
-#: src/atbcmder/ui/main_window.py:4509
+#: src/atbcmder/ui/main_window.py:4644
 msgid "Add Plugin"
 msgstr "添加插件"
 
-#: src/atbcmder/ui/copy_dialog.py:110
-#: src/atbcmder/ui/copy_dialog.py:372
+#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
 msgid "Add To Queue #1"
 msgstr "添加到队列 #1"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:276
+#: src/atbcmder/ui/connection_manager_dialog.py:278
 msgid "Add a new connection"
 msgstr "添加新连接"
 
@@ -454,8 +443,7 @@ msgstr "添加到选择"
 msgid "Add..."
 msgstr "添加..."
 
-#: src/atbcmder/ui/search_dlg.py:157
-#: src/atbcmder/ui/search_dlg.py:326
+#: src/atbcmder/ui/search_dlg.py:157 src/atbcmder/ui/search_dlg.py:326
 msgid "Advanced Filters"
 msgstr "高级过滤器"
 
@@ -463,7 +451,7 @@ msgstr "高级过滤器"
 msgid "All Files (*)"
 msgstr "所有文件 (*)"
 
-#: src/atbcmder/ui/main_window.py:4027
+#: src/atbcmder/ui/main_window.py:4156
 msgid "All search dialogs closed"
 msgstr "所有搜索对话框已关闭"
 
@@ -503,26 +491,23 @@ msgstr "应用 Shell 命令 到 文件"
 msgid "ApplyFileAttr"
 msgstr "应用 文件 属性"
 
-#: src/atbcmder/ui/archive_dlg.py:268
-#: src/atbcmder/ui/archive_dlg.py:459
+#: src/atbcmder/ui/archive_dlg.py:268 src/atbcmder/ui/archive_dlg.py:459
 msgid "Archive Format:"
 msgstr "压缩包格式:"
 
-#: src/atbcmder/ui/archive_dlg.py:220
-#: src/atbcmder/ui/archive_dlg.py:447
+#: src/atbcmder/ui/archive_dlg.py:220 src/atbcmder/ui/archive_dlg.py:447
 msgid "Archive Parameters"
 msgstr "压缩包参数"
 
-#: src/atbcmder/ui/main_window.py:3863
+#: src/atbcmder/ui/main_window.py:3992
 msgid "Archive test FAILED for:\n%s"
 msgstr "压缩测试失败：\n%s"
 
-#: src/atbcmder/ui/main_window.py:3856
+#: src/atbcmder/ui/main_window.py:3985
 msgid "Archive test passed for:\n%s"
 msgstr "压缩测试通过：\n%s"
 
-#: src/atbcmder/ui/archive_dlg.py:233
-#: src/atbcmder/ui/archive_dlg.py:450
+#: src/atbcmder/ui/archive_dlg.py:233 src/atbcmder/ui/archive_dlg.py:450
 msgid "Archive to extract:"
 msgstr "要解压的压缩包:"
 
@@ -538,20 +523,20 @@ msgstr ""
 "压缩包 (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz "
 "*.7z)"
 
-#: src/atbcmder/ui/main_window.py:3426
+#: src/atbcmder/ui/main_window.py:3555
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr "您确定要彻底擦除(安全删除) %d 个项目吗？数据将无法恢复。"
 
-#: src/atbcmder/ui/main_window.py:3177
+#: src/atbcmder/ui/main_window.py:3305
 msgid ""
 "Are you sure you want to PERMANENTLY delete the selected files f"
 "rom the network share?\n(Network files cannot be sent to the Tra"
 "sh)"
 msgstr "您确定要永久删除所选的网络共享文件吗？\n（网络文件无法放入回收站，删除后不可恢复）"
 
-#: src/atbcmder/ui/main_window.py:3153
+#: src/atbcmder/ui/main_window.py:3281
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "您确定要删除 %d 个项目吗？"
 
@@ -571,8 +556,7 @@ msgstr "参数:"
 msgid "Ascending"
 msgstr "升序"
 
-#: src/atbcmder/ui/copy_dialog.py:142
-#: src/atbcmder/ui/copy_dialog.py:150
+#: src/atbcmder/ui/copy_dialog.py:142 src/atbcmder/ui/copy_dialog.py:150
 #: src/atbcmder/ui/copy_dialog.py:156
 #: src/atbcmder/ui/options/page_operations.py:39
 #: src/atbcmder/ui/options/page_operations.py:47
@@ -583,12 +567,11 @@ msgstr "升序"
 msgid "Ask"
 msgstr "询问"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:280
-#: src/atbcmder/ui/sync_dirs_dlg.py:449
+#: src/atbcmder/ui/sync_dirs_dlg.py:280 src/atbcmder/ui/sync_dirs_dlg.py:449
 msgid "Asymmetric (Delete target if missing in source)"
 msgstr "非对称 (如果源中缺失则删除目标)"
 
-#: src/atbcmder/ui/main_window.py:1941
+#: src/atbcmder/ui/main_window.py:2070
 msgid "Attributes"
 msgstr "属性"
 
@@ -608,8 +591,7 @@ msgstr "自动刷新"
 msgid "Auto-copy selection"
 msgstr "自动复制选择"
 
-#: src/atbcmder/ui/dialogs.py:253
-#: src/atbcmder/ui/dialogs.py:305
+#: src/atbcmder/ui/dialogs.py:253 src/atbcmder/ui/dialogs.py:305
 msgid "Auto-rename"
 msgstr "自动重命名"
 
@@ -639,21 +621,19 @@ msgstr "平均模式"
 msgid "Average mode padding factor:"
 msgstr "平均模式填充系数:"
 
-#: src/atbcmder/ui/main_window.py:5284
+#: src/atbcmder/ui/main_window.py:5419
 msgid "Average size: %d bytes"
 msgstr "平均大小: %d 字节"
 
-#: src/atbcmder/ui/audio_player_dialog.py:128
-#: src/atbcmder/ui/dialogs.py:103
+#: src/atbcmder/ui/audio_player_dialog.py:133 src/atbcmder/ui/dialogs.py:103
 msgid "Background"
 msgstr "后台"
 
-#: src/atbcmder/ui/main_window.py:1674
+#: src/atbcmder/ui/main_window.py:1798
 msgid "Background &Operations..."
 msgstr "后台操作(&O)..."
 
-#: src/atbcmder/ui/queue_viewer.py:39
-#: src/atbcmder/ui/queue_viewer.py:118
+#: src/atbcmder/ui/queue_viewer.py:39 src/atbcmder/ui/queue_viewer.py:118
 msgid "Background Operations"
 msgstr "后台操作"
 
@@ -669,7 +649,7 @@ msgstr "备份文件"
 msgid "BackupRestore"
 msgstr "备份 恢复"
 
-#: src/atbcmder/ui/main_window.py:4360
+#: src/atbcmder/ui/main_window.py:4495
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "工具栏文件 (*.bar);;所有文件 (*)"
 
@@ -713,7 +693,7 @@ msgstr "底部"
 msgid "Brief View Mode"
 msgstr "精简视图模式"
 
-#: src/atbcmder/ui/main_window.py:1379
+#: src/atbcmder/ui/main_window.py:1503
 #: src/atbcmder/core/commands/dummy_i18n.py:14
 msgid "Brief view"
 msgstr "简略 视图"
@@ -726,7 +706,7 @@ msgstr "Browse 网络 shares"
 msgid "Buffer size (bytes):"
 msgstr "缓冲区大小 (字节):"
 
-#: src/atbcmder/ui/main_window.py:5136
+#: src/atbcmder/ui/main_window.py:5271
 msgid "Building Flat View..."
 msgstr "正在构建平铺视图..."
 
@@ -742,20 +722,19 @@ msgstr "按压缩格式"
 msgid "By plugin"
 msgstr "按插件"
 
-#: src/atbcmder/ui/main_window.py:1609
+#: src/atbcmder/ui/main_window.py:1733
 msgid "C&onfiguration"
 msgstr "配置(&O)"
 
-#: src/atbcmder/ui/checksum_dlg.py:109
-#: src/atbcmder/ui/checksum_dlg.py:261
+#: src/atbcmder/ui/checksum_dlg.py:109 src/atbcmder/ui/checksum_dlg.py:261
 msgid "Calculate"
 msgstr "计算"
 
-#: src/atbcmder/ui/main_window.py:1137
+#: src/atbcmder/ui/main_window.py:1261
 msgid "Calculate &Occupied Space"
 msgstr "计算占用空间(&O)..."
 
-#: src/atbcmder/ui/main_window.py:1174
+#: src/atbcmder/ui/main_window.py:1298
 msgid "Calculate Check&sum..."
 msgstr "计算校验码(&S)..."
 
@@ -779,6 +758,11 @@ msgstr "计算空间"
 msgid "Calculate statistics"
 msgstr "计算统计信息"
 
+#: src/atbcmder/core/stream_copy_worker.py:224
+#, fuzzy
+msgid "Calculating files..."
+msgstr "正在计算..."
+
 #: src/atbcmder/ui/quick_view_panel.py:162
 #: src/atbcmder/ui/quick_view_panel.py:164
 #: src/atbcmder/ui/quick_view_panel.py:220
@@ -786,18 +770,15 @@ msgstr "计算统计信息"
 msgid "Calculating..."
 msgstr "正在计算..."
 
-#: src/atbcmder/ui/main_window.py:3782
+#: src/atbcmder/ui/main_window.py:3911
 msgid "Calculation cancelled"
 msgstr "计算已取消"
 
-#: src/atbcmder/ui/main_window.py:203
-#: src/atbcmder/ui/main_window.py:5023
-#: src/atbcmder/ui/archive_dlg.py:402
-#: src/atbcmder/ui/copy_dialog.py:122
-#: src/atbcmder/ui/copy_dialog.py:373
-#: src/atbcmder/ui/dialogs.py:100
-#: src/atbcmder/ui/dialogs.py:127
-#: src/atbcmder/ui/dialogs.py:254
+#: src/atbcmder/ui/main_window.py:231 src/atbcmder/ui/main_window.py:5158
+#: src/atbcmder/ui/upgrade_dialog.py:71 src/atbcmder/ui/upgrade_dialog.py:177
+#: src/atbcmder/ui/archive_dlg.py:402 src/atbcmder/ui/copy_dialog.py:122
+#: src/atbcmder/ui/copy_dialog.py:373 src/atbcmder/ui/dialogs.py:100
+#: src/atbcmder/ui/dialogs.py:127 src/atbcmder/ui/dialogs.py:254
 #: src/atbcmder/ui/dialogs.py:306
 #: src/atbcmder/ui/network_connection_dialog.py:104
 msgid "Cancel"
@@ -839,10 +820,8 @@ msgstr "取消 文件 操作"
 msgid "CancelFileSearch"
 msgstr "取消 文件 搜索"
 
-#: src/atbcmder/ui/archive_dlg.py:70
-#: src/atbcmder/ui/archive_dlg.py:167
-#: src/atbcmder/ui/sync_dirs_dlg.py:237
-#: src/atbcmder/ui/split_link_dlg.py:65
+#: src/atbcmder/ui/archive_dlg.py:70 src/atbcmder/ui/archive_dlg.py:167
+#: src/atbcmder/ui/sync_dirs_dlg.py:237 src/atbcmder/ui/split_link_dlg.py:65
 #: src/atbcmder/ui/split_link_dlg.py:130
 msgid "Cancelled."
 msgstr "已取消。"
@@ -859,18 +838,16 @@ msgstr "无法加载图片：\n%s"
 msgid "Cannot preview: %s"
 msgstr "无法预览: %s"
 
-#: src/atbcmder/ui/main_window.py:3870
+#: src/atbcmder/ui/main_window.py:3999
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "无法测试压缩包：\n%s\n\n%s"
 
-#: src/atbcmder/ui/multi_rename.py:114
-#: src/atbcmder/ui/multi_rename.py:333
+#: src/atbcmder/ui/multi_rename.py:114 src/atbcmder/ui/multi_rename.py:333
 msgid "Case Conversion"
 msgstr "大小写转换"
 
 #: src/atbcmder/ui/quick_search_overlay.py:45
-#: src/atbcmder/ui/multi_rename.py:100
-#: src/atbcmder/ui/multi_rename.py:332
+#: src/atbcmder/ui/multi_rename.py:100 src/atbcmder/ui/multi_rename.py:332
 msgid "Case Sensitive"
 msgstr "区分大小写"
 
@@ -878,8 +855,7 @@ msgstr "区分大小写"
 msgid "Case Sensitive Sorting"
 msgstr "区分大小写排序"
 
-#: src/atbcmder/ui/search_dlg.py:162
-#: src/atbcmder/ui/search_dlg.py:328
+#: src/atbcmder/ui/search_dlg.py:162 src/atbcmder/ui/search_dlg.py:328
 msgid "Case sensitive content search"
 msgstr "区分大小写的内容搜索"
 
@@ -891,7 +867,7 @@ msgstr "区分大小写排序"
 msgid "Center images"
 msgstr "图像居中"
 
-#: src/atbcmder/ui/main_window.py:1127
+#: src/atbcmder/ui/main_window.py:1251
 msgid "Change &Attributes..."
 msgstr "更改属性(&A)..."
 
@@ -935,11 +911,16 @@ msgstr "更改 面板 根目录"
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "更改立即生效。随时可以在此处切换回去。"
 
-#: src/atbcmder/ui/main_window.py:1686
+#: src/atbcmder/ui/main_window.py:1815
+#, fuzzy
+msgid "Check for &Updates"
+msgstr "检查更新"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:121
 msgid "Check for New Version"
 msgstr "检查新版本"
 
+#: src/atbcmder/ui/upgrade_dialog.py:51
 #: src/atbcmder/ui/options/page_hotkeys.py:122
 msgid "Check for Updates"
 msgstr "检查更新"
@@ -965,8 +946,12 @@ msgstr "检查可用空间"
 msgid "CheckForNewVersion"
 msgstr "检查 对于 新建 版本"
 
-#: src/atbcmder/ui/checksum_dlg.py:73
-#: src/atbcmder/ui/checksum_dlg.py:255
+#: src/atbcmder/ui/upgrade_dialog.py:58
+#, fuzzy
+msgid "Checking for updates..."
+msgstr "检查 对于 更新"
+
+#: src/atbcmder/ui/checksum_dlg.py:73 src/atbcmder/ui/checksum_dlg.py:255
 msgid "Checksum Calculator"
 msgstr "校验和计算器"
 
@@ -991,8 +976,7 @@ msgstr "校验和/统计"
 msgid "Choose..."
 msgstr "选择..."
 
-#: src/atbcmder/ui/split_link_dlg.py:201
-#: src/atbcmder/ui/split_link_dlg.py:365
+#: src/atbcmder/ui/split_link_dlg.py:201 src/atbcmder/ui/split_link_dlg.py:365
 msgid "Chunk Size Preset:"
 msgstr "块大小预设:"
 
@@ -1037,20 +1021,18 @@ msgstr "客户端参数"
 msgid "ClientParameters"
 msgstr "客户端 参数"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:325
-#: src/atbcmder/ui/image_viewer.py:146
-#: src/atbcmder/ui/image_viewer.py:359
-#: src/atbcmder/ui/queue_viewer.py:81
-#: src/atbcmder/ui/multi_rename.py:134
+#: src/atbcmder/ui/connection_manager_dialog.py:328
+#: src/atbcmder/ui/image_viewer.py:146 src/atbcmder/ui/image_viewer.py:359
+#: src/atbcmder/ui/queue_viewer.py:81 src/atbcmder/ui/multi_rename.py:134
 #: src/atbcmder/ui/multi_rename.py:336
 msgid "Close"
 msgstr "关闭"
 
-#: src/atbcmder/ui/main_window.py:1536
+#: src/atbcmder/ui/main_window.py:1660
 msgid "Close &All Tabs"
 msgstr "关闭所有标签(&A)"
 
-#: src/atbcmder/ui/file_panel.py:1335
+#: src/atbcmder/ui/file_panel.py:1361
 #: src/atbcmder/ui/options/page_hotkeys.py:125
 msgid "Close All Tabs"
 msgstr "关闭所有标签页"
@@ -1059,7 +1041,7 @@ msgstr "关闭所有标签页"
 msgid "Close Current Tab"
 msgstr "关闭当前标签页"
 
-#: src/atbcmder/ui/main_window.py:1541
+#: src/atbcmder/ui/main_window.py:1665
 msgid "Close Duplicate Tabs"
 msgstr "关闭重复标签"
 
@@ -1067,7 +1049,7 @@ msgstr "关闭重复标签"
 msgid "Close Other Tabs"
 msgstr "关闭其他标签页"
 
-#: src/atbcmder/ui/file_panel.py:1330
+#: src/atbcmder/ui/file_panel.py:1356
 msgid "Close Tab"
 msgstr "关闭标签页"
 
@@ -1123,12 +1105,11 @@ msgstr "列视图模式"
 msgid "Columns view"
 msgstr "列 视图"
 
-#: src/atbcmder/ui/main_window.py:1169
+#: src/atbcmder/ui/main_window.py:1293
 msgid "Com&bine Files..."
 msgstr "合并文件..."
 
-#: src/atbcmder/ui/split_link_dlg.py:155
-#: src/atbcmder/ui/split_link_dlg.py:346
+#: src/atbcmder/ui/split_link_dlg.py:155 src/atbcmder/ui/split_link_dlg.py:346
 #: src/atbcmder/ui/options/page_hotkeys.py:131
 msgid "Combine Files"
 msgstr "合并文件"
@@ -1150,7 +1131,7 @@ msgstr "命令"
 msgid "Command Line in Current Path"
 msgstr "在当前路径下的命令行"
 
-#: src/atbcmder/ui/main_window.py:4261
+#: src/atbcmder/ui/main_window.py:4396
 msgid "Command Parameters (Debug)"
 msgstr "命令参数 (调试)"
 
@@ -1167,25 +1148,24 @@ msgstr "命令历史记录条目:"
 msgid "Command:"
 msgstr "命令："
 
-#: src/atbcmder/ui/main_window.py:1315
+#: src/atbcmder/ui/main_window.py:1439
 msgid "Commands"
 msgstr "命令"
 
-#: src/atbcmder/ui/main_window.py:3655
+#: src/atbcmder/ui/main_window.py:3784
 msgid "Comment for %s:"
 msgstr "%s 的注释："
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:309
-#: src/atbcmder/ui/sync_dirs_dlg.py:454
+#: src/atbcmder/ui/sync_dirs_dlg.py:309 src/atbcmder/ui/sync_dirs_dlg.py:454
 msgid "Compare"
 msgstr "比较"
 
-#: src/atbcmder/ui/main_window.py:3895
+#: src/atbcmder/ui/main_window.py:4024
 #: src/atbcmder/ui/options/page_hotkeys.py:29
 msgid "Compare Contents"
 msgstr "比较内容"
 
-#: src/atbcmder/ui/main_window.py:1309
+#: src/atbcmder/ui/main_window.py:1433
 #: src/atbcmder/ui/options/page_hotkeys.py:133
 msgid "Compare Directories"
 msgstr "比较目录"
@@ -1206,12 +1186,11 @@ msgstr "比较文件"
 msgid "Compare Files by Content"
 msgstr "按内容比较文件"
 
-#: src/atbcmder/ui/main_window.py:1142
+#: src/atbcmder/ui/main_window.py:1266
 msgid "Compare by &Contents"
 msgstr "比较内容(&C)"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:277
-#: src/atbcmder/ui/sync_dirs_dlg.py:447
+#: src/atbcmder/ui/sync_dirs_dlg.py:277 src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
 msgid "Compare by content"
 msgstr "按内容比较"
@@ -1224,8 +1203,7 @@ msgstr "比较 目录"
 msgid "Compare files"
 msgstr "比较 文件"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:274
-#: src/atbcmder/ui/sync_dirs_dlg.py:446
+#: src/atbcmder/ui/sync_dirs_dlg.py:274 src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Compare subdirectories"
 msgstr "比较子目录"
@@ -1258,8 +1236,7 @@ msgstr "补全候选项:"
 msgid "Compression"
 msgstr "压缩"
 
-#: src/atbcmder/ui/archive_dlg.py:280
-#: src/atbcmder/ui/archive_dlg.py:461
+#: src/atbcmder/ui/archive_dlg.py:280 src/atbcmder/ui/archive_dlg.py:461
 msgid "Compression Level:"
 msgstr "压缩级别:"
 
@@ -1275,33 +1252,31 @@ msgstr "配置"
 msgid "Configuration / options"
 msgstr "配置 / 选项"
 
-#: src/atbcmder/ui/main_window.py:4598
+#: src/atbcmder/ui/main_window.py:4733
 msgid "Configuration exported to {0}"
 msgstr "配置已导出至 {0}"
 
-#: src/atbcmder/ui/main_window.py:4628
+#: src/atbcmder/ui/main_window.py:4763
 msgid "Configuration imported from {0}"
 msgstr "配置已从 {0} 导入"
 
-#: src/atbcmder/ui/main_window.py:1625
+#: src/atbcmder/ui/main_window.py:1749
 msgid "Configuration of Archivers"
 msgstr "压缩程序配置"
 
-#: src/atbcmder/ui/main_window.py:1610
+#: src/atbcmder/ui/main_window.py:1734
 msgid "Configuration of Directory Hotlist"
 msgstr "常用文件夹列表配置"
 
-#: src/atbcmder/ui/main_window.py:1601
-#: src/atbcmder/ui/file_panel.py:1372
+#: src/atbcmder/ui/main_window.py:1725 src/atbcmder/ui/file_panel.py:1398
 msgid "Configuration of Favorite Tabs"
 msgstr "收藏夹标签配置"
 
-#: src/atbcmder/ui/main_window.py:1615
+#: src/atbcmder/ui/main_window.py:1739
 msgid "Configuration of File &Associations"
 msgstr "文件关联配置(&A)"
 
-#: src/atbcmder/ui/main_window.py:1620
-#: src/atbcmder/ui/file_panel.py:1368
+#: src/atbcmder/ui/main_window.py:1744 src/atbcmder/ui/file_panel.py:1394
 msgid "Configuration of folder tabs"
 msgstr "文件夹标签配置"
 
@@ -1322,7 +1297,7 @@ msgstr "配置自定义列"
 msgid "Configure Directory Hotlist"
 msgstr "配置目录热列表"
 
-#: src/atbcmder/ui/main_window.py:3982
+#: src/atbcmder/ui/main_window.py:4111
 msgid "Configure Directory Hotlist..."
 msgstr "配置常用目录..."
 
@@ -1435,7 +1410,7 @@ msgstr "配置视图选项"
 msgid "Configure Viewer"
 msgstr "配置查看器"
 
-#: src/atbcmder/ui/main_window.py:5015
+#: src/atbcmder/ui/main_window.py:5150
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "在使用语义过滤前配置 AI 提供商。"
 
@@ -1448,21 +1423,19 @@ msgstr "配置..."
 msgid "Confirm"
 msgstr "确认"
 
-#: src/atbcmder/ui/main_window.py:3152
-#: src/atbcmder/ui/network_sidebar.py:109
+#: src/atbcmder/ui/main_window.py:3280 src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
 msgstr "确认删除"
 
-#: src/atbcmder/ui/main_window.py:5583
+#: src/atbcmder/ui/main_window.py:5718
 msgid "Confirm Exit"
 msgstr "确认退出"
 
-#: src/atbcmder/ui/dialogs.py:231
-#: src/atbcmder/ui/dialogs.py:298
+#: src/atbcmder/ui/dialogs.py:231 src/atbcmder/ui/dialogs.py:298
 msgid "Confirm File Overwrite"
 msgstr "确认覆盖文件"
 
-#: src/atbcmder/ui/main_window.py:3179
+#: src/atbcmder/ui/main_window.py:3307
 msgid "Confirm Network Delete"
 msgstr "确认删除网络文件"
 
@@ -1470,7 +1443,7 @@ msgstr "确认删除网络文件"
 msgid "Confirm Synchronization"
 msgstr "确认同步"
 
-#: src/atbcmder/ui/main_window.py:3425
+#: src/atbcmder/ui/main_window.py:3554
 msgid "Confirm Wipe"
 msgstr "确认擦除"
 
@@ -1490,8 +1463,7 @@ msgstr "确认删除操作"
 msgid "Confirm file overwrite conflicts"
 msgstr "确认文件覆盖冲突"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:120
-#: src/atbcmder/ui/sync_dirs_dlg.py:375
+#: src/atbcmder/ui/sync_dirs_dlg.py:120 src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
 msgstr "冲突"
 
@@ -1546,7 +1518,7 @@ msgstr "连接 到 WebDAV"
 msgid "Connect via SFTP"
 msgstr "连接 通过 SFTP"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:475
+#: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
 msgid "Connection '%s' saved."
 msgstr "连接 '%s' 已保存。"
@@ -1577,8 +1549,7 @@ msgstr "内容："
 msgid "Context Menu"
 msgstr "Context菜单"
 
-#: src/atbcmder/ui/multi_rename.py:124
-#: src/atbcmder/ui/multi_rename.py:334
+#: src/atbcmder/ui/multi_rename.py:124 src/atbcmder/ui/multi_rename.py:334
 msgid "Convert Case:"
 msgstr "转换大小写:"
 
@@ -1586,16 +1557,13 @@ msgstr "转换大小写:"
 msgid "Copied"
 msgstr "已复制"
 
-#: src/atbcmder/ui/main_window.py:1087
-#: src/atbcmder/ui/main_window.py:1869
-#: src/atbcmder/ui/main_window.py:2914
-#: src/atbcmder/ui/main_window.py:3115
-#: src/atbcmder/ui/copy_dialog.py:70
-#: src/atbcmder/ui/copy_dialog.py:358
+#: src/atbcmder/ui/main_window.py:1211 src/atbcmder/ui/main_window.py:1998
+#: src/atbcmder/ui/main_window.py:3043 src/atbcmder/ui/main_window.py:3243
+#: src/atbcmder/ui/copy_dialog.py:70 src/atbcmder/ui/copy_dialog.py:358
 msgid "Copy"
 msgstr "复制"
 
-#: src/atbcmder/ui/main_window.py:1891
+#: src/atbcmder/ui/main_window.py:2020
 msgid "Copy (to clipboard)"
 msgstr "复制 (到剪贴板)"
 
@@ -1611,7 +1579,7 @@ msgstr "复制文件详情"
 msgid "Copy File Name to Clipboard"
 msgstr "复制文件名到剪贴板"
 
-#: src/atbcmder/ui/main_window.py:1272
+#: src/atbcmder/ui/main_window.py:1396
 msgid "Copy Filenames to Clipboard"
 msgstr "复制文件名到剪贴板"
 
@@ -1631,7 +1599,7 @@ msgstr "复制全名到剪贴板"
 msgid "Copy Full Path"
 msgstr "复制完整路径"
 
-#: src/atbcmder/ui/main_window.py:1277
+#: src/atbcmder/ui/main_window.py:1401
 msgid "Copy Full Paths to Clipboard"
 msgstr "复制完整路径到剪贴板"
 
@@ -1647,8 +1615,7 @@ msgstr "复制名称"
 msgid "Copy Names to Clipboard"
 msgstr "复制名称到剪贴板"
 
-#: src/atbcmder/ui/main_window.py:3603
-#: src/atbcmder/ui/main_window.py:3618
+#: src/atbcmder/ui/main_window.py:3732 src/atbcmder/ui/main_window.py:3747
 msgid "Copy Progress"
 msgstr "复制进度"
 
@@ -1692,7 +1659,7 @@ msgstr "使用面板2复制"
 msgid "Copy Without Confirmation"
 msgstr "无确认复制"
 
-#: src/atbcmder/ui/main_window.py:1282
+#: src/atbcmder/ui/main_window.py:1406
 msgid "Copy all shown &columns"
 msgstr "复制所有显示的列(&C)"
 
@@ -1709,8 +1676,7 @@ msgstr "复制属性 (xattr)"
 msgid "Copy date/time"
 msgstr "复制日期/时间"
 
-#: src/atbcmder/ui/copy_dialog.py:57
-#: src/atbcmder/ui/copy_dialog.py:369
+#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
 msgid "Copy file(s)"
 msgstr "复制文件"
 
@@ -1743,13 +1709,11 @@ msgstr "复制 名称 到 剪贴板"
 msgid "Copy ownership"
 msgstr "复制所有权"
 
-#: src/atbcmder/ui/copy_dialog.py:76
-#: src/atbcmder/ui/copy_dialog.py:367
+#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
 msgid "Copy selected %d files?"
 msgstr "复制选中的 %d 个文件？"
 
-#: src/atbcmder/ui/copy_dialog.py:74
-#: src/atbcmder/ui/copy_dialog.py:363
+#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
 msgid "Copy selected %s?"
 msgstr "复制选中的 %s？"
 
@@ -1818,22 +1782,19 @@ msgstr "复制 到 剪贴板"
 msgid "Correct links"
 msgstr "修正链接"
 
-#: src/atbcmder/ui/main_window.py:2096
-#: src/atbcmder/ui/main_window.py:2152
+#: src/atbcmder/ui/main_window.py:2225 src/atbcmder/ui/main_window.py:2281
 msgid "Could not connect to network share."
 msgstr "无法连接到网络共享。"
 
-#: src/atbcmder/ui/main_window.py:3373
+#: src/atbcmder/ui/main_window.py:3502
 msgid "Could not create link for %s:\n%s"
 msgstr "无法为 %s 创建链接:\n%s"
 
-#: src/atbcmder/core/fs_model.py:500
-#: src/atbcmder/core/fs_model.py:504
+#: src/atbcmder/core/fs_model.py:508 src/atbcmder/core/fs_model.py:512
 msgid "Could not load directory: %s"
 msgstr "无法加载目录：%s"
 
-#: src/atbcmder/ui/viewer.py:100
-#: src/atbcmder/ui/editor.py:82
+#: src/atbcmder/ui/viewer.py:100 src/atbcmder/ui/editor.py:82
 msgid "Could not load file:\n%s"
 msgstr "无法加载文件:\n%s"
 
@@ -1857,17 +1818,15 @@ msgstr "计数"
 msgid "Count Directory Content"
 msgstr "Count目录内容"
 
-#: src/atbcmder/ui/multi_rename.py:59
-#: src/atbcmder/ui/multi_rename.py:326
+#: src/atbcmder/ui/multi_rename.py:59 src/atbcmder/ui/multi_rename.py:326
 msgid "Counter Settings"
 msgstr "计数器设置"
 
-#: src/atbcmder/ui/main_window.py:1121
+#: src/atbcmder/ui/main_window.py:1245
 msgid "Create &Hard Link..."
 msgstr "创建硬链接(&H)"
 
-#: src/atbcmder/ui/main_window.py:1097
-#: src/atbcmder/ui/main_window.py:3245
+#: src/atbcmder/ui/main_window.py:1221 src/atbcmder/ui/main_window.py:3373
 #: src/atbcmder/ui/options/page_hotkeys.py:279
 msgid "Create Directory"
 msgstr "创建目录"
@@ -1880,7 +1839,7 @@ msgstr "创建文件链接"
 msgid "Create Hard Link"
 msgstr "创建硬链接"
 
-#: src/atbcmder/ui/main_window.py:1116
+#: src/atbcmder/ui/main_window.py:1240
 msgid "Create Symbolic &Link..."
 msgstr "创建符号链接(&L)..."
 
@@ -1896,8 +1855,7 @@ msgstr "创建日志文件:"
 msgid "Create and Edit New File"
 msgstr "创建并编辑新文件"
 
-#: src/atbcmder/ui/archive_dlg.py:260
-#: src/atbcmder/ui/archive_dlg.py:457
+#: src/atbcmder/ui/archive_dlg.py:260 src/atbcmder/ui/archive_dlg.py:457
 msgid "Create archive file:"
 msgstr "创建压缩文件:"
 
@@ -1929,13 +1887,16 @@ msgstr "已创建"
 msgid "Current directory"
 msgstr "当前目录"
 
-#: src/atbcmder/ui/split_link_dlg.py:197
-#: src/atbcmder/ui/split_link_dlg.py:357
+#: src/atbcmder/ui/upgrade_dialog.py:116 src/atbcmder/ui/upgrade_dialog.py:122
+#, fuzzy
+msgid "Current version:"
+msgstr "标记当前Extension"
+
+#: src/atbcmder/ui/split_link_dlg.py:197 src/atbcmder/ui/split_link_dlg.py:357
 msgid "Custom Size..."
 msgstr "自定义大小..."
 
-#: src/atbcmder/ui/split_link_dlg.py:209
-#: src/atbcmder/ui/split_link_dlg.py:366
+#: src/atbcmder/ui/split_link_dlg.py:209 src/atbcmder/ui/split_link_dlg.py:366
 msgid "Custom Size:"
 msgstr "自定义大小:"
 
@@ -1943,7 +1904,7 @@ msgstr "自定义大小:"
 msgid "Custom columns configuration"
 msgstr "Custom 列 配置"
 
-#: src/atbcmder/ui/main_window.py:1886
+#: src/atbcmder/ui/main_window.py:2015
 msgid "Cut"
 msgstr "剪切"
 
@@ -1979,11 +1940,15 @@ msgstr "DSX 插件 选项"
 msgid "Dark"
 msgstr "黑暗"
 
-#: src/atbcmder/ui/main_window.py:1937
-#: src/atbcmder/core/vfs_table_model.py:229
+#: src/atbcmder/ui/main_window.py:2066 src/atbcmder/core/vfs_table_model.py:234
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
 msgstr "日期"
+
+#: src/atbcmder/core/tree_model.py:137
+#, fuzzy
+msgid "Date Modified"
+msgstr "最后修改:"
 
 #: src/atbcmder/ui/options/page_fileview.py:132
 msgid "Date/Time Format"
@@ -1996,6 +1961,11 @@ msgstr "调试"
 #: src/atbcmder/ui/options/page_hotkeys.py:153
 msgid "Debug Mode"
 msgstr "调试模式"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:357
+#, fuzzy
+msgid "Decrease font size"
+msgstr "默认字体大小:"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -2018,15 +1988,13 @@ msgstr "默认压缩级别:"
 msgid "Default format:"
 msgstr "默认格式:"
 
-#: src/atbcmder/ui/main_window.py:202
-#: src/atbcmder/ui/main_window.py:1102
-#: src/atbcmder/ui/main_window.py:1879
-#: src/atbcmder/ui/network_sidebar.py:73
+#: src/atbcmder/ui/main_window.py:230 src/atbcmder/ui/main_window.py:1226
+#: src/atbcmder/ui/main_window.py:2008 src/atbcmder/ui/network_sidebar.py:73
 #: src/atbcmder/ui/options/page_log.py:163
 msgid "Delete"
 msgstr "删除"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:434
+#: src/atbcmder/ui/connection_manager_dialog.py:437
 msgid "Delete Connection"
 msgstr "删除连接"
 
@@ -2038,11 +2006,11 @@ msgstr "删除文件"
 msgid "Delete Full Files List"
 msgstr "删除完整文件列表"
 
-#: src/atbcmder/ui/main_window.py:3184
+#: src/atbcmder/ui/main_window.py:3312
 msgid "Delete Network Files"
 msgstr "删除网络文件"
 
-#: src/atbcmder/ui/main_window.py:3162
+#: src/atbcmder/ui/main_window.py:3290
 msgid "Delete Progress"
 msgstr "删除进度"
 
@@ -2050,7 +2018,7 @@ msgstr "删除进度"
 msgid "Delete Selected Files List"
 msgstr "删除选定文件列表"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:435
+#: src/atbcmder/ui/connection_manager_dialog.py:438
 msgid "Delete connection '%s'?"
 msgstr "删除连接 '%s'？"
 
@@ -2058,7 +2026,7 @@ msgstr "删除连接 '%s'？"
 msgid "Delete from Right"
 msgstr "从右侧删除"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:287
+#: src/atbcmder/ui/connection_manager_dialog.py:289
 msgid "Delete selected connection"
 msgstr "删除选中的连接"
 
@@ -2083,17 +2051,17 @@ msgstr "删除 选中 文件 列表"
 msgid "Deleted %d item(s)"
 msgstr "已删除 %d 项"
 
-#: src/atbcmder/ui/main_window.py:4973
+#: src/atbcmder/ui/main_window.py:5108
 msgid "Describe files to find..."
 msgstr "描述要查找的文件..."
 
-#: src/atbcmder/ui/main_window.py:4390
+#: src/atbcmder/ui/main_window.py:4525
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:593
 msgid "Description"
 msgstr "Description"
 
-#: src/atbcmder/ui/main_window.py:1207
+#: src/atbcmder/ui/main_window.py:1331
 msgid "Deselect All"
 msgstr "取消全选"
 
@@ -2113,11 +2081,11 @@ msgstr "取消选择具有当前名称的所有文件"
 msgid "Deselect Everything"
 msgstr "取消选择所有内容"
 
-#: src/atbcmder/ui/main_window.py:4832
+#: src/atbcmder/ui/main_window.py:4967
 msgid "Deselect Group"
 msgstr "取消选择组"
 
-#: src/atbcmder/ui/main_window.py:1224
+#: src/atbcmder/ui/main_window.py:1348
 msgid "Deselect Group (Wildcard)..."
 msgstr "取消选择组 (通配符)..."
 
@@ -2126,7 +2094,7 @@ msgstr "取消选择组 (通配符)..."
 msgid "Deselect Group by Pattern"
 msgstr "按模式取消选择组"
 
-#: src/atbcmder/ui/main_window.py:1236
+#: src/atbcmder/ui/main_window.py:1360
 msgid "Deselect Matching Extension"
 msgstr "取消选择同扩展名文件"
 
@@ -2135,12 +2103,11 @@ msgstr "取消选择同扩展名文件"
 msgid "Deselect all"
 msgstr "取消选择 全部"
 
-#: src/atbcmder/ui/main_window.py:5357
+#: src/atbcmder/ui/main_window.py:5492
 msgid "Deselected"
 msgstr "已取消选择"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:294
-#: src/atbcmder/ui/sync_dirs_dlg.py:451
+#: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
 msgid "Details"
 msgstr "详情"
 
@@ -2156,8 +2123,7 @@ msgstr "Differ"
 msgid "Difference %d of %d"
 msgstr "差异 %d / %d"
 
-#: src/atbcmder/ui/multi_rename.py:79
-#: src/atbcmder/ui/multi_rename.py:329
+#: src/atbcmder/ui/multi_rename.py:79 src/atbcmder/ui/multi_rename.py:329
 msgid "Digits:"
 msgstr "位数:"
 
@@ -2170,14 +2136,13 @@ msgstr "目录/文件冲突"
 msgid "Directories"
 msgstr "文件夹"
 
-#: src/atbcmder/ui/multi_rename.py:38
-#: src/atbcmder/ui/multi_rename.py:321
+#: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 #: src/atbcmder/ui/quick_view_panel.py:191
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Directory"
 msgstr "文件夹"
 
-#: src/atbcmder/ui/main_window.py:1322
+#: src/atbcmder/ui/main_window.py:1446
 msgid "Directory &Hotlist"
 msgstr "常用文件夹列表(&H)"
 
@@ -2222,7 +2187,7 @@ msgstr "目录 常用目录列表 刷新"
 msgid "DirectoryHotlistSortBy"
 msgstr "目录 常用目录列表 排序 按"
 
-#: src/atbcmder/core/fs_model.py:483
+#: src/atbcmder/core/fs_model.py:491
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
 msgstr "DirectoryLoader：没有为方案“%s”注册驱动程序"
 
@@ -2302,11 +2267,11 @@ msgstr "磁盘 操作"
 msgid "Do Any Cm Command"
 msgstr "执行任何Cm命令"
 
-#: src/atbcmder/ui/main_window.py:198
+#: src/atbcmder/ui/main_window.py:226
 msgid "Do the same for all remaining items"
 msgstr "为所有项目执行相同操作"
 
-#: src/atbcmder/ui/main_window.py:4298
+#: src/atbcmder/ui/main_window.py:4433
 msgid "Do you really want to delete log file (%s)?"
 msgstr "您真的要删除日志文件 (%s) 吗？"
 
@@ -2322,8 +2287,13 @@ msgstr "完成"
 msgid "Double-click action:"
 msgstr "双击操作:"
 
-#: src/atbcmder/ui/main_window.py:2124
-#: src/atbcmder/ui/main_window.py:2130
+#: src/atbcmder/ui/upgrade_dialog.py:251
+#, fuzzy
+msgid "Download Complete"
+msgstr "下载文件"
+
+#: src/atbcmder/ui/main_window.py:2253 src/atbcmder/ui/main_window.py:2259
+#: src/atbcmder/ui/upgrade_dialog.py:273
 msgid "Download Error"
 msgstr "下载错误"
 
@@ -2331,8 +2301,22 @@ msgstr "下载错误"
 msgid "Download Files"
 msgstr "下载文件"
 
+#: src/atbcmder/ui/upgrade_dialog.py:66
+msgid "Download and Install"
+msgstr "下载并安装"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
+msgstr "下载 文件"
+
+#: src/atbcmder/ui/upgrade_dialog.py:153
+#, fuzzy
+msgid "Downloading Update"
+msgstr "下载 文件"
+
+#: src/atbcmder/ui/upgrade_dialog.py:161
+#, fuzzy
+msgid "Downloading:"
 msgstr "下载 文件"
 
 #: src/atbcmder/ui/copy_dialog.py:186
@@ -2349,13 +2333,17 @@ msgstr "双重视图"
 msgid "Duplicate Current Tab"
 msgstr "复制当前标签页"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:281
+#: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "复制选中的连接"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
 msgstr "Duplicatetab"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:127
+msgid "EPUB file not found: {path}"
+msgstr "未找到 EPUB 文件：{path}"
 
 #: src/atbcmder/ui/dialogs.py:175
 msgid "ETA: %s"
@@ -2365,27 +2353,24 @@ msgstr "预计剩余时间: %s"
 msgid "ETA: --"
 msgstr "预计剩余时间: --"
 
-#: src/atbcmder/ui/dialogs.py:89
-#: src/atbcmder/ui/dialogs.py:122
+#: src/atbcmder/ui/dialogs.py:89 src/atbcmder/ui/dialogs.py:122
 msgid "ETA: N/A"
 msgstr "预计剩余时间: N/A"
 
-#: src/atbcmder/ui/main_window.py:1082
+#: src/atbcmder/ui/main_window.py:1206
 msgid "Edit"
 msgstr "编辑"
 
-#: src/atbcmder/ui/editor.py:24
-#: src/atbcmder/ui/editor.py:93
+#: src/atbcmder/ui/editor.py:24 src/atbcmder/ui/editor.py:93
 #: src/atbcmder/ui/editor.py:145
 msgid "Edit - %s"
 msgstr "编辑 - %s"
 
-#: src/atbcmder/ui/editor.py:103
-#: src/atbcmder/ui/editor.py:143
+#: src/atbcmder/ui/editor.py:103 src/atbcmder/ui/editor.py:143
 msgid "Edit - %s*"
 msgstr "编辑 - %s*"
 
-#: src/atbcmder/ui/main_window.py:3655
+#: src/atbcmder/ui/main_window.py:3784
 #: src/atbcmder/ui/options/page_hotkeys.py:37
 msgid "Edit Comment"
 msgstr "编辑注释"
@@ -2540,38 +2525,36 @@ msgstr "加密压缩包头部"
 msgid "Ending (last character before a typed dot . must match)"
 msgstr "结尾 (输入的点 . 前的最后一个字符必须匹配)"
 
-#: src/atbcmder/ui/main_window.py:2728
+#: src/atbcmder/ui/main_window.py:2857
 msgid "Enter Spotlight query:"
 msgstr "输入 Spotlight 查询:"
 
-#: src/atbcmder/ui/main_window.py:3627
+#: src/atbcmder/ui/main_window.py:3756
 msgid "Enter filename:"
 msgstr "输入文件名:"
 
-#: src/atbcmder/ui/main_window.py:3245
+#: src/atbcmder/ui/main_window.py:3373
 msgid "Enter folder name:"
 msgstr "输入文件夹名:"
 
-#: src/atbcmder/ui/main_window.py:4039
+#: src/atbcmder/ui/main_window.py:4168
 msgid "Enter name for tab set:"
 msgstr "输入标签组的名称："
 
-#: src/atbcmder/ui/main_window.py:2767
+#: src/atbcmder/ui/main_window.py:2896
 msgid "Enter name of new file:"
 msgstr "输入新文件的名称:"
 
-#: src/atbcmder/ui/main_window.py:2525
+#: src/atbcmder/ui/main_window.py:2654
 msgid "Enter new tab name:"
 msgstr "输入新标签页名称:"
 
-#: src/atbcmder/ui/main_window.py:378
-#: src/atbcmder/ui/main_window.py:5089
-#: src/atbcmder/ui/main_window.py:5303
+#: src/atbcmder/ui/main_window.py:438 src/atbcmder/ui/main_window.py:5224
+#: src/atbcmder/ui/main_window.py:5438
 msgid "Enter shell command here..."
 msgstr "在此处输入 shell 命令..."
 
-#: src/atbcmder/ui/main_window.py:4827
-#: src/atbcmder/ui/main_window.py:4832
+#: src/atbcmder/ui/main_window.py:4962 src/atbcmder/ui/main_window.py:4967
 msgid "Enter wildcard pattern (e.g. *.txt):"
 msgstr "输入通配符模式 (例如 *.txt):"
 
@@ -2579,20 +2562,16 @@ msgstr "输入通配符模式 (例如 *.txt):"
 msgid "Equal"
 msgstr "等于"
 
-#: src/atbcmder/ui/main_window.py:1771
-#: src/atbcmder/ui/main_window.py:2091
-#: src/atbcmder/ui/main_window.py:2096
-#: src/atbcmder/ui/main_window.py:2147
-#: src/atbcmder/ui/main_window.py:2152
-#: src/atbcmder/ui/main_window.py:3254
-#: src/atbcmder/ui/main_window.py:3283
-#: src/atbcmder/ui/viewer.py:100
-#: src/atbcmder/ui/editor.py:82
-#: src/atbcmder/ui/editor.py:95
+#: src/atbcmder/ui/main_window.py:1900 src/atbcmder/ui/main_window.py:2220
+#: src/atbcmder/ui/main_window.py:2225 src/atbcmder/ui/main_window.py:2276
+#: src/atbcmder/ui/main_window.py:2281 src/atbcmder/ui/main_window.py:3382
+#: src/atbcmder/ui/main_window.py:3411 src/atbcmder/ui/viewer.py:100
+#: src/atbcmder/ui/editor.py:82 src/atbcmder/ui/editor.py:95
 #: src/atbcmder/ui/properties_dlg.py:50
 #: src/atbcmder/ui/network_connection_dialog.py:151
-#: src/atbcmder/core/fs_model.py:1000
+#: src/atbcmder/core/fs_model.py:1008
 #: src/atbcmder/ui/options/page_favorite_tabs.py:110
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:473
 msgid "Error"
 msgstr "错误"
 
@@ -2600,7 +2579,7 @@ msgstr "错误"
 msgid "Error Applying Permissions"
 msgstr "应用权限时出错"
 
-#: src/atbcmder/ui/main_window.py:3373
+#: src/atbcmder/ui/main_window.py:3502
 msgid "Error Creating %s"
 msgstr "创建 %s 时出错"
 
@@ -2608,7 +2587,7 @@ msgstr "创建 %s 时出错"
 msgid "Error Reading File"
 msgstr "读取文件时出错"
 
-#: src/atbcmder/ui/main_window.py:5487
+#: src/atbcmder/ui/main_window.py:5622
 msgid "Error Running Command"
 msgstr "运行命令时出错"
 
@@ -2616,7 +2595,12 @@ msgstr "运行命令时出错"
 msgid "Error Saving File"
 msgstr "保存文件时出错"
 
-#: src/atbcmder/ui/file_panel.py:1596
+#: src/atbcmder/ui/upgrade_dialog.py:128
+#, fuzzy
+msgid "Error checking for updates:"
+msgstr "检查 对于 更新"
+
+#: src/atbcmder/ui/file_panel.py:1622
 msgid "Error loading directory: %s"
 msgstr "加载目录时出错：%s"
 
@@ -2624,7 +2608,7 @@ msgstr "加载目录时出错：%s"
 msgid "Error reading file: %s"
 msgstr "读取文件时出错：%s"
 
-#: src/atbcmder/ui/file_panel.py:1468
+#: src/atbcmder/ui/file_panel.py:1494
 msgid "Error: %s"
 msgstr "错误：%s"
 
@@ -2640,8 +2624,7 @@ msgstr "交换面板"
 msgid "Exchange left/right panels"
 msgstr "交换 左侧/右侧 面板"
 
-#: src/atbcmder/ui/copy_dialog.py:163
-#: src/atbcmder/ui/copy_dialog.py:379
+#: src/atbcmder/ui/copy_dialog.py:163 src/atbcmder/ui/copy_dialog.py:379
 #: src/atbcmder/ui/options/page_operations.py:157
 msgid "Exclude empty directories"
 msgstr "排除空目录"
@@ -2650,12 +2633,9 @@ msgstr "排除空目录"
 msgid "Executable files"
 msgstr "可执行文件"
 
-#: src/atbcmder/ui/properties_dlg.py:88
-#: src/atbcmder/ui/properties_dlg.py:99
-#: src/atbcmder/ui/properties_dlg.py:110
-#: src/atbcmder/ui/properties_dlg.py:230
-#: src/atbcmder/ui/properties_dlg.py:233
-#: src/atbcmder/ui/properties_dlg.py:236
+#: src/atbcmder/ui/properties_dlg.py:88 src/atbcmder/ui/properties_dlg.py:99
+#: src/atbcmder/ui/properties_dlg.py:110 src/atbcmder/ui/properties_dlg.py:230
+#: src/atbcmder/ui/properties_dlg.py:233 src/atbcmder/ui/properties_dlg.py:236
 #: src/atbcmder/ui/quick_view_panel.py:129
 #: src/atbcmder/ui/quick_view_panel.py:139
 #: src/atbcmder/ui/quick_view_panel.py:149
@@ -2681,13 +2661,12 @@ msgstr "执行 Shell 命令"
 msgid "ExecuteDOSCommand"
 msgstr "执行 DOSCommand"
 
-#: src/atbcmder/ui/main_window.py:5210
+#: src/atbcmder/ui/main_window.py:5345
 msgid "Executed"
 msgstr "已执行"
 
-#: src/atbcmder/ui/main_window.py:563
-#: src/atbcmder/ui/main_window.py:878
-#: src/atbcmder/ui/main_window.py:1194
+#: src/atbcmder/ui/main_window.py:686 src/atbcmder/ui/main_window.py:1002
+#: src/atbcmder/ui/main_window.py:1318
 msgid "Exit"
 msgstr "退出"
 
@@ -2727,8 +2706,7 @@ msgstr "展开标签"
 msgid "ExpandAll"
 msgstr "展开 全部"
 
-#: src/atbcmder/ui/main_window.py:4588
-#: src/atbcmder/ui/main_window.py:4595
+#: src/atbcmder/ui/main_window.py:4723 src/atbcmder/ui/main_window.py:4730
 #: src/atbcmder/ui/options/page_hotkeys.py:193
 msgid "Export Configuration"
 msgstr "导出配置"
@@ -2737,12 +2715,11 @@ msgstr "导出配置"
 msgid "Export configuration to file"
 msgstr "导出 配置 到 文件"
 
-#: src/atbcmder/core/fs_model.py:70
-#: src/atbcmder/core/vfs_table_model.py:229
+#: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:234
 msgid "Ext"
 msgstr "扩展名"
 
-#: src/atbcmder/ui/main_window.py:1929
+#: src/atbcmder/ui/main_window.py:2058
 msgid "Extension"
 msgstr "扩展名"
 
@@ -2775,8 +2752,7 @@ msgstr "外部命令"
 msgid "External command line execution"
 msgstr "外部命令行执行"
 
-#: src/atbcmder/ui/archive_dlg.py:213
-#: src/atbcmder/ui/archive_dlg.py:446
+#: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "解压文件"
 
@@ -2789,12 +2765,11 @@ msgstr "从压缩包解压文件"
 msgid "Extract files from archive"
 msgstr "提取 文件 从 压缩包"
 
-#: src/atbcmder/ui/main_window.py:1858
+#: src/atbcmder/ui/main_window.py:1987
 msgid "Extract here..."
 msgstr "解压缩到此处..."
 
-#: src/atbcmder/ui/archive_dlg.py:242
-#: src/atbcmder/ui/archive_dlg.py:452
+#: src/atbcmder/ui/archive_dlg.py:242 src/atbcmder/ui/archive_dlg.py:452
 msgid "Extract to directory:"
 msgstr "解压到目录:"
 
@@ -2810,49 +2785,48 @@ msgstr "正在解压压缩包..."
 msgid "Extraction completed successfully."
 msgstr "解压成功完成。"
 
-#: src/atbcmder/ui/main_window.py:1584
+#: src/atbcmder/ui/main_window.py:1708
 msgid "F&avorites"
 msgstr "收藏夹(&A)"
 
-#: src/atbcmder/ui/main_window.py:1983
+#: src/atbcmder/ui/main_window.py:2112
 msgid "F10 Exit"
 msgstr "F10 退出"
 
-#: src/atbcmder/ui/main_window.py:1976
+#: src/atbcmder/ui/main_window.py:2105
 msgid "F3 View"
 msgstr "F3 查看"
 
-#: src/atbcmder/ui/main_window.py:1977
+#: src/atbcmder/ui/main_window.py:2106
 msgid "F4 Edit"
 msgstr "F4 编辑"
 
-#: src/atbcmder/ui/main_window.py:1978
+#: src/atbcmder/ui/main_window.py:2107
 msgid "F5 Copy"
 msgstr "F5 复制"
 
-#: src/atbcmder/ui/main_window.py:1979
+#: src/atbcmder/ui/main_window.py:2108
 msgid "F6 Move"
 msgstr "F6 移动"
 
-#: src/atbcmder/ui/main_window.py:1980
+#: src/atbcmder/ui/main_window.py:2109
 msgid "F7 Mkdir"
 msgstr "F7 新建目录"
 
-#: src/atbcmder/ui/main_window.py:1981
+#: src/atbcmder/ui/main_window.py:2110
 msgid "F8 Delete"
 msgstr "F8 删除"
 
-#: src/atbcmder/ui/main_window.py:1982
+#: src/atbcmder/ui/main_window.py:2111
 msgid "F9 Refresh"
 msgstr "F9 刷新"
 
-#: src/atbcmder/ui/archive_dlg.py:432
-#: src/atbcmder/ui/sync_dirs_dlg.py:422
+#: src/atbcmder/ui/archive_dlg.py:432 src/atbcmder/ui/sync_dirs_dlg.py:422
 #: src/atbcmder/ui/split_link_dlg.py:326
 msgid "Failed"
 msgstr "失败"
 
-#: src/atbcmder/ui/main_window.py:2124
+#: src/atbcmder/ui/main_window.py:2253
 msgid "Failed to download remote file."
 msgstr "下载远程文件失败。"
 
@@ -2860,32 +2834,36 @@ msgstr "下载远程文件失败。"
 msgid "Failed to download remote file: %s"
 msgstr "下载远程文件失败：%s"
 
-#: src/atbcmder/ui/main_window.py:4596
+#: src/atbcmder/ui/main_window.py:4731
 msgid "Failed to export configuration: {0}"
 msgstr "导出配置失败: {0}"
 
-#: src/atbcmder/ui/main_window.py:4619
+#: src/atbcmder/ui/main_window.py:4754
 msgid "Failed to import configuration: {0}"
 msgstr "导入配置失败: {0}"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:474
+#, fuzzy
+msgid "Failed to load EPUB:\n%s"
+msgstr "下载远程文件失败：%s"
 
 #: src/atbcmder/ui/main_window.py:138
 msgid "Failed to upload file to remote server: %s"
 msgstr "无法将文件上传到远程服务器：%s"
 
-#: src/atbcmder/ui/main_window.py:2170
+#: src/atbcmder/ui/main_window.py:2299
 msgid "Failed to upload remote file."
 msgstr "上传远程文件失败。"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:498
+#: src/atbcmder/ui/connection_manager_dialog.py:501
 msgid "Failed: %s"
 msgstr "失败: %s"
 
-#: src/atbcmder/ui/archive_dlg.py:277
-#: src/atbcmder/ui/archive_dlg.py:466
+#: src/atbcmder/ui/archive_dlg.py:277 src/atbcmder/ui/archive_dlg.py:466
 msgid "Fast"
 msgstr "快速"
 
-#: src/atbcmder/ui/main_window.py:4063
+#: src/atbcmder/ui/main_window.py:4192
 #: src/atbcmder/ui/options/page_favorite_tabs.py:16
 msgid "Favorite Tabs"
 msgstr "收藏夹标签"
@@ -2894,12 +2872,12 @@ msgstr "收藏夹标签"
 msgid "Favorites configuration"
 msgstr "收藏夹 配置"
 
-#: src/atbcmder/ui/main_window.py:1075
-#: src/atbcmder/ui/main_window.py:1961
+#: src/atbcmder/ui/main_window.py:1199 src/atbcmder/ui/main_window.py:2090
+#: src/atbcmder/core/tree_model.py:165
 msgid "File"
 msgstr "文件"
 
-#: src/atbcmder/ui/main_window.py:3896
+#: src/atbcmder/ui/main_window.py:4025
 msgid "File '%s' not found in opposite panel."
 msgstr "在对侧面板中未找到文件 '%s'。"
 
@@ -2943,7 +2921,7 @@ msgstr "文件面板"
 msgid "File Properties"
 msgstr "文件属性"
 
-#: src/atbcmder/ui/main_window.py:1362
+#: src/atbcmder/ui/main_window.py:1486
 msgid "File Properties / Attributes"
 msgstr "文件属性 / 属性值"
 
@@ -2967,8 +2945,7 @@ msgstr "文件 关联"
 msgid "File associations"
 msgstr "文件 associations"
 
-#: src/atbcmder/ui/search_dlg.py:151
-#: src/atbcmder/ui/search_dlg.py:325
+#: src/atbcmder/ui/search_dlg.py:151 src/atbcmder/ui/search_dlg.py:325
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "文件名模式:"
@@ -2981,8 +2958,7 @@ msgstr "文件操作日志文件"
 msgid "File operations settings"
 msgstr "文件 操作 设置"
 
-#: src/atbcmder/ui/search_dlg.py:185
-#: src/atbcmder/ui/search_dlg.py:332
+#: src/atbcmder/ui/search_dlg.py:185 src/atbcmder/ui/search_dlg.py:332
 msgid "File size:"
 msgstr "文件大小:"
 
@@ -3008,8 +2984,7 @@ msgid "FilenameList"
 msgstr "文件名 列表"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
-#: src/atbcmder/ui/split_link_dlg.py:163
-#: src/atbcmder/ui/split_link_dlg.py:347
+#: src/atbcmder/ui/split_link_dlg.py:163 src/atbcmder/ui/split_link_dlg.py:347
 #: src/atbcmder/ui/options/page_quicksearch.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Files"
@@ -3027,11 +3002,11 @@ msgstr "文件完全相同"
 msgid "Files first"
 msgstr "文件优先"
 
-#: src/atbcmder/ui/main_window.py:3412
+#: src/atbcmder/ui/main_window.py:3541
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "文件: %d, 目录: %d, 大小: %s (%d 字节)"
 
-#: src/atbcmder/ui/main_window.py:3416
+#: src/atbcmder/ui/main_window.py:3545
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "文件: %d, 目录: %d, 大小: ??? (???)"
 
@@ -3055,7 +3030,7 @@ msgstr "按名称过滤文件"
 msgid "Filter Files by Pattern"
 msgstr "按模式过滤文件"
 
-#: src/atbcmder/ui/main_window.py:5183
+#: src/atbcmder/ui/main_window.py:5318
 msgid "Filter cleared"
 msgstr "过滤已清除"
 
@@ -3092,8 +3067,7 @@ msgstr "过滤 清除"
 msgid "Find"
 msgstr "查找"
 
-#: src/atbcmder/ui/multi_rename.py:90
-#: src/atbcmder/ui/multi_rename.py:330
+#: src/atbcmder/ui/multi_rename.py:90 src/atbcmder/ui/multi_rename.py:330
 msgid "Find & Replace"
 msgstr "查找和替换"
 
@@ -3101,16 +3075,13 @@ msgstr "查找和替换"
 msgid "Find Duplicate Files"
 msgstr "查找重复文件"
 
-#: src/atbcmder/ui/search_dlg.py:120
-#: src/atbcmder/ui/search_dlg.py:321
+#: src/atbcmder/ui/search_dlg.py:120 src/atbcmder/ui/search_dlg.py:321
 #: src/atbcmder/ui/options/page_hotkeys.py:604
 msgid "Find Files"
 msgstr "查找文件"
 
-#: src/atbcmder/ui/viewer.py:40
-#: src/atbcmder/ui/viewer.py:74
-#: src/atbcmder/ui/editor.py:38
-#: src/atbcmder/ui/editor.py:148
+#: src/atbcmder/ui/viewer.py:40 src/atbcmder/ui/viewer.py:74
+#: src/atbcmder/ui/editor.py:38 src/atbcmder/ui/editor.py:148
 #: src/atbcmder/ui/options/page_hotkeys.py:47
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:143
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:521
@@ -3126,16 +3097,13 @@ msgstr "查找上一个"
 msgid "Find Previous"
 msgstr "查找上一个"
 
-#: src/atbcmder/ui/search_dlg.py:161
-#: src/atbcmder/ui/search_dlg.py:327
+#: src/atbcmder/ui/search_dlg.py:161 src/atbcmder/ui/search_dlg.py:327
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Find text inside files..."
 msgstr "在文件内查找文本..."
 
-#: src/atbcmder/ui/viewer.py:37
-#: src/atbcmder/ui/viewer.py:73
-#: src/atbcmder/ui/editor.py:35
-#: src/atbcmder/ui/editor.py:147
+#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
+#: src/atbcmder/ui/editor.py:35 src/atbcmder/ui/editor.py:147
 msgid "Find text..."
 msgstr "查找文本..."
 
@@ -3167,8 +3135,7 @@ msgstr "首字母大写"
 msgid "First split file must end with .001 extension."
 msgstr "第一个拆分文件必须以 .001 扩展名结尾。"
 
-#: src/atbcmder/ui/image_viewer.py:138
-#: src/atbcmder/ui/image_viewer.py:358
+#: src/atbcmder/ui/image_viewer.py:138 src/atbcmder/ui/image_viewer.py:358
 msgid "Fit"
 msgstr "适应窗口"
 
@@ -3201,7 +3168,7 @@ msgstr "扁平按钮"
 msgid "Flat view"
 msgstr "平铺 视图"
 
-#: src/atbcmder/core/fs_model.py:1652
+#: src/atbcmder/core/fs_model.py:1660
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
@@ -3227,7 +3194,7 @@ msgstr "聚焦最安全的项目"
 msgid "Focus on safest"
 msgstr "焦点 在 最安全"
 
-#: src/atbcmder/ui/main_window.py:1956
+#: src/atbcmder/ui/main_window.py:2085 src/atbcmder/core/tree_model.py:163
 msgid "Folder"
 msgstr "文件夹"
 
@@ -3292,12 +3259,11 @@ msgstr "格式使用 Python strftime 模式: %Y=年, %m=月, %d=日, %H=时, %M=
 msgid "Found %d item(s)..."
 msgstr "找到 %d 个项目..."
 
-#: src/atbcmder/ui/main_window.py:1384
+#: src/atbcmder/ui/main_window.py:1508
 msgid "Full"
 msgstr "详细信息"
 
-#: src/atbcmder/ui/properties_dlg.py:39
-#: src/atbcmder/ui/properties_dlg.py:219
+#: src/atbcmder/ui/properties_dlg.py:39 src/atbcmder/ui/properties_dlg.py:219
 #: src/atbcmder/ui/quick_view_panel.py:92
 #: src/atbcmder/ui/quick_view_panel.py:262
 msgid "Full Path:"
@@ -3321,8 +3287,7 @@ msgstr "GUI 设置"
 msgid "GUISettings"
 msgstr "GUISettings"
 
-#: src/atbcmder/ui/search_dlg.py:137
-#: src/atbcmder/ui/search_dlg.py:322
+#: src/atbcmder/ui/search_dlg.py:137 src/atbcmder/ui/search_dlg.py:322
 #: src/atbcmder/ui/options/page_fileview.py:15
 #: src/atbcmder/ui/options/page_auto_refresh.py:10
 #: src/atbcmder/ui/options/page_language.py:17
@@ -3342,8 +3307,7 @@ msgstr "常规布局"
 msgid "General Plugin Settings"
 msgstr "常规插件设置"
 
-#: src/atbcmder/ui/search_dlg.py:222
-#: src/atbcmder/ui/search_dlg.py:337
+#: src/atbcmder/ui/search_dlg.py:222 src/atbcmder/ui/search_dlg.py:337
 msgid "Go To File"
 msgstr "转到文件"
 
@@ -3484,14 +3448,13 @@ msgstr "授予文件夹访问权限 (%s)"
 msgid "Grant Access to Root Directory (/)"
 msgstr "授予根目录访问权限 (/)"
 
-#: src/atbcmder/ui/main_window.py:1661
+#: src/atbcmder/ui/main_window.py:1785
 #: src/atbcmder/ui/permission_onboarding.py:26
 #: src/atbcmder/ui/permission_onboarding.py:34
 msgid "Grant Filesystem Access"
 msgstr "授权文件系统访问"
 
-#: src/atbcmder/ui/properties_dlg.py:95
-#: src/atbcmder/ui/properties_dlg.py:226
+#: src/atbcmder/ui/properties_dlg.py:95 src/atbcmder/ui/properties_dlg.py:226
 #: src/atbcmder/ui/quick_view_panel.py:135
 #: src/atbcmder/ui/quick_view_panel.py:269
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -3502,20 +3465,19 @@ msgstr "组"
 msgid "GroupRename"
 msgstr "组 重命名"
 
-#: src/atbcmder/ui/main_window.py:5275
+#: src/atbcmder/ui/main_window.py:5410
 msgid "Grouping applied"
 msgstr "已应用分组"
 
-#: src/atbcmder/ui/main_window.py:5262
+#: src/atbcmder/ui/main_window.py:5397
 msgid "Grouping cleared"
 msgstr "已清除分组"
 
-#: src/atbcmder/ui/main_window.py:3350
+#: src/atbcmder/ui/main_window.py:3479
 msgid "Hard Link"
 msgstr "硬链接"
 
-#: src/atbcmder/ui/checksum_dlg.py:87
-#: src/atbcmder/ui/checksum_dlg.py:258
+#: src/atbcmder/ui/checksum_dlg.py:87 src/atbcmder/ui/checksum_dlg.py:258
 msgid "Hash Algorithm:"
 msgstr "哈希算法:"
 
@@ -3553,18 +3515,13 @@ msgstr "帮助 内容"
 msgid "Help index"
 msgstr "帮助 索引"
 
-#: src/atbcmder/ui/main_window.py:4223
+#: src/atbcmder/ui/main_window.py:4358
 msgid "Help — ATBCmder"
 msgstr "帮助 — ATBCmder"
 
-#: src/atbcmder/ui/viewer.py:43
-#: src/atbcmder/ui/viewer.py:75
+#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
 msgstr "十六进制视图"
-
-#: src/atbcmder/ui/main_window.py
-msgid "Hide Main Window"
-msgstr "隐藏主界面"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
@@ -3586,9 +3543,9 @@ msgstr "历史 上一个"
 msgid "Horizontal File Panels"
 msgstr "Horizontal文件面板"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:448
-#: src/atbcmder/ui/connection_manager_dialog.py:484
-#: src/atbcmder/ui/connection_manager_dialog.py:503
+#: src/atbcmder/ui/connection_manager_dialog.py:451
+#: src/atbcmder/ui/connection_manager_dialog.py:487
+#: src/atbcmder/ui/connection_manager_dialog.py:506
 #: src/atbcmder/ui/network_connection_dialog.py:151
 msgid "Host is required."
 msgstr "需要主机名。"
@@ -3642,8 +3599,7 @@ msgstr "忽略大小写 (&C)"
 msgid "Ignore &whitespace"
 msgstr "忽略空格 (&W)"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:278
-#: src/atbcmder/ui/sync_dirs_dlg.py:448
+#: src/atbcmder/ui/sync_dirs_dlg.py:278 src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Ignore date"
 msgstr "忽略日期"
 
@@ -3651,8 +3607,7 @@ msgstr "忽略日期"
 msgid "Image Center"
 msgstr "ImageCenter"
 
-#: src/atbcmder/ui/image_viewer.py:56
-#: src/atbcmder/ui/image_viewer.py:183
+#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:183
 #: src/atbcmder/ui/image_viewer.py:355
 msgid "Image View — %s"
 msgstr "查看图片 — %s"
@@ -3665,9 +3620,8 @@ msgstr "图像查看"
 msgid "Images"
 msgstr "图像"
 
-#: src/atbcmder/ui/main_window.py:4603
-#: src/atbcmder/ui/main_window.py:4608
-#: src/atbcmder/ui/main_window.py:4618
+#: src/atbcmder/ui/main_window.py:4738 src/atbcmder/ui/main_window.py:4743
+#: src/atbcmder/ui/main_window.py:4753
 #: src/atbcmder/ui/options/page_hotkeys.py:242
 msgid "Import Configuration"
 msgstr "导入配置"
@@ -3676,7 +3630,7 @@ msgstr "导入配置"
 msgid "Import configuration from file"
 msgstr "导入 配置 从 文件"
 
-#: src/atbcmder/ui/main_window.py:4609
+#: src/atbcmder/ui/main_window.py:4744
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
@@ -3686,17 +3640,20 @@ msgstr "导入操作将使用所选文件的内容替换当前所有设置。是
 msgid "Include date in log filename"
 msgstr "日志文件名中包含日期"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:361
+#, fuzzy
+msgid "Increase font size"
+msgstr "图标大小:"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
 msgstr "索引"
 
-#: src/atbcmder/ui/dialogs.py:78
-#: src/atbcmder/ui/dialogs.py:120
+#: src/atbcmder/ui/dialogs.py:78 src/atbcmder/ui/dialogs.py:120
 msgid "Initializing..."
 msgstr "正在初始化..."
 
-#: src/atbcmder/ui/split_link_dlg.py:172
-#: src/atbcmder/ui/split_link_dlg.py:348
+#: src/atbcmder/ui/split_link_dlg.py:172 src/atbcmder/ui/split_link_dlg.py:348
 msgid "Input File:"
 msgstr "输入文件:"
 
@@ -3716,8 +3673,7 @@ msgstr "插入到目录热列表"
 msgid "InsertFileEntry"
 msgstr "插入 文件 Entry"
 
-#: src/atbcmder/ui/dialogs.py:38
-#: src/atbcmder/ui/dialogs.py:55
+#: src/atbcmder/ui/dialogs.py:38 src/atbcmder/ui/dialogs.py:55
 msgid "Inspired by ATBCmder / Total Commander."
 msgstr "灵感来源于 ATBCmder / Total Commander。"
 
@@ -3737,6 +3693,11 @@ msgstr "安装 DSX 插件"
 #: src/atbcmder/core/commands/dummy_i18n.py:152
 msgid "Install DSX plugin"
 msgstr "安装 DSX 插件"
+
+#: src/atbcmder/ui/upgrade_dialog.py:262
+#, fuzzy
+msgid "Install Error"
+msgstr "安装"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:153
 msgid "InstallDSXPlugin"
@@ -3762,13 +3723,12 @@ msgstr "内部 查看器"
 msgid "Invalid URI"
 msgstr "无效的 URI"
 
-#: src/atbcmder/ui/main_window.py:2091
-#: src/atbcmder/ui/main_window.py:2147
-#: src/atbcmder/core/fs_model.py:556
+#: src/atbcmder/ui/main_window.py:2220 src/atbcmder/ui/main_window.py:2276
+#: src/atbcmder/core/fs_model.py:564
 msgid "Invalid VFS path: %s"
 msgstr "无效的 VFS 路径：%s"
 
-#: src/atbcmder/ui/main_window.py:1212
+#: src/atbcmder/ui/main_window.py:1336
 #: src/atbcmder/ui/options/page_hotkeys.py:268
 msgid "Invert Selection"
 msgstr "反向选择"
@@ -3778,7 +3738,7 @@ msgstr "反向选择"
 msgid "Invert selection"
 msgstr "反向选择"
 
-#: src/atbcmder/ui/main_window.py:5348
+#: src/atbcmder/ui/main_window.py:5483
 msgid "Inverted"
 msgstr "反转"
 
@@ -3837,8 +3797,7 @@ msgstr "语言:"
 msgid "Last"
 msgstr "最后一个"
 
-#: src/atbcmder/ui/properties_dlg.py:59
-#: src/atbcmder/ui/properties_dlg.py:222
+#: src/atbcmder/ui/properties_dlg.py:59 src/atbcmder/ui/properties_dlg.py:222
 #: src/atbcmder/ui/quick_view_panel.py:102
 #: src/atbcmder/ui/quick_view_panel.py:265
 msgid "Last Accessed:"
@@ -3848,8 +3807,7 @@ msgstr "最后访问:"
 msgid "Last Difference"
 msgstr "最后一个Difference"
 
-#: src/atbcmder/ui/properties_dlg.py:58
-#: src/atbcmder/ui/properties_dlg.py:221
+#: src/atbcmder/ui/properties_dlg.py:58 src/atbcmder/ui/properties_dlg.py:221
 #: src/atbcmder/ui/quick_view_panel.py:99
 #: src/atbcmder/ui/quick_view_panel.py:264
 msgid "Last Modified:"
@@ -3867,8 +3825,7 @@ msgstr "最后访问"
 msgid "Layout configuration"
 msgstr "布局 配置"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:264
-#: src/atbcmder/ui/sync_dirs_dlg.py:443
+#: src/atbcmder/ui/sync_dirs_dlg.py:264 src/atbcmder/ui/sync_dirs_dlg.py:443
 msgid "Left Directory: <b>%s</b>"
 msgstr "左侧目录: <b>%s</b>"
 
@@ -3904,11 +3861,11 @@ msgstr "列表视图模式"
 msgid "List view"
 msgstr "列表 视图"
 
-#: src/atbcmder/ui/main_window.py:4067
+#: src/atbcmder/ui/main_window.py:4196
 msgid "Load Favorite Tabs"
 msgstr "加载收藏的标签组"
 
-#: src/atbcmder/ui/main_window.py:4316
+#: src/atbcmder/ui/main_window.py:4451
 msgid "Load List File"
 msgstr "加载列表文件"
 
@@ -3916,16 +3873,16 @@ msgstr "加载列表文件"
 msgid "Load Names From File"
 msgstr "加载名称从文件"
 
-#: src/atbcmder/ui/main_window.py:1264
+#: src/atbcmder/ui/main_window.py:1388
 msgid "Load Selection from Clipboard"
 msgstr "从剪贴板加载选择"
 
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3605
 #: src/atbcmder/ui/options/page_hotkeys.py:252
 msgid "Load Selection from File"
 msgstr "从文件加载选择"
 
-#: src/atbcmder/ui/main_window.py:1259
+#: src/atbcmder/ui/main_window.py:1383
 msgid "Load Selection from File..."
 msgstr "从文件加载选择..."
 
@@ -3933,11 +3890,11 @@ msgstr "从文件加载选择..."
 msgid "Load Tab"
 msgstr "加载标签页"
 
-#: src/atbcmder/ui/main_window.py:4332
+#: src/atbcmder/ui/main_window.py:4467
 msgid "Load Tabs"
 msgstr "加载标签组"
 
-#: src/atbcmder/ui/file_panel.py:1346
+#: src/atbcmder/ui/file_panel.py:1372
 #: src/atbcmder/ui/options/page_hotkeys.py:254
 msgid "Load Tabs from File"
 msgstr "从文件加载标签页"
@@ -3946,8 +3903,7 @@ msgstr "从文件加载标签页"
 msgid "Load saved tab"
 msgstr "加载 saved 标签页"
 
-#: src/atbcmder/ui/main_window.py:1573
-#: src/atbcmder/ui/file_panel.py:1357
+#: src/atbcmder/ui/main_window.py:1697 src/atbcmder/ui/file_panel.py:1383
 msgid "Load tabs from Favorite Tabs"
 msgstr "从收藏夹标签加载标签"
 
@@ -3959,7 +3915,7 @@ msgstr "加载 选择 从 文件"
 msgid "LoadTabs"
 msgstr "加载 标签页"
 
-#: src/atbcmder/ui/file_panel.py:1051
+#: src/atbcmder/ui/file_panel.py:1077
 msgid "Loading directory contents..."
 msgstr "正在加载目录内容..."
 
@@ -3972,10 +3928,8 @@ msgstr "日志"
 msgid "Log Command Line Parameters"
 msgstr "记录命令行参数"
 
-#: src/atbcmder/ui/main_window.py:4289
-#: src/atbcmder/ui/main_window.py:4297
-#: src/atbcmder/ui/main_window.py:4307
-#: src/atbcmder/ui/main_window.py:4309
+#: src/atbcmder/ui/main_window.py:4424 src/atbcmder/ui/main_window.py:4432
+#: src/atbcmder/ui/main_window.py:4442 src/atbcmder/ui/main_window.py:4444
 #: src/atbcmder/ui/options/page_log.py:233
 msgid "Log File"
 msgstr "日志文件"
@@ -3984,16 +3938,15 @@ msgstr "日志文件"
 msgid "Log errors"
 msgstr "记录错误"
 
-#: src/atbcmder/ui/main_window.py:4305
+#: src/atbcmder/ui/main_window.py:4440
 msgid "Log file cleared"
 msgstr "日志文件已清空"
 
-#: src/atbcmder/ui/main_window.py:4289
-#: src/atbcmder/ui/options/page_log.py:234
+#: src/atbcmder/ui/main_window.py:4424 src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr "日志文件尚不存在。"
 
-#: src/atbcmder/ui/main_window.py:4309
+#: src/atbcmder/ui/main_window.py:4444
 msgid "Log file does not exist."
 msgstr "日志文件不存在。"
 
@@ -4021,7 +3974,7 @@ msgstr "日志轮转"
 msgid "Log successful operations"
 msgstr "记录成功的操作"
 
-#: src/atbcmder/ui/main_window.py:4313
+#: src/atbcmder/ui/main_window.py:4448
 msgid "Log window cleared"
 msgstr "日志窗口已清空"
 
@@ -4054,19 +4007,19 @@ msgstr "Main"
 msgid "Make Directory"
 msgstr "Make目录"
 
-#: src/atbcmder/ui/main_window.py:4499
+#: src/atbcmder/ui/main_window.py:4634
 msgid "Manage Connections..."
 msgstr "管理连接..."
 
-#: src/atbcmder/ui/connection_manager_dialog.py:234
+#: src/atbcmder/ui/connection_manager_dialog.py:236
 msgid "Manage Network Connections"
 msgstr "管理网络连接"
 
-#: src/atbcmder/ui/main_window.py:4439
+#: src/atbcmder/ui/main_window.py:4574
 msgid "Map Network Drive"
 msgstr "映射网络驱动器"
 
-#: src/atbcmder/ui/main_window.py:1200
+#: src/atbcmder/ui/main_window.py:1324
 msgid "Mark"
 msgstr "标记"
 
@@ -4174,8 +4127,7 @@ msgstr "匹配 在 选择"
 msgid "MatchPattern"
 msgstr "匹配 模式"
 
-#: src/atbcmder/ui/search_dlg.py:180
-#: src/atbcmder/ui/search_dlg.py:331
+#: src/atbcmder/ui/search_dlg.py:180 src/atbcmder/ui/search_dlg.py:331
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Max size (0=unlimited):"
 msgstr "最大大小 (0=无限制):"
@@ -4204,8 +4156,7 @@ msgstr "最大化 面板"
 msgid "Maximize window"
 msgstr "最大化 窗口"
 
-#: src/atbcmder/ui/archive_dlg.py:278
-#: src/atbcmder/ui/archive_dlg.py:467
+#: src/atbcmder/ui/archive_dlg.py:278 src/atbcmder/ui/archive_dlg.py:467
 msgid "Maximum"
 msgstr "最大值"
 
@@ -4239,8 +4190,7 @@ msgstr "菜单"
 msgid "Merge"
 msgstr "合并"
 
-#: src/atbcmder/ui/properties_dlg.py:34
-#: src/atbcmder/ui/properties_dlg.py:218
+#: src/atbcmder/ui/properties_dlg.py:34 src/atbcmder/ui/properties_dlg.py:218
 #: src/atbcmder/ui/quick_view_panel.py:89
 #: src/atbcmder/ui/quick_view_panel.py:261
 msgid "Metadata"
@@ -4250,8 +4200,7 @@ msgstr "元数据"
 msgid "Middle Toolbar"
 msgstr "垂直工具栏"
 
-#: src/atbcmder/ui/search_dlg.py:179
-#: src/atbcmder/ui/search_dlg.py:330
+#: src/atbcmder/ui/search_dlg.py:179 src/atbcmder/ui/search_dlg.py:330
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Min size:"
 msgstr "最小大小:"
@@ -4289,8 +4238,7 @@ msgstr "模型:"
 msgid "Modified"
 msgstr "已修改"
 
-#: src/atbcmder/ui/search_dlg.py:192
-#: src/atbcmder/ui/search_dlg.py:333
+#: src/atbcmder/ui/search_dlg.py:192 src/atbcmder/ui/search_dlg.py:333
 msgid "Modified within last:"
 msgstr "在最近...内修改:"
 
@@ -4302,12 +4250,9 @@ msgstr "鼠标选项"
 msgid "MouseOptions"
 msgstr "鼠标 选项"
 
-#: src/atbcmder/ui/main_window.py:1092
-#: src/atbcmder/ui/main_window.py:1864
-#: src/atbcmder/ui/main_window.py:2914
-#: src/atbcmder/ui/main_window.py:3115
-#: src/atbcmder/ui/copy_dialog.py:70
-#: src/atbcmder/ui/copy_dialog.py:358
+#: src/atbcmder/ui/main_window.py:1216 src/atbcmder/ui/main_window.py:1993
+#: src/atbcmder/ui/main_window.py:3043 src/atbcmder/ui/main_window.py:3243
+#: src/atbcmder/ui/copy_dialog.py:70 src/atbcmder/ui/copy_dialog.py:358
 msgid "Move"
 msgstr "移动"
 
@@ -4341,18 +4286,15 @@ msgstr "上移"
 msgid "Move Without Confirmation"
 msgstr "无确认移动"
 
-#: src/atbcmder/ui/copy_dialog.py:57
-#: src/atbcmder/ui/copy_dialog.py:369
+#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
 msgid "Move file(s)"
 msgstr "移动文件"
 
-#: src/atbcmder/ui/copy_dialog.py:76
-#: src/atbcmder/ui/copy_dialog.py:367
+#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
 msgid "Move selected %d files?"
 msgstr "移动选中的 %d 个文件？"
 
-#: src/atbcmder/ui/copy_dialog.py:74
-#: src/atbcmder/ui/copy_dialog.py:363
+#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
 msgid "Move selected %s?"
 msgstr "移动选中的 %s？"
 
@@ -4380,11 +4322,11 @@ msgstr "移动 无需 确认"
 msgid "Moved"
 msgstr "搬家了"
 
-#: src/atbcmder/ui/main_window.py:1147
+#: src/atbcmder/ui/main_window.py:1271
 msgid "Multi-&Rename Tool"
 msgstr "批量重命名工具(&R)"
 
-#: src/atbcmder/ui/main_window.py:4750
+#: src/atbcmder/ui/main_window.py:4885
 msgid "Multi-Rename"
 msgstr "批量重命名"
 
@@ -4392,8 +4334,7 @@ msgstr "批量重命名"
 msgid "Multi-Rename Group"
 msgstr "批量重命名组"
 
-#: src/atbcmder/ui/multi_rename.py:29
-#: src/atbcmder/ui/multi_rename.py:319
+#: src/atbcmder/ui/multi_rename.py:29 src/atbcmder/ui/multi_rename.py:319
 #: src/atbcmder/ui/options/page_hotkeys.py:286
 #: src/atbcmder/ui/options/page_hotkeys.py:605
 msgid "Multi-Rename Tool"
@@ -4416,9 +4357,8 @@ msgstr "我的服务器 (可选)"
 msgid "N/A"
 msgstr "不适用"
 
-#: src/atbcmder/ui/main_window.py:1925
-#: src/atbcmder/core/fs_model.py:69
-#: src/atbcmder/core/vfs_table_model.py:229
+#: src/atbcmder/ui/main_window.py:2054 src/atbcmder/core/fs_model.py:69
+#: src/atbcmder/core/tree_model.py:137 src/atbcmder/core/vfs_table_model.py:234
 #: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Name"
@@ -4440,11 +4380,11 @@ msgstr "自然数排序"
 msgid "Navigate up"
 msgstr "向上导航"
 
-#: src/atbcmder/ui/file_panel.py:1239
+#: src/atbcmder/ui/file_panel.py:1265
 msgid "Navigation History"
 msgstr "导航历史记录"
 
-#: src/atbcmder/ui/main_window.py:1502
+#: src/atbcmder/ui/main_window.py:1626
 msgid "Network &Disconnect"
 msgstr "断开网络连接(&D)"
 
@@ -4452,11 +4392,11 @@ msgstr "断开网络连接(&D)"
 msgid "Network Browser"
 msgstr "网络浏览器"
 
-#: src/atbcmder/ui/main_window.py:4505
+#: src/atbcmder/ui/main_window.py:4640
 msgid "Network Disconnect"
 msgstr "断开网络连接"
 
-#: src/atbcmder/ui/main_window.py:4393
+#: src/atbcmder/ui/main_window.py:4528
 msgid "Network VFS"
 msgstr "网络虚拟文件系统 (VFS)"
 
@@ -4468,15 +4408,15 @@ msgstr "网络 连接 (general)"
 msgid "Network disconnect (general)"
 msgstr "网络 断开连接 (general)"
 
-#: src/atbcmder/ui/main_window.py:4505
+#: src/atbcmder/ui/main_window.py:4640
 msgid "Network disconnect is not yet implemented."
 msgstr "断开网络连接功能尚未实现。"
 
-#: src/atbcmder/ui/main_window.py:4439
+#: src/atbcmder/ui/main_window.py:4574
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "此平台尚未实现映射网络驱动器功能。"
 
-#: src/atbcmder/ui/main_window.py:1954
+#: src/atbcmder/ui/main_window.py:2083
 msgid "New"
 msgstr "新建"
 
@@ -4485,20 +4425,16 @@ msgstr "新建"
 msgid "New Bookmark"
 msgstr "新书签"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:127
-#: src/atbcmder/ui/sync_dirs_dlg.py:130
-#: src/atbcmder/ui/sync_dirs_dlg.py:136
-#: src/atbcmder/ui/sync_dirs_dlg.py:139
+#: src/atbcmder/ui/sync_dirs_dlg.py:127 src/atbcmder/ui/sync_dirs_dlg.py:130
+#: src/atbcmder/ui/sync_dirs_dlg.py:136 src/atbcmder/ui/sync_dirs_dlg.py:139
 msgid "New Directory"
 msgstr "新目录"
 
-#: src/atbcmder/ui/main_window.py:2767
-#: src/atbcmder/ui/main_window.py:3627
+#: src/atbcmder/ui/main_window.py:2896 src/atbcmder/ui/main_window.py:3756
 msgid "New File"
 msgstr "新建文件"
 
-#: src/atbcmder/ui/multi_rename.py:38
-#: src/atbcmder/ui/multi_rename.py:321
+#: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "新名称"
 
@@ -4510,7 +4446,7 @@ msgstr "新搜索"
 msgid "New Search Clear Filters"
 msgstr "新搜索清除Filters"
 
-#: src/atbcmder/ui/file_panel.py:1319
+#: src/atbcmder/ui/file_panel.py:1345
 msgid "New Tab"
 msgstr "新建标签页"
 
@@ -4534,8 +4470,12 @@ msgstr "新建 标签页 在 左侧 面板"
 msgid "New tab in right panel"
 msgstr "新建 标签页 在 右侧 面板"
 
-#: src/atbcmder/ui/image_viewer.py:121
-#: src/atbcmder/ui/image_viewer.py:357
+#: src/atbcmder/ui/upgrade_dialog.py:115
+#, fuzzy
+msgid "New version available:"
+msgstr "不可用"
+
+#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:357
 msgid "Next"
 msgstr "下一个"
 
@@ -4550,6 +4490,11 @@ msgstr "下一个Difference"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:118
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:511
 msgid "Next Page"
+msgstr "下一页"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:353
+#, fuzzy
+msgid "Next chapter"
 msgstr "下一页"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:239
@@ -4580,7 +4525,7 @@ msgstr "下一个 选中"
 msgid "NextView"
 msgstr "下一个 视图"
 
-#: src/atbcmder/ui/main_window.py:5204
+#: src/atbcmder/ui/main_window.py:5339
 msgid "No Semantic Command history"
 msgstr "无语义命令历史记录"
 
@@ -4588,11 +4533,11 @@ msgstr "无语义命令历史记录"
 msgid "No Sorting"
 msgstr "不排序"
 
-#: src/atbcmder/ui/main_window.py:4404
+#: src/atbcmder/ui/main_window.py:4539
 msgid "No VFS plugins available"
 msgstr "没有可用的 VFS 插件"
 
-#: src/atbcmder/ui/main_window.py:4013
+#: src/atbcmder/ui/main_window.py:4142
 msgid "No active search dialogs."
 msgstr "没有活跃的搜索对话框。"
 
@@ -4609,7 +4554,7 @@ msgstr "无差异"
 msgid "No differences found"
 msgstr "未发现差异"
 
-#: src/atbcmder/ui/main_window.py:3729
+#: src/atbcmder/ui/main_window.py:3858
 msgid "No directories to calculate"
 msgstr "没有要计算的目录"
 
@@ -4617,11 +4562,11 @@ msgstr "没有要计算的目录"
 msgid "No driver found for scheme: %s"
 msgstr "未找到方案的驱动程序：%s"
 
-#: src/atbcmder/core/vfs_table_model.py:158
+#: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
 msgstr "没有可用的文件系统。"
 
-#: src/atbcmder/ui/main_window.py:5183
+#: src/atbcmder/ui/main_window.py:5318
 msgid "No filter is active"
 msgstr "没有处于活动状态的过滤"
 
@@ -4629,16 +4574,15 @@ msgstr "没有处于活动状态的过滤"
 msgid "No matching split parts found."
 msgstr "未找到匹配的拆分部分。"
 
-#: src/atbcmder/ui/dialogs.py:333
-#: src/atbcmder/ui/dialogs.py:353
+#: src/atbcmder/ui/dialogs.py:333 src/atbcmder/ui/dialogs.py:353
 msgid "No release notes found for version %s."
 msgstr "未找到版本 %s 的发行说明。"
 
-#: src/atbcmder/ui/main_window.py:2737
+#: src/atbcmder/ui/main_window.py:2866
 msgid "No results found."
 msgstr "未找到结果。"
 
-#: src/atbcmder/ui/main_window.py:4063
+#: src/atbcmder/ui/main_window.py:4192
 msgid "No saved tab sets found."
 msgstr "未找到已保存的标签页集。"
 
@@ -4646,24 +4590,28 @@ msgstr "未找到已保存的标签页集。"
 msgid "No sorting"
 msgstr "不 sorting"
 
-#: src/atbcmder/ui/audio_player_dialog.py:106
+#: src/atbcmder/ui/audio_player_dialog.py:111
 msgid "No track selected"
 msgstr "未选择曲目"
+
+#: src/atbcmder/ui/upgrade_dialog.py:108
+#, fuzzy
+msgid "No update information available."
+msgstr "没有可用的文件系统。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "不 过滤"
 
-#: src/atbcmder/ui/archive_dlg.py:275
-#: src/atbcmder/ui/archive_dlg.py:464
+#: src/atbcmder/ui/archive_dlg.py:275 src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
 msgstr "正常 (Deflated)"
 
-#: src/atbcmder/ui/main_window.py:2723
+#: src/atbcmder/ui/main_window.py:2852
 msgid "Not Available"
 msgstr "不可用"
 
-#: src/atbcmder/core/fs_model.py:1086
+#: src/atbcmder/core/fs_model.py:1094
 msgid "Not a directory: %s"
 msgstr "不是目录：%s"
 
@@ -4671,19 +4619,16 @@ msgstr "不是目录：%s"
 msgid "Numlock"
 msgstr "数字锁定"
 
-#: src/atbcmder/ui/dialogs.py:40
-#: src/atbcmder/ui/dialogs.py:56
-#: src/atbcmder/ui/dialogs.py:338
-#: src/atbcmder/ui/dialogs.py:349
+#: src/atbcmder/ui/dialogs.py:40 src/atbcmder/ui/dialogs.py:56
+#: src/atbcmder/ui/dialogs.py:338 src/atbcmder/ui/dialogs.py:349
 msgid "OK"
 msgstr "确定"
 
-#: src/atbcmder/ui/main_window.py:3418
+#: src/atbcmder/ui/main_window.py:3547
 msgid "Occupied Space"
 msgstr "已用空间"
 
-#: src/atbcmder/ui/properties_dlg.py:75
-#: src/atbcmder/ui/properties_dlg.py:224
+#: src/atbcmder/ui/properties_dlg.py:75 src/atbcmder/ui/properties_dlg.py:224
 #: src/atbcmder/ui/quick_view_panel.py:114
 #: src/atbcmder/ui/quick_view_panel.py:267
 msgid "Octal Mode:"
@@ -4693,16 +4638,15 @@ msgstr "八进制模式:"
 msgid "Offset: 0"
 msgstr "偏移量: 0"
 
-#: src/atbcmder/ui/multi_rename.py:38
-#: src/atbcmder/ui/multi_rename.py:321
+#: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "Old Name"
 msgstr "原名"
 
-#: src/atbcmder/ui/main_window.py:1831
+#: src/atbcmder/ui/main_window.py:1960
 msgid "Open"
 msgstr "打开"
 
-#: src/atbcmder/ui/main_window.py:1526
+#: src/atbcmder/ui/main_window.py:1650
 msgid "Open &Folder in a New Tab"
 msgstr "在新标签打开文件夹(&F)"
 
@@ -4714,7 +4658,7 @@ msgstr "打开压缩包"
 msgid "Open Checksum File"
 msgstr "打开校验和文件"
 
-#: src/atbcmder/ui/main_window.py:1655
+#: src/atbcmder/ui/main_window.py:1779
 #: src/atbcmder/core/commands/dummy_i18n.py:233
 msgid "Open Configuration Directory"
 msgstr "打开配置目录"
@@ -4764,7 +4708,7 @@ msgstr "打开选项对话框"
 msgid "Open Path from History"
 msgstr "从历史中打开路径"
 
-#: src/atbcmder/ui/main_window.py:5022
+#: src/atbcmder/ui/main_window.py:5157
 msgid "Open Preferences"
 msgstr "打开首选项"
 
@@ -4782,11 +4726,11 @@ msgstr "打开标签屏障"
 msgid "Open Terminal Window"
 msgstr "打开终端窗口"
 
-#: src/atbcmder/ui/main_window.py:4360
+#: src/atbcmder/ui/main_window.py:4495
 msgid "Open Toolbar File"
 msgstr "打开工具栏文件"
 
-#: src/atbcmder/ui/main_window.py:1836
+#: src/atbcmder/ui/main_window.py:1965
 msgid "Open With"
 msgstr "打开方式"
 
@@ -4837,25 +4781,22 @@ msgid ""
 "ess.\nmacOS requires this permission to be enabled manually."
 msgstr "打开 macOS 系统设置 → 隐私与安全性 → 完全磁盘访问权限。\nmacOS 要求手动启用此权限。"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:294
-#: src/atbcmder/ui/sync_dirs_dlg.py:451
-#: src/atbcmder/ui/split_link_dlg.py:152
-#: src/atbcmder/ui/split_link_dlg.py:344
+#: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
+#: src/atbcmder/ui/split_link_dlg.py:152 src/atbcmder/ui/split_link_dlg.py:344
 msgid "Operation"
 msgstr "操作"
 
-#: src/atbcmder/ui/main_window.py:3217
+#: src/atbcmder/ui/main_window.py:3345
 msgid "Operation Failed"
 msgstr "操作失败"
 
-#: src/atbcmder/core/stream_copy_worker.py:306
-#: src/atbcmder/core/stream_copy_worker.py:307
-#: src/atbcmder/core/stream_copy_worker.py:308
+#: src/atbcmder/core/stream_copy_worker.py:326
+#: src/atbcmder/core/stream_copy_worker.py:327
+#: src/atbcmder/core/stream_copy_worker.py:328
 msgid "Operation cancelled"
 msgstr "操作已取消"
 
-#: src/atbcmder/ui/archive_dlg.py:433
-#: src/atbcmder/ui/split_link_dlg.py:327
+#: src/atbcmder/ui/archive_dlg.py:433 src/atbcmder/ui/split_link_dlg.py:327
 msgid "Operation failed."
 msgstr "操作失败。"
 
@@ -4863,8 +4804,7 @@ msgstr "操作失败。"
 msgid "Operation status"
 msgstr "操作状态"
 
-#: src/atbcmder/ui/archive_dlg.py:439
-#: src/atbcmder/ui/split_link_dlg.py:336
+#: src/atbcmder/ui/archive_dlg.py:439 src/atbcmder/ui/split_link_dlg.py:336
 msgid "Operation stopped by user."
 msgstr "用户停止了操作。"
 
@@ -4892,16 +4832,14 @@ msgstr "操作 配置"
 msgid "OperationsPanel"
 msgstr "操作 面板"
 
-#: src/atbcmder/ui/archive_dlg.py:251
-#: src/atbcmder/ui/archive_dlg.py:285
+#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
 #: src/atbcmder/ui/archive_dlg.py:474
 msgid "Optional (ZIP only)"
 msgstr "可选 (仅 ZIP)"
 
-#: src/atbcmder/ui/copy_dialog.py:99
-#: src/atbcmder/ui/copy_dialog.py:134
-#: src/atbcmder/ui/copy_dialog.py:371
-#: src/atbcmder/ui/copy_dialog.py:375
+#: src/atbcmder/ui/main_window.py:681 src/atbcmder/ui/main_window.py:1001
+#: src/atbcmder/ui/copy_dialog.py:99 src/atbcmder/ui/copy_dialog.py:134
+#: src/atbcmder/ui/copy_dialog.py:371 src/atbcmder/ui/copy_dialog.py:375
 #: src/atbcmder/ui/options/page_quicksearch.py:96
 msgid "Options"
 msgstr "选项"
@@ -4954,36 +4892,30 @@ msgstr "选项 视图"
 msgid "Other options"
 msgstr "其他选项"
 
-#: src/atbcmder/ui/main_window.py:1848
+#: src/atbcmder/ui/main_window.py:1977
 msgid "Other..."
 msgstr "其他..."
 
-#: src/atbcmder/ui/properties_dlg.py:106
-#: src/atbcmder/ui/properties_dlg.py:227
+#: src/atbcmder/ui/properties_dlg.py:106 src/atbcmder/ui/properties_dlg.py:227
 #: src/atbcmder/ui/quick_view_panel.py:145
 #: src/atbcmder/ui/quick_view_panel.py:270
 msgid "Others"
 msgstr "其他"
 
-#: src/atbcmder/ui/split_link_dlg.py:181
-#: src/atbcmder/ui/split_link_dlg.py:349
+#: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
 msgstr "输出目的地:"
 
-#: src/atbcmder/ui/archive_dlg.py:398
-#: src/atbcmder/ui/copy_dialog.py:142
-#: src/atbcmder/ui/copy_dialog.py:150
-#: src/atbcmder/ui/dialogs.py:248
-#: src/atbcmder/ui/dialogs.py:300
-#: src/atbcmder/ui/options/page_operations.py:39
+#: src/atbcmder/ui/archive_dlg.py:398 src/atbcmder/ui/copy_dialog.py:142
+#: src/atbcmder/ui/copy_dialog.py:150 src/atbcmder/ui/dialogs.py:248
+#: src/atbcmder/ui/dialogs.py:300 src/atbcmder/ui/options/page_operations.py:39
 #: src/atbcmder/ui/options/page_operations.py:47
 #: src/atbcmder/ui/options/page_operations.py:133
 #: src/atbcmder/ui/options/page_operations.py:139
 msgid "Overwrite"
 msgstr "覆盖"
 
-#: src/atbcmder/ui/archive_dlg.py:400
-#: src/atbcmder/ui/dialogs.py:249
+#: src/atbcmder/ui/archive_dlg.py:400 src/atbcmder/ui/dialogs.py:249
 #: src/atbcmder/ui/dialogs.py:301
 msgid "Overwrite All"
 msgstr "全部覆盖"
@@ -4998,11 +4930,9 @@ msgstr "覆盖较旧的"
 msgid "Overwrite on extract by default"
 msgstr "默认解压时覆盖"
 
-#: src/atbcmder/ui/properties_dlg.py:84
-#: src/atbcmder/ui/properties_dlg.py:225
+#: src/atbcmder/ui/properties_dlg.py:84 src/atbcmder/ui/properties_dlg.py:225
 #: src/atbcmder/ui/quick_view_panel.py:125
-#: src/atbcmder/ui/quick_view_panel.py:268
-#: src/atbcmder/core/fs_model.py:74
+#: src/atbcmder/ui/quick_view_panel.py:268 src/atbcmder/core/fs_model.py:74
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Owner"
 msgstr "所有者"
@@ -5011,8 +4941,7 @@ msgstr "所有者"
 msgid "PDF"
 msgstr "PDF"
 
-#: src/atbcmder/ui/archive_dlg.py:213
-#: src/atbcmder/ui/archive_dlg.py:446
+#: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
 msgstr "压缩文件"
 
@@ -5024,7 +4953,7 @@ msgstr "打包文件到压缩包"
 msgid "Pack files into archive"
 msgstr "打包 文件 into 压缩包"
 
-#: src/atbcmder/ui/main_window.py:1853
+#: src/atbcmder/ui/main_window.py:1982
 msgid "Pack here..."
 msgstr "压缩此处..."
 
@@ -5050,15 +4979,13 @@ msgid "Parameters:"
 msgstr "参数："
 
 #: src/atbcmder/ui/connection_manager_dialog.py:139
-#: src/atbcmder/ui/archive_dlg.py:252
-#: src/atbcmder/ui/archive_dlg.py:286
+#: src/atbcmder/ui/archive_dlg.py:252 src/atbcmder/ui/archive_dlg.py:286
 #: src/atbcmder/ui/archive_dlg.py:472
 #: src/atbcmder/ui/network_connection_dialog.py:87
 msgid "Password:"
 msgstr "密码："
 
-#: src/atbcmder/ui/main_window.py:1896
-#: src/atbcmder/ui/main_window.py:1947
+#: src/atbcmder/ui/main_window.py:2025 src/atbcmder/ui/main_window.py:2076
 msgid "Paste"
 msgstr "粘贴"
 
@@ -5070,8 +4997,7 @@ msgstr "粘贴从剪贴板"
 msgid "Paste from Clipboard"
 msgstr "从剪贴板粘贴"
 
-#: src/atbcmder/core/fs_model.py:75
-#: src/atbcmder/ui/options/page_plugins.py:90
+#: src/atbcmder/core/fs_model.py:75 src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Path"
 msgstr "路径"
@@ -5085,8 +5011,7 @@ msgstr "相对路径于:"
 msgid "Path:"
 msgstr "路径:"
 
-#: src/atbcmder/ui/dialogs.py:97
-#: src/atbcmder/ui/dialogs.py:124
+#: src/atbcmder/ui/dialogs.py:97 src/atbcmder/ui/dialogs.py:124
 #: src/atbcmder/ui/dialogs.py:202
 #: src/atbcmder/ui/universal_viewer/media_panel.py:269
 #: src/atbcmder/ui/universal_viewer/media_panel.py:326
@@ -5115,8 +5040,7 @@ msgstr "未授予访问权限。"
 msgid "Permissions"
 msgstr "权限"
 
-#: src/atbcmder/ui/properties_dlg.py:67
-#: src/atbcmder/ui/properties_dlg.py:223
+#: src/atbcmder/ui/properties_dlg.py:67 src/atbcmder/ui/properties_dlg.py:223
 #: src/atbcmder/ui/quick_view_panel.py:112
 #: src/atbcmder/ui/quick_view_panel.py:266
 msgid "Permissions (UNIX)"
@@ -5132,7 +5056,7 @@ msgstr "播放"
 msgid "Play Wave File"
 msgstr "播放波形文件"
 
-#: src/atbcmder/ui/main_window.py:4750
+#: src/atbcmder/ui/main_window.py:4885
 msgid "Please select files to rename first."
 msgstr "请先选择要重命名的文件。"
 
@@ -5158,7 +5082,7 @@ msgstr "端口:"
 msgid "Preferences"
 msgstr "偏好设置"
 
-#: src/atbcmder/ui/main_window.py:1667
+#: src/atbcmder/ui/main_window.py:1791
 msgid "Preferences..."
 msgstr "偏好设置..."
 
@@ -5166,8 +5090,7 @@ msgstr "偏好设置..."
 msgid "Presentations"
 msgstr "演示文稿"
 
-#: src/atbcmder/ui/image_viewer.py:117
-#: src/atbcmder/ui/image_viewer.py:356
+#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:356
 msgid "Prev"
 msgstr "上一个"
 
@@ -5183,8 +5106,7 @@ msgstr "上一个 视图"
 msgid "Preview"
 msgstr "预览"
 
-#: src/atbcmder/ui/archive_dlg.py:246
-#: src/atbcmder/ui/archive_dlg.py:454
+#: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
 msgstr "预览内容:"
 
@@ -5195,6 +5117,11 @@ msgstr "上一个Difference"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:105
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:509
 msgid "Previous Page"
+msgstr "上一页"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:349
+#, fuzzy
+msgid "Previous chapter"
 msgstr "上一页"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:240
@@ -5229,8 +5156,7 @@ msgstr "打印机"
 msgid "Priority"
 msgstr "优先级"
 
-#: src/atbcmder/ui/archive_dlg.py:419
-#: src/atbcmder/ui/dialogs.py:136
+#: src/atbcmder/ui/archive_dlg.py:419 src/atbcmder/ui/dialogs.py:136
 #: src/atbcmder/ui/dialogs.py:154
 msgid "Processing: %s"
 msgstr "正在处理: %s"
@@ -5245,15 +5171,13 @@ msgstr "程序路径:"
 msgid "Programs"
 msgstr "程序"
 
-#: src/atbcmder/ui/main_window.py:1903
-#: src/atbcmder/ui/main_window.py:1968
+#: src/atbcmder/ui/main_window.py:2032 src/atbcmder/ui/main_window.py:2097
 #: src/atbcmder/ui/options/page_toolbar.py:227
 #: src/atbcmder/core/commands/dummy_i18n.py:260
 msgid "Properties"
 msgstr "属性"
 
-#: src/atbcmder/ui/properties_dlg.py:28
-#: src/atbcmder/ui/properties_dlg.py:217
+#: src/atbcmder/ui/properties_dlg.py:28 src/atbcmder/ui/properties_dlg.py:217
 msgid "Properties - %s"
 msgstr "属性 - %s"
 
@@ -5274,8 +5198,7 @@ msgstr "提供商:"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "此环境中不可用 PySide6.QtPdf。"
 
-#: src/atbcmder/ui/queue_viewer.py:77
-#: src/atbcmder/ui/queue_viewer.py:120
+#: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "队列 #%d"
 
@@ -5364,16 +5287,13 @@ msgstr "QuickSearch checkAll"
 msgid "QuickSearch uncheckAll"
 msgstr "QuickSearch uncheckAll"
 
-#: src/atbcmder/ui/main_window.py:1475
+#: src/atbcmder/ui/main_window.py:1599
 msgid "Re&verse Order"
 msgstr "反向排序(&V)"
 
-#: src/atbcmder/ui/properties_dlg.py:86
-#: src/atbcmder/ui/properties_dlg.py:97
-#: src/atbcmder/ui/properties_dlg.py:108
-#: src/atbcmder/ui/properties_dlg.py:228
-#: src/atbcmder/ui/properties_dlg.py:231
-#: src/atbcmder/ui/properties_dlg.py:234
+#: src/atbcmder/ui/properties_dlg.py:86 src/atbcmder/ui/properties_dlg.py:97
+#: src/atbcmder/ui/properties_dlg.py:108 src/atbcmder/ui/properties_dlg.py:228
+#: src/atbcmder/ui/properties_dlg.py:231 src/atbcmder/ui/properties_dlg.py:234
 #: src/atbcmder/ui/quick_view_panel.py:127
 #: src/atbcmder/ui/quick_view_panel.py:137
 #: src/atbcmder/ui/quick_view_panel.py:147
@@ -5383,7 +5303,7 @@ msgstr "反向排序(&V)"
 msgid "Read"
 msgstr "可读取"
 
-#: src/atbcmder/ui/main_window.py:4392
+#: src/atbcmder/ui/main_window.py:4527
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
 msgstr "只读归档虚拟文件系统 (VFS)"
@@ -5392,22 +5312,16 @@ msgstr "只读归档虚拟文件系统 (VFS)"
 msgid "Ready"
 msgstr "就绪"
 
-#: src/atbcmder/ui/checksum_dlg.py:102
-#: src/atbcmder/ui/checksum_dlg.py:259
-#: src/atbcmder/ui/archive_dlg.py:294
-#: src/atbcmder/ui/archive_dlg.py:475
-#: src/atbcmder/ui/search_dlg.py:210
-#: src/atbcmder/ui/search_dlg.py:334
-#: src/atbcmder/ui/sync_dirs_dlg.py:302
-#: src/atbcmder/ui/sync_dirs_dlg.py:423
-#: src/atbcmder/ui/sync_dirs_dlg.py:453
-#: src/atbcmder/ui/split_link_dlg.py:217
+#: src/atbcmder/ui/checksum_dlg.py:102 src/atbcmder/ui/checksum_dlg.py:259
+#: src/atbcmder/ui/archive_dlg.py:294 src/atbcmder/ui/archive_dlg.py:475
+#: src/atbcmder/ui/search_dlg.py:210 src/atbcmder/ui/search_dlg.py:334
+#: src/atbcmder/ui/sync_dirs_dlg.py:302 src/atbcmder/ui/sync_dirs_dlg.py:423
+#: src/atbcmder/ui/sync_dirs_dlg.py:453 src/atbcmder/ui/split_link_dlg.py:217
 #: src/atbcmder/ui/split_link_dlg.py:367
 msgid "Ready."
 msgstr "就绪。"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:294
-#: src/atbcmder/ui/sync_dirs_dlg.py:451
+#: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
 msgid "Reason"
 msgstr "原因"
 
@@ -5415,7 +5329,7 @@ msgstr "原因"
 msgid "Redo Last Action"
 msgstr "重做上一步"
 
-#: src/atbcmder/ui/main_window.py:1918
+#: src/atbcmder/ui/main_window.py:2047
 msgid "Refresh"
 msgstr "Refresh"
 
@@ -5459,16 +5373,19 @@ msgstr "刷新 不 清除"
 msgid "Relative"
 msgstr "相对"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:294
-#: src/atbcmder/ui/sync_dirs_dlg.py:451
+#: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
 msgid "Relative Path"
 msgstr "相对路径"
+
+#: src/atbcmder/ui/main_window.py:1810
+msgid "Release &Notes"
+msgstr "发布&注释"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:71
 msgid "Reload"
 msgstr "Reload"
 
-#: src/atbcmder/ui/main_window.py:1596
+#: src/atbcmder/ui/main_window.py:1720
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "重新加载上次加载的收藏夹标签"
 
@@ -5498,16 +5415,14 @@ msgstr "移除无关的热列表条目"
 msgid "Remove irrelevant dir hotlist"
 msgstr "Remove irrelevant 目录 常用目录列表"
 
-#: src/atbcmder/ui/main_window.py:1108
-#: src/atbcmder/ui/main_window.py:1874
-#: src/atbcmder/ui/dialogs.py:252
-#: src/atbcmder/ui/dialogs.py:304
+#: src/atbcmder/ui/main_window.py:1232 src/atbcmder/ui/main_window.py:2003
+#: src/atbcmder/ui/dialogs.py:252 src/atbcmder/ui/dialogs.py:304
 #: src/atbcmder/ui/options/page_favorite_tabs.py:54
 #: src/atbcmder/ui/options/page_favorite_tabs.py:104
 msgid "Rename"
 msgstr "重命名"
 
-#: src/atbcmder/ui/main_window.py:3271
+#: src/atbcmder/ui/main_window.py:3399
 msgid "Rename '%s' to:"
 msgstr "重命名 '%s' 为:"
 
@@ -5515,7 +5430,7 @@ msgstr "重命名 '%s' 为:"
 msgid "Rename Errors"
 msgstr "重命名错误"
 
-#: src/atbcmder/ui/main_window.py:3270
+#: src/atbcmder/ui/main_window.py:3398
 #: src/atbcmder/ui/options/page_hotkeys.py:362
 msgid "Rename File"
 msgstr "重命名文件"
@@ -5524,13 +5439,11 @@ msgstr "重命名文件"
 msgid "Rename File In-Place"
 msgstr "原地重命名文件"
 
-#: src/atbcmder/ui/main_window.py:2525
-#: src/atbcmder/ui/file_panel.py:1323
+#: src/atbcmder/ui/main_window.py:2654 src/atbcmder/ui/file_panel.py:1349
 msgid "Rename Tab"
 msgstr "重命名标签"
 
-#: src/atbcmder/ui/multi_rename.py:43
-#: src/atbcmder/ui/multi_rename.py:323
+#: src/atbcmder/ui/multi_rename.py:43 src/atbcmder/ui/multi_rename.py:323
 msgid "Rename Templates"
 msgstr "重命名模板"
 
@@ -5556,7 +5469,7 @@ msgstr "打包时重复密码"
 msgid "Replace with:"
 msgstr "替换为:"
 
-#: src/atbcmder/ui/main_window.py:1591
+#: src/atbcmder/ui/main_window.py:1715
 msgid "Resave on the last Favorite Tabs loaded"
 msgstr "重新保存上次载入的收藏夹标签"
 
@@ -5593,7 +5506,7 @@ msgstr "恢复默认界面字体"
 msgid "Restore Previous Selection"
 msgstr "恢复之前的选择"
 
-#: src/atbcmder/ui/main_window.py:1249
+#: src/atbcmder/ui/main_window.py:1373
 msgid "Restore Selection"
 msgstr "恢复选择"
 
@@ -5621,8 +5534,7 @@ msgstr "恢复 选择"
 msgid "RestoreTabs"
 msgstr "恢复 标签页"
 
-#: src/atbcmder/ui/dialogs.py:126
-#: src/atbcmder/ui/dialogs.py:207
+#: src/atbcmder/ui/dialogs.py:126 src/atbcmder/ui/dialogs.py:207
 msgid "Resume"
 msgstr "恢复"
 
@@ -5634,7 +5546,7 @@ msgstr "正在恢复... 请稍候。"
 msgid "Reuse existing tab when possible"
 msgstr "尽可能重复使用现有标签"
 
-#: src/atbcmder/ui/main_window.py:1910
+#: src/atbcmder/ui/main_window.py:2039
 msgid "Reveal in Finder"
 msgstr "在 Finder 中打开"
 
@@ -5654,8 +5566,7 @@ msgstr "反向排序"
 msgid "ReverseOrder"
 msgstr "反向 顺序"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:265
-#: src/atbcmder/ui/sync_dirs_dlg.py:444
+#: src/atbcmder/ui/sync_dirs_dlg.py:265 src/atbcmder/ui/sync_dirs_dlg.py:444
 msgid "Right Directory: <b>%s</b>"
 msgstr "右侧目录: <b>%s</b>"
 
@@ -5679,7 +5590,7 @@ msgstr "右侧缺失"
 msgid "Root Directory Access Granted"
 msgstr "已授予根目录访问权限"
 
-#: src/atbcmder/ui/main_window.py:1333
+#: src/atbcmder/ui/main_window.py:1457
 msgid "Run &Terminal"
 msgstr "运行终端(&T)"
 
@@ -5709,7 +5620,7 @@ msgstr "运行时 属性"
 msgid "SHA256:"
 msgstr "SHA256："
 
-#: src/atbcmder/ui/main_window.py:4394
+#: src/atbcmder/ui/main_window.py:4529
 msgid "SMB VFS"
 msgstr "SMB 虚拟文件系统 (VFS)"
 
@@ -5725,8 +5636,7 @@ msgid ""
 "areName)"
 msgstr "SMB 连接需要路径中的共享名（例如 smb://host/ShareName）"
 
-#: src/atbcmder/ui/editor.py:31
-#: src/atbcmder/ui/editor.py:146
+#: src/atbcmder/ui/editor.py:31 src/atbcmder/ui/editor.py:146
 msgid "Save"
 msgstr "保存"
 
@@ -5754,7 +5664,7 @@ msgstr "保存连接"
 msgid "Save Current Selection"
 msgstr "保存当前选择"
 
-#: src/atbcmder/ui/main_window.py:4039
+#: src/atbcmder/ui/main_window.py:4168
 msgid "Save Favorite Tabs"
 msgstr "收藏当前标签组"
 
@@ -5762,11 +5672,11 @@ msgstr "收藏当前标签组"
 msgid "Save File Position"
 msgstr "保存文件位置"
 
-#: src/atbcmder/ui/main_window.py:1631
+#: src/atbcmder/ui/main_window.py:1755
 msgid "Save Position"
 msgstr "保存位置"
 
-#: src/atbcmder/ui/main_window.py:1244
+#: src/atbcmder/ui/main_window.py:1368
 msgid "Save Selection"
 msgstr "保存选择"
 
@@ -5774,16 +5684,16 @@ msgstr "保存选择"
 msgid "Save Selection State"
 msgstr "保存选择状态"
 
-#: src/atbcmder/ui/main_window.py:3468
+#: src/atbcmder/ui/main_window.py:3597
 #: src/atbcmder/ui/options/page_hotkeys.py:379
 msgid "Save Selection to File"
 msgstr "保存选择到文件"
 
-#: src/atbcmder/ui/main_window.py:1254
+#: src/atbcmder/ui/main_window.py:1378
 msgid "Save Selection to File..."
 msgstr "保存选择到文件..."
 
-#: src/atbcmder/ui/main_window.py:1638
+#: src/atbcmder/ui/main_window.py:1762
 msgid "Save Settings"
 msgstr "保存设置"
 
@@ -5791,30 +5701,28 @@ msgstr "保存设置"
 msgid "Save Tab"
 msgstr "保存标签页"
 
-#: src/atbcmder/ui/main_window.py:4348
+#: src/atbcmder/ui/main_window.py:4483
 msgid "Save Tabs"
 msgstr "保存标签组"
 
-#: src/atbcmder/ui/file_panel.py:1342
+#: src/atbcmder/ui/file_panel.py:1368
 msgid "Save Tabs to File"
 msgstr "将标签页保存到文件"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:319
+#: src/atbcmder/ui/connection_manager_dialog.py:322
 msgid "Save and connect to this server"
 msgstr "保存并连接到此服务器"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:313
+#: src/atbcmder/ui/connection_manager_dialog.py:316
 msgid "Save changes to this connection"
 msgstr "保存对此连接的更改"
 
-#: src/atbcmder/ui/main_window.py:1568
-#: src/atbcmder/ui/main_window.py:1586
-#: src/atbcmder/ui/file_panel.py:1353
+#: src/atbcmder/ui/main_window.py:1692 src/atbcmder/ui/main_window.py:1710
+#: src/atbcmder/ui/file_panel.py:1379
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "将当前标签保存到新的收藏夹标签"
 
-#: src/atbcmder/ui/main_window.py:1632
-#: src/atbcmder/ui/main_window.py:1633
+#: src/atbcmder/ui/main_window.py:1756 src/atbcmder/ui/main_window.py:1757
 msgid "Save current window position, size and splitter proportions"
 msgstr "保存当前窗口位置、大小以及面板分割比例"
 
@@ -5822,13 +5730,11 @@ msgstr "保存当前窗口位置、大小以及面板分割比例"
 msgid "Save tab"
 msgstr "保存 标签页"
 
-#: src/atbcmder/ui/copy_dialog.py:219
-#: src/atbcmder/ui/copy_dialog.py:380
+#: src/atbcmder/ui/copy_dialog.py:219 src/atbcmder/ui/copy_dialog.py:380
 msgid "Save these options as default"
 msgstr "将这些选项保存为默认"
 
-#: src/atbcmder/ui/checksum_dlg.py:114
-#: src/atbcmder/ui/checksum_dlg.py:264
+#: src/atbcmder/ui/checksum_dlg.py:114 src/atbcmder/ui/checksum_dlg.py:264
 msgid "Save to File"
 msgstr "保存到文件"
 
@@ -5852,16 +5758,16 @@ msgstr "保存 选择 到 文件"
 msgid "SaveTabs"
 msgstr "保存 标签页"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:475
+#: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
 msgid "Saved"
 msgstr "已保存"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:261
+#: src/atbcmder/ui/connection_manager_dialog.py:263
 msgid "Saved Connections"
 msgstr "已保存的连接"
 
-#: src/atbcmder/core/fs_model.py:1672
+#: src/atbcmder/core/fs_model.py:1680
 msgid "Scanning... %d dirs, %d files"
 msgstr "正在扫描... %d 个目录, %d 个文件"
 
@@ -5877,13 +5783,12 @@ msgstr "脚本管理器"
 msgid "Script manager"
 msgstr "脚本 manager"
 
-#: src/atbcmder/ui/viewer.py:117
-#: src/atbcmder/ui/editor.py:116
+#: src/atbcmder/ui/viewer.py:117 src/atbcmder/ui/editor.py:116
 #: src/atbcmder/ui/options/page_hotkeys.py:74
 msgid "Search"
 msgstr "搜索"
 
-#: src/atbcmder/ui/main_window.py:4559
+#: src/atbcmder/ui/main_window.py:4694
 msgid "Search Configuration"
 msgstr "搜索配置"
 
@@ -5891,7 +5796,7 @@ msgstr "搜索配置"
 msgid "Search case"
 msgstr "搜索大小写"
 
-#: src/atbcmder/ui/main_window.py:4559
+#: src/atbcmder/ui/main_window.py:4694
 msgid "Search configuration is available via the search dialog options."
 msgstr "可以通过搜索对话框的选项来进行搜索配置。"
 
@@ -5907,8 +5812,7 @@ msgstr "搜索文件"
 msgid "Search for files"
 msgstr "搜索 对于 文件"
 
-#: src/atbcmder/ui/search_dlg.py:167
-#: src/atbcmder/ui/search_dlg.py:329
+#: src/atbcmder/ui/search_dlg.py:167 src/atbcmder/ui/search_dlg.py:329
 msgid "Search for text:"
 msgstr "搜索文本:"
 
@@ -5928,8 +5832,7 @@ msgstr "在下一项中搜索"
 msgid "Search in Previous Item"
 msgstr "在上一项中搜索"
 
-#: src/atbcmder/ui/search_dlg.py:146
-#: src/atbcmder/ui/search_dlg.py:324
+#: src/atbcmder/ui/search_dlg.py:146 src/atbcmder/ui/search_dlg.py:324
 msgid "Search in directory:"
 msgstr "在目录中搜索:"
 
@@ -5951,10 +5854,8 @@ msgstr "搜索已停止。找到 %d 个 %s。"
 msgid "Search..."
 msgstr "搜索..."
 
-#: src/atbcmder/ui/viewer.py:46
-#: src/atbcmder/ui/viewer.py:76
-#: src/atbcmder/ui/editor.py:41
-#: src/atbcmder/ui/editor.py:149
+#: src/atbcmder/ui/viewer.py:46 src/atbcmder/ui/viewer.py:76
+#: src/atbcmder/ui/editor.py:41 src/atbcmder/ui/editor.py:149
 #: src/atbcmder/ui/options/page_toolbar.py:46
 msgid "Search:"
 msgstr "搜索:"
@@ -5967,9 +5868,14 @@ msgstr "搜索 在 下一个"
 msgid "SearchInPrev"
 msgstr "搜索 在 上一个"
 
-#: src/atbcmder/ui/main_window.py:5156
+#: src/atbcmder/ui/main_window.py:5291
 msgid "Searching with Spotlight..."
 msgstr "正在使用 Spotlight 搜索..."
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:370
+#, fuzzy
+msgid "Search…"
+msgstr "搜索"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:593
 msgid "Secondary Shortcut"
@@ -5983,7 +5889,7 @@ msgstr "次快捷键:"
 msgid "Secure Delete (Wipe) Files"
 msgstr "安全删除(擦除)文件"
 
-#: src/atbcmder/ui/main_window.py:1187
+#: src/atbcmder/ui/main_window.py:1311
 msgid "Secure Delete (Wipe)..."
 msgstr "安全删除 (擦除)..."
 
@@ -5991,7 +5897,7 @@ msgstr "安全删除 (擦除)..."
 msgid "Securely delete (wipe)"
 msgstr "安全 删除 (擦除)"
 
-#: src/atbcmder/ui/main_window.py:1202
+#: src/atbcmder/ui/main_window.py:1326
 msgid "Select All"
 msgstr "全选"
 
@@ -6011,15 +5917,15 @@ msgstr "选择当前扩展名的所有文件"
 msgid "Select All with Current Name"
 msgstr "选择当前名称的所有文件"
 
-#: src/atbcmder/ui/main_window.py:1288
+#: src/atbcmder/ui/main_window.py:1412
 msgid "Select All with Same &Name"
 msgstr "选择所有同名文件(&N)"
 
-#: src/atbcmder/ui/main_window.py:1293
+#: src/atbcmder/ui/main_window.py:1417
 msgid "Select All with Same Name and E&xtension"
 msgstr "选择所有同名且同扩展名文件(&X)"
 
-#: src/atbcmder/ui/main_window.py:1783
+#: src/atbcmder/ui/main_window.py:1912
 msgid "Select Application"
 msgstr "选择应用程序"
 
@@ -6043,12 +5949,12 @@ msgstr "选择目录"
 msgid "Select Everything"
 msgstr "选择所有内容"
 
-#: src/atbcmder/ui/main_window.py:4827
+#: src/atbcmder/ui/main_window.py:4962
 #: src/atbcmder/ui/options/page_hotkeys.py:270
 msgid "Select Group"
 msgstr "选择组"
 
-#: src/atbcmder/ui/main_window.py:1219
+#: src/atbcmder/ui/main_window.py:1343
 msgid "Select Group (Wildcard)..."
 msgstr "选择组 (通配符)..."
 
@@ -6065,7 +5971,7 @@ msgstr "选择图标"
 msgid "Select Input File"
 msgstr "选择输入文件"
 
-#: src/atbcmder/ui/main_window.py:1231
+#: src/atbcmder/ui/main_window.py:1355
 msgid "Select Matching Extension"
 msgstr "选择同扩展名文件"
 
@@ -6128,7 +6034,7 @@ msgstr "选择 or 取消选择 文件"
 msgid "Select program"
 msgstr "选择程序"
 
-#: src/atbcmder/ui/main_window.py:4067
+#: src/atbcmder/ui/main_window.py:4196
 msgid "Select tab set:"
 msgstr "选择标签组："
 
@@ -6136,11 +6042,11 @@ msgstr "选择标签组："
 msgid "SelectSave"
 msgstr "选择 保存"
 
-#: src/atbcmder/ui/main_window.py:5357
+#: src/atbcmder/ui/main_window.py:5492
 msgid "Selected"
 msgstr "已选择"
 
-#: src/atbcmder/ui/main_window.py:5227
+#: src/atbcmder/ui/main_window.py:5362
 msgid "Selected %d visible items"
 msgstr "已选择 %d 个可见项目"
 
@@ -6148,11 +6054,11 @@ msgstr "已选择 %d 个可见项目"
 msgid "Selected items"
 msgstr "选定的项目"
 
-#: src/atbcmder/ui/main_window.py:5230
+#: src/atbcmder/ui/main_window.py:5365
 msgid "Selection cleared"
 msgstr "已清除选择"
 
-#: src/atbcmder/ui/main_window.py:5236
+#: src/atbcmder/ui/main_window.py:5371
 msgid "Selection inverted"
 msgstr "已反转选择"
 
@@ -6160,11 +6066,11 @@ msgstr "已反转选择"
 msgid "Semantic Command Help"
 msgstr "语义命令帮助"
 
-#: src/atbcmder/ui/main_window.py:5209
+#: src/atbcmder/ui/main_window.py:5344
 msgid "Semantic Command History"
 msgstr "语义命令历史记录"
 
-#: src/atbcmder/ui/main_window.py:4977
+#: src/atbcmder/ui/main_window.py:5112
 #: src/atbcmder/ui/options/page_semantic_filter.py:185
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_hotkeys.py:389
@@ -6172,24 +6078,23 @@ msgstr "语义命令历史记录"
 msgid "Semantic Filter"
 msgstr "Semantic 过滤"
 
-#: src/atbcmder/ui/main_window.py:5322
+#: src/atbcmder/ui/main_window.py:5457
 msgid "Semantic Filter cancelled after navigation"
 msgstr "导航后已取消语义过滤"
 
-#: src/atbcmder/ui/main_window.py:5101
+#: src/atbcmder/ui/main_window.py:5236
 msgid "Semantic Filter closed"
 msgstr "语义过滤已关闭"
 
-#: src/atbcmder/ui/main_window.py:4966
+#: src/atbcmder/ui/main_window.py:5101
 msgid "Semantic Filter is disabled in Preferences"
 msgstr "语义过滤在首选项中已禁用"
 
-#: src/atbcmder/ui/main_window.py:5114
+#: src/atbcmder/ui/main_window.py:5249
 msgid "Semantic Filter only supports local macOS folders"
 msgstr "语义过滤仅支持本地 macOS 文件夹"
 
-#: src/atbcmder/ui/main_window.py:5274
-#: src/atbcmder/ui/main_window.py:5385
+#: src/atbcmder/ui/main_window.py:5409 src/atbcmder/ui/main_window.py:5520
 msgid "Semantic: %s"
 msgstr "语义: %s"
 
@@ -6277,7 +6182,7 @@ msgstr "设置目标目录等于源目录"
 msgid "Set UI Font"
 msgstr "设置界面字体"
 
-#: src/atbcmder/ui/main_window.py:5019
+#: src/atbcmder/ui/main_window.py:5154
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr "在首选项中设置 API 密钥、模型和 API 基础 URL。"
 
@@ -6341,12 +6246,11 @@ msgstr "设置 路径 从 面板"
 msgid "SetRelativePath"
 msgstr "设置 Relative 路径"
 
-#: src/atbcmder/ui/checksum_dlg.py:80
-#: src/atbcmder/ui/checksum_dlg.py:257
+#: src/atbcmder/ui/checksum_dlg.py:80 src/atbcmder/ui/checksum_dlg.py:257
 msgid "Settings"
 msgstr "设置"
 
-#: src/atbcmder/ui/main_window.py:4583
+#: src/atbcmder/ui/main_window.py:4718
 msgid "Settings saved"
 msgstr "设置已保存"
 
@@ -6362,7 +6266,7 @@ msgstr "需要共享名称"
 msgid "Shell Execute"
 msgstr "Shell执行"
 
-#: src/atbcmder/ui/main_window.py:1350
+#: src/atbcmder/ui/main_window.py:1474
 msgid "Sho&w Occupied Space"
 msgstr "显示文件夹占用空间(&W)"
 
@@ -6374,11 +6278,11 @@ msgstr "快捷键冲突"
 msgid "ShortcutBar"
 msgstr "Shortcut Bar"
 
-#: src/atbcmder/ui/main_window.py:1132
+#: src/atbcmder/ui/main_window.py:1256
 msgid "Show &File Properties"
 msgstr "显示文件属性(&F)"
 
-#: src/atbcmder/ui/main_window.py:1423
+#: src/atbcmder/ui/main_window.py:1547
 msgid "Show &Hidden/System Files"
 msgstr "显示隐藏/系统文件(&H)"
 
@@ -6487,7 +6391,7 @@ msgstr "显示文件属性"
 msgid "Show Filename List"
 msgstr "显示文件名列表"
 
-#: src/atbcmder/ui/tree_view.py:24
+#: src/atbcmder/ui/tree_view.py:47
 msgid "Show Files"
 msgstr "显示文件"
 
@@ -6507,8 +6411,7 @@ msgstr "显示Graphics"
 msgid "Show Horizontal Tabs"
 msgstr "显示水平标签"
 
-#: src/atbcmder/ui/main_window.py:558
-#: src/atbcmder/ui/main_window.py:877
+#: src/atbcmder/ui/main_window.py:676 src/atbcmder/ui/main_window.py:1000
 msgid "Show Main Window"
 msgstr "打开主界面"
 
@@ -6690,11 +6593,11 @@ msgstr "显示 标签页 选项"
 msgid "Show transparency"
 msgstr "显示透明度"
 
-#: src/atbcmder/ui/main_window.py:1429
+#: src/atbcmder/ui/main_window.py:1553
 msgid "Show/Hide &Toolbar"
 msgstr "显示/隐藏工具栏(&T)"
 
-#: src/atbcmder/ui/main_window.py:1435
+#: src/atbcmder/ui/main_window.py:1559
 msgid "Show/Hide Semantic Command"
 msgstr "显示/隐藏语义命令"
 
@@ -6799,30 +6702,25 @@ msgstr "显示 垂直 标签页"
 msgid "Single Page"
 msgstr "单页"
 
-#: src/atbcmder/ui/main_window.py:1933
-#: src/atbcmder/core/fs_model.py:71
-#: src/atbcmder/core/vfs_table_model.py:229
+#: src/atbcmder/ui/main_window.py:2062 src/atbcmder/core/fs_model.py:71
+#: src/atbcmder/core/tree_model.py:137 src/atbcmder/core/vfs_table_model.py:234
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Size"
 msgstr "大小"
 
-#: src/atbcmder/ui/main_window.py:5287
+#: src/atbcmder/ui/main_window.py:5422
 msgid "Size range: %d to %d bytes"
 msgstr "大小范围: %d 到 %d 字节"
 
-#: src/atbcmder/ui/properties_dlg.py:57
-#: src/atbcmder/ui/properties_dlg.py:220
+#: src/atbcmder/ui/properties_dlg.py:57 src/atbcmder/ui/properties_dlg.py:220
 #: src/atbcmder/ui/quick_view_panel.py:96
 #: src/atbcmder/ui/quick_view_panel.py:263
 msgid "Size:"
 msgstr "大小："
 
-#: src/atbcmder/ui/archive_dlg.py:399
-#: src/atbcmder/ui/copy_dialog.py:142
-#: src/atbcmder/ui/copy_dialog.py:150
-#: src/atbcmder/ui/copy_dialog.py:156
-#: src/atbcmder/ui/dialogs.py:250
-#: src/atbcmder/ui/dialogs.py:302
+#: src/atbcmder/ui/archive_dlg.py:399 src/atbcmder/ui/copy_dialog.py:142
+#: src/atbcmder/ui/copy_dialog.py:150 src/atbcmder/ui/copy_dialog.py:156
+#: src/atbcmder/ui/dialogs.py:250 src/atbcmder/ui/dialogs.py:302
 #: src/atbcmder/ui/options/page_operations.py:39
 #: src/atbcmder/ui/options/page_operations.py:47
 #: src/atbcmder/ui/options/page_operations.py:53
@@ -6832,8 +6730,7 @@ msgstr "大小："
 msgid "Skip"
 msgstr "跳过"
 
-#: src/atbcmder/ui/archive_dlg.py:401
-#: src/atbcmder/ui/dialogs.py:251
+#: src/atbcmder/ui/archive_dlg.py:401 src/atbcmder/ui/dialogs.py:251
 #: src/atbcmder/ui/dialogs.py:303
 msgid "Skip All"
 msgstr "全部跳过"
@@ -6854,27 +6751,27 @@ msgstr "排序目录热列表"
 msgid "Sort Folders First"
 msgstr "文件夹优先排序"
 
-#: src/atbcmder/ui/main_window.py:1923
+#: src/atbcmder/ui/main_window.py:2052
 msgid "Sort by"
 msgstr "排序按"
 
-#: src/atbcmder/ui/main_window.py:1469
+#: src/atbcmder/ui/main_window.py:1593
 msgid "Sort by &Attributes"
 msgstr "按属性排序(&A)"
 
-#: src/atbcmder/ui/main_window.py:1464
+#: src/atbcmder/ui/main_window.py:1588
 msgid "Sort by &Date"
 msgstr "按日期排序(&D)"
 
-#: src/atbcmder/ui/main_window.py:1454
+#: src/atbcmder/ui/main_window.py:1578
 msgid "Sort by &Extension"
 msgstr "按扩展名排序(&E)"
 
-#: src/atbcmder/ui/main_window.py:1449
+#: src/atbcmder/ui/main_window.py:1573
 msgid "Sort by &Name"
 msgstr "按文件名排序(&N)"
 
-#: src/atbcmder/ui/main_window.py:1459
+#: src/atbcmder/ui/main_window.py:1583
 msgid "Sort by &Size"
 msgstr "按大小排序(&S)"
 
@@ -6960,7 +6857,7 @@ msgstr "排序"
 msgid "Sorting"
 msgstr "排序"
 
-#: src/atbcmder/ui/main_window.py:5257
+#: src/atbcmder/ui/main_window.py:5392
 msgid "Sorting applied"
 msgstr "已应用排序"
 
@@ -6980,28 +6877,24 @@ msgstr "速度: %s/s"
 msgid "Speed: --"
 msgstr "速度: --"
 
-#: src/atbcmder/ui/dialogs.py:88
-#: src/atbcmder/ui/dialogs.py:121
+#: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "Speed: N/A"
 msgstr "速度: N/A"
 
-#: src/atbcmder/ui/main_window.py:1164
+#: src/atbcmder/ui/main_window.py:1288
 msgid "Spl&it File..."
 msgstr "分割文件(&I)..."
 
-#: src/atbcmder/ui/split_link_dlg.py:144
-#: src/atbcmder/ui/split_link_dlg.py:343
+#: src/atbcmder/ui/split_link_dlg.py:144 src/atbcmder/ui/split_link_dlg.py:343
 msgid "Split / Combine Files"
 msgstr "拆分/合并文件"
 
-#: src/atbcmder/ui/split_link_dlg.py:154
-#: src/atbcmder/ui/split_link_dlg.py:345
+#: src/atbcmder/ui/split_link_dlg.py:154 src/atbcmder/ui/split_link_dlg.py:345
 #: src/atbcmder/ui/options/page_hotkeys.py:456
 msgid "Split File"
 msgstr "拆分文件"
 
-#: src/atbcmder/ui/split_link_dlg.py:187
-#: src/atbcmder/ui/split_link_dlg.py:350
+#: src/atbcmder/ui/split_link_dlg.py:187 src/atbcmder/ui/split_link_dlg.py:350
 msgid "Split Settings"
 msgstr "拆分设置"
 
@@ -7021,16 +6914,15 @@ msgstr "分割 到 文件"
 msgid "Splitting file..."
 msgstr "正在拆分文件..."
 
-#: src/atbcmder/ui/main_window.py:2728
-#: src/atbcmder/ui/main_window.py:2736
+#: src/atbcmder/ui/main_window.py:2857 src/atbcmder/ui/main_window.py:2865
 msgid "Spotlight Search"
 msgstr "Spotlight 搜索"
 
-#: src/atbcmder/ui/main_window.py:2749
+#: src/atbcmder/ui/main_window.py:2878
 msgid "Spotlight Search – %d result(s)"
 msgstr "Spotlight 搜索 – %d 个结果"
 
-#: src/atbcmder/ui/main_window.py:1371
+#: src/atbcmder/ui/main_window.py:1495
 msgid "Spotlight Search..."
 msgstr "Spotlight 搜索..."
 
@@ -7038,7 +6930,7 @@ msgstr "Spotlight 搜索..."
 msgid "Spotlight search (seconds):"
 msgstr "Spotlight 搜索 (秒):"
 
-#: src/atbcmder/ui/main_window.py:2724
+#: src/atbcmder/ui/main_window.py:2853
 msgid "Spotlight search is only available on macOS."
 msgstr "Spotlight 搜索仅在 macOS 上可用。"
 
@@ -7046,28 +6938,22 @@ msgstr "Spotlight 搜索仅在 macOS 上可用。"
 msgid "Spreadsheets"
 msgstr "电子表格"
 
-#: src/atbcmder/ui/archive_dlg.py:301
-#: src/atbcmder/ui/archive_dlg.py:476
-#: src/atbcmder/ui/copy_dialog.py:126
-#: src/atbcmder/ui/copy_dialog.py:374
-#: src/atbcmder/ui/split_link_dlg.py:224
-#: src/atbcmder/ui/split_link_dlg.py:368
+#: src/atbcmder/ui/archive_dlg.py:301 src/atbcmder/ui/archive_dlg.py:476
+#: src/atbcmder/ui/copy_dialog.py:126 src/atbcmder/ui/copy_dialog.py:374
+#: src/atbcmder/ui/split_link_dlg.py:224 src/atbcmder/ui/split_link_dlg.py:368
 #: src/atbcmder/ui/options/page_hotkeys.py:88
 msgid "Start"
 msgstr "Start"
 
-#: src/atbcmder/ui/multi_rename.py:77
-#: src/atbcmder/ui/multi_rename.py:327
+#: src/atbcmder/ui/multi_rename.py:77 src/atbcmder/ui/multi_rename.py:327
 msgid "Start At:"
 msgstr "开始于:"
 
-#: src/atbcmder/ui/multi_rename.py:132
-#: src/atbcmder/ui/multi_rename.py:335
+#: src/atbcmder/ui/multi_rename.py:132 src/atbcmder/ui/multi_rename.py:335
 msgid "Start Rename"
 msgstr "开始重命名"
 
-#: src/atbcmder/ui/search_dlg.py:217
-#: src/atbcmder/ui/search_dlg.py:335
+#: src/atbcmder/ui/search_dlg.py:217 src/atbcmder/ui/search_dlg.py:335
 msgid "Start Search"
 msgstr "开始搜索"
 
@@ -7075,27 +6961,20 @@ msgstr "开始搜索"
 msgid "Start/shutdown"
 msgstr "启动/关机"
 
-#: src/atbcmder/ui/main_window.py:4390
+#: src/atbcmder/ui/main_window.py:4525
 msgid "Status"
 msgstr "状态"
 
-#: src/atbcmder/ui/multi_rename.py:78
-#: src/atbcmder/ui/multi_rename.py:328
+#: src/atbcmder/ui/multi_rename.py:78 src/atbcmder/ui/multi_rename.py:328
 msgid "Step:"
 msgstr "步骤:"
 
-#: src/atbcmder/ui/terminal_widget.py:74
-#: src/atbcmder/ui/terminal_widget.py:152
-#: src/atbcmder/ui/checksum_dlg.py:111
-#: src/atbcmder/ui/checksum_dlg.py:263
-#: src/atbcmder/ui/archive_dlg.py:303
-#: src/atbcmder/ui/archive_dlg.py:477
-#: src/atbcmder/ui/search_dlg.py:219
-#: src/atbcmder/ui/search_dlg.py:336
-#: src/atbcmder/ui/sync_dirs_dlg.py:316
-#: src/atbcmder/ui/sync_dirs_dlg.py:456
-#: src/atbcmder/ui/split_link_dlg.py:226
-#: src/atbcmder/ui/split_link_dlg.py:369
+#: src/atbcmder/ui/terminal_widget.py:74 src/atbcmder/ui/terminal_widget.py:152
+#: src/atbcmder/ui/checksum_dlg.py:111 src/atbcmder/ui/checksum_dlg.py:263
+#: src/atbcmder/ui/archive_dlg.py:303 src/atbcmder/ui/archive_dlg.py:477
+#: src/atbcmder/ui/search_dlg.py:219 src/atbcmder/ui/search_dlg.py:336
+#: src/atbcmder/ui/sync_dirs_dlg.py:316 src/atbcmder/ui/sync_dirs_dlg.py:456
+#: src/atbcmder/ui/split_link_dlg.py:226 src/atbcmder/ui/split_link_dlg.py:369
 msgid "Stop"
 msgstr "停止"
 
@@ -7107,8 +6986,7 @@ msgstr "停止复制操作"
 msgid "StopCopy"
 msgstr "停止 复制"
 
-#: src/atbcmder/ui/archive_dlg.py:276
-#: src/atbcmder/ui/archive_dlg.py:465
+#: src/atbcmder/ui/archive_dlg.py:276 src/atbcmder/ui/archive_dlg.py:465
 msgid "Store"
 msgstr "存储"
 
@@ -7132,10 +7010,8 @@ msgstr "仅拉伸大图像"
 msgid "StringToFile"
 msgstr "字符串 到 文件"
 
-#: src/atbcmder/ui/checksum_dlg.py:180
-#: src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313
-#: src/atbcmder/ui/sync_dirs_dlg.py:418
+#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
+#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
 #: src/atbcmder/ui/split_link_dlg.py:323
 msgid "Success"
 msgstr "成功"
@@ -7158,7 +7034,7 @@ msgstr[1] ""
 msgid "Successfully split into %d parts."
 msgstr "成功拆分为 %d 个部分。"
 
-#: src/atbcmder/ui/main_window.py:1339
+#: src/atbcmder/ui/main_window.py:1463
 msgid "Swap &Panels"
 msgstr "交换面板(&P)"
 
@@ -7174,11 +7050,11 @@ msgstr "交换 焦点 之间 面板"
 msgid "Swap focus between panels (alias)"
 msgstr "交换 焦点 之间 面板 (alias)"
 
-#: src/atbcmder/ui/main_window.py:1552
+#: src/atbcmder/ui/main_window.py:1676
 msgid "Switch to &Previous Tab"
 msgstr "切换到上一标签(&P)"
 
-#: src/atbcmder/ui/main_window.py:1547
+#: src/atbcmder/ui/main_window.py:1671
 msgid "Switch to Nex&t Tab"
 msgstr "切换到下一标签(&T)"
 
@@ -7194,7 +7070,7 @@ msgstr "切换到其他面板"
 msgid "Switch to Previous View Mode"
 msgstr "切换到上一个视图模式"
 
-#: src/atbcmder/ui/main_window.py:3350
+#: src/atbcmder/ui/main_window.py:3479
 msgid "Symbolic Link"
 msgstr "符号链接"
 
@@ -7202,7 +7078,7 @@ msgstr "符号链接"
 msgid "Symbolic links"
 msgstr "符号链接"
 
-#: src/atbcmder/ui/main_window.py:1327
+#: src/atbcmder/ui/main_window.py:1451
 msgid "Syn&chronize dirs..."
 msgstr "同步文件夹(&C)..."
 
@@ -7222,13 +7098,11 @@ msgstr "同步 目录 列表"
 msgid "SyncWithExternal"
 msgstr "同步 与 外部"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:312
-#: src/atbcmder/ui/sync_dirs_dlg.py:455
+#: src/atbcmder/ui/sync_dirs_dlg.py:312 src/atbcmder/ui/sync_dirs_dlg.py:455
 msgid "Synchronize"
 msgstr "同步"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:253
-#: src/atbcmder/ui/sync_dirs_dlg.py:442
+#: src/atbcmder/ui/sync_dirs_dlg.py:253 src/atbcmder/ui/sync_dirs_dlg.py:442
 #: src/atbcmder/ui/options/page_hotkeys.py:463
 msgid "Synchronize Directories"
 msgstr "Synchronize目录"
@@ -7237,8 +7111,7 @@ msgstr "Synchronize目录"
 msgid "Synchronize Directory List"
 msgstr "同步目录列表"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:271
-#: src/atbcmder/ui/sync_dirs_dlg.py:445
+#: src/atbcmder/ui/sync_dirs_dlg.py:271 src/atbcmder/ui/sync_dirs_dlg.py:445
 msgid "Synchronize Settings"
 msgstr "同步设置"
 
@@ -7278,8 +7151,7 @@ msgstr "标签页外观"
 msgid "Tab Behavior"
 msgstr "标签页行为"
 
-#: src/atbcmder/ui/main_window.py:4332
-#: src/atbcmder/ui/main_window.py:4348
+#: src/atbcmder/ui/main_window.py:4467 src/atbcmder/ui/main_window.py:4483
 msgid "Tab Files (*.json)"
 msgstr "标签组文件 (*.json)"
 
@@ -7311,7 +7183,7 @@ msgstr "标签"
 msgid "Tag Expand"
 msgstr "标签 展开"
 
-#: src/atbcmder/ui/main_window.py:1344
+#: src/atbcmder/ui/main_window.py:1468
 msgid "Target &= Source"
 msgstr "目标 = 来源(&=)"
 
@@ -7323,8 +7195,7 @@ msgstr "目标 = 来源 目录"
 msgid "Terminal configuration"
 msgstr "终端 配置"
 
-#: src/atbcmder/ui/terminal_widget.py:70
-#: src/atbcmder/ui/terminal_widget.py:151
+#: src/atbcmder/ui/terminal_widget.py:70 src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
 msgstr "终端:"
 
@@ -7334,9 +7205,8 @@ msgstr "终端:"
 msgid "Test"
 msgstr "测试"
 
-#: src/atbcmder/ui/main_window.py:3856
-#: src/atbcmder/ui/main_window.py:3863
-#: src/atbcmder/ui/main_window.py:3870
+#: src/atbcmder/ui/main_window.py:3985 src/atbcmder/ui/main_window.py:3992
+#: src/atbcmder/ui/main_window.py:3999
 #: src/atbcmder/ui/options/page_hotkeys.py:91
 msgid "Test Archive"
 msgstr "测试压缩包"
@@ -7354,8 +7224,8 @@ msgstr "测试当前选择"
 msgid "Test Model API"
 msgstr "测试模型 API"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:496
-#: src/atbcmder/ui/connection_manager_dialog.py:498
+#: src/atbcmder/ui/connection_manager_dialog.py:499
+#: src/atbcmder/ui/connection_manager_dialog.py:501
 msgid "Test Result"
 msgstr "测试结果"
 
@@ -7367,12 +7237,11 @@ msgstr "正在测试模型 API..."
 msgid "Testing..."
 msgstr "正在测试..."
 
-#: src/atbcmder/ui/connection_manager_dialog.py:487
+#: src/atbcmder/ui/connection_manager_dialog.py:490
 msgid "Testing…"
 msgstr "正在测试…"
 
-#: src/atbcmder/ui/viewer.py:117
-#: src/atbcmder/ui/editor.py:116
+#: src/atbcmder/ui/viewer.py:117 src/atbcmder/ui/editor.py:116
 msgid "Text '%s' not found."
 msgstr "未找到文本 '%s'。"
 
@@ -7380,12 +7249,11 @@ msgstr "未找到文本 '%s'。"
 msgid "Text Files"
 msgstr "文本文件"
 
-#: src/atbcmder/ui/main_window.py:3468
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3597 src/atbcmder/ui/main_window.py:3605
 msgid "Text Files (*.txt)"
 msgstr "文本文件 (*.txt)"
 
-#: src/atbcmder/ui/main_window.py:4316
+#: src/atbcmder/ui/main_window.py:4451
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "文本文件 (*.txt);;所有文件 (*)"
 
@@ -7395,14 +7263,14 @@ msgid ""
 "Do you want to overwrite it?"
 msgstr "在此上下文中，快捷键 '%s' 已分配给 '%s'。\n您要覆盖它吗？"
 
-#: src/atbcmder/ui/main_window.py:191
+#: src/atbcmder/ui/main_window.py:219
 msgid ""
 "The volume does not have a Trash (recycle bin).\n\n\"%s\" will b"
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
 " permanently delete this item?"
 msgstr "该卷（磁盘）没有回收站（废纸篓）。\n\n“%s” 将被彻底删除，无法恢复。\n\n您确定要彻底删除此项目吗？"
 
-#: src/atbcmder/ui/main_window.py:5586
+#: src/atbcmder/ui/main_window.py:5721
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
@@ -7420,8 +7288,7 @@ msgstr "缩略图 视图"
 msgid "Timeouts"
 msgstr "超时"
 
-#: src/atbcmder/ui/copy_dialog.py:84
-#: src/atbcmder/ui/copy_dialog.py:370
+#: src/atbcmder/ui/copy_dialog.py:84 src/atbcmder/ui/copy_dialog.py:370
 msgid "To:"
 msgstr "到："
 
@@ -7514,6 +7381,11 @@ msgstr "切换 标记 全部"
 msgid "Toggle menu bar"
 msgstr "切换 菜单 bar"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:365
+#, fuzzy
+msgid "Toggle night mode"
+msgstr "切换 显示 隐藏"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:342
 msgid "Toggle quick filter panel"
 msgstr "切换 快速 过滤 面板"
@@ -7570,7 +7442,7 @@ msgstr "工具提示:"
 msgid "Top"
 msgstr "顶部"
 
-#: src/atbcmder/ui/main_window.py:5289
+#: src/atbcmder/ui/main_window.py:5424
 msgid "Total size: %d bytes"
 msgstr "总大小: %d 字节"
 
@@ -7582,8 +7454,8 @@ msgstr "Transfer左侧"
 msgid "Transfer Right"
 msgstr "Transfer右侧"
 
-#: src/atbcmder/core/stream_copy_worker.py:310
-#: src/atbcmder/core/stream_copy_worker.py:311
+#: src/atbcmder/core/stream_copy_worker.py:330
+#: src/atbcmder/core/stream_copy_worker.py:331
 msgid "Transfer completed successfully"
 msgstr "转移成功完成"
 
@@ -7595,27 +7467,27 @@ msgstr "Translate"
 msgid "Translate Application"
 msgstr "翻译应用程序"
 
-#: src/atbcmder/ui/main_window.py:184
+#: src/atbcmder/ui/main_window.py:212
 msgid "Trash Unavailable"
 msgstr "回收站不可用"
 
-#: src/atbcmder/ui/main_window.py:1416
+#: src/atbcmder/ui/main_window.py:1540
 msgid "Tree View (Both Panels)"
 msgstr "树状视图 (双面板)"
 
-#: src/atbcmder/ui/main_window.py:1406
+#: src/atbcmder/ui/main_window.py:1530
 msgid "Tree View (Replace)"
 msgstr "树状视图 (替换)"
 
-#: src/atbcmder/ui/main_window.py:1411
+#: src/atbcmder/ui/main_window.py:1535
 msgid "Tree View (Split)"
 msgstr "树状视图 (分割)"
 
-#: src/atbcmder/ui/main_window.py:4657
+#: src/atbcmder/ui/main_window.py:4792
 msgid "Tree View Menu Colors"
 msgstr "树状视图菜单颜色"
 
-#: src/atbcmder/ui/main_window.py:4654
+#: src/atbcmder/ui/main_window.py:4789
 msgid "Tree View Menus"
 msgstr "树状视图菜单"
 
@@ -7627,11 +7499,11 @@ msgstr "树视图模式"
 msgid "Tree view"
 msgstr "树 视图"
 
-#: src/atbcmder/ui/main_window.py:4657
+#: src/atbcmder/ui/main_window.py:4792
 msgid "Tree view menu color configuration is not yet available."
 msgstr "树状视图菜单颜色配置尚未实现。"
 
-#: src/atbcmder/ui/main_window.py:4654
+#: src/atbcmder/ui/main_window.py:4789
 msgid "Tree view menu configuration is not yet available."
 msgstr "树状视图菜单配置尚未实现。"
 
@@ -7643,7 +7515,7 @@ msgstr "TreeList 刷新"
 msgid "Two drives view"
 msgstr "两个 驱动器 视图"
 
-#: src/atbcmder/ui/main_window.py:4390
+#: src/atbcmder/ui/main_window.py:4525 src/atbcmder/core/tree_model.py:137
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr "类型"
@@ -7694,6 +7566,11 @@ msgstr "未知专辑"
 msgid "Unknown Artist"
 msgstr "未知艺术家"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:146
+#, fuzzy
+msgid "Unknown Author"
+msgstr "未知专辑"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:56
 msgid "Unknown Title"
 msgstr "未知标题"
@@ -7730,20 +7607,27 @@ msgstr "取消标记 所有"
 msgid "Unsaved Changes"
 msgstr "未保存的更改"
 
-#: src/atbcmder/ui/main_window.py:1298
+#: src/atbcmder/ui/main_window.py:1422
 msgid "Unselect All with Same &Name"
 msgstr "取消选择所有同名文件(&N)"
 
-#: src/atbcmder/ui/main_window.py:1303
+#: src/atbcmder/ui/main_window.py:1427
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "取消选择所有同名且同扩展名文件(&X)"
+
+#: src/atbcmder/ui/upgrade_dialog.py:92
+msgid "Update URL not configured."
+msgstr "未配置更新 URL。"
+
+#: src/atbcmder/ui/upgrade_dialog.py:252
+msgid "Update downloaded successfully. Install and restart now?"
+msgstr "更新下载成功。立即安装并重新启动？"
 
 #: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
 msgstr "已更新文件位置:"
 
-#: src/atbcmder/ui/main_window.py:2170
-#: src/atbcmder/ui/main_window.py:2176
+#: src/atbcmder/ui/main_window.py:2299 src/atbcmder/ui/main_window.py:2305
 msgid "Upload Error"
 msgstr "上传错误"
 
@@ -7755,8 +7639,7 @@ msgstr "上传文件"
 msgid "UploadFiles"
 msgstr "上传 文件"
 
-#: src/atbcmder/ui/multi_rename.py:98
-#: src/atbcmder/ui/multi_rename.py:331
+#: src/atbcmder/ui/multi_rename.py:98 src/atbcmder/ui/multi_rename.py:331
 msgid "Use Regular Expressions (Regex)"
 msgstr "使用正则表达式 (Regex)"
 
@@ -7785,15 +7668,15 @@ msgstr "使用外部查看器"
 msgid "Username:"
 msgstr "用户名:"
 
-#: src/atbcmder/ui/main_window.py:4509
+#: src/atbcmder/ui/main_window.py:4644
 msgid "VFS plugin installation is not yet implemented."
 msgstr "尚未实现 VFS 插件安装功能。"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:448
-#: src/atbcmder/ui/connection_manager_dialog.py:453
-#: src/atbcmder/ui/connection_manager_dialog.py:468
-#: src/atbcmder/ui/connection_manager_dialog.py:484
-#: src/atbcmder/ui/connection_manager_dialog.py:503
+#: src/atbcmder/ui/connection_manager_dialog.py:451
+#: src/atbcmder/ui/connection_manager_dialog.py:456
+#: src/atbcmder/ui/connection_manager_dialog.py:471
+#: src/atbcmder/ui/connection_manager_dialog.py:487
+#: src/atbcmder/ui/connection_manager_dialog.py:506
 msgid "Validation"
 msgstr "验证"
 
@@ -7801,14 +7684,12 @@ msgstr "验证"
 msgid "Verification complete: %d passed, %d failed."
 msgstr "验证完成: %d 通过，%d 失败。"
 
-#: src/atbcmder/ui/checksum_dlg.py:73
-#: src/atbcmder/ui/checksum_dlg.py:255
+#: src/atbcmder/ui/checksum_dlg.py:73 src/atbcmder/ui/checksum_dlg.py:255
 #: src/atbcmder/ui/options/page_hotkeys.py:489
 msgid "Verify Checksums"
 msgstr "验证校验和"
 
-#: src/atbcmder/ui/checksum_dlg.py:109
-#: src/atbcmder/ui/checksum_dlg.py:261
+#: src/atbcmder/ui/checksum_dlg.py:109 src/atbcmder/ui/checksum_dlg.py:261
 msgid "Verify File"
 msgstr "验证文件"
 
@@ -7825,8 +7706,7 @@ msgstr "验证算法:"
 msgid "Verify checksum"
 msgstr "验证 校验和"
 
-#: src/atbcmder/ui/dialogs.py:36
-#: src/atbcmder/ui/dialogs.py:53
+#: src/atbcmder/ui/dialogs.py:36 src/atbcmder/ui/dialogs.py:53
 msgid "Version:"
 msgstr "版本："
 
@@ -7834,14 +7714,13 @@ msgstr "版本："
 msgid "Video"
 msgstr "视频"
 
-#: src/atbcmder/ui/main_window.py:1077
+#: src/atbcmder/ui/main_window.py:1201
 msgid "View"
 msgstr "视图"
 
-#: src/atbcmder/ui/viewer.py:27
-#: src/atbcmder/ui/viewer.py:72
-#: src/atbcmder/ui/universal_viewer/dialog.py:28
-#: src/atbcmder/ui/universal_viewer/dialog.py:47
+#: src/atbcmder/ui/viewer.py:27 src/atbcmder/ui/viewer.py:72
+#: src/atbcmder/ui/universal_viewer/dialog.py:31
+#: src/atbcmder/ui/universal_viewer/dialog.py:50
 msgid "View - %s"
 msgstr "查看 - %s"
 
@@ -7914,7 +7793,7 @@ msgstr "查看器"
 msgid "Viewer configuration"
 msgstr "查看器 配置"
 
-#: src/atbcmder/ui/main_window.py:4387
+#: src/atbcmder/ui/main_window.py:4522
 msgid "Virtual Filesystems"
 msgstr "虚拟文件系统 (VFS)"
 
@@ -7974,7 +7853,7 @@ msgstr "打开前的等待时间:"
 msgid "Wave"
 msgstr "波形"
 
-#: src/atbcmder/ui/main_window.py:4395
+#: src/atbcmder/ui/main_window.py:4530
 msgid "WebDAV VFS"
 msgstr "WebDAV 虚拟文件系统 (VFS)"
 
@@ -7982,13 +7861,11 @@ msgstr "WebDAV 虚拟文件系统 (VFS)"
 msgid "What would you like to do?"
 msgstr "您想做什么？"
 
-#: src/atbcmder/ui/dialogs.py:319
-#: src/atbcmder/ui/dialogs.py:348
+#: src/atbcmder/ui/dialogs.py:319 src/atbcmder/ui/dialogs.py:348
 msgid "What's New in ATBCmder"
 msgstr "ATBCmder 更新内容"
 
-#: src/atbcmder/ui/copy_dialog.py:152
-#: src/atbcmder/ui/copy_dialog.py:377
+#: src/atbcmder/ui/copy_dialog.py:152 src/atbcmder/ui/copy_dialog.py:377
 msgid "When &directory exists:"
 msgstr "当目录存在时(&D):"
 
@@ -7996,8 +7873,7 @@ msgstr "当目录存在时(&D):"
 msgid "When application is in the background"
 msgstr "当应用程序在后台运行时"
 
-#: src/atbcmder/ui/copy_dialog.py:157
-#: src/atbcmder/ui/copy_dialog.py:378
+#: src/atbcmder/ui/copy_dialog.py:157 src/atbcmder/ui/copy_dialog.py:378
 msgid "When cannot set &property:"
 msgstr "当无法设置属性时(&P):"
 
@@ -8009,8 +7885,7 @@ msgstr "当无法设置属性时:"
 msgid "When directory exists:"
 msgstr "当目录存在时:"
 
-#: src/atbcmder/ui/copy_dialog.py:145
-#: src/atbcmder/ui/copy_dialog.py:376
+#: src/atbcmder/ui/copy_dialog.py:145 src/atbcmder/ui/copy_dialog.py:376
 msgid "When f&ile exists:"
 msgstr "当文件存在时(&I):"
 
@@ -8037,11 +7912,11 @@ msgstr "取消选中时，列宽固定。在文件面板中拖动列边界以设
 msgid "Where to add new entries:"
 msgstr "在何处添加新条目:"
 
-#: src/atbcmder/ui/main_window.py:4578
+#: src/atbcmder/ui/main_window.py:4713
 msgid "Window position saved"
 msgstr "窗口位置已保存"
 
-#: src/atbcmder/ui/main_window.py:3433
+#: src/atbcmder/ui/main_window.py:3562
 msgid "Wipe Progress"
 msgstr "擦除进度"
 
@@ -8061,12 +7936,9 @@ msgstr "Wrap文本"
 msgid "Wrap text"
 msgstr "换行"
 
-#: src/atbcmder/ui/properties_dlg.py:87
-#: src/atbcmder/ui/properties_dlg.py:98
-#: src/atbcmder/ui/properties_dlg.py:109
-#: src/atbcmder/ui/properties_dlg.py:229
-#: src/atbcmder/ui/properties_dlg.py:232
-#: src/atbcmder/ui/properties_dlg.py:235
+#: src/atbcmder/ui/properties_dlg.py:87 src/atbcmder/ui/properties_dlg.py:98
+#: src/atbcmder/ui/properties_dlg.py:109 src/atbcmder/ui/properties_dlg.py:229
+#: src/atbcmder/ui/properties_dlg.py:232 src/atbcmder/ui/properties_dlg.py:235
 #: src/atbcmder/ui/quick_view_panel.py:128
 #: src/atbcmder/ui/quick_view_panel.py:138
 #: src/atbcmder/ui/quick_view_panel.py:148
@@ -8080,10 +7952,13 @@ msgstr "可写入"
 msgid "Write String to File"
 msgstr "写入字符串到文件"
 
-#: src/atbcmder/ui/main_window.py:4589
-#: src/atbcmder/ui/main_window.py:4604
+#: src/atbcmder/ui/main_window.py:4724 src/atbcmder/ui/main_window.py:4739
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr "XML 文件 (*.xml);;所有文件 (*)"
+
+#: src/atbcmder/ui/upgrade_dialog.py:121
+msgid "You are up to date."
+msgstr "你是最新的。"
 
 #: src/atbcmder/ui/editor.py:123
 msgid "You have unsaved changes. Do you want to save them before closing?"
@@ -8120,19 +7995,17 @@ msgstr "缩放 缩小"
 msgid "ZoomReset"
 msgstr "缩放 重置"
 
-#: src/atbcmder/ui/multi_rename.py:52
-#: src/atbcmder/ui/multi_rename.py:325
+#: src/atbcmder/ui/multi_rename.py:52 src/atbcmder/ui/multi_rename.py:325
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=扩展名, [C]=计数器"
 
-#: src/atbcmder/ui/multi_rename.py:47
-#: src/atbcmder/ui/multi_rename.py:324
+#: src/atbcmder/ui/multi_rename.py:47 src/atbcmder/ui/multi_rename.py:324
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
 ", [h][m][s]=Time"
 msgstr "[N]=名称, [N1-5]=字符 1-5, [E]=扩展名, [C]=计数器, [Y][M][D]=日期, [h][m][s]=时间"
 
-#: src/atbcmder/ui/main_window.py:826
+#: src/atbcmder/ui/main_window.py:949
 msgid "[Semantic] %s $"
 msgstr "[语义] %s $"
 
@@ -8140,10 +8013,21 @@ msgstr "[语义] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2 路径:"
 
-#: src/atbcmder/ui/search_dlg.py:150
-#: src/atbcmder/ui/search_dlg.py:323
+#: src/atbcmder/ui/search_dlg.py:150 src/atbcmder/ui/search_dlg.py:323
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "例如 *.txt; *.py (用分号分隔)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:122
+msgid "ebooklib is not installed. Install it with: pip install ebooklib"
+msgstr "ebooklib 未安装。安装它： pip install ebooklib"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:332
+msgid ""
+"ebooklib or PySide6-WebEngine is not available.\nInstall them to"
+" enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
+msgstr ""
+"ebooklib 或 PySide6-WebEngine 不可用。\n安装它们以启用 EPUB 支持：\n  pip 安装 eb"
+"ooklib PySide6-WebEngine"
 
 #: src/atbcmder/ui/search_dlg.py:289
 msgid "file"
@@ -8165,7 +8049,7 @@ msgid_plural "items"
 msgstr[0] "项目"
 msgstr[1] ""
 
-#: src/atbcmder/ui/main_window.py:5393
+#: src/atbcmder/ui/main_window.py:5528
 msgid "local rules"
 msgstr "本地规则"
 
@@ -8208,7 +8092,7 @@ msgstr "xz 路径:"
 msgid "zip path:"
 msgstr "zip 路径:"
 
-#: src/atbcmder/ui/main_window.py:2746
+#: src/atbcmder/ui/main_window.py:2875
 msgid "… and %d more"
 msgstr "… 以及另外 %d 个"
 
@@ -8225,32 +8109,32 @@ msgstr "⏪ 10秒"
 msgid "⏪ Prev 1MB"
 msgstr "⏪ 上一个 1MB"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:275
+#: src/atbcmder/ui/connection_manager_dialog.py:277
 msgid "➕ New"
 msgstr "➕ 新建"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:280
+#: src/atbcmder/ui/connection_manager_dialog.py:282
 msgid "⧉ Duplicate"
 msgstr "⧉ 复制"
 
-#: src/atbcmder/ui/main_window.py:2658
+#: src/atbcmder/ui/main_window.py:2787
 msgid "🎵 Audio Playing"
 msgstr "🎵 正在播放音频"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:312
+#: src/atbcmder/ui/connection_manager_dialog.py:315
 msgid "💾 Save"
 msgstr "💾 保存"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:305
-#: src/atbcmder/ui/connection_manager_dialog.py:494
+#: src/atbcmder/ui/connection_manager_dialog.py:308
+#: src/atbcmder/ui/connection_manager_dialog.py:497
 msgid "🔍 Test Connection"
 msgstr "🔍 测试连接"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:318
+#: src/atbcmder/ui/connection_manager_dialog.py:321
 msgid "🔗 Connect"
 msgstr "🔗 连接"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:286
+#: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 删除"
 

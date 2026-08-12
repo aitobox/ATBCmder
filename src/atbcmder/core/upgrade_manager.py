@@ -83,7 +83,12 @@ def fetch_latest_version(url: str, timeout: int = 10) -> "VersionInfo | None":
     Raises:
         Exception: Propagated on any network or I/O error so callers can handle.
     """
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        },
+    )
     # Let network errors propagate to the caller (do not swallow them here).
     with urllib.request.urlopen(req, timeout=timeout) as response:
         html = response.read().decode("utf-8", errors="replace")
@@ -157,7 +162,10 @@ class DownloadWorker(QThread):
     def run(self) -> None:  # noqa: D102
         try:
             req = urllib.request.Request(
-                self.url, headers={"User-Agent": "Mozilla/5.0"}
+                self.url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                },
             )
             with urllib.request.urlopen(req, timeout=30) as response:
                 total_size = int(response.info().get("Content-Length") or 0)

@@ -101,8 +101,8 @@ class VFSManager:
                 scheme = prefix
                 inner_path = ""
             
-            if not inner_path.startswith("/"):
-                inner_path = "/" + inner_path
+            if inner_path.startswith("/"):
+                inner_path = inner_path.lstrip("/")
 
             parsed_target = self.parse_url(target_url)
 

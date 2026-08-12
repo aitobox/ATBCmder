@@ -104,11 +104,15 @@ class CheckUpdateDialog(QDialog):
             info: :class:`VersionInfo` from the remote check, or ``None``
                   when no parseable DMG was found on the releases page.
         """
+        current = get_current_version()
+        
         if not info:
-            self.show_error(tr("No update information available."))
+            self.status_label.setText(
+                f"{tr('You are up to date.')}\n"
+                f"{tr('Current version:')} {current}"
+            )
             return
 
-        current = get_current_version()
         if compare_versions(info.version, current) > 0:
             self.latest_info = info
             self.status_label.setText(

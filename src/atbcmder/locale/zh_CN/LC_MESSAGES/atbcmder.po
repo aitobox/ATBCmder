@@ -4559,8 +4559,8 @@ msgid "No matching split parts found."
 msgstr "未找到匹配的拆分部分。"
 
 #: src/atbcmder/ui/dialogs.py:333 src/atbcmder/ui/dialogs.py:353
-msgid "No release notes found for version %s."
-msgstr "未找到版本 %s 的发行说明。"
+msgid "No release notes found."
+msgstr "未找到发行说明。"
 
 #: src/atbcmder/ui/main_window.py:2866
 msgid "No results found."

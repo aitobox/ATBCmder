@@ -8,14 +8,13 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QProgressBar, QGroupBox, QCheckBox, QComboBox, QFontDialog,
-    QTabWidget, QDialogButtonBox, QSpinBox, QFormLayout
+    QTabWidget, QDialogButtonBox, QSpinBox, QFormLayout, QTextBrowser
 )
 
 from ..core.config import Config
 from ..core.i18n import tr
 from .. import __version__
-from ..core.version_manager import get_release_notes
-from PySide6.QtWidgets import QTextBrowser
+from ..core.version_manager import get_release_notes, get_all_release_notes
 
 
 class AboutDialog(QDialog):
@@ -328,9 +327,9 @@ class WhatsNewDialog(QDialog):
         if self._version is None:
             self._version = __version__
             
-        notes = get_release_notes(self._version)
+        notes = get_all_release_notes()
         if not notes:
-            notes = tr("No release notes found for version %s.") % self._version
+            notes = tr("No release notes found.")
             
         self.browser.setMarkdown(notes)
         layout.addWidget(self.browser)
@@ -348,7 +347,7 @@ class WhatsNewDialog(QDialog):
         self.setWindowTitle(tr("What's New in ATBCmder"))
         self.ok_btn.setText(tr("OK"))
         # Update notes translation if it's the fallback message
-        notes = get_release_notes(self._version)
+        notes = get_all_release_notes()
         if not notes:
-            notes = tr("No release notes found for version %s.") % self._version
+            notes = tr("No release notes found.")
             self.browser.setMarkdown(notes)

@@ -43,3 +43,13 @@ def get_release_notes(version: str) -> str:
     if not text:
         return ""
     return _parse_release_notes(text, version)
+
+def get_all_release_notes() -> str:
+    lang = current_language()
+    text = _read_notes_text(lang)
+    if not text:
+        return ""
+    # Strip the CurrentVersion line and the Release Note header
+    text = re.sub(r"^CurrentVersion:\s*[^\s]+\s*", "", text, flags=re.MULTILINE)
+    text = re.sub(r"^Release Note:\n=+\n\n", "", text, flags=re.MULTILINE)
+    return text.strip()

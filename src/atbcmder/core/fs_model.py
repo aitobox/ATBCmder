@@ -428,6 +428,10 @@ class DirectoryLoader(QThread):
             vm = VFSManager.get_instance()
             fs, clean_path = vm.get_fs(vfs_uri)
             try:
+                try:
+                    fs.invalidate_cache(clean_path)
+                except Exception:
+                    pass
                 raw_details = fs.ls(clean_path, detail=True)
             except Exception as inner_ex:
                 # Connection might be stale/dropped. Clear from cache and retry once.
@@ -658,6 +662,7 @@ class FileSystemModel(QAbstractTableModel):
         self._pending_entries: list[FileEntry] = []
         self._flat_capped = False
         self._flat_soft_cap: int = 0
+        self._pending_focus_name: str = ""
         self._active_row = -1
         self._sort_col = 0  # name
         self._sort_order = Qt.SortOrder.AscendingOrder
@@ -1049,6 +1054,10 @@ class FileSystemModel(QAbstractTableModel):
             if e.name == name:
                 return i
         return -1
+
+    def request_focus(self, name: str) -> None:
+        """Request that the given entry name be focused upon the next load or refresh."""
+        self._pending_focus_name = name
 
     def navigate_to(self, path: str, push_history: bool = True) -> None:
         """Change the directory. Does nothing if already there."""
@@ -1698,7 +1707,10 @@ class FileSystemModel(QAbstractTableModel):
             return
         # --- rest unchanged (existing navigation reset path) ---
         active_name = None
-        if 0 <= self._active_row < len(self._entries):
+        if self._pending_focus_name:
+            active_name = self._pending_focus_name
+            self._pending_focus_name = ""
+        elif 0 <= self._active_row < len(self._entries):
             active_name = self._entries[self._active_row].name
             
         selected_names = {self._entries[r].name for r in self._selected if 0 <= r < len(self._entries)}
@@ -1772,6 +1784,12 @@ class FileSystemModel(QAbstractTableModel):
                     self.index(0, 0),
                     self.index(len(self._entries) - 1, NUM_COLS - 1),
                 )
+            if self._pending_focus_name:
+                idx = self.index_of_name(self._pending_focus_name)
+                if idx >= 0:
+                    self._active_row = idx
+                    self.cursor_restored.emit(idx)
+                self._pending_focus_name = ""
         else:
             # Files added or removed: rebuild with insertRows/removeRows
             # First remove rows not in new set
@@ -1815,6 +1833,14 @@ class FileSystemModel(QAbstractTableModel):
             # Restore selection and cursor without emitting cursor_restored
             self._selected.clear()
             new_active_row = -1
+            
+            if self._pending_focus_name:
+                active_name = self._pending_focus_name
+                emit_cursor_restored = True
+                self._pending_focus_name = ""
+            else:
+                emit_cursor_restored = False
+
             for i, entry in enumerate(self._entries):
                 if entry.name in selected_names:
                     self._selected.add(i)
@@ -1824,6 +1850,9 @@ class FileSystemModel(QAbstractTableModel):
                 self._active_row = new_active_row
             elif self._active_row >= len(self._entries):
                 self._active_row = max(len(self._entries) - 1, 0)
+                
+            if emit_cursor_restored and self._active_row >= 0:
+                self.cursor_restored.emit(self._active_row)
 
         self._update_attr_snapshot()
         self._update_watcher_path()

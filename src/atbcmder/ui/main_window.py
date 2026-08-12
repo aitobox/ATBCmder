@@ -3380,6 +3380,8 @@ class MainWindow(QMainWindow):
             res = make_directory(path)
             if not res.success:
                 QMessageBox.critical(self, tr("Error"), res.message)
+            else:
+                model.request_focus(name)
             model.refresh()
 
     def cmd_RenameDialog(self) -> None:

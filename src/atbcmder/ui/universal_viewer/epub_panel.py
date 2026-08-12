@@ -19,7 +19,7 @@ from typing import Any
 from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QTreeView,
-    QPushButton, QLineEdit, QLabel, QMessageBox,
+    QPushButton, QLineEdit, QLabel, QMessageBox, QSlider, QSpinBox
 )
 from PySide6.QtGui import QStandardItemModel, QStandardItem
 from .base_panel import BaseViewerPanel
@@ -363,10 +363,36 @@ class EpubPanel(BaseViewerPanel):
 
         self._main_layout.addWidget(self.splitter, stretch=1)
 
-        # ── Status bar ───────────────────────────────────────────────────────
+        # ── Bottom Bar: Status and Page Jump ─────────────────────────────────
+        self.bottom_widget = QWidget()
+        self.bottom_layout = QHBoxLayout(self.bottom_widget)
+        self.bottom_layout.setContentsMargins(6, 2, 6, 2)
+
         self.status_lbl = QLabel()
-        self.status_lbl.setContentsMargins(6, 2, 6, 2)
-        self._main_layout.addWidget(self.status_lbl)
+        self.bottom_layout.addWidget(self.status_lbl)
+
+        self.bottom_layout.addStretch()
+
+        jump_lbl = QLabel(tr("Chapter:"))
+        self.page_slider = QSlider(Qt.Orientation.Horizontal)
+        self.page_slider.setMinimum(1)
+        self.page_slider.setMaximumWidth(200)
+        self.page_slider.setTracking(False)  # only emit valueChanged when released
+        self.page_slider.valueChanged.connect(self._on_page_jumped)
+
+        self.page_spinbox = QSpinBox()
+        self.page_spinbox.setMinimum(1)
+        self.page_spinbox.setKeyboardTracking(False)
+        self.page_spinbox.valueChanged.connect(self._on_page_jumped)
+
+        self.page_total_lbl = QLabel("/ 0")
+
+        self.bottom_layout.addWidget(jump_lbl)
+        self.bottom_layout.addWidget(self.page_slider)
+        self.bottom_layout.addWidget(self.page_spinbox)
+        self.bottom_layout.addWidget(self.page_total_lbl)
+
+        self._main_layout.addWidget(self.bottom_widget)
 
     # -----------------------------------------------------------------------
     # Public interface
@@ -404,6 +430,12 @@ class EpubPanel(BaseViewerPanel):
         self.web_view.loadFinished.connect(self._apply_styles)
 
         self._populate_toc(self.model.toc, self.toc_model.invisibleRootItem())
+
+        total_chapters = len(self.model.spine)
+        if total_chapters > 0:
+            self.page_slider.setMaximum(total_chapters)
+            self.page_spinbox.setMaximum(total_chapters)
+            self.page_total_lbl.setText(f"/ {total_chapters}")
 
         self._current_chapter_index = 0
         self._restore_progress()
@@ -542,17 +574,29 @@ class EpubPanel(BaseViewerPanel):
         if text:
             self.web_view.findText(text)
 
+    def _on_page_jumped(self, value: int) -> None:
+        """Called when slider or spinbox is used to jump to a chapter."""
+        idx = value - 1
+        if 0 <= idx < len(self.model.spine) and self._current_chapter_index != idx:
+            self._load_chapter(idx)
+
     # -----------------------------------------------------------------------
     # Status bar
     # -----------------------------------------------------------------------
 
     def _update_status(self) -> None:
         m = self.model.metadata
-        total = len(self.model.spine)
         curr = self._current_chapter_index + 1
-        text = f"{m.author} · {m.publish_date} · {tr('Chapter')} {curr}/{total}"
+        text = f"{m.author} · {m.publish_date}"
         self.status_lbl.setText(text)
         self.status_lbl.setToolTip(f"{m.title} ({m.language})")
+
+        self.page_slider.blockSignals(True)
+        self.page_spinbox.blockSignals(True)
+        self.page_slider.setValue(curr)
+        self.page_spinbox.setValue(curr)
+        self.page_slider.blockSignals(False)
+        self.page_spinbox.blockSignals(False)
 
     # -----------------------------------------------------------------------
     # Progress persistence

@@ -1145,7 +1145,10 @@ class FileSystemModel(QAbstractTableModel):
                     self.navigate_to(f"vfs://{target_parent}/")
                 else:
                     # Go up one level inside the archive
-                    parent_inner = inner_path.rsplit("/", 1)[0]
+                    if "/" in inner_path:
+                        parent_inner = inner_path.rsplit("/", 1)[0]
+                    else:
+                        parent_inner = ""
                     parent_url = f"vfs://{scheme}://{parent_inner}::{target_url}/"
                     self._save_cursor_for_path(parent_url, inner_path.rsplit("/", 1)[-1])
                     self.navigate_to(parent_url)

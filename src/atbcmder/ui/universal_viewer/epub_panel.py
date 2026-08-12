@@ -420,7 +420,6 @@ class EpubPanel(BaseViewerPanel):
         self.page_slider = QSlider(Qt.Orientation.Horizontal)
         self.page_slider.setMinimum(1)
         self.page_slider.setMinimumWidth(150)
-        self.page_slider.setMaximumWidth(300)
         self.page_slider.setTracking(False)  # only emit valueChanged when released
         self.page_slider.valueChanged.connect(self._on_page_jumped)
 
@@ -440,9 +439,8 @@ class EpubPanel(BaseViewerPanel):
         right_layout = QHBoxLayout(right_widget)
         right_layout.setContentsMargins(30, 0, 0, 0)
         right_layout.addWidget(self.page_slider)
-        right_layout.addStretch()
 
-        self.bottom_layout.addWidget(right_widget, 0, 2, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        self.bottom_layout.addWidget(right_widget, 0, 2)
         
         self.bottom_layout.setColumnStretch(0, 1)
         self.bottom_layout.setColumnStretch(1, 0)

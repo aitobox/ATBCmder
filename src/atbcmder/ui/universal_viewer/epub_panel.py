@@ -417,7 +417,6 @@ class EpubPanel(BaseViewerPanel):
         center_layout = QHBoxLayout(center_widget)
         center_layout.setContentsMargins(0, 0, 0, 0)
 
-        jump_lbl = QLabel(tr("Page:"))
         self.page_slider = QSlider(Qt.Orientation.Horizontal)
         self.page_slider.setMinimum(1)
         self.page_slider.setMinimumWidth(150)
@@ -432,12 +431,11 @@ class EpubPanel(BaseViewerPanel):
 
         self.page_total_lbl = QLabel("/ 0")
 
-        center_layout.addWidget(jump_lbl)
-        center_layout.addWidget(self.page_slider)
         center_layout.addWidget(self.page_spinbox)
         center_layout.addWidget(self.page_total_lbl)
 
         self.bottom_layout.addWidget(center_widget, 0, 1, Qt.AlignmentFlag.AlignCenter)
+        self.bottom_layout.addWidget(self.page_slider, 0, 2, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         
         self.bottom_layout.setColumnStretch(0, 1)
         self.bottom_layout.setColumnStretch(1, 0)

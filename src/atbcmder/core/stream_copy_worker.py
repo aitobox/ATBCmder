@@ -224,6 +224,13 @@ class StreamCopyWorker(BaseTransferWorker):
             self.progress_updated.emit(0, 0, tr("Calculating files..."))
 
             vm = VFSManager.get_instance()
+            
+            # Release locks on any archives we are about to copy or overwrite
+            # This is critical for network filesystems (e.g., SMB) that lock files
+            for src_url in self.sources:
+                vm.close_archives_backed_by(src_url)
+            vm.close_archives_backed_by(self.dest_dir)
+
             dst_fs, clean_dest_dir = vm.get_fs(self.dest_dir)
 
             if clean_dest_dir:

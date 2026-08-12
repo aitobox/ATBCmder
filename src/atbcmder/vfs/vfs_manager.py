@@ -256,6 +256,37 @@ class VFSManager:
                 except Exception:
                     pass
 
+    def close_archives_backed_by(self, path_or_url: str) -> None:
+        """
+        Close and remove from cache any archive filesystems that are backed by the given file URL.
+        This is necessary to release file locks on the underlying file (e.g. SMB locking) before operating on it.
+        """
+        parsed = self.parse_url(path_or_url)
+        target_cache_key = parsed["cache_key"]
+        if target_cache_key == "file://":
+            return
+            
+        clean_path_no_slash = parsed["clean_path"].rstrip("/")
+        
+        with self._cache_lock:
+            keys_to_remove = []
+            for key in self._fs_cache.keys():
+                if "://::" in key:
+                    _, suffix = key.split("://::", 1)
+                    if suffix.startswith(f"{target_cache_key}_"):
+                        archive_clean_path = suffix[len(f"{target_cache_key}_"):]
+                        archive_clean_path_no_slash = archive_clean_path.rstrip("/")
+                        
+                        if archive_clean_path_no_slash == clean_path_no_slash or archive_clean_path_no_slash.startswith(clean_path_no_slash + "/"):
+                            keys_to_remove.append(key)
+            
+            for key in keys_to_remove:
+                fs = self._fs_cache.pop(key)
+                if hasattr(fs, "close"):
+                    try:
+                        fs.close()
+                    except Exception:
+                        pass
 
 
 def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:

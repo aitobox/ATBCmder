@@ -447,6 +447,33 @@ class DirectoryLoader(QThread):
             else:
                 details = []
 
+            # Fix encoding for FTP: we patched ftplib to use latin-1 encoding
+            # to avoid UnicodeDecodeError. Now re-decode file names to their
+            # real encoding (try UTF-8 first, then GBK/GB2312, then keep as-is).
+            is_ftp = hasattr(fs, 'ftp')
+            if is_ftp:
+                def _fix_ftp_name(name: str) -> str:
+                    try:
+                        raw = name.encode('latin-1')
+                    except (UnicodeEncodeError, UnicodeDecodeError):
+                        return name
+                    for enc in ('utf-8', 'gbk', 'gb2312', 'big5', 'shift_jis'):
+                        try:
+                            return raw.decode(enc)
+                        except (UnicodeDecodeError, LookupError):
+                            continue
+                    return name
+
+                fixed_details = []
+                for item in details:
+                    if isinstance(item, dict) and 'name' in item:
+                        item = dict(item)
+                        item['name'] = _fix_ftp_name(item['name'])
+                    elif isinstance(item, str):
+                        item = _fix_ftp_name(item)
+                    fixed_details.append(item)
+                details = fixed_details
+
             entries: list[FileEntry] = []
             norm_path = clean_path.rstrip("/")
             for item in details:
@@ -486,8 +513,7 @@ class DirectoryLoader(QThread):
             entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
             return entries
         except Exception as ex:
-            import traceback
-            logger.warning("VFSManager load failed for '%s': %s\n%s", vfs_uri, ex, traceback.format_exc())
+            logger.debug("VFSManager load failed, trying VFSSessionCache fallback: %s", ex)
 
         url_obj = parse_vfs_url(vfs_uri)
         scheme = url_obj.scheme if url_obj else ""

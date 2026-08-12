@@ -16,33 +16,43 @@ from fsspec.implementations.local import LocalFileSystem
 # Import to register custom backends
 import atbcmder.vfs.sevenzip_fs
 
-# --- Monkey patch fsspec FTPFileSystem.info to fix absolute path matching bug ---
-# fsspec's FTPFileSystem.info strips the leading slash when querying the parent directory
-# via `self.ls(self._parent(path).lstrip("/"))`. This causes the returned files to NOT have
-# a leading slash in their `name` property. But `info` checks `f["name"] == path`,
-# which fails if `path` is absolute (e.g. `path == "/NASPool/temp"` but `f["name"] == "NASPool/temp"`).
+# --- Monkey-patch fsspec FTPFileSystem for two bugs ---
+# 1. Python 3.9+ changed ftplib.FTP.encoding from 'latin-1' to 'utf-8', which causes
+#    UnicodeDecodeError on FTP servers sending non-UTF-8 filenames (e.g. GBK Chinese).
+#    We patch _connect to set encoding='latin-1' which is a safe pass-through encoding,
+#    then attempt to re-decode filenames as UTF-8 or GBK at the display layer.
+# 2. FTPFileSystem.info strips leading slashes from parent path via lstrip("/"),
+#    breaking absolute path matching and dircache hits.
 try:
     from fsspec.implementations.ftp import FTPFileSystem
-    
-    _orig_ftp_info = FTPFileSystem.info
-    
+
+    _orig_ftp_connect = FTPFileSystem._connect
+
+    def _patched_ftp_connect(self):
+        _orig_ftp_connect(self)
+        # Use latin-1 as a safe byte-transparent encoding to avoid UnicodeDecodeError.
+        # latin-1 maps bytes 0x00-0xFF to U+0000-U+00FF without loss.
+        if hasattr(self, 'ftp') and self.ftp is not None:
+            self.ftp.encoding = 'latin-1'
+
+    FTPFileSystem._connect = _patched_ftp_connect
+
     def _patched_ftp_info(self, path, **kwargs):
         path = self._strip_protocol(path)
         if path == "/":
             return {"name": "/", "size": 0, "type": "directory"}
-            
+
         parent = self._parent(path)
-        # Only fallback to "/" if parent is empty, do NOT lstrip absolute paths
         if not parent:
             parent = "/"
-            
+
         files = self.ls(parent, True)
         try:
             out = next(f for f in files if f["name"].lstrip("/") == path.lstrip("/"))
         except StopIteration as exc:
             raise FileNotFoundError(path) from exc
         return out
-        
+
     FTPFileSystem.info = _patched_ftp_info
 except ImportError:
     pass

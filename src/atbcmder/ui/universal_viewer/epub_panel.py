@@ -98,6 +98,8 @@ class _EpubModel:
         self.toc: list[TocEntry] = []
         self.book = None
         self._href_to_index: dict[str, int] = {}
+        self.chapter_page_starts: list[int] = []
+        self.total_pages: int = 0
 
     # ------------------------------------------------------------------
     # Public API
@@ -158,20 +160,59 @@ class _EpubModel:
         """
         self.spine = []
         self._href_to_index = {}
+        self.chapter_page_starts = []
+        self.total_pages = 0
 
         for item_id, _linear in self.book.spine:
             item = self.book.get_item_with_id(item_id)
             if item is None:
                 continue
+            content_bytes = item.get_content()
             chapter = Chapter(
                 title=item.title or "",
                 href=item.file_name,
-                content_html=item.get_content(),
+                content_html=content_bytes,
                 media_type=item.media_type,
             )
             idx = len(self.spine)
             self.spine.append(chapter)
             self._href_to_index[item.file_name] = idx
+            
+            text_len = len(content_bytes)
+            pages = max(1, text_len // 2000)
+            self.chapter_page_starts.append(self.total_pages + 1)
+            self.total_pages += pages
+
+    def page_to_chapter(self, target_page: int) -> tuple[int, float]:
+        """Convert a global page number to (chapter_index, scroll_percent)."""
+        if not self.spine:
+            return (0, 0.0)
+        target_page = max(1, min(target_page, self.total_pages))
+        
+        idx = 0
+        for i, start_p in enumerate(self.chapter_page_starts):
+            if start_p <= target_page:
+                idx = i
+            else:
+                break
+                
+        ch_start = self.chapter_page_starts[idx]
+        ch_pages = (self.chapter_page_starts[idx+1] - ch_start) if idx + 1 < len(self.chapter_page_starts) else (self.total_pages - ch_start + 1)
+        offset_pages = target_page - ch_start
+        scroll_percent = offset_pages / ch_pages if ch_pages > 0 else 0.0
+        
+        return (idx, scroll_percent)
+
+    def chapter_to_page(self, chapter_index: int, scroll_percent: float = 0.0) -> int:
+        """Convert a chapter index and scroll percentage to a global page number."""
+        if not (0 <= chapter_index < len(self.spine)):
+            return 1
+            
+        ch_start = self.chapter_page_starts[chapter_index]
+        ch_pages = (self.chapter_page_starts[chapter_index+1] - ch_start) if chapter_index + 1 < len(self.chapter_page_starts) else (self.total_pages - ch_start + 1)
+        
+        offset = int(ch_pages * scroll_percent)
+        return ch_start + offset
 
     def _build_toc(self, toc_items: list) -> list[TocEntry]:
         """Recursively convert ebooklib TOC items to :class:`TocEntry` nodes."""
@@ -373,7 +414,7 @@ class EpubPanel(BaseViewerPanel):
 
         self.bottom_layout.addStretch()
 
-        jump_lbl = QLabel(tr("Chapter:"))
+        jump_lbl = QLabel(tr("Page:"))
         self.page_slider = QSlider(Qt.Orientation.Horizontal)
         self.page_slider.setMinimum(1)
         self.page_slider.setMaximumWidth(200)
@@ -431,11 +472,11 @@ class EpubPanel(BaseViewerPanel):
 
         self._populate_toc(self.model.toc, self.toc_model.invisibleRootItem())
 
-        total_chapters = len(self.model.spine)
-        if total_chapters > 0:
-            self.page_slider.setMaximum(total_chapters)
-            self.page_spinbox.setMaximum(total_chapters)
-            self.page_total_lbl.setText(f"/ {total_chapters}")
+        total_pages = self.model.total_pages
+        if total_pages > 0:
+            self.page_slider.setMaximum(total_pages)
+            self.page_spinbox.setMaximum(total_pages)
+            self.page_total_lbl.setText(f"/ {total_pages}")
 
         self._current_chapter_index = 0
         self._restore_progress()
@@ -500,7 +541,7 @@ class EpubPanel(BaseViewerPanel):
         if self._current_chapter_index < len(self.model.spine) - 1:
             self._load_chapter(self._current_chapter_index + 1)
 
-    def _load_chapter(self, index: int, scroll_y: int = 0, full_href: str | None = None) -> None:
+    def _load_chapter(self, index: int, scroll_y: int = 0, full_href: str | None = None, scroll_percent: float = 0.0) -> None:
         """Navigate the web view to the chapter at *index*.
 
         Only navigates to linear spine items (non-linear items are skipped so
@@ -510,13 +551,16 @@ class EpubPanel(BaseViewerPanel):
             index: Index into :attr:`_EpubModel.spine`.
             scroll_y: Vertical scroll position to restore after the page loads.
             full_href: The full href including any `#fragment` anchor, if available.
+            scroll_percent: The vertical scroll percentage to restore after the page loads.
         """
         if not (0 <= index < len(self.model.spine)):
             return
         self._current_chapter_index = index
-        chapter = self.model.spine[index]
         self._pending_scroll_y = scroll_y
+        self._pending_scroll_percent = scroll_percent
+        self._current_page = self.model.chapter_to_page(index, scroll_percent)
         
+        chapter = self.model.spine[index]
         target_href = full_href if full_href else chapter.href
         self.web_view.setUrl(QUrl(f"epub://book/{target_href}"))
         self._update_status()
@@ -550,6 +594,9 @@ class EpubPanel(BaseViewerPanel):
         if self._pending_scroll_y > 0:
             js_parts.append(f"window.scrollTo(0, {self._pending_scroll_y});")
             self._pending_scroll_y = 0
+        elif self._pending_scroll_percent > 0:
+            js_parts.append(f"window.scrollTo(0, Math.max(0, document.body.scrollHeight - window.innerHeight) * {self._pending_scroll_percent});")
+            self._pending_scroll_percent = 0.0
 
         self.web_view.page().runJavaScript(" ".join(js_parts))
 
@@ -575,10 +622,9 @@ class EpubPanel(BaseViewerPanel):
             self.web_view.findText(text)
 
     def _on_page_jumped(self, value: int) -> None:
-        """Called when slider or spinbox is used to jump to a chapter."""
-        idx = value - 1
-        if 0 <= idx < len(self.model.spine) and self._current_chapter_index != idx:
-            self._load_chapter(idx)
+        """Called when slider or spinbox is used to jump to an estimated page."""
+        idx, pct = self.model.page_to_chapter(value)
+        self._load_chapter(idx, scroll_percent=pct)
 
     # -----------------------------------------------------------------------
     # Status bar
@@ -586,11 +632,11 @@ class EpubPanel(BaseViewerPanel):
 
     def _update_status(self) -> None:
         m = self.model.metadata
-        curr = self._current_chapter_index + 1
         text = f"{m.author} · {m.publish_date}"
         self.status_lbl.setText(text)
         self.status_lbl.setToolTip(f"{m.title} ({m.language})")
 
+        curr = self._current_page
         self.page_slider.blockSignals(True)
         self.page_spinbox.blockSignals(True)
         self.page_slider.setValue(curr)

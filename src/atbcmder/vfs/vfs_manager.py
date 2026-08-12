@@ -270,6 +270,13 @@ def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:
         return item_path if os.path.isabs(item_path) else f"vfs://{item_path.lstrip('/')}"
 
     rest = base_vfs_uri[6:]  # strip "vfs://"
+    
+    if "::" in rest:
+        prefix, target = rest.rsplit("::", 1)
+        scheme = prefix.split("://")[0] if "://" in prefix else prefix
+        clean_item = item_path.lstrip("/")
+        return f"vfs://{scheme}://{clean_item}::{target}"
+
     if "://" in rest:
         scheme, target = rest.split("://", 1)
         authority = target.split("/", 1)[0]
@@ -289,6 +296,15 @@ def join_vfs_uri(base_vfs_uri: str, name: str) -> str:
         return os.path.join(base_vfs_uri, name)
         
     rest = base_vfs_uri[6:]
+    
+    if "::" in rest:
+        prefix, target = rest.rsplit("::", 1)
+        scheme, inner_path = prefix.split("://", 1) if "://" in prefix else (prefix, "")
+        if inner_path.startswith("//"):
+            inner_path = inner_path[2:]
+        new_path = posixpath.join("/" + inner_path, name).lstrip("/")
+        return f"vfs://{scheme}://{new_path}::{target}"
+        
     if "://" not in rest:
         return f"vfs://{posixpath.join(rest, name)}"
         

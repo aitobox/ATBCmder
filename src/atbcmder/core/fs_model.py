@@ -486,7 +486,8 @@ class DirectoryLoader(QThread):
             entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
             return entries
         except Exception as ex:
-            logger.debug("VFSManager load failed, trying VFSSessionCache fallback: %s", ex)
+            import traceback
+            logger.warning("VFSManager load failed for '%s': %s\n%s", vfs_uri, ex, traceback.format_exc())
 
         url_obj = parse_vfs_url(vfs_uri)
         scheme = url_obj.scheme if url_obj else ""

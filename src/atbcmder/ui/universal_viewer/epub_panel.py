@@ -19,7 +19,8 @@ from typing import Any
 from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QTreeView,
-    QPushButton, QLineEdit, QLabel, QMessageBox, QSlider, QSpinBox
+    QPushButton, QLineEdit, QLabel, QMessageBox, QSlider, QSpinBox,
+    QGridLayout
 )
 from PySide6.QtGui import QStandardItemModel, QStandardItem
 from .base_panel import BaseViewerPanel
@@ -406,18 +407,21 @@ class EpubPanel(BaseViewerPanel):
 
         # ── Bottom Bar: Status and Page Jump ─────────────────────────────────
         self.bottom_widget = QWidget()
-        self.bottom_layout = QHBoxLayout(self.bottom_widget)
+        self.bottom_layout = QGridLayout(self.bottom_widget)
         self.bottom_layout.setContentsMargins(6, 2, 6, 2)
 
         self.status_lbl = QLabel()
-        self.bottom_layout.addWidget(self.status_lbl)
+        self.bottom_layout.addWidget(self.status_lbl, 0, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
 
-        self.bottom_layout.addStretch()
+        center_widget = QWidget()
+        center_layout = QHBoxLayout(center_widget)
+        center_layout.setContentsMargins(0, 0, 0, 0)
 
         jump_lbl = QLabel(tr("Page:"))
         self.page_slider = QSlider(Qt.Orientation.Horizontal)
         self.page_slider.setMinimum(1)
-        self.page_slider.setMaximumWidth(200)
+        self.page_slider.setMinimumWidth(150)
+        self.page_slider.setMaximumWidth(300)
         self.page_slider.setTracking(False)  # only emit valueChanged when released
         self.page_slider.valueChanged.connect(self._on_page_jumped)
 
@@ -428,10 +432,16 @@ class EpubPanel(BaseViewerPanel):
 
         self.page_total_lbl = QLabel("/ 0")
 
-        self.bottom_layout.addWidget(jump_lbl)
-        self.bottom_layout.addWidget(self.page_slider)
-        self.bottom_layout.addWidget(self.page_spinbox)
-        self.bottom_layout.addWidget(self.page_total_lbl)
+        center_layout.addWidget(jump_lbl)
+        center_layout.addWidget(self.page_slider)
+        center_layout.addWidget(self.page_spinbox)
+        center_layout.addWidget(self.page_total_lbl)
+
+        self.bottom_layout.addWidget(center_widget, 0, 1, Qt.AlignmentFlag.AlignCenter)
+        
+        self.bottom_layout.setColumnStretch(0, 1)
+        self.bottom_layout.setColumnStretch(1, 0)
+        self.bottom_layout.setColumnStretch(2, 1)
 
         self._main_layout.addWidget(self.bottom_widget)
 

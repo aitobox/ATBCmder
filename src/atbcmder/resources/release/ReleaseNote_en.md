@@ -1,7 +1,13 @@
-CurrentVersion: 1.3.8
+CurrentVersion: 1.3.9
 
 Release Note:
 ===========
+
+## 1.3.9 (2026-08-12)
+
+- Added built-in EPUB reader (F3 quick view)
+- Implemented app upgrade detection mechanism
+- Fixed VFS worker freeze during file conflict resolution
 
 ## 1.3.8 (2026-08-08)
 

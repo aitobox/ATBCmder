@@ -267,11 +267,13 @@ class DirectoryLoader(QThread):
             return
         if self._is_network_vfs_uri(self._path):
             entries = self._load_network_vfs()
-            self.loaded.emit(entries, self._path)
+            if entries is not None:
+                self.loaded.emit(entries, self._path)
             return
         if self._path.startswith("smb://"):
             entries = self._load_network_vfs()
-            self.loaded.emit(entries, self._path)
+            if entries is not None:
+                self.loaded.emit(entries, self._path)
             return
         entries: list[FileEntry] = []
         try:
@@ -473,7 +475,10 @@ class DirectoryLoader(QThread):
                         continue
                     is_dir = item.get("type", "file") in ("directory", "dir") or bool(item.get("is_dir", False))
                     raw_size = item.get("size", 0)
-                    size = -1 if is_dir else int(raw_size if raw_size is not None else 0)
+                    try:
+                        size = -1 if is_dir else int(raw_size if raw_size is not None else 0)
+                    except (ValueError, TypeError):
+                        size = 0
                     raw_mtime = item.get("mtime", item.get("created", item.get("modified", 0.0)))
                     if hasattr(raw_mtime, "timestamp"):
                         mtime = float(raw_mtime.timestamp())
@@ -493,6 +498,18 @@ class DirectoryLoader(QThread):
                 entries.append(fe)
 
             entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
+            
+            from atbcmder.vfs.base_network import parse_vfs_url
+            import dataclasses
+            url_obj = parse_vfs_url(vfs_uri)
+            if url_obj:
+                remote_path = url_obj.path.rstrip("/")
+                if remote_path and remote_path != "/":
+                    parent_path = remote_path.rsplit("/", 1)[0] or "/"
+                    new_url = dataclasses.replace(url_obj, path=parent_path + "/")
+                    parent_uri = new_url.uri
+                    entries.insert(0, FileEntry.virtual(name='..', is_dir=True, path=parent_uri, size=-1, mtime=0.0))
+
             return entries
         except Exception as ex:
             logger.debug("VFSManager load failed, trying VFSSessionCache fallback: %s", ex)
@@ -502,7 +519,7 @@ class DirectoryLoader(QThread):
 
         if scheme and get_driver(scheme) is None:
             self.error.emit(tr("DirectoryLoader: no driver registered for scheme '%s'") % scheme, vfs_uri)
-            return []
+            return None
 
         driver = VFSSessionCache.get_or_connect(vfs_uri)
         if not driver:
@@ -511,7 +528,7 @@ class DirectoryLoader(QThread):
             else:
                 msg = f"Could not connect to network server '{vfs_uri}'. Check host, credentials, or path."
             self.error.emit(msg, vfs_uri)
-            return []
+            return None
 
         remote_path = url_obj.path if url_obj else ""
 
@@ -519,11 +536,11 @@ class DirectoryLoader(QThread):
             remote_entries = driver.listdir(remote_path)
             if not remote_entries and getattr(driver, "last_error", None):
                 self.error.emit(tr("Could not load directory: %s") % driver.last_error, vfs_uri)
-                return []
+                return None
         except Exception as exc:
             logger.error("DirectoryLoader: listdir(%r) failed: %s", remote_path, exc)
             self.error.emit(tr("Could not load directory: %s") % str(exc), vfs_uri)
-            return []
+            return None
 
         entries: list[FileEntry] = []
         for rentry in remote_entries:
@@ -551,6 +568,17 @@ class DirectoryLoader(QThread):
             entries.append(fe)
 
         entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
+
+        from atbcmder.vfs.base_network import parse_vfs_url
+        import dataclasses
+        if url_obj:
+            remote_path = url_obj.path.rstrip("/")
+            if remote_path and remote_path != "/":
+                parent_path = remote_path.rsplit("/", 1)[0] or "/"
+                new_url = dataclasses.replace(url_obj, path=parent_path + "/")
+                parent_uri = new_url.uri
+                entries.insert(0, FileEntry.virtual(name='..', is_dir=True, path=parent_uri, size=-1, mtime=0.0))
+
         return entries
 
     # ---------------------------------------------------------------------------

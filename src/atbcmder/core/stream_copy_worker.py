@@ -19,6 +19,9 @@ from atbcmder.core.i18n import tr
 if TYPE_CHECKING:
     from fsspec.spec import AbstractFileSystem
 
+class CancelledError(Exception):
+    pass
+
 
 def stream_copy_file(
     src_fs: AbstractFileSystem,
@@ -43,8 +46,6 @@ def stream_copy_file(
             df.write(chunk)
             if progress_callback:
                 progress_callback(len(chunk))
-            time.sleep(0.001)
-
 
 
 class StreamCopyWorker(BaseTransferWorker):
@@ -258,19 +259,34 @@ class StreamCopyWorker(BaseTransferWorker):
                     def on_progress(chunk_len: int) -> None:
                         self._check_paused()
                         if self._cancelled:
-                            return
+                            raise CancelledError()
                         self._bytes_copied += chunk_len
                         self._emit_detailed_progress(item_name)
 
                     self._emit_detailed_progress(item_name)
-                    stream_copy_file(
-                        src_fs,
-                        clean_src,
-                        dst_fs,
-                        final_dest_path,
-                        chunk_size=self.chunk_size,
-                        progress_callback=on_progress,
-                    )
+                    try:
+                        stream_copy_file(
+                            src_fs,
+                            clean_src,
+                            dst_fs,
+                            final_dest_path,
+                            chunk_size=self.chunk_size,
+                            progress_callback=on_progress,
+                        )
+                        # Invalidate cache for parent dir H5
+                        dst_parent = dst_fs._parent(final_dest_path)
+                        if dst_parent in self._dir_ls_cache:
+                            self._dir_ls_cache[dst_parent].add(final_dest_path.strip("/"))
+                    except CancelledError:
+                        self.operation_failed.emit(tr("Operation cancelled"))
+                        self.finished.emit(False, tr("Operation cancelled"))
+                        self.operation_completed.emit(False, tr("Operation cancelled"))
+                        return
+                    except Exception as e:
+                        self.operation_failed.emit(str(e))
+                        self.finished.emit(False, str(e))
+                        self.operation_completed.emit(False, str(e))
+                        return
 
                     if self.is_move and not self._cancelled:
                         src_fs.rm(clean_src)
@@ -281,6 +297,8 @@ class StreamCopyWorker(BaseTransferWorker):
                 elif src_fs.isdir(clean_src):
                     target_base_dir = target_item_path
                     self._safe_makedirs(dst_fs, target_base_dir)
+                    
+                    _copy_errors = 0
 
                     for root, dirs, files in src_fs.walk(clean_src):
                         if self._cancelled:
@@ -310,24 +328,37 @@ class StreamCopyWorker(BaseTransferWorker):
                             def on_progress(chunk_len: int, d_name: str = display_name) -> None:
                                 self._check_paused()
                                 if self._cancelled:
-                                    return
+                                    raise CancelledError()
                                 self._bytes_copied += chunk_len
                                 self._emit_detailed_progress(d_name)
 
                             self._emit_detailed_progress(display_name)
-                            stream_copy_file(
-                                src_fs,
-                                s_file,
-                                dst_fs,
-                                final_d_file,
-                                chunk_size=self.chunk_size,
-                                progress_callback=on_progress,
-                            )
-                            self._files_copied += 1
-                            self._emit_detailed_progress(display_name)
+                            try:
+                                stream_copy_file(
+                                    src_fs,
+                                    s_file,
+                                    dst_fs,
+                                    final_d_file,
+                                    chunk_size=self.chunk_size,
+                                    progress_callback=on_progress,
+                                )
+                                # Invalidate cache for parent dir H5
+                                dst_parent = dst_fs._parent(final_d_file)
+                                if dst_parent in self._dir_ls_cache:
+                                    self._dir_ls_cache[dst_parent].add(final_d_file.strip("/"))
+                                self._files_copied += 1
+                                self._emit_detailed_progress(display_name)
+                            except CancelledError:
+                                break
+                            except Exception as e:
+                                _copy_errors += 1
+                                self.operation_failed.emit(tr("Error copying file: ") + str(e))
 
                     if self.is_move and not self._cancelled:
-                        src_fs.rm(clean_src, recursive=True)
+                        if _copy_errors == 0:
+                            src_fs.rm(clean_src, recursive=True)
+                        else:
+                            self.operation_failed.emit(tr(f"Source preserved due to {_copy_errors} copy errors."))
 
             if self._cancelled:
                 self.operation_failed.emit(tr("Operation cancelled"))

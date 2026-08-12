@@ -45,12 +45,6 @@ class NetworkTransferWorker(BaseTransferWorker):
         self._mutex.unlock()
         self.resume()
 
-    def pause(self) -> None:
-        self._paused = True
-
-    def resume(self) -> None:
-        self._paused = False
-        self._pause_cond.wakeAll()
 
     def resolve_conflict(self, resolution: str) -> None:
         self._mutex.lock()
@@ -367,11 +361,6 @@ class NetworkTransferWorker(BaseTransferWorker):
                         self._bytes_copied += os.lstat(src).st_size
                     except OSError:
                         pass
-                    if is_move:
-                        try:
-                            os.unlink(src)
-                        except OSError as e:
-                            self._errors.append(f"{src}: {e}")
                     return
                 # overwrite
                 try:
@@ -432,11 +421,6 @@ class NetworkTransferWorker(BaseTransferWorker):
                     f, b = self._scan_local_recursive(src)
                     self._files_copied += f
                     self._bytes_copied += b
-                    if is_move:
-                        try:
-                            os.unlink(src)
-                        except OSError as e:
-                            self._errors.append(f"{src}: {e}")
                     return
                 # overwrite
                 try:
@@ -513,9 +497,6 @@ class NetworkTransferWorker(BaseTransferWorker):
                 if res == "skip":
                     self._files_copied += 1
                     self._bytes_copied += max(0, stat_info.size)
-                    if is_move:
-                        if not vfs.remove(src_path):
-                            self._errors.append(f"Failed to remove source: {src_path}")
                     return
                 # overwrite
                 try:
@@ -601,11 +582,6 @@ class NetworkTransferWorker(BaseTransferWorker):
                         self._bytes_copied += os.path.getsize(src)
                     except OSError:
                         pass
-                    if is_move:
-                        try:
-                            os.unlink(src)
-                        except OSError as e:
-                            self._errors.append(f"Failed to remove {src}: {e}")
                     return
                 # overwrite
                 stat_info = vfs.stat(dest_path)
@@ -698,9 +674,6 @@ class NetworkTransferWorker(BaseTransferWorker):
                 if res == "skip":
                     self._files_copied += 1
                     self._bytes_copied += max(0, stat_info.size)
-                    if is_move:
-                        if not src_vfs.remove(src_path):
-                            self._errors.append(f"Failed to remove source: {src_path}")
                     return
                 # overwrite
                 dst_stat = dest_vfs.stat(dest_path)

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<CONFIG app_version="1.3.9">
+<CONFIG app_version="1.4.0">
   <ai_enabled Value="true"/>
   <provider Value="gemini"/>
   <ai_timeout_seconds Value="20"/>

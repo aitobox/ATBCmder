@@ -1,7 +1,13 @@
-CurrentVersion: 1.3.9
+CurrentVersion: 1.4.0
 
 Release Note:
 ===========
+
+## 1.4.0 (2026-08-12)
+
+- Deep VFS network fixes: multi-encoding support, protocol drivers, chained archive mounting, and conflict resolution
+- Enhanced app upgrade module: SSL verification fixes, DMG download validation, and UI integration
+- Release note UI: display full version history during automatic updates
 
 ## 1.3.9 (2026-08-12)
 

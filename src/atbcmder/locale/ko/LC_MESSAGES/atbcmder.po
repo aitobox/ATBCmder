@@ -19,7 +19,7 @@ msgstr "%d개 차이점"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
-msgstr ""
+msgstr "%d개 파일, %d개 폴더"
 
 #: src/atbcmder/ui/main_window.py:5291
 msgid "%d items"
@@ -48,7 +48,7 @@ msgstr "%s$"
 
 #: src/atbcmder/core/file_ops.py:600
 msgid "%s %d item(s)"
-msgstr ""
+msgstr "%s %d개 항목"
 
 #: src/atbcmder/ui/main_window.py:5361
 msgid "%s %d matching items"
@@ -185,7 +185,7 @@ msgstr "(알 수 없음)"
 
 #: src/atbcmder/core/file_ops.py:596
 msgid "... and %d more errors"
-msgstr ""
+msgstr "... 그리고 %d개의 추가 오류"
 
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
@@ -255,12 +255,16 @@ msgid ""
 "sk Access is a separate macOS permission for protected user data"
 ".</i>"
 msgstr ""
+"<i>App Sandbox에는 루트 디렉터리 액세스가 필요합니다. 전체 디스크 액세스는 보호된 사용자 데이터에 대한"
+" 별도의 macOS 권한입니다.</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:108
 msgid ""
 "<i>macOS does not provide an API for granting Full Disk Access. "
 "It must be enabled manually in System Settings.</i>"
 msgstr ""
+"<i>macOS는 전체 디스크 액세스 권한을 부여하기 위한 API를 제공하지 않습니다. 시스템 설정에서 수동으로 활"
+"성화해야 합니다.</i>"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:454
 #: src/atbcmder/ui/connection_manager_dialog.py:469
@@ -311,6 +315,8 @@ msgid ""
 "on:\n\n%s\n\nPlease choose an authorization option below to gran"
 "t access."
 msgstr ""
+"ATBCmder에서는 다음 위치에 액세스할 수 있는 권한이 필요합니다.\n\n%s\n\n액세스 권한을 부여하려면 아"
+"래 승인 옵션을 선택하세요."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
@@ -549,7 +555,7 @@ msgid ""
 "Are you sure you want to PERMANENTLY delete the selected files f"
 "rom the network share?\n(Network files cannot be sent to the Tra"
 "sh)"
-msgstr ""
+msgstr "네트워크 공유에서 선택한 파일을 영구적으로 삭제하시겠습니까?\n(네트워크 파일은 휴지통으로 보낼 수 없습니다)"
 
 #: src/atbcmder/ui/main_window.py:3153
 msgid "Are you sure you want to delete %d item(s)?"
@@ -785,7 +791,7 @@ msgstr "통계 계산"
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr ""
+msgstr "계산 중..."
 
 #: src/atbcmder/ui/main_window.py:3782
 msgid "Calculation cancelled"
@@ -986,7 +992,7 @@ msgstr "체크섬 파일이 성공적으로 저장되었습니다."
 #: src/atbcmder/ui/quick_view_panel.py:159
 #: src/atbcmder/ui/quick_view_panel.py:280
 msgid "Checksums / Stats"
-msgstr ""
+msgstr "체크섬/통계"
 
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
@@ -999,7 +1005,7 @@ msgstr "청크 크기 사전 설정:"
 
 #: src/atbcmder/ui/options/page_general.py:94
 msgid "Classic"
-msgstr ""
+msgstr "클래식"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1465,7 +1471,7 @@ msgstr "파일 덮어쓰기 확인"
 
 #: src/atbcmder/ui/main_window.py:3179
 msgid "Confirm Network Delete"
-msgstr ""
+msgstr "네트워크 삭제 확인"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -1559,7 +1565,7 @@ msgstr "연결 세부정보"
 #: src/atbcmder/ui/connection_manager_dialog.py:56
 #: src/atbcmder/ui/network_connection_dialog.py:40
 msgid "Connection failed"
-msgstr ""
+msgstr "연결 실패"
 
 #: src/atbcmder/ui/network_connection_dialog.py:182
 msgid "Connection failed: %s"
@@ -1568,11 +1574,11 @@ msgstr "연결 실패: %s"
 #: src/atbcmder/ui/connection_manager_dialog.py:54
 #: src/atbcmder/ui/network_connection_dialog.py:38
 msgid "Connection successful ✓"
-msgstr ""
+msgstr "연결 성공 ✓"
 
 #: src/atbcmder/ui/quick_view_panel.py:230
 msgid "Contents:"
-msgstr ""
+msgstr "내용:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:31
 msgid "Context Menu"
@@ -1585,7 +1591,7 @@ msgstr "케이스 변환:"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Copied"
-msgstr ""
+msgstr "복사됨"
 
 #: src/atbcmder/ui/main_window.py:1087
 #: src/atbcmder/ui/main_window.py:1869
@@ -1822,7 +1828,7 @@ msgstr "올바른 링크"
 #: src/atbcmder/ui/main_window.py:2096
 #: src/atbcmder/ui/main_window.py:2152
 msgid "Could not connect to network share."
-msgstr ""
+msgstr "네트워크 공유에 연결할 수 없습니다."
 
 #: src/atbcmder/ui/main_window.py:3373
 msgid "Could not create link for %s:\n%s"
@@ -1831,7 +1837,7 @@ msgstr "%s에 대한 링크를 생성할 수 없습니다:\n%s"
 #: src/atbcmder/core/fs_model.py:500
 #: src/atbcmder/core/fs_model.py:504
 msgid "Could not load directory: %s"
-msgstr ""
+msgstr "디렉터리를 로드할 수 없습니다: %s"
 
 #: src/atbcmder/ui/viewer.py:100
 #: src/atbcmder/ui/editor.py:82
@@ -1840,7 +1846,7 @@ msgstr "파일을 로드할 수 없습니다:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:62
 msgid "Could not load image file."
-msgstr ""
+msgstr "이미지 파일을 로드할 수 없습니다."
 
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
@@ -1978,7 +1984,7 @@ msgstr "DSX 플러그인 옵션"
 
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Dark"
-msgstr ""
+msgstr "어둠"
 
 #: src/atbcmder/ui/main_window.py:1937
 #: src/atbcmder/core/vfs_table_model.py:229
@@ -2041,7 +2047,7 @@ msgstr "전체 파일 목록 삭제"
 
 #: src/atbcmder/ui/main_window.py:3184
 msgid "Delete Network Files"
-msgstr ""
+msgstr "네트워크 파일 삭제"
 
 #: src/atbcmder/ui/main_window.py:3162
 msgid "Delete Progress"
@@ -2082,7 +2088,7 @@ msgstr "선택한파일목록삭제"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
-msgstr ""
+msgstr "%d개 항목을 삭제했습니다."
 
 #: src/atbcmder/ui/main_window.py:4973
 msgid "Describe files to find..."
@@ -2100,7 +2106,7 @@ msgstr "모두 선택 취소"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:273
 msgid "Deselect All Items"
-msgstr ""
+msgstr "모든 항목 선택 취소"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:484
 msgid "Deselect All with Current Extension"
@@ -2225,7 +2231,7 @@ msgstr "디렉토리핫리스트정렬 기준"
 
 #: src/atbcmder/core/fs_model.py:483
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
-msgstr ""
+msgstr "DirectoryLoader: '%s' 구성표에 등록된 드라이버가 없습니다."
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
@@ -2305,7 +2311,7 @@ msgstr "Cm 명령을 수행하십시오."
 
 #: src/atbcmder/ui/main_window.py:198
 msgid "Do the same for all remaining items"
-msgstr ""
+msgstr "나머지 모든 항목에 대해 동일한 작업을 수행합니다."
 
 #: src/atbcmder/ui/main_window.py:4298
 msgid "Do you really want to delete log file (%s)?"
@@ -2326,7 +2332,7 @@ msgstr "두 번 클릭 동작:"
 #: src/atbcmder/ui/main_window.py:2124
 #: src/atbcmder/ui/main_window.py:2130
 msgid "Download Error"
-msgstr ""
+msgstr "다운로드 오류"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:168
 msgid "Download Files"
@@ -2619,15 +2625,15 @@ msgstr "파일 저장 오류"
 
 #: src/atbcmder/ui/file_panel.py:1596
 msgid "Error loading directory: %s"
-msgstr ""
+msgstr "디렉터리 로드 중 오류 발생: %s"
 
 #: src/atbcmder/ui/quick_view_panel.py:238
 msgid "Error reading file: %s"
-msgstr ""
+msgstr "파일 읽기 오류: %s"
 
 #: src/atbcmder/ui/file_panel.py:1468
 msgid "Error: %s"
-msgstr ""
+msgstr "오류: %s"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
@@ -2758,7 +2764,7 @@ msgstr "외부 아카이브 프로그램"
 
 #: src/atbcmder/ui/permission_onboarding.py:138
 msgid "External Disks Access Granted ✓"
-msgstr ""
+msgstr "외부 디스크 액세스 허용됨 ✓"
 
 #: src/atbcmder/ui/options/page_editor.py:106
 msgid "External Editor"
@@ -2855,11 +2861,11 @@ msgstr "실패"
 
 #: src/atbcmder/ui/main_window.py:2124
 msgid "Failed to download remote file."
-msgstr ""
+msgstr "원격 파일을 다운로드하지 못했습니다."
 
 #: src/atbcmder/ui/main_window.py:110
 msgid "Failed to download remote file: %s"
-msgstr ""
+msgstr "원격 파일을 다운로드하지 못했습니다: %s"
 
 #: src/atbcmder/ui/main_window.py:4596
 msgid "Failed to export configuration: {0}"
@@ -2871,11 +2877,11 @@ msgstr "구성을 가져오지 못했습니다: {0}"
 
 #: src/atbcmder/ui/main_window.py:138
 msgid "Failed to upload file to remote server: %s"
-msgstr ""
+msgstr "원격 서버에 파일을 업로드하지 못했습니다: %s"
 
 #: src/atbcmder/ui/main_window.py:2170
 msgid "Failed to upload remote file."
-msgstr ""
+msgstr "원격 파일을 업로드하지 못했습니다."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:498
 msgid "Failed: %s"
@@ -3234,7 +3240,7 @@ msgstr "폴더"
 
 #: src/atbcmder/ui/permission_onboarding.py:141
 msgid "Folder Access Granted ✓"
-msgstr ""
+msgstr "폴더 액세스 허용됨 ✓"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
@@ -3478,12 +3484,12 @@ msgstr "외부 디스크 접근 권한 부여 (/Volumes)"
 #: src/atbcmder/ui/permission_onboarding.py:96
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
-msgstr ""
+msgstr "폴더(%s)에 대한 액세스 권한 부여"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
 msgid "Grant Access to Root Directory (/)"
-msgstr ""
+msgstr "루트 디렉터리에 대한 액세스 권한 부여(/)"
 
 #: src/atbcmder/ui/main_window.py:1661
 #: src/atbcmder/ui/permission_onboarding.py:26
@@ -3757,13 +3763,13 @@ msgstr "내부 뷰어"
 
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
-msgstr ""
+msgstr "잘못된 URI"
 
 #: src/atbcmder/ui/main_window.py:2091
 #: src/atbcmder/ui/main_window.py:2147
 #: src/atbcmder/core/fs_model.py:556
 msgid "Invalid VFS path: %s"
-msgstr ""
+msgstr "잘못된 VFS 경로: %s"
 
 #: src/atbcmder/ui/main_window.py:1212
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -3891,7 +3897,7 @@ msgstr "왼쪽: %d줄  |  오른쪽: %d줄  |  %d개 차이점"
 
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Light"
-msgstr ""
+msgstr "빛"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:251
 msgid "List View Mode"
@@ -3958,7 +3964,7 @@ msgstr "로드 탭"
 
 #: src/atbcmder/ui/file_panel.py:1051
 msgid "Loading directory contents..."
-msgstr ""
+msgstr "디렉터리 콘텐츠 로드 중..."
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -4041,7 +4047,7 @@ msgstr "긴 날짜/시간 형식:"
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
 msgid "MD5:"
-msgstr ""
+msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
@@ -4259,7 +4265,7 @@ msgstr "창 최소화"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Minimize to system tray"
-msgstr ""
+msgstr "시스템 트레이로 최소화"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
@@ -4375,7 +4381,7 @@ msgstr "확인 없이 이동"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
-msgstr ""
+msgstr "이동됨"
 
 #: src/atbcmder/ui/main_window.py:1147
 msgid "Multi-&Rename Tool"
@@ -4411,7 +4417,7 @@ msgstr "내 서버(선택 사항)"
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
-msgstr ""
+msgstr "해당 없음"
 
 #: src/atbcmder/ui/main_window.py:1925
 #: src/atbcmder/core/fs_model.py:69
@@ -4612,11 +4618,11 @@ msgstr "계산할 디렉터리가 없습니다"
 
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
-msgstr ""
+msgstr "구성표에 대한 드라이버를 찾을 수 없습니다: %s"
 
 #: src/atbcmder/core/vfs_table_model.py:158
 msgid "No filesystem available."
-msgstr ""
+msgstr "사용 가능한 파일 시스템이 없습니다."
 
 #: src/atbcmder/ui/main_window.py:5183
 msgid "No filter is active"
@@ -4662,7 +4668,7 @@ msgstr "사용할 수 없음"
 
 #: src/atbcmder/core/fs_model.py:1086
 msgid "Not a directory: %s"
-msgstr ""
+msgstr "디렉토리가 아닙니다: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -4734,7 +4740,7 @@ msgstr "파일/디렉토리 열기"
 
 #: src/atbcmder/ui/permission_onboarding.py:71
 msgid "Open Full Disk Access Settings…"
-msgstr ""
+msgstr "전체 디스크 액세스 설정 열기…"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -4769,7 +4775,7 @@ msgstr "환경설정 열기"
 msgid ""
 "Open System Settings → Privacy & Security → Full Disk Access, th"
 "en enable ATBCmder manually."
-msgstr ""
+msgstr "시스템 설정 → 개인 정보 보호 및 보안 → 전체 디스크 액세스를 연 다음 ATBCmder를 수동으로 활성화합니다."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -4826,13 +4832,15 @@ msgstr "관련 프로그램으로 열기"
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
 msgid "Opening file picker…"
-msgstr ""
+msgstr "파일 선택기 여는 중…"
 
 #: src/atbcmder/ui/permission_onboarding.py:73
 msgid ""
 "Opens macOS System Settings → Privacy & Security → Full Disk Acc"
 "ess.\nmacOS requires this permission to be enabled manually."
 msgstr ""
+"macOS 시스템 설정 → 개인 정보 보호 및 보안 → 전체 디스크 액세스를 엽니다.\nmacOS에서는 이 권한을 "
+"수동으로 활성화해야 합니다."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -4849,7 +4857,7 @@ msgstr "작업 실패"
 #: src/atbcmder/core/stream_copy_worker.py:307
 #: src/atbcmder/core/stream_copy_worker.py:308
 msgid "Operation cancelled"
-msgstr ""
+msgstr "작업이 취소되었습니다."
 
 #: src/atbcmder/ui/archive_dlg.py:433
 #: src/atbcmder/ui/split_link_dlg.py:327
@@ -5674,7 +5682,7 @@ msgstr "오른쪽 누락"
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
-msgstr ""
+msgstr "루트 디렉터리 액세스 권한 부여"
 
 #: src/atbcmder/ui/main_window.py:1333
 msgid "Run &Terminal"
@@ -5704,7 +5712,7 @@ msgstr "런타임 속성"
 #: src/atbcmder/ui/quick_view_panel.py:163
 #: src/atbcmder/ui/quick_view_panel.py:243
 msgid "SHA256:"
-msgstr ""
+msgstr "SHA256:"
 
 #: src/atbcmder/ui/main_window.py:4394
 msgid "SMB VFS"
@@ -5714,13 +5722,13 @@ msgstr "SMB VFS"
 msgid ""
 "SMB connection requires a share name in Remote Path.\nExample: /"
 "NASPool or /share"
-msgstr ""
+msgstr "SMB 연결에는 원격 경로에 공유 이름이 필요합니다.\n예: /NASPool 또는 /share"
 
 #: src/atbcmder/vfs/samba_mounter.py:63
 msgid ""
 "SMB connection requires a share name in path (e.g. smb://host/Sh"
 "areName)"
-msgstr ""
+msgstr "SMB 연결에는 경로에 공유 이름이 필요합니다(예: smb://host/ShareName)."
 
 #: src/atbcmder/ui/editor.py:31
 #: src/atbcmder/ui/editor.py:146
@@ -5998,7 +6006,7 @@ msgstr "모든 파일 선택"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:269
 msgid "Select All Items"
-msgstr ""
+msgstr "모든 항목 선택"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:262
 msgid "Select All with Current Extension"
@@ -6353,7 +6361,7 @@ msgstr "플러그인 설치"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
-msgstr ""
+msgstr "공유 이름이 필요합니다"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
@@ -6507,7 +6515,7 @@ msgstr "가로 탭 표시"
 #: src/atbcmder/ui/main_window.py:558
 #: src/atbcmder/ui/main_window.py:877
 msgid "Show Main Window"
-msgstr ""
+msgstr "기본 창 표시"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:423
 msgid "Show Menu Bar"
@@ -7584,7 +7592,7 @@ msgstr "양도권"
 #: src/atbcmder/core/stream_copy_worker.py:310
 #: src/atbcmder/core/stream_copy_worker.py:311
 msgid "Transfer completed successfully"
-msgstr ""
+msgstr "전송이 성공적으로 완료되었습니다"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"
@@ -7661,7 +7669,7 @@ msgstr "대문자"
 
 #: src/atbcmder/ui/permission_onboarding.py:153
 msgid "Unable to Open System Settings"
-msgstr ""
+msgstr "시스템 설정을 열 수 없습니다"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
@@ -7744,7 +7752,7 @@ msgstr "업데이트된 파일 위치:"
 #: src/atbcmder/ui/main_window.py:2170
 #: src/atbcmder/ui/main_window.py:2176
 msgid "Upload Error"
-msgstr ""
+msgstr "업로드 오류"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:488
 msgid "Upload Files"
@@ -8180,12 +8188,14 @@ msgid ""
 "permissions.\n\nYou can open System Settings below and manually "
 "allow ATBCmder to access protected data."
 msgstr ""
+"macOS는 일반 파일 시스템 권한과 별도로 일부 사용자 데이터를 보호합니다.\n\n아래 시스템 설정을 열고 ATB"
+"Cmder가 보호된 데이터에 액세스하도록 수동으로 허용할 수 있습니다."
 
 #: src/atbcmder/vfs/sftp_vfs.py:45
 msgid ""
 "paramiko is required for SFTP. Install with: conda install -n AT"
 "BCmder paramiko"
-msgstr ""
+msgstr "SFTP에는 paramiko가 필요합니다. 다음으로 설치: conda install -n ATBCmder paramiko"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:138
 msgid "password (not stored unless 'Remember' is checked)"

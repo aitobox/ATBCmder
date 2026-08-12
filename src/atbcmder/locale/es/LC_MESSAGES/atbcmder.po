@@ -19,7 +19,7 @@ msgstr "%d diferencias"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
-msgstr ""
+msgstr "%d archivos, %d carpetas"
 
 #: src/atbcmder/ui/main_window.py:5291
 msgid "%d items"
@@ -48,7 +48,7 @@ msgstr "%s$"
 
 #: src/atbcmder/core/file_ops.py:600
 msgid "%s %d item(s)"
-msgstr ""
+msgstr "%s %d artículo(s)"
 
 #: src/atbcmder/ui/main_window.py:5361
 msgid "%s %d matching items"
@@ -185,7 +185,7 @@ msgstr "(desconocido)"
 
 #: src/atbcmder/core/file_ops.py:596
 msgid "... and %d more errors"
-msgstr ""
+msgstr "... y %d errores más"
 
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
@@ -255,12 +255,18 @@ msgid ""
 "sk Access is a separate macOS permission for protected user data"
 ".</i>"
 msgstr ""
+"<i>App Sandbox requiere acceso al directorio raíz. El acceso tot"
+"al al disco es un permiso independiente de macOS para los datos "
+"de usuario protegidos.</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:108
 msgid ""
 "<i>macOS does not provide an API for granting Full Disk Access. "
 "It must be enabled manually in System Settings.</i>"
 msgstr ""
+"<i>macOS no proporciona una API para otorgar acceso total al dis"
+"co. Debe habilitarse manualmente en Configuración del sistema.</"
+"i>"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:454
 #: src/atbcmder/ui/connection_manager_dialog.py:469
@@ -313,6 +319,9 @@ msgid ""
 "on:\n\n%s\n\nPlease choose an authorization option below to gran"
 "t access."
 msgstr ""
+"ATBCmder requiere su permiso para acceder a la siguiente ubicaci"
+"ón:\n\n%s\n\nElija una de las opciones de autorización a continu"
+"ación para otorgar acceso."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
@@ -554,6 +563,9 @@ msgid ""
 "rom the network share?\n(Network files cannot be sent to the Tra"
 "sh)"
 msgstr ""
+"¿Está seguro de que desea eliminar PERMANENTEMENTE los archivos "
+"seleccionados del recurso compartido de red?\n(Los archivos de r"
+"ed no se pueden enviar a la Papelera)"
 
 #: src/atbcmder/ui/main_window.py:3153
 msgid "Are you sure you want to delete %d item(s)?"
@@ -791,7 +803,7 @@ msgstr "Calcular estadísticas"
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr ""
+msgstr "Calculando..."
 
 #: src/atbcmder/ui/main_window.py:3782
 msgid "Calculation cancelled"
@@ -996,7 +1008,7 @@ msgstr "El archivo de suma de comprobación se guardó correctamente."
 #: src/atbcmder/ui/quick_view_panel.py:159
 #: src/atbcmder/ui/quick_view_panel.py:280
 msgid "Checksums / Stats"
-msgstr ""
+msgstr "Sumas de comprobación/Estadísticas"
 
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
@@ -1009,7 +1021,7 @@ msgstr "Preestablecido de tamaño de fragmento:"
 
 #: src/atbcmder/ui/options/page_general.py:94
 msgid "Classic"
-msgstr ""
+msgstr "Clásico"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1475,7 +1487,7 @@ msgstr "Confirmar sobrescritura de archivos"
 
 #: src/atbcmder/ui/main_window.py:3179
 msgid "Confirm Network Delete"
-msgstr ""
+msgstr "Confirmar eliminación de red"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -1569,7 +1581,7 @@ msgstr "Detalles de conexión"
 #: src/atbcmder/ui/connection_manager_dialog.py:56
 #: src/atbcmder/ui/network_connection_dialog.py:40
 msgid "Connection failed"
-msgstr ""
+msgstr "La conexión falló"
 
 #: src/atbcmder/ui/network_connection_dialog.py:182
 msgid "Connection failed: %s"
@@ -1578,11 +1590,11 @@ msgstr "Error de conexión: %s"
 #: src/atbcmder/ui/connection_manager_dialog.py:54
 #: src/atbcmder/ui/network_connection_dialog.py:38
 msgid "Connection successful ✓"
-msgstr ""
+msgstr "Conexión exitosa ✓"
 
 #: src/atbcmder/ui/quick_view_panel.py:230
 msgid "Contents:"
-msgstr ""
+msgstr "Contenido:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:31
 msgid "Context Menu"
@@ -1595,7 +1607,7 @@ msgstr "Convertir caso:"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Copied"
-msgstr ""
+msgstr "Copiado"
 
 #: src/atbcmder/ui/main_window.py:1087
 #: src/atbcmder/ui/main_window.py:1869
@@ -1832,7 +1844,7 @@ msgstr "Enlaces correctos"
 #: src/atbcmder/ui/main_window.py:2096
 #: src/atbcmder/ui/main_window.py:2152
 msgid "Could not connect to network share."
-msgstr ""
+msgstr "No se pudo conectar al recurso compartido de red."
 
 #: src/atbcmder/ui/main_window.py:3373
 msgid "Could not create link for %s:\n%s"
@@ -1841,7 +1853,7 @@ msgstr "No se pudo crear el enlace para %s:\n%s"
 #: src/atbcmder/core/fs_model.py:500
 #: src/atbcmder/core/fs_model.py:504
 msgid "Could not load directory: %s"
-msgstr ""
+msgstr "No se pudo cargar el directorio: %s"
 
 #: src/atbcmder/ui/viewer.py:100
 #: src/atbcmder/ui/editor.py:82
@@ -1850,7 +1862,7 @@ msgstr "No se pudo cargar el archivo:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:62
 msgid "Could not load image file."
-msgstr ""
+msgstr "No se pudo cargar el archivo de imagen."
 
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
@@ -1988,7 +2000,7 @@ msgstr "Opciones del complemento DSX"
 
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Dark"
-msgstr ""
+msgstr "oscuro"
 
 #: src/atbcmder/ui/main_window.py:1937
 #: src/atbcmder/core/vfs_table_model.py:229
@@ -2051,7 +2063,7 @@ msgstr "Eliminar lista completa de archivos"
 
 #: src/atbcmder/ui/main_window.py:3184
 msgid "Delete Network Files"
-msgstr ""
+msgstr "Eliminar archivos de red"
 
 #: src/atbcmder/ui/main_window.py:3162
 msgid "Delete Progress"
@@ -2092,7 +2104,7 @@ msgstr "Eliminar lista de archivos seleccionados"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
-msgstr ""
+msgstr "%d elementos eliminados"
 
 #: src/atbcmder/ui/main_window.py:4973
 msgid "Describe files to find..."
@@ -2110,7 +2122,7 @@ msgstr "Deseleccionar todo"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:273
 msgid "Deselect All Items"
-msgstr ""
+msgstr "Deseleccionar todos los elementos"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:484
 msgid "Deselect All with Current Extension"
@@ -2235,7 +2247,7 @@ msgstr "DirectorioHotlistOrdenar por"
 
 #: src/atbcmder/core/fs_model.py:483
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
-msgstr ""
+msgstr "DirectoryLoader: ningún controlador registrado para el esquema '%s'"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
@@ -2315,7 +2327,7 @@ msgstr "Hacer cualquier comando cm"
 
 #: src/atbcmder/ui/main_window.py:198
 msgid "Do the same for all remaining items"
-msgstr ""
+msgstr "Haz lo mismo con todos los elementos restantes."
 
 #: src/atbcmder/ui/main_window.py:4298
 msgid "Do you really want to delete log file (%s)?"
@@ -2336,7 +2348,7 @@ msgstr "Acción de doble clic:"
 #: src/atbcmder/ui/main_window.py:2124
 #: src/atbcmder/ui/main_window.py:2130
 msgid "Download Error"
-msgstr ""
+msgstr "Error de descarga"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:168
 msgid "Download Files"
@@ -2629,15 +2641,15 @@ msgstr "Error al guardar el archivo"
 
 #: src/atbcmder/ui/file_panel.py:1596
 msgid "Error loading directory: %s"
-msgstr ""
+msgstr "Error al cargar el directorio: %s"
 
 #: src/atbcmder/ui/quick_view_panel.py:238
 msgid "Error reading file: %s"
-msgstr ""
+msgstr "Error al leer el archivo: %s"
 
 #: src/atbcmder/ui/file_panel.py:1468
 msgid "Error: %s"
-msgstr ""
+msgstr "Error: %s"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
@@ -2768,7 +2780,7 @@ msgstr "Programas de archivo externo"
 
 #: src/atbcmder/ui/permission_onboarding.py:138
 msgid "External Disks Access Granted ✓"
-msgstr ""
+msgstr "Acceso a discos externos concedido ✓"
 
 #: src/atbcmder/ui/options/page_editor.py:106
 msgid "External Editor"
@@ -2865,11 +2877,11 @@ msgstr "Fallido"
 
 #: src/atbcmder/ui/main_window.py:2124
 msgid "Failed to download remote file."
-msgstr ""
+msgstr "No se pudo descargar el archivo remoto."
 
 #: src/atbcmder/ui/main_window.py:110
 msgid "Failed to download remote file: %s"
-msgstr ""
+msgstr "No se pudo descargar el archivo remoto: %s"
 
 #: src/atbcmder/ui/main_window.py:4596
 msgid "Failed to export configuration: {0}"
@@ -2881,11 +2893,11 @@ msgstr "No se pudo importar la configuración: {0}"
 
 #: src/atbcmder/ui/main_window.py:138
 msgid "Failed to upload file to remote server: %s"
-msgstr ""
+msgstr "No se pudo cargar el archivo al servidor remoto: %s"
 
 #: src/atbcmder/ui/main_window.py:2170
 msgid "Failed to upload remote file."
-msgstr ""
+msgstr "No se pudo cargar el archivo remoto."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:498
 msgid "Failed: %s"
@@ -3246,7 +3258,7 @@ msgstr "Carpeta"
 
 #: src/atbcmder/ui/permission_onboarding.py:141
 msgid "Folder Access Granted ✓"
-msgstr ""
+msgstr "Acceso a carpeta concedido ✓"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
@@ -3492,12 +3504,12 @@ msgstr "Otorgar acceso a discos externos (/Volumes)"
 #: src/atbcmder/ui/permission_onboarding.py:96
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
-msgstr ""
+msgstr "Conceder acceso a la carpeta (%s)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
 msgid "Grant Access to Root Directory (/)"
-msgstr ""
+msgstr "Conceder acceso al directorio raíz (/)"
 
 #: src/atbcmder/ui/main_window.py:1661
 #: src/atbcmder/ui/permission_onboarding.py:26
@@ -3773,13 +3785,13 @@ msgstr "Visor interno"
 
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
-msgstr ""
+msgstr "URI no válida"
 
 #: src/atbcmder/ui/main_window.py:2091
 #: src/atbcmder/ui/main_window.py:2147
 #: src/atbcmder/core/fs_model.py:556
 msgid "Invalid VFS path: %s"
-msgstr ""
+msgstr "Ruta VFS no válida: %s"
 
 #: src/atbcmder/ui/main_window.py:1212
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -3909,7 +3921,7 @@ msgstr "Izquierda: %d líneas  |  Derecha: %d líneas  |  %d diferencias"
 
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Light"
-msgstr ""
+msgstr "Luz"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:251
 msgid "List View Mode"
@@ -3976,7 +3988,7 @@ msgstr "Cargar pestañas"
 
 #: src/atbcmder/ui/file_panel.py:1051
 msgid "Loading directory contents..."
-msgstr ""
+msgstr "Cargando contenido del directorio..."
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -4059,7 +4071,7 @@ msgstr "Formato de fecha y hora larga:"
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
 msgid "MD5:"
-msgstr ""
+msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
@@ -4279,7 +4291,7 @@ msgstr "Minimizar ventana"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Minimize to system tray"
-msgstr ""
+msgstr "Minimizar a la bandeja del sistema"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
@@ -4395,7 +4407,7 @@ msgstr "Mover sin confirmación"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
-msgstr ""
+msgstr "movido"
 
 #: src/atbcmder/ui/main_window.py:1147
 msgid "Multi-&Rename Tool"
@@ -4431,7 +4443,7 @@ msgstr "Mi servidor (opcional)"
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
-msgstr ""
+msgstr "N/A"
 
 #: src/atbcmder/ui/main_window.py:1925
 #: src/atbcmder/core/fs_model.py:69
@@ -4634,11 +4646,11 @@ msgstr "No hay directorios para calcular"
 
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
-msgstr ""
+msgstr "No se encontró ningún controlador para el esquema: %s"
 
 #: src/atbcmder/core/vfs_table_model.py:158
 msgid "No filesystem available."
-msgstr ""
+msgstr "No hay ningún sistema de archivos disponible."
 
 #: src/atbcmder/ui/main_window.py:5183
 msgid "No filter is active"
@@ -4684,7 +4696,7 @@ msgstr "No disponible"
 
 #: src/atbcmder/core/fs_model.py:1086
 msgid "Not a directory: %s"
-msgstr ""
+msgstr "No es un directorio: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -4756,7 +4768,7 @@ msgstr "Abrir archivo/directorio"
 
 #: src/atbcmder/ui/permission_onboarding.py:71
 msgid "Open Full Disk Access Settings…"
-msgstr ""
+msgstr "Abra la configuración de acceso total al disco..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -4792,6 +4804,8 @@ msgid ""
 "Open System Settings → Privacy & Security → Full Disk Access, th"
 "en enable ATBCmder manually."
 msgstr ""
+"Abra Configuración del sistema → Privacidad y seguridad → Acceso"
+" completo al disco, luego habilite ATBCmder manualmente."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -4848,13 +4862,16 @@ msgstr "Abrir con programa asociado"
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
 msgid "Opening file picker…"
-msgstr ""
+msgstr "Abriendo el selector de archivos..."
 
 #: src/atbcmder/ui/permission_onboarding.py:73
 msgid ""
 "Opens macOS System Settings → Privacy & Security → Full Disk Acc"
 "ess.\nmacOS requires this permission to be enabled manually."
 msgstr ""
+"Abre Configuración del sistema macOS → Privacidad y seguridad → "
+"Acceso completo al disco.\nmacOS requiere que este permiso se ha"
+"bilite manualmente."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -4871,7 +4888,7 @@ msgstr "Operación fallida"
 #: src/atbcmder/core/stream_copy_worker.py:307
 #: src/atbcmder/core/stream_copy_worker.py:308
 msgid "Operation cancelled"
-msgstr ""
+msgstr "Operación cancelada"
 
 #: src/atbcmder/ui/archive_dlg.py:433
 #: src/atbcmder/ui/split_link_dlg.py:327
@@ -5696,7 +5713,7 @@ msgstr "Falta el derecho"
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
-msgstr ""
+msgstr "Acceso al directorio raíz concedido"
 
 #: src/atbcmder/ui/main_window.py:1333
 msgid "Run &Terminal"
@@ -5726,7 +5743,7 @@ msgstr "Propiedades de tiempo de ejecución"
 #: src/atbcmder/ui/quick_view_panel.py:163
 #: src/atbcmder/ui/quick_view_panel.py:243
 msgid "SHA256:"
-msgstr ""
+msgstr "SHA256:"
 
 #: src/atbcmder/ui/main_window.py:4394
 msgid "SMB VFS"
@@ -5737,12 +5754,16 @@ msgid ""
 "SMB connection requires a share name in Remote Path.\nExample: /"
 "NASPool or /share"
 msgstr ""
+"La conexión SMB requiere un nombre compartido en la ruta remota."
+"\nEjemplo: /NASPool o /share"
 
 #: src/atbcmder/vfs/samba_mounter.py:63
 msgid ""
 "SMB connection requires a share name in path (e.g. smb://host/Sh"
 "areName)"
 msgstr ""
+"La conexión SMB requiere un nombre compartido en la ruta (por ej"
+"emplo, smb://host/ShareName)"
 
 #: src/atbcmder/ui/editor.py:31
 #: src/atbcmder/ui/editor.py:146
@@ -6024,7 +6045,7 @@ msgstr "Seleccionar todos los archivos"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:269
 msgid "Select All Items"
-msgstr ""
+msgstr "Seleccionar todos los artículos"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:262
 msgid "Select All with Current Extension"
@@ -6381,7 +6402,7 @@ msgstr "Complementos de configuración"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
-msgstr ""
+msgstr "Compartir nombre requerido"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
@@ -6535,7 +6556,7 @@ msgstr "Mostrar pestañas horizontales"
 #: src/atbcmder/ui/main_window.py:558
 #: src/atbcmder/ui/main_window.py:877
 msgid "Show Main Window"
-msgstr ""
+msgstr "Mostrar ventana principal"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:423
 msgid "Show Menu Bar"
@@ -7617,7 +7638,7 @@ msgstr "Derecho de transferencia"
 #: src/atbcmder/core/stream_copy_worker.py:310
 #: src/atbcmder/core/stream_copy_worker.py:311
 msgid "Transfer completed successfully"
-msgstr ""
+msgstr "Transferencia completada exitosamente"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"
@@ -7698,7 +7719,7 @@ msgstr "MAYÚSCULAS"
 
 #: src/atbcmder/ui/permission_onboarding.py:153
 msgid "Unable to Open System Settings"
-msgstr ""
+msgstr "No se puede abrir la configuración del sistema"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
@@ -7781,7 +7802,7 @@ msgstr "Posición de archivos actualizados:"
 #: src/atbcmder/ui/main_window.py:2170
 #: src/atbcmder/ui/main_window.py:2176
 msgid "Upload Error"
-msgstr ""
+msgstr "Error de carga"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:488
 msgid "Upload Files"
@@ -8220,12 +8241,18 @@ msgid ""
 "permissions.\n\nYou can open System Settings below and manually "
 "allow ATBCmder to access protected data."
 msgstr ""
+"macOS protege algunos datos del usuario por separado de los perm"
+"isos normales del sistema de archivos.\n\nPuede abrir la Configu"
+"ración del sistema a continuación y permitir manualmente que ATB"
+"Cmder acceda a los datos protegidos."
 
 #: src/atbcmder/vfs/sftp_vfs.py:45
 msgid ""
 "paramiko is required for SFTP. Install with: conda install -n AT"
 "BCmder paramiko"
 msgstr ""
+"Se requiere paramiko para SFTP. Instalar con: conda install -n A"
+"TBCmder paramiko"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:138
 msgid "password (not stored unless 'Remember' is checked)"

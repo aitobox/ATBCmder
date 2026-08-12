@@ -19,7 +19,7 @@ msgstr "%d razlika"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
-msgstr ""
+msgstr "%d datoteka, %d mapa"
 
 #: src/atbcmder/ui/main_window.py:5291
 msgid "%d items"
@@ -48,7 +48,7 @@ msgstr "%s $"
 
 #: src/atbcmder/core/file_ops.py:600
 msgid "%s %d item(s)"
-msgstr ""
+msgstr "%s %d stavki"
 
 #: src/atbcmder/ui/main_window.py:5361
 msgid "%s %d matching items"
@@ -185,7 +185,7 @@ msgstr "(nepoznato)"
 
 #: src/atbcmder/core/file_ops.py:596
 msgid "... and %d more errors"
-msgstr ""
+msgstr "... i još %d pogreške"
 
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
@@ -255,12 +255,17 @@ msgid ""
 "sk Access is a separate macOS permission for protected user data"
 ".</i>"
 msgstr ""
+"<i>App Sandbox zahtijeva pristup korijenskom direktoriju. Potpun"
+"i pristup disku zasebna je dozvola macOS-a za zaštićene korisnič"
+"ke podatke.</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:108
 msgid ""
 "<i>macOS does not provide an API for granting Full Disk Access. "
 "It must be enabled manually in System Settings.</i>"
 msgstr ""
+"<i>macOS ne pruža API za odobravanje punog pristupa disku. Mora "
+"se omogućiti ručno u postavkama sustava.</i>"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:454
 #: src/atbcmder/ui/connection_manager_dialog.py:469
@@ -311,6 +316,9 @@ msgid ""
 "on:\n\n%s\n\nPlease choose an authorization option below to gran"
 "t access."
 msgstr ""
+"ATBCmder zahtijeva vaše dopuštenje za pristup sljedećoj lokaciji"
+":\n\n%s\n\nOdaberite opciju autorizacije u nastavku da biste odo"
+"brili pristup."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
@@ -332,7 +340,7 @@ msgstr "Apsolutno"
 #: src/atbcmder/ui/permission_onboarding.py:181
 #: src/atbcmder/ui/permission_onboarding.py:208
 msgid "Access Denied"
-msgstr ""
+msgstr "Pristup odbijen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
@@ -552,6 +560,9 @@ msgid ""
 "rom the network share?\n(Network files cannot be sent to the Tra"
 "sh)"
 msgstr ""
+"Jeste li sigurni da želite TRAJNO izbrisati odabrane datoteke s "
+"mrežnog dijeljenja?\n(Mrežne datoteke ne mogu se poslati u smeće"
+")"
 
 #: src/atbcmder/ui/main_window.py:3153
 msgid "Are you sure you want to delete %d item(s)?"
@@ -686,6 +697,11 @@ msgid ""
 "as a file manager, it needs your permission to access critical f"
 "olders. Please click the buttons below to grant access."
 msgstr ""
+"Budući da se ova verzija ATBCmdera distribuira putem Mac App Sto"
+"rea, radi unutar sigurnog sandboxa.\n\nDa bi ispravno funkcionir"
+"ao kao upravitelj datotekama, potrebno mu je vaše dopuštenje za "
+"pristup kritičnim mapama. Kliknite gumbe u nastavku da biste odo"
+"brili pristup."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
@@ -784,7 +800,7 @@ msgstr "Izračunajte statistiku"
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr ""
+msgstr "Izračunavanje..."
 
 #: src/atbcmder/ui/main_window.py:3782
 msgid "Calculation cancelled"
@@ -989,7 +1005,7 @@ msgstr "Datoteka s kontrolnim zbrojem uspješno je spremljena."
 #: src/atbcmder/ui/quick_view_panel.py:159
 #: src/atbcmder/ui/quick_view_panel.py:280
 msgid "Checksums / Stats"
-msgstr ""
+msgstr "Kontrolne sume / Statistika"
 
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
@@ -1002,7 +1018,7 @@ msgstr "Unaprijed postavljena veličina komada:"
 
 #: src/atbcmder/ui/options/page_general.py:94
 msgid "Classic"
-msgstr ""
+msgstr "klasična"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1470,7 +1486,7 @@ msgstr "Potvrdite zamjenu datoteke"
 
 #: src/atbcmder/ui/main_window.py:3179
 msgid "Confirm Network Delete"
-msgstr ""
+msgstr "Potvrdite brisanje mreže"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -1564,7 +1580,7 @@ msgstr "Detalji veze"
 #: src/atbcmder/ui/connection_manager_dialog.py:56
 #: src/atbcmder/ui/network_connection_dialog.py:40
 msgid "Connection failed"
-msgstr ""
+msgstr "Povezivanje nije uspjelo"
 
 #: src/atbcmder/ui/network_connection_dialog.py:182
 msgid "Connection failed: %s"
@@ -1573,11 +1589,11 @@ msgstr "Povezivanje nije uspjelo: %s"
 #: src/atbcmder/ui/connection_manager_dialog.py:54
 #: src/atbcmder/ui/network_connection_dialog.py:38
 msgid "Connection successful ✓"
-msgstr ""
+msgstr "Povezivanje uspješno ✓"
 
 #: src/atbcmder/ui/quick_view_panel.py:230
 msgid "Contents:"
-msgstr ""
+msgstr "Sadržaj:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:31
 msgid "Context Menu"
@@ -1590,7 +1606,7 @@ msgstr "Pretvori velika i mala slova:"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Copied"
-msgstr ""
+msgstr "Kopirano"
 
 #: src/atbcmder/ui/main_window.py:1087
 #: src/atbcmder/ui/main_window.py:1869
@@ -1827,7 +1843,7 @@ msgstr "Ispravne veze"
 #: src/atbcmder/ui/main_window.py:2096
 #: src/atbcmder/ui/main_window.py:2152
 msgid "Could not connect to network share."
-msgstr ""
+msgstr "Nije moguće povezati se s mrežnim dijeljenjem."
 
 #: src/atbcmder/ui/main_window.py:3373
 msgid "Could not create link for %s:\n%s"
@@ -1836,7 +1852,7 @@ msgstr "Nije moguće stvoriti vezu za %s:\n%s"
 #: src/atbcmder/core/fs_model.py:500
 #: src/atbcmder/core/fs_model.py:504
 msgid "Could not load directory: %s"
-msgstr ""
+msgstr "Nije moguće učitati direktorij: %s"
 
 #: src/atbcmder/ui/viewer.py:100
 #: src/atbcmder/ui/editor.py:82
@@ -1845,7 +1861,7 @@ msgstr "Nije moguće učitati datoteku:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:62
 msgid "Could not load image file."
-msgstr ""
+msgstr "Nije moguće učitati slikovnu datoteku."
 
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
@@ -1983,7 +1999,7 @@ msgstr "Opcije DSX dodatka"
 
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Dark"
-msgstr ""
+msgstr "tamno"
 
 #: src/atbcmder/ui/main_window.py:1937
 #: src/atbcmder/core/vfs_table_model.py:229
@@ -2046,7 +2062,7 @@ msgstr "Izbriši cijeli popis datoteka"
 
 #: src/atbcmder/ui/main_window.py:3184
 msgid "Delete Network Files"
-msgstr ""
+msgstr "Brisanje mrežnih datoteka"
 
 #: src/atbcmder/ui/main_window.py:3162
 msgid "Delete Progress"
@@ -2087,7 +2103,7 @@ msgstr "DeleteSelectedFilesList"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
-msgstr ""
+msgstr "Izbrisano %d stavki"
 
 #: src/atbcmder/ui/main_window.py:4973
 msgid "Describe files to find..."
@@ -2105,7 +2121,7 @@ msgstr "Poništi odabir svih"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:273
 msgid "Deselect All Items"
-msgstr ""
+msgstr "Poništite odabir svih stavki"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:484
 msgid "Deselect All with Current Extension"
@@ -2231,6 +2247,8 @@ msgstr "DirectoryHotlistSortBy"
 #: src/atbcmder/core/fs_model.py:483
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
 msgstr ""
+"DirectoryLoader: nijedan upravljački program nije registriran za"
+" shemu '%s'"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
@@ -2310,7 +2328,7 @@ msgstr "Učinite bilo koju Cm naredbu"
 
 #: src/atbcmder/ui/main_window.py:198
 msgid "Do the same for all remaining items"
-msgstr ""
+msgstr "Učinite isto za sve preostale stavke"
 
 #: src/atbcmder/ui/main_window.py:4298
 msgid "Do you really want to delete log file (%s)?"
@@ -2322,7 +2340,7 @@ msgstr "Dokumenti"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
-msgstr ""
+msgstr "Gotovo"
 
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"
@@ -2331,7 +2349,7 @@ msgstr "Radnja dvostrukog klika:"
 #: src/atbcmder/ui/main_window.py:2124
 #: src/atbcmder/ui/main_window.py:2130
 msgid "Download Error"
-msgstr ""
+msgstr "Pogreška preuzimanja"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:168
 msgid "Download Files"
@@ -2624,15 +2642,15 @@ msgstr "Pogreška pri spremanju datoteke"
 
 #: src/atbcmder/ui/file_panel.py:1596
 msgid "Error loading directory: %s"
-msgstr ""
+msgstr "Pogreška pri učitavanju imenika: %s"
 
 #: src/atbcmder/ui/quick_view_panel.py:238
 msgid "Error reading file: %s"
-msgstr ""
+msgstr "Pogreška pri čitanju datoteke: %s"
 
 #: src/atbcmder/ui/file_panel.py:1468
 msgid "Error: %s"
-msgstr ""
+msgstr "Greška: %s"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
@@ -2763,7 +2781,7 @@ msgstr "Programi za vanjsko arhiviranje"
 
 #: src/atbcmder/ui/permission_onboarding.py:138
 msgid "External Disks Access Granted ✓"
-msgstr ""
+msgstr "Odobren pristup vanjskim diskovima ✓"
 
 #: src/atbcmder/ui/options/page_editor.py:106
 msgid "External Editor"
@@ -2860,11 +2878,11 @@ msgstr "neuspješno"
 
 #: src/atbcmder/ui/main_window.py:2124
 msgid "Failed to download remote file."
-msgstr ""
+msgstr "Nije uspjelo preuzimanje udaljene datoteke."
 
 #: src/atbcmder/ui/main_window.py:110
 msgid "Failed to download remote file: %s"
-msgstr ""
+msgstr "Nije uspjelo preuzimanje udaljene datoteke: %s"
 
 #: src/atbcmder/ui/main_window.py:4596
 msgid "Failed to export configuration: {0}"
@@ -2876,11 +2894,11 @@ msgstr "Uvoz konfiguracije nije uspio: {0}"
 
 #: src/atbcmder/ui/main_window.py:138
 msgid "Failed to upload file to remote server: %s"
-msgstr ""
+msgstr "Nije uspjelo učitavanje datoteke na udaljeni poslužitelj: %s"
 
 #: src/atbcmder/ui/main_window.py:2170
 msgid "Failed to upload remote file."
-msgstr ""
+msgstr "Prijenos udaljene datoteke nije uspio."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:498
 msgid "Failed: %s"
@@ -3241,7 +3259,7 @@ msgstr "Mapa"
 
 #: src/atbcmder/ui/permission_onboarding.py:141
 msgid "Folder Access Granted ✓"
-msgstr ""
+msgstr "Odobren pristup mapi ✓"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
@@ -3482,23 +3500,23 @@ msgstr "GotoPrevFile"
 
 #: src/atbcmder/ui/permission_onboarding.py:83
 msgid "Grant Access to External Disks (/Volumes)"
-msgstr ""
+msgstr "Odobri pristup vanjskim diskovima (/svezovima)"
 
 #: src/atbcmder/ui/permission_onboarding.py:96
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
-msgstr ""
+msgstr "Odobri pristup mapi (%s)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
 msgid "Grant Access to Root Directory (/)"
-msgstr ""
+msgstr "Odobri pristup korijenskom direktoriju (/)"
 
 #: src/atbcmder/ui/main_window.py:1661
 #: src/atbcmder/ui/permission_onboarding.py:26
 #: src/atbcmder/ui/permission_onboarding.py:34
 msgid "Grant Filesystem Access"
-msgstr ""
+msgstr "Odobrite pristup datotečnom sustavu"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -3768,13 +3786,13 @@ msgstr "InternalViewer"
 
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
-msgstr ""
+msgstr "Nevažeći URI"
 
 #: src/atbcmder/ui/main_window.py:2091
 #: src/atbcmder/ui/main_window.py:2147
 #: src/atbcmder/core/fs_model.py:556
 msgid "Invalid VFS path: %s"
-msgstr ""
+msgstr "Nevažeći VFS put: %s"
 
 #: src/atbcmder/ui/main_window.py:1212
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -3902,7 +3920,7 @@ msgstr "Lijevo: %d redaka  |  Desno: %d redaka  |  %d razlika"
 
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Light"
-msgstr ""
+msgstr "svjetlo"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:251
 msgid "List View Mode"
@@ -3969,7 +3987,7 @@ msgstr "LoadTabs"
 
 #: src/atbcmder/ui/file_panel.py:1051
 msgid "Loading directory contents..."
-msgstr ""
+msgstr "Učitavanje sadržaja imenika..."
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -4052,7 +4070,7 @@ msgstr "Dugi format datuma i vremena:"
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
 msgid "MD5:"
-msgstr ""
+msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
@@ -4272,7 +4290,7 @@ msgstr "Minimiziraj prozor"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Minimize to system tray"
-msgstr ""
+msgstr "Minimiziraj na programsku traku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
@@ -4388,7 +4406,7 @@ msgstr "Premjesti bez potvrde"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
-msgstr ""
+msgstr "Premješteno"
 
 #: src/atbcmder/ui/main_window.py:1147
 msgid "Multi-&Rename Tool"
@@ -4424,7 +4442,7 @@ msgstr "Moj poslužitelj (izborno)"
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
-msgstr ""
+msgstr "N/A"
 
 #: src/atbcmder/ui/main_window.py:1925
 #: src/atbcmder/core/fs_model.py:69
@@ -4625,11 +4643,11 @@ msgstr "Nema direktorija za izračun"
 
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
-msgstr ""
+msgstr "Nije pronađen upravljački program za shemu: %s"
 
 #: src/atbcmder/core/vfs_table_model.py:158
 msgid "No filesystem available."
-msgstr ""
+msgstr "Nema dostupnog datotečnog sustava."
 
 #: src/atbcmder/ui/main_window.py:5183
 msgid "No filter is active"
@@ -4675,7 +4693,7 @@ msgstr "Nije dostupno"
 
 #: src/atbcmder/core/fs_model.py:1086
 msgid "Not a directory: %s"
-msgstr ""
+msgstr "Nije imenik: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -4747,7 +4765,7 @@ msgstr "Otvorite datoteku/direktorij"
 
 #: src/atbcmder/ui/permission_onboarding.py:71
 msgid "Open Full Disk Access Settings…"
-msgstr ""
+msgstr "Otvori postavke punog pristupa disku…"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -4783,6 +4801,8 @@ msgid ""
 "Open System Settings → Privacy & Security → Full Disk Access, th"
 "en enable ATBCmder manually."
 msgstr ""
+"Otvorite Postavke sustava → Privatnost i sigurnost → Puni pristu"
+"p disku, zatim ručno omogućite ATBCmder."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -4839,13 +4859,16 @@ msgstr "Otvorite s pridruženim programom"
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
 msgid "Opening file picker…"
-msgstr ""
+msgstr "Otvaranje alata za odabir datoteka..."
 
 #: src/atbcmder/ui/permission_onboarding.py:73
 msgid ""
 "Opens macOS System Settings → Privacy & Security → Full Disk Acc"
 "ess.\nmacOS requires this permission to be enabled manually."
 msgstr ""
+"Otvara Postavke sustava macOS → Privatnost i sigurnost → Pristup"
+" punom disku.\nmacOS zahtijeva da se ovo dopuštenje omogući ručn"
+"o."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -4862,7 +4885,7 @@ msgstr "Operacija nije uspjela"
 #: src/atbcmder/core/stream_copy_worker.py:307
 #: src/atbcmder/core/stream_copy_worker.py:308
 msgid "Operation cancelled"
-msgstr ""
+msgstr "Operacija otkazana"
 
 #: src/atbcmder/ui/archive_dlg.py:433
 #: src/atbcmder/ui/split_link_dlg.py:327
@@ -5119,7 +5142,7 @@ msgstr "Pauzirano."
 #: src/atbcmder/ui/permission_onboarding.py:181
 #: src/atbcmder/ui/permission_onboarding.py:208
 msgid "Permission was not granted."
-msgstr ""
+msgstr "Dopuštenje nije dano."
 
 #: src/atbcmder/core/fs_model.py:73
 msgid "Permissions"
@@ -5687,7 +5710,7 @@ msgstr "Desno nedostaje"
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
-msgstr ""
+msgstr "Pristup korijenskom direktoriju odobren"
 
 #: src/atbcmder/ui/main_window.py:1333
 msgid "Run &Terminal"
@@ -5717,7 +5740,7 @@ msgstr "Svojstva vremena izvođenja"
 #: src/atbcmder/ui/quick_view_panel.py:163
 #: src/atbcmder/ui/quick_view_panel.py:243
 msgid "SHA256:"
-msgstr ""
+msgstr "SHA256:"
 
 #: src/atbcmder/ui/main_window.py:4394
 msgid "SMB VFS"
@@ -5728,12 +5751,16 @@ msgid ""
 "SMB connection requires a share name in Remote Path.\nExample: /"
 "NASPool or /share"
 msgstr ""
+"SMB veza zahtijeva zajednički naziv u Remote Path.\nPrimjer: /NA"
+"SPool ili /share"
 
 #: src/atbcmder/vfs/samba_mounter.py:63
 msgid ""
 "SMB connection requires a share name in path (e.g. smb://host/Sh"
 "areName)"
 msgstr ""
+"SMB veza zahtijeva zajednički naziv u stazi (npr. smb://host/Sha"
+"reName)"
 
 #: src/atbcmder/ui/editor.py:31
 #: src/atbcmder/ui/editor.py:146
@@ -6015,7 +6042,7 @@ msgstr "Odaberite Sve datoteke"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:269
 msgid "Select All Items"
-msgstr ""
+msgstr "Odaberite sve stavke"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:262
 msgid "Select All with Current Extension"
@@ -6370,7 +6397,7 @@ msgstr "Dodaci za postavljanje"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
-msgstr ""
+msgstr "Obavezno ime dijeljenja"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
@@ -6524,7 +6551,7 @@ msgstr "Prikaži vodoravne kartice"
 #: src/atbcmder/ui/main_window.py:558
 #: src/atbcmder/ui/main_window.py:877
 msgid "Show Main Window"
-msgstr ""
+msgstr "Prikaži glavni prozor"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:423
 msgid "Show Menu Bar"
@@ -7606,7 +7633,7 @@ msgstr "Prijenos desno"
 #: src/atbcmder/core/stream_copy_worker.py:310
 #: src/atbcmder/core/stream_copy_worker.py:311
 msgid "Transfer completed successfully"
-msgstr ""
+msgstr "Prijenos je uspješno dovršen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"
@@ -7683,7 +7710,7 @@ msgstr "VELIKA SLOVA"
 
 #: src/atbcmder/ui/permission_onboarding.py:153
 msgid "Unable to Open System Settings"
-msgstr ""
+msgstr "Nije moguće otvoriti postavke sustava"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
@@ -7766,7 +7793,7 @@ msgstr "Ažurirani položaj datoteka:"
 #: src/atbcmder/ui/main_window.py:2170
 #: src/atbcmder/ui/main_window.py:2176
 msgid "Upload Error"
-msgstr ""
+msgstr "Pogreška prijenosa"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:488
 msgid "Upload Files"
@@ -8207,12 +8234,17 @@ msgid ""
 "permissions.\n\nYou can open System Settings below and manually "
 "allow ATBCmder to access protected data."
 msgstr ""
+"macOS štiti neke korisničke podatke odvojeno od uobičajenih dozv"
+"ola datotečnog sustava.\n\nU nastavku možete otvoriti Postavke s"
+"ustava i ručno dopustiti ATBCmderu pristup zaštićenim podacima."
 
 #: src/atbcmder/vfs/sftp_vfs.py:45
 msgid ""
 "paramiko is required for SFTP. Install with: conda install -n AT"
 "BCmder paramiko"
 msgstr ""
+"paramiko je potreban za SFTP. Instalirajte pomoću: conda install"
+" -n ATBCmder paramiko"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:138
 msgid "password (not stored unless 'Remember' is checked)"

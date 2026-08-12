@@ -19,7 +19,7 @@ msgstr "%d відмінностей"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
-msgstr ""
+msgstr "%d файлів, %d папок"
 
 #: src/atbcmder/ui/main_window.py:5291
 msgid "%d items"
@@ -48,7 +48,7 @@ msgstr "%s $"
 
 #: src/atbcmder/core/file_ops.py:600
 msgid "%s %d item(s)"
-msgstr ""
+msgstr "%s %d елемент(ів)"
 
 #: src/atbcmder/ui/main_window.py:5361
 msgid "%s %d matching items"
@@ -185,7 +185,7 @@ msgstr "(невідомо)"
 
 #: src/atbcmder/core/file_ops.py:596
 msgid "... and %d more errors"
-msgstr ""
+msgstr "... і ще %d помилки"
 
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
@@ -255,12 +255,17 @@ msgid ""
 "sk Access is a separate macOS permission for protected user data"
 ".</i>"
 msgstr ""
+"<i>Доступ до кореневого каталогу потрібен ізольованому програмно"
+"му середовищу програми. Повний доступ до диска – це окремий дозв"
+"іл macOS для захищених даних користувача.</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:108
 msgid ""
 "<i>macOS does not provide an API for granting Full Disk Access. "
 "It must be enabled manually in System Settings.</i>"
 msgstr ""
+"<i>macOS не надає API для надання повного доступу до диска. Його"
+" потрібно ввімкнути вручну в налаштуваннях системи.</i>"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:454
 #: src/atbcmder/ui/connection_manager_dialog.py:469
@@ -313,6 +318,9 @@ msgid ""
 "on:\n\n%s\n\nPlease choose an authorization option below to gran"
 "t access."
 msgstr ""
+"ATBCmder вимагає вашого дозволу на доступ до такого розташування"
+":\n\n%s\n\nВиберіть варіант авторизації нижче, щоб надати доступ"
+"."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
@@ -334,7 +342,7 @@ msgstr "Абсолютний"
 #: src/atbcmder/ui/permission_onboarding.py:181
 #: src/atbcmder/ui/permission_onboarding.py:208
 msgid "Access Denied"
-msgstr ""
+msgstr "Доступ заборонено"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
@@ -554,6 +562,8 @@ msgid ""
 "rom the network share?\n(Network files cannot be sent to the Tra"
 "sh)"
 msgstr ""
+"Ви впевнені, що бажаєте НАЗАВЖДИ видалити вибрані файли з мереже"
+"вого ресурсу?\n(Мережеві файли не можна відправляти в кошик)"
 
 #: src/atbcmder/ui/main_window.py:3153
 msgid "Are you sure you want to delete %d item(s)?"
@@ -688,6 +698,10 @@ msgid ""
 "as a file manager, it needs your permission to access critical f"
 "olders. Please click the buttons below to grant access."
 msgstr ""
+"Оскільки ця версія ATBCmder розповсюджується через Mac App Store"
+", вона працює в безпечній пісочниці.\n\nЩоб належним чином працю"
+"вати як файловий менеджер, йому потрібен ваш дозвіл на доступ до"
+" критичних папок. Натисніть кнопки нижче, щоб надати доступ."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
@@ -786,7 +800,7 @@ msgstr "Обчислити статистику"
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr ""
+msgstr "Розрахунок..."
 
 #: src/atbcmder/ui/main_window.py:3782
 msgid "Calculation cancelled"
@@ -987,7 +1001,7 @@ msgstr "Файл контрольної суми успішно збережен
 #: src/atbcmder/ui/quick_view_panel.py:159
 #: src/atbcmder/ui/quick_view_panel.py:280
 msgid "Checksums / Stats"
-msgstr ""
+msgstr "Контрольні суми / статистика"
 
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
@@ -1000,7 +1014,7 @@ msgstr "Попереднє налаштування розміру блоку:"
 
 #: src/atbcmder/ui/options/page_general.py:94
 msgid "Classic"
-msgstr ""
+msgstr "класичний"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1468,7 +1482,7 @@ msgstr "Підтвердьте перезапис файлу"
 
 #: src/atbcmder/ui/main_window.py:3179
 msgid "Confirm Network Delete"
-msgstr ""
+msgstr "Підтвердьте видалення мережі"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -1562,7 +1576,7 @@ msgstr "Деталі підключення"
 #: src/atbcmder/ui/connection_manager_dialog.py:56
 #: src/atbcmder/ui/network_connection_dialog.py:40
 msgid "Connection failed"
-msgstr ""
+msgstr "Помилка підключення"
 
 #: src/atbcmder/ui/network_connection_dialog.py:182
 msgid "Connection failed: %s"
@@ -1571,11 +1585,11 @@ msgstr "Помилка підключення: %s"
 #: src/atbcmder/ui/connection_manager_dialog.py:54
 #: src/atbcmder/ui/network_connection_dialog.py:38
 msgid "Connection successful ✓"
-msgstr ""
+msgstr "Підключення успішне ✓"
 
 #: src/atbcmder/ui/quick_view_panel.py:230
 msgid "Contents:"
-msgstr ""
+msgstr "Зміст:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:31
 msgid "Context Menu"
@@ -1588,7 +1602,7 @@ msgstr "Перетворити регістр:"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Copied"
-msgstr ""
+msgstr "Скопійовано"
 
 #: src/atbcmder/ui/main_window.py:1087
 #: src/atbcmder/ui/main_window.py:1869
@@ -1825,7 +1839,7 @@ msgstr "Правильні посилання"
 #: src/atbcmder/ui/main_window.py:2096
 #: src/atbcmder/ui/main_window.py:2152
 msgid "Could not connect to network share."
-msgstr ""
+msgstr "Не вдалося підключитися до спільного доступу до мережі."
 
 #: src/atbcmder/ui/main_window.py:3373
 msgid "Could not create link for %s:\n%s"
@@ -1834,7 +1848,7 @@ msgstr "Не вдалося створити посилання для %s:\n%s"
 #: src/atbcmder/core/fs_model.py:500
 #: src/atbcmder/core/fs_model.py:504
 msgid "Could not load directory: %s"
-msgstr ""
+msgstr "Не вдалося завантажити каталог: %s"
 
 #: src/atbcmder/ui/viewer.py:100
 #: src/atbcmder/ui/editor.py:82
@@ -1843,7 +1857,7 @@ msgstr "Не вдалося завантажити файл:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:62
 msgid "Could not load image file."
-msgstr ""
+msgstr "Не вдалося завантажити файл зображення."
 
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
@@ -1981,7 +1995,7 @@ msgstr "Параметри плагіна DSX"
 
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Dark"
-msgstr ""
+msgstr "Темний"
 
 #: src/atbcmder/ui/main_window.py:1937
 #: src/atbcmder/core/vfs_table_model.py:229
@@ -2044,7 +2058,7 @@ msgstr "Видалити повний список файлів"
 
 #: src/atbcmder/ui/main_window.py:3184
 msgid "Delete Network Files"
-msgstr ""
+msgstr "Видалити мережеві файли"
 
 #: src/atbcmder/ui/main_window.py:3162
 msgid "Delete Progress"
@@ -2085,7 +2099,7 @@ msgstr "DeleteSelectedFilesList"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
-msgstr ""
+msgstr "Видалено %d елемент(ів)"
 
 #: src/atbcmder/ui/main_window.py:4973
 msgid "Describe files to find..."
@@ -2103,7 +2117,7 @@ msgstr "Зняти вибір із усіх"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:273
 msgid "Deselect All Items"
-msgstr ""
+msgstr "Зніміть вибір усіх елементів"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:484
 msgid "Deselect All with Current Extension"
@@ -2228,7 +2242,7 @@ msgstr "DirectoryHotlistSortBy"
 
 #: src/atbcmder/core/fs_model.py:483
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
-msgstr ""
+msgstr "DirectoryLoader: жоден драйвер не зареєстрований для схеми «%s»"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
@@ -2308,7 +2322,7 @@ msgstr "Виконайте будь-яку команду Cm"
 
 #: src/atbcmder/ui/main_window.py:198
 msgid "Do the same for all remaining items"
-msgstr ""
+msgstr "Зробіть те ж саме для всіх решти елементів"
 
 #: src/atbcmder/ui/main_window.py:4298
 msgid "Do you really want to delete log file (%s)?"
@@ -2320,7 +2334,7 @@ msgstr "Документи"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"
@@ -2329,7 +2343,7 @@ msgstr "Подвійне клацання:"
 #: src/atbcmder/ui/main_window.py:2124
 #: src/atbcmder/ui/main_window.py:2130
 msgid "Download Error"
-msgstr ""
+msgstr "Помилка завантаження"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:168
 msgid "Download Files"
@@ -2622,15 +2636,15 @@ msgstr "Помилка збереження файлу"
 
 #: src/atbcmder/ui/file_panel.py:1596
 msgid "Error loading directory: %s"
-msgstr ""
+msgstr "Помилка завантаження каталогу: %s"
 
 #: src/atbcmder/ui/quick_view_panel.py:238
 msgid "Error reading file: %s"
-msgstr ""
+msgstr "Помилка читання файлу: %s"
 
 #: src/atbcmder/ui/file_panel.py:1468
 msgid "Error: %s"
-msgstr ""
+msgstr "Помилка: %s"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
@@ -2761,7 +2775,7 @@ msgstr "Програми зовнішнього архівування"
 
 #: src/atbcmder/ui/permission_onboarding.py:138
 msgid "External Disks Access Granted ✓"
-msgstr ""
+msgstr "Доступ до зовнішніх дисків надано ✓"
 
 #: src/atbcmder/ui/options/page_editor.py:106
 msgid "External Editor"
@@ -2858,11 +2872,11 @@ msgstr "Не вдалося"
 
 #: src/atbcmder/ui/main_window.py:2124
 msgid "Failed to download remote file."
-msgstr ""
+msgstr "Не вдалося завантажити віддалений файл."
 
 #: src/atbcmder/ui/main_window.py:110
 msgid "Failed to download remote file: %s"
-msgstr ""
+msgstr "Не вдалося завантажити віддалений файл: %s"
 
 #: src/atbcmder/ui/main_window.py:4596
 msgid "Failed to export configuration: {0}"
@@ -2874,11 +2888,11 @@ msgstr "Не вдалося імпортувати конфігурацію: {0}
 
 #: src/atbcmder/ui/main_window.py:138
 msgid "Failed to upload file to remote server: %s"
-msgstr ""
+msgstr "Не вдалося завантажити файл на віддалений сервер: %s"
 
 #: src/atbcmder/ui/main_window.py:2170
 msgid "Failed to upload remote file."
-msgstr ""
+msgstr "Не вдалося завантажити віддалений файл."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:498
 msgid "Failed: %s"
@@ -3239,7 +3253,7 @@ msgstr "Папка"
 
 #: src/atbcmder/ui/permission_onboarding.py:141
 msgid "Folder Access Granted ✓"
-msgstr ""
+msgstr "Доступ до папки надано ✓"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
@@ -3480,23 +3494,23 @@ msgstr "GotoPrevFile"
 
 #: src/atbcmder/ui/permission_onboarding.py:83
 msgid "Grant Access to External Disks (/Volumes)"
-msgstr ""
+msgstr "Надати доступ до зовнішніх дисків (/томів)"
 
 #: src/atbcmder/ui/permission_onboarding.py:96
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
-msgstr ""
+msgstr "Надати доступ до папки (%s)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
 msgid "Grant Access to Root Directory (/)"
-msgstr ""
+msgstr "Надати доступ до кореневого каталогу (/)"
 
 #: src/atbcmder/ui/main_window.py:1661
 #: src/atbcmder/ui/permission_onboarding.py:26
 #: src/atbcmder/ui/permission_onboarding.py:34
 msgid "Grant Filesystem Access"
-msgstr ""
+msgstr "Надати доступ до файлової системи"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -3766,13 +3780,13 @@ msgstr "InternalViewer"
 
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
-msgstr ""
+msgstr "Недійсний URI"
 
 #: src/atbcmder/ui/main_window.py:2091
 #: src/atbcmder/ui/main_window.py:2147
 #: src/atbcmder/core/fs_model.py:556
 msgid "Invalid VFS path: %s"
-msgstr ""
+msgstr "Недійсний шлях VFS: %s"
 
 #: src/atbcmder/ui/main_window.py:1212
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -3900,7 +3914,7 @@ msgstr "Зліва: %d рядків  |  Справа: %d рядків  |  %d в�
 
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Light"
-msgstr ""
+msgstr "світло"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:251
 msgid "List View Mode"
@@ -3967,7 +3981,7 @@ msgstr "LoadTabs"
 
 #: src/atbcmder/ui/file_panel.py:1051
 msgid "Loading directory contents..."
-msgstr ""
+msgstr "Завантаження вмісту каталогу..."
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -4050,7 +4064,7 @@ msgstr "Довгий формат дати й часу:"
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
 msgid "MD5:"
-msgstr ""
+msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
@@ -4270,7 +4284,7 @@ msgstr "Згорнути вікно"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Minimize to system tray"
-msgstr ""
+msgstr "Згорнути в системний трей"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
@@ -4386,7 +4400,7 @@ msgstr "Перемістити без підтвердження"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
-msgstr ""
+msgstr "Переїхав"
 
 #: src/atbcmder/ui/main_window.py:1147
 msgid "Multi-&Rename Tool"
@@ -4424,7 +4438,7 @@ msgstr "Мій сервер (необов'язково)"
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
-msgstr ""
+msgstr "N/A"
 
 #: src/atbcmder/ui/main_window.py:1925
 #: src/atbcmder/core/fs_model.py:69
@@ -4625,11 +4639,11 @@ msgstr "Немає каталогів для обчислення"
 
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
-msgstr ""
+msgstr "Не знайдено драйвера для схеми: %s"
 
 #: src/atbcmder/core/vfs_table_model.py:158
 msgid "No filesystem available."
-msgstr ""
+msgstr "Немає доступної файлової системи."
 
 #: src/atbcmder/ui/main_window.py:5183
 msgid "No filter is active"
@@ -4675,7 +4689,7 @@ msgstr "Не доступний"
 
 #: src/atbcmder/core/fs_model.py:1086
 msgid "Not a directory: %s"
-msgstr ""
+msgstr "Не каталог: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -4747,7 +4761,7 @@ msgstr "Відкрийте файл/каталог"
 
 #: src/atbcmder/ui/permission_onboarding.py:71
 msgid "Open Full Disk Access Settings…"
-msgstr ""
+msgstr "Відкрийте налаштування повного доступу до диска…"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -4783,6 +4797,8 @@ msgid ""
 "Open System Settings → Privacy & Security → Full Disk Access, th"
 "en enable ATBCmder manually."
 msgstr ""
+"Відкрийте Системні параметри → Конфіденційність і безпека → Повн"
+"ий доступ до диска, а потім увімкніть ATBCmder вручну."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -4839,13 +4855,16 @@ msgstr "Відкрити за допомогою відповідної прог
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
 msgid "Opening file picker…"
-msgstr ""
+msgstr "Відкривається засіб вибору файлів…"
 
 #: src/atbcmder/ui/permission_onboarding.py:73
 msgid ""
 "Opens macOS System Settings → Privacy & Security → Full Disk Acc"
 "ess.\nmacOS requires this permission to be enabled manually."
 msgstr ""
+"Відкриває налаштування системи macOS → Конфіденційність і безпек"
+"а → Повний доступ до диска.\nmacOS вимагає ввімкнути цей дозвіл "
+"вручну."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -4862,7 +4881,7 @@ msgstr "Операція не виконана"
 #: src/atbcmder/core/stream_copy_worker.py:307
 #: src/atbcmder/core/stream_copy_worker.py:308
 msgid "Operation cancelled"
-msgstr ""
+msgstr "Операцію скасовано"
 
 #: src/atbcmder/ui/archive_dlg.py:433
 #: src/atbcmder/ui/split_link_dlg.py:327
@@ -5119,7 +5138,7 @@ msgstr "Призупинено."
 #: src/atbcmder/ui/permission_onboarding.py:181
 #: src/atbcmder/ui/permission_onboarding.py:208
 msgid "Permission was not granted."
-msgstr ""
+msgstr "Дозвіл не надано."
 
 #: src/atbcmder/core/fs_model.py:73
 msgid "Permissions"
@@ -5687,7 +5706,7 @@ msgstr "Відсутня справа"
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
-msgstr ""
+msgstr "Доступ до кореневого каталогу надано"
 
 #: src/atbcmder/ui/main_window.py:1333
 msgid "Run &Terminal"
@@ -5717,7 +5736,7 @@ msgstr "Властивості середовища виконання"
 #: src/atbcmder/ui/quick_view_panel.py:163
 #: src/atbcmder/ui/quick_view_panel.py:243
 msgid "SHA256:"
-msgstr ""
+msgstr "SHA256:"
 
 #: src/atbcmder/ui/main_window.py:4394
 msgid "SMB VFS"
@@ -5728,12 +5747,16 @@ msgid ""
 "SMB connection requires a share name in Remote Path.\nExample: /"
 "NASPool or /share"
 msgstr ""
+"Підключення SMB потребує спільного імені у Remote Path.\nПриклад"
+": /NASPool або /share"
 
 #: src/atbcmder/vfs/samba_mounter.py:63
 msgid ""
 "SMB connection requires a share name in path (e.g. smb://host/Sh"
 "areName)"
 msgstr ""
+"Підключення SMB потребує імені спільного ресурсу в шляху (наприк"
+"лад, smb://host/ShareName)"
 
 #: src/atbcmder/ui/editor.py:31
 #: src/atbcmder/ui/editor.py:146
@@ -6013,7 +6036,7 @@ msgstr "Виберіть Усі файли"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:269
 msgid "Select All Items"
-msgstr ""
+msgstr "Виберіть усі елементи"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:262
 msgid "Select All with Current Extension"
@@ -6368,7 +6391,7 @@ msgstr "Плагіни налаштування"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
-msgstr ""
+msgstr "Обов’язкове ім’я спільного доступу"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
@@ -6522,7 +6545,7 @@ msgstr "Показати горизонтальні вкладки"
 #: src/atbcmder/ui/main_window.py:558
 #: src/atbcmder/ui/main_window.py:877
 msgid "Show Main Window"
-msgstr ""
+msgstr "Показати головне вікно"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:423
 msgid "Show Menu Bar"
@@ -7604,7 +7627,7 @@ msgstr "Передача справа"
 #: src/atbcmder/core/stream_copy_worker.py:310
 #: src/atbcmder/core/stream_copy_worker.py:311
 msgid "Transfer completed successfully"
-msgstr ""
+msgstr "Передача успішно завершена"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"
@@ -7681,7 +7704,7 @@ msgstr "ВЕРХНИЙ РЕГІСТ"
 
 #: src/atbcmder/ui/permission_onboarding.py:153
 msgid "Unable to Open System Settings"
-msgstr ""
+msgstr "Неможливо відкрити налаштування системи"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
@@ -7764,7 +7787,7 @@ msgstr "Оновлена позиція файлів:"
 #: src/atbcmder/ui/main_window.py:2170
 #: src/atbcmder/ui/main_window.py:2176
 msgid "Upload Error"
-msgstr ""
+msgstr "Помилка завантаження"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:488
 msgid "Upload Files"
@@ -8205,12 +8228,17 @@ msgid ""
 "permissions.\n\nYou can open System Settings below and manually "
 "allow ATBCmder to access protected data."
 msgstr ""
+"macOS захищає деякі дані користувача окремо від звичайних дозвол"
+"ів файлової системи.\n\nВи можете відкрити налаштування системи "
+"нижче та вручну надати ATBCmder доступ до захищених даних."
 
 #: src/atbcmder/vfs/sftp_vfs.py:45
 msgid ""
 "paramiko is required for SFTP. Install with: conda install -n AT"
 "BCmder paramiko"
 msgstr ""
+"paramiko потрібен для SFTP. Встановити за допомогою: conda insta"
+"ll -n ATBCmder paramiko"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:138
 msgid "password (not stored unless 'Remember' is checked)"

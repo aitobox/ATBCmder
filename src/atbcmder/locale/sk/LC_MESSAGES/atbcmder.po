@@ -19,7 +19,7 @@ msgstr "%d rozdielov"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
-msgstr ""
+msgstr "%d súborov, %d priečinkov"
 
 #: src/atbcmder/ui/main_window.py:5291
 msgid "%d items"
@@ -48,7 +48,7 @@ msgstr "%s $"
 
 #: src/atbcmder/core/file_ops.py:600
 msgid "%s %d item(s)"
-msgstr ""
+msgstr "%s %d položky"
 
 #: src/atbcmder/ui/main_window.py:5361
 msgid "%s %d matching items"
@@ -185,7 +185,7 @@ msgstr "(neznáme)"
 
 #: src/atbcmder/core/file_ops.py:596
 msgid "... and %d more errors"
-msgstr ""
+msgstr "... a %d ďalších chýb"
 
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
@@ -255,12 +255,17 @@ msgid ""
 "sk Access is a separate macOS permission for protected user data"
 ".</i>"
 msgstr ""
+"<i>Aplikačná karanténa vyžaduje prístup ku koreňovému adresáru. "
+"Úplný prístup k disku je samostatné povolenie systému macOS pre "
+"chránené údaje používateľa.</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:108
 msgid ""
 "<i>macOS does not provide an API for granting Full Disk Access. "
 "It must be enabled manually in System Settings.</i>"
 msgstr ""
+"<i>macOS neposkytuje rozhranie API na udelenie úplného prístupu "
+"k disku. Musí sa povoliť manuálne v nastaveniach systému.</i>"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:454
 #: src/atbcmder/ui/connection_manager_dialog.py:469
@@ -311,6 +316,9 @@ msgid ""
 "on:\n\n%s\n\nPlease choose an authorization option below to gran"
 "t access."
 msgstr ""
+"ATBCmder vyžaduje vaše povolenie na prístup k nasledujúcemu umie"
+"stneniu:\n\n%s\n\nAk chcete udeliť prístup, vyberte možnosť auto"
+"rizácie nižšie."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
@@ -332,7 +340,7 @@ msgstr "Absolútna"
 #: src/atbcmder/ui/permission_onboarding.py:181
 #: src/atbcmder/ui/permission_onboarding.py:208
 msgid "Access Denied"
-msgstr ""
+msgstr "Prístup odmietnutý"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
@@ -552,6 +560,8 @@ msgid ""
 "rom the network share?\n(Network files cannot be sent to the Tra"
 "sh)"
 msgstr ""
+"Naozaj chcete NATRVALO odstrániť vybraté súbory zo zdieľania v s"
+"ieti?\n(Sieťové súbory nemožno odoslať do koša)"
 
 #: src/atbcmder/ui/main_window.py:3153
 msgid "Are you sure you want to delete %d item(s)?"
@@ -686,6 +696,11 @@ msgid ""
 "as a file manager, it needs your permission to access critical f"
 "olders. Please click the buttons below to grant access."
 msgstr ""
+"Pretože je táto verzia ATBCmder distribuovaná prostredníctvom Ma"
+"c App Store, beží v zabezpečenom Sandboxe.\n\nAby správne fungov"
+"al ako správca súborov, potrebuje vaše povolenie na prístup k dô"
+"ležitým priečinkom. Ak chcete udeliť prístup, kliknite na tlačid"
+"lá nižšie."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
@@ -784,7 +799,7 @@ msgstr "Vypočítajte štatistiky"
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr ""
+msgstr "Prebieha výpočet..."
 
 #: src/atbcmder/ui/main_window.py:3782
 msgid "Calculation cancelled"
@@ -985,7 +1000,7 @@ msgstr "Súbor kontrolného súčtu bol úspešne uložený."
 #: src/atbcmder/ui/quick_view_panel.py:159
 #: src/atbcmder/ui/quick_view_panel.py:280
 msgid "Checksums / Stats"
-msgstr ""
+msgstr "Kontrolné súčty / Štatistiky"
 
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
@@ -998,7 +1013,7 @@ msgstr "Prednastavená veľkosť bloku:"
 
 #: src/atbcmder/ui/options/page_general.py:94
 msgid "Classic"
-msgstr ""
+msgstr "klasické"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1464,7 +1479,7 @@ msgstr "Potvrďte prepísanie súboru"
 
 #: src/atbcmder/ui/main_window.py:3179
 msgid "Confirm Network Delete"
-msgstr ""
+msgstr "Potvrďte odstránenie siete"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -1558,7 +1573,7 @@ msgstr "Podrobnosti o pripojení"
 #: src/atbcmder/ui/connection_manager_dialog.py:56
 #: src/atbcmder/ui/network_connection_dialog.py:40
 msgid "Connection failed"
-msgstr ""
+msgstr "Pripojenie zlyhalo"
 
 #: src/atbcmder/ui/network_connection_dialog.py:182
 msgid "Connection failed: %s"
@@ -1567,11 +1582,11 @@ msgstr "Pripojenie zlyhalo: %s"
 #: src/atbcmder/ui/connection_manager_dialog.py:54
 #: src/atbcmder/ui/network_connection_dialog.py:38
 msgid "Connection successful ✓"
-msgstr ""
+msgstr "Pripojenie úspešné ✓"
 
 #: src/atbcmder/ui/quick_view_panel.py:230
 msgid "Contents:"
-msgstr ""
+msgstr "Obsah:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:31
 msgid "Context Menu"
@@ -1584,7 +1599,7 @@ msgstr "Previesť prípad:"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Copied"
-msgstr ""
+msgstr "Skopírované"
 
 #: src/atbcmder/ui/main_window.py:1087
 #: src/atbcmder/ui/main_window.py:1869
@@ -1821,7 +1836,7 @@ msgstr "Správne odkazy"
 #: src/atbcmder/ui/main_window.py:2096
 #: src/atbcmder/ui/main_window.py:2152
 msgid "Could not connect to network share."
-msgstr ""
+msgstr "Nepodarilo sa pripojiť k zdieľanej sieti."
 
 #: src/atbcmder/ui/main_window.py:3373
 msgid "Could not create link for %s:\n%s"
@@ -1830,7 +1845,7 @@ msgstr "Nepodarilo sa vytvoriť odkaz pre %s:\n%s"
 #: src/atbcmder/core/fs_model.py:500
 #: src/atbcmder/core/fs_model.py:504
 msgid "Could not load directory: %s"
-msgstr ""
+msgstr "Nepodarilo sa načítať adresár: %s"
 
 #: src/atbcmder/ui/viewer.py:100
 #: src/atbcmder/ui/editor.py:82
@@ -1839,7 +1854,7 @@ msgstr "Nepodarilo sa načítať súbor:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:62
 msgid "Could not load image file."
-msgstr ""
+msgstr "Nepodarilo sa načítať súbor obrázka."
 
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
@@ -1977,7 +1992,7 @@ msgstr "Možnosti pluginu DSX"
 
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Dark"
-msgstr ""
+msgstr "Tmavý"
 
 #: src/atbcmder/ui/main_window.py:1937
 #: src/atbcmder/core/vfs_table_model.py:229
@@ -2040,7 +2055,7 @@ msgstr "Odstrániť celý zoznam súborov"
 
 #: src/atbcmder/ui/main_window.py:3184
 msgid "Delete Network Files"
-msgstr ""
+msgstr "Odstrániť sieťové súbory"
 
 #: src/atbcmder/ui/main_window.py:3162
 msgid "Delete Progress"
@@ -2081,7 +2096,7 @@ msgstr "DeleteSelectedFilesList"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
-msgstr ""
+msgstr "Odstránené položky (počet: %d)"
 
 #: src/atbcmder/ui/main_window.py:4973
 msgid "Describe files to find..."
@@ -2099,7 +2114,7 @@ msgstr "Zrušte výber všetkých"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:273
 msgid "Deselect All Items"
-msgstr ""
+msgstr "Zrušte výber všetkých položiek"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:484
 msgid "Deselect All with Current Extension"
@@ -2225,6 +2240,8 @@ msgstr "AdresárHotlistSortBy"
 #: src/atbcmder/core/fs_model.py:483
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
 msgstr ""
+"DirectoryLoader: pre schému '%s' nie je zaregistrovaný žiadny ov"
+"ládač"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
@@ -2304,7 +2321,7 @@ msgstr "Vykonajte ľubovoľný príkaz Cm"
 
 #: src/atbcmder/ui/main_window.py:198
 msgid "Do the same for all remaining items"
-msgstr ""
+msgstr "Urobte to isté pre všetky zostávajúce položky"
 
 #: src/atbcmder/ui/main_window.py:4298
 msgid "Do you really want to delete log file (%s)?"
@@ -2316,7 +2333,7 @@ msgstr "dokumenty"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
-msgstr ""
+msgstr "Hotovo"
 
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"
@@ -2325,7 +2342,7 @@ msgstr "Akcia dvojitého kliknutia:"
 #: src/atbcmder/ui/main_window.py:2124
 #: src/atbcmder/ui/main_window.py:2130
 msgid "Download Error"
-msgstr ""
+msgstr "Chyba sťahovania"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:168
 msgid "Download Files"
@@ -2618,15 +2635,15 @@ msgstr "Chyba pri ukladaní súboru"
 
 #: src/atbcmder/ui/file_panel.py:1596
 msgid "Error loading directory: %s"
-msgstr ""
+msgstr "Chyba pri načítavaní adresára: %s"
 
 #: src/atbcmder/ui/quick_view_panel.py:238
 msgid "Error reading file: %s"
-msgstr ""
+msgstr "Chyba pri čítaní súboru: %s"
 
 #: src/atbcmder/ui/file_panel.py:1468
 msgid "Error: %s"
-msgstr ""
+msgstr "Chyba: %s"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
@@ -2757,7 +2774,7 @@ msgstr "Externé archívne programy"
 
 #: src/atbcmder/ui/permission_onboarding.py:138
 msgid "External Disks Access Granted ✓"
-msgstr ""
+msgstr "Prístup k externým diskom povolený ✓"
 
 #: src/atbcmder/ui/options/page_editor.py:106
 msgid "External Editor"
@@ -2854,11 +2871,11 @@ msgstr "Nepodarilo sa"
 
 #: src/atbcmder/ui/main_window.py:2124
 msgid "Failed to download remote file."
-msgstr ""
+msgstr "Vzdialený súbor sa nepodarilo stiahnuť."
 
 #: src/atbcmder/ui/main_window.py:110
 msgid "Failed to download remote file: %s"
-msgstr ""
+msgstr "Nepodarilo sa stiahnuť vzdialený súbor: %s"
 
 #: src/atbcmder/ui/main_window.py:4596
 msgid "Failed to export configuration: {0}"
@@ -2870,11 +2887,11 @@ msgstr "Nepodarilo sa importovať konfiguráciu: {0}"
 
 #: src/atbcmder/ui/main_window.py:138
 msgid "Failed to upload file to remote server: %s"
-msgstr ""
+msgstr "Nepodarilo sa nahrať súbor na vzdialený server: %s"
 
 #: src/atbcmder/ui/main_window.py:2170
 msgid "Failed to upload remote file."
-msgstr ""
+msgstr "Odovzdanie vzdialeného súboru zlyhalo."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:498
 msgid "Failed: %s"
@@ -3235,7 +3252,7 @@ msgstr "Priečinok"
 
 #: src/atbcmder/ui/permission_onboarding.py:141
 msgid "Folder Access Granted ✓"
-msgstr ""
+msgstr "Prístup k priečinku udelený ✓"
 
 #: src/atbcmder/ui/options/page_tabs.py:14
 msgid "Folder Tabs"
@@ -3476,23 +3493,23 @@ msgstr "GotoPrevFile"
 
 #: src/atbcmder/ui/permission_onboarding.py:83
 msgid "Grant Access to External Disks (/Volumes)"
-msgstr ""
+msgstr "Udeliť prístup k externým diskom (/zväzky)"
 
 #: src/atbcmder/ui/permission_onboarding.py:96
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
-msgstr ""
+msgstr "Udeliť prístup k priečinku (%s)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
 msgid "Grant Access to Root Directory (/)"
-msgstr ""
+msgstr "Udeliť prístup ku koreňovému adresáru (/)"
 
 #: src/atbcmder/ui/main_window.py:1661
 #: src/atbcmder/ui/permission_onboarding.py:26
 #: src/atbcmder/ui/permission_onboarding.py:34
 msgid "Grant Filesystem Access"
-msgstr ""
+msgstr "Udeliť prístup k súborovému systému"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -3762,13 +3779,13 @@ msgstr "InternalViewer"
 
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
-msgstr ""
+msgstr "Neplatný identifikátor URI"
 
 #: src/atbcmder/ui/main_window.py:2091
 #: src/atbcmder/ui/main_window.py:2147
 #: src/atbcmder/core/fs_model.py:556
 msgid "Invalid VFS path: %s"
-msgstr ""
+msgstr "Neplatná cesta VFS: %s"
 
 #: src/atbcmder/ui/main_window.py:1212
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -3896,7 +3913,7 @@ msgstr "Vľavo: %d riadkov  |  Vpravo: %d riadkov  |  %d rozdielov"
 
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Light"
-msgstr ""
+msgstr "Svetlo"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:251
 msgid "List View Mode"
@@ -3963,7 +3980,7 @@ msgstr "LoadTabs"
 
 #: src/atbcmder/ui/file_panel.py:1051
 msgid "Loading directory contents..."
-msgstr ""
+msgstr "Načítava sa obsah adresára..."
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -4046,7 +4063,7 @@ msgstr "Formát dlhého dátumu a času:"
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
 msgid "MD5:"
-msgstr ""
+msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
@@ -4266,7 +4283,7 @@ msgstr "Minimalizovať okno"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Minimize to system tray"
-msgstr ""
+msgstr "Minimalizovať do systémovej lišty"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
@@ -4382,7 +4399,7 @@ msgstr "Pohyb bez potvrdenia"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
-msgstr ""
+msgstr "Presunuté"
 
 #: src/atbcmder/ui/main_window.py:1147
 msgid "Multi-&Rename Tool"
@@ -4418,7 +4435,7 @@ msgstr "Môj server (voliteľné)"
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
-msgstr ""
+msgstr "N/A"
 
 #: src/atbcmder/ui/main_window.py:1925
 #: src/atbcmder/core/fs_model.py:69
@@ -4621,11 +4638,11 @@ msgstr "Žiadne adresáre na výpočet"
 
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
-msgstr ""
+msgstr "Pre schému %s sa nenašiel žiadny ovládač"
 
 #: src/atbcmder/core/vfs_table_model.py:158
 msgid "No filesystem available."
-msgstr ""
+msgstr "Nie je k dispozícii žiadny súborový systém."
 
 #: src/atbcmder/ui/main_window.py:5183
 msgid "No filter is active"
@@ -4671,7 +4688,7 @@ msgstr "Nie je k dispozícii"
 
 #: src/atbcmder/core/fs_model.py:1086
 msgid "Not a directory: %s"
-msgstr ""
+msgstr "Nie je to adresár: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -4743,7 +4760,7 @@ msgstr "Otvorte súbor/adresár"
 
 #: src/atbcmder/ui/permission_onboarding.py:71
 msgid "Open Full Disk Access Settings…"
-msgstr ""
+msgstr "Otvoriť nastavenia úplného prístupu na disk…"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -4779,6 +4796,8 @@ msgid ""
 "Open System Settings → Privacy & Security → Full Disk Access, th"
 "en enable ATBCmder manually."
 msgstr ""
+"Otvorte Nastavenia systému → Súkromie a zabezpečenie → Úplný prí"
+"stup k disku a potom manuálne povoľte ATBCmder."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -4835,13 +4854,16 @@ msgstr "Otvoriť s pridruženým programom"
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
 msgid "Opening file picker…"
-msgstr ""
+msgstr "Otvára sa výber súboru…"
 
 #: src/atbcmder/ui/permission_onboarding.py:73
 msgid ""
 "Opens macOS System Settings → Privacy & Security → Full Disk Acc"
 "ess.\nmacOS requires this permission to be enabled manually."
 msgstr ""
+"Otvorí nastavenia systému macOS → Súkromie a zabezpečenie → Úpln"
+"ý prístup k disku.\nmacOS vyžaduje manuálne povolenie tohto povo"
+"lenia."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -4858,7 +4880,7 @@ msgstr "Operácia zlyhala"
 #: src/atbcmder/core/stream_copy_worker.py:307
 #: src/atbcmder/core/stream_copy_worker.py:308
 msgid "Operation cancelled"
-msgstr ""
+msgstr "Operácia zrušená"
 
 #: src/atbcmder/ui/archive_dlg.py:433
 #: src/atbcmder/ui/split_link_dlg.py:327
@@ -5115,7 +5137,7 @@ msgstr "Pozastavené."
 #: src/atbcmder/ui/permission_onboarding.py:181
 #: src/atbcmder/ui/permission_onboarding.py:208
 msgid "Permission was not granted."
-msgstr ""
+msgstr "Povolenie nebolo udelené."
 
 #: src/atbcmder/core/fs_model.py:73
 msgid "Permissions"
@@ -5683,7 +5705,7 @@ msgstr "Vpravo chýba"
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
-msgstr ""
+msgstr "Prístup ku koreňovému adresáru udelený"
 
 #: src/atbcmder/ui/main_window.py:1333
 msgid "Run &Terminal"
@@ -5713,7 +5735,7 @@ msgstr "Vlastnosti spustenia"
 #: src/atbcmder/ui/quick_view_panel.py:163
 #: src/atbcmder/ui/quick_view_panel.py:243
 msgid "SHA256:"
-msgstr ""
+msgstr "SHA256:"
 
 #: src/atbcmder/ui/main_window.py:4394
 msgid "SMB VFS"
@@ -5724,12 +5746,16 @@ msgid ""
 "SMB connection requires a share name in Remote Path.\nExample: /"
 "NASPool or /share"
 msgstr ""
+"SMB pripojenie vyžaduje názov zdieľania v Remote Path.\nPríklad:"
+" /NASPool alebo /share"
 
 #: src/atbcmder/vfs/samba_mounter.py:63
 msgid ""
 "SMB connection requires a share name in path (e.g. smb://host/Sh"
 "areName)"
 msgstr ""
+"SMB pripojenie vyžaduje názov zdieľania v ceste (napr. smb://hos"
+"titeľ/ShareName)"
 
 #: src/atbcmder/ui/editor.py:31
 #: src/atbcmder/ui/editor.py:146
@@ -6009,7 +6035,7 @@ msgstr "Vyberte Všetky súbory"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:269
 msgid "Select All Items"
-msgstr ""
+msgstr "Vyberte Všetky položky"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:262
 msgid "Select All with Current Extension"
@@ -6366,7 +6392,7 @@ msgstr "Nastavenie zásuvných modulov"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
-msgstr ""
+msgstr "Vyžaduje sa názov zdieľania"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
@@ -6520,7 +6546,7 @@ msgstr "Zobraziť vodorovné karty"
 #: src/atbcmder/ui/main_window.py:558
 #: src/atbcmder/ui/main_window.py:877
 msgid "Show Main Window"
-msgstr ""
+msgstr "Zobraziť hlavné okno"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:423
 msgid "Show Menu Bar"
@@ -7601,7 +7627,7 @@ msgstr "Preniesť právo"
 #: src/atbcmder/core/stream_copy_worker.py:310
 #: src/atbcmder/core/stream_copy_worker.py:311
 msgid "Transfer completed successfully"
-msgstr ""
+msgstr "Prenos bol úspešne dokončený"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"
@@ -7678,7 +7704,7 @@ msgstr "VEĽKÉ PÍSMENO"
 
 #: src/atbcmder/ui/permission_onboarding.py:153
 msgid "Unable to Open System Settings"
-msgstr ""
+msgstr "Nie je možné otvoriť systémové nastavenia"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
@@ -7761,7 +7787,7 @@ msgstr "Pozícia aktualizovaných súborov:"
 #: src/atbcmder/ui/main_window.py:2170
 #: src/atbcmder/ui/main_window.py:2176
 msgid "Upload Error"
-msgstr ""
+msgstr "Chyba nahrávania"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:488
 msgid "Upload Files"
@@ -8202,12 +8228,17 @@ msgid ""
 "permissions.\n\nYou can open System Settings below and manually "
 "allow ATBCmder to access protected data."
 msgstr ""
+"macOS chráni niektoré používateľské údaje oddelene od bežných po"
+"volení súborového systému.\n\nNižšie môžete otvoriť Nastavenia s"
+"ystému a manuálne povoliť ATBCmderu prístup k chráneným údajom."
 
 #: src/atbcmder/vfs/sftp_vfs.py:45
 msgid ""
 "paramiko is required for SFTP. Install with: conda install -n AT"
 "BCmder paramiko"
 msgstr ""
+"paramiko sa vyžaduje pre SFTP. Nainštalujte pomocou: conda insta"
+"ll -n ATBCmder paramiko"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:138
 msgid "password (not stored unless 'Remember' is checked)"

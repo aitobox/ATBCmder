@@ -761,7 +761,7 @@ msgstr "计算统计信息"
 #: src/atbcmder/core/stream_copy_worker.py:224
 #, fuzzy
 msgid "Calculating files..."
-msgstr "正在计算文件..."\n
+msgstr "正在计算文件..."
 #: src/atbcmder/ui/quick_view_panel.py:162
 #: src/atbcmder/ui/quick_view_panel.py:164
 #: src/atbcmder/ui/quick_view_panel.py:220
@@ -926,13 +926,13 @@ msgstr "检查更新"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:311
 msgid "Check for Updates Options"
-msgstr "检查更新选项"\n
+msgstr "检查更新选项"
 #: src/atbcmder/core/commands/dummy_i18n.py:27
 msgid "Check for updates"
-msgstr "检查更新"\n
+msgstr "检查更新"
 #: src/atbcmder/core/commands/dummy_i18n.py:220
 msgid "Check for updates dialog"
-msgstr "检查更新对话框"\n
+msgstr "检查更新对话框"
 #: src/atbcmder/ui/copy_dialog.py:169
 #: src/atbcmder/ui/options/page_operations.py:147
 msgid "Check free space"
@@ -945,7 +945,7 @@ msgstr "检查 对于 新建 版本"
 #: src/atbcmder/ui/upgrade_dialog.py:58
 #, fuzzy
 msgid "Checking for updates..."
-msgstr "正在检查更新..."\n
+msgstr "正在检查更新..."
 #: src/atbcmder/ui/checksum_dlg.py:73 src/atbcmder/ui/checksum_dlg.py:255
 msgid "Checksum Calculator"
 msgstr "校验和计算器"
@@ -1885,7 +1885,7 @@ msgstr "当前目录"
 #: src/atbcmder/ui/upgrade_dialog.py:116 src/atbcmder/ui/upgrade_dialog.py:122
 #, fuzzy
 msgid "Current version:"
-msgstr "当前版本:"\n
+msgstr "当前版本:"
 #: src/atbcmder/ui/split_link_dlg.py:197 src/atbcmder/ui/split_link_dlg.py:357
 msgid "Custom Size..."
 msgstr "自定义大小..."
@@ -1942,7 +1942,7 @@ msgstr "日期"
 #: src/atbcmder/core/tree_model.py:137
 #, fuzzy
 msgid "Date Modified"
-msgstr "修改日期"\n
+msgstr "修改日期"
 #: src/atbcmder/ui/options/page_fileview.py:132
 msgid "Date/Time Format"
 msgstr "日期/时间格式"
@@ -1958,7 +1958,7 @@ msgstr "调试模式"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 #, fuzzy
 msgid "Decrease font size"
-msgstr "缩小字体"\n
+msgstr "缩小字体"
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
 msgid "Default"
@@ -2282,7 +2282,7 @@ msgstr "双击操作:"
 #: src/atbcmder/ui/upgrade_dialog.py:251
 #, fuzzy
 msgid "Download Complete"
-msgstr "下载完成"\n
+msgstr "下载完成"
 #: src/atbcmder/ui/main_window.py:2253 src/atbcmder/ui/main_window.py:2259
 #: src/atbcmder/ui/upgrade_dialog.py:273
 msgid "Download Error"
@@ -2303,11 +2303,11 @@ msgstr "下载 文件"
 #: src/atbcmder/ui/upgrade_dialog.py:153
 #, fuzzy
 msgid "Downloading Update"
-msgstr "正在下载更新"\n
+msgstr "正在下载更新"
 #: src/atbcmder/ui/upgrade_dialog.py:161
 #, fuzzy
 msgid "Downloading:"
-msgstr "正在下载:"\n
+msgstr "正在下载:"
 #: src/atbcmder/ui/copy_dialog.py:186
 #: src/atbcmder/ui/options/page_operations.py:152
 msgid "Drop readonly flag"
@@ -2587,7 +2587,7 @@ msgstr "保存文件时出错"
 #: src/atbcmder/ui/upgrade_dialog.py:128
 #, fuzzy
 msgid "Error checking for updates:"
-msgstr "检查更新时出错:"\n
+msgstr "检查更新时出错:"
 #: src/atbcmder/ui/file_panel.py:1622
 msgid "Error loading directory: %s"
 msgstr "加载目录时出错：%s"
@@ -2833,7 +2833,7 @@ msgstr "导入配置失败: {0}"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:474
 #, fuzzy
 msgid "Failed to load EPUB:\n%s"
-msgstr "加载 EPUB 失败：\n%s"\n
+msgstr "加载 EPUB 失败：\n%s"
 #: src/atbcmder/ui/main_window.py:138
 msgid "Failed to upload file to remote server: %s"
 msgstr "无法将文件上传到远程服务器：%s"
@@ -3630,7 +3630,7 @@ msgstr "日志文件名中包含日期"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:361
 #, fuzzy
 msgid "Increase font size"
-msgstr "放大字体"\n
+msgstr "放大字体"
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
 msgstr "索引"
@@ -3683,7 +3683,7 @@ msgstr "安装 DSX 插件"
 #: src/atbcmder/ui/upgrade_dialog.py:262
 #, fuzzy
 msgid "Install Error"
-msgstr "安装错误"\n
+msgstr "安装错误"
 #: src/atbcmder/core/commands/dummy_i18n.py:153
 msgid "InstallDSXPlugin"
 msgstr "安装 DSXPlugin"
@@ -4458,7 +4458,7 @@ msgstr "新建 标签页 在 右侧 面板"
 #: src/atbcmder/ui/upgrade_dialog.py:115
 #, fuzzy
 msgid "New version available:"
-msgstr "有新版本可用:"\n
+msgstr "有新版本可用:"
 #: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:357
 msgid "Next"
 msgstr "下一个"
@@ -4581,7 +4581,7 @@ msgstr "未选择曲目"
 #: src/atbcmder/ui/upgrade_dialog.py:108
 #, fuzzy
 msgid "No update information available."
-msgstr "没有可用的更新信息。"\n
+msgstr "没有可用的更新信息。"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "不 过滤"
@@ -5362,7 +5362,7 @@ msgstr "相对路径"
 
 #: src/atbcmder/ui/main_window.py:1810
 msgid "Release &Notes"
-msgstr "发行说明(&N)"\n
+msgstr "发行说明(&N)"
 #: src/atbcmder/ui/options/page_hotkeys.py:71
 msgid "Reload"
 msgstr "Reload"
@@ -7366,7 +7366,7 @@ msgstr "切换 菜单 bar"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:365
 #, fuzzy
 msgid "Toggle night mode"
-msgstr "切换夜间模式"\n
+msgstr "切换夜间模式"
 #: src/atbcmder/core/commands/dummy_i18n.py:342
 msgid "Toggle quick filter panel"
 msgstr "切换 快速 过滤 面板"
@@ -7550,7 +7550,7 @@ msgstr "未知艺术家"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:146
 #, fuzzy
 msgid "Unknown Author"
-msgstr "未知作者"\n
+msgstr "未知作者"
 #: src/atbcmder/ui/universal_viewer/media_panel.py:56
 msgid "Unknown Title"
 msgstr "未知标题"
@@ -7938,7 +7938,7 @@ msgstr "XML 文件 (*.xml);;所有文件 (*)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:121
 msgid "You are up to date."
-msgstr "您使用的是最新版本。"\n
+msgstr "您使用的是最新版本。"
 #: src/atbcmder/ui/editor.py:123
 msgid "You have unsaved changes. Do you want to save them before closing?"
 msgstr "您有未保存的更改。您想在关闭之前保存它们吗？"

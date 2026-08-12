@@ -30,7 +30,13 @@ try:
         path = self._strip_protocol(path)
         if path == "/":
             return {"name": "/", "size": 0, "type": "directory"}
-        files = self.ls(self._parent(path).lstrip("/"), True)
+            
+        parent = self._parent(path)
+        # Only fallback to "/" if parent is empty, do NOT lstrip absolute paths
+        if not parent:
+            parent = "/"
+            
+        files = self.ls(parent, True)
         try:
             out = next(f for f in files if f["name"].lstrip("/") == path.lstrip("/"))
         except StopIteration as exc:

@@ -438,7 +438,8 @@ class EpubPanel(BaseViewerPanel):
         right_widget = QWidget()
         right_layout = QHBoxLayout(right_widget)
         right_layout.setContentsMargins(30, 0, 0, 0)
-        right_layout.addWidget(self.page_slider)
+        right_layout.addWidget(self.page_slider, stretch=9)
+        right_layout.addStretch(1)
 
         self.bottom_layout.addWidget(right_widget, 0, 2)
         

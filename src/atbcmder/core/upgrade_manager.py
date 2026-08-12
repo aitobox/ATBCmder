@@ -61,7 +61,6 @@ def compare_versions(v1: str, v2: str) -> int:
 # ── Network helpers ──────────────────────────────────────────────────────────
 
 import os
-import ssl
 import subprocess
 import sys
 import urllib.error
@@ -84,13 +83,9 @@ def fetch_latest_version(url: str, timeout: int = 10) -> "VersionInfo | None":
     Raises:
         Exception: Propagated on any network or I/O error so callers can handle.
     """
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     # Let network errors propagate to the caller (do not swallow them here).
-    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as response:
+    with urllib.request.urlopen(req, timeout=timeout) as response:
         html = response.read().decode("utf-8", errors="replace")
 
     links = re.findall(r'href="([^"]+\.dmg)"', html)
@@ -161,14 +156,10 @@ class DownloadWorker(QThread):
 
     def run(self) -> None:  # noqa: D102
         try:
-            ctx = ssl.create_default_context()
-            ctx.check_hostname = False
-            ctx.verify_mode = ssl.CERT_NONE
-
             req = urllib.request.Request(
                 self.url, headers={"User-Agent": "Mozilla/5.0"}
             )
-            with urllib.request.urlopen(req, timeout=30, context=ctx) as response:
+            with urllib.request.urlopen(req, timeout=30) as response:
                 total_size = int(response.info().get("Content-Length") or 0)
                 downloaded = 0
 
@@ -248,7 +239,10 @@ def install_dmg(dmg_path: str) -> None:
                 f"ATBCmder.app not found in DMG at {mount_point!r}."
             )
 
-        # Install — overwrite any existing copy.
+        # Install — delete old bundle first to avoid partial overwrites.
+        old_app = "/Applications/ATBCmder.app"
+        if os.path.exists(old_app):
+            subprocess.run(["rm", "-rf", old_app], check=True)
         subprocess.run(["cp", "-R", app_path, "/Applications/"], check=True)
 
         # Detach the volume.
@@ -257,9 +251,16 @@ def install_dmg(dmg_path: str) -> None:
         # Remove the downloaded DMG to reclaim disk space.
         os.remove(dmg_path)
 
-        # Relaunch the newly installed binary.
-        os.execv(sys.executable, sys.argv)
+        # Relaunch the newly installed application bundle and quit this process.
+        subprocess.Popen(["open", "-a", "/Applications/ATBCmder.app"])
+        from PySide6.QtWidgets import QApplication as _QApp
+        app = _QApp.instance()
+        if app:
+            app.quit()
+        else:
+            sys.exit(0)
 
-    except subprocess.CalledProcessError:
+    except Exception:
         # Fallback: let macOS Finder open the DMG so the user can install manually.
+        # This catches CalledProcessError, plistlib parse errors, OSError, etc.
         subprocess.run(["open", dmg_path])

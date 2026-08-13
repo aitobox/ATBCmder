@@ -92,6 +92,12 @@ _EXTENSIONS = {
     "md", "markdown", "py", "swift", "js", "ts", "tsx", "jsx", "json",
     "yaml", "yml", "toml", "log", "txt", "csv", "doc", "docx", "xls",
     "xlsx", "ppt", "pptx", "zip", "7z", "tar", "gz",
+    "png", "jpg", "jpeg", "gif", "bmp", "svg", "webp", "icns", "ico",
+    "mp3", "wav", "flac", "aac", "ogg", "m4a",
+    "mp4", "mkv", "avi", "mov", "wmv", "flv", "webm",
+    "pdf", "sh", "bat", "exe", "app", "dmg", "iso", "bin",
+    "html", "htm", "css", "xml", "sql", "db", "sqlite",
+    "java", "c", "cpp", "h", "hpp", "cs", "go", "rs", "php", "rb",
 }
 
 _SEMANTIC_HINT_RE = re.compile(
@@ -265,12 +271,9 @@ class RuleBasedSemanticParser:
                     conditions.append(condition)
                     matched.append(keywords[0])
 
-        extension_match = re.search(
-            r"(?:\.|\b)(md|markdown|py|swift|js|ts|tsx|jsx|json|ya?ml|toml|log|txt|csv|"
-            r"docx?|xlsx?|pptx?|zip|7z|tar|gz)(?:\s*文件)?\b",
-            lowered,
-        )
-        if extension_match and extension_match.group(1) in _EXTENSIONS:
+        ext_pattern = r"(?:\.|^|[^a-zA-Z0-9_])(" + "|".join(sorted(_EXTENSIONS, key=len, reverse=True)) + r")\s*(?:文件|files?)?\b"
+        extension_match = re.search(ext_pattern, lowered)
+        if extension_match:
             extension = "md" if extension_match.group(1) == "markdown" else extension_match.group(1)
             ext_condition = f"kMDItemFSName == {_quoted('*.' + extension)}cd"
             if ext_condition not in conditions:

@@ -138,14 +138,16 @@ class SevenZipFileSystem(AbstractFileSystem):
         return extracted[path]
 
     def close(self):
+        # C4-3 fix: use except Exception: instead of bare except: to avoid
+        # silencing SystemExit / KeyboardInterrupt during interpreter shutdown.
         try:
             self.sz.close()
-        except:
+        except Exception:
             pass
         try:
             if hasattr(self, "f") and hasattr(self.f, "close"):
                 self.f.close()
-        except:
+        except Exception:
             pass
         super().close()
 

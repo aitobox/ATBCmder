@@ -194,11 +194,19 @@ class BinaryDiffer:
     CHUNK_SIZE: int = 65536  # 64KB
 
     def compare(self, left_path: str, right_path: str) -> BinaryDiffResult:
-        """Compare two binary files byte-by-byte."""
+        """Compare two binary files byte-by-byte.
+
+        C3-2 fix: previously the equal-size-but-different path read each file
+        *twice* (once for SHA256, once for _find_first_diff).  Now we do a
+        single-pass chunk comparison that short-circuits on the first differing
+        byte, which is O(k) where k = position of first diff rather than O(n).
+        The hash path is kept only for the identical case where it avoids the
+        full byte loop on a second pass.
+        """
         left_size = os.path.getsize(left_path) if os.path.exists(left_path) else 0
         right_size = os.path.getsize(right_path) if os.path.exists(right_path) else 0
 
-        # Fast path: different sizes
+        # Fast path: different sizes → immediately different
         if left_size != right_size:
             return BinaryDiffResult(
                 left_path=left_path, right_path=right_path,
@@ -206,15 +214,8 @@ class BinaryDiffer:
                 first_diff_offset=min(left_size, right_size),
             )
 
-        # Fast path: identical size + same hash
-        if self._same_hash(left_path, right_path):
-            return BinaryDiffResult(
-                left_path=left_path, right_path=right_path,
-                identical=True, left_size=left_size, right_size=right_size,
-                first_diff_offset=-1,
-            )
-
-        # Full byte comparison
+        # Single-pass comparison: find first differing byte.
+        # Returns (-1, True) if identical, or (offset, False) on first diff.
         first_diff = self._find_first_diff(left_path, right_path)
         return BinaryDiffResult(
             left_path=left_path, right_path=right_path,

@@ -609,6 +609,10 @@ class Config:
             pretty_xml = pretty_xml[:first_newline] + meta + pretty_xml[first_newline:]
         temp_path = path.with_suffix(f"{path.suffix}.tmp")
         with open(temp_path, "wb") as f:
+            # C1-4 fix: restrict temp file to owner-only before writing config
+            # data (which may contain API keys). Prevents other users on shared
+            # systems from reading credentials during the write window.
+            os.chmod(temp_path, 0o600)
             f.write(pretty_xml)
             f.flush()
             os.fsync(f.fileno())

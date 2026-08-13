@@ -51,6 +51,44 @@ class ProcessTransferWorker(QThread):
 
         self._last_emit_time = 0.0
 
+    def __del__(self) -> None:
+        """C2-1: Ensure the child subprocess is cleaned up on GC.
+
+        If the QThread is garbage-collected before run() finishes (e.g. when
+        the caller drops the reference), the Popen child would otherwise become
+        an orphan zombie.  We attempt a graceful SIGTERM then SIGKILL.
+        """
+        self._cleanup_process()
+
+    def _cleanup_process(self) -> None:
+        """Terminate the child process and reap it, idempotently."""
+        proc = self.process
+        if proc is None:
+            return
+        if proc.poll() is None:  # still running
+            try:
+                proc.terminate()
+            except OSError:
+                pass
+            try:
+                proc.wait(timeout=3)
+            except Exception:
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
+                try:
+                    proc.wait(timeout=2)
+                except Exception:
+                    pass
+        # Close pipes to avoid ResourceWarning
+        for pipe in (proc.stdin, proc.stdout, proc.stderr):
+            if pipe is not None:
+                try:
+                    pipe.close()
+                except OSError:
+                    pass
+
     def run(self) -> None:
         is_python = os.path.basename(sys.executable).lower().startswith("python")
         if is_python:
@@ -76,6 +114,16 @@ class ProcessTransferWorker(QThread):
             self.finished.emit(False, f"Failed to spawn transfer worker process: {e}")
             return
 
+        try:
+            self._run_transfer()
+        finally:
+            # C2-1: Always clean up the child process when this thread exits,
+            # regardless of success, error, or cancellation.
+            self._cleanup_process()
+
+    def _run_transfer(self) -> None:
+        """Inner transfer loop — reads IPC events from the child process."""
+        # Send the 'start' command to the worker process via stdin.
         start_msg = serialize_ipc_message(
             IPCMessageType.COMMAND,
             {

@@ -84,13 +84,18 @@ class TransferQueue(QThread):
     def enqueue(self, task: TransferTask) -> None:
         """Add a task to the end of the queue."""
         task.status = STATUS_QUEUED
+        # C2-2 fix: determine should_start and flip _running atomically so that
+        # two concurrent callers cannot both see should_start=True and both call
+        # self.start(), which would crash QThread with a double-start error.
         with QMutexLocker(self._mutex):
             self._tasks.append(task)
-            should_start = not self._running
-            if should_start:
+            if not self._running:
                 self._running = True
+                should_start = True
+            else:
+                should_start = False
         self.queue_changed.emit()
-        if should_start:
+        if should_start and not self.isRunning():
             self.start()
 
     def cancel_task(self, task: TransferTask) -> None:

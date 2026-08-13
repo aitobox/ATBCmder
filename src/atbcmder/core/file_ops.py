@@ -319,7 +319,7 @@ class CopyMoveWorker(BaseTransferWorker):
             try:
                 entries = list(os.scandir(src))
             except OSError as exc:
-                self._errors.append(f"Cannot read directory '{src}': {exc}")
+                self._errors.append(tr("Cannot read directory '%s': %s") % (src, exc))
                 return
 
             for entry in entries:
@@ -329,7 +329,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 try:
                     self._copy_or_move_recursive(entry.path, child_dest, is_move)
                 except Exception as exc:
-                    self._errors.append(f"Failed to process '{entry.path}': {exc}")
+                    self._errors.append(tr("Failed to process '%s': %s") % (entry.path, exc))
 
             if is_move and not self._cancelled:
                 try:
@@ -350,11 +350,11 @@ class CopyMoveWorker(BaseTransferWorker):
                                 os.chmod(src, stat.S_IWUSR | stat.S_IRUSR)
                                 os.unlink(src)
                             except OSError as exc:
-                                self._errors.append(f"Failed to remove source file '{src}': {exc}")
+                                self._errors.append(tr("Failed to remove source file '%s': %s") % (src, exc))
                         except OSError as exc:
-                            self._errors.append(f"Failed to remove source file '{src}': {exc}")
+                            self._errors.append(tr("Failed to remove source file '%s': %s") % (src, exc))
             except Exception as exc:
-                self._errors.append(f"Failed to copy '{src}': {exc}")
+                self._errors.append(tr("Failed to copy '%s': %s") % (src, exc))
 
     def _collect_verify_pairs(self, sources: list[str], dest_dir: str) -> list[tuple[str, str]]:
         """Collect (src, dest) pairs for regular files that were copied."""

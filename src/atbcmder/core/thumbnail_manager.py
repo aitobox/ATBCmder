@@ -54,6 +54,32 @@ class ThumbnailRequest:
 # Thumbnail manager
 # ---------------------------------------------------------------------------
 
+class _ThumbnailWorker(QThread):
+    """Background worker that generates a single thumbnail."""
+
+    done = Signal(str, QPixmap)  # (filepath, pixmap or null)
+
+    def __init__(self, filepath: str, size: int, cache_dir: Path) -> None:
+        super().__init__()
+        self._filepath = filepath
+        self._size = size
+        self._cache_dir = cache_dir
+        self._cancelled = False
+
+    def cancel(self) -> None:
+        self._cancelled = True
+
+    def run(self) -> None:
+        if self._cancelled:
+            return
+        try:
+            pixmap = ThumbnailManager._generate_image(self._filepath, self._size)
+        except Exception:
+            pixmap = None
+        if not self._cancelled:
+            self.done.emit(self._filepath, pixmap or QPixmap())
+
+
 class ThumbnailManager(QObject):
     """Generate, cache, and serve thumbnails."""
 
@@ -66,6 +92,8 @@ class ThumbnailManager(QObject):
         self._memory_cache: dict[str, QPixmap] = {}
         self._cache_order: list[str] = []  # LRU order, oldest first
         self._max_memory: int = DEFAULT_MEMORY_CACHE_SIZE
+        # C3-1: track in-flight workers to avoid duplicate decode for same file
+        self._in_flight: dict[str, _ThumbnailWorker] = {}
 
     # --- configuration ---
 
@@ -111,30 +139,54 @@ class ThumbnailManager(QObject):
         return pixmap
 
     def request_async(self, filepath: str, size: int = DEFAULT_SIZE) -> None:
-        """Generate thumbnail in background. Emits ``thumbnail_ready`` when done."""
-        # Check cache first
+        """Generate thumbnail in background. Emits ``thumbnail_ready`` when done.
+
+        C3-1 fix: the old code called self._generate() directly on the calling
+        thread (blocking I/O for large images despite the TODO comment). Now we
+        spawn a QThread worker and deduplicate concurrent requests for the same
+        file so we never double-decode the same image.
+        """
+        # Check memory / disk cache first — synchronous, but only touches the
+        # already-decoded in-memory dict or a quick stat+load of a small PNG.
         cached = self.get_thumbnail(filepath, size)
         if cached is not None:
             self.thumbnail_ready.emit(filepath, cached)
             return
 
-        # TODO: spawn QThread to generate
-        pixmap = self._generate(filepath, size)
-        if pixmap is not None:
-            try:
-                mtime = os.path.getmtime(filepath)
-            except OSError:
-                mtime = 0
-            req = ThumbnailRequest(filepath=filepath, size=size, mtime=mtime)
-            self._store(req.cache_key(), pixmap)
-            disk_path = self._cache_dir / f"{req.cache_key()}.png"
-            pixmap.save(str(disk_path))
-            self.thumbnail_ready.emit(filepath, pixmap)
+        # Deduplicate: if a worker is already decoding this file, skip.
+        key = f"{filepath}:{size}"
+        if key in self._in_flight:
+            return
+
+        worker = _ThumbnailWorker(filepath, size, self._cache_dir)
+        self._in_flight[key] = worker
+
+        def _on_done(path: str, pixmap: QPixmap) -> None:
+            self._in_flight.pop(key, None)
+            if pixmap is not None and not pixmap.isNull():
+                try:
+                    mtime = os.path.getmtime(path)
+                except OSError:
+                    mtime = 0.0
+                req = ThumbnailRequest(filepath=path, size=size, mtime=mtime)
+                self._store(req.cache_key(), pixmap)
+                disk_path = self._cache_dir / f"{req.cache_key()}.png"
+                if not disk_path.exists():
+                    pixmap.save(str(disk_path))
+            self.thumbnail_ready.emit(path, pixmap)
+
+        worker.done.connect(_on_done, Qt.ConnectionType.QueuedConnection)
+        worker.start()
 
     def cancel_pending(self, prefix_path: str = "") -> None:
-        """Cancel all pending requests whose filepath starts with *prefix_path*."""
-        # TODO: implement with thread pool
-        pass
+        """Cancel all pending workers whose filepath starts with *prefix_path*."""
+        keys_to_cancel = [k for k in self._in_flight if not prefix_path or k.startswith(prefix_path)]
+        for key in keys_to_cancel:
+            worker = self._in_flight.pop(key, None)
+            if worker is not None:
+                worker.cancel()
+                worker.quit()
+                worker.wait(200)
 
     def clear_cache(self) -> None:
         """Clear all cached thumbnails (memory + disk)."""

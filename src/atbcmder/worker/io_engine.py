@@ -5,6 +5,7 @@ import os
 import shutil
 import stat
 import time
+from gettext import gettext as _
 from typing import Callable, Optional
 from atbcmder.core.copy_options import CopyOptions, ConflictMode
 
@@ -231,12 +232,12 @@ class ProcessIOEngine:
                 try:
                     os.makedirs(dest, exist_ok=True)
                 except OSError as e:
-                    return False, f"Failed to create directory {dest}: {e}"
+                    return False, _("Failed to create directory %s: %s") % (dest, e)
 
             try:
                 entries = list(os.scandir(src))
             except OSError as e:
-                return False, f"Failed to read directory {src}: {e}"
+                return False, _("Failed to read directory %s: %s") % (src, e)
 
             for entry in entries:
                 if self.cancelled:

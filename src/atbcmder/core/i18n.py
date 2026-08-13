@@ -161,6 +161,32 @@ def tr(message: str) -> str:
     return _translation.gettext(message)
 
 
+def safe_tr(message: str, *args: object) -> str:
+    """Translate *message* and safely interpolate *args* via ``%`` formatting.
+
+    Unlike a bare ``tr(msg) % args``, this wrapper catches ``TypeError`` that
+    occurs when a translator accidentally drops a ``%s`` / ``%d`` placeholder
+    from the ``.po`` file.  In that case it falls back to the untranslated
+    English string so the application never crashes due to a bad translation.
+
+    Usage::
+
+        safe_tr("Copied %s files", count)       # single arg
+        safe_tr("Failed to copy '%s': %s", name, exc)  # multiple args
+    """
+    translated = _translation.gettext(message)
+    if not args:
+        return translated
+    try:
+        return translated % args
+    except (TypeError, ValueError):
+        # Bad translation — fall back to the original English string + raw args
+        try:
+            return message % args
+        except (TypeError, ValueError):
+            return f"{message} {args}"
+
+
 def ntr(singular: str, plural: str, n: int) -> str:
     """Translate plural forms."""
     return _translation.ngettext(singular, plural, n)

@@ -52,7 +52,11 @@ class SFTPVFS(BaseNetworkVFS):
                 self._ssh.load_system_host_keys()
             except Exception:
                 pass
-            self._ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+            # C1-3 fix: WarningPolicy logs unknown host keys rather than silently
+            # trusting them (AutoAddPolicy). Combined with load_system_host_keys()
+            # above, known hosts are properly verified; only genuinely new hosts
+            # emit a warning instead of silently accepting an attacker's key.
+            self._ssh.set_missing_host_key_policy(paramiko.WarningPolicy())
             
             user = self._url.user or ""
             pw = self._password or ""

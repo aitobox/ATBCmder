@@ -5298,6 +5298,9 @@ originally written in Pascal (Lazarus/FPC).</p>
         )
         worker.finished.connect(lambda active=worker: self._on_semantic_worker_finished(active))
         self._show_semantic_status(tr("Searching with Spotlight..."))
+        from PySide6.QtWidgets import QApplication
+        from PySide6.QtCore import Qt
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         worker.start()
 
     def _run_pending_recursive_semantic(self) -> None:
@@ -5554,6 +5557,8 @@ originally written in Pascal (Lazarus/FPC).</p>
         self.cmd_edit.selectAll()
 
     def _on_semantic_worker_finished(self, worker: SemanticSearchWorker) -> None:
+        from PySide6.QtWidgets import QApplication
+        QApplication.restoreOverrideCursor()
         self._semantic_workers.discard(worker)
         if worker is self._semantic_worker:
             self._semantic_worker = None
@@ -5618,6 +5623,7 @@ originally written in Pascal (Lazarus/FPC).</p>
                     self._record_semantic_command(cmd)
                 return
             self._semantic_completion.hide()
+            self.cmd_edit.clear()
             self._record_semantic_command(cmd)
             self._run_semantic_filter(canonical)
             return

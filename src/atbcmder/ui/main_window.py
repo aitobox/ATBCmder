@@ -5623,7 +5623,6 @@ originally written in Pascal (Lazarus/FPC).</p>
                     self._record_semantic_command(cmd)
                 return
             self._semantic_completion.hide()
-            self.cmd_edit.clear()
             self._record_semantic_command(cmd)
             self._run_semantic_filter(canonical)
             return

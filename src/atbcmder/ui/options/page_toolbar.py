@@ -203,7 +203,7 @@ class ToolbarEditorBase(QWidget):
         
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(False)
-        self.tree.setHeaderLabels(["Command Label", "Command Name", "Tooltip"])
+        self.tree.setHeaderLabels([tr("Command Label"), tr("Command Name"), tr("Tooltip")])
         self.tree.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self.tree.setAlternatingRowColors(True)
         tree_layout.addWidget(self.tree)

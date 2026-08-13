@@ -202,7 +202,8 @@ class FileEntry:
         return stat.filemode(self.mode) if self.mode else "----------"
 
 
-_active_isdir_checkers: set['IsDirChecker'] = set()
+# C4-4 fix: removed dead _active_isdir_checkers set — it was declared but
+# never written to or read anywhere in the codebase.
 
 class IsDirChecker(QThread):
     """

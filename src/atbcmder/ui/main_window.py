@@ -28,7 +28,7 @@ from PySide6.QtWidgets import (
 
 from ..core.config import Config
 from ..core import i18n
-from ..core.i18n import tr
+from ..core.i18n import tr, safe_tr
 from ..core.retranslate import retranslate_all
 from .. import __version__
 from ..locale.tooltips_text import TooltipsMainWindow
@@ -3501,7 +3501,7 @@ class MainWindow(QMainWindow):
                     [LogCategory.COPY_MOVE_LINK],
                     LogStatus.ERROR,
                 )
-                QMessageBox.critical(self, tr("Error Creating %s") % op_name, tr("Could not create link for %s:\n%s") % (name, e))
+                QMessageBox.critical(self, safe_tr("Error Creating %s", op_name), safe_tr("Could not create link for %s:\n%s", name, e))
 
         self.left_panel.current_model().refresh()
         self.right_panel.current_model().refresh()
@@ -3695,8 +3695,15 @@ class MainWindow(QMainWindow):
             self._launch_external(command, path)
 
     def cmd_ShellExecute(self, command: str) -> None:
+        import shlex
         path = self.active_panel.current_model().current_path
-        self._launch_external(command, path, shell=True)
+        # C1-1 fix: parse command string into an argv list instead of using
+        # shell=True, which would allow shell-metacharacter injection.
+        try:
+            cmd_list = shlex.split(command)
+        except ValueError:
+            cmd_list = [command]
+        self._launch_external(cmd_list, path)
 
     def cmd_Exit(self) -> None:
         self.close()
@@ -4510,9 +4517,9 @@ originally written in Pascal (Lazarus/FPC).</p>
                 work_dir = self.active_panel.current_model().current_path
                 act.triggered.connect(
                     lambda checked=False, c=cmd_str, cwd=work_dir: self._launch_external(
-                        c,
+                        # C1-1 fix: split into argv list — no shell=True
+                        __import__('shlex').split(c) if c else [c],
                         cwd,
-                        shell=True,
                     )
                 )
         menu.exec(self.mapToGlobal(QPoint(100, 100)))
@@ -5618,7 +5625,13 @@ originally written in Pascal (Lazarus/FPC).</p>
 
         cwd = model.current_path
         try:
-            self._launch_external(cmd, cwd, shell=True)
+            import shlex
+            # C1-1 fix: parse command bar input into argv instead of using shell=True
+            try:
+                cmd_list = shlex.split(cmd)
+            except ValueError:
+                cmd_list = [cmd]
+            self._launch_external(cmd_list, cwd)
             self.cmd_edit.clear()
         except Exception as e:
             QMessageBox.critical(self, tr("Error Running Command"), str(e))

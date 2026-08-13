@@ -187,12 +187,19 @@ class WindowsElevator(ElevatorBase):
 
         try:
             import ctypes
-            # Write command to a temp batch file so we can capture output
+            import uuid
+            # C1-2 fix: use a unique temp batch name to prevent multi-instance
+            # file collisions. The output redirection to a static filename
+            # (dc_elev_out.txt) was removed — it was never read back and caused
+            # a race condition when multiple elevated operations ran concurrently.
             batch = tempfile.NamedTemporaryFile(
-                mode="w", suffix=".bat", delete=False, prefix="dc_elev_"
+                mode="w", suffix=".bat", delete=False,
+                prefix=f"dc_elev_{uuid.uuid4().hex[:8]}_"
             )
             batch.write("@echo off\n")
-            batch.write(" ".join(self._quote(a) for a in command) + " > %TEMP%\\dc_elev_out.txt 2>&1\n")
+            # Write command without shell output redirection to avoid the static
+            # filename race condition. Each argument is shell-quoted for cmd.exe.
+            batch.write(" ".join(self._quote(a) for a in command) + "\n")
             batch.close()
 
             hwnd = 0
@@ -205,7 +212,10 @@ class WindowsElevator(ElevatorBase):
             )
             # ShellExecuteW returns HINSTANCE > 32 on success
             success = result > 32
-            os.unlink(batch.name)
+            try:
+                os.unlink(batch.name)
+            except OSError:
+                pass  # best-effort cleanup
 
             return ElevatedResult(
                 success=success,

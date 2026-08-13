@@ -156,16 +156,13 @@ class RuleBasedSemanticParser:
         else:
             operation = "filter"
 
-        recursive_scope = bool(re.search(
-            r"(?:\brecursive\b|including subdirectories|including subfolders|"
-            r"递归|包含子目录|包括子目录|包括子文件夹|遞迴|包含子目錄|包括子目錄|包括子資料夾)",
-            value,
-            re.IGNORECASE,
-        ))
+        recursive_pattern = r"(?:\brecursive\b|including subdirectories|including subfolders|递归|包含子目录|包括子目录|包括子文件夹|遞迴|包含子目錄|包括子目錄|包括子資料夾)"
+        recursive_scope = bool(re.search(recursive_pattern, value, re.IGNORECASE))
+        type_value = re.sub(recursive_pattern, "", value, flags=re.IGNORECASE)
 
-        if re.search(r"(?:文件夹|目录|folders?|directories)", value, re.IGNORECASE):
+        if re.search(r"(?:文件夹|目录|folders?|directories)", type_value, re.IGNORECASE):
             target_type = "directories"
-        elif re.search(r"(?:文件|files?)", value, re.IGNORECASE):
+        elif re.search(r"(?:文件|files?)", type_value, re.IGNORECASE):
             target_type = "files"
         else:
             target_type = "all"

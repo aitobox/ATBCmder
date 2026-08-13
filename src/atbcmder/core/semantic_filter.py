@@ -17,6 +17,7 @@ from typing import Callable
 from PySide6.QtCore import QObject, QThread, Signal
 
 from .config import Config
+from .i18n import safe_tr, tr
 from .llm_config import LlmConfig
 
 
@@ -382,7 +383,7 @@ class SemanticAIClient:
         try:
             return str(data["choices"][0]["message"]["content"])
         except (KeyError, IndexError, TypeError) as exc:
-            raise SemanticFilterError("AI provider returned an unexpected response") from exc
+            raise SemanticFilterError(tr("AI provider returned an unexpected response")) from exc
 
     def _post_json(self, url: str, payload: dict[str, object], headers: dict[str, str]) -> dict[str, object]:
         request = urllib.request.Request(
@@ -399,15 +400,15 @@ class SemanticAIClient:
                 detail = json.loads(exc.read().decode("utf-8")).get("error", {}).get("message", "")
             except (json.JSONDecodeError, AttributeError):
                 detail = ""
-            message = f"AI request failed with HTTP {exc.code}"
+            message = safe_tr("AI request failed with HTTP %s", exc.code)
             raise SemanticFilterError(f"{message}: {detail}" if detail else message) from exc
         except (urllib.error.URLError, TimeoutError) as exc:
             reason = exc.reason if hasattr(exc, "reason") else exc
-            raise SemanticFilterError(f"AI request failed: {reason}") from exc
+            raise SemanticFilterError(safe_tr("AI request failed: %s", reason)) from exc
         except json.JSONDecodeError as exc:
-            raise SemanticFilterError("AI provider returned invalid JSON") from exc
+            raise SemanticFilterError(tr("AI provider returned invalid JSON")) from exc
         if not isinstance(parsed, dict):
-            raise SemanticFilterError("AI provider returned an unexpected response")
+            raise SemanticFilterError(tr("AI provider returned an unexpected response"))
         return parsed
 
     @staticmethod
@@ -421,12 +422,12 @@ class SemanticAIClient:
         except json.JSONDecodeError:
             query = ""
         if not isinstance(query, str) or not query.strip():
-            raise SemanticFilterError("AI response did not contain a Spotlight query")
+            raise SemanticFilterError(tr("AI response did not contain a Spotlight query"))
         query = query.strip()
         if len(query) > 4096 or "\0" in query or "\n" in query:
-            raise SemanticFilterError("AI returned an invalid Spotlight query")
+            raise SemanticFilterError(tr("AI returned an invalid Spotlight query"))
         if re.search(r"(?:^|\s)(?:mdfind|-onlyin)(?:\s|$)", query, re.IGNORECASE):
-            raise SemanticFilterError("AI returned a command instead of a Spotlight query")
+            raise SemanticFilterError(tr("AI returned a command instead of a Spotlight query"))
         return query
 
 
@@ -445,7 +446,7 @@ class MDFindRunner:
         cancelled: Callable[[], bool] | None = None,
     ) -> list[str]:
         if self.platform_name != "darwin":
-            raise SemanticFilterError("Semantic Filter requires macOS Spotlight (mdfind)")
+            raise SemanticFilterError(tr("Semantic Filter requires macOS Spotlight (mdfind)"))
         args = [self.executable]
         if scope:
             scope_path = str(Path(scope).expanduser().resolve())
@@ -534,7 +535,7 @@ class SemanticSearchWorker(QThread):
             ai_enabled = bool(llm_cfg.get("ai_enabled", default=True))
             if intent.force_ai:
                 if not ai_enabled:
-                    raise SemanticFilterError("AI assistance is disabled in Semantic Filter settings")
+                    raise SemanticFilterError(tr("AI assistance is disabled in Semantic Filter settings"))
                 client = self.ai_client or SemanticAIClient(
                     AIProviderSettings.from_config(llm_cfg)
                 )
@@ -567,4 +568,4 @@ class SemanticSearchWorker(QThread):
                 self.search_failed.emit(str(exc))
         except Exception as exc:
             if not self.isInterruptionRequested():
-                self.search_failed.emit(f"Semantic filter failed: {exc}")
+                self.search_failed.emit(safe_tr("Semantic filter failed: %s", exc))

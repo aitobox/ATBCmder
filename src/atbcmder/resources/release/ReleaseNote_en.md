@@ -1,7 +1,14 @@
-CurrentVersion: 1.4.0
+CurrentVersion: 1.4.1
 
 Release Note:
 ===========
+
+## 1.4.1 (2026-08-13)
+
+- Comprehensive codebase review and refactoring (Batches A-D)
+- Security enhancements: Fixed potential path traversal and access vulnerabilities
+- Concurrency & Performance: Improved background thread safety and execution efficiency
+- Architecture: Enhanced stability and resource management in core components
 
 ## 1.4.0 (2026-08-12)
 

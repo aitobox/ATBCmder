@@ -5577,8 +5577,7 @@ originally written in Pascal (Lazarus/FPC).</p>
             if candidate is not None:
                 self._accept_semantic_completion()
                 self._semantic_completion.close_popup()
-                if not candidate.executable:
-                    return
+                return
 
         cmd = self.cmd_edit.text().strip()
         if not cmd:

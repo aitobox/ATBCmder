@@ -80,12 +80,12 @@ class SemanticSearchResult:
 
 
 _TYPE_CONDITIONS: tuple[tuple[tuple[str, ...], str], ...] = (
-    (("pdf", "pdf文件", "pdf 文件"), 'kMDItemContentTypeTree == "com.adobe.pdf"'),
-    (("视频", "影片", "video", "movie"), 'kMDItemContentTypeTree == "public.movie"'),
-    (("图片", "图像", "照片", "image", "photo"), 'kMDItemContentTypeTree == "public.image"'),
-    (("音频", "音乐", "audio", "music"), 'kMDItemContentTypeTree == "public.audio"'),
-    (("代码", "源码", "source code"), 'kMDItemContentTypeTree == "public.source-code"'),
-    (("文档", "document"), 'kMDItemContentTypeTree == "public.content"'),
+    (("pdf", "pdf文件", "pdf 文件", "pdfs"), 'kMDItemContentTypeTree == "com.adobe.pdf"'),
+    (("视频", "影片", "video", "movie", "videos", "movies"), 'kMDItemContentTypeTree == "public.movie"'),
+    (("图片", "图像", "照片", "image", "photo", "images", "photos"), 'kMDItemContentTypeTree == "public.image"'),
+    (("音频", "音乐", "audio", "music", "audios"), 'kMDItemContentTypeTree == "public.audio"'),
+    (("代码", "源码", "source code", "code"), 'kMDItemContentTypeTree == "public.source-code"'),
+    (("文档", "document", "documents", "docs"), 'kMDItemContentTypeTree == "public.content"'),
 )
 
 _EXTENSIONS = {
@@ -104,7 +104,7 @@ _SEMANTIC_HINT_RE = re.compile(
     r"(?:今天|昨天|近\s*\d+\s*(?:小时|天)|大于|小于|超过|至少|至多|"
     r"大文件|包含|内容|视频|影片|图片|图像|照片|音频|音乐|代码|源码|文档|"
     r"today|yesterday|last\s+\d+\s+(?:hours?|days?)|contains?|"
-    r"larger\s+than|smaller\s+than|\b(?:pdf|video|movie|image|photo|audio)\b|"
+    r"larger\s+than|smaller\s+than|\b(?:pdfs?|videos?|movies?|images?|photos?|audios?|docs?|code)\b|"
     r"[<>]=?\s*\d+(?:\.\d+)?\s*(?:kb?|mb?|gb?|tb?)\b|/group\s+by)",
     re.IGNORECASE,
 )

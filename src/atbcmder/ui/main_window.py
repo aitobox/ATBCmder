@@ -5110,7 +5110,7 @@ originally written in Pascal (Lazarus/FPC).</p>
                 tr("Semantic Filter is disabled in Preferences"), 4000
             )
             return
-        if not configured_ai_providers(self._cfg):
+        if not configured_ai_providers():
             self._show_ai_provider_setup_prompt()
             return
         self._semantic_input_active = True

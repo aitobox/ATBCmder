@@ -1,7 +1,13 @@
-CurrentVersion: 1.4.1
+CurrentVersion: 1.4.2
 
 Release Note:
 ===========
+
+## 1.4.2 (2026-08-13)
+
+- Enhanced AI Semantic Filter: supported parsing more common extensions, plural forms, and fully integrated with i18n
+- Semantic Search UX: replaced wait cursor with QProgressBar, and improved Enter key behavior for completions
+- Core Semantic Parsing: improved target type detection and keyword stripping for more accurate natural language search
 
 ## 1.4.1 (2026-08-13)
 

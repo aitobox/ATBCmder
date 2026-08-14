@@ -1021,12 +1021,60 @@ def rename_file(old: str, new: str) -> FileOpResult:
 
 
 def get_disk_usage(path: str) -> tuple[int, int, int]:
-    """Returns (total, used, free) in bytes."""
+    """Returns (total, used, free) in bytes with 64-bit filesystem and network mount support."""
+    import platform
+    if platform.system() == "Darwin":
+        try:
+            import ctypes
+            import ctypes.util
+
+            class _StatFS64(ctypes.Structure):
+                _fields_ = [
+                    ("f_bsize", ctypes.c_uint32),
+                    ("f_iosize", ctypes.c_int32),
+                    ("f_blocks", ctypes.c_uint64),
+                    ("f_bfree", ctypes.c_uint64),
+                    ("f_bavail", ctypes.c_uint64),
+                    ("f_files", ctypes.c_uint64),
+                    ("f_ffree", ctypes.c_uint64),
+                    ("f_fsid", ctypes.c_uint32 * 2),
+                    ("f_owner", ctypes.c_uint32),
+                    ("f_type", ctypes.c_uint32),
+                    ("f_flags", ctypes.c_uint32),
+                    ("f_fssubtype", ctypes.c_uint32),
+                    ("f_fstypename", ctypes.c_char * 16),
+                    ("f_mntonname", ctypes.c_char * 1024),
+                    ("f_mntfromname", ctypes.c_char * 1024),
+                    ("f_reserved", ctypes.c_uint32 * 8),
+                ]
+
+            libc = ctypes.CDLL(ctypes.util.find_library("c"))
+            s = _StatFS64()
+            path_bytes = os.fsencode(path)
+            res = libc.statfs64(path_bytes, ctypes.byref(s))
+            if res == 0 and s.f_blocks > 0:
+                bsize = s.f_bsize
+                total = s.f_blocks * bsize
+                free = s.f_bavail * bsize
+                if free > total:
+                    total = free
+                used = max(0, total - (s.f_bfree * bsize))
+                return total, used, free
+        except Exception:
+            pass
+
+    import shutil
+    try:
+        du = shutil.disk_usage(path)
+        return du.total, du.used, du.free
+    except Exception:
+        pass
+
     try:
         st = os.statvfs(path)
         total = st.f_blocks * st.f_frsize
         free = st.f_bavail * st.f_frsize
-        used = total - st.f_bfree * st.f_frsize
+        used = max(0, total - (st.f_bfree * st.f_frsize))
         return total, used, free
     except OSError:
         return 0, 0, 0

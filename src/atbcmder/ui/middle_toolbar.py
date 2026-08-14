@@ -1,6 +1,3 @@
-"""
-Middle ToolBar Widget acting as a vertical toolbar and a draggable splitter.
-"""
 from __future__ import annotations
 
 from PySide6.QtWidgets import (
@@ -11,6 +8,8 @@ from PySide6.QtGui import QMouseEvent
 
 from atbcmder.core.toolbar_manager import ToolbarDef
 from atbcmder.ui.utils import get_action_icon
+from atbcmder.ui.segmented_control import MacSegmentedControl
+from atbcmder.core.theme_manager import ThemeManager
 
 class MiddleToolBarWidget(QWidget):
     panel_ratio_changed = Signal(float)
@@ -20,6 +19,7 @@ class MiddleToolBarWidget(QWidget):
         self._left_panel = left_panel
         self._right_panel = right_panel
         self._is_horizontal_panels = False
+        self._last_cfg = None
         
         self.setCursor(Qt.CursorShape.SplitHCursor)
         self.setFixedWidth(40)
@@ -34,6 +34,38 @@ class MiddleToolBarWidget(QWidget):
         self._start_left_size = 0
         self._start_right_size = 0
         self._ratio = 0.5
+
+        # macOS Segmented Control integration for stylish theme
+        self.segmented_control = MacSegmentedControl(items=["50:50", "70:30", "30:70"], parent=self)
+        self.segmented_control.selection_changed.connect(self._on_segmented_selection_changed)
+        self.layout.addWidget(self.segmented_control)
+
+        try:
+            ThemeManager.instance().theme_changed.connect(self._update_theme_style)
+        except Exception:
+            pass
+
+        self._update_theme_style()
+
+    def _on_segmented_selection_changed(self, index: int) -> None:
+        ratios = [0.5, 0.7, 0.3]
+        if 0 <= index < len(ratios):
+            ratio = ratios[index]
+            self.set_ratio(ratio)
+            parent_layout = self.parentWidget().layout() if self.parentWidget() else None
+            if parent_layout:
+                parent_layout.setStretch(0, int(ratio * 1000))
+                parent_layout.setStretch(2, int((1 - ratio) * 1000))
+            self.panel_ratio_changed.emit(ratio)
+
+    def _update_theme_style(self, theme: str | None = None) -> None:
+        current_theme = theme or ThemeManager.instance().get_theme()
+        if current_theme == "stylish":
+            self.segmented_control.show()
+        else:
+            self.segmented_control.hide()
+        if self._last_cfg:
+            self.apply_appearance(self._last_cfg)
 
     def set_horizontal_panels_mode(self, is_horizontal: bool) -> None:
         self._is_horizontal_panels = is_horizontal
@@ -58,11 +90,14 @@ class MiddleToolBarWidget(QWidget):
             """)
         else:
             self.setCursor(Qt.CursorShape.SplitHCursor)
-            self.setFixedWidth(40)
+            w = 40
+            if ThemeManager.instance().get_theme() == "stylish" and hasattr(self, "segmented_control") and self.segmented_control.isVisible():
+                w = 110
+            self.setFixedWidth(w)
             self.setMinimumHeight(100)
             self.setMaximumHeight(16777215)
             self.setMinimumWidth(0)
-            self.setMaximumWidth(40)
+            self.setMaximumWidth(w)
             self.setStyleSheet("""
                 MiddleToolBarWidget {
                     border-left: 1px solid rgba(128, 128, 128, 0.2);
@@ -81,6 +116,15 @@ class MiddleToolBarWidget(QWidget):
         
     def set_ratio(self, ratio: float) -> None:
         self._ratio = ratio
+        if hasattr(self, "segmented_control") and self.segmented_control:
+            self.segmented_control.blockSignals(True)
+            if abs(ratio - 0.5) < 0.08:
+                self.segmented_control.set_current_index(0)
+            elif abs(ratio - 0.7) < 0.08:
+                self.segmented_control.set_current_index(1)
+            elif abs(ratio - 0.3) < 0.08:
+                self.segmented_control.set_current_index(2)
+            self.segmented_control.blockSignals(False)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
@@ -130,8 +174,11 @@ class MiddleToolBarWidget(QWidget):
     def populate(self, toolbar_def: ToolbarDef, command_executor, main_window) -> None:
         while self.layout.count():
             item = self.layout.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+            w = item.widget()
+            if w and w is not self.segmented_control:
+                w.deleteLater()
+            elif w:
+                w.setParent(None)
                 
         if not self._is_horizontal_panels:
             self.layout.addStretch(1)
@@ -166,6 +213,9 @@ class MiddleToolBarWidget(QWidget):
                     
                 btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
                 self.layout.addWidget(btn)
+
+        if hasattr(self, "segmented_control") and self.segmented_control:
+            self.layout.addWidget(self.segmented_control)
                 
         if not self._is_horizontal_panels:
             self.layout.addStretch(4)
@@ -173,11 +223,14 @@ class MiddleToolBarWidget(QWidget):
             self.layout.addStretch()
 
     def apply_appearance(self, cfg) -> None:
+        self._last_cfg = cfg
         button_size = cfg.get("middle_toolbar", "button_size", default=24)
         icon_size = cfg.get("middle_toolbar", "icon_size", default=16)
         flat_buttons = cfg.get("middle_toolbar", "flat_buttons", default=True)
         show_captions = cfg.get("middle_toolbar", "show_captions", default=False)
         
+        is_stylish = ThemeManager.instance().get_theme() == "stylish"
+
         if self._is_horizontal_panels:
             self.setFixedHeight(button_size + 6)
             self.setMinimumWidth(100)
@@ -185,11 +238,14 @@ class MiddleToolBarWidget(QWidget):
             self.setMinimumHeight(0)
             self.setMaximumHeight(button_size + 6)
         else:
-            self.setFixedWidth(button_size + 6)
+            w = button_size + 6
+            if is_stylish and hasattr(self, "segmented_control") and self.segmented_control.isVisible():
+                w = max(w, 110)
+            self.setFixedWidth(w)
             self.setMinimumHeight(100)
             self.setMaximumHeight(16777215)
             self.setMinimumWidth(0)
-            self.setMaximumWidth(button_size + 6)
+            self.setMaximumWidth(w)
         
         for i in range(self.layout.count()):
             item = self.layout.itemAt(i)
@@ -202,3 +258,4 @@ class MiddleToolBarWidget(QWidget):
                     w.setStyleSheet("QToolButton { border: none; background: transparent; } QToolButton:hover { background: rgba(128,128,128,0.2); }")
                 else:
                     w.setStyleSheet("QToolButton { border: 1px solid gray; border-radius: 2px; background: #e0e0e0; }")
+

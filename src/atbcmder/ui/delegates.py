@@ -3,7 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QEvent, QModelIndex
 from PySide6.QtWidgets import QWidget, QStyledItemDelegate, QStyleOptionViewItem, QLineEdit
 
-from PySide6.QtGui import QPainter, QColor, QPalette
+from PySide6.QtGui import QPainter, QColor, QPalette, QFont
 from atbcmder.core.config import Config
 
 class RenameDelegate(QStyledItemDelegate):
@@ -77,11 +77,28 @@ class MacFileItemDelegate(RenameDelegate):
     CORNER_RADIUS = 5
     INSET_MARGIN_X = 4
 
+    def initStyleOption(
+        self, option: QStyleOptionViewItem, index: QModelIndex
+    ) -> None:
+        super().initStyleOption(option, index)
+        col = index.column()
+        # Size (column 2) and Modified date (column 3)
+        if col in (2, 3):
+            font = option.font
+            font.setStyleHint(QFont.StyleHint.Monospace)
+            font.setFamilies(["Menlo", "Monaco", "SF Mono", "Courier New", "monospace"])
+            option.font = font
+            if col == 2:  # Size column alignment
+                option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+
     def paint(
         self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex
     ) -> None:
         from PySide6.QtWidgets import QStyle
         from PySide6.QtCore import QRect
+
+        opt = QStyleOptionViewItem(option)
+        self.initStyleOption(opt, index)
 
         if option.state & QStyle.StateFlag.State_Selected:
             painter.save()
@@ -112,13 +129,13 @@ class MacFileItemDelegate(RenameDelegate):
             painter.drawRoundedRect(inset_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
             painter.restore()
 
-            opt = QStyleOptionViewItem(option)
             opt.state &= ~QStyle.StateFlag.State_Selected
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
 
             super().paint(painter, opt, index)
         else:
-            super().paint(painter, option, index)
+            super().paint(painter, opt, index)
+
 
 

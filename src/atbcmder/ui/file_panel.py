@@ -1617,12 +1617,16 @@ class FilePanel(QWidget):
             self.drive_info_label.hide()
             if hasattr(self, "storage_meter") and self.storage_meter:
                 self.storage_meter.show()
+            for tab in self.tabs:
+                tab.table_view.setItemDelegate(MacFileItemDelegate(tab.table_view))
         else:
             self.breadcrumb_bar.hide()
             self.path_edit.show()
             if hasattr(self, "storage_meter") and self.storage_meter:
                 self.storage_meter.hide()
             self.drive_info_label.show()
+            for tab in self.tabs:
+                tab.table_view.setItemDelegate(RenameDelegate(tab.table_view))
 
     def _on_entry_activated(self, entry: FileEntry) -> None:
         self.activated_file.emit(entry.path)

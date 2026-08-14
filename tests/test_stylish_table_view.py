@@ -16,3 +16,63 @@ def test_mac_file_item_delegate(qtbot):
     assert delegate.INSET_MARGIN_X == 4
     
     ThemeManager.instance().apply("classic")
+
+
+def test_mac_file_item_delegate_typography(qtbot):
+    from PySide6.QtGui import QFont, QStandardItemModel
+    from PySide6.QtWidgets import QStyleOptionViewItem
+
+    model = QStandardItemModel(1, 4)
+    view = QTableView()
+    view.setModel(model)
+    delegate = MacFileItemDelegate(view)
+    qtbot.addWidget(view)
+
+    # Column 2 (Size)
+    idx_size = model.index(0, 2)
+    opt_size = QStyleOptionViewItem()
+    delegate.initStyleOption(opt_size, idx_size)
+    assert opt_size.font.styleHint() == QFont.StyleHint.Monospace
+    assert bool(opt_size.displayAlignment & Qt.AlignmentFlag.AlignRight)
+
+    # Column 3 (Modified Date)
+    idx_date = model.index(0, 3)
+    opt_date = QStyleOptionViewItem()
+    delegate.initStyleOption(opt_date, idx_date)
+    assert opt_date.font.styleHint() == QFont.StyleHint.Monospace
+
+    # Column 0 (Name)
+    idx_name = model.index(0, 0)
+    opt_name = QStyleOptionViewItem()
+    delegate.initStyleOption(opt_name, idx_name)
+    assert opt_name.font.styleHint() != QFont.StyleHint.Monospace
+
+
+def test_file_panel_dynamic_delegate_swapping(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanel
+    from atbcmder.ui.delegates import MacFileItemDelegate, RenameDelegate
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.add_tab(str(tmp_path))
+
+    # Test classic theme
+    ThemeManager.instance().apply("classic")
+    for tab in panel.tabs:
+        delegate = tab.table_view.itemDelegate()
+        assert isinstance(delegate, RenameDelegate)
+        assert not isinstance(delegate, MacFileItemDelegate)
+
+    # Switch to stylish theme
+    ThemeManager.instance().apply("stylish")
+    for tab in panel.tabs:
+        delegate = tab.table_view.itemDelegate()
+        assert isinstance(delegate, MacFileItemDelegate)
+
+    # Switch to dark theme
+    ThemeManager.instance().apply("dark")
+    for tab in panel.tabs:
+        delegate = tab.table_view.itemDelegate()
+        assert isinstance(delegate, RenameDelegate)
+        assert not isinstance(delegate, MacFileItemDelegate)
+

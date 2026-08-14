@@ -56,24 +56,23 @@ def test_mac_breadcrumb_bar_chevron_menu(qtbot, tmp_path):
     bar.path_selected.connect(lambda p: selected_paths.append(p))
 
     # Trigger chevron click for parent dir
-    from atbcmder.ui.breadcrumb_bar import ChevronButton, FolderDropdownPopup, FolderPopupManager
+    from atbcmder.ui.breadcrumb_bar import ChevronButton, BreadcrumbFolderMenu
     chevron_buttons = bar.findChildren(ChevronButton)
     assert len(chevron_buttons) >= 2
 
-    # Verify popup creation with single-column list widget and direct row clicking
+    # Verify menu population with system icons and cascading submenus
     cb = chevron_buttons[0]
-    popup = FolderDropdownPopup(cb.full_path, parent=cb)
-    popup.path_selected.connect(lambda p: selected_paths.append(p))
-    assert popup.list_widget.count() >= 1
-    
-    # Simulate clicking item widget
-    item = popup.list_widget.item(0)
-    row_w = popup.list_widget.itemWidget(item)
-    assert row_w is not None
+    menu = cb.menu()
+    assert isinstance(menu, BreadcrumbFolderMenu)
+    menu._populate()
+    assert len(menu.actions()) >= 1
+    action = menu.actions()[0]
+    assert not action.icon().isNull()
 
+    # Simulate mouse release event on action
     from PySide6.QtGui import QMouseEvent
     from PySide6.QtCore import QPointF
-    ev = QMouseEvent(QMouseEvent.Type.MouseButtonPress, QPointF(5, 5), QPointF(5, 5), Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
-    row_w.mousePressEvent(ev)
+    rect = menu.actionGeometry(action)
+    ev = QMouseEvent(QMouseEvent.Type.MouseButtonRelease, QPointF(rect.center()), QPointF(rect.center()), Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    menu.mouseReleaseEvent(ev)
     assert len(selected_paths) == 1
-    FolderPopupManager.instance().close_all()

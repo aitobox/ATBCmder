@@ -60,21 +60,23 @@ def compare_versions(v1: str, v2: str) -> int:
 
 # ── Network helpers ──────────────────────────────────────────────────────────
 
+import json
 import os
+import ssl
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
-import ssl
 
 from PySide6.QtCore import QThread, Signal
 
 
 def fetch_latest_version(url: str, timeout: int = 10) -> "VersionInfo | None":
-    """Fetch the latest ATBCmder release by scraping *url* for `.dmg` hrefs.
+    """Fetch the latest ATBCmder release by querying AList API or scraping HTML for `.dmg` links.
 
     Args:
-        url:     Page URL to scrape (e.g. GitHub releases page).
+        url:     Page or API URL to check (e.g. AList share URL, GitHub releases page).
         timeout: HTTP request timeout in seconds.
 
     Returns:
@@ -84,15 +86,60 @@ def fetch_latest_version(url: str, timeout: int = 10) -> "VersionInfo | None":
     Raises:
         Exception: Propagated on any network or I/O error so callers can handle.
     """
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+
+    parsed = urllib.parse.urlparse(url)
+    origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.netloc else ""
+    path = parsed.path or "/"
+
+    # 1. If URL is an AList/OpenList share URL (e.g. /@s/...), try the AList fs/list API
+    if origin and ("/@s/" in path or path.startswith("/@s")):
+        try:
+            api_url = f"{origin}/api/fs/list"
+            payload = {"path": path, "password": "", "page": 1, "per_page": 0, "refresh": True}
+            req = urllib.request.Request(
+                api_url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "User-Agent": "ATBCmderUpdater/1.0",
+                    "Content-Type": "application/json",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                if data.get("code") == 200 and "data" in data and isinstance(data["data"], dict) and "content" in data["data"]:
+                    latest_info = None
+                    for item in data["data"]["content"]:
+                        if item.get("is_dir"):
+                            continue
+                        name = item.get("name", "")
+                        ver = parse_version_from_filename(name)
+                        if ver:
+                            raw_url = item.get("raw_url")
+                            if not raw_url:
+                                share_sub = path[3:] if path.startswith("/@s") else path
+                                raw_url = f"{origin}/sd{share_sub.rstrip('/')}/{name}"
+                            if latest_info is None or compare_versions(ver, latest_info.version) > 0:
+                                latest_info = VersionInfo(
+                                    version=ver,
+                                    download_url=raw_url,
+                                    filename=name,
+                                )
+                    if latest_info:
+                        return latest_info
+        except Exception:
+            # Fall back to HTML scraping if AList API fails
+            pass
+
+    # 2. Standard HTML scraping (e.g. GitHub Releases page, Nginx directory listing)
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": "ATBCmderUpdater/1.0"
         },
     )
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
     # Let network errors propagate to the caller (do not swallow them here).
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as response:
         html = response.read().decode("utf-8", errors="replace")
@@ -101,13 +148,14 @@ def fetch_latest_version(url: str, timeout: int = 10) -> "VersionInfo | None":
 
     latest_info: VersionInfo | None = None
     for link in links:
+        full_url = urllib.parse.urljoin(url, link)
         filename = link.split("/")[-1]
         ver = parse_version_from_filename(filename)
         if ver:
             if latest_info is None or compare_versions(ver, latest_info.version) > 0:
                 latest_info = VersionInfo(
                     version=ver,
-                    download_url=link,
+                    download_url=full_url,
                     filename=filename,
                 )
     return latest_info

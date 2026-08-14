@@ -88,6 +88,26 @@ def test_fetch_latest_version_no_dmg(mock_urlopen):
     assert info is None
 
 
+@patch("urllib.request.urlopen")
+def test_fetch_latest_version_alist_api(mock_urlopen):
+    """fetch_latest_version should query AList fs/list API for @s share URLs."""
+    from atbcmder.core.upgrade_manager import fetch_latest_version
+
+    mock_response = mock_urlopen.return_value.__enter__.return_value
+    mock_response.read.return_value = (
+        b'{"code":200,"message":"success","data":{"content":['
+        b'{"name":"archive","is_dir":true},'
+        b'{"name":"ATBCmder-1.4.2-arm64.dmg","size":138456225,"is_dir":false,"raw_url":"https://storage.aitobox.com/sd/bNAshV6G/ATBCmder/ATBCmder-1.4.2-arm64.dmg"}'
+        b']}}'
+    )
+
+    info = fetch_latest_version("https://storage.aitobox.com/@s/bNAshV6G/ATBCmder", 5)
+    assert info is not None
+    assert info.version == "1.4.2"
+    assert info.filename == "ATBCmder-1.4.2-arm64.dmg"
+    assert info.download_url == "https://storage.aitobox.com/sd/bNAshV6G/ATBCmder/ATBCmder-1.4.2-arm64.dmg"
+
+
 def test_fetch_worker_instantiation():
     """FetchWorker can be instantiated with a URL string."""
     from atbcmder.core.upgrade_manager import FetchWorker

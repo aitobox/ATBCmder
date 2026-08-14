@@ -3,7 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QEvent, QModelIndex
 from PySide6.QtWidgets import QWidget, QStyledItemDelegate, QStyleOptionViewItem, QLineEdit
 
-from PySide6.QtGui import QPainter
+from PySide6.QtGui import QPainter, QColor, QPalette
 from atbcmder.core.config import Config
 
 class RenameDelegate(QStyledItemDelegate):
@@ -67,4 +67,58 @@ class RenameDelegate(QStyledItemDelegate):
                         editor.end(mark)
                 return True
         return super().eventFilter(editor, event)
+
+
+class MacFileItemDelegate(RenameDelegate):
+    """
+    Delegate providing macOS native UI style rounded inset row selection
+    and typography polish for file table views.
+    """
+    CORNER_RADIUS = 5
+    INSET_MARGIN_X = 4
+
+    def paint(
+        self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex
+    ) -> None:
+        from PySide6.QtWidgets import QStyle
+        from PySide6.QtCore import QRect
+
+        if option.state & QStyle.StateFlag.State_Selected:
+            painter.save()
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+
+            is_active = False
+            if option.widget:
+                is_active = option.widget.hasFocus()
+            if not is_active:
+                is_active = bool(option.state & (QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_Active))
+
+            if is_active:
+                bg_color = QColor("#007AFF")
+                text_color = QColor("#FFFFFF")
+            else:
+                bg_color = QColor("#E5E5EA")
+                text_color = QColor("#000000")
+
+            inset_rect = QRect(
+                option.rect.x() + self.INSET_MARGIN_X,
+                option.rect.y() + 1,
+                max(0, option.rect.width() - (2 * self.INSET_MARGIN_X)),
+                max(0, option.rect.height() - 2)
+            )
+
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(bg_color)
+            painter.drawRoundedRect(inset_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
+            painter.restore()
+
+            opt = QStyleOptionViewItem(option)
+            opt.state &= ~QStyle.StateFlag.State_Selected
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
+
+            super().paint(painter, opt, index)
+        else:
+            super().paint(painter, option, index)
+
 

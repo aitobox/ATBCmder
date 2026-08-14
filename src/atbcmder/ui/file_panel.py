@@ -26,9 +26,10 @@ from ..core.i18n import tr
 from ..core.quick_search import QuickSearchOptions, item_type_matches, matches_name
 from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
-from .delegates import RenameDelegate
+from .delegates import RenameDelegate, MacFileItemDelegate
 from .quick_search_overlay import QuickSearchOverlay
 from ..locale.tooltips_text import TooltipsFilePanel
+from ..core.theme_manager import ThemeManager
 
 class FileTableView(QTableView):
     """
@@ -71,7 +72,11 @@ class FileTableView(QTableView):
         header.setStretchLastSection(True)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         
-        self.setItemDelegate(RenameDelegate(self))
+        if ThemeManager.instance().get_theme() == "stylish":
+            self.setItemDelegate(MacFileItemDelegate(self))
+        else:
+            self.setItemDelegate(RenameDelegate(self))
+
 
         # Apply column widths (auto-fit or restored from config).
         # Guard with _auto_fitting so the initial programmatic resizes are not

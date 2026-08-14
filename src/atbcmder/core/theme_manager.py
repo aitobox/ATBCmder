@@ -6,6 +6,21 @@ from PySide6.QtWidgets import QApplication
 
 logger = logging.getLogger(__name__)
 
+STYLISH_QSS = """
+QTableView {
+    gridline-color: transparent;
+    outline: 0;
+    selection-background-color: transparent;
+}
+QTableView::item {
+    border: none;
+    padding: 2px 4px;
+}
+QTabWidget::tab-bar {
+    alignment: left;
+}
+"""
+
 
 class ThemeManager:
     """Singleton manager for applying application themes."""
@@ -24,7 +39,7 @@ class ThemeManager:
         return self._current_theme
 
     def apply(self, theme: str) -> None:
-        """Apply theme by name: 'classic', 'dark', or 'light'."""
+        """Apply theme by name: 'classic', 'stylish', 'dark', or 'light'."""
         app = QApplication.instance()
         if app is None:
             return
@@ -36,6 +51,10 @@ class ThemeManager:
             self._current_theme = theme
             app.setStyle("Fusion")
             app.setStyleSheet("QTabWidget::tab-bar { alignment: left; }")
+        elif theme == "stylish":
+            self._current_theme = theme
+            app.setStyle("Fusion")
+            app.setStyleSheet(STYLISH_QSS)
         elif theme in ("dark", "light"):
             try:
                 import qdarktheme
@@ -52,3 +71,4 @@ class ThemeManager:
             self._current_theme = "classic"
             app.setStyle("Fusion")
             app.setStyleSheet("QTabWidget::tab-bar { alignment: left; }")
+

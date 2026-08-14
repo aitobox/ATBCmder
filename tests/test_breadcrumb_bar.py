@@ -1,4 +1,5 @@
 import pytest
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
 from atbcmder.ui.breadcrumb_bar import MacBreadcrumbBar
 from atbcmder.ui.file_panel import FilePanel
@@ -66,8 +67,13 @@ def test_mac_breadcrumb_bar_chevron_menu(qtbot, tmp_path):
     menu._populate()
     assert menu._list_widget.count() >= 1
     item = menu._list_widget.item(0)
-    assert not item.icon().isNull()
+    widget = menu._list_widget.itemWidget(item)
+    assert widget is not None
+    assert not widget.icon_label.pixmap().isNull()
 
     # Simulate clicking item
-    menu._on_item_clicked(item)
+    from PySide6.QtGui import QMouseEvent
+    from PySide6.QtCore import QPointF
+    ev = QMouseEvent(QMouseEvent.Type.MouseButtonPress, QPointF(5, 5), QPointF(5, 5), Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    widget.mousePressEvent(ev)
     assert len(selected_paths) == 1

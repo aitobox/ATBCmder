@@ -56,24 +56,24 @@ def test_mac_breadcrumb_bar_chevron_menu(qtbot, tmp_path):
     bar.path_selected.connect(lambda p: selected_paths.append(p))
 
     # Trigger chevron click for parent dir
-    from atbcmder.ui.breadcrumb_bar import ChevronButton, BreadcrumbFolderMenu
+    from atbcmder.ui.breadcrumb_bar import ChevronButton, FolderDropdownPopup, FolderPopupManager
     chevron_buttons = bar.findChildren(ChevronButton)
     assert len(chevron_buttons) >= 2
 
-    # Verify menu population with system icons and cascading submenus
+    # Verify popup creation with single-column list widget and direct row clicking
     cb = chevron_buttons[0]
-    menu = cb.menu()
-    assert isinstance(menu, BreadcrumbFolderMenu)
-    menu._populate()
-    assert len(menu.actions()) >= 1
-    action = menu.actions()[0]
-    assert not action.icon().isNull()
+    popup = FolderDropdownPopup(cb.full_path, parent=cb)
+    popup.path_selected.connect(lambda p: selected_paths.append(p))
+    assert popup.list_widget.count() >= 1
+    
+    # Simulate clicking item widget
+    item = popup.list_widget.item(0)
+    row_w = popup.list_widget.itemWidget(item)
+    assert row_w is not None
 
-    # Trigger action to verify path_selected signal
-    if action.menu():
-        action.menu().aboutToShow.emit()
-        jump_act = action.menu().actions()[0]
-        jump_act.trigger()
-    else:
-        action.trigger()
+    from PySide6.QtGui import QMouseEvent
+    from PySide6.QtCore import QPointF
+    ev = QMouseEvent(QMouseEvent.Type.MouseButtonPress, QPointF(5, 5), QPointF(5, 5), Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    row_w.mousePressEvent(ev)
     assert len(selected_paths) == 1
+    FolderPopupManager.instance().close_all()

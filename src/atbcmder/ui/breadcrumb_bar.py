@@ -6,12 +6,12 @@ and toggling to text editing mode.
 from __future__ import annotations
 
 import os
-from PySide6.QtCore import Qt, Signal, QFileInfo, QSize
-from PySide6.QtGui import QKeyEvent, QMouseEvent
+from PySide6.QtCore import Qt, Signal, QFileInfo, QSize, QPoint, QEvent, QObject
+from PySide6.QtGui import QKeyEvent, QMouseEvent, QIcon
 from PySide6.QtWidgets import (
-    QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
-    QToolButton, QLabel, QFrame, QSizePolicy, QMenu,
-    QWidgetAction, QListWidget, QListWidgetItem, QFileIconProvider
+    QWidget, QHBoxLayout, QVBoxLayout, QStackedWidget, QLineEdit,
+    QToolButton, QLabel, QFrame, QSizePolicy,
+    QListWidget, QListWidgetItem, QFileIconProvider, QApplication
 )
 
 
@@ -108,58 +108,134 @@ def _has_subdirectories(path: str) -> bool:
     return False
 
 
-class BreadcrumbFolderMenu(QMenu):
-    """Hierarchical popup menu for subdirectories with system folder icons and cascading drill-down."""
+class FolderPopupManager(QObject):
+    """Global manager for cascading breadcrumb dropdown popups."""
+    _instance: FolderPopupManager | None = None
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.active_popups: list[FolderDropdownPopup] = []
+        app = QApplication.instance()
+        if app:
+            app.installEventFilter(self)
+
+    @classmethod
+    def instance(cls) -> FolderPopupManager:
+        if cls._instance is None:
+            cls._instance = cls()
+        return cls._instance
+
+    def register_popup(self, popup: FolderDropdownPopup) -> None:
+        if popup not in self.active_popups:
+            self.active_popups.append(popup)
+
+    def unregister_popup(self, popup: FolderDropdownPopup) -> None:
+        if popup in self.active_popups:
+            self.active_popups.remove(popup)
+
+    def close_all(self) -> None:
+        for p in list(self.active_popups):
+            p.close()
+        self.active_popups.clear()
+
+    def close_children_of(self, popup: FolderDropdownPopup) -> None:
+        if popup in self.active_popups:
+            idx = self.active_popups.index(popup)
+            for p in list(self.active_popups[idx + 1:]):
+                p.close()
+                if p in self.active_popups:
+                    self.active_popups.remove(p)
+
+    def eventFilter(self, obj: QObject, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.MouseButtonPress:
+            pos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
+            inside = any(p.isVisible() and p.geometry().contains(pos) for p in self.active_popups)
+            if not inside and self.active_popups:
+                self.close_all()
+        return super().eventFilter(obj, event)
+
+
+class FolderDropdownPopup(QFrame):
+    """Custom single-column scrollable folder dropdown with direct item clicking and cascading chevron drill-down."""
     path_selected = Signal(str)
 
-    def __init__(self, full_path: str, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
+    def __init__(self, full_path: str, parent: QWidget | None = None, level: int = 0) -> None:
+        super().__init__(None, Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint | Qt.WindowType.NoDropShadowWindowHint)
         self.full_path = full_path
+        self.level = level
         self._icon_provider = QFileIconProvider()
+        FolderPopupManager.instance().register_popup(self)
 
         self.setStyleSheet("""
-            QMenu {
+            FolderDropdownPopup {
                 background-color: #FFFFFF;
                 border: 1px solid #D0D0D4;
                 border-radius: 8px;
-                padding: 4px 0px;
-                font-size: 13px;
-                color: #1A1A1A;
-            }
-            QMenu::item {
-                height: 22px;
-                padding: 3px 20px 3px 24px;
-                border-radius: 4px;
-                margin: 1px 4px;
-            }
-            QMenu::item:selected {
-                background-color: #007AFF;
-                color: #FFFFFF;
-            }
-            QMenu::separator {
-                height: 1px;
-                background-color: #E5E5EA;
-                margin: 4px 8px;
-            }
-            QMenu::disabled {
-                color: #8E8E93;
             }
         """)
-        self.aboutToShow.connect(self._populate)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(4, 4, 4, 4)
+        layout.setSpacing(0)
+
+        self.list_widget = QListWidget(self)
+        self.list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.list_widget.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.list_widget.setStyleSheet("""
+            QListWidget {
+                border: none;
+                background: transparent;
+                outline: 0;
+            }
+            QListWidget::item {
+                border-radius: 4px;
+                padding: 0;
+            }
+            QListWidget::item:hover {
+                background-color: #F0F0F4;
+            }
+            QScrollBar:vertical {
+                width: 6px;
+                background: transparent;
+                margin: 0;
+            }
+            QScrollBar::handle:vertical {
+                background: rgba(0, 0, 0, 0.25);
+                border-radius: 3px;
+                min-height: 24px;
+            }
+            QScrollBar::handle:vertical:hover {
+                background: rgba(0, 0, 0, 0.4);
+            }
+            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+                height: 0;
+            }
+        """)
+        layout.addWidget(self.list_widget)
+        self._populate()
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() == Qt.Key.Key_Escape:
+            FolderPopupManager.instance().close_all()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+    def closeEvent(self, event) -> None:
+        FolderPopupManager.instance().unregister_popup(self)
+        super().closeEvent(event)
 
     def _populate(self) -> None:
         from atbcmder.core.i18n import tr
 
-        self.clear()
         subdirs: list[str] = []
         try:
             if os.path.exists(self.full_path) and os.path.isdir(self.full_path):
                 with os.scandir(self.full_path) as it:
                     for entry in it:
                         try:
-                            if entry.is_dir(follow_symlinks=True):
-                                if not entry.name.startswith("."):
-                                    subdirs.append(entry.name)
+                            if entry.is_dir(follow_symlinks=True) and not entry.name.startswith("."):
+                                subdirs.append(entry.name)
                         except (PermissionError, OSError):
                             continue
             subdirs.sort(key=lambda s: s.lower())
@@ -167,65 +243,91 @@ class BreadcrumbFolderMenu(QMenu):
             subdirs = []
 
         if not subdirs:
-            item = self.addAction(tr("(No subfolders)"))
-            item.setEnabled(False)
+            item = QListWidgetItem(tr("(No subfolders)"))
+            item.setFlags(Qt.ItemFlag.NoItemFlags)
+            self.list_widget.addItem(item)
+            self.list_widget.setFixedSize(160, 32)
+            self.adjustSize()
             return
 
+        max_len = 0
         for name in subdirs:
-            target_path = os.path.join(self.full_path, name)
-            icon = self._icon_provider.icon(QFileInfo(target_path))
-            if _has_subdirectories(target_path):
-                sub_menu = QMenu(f" {name}", self)
-                sub_menu.setIcon(icon)
-                sub_menu.setStyleSheet(self.styleSheet())
-                sub_menu.aboutToShow.connect(lambda sm=sub_menu, p=target_path, n=name: self._populate_sub(sm, p, n))
-                self.addMenu(sub_menu)
-            else:
-                action = self.addAction(icon, f" {name}")
-                action.triggered.connect(lambda checked=False, p=target_path: self.path_selected.emit(p))
+            target = os.path.join(self.full_path, name)
+            has_sub = _has_subdirectories(target)
+            icon = self._icon_provider.icon(QFileInfo(target))
 
-    def _populate_sub(self, sub_menu: QMenu, dir_path: str, dir_name: str) -> None:
-        from atbcmder.core.i18n import tr
+            row_w = QWidget(self.list_widget)
+            row_w.setCursor(Qt.CursorShape.PointingHandCursor)
+            r_lay = QHBoxLayout(row_w)
+            r_lay.setContentsMargins(6, 2, 4, 2)
+            r_lay.setSpacing(6)
 
-        sub_menu.clear()
-        dir_icon = self._icon_provider.icon(QFileInfo(dir_path))
-        # First action allows jumping directly into this folder
-        jump_act = sub_menu.addAction(dir_icon, f"👉  {tr('Jump to')} \"{dir_name}\"")
-        jump_act.triggered.connect(lambda checked=False, p=dir_path: self.path_selected.emit(p))
-        sub_menu.addSeparator()
+            ico_lbl = QLabel(row_w)
+            ico_lbl.setPixmap(icon.pixmap(16, 16))
+            r_lay.addWidget(ico_lbl)
 
-        subdirs: list[str] = []
-        try:
-            if os.path.exists(dir_path) and os.path.isdir(dir_path):
-                with os.scandir(dir_path) as it:
-                    for entry in it:
-                        try:
-                            if entry.is_dir(follow_symlinks=True):
-                                if not entry.name.startswith("."):
-                                    subdirs.append(entry.name)
-                        except (PermissionError, OSError):
-                            continue
-            subdirs.sort(key=lambda s: s.lower())
-        except (PermissionError, OSError):
-            subdirs = []
+            name_lbl = QLabel(name, row_w)
+            name_lbl.setStyleSheet("color: #1A1A1A; font-size: 13px;")
+            r_lay.addWidget(name_lbl, 1)
 
-        if not subdirs:
-            item = sub_menu.addAction(tr("(No subfolders)"))
-            item.setEnabled(False)
-            return
+            # Left click on row -> directly select path and navigate
+            def make_click_handler(p: str):
+                def handler(e: QMouseEvent) -> None:
+                    if e.button() == Qt.MouseButton.LeftButton:
+                        self.path_selected.emit(p)
+                        FolderPopupManager.instance().close_all()
+                        e.accept()
+                return handler
 
-        for name in subdirs:
-            target_path = os.path.join(dir_path, name)
-            icon = self._icon_provider.icon(QFileInfo(target_path))
-            if _has_subdirectories(target_path):
-                next_menu = QMenu(f" {name}", sub_menu)
-                next_menu.setIcon(icon)
-                next_menu.setStyleSheet(self.styleSheet())
-                next_menu.aboutToShow.connect(lambda sm=next_menu, p=target_path, n=name: self._populate_sub(sm, p, n))
-                sub_menu.addMenu(next_menu)
-            else:
-                action = sub_menu.addAction(icon, f" {name}")
-                action.triggered.connect(lambda checked=False, p=target_path: self.path_selected.emit(p))
+            row_w.mousePressEvent = make_click_handler(target)
+
+            if has_sub:
+                chev = QToolButton(row_w)
+                chev.setText("›")
+                chev.setAutoRaise(True)
+                chev.setCursor(Qt.CursorShape.PointingHandCursor)
+                chev.setFixedSize(18, 20)
+                chev.setStyleSheet("""
+                    QToolButton {
+                        border: none;
+                        background: transparent;
+                        color: #777777;
+                        font-size: 13px;
+                        font-weight: bold;
+                        border-radius: 3px;
+                    }
+                    QToolButton:hover {
+                        background: rgba(0, 122, 255, 0.15);
+                        color: #007AFF;
+                    }
+                """)
+
+                def make_expand_handler(p: str, rw: QWidget):
+                    def on_exp() -> None:
+                        FolderPopupManager.instance().close_children_of(self)
+                        child_popup = FolderDropdownPopup(p, parent=self, level=self.level + 1)
+                        child_popup.path_selected.connect(self.path_selected.emit)
+                        g_pos = rw.mapToGlobal(QPoint(rw.width() + 4, 0))
+                        child_popup.move(g_pos)
+                        child_popup.show()
+                    return on_exp
+
+                chev.clicked.connect(make_expand_handler(target, row_w))
+                r_lay.addWidget(chev)
+
+            l_item = QListWidgetItem()
+            l_item.setSizeHint(QSize(200, 26))
+            self.list_widget.addItem(l_item)
+            self.list_widget.setItemWidget(l_item, row_w)
+            if len(name) > max_len:
+                max_len = len(name)
+
+        calc_w = max(220, min(max_len * 9 + 70, 440))
+        calc_h = min(len(subdirs) * 26 + 10, 380)
+        self.list_widget.setFixedSize(calc_w, calc_h)
+        for i in range(self.list_widget.count()):
+            self.list_widget.item(i).setSizeHint(QSize(calc_w - 8, 26))
+        self.adjustSize()
 
 
 class ChevronButton(QToolButton):
@@ -239,7 +341,6 @@ class ChevronButton(QToolButton):
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.setFixedSize(16, 22)
         self.setStyleSheet("""
             QToolButton {
@@ -259,15 +360,16 @@ class ChevronButton(QToolButton):
             QToolButton:pressed {
                 background: rgba(0, 0, 0, 0.2);
             }
-            QToolButton::menu-indicator {
-                image: none;
-                width: 0px;
-            }
         """)
+        self.clicked.connect(self._on_clicked)
 
-        self._menu = BreadcrumbFolderMenu(self.full_path, self)
-        self._menu.path_selected.connect(self.path_selected)
-        self.setMenu(self._menu)
+    def _on_clicked(self) -> None:
+        FolderPopupManager.instance().close_all()
+        popup = FolderDropdownPopup(self.full_path, parent=self)
+        popup.path_selected.connect(self.path_selected.emit)
+        g_pos = self.mapToGlobal(QPoint(0, self.height() + 2))
+        popup.move(g_pos)
+        popup.show()
 
 
 class BreadcrumbContainerWidget(QWidget):

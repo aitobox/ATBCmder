@@ -11,7 +11,7 @@ from PySide6.QtGui import (
     QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics
 )
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget,
+    QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget, QTabBar,
     QTableView, QHeaderView, QLabel, QMenu, QMessageBox,
     QInputDialog, QAbstractItemView, QToolButton, QComboBox,
     QStackedWidget, QSplitter, QApplication, QSizePolicy, QProgressBar
@@ -920,6 +920,25 @@ class FilePanelTab(QWidget):
                         pass
             self.activated_entry.emit(entry)
 
+class ATBTabBar(QTabBar):
+    """Custom QTabBar ensuring comfortable right margin for tab close buttons."""
+
+    def tabLayoutChange(self) -> None:
+        super().tabLayoutChange()
+        self._adjust_close_buttons()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._adjust_close_buttons()
+
+    def _adjust_close_buttons(self) -> None:
+        for i in range(self.count()):
+            btn = self.tabButton(i, QTabBar.ButtonPosition.RightSide)
+            if btn:
+                r = self.tabRect(i)
+                btn.move(r.right() - btn.width() - 8, btn.y())
+
+
 class FilePanel(QWidget):
     """
     FilePanel container containing the drive bar, current path line,
@@ -950,6 +969,8 @@ class FilePanel(QWidget):
         self.breadcrumb_bar.path_selected.connect(self._on_breadcrumb_path_selected)
         
         self.tab_widget = QTabWidget(self)
+        self.tab_bar = ATBTabBar(self.tab_widget)
+        self.tab_widget.setTabBar(self.tab_bar)
         self.tab_widget.setTabsClosable(True)
         self.tab_widget.setMovable(True)
         self.tab_widget.tabBar().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)

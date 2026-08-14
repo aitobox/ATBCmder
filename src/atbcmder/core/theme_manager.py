@@ -32,7 +32,7 @@ QTabBar::tab {
     min-width: 80px;
     max-width: 220px;
     height: 24px;
-    padding: 2px 14px 2px 10px;
+    padding: 2px 20px 2px 10px;
     margin-right: 2px;
     font-size: 12px;
 }
@@ -44,11 +44,6 @@ QTabBar::tab:selected {
 }
 QTabBar::tab:hover:!selected {
     background: #DFDFE3;
-}
-QTabBar::close-button {
-    subcontrol-position: right;
-    subcontrol-origin: padding;
-    right: 8px;
 }
 
 /* QMenu - macOS Finder Inspector style */
@@ -185,12 +180,7 @@ QTabWidget::pane {
     top: -1px;
 }
 QTabBar::tab {
-    padding: 2px 14px 2px 10px;
-}
-QTabBar::close-button {
-    subcontrol-position: right;
-    subcontrol-origin: padding;
-    right: 8px;
+    padding: 2px 20px 2px 10px;
 }
 #DriveContainer {
     border-bottom: 1px solid #D0D0D4;
@@ -211,12 +201,7 @@ QTabWidget::pane {
     top: -1px;
 }
 QTabBar::tab {
-    padding: 2px 14px 2px 10px;
-}
-QTabBar::close-button {
-    subcontrol-position: right;
-    subcontrol-origin: padding;
-    right: 8px;
+    padding: 2px 20px 2px 10px;
 }
 #DriveContainer {
     border-bottom: 1px solid #3A3A3C;
@@ -237,12 +222,7 @@ QTabWidget::pane {
     top: -1px;
 }
 QTabBar::tab {
-    padding: 2px 14px 2px 10px;
-}
-QTabBar::close-button {
-    subcontrol-position: right;
-    subcontrol-origin: padding;
-    right: 8px;
+    padding: 2px 20px 2px 10px;
 }
 #DriveContainer {
     border-bottom: 1px solid #D0D0D4;

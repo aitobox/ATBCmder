@@ -3,7 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QEvent, QModelIndex
 from PySide6.QtWidgets import QWidget, QStyledItemDelegate, QStyleOptionViewItem, QLineEdit
 
-from PySide6.QtGui import QPainter, QColor, QPalette, QFont
+from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush
 from atbcmder.core.config import Config
 
 class RenameDelegate(QStyledItemDelegate):
@@ -100,22 +100,49 @@ class MacFileItemDelegate(RenameDelegate):
         opt = QStyleOptionViewItem(option)
         self.initStyleOption(opt, index)
 
-        if option.state & QStyle.StateFlag.State_Selected:
+        model = index.model()
+        row = index.row()
+        is_active_row = False
+        is_marked = False
+
+        if hasattr(model, "mapToSource"):
+            src_idx = model.mapToSource(index)
+            src_model = model.sourceModel()
+            if hasattr(src_model, "_active_row"):
+                is_active_row = (src_idx.row() == src_model._active_row)
+            if hasattr(src_model, "_selected"):
+                is_marked = (src_idx.row() in src_model._selected)
+        else:
+            if hasattr(model, "_active_row"):
+                is_active_row = (row == model._active_row)
+            if hasattr(model, "_selected"):
+                is_marked = (row in model._selected)
+
+        is_selected_state = bool(option.state & QStyle.StateFlag.State_Selected)
+        is_highlighted = is_active_row or is_selected_state
+
+        if is_highlighted:
             painter.save()
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
 
-            is_active = False
+            is_focused = False
             if option.widget:
-                is_active = option.widget.hasFocus()
-            if not is_active:
-                is_active = bool(option.state & (QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_Active))
+                is_focused = option.widget.hasFocus()
+            if not is_focused:
+                is_focused = bool(option.state & (QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_Active))
 
-            if is_active:
-                bg_color = QColor("#007AFF")
+            if is_focused:
+                if is_marked:
+                    bg_color = QColor("#005FB8")
+                else:
+                    bg_color = QColor("#007AFF")
                 text_color = QColor("#FFFFFF")
             else:
-                bg_color = QColor("#E5E5EA")
-                text_color = QColor("#000000")
+                if is_marked:
+                    bg_color = QColor("#D1D1D6")
+                else:
+                    bg_color = QColor("#E5E5EA")
+                text_color = QColor("#1A1A1A")
 
             inset_rect = QRect(
                 option.rect.x() + self.INSET_MARGIN_X,
@@ -130,9 +157,34 @@ class MacFileItemDelegate(RenameDelegate):
             painter.restore()
 
             opt.state &= ~QStyle.StateFlag.State_Selected
+            opt.state &= ~QStyle.StateFlag.State_HasFocus
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.HighlightedText, text_color)
+            # Clear background so base paint does not overwrite rounded rect
+            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
 
+            super().paint(painter, opt, index)
+        elif is_marked:
+            painter.save()
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+            bg_color = QColor("#FFF4E5")
+            text_color = QColor("#D35400")
+
+            inset_rect = QRect(
+                option.rect.x() + self.INSET_MARGIN_X,
+                option.rect.y() + 1,
+                max(0, option.rect.width() - (2 * self.INSET_MARGIN_X)),
+                max(0, option.rect.height() - 2)
+            )
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(bg_color)
+            painter.drawRoundedRect(inset_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
+            painter.restore()
+
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
+            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
             super().paint(painter, opt, index)
         else:
             super().paint(painter, opt, index)

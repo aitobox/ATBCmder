@@ -35,38 +35,6 @@ class MiddleToolBarWidget(QWidget):
         self._start_right_size = 0
         self._ratio = 0.5
 
-        # macOS Segmented Control integration for stylish theme
-        self.segmented_control = MacSegmentedControl(items=["50:50", "70:30", "30:70"], parent=self)
-        self.segmented_control.selection_changed.connect(self._on_segmented_selection_changed)
-        self.layout.addWidget(self.segmented_control)
-
-        try:
-            ThemeManager.instance().theme_changed.connect(self._update_theme_style)
-        except Exception:
-            pass
-
-        self._update_theme_style()
-
-    def _on_segmented_selection_changed(self, index: int) -> None:
-        ratios = [0.5, 0.7, 0.3]
-        if 0 <= index < len(ratios):
-            ratio = ratios[index]
-            self.set_ratio(ratio)
-            parent_layout = self.parentWidget().layout() if self.parentWidget() else None
-            if parent_layout:
-                parent_layout.setStretch(0, int(ratio * 1000))
-                parent_layout.setStretch(2, int((1 - ratio) * 1000))
-            self.panel_ratio_changed.emit(ratio)
-
-    def _update_theme_style(self, theme: str | None = None) -> None:
-        current_theme = theme or ThemeManager.instance().get_theme()
-        if current_theme == "stylish":
-            self.segmented_control.show()
-        else:
-            self.segmented_control.hide()
-        if self._last_cfg:
-            self.apply_appearance(self._last_cfg)
-
     def set_horizontal_panels_mode(self, is_horizontal: bool) -> None:
         self._is_horizontal_panels = is_horizontal
         dir_mode = QBoxLayout.Direction.LeftToRight if is_horizontal else QBoxLayout.Direction.TopToBottom
@@ -175,10 +143,8 @@ class MiddleToolBarWidget(QWidget):
         while self.layout.count():
             item = self.layout.takeAt(0)
             w = item.widget()
-            if w and w is not self.segmented_control:
+            if w:
                 w.deleteLater()
-            elif w:
-                w.setParent(None)
                 
         if not self._is_horizontal_panels:
             self.layout.addStretch(1)
@@ -213,9 +179,6 @@ class MiddleToolBarWidget(QWidget):
                     
                 btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
                 self.layout.addWidget(btn)
-
-        if hasattr(self, "segmented_control") and self.segmented_control:
-            self.layout.addWidget(self.segmented_control)
                 
         if not self._is_horizontal_panels:
             self.layout.addStretch(4)
@@ -228,8 +191,6 @@ class MiddleToolBarWidget(QWidget):
         icon_size = cfg.get("middle_toolbar", "icon_size", default=16)
         flat_buttons = cfg.get("middle_toolbar", "flat_buttons", default=True)
         show_captions = cfg.get("middle_toolbar", "show_captions", default=False)
-        
-        is_stylish = ThemeManager.instance().get_theme() == "stylish"
 
         if self._is_horizontal_panels:
             self.setFixedHeight(button_size + 6)
@@ -239,8 +200,6 @@ class MiddleToolBarWidget(QWidget):
             self.setMaximumHeight(button_size + 6)
         else:
             w = button_size + 6
-            if is_stylish and hasattr(self, "segmented_control") and self.segmented_control.isVisible():
-                w = max(w, 110)
             self.setFixedWidth(w)
             self.setMinimumHeight(100)
             self.setMaximumHeight(16777215)

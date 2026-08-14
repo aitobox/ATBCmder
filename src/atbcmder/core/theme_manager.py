@@ -8,9 +8,42 @@ from PySide6.QtWidgets import QApplication
 logger = logging.getLogger(__name__)
 
 STYLISH_QSS = """
-/* macOS Native (Stylish) Theme QSS */
+/* QTabWidget & QTabBar - macOS Finder / Chrome style tabs */
 QTabWidget::tab-bar {
     alignment: left;
+}
+QTabWidget::pane {
+    border: 1px solid #D0D0D0;
+    border-radius: 6px;
+    top: -1px;
+    background: transparent;
+}
+QTabBar {
+    background: transparent;
+    qproperty-drawBase: 0;
+}
+QTabBar::tab {
+    background: #E8E8EC;
+    color: #4A4A4A;
+    border: 1px solid #C8C8CC;
+    border-bottom: 1px solid #D0D0D0;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    min-width: 80px;
+    max-width: 220px;
+    height: 24px;
+    padding: 2px 12px;
+    margin-right: 2px;
+    font-size: 12px;
+}
+QTabBar::tab:selected {
+    background: #FFFFFF;
+    color: #000000;
+    font-weight: 600;
+    border-bottom: 1px solid #FFFFFF;
+}
+QTabBar::tab:hover:!selected {
+    background: #DFDFE3;
 }
 
 /* QMenu - macOS Finder Inspector style */

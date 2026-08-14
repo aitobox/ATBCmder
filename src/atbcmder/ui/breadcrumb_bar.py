@@ -62,10 +62,13 @@ class BreadcrumbLineEdit(QLineEdit):
 
 class SegmentButton(QToolButton):
     """Button representing a single segment in the path bar."""
+    segment_clicked = Signal(str)
+
     def __init__(self, text: str, full_path: str, is_last: bool, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.full_path = full_path
         self.setText(text)
+        self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         
@@ -74,33 +77,31 @@ class SegmentButton(QToolButton):
             QToolButton {{
                 border: none;
                 background: transparent;
-                padding: 2px 6px;
+                padding: 3px 8px;
                 border-radius: 4px;
                 font-size: 12px;
                 font-weight: {weight};
-                color: palette(text);
+                color: #1A1A1A;
             }}
             QToolButton:hover {{
-                background: rgba(128, 128, 128, 0.18);
+                background: rgba(0, 0, 0, 0.08);
             }}
             QToolButton:pressed {{
-                background: rgba(128, 128, 128, 0.28);
+                background: rgba(0, 0, 0, 0.16);
             }}
         """)
 
+    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.position().toPoint()):
+            self.segment_clicked.emit(self.full_path)
+            event.accept()
+            return
+        super().mouseReleaseEvent(event)
+
 
 class BreadcrumbContainerWidget(QWidget):
-    """Container widget that traps mouse clicks on empty background to trigger edit mode."""
-    clicked_empty_area = Signal()
+    """Container widget for breadcrumbs."""
     double_clicked = Signal()
-
-    def mousePressEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton:
-            # Check if click was on container background (not child button)
-            child = self.childAt(event.position().toPoint())
-            if child is None or child is self:
-                self.clicked_empty_area.emit()
-        super().mousePressEvent(event)
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
@@ -133,7 +134,6 @@ class MacBreadcrumbBar(QWidget):
         self._segment_layout = QHBoxLayout(self._container)
         self._segment_layout.setContentsMargins(2, 0, 2, 0)
         self._segment_layout.setSpacing(2)
-        self._container.clicked_empty_area.connect(self.enable_edit_mode)
         self._container.double_clicked.connect(self.enable_edit_mode)
 
         # 2. Line edit for text mode
@@ -190,7 +190,7 @@ class MacBreadcrumbBar(QWidget):
         for idx, (full_path, name) in enumerate(self._segments):
             is_last = (idx == total - 1)
             btn = SegmentButton(name, full_path, is_last, self._container)
-            btn.clicked.connect(lambda checked=False, p=full_path: self.path_selected.emit(p))
+            btn.segment_clicked.connect(self._on_segment_button_clicked)
             self._segment_layout.addWidget(btn)
 
             if not is_last:
@@ -199,6 +199,10 @@ class MacBreadcrumbBar(QWidget):
                 self._segment_layout.addWidget(chevron)
 
         self._segment_layout.addStretch()
+
+    def _on_segment_button_clicked(self, full_path: str) -> None:
+        if full_path:
+            self.path_selected.emit(full_path)
 
     def enable_edit_mode(self) -> None:
         self._line_edit.setText(self._current_path)

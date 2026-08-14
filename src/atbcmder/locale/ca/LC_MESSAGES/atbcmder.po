@@ -13,7 +13,6 @@ msgstr "bytes"
 msgid " ms"
 msgstr "ms"
 
-#: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d diferències"
 
@@ -54,6 +53,9 @@ msgstr "%s %d element(s)"
 msgid "%s %d matching items"
 msgstr "%s %d elements coincidents"
 
+msgid "%s / %s Free"
+msgstr "%s / %s gratuït"
+
 #: src/atbcmder/ui/main_window.py:3124
 msgid "%s Progress"
 msgstr "Progrés de %s"
@@ -70,7 +72,6 @@ msgstr "Tanca &pestanya"
 msgid "&Contents"
 msgstr "Continguts"
 
-#: src/atbcmder/ui/main_window.py:1578
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Copia totes les pestanyes al panell oposat (&C)"
 
@@ -107,7 +108,6 @@ msgstr "Teclat"
 msgid "&Load Tabs from File"
 msgstr "&Carrega les pestanyes des del fitxer"
 
-#: src/atbcmder/ui/main_window.py:1496
 msgid "&Manage Connections..."
 msgstr "Gestiona les connexions (&M)..."
 
@@ -123,7 +123,6 @@ msgstr "&Nova pestanya"
 msgid "&Pack Files..."
 msgstr "Comprimeix fitxers..."
 
-#: src/atbcmder/ui/main_window.py:1490
 msgid "&Quick Connect..."
 msgstr "Connexió ràpida (&Q)..."
 
@@ -143,7 +142,6 @@ msgstr "Re&anomena pestanya"
 msgid "&Save Tabs to File"
 msgstr "&Desa les pestanyes al fitxer"
 
-#: src/atbcmder/ui/main_window.py:1510
 msgid "&Saved Connections"
 msgstr "Connexions desades (&S)"
 
@@ -159,7 +157,6 @@ msgstr "&Visualització"
 msgid "&Tabs"
 msgstr "&Pestanyes"
 
-#: src/atbcmder/ui/main_window.py:1389
 msgid "&Thumbnails view"
 msgstr "Vista de miniatures (&T)"
 
@@ -171,11 +168,9 @@ msgstr "Verifica suma de comprovació"
 msgid "&Visit ATBCmder Website"
 msgstr "&Visiteu el lloc web d'ATBCmder"
 
-#: src/atbcmder/ui/file_panel.py:1242
 msgid "(No history yet)"
 msgstr "(Sense historial)"
 
-#: src/atbcmder/ui/main_window.py:4484
 msgid "(No saved connections)"
 msgstr "(Sense connexions desades)"
 
@@ -206,7 +201,6 @@ msgstr "100 MB (unitat ZIP)"
 msgid "10s ⏩"
 msgstr "10 segons ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:142
 msgid "1:1"
 msgstr "1:1"
 
@@ -288,9 +282,35 @@ msgstr "AI"
 msgid "AI Provider"
 msgstr "Proveïdor d'IA"
 
+msgid "AI assistance is disabled in Semantic Filter settings"
+msgstr ""
+"L'assistència d'IA està desactivada a la configuració del filtre"
+" semàntic"
+
+msgid "AI provider returned an unexpected response"
+msgstr "El proveïdor d'IA ha retornat una resposta inesperada"
+
+msgid "AI provider returned invalid JSON"
+msgstr "El proveïdor d'IA ha retornat un JSON no vàlid"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:199
 msgid "AI request (seconds):"
 msgstr "Sol·licitud d'IA (segons):"
+
+msgid "AI request failed with HTTP %s"
+msgstr "La sol·licitud d'IA ha fallat amb HTTP %s"
+
+msgid "AI request failed: %s"
+msgstr "La sol·licitud d'IA ha fallat: %s"
+
+msgid "AI response did not contain a Spotlight query"
+msgstr "La resposta de l'IA no contenia una consulta de Spotlight"
+
+msgid "AI returned a command instead of a Spotlight query"
+msgstr "AI va retornar una ordre en lloc d'una consulta de Spotlight"
+
+msgid "AI returned an invalid Spotlight query"
+msgstr "AI ha retornat una consulta de Spotlight no vàlida"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:195
 msgid "API base URL:"
@@ -386,12 +406,9 @@ msgstr "Activa la pestanya per índex 9"
 msgid "Activate panel on tab click"
 msgstr "Activa el tauler fent clic a la pestanya"
 
-#: src/atbcmder/ui/main_window.py:4013
-#: src/atbcmder/ui/main_window.py:4016
 msgid "Active Searches"
 msgstr "Ceres actives"
 
-#: src/atbcmder/ui/main_window.py:4016
 msgid "Active search dialogs:\n\n"
 msgstr "Diàlegs de cerca actius:\n\n"
 
@@ -477,7 +494,6 @@ msgstr "Filtres avançats"
 msgid "All Files (*)"
 msgstr "Tots els fitxers (*)"
 
-#: src/atbcmder/ui/main_window.py:4027
 msgid "All search dialogs closed"
 msgstr "Tots els diàlegs de cerca tancats"
 
@@ -527,11 +543,9 @@ msgstr "Format d'arxiu:"
 msgid "Archive Parameters"
 msgstr "Paràmetres d'arxiu"
 
-#: src/atbcmder/ui/main_window.py:3863
 msgid "Archive test FAILED for:\n%s"
 msgstr "La prova de l'arxiu ha fallat per a:\n%s"
 
-#: src/atbcmder/ui/main_window.py:3856
 msgid "Archive test passed for:\n%s"
 msgstr "Prova de l'arxiu correcta per a:\n%s"
 
@@ -662,8 +676,6 @@ msgstr "Factor mitjà de farciment de mode:"
 msgid "Average size: %d bytes"
 msgstr "Mida mitjana: %d bytes"
 
-#: src/atbcmder/ui/audio_player_dialog.py:128
-#: src/atbcmder/ui/dialogs.py:103
 msgid "Background"
 msgstr "Segon pla"
 
@@ -688,7 +700,6 @@ msgstr "Còpia de seguretat de fitxers"
 msgid "BackupRestore"
 msgstr "BackupRestore"
 
-#: src/atbcmder/ui/main_window.py:4360
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Arxius de barra (*.bar);;Tots els arxius (*)"
 
@@ -793,13 +804,22 @@ msgstr "Calcula l'espai"
 msgid "Calculate checksum"
 msgstr "Calcula la suma de control"
 
+msgid "Calculate selected directory space"
+msgstr "Calcula l'espai de directori seleccionat"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate space"
 msgstr "Calcula l'espai"
 
+msgid "Calculate space occupied by directories"
+msgstr "Calcula l'espai ocupat pels directoris"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate statistics"
 msgstr "Calcular estadístiques"
+
+msgid "Calculating files..."
+msgstr "S'estan calculant fitxers..."
 
 #: src/atbcmder/ui/quick_view_panel.py:162
 #: src/atbcmder/ui/quick_view_panel.py:164
@@ -808,7 +828,6 @@ msgstr "Calcular estadístiques"
 msgid "Calculating..."
 msgstr "Calculant..."
 
-#: src/atbcmder/ui/main_window.py:3782
 msgid "Calculation cancelled"
 msgstr "Càlcul cancel·lat"
 
@@ -873,7 +892,6 @@ msgstr "Cancel·lat."
 msgid "Cancelling... Please wait."
 msgstr "S'està cancel·lant... Espereu."
 
-#: src/atbcmder/ui/image_viewer.py:187
 msgid "Cannot load image:\n%s"
 msgstr "No es pot carregar la imatge:\n%s"
 
@@ -881,7 +899,9 @@ msgstr "No es pot carregar la imatge:\n%s"
 msgid "Cannot preview: %s"
 msgstr "No es pot previsualitzar: %s"
 
-#: src/atbcmder/ui/main_window.py:3870
+msgid "Cannot read directory '%s': %s"
+msgstr "No es pot llegir el directori '%s': %s"
+
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "No es pot provar l'arxiu:\n%s\n\n%s"
 
@@ -959,6 +979,9 @@ msgstr ""
 "Els canvis s'apliquen immediatament. Torna en qualsevol moment a"
 "quí."
 
+msgid "Check for &Updates"
+msgstr "Comproveu si hi ha &Actualitzacions"
+
 #: src/atbcmder/ui/main_window.py:1686
 #: src/atbcmder/ui/options/page_hotkeys.py:121
 msgid "Check for New Version"
@@ -988,6 +1011,9 @@ msgstr "Comproveu l'espai lliure"
 #: src/atbcmder/core/commands/dummy_i18n.py:26
 msgid "CheckForNewVersion"
 msgstr "Comprova la nova versió"
+
+msgid "Checking for updates..."
+msgstr "S'estan buscant actualitzacions..."
 
 #: src/atbcmder/ui/checksum_dlg.py:73
 #: src/atbcmder/ui/checksum_dlg.py:255
@@ -1172,11 +1198,16 @@ msgstr "Combinant fitxers..."
 msgid "Command"
 msgstr "Comandament"
 
+msgid "Command Label"
+msgstr "Etiqueta de comanda"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:129
 msgid "Command Line in Current Path"
 msgstr "Línia d'ordres a la ruta actual"
 
-#: src/atbcmder/ui/main_window.py:4261
+msgid "Command Name"
+msgstr "Nom de l'ordre"
+
 msgid "Command Parameters (Debug)"
 msgstr "Paràmetres d'ordre (Depuració)"
 
@@ -1197,7 +1228,6 @@ msgstr "Comandament:"
 msgid "Commands"
 msgstr "Ordres"
 
-#: src/atbcmder/ui/main_window.py:3655
 msgid "Comment for %s:"
 msgstr "Comentari per a %s:"
 
@@ -1206,8 +1236,6 @@ msgstr "Comentari per a %s:"
 msgid "Compare"
 msgstr "Compara"
 
-#: src/atbcmder/ui/main_window.py:3895
-#: src/atbcmder/ui/options/page_hotkeys.py:29
 msgid "Compare Contents"
 msgstr "Compara el contingut"
 
@@ -1250,13 +1278,15 @@ msgstr "Compara directoris"
 msgid "Compare files"
 msgstr "Compara fitxers"
 
+msgid "Compare files by content"
+msgstr "Compara fitxers per contingut"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:274
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Compare subdirectories"
 msgstr "Compara subdirectoris"
 
-#: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
 msgstr "Compara — %s ↔ %s"
 
@@ -1331,6 +1361,9 @@ msgstr "Associacions de fitxers..."
 msgid "Configuration of folder tabs"
 msgstr "Configuració de pestanyes de carpetes"
 
+msgid "Configure AI Provider"
+msgstr "Configura el proveïdor d'IA"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:310
 msgid "Configure Button Bar"
 msgstr "Configura la barra de botons"
@@ -1348,7 +1381,6 @@ msgstr "Configura les columnes personalitzades"
 msgid "Configure Directory Hotlist"
 msgstr "Configura la llista directa del directori"
 
-#: src/atbcmder/ui/main_window.py:3982
 msgid "Configure Directory Hotlist..."
 msgstr "Configura la llista de directoris..."
 
@@ -1464,6 +1496,9 @@ msgstr "Configura el visualitzador"
 #: src/atbcmder/ui/main_window.py:5015
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "Configureu un proveïdor d'IA abans d'utilitzar el filtre semàntic."
+
+msgid "Configure directory hotlist"
+msgstr "Configura la llista de directoris"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -1795,6 +1830,12 @@ msgstr "Copia a l'esquerra"
 msgid "Copy to Right"
 msgstr "Còpia a la dreta"
 
+msgid "Copy to clipboard"
+msgstr "Copia al porta-retalls"
+
+msgid "Copy to same panel"
+msgstr "Copia al mateix panell"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:52
 msgid "Copy without confirmation"
 msgstr "Còpia sense confirmació"
@@ -1922,6 +1963,9 @@ msgstr "Creeu un fitxer de registre:"
 msgid "Create and Edit New File"
 msgstr "Crear i editar un fitxer nou"
 
+msgid "Create and edit new file"
+msgstr "Creeu i editeu un fitxer nou"
+
 #: src/atbcmder/ui/archive_dlg.py:260
 #: src/atbcmder/ui/archive_dlg.py:457
 msgid "Create archive file:"
@@ -1955,6 +1999,9 @@ msgstr "Creat"
 msgid "Current directory"
 msgstr "Directori actual"
 
+msgid "Current version:"
+msgstr "Versió actual:"
+
 #: src/atbcmder/ui/split_link_dlg.py:197
 #: src/atbcmder/ui/split_link_dlg.py:357
 msgid "Custom Size..."
@@ -1980,6 +2027,9 @@ msgstr "Retalla la selecció al porta-retalls"
 #: src/atbcmder/ui/options/page_hotkeys.py:175
 msgid "Cut Selection"
 msgstr "Tallar la selecció"
+
+msgid "Cut to clipboard"
+msgstr "Retalla al porta-retalls"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
@@ -2011,6 +2061,9 @@ msgstr "Fosc"
 msgid "Date"
 msgstr "Data"
 
+msgid "Date Modified"
+msgstr "Data de modificació"
+
 #: src/atbcmder/ui/options/page_fileview.py:132
 msgid "Date/Time Format"
 msgstr "Format de data/hora"
@@ -2022,6 +2075,9 @@ msgstr "Depuració"
 #: src/atbcmder/ui/options/page_hotkeys.py:153
 msgid "Debug Mode"
 msgstr "Mode de depuració"
+
+msgid "Decrease font size"
+msgstr "Disminueix la mida de la lletra"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -2161,6 +2217,9 @@ msgstr "Desseleccioneu l'extensió coincident"
 msgid "Deselect all"
 msgstr "Desseleccioneu-ho tot"
 
+msgid "Deselect all items in current panel"
+msgstr "Desseleccioneu tots els elements del tauler actual"
+
 #: src/atbcmder/ui/main_window.py:5357
 msgid "Deselected"
 msgstr "Desseleccionat"
@@ -2178,7 +2237,6 @@ msgstr "Idioma del sistema detectat: %s"
 msgid "Differ"
 msgstr "Difereix"
 
-#: src/atbcmder/ui/diff_viewer.py:318
 msgid "Difference %d of %d"
 msgstr "Diferència %d de %d"
 
@@ -2350,6 +2408,9 @@ msgstr "Fet"
 msgid "Double-click action:"
 msgstr "Acció de doble clic:"
 
+msgid "Download Complete"
+msgstr "Descàrrega completa"
+
 #: src/atbcmder/ui/main_window.py:2124
 #: src/atbcmder/ui/main_window.py:2130
 msgid "Download Error"
@@ -2359,9 +2420,18 @@ msgstr "Error de descàrrega"
 msgid "Download Files"
 msgstr "Descarregar fitxers"
 
+msgid "Download and Install"
+msgstr "Descarrega i instal·la"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
 msgstr "Descarrega fitxers"
+
+msgid "Downloading Update"
+msgstr "S'està baixant l'actualització"
+
+msgid "Downloading:"
+msgstr "Descàrrega:"
 
 #: src/atbcmder/ui/copy_dialog.py:186
 #: src/atbcmder/ui/options/page_operations.py:152
@@ -2384,6 +2454,9 @@ msgstr "Duplica la connexió seleccionada"
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
 msgstr "Duplicatetab"
+
+msgid "EPUB file not found: {path}"
+msgstr "No s'ha trobat el fitxer EPUB: {path}"
 
 #: src/atbcmder/ui/dialogs.py:175
 msgid "ETA: %s"
@@ -2413,8 +2486,6 @@ msgstr "Edita - %s"
 msgid "Edit - %s*"
 msgstr "Edita - %s*"
 
-#: src/atbcmder/ui/main_window.py:3655
-#: src/atbcmder/ui/options/page_hotkeys.py:37
 msgid "Edit Comment"
 msgstr "Edita el comentari"
 
@@ -2580,7 +2651,6 @@ msgstr "Enter filename:"
 msgid "Enter folder name:"
 msgstr "Enter folder name:"
 
-#: src/atbcmder/ui/main_window.py:4039
 msgid "Enter name for tab set:"
 msgstr "Introduïu el nom per al grup de pestanyes:"
 
@@ -2643,6 +2713,12 @@ msgstr "Error Running Command"
 #: src/atbcmder/ui/checksum_dlg.py:182
 msgid "Error Saving File"
 msgstr "Error Saving File"
+
+msgid "Error checking for updates:"
+msgstr "Error en comprovar si hi ha actualitzacions:"
+
+msgid "Error copying file: "
+msgstr "Error en copiar el fitxer:"
 
 #: src/atbcmder/ui/file_panel.py:1596
 msgid "Error loading directory: %s"
@@ -2880,6 +2956,9 @@ msgstr "F9 Actualitza"
 msgid "Failed"
 msgstr "Ha fallat"
 
+msgid "Failed to copy '%s': %s"
+msgstr "No s'ha pogut copiar '%s': %s"
+
 #: src/atbcmder/ui/main_window.py:2124
 msgid "Failed to download remote file."
 msgstr "No s'ha pogut descarregar el fitxer remot."
@@ -2895,6 +2974,15 @@ msgstr "Failed to export configuration: {0}"
 #: src/atbcmder/ui/main_window.py:4619
 msgid "Failed to import configuration: {0}"
 msgstr "Failed to import configuration: {0}"
+
+msgid "Failed to load EPUB:\n%s"
+msgstr "No s'ha pogut carregar l'EPUB:\n%s"
+
+msgid "Failed to process '%s': %s"
+msgstr "No s'ha pogut processar '%s': %s"
+
+msgid "Failed to remove source file '%s': %s"
+msgstr "No s'ha pogut eliminar el fitxer font '%s': %s"
 
 #: src/atbcmder/ui/main_window.py:138
 msgid "Failed to upload file to remote server: %s"
@@ -2927,7 +3015,6 @@ msgstr "Configuració de preferits"
 msgid "File"
 msgstr "Fitxer"
 
-#: src/atbcmder/ui/main_window.py:3896
 msgid "File '%s' not found in opposite panel."
 msgstr "No s'ha trobat el fitxer '%s' al panell oposat."
 
@@ -2971,7 +3058,6 @@ msgstr "Panell de fitxers"
 msgid "File Properties"
 msgstr "Propietats del fitxer"
 
-#: src/atbcmder/ui/main_window.py:1362
 msgid "File Properties / Attributes"
 msgstr "Propietats / Atributs del fitxer"
 
@@ -3047,7 +3133,6 @@ msgstr "Fitxers"
 msgid "Files and Directories"
 msgstr "Fitxers i directoris"
 
-#: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
 msgstr "Els fitxers són idèntics"
 
@@ -3087,8 +3172,6 @@ msgstr "Filtra els fitxers per patró"
 msgid "Filter cleared"
 msgstr "S'ha esborrat el filtre"
 
-#: src/atbcmder/ui/semantic_help_dialog.py:37
-#: src/atbcmder/ui/options/page_hotkeys.py:592
 msgid "Filter commands..."
 msgstr "Filtra les ordres..."
 
@@ -3195,8 +3278,6 @@ msgstr "Primera lletra majúscula"
 msgid "First split file must end with .001 extension."
 msgstr "El primer fitxer dividit ha d'acabar amb l'extensió .001."
 
-#: src/atbcmder/ui/image_viewer.py:138
-#: src/atbcmder/ui/image_viewer.py:358
 msgid "Fit"
 msgstr "Ajusta"
 
@@ -3228,6 +3309,9 @@ msgstr "Botons plans"
 #: src/atbcmder/core/commands/dummy_i18n.py:119
 msgid "Flat view"
 msgstr "Vista plana"
+
+msgid "Flat view (selected directories)"
+msgstr "Vista plana (directoris seleccionats)"
 
 #: src/atbcmder/core/fs_model.py:1652
 msgid ""
@@ -3614,6 +3698,9 @@ msgstr "Història anterior"
 msgid "Horizontal File Panels"
 msgstr "Taulers de fitxers horitzontals"
 
+msgid "Horizontal file panels"
+msgstr "Panells d'arxius horitzontals"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:448
 #: src/atbcmder/ui/connection_manager_dialog.py:484
 #: src/atbcmder/ui/connection_manager_dialog.py:503
@@ -3658,15 +3745,12 @@ msgstr "Icona:"
 msgid "Icons configuration"
 msgstr "Configuració d'icones"
 
-#: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
 msgstr "Ignora les línies en &blanc"
 
-#: src/atbcmder/ui/diff_viewer.py:181
 msgid "Ignore &case"
 msgstr "Ignora majúscules/minúscules (&C)"
 
-#: src/atbcmder/ui/diff_viewer.py:176
 msgid "Ignore &whitespace"
 msgstr "Ignora els espais en blanc (&W)"
 
@@ -3679,9 +3763,6 @@ msgstr "Ignora la data"
 msgid "Image Center"
 msgstr "Centre d'Imatge"
 
-#: src/atbcmder/ui/image_viewer.py:56
-#: src/atbcmder/ui/image_viewer.py:183
-#: src/atbcmder/ui/image_viewer.py:355
 msgid "Image View — %s"
 msgstr "Visualització d'imatge — %s"
 
@@ -3715,6 +3796,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Inclou la data al nom del fitxer de registre"
+
+msgid "Increase font size"
+msgstr "Augmenta la mida de la lletra"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
@@ -3767,6 +3851,9 @@ msgstr "Instal·leu el connector DSX"
 #: src/atbcmder/core/commands/dummy_i18n.py:152
 msgid "Install DSX plugin"
 msgstr "Instal·leu el connector DSX"
+
+msgid "Install Error"
+msgstr "Error d'instal·lació"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:153
 msgid "InstallDSXPlugin"
@@ -3920,7 +4007,6 @@ msgstr "Marge esquerre:"
 msgid "Left missing"
 msgstr "Falta l'esquerra"
 
-#: src/atbcmder/ui/diff_viewer.py:282
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Esquerra: %d línies  |  Dreta: %d línies  |  %d diferències"
 
@@ -3936,11 +4022,9 @@ msgstr "Mode de visualització de llista"
 msgid "List view"
 msgstr "Vista de llista"
 
-#: src/atbcmder/ui/main_window.py:4067
 msgid "Load Favorite Tabs"
 msgstr "Carrega les pestanyes preferides"
 
-#: src/atbcmder/ui/main_window.py:4316
 msgid "Load List File"
 msgstr "Carrega l'arxiu de llista"
 
@@ -3965,7 +4049,6 @@ msgstr "Carrega la selecció del fitxer..."
 msgid "Load Tab"
 msgstr "Pestanya de càrrega"
 
-#: src/atbcmder/ui/main_window.py:4332
 msgid "Load Tabs"
 msgstr "Carrega les pestanyes"
 
@@ -4004,11 +4087,6 @@ msgstr "Registre"
 msgid "Log Command Line Parameters"
 msgstr "Registre els paràmetres de la línia d'ordres"
 
-#: src/atbcmder/ui/main_window.py:4289
-#: src/atbcmder/ui/main_window.py:4297
-#: src/atbcmder/ui/main_window.py:4307
-#: src/atbcmder/ui/main_window.py:4309
-#: src/atbcmder/ui/options/page_log.py:233
 msgid "Log File"
 msgstr "Arxiu de registre"
 
@@ -4016,16 +4094,12 @@ msgstr "Arxiu de registre"
 msgid "Log errors"
 msgstr "Errors de registre"
 
-#: src/atbcmder/ui/main_window.py:4305
 msgid "Log file cleared"
 msgstr "Arxiu de registre buidat"
 
-#: src/atbcmder/ui/main_window.py:4289
-#: src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr "L'arxiu de registre encara no existeix."
 
-#: src/atbcmder/ui/main_window.py:4309
 msgid "Log file does not exist."
 msgstr "L'arxiu de registre no existeix."
 
@@ -4053,7 +4127,6 @@ msgstr "Rotació de registre"
 msgid "Log successful operations"
 msgstr "Registra les operacions reeixides"
 
-#: src/atbcmder/ui/main_window.py:4313
 msgid "Log window cleared"
 msgstr "Finestra de registre buidada"
 
@@ -4086,7 +4159,6 @@ msgstr "Principal"
 msgid "Make Directory"
 msgstr "Fer Directori"
 
-#: src/atbcmder/ui/main_window.py:4499
 msgid "Manage Connections..."
 msgstr "Gestiona les connexions..."
 
@@ -4094,7 +4166,6 @@ msgstr "Gestiona les connexions..."
 msgid "Manage Network Connections"
 msgstr "Gestionar les connexions de xarxa"
 
-#: src/atbcmder/ui/main_window.py:4439
 msgid "Map Network Drive"
 msgstr "Connecta una unitat de xarxa"
 
@@ -4294,9 +4365,8 @@ msgstr "Mida mínima:"
 msgid "Minimize Window"
 msgstr "Minimitzar la finestra"
 
-#: src/atbcmder/ui/options/page_general.py:92
-msgid "Minimize to system tray"
-msgstr "Minimitzar a la safata del sistema"
+msgid "Minimize to system tray (Requires Restart)"
+msgstr "Minimitzar a la safata del sistema (requereix reiniciar)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
@@ -4470,11 +4540,16 @@ msgstr "Nom:"
 msgid "Natural (numeric) sorting"
 msgstr "Ordenació natural (numèrica)."
 
+msgid "Navigate history back"
+msgstr "Navega a l'historial enrere"
+
+msgid "Navigate history forward"
+msgstr "Navegueu per l'historial cap endavant"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:136
 msgid "Navigate up"
 msgstr "Navegueu cap amunt"
 
-#: src/atbcmder/ui/file_panel.py:1239
 msgid "Navigation History"
 msgstr "Historial de navegació"
 
@@ -4486,11 +4561,9 @@ msgstr "&Desconnectant xarxa..."
 msgid "Network Browser"
 msgstr "Navegador de xarxa"
 
-#: src/atbcmder/ui/main_window.py:4505
 msgid "Network Disconnect"
 msgstr "Desconnecta la unitat de xarxa"
 
-#: src/atbcmder/ui/main_window.py:4393
 msgid "Network VFS"
 msgstr "VFS de xarxa"
 
@@ -4502,11 +4575,9 @@ msgstr "Connexió a la xarxa (general)"
 msgid "Network disconnect (general)"
 msgstr "Desconnexió de xarxa (general)"
 
-#: src/atbcmder/ui/main_window.py:4505
 msgid "Network disconnect is not yet implemented."
 msgstr "La desconnexió de xarxa encara no està implementada."
 
-#: src/atbcmder/ui/main_window.py:4439
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr ""
 "La connexió d'unitats de xarxa encara no està implementada en aq"
@@ -4570,6 +4641,9 @@ msgstr "Pestanya nova al tauler esquerre"
 msgid "New tab in right panel"
 msgstr "Pestanya nova al tauler dret"
 
+msgid "New version available:"
+msgstr "Nova versió disponible:"
+
 #: src/atbcmder/ui/image_viewer.py:121
 #: src/atbcmder/ui/image_viewer.py:357
 msgid "Next"
@@ -4588,6 +4662,9 @@ msgstr "Següent Diferència"
 msgid "Next Page"
 msgstr "Pàgina següent"
 
+msgid "Next chapter"
+msgstr "Següent capítol"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:239
 msgid "Next in History"
 msgstr "Següent a la Història"
@@ -4600,7 +4677,6 @@ msgstr "Següent pestanya"
 msgid "Next tab (Ctrl)"
 msgstr "Pestanya següent (Ctrl)"
 
-#: src/atbcmder/ui/diff_viewer.py:197
 msgid "Next →"
 msgstr "Següent →"
 
@@ -4624,11 +4700,9 @@ msgstr "No hi ha historial de comandaments semàntics"
 msgid "No Sorting"
 msgstr "Sense classificació"
 
-#: src/atbcmder/ui/main_window.py:4404
 msgid "No VFS plugins available"
 msgstr "No hi ha cap connector VFS disponible"
 
-#: src/atbcmder/ui/main_window.py:4013
 msgid "No active search dialogs."
 msgstr "Sense diàlegs de cerca actius."
 
@@ -4637,15 +4711,12 @@ msgstr "Sense diàlegs de cerca actius."
 msgid "No change"
 msgstr "Cap canvi"
 
-#: src/atbcmder/ui/diff_viewer.py:203
 msgid "No differences"
 msgstr "Sense diferències"
 
-#: src/atbcmder/ui/diff_viewer.py:278
 msgid "No differences found"
 msgstr "No s'han trobat diferències"
 
-#: src/atbcmder/ui/main_window.py:3729
 msgid "No directories to calculate"
 msgstr "No hi ha directoris per calcular"
 
@@ -4665,10 +4736,8 @@ msgstr "No hi ha cap filtre actiu"
 msgid "No matching split parts found."
 msgstr "No s'han trobat parts dividides coincidents."
 
-#: src/atbcmder/ui/dialogs.py:333
-#: src/atbcmder/ui/dialogs.py:353
-msgid "No release notes found for version %s."
-msgstr "No s'han trobat notes de llançament per a la versió %s."
+msgid "No release notes found."
+msgstr "No s'han trobat notes de llançament."
 
 #: src/atbcmder/ui/main_window.py:2737
 msgid "No results found."
@@ -4820,7 +4889,6 @@ msgstr "Obriu la barrera de la pestanya"
 msgid "Open Terminal Window"
 msgstr "Obre la finestra del terminal"
 
-#: src/atbcmder/ui/main_window.py:4360
 msgid "Open Toolbar File"
 msgstr "Obre l'arxiu de barra"
 
@@ -4831,6 +4899,12 @@ msgstr "Obre amb ..."
 #: src/atbcmder/core/commands/dummy_i18n.py:211
 msgid "Open drive"
 msgstr "Unitat oberta"
+
+msgid "Open drive list on left panel"
+msgstr "Obriu la llista de unitats al tauler esquerre"
+
+msgid "Open drive list on right panel"
+msgstr "Obriu la llista de unitats al tauler dret"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
@@ -4921,7 +4995,6 @@ msgstr "Operacions"
 msgid "Operations & Confirmations"
 msgstr "Operacions i confirmacions"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:68
 msgid "Operations Viewer"
 msgstr "Visualitzador d'operacions"
 
@@ -5107,8 +5180,14 @@ msgstr "Enganxa"
 msgid "Paste From Clipboard"
 msgstr "Enganxa des del porta-retalls"
 
+msgid "Paste as move"
+msgstr "Enganxa com a moviment"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:177
 msgid "Paste from Clipboard"
+msgstr "Enganxa des del porta-retalls"
+
+msgid "Paste from clipboard"
 msgstr "Enganxa des del porta-retalls"
 
 #: src/atbcmder/core/fs_model.py:75
@@ -5207,8 +5286,6 @@ msgstr "Preferències..."
 msgid "Presentations"
 msgstr "Presentacions"
 
-#: src/atbcmder/ui/image_viewer.py:117
-#: src/atbcmder/ui/image_viewer.py:356
 msgid "Prev"
 msgstr "Anterior"
 
@@ -5237,6 +5314,9 @@ msgstr "Diferència anterior"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:509
 msgid "Previous Page"
 msgstr "Pàgina anterior"
+
+msgid "Previous chapter"
+msgstr "Capítol anterior"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:240
 msgid "Previous in History"
@@ -5424,12 +5504,9 @@ msgstr "Ordre in&vers"
 msgid "Read"
 msgstr "Lectura"
 
-#: src/atbcmder/ui/main_window.py:4392
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
 msgstr "VFS d'arxiu de només lectura"
 
-#: src/atbcmder/ui/diff_viewer.py:241
 msgid "Ready"
 msgstr "Preparat"
 
@@ -5504,6 +5581,9 @@ msgstr "Relatiu"
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
 msgid "Relative Path"
 msgstr "Camí relatiu"
+
+msgid "Release &Notes"
+msgstr "&Notes de llançament"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:71
 msgid "Reload"
@@ -5584,6 +5664,9 @@ msgstr "S'ha copiat el canvi de nom"
 #: src/atbcmder/core/commands/dummy_i18n.py:272
 msgid "Rename selected file"
 msgstr "Canvia el nom del fitxer seleccionat"
+
+msgid "Rename selected file (inline)"
+msgstr "Canvia el nom del fitxer seleccionat (en línia)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -5750,7 +5833,6 @@ msgstr "Propietats d'execució"
 msgid "SHA256:"
 msgstr "SHA256:"
 
-#: src/atbcmder/ui/main_window.py:4394
 msgid "SMB VFS"
 msgstr "VFS SMB"
 
@@ -5799,7 +5881,6 @@ msgstr "Desa la connexió"
 msgid "Save Current Selection"
 msgstr "Desa la selecció actual"
 
-#: src/atbcmder/ui/main_window.py:4039
 msgid "Save Favorite Tabs"
 msgstr "Desa les pestanyes preferides"
 
@@ -5836,7 +5917,6 @@ msgstr "Desa la configuració"
 msgid "Save Tab"
 msgstr "Desa la pestanya"
 
-#: src/atbcmder/ui/main_window.py:4348
 msgid "Save Tabs"
 msgstr "Desa les pestanyes"
 
@@ -5930,7 +6010,6 @@ msgstr "Gestor de guió"
 msgid "Search"
 msgstr "Cerca"
 
-#: src/atbcmder/ui/main_window.py:4559
 msgid "Search Configuration"
 msgstr "Configuració de cerca"
 
@@ -5938,11 +6017,13 @@ msgstr "Configuració de cerca"
 msgid "Search case"
 msgstr "Us de Majúscules"
 
-#: src/atbcmder/ui/main_window.py:4559
 msgid "Search configuration is available via the search dialog options."
 msgstr ""
 "La configuració de cerca està disponible a les opcions del diàle"
 "g de cerca."
+
+msgid "Search files"
+msgstr "Cerca fitxers"
 
 #: src/atbcmder/ui/search_dlg.py:296
 msgid "Search finished. %d %s found."
@@ -6020,6 +6101,9 @@ msgstr "Cerca a l'anterior"
 msgid "Searching with Spotlight..."
 msgstr "S'està cercant amb Spotlight..."
 
+msgid "Search…"
+msgstr "Cerca…"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:593
 msgid "Secondary Shortcut"
 msgstr "Drecera secundària"
@@ -6060,11 +6144,9 @@ msgstr "Seleccioneu Tot amb l'extensió actual"
 msgid "Select All with Current Name"
 msgstr "Seleccioneu Tot amb el nom actual"
 
-#: src/atbcmder/ui/main_window.py:1288
 msgid "Select All with Same &Name"
 msgstr "Selecciona-ho tot amb el mateix &nom"
 
-#: src/atbcmder/ui/main_window.py:1293
 msgid "Select All with Same Name and E&xtension"
 msgstr "Selecciona-ho tot amb el mateix nom i e&xtensió"
 
@@ -6131,6 +6213,9 @@ msgstr "Seleccioneu Cerca Directori inicial"
 msgid "Select all"
 msgstr "Selecciona tot"
 
+msgid "Select all items in current panel"
+msgstr "Seleccioneu tots els elements del tauler actual"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:257
 msgid "Select by Attributes"
 msgstr "Seleccioneu per atributs"
@@ -6177,9 +6262,11 @@ msgstr "Seleccioneu o deseleccioneu un fitxer"
 msgid "Select program"
 msgstr "Seleccioneu el programa"
 
-#: src/atbcmder/ui/main_window.py:4067
 msgid "Select tab set:"
 msgstr "Seleccioneu el grup de pestanyes:"
+
+msgid "SelectAll"
+msgstr "Seleccioneu-ho tot"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 msgid "SelectSave"
@@ -6236,6 +6323,12 @@ msgstr "El filtre semàntic està desactivat a Preferències"
 #: src/atbcmder/ui/main_window.py:5114
 msgid "Semantic Filter only supports local macOS folders"
 msgstr "El filtre semàntic només admet carpetes locals de macOS"
+
+msgid "Semantic Filter requires macOS Spotlight (mdfind)"
+msgstr "El filtre semàntic requereix macOS Spotlight (mdfind)"
+
+msgid "Semantic filter failed: %s"
+msgstr "El filtre semàntic ha fallat: %s"
 
 #: src/atbcmder/ui/main_window.py:5274
 #: src/atbcmder/ui/main_window.py:5385
@@ -6397,7 +6490,6 @@ msgstr "SetRelativePath"
 msgid "Settings"
 msgstr "Configuració"
 
-#: src/atbcmder/ui/main_window.py:4583
 msgid "Settings saved"
 msgstr "Configuració desada"
 
@@ -6417,7 +6509,6 @@ msgstr "Shell Execute"
 msgid "Sho&w Occupied Space"
 msgstr "Mostra espai ocupat"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:710
 msgid "Shortcut Conflict"
 msgstr "Conflicte de drecera"
 
@@ -6688,6 +6779,9 @@ msgstr "Mostra el cursor"
 msgid "Show changelog"
 msgstr "Mostra el registre de canvis"
 
+msgid "Show command line history"
+msgstr "Mostra l'historial de la línia d'ordres"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Mostra l'historial del directori"
@@ -6736,6 +6830,9 @@ msgstr "Mostra la informació del sistema"
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"
 msgstr "Mostra les opcions de la pestanya"
+
+msgid "Show tabs list"
+msgstr "Mostra la llista de pestanyes"
 
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
@@ -7126,7 +7223,6 @@ msgstr "Inicieu la cerca"
 msgid "Start/shutdown"
 msgstr "Inici/apagat"
 
-#: src/atbcmder/ui/main_window.py:4390
 msgid "Status"
 msgstr "Estat"
 
@@ -7199,11 +7295,8 @@ msgstr "Peces combinades amb èxit."
 msgid "Successfully created archive: %s"
 msgstr "Arxiu creat correctament: %s"
 
-#: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
-msgid_plural "Successfully renamed %d files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr "S'ha canviat el nom amb èxit %d fitxer."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -7329,8 +7422,6 @@ msgstr "Aparença de la pestanya"
 msgid "Tab Behavior"
 msgstr "Comportament de la pestanya"
 
-#: src/atbcmder/ui/main_window.py:4332
-#: src/atbcmder/ui/main_window.py:4348
 msgid "Tab Files (*.json)"
 msgstr "Arxius de pestanyes (*.json)"
 
@@ -7385,10 +7476,6 @@ msgstr "Terminal:"
 msgid "Test"
 msgstr "Prova"
 
-#: src/atbcmder/ui/main_window.py:3856
-#: src/atbcmder/ui/main_window.py:3863
-#: src/atbcmder/ui/main_window.py:3870
-#: src/atbcmder/ui/options/page_hotkeys.py:91
 msgid "Test Archive"
 msgstr "Prova l'arxiu"
 
@@ -7436,11 +7523,9 @@ msgstr "Fitxers de text"
 msgid "Text Files (*.txt)"
 msgstr "Fitxers de text (*.txt)"
 
-#: src/atbcmder/ui/main_window.py:4316
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Arxius de text (*.txt);;Tots els arxius (*)"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:711
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
 "Do you want to overwrite it?"
@@ -7572,6 +7657,9 @@ msgstr "Activa o desactiva marca-ho tot"
 msgid "Toggle menu bar"
 msgstr "Canvia la barra de menús"
 
+msgid "Toggle night mode"
+msgstr "Canvia el mode nocturn"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:342
 msgid "Toggle quick filter panel"
 msgstr "Commuta el tauler de filtre ràpid"
@@ -7618,6 +7706,9 @@ msgstr "Barra d'eines Restaura per defecte"
 #: src/atbcmder/ui/options/page_editor.py:17
 msgid "Tools"
 msgstr "Eines"
+
+msgid "Tooltip"
+msgstr "Informació sobre eines"
 
 #: src/atbcmder/ui/options/page_toolbar.py:302
 msgid "Tooltip:"
@@ -7673,7 +7764,6 @@ msgstr "Vista d'arbre (dividit)"
 msgid "Tree View Menu Colors"
 msgstr "Colors del menú de vista d'arbre"
 
-#: src/atbcmder/ui/main_window.py:4654
 msgid "Tree View Menus"
 msgstr "Menús de vista d'arbre"
 
@@ -7685,13 +7775,11 @@ msgstr "Mode de vista d'arbre"
 msgid "Tree view"
 msgstr "Vista d'arbre"
 
-#: src/atbcmder/ui/main_window.py:4657
 msgid "Tree view menu color configuration is not yet available."
 msgstr ""
 "La configuració de colors del menú de la vista d'arbre encara no"
 " està disponible."
 
-#: src/atbcmder/ui/main_window.py:4654
 msgid "Tree view menu configuration is not yet available."
 msgstr ""
 "La configuració del menú de la vista d'arbre encara no està disp"
@@ -7756,6 +7844,9 @@ msgstr "Àlbum desconegut"
 msgid "Unknown Artist"
 msgstr "Artista desconegut"
 
+msgid "Unknown Author"
+msgstr "Autor desconegut"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:56
 msgid "Unknown Title"
 msgstr "Títol desconegut"
@@ -7784,6 +7875,9 @@ msgstr "Desmarca el grup"
 msgid "Unmark group by pattern"
 msgstr "Desmarca el grup per patró"
 
+msgid "UnmarkAll"
+msgstr "Desmarca-ho tot"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 msgid "UnmarkEverything"
 msgstr "Desmarca-ho tot"
@@ -7792,13 +7886,19 @@ msgstr "Desmarca-ho tot"
 msgid "Unsaved Changes"
 msgstr "Canvis no desats"
 
-#: src/atbcmder/ui/main_window.py:1298
 msgid "Unselect All with Same &Name"
 msgstr "Deselecciona-ho tot amb el mateix &nom"
 
-#: src/atbcmder/ui/main_window.py:1303
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Deselecciona-ho tot amb el mateix nom i e&xtensió"
+
+msgid "Update URL not configured."
+msgstr "L'URL d'actualització no està configurat."
+
+msgid "Update downloaded successfully. Install and restart now?"
+msgstr ""
+"L'actualització s'ha baixat correctament. Instal·lar i reiniciar"
+" ara?"
 
 #: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
@@ -7847,7 +7947,6 @@ msgstr "Utilitzeu un visor extern"
 msgid "Username:"
 msgstr "Nom d'usuari:"
 
-#: src/atbcmder/ui/main_window.py:4509
 msgid "VFS plugin installation is not yet implemented."
 msgstr "La instal·lació de connectors VFS encara no està implementada."
 
@@ -7976,7 +8075,6 @@ msgstr "Visualitzador"
 msgid "Viewer configuration"
 msgstr "Configuració del visor"
 
-#: src/atbcmder/ui/main_window.py:4387
 msgid "Virtual Filesystems"
 msgstr "Sistemes de fitxers virtuals (VFS)"
 
@@ -8036,7 +8134,6 @@ msgstr "Temps d'espera abans d'obrir:"
 msgid "Wave"
 msgstr "Onada"
 
-#: src/atbcmder/ui/main_window.py:4395
 msgid "WebDAV VFS"
 msgstr "VFS WebDAV"
 
@@ -8102,7 +8199,6 @@ msgstr ""
 msgid "Where to add new entries:"
 msgstr "On afegir noves entrades:"
 
-#: src/atbcmder/ui/main_window.py:4578
 msgid "Window position saved"
 msgstr "Posició de la finestra desada"
 
@@ -8145,10 +8241,8 @@ msgstr "Escriptura"
 msgid "Write String to File"
 msgstr "Escriu una cadena al fitxer"
 
-#: src/atbcmder/ui/main_window.py:4589
-#: src/atbcmder/ui/main_window.py:4604
-msgid "XML Files (*.xml);;All Files (*)"
-msgstr "Fitxers XML (*.xml);;Tots els fitxers (*)"
+msgid "You are up to date."
+msgstr "Estàs al dia."
 
 #: src/atbcmder/ui/editor.py:123
 msgid "You have unsaved changes. Do you want to save them before closing?"
@@ -8159,6 +8253,9 @@ msgid "Your system language (%s) is not supported — displaying in English"
 msgstr ""
 "L'idioma del vostre sistema (%s) no és compatible; es mostra en "
 "anglès"
+
+msgid "ZIP Archives (*.zip);;All Files (*)"
+msgstr "Arxius ZIP (*.zip);;Tots els fitxers (*)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:127
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:135
@@ -8214,11 +8311,21 @@ msgstr "camí bzip2:"
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "p. ex. *.txt; *.py (separat amb punt i coma)"
 
-#: src/atbcmder/ui/search_dlg.py:289
+msgid "ebooklib is not installed. Install it with: pip install ebooklib"
+msgstr ""
+"ebooklib no està instal·lat. Instal·leu-lo amb: pip install eboo"
+"klib"
+
+msgid ""
+"ebooklib or PySide6-WebEngine is not available.\nInstall them to"
+" enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
+msgstr ""
+"ebooklib o PySide6-WebEngine no està disponible.\nInstal·leu-los"
+" per habilitar el suport EPUB:\n  pip install ebooklib PySide6-W"
+"ebEngine"
+
 msgid "file"
-msgid_plural "files"
-msgstr[0] "Fitxer"
-msgstr[1] ""
+msgstr "fitxer"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -8228,11 +8335,8 @@ msgstr "camí gzip:"
 msgid "hostname or IP"
 msgstr "nom d'amfitrió o IP"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
-msgid_plural "items"
-msgstr[0] "Element"
-msgstr[1] ""
+msgstr "element"
 
 #: src/atbcmder/ui/main_window.py:5393
 msgid "local rules"
@@ -8285,7 +8389,6 @@ msgstr "camí postal:"
 msgid "… and %d more"
 msgstr "… i %d més"
 
-#: src/atbcmder/ui/diff_viewer.py:193
 msgid "← Prev"
 msgstr "← Anterior"
 

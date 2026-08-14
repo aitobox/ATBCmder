@@ -13,7 +13,6 @@ msgstr "bytes"
 msgid " ms"
 msgstr "mevrouw"
 
-#: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d verschillen"
 
@@ -54,6 +53,9 @@ msgstr "%s %d artikel(en)"
 msgid "%s %d matching items"
 msgstr "%s %d overeenkomende items"
 
+msgid "%s / %s Free"
+msgstr "%s / %s Gratis"
+
 #: src/atbcmder/ui/main_window.py:3124
 msgid "%s Progress"
 msgstr "%s Vooruitgang"
@@ -70,7 +72,6 @@ msgstr "&Sluit tabblad"
 msgid "&Contents"
 msgstr "&Inhoud"
 
-#: src/atbcmder/ui/main_window.py:1578
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Kopieer alle tabbladen naar het tegenoverliggende paneel (&C)"
 
@@ -107,7 +108,6 @@ msgstr "&Toetsenbord"
 msgid "&Load Tabs from File"
 msgstr "&Laad tabbladen vanuit bestand"
 
-#: src/atbcmder/ui/main_window.py:1496
 msgid "&Manage Connections..."
 msgstr "Verbindingen beheren (&M)..."
 
@@ -123,7 +123,6 @@ msgstr "&Nieuw tabblad"
 msgid "&Pack Files..."
 msgstr "Bestanden &inpakken..."
 
-#: src/atbcmder/ui/main_window.py:1490
 msgid "&Quick Connect..."
 msgstr "Snel verbinden (&Q)..."
 
@@ -143,7 +142,6 @@ msgstr "&Hernoemen-tabblad"
 msgid "&Save Tabs to File"
 msgstr "&Sla tabbladen op in bestand"
 
-#: src/atbcmder/ui/main_window.py:1510
 msgid "&Saved Connections"
 msgstr "Opgeslagen verbindingen (&S)"
 
@@ -159,7 +157,6 @@ msgstr "&Tonen"
 msgid "&Tabs"
 msgstr "&Tabbladen"
 
-#: src/atbcmder/ui/main_window.py:1389
 msgid "&Thumbnails view"
 msgstr "Miniaturenaanzicht (&T)"
 
@@ -171,11 +168,9 @@ msgstr "Verifieer checksum..."
 msgid "&Visit ATBCmder Website"
 msgstr "&Bezoek de ATBCMder-website"
 
-#: src/atbcmder/ui/file_panel.py:1242
 msgid "(No history yet)"
 msgstr "(Nog geen geschiedenis)"
 
-#: src/atbcmder/ui/main_window.py:4484
 msgid "(No saved connections)"
 msgstr "(Geen opgeslagen verbindingen)"
 
@@ -206,7 +201,6 @@ msgstr "100 MB (ZIP-schijf)"
 msgid "10s ⏩"
 msgstr "10s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:142
 msgid "1:1"
 msgstr "1:1"
 
@@ -289,9 +283,37 @@ msgstr "AI"
 msgid "AI Provider"
 msgstr "AI-aanbieder"
 
+msgid "AI assistance is disabled in Semantic Filter settings"
+msgstr ""
+"AI-ondersteuning is uitgeschakeld in de Semantische filterinstel"
+"lingen"
+
+msgid "AI provider returned an unexpected response"
+msgstr "AI-provider heeft een onverwacht antwoord geretourneerd"
+
+msgid "AI provider returned invalid JSON"
+msgstr "AI-provider heeft ongeldige JSON geretourneerd"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:199
 msgid "AI request (seconds):"
 msgstr "AI-verzoek (seconden):"
+
+msgid "AI request failed with HTTP %s"
+msgstr "AI-verzoek mislukt met HTTP %s"
+
+msgid "AI request failed: %s"
+msgstr "AI-verzoek mislukt: %s"
+
+msgid "AI response did not contain a Spotlight query"
+msgstr "Het AI-antwoord bevatte geen Spotlight-query"
+
+msgid "AI returned a command instead of a Spotlight query"
+msgstr ""
+"AI heeft een opdracht geretourneerd in plaats van een Spotlight-"
+"query"
+
+msgid "AI returned an invalid Spotlight query"
+msgstr "AI heeft een ongeldige Spotlight-query geretourneerd"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:195
 msgid "API base URL:"
@@ -385,12 +407,9 @@ msgstr "Activeer tabblad op index 9"
 msgid "Activate panel on tab click"
 msgstr "Activeer het paneel door op het tabblad te klikken"
 
-#: src/atbcmder/ui/main_window.py:4013
-#: src/atbcmder/ui/main_window.py:4016
 msgid "Active Searches"
 msgstr "Actieve zoekopdrachten"
 
-#: src/atbcmder/ui/main_window.py:4016
 msgid "Active search dialogs:\n\n"
 msgstr "Actieve zoekdialogen:\n\n"
 
@@ -474,7 +493,6 @@ msgstr "Geavanceerde filters"
 msgid "All Files (*)"
 msgstr "Alle bestanden (*)"
 
-#: src/atbcmder/ui/main_window.py:4027
 msgid "All search dialogs closed"
 msgstr "Alle zoekdialogen gesloten"
 
@@ -524,11 +542,9 @@ msgstr "Archiefformaat:"
 msgid "Archive Parameters"
 msgstr "Archiefparameters"
 
-#: src/atbcmder/ui/main_window.py:3863
 msgid "Archive test FAILED for:\n%s"
 msgstr "Archieftest MISLUKT voor:\n%s"
 
-#: src/atbcmder/ui/main_window.py:3856
 msgid "Archive test passed for:\n%s"
 msgstr "Archieftest geslaagd voor:\n%s"
 
@@ -659,8 +675,6 @@ msgstr "Gemiddelde opvulfactor voor modus:"
 msgid "Average size: %d bytes"
 msgstr "Gemiddelde grootte: %d bytes"
 
-#: src/atbcmder/ui/audio_player_dialog.py:128
-#: src/atbcmder/ui/dialogs.py:103
 msgid "Background"
 msgstr "Achtergrond"
 
@@ -685,7 +699,6 @@ msgstr "Back-upbestanden"
 msgid "BackupRestore"
 msgstr "Back-upHerstellen"
 
-#: src/atbcmder/ui/main_window.py:4360
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "Bar-bestanden (*.bar);;Alle bestanden (*)"
 
@@ -790,13 +803,22 @@ msgstr "Bereken de ruimte"
 msgid "Calculate checksum"
 msgstr "Bereken de controlesom"
 
+msgid "Calculate selected directory space"
+msgstr "Bereken de geselecteerde mapruimte"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate space"
 msgstr "Bereken de ruimte"
 
+msgid "Calculate space occupied by directories"
+msgstr "Bereken de ruimte die wordt ingenomen door mappen"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate statistics"
 msgstr "Bereken statistieken"
+
+msgid "Calculating files..."
+msgstr "Bestanden berekenen..."
 
 #: src/atbcmder/ui/quick_view_panel.py:162
 #: src/atbcmder/ui/quick_view_panel.py:164
@@ -805,7 +827,6 @@ msgstr "Bereken statistieken"
 msgid "Calculating..."
 msgstr "Berekenen..."
 
-#: src/atbcmder/ui/main_window.py:3782
 msgid "Calculation cancelled"
 msgstr "Berekening geannuleerd"
 
@@ -870,7 +891,6 @@ msgstr "Geannuleerd."
 msgid "Cancelling... Please wait."
 msgstr "Annuleren... Een ogenblik geduld."
 
-#: src/atbcmder/ui/image_viewer.py:187
 msgid "Cannot load image:\n%s"
 msgstr "Kan afbeelding niet laden:\n%s"
 
@@ -878,7 +898,9 @@ msgstr "Kan afbeelding niet laden:\n%s"
 msgid "Cannot preview: %s"
 msgstr "Kan geen voorbeeld bekijken: %s"
 
-#: src/atbcmder/ui/main_window.py:3870
+msgid "Cannot read directory '%s': %s"
+msgstr "Kan map '%s' niet lezen: %s"
+
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Kan archief niet testen:\n%s\n\n%s"
 
@@ -956,6 +978,9 @@ msgstr ""
 "Wijzigingen zijn onmiddellijk van toepassing. Schakel hier op el"
 "k gewenst moment terug."
 
+msgid "Check for &Updates"
+msgstr "Controleer op &updates"
+
 #: src/atbcmder/ui/main_window.py:1686
 #: src/atbcmder/ui/options/page_hotkeys.py:121
 msgid "Check for New Version"
@@ -985,6 +1010,9 @@ msgstr "Controleer vrije ruimte"
 #: src/atbcmder/core/commands/dummy_i18n.py:26
 msgid "CheckForNewVersion"
 msgstr "ControleerVoorNieuweVersie"
+
+msgid "Checking for updates..."
+msgstr "Controleren op updates..."
 
 #: src/atbcmder/ui/checksum_dlg.py:73
 #: src/atbcmder/ui/checksum_dlg.py:255
@@ -1167,11 +1195,16 @@ msgstr "Bestanden combineren..."
 msgid "Command"
 msgstr "Opdracht"
 
+msgid "Command Label"
+msgstr "Commandolabel"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:129
 msgid "Command Line in Current Path"
 msgstr "Commandoregel in huidig pad"
 
-#: src/atbcmder/ui/main_window.py:4261
+msgid "Command Name"
+msgstr "Commandonaam"
+
 msgid "Command Parameters (Debug)"
 msgstr "Opdrachtparameters (Foutopsporing)"
 
@@ -1192,7 +1225,6 @@ msgstr "Opdracht:"
 msgid "Commands"
 msgstr "Opdrachten"
 
-#: src/atbcmder/ui/main_window.py:3655
 msgid "Comment for %s:"
 msgstr "Opmerking voor %s:"
 
@@ -1201,8 +1233,6 @@ msgstr "Opmerking voor %s:"
 msgid "Compare"
 msgstr "Vergelijken"
 
-#: src/atbcmder/ui/main_window.py:3895
-#: src/atbcmder/ui/options/page_hotkeys.py:29
 msgid "Compare Contents"
 msgstr "Inhoud vergelijken"
 
@@ -1245,13 +1275,15 @@ msgstr "Vergelijk mappen"
 msgid "Compare files"
 msgstr "Vergelijk bestanden"
 
+msgid "Compare files by content"
+msgstr "Vergelijk bestanden op inhoud"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:274
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Compare subdirectories"
 msgstr "Vergelijk submappen"
 
-#: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
 msgstr "Vergelijken — %s ↔ %s"
 
@@ -1326,6 +1358,9 @@ msgstr "Instelling van bestandassociaties"
 msgid "Configuration of folder tabs"
 msgstr "Instellingen van maptabbladen"
 
+msgid "Configure AI Provider"
+msgstr "Configureer AI-provider"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:310
 msgid "Configure Button Bar"
 msgstr "Configureer de knoppenbalk"
@@ -1343,7 +1378,6 @@ msgstr "Configureer aangepaste kolommen"
 msgid "Configure Directory Hotlist"
 msgstr "Configureer Directory-hotlist"
 
-#: src/atbcmder/ui/main_window.py:3982
 msgid "Configure Directory Hotlist..."
 msgstr "Mappenlijst configureren..."
 
@@ -1459,6 +1493,9 @@ msgstr "Configureer Kijker"
 #: src/atbcmder/ui/main_window.py:5015
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "Configureer een AI-provider voordat u Semantisch filter gebruikt."
+
+msgid "Configure directory hotlist"
+msgstr "Directory-hotlist configureren"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -1790,6 +1827,12 @@ msgstr "Kopieer naar links"
 msgid "Copy to Right"
 msgstr "Kopieer naar rechts"
 
+msgid "Copy to clipboard"
+msgstr "Kopiëren naar klembord"
+
+msgid "Copy to same panel"
+msgstr "Kopieer naar hetzelfde paneel"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:52
 msgid "Copy without confirmation"
 msgstr "Kopieer zonder bevestiging"
@@ -1917,6 +1960,9 @@ msgstr "Maak een logbestand:"
 msgid "Create and Edit New File"
 msgstr "Nieuw bestand maken en bewerken"
 
+msgid "Create and edit new file"
+msgstr "Nieuw bestand maken en bewerken"
+
 #: src/atbcmder/ui/archive_dlg.py:260
 #: src/atbcmder/ui/archive_dlg.py:457
 msgid "Create archive file:"
@@ -1950,6 +1996,9 @@ msgstr "Gemaakt"
 msgid "Current directory"
 msgstr "Huidige map"
 
+msgid "Current version:"
+msgstr "Huidige versie:"
+
 #: src/atbcmder/ui/split_link_dlg.py:197
 #: src/atbcmder/ui/split_link_dlg.py:357
 msgid "Custom Size..."
@@ -1975,6 +2024,9 @@ msgstr "Geselecteerd naar klembord knippen"
 #: src/atbcmder/ui/options/page_hotkeys.py:175
 msgid "Cut Selection"
 msgstr "Selectie knippen"
+
+msgid "Cut to clipboard"
+msgstr "Knippen naar klembord"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
@@ -2006,6 +2058,9 @@ msgstr "Donker"
 msgid "Date"
 msgstr "Datum"
 
+msgid "Date Modified"
+msgstr "Datum gewijzigd"
+
 #: src/atbcmder/ui/options/page_fileview.py:132
 msgid "Date/Time Format"
 msgstr "Datum-/tijdformaat"
@@ -2017,6 +2072,9 @@ msgstr "Foutopsporing"
 #: src/atbcmder/ui/options/page_hotkeys.py:153
 msgid "Debug Mode"
 msgstr "Foutopsporingsmodus"
+
+msgid "Decrease font size"
+msgstr "Verklein de lettergrootte"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -2156,6 +2214,9 @@ msgstr "Deselecteer Overeenkomende extensie"
 msgid "Deselect all"
 msgstr "Deselecteer alles"
 
+msgid "Deselect all items in current panel"
+msgstr "Deselecteer alle items in het huidige paneel"
+
 #: src/atbcmder/ui/main_window.py:5357
 msgid "Deselected"
 msgstr "Gedeselecteerd"
@@ -2173,7 +2234,6 @@ msgstr "Gedetecteerde systeemtaal: %s"
 msgid "Differ"
 msgstr "Verschillen"
 
-#: src/atbcmder/ui/diff_viewer.py:318
 msgid "Difference %d of %d"
 msgstr "Verschil %d van %d"
 
@@ -2343,6 +2403,9 @@ msgstr "Klaar"
 msgid "Double-click action:"
 msgstr "Dubbelklikactie:"
 
+msgid "Download Complete"
+msgstr "Downloaden voltooid"
+
 #: src/atbcmder/ui/main_window.py:2124
 #: src/atbcmder/ui/main_window.py:2130
 msgid "Download Error"
@@ -2352,9 +2415,18 @@ msgstr "Downloadfout"
 msgid "Download Files"
 msgstr "Bestanden downloaden"
 
+msgid "Download and Install"
+msgstr "Downloaden en installeren"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
 msgstr "Bestanden downloaden"
+
+msgid "Downloading Update"
+msgstr "Update downloaden"
+
+msgid "Downloading:"
+msgstr "Downloaden:"
 
 #: src/atbcmder/ui/copy_dialog.py:186
 #: src/atbcmder/ui/options/page_operations.py:152
@@ -2377,6 +2449,9 @@ msgstr "Dupliceer de geselecteerde verbinding"
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
 msgstr "Dubbeltabblad"
+
+msgid "EPUB file not found: {path}"
+msgstr "EPUB-bestand niet gevonden: {path}"
 
 #: src/atbcmder/ui/dialogs.py:175
 msgid "ETA: %s"
@@ -2406,8 +2481,6 @@ msgstr "Bewerken - %s"
 msgid "Edit - %s*"
 msgstr "Bewerken - %s*"
 
-#: src/atbcmder/ui/main_window.py:3655
-#: src/atbcmder/ui/options/page_hotkeys.py:37
 msgid "Edit Comment"
 msgstr "Opmerking bewerken"
 
@@ -2573,7 +2646,6 @@ msgstr "Voer bestandsnaam in:"
 msgid "Enter folder name:"
 msgstr "Voer mapnaam in:"
 
-#: src/atbcmder/ui/main_window.py:4039
 msgid "Enter name for tab set:"
 msgstr "Voer naam in voor tabbladgroep:"
 
@@ -2636,6 +2708,12 @@ msgstr "Fout bij uitvoeren opdracht"
 #: src/atbcmder/ui/checksum_dlg.py:182
 msgid "Error Saving File"
 msgstr "Fout bij opslaan van bestand"
+
+msgid "Error checking for updates:"
+msgstr "Fout bij het controleren op updates:"
+
+msgid "Error copying file: "
+msgstr "Fout bij kopiëren van bestand:"
 
 #: src/atbcmder/ui/file_panel.py:1596
 msgid "Error loading directory: %s"
@@ -2873,6 +2951,9 @@ msgstr "F9 Vernieuwen"
 msgid "Failed"
 msgstr "Mislukt"
 
+msgid "Failed to copy '%s': %s"
+msgstr "Kan '%s' niet kopiëren: %s"
+
 #: src/atbcmder/ui/main_window.py:2124
 msgid "Failed to download remote file."
 msgstr "Kan extern bestand niet downloaden."
@@ -2888,6 +2969,15 @@ msgstr "Kan configuratie niet exporteren: {0}"
 #: src/atbcmder/ui/main_window.py:4619
 msgid "Failed to import configuration: {0}"
 msgstr "Kan configuratie niet importeren: {0}"
+
+msgid "Failed to load EPUB:\n%s"
+msgstr "Kan EPUB niet laden:\n%s"
+
+msgid "Failed to process '%s': %s"
+msgstr "Kan '%s' niet verwerken: %s"
+
+msgid "Failed to remove source file '%s': %s"
+msgstr "Kan bronbestand '%s' niet verwijderen: %s"
 
 #: src/atbcmder/ui/main_window.py:138
 msgid "Failed to upload file to remote server: %s"
@@ -2920,7 +3010,6 @@ msgstr "Favorieten configuratie"
 msgid "File"
 msgstr "Bestand"
 
-#: src/atbcmder/ui/main_window.py:3896
 msgid "File '%s' not found in opposite panel."
 msgstr "Bestand '%s' niet gevonden in het tegenoverliggende paneel."
 
@@ -2964,7 +3053,6 @@ msgstr "Bestandspaneel"
 msgid "File Properties"
 msgstr "Bestandseigenschappen"
 
-#: src/atbcmder/ui/main_window.py:1362
 msgid "File Properties / Attributes"
 msgstr "Bestandseigenschappen / Attributen"
 
@@ -3040,7 +3128,6 @@ msgstr "Bestanden"
 msgid "Files and Directories"
 msgstr "Bestanden en mappen"
 
-#: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
 msgstr "Bestanden zijn identiek"
 
@@ -3080,8 +3167,6 @@ msgstr "Filter bestanden op patroon"
 msgid "Filter cleared"
 msgstr "Filter gewist"
 
-#: src/atbcmder/ui/semantic_help_dialog.py:37
-#: src/atbcmder/ui/options/page_hotkeys.py:592
 msgid "Filter commands..."
 msgstr "Opdrachten filteren..."
 
@@ -3188,8 +3273,6 @@ msgstr "Eerste letter hoofdletter"
 msgid "First split file must end with .001 extension."
 msgstr "Het eerste gesplitste bestand moet eindigen met de extensie .001."
 
-#: src/atbcmder/ui/image_viewer.py:138
-#: src/atbcmder/ui/image_viewer.py:358
 msgid "Fit"
 msgstr "Passend"
 
@@ -3221,6 +3304,9 @@ msgstr "Platte knoppen"
 #: src/atbcmder/core/commands/dummy_i18n.py:119
 msgid "Flat view"
 msgstr "Vlak zicht"
+
+msgid "Flat view (selected directories)"
+msgstr "Platte weergave (geselecteerde mappen)"
 
 #: src/atbcmder/core/fs_model.py:1652
 msgid ""
@@ -3607,6 +3693,9 @@ msgstr "Geschiedenis vorige"
 msgid "Horizontal File Panels"
 msgstr "Horizontale dossierpanelen"
 
+msgid "Horizontal file panels"
+msgstr "Horizontale dossierpanelen"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:448
 #: src/atbcmder/ui/connection_manager_dialog.py:484
 #: src/atbcmder/ui/connection_manager_dialog.py:503
@@ -3651,15 +3740,12 @@ msgstr "Icoon:"
 msgid "Icons configuration"
 msgstr "Configuratie van pictogrammen"
 
-#: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
 msgstr "Lege regels negeren (&B)"
 
-#: src/atbcmder/ui/diff_viewer.py:181
 msgid "Ignore &case"
 msgstr "Hoofdletters negeren (&C)"
 
-#: src/atbcmder/ui/diff_viewer.py:176
 msgid "Ignore &whitespace"
 msgstr "Spaties negeren (&W)"
 
@@ -3672,9 +3758,6 @@ msgstr "negeer datum"
 msgid "Image Center"
 msgstr "Afbeelding centrum"
 
-#: src/atbcmder/ui/image_viewer.py:56
-#: src/atbcmder/ui/image_viewer.py:183
-#: src/atbcmder/ui/image_viewer.py:355
 msgid "Image View — %s"
 msgstr "Afbeelding weergeven — %s"
 
@@ -3708,6 +3791,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Neem datum op in naam van logboekbestand"
+
+msgid "Increase font size"
+msgstr "Vergroot de lettergrootte"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
@@ -3760,6 +3846,9 @@ msgstr "Installeer de DSX-plug-in"
 #: src/atbcmder/core/commands/dummy_i18n.py:152
 msgid "Install DSX plugin"
 msgstr "Installeer de DSX-plug-in"
+
+msgid "Install Error"
+msgstr "Installatiefout"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:153
 msgid "InstallDSXPlugin"
@@ -3911,7 +4000,6 @@ msgstr "Linkermarge:"
 msgid "Left missing"
 msgstr "Vermist achtergelaten"
 
-#: src/atbcmder/ui/diff_viewer.py:282
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Links: %d regels  |  Rechts: %d regels  |  %d verschillen"
 
@@ -3927,11 +4015,9 @@ msgstr "Lijstweergavemodus"
 msgid "List view"
 msgstr "Lijstweergave"
 
-#: src/atbcmder/ui/main_window.py:4067
 msgid "Load Favorite Tabs"
 msgstr "Favoriete tabbladen laden"
 
-#: src/atbcmder/ui/main_window.py:4316
 msgid "Load List File"
 msgstr "Lijstbestand laden"
 
@@ -3956,7 +4042,6 @@ msgstr "Selectie uit bestand laden..."
 msgid "Load Tab"
 msgstr "Tabblad laden"
 
-#: src/atbcmder/ui/main_window.py:4332
 msgid "Load Tabs"
 msgstr "Tabbladen laden"
 
@@ -3995,11 +4080,6 @@ msgstr "Logboek"
 msgid "Log Command Line Parameters"
 msgstr "Commandoregelparameters loggen"
 
-#: src/atbcmder/ui/main_window.py:4289
-#: src/atbcmder/ui/main_window.py:4297
-#: src/atbcmder/ui/main_window.py:4307
-#: src/atbcmder/ui/main_window.py:4309
-#: src/atbcmder/ui/options/page_log.py:233
 msgid "Log File"
 msgstr "Logbestand"
 
@@ -4007,16 +4087,12 @@ msgstr "Logbestand"
 msgid "Log errors"
 msgstr "Log fouten"
 
-#: src/atbcmder/ui/main_window.py:4305
 msgid "Log file cleared"
 msgstr "Logbestand gewist"
 
-#: src/atbcmder/ui/main_window.py:4289
-#: src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr "Logbestand bestaat nog niet."
 
-#: src/atbcmder/ui/main_window.py:4309
 msgid "Log file does not exist."
 msgstr "Logbestand bestaat niet."
 
@@ -4044,7 +4120,6 @@ msgstr "Logrotatie"
 msgid "Log successful operations"
 msgstr "Succesvolle bewerkingen registreren"
 
-#: src/atbcmder/ui/main_window.py:4313
 msgid "Log window cleared"
 msgstr "Logvenster gewist"
 
@@ -4077,7 +4152,6 @@ msgstr "Belangrijkste"
 msgid "Make Directory"
 msgstr "Directory maken"
 
-#: src/atbcmder/ui/main_window.py:4499
 msgid "Manage Connections..."
 msgstr "Verbindingen beheren..."
 
@@ -4085,7 +4159,6 @@ msgstr "Verbindingen beheren..."
 msgid "Manage Network Connections"
 msgstr "Beheer netwerkverbindingen"
 
-#: src/atbcmder/ui/main_window.py:4439
 msgid "Map Network Drive"
 msgstr "Netwerkverbinding maken"
 
@@ -4283,9 +4356,8 @@ msgstr "Minimale maat:"
 msgid "Minimize Window"
 msgstr "Minimaliseer venster"
 
-#: src/atbcmder/ui/options/page_general.py:92
-msgid "Minimize to system tray"
-msgstr "Minimaliseren naar systeemvak"
+msgid "Minimize to system tray (Requires Restart)"
+msgstr "Minimaliseren naar systeemvak (herstart vereist)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
@@ -4459,11 +4531,16 @@ msgstr "Naam:"
 msgid "Natural (numeric) sorting"
 msgstr "Natuurlijke (numerieke) sortering"
 
+msgid "Navigate history back"
+msgstr "Navigeer terug in de geschiedenis"
+
+msgid "Navigate history forward"
+msgstr "Navigeer de geschiedenis vooruit"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:136
 msgid "Navigate up"
 msgstr "Navigeer omhoog"
 
-#: src/atbcmder/ui/file_panel.py:1239
 msgid "Navigation History"
 msgstr "Navigatiegeschiedenis"
 
@@ -4475,11 +4552,9 @@ msgstr "Netwerk verbreken"
 msgid "Network Browser"
 msgstr "Netwerkbrowser"
 
-#: src/atbcmder/ui/main_window.py:4505
 msgid "Network Disconnect"
 msgstr "Netwerkverbinding verbreken"
 
-#: src/atbcmder/ui/main_window.py:4393
 msgid "Network VFS"
 msgstr "Netwerk-VFS"
 
@@ -4491,11 +4566,9 @@ msgstr "Netwerkverbinding (algemeen)"
 msgid "Network disconnect (general)"
 msgstr "Netwerkverbinding verbroken (algemeen)"
 
-#: src/atbcmder/ui/main_window.py:4505
 msgid "Network disconnect is not yet implemented."
 msgstr "Netwerkverbinding verbreken is nog niet geïmplementeerd."
 
-#: src/atbcmder/ui/main_window.py:4439
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr ""
 "Netwerkverbinding maken is op dit platform nog niet geïmplemente"
@@ -4559,6 +4632,9 @@ msgstr "Nieuw tabblad in het linkerpaneel"
 msgid "New tab in right panel"
 msgstr "Nieuw tabblad in rechterpaneel"
 
+msgid "New version available:"
+msgstr "Nieuwe versie beschikbaar:"
+
 #: src/atbcmder/ui/image_viewer.py:121
 #: src/atbcmder/ui/image_viewer.py:357
 msgid "Next"
@@ -4577,6 +4653,9 @@ msgstr "Volgende verschil"
 msgid "Next Page"
 msgstr "Volgende pagina"
 
+msgid "Next chapter"
+msgstr "Volgend hoofdstuk"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:239
 msgid "Next in History"
 msgstr "Volgende in Geschiedenis"
@@ -4589,7 +4668,6 @@ msgstr "Volgende tabblad"
 msgid "Next tab (Ctrl)"
 msgstr "Volgende tabblad (Ctrl)"
 
-#: src/atbcmder/ui/diff_viewer.py:197
 msgid "Next →"
 msgstr "Volgende →"
 
@@ -4613,11 +4691,9 @@ msgstr "Geen semantische commandogeschiedenis"
 msgid "No Sorting"
 msgstr "Geen sortering"
 
-#: src/atbcmder/ui/main_window.py:4404
 msgid "No VFS plugins available"
 msgstr "Geen VFS-plug-ins beschikbaar"
 
-#: src/atbcmder/ui/main_window.py:4013
 msgid "No active search dialogs."
 msgstr "Geen actieve zoekdialogen."
 
@@ -4626,15 +4702,12 @@ msgstr "Geen actieve zoekdialogen."
 msgid "No change"
 msgstr "Geen verandering"
 
-#: src/atbcmder/ui/diff_viewer.py:203
 msgid "No differences"
 msgstr "Geen verschillen"
 
-#: src/atbcmder/ui/diff_viewer.py:278
 msgid "No differences found"
 msgstr "Geen verschillen gevonden"
 
-#: src/atbcmder/ui/main_window.py:3729
 msgid "No directories to calculate"
 msgstr "Geen mappen om te berekenen"
 
@@ -4654,10 +4727,8 @@ msgstr "Er is geen filter actief"
 msgid "No matching split parts found."
 msgstr "Geen overeenkomende gesplitste onderdelen gevonden."
 
-#: src/atbcmder/ui/dialogs.py:333
-#: src/atbcmder/ui/dialogs.py:353
-msgid "No release notes found for version %s."
-msgstr "Geen releaseopmerkingen gevonden voor versie %s."
+msgid "No release notes found."
+msgstr "Geen releaseopmerkingen gevonden."
 
 #: src/atbcmder/ui/main_window.py:2737
 msgid "No results found."
@@ -4809,7 +4880,6 @@ msgstr "Open tabbladbarrière"
 msgid "Open Terminal Window"
 msgstr "Open het terminalvenster"
 
-#: src/atbcmder/ui/main_window.py:4360
 msgid "Open Toolbar File"
 msgstr "Bar-bestand openen"
 
@@ -4820,6 +4890,12 @@ msgstr "Open met"
 #: src/atbcmder/core/commands/dummy_i18n.py:211
 msgid "Open drive"
 msgstr "Open schijf"
+
+msgid "Open drive list on left panel"
+msgstr "Open de stationslijst in het linkerpaneel"
+
+msgid "Open drive list on right panel"
+msgstr "Open de stationslijst in het rechterpaneel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
@@ -4910,7 +4986,6 @@ msgstr "Operaties"
 msgid "Operations & Confirmations"
 msgstr "Operaties & Bevestigingen"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:68
 msgid "Operations Viewer"
 msgstr "Bewerkingenweergave"
 
@@ -5096,8 +5171,14 @@ msgstr "Plakken"
 msgid "Paste From Clipboard"
 msgstr "Plakken vanaf klembord"
 
+msgid "Paste as move"
+msgstr "Plakken als verplaatsing"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:177
 msgid "Paste from Clipboard"
+msgstr "Plakken vanaf klembord"
+
+msgid "Paste from clipboard"
 msgstr "Plakken vanaf klembord"
 
 #: src/atbcmder/core/fs_model.py:75
@@ -5196,8 +5277,6 @@ msgstr "Voorkeuren..."
 msgid "Presentations"
 msgstr "Presentaties"
 
-#: src/atbcmder/ui/image_viewer.py:117
-#: src/atbcmder/ui/image_viewer.py:356
 msgid "Prev"
 msgstr "Vorige"
 
@@ -5226,6 +5305,9 @@ msgstr "Vorig verschil"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:509
 msgid "Previous Page"
 msgstr "Vorige pagina"
+
+msgid "Previous chapter"
+msgstr "Vorig hoofdstuk"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:240
 msgid "Previous in History"
@@ -5413,12 +5495,9 @@ msgstr "Keer volgorde om"
 msgid "Read"
 msgstr "Lezen"
 
-#: src/atbcmder/ui/main_window.py:4392
-#: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
 msgstr "Alleen-lezen archief-VFS"
 
-#: src/atbcmder/ui/diff_viewer.py:241
 msgid "Ready"
 msgstr "Gereed"
 
@@ -5493,6 +5572,9 @@ msgstr "Relatief"
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
 msgid "Relative Path"
 msgstr "Relatief pad"
+
+msgid "Release &Notes"
+msgstr "Vrijgave &opmerkingen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:71
 msgid "Reload"
@@ -5573,6 +5655,9 @@ msgstr "Hernoeming gekopieerd"
 #: src/atbcmder/core/commands/dummy_i18n.py:272
 msgid "Rename selected file"
 msgstr "Hernoem het geselecteerde bestand"
+
+msgid "Rename selected file (inline)"
+msgstr "Hernoem het geselecteerde bestand (inline)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -5739,7 +5824,6 @@ msgstr "Runtime-eigenschappen"
 msgid "SHA256:"
 msgstr "SHA256:"
 
-#: src/atbcmder/ui/main_window.py:4394
 msgid "SMB VFS"
 msgstr "SMB-VFS"
 
@@ -5788,7 +5872,6 @@ msgstr "Verbinding opslaan"
 msgid "Save Current Selection"
 msgstr "Bewaar huidige selectie"
 
-#: src/atbcmder/ui/main_window.py:4039
 msgid "Save Favorite Tabs"
 msgstr "Favoriete tabbladen opslaan"
 
@@ -5825,7 +5908,6 @@ msgstr "Sla instellingen op"
 msgid "Save Tab"
 msgstr "Tabblad opslaan"
 
-#: src/atbcmder/ui/main_window.py:4348
 msgid "Save Tabs"
 msgstr "Tabbladen opslaan"
 
@@ -5917,7 +5999,6 @@ msgstr "Scriptbeheerder"
 msgid "Search"
 msgstr "Zoeken"
 
-#: src/atbcmder/ui/main_window.py:4559
 msgid "Search Configuration"
 msgstr "Zoekconfiguratie"
 
@@ -5925,9 +6006,11 @@ msgstr "Zoekconfiguratie"
 msgid "Search case"
 msgstr "Zoek hoofdletters/kleine letters"
 
-#: src/atbcmder/ui/main_window.py:4559
 msgid "Search configuration is available via the search dialog options."
 msgstr "Zoekconfiguratie is beschikbaar via de opties van de zoekdialoog."
+
+msgid "Search files"
+msgstr "Zoek bestanden"
 
 #: src/atbcmder/ui/search_dlg.py:296
 msgid "Search finished. %d %s found."
@@ -6005,6 +6088,9 @@ msgstr "ZoekenInVorige"
 msgid "Searching with Spotlight..."
 msgstr "Zoeken met Spotlight..."
 
+msgid "Search…"
+msgstr "Zoek…"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:593
 msgid "Secondary Shortcut"
 msgstr "Secundaire snelkoppeling"
@@ -6045,11 +6131,9 @@ msgstr "Selecteer Alles met huidige extensie"
 msgid "Select All with Current Name"
 msgstr "Selecteer Alles met huidige naam"
 
-#: src/atbcmder/ui/main_window.py:1288
 msgid "Select All with Same &Name"
 msgstr "Alles met dezelfde &naam selecteren"
 
-#: src/atbcmder/ui/main_window.py:1293
 msgid "Select All with Same Name and E&xtension"
 msgstr "Alles met dezelfde naam en &extensie selecteren"
 
@@ -6116,6 +6200,9 @@ msgstr "Selecteer Zoeken in Startmap"
 msgid "Select all"
 msgstr "Selecteer alles"
 
+msgid "Select all items in current panel"
+msgstr "Selecteer alle items in het huidige paneel"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:257
 msgid "Select by Attributes"
 msgstr "Selecteer op attributen"
@@ -6162,9 +6249,11 @@ msgstr "Bestand selecteren of deselecteren"
 msgid "Select program"
 msgstr "Selecteer programma"
 
-#: src/atbcmder/ui/main_window.py:4067
 msgid "Select tab set:"
 msgstr "Selecteer tabbladgroep:"
+
+msgid "SelectAll"
+msgstr "Selecteer Alles"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 msgid "SelectSave"
@@ -6221,6 +6310,12 @@ msgstr "Semantisch filter is uitgeschakeld in Voorkeuren"
 #: src/atbcmder/ui/main_window.py:5114
 msgid "Semantic Filter only supports local macOS folders"
 msgstr "Semantisch filter ondersteunt alleen lokale macOS-mappen"
+
+msgid "Semantic Filter requires macOS Spotlight (mdfind)"
+msgstr "Semantisch filter vereist macOS Spotlight (mdfind)"
+
+msgid "Semantic filter failed: %s"
+msgstr "Semantisch filter mislukt: %s"
 
 #: src/atbcmder/ui/main_window.py:5274
 #: src/atbcmder/ui/main_window.py:5385
@@ -6380,7 +6475,6 @@ msgstr "Stel het relatieve pad in"
 msgid "Settings"
 msgstr "Instellingen"
 
-#: src/atbcmder/ui/main_window.py:4583
 msgid "Settings saved"
 msgstr "Instellingen opgeslagen"
 
@@ -6400,7 +6494,6 @@ msgstr "Shell uitvoeren"
 msgid "Sho&w Occupied Space"
 msgstr "Toon in gebruik zijnde ruimte"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:710
 msgid "Shortcut Conflict"
 msgstr "Sneltoetsconflict"
 
@@ -6671,6 +6764,9 @@ msgstr "Toon caret"
 msgid "Show changelog"
 msgstr "Wijzigingenlog tonen"
 
+msgid "Show command line history"
+msgstr "Toon opdrachtregelgeschiedenis"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Directorygeschiedenis weergeven"
@@ -6719,6 +6815,9 @@ msgstr "Systeeminformatie weergeven"
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"
 msgstr "Tabbladopties weergeven"
+
+msgid "Show tabs list"
+msgstr "Lijst met tabbladen weergeven"
 
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
@@ -7109,7 +7208,6 @@ msgstr "Zoekopdracht starten"
 msgid "Start/shutdown"
 msgstr "Starten/afsluiten"
 
-#: src/atbcmder/ui/main_window.py:4390
 msgid "Status"
 msgstr "Status"
 
@@ -7182,11 +7280,8 @@ msgstr "Onderdelen succesvol gecombineerd."
 msgid "Successfully created archive: %s"
 msgstr "Archief succesvol aangemaakt: %s"
 
-#: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
-msgid_plural "Successfully renamed %d files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr "De naam van %d bestand is succesvol gewijzigd."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -7312,8 +7407,6 @@ msgstr "Tabbladuiterlijk"
 msgid "Tab Behavior"
 msgstr "Tabbladgedrag"
 
-#: src/atbcmder/ui/main_window.py:4332
-#: src/atbcmder/ui/main_window.py:4348
 msgid "Tab Files (*.json)"
 msgstr "Tabbladenbestanden (*.json)"
 
@@ -7368,10 +7461,6 @@ msgstr "Terminal:"
 msgid "Test"
 msgstr "Testen"
 
-#: src/atbcmder/ui/main_window.py:3856
-#: src/atbcmder/ui/main_window.py:3863
-#: src/atbcmder/ui/main_window.py:3870
-#: src/atbcmder/ui/options/page_hotkeys.py:91
 msgid "Test Archive"
 msgstr "Archief testen"
 
@@ -7419,11 +7508,9 @@ msgstr "Tekstbestanden"
 msgid "Text Files (*.txt)"
 msgstr "Tekstbestanden (*.txt)"
 
-#: src/atbcmder/ui/main_window.py:4316
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Tekstbestanden (*.txt);;Alle bestanden (*)"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:711
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
 "Do you want to overwrite it?"
@@ -7555,6 +7642,9 @@ msgstr "Schakel alles markeren in"
 msgid "Toggle menu bar"
 msgstr "Schakel menubalk in"
 
+msgid "Toggle night mode"
+msgstr "Schakel de nachtmodus in"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:342
 msgid "Toggle quick filter panel"
 msgstr "Schakel snelfilterpaneel in"
@@ -7601,6 +7691,9 @@ msgstr "WerkbalkHerstellenDefault"
 #: src/atbcmder/ui/options/page_editor.py:17
 msgid "Tools"
 msgstr "Gereedschappen"
+
+msgid "Tooltip"
+msgstr "Tooltip"
 
 #: src/atbcmder/ui/options/page_toolbar.py:302
 msgid "Tooltip:"
@@ -7656,7 +7749,6 @@ msgstr "Boomstructuur (gesplitst)"
 msgid "Tree View Menu Colors"
 msgstr "Kleuren van boomstructuurmenu"
 
-#: src/atbcmder/ui/main_window.py:4654
 msgid "Tree View Menus"
 msgstr "Boomstructuurmenu's"
 
@@ -7668,11 +7760,9 @@ msgstr "Boomweergavemodus"
 msgid "Tree view"
 msgstr "Boomweergave"
 
-#: src/atbcmder/ui/main_window.py:4657
 msgid "Tree view menu color configuration is not yet available."
 msgstr "Kleurconfiguratie van boomstructuurmenu is nog niet beschikbaar."
 
-#: src/atbcmder/ui/main_window.py:4654
 msgid "Tree view menu configuration is not yet available."
 msgstr "Configuratie van boomstructuurmenu is nog niet beschikbaar."
 
@@ -7735,6 +7825,9 @@ msgstr "Onbekend album"
 msgid "Unknown Artist"
 msgstr "Onbekende artiest"
 
+msgid "Unknown Author"
+msgstr "Onbekende auteur"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:56
 msgid "Unknown Title"
 msgstr "Onbekende titel"
@@ -7763,6 +7856,9 @@ msgstr "Groep uitvinken"
 msgid "Unmark group by pattern"
 msgstr "Deselecteer groeperen op patroon"
 
+msgid "UnmarkAll"
+msgstr "Markeer alles"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 msgid "UnmarkEverything"
 msgstr "Markeer alles"
@@ -7771,13 +7867,17 @@ msgstr "Markeer alles"
 msgid "Unsaved Changes"
 msgstr "Niet-opgeslagen wijzigingen"
 
-#: src/atbcmder/ui/main_window.py:1298
 msgid "Unselect All with Same &Name"
 msgstr "Alles met dezelfde &naam deselecteren"
 
-#: src/atbcmder/ui/main_window.py:1303
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Alles met dezelfde naam en &extensie deselecteren"
+
+msgid "Update URL not configured."
+msgstr "Update-URL niet geconfigureerd."
+
+msgid "Update downloaded successfully. Install and restart now?"
+msgstr "Update succesvol gedownload. Nu installeren en opnieuw opstarten?"
 
 #: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
@@ -7826,7 +7926,6 @@ msgstr "Externe viewer gebruiken"
 msgid "Username:"
 msgstr "Gebruikersnaam:"
 
-#: src/atbcmder/ui/main_window.py:4509
 msgid "VFS plugin installation is not yet implemented."
 msgstr "VFS-plug-in installatie is nog niet geïmplementeerd."
 
@@ -7955,7 +8054,6 @@ msgstr "Kijker"
 msgid "Viewer configuration"
 msgstr "Viewer-configuratie"
 
-#: src/atbcmder/ui/main_window.py:4387
 msgid "Virtual Filesystems"
 msgstr "Virtuele bestandssystemen (VFS)"
 
@@ -8015,7 +8113,6 @@ msgstr "Wachttijd vóór opening:"
 msgid "Wave"
 msgstr "Golf"
 
-#: src/atbcmder/ui/main_window.py:4395
 msgid "WebDAV VFS"
 msgstr "WebDAV-VFS"
 
@@ -8081,7 +8178,6 @@ msgstr ""
 msgid "Where to add new entries:"
 msgstr "Waar nieuwe vermeldingen toevoegen:"
 
-#: src/atbcmder/ui/main_window.py:4578
 msgid "Window position saved"
 msgstr "Vensterpositie opgeslagen"
 
@@ -8124,10 +8220,8 @@ msgstr "Schrijven"
 msgid "Write String to File"
 msgstr "Tekenreeks naar bestand schrijven"
 
-#: src/atbcmder/ui/main_window.py:4589
-#: src/atbcmder/ui/main_window.py:4604
-msgid "XML Files (*.xml);;All Files (*)"
-msgstr "XML-bestanden (*.xml);;Alle bestanden (*)"
+msgid "You are up to date."
+msgstr "Je bent op de hoogte."
 
 #: src/atbcmder/ui/editor.py:123
 msgid "You have unsaved changes. Do you want to save them before closing?"
@@ -8138,6 +8232,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_language.py:98
 msgid "Your system language (%s) is not supported — displaying in English"
 msgstr "Uw systeemtaal (%s) wordt niet ondersteund: weergave in het Engels"
+
+msgid "ZIP Archives (*.zip);;All Files (*)"
+msgstr "ZIP-archieven (*.zip);;Alle bestanden (*)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:127
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:135
@@ -8193,11 +8290,21 @@ msgstr "bzip2-pad:"
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "bijv. *.txt; *.py (puntkomma gescheiden)"
 
-#: src/atbcmder/ui/search_dlg.py:289
+msgid "ebooklib is not installed. Install it with: pip install ebooklib"
+msgstr ""
+"ebooklib is niet geïnstalleerd. Installeer het met: pip install "
+"ebooklib"
+
+msgid ""
+"ebooklib or PySide6-WebEngine is not available.\nInstall them to"
+" enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
+msgstr ""
+"ebooklib of PySide6-WebEngine is niet beschikbaar.\nInstalleer z"
+"e om EPUB-ondersteuning in te schakelen:\n  pip installeer ebook"
+"lib PySide6-WebEngine"
+
 msgid "file"
-msgid_plural "files"
-msgstr[0] "Bestand"
-msgstr[1] ""
+msgstr "bestand"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -8207,11 +8314,8 @@ msgstr "gzip-pad:"
 msgid "hostname or IP"
 msgstr "hostnaam of IP"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
-msgid_plural "items"
-msgstr[0] "Element"
-msgstr[1] ""
+msgstr "artikel"
 
 #: src/atbcmder/ui/main_window.py:5393
 msgid "local rules"
@@ -8264,7 +8368,6 @@ msgstr "zip-pad:"
 msgid "… and %d more"
 msgstr "… en %d meer"
 
-#: src/atbcmder/ui/diff_viewer.py:193
 msgid "← Prev"
 msgstr "← Vorige"
 

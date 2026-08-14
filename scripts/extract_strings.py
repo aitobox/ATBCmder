@@ -66,7 +66,7 @@ class StringEntry:
 # Function names that produce translations. We match by *simple name*,
 # regardless of import alias, since the codebase imports them as ``tr`` /
 # ``ntr`` from atbcmder.core.i18n.
-_TR_FUNCS = {"tr", "ntr"}
+_TR_FUNCS = {"tr", "ntr", "safe_tr"}
 
 # Class-level attribute names that hold user-visible English source strings
 # translated at display time via ``tr(cls.attr)`` (see the project convention
@@ -90,7 +90,7 @@ def _string_literal(node: ast.AST) -> str | None:
 
 
 def _find_tr_calls(tree: ast.AST, filepath: str, sink: dict[str, StringEntry]) -> None:
-    """Walk *tree* and collect tr()/ntr() calls into *sink* (keyed by msgid)."""
+    """Walk *tree* and collect tr()/ntr()/safe_tr() calls into *sink* (keyed by msgid)."""
 
     src_lines = getattr(tree, "_src_lines", None)
 
@@ -121,7 +121,7 @@ def _find_tr_calls(tree: ast.AST, filepath: str, sink: dict[str, StringEntry]) -
             if not args:
                 return
 
-            if name == "tr":
+            if name in ("tr", "safe_tr"):
                 msgid = _string_literal(args[0])
                 if msgid is None:
                     # Report nested/concatenated non-literal tr() usage,
@@ -132,7 +132,7 @@ def _find_tr_calls(tree: ast.AST, filepath: str, sink: dict[str, StringEntry]) -
                     if _has_dynamic_directive(node.lineno):
                         return
                     sys.stderr.write(
-                        f"{filepath}:{node.lineno}: warning: tr() arg is not a "
+                        f"{filepath}:{node.lineno}: warning: {name}() arg is not a "
                         f"constant string literal; skipping (add "
                         f"'# i18n: dynamic' to intentionally suppress)\n"
                     )
@@ -257,8 +257,25 @@ def extract(source: str | os.PathLike, skip_dirs: Iterable[str] = ()) -> dict[st
         xml_path = Path(source) / "resources" / "semantic-command-templates.xml"
     if xml_path.exists():
         _find_xml_strings(xml_path, sink)
+
+    # Extract command descriptions from CommandRegistry if extracting atbcmder package
+    if (Path(source) / "core" / "cmd_registry.py").exists() or (Path(source) / "cmd_registry.py").exists():
+        _find_command_descriptions(sink)
         
     return sink
+
+def _find_command_descriptions(sink: dict[str, StringEntry]) -> None:
+    try:
+        from atbcmder.core.cmd_registry import get_registry
+        reg = get_registry()
+        for name, info in reg._commands.items():
+            if info.description and isinstance(info.description, str):
+                desc = info.description.strip()
+                if desc:
+                    entry = sink.setdefault(desc, StringEntry(msgid=desc))
+                    entry.add_location(f"cmd:{name}", 0)
+    except Exception as e:
+        sys.stderr.write(f"warning: cannot extract commands: {e}\n")
 
 def _find_xml_strings(path: Path, sink: dict[str, StringEntry]) -> None:
     import xml.etree.ElementTree as ET

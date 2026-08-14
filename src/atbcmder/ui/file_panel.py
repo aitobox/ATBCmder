@@ -1311,7 +1311,7 @@ class FilePanel(QWidget):
         if total > 0:
             free_gb = free / (1024 ** 3)
             total_gb = total / (1024 ** 3)
-            self.drive_info_label.setText(f"{free_gb:.1f}GB / {total_gb:.1f}GB Free")
+            self.drive_info_label.setText(tr("%s / %s Free") % (f"{free_gb:.1f}GB", f"{total_gb:.1f}GB"))
         else:
             self.drive_info_label.setText("")
 

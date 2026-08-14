@@ -4727,14 +4727,14 @@ originally written in Pascal (Lazarus/FPC).</p>
         self._show_panel_message(tr("Settings saved"), 3000)
 
     def cmd_ExportConfiguration(self) -> None:
-        """Export the full configuration to an XML backup file."""
+        """Export the full configuration to a ZIP backup file."""
         filename, _ = QFileDialog.getSaveFileName(
-            self, tr("Export Configuration"), "atbcmder-config.xml",
-            tr("XML Files (*.xml);;All Files (*)"))
+            self, tr("Export Configuration"), "atbcmder-config.zip",
+            tr("ZIP Archives (*.zip);;All Files (*)"))
         if not filename:
             return
         try:
-            self._cfg.export_to(filename)
+            self._cfg.export_all_to_zip(filename)
         except Exception as exc:
             QMessageBox.critical(self, tr("Export Configuration"),
                                  tr("Failed to export configuration: {0}").format(str(exc)))
@@ -4742,10 +4742,10 @@ originally written in Pascal (Lazarus/FPC).</p>
         self._show_panel_message(tr("Configuration exported to {0}").format(filename), 5000)
 
     def cmd_ImportConfiguration(self) -> None:
-        """Import configuration from an XML file, replacing current settings."""
+        """Import configuration from a ZIP file, replacing current settings."""
         filename, _ = QFileDialog.getOpenFileName(
             self, tr("Import Configuration"), "",
-            tr("XML Files (*.xml);;All Files (*)"))
+            tr("ZIP Archives (*.zip);;All Files (*)"))
         if not filename:
             return
         confirm = QMessageBox.warning(
@@ -4757,7 +4757,7 @@ originally written in Pascal (Lazarus/FPC).</p>
         if confirm != QMessageBox.StandardButton.Yes:
             return
         try:
-            self._cfg.import_from(filename)
+            self._cfg.import_all_from_zip(filename)
         except Exception as exc:
             QMessageBox.critical(self, tr("Import Configuration"),
                                  tr("Failed to import configuration: {0}").format(str(exc)))
@@ -5140,31 +5140,11 @@ originally written in Pascal (Lazarus/FPC).</p>
             prompt.raise_()
             prompt.activateWindow()
             return
-        language = i18n.current_language()
-        if language == "zh_CN":
-            title = "配置 AI Provider"
-            text = "请先配置可用的 AI Provider，再使用语义过滤。"
-            details = "请到首选项中填写 API Key、模型名称和 API Base URL。"
-            configure_label = "打开首选项"
-            cancel_label = "取消"
-        elif language == "zh_TW":
-            title = "設定 AI Provider"
-            text = "請先設定可用的 AI Provider，再使用語義篩選。"
-            details = "請到偏好設定中填寫 API Key、模型名稱和 API Base URL。"
-            configure_label = "開啟偏好設定"
-            cancel_label = "取消"
-        else:
-            title = tr("AI Provider") or "AI Provider"
-            text = (
-                tr("Configure an AI provider before using Semantic Filter.")
-                or "Configure an AI provider before using Semantic Filter."
-            )
-            details = (
-                tr("Set an API key, model, and API base URL in Preferences.")
-                or "Set an API key, model, and API base URL in Preferences."
-            )
-            configure_label = tr("Open Preferences") or "Open Preferences"
-            cancel_label = tr("Cancel") or "Cancel"
+        title = tr("Configure AI Provider")
+        text = tr("Configure an AI provider before using Semantic Filter.")
+        details = tr("Set an API key, model, and API base URL in Preferences.")
+        configure_label = tr("Open Preferences")
+        cancel_label = tr("Cancel")
         prompt = QMessageBox(self)
         prompt.setWindowTitle(title)
         prompt.setIcon(QMessageBox.Icon.Information)

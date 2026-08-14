@@ -250,35 +250,6 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         
-        # MacOS native UI adjustments
-        # self.setUnifiedTitleAndToolBarOnMac(True) # Removed to allow custom gradient backgrounds
-        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
-        
-        self.setStyleSheet("""
-            QMainWindow {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                            stop:0 #E0EAFC, stop:1 #CFDEF3);
-            }
-            QWidget#centralWidget, FilePanel, QTabBar {
-                background: transparent;
-            }
-            QToolBar {
-                border: none;
-                border-top: 1px solid rgba(128, 128, 128, 0.2);
-                border-bottom: 1px solid rgba(128, 128, 128, 0.3);
-                padding: 4px;
-                background: transparent;
-            }
-            QStatusBar {
-                border: none;
-                background: transparent;
-                font-size: 11px;
-            }
-            QTreeView::item {
-                padding: 4px;
-            }
-        """)
-
         self._cfg = Config()
         self.clipboard_service = self._cfg.clipboard_service
         self.setWindowTitle(tr("ATBCmder"))
@@ -418,6 +389,7 @@ class MainWindow(QMainWindow):
 
         # Command line shell executor
         self.cmd_line_widget = QWidget(self)
+        self.cmd_line_widget.setObjectName("CmdLineWidget")
         self.cmd_line_widget.setSizePolicy(
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
         )
@@ -425,7 +397,7 @@ class MainWindow(QMainWindow):
         self.cmd_line_layout.setContentsMargins(0, 0, 0, 0)
         self.cmd_line_layout.setSpacing(4)
         self.cmd_prompt = QLabel(self.cmd_line_widget)
-        self.cmd_prompt.setStyleSheet("QLabel { font-weight: bold; color: #555; }")
+        self.cmd_prompt.setObjectName("CmdPrompt")
         self.cmd_prompt.setSizePolicy(
             QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
         )
@@ -2119,6 +2091,7 @@ class MainWindow(QMainWindow):
         self._fkey_buttons = []
         for label, slot in fkeys:
             btn = QPushButton(label, self)
+            btn.setObjectName("FKeyButton")
             btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             btn.clicked.connect(slot)
             self.fkeys_layout.addWidget(btn)

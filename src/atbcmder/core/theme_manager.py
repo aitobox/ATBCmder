@@ -367,6 +367,66 @@ MacBreadcrumbBar {
     border-top: 1px solid #D0D0D4;
     padding-top: 2px;
 }
+
+/* Header - Modern macOS Toolbar */
+QToolBar#MainToolBar, QToolBar {
+    background-color: #F5F5F7;
+    border: none;
+    border-bottom: 1px solid #D0D0D4;
+    padding: 4px 8px;
+    spacing: 4px;
+}
+QToolBar QToolButton {
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 3px 4px;
+    background: transparent;
+    color: #1C1C1E;
+}
+QToolBar QToolButton:hover {
+    background-color: rgba(0, 122, 255, 0.08);
+    border-color: rgba(0, 122, 255, 0.25);
+}
+QToolBar QToolButton:pressed {
+    background-color: rgba(0, 122, 255, 0.16);
+    border-color: rgba(0, 122, 255, 0.40);
+}
+QToolBar QToolButton:checked {
+    background-color: rgba(0, 122, 255, 0.14);
+    border-color: rgba(0, 122, 255, 0.35);
+}
+
+/* Footer - Command Line & Function Buttons */
+QWidget#CmdLineWidget {
+    background-color: #F5F5F7;
+    border-top: 1px solid #D0D0D4;
+    padding: 4px 0px;
+}
+QLabel#CmdPrompt {
+    color: #007AFF;
+    font-weight: 600;
+    padding-left: 2px;
+}
+QPushButton#FKeyButton {
+    background-color: #FFFFFF;
+    color: #1C1C1E;
+    border: 1px solid #C8C8CC;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    min-height: 22px;
+}
+QPushButton#FKeyButton:hover {
+    background-color: rgba(0, 122, 255, 0.08);
+    border-color: #007AFF;
+    color: #007AFF;
+}
+QPushButton#FKeyButton:pressed {
+    background-color: rgba(0, 122, 255, 0.16);
+    border-color: #0062E3;
+    color: #0062E3;
+}
 """
 
 

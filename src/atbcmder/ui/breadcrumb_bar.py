@@ -62,7 +62,6 @@ class BreadcrumbLineEdit(QLineEdit):
 
 class SegmentButton(QToolButton):
     """Button representing a single segment in the path bar."""
-    segment_clicked = Signal(str)
 
     def __init__(self, text: str, full_path: str, is_last: bool, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -77,7 +76,7 @@ class SegmentButton(QToolButton):
             QToolButton {{
                 border: none;
                 background: transparent;
-                padding: 3px 8px;
+                padding: 3px 6px;
                 border-radius: 4px;
                 font-size: 12px;
                 font-weight: {weight};
@@ -91,17 +90,9 @@ class SegmentButton(QToolButton):
             }}
         """)
 
-    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.position().toPoint()):
-            self.segment_clicked.emit(self.full_path)
-            event.accept()
-            return
-        super().mouseReleaseEvent(event)
-
 
 class ChevronButton(QToolButton):
     """Interactive chevron button that pops up directory children menu."""
-    chevron_clicked = Signal(str, object)
 
     def __init__(self, full_path: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -111,31 +102,24 @@ class ChevronButton(QToolButton):
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setStyleSheet("""
-            QToolButton {
+            QToolButton {{
                 border: none;
                 background: transparent;
                 color: rgba(100, 100, 100, 0.7);
                 font-size: 13px;
                 font-weight: bold;
-                padding: 1px 3px;
+                padding: 1px 4px;
                 margin: 0px 1px;
                 border-radius: 3px;
-            }
-            QToolButton:hover {
+            }}
+            QToolButton:hover {{
                 background: rgba(0, 0, 0, 0.1);
                 color: #007AFF;
-            }
-            QToolButton:pressed {
+            }}
+            QToolButton:pressed {{
                 background: rgba(0, 0, 0, 0.2);
-            }
+            }}
         """)
-
-    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.position().toPoint()):
-            self.chevron_clicked.emit(self.full_path, self)
-            event.accept()
-            return
-        super().mouseReleaseEvent(event)
 
 
 class BreadcrumbContainerWidget(QWidget):
@@ -230,21 +214,14 @@ class MacBreadcrumbBar(QWidget):
         for idx, (full_path, name) in enumerate(self._segments):
             is_last = (idx == total - 1)
             btn = SegmentButton(name, full_path, is_last, self._container)
-            btn.segment_clicked.connect(self._on_segment_button_clicked)
+            btn.clicked.connect(lambda checked=False, p=full_path: self.path_selected.emit(p))
             self._segment_layout.addWidget(btn)
 
             chevron_btn = ChevronButton(full_path, self._container)
-            chevron_btn.chevron_clicked.connect(self._on_chevron_button_clicked)
+            chevron_btn.clicked.connect(lambda checked=False, p=full_path, b=chevron_btn: self._show_subdirectories_menu(p, b))
             self._segment_layout.addWidget(chevron_btn)
 
         self._segment_layout.addStretch()
-
-    def _on_segment_button_clicked(self, full_path: str) -> None:
-        if full_path:
-            self.path_selected.emit(full_path)
-
-    def _on_chevron_button_clicked(self, full_path: str, button: QWidget) -> None:
-        self._show_subdirectories_menu(full_path, button)
 
     def _show_subdirectories_menu(self, parent_path: str, button: QWidget) -> None:
         from PySide6.QtWidgets import QMenu

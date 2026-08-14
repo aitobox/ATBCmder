@@ -29,6 +29,7 @@ from .tree_view import DirTreeView
 from .delegates import RenameDelegate, MacFileItemDelegate
 from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
+from .storage_meter import MacStorageMeter
 from ..locale.tooltips_text import TooltipsFilePanel
 from ..core.theme_manager import ThemeManager
 
@@ -1081,6 +1082,9 @@ class FilePanel(QWidget):
         self.drive_info_label.setStyleSheet("QLabel { font-size: 11px; margin-left: 5px; }")
         self.drive_layout.addWidget(self.drive_info_label)
         
+        self.storage_meter = MacStorageMeter(self)
+        self.drive_layout.addWidget(self.storage_meter)
+        
         self.drive_layout.addStretch()
 
         # Loading indicator for background VFS / directory loading
@@ -1324,8 +1328,12 @@ class FilePanel(QWidget):
             free_gb = free / (1024 ** 3)
             total_gb = total / (1024 ** 3)
             self.drive_info_label.setText(tr("%s / %s Free") % (f"{free_gb:.1f}GB", f"{total_gb:.1f}GB"))
+            if hasattr(self, "storage_meter") and self.storage_meter:
+                self.storage_meter.set_usage(used, total)
         else:
             self.drive_info_label.setText("")
+            if hasattr(self, "storage_meter") and self.storage_meter:
+                self.storage_meter.set_usage(0, 0)
 
     def show_status_message(self, msg: str, timeout_ms: int = 5000) -> None:
         """Show *msg* in the right-side notification label of this panel's status bar.
@@ -1606,9 +1614,15 @@ class FilePanel(QWidget):
         if current_theme == "stylish":
             self.path_edit.hide()
             self.breadcrumb_bar.show()
+            self.drive_info_label.hide()
+            if hasattr(self, "storage_meter") and self.storage_meter:
+                self.storage_meter.show()
         else:
             self.breadcrumb_bar.hide()
             self.path_edit.show()
+            if hasattr(self, "storage_meter") and self.storage_meter:
+                self.storage_meter.hide()
+            self.drive_info_label.show()
 
     def _on_entry_activated(self, entry: FileEntry) -> None:
         self.activated_file.emit(entry.path)

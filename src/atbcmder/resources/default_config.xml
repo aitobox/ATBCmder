@@ -93,7 +93,7 @@
     <verify_algorithm Value="sha256"/>
   </Item>
   <Item Key="ui">
-    <theme Value="classic"/>
+    <theme Value="stylish"/>
     <font_size Value="13"/>
     <toolbar_visible Value="true"/>
     <statusbar_visible Value="true"/>

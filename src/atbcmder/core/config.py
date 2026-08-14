@@ -145,7 +145,7 @@ _DEFAULTS: dict[str, Any] = {
         "verify_algorithm": "sha256",
     },
     "ui": {
-        "theme": "classic",  # classic, light, dark
+        "theme": "stylish",  # stylish (macOS Native), classic, light, dark
         "font_size": 13,
         "toolbar_visible": True,
         "statusbar_visible": True,

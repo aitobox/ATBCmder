@@ -232,7 +232,7 @@ def main() -> None:
         print(f"Failed to register Finder services: {e}")
 
     from .core.theme_manager import ThemeManager
-    theme = cfg.get("ui", "theme", default="classic")
+    theme = cfg.get("ui", "theme", default="stylish")
     ThemeManager.instance().apply(theme)
 
     # Initialise gettext before any widget is built so tr() resolves correctly.

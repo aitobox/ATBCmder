@@ -33,9 +33,9 @@ class OptionsDialog(QDialog):
 
         self._pages: list = []
         
-        self._original_theme = Config().get("ui", "theme", default="classic")
+        self._original_theme = Config().get("ui", "theme", default="stylish")
         if not self._original_theme:
-            self._original_theme = "classic"
+            self._original_theme = "stylish"
 
         main_layout = QVBoxLayout(self)
 
@@ -155,7 +155,7 @@ class OptionsDialog(QDialog):
 
     def _save_pages(self) -> None:
         old_lang = current_language()
-        old_theme = Config().get("ui", "theme", default="classic")
+        old_theme = Config().get("ui", "theme", default="stylish")
 
         for page in self._pages:
             page.save_settings()
@@ -173,6 +173,6 @@ class OptionsDialog(QDialog):
                         method()
 
         # Apply new theme
-        new_theme = Config().get("ui", "theme", default="classic")
+        new_theme = Config().get("ui", "theme", default="stylish")
         if new_theme != old_theme:
             self._original_theme = new_theme

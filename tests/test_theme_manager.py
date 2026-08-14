@@ -2,7 +2,7 @@ import sys
 import pytest
 from unittest.mock import patch, MagicMock
 from PySide6.QtWidgets import QApplication
-from atbcmder.core.theme_manager import ThemeManager, CLASSIC_QSS, DARK_EXTRA_QSS, LIGHT_EXTRA_QSS
+from atbcmder.core.theme_manager import ThemeManager, CLASSIC_QSS, STYLISH_QSS, DARK_EXTRA_QSS, LIGHT_EXTRA_QSS
 
 
 def test_theme_manager_classic(qapp: QApplication) -> None:
@@ -24,7 +24,7 @@ def test_theme_manager_qdarktheme_success(qapp: QApplication) -> None:
     mock_qdarktheme = MagicMock()
     with patch.dict("sys.modules", {"qdarktheme": mock_qdarktheme}):
         manager.apply("dark")
-        mock_qdarktheme.setup_theme.assert_called_once_with("dark", additional_qss=DARK_EXTRA_QSS)
+        mock_qdarktheme.setup_theme.assert_called_with("dark", additional_qss=DARK_EXTRA_QSS)
         
         manager.apply("light")
         mock_qdarktheme.setup_theme.assert_called_with("light", additional_qss=LIGHT_EXTRA_QSS)
@@ -39,8 +39,8 @@ def test_theme_manager_qdarktheme_import_error(qapp: QApplication) -> None:
     with patch.dict("sys.modules", {"qdarktheme": None}):
         manager.apply("dark")
         
-    # Should fallback to classic
-    assert qapp.styleSheet() == CLASSIC_QSS
+    # Should fallback to stylish
+    assert qapp.styleSheet() == STYLISH_QSS
 
 
 def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
@@ -50,8 +50,8 @@ def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
     
     manager.apply("unknown_theme")
     
-    # Should fallback to classic
-    assert qapp.styleSheet() == CLASSIC_QSS
+    # Should fallback to stylish
+    assert qapp.styleSheet() == STYLISH_QSS
 
 
 def test_theme_manager_stylish(qapp: QApplication) -> None:

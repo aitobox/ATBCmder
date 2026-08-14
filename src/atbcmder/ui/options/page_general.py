@@ -106,7 +106,7 @@ class GeneralPage(QWidget):
         self.use_trash_cb.setChecked(self._cfg.get("operations", "use_trash", default=True))
         self.buffer_spin.setValue(self._cfg.get("operations", "copy_buffer_size", default=524288))
 
-        theme = self._cfg.get("ui", "theme", default="classic").lower()
+        theme = self._cfg.get("ui", "theme", default="stylish").lower()
         idx = self.theme_combo.findData(theme)
         if idx >= 0:
             self.theme_combo.blockSignals(True)
@@ -132,5 +132,5 @@ class GeneralPage(QWidget):
         from atbcmder.core.theme_manager import ThemeManager
         theme = self.theme_combo.currentData()
         if not theme:
-            theme = "classic"
+            theme = "stylish"
         ThemeManager.instance().apply(theme)

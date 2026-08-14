@@ -527,7 +527,7 @@ class ThemeManager(QObject):
 
     def __init__(self) -> None:
         super().__init__()
-        self._current_theme = "classic"
+        self._current_theme = "stylish"
 
     @classmethod
     def instance(cls) -> ThemeManager:
@@ -539,10 +539,10 @@ class ThemeManager(QObject):
         return self._current_theme
 
     def apply(self, theme: str) -> None:
-        """Apply theme by name: 'classic', 'stylish', 'dark', or 'light'."""
+        """Apply theme by name: 'stylish', 'classic', 'dark', or 'light'."""
         app = QApplication.instance()
         if not theme:
-            theme = "classic"
+            theme = "stylish"
 
         self._current_theme = theme
 
@@ -559,14 +559,14 @@ class ThemeManager(QObject):
                     extra_qss = DARK_EXTRA_QSS if theme == "dark" else LIGHT_EXTRA_QSS
                     qdarktheme.setup_theme(theme, additional_qss=extra_qss)
                 except ImportError:
-                    logger.warning(f"qdarktheme not installed, cannot apply {theme} theme. Falling back to classic.")
-                    self._current_theme = "classic"
+                    logger.warning(f"qdarktheme not installed, cannot apply {theme} theme. Falling back to stylish.")
+                    self._current_theme = "stylish"
                     app.setStyle("Fusion")
-                    app.setStyleSheet(CLASSIC_QSS)
+                    app.setStyleSheet(STYLISH_QSS)
             else:
-                logger.warning(f"Unrecognized theme: '{theme}'. Falling back to classic.")
-                self._current_theme = "classic"
+                logger.warning(f"Unrecognized theme: '{theme}'. Falling back to stylish.")
+                self._current_theme = "stylish"
                 app.setStyle("Fusion")
-                app.setStyleSheet(CLASSIC_QSS)
+                app.setStyleSheet(STYLISH_QSS)
 
         self.theme_changed.emit(self._current_theme)

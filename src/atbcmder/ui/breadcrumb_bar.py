@@ -99,6 +99,45 @@ class SegmentButton(QToolButton):
         super().mouseReleaseEvent(event)
 
 
+class ChevronButton(QToolButton):
+    """Interactive chevron button that pops up directory children menu."""
+    chevron_clicked = Signal(str, object)
+
+    def __init__(self, full_path: str, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.full_path = full_path
+        self.setText("›")
+        self.setAutoRaise(True)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.setStyleSheet("""
+            QToolButton {
+                border: none;
+                background: transparent;
+                color: rgba(100, 100, 100, 0.7);
+                font-size: 13px;
+                font-weight: bold;
+                padding: 1px 3px;
+                margin: 0px 1px;
+                border-radius: 3px;
+            }
+            QToolButton:hover {
+                background: rgba(0, 0, 0, 0.1);
+                color: #007AFF;
+            }
+            QToolButton:pressed {
+                background: rgba(0, 0, 0, 0.2);
+            }
+        """)
+
+    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.position().toPoint()):
+            self.chevron_clicked.emit(self.full_path, self)
+            event.accept()
+            return
+        super().mouseReleaseEvent(event)
+
+
 class BreadcrumbContainerWidget(QWidget):
     """Container widget for breadcrumbs."""
     double_clicked = Signal()
@@ -112,7 +151,8 @@ class BreadcrumbContainerWidget(QWidget):
 class MacBreadcrumbBar(QWidget):
     """
     Finder-style interactive breadcrumb path bar for macOS design theme.
-    Emits `path_selected` when a segment is clicked or a new path is entered in edit mode.
+    Emits `path_selected` when a segment is clicked, a subdirectory is selected from chevron menu,
+    or a new path is entered in edit mode.
     """
     path_selected = Signal(str)
 
@@ -133,7 +173,7 @@ class MacBreadcrumbBar(QWidget):
         self._container = BreadcrumbContainerWidget(self)
         self._segment_layout = QHBoxLayout(self._container)
         self._segment_layout.setContentsMargins(2, 0, 2, 0)
-        self._segment_layout.setSpacing(2)
+        self._segment_layout.setSpacing(1)
         self._container.double_clicked.connect(self.enable_edit_mode)
 
         # 2. Line edit for text mode
@@ -193,16 +233,72 @@ class MacBreadcrumbBar(QWidget):
             btn.segment_clicked.connect(self._on_segment_button_clicked)
             self._segment_layout.addWidget(btn)
 
-            if not is_last:
-                chevron = QLabel("›", self._container)
-                chevron.setStyleSheet("color: rgba(128, 128, 128, 0.6); font-size: 13px; font-weight: bold; margin: 0 1px;")
-                self._segment_layout.addWidget(chevron)
+            chevron_btn = ChevronButton(full_path, self._container)
+            chevron_btn.chevron_clicked.connect(self._on_chevron_button_clicked)
+            self._segment_layout.addWidget(chevron_btn)
 
         self._segment_layout.addStretch()
 
     def _on_segment_button_clicked(self, full_path: str) -> None:
         if full_path:
             self.path_selected.emit(full_path)
+
+    def _on_chevron_button_clicked(self, full_path: str, button: QWidget) -> None:
+        self._show_subdirectories_menu(full_path, button)
+
+    def _show_subdirectories_menu(self, parent_path: str, button: QWidget) -> None:
+        from PySide6.QtWidgets import QMenu
+        from atbcmder.core.i18n import tr
+
+        menu = QMenu(self)
+        menu.setStyleSheet("""
+            QMenu {
+                background-color: #FFFFFF;
+                border: 1px solid #D0D0D0;
+                border-radius: 6px;
+                padding: 4px 0px;
+                font-size: 13px;
+                color: #1A1A1A;
+            }
+            QMenu::item {
+                padding: 3px 18px 3px 20px;
+                border-radius: 4px;
+                margin: 1px 4px;
+            }
+            QMenu::item:selected {
+                background-color: #007AFF;
+                color: #FFFFFF;
+            }
+            QMenu::item:disabled {
+                color: #A0A0A0;
+            }
+        """)
+
+        subdirs: list[str] = []
+        try:
+            if os.path.exists(parent_path) and os.path.isdir(parent_path):
+                with os.scandir(parent_path) as it:
+                    for entry in it:
+                        try:
+                            if entry.is_dir(follow_symlinks=True):
+                                if not entry.name.startswith("."):
+                                    subdirs.append(entry.name)
+                        except (PermissionError, OSError):
+                            continue
+            subdirs.sort(key=lambda s: s.lower())
+        except (PermissionError, OSError):
+            subdirs = []
+
+        if subdirs:
+            for name in subdirs:
+                action = menu.addAction(f"📁  {name}")
+                target_path = os.path.join(parent_path, name)
+                action.triggered.connect(lambda checked=False, p=target_path: self.path_selected.emit(p))
+        else:
+            action = menu.addAction(tr("(No subfolders)"))
+            action.setEnabled(False)
+
+        menu.exec(button.mapToGlobal(QPoint(0, button.height() + 2)))
 
     def enable_edit_mode(self) -> None:
         self._line_edit.setText(self._current_path)

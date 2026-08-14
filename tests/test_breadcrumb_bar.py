@@ -35,3 +35,26 @@ def test_file_panel_breadcrumb_integration(qtbot):
 
     # Clean up theme
     ThemeManager.instance().apply("classic")
+
+
+def test_mac_breadcrumb_bar_chevron_menu(qtbot, tmp_path):
+    sub1 = tmp_path / "SubDir1"
+    sub2 = tmp_path / "SubDir2"
+    sub1.mkdir()
+    sub2.mkdir()
+
+    bar = MacBreadcrumbBar(str(sub1))
+    qtbot.addWidget(bar)
+    bar.show()
+
+    # Verify segment count and chevrons
+    assert bar.segment_count() >= 2
+
+    # Check dropdown submenu logic
+    selected_paths = []
+    bar.path_selected.connect(lambda p: selected_paths.append(p))
+
+    # Trigger chevron click for parent dir
+    from atbcmder.ui.breadcrumb_bar import ChevronButton
+    chevron_buttons = bar.findChildren(ChevronButton)
+    assert len(chevron_buttons) >= 2

@@ -27,7 +27,7 @@ class MacStorageMeter(QWidget):
         self.bar.setTextVisible(False)
 
         self.label = QLabel(self)
-        self.label.setStyleSheet("font-size: 11px;")
+        self.label.setStyleSheet("font-size: 12px;")
 
         self._layout.addWidget(self.bar)
         self._layout.addWidget(self.label)
@@ -67,7 +67,7 @@ class MacStorageMeter(QWidget):
                 background-color: {chunk_color};
             }}
         """)
-        self.label.setStyleSheet(f"font-size: 11px; color: {text_color};")
+        self.label.setStyleSheet(f"font-size: 12px; color: {text_color};")
 
     def set_usage(self, used_bytes: int, total_bytes: int) -> None:
         self._used_bytes = used_bytes

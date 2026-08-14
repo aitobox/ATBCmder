@@ -57,10 +57,10 @@ QTabBar::tab {
     border-top-right-radius: 6px;
     min-width: 80px;
     max-width: 220px;
-    height: 24px;
-    padding: 2px 20px 2px 10px;
+    height: 28px;
+    padding: 2px 20px 2px 12px;
     margin-right: 2px;
-    font-size: 12px;
+    font-size: 13px;
 }
 QTabBar::tab:selected {
     background: #FFFFFF;
@@ -81,14 +81,15 @@ QMenu {
     border-radius: 8px;
     padding: 4px 0px;
     font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
-    font-size: 13px;
+    font-size: 14px;
 }
 QMenu::item {
-    height: 22px;
+    height: 26px;
     padding: 2px 20px 2px 28px;
     color: #1A2B42;
     border-radius: 4px;
     margin: 1px 4px;
+    font-size: 13.5px;
 }
 QMenu::item:selected {
     background-color: #007AFF;
@@ -109,7 +110,9 @@ QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox {
     color: #1A2B42;
     border: 1px solid #D2E3F4;
     border-radius: 6px;
-    padding: 3px 8px;
+    padding: 4px 8px;
+    font-size: 13.5px;
+    min-height: 24px;
     selection-background-color: #007AFF;
     selection-color: #FFFFFF;
 }
@@ -129,9 +132,10 @@ QPushButton {
     color: #1A2B42;
     border: 1px solid #D2E3F4;
     border-radius: 6px;
-    padding: 4px 14px;
-    font-size: 12px;
+    padding: 5px 16px;
+    font-size: 13.5px;
     font-weight: 500;
+    min-height: 24px;
 }
 QPushButton:hover {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -183,6 +187,7 @@ QToolButton:checked {
 QCheckBox, QRadioButton {
     color: #1A2B42;
     spacing: 6px;
+    font-size: 13.5px;
 }
 QCheckBox::indicator {
     width: 14px;
@@ -220,8 +225,9 @@ QComboBox {
     color: #1A2B42;
     border: 1px solid #D2E3F4;
     border-radius: 6px;
-    padding: 3px 8px;
-    min-height: 20px;
+    padding: 4px 8px;
+    font-size: 13.5px;
+    min-height: 24px;
 }
 QComboBox:hover {
     border-color: #9AC4EE;
@@ -246,11 +252,12 @@ QComboBox QListView {
 }
 QComboBox QAbstractItemView::item,
 QComboBox QListView::item {
-    min-height: 22px;
-    padding: 3px 8px;
+    min-height: 26px;
+    padding: 4px 8px;
     border-radius: 4px;
     color: #1A2B42;
     border: 1px solid transparent;
+    font-size: 13.5px;
 }
 QComboBox QAbstractItemView::item:selected,
 QComboBox QListView::item:selected {
@@ -274,6 +281,7 @@ QGroupBox {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                                 stop:0 #FFFFFF, stop:1 #FAFCFE);
     font-weight: 600;
+    font-size: 13.5px;
 }
 QGroupBox::title {
     subcontrol-origin: margin;
@@ -290,7 +298,7 @@ QTableView {
     selection-background-color: transparent;
     alternate-background-color: #FAFCFE;
     color: #1A2B42;
-    font-size: 13px;
+    font-size: 13.5px;
 }
 QTableView::item {
     border: none;
@@ -303,9 +311,9 @@ QHeaderView::section {
     border: none;
     border-bottom: 1px solid #D8E6F5;
     border-right: 1px solid #C8DCF0;
-    padding: 4px 8px;
+    padding: 5px 8px;
     font-weight: 500;
-    font-size: 12px;
+    font-size: 13px;
 }
 QHeaderView::section:hover {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -341,9 +349,9 @@ QSlider::handle:horizontal:hover {
 QProgressBar {
     background-color: #E2EEFA;
     border-radius: 4px;
-    height: 8px;
+    height: 10px;
     text-align: center;
-    font-size: 10px;
+    font-size: 11px;
     color: #1A2B42;
 }
 QProgressBar::chunk {
@@ -354,12 +362,12 @@ QProgressBar::chunk {
 
 /* QToolTip - macOS frosted dark ice glass */
 QToolTip {
-    background-color: rgba(26, 43, 66, 0.92);
+    background-color: rgba(26, 43, 66, 0.94);
     color: #F0F6FD;
     border: 1px solid rgba(132, 186, 240, 0.35);
     border-radius: 6px;
-    padding: 4px 8px;
-    font-size: 11px;
+    padding: 6px 12px;
+    font-size: 13px;
     font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
 }
 
@@ -407,8 +415,8 @@ MacBreadcrumbBar {
                                 stop:0 #FFFFFF, stop:1 #F7FAFE);
     border: 1px solid #D8E6F5;
     border-radius: 5px;
-    min-height: 26px;
-    max-height: 28px;
+    min-height: 28px;
+    max-height: 30px;
     padding: 0px 4px;
 }
 #StatusContainer {
@@ -456,6 +464,7 @@ QWidget#CmdLineWidget {
 QLabel#CmdPrompt {
     color: #007AFF;
     font-weight: 600;
+    font-size: 13.5px;
     padding: 0px 4px;
 }
 QPushButton#FKeyButton {
@@ -464,10 +473,10 @@ QPushButton#FKeyButton {
     color: #1A2B42;
     border: 1px solid #D2E3F4;
     border-radius: 5px;
-    padding: 4px 8px;
-    font-size: 11px;
+    padding: 4px 10px;
+    font-size: 12px;
     font-weight: 500;
-    min-height: 22px;
+    min-height: 26px;
 }
 QPushButton#FKeyButton:hover {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,

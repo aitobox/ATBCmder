@@ -146,7 +146,7 @@ _DEFAULTS: dict[str, Any] = {
     },
     "ui": {
         "theme": "stylish",  # stylish (macOS Native), classic, light, dark
-        "font_size": 13,
+        "font_size": 14,
         "toolbar_visible": True,
         "statusbar_visible": True,
         "cmdline_visible": True,

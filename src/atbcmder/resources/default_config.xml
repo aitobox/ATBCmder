@@ -94,7 +94,7 @@
   </Item>
   <Item Key="ui">
     <theme Value="stylish"/>
-    <font_size Value="13"/>
+    <font_size Value="14"/>
     <toolbar_visible Value="true"/>
     <statusbar_visible Value="true"/>
     <cmdline_visible Value="true"/>

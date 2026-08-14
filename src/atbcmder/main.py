@@ -238,7 +238,7 @@ def main() -> None:
     # Initialise gettext before any widget is built so tr() resolves correctly.
     i18n.setup(language=_resolve_language(cfg))
 
-    font_size = cfg.get("ui", "font_size", default=13)
+    font_size = cfg.get("ui", "font_size", default=14)
 
     font = app.font()
     font.setPointSize(font_size)

@@ -1078,7 +1078,7 @@ class FilePanel(QWidget):
         self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
         # Space info label
         self.drive_info_label = QLabel(self)
-        self.drive_info_label.setStyleSheet("QLabel { font-size: 11px; margin-left: 5px; }")
+        self.drive_info_label.setStyleSheet("QLabel { font-size: 12px; margin-left: 5px; }")
         self.drive_layout.addWidget(self.drive_info_label)
         
         self.storage_meter = MacStorageMeter(self)

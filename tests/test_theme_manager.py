@@ -2,7 +2,8 @@ import sys
 import pytest
 from unittest.mock import patch, MagicMock
 from PySide6.QtWidgets import QApplication
-from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.core.theme_manager import ThemeManager, CLASSIC_QSS, DARK_EXTRA_QSS, LIGHT_EXTRA_QSS
+
 
 def test_theme_manager_classic(qapp: QApplication) -> None:
     # Set a dummy style first
@@ -12,8 +13,8 @@ def test_theme_manager_classic(qapp: QApplication) -> None:
     manager = ThemeManager.instance()
     manager.apply("classic")
     
-    # Classic should set Fusion style and left tab alignment stylesheet
-    assert qapp.styleSheet() == "QTabWidget::tab-bar { alignment: left; }"
+    # Classic should set Fusion style and left tab alignment stylesheet with dividers
+    assert qapp.styleSheet() == CLASSIC_QSS
 
 
 def test_theme_manager_qdarktheme_success(qapp: QApplication) -> None:
@@ -23,10 +24,10 @@ def test_theme_manager_qdarktheme_success(qapp: QApplication) -> None:
     mock_qdarktheme = MagicMock()
     with patch.dict("sys.modules", {"qdarktheme": mock_qdarktheme}):
         manager.apply("dark")
-        mock_qdarktheme.setup_theme.assert_called_once_with("dark", additional_qss="QTabWidget::tab-bar { alignment: left; }")
+        mock_qdarktheme.setup_theme.assert_called_once_with("dark", additional_qss=DARK_EXTRA_QSS)
         
         manager.apply("light")
-        mock_qdarktheme.setup_theme.assert_called_with("light", additional_qss="QTabWidget::tab-bar { alignment: left; }")
+        mock_qdarktheme.setup_theme.assert_called_with("light", additional_qss=LIGHT_EXTRA_QSS)
 
 
 def test_theme_manager_qdarktheme_import_error(qapp: QApplication) -> None:
@@ -39,7 +40,7 @@ def test_theme_manager_qdarktheme_import_error(qapp: QApplication) -> None:
         manager.apply("dark")
         
     # Should fallback to classic
-    assert qapp.styleSheet() == "QTabWidget::tab-bar { alignment: left; }"
+    assert qapp.styleSheet() == CLASSIC_QSS
 
 
 def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
@@ -50,7 +51,7 @@ def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
     manager.apply("unknown_theme")
     
     # Should fallback to classic
-    assert qapp.styleSheet() == "QTabWidget::tab-bar { alignment: left; }"
+    assert qapp.styleSheet() == CLASSIC_QSS
 
 
 def test_theme_manager_stylish(qapp: QApplication) -> None:
@@ -63,4 +64,5 @@ def test_theme_manager_stylish(qapp: QApplication) -> None:
     assert manager.get_theme() == "stylish"
     assert "QMenu {" in qapp.styleSheet()
     assert "QLineEdit {" in qapp.styleSheet()
-    assert signal_received == ["stylish"]
+    assert len(signal_received) == 1
+    assert signal_received[0] == "stylish"

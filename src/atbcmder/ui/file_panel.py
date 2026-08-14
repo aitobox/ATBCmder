@@ -962,7 +962,7 @@ class FilePanel(QWidget):
         
         self.status_label = QLabel(self)
         self.status_label.setObjectName("StatusLabel")
-        self.status_label.setStyleSheet("QLabel { border-top: 1px solid #CCC; padding: 2px 5px; }")
+        self.status_label.setStyleSheet("QLabel { padding: 2px 5px; }")
         self.quick_status_label = QLabel(self)
         self.quick_status_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         self.quick_status_label.setStyleSheet("QLabel { padding: 2px 5px; }")

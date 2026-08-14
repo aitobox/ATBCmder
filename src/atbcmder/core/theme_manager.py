@@ -172,6 +172,61 @@ MacBreadcrumbBar {
 """
 
 
+CLASSIC_QSS = """
+QTabWidget::tab-bar { alignment: left; }
+QTabWidget::pane {
+    border: 1px solid #D0D0D4;
+    border-radius: 4px;
+    top: -1px;
+}
+#DriveContainer {
+    border-bottom: 1px solid #D0D0D4;
+    padding-bottom: 3px;
+    margin-bottom: 1px;
+}
+#StatusContainer {
+    border-top: 1px solid #D0D0D4;
+    padding-top: 2px;
+}
+"""
+
+DARK_EXTRA_QSS = """
+QTabWidget::tab-bar { alignment: left; }
+QTabWidget::pane {
+    border: 1px solid #3A3A3C;
+    border-radius: 4px;
+    top: -1px;
+}
+#DriveContainer {
+    border-bottom: 1px solid #3A3A3C;
+    padding-bottom: 3px;
+    margin-bottom: 1px;
+}
+#StatusContainer {
+    border-top: 1px solid #3A3A3C;
+    padding-top: 2px;
+}
+"""
+
+LIGHT_EXTRA_QSS = """
+QTabWidget::tab-bar { alignment: left; }
+QTabWidget::pane {
+    border: 1px solid #D0D0D4;
+    border-radius: 4px;
+    top: -1px;
+}
+#DriveContainer {
+    border-bottom: 1px solid #D0D0D4;
+    padding-bottom: 3px;
+    margin-bottom: 1px;
+}
+#StatusContainer {
+    border-top: 1px solid #D0D0D4;
+    padding-top: 2px;
+}
+"""
+
+
 class ThemeManager(QObject):
     """Singleton manager for applying application themes."""
     theme_changed = Signal(str)
@@ -201,23 +256,24 @@ class ThemeManager(QObject):
         if app is not None:
             if theme == "classic":
                 app.setStyle("Fusion")
-                app.setStyleSheet("QTabWidget::tab-bar { alignment: left; }")
+                app.setStyleSheet(CLASSIC_QSS)
             elif theme == "stylish":
                 app.setStyle("Fusion")
                 app.setStyleSheet(STYLISH_QSS)
             elif theme in ("dark", "light"):
                 try:
                     import qdarktheme
-                    qdarktheme.setup_theme(theme, additional_qss="QTabWidget::tab-bar { alignment: left; }")
+                    extra_qss = DARK_EXTRA_QSS if theme == "dark" else LIGHT_EXTRA_QSS
+                    qdarktheme.setup_theme(theme, additional_qss=extra_qss)
                 except ImportError:
                     logger.warning(f"qdarktheme not installed, cannot apply {theme} theme. Falling back to classic.")
                     self._current_theme = "classic"
                     app.setStyle("Fusion")
-                    app.setStyleSheet("QTabWidget::tab-bar { alignment: left; }")
+                    app.setStyleSheet(CLASSIC_QSS)
             else:
                 logger.warning(f"Unrecognized theme: '{theme}'. Falling back to classic.")
                 self._current_theme = "classic"
                 app.setStyle("Fusion")
-                app.setStyleSheet("QTabWidget::tab-bar { alignment: left; }")
+                app.setStyleSheet(CLASSIC_QSS)
 
         self.theme_changed.emit(self._current_theme)

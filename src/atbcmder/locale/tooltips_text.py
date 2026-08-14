@@ -5,6 +5,7 @@ def _(text: str) -> str:
 
 class TooltipsMainWindow:
     CMD_PROMPT = _("Execute system commands directly.\n\nUse 'cd' to quickly change the panel's directory.\nUse UP/DOWN arrows for command history.")
+    CMD_PROMPT_HINT = _("Press '/' to activate command mode.")
     NET_CONNECT = _("Connect without saving.\n\nEnter host details directly to establish a temporary connection.")
     MANAGE_CONN = _("Connection Manager.\n\nAdd, edit, delete and connect to saved FTP/SFTP/Samba connections.")
 

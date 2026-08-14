@@ -3,10 +3,13 @@ from atbcmder.locale.tooltips_text import TooltipsMainWindow, TooltipsFilePanel,
 
 def test_tooltips_main_window():
     assert hasattr(TooltipsMainWindow, 'CMD_PROMPT')
+    assert hasattr(TooltipsMainWindow, 'CMD_PROMPT_HINT')
     assert hasattr(TooltipsMainWindow, 'NET_CONNECT')
     assert hasattr(TooltipsMainWindow, 'MANAGE_CONN')
     assert isinstance(TooltipsMainWindow.CMD_PROMPT, str)
     assert len(TooltipsMainWindow.CMD_PROMPT) > 0
+    assert isinstance(TooltipsMainWindow.CMD_PROMPT_HINT, str)
+    assert "/" in TooltipsMainWindow.CMD_PROMPT_HINT
     assert isinstance(TooltipsMainWindow.NET_CONNECT, str)
     assert len(TooltipsMainWindow.NET_CONNECT) > 0
     assert isinstance(TooltipsMainWindow.MANAGE_CONN, str)

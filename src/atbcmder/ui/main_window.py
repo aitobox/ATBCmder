@@ -429,7 +429,9 @@ class MainWindow(QMainWindow):
         self.cmd_prompt.setSizePolicy(
             QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
         )
-        self.cmd_prompt.setToolTip(tr(TooltipsMainWindow.CMD_PROMPT))
+        self.cmd_prompt.setToolTip(
+            f"{tr(TooltipsMainWindow.CMD_PROMPT)}\n{tr(TooltipsMainWindow.CMD_PROMPT_HINT)}"
+        )
         self.cmd_edit = SemanticCommandEdit(self.cmd_line_widget)
         self.cmd_edit.setMinimumWidth(360)
         self.cmd_edit.setSizePolicy(
@@ -944,7 +946,9 @@ class MainWindow(QMainWindow):
         if self.active_panel and self.active_panel.current_model():
             model = self.active_panel.current_model()
             path = model.current_path
-            self.cmd_prompt.setToolTip(f"{tr(TooltipsMainWindow.CMD_PROMPT)}\n{path}")
+            self.cmd_prompt.setToolTip(
+                f"{tr(TooltipsMainWindow.CMD_PROMPT)}\n{tr(TooltipsMainWindow.CMD_PROMPT_HINT)}\n{path}"
+            )
             prompt_format = (
                 tr("[Semantic] %s $") if model.is_semantic_results else tr("%s $")
             )

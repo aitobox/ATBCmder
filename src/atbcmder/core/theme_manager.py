@@ -400,12 +400,12 @@ QToolBar QToolButton:checked {
 QWidget#CmdLineWidget {
     background-color: #F5F5F7;
     border-top: 1px solid #D0D0D4;
-    padding: 4px 0px;
+    padding: 2px 4px;
 }
 QLabel#CmdPrompt {
     color: #007AFF;
     font-weight: 600;
-    padding-left: 2px;
+    padding: 0px 4px;
 }
 QPushButton#FKeyButton {
     background-color: #FFFFFF;

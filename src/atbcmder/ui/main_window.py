@@ -394,8 +394,8 @@ class MainWindow(QMainWindow):
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
         )
         self.cmd_line_layout = QHBoxLayout(self.cmd_line_widget)
-        self.cmd_line_layout.setContentsMargins(0, 0, 0, 0)
-        self.cmd_line_layout.setSpacing(4)
+        self.cmd_line_layout.setContentsMargins(4, 2, 4, 2)
+        self.cmd_line_layout.setSpacing(8)
         self.cmd_prompt = QLabel(self.cmd_line_widget)
         self.cmd_prompt.setObjectName("CmdPrompt")
         self.cmd_prompt.setSizePolicy(
@@ -926,10 +926,12 @@ class MainWindow(QMainWindow):
             )
             prefix, suffix = prompt_format.split("%s", maxsplit=1)
             metrics = self.cmd_prompt.fontMetrics()
-            full_width = metrics.horizontalAdvance(prefix + path + suffix)
+            full_text = prefix + path + suffix
+            full_width = metrics.horizontalAdvance(full_text)
             prompt_width = min(self._COMMAND_PROMPT_MAX_WIDTH, max(1, full_width))
             if full_width <= self._COMMAND_PROMPT_MAX_WIDTH:
                 display_path = path
+                display_text = prefix + display_path + suffix
             else:
                 path_width = max(
                     1, prompt_width - metrics.horizontalAdvance(prefix + suffix)
@@ -937,8 +939,11 @@ class MainWindow(QMainWindow):
                 display_path = metrics.elidedText(
                     path, Qt.TextElideMode.ElideLeft, path_width
                 )
-            self.cmd_prompt.setFixedWidth(prompt_width)
-            self.cmd_prompt.setText(prefix + display_path + suffix)
+                display_text = prefix + display_path + suffix
+            
+            actual_width = metrics.horizontalAdvance(display_text) + 12
+            self.cmd_prompt.setFixedWidth(actual_width)
+            self.cmd_prompt.setText(display_text)
 
     @property
     def active_panel(self) -> FilePanel | None:

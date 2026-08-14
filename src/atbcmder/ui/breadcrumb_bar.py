@@ -6,11 +6,12 @@ and toggling to text editing mode.
 from __future__ import annotations
 
 import os
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, Signal, QFileInfo, QSize
 from PySide6.QtGui import QKeyEvent, QMouseEvent
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
-    QToolButton, QLabel, QFrame, QSizePolicy, QMenu
+    QToolButton, QLabel, QFrame, QSizePolicy, QMenu,
+    QWidgetAction, QListWidget, QListWidgetItem, QFileIconProvider
 )
 
 
@@ -91,6 +92,115 @@ class SegmentButton(QToolButton):
         """)
 
 
+class BreadcrumbFolderMenu(QMenu):
+    """Single-column scrollable popup menu for subdirectories with system folder icons."""
+    path_selected = Signal(str)
+
+    def __init__(self, full_path: str, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.full_path = full_path
+        self._icon_provider = QFileIconProvider()
+        
+        self.setStyleSheet("""
+            QMenu {
+                background-color: #FFFFFF;
+                border: 1px solid #D0D0D4;
+                border-radius: 8px;
+                padding: 4px;
+            }
+        """)
+        
+        self._list_widget = QListWidget(self)
+        self._list_widget.setIconSize(QSize(16, 16))
+        self._list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._list_widget.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self._list_widget.setStyleSheet("""
+            QListWidget {
+                border: none;
+                background-color: transparent;
+                outline: 0;
+                font-size: 13px;
+            }
+            QListWidget::item {
+                height: 24px;
+                padding: 2px 6px;
+                border-radius: 4px;
+                color: #1A1A1A;
+            }
+            QListWidget::item:hover, QListWidget::item:selected {
+                background-color: #007AFF;
+                color: #FFFFFF;
+            }
+            QScrollBar:vertical {
+                width: 6px;
+                background: transparent;
+                margin: 0;
+            }
+            QScrollBar::handle:vertical {
+                background: rgba(0, 0, 0, 0.25);
+                border-radius: 3px;
+                min-height: 24px;
+            }
+            QScrollBar::handle:vertical:hover {
+                background: rgba(0, 0, 0, 0.4);
+            }
+            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+                height: 0;
+            }
+        """)
+        self._list_widget.itemClicked.connect(self._on_item_clicked)
+        
+        action = QWidgetAction(self)
+        action.setDefaultWidget(self._list_widget)
+        self.addAction(action)
+        self.aboutToShow.connect(self._populate)
+
+    def _populate(self) -> None:
+        from atbcmder.core.i18n import tr
+
+        self._list_widget.clear()
+        subdirs: list[str] = []
+        try:
+            if os.path.exists(self.full_path) and os.path.isdir(self.full_path):
+                with os.scandir(self.full_path) as it:
+                    for entry in it:
+                        try:
+                            if entry.is_dir(follow_symlinks=True):
+                                if not entry.name.startswith("."):
+                                    subdirs.append(entry.name)
+                        except (PermissionError, OSError):
+                            continue
+            subdirs.sort(key=lambda s: s.lower())
+        except (PermissionError, OSError):
+            subdirs = []
+
+        if subdirs:
+            max_text_len = 0
+            for name in subdirs:
+                target_path = os.path.join(self.full_path, name)
+                icon = self._icon_provider.icon(QFileInfo(target_path))
+                item = QListWidgetItem(icon, f"  {name}")
+                item.setData(Qt.ItemDataRole.UserRole, target_path)
+                self._list_widget.addItem(item)
+                if len(name) > max_text_len:
+                    max_text_len = len(name)
+            
+            calc_w = max(200, min(max_text_len * 9 + 60, 420))
+            calc_h = min(len(subdirs) * 26 + 8, 380)
+            self._list_widget.setFixedSize(calc_w, calc_h)
+        else:
+            item = QListWidgetItem(tr("(No subfolders)"))
+            item.setFlags(Qt.ItemFlag.NoItemFlags)
+            self._list_widget.addItem(item)
+            self._list_widget.setFixedSize(160, 32)
+
+    def _on_item_clicked(self, item: QListWidgetItem) -> None:
+        target = item.data(Qt.ItemDataRole.UserRole)
+        if target:
+            self.path_selected.emit(target)
+            self.close()
+
+
 class ChevronButton(QToolButton):
     """Interactive chevron button that pops up directory children menu."""
     path_selected = Signal(str)
@@ -128,59 +238,9 @@ class ChevronButton(QToolButton):
             }
         """)
 
-        self._menu = QMenu(self)
-        self._menu.setStyleSheet("""
-            QMenu {
-                background-color: #FFFFFF;
-                border: 1px solid #D0D0D0;
-                border-radius: 6px;
-                padding: 4px 0px;
-                font-size: 13px;
-                color: #1A1A1A;
-            }
-            QMenu::item {
-                padding: 3px 18px 3px 20px;
-                border-radius: 4px;
-                margin: 1px 4px;
-            }
-            QMenu::item:selected {
-                background-color: #007AFF;
-                color: #FFFFFF;
-            }
-            QMenu::item:disabled {
-                color: #A0A0A0;
-            }
-        """)
-        self._menu.aboutToShow.connect(self._populate_menu)
+        self._menu = BreadcrumbFolderMenu(self.full_path, self)
+        self._menu.path_selected.connect(self.path_selected)
         self.setMenu(self._menu)
-
-    def _populate_menu(self) -> None:
-        from atbcmder.core.i18n import tr
-
-        self._menu.clear()
-        subdirs: list[str] = []
-        try:
-            if os.path.exists(self.full_path) and os.path.isdir(self.full_path):
-                with os.scandir(self.full_path) as it:
-                    for entry in it:
-                        try:
-                            if entry.is_dir(follow_symlinks=True):
-                                if not entry.name.startswith("."):
-                                    subdirs.append(entry.name)
-                        except (PermissionError, OSError):
-                            continue
-            subdirs.sort(key=lambda s: s.lower())
-        except (PermissionError, OSError):
-            subdirs = []
-
-        if subdirs:
-            for name in subdirs:
-                action = self._menu.addAction(f"📁  {name}")
-                target_path = os.path.join(self.full_path, name)
-                action.triggered.connect(lambda checked=False, p=target_path: self.path_selected.emit(p))
-        else:
-            action = self._menu.addAction(tr("(No subfolders)"))
-            action.setEnabled(False)
 
 
 class BreadcrumbContainerWidget(QWidget):

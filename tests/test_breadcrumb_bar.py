@@ -55,6 +55,19 @@ def test_mac_breadcrumb_bar_chevron_menu(qtbot, tmp_path):
     bar.path_selected.connect(lambda p: selected_paths.append(p))
 
     # Trigger chevron click for parent dir
-    from atbcmder.ui.breadcrumb_bar import ChevronButton
+    from atbcmder.ui.breadcrumb_bar import ChevronButton, BreadcrumbFolderMenu
     chevron_buttons = bar.findChildren(ChevronButton)
     assert len(chevron_buttons) >= 2
+
+    # Verify menu population with system icons and single-column list widget
+    cb = chevron_buttons[0]
+    menu = cb.menu()
+    assert isinstance(menu, BreadcrumbFolderMenu)
+    menu._populate()
+    assert menu._list_widget.count() >= 1
+    item = menu._list_widget.item(0)
+    assert not item.icon().isNull()
+
+    # Simulate clicking item
+    menu._on_item_clicked(item)
+    assert len(selected_paths) == 1

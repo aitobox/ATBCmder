@@ -950,33 +950,6 @@ class FilePanel(QWidget):
         self.breadcrumb_bar.path_selected.connect(self._on_breadcrumb_path_selected)
         
         self.tab_widget = QTabWidget(self)
-        self.tab_widget.setStyleSheet("""
-            QTabWidget::tab-bar { 
-                alignment: left; 
-            }
-            QTabWidget::pane {
-                border: 1px solid rgba(128, 128, 128, 0.3);
-                border-radius: 6px;
-                top: -1px;
-            }
-            QTabBar::tab {
-                background: transparent;
-                border: 1px solid transparent;
-                border-bottom: 1px solid rgba(128, 128, 128, 0.3);
-                padding: 3px 12px;
-                margin-right: 2px;
-                border-top-left-radius: 6px;
-                border-top-right-radius: 6px;
-            }
-            QTabBar::tab:selected {
-                background: palette(window);
-                border: 1px solid rgba(128, 128, 128, 0.3);
-                border-bottom-color: palette(window);
-            }
-            QTabBar::tab:hover:!selected {
-                background: rgba(128, 128, 128, 0.1);
-            }
-        """)
         self.tab_widget.setTabsClosable(True)
         self.tab_widget.setMovable(True)
         self.tab_widget.tabBar().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
@@ -988,6 +961,7 @@ class FilePanel(QWidget):
         self._quick_view_container = None
         
         self.status_label = QLabel(self)
+        self.status_label.setObjectName("StatusLabel")
         self.status_label.setStyleSheet("QLabel { border-top: 1px solid #CCC; padding: 2px 5px; }")
         self.quick_status_label = QLabel(self)
         self.quick_status_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
@@ -1007,6 +981,7 @@ class FilePanel(QWidget):
         self.status_notify_label.hide()
 
         self.status_container = QWidget(self)
+        self.status_container.setObjectName("StatusContainer")
         status_layout = QHBoxLayout(self.status_container)
         status_layout.setContentsMargins(0, 0, 0, 0)
         status_layout.setSpacing(0)
@@ -1123,6 +1098,7 @@ class FilePanel(QWidget):
         self.drive_layout.addWidget(self.bg_ops_container)
 
         self.drive_container = QWidget(self)
+        self.drive_container.setObjectName("DriveContainer")
         self.drive_container.setLayout(self.drive_layout)
         
         # Initialize drives list

@@ -151,27 +151,23 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
     width: 0;
 }
 
-/* Tree Sidebar */
-#TreeSidebar {
-    background-color: #F6F6F6;
-    border-right: 1px solid #D8D8D8;
+/* Panel Horizontal Dividers & Containers */
+#DriveContainer {
+    border-bottom: 1px solid #D0D0D4;
+    padding-bottom: 3px;
+    margin-bottom: 1px;
 }
-QTreeView#DirTree {
-    background-color: #F6F6F6;
-    border: none;
-    font-size: 12px;
+MacBreadcrumbBar {
+    background-color: #F8F8FA;
+    border: 1px solid #D0D0D4;
+    border-radius: 5px;
+    min-height: 26px;
+    max-height: 28px;
+    padding: 0px 4px;
 }
-QTreeView#DirTree::item {
-    height: 22px;
-    padding-left: 4px;
-    border-radius: 4px;
-}
-QTreeView#DirTree::item:hover {
-    background-color: rgba(0, 122, 255, 0.12);
-}
-QTreeView#DirTree::item:selected {
-    background-color: #007AFF;
-    color: #FFFFFF;
+#StatusContainer {
+    border-top: 1px solid #D0D0D4;
+    padding-top: 2px;
 }
 """
 

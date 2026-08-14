@@ -155,9 +155,9 @@ class MacBreadcrumbBar(QWidget):
 
         self.setStyleSheet("""
             MacBreadcrumbBar {
-                background: rgba(128, 128, 128, 0.08);
-                border: 1px solid rgba(128, 128, 128, 0.2);
-                border-radius: 6px;
+                background: #F8F8FA;
+                border: 1px solid #D0D0D4;
+                border-radius: 5px;
                 min-height: 26px;
                 max-height: 28px;
             }

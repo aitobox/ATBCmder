@@ -108,134 +108,49 @@ def _has_subdirectories(path: str) -> bool:
     return False
 
 
-class FolderItemWidget(QWidget):
-    """Custom row widget in folder dropdown showing system icon, folder name, and cascading chevron."""
-    path_selected = Signal(str)
-    expand_requested = Signal(str, object)  # (target_path, widget)
-
-    def __init__(self, full_path: str, name: str, icon: QIcon, has_children: bool, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.full_path = full_path
-        self.has_children = has_children
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-
-        layout = QHBoxLayout(self)
-        layout.setContentsMargins(4, 1, 4, 1)
-        layout.setSpacing(6)
-
-        # Folder Icon
-        self.icon_label = QLabel(self)
-        self.icon_label.setPixmap(icon.pixmap(16, 16))
-        layout.addWidget(self.icon_label)
-
-        # Folder Name
-        self.name_label = QLabel(name, self)
-        self.name_label.setStyleSheet("color: #1A1A1A; font-size: 13px;")
-        layout.addWidget(self.name_label, 1)
-
-        # Cascading Chevron Button if this directory contains further subdirectories
-        if self.has_children:
-            self.chevron_btn = QToolButton(self)
-            self.chevron_btn.setText("›")
-            self.chevron_btn.setAutoRaise(True)
-            self.chevron_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-            self.chevron_btn.setFixedSize(16, 20)
-            self.chevron_btn.setStyleSheet("""
-                QToolButton {
-                    border: none;
-                    background: transparent;
-                    color: #777777;
-                    font-size: 13px;
-                    font-weight: bold;
-                    border-radius: 3px;
-                }
-                QToolButton:hover {
-                    background: rgba(0, 0, 0, 0.12);
-                    color: #007AFF;
-                }
-                QToolButton:pressed {
-                    background: rgba(0, 0, 0, 0.2);
-                }
-            """)
-            self.chevron_btn.clicked.connect(lambda: self.expand_requested.emit(self.full_path, self))
-            layout.addWidget(self.chevron_btn)
-
-    def mousePressEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton:
-            self.path_selected.emit(self.full_path)
-            event.accept()
-            return
-        super().mousePressEvent(event)
-
-
 class BreadcrumbFolderMenu(QMenu):
-    """Single-column scrollable popup menu for subdirectories with system folder icons and cascading drill-down."""
+    """Hierarchical popup menu for subdirectories with system folder icons and cascading drill-down."""
     path_selected = Signal(str)
 
     def __init__(self, full_path: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.full_path = full_path
         self._icon_provider = QFileIconProvider()
-        self._active_child_menu: BreadcrumbFolderMenu | None = None
-        
+
         self.setStyleSheet("""
             QMenu {
                 background-color: #FFFFFF;
                 border: 1px solid #D0D0D4;
                 border-radius: 8px;
-                padding: 4px;
+                padding: 4px 0px;
+                font-size: 13px;
+                color: #1A1A1A;
             }
-        """)
-        
-        self._list_widget = QListWidget(self)
-        self._list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self._list_widget.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-        self._list_widget.setStyleSheet("""
-            QListWidget {
-                border: none;
-                background-color: transparent;
-                outline: 0;
-            }
-            QListWidget::item {
+            QMenu::item {
+                height: 22px;
+                padding: 3px 20px 3px 24px;
                 border-radius: 4px;
-                padding: 0px;
+                margin: 1px 4px;
             }
-            QListWidget::item:hover {
-                background-color: #F0F0F2;
+            QMenu::item:selected {
+                background-color: #007AFF;
+                color: #FFFFFF;
             }
-            QScrollBar:vertical {
-                width: 6px;
-                background: transparent;
-                margin: 0;
+            QMenu::separator {
+                height: 1px;
+                background-color: #E5E5EA;
+                margin: 4px 8px;
             }
-            QScrollBar::handle:vertical {
-                background: rgba(0, 0, 0, 0.25);
-                border-radius: 3px;
-                min-height: 24px;
-            }
-            QScrollBar::handle:vertical:hover {
-                background: rgba(0, 0, 0, 0.4);
-            }
-            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
-                height: 0;
+            QMenu::disabled {
+                color: #8E8E93;
             }
         """)
-        
-        action = QWidgetAction(self)
-        action.setDefaultWidget(self._list_widget)
-        self.addAction(action)
         self.aboutToShow.connect(self._populate)
-
-    def hideEvent(self, event) -> None:
-        if self._active_child_menu:
-            self._active_child_menu.close()
-            self._active_child_menu = None
-        super().hideEvent(event)
 
     def _populate(self) -> None:
         from atbcmder.core.i18n import tr
 
-        self._list_widget.clear()
+        self.clear()
         subdirs: list[str] = []
         try:
             if os.path.exists(self.full_path) and os.path.isdir(self.full_path):
@@ -251,50 +166,66 @@ class BreadcrumbFolderMenu(QMenu):
         except (PermissionError, OSError):
             subdirs = []
 
-        if subdirs:
-            max_text_len = 0
-            for name in subdirs:
-                target_path = os.path.join(self.full_path, name)
-                has_children = _has_subdirectories(target_path)
-                icon = self._icon_provider.icon(QFileInfo(target_path))
-                
-                widget = FolderItemWidget(target_path, name, icon, has_children, self._list_widget)
-                widget.path_selected.connect(self._on_item_path_selected)
-                widget.expand_requested.connect(self._on_expand_child)
+        if not subdirs:
+            item = self.addAction(tr("(No subfolders)"))
+            item.setEnabled(False)
+            return
 
-                item = QListWidgetItem()
-                item.setSizeHint(QSize(200, 26))
-                self._list_widget.addItem(item)
-                self._list_widget.setItemWidget(item, widget)
-                if len(name) > max_text_len:
-                    max_text_len = len(name)
-            
-            calc_w = max(220, min(max_text_len * 9 + 70, 440))
-            calc_h = min(len(subdirs) * 26 + 8, 380)
-            self._list_widget.setFixedSize(calc_w, calc_h)
-            for i in range(self._list_widget.count()):
-                self._list_widget.item(i).setSizeHint(QSize(calc_w - 8, 26))
-        else:
-            item = QListWidgetItem(tr("(No subfolders)"))
-            item.setFlags(Qt.ItemFlag.NoItemFlags)
-            self._list_widget.addItem(item)
-            self._list_widget.setFixedSize(160, 32)
+        for name in subdirs:
+            target_path = os.path.join(self.full_path, name)
+            icon = self._icon_provider.icon(QFileInfo(target_path))
+            if _has_subdirectories(target_path):
+                sub_menu = QMenu(f" {name}", self)
+                sub_menu.setIcon(icon)
+                sub_menu.setStyleSheet(self.styleSheet())
+                sub_menu.aboutToShow.connect(lambda sm=sub_menu, p=target_path, n=name: self._populate_sub(sm, p, n))
+                self.addMenu(sub_menu)
+            else:
+                action = self.addAction(icon, f" {name}")
+                action.triggered.connect(lambda checked=False, p=target_path: self.path_selected.emit(p))
 
-    def _on_item_path_selected(self, path: str) -> None:
-        self.path_selected.emit(path)
-        self.close()
+    def _populate_sub(self, sub_menu: QMenu, dir_path: str, dir_name: str) -> None:
+        from atbcmder.core.i18n import tr
 
-    def _on_expand_child(self, child_path: str, widget: QWidget) -> None:
-        if self._active_child_menu:
-            self._active_child_menu.close()
-            self._active_child_menu = None
+        sub_menu.clear()
+        dir_icon = self._icon_provider.icon(QFileInfo(dir_path))
+        # First action allows jumping directly into this folder
+        jump_act = sub_menu.addAction(dir_icon, f"👉  {tr('Jump to')} \"{dir_name}\"")
+        jump_act.triggered.connect(lambda checked=False, p=dir_path: self.path_selected.emit(p))
+        sub_menu.addSeparator()
 
-        child_menu = BreadcrumbFolderMenu(child_path, self)
-        child_menu.path_selected.connect(self._on_item_path_selected)
-        self._active_child_menu = child_menu
-        
-        global_pos = widget.mapToGlobal(QPoint(widget.width() + 4, 0))
-        child_menu.popup(global_pos)
+        subdirs: list[str] = []
+        try:
+            if os.path.exists(dir_path) and os.path.isdir(dir_path):
+                with os.scandir(dir_path) as it:
+                    for entry in it:
+                        try:
+                            if entry.is_dir(follow_symlinks=True):
+                                if not entry.name.startswith("."):
+                                    subdirs.append(entry.name)
+                        except (PermissionError, OSError):
+                            continue
+            subdirs.sort(key=lambda s: s.lower())
+        except (PermissionError, OSError):
+            subdirs = []
+
+        if not subdirs:
+            item = sub_menu.addAction(tr("(No subfolders)"))
+            item.setEnabled(False)
+            return
+
+        for name in subdirs:
+            target_path = os.path.join(dir_path, name)
+            icon = self._icon_provider.icon(QFileInfo(target_path))
+            if _has_subdirectories(target_path):
+                next_menu = QMenu(f" {name}", sub_menu)
+                next_menu.setIcon(icon)
+                next_menu.setStyleSheet(self.styleSheet())
+                next_menu.aboutToShow.connect(lambda sm=next_menu, p=target_path, n=name: self._populate_sub(sm, p, n))
+                sub_menu.addMenu(next_menu)
+            else:
+                action = sub_menu.addAction(icon, f" {name}")
+                action.triggered.connect(lambda checked=False, p=target_path: self.path_selected.emit(p))
 
 
 class ChevronButton(QToolButton):

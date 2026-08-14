@@ -60,20 +60,20 @@ def test_mac_breadcrumb_bar_chevron_menu(qtbot, tmp_path):
     chevron_buttons = bar.findChildren(ChevronButton)
     assert len(chevron_buttons) >= 2
 
-    # Verify menu population with system icons and single-column list widget
+    # Verify menu population with system icons and cascading submenus
     cb = chevron_buttons[0]
     menu = cb.menu()
     assert isinstance(menu, BreadcrumbFolderMenu)
     menu._populate()
-    assert menu._list_widget.count() >= 1
-    item = menu._list_widget.item(0)
-    widget = menu._list_widget.itemWidget(item)
-    assert widget is not None
-    assert not widget.icon_label.pixmap().isNull()
+    assert len(menu.actions()) >= 1
+    action = menu.actions()[0]
+    assert not action.icon().isNull()
 
-    # Simulate clicking item
-    from PySide6.QtGui import QMouseEvent
-    from PySide6.QtCore import QPointF
-    ev = QMouseEvent(QMouseEvent.Type.MouseButtonPress, QPointF(5, 5), QPointF(5, 5), Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
-    widget.mousePressEvent(ev)
+    # Trigger action to verify path_selected signal
+    if action.menu():
+        action.menu().aboutToShow.emit()
+        jump_act = action.menu().actions()[0]
+        jump_act.trigger()
+    else:
+        action.trigger()
     assert len(selected_paths) == 1

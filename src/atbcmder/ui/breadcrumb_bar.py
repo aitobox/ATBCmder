@@ -10,7 +10,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QKeyEvent, QMouseEvent
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
-    QToolButton, QLabel, QFrame, QSizePolicy
+    QToolButton, QLabel, QFrame, QSizePolicy, QMenu
 )
 
 
@@ -93,6 +93,7 @@ class SegmentButton(QToolButton):
 
 class ChevronButton(QToolButton):
     """Interactive chevron button that pops up directory children menu."""
+    path_selected = Signal(str)
 
     def __init__(self, full_path: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -101,25 +102,85 @@ class ChevronButton(QToolButton):
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self.setFixedSize(16, 22)
         self.setStyleSheet("""
-            QToolButton {{
+            QToolButton {
                 border: none;
                 background: transparent;
                 color: rgba(100, 100, 100, 0.7);
                 font-size: 13px;
                 font-weight: bold;
-                padding: 1px 4px;
+                padding: 0px;
                 margin: 0px 1px;
                 border-radius: 3px;
-            }}
-            QToolButton:hover {{
+            }
+            QToolButton:hover {
                 background: rgba(0, 0, 0, 0.1);
                 color: #007AFF;
-            }}
-            QToolButton:pressed {{
+            }
+            QToolButton:pressed {
                 background: rgba(0, 0, 0, 0.2);
-            }}
+            }
+            QToolButton::menu-indicator {
+                image: none;
+                width: 0px;
+            }
         """)
+
+        self._menu = QMenu(self)
+        self._menu.setStyleSheet("""
+            QMenu {
+                background-color: #FFFFFF;
+                border: 1px solid #D0D0D0;
+                border-radius: 6px;
+                padding: 4px 0px;
+                font-size: 13px;
+                color: #1A1A1A;
+            }
+            QMenu::item {
+                padding: 3px 18px 3px 20px;
+                border-radius: 4px;
+                margin: 1px 4px;
+            }
+            QMenu::item:selected {
+                background-color: #007AFF;
+                color: #FFFFFF;
+            }
+            QMenu::item:disabled {
+                color: #A0A0A0;
+            }
+        """)
+        self._menu.aboutToShow.connect(self._populate_menu)
+        self.setMenu(self._menu)
+
+    def _populate_menu(self) -> None:
+        from atbcmder.core.i18n import tr
+
+        self._menu.clear()
+        subdirs: list[str] = []
+        try:
+            if os.path.exists(self.full_path) and os.path.isdir(self.full_path):
+                with os.scandir(self.full_path) as it:
+                    for entry in it:
+                        try:
+                            if entry.is_dir(follow_symlinks=True):
+                                if not entry.name.startswith("."):
+                                    subdirs.append(entry.name)
+                        except (PermissionError, OSError):
+                            continue
+            subdirs.sort(key=lambda s: s.lower())
+        except (PermissionError, OSError):
+            subdirs = []
+
+        if subdirs:
+            for name in subdirs:
+                action = self._menu.addAction(f"📁  {name}")
+                target_path = os.path.join(self.full_path, name)
+                action.triggered.connect(lambda checked=False, p=target_path: self.path_selected.emit(p))
+        else:
+            action = self._menu.addAction(tr("(No subfolders)"))
+            action.setEnabled(False)
 
 
 class BreadcrumbContainerWidget(QWidget):
@@ -218,64 +279,10 @@ class MacBreadcrumbBar(QWidget):
             self._segment_layout.addWidget(btn)
 
             chevron_btn = ChevronButton(full_path, self._container)
-            chevron_btn.clicked.connect(lambda checked=False, p=full_path, b=chevron_btn: self._show_subdirectories_menu(p, b))
+            chevron_btn.path_selected.connect(self.path_selected)
             self._segment_layout.addWidget(chevron_btn)
 
         self._segment_layout.addStretch()
-
-    def _show_subdirectories_menu(self, parent_path: str, button: QWidget) -> None:
-        from PySide6.QtWidgets import QMenu
-        from atbcmder.core.i18n import tr
-
-        menu = QMenu(self)
-        menu.setStyleSheet("""
-            QMenu {
-                background-color: #FFFFFF;
-                border: 1px solid #D0D0D0;
-                border-radius: 6px;
-                padding: 4px 0px;
-                font-size: 13px;
-                color: #1A1A1A;
-            }
-            QMenu::item {
-                padding: 3px 18px 3px 20px;
-                border-radius: 4px;
-                margin: 1px 4px;
-            }
-            QMenu::item:selected {
-                background-color: #007AFF;
-                color: #FFFFFF;
-            }
-            QMenu::item:disabled {
-                color: #A0A0A0;
-            }
-        """)
-
-        subdirs: list[str] = []
-        try:
-            if os.path.exists(parent_path) and os.path.isdir(parent_path):
-                with os.scandir(parent_path) as it:
-                    for entry in it:
-                        try:
-                            if entry.is_dir(follow_symlinks=True):
-                                if not entry.name.startswith("."):
-                                    subdirs.append(entry.name)
-                        except (PermissionError, OSError):
-                            continue
-            subdirs.sort(key=lambda s: s.lower())
-        except (PermissionError, OSError):
-            subdirs = []
-
-        if subdirs:
-            for name in subdirs:
-                action = menu.addAction(f"📁  {name}")
-                target_path = os.path.join(parent_path, name)
-                action.triggered.connect(lambda checked=False, p=target_path: self.path_selected.emit(p))
-        else:
-            action = menu.addAction(tr("(No subfolders)"))
-            action.setEnabled(False)
-
-        menu.exec(button.mapToGlobal(QPoint(0, button.height() + 2)))
 
     def enable_edit_mode(self) -> None:
         self._line_edit.setText(self._current_path)

@@ -30,6 +30,7 @@ from .delegates import RenameDelegate, MacFileItemDelegate
 from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
+from .macos_tabbar import MacNativeTabBar
 from ..locale.tooltips_text import TooltipsFilePanel
 from ..core.theme_manager import ThemeManager
 
@@ -1617,6 +1618,8 @@ class FilePanel(QWidget):
             self.drive_info_label.hide()
             if hasattr(self, "storage_meter") and self.storage_meter:
                 self.storage_meter.show()
+            if not isinstance(self.tab_widget.tabBar(), MacNativeTabBar):
+                self.tab_widget.setTabBar(MacNativeTabBar(self.tab_widget))
             for tab in self.tabs:
                 tab.table_view.setItemDelegate(MacFileItemDelegate(tab.table_view))
         else:
@@ -1625,6 +1628,9 @@ class FilePanel(QWidget):
             if hasattr(self, "storage_meter") and self.storage_meter:
                 self.storage_meter.hide()
             self.drive_info_label.show()
+            if isinstance(self.tab_widget.tabBar(), MacNativeTabBar):
+                from PySide6.QtWidgets import QTabBar
+                self.tab_widget.setTabBar(QTabBar(self.tab_widget))
             for tab in self.tabs:
                 tab.table_view.setItemDelegate(RenameDelegate(tab.table_view))
 

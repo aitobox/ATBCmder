@@ -51,3 +51,16 @@ def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
     
     # Should fallback to classic
     assert qapp.styleSheet() == "QTabWidget::tab-bar { alignment: left; }"
+
+
+def test_theme_manager_stylish(qapp: QApplication) -> None:
+    manager = ThemeManager.instance()
+    signal_received = []
+    manager.theme_changed.connect(lambda t: signal_received.append(t))
+    
+    manager.apply("stylish")
+    
+    assert manager.get_theme() == "stylish"
+    assert "QMenu {" in qapp.styleSheet()
+    assert "QLineEdit {" in qapp.styleSheet()
+    assert signal_received == ["stylish"]

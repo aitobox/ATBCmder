@@ -9,10 +9,10 @@ def test_general_page_theme_options(qtbot):
     
     # Check combo box items
     items = [page.theme_combo.itemData(i) for i in range(page.theme_combo.count())]
-    assert items == ["classic", "light", "dark"]
+    assert items == ["classic", "light", "dark", "stylish"]
     
     # Test theme change updates config via save_settings
-    page.theme_combo.setCurrentIndex(1) # Light
+    page.theme_combo.setCurrentIndex(3) # stylish
     page.save_settings()
     
-    assert page._cfg.get("ui", "theme") == "light"
+    assert page._cfg.get("ui", "theme") == "stylish"

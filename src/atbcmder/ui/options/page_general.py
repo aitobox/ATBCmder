@@ -56,6 +56,7 @@ class GeneralPage(QWidget):
         self.theme_combo.addItem("Classic", "classic")
         self.theme_combo.addItem("Light", "light")
         self.theme_combo.addItem("Dark", "dark")
+        self.theme_combo.addItem("macOS Native (Stylish)", "stylish")
         self.theme_combo.currentIndexChanged.connect(self._on_theme_changed)
 
         self.font_spin = QSpinBox(self._ui_box)
@@ -94,6 +95,7 @@ class GeneralPage(QWidget):
         self.theme_combo.setItemText(0, tr("Classic"))
         self.theme_combo.setItemText(1, tr("Light"))
         self.theme_combo.setItemText(2, tr("Dark"))
+        self.theme_combo.setItemText(3, tr("macOS Native (Stylish)"))
 
     def load_settings(self) -> None:
         self.show_hidden_cb.setChecked(self._cfg.get("view", "show_hidden", default=False))

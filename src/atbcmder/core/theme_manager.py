@@ -32,7 +32,7 @@ QTabBar::tab {
     min-width: 80px;
     max-width: 220px;
     height: 24px;
-    padding: 2px 18px 2px 10px;
+    padding: 2px 30px 2px 12px;
     margin-right: 2px;
     font-size: 12px;
 }
@@ -180,7 +180,7 @@ QTabWidget::pane {
     top: -1px;
 }
 QTabBar::tab {
-    padding: 2px 18px 2px 10px;
+    padding: 2px 30px 2px 12px;
 }
 #DriveContainer {
     border-bottom: 1px solid #D0D0D4;
@@ -201,7 +201,7 @@ QTabWidget::pane {
     top: -1px;
 }
 QTabBar::tab {
-    padding: 2px 18px 2px 10px;
+    padding: 2px 30px 2px 12px;
 }
 #DriveContainer {
     border-bottom: 1px solid #3A3A3C;
@@ -222,7 +222,7 @@ QTabWidget::pane {
     top: -1px;
 }
 QTabBar::tab {
-    padding: 2px 18px 2px 10px;
+    padding: 2px 30px 2px 12px;
 }
 #DriveContainer {
     border-bottom: 1px solid #D0D0D4;

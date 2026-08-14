@@ -123,7 +123,6 @@ class MacFileItemDelegate(RenameDelegate):
 
         if is_highlighted:
             painter.save()
-            painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
 
             is_focused = False
             if option.widget:
@@ -133,27 +132,41 @@ class MacFileItemDelegate(RenameDelegate):
 
             if is_focused:
                 if is_marked:
-                    bg_color = QColor("#005FB8")
+                    bg_color = QColor("#D0E4FA")
+                    border_color = QColor("#85B8F5")
                 else:
-                    bg_color = QColor("#007AFF")
-                text_color = QColor("#FFFFFF")
+                    bg_color = QColor("#DCEBFC")      # Soft light-blue (as in Figure 2)
+                    border_color = QColor("#B5D6FD")  # Subtle light-blue border
+                text_color = QColor("#000000")
             else:
                 if is_marked:
-                    bg_color = QColor("#D1D1D6")
+                    bg_color = QColor("#E2E2E6")
+                    border_color = QColor("#C8C8CC")
                 else:
-                    bg_color = QColor("#E5E5EA")
+                    bg_color = QColor("#EAEAEA")      # Inactive panel soft gray
+                    border_color = QColor("#D5D5D5")
                 text_color = QColor("#1A1A1A")
 
-            inset_rect = QRect(
-                option.rect.x() + self.INSET_MARGIN_X,
-                option.rect.y() + 1,
-                max(0, option.rect.width() - (2 * self.INSET_MARGIN_X)),
-                max(0, option.rect.height() - 2)
-            )
+            rect = option.rect
+            cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
 
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(bg_color)
-            painter.drawRoundedRect(inset_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
+            # Continuous fill across all cells without gaps
+            painter.fillRect(cell_rect, bg_color)
+
+            # Top and bottom continuous border
+            painter.setPen(border_color)
+            painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.right(), cell_rect.top())
+            painter.drawLine(cell_rect.left(), cell_rect.bottom(), cell_rect.right(), cell_rect.bottom())
+
+            # Left border on first column
+            if index.column() == 0:
+                painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.left(), cell_rect.bottom())
+
+            # Right border on last visible column
+            total_cols = model.columnCount() if model else 1
+            if index.column() == total_cols - 1:
+                painter.drawLine(cell_rect.right(), cell_rect.top(), cell_rect.right(), cell_rect.bottom())
+
             painter.restore()
 
             opt.state &= ~QStyle.StateFlag.State_Selected
@@ -161,25 +174,29 @@ class MacFileItemDelegate(RenameDelegate):
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.HighlightedText, text_color)
-            # Clear background so base paint does not overwrite rounded rect
+            # Clear background brush so base paint does not overwrite custom background
             opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
 
             super().paint(painter, opt, index)
         elif is_marked:
             painter.save()
-            painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
             bg_color = QColor("#FFF4E5")
-            text_color = QColor("#D35400")
+            border_color = QColor("#FFD8A8")
+            text_color = QColor("#B25E00")
 
-            inset_rect = QRect(
-                option.rect.x() + self.INSET_MARGIN_X,
-                option.rect.y() + 1,
-                max(0, option.rect.width() - (2 * self.INSET_MARGIN_X)),
-                max(0, option.rect.height() - 2)
-            )
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(bg_color)
-            painter.drawRoundedRect(inset_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
+            rect = option.rect
+            cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
+            painter.fillRect(cell_rect, bg_color)
+            painter.setPen(border_color)
+            painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.right(), cell_rect.top())
+            painter.drawLine(cell_rect.left(), cell_rect.bottom(), cell_rect.right(), cell_rect.bottom())
+
+            if index.column() == 0:
+                painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.left(), cell_rect.bottom())
+            total_cols = model.columnCount() if model else 1
+            if index.column() == total_cols - 1:
+                painter.drawLine(cell_rect.right(), cell_rect.top(), cell_rect.right(), cell_rect.bottom())
+
             painter.restore()
 
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)

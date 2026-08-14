@@ -1,7 +1,13 @@
-CurrentVersion: 1.4.2
+CurrentVersion: 1.4.3
 
 Release Note:
 ===========
+
+## 1.4.3 (2026-08-14)
+
+- New macOS Native UI (Aqua Blue Theme): introduced as the new default theme, featuring interactive breadcrumb navigation (with cascading subfolder drilldown), Mac-style storage meter (fixed TB overflow), and rounded capsule selection highlight
+- Deep UI Polish: refined tab close button layout, fixed command prompt overlapping, and unified toolbar backgrounds, dividers, and panel borders across all themes
+- i18n & App Upgrade: completed full project i18n coverage audit; added AList/OpenList share API support in the automatic update module
 
 ## 1.4.2 (2026-08-13)
 

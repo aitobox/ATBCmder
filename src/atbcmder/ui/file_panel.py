@@ -28,6 +28,7 @@ from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
 from .delegates import RenameDelegate, MacFileItemDelegate
 from .quick_search_overlay import QuickSearchOverlay
+from .breadcrumb_bar import MacBreadcrumbBar
 from ..locale.tooltips_text import TooltipsFilePanel
 from ..core.theme_manager import ThemeManager
 
@@ -943,6 +944,9 @@ class FilePanel(QWidget):
         self.path_edit = QLineEdit(self)
         self.path_edit.setStyleSheet("QLineEdit { border: 1px solid #CCC; padding: 2px; }")
         
+        self.breadcrumb_bar = MacBreadcrumbBar(initial_path, self)
+        self.breadcrumb_bar.path_selected.connect(self._on_breadcrumb_path_selected)
+        
         self.tab_widget = QTabWidget(self)
         self.tab_widget.setStyleSheet("""
             QTabWidget::tab-bar { 
@@ -1124,6 +1128,7 @@ class FilePanel(QWidget):
         layout.setSpacing(2)
         layout.addWidget(self.drive_container)
         layout.addWidget(self.path_edit)
+        layout.addWidget(self.breadcrumb_bar)
         layout.addWidget(self.main_stack)
         layout.addWidget(self.quick_search_overlay)
         layout.addWidget(self.status_container)
@@ -1132,6 +1137,8 @@ class FilePanel(QWidget):
         self.tab_widget.tabCloseRequested.connect(self.close_tab)
         self.tab_widget.currentChanged.connect(self._on_tab_changed)
         self.path_edit.returnPressed.connect(self._on_path_edit_return_pressed)
+        ThemeManager.instance().theme_changed.connect(self._update_theme_style)
+        self._update_theme_style()
         
         # Enable drag and drop on panel container
         self.setAcceptDrops(True)
@@ -1557,6 +1564,7 @@ class FilePanel(QWidget):
         tab = self.current_tab()
         if tab:
             self.path_edit.setText(tab.model.current_path)
+            self.breadcrumb_bar.set_path(tab.model.current_path)
             self.path_changed.emit(tab.model.current_path)
             self._update_drive_info(tab.model.current_path)
             tab.model._emit_selection_changed()
@@ -1574,6 +1582,7 @@ class FilePanel(QWidget):
             self.tab_widget.setTabToolTip(idx, path)
             if sender == self.current_tab():
                 self.path_edit.setText(path)
+                self.breadcrumb_bar.set_path(path)
                 self.path_changed.emit(path)
                 self._update_drive_info(path)
 
@@ -1584,6 +1593,22 @@ class FilePanel(QWidget):
             view = self.current_view()
             if view:
                 view.setFocus()
+
+    def _on_breadcrumb_path_selected(self, path: str) -> None:
+        if path and self.current_model():
+            self.current_model().navigate_to(path)
+            view = self.current_view()
+            if view:
+                view.setFocus()
+
+    def _update_theme_style(self, theme: str | None = None) -> None:
+        current_theme = theme or ThemeManager.instance().get_theme()
+        if current_theme == "stylish":
+            self.path_edit.hide()
+            self.breadcrumb_bar.show()
+        else:
+            self.breadcrumb_bar.hide()
+            self.path_edit.show()
 
     def _on_entry_activated(self, entry: FileEntry) -> None:
         self.activated_file.emit(entry.path)

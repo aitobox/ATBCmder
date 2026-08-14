@@ -1,0 +1,216 @@
+"""
+MacBreadcrumbBar: Interactive Finder-style breadcrumb path bar for macOS Theme.
+Subclasses QWidget, renders path segments separated by chevrons, supports segment clicks
+and toggling to text editing mode.
+"""
+from __future__ import annotations
+
+import os
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QKeyEvent, QMouseEvent
+from PySide6.QtWidgets import (
+    QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
+    QToolButton, QLabel, QFrame, QSizePolicy
+)
+
+
+def _parse_path_segments(path: str) -> list[tuple[str, str]]:
+    """
+    Parse a directory path into (full_subpath, display_name) segments.
+    For example: '/Users/test/Documents' -> [('/', '/'), ('/Users', 'Users'), ('/Users/test', 'test'), ('/Users/test/Documents', 'Documents')]
+    """
+    if not path:
+        return [("/", "/")]
+    
+    clean_path = os.path.normpath(path)
+    if clean_path == "/":
+        return [("/", "/")]
+    
+    if clean_path.startswith("vfs://"):
+        return [(clean_path, clean_path)]
+
+    curr = clean_path
+    subpaths = []
+    while curr and curr != "/":
+        name = os.path.basename(curr) or curr
+        subpaths.append((curr, name))
+        parent = os.path.dirname(curr)
+        if parent == curr:
+            break
+        curr = parent
+
+    subpaths.append(("/", "/"))
+    subpaths.reverse()
+    return subpaths
+
+
+class BreadcrumbLineEdit(QLineEdit):
+    """Line edit for direct path input inside MacBreadcrumbBar."""
+    editing_cancelled = Signal()
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() == Qt.Key.Key_Escape:
+            self.editing_cancelled.emit()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+    def focusOutEvent(self, event) -> None:
+        super().focusOutEvent(event)
+        self.editing_cancelled.emit()
+
+
+class SegmentButton(QToolButton):
+    """Button representing a single segment in the path bar."""
+    def __init__(self, text: str, full_path: str, is_last: bool, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.full_path = full_path
+        self.setText(text)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        
+        weight = "600" if is_last else "normal"
+        self.setStyleSheet(f"""
+            QToolButton {{
+                border: none;
+                background: transparent;
+                padding: 2px 6px;
+                border-radius: 4px;
+                font-size: 12px;
+                font-weight: {weight};
+                color: palette(text);
+            }}
+            QToolButton:hover {{
+                background: rgba(128, 128, 128, 0.18);
+            }}
+            QToolButton:pressed {{
+                background: rgba(128, 128, 128, 0.28);
+            }}
+        """)
+
+
+class BreadcrumbContainerWidget(QWidget):
+    """Container widget that traps mouse clicks on empty background to trigger edit mode."""
+    clicked_empty_area = Signal()
+    double_clicked = Signal()
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            # Check if click was on container background (not child button)
+            child = self.childAt(event.position().toPoint())
+            if child is None or child is self:
+                self.clicked_empty_area.emit()
+        super().mousePressEvent(event)
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.double_clicked.emit()
+        super().mouseDoubleClickEvent(event)
+
+
+class MacBreadcrumbBar(QWidget):
+    """
+    Finder-style interactive breadcrumb path bar for macOS design theme.
+    Emits `path_selected` when a segment is clicked or a new path is entered in edit mode.
+    """
+    path_selected = Signal(str)
+
+    def __init__(self, initial_path: str = "/", parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._current_path = initial_path
+        self._segments: list[tuple[str, str]] = []
+
+        # Outer layout
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(4, 2, 4, 2)
+        layout.setSpacing(0)
+
+        self._stack = QStackedWidget(self)
+        layout.addWidget(self._stack)
+
+        # 1. Segment view container
+        self._container = BreadcrumbContainerWidget(self)
+        self._segment_layout = QHBoxLayout(self._container)
+        self._segment_layout.setContentsMargins(2, 0, 2, 0)
+        self._segment_layout.setSpacing(2)
+        self._container.clicked_empty_area.connect(self.enable_edit_mode)
+        self._container.double_clicked.connect(self.enable_edit_mode)
+
+        # 2. Line edit for text mode
+        self._line_edit = BreadcrumbLineEdit(self)
+        self._line_edit.setStyleSheet("""
+            QLineEdit {
+                border: 1px solid #3498DB;
+                border-radius: 4px;
+                padding: 2px 6px;
+                font-size: 12px;
+                background: palette(base);
+            }
+        """)
+        self._line_edit.returnPressed.connect(self._on_line_edit_return)
+        self._line_edit.editing_cancelled.connect(self.disable_edit_mode)
+
+        self._stack.addWidget(self._container)
+        self._stack.addWidget(self._line_edit)
+
+        self.setStyleSheet("""
+            MacBreadcrumbBar {
+                background: rgba(128, 128, 128, 0.08);
+                border: 1px solid rgba(128, 128, 128, 0.2);
+                border-radius: 6px;
+                min-height: 26px;
+                max-height: 28px;
+            }
+        """)
+
+        self.set_path(initial_path)
+
+    @property
+    def current_path(self) -> str:
+        return self._current_path
+
+    def segment_count(self) -> int:
+        return len(self._segments)
+
+    def set_path(self, path: str) -> None:
+        self._current_path = path or "/"
+        self._segments = _parse_path_segments(self._current_path)
+        self._rebuild_segments()
+        if self._stack.currentWidget() == self._line_edit:
+            self.disable_edit_mode()
+
+    def _rebuild_segments(self) -> None:
+        # Clear existing items in segment layout
+        while self._segment_layout.count() > 0:
+            item = self._segment_layout.takeAt(0)
+            if item.widget():
+                item.widget().deleteLater()
+
+        total = len(self._segments)
+        for idx, (full_path, name) in enumerate(self._segments):
+            is_last = (idx == total - 1)
+            btn = SegmentButton(name, full_path, is_last, self._container)
+            btn.clicked.connect(lambda checked=False, p=full_path: self.path_selected.emit(p))
+            self._segment_layout.addWidget(btn)
+
+            if not is_last:
+                chevron = QLabel("›", self._container)
+                chevron.setStyleSheet("color: rgba(128, 128, 128, 0.6); font-size: 13px; font-weight: bold; margin: 0 1px;")
+                self._segment_layout.addWidget(chevron)
+
+        self._segment_layout.addStretch()
+
+    def enable_edit_mode(self) -> None:
+        self._line_edit.setText(self._current_path)
+        self._stack.setCurrentWidget(self._line_edit)
+        self._line_edit.selectAll()
+        self._line_edit.setFocus()
+
+    def disable_edit_mode(self) -> None:
+        self._stack.setCurrentWidget(self._container)
+
+    def _on_line_edit_return(self) -> None:
+        new_path = self._line_edit.text().strip()
+        self.disable_edit_mode()
+        if new_path:
+            self.path_selected.emit(new_path)

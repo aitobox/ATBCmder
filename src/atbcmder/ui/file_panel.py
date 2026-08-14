@@ -26,7 +26,7 @@ from ..core.i18n import tr
 from ..core.quick_search import QuickSearchOptions, item_type_matches, matches_name
 from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
-from .delegates import RenameDelegate, MacFileItemDelegate
+from .delegates import RenameDelegate, MacFileItemDelegate, MacComboBoxDelegate
 from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
@@ -1030,6 +1030,7 @@ class FilePanel(QWidget):
         
         self.drive_combo = QComboBox(self)
         self.drive_combo.setMaximumWidth(120)
+        self.drive_combo.setItemDelegate(MacComboBoxDelegate(self.drive_combo))
         self.drive_combo.currentIndexChanged.connect(self._on_drive_combo_changed)
         self.drive_layout.addWidget(self.drive_combo)
         

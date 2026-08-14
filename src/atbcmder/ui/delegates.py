@@ -207,4 +207,32 @@ class MacFileItemDelegate(RenameDelegate):
             super().paint(painter, opt, index)
 
 
+class MacComboBoxDelegate(QStyledItemDelegate):
+    """
+    Custom delegate for QComboBox popup items ensuring identical macOS
+    light-blue focus styling matching the file panel selection.
+    """
+    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
+        from PySide6.QtWidgets import QStyle
 
+        opt = QStyleOptionViewItem(option)
+        self.initStyleOption(opt, index)
+
+        is_selected = bool(opt.state & (QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_MouseOver))
+        if is_selected:
+            painter.save()
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            r = opt.rect.adjusted(2, 1, -2, -1)
+            painter.setBrush(QColor("#DCEBFC"))
+            painter.setPen(QColor("#B5D6FD"))
+            painter.drawRoundedRect(r, 4, 4)
+            painter.restore()
+
+            opt.state &= ~QStyle.StateFlag.State_Selected
+            opt.state &= ~QStyle.StateFlag.State_MouseOver
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, QColor("#000000"))
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, QColor("#000000"))
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.HighlightedText, QColor("#000000"))
+            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
+
+        super().paint(painter, opt, index)

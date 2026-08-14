@@ -227,14 +227,36 @@ QComboBox::drop-down {
     border: none;
     width: 18px;
 }
-QComboBox QAbstractItemView {
+QComboBox QAbstractItemView,
+QComboBox QListView {
     background-color: #FFFFFF;
     color: #1A2B42;
     border: 1px solid #D8E6F5;
     border-radius: 6px;
-    selection-background-color: #007AFF;
-    selection-color: #FFFFFF;
-    padding: 2px;
+    outline: none;
+    padding: 4px;
+    selection-background-color: #DCEBFC;
+    selection-color: #000000;
+}
+QComboBox QAbstractItemView::item,
+QComboBox QListView::item {
+    min-height: 22px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #1A2B42;
+    border: 1px solid transparent;
+}
+QComboBox QAbstractItemView::item:selected,
+QComboBox QListView::item:selected {
+    background-color: #DCEBFC;
+    border: 1px solid #B5D6FD;
+    color: #000000;
+}
+QComboBox QAbstractItemView::item:hover,
+QComboBox QListView::item:hover {
+    background-color: #EEF5FD;
+    border: 1px solid #D2E3F4;
+    color: #1A2B42;
 }
 
 /* QGroupBox - Crystal Light Blue Container */

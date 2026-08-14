@@ -263,19 +263,13 @@ class MainWindow(QMainWindow):
             self._cfg.get("window", "height", default=800)
         )
 
-        # ---------------------------------------------------------
-        # 2. 【补充】创建并添加工具栏，才能激活统一标题栏效果
-        # ---------------------------------------------------------
-        self._setup_mac_toolbar()
-
-        # 3. Central widget layout (原代码)
         # Central widget layout
         central_widget = QWidget(self)
         central_widget.setObjectName("centralWidget")
         self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
-        main_layout.setContentsMargins(8, 8, 8, 8)
-        main_layout.setSpacing(8)
+        main_layout.setContentsMargins(6, 6, 6, 6)
+        main_layout.setSpacing(6)
 
         # Dual Panels in Splitter or Container
         self._search_dialogs = []
@@ -315,7 +309,7 @@ class MainWindow(QMainWindow):
             total_size = self.height() if self._horizontal_mode else self.width()
             self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
             self.splitter.setChildrenCollapsible(False)
-            self.splitter.setHandleWidth(2)
+            self.splitter.setHandleWidth(6)
         else:
             self.panels_container = QWidget(self)
             self.panels_layout = QBoxLayout(

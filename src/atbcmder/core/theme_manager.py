@@ -18,13 +18,19 @@ QWidget#centralWidget {
     background: transparent;
 }
 QSplitter::handle {
-    background-color: #D8E6F5;
+    background-color: transparent;
 }
 QSplitter::handle:horizontal {
-    width: 1px;
+    width: 6px;
+    background: transparent;
 }
 QSplitter::handle:vertical {
-    height: 1px;
+    height: 6px;
+    background: transparent;
+}
+QSplitter::handle:hover,
+QSplitter::handle:pressed {
+    background-color: #007AFF;
 }
 
 /* QTabWidget & QTabBar - macOS Finder / Chrome style tabs with delicate light blue tabs */
@@ -296,7 +302,7 @@ QHeaderView::section {
     color: #486581;
     border: none;
     border-bottom: 1px solid #D8E6F5;
-    border-right: 1px solid #EAF1F8;
+    border-right: 1px solid #C8DCF0;
     padding: 4px 8px;
     font-weight: 500;
     font-size: 12px;

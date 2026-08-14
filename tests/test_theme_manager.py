@@ -63,6 +63,10 @@ def test_theme_manager_stylish(qapp: QApplication) -> None:
     
     assert manager.get_theme() == "stylish"
     assert "QMenu {" in qapp.styleSheet()
-    assert "QLineEdit {" in qapp.styleSheet()
+    assert "QLineEdit" in qapp.styleSheet()
+    assert "QToolTip {" in qapp.styleSheet()
+    assert "QSlider::sub-page:horizontal" in qapp.styleSheet()
+    assert "QPushButton:default" in qapp.styleSheet()
+    assert "#007AFF" in qapp.styleSheet()
     assert len(signal_received) == 1
     assert signal_received[0] == "stylish"

@@ -25,14 +25,12 @@ def test_file_panel_breadcrumb_integration(qtbot):
     qtbot.addWidget(panel)
     panel.show()
 
-    ThemeManager.instance().apply("classic")
-    assert panel.breadcrumb_bar.isHidden()
-    assert not panel.path_edit.isHidden()
-
-    ThemeManager.instance().apply("stylish")
-    assert not panel.breadcrumb_bar.isHidden()
-    assert panel.path_edit.isHidden()
-    assert panel.breadcrumb_bar.current_path == "/"
+    # Breadcrumb bar is now active and visible across all themes
+    for theme in ["classic", "stylish", "dark", "light"]:
+        ThemeManager.instance().apply(theme)
+        assert not panel.breadcrumb_bar.isHidden()
+        assert panel.path_edit.isHidden()
+        assert panel.breadcrumb_bar.current_path == "/"
 
     # Clean up theme
     ThemeManager.instance().apply("classic")

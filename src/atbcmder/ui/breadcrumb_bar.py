@@ -1,13 +1,9 @@
-"""
-MacBreadcrumbBar: Interactive Finder-style breadcrumb path bar for macOS Theme.
-Subclasses QWidget, renders path segments separated by chevrons, supports segment clicks
-and toggling to text editing mode.
-"""
+"""Finder-style interactive breadcrumb path bar for ATBCmder."""
 from __future__ import annotations
 
 import os
-from PySide6.QtCore import Qt, Signal, QFileInfo, QSize, QPoint, QEvent, QObject
-from PySide6.QtGui import QKeyEvent, QMouseEvent, QIcon
+from PySide6.QtCore import Qt, Signal, QFileInfo, QSize
+from PySide6.QtGui import QKeyEvent, QMouseEvent
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
     QToolButton, QLabel, QFrame, QSizePolicy, QMenu,
@@ -67,12 +63,26 @@ class SegmentButton(QToolButton):
     def __init__(self, text: str, full_path: str, is_last: bool, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.full_path = full_path
+        self.is_last = is_last
         self.setText(text)
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        
-        weight = "600" if is_last else "normal"
+        self._update_style()
+
+    def _update_style(self) -> None:
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+
+        weight = "600" if self.is_last else "normal"
+        text_color = "#F2F2F7" if is_dark else "#1A1A1A"
+        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 0, 0, 0.08)"
+        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 0, 0, 0.16)"
+
         self.setStyleSheet(f"""
             QToolButton {{
                 border: none;
@@ -81,13 +91,13 @@ class SegmentButton(QToolButton):
                 border-radius: 4px;
                 font-size: 12px;
                 font-weight: {weight};
-                color: #1A1A1A;
+                color: {text_color};
             }}
             QToolButton:hover {{
-                background: rgba(0, 0, 0, 0.08);
+                background: {hover_bg};
             }}
             QToolButton:pressed {{
-                background: rgba(0, 0, 0, 0.16);
+                background: {pressed_bg};
             }}
         """)
 
@@ -119,36 +129,77 @@ class BreadcrumbFolderMenu(QMenu):
         super().__init__(title, parent)
         self.full_path = full_path
         self._icon_provider = QFileIconProvider()
-
-        self.setStyleSheet("""
-            QMenu {
-                background-color: #FFFFFF;
-                border: 1px solid #D0D0D4;
-                border-radius: 8px;
-                padding: 4px 0px;
-                font-size: 13px;
-                color: #1A1A1A;
-            }
-            QMenu::item {
-                height: 22px;
-                padding: 3px 20px 3px 24px;
-                border-radius: 4px;
-                margin: 1px 4px;
-            }
-            QMenu::item:selected {
-                background-color: #007AFF;
-                color: #FFFFFF;
-            }
-            QMenu::separator {
-                height: 1px;
-                background-color: #E5E5EA;
-                margin: 4px 8px;
-            }
-            QMenu::disabled {
-                color: #8E8E93;
-            }
-        """)
+        self._update_style()
         self.aboutToShow.connect(self._populate)
+
+    def _update_style(self) -> None:
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+
+        if is_dark:
+            self.setStyleSheet("""
+                QMenu {
+                    background-color: #2C2C2E;
+                    border: 1px solid #3A3A3C;
+                    border-radius: 8px;
+                    padding: 4px 0px;
+                    font-size: 13px;
+                    color: #FFFFFF;
+                }
+                QMenu::item {
+                    height: 22px;
+                    padding: 3px 20px 3px 24px;
+                    border-radius: 4px;
+                    margin: 1px 4px;
+                    color: #FFFFFF;
+                }
+                QMenu::item:selected {
+                    background-color: #0A84FF;
+                    color: #FFFFFF;
+                }
+                QMenu::separator {
+                    height: 1px;
+                    background-color: #3A3A3C;
+                    margin: 4px 8px;
+                }
+                QMenu::disabled {
+                    color: #636366;
+                }
+            """)
+        else:
+            self.setStyleSheet("""
+                QMenu {
+                    background-color: #FFFFFF;
+                    border: 1px solid #D0D0D4;
+                    border-radius: 8px;
+                    padding: 4px 0px;
+                    font-size: 13px;
+                    color: #1A1A1A;
+                }
+                QMenu::item {
+                    height: 22px;
+                    padding: 3px 20px 3px 24px;
+                    border-radius: 4px;
+                    margin: 1px 4px;
+                    color: #1A1A1A;
+                }
+                QMenu::item:selected {
+                    background-color: #007AFF;
+                    color: #FFFFFF;
+                }
+                QMenu::separator {
+                    height: 1px;
+                    background-color: #E5E5EA;
+                    margin: 4px 8px;
+                }
+                QMenu::disabled {
+                    color: #8E8E93;
+                }
+            """)
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
@@ -220,33 +271,48 @@ class ChevronButton(QToolButton):
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.setFixedSize(16, 22)
-        self.setStyleSheet("""
-            QToolButton {
+        self._update_style()
+
+        self._menu = BreadcrumbFolderMenu(self.full_path, parent=self)
+        self._menu.path_selected.connect(self.path_selected)
+        self.setMenu(self._menu)
+
+    def _update_style(self) -> None:
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+
+        text_color = "rgba(255, 255, 255, 0.6)" if is_dark else "rgba(100, 100, 100, 0.7)"
+        hover_color = "#0A84FF" if is_dark else "#007AFF"
+        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 0, 0, 0.1)"
+        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 0, 0, 0.2)"
+
+        self.setStyleSheet(f"""
+            QToolButton {{
                 border: none;
                 background: transparent;
-                color: rgba(100, 100, 100, 0.7);
+                color: {text_color};
                 font-size: 13px;
                 font-weight: bold;
                 padding: 0px;
                 margin: 0px 1px;
                 border-radius: 3px;
-            }
-            QToolButton:hover {
-                background: rgba(0, 0, 0, 0.1);
-                color: #007AFF;
-            }
-            QToolButton:pressed {
-                background: rgba(0, 0, 0, 0.2);
-            }
-            QToolButton::menu-indicator {
+            }}
+            QToolButton:hover {{
+                background: {hover_bg};
+                color: {hover_color};
+            }}
+            QToolButton:pressed {{
+                background: {pressed_bg};
+            }}
+            QToolButton::menu-indicator {{
                 image: none;
                 width: 0px;
-            }
+            }}
         """)
-
-        self._menu = BreadcrumbFolderMenu(self.full_path, parent=self)
-        self._menu.path_selected.connect(self.path_selected)
-        self.setMenu(self._menu)
 
 
 class BreadcrumbContainerWidget(QWidget):
@@ -261,7 +327,7 @@ class BreadcrumbContainerWidget(QWidget):
 
 class MacBreadcrumbBar(QWidget):
     """
-    Finder-style interactive breadcrumb path bar for macOS design theme.
+    Finder-style interactive breadcrumb path bar for ATBCmder.
     Emits `path_selected` when a segment is clicked, a subdirectory is selected from chevron menu,
     or a new path is entered in edit mode.
     """
@@ -304,17 +370,39 @@ class MacBreadcrumbBar(QWidget):
         self._stack.addWidget(self._container)
         self._stack.addWidget(self._line_edit)
 
-        self.setStyleSheet("""
-            MacBreadcrumbBar {
-                background: #F8F8FA;
-                border: 1px solid #D0D0D4;
+        try:
+            from ..core.theme_manager import ThemeManager
+            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        except Exception:
+            pass
+
+        self._update_style()
+        self.set_path(initial_path)
+
+    def _on_theme_changed(self, theme: str) -> None:
+        self._update_style()
+        self._rebuild_segments()
+
+    def _update_style(self) -> None:
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+
+        bg_color = "#2C2C2E" if is_dark else "#F8F8FA"
+        border_color = "#3A3A3C" if is_dark else "#D0D0D4"
+
+        self.setStyleSheet(f"""
+            MacBreadcrumbBar {{
+                background: {bg_color};
+                border: 1px solid {border_color};
                 border-radius: 5px;
                 min-height: 26px;
                 max-height: 28px;
-            }
+            }}
         """)
-
-        self.set_path(initial_path)
 
     @property
     def current_path(self) -> str:

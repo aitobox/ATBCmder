@@ -1588,20 +1588,17 @@ class FilePanel(QWidget):
 
     def _update_theme_style(self, theme: str | None = None) -> None:
         current_theme = theme or ThemeManager.instance().get_theme()
+        # Always use MacBreadcrumbBar and MacStorageMeter across all themes
+        self.path_edit.hide()
+        self.breadcrumb_bar.show()
+        self.drive_info_label.hide()
+        if hasattr(self, "storage_meter") and self.storage_meter:
+            self.storage_meter.show()
+
         if current_theme == "stylish":
-            self.path_edit.hide()
-            self.breadcrumb_bar.show()
-            self.drive_info_label.hide()
-            if hasattr(self, "storage_meter") and self.storage_meter:
-                self.storage_meter.show()
             for tab in self.tabs:
                 tab.table_view.setItemDelegate(MacFileItemDelegate(tab.table_view))
         else:
-            self.breadcrumb_bar.hide()
-            self.path_edit.show()
-            if hasattr(self, "storage_meter") and self.storage_meter:
-                self.storage_meter.hide()
-            self.drive_info_label.show()
             for tab in self.tabs:
                 tab.table_view.setItemDelegate(RenameDelegate(tab.table_view))
 

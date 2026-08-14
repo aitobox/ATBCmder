@@ -1,4 +1,5 @@
 """Modern macOS-style visual storage capacity meter widget."""
+from __future__ import annotations
 
 from PySide6.QtWidgets import QWidget, QHBoxLayout, QProgressBar, QLabel
 from PySide6.QtCore import Qt
@@ -7,7 +8,7 @@ from PySide6.QtCore import Qt
 class MacStorageMeter(QWidget):
     """Visual storage capacity meter featuring a mini progress bar and text summary."""
 
-    def __init__(self, parent: QWidget | None = None):
+    def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._used_bytes = 0
         self._total_bytes = 0
@@ -24,7 +25,6 @@ class MacStorageMeter(QWidget):
         self.bar.setFixedWidth(60)
         self.bar.setRange(0, 100)
         self.bar.setTextVisible(False)
-        self._update_bar_style("#34C759")
 
         self.label = QLabel(self)
         self.label.setStyleSheet("font-size: 11px;")
@@ -32,18 +32,42 @@ class MacStorageMeter(QWidget):
         self._layout.addWidget(self.bar)
         self._layout.addWidget(self.label)
 
-    def _update_bar_style(self, color: str) -> None:
+        try:
+            from ..core.theme_manager import ThemeManager
+            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        except Exception:
+            pass
+
+        self._update_colors()
+
+    def _is_dark_theme(self) -> bool:
+        try:
+            from ..core.theme_manager import ThemeManager
+            return ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            return False
+
+    def _on_theme_changed(self, theme: str) -> None:
+        self._update_colors()
+
+    def _update_colors(self) -> None:
+        is_dark = self._is_dark_theme()
+        track_bg = "#3A3A3C" if is_dark else "#E5E5EA"
+        chunk_color = "#FF453A" if self._pct >= 90 else ("#30D158" if is_dark else "#34C759")
+        text_color = "#E5E5EA" if is_dark else "#333333"
+
         self.bar.setStyleSheet(f"""
             QProgressBar {{
                 border: none;
                 border-radius: 3px;
-                background-color: #E5E5EA;
+                background-color: {track_bg};
             }}
             QProgressBar::chunk {{
                 border-radius: 3px;
-                background-color: {color};
+                background-color: {chunk_color};
             }}
         """)
+        self.label.setStyleSheet(f"font-size: 11px; color: {text_color};")
 
     def set_usage(self, used_bytes: int, total_bytes: int) -> None:
         self._used_bytes = used_bytes
@@ -60,8 +84,7 @@ class MacStorageMeter(QWidget):
             self._display_text = "0 GB free of 0 GB"
 
         self.bar.setValue(self._pct)
-        color = "#FF3B30" if self._pct >= 90 else "#34C759"
-        self._update_bar_style(color)
+        self._update_colors()
         self.label.setText(self._display_text)
 
     def text(self) -> str:

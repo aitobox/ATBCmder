@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import os
-from PySide6.QtCore import Qt, Signal, QFileInfo, QSize
-from PySide6.QtGui import QKeyEvent, QMouseEvent
+from PySide6.QtCore import Qt, Signal, QFileInfo, QSize, QPoint, QTimer, QRect
+from PySide6.QtGui import QKeyEvent, QMouseEvent, QPainter, QColor, QFontMetrics
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
     QToolButton, QLabel, QFrame, QSizePolicy, QMenu,
-    QFileIconProvider, QWidgetAction, QListWidget, QListWidgetItem
+    QFileIconProvider, QWidgetAction, QListWidget, QListWidgetItem,
+    QStyledItemDelegate, QStyleOptionViewItem, QStyle
 )
 
 
@@ -118,10 +119,65 @@ def _has_subdirectories(path: str) -> bool:
     return False
 
 
+class BreadcrumbFolderDelegate(QStyledItemDelegate):
+    """Delegate for folder list items with icon, text, and cascade chevron."""
+
+    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index) -> None:
+        painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        opt = QStyleOptionViewItem(option)
+        self.initStyleOption(opt, index)
+
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+
+        is_hover = bool(opt.state & (QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_Selected))
+        if is_hover:
+            accent = QColor("#0A84FF" if is_dark else "#007AFF")
+            r = opt.rect.adjusted(2, 1, -2, -1)
+            painter.setBrush(accent)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.drawRoundedRect(r, 4, 4)
+            text_color = QColor("#FFFFFF")
+            arrow_color = QColor("#FFFFFF")
+        else:
+            text_color = QColor("#FFFFFF" if is_dark else "#1A1A1A")
+            arrow_color = QColor("#8E8E93")
+
+        # Draw icon
+        icon = opt.icon
+        if not icon.isNull():
+            icon_rect = QRect(opt.rect.left() + 6, opt.rect.top() + (opt.rect.height() - 16) // 2, 16, 16)
+            icon.paint(painter, icon_rect)
+
+        # Draw text
+        text_rect = QRect(opt.rect.left() + 26, opt.rect.top(), opt.rect.width() - 46, opt.rect.height())
+        painter.setPen(text_color)
+        fm = opt.fontMetrics
+        elided = fm.elidedText(opt.text, Qt.TextElideMode.ElideRight, text_rect.width())
+        painter.drawText(text_rect, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, elided)
+
+        # Draw chevron if folder has subdirectories
+        has_sub = index.data(Qt.ItemDataRole.UserRole + 1)
+        if has_sub:
+            chevron_rect = QRect(opt.rect.right() - 16, opt.rect.top(), 12, opt.rect.height())
+            painter.setPen(arrow_color)
+            font = painter.font()
+            font.setBold(True)
+            painter.setFont(font)
+            painter.drawText(chevron_rect, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight, "›")
+
+        painter.restore()
+
+
 class BreadcrumbFolderMenu(QMenu):
     """
-    Finder-style vertical single-column popup menu for subdirectories.
-    Expands cleanly as 1 scrollable column instead of sprawling multi-column layouts.
+    Finder-style hierarchical vertical popup menu for subdirectories.
+    Renders as a single scrollable column with automatic cascading submenus.
     """
     path_selected = Signal(str)
 
@@ -129,8 +185,14 @@ class BreadcrumbFolderMenu(QMenu):
         super().__init__(title, parent)
         self.full_path = full_path
         self._icon_provider = QFileIconProvider()
-        
+        self._active_child_menu: BreadcrumbFolderMenu | None = None
+        self._hover_timer = QTimer(self)
+        self._hover_timer.setSingleShot(True)
+        self._hover_timer.timeout.connect(self._on_hover_timeout)
+        self._pending_item: QListWidgetItem | None = None
+
         self._list = QListWidget(self)
+        self._list.setItemDelegate(BreadcrumbFolderDelegate(self._list))
         self._list.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self._list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self._list.setUniformItemSizes(True)
@@ -138,12 +200,14 @@ class BreadcrumbFolderMenu(QMenu):
         self._list.setMouseTracking(True)
         self._list.itemClicked.connect(self._on_item_clicked)
         self._list.itemActivated.connect(self._on_item_clicked)
-        
+        self._list.itemEntered.connect(self._on_item_entered)
+
         self._action = QWidgetAction(self)
         self._action.setDefaultWidget(self._list)
         self.addAction(self._action)
-        
+
         self.aboutToShow.connect(self._populate)
+        self.aboutToHide.connect(self._on_about_to_hide)
         self._update_style()
 
     def _update_style(self) -> None:
@@ -169,17 +233,6 @@ class BreadcrumbFolderMenu(QMenu):
                     font-size: 13px;
                     color: #FFFFFF;
                 }
-                QListWidget::item {
-                    height: 24px;
-                    padding: 2px 8px;
-                    border-radius: 4px;
-                    margin: 1px 2px;
-                    color: #FFFFFF;
-                }
-                QListWidget::item:hover, QListWidget::item:selected {
-                    background-color: #0A84FF;
-                    color: #FFFFFF;
-                }
                 QScrollBar:vertical {
                     background: transparent;
                     width: 7px;
@@ -189,12 +242,6 @@ class BreadcrumbFolderMenu(QMenu):
                     background: rgba(255, 255, 255, 0.25);
                     border-radius: 3px;
                     min-height: 20px;
-                }
-                QScrollBar::handle:vertical:hover {
-                    background: rgba(255, 255, 255, 0.4);
-                }
-                QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
-                    height: 0px;
                 }
             """)
         else:
@@ -212,17 +259,6 @@ class BreadcrumbFolderMenu(QMenu):
                     font-size: 13px;
                     color: #1A1A1A;
                 }
-                QListWidget::item {
-                    height: 24px;
-                    padding: 2px 8px;
-                    border-radius: 4px;
-                    margin: 1px 2px;
-                    color: #1A1A1A;
-                }
-                QListWidget::item:hover, QListWidget::item:selected {
-                    background-color: #007AFF;
-                    color: #FFFFFF;
-                }
                 QScrollBar:vertical {
                     background: transparent;
                     width: 7px;
@@ -232,12 +268,6 @@ class BreadcrumbFolderMenu(QMenu):
                     background: rgba(0, 0, 0, 0.25);
                     border-radius: 3px;
                     min-height: 20px;
-                }
-                QScrollBar::handle:vertical:hover {
-                    background: rgba(0, 0, 0, 0.4);
-                }
-                QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
-                    height: 0px;
                 }
             """)
 
@@ -271,10 +301,12 @@ class BreadcrumbFolderMenu(QMenu):
         for name in subdirs:
             target_path = os.path.join(self.full_path, name)
             icon = self._icon_provider.icon(QFileInfo(target_path))
-            item = QListWidgetItem(icon, f" {name}")
+            has_children = _has_subdirectories(target_path)
+            item = QListWidgetItem(icon, name)
             item.setData(Qt.ItemDataRole.UserRole, target_path)
+            item.setData(Qt.ItemDataRole.UserRole + 1, has_children)
             self._list.addItem(item)
-            text_w = font_metrics.horizontalAdvance(f" {name}") + 40
+            text_w = font_metrics.horizontalAdvance(name) + (50 if has_children else 36)
             if text_w > max_text_width:
                 max_text_width = text_w
 
@@ -282,11 +314,44 @@ class BreadcrumbFolderMenu(QMenu):
         calc_height = min(380, max(60, len(subdirs) * 26 + 10))
         self._list.setFixedSize(calc_width, calc_height)
 
+    def _on_item_entered(self, item: QListWidgetItem) -> None:
+        self._pending_item = item
+        self._hover_timer.start(120)
+
+    def _on_hover_timeout(self) -> None:
+        if not self._pending_item:
+            return
+        has_children = self._pending_item.data(Qt.ItemDataRole.UserRole + 1)
+        target_path = self._pending_item.data(Qt.ItemDataRole.UserRole)
+
+        if self._active_child_menu:
+            if self._active_child_menu.full_path == target_path:
+                return
+            self._active_child_menu.close()
+            self._active_child_menu = None
+
+        if has_children and target_path:
+            child_menu = BreadcrumbFolderMenu(target_path, parent=self)
+            child_menu.path_selected.connect(self._forward_path_selected)
+            rect = self._list.visualItemRect(self._pending_item)
+            global_pos = self._list.mapToGlobal(rect.topRight())
+            child_menu.popup(QPoint(global_pos.x() + 2, global_pos.y() - 4))
+            self._active_child_menu = child_menu
+
+    def _on_about_to_hide(self) -> None:
+        self._hover_timer.stop()
+        if self._active_child_menu:
+            self._active_child_menu.close()
+            self._active_child_menu = None
+
+    def _forward_path_selected(self, target: str) -> None:
+        self.path_selected.emit(target)
+        self.close()
+
     def _on_item_clicked(self, item: QListWidgetItem) -> None:
         target = item.data(Qt.ItemDataRole.UserRole)
         if target:
-            self.path_selected.emit(target)
-            self.close()
+            self._forward_path_selected(target)
 
 
 class ChevronButton(QToolButton):

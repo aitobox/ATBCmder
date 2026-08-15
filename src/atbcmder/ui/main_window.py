@@ -2180,6 +2180,8 @@ class MainWindow(QMainWindow):
         self._open_viewers.append(viewer)
         viewer.show()
         viewer.raise_()
+        viewer.activateWindow()
+
     def _show_editor(self, editor: EditorWindow) -> None:
         """Show a non-modal editor window and track it so GC doesn't destroy it.
 
@@ -2205,6 +2207,31 @@ class MainWindow(QMainWindow):
             self.left_panel.current_model().refresh()
         if hasattr(self, "right_panel") and self.right_panel.current_model():
             self.right_panel.current_model().refresh()
+
+    def _open_new_vfs_editor(self, vfs_path: str, filename: str) -> EditorWindow:
+        """Create a new temporary file for a new VFS entry and open non-modal editor."""
+        ext = Path(filename).suffix
+        tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
+        tmp_path = tmp.name
+        tmp.close()
+
+        editor = EditorDialog(tmp_path, self)
+        editor.setWindowTitle(f"{filename} — {tr('Editor')}")
+        editor.file_saved.connect(lambda p: (self._upload_vfs_temp(vfs_path, tmp_path), self._on_editor_file_saved(vfs_path)))
+
+        def _cleanup_vfs_new() -> None:
+            if os.path.exists(tmp_path):
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+            self._on_editor_file_saved(vfs_path)
+
+        editor.closed.connect(_cleanup_vfs_new)
+        editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        editor.destroyed.connect(lambda: _cleanup_vfs_new())
+        self._show_editor(editor)
+        return editor
 
     def _open_vfs_editor(self, vfs_path: str) -> EditorWindow | None:
         """Download and open a remote or archive VFS file for non-modal editing."""
@@ -2952,27 +2979,7 @@ class MainWindow(QMainWindow):
             if ok and name:
                 filepath = os.path.join(model.current_path, name)
                 if filepath.startswith("vfs://") and "://" in filepath[6:]:
-                    ext = Path(name).suffix
-                    tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
-                    tmp_path = tmp.name
-                    tmp.close()
-
-                    editor = EditorDialog(tmp_path, self)
-                    editor.setWindowTitle(f"{name} — {tr('Editor')}")
-                    editor.file_saved.connect(lambda p: self._upload_vfs_temp(filepath, tmp_path))
-
-                    def _cleanup_vfs_new() -> None:
-                        if os.path.exists(tmp_path):
-                            try:
-                                os.unlink(tmp_path)
-                            except OSError:
-                                pass
-                        self._on_editor_file_saved(filepath)
-
-                    editor.closed.connect(_cleanup_vfs_new)
-                    editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-                    editor.destroyed.connect(lambda: _cleanup_vfs_new())
-                    self._show_editor(editor)
+                    self._open_new_vfs_editor(filepath, name)
                     return
 
                 if not os.path.exists(filepath):
@@ -3808,27 +3815,7 @@ class MainWindow(QMainWindow):
         if ok and filename:
             filepath = os.path.join(model.current_path, filename)
             if filepath.startswith("vfs://") and "://" in filepath[6:]:
-                ext = Path(filename).suffix
-                tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
-                tmp_path = tmp.name
-                tmp.close()
-
-                editor = EditorDialog(tmp_path, self)
-                editor.setWindowTitle(f"{filename} — {tr('Editor')}")
-                editor.file_saved.connect(lambda p: self._upload_vfs_temp(filepath, tmp_path))
-
-                def _cleanup_vfs_new() -> None:
-                    if os.path.exists(tmp_path):
-                        try:
-                            os.unlink(tmp_path)
-                        except OSError:
-                            pass
-                    self._on_editor_file_saved(filepath)
-
-                editor.closed.connect(_cleanup_vfs_new)
-                editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-                editor.destroyed.connect(lambda: _cleanup_vfs_new())
-                self._show_editor(editor)
+                self._open_new_vfs_editor(filepath, filename)
                 return
 
             if not os.path.exists(filepath):

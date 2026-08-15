@@ -265,7 +265,21 @@ def test_editor_window_view_and_zoom(tmp_path: Path, qtbot) -> None:
     assert win.code_editor.line_number_area.isVisible() is True
     win.toggle_line_numbers()
     assert win.code_editor.line_number_area.isVisible() is False
+    assert win._action_line_nums.isChecked() is False
     win.toggle_line_numbers()
+    assert win.code_editor.line_number_area.isVisible() is True
+    assert win._action_line_nums.isChecked() is True
+
+    # Test toggling via action trigger
+    win._action_line_nums.trigger()
+    assert win.code_editor.line_number_area.isVisible() is False
+    win._action_line_nums.trigger()
+    assert win.code_editor.line_number_area.isVisible() is True
+
+    # Test toggling with explicit boolean argument
+    win.toggle_line_numbers(False)
+    assert win.code_editor.line_number_area.isVisible() is False
+    win.toggle_line_numbers(True)
     assert win.code_editor.line_number_area.isVisible() is True
 
     # Zoom in / out / reset

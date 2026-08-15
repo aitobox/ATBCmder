@@ -871,9 +871,12 @@ class EditorWindow(QMainWindow):
             self.code_editor.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
             self._action_wrap.setChecked(False)
 
-    def toggle_line_numbers(self) -> None:
+    def toggle_line_numbers(self, enabled: bool | None = None) -> None:
         """Toggle line numbers gutter on the code editor."""
-        visible = not self.code_editor.line_numbers_visible
+        if enabled is None:
+            visible = not self.code_editor.line_numbers_visible
+        else:
+            visible = enabled
         self.code_editor.toggle_line_numbers(visible)
         self._action_line_nums.setChecked(visible)
 

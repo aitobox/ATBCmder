@@ -717,11 +717,266 @@ class SimpleEpubPanel(BaseViewerPanel):
         super().__init__(parent)
         self._main_layout = QVBoxLayout(self)
         self._main_layout.setContentsMargins(0, 0, 0, 0)
-        lbl = QLabel(tr("SimpleEpubPanel Placeholder"))
-        self._main_layout.addWidget(lbl)
+        self._main_layout.setSpacing(0)
+
+        self.filepath: str = ""
+        self._is_loaded = False
+        self._current_chapter_index: int = -1
+        self._pending_scroll_value: int = 0
+        self._current_page: int = 1
+        self._font_size_px: int = 16
+        self._dark_mode: bool = False
+        
+        if not EBOOK_AVAILABLE:
+            lbl = QLabel(tr("Ebook support is not installed.\nInstall with: pip install ebooklib"))
+            lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            self._main_layout.addWidget(lbl)
+            return
+            
+        self.model = _EpubModel()
+        
+        # Build Toolbar
+        self._toolbar = QWidget()
+        tb = QHBoxLayout(self._toolbar)
+        tb.setContentsMargins(5, 4, 5, 4)
+        tb.setSpacing(4)
+        self.prev_btn = QPushButton("◀")
+        self.prev_btn.setToolTip(tr("Previous chapter"))
+        self.prev_btn.clicked.connect(self._prev_chapter)
+        self.next_btn = QPushButton("▶")
+        self.next_btn.setToolTip(tr("Next chapter"))
+        self.next_btn.clicked.connect(self._next_chapter)
+        self.zoom_out_btn = QPushButton("A-")
+        self.zoom_out_btn.setToolTip(tr("Decrease font size"))
+        self.zoom_out_btn.clicked.connect(lambda: self._adjust_font(-2))
+        self.zoom_in_btn = QPushButton("A+")
+        self.zoom_in_btn.setToolTip(tr("Increase font size"))
+        self.zoom_in_btn.clicked.connect(lambda: self._adjust_font(2))
+        self.theme_btn = QPushButton("🌙")
+        self.theme_btn.setToolTip(tr("Toggle night mode"))
+        self.theme_btn.setCheckable(True)
+        self.theme_btn.clicked.connect(self._toggle_theme)
+        self.search_input = QLineEdit()
+        self.search_input.setPlaceholderText(tr("Search…"))
+        self.search_input.setMaximumWidth(200)
+        self.search_input.returnPressed.connect(self._find_next)
+        
+        tb.addWidget(self.prev_btn)
+        tb.addWidget(self.next_btn)
+        tb.addSpacing(8)
+        tb.addWidget(self.zoom_out_btn)
+        tb.addWidget(self.zoom_in_btn)
+        tb.addWidget(self.theme_btn)
+        tb.addStretch()
+        tb.addWidget(self.search_input)
+        self._main_layout.addWidget(self._toolbar)
+        
+        # Splitter: TOC | TextBrowser
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        self.toc_view = QTreeView(self.splitter)
+        self.toc_view.setHeaderHidden(True)
+        self.toc_view.setEditTriggers(QTreeView.EditTrigger.NoEditTriggers)
+        self.toc_view.setMinimumWidth(120)
+        self.toc_model = QStandardItemModel()
+        self.toc_view.setModel(self.toc_model)
+        self.toc_view.activated.connect(self._toc_activated)
+        
+        self.text_browser = EpubTextBrowser(self.model, self.splitter)
+        self.text_browser.setOpenLinks(False)
+        self.text_browser.anchorClicked.connect(self._anchor_clicked)
+        
+        self.splitter.addWidget(self.toc_view)
+        self.splitter.addWidget(self.text_browser)
+        self.splitter.setSizes([220, 780])
+        self.splitter.setStretchFactor(0, 0)
+        self.splitter.setStretchFactor(1, 1)
+        self._main_layout.addWidget(self.splitter, stretch=1)
+        
+        # Bottom Bar
+        self.bottom_widget = QWidget()
+        self.bottom_layout = QGridLayout(self.bottom_widget)
+        self.bottom_layout.setContentsMargins(6, 2, 6, 2)
+        self.status_lbl = QLabel()
+        self.bottom_layout.addWidget(self.status_lbl, 0, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        
+        center_widget = QWidget()
+        center_layout = QHBoxLayout(center_widget)
+        center_layout.setContentsMargins(0, 0, 0, 0)
+        self.page_slider = QSlider(Qt.Orientation.Horizontal)
+        self.page_slider.setMinimum(1)
+        self.page_slider.setMinimumWidth(150)
+        self.page_slider.setTracking(False)
+        self.page_slider.valueChanged.connect(self._on_page_jumped)
+        self.page_spinbox = QSpinBox()
+        self.page_spinbox.setMinimum(1)
+        self.page_spinbox.setKeyboardTracking(False)
+        self.page_spinbox.valueChanged.connect(self._on_page_jumped)
+        self.page_total_lbl = QLabel("/ 0")
+        
+        center_layout.addWidget(self.page_spinbox)
+        center_layout.addWidget(self.page_total_lbl)
+        self.bottom_layout.addWidget(center_widget, 0, 1, Qt.AlignmentFlag.AlignCenter)
+        
+        right_widget = QWidget()
+        right_layout = QHBoxLayout(right_widget)
+        right_layout.setContentsMargins(30, 0, 0, 0)
+        right_layout.addWidget(self.page_slider, stretch=9)
+        right_layout.addStretch(1)
+        self.bottom_layout.addWidget(right_widget, 0, 2)
+        
+        self.bottom_layout.setColumnStretch(0, 1)
+        self.bottom_layout.setColumnStretch(1, 0)
+        self.bottom_layout.setColumnStretch(2, 1)
+        self._main_layout.addWidget(self.bottom_widget)
 
     def load(self, filepath: str) -> None:
-        pass
+        self._is_loaded = True
+        self.filepath = filepath
+        if not EBOOK_AVAILABLE:
+            return
+            
+        try:
+            self.model.load(filepath)
+        except Exception as exc:
+            QMessageBox.critical(self, tr("Error"), tr("Failed to load EPUB:\n%s") % str(exc))
+            return
+            
+        self._populate_toc(self.model.toc, self.toc_model.invisibleRootItem())
+        
+        total_pages = self.model.total_pages
+        if total_pages > 0:
+            self.page_slider.setMaximum(total_pages)
+            self.page_spinbox.setMaximum(total_pages)
+            self.page_total_lbl.setText(f"/ {total_pages}")
+            
+        self._current_chapter_index = 0
+        self._restore_progress()
+        self._load_chapter(self._current_chapter_index, scroll_value=self._pending_scroll_value)
+        self._apply_styles()
+
+    def _populate_toc(self, entries: list[TocEntry], parent_item: QStandardItem) -> None:
+        for entry in entries:
+            item = QStandardItem(entry.title)
+            item.setEditable(False)
+            item.setData(entry, Qt.ItemDataRole.UserRole)
+            parent_item.appendRow(item)
+            if entry.children:
+                self._populate_toc(entry.children, item)
+
+    def _toc_activated(self, index: Any) -> None:
+        item = self.toc_model.itemFromIndex(index)
+        if item:
+            entry: TocEntry = item.data(Qt.ItemDataRole.UserRole)
+            if entry and entry.chapter_index >= 0:
+                self._load_chapter(entry.chapter_index, full_href=entry.href)
+
+    def _prev_chapter(self) -> None:
+        if self._current_chapter_index > 0:
+            self._load_chapter(self._current_chapter_index - 1)
+
+    def _next_chapter(self) -> None:
+        if self._current_chapter_index < len(self.model.spine) - 1:
+            self._load_chapter(self._current_chapter_index + 1)
+
+    def _on_page_jumped(self, value: int) -> None:
+        idx, pct = self.model.page_to_chapter(value)
+        self._load_chapter(idx, scroll_percent=pct)
+
+    def _anchor_clicked(self, url: QUrl) -> None:
+        path = url.path()
+        if path.startswith("/"):
+            path = path[1:]
+        if path in self.model._href_to_index:
+            self._load_chapter(self.model._href_to_index[path], full_href=url.url())
+
+    def _update_status(self) -> None:
+        m = self.model.metadata
+        text = f"{m.author} · {m.publish_date}"
+        self.status_lbl.setText(text)
+        self.status_lbl.setToolTip(f"{m.title} ({m.language})")
+
+        curr = self._current_page
+        self.page_slider.blockSignals(True)
+        self.page_spinbox.blockSignals(True)
+        self.page_slider.setValue(curr)
+        self.page_spinbox.setValue(curr)
+        self.page_slider.blockSignals(False)
+        self.page_spinbox.blockSignals(False)
+
+    def _load_chapter(self, index: int, scroll_value: int = 0, full_href: str | None = None, scroll_percent: float = 0.0) -> None:
+        if not (0 <= index < len(self.model.spine)):
+            return
+            
+        self._current_chapter_index = index
+        self._pending_scroll_value = scroll_value
+        self._current_page = self.model.chapter_to_page(index, scroll_percent)
+        
+        chapter = self.model.spine[index]
+        self.text_browser.setHtml(chapter.content_html.decode('utf-8', errors='replace'))
+        self._apply_styles()
+        
+        # Handle scrolling
+        sb = self.text_browser.verticalScrollBar()
+        if self._pending_scroll_value > 0:
+            sb.setValue(self._pending_scroll_value)
+            self._pending_scroll_value = 0
+        elif scroll_percent > 0:
+            sb.setValue(int(sb.maximum() * scroll_percent))
+            
+        if full_href and "#" in full_href:
+            fragment = full_href.split("#", 1)[1]
+            self.text_browser.scrollToAnchor(fragment)
+
+        self._update_status()
+
+    # Extras
+    def _apply_styles(self) -> None:
+        doc = self.text_browser.document()
+        font = doc.defaultFont()
+        font.setPointSize(self._font_size_px)
+        doc.setDefaultFont(font)
+        
+        if self._dark_mode:
+            self.text_browser.setStyleSheet("background-color: #1e1e1e; color: #d4d4d4;")
+        else:
+            self.text_browser.setStyleSheet("")
+
+    def _adjust_font(self, delta: int) -> None:
+        self._font_size_px = max(10, min(28, self._font_size_px + delta))
+        self._apply_styles()
+
+    def _toggle_theme(self) -> None:
+        self._dark_mode = self.theme_btn.isChecked()
+        self.theme_btn.setText("☀️" if self._dark_mode else "🌙")
+        self._apply_styles()
+
+    def _find_next(self) -> None:
+        text = self.search_input.text()
+        if text:
+            self.text_browser.find(text)
+
+    def _get_progress_key(self) -> str:
+        return f"epub_progress_simple_{hashlib.sha256(self.filepath.encode('utf-8')).hexdigest()}"
+
+    def _restore_progress(self) -> None:
+        key = self._get_progress_key()
+        saved: dict = Config().get("viewer", key, default={}) # type: ignore
+        if isinstance(saved, dict) and saved:
+            self._current_chapter_index = int(saved.get("chapter", 0))
+            self._pending_scroll_value = int(saved.get("scroll_value", 0))
+
+    def cleanup(self) -> None:
+        if EBOOK_AVAILABLE:
+            key = self._get_progress_key()
+            Config().set(
+                "viewer",
+                key,
+                {
+                    "chapter": self._current_chapter_index,
+                    "scroll_value": self.text_browser.verticalScrollBar().value(),
+                },
+            )
+        super().cleanup()
 
 
 def get_epub_panel_class() -> type[BaseViewerPanel]:

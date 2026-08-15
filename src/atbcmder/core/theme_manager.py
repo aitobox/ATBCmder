@@ -311,7 +311,8 @@ QHeaderView::section {
     border: none;
     border-bottom: 1px solid #D8E6F5;
     border-right: 1px solid #C8DCF0;
-    padding: 5px 8px;
+    padding: 4px 8px;
+    min-height: 24px;
     font-weight: 500;
     font-size: 13px;
 }

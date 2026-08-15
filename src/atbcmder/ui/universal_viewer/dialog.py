@@ -288,7 +288,7 @@ class UniversalViewerDialog(QMainWindow):
 
     def closeEvent(self, event) -> None:
         """Clean up background workers and unsubscribe event listeners."""
-        if hasattr(self, "_unsubscribe_i18n") and self._unsubscribe_i18n:
+        if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
             self._unsubscribe_i18n()
 
         for i in range(self.stack.count()):

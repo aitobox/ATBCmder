@@ -129,9 +129,9 @@ class TextPanel(BaseViewerPanel):
 
     def _setup_ui(self) -> None:
         """Initialize UI layout, code viewer, search bar, nav bar, and status bar."""
-        self.layout = QVBoxLayout(self)
-        self.layout.setContentsMargins(0, 0, 0, 0)
-        self.layout.setSpacing(0)
+        self._main_layout = QVBoxLayout(self)
+        self._main_layout.setContentsMargins(0, 0, 0, 0)
+        self._main_layout.setSpacing(0)
 
         # 1. Main Code & Text Viewer Widget
         self.code_viewer = CodeViewerWidget(self)
@@ -142,7 +142,7 @@ class TextPanel(BaseViewerPanel):
         # 2. Pygments Syntax Highlighter
         self.highlighter = PygmentsHighlighter(self.code_viewer.document())
 
-        self.layout.addWidget(self.code_viewer, stretch=1)
+        self._main_layout.addWidget(self.code_viewer, stretch=1)
 
         # Overlay Loading Label
         self.overlay_label = QLabel(self.code_viewer)
@@ -155,7 +155,7 @@ class TextPanel(BaseViewerPanel):
         # 3. Interactive Search Bar (Hidden by default)
         self.search_bar = ViewerSearchBar(self)
         self.search_bar.hide()
-        self.layout.addWidget(self.search_bar)
+        self._main_layout.addWidget(self.search_bar)
 
         # 4. Pagination/Chunking Navigation Bar (Visible only when file > 1MB)
         self.nav_widget = QWidget(self)
@@ -174,11 +174,11 @@ class TextPanel(BaseViewerPanel):
         self.nav_layout.addWidget(self.offset_label)
 
         self.nav_widget.hide()
-        self.layout.addWidget(self.nav_widget)
+        self._main_layout.addWidget(self.nav_widget)
 
         # 5. Bottom Status Bar
         self.status_bar = ViewerStatusBar(self)
-        self.layout.addWidget(self.status_bar)
+        self._main_layout.addWidget(self.status_bar)
 
         # 6. Tail Watcher
         self.tail_watcher = FileTailWatcher(self)

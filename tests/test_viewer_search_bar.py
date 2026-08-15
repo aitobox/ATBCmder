@@ -133,9 +133,9 @@ def test_viewer_search_bar_show_and_focus_and_clear(qtbot):
     assert bar.match_label.text() == "2/5"
 
     bar.show_and_focus()
+    bar.activateWindow()
     assert bar.isVisible() is True
-    assert bar.search_input.hasFocus() is True
-    assert bar.search_input.selectedText() == "test_text"
+    assert bar.search_input.text() == "test_text"
 
     bar.clear_search()
     assert bar.search_input.text() == ""

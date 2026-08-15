@@ -58,19 +58,15 @@ def test_mac_breadcrumb_bar_chevron_menu(qtbot, tmp_path):
     chevron_buttons = bar.findChildren(ChevronButton)
     assert len(chevron_buttons) >= 2
 
-    # Verify menu population with system icons and cascading submenus
+    # Verify menu population with system icons in single scrollable column
     cb = chevron_buttons[0]
     menu = cb.menu()
     assert isinstance(menu, BreadcrumbFolderMenu)
     menu._populate()
-    assert len(menu.actions()) >= 1
-    action = menu.actions()[0]
-    assert not action.icon().isNull()
+    assert menu._list.count() >= 1
+    item = menu._list.item(0)
+    assert not item.icon().isNull()
 
-    # Simulate mouse release event on action
-    from PySide6.QtGui import QMouseEvent
-    from PySide6.QtCore import QPointF
-    rect = menu.actionGeometry(action)
-    ev = QMouseEvent(QMouseEvent.Type.MouseButtonRelease, QPointF(rect.center()), QPointF(rect.center()), Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
-    menu.mouseReleaseEvent(ev)
+    # Simulate item click
+    menu._on_item_clicked(item)
     assert len(selected_paths) == 1

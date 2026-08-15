@@ -70,9 +70,10 @@ class FileTableView(QTableView):
         self.verticalHeader().setVisible(False)
         self.verticalHeader().setDefaultSectionSize(22)
 
-        # Adjust headers
-        header = MacHeaderView(Qt.Orientation.Horizontal, self)
-        self.setHorizontalHeader(header)
+        # Adjust headers — use the native header (same as v1.4.2).
+        # Do NOT call setHorizontalHeader() with a new widget; that severs
+        # Qt's internal sort-signal connections and sets sectionsClickable=False.
+        header = self.horizontalHeader()
         header.setSectionsMovable(True)
         header.setStretchLastSection(True)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)

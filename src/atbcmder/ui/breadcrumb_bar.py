@@ -222,13 +222,12 @@ class BreadcrumbFolderMenu(QFrame):
         if is_dark:
             self._container.setStyleSheet("""
                 QFrame#CascadeContainer {
+                    background: transparent;
+                }
+                QListWidget {
                     background-color: #2C2C2E;
                     border: 1px solid #3A3A3C;
                     border-radius: 8px;
-                }
-                QListWidget {
-                    background: transparent;
-                    border: none;
                     outline: none;
                     font-size: 13px;
                     color: #FFFFFF;
@@ -247,13 +246,12 @@ class BreadcrumbFolderMenu(QFrame):
         else:
             self._container.setStyleSheet("""
                 QFrame#CascadeContainer {
+                    background: transparent;
+                }
+                QListWidget {
                     background-color: #FFFFFF;
                     border: 1px solid #D0D0D4;
                     border-radius: 8px;
-                }
-                QListWidget {
-                    background: transparent;
-                    border: none;
                     outline: none;
                     font-size: 13px;
                     color: #1A1A1A;
@@ -330,7 +328,7 @@ class BreadcrumbFolderMenu(QFrame):
             calc_height = min(380, max(60, len(subdirs) * 26 + 10))
             list_widget.setFixedSize(calc_width, calc_height)
 
-        self._layout.addWidget(list_widget)
+        self._layout.addWidget(list_widget, 0, Qt.AlignmentFlag.AlignTop)
         self._columns.append((list_widget, path))
         self.adjustSize()
         return list_widget

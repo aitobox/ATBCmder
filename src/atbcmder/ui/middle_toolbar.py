@@ -3,13 +3,14 @@ from __future__ import annotations
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QBoxLayout, QToolButton, QFrame, QSizePolicy
 )
-from PySide6.QtCore import Qt, Signal, QSize
-from PySide6.QtGui import QMouseEvent
+from PySide6.QtCore import Qt, Signal, QSize, QRect
+from PySide6.QtGui import QMouseEvent, QPainter, QColor, QPen
 
 from atbcmder.core.toolbar_manager import ToolbarDef
 from atbcmder.ui.utils import get_action_icon
 from atbcmder.ui.segmented_control import MacSegmentedControl
 from atbcmder.core.theme_manager import ThemeManager
+
 
 class MiddleToolBarWidget(QWidget):
     panel_ratio_changed = Signal(float)
@@ -21,13 +22,14 @@ class MiddleToolBarWidget(QWidget):
         self._is_horizontal_panels = False
         self._last_cfg = None
         
+        self.setMouseTracking(True)
         self.setCursor(Qt.CursorShape.SplitHCursor)
         self.setFixedWidth(40)
         self.setMinimumHeight(100)
         
         self.layout = QBoxLayout(QBoxLayout.Direction.TopToBottom, self)
-        self.layout.setContentsMargins(2, 2, 2, 2)
-        self.layout.setSpacing(2)
+        self.layout.setContentsMargins(4, 6, 4, 6)
+        self.layout.setSpacing(4)
         
         self._dragging = False
         self._drag_start_pos = 0
@@ -44,16 +46,16 @@ class MiddleToolBarWidget(QWidget):
 
         if is_horizontal:
             self.setCursor(Qt.CursorShape.SplitVCursor)
-            self.setFixedHeight(36)
+            self.setFixedHeight(38)
             self.setMinimumWidth(100)
             self.setMaximumWidth(16777215)
             self.setMinimumHeight(0)
-            self.setMaximumHeight(36)
+            self.setMaximumHeight(38)
             self.setStyleSheet("""
                 MiddleToolBarWidget {
-                    border-top: 1px solid rgba(128, 128, 128, 0.2);
-                    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
-                    background: transparent;
+                    border-top: 1px solid #D8E6F5;
+                    border-bottom: 1px solid #D8E6F5;
+                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FAFCFF, stop:1 #F2F7FD);
                 }
             """)
         else:
@@ -68,9 +70,9 @@ class MiddleToolBarWidget(QWidget):
             self.setMaximumWidth(w)
             self.setStyleSheet("""
                 MiddleToolBarWidget {
-                    border-left: 1px solid rgba(128, 128, 128, 0.2);
-                    border-right: 1px solid rgba(128, 128, 128, 0.3);
-                    background: transparent;
+                    border-left: 1px solid #D8E6F5;
+                    border-right: 1px solid #D8E6F5;
+                    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #FAFCFF, stop:1 #F2F7FD);
                 }
             """)
 
@@ -78,6 +80,33 @@ class MiddleToolBarWidget(QWidget):
             item = self.layout.itemAt(i)
             if item and item.widget() and isinstance(item.widget(), QFrame):
                 item.widget().setFrameShape(QFrame.Shape.VLine if is_horizontal else QFrame.Shape.HLine)
+
+    def paintEvent(self, event) -> None:
+        super().paintEvent(event)
+        # Draw subtle macOS-style grip dots in the stretch areas
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        dot_color = QColor("#A8C5E6")
+        painter.setBrush(dot_color)
+        painter.setPen(Qt.PenStyle.NoPen)
+
+        w = self.width()
+        h = self.height()
+
+        if not self._is_horizontal_panels:
+            # Vertical bar: draw grip dots at top and bottom margins
+            cx = w // 2
+            for dy in [8, 14, 20]:
+                painter.drawEllipse(cx - 1, dy, 3, 3)
+            for dy in [h - 22, h - 16, h - 10]:
+                painter.drawEllipse(cx - 1, dy, 3, 3)
+        else:
+            # Horizontal bar: draw grip dots at left and right margins
+            cy = h // 2
+            for dx in [8, 14, 20]:
+                painter.drawEllipse(dx, cy - 1, 3, 3)
+            for dx in [w - 22, w - 16, w - 10]:
+                painter.drawEllipse(dx, cy - 1, 3, 3)
 
     def get_ratio(self) -> float:
         return self._ratio
@@ -157,7 +186,7 @@ class MiddleToolBarWidget(QWidget):
                 self.layout.addWidget(line)
             elif tb_item.item_type == "button":
                 btn = QToolButton()
-                btn.setCursor(Qt.CursorShape.ArrowCursor)
+                btn.setCursor(Qt.CursorShape.PointingHandCursor)
                 icon = get_action_icon(tb_item.command_id, tb_item.icon_name)
                 btn.setIcon(icon)
                 
@@ -193,13 +222,13 @@ class MiddleToolBarWidget(QWidget):
         show_captions = cfg.get("middle_toolbar", "show_captions", default=False)
 
         if self._is_horizontal_panels:
-            self.setFixedHeight(button_size + 6)
+            self.setFixedHeight(button_size + 10)
             self.setMinimumWidth(100)
             self.setMaximumWidth(16777215)
             self.setMinimumHeight(0)
-            self.setMaximumHeight(button_size + 6)
+            self.setMaximumHeight(button_size + 10)
         else:
-            w = button_size + 6
+            w = button_size + 10
             self.setFixedWidth(w)
             self.setMinimumHeight(100)
             self.setMaximumHeight(16777215)
@@ -212,9 +241,11 @@ class MiddleToolBarWidget(QWidget):
             if isinstance(w, QToolButton):
                 w.setIconSize(QSize(icon_size, icon_size))
                 w.setFixedSize(QSize(button_size, button_size))
+                w.setCursor(Qt.CursorShape.PointingHandCursor)
                 w.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon if show_captions else Qt.ToolButtonStyle.ToolButtonIconOnly)
                 if flat_buttons:
-                    w.setStyleSheet("QToolButton { border: none; background: transparent; } QToolButton:hover { background: rgba(128,128,128,0.2); }")
+                    w.setStyleSheet("QToolButton { border: none; background: transparent; border-radius: 4px; } QToolButton:hover { background: rgba(0, 122, 255, 0.12); }")
                 else:
-                    w.setStyleSheet("QToolButton { border: 1px solid gray; border-radius: 2px; background: #e0e0e0; }")
+                    w.setStyleSheet("QToolButton { border: 1px solid #D2E3F4; border-radius: 4px; background: #FFFFFF; } QToolButton:hover { background: #EBF3FC; }")
+
 

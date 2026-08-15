@@ -21,11 +21,11 @@ QSplitter::handle {
     background-color: transparent;
 }
 QSplitter::handle:horizontal {
-    width: 6px;
+    width: 8px;
     background: transparent;
 }
 QSplitter::handle:vertical {
-    height: 6px;
+    height: 8px;
     background: transparent;
 }
 QSplitter::handle:hover,

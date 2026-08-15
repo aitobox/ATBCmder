@@ -31,6 +31,7 @@ from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
 from .macos_tabbar import MacNativeTabBar
+from .macos_headerview import MacHeaderView
 from ..locale.tooltips_text import TooltipsFilePanel
 from ..core.theme_manager import ThemeManager
 
@@ -70,7 +71,8 @@ class FileTableView(QTableView):
         self.verticalHeader().setDefaultSectionSize(22)
 
         # Adjust headers
-        header = self.horizontalHeader()
+        header = MacHeaderView(Qt.Orientation.Horizontal, self)
+        self.setHorizontalHeader(header)
         header.setSectionsMovable(True)
         header.setStretchLastSection(True)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)

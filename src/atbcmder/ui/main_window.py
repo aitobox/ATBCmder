@@ -309,7 +309,7 @@ class MainWindow(QMainWindow):
             total_size = self.height() if self._horizontal_mode else self.width()
             self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
             self.splitter.setChildrenCollapsible(False)
-            self.splitter.setHandleWidth(6)
+            self.splitter.setHandleWidth(8)
         else:
             self.panels_container = QWidget(self)
             self.panels_layout = QBoxLayout(

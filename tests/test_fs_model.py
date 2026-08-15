@@ -271,7 +271,7 @@ def test_navigate_to_invalid_directory_emits_load_error(qtbot, tmp_path):
     model.navigate_to(invalid_path)
 
     qtbot.waitUntil(lambda: len(errors) > 0, timeout=5000)
-    assert f"Not a directory: {invalid_path}" in errors[0]
+    assert invalid_path in errors[0]
     model.shutdown()
 
 

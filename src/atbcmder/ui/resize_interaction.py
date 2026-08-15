@@ -25,7 +25,8 @@ class HeaderResizeCursorController(QObject):
         self._viewport.installEventFilter(self)
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
-        if watched is not self._viewport:
+        viewport = getattr(self, "_viewport", None)
+        if viewport is None or watched is not viewport:
             return False
         if event.type() == QEvent.Type.MouseMove:
             mouse_event = event

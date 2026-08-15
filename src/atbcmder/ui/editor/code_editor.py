@@ -44,6 +44,11 @@ class CodeEditorWidget(CodeViewerWidget):
         """Set the number of spaces per tab indentation level."""
         self._tab_size = max(1, size)
 
+    @property
+    def line_number_area(self) -> QWidget:
+        """Return the line number area gutter widget."""
+        return self._line_number_area
+
     def set_language(self, filepath_or_ext: str) -> None:
         """Set the syntax highlighting language based on filename or extension.
 

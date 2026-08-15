@@ -1,0 +1,1079 @@
+"""
+EditorWindow — Top-level non-modal text and code editor window for ATBCmder.
+
+Features:
+- Non-modal, multiple concurrent instances.
+- Pygments syntax highlighting, line numbers gutter, and smart indentation.
+- Interactive Find and Replace bar with regex and match counting.
+- Comprehensive status bar with cursor position, selection stats, dirty badge,
+  encoding selector, and EOL switcher.
+- Atomic safe file save and Save As.
+- Unsaved changes protection on close.
+- Full internationalization (i18n).
+"""
+from __future__ import annotations
+
+import logging
+import os
+import re
+import tempfile
+from typing import Any, Optional
+
+import chardet
+from PySide6.QtCore import QEventLoop, Qt
+from PySide6.QtGui import (
+    QAction,
+    QCloseEvent,
+    QColor,
+    QKeySequence,
+    QTextCursor,
+    QTextFormat,
+)
+from PySide6.QtWidgets import (
+    QFileDialog,
+    QInputDialog,
+    QMainWindow,
+    QMessageBox,
+    QPlainTextEdit,
+    QTextEdit,
+    QToolBar,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ...core.i18n import on_language_changed, tr
+from .code_editor import CodeEditorWidget
+from .replace_bar import EditorReplaceBar
+from .status_bar import EditorStatusBar
+
+_log = logging.getLogger(__name__)
+
+# Mapping from UI display encoding names to Python codec names
+ENCODING_CODEC_MAP: dict[str, str] = {
+    "UTF-8": "utf-8",
+    "UTF-8 with BOM": "utf-8-sig",
+    "GB18030": "gb18030",
+    "GBK": "gbk",
+    "Big5": "big5",
+    "Shift-JIS": "shift_jis",
+    "EUC-JP": "euc_jp",
+    "EUC-KR": "euc_kr",
+    "Windows-1252": "cp1252",
+    "ISO-8859-1": "latin1",
+    "ASCII": "ascii",
+    "UTF-16 LE": "utf-16-le",
+    "UTF-16 BE": "utf-16-be",
+}
+
+
+class EditorWindow(QMainWindow):
+    """Non-modal, top-level text and code editor window for ATBCmder (F4)."""
+
+    def __init__(self, filepath: str = "", parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent, Qt.WindowType.Window)
+        self.filepath: str = os.path.abspath(filepath) if filepath else ""
+        self._is_dirty: bool = False
+        self._is_loading: bool = False
+        self._current_encoding: str = "UTF-8"
+        self._eol_format: str = "LF"
+
+        # Search state
+        self._search_matches: list[tuple[int, int]] = []
+        self._current_match_index: int = -1
+
+        # Modal event loop reference for backward-compatible exec()
+        self._modal_loop: Optional[QEventLoop] = None
+
+        self.resize(800, 600)
+
+        self._setup_ui()
+        self._build_menus()
+        self._build_toolbar()
+        self._connect_signals()
+
+        if self.filepath:
+            self.load_file(self.filepath)
+        else:
+            self._update_title()
+
+        self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
+
+    # ------------------------------------------------------------------
+    # Properties
+    # ------------------------------------------------------------------
+
+    @property
+    def is_dirty(self) -> bool:
+        """Return whether the document has unsaved modifications."""
+        return self._is_dirty
+
+    @property
+    def encoding(self) -> str:
+        """Return the current character encoding name."""
+        if hasattr(self, "status_bar"):
+            return self.status_bar.current_encoding
+        return self._current_encoding
+
+    @encoding.setter
+    def encoding(self, enc: str) -> None:
+        self._current_encoding = enc
+        if hasattr(self, "status_bar"):
+            self.status_bar.update_encoding(enc)
+
+    @property
+    def eol_format(self) -> str:
+        """Return the current EOL format ('LF', 'CRLF', 'CR')."""
+        if hasattr(self, "status_bar"):
+            return self.status_bar.eol_format
+        return self._eol_format
+
+    @eol_format.setter
+    def eol_format(self, eol: str) -> None:
+        self._eol_format = eol
+        if hasattr(self, "status_bar"):
+            self.status_bar.update_eol_format(eol)
+
+    # ------------------------------------------------------------------
+    # UI Setup
+    # ------------------------------------------------------------------
+
+    def _setup_ui(self) -> None:
+        """Initialize central widget, code editor, replace bar, and status bar."""
+        central_widget = QWidget(self)
+        self.setCentralWidget(central_widget)
+
+        layout = QVBoxLayout(central_widget)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+
+        # 1. Code Editor Widget
+        self.code_editor = CodeEditorWidget(self)
+        self.text_edit = self.code_editor  # Compatibility alias
+        layout.addWidget(self.code_editor, stretch=1)
+
+        # 2. Replace Bar (collapsible / docked below editor)
+        self.replace_bar = EditorReplaceBar(self)
+        self.replace_bar.hide()
+        layout.addWidget(self.replace_bar)
+
+        # 3. Status Bar
+        self.status_bar = EditorStatusBar(self)
+        layout.addWidget(self.status_bar)
+
+    def _build_menus(self) -> None:
+        """Build File, Edit, Search, View, and Help menu bar."""
+        menubar = self.menuBar()
+
+        # --- File Menu ---
+        self._menu_file = menubar.addMenu(tr("&File"))
+
+        self._action_save = QAction(tr("&Save"), self)
+        self._action_save.setShortcut(QKeySequence.StandardKey.Save)
+        self._action_save.triggered.connect(lambda: self.save_file())
+        self._menu_file.addAction(self._action_save)
+
+        self._action_save_as = QAction(tr("Save &As..."), self)
+        self._action_save_as.setShortcut(QKeySequence.StandardKey.SaveAs)
+        self._action_save_as.triggered.connect(self.save_file_as)
+        self._menu_file.addAction(self._action_save_as)
+
+        self._action_reload = QAction(tr("&Reload / Revert"), self)
+        self._action_reload.setShortcut(QKeySequence.StandardKey.Refresh)
+        self._action_reload.triggered.connect(lambda: self.reload_file())
+        self._menu_file.addAction(self._action_reload)
+
+        self._menu_file.addSeparator()
+
+        self._action_close = QAction(tr("&Close"), self)
+        self._action_close.setShortcut(QKeySequence.StandardKey.Close)
+        self._action_close.triggered.connect(self.close)
+        self._menu_file.addAction(self._action_close)
+
+        # --- Edit Menu ---
+        self._menu_edit = menubar.addMenu(tr("&Edit"))
+
+        self._action_undo = QAction(tr("&Undo"), self)
+        self._action_undo.setShortcut(QKeySequence.StandardKey.Undo)
+        self._action_undo.triggered.connect(self.code_editor.undo)
+        self._menu_edit.addAction(self._action_undo)
+
+        self._action_redo = QAction(tr("&Redo"), self)
+        self._action_redo.setShortcut(QKeySequence.StandardKey.Redo)
+        self._action_redo.triggered.connect(self.code_editor.redo)
+        self._menu_edit.addAction(self._action_redo)
+
+        self._menu_edit.addSeparator()
+
+        self._action_cut = QAction(tr("Cu&t"), self)
+        self._action_cut.setShortcut(QKeySequence.StandardKey.Cut)
+        self._action_cut.triggered.connect(self.code_editor.cut)
+        self._menu_edit.addAction(self._action_cut)
+
+        self._action_copy = QAction(tr("&Copy"), self)
+        self._action_copy.setShortcut(QKeySequence.StandardKey.Copy)
+        self._action_copy.triggered.connect(self.code_editor.copy)
+        self._menu_edit.addAction(self._action_copy)
+
+        self._action_paste = QAction(tr("&Paste"), self)
+        self._action_paste.setShortcut(QKeySequence.StandardKey.Paste)
+        self._action_paste.triggered.connect(self.code_editor.paste)
+        self._menu_edit.addAction(self._action_paste)
+
+        self._action_select_all = QAction(tr("Select &All"), self)
+        self._action_select_all.setShortcut(QKeySequence.StandardKey.SelectAll)
+        self._action_select_all.triggered.connect(self.code_editor.selectAll)
+        self._menu_edit.addAction(self._action_select_all)
+
+        self._menu_edit.addSeparator()
+
+        self._action_indent = QAction(tr("Indent Selection"), self)
+        self._action_indent.setShortcut(Qt.Key.Key_Tab)
+        self._action_indent.triggered.connect(self.code_editor.indent_selection)
+        self._menu_edit.addAction(self._action_indent)
+
+        self._action_unindent = QAction(tr("Unindent Selection"), self)
+        self._action_unindent.setShortcut(Qt.Key.Key_Backtab)
+        self._action_unindent.triggered.connect(self.code_editor.unindent_selection)
+        self._menu_edit.addAction(self._action_unindent)
+
+        # --- Search Menu ---
+        self._menu_search = menubar.addMenu(tr("&Search"))
+
+        self._action_find = QAction(tr("&Find..."), self)
+        self._action_find.setShortcut(QKeySequence.StandardKey.Find)
+        self._action_find.triggered.connect(self.show_find)
+        self._menu_search.addAction(self._action_find)
+
+        self._action_replace = QAction(tr("&Replace..."), self)
+        self._action_replace.setShortcut(QKeySequence.StandardKey.Replace)
+        self._action_replace.triggered.connect(self.show_replace)
+        self._menu_search.addAction(self._action_replace)
+
+        self._action_find_next = QAction(tr("Find &Next"), self)
+        self._action_find_next.setShortcut(QKeySequence.StandardKey.FindNext)
+        self._action_find_next.triggered.connect(lambda: self.perform_find(True))
+        self._menu_search.addAction(self._action_find_next)
+
+        self._action_find_prev = QAction(tr("Find &Previous"), self)
+        self._action_find_prev.setShortcut(QKeySequence.StandardKey.FindPrevious)
+        self._action_find_prev.triggered.connect(lambda: self.perform_find(False))
+        self._menu_search.addAction(self._action_find_prev)
+
+        self._menu_search.addSeparator()
+
+        self._action_goto_line = QAction(tr("&Go to Line..."), self)
+        self._action_goto_line.setShortcut(QKeySequence("Ctrl+G"))
+        self._action_goto_line.triggered.connect(lambda: self.goto_line())
+        self._menu_search.addAction(self._action_goto_line)
+
+        # --- View Menu ---
+        self._menu_view = menubar.addMenu(tr("&View"))
+
+        self._action_wrap = QAction(tr("&Word Wrap"), self)
+        self._action_wrap.setCheckable(True)
+        self._action_wrap.setChecked(True)
+        self._action_wrap.setShortcut(QKeySequence("Alt+W"))
+        self._action_wrap.triggered.connect(self.toggle_word_wrap)
+        self._menu_view.addAction(self._action_wrap)
+
+        self._action_line_nums = QAction(tr("&Line Numbers"), self)
+        self._action_line_nums.setCheckable(True)
+        self._action_line_nums.setChecked(True)
+        self._action_line_nums.setShortcut(QKeySequence("Alt+L"))
+        self._action_line_nums.triggered.connect(self.toggle_line_numbers)
+        self._menu_view.addAction(self._action_line_nums)
+
+        self._menu_view.addSeparator()
+
+        self._action_zoom_in = QAction(tr("Zoom &In"), self)
+        self._action_zoom_in.setShortcut(QKeySequence.StandardKey.ZoomIn)
+        self._action_zoom_in.triggered.connect(self.zoom_in)
+        self._menu_view.addAction(self._action_zoom_in)
+
+        self._action_zoom_out = QAction(tr("Zoom &Out"), self)
+        self._action_zoom_out.setShortcut(QKeySequence.StandardKey.ZoomOut)
+        self._action_zoom_out.triggered.connect(self.zoom_out)
+        self._menu_view.addAction(self._action_zoom_out)
+
+        self._action_zoom_reset = QAction(tr("&Reset Zoom"), self)
+        self._action_zoom_reset.setShortcut(QKeySequence("Ctrl+0"))
+        self._action_zoom_reset.triggered.connect(self.zoom_reset)
+        self._menu_view.addAction(self._action_zoom_reset)
+
+        # --- Help Menu ---
+        self._menu_help = menubar.addMenu(tr("&Help"))
+
+        self._action_about = QAction(tr("&About Editor"), self)
+        self._action_about.triggered.connect(self._show_about_dialog)
+        self._menu_help.addAction(self._action_about)
+
+    def _build_toolbar(self) -> None:
+        """Build top quick-action toolbar."""
+        self.toolbar = self.addToolBar(tr("Editor"))
+        self.toolbar.setObjectName("EditorToolBar")
+        self.toolbar.setMovable(False)
+
+        # File actions
+        self.toolbar.addAction(self._action_save)
+        self.toolbar.addAction(self._action_save_as)
+        self.toolbar.addSeparator()
+
+        # Edit actions
+        self.toolbar.addAction(self._action_undo)
+        self.toolbar.addAction(self._action_redo)
+        self.toolbar.addSeparator()
+
+        # Search actions
+        self.toolbar.addAction(self._action_find)
+        self.toolbar.addAction(self._action_replace)
+        self.toolbar.addSeparator()
+
+        # View actions
+        self.toolbar.addAction(self._action_wrap)
+        self.toolbar.addAction(self._action_line_nums)
+        self.toolbar.addSeparator()
+        self.toolbar.addAction(self._action_zoom_in)
+        self.toolbar.addAction(self._action_zoom_out)
+        self.toolbar.addAction(self._action_zoom_reset)
+
+    def _connect_signals(self) -> None:
+        """Connect child widget signals to internal handlers."""
+        # Code editor signals
+        self.code_editor.cursorPositionChanged.connect(self._on_cursor_position_changed)
+        self.code_editor.textChanged.connect(self._on_text_changed)
+
+        # Replace bar signals
+        self.replace_bar.search_text_changed.connect(self._on_search_query_changed)
+        self.replace_bar.find_next_requested.connect(lambda: self.perform_find(True))
+        self.replace_bar.find_prev_requested.connect(lambda: self.perform_find(False))
+        self.replace_bar.replace_requested.connect(self._on_replace_requested)
+        self.replace_bar.replace_all_requested.connect(self._on_replace_all_requested)
+        self.replace_bar.options_changed.connect(self._on_search_options_changed)
+        self.replace_bar.closed.connect(self._on_search_closed)
+
+        # Status bar signals
+        self.status_bar.reload_encoding_changed.connect(self._on_reload_encoding_selected)
+        self.status_bar.save_encoding_changed.connect(self._on_save_encoding_selected)
+        self.status_bar.eol_format_changed.connect(self._on_eol_format_selected)
+
+    # ------------------------------------------------------------------
+    # File Operations
+    # ------------------------------------------------------------------
+
+    def load_file(self, filepath: str, encoding: str | None = None) -> bool:
+        """Load file from disk into the editor buffer with encoding & EOL detection.
+
+        Args:
+            filepath: Path to the target file.
+            encoding: Optional specific encoding to decode with (e.g. 'UTF-8', 'GBK').
+
+        Returns:
+            True if loaded successfully, False otherwise.
+        """
+        self._is_loading = True
+        try:
+            abs_path = os.path.abspath(filepath)
+            if not os.path.exists(abs_path):
+                # New non-existent file: start with empty buffer
+                self.filepath = abs_path
+                self.code_editor.setPlainText("")
+                self._current_encoding = "UTF-8"
+                self._eol_format = "LF"
+                self.code_editor.set_language(abs_path)
+                self.status_bar.update_encoding(self._current_encoding)
+                self.status_bar.update_eol_format(self._eol_format)
+                self.status_bar.update_file_size(0)
+                self._set_dirty(False)
+                self._update_title()
+                return True
+
+            try:
+                with open(abs_path, "rb") as fh:
+                    raw = fh.read()
+            except OSError as exc:
+                QMessageBox.critical(
+                    self,
+                    tr("Error"),
+                    tr("Could not read file:\n%s") % str(exc),
+                )
+                return False
+
+            # Encoding detection
+            enc_name = "UTF-8"
+            codec_name = "utf-8"
+
+            if encoding and encoding != "Auto-detect":
+                enc_name = encoding
+                codec_name = ENCODING_CODEC_MAP.get(encoding, encoding.lower())
+            else:
+                # Check BOM headers
+                if raw.startswith(b"\xef\xbb\xbf"):
+                    enc_name = "UTF-8 with BOM"
+                    codec_name = "utf-8-sig"
+                elif raw.startswith(b"\xff\xfe"):
+                    enc_name = "UTF-16 LE"
+                    codec_name = "utf-16-le"
+                elif raw.startswith(b"\xfe\xff"):
+                    enc_name = "UTF-16 BE"
+                    codec_name = "utf-16-be"
+                else:
+                    sample = raw[:65536]
+                    try:
+                        detected = chardet.detect(sample)
+                        detected_enc = detected.get("encoding") or "utf-8"
+                        codec_name = detected_enc
+                        # Match to standard display name
+                        matched_display = None
+                        for disp, cod in ENCODING_CODEC_MAP.items():
+                            if cod.lower() == detected_enc.lower():
+                                matched_display = disp
+                                break
+                        enc_name = matched_display or detected_enc.upper()
+                    except Exception:
+                        enc_name = "UTF-8"
+                        codec_name = "utf-8"
+
+            # Decode text
+            try:
+                content = raw.decode(codec_name, errors="replace")
+            except (UnicodeDecodeError, LookupError):
+                content = raw.decode("utf-8", errors="replace")
+                enc_name = "UTF-8"
+
+            # Detect EOL format
+            eol = "LF"
+            if b"\r\n" in raw:
+                eol = "CRLF"
+            elif b"\n" in raw:
+                eol = "LF"
+            elif b"\r" in raw:
+                eol = "CR"
+
+            self.filepath = abs_path
+            self._current_encoding = enc_name
+            self._eol_format = eol
+
+            self.code_editor.setPlainText(content)
+            self.code_editor.set_language(abs_path)
+            self.status_bar.update_encoding(enc_name)
+            self.status_bar.update_eol_format(eol)
+            self.status_bar.update_file_size(len(raw))
+            self._set_dirty(False)
+            self._update_title()
+            return True
+        finally:
+            self._is_loading = False
+
+    def save_file(self, filepath: str | None = None) -> bool:
+        """Atomically save the current document to disk with selected EOL and encoding.
+
+        Args:
+            filepath: Target file path. If None, saves to self.filepath.
+
+        Returns:
+            True if saved successfully, False otherwise.
+        """
+        target_path = os.path.abspath(filepath) if filepath else self.filepath
+        if not target_path:
+            return self.save_file_as()
+
+        # 1. Normalize line endings
+        text = self.code_editor.toPlainText()
+        normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+
+        cur_eol = self.eol_format
+        if cur_eol == "CRLF":
+            encoded_text = normalized.replace("\n", "\r\n")
+        elif cur_eol == "CR":
+            encoded_text = normalized.replace("\n", "\r")
+        else:
+            encoded_text = normalized
+
+        # 2. Encode to target character set
+        cur_enc = self.encoding
+        codec_name = ENCODING_CODEC_MAP.get(cur_enc, cur_enc.lower())
+        try:
+            raw_data = encoded_text.encode(codec_name)
+        except UnicodeEncodeError as exc:
+            QMessageBox.critical(
+                self,
+                tr("Encoding Error"),
+                tr(
+                    "The document contains characters that cannot be encoded in %(encoding)s:\n%(error)s\n\n"
+                    "Please choose a different encoding (such as UTF-8) before saving."
+                )
+                % {"encoding": cur_enc, "error": str(exc)},
+            )
+            return False
+        except LookupError as exc:
+            QMessageBox.critical(
+                self,
+                tr("Encoding Error"),
+                tr("Unsupported encoding '%(encoding)s': %(error)s")
+                % {"encoding": self._current_encoding, "error": str(exc)},
+            )
+            return False
+
+        # 3. Atomic safe write via tempfile in same directory
+        target_dir = os.path.dirname(target_path) or "."
+        try:
+            os.makedirs(target_dir, exist_ok=True)
+            with tempfile.NamedTemporaryFile(
+                dir=target_dir,
+                delete=False,
+                prefix=".tmp_atb_edit_",
+                mode="wb",
+            ) as tmp:
+                tmp.write(raw_data)
+                tmp.flush()
+                os.fsync(tmp.fileno())
+                tmp_path = tmp.name
+
+            os.replace(tmp_path, target_path)
+        except OSError as exc:
+            # Clean up temp file if present
+            if "tmp_path" in locals() and os.path.exists(tmp_path):
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+            QMessageBox.critical(
+                self,
+                tr("Save Error"),
+                tr("Could not save file '%(path)s':\n%(error)s")
+                % {"path": target_path, "error": str(exc)},
+            )
+            return False
+
+        # 4. Update window and status bar states
+        self.filepath = target_path
+        self.code_editor.set_language(target_path)
+        self._set_dirty(False)
+        self.status_bar.update_file_size(len(raw_data))
+        self._update_title()
+        return True
+
+    def save_file_as(self) -> bool:
+        """Prompt user for a new file destination, then perform atomic save.
+
+        Returns:
+            True if saved, False if cancelled or failed.
+        """
+        initial_dir = os.path.dirname(self.filepath) if self.filepath else os.path.expanduser("~")
+        new_path, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("Save As"),
+            initial_dir,
+            tr("All Files (*)"),
+        )
+        if not new_path:
+            return False
+
+        return self.save_file(new_path)
+
+    def reload_file(self, encoding: str | None = None) -> bool:
+        """Reload file from disk, prompting if there are unsaved modifications.
+
+        Args:
+            encoding: Optional encoding to reload with.
+
+        Returns:
+            True if reloaded, False if cancelled or failed.
+        """
+        if self._is_dirty:
+            res = QMessageBox.question(
+                self,
+                tr("Reload File"),
+                tr("Discard unsaved changes and reload file from disk?"),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if res != QMessageBox.StandardButton.Yes:
+                return False
+
+        return self.load_file(self.filepath, encoding=encoding)
+
+    # ------------------------------------------------------------------
+    # Search, Replace & Navigation
+    # ------------------------------------------------------------------
+
+    def show_find(self) -> None:
+        """Open the search bar in Find mode."""
+        self.replace_bar.show_find()
+        self._update_search_matches()
+
+    def show_replace(self) -> None:
+        """Open the search bar in Replace mode."""
+        self.replace_bar.show_replace()
+        self._update_search_matches()
+
+    def _on_search_query_changed(self, text: str) -> None:
+        """Handle search input text change."""
+        self._update_search_matches()
+
+    def _on_search_options_changed(
+        self,
+        case_sensitive: bool,
+        whole_word: bool,
+        is_regex: bool,
+    ) -> None:
+        """Handle toggle of case sensitivity, whole word, or regex options."""
+        self._update_search_matches()
+
+    def _update_search_matches(self) -> None:
+        """Re-scan the document for all occurrences matching search options."""
+        query = self.replace_bar.search_text
+        if not query:
+            self._search_matches.clear()
+            self._current_match_index = -1
+            self.replace_bar.set_match_info(0, 0)
+            self._update_extra_selections()
+            return
+
+        doc_text = self.code_editor.toPlainText()
+        case_sensitive = self.replace_bar.case_sensitive
+        whole_word = self.replace_bar.whole_word
+        is_regex = self.replace_bar.is_regex
+
+        matches: list[tuple[int, int]] = []
+        try:
+            flags = 0 if case_sensitive else re.IGNORECASE
+            if is_regex:
+                pattern = r"\b(?:" + query + r")\b" if whole_word else query
+            else:
+                escaped = re.escape(query)
+                pattern = r"\b" + escaped + r"\b" if whole_word else escaped
+
+            regex = re.compile(pattern, flags)
+            matches = [(m.start(), m.end() - m.start()) for m in regex.finditer(doc_text)]
+        except re.error:
+            matches = []
+
+        self._search_matches = matches
+        total_count = len(matches)
+
+        if total_count == 0:
+            self._current_match_index = -1
+            self.replace_bar.set_match_info(0, 0)
+        else:
+            # Pick match closest to or at current cursor position
+            current_pos = self.code_editor.textCursor().selectionStart()
+            idx = 0
+            for i, (start, length) in enumerate(matches):
+                if start >= current_pos:
+                    idx = i
+                    break
+            self._current_match_index = idx
+            self.replace_bar.set_match_info(self._current_match_index + 1, total_count)
+            self._highlight_and_scroll_to_current_match()
+
+        self._update_extra_selections()
+
+    def perform_find(self, forward: bool = True) -> bool:
+        """Navigate to the next or previous search match.
+
+        Args:
+            forward: True for next match, False for previous match.
+
+        Returns:
+            True if a match was selected, False otherwise.
+        """
+        if not self._search_matches:
+            self._update_search_matches()
+
+        total = len(self._search_matches)
+        if total == 0:
+            return False
+
+        if forward:
+            self._current_match_index = (self._current_match_index + 1) % total
+        else:
+            self._current_match_index = (self._current_match_index - 1 + total) % total
+
+        self.replace_bar.set_match_info(self._current_match_index + 1, total)
+        self._highlight_and_scroll_to_current_match()
+        self._update_extra_selections()
+        return True
+
+    def perform_replace(self) -> bool:
+        """Replace the current match and advance to the next match.
+
+        Returns:
+            True if replaced, False otherwise.
+        """
+        if not self._search_matches or self._current_match_index < 0:
+            if not self.perform_find(True):
+                return False
+
+        if not (0 <= self._current_match_index < len(self._search_matches)):
+            return False
+
+        start, length = self._search_matches[self._current_match_index]
+        doc_text = self.code_editor.toPlainText()
+        matched_str = doc_text[start : start + length]
+        replace_text = self.replace_bar.replace_text
+
+        if self.replace_bar.is_regex:
+            try:
+                flags = 0 if self.replace_bar.case_sensitive else re.IGNORECASE
+                pattern = self.replace_bar.search_text
+                if self.replace_bar.whole_word:
+                    pattern = r"\b(?:" + pattern + r")\b"
+                regex = re.compile(pattern, flags)
+                m = regex.match(matched_str)
+                if m:
+                    replacement = m.expand(replace_text)
+                else:
+                    replacement = replace_text
+            except re.error:
+                replacement = replace_text
+        else:
+            replacement = replace_text
+
+        cursor = self.code_editor.textCursor()
+        cursor.beginEditBlock()
+        try:
+            cursor.setPosition(start)
+            cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
+            cursor.insertText(replacement)
+        finally:
+            cursor.endEditBlock()
+
+        self.code_editor.setTextCursor(cursor)
+        self._update_search_matches()
+        return True
+
+    def perform_replace_all(self) -> int:
+        """Replace all search occurrences across the document in a single undo block.
+
+        Returns:
+            Number of occurrences replaced.
+        """
+        query = self.replace_bar.search_text
+        if not query:
+            return 0
+
+        doc_text = self.code_editor.toPlainText()
+        case_sensitive = self.replace_bar.case_sensitive
+        whole_word = self.replace_bar.whole_word
+        is_regex = self.replace_bar.is_regex
+        replace_text = self.replace_bar.replace_text
+
+        try:
+            flags = 0 if case_sensitive else re.IGNORECASE
+            if is_regex:
+                pattern = r"\b(?:" + query + r")\b" if whole_word else query
+            else:
+                escaped = re.escape(query)
+                pattern = r"\b" + escaped + r"\b" if whole_word else escaped
+            regex = re.compile(pattern, flags)
+            matches = list(regex.finditer(doc_text))
+        except re.error:
+            return 0
+
+        if not matches:
+            return 0
+
+        cursor = QTextCursor(self.code_editor.document())
+        cursor.beginEditBlock()
+        count = 0
+        try:
+            # Replace from last match to first to maintain offset validity
+            for m in reversed(matches):
+                c = QTextCursor(self.code_editor.document())
+                c.setPosition(m.start())
+                c.setPosition(m.end(), QTextCursor.MoveMode.KeepAnchor)
+                if is_regex:
+                    try:
+                        repl = m.expand(replace_text)
+                    except re.error:
+                        repl = replace_text
+                else:
+                    repl = replace_text
+                c.insertText(repl)
+                count += 1
+        finally:
+            cursor.endEditBlock()
+
+        self._update_search_matches()
+        return count
+
+    def _on_replace_requested(self, search_text: str, replace_text: str) -> None:
+        """Slot for replace request from replace bar."""
+        self.perform_replace()
+
+    def _on_replace_all_requested(self, search_text: str, replace_text: str) -> None:
+        """Slot for replace-all request from replace bar."""
+        self.perform_replace_all()
+
+    def _highlight_and_scroll_to_current_match(self) -> None:
+        """Move cursor to current search match and center viewport."""
+        if 0 <= self._current_match_index < len(self._search_matches):
+            start, length = self._search_matches[self._current_match_index]
+            cursor = self.code_editor.textCursor()
+            cursor.setPosition(start)
+            cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
+            self.code_editor.setTextCursor(cursor)
+            self.code_editor.centerCursor()
+
+    def _update_extra_selections(self) -> None:
+        """Update editor extra selections with line highlight and search match markers."""
+        extra_selections: list[QTextEdit.ExtraSelection] = []
+        palette = self.code_editor.palette()
+        base_bg = palette.color(self.code_editor.backgroundRole())
+        is_dark = base_bg.lightness() < 128
+
+        # 1. Current line highlight
+        current_line_sel = QTextEdit.ExtraSelection()
+        line_color = QColor(48, 56, 70) if is_dark else QColor(235, 243, 255)
+        current_line_sel.format.setBackground(line_color)
+        current_line_sel.format.setProperty(QTextFormat.Property.FullWidthSelection, True)
+        current_line_sel.cursor = self.code_editor.textCursor()
+        current_line_sel.cursor.clearSelection()
+        extra_selections.append(current_line_sel)
+
+        # 2. Search match highlights
+        if self._search_matches:
+            match_color = QColor(180, 140, 20, 140) if is_dark else QColor(255, 235, 59, 150)
+            active_color = QColor(255, 179, 0, 220) if is_dark else QColor(255, 152, 0, 200)
+
+            for i, (start, length) in enumerate(self._search_matches):
+                sel = QTextEdit.ExtraSelection()
+                sel.format.setBackground(
+                    active_color if i == self._current_match_index else match_color
+                )
+                c = self.code_editor.textCursor()
+                c.setPosition(start)
+                c.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
+                sel.cursor = c
+                extra_selections.append(sel)
+
+        self.code_editor.setExtraSelections(extra_selections)
+
+    def _on_search_closed(self) -> None:
+        """Handle search bar close event."""
+        self._search_matches.clear()
+        self._current_match_index = -1
+        self._update_extra_selections()
+        self.code_editor.setFocus()
+
+    # ------------------------------------------------------------------
+    # View & Navigation Actions
+    # ------------------------------------------------------------------
+
+    def toggle_word_wrap(self) -> None:
+        """Toggle word wrap on the code editor."""
+        current = self.code_editor.lineWrapMode()
+        if current == QPlainTextEdit.LineWrapMode.NoWrap:
+            self.code_editor.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
+            self._action_wrap.setChecked(True)
+        else:
+            self.code_editor.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+            self._action_wrap.setChecked(False)
+
+    def toggle_line_numbers(self) -> None:
+        """Toggle line numbers gutter on the code editor."""
+        visible = not self.code_editor.line_numbers_visible()
+        self.code_editor.toggle_line_numbers(visible)
+        self._action_line_nums.setChecked(visible)
+
+    def zoom_in(self) -> None:
+        """Increase editor font size."""
+        self.code_editor.zoom_in()
+
+    def zoom_out(self) -> None:
+        """Decrease editor font size."""
+        self.code_editor.zoom_out()
+
+    def zoom_reset(self) -> None:
+        """Reset editor font size to default."""
+        self.code_editor.zoom_reset()
+
+    def goto_line(self, line_num: int | None = None) -> None:
+        """Move cursor to specified line number, prompting with dialog if not provided."""
+        total_lines = max(1, self.code_editor.document().blockCount())
+        current_line = self.code_editor.textCursor().blockNumber() + 1
+
+        if line_num is None:
+            val, ok = QInputDialog.getInt(
+                self,
+                tr("Go to Line"),
+                tr("Line number (1-%d):") % total_lines,
+                current_line,
+                1,
+                total_lines,
+            )
+            if not ok:
+                return
+            line_num = val
+
+        block = self.code_editor.document().findBlockByLineNumber(line_num - 1)
+        if block.isValid():
+            cursor = self.code_editor.textCursor()
+            cursor.setPosition(block.position())
+            self.code_editor.setTextCursor(cursor)
+            self.code_editor.centerCursor()
+
+    # ------------------------------------------------------------------
+    # Status & Event Handlers
+    # ------------------------------------------------------------------
+
+    def _set_dirty(self, is_dirty: bool) -> None:
+        """Update dirty modification flag and UI indicators."""
+        self._is_dirty = is_dirty
+        self.status_bar.set_dirty(is_dirty)
+        self._update_title()
+
+    def _update_title(self) -> None:
+        """Update window title based on file basename and dirty state."""
+        base = os.path.basename(self.filepath) if self.filepath else tr("Untitled")
+        star = "*" if self._is_dirty else ""
+        self.setWindowTitle(tr("Edit - %s%s") % (base, star))
+
+    def _on_text_changed(self) -> None:
+        """Handle text modifications in the editor buffer."""
+        if self._is_loading:
+            return
+        if not self._is_dirty:
+            self._set_dirty(True)
+
+    def _on_cursor_position_changed(self) -> None:
+        """Update cursor position, selection stats, and line highlights in status bar."""
+        cursor = self.code_editor.textCursor()
+        line = cursor.blockNumber() + 1
+        col = cursor.positionInBlock() + 1
+        total_lines = self.code_editor.document().blockCount()
+        self.status_bar.update_position(line, col, total_lines)
+
+        char_count = abs(cursor.selectionEnd() - cursor.selectionStart())
+        byte_count = len(cursor.selectedText().encode("utf-8", errors="replace")) if char_count > 0 else 0
+        self.status_bar.update_selection(char_count, byte_count)
+
+        self._update_extra_selections()
+
+    def _on_reload_encoding_selected(self, encoding_name: str) -> None:
+        """Handle user selection of reopen encoding from status bar menu."""
+        self.reload_file(encoding=encoding_name)
+
+    def _on_save_encoding_selected(self, encoding_name: str) -> None:
+        """Handle user selection of save encoding from status bar menu."""
+        self._current_encoding = encoding_name
+
+    def _on_eol_format_selected(self, eol_code: str) -> None:
+        """Handle user selection of EOL format from status bar menu."""
+        self._eol_format = eol_code
+
+    def _show_about_dialog(self) -> None:
+        """Show about editor dialog information."""
+        QMessageBox.information(
+            self,
+            tr("About Editor"),
+            tr("ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments syntax engine."),
+        )
+
+    # ------------------------------------------------------------------
+    # Modal Compatibility & Lifecycle
+    # ------------------------------------------------------------------
+
+    def exec(self) -> int:
+        """Compatibility method for modal execution.
+
+        Runs a local QEventLoop so callers expecting modal QDialog behavior
+        block until this window closes.
+        """
+        self.setWindowModality(Qt.WindowModality.ApplicationModal)
+        self.show()
+        loop = QEventLoop(self)
+        self._modal_loop = loop
+        loop.exec()
+        return 1
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        """Intercept window close to protect against losing unsaved changes."""
+        if self._is_dirty:
+            base = os.path.basename(self.filepath) if self.filepath else tr("Untitled")
+            res = QMessageBox.warning(
+                self,
+                tr("Unsaved Changes"),
+                tr("File '%s' has unsaved changes.\nDo you want to save them before closing?") % base,
+                QMessageBox.StandardButton.Save
+                | QMessageBox.StandardButton.Discard
+                | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Save,
+            )
+            if res == QMessageBox.StandardButton.Save:
+                if not self.save_file():
+                    event.ignore()
+                    return
+                event.accept()
+            elif res == QMessageBox.StandardButton.Discard:
+                event.accept()
+            else:
+                event.ignore()
+                return
+        else:
+            event.accept()
+
+        if event.isAccepted():
+            if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
+                self._unsubscribe_i18n()
+            if self._modal_loop and self._modal_loop.isRunning():
+                self._modal_loop.quit()
+
+    def keyPressEvent(self, event: Any) -> None:
+        """Dispatch window key events (Esc to close search bar or window)."""
+        if event.key() == Qt.Key.Key_Escape:
+            if self.replace_bar.isVisible():
+                self.replace_bar.close_bar()
+                event.accept()
+                return
+            self.close()
+            event.accept()
+            return
+
+        super().keyPressEvent(event)
+
+    def retranslate_ui(self) -> None:
+        """Update all user-facing strings across menus, toolbar, replace bar, and status bar."""
+        self._update_title()
+
+        # Menus
+        self._menu_file.setTitle(tr("&File"))
+        self._action_save.setText(tr("&Save"))
+        self._action_save_as.setText(tr("Save &As..."))
+        self._action_reload.setText(tr("&Reload / Revert"))
+        self._action_close.setText(tr("&Close"))
+
+        self._menu_edit.setTitle(tr("&Edit"))
+        self._action_undo.setText(tr("&Undo"))
+        self._action_redo.setText(tr("&Redo"))
+        self._action_cut.setText(tr("Cu&t"))
+        self._action_copy.setText(tr("&Copy"))
+        self._action_paste.setText(tr("&Paste"))
+        self._action_select_all.setText(tr("Select &All"))
+        self._action_indent.setText(tr("Indent Selection"))
+        self._action_unindent.setText(tr("Unindent Selection"))
+
+        self._menu_search.setTitle(tr("&Search"))
+        self._action_find.setText(tr("&Find..."))
+        self._action_replace.setText(tr("&Replace..."))
+        self._action_find_next.setText(tr("Find &Next"))
+        self._action_find_prev.setText(tr("Find &Previous"))
+        self._action_goto_line.setText(tr("&Go to Line..."))
+
+        self._menu_view.setTitle(tr("&View"))
+        self._action_wrap.setText(tr("&Word Wrap"))
+        self._action_line_nums.setText(tr("&Line Numbers"))
+        self._action_zoom_in.setText(tr("Zoom &In"))
+        self._action_zoom_out.setText(tr("Zoom &Out"))
+        self._action_zoom_reset.setText(tr("&Reset Zoom"))
+
+        self._menu_help.setTitle(tr("&Help"))
+        self._action_about.setText(tr("&About Editor"))
+
+        # Toolbar
+        self.toolbar.setWindowTitle(tr("Editor"))
+
+        # Child components
+        self.replace_bar.retranslate_ui()
+        self.status_bar.retranslate_ui()

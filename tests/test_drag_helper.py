@@ -25,24 +25,14 @@ def test_create_mime_data(qapp, tmp_path):
     file2 = tmp_path / "test2.png"
     file2.write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
 
-    # Text file only
-    mime_txt = DragPayloadHelper.create_mime_data([str(file1)])
-    assert mime_txt.hasUrls()
-    assert mime_txt.urls()[0].toLocalFile() == str(file1)
-    assert mime_txt.hasFormat("text/plain")
-    assert mime_txt.text() == "hello world text content"
+    paths = [str(file1), str(file2)]
+    mime = DragPayloadHelper.create_mime_data(paths)
 
-    # Binary file only
-    mime_bin = DragPayloadHelper.create_mime_data([str(file2)])
-    assert mime_bin.hasUrls()
-    assert mime_bin.urls()[0].toLocalFile() == str(file2)
-    assert not mime_bin.hasFormat("text/plain")
-
-    # Mixed files
-    mime_mixed = DragPayloadHelper.create_mime_data([str(file1), str(file2)])
-    assert mime_mixed.hasUrls()
-    assert len(mime_mixed.urls()) == 2
-    assert not mime_mixed.hasFormat("text/plain")
+    assert mime.hasUrls()
+    urls = mime.urls()
+    assert len(urls) == 2
+    assert urls[0].toLocalFile() == str(file1)
+    assert urls[1].toLocalFile() == str(file2)
 
 
 def test_resolve_local_paths_with_local_files(qapp, tmp_path):

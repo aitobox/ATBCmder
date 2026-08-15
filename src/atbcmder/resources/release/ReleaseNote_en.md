@@ -1,7 +1,13 @@
-CurrentVersion: 1.4.3
+CurrentVersion: 1.4.4
 
 Release Note:
 ===========
+
+## 1.4.4 (2026-08-15)
+
+- Typography Enhancements: increased font sizes across menus, buttons, tooltips, and settings dialog for better readability
+- Resize Cursor Fixes: restored missing mouse resize cursors on window edges, splitters, and table column headers
+- macOS UI Fixes: resolved black selection backgrounds on dropdown menus and fixed title overflows in group boxes
 
 ## 1.4.3 (2026-08-14)
 

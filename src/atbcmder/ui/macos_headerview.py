@@ -27,29 +27,23 @@ from __future__ import annotations
 
 from PySide6.QtCore import Qt, QEvent, QObject, QTimer
 from PySide6.QtGui import QCursor
-from PySide6.QtWidgets import QHeaderView, QWidget
+from PySide6.QtWidgets import QHeaderView, QWidget, QApplication
 
 
 class HeaderCursorExpander(QObject):
     """
     Widens the visual resize-cursor zone of a QHeaderView to ±HIT_PX pixels.
-
-    Usage::
-
-        expander = HeaderCursorExpander(table.horizontalHeader())
-        # Keep a reference so it isn't garbage-collected.
-        # HeaderCursorExpander parents itself to the header automatically.
+    Uses QApplication.setOverrideCursor to bypass QSS style overrides.
     """
 
-    HIT_PX: int = 10  # pixels either side of section boundary
+    HIT_PX: int = 10
 
     def __init__(self, header: QHeaderView) -> None:
-        super().__init__(header)   # header owns us → lifetime managed
+        super().__init__(header)
         self._hv = header
         self._pending_x: float = -1.0
+        self._cursor_overridden = False
 
-        # Zero-delay single-shot timer: fires after current event-dispatch
-        # chain finishes but before the next screen repaint.
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
         self._timer.setInterval(0)
@@ -57,36 +51,45 @@ class HeaderCursorExpander(QObject):
 
         header.viewport().installEventFilter(self)
 
-    # ------------------------------------------------------------------
-
     def eventFilter(self, obj: object, event: QEvent) -> bool:
         etype = event.type()
-        if etype == QEvent.Type.MouseMove:
+        if etype in (QEvent.Type.MouseMove, QEvent.Type.HoverMove):
             try:
                 self._pending_x = event.position().x()  # type: ignore[attr-defined]
             except AttributeError:
                 self._pending_x = float(event.x())      # type: ignore[attr-defined]
-            self._timer.start()   # (re)start; fires after Qt processes event
-        elif etype == QEvent.Type.Leave:
-            self._timer.stop()
-        return False  # never consume events — Qt handles everything natively
+            self._timer.start()
+        elif etype in (QEvent.Type.Leave, QEvent.Type.HoverLeave):
+            self._pending_x = -1.0
+            self._timer.start()
+        return False
 
     def _apply_cursor(self) -> None:
         x = self._pending_x
-        if x < 0:
-            return
         hv = self._hv
-        for i in range(hv.count()):
-            if hv.isSectionHidden(i):
-                continue
-            if hv.sectionResizeMode(i) != QHeaderView.ResizeMode.Interactive:
-                continue
-            boundary = hv.sectionViewportPosition(i) + hv.sectionSize(i)
-            if abs(x - boundary) <= self.HIT_PX:
-                hv.viewport().setCursor(QCursor(Qt.CursorShape.SplitHCursor))
-                return
-        # Not near any boundary: restore to inherited/default cursor
-        hv.viewport().unsetCursor()
+        in_zone = False
+
+        if x >= 0 and not hv.rect().isEmpty():
+            for i in range(hv.count()):
+                if hv.isSectionHidden(i):
+                    continue
+                if hv.sectionResizeMode(i) != QHeaderView.ResizeMode.Interactive:
+                    continue
+                boundary = hv.sectionViewportPosition(i) + hv.sectionSize(i)
+                if abs(x - boundary) <= self.HIT_PX:
+                    in_zone = True
+                    break
+
+        if in_zone and not self._cursor_overridden:
+            QApplication.setOverrideCursor(Qt.CursorShape.SplitHCursor)
+            self._cursor_overridden = True
+        elif not in_zone and self._cursor_overridden:
+            QApplication.restoreOverrideCursor()
+            self._cursor_overridden = False
+            
+    def __del__(self) -> None:
+        if self._cursor_overridden:
+            QApplication.restoreOverrideCursor()
 
 
 class MacHeaderView(QHeaderView):

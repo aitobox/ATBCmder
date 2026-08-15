@@ -193,6 +193,7 @@ class BreadcrumbFolderMenu(QFrame):
         self._outer_layout = QHBoxLayout(self)
         self._outer_layout.setContentsMargins(0, 0, 0, 0)
         self._outer_layout.setSpacing(0)
+        self._outer_layout.setSizeConstraint(QHBoxLayout.SizeConstraint.SetFixedSize)
 
         # Inner container for the actual background and border
         self._container = QFrame(self)
@@ -202,6 +203,7 @@ class BreadcrumbFolderMenu(QFrame):
         self._layout = QHBoxLayout(self._container)
         self._layout.setContentsMargins(0, 0, 0, 0)
         self._layout.setSpacing(2)
+        self._layout.setSizeConstraint(QHBoxLayout.SizeConstraint.SetFixedSize)
 
         self._update_style()
 

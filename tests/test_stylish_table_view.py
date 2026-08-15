@@ -76,3 +76,36 @@ def test_file_panel_dynamic_delegate_swapping(qtbot, tmp_path):
         assert isinstance(delegate, RenameDelegate)
         assert not isinstance(delegate, MacFileItemDelegate)
 
+    # Cleanup
+    ThemeManager.instance().apply("classic")
+
+
+def test_mac_file_item_delegate_selection_colors(qtbot):
+    from PySide6.QtGui import QStandardItemModel, QStandardItem, QPixmap, QPainter, QColor
+    from PySide6.QtWidgets import QStyleOptionViewItem, QStyle
+
+    ThemeManager.instance().apply("stylish")
+    model = QStandardItemModel(2, 4)
+    item0 = QStandardItem("file1.txt")
+    item1 = QStandardItem("file2.txt")
+    model.setItem(0, 0, item0)
+    model.setItem(1, 0, item1)
+
+    view = QTableView()
+    view.setModel(model)
+    delegate = MacFileItemDelegate(view)
+    view.setItemDelegate(delegate)
+    qtbot.addWidget(view)
+    view.show()
+
+    # Verify paint renders without error on a pixmap
+    pix = QPixmap(200, 30)
+    painter = QPainter(pix)
+    opt = QStyleOptionViewItem()
+    opt.rect = QRect(0, 0, 200, 30)
+    opt.state = QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_HasFocus
+    delegate.paint(painter, opt, model.index(0, 0))
+    painter.end()
+
+    ThemeManager.instance().apply("classic")
+

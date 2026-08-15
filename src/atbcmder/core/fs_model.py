@@ -989,8 +989,11 @@ class FileSystemModel(QAbstractTableModel):
             return _icon_for_entry(entry)
 
         if role == Qt.ItemDataRole.ForegroundRole:
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            theme = ThemeManager.instance().get_theme()
+            is_dark = theme == "dark"
             if row in self._selected:
+                if theme == "stylish":
+                    return QColor("#FFFFFF") if row == self._active_row else QColor("#004085")
                 return QColor("#FFFFFF")
             if entry.is_link:
                 if entry.is_dir:

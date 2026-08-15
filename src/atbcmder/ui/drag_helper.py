@@ -219,11 +219,51 @@ class DragPayloadHelper:
         return local_paths
 
     @classmethod
+    def _try_read_text_content(cls, file_path: str, max_size: int = 5 * 1024 * 1024) -> str | None:
+        """Try to read file content as plain text if it is a regular text file (< max_size)."""
+        if not os.path.isfile(file_path):
+            return None
+        try:
+            size = os.path.getsize(file_path)
+            if size > max_size:
+                return None
+            with open(file_path, "rb") as f:
+                raw = f.read()
+            if not raw:
+                return ""
+            if b"\x00" in raw:
+                return None
+            try:
+                return raw.decode("utf-8")
+            except UnicodeDecodeError:
+                try:
+                    return raw.decode("gb18030")
+                except UnicodeDecodeError:
+                    return raw.decode("latin-1")
+        except Exception:
+            return None
+
+    @classmethod
     def create_mime_data(cls, paths: list[str]) -> QMimeData:
-        """Create QMimeData with text/uri-list (file URLs)."""
+        """Create QMimeData with file URLs and text content for text files."""
         mime_data = QMimeData()
         urls = [QUrl.fromLocalFile(p) for p in paths]
         mime_data.setUrls(urls)
+
+        # For text files, populate text/plain with the file content so dropping into
+        # text editors/inputs fills the actual file content instead of file path.
+        text_contents: list[str] = []
+        for p in paths:
+            content = cls._try_read_text_content(p)
+            if content is not None:
+                text_contents.append(content)
+            else:
+                text_contents = []
+                break
+
+        if text_contents:
+            mime_data.setText("\n".join(text_contents))
+
         return mime_data
 
     @classmethod

@@ -9,6 +9,7 @@ from .epub_panel import EpubPanel
 from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
 from .search_bar import ViewerSearchBar
+from .status_bar import ViewerStatusBar
 
 __all__ = [
     "UniversalViewerDialog",
@@ -22,6 +23,7 @@ __all__ = [
     "CodeViewerWidget",
     "PygmentsHighlighter",
     "ViewerSearchBar",
+    "ViewerStatusBar",
 ]
 
 

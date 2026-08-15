@@ -1,0 +1,257 @@
+"""
+ViewerStatusBar — Compact status bar widget for Universal Viewer.
+
+Displays cursor line/column position, selection statistics, dynamic encoding
+switcher menu, end-of-line (EOL) format indicator, file size with progress,
+and log tailing status indicator.
+"""
+from __future__ import annotations
+
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QAction, QActionGroup
+from PySide6.QtWidgets import (
+    QWidget, QHBoxLayout, QLabel, QPushButton, QMenu, QSizePolicy
+)
+
+from ...core.file_ops import _format_size
+from ...core.i18n import tr
+
+
+STANDARD_ENCODINGS: list[str] = [
+    "UTF-8",
+    "GB18030",
+    "GBK",
+    "Big5",
+    "Shift-JIS",
+    "EUC-JP",
+    "EUC-KR",
+    "Windows-1252",
+    "ISO-8859-1",
+    "ASCII",
+    "UTF-16 LE",
+    "UTF-16 BE",
+    "Auto-detect",
+]
+
+
+class ViewerStatusBar(QWidget):
+    """Bottom status bar widget for Universal Viewer and CodeViewerWidget."""
+
+    encoding_changed = Signal(str)
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("ViewerStatusBar")
+
+        self._current_line: int = 1
+        self._current_col: int = 1
+        self._total_lines: int = 1
+        self._char_count: int = 0
+        self._byte_count: int = 0
+        self._current_encoding: str = "UTF-8"
+        self._eol_format: str = "LF"
+        self._file_size: int = 0
+        self._progress_pct: float = 100.0
+        self._is_tail_active: bool = False
+
+        self._setup_ui()
+        self._build_encoding_menu()
+        self._apply_styles()
+        self.retranslate_ui()
+
+    def _setup_ui(self) -> None:
+        """Initialize child widgets and status layout."""
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(8, 2, 8, 2)
+        layout.setSpacing(12)
+
+        # Left side: Position and Selection info
+        self.pos_label = QLabel(self)
+        self.pos_label.setObjectName("PosLabel")
+        layout.addWidget(self.pos_label)
+
+        self.sel_label = QLabel(self)
+        self.sel_label.setObjectName("SelLabel")
+        layout.addWidget(self.sel_label)
+
+        # Spacer to push indicators to the right
+        layout.addStretch(1)
+
+        # Right side: Tail status, EOL format, Encoding dropdown, File Size / Progress
+        self.tail_label = QLabel(self)
+        self.tail_label.setObjectName("TailLabel")
+        self.tail_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.tail_label.hide()
+        layout.addWidget(self.tail_label)
+
+        self.eol_label = QLabel(self)
+        self.eol_label.setObjectName("EolLabel")
+        self.eol_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        layout.addWidget(self.eol_label)
+
+        self.encoding_btn = QPushButton(self)
+        self.encoding_btn.setObjectName("EncodingButton")
+        self.encoding_btn.setFlat(True)
+        self.encoding_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        layout.addWidget(self.encoding_btn)
+
+        self.size_label = QLabel(self)
+        self.size_label.setObjectName("SizeLabel")
+        self.size_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        layout.addWidget(self.size_label)
+
+    def _build_encoding_menu(self) -> None:
+        """Create the popup QMenu for character encodings."""
+        self._encoding_menu = QMenu(self)
+        self._encoding_action_group = QActionGroup(self)
+        self._encoding_action_group.setExclusive(True)
+
+        for enc in STANDARD_ENCODINGS:
+            if enc == "Auto-detect":
+                self._encoding_menu.addSeparator()
+
+            action = QAction(enc, self._encoding_menu)
+            action.setCheckable(True)
+            if enc == self._current_encoding:
+                action.setChecked(True)
+            action.triggered.connect(lambda checked=False, e=enc: self._on_encoding_action_triggered(e))
+            self._encoding_action_group.addAction(action)
+            self._encoding_menu.addAction(action)
+
+        self.encoding_btn.setMenu(self._encoding_menu)
+
+    def _apply_styles(self) -> None:
+        """Apply subtle, clean styling for status items."""
+        self.setStyleSheet("""
+            ViewerStatusBar {
+                border-top: 1px solid palette(midlight);
+                font-size: 11px;
+            }
+            QLabel {
+                padding: 0 4px;
+            }
+            #TailLabel {
+                color: #2e7d32;
+                font-weight: bold;
+                padding: 1px 6px;
+                background-color: rgba(76, 175, 80, 0.15);
+                border: 1px solid rgba(76, 175, 80, 0.3);
+                border-radius: 3px;
+            }
+            #EncodingButton {
+                padding: 1px 6px;
+                border: 1px solid transparent;
+                border-radius: 3px;
+                font-size: 11px;
+            }
+            #EncodingButton:hover {
+                border-color: palette(mid);
+                background-color: palette(midlight);
+            }
+            #EncodingButton::menu-indicator {
+                image: none;
+                width: 0;
+            }
+        """)
+
+    @property
+    def encoding_menu(self) -> QMenu:
+        """Return the encoding QMenu instance."""
+        return self._encoding_menu
+
+    @property
+    def current_encoding(self) -> str:
+        """Return the currently selected encoding name."""
+        return self._current_encoding
+
+    def _on_encoding_action_triggered(self, encoding_name: str) -> None:
+        """Handle user selection from the encoding dropdown menu."""
+        self.update_encoding(encoding_name)
+        self.encoding_changed.emit(encoding_name)
+
+    def update_position(self, line: int, col: int, total_lines: int = 0) -> None:
+        """Update cursor line, column, and total line count display."""
+        self._current_line = max(1, line)
+        self._current_col = max(1, col)
+        self._total_lines = max(0, total_lines)
+
+        if self._total_lines > 0:
+            self.pos_label.setText(f"Ln {self._current_line}/{self._total_lines}, Col {self._current_col}")
+        else:
+            self.pos_label.setText(f"Ln {self._current_line}, Col {self._current_col}")
+
+    def update_selection(self, char_count: int, byte_count: int = 0) -> None:
+        """Update selection statistics (character count and byte size)."""
+        self._char_count = max(0, char_count)
+        self._byte_count = max(0, byte_count)
+
+        if self._char_count > 0 or self._byte_count > 0:
+            if self._byte_count > 0:
+                self.sel_label.setText(
+                    tr("Sel: %d chars (%s)") % (self._char_count, _format_size(self._byte_count))
+                )
+            else:
+                self.sel_label.setText(tr("Sel: %d chars") % self._char_count)
+            self.sel_label.show()
+        else:
+            self.sel_label.setText("")
+
+    def update_encoding(self, encoding_name: str) -> None:
+        """Update the displayed encoding and sync menu action check state."""
+        clean_name = encoding_name.replace(" ▾", "").strip()
+        self._current_encoding = clean_name
+        self.encoding_btn.setText(f"{clean_name} ▾")
+
+        # Sync checked action in menu
+        for action in self._encoding_action_group.actions():
+            if action.text().lower() == clean_name.lower():
+                action.setChecked(True)
+                break
+        else:
+            # Uncheck all if non-standard encoding
+            checked = self._encoding_action_group.checkedAction()
+            if checked:
+                checked.setChecked(False)
+
+    def update_eol_format(self, eol_str: str) -> None:
+        """Update the displayed end-of-line (EOL) format (e.g. LF, CRLF, CR)."""
+        self._eol_format = eol_str or ""
+        self.eol_label.setText(self._eol_format)
+
+    def update_file_info(self, file_size: int, progress_pct: float = -1.0) -> None:
+        """Update file size and viewing progress display."""
+        self._file_size = max(0, file_size)
+        self._progress_pct = progress_pct
+
+        formatted_size = _format_size(self._file_size)
+        if 0.0 <= progress_pct <= 100.0:
+            pct_str = f"{progress_pct:.0f}%" if progress_pct.is_integer() else f"{progress_pct:.1f}%"
+            self.size_label.setText(f"{formatted_size} ({pct_str})")
+        else:
+            self.size_label.setText(formatted_size)
+
+    def set_tail_status(self, active: bool) -> None:
+        """Toggle follow / tail status badge."""
+        self._is_tail_active = active
+        if active:
+            self.tail_label.setText(tr("TAIL"))
+            self.tail_label.show()
+        else:
+            self.tail_label.setText("")
+            self.tail_label.hide()
+
+    def retranslate_ui(self) -> None:
+        """Re-apply localized strings and tooltips."""
+        self.pos_label.setToolTip(tr("Cursor line and column position"))
+        self.sel_label.setToolTip(tr("Selected characters and byte size"))
+        self.tail_label.setToolTip(tr("Tail mode active (auto-refresh)"))
+        self.eol_label.setToolTip(tr("Line ending format (LF / CRLF / CR)"))
+        self.encoding_btn.setToolTip(tr("File character encoding (Click to change)"))
+        self.size_label.setToolTip(tr("File size and viewing progress"))
+
+        self.update_position(self._current_line, self._current_col, self._total_lines)
+        self.update_selection(self._char_count, self._byte_count)
+        self.update_encoding(self._current_encoding)
+        self.update_eol_format(self._eol_format)
+        self.update_file_info(self._file_size, self._progress_pct)
+        self.set_tail_status(self._is_tail_active)

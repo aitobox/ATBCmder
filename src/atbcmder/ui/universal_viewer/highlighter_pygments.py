@@ -6,21 +6,17 @@ to regex-based CodeHighlighter rules when pygments is missing or for unknown for
 """
 from __future__ import annotations
 
-import os
 from typing import Any, Optional
 
-from PySide6.QtCore import Qt, QRegularExpression
+from PySide6.QtCore import QRegularExpression
 from PySide6.QtGui import (
-    QSyntaxHighlighter, QTextCharFormat, QColor, QFont, QTextFormat, QTextDocument
+    QColor, QFont, QSyntaxHighlighter, QTextCharFormat, QTextDocument, QTextFormat,
 )
-
-from ...core.i18n import tr
 
 try:
     import pygments
-    from pygments.lexers import get_lexer_for_filename, get_lexer_by_name
+    from pygments.lexers import get_lexer_by_name, get_lexer_for_filename
     from pygments.styles import get_style_by_name
-    from pygments.token import Token
     from pygments.util import ClassNotFound
     PYGMENTS_AVAILABLE: bool = True
 except ImportError:
@@ -122,7 +118,7 @@ class PygmentsHighlighter(QSyntaxHighlighter):
     def highlightBlock(self, text: str) -> None:
         """Highlight a single block of text using Pygments or fallback regex rules."""
         if not text:
-            self.setCurrentBlockState(0)
+            self.setCurrentBlockState(max(0, self.previousBlockState()))
             return
 
         if self.is_using_pygments:

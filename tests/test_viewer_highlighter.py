@@ -161,3 +161,39 @@ def test_pygments_highlighter_theme_toggle_retains_language():
     highlighter.set_theme(False)
     assert highlighter.is_dark is False
     assert highlighter.current_language == lang_before
+
+
+def test_pygments_highlighter_multiline_fallback_with_empty_lines(monkeypatch):
+    import atbcmder.ui.universal_viewer.highlighter_pygments as hl_mod
+
+    monkeypatch.setattr(hl_mod, "PYGMENTS_AVAILABLE", False)
+
+    doc = QTextDocument()
+    # Multiline comment with empty lines in the middle
+    doc.setPlainText("/* Start comment\n\n\n Still in comment */\ndef finish():\n    pass")
+
+    highlighter = PygmentsHighlighter(doc)
+    highlighter.set_theme(is_dark=False)
+    highlighter.set_language("test.c")
+    highlighter.rehighlight()
+
+    # Block 0: "/* Start comment" -> state should be 1
+    block0 = doc.findBlockByNumber(0)
+    assert block0.userState() == 1
+
+    # Block 1: "" -> state should be preserved as 1
+    block1 = doc.findBlockByNumber(1)
+    assert block1.userState() == 1
+
+    # Block 2: "" -> state should be preserved as 1
+    block2 = doc.findBlockByNumber(2)
+    assert block2.userState() == 1
+
+    # Block 3: " Still in comment */" -> state should be 0 (comment closes)
+    block3 = doc.findBlockByNumber(3)
+    assert block3.userState() == 0
+
+    # Block 4: "def finish():" -> state should be 0
+    block4 = doc.findBlockByNumber(4)
+    assert block4.userState() == 0
+

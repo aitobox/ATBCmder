@@ -10,6 +10,8 @@ from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
 from .search_bar import ViewerSearchBar
 from .status_bar import ViewerStatusBar
+from .tail_watcher import FileTailWatcher
+from .file_navigator import ViewerFileNavigator
 
 __all__ = [
     "UniversalViewerDialog",
@@ -24,6 +26,8 @@ __all__ = [
     "PygmentsHighlighter",
     "ViewerSearchBar",
     "ViewerStatusBar",
+    "FileTailWatcher",
+    "ViewerFileNavigator",
 ]
 
 

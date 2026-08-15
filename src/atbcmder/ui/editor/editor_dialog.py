@@ -1,5 +1,5 @@
 """
-Text editor dialog (F4) for creating and editing files.
+Text editor dialog (F4) for creating and editing files (Legacy / Dialog fallback).
 """
 from __future__ import annotations
 
@@ -8,15 +8,15 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QPlainTextEdit,
-    QPushButton, QLabel, QLineEdit, QMessageBox, QDialogButtonBox
+    QPushButton, QLabel, QLineEdit, QMessageBox, QDialogButtonBox, QWidget
 )
 
-from ..core.i18n import tr
-from .highlighter import CodeHighlighter
+from ...core.i18n import tr
+from ..highlighter import CodeHighlighter
 
 
 class EditorDialog(QDialog):
-    def __init__(self, filepath: str, parent=None) -> None:
+    def __init__(self, filepath: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.filepath = filepath
         self._is_dirty = False

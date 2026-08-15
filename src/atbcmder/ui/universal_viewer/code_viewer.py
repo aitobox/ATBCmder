@@ -1,0 +1,282 @@
+"""
+CodeViewerWidget — Enhanced code/text viewer widget with line numbers gutter,
+current line highlighting, word wrap toggle, font zoom, and goto-line navigation.
+"""
+from __future__ import annotations
+
+from PySide6.QtCore import Qt, QRect, QSize
+from PySide6.QtGui import (
+    QColor, QFont, QFontDatabase, QPainter, QPaintEvent,
+    QResizeEvent, QWheelEvent, QKeyEvent, QTextFormat, QTextCursor
+)
+from PySide6.QtWidgets import (
+    QWidget, QPlainTextEdit, QTextEdit
+)
+
+from ...core.i18n import tr
+
+
+class LineNumberArea(QWidget):
+    """Gutter area widget displaying line numbers for CodeViewerWidget."""
+
+    def __init__(self, editor: CodeViewerWidget) -> None:
+        super().__init__(editor)
+        self._editor: CodeViewerWidget = editor
+
+    def sizeHint(self) -> QSize:
+        return QSize(self._editor.line_number_area_width(), 0)
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        self._editor.line_number_area_paint_event(event)
+
+
+class CodeViewerWidget(QPlainTextEdit):
+    """A customized QPlainTextEdit widget providing line numbers gutter,
+
+    current line highlight, font zoom, word wrap toggle, and navigation.
+    """
+
+    MIN_FONT_SIZE: int = 6
+    MAX_FONT_SIZE: int = 72
+    DEFAULT_FONT_SIZE: int = 12
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+
+        self._line_numbers_visible: bool = True
+        self._is_word_wrap_enabled: bool = False
+        self._default_font_size: int = self.DEFAULT_FONT_SIZE
+
+        # Set default monospace font
+        font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+        font.setPointSize(self._default_font_size)
+        self.setFont(font)
+
+        # Default line wrap mode: NoWrap
+        self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+
+        # Line number area gutter
+        self._line_number_area = LineNumberArea(self)
+
+        # Connect document / cursor signals
+        self.blockCountChanged.connect(self.update_line_number_area_width)
+        self.updateRequest.connect(self.update_line_number_area)
+        self.cursorPositionChanged.connect(self.highlight_current_line)
+
+        # Initial layout setup
+        self.update_line_number_area_width(0)
+        self.highlight_current_line()
+
+    @property
+    def line_numbers_visible(self) -> bool:
+        """Return whether the line numbers gutter is currently visible."""
+        return self._line_numbers_visible
+
+    @property
+    def is_word_wrap_enabled(self) -> bool:
+        """Return whether word wrap mode is enabled."""
+        return self._is_word_wrap_enabled
+
+    def line_number_area_width(self) -> int:
+        """Calculate the width in pixels needed for the line number area gutter."""
+        if not self._line_numbers_visible:
+            return 0
+
+        digits = max(1, len(str(max(1, self.blockCount()))))
+        char_width = self.fontMetrics().horizontalAdvance('9')
+        # Digits width plus left & right padding
+        space = 8 + char_width * digits + 8
+        return space
+
+    def update_line_number_area_width(self, new_block_count: int = 0) -> None:
+        """Update viewport margins to make room for the line number area gutter."""
+        self.setViewportMargins(self.line_number_area_width(), 0, 0, 0)
+
+    def update_line_number_area(self, rect: QRect, dy: int) -> None:
+        """Handle scroll and update requests for the line number area."""
+        if not self._line_numbers_visible:
+            return
+
+        if dy != 0:
+            self._line_number_area.scroll(0, dy)
+        else:
+            self._line_number_area.update(0, rect.y(), self._line_number_area.width(), rect.height())
+
+        if rect.contains(self.viewport().rect()):
+            self.update_line_number_area_width(0)
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        """Position the line number area gutter on widget resize."""
+        super().resizeEvent(event)
+        cr = self.contentsRect()
+        self._line_number_area.setGeometry(
+            QRect(cr.left(), cr.top(), self.line_number_area_width(), cr.height())
+        )
+
+    def line_number_area_paint_event(self, event: QPaintEvent) -> None:
+        """Paint line numbers inside the gutter area."""
+        if not self._line_numbers_visible:
+            return
+
+        painter = QPainter(self._line_number_area)
+        palette = self.palette()
+
+        # Determine theme-friendly gutter background & foreground colors
+        base_bg = palette.color(self.backgroundRole())
+        is_dark = base_bg.lightness() < 128
+        if is_dark:
+            gutter_bg = palette.color(self.backgroundRole()).lighter(110)
+            text_color = palette.color(self.foregroundRole()).darker(140)
+        else:
+            gutter_bg = palette.color(self.backgroundRole()).darker(105)
+            text_color = palette.color(self.foregroundRole()).lighter(160)
+
+        painter.fillRect(event.rect(), gutter_bg)
+
+        block = self.firstVisibleBlock()
+        block_number = block.blockNumber()
+        top = int(self.blockBoundingGeometry(block).translated(self.contentOffset()).top())
+        bottom = top + int(self.blockBoundingRect(block).height())
+
+        font = self.font()
+        painter.setFont(font)
+        painter.setPen(text_color)
+
+        area_width = self._line_number_area.width()
+        font_height = self.fontMetrics().height()
+
+        while block.isValid() and top <= event.rect().bottom():
+            if block.isVisible() and bottom >= event.rect().top():
+                number_str = str(block_number + 1)
+                painter.drawText(
+                    0,
+                    top,
+                    area_width - 6,
+                    font_height,
+                    Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+                    number_str,
+                )
+
+            block = block.next()
+            top = bottom
+            bottom = top + int(self.blockBoundingRect(block).height())
+            block_number += 1
+
+    def highlight_current_line(self) -> None:
+        """Highlight the full line where the text cursor currently resides."""
+        extra_selections: list[QTextEdit.ExtraSelection] = []
+
+        selection = QTextEdit.ExtraSelection()
+        palette = self.palette()
+        base_bg = palette.color(self.backgroundRole())
+        is_dark = base_bg.lightness() < 128
+
+        if is_dark:
+            line_color = QColor(48, 56, 70)
+        else:
+            line_color = QColor(235, 243, 255)
+
+        selection.format.setBackground(line_color)
+        selection.format.setProperty(QTextFormat.Property.FullWidthSelection, True)
+        selection.cursor = self.textCursor()
+        selection.cursor.clearSelection()
+        extra_selections.append(selection)
+
+        self.setExtraSelections(extra_selections)
+
+    def toggle_line_numbers(self, visible: bool) -> None:
+        """Show or hide the line number gutter."""
+        self._line_numbers_visible = visible
+        self._line_number_area.setVisible(visible)
+        self.update_line_number_area_width(0)
+        if visible:
+            self._line_number_area.update()
+
+    def toggle_word_wrap(self, wrap: bool) -> None:
+        """Toggle word wrap on or off."""
+        self._is_word_wrap_enabled = wrap
+        if wrap:
+            self.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
+        else:
+            self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+
+    def zoom_in(self) -> None:
+        """Increase the editor font size."""
+        current_font = self.font()
+        current_size = current_font.pointSize()
+        if current_size <= 0:
+            current_size = self._default_font_size
+        if current_size < self.MAX_FONT_SIZE:
+            current_font.setPointSize(current_size + 1)
+            self.setFont(current_font)
+            self.update_line_number_area_width(0)
+
+    def zoom_out(self) -> None:
+        """Decrease the editor font size."""
+        current_font = self.font()
+        current_size = current_font.pointSize()
+        if current_size <= 0:
+            current_size = self._default_font_size
+        if current_size > self.MIN_FONT_SIZE:
+            current_font.setPointSize(current_size - 1)
+            self.setFont(current_font)
+            self.update_line_number_area_width(0)
+
+    def zoom_reset(self) -> None:
+        """Reset the editor font size to default (12pt)."""
+        current_font = self.font()
+        current_font.setPointSize(self._default_font_size)
+        self.setFont(current_font)
+        self.update_line_number_area_width(0)
+
+    def goto_line(self, line_number: int) -> bool:
+        """Navigate to the specified 1-based line number.
+
+        Args:
+            line_number: 1-based integer line number.
+
+        Returns:
+            True if line number was valid and navigated to, False otherwise.
+        """
+        if line_number < 1 or line_number > self.document().blockCount():
+            return False
+
+        block = self.document().findBlockByNumber(line_number - 1)
+        if not block.isValid():
+            return False
+
+        cursor = self.textCursor()
+        cursor.setPosition(block.position())
+        self.setTextCursor(cursor)
+        self.centerCursor()
+        return True
+
+    def wheelEvent(self, event: QWheelEvent) -> None:
+        """Handle font zoom on Ctrl+Wheel."""
+        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            delta = event.angleDelta().y()
+            if delta > 0:
+                self.zoom_in()
+            elif delta < 0:
+                self.zoom_out()
+            event.accept()
+        else:
+            super().wheelEvent(event)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        """Handle keyboard shortcuts for zooming (Ctrl+=, Ctrl+-, Ctrl+0)."""
+        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            if event.key() in (Qt.Key.Key_Plus, Qt.Key.Key_Equal):
+                self.zoom_in()
+                event.accept()
+                return
+            elif event.key() == Qt.Key.Key_Minus:
+                self.zoom_out()
+                event.accept()
+                return
+            elif event.key() == Qt.Key.Key_0:
+                self.zoom_reset()
+                event.accept()
+                return
+
+        super().keyPressEvent(event)

@@ -286,19 +286,27 @@ QGroupBox::title {
     color: #1A2B42;
 }
 
-/* QTableView file list */
-QTableView {
+/* QTableView & QTableWidget tables */
+QTableView, QTableWidget {
     background-color: #FFFFFF;
-    gridline-color: transparent;
+    gridline-color: #EDF3FA;
     outline: 0;
-    selection-background-color: transparent;
+    selection-background-color: #DCEBFC;
+    selection-color: #1A2B42;
     alternate-background-color: #FAFCFE;
     color: #1A2B42;
     font-size: 13.5px;
 }
-QTableView::item {
+QTableView::item, QTableWidget::item {
     border: none;
     padding: 2px 4px;
+}
+QTableView::item:selected, QTableWidget::item:selected {
+    background-color: #DCEBFC;
+    color: #1A2B42;
+}
+QTableView::item:hover, QTableWidget::item:hover {
+    background-color: #EEF5FD;
 }
 QHeaderView::section {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,

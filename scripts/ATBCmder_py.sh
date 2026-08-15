@@ -9,4 +9,5 @@ source /opt/homebrew/anaconda3/etc/profile.d/conda.sh
 conda activate ATBCmder
 
 # Run app
-PYTHONPATH=src python -m atbcmder.main "$@"
+#PYTHONPATH=src python -m atbcmder.main --epub-reader webengine "$@"
+PYTHONPATH=src python -m atbcmder.main --epub-reader simple "$@"

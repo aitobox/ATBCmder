@@ -79,8 +79,8 @@ class FileTableView(QTableView):
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         header.setMouseTracking(True)
         # Widen the resize-cursor hit zone from Qt's ~4px to ±10px.
-        # HeaderCursorExpander parents itself to `header`, so no ref needed.
-        HeaderCursorExpander(header)
+        # Keep a Python reference so the expander doesn't get garbage-collected.
+        self._header_cursor_expander = HeaderCursorExpander(header)
         
         if ThemeManager.instance().get_theme() == "stylish":
             self.setItemDelegate(MacFileItemDelegate(self))

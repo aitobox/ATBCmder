@@ -68,5 +68,36 @@ def test_theme_manager_stylish(qapp: QApplication) -> None:
     assert "QSlider::sub-page:horizontal" in qapp.styleSheet()
     assert "QPushButton:default" in qapp.styleSheet()
     assert "#007AFF" in qapp.styleSheet()
+    assert "combobox-popup: 0;" in qapp.styleSheet()
     assert len(signal_received) == 1
     assert signal_received[0] == "stylish"
+
+
+def test_theme_manager_combobox_popup_style(qtbot, qapp: QApplication) -> None:
+    from PySide6.QtWidgets import QComboBox
+    from PySide6.QtGui import QColor
+    
+    manager = ThemeManager.instance()
+    manager.apply("stylish")
+    
+    cb = QComboBox()
+    cb.addItems(["Item 1", "Item 2", "Item 3"])
+    cb.setCurrentIndex(2)
+    qtbot.addWidget(cb)
+    cb.show()
+    cb.showPopup()
+    
+    view = cb.view()
+    container = view.parentWidget()
+    img = container.grab().toImage()
+    
+    # Verify no black pixels in popup background or selection
+    black_pixels = 0
+    for y in range(5, img.height() - 5, 5):
+        c = QColor(img.pixel(img.width() // 2, y))
+        if c.name() in ("#000000", "#060b10"):
+            black_pixels += 1
+            
+    assert black_pixels == 0
+    cb.hidePopup()
+

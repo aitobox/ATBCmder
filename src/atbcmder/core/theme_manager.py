@@ -268,12 +268,12 @@ QComboBox QAbstractItemView::item:hover {
     color: #1A2B42;
 }
 
-/* QGroupBox - Crystal Light Blue Container */
+/* QGroupBox - Crystal Light Blue Container Card */
 QGroupBox {
     border: 1px solid #D8E6F5;
     border-radius: 8px;
-    margin-top: 10px;
-    padding-top: 10px;
+    margin-top: 24px;
+    padding: 12px 10px 8px 10px;
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                                 stop:0 #FFFFFF, stop:1 #FAFCFE);
     font-weight: 600;
@@ -282,8 +282,12 @@ QGroupBox {
 QGroupBox::title {
     subcontrol-origin: margin;
     subcontrol-position: top left;
-    padding: 0 6px;
+    left: 4px;
+    top: 2px;
+    padding: 0 4px;
     color: #1A2B42;
+    font-weight: 600;
+    font-size: 13.5px;
 }
 
 /* Options dialog category sidebar */

@@ -121,8 +121,10 @@ def test_editor_window_save_with_encodings(tmp_path: Path, qtbot) -> None:
     # Reload file with GBK
     win.code_editor.clear()
     assert win.code_editor.toPlainText() == ""
-    reloaded = win.reload_file(encoding="GBK")
-    assert reloaded is True
+    assert win.is_dirty is True
+    with patch("PySide6.QtWidgets.QMessageBox.question", return_value=QMessageBox.StandardButton.Yes):
+        reloaded = win.reload_file(encoding="GBK")
+        assert reloaded is True
     assert win.code_editor.toPlainText() == "你好，世界"
     assert win.is_dirty is False
     win.close()

@@ -21,6 +21,7 @@ from PySide6.QtGui import QFont
 
 from .core import i18n
 from .core.config import Config, config_file_path, ensure_config_directory
+from .core.cli import parse_args
 from .core.io_worker_pool import get_io_pool
 from .ui.main_window import MainWindow
 
@@ -200,6 +201,16 @@ def main() -> None:
         app.setAttribute(Qt.ApplicationAttribute.AA_DontUseNativeMenuBar, False)
 
     cfg = _initialize_configuration()
+    
+    # Parse CLI arguments and set overrides
+    try:
+        cli_opts = parse_args()
+        if cli_opts.epub_reader:
+            cfg.set("viewer", "force_epub_reader", cli_opts.epub_reader)
+    except SystemExit as e:
+        sys.exit(e.code)
+    except Exception as e:
+        print(f"Failed to parse CLI args: {e}")
     from .core.operation_log import setup_app_logging
     setup_app_logging()
 

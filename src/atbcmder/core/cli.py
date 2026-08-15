@@ -26,6 +26,7 @@ class CLIOptions:
     start_terminal: bool = False             # -t
     version: bool = False                    # --version
     positional_paths: list[str] = field(default_factory=list)
+    epub_reader: Optional[str] = None        # --epub-reader
 
 
 def create_parser() -> argparse.ArgumentParser:
@@ -77,6 +78,11 @@ def create_parser() -> argparse.ArgumentParser:
         help="Print version and exit",
     )
     parser.add_argument(
+        "--epub-reader",
+        choices=["webengine", "simple"],
+        help="Force specific EPUB reader implementation",
+    )
+    parser.add_argument(
         "paths",
         nargs="*",
         help="Paths to open (first path → left panel, second → right)",
@@ -99,6 +105,7 @@ def parse_args(argv: Optional[list[str]] = None) -> CLIOptions:
         debug_log=args.log,
         start_terminal=args.terminal,
         version=args.version,
+        epub_reader=args.epub_reader,
         positional_paths=args.paths,
     )
 

@@ -990,7 +990,17 @@ class SimpleEpubPanel(BaseViewerPanel):
 
 
 def get_epub_panel_class() -> type[BaseViewerPanel]:
-    """Return EpubPanel if PySide6-WebEngine is available, else SimpleEpubPanel."""
+    """Return EpubPanel if PySide6-WebEngine is available, else SimpleEpubPanel.
+    Can be overridden via config 'viewer.force_epub_reader' ('webengine' or 'simple').
+    """
+    from atbcmder.core.config import Config
+    force_reader = Config().get("viewer", "force_epub_reader", default=None)
+    
+    if force_reader == "simple":
+        return SimpleEpubPanel
+    elif force_reader == "webengine":
+        return EpubPanel
+
     if WEBENGINE_AVAILABLE:
         return EpubPanel
     return SimpleEpubPanel

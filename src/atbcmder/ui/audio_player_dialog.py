@@ -176,10 +176,25 @@ class AudioPlayerDialog(QDialog):
         self.play_track(self.current_index)
 
     def append_tracks(self, paths: list[str]) -> None:
+        if not paths:
+            return
+
+        new_tracks: list[str] = []
         for path in paths:
-            if path not in self.filepaths:
-                self.filepaths.append(path)
-                self.playlist_widget.addItem(os.path.basename(path))
+            if path and path not in new_tracks:
+                new_tracks.append(path)
+
+        if not new_tracks:
+            return
+
+        old_tracks = [p for p in self.filepaths if p not in new_tracks]
+        self.filepaths = new_tracks + old_tracks
+
+        self.playlist_widget.clear()
+        for path in self.filepaths:
+            self.playlist_widget.addItem(os.path.basename(path))
+
+        self.play_track(0)
                 
     def play_track(self, index: int) -> None:
         if 0 <= index < len(self.filepaths):

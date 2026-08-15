@@ -86,13 +86,6 @@ class WindowEdgeResizeController(QObject):
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         if not hasattr(self, "_window"):
             return False
-        if event.type() == QEvent.Type.ChildAdded and isinstance(watched, QWidget):
-            child_event = event
-            if watched.window() is self._window and isinstance(child_event, QChildEvent):
-                child = child_event.child()
-                if isinstance(child, QWidget):
-                    self._enable_mouse_tracking(child)
-            return False
         if not isinstance(watched, QWidget) or watched.window() is not self._window:
             return False
         if self._window.isMaximized() or self._window.isFullScreen():

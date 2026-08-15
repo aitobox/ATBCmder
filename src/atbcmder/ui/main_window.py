@@ -2722,8 +2722,6 @@ class MainWindow(QMainWindow):
                 
             if self._active_audio_player:
                 self._active_audio_player.append_tracks(audio_paths)
-                if not self._active_audio_player.isVisible() and self._active_audio_player.player.playbackState() != QMediaPlayer.PlaybackState.PlayingState:
-                    self._active_audio_player.play_track(len(self._active_audio_player.filepaths) - len(audio_paths))
             else:
                 self._active_audio_player = AudioPlayerDialog(audio_paths, start_idx, self)
                 self._active_audio_player.background_requested.connect(self._on_audio_background_requested)

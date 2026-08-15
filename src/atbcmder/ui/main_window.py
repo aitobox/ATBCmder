@@ -62,6 +62,7 @@ from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
 from .semantic_help_dialog import SemanticHelpDialog
 from .middle_toolbar import MiddleToolBarWidget
+from .resize_interaction import WindowEdgeResizeController
 from .utils import get_action_icon, get_app_icon, get_tray_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, WhatsNewDialog
 from .universal_viewer import UniversalViewerDialog
@@ -309,7 +310,8 @@ class MainWindow(QMainWindow):
             total_size = self.height() if self._horizontal_mode else self.width()
             self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
             self.splitter.setChildrenCollapsible(False)
-            self.splitter.setHandleWidth(8)
+            self.splitter.setHandleWidth(16)
+            self._set_splitter_cursor()
         else:
             self.panels_container = QWidget(self)
             self.panels_layout = QBoxLayout(
@@ -335,6 +337,8 @@ class MainWindow(QMainWindow):
             self.panels_layout.setStretch(2, int((1 - ratio) * 1000))
             
             main_layout.addWidget(self.panels_container)
+
+        self._window_edge_resize = WindowEdgeResizeController(self)
 
         # Track active panel
         self._last_active_panel = self.left_panel
@@ -4303,6 +4307,7 @@ class MainWindow(QMainWindow):
         if self.use_classic_splitter and hasattr(self, 'splitter'):
             orient = Qt.Orientation.Vertical if checked else Qt.Orientation.Horizontal
             self.splitter.setOrientation(orient)
+            self._set_splitter_cursor()
             ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
             total_size = self.height() if checked else self.width()
             self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
@@ -4311,6 +4316,17 @@ class MainWindow(QMainWindow):
             self.panels_layout.setDirection(dir_mode)
             if hasattr(self, 'middle_toolbar_bar'):
                 self.middle_toolbar_bar.set_horizontal_panels_mode(checked)
+
+    def _set_splitter_cursor(self) -> None:
+        if not hasattr(self, "splitter"):
+            return
+        cursor = (
+            Qt.CursorShape.SplitVCursor
+            if self.splitter.orientation() == Qt.Orientation.Vertical
+            else Qt.CursorShape.SplitHCursor
+        )
+        for index in range(1, self.splitter.count()):
+            self.splitter.handle(index).setCursor(cursor)
 
     def cmd_PanelsSplitterPerPos(self) -> None:
         pass
@@ -5744,6 +5760,8 @@ originally written in Pascal (Lazarus/FPC).</p>
             if worker.isRunning():
                 worker.requestInterruption()
                 worker.wait(3000)
+
+        self._window_edge_resize.dispose()
 
         for panel in (self.left_panel, self.right_panel):
             for tab in panel.tabs:

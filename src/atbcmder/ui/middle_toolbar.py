@@ -53,6 +53,9 @@ class MiddleToolBarWidget(QWidget):
 
     def set_horizontal_panels_mode(self, is_horizontal: bool) -> None:
         self._is_horizontal_panels = is_horizontal
+        self.setCursor(
+            self._SPLIT_CURSOR_V if is_horizontal else self._SPLIT_CURSOR_H
+        )
         dir_mode = (QBoxLayout.Direction.LeftToRight if is_horizontal
                     else QBoxLayout.Direction.TopToBottom)
         self.layout.setDirection(dir_mode)

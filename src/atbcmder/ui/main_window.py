@@ -2335,7 +2335,17 @@ class MainWindow(QMainWindow):
             return
             
         from atbcmder.ui.universal_viewer import UniversalViewerDialog
-        self._show_viewer(UniversalViewerDialog(filepath, self))
+        file_list = self._get_panel_file_list()
+        self._show_viewer(UniversalViewerDialog(filepath, self, file_list=file_list))
+
+    def _get_panel_file_list(self) -> list[str] | None:
+        """Return a sorted list of file paths in the active panel for viewer navigation."""
+        if not self.active_panel:
+            return None
+        model = self.active_panel.current_model()
+        if not model or not hasattr(model, "entries"):
+            return None
+        return [e.path for e in model.entries if not e.is_dir and getattr(e, "name", "") != ".."]
 
     def _build_image_list(self, filepath: str) -> tuple[list[str], int]:
         """Build a list of image files for next/prev navigation.
@@ -2745,7 +2755,8 @@ class MainWindow(QMainWindow):
                 self._show_viewer(ImageViewerDialog(entry.path, image_list, current_idx, self))
                 return
 
-            self._show_viewer(UniversalViewerDialog(entry.path, self))
+            file_list = self._get_panel_file_list()
+            self._show_viewer(UniversalViewerDialog(entry.path, self, file_list=file_list))
 
     def _build_audio_list(self, current_path: str, model: FileSystemModel) -> tuple[list[str], int]:
         audio_list = []

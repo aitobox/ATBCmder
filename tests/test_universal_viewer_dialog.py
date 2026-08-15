@@ -1,0 +1,339 @@
+"""Unit and integration tests for UniversalViewerDialog, toolbar, shortcuts, and navigation."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Any
+import pytest
+from PySide6.QtCore import Qt, QPoint
+from PySide6.QtGui import QKeyEvent, QKeySequence, QImage
+from PySide6.QtWidgets import QLineEdit, QDialog
+
+from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+from atbcmder.ui.universal_viewer.text_panel import TextPanel
+from atbcmder.ui.universal_viewer.image_panel import ImagePanel
+from atbcmder.ui.universal_viewer.data_panel import DataPanel
+from atbcmder.ui.universal_viewer.base_panel import BaseViewerPanel
+
+
+def test_universal_viewer_dialog_init_and_navigation(tmp_path, qtbot):
+    f1 = tmp_path / "file1.txt"
+    f2 = tmp_path / "file2.txt"
+    f3 = tmp_path / "file3.txt"
+    f1.write_text("Hello file 1")
+    f2.write_text("Hello file 2")
+    f3.write_text("Hello file 3")
+
+    dlg = UniversalViewerDialog(str(f1), file_list=[str(f1), str(f2), str(f3)])
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    # Title check (should include filename and position)
+    assert "file1.txt" in dlg.windowTitle()
+    assert "(1/3)" in dlg.windowTitle()
+    assert not dlg._action_prev.isEnabled()
+    assert dlg._action_next.isEnabled()
+
+    # Navigate next
+    dlg.navigate_next_file()
+    assert "file2.txt" in dlg.windowTitle()
+    assert "(2/3)" in dlg.windowTitle()
+    assert dlg._action_prev.isEnabled()
+    assert dlg._action_next.isEnabled()
+
+    # Navigate next to end
+    dlg.navigate_next_file()
+    assert "file3.txt" in dlg.windowTitle()
+    assert "(3/3)" in dlg.windowTitle()
+    assert dlg._action_prev.isEnabled()
+    assert not dlg._action_next.isEnabled()
+
+    # Navigate prev
+    dlg.navigate_prev_file()
+    assert "file2.txt" in dlg.windowTitle()
+    assert "(2/3)" in dlg.windowTitle()
+
+    dlg.navigate_prev_file()
+    assert "file1.txt" in dlg.windowTitle()
+    assert "(1/3)" in dlg.windowTitle()
+
+
+def test_universal_viewer_dialog_single_file_title(tmp_path, qtbot):
+    f1 = tmp_path / "single.txt"
+    f1.write_text("Single file content")
+
+    dlg = UniversalViewerDialog(str(f1), file_list=[str(f1)])
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    assert "single.txt" in dlg.windowTitle()
+    assert "(" not in dlg.windowTitle()  # No (1/1) suffix for single file
+
+
+def test_universal_viewer_dialog_shortcuts(tmp_path, qtbot, monkeypatch):
+    f1 = tmp_path / "file1.txt"
+    f2 = tmp_path / "file2.txt"
+    f1.write_text("Line 1\nLine 2\nLine 3")
+    f2.write_text("Second file content")
+
+    dlg = UniversalViewerDialog(str(f1), file_list=[str(f1), str(f2)])
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, TextPanel)
+
+    # 1. Test 'N' shortcut to go next
+    event_n = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_N, Qt.KeyboardModifier.NoModifier, "N")
+    dlg.keyPressEvent(event_n)
+    assert "file2.txt" in dlg.windowTitle()
+
+    # 2. Test 'P' shortcut to go prev
+    event_p = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_P, Qt.KeyboardModifier.NoModifier, "P")
+    dlg.keyPressEvent(event_p)
+    assert "file1.txt" in dlg.windowTitle()
+
+    # 3. Test Alt+W (toggle wrap)
+    init_wrap = panel.code_viewer.is_word_wrap_enabled
+    event_wrap = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_W, Qt.KeyboardModifier.AltModifier)
+    dlg.keyPressEvent(event_wrap)
+    assert panel.code_viewer.is_word_wrap_enabled != init_wrap
+
+    # 4. Test Alt+L (toggle line numbers)
+    init_lines = panel.code_viewer.line_numbers_visible
+    event_lines = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_L, Qt.KeyboardModifier.AltModifier)
+    dlg.keyPressEvent(event_lines)
+    assert panel.code_viewer.line_numbers_visible != init_lines
+
+    # 5. Test 2 and 1 (Hex / Text mode)
+    event_hex = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_2, Qt.KeyboardModifier.NoModifier, "2")
+    dlg.keyPressEvent(event_hex)
+    assert panel._hex_mode is True
+
+    event_text = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_1, Qt.KeyboardModifier.NoModifier, "1")
+    dlg.keyPressEvent(event_text)
+    assert panel._hex_mode is False
+
+    # 6. Test Ctrl+F (show search bar)
+    assert not panel.search_bar.isVisible()
+    event_search = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_F, Qt.KeyboardModifier.ControlModifier)
+    dlg.keyPressEvent(event_search)
+    assert panel.search_bar.isVisible()
+
+    # 7. Test Esc to hide search bar first
+    event_esc = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier)
+    dlg.keyPressEvent(event_esc)
+    assert not panel.search_bar.isVisible()
+    assert dlg.isVisible()
+
+    # 8. Test F3 and Shift+F3 (Find next / prev)
+    find_next_called = []
+    find_prev_called = []
+    monkeypatch.setattr(panel, "find_next", lambda: find_next_called.append(True))
+    monkeypatch.setattr(panel, "find_prev", lambda: find_prev_called.append(True))
+
+    event_f3 = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_F3, Qt.KeyboardModifier.NoModifier)
+    dlg.keyPressEvent(event_f3)
+    assert len(find_next_called) == 1
+
+    event_shift_f3 = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_F3, Qt.KeyboardModifier.ShiftModifier)
+    dlg.keyPressEvent(event_shift_f3)
+    assert len(find_prev_called) == 1
+
+    # 9. Test F5 (toggle tail)
+    tail_called = []
+    monkeypatch.setattr(panel, "toggle_tail_mode", lambda: tail_called.append(True))
+    event_f5 = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_F5, Qt.KeyboardModifier.NoModifier)
+    dlg.keyPressEvent(event_f5)
+    assert len(tail_called) == 1
+
+    # 10. Test Zoom shortcuts (Ctrl++, Ctrl+-, Ctrl+0)
+    zoom_in_called = []
+    zoom_out_called = []
+    zoom_reset_called = []
+    monkeypatch.setattr(panel, "zoom_in", lambda: zoom_in_called.append(True))
+    monkeypatch.setattr(panel, "zoom_out", lambda: zoom_out_called.append(True))
+    monkeypatch.setattr(panel, "zoom_reset", lambda: zoom_reset_called.append(True))
+
+    event_zin = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Plus, Qt.KeyboardModifier.ControlModifier)
+    dlg.keyPressEvent(event_zin)
+    assert len(zoom_in_called) == 1
+
+    event_zout = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Minus, Qt.KeyboardModifier.ControlModifier)
+    dlg.keyPressEvent(event_zout)
+    assert len(zoom_out_called) == 1
+
+    event_zreset = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_0, Qt.KeyboardModifier.ControlModifier)
+    dlg.keyPressEvent(event_zreset)
+    assert len(zoom_reset_called) == 1
+
+    # 11. Test Ctrl+G (Goto line dialog)
+    goto_called = []
+    monkeypatch.setattr(panel, "goto_line_dialog", lambda: goto_called.append(True))
+    event_goto = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_G, Qt.KeyboardModifier.ControlModifier)
+    dlg.keyPressEvent(event_goto)
+    assert len(goto_called) == 1
+
+
+def test_universal_viewer_dialog_search_input_focus_guard(tmp_path, qtbot):
+    """Ensure typing letters like 'n', 'p', '1', '2' in search bar does not trigger navigation."""
+    f1 = tmp_path / "file1.txt"
+    f2 = tmp_path / "file2.txt"
+    f1.write_text("Hello file 1")
+    f2.write_text("Hello file 2")
+
+    dlg = UniversalViewerDialog(str(f1), file_list=[str(f1), str(f2)])
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    panel = dlg.stack.currentWidget()
+    panel.show_search_bar()
+    panel.search_bar.search_input.setFocus()
+    assert dlg.focusWidget() == panel.search_bar.search_input
+
+    # Type 'n' while search input is focused
+    event_n = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_N, Qt.KeyboardModifier.NoModifier, "n")
+    dlg.keyPressEvent(event_n)
+    # File should still be file1.txt (did NOT navigate)
+    assert "file1.txt" in dlg.windowTitle()
+
+
+def test_universal_viewer_dialog_fullscreen_and_close(tmp_path, qtbot):
+    f1 = tmp_path / "test.txt"
+    f1.write_text("Hello fullscreen")
+
+    dlg = UniversalViewerDialog(str(f1))
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    # F11 toggles fullscreen
+    event_f11 = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_F11, Qt.KeyboardModifier.NoModifier)
+    dlg.keyPressEvent(event_f11)
+    assert dlg.isFullScreen()
+
+    # Esc while fullscreen exits fullscreen without closing dialog
+    event_esc = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier)
+    dlg.keyPressEvent(event_esc)
+    assert not dlg.isFullScreen()
+    assert dlg.isVisible()
+
+    # Esc while normal closes dialog
+    dlg.keyPressEvent(event_esc)
+    assert not dlg.isVisible()
+
+
+def test_universal_viewer_dialog_toolbar_actions(tmp_path, qtbot, monkeypatch):
+    f1 = tmp_path / "file1.txt"
+    f2 = tmp_path / "file2.txt"
+    f1.write_text("Sample file 1")
+    f2.write_text("Sample file 2")
+
+    dlg = UniversalViewerDialog(str(f1), file_list=[str(f1), str(f2)])
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, TextPanel)
+
+    # Test Hex action
+    dlg._action_hex_mode.trigger()
+    assert panel._hex_mode is True
+
+    # Test Text action
+    dlg._action_text_mode.trigger()
+    assert panel._hex_mode is False
+
+    # Test Wrap action
+    wrap_before = panel.code_viewer.is_word_wrap_enabled
+    dlg._action_wrap.trigger()
+    assert panel.code_viewer.is_word_wrap_enabled != wrap_before
+
+    # Test Line Numbers action
+    lines_before = panel.code_viewer.line_numbers_visible
+    dlg._action_line_nums.trigger()
+    assert panel.code_viewer.line_numbers_visible != lines_before
+
+    # Test Next / Prev actions
+    dlg._action_next.trigger()
+    assert "file2.txt" in dlg.windowTitle()
+
+    dlg._action_prev.trigger()
+    assert "file1.txt" in dlg.windowTitle()
+
+    # Test Tail action
+    tail_called = []
+    monkeypatch.setattr(panel, "toggle_tail_mode", lambda: tail_called.append(True))
+    dlg._action_tail.trigger()
+    assert len(tail_called) == 1
+
+    # Test Search action
+    dlg._action_search.trigger()
+    assert panel.search_bar.isVisible()
+
+    # Test Goto Line action
+    goto_called = []
+    monkeypatch.setattr(panel, "goto_line_dialog", lambda: goto_called.append(True))
+    dlg._action_goto_line.trigger()
+    assert len(goto_called) == 1
+
+    # Test Fullscreen action
+    dlg._action_fullscreen.trigger()
+    assert dlg.isFullScreen()
+    dlg._action_fullscreen.trigger()
+    assert not dlg.isFullScreen()
+
+    # Test Retranslate UI
+    dlg.retranslate_ui()
+    assert "file1.txt" in dlg.windowTitle()
+
+
+def test_universal_viewer_dialog_panel_switch_on_navigation(tmp_path, qtbot):
+    """Test switching between different file types switches stacked panel."""
+    txt_file = tmp_path / "doc.txt"
+    txt_file.write_text("Hello Text")
+
+    img_file = tmp_path / "image.png"
+    img = QImage(10, 10, QImage.Format.Format_RGB32)
+    img.fill(Qt.GlobalColor.red)
+    img.save(str(img_file))
+
+    dlg = UniversalViewerDialog(str(txt_file), file_list=[str(txt_file), str(img_file)])
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    assert isinstance(dlg.stack.currentWidget(), TextPanel)
+
+    # Navigate to image
+    dlg.navigate_next_file()
+    assert isinstance(dlg.stack.currentWidget(), ImagePanel)
+    assert "image.png" in dlg.windowTitle()
+
+    # Navigate back to text
+    dlg.navigate_prev_file()
+    assert isinstance(dlg.stack.currentWidget(), TextPanel)
+    assert "doc.txt" in dlg.windowTitle()
+
+
+def test_universal_viewer_dialog_fallback_on_load_error(tmp_path, qtbot, monkeypatch):
+    """Test falling back to TextPanel when a specialized panel fails to load."""
+    img_file = tmp_path / "broken.png"
+    img_file.write_text("not an image")
+
+    class FailingPanel(BaseViewerPanel):
+        SUPPORTED_EXTENSIONS = frozenset({".png"})
+
+        def load(self, filepath: str) -> None:
+            raise RuntimeError("Corrupt image data")
+
+    monkeypatch.setattr(
+        UniversalViewerDialog,
+        "_panel_class_for_ext",
+        lambda self, ext: FailingPanel if ext == ".png" else TextPanel,
+    )
+
+    dlg = UniversalViewerDialog(str(img_file))
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    # Should fall back to TextPanel without crashing
+    assert isinstance(dlg.stack.currentWidget(), TextPanel)

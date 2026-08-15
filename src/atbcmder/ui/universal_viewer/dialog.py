@@ -1,17 +1,32 @@
+"""UniversalViewerDialog — Top-level non-modal viewer window with toolbar, navigation, and panel stack."""
 from __future__ import annotations
+
 import logging
 import os
 from pathlib import Path
+from typing import Optional
+
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QStackedWidget, QMessageBox, QLabel
+from PySide6.QtGui import QAction, QKeyEvent
+from PySide6.QtWidgets import (
+    QLineEdit,
+    QMainWindow,
+    QStackedWidget,
+    QTextEdit,
+    QToolBar,
+    QVBoxLayout,
+    QWidget,
+)
+
+from atbcmder.core.i18n import on_language_changed, tr
 from .base_panel import BaseViewerPanel
-from .text_panel import TextPanel
-from .media_panel import MediaPanel
-from .document_panel import DocumentPanel
 from .data_panel import DataPanel
-from .pdf_panel import PdfPanel
+from .document_panel import DocumentPanel
+from .file_navigator import ViewerFileNavigator
 from .image_panel import ImagePanel
-from atbcmder.core.i18n import tr
+from .media_panel import MediaPanel
+from .pdf_panel import PdfPanel
+from .text_panel import TextPanel
 
 _log = logging.getLogger(__name__)
 
@@ -19,16 +34,22 @@ _log = logging.getLogger(__name__)
 class UniversalViewerDialog(QMainWindow):
     """Non-modal, multi-instance file viewer window.
 
-    Replaces the old QDialog-based modal viewer.  Multiple instances can be
-    open at the same time.  Pass ``parent`` so Qt keeps a proper object-tree
+    Replaces the old QDialog-based modal viewer. Multiple instances can be
+    open at the same time. Pass ``parent`` so Qt keeps a proper object-tree
     reference; the window uses ``Qt.Window`` flags so it appears as an
     independent top-level window, not a child sheet.
     """
 
-    def __init__(self, filepath: str, parent=None):
+    def __init__(
+        self,
+        filepath: str,
+        parent: Optional[QWidget] = None,
+        file_list: Optional[list[str]] = None,
+    ) -> None:
         super().__init__(parent, Qt.WindowType.Window)
-        self.filepath = filepath
-        self.setWindowTitle(tr("View - %s") % os.path.basename(filepath))
+        self.filepath: str = os.path.abspath(filepath)
+        self.navigator: ViewerFileNavigator = ViewerFileNavigator(self.filepath, file_list)
+
         self.resize(800, 600)
 
         # Central widget + layout
@@ -36,29 +57,219 @@ class UniversalViewerDialog(QMainWindow):
         self.setCentralWidget(central)
         layout = QVBoxLayout(central)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
 
         self.stack = QStackedWidget(central)
         layout.addWidget(self.stack)
 
+        self._setup_toolbar()
+        self._update_title()
+        self._update_nav_actions()
         self._load_file()
 
-        from atbcmder.core.i18n import on_language_changed
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
-    def retranslate_ui(self, lang: str = None) -> None:
-        """Re-apply translations."""
-        self.setWindowTitle(tr("View - %s") % os.path.basename(self.filepath))
+    def _setup_toolbar(self) -> None:
+        """Initialize top quick-action toolbar with modes, navigation, search, and fullscreen."""
+        self.toolbar = self.addToolBar(tr("Viewer"))
+        self.toolbar.setObjectName("ViewerToolBar")
+        self.toolbar.setMovable(False)
+
+        # Mode actions
+        self._action_text_mode = QAction(tr("Text (1)"), self)
+        self._action_text_mode.setToolTip(tr("Switch to Text Mode (1)"))
+        self._action_text_mode.triggered.connect(lambda: self._set_hex_mode(False))
+        self.toolbar.addAction(self._action_text_mode)
+
+        self._action_hex_mode = QAction(tr("Hex (2)"), self)
+        self._action_hex_mode.setToolTip(tr("Switch to Hex Mode (2)"))
+        self._action_hex_mode.triggered.connect(lambda: self._set_hex_mode(True))
+        self.toolbar.addAction(self._action_hex_mode)
+
+        self._action_wrap = QAction(tr("Wrap (Alt+W)"), self)
+        self._action_wrap.setToolTip(tr("Toggle Word Wrap (Alt+W)"))
+        self._action_wrap.triggered.connect(self._toggle_word_wrap)
+        self.toolbar.addAction(self._action_wrap)
+
+        self._action_line_nums = QAction(tr("Line Numbers (Alt+L)"), self)
+        self._action_line_nums.setToolTip(tr("Toggle Line Numbers (Alt+L)"))
+        self._action_line_nums.triggered.connect(self._toggle_line_numbers)
+        self.toolbar.addAction(self._action_line_nums)
+
+        self._action_tail = QAction(tr("Tail (F5)"), self)
+        self._action_tail.setToolTip(tr("Toggle Tail Mode (F5)"))
+        self._action_tail.triggered.connect(self._toggle_tail_mode)
+        self.toolbar.addAction(self._action_tail)
+
+        self.toolbar.addSeparator()
+
+        # Navigation actions
+        self._action_prev = QAction(tr("◀ Prev (P)"), self)
+        self._action_prev.setToolTip(tr("Previous File (P)"))
+        self._action_prev.triggered.connect(self.navigate_prev_file)
+        self.toolbar.addAction(self._action_prev)
+
+        self._action_next = QAction(tr("Next ▶ (N)"), self)
+        self._action_next.setToolTip(tr("Next File (N)"))
+        self._action_next.triggered.connect(self.navigate_next_file)
+        self.toolbar.addAction(self._action_next)
+
+        self.toolbar.addSeparator()
+
+        # Search & navigation
+        self._action_search = QAction(tr("🔍 Search (Ctrl+F)"), self)
+        self._action_search.setToolTip(tr("Search (Ctrl+F)"))
+        self._action_search.triggered.connect(self._show_search_bar)
+        self.toolbar.addAction(self._action_search)
+
+        self._action_goto_line = QAction(tr("Go to Line (Ctrl+G)"), self)
+        self._action_goto_line.setToolTip(tr("Go to Line (Ctrl+G)"))
+        self._action_goto_line.triggered.connect(self._goto_line_dialog)
+        self.toolbar.addAction(self._action_goto_line)
+
+        self.toolbar.addSeparator()
+
+        # Fullscreen
+        self._action_fullscreen = QAction(tr("Fullscreen (F11)"), self)
+        self._action_fullscreen.setToolTip(tr("Toggle Fullscreen (F11 / Alt+Enter)"))
+        self._action_fullscreen.triggered.connect(self._toggle_fullscreen)
+        self.toolbar.addAction(self._action_fullscreen)
+
+    def _update_title(self) -> None:
+        """Update window title with filename and current index / total files if multiple."""
+        filename = os.path.basename(self.filepath)
+        if self.navigator.total_files > 1:
+            idx = self.navigator.current_index + 1
+            total = self.navigator.total_files
+            self.setWindowTitle(tr("View - %s (%d/%d)") % (filename, idx, total))
+        else:
+            self.setWindowTitle(tr("View - %s") % filename)
+
+    def _update_nav_actions(self) -> None:
+        """Enable or disable previous/next file buttons based on navigator boundaries."""
+        self._action_prev.setEnabled(self.navigator.has_prev())
+        self._action_next.setEnabled(self.navigator.has_next())
+
+    def retranslate_ui(self, lang: Optional[str] = None) -> None:
+        """Re-apply translations to window title, toolbar, and child panels."""
+        self._update_title()
+        self.toolbar.setWindowTitle(tr("Viewer"))
+        self._action_text_mode.setText(tr("Text (1)"))
+        self._action_text_mode.setToolTip(tr("Switch to Text Mode (1)"))
+        self._action_hex_mode.setText(tr("Hex (2)"))
+        self._action_hex_mode.setToolTip(tr("Switch to Hex Mode (2)"))
+        self._action_wrap.setText(tr("Wrap (Alt+W)"))
+        self._action_wrap.setToolTip(tr("Toggle Word Wrap (Alt+W)"))
+        self._action_line_nums.setText(tr("Line Numbers (Alt+L)"))
+        self._action_line_nums.setToolTip(tr("Toggle Line Numbers (Alt+L)"))
+        self._action_tail.setText(tr("Tail (F5)"))
+        self._action_tail.setToolTip(tr("Toggle Tail Mode (F5)"))
+        self._action_prev.setText(tr("◀ Prev (P)"))
+        self._action_prev.setToolTip(tr("Previous File (P)"))
+        self._action_next.setText(tr("Next ▶ (N)"))
+        self._action_next.setToolTip(tr("Next File (N)"))
+        self._action_search.setText(tr("🔍 Search (Ctrl+F)"))
+        self._action_search.setToolTip(tr("Search (Ctrl+F)"))
+        self._action_goto_line.setText(tr("Go to Line (Ctrl+G)"))
+        self._action_goto_line.setToolTip(tr("Go to Line (Ctrl+G)"))
+        self._action_fullscreen.setText(tr("Fullscreen (F11)"))
+        self._action_fullscreen.setToolTip(tr("Toggle Fullscreen (F11 / Alt+Enter)"))
+
         current = self.stack.currentWidget()
         if hasattr(current, "retranslate_ui"):
             current.retranslate_ui()
 
-    def _load_file(self):
+    def _panel_class_for_ext(self, ext: str) -> type[BaseViewerPanel]:
+        """Determine panel class corresponding to file extension."""
+        if ext in ImagePanel.SUPPORTED_EXTENSIONS:
+            return ImagePanel
+        if ext in PdfPanel.SUPPORTED_EXTENSIONS:
+            try:
+                from PySide6.QtPdfWidgets import QPdfView  # noqa: F401
+                return PdfPanel
+            except ImportError:
+                pass
+        from .epub_panel import EpubPanel
+        if ext in EpubPanel.SUPPORTED_EXTENSIONS:
+            return EpubPanel
+        if ext in MediaPanel.SUPPORTED_EXTENSIONS:
+            return MediaPanel
+        if ext in DocumentPanel.SUPPORTED_EXTENSIONS:
+            try:
+                import docx  # noqa: F401
+                return DocumentPanel
+            except ImportError:
+                pass
+        if ext in DataPanel.SUPPORTED_EXTENSIONS:
+            return DataPanel
+        return TextPanel
+
+    def _detect_panel(self, ext: str) -> BaseViewerPanel:
+        """Instantiate appropriate viewer panel for the given extension."""
+        cls = self._panel_class_for_ext(ext)
+        return cls(self)
+
+    def _load_file(self) -> None:
+        """Initial load of current file into panel stack."""
         ext = Path(self.filepath).suffix.lower()
         panel = self._detect_panel(ext)
         self.stack.addWidget(panel)
         self.stack.setCurrentWidget(panel)
 
-    def showEvent(self, event):
+    def open_file(self, filepath: str) -> None:
+        """Open a new file in the viewer, reusing or switching panels as appropriate."""
+        self.filepath = os.path.abspath(filepath)
+        self._update_title()
+        self._update_nav_actions()
+
+        ext = Path(self.filepath).suffix.lower()
+        needed_cls = self._panel_class_for_ext(ext)
+        current = self.stack.currentWidget()
+
+        if isinstance(current, needed_cls):
+            panel = current
+        else:
+            if isinstance(current, BaseViewerPanel):
+                current.cleanup()
+            if current is not None:
+                self.stack.removeWidget(current)
+                current.deleteLater()
+            panel = needed_cls(self)
+            self.stack.addWidget(panel)
+            self.stack.setCurrentWidget(panel)
+
+        try:
+            panel.load(self.filepath)
+        except Exception:
+            _log.exception(
+                "Panel %s failed to load %r — falling back to TextPanel",
+                type(panel).__name__,
+                self.filepath,
+            )
+            if not isinstance(panel, TextPanel):
+                if isinstance(panel, BaseViewerPanel):
+                    panel.cleanup()
+                self.stack.removeWidget(panel)
+                panel.deleteLater()
+                fallback = TextPanel(self)
+                self.stack.addWidget(fallback)
+                self.stack.setCurrentWidget(fallback)
+                fallback.load(self.filepath)
+
+    def navigate_next_file(self) -> None:
+        """Advance to next file in navigator and load it."""
+        next_path = self.navigator.next_file()
+        if next_path:
+            self.open_file(next_path)
+
+    def navigate_prev_file(self) -> None:
+        """Move to previous file in navigator and load it."""
+        prev_path = self.navigator.prev_file()
+        if prev_path:
+            self.open_file(prev_path)
+
+    def showEvent(self, event) -> None:
+        """Trigger file loading when the window is shown if not yet loaded."""
         super().showEvent(event)
         panel = self.stack.currentWidget()
         if isinstance(panel, BaseViewerPanel) and not panel.is_loaded:
@@ -75,32 +286,9 @@ class UniversalViewerDialog(QMainWindow):
                 self.stack.setCurrentWidget(fallback)
                 fallback.load(self.filepath)
 
-    def _detect_panel(self, ext: str) -> BaseViewerPanel:
-        if ext in ImagePanel.SUPPORTED_EXTENSIONS:
-            return ImagePanel(self)
-        if ext in PdfPanel.SUPPORTED_EXTENSIONS:
-            try:
-                from PySide6.QtPdfWidgets import QPdfView  # noqa: F401
-                return PdfPanel(self)
-            except ImportError:
-                pass
-        from .epub_panel import EpubPanel
-        if ext in EpubPanel.SUPPORTED_EXTENSIONS:
-            return EpubPanel(self)
-        if ext in MediaPanel.SUPPORTED_EXTENSIONS:
-            return MediaPanel(self)
-        if ext in DocumentPanel.SUPPORTED_EXTENSIONS:
-            try:
-                import docx  # noqa: F401
-                return DocumentPanel(self)
-            except ImportError:
-                pass
-        if ext in DataPanel.SUPPORTED_EXTENSIONS:
-            return DataPanel(self)
-        return TextPanel(self)
-
-    def closeEvent(self, event):
-        if hasattr(self, '_unsubscribe_i18n'):
+    def closeEvent(self, event) -> None:
+        """Clean up background workers and unsubscribe event listeners."""
+        if hasattr(self, "_unsubscribe_i18n") and self._unsubscribe_i18n:
             self._unsubscribe_i18n()
 
         for i in range(self.stack.count()):
@@ -109,16 +297,182 @@ class UniversalViewerDialog(QMainWindow):
                 widget.cleanup()
         super().closeEvent(event)
 
-    def keyPressEvent(self, event):
-        if event.key() == Qt.Key.Key_Escape and self.isFullScreen():
-            current = self.stack.currentWidget()
-            if hasattr(current, 'toggle_fullscreen'):
-                current.toggle_fullscreen()
-            else:
+    # ------------------------------------------------------------------
+    # Toolbar / Panel action helpers
+    # ------------------------------------------------------------------
+
+    def _set_hex_mode(self, hex_mode: bool) -> None:
+        current = self.stack.currentWidget()
+        if hasattr(current, "toggle_hex_mode"):
+            current.toggle_hex_mode(hex_mode)
+
+    def _toggle_word_wrap(self) -> None:
+        current = self.stack.currentWidget()
+        if hasattr(current, "toggle_word_wrap"):
+            current.toggle_word_wrap()
+
+    def _toggle_line_numbers(self) -> None:
+        current = self.stack.currentWidget()
+        if hasattr(current, "toggle_line_numbers"):
+            current.toggle_line_numbers()
+
+    def _toggle_tail_mode(self) -> None:
+        current = self.stack.currentWidget()
+        if hasattr(current, "toggle_tail_mode"):
+            current.toggle_tail_mode()
+
+    def _show_search_bar(self) -> None:
+        current = self.stack.currentWidget()
+        if hasattr(current, "show_search_bar"):
+            current.show_search_bar()
+
+    def _goto_line_dialog(self) -> None:
+        current = self.stack.currentWidget()
+        if hasattr(current, "goto_line_dialog"):
+            current.goto_line_dialog()
+
+    def _toggle_fullscreen(self) -> None:
+        current = self.stack.currentWidget()
+        if hasattr(current, "toggle_fullscreen"):
+            current.toggle_fullscreen()
+        else:
+            if self.isFullScreen():
                 self.showNormal()
-            event.accept()
-        elif event.key() == Qt.Key.Key_Escape:
+            else:
+                self.showFullScreen()
+
+    # ------------------------------------------------------------------
+    # Central keyboard shortcut dispatching
+    # ------------------------------------------------------------------
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        key = event.key()
+        modifiers = event.modifiers()
+        ctrl = bool(modifiers & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier))
+        alt = bool(modifiers & Qt.KeyboardModifier.AltModifier)
+        shift = bool(modifiers & Qt.KeyboardModifier.ShiftModifier)
+
+        current = self.stack.currentWidget()
+
+        # 1. Esc: Hide search bar first, or exit fullscreen, or close window
+        if key == Qt.Key.Key_Escape:
+            if current and hasattr(current, "search_bar") and current.search_bar.isVisible():
+                current.search_bar.hide()
+                if hasattr(current, "code_viewer"):
+                    current.code_viewer.setFocus()
+                event.accept()
+                return
+            if self.isFullScreen():
+                if hasattr(current, "toggle_fullscreen"):
+                    current.toggle_fullscreen()
+                else:
+                    self.showNormal()
+                event.accept()
+                return
             self.close()
             event.accept()
-        else:
-            super().keyPressEvent(event)
+            return
+
+        # 2. F3 / Shift+F3 (Find next / prev)
+        if key == Qt.Key.Key_F3:
+            if shift:
+                if hasattr(current, "find_prev"):
+                    current.find_prev()
+                    event.accept()
+                    return
+            else:
+                if hasattr(current, "find_next"):
+                    current.find_next()
+                    event.accept()
+                    return
+
+        # 3. Ctrl+F (Show search bar)
+        if ctrl and key == Qt.Key.Key_F:
+            if hasattr(current, "show_search_bar"):
+                current.show_search_bar()
+                event.accept()
+                return
+
+        # 4. Ctrl+G (Go to line dialog)
+        if ctrl and key == Qt.Key.Key_G:
+            if hasattr(current, "goto_line_dialog"):
+                current.goto_line_dialog()
+                event.accept()
+                return
+
+        # 5. Alt+W (Toggle word wrap)
+        if alt and key == Qt.Key.Key_W:
+            if hasattr(current, "toggle_word_wrap"):
+                current.toggle_word_wrap()
+                event.accept()
+                return
+
+        # 6. Alt+L (Toggle line numbers)
+        if alt and key == Qt.Key.Key_L:
+            if hasattr(current, "toggle_line_numbers"):
+                current.toggle_line_numbers()
+                event.accept()
+                return
+
+        # 7. F5 (Toggle tail mode)
+        if key == Qt.Key.Key_F5:
+            if hasattr(current, "toggle_tail_mode"):
+                current.toggle_tail_mode()
+                event.accept()
+                return
+
+        # 8. Fullscreen: F11 or Alt+Enter
+        if key == Qt.Key.Key_F11 or (alt and key in (Qt.Key.Key_Return, Qt.Key.Key_Enter)):
+            self._toggle_fullscreen()
+            event.accept()
+            return
+
+        # 9. Zoom: Ctrl++, Ctrl+-, Ctrl+0
+        if ctrl and key in (Qt.Key.Key_Plus, Qt.Key.Key_Equal):
+            if hasattr(current, "zoom_in"):
+                current.zoom_in()
+                event.accept()
+                return
+        if ctrl and key == Qt.Key.Key_Minus:
+            if hasattr(current, "zoom_out"):
+                current.zoom_out()
+                event.accept()
+                return
+        if ctrl and key == Qt.Key.Key_0:
+            if hasattr(current, "zoom_reset"):
+                current.zoom_reset()
+                event.accept()
+                return
+
+        # Single key shortcuts (1, 2, N, P) when not typing into an editable widget
+        focus_w = self.focusWidget()
+        is_editing = isinstance(focus_w, QLineEdit) or (
+            isinstance(focus_w, QTextEdit) and not focus_w.isReadOnly()
+        )
+
+        if not is_editing:
+            # 1 or Ctrl+1: Text mode
+            if (not modifiers and key == Qt.Key.Key_1) or (ctrl and key == Qt.Key.Key_1):
+                self._set_hex_mode(False)
+                event.accept()
+                return
+
+            # 2 or Ctrl+2: Hex mode
+            if (not modifiers and key == Qt.Key.Key_2) or (ctrl and key == Qt.Key.Key_2):
+                self._set_hex_mode(True)
+                event.accept()
+                return
+
+            # N: Next file
+            if (not modifiers or modifiers == Qt.KeyboardModifier.KeypadModifier) and key == Qt.Key.Key_N:
+                self.navigate_next_file()
+                event.accept()
+                return
+
+            # P: Prev file
+            if (not modifiers or modifiers == Qt.KeyboardModifier.KeypadModifier) and key == Qt.Key.Key_P:
+                self.navigate_prev_file()
+                event.accept()
+                return
+
+        super().keyPressEvent(event)

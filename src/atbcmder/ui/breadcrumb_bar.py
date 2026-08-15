@@ -189,7 +189,17 @@ class BreadcrumbFolderMenu(QFrame):
         self._icon_provider = QFileIconProvider()
         self._columns: list[tuple[QListWidget, str]] = []
 
-        self._layout = QHBoxLayout(self)
+        # Outer layout for the drop shadow / translucent padding
+        self._outer_layout = QHBoxLayout(self)
+        self._outer_layout.setContentsMargins(0, 0, 0, 0)
+        self._outer_layout.setSpacing(0)
+
+        # Inner container for the actual background and border
+        self._container = QFrame(self)
+        self._container.setObjectName("CascadeContainer")
+        self._outer_layout.addWidget(self._container)
+
+        self._layout = QHBoxLayout(self._container)
         self._layout.setContentsMargins(0, 0, 0, 0)
         self._layout.setSpacing(2)
 
@@ -208,8 +218,8 @@ class BreadcrumbFolderMenu(QFrame):
             pass
 
         if is_dark:
-            self.setStyleSheet("""
-                BreadcrumbFolderMenu {
+            self._container.setStyleSheet("""
+                QFrame#CascadeContainer {
                     background-color: #2C2C2E;
                     border: 1px solid #3A3A3C;
                     border-radius: 8px;
@@ -233,8 +243,8 @@ class BreadcrumbFolderMenu(QFrame):
                 }
             """)
         else:
-            self.setStyleSheet("""
-                BreadcrumbFolderMenu {
+            self._container.setStyleSheet("""
+                QFrame#CascadeContainer {
                     background-color: #FFFFFF;
                     border: 1px solid #D0D0D4;
                     border-radius: 8px;
@@ -268,7 +278,7 @@ class BreadcrumbFolderMenu(QFrame):
     def _add_column(self, path: str) -> QListWidget:
         from atbcmder.core.i18n import tr
 
-        list_widget = QListWidget(self)
+        list_widget = QListWidget(self._container)
         list_widget.setItemDelegate(BreadcrumbFolderDelegate(list_widget))
         list_widget.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)

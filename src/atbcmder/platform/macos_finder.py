@@ -109,7 +109,14 @@ class MacOSFinder(FinderBridge):
 
         image = QImage.fromData(bytes(tiff_data))
         if not image.isNull():
-            return QPixmap.fromImage(image)
+            pix = QPixmap.fromImage(image)
+            if pix.width() > size or pix.height() > size:
+                pix = pix.scaled(
+                    size, size,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            return pix
         return None
 
     def register_services(

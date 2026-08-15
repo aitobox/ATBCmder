@@ -33,9 +33,6 @@ def test_create_mime_data(qapp, tmp_path):
     assert len(urls) == 2
     assert urls[0].toLocalFile() == str(file1)
     assert urls[1].toLocalFile() == str(file2)
-    assert mime.hasText()
-    assert str(file1) in mime.text()
-    assert str(file2) in mime.text()
 
 
 def test_resolve_local_paths_with_local_files(qapp, tmp_path):
@@ -143,7 +140,11 @@ def test_drag_pixmap_creation(qapp, tmp_path):
 
     pixmap, hot_spot = DragPayloadHelper.create_drag_pixmap([str(file1)], view)
     assert not pixmap.isNull()
-    assert hot_spot.x() >= 0 and hot_spot.y() >= 0
+    # Logical size must be reasonable (<= 48px), not raw 512/1024px
+    dpr = pixmap.devicePixelRatio() if hasattr(pixmap, "devicePixelRatio") and pixmap.devicePixelRatio() > 0 else 1.0
+    assert (pixmap.width() / dpr) <= 48
+    assert (pixmap.height() / dpr) <= 48
+    assert hot_spot.x() == 16 and hot_spot.y() == 16
 
     # Multi-file badge (2 files)
     pixmap_multi, hot_spot_multi = DragPayloadHelper.create_drag_pixmap([str(file1), str(tmp_path)], view)

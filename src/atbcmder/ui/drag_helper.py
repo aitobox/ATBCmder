@@ -220,11 +220,10 @@ class DragPayloadHelper:
 
     @classmethod
     def create_mime_data(cls, paths: list[str]) -> QMimeData:
-        """Create QMimeData with text/uri-list and text/plain formats."""
+        """Create QMimeData with text/uri-list (file URLs)."""
         mime_data = QMimeData()
         urls = [QUrl.fromLocalFile(p) for p in paths]
         mime_data.setUrls(urls)
-        mime_data.setText("\n".join(paths))
         return mime_data
 
     @classmethod
@@ -232,20 +231,32 @@ class DragPayloadHelper:
         """Generate high-DPI drag preview pixmap with count badge for multi-file drags."""
         count = len(paths)
         pixmap = None
+        dpr = view.devicePixelRatioF() if hasattr(view, "devicePixelRatioF") else 1.0
+        target_px = int(32 * dpr)
 
         if count == 1:
             try:
                 cfg = Config()
                 if hasattr(cfg, "clipboard_service") and cfg.clipboard_service and cfg.clipboard_service.finder:
-                    pixmap = cfg.clipboard_service.finder.get_file_icon_pixmap(paths[0], 32)
+                    pixmap = cfg.clipboard_service.finder.get_file_icon_pixmap(paths[0], target_px)
             except Exception:
                 pixmap = None
 
         if not pixmap or pixmap.isNull():
-            pixmap = view.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon).pixmap(32, 32)
+            pixmap = view.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon).pixmap(target_px, target_px)
+
+        # Constrain base pixmap size
+        if pixmap and not pixmap.isNull():
+            if pixmap.width() > target_px or pixmap.height() > target_px:
+                pixmap = pixmap.scaled(
+                    target_px,
+                    target_px,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            pixmap.setDevicePixelRatio(dpr)
 
         if count > 1:
-            dpr = view.devicePixelRatioF() if hasattr(view, "devicePixelRatioF") else 1.0
             base_w, base_h = 44, 40
             badge_pixmap = QPixmap(int(base_w * dpr), int(base_h * dpr))
             badge_pixmap.setDevicePixelRatio(dpr)
@@ -284,8 +295,7 @@ class DragPayloadHelper:
             pixmap = badge_pixmap
             hot_spot = QPoint(16, 20)
         else:
-            dpr = pixmap.devicePixelRatio() if hasattr(pixmap, "devicePixelRatio") and pixmap.devicePixelRatio() > 0 else 1.0
-            hot_spot = QPoint(int(pixmap.width() / dpr / 2), int(pixmap.height() / dpr / 2))
+            hot_spot = QPoint(16, 16)
 
         return pixmap, hot_spot
 

@@ -1,7 +1,13 @@
-CurrentVersion: 1.4.4
+CurrentVersion: 1.4.5
 
 Release Note:
 ===========
+
+## 1.4.5 (2026-08-15)
+
+- Advanced Code Viewer (F3): Added syntax highlighting (Pygments), live file tailing, regex search, and line numbers
+- Advanced Code Editor (F4): Added dynamic encoding/EOL conversion, atomic safe saving, smart indentation, and find/replace
+- Global External Drag & Drop: Seamlessly drag files, including deeply nested archive contents, directly to macOS desktop or third-party editors (e.g. VSCode)
 
 ## 1.4.4 (2026-08-15)
 

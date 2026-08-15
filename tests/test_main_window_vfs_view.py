@@ -78,7 +78,7 @@ def test_cmd_edit_vfs_file(mock_editor, mock_tempfile, mock_cache, qtbot):
     mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/file.txt")
     mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt")
     mock_editor.assert_called_with("/tmp/test.txt", window)
-    mock_dlg.exec.assert_called_once()
+    mock_dlg.show.assert_called_once()
 
 @patch("atbcmder.ui.main_window.QMessageBox.critical")
 def test_open_vfs_file_invalid_path(mock_critical, qtbot):
@@ -166,12 +166,7 @@ def test_cmd_edit_vfs_file_upload_on_save(mock_editor, mock_cache, tmp_path, qtb
     temp_file = tmp_path / "test.txt"
     temp_file.write_text("initial content")
 
-    def simulate_edit(*args, **kwargs):
-        # Simulate user saving edited text in EditorDialog
-        temp_file.write_text("modified content")
-
     mock_dlg = MagicMock()
-    mock_dlg.exec.side_effect = simulate_edit
     mock_editor.return_value = mock_dlg
 
     vfs_entry = FileEntry.virtual("file.txt", is_dir=False, size=100, path="vfs://sftp://user@host/path/file.txt")
@@ -188,6 +183,11 @@ def test_cmd_edit_vfs_file_upload_on_save(mock_editor, mock_cache, tmp_path, qtb
         window.cmd_Edit()
 
         mock_driver.download.assert_called_with("/path/file.txt", str(temp_file))
+        # Simulate user saving edited file
+        temp_file.write_text("modified content")
+        # Trigger file_saved signal callback on mock_dlg
+        save_callback = mock_dlg.file_saved.connect.call_args[0][0]
+        save_callback(str(temp_file))
         mock_driver.upload.assert_called_with(str(temp_file), "/path/file.txt")
 
 

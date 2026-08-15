@@ -20,7 +20,7 @@ import tempfile
 from typing import Any, Optional
 
 import chardet
-from PySide6.QtCore import QEventLoop, Qt
+from PySide6.QtCore import QEventLoop, Qt, Signal
 from PySide6.QtGui import (
     QAction,
     QCloseEvent,
@@ -68,6 +68,10 @@ ENCODING_CODEC_MAP: dict[str, str] = {
 
 class EditorWindow(QMainWindow):
     """Non-modal, top-level text and code editor window for ATBCmder (F4)."""
+
+    file_saved = Signal(str)
+    saved = file_saved
+    closed = Signal()
 
     def __init__(self, filepath: str = "", parent: Optional[QWidget] = None) -> None:
         super().__init__(parent, Qt.WindowType.Window)
@@ -551,6 +555,7 @@ class EditorWindow(QMainWindow):
         self._set_dirty(False)
         self.status_bar.update_file_size(len(raw_data))
         self._update_title()
+        self.file_saved.emit(target_path)
         return True
 
     def save_file_as(self) -> bool:
@@ -1022,6 +1027,7 @@ class EditorWindow(QMainWindow):
                 self._unsubscribe_i18n()
             if self._modal_loop and self._modal_loop.isRunning():
                 self._modal_loop.quit()
+            self.closed.emit()
 
     def keyPressEvent(self, event: Any) -> None:
         """Dispatch window key events (Esc to close search bar or window)."""

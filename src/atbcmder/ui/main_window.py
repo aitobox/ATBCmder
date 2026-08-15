@@ -67,7 +67,7 @@ from .utils import get_action_icon, get_app_icon, get_tray_icon
 from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, WhatsNewDialog
 from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
-from .editor import EditorDialog
+from .editor import EditorDialog, EditorWindow
 from .audio_player_dialog import AudioPlayerDialog
 
 # Advanced dialog imports
@@ -278,6 +278,9 @@ class MainWindow(QMainWindow):
         # Non-modal viewer windows: keep strong references so Python's GC
         # doesn't destroy them immediately after creation.
         self._open_viewers: list = []
+        # Non-modal editor windows: keep strong references so Python's GC
+        # doesn't destroy them immediately after creation.
+        self._open_editors: list = []
         
         # Load paths from config
         from ..core.config import _default_panel_path
@@ -2177,7 +2180,70 @@ class MainWindow(QMainWindow):
         self._open_viewers.append(viewer)
         viewer.show()
         viewer.raise_()
-        viewer.activateWindow()
+    def _show_editor(self, editor: EditorWindow) -> None:
+        """Show a non-modal editor window and track it so GC doesn't destroy it.
+
+        Closed windows are pruned from the list each time a new editor opens,
+        keeping memory usage bounded.
+        """
+        valid_editors = []
+        for e in self._open_editors:
+            try:
+                if e.isVisible():
+                    valid_editors.append(e)
+            except RuntimeError as exc:
+                logger.debug("Pruned closed editor widget (C++ object deleted): %s", exc)
+        self._open_editors = valid_editors
+        self._open_editors.append(editor)
+        editor.show()
+        editor.raise_()
+        editor.activateWindow()
+
+    def _on_editor_file_saved(self, path: str = "") -> None:
+        """Called when an EditorWindow saves a file."""
+        if hasattr(self, "left_panel") and self.left_panel.current_model():
+            self.left_panel.current_model().refresh()
+        if hasattr(self, "right_panel") and self.right_panel.current_model():
+            self.right_panel.current_model().refresh()
+
+    def _open_vfs_editor(self, vfs_path: str) -> EditorWindow | None:
+        """Download and open a remote or archive VFS file for non-modal editing."""
+        tmp_path = self._download_vfs_temp(vfs_path)
+        if not tmp_path:
+            return None
+
+        editor = EditorDialog(tmp_path, self)
+        filename = os.path.basename(vfs_path.split("://")[-1])
+        editor.setWindowTitle(f"{filename} — {tr('Editor')}")
+
+        def _on_save(saved_path: str) -> None:
+            self._upload_vfs_temp(vfs_path, tmp_path)
+            self._on_editor_file_saved(vfs_path)
+
+        def _cleanup_temp() -> None:
+            if os.path.exists(tmp_path):
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+            self._on_editor_file_saved(vfs_path)
+
+        editor.file_saved.connect(_on_save)
+        editor.closed.connect(_cleanup_temp)
+        editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        editor.destroyed.connect(lambda: _cleanup_temp())
+        self._show_editor(editor)
+        return editor
+
+    def _open_editor(self, filepath: str) -> EditorWindow | None:
+        """Open an editor window for the given filepath (local or VFS), tracking the instance."""
+        if filepath.startswith("vfs://") and "://" in filepath[6:]:
+            return self._open_vfs_editor(filepath)
+
+        editor = EditorDialog(filepath, self)
+        editor.file_saved.connect(self._on_editor_file_saved)
+        self._show_editor(editor)
+        return editor
 
     def _download_vfs_temp(self, vfs_path: str) -> str | None:
         """Download a remote VFS file to a local temporary file asynchronously via VFSManager or QThread worker."""
@@ -2886,59 +2952,43 @@ class MainWindow(QMainWindow):
             if ok and name:
                 filepath = os.path.join(model.current_path, name)
                 if filepath.startswith("vfs://") and "://" in filepath[6:]:
-                    vfs_path = filepath
                     ext = Path(name).suffix
                     tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
                     tmp_path = tmp.name
                     tmp.close()
 
-                    initial_mtime = os.path.getmtime(tmp_path) if os.path.exists(tmp_path) else 0.0
-                    dlg = EditorDialog(tmp_path, self)
-                    dlg.exec()
+                    editor = EditorDialog(tmp_path, self)
+                    editor.setWindowTitle(f"{name} — {tr('Editor')}")
+                    editor.file_saved.connect(lambda p: self._upload_vfs_temp(filepath, tmp_path))
 
-                    if os.path.exists(tmp_path):
-                        current_mtime = os.path.getmtime(tmp_path)
-                        if current_mtime != initial_mtime:
-                            self._upload_vfs_temp(vfs_path, tmp_path)
-                        try:
-                            os.unlink(tmp_path)
-                        except OSError:
-                            pass
-                    model.refresh()
+                    def _cleanup_vfs_new() -> None:
+                        if os.path.exists(tmp_path):
+                            try:
+                                os.unlink(tmp_path)
+                            except OSError:
+                                pass
+                        self._on_editor_file_saved(filepath)
+
+                    editor.closed.connect(_cleanup_vfs_new)
+                    editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+                    editor.destroyed.connect(lambda: _cleanup_vfs_new())
+                    self._show_editor(editor)
                     return
 
-                dlg = EditorDialog(filepath, self)
-                dlg.exec()
-                model.refresh()
+                if not os.path.exists(filepath):
+                    try:
+                        with open(filepath, "w", encoding="utf-8") as f:
+                            f.write("")
+                    except OSError as e:
+                        QMessageBox.critical(self, tr("Error"), tr("Could not create file: %s") % str(e))
+                        return
+                    model.refresh()
+                self._open_editor(filepath)
             return
 
         entry = model.entry_at(row)
         if entry and not entry.is_dir:
-            filepath = entry.path
-            if filepath.startswith("vfs://") and "://" in filepath[6:]:
-                vfs_path = filepath
-                tmp_path = self._download_vfs_temp(vfs_path)
-                if not tmp_path:
-                    return
-
-                initial_mtime = os.path.getmtime(tmp_path) if os.path.exists(tmp_path) else 0.0
-                dlg = EditorDialog(tmp_path, self)
-                dlg.exec()
-
-                if os.path.exists(tmp_path):
-                    current_mtime = os.path.getmtime(tmp_path)
-                    if current_mtime != initial_mtime:
-                        self._upload_vfs_temp(vfs_path, tmp_path)
-                    try:
-                        os.unlink(tmp_path)
-                    except OSError:
-                        pass
-                model.refresh()
-                return
-
-            dlg = EditorDialog(filepath, self)
-            dlg.exec()
-            model.refresh()
+            self._open_editor(entry.path)
 
     def _get_selected_or_current_paths(self) -> list[str]:
         model = self.active_panel.current_model()
@@ -3751,14 +3801,45 @@ class MainWindow(QMainWindow):
         self.cmd_Rename()
 
     def cmd_EditNew(self) -> None:
+        model = self.active_panel.current_model()
+        if not model:
+            return
         filename, ok = QInputDialog.getText(self, tr("New File"), tr("Enter filename:"))
         if ok and filename:
-            filepath = os.path.join(self.active_panel.current_model().current_path, filename)
-            with open(filepath, "w") as f:
-                f.write("")
-            self.active_panel.current_model().refresh()
-            dlg = EditorDialog(filepath, self)
-            dlg.exec()
+            filepath = os.path.join(model.current_path, filename)
+            if filepath.startswith("vfs://") and "://" in filepath[6:]:
+                ext = Path(filename).suffix
+                tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
+                tmp_path = tmp.name
+                tmp.close()
+
+                editor = EditorDialog(tmp_path, self)
+                editor.setWindowTitle(f"{filename} — {tr('Editor')}")
+                editor.file_saved.connect(lambda p: self._upload_vfs_temp(filepath, tmp_path))
+
+                def _cleanup_vfs_new() -> None:
+                    if os.path.exists(tmp_path):
+                        try:
+                            os.unlink(tmp_path)
+                        except OSError:
+                            pass
+                    self._on_editor_file_saved(filepath)
+
+                editor.closed.connect(_cleanup_vfs_new)
+                editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+                editor.destroyed.connect(lambda: _cleanup_vfs_new())
+                self._show_editor(editor)
+                return
+
+            if not os.path.exists(filepath):
+                try:
+                    with open(filepath, "w", encoding="utf-8") as f:
+                        f.write("")
+                except OSError as e:
+                    QMessageBox.critical(self, tr("Error"), tr("Could not create file: %s") % str(e))
+                    return
+                model.refresh()
+            self._open_editor(filepath)
 
     def cmd_EditComment(self) -> None:
         """Edit a comment/description for the selected file (stored in descript.ion format)."""

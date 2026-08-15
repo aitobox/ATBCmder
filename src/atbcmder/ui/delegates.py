@@ -121,32 +121,22 @@ class MacFileItemDelegate(RenameDelegate):
         is_selected_state = bool(option.state & QStyle.StateFlag.State_Selected)
         is_highlighted = is_active_row or is_selected_state
 
-        if is_highlighted:
+        is_focused = False
+        if option.widget:
+            is_focused = option.widget.hasFocus()
+        if not is_focused:
+            is_focused = bool(option.state & (QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_Active))
+
+        if is_highlighted and is_focused:
             painter.save()
 
-            is_focused = False
-            if option.widget:
-                is_focused = option.widget.hasFocus()
-            if not is_focused:
-                is_focused = bool(option.state & (QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_Active))
-
-            if is_focused:
-                if is_marked:
-                    bg_color = QColor("#005FCE")      # Deeper accent blue for marked active
-                    border_color = QColor("#004DB8")
-                else:
-                    bg_color = QColor("#007AFF")      # Vibrant Apple macOS accent blue
-                    border_color = QColor("#005DBB")
-                text_color = QColor("#FFFFFF")
+            if is_marked:
+                bg_color = QColor("#005FCE")      # Deeper accent blue for marked active
+                border_color = QColor("#004DB8")
             else:
-                if is_marked:
-                    bg_color = QColor("#C8DDF5")      # Inactive marked soft blue
-                    border_color = QColor("#A5C5EA")
-                    text_color = QColor("#003875")
-                else:
-                    bg_color = QColor("#D1D1D6")      # Inactive panel standard gray
-                    border_color = QColor("#B5B5BA")
-                    text_color = QColor("#1C1C1E")
+                bg_color = QColor("#007AFF")      # Vibrant Apple macOS accent blue
+                border_color = QColor("#005DBB")
+            text_color = QColor("#FFFFFF")
 
             rect = option.rect
             cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
@@ -170,10 +160,7 @@ class MacFileItemDelegate(RenameDelegate):
 
             painter.restore()
 
-            if is_focused:
-                opt.state |= QStyle.StateFlag.State_Selected
-            else:
-                opt.state &= ~QStyle.StateFlag.State_Selected
+            opt.state |= QStyle.StateFlag.State_Selected
             opt.state &= ~QStyle.StateFlag.State_HasFocus
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
@@ -209,6 +196,7 @@ class MacFileItemDelegate(RenameDelegate):
             opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
             super().paint(painter, opt, index)
         else:
+            opt.state &= ~QStyle.StateFlag.State_Selected
             super().paint(painter, opt, index)
 
 

@@ -1,174 +1,252 @@
 """
-TextPanel — plain-text and hex viewer panel for the Universal Viewer.
+TextPanel — Enhanced plain-text and hex viewer panel for the Universal Viewer.
 
-Migrates text/hex display logic from ``atbcmder/ui/viewer.py`` into the new
-universal viewer panel architecture.  Uses ``chardet`` for encoding detection
-and reuses :class:`~atbcmder.ui.highlighter.CodeHighlighter` for syntax
-highlighting.
-
-Supports chunked streaming of massive files (up to 5GB+) by splitting them
-into 10MB pages and providing a slider/navigation bar.
+Assembles CodeViewerWidget, ViewerSearchBar, ViewerStatusBar, PygmentsHighlighter,
+and FileTailWatcher to provide a modern, fast, and feature-rich text viewing experience.
+Supports chunked streaming of massive files (> 1MB) with a pagination navigation bar.
 """
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
+from typing import Any, Optional
 
 import chardet
 from PySide6.QtCore import Qt, QThread, Signal
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QColor, QFont, QTextCharFormat, QTextCursor, QTextFormat
 from PySide6.QtWidgets import (
-    QVBoxLayout, QHBoxLayout, QPlainTextEdit, QSlider, QPushButton, QLabel, QWidget
+    QHBoxLayout, QInputDialog, QLabel, QPushButton, QSlider,
+    QTextEdit, QVBoxLayout, QWidget
 )
 
+from ...core.i18n import tr
 from .base_panel import BaseViewerPanel
-from atbcmder.ui.highlighter import CodeHighlighter
+from .code_viewer import CodeViewerWidget
+from .highlighter_pygments import PygmentsHighlighter
+from .search_bar import ViewerSearchBar
+from .status_bar import ViewerStatusBar
+from .tail_watcher import FileTailWatcher
+
 
 class FileLoaderWorker(QThread):
+    """Background worker thread for asynchronous file loading and decoding."""
+
     chunk_ready = Signal(str)
     error = Signal(str)
     encoding_detected = Signal(str)
     hex_mode_detected = Signal(bool)
 
-    def __init__(self, filepath: str, offset: int, size: int, encoding: str | None = None, hex_mode: bool = False, parent=None):
+    def __init__(
+        self,
+        filepath: str,
+        offset: int,
+        size: int,
+        encoding: str | None = None,
+        hex_mode: bool = False,
+        parent: Optional[QWidget] = None,
+    ) -> None:
         super().__init__(parent)
-        self.filepath = filepath
-        self.offset = offset
-        self.size = size
-        self.encoding = encoding
-        self.hex_mode = hex_mode
-        self._cancelled = False
+        self.filepath: str = filepath
+        self.offset: int = offset
+        self.size: int = size
+        self.encoding: str | None = encoding
+        self.hex_mode: bool = hex_mode
+        self._cancelled: bool = False
 
-    def cancel(self):
+    def cancel(self) -> None:
+        """Flag the worker thread for cancellation."""
         self._cancelled = True
 
-    def run(self):
+    def run(self) -> None:
+        """Read bytes, perform auto-detection, decode content, and emit signals."""
         try:
             with open(self.filepath, "rb") as fh:
                 fh.seek(self.offset)
                 raw = fh.read(self.size)
-            
-            if self._cancelled: return
 
-            if b'\x00' in raw:
+            if self._cancelled:
+                return
+
+            if b"\x00" in raw:
                 self.hex_mode = True
                 self.hex_mode_detected.emit(True)
 
             if self.hex_mode:
                 content = _build_hex_dump(raw, start_offset=self.offset)
             else:
-                if self.encoding is None:
+                if self.encoding is None or self.encoding.lower() == "auto-detect":
                     sample = raw[:65536]
                     try:
-                        import chardet
                         detected = chardet.detect(sample)
                         self.encoding = detected.get("encoding") or "utf-8"
                     except Exception:
                         self.encoding = "utf-8"
                     self.encoding_detected.emit(self.encoding)
-                
-                if self._cancelled: return
-                content = raw.decode(self.encoding, errors="replace")
-                
-                if len(content) > 10000 and content.find('\n') == -1:
-                    content = '\n'.join(content[i:i+500] for i in range(0, len(content), 500))
 
-            if self._cancelled: return
+                if self._cancelled:
+                    return
+                content = raw.decode(self.encoding, errors="replace")
+
+                # Break extremely long unbroken lines for UI responsiveness
+                if len(content) > 10000 and content.find("\n") == -1:
+                    content = "\n".join(content[i : i + 500] for i in range(0, len(content), 500))
+
+            if self._cancelled:
+                return
             self.chunk_ready.emit(content)
         except Exception as e:
             if not self._cancelled:
                 self.error.emit(str(e))
 
 
-# Files larger than this limit are chunked/streamed.
-# 1MB is a safe limit to prevent QPlainTextEdit from freezing on massive blocks.
+# Files larger than this limit are chunked/streamed (1MB)
 MAX_TEXT_SIZE: int = 1 * 1024 * 1024  # 1 MB
 
 
 class TextPanel(BaseViewerPanel):
-    """Viewer panel for plain text files (with optional hex mode)."""
+    """Integrated text and hex viewer panel for Universal Viewer."""
 
     SUPPORTED_EXTENSIONS: frozenset[str] = frozenset()
 
-    def __init__(self, parent=None) -> None:
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
+        self.setObjectName("TextPanel")
+
         self._filepath: str = ""
         self._file_size: int = 0
         self._current_offset: int = 0
         self._hex_mode: bool = False
-        self._detected_encoding = None
-        self._active_worker = None
+        self._detected_encoding: Optional[str] = None
+        self._active_worker: Optional[FileLoaderWorker] = None
 
+        # Search matches state
+        self._search_matches: list[tuple[int, int]] = []
+        self._current_match_index: int = -1
+
+        self._setup_ui()
+        self._connect_signals()
+
+    def _setup_ui(self) -> None:
+        """Initialize UI layout, code viewer, search bar, nav bar, and status bar."""
         self.layout = QVBoxLayout(self)
         self.layout.setContentsMargins(0, 0, 0, 0)
         self.layout.setSpacing(0)
 
-        self.text_edit = QPlainTextEdit(self)
-        self.text_edit.setReadOnly(True)
-        # Use a fixed-pitch font for consistent hex-mode rendering.
-        font = self.text_edit.font()
-        font.setFixedPitch(True)
-        font.setStyleHint(QFont.StyleHint.Monospace)
-        self.text_edit.setFont(font)
-        # Disable line wrapping to prevent O(N^2) layout freezes on long binary lines
-        self.text_edit.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+        # 1. Main Code & Text Viewer Widget
+        self.code_viewer = CodeViewerWidget(self)
+        self.code_viewer.setReadOnly(True)
+        # Backward-compatible alias
+        self.text_edit = self.code_viewer
 
-        self.highlighter = CodeHighlighter(self.text_edit.document())
+        # 2. Pygments Syntax Highlighter
+        self.highlighter = PygmentsHighlighter(self.code_viewer.document())
 
-        self.layout.addWidget(self.text_edit)
+        self.layout.addWidget(self.code_viewer, stretch=1)
 
-        self.overlay_label = QLabel(self.text_edit)
+        # Overlay Loading Label
+        self.overlay_label = QLabel(self.code_viewer)
         self.overlay_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.overlay_label.setStyleSheet("background-color: rgba(0, 0, 0, 128); color: white; font-weight: bold;")
+        self.overlay_label.setStyleSheet(
+            "background-color: rgba(0, 0, 0, 128); color: white; font-weight: bold;"
+        )
         self.overlay_label.hide()
 
-        # Pagination/Chunking Navigation Bar
+        # 3. Interactive Search Bar (Hidden by default)
+        self.search_bar = ViewerSearchBar(self)
+        self.search_bar.hide()
+        self.layout.addWidget(self.search_bar)
+
+        # 4. Pagination/Chunking Navigation Bar (Visible only when file > 1MB)
         self.nav_widget = QWidget(self)
         self.nav_layout = QHBoxLayout(self.nav_widget)
-        self.nav_layout.setContentsMargins(5, 5, 5, 5)
+        self.nav_layout.setContentsMargins(6, 4, 6, 4)
+        self.nav_layout.setSpacing(8)
 
-        self.prev_btn = QPushButton(self.tr("⏪ Prev 1MB"))
-        self.prev_btn.clicked.connect(self._go_prev)
-        
-        self.slider = QSlider(Qt.Orientation.Horizontal)
-        self.slider.valueChanged.connect(self._on_slider_changed)
-        self.slider.sliderReleased.connect(self._load_current_chunk)
-        
-        self.next_btn = QPushButton(self.tr("Next 1MB ⏩"))
-        self.next_btn.clicked.connect(self._go_next)
-        
-        self.offset_label = QLabel(self.tr("Offset: 0"))
+        self.prev_btn = QPushButton(self.tr("⏪ Prev 1MB"), self.nav_widget)
+        self.slider = QSlider(Qt.Orientation.Horizontal, self.nav_widget)
+        self.next_btn = QPushButton(self.tr("Next 1MB ⏩"), self.nav_widget)
+        self.offset_label = QLabel(self.tr("Offset: 0"), self.nav_widget)
 
         self.nav_layout.addWidget(self.prev_btn)
         self.nav_layout.addWidget(self.slider)
         self.nav_layout.addWidget(self.next_btn)
         self.nav_layout.addWidget(self.offset_label)
-        
+
         self.nav_widget.hide()
         self.layout.addWidget(self.nav_widget)
 
+        # 5. Bottom Status Bar
+        self.status_bar = ViewerStatusBar(self)
+        self.layout.addWidget(self.status_bar)
+
+        # 6. Tail Watcher
+        self.tail_watcher = FileTailWatcher(self)
+
+    def _connect_signals(self) -> None:
+        """Connect all signals between components."""
+        # Cursor & Selection tracking
+        self.code_viewer.cursorPositionChanged.connect(self._on_cursor_changed)
+
+        # Search Bar signals
+        self.search_bar.search_text_changed.connect(self._on_search_query_changed)
+        self.search_bar.options_changed.connect(self._on_search_options_changed)
+        self.search_bar.find_next_requested.connect(self.find_next)
+        self.search_bar.find_prev_requested.connect(self.find_prev)
+        self.search_bar.closed.connect(self._on_search_closed)
+
+        # Pagination / Chunk navigation
+        self.prev_btn.clicked.connect(self._go_prev)
+        self.next_btn.clicked.connect(self._go_next)
+        self.slider.valueChanged.connect(self._on_slider_changed)
+        self.slider.sliderReleased.connect(self._load_current_chunk)
+
+        # Status Bar dynamic encoding switch
+        self.status_bar.encoding_changed.connect(self.change_encoding)
+
+        # Tail Watcher signals
+        self.tail_watcher.tail_appended.connect(self._on_tail_appended)
+        self.tail_watcher.file_truncated.connect(self._on_file_truncated)
+
     # ------------------------------------------------------------------
-    # BaseViewerPanel interface
+    # BaseViewerPanel interface & Public API
     # ------------------------------------------------------------------
 
-    def load(self, filepath: str, hex_mode: bool = False) -> None:  # type: ignore[override]
-        """Load *filepath* and display its content."""
+    def load(
+        self,
+        filepath: str,
+        hex_mode: bool = False,
+        encoding: Optional[str] = None,
+    ) -> None:
+        """Load *filepath* and display its content in text or hex mode."""
         self._is_loaded = True
-        self._filepath = filepath
+        self._filepath = os.path.abspath(filepath)
         self._hex_mode = hex_mode
+        self._detected_encoding = encoding
         self._current_offset = 0
 
+        if encoding:
+            self.status_bar.update_encoding(encoding)
+
+        # Configure highlighter according to file type & mode
         ext = Path(filepath).suffix.lower()
-        if ext in {'.log', '.txt', '.csv', '.tsv', '.out', '.err', '.trace', '.syslog', '.access', '.combined'}:
+        if self._hex_mode or ext in {
+            ".log", ".txt", ".csv", ".tsv", ".out", ".err",
+            ".trace", ".syslog", ".access", ".combined",
+        }:
             self.highlighter.setDocument(None)
         else:
-            self.highlighter.setDocument(self.text_edit.document())
+            self.highlighter.setDocument(self.code_viewer.document())
+            self.highlighter.set_language(filepath)
 
         try:
             self._file_size = os.path.getsize(filepath)
         except OSError as exc:
-            self.text_edit.setPlainText(f"[Error reading file size: {exc}]")
+            self.code_viewer.setPlainText(self.tr("[Error reading file: %s]") % str(exc))
+            self.status_bar.update_file_info(0)
             return
+
+        self.status_bar.update_file_info(self._file_size)
 
         if self._file_size > MAX_TEXT_SIZE:
             self.nav_widget.show()
@@ -183,56 +261,372 @@ class TextPanel(BaseViewerPanel):
         self._load_current_chunk()
 
     def cleanup(self) -> None:
+        """Release background threads, stop tail watcher, and clear buffer."""
+        if self.tail_watcher.is_tailing:
+            self.tail_watcher.stop_tail()
+        self.status_bar.set_tail_status(False)
+
         if self._active_worker:
             self._active_worker.cancel()
             self._active_worker.wait()
             self._active_worker = None
+
         self._detected_encoding = None
-        self.text_edit.clear()
+        self._search_matches.clear()
+        self._current_match_index = -1
+        self.search_bar.clear_search()
+        self.search_bar.hide()
+
+        self.code_viewer.clear()
         self._filepath = ""
         self._file_size = 0
         self._current_offset = 0
 
-    def resizeEvent(self, event):
+    def toggle_hex_mode(self, enabled: Optional[bool] = None) -> None:
+        """Toggle or set hex viewing mode."""
+        if enabled is None:
+            self._hex_mode = not self._hex_mode
+        else:
+            self._hex_mode = enabled
+
+        if self._hex_mode:
+            self.highlighter.setDocument(None)
+        else:
+            ext = Path(self._filepath).suffix.lower() if self._filepath else ""
+            if ext in {
+                ".log", ".txt", ".csv", ".tsv", ".out", ".err",
+                ".trace", ".syslog", ".access", ".combined",
+            }:
+                self.highlighter.setDocument(None)
+            else:
+                self.highlighter.setDocument(self.code_viewer.document())
+                if self._filepath:
+                    self.highlighter.set_language(self._filepath)
+
+        self._load_current_chunk()
+
+    def toggle_word_wrap(self, enabled: Optional[bool] = None) -> None:
+        """Toggle or set word wrap mode in code viewer."""
+        if enabled is None:
+            new_state = not self.code_viewer.is_word_wrap_enabled
+        else:
+            new_state = enabled
+        self.code_viewer.toggle_word_wrap(new_state)
+
+    def toggle_line_numbers(self, enabled: Optional[bool] = None) -> None:
+        """Toggle or set line numbers gutter visibility."""
+        if enabled is None:
+            new_state = not self.code_viewer.line_numbers_visible
+        else:
+            new_state = enabled
+        self.code_viewer.toggle_line_numbers(new_state)
+
+    def toggle_tail_mode(self, enabled: Optional[bool] = None) -> None:
+        """Toggle or set log tail monitoring mode."""
+        if not self._filepath:
+            return
+
+        if enabled is None:
+            new_state = not self.tail_watcher.is_tailing
+        else:
+            new_state = enabled
+
+        if new_state:
+            enc = self._detected_encoding or "utf-8"
+            self.tail_watcher.start_tail(self._filepath, initial_offset=self._file_size, encoding=enc)
+            self.status_bar.set_tail_status(True)
+        else:
+            self.tail_watcher.stop_tail()
+            self.status_bar.set_tail_status(False)
+
+    def show_search_bar(self) -> None:
+        """Display search bar and give it focus."""
+        self.search_bar.show_and_focus()
+
+    def find_next(self) -> None:
+        """Navigate to next search match."""
+        if not self._search_matches:
+            self._perform_search()
+            return
+
+        self._current_match_index = (self._current_match_index + 1) % len(self._search_matches)
+        self.search_bar.set_match_info(self._current_match_index + 1, len(self._search_matches))
+        self._highlight_and_scroll_to_current_match()
+        self._update_extra_selections()
+
+    def find_prev(self) -> None:
+        """Navigate to previous search match."""
+        if not self._search_matches:
+            self._perform_search()
+            return
+
+        self._current_match_index = (self._current_match_index - 1 + len(self._search_matches)) % len(
+            self._search_matches
+        )
+        self.search_bar.set_match_info(self._current_match_index + 1, len(self._search_matches))
+        self._highlight_and_scroll_to_current_match()
+        self._update_extra_selections()
+
+    def goto_line_dialog(self) -> None:
+        """Prompt user for a line number and navigate to it."""
+        total_lines = max(1, self.code_viewer.document().blockCount())
+        current_line = self.code_viewer.textCursor().blockNumber() + 1
+
+        line, ok = QInputDialog.getInt(
+            self,
+            self.tr("Go to Line"),
+            self.tr("Enter line number (1-%d):") % total_lines,
+            current_line,
+            1,
+            total_lines,
+            1,
+        )
+        if ok:
+            self.code_viewer.goto_line(line)
+
+    def change_encoding(self, encoding_name: str) -> None:
+        """Switch character decoding scheme and reload current chunk."""
+        if encoding_name.lower() == "auto-detect":
+            self._detected_encoding = None
+        else:
+            self._detected_encoding = encoding_name
+            self.status_bar.update_encoding(encoding_name)
+
+        if self.tail_watcher.is_tailing and self._detected_encoding:
+            self.tail_watcher.set_encoding(self._detected_encoding)
+
+        self._load_current_chunk()
+
+    def zoom_in(self) -> None:
+        """Increase code viewer font size."""
+        self.code_viewer.zoom_in()
+
+    def zoom_out(self) -> None:
+        """Decrease code viewer font size."""
+        self.code_viewer.zoom_out()
+
+    def zoom_reset(self) -> None:
+        """Reset code viewer font size to default."""
+        self.code_viewer.zoom_reset()
+
+    def retranslate_ui(self) -> None:
+        """Re-apply localized strings to child widgets."""
+        self.prev_btn.setText(self.tr("⏪ Prev 1MB"))
+        self.next_btn.setText(self.tr("Next 1MB ⏩"))
+        self._update_nav_state()
+
+        self.search_bar.search_input.setPlaceholderText(tr("Search..."))
+        self.search_bar.prev_button.setText(tr("◀ Prev"))
+        self.search_bar.prev_button.setToolTip(tr("Previous match (Shift+F3)"))
+        self.search_bar.next_button.setText(tr("Next ▶"))
+        self.search_bar.next_button.setToolTip(tr("Next match (F3)"))
+        self.search_bar.case_checkbox.setText(tr("Match Case"))
+        self.search_bar.whole_word_checkbox.setText(tr("Whole Word"))
+        self.search_bar.regex_checkbox.setText(tr("Regex"))
+
+        self.status_bar.retranslate_ui()
+
+    def resizeEvent(self, event: Any) -> None:
+        """Handle widget resize event and adjust overlay geometry."""
         super().resizeEvent(event)
-        self.overlay_label.resize(self.text_edit.size())
+        self.overlay_label.resize(self.code_viewer.size())
 
     # ------------------------------------------------------------------
-    # Chunking / Streaming Logic
+    # Cursor & Selection Tracking
     # ------------------------------------------------------------------
 
-    def _go_prev(self):
+    def _on_cursor_changed(self) -> None:
+        """Update line/col and selection info on status bar when cursor moves."""
+        cursor = self.code_viewer.textCursor()
+        line = cursor.blockNumber() + 1
+        col = cursor.positionInBlock() + 1
+        total_lines = self.code_viewer.document().blockCount()
+        self.status_bar.update_position(line, col, total_lines)
+
+        sel_text = cursor.selectedText()
+        char_count = len(sel_text)
+        byte_count = len(sel_text.encode("utf-8")) if char_count > 0 else 0
+        self.status_bar.update_selection(char_count, byte_count)
+
+        self._update_extra_selections()
+
+    # ------------------------------------------------------------------
+    # Search Implementation
+    # ------------------------------------------------------------------
+
+    def _on_search_query_changed(self, _: str) -> None:
+        """Handle search input text modification."""
+        self._perform_search()
+
+    def _on_search_options_changed(self, *_: Any) -> None:
+        """Handle search option checkbox toggling."""
+        self._perform_search()
+
+    def _perform_search(self) -> None:
+        """Search current document buffer and highlight all matches."""
+        query = self.search_bar.search_text
+        if not query:
+            self._search_matches.clear()
+            self._current_match_index = -1
+            self.search_bar.set_match_info(0, 0)
+            self._update_extra_selections()
+            return
+
+        doc_text = self.code_viewer.toPlainText()
+        case_sensitive = self.search_bar.case_sensitive
+        whole_word = self.search_bar.whole_word
+        is_regex = self.search_bar.is_regex
+
+        matches: list[tuple[int, int]] = []
+        try:
+            if is_regex:
+                flags = 0 if case_sensitive else re.IGNORECASE
+                pattern = r"\b(?:" + query + r")\b" if whole_word else query
+                regex = re.compile(pattern, flags)
+                matches = [(m.start(), m.end() - m.start()) for m in regex.finditer(doc_text)]
+            else:
+                escaped = re.escape(query)
+                flags = 0 if case_sensitive else re.IGNORECASE
+                pattern = r"\b" + escaped + r"\b" if whole_word else escaped
+                regex = re.compile(pattern, flags)
+                matches = [(m.start(), m.end() - m.start()) for m in regex.finditer(doc_text)]
+        except re.error:
+            matches = []
+
+        self._search_matches = matches
+        total_count = len(matches)
+
+        if total_count == 0:
+            self._current_match_index = -1
+            self.search_bar.set_match_info(0, 0)
+        else:
+            # Pick match closest to current cursor position
+            current_pos = self.code_viewer.textCursor().selectionStart()
+            idx = 0
+            for i, (start, length) in enumerate(matches):
+                if start >= current_pos:
+                    idx = i
+                    break
+            self._current_match_index = idx
+            self.search_bar.set_match_info(self._current_match_index + 1, total_count)
+            self._highlight_and_scroll_to_current_match()
+
+        self._update_extra_selections()
+
+    def _highlight_and_scroll_to_current_match(self) -> None:
+        """Move cursor to current search match and center viewport."""
+        if 0 <= self._current_match_index < len(self._search_matches):
+            start, length = self._search_matches[self._current_match_index]
+            cursor = self.code_viewer.textCursor()
+            cursor.setPosition(start)
+            cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
+            self.code_viewer.setTextCursor(cursor)
+            self.code_viewer.centerCursor()
+
+    def _update_extra_selections(self) -> None:
+        """Combine current line highlight and search match highlights."""
+        extra_selections: list[QTextEdit.ExtraSelection] = []
+        palette = self.code_viewer.palette()
+        base_bg = palette.color(self.code_viewer.backgroundRole())
+        is_dark = base_bg.lightness() < 128
+
+        # 1. Current line highlight
+        current_line_sel = QTextEdit.ExtraSelection()
+        line_color = QColor(48, 56, 70) if is_dark else QColor(235, 243, 255)
+        current_line_sel.format.setBackground(line_color)
+        current_line_sel.format.setProperty(QTextFormat.Property.FullWidthSelection, True)
+        current_line_sel.cursor = self.code_viewer.textCursor()
+        current_line_sel.cursor.clearSelection()
+        extra_selections.append(current_line_sel)
+
+        # 2. Search match highlights
+        if self._search_matches:
+            match_color = QColor(180, 140, 20, 140) if is_dark else QColor(255, 235, 59, 150)
+            active_color = QColor(255, 179, 0, 220) if is_dark else QColor(255, 152, 0, 200)
+
+            for i, (start, length) in enumerate(self._search_matches):
+                sel = QTextEdit.ExtraSelection()
+                sel.format.setBackground(active_color if i == self._current_match_index else match_color)
+                c = self.code_viewer.textCursor()
+                c.setPosition(start)
+                c.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
+                sel.cursor = c
+                extra_selections.append(sel)
+
+        self.code_viewer.setExtraSelections(extra_selections)
+
+    def _on_search_closed(self) -> None:
+        """Handle search bar dismissal."""
+        self._search_matches.clear()
+        self._current_match_index = -1
+        self._update_extra_selections()
+        self.code_viewer.setFocus()
+
+    # ------------------------------------------------------------------
+    # Tail Watcher Handlers
+    # ------------------------------------------------------------------
+
+    def _on_tail_appended(self, chunk: str) -> None:
+        """Append streamed text to viewer and scroll to end."""
+        cursor = self.code_viewer.textCursor()
+        cursor.movePosition(QTextCursor.MoveOperation.End)
+        cursor.insertText(chunk)
+        self.code_viewer.setTextCursor(cursor)
+        self.code_viewer.ensureCursorVisible()
+
+        try:
+            self._file_size = os.path.getsize(self._filepath)
+        except OSError:
+            pass
+        self.status_bar.update_file_info(self._file_size)
+
+    def _on_file_truncated(self) -> None:
+        """Handle file truncation/rotation by reloading from beginning."""
+        self._current_offset = 0
+        self._load_current_chunk()
+
+    # ------------------------------------------------------------------
+    # Chunking / Streaming Navigation Logic
+    # ------------------------------------------------------------------
+
+    def _go_prev(self) -> None:
+        """Navigate to previous 1MB chunk."""
         self._current_offset = max(0, self._current_offset - MAX_TEXT_SIZE)
         self._sync_slider()
         self._load_current_chunk()
 
-    def _go_next(self):
+    def _go_next(self) -> None:
+        """Navigate to next 1MB chunk."""
         if self._current_offset + MAX_TEXT_SIZE < self._file_size:
             self._current_offset += MAX_TEXT_SIZE
             self._sync_slider()
             self._load_current_chunk()
 
-    def _on_slider_changed(self, value: int):
+    def _on_slider_changed(self, value: int) -> None:
+        """Handle slider position change."""
         self._current_offset = value
         self._update_nav_state()
 
-    def _sync_slider(self):
+    def _sync_slider(self) -> None:
+        """Sync slider handle position to current byte offset."""
         self.slider.blockSignals(True)
         self.slider.setValue(self._current_offset)
         self.slider.blockSignals(False)
         self._update_nav_state()
 
-    def _update_nav_state(self):
+    def _update_nav_state(self) -> None:
+        """Update pagination buttons and offset label."""
         mb_offset = self._current_offset / (1024 * 1024)
-        mb_total = self._file_size / (1024 * 1024)
+        mb_total = self._file_size / (1024 * 1024) if self._file_size else 0.0
         self.offset_label.setText(f"Offset: {mb_offset:.1f} MB / {mb_total:.1f} MB")
         self.prev_btn.setEnabled(self._current_offset > 0)
         self.next_btn.setEnabled(self._current_offset + MAX_TEXT_SIZE < self._file_size)
 
-    def _load_current_chunk(self):
+    def _load_current_chunk(self) -> None:
+        """Spawn background worker to load current file chunk."""
         if not self._filepath:
             return
-            
+
         offset = self._current_offset
         if self._hex_mode:
             offset = offset - (offset % 16)
@@ -242,11 +636,9 @@ class TextPanel(BaseViewerPanel):
             self._active_worker.wait()
             self._active_worker = None
 
-        mb_total = self._file_size / (1024 * 1024) if self._file_size else 0
-        self.overlay_label.setText(f"⏳ Loading... ({mb_total:.1f} MB)")
-        
-        # Center the label manually
-        self.overlay_label.resize(self.text_edit.size())
+        mb_total = self._file_size / (1024 * 1024) if self._file_size else 0.0
+        self.overlay_label.setText(self.tr("⏳ Loading... (%0.1f MB)") % mb_total)
+        self.overlay_label.resize(self.code_viewer.size())
         self.overlay_label.show()
 
         self._active_worker = FileLoaderWorker(
@@ -255,7 +647,7 @@ class TextPanel(BaseViewerPanel):
             size=MAX_TEXT_SIZE,
             encoding=self._detected_encoding,
             hex_mode=self._hex_mode,
-            parent=self
+            parent=self,
         )
         self._active_worker.chunk_ready.connect(self._on_chunk_ready)
         self._active_worker.error.connect(self._on_error)
@@ -263,23 +655,56 @@ class TextPanel(BaseViewerPanel):
         self._active_worker.hex_mode_detected.connect(self._on_hex_mode_detected)
         self._active_worker.start()
 
-    def _on_hex_mode_detected(self, detected: bool):
+    def _on_hex_mode_detected(self, detected: bool) -> None:
+        """Handle null byte auto-detection and switch to hex view."""
         if detected:
             self._hex_mode = True
+            self.highlighter.setDocument(None)
 
-    def _on_encoding_detected(self, encoding: str):
+    def _on_encoding_detected(self, encoding: str) -> None:
+        """Handle encoding detection from worker."""
         self._detected_encoding = encoding
+        self.status_bar.update_encoding(encoding)
+        if self.tail_watcher.is_tailing:
+            self.tail_watcher.set_encoding(encoding)
 
-    def _on_chunk_ready(self, content: str):
+    def _on_chunk_ready(self, content: str) -> None:
+        """Receive loaded text chunk, update status indicators, and display text."""
         self.overlay_label.hide()
+
+        # EOL format detection
+        if "\r\n" in content:
+            eol = "CRLF"
+        elif "\r" in content:
+            eol = "CR"
+        elif "\n" in content:
+            eol = "LF"
+        else:
+            eol = "LF"
+        self.status_bar.update_eol_format(eol)
+
         if self._file_size > MAX_TEXT_SIZE:
             header = f"--- [CHUNK PREVIEW: {self._current_offset} bytes] ---\n\n"
             content = header + content
-        self.text_edit.setPlainText(content)
 
-    def _on_error(self, error_msg: str):
+        self.code_viewer.setPlainText(content)
+
+        # Calculate progress %
+        if self._file_size > 0:
+            pct = min(100.0, (float(self._current_offset + len(content.encode(self._detected_encoding or "utf-8", errors="ignore"))) / self._file_size) * 100.0)
+        else:
+            pct = 100.0
+        self.status_bar.update_file_info(self._file_size, pct)
+
+        self._on_cursor_changed()
+
+        if self.search_bar.isVisible() and self.search_bar.search_text:
+            self._perform_search()
+
+    def _on_error(self, error_msg: str) -> None:
+        """Handle file loading error from worker."""
         self.overlay_label.hide()
-        self.text_edit.setPlainText(f"[Error reading file: {error_msg}]")
+        self.code_viewer.setPlainText(self.tr("[Error reading file: %s]") % error_msg)
 
 
 # ---------------------------------------------------------------------------
@@ -292,13 +717,6 @@ def _build_hex_dump(data: bytes, start_offset: int = 0) -> str:
     Each line has the format::
 
         00000000  68 65 6c 6c 6f 20 77 6f  72 6c 64 00 00 00 00 00  hello wo rld.....
-
-    Args:
-        data: Raw bytes to render.
-        start_offset: The absolute offset in the file for the address column.
-
-    Returns:
-        Multi-line hex dump string.
     """
     lines: list[str] = []
     for i in range(0, len(data), 16):
@@ -311,30 +729,18 @@ def _build_hex_dump(data: bytes, start_offset: int = 0) -> str:
 
 
 def _decode_bytes(raw: bytes) -> str:
-    """Decode *raw* bytes to a string using chardet for encoding detection.
-
-    Falls back to UTF-8 with replacement on any error.
-
-    Args:
-        raw: Raw file bytes.
-
-    Returns:
-        Decoded text string.
-    """
+    """Decode *raw* bytes to a string using chardet for encoding detection."""
     if not raw:
         return ""
 
-    # We sample just the first 64KB for chardet.
     sample = raw[:65536]
     try:
         detected = chardet.detect(sample)
         encoding: str = detected.get("encoding") or "utf-8"
     except Exception:
-        # Nuitka packaged apps may fail to load chardet models in App Store sandbox
         encoding = "utf-8"
 
     try:
         return raw.decode(encoding, errors="replace")
     except LookupError:
-        # fallback if chardet gives an unknown encoding string
         return raw.decode("utf-8", errors="replace")

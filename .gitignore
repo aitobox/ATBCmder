@@ -49,6 +49,7 @@ build/
 *.pkg
 *.dmg
 *.iconset
+.superpower/sdd
 tests/.test_config
 scripts/upload_store.sh
 .atb_env

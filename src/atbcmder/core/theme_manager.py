@@ -251,6 +251,21 @@ QComboBox QListView {
     selection-background-color: #DCEBFC;
     selection-color: #1A2B42;
 }
+QComboBox QAbstractItemView::item {
+    background-color: transparent;
+    color: #1A2B42;
+    padding: 4px 8px;
+    min-height: 26px;
+    border-radius: 4px;
+}
+QComboBox QAbstractItemView::item:selected {
+    background-color: #DCEBFC;
+    color: #000000;
+}
+QComboBox QAbstractItemView::item:hover {
+    background-color: #EEF5FD;
+    color: #1A2B42;
+}
 
 /* QGroupBox - Crystal Light Blue Container */
 QGroupBox {
@@ -567,9 +582,11 @@ class ThemeManager(QObject):
         if app is not None:
             if theme == "classic":
                 app.setStyle("Fusion")
+                app.setPalette(app.style().standardPalette())
                 app.setStyleSheet(CLASSIC_QSS)
             elif theme == "stylish":
                 app.setStyle("Fusion")
+                app.setPalette(app.style().standardPalette())
                 app.setStyleSheet(STYLISH_QSS)
             elif theme in ("dark", "light"):
                 try:
@@ -580,11 +597,13 @@ class ThemeManager(QObject):
                     logger.warning(f"qdarktheme not installed, cannot apply {theme} theme. Falling back to stylish.")
                     self._current_theme = "stylish"
                     app.setStyle("Fusion")
+                    app.setPalette(app.style().standardPalette())
                     app.setStyleSheet(STYLISH_QSS)
             else:
                 logger.warning(f"Unrecognized theme: '{theme}'. Falling back to stylish.")
                 self._current_theme = "stylish"
                 app.setStyle("Fusion")
+                app.setPalette(app.style().standardPalette())
                 app.setStyleSheet(STYLISH_QSS)
 
         self.theme_changed.emit(self._current_theme)

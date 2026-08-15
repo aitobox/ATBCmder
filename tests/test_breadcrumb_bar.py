@@ -63,8 +63,10 @@ def test_mac_breadcrumb_bar_chevron_menu(qtbot, tmp_path):
     menu = cb.menu()
     assert isinstance(menu, BreadcrumbFolderMenu)
     menu._populate()
-    assert menu._list.count() >= 1
-    item = menu._list.item(0)
+    assert len(menu._columns) >= 1
+    col0 = menu._columns[0][0]
+    assert col0.count() >= 1
+    item = col0.item(0)
     assert not item.icon().isNull()
 
     # Simulate item click

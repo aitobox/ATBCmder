@@ -177,37 +177,27 @@ class BreadcrumbFolderDelegate(QStyledItemDelegate):
 class BreadcrumbFolderMenu(QMenu):
     """
     Finder-style hierarchical vertical popup menu for subdirectories.
-    Renders as a single scrollable column with automatic cascading submenus.
+    Renders clean single-column lists with unified multi-column cascade container.
     """
     path_selected = Signal(str)
 
-    def __init__(self, full_path: str, title: str = "", parent: QWidget | None = None) -> None:
+    def __init__(self, root_path: str, title: str = "", parent: QWidget | None = None) -> None:
         super().__init__(title, parent)
-        self.full_path = full_path
+        self.root_path = root_path
+        self.full_path = root_path
         self._icon_provider = QFileIconProvider()
-        self._active_child_menu: BreadcrumbFolderMenu | None = None
-        self._hover_timer = QTimer(self)
-        self._hover_timer.setSingleShot(True)
-        self._hover_timer.timeout.connect(self._on_hover_timeout)
-        self._pending_item: QListWidgetItem | None = None
+        self._columns: list[tuple[QListWidget, str]] = []
 
-        self._list = QListWidget(self)
-        self._list.setItemDelegate(BreadcrumbFolderDelegate(self._list))
-        self._list.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-        self._list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self._list.setUniformItemSizes(True)
-        self._list.setFrameShape(QListWidget.Shape.NoFrame)
-        self._list.setMouseTracking(True)
-        self._list.itemClicked.connect(self._on_item_clicked)
-        self._list.itemActivated.connect(self._on_item_clicked)
-        self._list.itemEntered.connect(self._on_item_entered)
+        self._container = QWidget(self)
+        self._layout = QHBoxLayout(self._container)
+        self._layout.setContentsMargins(0, 0, 0, 0)
+        self._layout.setSpacing(2)
 
         self._action = QWidgetAction(self)
-        self._action.setDefaultWidget(self._list)
+        self._action.setDefaultWidget(self._container)
         self.addAction(self._action)
 
         self.aboutToShow.connect(self._populate)
-        self.aboutToHide.connect(self._on_about_to_hide)
         self._update_style()
 
     def _update_style(self) -> None:
@@ -224,7 +214,7 @@ class BreadcrumbFolderMenu(QMenu):
                     background-color: #2C2C2E;
                     border: 1px solid #3A3A3C;
                     border-radius: 8px;
-                    padding: 3px;
+                    padding: 4px;
                 }
                 QListWidget {
                     background: transparent;
@@ -250,7 +240,7 @@ class BreadcrumbFolderMenu(QMenu):
                     background-color: #FFFFFF;
                     border: 1px solid #D0D0D4;
                     border-radius: 8px;
-                    padding: 3px;
+                    padding: 4px;
                 }
                 QListWidget {
                     background: transparent;
@@ -272,13 +262,31 @@ class BreadcrumbFolderMenu(QMenu):
             """)
 
     def _populate(self) -> None:
+        while self._columns:
+            lw, _ = self._columns.pop()
+            self._layout.removeWidget(lw)
+            lw.deleteLater()
+        self._add_column(self.root_path)
+
+    def _add_column(self, path: str) -> QListWidget:
         from atbcmder.core.i18n import tr
 
-        self._list.clear()
+        list_widget = QListWidget(self._container)
+        list_widget.setItemDelegate(BreadcrumbFolderDelegate(list_widget))
+        list_widget.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        list_widget.setUniformItemSizes(True)
+        list_widget.setFrameShape(QListWidget.Shape.NoFrame)
+        list_widget.setMouseTracking(True)
+
+        col_idx = len(self._columns)
+        list_widget.itemClicked.connect(self._on_item_clicked)
+        list_widget.itemEntered.connect(lambda item, idx=col_idx: self._on_item_entered(item, idx))
+
         subdirs: list[str] = []
         try:
-            if os.path.exists(self.full_path) and os.path.isdir(self.full_path):
-                with os.scandir(self.full_path) as it:
+            if os.path.exists(path) and os.path.isdir(path):
+                with os.scandir(path) as it:
                     for entry in it:
                         try:
                             if entry.is_dir(follow_symlinks=True) and not entry.name.startswith("."):
@@ -292,66 +300,52 @@ class BreadcrumbFolderMenu(QMenu):
         if not subdirs:
             item = QListWidgetItem(tr("(No subfolders)"))
             item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEnabled)
-            self._list.addItem(item)
-            self._list.setFixedSize(180, 36)
-            return
+            list_widget.addItem(item)
+            list_widget.setFixedSize(180, 36)
+        else:
+            font_metrics = list_widget.fontMetrics()
+            max_text_width = 180
+            for name in subdirs:
+                target_path = os.path.join(path, name)
+                icon = self._icon_provider.icon(QFileInfo(target_path))
+                has_children = _has_subdirectories(target_path)
+                item = QListWidgetItem(icon, name)
+                item.setData(Qt.ItemDataRole.UserRole, target_path)
+                item.setData(Qt.ItemDataRole.UserRole + 1, has_children)
+                list_widget.addItem(item)
+                text_w = font_metrics.horizontalAdvance(name) + (50 if has_children else 36)
+                if text_w > max_text_width:
+                    max_text_width = text_w
 
-        font_metrics = self._list.fontMetrics()
-        max_text_width = 180
-        for name in subdirs:
-            target_path = os.path.join(self.full_path, name)
-            icon = self._icon_provider.icon(QFileInfo(target_path))
-            has_children = _has_subdirectories(target_path)
-            item = QListWidgetItem(icon, name)
-            item.setData(Qt.ItemDataRole.UserRole, target_path)
-            item.setData(Qt.ItemDataRole.UserRole + 1, has_children)
-            self._list.addItem(item)
-            text_w = font_metrics.horizontalAdvance(name) + (50 if has_children else 36)
-            if text_w > max_text_width:
-                max_text_width = text_w
+            calc_width = min(360, max(220, max_text_width + 24))
+            calc_height = min(380, max(60, len(subdirs) * 26 + 10))
+            list_widget.setFixedSize(calc_width, calc_height)
 
-        calc_width = min(360, max(220, max_text_width + 24))
-        calc_height = min(380, max(60, len(subdirs) * 26 + 10))
-        self._list.setFixedSize(calc_width, calc_height)
+        self._layout.addWidget(list_widget)
+        self._columns.append((list_widget, path))
+        self._container.adjustSize()
+        self.adjustSize()
+        return list_widget
 
-    def _on_item_entered(self, item: QListWidgetItem) -> None:
-        self._pending_item = item
-        self._hover_timer.start(120)
+    def _on_item_entered(self, item: QListWidgetItem, col_idx: int) -> None:
+        while len(self._columns) > col_idx + 1:
+            lw, _ = self._columns.pop()
+            self._layout.removeWidget(lw)
+            lw.deleteLater()
 
-    def _on_hover_timeout(self) -> None:
-        if not self._pending_item:
-            return
-        has_children = self._pending_item.data(Qt.ItemDataRole.UserRole + 1)
-        target_path = self._pending_item.data(Qt.ItemDataRole.UserRole)
-
-        if self._active_child_menu:
-            if self._active_child_menu.full_path == target_path:
-                return
-            self._active_child_menu.close()
-            self._active_child_menu = None
-
+        has_children = item.data(Qt.ItemDataRole.UserRole + 1)
+        target_path = item.data(Qt.ItemDataRole.UserRole)
         if has_children and target_path:
-            child_menu = BreadcrumbFolderMenu(target_path, parent=self)
-            child_menu.path_selected.connect(self._forward_path_selected)
-            rect = self._list.visualItemRect(self._pending_item)
-            global_pos = self._list.mapToGlobal(rect.topRight())
-            child_menu.popup(QPoint(global_pos.x() + 2, global_pos.y() - 4))
-            self._active_child_menu = child_menu
-
-    def _on_about_to_hide(self) -> None:
-        self._hover_timer.stop()
-        if self._active_child_menu:
-            self._active_child_menu.close()
-            self._active_child_menu = None
-
-    def _forward_path_selected(self, target: str) -> None:
-        self.path_selected.emit(target)
-        self.close()
+            self._add_column(target_path)
+        else:
+            self._container.adjustSize()
+            self.adjustSize()
 
     def _on_item_clicked(self, item: QListWidgetItem) -> None:
         target = item.data(Qt.ItemDataRole.UserRole)
         if target:
-            self._forward_path_selected(target)
+            self.path_selected.emit(target)
+            self.close()
 
 
 class ChevronButton(QToolButton):

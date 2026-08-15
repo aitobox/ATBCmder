@@ -60,8 +60,14 @@ class HeaderCursorExpander(QObject):
                 self._pending_x = float(event.x())      # type: ignore[attr-defined]
             self._timer.start()
         elif etype in (QEvent.Type.Leave, QEvent.Type.HoverLeave):
-            self._pending_x = -1.0
-            self._timer.start()
+            # Setting an override cursor often causes the OS to fire a synthetic
+            # Leave event. If we don't filter this out, we'll instantly unset the cursor,
+            # resulting in a 1-frame flash. Check if the mouse is truly outside.
+            global_pos = QCursor.pos()
+            local_pos = self._hv.viewport().mapFromGlobal(global_pos)
+            if not self._hv.viewport().rect().contains(local_pos):
+                self._pending_x = -1.0
+                self._timer.start()
         return False
 
     def _apply_cursor(self) -> None:

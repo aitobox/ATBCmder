@@ -1,7 +1,12 @@
-CurrentVersion: 1.4.5
+CurrentVersion: 1.4.6
 
 Release Note:
 ===========
+
+## 1.4.6 (2026-08-16)
+
+- 内置轻量级 EPUB 阅读器 (SimpleEpubPanel)：新增无需依赖 WebEngine 的后备电子书阅读引擎，支持章节跳转与搜索，并提供 `--epub-reader` 命令行参数强制指定阅读引擎
+- 面包屑菜单交互重构 (BreadcrumbFolderMenu)：完全重构面包屑下拉菜单为单列滚动样式，并支持无限级联子菜单直达，彻底解决多级菜单展示重叠与鼠标焦点锁定问题
 
 ## 1.4.5 (2026-08-15)
 

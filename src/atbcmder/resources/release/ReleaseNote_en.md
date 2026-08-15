@@ -1,7 +1,12 @@
-CurrentVersion: 1.4.5
+CurrentVersion: 1.4.6
 
 Release Note:
 ===========
+
+## 1.4.6 (2026-08-16)
+
+- Lightweight EPUB Reader (SimpleEpubPanel): Added a WebEngine-free fallback EPUB reader with chapter navigation and search, plus a `--epub-reader` CLI argument to override the default engine
+- Cascading Breadcrumb Menus: Refactored the breadcrumb dropdown into a single-column scrollable layout with infinite cascading submenus, fixing overlap and mouse-grab lockup issues
 
 ## 1.4.5 (2026-08-15)
 

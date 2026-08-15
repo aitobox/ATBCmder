@@ -29,6 +29,11 @@ from atbcmder.core.config import Config
 
 try:
     from ebooklib import epub
+    EBOOK_AVAILABLE = True
+except ImportError:
+    EBOOK_AVAILABLE = False
+
+try:
     from PySide6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
     from PySide6.QtWebEngineCore import (  # noqa: F401
         QWebEngineUrlSchemeHandler,
@@ -36,9 +41,9 @@ try:
         QWebEngineProfile,
         QWebEnginePage,
     )
-    EBOOK_AVAILABLE = True
+    WEBENGINE_AVAILABLE = True
 except ImportError:
-    EBOOK_AVAILABLE = False
+    WEBENGINE_AVAILABLE = False
 
 
 # ---------------------------------------------------------------------------
@@ -251,7 +256,7 @@ class _EpubModel:
 # URL scheme handler (only when Qt WebEngine is available)
 # ---------------------------------------------------------------------------
 
-if EBOOK_AVAILABLE:
+if WEBENGINE_AVAILABLE:
     class EpubUrlSchemeHandler(QWebEngineUrlSchemeHandler):
         """Custom ``epub://`` URL scheme handler for QWebEngineView.
 
@@ -327,7 +332,7 @@ class EpubPanel(BaseViewerPanel):
         self._pending_scroll_y: int = 0
         self.filepath: str = ""
 
-        if not EBOOK_AVAILABLE:
+        if not EBOOK_AVAILABLE or not WEBENGINE_AVAILABLE:
             hint = QLabel(
                 tr(
                     "ebooklib or PySide6-WebEngine is not available.\n"
@@ -462,7 +467,7 @@ class EpubPanel(BaseViewerPanel):
         self._is_loaded = True
         self.filepath = filepath
 
-        if not EBOOK_AVAILABLE:
+        if not EBOOK_AVAILABLE or not WEBENGINE_AVAILABLE:
             return
 
         try:
@@ -499,7 +504,7 @@ class EpubPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:  # noqa: D102
         """Save reading progress and release Qt resources."""
-        if not EBOOK_AVAILABLE:
+        if not EBOOK_AVAILABLE or not WEBENGINE_AVAILABLE:
             return
 
         def _save(scroll_y: object) -> None:
@@ -673,3 +678,31 @@ class EpubPanel(BaseViewerPanel):
         if isinstance(saved, dict) and saved:
             self._current_chapter_index = int(saved.get("chapter", 0))
             self._pending_scroll_y = int(saved.get("scroll_y", 0))
+
+
+# ---------------------------------------------------------------------------
+# Fallback reader & panel factory
+# ---------------------------------------------------------------------------
+
+class SimpleEpubPanel(BaseViewerPanel):
+    """Fallback EPUB reader panel when PySide6-WebEngine is not available."""
+
+    SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".epub"})
+    REQUIRED_PACKAGES: list[str] = ["ebooklib"]
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._main_layout = QVBoxLayout(self)
+        self._main_layout.setContentsMargins(0, 0, 0, 0)
+        lbl = QLabel(tr("SimpleEpubPanel Placeholder"))
+        self._main_layout.addWidget(lbl)
+
+    def load(self, filepath: str) -> None:
+        pass
+
+
+def get_epub_panel_class() -> type[BaseViewerPanel]:
+    """Return EpubPanel if PySide6-WebEngine is available, else SimpleEpubPanel."""
+    if WEBENGINE_AVAILABLE:
+        return EpubPanel
+    return SimpleEpubPanel

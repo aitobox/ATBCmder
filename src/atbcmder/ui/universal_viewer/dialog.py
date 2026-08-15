@@ -189,9 +189,9 @@ class UniversalViewerDialog(QMainWindow):
                 return PdfPanel
             except ImportError:
                 pass
-        from .epub_panel import EpubPanel
+        from .epub_panel import get_epub_panel_class, EpubPanel
         if ext in EpubPanel.SUPPORTED_EXTENSIONS:
-            return EpubPanel
+            return get_epub_panel_class()
         if ext in MediaPanel.SUPPORTED_EXTENSIONS:
             return MediaPanel
         if ext in DocumentPanel.SUPPORTED_EXTENSIONS:

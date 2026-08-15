@@ -23,7 +23,10 @@ from atbcmder.ui.universal_viewer.epub_panel import (
     Chapter,
     TocEntry,
     EBOOK_AVAILABLE,
+    WEBENGINE_AVAILABLE,
     EpubPanel,
+    SimpleEpubPanel,
+    get_epub_panel_class,
 )
 
 
@@ -292,9 +295,10 @@ def test_detect_panel_epub_returns_epub_panel(monkeypatch):
     assert '.epub' in EpubPanel.SUPPORTED_EXTENSIONS
     assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({'.epub'})
 
-    # Verify that EpubPanel's EBOOK_AVAILABLE flag exists and is a bool — the panel relies on it.
+    # Verify that EpubPanel's EBOOK_AVAILABLE and WEBENGINE_AVAILABLE flags exist and are bools.
     import atbcmder.ui.universal_viewer.epub_panel as ep
     assert isinstance(ep.EBOOK_AVAILABLE, bool)
+    assert isinstance(ep.WEBENGINE_AVAILABLE, bool)
 
     # SUPPORTED_EXTENSIONS is a class attribute — no instance needed to assert routing invariant.
     # (Instantiation of EpubPanel requires a live QApplication; attribute checks do not.)
@@ -305,6 +309,7 @@ def test_detect_panel_returns_epub_panel_for_epub_ext(qapp, monkeypatch):
     """_detect_panel('.epub') must always return EpubPanel for .epub files."""
     import atbcmder.ui.universal_viewer.epub_panel as ep
     monkeypatch.setattr(ep, "EBOOK_AVAILABLE", False)
+    monkeypatch.setattr(ep, "WEBENGINE_AVAILABLE", False)
     from atbcmder.ui.universal_viewer.epub_panel import EpubPanel
     # Verify EpubPanel claims .epub regardless of installed deps
     assert ".epub" in EpubPanel.SUPPORTED_EXTENSIONS
@@ -313,3 +318,34 @@ def test_detect_panel_returns_epub_panel_for_epub_ext(qapp, monkeypatch):
     panel = EpubPanel()  # no parent, instantiation must not crash
     assert isinstance(panel, EpubPanel)
     assert not panel.is_loaded
+
+
+def test_get_epub_panel_class_with_webengine(monkeypatch):
+    from atbcmder.ui.universal_viewer import epub_panel
+    monkeypatch.setattr(epub_panel, "WEBENGINE_AVAILABLE", True)
+    assert epub_panel.get_epub_panel_class() is epub_panel.EpubPanel
+
+
+def test_get_epub_panel_class_without_webengine(monkeypatch):
+    from atbcmder.ui.universal_viewer import epub_panel
+    monkeypatch.setattr(epub_panel, "WEBENGINE_AVAILABLE", False)
+    assert epub_panel.get_epub_panel_class() is epub_panel.SimpleEpubPanel
+
+
+def test_simple_epub_panel_instantiation(qapp):
+    from atbcmder.ui.universal_viewer.epub_panel import SimpleEpubPanel
+    assert SimpleEpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub"})
+    panel = SimpleEpubPanel()
+    assert isinstance(panel, SimpleEpubPanel)
+    assert not panel.is_loaded
+
+
+def test_dialog_routes_to_epub_panel_class(monkeypatch):
+    from atbcmder.ui.universal_viewer import epub_panel
+    from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+
+    monkeypatch.setattr(epub_panel, "WEBENGINE_AVAILABLE", True)
+    assert UniversalViewerDialog._panel_class_for_ext(None, ".epub") is epub_panel.EpubPanel
+
+    monkeypatch.setattr(epub_panel, "WEBENGINE_AVAILABLE", False)
+    assert UniversalViewerDialog._panel_class_for_ext(None, ".epub") is epub_panel.SimpleEpubPanel

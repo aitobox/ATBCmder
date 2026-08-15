@@ -274,27 +274,8 @@ class ThumbnailView(QListView):
     # -- drag & drop ----------------------------------------------------------
 
     def startDrag(self, supportedActions: Qt.DropAction) -> None:
-        model = self.model()
-        if not model:
-            return
-        selected_entries = model.selected_entries()
-        paths = []
-        if selected_entries:
-            paths = [e.path for e in selected_entries if e.name != ".."]
-        else:
-            row = self.currentIndex().row()
-            if row >= 0:
-                entry = model.entry_at(row)
-                if entry and entry.name != "..":
-                    paths = [entry.path]
-        if not paths:
-            return
-        mime_data = QMimeData()
-        urls = [QUrl.fromLocalFile(p) for p in paths]
-        mime_data.setUrls(urls)
-        drag = QDrag(self)
-        drag.setMimeData(mime_data)
-        drag.exec(supportedActions)
+        from atbcmder.ui.drag_helper import DragPayloadHelper
+        DragPayloadHelper.start_drag(self, supportedActions)
 
     def dragEnterEvent(self, event: QDragEnterEvent) -> None:
         if event.mimeData().hasFormat("text/uri-list"):

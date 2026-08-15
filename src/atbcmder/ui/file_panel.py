@@ -633,49 +633,8 @@ class FileTableView(QTableView):
             self.model().navigate_to(path)
 
     def startDrag(self, supportedActions: Qt.DropAction) -> None:
-        model = self.model()
-        if not model:
-            return
-            
-        selected_entries = model.selected_entries()
-        paths = []
-        if selected_entries:
-            paths = [e.path for e in selected_entries if e.name != ".."]
-        else:
-            row = self.currentIndex().row()
-            if row >= 0:
-                entry = model.entry_at(row)
-                if entry and entry.name != "..":
-                    paths = [entry.path]
-                    
-        if not paths:
-            return
-            
-        mime_data = QMimeData()
-        urls = [QUrl.fromLocalFile(p) for p in paths]
-        mime_data.setUrls(urls)
-        
-        drag = QDrag(self)
-        drag.setMimeData(mime_data)
-
-        pixmap = None
-        if len(paths) == 1:
-            try:
-                cfg = Config()
-                if hasattr(cfg, "clipboard_service") and cfg.clipboard_service and cfg.clipboard_service.finder:
-                    pixmap = cfg.clipboard_service.finder.get_file_icon_pixmap(paths[0], 32)
-            except Exception:
-                pixmap = None
-
-        if not pixmap or pixmap.isNull():
-            from PySide6.QtWidgets import QStyle
-            pixmap = self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon).pixmap(32, 32)
-
-        if pixmap and not pixmap.isNull():
-            drag.setPixmap(pixmap)
-            drag.setHotSpot(QPoint(pixmap.width() // 2, pixmap.height() // 2))
-
-        drag.exec(supportedActions, Qt.DropAction.CopyAction)
+        from atbcmder.ui.drag_helper import DragPayloadHelper
+        DragPayloadHelper.start_drag(self, supportedActions)
 
     def dragEnterEvent(self, event: QDragEnterEvent) -> None:
         if event.mimeData().hasFormat("text/uri-list"):

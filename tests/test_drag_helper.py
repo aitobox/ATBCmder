@@ -259,3 +259,32 @@ def test_vfs_model_flags_drag_enabled(qapp):
     flags_file = model.flags(idx_file)
     assert bool(flags_file & Qt.ItemFlag.ItemIsDragEnabled)
 
+
+def test_file_table_view_start_drag_delegates(qapp, monkeypatch):
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.ui.file_panel import FileTableView
+
+    model = FileSystemModel()
+    view = FileTableView(model)
+
+    mock_start_drag = MagicMock()
+    monkeypatch.setattr(DragPayloadHelper, "start_drag", mock_start_drag)
+
+    view.startDrag(Qt.DropAction.CopyAction)
+    mock_start_drag.assert_called_once_with(view, Qt.DropAction.CopyAction)
+
+
+def test_thumbnail_view_start_drag_delegates(qapp, monkeypatch):
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.ui.thumbnail_view import ThumbnailView
+
+    model = FileSystemModel()
+    view = ThumbnailView(model)
+
+    mock_start_drag = MagicMock()
+    monkeypatch.setattr(DragPayloadHelper, "start_drag", mock_start_drag)
+
+    view.startDrag(Qt.DropAction.CopyAction)
+    mock_start_drag.assert_called_once_with(view, Qt.DropAction.CopyAction)
+
+

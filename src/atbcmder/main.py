@@ -4,6 +4,7 @@ Initializes PySide6 application, sets up styling/themes, and launches MainWindow
 """
 from __future__ import annotations
 
+import atexit
 import multiprocessing
 import sys
 
@@ -205,6 +206,13 @@ def main() -> None:
     _initialize_favtab_config()
     _initialize_hotlist_config()
     _initialize_llm_config()
+
+    from .ui.drag_helper import DragPayloadHelper
+    # On startup: clean any leftover temp drag cache
+    DragPayloadHelper.cleanup_cache()
+    # On shutdown: register cleanup
+    atexit.register(DragPayloadHelper.cleanup_cache)
+    app.aboutToQuit.connect(DragPayloadHelper.cleanup_cache)
 
 
     # Register macOS Finder services provider if available.

@@ -10,11 +10,9 @@ import os
 import shutil
 import tempfile
 import uuid
-from typing import TYPE_CHECKING
-
 from PySide6.QtCore import QPoint, Qt, QUrl, QMimeData
 from PySide6.QtGui import QColor, QDrag, QFont, QPainter, QPainterPath, QPixmap
-from PySide6.QtWidgets import QApplication, QAbstractItemView, QMessageBox, QStyle, QWidget
+from PySide6.QtWidgets import QAbstractItemView, QMessageBox, QStyle, QWidget
 
 from atbcmder.core.config import Config
 from atbcmder.core.fs_model import FileEntry
@@ -87,19 +85,23 @@ class DragPayloadHelper:
                     from atbcmder.core.archive_drivers import get_driver
                     driver_cls = get_driver(archive_path)
                     driver = driver_cls(archive_path, "r")
-                    members = driver.get_members()
-                    target_member = None
-                    for m in members:
-                        if m.name.rstrip("/") == internal_path.rstrip("/"):
-                            target_member = m
-                            break
-                    if target_member:
-                        driver.extract_member(target_member, session_dir)
+                    try:
+                        members = driver.get_members()
+                        target_member = None
+                        for m in members:
+                            if m.name.rstrip("/") == internal_path.rstrip("/"):
+                                target_member = m
+                                break
+                        if target_member:
+                            driver.extract_member(target_member, session_dir)
+                            dest_file = os.path.join(session_dir, target_member.name)
+                            if os.path.exists(dest_file):
+                                return dest_file
+                            dest_file_base = os.path.join(session_dir, os.path.basename(internal_path))
+                            if os.path.exists(dest_file_base):
+                                return dest_file_base
+                    finally:
                         driver.close()
-                        dest_file = os.path.join(session_dir, os.path.basename(internal_path))
-                        if os.path.exists(dest_file):
-                            return dest_file
-                    driver.close()
                 except Exception as ex:
                     logger.error("Failed to extract archive member %s: %s", vfs_path, ex)
 
@@ -240,7 +242,8 @@ class DragPayloadHelper:
             pixmap = badge_pixmap
             hot_spot = QPoint(16, 20)
         else:
-            hot_spot = QPoint(pixmap.width() // 2, pixmap.height() // 2)
+            dpr = pixmap.devicePixelRatio() if hasattr(pixmap, "devicePixelRatio") and pixmap.devicePixelRatio() > 0 else 1.0
+            hot_spot = QPoint(int(pixmap.width() / dpr / 2), int(pixmap.height() / dpr / 2))
 
         return pixmap, hot_spot
 

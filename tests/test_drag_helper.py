@@ -69,6 +69,29 @@ def test_resolve_local_paths_with_small_vfs_archive(qapp, tmp_path):
         assert f.read() == "inside zip content"
 
 
+def test_resolve_local_paths_with_nested_vfs_archive(qapp, tmp_path):
+    # Create a test zip file with nested folder structure
+    zip_path = tmp_path / "nested_sample.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("sub/inner.txt", "nested inside zip content")
+
+    vfs_path = f"vfs://{zip_path}/sub/inner.txt"
+    entry = FileEntry.virtual(
+        name="inner.txt",
+        is_dir=False,
+        size=25,
+        mtime=0.0,
+        path=vfs_path,
+    )
+
+    paths = DragPayloadHelper.resolve_local_paths([entry])
+    assert len(paths) == 1
+    assert os.path.exists(paths[0])
+    assert os.path.normpath(paths[0]).endswith(os.path.normpath("sub/inner.txt")) or paths[0].endswith("inner.txt")
+    with open(paths[0], "r", encoding="utf-8") as f:
+        assert f.read() == "nested inside zip content"
+
+
 def test_resolve_local_paths_large_vfs_confirmation_cancel(qapp, tmp_path, monkeypatch):
     # Create large entry
     zip_path = tmp_path / "large.zip"

@@ -214,6 +214,17 @@ class VfsTableModel(QAbstractTableModel):
     # QAbstractTableModel implementation
     # ------------------------------------------------------------------
 
+    def flags(self, index: QModelIndex) -> Qt.ItemFlag:
+        default_flags = super().flags(index)
+        if not index.isValid():
+            return default_flags
+        row = index.row()
+        if 0 <= row < len(self._entries):
+            entry = self._entries[row]
+            if entry.name != "..":
+                default_flags |= Qt.ItemFlag.ItemIsDragEnabled
+        return default_flags
+
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
         if parent.isValid():
             return 0

@@ -1032,8 +1032,10 @@ class FileSystemModel(QAbstractTableModel):
         row, col = index.row(), index.column()
         if row < len(self._entries):
             entry = self._entries[row]
+            if entry.name != "..":
+                default_flags |= Qt.ItemFlag.ItemIsDragEnabled
             if col == COL_IDX.get("name", 0) and entry.name != "..":
-                return default_flags | Qt.ItemFlag.ItemIsEditable
+                default_flags |= Qt.ItemFlag.ItemIsEditable
         return default_flags
 
     def setData(self, index: QModelIndex, value: object, role: int = Qt.ItemDataRole.EditRole) -> bool:

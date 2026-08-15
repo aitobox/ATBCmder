@@ -214,3 +214,48 @@ def test_start_drag_empty(qapp):
     view = QTableView()
     res = DragPayloadHelper.start_drag(view)
     assert res == Qt.DropAction.IgnoreAction
+
+
+def test_fs_model_flags_drag_enabled(qapp, tmp_path):
+    from atbcmder.core.fs_model import FileSystemModel
+    model = FileSystemModel()
+    e_parent = FileEntry.virtual(name="..", is_dir=True, size=0, mtime=0.0, path=str(tmp_path))
+    e_file = FileEntry(filepath=str(tmp_path / "file1.txt"))
+    model._entries = [e_parent, e_file]
+
+    # Check flags for items
+    idx_invalid = model.index(-1, -1)
+    flags_invalid = model.flags(idx_invalid)
+    assert not (flags_invalid & Qt.ItemFlag.ItemIsDragEnabled)
+
+    idx_parent = model.index(0, 0)
+    flags_parent = model.flags(idx_parent)
+    assert not (flags_parent & Qt.ItemFlag.ItemIsDragEnabled)
+
+    idx_file = model.index(1, 0)
+    flags_file = model.flags(idx_file)
+    assert bool(flags_file & Qt.ItemFlag.ItemIsDragEnabled)
+
+
+
+def test_vfs_model_flags_drag_enabled(qapp):
+    from atbcmder.core.vfs_table_model import VfsTableModel
+    model = VfsTableModel()
+    e_parent = FileEntry.virtual(name="..", is_dir=True, size=0, mtime=0.0, path="vfs://root/..")
+    e_file = FileEntry.virtual(name="file.txt", is_dir=False, size=100, mtime=0.0, path="vfs://root/file.txt")
+    model._entries = [e_parent, e_file]
+
+    # Test invalid index
+    invalid_flags = model.flags(QModelIndex())
+    assert not (invalid_flags & Qt.ItemFlag.ItemIsDragEnabled)
+
+    # Test ".." entry
+    idx_parent = model.index(0, 0)
+    flags_parent = model.flags(idx_parent)
+    assert not (flags_parent & Qt.ItemFlag.ItemIsDragEnabled)
+
+    # Test regular file entry
+    idx_file = model.index(1, 0)
+    flags_file = model.flags(idx_file)
+    assert bool(flags_file & Qt.ItemFlag.ItemIsDragEnabled)
+

@@ -268,11 +268,11 @@ class DragPayloadHelper:
 
     @classmethod
     def create_drag_pixmap(cls, paths: list[str], view: QWidget) -> tuple[QPixmap, QPoint]:
-        """Generate high-DPI drag preview pixmap with count badge for multi-file drags."""
+        """Generate high-DPI drag preview pixmap (128x128) with count badge for multi-file drags."""
         count = len(paths)
         pixmap = None
         dpr = view.devicePixelRatioF() if hasattr(view, "devicePixelRatioF") else 1.0
-        target_px = int(32 * dpr)
+        target_px = int(128 * dpr)
 
         if count == 1:
             try:
@@ -285,7 +285,7 @@ class DragPayloadHelper:
         if not pixmap or pixmap.isNull():
             pixmap = view.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon).pixmap(target_px, target_px)
 
-        # Constrain base pixmap size
+        # Constrain base pixmap size to 128x128 logical px
         if pixmap and not pixmap.isNull():
             if pixmap.width() > target_px or pixmap.height() > target_px:
                 pixmap = pixmap.scaled(
@@ -297,7 +297,7 @@ class DragPayloadHelper:
             pixmap.setDevicePixelRatio(dpr)
 
         if count > 1:
-            base_w, base_h = 44, 40
+            base_w, base_h = 144, 136
             badge_pixmap = QPixmap(int(base_w * dpr), int(base_h * dpr))
             badge_pixmap.setDevicePixelRatio(dpr)
             badge_pixmap.fill(Qt.GlobalColor.transparent)
@@ -305,19 +305,19 @@ class DragPayloadHelper:
             painter = QPainter(badge_pixmap)
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
-            # Draw base file icon
+            # Draw base file icon (128x128 logical)
             if pixmap and not pixmap.isNull():
-                painter.drawPixmap(0, 4, 32, 32, pixmap)
+                painter.drawPixmap(0, 8, 128, 128, pixmap)
 
             # Draw count badge
             text = str(count) if count < 100 else "99+"
             font = painter.font()
             font.setBold(True)
-            font.setPixelSize(11)
+            font.setPixelSize(14)
             painter.setFont(font)
 
-            badge_w = max(18, 10 + len(text) * 7)
-            badge_h = 16
+            badge_w = max(26, 16 + len(text) * 9)
+            badge_h = 22
             badge_x = base_w - badge_w
             badge_y = 0
 
@@ -333,9 +333,9 @@ class DragPayloadHelper:
             )
             painter.end()
             pixmap = badge_pixmap
-            hot_spot = QPoint(16, 20)
+            hot_spot = QPoint(64, 72)
         else:
-            hot_spot = QPoint(16, 16)
+            hot_spot = QPoint(64, 64)
 
         return pixmap, hot_spot
 

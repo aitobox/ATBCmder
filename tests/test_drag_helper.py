@@ -150,16 +150,16 @@ def test_drag_pixmap_creation(qapp, tmp_path):
 
     pixmap, hot_spot = DragPayloadHelper.create_drag_pixmap([str(file1)], view)
     assert not pixmap.isNull()
-    # Logical size must be reasonable (<= 48px), not raw 512/1024px
+    # Logical size is 128x128
     dpr = pixmap.devicePixelRatio() if hasattr(pixmap, "devicePixelRatio") and pixmap.devicePixelRatio() > 0 else 1.0
-    assert (pixmap.width() / dpr) <= 48
-    assert (pixmap.height() / dpr) <= 48
-    assert hot_spot.x() == 16 and hot_spot.y() == 16
+    assert (pixmap.width() / dpr) <= 128
+    assert (pixmap.height() / dpr) <= 128
+    assert hot_spot.x() == 64 and hot_spot.y() == 64
 
     # Multi-file badge (2 files)
     pixmap_multi, hot_spot_multi = DragPayloadHelper.create_drag_pixmap([str(file1), str(tmp_path)], view)
     assert not pixmap_multi.isNull()
-    assert hot_spot_multi.x() == 16 and hot_spot_multi.y() == 20
+    assert hot_spot_multi.x() == 64 and hot_spot_multi.y() == 72
 
     # Multi-file badge (105 files - 99+ test)
     dummy_paths = [str(file1)] * 105

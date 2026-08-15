@@ -247,8 +247,7 @@ QComboBox QListView {
     border-radius: 6px;
     outline: none;
     padding: 4px;
-    selection-background-color: #DCEBFC;
-    selection-color: #000000;
+    show-decoration-selected: 1;
 }
 QComboBox QAbstractItemView::item,
 QComboBox QListView::item {
@@ -261,13 +260,13 @@ QComboBox QListView::item {
 }
 QComboBox QAbstractItemView::item:selected,
 QComboBox QListView::item:selected {
-    background-color: #DCEBFC;
+    background: #DCEBFC;
     border: 1px solid #B5D6FD;
     color: #000000;
 }
 QComboBox QAbstractItemView::item:hover,
 QComboBox QListView::item:hover {
-    background-color: #EEF5FD;
+    background: #EEF5FD;
     border: 1px solid #D2E3F4;
     color: #1A2B42;
 }

@@ -411,3 +411,84 @@ def test_epub_text_browser_load_resource_no_book(qapp):
     res = browser.loadResource(QTextDocument.ResourceType.ImageResource, QUrl("test.png"))
     assert res is None or res == ""
 
+
+def test_simple_epub_panel_font_adjustment(qapp):
+    panel = SimpleEpubPanel()
+    assert panel._font_size_px == 16
+
+    panel._adjust_font(2)
+    assert panel._font_size_px == 18
+    assert panel.text_browser.document().defaultFont().pointSize() == 18
+
+    panel._adjust_font(-4)
+    assert panel._font_size_px == 14
+    assert panel.text_browser.document().defaultFont().pointSize() == 14
+
+    # Test lower and upper bounds [10, 28]
+    panel._adjust_font(-20)
+    assert panel._font_size_px == 10
+    panel._adjust_font(50)
+    assert panel._font_size_px == 28
+
+
+def test_simple_epub_panel_theme_toggle(qapp):
+    panel = SimpleEpubPanel()
+    # Default is light theme
+    panel._apply_styles()
+    assert "#ffffff" in panel.text_browser.styleSheet()
+
+    # Toggle to dark theme
+    panel.theme_btn.setChecked(True)
+    panel._toggle_theme()
+    assert panel._dark_mode is True
+    assert "#1e1e1e" in panel.text_browser.styleSheet()
+    assert panel.theme_btn.text() == "☀️"
+
+    # Toggle back to light theme
+    panel.theme_btn.setChecked(False)
+    panel._toggle_theme()
+    assert panel._dark_mode is False
+    assert "#ffffff" in panel.text_browser.styleSheet()
+    assert panel.theme_btn.text() == "🌙"
+
+
+def test_simple_epub_panel_search(qapp):
+    panel = SimpleEpubPanel()
+    panel.text_browser.setHtml("<p>Hello world of books</p>")
+    panel.search_input.setText("world")
+
+    with patch.object(panel.text_browser, "find", return_value=True) as mock_find:
+        panel._find_next()
+        mock_find.assert_called_once_with("world")
+
+
+def test_simple_epub_panel_progress_save_and_restore(qapp, monkeypatch):
+    from atbcmder.core.config import Config
+
+    config_store = {}
+    monkeypatch.setattr(Config, "get", lambda self, section, key, default=None: config_store.get(f"{section}.{key}", default))
+    monkeypatch.setattr(Config, "set", lambda self, section, key, value: config_store.update({f"{section}.{key}": value}))
+
+    panel = SimpleEpubPanel()
+    panel.filepath = "/test/path/mybook.epub"
+    panel._is_loaded = True
+    panel._current_chapter_index = 3
+    panel.text_browser.verticalScrollBar().setRange(0, 500)
+    panel.text_browser.verticalScrollBar().setValue(250)
+
+    # Test saving via cleanup
+    panel.cleanup()
+    key = panel._get_progress_key()
+    saved = config_store.get(f"viewer.{key}")
+    assert saved is not None
+    assert saved["chapter"] == 3
+    assert saved["scroll_y"] == 250
+
+    # Test restore
+    new_panel = SimpleEpubPanel()
+    new_panel.filepath = "/test/path/mybook.epub"
+    new_panel._restore_progress()
+    assert new_panel._current_chapter_index == 3
+    assert new_panel._pending_scroll_value == 250
+
+

@@ -939,7 +939,7 @@ class SimpleEpubPanel(BaseViewerPanel):
         if self._dark_mode:
             self.text_browser.setStyleSheet("background-color: #1e1e1e; color: #d4d4d4;")
         else:
-            self.text_browser.setStyleSheet("")
+            self.text_browser.setStyleSheet("background-color: #ffffff; color: #000000;")
 
     def _adjust_font(self, delta: int) -> None:
         self._font_size_px = max(10, min(28, self._font_size_px + delta))
@@ -956,26 +956,31 @@ class SimpleEpubPanel(BaseViewerPanel):
             self.text_browser.find(text)
 
     def _get_progress_key(self) -> str:
-        return f"epub_progress_simple_{hashlib.sha256(self.filepath.encode('utf-8')).hexdigest()}"
+        return f"epub_progress_{hashlib.sha256(self.filepath.encode('utf-8')).hexdigest()}"
 
     def _restore_progress(self) -> None:
+        if not self.filepath:
+            return
         key = self._get_progress_key()
-        saved: dict = Config().get("viewer", key, default={}) # type: ignore
+        saved: dict = Config().get("viewer", key, default={})  # type: ignore
         if isinstance(saved, dict) and saved:
-            self._current_chapter_index = int(saved.get("chapter", 0))
-            self._pending_scroll_value = int(saved.get("scroll_value", 0))
+            self._current_chapter_index = int(saved.get("chapter", saved.get("chapter_index", 0)))
+            self._pending_scroll_value = int(saved.get("scroll_y", saved.get("scroll_value", 0)))
 
     def cleanup(self) -> None:
-        if EBOOK_AVAILABLE:
-            key = self._get_progress_key()
-            Config().set(
-                "viewer",
-                key,
-                {
-                    "chapter": self._current_chapter_index,
-                    "scroll_value": self.text_browser.verticalScrollBar().value(),
-                },
-            )
+        if not self._is_loaded or not EBOOK_AVAILABLE:
+            super().cleanup()
+            return
+        key = self._get_progress_key()
+        Config().set(
+            "viewer",
+            key,
+            {
+                "chapter": self._current_chapter_index,
+                "chapter_index": self._current_chapter_index,
+                "scroll_y": self.text_browser.verticalScrollBar().value(),
+            },
+        )
         super().cleanup()
 
 

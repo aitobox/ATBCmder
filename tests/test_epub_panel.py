@@ -414,21 +414,21 @@ def test_epub_text_browser_load_resource_no_book(qapp):
 
 def test_simple_epub_panel_font_adjustment(qapp):
     panel = SimpleEpubPanel()
-    assert panel._font_size_px == 16
+    assert panel._font_size_pt == 16
 
     panel._adjust_font(2)
-    assert panel._font_size_px == 18
+    assert panel._font_size_pt == 18
     assert panel.text_browser.document().defaultFont().pointSize() == 18
 
     panel._adjust_font(-4)
-    assert panel._font_size_px == 14
+    assert panel._font_size_pt == 14
     assert panel.text_browser.document().defaultFont().pointSize() == 14
 
     # Test lower and upper bounds [10, 28]
     panel._adjust_font(-20)
-    assert panel._font_size_px == 10
+    assert panel._font_size_pt == 10
     panel._adjust_font(50)
-    assert panel._font_size_px == 28
+    assert panel._font_size_pt == 28
 
 
 def test_simple_epub_panel_theme_toggle(qapp):

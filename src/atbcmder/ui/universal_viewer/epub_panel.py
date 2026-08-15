@@ -328,7 +328,7 @@ class EpubPanel(BaseViewerPanel):
         self.model: _EpubModel = _EpubModel()
         self._current_chapter_index: int = 0
         self._dark_mode: bool = False
-        self._font_size_px: int = 16
+        self._font_size_pt: int = 16
         self._pending_scroll_y: int = 0
         self.filepath: str = ""
 
@@ -597,7 +597,7 @@ class EpubPanel(BaseViewerPanel):
             return
 
         js_parts: list[str] = [
-            f"document.body.style.fontSize = '{self._font_size_px}px';"
+            f"document.body.style.fontSize = '{self._font_size_pt}pt';"
         ]
 
         if self._dark_mode:
@@ -620,8 +620,8 @@ class EpubPanel(BaseViewerPanel):
         self.web_view.page().runJavaScript(" ".join(js_parts))
 
     def _adjust_font(self, delta: int) -> None:
-        """Change font size by *delta* px, clamped to [10, 28]."""
-        self._font_size_px = max(10, min(28, self._font_size_px + delta))
+        """Change font size by *delta* pt, clamped to [10, 28]."""
+        self._font_size_pt = max(10, min(28, self._font_size_pt + delta))
         self._apply_styles(True)
 
     def _toggle_theme(self) -> None:
@@ -724,7 +724,7 @@ class SimpleEpubPanel(BaseViewerPanel):
         self._current_chapter_index: int = -1
         self._pending_scroll_value: int = 0
         self._current_page: int = 1
-        self._font_size_px: int = 16
+        self._font_size_pt: int = 16
         self._dark_mode: bool = False
         
         if not EBOOK_AVAILABLE:
@@ -884,6 +884,9 @@ class SimpleEpubPanel(BaseViewerPanel):
 
     def _anchor_clicked(self, url: QUrl) -> None:
         path = url.path()
+        if not path and url.hasFragment():
+            self.text_browser.scrollToAnchor(url.fragment())
+            return
         if path.startswith("/"):
             path = path[1:]
         if path in self.model._href_to_index:
@@ -913,6 +916,7 @@ class SimpleEpubPanel(BaseViewerPanel):
         
         chapter = self.model.spine[index]
         self.text_browser.setHtml(chapter.content_html.decode('utf-8', errors='replace'))
+        self.text_browser.document().setBaseUrl(QUrl(f"epub:///{chapter.href}"))
         self._apply_styles()
         
         # Handle scrolling
@@ -923,9 +927,10 @@ class SimpleEpubPanel(BaseViewerPanel):
         elif scroll_percent > 0:
             sb.setValue(int(sb.maximum() * scroll_percent))
             
-        if full_href and "#" in full_href:
-            fragment = full_href.split("#", 1)[1]
-            self.text_browser.scrollToAnchor(fragment)
+        if full_href:
+            url = QUrl(full_href)
+            if url.hasFragment():
+                self.text_browser.scrollToAnchor(url.fragment())
 
         self._update_status()
 
@@ -933,7 +938,7 @@ class SimpleEpubPanel(BaseViewerPanel):
     def _apply_styles(self) -> None:
         doc = self.text_browser.document()
         font = doc.defaultFont()
-        font.setPointSize(self._font_size_px)
+        font.setPointSize(self._font_size_pt)
         doc.setDefaultFont(font)
         
         if self._dark_mode:
@@ -942,7 +947,7 @@ class SimpleEpubPanel(BaseViewerPanel):
             self.text_browser.setStyleSheet("background-color: #ffffff; color: #000000;")
 
     def _adjust_font(self, delta: int) -> None:
-        self._font_size_px = max(10, min(28, self._font_size_px + delta))
+        self._font_size_pt = max(10, min(28, self._font_size_pt + delta))
         self._apply_styles()
 
     def _toggle_theme(self) -> None:

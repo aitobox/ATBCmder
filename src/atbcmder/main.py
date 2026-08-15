@@ -208,9 +208,9 @@ def main() -> None:
     _initialize_llm_config()
 
     from .ui.drag_helper import DragPayloadHelper
-    # On startup: clean any leftover temp drag cache
-    DragPayloadHelper.cleanup_cache()
-    # On shutdown: register cleanup
+    # On startup: clean stale temp drag caches from previous runs
+    DragPayloadHelper.cleanup_stale_caches()
+    # On shutdown: register cleanup for this process
     atexit.register(DragPayloadHelper.cleanup_cache)
     app.aboutToQuit.connect(DragPayloadHelper.cleanup_cache)
 

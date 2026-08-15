@@ -288,3 +288,38 @@ def test_thumbnail_view_start_drag_delegates(qapp, monkeypatch):
     mock_start_drag.assert_called_once_with(view, Qt.DropAction.CopyAction)
 
 
+def test_resolve_local_paths_with_archive_folder(qapp, tmp_path):
+    zip_path = tmp_path / "folder_sample.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("my_folder/file_a.txt", "content A")
+        zf.writestr("my_folder/sub/file_b.txt", "content B")
+
+    vfs_folder = f"vfs://{zip_path}/my_folder"
+    entry = FileEntry.virtual(
+        name="my_folder",
+        is_dir=True,
+        size=0,
+        mtime=0.0,
+        path=vfs_folder,
+    )
+
+    paths = DragPayloadHelper.resolve_local_paths([entry])
+    assert len(paths) == 1
+    extracted_folder = paths[0]
+    assert os.path.isdir(extracted_folder)
+    assert os.path.exists(os.path.join(extracted_folder, "file_a.txt"))
+    assert os.path.exists(os.path.join(extracted_folder, "sub", "file_b.txt"))
+
+
+def test_cleanup_stale_caches(qapp):
+    tmp_dir = tempfile.gettempdir()
+    stale_dir = os.path.join(tmp_dir, "atbcmder_drag_cache_99999999")
+    os.makedirs(stale_dir, exist_ok=True)
+    with open(os.path.join(stale_dir, "old.txt"), "w") as f:
+        f.write("old")
+
+    DragPayloadHelper.cleanup_stale_caches()
+    assert not os.path.exists(stale_dir)
+
+
+

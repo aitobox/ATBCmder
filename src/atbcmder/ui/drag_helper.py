@@ -22,23 +22,40 @@ logger = logging.getLogger(__name__)
 
 
 class DragPayloadHelper:
-    CACHE_DIR_NAME = "atbcmder_drag_cache"
     LARGE_FILE_THRESHOLD_BYTES = 100 * 1024 * 1024  # 100 MB
 
     @classmethod
     def get_cache_root(cls) -> str:
-        """Return the root path for drag-and-drop extracted files."""
-        return os.path.join(tempfile.gettempdir(), cls.CACHE_DIR_NAME)
+        """Return the root path for drag-and-drop extracted files for this process."""
+        return os.path.join(tempfile.gettempdir(), f"atbcmder_drag_cache_{os.getpid()}")
 
     @classmethod
     def cleanup_cache(cls) -> None:
-        """Clean up the entire temporary drag cache directory."""
+        """Clean up the temporary drag cache directory for this process."""
         cache_root = cls.get_cache_root()
         if os.path.exists(cache_root):
             try:
                 shutil.rmtree(cache_root, ignore_errors=True)
             except Exception as e:
                 logger.warning("Failed to cleanup drag cache root: %s", e)
+
+    @classmethod
+    def cleanup_stale_caches(cls) -> None:
+        """Purge orphaned cache directories from previous abnormal terminations."""
+        cls.cleanup_cache()
+        tmp_dir = tempfile.gettempdir()
+        current_root = cls.get_cache_root()
+        try:
+            for item in os.listdir(tmp_dir):
+                if item.startswith("atbcmder_drag_cache"):
+                    full_path = os.path.join(tmp_dir, item)
+                    if os.path.isdir(full_path) and full_path != current_root:
+                        try:
+                            shutil.rmtree(full_path, ignore_errors=True)
+                        except Exception:
+                            pass
+        except Exception:
+            pass
 
     @classmethod
     def resolve_drag_entries(cls, view: QAbstractItemView) -> list[FileEntry]:
@@ -64,7 +81,7 @@ class DragPayloadHelper:
 
     @classmethod
     def extract_vfs_file(cls, vfs_path: str, session_dir: str) -> str | None:
-        """Extract or download a VFS file to a session cache directory."""
+        """Extract or download a VFS file or directory to a session cache directory."""
         os.makedirs(session_dir, exist_ok=True)
 
         # Check archive VFS: vfs:///path/to/archive.ext/inner/path
@@ -87,12 +104,19 @@ class DragPayloadHelper:
                     driver = driver_cls(archive_path, "r")
                     try:
                         members = driver.get_members()
+                        prefix = internal_path.rstrip("/") + "/"
+                        dir_members = [
+                            m for m in members
+                            if m.name.startswith(prefix) or m.name.rstrip("/") == internal_path.rstrip("/")
+                        ]
+                        
                         target_member = None
                         for m in members:
                             if m.name.rstrip("/") == internal_path.rstrip("/"):
                                 target_member = m
                                 break
-                        if target_member:
+
+                        if target_member and not getattr(target_member, "is_dir", False):
                             driver.extract_member(target_member, session_dir)
                             dest_file = os.path.join(session_dir, target_member.name)
                             if os.path.exists(dest_file):
@@ -100,6 +124,14 @@ class DragPayloadHelper:
                             dest_file_base = os.path.join(session_dir, os.path.basename(internal_path))
                             if os.path.exists(dest_file_base):
                                 return dest_file_base
+                        elif dir_members:
+                            driver.extract_members(dir_members, session_dir)
+                            dest_dir = os.path.join(session_dir, internal_path.rstrip("/"))
+                            if os.path.exists(dest_dir):
+                                return dest_dir
+                            dest_dir_base = os.path.join(session_dir, os.path.basename(internal_path.rstrip("/")))
+                            if os.path.exists(dest_dir_base):
+                                return dest_dir_base
                     finally:
                         driver.close()
                 except Exception as ex:

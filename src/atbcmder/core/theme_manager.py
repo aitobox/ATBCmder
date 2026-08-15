@@ -286,6 +286,29 @@ QGroupBox::title {
     color: #1A2B42;
 }
 
+/* Options dialog category sidebar */
+QListWidget#optionsCategoryList {
+    font-size: 14.5px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    padding: 4px;
+}
+QListWidget#optionsCategoryList::item {
+    font-size: 14.5px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    min-height: 24px;
+    color: #1A2B42;
+}
+QListWidget#optionsCategoryList::item:selected {
+    background-color: #007AFF;
+    color: #FFFFFF;
+}
+QListWidget#optionsCategoryList::item:hover:!selected {
+    background-color: rgba(0, 122, 255, 0.08);
+}
+
 /* QTableView & QTableWidget tables */
 QTableView, QTableWidget {
     background-color: #FFFFFF;

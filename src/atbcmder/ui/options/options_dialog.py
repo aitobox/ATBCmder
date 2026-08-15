@@ -43,7 +43,11 @@ class OptionsDialog(QDialog):
         split_layout = QHBoxLayout()
 
         self._list = QListWidget(self)
-        self._list.setFixedWidth(175)
+        self._list.setObjectName("optionsCategoryList")
+        self._list.setFixedWidth(195)
+        list_font = self._list.font()
+        list_font.setPointSize(14)
+        self._list.setFont(list_font)
 
         self._stacked = QStackedWidget(self)
 

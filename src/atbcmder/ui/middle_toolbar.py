@@ -16,9 +16,7 @@ class MiddleToolBarWidget(QWidget):
     """
     Middle column/row divider widget between the two file panels.
 
-    The entire widget acts as a splitter handle.  We use
-    QApplication.setOverrideCursor so the split cursor is guaranteed to
-    be visible even when the mouse is directly over a child QToolButton.
+    Middle column/row divider widget between the two file panels.
     """
 
     panel_ratio_changed = Signal(float)
@@ -34,8 +32,6 @@ class MiddleToolBarWidget(QWidget):
         self._right_panel = right_panel
         self._is_horizontal_panels = False
         self._last_cfg = None
-        self._cursor_overridden = False
-
         self.setMouseTracking(True)
         self.setCursor(self._SPLIT_CURSOR_H)
         self.setFixedWidth(40)
@@ -50,34 +46,6 @@ class MiddleToolBarWidget(QWidget):
         self._start_left_size = 0
         self._start_right_size = 0
         self._ratio = 0.5
-
-    # ------------------------------------------------------------------
-    # Override-cursor helpers
-    # ------------------------------------------------------------------
-
-    def _push_split_cursor(self) -> None:
-        if not self._cursor_overridden:
-            split = self._SPLIT_CURSOR_V if self._is_horizontal_panels else self._SPLIT_CURSOR_H
-            QApplication.setOverrideCursor(split)
-            self._cursor_overridden = True
-
-    def _pop_split_cursor(self) -> None:
-        if self._cursor_overridden:
-            QApplication.restoreOverrideCursor()
-            self._cursor_overridden = False
-
-    # ------------------------------------------------------------------
-    # Enter / Leave
-    # ------------------------------------------------------------------
-
-    def enterEvent(self, event) -> None:
-        self._push_split_cursor()
-        super().enterEvent(event)
-
-    def leaveEvent(self, event) -> None:
-        if not self._dragging:
-            self._pop_split_cursor()
-        super().leaveEvent(event)
 
     # ------------------------------------------------------------------
     # Visual appearance
@@ -188,7 +156,6 @@ class MiddleToolBarWidget(QWidget):
                 self._drag_start_pos = event.globalPosition().x()
                 self._start_left_size = self._left_panel.width()
                 self._start_right_size = self._right_panel.width()
-            self._push_split_cursor()
             event.accept()
         else:
             super().mousePressEvent(event)
@@ -213,15 +180,11 @@ class MiddleToolBarWidget(QWidget):
             self.panel_ratio_changed.emit(self._ratio)
             event.accept()
         else:
-            self._push_split_cursor()
             super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton and self._dragging:
             self._dragging = False
-            # Restore cursor only if mouse left the widget
-            if not self.rect().contains(event.position().toPoint()):
-                self._pop_split_cursor()
             event.accept()
         else:
             super().mouseReleaseEvent(event)

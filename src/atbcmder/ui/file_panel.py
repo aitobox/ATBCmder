@@ -31,7 +31,7 @@ from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
 from .macos_tabbar import MacNativeTabBar
-from .macos_headerview import MacHeaderView
+from .macos_headerview import MacHeaderView, HeaderCursorExpander
 from ..locale.tooltips_text import TooltipsFilePanel
 from ..core.theme_manager import ThemeManager
 
@@ -78,6 +78,9 @@ class FileTableView(QTableView):
         header.setStretchLastSection(True)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         header.setMouseTracking(True)
+        # Widen the resize-cursor hit zone from Qt's ~4px to ±10px.
+        # HeaderCursorExpander parents itself to `header`, so no ref needed.
+        HeaderCursorExpander(header)
         
         if ThemeManager.instance().get_theme() == "stylish":
             self.setItemDelegate(MacFileItemDelegate(self))

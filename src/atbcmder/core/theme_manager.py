@@ -304,23 +304,6 @@ QTableView::item {
     border: none;
     padding: 2px 4px;
 }
-QHeaderView::section {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                stop:0 #F8FBFF, stop:1 #F0F5FC);
-    color: #486581;
-    border: none;
-    border-bottom: 1px solid #D8E6F5;
-    border-right: 1px solid #C8DCF0;
-    padding: 4px 8px;
-    min-height: 24px;
-    font-weight: 500;
-    font-size: 13px;
-}
-QHeaderView::section:hover {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                stop:0 #EEF5FD, stop:1 #E4EDF8);
-    color: #1A2B42;
-}
 
 /* QSlider - macOS Media Scrubber & Volume */
 QSlider::groove:horizontal {

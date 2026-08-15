@@ -31,7 +31,6 @@ from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
 from .macos_tabbar import MacNativeTabBar
-from .macos_headerview import MacHeaderView, HeaderCursorExpander
 from ..locale.tooltips_text import TooltipsFilePanel
 from ..core.theme_manager import ThemeManager
 
@@ -71,16 +70,11 @@ class FileTableView(QTableView):
         self.verticalHeader().setDefaultSectionSize(22)
 
         # Adjust headers — use the native header (same as v1.4.2).
-        # Do NOT call setHorizontalHeader() with a new widget; that severs
-        # Qt's internal sort-signal connections and sets sectionsClickable=False.
         header = self.horizontalHeader()
         header.setSectionsMovable(True)
         header.setStretchLastSection(True)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         header.setMouseTracking(True)
-        # Widen the resize-cursor hit zone from Qt's ~4px to ±10px.
-        # Keep a Python reference so the expander doesn't get garbage-collected.
-        self._header_cursor_expander = HeaderCursorExpander(header)
         
         if ThemeManager.instance().get_theme() == "stylish":
             self.setItemDelegate(MacFileItemDelegate(self))

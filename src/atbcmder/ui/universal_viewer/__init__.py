@@ -8,6 +8,7 @@ from .pdf_panel import PdfPanel
 from .epub_panel import EpubPanel
 from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
+from .search_bar import ViewerSearchBar
 
 __all__ = [
     "UniversalViewerDialog",
@@ -20,6 +21,8 @@ __all__ = [
     "EpubPanel",
     "CodeViewerWidget",
     "PygmentsHighlighter",
+    "ViewerSearchBar",
 ]
+
 
 

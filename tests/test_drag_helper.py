@@ -1,0 +1,193 @@
+import os
+import shutil
+import tempfile
+import zipfile
+from unittest.mock import MagicMock
+import pytest
+from PySide6.QtCore import Qt, QUrl, QAbstractTableModel, QModelIndex
+from PySide6.QtWidgets import QApplication, QTableView, QMessageBox
+
+from atbcmder.core.fs_model import FileEntry
+from atbcmder.ui.drag_helper import DragPayloadHelper
+
+
+@pytest.fixture(scope="session")
+def qapp():
+    app = QApplication.instance()
+    if app is None:
+        app = QApplication([])
+    return app
+
+
+def test_create_mime_data(qapp, tmp_path):
+    file1 = tmp_path / "test1.txt"
+    file1.write_text("hello")
+    file2 = tmp_path / "test2.png"
+    file2.write_bytes(b"\x89PNG")
+
+    paths = [str(file1), str(file2)]
+    mime = DragPayloadHelper.create_mime_data(paths)
+
+    assert mime.hasUrls()
+    urls = mime.urls()
+    assert len(urls) == 2
+    assert urls[0].toLocalFile() == str(file1)
+    assert urls[1].toLocalFile() == str(file2)
+    assert mime.hasText()
+    assert str(file1) in mime.text()
+    assert str(file2) in mime.text()
+
+
+def test_resolve_local_paths_with_local_files(qapp, tmp_path):
+    file1 = tmp_path / "local1.txt"
+    file1.write_text("abc")
+    e1 = FileEntry(filepath=str(file1))
+
+    paths = DragPayloadHelper.resolve_local_paths([e1])
+    assert paths == [str(file1)]
+
+
+def test_resolve_local_paths_with_small_vfs_archive(qapp, tmp_path):
+    # Create a test zip file
+    zip_path = tmp_path / "sample.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("inner_doc.txt", "inside zip content")
+
+    vfs_path = f"vfs://{zip_path}/inner_doc.txt"
+    entry = FileEntry.virtual(
+        name="inner_doc.txt",
+        is_dir=False,
+        size=18,
+        mtime=0.0,
+        path=vfs_path,
+    )
+
+    paths = DragPayloadHelper.resolve_local_paths([entry])
+    assert len(paths) == 1
+    assert os.path.exists(paths[0])
+    with open(paths[0], "r", encoding="utf-8") as f:
+        assert f.read() == "inside zip content"
+
+
+def test_resolve_local_paths_large_vfs_confirmation_cancel(qapp, tmp_path, monkeypatch):
+    # Create large entry
+    zip_path = tmp_path / "large.zip"
+    vfs_path = f"vfs://{zip_path}/large.bin"
+    entry = FileEntry.virtual(
+        name="large.bin",
+        is_dir=False,
+        size=120 * 1024 * 1024,  # 120MB
+        mtime=0.0,
+        path=vfs_path,
+    )
+
+    # Mock QMessageBox.question to return No/Cancel
+    monkeypatch.setattr(QMessageBox, "question", lambda *args, **kwargs: QMessageBox.StandardButton.No)
+
+    paths = DragPayloadHelper.resolve_local_paths([entry])
+    assert paths == []
+
+
+def test_resolve_local_paths_large_vfs_confirmation_accept(qapp, tmp_path, monkeypatch):
+    # Create zip with real content
+    zip_path = tmp_path / "large.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("large.bin", "large content payload")
+
+    vfs_path = f"vfs://{zip_path}/large.bin"
+    entry = FileEntry.virtual(
+        name="large.bin",
+        is_dir=False,
+        size=120 * 1024 * 1024,  # Simulated 120MB
+        mtime=0.0,
+        path=vfs_path,
+    )
+
+    # Mock QMessageBox.question to return Yes
+    monkeypatch.setattr(QMessageBox, "question", lambda *args, **kwargs: QMessageBox.StandardButton.Yes)
+
+    paths = DragPayloadHelper.resolve_local_paths([entry])
+    assert len(paths) == 1
+    assert os.path.exists(paths[0])
+    with open(paths[0], "r", encoding="utf-8") as f:
+        assert f.read() == "large content payload"
+
+
+def test_drag_pixmap_creation(qapp, tmp_path):
+    file1 = tmp_path / "test.txt"
+    file1.write_text("hi")
+    view = QTableView()
+
+    pixmap, hot_spot = DragPayloadHelper.create_drag_pixmap([str(file1)], view)
+    assert not pixmap.isNull()
+    assert hot_spot.x() >= 0 and hot_spot.y() >= 0
+
+    # Multi-file badge (2 files)
+    pixmap_multi, hot_spot_multi = DragPayloadHelper.create_drag_pixmap([str(file1), str(tmp_path)], view)
+    assert not pixmap_multi.isNull()
+    assert hot_spot_multi.x() == 16 and hot_spot_multi.y() == 20
+
+    # Multi-file badge (105 files - 99+ test)
+    dummy_paths = [str(file1)] * 105
+    pixmap_many, _ = DragPayloadHelper.create_drag_pixmap(dummy_paths, view)
+    assert not pixmap_many.isNull()
+
+
+def test_cache_cleanup(qapp):
+    cache_root = DragPayloadHelper.get_cache_root()
+    os.makedirs(cache_root, exist_ok=True)
+    test_sub = os.path.join(cache_root, "test_session")
+    os.makedirs(test_sub, exist_ok=True)
+    with open(os.path.join(test_sub, "temp.txt"), "w") as f:
+        f.write("test")
+
+    assert os.path.exists(cache_root)
+    DragPayloadHelper.cleanup_cache()
+    assert not os.path.exists(cache_root) or len(os.listdir(cache_root)) == 0
+
+
+def test_resolve_drag_entries(qapp, tmp_path):
+    class DummyModel(QAbstractTableModel):
+        def __init__(self, entries, current=None):
+            super().__init__()
+            self._entries = entries
+            self._current = current
+
+        def rowCount(self, parent=QModelIndex()):
+            return len(self._entries) or (1 if self._current else 0)
+
+        def columnCount(self, parent=QModelIndex()):
+            return 1
+
+        def data(self, index, role=Qt.ItemDataRole.DisplayRole):
+            return None
+
+        def selected_entries(self):
+            return self._entries
+
+        def entry_at(self, row):
+            return self._current
+
+    view = QTableView()
+    # No model
+    assert DragPayloadHelper.resolve_drag_entries(view) == []
+
+    # Model with selected entries including ".."
+    e_parent = FileEntry.virtual(name="..", is_dir=True, size=0, mtime=0.0, path="/parent")
+    e1 = FileEntry.virtual(name="file1.txt", is_dir=False, size=10, mtime=0.0, path="/file1.txt")
+    model = DummyModel(entries=[e_parent, e1])
+    view.setModel(model)
+    entries = DragPayloadHelper.resolve_drag_entries(view)
+    assert entries == [e1]
+
+    # Model without selected entries fallback to current
+    model_empty_sel = DummyModel(entries=[], current=e1)
+    view.setModel(model_empty_sel)
+    view.setCurrentIndex(model_empty_sel.index(0, 0))
+    assert DragPayloadHelper.resolve_drag_entries(view) == [e1]
+
+
+def test_start_drag_empty(qapp):
+    view = QTableView()
+    res = DragPayloadHelper.start_drag(view)
+    assert res == Qt.DropAction.IgnoreAction

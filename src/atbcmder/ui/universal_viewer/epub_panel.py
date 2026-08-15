@@ -20,9 +20,9 @@ from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QTreeView,
     QPushButton, QLineEdit, QLabel, QMessageBox, QSlider, QSpinBox,
-    QGridLayout
+    QGridLayout, QTextBrowser
 )
-from PySide6.QtGui import QStandardItemModel, QStandardItem
+from PySide6.QtGui import QStandardItemModel, QStandardItem, QTextDocument
 from .base_panel import BaseViewerPanel
 from atbcmder.core.i18n import tr
 from atbcmder.core.config import Config
@@ -683,6 +683,29 @@ class EpubPanel(BaseViewerPanel):
 # ---------------------------------------------------------------------------
 # Fallback reader & panel factory
 # ---------------------------------------------------------------------------
+
+class EpubTextBrowser(QTextBrowser):
+    """A QTextBrowser subclass that serves local EPUB resources (images, css) directly from the _EpubModel."""
+
+    def __init__(self, model: _EpubModel, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.model = model
+
+    def loadResource(self, type_: int, name: QUrl) -> Any:
+        if type_ == QTextDocument.ResourceType.ImageResource or type_ == QTextDocument.ResourceType.StyleSheetResource:
+            path = name.path()
+            if path.startswith("/"):
+                path = path[1:]
+
+            if self.model.book:
+                item = self.model.book.get_item_with_href(path)
+                if item:
+                    content = item.get_content()
+                    if content:
+                        return QByteArray(content)
+
+        return super().loadResource(type_, name)
+
 
 class SimpleEpubPanel(BaseViewerPanel):
     """Fallback EPUB reader panel when PySide6-WebEngine is not available."""

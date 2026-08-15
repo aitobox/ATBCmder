@@ -25,6 +25,7 @@ from atbcmder.ui.universal_viewer.epub_panel import (
     EBOOK_AVAILABLE,
     WEBENGINE_AVAILABLE,
     EpubPanel,
+    EpubTextBrowser,
     SimpleEpubPanel,
     get_epub_panel_class,
 )
@@ -349,3 +350,64 @@ def test_dialog_routes_to_epub_panel_class(monkeypatch):
 
     monkeypatch.setattr(epub_panel, "WEBENGINE_AVAILABLE", False)
     assert UniversalViewerDialog._panel_class_for_ext(None, ".epub") is epub_panel.SimpleEpubPanel
+
+
+def test_epub_text_browser_load_resource_image(qapp):
+    from PySide6.QtCore import QUrl, QByteArray
+    from PySide6.QtGui import QTextDocument
+
+    model = _EpubModel()
+    mock_book = MagicMock()
+    mock_item = MagicMock()
+    mock_item.get_content.return_value = b"\x89PNG\r\n\x1a\nfakeimage"
+    mock_book.get_item_with_href.return_value = mock_item
+    model.book = mock_book
+
+    browser = EpubTextBrowser(model)
+    res = browser.loadResource(QTextDocument.ResourceType.ImageResource, QUrl("/images/cover.png"))
+    assert res == QByteArray(b"\x89PNG\r\n\x1a\nfakeimage")
+    mock_book.get_item_with_href.assert_called_with("images/cover.png")
+
+
+def test_epub_text_browser_load_resource_css(qapp):
+    from PySide6.QtCore import QUrl, QByteArray
+    from PySide6.QtGui import QTextDocument
+
+    model = _EpubModel()
+    mock_book = MagicMock()
+    mock_item = MagicMock()
+    mock_item.get_content.return_value = b"body { color: red; }"
+    mock_book.get_item_with_href.return_value = mock_item
+    model.book = mock_book
+
+    browser = EpubTextBrowser(model)
+    res = browser.loadResource(QTextDocument.ResourceType.StyleSheetResource, QUrl("style.css"))
+    assert res == QByteArray(b"body { color: red; }")
+    mock_book.get_item_with_href.assert_called_with("style.css")
+
+
+def test_epub_text_browser_load_resource_missing_item(qapp):
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QTextDocument
+
+    model = _EpubModel()
+    mock_book = MagicMock()
+    mock_book.get_item_with_href.return_value = None
+    model.book = mock_book
+
+    browser = EpubTextBrowser(model)
+    res = browser.loadResource(QTextDocument.ResourceType.ImageResource, QUrl("missing.png"))
+    assert res is None or res == ""
+
+
+def test_epub_text_browser_load_resource_no_book(qapp):
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QTextDocument
+
+    model = _EpubModel()
+    model.book = None
+
+    browser = EpubTextBrowser(model)
+    res = browser.loadResource(QTextDocument.ResourceType.ImageResource, QUrl("test.png"))
+    assert res is None or res == ""
+

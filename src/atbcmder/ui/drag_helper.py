@@ -65,19 +65,29 @@ class DragPayloadHelper:
             return []
 
         # Check if model has selected_entries
-        entries: list[FileEntry] = []
+        selected: list[FileEntry] = []
         if hasattr(model, "selected_entries"):
-            entries = [e for e in model.selected_entries() if e.name != ".."]
+            selected = [e for e in model.selected_entries() if e.name != ".."]
 
-        # If no selected entries, fall back to current item under cursor
-        if not entries:
-            idx = view.currentIndex()
-            if idx.isValid() and hasattr(model, "entry_at"):
-                entry = model.entry_at(idx.row())
-                if entry and entry.name != "..":
-                    entries = [entry]
+        # Current item under cursor
+        current_entry = None
+        idx = view.currentIndex()
+        if idx.isValid() and hasattr(model, "entry_at"):
+            entry = model.entry_at(idx.row())
+            if entry and entry.name != "..":
+                current_entry = entry
 
-        return entries
+        if selected:
+            if current_entry is not None and any(e.path == current_entry.path for e in selected):
+                return selected
+            elif current_entry is not None:
+                return [current_entry]
+            return selected
+
+        if current_entry:
+            return [current_entry]
+
+        return []
 
     @classmethod
     def extract_vfs_file(cls, vfs_path: str, session_dir: str) -> str | None:

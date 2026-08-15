@@ -322,4 +322,105 @@ def test_cleanup_stale_caches(qapp):
     assert not os.path.exists(stale_dir)
 
 
+def test_file_table_view_mouse_move_triggers_drag(qtbot, monkeypatch, tmp_path):
+    from PySide6.QtCore import QEvent, QPointF
+    from PySide6.QtGui import QMouseEvent
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.ui.file_panel import FileTableView
+
+    test_dir = tmp_path / "drag_test"
+    test_dir.mkdir()
+    (test_dir / "file1.txt").write_text("test")
+
+    model = FileSystemModel()
+    model.navigate_to(str(test_dir), push_history=False)
+    qtbot.waitUntil(lambda: model.rowCount() > 0, timeout=5000)
+
+    view = FileTableView(model)
+    view.resize(400, 300)
+    view.show()
+    qtbot.waitExposed(view)
+
+    mock_start_drag = MagicMock()
+    monkeypatch.setattr(view, "startDrag", mock_start_drag)
+
+    rect = view.visualRect(model.index(0, 0))
+    press_pos = QPointF(rect.center())
+    press_event = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        press_pos,
+        press_pos,
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    view.mousePressEvent(press_event)
+
+    # Simulate mouse move beyond drag threshold
+    move_pos = press_pos + QPointF(50, 50)
+    move_event = QMouseEvent(
+        QEvent.Type.MouseMove,
+        move_pos,
+        move_pos,
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    view.mouseMoveEvent(move_event)
+
+    mock_start_drag.assert_called_once()
+    model.shutdown()
+
+
+def test_thumbnail_view_mouse_move_triggers_drag(qtbot, monkeypatch, tmp_path):
+    from PySide6.QtCore import QEvent, QPointF
+    from PySide6.QtGui import QMouseEvent
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.ui.thumbnail_view import ThumbnailView
+
+    test_dir = tmp_path / "thumb_drag_test"
+    test_dir.mkdir()
+    (test_dir / "file1.txt").write_text("test")
+
+    model = FileSystemModel()
+    model.navigate_to(str(test_dir), push_history=False)
+    qtbot.waitUntil(lambda: model.rowCount() > 0, timeout=5000)
+
+    view = ThumbnailView(model)
+    view.resize(400, 300)
+    view.show()
+    qtbot.waitExposed(view)
+
+    mock_start_drag = MagicMock()
+    monkeypatch.setattr(view, "startDrag", mock_start_drag)
+
+    rect = view.visualRect(model.index(0, 0))
+    press_pos = QPointF(rect.center())
+    press_event = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        press_pos,
+        press_pos,
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    view.mousePressEvent(press_event)
+
+    # Simulate mouse move beyond drag threshold
+    move_pos = press_pos + QPointF(50, 50)
+    move_event = QMouseEvent(
+        QEvent.Type.MouseMove,
+        move_pos,
+        move_pos,
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    view.mouseMoveEvent(move_event)
+
+    mock_start_drag.assert_called_once()
+    model.shutdown()
+
+
+
 

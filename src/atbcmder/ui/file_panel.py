@@ -336,9 +336,18 @@ class FileTableView(QTableView):
                 dist = (event.globalPosition().toPoint() - self._right_click_pos).manhattanLength()
                 if dist > QApplication.startDragDistance():
                     self._right_click_timer.stop()
+
+        if bool(event.buttons() & Qt.MouseButton.LeftButton) and getattr(self, "_drag_start_pos", None) is not None:
+            dist = (event.position().toPoint() - self._drag_start_pos).manhattanLength()
+            if dist >= QApplication.startDragDistance():
+                self._drag_start_pos = None
+                self.startDrag(Qt.DropAction.CopyAction | Qt.DropAction.MoveAction)
+                return
+
         super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event) -> None:
+        self._drag_start_pos = None
         if event.button() == Qt.MouseButton.RightButton and self._right_click_timer.isActive():
             self._right_click_timer.stop()
         super().mouseReleaseEvent(event)
@@ -351,12 +360,15 @@ class FileTableView(QTableView):
         if not self._is_background_click:
             row = index.row()
             self.setCurrentIndex(index)
+            self._drag_start_pos = event.position().toPoint()
             
             # Ctrl+Left click toggles selection
             if event.button() == Qt.MouseButton.LeftButton and event.modifiers() & Qt.KeyboardModifier.ControlModifier:
                 self.space_pressed.emit(row)
                 event.accept()
                 return
+        else:
+            self._drag_start_pos = None
                 
         # Right click shows context menu (foreground or background)
         if event.button() == Qt.MouseButton.RightButton:

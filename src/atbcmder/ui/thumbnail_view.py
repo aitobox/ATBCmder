@@ -10,7 +10,7 @@ from PySide6.QtCore import Qt, Signal, QModelIndex, QSize, QMimeData, QUrl
 from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
 )
-from PySide6.QtWidgets import QListView, QAbstractItemView
+from PySide6.QtWidgets import QListView, QAbstractItemView, QApplication
 
 from ..core.fs_model import FileSystemModel, FileEntry
 from ..core.hotkeys import HotkeyManager
@@ -271,7 +271,27 @@ class ThumbnailView(QListView):
 
         super().keyPressEvent(event)
 
-    # -- drag & drop ----------------------------------------------------------
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            index = self.indexAt(event.position().toPoint())
+            if index.isValid():
+                self._drag_start_pos = event.position().toPoint()
+            else:
+                self._drag_start_pos = None
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        if bool(event.buttons() & Qt.MouseButton.LeftButton) and getattr(self, "_drag_start_pos", None) is not None:
+            dist = (event.position().toPoint() - self._drag_start_pos).manhattanLength()
+            if dist >= QApplication.startDragDistance():
+                self._drag_start_pos = None
+                self.startDrag(Qt.DropAction.CopyAction | Qt.DropAction.MoveAction)
+                return
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        self._drag_start_pos = None
+        super().mouseReleaseEvent(event)
 
     def startDrag(self, supportedActions: Qt.DropAction) -> None:
         from atbcmder.ui.drag_helper import DragPayloadHelper

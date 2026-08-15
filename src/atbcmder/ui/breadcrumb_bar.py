@@ -174,7 +174,7 @@ class BreadcrumbFolderDelegate(QStyledItemDelegate):
         painter.restore()
 
 
-class BreadcrumbFolderMenu(QMenu):
+class BreadcrumbFolderMenu(QFrame):
     """
     Finder-style hierarchical vertical popup menu for subdirectories.
     Renders clean single-column lists with unified multi-column cascade container.
@@ -182,23 +182,22 @@ class BreadcrumbFolderMenu(QMenu):
     path_selected = Signal(str)
 
     def __init__(self, root_path: str, title: str = "", parent: QWidget | None = None) -> None:
-        super().__init__(title, parent)
+        super().__init__(parent, Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.root_path = root_path
         self.full_path = root_path
         self._icon_provider = QFileIconProvider()
         self._columns: list[tuple[QListWidget, str]] = []
 
-        self._container = QWidget(self)
-        self._layout = QHBoxLayout(self._container)
+        self._layout = QHBoxLayout(self)
         self._layout.setContentsMargins(0, 0, 0, 0)
         self._layout.setSpacing(2)
 
-        self._action = QWidgetAction(self)
-        self._action.setDefaultWidget(self._container)
-        self.addAction(self._action)
-
-        self.aboutToShow.connect(self._populate)
         self._update_style()
+
+    def showEvent(self, event) -> None:
+        self._populate()
+        super().showEvent(event)
 
     def _update_style(self) -> None:
         is_dark = False
@@ -210,11 +209,10 @@ class BreadcrumbFolderMenu(QMenu):
 
         if is_dark:
             self.setStyleSheet("""
-                QMenu {
+                BreadcrumbFolderMenu {
                     background-color: #2C2C2E;
                     border: 1px solid #3A3A3C;
                     border-radius: 8px;
-                    padding: 4px;
                 }
                 QListWidget {
                     background: transparent;
@@ -236,11 +234,10 @@ class BreadcrumbFolderMenu(QMenu):
             """)
         else:
             self.setStyleSheet("""
-                QMenu {
+                BreadcrumbFolderMenu {
                     background-color: #FFFFFF;
                     border: 1px solid #D0D0D4;
                     border-radius: 8px;
-                    padding: 4px;
                 }
                 QListWidget {
                     background: transparent;
@@ -271,7 +268,7 @@ class BreadcrumbFolderMenu(QMenu):
     def _add_column(self, path: str) -> QListWidget:
         from atbcmder.core.i18n import tr
 
-        list_widget = QListWidget(self._container)
+        list_widget = QListWidget(self)
         list_widget.setItemDelegate(BreadcrumbFolderDelegate(list_widget))
         list_widget.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -323,7 +320,6 @@ class BreadcrumbFolderMenu(QMenu):
 
         self._layout.addWidget(list_widget)
         self._columns.append((list_widget, path))
-        self._container.adjustSize()
         self.adjustSize()
         return list_widget
 
@@ -338,7 +334,6 @@ class BreadcrumbFolderMenu(QMenu):
         if has_children and target_path:
             self._add_column(target_path)
         else:
-            self._container.adjustSize()
             self.adjustSize()
 
     def _on_item_clicked(self, item: QListWidgetItem) -> None:
@@ -359,13 +354,17 @@ class ChevronButton(QToolButton):
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.setFixedSize(16, 22)
         self._update_style()
 
         self._menu = BreadcrumbFolderMenu(self.full_path, parent=self)
         self._menu.path_selected.connect(self.path_selected)
-        self.setMenu(self._menu)
+        self.clicked.connect(self._on_clicked)
+
+    def _on_clicked(self) -> None:
+        pos = self.mapToGlobal(QPoint(0, self.height() + 2))
+        self._menu.move(pos)
+        self._menu.show()
 
     def _update_style(self) -> None:
         is_dark = False

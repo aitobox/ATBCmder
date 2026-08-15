@@ -60,7 +60,7 @@ def test_mac_breadcrumb_bar_chevron_menu(qtbot, tmp_path):
 
     # Verify menu population with system icons in single scrollable column
     cb = chevron_buttons[0]
-    menu = cb.menu()
+    menu = cb._menu
     assert isinstance(menu, BreadcrumbFolderMenu)
     menu._populate()
     assert len(menu._columns) >= 1

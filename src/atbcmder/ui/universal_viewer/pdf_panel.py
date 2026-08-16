@@ -176,13 +176,14 @@ class PdfPanel(BaseViewerPanel):
         self.toggle_page_mode_btn.clicked.connect(self._toggle_page_mode)
         self.toolbar_layout.addWidget(self.toggle_page_mode_btn)
 
-        # Rotate button
+        # Rotate button (hidden for now)
         self.rotate_btn = QPushButton("🔄")
         self.rotate_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.rotate_btn.setAutoDefault(False)
         self.rotate_btn.setToolTip(tr("Rotate 90° Clockwise"))
         self.rotate_btn.setFixedWidth(32)
         self.rotate_btn.clicked.connect(self.rotate_clockwise)
+        self.rotate_btn.hide()
         self.toolbar_layout.addWidget(self.rotate_btn)
 
         # Theme Selector

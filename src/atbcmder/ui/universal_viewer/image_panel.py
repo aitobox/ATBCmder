@@ -269,7 +269,7 @@ class ImagePanel(BaseViewerPanel):
             return
         pixmap = self._movie.currentPixmap()
         
-        if not self.view.has_image() or frame_number == 0:
+        if not self.view.has_image():
             self.view.set_pixmap(pixmap)
             self._update_info_label(pixmap.width(), pixmap.height())
         else:

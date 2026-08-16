@@ -244,14 +244,17 @@ class ImageViewerDialog(QMainWindow):
                     max(1, int(self._movie_original_size.width() * factor)),
                     max(1, int(self._movie_original_size.height() * factor))
                 )
-                self._movie.setScaledSize(scaled_size)
-                self.image_label.resize(scaled_size)
+                self.image_label.setScaledContents(True)
+                self.image_label.setFixedSize(scaled_size)
             self._update_info()
             return
 
         if self._pixmap.isNull():
             return
             
+        self.image_label.setScaledContents(False)
+        self.image_label.setMinimumSize(1, 1)
+        self.image_label.setMaximumSize(16777215, 16777215) # QWIDGETSIZE_MAX
         scaled = self._pixmap.scaled(
             max(1, int(self._pixmap.width() * factor)),
             max(1, int(self._pixmap.height() * factor)),

@@ -59,6 +59,42 @@ def show_quicklook(filepath: str) -> bool:
         return False
 
 
+def build_mdfind_query(
+    pattern: str,
+    content_text: str = "",
+    min_size: int = 0,
+    max_size: int = -1,
+    days_old: int = -1,
+) -> str:
+    """Build a Spotlight mdfind query string based on standard search filters."""
+    parts = []
+    
+    # Pattern
+    if pattern and pattern != "*":
+        patterns = [p.strip() for p in pattern.split(";") if p.strip()]
+        if patterns:
+            # e.g., kMDItemDisplayName == "*.py"c
+            p_queries = [f'kMDItemDisplayName == "{p}"c' for p in patterns]
+            parts.append("(" + " || ".join(p_queries) + ")")
+            
+    # Content text
+    if content_text:
+        # 'c' means case-insensitive
+        parts.append(f'kMDItemTextContent == "*{content_text}*"c')
+        
+    # Size limits
+    if min_size > 0:
+        parts.append(f"kMDItemFSSize >= {min_size}")
+    if max_size >= 0:
+        parts.append(f"kMDItemFSSize <= {max_size}")
+        
+    # Date limits
+    if days_old > 0:
+        parts.append(f"kMDItemFSContentChangeDate >= $time.today(-{days_old})")
+        
+    return " && ".join(parts)
+
+
 def spotlight_search(query: str) -> list[str]:
     """Run a Spotlight search using ``mdfind`` and return matching paths.
 

@@ -5007,12 +5007,16 @@ originally written in Pascal (Lazarus/FPC).</p>
 
         model = self.active_panel.current_model()
         if model:
-            model.navigate_to(parent_dir)
-            idx = model.index_of_name(filename)
-            if idx >= 0:
-                view = self.active_panel.current_view()
-                if view:
-                    view.setCurrentIndex(model.index(idx, 0))
+            if model.current_path != parent_dir:
+                model.request_focus(filename)
+                model.navigate_to(parent_dir)
+            else:
+                idx = model.index_of_name(filename)
+                if idx >= 0:
+                    view = self.active_panel.current_view()
+                    if view:
+                        view.setCurrentIndex(model.index(idx, 0))
+                        view.scrollTo(model.index(idx, 0))
 
     def cmd_MultiRename(self) -> None:
         sources = self._get_selected_or_current_paths()

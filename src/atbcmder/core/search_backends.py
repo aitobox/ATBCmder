@@ -1,0 +1,164 @@
+"""
+Search backends for ATBCmder.
+Provides a unified interface for file searching, including native Spotlight support on macOS
+and a cross-platform fallback using os.walk.
+"""
+from __future__ import annotations
+
+import os
+import sys
+import fnmatch
+import datetime
+import subprocess
+from PySide6.QtCore import QThread, Signal
+
+from .i18n import tr
+
+
+class BaseSearchWorker(QThread):
+    """Base interface for search workers."""
+    file_found = Signal(str)  # filepath
+    progress = Signal(str)    # status message
+    finished_search = Signal(int, bool)  # total count, cancelled flag
+
+    def __init__(
+        self,
+        start_dir: str,
+        pattern: str,
+        content_text: str = "",
+        case_sensitive: bool = False,
+        min_size: int = 0,
+        max_size: int = -1,
+        days_old: int = -1,
+    ) -> None:
+        super().__init__()
+        self.start_dir = start_dir
+        self.pattern = pattern
+        self.content_text = content_text
+        self.case_sensitive = case_sensitive
+        self.min_size = min_size
+        self.max_size = max_size
+        self.days_old = days_old
+        self._cancelled = False
+
+    def cancel(self) -> None:
+        self._cancelled = True
+
+
+class DeepScanWorker(BaseSearchWorker):
+    """Background worker for recursive directory search using os.walk."""
+    def run(self) -> None:
+        count = 0
+        now = datetime.datetime.now()
+        
+        for root, dirs, files in os.walk(self.start_dir):
+            if self._cancelled:
+                break
+                
+            self.progress.emit(tr("Scanning: %s") % root)
+            
+            for filename in files:
+                if self._cancelled:
+                    break
+                    
+                # Match pattern
+                if self.pattern and self.pattern != "*":
+                    # Simple support for semicolon separated patterns
+                    patterns = [p.strip() for p in self.pattern.split(";") if p.strip()]
+                    if patterns:
+                        matched = any(fnmatch.fnmatch(filename, p) for p in patterns)
+                        if not matched:
+                            continue
+                        
+                filepath = os.path.join(root, filename)
+                
+                try:
+                    st = os.stat(filepath)
+                    # Size filter
+                    if self.min_size > 0 and st.st_size < self.min_size:
+                        continue
+                    if self.max_size >= 0 and st.st_size > self.max_size:
+                        continue
+                        
+                    # Date filter
+                    if self.days_old > 0:
+                        file_date = datetime.datetime.fromtimestamp(st.st_mtime)
+                        if (now - file_date).days > self.days_old:
+                            continue
+                            
+                    # Content text filter
+                    if self.content_text:
+                        found_content = False
+                        try:
+                            # Search first 1MB of the file for text matches
+                            with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                                chunk = f.read(1024 * 1024)
+                                if self.case_sensitive:
+                                    if self.content_text in chunk:
+                                        found_content = True
+                                else:
+                                    if self.content_text.lower() in chunk.lower():
+                                        found_content = True
+                        except OSError:
+                            pass
+                        if not found_content:
+                            continue
+                            
+                    self.file_found.emit(filepath)
+                    count += 1
+                    
+                except OSError:
+                    pass
+                    
+        self.finished_search.emit(count, self._cancelled)
+
+
+class SpotlightSearchWorker(BaseSearchWorker):
+    """Background worker for searching using macOS Spotlight (mdfind)."""
+    def run(self) -> None:
+        count = 0
+        if sys.platform != "darwin":
+            self.finished_search.emit(count, self._cancelled)
+            return
+
+        from ..platform.macos import build_mdfind_query
+        
+        query_str = build_mdfind_query(
+            self.pattern, self.content_text, self.min_size, self.max_size, self.days_old
+        )
+        
+        cmd = ["mdfind", "-onlyin", self.start_dir]
+        if query_str:
+            cmd.append(query_str)
+            
+        self.progress.emit(tr("Searching Spotlight..."))
+        
+        try:
+            process = subprocess.Popen(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
+                bufsize=1,
+            )
+            
+            if process.stdout is None:
+                self.finished_search.emit(0, self._cancelled)
+                return
+                
+            for line in process.stdout:
+                if self._cancelled:
+                    process.terminate()
+                    break
+                    
+                filepath = line.strip()
+                if filepath:
+                    self.file_found.emit(filepath)
+                    count += 1
+                    
+            process.wait()
+        except (FileNotFoundError, OSError):
+            pass
+            
+        self.finished_search.emit(count, self._cancelled)
+

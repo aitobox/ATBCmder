@@ -17,96 +17,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import ntr, tr
-
-
-class SearchWorker(QThread):
-    """Background worker for recursive directory search."""
-    file_found = Signal(str)  # filepath
-    progress = Signal(str)    # status message
-    finished_search = Signal(int)    # total count
-
-    def __init__(
-        self,
-        start_dir: str,
-        pattern: str,
-        content_text: str = "",
-        case_sensitive: bool = False,
-        min_size: int = 0,
-        max_size: int = -1,
-        days_old: int = -1,
-    ) -> None:
-        super().__init__()
-        self.start_dir = start_dir
-        self.pattern = pattern
-        self.content_text = content_text
-        self.case_sensitive = case_sensitive
-        self.min_size = min_size
-        self.max_size = max_size
-        self.days_old = days_old
-        self._cancelled = False
-
-    def cancel(self) -> None:
-        self._cancelled = True
-
-    def run(self) -> None:
-        count = 0
-        now = datetime.datetime.now()
-        
-        for root, dirs, files in os.walk(self.start_dir):
-            if self._cancelled:
-                break
-                
-            self.progress.emit(tr("Scanning: %s") % root)
-            
-            for filename in files:
-                if self._cancelled:
-                    break
-                    
-                # Match pattern
-                if self.pattern and not fnmatch.fnmatch(filename, self.pattern):
-                    continue
-                    
-                filepath = os.path.join(root, filename)
-                
-                try:
-                    st = os.stat(filepath)
-                    # Size filter
-                    if self.min_size > 0 and st.st_size < self.min_size:
-                        continue
-                    if self.max_size >= 0 and st.st_size > self.max_size:
-                        continue
-                        
-                    # Date filter
-                    if self.days_old > 0:
-                        file_date = datetime.datetime.fromtimestamp(st.st_mtime)
-                        if (now - file_date).days > self.days_old:
-                            continue
-                            
-                    # Content text filter
-                    if self.content_text:
-                        found_content = False
-                        try:
-                            # Search first 1MB of the file for text matches
-                            with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
-                                chunk = f.read(1024 * 1024)
-                                if self.case_sensitive:
-                                    if self.content_text in chunk:
-                                        found_content = True
-                                else:
-                                    if self.content_text.lower() in chunk.lower():
-                                        found_content = True
-                        except OSError:
-                            pass
-                        if not found_content:
-                            continue
-                            
-                    self.file_found.emit(filepath)
-                    count += 1
-                    
-                except OSError:
-                    pass
-                    
-        self.finished_search.emit(count)
+from ..core.search_backends import BaseSearchWorker, DeepScanWorker, SpotlightSearchWorker
 
 
 class SearchDialog(QDialog):
@@ -120,7 +31,14 @@ class SearchDialog(QDialog):
         self.setWindowTitle(tr("Find Files"))
         self.resize(750, 550)
         self.initial_path = initial_path
-        self.worker: SearchWorker | None = None
+        self.worker: BaseSearchWorker | None = None
+        
+        from PySide6.QtCore import QTimer
+        self.instant_search_timer = QTimer(self)
+        self.instant_search_timer.setSingleShot(True)
+        self.instant_search_timer.setInterval(300)
+        self.instant_search_timer.timeout.connect(self._start_instant_search)
+
         
         layout = QVBoxLayout(self)
         
@@ -138,6 +56,7 @@ class SearchDialog(QDialog):
         gen_form = QFormLayout(self.gen_group)
         
         self.path_input = QLineEdit(initial_path, self.gen_group)
+        self.path_input.textChanged.connect(self.instant_search_timer.start)
         self.browse_btn = QPushButton("...", self.gen_group)
         self.browse_btn.clicked.connect(self._browse_dir)
         path_layout = QHBoxLayout()
@@ -147,6 +66,7 @@ class SearchDialog(QDialog):
         gen_form.addRow(self.label_search_in, path_layout)
         
         self.pattern_input = QLineEdit("*", self.gen_group)
+        self.pattern_input.textChanged.connect(self.instant_search_timer.start)
         self.pattern_input.setPlaceholderText(tr("e.g. *.txt; *.py (semicolon separated)"))
         self.label_pattern = QLabel(tr("File names pattern:"))
         gen_form.addRow(self.label_pattern, self.pattern_input)
@@ -158,8 +78,10 @@ class SearchDialog(QDialog):
         adv_form = QFormLayout(self.adv_group)
         
         self.content_input = QLineEdit(self.adv_group)
+        self.content_input.textChanged.connect(self.instant_search_timer.start)
         self.content_input.setPlaceholderText(tr("Find text inside files..."))
         self.case_sensitive_cb = QCheckBox(tr("Case sensitive content search"), self.adv_group)
+        self.case_sensitive_cb.stateChanged.connect(self.instant_search_timer.start)
         
         content_layout = QVBoxLayout()
         content_layout.addWidget(self.content_input)
@@ -172,10 +94,12 @@ class SearchDialog(QDialog):
         self.min_size_spin = QSpinBox(self.adv_group)
         self.min_size_spin.setRange(0, 999999999)
         self.min_size_spin.setSuffix(" KB")
+        self.min_size_spin.valueChanged.connect(self.instant_search_timer.start)
         self.max_size_spin = QSpinBox(self.adv_group)
         self.max_size_spin.setRange(0, 999999999)
         self.max_size_spin.setValue(0)
         self.max_size_spin.setSuffix(" KB")
+        self.max_size_spin.valueChanged.connect(self.instant_search_timer.start)
         self.label_min_size = QLabel(tr("Min size:"), self.adv_group)
         self.label_max_size = QLabel(tr("Max size (0=unlimited):"), self.adv_group)
         size_layout.addWidget(self.label_min_size)
@@ -189,6 +113,7 @@ class SearchDialog(QDialog):
         self.days_spin = QSpinBox(self.adv_group)
         self.days_spin.setRange(0, 3650)
         self.days_spin.setSuffix(" days")
+        self.days_spin.valueChanged.connect(self.instant_search_timer.start)
         self.label_modified = QLabel(tr("Modified within last:"))
         adv_form.addRow(self.label_modified, self.days_spin)
         
@@ -214,8 +139,8 @@ class SearchDialog(QDialog):
         
         # Search / Control Action buttons
         btn_layout = QHBoxLayout()
-        self.start_btn = QPushButton(tr("Start Search"), results_widget)
-        self.start_btn.clicked.connect(self._start_search)
+        self.deep_scan_btn = QPushButton(tr("Deep Scan"), results_widget)
+        self.deep_scan_btn.clicked.connect(self._start_deep_scan)
         self.stop_btn = QPushButton(tr("Stop"), results_widget)
         self.stop_btn.setEnabled(False)
         self.stop_btn.clicked.connect(self._stop_search)
@@ -223,7 +148,7 @@ class SearchDialog(QDialog):
         self.go_to_btn.setEnabled(False)
         self.go_to_btn.clicked.connect(self._go_to_selected)
         
-        btn_layout.addWidget(self.start_btn)
+        btn_layout.addWidget(self.deep_scan_btn)
         btn_layout.addWidget(self.stop_btn)
         btn_layout.addWidget(self.go_to_btn)
         btn_layout.addStretch()
@@ -239,9 +164,22 @@ class SearchDialog(QDialog):
         if path:
             self.path_input.setText(path)
 
-    def _start_search(self) -> None:
+    def _start_instant_search(self) -> None:
+        import sys
+        if sys.platform != "darwin":
+            return
+            
+        self._start_search(SpotlightSearchWorker)
+        self.status_label.setText(tr("⚡️ Spotlight searching..."))
+
+    def _start_deep_scan(self) -> None:
+        self._start_search(DeepScanWorker)
+        
+    def _start_search(self, worker_cls: type[BaseSearchWorker]) -> None:
+        self._stop_search()
+        
         self.results_list.clear()
-        self.start_btn.setEnabled(False)
+        self.deep_scan_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
         self.go_to_btn.setEnabled(False)
         self.progress_bar.setVisible(True)
@@ -251,7 +189,7 @@ class SearchDialog(QDialog):
         max_bytes = self.max_size_spin.value() * 1024 if self.max_size_spin.value() > 0 else -1
         days_old = self.days_spin.value() if self.days_spin.value() > 0 else -1
         
-        self.worker = SearchWorker(
+        self.worker = worker_cls(
             start_dir=self.path_input.text(),
             pattern=self.pattern_input.text().strip(),
             content_text=self.content_input.text(),
@@ -282,7 +220,7 @@ class SearchDialog(QDialog):
         )
 
     def _on_finished(self, total_count: int, cancelled: bool = False) -> None:
-        self.start_btn.setEnabled(True)
+        self.deep_scan_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
         self.progress_bar.setVisible(False)
         
@@ -332,6 +270,6 @@ class SearchDialog(QDialog):
         self.label_file_size.setText(tr("File size:"))
         self.label_modified.setText(tr("Modified within last:"))
         self.status_label.setText(tr("Ready."))
-        self.start_btn.setText(tr("Start Search"))
+        self.deep_scan_btn.setText(tr("Deep Scan"))
         self.stop_btn.setText(tr("Stop"))
         self.go_to_btn.setText(tr("Go To File"))

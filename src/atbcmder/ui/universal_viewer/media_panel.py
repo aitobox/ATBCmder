@@ -391,7 +391,8 @@ class MediaPanel(BaseViewerPanel):
     def set_playback_rate(self, rate: float) -> None:
         self.player.setPlaybackRate(rate)
         self.osd_controls.set_speed_display(rate)
-        self.show_hud("⚡", f"{rate:.2f}".rstrip('0').rstrip('.') + "x " + tr("Speed"))
+        rate_str = f"{rate:.2f}".rstrip('0').rstrip('.')
+        self.show_hud("⚡", tr("%sx Speed") % rate_str)
 
     def cycle_playback_rate(self, increase: bool = True) -> None:
         if increase:

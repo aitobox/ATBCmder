@@ -2872,17 +2872,20 @@ class MainWindow(QMainWindow):
             
             self._audio_prev_btn = QToolButton()
             self._audio_prev_btn.setText("⏮")
+            self._audio_prev_btn.setToolTip(tr("Previous Track"))
             self._audio_prev_btn.clicked.connect(lambda: self._active_audio_player.play_previous() if self._active_audio_player else None)
             
             self._audio_play_btn = QToolButton()
             self._audio_play_btn.setText("⏸" if self._active_audio_player and self._active_audio_player.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState else "▶")
+            self._audio_play_btn.setToolTip(tr("Play / Pause"))
             self._audio_play_btn.clicked.connect(lambda: self._active_audio_player._toggle_play() if self._active_audio_player else None)
             
             self._audio_next_btn = QToolButton()
             self._audio_next_btn.setText("⏭")
+            self._audio_next_btn.setToolTip(tr("Next Track"))
             self._audio_next_btn.clicked.connect(lambda: self._active_audio_player.play_next() if self._active_audio_player else None)
             
-            self._audio_marquee_label = QLabel("🎵 Audio Playing")
+            self._audio_marquee_label = QLabel(tr("🎵 Audio Playing"))
             self._audio_marquee_label.setFixedWidth(120)
             
             self._audio_restore_btn = QToolButton()
@@ -2911,7 +2914,7 @@ class MainWindow(QMainWindow):
                 title, artist, _, _ = extract_audio_metadata(current_file)
                 self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
             else:
-                self._audio_marquee_text = "Audio Playing"
+                self._audio_marquee_text = tr("Audio Playing")
                 
             self._audio_marquee_pos = 0
             self._audio_marquee_timer.start(250)

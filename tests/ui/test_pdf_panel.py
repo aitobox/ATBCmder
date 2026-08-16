@@ -1,39 +1,58 @@
 # tests/ui/test_pdf_panel.py
 import pytest
+import os
+import tempfile
+from unittest.mock import patch, MagicMock
+
+from PySide6.QtCore import Qt, QPoint, QPointF, QCoreApplication, QEvent, QSize
+from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent, QImage
+from PySide6.QtPdfWidgets import QPdfView
+from PySide6.QtPdf import QPdfSearchModel, QPdfDocument
+
 from atbcmder.ui.universal_viewer.pdf_panel import PdfPanel, QTPDF_AVAILABLE
+from atbcmder.ui.universal_viewer.pdf_thumbnail_list import PdfThumbnailList
+from atbcmder.ui.universal_viewer.pdf_password_dialog import PdfPasswordDialog
+from atbcmder.ui.universal_viewer.pdf_properties_dialog import (
+    PdfPropertiesDialog, _format_size, _format_page_size
+)
+from atbcmder.core.config import Config
+
 
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
 def test_pdf_panel_toolbar_layout(qtbot) -> None:
     panel = PdfPanel()
     qtbot.addWidget(panel)
-    
-    # Check new buttons exist
+
+    # Check buttons and controls exist
     assert hasattr(panel, 'toggle_bookmarks_btn')
+    assert hasattr(panel, 'toggle_dual_btn')
+    assert hasattr(panel, 'toggle_page_mode_btn')
+    assert hasattr(panel, 'rotate_btn')
+    assert hasattr(panel, 'theme_combo')
+    assert hasattr(panel, 'zoom_combo')
+    assert hasattr(panel, 'zoom_slider')
     assert hasattr(panel, 'search_input')
     assert hasattr(panel, 'find_prev_btn')
     assert hasattr(panel, 'find_next_btn')
-    
-    # Check they are in the toolbar layout
+    assert hasattr(panel, 'props_btn')
+
     assert panel.toggle_bookmarks_btn.parent() == panel.toolbar_widget
+
 
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
 def test_pdf_panel_search_model(qtbot) -> None:
     panel = PdfPanel()
     qtbot.addWidget(panel)
     assert hasattr(panel, 'search_model')
-    from PySide6.QtPdf import QPdfSearchModel
     assert isinstance(panel.search_model, QPdfSearchModel)
     assert panel.search_model.document() == panel.doc
+
 
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
 def test_bookmark_scroll_forwarding(qtbot) -> None:
     panel = PdfPanel()
     qtbot.addWidget(panel)
     assert hasattr(panel, 'eventFilter')
-
-    from unittest.mock import patch
-    from PySide6.QtGui import QWheelEvent, QKeyEvent
-    from PySide6.QtCore import Qt, QPoint, QPointF, QCoreApplication, QEvent
 
     with patch.object(QCoreApplication, 'postEvent') as mock_post:
         wheel_event = QWheelEvent(
@@ -42,7 +61,7 @@ def test_bookmark_scroll_forwarding(qtbot) -> None:
             Qt.ScrollPhase.NoScrollPhase, False
         )
         QCoreApplication.sendEvent(panel.bookmark_view.viewport(), wheel_event)
-        
+
         assert mock_post.called
         args, _ = mock_post.call_args
         target, posted_event = args
@@ -52,7 +71,7 @@ def test_bookmark_scroll_forwarding(qtbot) -> None:
     with patch.object(QCoreApplication, 'postEvent') as mock_post:
         key_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_PageDown, Qt.KeyboardModifier.NoModifier, "")
         QCoreApplication.sendEvent(panel.bookmark_view.viewport(), key_event)
-        
+
         assert mock_post.called
         args, _ = mock_post.call_args
         target, posted_event = args
@@ -60,23 +79,236 @@ def test_bookmark_scroll_forwarding(qtbot) -> None:
         assert posted_event.type() == QEvent.Type.KeyPress
         assert posted_event.key() == Qt.Key.Key_PageDown
 
+
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
 def test_resize_event_override(qtbot) -> None:
     panel = PdfPanel()
     qtbot.addWidget(panel)
-    
-    from unittest.mock import MagicMock
-    from PySide6.QtPdfWidgets import QPdfView
-    
+
     panel.view.setZoomMode = MagicMock()
     panel.view.zoomMode = MagicMock(return_value=QPdfView.ZoomMode.FitToWidth)
-    
-    from PySide6.QtGui import QResizeEvent
-    from PySide6.QtCore import QSize
-    
+
     event = QResizeEvent(QSize(800, 600), QSize(400, 300))
     panel.resizeEvent(event)
-    
+
     assert panel.view.setZoomMode.call_count == 2
     panel.view.setZoomMode.assert_any_call(QPdfView.ZoomMode.Custom)
     panel.view.setZoomMode.assert_any_call(QPdfView.ZoomMode.FitToWidth)
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_panel_sidebar_tabs(qtbot) -> None:
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+
+    assert hasattr(panel, 'sidebar_stack')
+    assert hasattr(panel, 'thumbnail_list')
+    assert hasattr(panel, 'search_results_list')
+
+    # Toggle sidebar
+    assert panel.sidebar_widget.isHidden()
+    panel.toggle_bookmarks_btn.setChecked(True)
+    panel._toggle_sidebar()
+    assert not panel.sidebar_widget.isHidden()
+
+    # Switch tabs
+    panel.btn_tab_thumbnails.click()
+    assert panel.sidebar_stack.currentIndex() == 1
+
+    panel.btn_tab_search.click()
+    assert panel.sidebar_stack.currentIndex() == 2
+
+    panel.btn_tab_bookmarks.click()
+    assert panel.sidebar_stack.currentIndex() == 0
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_thumbnail_list(qtbot) -> None:
+    thumb_list = PdfThumbnailList()
+    qtbot.addWidget(thumb_list)
+
+    # Mock doc
+    mock_doc = MagicMock()
+    mock_doc.pageCount.return_value = 3
+    mock_doc.pagePointSize.return_value = QSize(595, 842)
+    mock_doc.render.return_value = QImage(130, 170, QImage.Format.Format_RGB32)
+
+    thumb_list.setDocument(mock_doc)
+    assert thumb_list.count() == 3
+
+    # Test setCurrentPage
+    thumb_list.setCurrentPage(1)
+    assert thumb_list.currentRow() == 1
+
+    # Test click emits signal
+    with qtbot.waitSignal(thumb_list.pageSelected, timeout=1000) as blocker:
+        thumb_list.itemClicked.emit(thumb_list.item(2))
+    assert blocker.args == [2]
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_search_functionality(qtbot) -> None:
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+
+    # Show search bar
+    panel.show_search_bar()
+    assert not panel.search_bar_widget.isHidden()
+    assert panel.search_btn.isChecked()
+
+    # Hide search bar
+    panel.hide_search_bar()
+    assert panel.search_bar_widget.isHidden()
+    assert not panel.search_btn.isChecked()
+
+    # Mock search model results
+    panel.search_model.count = MagicMock(return_value=5)
+    mock_link = MagicMock()
+    mock_link.isValid.return_value = True
+    mock_link.page.return_value = 0
+    mock_link.contextBefore.return_value = "hello "
+    mock_link.contextAfter.return_value = " world"
+    mock_link.location.return_value = QPointF(100, 200)
+    panel.search_model.resultAtIndex = MagicMock(return_value=mock_link)
+
+    # Search trigger
+    panel.search_input.setText("test")
+    panel._on_search_count_changed()
+
+    assert panel.find_prev_btn.isEnabled()
+    assert panel.find_next_btn.isEnabled()
+    assert panel.search_results_list.count() == 5
+
+    # Find next / prev cycling
+    panel.find_next()
+    assert panel._search_current_index == 0
+    assert panel.search_count_lbl.text() == "[1 / 5]"
+
+    panel.find_next()
+    assert panel._search_current_index == 1
+    assert panel.search_count_lbl.text() == "[2 / 5]"
+
+    panel.find_prev()
+    assert panel._search_current_index == 0
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_zoom_and_rotation(qtbot) -> None:
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+
+    initial_zoom = panel.view.zoomFactor()
+
+    # Zoom in
+    panel.zoom_in()
+    assert panel.view.zoomFactor() > initial_zoom
+
+    # Zoom out
+    panel.zoom_out()
+    panel.zoom_out()
+    assert panel.view.zoomFactor() < initial_zoom
+
+    # Zoom reset
+    panel.zoom_reset()
+    assert panel.view.zoomMode() == QPdfView.ZoomMode.FitToWidth
+
+    # Rotation
+    assert panel._rotation_angle == 0
+    panel.rotate_clockwise()
+    assert panel._rotation_angle == 90
+    panel.rotate_clockwise()
+    assert panel._rotation_angle == 180
+    panel.rotate_counter_clockwise()
+    assert panel._rotation_angle == 90
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_color_themes(qtbot) -> None:
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+
+    # Sepia
+    panel.set_theme("sepia")
+    assert panel._current_theme == "sepia"
+    assert panel.view.viewport().graphicsEffect() is not None
+
+    # Night
+    panel.set_theme("night")
+    assert panel._current_theme == "night"
+    assert panel.view.viewport().graphicsEffect() is not None
+
+    # Verify actual rendering execution does not throw
+    from PySide6.QtGui import QPixmap
+    test_pix = QPixmap(100, 100)
+    panel.view.viewport().render(test_pix)
+
+    # Normal
+    panel.set_theme("normal")
+    assert panel._current_theme == "normal"
+    assert panel.view.viewport().graphicsEffect() is None
+
+
+def test_pdf_password_dialog(qtbot) -> None:
+    dlg = PdfPasswordDialog(filename="secret.pdf")
+    qtbot.addWidget(dlg)
+
+    assert "secret.pdf" in dlg.prompt_label.text()
+    assert dlg.password_input.echoMode() == dlg.password_input.EchoMode.Password
+
+    # Show/hide password
+    dlg.toggle_echo_btn.setChecked(True)
+    dlg._toggle_echo_mode()
+    assert dlg.password_input.echoMode() == dlg.password_input.EchoMode.Normal
+
+    # Enter password
+    dlg.password_input.setText("my_pass_123")
+    assert dlg.get_password() == "my_pass_123"
+
+    # Show error
+    dlg.show_error("Invalid pass")
+    assert not dlg.error_label.isHidden()
+    assert dlg.error_label.text() == "Invalid pass"
+
+
+def test_pdf_properties_helpers() -> None:
+    # Size formatting helper
+    assert _format_size(500) == "500 B"
+    assert "KB" in _format_size(2048)
+    assert "MB" in _format_size(5 * 1024 * 1024)
+
+    # Page size formatting helper
+    a4_size = QSize(595, 842)
+    res = _format_page_size(a4_size)
+    assert "A4" in res
+    assert "297" in res
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_reading_state_persistence(qtbot) -> None:
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+    panel.filepath = "/dummy/test.pdf"
+
+    # Mock page and doc pageCount
+    panel.doc.pageCount = MagicMock(return_value=10)
+    panel.nav.currentPage = MagicMock(return_value=4)
+    panel._current_theme = "sepia"
+    panel.toggle_bookmarks_btn.setChecked(True)
+
+    panel._save_reading_state()
+
+    key = panel._get_doc_key()
+    saved = Config().get("viewer", key, default={}) or {}
+    assert saved.get("page") == 4
+    assert saved.get("theme") == "sepia"
+    assert saved.get("sidebar_visible") is True
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_retranslate_ui(qtbot) -> None:
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+    # Ensure retranslate does not throw
+    panel.retranslate_ui()
+    assert panel.toggle_bookmarks_btn.text() != ""
+    assert panel.theme_combo.count() == 3

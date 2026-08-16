@@ -5,6 +5,9 @@ from .media_panel import MediaPanel
 from .document_panel import DocumentPanel
 from .data_panel import DataPanel
 from .pdf_panel import PdfPanel
+from .pdf_password_dialog import PdfPasswordDialog
+from .pdf_properties_dialog import PdfPropertiesDialog
+from .pdf_thumbnail_list import PdfThumbnailList
 from .epub_panel import EpubPanel, SimpleEpubPanel, get_epub_panel_class
 from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
@@ -21,6 +24,9 @@ __all__ = [
     "DocumentPanel",
     "DataPanel",
     "PdfPanel",
+    "PdfPasswordDialog",
+    "PdfPropertiesDialog",
+    "PdfThumbnailList",
     "EpubPanel",
     "SimpleEpubPanel",
     "get_epub_panel_class",

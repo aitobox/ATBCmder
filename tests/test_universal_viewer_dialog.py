@@ -369,3 +369,22 @@ def test_universal_viewer_dialog_media_toolbar_hidden(tmp_path, qtbot):
 
     dlg.close()
 
+
+def test_universal_viewer_dialog_pdf_toolbar_hidden(tmp_path, qtbot):
+    """Test that PDF files hide the top viewer toolbar since PdfPanel has its own toolbar."""
+    from atbcmder.ui.universal_viewer.pdf_panel import QTPDF_AVAILABLE, PdfPanel
+    if not QTPDF_AVAILABLE:
+        return
+
+    pdf_file = tmp_path / "sample.pdf"
+    pdf_file.write_text("dummy pdf")
+
+    dlg = UniversalViewerDialog(str(pdf_file))
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    assert isinstance(dlg.stack.currentWidget(), PdfPanel)
+    assert dlg.toolbar.isHidden()
+    dlg.close()
+
+

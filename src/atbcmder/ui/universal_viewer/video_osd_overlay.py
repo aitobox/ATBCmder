@@ -278,7 +278,7 @@ class VideoOsdControls(QFrame):
         self.btn_prev.setToolTip(tr("Previous Video (P)"))
         self.btn_prev.clicked.connect(self.prev_video_clicked.emit)
 
-        self.btn_rewind = QPushButton("⏪ 10s", self)
+        self.btn_rewind = QPushButton(tr("⏪ 10s"), self)
         self.btn_rewind.setToolTip(tr("Rewind 10s (Left Arrow)"))
         self.btn_rewind.clicked.connect(lambda: self.skip_relative_requested.emit(-10000))
 
@@ -286,7 +286,7 @@ class VideoOsdControls(QFrame):
         self.btn_play_pause.setToolTip(tr("Play / Pause (Space)"))
         self.btn_play_pause.clicked.connect(self.play_pause_clicked.emit)
 
-        self.btn_forward = QPushButton("10s ⏩", self)
+        self.btn_forward = QPushButton(tr("10s ⏩"), self)
         self.btn_forward.setToolTip(tr("Forward 10s (Right Arrow)"))
         self.btn_forward.clicked.connect(lambda: self.skip_relative_requested.emit(10000))
 
@@ -426,7 +426,9 @@ class VideoOsdControls(QFrame):
     def retranslate_ui(self) -> None:
         """Update translated tooltips and labels."""
         self.btn_prev.setToolTip(tr("Previous Video (P)"))
+        self.btn_rewind.setText(tr("⏪ 10s"))
         self.btn_rewind.setToolTip(tr("Rewind 10s (Left Arrow)"))
+        self.btn_forward.setText(tr("10s ⏩"))
         self.btn_forward.setToolTip(tr("Forward 10s (Right Arrow)"))
         self.btn_next.setToolTip(tr("Next Video (N)"))
         self.btn_volume.setToolTip(tr("Mute / Unmute (M)"))
@@ -438,3 +440,4 @@ class VideoOsdControls(QFrame):
         self.btn_snapshot.setToolTip(tr("Capture Snapshot (S)"))
         self.btn_playlist.setToolTip(tr("Directory Playlist"))
         self.btn_fullscreen.setToolTip(tr("Fullscreen (F / Alt+Enter)"))
+        self.btn_play_pause.setToolTip(tr("Play / Pause (Space)"))

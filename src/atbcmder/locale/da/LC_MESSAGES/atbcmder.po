@@ -13,6 +13,18 @@ msgstr "bytes"
 msgid " ms"
 msgstr "ms"
 
+msgid "%.1f KB (%s bytes)"
+msgstr ""
+
+msgid "%.2f GB (%s bytes)"
+msgstr ""
+
+msgid "%.2f MB (%s bytes)"
+msgstr ""
+
+msgid "%d B"
+msgstr ""
+
 msgid "%d differences"
 msgstr "%d forskelle"
 
@@ -20,28 +32,31 @@ msgstr "%d forskelle"
 msgid "%d files, %d folders"
 msgstr "%d filer, %d mapper"
 
-#: src/atbcmder/ui/main_window.py:5291
+#: src/atbcmder/ui/main_window.py:5417
 msgid "%d items"
 msgstr "%d elementer"
 
-#: src/atbcmder/core/fs_model.py:1732
+#: src/atbcmder/core/fs_model.py:1822
 msgid "%d items in %s"
 msgstr "%d elementer i %s"
 
-#: src/atbcmder/ui/dialogs.py:159
+msgid "%d matches"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:158
 msgid "%d of %d files completed (%s of %s)"
 msgstr "%d af %d filer fuldført (%s af %s)"
 
-#: src/atbcmder/ui/dialogs.py:140
-#: src/atbcmder/ui/dialogs.py:165
+#: src/atbcmder/ui/dialogs.py:139
+#: src/atbcmder/ui/dialogs.py:164
 msgid "%d of %d files completed."
 msgstr "%d af %d filer fuldført."
 
-#: src/atbcmder/ui/main_window.py:5394
+#: src/atbcmder/ui/main_window.py:5520
 msgid "%d results via %s"
 msgstr "%d resultater via %s"
 
-#: src/atbcmder/ui/main_window.py:826
+#: src/atbcmder/ui/main_window.py:949
 msgid "%s $"
 msgstr "%s $"
 
@@ -49,124 +64,182 @@ msgstr "%s $"
 msgid "%s %d item(s)"
 msgstr "%s %d element(er)"
 
-#: src/atbcmder/ui/main_window.py:5361
+#: src/atbcmder/ui/main_window.py:5487
 msgid "%s %d matching items"
 msgstr "%s %d matchende varer"
 
+#: src/atbcmder/ui/file_panel.py:1314
 msgid "%s / %s Free"
 msgstr "%s / %s Gratis"
 
-#: src/atbcmder/ui/main_window.py:3124
+#: src/atbcmder/ui/main_window.py:3252
 msgid "%s Progress"
 msgstr "%s Fremskridt"
 
-#: src/atbcmder/ui/main_window.py:1703
+msgid "%sx Speed"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1832
 msgid "&About"
 msgstr "&Om Double Commander"
 
-#: src/atbcmder/ui/main_window.py:1531
+msgid "&About Editor"
+msgstr ""
+
+msgid "&Close"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1655
 msgid "&Close Tab"
 msgstr "Luk faneblad"
 
-#: src/atbcmder/ui/main_window.py:1681
+#: src/atbcmder/ui/main_window.py:1805
 msgid "&Contents"
 msgstr "&Indeks"
+
+msgid "&Copy"
+msgstr ""
 
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Kopier alle faner til modsat panel (&C)"
 
-#: src/atbcmder/ui/main_window.py:1644
+msgid "&Edit"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1768
 msgid "&Export Configuration..."
 msgstr "&Eksporter konfiguration..."
 
-#: src/atbcmder/ui/main_window.py:1159
+#: src/atbcmder/ui/main_window.py:1283
 msgid "&Extract Files..."
 msgstr "&Udpak filer..."
 
-#: src/atbcmder/ui/main_window.py:1356
-#: src/atbcmder/ui/main_window.py:1394
+msgid "&File"
+msgstr ""
+
+msgid "&Find..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1480
+#: src/atbcmder/ui/main_window.py:1518
 msgid "&Flat view"
 msgstr "&Flad visning"
 
-#: src/atbcmder/ui/main_window.py:1680
+msgid "&Go to Line..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1804
 msgid "&Help"
 msgstr "&Hjælp"
 
-#: src/atbcmder/ui/main_window.py:1481
+#: src/atbcmder/ui/main_window.py:1605
 msgid "&Horizontal Panels Mode"
 msgstr "&Paneler under hinanden"
 
-#: src/atbcmder/ui/main_window.py:1649
+#: src/atbcmder/ui/main_window.py:1773
 msgid "&Import Configuration..."
 msgstr "&Importer konfiguration..."
 
-#: src/atbcmder/ui/main_window.py:1691
+#: src/atbcmder/ui/main_window.py:1820
 msgid "&Keyboard"
 msgstr "&Tastatur"
 
-#: src/atbcmder/ui/main_window.py:1563
+msgid "&Line Numbers"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1687
 msgid "&Load Tabs from File"
 msgstr "Ind&læs faneblade fra fil"
 
 msgid "&Manage Connections..."
 msgstr "Administrer forbindelser (&M)..."
 
-#: src/atbcmder/ui/main_window.py:1489
+#: src/atbcmder/ui/main_window.py:1613
 msgid "&Network"
 msgstr "&Netværk"
 
-#: src/atbcmder/ui/main_window.py:1516
+#: src/atbcmder/ui/main_window.py:1640
 msgid "&New Tab"
 msgstr "&Dublér faneblad"
 
-#: src/atbcmder/ui/main_window.py:1154
+#: src/atbcmder/ui/main_window.py:1278
 msgid "&Pack Files..."
 msgstr "&Pak filer..."
+
+msgid "&Paste"
+msgstr ""
 
 msgid "&Quick Connect..."
 msgstr "Hurtig tilslutning (&Q)..."
 
-#: src/atbcmder/ui/main_window.py:1399
+#: src/atbcmder/ui/main_window.py:1523
 msgid "&Quick View Panel"
 msgstr "&Hurtig visning"
 
-#: src/atbcmder/ui/main_window.py:1443
+msgid "&Redo"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1567
 msgid "&Refresh"
 msgstr "&Opdatér vindue"
 
-#: src/atbcmder/ui/main_window.py:1521
+msgid "&Reload / Revert"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1645
 msgid "&Rename Tab"
 msgstr "&Omdøb fane"
 
-#: src/atbcmder/ui/main_window.py:1558
+msgid "&Replace..."
+msgstr ""
+
+msgid "&Reset Zoom"
+msgstr ""
+
+msgid "&Save"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1682
 msgid "&Save Tabs to File"
 msgstr "&Gem faneblad som fil"
 
 msgid "&Saved Connections"
 msgstr "Gemte forbindelser (&S)"
 
-#: src/atbcmder/ui/main_window.py:1317
+msgid "&Search"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1441
 msgid "&Search..."
 msgstr "Find fi&ler..."
 
-#: src/atbcmder/ui/main_window.py:1377
+#: src/atbcmder/ui/main_window.py:1501
 msgid "&Show"
 msgstr "V&is"
 
-#: src/atbcmder/ui/main_window.py:1515
+#: src/atbcmder/ui/main_window.py:1639
 msgid "&Tabs"
 msgstr "F&aner"
 
 msgid "&Thumbnails view"
 msgstr "Miniaturevisning (&T)"
 
-#: src/atbcmder/ui/main_window.py:1179
+msgid "&Undo"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1303
 msgid "&Verify Checksum..."
 msgstr "Kontrollér CRC-kontrolsu&m (fra kontrolsum-filer)..."
 
-#: src/atbcmder/ui/main_window.py:1696
+msgid "&View"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1825
 msgid "&Visit ATBCmder Website"
 msgstr "&Besøg ATBCmders websted"
+
+msgid "&Word Wrap"
+msgstr ""
 
 msgid "(No history yet)"
 msgstr "(Ingen historik endnu)"
@@ -174,7 +247,10 @@ msgstr "(Ingen historik endnu)"
 msgid "(No saved connections)"
 msgstr "(Ingen gemte forbindelser)"
 
-#: src/atbcmder/ui/dialogs.py:283
+msgid "(No subfolders)"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:282
 msgid "(unknown)"
 msgstr "(ukendt)"
 
@@ -223,23 +299,23 @@ msgstr "700 MB (cd)"
 msgid "7za/7z path:"
 msgstr "7za/7z sti:"
 
-#: src/atbcmder/ui/dialogs.py:293
+#: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Destinationsoplysninger:</b> %s<br><br>"
 
-#: src/atbcmder/ui/dialogs.py:292
+#: src/atbcmder/ui/dialogs.py:291
 msgid "<b>Destination:</b> %s<br>"
 msgstr "<b>Destination:</b> %s<br>"
 
-#: src/atbcmder/ui/dialogs.py:289
+#: src/atbcmder/ui/dialogs.py:288
 msgid "<b>File already exists at the destination.</b><br><br>"
 msgstr "<b>Fil findes allerede på destinationen.</b><br><br>"
 
-#: src/atbcmder/ui/dialogs.py:291
+#: src/atbcmder/ui/dialogs.py:290
 msgid "<b>Source info:</b> %s<br><br>"
 msgstr "<b>Kildeoplysninger:</b> %s<br><br>"
 
-#: src/atbcmder/ui/dialogs.py:290
+#: src/atbcmder/ui/dialogs.py:289
 msgid "<b>Source:</b> %s<br>"
 msgstr "<b>Kilde:</b> %s<br>"
 
@@ -260,33 +336,42 @@ msgstr ""
 "<i>macOS leverer ikke en API til at give fuld diskadgang. Det sk"
 "al aktiveres manuelt i Systemindstillinger.</i>"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:454
-#: src/atbcmder/ui/connection_manager_dialog.py:469
+#: src/atbcmder/ui/connection_manager_dialog.py:457
+#: src/atbcmder/ui/connection_manager_dialog.py:472
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr ""
 "En forbindelse med navnet '%s' eksisterer allerede.\nBrug en and"
 "en etiket."
 
-#: src/atbcmder/ui/dialogs.py:37
-#: src/atbcmder/ui/dialogs.py:54
+#: src/atbcmder/ui/dialogs.py:36
+#: src/atbcmder/ui/dialogs.py:53
 msgid "A dual-pane file manager for macOS."
 msgstr "En filhåndtering med to ruder til macOS."
 
-#: src/atbcmder/ui/main_window.py:5393
+msgid "A4"
+msgstr ""
+
+msgid "A4 Landscape"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:5519
 msgid "AI"
 msgstr "AI"
 
-#: src/atbcmder/ui/main_window.py:5013
 #: src/atbcmder/ui/options/page_semantic_filter.py:192
 msgid "AI Provider"
 msgstr "AI udbyder"
 
+#: src/atbcmder/core/semantic_filter.py:538
 msgid "AI assistance is disabled in Semantic Filter settings"
 msgstr "AI-hjælp er deaktiveret i indstillingerne for Semantisk filter"
 
+#: src/atbcmder/core/semantic_filter.py:386
+#: src/atbcmder/core/semantic_filter.py:411
 msgid "AI provider returned an unexpected response"
 msgstr "AI-udbyderen returnerede et uventet svar"
 
+#: src/atbcmder/core/semantic_filter.py:409
 msgid "AI provider returned invalid JSON"
 msgstr "AI-udbyder returnerede ugyldig JSON"
 
@@ -294,18 +379,23 @@ msgstr "AI-udbyder returnerede ugyldig JSON"
 msgid "AI request (seconds):"
 msgstr "AI-anmodning (sekunder):"
 
+#: src/atbcmder/core/semantic_filter.py:403
 msgid "AI request failed with HTTP %s"
 msgstr "AI-anmodning mislykkedes med HTTP %s"
 
+#: src/atbcmder/core/semantic_filter.py:407
 msgid "AI request failed: %s"
 msgstr "AI-anmodning mislykkedes: %s"
 
+#: src/atbcmder/core/semantic_filter.py:425
 msgid "AI response did not contain a Spotlight query"
 msgstr "AI-svar indeholdt ikke en Spotlight-forespørgsel"
 
+#: src/atbcmder/core/semantic_filter.py:430
 msgid "AI returned a command instead of a Spotlight query"
 msgstr "AI returnerede en kommando i stedet for en Spotlight-forespørgsel"
 
+#: src/atbcmder/core/semantic_filter.py:428
 msgid "AI returned an invalid Spotlight query"
 msgstr "AI returnerede en ugyldig Spotlight-forespørgsel"
 
@@ -321,13 +411,18 @@ msgstr "API-nøgle, basis-URL og model er påkrævet til test."
 msgid "API key:"
 msgstr "API nøgle:"
 
-#: src/atbcmder/ui/main_window.py:227
-#: src/atbcmder/ui/main_window.py:870
-#: src/atbcmder/ui/main_window.py:876
-#: src/atbcmder/ui/dialogs.py:30
-#: src/atbcmder/ui/dialogs.py:52
+#: src/atbcmder/ui/main_window.py:284
+#: src/atbcmder/ui/main_window.py:993
+#: src/atbcmder/ui/main_window.py:999
+#: src/atbcmder/ui/dialogs.py:29
+#: src/atbcmder/ui/dialogs.py:51
 msgid "ATBCmder"
 msgstr "ATBCmder"
+
+msgid ""
+"ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
+"syntax engine."
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid ""
@@ -340,16 +435,21 @@ msgstr ""
 "for at give adgang."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
+#: cmd:cm_HelpAbout:0
 msgid "About"
 msgstr "Om"
 
-#: src/atbcmder/ui/dialogs.py:24
-#: src/atbcmder/ui/dialogs.py:51
+#: src/atbcmder/ui/dialogs.py:23
+#: src/atbcmder/ui/dialogs.py:50
 #: src/atbcmder/ui/options/page_hotkeys.py:99
 #: src/atbcmder/ui/options/page_hotkeys.py:235
 #: src/atbcmder/core/commands/dummy_i18n.py:4
+#: cmd:cm_About:0
 msgid "About ATBCmder"
 msgstr "Om ATBCmder"
+
+msgid "About Editor"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:99
 msgid "Absolute"
@@ -439,7 +539,7 @@ msgstr "Tilføj sti og filnavn til kommandolinjen"
 msgid "Add Path to Command Line"
 msgstr "Tilføj sti til kommandolinje"
 
-#: src/atbcmder/ui/main_window.py:4509
+#: src/atbcmder/ui/main_window.py:4653
 msgid "Add Plugin"
 msgstr "Tilføj plugin"
 
@@ -448,15 +548,17 @@ msgstr "Tilføj plugin"
 msgid "Add To Queue #1"
 msgstr "Tilføj til kø #1"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:276
+#: src/atbcmder/ui/connection_manager_dialog.py:278
 msgid "Add a new connection"
 msgstr "Tilføj en ny forbindelse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:5
+#: cmd:cm_AddDirToHotlist:0
 msgid "Add current dir to hotlist"
 msgstr "Tilføj aktuel dir til hotlist"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:6
+#: cmd:cm_AddPathToCmdLine:0
 msgid "Add path to command line"
 msgstr "Tilføj sti til kommandolinjen"
 
@@ -491,6 +593,7 @@ msgid "All search dialogs closed"
 msgstr "Alle søgedialoger lukket"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:7
+#: cmd:cm_AllFileOperations:0
 msgid "AllFileOperations"
 msgstr "AllFileOperations"
 
@@ -519,10 +622,12 @@ msgid "Apply File Command"
 msgstr "Anvend filkommando"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:9
+#: cmd:cm_ApplyFileCommand:0
 msgid "Apply shell command to file"
 msgstr "Anvend shell-kommando til filen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:8
+#: cmd:cm_ApplyFileAttr:0
 msgid "ApplyFileAttr"
 msgstr "ApplyFileAttr"
 
@@ -559,7 +664,7 @@ msgstr ""
 "Arkiver (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *."
 "txz *.7z)"
 
-#: src/atbcmder/ui/main_window.py:3426
+#: src/atbcmder/ui/main_window.py:3557
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
@@ -567,7 +672,7 @@ msgstr ""
 "Er du sikker på, at du vil PERMANENT WIPE (sikker sletning) %d e"
 "lement(er)? Data kan ikke gendannes."
 
-#: src/atbcmder/ui/main_window.py:3177
+#: src/atbcmder/ui/main_window.py:3305
 msgid ""
 "Are you sure you want to PERMANENTLY delete the selected files f"
 "rom the network share?\n(Network files cannot be sent to the Tra"
@@ -577,7 +682,7 @@ msgstr ""
 "netværksdelingen?\n(Netværksfiler kan ikke sendes til papirkurve"
 "n)"
 
-#: src/atbcmder/ui/main_window.py:3153
+#: src/atbcmder/ui/main_window.py:3281
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Er du sikker på, at du vil slette %d element(er)?"
 
@@ -609,12 +714,21 @@ msgstr "Stigende"
 msgid "Ask"
 msgstr "Spørg"
 
+msgid "Aspect Ratio (A)"
+msgstr ""
+
+msgid "Aspect Ratio: Keep Proportion"
+msgstr ""
+
+msgid "Aspect Ratio: Stretch Fill"
+msgstr ""
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:280
 #: src/atbcmder/ui/sync_dirs_dlg.py:449
 msgid "Asymmetric (Delete target if missing in source)"
 msgstr "Asymmetrisk (Slet mål, hvis det mangler i kilden)"
 
-#: src/atbcmder/ui/main_window.py:1941
+#: src/atbcmder/ui/main_window.py:2070
 msgid "Attributes"
 msgstr "Attributter"
 
@@ -626,6 +740,12 @@ msgstr "Lyd"
 msgid "Audio Player"
 msgstr "Lydafspiller"
 
+msgid "Audio Playing"
+msgstr ""
+
+msgid "Author:"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "Automatisk opdatering"
@@ -634,8 +754,8 @@ msgstr "Automatisk opdatering"
 msgid "Auto-copy selection"
 msgstr "Auto-kopi valg"
 
-#: src/atbcmder/ui/dialogs.py:253
-#: src/atbcmder/ui/dialogs.py:305
+#: src/atbcmder/ui/dialogs.py:252
+#: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
 msgstr "Auto-omdøb"
 
@@ -665,14 +785,14 @@ msgstr "Gennemsnitlig tilstand"
 msgid "Average mode padding factor:"
 msgstr "Gennemsnitlig tilstandspolstringsfaktor:"
 
-#: src/atbcmder/ui/main_window.py:5284
+#: src/atbcmder/ui/main_window.py:5410
 msgid "Average size: %d bytes"
 msgstr "Gennemsnitlig størrelse: %d bytes"
 
 msgid "Background"
 msgstr "Baggrund"
 
-#: src/atbcmder/ui/main_window.py:1674
+#: src/atbcmder/ui/main_window.py:1798
 msgid "Background &Operations..."
 msgstr "Baggrund &Betjening..."
 
@@ -682,6 +802,7 @@ msgid "Background Operations"
 msgstr "Baggrundsdrift"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:11
+#: cmd:cm_Backup:0
 msgid "Backup"
 msgstr "Backup"
 
@@ -690,6 +811,7 @@ msgid "Backup Files"
 msgstr "Sikkerhedskopier filer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:12
+#: cmd:cm_BackupRestore:0
 msgid "BackupRestore"
 msgstr "BackupRestore"
 
@@ -718,6 +840,7 @@ msgid "Beginning (name must start with first typed character)"
 msgstr "Begyndelse (navnet skal starte med det første indtastede tegn)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
+#: cmd:cm_Benchmark:0
 msgid "Benchmark"
 msgstr "Benchmark"
 
@@ -739,12 +862,14 @@ msgstr "Nederst"
 msgid "Brief View Mode"
 msgstr "Kort visningstilstand"
 
-#: src/atbcmder/ui/main_window.py:1379
+#: src/atbcmder/ui/main_window.py:1503
 #: src/atbcmder/core/commands/dummy_i18n.py:14
+#: cmd:cm_BriefView:0
 msgid "Brief view"
 msgstr "&Kort visning"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:196
+#: cmd:cm_NetworkBrowser:0
 msgid "Browse network shares"
 msgstr "Gennemse netværksdelinger"
 
@@ -752,11 +877,12 @@ msgstr "Gennemse netværksdelinger"
 msgid "Buffer size (bytes):"
 msgstr "Bufferstørrelse (bytes):"
 
-#: src/atbcmder/ui/main_window.py:5136
+#: src/atbcmder/ui/main_window.py:5260
 msgid "Building Flat View..."
 msgstr "Bygning med flad udsigt..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:219
+#: cmd:cm_OptionsButtons:0
 msgid "Buttons bar configuration"
 msgstr "Konfiguration af knaplinje"
 
@@ -768,20 +894,26 @@ msgstr "Efter arkivformat"
 msgid "By plugin"
 msgstr "Efter plugin"
 
-#: src/atbcmder/ui/main_window.py:1609
+#: src/atbcmder/ui/main_window.py:1733
 msgid "C&onfiguration"
 msgstr "&Opsætning"
+
+msgid "CR (Classic Mac)"
+msgstr ""
+
+msgid "CRLF (Windows)"
+msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:109
 #: src/atbcmder/ui/checksum_dlg.py:261
 msgid "Calculate"
 msgstr "Beregn"
 
-#: src/atbcmder/ui/main_window.py:1137
+#: src/atbcmder/ui/main_window.py:1261
 msgid "Calculate &Occupied Space"
 msgstr "B&eregn brugt plads..."
 
-#: src/atbcmder/ui/main_window.py:1174
+#: src/atbcmder/ui/main_window.py:1298
 msgid "Calculate Check&sum..."
 msgstr "&Dan CRC-kontrolsumfil(er)..."
 
@@ -794,9 +926,11 @@ msgid "Calculate Space"
 msgstr "Beregn plads"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:15
+#: cmd:cm_CalculateChecksum:0
 msgid "Calculate checksum"
 msgstr "Beregn kontrolsum"
 
+#: cmd:cm_CalculateSpace:0
 msgid "Calculate selected directory space"
 msgstr "Beregn den valgte mappeplads"
 
@@ -804,6 +938,7 @@ msgstr "Beregn den valgte mappeplads"
 msgid "Calculate space"
 msgstr "Beregn plads"
 
+#: cmd:cm_CountDirContent:0
 msgid "Calculate space occupied by directories"
 msgstr "Beregn plads optaget af mapper"
 
@@ -811,6 +946,7 @@ msgstr "Beregn plads optaget af mapper"
 msgid "Calculate statistics"
 msgstr "Beregn statistik"
 
+#: src/atbcmder/core/stream_copy_worker.py:225
 msgid "Calculating files..."
 msgstr "Beregner filer..."
 
@@ -824,15 +960,17 @@ msgstr "Beregner..."
 msgid "Calculation cancelled"
 msgstr "Beregning annulleret"
 
-#: src/atbcmder/ui/main_window.py:203
-#: src/atbcmder/ui/main_window.py:5023
+#: src/atbcmder/ui/main_window.py:231
+#: src/atbcmder/ui/main_window.py:5147
+#: src/atbcmder/ui/upgrade_dialog.py:71
+#: src/atbcmder/ui/upgrade_dialog.py:181
 #: src/atbcmder/ui/archive_dlg.py:402
 #: src/atbcmder/ui/copy_dialog.py:122
 #: src/atbcmder/ui/copy_dialog.py:373
-#: src/atbcmder/ui/dialogs.py:100
-#: src/atbcmder/ui/dialogs.py:127
-#: src/atbcmder/ui/dialogs.py:254
-#: src/atbcmder/ui/dialogs.py:306
+#: src/atbcmder/ui/dialogs.py:99
+#: src/atbcmder/ui/dialogs.py:126
+#: src/atbcmder/ui/dialogs.py:253
+#: src/atbcmder/ui/dialogs.py:305
 #: src/atbcmder/ui/network_connection_dialog.py:104
 msgid "Cancel"
 msgstr "Annullér"
@@ -862,14 +1000,17 @@ msgid "Cancel Task"
 msgstr "Annuller opgave"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:16
+#: cmd:cm_CancelCopy:0
 msgid "CancelCopy"
 msgstr "AnnullerKopiér"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:17
+#: cmd:cm_CancelFileOperation:0
 msgid "CancelFileOperation"
 msgstr "CancelFileOperation"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:18
+#: cmd:cm_CancelFileSearch:0
 msgid "CancelFileSearch"
 msgstr "Annuller Filsøgning"
 
@@ -881,7 +1022,7 @@ msgstr "Annuller Filsøgning"
 msgid "Cancelled."
 msgstr "Annulleret."
 
-#: src/atbcmder/ui/dialogs.py:215
+#: src/atbcmder/ui/dialogs.py:214
 msgid "Cancelling... Please wait."
 msgstr "Annullerer... Vent venligst."
 
@@ -892,11 +1033,15 @@ msgstr "Kan ikke indlæse billede:\n%s"
 msgid "Cannot preview: %s"
 msgstr "Kan ikke forhåndsvise: %s"
 
+#: src/atbcmder/core/file_ops.py:322
 msgid "Cannot read directory '%s': %s"
 msgstr "Kan ikke læse mappen '%s': %s"
 
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Kan ikke teste arkiv:\n%s\n\n%s"
+
+msgid "Capture Snapshot (S)"
+msgstr ""
 
 #: src/atbcmder/ui/multi_rename.py:114
 #: src/atbcmder/ui/multi_rename.py:333
@@ -918,6 +1063,9 @@ msgstr "Store og små bogstaver"
 msgid "Case sensitive content search"
 msgstr "Søgning efter store og små bogstaver"
 
+msgid "Case sensitive search"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_fileview.py:112
 msgid "Case sensitive sorting"
 msgstr "Versalfølsom sortering"
@@ -926,7 +1074,7 @@ msgstr "Versalfølsom sortering"
 msgid "Center images"
 msgstr "Center billeder"
 
-#: src/atbcmder/ui/main_window.py:1127
+#: src/atbcmder/ui/main_window.py:1251
 msgid "Change &Attributes..."
 msgstr "&Ændre attributter..."
 
@@ -943,26 +1091,32 @@ msgid "Change Panel Root Directory"
 msgstr "Skift panelrodmappe"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:19
+#: cmd:cm_ChangeDir:0
 msgid "Change directory"
 msgstr "Skift bibliotek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:20
+#: cmd:cm_ChangeDirToHome:0
 msgid "Change to home directory"
 msgstr "Skift til hjemmemappe"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:21
+#: cmd:cm_ChangeDirToParent:0
 msgid "Change to parent"
 msgstr "Skift til forælder"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:22
+#: cmd:cm_ChangeDirToRoot:0
 msgid "Change to root"
 msgstr "Skift til root"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:23
+#: cmd:cm_ChangeFileAttr:0
 msgid "ChangeFileAttr"
 msgstr "ChangeFileAttr"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:24
+#: cmd:cm_ChangePanelRoot:0
 msgid "ChangePanelRoot"
 msgstr "Skift PanelRoot"
 
@@ -970,14 +1124,18 @@ msgstr "Skift PanelRoot"
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "Ændringer gælder med det samme. Skift tilbage når som helst her."
 
+msgid "Character encoding (Click to reopen or save with encoding)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1815
 msgid "Check for &Updates"
 msgstr "Tjek for &opdateringer"
 
-#: src/atbcmder/ui/main_window.py:1686
 #: src/atbcmder/ui/options/page_hotkeys.py:121
 msgid "Check for New Version"
 msgstr "Tjek for ny version"
 
+#: src/atbcmder/ui/upgrade_dialog.py:51
 #: src/atbcmder/ui/options/page_hotkeys.py:122
 msgid "Check for Updates"
 msgstr "Se efter opdateringer"
@@ -987,10 +1145,12 @@ msgid "Check for Updates Options"
 msgstr "Se efter opdateringsindstillinger"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:27
+#: cmd:cm_CheckForUpdate:0
 msgid "Check for updates"
 msgstr "Se efter opdateringer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:220
+#: cmd:cm_OptionsCheckForUpdate:0
 msgid "Check for updates dialog"
 msgstr "Tjek for opdateringer dialog"
 
@@ -1003,6 +1163,7 @@ msgstr "Tjek ledig plads"
 msgid "CheckForNewVersion"
 msgstr "Tjek efter ny version"
 
+#: src/atbcmder/ui/upgrade_dialog.py:58
 msgid "Checking for updates..."
 msgstr "Søger efter opdateringer..."
 
@@ -1059,6 +1220,7 @@ msgid "Clear Shortcuts"
 msgstr "Ryd genveje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:28
+#: cmd:cm_ClearAll:0
 msgid "Clear all marks"
 msgstr "Fjern alle mærker"
 
@@ -1075,10 +1237,11 @@ msgid "Client Parameters"
 msgstr "Klientparametre"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
+#: cmd:cm_ClientParameters:0
 msgid "ClientParameters"
 msgstr "Klientparametre"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:325
+#: src/atbcmder/ui/connection_manager_dialog.py:328
 #: src/atbcmder/ui/image_viewer.py:146
 #: src/atbcmder/ui/image_viewer.py:359
 #: src/atbcmder/ui/queue_viewer.py:81
@@ -1087,11 +1250,14 @@ msgstr "Klientparametre"
 msgid "Close"
 msgstr "&Luk"
 
-#: src/atbcmder/ui/main_window.py:1536
+#: src/atbcmder/ui/main_window.py:1660
 msgid "Close &All Tabs"
 msgstr "Luk &alle faneblade"
 
-#: src/atbcmder/ui/file_panel.py:1335
+msgid "Close (Esc)"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:1367
 #: src/atbcmder/ui/options/page_hotkeys.py:125
 msgid "Close All Tabs"
 msgstr "Luk alle faner"
@@ -1100,7 +1266,7 @@ msgstr "Luk alle faner"
 msgid "Close Current Tab"
 msgstr "Luk Aktuel fane"
 
-#: src/atbcmder/ui/main_window.py:1541
+#: src/atbcmder/ui/main_window.py:1665
 msgid "Close Duplicate Tabs"
 msgstr "Luk dublerede faneblade"
 
@@ -1108,7 +1274,10 @@ msgstr "Luk dublerede faneblade"
 msgid "Close Other Tabs"
 msgstr "Luk Andre faner"
 
-#: src/atbcmder/ui/file_panel.py:1330
+msgid "Close Search Bar (Esc)"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:1362
 msgid "Close Tab"
 msgstr "Luk fanen"
 
@@ -1117,6 +1286,7 @@ msgid "Close Window"
 msgstr "Luk vinduet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:30
+#: cmd:cm_CloseAllTabs:0
 msgid "Close all tabs"
 msgstr "Luk alle faner"
 
@@ -1125,10 +1295,15 @@ msgid "Close filter panel"
 msgstr "Luk filtervindue"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:31
+#: cmd:cm_CloseOtherTabs:0
 msgid "Close other tabs"
 msgstr "Luk andre faner"
 
+msgid "Close search bar (Esc)"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:32
+#: cmd:cm_CloseTab:0
 msgid "Close tab"
 msgstr "Luk fanen"
 
@@ -1137,14 +1312,20 @@ msgid "Close tab on double-click"
 msgstr "Luk fanen ved dobbeltklik"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:33
+#: cmd:cm_CloseWindow:0
 msgid "CloseWindow"
 msgstr "Luk vindue"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
+#: cmd:cm_CmdLineInPath:0
 msgid "CmdLineInPath"
 msgstr "CmdLineInPath"
 
+msgid "Color Theme"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:221
+#: cmd:cm_OptionsColors:0
 msgid "Colors configuration"
 msgstr "Farvekonfiguration"
 
@@ -1161,10 +1342,11 @@ msgid "Columns View Mode"
 msgstr "Kolonnevisningstilstand"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:35
+#: cmd:cm_ColumnsView:0
 msgid "Columns view"
 msgstr "Kolonnevisning"
 
-#: src/atbcmder/ui/main_window.py:1169
+#: src/atbcmder/ui/main_window.py:1293
 msgid "Com&bine Files..."
 msgstr "&Saml filer..."
 
@@ -1175,6 +1357,7 @@ msgid "Combine Files"
 msgstr "Kombiner filer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:36
+#: cmd:cm_Combine:0
 msgid "Combine split files"
 msgstr "Kombiner opdelte filer"
 
@@ -1187,6 +1370,7 @@ msgstr "Kombinerer filer..."
 msgid "Command"
 msgstr "Kommando"
 
+#: src/atbcmder/ui/options/page_toolbar.py:206
 msgid "Command Label"
 msgstr "Kommandomærke"
 
@@ -1194,6 +1378,7 @@ msgstr "Kommandomærke"
 msgid "Command Line in Current Path"
 msgstr "Kommandolinje i aktuel sti"
 
+#: src/atbcmder/ui/options/page_toolbar.py:206
 msgid "Command Name"
 msgstr "Kommandonavn"
 
@@ -1213,7 +1398,7 @@ msgstr "Kommandohistorikindgange:"
 msgid "Command:"
 msgstr "Kommando:"
 
-#: src/atbcmder/ui/main_window.py:1315
+#: src/atbcmder/ui/main_window.py:1439
 msgid "Commands"
 msgstr "Kommandoer"
 
@@ -1228,7 +1413,7 @@ msgstr "&Sammenlign"
 msgid "Compare Contents"
 msgstr "Sammenlign indhold"
 
-#: src/atbcmder/ui/main_window.py:1309
+#: src/atbcmder/ui/main_window.py:1433
 #: src/atbcmder/ui/options/page_hotkeys.py:133
 msgid "Compare Directories"
 msgstr "Sammenligner vinduerne"
@@ -1249,24 +1434,28 @@ msgstr "Sammenlign filer"
 msgid "Compare Files by Content"
 msgstr "Sammenlign filer efter indhold"
 
-#: src/atbcmder/ui/main_window.py:1142
+#: src/atbcmder/ui/main_window.py:1266
 msgid "Compare by &Contents"
 msgstr "Sammenlign &indhold..."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:277
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
+#: cmd:cm_CompareByContent:0
 msgid "Compare by content"
 msgstr "Sammenlign efter indhold"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
+#: cmd:cm_CompareDirectories:0
 msgid "Compare directories"
 msgstr "Sammenlign mapper"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:107
+#: cmd:cm_FileDiff:0
 msgid "Compare files"
 msgstr "Sammenlign filer"
 
+#: cmd:cm_CompareFiles:0
 msgid "Compare files by content"
 msgstr "Sammenlign filer efter indhold"
 
@@ -1280,6 +1469,7 @@ msgid "Compare — %s ↔ %s"
 msgstr "Sammenlign — %s ↔ %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:39
+#: cmd:cm_CompareFileEntries:0
 msgid "CompareFileEntries"
 msgstr "Sammenlign FileEntries"
 
@@ -1317,39 +1507,41 @@ msgid "Configuration"
 msgstr "Konfiguration"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:218
+#: cmd:cm_Options:0
 msgid "Configuration / options"
 msgstr "Konfiguration / muligheder"
 
-#: src/atbcmder/ui/main_window.py:4598
+#: src/atbcmder/ui/main_window.py:4742
 msgid "Configuration exported to {0}"
 msgstr "Konfiguration eksporteret til {0}"
 
-#: src/atbcmder/ui/main_window.py:4628
+#: src/atbcmder/ui/main_window.py:4772
 msgid "Configuration imported from {0}"
 msgstr "Konfiguration importeret fra {0}"
 
-#: src/atbcmder/ui/main_window.py:1625
+#: src/atbcmder/ui/main_window.py:1749
 msgid "Configuration of Archivers"
 msgstr "Indstilling af pakkeprogrammer"
 
-#: src/atbcmder/ui/main_window.py:1610
+#: src/atbcmder/ui/main_window.py:1734
 msgid "Configuration of Directory Hotlist"
 msgstr "Konfiguration af Favoritmapper"
 
-#: src/atbcmder/ui/main_window.py:1601
-#: src/atbcmder/ui/file_panel.py:1372
+#: src/atbcmder/ui/main_window.py:1725
+#: src/atbcmder/ui/file_panel.py:1404
 msgid "Configuration of Favorite Tabs"
 msgstr "Indstilling af Favoritfaneblad"
 
-#: src/atbcmder/ui/main_window.py:1615
+#: src/atbcmder/ui/main_window.py:1739
 msgid "Configuration of File &Associations"
 msgstr "Asso&ciér..."
 
-#: src/atbcmder/ui/main_window.py:1620
-#: src/atbcmder/ui/file_panel.py:1368
+#: src/atbcmder/ui/main_window.py:1744
+#: src/atbcmder/ui/file_panel.py:1400
 msgid "Configuration of folder tabs"
 msgstr "Indstilling af faneblade"
 
+#: src/atbcmder/ui/main_window.py:5143
 msgid "Configure AI Provider"
 msgstr "Konfigurer AI-udbyder"
 
@@ -1482,10 +1674,11 @@ msgstr "Konfigurer visningsindstillinger"
 msgid "Configure Viewer"
 msgstr "Konfigurer Viewer"
 
-#: src/atbcmder/ui/main_window.py:5015
+#: src/atbcmder/ui/main_window.py:5144
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "Konfigurer en AI-udbyder, før du bruger Semantic Filter."
 
+#: cmd:cm_ConfigDirHotList:0
 msgid "Configure directory hotlist"
 msgstr "Konfigurer mappe-hotliste"
 
@@ -1498,21 +1691,21 @@ msgstr "Konfigurer..."
 msgid "Confirm"
 msgstr "Bekræft"
 
-#: src/atbcmder/ui/main_window.py:3152
+#: src/atbcmder/ui/main_window.py:3280
 #: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
 msgstr "Bekræft sletning"
 
-#: src/atbcmder/ui/main_window.py:5583
+#: src/atbcmder/ui/main_window.py:5717
 msgid "Confirm Exit"
 msgstr "Bekræft Afslut"
 
-#: src/atbcmder/ui/dialogs.py:231
-#: src/atbcmder/ui/dialogs.py:298
+#: src/atbcmder/ui/dialogs.py:230
+#: src/atbcmder/ui/dialogs.py:297
 msgid "Confirm File Overwrite"
 msgstr "Bekræft filoverskrivning"
 
-#: src/atbcmder/ui/main_window.py:3179
+#: src/atbcmder/ui/main_window.py:3307
 msgid "Confirm Network Delete"
 msgstr "Bekræft netværkssletning"
 
@@ -1520,7 +1713,7 @@ msgstr "Bekræft netværkssletning"
 msgid "Confirm Synchronization"
 msgstr "Bekræft synkronisering"
 
-#: src/atbcmder/ui/main_window.py:3425
+#: src/atbcmder/ui/main_window.py:3556
 msgid "Confirm Wipe"
 msgstr "Bekræft sletning"
 
@@ -1555,6 +1748,7 @@ msgid "Connect"
 msgstr "Forbind"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:102
+#: cmd:cm_FTPConnect:0
 msgid "Connect to FTP"
 msgstr "Opret forbindelse til FTP"
 
@@ -1564,6 +1758,7 @@ msgstr "Opret forbindelse til FTP-server"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:218
 #: src/atbcmder/core/commands/dummy_i18n.py:124
+#: cmd:cm_GDriveConnect:0
 msgid "Connect to Google Drive"
 msgstr "Opret forbindelse til Google Drev"
 
@@ -1584,19 +1779,22 @@ msgid "Connect to Samba Share"
 msgstr "Opret forbindelse til Samba Share"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:284
+#: cmd:cm_SambaConnect:0
 msgid "Connect to Samba share"
 msgstr "Opret forbindelse til Samba-deling"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:498
 #: src/atbcmder/core/commands/dummy_i18n.py:409
+#: cmd:cm_WebDAVConnect:0
 msgid "Connect to WebDAV"
 msgstr "Opret forbindelse til WebDAV"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:282
+#: cmd:cm_SFTPConnect:0
 msgid "Connect via SFTP"
 msgstr "Tilslut via SFTP"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:475
+#: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
 msgid "Connection '%s' saved."
 msgstr "Forbindelsen '%s' er gemt."
@@ -1636,16 +1834,16 @@ msgstr "Konverter sag:"
 msgid "Copied"
 msgstr "Kopieret"
 
-#: src/atbcmder/ui/main_window.py:1087
-#: src/atbcmder/ui/main_window.py:1869
-#: src/atbcmder/ui/main_window.py:2914
-#: src/atbcmder/ui/main_window.py:3115
+#: src/atbcmder/ui/main_window.py:1211
+#: src/atbcmder/ui/main_window.py:1998
+#: src/atbcmder/ui/main_window.py:3043
+#: src/atbcmder/ui/main_window.py:3243
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:358
 msgid "Copy"
 msgstr "Kopier"
 
-#: src/atbcmder/ui/main_window.py:1891
+#: src/atbcmder/ui/main_window.py:2020
 msgid "Copy (to clipboard)"
 msgstr "Kopiér (til udklipsholder)"
 
@@ -1661,7 +1859,7 @@ msgstr "Kopier filoplysninger"
 msgid "Copy File Name to Clipboard"
 msgstr "Kopier filnavnet til udklipsholderen"
 
-#: src/atbcmder/ui/main_window.py:1272
+#: src/atbcmder/ui/main_window.py:1396
 msgid "Copy Filenames to Clipboard"
 msgstr "Kopier filnavne til udklipsholder"
 
@@ -1681,7 +1879,7 @@ msgstr "Kopier fulde navne til udklipsholder"
 msgid "Copy Full Path"
 msgstr "Kopier den fulde sti"
 
-#: src/atbcmder/ui/main_window.py:1277
+#: src/atbcmder/ui/main_window.py:1401
 msgid "Copy Full Paths to Clipboard"
 msgstr "Kopier fulde stier til udklipsholder"
 
@@ -1697,8 +1895,8 @@ msgstr "Kopier navne"
 msgid "Copy Names to Clipboard"
 msgstr "Kopier navne til udklipsholder"
 
-#: src/atbcmder/ui/main_window.py:3603
-#: src/atbcmder/ui/main_window.py:3618
+#: src/atbcmder/ui/main_window.py:3741
+#: src/atbcmder/ui/main_window.py:3756
 msgid "Copy Progress"
 msgstr "Kopier fremskridt"
 
@@ -1742,7 +1940,7 @@ msgstr "Kopier ved hjælp af panel 2"
 msgid "Copy Without Confirmation"
 msgstr "Kopier uden bekræftelse"
 
-#: src/atbcmder/ui/main_window.py:1282
+#: src/atbcmder/ui/main_window.py:1406
 msgid "Copy all shown &columns"
 msgstr "Kopier alle viste &kolonner"
 
@@ -1765,26 +1963,32 @@ msgid "Copy file(s)"
 msgstr "Kopier fil(er)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
+#: cmd:cm_CopyFileNameToClip:0
 msgid "Copy filename to clipboard"
 msgstr "Kopier filnavnet til udklipsholderen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:47
+#: cmd:cm_CopyFullFilePathToClip:0
 msgid "Copy full file path to clipboard"
 msgstr "Kopier den fulde filsti til udklipsholderen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:48
+#: cmd:cm_CopyFullNamesToClip:0
 msgid "Copy full names to clipboard"
 msgstr "Kopier fulde navne til udklipsholder"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:49
+#: cmd:cm_CopyFullPath:0
 msgid "Copy full path to clipboard"
 msgstr "Kopier hele stien til udklipsholderen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:168
+#: cmd:cm_MarkCopyNames:0
 msgid "Copy marked names"
 msgstr "Kopier markerede navne"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:51
+#: cmd:cm_CopyNamesToClip:0
 msgid "Copy names to clipboard"
 msgstr "Kopier navne til udklipsholder"
 
@@ -1804,10 +2008,12 @@ msgid "Copy selected %s?"
 msgstr "Vil du kopiere valgte %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
+#: cmd:cm_Copy:0
 msgid "Copy selected files"
 msgstr "Kopier valgte filer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:55
+#: cmd:cm_CopyTabToOtherPanel:0
 msgid "Copy tab to other panel"
 msgstr "Kopier fanen til andet panel"
 
@@ -1819,13 +2025,16 @@ msgstr "Kopiér til venstre"
 msgid "Copy to Right"
 msgstr "Kopiér til højre"
 
+#: cmd:cm_CopyToClipboard:0
 msgid "Copy to clipboard"
 msgstr "Kopiér til udklipsholder"
 
+#: cmd:cm_CopySamePanel:0
 msgid "Copy to same panel"
 msgstr "Kopier til samme panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:52
+#: cmd:cm_CopyNoConfirm:0
 msgid "Copy without confirmation"
 msgstr "Kopiér uden bekræftelse"
 
@@ -1838,30 +2047,37 @@ msgid "Copy/Move/Create link/symlink"
 msgstr "Kopier/Flyt/Opret link/symlink"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:42
+#: cmd:cm_CopyByPanel_1:0
 msgid "CopyByPanel 1"
 msgstr "CopyByPanel 1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:43
+#: cmd:cm_CopyByPanel_2:0
 msgid "CopyByPanel 2"
 msgstr "CopyByPanel 2"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:44
+#: cmd:cm_CopyDetails:0
 msgid "CopyDetails"
 msgstr "CopyDetails"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:45
+#: cmd:cm_CopyDialog:0
 msgid "CopyDialog"
 msgstr "Kopidialog"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:50
+#: cmd:cm_CopyNames:0
 msgid "CopyNames"
 msgstr "Kopinavne"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:53
+#: cmd:cm_CopyProgressCancel:0
 msgid "CopyProgressCancel"
 msgstr "CopyProgressCancel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:54
+#: cmd:cm_CopyRightPanel:0
 msgid "CopyRightPanel"
 msgstr "CopyRightPanel"
 
@@ -1874,17 +2090,20 @@ msgstr "CopyToClipboard"
 msgid "Correct links"
 msgstr "Korrekte links"
 
-#: src/atbcmder/ui/main_window.py:2096
-#: src/atbcmder/ui/main_window.py:2152
+#: src/atbcmder/ui/main_window.py:2225
+#: src/atbcmder/ui/main_window.py:2281
 msgid "Could not connect to network share."
 msgstr "Kunne ikke oprette forbindelse til netværksdeling."
 
-#: src/atbcmder/ui/main_window.py:3373
+msgid "Could not create file: %s"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:3504
 msgid "Could not create link for %s:\n%s"
 msgstr "Kunne ikke oprette link til %s:\n%s"
 
-#: src/atbcmder/core/fs_model.py:500
-#: src/atbcmder/core/fs_model.py:504
+#: src/atbcmder/core/fs_model.py:539
+#: src/atbcmder/core/fs_model.py:543
 msgid "Could not load directory: %s"
 msgstr "Kunne ikke indlæse mappen: %s"
 
@@ -1897,13 +2116,15 @@ msgstr "Kunne ikke indlæse filen:\n%s"
 msgid "Could not load image file."
 msgstr "Billedfilen kunne ikke indlæses."
 
+msgid "Could not read file:\n%s"
+msgstr ""
+
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
 msgstr "Kunne ikke læse egenskaber:\n%s"
 
-#: src/atbcmder/ui/editor.py:95
-msgid "Could not save file:\n%s"
-msgstr "Kunne ikke gemme filen:\n%s"
+msgid "Could not save file '%(path)s':\n%(error)s"
+msgstr ""
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
@@ -1918,12 +2139,12 @@ msgstr "Tæl mappeindhold"
 msgid "Counter Settings"
 msgstr "Tællerindstillinger"
 
-#: src/atbcmder/ui/main_window.py:1121
+#: src/atbcmder/ui/main_window.py:1245
 msgid "Create &Hard Link..."
 msgstr "Dan &hårdt link..."
 
-#: src/atbcmder/ui/main_window.py:1097
-#: src/atbcmder/ui/main_window.py:3245
+#: src/atbcmder/ui/main_window.py:1221
+#: src/atbcmder/ui/main_window.py:3373
 #: src/atbcmder/ui/options/page_hotkeys.py:279
 msgid "Create Directory"
 msgstr "Opret bibliotek"
@@ -1936,7 +2157,7 @@ msgstr "Opret fillink"
 msgid "Create Hard Link"
 msgstr "Opret hårdt link"
 
-#: src/atbcmder/ui/main_window.py:1116
+#: src/atbcmder/ui/main_window.py:1240
 msgid "Create Symbolic &Link..."
 msgstr "Dan symbolsk &link..."
 
@@ -1952,6 +2173,7 @@ msgstr "Opret en logfil:"
 msgid "Create and Edit New File"
 msgstr "Opret og rediger ny fil"
 
+#: cmd:cm_EditNew:0
 msgid "Create and edit new file"
 msgstr "Opret og rediger ny fil"
 
@@ -1961,18 +2183,22 @@ msgid "Create archive file:"
 msgstr "Opret arkivfil:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:188
+#: cmd:cm_MkDir:0
 msgid "Create directory"
 msgstr "Opret mappe"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:109
+#: cmd:cm_FileLink:0
 msgid "Create file link"
 msgstr "Opret fillink"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:140
+#: cmd:cm_HardLink:0
 msgid "Create hard link"
 msgstr "Opret hårdt link"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:371
+#: cmd:cm_SymLink:0
 msgid "Create symbolic link"
 msgstr "Opret symbolsk link"
 
@@ -1984,12 +2210,27 @@ msgstr "Opret/slet mapper"
 msgid "Created"
 msgstr "Oprettet"
 
+msgid "Created:"
+msgstr ""
+
+msgid "Creator:"
+msgstr ""
+
+msgid "Cu&t"
+msgstr ""
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Current directory"
 msgstr "Nuværende bibliotek"
 
+#: src/atbcmder/ui/upgrade_dialog.py:112
+#: src/atbcmder/ui/upgrade_dialog.py:120
+#: src/atbcmder/ui/upgrade_dialog.py:126
 msgid "Current version:"
 msgstr "Nuværende version:"
+
+msgid "Cursor line and column position"
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:197
 #: src/atbcmder/ui/split_link_dlg.py:357
@@ -2002,10 +2243,11 @@ msgid "Custom Size:"
 msgstr "Brugerdefineret størrelse:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:222
+#: cmd:cm_OptionsColumns:0
 msgid "Custom columns configuration"
 msgstr "Tilpasset kolonnekonfiguration"
 
-#: src/atbcmder/ui/main_window.py:1886
+#: src/atbcmder/ui/main_window.py:2015
 msgid "Cut"
 msgstr "Klip"
 
@@ -2017,6 +2259,7 @@ msgstr "Klip valgt til udklipsholder"
 msgid "Cut Selection"
 msgstr "Klip udvælgelse"
 
+#: cmd:cm_CutToClipboard:0
 msgid "Cut to clipboard"
 msgstr "Klip til udklipsholder"
 
@@ -2033,10 +2276,12 @@ msgid "DSX Plugin Options"
 msgstr "DSX-plugin-indstillinger"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:76
+#: cmd:cm_DsxConfig:0
 msgid "DSX plugin config"
 msgstr "Konfiguration af DSX-plugin"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:77
+#: cmd:cm_DsxOptions:0
 msgid "DSX plugin options"
 msgstr "DSX plugin muligheder"
 
@@ -2044,12 +2289,13 @@ msgstr "DSX plugin muligheder"
 msgid "Dark"
 msgstr "Mørk"
 
-#: src/atbcmder/ui/main_window.py:1937
-#: src/atbcmder/core/vfs_table_model.py:229
+#: src/atbcmder/ui/main_window.py:2066
+#: src/atbcmder/core/vfs_table_model.py:234
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
 msgstr "Dato"
 
+#: src/atbcmder/core/tree_model.py:137
 msgid "Date Modified"
 msgstr "Ændret dato"
 
@@ -2058,6 +2304,7 @@ msgid "Date/Time Format"
 msgstr "Dato/tidsformat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:58
+#: cmd:cm_Debug:0
 msgid "Debug"
 msgstr "Debug"
 
@@ -2065,6 +2312,7 @@ msgstr "Debug"
 msgid "Debug Mode"
 msgstr "Fejlretningstilstand"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "Formindsk skriftstørrelse"
 
@@ -2081,6 +2329,9 @@ msgstr "Standard arkivformat"
 msgid "Default Font Size:"
 msgstr "Standard skriftstørrelse:"
 
+msgid "Default Theme"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_packer.py:109
 msgid "Default compression level:"
 msgstr "Standard komprimeringsniveau:"
@@ -2089,15 +2340,15 @@ msgstr "Standard komprimeringsniveau:"
 msgid "Default format:"
 msgstr "Standardformat:"
 
-#: src/atbcmder/ui/main_window.py:202
-#: src/atbcmder/ui/main_window.py:1102
-#: src/atbcmder/ui/main_window.py:1879
+#: src/atbcmder/ui/main_window.py:230
+#: src/atbcmder/ui/main_window.py:1226
+#: src/atbcmder/ui/main_window.py:2008
 #: src/atbcmder/ui/network_sidebar.py:73
 #: src/atbcmder/ui/options/page_log.py:163
 msgid "Delete"
 msgstr "Slet"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:434
+#: src/atbcmder/ui/connection_manager_dialog.py:437
 msgid "Delete Connection"
 msgstr "Slet forbindelse"
 
@@ -2109,11 +2360,11 @@ msgstr "Slet filer"
 msgid "Delete Full Files List"
 msgstr "Slet fuld filliste"
 
-#: src/atbcmder/ui/main_window.py:3184
+#: src/atbcmder/ui/main_window.py:3312
 msgid "Delete Network Files"
 msgstr "Slet netværksfiler"
 
-#: src/atbcmder/ui/main_window.py:3162
+#: src/atbcmder/ui/main_window.py:3290
 msgid "Delete Progress"
 msgstr "Slet fremskridt"
 
@@ -2121,7 +2372,7 @@ msgstr "Slet fremskridt"
 msgid "Delete Selected Files List"
 msgstr "Slet liste over udvalgte filer"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:435
+#: src/atbcmder/ui/connection_manager_dialog.py:438
 msgid "Delete connection '%s'?"
 msgstr "Slet forbindelse '%s'?"
 
@@ -2129,11 +2380,12 @@ msgstr "Slet forbindelse '%s'?"
 msgid "Delete from Right"
 msgstr "Slet fra højre"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:287
+#: src/atbcmder/ui/connection_manager_dialog.py:289
 msgid "Delete selected connection"
 msgstr "Slet den valgte forbindelse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:59
+#: cmd:cm_Delete:0
 msgid "Delete selected files"
 msgstr "Slet valgte filer"
 
@@ -2143,10 +2395,12 @@ msgid "Delete..."
 msgstr "Slet..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:60
+#: cmd:cm_DeleteFullFilesList:0
 msgid "DeleteFullFilesList"
 msgstr "DeleteFullFilesList"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:61
+#: cmd:cm_DeleteSelectedFilesList:0
 msgid "DeleteSelectedFilesList"
 msgstr "DeleteSelectedFilesList"
 
@@ -2154,17 +2408,17 @@ msgstr "DeleteSelectedFilesList"
 msgid "Deleted %d item(s)"
 msgstr "Slettede %d element(er)"
 
-#: src/atbcmder/ui/main_window.py:4973
+#: src/atbcmder/ui/main_window.py:5117
 msgid "Describe files to find..."
 msgstr "Beskriv filer for at finde..."
 
-#: src/atbcmder/ui/main_window.py:4390
+#: src/atbcmder/ui/main_window.py:4534
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:593
 msgid "Description"
 msgstr "Beskrivelse"
 
-#: src/atbcmder/ui/main_window.py:1207
+#: src/atbcmder/ui/main_window.py:1331
 msgid "Deselect All"
 msgstr "Fravælg Alle"
 
@@ -2184,11 +2438,11 @@ msgstr "Fravælg Alle med aktuelt navn"
 msgid "Deselect Everything"
 msgstr "Fravælg Alt"
 
-#: src/atbcmder/ui/main_window.py:4832
+#: src/atbcmder/ui/main_window.py:4976
 msgid "Deselect Group"
 msgstr "Fravælg Gruppe"
 
-#: src/atbcmder/ui/main_window.py:1224
+#: src/atbcmder/ui/main_window.py:1348
 msgid "Deselect Group (Wildcard)..."
 msgstr "Fravælg gruppe (jokertegn)..."
 
@@ -2197,7 +2451,7 @@ msgstr "Fravælg gruppe (jokertegn)..."
 msgid "Deselect Group by Pattern"
 msgstr "Fravælg Grupper efter mønster"
 
-#: src/atbcmder/ui/main_window.py:1236
+#: src/atbcmder/ui/main_window.py:1360
 msgid "Deselect Matching Extension"
 msgstr "Fravælg Matchende udvidelse"
 
@@ -2206,10 +2460,11 @@ msgstr "Fravælg Matchende udvidelse"
 msgid "Deselect all"
 msgstr "Fravælg alle"
 
+#: cmd:cm_MarkUnmarkAll:0
 msgid "Deselect all items in current panel"
 msgstr "Fravælg alle elementer i det aktuelle panel"
 
-#: src/atbcmder/ui/main_window.py:5357
+#: src/atbcmder/ui/main_window.py:5483
 msgid "Deselected"
 msgstr "Fravalgt"
 
@@ -2250,7 +2505,7 @@ msgstr "Mapper"
 msgid "Directory"
 msgstr "Mappe"
 
-#: src/atbcmder/ui/main_window.py:1322
+#: src/atbcmder/ui/main_window.py:1446
 msgid "Directory &Hotlist"
 msgstr "Favorit&mapper"
 
@@ -2263,39 +2518,50 @@ msgstr "Favoritmappe"
 msgid "Directory Hotlist (reorder by drag & drop)"
 msgstr "Directory Hotlist (genarranger ved at trække og slippe)"
 
+msgid "Directory Playlist"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:223
+#: cmd:cm_OptionsDirectoryHotlist:0
 msgid "Directory hotlist configuration"
 msgstr "Konfiguration af katalog-hotliste"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
+#: cmd:cm_DirectoryHotlist:0
 msgid "DirectoryHotlist"
 msgstr "DirectoryHotlist"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:66
+#: cmd:cm_DirectoryHotlistAdd:0
 msgid "DirectoryHotlistAdd"
 msgstr "DirectoryHotlistAdd"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:67
+#: cmd:cm_DirectoryHotlistConfigure:0
 msgid "DirectoryHotlistConfigure"
 msgstr "DirectoryHotlistConfigure"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:68
+#: cmd:cm_DirectoryHotlistExpandAll:0
 msgid "DirectoryHotlistExpandAll"
 msgstr "DirectoryHotlistExpandAll"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:69
+#: cmd:cm_DirectoryHotlistInsert:0
 msgid "DirectoryHotlistInsert"
 msgstr "DirectoryHotlistInsert"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:70
+#: cmd:cm_DirectoryHotlistRefresh:0
 msgid "DirectoryHotlistRefresh"
 msgstr "DirectoryHotlistRefresh"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:71
+#: cmd:cm_DirectoryHotlistSortBy:0
 msgid "DirectoryHotlistSortBy"
 msgstr "DirectoryHotlistSortBy"
 
-#: src/atbcmder/core/fs_model.py:483
+#: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
 msgstr "DirectoryLoader: ingen driver registreret til skemaet '%s'"
 
@@ -2303,27 +2569,35 @@ msgstr "DirectoryLoader: ingen driver registreret til skemaet '%s'"
 msgid "Disable auto-refresh"
 msgstr "Deaktiver automatisk opdatering"
 
+msgid "Discard unsaved changes and reload file from disk?"
+msgstr ""
+
 #: src/atbcmder/ui/network_sidebar.py:71
 msgid "Disconnect"
 msgstr "Afbryd forbindelsen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:103
+#: cmd:cm_FTPDisconnect:0
 msgid "Disconnect FTP"
 msgstr "Afbryd FTP"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:125
+#: cmd:cm_GDriveDisconnect:0
 msgid "Disconnect Google Drive"
 msgstr "Afbryd Google Drev"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:283
+#: cmd:cm_SFTPDisconnect:0
 msgid "Disconnect SFTP"
 msgstr "Afbryd SFTP"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:285
+#: cmd:cm_SambaDisconnect:0
 msgid "Disconnect Samba"
 msgstr "Afbryd Samba"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:410
+#: cmd:cm_WebDAVDisconnect:0
 msgid "Disconnect WebDAV"
 msgstr "Afbryd WebDAV"
 
@@ -2360,6 +2634,7 @@ msgid "Disk Operation"
 msgstr "Diskdrift"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:72
+#: cmd:cm_DiskBenchmark:0
 msgid "Disk benchmark"
 msgstr "Disk benchmark"
 
@@ -2368,6 +2643,7 @@ msgid "Disk images"
 msgstr "Diskbilleder"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
+#: cmd:cm_DiskOperation:0
 msgid "DiskOperation"
 msgstr "Diskdrift"
 
@@ -2375,13 +2651,19 @@ msgstr "Diskdrift"
 msgid "Do Any Cm Command"
 msgstr "Udfør enhver Cm-kommando"
 
-#: src/atbcmder/ui/main_window.py:198
+#: src/atbcmder/ui/main_window.py:226
 msgid "Do the same for all remaining items"
 msgstr "Gør det samme for alle resterende elementer"
 
-#: src/atbcmder/ui/main_window.py:4298
+#: src/atbcmder/ui/main_window.py:4442
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Vil du virkelig slette logfilen (%s)?"
+
+msgid "Document Properties"
+msgstr ""
+
+msgid "Document Properties (Ctrl+I)"
+msgstr ""
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
@@ -2395,11 +2677,13 @@ msgstr "Færdig"
 msgid "Double-click action:"
 msgstr "Dobbeltklik handling:"
 
+#: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
 msgstr "Download fuldført"
 
-#: src/atbcmder/ui/main_window.py:2124
-#: src/atbcmder/ui/main_window.py:2130
+#: src/atbcmder/ui/main_window.py:2253
+#: src/atbcmder/ui/main_window.py:2259
+#: src/atbcmder/ui/upgrade_dialog.py:277
 msgid "Download Error"
 msgstr "Download fejl"
 
@@ -2407,16 +2691,20 @@ msgstr "Download fejl"
 msgid "Download Files"
 msgstr "Download filer"
 
+#: src/atbcmder/ui/upgrade_dialog.py:66
 msgid "Download and Install"
 msgstr "Download og installer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:74
+#: cmd:cm_DownloadFiles:0
 msgid "DownloadFiles"
 msgstr "Download filer"
 
+#: src/atbcmder/ui/upgrade_dialog.py:157
 msgid "Downloading Update"
 msgstr "Downloader opdatering"
 
+#: src/atbcmder/ui/upgrade_dialog.py:165
 msgid "Downloading:"
 msgstr "Downloader:"
 
@@ -2434,44 +2722,41 @@ msgstr "Dobbelt visning"
 msgid "Duplicate Current Tab"
 msgstr "Dupliker aktuel fane"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:281
+#: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Dupliker valgt forbindelse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
+#: cmd:cm_Duplicatetab:0
 msgid "Duplicatetab"
 msgstr "Duplicatetab"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:127
 msgid "EPUB file not found: {path}"
 msgstr "EPUB-fil blev ikke fundet: {sti}"
 
-#: src/atbcmder/ui/dialogs.py:175
+#: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
 msgstr "ETA: %s"
 
-#: src/atbcmder/ui/dialogs.py:177
+#: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
 msgstr "ETA: --"
 
-#: src/atbcmder/ui/dialogs.py:89
-#: src/atbcmder/ui/dialogs.py:122
+#: src/atbcmder/ui/dialogs.py:88
+#: src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
 msgstr "ETA: N/A"
 
-#: src/atbcmder/ui/main_window.py:1082
+msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1206
 msgid "Edit"
 msgstr "Rediger"
 
-#: src/atbcmder/ui/editor.py:24
-#: src/atbcmder/ui/editor.py:93
-#: src/atbcmder/ui/editor.py:145
-msgid "Edit - %s"
-msgstr "Rediger - %s"
-
-#: src/atbcmder/ui/editor.py:103
-#: src/atbcmder/ui/editor.py:143
-msgid "Edit - %s*"
-msgstr "Rediger - %s*"
+msgid "Edit - %s%s"
+msgstr ""
 
 msgid "Edit Comment"
 msgstr "Rediger kommentar"
@@ -2509,10 +2794,12 @@ msgid "Edit as Plain Text"
 msgstr "Rediger som almindelig tekst"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:79
+#: cmd:cm_Edit:0
 msgid "Edit file"
 msgstr "Rediger fil"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:86
+#: cmd:cm_EditScript:0
 msgid "Edit script"
 msgstr "Rediger script"
 
@@ -2522,10 +2809,12 @@ msgid "Edit..."
 msgstr "Rediger..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:80
+#: cmd:cm_EditCopy:0
 msgid "EditCopy"
 msgstr "EditCopy"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:81
+#: cmd:cm_EditCut:0
 msgid "EditCut"
 msgstr "EditCut"
 
@@ -2534,18 +2823,22 @@ msgid "EditNew"
 msgstr "RedigerNy"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:83
+#: cmd:cm_EditPaste:0
 msgid "EditPaste"
 msgstr "Rediger Indsæt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:84
+#: cmd:cm_EditPlainText:0
 msgid "EditPlainText"
 msgstr "EditPlainText"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:85
+#: cmd:cm_EditRedo:0
 msgid "EditRedo"
 msgstr "Rediger Gentag"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:87
+#: cmd:cm_EditUndo:0
 msgid "EditUndo"
 msgstr "Rediger Fortryd"
 
@@ -2555,10 +2848,12 @@ msgid "Editor"
 msgstr "Editor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:226
+#: cmd:cm_OptionsEditor:0
 msgid "Editor configuration"
 msgstr "Editor konfiguration"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:88
+#: cmd:cm_Eject:0
 msgid "Eject"
 msgstr "Skub ud"
 
@@ -2571,6 +2866,7 @@ msgid "Eject Media"
 msgstr "Skub medie ud"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:89
+#: cmd:cm_EjectDisk:0
 msgid "EjectDisk"
 msgstr "Skub disk ud"
 
@@ -2603,20 +2899,26 @@ msgid "Enable size-based log rotation"
 msgstr "Aktiver størrelsesbaseret logrotation"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:90
+#: cmd:cm_EnableMaximizeWindow:0
 msgid "EnableMaximizeWindow"
 msgstr "AktiverMaximizeWindow"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:91
+#: cmd:cm_EnableMinimizeWindow:0
 msgid "EnableMinimizeWindow"
 msgstr "AktiverMinimizeWindow"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:92
+#: cmd:cm_EnableRestoreWindow:0
 msgid "EnableRestoreWindow"
 msgstr "EnableRestoreWindow"
 
 #: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Enabled"
 msgstr "Aktiveret"
+
+msgid "Encoding Error"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_packer.py:110
 msgid "Encrypt archive header"
@@ -2626,37 +2928,43 @@ msgstr "Krypter arkivhoved"
 msgid "Ending (last character before a typed dot . must match)"
 msgstr "Slutning (sidste tegn før en indtastet prik skal matche)"
 
-#: src/atbcmder/ui/main_window.py:2728
+#: src/atbcmder/ui/main_window.py:2857
 msgid "Enter Spotlight query:"
 msgstr "Indtast Spotlight-forespørgsel:"
 
-#: src/atbcmder/ui/main_window.py:3627
+#: src/atbcmder/ui/main_window.py:3765
 msgid "Enter filename:"
 msgstr "Indtast filnavn:"
 
-#: src/atbcmder/ui/main_window.py:3245
+#: src/atbcmder/ui/main_window.py:3373
 msgid "Enter folder name:"
 msgstr "Indtast mappenavn:"
+
+msgid "Enter line number (1-%d):"
+msgstr ""
 
 msgid "Enter name for tab set:"
 msgstr "Indtast navn på fanesæt:"
 
-#: src/atbcmder/ui/main_window.py:2767
+#: src/atbcmder/ui/main_window.py:2896
 msgid "Enter name of new file:"
 msgstr "Indtast navn på ny fil:"
 
-#: src/atbcmder/ui/main_window.py:2525
+#: src/atbcmder/ui/main_window.py:2654
 msgid "Enter new tab name:"
 msgstr "Indtast nyt fanenavn:"
 
-#: src/atbcmder/ui/main_window.py:378
-#: src/atbcmder/ui/main_window.py:5089
-#: src/atbcmder/ui/main_window.py:5303
+msgid "Enter password..."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:438
+#: src/atbcmder/ui/main_window.py:5213
+#: src/atbcmder/ui/main_window.py:5429
 msgid "Enter shell command here..."
 msgstr "Indtast shell-kommando her..."
 
-#: src/atbcmder/ui/main_window.py:4827
-#: src/atbcmder/ui/main_window.py:4832
+#: src/atbcmder/ui/main_window.py:4971
+#: src/atbcmder/ui/main_window.py:4976
 msgid "Enter wildcard pattern (e.g. *.txt):"
 msgstr "Indtast jokertegnsmønster (f.eks. *.txt):"
 
@@ -2664,20 +2972,21 @@ msgstr "Indtast jokertegnsmønster (f.eks. *.txt):"
 msgid "Equal"
 msgstr "Lige"
 
-#: src/atbcmder/ui/main_window.py:1771
-#: src/atbcmder/ui/main_window.py:2091
-#: src/atbcmder/ui/main_window.py:2096
-#: src/atbcmder/ui/main_window.py:2147
-#: src/atbcmder/ui/main_window.py:2152
-#: src/atbcmder/ui/main_window.py:3254
-#: src/atbcmder/ui/main_window.py:3283
+#: src/atbcmder/ui/main_window.py:1900
+#: src/atbcmder/ui/main_window.py:2220
+#: src/atbcmder/ui/main_window.py:2225
+#: src/atbcmder/ui/main_window.py:2276
+#: src/atbcmder/ui/main_window.py:2281
+#: src/atbcmder/ui/main_window.py:3382
+#: src/atbcmder/ui/main_window.py:3413
 #: src/atbcmder/ui/viewer.py:100
 #: src/atbcmder/ui/editor.py:82
 #: src/atbcmder/ui/editor.py:95
 #: src/atbcmder/ui/properties_dlg.py:50
 #: src/atbcmder/ui/network_connection_dialog.py:151
-#: src/atbcmder/core/fs_model.py:1000
+#: src/atbcmder/core/fs_model.py:1057
 #: src/atbcmder/ui/options/page_favorite_tabs.py:110
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:473
 msgid "Error"
 msgstr "Fejl"
 
@@ -2685,7 +2994,7 @@ msgstr "Fejl"
 msgid "Error Applying Permissions"
 msgstr "Fejl ved anvendelse af tilladelser"
 
-#: src/atbcmder/ui/main_window.py:3373
+#: src/atbcmder/ui/main_window.py:3504
 msgid "Error Creating %s"
 msgstr "Fejl under oprettelse af %s"
 
@@ -2693,7 +3002,7 @@ msgstr "Fejl under oprettelse af %s"
 msgid "Error Reading File"
 msgstr "Fejl ved læsning af fil"
 
-#: src/atbcmder/ui/main_window.py:5487
+#: src/atbcmder/ui/main_window.py:5621
 msgid "Error Running Command"
 msgstr "Fejl ved kørsel af kommando"
 
@@ -2701,13 +3010,15 @@ msgstr "Fejl ved kørsel af kommando"
 msgid "Error Saving File"
 msgstr "Fejl under lagring af fil"
 
+#: src/atbcmder/ui/upgrade_dialog.py:132
 msgid "Error checking for updates:"
 msgstr "Fejl ved søgning efter opdateringer:"
 
+#: src/atbcmder/core/stream_copy_worker.py:355
 msgid "Error copying file: "
 msgstr "Fejl ved kopiering af fil:"
 
-#: src/atbcmder/ui/file_panel.py:1596
+#: src/atbcmder/ui/file_panel.py:1628
 msgid "Error loading directory: %s"
 msgstr "Fejl ved indlæsning af mappe: %s"
 
@@ -2715,7 +3026,7 @@ msgstr "Fejl ved indlæsning af mappe: %s"
 msgid "Error reading file: %s"
 msgstr "Fejl ved læsning af fil: %s"
 
-#: src/atbcmder/ui/file_panel.py:1468
+#: src/atbcmder/ui/file_panel.py:1500
 msgid "Error: %s"
 msgstr "Fejl: %s"
 
@@ -2728,6 +3039,7 @@ msgid "Exchange Panels"
 msgstr "Udskiftningspaneler"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:93
+#: cmd:cm_Exchange:0
 msgid "Exchange left/right panels"
 msgstr "Udskift venstre/højre paneler"
 
@@ -2765,20 +3077,22 @@ msgid "Execute Shell Command"
 msgstr "Udfør Shell-kommando"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:95
+#: cmd:cm_ExecuteShellCommand:0
 msgid "Execute shell command"
 msgstr "Udfør shell-kommando"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:94
+#: cmd:cm_ExecuteDOSCommand:0
 msgid "ExecuteDOSCommand"
 msgstr "UdførDOSCommand"
 
-#: src/atbcmder/ui/main_window.py:5210
+#: src/atbcmder/ui/main_window.py:5336
 msgid "Executed"
 msgstr "Udført"
 
-#: src/atbcmder/ui/main_window.py:563
-#: src/atbcmder/ui/main_window.py:878
-#: src/atbcmder/ui/main_window.py:1194
+#: src/atbcmder/ui/main_window.py:686
+#: src/atbcmder/ui/main_window.py:1002
+#: src/atbcmder/ui/main_window.py:1318
 msgid "Exit"
 msgstr "Afslut"
 
@@ -2795,10 +3109,12 @@ msgid "Exit Viewer"
 msgstr "Afslut Viewer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:96
+#: cmd:cm_Exit:0
 msgid "Exit application"
 msgstr "Afslut applikation"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:97
+#: cmd:cm_ExitGracefully:0
 msgid "ExitGracefully"
 msgstr "Forlad yndefuldt"
 
@@ -2815,25 +3131,27 @@ msgid "Expand Tag"
 msgstr "Udvid tag"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:98
+#: cmd:cm_ExpandAll:0
 msgid "ExpandAll"
 msgstr "UdvidAlle"
 
-#: src/atbcmder/ui/main_window.py:4588
-#: src/atbcmder/ui/main_window.py:4595
+#: src/atbcmder/ui/main_window.py:4732
+#: src/atbcmder/ui/main_window.py:4739
 #: src/atbcmder/ui/options/page_hotkeys.py:193
 msgid "Export Configuration"
 msgstr "Eksporter konfiguration"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
+#: cmd:cm_ExportConfiguration:0
 msgid "Export configuration to file"
 msgstr "Eksporter konfiguration til fil"
 
 #: src/atbcmder/core/fs_model.py:70
-#: src/atbcmder/core/vfs_table_model.py:229
+#: src/atbcmder/core/vfs_table_model.py:234
 msgid "Ext"
 msgstr "Type"
 
-#: src/atbcmder/ui/main_window.py:1929
+#: src/atbcmder/ui/main_window.py:2058
 msgid "Extension"
 msgstr "Type"
 
@@ -2871,16 +3189,20 @@ msgstr "Udf&ørelse af ekstern kommandolinje"
 msgid "Extract Files"
 msgstr "Udpak filer"
 
+msgid "Extract Files for Drag & Drop"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:194
 #: src/atbcmder/ui/options/page_hotkeys.py:195
 msgid "Extract Files from Archive"
 msgstr "Uddrag filer fra arkiv"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:100
+#: cmd:cm_ExtractFiles:0
 msgid "Extract files from archive"
 msgstr "Udpak filer fra arkiv"
 
-#: src/atbcmder/ui/main_window.py:1858
+#: src/atbcmder/ui/main_window.py:1987
 msgid "Extract here..."
 msgstr "Udpak her..."
 
@@ -2890,6 +3212,7 @@ msgid "Extract to directory:"
 msgstr "Uddrag til mappe:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:101
+#: cmd:cm_ExtractFilesFromArchive:0
 msgid "ExtractFilesFromArchive"
 msgstr "Udtræk filer fra arkiv"
 
@@ -2901,39 +3224,39 @@ msgstr "Udpakker arkiv..."
 msgid "Extraction completed successfully."
 msgstr "Ekstraktion gennemført med succes."
 
-#: src/atbcmder/ui/main_window.py:1584
+#: src/atbcmder/ui/main_window.py:1708
 msgid "F&avorites"
 msgstr "Favo&ritter"
 
-#: src/atbcmder/ui/main_window.py:1983
+#: src/atbcmder/ui/main_window.py:2112
 msgid "F10 Exit"
 msgstr "F10 Afslut"
 
-#: src/atbcmder/ui/main_window.py:1976
+#: src/atbcmder/ui/main_window.py:2105
 msgid "F3 View"
 msgstr "F3 Visning"
 
-#: src/atbcmder/ui/main_window.py:1977
+#: src/atbcmder/ui/main_window.py:2106
 msgid "F4 Edit"
 msgstr "F4 Rediger"
 
-#: src/atbcmder/ui/main_window.py:1978
+#: src/atbcmder/ui/main_window.py:2107
 msgid "F5 Copy"
 msgstr "F5 Kopi"
 
-#: src/atbcmder/ui/main_window.py:1979
+#: src/atbcmder/ui/main_window.py:2108
 msgid "F6 Move"
 msgstr "F6 Flyt"
 
-#: src/atbcmder/ui/main_window.py:1980
+#: src/atbcmder/ui/main_window.py:2109
 msgid "F7 Mkdir"
 msgstr "F7 Mkdir"
 
-#: src/atbcmder/ui/main_window.py:1981
+#: src/atbcmder/ui/main_window.py:2110
 msgid "F8 Delete"
 msgstr "F8 Slet"
 
-#: src/atbcmder/ui/main_window.py:1982
+#: src/atbcmder/ui/main_window.py:2111
 msgid "F9 Refresh"
 msgstr "F9 Opdater"
 
@@ -2943,10 +3266,14 @@ msgstr "F9 Opdater"
 msgid "Failed"
 msgstr "Mislykkedes"
 
+msgid "Failed to capture snapshot"
+msgstr ""
+
+#: src/atbcmder/core/file_ops.py:357
 msgid "Failed to copy '%s': %s"
 msgstr "Kunne ikke kopiere '%s': %s"
 
-#: src/atbcmder/ui/main_window.py:2124
+#: src/atbcmder/ui/main_window.py:2253
 msgid "Failed to download remote file."
 msgstr "Kunne ikke downloade fjernfil."
 
@@ -2954,20 +3281,27 @@ msgstr "Kunne ikke downloade fjernfil."
 msgid "Failed to download remote file: %s"
 msgstr "Kunne ikke downloade fjernfil: %s"
 
-#: src/atbcmder/ui/main_window.py:4596
+#: src/atbcmder/ui/main_window.py:4740
 msgid "Failed to export configuration: {0}"
 msgstr "Kunne ikke eksportere konfiguration: {0}"
 
-#: src/atbcmder/ui/main_window.py:4619
+#: src/atbcmder/ui/main_window.py:4763
 msgid "Failed to import configuration: {0}"
 msgstr "Kunne ikke importere konfiguration: {0}"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:474
 msgid "Failed to load EPUB:\n%s"
 msgstr "Kunne ikke indlæse EPUB:\n%s"
 
+msgid "Failed to parse subtitle"
+msgstr ""
+
+#: src/atbcmder/core/file_ops.py:332
 msgid "Failed to process '%s': %s"
 msgstr "Kunne ikke behandle '%s': %s"
 
+#: src/atbcmder/core/file_ops.py:353
+#: src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
 msgstr "Kunne ikke fjerne kildefilen '%s': %s"
 
@@ -2975,11 +3309,11 @@ msgstr "Kunne ikke fjerne kildefilen '%s': %s"
 msgid "Failed to upload file to remote server: %s"
 msgstr "Kunne ikke uploade fil til ekstern server: %s"
 
-#: src/atbcmder/ui/main_window.py:2170
+#: src/atbcmder/ui/main_window.py:2299
 msgid "Failed to upload remote file."
 msgstr "Kunne ikke uploade fjernfil."
 
-#: src/atbcmder/ui/connection_manager_dialog.py:498
+#: src/atbcmder/ui/connection_manager_dialog.py:501
 msgid "Failed: %s"
 msgstr "Mislykkedes: %s"
 
@@ -2988,19 +3322,26 @@ msgstr "Mislykkedes: %s"
 msgid "Fast"
 msgstr "Hurtigt"
 
-#: src/atbcmder/ui/main_window.py:4063
+#: src/atbcmder/ui/main_window.py:4201
 #: src/atbcmder/ui/options/page_favorite_tabs.py:16
 msgid "Favorite Tabs"
 msgstr "Favoritfaneblade"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:227
+#: cmd:cm_OptionsFavorites:0
 msgid "Favorites configuration"
 msgstr "Foretrukne konfiguration"
 
-#: src/atbcmder/ui/main_window.py:1075
-#: src/atbcmder/ui/main_window.py:1961
+#: src/atbcmder/ui/main_window.py:1199
+#: src/atbcmder/ui/main_window.py:2090
+#: src/atbcmder/core/tree_model.py:165
 msgid "File"
 msgstr "Fil"
+
+msgid ""
+"File '%s' has unsaved changes.\nDo you want to save them before "
+"closing?"
+msgstr ""
 
 msgid "File '%s' not found in opposite panel."
 msgstr "Filen '%s' blev ikke fundet i det modsat panel."
@@ -3029,6 +3370,9 @@ msgstr "Fillister"
 msgid "File Name Template:"
 msgstr "Filnavnskabelon:"
 
+msgid "File Name:"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:306
 msgid "File Operations Configuration"
 msgstr "Konfiguration af filoperationer"
@@ -3052,6 +3396,9 @@ msgstr "Filegenskaber / Attributter"
 msgid "File Save"
 msgstr "Fil Gem"
 
+msgid "File Size:"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_fileview.py:14
 msgid "File Views"
 msgstr "Filvisninger"
@@ -3061,12 +3408,20 @@ msgid "File already exists: %s"
 msgstr "Filen findes allerede: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:106
+#: cmd:cm_FileAssociation:0
 msgid "File association"
 msgstr "Filtilknytning"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:228
+#: cmd:cm_OptionsFileAssociations:0
 msgid "File associations"
 msgstr "Filforeninger"
+
+msgid "File character encoding (Click to change)"
+msgstr ""
+
+msgid "File has unsaved changes"
+msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:151
 #: src/atbcmder/ui/search_dlg.py:325
@@ -3079,8 +3434,15 @@ msgid "File operation log file"
 msgstr "Logfil for filoperationer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:230
+#: cmd:cm_OptionsFileOperations:0
 msgid "File operations settings"
 msgstr "Indstillinger for filoperationer"
+
+msgid "File size"
+msgstr ""
+
+msgid "File size and viewing progress"
+msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:185
 #: src/atbcmder/ui/search_dlg.py:332
@@ -3092,10 +3454,12 @@ msgid "File system plugins"
 msgstr "Filsystem plugins"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:105
+#: cmd:cm_FileAssoc:0
 msgid "FileAssoc"
 msgstr "FileAssoc"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:108
+#: cmd:cm_FileInfo:0
 msgid "FileInfo"
 msgstr "FileInfo"
 
@@ -3105,6 +3469,7 @@ msgid "Filename style:"
 msgstr "Filnavn stil:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:112
+#: cmd:cm_FilenameList:0
 msgid "FilenameList"
 msgstr "Filnavneliste"
 
@@ -3127,11 +3492,11 @@ msgstr "Filerne er identiske"
 msgid "Files first"
 msgstr "Filer først"
 
-#: src/atbcmder/ui/main_window.py:3412
+#: src/atbcmder/ui/main_window.py:3543
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "Filer: %d, Dirs: %d, Størrelse: %s (%d bytes)"
 
-#: src/atbcmder/ui/main_window.py:3416
+#: src/atbcmder/ui/main_window.py:3547
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Filer: %d, Dirs: %d, Størrelse: ??? (???)"
 
@@ -3155,7 +3520,7 @@ msgstr "Filtrer filer efter navn"
 msgid "Filter Files by Pattern"
 msgstr "Filtrer filer efter mønster"
 
-#: src/atbcmder/ui/main_window.py:5183
+#: src/atbcmder/ui/main_window.py:5309
 msgid "Filter cleared"
 msgstr "Filteret er ryddet"
 
@@ -3166,23 +3531,31 @@ msgstr "Filtrer kommandoer..."
 msgid "Filter icons by name…"
 msgstr "Filtrer ikoner efter navn..."
 
+msgid "Filter videos..."
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:113
+#: cmd:cm_FilterByDate:0
 msgid "FilterByDate"
 msgstr "Filtrer efter dato"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:114
+#: cmd:cm_FilterByExt:0
 msgid "FilterByExt"
 msgstr "FilterByExt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:115
+#: cmd:cm_FilterByName:0
 msgid "FilterByName"
 msgstr "FilterByName"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:116
+#: cmd:cm_FilterByPattern:0
 msgid "FilterByPattern"
 msgstr "Filtrer efter mønster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:117
+#: cmd:cm_FilterClear:0
 msgid "FilterClear"
 msgstr "FilterClear"
 
@@ -3194,6 +3567,12 @@ msgstr "Find"
 #: src/atbcmder/ui/multi_rename.py:330
 msgid "Find & Replace"
 msgstr "Find & Erstat"
+
+msgid "Find &Next"
+msgstr ""
+
+msgid "Find &Previous"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:212
 msgid "Find Duplicate Files"
@@ -3241,11 +3620,15 @@ msgstr "Find tekst..."
 msgid "Find word at cursor"
 msgstr "Find ord ved markøren"
 
+msgid "Find..."
+msgstr ""
+
 #: src/atbcmder/ui/multi_rename.py:103
 msgid "Find:"
 msgstr "Find:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:118
+#: cmd:cm_FindDupes:0
 msgid "FindDupes"
 msgstr "FindDupes"
 
@@ -3294,13 +3677,15 @@ msgid "Flat buttons"
 msgstr "Flade knapper"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:119
+#: cmd:cm_FlatView:0
 msgid "Flat view"
 msgstr "Flad udsigt"
 
+#: cmd:cm_FlatViewSel:0
 msgid "Flat view (selected directories)"
 msgstr "Flad visning (udvalgte mapper)"
 
-#: src/atbcmder/core/fs_model.py:1652
+#: src/atbcmder/core/fs_model.py:1739
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
@@ -3317,6 +3702,7 @@ msgid "Focus Tree View"
 msgstr "Fokus på trævisning"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:120
+#: cmd:cm_FocusCmdLine:0
 msgid "Focus command line"
 msgstr "Fokus kommandolinje"
 
@@ -3325,10 +3711,12 @@ msgid "Focus on Safest Item"
 msgstr "Fokus på sikreste vare"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:121
+#: cmd:cm_FocusOn safest:0
 msgid "Focus on safest"
 msgstr "Fokuser på det sikreste"
 
-#: src/atbcmder/ui/main_window.py:1956
+#: src/atbcmder/ui/main_window.py:2085
+#: src/atbcmder/core/tree_model.py:163
 msgid "Folder"
 msgstr "Mappe"
 
@@ -3350,6 +3738,7 @@ msgstr "Mappefaner"
 
 #: src/atbcmder/ui/options/page_fileview.py:118
 #: src/atbcmder/core/commands/dummy_i18n.py:363
+#: cmd:cm_SortFolderFirst:0
 msgid "Folders first"
 msgstr "Mapper først"
 
@@ -3376,6 +3765,7 @@ msgid "Fonts"
 msgstr "Skrifttyper"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:231
+#: cmd:cm_OptionsFonts:0
 msgid "Fonts configuration"
 msgstr "Font konfiguration"
 
@@ -3391,11 +3781,14 @@ msgstr ""
 "Formatet bruger Python strftime mønstre: %Y=år, %m=måned, %d=dag"
 ", %H=time, %M=minut, %S=sekund"
 
+msgid "Forward 10s (Right Arrow)"
+msgstr ""
+
 #: src/atbcmder/ui/search_dlg.py:281
 msgid "Found %d item(s)..."
 msgstr "Fundet %d element(er)..."
 
-#: src/atbcmder/ui/main_window.py:1384
+#: src/atbcmder/ui/main_window.py:1508
 msgid "Full"
 msgstr "&Lang visning"
 
@@ -3412,6 +3805,12 @@ msgstr "Fuld sti:"
 msgid "Fullscreen"
 msgstr "Fuldskærm"
 
+msgid "Fullscreen (F / Alt+Enter)"
+msgstr ""
+
+msgid "Fullscreen (F11)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
 msgstr "Udvid hotlistetræet fuldt ud ved åbent"
@@ -3421,6 +3820,7 @@ msgid "GUI Settings"
 msgstr "GUI-indstillinger"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:126
+#: cmd:cm_GUISettings:0
 msgid "GUISettings"
 msgstr "GUI-indstillinger"
 
@@ -3466,6 +3866,12 @@ msgstr "Gå til Hjemmekatalog"
 #: src/atbcmder/ui/options/page_hotkeys.py:223
 msgid "Go to Last Item"
 msgstr "Gå til sidste vare"
+
+msgid "Go to Line"
+msgstr ""
+
+msgid "Go to Line (Ctrl+G)"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -3530,46 +3936,57 @@ msgid "Go to Root Directory"
 msgstr "Gå til Root Directory"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:127
+#: cmd:cm_GoToFirst:0
 msgid "Go to first file"
 msgstr "Gå til første fil"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:128
+#: cmd:cm_GoToHome:0
 msgid "Go to home directory"
 msgstr "Gå til hjemmebiblioteket"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:129
+#: cmd:cm_GoToLast:0
 msgid "Go to last file"
 msgstr "Gå til sidste fil"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:131
+#: cmd:cm_GoToNextDrive:0
 msgid "Go to next drive"
 msgstr "Gå til næste køretur"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:130
+#: cmd:cm_GoToNext:0
 msgid "Go to next file"
 msgstr "Gå til næste fil"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:132
+#: cmd:cm_GoToParent:0
 msgid "Go to parent directory"
 msgstr "Gå til overordnet bibliotek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:134
+#: cmd:cm_GoToPrevDrive:0
 msgid "Go to previous drive"
 msgstr "Gå til forrige drev"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:133
+#: cmd:cm_GoToPrev:0
 msgid "Go to previous file"
 msgstr "Gå til forrige fil"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:135
+#: cmd:cm_GoToRoot:0
 msgid "Go to root directory"
 msgstr "Gå til rodbiblioteket"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
+#: cmd:cm_GotoNextFile:0
 msgid "GotoNextFile"
 msgstr "GotoNextFile"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:138
+#: cmd:cm_GotoPrevFile:0
 msgid "GotoPrevFile"
 msgstr "Gå til forrige fil"
 
@@ -3587,7 +4004,7 @@ msgstr "Giv adgang til mappe (%s)"
 msgid "Grant Access to Root Directory (/)"
 msgstr "Giv adgang til rodmappe (/)"
 
-#: src/atbcmder/ui/main_window.py:1661
+#: src/atbcmder/ui/main_window.py:1785
 #: src/atbcmder/ui/permission_onboarding.py:26
 #: src/atbcmder/ui/permission_onboarding.py:34
 msgid "Grant Filesystem Access"
@@ -3602,18 +4019,19 @@ msgid "Group"
 msgstr "Gruppe"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:139
+#: cmd:cm_GroupRename:0
 msgid "GroupRename"
 msgstr "GruppeOmdøb"
 
-#: src/atbcmder/ui/main_window.py:5275
+#: src/atbcmder/ui/main_window.py:5401
 msgid "Grouping applied"
 msgstr "Gruppering anvendt"
 
-#: src/atbcmder/ui/main_window.py:5262
+#: src/atbcmder/ui/main_window.py:5388
 msgid "Grouping cleared"
 msgstr "Gruppering ryddet"
 
-#: src/atbcmder/ui/main_window.py:3350
+#: src/atbcmder/ui/main_window.py:3481
 msgid "Hard Link"
 msgstr "Hårdt link"
 
@@ -3648,17 +4066,22 @@ msgid "Help Index"
 msgstr "Hjælp Indeks"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:142
+#: cmd:cm_HelpContents:0
 msgid "Help contents"
 msgstr "Hjælp indhold"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:143
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+#: cmd:cm_HelpIndex:0
 msgid "Help index"
 msgstr "Hjælpeindeks"
 
-#: src/atbcmder/ui/main_window.py:4223
+#: src/atbcmder/ui/main_window.py:4367
 msgid "Help — ATBCmder"
 msgstr "Hjælp — ATBCmder"
+
+msgid "Hex (2)"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:43
 #: src/atbcmder/ui/viewer.py:75
@@ -3674,10 +4097,12 @@ msgid "Hide matching items"
 msgstr "Skjul matchende varer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:145
+#: cmd:cm_History_next:0
 msgid "History next"
 msgstr "Historie næste"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:146
+#: cmd:cm_History_prev:0
 msgid "History prev"
 msgstr "Historie forrige"
 
@@ -3685,12 +4110,13 @@ msgstr "Historie forrige"
 msgid "Horizontal File Panels"
 msgstr "Vandrette filpaneler"
 
+#: cmd:cm_HorizontalFilePanels:0
 msgid "Horizontal file panels"
 msgstr "Vandrette filpaneler"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:448
-#: src/atbcmder/ui/connection_manager_dialog.py:484
-#: src/atbcmder/ui/connection_manager_dialog.py:503
+#: src/atbcmder/ui/connection_manager_dialog.py:451
+#: src/atbcmder/ui/connection_manager_dialog.py:487
+#: src/atbcmder/ui/connection_manager_dialog.py:506
 #: src/atbcmder/ui/network_connection_dialog.py:151
 msgid "Host is required."
 msgstr "Vært er påkrævet."
@@ -3705,6 +4131,7 @@ msgid "Hotkey Context:"
 msgstr "Genvejstast kontekst:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:232
+#: cmd:cm_OptionsHotKeys:0
 msgid "Hotkey configuration"
 msgstr "Genvejstast konfiguration"
 
@@ -3713,6 +4140,7 @@ msgid "Hotkeys"
 msgstr "Genvejstaster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:147
+#: cmd:cm_ICoConfig:0
 msgid "ICoConfig"
 msgstr "ICoConfig"
 
@@ -3729,6 +4157,7 @@ msgid "Icon:"
 msgstr "Ikon:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:234
+#: cmd:cm_OptionsIcons:0
 msgid "Icons configuration"
 msgstr "Konfiguration af ikoner"
 
@@ -3761,18 +4190,19 @@ msgstr "Billedvisning"
 msgid "Images"
 msgstr "Billeder"
 
-#: src/atbcmder/ui/main_window.py:4603
-#: src/atbcmder/ui/main_window.py:4608
-#: src/atbcmder/ui/main_window.py:4618
+#: src/atbcmder/ui/main_window.py:4747
+#: src/atbcmder/ui/main_window.py:4752
+#: src/atbcmder/ui/main_window.py:4762
 #: src/atbcmder/ui/options/page_hotkeys.py:242
 msgid "Import Configuration"
 msgstr "Importer konfiguration"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:148
+#: cmd:cm_ImportConfiguration:0
 msgid "Import configuration from file"
 msgstr "Importer konfiguration fra fil"
 
-#: src/atbcmder/ui/main_window.py:4609
+#: src/atbcmder/ui/main_window.py:4753
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
@@ -3784,15 +4214,26 @@ msgstr ""
 msgid "Include date in log filename"
 msgstr "Medtag dato i logfilens &navn"
 
+msgid "Incorrect password. Please try again."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:361
 msgid "Increase font size"
 msgstr "Forøg skriftstørrelsen"
 
+msgid "Indent Selection"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:149
+#: cmd:cm_Index:0
 msgid "Index"
 msgstr "Indeks"
 
-#: src/atbcmder/ui/dialogs.py:78
-#: src/atbcmder/ui/dialogs.py:120
+msgid "Info"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:77
+#: src/atbcmder/ui/dialogs.py:119
 msgid "Initializing..."
 msgstr "Initialiserer..."
 
@@ -3814,15 +4255,17 @@ msgid "Insert into Directory Hotlist"
 msgstr "Indsæt i Directory Hotlist"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:150
+#: cmd:cm_InsertFileEntry:0
 msgid "InsertFileEntry"
 msgstr "InsertFileEntry"
 
-#: src/atbcmder/ui/dialogs.py:38
-#: src/atbcmder/ui/dialogs.py:55
+#: src/atbcmder/ui/dialogs.py:37
+#: src/atbcmder/ui/dialogs.py:54
 msgid "Inspired by ATBCmder / Total Commander."
 msgstr "Inspireret af ATBCmder / Total Commander."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:151
+#: cmd:cm_Install:0
 msgid "Install"
 msgstr "Installer"
 
@@ -3836,13 +4279,16 @@ msgid "Install DSX Plugin"
 msgstr "Installer DSX-plugin"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:152
+#: cmd:cm_InstallDSX:0
 msgid "Install DSX plugin"
 msgstr "Installer DSX plugin"
 
+#: src/atbcmder/ui/upgrade_dialog.py:266
 msgid "Install Error"
 msgstr "Installationsfejl"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:153
+#: cmd:cm_InstallDSXPlugin:0
 msgid "InstallDSXPlugin"
 msgstr "Installer DSXPlugin"
 
@@ -3859,6 +4305,7 @@ msgid "Internal command"
 msgstr "Intern kommando"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:154
+#: cmd:cm_InternalViewer:0
 msgid "InternalViewer"
 msgstr "InternalViewer"
 
@@ -3866,23 +4313,24 @@ msgstr "InternalViewer"
 msgid "Invalid URI"
 msgstr "Ugyldig URI"
 
-#: src/atbcmder/ui/main_window.py:2091
-#: src/atbcmder/ui/main_window.py:2147
-#: src/atbcmder/core/fs_model.py:556
+#: src/atbcmder/ui/main_window.py:2220
+#: src/atbcmder/ui/main_window.py:2276
+#: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Ugyldig VFS-sti: %s"
 
-#: src/atbcmder/ui/main_window.py:1212
+#: src/atbcmder/ui/main_window.py:1336
 #: src/atbcmder/ui/options/page_hotkeys.py:268
 msgid "Invert Selection"
 msgstr "Inverter markering"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:175
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+#: cmd:cm_MarkInvert:0
 msgid "Invert selection"
 msgstr "Inverter markering"
 
-#: src/atbcmder/ui/main_window.py:5348
+#: src/atbcmder/ui/main_window.py:5474
 msgid "Inverted"
 msgstr "Omvendt"
 
@@ -3893,6 +4341,12 @@ msgstr "Kald Editor"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
 msgstr "genstande"
+
+msgid "Jump Back"
+msgstr ""
+
+msgid "Jump Forward"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_quicksearch.py:98
 msgid "Keep saving setting modifications for next session"
@@ -3911,12 +4365,20 @@ msgid "Keyboard Shortcuts Help"
 msgstr "Hjælp til tastaturgenveje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:155
+#: cmd:cm_Keyboard:0
 msgid "Keyboard reference"
 msgstr "Tastaturreference"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:144
+#: cmd:cm_HelpKeyboard:0
 msgid "Keyboard shortcuts help"
 msgstr "Tastaturgenveje hjælper"
+
+msgid "Keywords:"
+msgstr ""
+
+msgid "LF (Unix / macOS)"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:117
 #: src/atbcmder/ui/network_connection_dialog.py:82
@@ -3930,6 +4392,7 @@ msgid "Language"
 msgstr "Sprog (Language)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:236
+#: cmd:cm_OptionsLanguage:0
 msgid "Language selection"
 msgstr "Valg af sprog"
 
@@ -3968,6 +4431,7 @@ msgid "Last access"
 msgstr "Sidste adgang"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:237
+#: cmd:cm_OptionsLayout:0
 msgid "Layout configuration"
 msgstr "Layout konfiguration"
 
@@ -3995,17 +4459,39 @@ msgstr "Efterladt savnet"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Venstre: %d linjer  |  Højre: %d linjer  |  %d forskelle"
 
+msgid "Letter"
+msgstr ""
+
+msgid "Letter Landscape"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Light"
 msgstr "Lys"
+
+msgid "Line Numbers (Alt+L)"
+msgstr ""
+
+msgid "Line ending format (Click to change)"
+msgstr ""
+
+msgid "Line ending format (LF / CRLF / CR)"
+msgstr ""
+
+msgid "Line number (1-%d):"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:251
 msgid "List View Mode"
 msgstr "Listevisningstilstand"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:157
+#: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Listevisning"
+
+msgid "Load External Subtitle..."
+msgstr ""
 
 msgid "Load Favorite Tabs"
 msgstr "Indlæs yndlingsfaner"
@@ -4017,16 +4503,16 @@ msgstr "Indlæs listefil"
 msgid "Load Names From File"
 msgstr "Indlæs navne fra fil"
 
-#: src/atbcmder/ui/main_window.py:1264
+#: src/atbcmder/ui/main_window.py:1388
 msgid "Load Selection from Clipboard"
 msgstr "Indlæs valg fra udklipsholder"
 
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3607
 #: src/atbcmder/ui/options/page_hotkeys.py:252
 msgid "Load Selection from File"
 msgstr "Indlæs valg fra fil"
 
-#: src/atbcmder/ui/main_window.py:1259
+#: src/atbcmder/ui/main_window.py:1383
 msgid "Load Selection from File..."
 msgstr "Indlæs valg fra fil..."
 
@@ -4037,31 +4523,37 @@ msgstr "Indlæs fane"
 msgid "Load Tabs"
 msgstr "Indlæs faner"
 
-#: src/atbcmder/ui/file_panel.py:1346
+#: src/atbcmder/ui/file_panel.py:1378
 #: src/atbcmder/ui/options/page_hotkeys.py:254
 msgid "Load Tabs from File"
 msgstr "Indlæs faner fra fil"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:159
+#: cmd:cm_LoadTab:0
 msgid "Load saved tab"
 msgstr "Indlæs gemt fane"
 
-#: src/atbcmder/ui/main_window.py:1573
-#: src/atbcmder/ui/file_panel.py:1357
+#: src/atbcmder/ui/main_window.py:1697
+#: src/atbcmder/ui/file_panel.py:1389
 msgid "Load tabs from Favorite Tabs"
 msgstr "Hent faneblade fra Favoritfaneblad"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:158
+#: cmd:cm_LoadSelectionFromFile:0
 msgid "LoadSelectionFromFile"
 msgstr "LoadSelectionFromFile"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:160
+#: cmd:cm_LoadTabs:0
 msgid "LoadTabs"
 msgstr "Indlæs faner"
 
-#: src/atbcmder/ui/file_panel.py:1051
+#: src/atbcmder/ui/file_panel.py:1083
 msgid "Loading directory contents..."
 msgstr "Indlæser mappeindhold..."
+
+msgid "Location:"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -4116,6 +4608,7 @@ msgid "Log window cleared"
 msgstr "Logvindue ryddet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:161
+#: cmd:cm_LogCmdLineParameters:0
 msgid "LogCmdLineParameters"
 msgstr "LogCmdLineParameters"
 
@@ -4124,12 +4617,34 @@ msgid "Logging Setup"
 msgstr "Opsætning af logføring"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:162
+#: cmd:cm_LoggingSetup:0
 msgid "LoggingSetup"
 msgstr "Opsætning af logning"
 
 #: src/atbcmder/ui/options/page_fileview.py:133
 msgid "Long datetime format:"
 msgstr "Langt dato- og tidsformat:"
+
+msgid "Loop Mode: Off (L)"
+msgstr ""
+
+msgid "Loop: Entire Playlist (L)"
+msgstr ""
+
+msgid "Loop: Off"
+msgstr ""
+
+msgid "Loop: Off (L)"
+msgstr ""
+
+msgid "Loop: Playlist"
+msgstr ""
+
+msgid "Loop: Single Track"
+msgstr ""
+
+msgid "Loop: Single Track (L)"
+msgstr ""
 
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
@@ -4147,14 +4662,14 @@ msgstr "Lav Directory"
 msgid "Manage Connections..."
 msgstr "Administrer forbindelser..."
 
-#: src/atbcmder/ui/connection_manager_dialog.py:234
+#: src/atbcmder/ui/connection_manager_dialog.py:236
 msgid "Manage Network Connections"
 msgstr "Administrer netværksforbindelser"
 
 msgid "Map Network Drive"
 msgstr "Forbind netværksdrev"
 
-#: src/atbcmder/ui/main_window.py:1200
+#: src/atbcmder/ui/main_window.py:1324
 msgid "Mark"
 msgstr "Mark"
 
@@ -4171,46 +4686,57 @@ msgid "Mark all files"
 msgstr "Marker alle filer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:169
+#: cmd:cm_MarkCurrentExtension:0
 msgid "Mark all with same extension"
 msgstr "Marker alle med samme forlængelse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:170
+#: cmd:cm_MarkCurrentName:0
 msgid "Mark all with same name"
 msgstr "Marker alle med samme navn"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:164
+#: cmd:cm_MarkByAttr:0
 msgid "Mark by attributes"
 msgstr "Markér efter attributter"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:165
+#: cmd:cm_MarkByContent:0
 msgid "Mark by content"
 msgstr "Markér efter indhold"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:166
+#: cmd:cm_MarkByDate:0
 msgid "Mark by date"
 msgstr "Markér efter dato"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:167
+#: cmd:cm_MarkBySize:0
 msgid "Mark by size"
 msgstr "Markér efter størrelse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:181
+#: cmd:cm_MarkPlus:0
 msgid "Mark group"
 msgstr "Marker gruppen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:174
+#: cmd:cm_MarkGroup:0
 msgid "Mark group by pattern"
 msgstr "Marker gruppe efter mønster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:171
+#: cmd:cm_MarkEverything:0
 msgid "MarkEverything"
 msgstr "Marker Alt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:172
+#: cmd:cm_MarkExtension_check:0
 msgid "MarkExtension check"
 msgstr "MarkExtension-tjek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:173
+#: cmd:cm_MarkExtension_uncheck:0
 msgid "MarkExtension uncheck"
 msgstr "MarkExtension fjern markeringen"
 
@@ -4223,6 +4749,7 @@ msgid "MarkMarkAll plus"
 msgstr "MarkMarkAll plus"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
+#: cmd:cm_MarkMarkGroup:0
 msgid "MarkMarkGroup"
 msgstr "MarkMarkGroup"
 
@@ -4233,6 +4760,9 @@ msgstr "MarkUnMarkAll"
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
 msgstr "Matcher begyndelsen"
+
+msgid "Match Case"
+msgstr ""
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -4254,11 +4784,16 @@ msgstr "Match slutning af filnavn"
 msgid "Match in Selection"
 msgstr "Match i selektion"
 
+msgid "Match whole words only"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:183
+#: cmd:cm_MatchInSelection:0
 msgid "MatchInSelection"
 msgstr "MatchInSelection"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:184
+#: cmd:cm_MatchPattern:0
 msgid "MatchPattern"
 msgstr "Matchmønster"
 
@@ -4285,10 +4820,12 @@ msgid "Maximize Window"
 msgstr "Maksimer vinduet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:185
+#: cmd:cm_MaximizePanel:0
 msgid "Maximize panel"
 msgstr "Maksimer panelet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:186
+#: cmd:cm_MaximizeWindow:0
 msgid "Maximize window"
 msgstr "Maksimer vinduet"
 
@@ -4348,10 +4885,12 @@ msgstr "Min størrelse:"
 msgid "Minimize Window"
 msgstr "Minimer vinduet"
 
+#: src/atbcmder/ui/options/page_general.py:92
 msgid "Minimize to system tray (Requires Restart)"
 msgstr "Minimer til systembakken (kræver genstart)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:187
+#: cmd:cm_MinimizeWindow:0
 msgid "Minimize window"
 msgstr "Minimer vinduet"
 
@@ -4381,18 +4920,22 @@ msgstr "Ændret"
 msgid "Modified within last:"
 msgstr "Ændret inden for sidst:"
 
+msgid "Modified:"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:280
 msgid "Mouse Options"
 msgstr "Muligheder for mus"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:189
+#: cmd:cm_MouseOptions:0
 msgid "MouseOptions"
 msgstr "Musindstillinger"
 
-#: src/atbcmder/ui/main_window.py:1092
-#: src/atbcmder/ui/main_window.py:1864
-#: src/atbcmder/ui/main_window.py:2914
-#: src/atbcmder/ui/main_window.py:3115
+#: src/atbcmder/ui/main_window.py:1216
+#: src/atbcmder/ui/main_window.py:1993
+#: src/atbcmder/ui/main_window.py:3043
+#: src/atbcmder/ui/main_window.py:3243
 #: src/atbcmder/ui/copy_dialog.py:70
 #: src/atbcmder/ui/copy_dialog.py:358
 msgid "Move"
@@ -4444,22 +4987,27 @@ msgid "Move selected %s?"
 msgstr "Flytte valgte %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
+#: cmd:cm_Move:0
 msgid "Move selected files"
 msgstr "Flyt valgte filer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:192
+#: cmd:cm_MoveTabLeft:0
 msgid "Move tab to left"
 msgstr "Flyt fanen til venstre"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:194
+#: cmd:cm_MoveTabToOtherPanel:0
 msgid "Move tab to other panel"
 msgstr "Flyt fanen til et andet panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:193
+#: cmd:cm_MoveTabRight:0
 msgid "Move tab to right"
 msgstr "Flyt fanen til højre"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:191
+#: cmd:cm_MoveNoConfirm:0
 msgid "Move without confirmation"
 msgstr "Flyt uden bekræftelse"
 
@@ -4467,11 +5015,11 @@ msgstr "Flyt uden bekræftelse"
 msgid "Moved"
 msgstr "Flyttet"
 
-#: src/atbcmder/ui/main_window.py:1147
+#: src/atbcmder/ui/main_window.py:1271
 msgid "Multi-&Rename Tool"
 msgstr "Multi-omd&øbning..."
 
-#: src/atbcmder/ui/main_window.py:4750
+#: src/atbcmder/ui/main_window.py:4894
 msgid "Multi-Rename"
 msgstr "Multi-Omdøb"
 
@@ -4487,8 +5035,15 @@ msgid "Multi-Rename Tool"
 msgstr "Multi-omdøb værktøj"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:195
+#: cmd:cm_MultiRename:0
 msgid "Multi-rename tool"
 msgstr "Multi-omdøb værktøj"
+
+msgid "Mute / Unmute (M)"
+msgstr ""
+
+msgid "Muted"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:116
 msgid "My Server  (optional — auto-generated if blank)"
@@ -4503,9 +5058,10 @@ msgstr "Min server (valgfrit)"
 msgid "N/A"
 msgstr "N/A"
 
-#: src/atbcmder/ui/main_window.py:1925
+#: src/atbcmder/ui/main_window.py:2054
 #: src/atbcmder/core/fs_model.py:69
-#: src/atbcmder/core/vfs_table_model.py:229
+#: src/atbcmder/core/tree_model.py:137
+#: src/atbcmder/core/vfs_table_model.py:234
 #: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Name"
@@ -4523,20 +5079,23 @@ msgstr "Navn:"
 msgid "Natural (numeric) sorting"
 msgstr "Naturlig (numerisk) sortering"
 
+#: cmd:cm_ViewHistoryPrev:0
 msgid "Navigate history back"
 msgstr "Naviger historien tilbage"
 
+#: cmd:cm_ViewHistoryNext:0
 msgid "Navigate history forward"
 msgstr "Naviger historien fremad"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:136
+#: cmd:cm_GoToUp:0
 msgid "Navigate up"
 msgstr "Naviger op"
 
 msgid "Navigation History"
 msgstr "Navigationshistorik"
 
-#: src/atbcmder/ui/main_window.py:1502
+#: src/atbcmder/ui/main_window.py:1626
 msgid "Network &Disconnect"
 msgstr "Afbryd til netværk"
 
@@ -4551,10 +5110,12 @@ msgid "Network VFS"
 msgstr "Netværks-VFS"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:197
+#: cmd:cm_NetworkConnect:0
 msgid "Network connect (general)"
 msgstr "Netværksforbindelse (generelt)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:198
+#: cmd:cm_NetworkDisconnect:0
 msgid "Network disconnect (general)"
 msgstr "Netværksafbrydelse (generelt)"
 
@@ -4566,7 +5127,7 @@ msgstr ""
 "Forbindelse af netværksdrev er ikke implementeret på denne platf"
 "orm endnu."
 
-#: src/atbcmder/ui/main_window.py:1954
+#: src/atbcmder/ui/main_window.py:2083
 msgid "New"
 msgstr "Ny"
 
@@ -4582,8 +5143,8 @@ msgstr "Nyt bogmærke"
 msgid "New Directory"
 msgstr "Ny bibliotek"
 
-#: src/atbcmder/ui/main_window.py:2767
-#: src/atbcmder/ui/main_window.py:3627
+#: src/atbcmder/ui/main_window.py:2896
+#: src/atbcmder/ui/main_window.py:3765
 msgid "New File"
 msgstr "Ny fil"
 
@@ -4600,7 +5161,7 @@ msgstr "Ny søgning"
 msgid "New Search Clear Filters"
 msgstr "Ny søgning Ryd filtre"
 
-#: src/atbcmder/ui/file_panel.py:1319
+#: src/atbcmder/ui/file_panel.py:1351
 msgid "New Tab"
 msgstr "Ny fane"
 
@@ -4613,17 +5174,21 @@ msgid "New name:"
 msgstr "Nyt navn:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:199
+#: cmd:cm_NewTab:0
 msgid "New tab"
 msgstr "Ny fane"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:200
+#: cmd:cm_NewTabLeft:0
 msgid "New tab in left panel"
 msgstr "Ny fane i venstre panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:201
+#: cmd:cm_NewTabRight:0
 msgid "New tab in right panel"
 msgstr "Ny fane i højre panel"
 
+#: src/atbcmder/ui/upgrade_dialog.py:119
 msgid "New version available:"
 msgstr "Ny version tilgængelig:"
 
@@ -4640,11 +5205,21 @@ msgstr "Næste 1MB ⏩"
 msgid "Next Difference"
 msgstr "Næste forskel"
 
+msgid "Next File (N)"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:118
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:511
 msgid "Next Page"
 msgstr "Næste side"
 
+msgid "Next Track"
+msgstr ""
+
+msgid "Next Video (N)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:353
 msgid "Next chapter"
 msgstr "Næste kapitel"
 
@@ -4652,36 +5227,56 @@ msgstr "Næste kapitel"
 msgid "Next in History"
 msgstr "Næste i historien"
 
+msgid "Next match (F3)"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:204
+#: cmd:cm_NextTab:0
 msgid "Next tab"
 msgstr "Næste faneblad"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:205
+#: cmd:cm_NextTabCtrl:0
 msgid "Next tab (Ctrl)"
 msgstr "Næste fane (Ctrl)"
 
 msgid "Next →"
 msgstr "Næste →"
 
+msgid "Next ▶"
+msgstr ""
+
+msgid "Next ▶ (N)"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:202
+#: cmd:cm_NextField:0
 msgid "NextField"
 msgstr "NextField"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:203
+#: cmd:cm_NextSelected:0
 msgid "NextSelected"
 msgstr "Næste valgt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:206
+#: cmd:cm_NextView:0
 msgid "NextView"
 msgstr "NextView"
 
-#: src/atbcmder/ui/main_window.py:5204
+msgid "Night Theme"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:5330
 msgid "No Semantic Command history"
 msgstr "Ingen semantisk kommando historie"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:454
 msgid "No Sorting"
 msgstr "Ingen sortering"
+
+msgid "No Subtitles Available"
+msgstr ""
 
 msgid "No VFS plugins available"
 msgstr "Ingen VFS-plugins tilgængelige"
@@ -4707,66 +5302,77 @@ msgstr "Ingen mapper at beregne"
 msgid "No driver found for scheme: %s"
 msgstr "Ingen driver fundet til skema: %s"
 
-#: src/atbcmder/core/vfs_table_model.py:158
+#: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
 msgstr "Intet filsystem tilgængeligt."
 
-#: src/atbcmder/ui/main_window.py:5183
+#: src/atbcmder/ui/main_window.py:5309
 msgid "No filter is active"
 msgstr "Intet filter er aktivt"
+
+msgid "No matches"
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:110
 msgid "No matching split parts found."
 msgstr "Ingen matchende opdelte dele fundet."
 
+#: src/atbcmder/ui/dialogs.py:332
+#: src/atbcmder/ui/dialogs.py:352
 msgid "No release notes found."
 msgstr "Ingen release notes fundet."
 
-#: src/atbcmder/ui/main_window.py:2737
+#: src/atbcmder/ui/main_window.py:2866
 msgid "No results found."
 msgstr "Ingen resultater fundet."
 
-#: src/atbcmder/ui/main_window.py:4063
+#: src/atbcmder/ui/main_window.py:4201
 msgid "No saved tab sets found."
 msgstr "Der blev ikke fundet nogen gemte fanesæt."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:364
+#: cmd:cm_SortNone:0
 msgid "No sorting"
 msgstr "Ingen sortering"
 
-#: src/atbcmder/ui/audio_player_dialog.py:106
+#: src/atbcmder/ui/audio_player_dialog.py:111
 msgid "No track selected"
 msgstr "Intet spor valgt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
+#: cmd:cm_NoFilter:0
 msgid "NoFilter"
 msgstr "Intet filter"
+
+msgid "None"
+msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:275
 #: src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
 msgstr "Normal (deflateret)"
 
-#: src/atbcmder/ui/main_window.py:2723
+#: src/atbcmder/ui/main_window.py:2852
 msgid "Not Available"
 msgstr "Ikke tilgængelig"
 
-#: src/atbcmder/core/fs_model.py:1086
+#: src/atbcmder/core/fs_model.py:1147
 msgid "Not a directory: %s"
 msgstr "Ikke en mappe: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
+#: cmd:cm_Numlock:0
 msgid "Numlock"
 msgstr "Numlock"
 
-#: src/atbcmder/ui/dialogs.py:40
-#: src/atbcmder/ui/dialogs.py:56
-#: src/atbcmder/ui/dialogs.py:338
-#: src/atbcmder/ui/dialogs.py:349
+#: src/atbcmder/ui/dialogs.py:39
+#: src/atbcmder/ui/dialogs.py:55
+#: src/atbcmder/ui/dialogs.py:337
+#: src/atbcmder/ui/dialogs.py:348
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3418
+#: src/atbcmder/ui/main_window.py:3549
 msgid "Occupied Space"
 msgstr "Optaget plads"
 
@@ -4777,6 +5383,9 @@ msgstr "Optaget plads"
 msgid "Octal Mode:"
 msgstr "Oktal tilstand:"
 
+msgid "Off"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/text_panel.py:140
 msgid "Offset: 0"
 msgstr "Offset: 0"
@@ -4786,11 +5395,11 @@ msgstr "Offset: 0"
 msgid "Old Name"
 msgstr "Gammelt navn"
 
-#: src/atbcmder/ui/main_window.py:1831
+#: src/atbcmder/ui/main_window.py:1960
 msgid "Open"
 msgstr "Åbn"
 
-#: src/atbcmder/ui/main_window.py:1526
+#: src/atbcmder/ui/main_window.py:1650
 msgid "Open &Folder in a New Tab"
 msgstr "Åbn mappe i ny &fane"
 
@@ -4802,8 +5411,9 @@ msgstr "Åbn Arkiv"
 msgid "Open Checksum File"
 msgstr "Åbn Checksum-fil"
 
-#: src/atbcmder/ui/main_window.py:1655
+#: src/atbcmder/ui/main_window.py:1779
 #: src/atbcmder/core/commands/dummy_i18n.py:233
+#: cmd:cm_OpenConfigDirectory:0
 msgid "Open Configuration Directory"
 msgstr "Åbn Configuration Directory"
 
@@ -4852,7 +5462,7 @@ msgstr "Åbn dialogboksen Indstillinger"
 msgid "Open Path from History"
 msgstr "Åbn sti fra historie"
 
-#: src/atbcmder/ui/main_window.py:5022
+#: src/atbcmder/ui/main_window.py:5146
 msgid "Open Preferences"
 msgstr "Åbn Præferencer"
 
@@ -4875,41 +5485,50 @@ msgstr "Åbn terminalvinduet"
 msgid "Open Toolbar File"
 msgstr "Åbn bar-fil"
 
-#: src/atbcmder/ui/main_window.py:1836
+#: src/atbcmder/ui/main_window.py:1965
 msgid "Open With"
 msgstr "Åbn med..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:211
+#: cmd:cm_OpenDrive:0
 msgid "Open drive"
 msgstr "Åbn drevet"
 
+#: cmd:cm_LeftOpenDrives:0
 msgid "Open drive list on left panel"
 msgstr "Åbn drevlisten på venstre panel"
 
+#: cmd:cm_RightOpenDrives:0
 msgid "Open drive list on right panel"
 msgstr "Åbn drevlisten på højre panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:209
+#: cmd:cm_Open:0
 msgid "Open file/folder"
 msgstr "Åbn fil/mappe"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:156
+#: cmd:cm_LeftOpen:0
 msgid "Open in left panel"
 msgstr "Åbn i venstre panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:278
+#: cmd:cm_RightOpen:0
 msgid "Open in right panel"
 msgstr "Åbn i højre panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:212
+#: cmd:cm_OpenPathFromHistory:0
 msgid "Open path from history"
 msgstr "Åben vej fra historien"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
+#: cmd:cm_OpenTab:0
 msgid "Open tab"
 msgstr "Åbn fanen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:214
+#: cmd:cm_OpenTabBarrier:0
 msgid "Open tab barrier"
 msgstr "Åbn fanebarriere"
 
@@ -4918,6 +5537,7 @@ msgid "Open with Associated Application"
 msgstr "Åbn med tilknyttet applikation"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:210
+#: cmd:cm_OpenAssoc:0
 msgid "Open with associated program"
 msgstr "Åbn med tilhørende program"
 
@@ -4942,13 +5562,16 @@ msgstr ""
 msgid "Operation"
 msgstr "Betjening"
 
-#: src/atbcmder/ui/main_window.py:3217
+#: src/atbcmder/ui/main_window.py:3345
 msgid "Operation Failed"
 msgstr "Operation mislykkedes"
 
-#: src/atbcmder/core/stream_copy_worker.py:306
-#: src/atbcmder/core/stream_copy_worker.py:307
-#: src/atbcmder/core/stream_copy_worker.py:308
+#: src/atbcmder/core/stream_copy_worker.py:281
+#: src/atbcmder/core/stream_copy_worker.py:282
+#: src/atbcmder/core/stream_copy_worker.py:283
+#: src/atbcmder/core/stream_copy_worker.py:364
+#: src/atbcmder/core/stream_copy_worker.py:365
+#: src/atbcmder/core/stream_copy_worker.py:366
 msgid "Operation cancelled"
 msgstr "Operation annulleret"
 
@@ -4982,10 +5605,12 @@ msgid "Operations Viewer"
 msgstr "Operationsviser"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:215
+#: cmd:cm_OperationsConfig:0
 msgid "OperationsConfig"
 msgstr "OperationsConfig"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:217
+#: cmd:cm_OperationsPanel:0
 msgid "OperationsPanel"
 msgstr "OperationsPanel"
 
@@ -4995,6 +5620,8 @@ msgstr "OperationsPanel"
 msgid "Optional (ZIP only)"
 msgstr "Valgfrit (kun zip)"
 
+#: src/atbcmder/ui/main_window.py:681
+#: src/atbcmder/ui/main_window.py:1001
 #: src/atbcmder/ui/copy_dialog.py:99
 #: src/atbcmder/ui/copy_dialog.py:134
 #: src/atbcmder/ui/copy_dialog.py:371
@@ -5004,46 +5631,57 @@ msgid "Options"
 msgstr "Indstillinger"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:225
+#: cmd:cm_OptionsDirectory_SortCheck:0
 msgid "OptionsDirectory SortCheck"
 msgstr "OptionsDirectory SortCheck"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:229
+#: cmd:cm_OptionsFileHotlist:0
 msgid "OptionsFileHotlist"
 msgstr "OptionsFileHotlist"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:235
+#: cmd:cm_OptionsIgnoreList:0
 msgid "OptionsIgnoreList"
 msgstr "OptionsIgnoreList"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
+#: cmd:cm_OptionsLeftPanel:0
 msgid "OptionsLeftPanel"
 msgstr "Indstillinger Venstrepanel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:240
+#: cmd:cm_OptionsMisc:0
 msgid "OptionsMisc"
 msgstr "ValgDisc"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:241
+#: cmd:cm_OptionsPanel:0
 msgid "OptionsPanel"
 msgstr "Indstillingspanel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:243
+#: cmd:cm_OptionsPreview:0
 msgid "OptionsPreview"
 msgstr "ValgPreview"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:244
+#: cmd:cm_OptionsRightPanel:0
 msgid "OptionsRightPanel"
 msgstr "Indstillinger Højre Panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:245
+#: cmd:cm_OptionsTabs:0
 msgid "OptionsTabs"
 msgstr "Indstillinger-faner"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:248
+#: cmd:cm_OptionsTree:0
 msgid "OptionsTree"
 msgstr "OptionsTree"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:249
+#: cmd:cm_OptionsView:0
 msgid "OptionsView"
 msgstr "Indstillinger Vis"
 
@@ -5051,7 +5689,7 @@ msgstr "Indstillinger Vis"
 msgid "Other options"
 msgstr "Andre indstillinger"
 
-#: src/atbcmder/ui/main_window.py:1848
+#: src/atbcmder/ui/main_window.py:1977
 msgid "Other..."
 msgstr "Andre..."
 
@@ -5070,8 +5708,8 @@ msgstr "Outputdestination:"
 #: src/atbcmder/ui/archive_dlg.py:398
 #: src/atbcmder/ui/copy_dialog.py:142
 #: src/atbcmder/ui/copy_dialog.py:150
-#: src/atbcmder/ui/dialogs.py:248
-#: src/atbcmder/ui/dialogs.py:300
+#: src/atbcmder/ui/dialogs.py:247
+#: src/atbcmder/ui/dialogs.py:299
 #: src/atbcmder/ui/options/page_operations.py:39
 #: src/atbcmder/ui/options/page_operations.py:47
 #: src/atbcmder/ui/options/page_operations.py:133
@@ -5080,8 +5718,8 @@ msgid "Overwrite"
 msgstr "Overskriv"
 
 #: src/atbcmder/ui/archive_dlg.py:400
-#: src/atbcmder/ui/dialogs.py:249
-#: src/atbcmder/ui/dialogs.py:301
+#: src/atbcmder/ui/dialogs.py:248
+#: src/atbcmder/ui/dialogs.py:300
 msgid "Overwrite All"
 msgstr "Overskriv alle"
 
@@ -5118,10 +5756,11 @@ msgid "Pack Files into Archive"
 msgstr "Pak filer i arkivet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:251
+#: cmd:cm_PackFiles:0
 msgid "Pack files into archive"
 msgstr "Pak filer ind i arkivet"
 
-#: src/atbcmder/ui/main_window.py:1853
+#: src/atbcmder/ui/main_window.py:1982
 msgid "Pack here..."
 msgstr "Pak her..."
 
@@ -5134,6 +5773,7 @@ msgid "Packer"
 msgstr "Pakkeprogram"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:252
+#: cmd:cm_PackerConfig:0
 msgid "Packer configuration"
 msgstr "Pakkerkonfiguration"
 
@@ -5141,10 +5781,25 @@ msgstr "Pakkerkonfiguration"
 msgid "Packing files..."
 msgstr "Pakker filer..."
 
+msgid "Page Count:"
+msgstr ""
+
+msgid "Page Number"
+msgstr ""
+
+msgid "Page Size (Page 1):"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
 msgid "Parameters:"
 msgstr "Parametre:"
+
+msgid "Password Protected"
+msgstr ""
+
+msgid "Password Required"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:139
 #: src/atbcmder/ui/archive_dlg.py:252
@@ -5154,8 +5809,8 @@ msgstr "Parametre:"
 msgid "Password:"
 msgstr "Adgangskode:"
 
-#: src/atbcmder/ui/main_window.py:1896
-#: src/atbcmder/ui/main_window.py:1947
+#: src/atbcmder/ui/main_window.py:2025
+#: src/atbcmder/ui/main_window.py:2076
 msgid "Paste"
 msgstr "Sæt ind"
 
@@ -5163,6 +5818,7 @@ msgstr "Sæt ind"
 msgid "Paste From Clipboard"
 msgstr "Indsæt fra udklipsholder"
 
+#: cmd:cm_PasteAsMove:0
 msgid "Paste as move"
 msgstr "Indsæt som flytning"
 
@@ -5170,6 +5826,7 @@ msgstr "Indsæt som flytning"
 msgid "Paste from Clipboard"
 msgstr "Indsæt fra udklipsholder"
 
+#: cmd:cm_PasteFromClipboard:0
 msgid "Paste from clipboard"
 msgstr "Indsæt fra udklipsholder"
 
@@ -5188,9 +5845,9 @@ msgstr "Sti i forhold til:"
 msgid "Path:"
 msgstr "Sti:"
 
-#: src/atbcmder/ui/dialogs.py:97
-#: src/atbcmder/ui/dialogs.py:124
-#: src/atbcmder/ui/dialogs.py:202
+#: src/atbcmder/ui/dialogs.py:96
+#: src/atbcmder/ui/dialogs.py:123
+#: src/atbcmder/ui/dialogs.py:201
 #: src/atbcmder/ui/universal_viewer/media_panel.py:269
 #: src/atbcmder/ui/universal_viewer/media_panel.py:326
 msgid "Pause"
@@ -5201,10 +5858,14 @@ msgid "Pause Copy Operation"
 msgstr "Sæt kopiering på pause"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:253
+#: cmd:cm_PauseCopy:0
 msgid "PauseCopy"
 msgstr "PauseCopy"
 
-#: src/atbcmder/ui/dialogs.py:208
+msgid "Paused"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Pause."
 
@@ -5231,11 +5892,29 @@ msgstr "Tilladelser (UNIX)"
 msgid "Play"
 msgstr "Spil"
 
+msgid "Play / Pause"
+msgstr ""
+
+msgid "Play / Pause (Space)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:495
 msgid "Play Wave File"
 msgstr "Afspil Wave-fil"
 
-#: src/atbcmder/ui/main_window.py:4750
+msgid "Play in background"
+msgstr ""
+
+msgid "Playback Speed ([ / ])"
+msgstr ""
+
+msgid "Playing"
+msgstr ""
+
+msgid "Playlist (%d videos)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:4894
 msgid "Please select files to rename first."
 msgstr "Vælg de filer, der skal omdøbes først."
 
@@ -5245,6 +5924,8 @@ msgstr "Plugin"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:242
 #: src/atbcmder/core/commands/dummy_i18n.py:254
+#: cmd:cm_PluginsSetup:0
+#: cmd:cm_OptionsPlugins:0
 msgid "Plugins configuration"
 msgstr "Plugins konfiguration"
 
@@ -5261,7 +5942,7 @@ msgstr "Port:"
 msgid "Preferences"
 msgstr "Præferencer"
 
-#: src/atbcmder/ui/main_window.py:1667
+#: src/atbcmder/ui/main_window.py:1791
 msgid "Preferences..."
 msgstr "Præferencer..."
 
@@ -5273,10 +5954,12 @@ msgid "Prev"
 msgstr "Forrige"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:255
+#: cmd:cm_PrevField:0
 msgid "PrevField"
 msgstr "PrevField"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:258
+#: cmd:cm_PrevView:0
 msgid "PrevView"
 msgstr "PrevView"
 
@@ -5293,11 +5976,21 @@ msgstr "Forhåndsvisning af indhold:"
 msgid "Previous Difference"
 msgstr "Tidligere forskel"
 
+msgid "Previous File (P)"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:105
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:509
 msgid "Previous Page"
 msgstr "Forrige side"
 
+msgid "Previous Track"
+msgstr ""
+
+msgid "Previous Video (P)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:349
 msgid "Previous chapter"
 msgstr "Forrige kapitel"
 
@@ -5305,11 +5998,16 @@ msgstr "Forrige kapitel"
 msgid "Previous in History"
 msgstr "Tidligere i Historie"
 
+msgid "Previous match (Shift+F3)"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:256
+#: cmd:cm_PrevTab:0
 msgid "Previous tab"
 msgstr "Forrige fane"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:257
+#: cmd:cm_PrevTabCtrl:0
 msgid "Previous tab (Ctrl)"
 msgstr "Forrige fane (Ctrl)"
 
@@ -5326,6 +6024,7 @@ msgid "Print File"
 msgstr "Udskriv fil"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:259
+#: cmd:cm_Printer:0
 msgid "Printer"
 msgstr "Printer"
 
@@ -5334,10 +6033,13 @@ msgid "Priority"
 msgstr "Prioritet"
 
 #: src/atbcmder/ui/archive_dlg.py:419
-#: src/atbcmder/ui/dialogs.py:136
-#: src/atbcmder/ui/dialogs.py:154
+#: src/atbcmder/ui/dialogs.py:135
+#: src/atbcmder/ui/dialogs.py:153
 msgid "Processing: %s"
 msgstr "Behandler: %s"
+
+msgid "Producer:"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_viewer.py:141
 #: src/atbcmder/ui/options/page_editor.py:108
@@ -5349,10 +6051,11 @@ msgstr "Programsti:"
 msgid "Programs"
 msgstr "Programmer"
 
-#: src/atbcmder/ui/main_window.py:1903
-#: src/atbcmder/ui/main_window.py:1968
+#: src/atbcmder/ui/main_window.py:2032
+#: src/atbcmder/ui/main_window.py:2097
 #: src/atbcmder/ui/options/page_toolbar.py:227
 #: src/atbcmder/core/commands/dummy_i18n.py:260
+#: cmd:cm_Properties:0
 msgid "Properties"
 msgstr "Egenskaber"
 
@@ -5362,6 +6065,7 @@ msgid "Properties - %s"
 msgstr "Egenskaber - %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:306
+#: cmd:cm_SetFileProperties:0
 msgid "Properties / attributes"
 msgstr "Egenskaber / attributter"
 
@@ -5400,6 +6104,7 @@ msgid "Quick Connect to FTP"
 msgstr "Hurtig tilslutning til FTP"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:104
+#: cmd:cm_FTPQuickConnect:0
 msgid "Quick FTP connect"
 msgstr "Hurtig FTP-forbindelse"
 
@@ -5437,38 +6142,46 @@ msgid "Quick Search: Uncheck All"
 msgstr "Hurtig søgning: Fjern markeringen i alle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:261
+#: cmd:cm_QuickFilter:0
 msgid "Quick filter"
 msgstr "Hurtigt filter"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:264
+#: cmd:cm_QuickOptions:0
 msgid "Quick options"
 msgstr "Hurtige muligheder"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:265
+#: cmd:cm_QuickSearch:0
 msgid "Quick search"
 msgstr "Hurtig søgning"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:268
+#: cmd:cm_QuickView:0
 msgid "Quick view (preview)"
 msgstr "Hurtig visning (forhåndsvisning)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:262
+#: cmd:cm_QuickFilter_checkAll:0
 msgid "QuickFilter checkAll"
 msgstr "QuickFilter checkAll"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:263
+#: cmd:cm_QuickFilter_uncheckAll:0
 msgid "QuickFilter uncheckAll"
 msgstr "QuickFilter fjern markeringen i Alle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:266
+#: cmd:cm_QuickSearch_checkAll:0
 msgid "QuickSearch checkAll"
 msgstr "Hurtigsøgning checkAlle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:267
+#: cmd:cm_QuickSearch_uncheckAll:0
 msgid "QuickSearch uncheckAll"
 msgstr "Hurtigsøgning fjern markeringen i Alle"
 
-#: src/atbcmder/ui/main_window.py:1475
+#: src/atbcmder/ui/main_window.py:1599
 msgid "Re&verse Order"
 msgstr "O&mvendt sortering"
 
@@ -5516,7 +6229,7 @@ msgstr "Årsag"
 msgid "Redo Last Action"
 msgstr "Gentag sidste handling"
 
-#: src/atbcmder/ui/main_window.py:1918
+#: src/atbcmder/ui/main_window.py:2047
 msgid "Refresh"
 msgstr "Opdater"
 
@@ -5545,16 +6258,22 @@ msgid "Refresh file list"
 msgstr "Opdater fillisten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:270
+#: cmd:cm_RefreshNetwork:0
 msgid "Refresh network connections"
 msgstr "Opdater netværksforbindelser"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:269
+#: cmd:cm_Refresh:0
 msgid "Refresh panel"
 msgstr "Opdater panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:271
+#: cmd:cm_RefreshNoClear:0
 msgid "RefreshNoClear"
 msgstr "RefreshNoClear"
+
+msgid "Regex"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "Relative"
@@ -5565,6 +6284,7 @@ msgstr "Pårørende"
 msgid "Relative Path"
 msgstr "Relativ vej"
 
+#: src/atbcmder/ui/main_window.py:1810
 msgid "Release &Notes"
 msgstr "Udgivelses- &bemærkninger"
 
@@ -5572,7 +6292,10 @@ msgstr "Udgivelses- &bemærkninger"
 msgid "Reload"
 msgstr "Genindlæs"
 
-#: src/atbcmder/ui/main_window.py:1596
+msgid "Reload File"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1720
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Genindlæs seneste anvendte Favoritfaneblad"
 
@@ -5583,6 +6306,9 @@ msgstr "Husk adgangskode"
 #: src/atbcmder/ui/connection_manager_dialog.py:145
 msgid "Remember password (stored in system keychain)"
 msgstr "Husk adgangskode (gemt i systemnøglering)"
+
+msgid "Remember password for this session"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:143
 #: src/atbcmder/ui/network_connection_dialog.py:88
@@ -5599,19 +6325,20 @@ msgid "Remove Irrelevant Hotlist Entries"
 msgstr "Fjern irrelevante hotlisteposter"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
+#: cmd:cm_OptionsDirectoryHotlist_RemoveIrrelevant:0
 msgid "Remove irrelevant dir hotlist"
 msgstr "Fjern irrelevant dir-hotliste"
 
-#: src/atbcmder/ui/main_window.py:1108
-#: src/atbcmder/ui/main_window.py:1874
-#: src/atbcmder/ui/dialogs.py:252
-#: src/atbcmder/ui/dialogs.py:304
+#: src/atbcmder/ui/main_window.py:1232
+#: src/atbcmder/ui/main_window.py:2003
+#: src/atbcmder/ui/dialogs.py:251
+#: src/atbcmder/ui/dialogs.py:303
 #: src/atbcmder/ui/options/page_favorite_tabs.py:54
 #: src/atbcmder/ui/options/page_favorite_tabs.py:104
 msgid "Rename"
 msgstr "Omdøb"
 
-#: src/atbcmder/ui/main_window.py:3271
+#: src/atbcmder/ui/main_window.py:3401
 msgid "Rename '%s' to:"
 msgstr "Omdøb '%s' til:"
 
@@ -5619,7 +6346,7 @@ msgstr "Omdøb '%s' til:"
 msgid "Rename Errors"
 msgstr "Omdøb fejl"
 
-#: src/atbcmder/ui/main_window.py:3270
+#: src/atbcmder/ui/main_window.py:3400
 #: src/atbcmder/ui/options/page_hotkeys.py:362
 msgid "Rename File"
 msgstr "Omdøb fil"
@@ -5628,8 +6355,8 @@ msgstr "Omdøb fil"
 msgid "Rename File In-Place"
 msgstr "Omdøb fil på stedet"
 
-#: src/atbcmder/ui/main_window.py:2525
-#: src/atbcmder/ui/file_panel.py:1323
+#: src/atbcmder/ui/main_window.py:2654
+#: src/atbcmder/ui/file_panel.py:1355
 msgid "Rename Tab"
 msgstr "Omdøb fane"
 
@@ -5645,25 +6372,46 @@ msgid "Rename copied"
 msgstr "Omdøb kopieret"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:272
+#: cmd:cm_Rename:0
 msgid "Rename selected file"
 msgstr "Omdøb den valgte fil"
 
+#: cmd:cm_RenameOnly:0
 msgid "Rename selected file (inline)"
 msgstr "Omdøb valgt fil (inline)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
+#: cmd:cm_RenameNoDialog:0
 msgid "RenameNoDialog"
 msgstr "RenameNoDialog"
+
+msgid "Reopen with Encoding"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_packer.py:111
 msgid "Repeat password when packing"
 msgstr "Gentag adgangskoden ved pakning"
 
+msgid "Replace"
+msgstr ""
+
+msgid "Replace All"
+msgstr ""
+
+msgid "Replace all matches"
+msgstr ""
+
+msgid "Replace current match"
+msgstr ""
+
+msgid "Replace with..."
+msgstr ""
+
 #: src/atbcmder/ui/multi_rename.py:104
 msgid "Replace with:"
 msgstr "Erstat med:"
 
-#: src/atbcmder/ui/main_window.py:1591
+#: src/atbcmder/ui/main_window.py:1715
 msgid "Resave on the last Favorite Tabs loaded"
 msgstr "Gem seneste Favoritfaneblad"
 
@@ -5684,6 +6432,9 @@ msgstr "Nulstil standarder"
 msgid "Reset Zoom"
 msgstr "Nulstil zoom"
 
+msgid "Restore Audio Player"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:107
 msgid "Restore Backup"
 msgstr "Gendan sikkerhedskopi"
@@ -5700,7 +6451,7 @@ msgstr "Gendan standard UI-font"
 msgid "Restore Previous Selection"
 msgstr "Gendan tidligere valg"
 
-#: src/atbcmder/ui/main_window.py:1249
+#: src/atbcmder/ui/main_window.py:1373
 msgid "Restore Selection"
 msgstr "Gendan markering"
 
@@ -5717,23 +6468,29 @@ msgid "Restore default sorting"
 msgstr "Gendan standardsortering"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:276
+#: cmd:cm_RestoreWindow:0
 msgid "Restore window"
 msgstr "Gendan vindue"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:274
+#: cmd:cm_RestoreSelection:0
 msgid "RestoreSelection"
 msgstr "Gendan Valg"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:275
+#: cmd:cm_RestoreTabs:0
 msgid "RestoreTabs"
 msgstr "Gendan faner"
 
-#: src/atbcmder/ui/dialogs.py:126
-#: src/atbcmder/ui/dialogs.py:207
+#: src/atbcmder/ui/dialogs.py:125
+#: src/atbcmder/ui/dialogs.py:206
 msgid "Resume"
 msgstr "Genoptag"
 
-#: src/atbcmder/ui/dialogs.py:203
+msgid "Resumed from %s"
+msgstr ""
+
+#: src/atbcmder/ui/dialogs.py:202
 msgid "Resuming... Please wait."
 msgstr "Genoptager... Vent venligst."
 
@@ -5741,7 +6498,7 @@ msgstr "Genoptager... Vent venligst."
 msgid "Reuse existing tab when possible"
 msgstr "&Genbrug eksisterende faneblad, hvis muligt"
 
-#: src/atbcmder/ui/main_window.py:1910
+#: src/atbcmder/ui/main_window.py:2039
 msgid "Reveal in Finder"
 msgstr "Afsløre i Finder"
 
@@ -5754,12 +6511,17 @@ msgid "Reverse Sorting Order"
 msgstr "Omvendt sorteringsrækkefølge"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:365
+#: cmd:cm_SortReverse:0
 msgid "Reverse sort order"
 msgstr "Omvendt sorteringsrækkefølge"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:277
+#: cmd:cm_ReverseOrder:0
 msgid "ReverseOrder"
 msgstr "Omvendt rækkefølge"
+
+msgid "Rewind 10s (Left Arrow)"
+msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:265
 #: src/atbcmder/ui/sync_dirs_dlg.py:444
@@ -5786,11 +6548,21 @@ msgstr "Ret mangler"
 msgid "Root Directory Access Granted"
 msgstr "Root Directory-adgang givet"
 
-#: src/atbcmder/ui/main_window.py:1333
+msgid "Rotate 90° (R)"
+msgstr ""
+
+msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate: %d°"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1457
 msgid "Run &Terminal"
 msgstr "Åbn terminal (komman&do-prompt)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:279
+#: cmd:cm_RunScript:0
 msgid "Run Lua script"
 msgstr "Kør Lua script"
 
@@ -5799,6 +6571,7 @@ msgid "Run Script"
 msgstr "Kør script"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:280
+#: cmd:cm_RunTerm:0
 msgid "Run Terminal"
 msgstr "Kør Terminal"
 
@@ -5808,6 +6581,7 @@ msgid "Run in terminal"
 msgstr "Kør i terminal"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:281
+#: cmd:cm_RuntimeProperties:0
 msgid "Runtime properties"
 msgstr "Kørselsegenskaber"
 
@@ -5835,10 +6609,8 @@ msgstr ""
 "SMB-forbindelse kræver et sharenavn i stien (f.eks. smb://host/S"
 "hareName)"
 
-#: src/atbcmder/ui/editor.py:31
-#: src/atbcmder/ui/editor.py:146
-msgid "Save"
-msgstr "&Gem"
+msgid "Save &As..."
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -5847,6 +6619,9 @@ msgstr "Gem alle faner"
 #: src/atbcmder/ui/archive_dlg.py:321
 msgid "Save Archive"
 msgstr "Gem arkiv"
+
+msgid "Save As"
+msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:174
 msgid "Save Checksums"
@@ -5864,6 +6639,9 @@ msgstr "Gem forbindelse"
 msgid "Save Current Selection"
 msgstr "Gem det aktuelle valg"
 
+msgid "Save Error"
+msgstr ""
+
 msgid "Save Favorite Tabs"
 msgstr "Gem yndlingsfaner"
 
@@ -5871,11 +6649,11 @@ msgstr "Gem yndlingsfaner"
 msgid "Save File Position"
 msgstr "Gem filposition"
 
-#: src/atbcmder/ui/main_window.py:1631
+#: src/atbcmder/ui/main_window.py:1755
 msgid "Save Position"
 msgstr "Ge&m vinduesposition"
 
-#: src/atbcmder/ui/main_window.py:1244
+#: src/atbcmder/ui/main_window.py:1368
 msgid "Save Selection"
 msgstr "Gem valg"
 
@@ -5883,16 +6661,16 @@ msgstr "Gem valg"
 msgid "Save Selection State"
 msgstr "Gem valgtilstand"
 
-#: src/atbcmder/ui/main_window.py:3468
+#: src/atbcmder/ui/main_window.py:3599
 #: src/atbcmder/ui/options/page_hotkeys.py:379
 msgid "Save Selection to File"
 msgstr "Gem markering til fil"
 
-#: src/atbcmder/ui/main_window.py:1254
+#: src/atbcmder/ui/main_window.py:1378
 msgid "Save Selection to File..."
 msgstr "Gem markering til fil..."
 
-#: src/atbcmder/ui/main_window.py:1638
+#: src/atbcmder/ui/main_window.py:1762
 msgid "Save Settings"
 msgstr "&Gem indstillinger"
 
@@ -5903,30 +6681,31 @@ msgstr "Fanen Gem"
 msgid "Save Tabs"
 msgstr "Gem faner"
 
-#: src/atbcmder/ui/file_panel.py:1342
+#: src/atbcmder/ui/file_panel.py:1374
 msgid "Save Tabs to File"
 msgstr "Gem faner til fil"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:319
+#: src/atbcmder/ui/connection_manager_dialog.py:322
 msgid "Save and connect to this server"
 msgstr "Gem og opret forbindelse til denne server"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:313
+#: src/atbcmder/ui/connection_manager_dialog.py:316
 msgid "Save changes to this connection"
 msgstr "Gem ændringer af denne forbindelse"
 
-#: src/atbcmder/ui/main_window.py:1568
-#: src/atbcmder/ui/main_window.py:1586
-#: src/atbcmder/ui/file_panel.py:1353
+#: src/atbcmder/ui/main_window.py:1692
+#: src/atbcmder/ui/main_window.py:1710
+#: src/atbcmder/ui/file_panel.py:1385
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr "Gem aktuelt faneblad som nyt Favoritfaneblad"
 
-#: src/atbcmder/ui/main_window.py:1632
-#: src/atbcmder/ui/main_window.py:1633
+#: src/atbcmder/ui/main_window.py:1756
+#: src/atbcmder/ui/main_window.py:1757
 msgid "Save current window position, size and splitter proportions"
 msgstr "Gem den aktuelle vinduesposition, størrelse og splitterproportioner"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:290
+#: cmd:cm_SaveTab:0
 msgid "Save tab"
 msgstr "Fanen Gem"
 
@@ -5940,36 +6719,44 @@ msgstr "Gem disse muligheder som standard"
 msgid "Save to File"
 msgstr "Gem til fil"
 
+msgid "Save with Encoding"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:286
+#: cmd:cm_SaveCommandLine:0
 msgid "SaveCommandLine"
 msgstr "Gem kommandolinje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:287
+#: cmd:cm_SaveFilePosition:0
 msgid "SaveFilePosition"
 msgstr "SaveFilePosition"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:288
+#: cmd:cm_SaveSelection:0
 msgid "SaveSelection"
 msgstr "Gem Valg"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:289
+#: cmd:cm_SaveSelectionToFile:0
 msgid "SaveSelectionToFile"
 msgstr "SaveSelectionToFile"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:291
+#: cmd:cm_SaveTabs:0
 msgid "SaveTabs"
 msgstr "Gem faner"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:475
+#: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
 msgid "Saved"
 msgstr "Gemt"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:261
+#: src/atbcmder/ui/connection_manager_dialog.py:263
 msgid "Saved Connections"
 msgstr "Gemte forbindelser"
 
-#: src/atbcmder/core/fs_model.py:1672
+#: src/atbcmder/core/fs_model.py:1759
 msgid "Scanning... %d dirs, %d files"
 msgstr "Scanner... %d dirs, %d filer"
 
@@ -5982,6 +6769,7 @@ msgid "Script Manager"
 msgstr "Script Manager"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:292
+#: cmd:cm_ScriptManager:0
 msgid "Script manager"
 msgstr "Script manager"
 
@@ -5991,8 +6779,14 @@ msgstr "Script manager"
 msgid "Search"
 msgstr "Søg"
 
+msgid "Search (Ctrl+F)"
+msgstr ""
+
 msgid "Search Configuration"
 msgstr "Søgekonfiguration"
+
+msgid "Search Document (Ctrl+F)"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
@@ -6001,6 +6795,7 @@ msgstr "STORE og små bogstaver"
 msgid "Search configuration is available via the search dialog options."
 msgstr "Søgekonfiguration er tilgængelig via søgedialogens indstillinger."
 
+#: cmd:cm_Search:0
 msgid "Search files"
 msgstr "Søg filer"
 
@@ -6013,6 +6808,7 @@ msgid "Search for Files"
 msgstr "Søg efter filer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:111
+#: cmd:cm_FileSearch:0
 msgid "Search for files"
 msgstr "Søg efter filer"
 
@@ -6043,6 +6839,7 @@ msgid "Search in directory:"
 msgstr "Søg i mappe:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:293
+#: cmd:cm_SearchInFiles:0
 msgid "Search in files"
 msgstr "Søg i filer"
 
@@ -6053,6 +6850,9 @@ msgstr "Søgeresultater"
 #: src/atbcmder/ui/search_dlg.py:292
 msgid "Search stopped. %d %s found."
 msgstr "Søgningen stoppede. %d %s fundet."
+
+msgid "Search text in PDF..."
+msgstr ""
 
 #: src/atbcmder/ui/hotlist_popup.py:24
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:140
@@ -6069,17 +6869,20 @@ msgid "Search:"
 msgstr "Søg:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:294
+#: cmd:cm_SearchInNext:0
 msgid "SearchInNext"
 msgstr "SearchInNext"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:295
+#: cmd:cm_SearchInPrev:0
 msgid "SearchInPrev"
 msgstr "SøgInForrige"
 
-#: src/atbcmder/ui/main_window.py:5156
+#: src/atbcmder/ui/main_window.py:5280
 msgid "Searching with Spotlight..."
 msgstr "Søger med Spotlight..."
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:370
 msgid "Search…"
 msgstr "Søg..."
 
@@ -6095,15 +6898,28 @@ msgstr "Sekundær genvej:"
 msgid "Secure Delete (Wipe) Files"
 msgstr "Sikker sletning (slet) filer"
 
-#: src/atbcmder/ui/main_window.py:1187
+#: src/atbcmder/ui/main_window.py:1311
 msgid "Secure Delete (Wipe)..."
 msgstr "Sikker sletning (slet)..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:412
+#: cmd:cm_Wipe:0
 msgid "Securely delete (wipe)"
 msgstr "Slet sikkert (slet)"
 
-#: src/atbcmder/ui/main_window.py:1202
+msgid "Security:"
+msgstr ""
+
+msgid "Sel: %d chars"
+msgstr ""
+
+msgid "Sel: %d chars (%s)"
+msgstr ""
+
+msgid "Select &All"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1326
 msgid "Select All"
 msgstr "Vælg &alt"
 
@@ -6129,7 +6945,7 @@ msgstr "Marker alle med samme &navn"
 msgid "Select All with Same Name and E&xtension"
 msgstr "Marker alle med samme navn og &udvidelse"
 
-#: src/atbcmder/ui/main_window.py:1783
+#: src/atbcmder/ui/main_window.py:1912
 msgid "Select Application"
 msgstr "Vælg Applikation"
 
@@ -6153,12 +6969,12 @@ msgstr "Vælg Directory"
 msgid "Select Everything"
 msgstr "Vælg Alt"
 
-#: src/atbcmder/ui/main_window.py:4827
+#: src/atbcmder/ui/main_window.py:4971
 #: src/atbcmder/ui/options/page_hotkeys.py:270
 msgid "Select Group"
 msgstr "Vælg Gruppe"
 
-#: src/atbcmder/ui/main_window.py:1219
+#: src/atbcmder/ui/main_window.py:1343
 msgid "Select Group (Wildcard)..."
 msgstr "Vælg gruppe (jokertegn)..."
 
@@ -6175,7 +6991,7 @@ msgstr "Vælg ikon"
 msgid "Select Input File"
 msgstr "Vælg Input File"
 
-#: src/atbcmder/ui/main_window.py:1231
+#: src/atbcmder/ui/main_window.py:1355
 msgid "Select Matching Extension"
 msgstr "Vælg Matchende udvidelse"
 
@@ -6187,11 +7003,15 @@ msgstr "Vælg Output Directory"
 msgid "Select Search Start Directory"
 msgstr "Vælg Søg Start Directory"
 
+msgid "Select Subtitle File"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:296
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Select all"
 msgstr "Vælg &alt"
 
+#: cmd:cm_MarkMarkAll:0
 msgid "Select all items in current panel"
 msgstr "Vælg alle elementer i det aktuelle panel"
 
@@ -6234,6 +7054,7 @@ msgid "Select log file"
 msgstr "Vælg logfil"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:297
+#: cmd:cm_SelectOrDeselectFile:0
 msgid "Select or deselect file"
 msgstr "Vælg eller fravælg fil"
 
@@ -6244,30 +7065,35 @@ msgstr "Vælg program"
 msgid "Select tab set:"
 msgstr "Vælg fanesæt:"
 
+#: cmd:cm_SelectAll:0
 msgid "SelectAll"
 msgstr "Vælg Alle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
+#: cmd:cm_SelectSave:0
 msgid "SelectSave"
 msgstr "Vælg Gem"
 
-#: src/atbcmder/ui/main_window.py:5357
+#: src/atbcmder/ui/main_window.py:5483
 msgid "Selected"
 msgstr "Valgt"
 
-#: src/atbcmder/ui/main_window.py:5227
+#: src/atbcmder/ui/main_window.py:5353
 msgid "Selected %d visible items"
 msgstr "Valgte %d synlige elementer"
+
+msgid "Selected characters and byte size"
+msgstr ""
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Selected items"
 msgstr "Udvalgte varer"
 
-#: src/atbcmder/ui/main_window.py:5230
+#: src/atbcmder/ui/main_window.py:5356
 msgid "Selection cleared"
 msgstr "Valget er ryddet"
 
-#: src/atbcmder/ui/main_window.py:5236
+#: src/atbcmder/ui/main_window.py:5362
 msgid "Selection inverted"
 msgstr "Udvælgelse omvendt"
 
@@ -6275,42 +7101,45 @@ msgstr "Udvælgelse omvendt"
 msgid "Semantic Command Help"
 msgstr "Semantisk kommando hjælp"
 
-#: src/atbcmder/ui/main_window.py:5209
+#: src/atbcmder/ui/main_window.py:5335
 msgid "Semantic Command History"
 msgstr "Semantisk kommando historie"
 
-#: src/atbcmder/ui/main_window.py:4977
+#: src/atbcmder/ui/main_window.py:5121
 #: src/atbcmder/ui/options/page_semantic_filter.py:185
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_hotkeys.py:389
 #: src/atbcmder/core/commands/dummy_i18n.py:299
+#: cmd:cm_SemanticFilter:0
 msgid "Semantic Filter"
 msgstr "Semantisk filter"
 
-#: src/atbcmder/ui/main_window.py:5322
+#: src/atbcmder/ui/main_window.py:5448
 msgid "Semantic Filter cancelled after navigation"
 msgstr "Semantisk filter annulleret efter navigation"
 
-#: src/atbcmder/ui/main_window.py:5101
+#: src/atbcmder/ui/main_window.py:5225
 msgid "Semantic Filter closed"
 msgstr "Semantisk filter lukket"
 
-#: src/atbcmder/ui/main_window.py:4966
+#: src/atbcmder/ui/main_window.py:5110
 msgid "Semantic Filter is disabled in Preferences"
 msgstr "Semantisk filter er deaktiveret i Præferencer"
 
-#: src/atbcmder/ui/main_window.py:5114
+#: src/atbcmder/ui/main_window.py:5238
 msgid "Semantic Filter only supports local macOS folders"
 msgstr "Semantisk filter understøtter kun lokale macOS-mapper"
 
+#: src/atbcmder/core/semantic_filter.py:449
 msgid "Semantic Filter requires macOS Spotlight (mdfind)"
 msgstr "Semantisk filter kræver macOS Spotlight (mdfind)"
 
+#: src/atbcmder/core/semantic_filter.py:571
 msgid "Semantic filter failed: %s"
 msgstr "Semantisk filter mislykkedes: %s"
 
-#: src/atbcmder/ui/main_window.py:5274
-#: src/atbcmder/ui/main_window.py:5385
+#: src/atbcmder/ui/main_window.py:5400
+#: src/atbcmder/ui/main_window.py:5511
 msgid "Semantic: %s"
 msgstr "Semantisk: %s"
 
@@ -6319,6 +7148,7 @@ msgid "Send Selected via Email"
 msgstr "Send udvalgte via e-mail"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
+#: cmd:cm_SendByEmail:0
 msgid "SendByEmail"
 msgstr "Send med e-mail"
 
@@ -6329,6 +7159,9 @@ msgstr "Følsom"
 #: src/atbcmder/ui/options/page_toolbar.py:239
 msgid "Separator"
 msgstr "Separator"
+
+msgid "Sepia Theme"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:391
 msgid "Set All File Properties"
@@ -6398,67 +7231,82 @@ msgstr "Indstil målkatalog lig med kilde"
 msgid "Set UI Font"
 msgstr "Indstil UI-skrifttype"
 
-#: src/atbcmder/ui/main_window.py:5019
+#: src/atbcmder/ui/main_window.py:5145
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr "Indstil en API-nøgle, model og API-base-URL i Præferencer."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:303
+#: cmd:cm_SetCurDir:0
 msgid "Set current directory"
 msgstr "Indstil den aktuelle mappe"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:305
+#: cmd:cm_SetFileDate:0
 msgid "Set file date/time"
 msgstr "Indstil fildato/tid"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:110
+#: cmd:cm_FileNameColor:0
 msgid "Set filename color"
 msgstr "Indstil filnavnets farve"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:301
+#: cmd:cm_SetAllFileProperties:0
 msgid "SetAllFileProperties"
 msgstr "SetAllFileProperties"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:302
+#: cmd:cm_SetBookmarks:0
 msgid "SetBookmarks"
 msgstr "Sæt bogmærker"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:304
+#: cmd:cm_SetExportCommand:0
 msgid "SetExportCommand"
 msgstr "SetExportCommand"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:307
+#: cmd:cm_SetHomeDir:0
 msgid "SetHomeDir"
 msgstr "SetHomeDir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:308
+#: cmd:cm_SetImportCommand:0
 msgid "SetImportCommand"
 msgstr "SetImportCommand"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:309
+#: cmd:cm_SetLocale:0
 msgid "SetLocale"
 msgstr "SetLocale"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:310
+#: cmd:cm_SetMarkSelection:0
 msgid "SetMarkSelection"
 msgstr "SetMarkSelection"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:311
+#: cmd:cm_SetNewDir:0
 msgid "SetNewDir"
 msgstr "SetNewDir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:312
+#: cmd:cm_SetPath:0
 msgid "SetPath"
 msgstr "SetPath"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:313
+#: cmd:cm_SetPathFromHistory:0
 msgid "SetPathFromHistory"
 msgstr "SetPathFromHistory"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:314
+#: cmd:cm_SetPathFromPanel:0
 msgid "SetPathFromPanel"
 msgstr "SetPathFromPanel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:315
+#: cmd:cm_SetRelativePath:0
 msgid "SetRelativePath"
 msgstr "Indstil RelativePath"
 
@@ -6482,7 +7330,7 @@ msgstr "Del navn påkrævet"
 msgid "Shell Execute"
 msgstr "Shell Udfør"
 
-#: src/atbcmder/ui/main_window.py:1350
+#: src/atbcmder/ui/main_window.py:1474
 msgid "Sho&w Occupied Space"
 msgstr "Vis &brugt plads"
 
@@ -6490,14 +7338,15 @@ msgid "Shortcut Conflict"
 msgstr "Genvejskonflikt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:316
+#: cmd:cm_ShortcutBar:0
 msgid "ShortcutBar"
 msgstr "Genvejslinje"
 
-#: src/atbcmder/ui/main_window.py:1132
+#: src/atbcmder/ui/main_window.py:1256
 msgid "Show &File Properties"
 msgstr "E&genskaber..."
 
-#: src/atbcmder/ui/main_window.py:1423
+#: src/atbcmder/ui/main_window.py:1547
 msgid "Show &Hidden/System Files"
 msgstr "Vis skj&ulte/system-filer"
 
@@ -6606,7 +7455,7 @@ msgstr "Vis filegenskaber"
 msgid "Show Filename List"
 msgstr "Vis filnavneliste"
 
-#: src/atbcmder/ui/tree_view.py:24
+#: src/atbcmder/ui/tree_view.py:47
 msgid "Show Files"
 msgstr "Vis filer"
 
@@ -6626,8 +7475,8 @@ msgstr "Vis grafik"
 msgid "Show Horizontal Tabs"
 msgstr "Vis vandrette faner"
 
-#: src/atbcmder/ui/main_window.py:558
-#: src/atbcmder/ui/main_window.py:877
+#: src/atbcmder/ui/main_window.py:676
+#: src/atbcmder/ui/main_window.py:1000
 msgid "Show Main Window"
 msgstr "Vis hovedvindue"
 
@@ -6753,21 +7602,26 @@ msgid "Show caret"
 msgstr "Vis caret"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:25
+#: cmd:cm_Changelog:0
 msgid "Show changelog"
 msgstr "Vis ændringslog"
 
+#: cmd:cm_ShowCmdLineHistory:0
 msgid "Show command line history"
 msgstr "Vis kommandolinjehistorik"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:63
+#: cmd:cm_DirHistory:0
 msgid "Show directory history"
 msgstr "Vis bibliotekshistorik"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:64
+#: cmd:cm_DirHotList:0
 msgid "Show directory hotlist"
 msgstr "Vis mappe-hotliste"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:75
+#: cmd:cm_Drives:0
 msgid "Show drive list"
 msgstr "Vis drevliste"
 
@@ -6781,6 +7635,7 @@ msgid "Show hidden files and folders"
 msgstr "Vis skjulte filer og mapper"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
+#: cmd:cm_ShowLog:0
 msgid "Show log window"
 msgstr "Vis logvindue"
 
@@ -6789,10 +7644,12 @@ msgid "Show only valid environment variables"
 msgstr "Vis kun gyldige miljøvariabler"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:216
+#: cmd:cm_OperationsLog:0
 msgid "Show operations log"
 msgstr "Vis driftslog"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:239
+#: cmd:cm_OptionsMenu:0
 msgid "Show options menu"
 msgstr "Vis indstillingsmenu"
 
@@ -6801,13 +7658,16 @@ msgid "Show path in hotlist popup"
 msgstr "Vis sti i hotlist popup"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:347
+#: cmd:cm_ShowSysInfo:0
 msgid "Show system info"
 msgstr "Vis systemoplysninger"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
+#: cmd:cm_ShowTabOptions:0
 msgid "Show tab options"
 msgstr "Vis faneindstillinger"
 
+#: cmd:cm_ShowTabsList:0
 msgid "Show tabs list"
 msgstr "Vis faneliste"
 
@@ -6815,123 +7675,154 @@ msgstr "Vis faneliste"
 msgid "Show transparency"
 msgstr "Vis gennemsigtighed"
 
-#: src/atbcmder/ui/main_window.py:1429
+#: src/atbcmder/ui/main_window.py:1553
 msgid "Show/Hide &Toolbar"
 msgstr "Vis/skjul &værktøjslinje"
 
-#: src/atbcmder/ui/main_window.py:1435
+#: src/atbcmder/ui/main_window.py:1559
 msgid "Show/Hide Semantic Command"
 msgstr "Vis/skjul semantisk kommando"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:404
+#: cmd:cm_VisButtonbar:0
 msgid "Show/Hide Toolbar"
 msgstr "Vis/skjul værktøjslinje"
 
+msgid "Show/Hide password"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:318
+#: cmd:cm_ShowCheckBoxes:0
 msgid "ShowCheckBoxes"
 msgstr "VisCheckBoxes"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:320
+#: cmd:cm_ShowContextMenu:0
 msgid "ShowContextMenu"
 msgstr "VisContextMenu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:321
+#: cmd:cm_ShowCopyDialog:0
 msgid "ShowCopyDialog"
 msgstr "ShowCopyDialog"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:322
+#: cmd:cm_ShowCustomFieldsDialog:0
 msgid "ShowCustomFieldsDialog"
 msgstr "Vis CustomFields Dialog"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:323
+#: cmd:cm_ShowDifferences:0
 msgid "ShowDifferences"
 msgstr "Vis forskelle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:326
+#: cmd:cm_ShowExtendedByPattern:0
 msgid "ShowExtendedByPattern"
 msgstr "ShowExtendedByPattern"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:327
+#: cmd:cm_ShowExtendedView:0
 msgid "ShowExtendedView"
 msgstr "ShowExtendedView"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:328
+#: cmd:cm_ShowFilter:0
 msgid "ShowFilter"
 msgstr "VisFilter"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:329
+#: cmd:cm_ShowFolderInfo:0
 msgid "ShowFolderInfo"
 msgstr "Vis FolderInfo"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:331
+#: cmd:cm_ShowHorizontalTab:0
 msgid "ShowHorizontalTab"
 msgstr "Vis Vandret fane"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:334
+#: cmd:cm_ShowMessage:0
 msgid "ShowMessage"
 msgstr "ShowMessage"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:335
+#: cmd:cm_ShowMouseMessage:0
 msgid "ShowMouseMessage"
 msgstr "ShowMouseMessage"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:336
+#: cmd:cm_ShowMoveDialog:0
 msgid "ShowMoveDialog"
 msgstr "ShowMoveDialog"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:337
+#: cmd:cm_ShowNewTabDialog:0
 msgid "ShowNewTabDialog"
 msgstr "Vis NyTabDialog"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:338
+#: cmd:cm_ShowOptions:0
 msgid "ShowOptions"
 msgstr "Vis Indstillinger"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:339
+#: cmd:cm_ShowPanel:0
 msgid "ShowPanel"
 msgstr "Vis Panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:340
+#: cmd:cm_ShowPath:0
 msgid "ShowPath"
 msgstr "ShowPath"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:341
+#: cmd:cm_ShowProgressBar:0
 msgid "ShowProgressBar"
 msgstr "Vis ProgressBar"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:343
+#: cmd:cm_ShowRenameDialog:0
 msgid "ShowRenameDialog"
 msgstr "VisRenameDialog"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:345
+#: cmd:cm_ShowString:0
 msgid "ShowString"
 msgstr "ShowString"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:348
+#: cmd:cm_ShowTabBar:0
 msgid "ShowTabBar"
 msgstr "ShowTabBar"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:351
+#: cmd:cm_ShowTreePanel:0
 msgid "ShowTreePanel"
 msgstr "ShowTreePanel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:352
+#: cmd:cm_ShowVerticalTabs:0
 msgid "ShowVerticalTabs"
 msgstr "VisVerticalTabs"
+
+msgid "Sidebar"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:95
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:507
 msgid "Single Page"
 msgstr "Enkelt side"
 
-#: src/atbcmder/ui/main_window.py:1933
+#: src/atbcmder/ui/main_window.py:2062
 #: src/atbcmder/core/fs_model.py:71
-#: src/atbcmder/core/vfs_table_model.py:229
+#: src/atbcmder/core/tree_model.py:137
+#: src/atbcmder/core/vfs_table_model.py:234
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Size"
 msgstr "Størrelse"
 
-#: src/atbcmder/ui/main_window.py:5287
+#: src/atbcmder/ui/main_window.py:5413
 msgid "Size range: %d to %d bytes"
 msgstr "Størrelsesområde: %d til %d bytes"
 
@@ -6946,8 +7837,8 @@ msgstr "Størrelse"
 #: src/atbcmder/ui/copy_dialog.py:142
 #: src/atbcmder/ui/copy_dialog.py:150
 #: src/atbcmder/ui/copy_dialog.py:156
-#: src/atbcmder/ui/dialogs.py:250
-#: src/atbcmder/ui/dialogs.py:302
+#: src/atbcmder/ui/dialogs.py:249
+#: src/atbcmder/ui/dialogs.py:301
 #: src/atbcmder/ui/options/page_operations.py:39
 #: src/atbcmder/ui/options/page_operations.py:47
 #: src/atbcmder/ui/options/page_operations.py:53
@@ -6958,10 +7849,16 @@ msgid "Skip"
 msgstr "Spring over"
 
 #: src/atbcmder/ui/archive_dlg.py:401
-#: src/atbcmder/ui/dialogs.py:251
-#: src/atbcmder/ui/dialogs.py:303
+#: src/atbcmder/ui/dialogs.py:250
+#: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Spring alle over"
+
+msgid "Snapshot error"
+msgstr ""
+
+msgid "Snapshot saved & copied"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:443
 msgid "Sort By..."
@@ -6979,27 +7876,27 @@ msgstr "Sorter Directory Hotlist"
 msgid "Sort Folders First"
 msgstr "Sorter mapper først"
 
-#: src/atbcmder/ui/main_window.py:1923
+#: src/atbcmder/ui/main_window.py:2052
 msgid "Sort by"
 msgstr "Sorter efter"
 
-#: src/atbcmder/ui/main_window.py:1469
+#: src/atbcmder/ui/main_window.py:1593
 msgid "Sort by &Attributes"
 msgstr "Sortering efter &attributter"
 
-#: src/atbcmder/ui/main_window.py:1464
+#: src/atbcmder/ui/main_window.py:1588
 msgid "Sort by &Date"
 msgstr "Sorter&ing efter dato"
 
-#: src/atbcmder/ui/main_window.py:1454
+#: src/atbcmder/ui/main_window.py:1578
 msgid "Sort by &Extension"
 msgstr "Sortering efter t&ype"
 
-#: src/atbcmder/ui/main_window.py:1449
+#: src/atbcmder/ui/main_window.py:1573
 msgid "Sort by &Name"
 msgstr "Sortering efter &navn"
 
-#: src/atbcmder/ui/main_window.py:1459
+#: src/atbcmder/ui/main_window.py:1583
 msgid "Sort by &Size"
 msgstr "Sortering efter &størrelse"
 
@@ -7032,35 +7929,42 @@ msgid "Sort by Size"
 msgstr "Sorter efter størrelse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:354
+#: cmd:cm_SortByAttr:0
 msgid "Sort by attributes"
 msgstr "Sorter efter attributter"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:356
+#: cmd:cm_SortByContent:0
 msgid "Sort by content"
 msgstr "Sorter efter indhold"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:357
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+#: cmd:cm_SortByDate:0
 msgid "Sort by date"
 msgstr "Sorter efter dato"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:358
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+#: cmd:cm_SortByExt:0
 msgid "Sort by extension"
 msgstr "Sorter efter forlængelse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:359
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+#: cmd:cm_SortByName:0
 msgid "Sort by name"
 msgstr "Sorter efter navn"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:360
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+#: cmd:cm_SortBySize:0
 msgid "Sort by size"
 msgstr "Sorter efter størrelse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:362
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
+#: cmd:cm_SortDescending:0
 msgid "Sort descending"
 msgstr "Sorter faldende"
 
@@ -7069,10 +7973,12 @@ msgid "Sort..."
 msgstr "Sorter..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:353
+#: cmd:cm_SortBy:0
 msgid "SortBy"
 msgstr "SortBy"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:355
+#: cmd:cm_SortByByDefault:0
 msgid "SortByByDefault"
 msgstr "SortByByDefault"
 
@@ -7085,7 +7991,7 @@ msgstr "Sorteret"
 msgid "Sorting"
 msgstr "Sortering"
 
-#: src/atbcmder/ui/main_window.py:5257
+#: src/atbcmder/ui/main_window.py:5383
 msgid "Sorting applied"
 msgstr "Sortering anvendt"
 
@@ -7097,20 +8003,20 @@ msgstr "Kildekode"
 msgid "Special sorting"
 msgstr "Særlig sortering"
 
-#: src/atbcmder/ui/dialogs.py:169
+#: src/atbcmder/ui/dialogs.py:168
 msgid "Speed: %s/s"
 msgstr "Hastighed: %s/s"
 
-#: src/atbcmder/ui/dialogs.py:171
+#: src/atbcmder/ui/dialogs.py:170
 msgid "Speed: --"
 msgstr "Hastighed: --"
 
-#: src/atbcmder/ui/dialogs.py:88
-#: src/atbcmder/ui/dialogs.py:121
+#: src/atbcmder/ui/dialogs.py:87
+#: src/atbcmder/ui/dialogs.py:120
 msgid "Speed: N/A"
 msgstr "Hastighed: N/A"
 
-#: src/atbcmder/ui/main_window.py:1164
+#: src/atbcmder/ui/main_window.py:1288
 msgid "Spl&it File..."
 msgstr "&Opdel fil..."
 
@@ -7131,6 +8037,7 @@ msgid "Split Settings"
 msgstr "Split indstillinger"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:366
+#: cmd:cm_Split:0
 msgid "Split file"
 msgstr "Split fil"
 
@@ -7139,6 +8046,7 @@ msgid "Split to Files"
 msgstr "Opdel til filer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:367
+#: cmd:cm_SplitToFiles:0
 msgid "SplitToFiles"
 msgstr "SplitToFiles"
 
@@ -7146,16 +8054,16 @@ msgstr "SplitToFiles"
 msgid "Splitting file..."
 msgstr "Opdeler fil..."
 
-#: src/atbcmder/ui/main_window.py:2728
-#: src/atbcmder/ui/main_window.py:2736
+#: src/atbcmder/ui/main_window.py:2857
+#: src/atbcmder/ui/main_window.py:2865
 msgid "Spotlight Search"
 msgstr "Spotlight-søgning"
 
-#: src/atbcmder/ui/main_window.py:2749
+#: src/atbcmder/ui/main_window.py:2878
 msgid "Spotlight Search – %d result(s)"
 msgstr "Spotlight-søgning – %d resultat(er)"
 
-#: src/atbcmder/ui/main_window.py:1371
+#: src/atbcmder/ui/main_window.py:1495
 msgid "Spotlight Search..."
 msgstr "Spotlight-søgning..."
 
@@ -7163,7 +8071,7 @@ msgstr "Spotlight-søgning..."
 msgid "Spotlight search (seconds):"
 msgstr "Spotlight-søgning (sekunder):"
 
-#: src/atbcmder/ui/main_window.py:2724
+#: src/atbcmder/ui/main_window.py:2853
 msgid "Spotlight search is only available on macOS."
 msgstr "Spotlight-søgning er kun tilgængelig på macOS."
 
@@ -7228,6 +8136,7 @@ msgid "Stop Copy Operation"
 msgstr "Stop kopiering"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
+#: cmd:cm_StopCopy:0
 msgid "StopCopy"
 msgstr "StopCopy"
 
@@ -7253,8 +8162,21 @@ msgid "Stretch only large images"
 msgstr "Stræk kun store billeder"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
+#: cmd:cm_StringToFile:0
 msgid "StringToFile"
 msgstr "StringToFile"
+
+msgid "Subject:"
+msgstr ""
+
+msgid "Subtitles"
+msgstr ""
+
+msgid "Subtitles (C / V)"
+msgstr ""
+
+msgid "Subtitles Off"
+msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:180
 #: src/atbcmder/ui/archive_dlg.py:429
@@ -7273,13 +8195,13 @@ msgid "Successfully created archive: %s"
 msgstr "Oprettet arkiv: %s"
 
 msgid "Successfully renamed %d file."
-msgstr "Omdøbt %d fil."
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
 msgstr "Opdelt i %d dele."
 
-#: src/atbcmder/ui/main_window.py:1339
+#: src/atbcmder/ui/main_window.py:1463
 msgid "Swap &Panels"
 msgstr "Ombyt vind&uer"
 
@@ -7288,18 +8210,23 @@ msgid "Swap Focus Between Panels"
 msgstr "Skift fokus mellem paneler"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:122
+#: cmd:cm_FocusSwap:0
 msgid "Swap focus between panels"
 msgstr "Skift fokus mellem paneler"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:370
+#: cmd:cm_SwitchPanel:0
 msgid "Swap focus between panels (alias)"
 msgstr "Skift fokus mellem paneler (alias)"
 
-#: src/atbcmder/ui/main_window.py:1552
+#: src/atbcmder/ui/main_window.py:1676
 msgid "Switch to &Previous Tab"
 msgstr "Skift til forrige faneblad"
 
-#: src/atbcmder/ui/main_window.py:1547
+msgid "Switch to Hex Mode (2)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1671
 msgid "Switch to Nex&t Tab"
 msgstr "Skift til næs&te faneblad"
 
@@ -7315,7 +8242,10 @@ msgstr "Skift til andet panel"
 msgid "Switch to Previous View Mode"
 msgstr "Skift til forrige visningstilstand"
 
-#: src/atbcmder/ui/main_window.py:3350
+msgid "Switch to Text Mode (1)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:3481
 msgid "Symbolic Link"
 msgstr "Symbolsk link"
 
@@ -7323,7 +8253,7 @@ msgstr "Symbolsk link"
 msgid "Symbolic links"
 msgstr "Symbolske links"
 
-#: src/atbcmder/ui/main_window.py:1327
+#: src/atbcmder/ui/main_window.py:1451
 msgid "Syn&chronize dirs..."
 msgstr "Synkroniser mapper..."
 
@@ -7332,14 +8262,17 @@ msgid "Sync dirs format:"
 msgstr "Sync dirs-format:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:374
+#: cmd:cm_SyncSlaveDir:0
 msgid "Sync target dir with source"
 msgstr "Synkroniser target dir med kilden"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:372
+#: cmd:cm_SyncDirList:0
 msgid "SyncDirList"
 msgstr "SyncDirList"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:375
+#: cmd:cm_SyncWithExternal:0
 msgid "SyncWithExternal"
 msgstr "SyncWithExternal"
 
@@ -7368,6 +8301,7 @@ msgid "Synchronize Slave Directory"
 msgstr "Synkroniser Slave Directory"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:373
+#: cmd:cm_SyncDirs:0
 msgid "Synchronize directories"
 msgstr "Synkroniser mapper"
 
@@ -7390,6 +8324,9 @@ msgstr "System benchmark"
 #: src/atbcmder/ui/options/page_language.py:63
 msgid "System Language"
 msgstr "Systemsprog"
+
+msgid "TAIL"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -7415,10 +8352,12 @@ msgid "Tab width:"
 msgstr "Tabulatorbredde: "
 
 #: src/atbcmder/core/commands/dummy_i18n.py:376
+#: cmd:cm_TabsList:0
 msgid "TabsList"
 msgstr "Faneliste"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:377
+#: cmd:cm_TabsPopup:0
 msgid "TabsPopup"
 msgstr "TabsPopup"
 
@@ -7427,18 +8366,27 @@ msgid "Tag"
 msgstr "Tag"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:378
+#: cmd:cm_Tag_Expand:0
 msgid "Tag Expand"
 msgstr "Tag Udvid"
 
-#: src/atbcmder/ui/main_window.py:1344
+msgid "Tail (F5)"
+msgstr ""
+
+msgid "Tail mode active (auto-refresh)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1468
 msgid "Target &= Source"
 msgstr "Mål &= kilde"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:379
+#: cmd:cm_TargetEqualSource:0
 msgid "Target = source directory"
 msgstr "Mål = kildemappe"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:246
+#: cmd:cm_OptionsTerminal:0
 msgid "Terminal configuration"
 msgstr "Terminal konfiguration"
 
@@ -7450,6 +8398,7 @@ msgstr "Terminal:"
 #: src/atbcmder/ui/network_connection_dialog.py:180
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
+#: cmd:cm_Test:0
 msgid "Test"
 msgstr "Test"
 
@@ -7469,8 +8418,8 @@ msgstr "Test det aktuelle valg"
 msgid "Test Model API"
 msgstr "Test Model API"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:496
-#: src/atbcmder/ui/connection_manager_dialog.py:498
+#: src/atbcmder/ui/connection_manager_dialog.py:499
+#: src/atbcmder/ui/connection_manager_dialog.py:501
 msgid "Test Result"
 msgstr "Testresultat"
 
@@ -7482,7 +8431,7 @@ msgstr "Tester Model API..."
 msgid "Testing..."
 msgstr "Tester..."
 
-#: src/atbcmder/ui/connection_manager_dialog.py:487
+#: src/atbcmder/ui/connection_manager_dialog.py:490
 msgid "Testing…"
 msgstr "Tester..."
 
@@ -7491,17 +8440,35 @@ msgstr "Tester..."
 msgid "Text '%s' not found."
 msgstr "Teksten '%s' blev ikke fundet."
 
+msgid "Text (1)"
+msgstr ""
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Text Files"
 msgstr "Tekstfiler"
 
-#: src/atbcmder/ui/main_window.py:3468
-#: src/atbcmder/ui/main_window.py:3476
+#: src/atbcmder/ui/main_window.py:3599
+#: src/atbcmder/ui/main_window.py:3607
 msgid "Text Files (*.txt)"
 msgstr "Tekstfiler (*.txt)"
 
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Tekstfiler (*.txt);;Alle filer (*)"
+
+msgid "The document '%s' is password-protected. Please enter the password:"
+msgstr ""
+
+msgid ""
+"The document contains characters that cannot be encoded in %(enc"
+"oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
+"as UTF-8) before saving."
+msgstr ""
+
+msgid ""
+"The selected %d virtual file(s) total %.1f MB.\nDragging to an e"
+"xternal application requires extracting them to a temporary fold"
+"er first.\n\nDo you want to extract and continue?"
+msgstr ""
 
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
@@ -7510,7 +8477,7 @@ msgstr ""
 "Genvejen '%s' er allerede tildelt '%s' i denne sammenhæng.\nVil "
 "du overskrive den?"
 
-#: src/atbcmder/ui/main_window.py:191
+#: src/atbcmder/ui/main_window.py:219
 msgid ""
 "The volume does not have a Trash (recycle bin).\n\n\"%s\" will b"
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
@@ -7520,7 +8487,7 @@ msgstr ""
 "lettet permanent og kan ikke gendannes.\n\nVil du slette dette e"
 "lement permanent?"
 
-#: src/atbcmder/ui/main_window.py:5586
+#: src/atbcmder/ui/main_window.py:5720
 msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
@@ -7528,17 +8495,27 @@ msgstr ""
 "Der er stadig %d filhandling(er) i gang.\n\nEr du sikker på, at "
 "du vil afbryde og afslutte?"
 
+msgid "This PDF document is password-protected. Please enter the password:"
+msgstr ""
+
+msgid "Thumbnails"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:471
 msgid "Thumbnails View Mode"
 msgstr "Visningstilstand for miniaturebilleder"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:381
+#: cmd:cm_ThumbnailsView:0
 msgid "Thumbnails view"
 msgstr "Visning af miniaturebilleder"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
 msgstr "Timeouts"
+
+msgid "Title:"
+msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:84
 #: src/atbcmder/ui/copy_dialog.py:370
@@ -7565,6 +8542,9 @@ msgstr "Skift flad visningstilstand"
 msgid "Toggle Full Screen"
 msgstr "Skift fuld skærm"
 
+msgid "Toggle Fullscreen (F11 / Alt+Enter)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "Slå fuldskærmskonsol til/fra"
@@ -7573,6 +8553,9 @@ msgstr "Slå fuldskærmskonsol til/fra"
 #: src/atbcmder/ui/options/page_hotkeys.py:473
 msgid "Toggle Hidden Files"
 msgstr "Skift skjulte filer"
+
+msgid "Toggle Line Numbers (Alt+L)"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -7586,11 +8569,24 @@ msgstr "Skift Quick View Panel"
 msgid "Toggle Show/Hide Files"
 msgstr "Skift Vis/Skjul filer"
 
+msgid "Toggle Sidebar (Bookmarks, Thumbnails, Search)"
+msgstr ""
+
+msgid "Toggle Single Page / Continuous Scroll"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:436
 msgid "Toggle System Files"
 msgstr "Skift systemfiler"
 
+msgid "Toggle Tail Mode (F5)"
+msgstr ""
+
+msgid "Toggle Word Wrap (Alt+W)"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:382
+#: cmd:cm_ToggleBetweenPanels:0
 msgid "Toggle between panels"
 msgstr "Skift mellem paneler"
 
@@ -7599,30 +8595,37 @@ msgid "Toggle between search or filter"
 msgstr "Skift mellem søgning eller filtrering"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:317
+#: cmd:cm_ShowButtons:0
 msgid "Toggle buttons"
 msgstr "Skift knapper"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:361
+#: cmd:cm_SortCaseSensitive:0
 msgid "Toggle case-sensitive sort"
 msgstr "Skift mellem store og små bogstaver"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:319
+#: cmd:cm_ShowCommandLine:0
 msgid "Toggle command line"
 msgstr "Skift kommandolinje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:324
+#: cmd:cm_ShowDirTree:0
 msgid "Toggle directory tree"
 msgstr "Skift mappetræ"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:325
+#: cmd:cm_ShowDriveButtons:0
 msgid "Toggle drive buttons"
 msgstr "Skift drevknapper"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:123
+#: cmd:cm_FullScreen:0
 msgid "Toggle full screen"
 msgstr "Skift fuld skærm"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:330
+#: cmd:cm_ShowHiddenFiles:0
 msgid "Toggle hidden files"
 msgstr "Skift skjulte filer"
 
@@ -7631,37 +8634,46 @@ msgid "Toggle mark all"
 msgstr "Skift markere alle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:333
+#: cmd:cm_ShowMenuBar:0
 msgid "Toggle menu bar"
 msgstr "Skift menulinje"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:365
 msgid "Toggle night mode"
 msgstr "Skift nattilstand"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:342
+#: cmd:cm_ShowQuickFilter:0
 msgid "Toggle quick filter panel"
 msgstr "Skift hurtigfilterpanel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:344
+#: cmd:cm_ShowStatusBar:0
 msgid "Toggle status bar"
 msgstr "Skift statuslinje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:346
+#: cmd:cm_ShowSysFiles:0
 msgid "Toggle system files"
 msgstr "Skift systemfiler"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:350
+#: cmd:cm_ShowTabs:0
 msgid "Toggle tabs bar"
 msgstr "Skift fanelinje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:383
+#: cmd:cm_ToggleHidden:0
 msgid "ToggleHidden"
 msgstr "ToggleSkjult"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:384
+#: cmd:cm_ToggleShowHide:0
 msgid "ToggleShowHide"
 msgstr "ToggleShowHide"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:385
+#: cmd:cm_ToolBar:0
 msgid "ToolBar"
 msgstr "Værktøjslinje"
 
@@ -7671,10 +8683,12 @@ msgid "Toolbar"
 msgstr "Værktøjslinje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:247
+#: cmd:cm_OptionsToolbar:0
 msgid "Toolbar customization"
 msgstr "Tilpasning af værktøjslinjen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:386
+#: cmd:cm_ToolbarRestoreDefault:0
 msgid "ToolbarRestoreDefault"
 msgstr "ToolbarRestoreDefault"
 
@@ -7684,6 +8698,7 @@ msgstr "ToolbarRestoreDefault"
 msgid "Tools"
 msgstr "Værktøjer"
 
+#: src/atbcmder/ui/options/page_toolbar.py:206
 msgid "Tooltip"
 msgstr "Værktøjstip"
 
@@ -7696,7 +8711,7 @@ msgstr "Værktøjstip:"
 msgid "Top"
 msgstr "Top"
 
-#: src/atbcmder/ui/main_window.py:5289
+#: src/atbcmder/ui/main_window.py:5415
 msgid "Total size: %d bytes"
 msgstr "Samlet størrelse: %d bytes"
 
@@ -7708,12 +8723,13 @@ msgstr "Overførsel til venstre"
 msgid "Transfer Right"
 msgstr "Overførselsret"
 
-#: src/atbcmder/core/stream_copy_worker.py:310
-#: src/atbcmder/core/stream_copy_worker.py:311
+#: src/atbcmder/core/stream_copy_worker.py:368
+#: src/atbcmder/core/stream_copy_worker.py:369
 msgid "Transfer completed successfully"
 msgstr "Overførslen er gennemført"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
+#: cmd:cm_Translate:0
 msgid "Translate"
 msgstr "Oversæt"
 
@@ -7721,23 +8737,23 @@ msgstr "Oversæt"
 msgid "Translate Application"
 msgstr "Oversæt applikation"
 
-#: src/atbcmder/ui/main_window.py:184
+#: src/atbcmder/ui/main_window.py:212
 msgid "Trash Unavailable"
 msgstr "Papirkurv er ikke tilgængelig"
 
-#: src/atbcmder/ui/main_window.py:1416
+#: src/atbcmder/ui/main_window.py:1540
 msgid "Tree View (Both Panels)"
 msgstr "Trævisning (begge paneler)"
 
-#: src/atbcmder/ui/main_window.py:1406
+#: src/atbcmder/ui/main_window.py:1530
 msgid "Tree View (Replace)"
 msgstr "Trævisning (Erstat)"
 
-#: src/atbcmder/ui/main_window.py:1411
+#: src/atbcmder/ui/main_window.py:1535
 msgid "Tree View (Split)"
 msgstr "Trævisning (opdelt)"
 
-#: src/atbcmder/ui/main_window.py:4657
+#: src/atbcmder/ui/main_window.py:4801
 msgid "Tree View Menu Colors"
 msgstr "Mappeoversigt - layout og farver"
 
@@ -7749,6 +8765,7 @@ msgid "Tree View Mode"
 msgstr "Trævisningstilstand"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:389
+#: cmd:cm_TreeView:0
 msgid "Tree view"
 msgstr "Træ udsigt"
 
@@ -7759,23 +8776,31 @@ msgid "Tree view menu configuration is not yet available."
 msgstr "Konfiguration af trævisningsmenu er ikke tilgængelig endnu."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:388
+#: cmd:cm_TreeList_refresh:0
 msgid "TreeList refresh"
 msgstr "Opdater trælisten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:390
+#: cmd:cm_TwoDrives:0
 msgid "Two drives view"
 msgstr "Udsigt til to drev"
 
-#: src/atbcmder/ui/main_window.py:4390
+msgid "Two-Page Spread View"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:4534
+#: src/atbcmder/core/tree_model.py:137
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr "Type"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:391
+#: cmd:cm_UI_SetFont:0
 msgid "UI SetFont"
 msgstr "UI SetFont"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:392
+#: cmd:cm_UI_SetFont_defaults:0
 msgid "UI SetFont defaults"
 msgstr "UI SetFont standardindstillinger"
 
@@ -7796,8 +8821,12 @@ msgid "Undo Last Selection"
 msgstr "Fortryd sidste valg"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:393
+#: cmd:cm_UndoSelection:0
 msgid "UndoSelection"
 msgstr "Fortryd valg"
+
+msgid "Unindent Selection"
+msgstr ""
 
 #: src/atbcmder/ui/options/base_page.py:13
 msgid "Unknown"
@@ -7817,6 +8846,7 @@ msgstr "Ukendt album"
 msgid "Unknown Artist"
 msgstr "Ukendt kunstner"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:146
 msgid "Unknown Author"
 msgstr "Ukendt forfatter"
 
@@ -7833,25 +8863,31 @@ msgid "Unmark all files"
 msgstr "Fjern markeringen af alle filer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:395
+#: cmd:cm_UnmarkCurrentExt:0
 msgid "Unmark all with same extension"
 msgstr "Fjern markeringen af alle med samme udvidelse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:396
+#: cmd:cm_UnmarkCurrentName:0
 msgid "Unmark all with same name"
 msgstr "Fjern markeringen af alle med samme navn"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:180
+#: cmd:cm_MarkMinus:0
 msgid "Unmark group"
 msgstr "Fjern markering af gruppe"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:398
+#: cmd:cm_UnmarkGroup:0
 msgid "Unmark group by pattern"
 msgstr "Fjern markering af gruppe efter mønster"
 
+#: cmd:cm_UnmarkAll:0
 msgid "UnmarkAll"
 msgstr "Fjern markering af alle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:397
+#: cmd:cm_UnmarkEverything:0
 msgid "UnmarkEverything"
 msgstr "Fjern markering af alt"
 
@@ -7865,9 +8901,17 @@ msgstr "Afsmarker alle med samme &navn"
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Afsmarker alle med samme navn og &udvidelse"
 
+msgid "Unsupported encoding '%(encoding)s': %(error)s"
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+#: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "Opdater URL ikke konfigureret."
 
+#: src/atbcmder/ui/upgrade_dialog.py:256
 msgid "Update downloaded successfully. Install and restart now?"
 msgstr "Opdateringen blev downloadet. Installer og genstart nu?"
 
@@ -7875,8 +8919,8 @@ msgstr "Opdateringen blev downloadet. Installer og genstart nu?"
 msgid "Updated files position:"
 msgstr "Opdateret filposition:"
 
-#: src/atbcmder/ui/main_window.py:2170
-#: src/atbcmder/ui/main_window.py:2176
+#: src/atbcmder/ui/main_window.py:2299
+#: src/atbcmder/ui/main_window.py:2305
 msgid "Upload Error"
 msgstr "Upload fejl"
 
@@ -7885,6 +8929,7 @@ msgid "Upload Files"
 msgstr "Upload filer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:399
+#: cmd:cm_UploadFiles:0
 msgid "UploadFiles"
 msgstr "Upload filer"
 
@@ -7913,6 +8958,9 @@ msgstr "Brug ekstern editor"
 msgid "Use external viewer"
 msgstr "Brug ekstern fremviser"
 
+msgid "Use regular expressions"
+msgstr ""
+
 #: src/atbcmder/ui/connection_manager_dialog.py:134
 #: src/atbcmder/ui/network_connection_dialog.py:86
 msgid "Username:"
@@ -7921,11 +8969,11 @@ msgstr "Brugernavn:"
 msgid "VFS plugin installation is not yet implemented."
 msgstr "Installation af VFS-plugin er ikke implementeret endnu."
 
-#: src/atbcmder/ui/connection_manager_dialog.py:448
-#: src/atbcmder/ui/connection_manager_dialog.py:453
-#: src/atbcmder/ui/connection_manager_dialog.py:468
-#: src/atbcmder/ui/connection_manager_dialog.py:484
-#: src/atbcmder/ui/connection_manager_dialog.py:503
+#: src/atbcmder/ui/connection_manager_dialog.py:451
+#: src/atbcmder/ui/connection_manager_dialog.py:456
+#: src/atbcmder/ui/connection_manager_dialog.py:471
+#: src/atbcmder/ui/connection_manager_dialog.py:487
+#: src/atbcmder/ui/connection_manager_dialog.py:506
 msgid "Validation"
 msgstr "Validering"
 
@@ -7954,11 +9002,12 @@ msgid "Verify algorithm:"
 msgstr "Bekræft algoritme:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:400
+#: cmd:cm_VerifyChecksum:0
 msgid "Verify checksum"
 msgstr "Bekræft kontrolsum"
 
-#: src/atbcmder/ui/dialogs.py:36
-#: src/atbcmder/ui/dialogs.py:53
+#: src/atbcmder/ui/dialogs.py:35
+#: src/atbcmder/ui/dialogs.py:52
 msgid "Version:"
 msgstr "Version:"
 
@@ -7966,16 +9015,19 @@ msgstr "Version:"
 msgid "Video"
 msgstr "Video"
 
-#: src/atbcmder/ui/main_window.py:1077
+#: src/atbcmder/ui/main_window.py:1201
 msgid "View"
 msgstr "Vis"
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
-#: src/atbcmder/ui/universal_viewer/dialog.py:28
-#: src/atbcmder/ui/universal_viewer/dialog.py:47
+#: src/atbcmder/ui/universal_viewer/dialog.py:31
+#: src/atbcmder/ui/universal_viewer/dialog.py:50
 msgid "View - %s"
 msgstr "Vis - %s"
+
+msgid "View - %s (%d/%d)"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:491
 msgid "View All Images"
@@ -8018,10 +9070,12 @@ msgid "View Runtime Properties"
 msgstr "Se Kørselsegenskaber"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:10
+#: cmd:cm_ArchiveView:0
 msgid "View as archive"
 msgstr "Se som arkiv"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:401
+#: cmd:cm_View:0
 msgid "View file"
 msgstr "Se fil"
 
@@ -8030,10 +9084,12 @@ msgid "View log file content"
 msgstr "Se indholdet af logfilen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
+#: cmd:cm_ViewAllImages:0
 msgid "ViewAllImages"
 msgstr "Se alle billeder"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:403
+#: cmd:cm_ViewFileDetails:0
 msgid "ViewFileDetails"
 msgstr "ViewFileDetails"
 
@@ -8043,6 +9099,7 @@ msgid "Viewer"
 msgstr "Fremviser"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:250
+#: cmd:cm_OptionsViewer:0
 msgid "Viewer configuration"
 msgstr "Viewer-konfiguration"
 
@@ -8058,6 +9115,7 @@ msgid "Visit Homepage"
 msgstr "Besøg hjemmesiden"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:405
+#: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Besøg hjemmesiden"
 
@@ -8070,6 +9128,7 @@ msgid "WCX config view mode:"
 msgstr "WCX-konfigurationsvisningstilstand:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:407
+#: cmd:cm_WcxConfig:0
 msgid "WCX plugin config"
 msgstr "WCX plugin konfiguration"
 
@@ -8078,6 +9137,7 @@ msgid "WDX Plugin Configuration"
 msgstr "WDX-plugin-konfiguration"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:408
+#: cmd:cm_WdxConfig:0
 msgid "WDX plugin config"
 msgstr "Konfiguration af WDX-plugin"
 
@@ -8086,6 +9146,7 @@ msgid "WFX Plugin Configuration"
 msgstr "WFX Plugin Konfiguration"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:411
+#: cmd:cm_WfxConfig:0
 msgid "WFX plugin config"
 msgstr "WFX plugin konfiguration"
 
@@ -8094,6 +9155,7 @@ msgid "WLX Plugin Configuration"
 msgstr "WLX Plugin-konfiguration"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:413
+#: cmd:cm_WlxConfig:0
 msgid "WLX plugin config"
 msgstr "WLX plugin konfiguration"
 
@@ -8102,6 +9164,7 @@ msgid "Wait time before open:"
 msgstr "Ventetid før åbning:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:406
+#: cmd:cm_Wave:0
 msgid "Wave"
 msgstr "bølge"
 
@@ -8112,8 +9175,8 @@ msgstr "WebDAV-VFS"
 msgid "What would you like to do?"
 msgstr "Hvad vil du gerne lave?"
 
-#: src/atbcmder/ui/dialogs.py:319
-#: src/atbcmder/ui/dialogs.py:348
+#: src/atbcmder/ui/dialogs.py:318
+#: src/atbcmder/ui/dialogs.py:347
 msgid "What's New in ATBCmder"
 msgstr "Hvad er nyt i ATBCmder"
 
@@ -8170,10 +9233,13 @@ msgstr ""
 msgid "Where to add new entries:"
 msgstr "Hvor kan du tilføje nye poster:"
 
+msgid "Whole Word"
+msgstr ""
+
 msgid "Window position saved"
 msgstr "Vinduesposition gemt"
 
-#: src/atbcmder/ui/main_window.py:3433
+#: src/atbcmder/ui/main_window.py:3564
 msgid "Wipe Progress"
 msgstr "Tør fremskridt"
 
@@ -8181,9 +9247,12 @@ msgstr "Tør fremskridt"
 msgid "Word wrap"
 msgstr "Ordombrydning"
 
-#: src/atbcmder/ui/dialogs.py:294
+#: src/atbcmder/ui/dialogs.py:293
 msgid "Would you like to overwrite it?"
 msgstr "Vil du gerne overskrive det?"
+
+msgid "Wrap (Alt+W)"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
@@ -8212,26 +9281,25 @@ msgstr "Skriv"
 msgid "Write String to File"
 msgstr "Skriv streng til fil"
 
+#: src/atbcmder/ui/upgrade_dialog.py:111
+#: src/atbcmder/ui/upgrade_dialog.py:125
 msgid "You are up to date."
 msgstr "Du er opdateret."
-
-#: src/atbcmder/ui/editor.py:123
-msgid "You have unsaved changes. Do you want to save them before closing?"
-msgstr "Du har ikke-gemte ændringer. Vil du gemme dem, inden du lukker?"
 
 #: src/atbcmder/ui/options/page_language.py:98
 msgid "Your system language (%s) is not supported — displaying in English"
 msgstr "Dit systemsprog (%s) understøttes ikke - vises på engelsk"
 
+#: src/atbcmder/ui/main_window.py:4733
+#: src/atbcmder/ui/main_window.py:4748
 msgid "ZIP Archives (*.zip);;All Files (*)"
 msgstr "ZIP-arkiver (*.zip);;Alle filer (*)"
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:127
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:135
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:513
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:515
-msgid "Zoom (Control + Mouse Wheel)"
-msgstr "Zoom (kontrol + musehjul)"
+msgid "Zoom &In"
+msgstr ""
+
+msgid "Zoom &Out"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:503
 msgid "Zoom In"
@@ -8241,15 +9309,24 @@ msgstr "Zoom ind"
 msgid "Zoom Out"
 msgstr "Zoom ud"
 
+msgid "Zoom Preset (Ctrl + Wheel)"
+msgstr ""
+
+msgid "Zoom Slider"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:414
+#: cmd:cm_ZoomIn:0
 msgid "ZoomIn"
 msgstr "Zoom ind"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:415
+#: cmd:cm_ZoomOut:0
 msgid "ZoomOut"
 msgstr "Zoom ud"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:416
+#: cmd:cm_ZoomReset:0
 msgid "ZoomReset"
 msgstr "ZoomReset"
 
@@ -8257,6 +9334,9 @@ msgstr "ZoomReset"
 #: src/atbcmder/ui/multi_rename.py:325
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=Udvidelse, [C]=Tæller"
+
+msgid "[Error reading file: %s]"
+msgstr ""
 
 #: src/atbcmder/ui/multi_rename.py:47
 #: src/atbcmder/ui/multi_rename.py:324
@@ -8267,7 +9347,7 @@ msgstr ""
 "[N]=Navn, [N1-5]=tegn 1-5, [E]=Ext, [C]=Tæller, [Y][M][D]=Dato, "
 "[h][m][s]=Tid"
 
-#: src/atbcmder/ui/main_window.py:826
+#: src/atbcmder/ui/main_window.py:949
 msgid "[Semantic] %s $"
 msgstr "[Semantisk] %s $"
 
@@ -8280,11 +9360,13 @@ msgstr "bzip2 sti:"
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "f.eks. *.txt; *.py (separeret semikolon)"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
 msgstr ""
 "ebooklib er ikke installeret. Installer det med: pip install ebo"
 "oklib"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:332
 msgid ""
 "ebooklib or PySide6-WebEngine is not available.\nInstall them to"
 " enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
@@ -8294,7 +9376,7 @@ msgstr ""
 "lib PySide6-WebEngine"
 
 msgid "file"
-msgstr "fil"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -8305,15 +9387,18 @@ msgid "hostname or IP"
 msgstr "værtsnavn eller IP"
 
 msgid "item"
-msgstr "vare"
+msgstr ""
 
-#: src/atbcmder/ui/main_window.py:5393
+#: src/atbcmder/ui/main_window.py:5519
 msgid "local rules"
 msgstr "lokale regler"
 
 #: src/atbcmder/ui/multi_rename.py:119
 msgid "lowercase"
 msgstr "små bogstaver"
+
+msgid "macOS Native (Stylish)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:52
 msgid ""
@@ -8325,7 +9410,7 @@ msgstr ""
 "lladelser.\n\nDu kan åbne Systemindstillinger nedenfor og manuel"
 "t give ATBCmder adgang til beskyttede data."
 
-#: src/atbcmder/vfs/sftp_vfs.py:45
+#: src/atbcmder/vfs/sftp_vfs.py:46
 msgid ""
 "paramiko is required for SFTP. Install with: conda install -n AT"
 "BCmder paramiko"
@@ -8353,7 +9438,7 @@ msgstr "xz sti:"
 msgid "zip path:"
 msgstr "zip-sti:"
 
-#: src/atbcmder/ui/main_window.py:2746
+#: src/atbcmder/ui/main_window.py:2875
 msgid "… and %d more"
 msgstr "… og %d mere"
 
@@ -8369,32 +9454,47 @@ msgstr "⏪ 10s"
 msgid "⏪ Prev 1MB"
 msgstr "⏪ Forrige 1 MB"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:275
+msgid "⏳ Loading... (%0.1f MB)"
+msgstr ""
+
+msgid "◀ Prev"
+msgstr ""
+
+msgid "◀ Prev (P)"
+msgstr ""
+
+msgid "● Modified"
+msgstr ""
+
+#: src/atbcmder/ui/connection_manager_dialog.py:277
 msgid "➕ New"
 msgstr "➕ Nyt"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:280
+#: src/atbcmder/ui/connection_manager_dialog.py:282
 msgid "⧉ Duplicate"
 msgstr "⧉ Duplikat"
 
-#: src/atbcmder/ui/main_window.py:2658
+#: src/atbcmder/ui/main_window.py:2787
 msgid "🎵 Audio Playing"
 msgstr "🎵 Lydafspilning"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:312
+#: src/atbcmder/ui/connection_manager_dialog.py:315
 msgid "💾 Save"
 msgstr "💾 Gem"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:305
-#: src/atbcmder/ui/connection_manager_dialog.py:494
+msgid "🔍 Search (Ctrl+F)"
+msgstr ""
+
+#: src/atbcmder/ui/connection_manager_dialog.py:308
+#: src/atbcmder/ui/connection_manager_dialog.py:497
 msgid "🔍 Test Connection"
 msgstr "🔍 Test forbindelse"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:318
+#: src/atbcmder/ui/connection_manager_dialog.py:321
 msgid "🔗 Connect"
 msgstr "🔗 Tilslut"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:286
+#: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Slet"
 

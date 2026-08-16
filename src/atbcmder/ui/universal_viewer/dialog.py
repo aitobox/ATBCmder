@@ -214,7 +214,8 @@ class UniversalViewerDialog(QMainWindow):
         if not hasattr(self, "toolbar") or not self.toolbar:
             return
 
-        if isinstance(panel, MediaPanel):
+        from .epub_panel import EpubPanel, SimpleEpubPanel
+        if isinstance(panel, (MediaPanel, PdfPanel, EpubPanel, SimpleEpubPanel)):
             self.toolbar.hide()
             return
 

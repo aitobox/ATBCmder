@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
     QWidget, QListWidgetItem, QLabel, QSlider, QAbstractItemView
 )
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import tr, on_language_changed
 
 try:
     import mutagen
@@ -76,6 +76,7 @@ class AudioPlayerDialog(QDialog):
         self.current_index = current_index
         self.setWindowTitle(tr("Audio Player"))
         self.resize(800, 500)
+        self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
         
         # Apply modern cool blue styling matching the main app
         self.setStyleSheet("""
@@ -184,9 +185,13 @@ class AudioPlayerDialog(QDialog):
         # Buttons
         controls_layout = QHBoxLayout()
         self.prev_btn = QPushButton("⏮")
+        self.prev_btn.setToolTip(tr("Previous Track"))
         self.play_btn = QPushButton("⏸")
+        self.play_btn.setToolTip(tr("Play / Pause"))
         self.next_btn = QPushButton("⏭")
+        self.next_btn.setToolTip(tr("Next Track"))
         self.background_btn = QPushButton(tr("Background"))
+        self.background_btn.setToolTip(tr("Play in background"))
         
         controls_layout.addWidget(self.prev_btn)
         controls_layout.addWidget(self.play_btn)
@@ -386,12 +391,27 @@ class AudioPlayerDialog(QDialog):
         self.hide()
         self.background_requested.emit()
 
+    def retranslate_ui(self) -> None:
+        """Update translated text when application language changes."""
+        self.setWindowTitle(tr("Audio Player"))
+        self.background_btn.setText(tr("Background"))
+        self.background_btn.setToolTip(tr("Play in background"))
+        self.prev_btn.setToolTip(tr("Previous Track"))
+        self.play_btn.setToolTip(tr("Play / Pause"))
+        self.next_btn.setToolTip(tr("Next Track"))
+        if self.track_name_label.text() in ("No track selected", tr("No track selected")):
+            self.track_name_label.setText(tr("No track selected"))
+
     def closeEvent(self, event: QCloseEvent) -> None:
+        if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
+            self._unsubscribe_i18n()
         if self.player:
             self.player.stop()
         super().closeEvent(event)
 
     def reject(self) -> None:
+        if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
+            self._unsubscribe_i18n()
         if self.player:
             self.player.stop()
         super().reject()

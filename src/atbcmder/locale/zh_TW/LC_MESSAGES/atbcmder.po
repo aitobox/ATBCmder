@@ -10,6 +10,18 @@ msgstr " 字节"
 msgid " ms"
 msgstr " 毫秒"
 
+msgid "%.1f KB (%s bytes)"
+msgstr ""
+
+msgid "%.2f GB (%s bytes)"
+msgstr ""
+
+msgid "%.2f MB (%s bytes)"
+msgstr ""
+
+msgid "%d B"
+msgstr ""
+
 msgid "%d differences"
 msgstr "%d 处不同"
 
@@ -22,6 +34,9 @@ msgstr "%d 个項目"
 
 msgid "%d items in %s"
 msgstr "%d 个項目在 %s 中"
+
+msgid "%d matches"
+msgstr ""
 
 msgid "%d of %d files completed (%s of %s)"
 msgstr "已完成 %d / %d 个檔案 (%s / %s)"
@@ -48,8 +63,17 @@ msgstr "%s / %s 可用"
 msgid "%s Progress"
 msgstr "%s 進度"
 
+msgid "%sx Speed"
+msgstr "%sx 倍速"
+
 msgid "&About"
 msgstr "关于(&A)"
+
+msgid "&About Editor"
+msgstr ""
+
+msgid "&Close"
+msgstr ""
 
 msgid "&Close Tab"
 msgstr "關閉標籤(&C)"
@@ -57,8 +81,14 @@ msgstr "關閉標籤(&C)"
 msgid "&Contents"
 msgstr "內容(&C)"
 
+msgid "&Copy"
+msgstr ""
+
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "複製所有標籤到对侧面板 (&C)"
+
+msgid "&Edit"
+msgstr ""
 
 msgid "&Export Configuration..."
 msgstr "导出配置(&E)..."
@@ -66,8 +96,17 @@ msgstr "导出配置(&E)..."
 msgid "&Extract Files..."
 msgstr "解壓縮檔案(&E)..."
 
+msgid "&File"
+msgstr ""
+
+msgid "&Find..."
+msgstr ""
+
 msgid "&Flat view"
 msgstr "平面视图(&F)"
+
+msgid "&Go to Line..."
+msgstr ""
 
 msgid "&Help"
 msgstr "帮助(&H)"
@@ -80,6 +119,9 @@ msgstr "导入配置(&I)..."
 
 msgid "&Keyboard"
 msgstr "热键列表(&K)"
+
+msgid "&Line Numbers"
+msgstr ""
 
 msgid "&Load Tabs from File"
 msgstr "从檔案加载標籤(&L)"
@@ -96,24 +138,45 @@ msgstr "新建標籤(&N)"
 msgid "&Pack Files..."
 msgstr "壓縮檔案(&P)..."
 
+msgid "&Paste"
+msgstr ""
+
 msgid "&Quick Connect..."
 msgstr "快速连接 (&Q)..."
 
-#: src/atbcmder/ui/main_window.py:1399
+#: src/atbcmder/ui/main_window.py:1523
 msgid "&Quick View Panel"
 msgstr "快速檢視面板 (&Q)"
+
+msgid "&Redo"
+msgstr ""
 
 msgid "&Refresh"
 msgstr "重新整理(&R)"
 
+msgid "&Reload / Revert"
+msgstr ""
+
 msgid "&Rename Tab"
 msgstr "重命名標籤(&R)"
+
+msgid "&Replace..."
+msgstr ""
+
+msgid "&Reset Zoom"
+msgstr ""
+
+msgid "&Save"
+msgstr ""
 
 msgid "&Save Tabs to File"
 msgstr "儲存標籤到檔案(&S)"
 
 msgid "&Saved Connections"
 msgstr "已儲存的连接 (&S)"
+
+msgid "&Search"
+msgstr ""
 
 msgid "&Search..."
 msgstr "搜尋(&S)"
@@ -127,17 +190,29 @@ msgstr "標籤(&T)"
 msgid "&Thumbnails view"
 msgstr "缩略图视图 (&T)"
 
+msgid "&Undo"
+msgstr ""
+
 msgid "&Verify Checksum..."
 msgstr "驗證校验码(&V)..."
 
+msgid "&View"
+msgstr ""
+
 msgid "&Visit ATBCmder Website"
 msgstr "访问 ATBCmder 网站(&V)"
+
+msgid "&Word Wrap"
+msgstr ""
 
 msgid "(No history yet)"
 msgstr "(暂无历史记录)"
 
 msgid "(No saved connections)"
 msgstr "(无已儲存连接)"
+
+msgid "(No subfolders)"
+msgstr ""
 
 msgid "(unknown)"
 msgstr "(未知)"
@@ -205,6 +280,12 @@ msgstr "名为 '%s' 的连接已存在。\n请使用不同的標籤。"
 msgid "A dual-pane file manager for macOS."
 msgstr "适用于 macOS 的双窗格檔案管理器。"
 
+msgid "A4"
+msgstr ""
+
+msgid "A4 Landscape"
+msgstr ""
+
 msgid "AI"
 msgstr "AI"
 
@@ -251,6 +332,11 @@ msgid "ATBCmder"
 msgstr "ATBCmder"
 
 msgid ""
+"ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
+"syntax engine."
+msgstr ""
+
+msgid ""
 "ATBCmder requires your permission to access the following locati"
 "on:\n\n%s\n\nPlease choose an authorization option below to gran"
 "t access."
@@ -261,6 +347,9 @@ msgstr "关于"
 
 msgid "About ATBCmder"
 msgstr "关于 ATBCmder"
+
+msgid "About Editor"
+msgstr ""
 
 msgid "Absolute"
 msgstr "绝对"
@@ -421,7 +510,7 @@ msgid ""
 "m(s)? Data cannot be recovered."
 msgstr "您確定要彻底擦除(安全刪除) %d 个項目吗？数据将无法還原。"
 
-#: src/atbcmder/ui/main_window.py:3177
+#: src/atbcmder/ui/main_window.py:3305
 msgid ""
 "Are you sure you want to PERMANENTLY delete the selected files f"
 "rom the network share?\n(Network files cannot be sent to the Tra"
@@ -446,6 +535,15 @@ msgstr "升序"
 msgid "Ask"
 msgstr "询问"
 
+msgid "Aspect Ratio (A)"
+msgstr "画面比例 (A)"
+
+msgid "Aspect Ratio: Keep Proportion"
+msgstr "画面比例：保持原比例"
+
+msgid "Aspect Ratio: Stretch Fill"
+msgstr "画面比例：拉伸铺满"
+
 msgid "Asymmetric (Delete target if missing in source)"
 msgstr "非对称 (如果源中缺失则刪除目标)"
 
@@ -457,6 +555,12 @@ msgstr "音频"
 
 msgid "Audio Player"
 msgstr "音频播放器"
+
+msgid "Audio Playing"
+msgstr "正在播放音频"
+
+msgid "Author:"
+msgstr ""
 
 msgid "Auto Refresh"
 msgstr "自動重新整理"
@@ -563,6 +667,12 @@ msgstr "按插件"
 msgid "C&onfiguration"
 msgstr "配置(&O)"
 
+msgid "CR (Classic Mac)"
+msgstr ""
+
+msgid "CRLF (Windows)"
+msgstr ""
+
 msgid "Calculate"
 msgstr "計算"
 
@@ -654,6 +764,9 @@ msgstr "无法读取目錄 '%s'：%s"
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "无法测试壓縮包：\n%s\n\n%s"
 
+msgid "Capture Snapshot (S)"
+msgstr "截取目前帧画面 (S)"
+
 msgid "Case Conversion"
 msgstr "大小寫轉換"
 
@@ -665,6 +778,9 @@ msgstr "区分大小寫排序"
 
 msgid "Case sensitive content search"
 msgstr "区分大小寫的內容搜尋"
+
+msgid "Case sensitive search"
+msgstr ""
 
 msgid "Case sensitive sorting"
 msgstr "区分大小寫排序"
@@ -704,6 +820,9 @@ msgstr "更改 面板 根目錄"
 
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "更改立即生效。随时可以在此处切换回去。"
+
+msgid "Character encoding (Click to reopen or save with encoding)"
+msgstr ""
 
 msgid "Check for &Updates"
 msgstr ""
@@ -792,6 +911,9 @@ msgstr "關閉"
 msgid "Close &All Tabs"
 msgstr "關閉所有標籤(&A)"
 
+msgid "Close (Esc)"
+msgstr ""
+
 msgid "Close All Tabs"
 msgstr "關閉所有標籤页"
 
@@ -803,6 +925,9 @@ msgstr "關閉重复標籤"
 
 msgid "Close Other Tabs"
 msgstr "關閉其他標籤页"
+
+msgid "Close Search Bar (Esc)"
+msgstr ""
 
 msgid "Close Tab"
 msgstr "關閉標籤页"
@@ -819,6 +944,9 @@ msgstr "關閉过滤器面板"
 msgid "Close other tabs"
 msgstr "關閉 其他 標籤页"
 
+msgid "Close search bar (Esc)"
+msgstr ""
+
 msgid "Close tab"
 msgstr "關閉標籤页"
 
@@ -830,6 +958,9 @@ msgstr "關閉 視窗"
 
 msgid "CmdLineInPath"
 msgstr "命令 行 在 路徑"
+
+msgid "Color Theme"
+msgstr ""
 
 msgid "Colors configuration"
 msgstr "颜色 配置"
@@ -1101,7 +1232,7 @@ msgstr "確認退出"
 msgid "Confirm File Overwrite"
 msgstr "確認覆寫檔案"
 
-#: src/atbcmder/ui/main_window.py:3179
+#: src/atbcmder/ui/main_window.py:3307
 msgid "Confirm Network Delete"
 msgstr "確認網路刪除"
 
@@ -1366,16 +1497,19 @@ msgstr "複製 到 剪贴板"
 msgid "Correct links"
 msgstr "修正链接"
 
-#: src/atbcmder/ui/main_window.py:2096
-#: src/atbcmder/ui/main_window.py:2152
+#: src/atbcmder/ui/main_window.py:2225
+#: src/atbcmder/ui/main_window.py:2281
 msgid "Could not connect to network share."
 msgstr "無法連接到網路共享。"
+
+msgid "Could not create file: %s"
+msgstr ""
 
 msgid "Could not create link for %s:\n%s"
 msgstr "无法为 %s 建立链接:\n%s"
 
-#: src/atbcmder/core/fs_model.py:500
-#: src/atbcmder/core/fs_model.py:504
+#: src/atbcmder/core/fs_model.py:539
+#: src/atbcmder/core/fs_model.py:543
 msgid "Could not load directory: %s"
 msgstr "無法載入目錄：%s"
 
@@ -1386,11 +1520,14 @@ msgstr "无法加载檔案:\n%s"
 msgid "Could not load image file."
 msgstr "無法載入圖片檔。"
 
+msgid "Could not read file:\n%s"
+msgstr ""
+
 msgid "Could not read properties:\n%s"
 msgstr "无法读取屬性:\n%s"
 
-msgid "Could not save file:\n%s"
-msgstr "无法儲存檔案:\n%s"
+msgid "Could not save file '%(path)s':\n%(error)s"
+msgstr ""
 
 msgid "Count"
 msgstr "计数"
@@ -1449,10 +1586,22 @@ msgstr "建立/刪除目錄"
 msgid "Created"
 msgstr "已建立"
 
+msgid "Created:"
+msgstr ""
+
+msgid "Creator:"
+msgstr ""
+
+msgid "Cu&t"
+msgstr ""
+
 msgid "Current directory"
 msgstr "目前目錄"
 
 msgid "Current version:"
+msgstr ""
+
+msgid "Cursor line and column position"
 msgstr ""
 
 msgid "Custom Size..."
@@ -1522,6 +1671,9 @@ msgstr "預設壓縮包格式"
 msgid "Default Font Size:"
 msgstr "預設字型大小:"
 
+msgid "Default Theme"
+msgstr ""
+
 msgid "Default compression level:"
 msgstr "預設壓縮级别:"
 
@@ -1540,7 +1692,7 @@ msgstr "刪除檔案"
 msgid "Delete Full Files List"
 msgstr "刪除完整檔案列表"
 
-#: src/atbcmder/ui/main_window.py:3184
+#: src/atbcmder/ui/main_window.py:3312
 msgid "Delete Network Files"
 msgstr "刪除網路檔案"
 
@@ -1651,6 +1803,9 @@ msgstr "目錄热列表"
 msgid "Directory Hotlist (reorder by drag & drop)"
 msgstr "目錄快速列表 (通过拖放重新排序)"
 
+msgid "Directory Playlist"
+msgstr "目錄播放列表"
+
 msgid "Directory hotlist configuration"
 msgstr "目錄 常用目錄列表 配置"
 
@@ -1675,12 +1830,15 @@ msgstr "目錄 常用目錄列表 重新整理"
 msgid "DirectoryHotlistSortBy"
 msgstr "目錄 常用目錄列表 排序 按"
 
-#: src/atbcmder/core/fs_model.py:483
+#: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
 msgstr "DirectoryLoader：沒有為方案「%s」註冊驅動程式"
 
 msgid "Disable auto-refresh"
 msgstr "禁用自動重新整理"
+
+msgid "Discard unsaved changes and reload file from disk?"
+msgstr ""
 
 msgid "Disconnect"
 msgstr "断开连接"
@@ -1742,6 +1900,12 @@ msgstr "为所有項目执行相同操作"
 msgid "Do you really want to delete log file (%s)?"
 msgstr "您真的要刪除日志檔案 (%s) 吗？"
 
+msgid "Document Properties"
+msgstr ""
+
+msgid "Document Properties (Ctrl+I)"
+msgstr ""
+
 msgid "Documents"
 msgstr "文档"
 
@@ -1754,8 +1918,9 @@ msgstr "双击操作:"
 msgid "Download Complete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2124
-#: src/atbcmder/ui/main_window.py:2130
+#: src/atbcmder/ui/main_window.py:2253
+#: src/atbcmder/ui/main_window.py:2259
+#: src/atbcmder/ui/upgrade_dialog.py:277
 msgid "Download Error"
 msgstr "下載錯誤"
 
@@ -1801,14 +1966,14 @@ msgstr "预计剩余时间: --"
 msgid "ETA: N/A"
 msgstr "预计剩余时间: N/A"
 
+msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
+msgstr ""
+
 msgid "Edit"
 msgstr "編輯"
 
-msgid "Edit - %s"
-msgstr "編輯 - %s"
-
-msgid "Edit - %s*"
-msgstr "編輯 - %s*"
+msgid "Edit - %s%s"
+msgstr ""
 
 msgid "Edit Comment"
 msgstr "編輯注释"
@@ -1918,6 +2083,9 @@ msgstr "啟用 還原 視窗"
 msgid "Enabled"
 msgstr "已啟用"
 
+msgid "Encoding Error"
+msgstr ""
+
 msgid "Encrypt archive header"
 msgstr "加密壓縮包头部"
 
@@ -1933,6 +2101,9 @@ msgstr "输入檔案名:"
 msgid "Enter folder name:"
 msgstr "输入檔案夹名:"
 
+msgid "Enter line number (1-%d):"
+msgstr ""
+
 msgid "Enter name for tab set:"
 msgstr "输入標籤组的名稱："
 
@@ -1941,6 +2112,9 @@ msgstr "输入新檔案的名稱:"
 
 msgid "Enter new tab name:"
 msgstr "输入新標籤页名稱:"
+
+msgid "Enter password..."
+msgstr ""
 
 msgid "Enter shell command here..."
 msgstr "在此处输入 shell 命令..."
@@ -1975,7 +2149,7 @@ msgstr ""
 msgid "Error copying file: "
 msgstr "複製檔案錯誤："
 
-#: src/atbcmder/ui/file_panel.py:1596
+#: src/atbcmder/ui/file_panel.py:1628
 msgid "Error loading directory: %s"
 msgstr "載入目錄時發生錯誤：%s"
 
@@ -1983,7 +2157,7 @@ msgstr "載入目錄時發生錯誤：%s"
 msgid "Error reading file: %s"
 msgstr "讀取文件時發生錯誤：%s"
 
-#: src/atbcmder/ui/file_panel.py:1468
+#: src/atbcmder/ui/file_panel.py:1500
 msgid "Error: %s"
 msgstr "錯誤：%s"
 
@@ -2086,6 +2260,9 @@ msgstr "外部命令行执行"
 msgid "Extract Files"
 msgstr "解壓縮檔案"
 
+msgid "Extract Files for Drag & Drop"
+msgstr ""
+
 msgid "Extract Files from Archive"
 msgstr "从壓縮包解壓縮檔案"
 
@@ -2137,10 +2314,13 @@ msgstr "F9 重新整理"
 msgid "Failed"
 msgstr "失敗"
 
+msgid "Failed to capture snapshot"
+msgstr "截图抓取失敗"
+
 msgid "Failed to copy '%s': %s"
 msgstr "複製 '%s' 失敗：%s"
 
-#: src/atbcmder/ui/main_window.py:2124
+#: src/atbcmder/ui/main_window.py:2253
 msgid "Failed to download remote file."
 msgstr "下載遠端檔案失敗。"
 
@@ -2157,6 +2337,9 @@ msgstr "导入配置失敗: {0}"
 msgid "Failed to load EPUB:\n%s"
 msgstr ""
 
+msgid "Failed to parse subtitle"
+msgstr "解析字幕失敗"
+
 msgid "Failed to process '%s': %s"
 msgstr "处理 '%s' 失敗：%s"
 
@@ -2167,7 +2350,7 @@ msgstr "刪除源檔案 '%s' 失敗：%s"
 msgid "Failed to upload file to remote server: %s"
 msgstr "無法將檔案上傳到遠端伺服器：%s"
 
-#: src/atbcmder/ui/main_window.py:2170
+#: src/atbcmder/ui/main_window.py:2299
 msgid "Failed to upload remote file."
 msgstr "上傳遠端文件失敗。"
 
@@ -2185,6 +2368,11 @@ msgstr "收藏夹 配置"
 
 msgid "File"
 msgstr "檔案"
+
+msgid ""
+"File '%s' has unsaved changes.\nDo you want to save them before "
+"closing?"
+msgstr ""
 
 msgid "File '%s' not found in opposite panel."
 msgstr "在对侧面板中未找到檔案 '%s'。"
@@ -2207,6 +2395,9 @@ msgstr "檔案列表"
 msgid "File Name Template:"
 msgstr "檔案名模板:"
 
+msgid "File Name:"
+msgstr ""
+
 msgid "File Operations Configuration"
 msgstr "檔案操作配置"
 
@@ -2225,6 +2416,9 @@ msgstr "檔案屬性 / 屬性值"
 msgid "File Save"
 msgstr "檔案Save"
 
+msgid "File Size:"
+msgstr ""
+
 msgid "File Views"
 msgstr "檔案视图"
 
@@ -2237,6 +2431,12 @@ msgstr "檔案 关联"
 msgid "File associations"
 msgstr "檔案 associations"
 
+msgid "File character encoding (Click to change)"
+msgstr ""
+
+msgid "File has unsaved changes"
+msgstr ""
+
 msgid "File names pattern:"
 msgstr "檔案名模式:"
 
@@ -2245,6 +2445,12 @@ msgstr "檔案操作日志檔案"
 
 msgid "File operations settings"
 msgstr "檔案 操作 設定"
+
+msgid "File size"
+msgstr ""
+
+msgid "File size and viewing progress"
+msgstr ""
 
 msgid "File size:"
 msgstr "檔案大小:"
@@ -2306,6 +2512,9 @@ msgstr "过滤commands..."
 msgid "Filter icons by name…"
 msgstr "按名稱过滤圖示…"
 
+msgid "Filter videos..."
+msgstr "过滤视频檔案..."
+
 msgid "FilterByDate"
 msgstr "过滤 按 日期"
 
@@ -2326,6 +2535,12 @@ msgstr "尋找"
 
 msgid "Find & Replace"
 msgstr "尋找和替換"
+
+msgid "Find &Next"
+msgstr ""
+
+msgid "Find &Previous"
+msgstr ""
 
 msgid "Find Duplicate Files"
 msgstr "尋找重复檔案"
@@ -2350,6 +2565,9 @@ msgstr "尋找文字..."
 
 msgid "Find word at cursor"
 msgstr "尋找光标处的单词"
+
+msgid "Find..."
+msgstr ""
 
 msgid "Find:"
 msgstr "尋找:"
@@ -2457,6 +2675,9 @@ msgid ""
 " %H=hour, %M=minute, %S=second"
 msgstr "格式使用 Python strftime 模式: %Y=年, %m=月, %d=日, %H=时, %M=分, %S=秒"
 
+msgid "Forward 10s (Right Arrow)"
+msgstr "快进 10 秒 (方向右键)"
+
 msgid "Found %d item(s)..."
 msgstr "找到 %d 个項目..."
 
@@ -2468,6 +2689,12 @@ msgstr "完整路徑:"
 
 msgid "Fullscreen"
 msgstr "全屏"
+
+msgid "Fullscreen (F / Alt+Enter)"
+msgstr ""
+
+msgid "Fullscreen (F11)"
+msgstr ""
 
 msgid "Fully expand hotlist tree on open"
 msgstr "開啟时完全展开热列表树"
@@ -2501,6 +2728,12 @@ msgstr "转到主目錄"
 
 msgid "Go to Last Item"
 msgstr "转到最后一项"
+
+msgid "Go to Line"
+msgstr ""
+
+msgid "Go to Line (Ctrl+G)"
+msgstr ""
 
 msgid "Go to Next Drive"
 msgstr "转到下一个驱动器"
@@ -2637,6 +2870,9 @@ msgstr "帮助 索引"
 msgid "Help — ATBCmder"
 msgstr "帮助 — ATBCmder"
 
+msgid "Hex (2)"
+msgstr ""
+
 msgid "Hex View"
 msgstr "十六進位视图"
 
@@ -2726,11 +2962,20 @@ msgstr "导入操作将使用所选檔案的內容替換目前所有設定。是
 msgid "Include date in log filename"
 msgstr "日志檔案名中包含日期"
 
+msgid "Incorrect password. Please try again."
+msgstr ""
+
 msgid "Increase font size"
+msgstr ""
+
+msgid "Indent Selection"
 msgstr ""
 
 msgid "Index"
 msgstr "索引"
+
+msgid "Info"
+msgstr ""
 
 msgid "Initializing..."
 msgstr "正在初始化..."
@@ -2787,9 +3032,9 @@ msgstr "内部 查看器"
 msgid "Invalid URI"
 msgstr "無效的 URI"
 
-#: src/atbcmder/ui/main_window.py:2091
-#: src/atbcmder/ui/main_window.py:2147
-#: src/atbcmder/core/fs_model.py:556
+#: src/atbcmder/ui/main_window.py:2220
+#: src/atbcmder/ui/main_window.py:2276
+#: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "無效的 VFS 路徑：%s"
 
@@ -2808,6 +3053,12 @@ msgstr "InvokeEditor"
 msgid "Items"
 msgstr "項目"
 
+msgid "Jump Back"
+msgstr ""
+
+msgid "Jump Forward"
+msgstr ""
+
 msgid "Keep saving setting modifications for next session"
 msgstr "保留儲存設定修改以供下次会话使用"
 
@@ -2825,6 +3076,12 @@ msgstr "键盘 reference"
 
 msgid "Keyboard shortcuts help"
 msgstr "键盘 shortcuts 帮助"
+
+msgid "Keywords:"
+msgstr ""
+
+msgid "LF (Unix / macOS)"
+msgstr ""
 
 msgid "Label:"
 msgstr "標籤:"
@@ -2877,15 +3134,36 @@ msgstr "左侧缺失"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "左侧：%d 行  |  右侧：%d 行  |  %d 处不同"
 
+msgid "Letter"
+msgstr ""
+
+msgid "Letter Landscape"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Light"
 msgstr "光"
+
+msgid "Line Numbers (Alt+L)"
+msgstr ""
+
+msgid "Line ending format (Click to change)"
+msgstr ""
+
+msgid "Line ending format (LF / CRLF / CR)"
+msgstr ""
+
+msgid "Line number (1-%d):"
+msgstr ""
 
 msgid "List View Mode"
 msgstr "列表视图模式"
 
 msgid "List view"
 msgstr "列表 视图"
+
+msgid "Load External Subtitle..."
+msgstr "载入外部字幕檔案..."
 
 msgid "Load Favorite Tabs"
 msgstr "加载收藏的標籤组"
@@ -2926,9 +3204,12 @@ msgstr "加载 選擇 从 檔案"
 msgid "LoadTabs"
 msgstr "加载 標籤页"
 
-#: src/atbcmder/ui/file_panel.py:1051
+#: src/atbcmder/ui/file_panel.py:1083
 msgid "Loading directory contents..."
 msgstr "正在載入目錄內容..."
+
+msgid "Location:"
+msgstr ""
 
 msgid "Log"
 msgstr "日志"
@@ -2983,6 +3264,27 @@ msgstr "Logging 設定"
 
 msgid "Long datetime format:"
 msgstr "长日期格式:"
+
+msgid "Loop Mode: Off (L)"
+msgstr "循环模式：關閉 (L)"
+
+msgid "Loop: Entire Playlist (L)"
+msgstr "列表循环 (L)"
+
+msgid "Loop: Off"
+msgstr "循环關閉"
+
+msgid "Loop: Off (L)"
+msgstr ""
+
+msgid "Loop: Playlist"
+msgstr "列表循环"
+
+msgid "Loop: Single Track"
+msgstr "单片循环"
+
+msgid "Loop: Single Track (L)"
+msgstr "单片循环 (L)"
 
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
@@ -3064,6 +3366,9 @@ msgstr "标记 Un 标记 全部"
 msgid "Match Beginning"
 msgstr "匹配开始"
 
+msgid "Match Case"
+msgstr ""
+
 msgid "Match Ending"
 msgstr "匹配结束"
 
@@ -3078,6 +3383,9 @@ msgstr "匹配檔案名的结尾"
 
 msgid "Match in Selection"
 msgstr "在选区中匹配"
+
+msgid "Match whole words only"
+msgstr ""
 
 msgid "MatchInSelection"
 msgstr "匹配 在 選擇"
@@ -3166,6 +3474,9 @@ msgstr "已修改"
 msgid "Modified within last:"
 msgstr "在最近...内修改:"
 
+msgid "Modified:"
+msgstr ""
+
 msgid "Mouse Options"
 msgstr "鼠标选项"
 
@@ -3238,6 +3549,12 @@ msgstr "批量重命名工具"
 
 msgid "Multi-rename tool"
 msgstr "批量重命名工具"
+
+msgid "Mute / Unmute (M)"
+msgstr "静音 / 取消静音 (M)"
+
+msgid "Muted"
+msgstr ""
 
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr "我的服务器 (可选 — 为空则自動生成)"
@@ -3349,14 +3666,26 @@ msgstr "下一个 1MB ⏩"
 msgid "Next Difference"
 msgstr "下一个Difference"
 
+msgid "Next File (N)"
+msgstr ""
+
 msgid "Next Page"
 msgstr "下一页"
+
+msgid "Next Track"
+msgstr "下一曲"
+
+msgid "Next Video (N)"
+msgstr "下一个视频 (N)"
 
 msgid "Next chapter"
 msgstr ""
 
 msgid "Next in History"
 msgstr "历史下一项"
+
+msgid "Next match (F3)"
+msgstr ""
 
 msgid "Next tab"
 msgstr "下一个標籤页"
@@ -3367,6 +3696,12 @@ msgstr "下一个 標籤页 (Ctrl)"
 msgid "Next →"
 msgstr "下一个 →"
 
+msgid "Next ▶"
+msgstr ""
+
+msgid "Next ▶ (N)"
+msgstr ""
+
 msgid "NextField"
 msgstr "下一个 字段"
 
@@ -3376,11 +3711,17 @@ msgstr "下一个 选中"
 msgid "NextView"
 msgstr "下一个 视图"
 
+msgid "Night Theme"
+msgstr ""
+
 msgid "No Semantic Command history"
 msgstr "无语义命令历史记录"
 
 msgid "No Sorting"
 msgstr "不排序"
+
+msgid "No Subtitles Available"
+msgstr "无可用的字幕"
 
 msgid "No VFS plugins available"
 msgstr "没有可用的 VFS 插件"
@@ -3404,12 +3745,15 @@ msgstr "没有要計算的目錄"
 msgid "No driver found for scheme: %s"
 msgstr "未找到方案的驅動程式：%s"
 
-#: src/atbcmder/core/vfs_table_model.py:158
+#: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
 msgstr "沒有可用的檔案系統。"
 
 msgid "No filter is active"
 msgstr "没有处于活动状态的过滤"
+
+msgid "No matches"
+msgstr ""
 
 msgid "No matching split parts found."
 msgstr "未找到匹配的拆分部分。"
@@ -3432,13 +3776,16 @@ msgstr "未選擇曲目"
 msgid "NoFilter"
 msgstr "不 过滤"
 
+msgid "None"
+msgstr ""
+
 msgid "Normal (Deflated)"
 msgstr "正常 (Deflated)"
 
 msgid "Not Available"
 msgstr "不可用"
 
-#: src/atbcmder/core/fs_model.py:1086
+#: src/atbcmder/core/fs_model.py:1147
 msgid "Not a directory: %s"
 msgstr "不是目錄：%s"
 
@@ -3453,6 +3800,9 @@ msgstr "已用空间"
 
 msgid "Octal Mode:"
 msgstr "八进制模式:"
+
+msgid "Off"
+msgstr ""
 
 msgid "Offset: 0"
 msgstr "偏移量: 0"
@@ -3575,9 +3925,12 @@ msgstr "操作"
 msgid "Operation Failed"
 msgstr "操作失敗"
 
-#: src/atbcmder/core/stream_copy_worker.py:306
-#: src/atbcmder/core/stream_copy_worker.py:307
-#: src/atbcmder/core/stream_copy_worker.py:308
+#: src/atbcmder/core/stream_copy_worker.py:281
+#: src/atbcmder/core/stream_copy_worker.py:282
+#: src/atbcmder/core/stream_copy_worker.py:283
+#: src/atbcmder/core/stream_copy_worker.py:364
+#: src/atbcmder/core/stream_copy_worker.py:365
+#: src/atbcmder/core/stream_copy_worker.py:366
 msgid "Operation cancelled"
 msgstr "操作已取消"
 
@@ -3701,8 +4054,23 @@ msgstr "打包器 配置"
 msgid "Packing files..."
 msgstr "正在打包檔案..."
 
+msgid "Page Count:"
+msgstr ""
+
+msgid "Page Number"
+msgstr ""
+
+msgid "Page Size (Page 1):"
+msgstr ""
+
 msgid "Parameters:"
 msgstr "参数："
+
+msgid "Password Protected"
+msgstr ""
+
+msgid "Password Required"
+msgstr ""
 
 msgid "Password:"
 msgstr "密码："
@@ -3740,6 +4108,9 @@ msgstr "暫停複製操作"
 msgid "PauseCopy"
 msgstr "暫停 複製"
 
+msgid "Paused"
+msgstr "已暫停"
+
 msgid "Paused."
 msgstr "已暫停。"
 
@@ -3755,8 +4126,26 @@ msgstr "權限 (UNIX)"
 msgid "Play"
 msgstr "播放"
 
+msgid "Play / Pause"
+msgstr ""
+
+msgid "Play / Pause (Space)"
+msgstr "播放 / 暫停 (空格键)"
+
 msgid "Play Wave File"
 msgstr "播放波形檔案"
+
+msgid "Play in background"
+msgstr "后台播放"
+
+msgid "Playback Speed ([ / ])"
+msgstr "播放倍速 ([ / ])"
+
+msgid "Playing"
+msgstr "正在播放"
+
+msgid "Playlist (%d videos)"
+msgstr "播放列表 (%d 个视频)"
 
 msgid "Please select files to rename first."
 msgstr "请先選擇要重命名的檔案。"
@@ -3800,14 +4189,26 @@ msgstr "预览內容:"
 msgid "Previous Difference"
 msgstr "上一个Difference"
 
+msgid "Previous File (P)"
+msgstr ""
+
 msgid "Previous Page"
 msgstr "上一页"
+
+msgid "Previous Track"
+msgstr "上一曲"
+
+msgid "Previous Video (P)"
+msgstr "上一个视频 (P)"
 
 msgid "Previous chapter"
 msgstr ""
 
 msgid "Previous in History"
 msgstr "历史上一项"
+
+msgid "Previous match (Shift+F3)"
+msgstr ""
 
 msgid "Previous tab"
 msgstr "上一个標籤页"
@@ -3832,6 +4233,9 @@ msgstr "优先级"
 
 msgid "Processing: %s"
 msgstr "正在处理: %s"
+
+msgid "Producer:"
+msgstr ""
 
 msgid "Program path:"
 msgstr "程序路徑:"
@@ -3974,6 +4378,9 @@ msgstr "重新整理面板"
 msgid "RefreshNoClear"
 msgstr "重新整理 不 清除"
 
+msgid "Regex"
+msgstr ""
+
 msgid "Relative"
 msgstr "相对"
 
@@ -3986,6 +4393,9 @@ msgstr ""
 msgid "Reload"
 msgstr "Reload"
 
+msgid "Reload File"
+msgstr ""
+
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "重新加载上次加载的收藏夹標籤"
 
@@ -3994,6 +4404,9 @@ msgstr "记住密码"
 
 msgid "Remember password (stored in system keychain)"
 msgstr "记住密码 (存储在系统钥匙串中)"
+
+msgid "Remember password for this session"
+msgstr ""
 
 msgid "Remote Path:"
 msgstr "远程路徑:"
@@ -4040,8 +4453,26 @@ msgstr "重命名选中的檔案（行内）"
 msgid "RenameNoDialog"
 msgstr "重命名 不 对话框"
 
+msgid "Reopen with Encoding"
+msgstr ""
+
 msgid "Repeat password when packing"
 msgstr "打包时重复密码"
+
+msgid "Replace"
+msgstr ""
+
+msgid "Replace All"
+msgstr ""
+
+msgid "Replace all matches"
+msgstr ""
+
+msgid "Replace current match"
+msgstr ""
+
+msgid "Replace with..."
+msgstr ""
 
 msgid "Replace with:"
 msgstr "替換为:"
@@ -4060,6 +4491,9 @@ msgstr "重置預設"
 
 msgid "Reset Zoom"
 msgstr "重置缩放"
+
+msgid "Restore Audio Player"
+msgstr "还原音频播放器"
 
 msgid "Restore Backup"
 msgstr "還原备份"
@@ -4097,6 +4531,9 @@ msgstr "還原 標籤页"
 msgid "Resume"
 msgstr "還原"
 
+msgid "Resumed from %s"
+msgstr "已从 %s 還原播放"
+
 msgid "Resuming... Please wait."
 msgstr "正在還原... 请稍候。"
 
@@ -4118,6 +4555,9 @@ msgstr "反向排序"
 msgid "ReverseOrder"
 msgstr "反向 顺序"
 
+msgid "Rewind 10s (Left Arrow)"
+msgstr "快退 10 秒 (方向左键)"
+
 msgid "Right Directory: <b>%s</b>"
 msgstr "右侧目錄: <b>%s</b>"
 
@@ -4135,6 +4575,15 @@ msgstr "右侧缺失"
 
 msgid "Root Directory Access Granted"
 msgstr "已授予根目錄访问權限"
+
+msgid "Rotate 90° (R)"
+msgstr "旋转 90° (R)"
+
+msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate: %d°"
+msgstr "旋转：%d°"
 
 msgid "Run &Terminal"
 msgstr "运行終端(&T)"
@@ -4174,14 +4623,17 @@ msgid ""
 "areName)"
 msgstr "SMB 連線需要路徑中的共用名稱（例如 smb://host/ShareName）"
 
-msgid "Save"
-msgstr "儲存"
+msgid "Save &As..."
+msgstr ""
 
 msgid "Save All Tabs"
 msgstr "儲存所有標籤页"
 
 msgid "Save Archive"
 msgstr "儲存壓縮包"
+
+msgid "Save As"
+msgstr ""
 
 msgid "Save Checksums"
 msgstr "儲存校验和"
@@ -4194,6 +4646,9 @@ msgstr "儲存连接"
 
 msgid "Save Current Selection"
 msgstr "儲存目前選擇"
+
+msgid "Save Error"
+msgstr ""
 
 msgid "Save Favorite Tabs"
 msgstr "收藏目前標籤组"
@@ -4249,6 +4704,9 @@ msgstr "将这些选项儲存为預設"
 msgid "Save to File"
 msgstr "儲存到檔案"
 
+msgid "Save with Encoding"
+msgstr ""
+
 msgid "SaveCommandLine"
 msgstr "儲存 命令 行"
 
@@ -4285,8 +4743,14 @@ msgstr "脚本 manager"
 msgid "Search"
 msgstr "搜尋"
 
+msgid "Search (Ctrl+F)"
+msgstr ""
+
 msgid "Search Configuration"
 msgstr "搜尋配置"
+
+msgid "Search Document (Ctrl+F)"
+msgstr ""
 
 msgid "Search case"
 msgstr "搜尋大小寫"
@@ -4333,6 +4797,9 @@ msgstr "搜尋结果"
 msgid "Search stopped. %d %s found."
 msgstr "搜尋已停止。找到 %d 个 %s。"
 
+msgid "Search text in PDF..."
+msgstr ""
+
 msgid "Search..."
 msgstr "搜尋..."
 
@@ -4365,6 +4832,18 @@ msgstr "安全刪除 (擦除)..."
 
 msgid "Securely delete (wipe)"
 msgstr "安全 刪除 (擦除)"
+
+msgid "Security:"
+msgstr ""
+
+msgid "Sel: %d chars"
+msgstr ""
+
+msgid "Sel: %d chars (%s)"
+msgstr ""
+
+msgid "Select &All"
+msgstr ""
 
 msgid "Select All"
 msgstr "全选"
@@ -4430,6 +4909,9 @@ msgstr "選擇输出目錄"
 msgid "Select Search Start Directory"
 msgstr "選擇搜尋起始目錄"
 
+msgid "Select Subtitle File"
+msgstr "選擇字幕檔案"
+
 msgid "Select all"
 msgstr "全选"
 
@@ -4484,6 +4966,9 @@ msgstr "已選擇"
 msgid "Selected %d visible items"
 msgstr "已選擇 %d 个可见項目"
 
+msgid "Selected characters and byte size"
+msgstr ""
+
 msgid "Selected items"
 msgstr "选定的項目"
 
@@ -4534,6 +5019,9 @@ msgstr "区分大小寫"
 
 msgid "Separator"
 msgstr "分隔线"
+
+msgid "Sepia Theme"
+msgstr ""
 
 msgid "Set All File Properties"
 msgstr "設定所有檔案屬性"
@@ -4758,8 +5246,8 @@ msgstr "顯示Graphics"
 msgid "Show Horizontal Tabs"
 msgstr "顯示水平標籤"
 
-#: src/atbcmder/ui/main_window.py:558
-#: src/atbcmder/ui/main_window.py:877
+#: src/atbcmder/ui/main_window.py:676
+#: src/atbcmder/ui/main_window.py:1000
 msgid "Show Main Window"
 msgstr "顯示主視窗"
 
@@ -4910,6 +5398,9 @@ msgstr "顯示/隱藏语义命令"
 msgid "Show/Hide Toolbar"
 msgstr "顯示/隱藏 工具栏"
 
+msgid "Show/Hide password"
+msgstr ""
+
 msgid "ShowCheckBoxes"
 msgstr "顯示 检查 Boxes"
 
@@ -4979,6 +5470,9 @@ msgstr "顯示 树 面板"
 msgid "ShowVerticalTabs"
 msgstr "顯示 垂直 標籤页"
 
+msgid "Sidebar"
+msgstr ""
+
 msgid "Single Page"
 msgstr "单页"
 
@@ -4996,6 +5490,12 @@ msgstr "跳過"
 
 msgid "Skip All"
 msgstr "全部跳過"
+
+msgid "Snapshot error"
+msgstr "截图发生錯誤"
+
+msgid "Snapshot saved & copied"
+msgstr "已截图并複製到剪贴板"
 
 msgid "Sort By..."
 msgstr "排序方式..."
@@ -5192,6 +5692,18 @@ msgstr "仅拉伸大图像"
 msgid "StringToFile"
 msgstr "字符串 到 檔案"
 
+msgid "Subject:"
+msgstr ""
+
+msgid "Subtitles"
+msgstr "字幕"
+
+msgid "Subtitles (C / V)"
+msgstr "字幕 (C / V)"
+
+msgid "Subtitles Off"
+msgstr "關閉字幕"
+
 msgid "Success"
 msgstr "成功"
 
@@ -5222,6 +5734,9 @@ msgstr "交换 焦点 之间 面板 (alias)"
 msgid "Switch to &Previous Tab"
 msgstr "切换到上一標籤(&P)"
 
+msgid "Switch to Hex Mode (2)"
+msgstr ""
+
 msgid "Switch to Nex&t Tab"
 msgstr "切换到下一標籤(&T)"
 
@@ -5233,6 +5748,9 @@ msgstr "切换到其他面板"
 
 msgid "Switch to Previous View Mode"
 msgstr "切换到上一个视图模式"
+
+msgid "Switch to Text Mode (1)"
+msgstr ""
 
 msgid "Symbolic Link"
 msgstr "符号链接"
@@ -5288,6 +5806,9 @@ msgstr "系统基准测试"
 msgid "System Language"
 msgstr "系统語言"
 
+msgid "TAIL"
+msgstr ""
+
 msgid "Tab Appearance"
 msgstr "標籤页外观"
 
@@ -5317,6 +5838,12 @@ msgstr "標籤"
 
 msgid "Tag Expand"
 msgstr "標籤 展开"
+
+msgid "Tail (F5)"
+msgstr ""
+
+msgid "Tail mode active (auto-refresh)"
+msgstr ""
 
 msgid "Target &= Source"
 msgstr "目标 = 来源(&=)"
@@ -5360,6 +5887,9 @@ msgstr "正在测试…"
 msgid "Text '%s' not found."
 msgstr "未找到文字 '%s'。"
 
+msgid "Text (1)"
+msgstr ""
+
 msgid "Text Files"
 msgstr "文字檔案"
 
@@ -5368,6 +5898,21 @@ msgstr "文字檔案 (*.txt)"
 
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "文字檔案 (*.txt);;所有檔案 (*)"
+
+msgid "The document '%s' is password-protected. Please enter the password:"
+msgstr ""
+
+msgid ""
+"The document contains characters that cannot be encoded in %(enc"
+"oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
+"as UTF-8) before saving."
+msgstr ""
+
+msgid ""
+"The selected %d virtual file(s) total %.1f MB.\nDragging to an e"
+"xternal application requires extracting them to a temporary fold"
+"er first.\n\nDo you want to extract and continue?"
+msgstr ""
 
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
@@ -5385,6 +5930,12 @@ msgid ""
 "e you want to interrupt and exit?"
 msgstr "仍有 %d 个檔案操作在进行中。\n\n您確定要中断并退出吗？"
 
+msgid "This PDF document is password-protected. Please enter the password:"
+msgstr ""
+
+msgid "Thumbnails"
+msgstr ""
+
 msgid "Thumbnails View Mode"
 msgstr "缩略图视图模式"
 
@@ -5393,6 +5944,9 @@ msgstr "缩略图 视图"
 
 msgid "Timeouts"
 msgstr "超时"
+
+msgid "Title:"
+msgstr ""
 
 msgid "To:"
 msgstr "到："
@@ -5412,11 +5966,17 @@ msgstr "切换平铺视图模式"
 msgid "Toggle Full Screen"
 msgstr "切换全屏"
 
+msgid "Toggle Fullscreen (F11 / Alt+Enter)"
+msgstr ""
+
 msgid "Toggle Fullscreen Console"
 msgstr "切换FullscreenConsole"
 
 msgid "Toggle Hidden Files"
 msgstr "切换隱藏檔案"
+
+msgid "Toggle Line Numbers (Alt+L)"
+msgstr ""
 
 msgid "Toggle Numlock"
 msgstr "切换 Numlock"
@@ -5427,8 +5987,20 @@ msgstr "切换快速查看面板"
 msgid "Toggle Show/Hide Files"
 msgstr "切换顯示/隱藏檔案"
 
+msgid "Toggle Sidebar (Bookmarks, Thumbnails, Search)"
+msgstr ""
+
+msgid "Toggle Single Page / Continuous Scroll"
+msgstr ""
+
 msgid "Toggle System Files"
 msgstr "切换系统檔案"
+
+msgid "Toggle Tail Mode (F5)"
+msgstr ""
+
+msgid "Toggle Word Wrap (Alt+W)"
+msgstr ""
 
 msgid "Toggle between panels"
 msgstr "切换 之间 面板"
@@ -5517,8 +6089,8 @@ msgstr "Transfer左侧"
 msgid "Transfer Right"
 msgstr "Transfer右侧"
 
-#: src/atbcmder/core/stream_copy_worker.py:310
-#: src/atbcmder/core/stream_copy_worker.py:311
+#: src/atbcmder/core/stream_copy_worker.py:368
+#: src/atbcmder/core/stream_copy_worker.py:369
 msgid "Transfer completed successfully"
 msgstr "轉移成功完成"
 
@@ -5564,6 +6136,9 @@ msgstr "TreeList 重新整理"
 msgid "Two drives view"
 msgstr "两个 驱动器 视图"
 
+msgid "Two-Page Spread View"
+msgstr ""
+
 msgid "Type"
 msgstr "类型"
 
@@ -5587,6 +6162,9 @@ msgstr "撤销上次選擇"
 
 msgid "UndoSelection"
 msgstr "撤销 選擇"
+
+msgid "Unindent Selection"
+msgstr ""
 
 msgid "Unknown"
 msgstr "未知"
@@ -5636,6 +6214,12 @@ msgstr "取消選擇所有同名檔案(&N)"
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "取消選擇所有同名且同扩展名檔案(&X)"
 
+msgid "Unsupported encoding '%(encoding)s': %(error)s"
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
 msgid "Update URL not configured."
 msgstr ""
 
@@ -5645,8 +6229,8 @@ msgstr ""
 msgid "Updated files position:"
 msgstr "已更新檔案位置:"
 
-#: src/atbcmder/ui/main_window.py:2170
-#: src/atbcmder/ui/main_window.py:2176
+#: src/atbcmder/ui/main_window.py:2299
+#: src/atbcmder/ui/main_window.py:2305
 msgid "Upload Error"
 msgstr "上傳錯誤"
 
@@ -5673,6 +6257,9 @@ msgstr "使用外部編輯器"
 
 msgid "Use external viewer"
 msgstr "使用外部查看器"
+
+msgid "Use regular expressions"
+msgstr ""
 
 msgid "Username:"
 msgstr "用户名:"
@@ -5712,6 +6299,9 @@ msgstr "视图"
 
 msgid "View - %s"
 msgstr "查看 - %s"
+
+msgid "View - %s (%d/%d)"
+msgstr ""
 
 msgid "View All Images"
 msgstr "查看所有图像"
@@ -5854,6 +6444,9 @@ msgstr "取消选中时，列宽固定。在檔案面板中拖动列边界以設
 msgid "Where to add new entries:"
 msgstr "在何处添加新条目:"
 
+msgid "Whole Word"
+msgstr ""
+
 msgid "Window position saved"
 msgstr "視窗位置已儲存"
 
@@ -5865,6 +6458,9 @@ msgstr "自動换行"
 
 msgid "Would you like to overwrite it?"
 msgstr "您想要覆寫它吗？"
+
+msgid "Wrap (Alt+W)"
+msgstr ""
 
 msgid "Wrap Text"
 msgstr "Wrap文字"
@@ -5881,23 +6477,31 @@ msgstr "写入字符串到檔案"
 msgid "You are up to date."
 msgstr ""
 
-msgid "You have unsaved changes. Do you want to save them before closing?"
-msgstr "您有未儲存的更改。您想在關閉之前儲存它们吗？"
-
 msgid "Your system language (%s) is not supported — displaying in English"
 msgstr "您的系统語言（%s）暂不支持，已回退至英文顯示"
 
+#: src/atbcmder/ui/main_window.py:4733
+#: src/atbcmder/ui/main_window.py:4748
 msgid "ZIP Archives (*.zip);;All Files (*)"
 msgstr "ZIP 壓縮包 (*.zip);;所有檔案 (*)"
 
-msgid "Zoom (Control + Mouse Wheel)"
-msgstr "缩放 (Control + 鼠标滚轮)"
+msgid "Zoom &In"
+msgstr ""
+
+msgid "Zoom &Out"
+msgstr ""
 
 msgid "Zoom In"
 msgstr "放大"
 
 msgid "Zoom Out"
 msgstr "缩小"
+
+msgid "Zoom Preset (Ctrl + Wheel)"
+msgstr ""
+
+msgid "Zoom Slider"
+msgstr ""
 
 msgid "ZoomIn"
 msgstr "缩放 在"
@@ -5910,6 +6514,9 @@ msgstr "缩放 重置"
 
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=扩展名, [C]=计数器"
+
+msgid "[Error reading file: %s]"
+msgstr ""
 
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
@@ -5951,6 +6558,9 @@ msgstr "本地规则"
 msgid "lowercase"
 msgstr "小寫"
 
+msgid "macOS Native (Stylish)"
+msgstr ""
+
 msgid ""
 "macOS protects some user data separately from normal filesystem "
 "permissions.\n\nYou can open System Settings below and manually "
@@ -5959,7 +6569,7 @@ msgstr ""
 "macOS 对部分用户数据实施独立于普通檔案系统權限的保护。\n\n您可以在下方開啟系统設定，手动允许 ATBCmder 访问受"
 "保护的数据。"
 
-#: src/atbcmder/vfs/sftp_vfs.py:45
+#: src/atbcmder/vfs/sftp_vfs.py:46
 msgid ""
 "paramiko is required for SFTP. Install with: conda install -n AT"
 "BCmder paramiko"
@@ -5992,6 +6602,18 @@ msgstr "⏪ 10秒"
 msgid "⏪ Prev 1MB"
 msgstr "⏪ 上一个 1MB"
 
+msgid "⏳ Loading... (%0.1f MB)"
+msgstr ""
+
+msgid "◀ Prev"
+msgstr ""
+
+msgid "◀ Prev (P)"
+msgstr ""
+
+msgid "● Modified"
+msgstr ""
+
 msgid "➕ New"
 msgstr "➕ 新建"
 
@@ -6003,6 +6625,9 @@ msgstr "🎵 正在播放音频"
 
 msgid "💾 Save"
 msgstr "💾 儲存"
+
+msgid "🔍 Search (Ctrl+F)"
+msgstr ""
 
 msgid "🔍 Test Connection"
 msgstr "🔍 测试连接"

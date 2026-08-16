@@ -10,6 +10,18 @@ msgstr " bajtów"
 msgid " ms"
 msgstr " ms"
 
+msgid "%.1f KB (%s bytes)"
+msgstr ""
+
+msgid "%.2f GB (%s bytes)"
+msgstr ""
+
+msgid "%.2f MB (%s bytes)"
+msgstr ""
+
+msgid "%d B"
+msgstr ""
+
 msgid "%d differences"
 msgstr "%d różnic"
 
@@ -22,6 +34,9 @@ msgstr "%d elementów"
 
 msgid "%d items in %s"
 msgstr "%d elementów w %s"
+
+msgid "%d matches"
+msgstr ""
 
 msgid "%d of %d files completed (%s of %s)"
 msgstr "%d z %d plików ukończono (%s z %s)"
@@ -42,14 +57,24 @@ msgstr "%s %d element(y)"
 msgid "%s %d matching items"
 msgstr "%s %d pasujących elementów"
 
+#: src/atbcmder/ui/file_panel.py:1314
 msgid "%s / %s Free"
 msgstr "%s / %s Bezpłatnie"
 
 msgid "%s Progress"
 msgstr "%s Postęp"
 
+msgid "%sx Speed"
+msgstr ""
+
 msgid "&About"
 msgstr "&O programie"
+
+msgid "&About Editor"
+msgstr ""
+
+msgid "&Close"
+msgstr ""
 
 msgid "&Close Tab"
 msgstr "&Zamknij zakładkę"
@@ -57,8 +82,14 @@ msgstr "&Zamknij zakładkę"
 msgid "&Contents"
 msgstr "&Zawartość"
 
+msgid "&Copy"
+msgstr ""
+
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Kopiuj wszystkie karty do drugiego panelu (&C)"
+
+msgid "&Edit"
+msgstr ""
 
 msgid "&Export Configuration..."
 msgstr "Eksportuj konfigurację(&E)..."
@@ -66,8 +97,17 @@ msgstr "Eksportuj konfigurację(&E)..."
 msgid "&Extract Files..."
 msgstr "&Rozpakuj pliki..."
 
+msgid "&File"
+msgstr ""
+
+msgid "&Find..."
+msgstr ""
+
 msgid "&Flat view"
 msgstr "Widok pł&aski (bez podkatalogów)"
+
+msgid "&Go to Line..."
+msgstr ""
 
 msgid "&Help"
 msgstr "&Pomoc"
@@ -80,6 +120,9 @@ msgstr "Importuj konfigurację(&I)..."
 
 msgid "&Keyboard"
 msgstr "Skróty &klawiaturowe"
+
+msgid "&Line Numbers"
+msgstr ""
 
 msgid "&Load Tabs from File"
 msgstr "Wczytaj zakładki z p&liku"
@@ -96,24 +139,45 @@ msgstr "&Nowa zakładka"
 msgid "&Pack Files..."
 msgstr "S&pakuj pliki..."
 
+msgid "&Paste"
+msgstr ""
+
 msgid "&Quick Connect..."
 msgstr "Szybkie połączenie (&Q)..."
 
-#: src/atbcmder/ui/main_window.py:1399
+#: src/atbcmder/ui/main_window.py:1523
 msgid "&Quick View Panel"
 msgstr "Panel &szybkiego podglądu"
+
+msgid "&Redo"
+msgstr ""
 
 msgid "&Refresh"
 msgstr "&Odśwież"
 
+msgid "&Reload / Revert"
+msgstr ""
+
 msgid "&Rename Tab"
 msgstr "Zmień &nazwę zakładki"
+
+msgid "&Replace..."
+msgstr ""
+
+msgid "&Reset Zoom"
+msgstr ""
+
+msgid "&Save"
+msgstr ""
 
 msgid "&Save Tabs to File"
 msgstr "Zapi&sz zakładki do pliku"
 
 msgid "&Saved Connections"
 msgstr "Zapisane połączenia (&S)"
+
+msgid "&Search"
+msgstr ""
 
 msgid "&Search..."
 msgstr "&Znajdź..."
@@ -127,17 +191,29 @@ msgstr "Zakła&dki"
 msgid "&Thumbnails view"
 msgstr "Widok miniatur (&T)"
 
+msgid "&Undo"
+msgstr ""
+
 msgid "&Verify Checksum..."
 msgstr "&Sprawdź sumę kontrolną..."
 
+msgid "&View"
+msgstr ""
+
 msgid "&Visit ATBCmder Website"
 msgstr "Odwiedź stronę ATBCmder(&V)"
+
+msgid "&Word Wrap"
+msgstr ""
 
 msgid "(No history yet)"
 msgstr "(Brak historii)"
 
 msgid "(No saved connections)"
 msgstr "(Brak zapisanych połączeń)"
+
+msgid "(No subfolders)"
+msgstr ""
 
 msgid "(unknown)"
 msgstr "(nieznane)"
@@ -213,36 +289,51 @@ msgstr "Połączenie o nazwie „%s” już istnieje.\nUżyj innej etykiety."
 msgid "A dual-pane file manager for macOS."
 msgstr "Dwupanelowy menedżer plików dla macOS."
 
+msgid "A4"
+msgstr ""
+
+msgid "A4 Landscape"
+msgstr ""
+
 msgid "AI"
 msgstr "AI"
 
 msgid "AI Provider"
 msgstr "Dostawca AI"
 
+#: src/atbcmder/core/semantic_filter.py:538
 msgid "AI assistance is disabled in Semantic Filter settings"
 msgstr "Pomoc AI jest wyłączona w ustawieniach filtra semantycznego"
 
+#: src/atbcmder/core/semantic_filter.py:386
+#: src/atbcmder/core/semantic_filter.py:411
 msgid "AI provider returned an unexpected response"
 msgstr "Dostawca AI zwrócił nieoczekiwaną odpowiedź"
 
+#: src/atbcmder/core/semantic_filter.py:409
 msgid "AI provider returned invalid JSON"
 msgstr "Dostawca AI zwrócił nieprawidłowy JSON"
 
 msgid "AI request (seconds):"
 msgstr "Żądanie AI (sekundy):"
 
+#: src/atbcmder/core/semantic_filter.py:403
 msgid "AI request failed with HTTP %s"
 msgstr "Żądanie AI nie powiodło się z HTTP %s"
 
+#: src/atbcmder/core/semantic_filter.py:407
 msgid "AI request failed: %s"
 msgstr "Żądanie AI nie powiodło się: %s"
 
+#: src/atbcmder/core/semantic_filter.py:425
 msgid "AI response did not contain a Spotlight query"
 msgstr "Odpowiedź AI nie zawierała zapytania Spotlight"
 
+#: src/atbcmder/core/semantic_filter.py:430
 msgid "AI returned a command instead of a Spotlight query"
 msgstr "AI zwróciła polecenie zamiast zapytania Spotlight"
 
+#: src/atbcmder/core/semantic_filter.py:428
 msgid "AI returned an invalid Spotlight query"
 msgstr "AI zwróciła nieprawidłowe zapytanie Spotlight"
 
@@ -257,6 +348,11 @@ msgstr "Klucz API:"
 
 msgid "ATBCmder"
 msgstr "ATBCmder"
+
+msgid ""
+"ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
+"syntax engine."
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid ""
@@ -273,6 +369,9 @@ msgstr "O"
 
 msgid "About ATBCmder"
 msgstr "O programie ATBCmder"
+
+msgid "About Editor"
+msgstr ""
 
 msgid "Absolute"
 msgstr "Absolutne"
@@ -438,7 +537,7 @@ msgstr ""
 "Czy na pewno chcesz TRWALE WYCZYŚCIĆ (bezpieczne usunięcie) %d e"
 "lementów? Nie można odzyskać danych."
 
-#: src/atbcmder/ui/main_window.py:3177
+#: src/atbcmder/ui/main_window.py:3305
 msgid ""
 "Are you sure you want to PERMANENTLY delete the selected files f"
 "rom the network share?\n(Network files cannot be sent to the Tra"
@@ -465,6 +564,15 @@ msgstr "Rosnąco"
 msgid "Ask"
 msgstr "Pytaj"
 
+msgid "Aspect Ratio (A)"
+msgstr ""
+
+msgid "Aspect Ratio: Keep Proportion"
+msgstr ""
+
+msgid "Aspect Ratio: Stretch Fill"
+msgstr ""
+
 msgid "Asymmetric (Delete target if missing in source)"
 msgstr "Asymetryczny (usuń cel, jeśli brakuje go w źródle)"
 
@@ -476,6 +584,12 @@ msgstr "Dźwięk"
 
 msgid "Audio Player"
 msgstr "Odtwarzacz audio"
+
+msgid "Audio Playing"
+msgstr ""
+
+msgid "Author:"
+msgstr ""
 
 msgid "Auto Refresh"
 msgstr "Automatyczne odświeżanie"
@@ -586,6 +700,12 @@ msgstr "Wg wtyczki"
 msgid "C&onfiguration"
 msgstr "&Konfiguracja"
 
+msgid "CR (Classic Mac)"
+msgstr ""
+
+msgid "CRLF (Windows)"
+msgstr ""
+
 msgid "Calculate"
 msgstr "Oblicz"
 
@@ -604,18 +724,21 @@ msgstr "Oblicz przestrzeń"
 msgid "Calculate checksum"
 msgstr "Oblicz sumę kontrolną"
 
+#: cmd:cm_CalculateSpace:0
 msgid "Calculate selected directory space"
 msgstr "Oblicz wybrane miejsce w katalogu"
 
 msgid "Calculate space"
 msgstr "Oblicz przestrzeń"
 
+#: cmd:cm_CountDirContent:0
 msgid "Calculate space occupied by directories"
 msgstr "Oblicz miejsce zajmowane przez katalogi"
 
 msgid "Calculate statistics"
 msgstr "Oblicz statystyki"
 
+#: src/atbcmder/core/stream_copy_worker.py:225
 msgid "Calculating files..."
 msgstr "Obliczanie plików..."
 
@@ -671,11 +794,15 @@ msgstr "Nie można wczytać obrazu:\n%s"
 msgid "Cannot preview: %s"
 msgstr "Nie można wyświetlić podglądu: %s"
 
+#: src/atbcmder/core/file_ops.py:322
 msgid "Cannot read directory '%s': %s"
 msgstr "Nie można odczytać katalogu '%s': %s"
 
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Nie można przetestować archiwum:\n%s\n\n%s"
+
+msgid "Capture Snapshot (S)"
+msgstr ""
 
 msgid "Case Conversion"
 msgstr "Konwersja sprawy"
@@ -688,6 +815,9 @@ msgstr "Sortowanie uwzględniające wielkość liter"
 
 msgid "Case sensitive content search"
 msgstr "Wyszukiwanie treści z uwzględnieniem wielkości liter"
+
+msgid "Case sensitive search"
+msgstr ""
 
 msgid "Case sensitive sorting"
 msgstr "Sortowanie uwzględniające wielkość liter"
@@ -730,6 +860,10 @@ msgstr ""
 "Zmiany obowiązują natychmiast. Przełącz się z powrotem w dowolny"
 "m momencie tutaj."
 
+msgid "Character encoding (Click to reopen or save with encoding)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1815
 msgid "Check for &Updates"
 msgstr "Sprawdź &aktualizacje"
 
@@ -754,6 +888,7 @@ msgstr "Sprawdź wolne miejsce"
 msgid "CheckForNewVersion"
 msgstr "Sprawdź nową wersję"
 
+#: src/atbcmder/ui/upgrade_dialog.py:58
 msgid "Checking for updates..."
 msgstr "Sprawdzam dostępność aktualizacji..."
 
@@ -817,6 +952,9 @@ msgstr "Zamknij"
 msgid "Close &All Tabs"
 msgstr "Zamknij &wszystkie zakładki"
 
+msgid "Close (Esc)"
+msgstr ""
+
 msgid "Close All Tabs"
 msgstr "Zamknij wszystkie karty"
 
@@ -828,6 +966,9 @@ msgstr "Zamknij zduplikowane zakładki"
 
 msgid "Close Other Tabs"
 msgstr "Zamknij inne karty"
+
+msgid "Close Search Bar (Esc)"
+msgstr ""
 
 msgid "Close Tab"
 msgstr "Zamknij kartę"
@@ -844,6 +985,9 @@ msgstr "Zamknij panel filtra"
 msgid "Close other tabs"
 msgstr "Zamknij inne karty"
 
+msgid "Close search bar (Esc)"
+msgstr ""
+
 msgid "Close tab"
 msgstr "Zamknij kartę"
 
@@ -855,6 +999,9 @@ msgstr "Zamknij okno"
 
 msgid "CmdLineInPath"
 msgstr "CmdLineInPath"
+
+msgid "Color Theme"
+msgstr ""
 
 msgid "Colors configuration"
 msgstr "Konfiguracja kolorów"
@@ -886,12 +1033,14 @@ msgstr "Łączenie plików..."
 msgid "Command"
 msgstr "Polecenie"
 
+#: src/atbcmder/ui/options/page_toolbar.py:206
 msgid "Command Label"
 msgstr "Etykieta polecenia"
 
 msgid "Command Line in Current Path"
 msgstr "Wiersz poleceń w bieżącej ścieżce"
 
+#: src/atbcmder/ui/options/page_toolbar.py:206
 msgid "Command Name"
 msgstr "Nazwa polecenia"
 
@@ -946,6 +1095,7 @@ msgstr "Porównaj katalogi"
 msgid "Compare files"
 msgstr "Porównaj pliki"
 
+#: cmd:cm_CompareFiles:0
 msgid "Compare files by content"
 msgstr "Porównaj pliki według zawartości"
 
@@ -1006,6 +1156,7 @@ msgstr "Konfiguracja &skojarzeń plików"
 msgid "Configuration of folder tabs"
 msgstr "Konfiguracja zakładek folderów"
 
+#: src/atbcmder/ui/main_window.py:5143
 msgid "Configure AI Provider"
 msgstr "Skonfiguruj dostawcę AI"
 
@@ -1108,6 +1259,7 @@ msgstr "Skonfiguruj przeglądarkę"
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "Skonfiguruj dostawcę AI przed użyciem filtru semantycznego."
 
+#: cmd:cm_ConfigDirHotList:0
 msgid "Configure directory hotlist"
 msgstr "Skonfiguruj listę gorących katalogów"
 
@@ -1126,7 +1278,7 @@ msgstr "Potwierdź wyjście"
 msgid "Confirm File Overwrite"
 msgstr "Potwierdź nadpisanie pliku"
 
-#: src/atbcmder/ui/main_window.py:3179
+#: src/atbcmder/ui/main_window.py:3307
 msgid "Confirm Network Delete"
 msgstr "Potwierdź usunięcie sieci"
 
@@ -1349,9 +1501,11 @@ msgstr "Kopiuj do lewej"
 msgid "Copy to Right"
 msgstr "Kopiuj w prawo"
 
+#: cmd:cm_CopyToClipboard:0
 msgid "Copy to clipboard"
 msgstr "Skopiuj do schowka"
 
+#: cmd:cm_CopySamePanel:0
 msgid "Copy to same panel"
 msgstr "Skopiuj do tego samego panelu"
 
@@ -1391,16 +1545,19 @@ msgstr "Kopiuj do schowka"
 msgid "Correct links"
 msgstr "Popraw dowiązania"
 
-#: src/atbcmder/ui/main_window.py:2096
-#: src/atbcmder/ui/main_window.py:2152
+#: src/atbcmder/ui/main_window.py:2225
+#: src/atbcmder/ui/main_window.py:2281
 msgid "Could not connect to network share."
 msgstr "Nie można połączyć się z udziałem sieciowym."
+
+msgid "Could not create file: %s"
+msgstr ""
 
 msgid "Could not create link for %s:\n%s"
 msgstr "Nie można utworzyć linku dla %s:\n%s"
 
-#: src/atbcmder/core/fs_model.py:500
-#: src/atbcmder/core/fs_model.py:504
+#: src/atbcmder/core/fs_model.py:539
+#: src/atbcmder/core/fs_model.py:543
 msgid "Could not load directory: %s"
 msgstr "Nie można załadować katalogu: %s"
 
@@ -1411,11 +1568,14 @@ msgstr "Nie udało się załadować pliku:\n%s"
 msgid "Could not load image file."
 msgstr "Nie można załadować pliku obrazu."
 
+msgid "Could not read file:\n%s"
+msgstr ""
+
 msgid "Could not read properties:\n%s"
 msgstr "Nie można odczytać właściwości:\n%s"
 
-msgid "Could not save file:\n%s"
-msgstr "Nie można zapisać pliku:\n%s"
+msgid "Could not save file '%(path)s':\n%(error)s"
+msgstr ""
 
 msgid "Count"
 msgstr "Policz"
@@ -1450,6 +1610,7 @@ msgstr "Utwórz plik dziennika:"
 msgid "Create and Edit New File"
 msgstr "Utwórz i edytuj nowy plik"
 
+#: cmd:cm_EditNew:0
 msgid "Create and edit new file"
 msgstr "Utwórz i edytuj nowy plik"
 
@@ -1474,11 +1635,26 @@ msgstr "Tworzenie/Usuwanie katalogów"
 msgid "Created"
 msgstr "Utworzono"
 
+msgid "Created:"
+msgstr ""
+
+msgid "Creator:"
+msgstr ""
+
+msgid "Cu&t"
+msgstr ""
+
 msgid "Current directory"
 msgstr "Aktualny katalog"
 
+#: src/atbcmder/ui/upgrade_dialog.py:112
+#: src/atbcmder/ui/upgrade_dialog.py:120
+#: src/atbcmder/ui/upgrade_dialog.py:126
 msgid "Current version:"
 msgstr "Aktualna wersja:"
+
+msgid "Cursor line and column position"
+msgstr ""
 
 msgid "Custom Size..."
 msgstr "Rozmiar niestandardowy..."
@@ -1498,6 +1674,7 @@ msgstr "Wytnij wybrane do schowka"
 msgid "Cut Selection"
 msgstr "Wytnij wybór"
 
+#: cmd:cm_CutToClipboard:0
 msgid "Cut to clipboard"
 msgstr "Wytnij do schowka"
 
@@ -1523,6 +1700,7 @@ msgstr "Ciemny"
 msgid "Date"
 msgstr "Data"
 
+#: src/atbcmder/core/tree_model.py:137
 msgid "Date Modified"
 msgstr "Data modyfikacji"
 
@@ -1535,6 +1713,7 @@ msgstr "Debuguj"
 msgid "Debug Mode"
 msgstr "Tryb debugowania"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "Zmniejsz rozmiar czcionki"
 
@@ -1546,6 +1725,9 @@ msgstr "Domyślny format archiwum"
 
 msgid "Default Font Size:"
 msgstr "Domyślny rozmiar czcionki:"
+
+msgid "Default Theme"
+msgstr ""
 
 msgid "Default compression level:"
 msgstr "Domyślny poziom kompresji:"
@@ -1565,7 +1747,7 @@ msgstr "Usuń pliki"
 msgid "Delete Full Files List"
 msgstr "Usuń pełną listę plików"
 
-#: src/atbcmder/ui/main_window.py:3184
+#: src/atbcmder/ui/main_window.py:3312
 msgid "Delete Network Files"
 msgstr "Usuń pliki sieciowe"
 
@@ -1637,6 +1819,7 @@ msgstr "Odznacz opcję Pasujące rozszerzenie"
 msgid "Deselect all"
 msgstr "Odznacz wszystko"
 
+#: cmd:cm_MarkUnmarkAll:0
 msgid "Deselect all items in current panel"
 msgstr "Odznacz wszystkie elementy w bieżącym panelu"
 
@@ -1676,6 +1859,9 @@ msgstr "Ulubione katalogi"
 msgid "Directory Hotlist (reorder by drag & drop)"
 msgstr "Szybka lista katalogów (przeciągnij i upuść, aby zmienić kolejność)"
 
+msgid "Directory Playlist"
+msgstr ""
+
 msgid "Directory hotlist configuration"
 msgstr "Konfiguracja ulubionych katalogów"
 
@@ -1700,12 +1886,15 @@ msgstr "KatalogHotlistOdśwież"
 msgid "DirectoryHotlistSortBy"
 msgstr "KatalogHotlistSortuj według"
 
-#: src/atbcmder/core/fs_model.py:483
+#: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
 msgstr "DirectoryLoader: nie zarejestrowano sterownika dla schematu „%s”"
 
 msgid "Disable auto-refresh"
 msgstr "Wyłącz automatyczne odświeżanie"
+
+msgid "Discard unsaved changes and reload file from disk?"
+msgstr ""
 
 msgid "Disconnect"
 msgstr "Rozłącz"
@@ -1761,12 +1950,18 @@ msgstr "Operacja Dysku"
 msgid "Do Any Cm Command"
 msgstr "Wykonaj dowolne polecenie Cm"
 
-#: src/atbcmder/ui/main_window.py:198
+#: src/atbcmder/ui/main_window.py:226
 msgid "Do the same for all remaining items"
 msgstr "Zrób to samo dla wszystkich pozostałych elementów"
 
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Czy na pewno chcesz usunąć plik dziennika (%s)?"
+
+msgid "Document Properties"
+msgstr ""
+
+msgid "Document Properties (Ctrl+I)"
+msgstr ""
 
 msgid "Documents"
 msgstr "Dokumenty"
@@ -1778,26 +1973,31 @@ msgstr "Gotowe"
 msgid "Double-click action:"
 msgstr "Akcja dwukrotnego kliknięcia:"
 
+#: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
 msgstr "Pobierz ukończono"
 
-#: src/atbcmder/ui/main_window.py:2124
-#: src/atbcmder/ui/main_window.py:2130
+#: src/atbcmder/ui/main_window.py:2253
+#: src/atbcmder/ui/main_window.py:2259
+#: src/atbcmder/ui/upgrade_dialog.py:277
 msgid "Download Error"
 msgstr "Pobierz błąd"
 
 msgid "Download Files"
 msgstr "Pobierz pliki"
 
+#: src/atbcmder/ui/upgrade_dialog.py:66
 msgid "Download and Install"
 msgstr "Pobierz i zainstaluj"
 
 msgid "DownloadFiles"
 msgstr "Pobierz pliki"
 
+#: src/atbcmder/ui/upgrade_dialog.py:157
 msgid "Downloading Update"
 msgstr "Pobieranie aktualizacji"
 
+#: src/atbcmder/ui/upgrade_dialog.py:165
 msgid "Downloading:"
 msgstr "Pobieranie:"
 
@@ -1816,6 +2016,7 @@ msgstr "Duplikuj wybrane połączenie"
 msgid "Duplicatetab"
 msgstr "Duplikat karty"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:127
 msgid "EPUB file not found: {path}"
 msgstr "Nie znaleziono pliku EPUB: {path}"
 
@@ -1828,14 +2029,14 @@ msgstr "Czas dotarcia: --"
 msgid "ETA: N/A"
 msgstr "ETA: nie dotyczy"
 
+msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
+msgstr ""
+
 msgid "Edit"
 msgstr "Edytuj"
 
-msgid "Edit - %s"
-msgstr "Edycja — %s"
-
-msgid "Edit - %s*"
-msgstr "Edytuj — %s*"
+msgid "Edit - %s%s"
+msgstr ""
 
 msgid "Edit Comment"
 msgstr "Edytuj komentarz"
@@ -1945,6 +2146,9 @@ msgstr "WłączRestoreWindow"
 msgid "Enabled"
 msgstr "Włączone"
 
+msgid "Encoding Error"
+msgstr ""
+
 msgid "Encrypt archive header"
 msgstr "Zaszyfruj nagłówek archiwum"
 
@@ -1960,6 +2164,9 @@ msgstr "Wpisz nazwę pliku:"
 msgid "Enter folder name:"
 msgstr "Wpisz nazwę folderu:"
 
+msgid "Enter line number (1-%d):"
+msgstr ""
+
 msgid "Enter name for tab set:"
 msgstr "Wprowadź nazwę zestawu kart:"
 
@@ -1968,6 +2175,9 @@ msgstr "Podaj nazwę nowego pliku:"
 
 msgid "Enter new tab name:"
 msgstr "Wprowadź nazwę nowej karty:"
+
+msgid "Enter password..."
+msgstr ""
 
 msgid "Enter shell command here..."
 msgstr "Wpisz tutaj polecenie powłoki..."
@@ -1996,13 +2206,15 @@ msgstr "Błąd podczas wykonywania polecenia"
 msgid "Error Saving File"
 msgstr "Błąd podczas zapisywania pliku"
 
+#: src/atbcmder/ui/upgrade_dialog.py:132
 msgid "Error checking for updates:"
 msgstr "Błąd podczas sprawdzania aktualizacji:"
 
+#: src/atbcmder/core/stream_copy_worker.py:355
 msgid "Error copying file: "
 msgstr "Błąd podczas kopiowania pliku:"
 
-#: src/atbcmder/ui/file_panel.py:1596
+#: src/atbcmder/ui/file_panel.py:1628
 msgid "Error loading directory: %s"
 msgstr "Błąd ładowania katalogu: %s"
 
@@ -2010,7 +2222,7 @@ msgstr "Błąd ładowania katalogu: %s"
 msgid "Error reading file: %s"
 msgstr "Błąd odczytu pliku: %s"
 
-#: src/atbcmder/ui/file_panel.py:1468
+#: src/atbcmder/ui/file_panel.py:1500
 msgid "Error: %s"
 msgstr "Błąd: %s"
 
@@ -2114,6 +2326,9 @@ msgstr "Wykonaj wiersz polecenia zewnętrznego"
 msgid "Extract Files"
 msgstr "Wyodrębnij pliki"
 
+msgid "Extract Files for Drag & Drop"
+msgstr ""
+
 msgid "Extract Files from Archive"
 msgstr "Wyodrębnij pliki z archiwum"
 
@@ -2165,10 +2380,14 @@ msgstr "F9 Odśwież"
 msgid "Failed"
 msgstr "Nie udało się"
 
+msgid "Failed to capture snapshot"
+msgstr ""
+
+#: src/atbcmder/core/file_ops.py:357
 msgid "Failed to copy '%s': %s"
 msgstr "Nie udało się skopiować '%s': %s"
 
-#: src/atbcmder/ui/main_window.py:2124
+#: src/atbcmder/ui/main_window.py:2253
 msgid "Failed to download remote file."
 msgstr "Nie udało się pobrać pliku zdalnego."
 
@@ -2182,12 +2401,19 @@ msgstr "Nie udało się wyeksportować konfiguracji: {0}"
 msgid "Failed to import configuration: {0}"
 msgstr "Nie udało się zaimportować konfiguracji: {0}"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:474
 msgid "Failed to load EPUB:\n%s"
 msgstr "Nie udało się załadować EPUB:\n%s"
 
+msgid "Failed to parse subtitle"
+msgstr ""
+
+#: src/atbcmder/core/file_ops.py:332
 msgid "Failed to process '%s': %s"
 msgstr "Nie udało się przetworzyć „%s”: %s"
 
+#: src/atbcmder/core/file_ops.py:353
+#: src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
 msgstr "Nie udało się usunąć pliku źródłowego '%s': %s"
 
@@ -2195,7 +2421,7 @@ msgstr "Nie udało się usunąć pliku źródłowego '%s': %s"
 msgid "Failed to upload file to remote server: %s"
 msgstr "Nie udało się przesłać pliku na serwer zdalny: %s"
 
-#: src/atbcmder/ui/main_window.py:2170
+#: src/atbcmder/ui/main_window.py:2299
 msgid "Failed to upload remote file."
 msgstr "Nie udało się przesłać pliku zdalnego."
 
@@ -2213,6 +2439,11 @@ msgstr "Konfiguracja ulubionych"
 
 msgid "File"
 msgstr "Plik"
+
+msgid ""
+"File '%s' has unsaved changes.\nDo you want to save them before "
+"closing?"
+msgstr ""
 
 msgid "File '%s' not found in opposite panel."
 msgstr "Plik '%s' nie został znaleziony w drugim panelu."
@@ -2235,6 +2466,9 @@ msgstr "Listy plików"
 msgid "File Name Template:"
 msgstr "Szablon nazwy pliku:"
 
+msgid "File Name:"
+msgstr ""
+
 msgid "File Operations Configuration"
 msgstr "Konfiguracja operacji na plikach"
 
@@ -2253,6 +2487,9 @@ msgstr "Właściwości pliku / Atrybuty"
 msgid "File Save"
 msgstr "Zapisz plik"
 
+msgid "File Size:"
+msgstr ""
+
 msgid "File Views"
 msgstr "Widoki plików"
 
@@ -2265,6 +2502,12 @@ msgstr "Powiązanie plików"
 msgid "File associations"
 msgstr "Powiązania plików"
 
+msgid "File character encoding (Click to change)"
+msgstr ""
+
+msgid "File has unsaved changes"
+msgstr ""
+
 msgid "File names pattern:"
 msgstr "Wzór nazw plików:"
 
@@ -2273,6 +2516,12 @@ msgstr "Plik dziennika operacji"
 
 msgid "File operations settings"
 msgstr "Ustawienia operacji na plikach"
+
+msgid "File size"
+msgstr ""
+
+msgid "File size and viewing progress"
+msgstr ""
 
 msgid "File size:"
 msgstr "Rozmiar pliku:"
@@ -2334,6 +2583,9 @@ msgstr "Filtruj polecenia..."
 msgid "Filter icons by name…"
 msgstr "Filtruj ikony według nazwy..."
 
+msgid "Filter videos..."
+msgstr ""
+
 msgid "FilterByDate"
 msgstr "Filtruj według daty"
 
@@ -2354,6 +2606,12 @@ msgstr "Znajdź"
 
 msgid "Find & Replace"
 msgstr "Znajdź i zamień"
+
+msgid "Find &Next"
+msgstr ""
+
+msgid "Find &Previous"
+msgstr ""
 
 msgid "Find Duplicate Files"
 msgstr "Znajdź zduplikowane pliki"
@@ -2378,6 +2636,9 @@ msgstr "Znajdź tekst..."
 
 msgid "Find word at cursor"
 msgstr "Znajdź słowo przy kursorze"
+
+msgid "Find..."
+msgstr ""
 
 msgid "Find:"
 msgstr "Znajdź:"
@@ -2418,6 +2679,7 @@ msgstr "Płaskie przyciski"
 msgid "Flat view"
 msgstr "Płaski widok"
 
+#: cmd:cm_FlatViewSel:0
 msgid "Flat view (selected directories)"
 msgstr "Widok płaski (wybrane katalogi)"
 
@@ -2490,6 +2752,9 @@ msgstr ""
 "Format wykorzystuje wzorce strftime języka Python: %Y=rok, %m=mi"
 "esiąc, %d=dzień, %H=godzina, %M=minuta, %S=sekunda"
 
+msgid "Forward 10s (Right Arrow)"
+msgstr ""
+
 msgid "Found %d item(s)..."
 msgstr "Znaleziono %d elementów..."
 
@@ -2501,6 +2766,12 @@ msgstr "Pełna ścieżka:"
 
 msgid "Fullscreen"
 msgstr "Pełny ekran"
+
+msgid "Fullscreen (F / Alt+Enter)"
+msgstr ""
+
+msgid "Fullscreen (F11)"
+msgstr ""
 
 msgid "Fully expand hotlist tree on open"
 msgstr "Całkowicie rozwiń drzewo hotlist po otwarciu"
@@ -2534,6 +2805,12 @@ msgstr "Przejdź do katalogu domowego"
 
 msgid "Go to Last Item"
 msgstr "Przejdź do ostatniego elementu"
+
+msgid "Go to Line"
+msgstr ""
+
+msgid "Go to Line (Ctrl+G)"
+msgstr ""
 
 msgid "Go to Next Drive"
 msgstr "Przejdź do następnego dysku"
@@ -2627,7 +2904,7 @@ msgstr "Przyznaj dostęp do folderu (%s)"
 msgid "Grant Access to Root Directory (/)"
 msgstr "Przyznaj dostęp do katalogu głównego (/)"
 
-#: src/atbcmder/ui/main_window.py:1661
+#: src/atbcmder/ui/main_window.py:1785
 #: src/atbcmder/ui/permission_onboarding.py:26
 #: src/atbcmder/ui/permission_onboarding.py:34
 msgid "Grant Filesystem Access"
@@ -2678,6 +2955,9 @@ msgstr "Indeks pomocy"
 msgid "Help — ATBCmder"
 msgstr "Pomoc — ATBCmder"
 
+msgid "Hex (2)"
+msgstr ""
+
 msgid "Hex View"
 msgstr "Widok szesnastkowy"
 
@@ -2696,6 +2976,7 @@ msgstr "Historia poprz"
 msgid "Horizontal File Panels"
 msgstr "Poziome panele plików"
 
+#: cmd:cm_HorizontalFilePanels:0
 msgid "Horizontal file panels"
 msgstr "Poziome panele akt"
 
@@ -2769,11 +3050,21 @@ msgstr ""
 msgid "Include date in log filename"
 msgstr "Dołącz datę w nazwie pliku dziennika"
 
+msgid "Incorrect password. Please try again."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:361
 msgid "Increase font size"
 msgstr "Zwiększ rozmiar czcionki"
 
+msgid "Indent Selection"
+msgstr ""
+
 msgid "Index"
 msgstr "Indeks"
+
+msgid "Info"
+msgstr ""
 
 msgid "Initializing..."
 msgstr "Inicjowanie..."
@@ -2808,6 +3099,7 @@ msgstr "Zainstaluj wtyczkę DSX"
 msgid "Install DSX plugin"
 msgstr "Zainstaluj wtyczkę DSX"
 
+#: src/atbcmder/ui/upgrade_dialog.py:266
 msgid "Install Error"
 msgstr "Błąd instalacji"
 
@@ -2830,9 +3122,9 @@ msgstr "Przeglądarka wewnętrzna"
 msgid "Invalid URI"
 msgstr "Nieprawidłowy identyfikator URI"
 
-#: src/atbcmder/ui/main_window.py:2091
-#: src/atbcmder/ui/main_window.py:2147
-#: src/atbcmder/core/fs_model.py:556
+#: src/atbcmder/ui/main_window.py:2220
+#: src/atbcmder/ui/main_window.py:2276
+#: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Nieprawidłowa ścieżka VFS: %s"
 
@@ -2851,6 +3143,12 @@ msgstr "Wywołaj Edytor"
 msgid "Items"
 msgstr "Przedmioty"
 
+msgid "Jump Back"
+msgstr ""
+
+msgid "Jump Forward"
+msgstr ""
+
 msgid "Keep saving setting modifications for next session"
 msgstr "Zapisuj zmiany ustawień do następnej sesji"
 
@@ -2868,6 +3166,12 @@ msgstr "Odniesienie do klawiatury"
 
 msgid "Keyboard shortcuts help"
 msgstr "Pomoc dotycząca skrótów"
+
+msgid "Keywords:"
+msgstr ""
+
+msgid "LF (Unix / macOS)"
+msgstr ""
 
 msgid "Label:"
 msgstr "Etykieta:"
@@ -2920,15 +3224,36 @@ msgstr "Pozostał zaginiony"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Lewo: %d linii  |  Prawo: %d linii  |  %d różnic"
 
+msgid "Letter"
+msgstr ""
+
+msgid "Letter Landscape"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Light"
 msgstr "Światło"
+
+msgid "Line Numbers (Alt+L)"
+msgstr ""
+
+msgid "Line ending format (Click to change)"
+msgstr ""
+
+msgid "Line ending format (LF / CRLF / CR)"
+msgstr ""
+
+msgid "Line number (1-%d):"
+msgstr ""
 
 msgid "List View Mode"
 msgstr "Tryb widoku listy"
 
 msgid "List view"
 msgstr "Widok listy"
+
+msgid "Load External Subtitle..."
+msgstr ""
 
 msgid "Load Favorite Tabs"
 msgstr "Wczytaj ulubione karty"
@@ -2969,9 +3294,12 @@ msgstr "Załaduj wybór z pliku"
 msgid "LoadTabs"
 msgstr "Załaduj karty"
 
-#: src/atbcmder/ui/file_panel.py:1051
+#: src/atbcmder/ui/file_panel.py:1083
 msgid "Loading directory contents..."
 msgstr "Ładowanie zawartości katalogu..."
+
+msgid "Location:"
+msgstr ""
 
 msgid "Log"
 msgstr "Dziennik"
@@ -3026,6 +3354,27 @@ msgstr "Konfiguracja rejestrowania"
 
 msgid "Long datetime format:"
 msgstr "Długi format daty i godziny:"
+
+msgid "Loop Mode: Off (L)"
+msgstr ""
+
+msgid "Loop: Entire Playlist (L)"
+msgstr ""
+
+msgid "Loop: Off"
+msgstr ""
+
+msgid "Loop: Off (L)"
+msgstr ""
+
+msgid "Loop: Playlist"
+msgstr ""
+
+msgid "Loop: Single Track"
+msgstr ""
+
+msgid "Loop: Single Track (L)"
+msgstr ""
 
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
@@ -3107,6 +3456,9 @@ msgstr "MarkUnMarkAll"
 msgid "Match Beginning"
 msgstr "Dopasuj początek"
 
+msgid "Match Case"
+msgstr ""
+
 msgid "Match Ending"
 msgstr "Dopasuj koniec"
 
@@ -3121,6 +3473,9 @@ msgstr "Dopasuj końcówkę nazwy pliku"
 
 msgid "Match in Selection"
 msgstr "Dopasuj w selekcji"
+
+msgid "Match whole words only"
+msgstr ""
 
 msgid "MatchInSelection"
 msgstr "DopasujWybór"
@@ -3185,6 +3540,7 @@ msgstr "Minimalny rozmiar:"
 msgid "Minimize Window"
 msgstr "Minimalizuj okno"
 
+#: src/atbcmder/ui/options/page_general.py:92
 msgid "Minimize to system tray (Requires Restart)"
 msgstr ""
 "Minimalizuj do zasobnika systemowego (wymaga ponownego uruchomie"
@@ -3210,6 +3566,9 @@ msgstr "Zmodyfikowany"
 
 msgid "Modified within last:"
 msgstr "Zmodyfikowano w ciągu ostatniego:"
+
+msgid "Modified:"
+msgstr ""
 
 msgid "Mouse Options"
 msgstr "Opcje myszy"
@@ -3284,6 +3643,12 @@ msgstr "Wielokrotna zmiana nazwy"
 msgid "Multi-rename tool"
 msgstr "Narzędzie wielokrotnej zmiany nazw"
 
+msgid "Mute / Unmute (M)"
+msgstr ""
+
+msgid "Muted"
+msgstr ""
+
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr "Mój serwer (opcjonalnie — wygenerowany automatycznie jeśli puste)"
 
@@ -3307,9 +3672,11 @@ msgstr "Nazwa:"
 msgid "Natural (numeric) sorting"
 msgstr "Sortowanie naturalne (numeryczne)."
 
+#: cmd:cm_ViewHistoryPrev:0
 msgid "Navigate history back"
 msgstr "Przejdź do historii wstecz"
 
+#: cmd:cm_ViewHistoryNext:0
 msgid "Navigate history forward"
 msgstr "Nawiguj w historii do przodu"
 
@@ -3384,6 +3751,7 @@ msgstr "Nowa zakładka w lewym panelu"
 msgid "New tab in right panel"
 msgstr "Nowa zakładka w prawym panelu"
 
+#: src/atbcmder/ui/upgrade_dialog.py:119
 msgid "New version available:"
 msgstr "Dostępna nowa wersja:"
 
@@ -3396,14 +3764,27 @@ msgstr "Następny 1MB ⏩"
 msgid "Next Difference"
 msgstr "Następna różnica"
 
+msgid "Next File (N)"
+msgstr ""
+
 msgid "Next Page"
 msgstr "Następna strona"
 
+msgid "Next Track"
+msgstr ""
+
+msgid "Next Video (N)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:353
 msgid "Next chapter"
 msgstr "Następny rozdział"
 
 msgid "Next in History"
 msgstr "Następny w historii"
+
+msgid "Next match (F3)"
+msgstr ""
 
 msgid "Next tab"
 msgstr "Następna karta"
@@ -3414,6 +3795,12 @@ msgstr "Następna zakładka (Ctrl)"
 msgid "Next →"
 msgstr "Dalej →"
 
+msgid "Next ▶"
+msgstr ""
+
+msgid "Next ▶ (N)"
+msgstr ""
+
 msgid "NextField"
 msgstr "NastępnePole"
 
@@ -3423,11 +3810,17 @@ msgstr "Następny wybrany"
 msgid "NextView"
 msgstr "NastępnyWidok"
 
+msgid "Night Theme"
+msgstr ""
+
 msgid "No Semantic Command history"
 msgstr "Brak historii poleceń semantycznych"
 
 msgid "No Sorting"
 msgstr "Brak sortowania"
+
+msgid "No Subtitles Available"
+msgstr ""
 
 msgid "No VFS plugins available"
 msgstr "Brak dostępnych wtyczek VFS"
@@ -3451,16 +3844,21 @@ msgstr "Brak katalogów do obliczenia"
 msgid "No driver found for scheme: %s"
 msgstr "Nie znaleziono sterownika dla schematu: %s"
 
-#: src/atbcmder/core/vfs_table_model.py:158
+#: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
 msgstr "Brak dostępnego systemu plików."
 
 msgid "No filter is active"
 msgstr "Brak aktywnego filtru"
 
+msgid "No matches"
+msgstr ""
+
 msgid "No matching split parts found."
 msgstr "Nie znaleziono pasujących części podzielonych."
 
+#: src/atbcmder/ui/dialogs.py:332
+#: src/atbcmder/ui/dialogs.py:352
 msgid "No release notes found."
 msgstr "Nie znaleziono informacji o wydaniu."
 
@@ -3479,13 +3877,16 @@ msgstr "Nie wybrano utworu"
 msgid "NoFilter"
 msgstr "Brak filtra"
 
+msgid "None"
+msgstr ""
+
 msgid "Normal (Deflated)"
 msgstr "Normalny (opróżniony)"
 
 msgid "Not Available"
 msgstr "Niedostępne"
 
-#: src/atbcmder/core/fs_model.py:1086
+#: src/atbcmder/core/fs_model.py:1147
 msgid "Not a directory: %s"
 msgstr "To nie jest katalog: %s"
 
@@ -3500,6 +3901,9 @@ msgstr "Zajęte miejsce"
 
 msgid "Octal Mode:"
 msgstr "Tryb ósemkowy:"
+
+msgid "Off"
+msgstr ""
 
 msgid "Offset: 0"
 msgstr "Przesunięcie: 0"
@@ -3582,9 +3986,11 @@ msgstr "Otwórz za pomocą"
 msgid "Open drive"
 msgstr "Otwórz dysk"
 
+#: cmd:cm_LeftOpenDrives:0
 msgid "Open drive list on left panel"
 msgstr "Otwórz listę dysków na lewym panelu"
 
+#: cmd:cm_RightOpenDrives:0
 msgid "Open drive list on right panel"
 msgstr "Otwórz listę dysków na prawym panelu"
 
@@ -3632,9 +4038,12 @@ msgstr "Operacja"
 msgid "Operation Failed"
 msgstr "Operacja nie powiodła się"
 
-#: src/atbcmder/core/stream_copy_worker.py:306
-#: src/atbcmder/core/stream_copy_worker.py:307
-#: src/atbcmder/core/stream_copy_worker.py:308
+#: src/atbcmder/core/stream_copy_worker.py:281
+#: src/atbcmder/core/stream_copy_worker.py:282
+#: src/atbcmder/core/stream_copy_worker.py:283
+#: src/atbcmder/core/stream_copy_worker.py:364
+#: src/atbcmder/core/stream_copy_worker.py:365
+#: src/atbcmder/core/stream_copy_worker.py:366
 msgid "Operation cancelled"
 msgstr "Operacja anulowana"
 
@@ -3758,8 +4167,23 @@ msgstr "Konfiguracja pakera"
 msgid "Packing files..."
 msgstr "Pakowanie plików..."
 
+msgid "Page Count:"
+msgstr ""
+
+msgid "Page Number"
+msgstr ""
+
+msgid "Page Size (Page 1):"
+msgstr ""
+
 msgid "Parameters:"
 msgstr "Parametry:"
+
+msgid "Password Protected"
+msgstr ""
+
+msgid "Password Required"
+msgstr ""
 
 msgid "Password:"
 msgstr "Hasło:"
@@ -3770,12 +4194,14 @@ msgstr "Wklej"
 msgid "Paste From Clipboard"
 msgstr "Wklej ze schowka"
 
+#: cmd:cm_PasteAsMove:0
 msgid "Paste as move"
 msgstr "Wklej jako ruch"
 
 msgid "Paste from Clipboard"
 msgstr "Wklej ze schowka"
 
+#: cmd:cm_PasteFromClipboard:0
 msgid "Paste from clipboard"
 msgstr "Wklej ze schowka"
 
@@ -3797,6 +4223,9 @@ msgstr "Wstrzymaj operację kopiowania"
 msgid "PauseCopy"
 msgstr "Wstrzymaj kopiowanie"
 
+msgid "Paused"
+msgstr ""
+
 msgid "Paused."
 msgstr "Wstrzymano."
 
@@ -3815,8 +4244,26 @@ msgstr "Uprawnienia (UNIX)"
 msgid "Play"
 msgstr "Odtwarzaj"
 
+msgid "Play / Pause"
+msgstr ""
+
+msgid "Play / Pause (Space)"
+msgstr ""
+
 msgid "Play Wave File"
 msgstr "Odtwórz plik Wave"
+
+msgid "Play in background"
+msgstr ""
+
+msgid "Playback Speed ([ / ])"
+msgstr ""
+
+msgid "Playing"
+msgstr ""
+
+msgid "Playlist (%d videos)"
+msgstr ""
 
 msgid "Please select files to rename first."
 msgstr "Najpierw wybierz pliki, których nazwy chcesz zmienić."
@@ -3860,14 +4307,27 @@ msgstr "Podgląd zawartości:"
 msgid "Previous Difference"
 msgstr "Poprzednia różnica"
 
+msgid "Previous File (P)"
+msgstr ""
+
 msgid "Previous Page"
 msgstr "Poprzednia strona"
 
+msgid "Previous Track"
+msgstr ""
+
+msgid "Previous Video (P)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:349
 msgid "Previous chapter"
 msgstr "Poprzedni rozdział"
 
 msgid "Previous in History"
 msgstr "Poprzedni w historii"
+
+msgid "Previous match (Shift+F3)"
+msgstr ""
 
 msgid "Previous tab"
 msgstr "Poprzednia karta"
@@ -3892,6 +4352,9 @@ msgstr "Priorytet"
 
 msgid "Processing: %s"
 msgstr "Przetwarzanie: %s"
+
+msgid "Producer:"
+msgstr ""
 
 msgid "Program path:"
 msgstr "Ścieżka programu:"
@@ -4034,17 +4497,24 @@ msgstr "Odśwież panel"
 msgid "RefreshNoClear"
 msgstr "OdświeżNieWyczyść"
 
+msgid "Regex"
+msgstr ""
+
 msgid "Relative"
 msgstr "Względny"
 
 msgid "Relative Path"
 msgstr "Ścieżka względna"
 
+#: src/atbcmder/ui/main_window.py:1810
 msgid "Release &Notes"
 msgstr "Zwolnij &Notatki"
 
 msgid "Reload"
 msgstr "Załaduj ponownie"
+
+msgid "Reload File"
+msgstr ""
 
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Załaduj ponownie ostatnio wczytane ulubione zakładki"
@@ -4054,6 +4524,9 @@ msgstr "Zapamiętaj hasło"
 
 msgid "Remember password (stored in system keychain)"
 msgstr "Zapamiętaj hasło (przechowywane w pęku kluczy)"
+
+msgid "Remember password for this session"
+msgstr ""
 
 msgid "Remote Path:"
 msgstr "Zdalna ścieżka:"
@@ -4094,14 +4567,33 @@ msgstr "Zmień nazwę skopiowanych"
 msgid "Rename selected file"
 msgstr "Zmień nazwę zaznaczonego pliku"
 
+#: cmd:cm_RenameOnly:0
 msgid "Rename selected file (inline)"
 msgstr "Zmień nazwę wybranego pliku (wbudowane)"
 
 msgid "RenameNoDialog"
 msgstr "Zmień nazwęNoDialog"
 
+msgid "Reopen with Encoding"
+msgstr ""
+
 msgid "Repeat password when packing"
 msgstr "Powtórz hasło podczas pakowania"
+
+msgid "Replace"
+msgstr ""
+
+msgid "Replace All"
+msgstr ""
+
+msgid "Replace all matches"
+msgstr ""
+
+msgid "Replace current match"
+msgstr ""
+
+msgid "Replace with..."
+msgstr ""
 
 msgid "Replace with:"
 msgstr "Zamień na:"
@@ -4120,6 +4612,9 @@ msgstr "Zresetuj ustawienia domyślne"
 
 msgid "Reset Zoom"
 msgstr "Zresetuj Zoom"
+
+msgid "Restore Audio Player"
+msgstr ""
 
 msgid "Restore Backup"
 msgstr "Przywróć kopię zapasową"
@@ -4157,6 +4652,9 @@ msgstr "Przywróć karty"
 msgid "Resume"
 msgstr "Wznów"
 
+msgid "Resumed from %s"
+msgstr ""
+
 msgid "Resuming... Please wait."
 msgstr "Wznawianie... Proszę czekać."
 
@@ -4178,6 +4676,9 @@ msgstr "Odwrócony porządek sortowania"
 msgid "ReverseOrder"
 msgstr "Odwrotna kolejność"
 
+msgid "Rewind 10s (Left Arrow)"
+msgstr ""
+
 msgid "Right Directory: <b>%s</b>"
 msgstr "Prawy katalog: <b>%s</b>"
 
@@ -4196,6 +4697,15 @@ msgstr "Brakuje właśnie"
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
 msgstr "Dostęp do katalogu głównego przyznany"
+
+msgid "Rotate 90° (R)"
+msgstr ""
+
+msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate: %d°"
+msgstr ""
 
 msgid "Run &Terminal"
 msgstr "Uruchom &terminal"
@@ -4239,14 +4749,17 @@ msgstr ""
 "Połączenie SMB wymaga nazwy udziału w ścieżce (np. smb://host/Na"
 "zwaUdziału)"
 
-msgid "Save"
-msgstr "Zapisz"
+msgid "Save &As..."
+msgstr ""
 
 msgid "Save All Tabs"
 msgstr "Zapisz wszystkie karty"
 
 msgid "Save Archive"
 msgstr "Zapisz archiwum"
+
+msgid "Save As"
+msgstr ""
 
 msgid "Save Checksums"
 msgstr "Zapisz sumy kontrolne"
@@ -4259,6 +4772,9 @@ msgstr "Zapisz połączenie"
 
 msgid "Save Current Selection"
 msgstr "Zapisz bieżący wybór"
+
+msgid "Save Error"
+msgstr ""
 
 msgid "Save Favorite Tabs"
 msgstr "Zapisz ulubione karty"
@@ -4314,6 +4830,9 @@ msgstr "Zapisz te opcje jako domyślne"
 msgid "Save to File"
 msgstr "Zapisz do pliku"
 
+msgid "Save with Encoding"
+msgstr ""
+
 msgid "SaveCommandLine"
 msgstr "Zapisz linię poleceń"
 
@@ -4350,8 +4869,14 @@ msgstr "Menedżer skryptów"
 msgid "Search"
 msgstr "Wyszukaj"
 
+msgid "Search (Ctrl+F)"
+msgstr ""
+
 msgid "Search Configuration"
 msgstr "Konfiguracja wyszukiwania"
+
+msgid "Search Document (Ctrl+F)"
+msgstr ""
 
 msgid "Search case"
 msgstr "Wyszukaj wielkość liter"
@@ -4361,6 +4886,7 @@ msgstr ""
 "Konfiguracja wyszukiwania jest dostępna w opcjach okna wyszukiwa"
 "nia."
 
+#: cmd:cm_Search:0
 msgid "Search files"
 msgstr "Wyszukaj pliki"
 
@@ -4400,6 +4926,9 @@ msgstr "Wyniki wyszukiwania"
 msgid "Search stopped. %d %s found."
 msgstr "Wyszukiwanie zatrzymane. Znaleziono %d %s."
 
+msgid "Search text in PDF..."
+msgstr ""
+
 msgid "Search..."
 msgstr "Szukaj..."
 
@@ -4415,6 +4944,7 @@ msgstr "SzukajWPoprzedni"
 msgid "Searching with Spotlight..."
 msgstr "Wyszukiwanie za pomocą Spotlight..."
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:370
 msgid "Search…"
 msgstr "Szukaj…"
 
@@ -4432,6 +4962,18 @@ msgstr "Bezpieczne usuwanie (wyczyszczenie)..."
 
 msgid "Securely delete (wipe)"
 msgstr "Bezpieczne usuwanie (czyszczenie)"
+
+msgid "Security:"
+msgstr ""
+
+msgid "Sel: %d chars"
+msgstr ""
+
+msgid "Sel: %d chars (%s)"
+msgstr ""
+
+msgid "Select &All"
+msgstr ""
 
 msgid "Select All"
 msgstr "Zaznacz wszystko"
@@ -4497,9 +5039,13 @@ msgstr "Wybierz katalog wyjściowy"
 msgid "Select Search Start Directory"
 msgstr "Wybierz opcję Szukaj w katalogu początkowym"
 
+msgid "Select Subtitle File"
+msgstr ""
+
 msgid "Select all"
 msgstr "Zaznacz wszystko"
 
+#: cmd:cm_MarkMarkAll:0
 msgid "Select all items in current panel"
 msgstr "Zaznacz wszystkie elementy w bieżącym panelu"
 
@@ -4539,6 +5085,7 @@ msgstr "Wybierz program"
 msgid "Select tab set:"
 msgstr "Wybierz zestaw kart:"
 
+#: cmd:cm_SelectAll:0
 msgid "SelectAll"
 msgstr "WybierzWszystkie"
 
@@ -4550,6 +5097,9 @@ msgstr "Wybrane"
 
 msgid "Selected %d visible items"
 msgstr "Wybrano %d widocznych elementów"
+
+msgid "Selected characters and byte size"
+msgstr ""
 
 msgid "Selected items"
 msgstr "Wybrane pozycje"
@@ -4581,9 +5131,11 @@ msgstr "Filtr semantyczny jest wyłączony w Preferencjach"
 msgid "Semantic Filter only supports local macOS folders"
 msgstr "Filtr semantyczny obsługuje tylko lokalne foldery macOS"
 
+#: src/atbcmder/core/semantic_filter.py:449
 msgid "Semantic Filter requires macOS Spotlight (mdfind)"
 msgstr "Filtr semantyczny wymaga Spotlight systemu macOS (mdfind)"
 
+#: src/atbcmder/core/semantic_filter.py:571
 msgid "Semantic filter failed: %s"
 msgstr "Filtr semantyczny nie powiódł się: %s"
 
@@ -4601,6 +5153,9 @@ msgstr "Wrażliwy na wielkość liter"
 
 msgid "Separator"
 msgstr "Separator"
+
+msgid "Sepia Theme"
+msgstr ""
 
 msgid "Set All File Properties"
 msgstr "Ustaw wszystkie właściwości pliku"
@@ -4825,8 +5380,8 @@ msgstr "Pokaż grafikę"
 msgid "Show Horizontal Tabs"
 msgstr "Pokaż zakładki poziome"
 
-#: src/atbcmder/ui/main_window.py:558
-#: src/atbcmder/ui/main_window.py:877
+#: src/atbcmder/ui/main_window.py:676
+#: src/atbcmder/ui/main_window.py:1000
 msgid "Show Main Window"
 msgstr "Pokaż okno główne"
 
@@ -4923,6 +5478,7 @@ msgstr "Pokaż karetkę"
 msgid "Show changelog"
 msgstr "Pokaż dziennik zmian"
 
+#: cmd:cm_ShowCmdLineHistory:0
 msgid "Show command line history"
 msgstr "Pokaż historię wiersza poleceń"
 
@@ -4962,6 +5518,7 @@ msgstr "Pokaż informacje o systemie"
 msgid "Show tab options"
 msgstr "Pokaż opcje karty"
 
+#: cmd:cm_ShowTabsList:0
 msgid "Show tabs list"
 msgstr "Pokaż listę kart"
 
@@ -4976,6 +5533,9 @@ msgstr "Pokaż/Ukryj polecenie semantyczne"
 
 msgid "Show/Hide Toolbar"
 msgstr "Pokaż/ukryj pasek narzędzi"
+
+msgid "Show/Hide password"
+msgstr ""
 
 msgid "ShowCheckBoxes"
 msgstr "Pokaż pola wyboru"
@@ -5046,6 +5606,9 @@ msgstr "Pokaż panel drzewa"
 msgid "ShowVerticalTabs"
 msgstr "Pokaż karty pionowe"
 
+msgid "Sidebar"
+msgstr ""
+
 msgid "Single Page"
 msgstr "Pojedyncza strona"
 
@@ -5063,6 +5626,12 @@ msgstr "Pomiń"
 
 msgid "Skip All"
 msgstr "Pomiń wszystko"
+
+msgid "Snapshot error"
+msgstr ""
+
+msgid "Snapshot saved & copied"
+msgstr ""
 
 msgid "Sort By..."
 msgstr "Sortuj według..."
@@ -5259,6 +5828,18 @@ msgstr "Rozciągaj tylko duże obrazy"
 msgid "StringToFile"
 msgstr "StringToFile"
 
+msgid "Subject:"
+msgstr ""
+
+msgid "Subtitles"
+msgstr ""
+
+msgid "Subtitles (C / V)"
+msgstr ""
+
+msgid "Subtitles Off"
+msgstr ""
+
 msgid "Success"
 msgstr "Sukces"
 
@@ -5269,7 +5850,7 @@ msgid "Successfully created archive: %s"
 msgstr "Pomyślnie utworzono archiwum: %s"
 
 msgid "Successfully renamed %d file."
-msgstr "Pomyślnie zmieniono nazwę pliku %d."
+msgstr ""
 
 msgid "Successfully split into %d parts."
 msgstr "Pomyślnie podzielono na %d części."
@@ -5289,6 +5870,9 @@ msgstr "Zamień fokus między panelami (alias)"
 msgid "Switch to &Previous Tab"
 msgstr "Przełącz do &poprzedniej zakładki"
 
+msgid "Switch to Hex Mode (2)"
+msgstr ""
+
 msgid "Switch to Nex&t Tab"
 msgstr "Przełącz do nas&tępnej zakładki"
 
@@ -5300,6 +5884,9 @@ msgstr "Przełącz na inny panel"
 
 msgid "Switch to Previous View Mode"
 msgstr "Przełącz na tryb poprzedniego widoku"
+
+msgid "Switch to Text Mode (1)"
+msgstr ""
 
 msgid "Symbolic Link"
 msgstr "Link symboliczny"
@@ -5355,6 +5942,9 @@ msgstr "Test porównawczy systemu"
 msgid "System Language"
 msgstr "Język systemu"
 
+msgid "TAIL"
+msgstr ""
+
 msgid "Tab Appearance"
 msgstr "Wygląd zakładki"
 
@@ -5384,6 +5974,12 @@ msgstr "Oznacz"
 
 msgid "Tag Expand"
 msgstr "Etykieta Rozwiń"
+
+msgid "Tail (F5)"
+msgstr ""
+
+msgid "Tail mode active (auto-refresh)"
+msgstr ""
 
 msgid "Target &= Source"
 msgstr "Docelowy &= Źródłowy"
@@ -5427,6 +6023,9 @@ msgstr "Testowanie..."
 msgid "Text '%s' not found."
 msgstr "Nie znaleziono tekstu „%s”."
 
+msgid "Text (1)"
+msgstr ""
+
 msgid "Text Files"
 msgstr "Pliki tekstowe"
 
@@ -5435,6 +6034,21 @@ msgstr "Pliki tekstowe (*.txt)"
 
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Pliki tekstowe (*.txt);;Wszystkie pliki (*)"
+
+msgid "The document '%s' is password-protected. Please enter the password:"
+msgstr ""
+
+msgid ""
+"The document contains characters that cannot be encoded in %(enc"
+"oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
+"as UTF-8) before saving."
+msgstr ""
+
+msgid ""
+"The selected %d virtual file(s) total %.1f MB.\nDragging to an e"
+"xternal application requires extracting them to a temporary fold"
+"er first.\n\nDo you want to extract and continue?"
+msgstr ""
 
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
@@ -5459,6 +6073,12 @@ msgstr ""
 "Trwa %d operacji na plikach.\n\nCzy na pewno chcesz przerwać i w"
 "yjść?"
 
+msgid "This PDF document is password-protected. Please enter the password:"
+msgstr ""
+
+msgid "Thumbnails"
+msgstr ""
+
 msgid "Thumbnails View Mode"
 msgstr "Tryb widoku miniatur"
 
@@ -5467,6 +6087,9 @@ msgstr "Widok miniatur"
 
 msgid "Timeouts"
 msgstr "Limity czasu"
+
+msgid "Title:"
+msgstr ""
 
 msgid "To:"
 msgstr "DO:"
@@ -5486,11 +6109,17 @@ msgstr "Przełącz tryb widoku płaskiego"
 msgid "Toggle Full Screen"
 msgstr "Przełącz pełny ekran"
 
+msgid "Toggle Fullscreen (F11 / Alt+Enter)"
+msgstr ""
+
 msgid "Toggle Fullscreen Console"
 msgstr "Przełącz konsolę pełnoekranową"
 
 msgid "Toggle Hidden Files"
 msgstr "Przełącz ukryte pliki"
+
+msgid "Toggle Line Numbers (Alt+L)"
+msgstr ""
 
 msgid "Toggle Numlock"
 msgstr "Przełącz Numlocka"
@@ -5501,8 +6130,20 @@ msgstr "Przełącz panel szybkiego podglądu"
 msgid "Toggle Show/Hide Files"
 msgstr "Przełącz opcję Pokaż/Ukryj pliki"
 
+msgid "Toggle Sidebar (Bookmarks, Thumbnails, Search)"
+msgstr ""
+
+msgid "Toggle Single Page / Continuous Scroll"
+msgstr ""
+
 msgid "Toggle System Files"
 msgstr "Przełącz pliki systemowe"
+
+msgid "Toggle Tail Mode (F5)"
+msgstr ""
+
+msgid "Toggle Word Wrap (Alt+W)"
+msgstr ""
 
 msgid "Toggle between panels"
 msgstr "Przełącz między panelami"
@@ -5537,6 +6178,7 @@ msgstr "Przełącz zaznaczenie wszystkiego"
 msgid "Toggle menu bar"
 msgstr "Przełącz pasek menu"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:365
 msgid "Toggle night mode"
 msgstr "Przełącz tryb nocny"
 
@@ -5573,6 +6215,7 @@ msgstr "Pasek narzędzi Przywróć domyślny"
 msgid "Tools"
 msgstr "Narzędzia"
 
+#: src/atbcmder/ui/options/page_toolbar.py:206
 msgid "Tooltip"
 msgstr "Etykietka"
 
@@ -5591,8 +6234,8 @@ msgstr "Transfer w lewo"
 msgid "Transfer Right"
 msgstr "Prawo transferu"
 
-#: src/atbcmder/core/stream_copy_worker.py:310
-#: src/atbcmder/core/stream_copy_worker.py:311
+#: src/atbcmder/core/stream_copy_worker.py:368
+#: src/atbcmder/core/stream_copy_worker.py:369
 msgid "Transfer completed successfully"
 msgstr "Transfer zakończony pomyślnie"
 
@@ -5638,6 +6281,9 @@ msgstr "Odświeżenie listy drzew"
 msgid "Two drives view"
 msgstr "Widok dwóch dysków"
 
+msgid "Two-Page Spread View"
+msgstr ""
+
 msgid "Type"
 msgstr "Typ"
 
@@ -5663,6 +6309,9 @@ msgstr "Cofnij ostatni wybór"
 msgid "UndoSelection"
 msgstr "Cofnij wybór"
 
+msgid "Unindent Selection"
+msgstr ""
+
 msgid "Unknown"
 msgstr "Nieznany"
 
@@ -5672,6 +6321,7 @@ msgstr "Nieznany album"
 msgid "Unknown Artist"
 msgstr "Nieznany artysta"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:146
 msgid "Unknown Author"
 msgstr "Nieznany autor"
 
@@ -5696,6 +6346,7 @@ msgstr "Odznacz grupę"
 msgid "Unmark group by pattern"
 msgstr "Odznacz grupę według wzorca"
 
+#: cmd:cm_UnmarkAll:0
 msgid "UnmarkAll"
 msgstr "Odznacz wszystko"
 
@@ -5711,9 +6362,17 @@ msgstr "Odznacz wszystko o tej samej &nazwie"
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Odznacz wszystko o tej samej nazwie i &rozszerzeniu"
 
+msgid "Unsupported encoding '%(encoding)s': %(error)s"
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+#: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "Adres URL aktualizacji nie jest skonfigurowany."
 
+#: src/atbcmder/ui/upgrade_dialog.py:256
 msgid "Update downloaded successfully. Install and restart now?"
 msgstr ""
 "Aktualizacja pobrana pomyślnie. Zainstalować i uruchomić ponowni"
@@ -5722,8 +6381,8 @@ msgstr ""
 msgid "Updated files position:"
 msgstr "Zaktualizowana pozycja plików:"
 
-#: src/atbcmder/ui/main_window.py:2170
-#: src/atbcmder/ui/main_window.py:2176
+#: src/atbcmder/ui/main_window.py:2299
+#: src/atbcmder/ui/main_window.py:2305
 msgid "Upload Error"
 msgstr "Błąd przesyłania"
 
@@ -5750,6 +6409,9 @@ msgstr "Użyj zewnętrznego edytora"
 
 msgid "Use external viewer"
 msgstr "Użyj zewnętrznej przeglądarki"
+
+msgid "Use regular expressions"
+msgstr ""
 
 msgid "Username:"
 msgstr "Nazwa użytkownika:"
@@ -5789,6 +6451,9 @@ msgstr "Podgląd"
 
 msgid "View - %s"
 msgstr "Wyświetl — %s"
+
+msgid "View - %s (%d/%d)"
+msgstr ""
 
 msgid "View All Images"
 msgstr "Wyświetl wszystkie obrazy"
@@ -5934,6 +6599,9 @@ msgstr ""
 msgid "Where to add new entries:"
 msgstr "Gdzie dodawać nowe wpisy:"
 
+msgid "Whole Word"
+msgstr ""
+
 msgid "Window position saved"
 msgstr "Pozycja okna zapisana"
 
@@ -5945,6 +6613,9 @@ msgstr "Zawijanie słów"
 
 msgid "Would you like to overwrite it?"
 msgstr "Czy chcesz go zastąpić?"
+
+msgid "Wrap (Alt+W)"
+msgstr ""
 
 msgid "Wrap Text"
 msgstr "Zawiń tekst"
@@ -5958,28 +6629,38 @@ msgstr "Zapis"
 msgid "Write String to File"
 msgstr "Zapisz ciąg do pliku"
 
+#: src/atbcmder/ui/upgrade_dialog.py:111
+#: src/atbcmder/ui/upgrade_dialog.py:125
 msgid "You are up to date."
 msgstr "Jesteś na bieżąco."
-
-msgid "You have unsaved changes. Do you want to save them before closing?"
-msgstr "Masz niezapisane zmiany. Czy chcesz je zapisać przed zamknięciem?"
 
 msgid "Your system language (%s) is not supported — displaying in English"
 msgstr ""
 "Twój język systemu (%s) nie jest obsługiwany — wyświetlanie w ję"
 "zyku angielskim"
 
+#: src/atbcmder/ui/main_window.py:4733
+#: src/atbcmder/ui/main_window.py:4748
 msgid "ZIP Archives (*.zip);;All Files (*)"
 msgstr "Archiwa ZIP (*.zip);;Wszystkie pliki (*)"
 
-msgid "Zoom (Control + Mouse Wheel)"
-msgstr "Powiększenie (Control + Kółko myszy)"
+msgid "Zoom &In"
+msgstr ""
+
+msgid "Zoom &Out"
+msgstr ""
 
 msgid "Zoom In"
 msgstr "Powiększ"
 
 msgid "Zoom Out"
 msgstr "Pomniejsz"
+
+msgid "Zoom Preset (Ctrl + Wheel)"
+msgstr ""
+
+msgid "Zoom Slider"
+msgstr ""
 
 msgid "ZoomIn"
 msgstr "Powiększ"
@@ -5992,6 +6673,9 @@ msgstr "ZoomResetuj"
 
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=Rozszerzenie, [C]=Licznik"
+
+msgid "[Error reading file: %s]"
+msgstr ""
 
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
@@ -6009,11 +6693,13 @@ msgstr "ścieżka bzip2:"
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "np. *.txt; *.py (oddzielone średnikami)"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
 msgstr ""
 "ebooklib nie jest zainstalowany. Zainstaluj go za pomocą: pip in"
 "stall ebooklib"
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:332
 msgid ""
 "ebooklib or PySide6-WebEngine is not available.\nInstall them to"
 " enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
@@ -6040,6 +6726,9 @@ msgstr "lokalne reguły"
 msgid "lowercase"
 msgstr "małe litery"
 
+msgid "macOS Native (Stylish)"
+msgstr ""
+
 #: src/atbcmder/ui/permission_onboarding.py:52
 msgid ""
 "macOS protects some user data separately from normal filesystem "
@@ -6051,7 +6740,7 @@ msgstr ""
 " poniżej i ręcznie zezwolić ATBCmderowi na dostęp do chronionych"
 " danych."
 
-#: src/atbcmder/vfs/sftp_vfs.py:45
+#: src/atbcmder/vfs/sftp_vfs.py:46
 msgid ""
 "paramiko is required for SFTP. Install with: conda install -n AT"
 "BCmder paramiko"
@@ -6086,6 +6775,18 @@ msgstr "⏪ 10s"
 msgid "⏪ Prev 1MB"
 msgstr "⏪ Poprzedni 1MB"
 
+msgid "⏳ Loading... (%0.1f MB)"
+msgstr ""
+
+msgid "◀ Prev"
+msgstr ""
+
+msgid "◀ Prev (P)"
+msgstr ""
+
+msgid "● Modified"
+msgstr ""
+
 msgid "➕ New"
 msgstr "➕ Nowe"
 
@@ -6097,6 +6798,9 @@ msgstr "🎵 Odtwarzanie audio"
 
 msgid "💾 Save"
 msgstr "💾 Zapisz"
+
+msgid "🔍 Search (Ctrl+F)"
+msgstr ""
 
 msgid "🔍 Test Connection"
 msgstr "🔍 Testuj połączenie"

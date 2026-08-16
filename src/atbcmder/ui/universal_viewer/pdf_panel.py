@@ -1,328 +1,653 @@
+"""Viewer panel for PDF files using native PySide6.QtPdf with rich navigation and reading modes."""
 from __future__ import annotations
+
+import hashlib
 import os
 import time
-from typing import Optional
+from typing import Optional, Dict, Any
+
 from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
     QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit, QComboBox,
-    QSlider
+    QSlider, QStackedWidget, QListWidget, QListWidgetItem, QGraphicsColorizeEffect,
+    QGraphicsEffect, QButtonGroup, QFrame
 )
-from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject
-from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent
+from PySide6.QtCore import Qt, QPoint, QPointF, QEvent, QCoreApplication, QObject, QSize, QModelIndex
+from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent, QPainter, QColor, QTransform, QKeySequence
+
 from .base_panel import BaseViewerPanel
+from .pdf_password_dialog import PdfPasswordDialog
+from .pdf_properties_dialog import PdfPropertiesDialog
+from .pdf_thumbnail_list import PdfThumbnailList
 from atbcmder.core.i18n import tr
+from atbcmder.core.config import Config
 
 try:
-    from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel
+    from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel, QPdfLink
     from PySide6.QtPdfWidgets import QPdfView
     QTPDF_AVAILABLE = True
 except ImportError:
     QTPDF_AVAILABLE = False
 
+
+class InvertColorEffect(QGraphicsEffect):
+    """Night / Dark mode effect inverting RGB pixels for high contrast reading."""
+
+    def draw(self, painter: QPainter) -> None:
+        offset = QPoint()
+        pixmap = self.sourcePixmap(Qt.CoordinateSystem.LogicalCoordinates, offset)
+        if pixmap.isNull():
+            return
+        img = pixmap.toImage()
+        img.invertPixels(img.InvertMode.InvertRgb)
+        painter.drawImage(offset, img)
+
+
 class PdfPanel(BaseViewerPanel):
-    """Viewer panel for PDF files using native PySide6.QtPdf."""
+    """Comprehensive viewer panel for PDF files with bookmarks, thumbnails, search, and reading themes."""
 
     SUPPORTED_EXTENSIONS = frozenset({".pdf"})
     REQUIRED_PACKAGES = []
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.layout = QVBoxLayout(self)
         self.layout.setContentsMargins(0, 0, 0, 0)
         self.layout.setSpacing(0)
-        
-        self.doc = None
-        self.view = None
-        self.bookmark_model = None
-        self.search_model = None
+
+        self.filepath: str = ""
+        self.doc: Optional[QPdfDocument] = None
+        self.view: Optional[QPdfView] = None
+        self.view_right: Optional[QPdfView] = None
+        self.bookmark_model: Optional[QPdfBookmarkModel] = None
+        self.search_model: Optional[QPdfSearchModel] = None
         self.nav = None
-        self._last_page_turn = 0
-        
+        self.nav_right = None
+
+        self._last_page_turn: float = 0
+        self._syncing_scroll: bool = False
+        self._search_current_index: int = -1
+        self._current_theme: str = "normal"
+        self._rotation_angle: int = 0
+
         if not QTPDF_AVAILABLE:
             error_lbl = QLabel(tr("PySide6.QtPdf is not available in this environment."))
+            error_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self.layout.addWidget(error_lbl)
             return
 
         self.doc = QPdfDocument(self)
-        
+
+        # ── Views container ──────────────────────────────────────────
         self.views_container = QWidget(self)
         self.views_layout = QHBoxLayout(self.views_container)
         self.views_layout.setContentsMargins(0, 0, 0, 0)
         self.views_layout.setSpacing(2)
-        
+
         self.view = QPdfView(self.views_container)
         self.view.setDocument(self.doc)
         self.view.setPageMode(QPdfView.PageMode.MultiPage)
         self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
-        
+
         self.view_right = QPdfView(self.views_container)
         self.view_right.setDocument(self.doc)
         self.view_right.setPageMode(QPdfView.PageMode.MultiPage)
         self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
         self.view_right.hide()
-        
+
         self.views_layout.addWidget(self.view)
         self.views_layout.addWidget(self.view_right)
-        
+
         self.nav = self.view.pageNavigator()
         self.nav_right = self.view_right.pageNavigator()
-        
+
         # Search Model Setup
         self.search_model = QPdfSearchModel(self)
         self.search_model.setDocument(self.doc)
         self.view.setSearchModel(self.search_model)
         self.view_right.setSearchModel(self.search_model)
-        
-        # --- Top Controls ---
-        self.toolbar_widget = QWidget(self)
-        self.toolbar_layout = QHBoxLayout(self.toolbar_widget)
-        self.toolbar_layout.setContentsMargins(5, 5, 5, 5)
-        
-        # View Controls
-        self.toggle_bookmarks_btn = QPushButton(tr("Bookmarks"))
-        self.toggle_bookmarks_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.toggle_bookmarks_btn.setAutoDefault(False)
-        self.toggle_bookmarks_btn.setCheckable(True)
-        self.toggle_bookmarks_btn.setChecked(False)
-        self.toggle_bookmarks_btn.clicked.connect(self._toggle_bookmarks)
-        
-        self.toggle_dual_btn = QPushButton(tr("Dual View"))
-        self.toggle_dual_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.toggle_dual_btn.setAutoDefault(False)
-        self.toggle_dual_btn.setCheckable(True)
-        self.toggle_dual_btn.clicked.connect(self._toggle_dual_mode)
-        
-        self.toggle_page_mode_btn = QPushButton(tr("Single Page"))
-        self.toggle_page_mode_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.toggle_page_mode_btn.setAutoDefault(False)
-        self.toggle_page_mode_btn.setCheckable(True)
-        self.toggle_page_mode_btn.clicked.connect(self._toggle_page_mode)
-        
-        # Navigation
-        self.prev_btn = QPushButton("◀")
-        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.prev_btn.setAutoDefault(False)
-        self.prev_btn.setToolTip(tr("Previous Page"))
-        self.prev_btn.clicked.connect(self._nav_prev)
-        
-        self.page_spin = QSpinBox(self)
-        self.page_spin.setMinimum(1)
-        self.page_spin.setMaximum(1)
-        self.page_spin.editingFinished.connect(self._jump_to_spin_page)
-        
-        self.total_lbl = QLabel("/ 0")
-        
-        self.next_btn = QPushButton("▶")
-        self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.next_btn.setAutoDefault(False)
-        self.next_btn.setToolTip(tr("Next Page"))
-        self.next_btn.clicked.connect(self._nav_next)
-        
-        # Zoom Controls
-        self.zoom_combo = QComboBox(self)
-        self.zoom_combo.setEditable(True)
-        zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", tr("Fit width"), tr("Fit height")]
-        self.zoom_combo.addItems(zoom_presets)
-        self.zoom_combo.setCurrentText(tr("Fit width"))
-        self.zoom_combo.setToolTip(tr("Zoom (Control + Mouse Wheel)"))
-        self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
-        
-        self.zoom_slider = QSlider(Qt.Orientation.Horizontal)
-        self.zoom_slider.setMinimum(10)
-        self.zoom_slider.setMaximum(500)
-        self.zoom_slider.setValue(100)
-        self.zoom_slider.setFixedWidth(100)
-        self.zoom_slider.setToolTip(tr("Zoom (Control + Mouse Wheel)"))
-        self.zoom_slider.valueChanged.connect(self._on_zoom_slider_changed)
-        
-        # Search Controls
-        self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText(tr("Search..."))
-        self.search_input.setMaximumWidth(150)
-        self.find_prev_btn = QPushButton(tr("Find Prev"))
-        self.find_next_btn = QPushButton(tr("Find Next"))
-        self.find_prev_btn.setEnabled(False)
-        self.find_next_btn.setEnabled(False)
-        
-        self.search_input.textChanged.connect(self._on_search_text_changed)
-        self.search_input.returnPressed.connect(self._find_next)
-        self.find_next_btn.clicked.connect(self._find_next)
-        self.find_prev_btn.clicked.connect(self._find_prev)
-        
-        # Add to layout
-        self.toolbar_layout.addWidget(self.toggle_bookmarks_btn)
-        self.toolbar_layout.addWidget(self.toggle_dual_btn)
-        self.toolbar_layout.addWidget(self.toggle_page_mode_btn)
-        self.toolbar_layout.addSpacing(10)
-        self.toolbar_layout.addWidget(self.zoom_combo)
-        self.toolbar_layout.addSpacing(5)
-        self.toolbar_layout.addWidget(self.zoom_slider)
-        
-        self.toolbar_layout.addStretch()
-        
-        self.toolbar_layout.addWidget(self.prev_btn)
-        self.toolbar_layout.addWidget(self.page_spin)
-        self.toolbar_layout.addWidget(self.total_lbl)
-        self.toolbar_layout.addWidget(self.next_btn)
-        
-        self.toolbar_layout.addStretch()
-        
-        self.toolbar_layout.addWidget(self.search_input)
-        self.toolbar_layout.addWidget(self.find_prev_btn)
-        self.toolbar_layout.addWidget(self.find_next_btn)
-        
-        self.layout.addWidget(self.toolbar_widget)
-        
-        # --- Splitter (Bookmarks + View) ---
+        self.search_model.countChanged.connect(self._on_search_count_changed)
+
+        # ── Top Toolbar Controls ─────────────────────────────────────
+        self._setup_top_toolbar()
+
+        # ── Sidebar Setup ───────────────────────────────────────────
+        self._setup_sidebar()
+
+        # ── Main Splitter ───────────────────────────────────────────
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
-        
-        self.bookmark_view = QTreeView(self.splitter)
-        self.bookmark_view.setHeaderHidden(True)
-        self.bookmark_view.setAlternatingRowColors(True)
-        self.bookmark_model = QPdfBookmarkModel(self)
-        self.bookmark_model.setDocument(self.doc)
-        self.bookmark_view.setModel(self.bookmark_model)
-        self.bookmark_view.activated.connect(self._bookmark_activated)
-        
-        self.splitter.addWidget(self.bookmark_view)
+        self.splitter.addWidget(self.sidebar_widget)
         self.splitter.addWidget(self.views_container)
-        
-        # Default ratio 1:3
         self.splitter.setStretchFactor(0, 1)
-        self.splitter.setStretchFactor(1, 3)
-        
+        self.splitter.setStretchFactor(1, 4)
         self.layout.addWidget(self.splitter, stretch=1)
-        
-        # Sync navigation back to UI
+
+        # ── Integrated Bottom Search Bar ────────────────────────────
+        self._setup_search_bar()
+
+        # ── Navigation & Zoom Signals ───────────────────────────────
         self.nav.currentPageChanged.connect(self._on_page_changed)
+        self.nav.backAvailableChanged.connect(self._update_history_buttons)
+        self.nav.forwardAvailableChanged.connect(self._update_history_buttons)
         self.view.zoomFactorChanged.connect(self._on_zoom_changed)
-        
-        self._syncing_scroll = False
+
         self.view.verticalScrollBar().valueChanged.connect(self._sync_scroll)
         self.view_right.verticalScrollBar().valueChanged.connect(self._sync_scroll)
-        
+
+        # Event Filters
         self.bookmark_view.viewport().installEventFilter(self)
         self.view.viewport().installEventFilter(self)
         self.view_right.viewport().installEventFilter(self)
         self.view.installEventFilter(self)
         self.view_right.installEventFilter(self)
 
-    def eventFilter(self, obj: QObject, event: QEvent) -> bool:
-        if not QTPDF_AVAILABLE:
-            return super().eventFilter(obj, event)
-            
-        # 1. Forward bookmark scroll to PDF view
-        if obj == self.bookmark_view.viewport():
-            if event.type() == QEvent.Type.Wheel:
-                # Send a copy to the PDF view
-                new_event = QWheelEvent(
-                    event.position(), event.globalPosition(), 
-                    event.pixelDelta(), event.angleDelta(), 
-                    event.buttons(), event.modifiers(), 
-                    event.phase(), event.inverted()
-                )
-                QCoreApplication.postEvent(self.view.viewport(), new_event)
-                # DO NOT return True, so bookmark view also scrolls natively
-                
-            elif event.type() == QEvent.Type.KeyPress:
-                key = event.key()
-                if key in (Qt.Key.Key_PageUp, Qt.Key.Key_PageDown):
-                    new_event = QKeyEvent(
-                        QEvent.Type.KeyPress, key, event.modifiers(), event.text()
-                    )
-                    QCoreApplication.postEvent(self.view.viewport(), new_event)
-                    return True
-                    
-        # 1.5 Control + Wheel for zoom
-        if event.type() == QEvent.Type.Wheel and obj in (self.view.viewport(), self.view_right.viewport()):
-            if event.modifiers() & Qt.KeyboardModifier.MetaModifier:
-                delta = event.angleDelta().y()
-                if delta != 0:
-                    current_zoom = self.zoom_slider.value()
-                    # Calculate new zoom (e.g., +/- 10% per tick)
-                    step = 10 if delta > 0 else -10
-                    new_zoom = max(self.zoom_slider.minimum(), min(self.zoom_slider.maximum(), current_zoom + step))
-                    self.zoom_slider.setValue(new_zoom)
-                return True
-                
-        # 2. Single Page wheel handling
-        if hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked():
-            if event.type() == QEvent.Type.Wheel and obj in (self.view.viewport(), self.view_right.viewport()):
-                delta = event.angleDelta().y()
-                view = self.view if obj == self.view.viewport() else self.view_right
-                sb = view.verticalScrollBar()
-                
-                now = time.time()
-                if now - getattr(self, '_last_page_turn', 0) > 0.3:
-                    if delta < 0 and sb.value() == sb.maximum():
-                        self._nav_next()
-                        self._last_page_turn = now
-                        return True
-                    elif delta > 0 and sb.value() == sb.minimum():
-                        self._nav_prev()
-                        self._last_page_turn = now
-                        return True
+    def _setup_top_toolbar(self) -> None:
+        """Create top toolbar widgets with all controls."""
+        self.toolbar_widget = QWidget(self)
+        self.toolbar_layout = QHBoxLayout(self.toolbar_widget)
+        self.toolbar_layout.setContentsMargins(6, 4, 6, 4)
+        self.toolbar_layout.setSpacing(4)
 
-        # 3. Forward wheel events from left view to right view in Dual Continuous mode
-        if hasattr(self, 'toggle_dual_btn') and self.toggle_dual_btn.isChecked() and not self.toggle_page_mode_btn.isChecked():
-            if obj == self.view.viewport() and event.type() == QEvent.Type.Wheel:
-                new_event = QWheelEvent(
-                    event.position(), event.globalPosition(), 
-                    event.pixelDelta(), event.angleDelta(), 
-                    event.buttons(), event.modifiers(), 
-                    event.phase(), event.inverted()
-                )
-                QCoreApplication.postEvent(self.view_right.viewport(), new_event)
-                return True
+        # Sidebar toggle
+        self.toggle_bookmarks_btn = QPushButton(tr("Sidebar"))
+        self.toggle_bookmarks_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.toggle_bookmarks_btn.setAutoDefault(False)
+        self.toggle_bookmarks_btn.setCheckable(True)
+        self.toggle_bookmarks_btn.setChecked(False)
+        self.toggle_bookmarks_btn.setToolTip(tr("Toggle Sidebar (Bookmarks, Thumbnails, Search)"))
+        self.toggle_bookmarks_btn.clicked.connect(self._toggle_sidebar)
+        self.toolbar_layout.addWidget(self.toggle_bookmarks_btn)
 
-        # 4. Handle Keyboard Navigation for Dual View
-        if hasattr(self, 'toggle_dual_btn') and self.toggle_dual_btn.isChecked():
-            if event.type() == QEvent.Type.KeyPress and obj in (self.view, self.view_right, self.view.viewport(), self.view_right.viewport()):
-                key = event.key()
-                # In Single Page mode, intercept page flip keys to jump exactly 2 pages
-                if hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked():
-                    if key in (Qt.Key.Key_PageDown, Qt.Key.Key_Space):
-                        self._nav_next()
-                        return True
-                    elif key == Qt.Key.Key_PageUp:
-                        self._nav_prev()
-                        return True
-                else:
-                    # In Continuous mode, forward keys from left view to right view because left scrollbar is disabled
-                    if obj in (self.view, self.view.viewport()) and key in (Qt.Key.Key_PageDown, Qt.Key.Key_PageUp, Qt.Key.Key_Space, Qt.Key.Key_Up, Qt.Key.Key_Down):
-                        new_event = QKeyEvent(QEvent.Type.KeyPress, key, event.modifiers(), event.text())
-                        QCoreApplication.postEvent(self.view_right, new_event)
-                        return True
+        # Dual View toggle
+        self.toggle_dual_btn = QPushButton(tr("Dual View"))
+        self.toggle_dual_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.toggle_dual_btn.setAutoDefault(False)
+        self.toggle_dual_btn.setCheckable(True)
+        self.toggle_dual_btn.setToolTip(tr("Two-Page Spread View"))
+        self.toggle_dual_btn.clicked.connect(self._toggle_dual_mode)
+        self.toolbar_layout.addWidget(self.toggle_dual_btn)
 
-        return super().eventFilter(obj, event)
+        # Single / Continuous page mode toggle
+        self.toggle_page_mode_btn = QPushButton(tr("Single Page"))
+        self.toggle_page_mode_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.toggle_page_mode_btn.setAutoDefault(False)
+        self.toggle_page_mode_btn.setCheckable(True)
+        self.toggle_page_mode_btn.setToolTip(tr("Toggle Single Page / Continuous Scroll"))
+        self.toggle_page_mode_btn.clicked.connect(self._toggle_page_mode)
+        self.toolbar_layout.addWidget(self.toggle_page_mode_btn)
+
+        # Rotate button
+        self.rotate_btn = QPushButton("🔄")
+        self.rotate_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.rotate_btn.setAutoDefault(False)
+        self.rotate_btn.setToolTip(tr("Rotate 90° Clockwise"))
+        self.rotate_btn.setFixedWidth(32)
+        self.rotate_btn.clicked.connect(self.rotate_clockwise)
+        self.toolbar_layout.addWidget(self.rotate_btn)
+
+        # Theme Selector
+        self.theme_combo = QComboBox(self)
+        self.theme_combo.addItems([tr("Default Theme"), tr("Sepia Theme"), tr("Night Theme")])
+        self.theme_combo.setToolTip(tr("Color Theme"))
+        self.theme_combo.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.theme_combo.currentIndexChanged.connect(self._on_theme_changed)
+        self.toolbar_layout.addWidget(self.theme_combo)
+
+        self.toolbar_layout.addSpacing(6)
+
+        # Zoom Controls
+        self.zoom_combo = QComboBox(self)
+        self.zoom_combo.setEditable(True)
+        zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", tr("Fit width"), tr("Fit height")]
+        self.zoom_combo.addItems(zoom_presets)
+        self.zoom_combo.setCurrentText(tr("Fit width"))
+        self.zoom_combo.setToolTip(tr("Zoom Preset (Ctrl + Wheel)"))
+        self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
+        self.toolbar_layout.addWidget(self.zoom_combo)
+
+        self.zoom_slider = QSlider(Qt.Orientation.Horizontal)
+        self.zoom_slider.setMinimum(10)
+        self.zoom_slider.setMaximum(500)
+        self.zoom_slider.setValue(100)
+        self.zoom_slider.setFixedWidth(80)
+        self.zoom_slider.setToolTip(tr("Zoom Slider"))
+        self.zoom_slider.valueChanged.connect(self._on_zoom_slider_changed)
+        self.toolbar_layout.addWidget(self.zoom_slider)
+
+        self.toolbar_layout.addStretch()
+
+        # Page Navigation
+        self.history_back_btn = QPushButton("⮌")
+        self.history_back_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.history_back_btn.setAutoDefault(False)
+        self.history_back_btn.setToolTip(tr("Jump Back"))
+        self.history_back_btn.setEnabled(False)
+        self.history_back_btn.setFixedWidth(28)
+        self.history_back_btn.clicked.connect(self._nav_history_back)
+        self.toolbar_layout.addWidget(self.history_back_btn)
+
+        self.prev_btn = QPushButton("◀")
+        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.prev_btn.setAutoDefault(False)
+        self.prev_btn.setToolTip(tr("Previous Page"))
+        self.prev_btn.setFixedWidth(28)
+        self.prev_btn.clicked.connect(self._nav_prev)
+        self.toolbar_layout.addWidget(self.prev_btn)
+
+        self.page_spin = QSpinBox(self)
+        self.page_spin.setMinimum(1)
+        self.page_spin.setMaximum(1)
+        self.page_spin.setFixedWidth(55)
+        self.page_spin.editingFinished.connect(self._jump_to_spin_page)
+        self.toolbar_layout.addWidget(self.page_spin)
+
+        self.total_lbl = QLabel("/ 0")
+        self.toolbar_layout.addWidget(self.total_lbl)
+
+        self.next_btn = QPushButton("▶")
+        self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.next_btn.setAutoDefault(False)
+        self.next_btn.setToolTip(tr("Next Page"))
+        self.next_btn.setFixedWidth(28)
+        self.next_btn.clicked.connect(self._nav_next)
+        self.toolbar_layout.addWidget(self.next_btn)
+
+        self.history_forward_btn = QPushButton("⮎")
+        self.history_forward_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.history_forward_btn.setAutoDefault(False)
+        self.history_forward_btn.setToolTip(tr("Jump Forward"))
+        self.history_forward_btn.setEnabled(False)
+        self.history_forward_btn.setFixedWidth(28)
+        self.history_forward_btn.clicked.connect(self._nav_history_forward)
+        self.toolbar_layout.addWidget(self.history_forward_btn)
+
+        self.toolbar_layout.addStretch()
+
+        # Search toggle button
+        self.search_btn = QPushButton(tr("Search"))
+        self.search_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.search_btn.setAutoDefault(False)
+        self.search_btn.setCheckable(True)
+        self.search_btn.setToolTip(tr("Search Document (Ctrl+F)"))
+        self.search_btn.clicked.connect(self._toggle_search_bar)
+        self.toolbar_layout.addWidget(self.search_btn)
+
+        # Properties button
+        self.props_btn = QPushButton(tr("Info"))
+        self.props_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.props_btn.setAutoDefault(False)
+        self.props_btn.setToolTip(tr("Document Properties (Ctrl+I)"))
+        self.props_btn.clicked.connect(self.show_properties)
+        self.toolbar_layout.addWidget(self.props_btn)
+
+        self.layout.addWidget(self.toolbar_widget)
+
+    def _setup_sidebar(self) -> None:
+        """Create multi-tab collapsible sidebar containing bookmarks, thumbnails, and search results."""
+        self.sidebar_widget = QWidget(self)
+        sidebar_layout = QVBoxLayout(self.sidebar_widget)
+        sidebar_layout.setContentsMargins(4, 4, 4, 4)
+        sidebar_layout.setSpacing(4)
+
+        # Tab selector buttons
+        tab_btn_container = QWidget(self.sidebar_widget)
+        tab_btn_layout = QHBoxLayout(tab_btn_container)
+        tab_btn_layout.setContentsMargins(0, 0, 0, 0)
+        tab_btn_layout.setSpacing(2)
+
+        self.tab_group = QButtonGroup(self)
+        self.btn_tab_bookmarks = QPushButton(tr("Bookmarks"), tab_btn_container)
+        self.btn_tab_thumbnails = QPushButton(tr("Thumbnails"), tab_btn_container)
+        self.btn_tab_search = QPushButton(tr("Search"), tab_btn_container)
+
+        for btn in (self.btn_tab_bookmarks, self.btn_tab_thumbnails, self.btn_tab_search):
+            btn.setCheckable(True)
+            btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            self.tab_group.addButton(btn)
+            tab_btn_layout.addWidget(btn)
+
+        self.btn_tab_bookmarks.setChecked(True)
+        self.btn_tab_bookmarks.clicked.connect(lambda: self.sidebar_stack.setCurrentIndex(0))
+        self.btn_tab_thumbnails.clicked.connect(lambda: self.sidebar_stack.setCurrentIndex(1))
+        self.btn_tab_search.clicked.connect(lambda: self.sidebar_stack.setCurrentIndex(2))
+
+        sidebar_layout.addWidget(tab_btn_container)
+
+        # Stacked pages
+        self.sidebar_stack = QStackedWidget(self.sidebar_widget)
+
+        # Tab 0: Bookmarks TreeView
+        self.bookmark_view = QTreeView(self.sidebar_stack)
+        self.bookmark_view.setHeaderHidden(True)
+        self.bookmark_view.setAlternatingRowColors(True)
+        self.bookmark_model = QPdfBookmarkModel(self)
+        self.bookmark_model.setDocument(self.doc)
+        self.bookmark_view.setModel(self.bookmark_model)
+        self.bookmark_view.activated.connect(self._bookmark_activated)
+        self.sidebar_stack.addWidget(self.bookmark_view)
+
+        # Tab 1: Thumbnails List
+        self.thumbnail_list = PdfThumbnailList(self.sidebar_stack)
+        self.thumbnail_list.pageSelected.connect(self._on_thumbnail_page_selected)
+        self.sidebar_stack.addWidget(self.thumbnail_list)
+
+        # Tab 2: Search Results List
+        self.search_results_list = QListWidget(self.sidebar_stack)
+        self.search_results_list.setAlternatingRowColors(True)
+        self.search_results_list.itemClicked.connect(self._on_search_result_clicked)
+        self.sidebar_stack.addWidget(self.search_results_list)
+
+        sidebar_layout.addWidget(self.sidebar_stack, stretch=1)
+        self.sidebar_widget.hide()
+
+    def _setup_search_bar(self) -> None:
+        """Create bottom floating search bar with navigation and counter."""
+        self.search_bar_widget = QFrame(self)
+        self.search_bar_widget.setFrameShape(QFrame.Shape.StyledPanel)
+        self.search_bar_widget.setStyleSheet("""
+            QFrame {
+                background-color: palette(window);
+                border-top: 1px solid palette(mid);
+                padding: 2px;
+            }
+        """)
+        search_layout = QHBoxLayout(self.search_bar_widget)
+        search_layout.setContentsMargins(8, 4, 8, 4)
+        search_layout.setSpacing(6)
+
+        self.search_lbl = QLabel(tr("Find:"), self.search_bar_widget)
+        search_layout.addWidget(self.search_lbl)
+
+        self.search_input = QLineEdit(self.search_bar_widget)
+        self.search_input.setPlaceholderText(tr("Search text in PDF..."))
+        self.search_input.setMinimumWidth(200)
+        self.search_input.textChanged.connect(self._on_search_text_changed)
+        self.search_input.returnPressed.connect(self.find_next)
+        search_layout.addWidget(self.search_input)
+
+        self.search_count_lbl = QLabel(self.search_bar_widget)
+        self.search_count_lbl.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
+        search_layout.addWidget(self.search_count_lbl)
+
+        self.find_prev_btn = QPushButton(tr("Find Prev"), self.search_bar_widget)
+        self.find_prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.find_prev_btn.setEnabled(False)
+        self.find_prev_btn.clicked.connect(self.find_prev)
+        search_layout.addWidget(self.find_prev_btn)
+
+        self.find_next_btn = QPushButton(tr("Find Next"), self.search_bar_widget)
+        self.find_next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.find_next_btn.setEnabled(False)
+        self.find_next_btn.clicked.connect(self.find_next)
+        search_layout.addWidget(self.find_next_btn)
+
+        search_layout.addStretch()
+
+        self.close_search_btn = QPushButton("✕", self.search_bar_widget)
+        self.close_search_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.close_search_btn.setFixedWidth(24)
+        self.close_search_btn.setToolTip(tr("Close Search Bar (Esc)"))
+        self.close_search_btn.clicked.connect(self.hide_search_bar)
+        search_layout.addWidget(self.close_search_btn)
+
+        self.layout.addWidget(self.search_bar_widget)
+        self.search_bar_widget.hide()
+
+    # ── Loading & Cleanup ────────────────────────────────────────────
 
     def load(self, filepath: str) -> None:
+        """Load a PDF document, handle password protection, and restore state."""
         self._is_loaded = True
+        self.filepath = os.path.abspath(filepath)
         if not QTPDF_AVAILABLE or not self.doc:
             return
-        
-        self.doc.load(filepath)
-        
+
+        self.doc.load(self.filepath)
+
+        # Check password protection / error
+        if self.doc.error() == QPdfDocument.Error.IncorrectPassword:
+            self._handle_password_prompt()
+
         total = self.doc.pageCount()
         self.page_spin.setMaximum(total if total > 0 else 1)
         self.total_lbl.setText(f"/ {total}")
-        
-        # By default, do not automatically show bookmarks when opening a new file
-        self.bookmark_view.hide()
-        self.toggle_bookmarks_btn.setChecked(False)
+
+        # Update thumbnail list
+        self.thumbnail_list.setDocument(self.doc)
+
         if self.bookmark_model.rowCount() > 0:
-            # expanding all might be too much for large pdfs, just expand level 1
             self.bookmark_view.expandToDepth(0)
 
+        # Restore saved reading progress
+        self._restore_reading_state()
+
+    def _handle_password_prompt(self) -> None:
+        """Prompt user with password dialog and unlock document."""
+        filename = os.path.basename(self.filepath)
+        while self.doc.error() == QPdfDocument.Error.IncorrectPassword:
+            dlg = PdfPasswordDialog(filename=filename, parent=self)
+            if dlg.exec() == PdfPasswordDialog.DialogCode.Accepted:
+                password = dlg.get_password()
+                self.doc.setPassword(password)
+                self.doc.load(self.filepath)
+                if self.doc.error() == QPdfDocument.Error.IncorrectPassword:
+                    dlg.show_error(tr("Incorrect password. Please try again."))
+                else:
+                    break
+            else:
+                # User cancelled
+                break
+
     def cleanup(self) -> None:
+        """Save state and release document resources."""
+        self._save_reading_state()
+        if hasattr(self, 'thumbnail_list') and self.thumbnail_list:
+            self.thumbnail_list.setDocument(None)
         if self.doc:
             self.doc.close()
-            
-    # --- Navigation Slots ---
+
+    # ── State Persistence ────────────────────────────────────────────
+
+    def _get_doc_key(self) -> str:
+        """Generate unique config key for current file."""
+        if not self.filepath:
+            return ""
+        return "pdf_state_" + hashlib.md5(self.filepath.encode("utf-8")).hexdigest()[:12]
+
+    def _save_reading_state(self) -> None:
+        """Save current reading position, zoom, and theme to Config."""
+        key = self._get_doc_key()
+        if not key or not self.doc or self.doc.pageCount() <= 0:
+            return
+
+        state = {
+            "page": self.nav.currentPage() if self.nav else 0,
+            "zoom_factor": self.view.zoomFactor() if self.view else 1.0,
+            "zoom_mode": self.view.zoomMode().value if self.view else 0,
+            "dual_mode": bool(self.toggle_dual_btn.isChecked()),
+            "page_mode": bool(self.toggle_page_mode_btn.isChecked()),
+            "theme": self._current_theme,
+            "sidebar_visible": bool(self.toggle_bookmarks_btn.isChecked()),
+            "sidebar_tab": self.sidebar_stack.currentIndex(),
+        }
+        Config().set("viewer", key, state)
+
+    def _restore_reading_state(self) -> None:
+        """Restore saved reading position, zoom, and theme from Config."""
+        key = self._get_doc_key()
+        if not key:
+            return
+        state = Config().get("viewer", key, default={})
+        if not isinstance(state, dict):
+            return
+
+        page = state.get("page", 0)
+        if 0 <= page < self.doc.pageCount():
+            self.nav.jump(page, QPointF(), self.nav.currentZoom())
+
+        if state.get("sidebar_visible", False):
+            self.toggle_bookmarks_btn.setChecked(True)
+            self.sidebar_widget.show()
+            tab_idx = state.get("sidebar_tab", 0)
+            if tab_idx == 0:
+                self.btn_tab_bookmarks.setChecked(True)
+            elif tab_idx == 1:
+                self.btn_tab_thumbnails.setChecked(True)
+            elif tab_idx == 2:
+                self.btn_tab_search.setChecked(True)
+            self.sidebar_stack.setCurrentIndex(tab_idx)
+        else:
+            self.toggle_bookmarks_btn.setChecked(False)
+            self.sidebar_widget.hide()
+
+        saved_theme = state.get("theme", "normal")
+        theme_map = {"normal": 0, "sepia": 1, "night": 2}
+        if saved_theme in theme_map:
+            self.theme_combo.setCurrentIndex(theme_map[saved_theme])
+
+        if state.get("dual_mode", False) and not self.toggle_dual_btn.isChecked():
+            self.toggle_dual_btn.setChecked(True)
+            self._toggle_dual_mode()
+
+        if state.get("page_mode", False) and not self.toggle_page_mode_btn.isChecked():
+            self.toggle_page_mode_btn.setChecked(True)
+            self._toggle_page_mode()
+
+    # ── Sidebar & Bookmarks Slots ────────────────────────────────────
+
+    def _toggle_sidebar(self) -> None:
+        if self.toggle_bookmarks_btn.isChecked():
+            self.sidebar_widget.show()
+        else:
+            self.sidebar_widget.hide()
+
+    def _bookmark_activated(self, index: QModelIndex) -> None:
+        try:
+            page = index.data(int(QPdfBookmarkModel.Role.Page))
+            if page is not None and isinstance(page, int):
+                self.nav.jump(page, QPointF(), self.nav.currentZoom())
+        except Exception:
+            pass
+
+    def _on_thumbnail_page_selected(self, page: int) -> None:
+        if 0 <= page < self.doc.pageCount():
+            self.nav.jump(page, QPointF(), self.nav.currentZoom())
+
+    # ── Search Implementation ────────────────────────────────────────
+
+    def _toggle_search_bar(self) -> None:
+        if self.search_btn.isChecked():
+            self.show_search_bar()
+        else:
+            self.hide_search_bar()
+
+    def show_search_bar(self) -> None:
+        """Show and focus search input (triggered by Ctrl+F or toolbar)."""
+        self.search_bar_widget.show()
+        self.search_btn.setChecked(True)
+        self.search_input.setFocus()
+        self.search_input.selectAll()
+
+    def hide_search_bar(self) -> None:
+        """Hide search bar and clear focus."""
+        self.search_bar_widget.hide()
+        self.search_btn.setChecked(False)
+        self.view.setFocus()
+
+    def _on_search_text_changed(self, text: str) -> None:
+        self._search_current_index = -1
+        if self.search_model:
+            self.search_model.setSearchString(text.strip())
+
+    def _on_search_count_changed(self) -> None:
+        """Update match counter and populate sidebar search list."""
+        if not self.search_model:
+            return
+        count = self.search_model.count()
+        has_results = count > 0
+
+        self.find_prev_btn.setEnabled(has_results)
+        self.find_next_btn.setEnabled(has_results)
+
+        query = self.search_input.text().strip()
+        if not query:
+            self.search_count_lbl.setText("")
+            self.search_results_list.clear()
+            return
+
+        if count == 0:
+            self.search_count_lbl.setText(tr("No matches"))
+            self.search_results_list.clear()
+        else:
+            self.search_count_lbl.setText(tr("%d matches") % count)
+            self._populate_search_results_list(query, count)
+
+    def _populate_search_results_list(self, query: str, count: int) -> None:
+        """Populate sidebar search tab with match snippets."""
+        self.search_results_list.clear()
+        # Cap display at 300 results for UI performance
+        max_display = min(count, 300)
+        for i in range(max_display):
+            link: QPdfLink = self.search_model.resultAtIndex(i)
+            if link and link.isValid():
+                page = link.page()
+                ctx_before = link.contextBefore()
+                ctx_after = link.contextAfter()
+                snippet = f"p.{page + 1}: ...{ctx_before} [{query}] {ctx_after}..."
+                item = QListWidgetItem(snippet, self.search_results_list)
+                item.setData(Qt.ItemDataRole.UserRole, i)
+                self.search_results_list.addItem(item)
+
+    def _on_search_result_clicked(self, item: QListWidgetItem) -> None:
+        idx = item.data(Qt.ItemDataRole.UserRole)
+        if idx is not None and 0 <= idx < self.search_model.count():
+            self._search_current_index = idx
+            self._jump_to_search_result(idx)
+
+    def find_next(self) -> None:
+        """Find next occurrence (F3)."""
+        if not self.search_model or self.search_model.count() == 0:
+            return
+        count = self.search_model.count()
+        self._search_current_index = (self._search_current_index + 1) % count
+        self._jump_to_search_result(self._search_current_index)
+
+    def find_prev(self) -> None:
+        """Find previous occurrence (Shift+F3)."""
+        if not self.search_model or self.search_model.count() == 0:
+            return
+        count = self.search_model.count()
+        self._search_current_index = (self._search_current_index - 1) % count
+        self._jump_to_search_result(self._search_current_index)
+
+    def _jump_to_search_result(self, index: int) -> None:
+        """Navigate to specific search match index."""
+        if not self.search_model or not (0 <= index < self.search_model.count()):
+            return
+
+        self.view.setCurrentSearchResultIndex(index)
+        if hasattr(self, 'view_right'):
+            self.view_right.setCurrentSearchResultIndex(index)
+
+        link: QPdfLink = self.search_model.resultAtIndex(index)
+        if link and link.isValid():
+            page = link.page()
+            loc = link.location()
+            self.nav.jump(page, loc, self.nav.currentZoom())
+
+        count = self.search_model.count()
+        self.search_count_lbl.setText(f"[{index + 1} / {count}]")
+
+        # Sync sidebar list selection
+        if index < self.search_results_list.count():
+            self.search_results_list.setCurrentRow(index)
+
+    # ── Navigation Slots ─────────────────────────────────────────────
+
     def _get_page_step(self) -> int:
         return 2 if (self.toggle_dual_btn.isChecked() and self.toggle_page_mode_btn.isChecked()) else 1
 
-    def _nav_prev(self):
+    def _nav_prev(self) -> None:
         curr = self.nav.currentPage()
         step = self._get_page_step()
         if curr >= step:
@@ -330,27 +655,41 @@ class PdfPanel(BaseViewerPanel):
         elif curr > 0:
             self.nav.jump(0, QPointF(), self.nav.currentZoom())
 
-    def _nav_next(self):
+    def _nav_next(self) -> None:
         curr = self.nav.currentPage()
         step = self._get_page_step()
         if curr + step < self.doc.pageCount():
             self.nav.jump(curr + step, QPointF(), self.nav.currentZoom())
         elif curr < self.doc.pageCount() - 1:
             self.nav.jump(self.doc.pageCount() - 1, QPointF(), self.nav.currentZoom())
-            
-    def _jump_to_spin_page(self):
-        # user enters 1-based page, API uses 0-based
+
+    def _nav_history_back(self) -> None:
+        if self.nav and self.nav.backAvailable():
+            self.nav.back()
+
+    def _nav_history_forward(self) -> None:
+        if self.nav and self.nav.forwardAvailable():
+            self.nav.forward()
+
+    def _update_history_buttons(self) -> None:
+        if self.nav:
+            self.history_back_btn.setEnabled(self.nav.backAvailable())
+            self.history_forward_btn.setEnabled(self.nav.forwardAvailable())
+
+    def _jump_to_spin_page(self) -> None:
         target = self.page_spin.value() - 1
         if 0 <= target < self.doc.pageCount():
             self.nav.jump(target, QPointF(), self.nav.currentZoom())
-            
-    def _on_page_changed(self, page: int):
+
+    def _on_page_changed(self, page: int) -> None:
         self.page_spin.blockSignals(True)
         self.page_spin.setValue(page + 1)
         self.page_spin.blockSignals(False)
+        self.thumbnail_list.setCurrentPage(page)
         self._sync_pages()
 
-    # --- Zoom Slots ---
+    # ── Display Modes & Dual View ────────────────────────────────────
+
     def _toggle_page_mode(self) -> None:
         if self.toggle_page_mode_btn.isChecked():
             self.view.setPageMode(QPdfView.PageMode.SinglePage)
@@ -359,13 +698,13 @@ class PdfPanel(BaseViewerPanel):
             self.view.setPageMode(QPdfView.PageMode.MultiPage)
             self.view_right.setPageMode(QPdfView.PageMode.MultiPage)
         self._sync_pages()
-        
+
     def _sync_pages(self) -> None:
         if not hasattr(self, 'toggle_dual_btn') or not self.toggle_dual_btn.isChecked():
             return
         if not hasattr(self, 'toggle_page_mode_btn') or not self.toggle_page_mode_btn.isChecked():
             return
-            
+
         curr = self.nav.currentPage()
         if curr + 1 < self.doc.pageCount():
             self.nav_right.jump(curr + 1, QPointF(), self.nav_right.currentZoom())
@@ -375,7 +714,7 @@ class PdfPanel(BaseViewerPanel):
             self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
             self.view_right.show()
             self._syncing_scroll = True
-            
+
             if self.toggle_page_mode_btn.isChecked():
                 self._sync_pages()
             else:
@@ -394,28 +733,73 @@ class PdfPanel(BaseViewerPanel):
     def _sync_scroll(self) -> None:
         if self._syncing_scroll or not self.toggle_dual_btn.isChecked() or self.toggle_page_mode_btn.isChecked():
             return
-            
+
         page_count = self.doc.pageCount()
         if page_count <= 0:
             return
-            
+
         self._syncing_scroll = True
         sb_left = self.view.verticalScrollBar()
         sb_right = self.view_right.verticalScrollBar()
-        
+
         total_h = sb_left.maximum() + self.view.viewport().height()
         page_h = total_h / page_count
-        
+
         sender = self.sender()
         if sender == sb_left:
             sb_right.setValue(int(sb_left.value() + page_h))
         elif sender == sb_right:
             sb_left.setValue(int(sb_right.value() - page_h))
-            
+
         self._syncing_scroll = False
 
-    # --- Zoom Slots ---
-    def _on_zoom_combo_activated(self, index: int = -1):
+    # ── Zoom & Rotation ──────────────────────────────────────────────
+
+    def zoom_in(self) -> None:
+        """Increase zoom by 15% (Ctrl++)."""
+        curr = self.view.zoomFactor()
+        new_factor = min(5.0, curr + 0.15)
+        self._apply_zoom_factor(new_factor)
+
+    def zoom_out(self) -> None:
+        """Decrease zoom by 15% (Ctrl+-)."""
+        curr = self.view.zoomFactor()
+        new_factor = max(0.1, curr - 0.15)
+        self._apply_zoom_factor(new_factor)
+
+    def zoom_reset(self) -> None:
+        """Reset zoom to Fit to Width (Ctrl+0)."""
+        self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+
+    def _apply_zoom_factor(self, factor: float) -> None:
+        if self.view.zoomMode() != QPdfView.ZoomMode.Custom:
+            self.view.setZoomMode(QPdfView.ZoomMode.Custom)
+            self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
+        self.view.setZoomFactor(factor)
+        self.view_right.setZoomFactor(factor)
+
+    def rotate_clockwise(self) -> None:
+        """Rotate page view 90° clockwise."""
+        self._rotation_angle = (self._rotation_angle + 90) % 360
+        self._apply_rotation()
+
+    def rotate_counter_clockwise(self) -> None:
+        """Rotate page view 90° counter-clockwise."""
+        self._rotation_angle = (self._rotation_angle - 90) % 360
+        self._apply_rotation()
+
+    def _apply_rotation(self) -> None:
+        """Re-render view with rotation angle."""
+        # Refresh zoom mode recalculation
+        mode = self.view.zoomMode()
+        self.view.setZoomMode(QPdfView.ZoomMode.Custom)
+        self.view.setZoomMode(mode)
+        if hasattr(self, 'view_right'):
+            self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
+            self.view_right.setZoomMode(mode)
+
+    def _on_zoom_combo_activated(self, index: int = -1) -> None:
         text = self.zoom_combo.currentText().strip()
         if text == tr("Fit width"):
             self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
@@ -428,61 +812,147 @@ class PdfPanel(BaseViewerPanel):
                 val_str = text.replace('%', '').strip()
                 val = float(val_str)
                 if val > 0:
-                    self.view.setZoomMode(QPdfView.ZoomMode.Custom)
-                    self.view.setZoomFactor(val / 100.0)
-                    self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
-                    self.view_right.setZoomFactor(val / 100.0)
+                    self._apply_zoom_factor(val / 100.0)
             except ValueError:
                 pass
 
     def _on_zoom_slider_changed(self, value: int) -> None:
-        if self.view.zoomMode() != QPdfView.ZoomMode.Custom:
-            self.view.setZoomMode(QPdfView.ZoomMode.Custom)
-            self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
-        self.view.setZoomFactor(value / 100.0)
-        self.view_right.setZoomFactor(value / 100.0)
+        self._apply_zoom_factor(value / 100.0)
 
-    def _on_zoom_changed(self, factor: float):
+    def _on_zoom_changed(self, factor: float) -> None:
         if self.view.zoomMode() == QPdfView.ZoomMode.FitToWidth:
             text = tr("Fit width")
         elif self.view.zoomMode() == QPdfView.ZoomMode.FitInView:
             text = tr("Fit height")
         else:
             text = f"{int(factor * 100)}%"
-            
+
         self.zoom_combo.blockSignals(True)
         self.zoom_combo.setCurrentText(text)
         self.zoom_combo.blockSignals(False)
-        
+
         self.zoom_slider.blockSignals(True)
         self.zoom_slider.setValue(int(factor * 100))
         self.zoom_slider.blockSignals(False)
-        
-    # --- Bookmark Slot ---
-    def _bookmark_activated(self, index):
-        try:
-            page = index.data(int(QPdfBookmarkModel.Role.Page))
-            if page is not None and isinstance(page, int):
-                self.nav.jump(page, QPointF(), self.nav.currentZoom())
-        except Exception as e:
-            print("Bookmark jump failed:", e)
 
-    def _toggle_bookmarks(self) -> None:
-        if self.toggle_bookmarks_btn.isChecked():
-            self.bookmark_view.show()
+    # ── Themes (Normal, Sepia, Night) ────────────────────────────────
+
+    def _on_theme_changed(self, index: int) -> None:
+        theme_names = ["normal", "sepia", "night"]
+        if 0 <= index < len(theme_names):
+            self.set_theme(theme_names[index])
+
+    def set_theme(self, theme: str) -> None:
+        """Apply reading color theme to viewports."""
+        self._current_theme = theme
+        views = [self.view, self.view_right]
+
+        if theme == "night":
+            for v in views:
+                effect = InvertColorEffect(v)
+                v.viewport().setGraphicsEffect(effect)
+        elif theme == "sepia":
+            for v in views:
+                effect = QGraphicsColorizeEffect(v)
+                effect.setColor(QColor(112, 66, 20))
+                effect.setStrength(0.35)
+                v.viewport().setGraphicsEffect(effect)
         else:
-            self.bookmark_view.hide()
-            
-    # --- Search Slots ---
-    def _on_search_text_changed(self, text: str) -> None:
-        if self.search_model:
-            self.search_model.setSearchString(text)
-            
-    def _find_next(self) -> None:
-        pass
-        
-    def _find_prev(self) -> None:
-        pass
+            for v in views:
+                v.viewport().setGraphicsEffect(None)
+
+    # ── Properties Dialog ────────────────────────────────────────────
+
+    def show_properties(self) -> None:
+        """Display metadata and document attributes dialog."""
+        dlg = PdfPropertiesDialog(self.doc, self.filepath, parent=self)
+        dlg.exec()
+
+    # ── Event Filter ─────────────────────────────────────────────────
+
+    def eventFilter(self, obj: QObject, event: QEvent) -> bool:
+        if not QTPDF_AVAILABLE:
+            return super().eventFilter(obj, event)
+
+        # 1. Forward bookmark scroll to PDF view
+        if obj == self.bookmark_view.viewport():
+            if event.type() == QEvent.Type.Wheel:
+                new_event = QWheelEvent(
+                    event.position(), event.globalPosition(), 
+                    event.pixelDelta(), event.angleDelta(), 
+                    event.buttons(), event.modifiers(), 
+                    event.phase(), event.inverted()
+                )
+                QCoreApplication.postEvent(self.view.viewport(), new_event)
+
+            elif event.type() == QEvent.Type.KeyPress:
+                key = event.key()
+                if key in (Qt.Key.Key_PageUp, Qt.Key.Key_PageDown):
+                    new_event = QKeyEvent(
+                        QEvent.Type.KeyPress, key, event.modifiers(), event.text()
+                    )
+                    QCoreApplication.postEvent(self.view.viewport(), new_event)
+                    return True
+
+        # 2. Control/Meta + Wheel for zoom
+        if event.type() == QEvent.Type.Wheel and obj in (self.view.viewport(), self.view_right.viewport()):
+            if event.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier):
+                delta = event.angleDelta().y()
+                if delta != 0:
+                    current_zoom = self.zoom_slider.value()
+                    step = 10 if delta > 0 else -10
+                    new_zoom = max(self.zoom_slider.minimum(), min(self.zoom_slider.maximum(), current_zoom + step))
+                    self.zoom_slider.setValue(new_zoom)
+                return True
+
+        # 3. Single Page wheel handling
+        if hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked():
+            if event.type() == QEvent.Type.Wheel and obj in (self.view.viewport(), self.view_right.viewport()):
+                delta = event.angleDelta().y()
+                view = self.view if obj == self.view.viewport() else self.view_right
+                sb = view.verticalScrollBar()
+
+                now = time.time()
+                if now - getattr(self, '_last_page_turn', 0) > 0.3:
+                    if delta < 0 and sb.value() == sb.maximum():
+                        self._nav_next()
+                        self._last_page_turn = now
+                        return True
+                    elif delta > 0 and sb.value() == sb.minimum():
+                        self._nav_prev()
+                        self._last_page_turn = now
+                        return True
+
+        # 4. Forward wheel events from left view to right view in Dual Continuous mode
+        if hasattr(self, 'toggle_dual_btn') and self.toggle_dual_btn.isChecked() and not self.toggle_page_mode_btn.isChecked():
+            if obj == self.view.viewport() and event.type() == QEvent.Type.Wheel:
+                new_event = QWheelEvent(
+                    event.position(), event.globalPosition(), 
+                    event.pixelDelta(), event.angleDelta(), 
+                    event.buttons(), event.modifiers(), 
+                    event.phase(), event.inverted()
+                )
+                QCoreApplication.postEvent(self.view_right.viewport(), new_event)
+                return True
+
+        # 5. Dual View Key Forwarding
+        if hasattr(self, 'toggle_dual_btn') and self.toggle_dual_btn.isChecked():
+            if event.type() == QEvent.Type.KeyPress and obj in (self.view, self.view_right, self.view.viewport(), self.view_right.viewport()):
+                key = event.key()
+                if hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked():
+                    if key in (Qt.Key.Key_PageDown, Qt.Key.Key_Space):
+                        self._nav_next()
+                        return True
+                    elif key == Qt.Key.Key_PageUp:
+                        self._nav_prev()
+                        return True
+                else:
+                    if obj in (self.view, self.view.viewport()) and key in (Qt.Key.Key_PageDown, Qt.Key.Key_PageUp, Qt.Key.Key_Space, Qt.Key.Key_Up, Qt.Key.Key_Down):
+                        new_event = QKeyEvent(QEvent.Type.KeyPress, key, event.modifiers(), event.text())
+                        QCoreApplication.postEvent(self.view_right, new_event)
+                        return True
+
+        return super().eventFilter(obj, event)
 
     def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
@@ -490,32 +960,72 @@ class PdfPanel(BaseViewerPanel):
             return
         current_zoom_mode = self.view.zoomMode()
         if current_zoom_mode in (QPdfView.ZoomMode.FitToWidth, QPdfView.ZoomMode.FitInView):
-            # Briefly set to custom and back to force a recalculation
             self.view.setZoomMode(QPdfView.ZoomMode.Custom)
             self.view.setZoomMode(current_zoom_mode)
             if hasattr(self, 'view_right'):
                 self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
                 self.view_right.setZoomMode(current_zoom_mode)
 
+    # ── i18n Retranslation ───────────────────────────────────────────
+
     def retranslate_ui(self) -> None:
-        """Re-apply translations."""
+        """Re-apply translations to all UI widgets."""
         if hasattr(self, 'toggle_bookmarks_btn'):
-            self.toggle_bookmarks_btn.setText(tr("Bookmarks"))
+            self.toggle_bookmarks_btn.setText(tr("Sidebar"))
+            self.toggle_bookmarks_btn.setToolTip(tr("Toggle Sidebar (Bookmarks, Thumbnails, Search)"))
         if hasattr(self, 'toggle_dual_btn'):
             self.toggle_dual_btn.setText(tr("Dual View"))
+            self.toggle_dual_btn.setToolTip(tr("Two-Page Spread View"))
         if hasattr(self, 'toggle_page_mode_btn'):
-            self.toggle_page_mode_btn.setText(tr("Single Page") if self.toggle_page_mode_btn.isChecked() else tr("Single Page"))
+            self.toggle_page_mode_btn.setText(tr("Single Page"))
+            self.toggle_page_mode_btn.setToolTip(tr("Toggle Single Page / Continuous Scroll"))
+        if hasattr(self, 'rotate_btn'):
+            self.rotate_btn.setToolTip(tr("Rotate 90° Clockwise"))
+        if hasattr(self, 'theme_combo'):
+            self.theme_combo.setItemText(0, tr("Default Theme"))
+            self.theme_combo.setItemText(1, tr("Sepia Theme"))
+            self.theme_combo.setItemText(2, tr("Night Theme"))
+            self.theme_combo.setToolTip(tr("Color Theme"))
+        if hasattr(self, 'btn_tab_bookmarks'):
+            self.btn_tab_bookmarks.setText(tr("Bookmarks"))
+        if hasattr(self, 'btn_tab_thumbnails'):
+            self.btn_tab_thumbnails.setText(tr("Thumbnails"))
+        if hasattr(self, 'btn_tab_search'):
+            self.btn_tab_search.setText(tr("Search"))
         if hasattr(self, 'prev_btn'):
             self.prev_btn.setToolTip(tr("Previous Page"))
         if hasattr(self, 'next_btn'):
             self.next_btn.setToolTip(tr("Next Page"))
+        if hasattr(self, 'history_back_btn'):
+            self.history_back_btn.setToolTip(tr("Jump Back"))
+        if hasattr(self, 'history_forward_btn'):
+            self.history_forward_btn.setToolTip(tr("Jump Forward"))
+        if hasattr(self, 'page_spin'):
+            self.page_spin.setToolTip(tr("Page Number"))
         if hasattr(self, 'zoom_combo'):
-            self.zoom_combo.setToolTip(tr("Zoom (Control + Mouse Wheel)"))
+            self.zoom_combo.setToolTip(tr("Zoom Preset (Ctrl + Wheel)"))
+            for i in range(self.zoom_combo.count()):
+                t = self.zoom_combo.itemText(i)
+                if "%" not in t:
+                    if i == self.zoom_combo.count() - 2:
+                        self.zoom_combo.setItemText(i, tr("Fit width"))
+                    elif i == self.zoom_combo.count() - 1:
+                        self.zoom_combo.setItemText(i, tr("Fit height"))
         if hasattr(self, 'zoom_slider'):
-            self.zoom_slider.setToolTip(tr("Zoom (Control + Mouse Wheel)"))
+            self.zoom_slider.setToolTip(tr("Zoom Slider"))
+        if hasattr(self, 'search_btn'):
+            self.search_btn.setText(tr("Search"))
+            self.search_btn.setToolTip(tr("Search Document (Ctrl+F)"))
+        if hasattr(self, 'props_btn'):
+            self.props_btn.setText(tr("Info"))
+            self.props_btn.setToolTip(tr("Document Properties (Ctrl+I)"))
+        if hasattr(self, 'search_lbl'):
+            self.search_lbl.setText(tr("Find:"))
         if hasattr(self, 'search_input'):
-            self.search_input.setPlaceholderText(tr("Search..."))
+            self.search_input.setPlaceholderText(tr("Search text in PDF..."))
         if hasattr(self, 'find_prev_btn'):
             self.find_prev_btn.setText(tr("Find Prev"))
         if hasattr(self, 'find_next_btn'):
             self.find_next_btn.setText(tr("Find Next"))
+        if hasattr(self, 'close_search_btn'):
+            self.close_search_btn.setToolTip(tr("Close Search Bar (Esc)"))

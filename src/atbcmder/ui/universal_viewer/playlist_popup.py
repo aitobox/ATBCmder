@@ -87,13 +87,14 @@ class PlaylistPopup(QDialog):
         # Header
         header_row = QHBoxLayout()
         self.lbl_title = QLabel(tr("Playlist (%d videos)") % len(self.video_files), self)
-        self.lbl_title.setStyleSheet("font-weight: bold; color: #F8FAFC; font-size: 13px;")
-        btn_close = QPushButton("✕", self)
-        btn_close.setFixedSize(24, 24)
-        btn_close.clicked.connect(self.close)
+        self.lbl_title.setStyleSheet("font-weight: bold; color: #0F172A; font-size: 13px;")
+        self.btn_close = QPushButton("✕", self)
+        self.btn_close.setToolTip(tr("Close"))
+        self.btn_close.setFixedSize(24, 24)
+        self.btn_close.clicked.connect(self.close)
         header_row.addWidget(self.lbl_title)
         header_row.addStretch()
-        header_row.addWidget(btn_close)
+        header_row.addWidget(self.btn_close)
         layout.addLayout(header_row)
 
         # Filter box
@@ -108,6 +109,12 @@ class PlaylistPopup(QDialog):
         layout.addWidget(self.list_widget)
 
         self._populate_items()
+
+    def retranslate_ui(self) -> None:
+        """Update translated UI strings."""
+        self.lbl_title.setText(tr("Playlist (%d videos)") % len(self.video_files))
+        self.btn_close.setToolTip(tr("Close"))
+        self.search_input.setPlaceholderText(tr("Filter videos..."))
 
     def _populate_items(self, filter_text: str = "") -> None:
         self.list_widget.clear()

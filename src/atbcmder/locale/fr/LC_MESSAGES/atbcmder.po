@@ -604,6 +604,9 @@ msgstr "Actualisation automatique"
 msgid "Auto-copy selection"
 msgstr "Sélection de copie automatique"
 
+msgid "Auto-detect"
+msgstr ""
+
 msgid "Auto-rename"
 msgstr "Renommer automatiquement"
 
@@ -2985,6 +2988,9 @@ msgstr "Histoire ensuite"
 msgid "History prev"
 msgstr "Historique précédent"
 
+msgid "Home (~)"
+msgstr ""
+
 msgid "Horizontal File Panels"
 msgstr "Panneaux de fichiers horizontaux"
 
@@ -3169,6 +3175,9 @@ msgstr ""
 msgid "Keep terminal open"
 msgstr "Gardez le terminal ouvert"
 
+msgid "Key"
+msgstr ""
+
 msgid "Keyboard Settings"
 msgstr "Paramètres du clavier"
 
@@ -3265,6 +3274,12 @@ msgstr "Mode d'affichage de liste"
 
 msgid "List view"
 msgstr "Vue en liste"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -4708,6 +4723,9 @@ msgstr "Marge de droite"
 
 msgid "Right missing"
 msgstr "Droit manquant"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -6451,6 +6469,9 @@ msgstr "L'installation du plugin VFS n'est pas encore implémentée."
 msgid "Validation"
 msgstr "Validation"
 
+msgid "Value"
+msgstr ""
+
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Vérification terminée : %d réussi, %d échec."
 
@@ -6546,6 +6567,9 @@ msgstr "Visitez la page d'accueil"
 
 msgid "Visit homepage"
 msgstr "Visitez la page d'accueil"
+
+msgid "Vol"
+msgstr ""
 
 msgid "WCX Plugin Configuration"
 msgstr "Configuration du plugin WCX"

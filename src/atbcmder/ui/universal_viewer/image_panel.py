@@ -65,12 +65,24 @@ class ImagePanel(BaseViewerPanel):
             return
 
         self._is_loaded = True
-        w, h = self._pixmap.width(), self._pixmap.height()
-        file_size = os.path.getsize(filepath) if os.path.exists(filepath) else 0
-        size_mb = file_size / (1024 * 1024)
-
-        self.info_lbl.setText(f"{w} × {h} px | {size_mb:.2f} MB ({file_size:,} bytes)")
+        self._update_info_label()
         self._update_image_display()
+
+    def _update_info_label(self) -> None:
+        if not self._is_loaded or not self._pixmap or self._pixmap.isNull():
+            return
+        w, h = self._pixmap.width(), self._pixmap.height()
+        file_size = os.path.getsize(self.filepath) if self.filepath and os.path.exists(self.filepath) else 0
+        size_mb = file_size / (1024 * 1024)
+        self.info_lbl.setText(f"{w} × {h} px | {size_mb:.2f} MB ({file_size:,} bytes)")
+
+    def retranslate_ui(self) -> None:
+        if not self._is_loaded and not self.filepath:
+            return
+        if not self._is_loaded:
+            self.img_label.setText(tr("Could not load image file."))
+        else:
+            self._update_info_label()
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)

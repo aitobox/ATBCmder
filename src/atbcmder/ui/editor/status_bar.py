@@ -142,8 +142,12 @@ class EditorStatusBar(QWidget):
         for enc in STANDARD_ENCODINGS:
             if enc == "Auto-detect":
                 self._reload_menu.addSeparator()
+                action_text = tr("Auto-detect")
+            else:
+                action_text = enc
 
-            action = QAction(enc, self._reload_menu)
+            action = QAction(action_text, self._reload_menu)
+            action.setData(enc)
             action.setCheckable(True)
             if enc == self._current_encoding:
                 action.setChecked(True)
@@ -282,9 +286,9 @@ class EditorStatusBar(QWidget):
         self._total_lines = max(0, total_lines)
 
         if self._total_lines > 0:
-            self.pos_label.setText(f"Ln {self._current_line}/{self._total_lines}, Col {self._current_col}")
+            self.pos_label.setText(tr("Ln %d/%d, Col %d") % (self._current_line, self._total_lines, self._current_col))
         else:
-            self.pos_label.setText(f"Ln {self._current_line}, Col {self._current_col}")
+            self.pos_label.setText(tr("Ln %d, Col %d") % (self._current_line, self._current_col))
 
     def update_selection(self, char_count: int, byte_count: int = 0) -> None:
         """Update selection statistics (character count and byte size)."""
@@ -320,7 +324,8 @@ class EditorStatusBar(QWidget):
 
         # Sync reload menu
         for action in self._reload_action_group.actions():
-            if action.text().lower() == clean_name.lower():
+            data_enc = action.data() or action.text()
+            if str(data_enc).lower() == clean_name.lower():
                 action.setChecked(True)
                 break
         else:
@@ -370,6 +375,11 @@ class EditorStatusBar(QWidget):
 
         self._reload_menu.setTitle(tr("Reopen with Encoding"))
         self._save_menu.setTitle(tr("Save with Encoding"))
+
+        for action in self._reload_action_group.actions():
+            enc_key = action.data() or action.text()
+            if enc_key == "Auto-detect":
+                action.setText(tr("Auto-detect"))
 
         for action, code, label in self._eol_actions:
             if code == "LF":

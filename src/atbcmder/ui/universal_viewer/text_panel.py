@@ -415,15 +415,7 @@ class TextPanel(BaseViewerPanel):
         self.next_btn.setText(self.tr("Next 1MB ⏩"))
         self._update_nav_state()
 
-        self.search_bar.search_input.setPlaceholderText(tr("Search..."))
-        self.search_bar.prev_button.setText(tr("◀ Prev"))
-        self.search_bar.prev_button.setToolTip(tr("Previous match (Shift+F3)"))
-        self.search_bar.next_button.setText(tr("Next ▶"))
-        self.search_bar.next_button.setToolTip(tr("Next match (F3)"))
-        self.search_bar.case_checkbox.setText(tr("Match Case"))
-        self.search_bar.whole_word_checkbox.setText(tr("Whole Word"))
-        self.search_bar.regex_checkbox.setText(tr("Regex"))
-
+        self.search_bar.retranslate_ui()
         self.status_bar.retranslate_ui()
 
     def resizeEvent(self, event: Any) -> None:

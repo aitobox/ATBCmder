@@ -594,6 +594,9 @@ msgstr "Автоматическое обновление"
 msgid "Auto-copy selection"
 msgstr "Выбор автокопирования"
 
+msgid "Auto-detect"
+msgstr ""
+
 msgid "Auto-rename"
 msgstr "Автоматическое переименование"
 
@@ -2968,6 +2971,9 @@ msgstr "История следующая"
 msgid "History prev"
 msgstr "История предыдущая"
 
+msgid "Home (~)"
+msgstr ""
+
 msgid "Horizontal File Panels"
 msgstr "Горизонтальные файловые панели"
 
@@ -3150,6 +3156,9 @@ msgstr "Продолжайте сохранять изменения настр�
 msgid "Keep terminal open"
 msgstr "Держите терминал открытым"
 
+msgid "Key"
+msgstr ""
+
 msgid "Keyboard Settings"
 msgstr "Настройки клавиатуры"
 
@@ -3246,6 +3255,12 @@ msgstr "Режим просмотра списка"
 
 msgid "List view"
 msgstr "Просмотр списка"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -4683,6 +4698,9 @@ msgstr "Правая граница:"
 
 msgid "Right missing"
 msgstr "Право отсутствует"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -6408,6 +6426,9 @@ msgstr "Установка плагинов VFS еще не реализован
 msgid "Validation"
 msgstr "Валидация"
 
+msgid "Value"
+msgstr ""
+
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Проверка завершена: %d пройдена, %d не удалась."
 
@@ -6503,6 +6524,9 @@ msgstr "Посетите домашнюю страницу"
 
 msgid "Visit homepage"
 msgstr "Посетить домашнюю страницу"
+
+msgid "Vol"
+msgstr ""
 
 msgid "WCX Plugin Configuration"
 msgstr "Конфигурация плагина WCX"

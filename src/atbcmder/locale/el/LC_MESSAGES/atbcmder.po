@@ -758,6 +758,9 @@ msgstr "Αυτόματη ανανέωση"
 msgid "Auto-copy selection"
 msgstr "Επιλογή αυτόματης αντιγραφής"
 
+msgid "Auto-detect"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
@@ -4116,6 +4119,9 @@ msgstr "Επόμενη ιστορία"
 msgid "History prev"
 msgstr "Ιστορία προηγ"
 
+msgid "Home (~)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Οριζόντιοι πίνακες αρχείων"
@@ -4370,6 +4376,9 @@ msgstr ""
 msgid "Keep terminal open"
 msgstr "Διατηρήστε το τερματικό ανοιχτό"
 
+msgid "Key"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
 msgstr "Ρυθμίσεις πληκτρολογίου"
@@ -4503,6 +4512,12 @@ msgstr "Λειτουργία προβολής λίστας"
 #: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Προβολή λίστας"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -6564,6 +6579,9 @@ msgstr "Δεξί περιθώριο:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Λείπει το σωστό"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -9008,6 +9026,9 @@ msgstr "Η εγκατάσταση πρόσθετου VFS δεν έχει υλο�
 msgid "Validation"
 msgstr "Επικύρωση"
 
+msgid "Value"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Η επαλήθευση ολοκληρώθηκε: %d πέρασε, %d απέτυχε."
@@ -9149,6 +9170,9 @@ msgstr "Επισκεφτείτε την αρχική σελίδα"
 #: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Επισκεφτείτε την αρχική σελίδα"
+
+msgid "Vol"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"

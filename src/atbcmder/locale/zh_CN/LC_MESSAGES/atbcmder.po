@@ -11,16 +11,16 @@ msgid " ms"
 msgstr " 毫秒"
 
 msgid "%.1f KB (%s bytes)"
-msgstr ""
+msgstr "%.1f KB (%s 字节)"
 
 msgid "%.2f GB (%s bytes)"
-msgstr ""
+msgstr "%.2f GB (%s 字节)"
 
 msgid "%.2f MB (%s bytes)"
-msgstr ""
+msgstr "%.2f MB (%s 字节)"
 
 msgid "%d B"
-msgstr ""
+msgstr "%d 字节"
 
 msgid "%d differences"
 msgstr "%d 处不同"
@@ -36,7 +36,7 @@ msgid "%d items in %s"
 msgstr "%d 个项目在 %s 中"
 
 msgid "%d matches"
-msgstr ""
+msgstr "%d 处匹配"
 
 msgid "%d of %d files completed (%s of %s)"
 msgstr "已完成 %d / %d 个文件 (%s / %s)"
@@ -70,10 +70,10 @@ msgid "&About"
 msgstr "关于(&A)"
 
 msgid "&About Editor"
-msgstr ""
+msgstr "关于编辑器(&A)"
 
 msgid "&Close"
-msgstr ""
+msgstr "关闭(&C)"
 
 msgid "&Close Tab"
 msgstr "关闭标签(&C)"
@@ -82,13 +82,13 @@ msgid "&Contents"
 msgstr "内容(&C)"
 
 msgid "&Copy"
-msgstr ""
+msgstr "复制(&C)"
 
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "复制所有标签到对侧面板 (&C)"
 
 msgid "&Edit"
-msgstr ""
+msgstr "编辑(&E)"
 
 msgid "&Export Configuration..."
 msgstr "导出配置(&E)..."
@@ -97,16 +97,16 @@ msgid "&Extract Files..."
 msgstr "解压缩文件(&E)..."
 
 msgid "&File"
-msgstr ""
+msgstr "文件(&F)"
 
 msgid "&Find..."
-msgstr ""
+msgstr "查找(&F)..."
 
 msgid "&Flat view"
 msgstr "平面视图(&F)"
 
 msgid "&Go to Line..."
-msgstr ""
+msgstr "跳转到行(&G)..."
 
 msgid "&Help"
 msgstr "帮助(&H)"
@@ -121,7 +121,7 @@ msgid "&Keyboard"
 msgstr "热键列表(&K)"
 
 msgid "&Line Numbers"
-msgstr ""
+msgstr "行号(&L)"
 
 msgid "&Load Tabs from File"
 msgstr "从文件加载标签(&L)"
@@ -139,7 +139,7 @@ msgid "&Pack Files..."
 msgstr "压缩文件(&P)..."
 
 msgid "&Paste"
-msgstr ""
+msgstr "粘贴(&P)"
 
 msgid "&Quick Connect..."
 msgstr "快速连接 (&Q)..."
@@ -149,25 +149,25 @@ msgid "&Quick View Panel"
 msgstr "快速查看面板(&Q)"
 
 msgid "&Redo"
-msgstr ""
+msgstr "重做(&R)"
 
 msgid "&Refresh"
 msgstr "刷新(&R)"
 
 msgid "&Reload / Revert"
-msgstr ""
+msgstr "重新加载 / 恢复(&R)"
 
 msgid "&Rename Tab"
 msgstr "重命名标签(&R)"
 
 msgid "&Replace..."
-msgstr ""
+msgstr "替换(&R)..."
 
 msgid "&Reset Zoom"
-msgstr ""
+msgstr "重置缩放(&R)"
 
 msgid "&Save"
-msgstr ""
+msgstr "保存(&S)"
 
 msgid "&Save Tabs to File"
 msgstr "保存标签到文件(&S)"
@@ -176,7 +176,7 @@ msgid "&Saved Connections"
 msgstr "已保存的连接 (&S)"
 
 msgid "&Search"
-msgstr ""
+msgstr "搜索(&S)"
 
 msgid "&Search..."
 msgstr "搜索(&S)"
@@ -191,19 +191,19 @@ msgid "&Thumbnails view"
 msgstr "缩略图视图 (&T)"
 
 msgid "&Undo"
-msgstr ""
+msgstr "撤销(&U)"
 
 msgid "&Verify Checksum..."
 msgstr "验证校验码(&V)..."
 
 msgid "&View"
-msgstr ""
+msgstr "视图(&V)"
 
 msgid "&Visit ATBCmder Website"
 msgstr "访问 ATBCmder 网站(&V)"
 
 msgid "&Word Wrap"
-msgstr ""
+msgstr "自动换行(&W)"
 
 msgid "(No history yet)"
 msgstr "(暂无历史记录)"
@@ -212,7 +212,7 @@ msgid "(No saved connections)"
 msgstr "(无已保存连接)"
 
 msgid "(No subfolders)"
-msgstr ""
+msgstr "(无子文件夹)"
 
 msgid "(unknown)"
 msgstr "(未知)"
@@ -281,10 +281,10 @@ msgid "A dual-pane file manager for macOS."
 msgstr "适用于 macOS 的双窗格文件管理器。"
 
 msgid "A4"
-msgstr ""
+msgstr "A4"
 
 msgid "A4 Landscape"
-msgstr ""
+msgstr "A4 横向"
 
 msgid "AI"
 msgstr "AI"
@@ -334,7 +334,7 @@ msgstr "ATBCmder"
 msgid ""
 "ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
 "syntax engine."
-msgstr ""
+msgstr "ATBCmder 文本与代码编辑器 (F4)\n基于 PySide6 和 Pygments 语法高亮引擎构建。"
 
 msgid ""
 "ATBCmder requires your permission to access the following locati"
@@ -349,7 +349,7 @@ msgid "About ATBCmder"
 msgstr "关于 ATBCmder"
 
 msgid "About Editor"
-msgstr ""
+msgstr "关于编辑器"
 
 msgid "Absolute"
 msgstr "绝对"
@@ -560,13 +560,16 @@ msgid "Audio Playing"
 msgstr "正在播放音频"
 
 msgid "Author:"
-msgstr ""
+msgstr "作者:"
 
 msgid "Auto Refresh"
 msgstr "自动刷新"
 
 msgid "Auto-copy selection"
 msgstr "自动复制选择"
+
+msgid "Auto-detect"
+msgstr "自动检测"
 
 msgid "Auto-rename"
 msgstr "自动重命名"
@@ -668,10 +671,10 @@ msgid "C&onfiguration"
 msgstr "配置(&O)"
 
 msgid "CR (Classic Mac)"
-msgstr ""
+msgstr "CR (经典 Mac)"
 
 msgid "CRLF (Windows)"
-msgstr ""
+msgstr "CRLF (Windows)"
 
 msgid "Calculate"
 msgstr "计算"
@@ -781,7 +784,7 @@ msgid "Case sensitive content search"
 msgstr "区分大小写的内容搜索"
 
 msgid "Case sensitive search"
-msgstr ""
+msgstr "区分大小写搜索"
 
 msgid "Case sensitive sorting"
 msgstr "区分大小写排序"
@@ -823,7 +826,7 @@ msgid "Changes apply immediately. Switch back anytime here."
 msgstr "更改立即生效。随时可以在此处切换回去。"
 
 msgid "Character encoding (Click to reopen or save with encoding)"
-msgstr ""
+msgstr "字符编码 (点击重新打开或以此编码保存)"
 
 #: src/atbcmder/ui/main_window.py:1815
 msgid "Check for &Updates"
@@ -915,7 +918,7 @@ msgid "Close &All Tabs"
 msgstr "关闭所有标签(&A)"
 
 msgid "Close (Esc)"
-msgstr ""
+msgstr "关闭 (Esc)"
 
 msgid "Close All Tabs"
 msgstr "关闭所有标签页"
@@ -930,7 +933,7 @@ msgid "Close Other Tabs"
 msgstr "关闭其他标签页"
 
 msgid "Close Search Bar (Esc)"
-msgstr ""
+msgstr "关闭搜索栏 (Esc)"
 
 msgid "Close Tab"
 msgstr "关闭标签页"
@@ -948,7 +951,7 @@ msgid "Close other tabs"
 msgstr "关闭 其他 标签页"
 
 msgid "Close search bar (Esc)"
-msgstr ""
+msgstr "关闭搜索栏 (Esc)"
 
 msgid "Close tab"
 msgstr "关闭标签页"
@@ -963,7 +966,7 @@ msgid "CmdLineInPath"
 msgstr "命令 行 在 路径"
 
 msgid "Color Theme"
-msgstr ""
+msgstr "颜色主题"
 
 msgid "Colors configuration"
 msgstr "颜色 配置"
@@ -1506,7 +1509,7 @@ msgid "Could not connect to network share."
 msgstr "无法连接到网络共享。"
 
 msgid "Could not create file: %s"
-msgstr ""
+msgstr "无法创建文件: %s"
 
 msgid "Could not create link for %s:\n%s"
 msgstr "无法为 %s 创建链接:\n%s"
@@ -1524,13 +1527,13 @@ msgid "Could not load image file."
 msgstr "无法加载图像文件。"
 
 msgid "Could not read file:\n%s"
-msgstr ""
+msgstr "无法读取文件:\n%s"
 
 msgid "Could not read properties:\n%s"
 msgstr "无法读取属性:\n%s"
 
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr ""
+msgstr "无法保存文件 '%(path)s':\n%(error)s"
 
 msgid "Count"
 msgstr "计数"
@@ -1590,13 +1593,13 @@ msgid "Created"
 msgstr "已创建"
 
 msgid "Created:"
-msgstr ""
+msgstr "创建时间:"
 
 msgid "Creator:"
-msgstr ""
+msgstr "创建程序:"
 
 msgid "Cu&t"
-msgstr ""
+msgstr "剪切(&T)"
 
 msgid "Current directory"
 msgstr "当前目录"
@@ -1608,7 +1611,7 @@ msgid "Current version:"
 msgstr "当前版本:"
 
 msgid "Cursor line and column position"
-msgstr ""
+msgstr "光标所在行与列位置"
 
 msgid "Custom Size..."
 msgstr "自定义大小..."
@@ -1680,7 +1683,7 @@ msgid "Default Font Size:"
 msgstr "默认字体大小:"
 
 msgid "Default Theme"
-msgstr ""
+msgstr "默认主题"
 
 msgid "Default compression level:"
 msgstr "默认压缩级别:"
@@ -1846,7 +1849,7 @@ msgid "Disable auto-refresh"
 msgstr "禁用自动刷新"
 
 msgid "Discard unsaved changes and reload file from disk?"
-msgstr ""
+msgstr "放弃未保存的更改并从磁盘重新加载文件？"
 
 msgid "Disconnect"
 msgstr "断开连接"
@@ -1909,10 +1912,10 @@ msgid "Do you really want to delete log file (%s)?"
 msgstr "您真的要删除日志文件 (%s) 吗？"
 
 msgid "Document Properties"
-msgstr ""
+msgstr "文档属性"
 
 msgid "Document Properties (Ctrl+I)"
-msgstr ""
+msgstr "文档属性 (Ctrl+I)"
 
 msgid "Documents"
 msgstr "文档"
@@ -1980,13 +1983,13 @@ msgid "ETA: N/A"
 msgstr "预计剩余时间: N/A"
 
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
-msgstr ""
+msgstr "未安装电子书支持模块。\n请运行安装：pip install ebooklib"
 
 msgid "Edit"
 msgstr "编辑"
 
 msgid "Edit - %s%s"
-msgstr ""
+msgstr "编辑 - %s%s"
 
 msgid "Edit Comment"
 msgstr "编辑注释"
@@ -2097,7 +2100,7 @@ msgid "Enabled"
 msgstr "已启用"
 
 msgid "Encoding Error"
-msgstr ""
+msgstr "编码错误"
 
 msgid "Encrypt archive header"
 msgstr "加密压缩包头部"
@@ -2115,7 +2118,7 @@ msgid "Enter folder name:"
 msgstr "输入文件夹名:"
 
 msgid "Enter line number (1-%d):"
-msgstr ""
+msgstr "输入行号 (1-%d):"
 
 msgid "Enter name for tab set:"
 msgstr "输入标签组的名称："
@@ -2127,7 +2130,7 @@ msgid "Enter new tab name:"
 msgstr "输入新标签页名称:"
 
 msgid "Enter password..."
-msgstr ""
+msgstr "输入密码..."
 
 msgid "Enter shell command here..."
 msgstr "在此处输入 shell 命令..."
@@ -2275,7 +2278,7 @@ msgid "Extract Files"
 msgstr "解压文件"
 
 msgid "Extract Files for Drag & Drop"
-msgstr ""
+msgstr "解压文件以供拖放"
 
 msgid "Extract Files from Archive"
 msgstr "从压缩包解压文件"
@@ -2387,7 +2390,7 @@ msgstr "文件"
 msgid ""
 "File '%s' has unsaved changes.\nDo you want to save them before "
 "closing?"
-msgstr ""
+msgstr "文件 '%s' 有未保存的更改。\n是否在关闭前保存？"
 
 msgid "File '%s' not found in opposite panel."
 msgstr "在对侧面板中未找到文件 '%s'。"
@@ -2411,7 +2414,7 @@ msgid "File Name Template:"
 msgstr "文件名模板:"
 
 msgid "File Name:"
-msgstr ""
+msgstr "文件名:"
 
 msgid "File Operations Configuration"
 msgstr "文件操作配置"
@@ -2432,7 +2435,7 @@ msgid "File Save"
 msgstr "文件Save"
 
 msgid "File Size:"
-msgstr ""
+msgstr "文件大小:"
 
 msgid "File Views"
 msgstr "文件视图"
@@ -2447,10 +2450,10 @@ msgid "File associations"
 msgstr "文件 associations"
 
 msgid "File character encoding (Click to change)"
-msgstr ""
+msgstr "文件字符编码 (点击更改)"
 
 msgid "File has unsaved changes"
-msgstr ""
+msgstr "文件有未保存的更改"
 
 msgid "File names pattern:"
 msgstr "文件名模式:"
@@ -2462,10 +2465,10 @@ msgid "File operations settings"
 msgstr "文件 操作 设置"
 
 msgid "File size"
-msgstr ""
+msgstr "文件大小"
 
 msgid "File size and viewing progress"
-msgstr ""
+msgstr "文件大小与查看进度"
 
 msgid "File size:"
 msgstr "文件大小:"
@@ -2552,10 +2555,10 @@ msgid "Find & Replace"
 msgstr "查找和替换"
 
 msgid "Find &Next"
-msgstr ""
+msgstr "查找下一个(&N)"
 
 msgid "Find &Previous"
-msgstr ""
+msgstr "查找上一个(&P)"
 
 msgid "Find Duplicate Files"
 msgstr "查找重复文件"
@@ -2582,7 +2585,7 @@ msgid "Find word at cursor"
 msgstr "查找光标处的单词"
 
 msgid "Find..."
-msgstr ""
+msgstr "查找..."
 
 msgid "Find:"
 msgstr "查找:"
@@ -2706,10 +2709,10 @@ msgid "Fullscreen"
 msgstr "全屏"
 
 msgid "Fullscreen (F / Alt+Enter)"
-msgstr ""
+msgstr "全屏 (F / Alt+Enter)"
 
 msgid "Fullscreen (F11)"
-msgstr ""
+msgstr "全屏 (F11)"
 
 msgid "Fully expand hotlist tree on open"
 msgstr "打开时完全展开热列表树"
@@ -2745,10 +2748,10 @@ msgid "Go to Last Item"
 msgstr "转到最后一项"
 
 msgid "Go to Line"
-msgstr ""
+msgstr "跳转到行"
 
 msgid "Go to Line (Ctrl+G)"
-msgstr ""
+msgstr "跳转到行 (Ctrl+G)"
 
 msgid "Go to Next Drive"
 msgstr "转到下一个驱动器"
@@ -2886,10 +2889,13 @@ msgid "Help — ATBCmder"
 msgstr "帮助 — ATBCmder"
 
 msgid "Hex (2)"
-msgstr ""
+msgstr "十六进制 (2)"
 
 msgid "Hex View"
 msgstr "十六进制视图"
+
+msgid "Hide Main Window"
+msgstr "隐藏主界面"
 
 msgid "Hide filter panel when not focused"
 msgstr "未获得焦点时隐藏过滤面板"
@@ -2902,6 +2908,9 @@ msgstr "历史 下一个"
 
 msgid "History prev"
 msgstr "历史 上一个"
+
+msgid "Home (~)"
+msgstr "用户目录 (~)"
 
 msgid "Horizontal File Panels"
 msgstr "Horizontal文件面板"
@@ -2978,20 +2987,20 @@ msgid "Include date in log filename"
 msgstr "日志文件名中包含日期"
 
 msgid "Incorrect password. Please try again."
-msgstr ""
+msgstr "密码错误，请重试。"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:361
 msgid "Increase font size"
 msgstr "放大字体"
 
 msgid "Indent Selection"
-msgstr ""
+msgstr "增加缩进"
 
 msgid "Index"
 msgstr "索引"
 
 msgid "Info"
-msgstr ""
+msgstr "信息"
 
 msgid "Initializing..."
 msgstr "正在初始化..."
@@ -3071,16 +3080,19 @@ msgid "Items"
 msgstr "项目"
 
 msgid "Jump Back"
-msgstr ""
+msgstr "向后跳转"
 
 msgid "Jump Forward"
-msgstr ""
+msgstr "向前跳转"
 
 msgid "Keep saving setting modifications for next session"
 msgstr "保留保存设置修改以供下次会话使用"
 
 msgid "Keep terminal open"
 msgstr "保持终端打开"
+
+msgid "Key"
+msgstr "键"
 
 msgid "Keyboard Settings"
 msgstr "键盘设置"
@@ -3095,10 +3107,10 @@ msgid "Keyboard shortcuts help"
 msgstr "键盘 shortcuts 帮助"
 
 msgid "Keywords:"
-msgstr ""
+msgstr "关键字:"
 
 msgid "LF (Unix / macOS)"
-msgstr ""
+msgstr "LF (Unix / macOS)"
 
 msgid "Label:"
 msgstr "标签:"
@@ -3152,32 +3164,38 @@ msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "左侧：%d 行  |  右侧：%d 行  |  %d 处不同"
 
 msgid "Letter"
-msgstr ""
+msgstr "信纸 (Letter)"
 
 msgid "Letter Landscape"
-msgstr ""
+msgstr "信纸横向 (Letter)"
 
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Light"
 msgstr "光"
 
 msgid "Line Numbers (Alt+L)"
-msgstr ""
+msgstr "行号 (Alt+L)"
 
 msgid "Line ending format (Click to change)"
-msgstr ""
+msgstr "换行符格式 (点击更改)"
 
 msgid "Line ending format (LF / CRLF / CR)"
-msgstr ""
+msgstr "换行符格式 (LF / CRLF / CR)"
 
 msgid "Line number (1-%d):"
-msgstr ""
+msgstr "行号 (1-%d):"
 
 msgid "List View Mode"
 msgstr "列表视图模式"
 
 msgid "List view"
 msgstr "列表 视图"
+
+msgid "Ln %d, Col %d"
+msgstr "第 %d 行, 第 %d 列"
+
+msgid "Ln %d/%d, Col %d"
+msgstr "第 %d/%d 行, 第 %d 列"
 
 msgid "Load External Subtitle..."
 msgstr "载入外部字幕文件..."
@@ -3226,7 +3244,7 @@ msgid "Loading directory contents..."
 msgstr "正在加载目录内容..."
 
 msgid "Location:"
-msgstr ""
+msgstr "位置:"
 
 msgid "Log"
 msgstr "日志"
@@ -3292,7 +3310,7 @@ msgid "Loop: Off"
 msgstr "循环关闭"
 
 msgid "Loop: Off (L)"
-msgstr ""
+msgstr "循环: 关闭 (L)"
 
 msgid "Loop: Playlist"
 msgstr "列表循环"
@@ -3384,7 +3402,7 @@ msgid "Match Beginning"
 msgstr "匹配开始"
 
 msgid "Match Case"
-msgstr ""
+msgstr "区分大小写"
 
 msgid "Match Ending"
 msgstr "匹配结束"
@@ -3402,7 +3420,7 @@ msgid "Match in Selection"
 msgstr "在选区中匹配"
 
 msgid "Match whole words only"
-msgstr ""
+msgstr "仅匹配全字"
 
 msgid "MatchInSelection"
 msgstr "匹配 在 选择"
@@ -3493,7 +3511,7 @@ msgid "Modified within last:"
 msgstr "在最近...内修改:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "修改时间:"
 
 msgid "Mouse Options"
 msgstr "鼠标选项"
@@ -3572,7 +3590,7 @@ msgid "Mute / Unmute (M)"
 msgstr "静音 / 取消静音 (M)"
 
 msgid "Muted"
-msgstr ""
+msgstr "静音"
 
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr "我的服务器 (可选 — 为空则自动生成)"
@@ -3686,7 +3704,7 @@ msgid "Next Difference"
 msgstr "下一个Difference"
 
 msgid "Next File (N)"
-msgstr ""
+msgstr "下一个文件 (N)"
 
 msgid "Next Page"
 msgstr "下一页"
@@ -3705,7 +3723,7 @@ msgid "Next in History"
 msgstr "历史下一项"
 
 msgid "Next match (F3)"
-msgstr ""
+msgstr "下一个匹配项 (F3)"
 
 msgid "Next tab"
 msgstr "下一个标签页"
@@ -3717,10 +3735,10 @@ msgid "Next →"
 msgstr "下一个 →"
 
 msgid "Next ▶"
-msgstr ""
+msgstr "下一个 ▶"
 
 msgid "Next ▶ (N)"
-msgstr ""
+msgstr "下一个 ▶ (N)"
 
 msgid "NextField"
 msgstr "下一个 字段"
@@ -3732,7 +3750,7 @@ msgid "NextView"
 msgstr "下一个 视图"
 
 msgid "Night Theme"
-msgstr ""
+msgstr "夜间主题"
 
 msgid "No Semantic Command history"
 msgstr "无语义命令历史记录"
@@ -3773,7 +3791,7 @@ msgid "No filter is active"
 msgstr "没有处于活动状态的过滤"
 
 msgid "No matches"
-msgstr ""
+msgstr "未找到匹配项"
 
 msgid "No matching split parts found."
 msgstr "未找到匹配的拆分部分。"
@@ -3799,7 +3817,7 @@ msgid "NoFilter"
 msgstr "不 过滤"
 
 msgid "None"
-msgstr ""
+msgstr "无"
 
 msgid "Normal (Deflated)"
 msgstr "正常 (Deflated)"
@@ -3824,7 +3842,7 @@ msgid "Octal Mode:"
 msgstr "八进制模式:"
 
 msgid "Off"
-msgstr ""
+msgstr "关闭"
 
 msgid "Offset: 0"
 msgstr "偏移量: 0"
@@ -4077,22 +4095,22 @@ msgid "Packing files..."
 msgstr "正在打包文件..."
 
 msgid "Page Count:"
-msgstr ""
+msgstr "页数:"
 
 msgid "Page Number"
-msgstr ""
+msgstr "页码"
 
 msgid "Page Size (Page 1):"
-msgstr ""
+msgstr "页面尺寸 (第 1 页):"
 
 msgid "Parameters:"
 msgstr "参数："
 
 msgid "Password Protected"
-msgstr ""
+msgstr "受密码保护"
 
 msgid "Password Required"
-msgstr ""
+msgstr "需要密码"
 
 msgid "Password:"
 msgstr "密码："
@@ -4149,7 +4167,7 @@ msgid "Play"
 msgstr "播放"
 
 msgid "Play / Pause"
-msgstr ""
+msgstr "播放 / 暂停"
 
 msgid "Play / Pause (Space)"
 msgstr "播放 / 暂停 (空格键)"
@@ -4212,7 +4230,7 @@ msgid "Previous Difference"
 msgstr "上一个Difference"
 
 msgid "Previous File (P)"
-msgstr ""
+msgstr "上一个文件 (P)"
 
 msgid "Previous Page"
 msgstr "上一页"
@@ -4231,7 +4249,7 @@ msgid "Previous in History"
 msgstr "历史上一项"
 
 msgid "Previous match (Shift+F3)"
-msgstr ""
+msgstr "上一个匹配项 (Shift+F3)"
 
 msgid "Previous tab"
 msgstr "上一个标签页"
@@ -4258,7 +4276,7 @@ msgid "Processing: %s"
 msgstr "正在处理: %s"
 
 msgid "Producer:"
-msgstr ""
+msgstr "生成程序:"
 
 msgid "Program path:"
 msgstr "程序路径:"
@@ -4402,7 +4420,7 @@ msgid "RefreshNoClear"
 msgstr "刷新 不 清除"
 
 msgid "Regex"
-msgstr ""
+msgstr "正则表达式"
 
 msgid "Relative"
 msgstr "相对"
@@ -4418,7 +4436,7 @@ msgid "Reload"
 msgstr "Reload"
 
 msgid "Reload File"
-msgstr ""
+msgstr "重新加载文件"
 
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "重新加载上次加载的收藏夹标签"
@@ -4430,7 +4448,7 @@ msgid "Remember password (stored in system keychain)"
 msgstr "记住密码 (存储在系统钥匙串中)"
 
 msgid "Remember password for this session"
-msgstr ""
+msgstr "在此会话中记住密码"
 
 msgid "Remote Path:"
 msgstr "远程路径:"
@@ -4478,25 +4496,25 @@ msgid "RenameNoDialog"
 msgstr "重命名 不 对话框"
 
 msgid "Reopen with Encoding"
-msgstr ""
+msgstr "以指定编码重新打开"
 
 msgid "Repeat password when packing"
 msgstr "打包时重复密码"
 
 msgid "Replace"
-msgstr ""
+msgstr "替换"
 
 msgid "Replace All"
-msgstr ""
+msgstr "全部替换"
 
 msgid "Replace all matches"
-msgstr ""
+msgstr "替换所有匹配项"
 
 msgid "Replace current match"
-msgstr ""
+msgstr "替换当前匹配项"
 
 msgid "Replace with..."
-msgstr ""
+msgstr "替换为..."
 
 msgid "Replace with:"
 msgstr "替换为:"
@@ -4597,6 +4615,9 @@ msgstr "右边距:"
 msgid "Right missing"
 msgstr "右侧缺失"
 
+msgid "Root (/)"
+msgstr "根目录 (/)"
+
 msgid "Root Directory Access Granted"
 msgstr "已授予根目录访问权限"
 
@@ -4604,7 +4625,7 @@ msgid "Rotate 90° (R)"
 msgstr "旋转 90° (R)"
 
 msgid "Rotate 90° Clockwise"
-msgstr ""
+msgstr "顺时针旋转 90°"
 
 msgid "Rotate: %d°"
 msgstr "旋转：%d°"
@@ -4648,7 +4669,7 @@ msgid ""
 msgstr "SMB 连接需要路径中的共享名（例如 smb://host/ShareName）"
 
 msgid "Save &As..."
-msgstr ""
+msgstr "另存为(&A)..."
 
 msgid "Save All Tabs"
 msgstr "保存所有标签页"
@@ -4657,7 +4678,7 @@ msgid "Save Archive"
 msgstr "保存压缩包"
 
 msgid "Save As"
-msgstr ""
+msgstr "另存为"
 
 msgid "Save Checksums"
 msgstr "保存校验和"
@@ -4672,7 +4693,7 @@ msgid "Save Current Selection"
 msgstr "保存当前选择"
 
 msgid "Save Error"
-msgstr ""
+msgstr "保存错误"
 
 msgid "Save Favorite Tabs"
 msgstr "收藏当前标签组"
@@ -4729,7 +4750,7 @@ msgid "Save to File"
 msgstr "保存到文件"
 
 msgid "Save with Encoding"
-msgstr ""
+msgstr "以指定编码保存"
 
 msgid "SaveCommandLine"
 msgstr "保存 命令 行"
@@ -4768,13 +4789,13 @@ msgid "Search"
 msgstr "搜索"
 
 msgid "Search (Ctrl+F)"
-msgstr ""
+msgstr "搜索 (Ctrl+F)"
 
 msgid "Search Configuration"
 msgstr "搜索配置"
 
 msgid "Search Document (Ctrl+F)"
-msgstr ""
+msgstr "搜索文档 (Ctrl+F)"
 
 msgid "Search case"
 msgstr "搜索大小写"
@@ -4822,7 +4843,7 @@ msgid "Search stopped. %d %s found."
 msgstr "搜索已停止。找到 %d 个 %s。"
 
 msgid "Search text in PDF..."
-msgstr ""
+msgstr "在 PDF 中搜索文本..."
 
 msgid "Search..."
 msgstr "搜索..."
@@ -4859,16 +4880,16 @@ msgid "Securely delete (wipe)"
 msgstr "安全 删除 (擦除)"
 
 msgid "Security:"
-msgstr ""
+msgstr "安全性:"
 
 msgid "Sel: %d chars"
-msgstr ""
+msgstr "已选: %d 字符"
 
 msgid "Sel: %d chars (%s)"
-msgstr ""
+msgstr "已选: %d 字符 (%s)"
 
 msgid "Select &All"
-msgstr ""
+msgstr "全选(&A)"
 
 msgid "Select All"
 msgstr "全选"
@@ -4992,7 +5013,7 @@ msgid "Selected %d visible items"
 msgstr "已选择 %d 个可见项目"
 
 msgid "Selected characters and byte size"
-msgstr ""
+msgstr "已选字符数与字节大小"
 
 msgid "Selected items"
 msgstr "选定的项目"
@@ -5046,7 +5067,7 @@ msgid "Separator"
 msgstr "分隔线"
 
 msgid "Sepia Theme"
-msgstr ""
+msgstr "护眼主题"
 
 msgid "Set All File Properties"
 msgstr "设置所有文件属性"
@@ -5271,8 +5292,6 @@ msgstr "显示Graphics"
 msgid "Show Horizontal Tabs"
 msgstr "显示水平标签"
 
-#: src/atbcmder/ui/main_window.py:676
-#: src/atbcmder/ui/main_window.py:1000
 msgid "Show Main Window"
 msgstr "打开主界面"
 
@@ -5424,7 +5443,7 @@ msgid "Show/Hide Toolbar"
 msgstr "显示/隐藏 工具栏"
 
 msgid "Show/Hide password"
-msgstr ""
+msgstr "显示/隐藏密码"
 
 msgid "ShowCheckBoxes"
 msgstr "显示 检查 Boxes"
@@ -5496,7 +5515,7 @@ msgid "ShowVerticalTabs"
 msgstr "显示 垂直 标签页"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "侧边栏"
 
 msgid "Single Page"
 msgstr "单页"
@@ -5718,7 +5737,7 @@ msgid "StringToFile"
 msgstr "字符串 到 文件"
 
 msgid "Subject:"
-msgstr ""
+msgstr "主题:"
 
 msgid "Subtitles"
 msgstr "字幕"
@@ -5760,7 +5779,7 @@ msgid "Switch to &Previous Tab"
 msgstr "切换到上一标签(&P)"
 
 msgid "Switch to Hex Mode (2)"
-msgstr ""
+msgstr "切换到十六进制模式 (2)"
 
 msgid "Switch to Nex&t Tab"
 msgstr "切换到下一标签(&T)"
@@ -5775,7 +5794,7 @@ msgid "Switch to Previous View Mode"
 msgstr "切换到上一个视图模式"
 
 msgid "Switch to Text Mode (1)"
-msgstr ""
+msgstr "切换到文本模式 (1)"
 
 msgid "Symbolic Link"
 msgstr "符号链接"
@@ -5832,7 +5851,7 @@ msgid "System Language"
 msgstr "系统语言"
 
 msgid "TAIL"
-msgstr ""
+msgstr "实时监听"
 
 msgid "Tab Appearance"
 msgstr "标签页外观"
@@ -5865,10 +5884,10 @@ msgid "Tag Expand"
 msgstr "标签 展开"
 
 msgid "Tail (F5)"
-msgstr ""
+msgstr "实时监听 (F5)"
 
 msgid "Tail mode active (auto-refresh)"
-msgstr ""
+msgstr "实时监听模式已激活 (自动刷新)"
 
 msgid "Target &= Source"
 msgstr "目标 = 来源(&=)"
@@ -5913,7 +5932,7 @@ msgid "Text '%s' not found."
 msgstr "未找到文本 '%s'。"
 
 msgid "Text (1)"
-msgstr ""
+msgstr "文本 (1)"
 
 msgid "Text Files"
 msgstr "文本文件"
@@ -5925,19 +5944,19 @@ msgid "Text Files (*.txt);;All Files (*)"
 msgstr "文本文件 (*.txt);;所有文件 (*)"
 
 msgid "The document '%s' is password-protected. Please enter the password:"
-msgstr ""
+msgstr "文档 '%s' 受密码保护。请输入密码:"
 
 msgid ""
 "The document contains characters that cannot be encoded in %(enc"
 "oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
 "as UTF-8) before saving."
-msgstr ""
+msgstr "文档包含无法使用 %(encoding)s 编码的字符:\n%(error)s\n\n请在保存前选择其他编码 (如 UTF-8)。"
 
 msgid ""
 "The selected %d virtual file(s) total %.1f MB.\nDragging to an e"
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
-msgstr ""
+msgstr "所选的 %d 个虚拟文件总计 %.1f MB。\n拖拽到外部应用程序需要先将其解压到临时文件夹。\n\n是否解压并继续？"
 
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
@@ -5956,10 +5975,10 @@ msgid ""
 msgstr "仍有 %d 个文件操作在进行中。\n\n您确定要中断并退出吗？"
 
 msgid "This PDF document is password-protected. Please enter the password:"
-msgstr ""
+msgstr "此 PDF 文档受密码保护。请输入密码:"
 
 msgid "Thumbnails"
-msgstr ""
+msgstr "缩略图"
 
 msgid "Thumbnails View Mode"
 msgstr "缩略图视图模式"
@@ -5971,7 +5990,7 @@ msgid "Timeouts"
 msgstr "超时"
 
 msgid "Title:"
-msgstr ""
+msgstr "标题:"
 
 msgid "To:"
 msgstr "到："
@@ -5992,7 +6011,7 @@ msgid "Toggle Full Screen"
 msgstr "切换全屏"
 
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
-msgstr ""
+msgstr "切换全屏 (F11 / Alt+Enter)"
 
 msgid "Toggle Fullscreen Console"
 msgstr "切换FullscreenConsole"
@@ -6001,7 +6020,7 @@ msgid "Toggle Hidden Files"
 msgstr "切换隐藏文件"
 
 msgid "Toggle Line Numbers (Alt+L)"
-msgstr ""
+msgstr "切换行号 (Alt+L)"
 
 msgid "Toggle Numlock"
 msgstr "切换 Numlock"
@@ -6013,19 +6032,19 @@ msgid "Toggle Show/Hide Files"
 msgstr "切换显示/隐藏文件"
 
 msgid "Toggle Sidebar (Bookmarks, Thumbnails, Search)"
-msgstr ""
+msgstr "切换侧边栏 (书签、缩略图、搜索)"
 
 msgid "Toggle Single Page / Continuous Scroll"
-msgstr ""
+msgstr "切换单页 / 连续滚动"
 
 msgid "Toggle System Files"
 msgstr "切换系统文件"
 
 msgid "Toggle Tail Mode (F5)"
-msgstr ""
+msgstr "切换实时监听模式 (F5)"
 
 msgid "Toggle Word Wrap (Alt+W)"
-msgstr ""
+msgstr "切换自动换行 (Alt+W)"
 
 msgid "Toggle between panels"
 msgstr "切换 之间 面板"
@@ -6163,7 +6182,7 @@ msgid "Two drives view"
 msgstr "两个 驱动器 视图"
 
 msgid "Two-Page Spread View"
-msgstr ""
+msgstr "双页并排视图"
 
 msgid "Type"
 msgstr "类型"
@@ -6190,7 +6209,7 @@ msgid "UndoSelection"
 msgstr "撤销 选择"
 
 msgid "Unindent Selection"
-msgstr ""
+msgstr "减少缩进"
 
 msgid "Unknown"
 msgstr "未知"
@@ -6242,10 +6261,10 @@ msgid "Unselect All with Same Name and E&xtension"
 msgstr "取消选择所有同名且同扩展名文件(&X)"
 
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
-msgstr ""
+msgstr "不支持的编码 '%(encoding)s': %(error)s"
 
 msgid "Untitled"
-msgstr ""
+msgstr "无标题"
 
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
@@ -6288,7 +6307,7 @@ msgid "Use external viewer"
 msgstr "使用外部查看器"
 
 msgid "Use regular expressions"
-msgstr ""
+msgstr "使用正则表达式"
 
 msgid "Username:"
 msgstr "用户名:"
@@ -6298,6 +6317,9 @@ msgstr "尚未实现 VFS 插件安装功能。"
 
 msgid "Validation"
 msgstr "验证"
+
+msgid "Value"
+msgstr "值"
 
 msgid "Verification complete: %d passed, %d failed."
 msgstr "验证完成: %d 通过，%d 失败。"
@@ -6330,7 +6352,7 @@ msgid "View - %s"
 msgstr "查看 - %s"
 
 msgid "View - %s (%d/%d)"
-msgstr ""
+msgstr "查看 - %s (%d/%d)"
 
 msgid "View All Images"
 msgstr "查看所有图像"
@@ -6394,6 +6416,9 @@ msgstr "访问主页"
 
 msgid "Visit homepage"
 msgstr "访问 主页"
+
+msgid "Vol"
+msgstr "卷"
 
 msgid "WCX Plugin Configuration"
 msgstr "WCX 插件配置"
@@ -6474,7 +6499,7 @@ msgid "Where to add new entries:"
 msgstr "在何处添加新条目:"
 
 msgid "Whole Word"
-msgstr ""
+msgstr "全字匹配"
 
 msgid "Window position saved"
 msgstr "窗口位置已保存"
@@ -6489,7 +6514,7 @@ msgid "Would you like to overwrite it?"
 msgstr "您想要覆盖它吗？"
 
 msgid "Wrap (Alt+W)"
-msgstr ""
+msgstr "换行 (Alt+W)"
 
 msgid "Wrap Text"
 msgstr "Wrap文本"
@@ -6517,10 +6542,10 @@ msgid "ZIP Archives (*.zip);;All Files (*)"
 msgstr "ZIP 压缩包 (*.zip);;所有文件 (*)"
 
 msgid "Zoom &In"
-msgstr ""
+msgstr "放大(&I)"
 
 msgid "Zoom &Out"
-msgstr ""
+msgstr "缩小(&O)"
 
 msgid "Zoom In"
 msgstr "放大"
@@ -6529,10 +6554,10 @@ msgid "Zoom Out"
 msgstr "缩小"
 
 msgid "Zoom Preset (Ctrl + Wheel)"
-msgstr ""
+msgstr "预设缩放 (Ctrl + 滚轮)"
 
 msgid "Zoom Slider"
-msgstr ""
+msgstr "缩放滑块"
 
 msgid "ZoomIn"
 msgstr "缩放 在"
@@ -6547,7 +6572,7 @@ msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=扩展名, [C]=计数器"
 
 msgid "[Error reading file: %s]"
-msgstr ""
+msgstr "[读取文件出错: %s]"
 
 msgid ""
 "[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
@@ -6594,7 +6619,7 @@ msgid "lowercase"
 msgstr "小写"
 
 msgid "macOS Native (Stylish)"
-msgstr ""
+msgstr "macOS 原生 (现代风格)"
 
 msgid ""
 "macOS protects some user data separately from normal filesystem "
@@ -6638,16 +6663,16 @@ msgid "⏪ Prev 1MB"
 msgstr "⏪ 上一个 1MB"
 
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ 正在加载... (%0.1f MB)"
 
 msgid "◀ Prev"
-msgstr ""
+msgstr "◀ 上一个"
 
 msgid "◀ Prev (P)"
-msgstr ""
+msgstr "◀ 上一个 (P)"
 
 msgid "● Modified"
-msgstr ""
+msgstr "● 已修改"
 
 msgid "➕ New"
 msgstr "➕ 新建"
@@ -6662,7 +6687,7 @@ msgid "💾 Save"
 msgstr "💾 保存"
 
 msgid "🔍 Search (Ctrl+F)"
-msgstr ""
+msgstr "🔍 搜索 (Ctrl+F)"
 
 msgid "🔍 Test Connection"
 msgstr "🔍 测试连接"

@@ -752,6 +752,9 @@ msgstr "Automatické obnovenie"
 msgid "Auto-copy selection"
 msgstr "Výber automatického kopírovania"
 
+msgid "Auto-detect"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
@@ -4106,6 +4109,9 @@ msgstr "Ďalej história"
 msgid "History prev"
 msgstr "História prev"
 
+msgid "Home (~)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Horizontálne panely súborov"
@@ -4356,6 +4362,9 @@ msgstr "Uložte zmeny nastavení pre ďalšiu reláciu"
 msgid "Keep terminal open"
 msgstr "Nechajte terminál otvorený"
 
+msgid "Key"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
 msgstr "Nastavenia klávesnice"
@@ -4489,6 +4498,12 @@ msgstr "Režim zobrazenia zoznamu"
 #: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Zobrazenie zoznamu"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -6545,6 +6560,9 @@ msgstr "Pravý okraj:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Vpravo chýba"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -8984,6 +9002,9 @@ msgstr "Inštalácia pluginov VFS ešte nie je naimplementovaná."
 msgid "Validation"
 msgstr "Validácia"
 
+msgid "Value"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Overenie dokončené: %d úspešne, %d zlyhalo."
@@ -9125,6 +9146,9 @@ msgstr "Navštívte domovskú stránku"
 #: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Navštívte domovskú stránku"
+
+msgid "Vol"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"

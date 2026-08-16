@@ -753,6 +753,9 @@ msgstr "Ауто Рефресх"
 msgid "Auto-copy selection"
 msgstr "Избор аутоматског копирања"
 
+msgid "Auto-detect"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
@@ -4107,6 +4110,9 @@ msgstr "Историја следећа"
 msgid "History prev"
 msgstr "Историја прев"
 
+msgid "Home (~)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Хоризонтални панели датотека"
@@ -4357,6 +4363,9 @@ msgstr "Наставите да чувате измене подешавања �
 msgid "Keep terminal open"
 msgstr "Држите терминал отворен"
 
+msgid "Key"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
 msgstr "Подешавања тастатуре"
@@ -4490,6 +4499,12 @@ msgstr "Режим приказа листе"
 #: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Приказ листе"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -6544,6 +6559,9 @@ msgstr "Десна маргина:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Десно недостаје"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -8978,6 +8996,9 @@ msgstr "Instalacija VFS dodataka još uvek nije implementirana."
 msgid "Validation"
 msgstr "Валидација"
 
+msgid "Value"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Верификација је завршена: %д је прошло, %д није успело."
@@ -9119,6 +9140,9 @@ msgstr "Посетите почетну страницу"
 #: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Посетите почетну страницу"
+
+msgid "Vol"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"

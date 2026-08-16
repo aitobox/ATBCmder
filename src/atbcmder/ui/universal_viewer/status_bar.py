@@ -109,8 +109,12 @@ class ViewerStatusBar(QWidget):
         for enc in STANDARD_ENCODINGS:
             if enc == "Auto-detect":
                 self._encoding_menu.addSeparator()
+                action_text = tr("Auto-detect")
+            else:
+                action_text = enc
 
-            action = QAction(enc, self._encoding_menu)
+            action = QAction(action_text, self._encoding_menu)
+            action.setData(enc)
             action.setCheckable(True)
             if enc == self._current_encoding:
                 action.setChecked(True)
@@ -176,9 +180,9 @@ class ViewerStatusBar(QWidget):
         self._total_lines = max(0, total_lines)
 
         if self._total_lines > 0:
-            self.pos_label.setText(f"Ln {self._current_line}/{self._total_lines}, Col {self._current_col}")
+            self.pos_label.setText(tr("Ln %d/%d, Col %d") % (self._current_line, self._total_lines, self._current_col))
         else:
-            self.pos_label.setText(f"Ln {self._current_line}, Col {self._current_col}")
+            self.pos_label.setText(tr("Ln %d, Col %d") % (self._current_line, self._current_col))
 
     def update_selection(self, char_count: int, byte_count: int = 0) -> None:
         """Update selection statistics (character count and byte size)."""
@@ -204,7 +208,8 @@ class ViewerStatusBar(QWidget):
 
         # Sync checked action in menu
         for action in self._encoding_action_group.actions():
-            if action.text().lower() == clean_name.lower():
+            data_enc = action.data() or action.text()
+            if str(data_enc).lower() == clean_name.lower():
                 action.setChecked(True)
                 break
         else:
@@ -248,6 +253,11 @@ class ViewerStatusBar(QWidget):
         self.eol_label.setToolTip(tr("Line ending format (LF / CRLF / CR)"))
         self.encoding_btn.setToolTip(tr("File character encoding (Click to change)"))
         self.size_label.setToolTip(tr("File size and viewing progress"))
+
+        for action in self._encoding_action_group.actions():
+            enc_key = action.data() or action.text()
+            if enc_key == "Auto-detect":
+                action.setText(tr("Auto-detect"))
 
         self.update_position(self._current_line, self._current_col, self._total_lines)
         self.update_selection(self._char_count, self._byte_count)

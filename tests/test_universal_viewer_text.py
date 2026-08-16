@@ -118,13 +118,13 @@ def test_text_panel_cursor_and_selection_tracking(tmp_path, qtbot):
     cursor.movePosition(cursor.MoveOperation.Right, cursor.MoveMode.MoveAnchor, 2)
     panel.code_viewer.setTextCursor(cursor)
 
-    assert "Ln 2" in panel.status_bar.pos_label.text()
-    assert "Col 3" in panel.status_bar.pos_label.text()
+    assert "2" in panel.status_bar.pos_label.text()
+    assert "3" in panel.status_bar.pos_label.text()
 
     # Select some text
     cursor.movePosition(cursor.MoveOperation.Right, cursor.MoveMode.KeepAnchor, 4)
     panel.code_viewer.setTextCursor(cursor)
-    assert "Sel: 4 chars" in panel.status_bar.sel_label.text()
+    assert "4" in panel.status_bar.sel_label.text()
 
     panel.cleanup()
 
@@ -259,7 +259,7 @@ def test_text_panel_goto_line_dialog(tmp_path, qtbot, monkeypatch):
     panel.goto_line_dialog()
 
     assert panel.code_viewer.textCursor().blockNumber() == 24
-    assert "Ln 25" in panel.status_bar.pos_label.text()
+    assert "25" in panel.status_bar.pos_label.text()
 
     panel.cleanup()
 

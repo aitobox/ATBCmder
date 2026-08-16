@@ -752,6 +752,9 @@ msgstr "Otomatik Yenileme"
 msgid "Auto-copy selection"
 msgstr "Otomatik kopyalama seçimi"
 
+msgid "Auto-detect"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
@@ -4108,6 +4111,9 @@ msgstr "Sonraki geçmiş"
 msgid "History prev"
 msgstr "Geçmiş"
 
+msgid "Home (~)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Yatay Dosya Panelleri"
@@ -4358,6 +4364,9 @@ msgstr "Sonraki oturum için ayar değişikliklerini kaydetmeye devam edin"
 msgid "Keep terminal open"
 msgstr "Terminali açık tut"
 
+msgid "Key"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
 msgstr "Klavye Ayarları"
@@ -4491,6 +4500,12 @@ msgstr "Liste Görünümü Modu"
 #: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Liste görünümü"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -6543,6 +6558,9 @@ msgstr "Sağ kenar boşluğu:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Sağ eksik"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -8981,6 +8999,9 @@ msgstr "VFS eklentisi yükleme henüz uygulanmadı."
 msgid "Validation"
 msgstr "Doğrulama"
 
+msgid "Value"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Doğrulama tamamlandı: %d başarılı oldu, %d başarısız oldu."
@@ -9122,6 +9143,9 @@ msgstr "Ana Sayfayı Ziyaret Et"
 #: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Ana sayfayı ziyaret edin"
+
+msgid "Vol"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"

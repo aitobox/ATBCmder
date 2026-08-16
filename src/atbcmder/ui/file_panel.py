@@ -1187,13 +1187,13 @@ class FilePanel(QWidget):
 
         except ImportError:
             # Fallback when psutil is unavailable
-            self.drive_combo.addItem("Root (/) ", "/")
-            self.drive_combo.addItem("Home (~)", str(Path.home()))
+            self.drive_combo.addItem(tr("Root (/)"), "/")
+            self.drive_combo.addItem(tr("Home (~)"), str(Path.home()))
             try:
                 for vol in os.listdir("/Volumes"):
                     vol_path = os.path.join("/Volumes", vol)
                     if os.path.isdir(vol_path) and not vol.startswith("."):
-                        self.drive_combo.addItem(f"Vol: {vol}", vol_path)
+                        self.drive_combo.addItem(f"{tr('Vol')}: {vol}", vol_path)
             except OSError:
                 pass
                 

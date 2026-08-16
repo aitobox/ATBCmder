@@ -597,6 +597,9 @@ msgstr "Automatyczne odświeżanie"
 msgid "Auto-copy selection"
 msgstr "Wybór automatycznego kopiowania"
 
+msgid "Auto-detect"
+msgstr ""
+
 msgid "Auto-rename"
 msgstr "Automatyczna zmiana nazwy"
 
@@ -2973,6 +2976,9 @@ msgstr "Historia dalej"
 msgid "History prev"
 msgstr "Historia poprz"
 
+msgid "Home (~)"
+msgstr ""
+
 msgid "Horizontal File Panels"
 msgstr "Poziome panele plików"
 
@@ -3155,6 +3161,9 @@ msgstr "Zapisuj zmiany ustawień do następnej sesji"
 msgid "Keep terminal open"
 msgstr "Pozostaw terminal otwarty"
 
+msgid "Key"
+msgstr ""
+
 msgid "Keyboard Settings"
 msgstr "Ustawienia klawiatury"
 
@@ -3251,6 +3260,12 @@ msgstr "Tryb widoku listy"
 
 msgid "List view"
 msgstr "Widok listy"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -4693,6 +4708,9 @@ msgstr "Prawy margines:"
 
 msgid "Right missing"
 msgstr "Brakuje właśnie"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -6422,6 +6440,9 @@ msgstr "Instalacja wtyczek VFS nie została jeszcze zaimplementowana."
 msgid "Validation"
 msgstr "Sprawdzanie poprawności"
 
+msgid "Value"
+msgstr ""
+
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Weryfikacja zakończona: %d powiodło się, %d nie powiodło się."
 
@@ -6517,6 +6538,9 @@ msgstr "Odwiedź stronę główną"
 
 msgid "Visit homepage"
 msgstr "Odwiedź stronę domową"
+
+msgid "Vol"
+msgstr ""
 
 msgid "WCX Plugin Configuration"
 msgstr "Konfiguracja wtyczki WCX"

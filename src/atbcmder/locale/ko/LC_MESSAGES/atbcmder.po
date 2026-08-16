@@ -587,6 +587,9 @@ msgstr "자동 새로고침"
 msgid "Auto-copy selection"
 msgstr "자동 복사 선택"
 
+msgid "Auto-detect"
+msgstr ""
+
 msgid "Auto-rename"
 msgstr "자동 이름 바꾸기"
 
@@ -2949,6 +2952,9 @@ msgstr "다음 역사"
 msgid "History prev"
 msgstr "역사 이전"
 
+msgid "Home (~)"
+msgstr ""
+
 msgid "Horizontal File Panels"
 msgstr "수평 파일 패널"
 
@@ -3129,6 +3135,9 @@ msgstr "다음 세션을 위해 설정 수정 사항을 계속 저장합니다."
 msgid "Keep terminal open"
 msgstr "터미널을 열어두세요"
 
+msgid "Key"
+msgstr ""
+
 msgid "Keyboard Settings"
 msgstr "키보드 설정"
 
@@ -3225,6 +3234,12 @@ msgstr "목록 보기 모드"
 
 msgid "List view"
 msgstr "목록 보기"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -4657,6 +4672,9 @@ msgstr "오른쪽 여백:"
 
 msgid "Right missing"
 msgstr "오른쪽 누락"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -6373,6 +6391,9 @@ msgstr "VFS 플러그인 설치는 아직 구현되지 않았습니다."
 msgid "Validation"
 msgstr "검증"
 
+msgid "Value"
+msgstr ""
+
 msgid "Verification complete: %d passed, %d failed."
 msgstr "확인 완료: %d번 통과, %d번 실패했습니다."
 
@@ -6468,6 +6489,9 @@ msgstr "홈페이지 방문"
 
 msgid "Visit homepage"
 msgstr "홈페이지 방문"
+
+msgid "Vol"
+msgstr ""
 
 msgid "WCX Plugin Configuration"
 msgstr "WCX 플러그인 구성"

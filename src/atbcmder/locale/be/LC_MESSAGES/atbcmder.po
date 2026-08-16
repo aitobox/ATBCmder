@@ -755,6 +755,9 @@ msgstr "Аўтаматычнае абнаўленне"
 msgid "Auto-copy selection"
 msgstr "Выбар аўтакапіравання"
 
+msgid "Auto-detect"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
@@ -4107,6 +4110,9 @@ msgstr "Далей гісторыя"
 msgid "History prev"
 msgstr "Гісторыя папярэд"
 
+msgid "Home (~)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Гарызантальныя панэлі файлаў"
@@ -4357,6 +4363,9 @@ msgstr "Працягвайце захоўваць змены налад для �
 msgid "Keep terminal open"
 msgstr "Трымайце тэрмінал адкрытым"
 
+msgid "Key"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
 msgstr "Налады клавіятуры"
@@ -4490,6 +4499,12 @@ msgstr "Рэжым прагляду спіса"
 #: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Спіс"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -6546,6 +6561,9 @@ msgstr "Правая мяжа:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Справа адсутнічае"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -8980,6 +8998,9 @@ msgstr "Устаноўка плагінаў VFS яшчэ не рэалізава
 msgid "Validation"
 msgstr "Праверка"
 
+msgid "Value"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Праверка завершана: %d прайшло, %d не прайшло."
@@ -9121,6 +9142,9 @@ msgstr "Наведайце галоўную старонку"
 #: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Наведайце галоўную старонку"
+
+msgid "Vol"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"

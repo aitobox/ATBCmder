@@ -753,6 +753,9 @@ msgstr "Automatsko osvježavanje"
 msgid "Auto-copy selection"
 msgstr "Odabir automatskog kopiranja"
 
+msgid "Auto-detect"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
@@ -4113,6 +4116,9 @@ msgstr "Povijest dalje"
 msgid "History prev"
 msgstr "Povijest prev"
 
+msgid "Home (~)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Horizontalne ploče s datotekama"
@@ -4363,6 +4369,9 @@ msgstr "Spremajte izmjene postavki za sljedeću sesiju"
 msgid "Keep terminal open"
 msgstr "Držite terminal otvoren"
 
+msgid "Key"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
 msgstr "Postavke tipkovnice"
@@ -4496,6 +4505,12 @@ msgstr "Način prikaza popisa"
 #: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Prikaz popisa"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -6550,6 +6565,9 @@ msgstr "Desna margina:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Desno nedostaje"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -8990,6 +9008,9 @@ msgstr "Instalacija VFS dodataka još nije implementirana."
 msgid "Validation"
 msgstr "Validacija"
 
+msgid "Value"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Provjera dovršena: %d prošlo, %d nije uspjelo."
@@ -9131,6 +9152,9 @@ msgstr "Posjetite početnu stranicu"
 #: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Posjetite početnu stranicu"
+
+msgid "Vol"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"

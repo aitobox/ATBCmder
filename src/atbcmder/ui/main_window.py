@@ -697,6 +697,11 @@ class MainWindow(QMainWindow):
                 set_dock_icon_visible(is_visible)
                 
         if hasattr(self, "tray_icon") and self.tray_icon and QSystemTrayIcon.isSystemTrayAvailable():
+            if hasattr(self, "action_tray_restore") and self.action_tray_restore:
+                if is_visible:
+                    self.action_tray_restore.setText(tr("Hide Main Window"))
+                else:
+                    self.action_tray_restore.setText(tr("Show Main Window"))
             if not is_visible and self._minimize_to_tray_enabled:
                 self.tray_icon.show()
             else:

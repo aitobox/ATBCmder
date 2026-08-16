@@ -598,6 +598,9 @@ msgstr "Automatikus frissítés"
 msgid "Auto-copy selection"
 msgstr "Kijelölés automatikus másolása"
 
+msgid "Auto-detect"
+msgstr ""
+
 msgid "Auto-rename"
 msgstr "Automatikus átnevezés"
 
@@ -2974,6 +2977,9 @@ msgstr "Következő történelem"
 msgid "History prev"
 msgstr "Történelem előz"
 
+msgid "Home (~)"
+msgstr ""
+
 msgid "Horizontal File Panels"
 msgstr "Vízszintes fájlpanelek"
 
@@ -3156,6 +3162,9 @@ msgstr "A beállítások módosításainak megtartása a következő munkamenetr
 msgid "Keep terminal open"
 msgstr "Terminál nyitva tartása"
 
+msgid "Key"
+msgstr ""
+
 msgid "Keyboard Settings"
 msgstr "Billentyűzet beállításai"
 
@@ -3252,6 +3261,12 @@ msgstr "Listanézet mód"
 
 msgid "List view"
 msgstr "Listanézet"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -4693,6 +4708,9 @@ msgstr "Jobb margó:"
 
 msgid "Right missing"
 msgstr "Jobb oldali hiányzik"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -6420,6 +6438,9 @@ msgstr "VFS beépülő modul telepítése még nincs megvalósítva."
 msgid "Validation"
 msgstr "Érvényesítés"
 
+msgid "Value"
+msgstr ""
+
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Ellenőrzés kész: %d sikeres, %d sikertelen."
 
@@ -6515,6 +6536,9 @@ msgstr "Látogassa meg a kezdőlapot"
 
 msgid "Visit homepage"
 msgstr "Honlap meglátogatása"
+
+msgid "Vol"
+msgstr ""
 
 msgid "WCX Plugin Configuration"
 msgstr "WCX beépülő modul konfigurációja"

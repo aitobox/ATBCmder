@@ -2,6 +2,7 @@ from __future__ import annotations
 import json
 from PySide6.QtWidgets import QVBoxLayout, QTreeWidget, QTreeWidgetItem
 from .base_panel import BaseViewerPanel
+from atbcmder.core.i18n import tr
 
 MAX_JSON_DEPTH = 50
 
@@ -13,8 +14,11 @@ class DataPanel(BaseViewerPanel):
         self.layout = QVBoxLayout(self)
         self.layout.setContentsMargins(0, 0, 0, 0)
         self.tree = QTreeWidget(self)
-        self.tree.setHeaderLabels(["Key", "Value"])
+        self.tree.setHeaderLabels([tr("Key"), tr("Value")])
         self.layout.addWidget(self.tree)
+
+    def retranslate_ui(self) -> None:
+        self.tree.setHeaderLabels([tr("Key"), tr("Value")])
 
     def load(self, filepath: str) -> None:
         self._is_loaded = True

@@ -755,6 +755,9 @@ msgstr "Reîmprospătare automată"
 msgid "Auto-copy selection"
 msgstr "Auto-copy selection"
 
+msgid "Auto-detect"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
@@ -4113,6 +4116,9 @@ msgstr "Istoria în continuare"
 msgid "History prev"
 msgstr "Istoria prev"
 
+msgid "Home (~)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Panouri de fișiere orizontale"
@@ -4365,6 +4371,9 @@ msgstr ""
 msgid "Keep terminal open"
 msgstr "Țineți terminalul deschis"
 
+msgid "Key"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
 msgstr "Setările tastaturii"
@@ -4498,6 +4507,12 @@ msgstr "Modul de vizualizare listă"
 #: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Vizualizare listă"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -6552,6 +6567,9 @@ msgstr "Marja dreapta:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Drept lipsă"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -8994,6 +9012,9 @@ msgstr "Instalarea pluginului VFS nu este încă implementată."
 msgid "Validation"
 msgstr "Validare"
 
+msgid "Value"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Verificare finalizată: %d a trecut, %d a eșuat."
@@ -9135,6 +9156,9 @@ msgstr "Vizitați pagina de pornire"
 #: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Vizitați pagina principală"
+
+msgid "Vol"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"

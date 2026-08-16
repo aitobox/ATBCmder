@@ -145,7 +145,10 @@ def change_language(language: Optional[str]) -> str:
 
     for cb in list(_subscribers):
         try:
-            cb(resolved)
+            try:
+                cb(resolved)
+            except TypeError:
+                cb()
         except Exception as exc:
             name = getattr(cb, "__name__", repr(cb))
             print(f"i18n: subscriber {name} raised: {exc!r}", file=sys.stderr)

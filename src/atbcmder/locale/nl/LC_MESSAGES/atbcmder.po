@@ -760,6 +760,9 @@ msgstr "Automatisch vernieuwen"
 msgid "Auto-copy selection"
 msgstr "Selectie automatisch kopiëren"
 
+msgid "Auto-detect"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
@@ -4114,6 +4117,9 @@ msgstr "Geschiedenis hierna"
 msgid "History prev"
 msgstr "Geschiedenis vorige"
 
+msgid "Home (~)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Horizontale dossierpanelen"
@@ -4364,6 +4370,9 @@ msgstr "Blijf instellingenwijzigingen opslaan voor de volgende sessie"
 msgid "Keep terminal open"
 msgstr "Houd de terminal open"
 
+msgid "Key"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
 msgstr "Toetsenbordinstellingen"
@@ -4497,6 +4506,12 @@ msgstr "Lijstweergavemodus"
 #: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Lijstweergave"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -6551,6 +6566,9 @@ msgstr "Rechterkantlijn:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Rechts ontbreekt"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -8985,6 +9003,9 @@ msgstr "VFS-plug-in installatie is nog niet geïmplementeerd."
 msgid "Validation"
 msgstr "Validatie"
 
+msgid "Value"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Verificatie voltooid: %d geslaagd, %d mislukt."
@@ -9126,6 +9147,9 @@ msgstr "Bezoek de startpagina"
 #: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Bezoek de startpagina"
+
+msgid "Vol"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"

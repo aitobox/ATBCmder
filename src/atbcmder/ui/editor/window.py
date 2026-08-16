@@ -1042,7 +1042,7 @@ class EditorWindow(QMainWindow):
 
         super().keyPressEvent(event)
 
-    def retranslate_ui(self) -> None:
+    def retranslate_ui(self, lang: Optional[str] = None) -> None:
         """Update all user-facing strings across menus, toolbar, replace bar, and status bar."""
         self._update_title()
 

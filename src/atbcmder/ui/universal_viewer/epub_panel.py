@@ -631,6 +631,23 @@ class EpubPanel(BaseViewerPanel):
         # Reload the current chapter so dark-mode CSS is injected cleanly.
         self._load_chapter(self._current_chapter_index)
 
+    def retranslate_ui(self) -> None:
+        """Re-apply localized tooltips and search placeholder."""
+        if hasattr(self, "prev_btn"):
+            self.prev_btn.setToolTip(tr("Previous chapter"))
+        if hasattr(self, "next_btn"):
+            self.next_btn.setToolTip(tr("Next chapter"))
+        if hasattr(self, "zoom_out_btn"):
+            self.zoom_out_btn.setToolTip(tr("Decrease font size"))
+        if hasattr(self, "zoom_in_btn"):
+            self.zoom_in_btn.setToolTip(tr("Increase font size"))
+        if hasattr(self, "theme_btn"):
+            self.theme_btn.setToolTip(tr("Toggle night mode"))
+        if hasattr(self, "search_input"):
+            self.search_input.setPlaceholderText(tr("Search…"))
+        if hasattr(self, "_update_status"):
+            self._update_status()
+
     # -----------------------------------------------------------------------
     # Search
     # -----------------------------------------------------------------------
@@ -877,6 +894,23 @@ class SimpleEpubPanel(BaseViewerPanel):
     def _next_chapter(self) -> None:
         if self._current_chapter_index < len(self.model.spine) - 1:
             self._load_chapter(self._current_chapter_index + 1)
+
+    def retranslate_ui(self) -> None:
+        """Re-apply localized tooltips and search placeholder."""
+        if hasattr(self, "prev_btn"):
+            self.prev_btn.setToolTip(tr("Previous chapter"))
+        if hasattr(self, "next_btn"):
+            self.next_btn.setToolTip(tr("Next chapter"))
+        if hasattr(self, "zoom_out_btn"):
+            self.zoom_out_btn.setToolTip(tr("Decrease font size"))
+        if hasattr(self, "zoom_in_btn"):
+            self.zoom_in_btn.setToolTip(tr("Increase font size"))
+        if hasattr(self, "theme_btn"):
+            self.theme_btn.setToolTip(tr("Toggle night mode"))
+        if hasattr(self, "search_input"):
+            self.search_input.setPlaceholderText(tr("Search…"))
+        if hasattr(self, "_update_status"):
+            self._update_status()
 
     def _on_page_jumped(self, value: int) -> None:
         idx, pct = self.model.page_to_chapter(value)

@@ -754,6 +754,9 @@ msgstr "Automatisk oppdatering"
 msgid "Auto-copy selection"
 msgstr "Autokopier valg"
 
+msgid "Auto-detect"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
@@ -4106,6 +4109,9 @@ msgstr "Historie neste"
 msgid "History prev"
 msgstr "Historie forrige"
 
+msgid "Home (~)"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Horisontale filpaneler"
@@ -4356,6 +4362,9 @@ msgstr "Fortsett å lagre innstillingsendringer for neste økt"
 msgid "Keep terminal open"
 msgstr "Hold terminalen åpen"
 
+msgid "Key"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
 msgstr "Tastaturinnstillinger"
@@ -4489,6 +4498,12 @@ msgstr "Listevisningsmodus"
 #: cmd:cm_ListView:0
 msgid "List view"
 msgstr "Listevisning"
+
+msgid "Ln %d, Col %d"
+msgstr ""
+
+msgid "Ln %d/%d, Col %d"
+msgstr ""
 
 msgid "Load External Subtitle..."
 msgstr ""
@@ -6543,6 +6558,9 @@ msgstr "Høyre marg:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Rett mangler"
+
+msgid "Root (/)"
+msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -8979,6 +8997,9 @@ msgstr "Installasjon av VFS-tillegg er ikkje implementert enno."
 msgid "Validation"
 msgstr "Validering"
 
+msgid "Value"
+msgstr ""
+
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Bekreftelse fullført: %d bestått, %d mislyktes."
@@ -9120,6 +9141,9 @@ msgstr "Besøk hjemmesiden"
 #: cmd:cm_VisitHomepage:0
 msgid "Visit homepage"
 msgstr "Besøk hjemmesiden"
+
+msgid "Vol"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"

@@ -9,7 +9,7 @@ from typing import Any, Dict
 
 from PySide6.QtCore import Qt, QSize, QTimer, QRectF
 from PySide6.QtGui import (
-    QPixmap, QImageReader, QWheelEvent,
+    QPixmap, QImageReader, QWheelEvent, QMovie,
     QPainter
 )
 from PySide6.QtWidgets import (
@@ -235,21 +235,46 @@ class ImagePanel(BaseViewerPanel):
         self.filepath = filepath
         self.metadata.clear()
         
+        if hasattr(self, '_movie') and self._movie:
+            self._movie.stop()
+            self._movie.deleteLater()
+            self._movie = None
+
         reader = QImageReader(filepath)
         reader.setAutoTransform(True) # Auto-apply EXIF orientation!
-        img = reader.read()
-
-        if img.isNull():
-            self.info_lbl.setText(tr("Could not load image file."))
-            self._is_loaded = False
-            return
-
-        pixmap = QPixmap.fromImage(img)
-        self.view.set_pixmap(pixmap)
-        self._is_loaded = True
         
-        self._extract_metadata()
-        self._update_info_label(pixmap.width(), pixmap.height())
+        if reader.supportsAnimation():
+            self._movie = QMovie(filepath)
+            self._movie.frameChanged.connect(self._on_movie_frame)
+            self._movie.start()
+            self._is_loaded = True
+            self._extract_metadata()
+        else:
+            img = reader.read()
+
+            if img.isNull():
+                self.info_lbl.setText(tr("Could not load image file."))
+                self._is_loaded = False
+                return
+
+            pixmap = QPixmap.fromImage(img)
+            self.view.set_pixmap(pixmap)
+            self._is_loaded = True
+            
+            self._extract_metadata()
+            self._update_info_label(pixmap.width(), pixmap.height())
+
+    def _on_movie_frame(self, frame_number: int) -> None:
+        if not hasattr(self, '_movie') or not self._movie:
+            return
+        pixmap = self._movie.currentPixmap()
+        
+        if not self.view.has_image() or frame_number == 0:
+            self.view.set_pixmap(pixmap)
+            self._update_info_label(pixmap.width(), pixmap.height())
+        else:
+            if self.view._pixmap_item:
+                self.view._pixmap_item.setPixmap(pixmap)
 
     def _extract_metadata(self) -> None:
         if not HAS_PILLOW or not self.filepath:
@@ -333,5 +358,9 @@ class ImagePanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         self.slideshow_timer.stop()
+        if hasattr(self, '_movie') and self._movie:
+            self._movie.stop()
+            self._movie.deleteLater()
+            self._movie = None
         self.view.scene_obj.clear()
         self._is_loaded = False

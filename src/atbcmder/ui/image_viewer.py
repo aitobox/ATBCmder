@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QSize, QEvent, QTimer
-from PySide6.QtGui import QPixmap, QKeyEvent, QWheelEvent
+from PySide6.QtGui import QPixmap, QKeyEvent, QWheelEvent, QMovie, QImageReader
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea,
     QPushButton, QMessageBox, QSizePolicy,
@@ -180,23 +180,53 @@ class ImageViewerDialog(QMainWindow):
         self.filepath = path
         self.setWindowTitle(tr("Image View — %s") % os.path.basename(path))
 
-        self._pixmap = QPixmap(path)
-        if self._pixmap.isNull():
-            self.image_label.setText(tr("Cannot load image:\n%s") % path)
-            self.image_label.setPixmap(QPixmap())
-        else:
-            # Always re-enable auto-fit when loading a new image
-            self._auto_fit = True
-            self._fit_to_window()
+        if hasattr(self, '_movie') and self._movie:
+            self._movie.stop()
+            self._movie.deleteLater()
+            self._movie = None
 
+        reader = QImageReader(path)
+        if reader.supportsAnimation():
+            self._movie = QMovie(path)
+            self._movie_original_size = QSize()
+            self._movie.frameChanged.connect(self._on_movie_frame)
+            self.image_label.setMovie(self._movie)
+            self._movie.start()
+            self._pixmap = QPixmap()
+            self._auto_fit = True
+        else:
+            self._pixmap = QPixmap(path)
+            if self._pixmap.isNull():
+                self.image_label.setText(tr("Cannot load image:\n%s") % path)
+                self.image_label.setPixmap(QPixmap())
+            else:
+                # Always re-enable auto-fit when loading a new image
+                self._auto_fit = True
+                self._fit_to_window()
+
+        self._update_info()
+
+    def _on_movie_frame(self, frame_number: int) -> None:
+        if frame_number == 0 and hasattr(self, '_movie') and self._movie:
+            if not hasattr(self, '_movie_original_size') or self._movie_original_size.isEmpty():
+                self._movie_original_size = self._movie.currentPixmap().size()
+                if self._auto_fit:
+                    self._fit_to_window()
+                else:
+                    self._set_zoom(self._zoom)
+        # Update info if size changed
         self._update_info()
 
     def _update_info(self) -> None:
         total = len(self._image_list)
         cur = self._current_idx + 1 if total else 0
         name = os.path.basename(self.filepath) if self.filepath else ""
-        w = self._pixmap.width() if not self._pixmap.isNull() else 0
-        h = self._pixmap.height() if not self._pixmap.isNull() else 0
+        if hasattr(self, '_movie') and self._movie and hasattr(self, '_movie_original_size') and not self._movie_original_size.isEmpty():
+            w = self._movie_original_size.width()
+            h = self._movie_original_size.height()
+        else:
+            w = self._pixmap.width() if not self._pixmap.isNull() else 0
+            h = self._pixmap.height() if not self._pixmap.isNull() else 0
         zoom_pct = int(self._zoom * 100)
         self.info_label.setText(
             f"{cur}/{total}  —  {name}  —  {w}×{h}  —  {zoom_pct}%"
@@ -206,9 +236,22 @@ class ImageViewerDialog(QMainWindow):
 
     def _set_zoom(self, factor: float) -> None:
         factor = max(self.MIN_ZOOM, min(self.MAX_ZOOM, factor))
+        self._zoom = factor
+
+        if hasattr(self, '_movie') and self._movie:
+            if hasattr(self, '_movie_original_size') and not self._movie_original_size.isEmpty():
+                scaled_size = QSize(
+                    max(1, int(self._movie_original_size.width() * factor)),
+                    max(1, int(self._movie_original_size.height() * factor))
+                )
+                self._movie.setScaledSize(scaled_size)
+                self.image_label.resize(scaled_size)
+            self._update_info()
+            return
+
         if self._pixmap.isNull():
             return
-        self._zoom = factor
+            
         scaled = self._pixmap.scaled(
             max(1, int(self._pixmap.width() * factor)),
             max(1, int(self._pixmap.height() * factor)),
@@ -220,13 +263,21 @@ class ImageViewerDialog(QMainWindow):
         self._update_info()
 
     def _fit_to_window(self) -> None:
-        if self._pixmap.isNull():
-            return
+        if hasattr(self, '_movie') and self._movie:
+            if not hasattr(self, '_movie_original_size') or self._movie_original_size.isEmpty():
+                return
+            pw = self._movie_original_size.width()
+            ph = self._movie_original_size.height()
+        else:
+            if self._pixmap.isNull():
+                return
+            pw = self._pixmap.width()
+            ph = self._pixmap.height()
+            
         avail = QSize(
             self.scroll_area.viewport().width() - 20,
             self.scroll_area.viewport().height() - 20,
         )
-        pw, ph = self._pixmap.width(), self._pixmap.height()
         if pw == 0 or ph == 0:
             return
         if pw <= avail.width() and ph <= avail.height():

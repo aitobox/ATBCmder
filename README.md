@@ -43,15 +43,15 @@ ATBCmder is a hardcore dual-panel file manager built for macOS developers and sy
 
 ### EPUB 阅读器支持与打包体积优化
 
-ATBCmder 默认内置了 EPUB 电子书阅读器（基于 `PySide6-WebEngine`）。由于 WebEngine 引擎底层包含完整的 Chromium 浏览器内核，这会导致生成的 DMG 安装包体积显著增加（约增加 300MB）。
+ATBCmder 默认内置了高级 EPUB 电子书阅读器（基于 `PySide6-WebEngine`）。由于 WebEngine 引擎底层包含完整的 Chromium 浏览器内核，这会导致生成的 DMG 安装包体积显著增加（约增加 300MB）。
 
-如果你更看重极致的轻量化，或者不需要在文件管理器中阅读电子书，可以关闭 EPUB 支持来大幅缩小打包体积（缩小至约 100MB）。你只需要在执行编译脚本前加上环境变量 `BUILD_EPUB=0` 即可：
+如果你更看重极致的轻量化，可以关闭 WebEngine 支持来大幅缩小打包体积（缩小至约 100MB）。此时应用将自动降级使用基于 `QTextBrowser` 的简易版 EPUB 阅读器。你只需要在执行编译脚本前加上环境变量 `BUILD_WEBENGINE=0` 即可：
 
 ```bash
-# 编译轻量标准版（无电子书支持，体积 ~100MB）
-BUILD_EPUB=0 ./scripts/build_app_dmg.sh
+# 编译轻量版（体积 ~100MB，使用简易版 EPUB 阅读器）
+BUILD_WEBENGINE=0 ./scripts/build_app_dmg.sh
 
-# 默认编译完整版（包含电子书支持，体积 ~400MB）
+# 默认编译完整版（包含高级 EPUB 阅读器，体积 ~400MB）
 ./scripts/build_app_dmg.sh
 ```
 

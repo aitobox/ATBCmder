@@ -151,7 +151,7 @@ build_single_arch() {
     # Always include ebooklib because it's tiny and required for the fallback SimpleEpubPanel
     EPUB_ARGS+=( "--include-package=ebooklib" )
 
-    if [ "${BUILD_WEBENGINE:-1}" = "0" ] || [ "${BUILD_EPUB:-1}" = "0" ]; then
+    if [ "${BUILD_WEBENGINE:-1}" = "0" ]; then
         echo "   -> Excluding PySide6.QtWebEngine* to build a lightweight DMG..."
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )

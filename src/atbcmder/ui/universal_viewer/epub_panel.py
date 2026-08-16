@@ -719,6 +719,21 @@ class EpubTextBrowser(QTextBrowser):
                 if item:
                     content = item.get_content()
                     if content:
+                        if type_ == QTextDocument.ResourceType.ImageResource:
+                            from PySide6.QtGui import QImage
+                            from PySide6.QtCore import Qt, QBuffer, QIODevice
+                            img = QImage.fromData(content)
+                            max_width = self.viewport().width() - 40
+                            if not img.isNull() and max_width > 0 and img.width() > max_width:
+                                img = img.scaledToWidth(max_width, Qt.TransformationMode.SmoothTransformation)
+                                byte_array = QByteArray()
+                                buffer = QBuffer(byte_array)
+                                buffer.open(QIODevice.OpenModeFlag.WriteOnly)
+                                ext = path.split('.')[-1].upper() if '.' in path else "PNG"
+                                if ext == "JPG":
+                                    ext = "JPEG"
+                                img.save(buffer, ext)
+                                return byte_array
                         return QByteArray(content)
 
         return super().loadResource(type_, name)
@@ -917,6 +932,12 @@ class SimpleEpubPanel(BaseViewerPanel):
         self._load_chapter(idx, scroll_percent=pct)
 
     def _anchor_clicked(self, url: QUrl) -> None:
+        scheme = url.scheme()
+        if scheme in ("http", "https", "mailto"):
+            from PySide6.QtGui import QDesktopServices
+            QDesktopServices.openUrl(url)
+            return
+
         path = url.path()
         if not path and url.hasFragment():
             self.text_browser.scrollToAnchor(url.fragment())
@@ -949,7 +970,21 @@ class SimpleEpubPanel(BaseViewerPanel):
         self._current_page = self.model.chapter_to_page(index, scroll_percent)
         
         chapter = self.model.spine[index]
-        self.text_browser.setHtml(chapter.content_html.decode('utf-8', errors='replace'))
+        html_content = chapter.content_html.decode('utf-8', errors='replace')
+        
+        import re
+        html_content = re.sub(r'\bcolor\s*=\s*["\'][^"\']*["\']', '', html_content, flags=re.IGNORECASE)
+        html_content = re.sub(r'\bbgcolor\s*=\s*["\'][^"\']*["\']', '', html_content, flags=re.IGNORECASE)
+        
+        def strip_style_colors(match: re.Match) -> str:
+            style_content = match.group(2)
+            style_content = re.sub(r'\bbackground-color\s*:[^;]+;?', '', style_content, flags=re.IGNORECASE)
+            style_content = re.sub(r'\bcolor\s*:[^;]+;?', '', style_content, flags=re.IGNORECASE)
+            return f'{match.group(1)}{style_content}{match.group(3)}'
+            
+        html_content = re.sub(r'(style\s*=\s*(["\']))(.*?)(\2)', strip_style_colors, html_content, flags=re.IGNORECASE | re.DOTALL)
+        
+        self.text_browser.setHtml(html_content)
         self.text_browser.document().setBaseUrl(QUrl(f"epub:///{chapter.href}"))
         self._apply_styles()
         
@@ -992,7 +1027,13 @@ class SimpleEpubPanel(BaseViewerPanel):
     def _find_next(self) -> None:
         text = self.search_input.text()
         if text:
-            self.text_browser.find(text)
+            found = self.text_browser.find(text)
+            if not found:
+                from PySide6.QtGui import QTextCursor
+                cursor = self.text_browser.textCursor()
+                cursor.movePosition(QTextCursor.MoveOperation.Start)
+                self.text_browser.setTextCursor(cursor)
+                self.text_browser.find(text)
 
     def _get_progress_key(self) -> str:
         return f"epub_progress_{hashlib.sha256(self.filepath.encode('utf-8')).hexdigest()}"

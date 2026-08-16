@@ -1,7 +1,12 @@
-CurrentVersion: 1.4.7
+CurrentVersion: 1.4.8
 
 Release Note:
 ===========
+
+## 1.4.8 (2026-08-16)
+
+- Comprehensive Localization (i18n): Full audit and translation completion across the UI, F3 Viewer, and F4 Editor, significantly improving the localization of media players and preview components
+- F3 Viewer Optimizations: Improved external link handling and search wrap-around logic in the fallback EPUB reader (SimpleEpubPanel); streamlined the PDF viewer toolbar by removing redundant rotation buttons
 
 ## 1.4.7 (2026-08-16)
 

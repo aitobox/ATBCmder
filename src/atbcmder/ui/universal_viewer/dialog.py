@@ -207,7 +207,9 @@ class UniversalViewerDialog(QMainWindow):
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
         """Instantiate appropriate viewer panel for the given extension."""
         cls = self._panel_class_for_ext(ext)
-        return cls(self)
+        panel = cls(self)
+        panel.request_next_file.connect(self.navigate_next_file)
+        return panel
 
     def _update_toolbar_for_panel(self, panel: Optional[BaseViewerPanel]) -> None:
         """Update top toolbar visibility and action states based on current panel type."""
@@ -261,6 +263,7 @@ class UniversalViewerDialog(QMainWindow):
                 self.stack.removeWidget(current)
                 current.deleteLater()
             panel = needed_cls(self)
+            panel.request_next_file.connect(self.navigate_next_file)
             self.stack.addWidget(panel)
             self.stack.setCurrentWidget(panel)
 
@@ -280,6 +283,7 @@ class UniversalViewerDialog(QMainWindow):
                 self.stack.removeWidget(panel)
                 panel.deleteLater()
                 fallback = TextPanel(self)
+                fallback.request_next_file.connect(self.navigate_next_file)
                 self.stack.addWidget(fallback)
                 self.stack.setCurrentWidget(fallback)
                 self._update_toolbar_for_panel(fallback)

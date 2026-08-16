@@ -5,6 +5,7 @@ All concrete viewer panels (TextPanel, ImagePanel, etc.) inherit from this.
 """
 from __future__ import annotations
 
+from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
 
@@ -16,6 +17,9 @@ class BaseViewerPanel(QWidget):
     - Override :meth:`load` to display file content.
     - Optionally override :meth:`get_search_widget` and :meth:`cleanup`.
     """
+
+    #: Emitted when the panel requests the viewer to advance to the next file (e.g. slideshow)
+    request_next_file = Signal()
 
     #: File extensions this panel handles, e.g. frozenset({".txt", ".log"}).
     SUPPORTED_EXTENSIONS: frozenset[str] = frozenset()

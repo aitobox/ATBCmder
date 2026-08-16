@@ -5,18 +5,140 @@ Displays PNG, JPG, WEBP, GIF, SVG, BMP, ICO and other image formats.
 from __future__ import annotations
 
 import os
-from pathlib import Path
-from PySide6.QtCore import Qt, QSize
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QScrollArea, QFrame
+from typing import Any, Dict
+
+from PySide6.QtCore import Qt, QSize, QTimer, QRectF
+from PySide6.QtGui import (
+    QPixmap, QImageReader, QWheelEvent,
+    QPainter
+)
+from PySide6.QtWidgets import (
+    QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame,
+    QGraphicsView, QGraphicsScene, QGraphicsPixmapItem,
+    QPushButton, QDialog, QTableWidget, QTableWidgetItem, QHeaderView
+)
 
 from .base_panel import BaseViewerPanel
 from atbcmder.core.i18n import tr
 from atbcmder.core.thumbnail_manager import SUPPORTED_EXTENSIONS
 
+try:
+    from PIL import Image, ExifTags
+    HAS_PILLOW = True
+except ImportError:
+    HAS_PILLOW = False
+
+
 IMAGE_EXTENSIONS = frozenset(
     SUPPORTED_EXTENSIONS | {".ico", ".jfif", ".webp", ".svg", ".bmp", ".gif", ".png", ".jpg", ".jpeg", ".tiff"}
 )
+
+
+class InteractiveImageView(QGraphicsView):
+    """A QGraphicsView that supports zooming, panning, and transformations."""
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.scene_obj = QGraphicsScene(self)
+        self.setScene(self.scene_obj)
+
+        self.setRenderHint(QPainter.RenderHint.Antialiasing)
+        self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
+        self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
+        self.setResizeAnchor(QGraphicsView.ViewportAnchor.AnchorViewCenter)
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setBackgroundBrush(Qt.GlobalColor.black)
+        self.setFrameShape(QFrame.Shape.NoFrame)
+
+        self._pixmap_item: QGraphicsPixmapItem | None = None
+
+    def set_pixmap(self, pixmap: QPixmap) -> None:
+        self.scene_obj.clear()
+        self._pixmap_item = self.scene_obj.addPixmap(pixmap)
+        self.scene_obj.setSceneRect(QRectF(pixmap.rect()))
+        self.fit_to_window()
+
+    def has_image(self) -> bool:
+        return self._pixmap_item is not None
+
+    def wheelEvent(self, event: QWheelEvent) -> None:
+        if not self.has_image():
+            return
+        # Zoom in/out
+        zoom_in_factor = 1.15
+        zoom_out_factor = 1.0 / zoom_in_factor
+        
+        # Save the scene pos
+        old_pos = self.mapToScene(event.position().toPoint())
+        
+        if event.angleDelta().y() > 0:
+            zoom_factor = zoom_in_factor
+        else:
+            zoom_factor = zoom_out_factor
+
+        self.scale(zoom_factor, zoom_factor)
+
+        # Get the new position
+        new_pos = self.mapToScene(event.position().toPoint())
+        
+        # Move scene to old position
+        delta = new_pos - old_pos
+        self.translate(delta.x(), delta.y())
+
+    def fit_to_window(self) -> None:
+        if not self.has_image():
+            return
+        self.fitInView(self.scene_obj.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
+
+    def zoom_1_to_1(self) -> None:
+        if not self.has_image():
+            return
+        self.resetTransform()
+        
+    def zoom_in(self) -> None:
+        self.scale(1.15, 1.15)
+        
+    def zoom_out(self) -> None:
+        self.scale(1.0 / 1.15, 1.0 / 1.15)
+
+    def rotate_image(self, angle: float) -> None:
+        if not self.has_image():
+            return
+        self.rotate(angle)
+
+    def flip_image(self, horizontal: bool, vertical: bool) -> None:
+        if not self.has_image():
+            return
+        sx = -1.0 if horizontal else 1.0
+        sy = -1.0 if vertical else 1.0
+        self.scale(sx, sy)
+
+
+class ExifDialog(QDialog):
+    """Dialog to display EXIF metadata."""
+
+    def __init__(self, metadata: Dict[str, Any], parent: QWidget | None = None):
+        super().__init__(parent)
+        self.setWindowTitle(tr("EXIF Metadata"))
+        self.resize(400, 500)
+        layout = QVBoxLayout(self)
+
+        self.table = QTableWidget(self)
+        self.table.setColumnCount(2)
+        self.table.setHorizontalHeaderLabels([tr("Property"), tr("Value")])
+        self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+
+        self.table.setRowCount(len(metadata))
+        for row, (key, val) in enumerate(metadata.items()):
+            self.table.setItem(row, 0, QTableWidgetItem(str(key)))
+            self.table.setItem(row, 1, QTableWidgetItem(str(val)))
+
+        layout.addWidget(self.table)
 
 
 class ImagePanel(BaseViewerPanel):
@@ -27,22 +149,78 @@ class ImagePanel(BaseViewerPanel):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.filepath: str = ""
-        self._pixmap: QPixmap | None = None
+        self.metadata: Dict[str, Any] = {}
+        self.slideshow_timer = QTimer(self)
+        self.slideshow_timer.setInterval(3000)  # 3 seconds default
+        self.slideshow_timer.timeout.connect(self._on_slideshow_timeout)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
-        # Image display container
-        self.scroll_area = QScrollArea(self)
-        self.scroll_area.setWidgetResizable(True)
-        self.scroll_area.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        # Main interactive view
+        self.view = InteractiveImageView(self)
+        layout.addWidget(self.view)
 
-        self.img_label = QLabel(self.scroll_area)
-        self.img_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.img_label.setScaledContents(False)
-        self.scroll_area.setWidget(self.img_label)
+        # Toolbar overlay
+        self.toolbar = QWidget(self.view)
+        self.toolbar.setStyleSheet("background-color: rgba(40, 40, 40, 200); border-radius: 8px;")
+        t_layout = QHBoxLayout(self.toolbar)
+        t_layout.setContentsMargins(10, 5, 10, 5)
+        
+        btn_style = "QPushButton { color: white; background: transparent; font-size: 14px; padding: 4px; } QPushButton:hover { background-color: rgba(255, 255, 255, 50); border-radius: 4px; }"
+
+        # Toolbar actions
+        self.btn_zoom_out = QPushButton("➖", self.toolbar)
+        self.btn_zoom_out.setToolTip(tr("Zoom Out"))
+        self.btn_zoom_out.setStyleSheet(btn_style)
+        self.btn_zoom_out.clicked.connect(self.view.zoom_out)
+        
+        self.btn_zoom_in = QPushButton("➕", self.toolbar)
+        self.btn_zoom_in.setToolTip(tr("Zoom In"))
+        self.btn_zoom_in.setStyleSheet(btn_style)
+        self.btn_zoom_in.clicked.connect(self.view.zoom_in)
+        
+        self.btn_1to1 = QPushButton("1:1", self.toolbar)
+        self.btn_1to1.setToolTip(tr("Original Size"))
+        self.btn_1to1.setStyleSheet(btn_style)
+        self.btn_1to1.clicked.connect(self.view.zoom_1_to_1)
+        
+        self.btn_fit = QPushButton("⛶", self.toolbar)
+        self.btn_fit.setToolTip(tr("Fit to Window"))
+        self.btn_fit.setStyleSheet(btn_style)
+        self.btn_fit.clicked.connect(self.view.fit_to_window)
+        
+        self.btn_rot_l = QPushButton("↺", self.toolbar)
+        self.btn_rot_l.setToolTip(tr("Rotate Left"))
+        self.btn_rot_l.setStyleSheet(btn_style)
+        self.btn_rot_l.clicked.connect(lambda: self.view.rotate_image(-90))
+        
+        self.btn_rot_r = QPushButton("↻", self.toolbar)
+        self.btn_rot_r.setToolTip(tr("Rotate Right"))
+        self.btn_rot_r.setStyleSheet(btn_style)
+        self.btn_rot_r.clicked.connect(lambda: self.view.rotate_image(90))
+        
+        self.btn_flip_h = QPushButton("↔", self.toolbar)
+        self.btn_flip_h.setToolTip(tr("Flip Horizontal"))
+        self.btn_flip_h.setStyleSheet(btn_style)
+        self.btn_flip_h.clicked.connect(lambda: self.view.flip_image(True, False))
+        
+        self.btn_play = QPushButton("▶", self.toolbar)
+        self.btn_play.setToolTip(tr("Play/Pause Slideshow"))
+        self.btn_play.setStyleSheet(btn_style)
+        self.btn_play.clicked.connect(self.toggle_slideshow)
+        
+        self.btn_exif = QPushButton("ℹ️", self.toolbar)
+        self.btn_exif.setToolTip(tr("EXIF Metadata"))
+        self.btn_exif.setStyleSheet(btn_style)
+        self.btn_exif.clicked.connect(self.show_exif)
+
+        for btn in [self.btn_zoom_out, self.btn_zoom_in, self.btn_1to1, self.btn_fit, 
+                    self.btn_rot_l, self.btn_rot_r, self.btn_flip_h, self.btn_play, self.btn_exif]:
+            t_layout.addWidget(btn)
+        
+        self.toolbar.hide() # Initial hide
 
         # Info bar at bottom
         self.info_lbl = QLabel(self)
@@ -51,63 +229,109 @@ class ImagePanel(BaseViewerPanel):
             "background-color: rgba(0, 0, 0, 0.05); padding: 4px; font-size: 11px; color: gray;"
         )
 
-        layout.addWidget(self.scroll_area)
         layout.addWidget(self.info_lbl)
 
     def load(self, filepath: str) -> None:
         self.filepath = filepath
-        self._pixmap = QPixmap(filepath)
+        self.metadata.clear()
+        
+        reader = QImageReader(filepath)
+        reader.setAutoTransform(True) # Auto-apply EXIF orientation!
+        img = reader.read()
 
-        if self._pixmap.isNull():
-            self.img_label.setText(tr("Could not load image file."))
-            self.info_lbl.setText("")
+        if img.isNull():
+            self.info_lbl.setText(tr("Could not load image file."))
             self._is_loaded = False
             return
 
+        pixmap = QPixmap.fromImage(img)
+        self.view.set_pixmap(pixmap)
         self._is_loaded = True
-        self._update_info_label()
-        self._update_image_display()
+        
+        self._extract_metadata()
+        self._update_info_label(pixmap.width(), pixmap.height())
 
-    def _update_info_label(self) -> None:
-        if not self._is_loaded or not self._pixmap or self._pixmap.isNull():
+    def _extract_metadata(self) -> None:
+        if not HAS_PILLOW or not self.filepath:
             return
-        w, h = self._pixmap.width(), self._pixmap.height()
+        try:
+            with Image.open(self.filepath) as img:
+                self.metadata["Format"] = img.format
+                self.metadata["Mode"] = img.mode
+                self.metadata["Size"] = f"{img.width} x {img.height}"
+                info = img.getexif()
+                if info:
+                    for tag, value in info.items():
+                        decoded = ExifTags.TAGS.get(tag, tag)
+                        if isinstance(value, bytes):
+                            continue # Skip binary data
+                        self.metadata[decoded] = value
+        except Exception:
+            pass # Ignore PIL parsing errors
+
+    def _update_info_label(self, w: int, h: int) -> None:
+        if not self._is_loaded:
+            return
         file_size = os.path.getsize(self.filepath) if self.filepath and os.path.exists(self.filepath) else 0
         size_mb = file_size / (1024 * 1024)
         self.info_lbl.setText(f"{w} × {h} px | {size_mb:.2f} MB ({file_size:,} bytes)")
+        
+        # Hide EXIF button if no metadata (other than format/mode/size)
+        has_exif = len(self.metadata) > 3
+        self.btn_exif.setVisible(has_exif)
+
+    def show_exif(self) -> None:
+        if not self.metadata:
+            return
+        dialog = ExifDialog(self.metadata, self)
+        dialog.exec()
 
     def retranslate_ui(self) -> None:
         if not self._is_loaded and not self.filepath:
             return
         if not self._is_loaded:
-            self.img_label.setText(tr("Could not load image file."))
-        else:
-            self._update_info_label()
+            self.info_lbl.setText(tr("Could not load image file."))
+        
+        self.btn_zoom_out.setToolTip(tr("Zoom Out"))
+        self.btn_zoom_in.setToolTip(tr("Zoom In"))
+        self.btn_1to1.setToolTip(tr("Original Size"))
+        self.btn_fit.setToolTip(tr("Fit to Window"))
+        self.btn_rot_l.setToolTip(tr("Rotate Left"))
+        self.btn_rot_r.setToolTip(tr("Rotate Right"))
+        self.btn_flip_h.setToolTip(tr("Flip Horizontal"))
+        self.btn_play.setToolTip(tr("Play/Pause Slideshow"))
+        self.btn_exif.setToolTip(tr("EXIF Metadata"))
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
+        # Re-center toolbar overlay at the bottom of the view
+        tb_w = self.toolbar.sizeHint().width()
+        tb_h = self.toolbar.sizeHint().height()
+        x = (self.view.width() - tb_w) // 2
+        y = self.view.height() - tb_h - 20
+        self.toolbar.setGeometry(x, y, tb_w, tb_h)
+
+    def enterEvent(self, event) -> None:
         if self._is_loaded:
-            self._update_image_display()
+            self.toolbar.show()
+        super().enterEvent(event)
+        
+    def leaveEvent(self, event) -> None:
+        self.toolbar.hide()
+        super().leaveEvent(event)
 
-    def _update_image_display(self) -> None:
-        if not self._pixmap or self._pixmap.isNull():
-            return
-
-        avail_size = self.scroll_area.size()
-        w = max(10, avail_size.width() - 10)
-        h = max(10, avail_size.height() - 10)
-
-        if self._pixmap.width() > w or self._pixmap.height() > h:
-            scaled = self._pixmap.scaled(
-                QSize(w, h),
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            )
-            self.img_label.setPixmap(scaled)
+    def toggle_slideshow(self) -> None:
+        if self.slideshow_timer.isActive():
+            self.slideshow_timer.stop()
+            self.btn_play.setText("▶")
         else:
-            self.img_label.setPixmap(self._pixmap)
+            self.slideshow_timer.start()
+            self.btn_play.setText("⏸")
+            
+    def _on_slideshow_timeout(self) -> None:
+        self.request_next_file.emit()
 
     def cleanup(self) -> None:
-        self.img_label.clear()
-        self._pixmap = None
+        self.slideshow_timer.stop()
+        self.view.scene_obj.clear()
         self._is_loaded = False

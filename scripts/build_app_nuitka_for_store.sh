@@ -78,14 +78,13 @@ mkdir -p "$OUTPUT_DIR"
 # Nuitka 编译命令
     # Prepare optional Nuitka arguments for EPUB support
     EPUB_ARGS=()
-    if [ "${BUILD_EPUB:-1}" = "1" ]; then
-        EPUB_ARGS+=( "--include-package=ebooklib" )
-        # PySide6 plugin usually handles webengine automatically if not excluded, but let's ensure it's included:
-        # Nuitka automatically handles QtWebEngine if not excluded
-    else
+    # Always include ebooklib because it's tiny and required for the fallback SimpleEpubPanel
+    EPUB_ARGS+=( "--include-package=ebooklib" )
+
+    if [ "${BUILD_WEBENGINE:-1}" = "0" ] || [ "${BUILD_EPUB:-1}" = "0" ]; then
+        echo "   -> Excluding PySide6.QtWebEngine* to build a lightweight DMG..."
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
-        EPUB_ARGS+=( "--nofollow-import-to=ebooklib" )
     fi
 PYTHONPATH=src python -m nuitka \
     --standalone \

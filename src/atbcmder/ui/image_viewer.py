@@ -371,19 +371,20 @@ class ImageViewerDialog(QMainWindow):
         """After the window is shown, grab focus and refit the image."""
         super().showEvent(event)
         self.setFocus()
-        if self._auto_fit and not self._pixmap.isNull():
-            QTimer.singleShot(0, self._do_auto_fit)
+        QTimer.singleShot(0, self._do_auto_fit)
 
     def _do_auto_fit(self) -> None:
         """Perform auto-fit if the flag is still set."""
-        if self._auto_fit and not self._pixmap.isNull():
-            self._fit_to_window()
+        if self._auto_fit:
+            has_static = not self._pixmap.isNull()
+            has_movie = hasattr(self, '_movie') and self._movie and hasattr(self, '_movie_original_size') and not self._movie_original_size.isEmpty()
+            if has_static or has_movie:
+                self._fit_to_window()
 
     def resizeEvent(self, event) -> None:
         """Auto-refit the image when the window is resized."""
         super().resizeEvent(event)
-        if self._auto_fit and not self._pixmap.isNull():
-            QTimer.singleShot(0, self._do_auto_fit)
+        self._do_auto_fit()
 
     # -- event filter for child widgets ---------------------------------------
 

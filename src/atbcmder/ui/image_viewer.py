@@ -411,5 +411,6 @@ class ImageViewerDialog(QMainWindow):
         self.zoom_out_btn.setText(tr("Zoom Out"))
         self.zoom_in_btn.setText(tr("Zoom In"))
         self.fit_btn.setText(tr("Fit"))
+        self.actual_btn.setText(tr("1:1"))
         self.close_btn.setText(tr("Close"))
         self._update_info()

@@ -299,7 +299,7 @@ class ImagePanel(BaseViewerPanel):
             return
         file_size = os.path.getsize(self.filepath) if self.filepath and os.path.exists(self.filepath) else 0
         size_mb = file_size / (1024 * 1024)
-        self.info_lbl.setText(f"{w} × {h} px | {size_mb:.2f} MB ({file_size:,} bytes)")
+        self.info_lbl.setText(f"{w} × {h} px | {size_mb:.2f} {tr('MB')} ({file_size:,} {tr('bytes')})")
         
         # Hide EXIF button if no metadata (other than format/mode/size)
         has_exif = len(self.metadata) > 3
@@ -326,6 +326,13 @@ class ImagePanel(BaseViewerPanel):
         self.btn_flip_h.setToolTip(tr("Flip Horizontal"))
         self.btn_play.setToolTip(tr("Play/Pause Slideshow"))
         self.btn_exif.setToolTip(tr("EXIF Metadata"))
+
+        if self._is_loaded and self.view.has_image():
+            if hasattr(self, '_movie') and self._movie:
+                w, h = self._movie.currentPixmap().width(), self._movie.currentPixmap().height()
+            else:
+                w, h = self.view._pixmap_item.pixmap().width(), self.view._pixmap_item.pixmap().height()
+            self._update_info_label(w, h)
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)

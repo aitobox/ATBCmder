@@ -1,5 +1,10 @@
 msgid ""
 msgstr ""
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
+"nguage-Team: atbcmder <nn@li.org>\nLanguage: nn\nMIME-Version: 1"
+".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
+"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -8931,10 +8936,6 @@ msgstr ""
 msgid "Update URL not configured."
 msgstr "Oppdater URL ikke konfigurert."
 
-#: src/atbcmder/ui/upgrade_dialog.py:256
-msgid "Update downloaded successfully. Install and restart now?"
-msgstr "Oppdateringen ble lastet ned. Installere og starte på nytt nå?"
-
 #: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
 msgstr "Oppdatert filposisjon:"
@@ -9523,4 +9524,20 @@ msgstr "🔗 Koble til"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Slett"
+
+msgid ""
+msgstr ""
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+
+msgid "Install Complete"
+msgstr ""
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr ""
 

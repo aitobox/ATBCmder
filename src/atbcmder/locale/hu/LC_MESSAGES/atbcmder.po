@@ -1,5 +1,10 @@
 msgid ""
 msgstr ""
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
+"nguage-Team: atbcmder <hu@li.org>\nLanguage: hu\nMIME-Version: 1"
+".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
+"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "\n[Process exited with code %d]"
 msgstr "\n[A folyamat kilépett a következő kóddal: %d]"
@@ -6390,10 +6395,6 @@ msgstr ""
 msgid "Update URL not configured."
 msgstr "A frissítési URL nincs konfigurálva."
 
-#: src/atbcmder/ui/upgrade_dialog.py:256
-msgid "Update downloaded successfully. Install and restart now?"
-msgstr "A frissítés sikeresen letöltve. Telepítse és indítsa újra?"
-
 msgid "Updated files position:"
 msgstr "Frissített fájlok pozíciója:"
 
@@ -6830,4 +6831,20 @@ msgstr "🔗 Csatlakozás"
 
 msgid "🗑 Delete"
 msgstr "🗑 Törlés"
+
+msgid ""
+msgstr ""
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+
+msgid "Install Complete"
+msgstr ""
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr ""
 

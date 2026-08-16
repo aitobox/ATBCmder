@@ -245,7 +245,7 @@ class DownloadProgressDialog(QDialog):
         self.reject()
 
     def on_finished(self, path: str) -> None:
-        """Ask the user whether to install and restart.
+        """Ask the user whether to install the update.
 
         Args:
             path: Absolute path to the downloaded DMG file.
@@ -253,13 +253,18 @@ class DownloadProgressDialog(QDialog):
         reply = QMessageBox.question(
             self,
             tr("Download Complete"),
-            tr("Update downloaded successfully. Install and restart now?"),
+            tr("Update downloaded successfully. Do you want to install it now?\n(Please restart ATBCmder manually after installation)"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
         )
         if reply == QMessageBox.StandardButton.Yes:
             self.hide()
             try:
                 install_dmg(path)
+                QMessageBox.information(
+                    self.parent(),
+                    tr("Install Complete"),
+                    tr("Update installed successfully. Please restart ATBCmder manually to apply the changes."),
+                )
             except Exception as exc:  # noqa: BLE001
                 QMessageBox.critical(
                     self.parent(),

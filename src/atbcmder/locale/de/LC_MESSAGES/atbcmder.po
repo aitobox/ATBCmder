@@ -1,5 +1,10 @@
 msgid ""
 msgstr ""
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
+"nguage-Team: atbcmder <de@li.org>\nLanguage: de\nMIME-Version: 1"
+".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
+"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "\n[Process exited with code %d]"
 msgstr "[Prozess mit Code %d beendet]"
@@ -6398,12 +6403,6 @@ msgstr ""
 msgid "Update URL not configured."
 msgstr "Update-URL nicht konfiguriert."
 
-#: src/atbcmder/ui/upgrade_dialog.py:256
-msgid "Update downloaded successfully. Install and restart now?"
-msgstr ""
-"Update erfolgreich heruntergeladen. Jetzt installieren und neu s"
-"tarten?"
-
 msgid "Updated files position:"
 msgstr "Aktualisierte Dateiposition:"
 
@@ -6844,4 +6843,24 @@ msgstr "🔗 Verbinden"
 
 msgid "🗑 Delete"
 msgstr "🗑 Löschen"
+
+msgid ""
+msgstr ""
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+"Update erfolgreich heruntergeladen. Jetzt installieren?\n(Bitte "
+"starten Sie ATBCmder nach der Installation manuell neu)"
+
+msgid "Install Complete"
+msgstr "Installation abgeschlossen"
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr ""
+"Update erfolgreich installiert. Bitte starten Sie ATBCmder manue"
+"ll neu."
 

@@ -253,14 +253,13 @@ class DownloadWorker(QThread):
 
 
 def install_dmg(dmg_path: str) -> None:
-    """Install ATBCmder from a downloaded DMG and relaunch the application.
+    """Install ATBCmder from a downloaded DMG.
 
     On macOS:
       1. Attaches the DMG with ``hdiutil attach``.
       2. Copies ``ATBCmder.app`` to ``/Applications/``.
       3. Detaches the DMG volume.
       4. Deletes the DMG file.
-      5. Relaunches via :func:`os.execv`.
 
       If any subprocess step fails, falls back to ``open <dmg_path>``.
 
@@ -313,15 +312,6 @@ def install_dmg(dmg_path: str) -> None:
 
         # Remove the downloaded DMG to reclaim disk space.
         os.remove(dmg_path)
-
-        # Relaunch the newly installed application bundle and quit this process.
-        subprocess.Popen(["open", "-a", "/Applications/ATBCmder.app"])
-        from PySide6.QtWidgets import QApplication as _QApp
-        app = _QApp.instance()
-        if app:
-            app.quit()
-        else:
-            sys.exit(0)
 
     except Exception:
         # Fallback: let macOS Finder open the DMG so the user can install manually.

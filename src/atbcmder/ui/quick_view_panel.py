@@ -330,7 +330,10 @@ class QuickViewContainer(QWidget):
             except ImportError:
                 pass
         if ext in MediaPanel.SUPPORTED_EXTENSIONS:
-            return MediaPanel(self)
+            panel = MediaPanel(self)
+            panel.audio_output.setMuted(True)
+            panel.osd_controls.set_volume_display(100, muted=True)
+            return panel
         if ext in DocumentPanel.SUPPORTED_EXTENSIONS:
             try:
                 import docx  # noqa: F401

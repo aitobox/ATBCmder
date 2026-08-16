@@ -337,3 +337,35 @@ def test_universal_viewer_dialog_fallback_on_load_error(tmp_path, qtbot, monkeyp
 
     # Should fall back to TextPanel without crashing
     assert isinstance(dlg.stack.currentWidget(), TextPanel)
+
+
+def test_universal_viewer_dialog_media_toolbar_hidden(tmp_path, qtbot):
+    """Test that top toolbar is hidden for media files and restored for text files."""
+    from atbcmder.ui.universal_viewer.media_panel import MediaPanel
+    vid_file = tmp_path / "movie.mp4"
+    txt_file = tmp_path / "readme.txt"
+    vid_file.write_text("dummy video")
+    txt_file.write_text("dummy text")
+
+    dlg = UniversalViewerDialog(str(vid_file), file_list=[str(vid_file), str(txt_file)])
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    # When opening video, current widget is MediaPanel and toolbar must be hidden
+    assert isinstance(dlg.stack.currentWidget(), MediaPanel)
+    assert dlg.toolbar.isHidden()
+
+    # Navigate to text file, toolbar must become visible with text actions
+    dlg.navigate_next_file()
+    assert isinstance(dlg.stack.currentWidget(), TextPanel)
+    assert not dlg.toolbar.isHidden()
+    assert dlg._action_text_mode.isVisible()
+    assert dlg._action_wrap.isVisible()
+
+    # Navigate back to video file, toolbar must hide again
+    dlg.navigate_prev_file()
+    assert isinstance(dlg.stack.currentWidget(), MediaPanel)
+    assert dlg.toolbar.isHidden()
+
+    dlg.close()
+

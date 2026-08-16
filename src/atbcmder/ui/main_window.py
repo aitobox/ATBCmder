@@ -2864,63 +2864,112 @@ class MainWindow(QMainWindow):
 
     def _on_audio_background_requested(self) -> None:
         # Create a background indicator in the right panel
-        if not hasattr(self, '_audio_bg_btn'):
-            btn = QToolButton(self.right_panel.bg_ops_container)
-            btn.setText(tr("🎵 Audio Playing"))
-            btn.setAutoRaise(True)
-            btn.clicked.connect(self._restore_audio_dialog)
-            self.right_panel.bg_ops_container.layout().addWidget(btn)
+        if not hasattr(self, '_audio_bg_widget'):
+            self._audio_bg_widget = QWidget(self.right_panel.bg_ops_container)
+            bg_layout = QHBoxLayout(self._audio_bg_widget)
+            bg_layout.setContentsMargins(2, 2, 2, 2)
+            bg_layout.setSpacing(4)
+            
+            self._audio_prev_btn = QToolButton()
+            self._audio_prev_btn.setText("⏮")
+            self._audio_prev_btn.clicked.connect(lambda: self._active_audio_player.play_previous() if self._active_audio_player else None)
+            
+            self._audio_play_btn = QToolButton()
+            self._audio_play_btn.setText("⏸" if self._active_audio_player and self._active_audio_player.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState else "▶")
+            self._audio_play_btn.clicked.connect(lambda: self._active_audio_player._toggle_play() if self._active_audio_player else None)
+            
+            self._audio_next_btn = QToolButton()
+            self._audio_next_btn.setText("⏭")
+            self._audio_next_btn.clicked.connect(lambda: self._active_audio_player.play_next() if self._active_audio_player else None)
+            
+            self._audio_marquee_label = QLabel("🎵 Audio Playing")
+            self._audio_marquee_label.setFixedWidth(120)
+            
+            self._audio_restore_btn = QToolButton()
+            self._audio_restore_btn.setText("↗")
+            self._audio_restore_btn.setToolTip(tr("Restore Audio Player"))
+            self._audio_restore_btn.clicked.connect(self._restore_audio_dialog)
+            
+            bg_layout.addWidget(self._audio_prev_btn)
+            bg_layout.addWidget(self._audio_play_btn)
+            bg_layout.addWidget(self._audio_next_btn)
+            bg_layout.addWidget(self._audio_marquee_label)
+            bg_layout.addWidget(self._audio_restore_btn)
+            
+            self.right_panel.bg_ops_container.layout().addWidget(self._audio_bg_widget)
             self.right_panel.bg_ops_container.setVisible(True)
-            self._audio_bg_btn = btn
             
             self._audio_marquee_timer = QTimer(self)
             self._audio_marquee_timer.timeout.connect(self._update_audio_marquee)
             
+            if self._active_audio_player:
+                self._active_audio_player.player.playbackStateChanged.connect(self._update_audio_play_btn_state)
+            
             if self._active_audio_player and self._active_audio_player.filepaths:
                 current_file = self._active_audio_player.filepaths[self._active_audio_player.current_index]
-                self._audio_marquee_text = os.path.basename(current_file)
+                from atbcmder.ui.audio_player_dialog import extract_audio_metadata
+                title, artist, _, _ = extract_audio_metadata(current_file)
+                self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
             else:
                 self._audio_marquee_text = "Audio Playing"
                 
             self._audio_marquee_pos = 0
             self._audio_marquee_timer.start(250)
+            
+        else:
+            self._audio_bg_widget.setVisible(True)
+            self._audio_marquee_timer.start(250)
+            if self._active_audio_player:
+                self._update_audio_play_btn_state(self._active_audio_player.player.playbackState())
+                current_file = self._active_audio_player.filepaths[self._active_audio_player.current_index]
+                from atbcmder.ui.audio_player_dialog import extract_audio_metadata
+                title, artist, _, _ = extract_audio_metadata(current_file)
+                self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
+
+    def _update_audio_play_btn_state(self, state: QMediaPlayer.PlaybackState) -> None:
+        if hasattr(self, '_audio_play_btn'):
+            self._audio_play_btn.setText("⏸" if state == QMediaPlayer.PlaybackState.PlayingState else "▶")
 
     def _update_audio_marquee(self) -> None:
-        if hasattr(self, '_audio_bg_btn') and hasattr(self, '_audio_marquee_text'):
+        if hasattr(self, '_audio_marquee_label') and hasattr(self, '_audio_marquee_text'):
             text = self._audio_marquee_text
             if len(text) <= 15:
-                self._audio_bg_btn.setText(f"🎵 Audio Playing - {text}")
+                self._audio_marquee_label.setText(f"🎵 {text}")
             else:
                 display_text = (text + " *** " + text)[self._audio_marquee_pos : self._audio_marquee_pos + 15]
-                self._audio_bg_btn.setText(f"🎵 Audio Playing - {display_text}")
+                self._audio_marquee_label.setText(f"🎵 {display_text}")
                 self._audio_marquee_pos = (self._audio_marquee_pos + 1) % (len(text) + 5)
             
     def _on_audio_track_changed(self, filepath: str) -> None:
-        if hasattr(self, '_audio_bg_btn'):
-            self._audio_marquee_text = os.path.basename(filepath)
+        if hasattr(self, '_audio_marquee_label'):
+            from atbcmder.ui.audio_player_dialog import extract_audio_metadata
+            title, artist, _, _ = extract_audio_metadata(filepath)
+            self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
             self._audio_marquee_pos = 0
-            self._audio_bg_btn.setToolTip(filepath)
+            self._audio_marquee_label.setToolTip(self._audio_marquee_text)
             
     def _restore_audio_dialog(self) -> None:
         if self._active_audio_player:
             self._active_audio_player.showNormal()
             self._active_audio_player.raise_()
             self._active_audio_player.activateWindow()
-            if hasattr(self, '_audio_bg_btn'):
+            if hasattr(self, '_audio_bg_widget'):
                 self._audio_marquee_timer.stop()
-                self._audio_marquee_timer.deleteLater()
-                delattr(self, '_audio_marquee_timer')
-                self._audio_bg_btn.deleteLater()
-                delattr(self, '_audio_bg_btn')
+                self._audio_bg_widget.setVisible(False)
+                # Disconnect the state changed signal so it doesn't leak memory on multiple hides/shows
+                try:
+                    self._active_audio_player.player.playbackStateChanged.disconnect(self._update_audio_play_btn_state)
+                except Exception:
+                    pass
 
     def _on_audio_player_finished(self) -> None:
         self._active_audio_player = None
-        if hasattr(self, '_audio_bg_btn'):
+        if hasattr(self, '_audio_bg_widget'):
             self._audio_marquee_timer.stop()
             self._audio_marquee_timer.deleteLater()
             delattr(self, '_audio_marquee_timer')
-            self._audio_bg_btn.deleteLater()
-            delattr(self, '_audio_bg_btn')
+            self._audio_bg_widget.deleteLater()
+            delattr(self, '_audio_bg_widget')
 
     def cmd_SpotlightSearch(self) -> None:
         """Run a macOS Spotlight search via mdfind and navigate to results.

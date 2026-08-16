@@ -1,14 +1,61 @@
 from __future__ import annotations
 import os
-from PySide6.QtCore import QUrl, Signal, Qt
-from PySide6.QtGui import QFont, QIcon, QCloseEvent
+from PySide6.QtCore import QUrl, Signal, Qt, QModelIndex
+from PySide6.QtGui import QFont, QIcon, QCloseEvent, QPixmap, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QListWidget, QPushButton, 
-    QWidget, QListWidgetItem, QLabel, QSlider
+    QWidget, QListWidgetItem, QLabel, QSlider, QAbstractItemView
 )
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
 from atbcmder.core.i18n import tr
 
+try:
+    import mutagen
+    MUTAGEN_AVAILABLE = True
+except ImportError:
+    MUTAGEN_AVAILABLE = False
+
+
+def extract_audio_metadata(filepath: str) -> tuple[str, str, str, bytes | None]:
+    """Returns (title, artist, album, cover_art_bytes)"""
+    title = os.path.basename(filepath)
+    artist = tr("Unknown Artist")
+    album = tr("Unknown Album")
+    art_data = None
+    
+    if not MUTAGEN_AVAILABLE:
+        return title, artist, album, art_data
+        
+    try:
+        f = mutagen.File(filepath)
+        if not f:
+            return title, artist, album, art_data
+            
+        t = f.get("TIT2") or f.get("title") or f.get("©nam")
+        if t: title = str(t[0] if isinstance(t, list) else t)
+        
+        a = f.get("TPE1") or f.get("artist") or f.get("©ART")
+        if a: artist = str(a[0] if isinstance(a, list) else a)
+        
+        al = f.get("TALB") or f.get("album") or f.get("©alb")
+        if al: album = str(al[0] if isinstance(al, list) else al)
+        
+        if hasattr(f, "tags") and f.tags:
+            for key, tag in f.tags.items():
+                if key.startswith("APIC:"):
+                    art_data = tag.data
+                    break
+                elif key == "covr":
+                    art_data = tag[0] if isinstance(tag, list) else tag
+                    break
+                    
+        if not art_data and hasattr(f, "pictures") and f.pictures:
+            art_data = f.pictures[0].data
+            
+    except Exception as e:
+        print(f"Error parsing metadata for {filepath}: {e}")
+        
+    return title, artist, album, art_data
 
 class JumpSlider(QSlider):
     def mousePressEvent(self, ev) -> None:
@@ -100,14 +147,16 @@ class AudioPlayerDialog(QDialog):
         left_layout = QVBoxLayout()
         left_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
-        # Huge music icon placeholder
+        # Huge music icon placeholder or Cover Art
         self.cover_label = QLabel("🎵")
         font = QFont()
         font.setPointSize(100)
         self.cover_label.setFont(font)
         self.cover_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.cover_label.setFixedSize(250, 250)
+        self.cover_label.setStyleSheet("background-color: #2c2c2c; color: #555; border-radius: 15px;")
         
-        # Track Name
+        # Track Name & Artist
         self.track_name_label = QLabel(tr("No track selected"))
         name_font = QFont()
         name_font.setPointSize(16)
@@ -115,6 +164,13 @@ class AudioPlayerDialog(QDialog):
         self.track_name_label.setFont(name_font)
         self.track_name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.track_name_label.setWordWrap(True)
+        
+        self.artist_album_label = QLabel("")
+        aa_font = QFont()
+        aa_font.setPointSize(12)
+        self.artist_album_label.setFont(aa_font)
+        self.artist_album_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.artist_album_label.setStyleSheet("color: #555;")
         
         # Progress Bar and Time Labels
         progress_layout = QHBoxLayout()
@@ -141,6 +197,7 @@ class AudioPlayerDialog(QDialog):
         left_layout.addWidget(self.cover_label)
         left_layout.addSpacing(20)
         left_layout.addWidget(self.track_name_label)
+        left_layout.addWidget(self.artist_album_label)
         left_layout.addSpacing(20)
         left_layout.addLayout(progress_layout)
         left_layout.addSpacing(20)
@@ -149,8 +206,20 @@ class AudioPlayerDialog(QDialog):
         
         # Right Panel (Playlist)
         self.playlist_widget = QListWidget(self)
+        self.playlist_widget.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
+        
         for path in filepaths:
-            self.playlist_widget.addItem(os.path.basename(path))
+            title, artist, _, _ = extract_audio_metadata(path)
+            item_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
+            item = QListWidgetItem(item_text)
+            item.setData(Qt.ItemDataRole.UserRole, path)
+            self.playlist_widget.addItem(item)
+            
+        # Delete shortcut
+        self.delete_shortcut = QShortcut(QKeySequence(Qt.Key.Key_Delete), self.playlist_widget)
+        self.delete_shortcut.activated.connect(self._delete_selected_track)
+        self.backspace_shortcut = QShortcut(QKeySequence(Qt.Key.Key_Backspace), self.playlist_widget)
+        self.backspace_shortcut.activated.connect(self._delete_selected_track)
             
         main_layout.addLayout(left_layout, stretch=3)
         main_layout.addWidget(self.playlist_widget, stretch=2)
@@ -167,6 +236,7 @@ class AudioPlayerDialog(QDialog):
         # Connect signals
         self.playlist_widget.itemActivated.connect(self._on_playlist_double_clicked)
         self.playlist_widget.itemDoubleClicked.connect(self._on_playlist_double_clicked)
+        self.playlist_widget.model().rowsMoved.connect(self._on_playlist_reordered)
         self.play_btn.clicked.connect(self._toggle_play)
         self.prev_btn.clicked.connect(self.play_previous)
         self.next_btn.clicked.connect(self.play_next)
@@ -192,7 +262,11 @@ class AudioPlayerDialog(QDialog):
 
         self.playlist_widget.clear()
         for path in self.filepaths:
-            self.playlist_widget.addItem(os.path.basename(path))
+            title, artist, _, _ = extract_audio_metadata(path)
+            item_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
+            item = QListWidgetItem(item_text)
+            item.setData(Qt.ItemDataRole.UserRole, path)
+            self.playlist_widget.addItem(item)
 
         self.play_track(0)
                 
@@ -200,11 +274,35 @@ class AudioPlayerDialog(QDialog):
         if 0 <= index < len(self.filepaths):
             self.current_index = index
             self.playlist_widget.setCurrentRow(index)
-            self.track_name_label.setText(os.path.basename(self.filepaths[index]))
+            
+            filepath = self.filepaths[index]
+            title, artist, album, art_data = extract_audio_metadata(filepath)
+            
+            self.track_name_label.setText(title)
+            self.artist_album_label.setText(f"{artist} • {album}")
+            
+            if art_data:
+                pixmap = QPixmap()
+                if pixmap.loadFromData(art_data):
+                    pixmap = pixmap.scaled(250, 250, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
+                    self.cover_label.setPixmap(pixmap)
+                    self.cover_label.setText("")
+                else:
+                    self._set_default_cover()
+            else:
+                self._set_default_cover()
+                
             self.player.stop()
-            self.player.setSource(QUrl.fromLocalFile(self.filepaths[index]))
+            self.player.setSource(QUrl.fromLocalFile(filepath))
             self.player.play()
-            self.track_changed.emit(self.filepaths[index])
+            self.track_changed.emit(filepath)
+            
+    def _set_default_cover(self) -> None:
+        self.cover_label.setText("🎵")
+        font = QFont()
+        font.setPointSize(100)
+        self.cover_label.setFont(font)
+        self.cover_label.setStyleSheet("background-color: #2c2c2c; color: #555; border-radius: 15px;")
             
     def play_next(self) -> None:
         if self.filepaths:
@@ -218,6 +316,41 @@ class AudioPlayerDialog(QDialog):
             
     def _on_playlist_double_clicked(self, item: QListWidgetItem) -> None:
         self.play_track(self.playlist_widget.row(item))
+        
+    def _on_playlist_reordered(self, parent: QModelIndex, start: int, end: int, destination: QModelIndex, row: int) -> None:
+        # Re-sync filepaths from the list widget items
+        new_filepaths = []
+        for i in range(self.playlist_widget.count()):
+            new_filepaths.append(self.playlist_widget.item(i).data(Qt.ItemDataRole.UserRole))
+            
+        # Update current index
+        if self.filepaths and 0 <= self.current_index < len(self.filepaths):
+            current_path = self.filepaths[self.current_index]
+            try:
+                self.current_index = new_filepaths.index(current_path)
+            except ValueError:
+                self.current_index = 0
+                
+        self.filepaths = new_filepaths
+
+    def _delete_selected_track(self) -> None:
+        selected = self.playlist_widget.selectedItems()
+        if not selected:
+            return
+            
+        row = self.playlist_widget.row(selected[0])
+        
+        # Prevent removing the last track
+        if len(self.filepaths) <= 1:
+            return
+            
+        self.playlist_widget.takeItem(row)
+        del self.filepaths[row]
+        
+        if row == self.current_index:
+            self.play_track(min(row, len(self.filepaths) - 1))
+        elif row < self.current_index:
+            self.current_index -= 1
         
     def _toggle_play(self) -> None:
         if self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:

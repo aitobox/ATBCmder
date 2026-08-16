@@ -1,12 +1,31 @@
+"""MediaPanel — Feature-rich audio and video player panel for Universal Viewer and Quick View."""
 from __future__ import annotations
+
+import datetime
 import os
-from PySide6.QtCore import QUrl, Qt, QEvent
-from PySide6.QtGui import QPixmap, QImage, QFont
-from PySide6.QtWidgets import QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QSlider, QStyle, QWidget, QStackedWidget
+from typing import Optional
+
+from PySide6.QtCore import Qt, QUrl, QTimer, QPoint, QEvent, Signal
+from PySide6.QtGui import (
+    QPixmap, QImage, QFont, QKeyEvent, QMouseEvent, QWheelEvent,
+    QGuiApplication
+)
+from PySide6.QtWidgets import (
+    QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QSlider,
+    QWidget, QStackedWidget, QFileDialog, QApplication, QMainWindow
+)
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
 from PySide6.QtMultimediaWidgets import QVideoWidget
+
 from .base_panel import BaseViewerPanel
+from .subtitle_overlay import SubtitleOverlayWidget
+from .video_osd_overlay import VideoOsdControls, VideoHudFeedback, format_time_ms
+from .playlist_popup import PlaylistPopup
 from atbcmder.core.i18n import tr
+from atbcmder.core.media_helpers import (
+    SubtitleTrack, find_subtitles_for_video, find_sibling_videos,
+    PlaybackHistoryManager
+)
 
 try:
     import mutagen
@@ -14,109 +33,157 @@ try:
 except ImportError:
     MUTAGEN_AVAILABLE = False
 
-def _format_time(ms: int) -> str:
-    s = max(0, ms // 1000)
-    m, s = divmod(s, 60)
-    h, m = divmod(m, 60)
-    if h > 0:
-        return f"{h:02d}:{m:02d}:{s:02d}"
-    return f"{m:02d}:{s:02d}"
 
-class FullScreenVideoWidget(QVideoWidget):
-    def __init__(self, parent=None):
+class VideoSurfaceWidget(QVideoWidget):
+    """Video widget with rich mouse event handling (click, double click, wheel, move tracking)."""
+
+    def __init__(self, panel: MediaPanel, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
-        self.panel = None
+        self.panel: MediaPanel = panel
+        self.setMouseTracking(True)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
-    def mouseDoubleClickEvent(self, event):
-        if self.panel:
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
             self.panel.toggle_fullscreen()
+            event.accept()
+        else:
+            super().mouseDoubleClickEvent(event)
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            # Single click toggles play/pause
+            self.panel.toggle_play()
+            event.accept()
+        else:
+            super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        self.panel.on_user_active()
+        super().mouseMoveEvent(event)
+
+    def wheelEvent(self, event: QWheelEvent) -> None:
+        delta = event.angleDelta().y()
+        if delta > 0:
+            self.panel.adjust_volume(5)
+        elif delta < 0:
+            self.panel.adjust_volume(-5)
         event.accept()
-        
-    def keyPressEvent(self, event):
-        if event.key() == Qt.Key.Key_Escape and self.window().isFullScreen():
-            if self.panel:
-                self.panel.toggle_fullscreen()
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if self.panel.handle_key_event(event):
             event.accept()
         else:
             super().keyPressEvent(event)
 
 
+class VideoContainer(QWidget):
+    """Container holding the QVideoWidget, SubtitleOverlay, HUD, and floating OSD controls."""
+
+    def __init__(self, panel: MediaPanel, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+        self.panel: MediaPanel = panel
+        self.setMouseTracking(True)
+
+        self.video_widget = VideoSurfaceWidget(panel, self)
+        self.subtitle_overlay = SubtitleOverlayWidget(self)
+        self.hud_feedback = VideoHudFeedback(self)
+
+        self.layout = QVBoxLayout(self)
+        self.layout.setContentsMargins(0, 0, 0, 0)
+        self.layout.setSpacing(0)
+        self.layout.addWidget(self.video_widget)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        # Match overlay geometry with container geometry
+        r = self.rect()
+        self.subtitle_overlay.setGeometry(r)
+        self.hud_feedback.setGeometry(r)
+
+    def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        self.panel.on_user_active()
+        super().mouseMoveEvent(event)
+
+
 class AudioWidget(QWidget):
-    def __init__(self, parent=None):
+    """Music cover art and metadata display for audio files."""
+
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.layout = QVBoxLayout(self)
         self.layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.layout.setSpacing(20)
-        
+        self.layout.setSpacing(16)
+
         self.cover_label = QLabel(self)
         self.cover_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.cover_label.setFixedSize(300, 300)
-        self.cover_label.setStyleSheet("background-color: #222; border-radius: 10px;")
-        
-        self.title_label = QLabel(tr("Unknown Title"))
+        self.cover_label.setFixedSize(280, 280)
+        self.cover_label.setStyleSheet("background-color: #1E293B; border-radius: 14px; border: 1px solid #334155;")
+
+        self.title_label = QLabel(tr("Unknown Title"), self)
         title_font = QFont()
-        title_font.setPointSize(24)
+        title_font.setPointSize(20)
         title_font.setBold(True)
         self.title_label.setFont(title_font)
         self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        
-        self.artist_label = QLabel(tr("Unknown Artist"))
+        self.title_label.setStyleSheet("color: #F8FAFC;")
+
+        self.artist_label = QLabel(tr("Unknown Artist"), self)
         artist_font = QFont()
-        artist_font.setPointSize(16)
+        artist_font.setPointSize(15)
         self.artist_label.setFont(artist_font)
         self.artist_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.artist_label.setStyleSheet("color: #888;")
-        
-        self.album_label = QLabel(tr("Unknown Album"))
+        self.artist_label.setStyleSheet("color: #94A3B8;")
+
+        self.album_label = QLabel(tr("Unknown Album"), self)
         album_font = QFont()
-        album_font.setPointSize(14)
+        album_font.setPointSize(13)
         self.album_label.setFont(album_font)
         self.album_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.album_label.setStyleSheet("color: #666;")
-        
+        self.album_label.setStyleSheet("color: #64748B;")
+
         self.layout.addStretch()
         self.layout.addWidget(self.cover_label)
         self.layout.addWidget(self.title_label)
         self.layout.addWidget(self.artist_label)
         self.layout.addWidget(self.album_label)
         self.layout.addStretch()
-        
+
         self.setDefaultCover()
 
-    def setDefaultCover(self):
+    def setDefaultCover(self) -> None:
         self.cover_label.setText("🎵")
         font = QFont()
-        font.setPointSize(100)
+        font.setPointSize(90)
         self.cover_label.setFont(font)
-        self.cover_label.setStyleSheet("background-color: #2c2c2c; color: #555; border-radius: 15px;")
-        
-    def loadMetadata(self, filepath: str):
+        self.cover_label.setStyleSheet("background-color: #1E293B; color: #64748B; border-radius: 14px; border: 1px solid #334155;")
+
+    def loadMetadata(self, filepath: str) -> None:
         self.title_label.setText(os.path.basename(filepath))
         self.artist_label.setText(tr("Unknown Artist"))
         self.album_label.setText(tr("Unknown Album"))
         self.setDefaultCover()
-        
+
         if not MUTAGEN_AVAILABLE:
             return
-            
+
         try:
             f = mutagen.File(filepath)
             if f is None:
                 return
-                
-            # Mutagen provides dictionary-like access to tags, but types can be lists.
+
             title = f.get("TIT2") or f.get("title") or f.get("©nam")
             if title:
                 self.title_label.setText(str(title[0] if isinstance(title, list) else title))
-                
+
             artist = f.get("TPE1") or f.get("artist") or f.get("©ART")
             if artist:
                 self.artist_label.setText(str(artist[0] if isinstance(artist, list) else artist))
-                
+
             album = f.get("TALB") or f.get("album") or f.get("©alb")
             if album:
                 self.album_label.setText(str(album[0] if isinstance(album, list) else album))
-                
+
             art_data = None
             if hasattr(f, "tags") and f.tags:
                 for key, tag in f.tags.items():
@@ -126,210 +193,595 @@ class AudioWidget(QWidget):
                     elif key == "covr":
                         art_data = tag[0] if isinstance(tag, list) else tag
                         break
-            
+
             if not art_data and hasattr(f, "pictures") and f.pictures:
                 art_data = f.pictures[0].data
 
             if art_data:
                 pixmap = QPixmap()
                 if pixmap.loadFromData(art_data):
-                    pixmap = pixmap.scaled(300, 300, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
+                    pixmap = pixmap.scaled(
+                        280, 280,
+                        Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                        Qt.TransformationMode.SmoothTransformation
+                    )
                     self.cover_label.setPixmap(pixmap)
                     self.cover_label.setText("")
-        except Exception as e:
-            print(f"Error parsing metadata for {filepath}: {e}")
+        except Exception:
+            pass
+
 
 class MediaPanel(BaseViewerPanel):
-    AUDIO_EXTENSIONS = frozenset({".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac"})
-    VIDEO_EXTENSIONS = frozenset({".mp4", ".mkv", ".avi", ".mov", ".webm"})
+    """Universal Viewer media playback panel supporting video, audio, subtitles, playlists, and OSD."""
+
+    AUDIO_EXTENSIONS = frozenset({".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac", ".wma", ".aiff"})
+    VIDEO_EXTENSIONS = frozenset({".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv", ".wmv", ".m4v", ".ts"})
     SUPPORTED_EXTENSIONS = frozenset(AUDIO_EXTENSIONS | VIDEO_EXTENSIONS)
     REQUIRED_PACKAGES = []
 
-    def __init__(self, parent=None):
+    file_changed = Signal(str)
+
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
-        self.layout = QVBoxLayout(self)
-        self.layout.setContentsMargins(0, 0, 0, 0)
-        self.layout.setSpacing(0)
-        
+        self.filepath: str = ""
+        self.is_video_mode: bool = True
+        self.sibling_videos: list[str] = []
+        self.sibling_index: int = -1
+
+        # Subtitle state
+        self.subtitle_paths: list[str] = []
+        self.current_subtitle_track: Optional[SubtitleTrack] = None
+        self.active_subtitle_index: int = -1
+
+        # Playback configuration
+        self.playback_rates: list[float] = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
+        self.current_rate_idx: int = 2  # 1.0x
+        self.loop_mode: str = "none"  # "none", "single", "playlist"
+        self.rotation_degrees: int = 0
+        self.history_mgr = PlaybackHistoryManager()
+
+        # Layout
+        self.main_layout = QVBoxLayout(self)
+        self.main_layout.setContentsMargins(0, 0, 0, 0)
+        self.main_layout.setSpacing(0)
+
+        # Player setup
         self.player = QMediaPlayer(self)
         self.audio_output = QAudioOutput(self)
         self.player.setAudioOutput(self.audio_output)
-        
-        self.display_stack = QStackedWidget(self)
-        self.layout.addWidget(self.display_stack, stretch=1)
-        
-        self.video_widget = FullScreenVideoWidget(self)
-        self.video_widget.panel = self
-        self.player.setVideoOutput(self.video_widget)
-        
-        self.audio_widget = AudioWidget(self)
-        
-        self.display_stack.addWidget(self.video_widget)
-        self.display_stack.addWidget(self.audio_widget)
-        
-        # Container for all controls so we can hide them in fullscreen
-        self.controls_widget = QWidget(self)
-        self.controls_layout = QVBoxLayout(self.controls_widget)
-        self.controls_layout.setContentsMargins(5, 5, 5, 5)
-        
-        # Progress Bar Layout
-        progress_layout = QHBoxLayout()
-        self.time_label = QLabel("00:00")
-        self.duration_label = QLabel("00:00")
-        
-        self.progress_slider = QSlider(Qt.Orientation.Horizontal)
-        self.progress_slider.setRange(0, 0)
-        self.progress_slider.sliderMoved.connect(self._seek)
-        
-        progress_layout.addWidget(self.time_label)
-        progress_layout.addWidget(self.progress_slider)
-        progress_layout.addWidget(self.duration_label)
-        self.controls_layout.addLayout(progress_layout)
+        self.audio_output.setVolume(1.0)
 
-        # Controls Layout
-        ctrl_layout = QHBoxLayout()
-        
-        self.play_btn = QPushButton(tr("Play"))
-        self.play_btn.clicked.connect(self._toggle_play)
-        
-        self.rewind_btn = QPushButton(tr("⏪ 10s"))
-        self.rewind_btn.clicked.connect(lambda: self._skip(-10000))
-        
-        self.forward_btn = QPushButton(tr("10s ⏩"))
-        self.forward_btn.clicked.connect(lambda: self._skip(10000))
-        
-        self.fullscreen_btn = QPushButton(tr("Fullscreen"))
-        self.fullscreen_btn.clicked.connect(self.toggle_fullscreen)
-        
-        self.volume_label = QLabel("🔊")
-        self.volume_slider = QSlider(Qt.Orientation.Horizontal)
-        self.volume_slider.setRange(0, 100)
-        self.volume_slider.setValue(100)
-        self.volume_slider.setMaximumWidth(100)
-        self.volume_slider.valueChanged.connect(self._set_volume)
-        
-        ctrl_layout.addStretch()
-        ctrl_layout.addWidget(self.rewind_btn)
-        ctrl_layout.addWidget(self.play_btn)
-        ctrl_layout.addWidget(self.forward_btn)
-        ctrl_layout.addWidget(self.fullscreen_btn)
-        ctrl_layout.addStretch()
-        ctrl_layout.addWidget(self.volume_label)
-        ctrl_layout.addWidget(self.volume_slider)
-        
-        self.controls_layout.addLayout(ctrl_layout)
-        self.layout.addWidget(self.controls_widget)
-        
-        # Signal Connections
-        self.player.positionChanged.connect(self._position_changed)
-        self.player.durationChanged.connect(self._duration_changed)
-        self.player.playbackStateChanged.connect(self._state_changed)
+        # Stacks (Video / Audio)
+        self.display_stack = QStackedWidget(self)
+        self.main_layout.addWidget(self.display_stack, stretch=1)
+
+        self.video_container = VideoContainer(self, self)
+        self.player.setVideoOutput(self.video_container.video_widget)
+
+        self.audio_widget = AudioWidget(self)
+        self.display_stack.addWidget(self.video_container)
+        self.display_stack.addWidget(self.audio_widget)
+
+        # OSD Controls Bar
+        self.osd_controls = VideoOsdControls(self)
+        self.main_layout.addWidget(self.osd_controls)
+
+        # Inactivity timer for auto-hiding OSD and mouse cursor in fullscreen
+        self._inactivity_timer = QTimer(self)
+        self._inactivity_timer.setInterval(2500)
+        self._inactivity_timer.timeout.connect(self._on_inactivity_timeout)
+
+        # Signals
+        self._connect_signals()
+
+    def _connect_signals(self) -> None:
+        # Player signals
+        self.player.positionChanged.connect(self._on_position_changed)
+        self.player.durationChanged.connect(self._on_duration_changed)
+        self.player.playbackStateChanged.connect(self._on_playback_state_changed)
+        self.player.mediaStatusChanged.connect(self._on_media_status_changed)
+
+        # OSD Controls signals
+        self.osd_controls.play_pause_clicked.connect(self.toggle_play)
+        self.osd_controls.seek_requested.connect(self.seek)
+        self.osd_controls.skip_relative_requested.connect(self.skip_relative)
+        self.osd_controls.prev_video_clicked.connect(self.prev_video)
+        self.osd_controls.next_video_clicked.connect(self.next_video)
+        self.osd_controls.speed_changed.connect(self.set_playback_rate)
+        self.osd_controls.volume_changed.connect(self.set_volume)
+        self.osd_controls.mute_toggled.connect(self.toggle_mute)
+        self.osd_controls.subtitle_track_selected.connect(self.select_subtitle_track)
+        self.osd_controls.loop_mode_toggled.connect(self.toggle_loop_mode)
+        self.osd_controls.rotate_clicked.connect(self.rotate_video)
+        self.osd_controls.aspect_ratio_clicked.connect(self.cycle_aspect_ratio)
+        self.osd_controls.snapshot_clicked.connect(self.capture_snapshot)
+        self.osd_controls.playlist_clicked.connect(self.show_playlist_popup)
+        self.osd_controls.fullscreen_toggled.connect(self.toggle_fullscreen)
 
     def load(self, filepath: str) -> None:
+        """Load media file and initialize subtitle detection, playlist and resume."""
         self._is_loaded = True
-        ext = os.path.splitext(filepath)[1].lower()
-        if ext in self.AUDIO_EXTENSIONS:
-            self.display_stack.setCurrentWidget(self.audio_widget)
-            self.audio_widget.loadMetadata(filepath)
-            self.fullscreen_btn.hide()
+        self.filepath = os.path.abspath(filepath)
+        ext = os.path.splitext(self.filepath)[1].lower()
+
+        self.is_video_mode = ext not in self.AUDIO_EXTENSIONS
+        if self.is_video_mode:
+            self.display_stack.setCurrentWidget(self.video_container)
+            self.osd_controls.btn_rotate.show()
+            self.osd_controls.btn_aspect.show()
+            self.osd_controls.btn_snapshot.show()
+            self.osd_controls.btn_subtitles.show()
+            self.osd_controls.btn_fullscreen.show()
+            self._load_subtitles()
+            self._load_playlist()
         else:
-            self.display_stack.setCurrentWidget(self.video_widget)
-            self.fullscreen_btn.show()
-            
-        self.player.setSource(QUrl.fromLocalFile(filepath))
+            self.display_stack.setCurrentWidget(self.audio_widget)
+            self.audio_widget.loadMetadata(self.filepath)
+            self.osd_controls.btn_rotate.hide()
+            self.osd_controls.btn_aspect.hide()
+            self.osd_controls.btn_snapshot.hide()
+            self.osd_controls.btn_subtitles.hide()
+            self.osd_controls.btn_fullscreen.hide()
+
+        self.player.setSource(QUrl.fromLocalFile(self.filepath))
         self.player.play()
 
-    def _toggle_play(self):
+        # Check playback history resume
+        saved_pos = self.history_mgr.get_position(self.filepath)
+        if saved_pos and saved_pos > 3000:
+            QTimer.singleShot(150, lambda: self._apply_resume_position(saved_pos))
+
+    def _apply_resume_position(self, pos_ms: int) -> None:
+        self.player.setPosition(pos_ms)
+        self.show_hud("⏱", tr("Resumed from %s") % format_time_ms(pos_ms))
+
+    def _load_subtitles(self) -> None:
+        self.subtitle_paths = find_subtitles_for_video(self.filepath)
+        track_names = [os.path.basename(p) for p in self.subtitle_paths]
+
+        if self.subtitle_paths:
+            # Auto-select first matching subtitle
+            self.select_subtitle_track(0)
+        else:
+            self.current_subtitle_track = None
+            self.active_subtitle_index = -1
+            self.video_container.subtitle_overlay.clear_text()
+            self.osd_controls.update_subtitles_menu([], -1)
+
+    def _load_playlist(self) -> None:
+        self.sibling_videos, self.sibling_index = find_sibling_videos(
+            self.filepath, self.VIDEO_EXTENSIONS
+        )
+        has_siblings = len(self.sibling_videos) > 1
+        self.osd_controls.btn_prev.setEnabled(has_siblings)
+        self.osd_controls.btn_next.setEnabled(has_siblings)
+        self.osd_controls.btn_playlist.setEnabled(has_siblings)
+
+    # ------------------------------------------------------------------
+    # Playback Actions
+    # ------------------------------------------------------------------
+
+    def toggle_play(self) -> None:
         if self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:
             self.player.pause()
+            self.show_hud("⏸", tr("Paused"))
         else:
             self.player.play()
+            self.show_hud("▶", tr("Playing"))
 
-    def _skip(self, offset_ms: int):
-        new_pos = max(0, min(self.player.position() + offset_ms, self.player.duration()))
+    def seek(self, position_ms: int) -> None:
+        self.player.setPosition(position_ms)
+
+    def skip_relative(self, offset_ms: int) -> None:
+        dur = self.player.duration()
+        new_pos = max(0, min(self.player.position() + offset_ms, dur))
         self.player.setPosition(new_pos)
+        icon = "⏩" if offset_ms > 0 else "⏪"
+        sign = "+" if offset_ms > 0 else ""
+        text = f"{sign}{offset_ms // 1000}s ({format_time_ms(new_pos)} / {format_time_ms(dur)})"
+        self.show_hud(icon, text)
 
-    def _seek(self, position: int):
-        self.player.setPosition(position)
-        
-    def _set_volume(self, value: int):
-        self.audio_output.setVolume(value / 100.0)
+    def step_frame(self, forward: bool = True) -> None:
+        """Step video frame-by-frame forward or backward (approx 100ms per step)."""
+        if self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:
+            self.player.pause()
+        offset = 100 if forward else -100
+        self.skip_relative(offset)
 
-    def _position_changed(self, position: int):
-        if not self.progress_slider.isSliderDown():
-            self.progress_slider.setValue(position)
-        self.time_label.setText(_format_time(position))
+    def set_playback_rate(self, rate: float) -> None:
+        self.player.setPlaybackRate(rate)
+        self.osd_controls.set_speed_display(rate)
+        self.show_hud("⚡", f"{rate:.2f}".rstrip('0').rstrip('.') + "x " + tr("Speed"))
 
-    def _duration_changed(self, duration: int):
-        self.progress_slider.setRange(0, duration)
-        self.duration_label.setText(_format_time(duration))
-        
-    def _state_changed(self, state):
-        if state == QMediaPlayer.PlaybackState.PlayingState:
-            self.play_btn.setText(tr("Pause"))
+    def cycle_playback_rate(self, increase: bool = True) -> None:
+        if increase:
+            self.current_rate_idx = min(len(self.playback_rates) - 1, self.current_rate_idx + 1)
         else:
-            self.play_btn.setText(tr("Play"))
+            self.current_rate_idx = max(0, self.current_rate_idx - 1)
+        rate = self.playback_rates[self.current_rate_idx]
+        self.set_playback_rate(rate)
 
-    def showEvent(self, event):
+    def reset_playback_rate(self) -> None:
+        self.current_rate_idx = 2  # 1.0x
+        self.set_playback_rate(1.0)
+
+    def adjust_volume(self, delta_pct: int) -> None:
+        curr_vol = int(round(self.audio_output.volume() * 100))
+        new_vol = max(0, min(100, curr_vol + delta_pct))
+        self.set_volume(new_vol)
+
+    def set_volume(self, vol_pct: int) -> None:
+        self.audio_output.setMuted(False)
+        self.audio_output.setVolume(vol_pct / 100.0)
+        self.osd_controls.set_volume_display(vol_pct, muted=False)
+        icon = "🔊" if vol_pct > 30 else ("🔉" if vol_pct > 0 else "🔇")
+        self.show_hud(icon, f"{vol_pct}%", progress=vol_pct)
+
+    def toggle_mute(self) -> None:
+        is_muted = not self.audio_output.isMuted()
+        self.audio_output.setMuted(is_muted)
+        vol_pct = int(round(self.audio_output.volume() * 100))
+        self.osd_controls.set_volume_display(vol_pct, muted=is_muted)
+        if is_muted:
+            self.show_hud("🔇", tr("Muted"), progress=0)
+        else:
+            self.show_hud("🔊", f"{vol_pct}%", progress=vol_pct)
+
+    def toggle_loop_mode(self) -> None:
+        if self.loop_mode == "none":
+            self.loop_mode = "single"
+            self.osd_controls.btn_loop.setText("🔂")
+            self.osd_controls.btn_loop.setToolTip(tr("Loop: Single Track (L)"))
+            self.show_hud("🔂", tr("Loop: Single Track"))
+        elif self.loop_mode == "single":
+            self.loop_mode = "playlist"
+            self.osd_controls.btn_loop.setText("🔁")
+            self.osd_controls.btn_loop.setToolTip(tr("Loop: Entire Playlist (L)"))
+            self.show_hud("🔁", tr("Loop: Playlist"))
+        else:
+            self.loop_mode = "none"
+            self.osd_controls.btn_loop.setText("➡️")
+            self.osd_controls.btn_loop.setToolTip(tr("Loop: Off (L)"))
+            self.show_hud("➡️", tr("Loop: Off"))
+
+    def rotate_video(self) -> None:
+        self.rotation_degrees = (self.rotation_degrees + 90) % 360
+        self.show_hud("🔄", tr("Rotate: %d°") % self.rotation_degrees)
+
+    def cycle_aspect_ratio(self) -> None:
+        curr = self.video_container.video_widget.aspectRatioMode()
+        if curr == Qt.AspectRatioMode.KeepAspectRatio:
+            self.video_container.video_widget.setAspectRatioMode(Qt.AspectRatioMode.IgnoreAspectRatio)
+            self.show_hud("📐", tr("Aspect Ratio: Stretch Fill"))
+        else:
+            self.video_container.video_widget.setAspectRatioMode(Qt.AspectRatioMode.KeepAspectRatio)
+            self.show_hud("📐", tr("Aspect Ratio: Keep Proportion"))
+
+    # ------------------------------------------------------------------
+    # Subtitle Management
+    # ------------------------------------------------------------------
+
+    def select_subtitle_track(self, track_index: int) -> None:
+        if track_index == -1:
+            # Disable subtitles
+            self.current_subtitle_track = None
+            self.active_subtitle_index = -1
+            self.video_container.subtitle_overlay.clear_text()
+            self.osd_controls.update_subtitles_menu(
+                [os.path.basename(p) for p in self.subtitle_paths], -1
+            )
+            self.show_hud("💬", tr("Subtitles Off"))
+            return
+
+        if track_index == -2:
+            # Load external subtitle
+            path, _ = QFileDialog.getOpenFileName(
+                self, tr("Select Subtitle File"),
+                os.path.dirname(self.filepath),
+                "Subtitles (*.srt *.vtt)"
+            )
+            if path and os.path.exists(path):
+                if path not in self.subtitle_paths:
+                    self.subtitle_paths.append(path)
+                track_index = self.subtitle_paths.index(path)
+            else:
+                return
+
+        if 0 <= track_index < len(self.subtitle_paths):
+            sub_file = self.subtitle_paths[track_index]
+            track = SubtitleTrack.from_file(sub_file)
+            if track:
+                self.current_subtitle_track = track
+                self.active_subtitle_index = track_index
+                self.osd_controls.update_subtitles_menu(
+                    [os.path.basename(p) for p in self.subtitle_paths], track_index
+                )
+                self.show_hud("💬", os.path.basename(sub_file))
+            else:
+                self.show_hud("⚠️", tr("Failed to parse subtitle"))
+
+    def cycle_subtitles(self) -> None:
+        if not self.subtitle_paths:
+            self.show_hud("💬", tr("No Subtitles Available"))
+            return
+        next_idx = self.active_subtitle_index + 1
+        if next_idx >= len(self.subtitle_paths):
+            self.select_subtitle_track(-1)
+        else:
+            self.select_subtitle_track(next_idx)
+
+    # ------------------------------------------------------------------
+    # Playlist & Navigation
+    # ------------------------------------------------------------------
+
+    def next_video(self) -> None:
+        if not self.sibling_videos:
+            return
+        next_idx = (self.sibling_index + 1) % len(self.sibling_videos)
+        self._switch_video_to(next_idx)
+
+    def prev_video(self) -> None:
+        if not self.sibling_videos:
+            return
+        prev_idx = (self.sibling_index - 1 + len(self.sibling_videos)) % len(self.sibling_videos)
+        self._switch_video_to(prev_idx)
+
+    def _switch_video_to(self, idx: int) -> None:
+        if 0 <= idx < len(self.sibling_videos):
+            self._save_current_position()
+            target_file = self.sibling_videos[idx]
+            self.sibling_index = idx
+            self.load(target_file)
+            self.file_changed.emit(target_file)
+            win = self.window()
+            if hasattr(win, "open_file"):
+                win.filepath = target_file
+                if hasattr(win, "_update_title"):
+                    win._update_title()
+
+    def show_playlist_popup(self) -> None:
+        if not self.sibling_videos:
+            return
+        popup = PlaylistPopup(self.sibling_videos, self.filepath, self)
+        popup.video_selected.connect(lambda path: self.load(path))
+        # Place near playlist button
+        btn_pos = self.osd_controls.btn_playlist.mapToGlobal(QPoint(0, 0))
+        popup.move(btn_pos.x() - 150, btn_pos.y() - popup.height() - 10)
+        popup.exec()
+
+    # ------------------------------------------------------------------
+    # Snapshot / Frame Capture
+    # ------------------------------------------------------------------
+
+    def capture_snapshot(self) -> None:
+        """Capture the current video frame, save it to file, and copy to clipboard."""
+        try:
+            pixmap = self.video_container.video_widget.grab()
+            img = pixmap.toImage()
+            if img.isNull() or img.width() == 0:
+                self.show_hud("⚠️", tr("Failed to capture snapshot"))
+                return
+
+            # Copy to clipboard
+            clipboard = QGuiApplication.clipboard()
+            if clipboard:
+                clipboard.setImage(img)
+
+            # Save to same directory
+            base_dir = os.path.dirname(self.filepath)
+            stem = os.path.splitext(os.path.basename(self.filepath))[0]
+            timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            filename = f"{stem}_snapshot_{timestamp}.png"
+            target_path = os.path.join(base_dir, filename)
+
+            img.save(target_path, "PNG")
+            self.show_hud("📸", tr("Snapshot saved & copied"))
+        except Exception:
+            self.show_hud("⚠️", tr("Snapshot error"))
+
+    # ------------------------------------------------------------------
+    # Fullscreen & Inactivity Handling
+    # ------------------------------------------------------------------
+
+    def toggle_fullscreen(self) -> None:
+        win = self.window()
+        if not win:
+            return
+        if win.isFullScreen():
+            win.showNormal()
+            self._exit_fullscreen_mode(win)
+        else:
+            win.showFullScreen()
+            self._enter_fullscreen_mode(win)
+
+    def _enter_fullscreen_mode(self, win: QWidget) -> None:
+        if isinstance(win, QMainWindow):
+            if hasattr(win, "toolbar") and win.toolbar:
+                win.toolbar.hide()
+            if hasattr(win, "statusBar") and win.statusBar():
+                win.statusBar().hide()
+        self.video_container.video_widget.setFocus()
+        self._inactivity_timer.start()
+
+    def _exit_fullscreen_mode(self, win: QWidget) -> None:
+        self._inactivity_timer.stop()
+        self.setCursor(Qt.CursorShape.ArrowCursor)
+        self.video_container.video_widget.setCursor(Qt.CursorShape.ArrowCursor)
+        self.osd_controls.show()
+        if isinstance(win, QMainWindow):
+            if hasattr(win, "_update_toolbar_for_panel"):
+                win._update_toolbar_for_panel(self)
+            elif hasattr(win, "toolbar") and win.toolbar:
+                win.toolbar.show()
+            if hasattr(win, "statusBar") and win.statusBar():
+                win.statusBar().show()
+
+    def on_user_active(self) -> None:
+        """Wake up controls and restore cursor on mouse movement."""
+        self.setCursor(Qt.CursorShape.ArrowCursor)
+        self.video_container.video_widget.setCursor(Qt.CursorShape.ArrowCursor)
+        self.osd_controls.show()
+        if self.window() and self.window().isFullScreen():
+            self._inactivity_timer.start()
+
+    def _on_inactivity_timeout(self) -> None:
+        """Hide controls and cursor when mouse is idle in fullscreen."""
+        win = self.window()
+        if win and win.isFullScreen():
+            self.setCursor(Qt.CursorShape.BlankCursor)
+            self.video_container.video_widget.setCursor(Qt.CursorShape.BlankCursor)
+            self.osd_controls.hide()
+
+    @property
+    def controls_widget(self) -> QWidget:
+        """Compatibility property for legacy controls container."""
+        return self.osd_controls
+
+    def showEvent(self, event) -> None:
         super().showEvent(event)
         win = self.window()
         if win and not getattr(self, "_installed_event_filter", False):
             win.installEventFilter(self)
             self._installed_event_filter = True
 
-    def eventFilter(self, watched, event):
+    def eventFilter(self, watched, event) -> bool:
         if event.type() == QEvent.Type.WindowStateChange:
             win = self.window()
             if win:
                 if win.isFullScreen():
-                    self.controls_widget.hide()
+                    self._enter_fullscreen_mode(win)
                 else:
-                    self.controls_widget.show()
+                    self._exit_fullscreen_mode(win)
         return super().eventFilter(watched, event)
 
-    def toggle_fullscreen(self):
-        window = self.window()
-        if not window:
-            return
-        if window.isFullScreen():
-            window.showNormal()
-            self.controls_widget.show()
-            window.raise_()
-            window.activateWindow()
-        else:
-            window.showFullScreen()
-            self.controls_widget.hide()
-            self.video_widget.setFocus()
+    def show_hud(self, icon: str, text: str, progress: Optional[int] = None) -> None:
+        self.video_container.hud_feedback.show_feedback(icon, text, progress)
+
+    # ------------------------------------------------------------------
+    # Keyboard Event Handler
+    # ------------------------------------------------------------------
+
+    def handle_key_event(self, event: QKeyEvent) -> bool:
+        """Centralized key handler for player hotkeys."""
+        key = event.key()
+        modifiers = event.modifiers()
+        ctrl = bool(modifiers & Qt.KeyboardModifier.ControlModifier)
+        shift = bool(modifiers & Qt.KeyboardModifier.ShiftModifier)
+        alt = bool(modifiers & Qt.KeyboardModifier.AltModifier)
+
+        if key in (Qt.Key.Key_Space, Qt.Key.Key_K):
+            self.toggle_play()
+            return True
+        elif key == Qt.Key.Key_Left:
+            offset = -30000 if ctrl else (-10000 if shift else -5000)
+            self.skip_relative(offset)
+            return True
+        elif key == Qt.Key.Key_Right:
+            offset = 30000 if ctrl else (10000 if shift else 5000)
+            self.skip_relative(offset)
+            return True
+        elif key == Qt.Key.Key_Up:
+            self.adjust_volume(5)
+            return True
+        elif key == Qt.Key.Key_Down:
+            self.adjust_volume(-5)
+            return True
+        elif key == Qt.Key.Key_M:
+            self.toggle_mute()
+            return True
+        elif key == Qt.Key.Key_BracketLeft:
+            self.cycle_playback_rate(increase=False)
+            return True
+        elif key == Qt.Key.Key_BracketRight:
+            self.cycle_playback_rate(increase=True)
+            return True
+        elif key in (Qt.Key.Key_0, Qt.Key.Key_Backspace):
+            self.reset_playback_rate()
+            return True
+        elif key == Qt.Key.Key_Comma:
+            self.step_frame(forward=False)
+            return True
+        elif key == Qt.Key.Key_Period:
+            self.step_frame(forward=True)
+            return True
+        elif key == Qt.Key.Key_S:
+            self.capture_snapshot()
+            return True
+        elif key in (Qt.Key.Key_C, Qt.Key.Key_V):
+            self.cycle_subtitles()
+            return True
+        elif key in (Qt.Key.Key_N, Qt.Key.Key_PageDown):
+            self.next_video()
+            return True
+        elif key in (Qt.Key.Key_P, Qt.Key.Key_PageUp):
+            self.prev_video()
+            return True
+        elif key == Qt.Key.Key_L:
+            self.toggle_loop_mode()
+            return True
+        elif key == Qt.Key.Key_R:
+            self.rotate_video()
+            return True
+        elif key == Qt.Key.Key_A:
+            self.cycle_aspect_ratio()
+            return True
+        elif key == Qt.Key.Key_F or (alt and key in (Qt.Key.Key_Return, Qt.Key.Key_Enter)):
+            self.toggle_fullscreen()
+            return True
+
+        return False
+
+    # ------------------------------------------------------------------
+    # Internal Callbacks & Cleanup
+    # ------------------------------------------------------------------
+
+    def _on_position_changed(self, pos_ms: int) -> None:
+        dur = self.player.duration()
+        self.osd_controls.update_time(pos_ms, dur)
+
+        # Update subtitle text
+        if self.current_subtitle_track:
+            sub_text = self.current_subtitle_track.get_text_at(pos_ms)
+            self.video_container.subtitle_overlay.set_text(sub_text)
+
+    def _on_duration_changed(self, duration_ms: int) -> None:
+        pos = self.player.position()
+        self.osd_controls.update_time(pos, duration_ms)
+
+    def _on_playback_state_changed(self, state: QMediaPlayer.PlaybackState) -> None:
+        is_playing = state == QMediaPlayer.PlaybackState.PlayingState
+        self.osd_controls.set_play_state(is_playing)
+
+    def _on_media_status_changed(self, status: QMediaPlayer.MediaStatus) -> None:
+        if status == QMediaPlayer.MediaStatus.EndOfMedia:
+            if self.loop_mode == "single":
+                self.player.setPosition(0)
+                self.player.play()
+            elif self.loop_mode in ("playlist", "none"):
+                if self.sibling_videos and len(self.sibling_videos) > 1:
+                    # Auto-advance to next video
+                    if self.loop_mode == "playlist" or self.sibling_index < len(self.sibling_videos) - 1:
+                        self.next_video()
+
+    def _save_current_position(self) -> None:
+        if self.filepath and self.player.duration() > 0:
+            pos = self.player.position()
+            dur = self.player.duration()
+            self.history_mgr.save_position(self.filepath, pos, dur)
 
     def cleanup(self) -> None:
-        win = self.window()
-        if win and getattr(self, "_installed_event_filter", False):
-            try:
-                win.removeEventFilter(self)
-            except Exception:
-                pass
-            self._installed_event_filter = False
+        """Save history and release media resources cleanly."""
+        self._inactivity_timer.stop()
+        self._save_current_position()
         self.player.stop()
         self.player.setVideoOutput(None)
         self.player.setAudioOutput(None)
-        
+
     def retranslate_ui(self) -> None:
         """Re-apply translations."""
+        self.osd_controls.retranslate_ui()
         if hasattr(self, 'audio_widget'):
-            if self.audio_widget.artist_label.text() == "Unknown Artist" or self.audio_widget.artist_label.text() == tr("Unknown Artist"):
+            if self.audio_widget.artist_label.text() in ("Unknown Artist", tr("Unknown Artist")):
                 self.audio_widget.artist_label.setText(tr("Unknown Artist"))
-            if self.audio_widget.album_label.text() == "Unknown Album" or self.audio_widget.album_label.text() == tr("Unknown Album"):
+            if self.audio_widget.album_label.text() in ("Unknown Album", tr("Unknown Album")):
                 self.audio_widget.album_label.setText(tr("Unknown Album"))
-        
-        if hasattr(self, 'play_btn'):
-            if self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:
-                self.play_btn.setText(tr("Pause"))
-            else:
-                self.play_btn.setText(tr("Play"))
-                
-        if hasattr(self, 'rewind_btn'):
-            self.rewind_btn.setText(tr("⏪ 10s"))
-        if hasattr(self, 'forward_btn'):
-            self.forward_btn.setText(tr("10s ⏩"))
-        if hasattr(self, 'fullscreen_btn'):
-            self.fullscreen_btn.setText(tr("Fullscreen"))

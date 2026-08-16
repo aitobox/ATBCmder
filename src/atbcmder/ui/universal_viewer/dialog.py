@@ -209,12 +209,37 @@ class UniversalViewerDialog(QMainWindow):
         cls = self._panel_class_for_ext(ext)
         return cls(self)
 
+    def _update_toolbar_for_panel(self, panel: Optional[BaseViewerPanel]) -> None:
+        """Update top toolbar visibility and action states based on current panel type."""
+        if not hasattr(self, "toolbar") or not self.toolbar:
+            return
+
+        if isinstance(panel, MediaPanel):
+            self.toolbar.hide()
+            return
+
+        self.toolbar.show()
+        is_text = isinstance(panel, TextPanel)
+
+        # Text-only actions
+        self._action_text_mode.setVisible(is_text)
+        self._action_hex_mode.setVisible(is_text)
+        self._action_wrap.setVisible(is_text)
+        self._action_line_nums.setVisible(is_text)
+        self._action_tail.setVisible(is_text)
+        self._action_goto_line.setVisible(is_text)
+
+        # Search action: visible for panels supporting search
+        can_search = is_text or hasattr(panel, "show_search_bar") or hasattr(panel, "search_bar")
+        self._action_search.setVisible(can_search)
+
     def _load_file(self) -> None:
         """Initial load of current file into panel stack."""
         ext = Path(self.filepath).suffix.lower()
         panel = self._detect_panel(ext)
         self.stack.addWidget(panel)
         self.stack.setCurrentWidget(panel)
+        self._update_toolbar_for_panel(panel)
 
     def open_file(self, filepath: str) -> None:
         """Open a new file in the viewer, reusing or switching panels as appropriate."""
@@ -238,6 +263,8 @@ class UniversalViewerDialog(QMainWindow):
             self.stack.addWidget(panel)
             self.stack.setCurrentWidget(panel)
 
+        self._update_toolbar_for_panel(panel)
+
         try:
             panel.load(self.filepath)
         except Exception:
@@ -254,6 +281,7 @@ class UniversalViewerDialog(QMainWindow):
                 fallback = TextPanel(self)
                 self.stack.addWidget(fallback)
                 self.stack.setCurrentWidget(fallback)
+                self._update_toolbar_for_panel(fallback)
                 fallback.load(self.filepath)
 
     def navigate_next_file(self) -> None:
@@ -472,6 +500,11 @@ class UniversalViewerDialog(QMainWindow):
             # P: Prev file
             if (not modifiers or modifiers == Qt.KeyboardModifier.KeypadModifier) and key == Qt.Key.Key_P:
                 self.navigate_prev_file()
+                event.accept()
+                return
+
+            # Delegate to child panel (e.g. MediaPanel for video controls)
+            if current and hasattr(current, "handle_key_event") and current.handle_key_event(event):
                 event.accept()
                 return
 

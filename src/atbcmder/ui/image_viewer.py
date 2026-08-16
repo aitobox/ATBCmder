@@ -125,13 +125,11 @@ class ImageViewerDialog(QMainWindow):
         self.info_label = QLabel(central)
         self.info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        self.zoom_out_btn = QPushButton("−", central)
-        self.zoom_out_btn.setMaximumWidth(30)
+        self.zoom_out_btn = QPushButton(tr("Zoom Out"), central)
         self.zoom_out_btn.clicked.connect(lambda: self._set_zoom(self._zoom / self.ZOOM_STEP))
         self.zoom_out_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
-        self.zoom_in_btn = QPushButton("+", central)
-        self.zoom_in_btn.setMaximumWidth(30)
+        self.zoom_in_btn = QPushButton(tr("Zoom In"), central)
         self.zoom_in_btn.clicked.connect(lambda: self._set_zoom(self._zoom * self.ZOOM_STEP))
         self.zoom_in_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
@@ -355,6 +353,8 @@ class ImageViewerDialog(QMainWindow):
         self.setWindowTitle(tr("Image View — %s") % os.path.basename(self.filepath))
         self.prev_btn.setText("◀ " + tr("Prev"))
         self.next_btn.setText(tr("Next") + " ▶")
+        self.zoom_out_btn.setText(tr("Zoom Out"))
+        self.zoom_in_btn.setText(tr("Zoom In"))
         self.fit_btn.setText(tr("Fit"))
         self.close_btn.setText(tr("Close"))
         self._update_info()

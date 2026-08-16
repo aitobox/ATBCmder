@@ -1,7 +1,13 @@
-CurrentVersion: 1.4.6
+CurrentVersion: 1.4.7
 
 Release Note:
 ===========
+
+## 1.4.7 (2026-08-16)
+
+- Media Player Enhancements: significantly improved UI, UX, and stability of the built-in audio and video players
+- Build System Refactoring: renamed `BUILD_EPUB` env flag to `BUILD_WEBENGINE` to accurately reflect packaging behavior
+- Packaging Dependencies Fix: ensured `ebooklib` is always bundled in lightweight DMG builds for the fallback EPUB reader
 
 ## 1.4.6 (2026-08-16)
 

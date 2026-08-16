@@ -1,7 +1,13 @@
-CurrentVersion: 1.4.6
+CurrentVersion: 1.4.7
 
 Release Note:
 ===========
+
+## 1.4.7 (2026-08-16)
+
+- 音视频播放器增强：大幅度优化内置媒体播放器的交互体验与稳定性
+- 编译系统重构：重命名 `BUILD_EPUB` 环境变量为 `BUILD_WEBENGINE`，解耦轻量级打包逻辑
+- 安装包依赖修复：确保轻量版 DMG 安装包也始终内置 `ebooklib`，保障后备电子书阅读器 (SimpleEpubPanel) 的可用性
 
 ## 1.4.6 (2026-08-16)
 

@@ -261,22 +261,23 @@ EOF
     sign_file_with_retry() {
         local filepath="$1"
         local use_timestamp="$2"
-        local max_retries=15
+        shift 2
+        local max_retries=10
         local attempt=1
         
         while [ $attempt -le $max_retries ]; do
             if [ "$use_timestamp" = "yes" ]; then
-                if codesign --force --timestamp --sign "$SIGN_IDENTITY" "$filepath" 2>/dev/null; then
+                if codesign --force --timestamp --sign "$SIGN_IDENTITY" "$@" "$filepath" 2>/dev/null; then
                     return 0
                 fi
             else
-                if codesign --force --timestamp=none --sign "$SIGN_IDENTITY" "$filepath" 2>/dev/null; then
+                if codesign --force --timestamp=none --sign "$SIGN_IDENTITY" "$@" "$filepath" 2>/dev/null; then
                     return 0
                 fi
             fi
             
-            echo "   ⚠️  Codesign failed for $(basename "$filepath"). Retrying in 2s (Attempt $attempt of $max_retries)..."
-            sleep 2
+            echo "   ⚠️  Codesign failed for $(basename "$filepath"). Retrying in 10s (Attempt $attempt of $max_retries)..."
+            sleep 10
             ((attempt++))
         done
         
@@ -290,7 +291,7 @@ EOF
             if file "$filepath" | grep -q "Mach-O"; then
                 # Apple Notary requires timestamps for all Mach-O executables
                 sign_file_with_retry "$filepath" "yes"
-                sleep 0.1 # Small delay to prevent hammering the timestamp server
+                sleep 0.3 # Small delay to prevent hammering the timestamp server
             else
                 # Non-Mach-O data files must be signed to satisfy bundle sealing, 
                 # but don't need a secure timestamp.
@@ -303,12 +304,12 @@ EOF
         echo "   -> Signing frameworks..."
         find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
             sign_file_with_retry "$framework" "yes"
-            sleep 0.1
+            sleep 0.3
         done
     fi
 
     echo "   -> Signing main application bundle..."
-    codesign --force --verify --verbose --timestamp --sign "$SIGN_IDENTITY" --options runtime --entitlements "$ENTITLEMENTS_FILE" "$APP_BUNDLE"
+    sign_file_with_retry "$APP_BUNDLE" "yes" --options runtime --entitlements "$ENTITLEMENTS_FILE"
 
     # ==========================================
     # 5. DMG Packaging & Signing
@@ -326,7 +327,7 @@ EOF
     trap - EXIT INT TERM
 
     echo "   -> Signing DMG image..."
-    codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG_PATH" 2>/dev/null || codesign --force --sign "$SIGN_IDENTITY" "$DMG_PATH"
+    sign_file_with_retry "$DMG_PATH" "yes"
 
     # ==========================================
     # 6. Apple Notarization Pipeline

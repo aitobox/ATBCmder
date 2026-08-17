@@ -741,7 +741,7 @@ class FilePanelTab(QWidget):
     loading_changed = Signal(bool)
     model_error = Signal(str)
 
-    def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left") -> None:
+    def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left", tab_state: TabState | None = None) -> None:
         super().__init__(parent)
         self.lock_mode = "normal"
         self.tree_mode = "none"
@@ -806,7 +806,12 @@ class FilePanelTab(QWidget):
         self.tree_view.path_selected.connect(self._on_tree_path_selected)
         self.model.path_changed.connect(self.tree_view.sync_to_path)
 
-        self.model.navigate_to(initial_path, push_history=False)
+        if tab_state:
+            self.restore_tab_state(tab_state, load_path=False)
+            fv = getattr(tab_state, "flat_view", False) or tab_state.view_mode == "flat"
+            self.model.navigate_to(initial_path, push_history=False, flat_view=fv)
+        else:
+            self.model.navigate_to(initial_path, push_history=False)
 
     def _on_tree_path_selected(self, path: str):
         if path != self.model.current_path:
@@ -884,14 +889,17 @@ class FilePanelTab(QWidget):
             tree_mode=tree_mode,
         )
 
-    def restore_tab_state(self, state: TabState) -> None:
+    def restore_tab_state(self, state: TabState, load_path: bool = True) -> None:
         if state.view_mode == "brief":
             self.set_brief_view(True)
         elif state.view_mode == "thumbnail":
             self.set_thumbnail_view(True)
 
-        if getattr(state, "flat_view", False) or state.view_mode == "flat":
-            self.set_flat_view(True)
+        is_flat = getattr(state, "flat_view", False) or state.view_mode == "flat"
+        if load_path:
+            self.set_flat_view(is_flat)
+        else:
+            self.model._flat_view = is_flat
 
         if hasattr(state, "tree_mode") and state.tree_mode != "none":
             self.set_tree_mode(state.tree_mode)
@@ -1473,8 +1481,8 @@ class FilePanel(QWidget):
         clean_path = path.rstrip(os.sep)
         return os.path.basename(clean_path) or path
 
-    def add_tab(self, path: str) -> None:
-        tab = FilePanelTab(path, self, side=self._side)
+    def add_tab(self, path: str, tab_state: TabState | None = None) -> None:
+        tab = FilePanelTab(path, self, side=self._side, tab_state=tab_state)
         tab.set_brief_view(self._brief_view)
         if self._thumbnail_view:
             tab.set_thumbnail_view(True)
@@ -1602,17 +1610,16 @@ class FilePanel(QWidget):
 
         # First tab is already open, navigate it
         first_state = state.tabs[0]
+        fv = getattr(first_state, "flat_view", False) or first_state.view_mode == "flat"
         if self.tabs:
-            self.tabs[0].model.navigate_to(first_state.path)
-            self.tabs[0].restore_tab_state(first_state)
+            self.tabs[0].restore_tab_state(first_state, load_path=False)
+            self.tabs[0].model.navigate_to(first_state.path, push_history=False, flat_view=fv)
         else:
-            self.add_tab(first_state.path)
-            self.tabs[0].restore_tab_state(first_state)
+            self.add_tab(first_state.path, tab_state=first_state)
 
         # Add remaining tabs
         for tab_state in state.tabs[1:]:
-            self.add_tab(tab_state.path)
-            self.tabs[-1].restore_tab_state(tab_state)
+            self.add_tab(tab_state.path, tab_state=tab_state)
 
         # Set active tab
         if 0 <= state.active_tab < len(self.tabs):

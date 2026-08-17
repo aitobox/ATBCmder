@@ -654,9 +654,9 @@ class DirectoryLoader(QThread):
             self.error.emit(str(e), self._path)
 
 
-def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, token: int) -> None:
+def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, token: int, flat_view: bool | None = None) -> None:
     try:
-        model_ref._on_isdir_result(path, is_dir, push_history, token)
+        model_ref._on_isdir_result(path, is_dir, push_history, token, flat_view)
     except RuntimeError:
         pass
 
@@ -1108,7 +1108,7 @@ class FileSystemModel(QAbstractTableModel):
         """Request that the given entry name be focused upon the next load or refresh."""
         self._pending_focus_name = name
 
-    def navigate_to(self, path: str, push_history: bool = True) -> None:
+    def navigate_to(self, path: str, push_history: bool = True, flat_view: bool | None = None) -> None:
         """Change the directory. Does nothing if already there."""
         if self.is_semantic_results:
             self.exit_semantic_results()
@@ -1116,20 +1116,19 @@ class FileSystemModel(QAbstractTableModel):
         if not is_vfs:
             path = os.path.normpath(expand_path(path))
 
-        if self._path == path:
+        if self._path == path and flat_view is None:
             return
-
 
         self._nav_token += 1
         token = self._nav_token
         self._is_loading_flag = True
 
         if is_vfs:
-            self._on_isdir_result(path, True, push_history, token)
+            self._on_isdir_result(path, True, push_history, token, flat_view)
         else:
             checker = IsDirChecker(path)
             checker.result_ready.connect(
-                lambda p, is_d, ph=push_history, t=token, m=self: _safe_isdir_result(m, p, is_d, ph, t)
+                lambda p, is_d, ph=push_history, t=token, fv=flat_view, m=self: _safe_isdir_result(m, p, is_d, ph, t, fv)
             )
             checker.finished.connect(
                 lambda ch=checker: self._remove_isdir_checker(ch)
@@ -1144,7 +1143,7 @@ class FileSystemModel(QAbstractTableModel):
             pass
         checker.deleteLater()
 
-    def _on_isdir_result(self, path: str, is_dir: bool, push_history: bool, token: int) -> None:
+    def _on_isdir_result(self, path: str, is_dir: bool, push_history: bool, token: int, explicit_flat_view: bool | None = None) -> None:
         if token != self._nav_token:
             return
         if not is_dir:
@@ -1152,8 +1151,11 @@ class FileSystemModel(QAbstractTableModel):
             self.load_error.emit(tr("Not a directory: %s") % path)
             return
 
-        # Auto-exit flat view when navigating to a different directory.
-        if self._flat_view:
+        if explicit_flat_view is not None:
+            self._flat_view = explicit_flat_view
+            self.flat_view_changed.emit(explicit_flat_view)
+        elif self._flat_view and self._path != path:
+            # Auto-exit flat view when navigating to a different directory.
             self._flat_view = False
             self.flat_view_changed.emit(False)
 

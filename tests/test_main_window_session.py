@@ -78,7 +78,9 @@ def test_main_window_restore_session_on_startup(qtbot) -> None:
 
         assert len(win.left_panel.tabs) == 2
         assert win.left_panel.tab_widget.currentIndex() == 1
+        assert win.left_panel.tabs[0].model.flat_view is True
         assert len(win.right_panel.tabs) == 1
+        assert win.right_panel.tabs[0].model.flat_view is True
         assert win.width() == 900
         assert win.height() == 700
         win.close()

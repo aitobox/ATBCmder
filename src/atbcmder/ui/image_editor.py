@@ -438,6 +438,8 @@ class ImageCanvas(QGraphicsView):
         dialog = self.window()
         if hasattr(dialog, '_update_image_info_label'):
             dialog._update_image_info_label()
+        if hasattr(dialog, '_sync_resize_inputs'):
+            dialog._sync_resize_inputs()
 
     def zoom_in(self) -> None:
         self.scale(1.25, 1.25)
@@ -1297,7 +1299,7 @@ class ImageEditorDialog(QMainWindow):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(8)
 
-        title_label = QLabel(tr("Crop & Rotate"))
+        title_label = QLabel(tr("Crop & Transform"))
         title_label.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
         layout.addWidget(title_label)
 
@@ -1332,6 +1334,78 @@ class ImageEditorDialog(QMainWindow):
         crop_layout.addWidget(btn_start_crop)
         crop_layout.addWidget(btn_apply_crop)
         layout.addLayout(crop_layout)
+
+        # ── Resize Image section ────────────────────────────────────
+        from PySide6.QtWidgets import QSpinBox, QCheckBox, QGroupBox
+        resize_group = QGroupBox(tr("Resize Image"))
+        resize_group_layout = QVBoxLayout(resize_group)
+        resize_group_layout.setContentsMargins(8, 8, 8, 8)
+        resize_group_layout.setSpacing(6)
+
+        # W × H inputs
+        wh_layout = QHBoxLayout()
+        wh_layout.setSpacing(4)
+        
+        wh_layout.addWidget(QLabel(tr("Width:")))
+        self._spin_resize_w = QSpinBox()
+        self._spin_resize_w.setRange(1, 32768)
+        self._spin_resize_w.setValue(self.current_image.width() if not self.current_image.isNull() else 100)
+        wh_layout.addWidget(self._spin_resize_w)
+
+        wh_layout.addWidget(QLabel(tr("Height:")))
+        self._spin_resize_h = QSpinBox()
+        self._spin_resize_h.setRange(1, 32768)
+        self._spin_resize_h.setValue(self.current_image.height() if not self.current_image.isNull() else 100)
+        wh_layout.addWidget(self._spin_resize_h)
+
+        resize_group_layout.addLayout(wh_layout)
+
+        # Ratio lock checkbox & Scale % row
+        scale_row = QHBoxLayout()
+        scale_row.setSpacing(4)
+        self._chk_lock_ratio = QCheckBox(tr("Lock Ratio"))
+        self._chk_lock_ratio.setChecked(True)
+        scale_row.addWidget(self._chk_lock_ratio)
+
+        scale_row.addStretch()
+        scale_row.addWidget(QLabel(tr("Scale:")))
+        self._spin_scale = QSpinBox()
+        self._spin_scale.setRange(1, 1000)
+        self._spin_scale.setValue(100)
+        self._spin_scale.setSuffix("%")
+        self._spin_scale.setFixedWidth(65)
+        scale_row.addWidget(self._spin_scale)
+        resize_group_layout.addLayout(scale_row)
+
+        # Quick preset buttons: 25%, 50%, 75%, 150%, 200%
+        preset_row = QHBoxLayout()
+        preset_row.setSpacing(4)
+        def _preset_btn(pct: int) -> QPushButton:
+            b = QPushButton(f"{pct}%")
+            b.setFixedHeight(22)
+            b.setStyleSheet("padding: 0 4px; font-size: 11px;")
+            b.clicked.connect(lambda: self._on_resize_preset(pct))
+            return b
+
+        preset_row.addWidget(_preset_btn(25))
+        preset_row.addWidget(_preset_btn(50))
+        preset_row.addWidget(_preset_btn(75))
+        preset_row.addWidget(_preset_btn(150))
+        preset_row.addWidget(_preset_btn(200))
+        resize_group_layout.addLayout(preset_row)
+
+        # Connect signals
+        self._spin_resize_w.valueChanged.connect(self._on_resize_w_changed)
+        self._spin_resize_h.valueChanged.connect(self._on_resize_h_changed)
+        self._spin_scale.valueChanged.connect(self._on_resize_scale_changed)
+
+        # Apply Resize button
+        btn_apply_resize = QPushButton(self._get_icon("image-crop.png"), tr("Apply Resize"))
+        btn_apply_resize.setIconSize(ICON_SZ)
+        btn_apply_resize.clicked.connect(self._apply_resize)
+        resize_group_layout.addWidget(btn_apply_resize)
+
+        layout.addWidget(resize_group)
 
         # Rotate row
         rot_layout = QVBoxLayout()
@@ -1867,6 +1941,86 @@ class ImageEditorDialog(QMainWindow):
             if hasattr(self, '_lbl_fine_rot'):
                 self._lbl_fine_rot.setText(f"{tr('Straighten:')} 0°")
             self._slider_fine_rot.blockSignals(False)
+
+    # ── Image Resizing Logic ───────────────────────────────────────────────────
+
+    def _on_resize_w_changed(self, val: int) -> None:
+        if not hasattr(self, '_chk_lock_ratio') or self.current_image.isNull():
+            return
+        if self._chk_lock_ratio.isChecked() and self.current_image.width() > 0:
+            aspect = self.current_image.width() / max(1, self.current_image.height())
+            new_h = max(1, int(round(val / aspect)))
+            self._spin_resize_h.blockSignals(True)
+            self._spin_resize_h.setValue(new_h)
+            self._spin_resize_h.blockSignals(False)
+            pct = int(round(val / self.current_image.width() * 100))
+            self._spin_scale.blockSignals(True)
+            self._spin_scale.setValue(pct)
+            self._spin_scale.blockSignals(False)
+
+    def _on_resize_h_changed(self, val: int) -> None:
+        if not hasattr(self, '_chk_lock_ratio') or self.current_image.isNull():
+            return
+        if self._chk_lock_ratio.isChecked() and self.current_image.height() > 0:
+            aspect = self.current_image.width() / max(1, self.current_image.height())
+            new_w = max(1, int(round(val * aspect)))
+            self._spin_resize_w.blockSignals(True)
+            self._spin_resize_w.setValue(new_w)
+            self._spin_resize_w.blockSignals(False)
+            pct = int(round(val / self.current_image.height() * 100))
+            self._spin_scale.blockSignals(True)
+            self._spin_scale.setValue(pct)
+            self._spin_scale.blockSignals(False)
+
+    def _on_resize_scale_changed(self, pct: int) -> None:
+        if self.current_image.isNull():
+            return
+        new_w = max(1, int(round(self.current_image.width() * pct / 100.0)))
+        new_h = max(1, int(round(self.current_image.height() * pct / 100.0)))
+        self._spin_resize_w.blockSignals(True)
+        self._spin_resize_h.blockSignals(True)
+        self._spin_resize_w.setValue(new_w)
+        self._spin_resize_h.setValue(new_h)
+        self._spin_resize_w.blockSignals(False)
+        self._spin_resize_h.blockSignals(False)
+
+    def _on_resize_preset(self, pct: int) -> None:
+        if hasattr(self, '_spin_scale'):
+            self._spin_scale.setValue(pct)
+
+    def _sync_resize_inputs(self) -> None:
+        if hasattr(self, '_spin_resize_w') and not self.current_image.isNull():
+            w, h = self.current_image.width(), self.current_image.height()
+            self._spin_resize_w.blockSignals(True)
+            self._spin_resize_h.blockSignals(True)
+            self._spin_scale.blockSignals(True)
+            self._spin_resize_w.setValue(w)
+            self._spin_resize_h.setValue(h)
+            self._spin_scale.setValue(100)
+            self._spin_resize_w.blockSignals(False)
+            self._spin_resize_h.blockSignals(False)
+            self._spin_scale.blockSignals(False)
+
+    def _apply_resize(self) -> None:
+        if self.current_image.isNull() or not hasattr(self, '_spin_resize_w'):
+            return
+        target_w = self._spin_resize_w.value()
+        target_h = self._spin_resize_h.value()
+        if target_w <= 0 or target_h <= 0:
+            return
+        if target_w == self.current_image.width() and target_h == self.current_image.height():
+            return
+
+        self._push_undo()
+        self.current_image = self.current_image.scaled(
+            target_w, target_h,
+            Qt.AspectRatioMode.IgnoreAspectRatio,
+            Qt.TransformationMode.SmoothTransformation
+        )
+        self._reset_fine_rot_ui()
+        self.canvas.set_image(self.current_image)
+        self._update_image_info_label()
+        self._sync_resize_inputs()
 
     def _on_image_loaded_callback(self, img: QImage):
         self.current_image = img

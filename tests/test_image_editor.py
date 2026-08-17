@@ -296,6 +296,41 @@ def test_watermark_free_drag(qtbot):
     assert item.placement == WatermarkPlacement.FREE
     assert bool(item.flags() & QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
 
+def test_image_resize_pixel_and_ratio_lock(qtbot, tmp_path):
+    from atbcmder.ui.image_editor import ImageEditorDialog
+    from PySide6.QtGui import QImage, QColor
+
+    img_path = tmp_path / "resize_test.png"
+    img = QImage(200, 100, QImage.Format.Format_RGB32)
+    img.fill(QColor("blue"))
+    img.save(str(img_path))
+
+    dialog = ImageEditorDialog(str(img_path))
+    qtbot.addWidget(dialog)
+    dialog.current_image = img
+    dialog.canvas.set_image(img)
+
+    assert hasattr(dialog, '_spin_resize_w')
+    assert hasattr(dialog, '_spin_resize_h')
+    assert dialog._spin_resize_w.value() == 200
+    assert dialog._spin_resize_h.value() == 100
+
+    # Test aspect ratio locking: change width to 400, height should auto-change to 200
+    dialog._spin_resize_w.setValue(400)
+    assert dialog._spin_resize_h.value() == 200
+
+    # Test apply resize
+    dialog._apply_resize()
+    assert dialog.current_image.width() == 400
+    assert dialog.current_image.height() == 200
+    assert dialog._is_modified()
+
+    # Test undo
+    dialog._undo()
+    assert dialog.current_image.width() == 200
+    assert dialog.current_image.height() == 100
+
+
 
 
 

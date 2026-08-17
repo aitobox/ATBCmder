@@ -6980,6 +6980,25 @@ msgstr "加载图片失败"
 msgid "Save Image As"
 msgstr "另存为图片"
 
+msgid "Crop & Transform"
+msgstr "裁剪与变换"
+
+msgid "Resize Image"
+msgstr "调整图像尺寸"
+
+msgid "Height:"
+msgstr "高度:"
+
+msgid "Lock Ratio"
+msgstr "锁定比例"
+
+msgid "Scale:"
+msgstr "缩放比例:"
+
+msgid "Apply Resize"
+msgstr "应用调整"
+
+
 
 
 

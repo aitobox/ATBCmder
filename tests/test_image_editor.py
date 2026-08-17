@@ -275,9 +275,16 @@ def test_crop_aspect_ratio_and_fine_rotate(qtbot, tmp_path):
     dialog.canvas.aspect_ratio = 16.0 / 9.0
     assert dialog.canvas.aspect_ratio == 16.0 / 9.0
 
-    # Test fine rotate
-    dialog._rotate_image(15)
+    # Test fine rotate slider and reset
+    dialog._slider_fine_rot.setValue(15)
+    assert dialog._slider_fine_rot.value() == 15
+    assert "15°" in dialog._lbl_fine_rot.text()
     assert dialog._is_modified()
+
+    # Test fine rotate reset
+    dialog._slider_fine_rot.setValue(0)
+    assert dialog._slider_fine_rot.value() == 0
+    assert "0°" in dialog._lbl_fine_rot.text()
 
 def test_watermark_free_drag(qtbot):
     from atbcmder.ui.image_editor import WatermarkGraphicsItem, WatermarkPlacement

@@ -717,6 +717,7 @@ class ImageEditorDialog(QMainWindow):
         self.tools_stack = QStackedWidget(right_panel)
         
         self.current_image = QImage()
+        self._fine_rot_base_image: QImage | None = None
         # Undo/Redo stacks: each entry is (QImage snapshot, [graphics items removed])
         self._undo_stack: list[tuple[QImage, list]] = []
         self._redo_stack: list[tuple[QImage, list]] = []
@@ -1161,6 +1162,7 @@ class ImageEditorDialog(QMainWindow):
             new_img = cv_tools.cv_to_qimage(inpainted_mat)
             self._push_undo()
             self.current_image = new_img
+            self._reset_fine_rot_ui()
             self.canvas.set_image(self.current_image)
         except Exception as e:
             import logging
@@ -1182,6 +1184,7 @@ class ImageEditorDialog(QMainWindow):
             new_img = cv_tools.cv_to_qimage(inpainted_mat)
             self._push_undo()
             self.current_image = new_img
+            self._reset_fine_rot_ui()
             self.canvas.set_image(self.current_image)
         except Exception as e:
             import logging
@@ -1277,6 +1280,7 @@ class ImageEditorDialog(QMainWindow):
             new_image = cv_tools.cv_to_qimage(processed_mat)
             self._push_undo()
             self.current_image = new_image
+            self._reset_fine_rot_ui()
             self.canvas.set_image(self.current_image)
             self._update_image_info_label()
         except Exception as e:
@@ -1335,32 +1339,49 @@ class ImageEditorDialog(QMainWindow):
 
         # Straighten slider
         fine_rot_header = QHBoxLayout()
-        lbl_fine_rot = QLabel(f"{tr('Straighten:')} 0°")
+        self._lbl_fine_rot = QLabel(f"{tr('Straighten:')} 0°")
         btn_reset_rot = QPushButton(tr("Reset"))
         btn_reset_rot.setFixedHeight(24)
         btn_reset_rot.setStyleSheet("padding: 2px 8px; font-size: 12px;")
-        fine_rot_header.addWidget(lbl_fine_rot)
+        fine_rot_header.addWidget(self._lbl_fine_rot)
         fine_rot_header.addStretch()
         fine_rot_header.addWidget(btn_reset_rot)
         rot_layout.addLayout(fine_rot_header)
 
-        slider_fine_rot = QSlider(Qt.Orientation.Horizontal)
-        slider_fine_rot.setRange(-45, 45)
-        slider_fine_rot.setValue(0)
-        rot_layout.addWidget(slider_fine_rot)
+        self._slider_fine_rot = QSlider(Qt.Orientation.Horizontal)
+        self._slider_fine_rot.setRange(-45, 45)
+        self._slider_fine_rot.setValue(0)
+        rot_layout.addWidget(self._slider_fine_rot)
 
-        def _on_fine_rot(angle: int):
-            lbl_fine_rot.setText(f"{tr('Straighten:')} {angle}°")
+        def _on_fine_rot_changed(angle: int):
+            self._lbl_fine_rot.setText(f"{tr('Straighten:')} {angle}°")
+            if self.current_image.isNull():
+                return
+            if self._fine_rot_base_image is None or self._fine_rot_base_image.isNull():
+                self._fine_rot_base_image = self.current_image.copy()
+                self._push_undo()
 
-        def _apply_fine_rot():
-            val = slider_fine_rot.value()
-            if val != 0:
-                self._rotate_image(val)
-                slider_fine_rot.setValue(0)
+            if angle == 0:
+                self.current_image = self._fine_rot_base_image.copy()
+            else:
+                transform = QTransform().rotate(angle)
+                self.current_image = self._fine_rot_base_image.transformed(transform, Qt.TransformationMode.SmoothTransformation)
+            self.canvas.set_image(self.current_image)
+            self._update_image_info_label()
 
-        slider_fine_rot.valueChanged.connect(_on_fine_rot)
-        slider_fine_rot.sliderReleased.connect(_apply_fine_rot)
-        btn_reset_rot.clicked.connect(lambda: slider_fine_rot.setValue(0))
+        def _on_reset_fine_rot():
+            if self._fine_rot_base_image is not None and not self._fine_rot_base_image.isNull():
+                self.current_image = self._fine_rot_base_image.copy()
+                self.canvas.set_image(self.current_image)
+                self._update_image_info_label()
+            self._fine_rot_base_image = None
+            self._slider_fine_rot.blockSignals(True)
+            self._slider_fine_rot.setValue(0)
+            self._lbl_fine_rot.setText(f"{tr('Straighten:')} 0°")
+            self._slider_fine_rot.blockSignals(False)
+
+        self._slider_fine_rot.valueChanged.connect(_on_fine_rot_changed)
+        btn_reset_rot.clicked.connect(_on_reset_fine_rot)
 
         btn_rot_ccw = _btn("object-rotate-left.png",  tr("Rotate Left"))
         btn_rot_cw  = _btn("object-rotate-right.png", tr("Rotate Right"))
@@ -1704,6 +1725,7 @@ class ImageEditorDialog(QMainWindow):
         if self._undo_stack:
             self._redo_stack.append(self.current_image.copy())
             self.current_image = self._undo_stack.pop()
+            self._reset_fine_rot_ui()
             self.canvas.set_image(self.current_image)
             self._update_image_info_label()
 
@@ -1712,6 +1734,7 @@ class ImageEditorDialog(QMainWindow):
         if self._redo_stack:
             self._undo_stack.append(self.current_image.copy())
             self.current_image = self._redo_stack.pop()
+            self._reset_fine_rot_ui()
             self.canvas.set_image(self.current_image)
             self._update_image_info_label()
 
@@ -1729,6 +1752,7 @@ class ImageEditorDialog(QMainWindow):
                 painter = QPainter(self.current_image)
                 painter.drawImage(img_rect.topLeft(), mosaic_region)
                 painter.end()
+                self._reset_fine_rot_ui()
                 self.canvas.set_image(self.current_image)
 
     def _bake_annotations(self):
@@ -1812,8 +1836,18 @@ class ImageEditorDialog(QMainWindow):
             self._bake_annotations()
             QApplication.clipboard().setImage(self.current_image)
 
+    def _reset_fine_rot_ui(self) -> None:
+        self._fine_rot_base_image = None
+        if hasattr(self, '_slider_fine_rot'):
+            self._slider_fine_rot.blockSignals(True)
+            self._slider_fine_rot.setValue(0)
+            if hasattr(self, '_lbl_fine_rot'):
+                self._lbl_fine_rot.setText(f"{tr('Straighten:')} 0°")
+            self._slider_fine_rot.blockSignals(False)
+
     def _on_image_loaded_callback(self, img: QImage):
         self.current_image = img
+        self._reset_fine_rot_ui()
         self._update_image_info_label()
         self.canvas.zoom_fit_window()
 
@@ -1825,6 +1859,7 @@ class ImageEditorDialog(QMainWindow):
             if img_rect.width() > 0 and img_rect.height() > 0:
                 self._push_undo()
                 self.current_image = self.current_image.copy(img_rect)
+                self._reset_fine_rot_ui()
                 self.canvas.set_crop_mode(False)
                 self.canvas.set_image(self.current_image)
                 self._update_image_info_label()
@@ -1834,6 +1869,7 @@ class ImageEditorDialog(QMainWindow):
             self._push_undo()
             transform = QTransform().rotate(angle)
             self.current_image = self.current_image.transformed(transform, Qt.TransformationMode.SmoothTransformation)
+            self._reset_fine_rot_ui()
             self.canvas.set_image(self.current_image)
             self._update_image_info_label()
 
@@ -1841,6 +1877,7 @@ class ImageEditorDialog(QMainWindow):
         if not self.current_image.isNull():
             self._push_undo()
             self.current_image = self.current_image.mirrored(horizontal, vertical)
+            self._reset_fine_rot_ui()
             self.canvas.set_image(self.current_image)
             self._update_image_info_label()
 

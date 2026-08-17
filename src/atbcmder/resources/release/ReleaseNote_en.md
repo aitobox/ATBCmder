@@ -1,7 +1,13 @@
-CurrentVersion: 1.4.9
+CurrentVersion: 1.5.0
 
 Release Note:
 ===========
+
+## 1.5.0 (2026-08-17)
+
+- Global Session Manager: Implemented application-level session persistence that seamlessly restores all left/right panel tabs, paths, view modes (Flat/Tree), panel ratios, and multi-monitor window bounds upon restart
+- Settings Import/Export: Added 1-click ZIP export and import for all application configurations and data, streamlining cross-device migration
+- Image Editor Enhancements: Added custom image resizing with aspect ratio locking and quick preset resolutions
 
 ## 1.4.9 (2026-08-17)
 

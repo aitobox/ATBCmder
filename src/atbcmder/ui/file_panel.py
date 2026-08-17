@@ -24,6 +24,7 @@ from ..core.file_ops import rename_file
 from ..core.hotkeys import HotkeyManager
 from ..core.i18n import tr
 from ..core.quick_search import QuickSearchOptions, item_type_matches, matches_name
+from ..core.session_manager import TabState, PanelState
 from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
 from .delegates import RenameDelegate, MacFileItemDelegate, MacComboBoxDelegate
@@ -58,6 +59,7 @@ class FileTableView(QTableView):
         self._cfg = Config()
         self._auto_fitting = False
         self._width_dirty = False
+        self._brief_view = False
         self._init_done = False
 
         # Configure visual behavior
@@ -171,6 +173,7 @@ class FileTableView(QTableView):
             self.model().set_active_row(-1)
 
     def set_brief_view(self, enabled: bool) -> None:
+        self._brief_view = enabled
         # Hide/show columns 1..5 (ext, size, modified, permissions, owner).
         # Column 6 (path) is managed exclusively by flat-view toggling.
         path_col = COL_IDX.get("path")
@@ -858,6 +861,38 @@ class FilePanelTab(QWidget):
     def set_flat_view(self, enabled: bool) -> None:
         self.model.set_flat_view(enabled)
 
+    def collect_tab_state(self) -> TabState:
+        model = getattr(self, "model", None)
+        view_mode = "normal"
+        if getattr(model, "_thumbnail_mode", False):
+            view_mode = "thumbnail"
+        elif getattr(model, "_flat_view", False):
+            view_mode = "flat"
+        elif getattr(self.table_view, "_brief_view", False):
+            view_mode = "brief"
+
+        sort_col = model._sort_col if model else 0
+        sort_order = "desc" if (model and model._sort_order == Qt.SortOrder.DescendingOrder) else "asc"
+
+        return TabState(
+            path=model.current_path if model else str(Path.home()),
+            view_mode=view_mode,
+            sort_col=sort_col,
+            sort_order=sort_order,
+        )
+
+    def restore_tab_state(self, state: TabState) -> None:
+        if state.view_mode == "brief":
+            self.set_brief_view(True)
+        elif state.view_mode == "thumbnail":
+            self.set_thumbnail_view(True)
+        elif state.view_mode == "flat":
+            self.set_flat_view(True)
+
+        order = Qt.SortOrder.DescendingOrder if state.sort_order == "desc" else Qt.SortOrder.AscendingOrder
+        if getattr(self, "model", None):
+            self.model.sort(state.sort_col, order)
+
     def _on_flat_view_changed(self, enabled: bool) -> None:
         """React to flat view toggling — update Path column visibility."""
         path_col = COL_IDX.get("path")
@@ -1540,6 +1575,39 @@ class FilePanel(QWidget):
         tab = self.tabs.pop(index)
         self.tab_widget.removeTab(index)
         tab.deleteLater()
+
+    def collect_state(self) -> PanelState:
+        tabs_state = [tab.collect_tab_state() for tab in self.tabs]
+        idx = self.tab_widget.currentIndex()
+        if idx < 0:
+            idx = 0
+        return PanelState(tabs=tabs_state, active_tab=idx)
+
+    def restore_state(self, state: PanelState) -> None:
+        # Close extra tabs, keeping at least 1 to avoid destruction
+        while len(self.tabs) > 1:
+            self.close_tab(len(self.tabs) - 1)
+
+        if not state.tabs:
+            return
+
+        # First tab is already open, navigate it
+        first_state = state.tabs[0]
+        if self.tabs:
+            self.tabs[0].model.navigate_to(first_state.path)
+            self.tabs[0].restore_tab_state(first_state)
+        else:
+            self.add_tab(first_state.path)
+            self.tabs[0].restore_tab_state(first_state)
+
+        # Add remaining tabs
+        for tab_state in state.tabs[1:]:
+            self.add_tab(tab_state.path)
+            self.tabs[-1].restore_tab_state(tab_state)
+
+        # Set active tab
+        if 0 <= state.active_tab < len(self.tabs):
+            self.tab_widget.setCurrentIndex(state.active_tab)
 
     def _on_tab_changed(self, index: int) -> None:
         tab = self.current_tab()

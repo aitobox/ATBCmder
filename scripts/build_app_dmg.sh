@@ -261,14 +261,14 @@ EOF
     echo "   -> Signing internal libraries and data files..."
     find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-            codesign --force --sign "$SIGN_IDENTITY" "$filepath"
+            codesign --force --timestamp=none --sign "$SIGN_IDENTITY" "$filepath"
         fi
     done
 
     if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
         echo "   -> Signing frameworks..."
         find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
-            codesign --force --sign "$SIGN_IDENTITY" "$framework"
+            codesign --force --timestamp=none --sign "$SIGN_IDENTITY" "$framework"
         done
     fi
 

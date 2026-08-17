@@ -1790,26 +1790,49 @@ class ImageEditorDialog(QMainWindow):
         layout.setSpacing(6)
 
         self.lbl_image_info = QLabel()
-        self.lbl_image_info.setStyleSheet("color: #555;")
+        self.lbl_image_info.setStyleSheet("color: #333333;")
         layout.addWidget(self.lbl_image_info)
         layout.addStretch()
 
-        def _tool_btn(text: str, tooltip: str, callback) -> QPushButton:
-            btn = QPushButton(text)
+        def _tool_btn(text: str, tooltip: str, callback, icon_name: str | None = None, min_width: int = 28) -> QPushButton:
+            btn = QPushButton()
+            if icon_name:
+                btn.setIcon(self._get_icon(icon_name))
+                btn.setIconSize(QSize(14, 14))
+            if text:
+                btn.setText(text)
             btn.setToolTip(tooltip)
-            btn.setFixedSize(24, 20)
-            btn.setStyleSheet("QPushButton { border: 1px solid #ccc; background: #fff; border-radius: 2px; font-size: 11px; font-weight: bold; } QPushButton:hover { background: #e8e8e8; }")
+            btn.setFixedHeight(22)
+            btn.setMinimumWidth(min_width)
+            btn.setStyleSheet("""
+                QPushButton {
+                    border: 1px solid #ccc;
+                    background-color: #ffffff;
+                    color: #222222;
+                    border-radius: 3px;
+                    padding: 0 4px;
+                    font-size: 11px;
+                    font-weight: bold;
+                }
+                QPushButton:hover {
+                    background-color: #e5e5e5;
+                    border-color: #999999;
+                }
+                QPushButton:pressed {
+                    background-color: #d0d0d0;
+                }
+            """)
             btn.clicked.connect(callback)
             return btn
 
-        btn_out = _tool_btn("−", tr("Zoom Out"), self.canvas.zoom_out)
+        btn_out = _tool_btn("", tr("Zoom Out"), self.canvas.zoom_out, icon_name="zoom-out.png", min_width=28)
         self.lbl_zoom = QLabel("100%")
-        self.lbl_zoom.setFixedWidth(42)
+        self.lbl_zoom.setFixedWidth(46)
         self.lbl_zoom.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lbl_zoom.setStyleSheet("color: #333; font-weight: bold;")
-        btn_in = _tool_btn("+", tr("Zoom In"), self.canvas.zoom_in)
-        btn_1_1 = _tool_btn("1:1", tr("Actual Size"), self.canvas.zoom_actual_size)
-        btn_fit = _tool_btn("⊡", tr("Fit to Window"), self.canvas.zoom_fit_window)
+        self.lbl_zoom.setStyleSheet("color: #222222; font-weight: bold; font-size: 11px;")
+        btn_in = _tool_btn("", tr("Zoom In"), self.canvas.zoom_in, icon_name="zoom-in.png", min_width=28)
+        btn_1_1 = _tool_btn("1:1", tr("Actual Size"), self.canvas.zoom_actual_size, min_width=36)
+        btn_fit = _tool_btn("", tr("Fit to Window"), self.canvas.zoom_fit_window, icon_name="view-fullscreen.png", min_width=28)
 
         layout.addWidget(btn_out)
         layout.addWidget(self.lbl_zoom)

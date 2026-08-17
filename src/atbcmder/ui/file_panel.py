@@ -890,7 +890,9 @@ class FilePanelTab(QWidget):
             self.set_flat_view(True)
 
         order = Qt.SortOrder.DescendingOrder if state.sort_order == "desc" else Qt.SortOrder.AscendingOrder
-        if getattr(self, "model", None):
+        if getattr(self, "table_view", None):
+            self.table_view.sortByColumn(state.sort_col, order)
+        elif getattr(self, "model", None):
             self.model.sort(state.sort_col, order)
 
     def _on_flat_view_changed(self, enabled: bool) -> None:

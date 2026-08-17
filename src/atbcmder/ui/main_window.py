@@ -354,7 +354,15 @@ class MainWindow(QMainWindow):
                     self.right_panel.restore_state(session.right)
                 
                 if session.window_x is not None and session.window_y is not None:
-                    self.move(session.window_x, session.window_y)
+                    from PySide6.QtGui import QGuiApplication
+                    from PySide6.QtCore import QPoint
+                    pos = QPoint(session.window_x, session.window_y)
+                    screen_valid = any(
+                        s.geometry().adjusted(-50, -50, 50, 50).contains(pos)
+                        for s in QGuiApplication.screens()
+                    )
+                    if screen_valid:
+                        self.move(session.window_x, session.window_y)
                 
                 if session.window_width > 0 and session.window_height > 0:
                     self.resize(session.window_width, session.window_height)
@@ -367,7 +375,11 @@ class MainWindow(QMainWindow):
                     r = session.splitter_ratio
                     self.splitter.setSizes([int(total_size * r), int(total_size * (1 - r))])
                 elif hasattr(self, 'middle_toolbar_bar'):
-                    self.middle_toolbar_bar.set_ratio(session.splitter_ratio)
+                    r = session.splitter_ratio
+                    self.middle_toolbar_bar.set_ratio(r)
+                    if hasattr(self, 'panels_layout'):
+                        self.panels_layout.setStretch(0, int(r * 1000))
+                        self.panels_layout.setStretch(2, int((1 - r) * 1000))
         except Exception as e:
             logger.warning("Failed to restore session state: %s", e)
 

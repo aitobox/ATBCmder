@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
+import zipfile
 from .version_manager import get_current_version
 from .config_migrations import run_migrations, _parse_version
 
@@ -581,6 +582,21 @@ class Config:
         self._data = _deep_copy(_DEFAULTS)
         _deep_merge(self._data, coerced)
         self.save()
+
+    def export_all_to_zip(self, zip_path: str | Path) -> None:
+        """Export all XML configuration files to a ZIP archive."""
+        self.save()
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+            for xml_file in _CONFIG_DIR.glob("*.xml"):
+                zf.write(xml_file, xml_file.name)
+
+    def import_all_from_zip(self, zip_path: str | Path) -> None:
+        """Import all configuration files from a ZIP archive and reload."""
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            for name in zf.namelist():
+                if name.endswith(".xml") and "/" not in name and "\\" not in name:
+                    zf.extract(name, path=_CONFIG_DIR)
+        self.load()
 
     @staticmethod
     def write_xml(

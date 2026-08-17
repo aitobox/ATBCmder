@@ -260,10 +260,12 @@ EOF
     find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
     find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 
-    echo "   -> Signing internal dynamic libraries and data files..."
+    echo "   -> Signing internal dynamic libraries and binary components..."
     find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-            codesign --force --timestamp --sign "$SIGN_IDENTITY" "$filepath" 2>/dev/null || codesign --force --sign "$SIGN_IDENTITY" "$filepath"
+            if file "$filepath" | grep -q "Mach-O"; then
+                codesign --force --timestamp --sign "$SIGN_IDENTITY" "$filepath" 2>/dev/null || codesign --force --sign "$SIGN_IDENTITY" "$filepath" || true
+            fi
         fi
     done
 

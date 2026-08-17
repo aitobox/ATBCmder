@@ -1,7 +1,13 @@
-CurrentVersion: 1.4.8
+CurrentVersion: 1.4.9
 
 Release Note:
 ===========
+
+## 1.4.9 (2026-08-17)
+
+- Advanced Image Editor: Added image cropping, fine rotation, filter adjustments, and an OpenCV-powered AI watermark removal & inpainting module
+- Enhanced Image Viewer: Full support for animated GIFs, zooming, panning, rotation, EXIF metadata extraction, and slideshow mode
+- Spotlight Search Integration: Deeply integrated macOS native Spotlight for instant file searching and improved search result focus navigation
 
 ## 1.4.8 (2026-08-16)
 

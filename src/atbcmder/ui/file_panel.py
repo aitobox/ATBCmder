@@ -866,10 +866,11 @@ class FilePanelTab(QWidget):
         view_mode = "normal"
         if getattr(model, "_thumbnail_mode", False):
             view_mode = "thumbnail"
-        elif getattr(model, "_flat_view", False):
-            view_mode = "flat"
         elif getattr(self.table_view, "_brief_view", False):
             view_mode = "brief"
+
+        flat_view = bool(getattr(model, "_flat_view", False))
+        tree_mode = getattr(self, "tree_mode", "none")
 
         sort_col = model._sort_col if model else 0
         sort_order = "desc" if (model and model._sort_order == Qt.SortOrder.DescendingOrder) else "asc"
@@ -879,6 +880,8 @@ class FilePanelTab(QWidget):
             view_mode=view_mode,
             sort_col=sort_col,
             sort_order=sort_order,
+            flat_view=flat_view,
+            tree_mode=tree_mode,
         )
 
     def restore_tab_state(self, state: TabState) -> None:
@@ -886,8 +889,12 @@ class FilePanelTab(QWidget):
             self.set_brief_view(True)
         elif state.view_mode == "thumbnail":
             self.set_thumbnail_view(True)
-        elif state.view_mode == "flat":
+
+        if getattr(state, "flat_view", False) or state.view_mode == "flat":
             self.set_flat_view(True)
+
+        if hasattr(state, "tree_mode") and state.tree_mode != "none":
+            self.set_tree_mode(state.tree_mode)
 
         order = Qt.SortOrder.DescendingOrder if state.sort_order == "desc" else Qt.SortOrder.AscendingOrder
         if getattr(self, "table_view", None):
@@ -1624,6 +1631,9 @@ class FilePanel(QWidget):
                     self.quick_search_overlay.edit.text(),
                     self.quick_search_overlay.current_options(),
                 )
+            window = self.window()
+            if hasattr(window, "_update_view_actions_state"):
+                window._update_view_actions_state()
             
     def _on_tab_path_changed(self, path: str) -> None:
         sender = self.sender()

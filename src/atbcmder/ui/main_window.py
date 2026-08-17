@@ -605,6 +605,7 @@ class MainWindow(QMainWindow):
         self._update_global_hotkey_status()
 
         self._check_for_updates_on_startup()
+        self._update_view_actions_state()
 
     def _update_global_hotkey_status(self) -> None:
         """Starts or stops the global hotkey listener based on configuration."""
@@ -993,18 +994,24 @@ class MainWindow(QMainWindow):
 
     @property
     def active_panel(self) -> FilePanel | None:
-        if self.right_panel.hasFocus() or self.right_panel.isAncestorOf(QApplication.focusWidget()):
-            return self.right_panel
-        if self.left_panel.hasFocus() or self.left_panel.isAncestorOf(QApplication.focusWidget()):
-            return self.left_panel
-        return getattr(self, '_last_active_panel', self.left_panel)
+        right = getattr(self, "right_panel", None)
+        left = getattr(self, "left_panel", None)
+        if right and (right.hasFocus() or right.isAncestorOf(QApplication.focusWidget())):
+            return right
+        if left and (left.hasFocus() or left.isAncestorOf(QApplication.focusWidget())):
+            return left
+        return getattr(self, '_last_active_panel', left or right)
 
     @active_panel.setter
     def active_panel(self, panel: "FilePanel | None") -> None:
         self._last_active_panel = panel
 
     def _opposite_panel(self) -> FilePanel | None:
-        return self.right_panel if self.active_panel == self.left_panel else self.left_panel
+        right = getattr(self, "right_panel", None)
+        left = getattr(self, "left_panel", None)
+        if not left or not right:
+            return None
+        return right if self.active_panel == left else left
 
     def _on_left_equal_clicked(self) -> None:
         self.left_panel.current_model().navigate_to(self.right_panel.current_model().current_path)

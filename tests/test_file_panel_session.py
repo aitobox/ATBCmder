@@ -42,14 +42,20 @@ def test_file_panel_tab_collect_and_restore(qtbot) -> None:
     qtbot.wait(100)
 
     tab.set_flat_view(True)
+    tab.set_tree_mode("split")
     state = tab.collect_tab_state()
     assert state.path == "/tmp"
-    assert state.view_mode == "flat"
+    assert state.flat_view is True
+    assert state.tree_mode == "split"
 
     tab2 = FilePanelTab("/var", None)
     qtbot.wait(100)
-    tab2.restore_tab_state(TabState(path="/var", view_mode="brief", sort_col=2, sort_order="desc"))
+    tab2.restore_tab_state(
+        TabState(path="/var", view_mode="brief", sort_col=2, sort_order="desc", flat_view=True, tree_mode="tree_only")
+    )
     assert tab2.table_view.isColumnHidden(1) is True
+    assert tab2.model.flat_view is True
+    assert tab2.tree_mode == "tree_only"
     assert tab2.model._sort_col == 2
     assert tab2.model._sort_order == Qt.SortOrder.DescendingOrder
 

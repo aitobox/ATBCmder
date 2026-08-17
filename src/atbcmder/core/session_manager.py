@@ -19,6 +19,8 @@ class TabState:
     view_mode: str
     sort_col: int
     sort_order: str
+    flat_view: bool = False
+    tree_mode: str = "none"
 
 
 @dataclass
@@ -64,6 +66,8 @@ class SessionManager:
                 ET.SubElement(tab_elem, "view_mode").text = tab.view_mode
                 ET.SubElement(tab_elem, "sort_col").text = str(tab.sort_col)
                 ET.SubElement(tab_elem, "sort_order").text = tab.sort_order
+                ET.SubElement(tab_elem, "flat_view").text = str(tab.flat_view).lower()
+                ET.SubElement(tab_elem, "tree_mode").text = tab.tree_mode
 
         ET.indent(root, space="  ")
         temp_path = cls.SESSION_FILE.with_suffix(".tmp")
@@ -116,7 +120,12 @@ class SessionManager:
                     view_mode = tab_elem.findtext("view_mode", "normal")
                     sort_col = int(tab_elem.findtext("sort_col", "0"))
                     sort_order = tab_elem.findtext("sort_order", "asc")
-                    tabs.append(TabState(path, view_mode, sort_col, sort_order))
+                    flat_view = tab_elem.findtext("flat_view", "false").lower() == "true"
+                    if view_mode == "flat":
+                        flat_view = True
+                        view_mode = "normal"
+                    tree_mode = tab_elem.findtext("tree_mode", "none")
+                    tabs.append(TabState(path, view_mode, sort_col, sort_order, flat_view, tree_mode))
 
                 if not tabs:
                     tabs.append(TabState(str(Path.home()), "normal", 0, "asc"))

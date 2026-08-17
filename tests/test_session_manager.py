@@ -180,3 +180,27 @@ def test_file_permissions(tmp_path: Path) -> None:
 
     mode = stat.S_IMODE(os.stat(test_file).st_mode)
     assert mode == 0o600
+
+
+def test_flat_view_and_tree_mode_serialization(tmp_path: Path) -> None:
+    test_file = tmp_path / "flat_tree_session.xml"
+    SessionManager.SESSION_FILE = test_file
+
+    state = SessionState(
+        window_x=10,
+        window_y=20,
+        window_width=800,
+        window_height=600,
+        maximized=False,
+        splitter_ratio=0.5,
+        left=PanelState(tabs=[TabState("/tmp", "brief", 0, "asc", flat_view=True, tree_mode="split")], active_tab=0),
+        right=PanelState(tabs=[TabState("/var", "thumbnail", 1, "desc", flat_view=False, tree_mode="tree_only")], active_tab=0),
+    )
+    SessionManager.save(state)
+
+    loaded = SessionManager.load()
+    assert loaded is not None
+    assert loaded.left.tabs[0].flat_view is True
+    assert loaded.left.tabs[0].tree_mode == "split"
+    assert loaded.right.tabs[0].flat_view is False
+    assert loaded.right.tabs[0].tree_mode == "tree_only"

@@ -225,6 +225,71 @@ def test_watermark_editor_integration(qtbot, tmp_path):
     assert not dialog.canvas.watermark_item.isVisible()
     assert not dialog.current_image.isNull()
 
+def test_status_bar_and_zoom(qtbot, tmp_path):
+    from atbcmder.ui.image_editor import ImageEditorDialog
+    from PySide6.QtGui import QImage, QColor
+    from PySide6.QtWidgets import QApplication
+
+    img_path = tmp_path / "zoom_test.png"
+    img = QImage(300, 200, QImage.Format.Format_ARGB32)
+    img.fill(QColor("blue"))
+    img.save(str(img_path))
+
+    dialog = ImageEditorDialog(str(img_path))
+    qtbot.addWidget(dialog)
+    dialog.current_image = img
+    dialog.canvas.set_image(img)
+
+    assert hasattr(dialog, 'status_bar')
+    assert "300 × 200" in dialog.lbl_image_info.text()
+    assert "RGBA" in dialog.lbl_image_info.text()
+
+    # Test zoom helpers
+    dialog.canvas.zoom_in()
+    assert dialog.lbl_zoom.text() != ""
+    dialog.canvas.zoom_out()
+    dialog.canvas.zoom_actual_size()
+    assert dialog.lbl_zoom.text() == "100%"
+    dialog.canvas.zoom_fit_window()
+
+    # Test clipboard copy
+    dialog._copy_to_clipboard()
+    cb_img = QApplication.clipboard().image()
+    assert not cb_img.isNull()
+
+def test_crop_aspect_ratio_and_fine_rotate(qtbot, tmp_path):
+    from atbcmder.ui.image_editor import ImageEditorDialog
+    from PySide6.QtGui import QImage, QColor
+
+    img_path = tmp_path / "crop_rot_test.png"
+    img = QImage(200, 200, QImage.Format.Format_RGB32)
+    img.fill(QColor("red"))
+    img.save(str(img_path))
+
+    dialog = ImageEditorDialog(str(img_path))
+    qtbot.addWidget(dialog)
+    dialog.current_image = img
+    dialog.canvas.set_image(img)
+
+    # Test aspect ratio setting
+    dialog.canvas.aspect_ratio = 16.0 / 9.0
+    assert dialog.canvas.aspect_ratio == 16.0 / 9.0
+
+    # Test fine rotate
+    dialog._rotate_image(15)
+    assert dialog._is_modified()
+
+def test_watermark_free_drag(qtbot):
+    from atbcmder.ui.image_editor import WatermarkGraphicsItem, WatermarkPlacement
+    from PySide6.QtCore import QRectF
+    from PySide6.QtWidgets import QGraphicsItem
+
+    item = WatermarkGraphicsItem(QRectF(0, 0, 300, 200))
+    item.set_placement(WatermarkPlacement.FREE)
+    assert item.placement == WatermarkPlacement.FREE
+    assert bool(item.flags() & QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
+
+
 
 
 

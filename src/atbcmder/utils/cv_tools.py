@@ -44,21 +44,24 @@ def cv_to_qimage(mat: np.ndarray) -> QImage:
             return QImage(mat_rgb.data, width, height, bytes_per_line, QImage.Format.Format_RGB888).copy()
     raise ValueError(f"Unsupported image shape for conversion: {mat.shape}")
 
-def text_contrast_enhance(mat: np.ndarray) -> np.ndarray:
-    """Enhances document contrast using CLAHE on luminance channel."""
+def text_contrast_enhance(mat: np.ndarray, intensity: float = 0.6) -> np.ndarray:
+    """Enhances document contrast using CLAHE on luminance channel with adjustable intensity (0.0 to 1.0)."""
     has_alpha = (len(mat.shape) == 3 and mat.shape[2] == 4)
     bgr = mat[:, :, :3] if has_alpha else mat
     
+    clip_limit = max(1.0, 1.0 + intensity * 3.0)
     lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)
     l, a, b = cv2.split(lab)
-    clahe = cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8))
+    clahe = cv2.createCLAHE(clipLimit=clip_limit, tileGridSize=(8, 8))
     cl = clahe.apply(l)
     limg = cv2.merge((cl, a, b))
     enhanced = cv2.cvtColor(limg, cv2.COLOR_LAB2BGR)
     
+    result = cv2.addWeighted(enhanced, intensity, bgr, 1.0 - intensity, 0)
+    
     if has_alpha:
-        return cv2.merge((enhanced, mat[:, :, 3]))
-    return enhanced
+        return cv2.merge((result, mat[:, :, 3]))
+    return result
 
 def text_bw_document(mat: np.ndarray) -> np.ndarray:
     """Converts a photo of a document into a clean black and white scan."""
@@ -75,40 +78,41 @@ def text_bw_document(mat: np.ndarray) -> np.ndarray:
         return cv2.merge((bw_bgr, mat[:, :, 3]))
     return bw_bgr
 
-def soft_enhance(mat: np.ndarray) -> np.ndarray:
+def soft_enhance(mat: np.ndarray, intensity: float = 0.6) -> np.ndarray:
     """Smooths out noise while retaining edges with gentle brightness and contrast tuning."""
     has_alpha = (len(mat.shape) == 3 and mat.shape[2] == 4)
     bgr = mat[:, :, :3] if has_alpha else mat
     
     # Bilateral filter for edge-preserving noise reduction
-    smoothed = cv2.bilateralFilter(bgr, d=7, sigmaColor=50, sigmaSpace=50)
-    # Gentle contrast/brightness adjustment (1.05x gain, +5 brightness)
-    enhanced = cv2.convertScaleAbs(smoothed, alpha=1.05, beta=5)
+    smoothed = cv2.bilateralFilter(bgr, d=7, sigmaColor=int(30 + intensity * 40), sigmaSpace=int(30 + intensity * 40))
+    enhanced = cv2.convertScaleAbs(smoothed, alpha=1.0 + 0.08 * intensity, beta=int(8 * intensity))
+    
+    result = cv2.addWeighted(enhanced, intensity, bgr, 1.0 - intensity, 0)
     
     if has_alpha:
-        return cv2.merge((enhanced, mat[:, :, 3]))
-    return enhanced
+        return cv2.merge((result, mat[:, :, 3]))
+    return result
 
-def portrait_beautify(mat: np.ndarray) -> np.ndarray:
+def portrait_beautify(mat: np.ndarray, intensity: float = 0.6) -> np.ndarray:
     """Portrait beautification: smooths skin via bilateral filtering and enhances edge details."""
     has_alpha = (len(mat.shape) == 3 and mat.shape[2] == 4)
     bgr = mat[:, :, :3] if has_alpha else mat
     
-    # Strong edge-preserving smoothing (skin softening)
-    smoothed = cv2.bilateralFilter(bgr, d=11, sigmaColor=75, sigmaSpace=75)
+    sigma = int(40 + intensity * 60)
+    smoothed = cv2.bilateralFilter(bgr, d=11, sigmaColor=sigma, sigmaSpace=sigma)
     
     # High-pass unsharp mask on original to recover facial features (eyes, eyebrows, lips)
     blurred = cv2.GaussianBlur(bgr, (0, 0), sigmaX=1.5)
     detail = cv2.addWeighted(bgr, 1.2, blurred, -0.2, 0)
     
-    # Blend smoothed skin with sharpened feature details
-    beautified = cv2.addWeighted(smoothed, 0.65, detail, 0.35, 0)
-    # Gentle skin brightening (+4 brightness)
-    beautified = cv2.convertScaleAbs(beautified, alpha=1.02, beta=4)
+    beautified = cv2.addWeighted(smoothed, 0.5 + 0.3 * intensity, detail, 0.5 - 0.3 * intensity, 0)
+    beautified = cv2.convertScaleAbs(beautified, alpha=1.0 + 0.04 * intensity, beta=int(6 * intensity))
+    
+    result = cv2.addWeighted(beautified, intensity, bgr, 1.0 - intensity, 0)
     
     if has_alpha:
-        return cv2.merge((beautified, mat[:, :, 3]))
-    return beautified
+        return cv2.merge((result, mat[:, :, 3]))
+    return result
 
 def hd_upscale_lanczos(mat: np.ndarray) -> np.ndarray:
     """2x Upscale using Lanczos4 interpolation followed by unsharp masking for edge crispness."""

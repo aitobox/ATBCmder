@@ -6935,4 +6935,41 @@ msgstr "仅供审核使用 · 他用无效"
 msgid "SAMPLE / 示例水印"
 msgstr "示例水印 / SAMPLE"
 
+msgid "Zoom Out"
+msgstr "缩小"
+
+msgid "Zoom In"
+msgstr "放大"
+
+msgid "Actual Size"
+msgstr "实际大小"
+
+msgid "Fit to Window"
+msgstr "适应窗口"
+
+msgid "Aspect Ratio:"
+msgstr "裁剪比例:"
+
+msgid "Free"
+msgstr "自由"
+
+msgid "Straighten:"
+msgstr "旋转微调:"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Intensity:"
+msgstr "滤镜强度:"
+
+msgid "Free Drag"
+msgstr "自由拖拽"
+
+msgid "RGB"
+msgstr "RGB"
+
+msgid "RGBA"
+msgstr "RGBA"
+
+
 

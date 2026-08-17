@@ -104,6 +104,7 @@ class WatermarkPlacement(Enum):
     CENTER = "center"
     BOTTOM_RIGHT = "bottom_right"
     TOP_LEFT = "top_left"
+    FREE = "free"
 
 
 class WatermarkGraphicsItem(QGraphicsItem):
@@ -172,6 +173,11 @@ class WatermarkGraphicsItem(QGraphicsItem):
 
     def set_placement(self, placement: WatermarkPlacement):
         self.placement = placement
+        if placement == WatermarkPlacement.FREE:
+            self.setFlags(QGraphicsItem.GraphicsItemFlag.ItemIsMovable | QGraphicsItem.GraphicsItemFlag.ItemIsSelectable)
+        else:
+            self.setFlags(QGraphicsItem.GraphicsItemFlag(0))
+            self.setPos(0, 0)
         self.update()
 
     def _get_placement_coords(self, item_w: float, item_h: float, canvas_w: float, canvas_h: float) -> tuple[float, float]:
@@ -182,6 +188,8 @@ class WatermarkGraphicsItem(QGraphicsItem):
             return (canvas_w - item_w - margin, canvas_h - item_h - margin)
         elif self.placement == WatermarkPlacement.TOP_LEFT:
             return (margin, margin)
+        elif self.placement == WatermarkPlacement.FREE:
+            return ((canvas_w - item_w) / 2, (canvas_h - item_h) / 2)
         return ((canvas_w - item_w) / 2, (canvas_h - item_h) / 2)
 
     def paint(self, painter: QPainter, option, widget=None):
@@ -342,6 +350,7 @@ class ImageCanvas(QGraphicsView):
 
         self.pixmap_item = None
         self._zoom = 1.0
+        self.aspect_ratio: float | None = None
 
         self.current_tool = ToolType.NONE
         self.tool_start_pos = None
@@ -425,7 +434,39 @@ class ImageCanvas(QGraphicsView):
         self.scene.addItem(self.pixmap_item)
         self.watermark_item.set_bounds(QRectF(0, 0, img.width(), img.height()))
         self.scene.setSceneRect(self.pixmap_item.boundingRect())
-        self.fitInView(self.scene.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
+        self.zoom_fit_window()
+        dialog = self.window()
+        if hasattr(dialog, '_update_image_info_label'):
+            dialog._update_image_info_label()
+
+    def zoom_in(self) -> None:
+        self.scale(1.25, 1.25)
+        self._zoom *= 1.25
+        self._notify_zoom()
+
+    def zoom_out(self) -> None:
+        self.scale(0.8, 0.8)
+        self._zoom *= 0.8
+        self._notify_zoom()
+
+    def zoom_actual_size(self) -> None:
+        self.resetTransform()
+        self._zoom = 1.0
+        self._notify_zoom()
+
+    def zoom_fit_window(self) -> None:
+        if self.scene.sceneRect().isValid() and not self.scene.sceneRect().isEmpty():
+            self.resetTransform()
+            self.fitInView(self.scene.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
+            view_w = self.viewport().width()
+            scene_w = max(1, self.scene.sceneRect().width())
+            self._zoom = view_w / scene_w
+            self._notify_zoom()
+
+    def _notify_zoom(self) -> None:
+        dialog = self.window()
+        if hasattr(dialog, '_update_zoom_label'):
+            dialog._update_zoom_label(self._zoom)
 
     def _on_image_error(self, err: str) -> None:
         # We can emit a signal or just show a message box. Since we don't have a parent, we just print or use QMessageBox
@@ -533,7 +574,21 @@ class ImageCanvas(QGraphicsView):
             self._update_guides(current_pos)
 
             if self.current_tool in (ToolType.CROP, ToolType.MOSAIC, ToolType.RECTANGLE, ToolType.WATERMARK_BOX):
-                rect = QRectF(self.tool_start_pos, current_pos).normalized()
+                if self.current_tool == ToolType.CROP and self.aspect_ratio is not None and self.aspect_ratio > 0:
+                    dx = current_pos.x() - self.tool_start_pos.x()
+                    dy = current_pos.y() - self.tool_start_pos.y()
+                    sign_x = 1 if dx >= 0 else -1
+                    sign_y = 1 if dy >= 0 else -1
+                    target_w = abs(dx)
+                    target_h = target_w / self.aspect_ratio
+                    if abs(dy) < target_h and abs(dy) > 0:
+                        target_h = abs(dy)
+                        target_w = target_h * self.aspect_ratio
+                    adjusted_pos = QPointF(self.tool_start_pos.x() + sign_x * target_w,
+                                           self.tool_start_pos.y() + sign_y * target_h)
+                    rect = QRectF(self.tool_start_pos, adjusted_pos).normalized()
+                else:
+                    rect = QRectF(self.tool_start_pos, current_pos).normalized()
                 self.current_item.setRect(rect)
 
             elif self.current_tool in (ToolType.FREEHAND, ToolType.WATERMARK_BRUSH):
@@ -594,13 +649,21 @@ class ImageCanvas(QGraphicsView):
             return
         super().mouseReleaseEvent(event)
 
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace):
+            dialog = self.window()
+            if hasattr(dialog, '_delete_selected_annotation'):
+                dialog._delete_selected_annotation()
+                return
+        super().keyPressEvent(event)
+
     def wheelEvent(self, event):
         """Handle zoom via Ctrl+Wheel."""
         if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
             if event.angleDelta().y() > 0:
-                self.scale(1.25, 1.25)
+                self.zoom_in()
             else:
-                self.scale(0.8, 0.8)
+                self.zoom_out()
             event.accept()
         else:
             super().wheelEvent(event)
@@ -626,10 +689,20 @@ class ImageEditorDialog(QMainWindow):
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
-        # 1. Canvas Area
+        # 1. Left Canvas & Status Bar Area
+        left_widget = QWidget(self)
+        left_layout = QVBoxLayout(left_widget)
+        left_layout.setContentsMargins(0, 0, 0, 0)
+        left_layout.setSpacing(0)
+
         self.canvas = ImageCanvas(self)
         self.canvas.load_image(filepath)
-        main_layout.addWidget(self.canvas, stretch=1)
+        left_layout.addWidget(self.canvas, stretch=1)
+
+        self.status_bar = self._create_status_bar()
+        left_layout.addWidget(self.status_bar)
+
+        main_layout.addWidget(left_widget, stretch=1)
 
         # 2. Right Side Panel
         right_panel = QWidget(self)
@@ -672,6 +745,15 @@ class ImageEditorDialog(QMainWindow):
         undo_sc.activated.connect(self._undo)
         redo_sc = QShortcut(QKeySequence.StandardKey.Redo, self)
         redo_sc.activated.connect(self._redo)
+
+        # Save & Viewport Shortcuts
+        QShortcut(QKeySequence.StandardKey.Save, self).activated.connect(self._save_overwrite)
+        QShortcut(QKeySequence.StandardKey.SaveAs, self).activated.connect(self._save_as)
+        QShortcut(QKeySequence.StandardKey.Copy, self).activated.connect(self._copy_to_clipboard)
+        QShortcut(QKeySequence(Qt.Key.Key_0 | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_fit_window)
+        QShortcut(QKeySequence(Qt.Key.Key_1 | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_actual_size)
+        QShortcut(QKeySequence(Qt.Key.Key_Equal | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_in)
+        QShortcut(QKeySequence(Qt.Key.Key_Minus | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_out)
 
     def _get_icon(self, icon_name: str) -> QIcon:
         base_dir = os.path.dirname(os.path.dirname(__file__))
@@ -804,6 +886,7 @@ class ImageEditorDialog(QMainWindow):
         combo_place.addItem(tr("Center"), WatermarkPlacement.CENTER)
         combo_place.addItem(tr("Bottom Right"), WatermarkPlacement.BOTTOM_RIGHT)
         combo_place.addItem(tr("Top Left"), WatermarkPlacement.TOP_LEFT)
+        combo_place.addItem(tr("Free Drag"), WatermarkPlacement.FREE)
         place_layout.addWidget(place_label)
         place_layout.addWidget(combo_place)
         add_layout.addLayout(place_layout)
@@ -1116,6 +1199,18 @@ class ImageEditorDialog(QMainWindow):
         title_label.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
         layout.addWidget(title_label)
 
+        # Intensity Slider
+        intensity_layout = QHBoxLayout()
+        lbl_intensity = QLabel(f"{tr('Intensity:')} 60%")
+        slider_intensity = QSlider(Qt.Orientation.Horizontal)
+        slider_intensity.setRange(10, 100)
+        slider_intensity.setValue(60)
+        intensity_layout.addWidget(lbl_intensity)
+        intensity_layout.addWidget(slider_intensity)
+        layout.addLayout(intensity_layout)
+
+        slider_intensity.valueChanged.connect(lambda val: lbl_intensity.setText(f"{tr('Intensity:')} {val}%"))
+
         ICON_SZ = QSize(18, 18)
 
         def _btn(icon_name: str, label: str) -> QPushButton:
@@ -1128,7 +1223,7 @@ class ImageEditorDialog(QMainWindow):
         btn_layout.setSpacing(4)
 
         btn_contrast = _btn("cm_checksumverify.png", tr("Contrast Enhance"))
-        btn_contrast.clicked.connect(lambda: self._apply_cv_filter("text_contrast_enhance"))
+        btn_contrast.clicked.connect(lambda: self._apply_cv_filter("text_contrast_enhance", slider_intensity.value() / 100.0))
         btn_layout.addWidget(btn_contrast)
 
         btn_bw = _btn("document-properties.png", tr("B&W Document"))
@@ -1136,11 +1231,11 @@ class ImageEditorDialog(QMainWindow):
         btn_layout.addWidget(btn_bw)
 
         btn_soft = _btn("cm_view.png", tr("Soft Enhance"))
-        btn_soft.clicked.connect(lambda: self._apply_cv_filter("soft_enhance"))
+        btn_soft.clicked.connect(lambda: self._apply_cv_filter("soft_enhance", slider_intensity.value() / 100.0))
         btn_layout.addWidget(btn_soft)
 
         btn_beautify = _btn("image-red-eye.png", tr("Portrait Beautify"))
-        btn_beautify.clicked.connect(lambda: self._apply_cv_filter("portrait_beautify"))
+        btn_beautify.clicked.connect(lambda: self._apply_cv_filter("portrait_beautify", slider_intensity.value() / 100.0))
         btn_layout.addWidget(btn_beautify)
 
         btn_upscale = _btn("zoom-in.png", tr("2x HD Upscale"))
@@ -1163,31 +1258,27 @@ class ImageEditorDialog(QMainWindow):
 
         return panel
 
-    def _apply_cv_filter(self, filter_name: str):
+    def _apply_cv_filter(self, filter_name: str, intensity: float | None = None):
         if self.current_image.isNull():
             return
             
         try:
             from atbcmder.utils import cv_tools
-            # Show hourglass
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             
-            # Convert to CV mat
             mat = cv_tools.qimage_to_cv(self.current_image)
-            
-            # Get the function
             func = getattr(cv_tools, filter_name)
             
-            # Run function
-            processed_mat = func(mat)
+            if intensity is not None and filter_name in ("text_contrast_enhance", "soft_enhance", "portrait_beautify"):
+                processed_mat = func(mat, intensity=intensity)
+            else:
+                processed_mat = func(mat)
             
-            # Convert back
             new_image = cv_tools.cv_to_qimage(processed_mat)
-            
-            # Apply update
             self._push_undo()
             self.current_image = new_image
             self.canvas.set_image(self.current_image)
+            self._update_image_info_label()
         except Exception as e:
             import logging
             logging.error(f"Failed to apply {filter_name}: {e}")
@@ -1217,6 +1308,21 @@ class ImageEditorDialog(QMainWindow):
         # Crop row
         crop_layout = QVBoxLayout()
         crop_layout.setSpacing(4)
+
+        ratio_layout = QHBoxLayout()
+        ratio_layout.addWidget(QLabel(tr("Aspect Ratio:")))
+        combo_ratio = QComboBox()
+        combo_ratio.addItem(tr("Free"), None)
+        combo_ratio.addItem("1:1", 1.0)
+        combo_ratio.addItem("4:3", 4.0 / 3.0)
+        combo_ratio.addItem("16:9", 16.0 / 9.0)
+        combo_ratio.addItem("3:2", 3.0 / 2.0)
+        combo_ratio.addItem("9:16", 9.0 / 16.0)
+        ratio_layout.addWidget(combo_ratio)
+        crop_layout.addLayout(ratio_layout)
+
+        combo_ratio.currentIndexChanged.connect(lambda idx: setattr(self.canvas, 'aspect_ratio', combo_ratio.itemData(idx)))
+
         btn_start_crop = _btn("image-crop.png", tr("Select Area"), checkable=True)
         btn_apply_crop = _btn("edit-cut.png",   tr("Apply Crop"))
         crop_layout.addWidget(btn_start_crop)
@@ -1226,6 +1332,36 @@ class ImageEditorDialog(QMainWindow):
         # Rotate row
         rot_layout = QVBoxLayout()
         rot_layout.setSpacing(4)
+
+        # Straighten slider
+        fine_rot_header = QHBoxLayout()
+        lbl_fine_rot = QLabel(f"{tr('Straighten:')} 0°")
+        btn_reset_rot = QPushButton(tr("Reset"))
+        btn_reset_rot.setFixedSize(48, 20)
+        btn_reset_rot.setStyleSheet("font-size: 11px;")
+        fine_rot_header.addWidget(lbl_fine_rot)
+        fine_rot_header.addStretch()
+        fine_rot_header.addWidget(btn_reset_rot)
+        rot_layout.addLayout(fine_rot_header)
+
+        slider_fine_rot = QSlider(Qt.Orientation.Horizontal)
+        slider_fine_rot.setRange(-45, 45)
+        slider_fine_rot.setValue(0)
+        rot_layout.addWidget(slider_fine_rot)
+
+        def _on_fine_rot(angle: int):
+            lbl_fine_rot.setText(f"{tr('Straighten:')} {angle}°")
+
+        def _apply_fine_rot():
+            val = slider_fine_rot.value()
+            if val != 0:
+                self._rotate_image(val)
+                slider_fine_rot.setValue(0)
+
+        slider_fine_rot.valueChanged.connect(_on_fine_rot)
+        slider_fine_rot.sliderReleased.connect(_apply_fine_rot)
+        btn_reset_rot.clicked.connect(lambda: slider_fine_rot.setValue(0))
+
         btn_rot_ccw = _btn("object-rotate-left.png",  tr("Rotate Left"))
         btn_rot_cw  = _btn("object-rotate-right.png", tr("Rotate Right"))
         rot_layout.addWidget(btn_rot_ccw)
@@ -1569,6 +1705,7 @@ class ImageEditorDialog(QMainWindow):
             self._redo_stack.append(self.current_image.copy())
             self.current_image = self._undo_stack.pop()
             self.canvas.set_image(self.current_image)
+            self._update_image_info_label()
 
     def _redo(self) -> None:
         """Redo last undone pixel-level operation."""
@@ -1576,6 +1713,7 @@ class ImageEditorDialog(QMainWindow):
             self._undo_stack.append(self.current_image.copy())
             self.current_image = self._redo_stack.pop()
             self.canvas.set_image(self.current_image)
+            self._update_image_info_label()
 
     def _apply_mosaic(self, rect: QRect) -> None:
         if not self.current_image.isNull() and rect.width() > 0 and rect.height() > 0:
@@ -1619,8 +1757,65 @@ class ImageEditorDialog(QMainWindow):
             self.canvas.watermark_item.setVisible(False)
         self.canvas.set_image(self.current_image)
 
+    def _create_status_bar(self) -> QWidget:
+        bar = QWidget(self)
+        bar.setFixedHeight(28)
+        bar.setStyleSheet("background-color: #f0f0f0; border-top: 1px solid #e0e0e0; font-size: 11px;")
+        layout = QHBoxLayout(bar)
+        layout.setContentsMargins(10, 0, 10, 0)
+        layout.setSpacing(6)
+
+        self.lbl_image_info = QLabel()
+        self.lbl_image_info.setStyleSheet("color: #555;")
+        layout.addWidget(self.lbl_image_info)
+        layout.addStretch()
+
+        def _tool_btn(text: str, tooltip: str, callback) -> QPushButton:
+            btn = QPushButton(text)
+            btn.setToolTip(tooltip)
+            btn.setFixedSize(24, 20)
+            btn.setStyleSheet("QPushButton { border: 1px solid #ccc; background: #fff; border-radius: 2px; font-size: 11px; font-weight: bold; } QPushButton:hover { background: #e8e8e8; }")
+            btn.clicked.connect(callback)
+            return btn
+
+        btn_out = _tool_btn("−", tr("Zoom Out"), self.canvas.zoom_out)
+        self.lbl_zoom = QLabel("100%")
+        self.lbl_zoom.setFixedWidth(42)
+        self.lbl_zoom.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lbl_zoom.setStyleSheet("color: #333; font-weight: bold;")
+        btn_in = _tool_btn("+", tr("Zoom In"), self.canvas.zoom_in)
+        btn_1_1 = _tool_btn("1:1", tr("Actual Size"), self.canvas.zoom_actual_size)
+        btn_fit = _tool_btn("⊡", tr("Fit to Window"), self.canvas.zoom_fit_window)
+
+        layout.addWidget(btn_out)
+        layout.addWidget(self.lbl_zoom)
+        layout.addWidget(btn_in)
+        layout.addWidget(btn_1_1)
+        layout.addWidget(btn_fit)
+
+        return bar
+
+    def _update_zoom_label(self, zoom: float):
+        if hasattr(self, 'lbl_zoom'):
+            pct = int(round(zoom * 100))
+            self.lbl_zoom.setText(f"{pct}%")
+
+    def _update_image_info_label(self):
+        if hasattr(self, 'lbl_image_info') and not self.current_image.isNull():
+            w, h = self.current_image.width(), self.current_image.height()
+            ext = os.path.splitext(self.filepath)[1].upper().lstrip('.') if self.filepath else "RAW"
+            has_a = tr("RGBA") if self.current_image.hasAlphaChannel() else tr("RGB")
+            self.lbl_image_info.setText(f"{w} × {h} px  |  {ext} ({has_a})")
+
+    def _copy_to_clipboard(self) -> None:
+        if not self.current_image.isNull():
+            self._bake_annotations()
+            QApplication.clipboard().setImage(self.current_image)
+
     def _on_image_loaded_callback(self, img: QImage):
         self.current_image = img
+        self._update_image_info_label()
+        self.canvas.zoom_fit_window()
 
     def _apply_crop(self) -> None:
         if self.canvas.current_item and not self.current_image.isNull():
@@ -1632,6 +1827,7 @@ class ImageEditorDialog(QMainWindow):
                 self.current_image = self.current_image.copy(img_rect)
                 self.canvas.set_crop_mode(False)
                 self.canvas.set_image(self.current_image)
+                self._update_image_info_label()
 
     def _rotate_image(self, angle: int) -> None:
         if not self.current_image.isNull():
@@ -1639,12 +1835,14 @@ class ImageEditorDialog(QMainWindow):
             transform = QTransform().rotate(angle)
             self.current_image = self.current_image.transformed(transform, Qt.TransformationMode.SmoothTransformation)
             self.canvas.set_image(self.current_image)
+            self._update_image_info_label()
 
     def _flip_image(self, horizontal: bool, vertical: bool) -> None:
         if not self.current_image.isNull():
             self._push_undo()
             self.current_image = self.current_image.mirrored(horizontal, vertical)
             self.canvas.set_image(self.current_image)
+            self._update_image_info_label()
 
     def _is_modified(self) -> bool:
         """Check if any destructive changes or vector annotations have been added."""
@@ -1681,6 +1879,7 @@ class ImageEditorDialog(QMainWindow):
                     self._undo_stack.clear()
                     self._redo_stack.clear()
                     self.file_saved.emit(path)
+                    self._update_image_info_label()
                     return True
         return False
 

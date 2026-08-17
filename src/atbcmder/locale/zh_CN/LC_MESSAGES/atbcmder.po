@@ -6715,3 +6715,224 @@ msgid ""
 "to apply the changes."
 msgstr "更新已安装完成。请手动重启 ATBCmder 以应用新版本。"
 
+
+msgid "Rectangle"
+msgstr "矩形"
+
+msgid "Arrow"
+msgstr "箭头"
+
+msgid "Freehand"
+msgstr "画笔"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Double-click to edit"
+msgstr "双击编辑"
+
+msgid "Image Editor"
+msgstr "图像编辑"
+
+msgid "Crop"
+msgstr "裁剪"
+
+msgid "Heal"
+msgstr "修复"
+
+msgid "Annotate"
+msgstr "标注"
+
+msgid "Watermark"
+msgstr "水印"
+
+msgid "Coming soon"
+msgstr "暂未实现"
+
+msgid "Crop & Rotate"
+msgstr "裁剪 & 旋转"
+
+msgid "Select Area"
+msgstr "选区"
+
+msgid "Apply Crop"
+msgstr "裁剪"
+
+msgid "Rotate Left"
+msgstr "左转"
+
+msgid "Rotate Right"
+msgstr "右转"
+
+msgid "Flip H"
+msgstr "水平翻转"
+
+msgid "Flip V"
+msgstr "垂直翻转"
+
+msgid "Overwrite"
+msgstr "覆盖"
+
+msgid "Save As"
+msgstr "另存为"
+
+msgid "Annotations & Mosaic"
+msgstr "标注 & 马赛克"
+
+msgid "Undo"
+msgstr "撤销"
+
+msgid "Redo"
+msgstr "重做"
+
+msgid "Mosaic"
+msgstr "马赛克"
+
+msgid "Color:"
+msgstr "颜色:"
+
+msgid "Current color"
+msgstr "当前颜色"
+
+msgid "..."
+msgstr "…"
+
+msgid "Custom color"
+msgstr "自定义颜色"
+
+msgid "Width:"
+msgstr "粗细:"
+
+msgid "Annotations (%d)"
+msgstr "标注列表 (%d)"
+
+msgid "Delete Selected"
+msgstr "删除选中"
+
+msgid "Choose Color"
+msgstr "选择颜色"
+
+msgid "Font:"
+msgstr "字体:"
+
+msgid "Size:"
+msgstr "字号:"
+
+msgid "Touch-up / Healing"
+msgstr "修复模块"
+
+msgid "Text Restoration"
+msgstr "文本修复"
+
+msgid "Contrast Enhance"
+msgstr "对比增强"
+
+msgid "B&W Document"
+msgstr "黑白效果"
+
+msgid "Soft Enhance"
+msgstr "柔和效果"
+
+msgid "Photo Restoration"
+msgstr "照片修复"
+
+msgid "Portrait Beautify"
+msgstr "人像美颜"
+
+msgid "Super Resolution"
+msgstr "高清修复"
+
+msgid "2x HD Upscale"
+msgstr "2倍放大"
+
+msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
+msgstr "图片 '%s' 存在未保存的修改。\n是否在关闭前保存？"
+
+msgid "Watermark"
+msgstr "水印模块"
+
+msgid "Add Watermark"
+msgstr "添加水印"
+
+msgid "Remove Watermark"
+msgstr "去除水印"
+
+msgid "Presets:"
+msgstr "排版预设:"
+
+msgid "Tiled Anti-Copy"
+msgstr "平铺防伪"
+
+msgid "Confidential Stamp"
+msgstr "机密印章"
+
+msgid "Audit Banner"
+msgstr "审核条幅"
+
+msgid "Single Mark"
+msgstr "单点水印"
+
+msgid "Watermark Content:"
+msgstr "水印内容:"
+
+msgid "Type:"
+msgstr "类型:"
+
+msgid "Text Watermark"
+msgstr "文字水印"
+
+msgid "Image Watermark"
+msgstr "图片水印"
+
+msgid "Enter watermark text..."
+msgstr "输入水印文字..."
+
+msgid "Choose Image..."
+msgstr "选择图片..."
+
+msgid "Placement:"
+msgstr "排列方式:"
+
+msgid "Tiled"
+msgstr "平铺"
+
+msgid "Center"
+msgstr "居中"
+
+msgid "Bottom Right"
+msgstr "右下角"
+
+msgid "Top Left"
+msgstr "左上角"
+
+msgid "Opacity:"
+msgstr "不透明度:"
+
+msgid "Angle:"
+msgstr "旋转角度:"
+
+msgid "Removal Tools:"
+msgstr "去水印工具:"
+
+msgid "Manual Brush"
+msgstr "手动涂抹"
+
+msgid "Smart Box"
+msgstr "智能框选"
+
+msgid "Brush:"
+msgstr "画笔大小:"
+
+msgid "DO NOT COPY / 严禁复制"
+msgstr "严禁复制 / DO NOT COPY"
+
+msgid "CONFIDENTIAL / 机密文件"
+msgstr "机密文件 / CONFIDENTIAL"
+
+msgid "FOR AUDIT ONLY / 仅供审核使用"
+msgstr "仅供审核使用 · 他用无效"
+
+msgid "SAMPLE / 示例水印"
+msgstr "示例水印 / SAMPLE"
+
+

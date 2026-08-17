@@ -1550,7 +1550,7 @@ class ImageEditorDialog(QMainWindow):
         layout.addLayout(font_layout)
 
         # ── Annotation list (collapsible) ──────────────────────
-        self._anno_group = QGroupBox(tr("Annotations (0)"))
+        self._anno_group = QGroupBox(tr("Annotations (%d)") % 0)
         self._anno_group.setCheckable(True)
         self._anno_group.setChecked(False)
         self._anno_group.setFlat(True)

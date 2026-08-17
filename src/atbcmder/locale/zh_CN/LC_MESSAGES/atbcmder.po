@@ -6971,5 +6971,15 @@ msgstr "RGB"
 msgid "RGBA"
 msgstr "RGBA"
 
+msgid "Clear"
+msgstr "清空"
+
+msgid "Error loading image"
+msgstr "加载图片失败"
+
+msgid "Save Image As"
+msgstr "另存为图片"
+
+
 
 

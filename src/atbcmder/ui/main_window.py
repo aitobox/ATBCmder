@@ -2244,9 +2244,17 @@ class MainWindow(QMainWindow):
         if not tmp_path:
             return None
 
-        editor = EditorDialog(tmp_path, self)
+        if is_image_file(tmp_path):
+            from .image_editor import ImageEditorDialog
+            editor = ImageEditorDialog(tmp_path, self)
+        else:
+            editor = EditorDialog(tmp_path, self)
+
         filename = os.path.basename(vfs_path.split("://")[-1])
-        editor.setWindowTitle(f"{filename} — {tr('Editor')}")
+        if is_image_file(tmp_path):
+            editor.setWindowTitle(f"{filename} — {tr('Image Editor')}")
+        else:
+            editor.setWindowTitle(f"{filename} — {tr('Editor')}")
 
         def _on_save(saved_path: str) -> None:
             self._upload_vfs_temp(vfs_path, tmp_path)
@@ -2272,7 +2280,11 @@ class MainWindow(QMainWindow):
         if filepath.startswith("vfs://") and "://" in filepath[6:]:
             return self._open_vfs_editor(filepath)
 
-        editor = EditorDialog(filepath, self)
+        if is_image_file(filepath):
+            from .image_editor import ImageEditorDialog
+            editor = ImageEditorDialog(filepath, self)
+        else:
+            editor = EditorDialog(filepath, self)
         editor.file_saved.connect(self._on_editor_file_saved)
         self._show_editor(editor)
         return editor

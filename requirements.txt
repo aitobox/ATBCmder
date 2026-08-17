@@ -99,3 +99,5 @@ xlsxwriter==3.2.9
 fsspec==2026.7.0
 pynput==1.8.2
 EbookLib==0.20
+opencv-python-headless==5.0.0.93
+numpy==2.5.2

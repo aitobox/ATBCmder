@@ -236,10 +236,7 @@ QComboBox:hover {
 QComboBox:focus {
     border-color: #007AFF;
 }
-QComboBox::drop-down {
-    border: none;
-    width: 18px;
-}
+
 QComboBox QAbstractItemView,
 QComboBox QListView {
     background-color: #FFFFFF;

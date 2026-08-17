@@ -51,6 +51,8 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --include-package=keyring \
     --include-package=pynput \
     --include-package=send2trash \
+    --include-package=cv2 \
+    --include-package=numpy \
     --include-data-dir=resource=resource \
         "${EPUB_ARGS[@]}" \
     --nofollow-import-to=fitz \

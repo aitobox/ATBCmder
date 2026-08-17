@@ -103,4 +103,6 @@ dependencies:
       - webdavclient3==3.14.7
       - websockets==15.0.1
       - xlsxwriter==3.2.9
+      - opencv-python-headless==5.0.0.93
+      - numpy==2.5.2
 prefix: /opt/homebrew/anaconda3/envs/ATBCmder

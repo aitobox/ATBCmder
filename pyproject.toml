@@ -16,6 +16,7 @@ dependencies = [
     "smbprotocol>=1.13.0",
     "webdav4>=0.9.8",
     "pynput>=1.8.0",
+    "opencv-python-headless>=4.8.0",
 ]
 
 [project.optional-dependencies]

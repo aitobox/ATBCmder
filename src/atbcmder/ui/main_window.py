@@ -33,6 +33,7 @@ from ..core.retranslate import retranslate_all
 from .. import __version__
 from ..locale.tooltips_text import TooltipsMainWindow
 from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel, _path_match_key
+from ..core.session_manager import SessionManager, SessionState
 from ..core.file_ops import (
     CopyMoveWorker, DeleteWorker, VFSDeleteWorker, WipeWorker, make_directory, rename_file
 )
@@ -342,6 +343,33 @@ class MainWindow(QMainWindow):
             main_layout.addWidget(self.panels_container)
 
         self._window_edge_resize = WindowEdgeResizeController(self)
+
+        # Restore full session if available
+        try:
+            session = SessionManager.load()
+            if session:
+                if session.left.tabs:
+                    self.left_panel.restore_state(session.left)
+                if session.right.tabs:
+                    self.right_panel.restore_state(session.right)
+                
+                if session.window_x is not None and session.window_y is not None:
+                    self.move(session.window_x, session.window_y)
+                
+                if session.window_width > 0 and session.window_height > 0:
+                    self.resize(session.window_width, session.window_height)
+                
+                if session.maximized:
+                    self.showMaximized()
+                    
+                if hasattr(self, 'splitter'):
+                    total_size = self.height() if self._horizontal_mode else self.width()
+                    r = session.splitter_ratio
+                    self.splitter.setSizes([int(total_size * r), int(total_size * (1 - r))])
+                elif hasattr(self, 'middle_toolbar_bar'):
+                    self.middle_toolbar_bar.set_ratio(session.splitter_ratio)
+        except Exception as e:
+            logger.warning("Failed to restore session state: %s", e)
 
         # Track active panel
         self._last_active_panel = self.left_panel
@@ -4849,15 +4877,42 @@ originally written in Pascal (Lazarus/FPC).</p>
             pass
         dlg.exec()
 
+    def _collect_session_state(self) -> SessionState:
+        geo = self.normalGeometry() if self.isMaximized() else self.geometry()
+        ratio = 0.5
+        if hasattr(self, 'splitter'):
+            sizes = self.splitter.sizes()
+            if sum(sizes) > 0:
+                ratio = sizes[0] / sum(sizes)
+        elif hasattr(self, 'middle_toolbar_bar'):
+            ratio = self.middle_toolbar_bar.get_ratio()
+            
+        return SessionState(
+            window_x=geo.x(), window_y=geo.y(),
+            window_width=geo.width(), window_height=geo.height(),
+            maximized=self.isMaximized(),
+            splitter_ratio=ratio,
+            left=self.left_panel.collect_state(),
+            right=self.right_panel.collect_state()
+        )
+
     def cmd_ConfigSavePos(self) -> None:
         """Save current window position and panel sizes to config."""
         self._cfg.set("MainWindow", "x", self.x())
         self._cfg.set("MainWindow", "y", self.y())
         self._cfg.set("MainWindow", "width", self.width())
         self._cfg.set("MainWindow", "height", self.height())
-        self._cfg.set("MainWindow", "splitter", self.splitter.sizes())
+        if hasattr(self, 'splitter'):
+            self._cfg.set("MainWindow", "splitter", self.splitter.sizes())
         self._cfg.save()
-        self._show_panel_message(tr("Window position saved"), 3000)
+        
+        # New session logic
+        try:
+            state = self._collect_session_state()
+            SessionManager.save(state)
+            self._show_panel_message(tr("Window position and session saved"), 3000)
+        except Exception as e:
+            logger.warning("Failed to save session state: %s", e)
 
     def cmd_ConfigSaveSettings(self) -> None:
         """Save all current settings to config."""
@@ -5897,6 +5952,11 @@ originally written in Pascal (Lazarus/FPC).</p>
             self._cfg.set("window", "splitter_ratio", ratio)
 
         self._cfg.save()
+        try:
+            state = self._collect_session_state()
+            SessionManager.save(state)
+        except Exception as e:
+            logger.warning("Failed to save session state on close: %s", e)
         try:
             QApplication.instance().focusChanged.disconnect(self._on_focus_changed)
         except (TypeError, RuntimeError):

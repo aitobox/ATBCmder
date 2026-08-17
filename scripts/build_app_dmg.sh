@@ -258,17 +258,52 @@ EOF
     # Clean up non-essential files
     find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
     find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
+    sign_file_with_retry() {
+        local filepath="$1"
+        local use_timestamp="$2"
+        local max_retries=15
+        local attempt=1
+        
+        while [ $attempt -le $max_retries ]; do
+            if [ "$use_timestamp" = "yes" ]; then
+                if codesign --force --timestamp --sign "$SIGN_IDENTITY" "$filepath" 2>/dev/null; then
+                    return 0
+                fi
+            else
+                if codesign --force --timestamp=none --sign "$SIGN_IDENTITY" "$filepath" 2>/dev/null; then
+                    return 0
+                fi
+            fi
+            
+            echo "   ⚠️  Codesign failed for $(basename "$filepath"). Retrying in 2s (Attempt $attempt of $max_retries)..."
+            sleep 2
+            ((attempt++))
+        done
+        
+        echo "❌ Failed to sign $filepath after $max_retries attempts."
+        exit 1
+    }
+
     echo "   -> Signing internal libraries and data files..."
     find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-            codesign --force --timestamp=none --sign "$SIGN_IDENTITY" "$filepath"
+            if file "$filepath" | grep -q "Mach-O"; then
+                # Apple Notary requires timestamps for all Mach-O executables
+                sign_file_with_retry "$filepath" "yes"
+                sleep 0.1 # Small delay to prevent hammering the timestamp server
+            else
+                # Non-Mach-O data files must be signed to satisfy bundle sealing, 
+                # but don't need a secure timestamp.
+                sign_file_with_retry "$filepath" "no"
+            fi
         fi
     done
 
     if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
         echo "   -> Signing frameworks..."
         find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
-            codesign --force --timestamp=none --sign "$SIGN_IDENTITY" "$framework"
+            sign_file_with_retry "$framework" "yes"
+            sleep 0.1
         done
     fi
 

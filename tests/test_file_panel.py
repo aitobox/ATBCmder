@@ -495,3 +495,50 @@ def test_file_table_view_home_end_navigation(qtbot, tmp_path):
     table.keyPressEvent(event_cmd_up)
     assert table.currentIndex().row() == 0
 
+
+def test_drive_combo_box_auto_expands_popup_width(qtbot):
+    from atbcmder.ui.file_panel import DriveComboBox
+
+    combo = DriveComboBox()
+    combo.setMaximumWidth(120)
+    combo.resize(120, 26)
+    qtbot.addWidget(combo)
+
+    # Initially empty
+    combo.showPopup()
+    assert combo.view().minimumWidth() >= 120
+    combo.hidePopup()
+
+    # Add long path items
+    combo.addItem("[/dev/disk3s1] /", "/")
+    combo.addItem("[/dev/disk1s2] /System/Volumes/Recovery/Very/Long/Path", "/Recovery")
+    combo.showPopup()
+
+    view_min_w = combo.view().minimumWidth()
+    # Should automatically expand significantly beyond 120px
+    assert view_min_w > 200
+    combo.hidePopup()
+
+
+def test_drive_combo_box_many_items_and_file_panel_integration(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanel, DriveComboBox
+    from PySide6.QtGui import QIcon, QPixmap
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    assert isinstance(panel.drive_combo, DriveComboBox)
+    assert panel.drive_combo.minimumWidth() == 150
+    assert panel.drive_combo.maximumWidth() == 180
+
+    # Populate panel drive combo with long item
+    panel.drive_combo.addItem("[//share/StoragePoolFast] Network Storage Pool Fast Access", "smb://share")
+    panel.drive_combo.showPopup()
+
+    view_min_w = panel.drive_combo.view().minimumWidth()
+    assert view_min_w > 250
+    panel.drive_combo.hidePopup()
+
+    panel.current_model().shutdown()
+
+

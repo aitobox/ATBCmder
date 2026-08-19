@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
     QToolButton, QLabel, QFrame, QSizePolicy, QMenu,
     QFileIconProvider, QWidgetAction, QListWidget, QListWidgetItem,
-    QStyledItemDelegate, QStyleOptionViewItem, QStyle
+    QStyledItemDelegate, QStyleOptionViewItem, QStyle, QApplication, QVBoxLayout
 )
 
 
@@ -187,7 +187,8 @@ class BreadcrumbFolderMenu(QFrame):
         self.root_path = root_path
         self.full_path = root_path
         self._icon_provider = QFileIconProvider()
-        self._columns: list[tuple[QListWidget, str]] = []
+        # Each column entry: (list_widget, path, wrapper_widget, top_offset)
+        self._columns: list[tuple[QListWidget, str, QWidget, int]] = []
 
         # Outer layout for the drop shadow / translucent padding
         self._outer_layout = QHBoxLayout(self)
@@ -270,15 +271,20 @@ class BreadcrumbFolderMenu(QFrame):
 
     def _populate(self) -> None:
         while self._columns:
-            lw, _ = self._columns.pop()
-            self._layout.removeWidget(lw)
-            lw.deleteLater()
-        self._add_column(self.root_path)
+            _, _, wrapper, _ = self._columns.pop()
+            self._layout.removeWidget(wrapper)
+            wrapper.deleteLater()
+        self._add_column(self.root_path, top_offset=0)
 
-    def _add_column(self, path: str) -> QListWidget:
+    def _add_column(self, path: str, top_offset: int = 0) -> QListWidget:
         from atbcmder.core.i18n import tr
 
-        list_widget = QListWidget(self._container)
+        wrapper = QWidget(self._container)
+        wrapper_layout = QVBoxLayout(wrapper)
+        wrapper_layout.setContentsMargins(0, top_offset, 0, 0)
+        wrapper_layout.setSpacing(0)
+
+        list_widget = QListWidget(wrapper)
         list_widget.setItemDelegate(BreadcrumbFolderDelegate(list_widget))
         list_widget.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -308,7 +314,8 @@ class BreadcrumbFolderMenu(QFrame):
             item = QListWidgetItem(tr("(No subfolders)"))
             item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEnabled)
             list_widget.addItem(item)
-            list_widget.setFixedSize(180, 36)
+            calc_width = 180
+            calc_height = 36
         else:
             font_metrics = list_widget.fontMetrics()
             max_text_width = 180
@@ -326,23 +333,55 @@ class BreadcrumbFolderMenu(QFrame):
 
             calc_width = min(360, max(220, max_text_width + 24))
             calc_height = min(380, max(60, len(subdirs) * 26 + 10))
-            list_widget.setFixedSize(calc_width, calc_height)
 
-        self._layout.addWidget(list_widget, 0, Qt.AlignmentFlag.AlignTop)
-        self._columns.append((list_widget, path))
+        # Check screen boundary to prevent bottom overflow
+        screen = self.screen() or QApplication.primaryScreen()
+        if screen:
+            avail_geom = screen.availableGeometry()
+            menu_global_y = self.mapToGlobal(QPoint(0, 0)).y()
+            target_bottom = menu_global_y + top_offset + calc_height
+            if target_bottom > avail_geom.bottom() - 10:
+                overflow = target_bottom - (avail_geom.bottom() - 10)
+                adjusted_offset = max(0, top_offset - overflow)
+                if adjusted_offset != top_offset:
+                    top_offset = adjusted_offset
+                    wrapper_layout.setContentsMargins(0, top_offset, 0, 0)
+
+            max_allowed_h = max(60, avail_geom.height() - 60)
+            if calc_height > max_allowed_h:
+                calc_height = max_allowed_h
+
+        list_widget.setFixedSize(calc_width, calc_height)
+        wrapper_layout.addWidget(list_widget)
+
+        self._layout.addWidget(wrapper, 0, Qt.AlignmentFlag.AlignTop)
+        self._columns.append((list_widget, path, wrapper, top_offset))
         self.adjustSize()
         return list_widget
 
     def _on_item_entered(self, item: QListWidgetItem, col_idx: int) -> None:
         while len(self._columns) > col_idx + 1:
-            lw, _ = self._columns.pop()
-            self._layout.removeWidget(lw)
-            lw.deleteLater()
+            _, _, wrapper, _ = self._columns.pop()
+            self._layout.removeWidget(wrapper)
+            wrapper.deleteLater()
+
+        if col_idx < len(self._columns):
+            curr_list = self._columns[col_idx][0]
+            curr_list.setCurrentItem(item)
 
         has_children = item.data(Qt.ItemDataRole.UserRole + 1)
         target_path = item.data(Qt.ItemDataRole.UserRole)
-        if has_children and target_path:
-            self._add_column(target_path)
+        if has_children and target_path and col_idx < len(self._columns):
+            curr_list, _, _, curr_top_offset = self._columns[col_idx]
+            item_rect = curr_list.visualItemRect(item)
+            if item_rect.isValid():
+                item_top_in_list = curr_list.viewport().mapTo(curr_list, item_rect.topLeft()).y()
+            else:
+                item_top_in_list = 0
+
+            # Align top with the highlighted item
+            desired_top_offset = max(0, curr_top_offset + item_top_in_list - 2)
+            self._add_column(target_path, top_offset=desired_top_offset)
         else:
             self.adjustSize()
 

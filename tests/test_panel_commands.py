@@ -7,8 +7,15 @@ from atbcmder.ui.main_window import MainWindow
 def test_panel_commands(qtbot):
     temp_dir = tempfile.mkdtemp()
     
-    def mock_get(section, option, default=None):
-        if "path" in option:
+    def mock_get(*args, **kwargs):
+        if len(args) == 2 and isinstance(args[1], str):
+            option = args[1]
+        elif len(args) >= 1:
+            option = args[0]
+        else:
+            option = ""
+        default = kwargs.get("default", None)
+        if "path" in str(option).lower():
             return temp_dir
         return default
 

@@ -14,7 +14,8 @@ from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget, QTabBar,
     QTableView, QHeaderView, QLabel, QMenu, QMessageBox,
     QInputDialog, QAbstractItemView, QToolButton, QComboBox,
-    QStackedWidget, QSplitter, QApplication, QSizePolicy, QProgressBar
+    QStackedWidget, QSplitter, QApplication, QSizePolicy, QProgressBar,
+    QStyle
 )
 
 from ..core.config import Config
@@ -967,6 +968,45 @@ class ATBTabBar(QTabBar):
                 btn.move(r.right() - btn.width() - 8, btn.y())
 
 
+class DriveComboBox(QComboBox):
+    """
+    QComboBox for the drive/mount point selector that automatically expands
+    its popup dropdown list width to accommodate long device names, mount paths,
+    and network URIs without truncating.
+    """
+
+    def showPopup(self) -> None:
+        view = self.view()
+        fm = view.fontMetrics() if view else self.fontMetrics()
+
+        max_item_width = self.width()
+        for i in range(self.count()):
+            text = self.itemText(i)
+            text_w = fm.horizontalAdvance(text)
+            icon = self.itemIcon(i)
+            icon_w = (self.iconSize().width() + 8) if not icon.isNull() else 0
+            item_w = text_w + icon_w + 32  # Margin for text padding, delegate frame, selection rect
+            if item_w > max_item_width:
+                max_item_width = item_w
+
+        # Account for vertical scrollbar if item count exceeds maxVisibleItems
+        if self.count() > self.maxVisibleItems():
+            style = QApplication.style()
+            scrollbar_w = style.pixelMetric(QStyle.PixelMetric.PM_ScrollBarExtent) if style else 16
+            max_item_width += scrollbar_w
+
+        # Ensure popup width does not overflow available screen width
+        screen = self.screen()
+        if screen:
+            screen_w = screen.availableGeometry().width()
+            max_item_width = min(max_item_width, screen_w - 40)
+
+        if view:
+            view.setMinimumWidth(max_item_width)
+
+        super().showPopup()
+
+
 class FilePanel(QWidget):
     """
     FilePanel container containing the drive bar, current path line,
@@ -1056,8 +1096,9 @@ class FilePanel(QWidget):
         self.drive_layout.setContentsMargins(0, 0, 0, 0)
         self.drive_layout.setSpacing(2)
         
-        self.drive_combo = QComboBox(self)
-        self.drive_combo.setMaximumWidth(120)
+        self.drive_combo = DriveComboBox(self)
+        self.drive_combo.setMinimumWidth(150)
+        self.drive_combo.setMaximumWidth(180)
         self.drive_combo.setItemDelegate(MacComboBoxDelegate(self.drive_combo))
         self.drive_combo.currentIndexChanged.connect(self._on_drive_combo_changed)
         self.drive_layout.addWidget(self.drive_combo)

@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.2
+CurrentVersion: 1.5.3
 
 Release Note:
 ===========
+
+## 1.5.3 (2026-08-19)
+
+- Breadcrumb Cascading Submenu Polish: Precisely aligned the vertical position of cascading subfolder menus with the highlighted row, eliminating layout jumping and smoothing out deep folder traversal
 
 ## 1.5.2 (2026-08-19)
 

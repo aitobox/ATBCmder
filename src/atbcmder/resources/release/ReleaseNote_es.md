@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.2
+CurrentVersion: 1.5.3
 
 Release Note:
 ===========
+
+## 1.5.3 (2026-08-19)
+
+- Optimización del submenú en cascada de migas de pan: Alineación vertical precisa de los submenús con la fila resaltada, eliminando saltos de diseño y mejorando la navegación en carpetas profundas
 
 ## 1.5.2 (2026-08-19)
 

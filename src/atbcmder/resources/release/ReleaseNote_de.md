@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.2
+CurrentVersion: 1.5.3
 
 Release Note:
 ===========
+
+## 1.5.3 (2026-08-19)
+
+- Breadcrumb-Kaskadenmenü Optimiert: Vertikale Ausrichtung der Unterordner-Menüs an der hervorgehobenen Zeile präzisiert, wodurch Layout-Sprünge beim Navigieren durch tiefe Ordnerstrukturen behoben wurden
 
 ## 1.5.2 (2026-08-19)
 

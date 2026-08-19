@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.2
+CurrentVersion: 1.5.3
 
 Release Note:
 ===========
+
+## 1.5.3 (2026-08-19)
+
+- Amélioration du sous-menu en cascade du fil d'Ariane : Alignement vertical précis des sous-dossiers avec la ligne sélectionnée pour une navigation fluide et sans décalage dans les dossiers profonds
 
 ## 1.5.2 (2026-08-19)
 

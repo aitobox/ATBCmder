@@ -70,25 +70,25 @@ def test_dry_run_does_not_modify(tmp_path):
     assert results[0]["success"]
     assert 'version = "1.0.1"' in pyproj.read_text(encoding="utf-8")
 
-def test_xml_last_version_update(tmp_path):
-    xml_file = tmp_path / "default_config.xml"
-    xml_file.write_text('<?xml version="1.0"?>\n<CONFIG>\n  <Item Value="1.0.1" Key="System/LastVersion"/>\n</CONFIG>\n', encoding="utf-8")
+def test_version_manager_excludes_default_config_last_version():
+    vm = VersionManager()
+    descriptions = [t.description for t in vm.targets]
+    assert "default_config.xml System/LastVersion" not in descriptions
+
+def test_xml_last_version_remains_empty_after_set_version(tmp_path):
+    xml_file = tmp_path / "src/atbcmder/resources/default_config.xml"
+    xml_file.parent.mkdir(parents=True, exist_ok=True)
+    xml_file.write_text('<?xml version="1.0"?>\n<!-- ATBCmder 1.0.0 exported -->\n<CONFIG app_version="1.0.0">\n  <Item Value="" Key="System/LastVersion"/>\n</CONFIG>\n', encoding="utf-8")
     
     vm = VersionManager(root_dir=tmp_path)
-    vm.targets = [
-        vm.create_target(
-            xml_file,
-            "default_config.xml System/LastVersion",
-            r'<Item\s+Value="([^"]+)"\s+Key="System/LastVersion"\s*/>',
-            '<Item Value="{version}" Key="System/LastVersion"/>',
-        )
-    ]
-    
-    status = vm.get_status()
-    assert status[0]["version"] == "1.0.1"
+    descriptions = [t.description for t in vm.targets]
+    assert "default_config.xml System/LastVersion" not in descriptions
     
     vm.set_version("1.0.2", dry_run=False)
-    assert '<Item Value="1.0.2" Key="System/LastVersion"/>' in xml_file.read_text(encoding="utf-8")
+    content = xml_file.read_text(encoding="utf-8")
+    assert '<!-- ATBCmder 1.0.2 exported' in content
+    assert '<CONFIG app_version="1.0.2">' in content
+    assert '<Item Value="" Key="System/LastVersion"/>' in content
 
 def test_git_commit_notes(tmp_path):
     vm = VersionManager(root_dir=tmp_path)
@@ -107,6 +107,25 @@ def test_version_manager_status():
     llm_target = next((s for s in status if s["description"] == "default_llm.xml app_version"), None)
     assert llm_target is not None
     assert llm_target["exists"] is True
+
+
+def test_dynamic_release_note_discovery(tmp_path):
+    from scripts.manage_version import VersionManager
+
+    release_dir = tmp_path / "src" / "atbcmder" / "resources" / "release"
+    release_dir.mkdir(parents=True)
+
+    (release_dir / "ReleaseNote_en.md").write_text("CurrentVersion: 1.0.0\n\nRelease Note:\n===========\n\n## 1.0.0\n- Init", encoding="utf-8")
+    (release_dir / "ReleaseNote_zh_CN.md").write_text("CurrentVersion: 1.0.0\n\nRelease Note:\n===========\n\n## 1.0.0\n- Init", encoding="utf-8")
+    (release_dir / "ReleaseNote_custom.md").write_text("CurrentVersion: 1.0.0\n\nRelease Note:\n===========\n\n## 1.0.0\n- Init", encoding="utf-8")
+
+    vm = VersionManager(root_dir=tmp_path)
+    descriptions = [t.description for t in vm.targets]
+
+    assert "ReleaseNote (en)" in descriptions
+    assert "ReleaseNote (zh_CN)" in descriptions
+    assert "ReleaseNote (custom)" in descriptions
+
 
 
 

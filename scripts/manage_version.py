@@ -58,21 +58,23 @@ class VersionManager:
         return VersionTarget(path, description, pattern, replacement_fmt, custom_update)
 
     def _default_targets(self) -> List[VersionTarget]:
-        return [
-            VersionTarget(
-                self.root_dir / "src/atbcmder/resources/release/ReleaseNote_en.md",
-                "ReleaseNote EN",
-                r"^CurrentVersion:\s*([^\s]+)",
-                "CurrentVersion: {version}",
-                custom_update=self.update_release_note_header,
-            ),
-            VersionTarget(
-                self.root_dir / "src/atbcmder/resources/release/ReleaseNote_zh_CN.md",
-                "ReleaseNote ZH_CN",
-                r"^CurrentVersion:\s*([^\s]+)",
-                "CurrentVersion: {version}",
-                custom_update=self.update_release_note_header,
-            ),
+        targets = []
+        release_dir = self.root_dir / "src/atbcmder/resources/release"
+        if release_dir.exists():
+            for note_path in sorted(release_dir.glob("ReleaseNote_*.md")):
+                m = re.match(r"^ReleaseNote_(.+)\.md$", note_path.name)
+                lang_code = m.group(1) if m else note_path.stem
+                targets.append(
+                    VersionTarget(
+                        note_path,
+                        f"ReleaseNote ({lang_code})",
+                        r"^CurrentVersion:\s*([^\s]+)",
+                        "CurrentVersion: {version}",
+                        custom_update=self.update_release_note_header,
+                    )
+                )
+
+        targets.extend([
             VersionTarget(
                 self.root_dir / "pyproject.toml",
                 "pyproject.toml",
@@ -102,12 +104,6 @@ class VersionManager:
                 "default_config.xml header",
                 r"<!-- ATBCmder ([^\s]+) exported",
                 "<!-- ATBCmder {version} exported",
-            ),
-            VersionTarget(
-                self.root_dir / "src/atbcmder/resources/default_config.xml",
-                "default_config.xml System/LastVersion",
-                r'<Item\s+Value="([^"]+)"\s+Key="System/LastVersion"\s*/>',
-                '<Item Value="{version}" Key="System/LastVersion"/>',
             ),
             VersionTarget(
                 self.root_dir / "src/atbcmder/resources/test_config.xml",
@@ -145,7 +141,8 @@ class VersionManager:
                 r'<VFSCONFIG\s+app_version="([^"]+)">',
                 '<VFSCONFIG app_version="{version}">',
             ),
-        ]
+        ])
+        return targets
 
     def read_version(self, target: VersionTarget) -> Optional[str]:
         if not target.path.exists():

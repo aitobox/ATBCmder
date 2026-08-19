@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.1
+CurrentVersion: 1.5.2
 
 Release Note:
 ===========
+
+## 1.5.2 (2026-08-19)
+
+- Startup & Release Notes Fix: Fixed an issue where the Release Notes dialog repeatedly appeared on every app startup; enhanced `Config.get` default fallback handling to ensure release notes only prompt on initial launch or version upgrades
 
 ## 1.5.1 (2026-08-19)
 

@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.1
+CurrentVersion: 1.5.2
 
 Release Note:
 ===========
+
+## 1.5.2 (2026-08-19)
+
+- Corrección de inicio y notas de versión: Se corrigió un problema por el cual el cuadro de diálogo de notas de versión aparecía en cada inicio de la app; se mejoró el manejo de valores predeterminados en `Config.get` para mostrarlo solo en el primer inicio o actualización
 
 ## 1.5.1 (2026-08-19)
 

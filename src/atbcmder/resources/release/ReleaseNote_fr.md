@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.1
+CurrentVersion: 1.5.2
 
 Release Note:
 ===========
+
+## 1.5.2 (2026-08-19)
+
+- Correction du démarrage et des notes de version : Correction d'un problème où la boîte de dialogue des notes de version apparaissait à chaque lancement ; amélioration de la gestion des valeurs par défaut dans `Config.get` pour n'afficher la boîte qu'au premier lancement ou lors d'une mise à jour
 
 ## 1.5.1 (2026-08-19)
 

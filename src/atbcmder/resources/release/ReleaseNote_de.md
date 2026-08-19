@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.1
+CurrentVersion: 1.5.2
 
 Release Note:
 ===========
+
+## 1.5.2 (2026-08-19)
+
+- Start & Versionshinweise Behoben: Problem behoben, bei dem der Versionshinweise-Dialog bei jedem Programmstart angezeigt wurde; Standardwert-Verarbeitung in `Config.get` verbessert, sodass Hinweise nur bei Erstinstallation oder Versions-Upgrade erscheinen
 
 ## 1.5.1 (2026-08-19)
 

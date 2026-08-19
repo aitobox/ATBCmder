@@ -1,7 +1,12 @@
-CurrentVersion: 1.5.0
+CurrentVersion: 1.5.1
 
 Release Note:
 ===========
+
+## 1.5.1 (2026-08-19)
+
+- Multilingual Release Notes: Added 7 new mainstream language release notes (zh_TW, ja, ko, de, fr, ru, es) with dynamic discovery and 5-tier hierarchical fallback
+- macOS Code Signing & Build Polish: Refactored packaging scripts with Mach-O binary targeting and timestamp retry wrappers, eliminating signing failures and throttling
 
 ## 1.5.0 (2026-08-17)
 

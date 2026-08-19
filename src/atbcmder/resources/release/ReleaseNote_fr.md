@@ -1,7 +1,12 @@
-CurrentVersion: 1.5.0
+CurrentVersion: 1.5.1
 
 Release Note:
 ===========
+
+## 1.5.1 (2026-08-19)
+
+- Notes de version multilingues : Ajout de 7 nouvelles langues (zh_TW, ja, ko, de, fr, ru, es) avec détection dynamique et système de secours hiérarchique à 5 niveaux
+- Signature de code et empaquetage macOS : Amélioration des scripts de build avec ciblage des binaires Mach-O et gestion des nouvelles tentatives d'horodatage
 
 ## 1.5.0 (2026-08-17)
 

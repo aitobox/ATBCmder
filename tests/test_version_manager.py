@@ -244,6 +244,7 @@ def test_all_standard_release_notes_exist():
     expected_langs = ["de", "en", "es", "fr", "ja", "ko", "ru", "zh_CN", "zh_TW"]
     supported = list_supported_release_note_languages()
 
+    curr_ver = get_current_version()
     for lang in expected_langs:
         assert lang in supported, f"Language {lang} missing from supported release notes"
         path = _get_note_path(lang)
@@ -251,4 +252,4 @@ def test_all_standard_release_notes_exist():
         text = _read_notes_text(lang)
         assert len(text) > 0, f"File for {lang} is empty"
         ver = _parse_current_version(text)
-        assert ver == "1.5.0", f"Version in {lang} release note is {ver}, expected 1.5.0"
+        assert ver == curr_ver, f"Version in {lang} release note is {ver}, expected {curr_ver}"

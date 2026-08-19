@@ -1,7 +1,12 @@
-CurrentVersion: 1.5.0
+CurrentVersion: 1.5.1
 
 Release Note:
 ===========
+
+## 1.5.1 (2026-08-19)
+
+- Notas de versión multilingües: Soporte para 7 nuevos idiomas principales (zh_TW, ja, ko, de, fr, ru, es) con detección dinámica y resolución jerárquica de 5 niveles
+- Firma de código y empaquetado macOS: Optimización de scripts de empaquetado y reintentos de marca de tiempo en binarios Mach-O para evitar errores de firma
 
 ## 1.5.0 (2026-08-17)
 

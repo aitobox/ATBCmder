@@ -1,7 +1,12 @@
-CurrentVersion: 1.5.0
+CurrentVersion: 1.5.1
 
 Release Note:
 ===========
+
+## 1.5.1 (2026-08-19)
+
+- Mehrsprachige Versionshinweise: 7 neue Hauptsprachen hinzugefügt (zh_TW, ja, ko, de, fr, ru, es) mit dynamischer Erkennung und 5-stufigem Fallback-Mechanismus
+- macOS-Codesignierung & Build-Optimierung: Paketierungsskripte mit Mach-O-Fokussierung und Zeitstempel-Wiederholungslogik überarbeitet, um Signaturfehler zu beheben
 
 ## 1.5.0 (2026-08-17)
 

@@ -629,7 +629,7 @@ class MainWindow(QMainWindow):
             self.restore_or_activate_window()
 
     def _check_for_updates_on_startup(self) -> None:
-        last_version = self._cfg.get("System/LastVersion", "")
+        last_version = self._cfg.get("System/LastVersion", default="")
         if not last_version:
             # Fresh install
             self._cfg.set("System/LastVersion", __version__)

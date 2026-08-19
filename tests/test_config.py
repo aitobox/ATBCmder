@@ -305,3 +305,25 @@ def test_favtab_config_app_version(tmp_path, monkeypatch):
     root = ET.parse(favtab_file).getroot()
     assert root.attrib.get("app_version") == get_current_version()
 
+
+def test_config_get_positional_and_keyword_defaults():
+    cfg = Config()
+    cfg._data["System/LastVersion"] = "1.5.0"
+    cfg._data["custom_str"] = "hello"
+
+    # Single-key with keyword default
+    assert cfg.get("System/LastVersion", default="") == "1.5.0"
+    assert cfg.get("custom_str", default="") == "hello"
+    assert cfg.get("non_existent_key", default="fallback") == "fallback"
+
+    # Single-key with positional default
+    assert cfg.get("System/LastVersion", "") == "1.5.0"
+    assert cfg.get("custom_str", "default_val") == "hello"
+    assert cfg.get("non_existent_key", "fallback") == "fallback"
+    assert cfg.get("non_existent_key", "") == ""
+
+    # Nested keys
+    assert cfg.get("window", "width", default=100) == cfg._data["window"]["width"]
+    assert cfg.get("window", "non_existent", default=999) == 999
+
+

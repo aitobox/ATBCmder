@@ -635,6 +635,16 @@ class Config:
         os.replace(temp_path, path)
 
     def get(self, *keys: str, default: Any = None) -> Any:
+        if not keys:
+            return default
+        if len(keys) == 2 and default is None:
+            first_key, positional_default = keys
+            if first_key in self._data and not isinstance(self._data[first_key], dict):
+                return self._data[first_key]
+            if first_key not in self._data:
+                if first_key not in _DEFAULTS or not isinstance(_DEFAULTS.get(first_key), dict):
+                    return positional_default
+
         node = self._data
         for k in keys:
             if not isinstance(node, dict):

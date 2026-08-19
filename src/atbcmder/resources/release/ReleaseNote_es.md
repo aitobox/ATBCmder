@@ -1,0 +1,157 @@
+CurrentVersion: 1.5.0
+
+Release Note:
+===========
+
+## 1.5.0 (2026-08-17)
+
+- Administrador global de sesiones (Session Manager): persistencia de sesiones a nivel de aplicación que restaura sin problemas todas las pestañas de los paneles izquierdo/derecho, rutas, modos de visualización (Flat/Tree), proporciones de paneles y posiciones de ventanas multimonitor al reiniciar
+- Importación y exportación de configuración: exportación e importación en 1 clic en formato ZIP para todas las configuraciones y datos de la aplicación, facilitando la migración entre dispositivos
+- Mejoras del editor de imágenes: añadido redimensionamiento de imágenes personalizado con bloqueo de relación de aspecto y resoluciones preestablecidas rápidas
+
+## 1.4.9 (2026-08-17)
+
+- Editor de imágenes avanzado: recorte de imágenes, rotación fina, ajustes de filtros y un módulo de retoque y eliminación de marcas de agua con IA (Inpainting) basado en OpenCV
+- Visor de imágenes mejorado: soporte completo para GIF animados, zoom, desplazamiento panorámico, rotación, visualización de metadatos EXIF y modo presentación
+- Integración de búsqueda con Spotlight: integración profunda de Spotlight nativo de macOS para búsquedas instantáneas de archivos y mejor navegación del foco en los resultados
+
+## 1.4.8 (2026-08-16)
+
+- Internacionalización integral (i18n): auditoría y traducción completas de la interfaz, el visor F3 y el editor F4, mejorando significativamente la localización de los reproductores multimedia y componentes de vista previa
+- Optimizaciones del visor F3: mejora en el manejo de enlaces externos y búsqueda circular en el lector EPUB ligero (SimpleEpubPanel); barra de herramientas de PDF simplificada al eliminar botones de rotación redundantes
+
+## 1.4.7 (2026-08-16)
+
+- Mejoras del reproductor multimedia: mejoras notables en la interfaz, experiencia de usuario y estabilidad de los reproductores de audio y video integrados
+- Refactorización del sistema de compilación: renombramiento de la variable de entorno `BUILD_EPUB` a `BUILD_WEBENGINE` para reflejar con precisión el comportamiento de empaquetado
+- Corrección de dependencias: garantía de que `ebooklib` se incluya siempre en compilaciones DMG ligeras para el lector EPUB de respaldo
+
+## 1.4.6 (2026-08-16)
+
+- Lector EPUB ligero (SimpleEpubPanel): añadido lector EPUB de respaldo sin dependencias de WebEngine con navegación por capítulos y búsqueda, además del parámetro CLI `--epub-reader` para elegir el motor de lectura
+- Menús de migas de pan en cascada (BreadcrumbFolderMenu): rediseño del menú desplegable de ruta a una columna desplazable con submenús en cascada infinitos, solucionando solapamientos y bloqueos de foco del ratón
+
+## 1.4.5 (2026-08-15)
+
+- Visor de código avanzado (F3): resaltado de sintaxis (Pygments), seguimiento de archivos en tiempo real (Tail), búsqueda con expresiones regulares y visualización de números de línea
+- Editor de código avanzado (F4): conversión dinámica de codificación/saltos de línea, guardado atómico seguro, indentación inteligente y buscar/reemplazar
+- Arrastrar y soltar externo global: arrastrar y soltar archivos sin problemas, incluidos contenidos anidados en archivos comprimidos, directamente al escritorio de macOS o a editores de terceros (ej. VSCode)
+
+## 1.4.4 (2026-08-15)
+
+- Mejoras de legibilidad: aumento del tamaño de fuente en menús, botones, información sobre herramientas y cuadro de diálogo de configuración para una mejor lectura
+- Corrección de cursores de cambio de tamaño: restaurados los cursores del ratón en bordes de ventanas, divisores y encabezados de columnas
+- Correcciones de la interfaz de macOS: resuelto el fondo de selección negro en menús desplegables y desbordamientos de títulos en cuadros de grupo
+
+## 1.4.3 (2026-08-14)
+
+- Nueva interfaz nativa de macOS (Tema Aqua Blue): introducido como nuevo tema predeterminado, con navegación interactiva de migas de pan, medidor de almacenamiento estilo Mac (desbordamiento de TB corregido) y resaltado de selección redondeado
+- Pulido de interfaz: diseño refinado del botón de cierre de pestañas, corrección de solapamiento en la línea de comandos y unificación de barras de herramientas, divisores y bordes de paneles
+- i18n y actualizaciones: auditoría completa de la cobertura de traducciones; soporte del protocolo de compartición AList/OpenList en el módulo de actualización automática
+
+## 1.4.2 (2026-08-13)
+
+- Filtro semántico de IA mejorado: soporte para extensiones comunes adicionales, formas en plural e integración completa con i18n
+- Experiencia de búsqueda semántica: cursor de espera sustituido por QProgressBar y optimización de la tecla Intro para autocompletar y ejecutar
+- Análisis semántico central: mejora en la inferencia de tipos de destino y filtrado de palabras clave para búsquedas más precisas en lenguaje natural
+
+## 1.4.1 (2026-08-13)
+
+- Revisión y refactorización exhaustiva del código (Lotes A-D)
+- Mejoras de seguridad: corrección de posibles vulnerabilidades de salto de directorio (Path Traversal)
+- Concurrencia y rendimiento: mayor seguridad de hilos en segundo plano y eficiencia de ejecución
+- Arquitectura: mayor estabilidad y gestión de recursos en componentes centrales
+
+## 1.4.0 (2026-08-12)
+
+- Correcciones profundas en VFS de red: soporte multidescodificación, controladores de protocolos, montaje de archivos comprimidos anidados y resolución de conflictos de transferencia
+- Módulo de actualización mejorado: correcciones de verificación SSL, validación de descargas DMG e integración con la interfaz
+- Registro de versiones en UI: visualización del historial completo de versiones durante las actualizaciones automáticas
+
+## 1.3.9 (2026-08-12)
+
+- Añadido lector de libros electrónicos EPUB integrado (vista rápida F3)
+- Implementado mecanismo de detección y aviso de actualizaciones automáticas
+- Corregido bloqueo del worker VFS durante la resolución de conflictos de archivos
+
+## 1.3.8 (2026-08-08)
+
+- Perfeccionamiento de la vista de árbol (Tree View)
+- Refactorización de la integración de red basada en fsspec
+- Manejo mejorado de caracteres no válidos en nombres de archivo
+
+## 1.3.7 (2026-08-06)
+
+- Arquitectura VFS de red: renovación de sistemas de archivos de red (FTP/WebDAV/SMB) usando `fsspec`, `VfsTableModel` asíncrono, transmisión por flujo con `StreamCopyWorker`, operaciones remotas y visualización/edición remota F3/F4
+- Bandeja del sistema y atajos globales: minimizar en la bandeja, atajo global (`Option+Cmd+H`), alternar icono del Dock de macOS e integración de iconos plantilla nativos
+- Configuración de LLM: introducción del singleton `default_llm.xml` y panel de opciones para el filtro semántico de IA
+- Mejoras de navegación: soporte de teclas de navegación PageUp / PageDown / Home / End / Fn en paneles de archivos y menús de favoritos
+- Internacionalización: traducción de mensajes de error de VFS, panel de vista rápida y menús de la bandeja del sistema
+
+## 1.3.6 (2026-08-04)
+
+- Mejoras en VFS de red: detección automática de codificación FTP (UTF-8/GBK), actualización dinámica, reintentos y reinicio de socket; solución de tiempos de espera y respuestas desincronizadas
+- Correcciones de WebDAV y SMB: corrección de ruta raíz, propagación de errores, fiabilidad de conexión y visualización de iconos y títulos de pestañas VFS
+- Navegación de miniaturas: navegación fluida en cuadrícula 2D con teclas de flecha en la vista de miniaturas
+- i18n y calidad de código: corrección de traducciones de «Cerrar pestaña» en zh_CN/zh_TW y auditoría de optimización de la base de código
+
+## 1.3.5 (2026-08-03)
+
+- Panel de vista rápida: función de vista rápida (`cm_QuickView`, `Cmd+Q`/`Ctrl+Q`) compatible con múltiples formatos, visualización de propiedades de respaldo, alternancia simétrica e i18n completa
+- Componentes de vista rápida: integración de `QuickViewContainer` y `QuickViewPropertiesWidget` en el panel de archivos
+- Correcciones de interfaz: alineación de encabezados de pestañas y ajuste de espaciado en opciones con tema claro
+
+## 1.3.4 (2026-08-02)
+
+- Interfaz del panel de archivos: selección múltiple con Shift+PageUp / Shift+PageDown
+- Operaciones de archivos: corrección de defectos al copiar con F5 y mover con F6 archivos y directorios
+- Scripts de compilación: asignación exacta de identidades de certificados, marcas de tiempo en la firma de código y manejo adecuado del estado de notarización de macOS
+
+## 1.3.3 (2026-08-01)
+
+- Motor de transferencia: cálculo preciso de velocidad de transferencia en tiempo real y tiempo estimado restante (ETA) en ProcessTransferWorker
+- Permisos y Sandbox: separación de comprobaciones de sandbox de macOS del flujo de detección de acceso total al disco
+- Scripts de compilación: actualización de la configuración de compilación para DMG firmados 1.3.3
+
+## 1.3.2 (2026-08-01)
+
+- Proceso secundario de transferencia: corrección de congelamiento/fallo de inicio del subproceso de transferencia en modo independiente Nuitka y App Store
+- Habilidades de agentes: añadida verificación de integridad de i18n en la habilidad de auditoría de revisión de código
+
+## 1.3.1 (2026-08-01)
+
+- Sandbox de macOS: corrección de falso positivo de «Acceso total al disco concedido» causado por `os.access`
+- Tareas concurrentes: eliminación de interferencias de estado en operaciones concurrentes en segundo plano
+- i18n: añadida traducción de la casilla de verificación de operaciones por lotes en el diálogo de eliminación permanente
+- Habilidades de agentes: añadida y actualizada la habilidad de auditoría de revisión y optimización de código
+
+## 1.3.0 (2026-08-01)
+
+- Motor de transferencia aislado por proceso: implementación de ProcessTransferWorker y ProcessIOEngine para desacoplar operaciones de E/S del hilo de la interfaz
+- Rendimiento y capacidad de respuesta: limitación de IPC a 10 Hz, búfer adaptativo y optimización `F_NOCACHE` de macOS para evitar bloqueos en la interfaz
+- Auditoría y robustez del código: refactorización en 4 fases incluyendo bloqueos mutex de concurrencia, mejoras de seguridad y limpieza arquitectónica
+- Correcciones de UI: corrección del error de eliminación C++ en Shiboken, modo de diseño horizontal y señales de progreso
+
+## 1.2.0 (2026-07-30)
+
+- Implementación del grupo global de procesos de E/S (IoWorkerPool) para aislar operaciones de archivos bloqueantes y evitar bloqueos en la interfaz
+- Versionado de configuración: lectura/escritura de app_version en el nodo raíz XML y registro de migraciones automáticas
+- Arrastrar y soltar / Portapapeles: integración nativa con macOS Finder, carpetas con resorte y máquina de estados del portapapeles
+- Expansión de rutas: utilidad compartida `expand_path` compatible con `~`, `$VAR`, `%VAR%` y `%COMMANDER_PATH%`
+- Lista de favoritos: singleton independiente HotlistConfig y configuración predeterminada de favoritos
+
+## 1.1.0 (2026-07-29)
+
+- Corrección del orden de las entradas en el registro de cambios para garantizar un orden cronológico inverso bajo el encabezado Release Note
+- Corrección del script de gestión de versiones para sincronizar el nodo System/LastVersion en default_config.xml
+- Atajos de teclado: añadidos Meta+Tab y Meta+Shift+Tab por defecto para navegar entre pestañas
+- Pestañas favoritas: migración automática y limpieza de datos antiguos de pestañas favoritas desde la configuración principal
+- Visor de archivos: optimización del rendimiento de carga y del uso de memoria para archivos grandes
+
+## 1.0.1 (2026-07-22)
+
+> Corrección del fallo de previsualización de archivos de texto con F3 en entornos sandbox de App Store
+
+## 1.0.0 (2026-07-18)
+
+> Implementación inicial de la adaptación a Python de TotalCommander.

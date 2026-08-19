@@ -233,4 +233,22 @@ def test_list_supported_release_note_languages(monkeypatch, tmp_path):
     assert langs == ["de", "en", "ja", "zh_CN"]
 
 
+def test_all_standard_release_notes_exist():
+    from atbcmder.core.version_manager import (
+        _get_note_path,
+        _parse_current_version,
+        _read_notes_text,
+        list_supported_release_note_languages,
+    )
 
+    expected_langs = ["de", "en", "es", "fr", "ja", "ko", "ru", "zh_CN", "zh_TW"]
+    supported = list_supported_release_note_languages()
+
+    for lang in expected_langs:
+        assert lang in supported, f"Language {lang} missing from supported release notes"
+        path = _get_note_path(lang)
+        assert path.exists(), f"File for {lang} does not exist"
+        text = _read_notes_text(lang)
+        assert len(text) > 0, f"File for {lang} is empty"
+        ver = _parse_current_version(text)
+        assert ver == "1.5.0", f"Version in {lang} release note is {ver}, expected 1.5.0"

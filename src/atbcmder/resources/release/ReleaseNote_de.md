@@ -1,0 +1,157 @@
+CurrentVersion: 1.5.0
+
+Release Note:
+===========
+
+## 1.5.0 (2026-08-17)
+
+- Globaler Sitzungsmanager: Anwendungsweite Sitzungspersistenz implementiert, die beim Neustart alle Registerkarten der linken/rechten Leiste, Pfade, Ansichtsmodi (Flat/Tree), Panel-Verhältnisse und Fensterpositionen auf mehreren Monitoren nahtlos wiederherstellt
+- Einstellungen Import/Export: 1-Klick-ZIP-Export und -Import für alle Anwendungskonfigurationen und -daten hinzugefügt, um die Migration zwischen Geräten zu vereinfachen
+- Bildeditor-Erweiterungen: Benutzerdefinierte Bildskalierung mit Seitenverhältnissperre und vordefinierten Auflösungen hinzugefügt
+
+## 1.4.9 (2026-08-17)
+
+- Erweiterter Bildeditor: Bildzuschnitt, Feinrotation, Filteranpassungen sowie ein OpenCV-basiertes KI-Modul zur Wasserzeichenentfernung und Bildreparatur (Inpainting) hinzugefügt
+- Verbesserter Bildbetrachter: Vollständige Unterstützung für animierte GIFs, Zoomen, Schwenken, Drehung, EXIF-Metadatenanzeige und Diashow-Modus
+- Spotlight-Suchintegration: Tief integrierte native macOS-Spotlight-Suche für sofortige Dateisuche und optimierte Fokusnavigation in Suchergebnissen
+
+## 1.4.8 (2026-08-16)
+
+- Umfassende Lokalisierung (i18n): Vollständige Überprüfung und Übersetzung der Benutzeroberfläche, des F3-Betrachters und des F4-Editors abgeschlossen; Lokalisierung von Mediaplayern und Vorschau-Widgets deutlich verbessert
+- F3-Betrachter-Optimierungen: Verbesserte Behandlung externer Links und zyklische Suchlogik im einfachen EPUB-Betrachter (SimpleEpubPanel); PDF-Viewer-Symbolleiste durch Entfernen redundanter Drehschaltflächen vereinfacht
+
+## 1.4.7 (2026-08-16)
+
+- Media Player-Verbesserungen: Benutzeroberfläche, Benutzererlebnis und Stabilität der integrierten Audio- und Videoplayer deutlich verbessert
+- Build-System-Refactoring: Umgebungsvariable `BUILD_EPUB` in `BUILD_WEBENGINE` umbenannt, um das Paketierungsverhalten präzise widerzuspiegeln
+- Paketierungsabhängigkeiten: Sichergestellt, dass `ebooklib` für den einfachen EPUB-Betrachter auch in schlanken DMG-Builds immer enthalten ist
+
+## 1.4.6 (2026-08-16)
+
+- Schlanker EPUB-Betrachter (SimpleEpubPanel): WebEngine-freier EPUB-Ersatzbetrachter mit Kapitelnavigation und Suche hinzugefügt; `--epub-reader` CLI-Parameter hinzugefügt, um die Standard-Engine zu überschreiben
+- Kaskadierende Breadcrumb-Menüs: Breadcrumb-Dropdown-Menü in ein einspaltiges, scrollbares Layout mit unbegrenzten kaskadierenden Untermenüs umgestaltet, wodurch Menüüberschneidungen und Maus-Fokusprobleme behoben wurden
+
+## 1.4.5 (2026-08-15)
+
+- Moderner Code-Betrachter (F3): Syntax-Highlighting (Pygments), Live-Dateiverfolgung (Tail), Regex-Suche und Zeilennummernanzeige hinzugefügt
+- Moderner Code-Editor (F4): Dynamische Konvertierung von Zeilenumbrüchen/Kodierungen, atomares sicheres Speichern, intelligente Einrückung und Suchen/Ersetzen hinzugefügt
+- Globales externes Drag & Drop: Nahtloses Ziehen von Dateien, einschließlich tief verschachtelter Archivinhalte, direkt auf den macOS-Schreibtisch oder in Drittanbieter-Editoren (z. B. VSCode)
+
+## 1.4.4 (2026-08-15)
+
+- Verbesserte Lesbarkeit: Schriftgrößen in Menüs, Schaltflächen, Tooltips und im Einstellungsdialog für bessere Lesbarkeit vergrößert
+- Größenänderungs-Mauszeiger korrigiert: Fehlende Mauszeiger an Fensterrändern, Teilern und Tabellenspaltenköpfen wiederhergestellt
+- macOS UI-Korrekturen: Schwarze Auswahlhintergründe in Dropdown-Menüs und Titelüberläufe in Gruppenfeldern behoben
+
+## 1.4.3 (2026-08-14)
+
+- Neues natives macOS-Design (Aqua Blue): Als neues Standarddesign eingeführt, mit interaktiver Breadcrumb-Navigation, Speicherbalken im Mac-Stil (Überlaufanzeige behoben) und abgerundeter Kapsel-Auswahlhervorhebung
+- Detaillierter UI-Feinschliff: Layout der Schaltfläche zum Schließen von Registerkarten optimiert, Überlappung der Befehlszeile behoben und Leistenhintergründe, Trennlinien und Panelränder vereinheitlicht
+- i18n & App-Upgrade: Vollständige Überprüfung der Übersetzungsabdeckung abgeschlossen; AList/OpenList-Freigabeprotokolle im automatischen Update-Modul hinzugefügt
+
+## 1.4.2 (2026-08-13)
+
+- Verbesserter KI-Semantikfilter: Unterstützung gängiger Dateiendungen, Pluralformen und vollständige i18n-Integration
+- Semantische Suche UX: Wartecursor durch QProgressBar ersetzt und Verhalten der Eingabetaste bei Vervollständigung/Ausführung optimiert
+- Semantische Parser-Korrekturen: Zieltyperkennung und Schlüsselwortbereinigung für präzisere Suchergebnisse verbessert
+
+## 1.4.1 (2026-08-13)
+
+- Umfassendes Codebase-Review und Refactoring (Batches A-D)
+- Sicherheitsverbesserungen: Mögliche Schwachstellen bei der Pfadüberquerung behoben
+- Nebenläufigkeit & Leistung: Thread-Sicherheit und Ausführungseffizienz von Hintergrundaufgaben verbessert
+- Architektur: Stabilität und Ressourcenverwaltung in Kernkomponenten optimiert
+
+## 1.4.0 (2026-08-12)
+
+- VFS-Netzwerküberarbeitung: Unterstützung mehrerer Kodierungen, Protokolltreiber-Fixes, Mounten verschachtelter Archive und Konfliktbehandlung
+- Verbessertes App-Upgrade-Modul: SSL-Verifizierungs-Fixes, DMG-Download-Validierung und UI-Integration
+- Versionshinweise-UI: Vollständiger Versionsverlauf bei automatischen Updates angezeigt
+
+## 1.3.9 (2026-08-12)
+
+- Integrierter EPUB-Betrachter hinzugefügt (F3 Schnellansicht)
+- Erkennungsmechanismus für automatische Anwendungsaktualisierungen implementiert
+- Einfrieren des VFS-Workers bei der Dateikonfliktlösung behoben
+
+## 1.3.8 (2026-08-08)
+
+- Verfeinerung der Baumansicht-Benutzeroberfläche
+- fsspec-basierte Netzwerkintegration refaktoriert
+- Behandlung ungültiger Dateizeichen verbessert
+
+## 1.3.7 (2026-08-06)
+
+- Netzwerk-VFS-Architektur: Überarbeitung der Netzwerkdateisysteme (FTP/WebDAV/SMB) mit `fsspec`, asynchrones `VfsTableModel`, Streaming über `StreamCopyWorker`, Remote-Dateioperationen und F3/F4 Remote-Anzeige/Bearbeitung
+- System-Tray & Hotkeys: Minimieren in die Menüleiste/Tray, globaler Shortcut (`Option+Cmd+H`), Umschalten des macOS Dock-Symbols und native Symbolvorlagen
+- LLM-Konfiguration: Konfigurations-Singleton `default_llm.xml` und Einstellungsdialog für KI-Semantikfilter eingeführt
+- Navigationserweiterungen: PageUp / PageDown / Home / End / Fn Navigationstasten in Dateipanels und Hotlists unterstützt
+- Internationalisierung: VFS-Fehlermeldungen, Schnellansicht-Panel und Tray-Menüs mit Übersetzungskatalogen lokalisiert
+
+## 1.3.6 (2026-08-04)
+
+- Netzwerk-VFS-Verbesserungen: Automatische FTP-Kodierungserkennung (UTF-8/GBK), Fallback-Behandlung und Socket-Reset hinzugefügt; Timeouts und Desynchronisation behoben
+- WebDAV & SMB-Korrekturen: Pfadbereinigung, Fehlerweiterleitung, Verbindungszuverlässigkeit, VFS-Icons und Tab-Titelanzeige korrigiert
+- Miniaturansicht-Navigation: Reibungslose 2D-Tastaturnavigation mit Pfeiltasten in der Miniaturansicht implementiert
+- i18n & Codequalität: Übersetzungen für das Schließen von Registerkarten in zh_CN/zh_TW korrigiert und Optimierungsaudit abgeschlossen
+
+## 1.3.5 (2026-08-03)
+
+- Schnellansichts-Panel: Schnellansichtsfunktion (`cm_QuickView`, `Cmd+Q`/`Ctrl+Q`) mit Mehrformatvorschau, Dateieigenschaften-Fallback, symmetrischem Umschalten und voller i18n-Unterstützung implementiert
+- Schnellansichts-Widgets: `QuickViewContainer` und `QuickViewPropertiesWidget` in das Dateipanel integriert
+- UI-Korrekturen: Ausrichtung von Registerkarten und Layoutverschiebungen im Einstellungsdialog bei hellem Design behoben
+
+## 1.3.4 (2026-08-02)
+
+- Dateipanel-UI: Mehrfachauswahl mit Shift+PageUp / Shift+PageDown hinzugefügt
+- Dateioperationen: Fehler beim Kopieren (F5) und Verschieben (F6) von Dateien/Verzeichnissen behoben
+- Build-Skripte: Eindeutige Zertifikatsnamen gesetzt, Zeitstempel zur Codesignatur hinzugefügt und macOS-Notarisierungsstatus sauber verarbeitet
+
+## 1.3.3 (2026-08-01)
+
+- Übertragungs-Engine: Exakte Echtzeit-Übertragungsgeschwindigkeit und Restzeitschätzung (ETA) in ProcessTransferWorker implementiert
+- Berechtigungen & Sandbox: macOS-Sandbox-Prüfungen vom Erkennungsfluss für den vollständigen Festplattenzugriff getrennt
+- Build-Skripte: Build-Konfiguration für signierte 1.3.3 DMG-Builds aktualisiert
+
+## 1.3.2 (2026-08-01)
+
+- Subprozess-Übertragungsworker: Einfrieren/Startfehler des Übertragungs-Subprozesses im Nuitka-Standalone- und App Store-Modus behoben
+- Agent Skills: Prüfung der i18n-Vollständigkeit zum Code-Review-Skill hinzugefügt
+
+## 1.3.1 (2026-08-01)
+
+- macOS-Sandbox: Falsche Erkennung von „Vollständiger Festplattenzugriff gewährt“ durch `os.access`-Prüfung korrigiert
+- Parallele Aufgaben: Status-Interferenzen bei gleichzeitigen Hintergrundoperationen behoben
+- i18n: Deutsche Übersetzung für Stapel-Checkbox im Dialog zum endgültigen Löschen ergänzt
+- Agent Skills: Code-Review-Optimierungsaudit-Skill hinzugefügt und aktualisiert
+
+## 1.3.0 (2026-08-01)
+
+- Prozessisolierte Übertragungs-Engine: ProcessTransferWorker & ProcessIOEngine implementiert, um blockierende Datei-I/O vom UI-Thread zu isolieren
+- Übertragungsleistung & Reaktionsfähigkeit: 10Hz IPC-Ratenbegrenzung, adaptive Pufferung und macOS `F_NOCACHE`-Optimierung zur Vermeidung von Rucklern
+- Code-Audit & Härtung: 4-Phasen-Refactoring inklusive Mutex-Sperren, Sicherheitsverbesserungen und Bereinigung der Architektur
+- UI-Korrekturen: Shiboken C++ Löschfehler, horizontales Panel-Layout und Signalunterbrechungen bei der Fortschrittsanzeige behoben
+
+## 1.2.0 (2026-07-30)
+
+- Globalen I/O-Prozesspool (IoWorkerPool) implementiert, um blockierende Dateisystem-I/O zu isolieren
+- Konfigurationsversionierung: app_version im XML-Wurzelknoten lesen/schreiben und automatische Migrationen hinzugefügt
+- Drag & Drop / Zwischenablage: Native macOS Finder-Brücke, aufspringende Ordner und Zustandsautomat für die Zwischenablage integriert
+- Pfaderweiterung: Gemeinsames `expand_path`-Dienstprogramm mit Unterstützung für `~`, `$VAR`, `%VAR%` und `%COMMANDER_PATH%` hinzugefügt
+- Favoritenliste: Eigenständiges HotlistConfig-Singleton und Standardkonfiguration implementiert
+
+## 1.1.0 (2026-07-29)
+
+- Reihenfolge der Versionshinweise korrigiert, um umgekehrt chronologische Sortierung sicherzustellen
+- Versionsverwaltungsskript angepasst, um den Knoten System/LastVersion in default_config.xml zu aktualisieren
+- Tastenkombinationen: Standard-Tastenkürzel Meta+Tab und Meta+Shift+Tab für die Tab-Navigation hinzugefügt
+- Favoriten-Tabs: Automatische Migration und Bereinigung alter Favoriten-Tabs aus der Hauptkonfiguration hinzugefügt
+- Dateibetrachter: Ladeleistung und Speichernutzung für große Dateien optimiert
+
+## 1.0.1 (2026-07-22)
+
+> Fehler bei der F3-Textdateivorschau in App Store-Sandbox-Umgebungen behoben
+
+## 1.0.0 (2026-07-18)
+
+> Erste Implementierung der Python-Portierung von TotalCommander.

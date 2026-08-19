@@ -1572,21 +1572,29 @@ class FileSystemModel(QAbstractTableModel):
             self._sort_entries()
 
             new_active_row = -1
-            if active_name:
-                for i, entry in enumerate(self._entries):
-                    if entry.name == active_name:
-                        new_active_row = i
-                        break
+            if self._filter_text:
+                # When filter text is non-empty, automatically switch focus to the first matching file/directory
+                first_match_row = 0
+                if len(self._entries) > 1 and self._entries[0].name == "..":
+                    first_match_row = 1
+                elif len(self._entries) == 0:
+                    first_match_row = -1
+                new_active_row = first_match_row
+            else:
+                # When filter is cleared, restore focus to previous active entry if still present
+                if active_name:
+                    for i, entry in enumerate(self._entries):
+                        if entry.name == active_name:
+                            new_active_row = i
+                            break
+                if new_active_row < 0:
+                    new_active_row = 0 if len(self._entries) > 0 else -1
 
             self.endResetModel()
 
-            if new_active_row >= 0:
-                self._active_row = new_active_row
+            self._active_row = new_active_row
+            if self._active_row >= 0:
                 self.cursor_restored.emit(self._active_row)
-            else:
-                self._active_row = 0 if len(self._entries) > 0 else -1
-                if self._active_row >= 0:
-                    self.cursor_restored.emit(self._active_row)
 
     def _apply_filter(self, emit_reset: bool = True) -> None:
         if not self._filter_text:
@@ -1817,7 +1825,10 @@ class FileSystemModel(QAbstractTableModel):
             self._active_row = new_active_row
             self.cursor_restored.emit(new_active_row)
         else:
-            self._active_row = 0 if len(self._entries) > 0 else -1
+            if self._filter_text and len(self._entries) > 1 and self._entries[0].name == "..":
+                self._active_row = 1
+            else:
+                self._active_row = 0 if len(self._entries) > 0 else -1
             if self._active_row >= 0:
                 self.cursor_restored.emit(self._active_row)
         self.path_changed.emit(self._path)

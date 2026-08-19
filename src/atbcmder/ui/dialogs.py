@@ -14,7 +14,12 @@ from PySide6.QtWidgets import (
 from ..core.config import Config
 from ..core.i18n import tr
 from .. import __version__
-from ..core.version_manager import get_release_notes, get_all_release_notes
+from ..core.version_manager import (
+    get_release_notes,
+    get_all_release_notes,
+    get_incremental_release_notes,
+)
+from .utils import get_app_icon
 
 
 class AboutDialog(QDialog):
@@ -312,42 +317,102 @@ class OverwriteDialog(QDialog):
             self.accept()
 
 
-class WhatsNewDialog(QDialog):
-    def __init__(self, parent=None, version: str = None) -> None:
+class ReleaseNotesDialog(QDialog):
+    """Dialog displaying release notes on fresh install, upgrade, or via Help menu."""
+    def __init__(
+        self,
+        parent=None,
+        from_version: str | None = None,
+        target_version: str | None = None,
+        version: str | None = None,
+    ) -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("What's New in ATBCmder"))
-        self.setFixedSize(500, 400)
-        self._version = version
-        
+        self._from_version = from_version
+        self._target_version = target_version or version or __version__
+        self.is_showing_all = False
+
+        self.resize(580, 500)
+        self.setMinimumSize(460, 360)
+
         layout = QVBoxLayout(self)
-        
+        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(12)
+
+        # Header layout
+        header_layout = QHBoxLayout()
+        header_layout.setSpacing(14)
+
+        self.icon_label = QLabel(self)
+        app_icon = get_app_icon()
+        if not app_icon.isNull():
+            self.icon_label.setPixmap(app_icon.pixmap(48, 48))
+        header_layout.addWidget(self.icon_label)
+
+        title_vbox = QVBoxLayout()
+        title_vbox.setSpacing(2)
+        self.title_label = QLabel(self)
+        self.title_label.setStyleSheet("font-size: 16px; font-weight: bold;")
+        self.subtitle_label = QLabel(self)
+        self.subtitle_label.setStyleSheet("color: gray; font-size: 12px;")
+        title_vbox.addWidget(self.title_label)
+        title_vbox.addWidget(self.subtitle_label)
+        header_layout.addLayout(title_vbox)
+        header_layout.addStretch()
+
+        layout.addLayout(header_layout)
+
+        # Text Browser for Markdown
         self.browser = QTextBrowser(self)
         self.browser.setOpenExternalLinks(True)
-        
-        if self._version is None:
-            self._version = __version__
-            
-        notes = get_all_release_notes()
+        self.browser.setStyleSheet("QTextBrowser { font-size: 13px; line-height: 1.4; }")
+        layout.addWidget(self.browser)
+
+        # Button bar
+        btn_layout = QHBoxLayout()
+        self.toggle_btn = QPushButton(self)
+        self.toggle_btn.clicked.connect(self.toggle_history_mode)
+        btn_layout.addWidget(self.toggle_btn)
+        btn_layout.addStretch()
+
+        self.ok_btn = QPushButton(tr("OK"), self)
+        self.ok_btn.setDefault(True)
+        self.ok_btn.clicked.connect(self.accept)
+        btn_layout.addWidget(self.ok_btn)
+
+        layout.addLayout(btn_layout)
+
+        self.retranslate_ui()
+
+    def toggle_history_mode(self) -> None:
+        self.is_showing_all = not self.is_showing_all
+        self._update_content()
+        self._update_toggle_btn_text()
+
+    def _update_content(self) -> None:
+        if self.is_showing_all:
+            notes = get_all_release_notes()
+        else:
+            notes = get_incremental_release_notes(self._from_version, self._target_version)
         if not notes:
             notes = tr("No release notes found.")
-            
         self.browser.setMarkdown(notes)
-        layout.addWidget(self.browser)
-        
-        self.ok_btn = QPushButton(tr("OK"), self)
-        self.ok_btn.clicked.connect(self.accept)
-        
-        btn_layout = QHBoxLayout()
-        btn_layout.addStretch()
-        btn_layout.addWidget(self.ok_btn)
-        btn_layout.addStretch()
-        layout.addLayout(btn_layout)
+
+    def _update_toggle_btn_text(self) -> None:
+        if self.is_showing_all:
+            self.toggle_btn.setText(tr("Show Latest Only"))
+        else:
+            self.toggle_btn.setText(tr("View Full Changelog"))
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("What's New in ATBCmder"))
+        self.title_label.setText(f"{tr('ATBCmder')} v{self._target_version}")
+        if self._from_version:
+            self.subtitle_label.setText(tr("Upgraded from v{0}").format(self._from_version))
+        else:
+            self.subtitle_label.setText(tr("Welcome! Here are the latest features and improvements:"))
         self.ok_btn.setText(tr("OK"))
-        # Update notes translation if it's the fallback message
-        notes = get_all_release_notes()
-        if not notes:
-            notes = tr("No release notes found.")
-            self.browser.setMarkdown(notes)
+        self._update_toggle_btn_text()
+        self._update_content()
+
+
+WhatsNewDialog = ReleaseNotesDialog

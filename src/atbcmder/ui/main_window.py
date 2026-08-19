@@ -65,7 +65,7 @@ from .semantic_help_dialog import SemanticHelpDialog
 from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
 from .utils import get_action_icon, get_app_icon, get_tray_icon
-from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, WhatsNewDialog
+from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, ReleaseNotesDialog, WhatsNewDialog
 from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
 from .editor import EditorDialog, EditorWindow
@@ -630,13 +630,16 @@ class MainWindow(QMainWindow):
 
     def _check_for_updates_on_startup(self) -> None:
         last_version = self._cfg.get("System/LastVersion", "")
-        if last_version and last_version != __version__:
+        if not last_version:
+            # Fresh install
+            self._cfg.set("System/LastVersion", __version__)
+            self._cfg.save()
+            QTimer.singleShot(500, lambda: self._show_release_notes(from_version=None))
+        elif last_version != __version__:
             # Upgrade detected
             self._cfg.set("System/LastVersion", __version__)
-            QTimer.singleShot(500, self._show_whats_new)
-        elif not last_version:
-            # First run
-            self._cfg.set("System/LastVersion", __version__)
+            self._cfg.save()
+            QTimer.singleShot(500, lambda: self._show_release_notes(from_version=last_version))
 
         if self._cfg.get("upgrade", "auto_check_on_startup", default=False):
             QTimer.singleShot(3000, self._silent_check_for_updates)
@@ -668,9 +671,13 @@ class MainWindow(QMainWindow):
             dlg = CheckUpdateDialog(self)
             dlg.exec()
 
-    def _show_whats_new(self) -> None:
-        dlg = WhatsNewDialog(self)
+    def _show_release_notes(self, from_version: str | None = None) -> None:
+        from .dialogs import ReleaseNotesDialog
+        dlg = ReleaseNotesDialog(self, from_version=from_version, target_version=__version__)
         dlg.exec()
+
+    def _show_whats_new(self) -> None:
+        self._show_release_notes(from_version=None)
 
     def _init_system_tray(self) -> None:
         app = QApplication.instance()
@@ -4536,8 +4543,12 @@ class MainWindow(QMainWindow):
         """Show keyboard shortcuts configuration."""
         self.cmd_Options("Hotkeys")
 
+    def cmd_ReleaseNotes(self) -> None:
+        """Show release notes dialog."""
+        self._show_release_notes()
+
     def cmd_CheckForNewVersion(self) -> None:
-        self._show_whats_new()
+        self._show_release_notes()
 
     def cmd_CheckForUpdates(self) -> None:
         """Show the online update checker dialog."""

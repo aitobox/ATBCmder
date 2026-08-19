@@ -75,37 +75,66 @@ def test_app_state_change_notifies_models(app, main_win):
 
 def test_startup_version_check_first_run(main_win):
     from atbcmder import __version__
-    with patch.object(main_win._cfg, 'get', return_value="") as mock_get, \
+    def cfg_get_side_effect(k, *args, **kwargs):
+        if k == "System/LastVersion":
+            return ""
+        return False
+
+    with patch.object(main_win._cfg, 'get', side_effect=cfg_get_side_effect), \
          patch.object(main_win._cfg, 'set') as mock_set, \
+         patch.object(main_win._cfg, 'save') as mock_save, \
          patch('PySide6.QtCore.QTimer.singleShot') as mock_timer:
         
         main_win._check_for_updates_on_startup()
         
-        mock_get.assert_called_with("System/LastVersion", "")
         mock_set.assert_called_with("System/LastVersion", __version__)
-        mock_timer.assert_not_called()
+        mock_save.assert_called_once()
+        assert mock_timer.call_count == 1
+        assert mock_timer.call_args_list[0][0][0] == 500
+        cb = mock_timer.call_args_list[0][0][1]
+        with patch.object(main_win, '_show_release_notes') as mock_show:
+            cb()
+            mock_show.assert_called_once_with(from_version=None)
 
 def test_startup_version_check_upgrade(main_win):
     from atbcmder import __version__
-    with patch.object(main_win._cfg, 'get', return_value="0.0.1") as mock_get, \
+    def cfg_get_side_effect(k, *args, **kwargs):
+        if k == "System/LastVersion":
+            return "0.0.1"
+        return False
+
+    with patch.object(main_win._cfg, 'get', side_effect=cfg_get_side_effect), \
          patch.object(main_win._cfg, 'set') as mock_set, \
+         patch.object(main_win._cfg, 'save') as mock_save, \
          patch('PySide6.QtCore.QTimer.singleShot') as mock_timer:
         
         main_win._check_for_updates_on_startup()
         
-        mock_get.assert_called_with("System/LastVersion", "")
         mock_set.assert_called_with("System/LastVersion", __version__)
-        mock_timer.assert_called_once_with(500, main_win._show_whats_new)
+        mock_save.assert_called_once()
+        assert mock_timer.call_count == 1
+        assert mock_timer.call_args_list[0][0][0] == 500
+        cb = mock_timer.call_args_list[0][0][1]
+        with patch.object(main_win, '_show_release_notes') as mock_show:
+            cb()
+            mock_show.assert_called_once_with(from_version="0.0.1")
 
 def test_startup_version_check_noop(main_win):
     from atbcmder import __version__
-    with patch.object(main_win._cfg, 'get', return_value=__version__) as mock_get, \
+    def cfg_get_side_effect(k, *args, **kwargs):
+        if k == "System/LastVersion":
+            return __version__
+        return False
+
+    with patch.object(main_win._cfg, 'get', side_effect=cfg_get_side_effect), \
          patch.object(main_win._cfg, 'set') as mock_set, \
+         patch.object(main_win._cfg, 'save') as mock_save, \
          patch('PySide6.QtCore.QTimer.singleShot') as mock_timer:
         
         main_win._check_for_updates_on_startup()
         
-        mock_get.assert_called_with("System/LastVersion", "")
         mock_set.assert_not_called()
+        mock_save.assert_not_called()
         mock_timer.assert_not_called()
+
 

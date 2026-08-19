@@ -124,6 +124,17 @@ class MacFileItemDelegate(RenameDelegate):
         is_focused = False
         if option.widget:
             is_focused = option.widget.hasFocus()
+            if not is_focused:
+                from PySide6.QtWidgets import QApplication
+                parent_w = option.widget.parent()
+                while parent_w and not hasattr(parent_w, "quick_search_overlay"):
+                    parent_w = parent_w.parent()
+                if parent_w and hasattr(parent_w, "quick_search_overlay"):
+                    overlay = parent_w.quick_search_overlay
+                    focus_w = QApplication.focusWidget()
+                    if overlay.isVisible() and (focus_w is overlay.edit or overlay.isAncestorOf(focus_w)):
+                        is_focused = True
+
         if not is_focused:
             is_focused = bool(option.state & (QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_Active))
 
@@ -168,6 +179,37 @@ class MacFileItemDelegate(RenameDelegate):
             # Clear background brush so base paint does not overwrite custom background
             opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
 
+            super().paint(painter, opt, index)
+        elif is_highlighted:
+            painter.save()
+            if is_marked:
+                bg_color = QColor("#D6E8FD")
+                border_color = QColor("#85B8F5")
+                text_color = QColor("#004085")
+            else:
+                bg_color = QColor("#DDE3EA")
+                border_color = QColor("#C0C8D0")
+                text_color = QColor("#1C1C1E")
+
+            rect = option.rect
+            cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
+            painter.fillRect(cell_rect, bg_color)
+            painter.setPen(border_color)
+            painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.right(), cell_rect.top())
+            painter.drawLine(cell_rect.left(), cell_rect.bottom(), cell_rect.right(), cell_rect.bottom())
+
+            if index.column() == 0:
+                painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.left(), cell_rect.bottom())
+            total_cols = model.columnCount() if model else 1
+            if index.column() == total_cols - 1:
+                painter.drawLine(cell_rect.right(), cell_rect.top(), cell_rect.right(), cell_rect.bottom())
+
+            painter.restore()
+
+            opt.state &= ~QStyle.StateFlag.State_Selected
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
+            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
             super().paint(painter, opt, index)
         elif is_marked:
             painter.save()

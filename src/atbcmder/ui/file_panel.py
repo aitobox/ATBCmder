@@ -841,9 +841,11 @@ class FilePanelTab(QWidget):
                         QItemSelectionModel.SelectionFlag.NoUpdate,
                     )
                 view.scrollTo(index, QAbstractItemView.ScrollHint.PositionAtCenter)
-            active_panel = getattr(self.window(), "active_panel", None)
-            if active_panel is None or active_panel.current_tab() is self:
-                self.view.setFocus()
+            focus = QApplication.focusWidget()
+            if focus is None or not isinstance(focus, QLineEdit):
+                active_panel = getattr(self.window(), "active_panel", None)
+                if active_panel is None or active_panel.current_tab() is self:
+                    self.view.setFocus()
 
     def set_thumbnail_view(self, enabled: bool) -> None:
         """Switch between table view and thumbnail (icon) view."""
@@ -1753,10 +1755,23 @@ class FilePanel(QWidget):
             if model:
                 model.set_filter(text, options)
             self._set_quick_status("FILTER", text)
-            self._find_next_quick_match(text, 1)
         else:
             self._set_quick_status("SEARCH", text)
-            self._find_next_quick_match(text, 1)
+            self._find_first_quick_match(text)
+
+    def _find_first_quick_match(self, text: str) -> None:
+        if not text:
+            return
+        model = self.current_model()
+        view = self.current_view()
+        if not model or not view:
+            return
+        n_entries = model.rowCount()
+        if n_entries == 0:
+            return
+        options = self.quick_search_overlay.current_options()
+        rows_to_check = list(range(n_entries))
+        self._execute_quick_match(model, view, text, options, rows_to_check)
 
     def _set_quick_status(self, mode: str, text: str) -> None:
         self.quick_status_label.setText(f"({mode}: {text})")
@@ -1795,7 +1810,15 @@ class FilePanel(QWidget):
             ):
                 idx = model.index(row, 0)
                 view.setCurrentIndex(idx)
+                selection_model = view.selectionModel()
+                if selection_model:
+                    selection_model.setCurrentIndex(
+                        idx,
+                        QItemSelectionModel.SelectionFlag.NoUpdate,
+                    )
+                model.set_active_row(row)
                 view.scrollTo(idx, QAbstractItemView.ScrollHint.EnsureVisible)
+                view.viewport().update()
                 return
 
     def _find_next_quick_match(self, text: str, direction: int) -> None:

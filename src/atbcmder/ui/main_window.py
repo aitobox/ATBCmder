@@ -633,6 +633,7 @@ class MainWindow(QMainWindow):
             self.restore_or_activate_window()
 
     def _check_for_updates_on_startup(self) -> None:
+        """Check if release notes should be shown on fresh install or upgrade."""
         last_version = self._cfg.get("System/LastVersion", default="")
         if not last_version:
             # Fresh install
@@ -644,36 +645,6 @@ class MainWindow(QMainWindow):
             self._cfg.set("System/LastVersion", __version__)
             self._cfg.save()
             QTimer.singleShot(500, lambda: self._show_release_notes(from_version=last_version))
-
-        if self._cfg.get("upgrade", "auto_check_on_startup", default=False):
-            QTimer.singleShot(3000, self._silent_check_for_updates)
-
-    def _silent_check_for_updates(self) -> None:
-        """Background update check on startup — only prompts if an update is found."""
-        from atbcmder.core.upgrade_manager import FetchWorker, compare_versions
-        from atbcmder.core.version_manager import get_current_version
-        url = self._cfg.get("upgrade", "check_url", default="")
-        if not url:
-            return
-        self._startup_fetch_worker = FetchWorker(url)
-        self._startup_fetch_worker.result_ready.connect(self._on_startup_update_result)
-        self._startup_fetch_worker.error.connect(lambda _: None)  # Silently ignore errors
-        self._startup_fetch_worker.start()
-
-    def _on_startup_update_result(self, info: object) -> None:
-        """Called when silent startup update check completes."""
-        from atbcmder.core.upgrade_manager import compare_versions, VersionInfo
-        from atbcmder.core.version_manager import get_current_version
-        if info is None:
-            return
-        if not isinstance(info, VersionInfo):
-            return
-        current = get_current_version()
-        if compare_versions(info.version, current) > 0:
-            # Update available — open the full dialog
-            from atbcmder.ui.upgrade_dialog import CheckUpdateDialog
-            dlg = CheckUpdateDialog(self)
-            dlg.exec()
 
     def _show_release_notes(self, from_version: str | None = None) -> None:
         from .dialogs import ReleaseNotesDialog
@@ -1873,6 +1844,7 @@ class MainWindow(QMainWindow):
         act_upgrade.triggered.connect(self.cmd_CheckForUpdates)
         help_menu.addAction(act_upgrade)
         add_act("cm_CheckForUpdates", act_upgrade)
+        add_act("cm_CheckForUpdate", act_upgrade)
 
         act_keyboard = QAction(tr("&Keyboard"), self)
         act_keyboard.triggered.connect(self.cmd_Keyboard)
@@ -4600,6 +4572,10 @@ class MainWindow(QMainWindow):
         from atbcmder.ui.upgrade_dialog import CheckUpdateDialog
         dlg = CheckUpdateDialog(self)
         dlg.exec()
+
+    def cmd_CheckForUpdate(self) -> None:
+        """Show the online update checker dialog (alias)."""
+        self.cmd_CheckForUpdates()
 
     def cmd_HelpIndex(self) -> None:
         """Show help index dialog."""

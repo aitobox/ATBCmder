@@ -318,7 +318,7 @@ _DEFAULTS: dict[str, Any] = {
     "upgrade": {
         "check_url": "https://storage.aitobox.com/@s/bNAshV6G/ATBCmder",
         "download_dir": "",
-        "auto_check_on_startup": True,
+        "auto_check_on_startup": False,
     },
     "history_size": 50,
 }

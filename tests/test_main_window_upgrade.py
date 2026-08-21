@@ -24,7 +24,7 @@ def test_upgrade_action_exists(qapp):
 
 
 def test_cm_check_for_updates_registered(qapp):
-    """cm_CheckForUpdates must be registered in the command registry."""
+    """cm_CheckForUpdates and cm_CheckForUpdate must be registered in the command registry."""
     from atbcmder.ui.main_window import MainWindow
 
     win = MainWindow()
@@ -33,6 +33,10 @@ def test_cm_check_for_updates_registered(qapp):
         assert "cm_CheckForUpdates" in reg, (
             "cm_CheckForUpdates not found in _actions registry"
         )
+        assert "cm_CheckForUpdate" in reg, (
+            "cm_CheckForUpdate not found in _actions registry"
+        )
+        assert hasattr(win, "cmd_CheckForUpdate")
     finally:
         win.close()
 
@@ -56,5 +60,20 @@ def test_cmd_check_for_updates_calls_dialog(qapp):
                 )},
             ):
                 win.cmd_CheckForUpdates()
+                assert MockDlg.called
+                mock_instance.exec.assert_called_once()
     finally:
         win.close()
+
+
+def test_no_background_update_check_on_startup(qapp):
+    """MainWindow startup should not initiate background FetchWorker for update checks."""
+    from atbcmder.ui.main_window import MainWindow
+
+    with patch("atbcmder.core.upgrade_manager.FetchWorker") as MockFetchWorker:
+        win = MainWindow()
+        try:
+            assert not MockFetchWorker.called, "FetchWorker should not be invoked on startup"
+        finally:
+            win.close()
+

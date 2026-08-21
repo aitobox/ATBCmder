@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.3
+CurrentVersion: 1.5.4
 
 Release Note:
 ===========
+
+## 1.5.4 (2026-08-21)
+
+- Optimización de foco y selección: Se corrigió el borde de foco residual en paneles inactivos al alternar entre ellos; se mejoró el restablecimiento de selección tras mover archivos para evitar operaciones accidentales
 
 ## 1.5.3 (2026-08-19)
 

@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.3
+CurrentVersion: 1.5.4
 
 Release Note:
 ===========
+
+## 1.5.4 (2026-08-21)
+
+- Fokus-Hervorhebung & Auswahl Optimiert: Verbleibende Fokusumrandungen auf inaktiven Bedienfeldern beim Wechseln behoben; Auswahl-Reset-Logik nach dem Verschieben von Dateien verbessert, um Fehlbedienungen zu vermeiden
 
 ## 1.5.3 (2026-08-19)
 

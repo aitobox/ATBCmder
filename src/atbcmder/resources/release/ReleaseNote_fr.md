@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.3
+CurrentVersion: 1.5.4
 
 Release Note:
 ===========
+
+## 1.5.4 (2026-08-21)
+
+- Amélioration du focus et de la sélection : Correction du contour de focus persistant sur le panneau inactif lors du changement de panneau ; optimisation de la réinitialisation de la sélection après le déplacement de fichiers
 
 ## 1.5.3 (2026-08-19)
 

@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.3
+CurrentVersion: 1.5.4
 
 Release Note:
 ===========
+
+## 1.5.4 (2026-08-21)
+
+- Panel Focus & Selection Polish: Fixed lingering focus outlines on inactive split panels when switching panes; improved selection reset logic after moving files across panels to prevent accidental operations
 
 ## 1.5.3 (2026-08-19)
 

@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.4
+CurrentVersion: 1.5.5
 
 Release Note:
 ===========
+
+## 1.5.5 (2026-08-21)
+
+- Optimisation de la vérification des mises à jour : Désactivation par défaut de la vérification automatique au démarrage au profit d'une vérification manuelle via `Aide` -> `Rechercher des mises à jour...`, améliorant la vitesse de lancement
 
 ## 1.5.4 (2026-08-21)
 

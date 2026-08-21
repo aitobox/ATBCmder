@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.4
+CurrentVersion: 1.5.5
 
 Release Note:
 ===========
+
+## 1.5.5 (2026-08-21)
+
+- Update Check Policy Optimization: Disabled automatic update checks on application startup by default; updates can now be checked manually via `Help` -> `Check for Updates...`, improving launch speed and offline privacy
 
 ## 1.5.4 (2026-08-21)
 

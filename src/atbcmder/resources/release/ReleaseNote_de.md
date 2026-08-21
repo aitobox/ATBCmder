@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.4
+CurrentVersion: 1.5.5
 
 Release Note:
 ===========
+
+## 1.5.5 (2026-08-21)
+
+- Update-Prüfungsrichtlinie Optimiert: Automatische Update-Prüfung beim Programmstart standardmäßig deaktiviert; manuelle Prüfung jetzt über `Hilfe` -> `Nach Updates suchen...` verfügbar, was den Start beschleunigt
 
 ## 1.5.4 (2026-08-21)
 

@@ -1,7 +1,11 @@
-CurrentVersion: 1.5.4
+CurrentVersion: 1.5.5
 
 Release Note:
 ===========
+
+## 1.5.5 (2026-08-21)
+
+- Optimización de la política de actualizaciones: Se desactivó por defecto la comprobación automática al inicio; ahora se puede verificar manualmente desde `Ayuda` -> `Buscar actualizaciones...`, mejorando la velocidad de inicio
 
 ## 1.5.4 (2026-08-21)
 

@@ -428,6 +428,10 @@ class MainWindow(QMainWindow):
         self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
         self.right_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
 
+        # Transfer Queue finished events
+        for q in get_queue_manager().queues:
+            q.task_finished.connect(self._on_queue_task_finished)
+
         # Command line shell executor
         self.cmd_line_widget = QWidget(self)
         self.cmd_line_widget.setObjectName("CmdLineWidget")
@@ -903,6 +907,12 @@ class MainWindow(QMainWindow):
                     self._last_active_panel.path_edit.setStyleSheet(
                         "QLineEdit { border: 1px solid #CCC; padding: 2px; }"
                     )
+                    old_m = self._last_active_panel.current_model()
+                    if old_m and hasattr(old_m, "set_active_panel"):
+                        old_m.set_active_panel(False)
+                    old_v = self._last_active_panel.current_view()
+                    if old_v and hasattr(old_v, "viewport"):
+                        old_v.viewport().update()
                 except (RuntimeError, AttributeError):
                     pass
             self._last_active_panel = panel
@@ -912,6 +922,12 @@ class MainWindow(QMainWindow):
                     self._last_active_panel.path_edit.setStyleSheet(
                         "QLineEdit { border: 1px solid #2ECC71; padding: 2px; }"
                     )
+                    new_m = self._last_active_panel.current_model()
+                    if new_m and hasattr(new_m, "set_active_panel"):
+                        new_m.set_active_panel(True)
+                    new_v = self._last_active_panel.current_view()
+                    if new_v and hasattr(new_v, "viewport"):
+                        new_v.viewport().update()
                 except (RuntimeError, AttributeError):
                     pass
 
@@ -3513,8 +3529,35 @@ class MainWindow(QMainWindow):
         if not success and message != "Cancelled":
             QMessageBox.critical(self, tr("Operation Failed"), message)
 
+        is_move = (
+            getattr(worker, 'is_move', False)
+            or getattr(worker, 'move', False)
+            or (hasattr(self, '_op_dialog_title') and self._op_dialog_title and tr("Move") in self._op_dialog_title)
+        )
+        if is_move:
+            sources = getattr(worker, 'sources', [])
+            for panel in (self.left_panel, self.right_panel):
+                model = panel.current_model()
+                if model:
+                    panel_path = model.current_path.rstrip("/\\")
+                    has_sources = any(s.startswith(panel_path) for s in sources) if sources else False
+                    if has_sources or panel == self.active_panel:
+                        model.deselect_all()
+
         self.left_panel.current_model().set_file_op_in_progress(False)
         self.right_panel.current_model().set_file_op_in_progress(False)
+        self.left_panel.current_model().refresh()
+        self.right_panel.current_model().refresh()
+
+    def _on_queue_task_finished(self, task, success: bool, message: str) -> None:
+        if task and getattr(task, "move", False):
+            sources = getattr(task, "sources", [])
+            for panel in (self.left_panel, self.right_panel):
+                model = panel.current_model()
+                if model:
+                    panel_path = model.current_path.rstrip("/\\")
+                    if any(s.startswith(panel_path) for s in sources):
+                        model.deselect_all()
         self.left_panel.current_model().refresh()
         self.right_panel.current_model().refresh()
 
@@ -3580,6 +3623,8 @@ class MainWindow(QMainWindow):
             res = rename_file(entry.path, new_path)
             if not res.success:
                 QMessageBox.critical(self, tr("Error"), res.message)
+            else:
+                model.deselect_all()
             model.refresh()
 
     def cmd_Rename(self) -> None:

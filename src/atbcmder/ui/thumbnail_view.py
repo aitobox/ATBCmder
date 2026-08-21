@@ -84,6 +84,20 @@ class ThumbnailView(QListView):
         if entry:
             self.activated_entry.emit(entry)
 
+    def focusInEvent(self, event: QEvent) -> None:
+        super().focusInEvent(event)
+        model = self.model()
+        if model and hasattr(model, "set_active_panel"):
+            model.set_active_panel(True)
+        self.viewport().update()
+
+    def focusOutEvent(self, event: QEvent) -> None:
+        super().focusOutEvent(event)
+        model = self.model()
+        if model and hasattr(model, "set_active_panel"):
+            model.set_active_panel(False)
+        self.viewport().update()
+
     def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
         if current.isValid():
             self.model().set_active_row(current.row())

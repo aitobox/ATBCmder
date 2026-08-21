@@ -8,8 +8,10 @@ from atbcmder.ui.main_window import MainWindow
 def test_clipboard_commands(qtbot):
     temp_dir = tempfile.mkdtemp()
     
-    def mock_get(section, option, default=None):
-        if "path" in option:
+    def mock_get(section, option=None, default=None):
+        if option and "path" in option:
+            return temp_dir
+        if isinstance(section, str) and "path" in section:
             return temp_dir
         return default
 

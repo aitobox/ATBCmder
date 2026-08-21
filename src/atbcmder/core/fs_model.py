@@ -734,6 +734,7 @@ class FileSystemModel(QAbstractTableModel):
         self._refresh_timer.timeout.connect(self._do_refresh)
         
         self._app_is_active = True
+        self._is_active_panel = True
         self._attr_poll_timer = QTimer(self)
         self._attr_poll_timer.timeout.connect(self._poll_attributes)
         self._last_attr_snapshot: dict[str, tuple[int, int]] = {}
@@ -993,7 +994,7 @@ class FileSystemModel(QAbstractTableModel):
             is_dark = theme == "dark"
             if row in self._selected:
                 if theme == "stylish":
-                    return QColor("#FFFFFF") if row == self._active_row else QColor("#004085")
+                    return QColor("#FFFFFF") if (row == self._active_row and getattr(self, "_is_active_panel", True)) else QColor("#004085")
                 return QColor("#FFFFFF")
             if entry.is_link:
                 if entry.is_dir:
@@ -1004,9 +1005,12 @@ class FileSystemModel(QAbstractTableModel):
             return QColor("#555555" if not is_dark else "#D0D3D4")
 
         if role == Qt.ItemDataRole.BackgroundRole:
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            theme = ThemeManager.instance().get_theme()
+            if theme == "stylish":
+                return None
+            is_dark = theme == "dark"
             is_sel = row in self._selected
-            is_act = row == self._active_row
+            is_act = (row == self._active_row) and getattr(self, "_is_active_panel", True)
             if is_sel and is_act:
                 return QColor("#E67E22" if not is_dark else "#CA6F1E")  # Active selected
             elif is_sel:
@@ -1485,10 +1489,13 @@ class FileSystemModel(QAbstractTableModel):
 
     def deselect_all(self) -> None:
         self._selected.clear()
-        self.dataChanged.emit(
-            self.index(0, 0),
-            self.index(len(self._entries) - 1, NUM_COLS - 1),
-        )
+        if hasattr(self, "_nav_history") and self._path:
+            self._nav_history.save_selection(self._path, set())
+        if self._entries:
+            self.dataChanged.emit(
+                self.index(0, 0),
+                self.index(len(self._entries) - 1, NUM_COLS - 1),
+            )
         self._emit_selection_changed()
 
     def invert_selection(self) -> None:
@@ -2062,6 +2069,12 @@ class FileSystemModel(QAbstractTableModel):
                 self._emit_row_changed(old)
             if row >= 0 and row < len(self._entries):
                 self._emit_row_changed(row)
+
+    def set_active_panel(self, active: bool) -> None:
+        if self._is_active_panel != active:
+            self._is_active_panel = active
+            if 0 <= self._active_row < len(self._entries):
+                self._emit_row_changed(self._active_row)
 
     def _selected_entry_names(self) -> set[str]:
         return {

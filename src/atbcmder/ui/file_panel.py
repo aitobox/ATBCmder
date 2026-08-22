@@ -862,6 +862,33 @@ class FilePanelTab(QWidget):
                 if active_panel is None or active_panel.current_tab() is self:
                     self.view.setFocus()
 
+    def set_view_mode(self, mode: str) -> None:
+        """Set base view mode: 'columns' (or 'normal'), 'brief', or 'thumbnail'."""
+        if mode == "thumbnail":
+            self.set_thumbnail_view(True)
+            self.table_view.set_brief_view(False)
+        elif mode == "brief":
+            self.set_thumbnail_view(False)
+            self.set_brief_view(True)
+        else:  # "columns" / "normal"
+            self.set_thumbnail_view(False)
+            self.set_brief_view(False)
+
+    def is_brief_view(self) -> bool:
+        return bool(getattr(self.table_view, "_brief_view", False)) and not self.is_thumbnail_view()
+
+    def is_thumbnail_view(self) -> bool:
+        return bool(getattr(self.model, "_thumbnail_mode", False))
+
+    def is_columns_view(self) -> bool:
+        return not self.is_brief_view() and not self.is_thumbnail_view()
+
+    def is_flat_view(self) -> bool:
+        return bool(getattr(self.model, "_flat_view", False))
+
+    def get_tree_mode(self) -> str:
+        return getattr(self, "tree_mode", "none")
+
     def set_thumbnail_view(self, enabled: bool) -> None:
         """Switch between table view and thumbnail (icon) view."""
         if enabled:
@@ -876,7 +903,7 @@ class FilePanelTab(QWidget):
         self.view.setFocus()
 
     def set_brief_view(self, enabled: bool) -> None:
-        if self.model._thumbnail_mode:
+        if enabled and self.model._thumbnail_mode:
             self.set_thumbnail_view(False)
         self.table_view.set_brief_view(enabled)
 
@@ -908,9 +935,11 @@ class FilePanelTab(QWidget):
 
     def restore_tab_state(self, state: TabState, load_path: bool = True) -> None:
         if state.view_mode == "brief":
-            self.set_brief_view(True)
+            self.set_view_mode("brief")
         elif state.view_mode == "thumbnail":
-            self.set_thumbnail_view(True)
+            self.set_view_mode("thumbnail")
+        else:
+            self.set_view_mode("columns")
 
         is_flat = getattr(state, "flat_view", False) or state.view_mode == "flat"
         if load_path:
@@ -918,8 +947,8 @@ class FilePanelTab(QWidget):
         else:
             self.model._flat_view = is_flat
 
-        if hasattr(state, "tree_mode") and state.tree_mode != "none":
-            self.set_tree_mode(state.tree_mode)
+        tree_mode = getattr(state, "tree_mode", "none")
+        self.set_tree_mode(tree_mode)
 
         order = Qt.SortOrder.DescendingOrder if state.sort_order == "desc" else Qt.SortOrder.AscendingOrder
         if getattr(self, "table_view", None):
@@ -1039,8 +1068,6 @@ class FilePanel(QWidget):
         self._cfg = Config()
         self._side = side
         self.tabs: list[FilePanelTab] = []
-        self._brief_view = False
-        self._thumbnail_view = False
         self._background_filter: tuple[str, QuickSearchOptions] | None = None
         
         # Setup widgets
@@ -1540,13 +1567,6 @@ class FilePanel(QWidget):
 
     def add_tab(self, path: str, tab_state: TabState | None = None) -> None:
         tab = FilePanelTab(path, self, side=self._side, tab_state=tab_state)
-        tab.set_brief_view(self._brief_view)
-        if self._thumbnail_view:
-            tab.set_thumbnail_view(True)
-            
-        current = self.current_tab()
-        if current:
-            tab.set_tree_mode(current.tree_mode)
             
         tab.path_changed.connect(self._on_tab_path_changed)
         tab.activated_entry.connect(self._on_entry_activated)
@@ -2012,21 +2032,20 @@ class FilePanel(QWidget):
         self.path_edit.setStyleSheet("QLineEdit { border: 1px solid #CCC; padding: 2px; }")
 
     def set_brief_view(self, enabled: bool) -> None:
-        self._brief_view = enabled
-        if getattr(self, '_thumbnail_view', False):
-            self._thumbnail_view = False
-        for tab in self.tabs:
+        tab = self.current_tab()
+        if tab:
             tab.set_brief_view(enabled)
 
     def set_thumbnail_view(self, enabled: bool) -> None:
-        """Toggle thumbnail (icon grid) view mode for all tabs."""
-        self._thumbnail_view = enabled
-        for tab in self.tabs:
+        """Toggle thumbnail (icon grid) view mode for active tab."""
+        tab = self.current_tab()
+        if tab:
             tab.set_thumbnail_view(enabled)
 
     def set_flat_view(self, enabled: bool) -> None:
-        """Toggle flat view mode for all tabs."""
-        for tab in self.tabs:
+        """Toggle flat view mode for active tab."""
+        tab = self.current_tab()
+        if tab:
             tab.set_flat_view(enabled)
 
     def toggle_quick_view(self) -> None:

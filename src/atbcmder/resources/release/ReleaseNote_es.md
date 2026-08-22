@@ -1,7 +1,12 @@
-CurrentVersion: 1.5.5
+CurrentVersion: 1.5.6
 
 Release Note:
 ===========
+
+## 1.5.6 (2026-08-22)
+
+- Modos de vista independientes por pestaña: Cada pestaña mantiene su propia configuración de vista (vista plana / árbol), sincronizando el menú y restaurando el estado exacto en las sesiones
+- Apertura inteligente de archivos y respaldo del sistema: Detector multicapa de tipos de archivos (magic bytes / MIME / extensión) para abrir formatos compatibles en el visor integrado y delegar el resto en apps del sistema
 
 ## 1.5.5 (2026-08-21)
 

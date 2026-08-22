@@ -1,7 +1,12 @@
-CurrentVersion: 1.5.5
+CurrentVersion: 1.5.6
 
 Release Note:
 ===========
+
+## 1.5.6 (2026-08-22)
+
+- Modes d'affichage indépendants par onglet : Chaque onglet conserve sa propre disposition (vue plate / arborescence), synchronise l'état du menu lors du changement d'onglet et restaure la configuration lors des sessions
+- Ouverture intelligente de fichiers et repli système : Détecteur multicouche de types de fichiers (octets magiques / MIME / extension) pour ouvrir les formats pris en charge dans la visionneuse intégrée et basculer sur les apps par défaut
 
 ## 1.5.5 (2026-08-21)
 

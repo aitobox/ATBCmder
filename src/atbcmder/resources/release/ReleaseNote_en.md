@@ -1,7 +1,12 @@
-CurrentVersion: 1.5.5
+CurrentVersion: 1.5.6
 
 Release Note:
 ===========
+
+## 1.5.6 (2026-08-22)
+
+- Per-Tab Independent View Modes: Each tab now retains its own independent view layout (Flat View / Tree Mode), automatically synchronizing menu state and seamlessly persisting across session restores
+- Smart File Open & System Fallback: Added a multi-layer file type detector (magic bytes / MIME / extension) to open supported media and documents in the built-in Viewer/Editor while cleanly falling back to OS default apps for unsupported files
 
 ## 1.5.5 (2026-08-21)
 

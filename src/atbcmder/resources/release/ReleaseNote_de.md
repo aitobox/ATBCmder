@@ -1,7 +1,12 @@
-CurrentVersion: 1.5.5
+CurrentVersion: 1.5.6
 
 Release Note:
 ===========
+
+## 1.5.6 (2026-08-22)
+
+- Unabhängige Tab-Ansichten: Jeder Tab behält nun seine eigene Ansichtskonfiguration (Flat View / Baumansicht), synchronisiert Menüs beim Tab-Wechsel und wird bei Sitzungsneustart vollständig wiederhergestellt
+- Intelligentes Öffnen von Dateien & System-Fallback: Mehrstufige Dateityperkennung (Magic Bytes / MIME / Erweiterung) integriert, um unterstützte Medien im internen Viewer zu öffnen und nicht unterstützte Dateien an Standard-Apps zu übergeben
 
 ## 1.5.5 (2026-08-21)
 

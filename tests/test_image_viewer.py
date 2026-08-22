@@ -156,18 +156,21 @@ def test_open_file_routes_images(qtbot, temp_dir_with_images):
 
     temp_dir = str(temp_dir_with_images)
 
-    def mock_get(section, option, default=None):
-        if "path" in option:
+    def mock_get(section, option=None, default=None, **kwargs):
+        if option and "path" in str(option):
             return temp_dir
-        return default
+        if "/" in str(section) and "path" in str(section).lower():
+            return temp_dir
+        return kwargs.get("default", default)
 
     with patch('atbcmder.core.config.Config.get', side_effect=mock_get):
         window = MainWindow()
         qtbot.addWidget(window)
+        window.active_panel.current_model().navigate_to(temp_dir)
 
         # Wait for model to load
         model = window.active_panel.current_model()
-        qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+        qtbot.waitUntil(lambda: any(e.name == "a.png" for e in model.entries), timeout=5000)
 
         # Find the image and text files in the model
         png_row = None

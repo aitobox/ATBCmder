@@ -129,6 +129,12 @@ class UniversalViewerDialog(QMainWindow):
 
         self.toolbar.addSeparator()
 
+        # Open in System Default
+        self._action_open_system = QAction(tr("Open in System (Ctrl+O)"), self)
+        self._action_open_system.setToolTip(tr("Open file in default system application (Ctrl+O)"))
+        self._action_open_system.triggered.connect(self.open_with_system)
+        self.toolbar.addAction(self._action_open_system)
+
         # Fullscreen
         self._action_fullscreen = QAction(tr("Fullscreen (F11)"), self)
         self._action_fullscreen.setToolTip(tr("Toggle Fullscreen (F11 / Alt+Enter)"))
@@ -174,6 +180,8 @@ class UniversalViewerDialog(QMainWindow):
         self._action_goto_line.setToolTip(tr("Go to Line (Ctrl+G)"))
         self._action_fullscreen.setText(tr("Fullscreen (F11)"))
         self._action_fullscreen.setToolTip(tr("Toggle Fullscreen (F11 / Alt+Enter)"))
+        self._action_open_system.setText(tr("Open in System (Ctrl+O)"))
+        self._action_open_system.setToolTip(tr("Open file in default system application (Ctrl+O)"))
 
         current = self.stack.currentWidget()
         if hasattr(current, "retranslate_ui"):
@@ -330,6 +338,12 @@ class UniversalViewerDialog(QMainWindow):
                 widget.cleanup()
         super().closeEvent(event)
 
+    def open_with_system(self) -> bool:
+        """Open the currently viewed file with the operating system default application."""
+        from PySide6.QtCore import QUrl
+        from PySide6.QtGui import QDesktopServices
+        return QDesktopServices.openUrl(QUrl.fromLocalFile(self.filepath))
+
     # ------------------------------------------------------------------
     # Toolbar / Panel action helpers
     # ------------------------------------------------------------------
@@ -432,6 +446,12 @@ class UniversalViewerDialog(QMainWindow):
                 current.goto_line_dialog()
                 event.accept()
                 return
+
+        # 4b. Ctrl+O (Open with system default application)
+        if ctrl and key == Qt.Key.Key_O:
+            self.open_with_system()
+            event.accept()
+            return
 
         # 5. Alt+W (Toggle word wrap)
         if alt and key == Qt.Key.Key_W:

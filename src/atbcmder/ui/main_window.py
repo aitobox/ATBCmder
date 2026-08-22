@@ -2482,24 +2482,67 @@ class MainWindow(QMainWindow):
             self._show_viewer(dlg)
             return
 
-        ext = Path(tmp_path).suffix.lower()
-        if ext in {".txt", ".csv", ".json", ".xml", ".ini", ".log"} or not ext:
-            from atbcmder.ui.viewer import ViewerDialog
-            dlg = ViewerDialog(tmp_path, self)
-            dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-            dlg.destroyed.connect(lambda: _cleanup_temp())
-            self._show_viewer(dlg)
-        else:
-            from atbcmder.ui.universal_viewer import UniversalViewerDialog
-            dlg = UniversalViewerDialog(tmp_path, self)
-            dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-            dlg.destroyed.connect(lambda: _cleanup_temp())
-            self._show_viewer(dlg)
+        from atbcmder.core.file_type_detector import is_viewer_supported
+        if not is_viewer_supported(tmp_path):
+            from PySide6.QtCore import QUrl
+            from PySide6.QtGui import QDesktopServices
+            QDesktopServices.openUrl(QUrl.fromLocalFile(tmp_path))
+            return
+
+        from atbcmder.ui.universal_viewer import UniversalViewerDialog
+        dlg = UniversalViewerDialog(tmp_path, self)
+        dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        dlg.destroyed.connect(lambda: _cleanup_temp())
+        self._show_viewer(dlg)
 
     def _open_file(self, filepath: str) -> None:
-        """Open a file — images use ImageViewerDialog, everything else uses UniversalViewerDialog or ViewerDialog."""
+        """Open a file — uses internal viewer for supported formats, falls back to system default."""
         if filepath.startswith("vfs://"):
             self._open_vfs_file(filepath)
+            return
+
+        # Check user-configured custom file associations
+        from atbcmder.core.config import Config
+        if Config().get("file_types", "associations", default=None):
+            from atbcmder.core.file_associations import AssociationManager, substitute_tokens
+            assoc_mgr = AssociationManager()
+            for assoc in assoc_mgr.match(filepath):
+                if assoc.pattern != "*" and assoc.default_action:
+                    default_action = assoc.default_action
+                    if default_action.is_internal:
+                        from atbcmder.core.command_registry import CommandRegistry
+                        CommandRegistry.instance().execute(default_action.command, self)
+                    else:
+                        cmd_str = substitute_tokens(default_action.command, filepath)
+                        import shlex, subprocess
+                        try:
+                            subprocess.Popen(shlex.split(cmd_str))
+                        except Exception:
+                            pass
+                    return
+
+        from atbcmder.core.file_type_detector import is_viewer_supported
+
+        if not is_viewer_supported(filepath):
+            from PySide6.QtCore import QUrl
+            from PySide6.QtGui import QDesktopServices
+            work_dir = os.path.dirname(filepath)
+            write_log(
+                f"Launch external: Filename={filepath} / Param= / WorkDir={work_dir}",
+                categories=[LogCategory.COMMAND_LINE_EXECUTION],
+                status=LogStatus.INFORMATION,
+                respect_status_filter=False,
+            )
+            success = QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.abspath(filepath)))
+            result = "Success!" if success else "Failed!"
+            write_log(
+                f"Result external: Result={result} / Filename={filepath} / Param= / WorkDir={work_dir}",
+                categories=[LogCategory.COMMAND_LINE_EXECUTION],
+                status=LogStatus.INFORMATION,
+                respect_status_filter=False,
+            )
+            if not success:
+                self.statusBar().showMessage(tr("Could not open file with default application: %s") % filepath, 4000)
             return
 
         if is_image_file(filepath):

@@ -5,7 +5,7 @@ import mimetypes
 import os
 from pathlib import Path
 
-# Layer 2: Fast rejection blacklist for system, binary, package, and proprietary files
+# Layer 2: Fast rejection blacklist for system, binary, package, archive, and proprietary files
 KNOWN_BINARY_EXTS: frozenset[str] = frozenset({
     # OS installers & packages
     ".dmg", ".pkg", ".app", ".exe", ".msi", ".deb", ".rpm", ".apk", ".ipa",
@@ -13,6 +13,8 @@ KNOWN_BINARY_EXTS: frozenset[str] = frozenset({
     ".iso", ".img", ".vdi", ".vmdk", ".qcow2",
     # System binaries & compiled libraries
     ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyc", ".pyd",
+    # Archives when opened directly outside VFS
+    ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".7z", ".rar", ".zst",
     # Proprietary office & design formats without built-in viewer support
     ".pages", ".numbers", ".key", ".pptx", ".ppt", ".xlsx", ".xls", ".vsd",
     ".sketch", ".psd", ".ai", ".blend", ".max", ".3ds",
@@ -60,7 +62,7 @@ def is_viewer_supported(filepath: str) -> bool:
     2. Fast binary / installer / package blacklist
     3. Known text and source code extensions whitelist
     4. MIME type detection (text/*, image/*, audio/*, video/*)
-    5. Content sniffing (reading first 8KB to check for null bytes)
+    5. Content sniffing (reading first 8KB to check for null bytes & control chars)
     """
     if not filepath:
         return False
@@ -149,10 +151,16 @@ def is_viewer_supported(filepath: str) -> bool:
             )
             if control_chars / len(sample) > 0.30:
                 return False
-            # Verify if sample can be decoded
-            sample.decode("utf-8")
-            return True
-        except (UnicodeDecodeError, OSError):
+            # Check if text decodable (try UTF-8 first, fallback to common encodings)
+            try:
+                sample.decode("utf-8")
+                return True
+            except UnicodeDecodeError:
+                # If control chars are very low (<=5%), it's text in other encodings (GBK, Latin-1, etc.)
+                if control_chars / len(sample) <= 0.05:
+                    return True
+                return False
+        except OSError:
             return False
 
     return False

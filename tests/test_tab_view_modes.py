@@ -4,6 +4,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
 from atbcmder.ui.file_panel import FilePanel, FilePanelTab
 from atbcmder.core.session_manager import TabState, PanelState, SessionManager
+from atbcmder.ui.main_window import MainWindow
 
 def test_file_panel_tab_independent_view_modes(qtbot, tmp_path):
     panel = FilePanel(str(tmp_path), side="left")
@@ -60,3 +61,53 @@ def test_file_panel_tab_independent_view_modes(qtbot, tmp_path):
     assert s2.view_mode == "thumbnail"
     assert s2.flat_view is False
     assert s2.tree_mode == "none"
+
+
+def test_main_window_view_actions_state_sync_on_tab_change(qtbot, tmp_path, monkeypatch):
+    monkeypatch.setattr(MainWindow, "_show_release_notes", lambda *args, **kwargs: None)
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    win.left_panel.restore_state(PanelState(
+        tabs=[
+            TabState(path=str(tmp_path), view_mode="brief", sort_col=0, sort_order="asc", flat_view=True, tree_mode="split"),
+            TabState(path=str(tmp_path), view_mode="thumbnail", sort_col=0, sort_order="asc", flat_view=False, tree_mode="none"),
+        ],
+        active_tab=0
+    ))
+    
+    # Left panel tab 0 is active
+    win._set_active_panel(win.left_panel)
+    win._update_view_actions_state()
+    
+    def is_act_checked(cmd_id: str) -> bool:
+        actions = win._cmd_actions.get(cmd_id, [])
+        return any(a.isChecked() for a in actions if a.isCheckable())
+
+    assert is_act_checked("cm_BriefView") is True
+    assert is_act_checked("cm_ColumnsView") is False
+    assert is_act_checked("cm_ThumbnailsView") is False
+    assert is_act_checked("cm_FlatView") is True
+    assert is_act_checked("cm_TreeViewSplit") is True
+
+    # Switch to tab 1
+    win.left_panel.tab_widget.setCurrentIndex(1)
+    win._update_view_actions_state()
+
+    assert is_act_checked("cm_BriefView") is False
+    assert is_act_checked("cm_ColumnsView") is False
+    assert is_act_checked("cm_ThumbnailsView") is True
+    assert is_act_checked("cm_FlatView") is False
+    assert is_act_checked("cm_TreeViewSplit") is False
+    assert is_act_checked("cm_TreeView") is False
+
+    # Switch view mode on active tab via command
+    win.cmd_ColumnsView()
+    assert is_act_checked("cm_ColumnsView") is True
+    assert is_act_checked("cm_ThumbnailsView") is False
+    assert is_act_checked("cm_BriefView") is False
+
+    # Tab 0 should still be brief view
+    assert win.left_panel.tabs[0].is_brief_view() is True
+
+    win.close()

@@ -1,9 +1,11 @@
 import os
 import pytest
+from unittest.mock import patch
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import QApplication
 from atbcmder.ui.file_panel import FilePanel, FilePanelTab
-from atbcmder.core.session_manager import TabState, PanelState, SessionManager
+from atbcmder.core.session_manager import TabState, PanelState, SessionManager, SessionState
 from atbcmder.ui.main_window import MainWindow
 
 def test_file_panel_tab_independent_view_modes(qtbot, tmp_path):
@@ -111,3 +113,70 @@ def test_main_window_view_actions_state_sync_on_tab_change(qtbot, tmp_path, monk
     assert win.left_panel.tabs[0].is_brief_view() is True
 
     win.close()
+
+
+def test_session_save_and_restore_independent_tabs(qtbot, tmp_path, monkeypatch):
+    monkeypatch.setattr(MainWindow, "_show_release_notes", lambda *args, **kwargs: None)
+    session_file = tmp_path / "atbcmder_session.xml"
+    monkeypatch.setattr(SessionManager, "SESSION_FILE", session_file)
+
+    p1 = str(tmp_path / "d1")
+    p2 = str(tmp_path / "d2")
+    p3 = str(tmp_path / "d3")
+    for p in (p1, p2, p3):
+        os.makedirs(p, exist_ok=True)
+
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    # Configure left panel with 2 tabs
+    win.left_panel.restore_state(PanelState(
+        tabs=[
+            TabState(path=p1, view_mode="brief", sort_col=1, sort_order="desc", flat_view=True, tree_mode="split"),
+            TabState(path=p2, view_mode="thumbnail", sort_col=0, sort_order="asc", flat_view=False, tree_mode="none"),
+        ],
+        active_tab=1
+    ))
+    # Configure right panel with 1 tab
+    win.right_panel.restore_state(PanelState(
+        tabs=[
+            TabState(path=p3, view_mode="columns", sort_col=2, sort_order="asc", flat_view=False, tree_mode="tree_only"),
+        ],
+        active_tab=0
+    ))
+
+    # Save session via cmd_ConfigSavePos
+    win.cmd_ConfigSavePos()
+    assert session_file.exists()
+
+    # Load session and verify data in SessionState
+    loaded = SessionManager.load()
+    assert loaded is not None
+    assert len(loaded.left.tabs) == 2
+    assert loaded.left.tabs[0].view_mode == "brief"
+    assert loaded.left.tabs[0].flat_view is True
+    assert loaded.left.tabs[0].tree_mode == "split"
+    assert loaded.left.tabs[1].view_mode == "thumbnail"
+    assert loaded.left.tabs[1].flat_view is False
+
+    assert len(loaded.right.tabs) == 1
+    assert loaded.right.tabs[0].view_mode in ("columns", "normal")
+    assert loaded.right.tabs[0].tree_mode == "tree_only"
+
+    # Create new window and restore
+    win2 = MainWindow()
+    qtbot.addWidget(win2)
+    win2.left_panel.restore_state(loaded.left)
+    win2.right_panel.restore_state(loaded.right)
+
+    assert win2.left_panel.tabs[0].is_brief_view() is True
+    assert win2.left_panel.tabs[0].is_flat_view() is True
+    assert win2.left_panel.tabs[0].get_tree_mode() == "split"
+    assert win2.left_panel.tabs[1].is_thumbnail_view() is True
+    assert win2.left_panel.tabs[1].is_flat_view() is False
+
+    assert win2.right_panel.tabs[0].is_columns_view() is True
+    assert win2.right_panel.tabs[0].get_tree_mode() == "tree_only"
+
+    win.close()
+    win2.close()

@@ -639,14 +639,26 @@ class MainWindow(QMainWindow):
             # Fresh install
             self._cfg.set("System/LastVersion", __version__)
             self._cfg.save()
-            QTimer.singleShot(500, lambda: self._show_release_notes(from_version=None))
+            timer = QTimer(self)
+            timer.setSingleShot(True)
+            timer.timeout.connect(lambda: self._show_release_notes(from_version=None))
+            timer.start(500)
         elif last_version != __version__:
             # Upgrade detected
             self._cfg.set("System/LastVersion", __version__)
             self._cfg.save()
-            QTimer.singleShot(500, lambda: self._show_release_notes(from_version=last_version))
+            timer = QTimer(self)
+            timer.setSingleShot(True)
+            timer.timeout.connect(lambda: self._show_release_notes(from_version=last_version))
+            timer.start(500)
 
     def _show_release_notes(self, from_version: str | None = None) -> None:
+        try:
+            from shiboken6 import isValid
+            if not isValid(self):
+                return
+        except ImportError:
+            pass
         from .dialogs import ReleaseNotesDialog
         dlg = ReleaseNotesDialog(self, from_version=from_version, target_version=__version__)
         dlg.exec()

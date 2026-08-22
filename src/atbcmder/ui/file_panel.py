@@ -828,11 +828,11 @@ class FilePanelTab(QWidget):
         else:
             self.model.navigate_to(initial_path, push_history=False)
 
-    def _on_tree_path_selected(self, path: str):
+    def _on_tree_path_selected(self, path: str) -> None:
         if path != self.model.current_path:
             self.model.navigate_to(path)
 
-    def set_tree_mode(self, mode: str):
+    def set_tree_mode(self, mode: str) -> None:
         self.tree_mode = mode
         if mode == "none":
             self.tree_view.hide()
@@ -1667,6 +1667,8 @@ class FilePanel(QWidget):
         if len(self.tabs) <= 1:
             return  # Keep at least one tab
         tab = self.tabs.pop(index)
+        if getattr(tab, "model", None):
+            tab.model.shutdown()
         self.tab_widget.removeTab(index)
         tab.deleteLater()
 
@@ -2034,13 +2036,13 @@ class FilePanel(QWidget):
     def set_brief_view(self, enabled: bool) -> None:
         tab = self.current_tab()
         if tab:
-            tab.set_brief_view(enabled)
+            tab.set_view_mode("brief" if enabled else "columns")
 
     def set_thumbnail_view(self, enabled: bool) -> None:
         """Toggle thumbnail (icon grid) view mode for active tab."""
         tab = self.current_tab()
         if tab:
-            tab.set_thumbnail_view(enabled)
+            tab.set_view_mode("thumbnail" if enabled else "columns")
 
     def set_flat_view(self, enabled: bool) -> None:
         """Toggle flat view mode for active tab."""

@@ -909,8 +909,10 @@ class MainWindow(QMainWindow):
                     if new_m and hasattr(new_m, "set_active_panel"):
                         new_m.set_active_panel(True)
                     new_v = self._last_active_panel.current_view()
-                    if new_v and hasattr(new_v, "viewport"):
-                        new_v.viewport().update()
+                    if new_v:
+                        new_v.setFocus()
+                        if hasattr(new_v, "viewport"):
+                            new_v.viewport().update()
                 except (RuntimeError, AttributeError):
                     pass
 
@@ -1033,10 +1035,16 @@ class MainWindow(QMainWindow):
         return right if self.active_panel == left else left
 
     def _on_left_equal_clicked(self) -> None:
-        self.left_panel.current_model().navigate_to(self.right_panel.current_model().current_path)
+        lm = self.left_panel.current_model() if hasattr(self, 'left_panel') else None
+        rm = self.right_panel.current_model() if hasattr(self, 'right_panel') else None
+        if lm and rm:
+            lm.navigate_to(rm.current_path)
 
     def _on_right_equal_clicked(self) -> None:
-        self.right_panel.current_model().navigate_to(self.left_panel.current_model().current_path)
+        lm = self.left_panel.current_model() if hasattr(self, 'left_panel') else None
+        rm = self.right_panel.current_model() if hasattr(self, 'right_panel') else None
+        if lm and rm:
+            rm.navigate_to(lm.current_path)
 
     def _on_files_dropped(self, sources: list[str], dest_dir: str, move: bool) -> None:
         self._execute_copy_move(sources, dest_dir, move)
@@ -5330,7 +5338,7 @@ originally written in Pascal (Lazarus/FPC).</p>
     def cmd_BriefView(self, checked: bool = True) -> None:
         tab = self.active_panel.current_tab() if self.active_panel else None
         if tab:
-            tab.set_view_mode("brief")
+            tab.set_view_mode("brief" if checked else "columns")
         self._update_view_actions_state()
 
     def cmd_ColumnsView(self, checked: bool = True) -> None:
@@ -5360,20 +5368,19 @@ originally written in Pascal (Lazarus/FPC).</p>
     def cmd_TreeView(self, checked: bool = True) -> None:
         tab = self.active_panel.current_tab() if self.active_panel else None
         if tab:
-            tab.set_tree_mode("tree_only" if (tab.get_tree_mode() != "tree_only") else "none")
+            tab.set_tree_mode("tree_only" if checked else "none")
         self._update_view_actions_state()
 
     def cmd_TreeViewSplit(self, checked: bool = True) -> None:
         tab = self.active_panel.current_tab() if self.active_panel else None
         if tab:
-            tab.set_tree_mode("split" if (tab.get_tree_mode() != "split") else "none")
+            tab.set_tree_mode("split" if checked else "none")
         self._update_view_actions_state()
 
     def cmd_TreeViewBoth(self, checked: bool = True) -> None:
         left_tab = self.left_panel.current_tab() if hasattr(self, 'left_panel') else None
         right_tab = self.right_panel.current_tab() if hasattr(self, 'right_panel') else None
-        is_both = (left_tab and left_tab.get_tree_mode() == "split" and right_tab and right_tab.get_tree_mode() == "split")
-        target_mode = "none" if is_both else "split"
+        target_mode = "split" if checked else "none"
         if left_tab:
             left_tab.set_tree_mode(target_mode)
         if right_tab:
@@ -5396,10 +5403,10 @@ originally written in Pascal (Lazarus/FPC).</p>
         if self.active_panel:
             self.active_panel.toggle_quick_filter()
 
-    def cmd_LeftBriefView(self, checked: bool) -> None:
+    def cmd_LeftBriefView(self, checked: bool = True) -> None:
         tab = self.left_panel.current_tab() if hasattr(self, 'left_panel') else None
         if tab:
-            tab.set_view_mode("brief")
+            tab.set_view_mode("brief" if checked else "columns")
         self._update_view_actions_state()
 
     def cmd_LeftColumnsView(self) -> None:
@@ -5408,7 +5415,7 @@ originally written in Pascal (Lazarus/FPC).</p>
             tab.set_view_mode("columns")
         self._update_view_actions_state()
 
-    def cmd_LeftFlatView(self, checked: bool) -> None:
+    def cmd_LeftFlatView(self, checked: bool = True) -> None:
         tab = self.left_panel.current_tab() if hasattr(self, 'left_panel') else None
         if tab:
             tab.set_flat_view(not tab.is_flat_view())
@@ -5424,10 +5431,10 @@ originally written in Pascal (Lazarus/FPC).</p>
                 tab.set_view_mode("thumbnail")
         self._update_view_actions_state()
 
-    def cmd_RightBriefView(self, checked: bool) -> None:
+    def cmd_RightBriefView(self, checked: bool = True) -> None:
         tab = self.right_panel.current_tab() if hasattr(self, 'right_panel') else None
         if tab:
-            tab.set_view_mode("brief")
+            tab.set_view_mode("brief" if checked else "columns")
         self._update_view_actions_state()
 
     def cmd_RightColumnsView(self) -> None:
@@ -5436,7 +5443,7 @@ originally written in Pascal (Lazarus/FPC).</p>
             tab.set_view_mode("columns")
         self._update_view_actions_state()
 
-    def cmd_RightFlatView(self, checked: bool) -> None:
+    def cmd_RightFlatView(self, checked: bool = True) -> None:
         tab = self.right_panel.current_tab() if hasattr(self, 'right_panel') else None
         if tab:
             tab.set_flat_view(not tab.is_flat_view())

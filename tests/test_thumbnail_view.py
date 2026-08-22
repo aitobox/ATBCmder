@@ -190,7 +190,7 @@ def test_file_panel_tab_view_switching(qtbot, temp_dir_with_images):
 
 
 def test_file_panel_set_thumbnail_view(qtbot, temp_dir_with_images):
-    """FilePanel.set_thumbnail_view propagates to all tabs."""
+    """FilePanel.set_thumbnail_view sets thumbnail mode on active tab."""
     panel = FilePanel(str(temp_dir_with_images))
     qtbot.addWidget(panel)
 
@@ -198,21 +198,19 @@ def test_file_panel_set_thumbnail_view(qtbot, temp_dir_with_images):
     qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
 
     panel.set_thumbnail_view(True)
-    assert panel._thumbnail_view is True
-    for tab in panel.tabs:
-        assert tab.stacked.currentIndex() == tab.thumb_idx
-        assert tab.model._thumbnail_mode is True
+    assert panel.current_tab().is_thumbnail_view() is True
+    assert panel.current_tab().stacked.currentIndex() == panel.current_tab().thumb_idx
+    assert panel.current_tab().model._thumbnail_mode is True
 
     panel.set_thumbnail_view(False)
-    assert panel._thumbnail_view is False
-    for tab in panel.tabs:
-        assert tab.stacked.currentIndex() == tab.table_idx
-        assert tab.model._thumbnail_mode is False
+    assert panel.current_tab().is_thumbnail_view() is False
+    assert panel.current_tab().stacked.currentIndex() == panel.current_tab().table_idx
+    assert panel.current_tab().model._thumbnail_mode is False
     _cleanup_panel(panel)
 
 
-def test_new_tab_inherits_thumbnail_view(qtbot, temp_dir_with_images):
-    """New tabs created after enabling thumbnail view inherit it."""
+def test_new_tab_defaults_to_columns_view(qtbot, temp_dir_with_images):
+    """New tabs created without state default to standard Columns view."""
     panel = FilePanel(str(temp_dir_with_images))
     qtbot.addWidget(panel)
 
@@ -220,23 +218,30 @@ def test_new_tab_inherits_thumbnail_view(qtbot, temp_dir_with_images):
     qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
 
     panel.set_thumbnail_view(True)
+    assert panel.current_tab().is_thumbnail_view() is True
+
     panel.add_tab(str(temp_dir_with_images))
 
     new_tab = panel.tabs[-1]
-    assert new_tab.stacked.currentIndex() == new_tab.thumb_idx
-    assert new_tab.model._thumbnail_mode is True
+    assert new_tab.is_columns_view() is True
+    assert new_tab.is_thumbnail_view() is False
+    assert new_tab.stacked.currentIndex() == new_tab.table_idx
+    assert new_tab.model._thumbnail_mode is False
     _cleanup_panel(panel)
 
 
-def test_cmd_thumbnails_view_active_panel_only(qtbot, temp_dir_with_images):
-    """cmd_ThumbnailsView should only affect the active panel, not both."""
+def test_cmd_thumbnails_view_active_panel_only(qtbot, temp_dir_with_images, monkeypatch):
+    """cmd_ThumbnailsView should only affect the active panel's active tab, not both."""
     from atbcmder.ui.main_window import MainWindow
     from unittest.mock import patch
 
+    monkeypatch.setattr(MainWindow, "_show_release_notes", lambda *args, **kwargs: None)
     temp_dir = str(temp_dir_with_images)
 
-    def mock_get(section, option, default=None):
-        if "path" in option:
+    def mock_get(section, option=None, default=None):
+        if option and "path" in option:
+            return temp_dir
+        if isinstance(section, str) and "path" in section:
             return temp_dir
         return default
 
@@ -252,23 +257,23 @@ def test_cmd_thumbnails_view_active_panel_only(qtbot, temp_dir_with_images):
         # Left panel is active by default
         assert window.active_panel is window.left_panel
 
-        # Enable thumbnails via command — should only affect left panel
+        # Enable thumbnails via command — should only affect left panel's active tab
         window.cmd_ThumbnailsView(True)
-        assert window.left_panel._thumbnail_view is True
-        assert window.right_panel._thumbnail_view is False
+        assert window.left_panel.current_tab().is_thumbnail_view() is True
+        assert window.right_panel.current_tab().is_thumbnail_view() is False
 
         # Switch active panel to right
-        window.active_panel = window.right_panel
+        window._set_active_panel(window.right_panel)
 
-        # Enable thumbnails — should only affect right panel
+        # Enable thumbnails — should only affect right panel's active tab
         window.cmd_ThumbnailsView(True)
-        assert window.left_panel._thumbnail_view is True  # stays from before
-        assert window.right_panel._thumbnail_view is True
+        assert window.left_panel.current_tab().is_thumbnail_view() is True  # stays from before
+        assert window.right_panel.current_tab().is_thumbnail_view() is True
 
         # Disable thumbnails on right panel
         window.cmd_ThumbnailsView(False)
-        assert window.left_panel._thumbnail_view is True  # still on
-        assert window.right_panel._thumbnail_view is False
+        assert window.left_panel.current_tab().is_thumbnail_view() is True  # still on
+        assert window.right_panel.current_tab().is_thumbnail_view() is False
 
         for panel in [window.left_panel, window.right_panel]:
             _cleanup_panel(panel)

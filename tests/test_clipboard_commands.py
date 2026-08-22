@@ -5,7 +5,9 @@ from unittest.mock import patch
 from PySide6.QtWidgets import QApplication
 from atbcmder.ui.main_window import MainWindow
 
-def test_clipboard_commands(qtbot):
+def test_clipboard_commands(qtbot, monkeypatch):
+    monkeypatch.setattr(MainWindow, "_show_release_notes", lambda *args, **kwargs: None)
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
     temp_dir = tempfile.mkdtemp()
     
     def mock_get(section, option=None, default=None):

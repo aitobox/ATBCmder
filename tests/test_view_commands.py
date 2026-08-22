@@ -5,11 +5,15 @@ from unittest.mock import patch
 from PySide6.QtCore import Qt
 from atbcmder.ui.main_window import MainWindow
 
-def test_view_commands(qtbot):
+def test_view_commands(qtbot, monkeypatch):
+    monkeypatch.setattr(MainWindow, "_show_release_notes", lambda *args, **kwargs: None)
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
     temp_dir = tempfile.mkdtemp()
     
-    def mock_get(section, option, default=None):
-        if "path" in option:
+    def mock_get(section, option=None, default=None):
+        if option and "path" in option:
+            return temp_dir
+        if isinstance(section, str) and "path" in section:
             return temp_dir
         return default
 
@@ -27,12 +31,12 @@ def test_view_commands(qtbot):
             
             # Test brief views
             window.cmd_LeftBriefView(True)
-            assert window.left_panel._brief_view is True
+            assert window.left_panel.current_tab().is_brief_view() is True
             window.cmd_LeftBriefView(False)
-            assert window.left_panel._brief_view is False
+            assert window.left_panel.current_tab().is_brief_view() is False
             
             window.cmd_RightBriefView(True)
-            assert window.right_panel._brief_view is True
+            assert window.right_panel.current_tab().is_brief_view() is True
             
             # Test flat views
             window.cmd_LeftFlatView(True)
@@ -44,31 +48,39 @@ def test_view_commands(qtbot):
             assert window.right_panel.current_model().flat_view is True
             
             # Test Tree Views
-            # Test Tree Views
+            window._set_active_panel(window.left_panel)
             window.cmd_TreeView(True)
-            assert window.left_panel.current_tab().tree_view.isVisible()
-            assert not window.left_panel.current_tab().stacked.isVisible()
+            assert window.left_panel.current_tab().get_tree_mode() == "tree_only"
+            assert not window.left_panel.current_tab().tree_view.isHidden()
+            assert window.left_panel.current_tab().stacked.isHidden()
             window.cmd_TreeView(False)
-            assert not window.left_panel.current_tab().tree_view.isVisible()
-            assert window.left_panel.current_tab().stacked.isVisible()
+            assert window.left_panel.current_tab().get_tree_mode() == "none"
+            assert window.left_panel.current_tab().tree_view.isHidden()
+            assert not window.left_panel.current_tab().stacked.isHidden()
 
             window.cmd_TreeViewSplit(True)
-            assert window.left_panel.current_tab().tree_view.isVisible()
-            assert window.left_panel.current_tab().stacked.isVisible()
+            assert window.left_panel.current_tab().get_tree_mode() == "split"
+            assert not window.left_panel.current_tab().tree_view.isHidden()
+            assert not window.left_panel.current_tab().stacked.isHidden()
             window.cmd_TreeViewSplit(False)
-            assert not window.left_panel.current_tab().tree_view.isVisible()
-            assert window.left_panel.current_tab().stacked.isVisible()
+            assert window.left_panel.current_tab().get_tree_mode() == "none"
+            assert window.left_panel.current_tab().tree_view.isHidden()
+            assert not window.left_panel.current_tab().stacked.isHidden()
             
             window.cmd_TreeViewBoth(True)
-            assert window.left_panel.current_tab().tree_view.isVisible()
-            assert window.left_panel.current_tab().stacked.isVisible()
-            assert window.right_panel.current_tab().tree_view.isVisible()
-            assert window.right_panel.current_tab().stacked.isVisible()
+            assert window.left_panel.current_tab().get_tree_mode() == "split"
+            assert not window.left_panel.current_tab().tree_view.isHidden()
+            assert not window.left_panel.current_tab().stacked.isHidden()
+            assert window.right_panel.current_tab().get_tree_mode() == "split"
+            assert not window.right_panel.current_tab().tree_view.isHidden()
+            assert not window.right_panel.current_tab().stacked.isHidden()
             window.cmd_TreeViewBoth(False)
-            assert not window.left_panel.current_tab().tree_view.isVisible()
-            assert window.left_panel.current_tab().stacked.isVisible()
-            assert not window.right_panel.current_tab().tree_view.isVisible()
-            assert window.right_panel.current_tab().stacked.isVisible()
+            assert window.left_panel.current_tab().get_tree_mode() == "none"
+            assert window.left_panel.current_tab().tree_view.isHidden()
+            assert not window.left_panel.current_tab().stacked.isHidden()
+            assert window.right_panel.current_tab().get_tree_mode() == "none"
+            assert window.right_panel.current_tab().tree_view.isHidden()
+            assert not window.right_panel.current_tab().stacked.isHidden()
 
             # Verify existence of other view commands
             assert hasattr(window, "cmd_ColumnsView")

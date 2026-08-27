@@ -708,8 +708,8 @@ class ImageEditorDialog(QMainWindow):
 
         # 2. Right Side Panel
         right_panel = QWidget(self)
+        right_panel.setObjectName("ImageEditorRightPanel")
         right_panel.setFixedWidth(340)
-        right_panel.setStyleSheet("background-color: #f8f9fa;")
         
         right_layout = QHBoxLayout(right_panel)
         right_layout.setContentsMargins(0, 0, 0, 0)
@@ -770,13 +770,12 @@ class ImageEditorDialog(QMainWindow):
         btn.setIconSize(QSize(32, 32))
         btn.setFixedSize(56, 56)
         btn.clicked.connect(lambda _, idx=stack_index: self.tools_stack.setCurrentIndex(idx))
-        btn.setStyleSheet("QPushButton { border: none; background: transparent; } QPushButton:hover { background: #f0f0f0; border-radius: 4px; }")
         layout.addWidget(btn)
 
     def _init_tool_strip(self, right_panel: QWidget, right_layout: QHBoxLayout):
         self.icon_strip = QWidget(right_panel)
+        self.icon_strip.setObjectName("ImageEditorIconStrip")
         self.icon_strip.setFixedWidth(64)
-        self.icon_strip.setStyleSheet("background-color: #ffffff; border-left: 1px solid #e0e0e0;")
         strip_layout = QVBoxLayout(self.icon_strip)
         strip_layout.setContentsMargins(0, 16, 0, 16)
         strip_layout.setSpacing(16)
@@ -1857,14 +1856,13 @@ class ImageEditorDialog(QMainWindow):
 
     def _create_status_bar(self) -> QWidget:
         bar = QWidget(self)
+        bar.setObjectName("ImageEditorStatusBar")
         bar.setFixedHeight(28)
-        bar.setStyleSheet("background-color: #f0f0f0; border-top: 1px solid #e0e0e0; font-size: 11px;")
         layout = QHBoxLayout(bar)
         layout.setContentsMargins(10, 0, 10, 0)
         layout.setSpacing(6)
 
         self.lbl_image_info = QLabel()
-        self.lbl_image_info.setStyleSheet("color: #333333;")
         layout.addWidget(self.lbl_image_info)
         layout.addStretch()
 
@@ -1878,24 +1876,6 @@ class ImageEditorDialog(QMainWindow):
             btn.setToolTip(tooltip)
             btn.setFixedHeight(22)
             btn.setMinimumWidth(min_width)
-            btn.setStyleSheet("""
-                QPushButton {
-                    border: 1px solid #ccc;
-                    background-color: #ffffff;
-                    color: #222222;
-                    border-radius: 3px;
-                    padding: 0 4px;
-                    font-size: 11px;
-                    font-weight: bold;
-                }
-                QPushButton:hover {
-                    background-color: #e5e5e5;
-                    border-color: #999999;
-                }
-                QPushButton:pressed {
-                    background-color: #d0d0d0;
-                }
-            """)
             btn.clicked.connect(callback)
             return btn
 
@@ -1903,7 +1883,6 @@ class ImageEditorDialog(QMainWindow):
         self.lbl_zoom = QLabel("100%")
         self.lbl_zoom.setFixedWidth(46)
         self.lbl_zoom.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lbl_zoom.setStyleSheet("color: #222222; font-weight: bold; font-size: 11px;")
         btn_in = _tool_btn("", tr("Zoom In"), self.canvas.zoom_in, icon_name="zoom-in.png", min_width=28)
         btn_1_1 = _tool_btn("1:1", tr("Actual Size"), self.canvas.zoom_actual_size, min_width=36)
         btn_fit = _tool_btn("", tr("Fit to Window"), self.canvas.zoom_fit_window, icon_name="view-fullscreen.png", min_width=28)

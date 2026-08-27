@@ -874,9 +874,8 @@ class MainWindow(QMainWindow):
 
             if self._last_active_panel:
                 try:
-                    self._last_active_panel.path_edit.setStyleSheet(
-                        "QLineEdit { border: 1px solid #CCC; padding: 2px; }"
-                    )
+                    if hasattr(self._last_active_panel, "set_active_appearance"):
+                        self._last_active_panel.set_active_appearance(False)
                     old_m = self._last_active_panel.current_model()
                     if old_m and hasattr(old_m, "set_active_panel"):
                         old_m.set_active_panel(False)
@@ -889,9 +888,8 @@ class MainWindow(QMainWindow):
             self._update_cmd_prompt()
             if self._last_active_panel:
                 try:
-                    self._last_active_panel.path_edit.setStyleSheet(
-                        "QLineEdit { border: 1px solid #2ECC71; padding: 2px; }"
-                    )
+                    if hasattr(self._last_active_panel, "set_active_appearance"):
+                        self._last_active_panel.set_active_appearance(True)
                     new_m = self._last_active_panel.current_model()
                     if new_m and hasattr(new_m, "set_active_panel"):
                         new_m.set_active_panel(True)

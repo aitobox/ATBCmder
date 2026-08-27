@@ -9,6 +9,7 @@ import os
 import re
 import datetime
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor, QBrush
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QCheckBox, QTableWidget, QTableWidgetItem,
@@ -27,18 +28,28 @@ class MultiRenameDialog(QDialog):
     def __init__(self, filepaths: list[str], parent=None) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("Multi-Rename Tool"))
-        self.resize(800, 500)
+        self.resize(860, 560)
         self.filepaths = filepaths
         
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(10)
         
-        # Grid of files being renamed
+        # Grid of files being renamed (takes majority of vertical height)
         self.table = QTableWidget(self)
         self.table.setColumnCount(3)
         self.table.setHorizontalHeaderLabels([tr("Old Name"), tr("New Name"), tr("Directory")])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        layout.addWidget(self.table)
+        layout.addWidget(self.table, stretch=1)
         
+        # Settings Container: 2-column layout
+        settings_layout = QHBoxLayout()
+        settings_layout.setSpacing(12)
+
+        # Left Column: Templates + Counter
+        left_col = QVBoxLayout()
+        left_col.setSpacing(8)
+
         # Group 1: Rename Masks & Templates
         self.template_group = QGroupBox(tr("Rename Templates"), self)
         template_form = QFormLayout(self.template_group)
@@ -52,8 +63,7 @@ class MultiRenameDialog(QDialog):
         self.ext_mask.setToolTip(tr("[E]=Extension, [C]=Counter"))
         self.ext_mask.textChanged.connect(self._preview_rename)
         template_form.addRow(tr("Extension Template:"), self.ext_mask)
-
-        layout.addWidget(self.template_group)
+        left_col.addWidget(self.template_group)
         
         # Group 2: Counter Settings
         self.counter_group = QGroupBox(tr("Counter Settings"), self)
@@ -83,9 +93,13 @@ class MultiRenameDialog(QDialog):
         counter_layout.addWidget(self.counter_step)
         counter_layout.addWidget(self.label_digits)
         counter_layout.addWidget(self.counter_digits)
-
-        layout.addWidget(self.counter_group)
+        left_col.addWidget(self.counter_group)
+        settings_layout.addLayout(left_col, stretch=1)
         
+        # Right Column: Find/Replace + Case Conversion
+        right_col = QVBoxLayout()
+        right_col.setSpacing(8)
+
         # Group 3: Find & Replace
         self.fr_group = QGroupBox(tr("Find & Replace"), self)
         fr_form = QFormLayout(self.fr_group)
@@ -107,8 +121,7 @@ class MultiRenameDialog(QDialog):
         checkboxes_layout.addWidget(self.regex_cb)
         checkboxes_layout.addWidget(self.case_cb)
         fr_form.addRow("", checkboxes_layout)
-
-        layout.addWidget(self.fr_group)
+        right_col.addWidget(self.fr_group)
         
         # Group 4: Case conversion options
         self.conversion_group = QGroupBox(tr("Case Conversion"), self)
@@ -124,19 +137,23 @@ class MultiRenameDialog(QDialog):
         self.label_convert_case = QLabel(tr("Convert Case:"))
         conversion_layout.addWidget(self.label_convert_case)
         conversion_layout.addWidget(self.case_conversion)
+        right_col.addWidget(self.conversion_group)
+        settings_layout.addLayout(right_col, stretch=1)
 
-        layout.addWidget(self.conversion_group)
+        layout.addLayout(settings_layout, stretch=0)
         
-        # Action Buttons
+        # Action Buttons (macOS standard: Cancel on left/middle, Primary on right)
         btn_layout = QHBoxLayout()
-        self.start_btn = QPushButton(tr("Start Rename"), self)
-        self.start_btn.clicked.connect(self._start_rename)
-        self.close_btn = QPushButton(tr("Close"), self)
+        btn_layout.setContentsMargins(0, 4, 0, 0)
+        self.close_btn = QPushButton(tr("Cancel"), self)
         self.close_btn.clicked.connect(self.reject)
+        self.start_btn = QPushButton(tr("Start Rename"), self)
+        self.start_btn.setDefault(True)
+        self.start_btn.clicked.connect(self._start_rename)
         
         btn_layout.addStretch()
-        btn_layout.addWidget(self.start_btn)
         btn_layout.addWidget(self.close_btn)
+        btn_layout.addWidget(self.start_btn)
         
         layout.addLayout(btn_layout)
         
@@ -272,6 +289,46 @@ class MultiRenameDialog(QDialog):
                 new_filename = new_filename.capitalize()
                 
             self.table.item(i, 1).setText(new_filename)
+
+        # Check for duplicate target filenames and highlight collisions
+        seen_targets: dict[tuple[str, str], list[int]] = {}
+        for i in range(self.table.rowCount()):
+            dir_item = self.table.item(i, 2)
+            name_item = self.table.item(i, 1)
+            dirpath = dir_item.text() if dir_item else ""
+            new_name = name_item.text() if name_item else ""
+            seen_targets.setdefault((dirpath, new_name), []).append(i)
+
+        has_collisions = False
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+
+        collision_bg = QColor("#4A1515" if is_dark else "#FFEBEB")
+        collision_fg = QColor("#FF8080" if is_dark else "#D70000")
+
+        for (dirpath, new_name), rows in seen_targets.items():
+            is_coll = (len(rows) > 1) or (not new_name.strip())
+            if is_coll:
+                has_collisions = True
+            for r in rows:
+                item_new = self.table.item(r, 1)
+                if item_new:
+                    if is_coll:
+                        item_new.setBackground(collision_bg)
+                        item_new.setForeground(collision_fg)
+                    else:
+                        item_new.setBackground(QBrush(Qt.BrushStyle.NoBrush))
+                        item_new.setForeground(QBrush(Qt.BrushStyle.NoBrush))
+
+        self.start_btn.setEnabled(not has_collisions)
+        if has_collisions:
+            self.start_btn.setToolTip(tr("Name collisions detected. Please resolve duplicates before renaming."))
+        else:
+            self.start_btn.setToolTip("")
 
     def _start_rename(self) -> None:
         errors = []

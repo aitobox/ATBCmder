@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint
+from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint, QSize
 from PySide6.QtGui import (
     QKeyEvent, QKeySequence, QAction, QMouseEvent,
     QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics
@@ -34,6 +34,7 @@ from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
 from .macos_tabbar import MacNativeTabBar
 from .resize_interaction import HeaderResizeCursorController
+from .icons import get_symbol_icon
 from ..locale.tooltips_text import TooltipsFilePanel
 from ..core.theme_manager import ThemeManager
 
@@ -1147,7 +1148,8 @@ class FilePanel(QWidget):
         
         # Shortcut action buttons
         self.btn_up = QToolButton(self)
-        self.btn_up.setText("▲")
+        self.btn_up.setIcon(get_symbol_icon("up", size=32))
+        self.btn_up.setIconSize(QSize(18, 18))
         self.btn_up.setFixedSize(24, 24)
         self.btn_up.setToolTip(tr(TooltipsFilePanel.BTN_UP))
         self.btn_up.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -1155,7 +1157,8 @@ class FilePanel(QWidget):
         self.drive_layout.addWidget(self.btn_up)
         
         self.btn_home = QToolButton(self)
-        self.btn_home.setText("🏠")
+        self.btn_home.setIcon(get_symbol_icon("home", size=32))
+        self.btn_home.setIconSize(QSize(18, 18))
         self.btn_home.setFixedSize(24, 24)
         self.btn_home.setToolTip(tr(TooltipsFilePanel.BTN_HOME))
         self.btn_home.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -1163,7 +1166,8 @@ class FilePanel(QWidget):
         self.drive_layout.addWidget(self.btn_home)
         
         self.btn_root = QToolButton(self)
-        self.btn_root.setText("/")
+        self.btn_root.setIcon(get_symbol_icon("root", size=32))
+        self.btn_root.setIconSize(QSize(18, 18))
         self.btn_root.setFixedSize(24, 24)
         self.btn_root.setToolTip(tr(TooltipsFilePanel.BTN_ROOT))
         self.btn_root.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -1171,7 +1175,8 @@ class FilePanel(QWidget):
         self.drive_layout.addWidget(self.btn_root)
         
         self.btn_hotlist = QToolButton(self)
-        self.btn_hotlist.setText("⭐")
+        self.btn_hotlist.setIcon(get_symbol_icon("star", size=32))
+        self.btn_hotlist.setIconSize(QSize(18, 18))
         self.btn_hotlist.setFixedSize(24, 24)
         self.btn_hotlist.setToolTip(tr(TooltipsFilePanel.BTN_HOTLIST))
         self.btn_hotlist.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -1179,7 +1184,8 @@ class FilePanel(QWidget):
         self.drive_layout.addWidget(self.btn_hotlist)
 
         self.btn_history = QToolButton(self)
-        self.btn_history.setText("🕐")
+        self.btn_history.setIcon(get_symbol_icon("history", size=32))
+        self.btn_history.setIconSize(QSize(18, 18))
         self.btn_history.setFixedSize(24, 24)
         self.btn_history.setToolTip(tr(TooltipsFilePanel.BTN_HISTORY))
         self.btn_history.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -1187,11 +1193,13 @@ class FilePanel(QWidget):
         self.drive_layout.addWidget(self.btn_history)
         
         self.btn_equal = QToolButton(self)
-        self.btn_equal.setText("=")
+        self.btn_equal.setIcon(get_symbol_icon("equal", size=32))
+        self.btn_equal.setIconSize(QSize(18, 18))
         self.btn_equal.setFixedSize(24, 24)
         self.btn_equal.setToolTip(tr(TooltipsFilePanel.BTN_EQUAL))
         self.btn_equal.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
+        self.drive_layout.addWidget(self.btn_equal)
         # Space info label
         self.drive_info_label = QLabel(self)
         self.drive_info_label.setStyleSheet("QLabel { font-size: 12px; margin-left: 5px; }")
@@ -1259,6 +1267,17 @@ class FilePanel(QWidget):
         
         # Set focus proxy
         self.setFocusProxy(self.tab_widget)
+
+    def set_active_appearance(self, active: bool) -> None:
+        """Update active panel visual indicator on container and breadcrumb bar."""
+        self.setProperty("activePanel", active)
+        self.style().unpolish(self)
+        self.style().polish(self)
+        if hasattr(self, "breadcrumb_bar") and self.breadcrumb_bar:
+            self.breadcrumb_bar.setProperty("activePanel", active)
+            self.breadcrumb_bar.style().unpolish(self.breadcrumb_bar)
+            self.breadcrumb_bar.style().polish(self.breadcrumb_bar)
+            self.breadcrumb_bar.update()
 
     equal_clicked = Signal()
 
@@ -1754,6 +1773,15 @@ class FilePanel(QWidget):
         self.drive_info_label.hide()
         if hasattr(self, "storage_meter") and self.storage_meter:
             self.storage_meter.show()
+
+        # Refresh drive bar icons for theme color compatibility
+        if hasattr(self, "btn_up"):
+            self.btn_up.setIcon(get_symbol_icon("up", size=32))
+            self.btn_home.setIcon(get_symbol_icon("home", size=32))
+            self.btn_root.setIcon(get_symbol_icon("root", size=32))
+            self.btn_hotlist.setIcon(get_symbol_icon("star", size=32))
+            self.btn_history.setIcon(get_symbol_icon("history", size=32))
+            self.btn_equal.setIcon(get_symbol_icon("equal", size=32))
 
         if current_theme == "stylish":
             for tab in self.tabs:

@@ -2,12 +2,18 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from PySide6.QtCore import QObject, Signal
 from PySide6.QtWidgets import QApplication
 
 logger = logging.getLogger(__name__)
 
-STYLISH_QSS = """
+_ICONS_DIR = Path(__file__).parent.parent / "resources" / "icons"
+_CHEVRON_DOWN_SVG = (_ICONS_DIR / "chevron_down.svg").as_posix()
+_CHEVRON_DOWN_HOVER_SVG = (_ICONS_DIR / "chevron_down_hover.svg").as_posix()
+_CHEVRON_DOWN_DARK_SVG = (_ICONS_DIR / "chevron_down_dark.svg").as_posix()
+
+_STYLISH_TEMPLATE = """
 /* Window & Dialog Base - macOS Native Depth Palette */
 QMainWindow, QDialog {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -223,7 +229,7 @@ QRadioButton::indicator:checked {
     border-color: #007AFF;
 }
 
-/* QComboBox */
+/* QComboBox - Apple Native Style */
 QComboBox {
     combobox-popup: 0;
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -231,15 +237,34 @@ QComboBox {
     color: #1D1D1F;
     border: 1px solid #D0D8E4;
     border-radius: 6px;
-    padding: 4px 8px;
-    font-size: 13px;
+    padding: 2px 22px 2px 8px;
+    font-size: 12.5px;
     min-height: 24px;
+    max-height: 26px;
 }
 QComboBox:hover {
     border-color: #8EBCEB;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #FFFFFF, stop:1 #F0F6FD);
 }
 QComboBox:focus {
     border-color: #007AFF;
+}
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 20px;
+    border: none;
+    background: transparent;
+}
+QComboBox::down-arrow {
+    image: url("__CHEVRON_DOWN_SVG__");
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+}
+QComboBox::down-arrow:hover {
+    image: url("__CHEVRON_DOWN_HOVER_SVG__");
 }
 
 QComboBox QAbstractItemView,
@@ -258,7 +283,7 @@ QComboBox QAbstractItemView::item {
     background-color: transparent;
     color: #1D1D1F;
     padding: 4px 8px;
-    min-height: 26px;
+    min-height: 24px;
     border-radius: 4px;
 }
 QComboBox QAbstractItemView::item:selected {
@@ -395,14 +420,14 @@ QProgressBar::chunk, QProgressBar#LoadingBar::chunk {
     border-radius: 4px;
 }
 
-/* QToolTip - macOS frosted dark ice glass */
+/* QToolTip - macOS native clean card style */
 QToolTip {
-    background-color: rgba(30, 35, 45, 0.94);
-    color: #F5F7FA;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #FFFFFF;
+    color: #1D1D1F;
+    border: 1px solid #D0D8E4;
     border-radius: 6px;
-    padding: 6px 12px;
-    font-size: 12.5px;
+    padding: 5px 9px;
+    font-size: 12px;
     font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
 }
 
@@ -453,6 +478,9 @@ MacBreadcrumbBar {
     min-height: 28px;
     max-height: 32px;
     padding: 0px 4px;
+}
+MacBreadcrumbBar[activePanel="true"] {
+    border: 1px solid #007AFF;
 }
 #StatusContainer {
     border-top: 1px solid #D8DFE8;
@@ -525,10 +553,63 @@ QPushButton#FKeyButton:pressed {
     border-color: #0062E3;
     color: #0062E3;
 }
+
+/* Quick Search Overlay */
+#QuickSearchOverlay {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #FAFBFD, stop:1 #EEF2F7);
+    border: 1px solid #D8DFE8;
+    border-radius: 6px;
+    padding: 3px;
+}
+#QuickSearchOverlay QToolButton {
+    border: 1px solid #D0D8E4;
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: #1D1D1F;
+    padding: 2px 6px;
+}
+#QuickSearchOverlay QToolButton:hover {
+    background: #EEF5FD;
+    border-color: #8EBCEB;
+}
+#QuickSearchOverlay QToolButton:checked {
+    background: #DCEBFC;
+    border-color: #007AFF;
+    color: #007AFF;
+}
+#QuickSearchOverlay QLineEdit {
+    padding: 2px 6px;
+    min-height: 22px;
+}
+
+/* Image Editor Scoped Panels */
+#ImageEditorRightPanel {
+    background-color: #FAFBFD;
+    border-left: 1px solid #D8DFE8;
+}
+#ImageEditorIconStrip {
+    background-color: #FFFFFF;
+    border-left: 1px solid #E2E8F0;
+}
+#ImageEditorIconStrip QPushButton {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 6px;
+}
+#ImageEditorIconStrip QPushButton:hover {
+    background: rgba(0, 122, 255, 0.08);
+    border-color: rgba(0, 122, 255, 0.20);
+}
+#ImageEditorStatusBar {
+    background-color: #FAFBFD;
+    border-top: 1px solid #D8DFE8;
+    font-size: 11px;
+}
 """
 
 
-CLASSIC_QSS = """
+_CLASSIC_TEMPLATE = """
 QTabWidget::tab-bar { alignment: left; }
 QTabWidget::pane {
     border: 1px solid #D0D0D4;
@@ -547,9 +628,27 @@ QTabBar::tab {
     border-top: 1px solid #D0D0D4;
     padding-top: 2px;
 }
+QComboBox::drop-down {
+    border: none;
+    background: transparent;
+}
+QComboBox::down-arrow {
+    image: url("__CHEVRON_DOWN_SVG__");
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+}
+QToolTip {
+    background-color: #FFFFFF;
+    color: #1D1D1F;
+    border: 1px solid #D0D0D4;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+}
 """
 
-DARK_EXTRA_QSS = """
+_DARK_EXTRA_TEMPLATE = """
 QTabWidget::tab-bar { alignment: left; }
 QTabWidget::pane {
     border: 1px solid #3A3A3C;
@@ -568,9 +667,27 @@ QTabBar::tab {
     border-top: 1px solid #3A3A3C;
     padding-top: 2px;
 }
+QComboBox::drop-down {
+    border: none;
+    background: transparent;
+}
+QComboBox::down-arrow {
+    image: url("__CHEVRON_DOWN_DARK_SVG__");
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+}
+QToolTip {
+    background-color: #2C2C2E;
+    color: #F5F5F7;
+    border: 1px solid #3A3A3C;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+}
 """
 
-LIGHT_EXTRA_QSS = """
+_LIGHT_EXTRA_TEMPLATE = """
 QTabWidget::tab-bar { alignment: left; }
 QTabWidget::pane {
     border: 1px solid #D0D0D4;
@@ -589,7 +706,37 @@ QTabBar::tab {
     border-top: 1px solid #D0D0D4;
     padding-top: 2px;
 }
+QComboBox::drop-down {
+    border: none;
+    background: transparent;
+}
+QComboBox::down-arrow {
+    image: url("__CHEVRON_DOWN_SVG__");
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+}
+QToolTip {
+    background-color: #FFFFFF;
+    color: #1D1D1F;
+    border: 1px solid #D0D0D4;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+}
 """
+
+STYLISH_QSS = (
+    _STYLISH_TEMPLATE
+    .replace("__CHEVRON_DOWN_SVG__", _CHEVRON_DOWN_SVG)
+    .replace("__CHEVRON_DOWN_HOVER_SVG__", _CHEVRON_DOWN_HOVER_SVG)
+)
+
+CLASSIC_QSS = _CLASSIC_TEMPLATE.replace("__CHEVRON_DOWN_SVG__", _CHEVRON_DOWN_SVG)
+
+DARK_EXTRA_QSS = _DARK_EXTRA_TEMPLATE.replace("__CHEVRON_DOWN_DARK_SVG__", _CHEVRON_DOWN_DARK_SVG)
+
+LIGHT_EXTRA_QSS = _LIGHT_EXTRA_TEMPLATE.replace("__CHEVRON_DOWN_SVG__", _CHEVRON_DOWN_SVG)
 
 
 class ThemeManager(QObject):

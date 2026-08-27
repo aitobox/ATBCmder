@@ -137,16 +137,29 @@ class MacFileItemDelegate(RenameDelegate):
         else:
             is_focused = bool(option.state & QStyle.StateFlag.State_HasFocus)
 
+        def _is_dark() -> bool:
+            try:
+                from ..core.theme_manager import ThemeManager
+                if ThemeManager.instance().get_theme() == "dark":
+                    return True
+            except Exception:
+                pass
+            if option.widget:
+                return option.widget.palette().color(QPalette.ColorRole.Base).lightness() < 128
+            return option.palette.color(QPalette.ColorRole.Base).lightness() < 128
+
+        dark_mode = _is_dark()
+
         if is_highlighted and is_focused:
             painter.save()
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
 
             if is_marked:
-                bg_color = QColor("#005FCE")      # Deeper accent blue for marked active
-                border_color = QColor("#004DB8")
+                bg_color = QColor("#0050B3" if dark_mode else "#005FCE")
+                border_color = QColor("#003C8A" if dark_mode else "#004DB8")
             else:
-                bg_color = QColor("#007AFF")      # Vibrant Apple macOS accent blue
-                border_color = QColor("#0062D2")
+                bg_color = QColor("#0A84FF" if dark_mode else "#007AFF")
+                border_color = QColor("#0071E3" if dark_mode else "#0062D2")
             text_color = QColor("#FFFFFF")
 
             rect = option.rect
@@ -186,13 +199,13 @@ class MacFileItemDelegate(RenameDelegate):
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
 
             if is_marked:
-                bg_color = QColor("#D0E0F2")
-                border_color = QColor("#B0C8E4")
-                text_color = QColor("#003875")
+                bg_color = QColor("#1E334D" if dark_mode else "#D0E0F2")
+                border_color = QColor("#2D4B70" if dark_mode else "#B0C8E4")
+                text_color = QColor("#99CCFF" if dark_mode else "#003875")
             else:
-                bg_color = QColor("#E4E9F0")
-                border_color = QColor("#D0D8E2")
-                text_color = QColor("#1D1D1F")
+                bg_color = QColor("#2C3440" if dark_mode else "#E4E9F0")
+                border_color = QColor("#3D4958" if dark_mode else "#D0D8E2")
+                text_color = QColor("#F5F7FA" if dark_mode else "#1D1D1F")
 
             rect = option.rect
             cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
@@ -218,9 +231,9 @@ class MacFileItemDelegate(RenameDelegate):
         elif is_marked:
             painter.save()
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
-            bg_color = QColor("#DCEAF8")
-            border_color = QColor("#99C2EC")
-            text_color = QColor("#003875")
+            bg_color = QColor("#1A2F47" if dark_mode else "#DCEAF8")
+            border_color = QColor("#2A4B73" if dark_mode else "#99C2EC")
+            text_color = QColor("#99CCFF" if dark_mode else "#003875")
 
             rect = option.rect
             cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
@@ -252,7 +265,7 @@ class MacFileItemDelegate(RenameDelegate):
 class MacComboBoxDelegate(QStyledItemDelegate):
     """
     Custom delegate for QComboBox popup items ensuring identical macOS
-    light-blue focus styling matching the file panel selection.
+    focus styling matching the file panel selection in both light and dark themes.
     """
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         from PySide6.QtWidgets import QStyle
@@ -260,21 +273,37 @@ class MacComboBoxDelegate(QStyledItemDelegate):
         opt = QStyleOptionViewItem(option)
         self.initStyleOption(opt, index)
 
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            if ThemeManager.instance().get_theme() == "dark":
+                is_dark = True
+        except Exception:
+            pass
+        if not is_dark and option.widget:
+            is_dark = option.widget.palette().color(QPalette.ColorRole.Base).lightness() < 128
+
         is_selected = bool(opt.state & (QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_MouseOver))
         if is_selected:
             painter.save()
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
             r = opt.rect.adjusted(2, 1, -2, -1)
-            painter.setBrush(QColor("#DCEBFC"))
-            painter.setPen(QColor("#B5D6FD"))
+            if is_dark:
+                painter.setBrush(QColor("#0A84FF"))
+                painter.setPen(QColor("#0071E3"))
+                text_color = QColor("#FFFFFF")
+            else:
+                painter.setBrush(QColor("#DCEBFC"))
+                painter.setPen(QColor("#B5D6FD"))
+                text_color = QColor("#1D1D1F")
             painter.drawRoundedRect(r, 4, 4)
             painter.restore()
 
             opt.state &= ~QStyle.StateFlag.State_Selected
             opt.state &= ~QStyle.StateFlag.State_MouseOver
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, QColor("#000000"))
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, QColor("#000000"))
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.HighlightedText, QColor("#000000"))
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.HighlightedText, text_color)
             opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
 
         super().paint(painter, opt, index)

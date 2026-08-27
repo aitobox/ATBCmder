@@ -59,11 +59,7 @@ class QuickSearchOverlay(QWidget):
         self.close_button = self._make_button("X", tr("Close filter panel"), 34)
         layout.addWidget(self.close_button)
 
-        self.setStyleSheet(
-            "QToolButton { padding: 2px 6px; border: 1px solid #b8b8b8; background: #f7f7f7; }"
-            "QToolButton:checked { background: #a9d3ff; border-color: #86b9e9; }"
-            "QLineEdit { padding: 2px 4px; }"
-        )
+        self.setObjectName("QuickSearchOverlay")
 
         self.edit.textChanged.connect(self._on_text_changed)
         self.edit.installEventFilter(self)

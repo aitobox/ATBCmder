@@ -26,14 +26,16 @@ class AboutDialog(QDialog):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("About ATBCmder"))
-        self.setFixedSize(380, 240)
+        self.setMinimumSize(380, 240)
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setSpacing(10)
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.title_label = QLabel(tr("ATBCmder"), self)
         font = self.title_label.font()
-        font.setPointSize(16)
+        font.setPointSize(18)
         font.setBold(True)
         self.title_label.setFont(font)
 
@@ -42,14 +44,16 @@ class AboutDialog(QDialog):
         self.author_label = QLabel(tr("Inspired by ATBCmder / Total Commander."), self)
 
         self.ok_btn = QPushButton(tr("OK"), self)
+        self.ok_btn.setMinimumWidth(80)
+        self.ok_btn.setDefault(True)
         self.ok_btn.clicked.connect(self.accept)
 
         layout.addWidget(self.title_label)
         layout.addWidget(self.ver_label)
         layout.addWidget(self.desc_label)
         layout.addWidget(self.author_label)
-        layout.addSpacing(15)
-        layout.addWidget(self.ok_btn)
+        layout.addSpacing(10)
+        layout.addWidget(self.ok_btn, alignment=Qt.AlignmentFlag.AlignCenter)
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("About ATBCmder"))
@@ -237,19 +241,17 @@ class OverwriteDialog(QDialog):
         self.resolution = "cancel"
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(12)
-        layout.setContentsMargins(15, 15, 15, 15)
+        layout.setSpacing(14)
+        layout.setContentsMargins(16, 16, 16, 16)
 
         # Message with size/date comparison.
         self.msg_label = QLabel(self._build_msg_text(), self)
         self.msg_label.setWordWrap(True)
         layout.addWidget(self.msg_label)
 
-        # Buttons layout.
-        btn_layout = QHBoxLayout()
-        btn_layout.setSpacing(6)
-
+        # Buttons layout: 2 rows
         self.btn_overwrite = QPushButton(tr("Overwrite"), self)
+        self.btn_overwrite.setDefault(True)
         self.btn_overwrite_all = QPushButton(tr("Overwrite All"), self)
         self.btn_skip = QPushButton(tr("Skip"), self)
         self.btn_skip_all = QPushButton(tr("Skip All"), self)
@@ -265,12 +267,24 @@ class OverwriteDialog(QDialog):
         self.btn_auto_rename.clicked.connect(lambda: self._resolve("auto_rename"))
         self.btn_cancel.clicked.connect(lambda: self._resolve("cancel"))
 
-        for btn in [self.btn_overwrite, self.btn_overwrite_all, self.btn_skip,
-                     self.btn_skip_all, self.btn_rename, self.btn_auto_rename,
-                     self.btn_cancel]:
-            btn_layout.addWidget(btn)
+        # Row 1: Batch / secondary options
+        batch_layout = QHBoxLayout()
+        batch_layout.setSpacing(6)
+        batch_layout.addWidget(self.btn_skip_all)
+        batch_layout.addWidget(self.btn_overwrite_all)
+        batch_layout.addWidget(self.btn_rename)
+        batch_layout.addWidget(self.btn_auto_rename)
+        batch_layout.addStretch()
+        layout.addLayout(batch_layout)
 
-        layout.addLayout(btn_layout)
+        # Row 2: Current action decisions (macOS HIG: Cancel on left, safe Skip in middle, primary Overwrite on right)
+        action_layout = QHBoxLayout()
+        action_layout.setSpacing(8)
+        action_layout.addWidget(self.btn_cancel)
+        action_layout.addStretch()
+        action_layout.addWidget(self.btn_skip)
+        action_layout.addWidget(self.btn_overwrite)
+        layout.addLayout(action_layout)
 
     def _build_msg_text(self) -> str:
         """Build the comparison message with size and date info."""

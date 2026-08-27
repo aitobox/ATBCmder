@@ -28,11 +28,19 @@ from atbcmder.core.i18n import tr
 # Color scheme
 # ---------------------------------------------------------------------------
 
-_COLORS = {
+_COLORS_LIGHT = {
     DiffType.ADDED:   QColor("#e6ffed"),   # light green bg
     DiffType.REMOVED: QColor("#ffeef0"),   # light red bg
     DiffType.CHANGED: QColor("#fff5b1"),   # light yellow bg
 }
+
+_COLORS_DARK = {
+    DiffType.ADDED:   QColor(35, 75, 45),    # dark green bg
+    DiffType.REMOVED: QColor(85, 35, 40),    # dark red bg
+    DiffType.CHANGED: QColor(80, 70, 30),    # dark amber bg
+}
+
+_COLORS = _COLORS_LIGHT
 
 _LINE_COLORS = {
     DiffType.ADDED:   QColor("#28a745"),   # green text
@@ -58,6 +66,15 @@ class DiffEditor(QPlainTextEdit):
         self.setFont(font)
         self._line_formats: dict[int, QTextCharFormat] = {}
 
+    def _is_dark_theme(self) -> bool:
+        try:
+            from ..core.theme_manager import ThemeManager
+            if ThemeManager.instance().get_theme() == "dark":
+                return True
+        except Exception:
+            pass
+        return self.palette().color(QPalette.ColorRole.Base).lightness() < 128
+
     def set_lines(self, lines: list[str], hunks: list[DiffHunk]) -> None:
         """Load lines and apply diff highlighting."""
         self.setPlainText("\n".join(lines))
@@ -66,6 +83,9 @@ class DiffEditor(QPlainTextEdit):
     def _apply_hunk_highlights(self, hunks: list[DiffHunk]) -> None:
         """Highlight lines that are part of diff hunks."""
         doc = self.document()
+        is_dark = self._is_dark_theme()
+        color_map = _COLORS_DARK if is_dark else _COLORS_LIGHT
+
         for hunk in hunks:
             if self._side == "left":
                 start = hunk.left_start - 1
@@ -74,7 +94,7 @@ class DiffEditor(QPlainTextEdit):
                 start = hunk.right_start - 1
                 end = hunk.right_end - 1
 
-            bg = _COLORS.get(hunk.diff_type)
+            bg = color_map.get(hunk.diff_type)
             if bg is None:
                 continue
 

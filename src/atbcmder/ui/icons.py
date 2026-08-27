@@ -1,0 +1,209 @@
+"""
+Vector SF Symbols-style Icon Generator for ATBCmder.
+Renders crisp, resolution-independent monochrome vector icons with full theme adaptability.
+"""
+from __future__ import annotations
+
+from PySide6.QtCore import Qt, QRectF, QPointF
+from PySide6.QtGui import QIcon, QPixmap, QPainter, QPainterPath, QColor, QPen, QBrush
+
+
+def _get_theme_icon_color(color: QColor | str | None = None) -> QColor:
+    if color is not None:
+        return QColor(color) if isinstance(color, str) else color
+    try:
+        from ..core.theme_manager import ThemeManager
+        if ThemeManager.instance().get_theme() == "dark":
+            return QColor("#E5E5EA")
+    except Exception:
+        pass
+    return QColor("#2C2C2E")
+
+
+def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None) -> QIcon:
+    """
+    Generate a crisp vector QIcon for the given symbol name.
+    """
+    pixmap = QPixmap(size, size)
+    pixmap.fill(Qt.GlobalColor.transparent)
+
+    painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+
+    icon_color = _get_theme_icon_color(color)
+    pen = QPen(icon_color)
+    pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+    pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+
+    s = float(size)
+    c = s / 2.0
+
+    if name in ("up", "arrow_up", "chevron_up"):
+        pen.setWidthF(max(2.0, s * 0.10))
+        painter.setPen(pen)
+        path = QPainterPath()
+        path.moveTo(s * 0.16, s * 0.62)
+        path.lineTo(c, s * 0.28)
+        path.lineTo(s * 0.84, s * 0.62)
+        painter.drawPath(path)
+
+    elif name == "home":
+        pen.setWidthF(max(1.8, s * 0.085))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        # Roof
+        path = QPainterPath()
+        path.moveTo(s * 0.12, s * 0.46)
+        path.lineTo(c, s * 0.16)
+        path.lineTo(s * 0.88, s * 0.46)
+        painter.drawPath(path)
+        # Body
+        body = QRectF(s * 0.22, s * 0.46, s * 0.56, s * 0.40)
+        painter.drawRoundedRect(body, 2.0, 2.0)
+        # Door
+        door = QRectF(s * 0.40, s * 0.60, s * 0.20, s * 0.26)
+        painter.drawRoundedRect(door, 1.0, 1.0)
+
+    elif name in ("root", "slash"):
+        pen.setWidthF(max(2.2, s * 0.11))
+        painter.setPen(pen)
+        painter.drawLine(QPointF(s * 0.72, s * 0.16), QPointF(s * 0.28, s * 0.84))
+
+    elif name in ("star", "hotlist", "bookmark"):
+        pen.setWidthF(max(1.8, s * 0.085))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        path = QPainterPath()
+        points = [
+            (c, s * 0.12),
+            (s * 0.61, s * 0.35),
+            (s * 0.88, s * 0.38),
+            (s * 0.67, s * 0.58),
+            (s * 0.74, s * 0.86),
+            (c, s * 0.72),
+            (s * 0.26, s * 0.86),
+            (s * 0.33, s * 0.58),
+            (s * 0.12, s * 0.38),
+            (s * 0.39, s * 0.35),
+        ]
+        path.moveTo(points[0][0], points[0][1])
+        for x, y in points[1:]:
+            path.lineTo(x, y)
+        path.closeSubpath()
+        painter.drawPath(path)
+
+    elif name in ("history", "clock"):
+        pen.setWidthF(max(1.8, s * 0.085))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        r = s * 0.38
+        painter.drawEllipse(QPointF(c, c), r, r)
+        # Clock hands (10:10)
+        painter.drawLine(QPointF(c, c), QPointF(c, s * 0.24))
+        painter.drawLine(QPointF(c, c), QPointF(s * 0.72, c))
+
+    elif name in ("equal", "sync"):
+        pen.setWidthF(max(2.2, s * 0.11))
+        painter.setPen(pen)
+        painter.drawLine(QPointF(s * 0.18, s * 0.38), QPointF(s * 0.82, s * 0.38))
+        painter.drawLine(QPointF(s * 0.18, s * 0.62), QPointF(s * 0.82, s * 0.62))
+
+    elif name in ("search", "magnifier"):
+        pen.setWidthF(max(1.8, s * 0.085))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        mr = s * 0.26
+        mc = QPointF(s * 0.42, s * 0.42)
+        painter.drawEllipse(mc, mr, mr)
+        painter.drawLine(QPointF(s * 0.58, s * 0.58), QPointF(s * 0.84, s * 0.84))
+
+    elif name == "zoom_in":
+        pen.setWidthF(max(1.6, s * 0.08))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        mr = s * 0.28
+        mc = QPointF(s * 0.40, s * 0.40)
+        painter.drawEllipse(mc, mr, mr)
+        painter.drawLine(QPointF(s * 0.58, s * 0.58), QPointF(s * 0.86, s * 0.86))
+        # Plus
+        painter.drawLine(QPointF(s * 0.28, s * 0.40), QPointF(s * 0.52, s * 0.40))
+        painter.drawLine(QPointF(s * 0.40, s * 0.28), QPointF(s * 0.40, s * 0.52))
+
+    elif name == "zoom_out":
+        pen.setWidthF(max(1.6, s * 0.08))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        mr = s * 0.28
+        mc = QPointF(s * 0.40, s * 0.40)
+        painter.drawEllipse(mc, mr, mr)
+        painter.drawLine(QPointF(s * 0.58, s * 0.58), QPointF(s * 0.86, s * 0.86))
+        # Minus
+        painter.drawLine(QPointF(s * 0.28, s * 0.40), QPointF(s * 0.52, s * 0.40))
+
+    elif name in ("rotate_left", "rotate_ccw"):
+        pen.setWidthF(max(1.8, s * 0.085))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        rect_arc = QRectF(s * 0.16, s * 0.16, s * 0.68, s * 0.68)
+        painter.drawArc(rect_arc, 45 * 16, 270 * 16)
+        # Arrowhead
+        path = QPainterPath()
+        path.moveTo(s * 0.10, s * 0.42)
+        path.lineTo(s * 0.24, s * 0.18)
+        path.lineTo(s * 0.38, s * 0.42)
+        painter.drawPath(path)
+
+    elif name in ("rotate_right", "rotate_cw"):
+        pen.setWidthF(max(1.8, s * 0.085))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        rect_arc = QRectF(s * 0.16, s * 0.16, s * 0.68, s * 0.68)
+        painter.drawArc(rect_arc, 65 * 16, -270 * 16)
+        # Arrowhead
+        path = QPainterPath()
+        path.moveTo(s * 0.90, s * 0.42)
+        path.lineTo(s * 0.76, s * 0.18)
+        path.lineTo(s * 0.62, s * 0.42)
+        painter.drawPath(path)
+
+    elif name in ("plus", "add"):
+        pen.setWidthF(max(2.0, s * 0.10))
+        painter.setPen(pen)
+        painter.drawLine(QPointF(c, s * 0.18), QPointF(c, s * 0.82))
+        painter.drawLine(QPointF(s * 0.18, c), QPointF(s * 0.82, c))
+
+    elif name in ("folder", "dir"):
+        pen.setWidthF(max(1.6, s * 0.08))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        path = QPainterPath()
+        path.moveTo(s * 0.14, s * 0.78)
+        path.lineTo(s * 0.14, s * 0.28)
+        path.lineTo(s * 0.40, s * 0.28)
+        path.lineTo(s * 0.50, s * 0.38)
+        path.lineTo(s * 0.86, s * 0.38)
+        path.lineTo(s * 0.86, s * 0.78)
+        path.closeSubpath()
+        painter.drawPath(path)
+
+    elif name == "empty_box":
+        pen.setWidthF(max(1.6, s * 0.075))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        path = QPainterPath()
+        path.moveTo(s * 0.16, s * 0.34)
+        path.lineTo(s * 0.84, s * 0.34)
+        path.lineTo(s * 0.74, s * 0.82)
+        path.lineTo(s * 0.26, s * 0.82)
+        path.closeSubpath()
+        painter.drawPath(path)
+        painter.drawLine(QPointF(s * 0.10, s * 0.34), QPointF(s * 0.90, s * 0.34))
+
+    else:
+        # Fallback default square
+        pen.setWidthF(1.5)
+        painter.setPen(pen)
+        painter.drawRect(QRectF(s * 0.20, s * 0.20, s * 0.60, s * 0.60))
+
+    painter.end()
+    return QIcon(pixmap)

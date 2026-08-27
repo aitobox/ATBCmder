@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import Qt, Signal, QModelIndex, QSize, QMimeData, QUrl
 from PySide6.QtGui import (
-    QKeyEvent, QMouseEvent, QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
+    QKeyEvent, QMouseEvent, QWheelEvent, QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
 )
 from PySide6.QtWidgets import QListView, QAbstractItemView, QApplication
 
@@ -31,9 +31,9 @@ class ThumbnailView(QListView):
     files_dropped = Signal(list, str, bool)
     active_item_changed = Signal(str)
 
-    THUMB_SIZE = 96
-    GRID_W = 140
-    GRID_H = 140
+    MIN_THUMB_SIZE = 48
+    MAX_THUMB_SIZE = 256
+    DEFAULT_THUMB_SIZE = 96
 
     def focusNextPrevChild(self, next: bool) -> bool:
         """Prevent Qt from swallowing Tab for widget focus navigation."""
@@ -44,13 +44,13 @@ class ThumbnailView(QListView):
         self.setModel(model)
         # QListView reads column 0 from a table model — make this explicit
         self.setModelColumn(0)
+        self._current_thumb_size = self.DEFAULT_THUMB_SIZE
 
         # Icon-mode grid layout
         self.setViewMode(QListView.ViewMode.IconMode)
         self.setFlow(QListView.Flow.LeftToRight)
         self.setResizeMode(QListView.ResizeMode.Adjust)
-        self.setGridSize(QSize(self.GRID_W, self.GRID_H))
-        self.setIconSize(QSize(self.THUMB_SIZE, self.THUMB_SIZE))
+        self._apply_sizes(self._current_thumb_size)
         self.setWrapping(True)
         self.setWordWrap(True)
         self.setSpacing(6)
@@ -74,6 +74,30 @@ class ThumbnailView(QListView):
         # Signal wiring
         self.doubleClicked.connect(self._on_double_clicked)
         self.selectionModel().currentChanged.connect(self._on_current_changed)
+
+    def _apply_sizes(self, thumb_size: int) -> None:
+        self._current_thumb_size = max(self.MIN_THUMB_SIZE, min(self.MAX_THUMB_SIZE, thumb_size))
+        grid_w = self._current_thumb_size + 44
+        grid_h = self._current_thumb_size + 44
+        self.setGridSize(QSize(grid_w, grid_h))
+        self.setIconSize(QSize(self._current_thumb_size, self._current_thumb_size))
+
+    def set_thumbnail_size(self, size: int) -> None:
+        """Dynamically set thumbnail size and adjust grid spacing."""
+        self._apply_sizes(size)
+        self.doItemsLayout()
+
+    def wheelEvent(self, event: QWheelEvent) -> None:
+        # Support Ctrl+Wheel / Cmd+Wheel dynamic zooming
+        modifiers = event.modifiers()
+        if bool(modifiers & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier)):
+            angle = event.angleDelta().y()
+            step = 16 if angle > 0 else -16
+            new_size = self._current_thumb_size + step
+            self.set_thumbnail_size(new_size)
+            event.accept()
+            return
+        super().wheelEvent(event)
 
     # -- signal handlers (mirror FileTableView) ------------------------------
 

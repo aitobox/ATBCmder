@@ -4,6 +4,8 @@ from PySide6.QtWidgets import QFrame, QVBoxLayout, QLineEdit, QListWidget, QList
 from PySide6.QtCore import Qt, Signal, QEvent, QObject
 from atbcmder.core.i18n import tr
 from atbcmder.core.hotlist_config import HotlistConfig
+from .icons import get_symbol_icon
+from .empty_state import EmptyStateWidget
 
 class HotlistPopup(QFrame):
     navigate_requested = Signal(str)
@@ -13,15 +15,16 @@ class HotlistPopup(QFrame):
         super().__init__(parent)
         self.setWindowFlags(Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        self.setMinimumWidth(300)
+        self.setMinimumWidth(320)
         self._cfg = cfg if isinstance(cfg, HotlistConfig) else HotlistConfig()
         self._current_path = current_path
         
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(4, 4, 4, 4)
+        layout.setContentsMargins(6, 6, 6, 6)
+        layout.setSpacing(6)
         
         self.search_edit = QLineEdit()
-        self.search_edit.setPlaceholderText(tr("Search..."))
+        self.search_edit.setPlaceholderText(tr("Search bookmarks..."))
         self.search_edit.textChanged.connect(self._filter_list)
         self.search_edit.returnPressed.connect(self._on_search_return_pressed)
         layout.addWidget(self.search_edit)
@@ -30,15 +33,27 @@ class HotlistPopup(QFrame):
         self.list_widget.itemActivated.connect(self._on_item_activated)
         self.list_widget.itemClicked.connect(self._on_item_activated)
         layout.addWidget(self.list_widget)
+
+        # Empty state placeholder
+        self.empty_state = EmptyStateWidget(
+            tr("No Bookmarks Found"),
+            tr("Click 'Add Current Directory' to bookmark."),
+            icon_name="star",
+            parent=self
+        )
+        layout.addWidget(self.empty_state)
+        self.empty_state.hide()
         
         self._populate_list()
         
         btn_layout = QHBoxLayout()
-        self.btn_add = QPushButton("➕ " + tr("Add Current Directory"))
+        self.btn_add = QPushButton(tr("Add Current Directory"))
+        self.btn_add.setIcon(get_symbol_icon("plus", size=14))
         self.btn_add.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_add.clicked.connect(self._add_current)
         
-        self.btn_config = QPushButton("⚙ " + tr("Configure..."))
+        self.btn_config = QPushButton(tr("Configure..."))
+        self.btn_config.setIcon(get_symbol_icon("history", size=14))
         self.btn_config.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_config.clicked.connect(self._on_configure)
         
@@ -75,23 +90,42 @@ class HotlistPopup(QFrame):
             li.setData(Qt.ItemDataRole.UserRole + 1, name)
             self.list_widget.addItem(li)
             
-        if self.list_widget.count() > 0:
+        if self.list_widget.count() == 0:
+            self.list_widget.hide()
+            self.empty_state.show()
+        else:
+            self.list_widget.show()
+            self.empty_state.hide()
             self.list_widget.setCurrentRow(0)
             
     def _filter_list(self, text: str) -> None:
         text = text.lower()
         first_visible = None
+        visible_count = 0
         for i in range(self.list_widget.count()):
             item = self.list_widget.item(i)
             path = str(item.data(Qt.ItemDataRole.UserRole)).lower()
             name = str(item.data(Qt.ItemDataRole.UserRole + 1)).lower()
             matches = (text in path) or (text in name)
             item.setHidden(not matches)
-            if matches and first_visible is None:
-                first_visible = item
+            if matches:
+                visible_count += 1
+                if first_visible is None:
+                    first_visible = item
                 
-        if first_visible:
-            self.list_widget.setCurrentItem(first_visible)
+        if visible_count == 0 and self.list_widget.count() > 0:
+            self.empty_state.set_text(tr("No Matches"), tr("No bookmarks match your search."))
+            self.empty_state.show()
+            self.list_widget.hide()
+        elif visible_count == 0:
+            self.empty_state.set_text(tr("No Bookmarks Found"), tr("Click 'Add Current Directory' to bookmark."))
+            self.empty_state.show()
+            self.list_widget.hide()
+        else:
+            self.empty_state.hide()
+            self.list_widget.show()
+            if first_visible:
+                self.list_widget.setCurrentItem(first_visible)
             
     def _on_item_activated(self, item: QListWidgetItem) -> None:
         path = str(item.data(Qt.ItemDataRole.UserRole))

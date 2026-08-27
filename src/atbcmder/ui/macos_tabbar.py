@@ -40,13 +40,25 @@ class MacNativeTabBar(QTabBar):
             self.update()
         super().leaveEvent(event)
 
+    def _is_dark_theme(self) -> bool:
+        try:
+            from ..core.theme_manager import ThemeManager
+            if ThemeManager.instance().get_theme() == "dark":
+                return True
+        except Exception:
+            pass
+        return self.palette().color(self.backgroundRole()).lightness() < 128
+
     def paintEvent(self, event: QPaintEvent) -> None:
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
+        is_dark = self._is_dark_theme()
+        line_color = QColor("#3A3A3C" if is_dark else "#C8C8C8")
+
         # Draw bottom separator line
         rect = self.rect()
-        painter.setPen(QPen(QColor("#C8C8C8"), 1))
+        painter.setPen(QPen(line_color, 1))
         painter.drawLine(0, rect.height() - 1, rect.width(), rect.height() - 1)
 
         count = self.count()
@@ -55,12 +67,12 @@ class MacNativeTabBar(QTabBar):
         # Draw inactive tabs first, then active tab on top
         for i in range(count):
             if i != current_idx:
-                self._draw_tab(painter, i, is_active=False)
+                self._draw_tab(painter, i, is_active=False, is_dark=is_dark)
 
         if current_idx >= 0 and current_idx < count:
-            self._draw_tab(painter, current_idx, is_active=True)
+            self._draw_tab(painter, current_idx, is_active=True, is_dark=is_dark)
 
-    def _draw_tab(self, painter: QPainter, index: int, is_active: bool) -> None:
+    def _draw_tab(self, painter: QPainter, index: int, is_active: bool, is_dark: bool = False) -> None:
         rect = self.tabRect(index)
         if not rect.isValid():
             return
@@ -68,12 +80,26 @@ class MacNativeTabBar(QTabBar):
         is_hovered = (index == self._hovered_tab)
 
         # Background color
-        if is_active:
-            bg_color = QColor("#FFFFFF")
-        elif is_hovered:
-            bg_color = QColor("#E0E0E0")
+        if is_dark:
+            if is_active:
+                bg_color = QColor("#3A3A3C")
+            elif is_hovered:
+                bg_color = QColor("#2C2C2E")
+            else:
+                bg_color = QColor("#1C1C1E")
+            border_color = QColor("#48484A")
+            active_line_color = QColor("#3A3A3C")
+            text_color = QColor("#FFFFFF") if is_active else QColor("#8E8E93")
         else:
-            bg_color = QColor("#EBEBEB")
+            if is_active:
+                bg_color = QColor("#FFFFFF")
+            elif is_hovered:
+                bg_color = QColor("#E0E0E0")
+            else:
+                bg_color = QColor("#EBEBEB")
+            border_color = QColor("#C8C8C8")
+            active_line_color = QColor("#FFFFFF")
+            text_color = QColor("#1A1A1A") if is_active else QColor("#555555")
 
         # Rounded top corners path
         path = QPainterPath()
@@ -88,12 +114,12 @@ class MacNativeTabBar(QTabBar):
         path.lineTo(x + w, y + h)
 
         painter.fillPath(path, QBrush(bg_color))
-        painter.setPen(QPen(QColor("#C8C8C8"), 1))
+        painter.setPen(QPen(border_color, 1))
         painter.drawPath(path)
 
         # Active tab erases the bottom line
         if is_active:
-            painter.setPen(QPen(QColor("#FFFFFF"), 2))
+            painter.setPen(QPen(active_line_color, 2))
             painter.drawLine(x + 1, rect.height() - 1, x + w - 1, rect.height() - 1)
 
         # Draw text
@@ -101,7 +127,6 @@ class MacNativeTabBar(QTabBar):
         fm = QFontMetrics(self.font())
         elided = fm.elidedText(text, Qt.TextElideMode.ElideRight, w - 24)
 
-        text_color = QColor("#1A1A1A") if is_active else QColor("#555555")
         painter.setPen(text_color)
         text_rect = QRect(x + 8, y, w - 24, h)
         painter.drawText(text_rect, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, elided)

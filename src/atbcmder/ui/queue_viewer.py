@@ -20,14 +20,24 @@ from atbcmder.core.transfer_queue import (
     STATUS_CANCELLED, TransferTask,
 )
 from atbcmder.core.i18n import tr
+from .empty_state import EmptyStateWidget
+from PySide6.QtGui import QColor
 
 
-_STATUS_COLORS = {
-    STATUS_QUEUED: "#888888",
-    STATUS_RUNNING: "#0066CC",
-    STATUS_COMPLETED: "#008800",
-    STATUS_FAILED: "#CC0000",
-    STATUS_CANCELLED: "#888888",
+_STATUS_COLORS_LIGHT = {
+    STATUS_QUEUED: "#6E6E73",
+    STATUS_RUNNING: "#007AFF",
+    STATUS_COMPLETED: "#28A745",
+    STATUS_FAILED: "#FF3B30",
+    STATUS_CANCELLED: "#8E8E93",
+}
+
+_STATUS_COLORS_DARK = {
+    STATUS_QUEUED: "#98989D",
+    STATUS_RUNNING: "#0A84FF",
+    STATUS_COMPLETED: "#30D158",
+    STATUS_FAILED: "#FF453A",
+    STATUS_CANCELLED: "#98989D",
 }
 
 
@@ -52,17 +62,32 @@ class QueueViewerDialog(QDialog):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(10)
 
         self.tab_widget = QTabWidget(self)
         self._tab_lists: list[QListWidget] = []
+        self._empty_states: list[EmptyStateWidget] = []
 
         for i in range(3):
             tab = QWidget()
             tab_layout = QVBoxLayout(tab)
+            tab_layout.setContentsMargins(8, 8, 8, 8)
+            tab_layout.setSpacing(8)
 
             lst = QListWidget(tab)
             self._tab_lists.append(lst)
             tab_layout.addWidget(lst)
+
+            empty = EmptyStateWidget(
+                tr("No Tasks in Queue #%d") % (i + 1),
+                tr("Background file copies and operations will appear here."),
+                icon_name="empty_box",
+                parent=tab
+            )
+            self._empty_states.append(empty)
+            tab_layout.addWidget(empty)
+            empty.hide()
 
             btn_row = QHBoxLayout()
             cancel_btn = QPushButton(tr("Cancel Task"), tab)
@@ -78,24 +103,46 @@ class QueueViewerDialog(QDialog):
 
         layout.addWidget(self.tab_widget)
 
+        # macOS standard button bar
+        bottom_bar = QHBoxLayout()
+        bottom_bar.setContentsMargins(0, 4, 0, 0)
         close_btn = QPushButton(tr("Close"), self)
         close_btn.clicked.connect(self.accept)
-        layout.addWidget(close_btn)
+        bottom_bar.addStretch()
+        bottom_bar.addWidget(close_btn)
+        layout.addLayout(bottom_bar)
 
     def _refresh(self) -> None:
         """Refresh the task lists from the queue manager."""
+        is_dark = False
+        try:
+            from atbcmder.core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+        status_colors = _STATUS_COLORS_DARK if is_dark else _STATUS_COLORS_LIGHT
+
         for i, q in enumerate(self._mgr.queues):
             lst = self._tab_lists[i]
+            empty = self._empty_states[i]
             lst.clear()
             for task in q.tasks:
                 text = f"[{task.status.upper()}] {task.description}"
                 if task.status == STATUS_FAILED and task.error_msg:
                     text += f"\n  Error: {task.error_msg}"
                 item = QListWidgetItem(text)
-                color = _STATUS_COLORS.get(task.status, "#000000")
-                item.setForeground(Qt.GlobalColor.black if color == "#000000" else Qt.GlobalColor.black)
+                hex_color = status_colors.get(task.status)
+                if hex_color:
+                    item.setForeground(QColor(hex_color))
                 item.setData(Qt.ItemDataRole.UserRole, task)
                 lst.addItem(item)
+
+            if len(q.tasks) == 0:
+                lst.hide()
+                empty.show()
+            else:
+                lst.show()
+                empty.hide()
 
     def _on_cancel(self, queue_idx: int) -> None:
         """Cancel the selected task in the given queue."""

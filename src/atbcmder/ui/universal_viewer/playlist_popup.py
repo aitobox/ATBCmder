@@ -24,61 +24,7 @@ class PlaylistPopup(QDialog):
         self.video_files = video_files
         self.current_path = os.path.abspath(current_path)
 
-        self.resize(380, 420)
-        self.setStyleSheet("""
-            QDialog {
-                background-color: #FFFFFF;
-                border: 1px solid #CBD5E1;
-                border-radius: 10px;
-            }
-            QLabel {
-                color: #475569;
-                font-size: 12px;
-            }
-            QLineEdit {
-                background-color: #F8FAFC;
-                color: #0F172A;
-                border: 1px solid #CBD5E1;
-                border-radius: 6px;
-                padding: 6px 10px;
-                font-size: 13px;
-            }
-            QLineEdit:focus {
-                border: 1px solid #3B82F6;
-                background-color: #FFFFFF;
-            }
-            QListWidget {
-                background-color: #F8FAFC;
-                color: #0F172A;
-                border: 1px solid #E2E8F0;
-                border-radius: 6px;
-                outline: none;
-                font-size: 13px;
-            }
-            QListWidget::item {
-                padding: 8px 10px;
-                border-bottom: 1px solid #F1F5F9;
-                color: #0F172A;
-            }
-            QListWidget::item:hover {
-                background-color: #E2E8F0;
-            }
-            QListWidget::item:selected {
-                background-color: #3B82F6;
-                color: #FFFFFF;
-                font-weight: bold;
-            }
-            QPushButton {
-                background-color: #E2E8F0;
-                color: #334155;
-                border: none;
-                border-radius: 4px;
-                padding: 4px 10px;
-            }
-            QPushButton:hover {
-                background-color: #CBD5E1;
-            }
-        """)
+        self.setObjectName("PlaylistPopup")
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 12, 12, 12)

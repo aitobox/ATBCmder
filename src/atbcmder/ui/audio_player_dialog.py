@@ -78,67 +78,7 @@ class AudioPlayerDialog(QDialog):
         self.resize(800, 500)
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
         
-        # Apply modern cool blue styling matching the main app
-        self.setStyleSheet("""
-            QDialog {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #E0EAFC, stop:1 #CFDEF3);
-                color: #2c3e50;
-            }
-            QListWidget {
-                background-color: rgba(255, 255, 255, 0.4);
-                color: #2c3e50;
-                border: 1px solid rgba(128, 128, 128, 0.3);
-                border-radius: 8px;
-                padding: 8px;
-                font-size: 14px;
-            }
-            QListWidget::item {
-                padding: 5px;
-                border-bottom: 1px solid rgba(128, 128, 128, 0.1);
-            }
-            QListWidget::item:selected {
-                background-color: rgba(255, 255, 255, 0.8);
-                color: #2c3e50;
-                border-radius: 4px;
-            }
-            QListWidget::item:hover:!selected {
-                background-color: rgba(255, 255, 255, 0.3);
-                border-radius: 4px;
-            }
-            QPushButton {
-                background-color: rgba(255, 255, 255, 0.5);
-                color: #2c3e50;
-                border: 1px solid rgba(128, 128, 128, 0.2);
-                border-radius: 6px;
-                padding: 8px 16px;
-                font-weight: bold;
-                font-size: 14px;
-            }
-            QPushButton:hover {
-                background-color: rgba(255, 255, 255, 0.8);
-                border: 1px solid rgba(128, 128, 128, 0.3);
-            }
-            QPushButton:pressed {
-                background-color: rgba(255, 255, 255, 0.3);
-            }
-            QLabel {
-                color: #2c3e50;
-            }
-            QSlider::groove:horizontal {
-                border: 1px solid rgba(128, 128, 128, 0.3);
-                height: 6px;
-                background: rgba(255, 255, 255, 0.5);
-                margin: 2px 0;
-                border-radius: 3px;
-            }
-            QSlider::handle:horizontal {
-                background: #FFFFFF;
-                border: 1px solid rgba(128, 128, 128, 0.5);
-                width: 14px;
-                margin: -4px 0;
-                border-radius: 7px;
-            }
-        """)
+        self.setObjectName("AudioPlayerDialog")
         
         main_layout = QHBoxLayout(self)
         main_layout.setContentsMargins(20, 20, 20, 20)

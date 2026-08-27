@@ -89,12 +89,7 @@ def test_startup_version_check_first_run(main_win):
         
         mock_set.assert_called_with("System/LastVersion", __version__)
         mock_save.assert_called_once()
-        assert mock_timer.call_count == 1
-        assert mock_timer.call_args_list[0][0][0] == 500
-        cb = mock_timer.call_args_list[0][0][1]
-        with patch.object(main_win, '_show_release_notes') as mock_show:
-            cb()
-            mock_show.assert_called_once_with(from_version=None)
+        mock_timer.assert_not_called()
 
 def test_startup_version_check_upgrade(main_win):
     from atbcmder import __version__
@@ -112,12 +107,7 @@ def test_startup_version_check_upgrade(main_win):
         
         mock_set.assert_called_with("System/LastVersion", __version__)
         mock_save.assert_called_once()
-        assert mock_timer.call_count == 1
-        assert mock_timer.call_args_list[0][0][0] == 500
-        cb = mock_timer.call_args_list[0][0][1]
-        with patch.object(main_win, '_show_release_notes') as mock_show:
-            cb()
-            mock_show.assert_called_once_with(from_version="0.0.1")
+        mock_timer.assert_not_called()
 
 def test_startup_version_check_noop(main_win):
     from atbcmder import __version__

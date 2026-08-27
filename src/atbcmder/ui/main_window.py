@@ -633,18 +633,11 @@ class MainWindow(QMainWindow):
             self.restore_or_activate_window()
 
     def _check_for_updates_on_startup(self) -> None:
-        """Check if release notes should be shown on fresh install or upgrade."""
+        """Update last recorded version on startup without auto-showing dialogs."""
         last_version = self._cfg.get("System/LastVersion", default="")
-        if not last_version:
-            # Fresh install
+        if last_version != __version__:
             self._cfg.set("System/LastVersion", __version__)
             self._cfg.save()
-            QTimer.singleShot(500, lambda: self._show_release_notes(from_version=None))
-        elif last_version != __version__:
-            # Upgrade detected
-            self._cfg.set("System/LastVersion", __version__)
-            self._cfg.save()
-            QTimer.singleShot(500, lambda: self._show_release_notes(from_version=last_version))
 
     def _show_release_notes(self, from_version: str | None = None) -> None:
         try:

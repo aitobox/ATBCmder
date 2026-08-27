@@ -241,6 +241,12 @@ EOF
 EOF
 
     # ==========================================
+    # 3.5. Post-build: 二进制补丁扫描 itms-services
+    # ==========================================
+    echo "🔍 [2.5/5] Post-build binary scan: patching itms-services in .app bundle..."
+    python3 "$PROJECT_ROOT/scripts/patch_itms_services.py" "$APP_BUNDLE"
+
+    # ==========================================
     # 4. Deep Code Signing
     # ==========================================
     echo "🔐 [3/5] Deep signing application with Developer ID..."

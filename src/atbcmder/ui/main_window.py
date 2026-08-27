@@ -1873,11 +1873,15 @@ class MainWindow(QMainWindow):
         help_menu.addAction(act_whats_new)
         add_act("cm_ReleaseNotes", act_whats_new)
 
-        act_upgrade = QAction(tr("Check for &Updates"), self)
-        act_upgrade.triggered.connect(self.cmd_CheckForUpdates)
-        help_menu.addAction(act_upgrade)
-        add_act("cm_CheckForUpdates", act_upgrade)
-        add_act("cm_CheckForUpdate", act_upgrade)
+        try:
+            from atbcmder.ui.upgrade_dialog import CheckUpdateDialog  # noqa: F401
+            act_upgrade = QAction(tr("Check for &Updates"), self)
+            act_upgrade.triggered.connect(self.cmd_CheckForUpdates)
+            help_menu.addAction(act_upgrade)
+            add_act("cm_CheckForUpdates", act_upgrade)
+            add_act("cm_CheckForUpdate", act_upgrade)
+        except ImportError:
+            pass  # App Store build: upgrade module excluded by Nuitka
 
         act_keyboard = QAction(tr("&Keyboard"), self)
         act_keyboard.triggered.connect(self.cmd_Keyboard)
@@ -4645,9 +4649,12 @@ class MainWindow(QMainWindow):
 
     def cmd_CheckForUpdates(self) -> None:
         """Show the online update checker dialog."""
-        from atbcmder.ui.upgrade_dialog import CheckUpdateDialog
-        dlg = CheckUpdateDialog(self)
-        dlg.exec()
+        try:
+            from atbcmder.ui.upgrade_dialog import CheckUpdateDialog
+            dlg = CheckUpdateDialog(self)
+            dlg.exec()
+        except ImportError:
+            pass  # App Store build: upgrade module excluded by Nuitka
 
     def cmd_CheckForUpdate(self) -> None:
         """Show the online update checker dialog (alias)."""

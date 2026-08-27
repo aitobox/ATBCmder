@@ -113,6 +113,8 @@ PYTHONPATH=src python -m nuitka \
     --nofollow-import-to=fitz \
     --nofollow-import-to=pymupdf \
         --nofollow-import-to=pytest \
+    --nofollow-import-to=atbcmder.core.upgrade_manager \
+    --nofollow-import-to=atbcmder.ui.upgrade_dialog \
     --output-dir="$OUTPUT_DIR" \
     --assume-yes-for-downloads \
     "$ENTRY_POINT"
@@ -212,6 +214,12 @@ cat <<EOF > "$ENTITLEMENTS_FILE"
 </dict>
 </plist>
 EOF
+
+# ==========================================
+# 3.5. Post-build: 二进制补丁扫描 itms-services
+# ==========================================
+echo "🔍 [2.5/5] Post-build binary scan: patching itms-services in .app bundle..."
+python3 "$PROJECT_ROOT/scripts/patch_itms_services.py" "$APP_BUNDLE"
 
 # ==========================================
 # 4. 清理与深度代码签名

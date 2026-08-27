@@ -1,7 +1,13 @@
-CurrentVersion: 1.5.6
+CurrentVersion: 1.6.0
 
 Release Note:
 ===========
+
+## 1.6.0 (2026-08-27)
+
+- 雙分發管道流水線：支援面向獨立官網分發 (DMG) 與 Mac App Store 商店版的雙軌自動化建置體系
+- 商店版合規與選單調整：在 App Store 版本中自動隱藏外部更新檢查項目，確保嚴格符合 Apple 審核規範；獨立分發版繼續保留手動更新檢查
+- 二進位合規補丁：內建 `itms-services` 專用二進位掃描與安全修復工具，徹底解決 Qt/PySide6 建置產物通過 App Store Connect 自動化驗證時的私有協定攔截問題
 
 ## 1.5.6 (2026-08-22)
 

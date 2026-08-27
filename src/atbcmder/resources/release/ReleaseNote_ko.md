@@ -1,7 +1,13 @@
-CurrentVersion: 1.5.6
+CurrentVersion: 1.6.0
 
 Release Note:
 ===========
+
+## 1.6.0 (2026-08-27)
+
+- 듀얼 배포 파이프라인: 공식 웹사이트 독립 배포(DMG) 및 Mac App Store(MAS) 스토어 배포를 위한 이원화된 자동 빌드 파이프라인 구축
+- App Store 가이드라인 준수: MAS 빌드에서는 외부 업데이트 확인 메뉴를 자동으로 숨겨 Apple 심사 규정을 준수하고, 독립 DMG 빌드에서는 수동 업데이트 확인을 유지
+- `itms-services` 바이너리 패치 도구: 빌드된 PySide6/Qt 바이너리 내의 비공개 프로토콜 문자열을 안전하게 스캔 및 치환하여 App Store Connect 자동 검증 통과를 완벽 지원
 
 ## 1.5.6 (2026-08-22)
 

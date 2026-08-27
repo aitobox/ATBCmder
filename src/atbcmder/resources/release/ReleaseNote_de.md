@@ -1,7 +1,13 @@
-CurrentVersion: 1.5.6
+CurrentVersion: 1.6.0
 
 Release Note:
 ===========
+
+## 1.6.0 (2026-08-27)
+
+- Dual-Distributions-Pipeline: Automatisierte Build-Workflows für eigenständige DMG-Verteilung und den Mac App Store (MAS) implementiert
+- App Store-Richtlinienkonformität: In MAS-Builds werden externe Update-Prüfungen automatisch ausgeblendet, um die Apple-Richtlinien einzuhalten, während sie in DMG-Builds erhalten bleiben
+- `itms-services` Binär-Patcher: Automatisches Scan- und Patch-Tool hinzugefügt, um private Protokollzeichenfolgen in PySide6/Qt-Binärdateien sicher zu ersetzen und eine reibungslose App Store Connect-Validierung zu gewährleisten
 
 ## 1.5.6 (2026-08-22)
 

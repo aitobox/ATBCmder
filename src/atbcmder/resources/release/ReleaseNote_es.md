@@ -1,7 +1,13 @@
-CurrentVersion: 1.5.6
+CurrentVersion: 1.6.0
 
 Release Note:
 ===========
+
+## 1.6.0 (2026-08-27)
+
+- Canalización de doble distribución: Flujos de compilación automatizados diferenciados para la versión independiente (DMG) y la versión de Mac App Store (MAS)
+- Cumplimiento de directrices de App Store: Ocultación automática de la opción de actualización externa en compilaciones de MAS para cumplir con las normas de Apple, manteniéndola en versiones DMG
+- Parcheador binario `itms-services`: Herramienta de escaneo y parcheo binario para eliminar cadenas de protocolos privados en artefactos Qt/PySide6, garantizando la validación en App Store Connect
 
 ## 1.5.6 (2026-08-22)
 

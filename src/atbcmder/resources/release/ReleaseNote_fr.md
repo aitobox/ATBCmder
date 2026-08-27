@@ -1,7 +1,13 @@
-CurrentVersion: 1.5.6
+CurrentVersion: 1.6.0
 
 Release Note:
 ===========
+
+## 1.6.0 (2026-08-27)
+
+- Pipeline de double distribution : Mise en place de flux de build automatisés distincts pour la version autonome (DMG) et la version Mac App Store (MAS)
+- Conformité aux règles de l'App Store : Masquage automatique des menus de mise à jour externes dans la version MAS pour respecter les directives d'Apple, tout en les conservant dans la version DMG
+- Correcteur binaire `itms-services` : Outil d'analyse et de correction binaire automatique pour éliminer les chaînes de protocoles privés dans les bibliothèques Qt/PySide6 et valider l'envoi sur App Store Connect
 
 ## 1.5.6 (2026-08-22)
 

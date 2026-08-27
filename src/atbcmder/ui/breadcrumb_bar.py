@@ -80,17 +80,17 @@ class SegmentButton(QToolButton):
             pass
 
         weight = "600" if self.is_last else "normal"
-        text_color = "#F2F2F7" if is_dark else "#1A1A1A"
-        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 0, 0, 0.08)"
-        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 0, 0, 0.16)"
+        text_color = "#F5F7FA" if is_dark else "#1D1D1F"
+        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 122, 255, 0.08)"
+        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 122, 255, 0.16)"
 
         self.setStyleSheet(f"""
             QToolButton {{
                 border: none;
                 background: transparent;
-                padding: 3px 6px;
+                padding: 3px 7px;
                 border-radius: 4px;
-                font-size: 12px;
+                font-size: 12.5px;
                 font-weight: {weight};
                 color: {text_color};
             }}
@@ -423,17 +423,17 @@ class ChevronButton(QToolButton):
         except Exception:
             pass
 
-        text_color = "rgba(255, 255, 255, 0.6)" if is_dark else "rgba(100, 100, 100, 0.7)"
+        text_color = "rgba(255, 255, 255, 0.6)" if is_dark else "rgba(100, 116, 139, 0.85)"
         hover_color = "#0A84FF" if is_dark else "#007AFF"
-        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 0, 0, 0.1)"
-        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 0, 0, 0.2)"
+        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 122, 255, 0.08)"
+        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 122, 255, 0.16)"
 
         self.setStyleSheet(f"""
             QToolButton {{
                 border: none;
                 background: transparent;
                 color: {text_color};
-                font-size: 13px;
+                font-size: 13.5px;
                 font-weight: bold;
                 padding: 0px;
                 margin: 0px 1px;

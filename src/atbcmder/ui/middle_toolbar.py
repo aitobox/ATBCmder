@@ -69,10 +69,10 @@ class MiddleToolBarWidget(QWidget):
             self.setMaximumHeight(38)
             self.setStyleSheet("""
                 MiddleToolBarWidget {
-                    border-top: 1px solid #D8E6F5;
-                    border-bottom: 1px solid #D8E6F5;
+                    border-top: 1px solid #D8DFE8;
+                    border-bottom: 1px solid #D8DFE8;
                     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                        stop:0 #FAFCFF, stop:1 #F2F7FD);
+                        stop:0 #FAFBFD, stop:1 #EEF2F7);
                 }
             """)
         else:
@@ -88,10 +88,10 @@ class MiddleToolBarWidget(QWidget):
             self.setMaximumWidth(w)
             self.setStyleSheet("""
                 MiddleToolBarWidget {
-                    border-left: 1px solid #D8E6F5;
-                    border-right: 1px solid #D8E6F5;
+                    border-left: 1px solid #D8DFE8;
+                    border-right: 1px solid #D8DFE8;
                     background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                        stop:0 #FAFCFF, stop:1 #F2F7FD);
+                        stop:0 #FAFBFD, stop:1 #EEF2F7);
                 }
             """)
 
@@ -105,7 +105,7 @@ class MiddleToolBarWidget(QWidget):
         super().paintEvent(event)
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        dot_color = QColor("#A8C5E6")
+        dot_color = QColor("#8AABCC")
         painter.setBrush(dot_color)
         painter.setPen(Qt.PenStyle.NoPen)
 
@@ -286,11 +286,12 @@ class MiddleToolBarWidget(QWidget):
                     else Qt.ToolButtonStyle.ToolButtonIconOnly)
                 if flat_buttons:
                     w.setStyleSheet(
-                        "QToolButton { border: none; background: transparent;"
+                        "QToolButton { border: 1px solid transparent; background: transparent;"
                         " border-radius: 4px; }"
-                        " QToolButton:hover { background: rgba(0,122,255,0.12); }")
+                        " QToolButton:hover { background: rgba(0,122,255,0.10);"
+                        " border-color: rgba(0,122,255,0.25); }")
                 else:
                     w.setStyleSheet(
-                        "QToolButton { border: 1px solid #D2E3F4; border-radius: 4px;"
+                        "QToolButton { border: 1px solid #D0D8E4; border-radius: 4px;"
                         " background: #FFFFFF; }"
-                        " QToolButton:hover { background: #EBF3FC; }")
+                        " QToolButton:hover { background: #EEF5FD; border-color: #8EBCEB; }")

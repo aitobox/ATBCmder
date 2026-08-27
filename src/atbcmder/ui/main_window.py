@@ -480,7 +480,7 @@ class MainWindow(QMainWindow):
 
         # Bottom function keys layout
         self.fkeys_layout = QHBoxLayout()
-        self.fkeys_layout.setSpacing(2)
+        self.fkeys_layout.setSpacing(4)
         self._init_fkeys()
 
         # Main layout construction
@@ -639,18 +639,12 @@ class MainWindow(QMainWindow):
             # Fresh install
             self._cfg.set("System/LastVersion", __version__)
             self._cfg.save()
-            timer = QTimer(self)
-            timer.setSingleShot(True)
-            timer.timeout.connect(lambda: self._show_release_notes(from_version=None))
-            timer.start(500)
+            QTimer.singleShot(500, lambda: self._show_release_notes(from_version=None))
         elif last_version != __version__:
             # Upgrade detected
             self._cfg.set("System/LastVersion", __version__)
             self._cfg.save()
-            timer = QTimer(self)
-            timer.setSingleShot(True)
-            timer.timeout.connect(lambda: self._show_release_notes(from_version=last_version))
-            timer.start(500)
+            QTimer.singleShot(500, lambda: self._show_release_notes(from_version=last_version))
 
     def _show_release_notes(self, from_version: str | None = None) -> None:
         try:

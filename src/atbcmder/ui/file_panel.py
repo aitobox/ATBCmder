@@ -71,7 +71,7 @@ class FileTableView(QTableView):
         self.setCornerButtonEnabled(False)
         self.setAlternatingRowColors(False)
         self.verticalHeader().setVisible(False)
-        self.verticalHeader().setDefaultSectionSize(22)
+        self.verticalHeader().setDefaultSectionSize(24)
 
         # Adjust headers
         header = self.horizontalHeader()
@@ -1008,7 +1008,8 @@ class ATBTabBar(QTabBar):
             btn = self.tabButton(i, QTabBar.ButtonPosition.RightSide)
             if btn:
                 r = self.tabRect(i)
-                btn.move(r.right() - btn.width() - 8, btn.y())
+                btn_y = r.y() + max(0, (r.height() - btn.height()) // 2)
+                btn.move(r.right() - btn.width() - 6, btn_y)
 
 
 class DriveComboBox(QComboBox):
@@ -1147,6 +1148,7 @@ class FilePanel(QWidget):
         # Shortcut action buttons
         self.btn_up = QToolButton(self)
         self.btn_up.setText("▲")
+        self.btn_up.setFixedSize(24, 24)
         self.btn_up.setToolTip(tr(TooltipsFilePanel.BTN_UP))
         self.btn_up.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_up.clicked.connect(self._on_btn_up_clicked)
@@ -1154,6 +1156,7 @@ class FilePanel(QWidget):
         
         self.btn_home = QToolButton(self)
         self.btn_home.setText("🏠")
+        self.btn_home.setFixedSize(24, 24)
         self.btn_home.setToolTip(tr(TooltipsFilePanel.BTN_HOME))
         self.btn_home.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_home.clicked.connect(self._on_btn_home_clicked)
@@ -1161,6 +1164,7 @@ class FilePanel(QWidget):
         
         self.btn_root = QToolButton(self)
         self.btn_root.setText("/")
+        self.btn_root.setFixedSize(24, 24)
         self.btn_root.setToolTip(tr(TooltipsFilePanel.BTN_ROOT))
         self.btn_root.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_root.clicked.connect(self._on_btn_root_clicked)
@@ -1168,6 +1172,7 @@ class FilePanel(QWidget):
         
         self.btn_hotlist = QToolButton(self)
         self.btn_hotlist.setText("⭐")
+        self.btn_hotlist.setFixedSize(24, 24)
         self.btn_hotlist.setToolTip(tr(TooltipsFilePanel.BTN_HOTLIST))
         self.btn_hotlist.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_hotlist.clicked.connect(self._show_bookmarks_menu)
@@ -1175,6 +1180,7 @@ class FilePanel(QWidget):
 
         self.btn_history = QToolButton(self)
         self.btn_history.setText("🕐")
+        self.btn_history.setFixedSize(24, 24)
         self.btn_history.setToolTip(tr(TooltipsFilePanel.BTN_HISTORY))
         self.btn_history.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_history.clicked.connect(self._show_history_popup)
@@ -1182,6 +1188,7 @@ class FilePanel(QWidget):
         
         self.btn_equal = QToolButton(self)
         self.btn_equal.setText("=")
+        self.btn_equal.setFixedSize(24, 24)
         self.btn_equal.setToolTip(tr(TooltipsFilePanel.BTN_EQUAL))
         self.btn_equal.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
@@ -1197,21 +1204,12 @@ class FilePanel(QWidget):
 
         # Loading indicator for background VFS / directory loading
         self.loading_bar = QProgressBar(self)
-        self.loading_bar.setFixedHeight(12)
+        self.loading_bar.setObjectName("LoadingBar")
+        self.loading_bar.setFixedHeight(10)
         self.loading_bar.setFixedWidth(60)
         self.loading_bar.setRange(0, 0)
         self.loading_bar.setTextVisible(False)
         self.loading_bar.setToolTip(tr("Loading directory contents..."))
-        self.loading_bar.setStyleSheet("""
-            QProgressBar {
-                border: 1px solid #AAA;
-                border-radius: 3px;
-                background-color: #EEE;
-            }
-            QProgressBar::chunk {
-                background-color: #3498DB;
-            }
-        """)
         self.loading_bar.hide()
         self.drive_layout.addWidget(self.loading_bar)
 
@@ -1237,8 +1235,8 @@ class FilePanel(QWidget):
         self._refresh_drive_list()
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(2, 2, 2, 2)
-        layout.setSpacing(2)
+        layout.setContentsMargins(3, 3, 3, 3)
+        layout.setSpacing(3)
         layout.addWidget(self.drive_container)
         layout.addWidget(self.path_edit)
         layout.addWidget(self.breadcrumb_bar)

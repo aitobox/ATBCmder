@@ -139,13 +139,14 @@ class MacFileItemDelegate(RenameDelegate):
 
         if is_highlighted and is_focused:
             painter.save()
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
 
             if is_marked:
                 bg_color = QColor("#005FCE")      # Deeper accent blue for marked active
                 border_color = QColor("#004DB8")
             else:
                 bg_color = QColor("#007AFF")      # Vibrant Apple macOS accent blue
-                border_color = QColor("#005DBB")
+                border_color = QColor("#0062D2")
             text_color = QColor("#FFFFFF")
 
             rect = option.rect
@@ -179,11 +180,47 @@ class MacFileItemDelegate(RenameDelegate):
             opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
 
             super().paint(painter, opt, index)
+        elif is_highlighted and not is_focused:
+            # macOS Finder-style inactive panel selection
+            painter.save()
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+
+            if is_marked:
+                bg_color = QColor("#D0E0F2")
+                border_color = QColor("#B0C8E4")
+                text_color = QColor("#003875")
+            else:
+                bg_color = QColor("#E4E9F0")
+                border_color = QColor("#D0D8E2")
+                text_color = QColor("#1D1D1F")
+
+            rect = option.rect
+            cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
+            painter.fillRect(cell_rect, bg_color)
+            painter.setPen(border_color)
+            painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.right(), cell_rect.top())
+            painter.drawLine(cell_rect.left(), cell_rect.bottom(), cell_rect.right(), cell_rect.bottom())
+
+            if index.column() == 0:
+                painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.left(), cell_rect.bottom())
+            total_cols = model.columnCount() if model else 1
+            if index.column() == total_cols - 1:
+                painter.drawLine(cell_rect.right(), cell_rect.top(), cell_rect.right(), cell_rect.bottom())
+
+            painter.restore()
+
+            opt.state &= ~QStyle.StateFlag.State_Selected
+            opt.state &= ~QStyle.StateFlag.State_HasFocus
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
+            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
+            super().paint(painter, opt, index)
         elif is_marked:
             painter.save()
-            bg_color = QColor("#D6E8FD")
-            border_color = QColor("#85B8F5")
-            text_color = QColor("#004085")
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+            bg_color = QColor("#DCEAF8")
+            border_color = QColor("#99C2EC")
+            text_color = QColor("#003875")
 
             rect = option.rect
             cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))

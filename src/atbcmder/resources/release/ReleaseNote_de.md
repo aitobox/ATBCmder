@@ -1,7 +1,13 @@
-CurrentVersion: 1.6.0
+CurrentVersion: 1.6.1
 
 Release Note:
 ===========
+
+## 1.6.1 (2026-08-27)
+
+- Umfassende macOS UI/UX-Überarbeitung: Basiert auf Apple HIG mit optimierten Hell-/Dunkel-Farbpaletten, Finder-Fokus-Hervorhebungen, Karten-Tooltips und flüssigen Animationen
+- Vektor-Icon-Engine & moderne Widgets: Neuer SF Symbols-Vektor-Icon-Generator integriert; Laufwerksleiste, Breadcrumbs und Dropdown-Menüs modernisiert
+- Interaktion & Layout-Optimierung: Mehrfach-Umbenennung mit 2-Spalten-Layout und Echtzeit-Kollisionserkennung; Miniaturansicht unterstützt `Cmd + Mausrad`-Zoom; neue leere Statusansichten
 
 ## 1.6.0 (2026-08-27)
 

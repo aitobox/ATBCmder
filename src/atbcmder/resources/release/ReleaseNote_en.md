@@ -1,7 +1,13 @@
-CurrentVersion: 1.6.0
+CurrentVersion: 1.6.1
 
 Release Note:
 ===========
+
+## 1.6.1 (2026-08-27)
+
+- Comprehensive macOS UI/UX Overhaul: Grounded in Apple HIG with refined Light/Dark palettes, Finder-style pane highlight contrast, native card tooltips, and smooth segmented control animations
+- Vector Icon Engine & Modern Widgets: Added an SF Symbols-inspired resolution-independent vector icon generator and modernized drive bars, breadcrumbs, and combo boxes
+- Interaction & Layout Polish: Multi-rename redesigned with a 2-column layout and real-time name collision detection; Thumbnail View supports `Cmd + Wheel` dynamic zooming; unified empty state views added
 
 ## 1.6.0 (2026-08-27)
 

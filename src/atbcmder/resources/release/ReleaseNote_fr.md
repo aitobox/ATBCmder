@@ -1,7 +1,13 @@
-CurrentVersion: 1.6.0
+CurrentVersion: 1.6.1
 
 Release Note:
 ===========
+
+## 1.6.1 (2026-08-27)
+
+- Refonte complète de l'UI/UX macOS : Conforme aux directives Apple HIG avec des palettes clair/sombre optimisées, un contraste de panneau style Finder, des infobulles natives et des animations fluides
+- Moteur d'icônes vectorielles et widgets modernes : Intégration d'un générateur d'icônes vectorielles de style SF Symbols et modernisation de la barre des lecteurs et du fil d'Ariane
+- Améliorations de l'interaction et de la mise en page : Renommage multiple en 2 colonnes avec détection des conflits en direct ; zoom dynamique `Cmd + Molette` dans la vue miniature ; vues d'état vide unifiées
 
 ## 1.6.0 (2026-08-27)
 

@@ -769,11 +769,20 @@ class MainWindow(QMainWindow):
         self.hide()
 
     def restore_or_activate_window(self) -> None:
+        if sys.platform == "darwin":
+            from ..platform.macos import activate_app
+            activate_app()
         self.showNormal()
         self.activateWindow()
         self.raise_()
+        # Use repaint() (synchronous) instead of update() (queued) so the window
+        # content is painted immediately.  On macOS the activation-policy switch
+        # (Accessory → Regular) can delay the normal paint cycle, causing a white
+        # screen; processEvents() flushes any pending Cocoa paint events.
         if self.centralWidget():
-            self.centralWidget().update()
+            self.centralWidget().repaint()
+        if sys.platform == "darwin":
+            QApplication.processEvents()
 
     def _update_tray_visibility(self, is_visible: bool | None = None) -> None:
         if is_visible is None:
@@ -1019,6 +1028,8 @@ class MainWindow(QMainWindow):
             for tab in panel.tabs:
                 if hasattr(tab, 'model') and tab.model:
                     tab.model.set_app_active(active)
+        if active and not self.isVisible() and getattr(self, "_minimize_to_tray_enabled", False):
+            self.restore_or_activate_window()
 
     def _on_focus_changed(self, old: QWidget | None, now: QWidget | None) -> None:
         if not now:

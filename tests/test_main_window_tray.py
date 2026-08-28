@@ -32,3 +32,22 @@ def test_main_window_tray_visibility_toggle(qtbot):
     win.restore_or_activate_window()
     assert win.isVisible() is True
     assert win.tray_icon.isVisible() is False
+
+
+def test_main_window_dock_restore_on_app_state_change(qtbot):
+    from PySide6.QtCore import Qt
+    app = QApplication.instance() or QApplication([])
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    Config().set("ui", "minimize_to_tray", True)
+    win._minimize_to_tray_enabled = True
+    win.show()
+
+    win._hide_to_tray()
+    assert win.isVisible() is False
+
+    # Simulate macOS Dock icon click (ApplicationActive state)
+    win._on_app_state_changed(Qt.ApplicationState.ApplicationActive)
+    assert win.isVisible() is True
+

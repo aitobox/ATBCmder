@@ -99,3 +99,72 @@ def test_standalone_hotkeys_xml(tmp_path, monkeypatch):
     new_mgr = HotkeyManager()
     assert new_mgr.command_for_key("Ctrl+Alt+K", "Main") == "cm_NewTab"
 
+
+def test_four_modifier_key_resolution():
+    """4-modifier combos (e.g. Meta+Ctrl+Alt+H / ⌃⌥⌘H) must bind and resolve correctly."""
+    HotkeyManager._reset_instance()
+    try:
+        mgr = HotkeyManager()
+        # On macOS Qt portable text: Ctrl=⌘ Command, Meta=⌃ Control, Alt=⌥ Option
+        # A 3-modifier combo (Control+Option+Command+H) = 'Meta+Ctrl+Alt+H' portable
+        combo = "Meta+Ctrl+Alt+H"
+        mgr.bind("Main", combo, "cm_Help")
+
+        # String resolution must match exactly
+        assert mgr.command_for_key(combo, "Main") == "cm_Help"
+        assert mgr.resolve_key("Main", combo) == "cm_Help"
+
+        # QKeyEvent resolution: simulate the key event
+        from PySide6.QtCore import Qt, QEvent
+        event = QKeyEvent(
+            QEvent.Type.KeyPress,
+            Qt.Key.Key_H,
+            Qt.KeyboardModifier.ControlModifier
+            | Qt.KeyboardModifier.AltModifier
+            | Qt.KeyboardModifier.MetaModifier,
+        )
+        result = mgr.resolve_key("Main", event)
+        assert result == "cm_Help", f"Expected cm_Help, got {result!r}"
+    finally:
+        HotkeyManager._reset_instance()
+
+
+def test_normalize_key_handles_cmd_in_middle():
+    """_normalize_key must replace 'Cmd+' anywhere in the string, not just at the start."""
+    assert HotkeyManager._normalize_key("Meta+Cmd+Alt+H") == "Meta+Ctrl+Alt+H"
+    assert HotkeyManager._normalize_key("Cmd+F") == "Ctrl+F"
+    assert HotkeyManager._normalize_key("Shift+Cmd+.") == "Shift+Ctrl+."
+
+
+def test_hotkey_edit_dialog_max_sequence_length(qtbot):
+    """HotkeyEditDialog must cap QKeySequenceEdit to 1 chord to prevent
+    multi-chord sequences from confusing the binding storage."""
+    from atbcmder.ui.options.page_hotkeys import HotkeyEditDialog
+
+    dlg = HotkeyEditDialog("Main", "cm_Help")
+    qtbot.addWidget(dlg)
+
+    # Both edits must enforce single-chord capture
+    assert dlg.primary_edit.maximumSequenceLength() == 1, (
+        "primary_edit must have maximumSequenceLength=1 to prevent multi-chord sequences"
+    )
+    assert dlg.secondary_edit.maximumSequenceLength() == 1, (
+        "secondary_edit must have maximumSequenceLength=1 to prevent multi-chord sequences"
+    )
+
+
+def test_qt_key_to_pynput_conversion():
+    """_qt_key_to_pynput must correctly convert Qt portable keys to pynput format."""
+    import sys
+    from atbcmder.ui.main_window import _qt_key_to_pynput
+
+    if sys.platform == "darwin":
+        # On macOS: Qt Ctrl→<cmd>, Meta→<ctrl>, Alt→<alt>
+        assert _qt_key_to_pynput("Ctrl+Alt+H") == "<cmd>+<alt>+h"
+        assert _qt_key_to_pynput("Meta+Ctrl+Alt+H") == "<ctrl>+<cmd>+<alt>+h"
+        assert _qt_key_to_pynput("Ctrl+H") == "<cmd>+h"
+        assert _qt_key_to_pynput("Ctrl+Shift+F3") == "<cmd>+<shift>+<f3>"
+
+    # Invalid inputs
+    assert _qt_key_to_pynput("") == ""
+    assert _qt_key_to_pynput("Ctrl+H, Alt+J") == ""   # multi-chord

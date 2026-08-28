@@ -1,9 +1,14 @@
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QGroupBox, QFormLayout, QCheckBox,
-    QComboBox, QSpinBox, QLabel
+    QComboBox, QSpinBox, QLabel, QHBoxLayout, QPushButton, QKeySequenceEdit
 )
+from PySide6.QtGui import QKeySequence
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import tr
+
+# Default global hotkey in Qt portable-text format.
+# On macOS: Ctrl=⌘Command, Alt=⌥Option → "Ctrl+Alt+H" = ⌘⌥H
+_DEFAULT_GLOBAL_HOTKEY = "Ctrl+Alt+H"
 
 
 class GeneralPage(QWidget):
@@ -63,12 +68,28 @@ class GeneralPage(QWidget):
         self.font_spin.setRange(8, 24)
 
         self.minimize_to_tray_cb = QCheckBox(self._ui_box)
+        self.minimize_to_tray_cb.toggled.connect(self._on_tray_toggled)
+
+        # Global hotkey for show/hide window (only meaningful when minimize-to-tray is on)
+        self.global_hotkey_edit = QKeySequenceEdit(self._ui_box)
+        self.global_hotkey_edit.setMaximumSequenceLength(1)
+        self._global_hotkey_reset_btn = QPushButton(self._ui_box)
+        # Default sizing — button expands to fit its translated text automatically.
+        self._global_hotkey_reset_btn.clicked.connect(self._on_reset_global_hotkey)
+
+        _hk_row = QHBoxLayout()
+        _hk_row.addWidget(self.global_hotkey_edit)
+        _hk_row.addWidget(self._global_hotkey_reset_btn)
+
+        self._global_hotkey_label = QLabel()
+        self._global_hotkey_row_label = QLabel()
 
         self._theme_label = QLabel()
         self._font_label = QLabel()
         ui_layout.addRow(self._theme_label, self.theme_combo)
         ui_layout.addRow(self._font_label, self.font_spin)
         ui_layout.addRow(self.minimize_to_tray_cb)
+        ui_layout.addRow(self._global_hotkey_row_label, _hk_row)
         layout.addWidget(self._ui_box)
 
         layout.addStretch()
@@ -91,7 +112,15 @@ class GeneralPage(QWidget):
         self._theme_label.setText(tr("Application Theme:"))
         self._font_label.setText(tr("Default Font Size:"))
         self.minimize_to_tray_cb.setText(tr("Minimize to system tray (Requires Restart)"))
-        
+        self._global_hotkey_row_label.setText(tr("Show/Hide Window Hotkey:"))
+        self._global_hotkey_reset_btn.setText(tr("Reset"))
+        self._global_hotkey_reset_btn.setToolTip(tr("Restore default hotkey (%s)") % _DEFAULT_GLOBAL_HOTKEY)
+        self.global_hotkey_edit.setToolTip(
+            tr("Global hotkey to show or hide the main window.\n"
+               "On macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\n"
+               "Takes effect immediately without restart.")
+        )
+
         self.theme_combo.setItemText(0, tr("Classic"))
         self.theme_combo.setItemText(1, tr("Light"))
         self.theme_combo.setItemText(2, tr("Dark"))
@@ -113,7 +142,15 @@ class GeneralPage(QWidget):
             self.theme_combo.setCurrentIndex(idx)
             self.theme_combo.blockSignals(False)
         self.font_spin.setValue(self._cfg.get("ui", "font_size", default=13))
-        self.minimize_to_tray_cb.setChecked(self._cfg.get("ui", "minimize_to_tray", default=False))
+
+        tray_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
+        self.minimize_to_tray_cb.setChecked(tray_enabled)
+
+        hotkey_str = self._cfg.get("ui", "global_hotkey", default=_DEFAULT_GLOBAL_HOTKEY)
+        self.global_hotkey_edit.setKeySequence(QKeySequence(hotkey_str))
+
+        # Show/hide the hotkey row based on tray setting (without triggering save)
+        self._update_hotkey_row_visibility(tray_enabled)
 
     def save_settings(self) -> None:
         self._cfg.set("view", "show_hidden", self.show_hidden_cb.isChecked())
@@ -127,6 +164,21 @@ class GeneralPage(QWidget):
         self._cfg.set("ui", "theme", self.theme_combo.currentData())
         self._cfg.set("ui", "font_size", self.font_spin.value())
         self._cfg.set("ui", "minimize_to_tray", self.minimize_to_tray_cb.isChecked())
+
+        hotkey_seq = self.global_hotkey_edit.keySequence().toString()
+        self._cfg.set("ui", "global_hotkey", hotkey_seq or _DEFAULT_GLOBAL_HOTKEY)
+
+    def _update_hotkey_row_visibility(self, visible: bool) -> None:
+        """Show or hide the global hotkey row based on minimize-to-tray state."""
+        self._global_hotkey_row_label.setVisible(visible)
+        self.global_hotkey_edit.setVisible(visible)
+        self._global_hotkey_reset_btn.setVisible(visible)
+
+    def _on_tray_toggled(self, checked: bool) -> None:
+        self._update_hotkey_row_visibility(checked)
+
+    def _on_reset_global_hotkey(self) -> None:
+        self.global_hotkey_edit.setKeySequence(QKeySequence(_DEFAULT_GLOBAL_HOTKEY))
 
     def _on_theme_changed(self) -> None:
         from atbcmder.core.theme_manager import ThemeManager

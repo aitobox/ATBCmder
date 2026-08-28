@@ -145,6 +145,56 @@ class VFSUploadWorker(QThread):
             self.finished_signal.emit(False, self.error_msg)
 
 
+def _qt_key_to_pynput(qt_key: str) -> str:
+    """Convert a Qt portable key sequence string to pynput GlobalHotKeys format.
+
+    Only single-chord sequences are supported (no commas).
+    On macOS, Qt portable text uses:
+        ``Ctrl``  → ⌘ Command
+        ``Meta``  → ⌃ Control
+        ``Alt``   → ⌥ Option
+        ``Shift`` → ⇧ Shift
+
+    Args:
+        qt_key: Qt portable key string, e.g. ``"Ctrl+Alt+H"``
+
+    Returns:
+        pynput-compatible string, e.g. ``"<cmd>+<alt>+h"``, or ``""`` if the
+        input is empty or contains multi-chord sequences.
+    """
+    if not qt_key or "," in qt_key:
+        return ""
+
+    import sys
+    if sys.platform == "darwin":
+        # On macOS the Ctrl/Meta names are reversed compared to physical keys
+        MODIFIER_MAP: dict[str, str] = {
+            "Ctrl":  "<cmd>",    # Qt Ctrl = ⌘ Command
+            "Meta":  "<ctrl>",   # Qt Meta = ⌃ Control
+            "Alt":   "<alt>",    # Qt Alt  = ⌥ Option
+            "Shift": "<shift>",
+        }
+    else:
+        MODIFIER_MAP = {
+            "Ctrl":  "<ctrl>",
+            "Meta":  "<alt>",
+            "Alt":   "<alt>",
+            "Shift": "<shift>",
+        }
+
+    parts = qt_key.split("+")
+    result: list[str] = []
+    for part in parts:
+        if part in MODIFIER_MAP:
+            result.append(MODIFIER_MAP[part])
+        elif len(part) == 1:
+            result.append(part.lower())
+        else:
+            # Named key like F3, Return, etc.
+            result.append(f"<{part.lower()}>")
+    return "+".join(result) if result else ""
+
+
 class GlobalHotkeyWorker(QThread):
     """Background thread to listen for a global hotkey to toggle the main window."""
     hotkey_triggered = Signal()
@@ -612,11 +662,27 @@ class MainWindow(QMainWindow):
         self._update_view_actions_state()
 
     def _update_global_hotkey_status(self) -> None:
-        """Starts or stops the global hotkey listener based on configuration."""
+        """Starts or stops the global hotkey listener based on configuration.
+
+        The hotkey is stored in Qt portable-text format (e.g. ``Ctrl+Alt+H``)
+        under ``ui/global_hotkey`` and converted to pynput format on the fly.
+        On macOS, Qt's portable text maps ``Ctrl`` → Command (⌘), ``Meta`` →
+        Control (⌃), ``Alt`` → Option (⌥).
+        """
         minimize_enabled = self._minimize_to_tray_enabled
         if minimize_enabled:
-            if not self.hotkey_worker or not self.hotkey_worker.isRunning():
-                self.hotkey_worker = GlobalHotkeyWorker('<alt>+<cmd>+h', self)
+            qt_key = self._cfg.get("ui", "global_hotkey", default="Ctrl+Alt+H")
+            pynput_key = _qt_key_to_pynput(qt_key)
+            if not pynput_key:
+                logger.warning("Invalid global hotkey '%s', falling back to default.", qt_key)
+                pynput_key = "<cmd>+<alt>+h"
+            # Restart worker if key changed or not running
+            current_key = getattr(self.hotkey_worker, "hotkey_str", None)
+            if not self.hotkey_worker or not self.hotkey_worker.isRunning() or current_key != pynput_key:
+                if self.hotkey_worker and self.hotkey_worker.isRunning():
+                    self.hotkey_worker.stop()
+                    self.hotkey_worker.wait(500)
+                self.hotkey_worker = GlobalHotkeyWorker(pynput_key, self)
                 self.hotkey_worker.hotkey_triggered.connect(self._on_global_hotkey)
                 self.hotkey_worker.start()
         else:

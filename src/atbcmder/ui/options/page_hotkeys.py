@@ -816,10 +816,16 @@ class HotkeyEditDialog(QDialog):
         form = QFormLayout()
 
         self.primary_edit = QKeySequenceEdit(self)
+        # Limit to a single key chord (modifiers + one base key pressed simultaneously).
+        # The default maximumSequenceLength=4 allows sequential multi-chord sequences
+        # (e.g., pressing Ctrl+H then Alt+J records "Ctrl+H, Alt+J"), which breaks
+        # matching against single-chord hotkey bindings stored in HotkeyManager.
+        self.primary_edit.setMaximumSequenceLength(1)
         if primary_key:
             self.primary_edit.setKeySequence(QKeySequence(primary_key))
-            
+
         self.secondary_edit = QKeySequenceEdit(self)
+        self.secondary_edit.setMaximumSequenceLength(1)
         if secondary_key:
             self.secondary_edit.setKeySequence(QKeySequence(secondary_key))
 
@@ -828,11 +834,11 @@ class HotkeyEditDialog(QDialog):
         self.command_label_value = QLabel(f"{command} - {desc}")
         # Store raw command for get_data
         self._raw_command = command
-        
+
         self._primary_label = QLabel()
         self._secondary_label = QLabel()
         self._command_label = QLabel()
-        
+
         form.addRow(self._command_label, self.command_label_value)
         form.addRow(self._primary_label, self.primary_edit)
         form.addRow(self._secondary_label, self.secondary_edit)
@@ -858,10 +864,11 @@ class HotkeyEditDialog(QDialog):
         cmd = self._raw_command
         seq_pri = self.primary_edit.keySequence().toString()
         seq_sec = self.secondary_edit.keySequence().toString()
-        
-        if seq_pri.startswith("Cmd+"):
-            seq_pri = "Ctrl+" + seq_pri[4:]
-        if seq_sec.startswith("Cmd+"):
-            seq_sec = "Ctrl+" + seq_sec[4:]
+
+        # Delegate normalization to HotkeyManager (handles 'Cmd+' -> 'Ctrl+' anywhere
+        # in the string, not just at the start, for robustness).
+        from atbcmder.core.hotkeys import HotkeyManager
+        seq_pri = HotkeyManager._normalize_key(seq_pri)
+        seq_sec = HotkeyManager._normalize_key(seq_sec)
             
         return cmd, seq_pri, seq_sec

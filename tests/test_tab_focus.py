@@ -4,9 +4,11 @@ from unittest.mock import patch
 from atbcmder.ui.main_window import MainWindow
 
 @pytest.fixture(autouse=True)
-def mock_config_paths(tmp_path):
-    def mock_get(section, option, default=None):
-        if "path" in option:
+def mock_config_paths(tmp_path, monkeypatch):
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
+    def mock_get(*keys, default=None):
+        if any("path" in k for k in keys):
             return str(tmp_path)
         return default
     with patch('atbcmder.core.config.Config.get', side_effect=mock_get):

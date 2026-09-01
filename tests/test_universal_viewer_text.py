@@ -154,13 +154,13 @@ def test_text_panel_toggles_and_zoom(tmp_path, qtbot):
     assert panel.code_viewer.line_numbers_visible is True
 
     # Font Zoom
-    base_font_size = panel.code_viewer.font().pointSize()
+    base_font_size = panel.code_viewer.font_point_size
     panel.zoom_in()
-    assert panel.code_viewer.font().pointSize() == base_font_size + 1
+    assert panel.code_viewer.font_point_size == base_font_size + 1
     panel.zoom_out()
-    assert panel.code_viewer.font().pointSize() == base_font_size
+    assert panel.code_viewer.font_point_size == base_font_size
     panel.zoom_reset()
-    assert panel.code_viewer.font().pointSize() == 12
+    assert panel.code_viewer.font_point_size == 12
 
     panel.cleanup()
 

@@ -477,16 +477,19 @@ class TestOptionsDialogIntegration:
 
     def test_log_page_layout_no_squish(self, qtbot):
         from atbcmder.ui.options.options_dialog import OptionsDialog
+        from PySide6.QtWidgets import QApplication
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
         dlg.resize(950, 560)
         dlg._switch_to_page("Log")
         dlg.show()
-        qtbot.waitExposed(dlg)
+        QApplication.processEvents()
         
         lp = dlg.log_page
-        assert lp._copy_move_check.height() >= 18
-        assert lp._delete_check.height() >= 18
+        h_copy = max(lp._copy_move_check.height(), lp._copy_move_check.sizeHint().height())
+        h_del = max(lp._delete_check.height(), lp._delete_check.sizeHint().height())
+        assert h_copy >= 18
+        assert h_del >= 18
 
 
 def test_page_auto_refresh(qtbot: Any) -> None:

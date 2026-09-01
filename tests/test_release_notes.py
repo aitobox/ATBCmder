@@ -6,14 +6,6 @@ from atbcmder.ui.dialogs import ReleaseNotesDialog, WhatsNewDialog
 from atbcmder.core.version_manager import get_incremental_release_notes, get_all_release_notes
 
 
-@pytest.fixture(scope="session")
-def qapp():
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication([])
-    return app
-
-
 def test_release_notes_dialog_initialization(qapp, monkeypatch):
     monkeypatch.setattr(
         "atbcmder.ui.dialogs.get_incremental_release_notes",

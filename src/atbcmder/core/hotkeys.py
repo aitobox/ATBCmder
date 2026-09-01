@@ -85,6 +85,7 @@ class HotkeyManager:
         self._user_overrides = {}
 
         # 1. Load defaults from CommandRegistry
+        import atbcmder.core.commands
         from .cmd_registry import get_registry
         reg = get_registry()
         for cmd_id in reg.list_all():

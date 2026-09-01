@@ -4,18 +4,14 @@ import shutil
 from unittest.mock import patch
 from atbcmder.ui.main_window import MainWindow
 
-def test_panel_commands(qtbot):
-    temp_dir = tempfile.mkdtemp()
-    
-    def mock_get(*args, **kwargs):
-        if len(args) == 2 and isinstance(args[1], str):
-            option = args[1]
-        elif len(args) >= 1:
-            option = args[0]
-        else:
-            option = ""
-        default = kwargs.get("default", None)
-        if "path" in str(option).lower():
+def test_panel_commands(qtbot, monkeypatch):
+    import os
+    temp_dir = os.path.realpath(tempfile.mkdtemp())
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
+
+    def mock_get(*keys, default=None):
+        if any("path" in k for k in keys):
             return temp_dir
         return default
 
@@ -24,7 +20,7 @@ def test_panel_commands(qtbot):
             window = MainWindow()
             qtbot.addWidget(window)
             window.show()
-            
+
             # Wait for initial directory load to finish
             for panel in [window.left_panel, window.right_panel]:
                 model = panel.current_model()
@@ -54,7 +50,7 @@ def test_panel_commands(qtbot):
         if 'window' in locals():
             for p in [window.left_panel, window.right_panel]:
                 for tab in p.tabs:
-                    if tab.model._loader:
-                        tab.model._loader.wait()
-        shutil.rmtree(temp_dir)
+                    tab.model.shutdown()
+            window.close()
+        shutil.rmtree(temp_dir, ignore_errors=True)
 

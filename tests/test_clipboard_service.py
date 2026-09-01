@@ -11,15 +11,6 @@ from atbcmder.core.clipboard_service import ClipboardService
 from atbcmder.platform.stub_finder import StubFinder
 
 
-@pytest.fixture(scope="module", autouse=True)
-def qapp():
-    """Ensure QApplication instance exists for tests."""
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication([])
-    yield app
-
-
 def test_clipboard_service_cut_state() -> None:
     """Test cut path tracking and clearing state."""
     service = ClipboardService(bridge=StubFinder())

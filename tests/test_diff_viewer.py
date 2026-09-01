@@ -19,15 +19,6 @@ from PySide6.QtWidgets import QApplication
 from atbcmder.ui.diff_viewer import DiffViewerDialog, DiffEditor
 
 
-@pytest.fixture(scope="module")
-def qapp():
-    """Ensure QApplication exists for the test module."""
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication([])
-    return app
-
-
 class TestDiffViewerDialog:
     def test_opens_with_identical_files(self, qapp, tmp_path):
         f = tmp_path / "same.txt"

@@ -7,10 +7,13 @@ from PySide6.QtCore import Qt
 from atbcmder.ui.main_window import MainWindow
 
 @pytest.fixture(autouse=True)
-def mock_config_paths(tmp_path):
+def mock_config_paths(tmp_path, monkeypatch):
+    # Prevent session restore from overriding the test's temp directory
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
     # Mock Config.get to always return the temporary test directory for paths
-    def mock_get(section, option, default=None):
-        if "path" in option:
+    def mock_get(*keys, default=None):
+        if any("path" in k for k in keys):
             return str(tmp_path)
         return default
     with patch('atbcmder.core.config.Config.get', side_effect=mock_get):
@@ -229,56 +232,77 @@ def test_history_popup_action_navigates_to_recent_path(qtbot, tmp_path, monkeypa
 
 
 def test_tab_create_and_close_keys(qtbot):
+    from PySide6.QtWidgets import QApplication
     window = MainWindow()
     qtbot.addWidget(window)
     window.show()
-    
+    window.activateWindow()
+    window.raise_()
+    QApplication.processEvents()
+
     panel = window.left_panel
     initial_tab_count = len(panel.tabs)
-    
+
     # Focus left panel table and trigger Ctrl+T
     view = panel.current_view()
     view.setFocus()
+    QApplication.processEvents()
     qtbot.keyClick(view, Qt.Key.Key_T, modifier=Qt.KeyboardModifier.ControlModifier)
-    
+    QApplication.processEvents()
+
     # Wait for the tab count to change
     qtbot.waitUntil(lambda: len(panel.tabs) == initial_tab_count + 1, timeout=5000)
-    
+
     # Trigger Ctrl+W to close active tab
+    # Update view reference in case it changed
+    view = panel.current_view()
+    view.setFocus()
+    QApplication.processEvents()
     qtbot.keyClick(view, Qt.Key.Key_W, modifier=Qt.KeyboardModifier.ControlModifier)
-    
+    QApplication.processEvents()
+
     # Wait for the tab count to go back
     qtbot.waitUntil(lambda: len(panel.tabs) == initial_tab_count, timeout=5000)
-    
+
     for p in [window.left_panel, window.right_panel]:
         for tab in p.tabs:
             if tab.model._loader:
                 tab.model._loader.wait()
 
 def test_rename_shortcuts_trigger_dialog(qtbot, tmp_path):
+    from PySide6.QtWidgets import QApplication
     src_file = tmp_path / "test.txt"
     src_file.write_text("content")
-    
+
     window = MainWindow()
     qtbot.addWidget(window)
     window.show()
-    
+    window.activateWindow()
+    window.raise_()
+    QApplication.processEvents()
+
     panel = window.left_panel
     model = panel.current_model()
-    # Force a refresh to ensure test.txt is loaded
-    model.refresh()
-    qtbot.waitUntil(lambda: len(model.entries) > 0 and (model._loader is None or not model._loader.isRunning()), timeout=5000)
-    
+    # Navigate model to the directory containing our test file
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(
+        lambda: model.current_path == str(tmp_path) and (model._loader is None or not model._loader.isRunning()),
+        timeout=5000,
+    )
+
     view = panel.current_view()
     view.setFocus()
-    
+    QApplication.processEvents()
+
     with patch.object(window, "cmd_Rename") as mock_rename:
         qtbot.keyClick(view, Qt.Key.Key_F2)
+        QApplication.processEvents()
         qtbot.waitUntil(lambda: mock_rename.call_count == 1, timeout=5000)
-        
+
         qtbot.keyClick(view, Qt.Key.Key_F6, modifier=Qt.KeyboardModifier.ShiftModifier)
+        QApplication.processEvents()
         qtbot.waitUntil(lambda: mock_rename.call_count == 2, timeout=5000)
-        
+
     for p in [window.left_panel, window.right_panel]:
         for tab in p.tabs:
             if tab.model._loader:

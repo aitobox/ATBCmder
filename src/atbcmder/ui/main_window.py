@@ -5,6 +5,7 @@ Coordinates panels, splitters, menu commands, and action buttons.
 from __future__ import annotations
 
 import getpass
+import inspect
 import logging
 import os
 import platform
@@ -1062,16 +1063,17 @@ class MainWindow(QMainWindow):
             if full_width <= self._COMMAND_PROMPT_MAX_WIDTH:
                 display_path = path
                 display_text = prefix + display_path + suffix
+                actual_width = metrics.horizontalAdvance(display_text)
             else:
                 path_width = max(
-                    1, prompt_width - metrics.horizontalAdvance(prefix + suffix)
+                    1, self._COMMAND_PROMPT_MAX_WIDTH - metrics.horizontalAdvance(prefix + suffix)
                 )
                 display_path = metrics.elidedText(
                     path, Qt.TextElideMode.ElideLeft, path_width
                 )
                 display_text = prefix + display_path + suffix
-            
-            actual_width = metrics.horizontalAdvance(display_text) + 12
+                # For elided paths, set exactly to MAX_WIDTH (elide guarantees it fits)
+                actual_width = self._COMMAND_PROMPT_MAX_WIDTH
             self.cmd_prompt.setFixedWidth(actual_width)
             self.cmd_prompt.setText(display_text)
 
@@ -5753,8 +5755,10 @@ originally written in Pascal (Lazarus/FPC).</p>
                 command = dialog.selected_command()
                 if command:
                     self._semantic_input_active = True
+                    self.cmd_edit.blockSignals(True)
                     self.cmd_edit.setText(command)
                     self.cmd_edit.setCursorPosition(len(command))
+                    self.cmd_edit.blockSignals(False)
                     self.cmd_edit.setFocus()
                     QTimer.singleShot(0, self.cmd_edit.setFocus)
             return True
@@ -5777,8 +5781,13 @@ originally written in Pascal (Lazarus/FPC).</p>
                     self._semantic_input_active = True
                     self._semantic_candidate = None
                     self._semantic_completion.set_candidates([])
+                    # Block textChanged-triggered completions while setting text so
+                    # the subsequent _execute_cmd runs the command directly instead of
+                    # going through the completion-accept loop.
+                    self.cmd_edit.blockSignals(True)
                     self.cmd_edit.setText(command)
                     self.cmd_edit.setCursorPosition(len(command))
+                    self.cmd_edit.blockSignals(False)
                     self.cmd_edit.setFocus()
                     QTimer.singleShot(0, self._execute_cmd)
             return True

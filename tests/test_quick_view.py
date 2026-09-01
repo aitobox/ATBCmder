@@ -6,13 +6,6 @@ import tempfile
 from atbcmder.ui.quick_view_panel import QuickViewContainer, QuickViewPropertiesWidget
 from atbcmder.core.fs_model import FileEntry
 
-@pytest.fixture(scope="session")
-def qapp():
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication([])
-    yield app
-
 def test_quick_view_properties_widget_load_file(qapp, tmp_path):
     test_file = tmp_path / "sample.txt"
     test_file.write_text("hello world")

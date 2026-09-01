@@ -94,7 +94,7 @@ def test_code_viewer_wheel_zoom(qtbot):
     qtbot.addWidget(widget)
     widget.show()
 
-    initial_size = widget.font().pointSize()
+    initial_size = widget.font_point_size
 
     # Wheel up with Ctrl -> zoom in
     wheel_up = QWheelEvent(
@@ -108,7 +108,7 @@ def test_code_viewer_wheel_zoom(qtbot):
         False
     )
     widget.wheelEvent(wheel_up)
-    assert widget.font().pointSize() == initial_size + 1
+    assert widget.font_point_size == initial_size + 1
 
     # Wheel down with Ctrl -> zoom out
     wheel_down = QWheelEvent(
@@ -122,7 +122,7 @@ def test_code_viewer_wheel_zoom(qtbot):
         False
     )
     widget.wheelEvent(wheel_down)
-    assert widget.font().pointSize() == initial_size
+    assert widget.font_point_size == initial_size
 
 
 def test_code_viewer_current_line_highlight(qtbot):
@@ -139,7 +139,7 @@ def test_code_viewer_key_shortcuts_zoom(qtbot):
     qtbot.addWidget(widget)
     widget.show()
 
-    initial_size = widget.font().pointSize()
+    initial_size = widget.font_point_size
 
     # Ctrl+= (zoom in)
     event_in = QKeyEvent(
@@ -149,7 +149,7 @@ def test_code_viewer_key_shortcuts_zoom(qtbot):
         "="
     )
     widget.keyPressEvent(event_in)
-    assert widget.font().pointSize() == initial_size + 1
+    assert widget.font_point_size == initial_size + 1
 
     # Ctrl+- (zoom out)
     event_out = QKeyEvent(
@@ -159,7 +159,7 @@ def test_code_viewer_key_shortcuts_zoom(qtbot):
         "-"
     )
     widget.keyPressEvent(event_out)
-    assert widget.font().pointSize() == initial_size
+    assert widget.font_point_size == initial_size
 
     # Ctrl+0 (zoom reset)
     widget.zoom_in()

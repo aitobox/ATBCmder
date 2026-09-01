@@ -5,11 +5,6 @@ import pytest
 from PySide6.QtWidgets import QApplication
 
 
-@pytest.fixture(scope="module")
-def qapp():
-    return QApplication.instance() or QApplication([])
-
-
 def test_upgrade_action_exists(qapp):
     """MainWindow must expose cmd_CheckForUpdates."""
     from atbcmder.ui.main_window import MainWindow

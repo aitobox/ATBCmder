@@ -10,6 +10,15 @@ from atbcmder.core.navigation_history import NavigationHistory
 from atbcmder.ui.main_window import MainWindow
 
 
+import pytest
+from unittest.mock import patch
+
+@pytest.fixture(autouse=True)
+def _mock_session_and_release(monkeypatch):
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
+
+
 def test_navigation_history_recent_paths_are_deduped_and_limited():
     history = NavigationHistory(max_size=20)
 
@@ -26,7 +35,7 @@ def test_navigation_history_recent_paths_are_deduped_and_limited():
 
 def test_backspace_restores_cursor_to_child_folder(qtbot, tmp_path):
     """After Backspace from child to parent, cursor should be on the child folder."""
-    d = str(tmp_path)
+    d = os.path.realpath(str(tmp_path))
     sub = os.path.join(d, 'subdir')
     os.makedirs(sub, exist_ok=True)
     Path(os.path.join(d, 'file.txt')).write_text('hello')
@@ -38,7 +47,7 @@ def test_backspace_restores_cursor_to_child_folder(qtbot, tmp_path):
     model = window.active_panel.current_model()
     model.navigate_to(d, push_history=True)
     qtbot.waitUntil(
-        lambda: model.current_path == d and
+        lambda: model.current_path == d and any(e.name == 'subdir' for e in model.entries) and
         (model._loader is None or not model._loader.isRunning()),
         timeout=10000,
     )
@@ -58,7 +67,7 @@ def test_backspace_restores_cursor_to_child_folder(qtbot, tmp_path):
     # Backspace → parent
     model.navigate_parent()
     qtbot.waitUntil(
-        lambda: model.current_path == d and
+        lambda: model.current_path == d and any(e.name == 'subdir' for e in model.entries) and
         (model._loader is None or not model._loader.isRunning()),
         timeout=10000,
     )
@@ -75,7 +84,7 @@ def test_backspace_restores_cursor_to_child_folder(qtbot, tmp_path):
 
 
 def test_arrow_keys_move_after_backspace_cursor_restore(qtbot, tmp_path):
-    d = str(tmp_path)
+    d = os.path.realpath(str(tmp_path))
     for name in ("aaa", "subdir", "zzz"):
         os.makedirs(os.path.join(d, name), exist_ok=True)
 
@@ -86,7 +95,7 @@ def test_arrow_keys_move_after_backspace_cursor_restore(qtbot, tmp_path):
     model = window.active_panel.current_model()
     model.navigate_to(d, push_history=True)
     qtbot.waitUntil(
-        lambda: model.current_path == d and
+        lambda: model.current_path == d and any(e.name == 'subdir' for e in model.entries) and
         (model._loader is None or not model._loader.isRunning()),
         timeout=10000,
     )
@@ -108,7 +117,7 @@ def test_arrow_keys_move_after_backspace_cursor_restore(qtbot, tmp_path):
     # Use navigate_parent() directly to avoid flaky keyClick focus issues
     model.navigate_parent()
     qtbot.waitUntil(
-        lambda: model.current_path == d and
+        lambda: model.current_path == d and any(e.name == 'subdir' for e in model.entries) and
         (model._loader is None or not model._loader.isRunning()),
         timeout=10000,
     )
@@ -129,7 +138,7 @@ def test_arrow_keys_move_after_backspace_cursor_restore(qtbot, tmp_path):
 
 def test_history_back_restores_cursor(qtbot, tmp_path):
     """Alt+Left history back should restore cursor to previously-focused entry."""
-    d = str(tmp_path)
+    d = os.path.realpath(str(tmp_path))
     sub = os.path.join(d, 'subdir')
     sub2 = os.path.join(d, 'subdir2')
     os.makedirs(sub, exist_ok=True)
@@ -142,7 +151,7 @@ def test_history_back_restores_cursor(qtbot, tmp_path):
     model = window.active_panel.current_model()
     model.navigate_to(d, push_history=True)
     qtbot.waitUntil(
-        lambda: model.current_path == d and
+        lambda: model.current_path == d and any(e.name == 'subdir2' for e in model.entries) and
         (model._loader is None or not model._loader.isRunning()),
         timeout=10000,
     )
@@ -164,7 +173,7 @@ def test_history_back_restores_cursor(qtbot, tmp_path):
     # History back to parent
     assert model.history_back()
     qtbot.waitUntil(
-        lambda: model.current_path == d and
+        lambda: model.current_path == d and any(e.name == 'subdir2' for e in model.entries) and
         (model._loader is None or not model._loader.isRunning()),
         timeout=10000,
     )

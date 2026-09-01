@@ -6,11 +6,14 @@ from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QDialog
 from atbcmder.ui.main_window import MainWindow
 
-def test_misc_commands(qtbot):
-    temp_dir = tempfile.mkdtemp()
+def test_misc_commands(qtbot, monkeypatch):
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
+    temp_dir = os.path.realpath(tempfile.mkdtemp())
 
-    def mock_get(section, option, default=None):
-        if option in ["left_path", "right_path"]:
+    def mock_get(*keys, default=None):
+        key = "/".join(keys)
+        if "left_path" in key or "right_path" in key:
             return temp_dir
         return default
 

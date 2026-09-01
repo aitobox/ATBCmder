@@ -6,14 +6,17 @@ from PySide6.QtCore import Qt
 from atbcmder.ui.main_window import MainWindow
 from atbcmder.core.config import Config
 
-def test_layout_commands(qtbot):
-    temp_dir = tempfile.mkdtemp()
+def test_layout_commands(qtbot, monkeypatch):
+    temp_dir = os.path.realpath(tempfile.mkdtemp())
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
     
     real_get = Config.get
-    def mock_get(self_cfg, section, option, *args, **kwargs):
-        if "path" in option:
+    def mock_get(self_cfg, *keys, default=None):
+        key = "/".join(keys)
+        if "path" in key:
             return temp_dir
-        return real_get(self_cfg, section, option, *args, **kwargs)
+        return real_get(self_cfg, *keys, default=default)
 
     try:
         with patch.object(Config, 'get', mock_get):
@@ -59,15 +62,16 @@ def test_layout_commands(qtbot):
 
 
 def test_horizontal_panels_middle_toolbar(qtbot):
-    temp_dir = tempfile.mkdtemp()
+    temp_dir = os.path.realpath(tempfile.mkdtemp())
     
     real_get = Config.get
-    def mock_get(self_cfg, section, option, *args, **kwargs):
-        if section == "middle_toolbar" and option == "use_classic_splitter":
+    def mock_get(self_cfg, *keys, default=None):
+        key = "/".join(keys)
+        if "middle_toolbar/use_classic_splitter" in key:
             return False
-        if "path" in option:
+        if "path" in key:
             return temp_dir
-        return real_get(self_cfg, section, option, *args, **kwargs)
+        return real_get(self_cfg, *keys, default=default)
 
     try:
         with patch.object(Config, 'get', mock_get):

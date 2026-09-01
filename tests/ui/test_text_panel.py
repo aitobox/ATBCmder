@@ -16,18 +16,6 @@ from atbcmder.ui.universal_viewer.text_panel import (
     _decode_bytes,
 )
 
-# ---------------------------------------------------------------------------
-# Ensure a QApplication exists for every test in this module.
-# ---------------------------------------------------------------------------
-
-@pytest.fixture(scope="module")
-def qapp():
-    """Provide (or reuse) a QApplication for the module."""
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication([])
-    return app
-
 
 # ===========================================================================
 # BaseViewerPanel

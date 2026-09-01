@@ -11,14 +11,6 @@ from atbcmder.core.fs_model import FileEntry
 from atbcmder.ui.drag_helper import DragPayloadHelper
 
 
-@pytest.fixture(scope="session")
-def qapp():
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication([])
-    return app
-
-
 def test_create_mime_data(qapp, tmp_path):
     file1 = tmp_path / "test1.txt"
     file1.write_text("hello world text content")

@@ -6,7 +6,9 @@ from pathlib import Path
 from PySide6.QtCore import Qt
 from atbcmder.ui.main_window import MainWindow
 
-def test_navigation_commands(qtbot):
+def test_navigation_commands(qtbot, monkeypatch):
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
     temp_dir = os.path.realpath(tempfile.mkdtemp())
     sub_dir = os.path.join(temp_dir, "subdir")
     os.makedirs(sub_dir)
@@ -21,8 +23,8 @@ def test_navigation_commands(qtbot):
     with open(file2, "w") as f:
         f.write("bbb")
 
-    def mock_get(section, option, default=None):
-        if "path" in option:
+    def mock_get(*keys, default=None):
+        if any("path" in k for k in keys):
             return temp_dir
         return default
 
@@ -71,7 +73,7 @@ def test_navigation_commands(qtbot):
 
             # Go back to sub_dir to test item selections and GoTo commands
             window.cmd_ChangeDir(sub_dir)
-            qtbot.waitUntil(lambda: model.current_path == sub_dir and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+            qtbot.waitUntil(lambda: model.current_path == sub_dir and len(model.entries) >= 4 and (model._loader is None or not model._loader.isRunning()), timeout=5000)
 
             # In sub_dir, we have:
             # Row 0: ".."

@@ -5,12 +5,14 @@ from unittest.mock import patch
 from PySide6.QtCore import Qt
 from atbcmder.ui.main_window import MainWindow
 
-def test_tab_commands(qtbot):
-    temp_dir = tempfile.mkdtemp()
+def test_tab_commands(qtbot, monkeypatch):
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
+    temp_dir = os.path.realpath(tempfile.mkdtemp())
     os.makedirs(os.path.join(temp_dir, "sub"), exist_ok=True)
     
-    def mock_get(section, option, default=None):
-        if "path" in option:
+    def mock_get(*keys, default=None):
+        if any("path" in k for k in keys):
             return temp_dir
         return default
 

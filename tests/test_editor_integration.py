@@ -29,7 +29,9 @@ def app(qapp):
 
 
 @pytest.fixture
-def main_win(app, tmp_path):
+def main_win(app, tmp_path, monkeypatch):
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
     with patch("atbcmder.core.config.Config.save"):
         # Setup clean test folders for left and right panels
         left_dir = tmp_path / "left"
@@ -41,6 +43,14 @@ def main_win(app, tmp_path):
         win.left_panel.current_model().navigate_to(str(left_dir))
         win.right_panel.current_model().navigate_to(str(right_dir))
         yield win
+        for p in [win.left_panel, win.right_panel]:
+            for tab in p.tabs:
+                tab.model.shutdown()
+        for ed in list(getattr(win, "_open_editors", [])):
+            try:
+                ed.close()
+            except Exception:
+                pass
         win.close()
 
 
@@ -100,7 +110,7 @@ def test_editor_signal_file_saved(tmp_path, qtbot):
     win.close()
 
 
-def test_mainwindow_editor_tracking_and_concurrent_instances(main_win, tmp_path):
+def test_mainwindow_editor_tracking_and_concurrent_instances(main_win, tmp_path, qtbot):
     """Verify MainWindow._open_editor tracks non-modal instances cleanly and prunes closed ones."""
     f1 = tmp_path / "left" / "file1.txt"
     f2 = tmp_path / "left" / "file2.py"
@@ -114,12 +124,14 @@ def test_mainwindow_editor_tracking_and_concurrent_instances(main_win, tmp_path)
 
     # Open first non-modal editor
     ed1 = main_win._open_editor(str(f1))
+    qtbot.addWidget(ed1)
     assert isinstance(ed1, EditorWindow)
     assert ed1 in main_win._open_editors
     assert ed1.isVisible()
 
     # Open second non-modal editor concurrently
     ed2 = main_win._open_editor(str(f2))
+    qtbot.addWidget(ed2)
     assert isinstance(ed2, EditorWindow)
     assert ed2 in main_win._open_editors
     assert ed1 != ed2
@@ -128,6 +140,7 @@ def test_mainwindow_editor_tracking_and_concurrent_instances(main_win, tmp_path)
     # Close first editor and open third editor; first should be pruned
     ed1.close()
     ed3 = main_win._open_editor(str(f3))
+    qtbot.addWidget(ed3)
     assert ed3 in main_win._open_editors
     assert ed1 not in main_win._open_editors
     assert len(main_win._open_editors) == 2
@@ -163,13 +176,14 @@ def test_mainwindow_cmd_edit_file_selection(main_win, tmp_path, qtbot):
     assert hasattr(main_win, "_open_editors")
     assert len(main_win._open_editors) == initial_editor_count + 1
     opened_editor = main_win._open_editors[-1]
+    qtbot.addWidget(opened_editor)
     assert "test_doc.txt" in opened_editor.windowTitle()
     assert "line 1\nline 2\n" in opened_editor.code_editor.toPlainText()
 
     opened_editor.close()
 
 
-def test_mainwindow_cmd_edit_new_file_prompt(main_win, tmp_path):
+def test_mainwindow_cmd_edit_new_file_prompt(main_win, tmp_path, qtbot):
     """Verify cmd_Edit with no selection prompts for a new filename and opens EditorWindow."""
     main_win.left_panel.current_model().refresh()
     view = main_win.left_panel.current_view()
@@ -184,11 +198,12 @@ def test_mainwindow_cmd_edit_new_file_prompt(main_win, tmp_path):
     assert hasattr(main_win, "_open_editors")
     assert len(main_win._open_editors) >= 1
     ed = main_win._open_editors[-1]
+    qtbot.addWidget(ed)
     assert "created_by_prompt.py" in ed.windowTitle()
     ed.close()
 
 
-def test_mainwindow_cmd_edit_new(main_win, tmp_path):
+def test_mainwindow_cmd_edit_new(main_win, tmp_path, qtbot):
     """Verify cmd_EditNew creates an empty file and opens EditorWindow."""
     new_file_path = tmp_path / "left" / "new_file_shift_f4.txt"
 
@@ -199,16 +214,18 @@ def test_mainwindow_cmd_edit_new(main_win, tmp_path):
     assert hasattr(main_win, "_open_editors")
     assert len(main_win._open_editors) >= 1
     ed = main_win._open_editors[-1]
+    qtbot.addWidget(ed)
     assert "new_file_shift_f4.txt" in ed.windowTitle()
     ed.close()
 
 
-def test_mainwindow_editor_save_refreshes_panel(main_win, tmp_path):
+def test_mainwindow_editor_save_refreshes_panel(main_win, tmp_path, qtbot):
     """Verify saving in EditorWindow triggers panel refresh so new size is detected."""
     f = tmp_path / "left" / "refresh_target.txt"
     f.write_text("abc", encoding="utf-8")
 
     ed = main_win._open_editor(str(f))
+    qtbot.addWidget(ed)
     ed.code_editor.setPlainText("abcdefghijklmnopqrstuvwxyz")
 
     with patch.object(main_win.left_panel.current_model(), "refresh") as mock_refresh:

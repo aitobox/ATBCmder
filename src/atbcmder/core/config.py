@@ -634,22 +634,70 @@ class Config:
             os.fsync(f.fileno())
         os.replace(temp_path, path)
 
-    def get(self, *keys: str, default: Any = None) -> Any:
-        if not keys:
-            return default
-        if len(keys) == 2 and default is None:
-            first_key, positional_default = keys
-            if first_key in self._data and not isinstance(self._data[first_key], dict):
-                return self._data[first_key]
-            if first_key not in self._data:
-                if first_key not in _DEFAULTS or not isinstance(_DEFAULTS.get(first_key), dict):
-                    return positional_default
+    _NO_DEFAULT = object()
 
+    def get(self, *keys: str, default: Any = _NO_DEFAULT) -> Any:
+        if not keys:
+            return None if default is self._NO_DEFAULT else default
+
+        # Case 1: Caller explicitly supplied default keyword argument
+        if default is not self._NO_DEFAULT:
+            # First check if the full key path is directly in self._data (e.g. "System/LastVersion")
+            if len(keys) == 1 and keys[0] in self._data:
+                return self._data[keys[0]]
+
+            # Otherwise traverse by keys
+            parts: list[str] = []
+            for k in keys:
+                if isinstance(k, str) and "/" in k:
+                    parts.extend(k.split("/"))
+                else:
+                    parts.append(k)
+
+            node = self._data
+            for p in parts:
+                if not isinstance(node, dict) or p not in node:
+                    return default
+                node = node[p]
+            return node
+
+        # Case 2: No keyword default supplied. Check positional forms.
+        if len(keys) == 1:
+            k = keys[0]
+            if k in self._data:
+                return self._data[k]
+            if isinstance(k, str) and "/" in k:
+                parts = k.split("/")
+                node = self._data
+                for p in parts:
+                    if not isinstance(node, dict) or p not in node:
+                        return None
+                    node = node[p]
+                return node
+            return None
+
+        if len(keys) == 2:
+            k1, k2 = keys
+            # Nested in self._data?
+            if k1 in self._data:
+                if isinstance(self._data[k1], dict):
+                    if k2 in self._data[k1]:
+                        return self._data[k1][k2]
+                else:
+                    # k1 was a flat key and matched, k2 was positional default
+                    return self._data[k1]
+            # Nested in _DEFAULTS?
+            if k1 in _DEFAULTS and isinstance(_DEFAULTS[k1], dict) and k2 in _DEFAULTS[k1]:
+                return _DEFAULTS[k1][k2]
+            # k1 not found, k2 is positional default
+            return k2
+
+        # len(keys) > 2
         node = self._data
-        for k in keys:
-            if not isinstance(node, dict):
-                return default
-            node = node.get(k, default)
+        for p in keys:
+            if not isinstance(node, dict) or p not in node:
+                return None
+            node = node[p]
         return node
 
     def set(self, *keys_and_value: Any) -> None:

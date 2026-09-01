@@ -228,6 +228,14 @@ class IsDirChecker(QThread):
             # On exception, assume false (or handle safely)
             self.result_ready.emit(self.path, False)
 
+    def __del__(self) -> None:
+        try:
+            if is_thread_running(self):
+                self.quit()
+                self.wait(100)
+        except (RuntimeError, TypeError, Exception):
+            pass
+
 
 class DirectoryLoader(QThread):
     """Background thread for loading directory contents.
@@ -261,6 +269,15 @@ class DirectoryLoader(QThread):
 
     def cancel(self) -> None:
         self._cancelled = True
+
+    def __del__(self) -> None:
+        try:
+            if self.isRunning():
+                self._cancelled = True
+                self.quit()
+                self.wait(100)
+        except (RuntimeError, ReferenceError, TypeError):
+            pass
 
     def run(self) -> None:
         if self._path.startswith("vfs://"):
@@ -520,7 +537,7 @@ class DirectoryLoader(QThread):
 
         if scheme and get_driver(scheme) is None:
             self.error.emit(tr("DirectoryLoader: no driver registered for scheme '%s'") % scheme, vfs_uri)
-            return None
+            return []
 
         driver = VFSSessionCache.get_or_connect(vfs_uri)
         if not driver:
@@ -529,7 +546,7 @@ class DirectoryLoader(QThread):
             else:
                 msg = f"Could not connect to network server '{vfs_uri}'. Check host, credentials, or path."
             self.error.emit(msg, vfs_uri)
-            return None
+            return []
 
         remote_path = url_obj.path if url_obj else ""
 
@@ -537,11 +554,11 @@ class DirectoryLoader(QThread):
             remote_entries = driver.listdir(remote_path)
             if not remote_entries and getattr(driver, "last_error", None):
                 self.error.emit(tr("Could not load directory: %s") % driver.last_error, vfs_uri)
-                return None
+                return []
         except Exception as exc:
             logger.error("DirectoryLoader: listdir(%r) failed: %s", remote_path, exc)
             self.error.emit(tr("Could not load directory: %s") % str(exc), vfs_uri)
-            return None
+            return []
 
         entries: list[FileEntry] = []
         for rentry in remote_entries:
@@ -882,38 +899,50 @@ class FileSystemModel(QAbstractTableModel):
             pass
 
         try:
-            self._watcher.directoryChanged.disconnect(self._on_dir_changed)
-        except (TypeError, RuntimeError):
+            self._watcher.blockSignals(True)
+            dirs = self._watcher.directories()
+            if dirs:
+                self._watcher.removePaths(dirs)
+        except (TypeError, RuntimeError, AttributeError, Exception):
             pass
 
         if is_thread_running(self._loader):
-            for sig_name in ("loaded", "batch", "progress", "error"):
-                try:
-                    getattr(self._loader, sig_name).disconnect()
-                except (TypeError, RuntimeError):
-                    pass
             try:
+                self._loader.blockSignals(True)
                 self._loader.cancel()
-                self._loader.wait()
-            except (TypeError, RuntimeError):
+                self._loader.wait(200)
+            except (TypeError, RuntimeError, Exception):
                 pass
         self._loader = None
 
         for loader in list(self._orphaned_loaders):
             if is_thread_running(loader):
                 try:
+                    loader.blockSignals(True)
                     loader.cancel()
-                    loader.wait()
-                except (TypeError, RuntimeError):
+                    loader.wait(200)
+                except (TypeError, RuntimeError, Exception):
                     pass
         self._orphaned_loaders.clear()
 
-        for checker in self._isdir_checkers:
+        for checker in list(self._isdir_checkers):
             try:
                 checker.blockSignals(True)
-            except (TypeError, RuntimeError):
+                if is_thread_running(checker):
+                    checker.quit()
+                    checker.wait(100)
+            except (TypeError, RuntimeError, Exception):
                 pass
         self._isdir_checkers.clear()
+
+    def cleanup(self) -> None:
+        self.shutdown()
+
+    def __del__(self) -> None:
+        try:
+            self.shutdown()
+        except (RuntimeError, ReferenceError, TypeError, Exception):
+            pass
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
         return len(self._entries)

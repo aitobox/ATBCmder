@@ -10,14 +10,6 @@ from fsspec.implementations.memory import MemoryFileSystem
 from atbcmder.core.vfs_table_model import DirectoryFetchWorker, VfsTableModel
 
 
-@pytest.fixture(scope="module")
-def qapp():
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication([])
-    return app
-
-
 def test_directory_fetch_worker(qapp):
     MemoryFileSystem.store.clear()
     MemoryFileSystem.clear_instance_cache()

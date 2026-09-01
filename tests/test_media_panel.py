@@ -14,14 +14,6 @@ from atbcmder.ui.universal_viewer.playlist_popup import PlaylistPopup
 from atbcmder.core.media_helpers import SubtitleTrack, SubtitleItem
 
 
-@pytest.fixture(scope="session")
-def qapp():
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication([])
-    return app
-
-
 def test_format_time_ms():
     assert format_time_ms(0) == "00:00"
     assert format_time_ms(65000) == "01:05"

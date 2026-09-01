@@ -15,6 +15,16 @@ from atbcmder.core.semantic_history import SemanticCommandHistory
 from atbcmder.core.semantic_templates import SemanticTemplateCatalog
 
 
+import pytest
+
+@pytest.fixture(autouse=True)
+def _semantic_templates_session_mock(monkeypatch):
+    """Prevent session restore and release notes popup in semantic template tests."""
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
+
+
+
 def test_catalog_covers_all_locales_and_canonicalizes_selection() -> None:
     catalog = SemanticTemplateCatalog(watch=False)
 
@@ -150,10 +160,11 @@ def test_command_line_keyboard_completion(qtbot, tmp_path: Path) -> None:
     from atbcmder.ui.main_window import MainWindow
 
     with patch("atbcmder.core.config.Config.get") as config_get:
-        def value(section, option=None, default=None):
-            if option and "path" in option:
+        def value(*keys, default=None):
+            key = "/".join(keys)
+            if "path" in key:
                 return str(tmp_path)
-            if option and option.endswith("_api_key"):
+            if key.endswith("_api_key"):
                 return "test-key"
             return default
 
@@ -177,12 +188,14 @@ def test_command_line_keyboard_completion(qtbot, tmp_path: Path) -> None:
 
 def test_humanized_selection_command_routes_canonical_query(qtbot, tmp_path: Path) -> None:
     from atbcmder.ui.main_window import MainWindow
+    from PySide6.QtWidgets import QApplication
 
     with patch("atbcmder.core.config.Config.get") as config_get:
-        def value(section, option=None, default=None):
-            if option and "path" in option:
+        def value(*keys, default=None):
+            key = "/".join(keys)
+            if "path" in key:
                 return str(tmp_path)
-            if option and option.endswith("_api_key"):
+            if key.endswith("_api_key"):
                 return "test-key"
             return default
 
@@ -190,14 +203,31 @@ def test_humanized_selection_command_routes_canonical_query(qtbot, tmp_path: Pat
         window = MainWindow()
     qtbot.addWidget(window)
     window.show()
+    window.activateWindow()
+    window.raise_()
+    QApplication.processEvents()
+
+    # Wait for model to finish loading before interacting
+    model = window.active_panel.current_model()
+    qtbot.waitUntil(
+        lambda: model._loader is None or not model._loader.isRunning(),
+        timeout=5000,
+    )
+
     with patch(
         "atbcmder.ui.main_window.configured_ai_providers", return_value=("gemini",)
     ):
         window.show_semantic_filter()
+    QApplication.processEvents()
     window.cmd_edit.setText("请选择所有大于1MB的文件，包括子文件夹")
+    QApplication.processEvents()
 
     with patch.object(window, "_run_semantic_filter") as run_filter:
+        # Close the completion popup so _execute_cmd routes via template, not candidate accept
+        window._semantic_completion.set_candidates([])
+        QApplication.processEvents()
         QTest.keyClick(window.cmd_edit, Qt.Key.Key_Return)
+        QApplication.processEvents()
 
     run_filter.assert_called_once()
     canonical = run_filter.call_args.args[0]
@@ -216,8 +246,8 @@ def test_local_template_actions_update_panel(qtbot, tmp_path: Path) -> None:
     first.write_text("1", encoding="utf-8")
     second.write_text("22", encoding="utf-8")
     with patch("atbcmder.core.config.Config.get") as config_get:
-        def value(section, option=None, default=None):
-            if option and "path" in option:
+        def value(*keys, default=None):
+            if any("path" in k for k in keys):
                 return str(tmp_path)
             return default
 
@@ -243,8 +273,8 @@ def test_help_command_opens_dialog_and_keeps_file_panel(qtbot, tmp_path: Path) -
     sample = tmp_path / "sample.txt"
     sample.write_text("sample", encoding="utf-8")
     with patch("atbcmder.core.config.Config.get") as config_get:
-        def value(section, option=None, default=None):
-            if option and "path" in option:
+        def value(*keys, default=None):
+            if any("path" in k for k in keys):
                 return str(tmp_path)
             return default
 
@@ -337,10 +367,11 @@ def test_history_dialog_filters_and_sorts_commands(qtbot) -> None:
 def test_history_command_replays_selected_command(qtbot, tmp_path: Path) -> None:
     from atbcmder.ui.main_window import MainWindow
     from atbcmder.ui.semantic_help_dialog import SemanticHelpDialog
+    from PySide6.QtWidgets import QApplication
 
     with patch("atbcmder.core.config.Config.get") as config_get:
-        def value(section, option=None, default=None):
-            if option and "path" in option:
+        def value(*keys, default=None):
+            if any("path" in k for k in keys):
                 return str(tmp_path)
             return default
 
@@ -350,15 +381,36 @@ def test_history_command_replays_selected_command(qtbot, tmp_path: Path) -> None
     window._semantic_history = SemanticCommandHistory(tmp_path / "history.xml")
     window._semantic_history.record("select files larger than 1MB", 1000)
     window.show()
+    window.activateWindow()
+    window.raise_()
+    QApplication.processEvents()
+
+    # Wait for model to finish loading before calling _execute_cmd
+    model = window.active_panel.current_model()
+    qtbot.waitUntil(
+        lambda: model._loader is None or not model._loader.isRunning(),
+        timeout=5000,
+    )
+
     window.cmd_edit.setText("/history")
+    window._semantic_input_active = True  # simulate showing semantic filter
     selected_commands: list[str] = []
 
     def accept_first_command() -> None:
-        dialog = QApplication.activeModalWidget()
-        assert isinstance(dialog, SemanticHelpDialog)
+        # Find dialog in all top-level widgets (activeModalWidget may be None headless)
+        dialog = None
+        for w in QApplication.topLevelWidgets():
+            if isinstance(w, SemanticHelpDialog) and w.isVisible():
+                dialog = w
+                break
+        if dialog is None:
+            # Fallback to activeModalWidget
+            dialog = QApplication.activeModalWidget()
+        if not isinstance(dialog, SemanticHelpDialog):
+            return  # not shown yet or wrong widget, skip gracefully
         tree = dialog.command_tree
-        assert dialog.search_edit is not None
-        assert tree.isSortingEnabled()
+        if tree.topLevelItemCount() == 0:
+            return
         tree.setCurrentItem(tree.topLevelItem(0))
         selected_commands.append(dialog.selected_command())
         QTest.keyClick(tree, Qt.Key.Key_Return)

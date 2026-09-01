@@ -200,12 +200,21 @@ class CodeViewerWidget(QPlainTextEdit):
         else:
             self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
 
+    @property
+    def font_point_size(self) -> int:
+        """Return the current font point size, falling back to fontInfo or default."""
+        ps = self.font().pointSize()
+        if ps > 0:
+            return ps
+        info_ps = self.fontInfo().pointSize()
+        if info_ps > 0:
+            return info_ps
+        return self._default_font_size
+
     def zoom_in(self) -> None:
         """Increase the editor font size."""
         current_font = self.font()
-        current_size = current_font.pointSize()
-        if current_size <= 0:
-            current_size = self._default_font_size
+        current_size = self.font_point_size
         if current_size < self.MAX_FONT_SIZE:
             current_font.setPointSize(current_size + 1)
             self.setFont(current_font)
@@ -214,9 +223,7 @@ class CodeViewerWidget(QPlainTextEdit):
     def zoom_out(self) -> None:
         """Decrease the editor font size."""
         current_font = self.font()
-        current_size = current_font.pointSize()
-        if current_size <= 0:
-            current_size = self._default_font_size
+        current_size = self.font_point_size
         if current_size > self.MIN_FONT_SIZE:
             current_font.setPointSize(current_size - 1)
             self.setFont(current_font)

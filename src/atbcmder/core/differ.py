@@ -119,7 +119,7 @@ class TextDiffer:
             hunks=hunks,
             left_path=left_path,
             right_path=right_path,
-            identical=len(hunks) == 0 and len(left_lines) == len(right_lines),
+            identical=len(hunks) == 0,
             total_left_lines=len(left_lines),
             total_right_lines=len(right_lines),
         )
@@ -141,7 +141,8 @@ class TextDiffer:
                         break
                     lines.append(line.rstrip("\r\n"))
             return lines
-        except Exception:
+        except Exception as exc:
+            logger.warning("Failed to read lines from %s: %s", path, exc)
             return []
 
     def _filter_lines(self, lines: list[str]) -> list[str]:
@@ -356,7 +357,7 @@ class DirectoryDiffer:
                         except Exception:
                             identical = False
                         status = FileStatus.SAME if identical else FileStatus.DIFFERENT
-                        entries.append(DirectoryDiffEntry(name=status if False else name if False else name,
+                        entries.append(DirectoryDiffEntry(name=name,
                                                           status=status,
                                                           left_path=left_full, right_path=right_full,
                                                           left_size=l_info["size"], right_size=r_info["size"],

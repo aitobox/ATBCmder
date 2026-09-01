@@ -26,10 +26,10 @@ class BaseTransferWorker(QThread):
 
         self._files_copied = 0
         self._files_total = 0
-        self._total_files = 0
+        self._total_files = 0  # legacy alias
         self._bytes_copied = 0
         self._bytes_total = 0
-        self._total_bytes = 0
+        self._total_bytes = 0  # legacy alias
         self._start_time = time.time()
         self._total_paused_time = 0.0
 
@@ -79,7 +79,7 @@ class BaseTransferWorker(QThread):
         """Helper for worker loop: block if paused until resumed or cancelled."""
         self._pause_mutex.lock()
         try:
-            if self._paused and not self._cancelled:
+            while self._paused and not self._cancelled:
                 pause_start = time.time()
                 self._pause_cond.wait(self._pause_mutex)
                 self._total_paused_time += (time.time() - pause_start)
@@ -108,11 +108,8 @@ class BaseTransferWorker(QThread):
             est_sec = 0.0
         else:
             bytes_sec = self._bytes_copied / elapsed
-            total_remaining = max(0, self._bytes_total - self._bytes_copied)
+            total_remaining = max(0, (self._bytes_total or self._total_bytes) - self._bytes_copied)
             est_sec = total_remaining / bytes_sec if bytes_sec > 0 else 0.0
-
-        with open("/tmp/debug_emit.log", "a") as f:
-            f.write(f"Emit: {current_file}\n")
 
         self.progress_detailed.emit(
             current_file,

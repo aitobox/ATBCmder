@@ -97,6 +97,8 @@ class WebDAVVFS(BaseNetworkVFS):
 
         self._client = Client(options)
         self._client.verify = self._verify_ssl
+        if not self._verify_ssl:
+            logger.warning("WebDAV: TLS certificate verification is disabled for %s", webdav_hostname)
 
         # Attempt check(); fallback to list() for WebDAV servers like Alist / OpenList that return 405 on OPTIONS /
         try:
@@ -214,6 +216,11 @@ class WebDAVVFS(BaseNetworkVFS):
         if not self._client:
             return False
         target = self._normalize_target_path(path)
+        # Check if directory is empty to avoid accidental recursive deletion
+        entries = self.listdir(path)
+        if entries:
+            self.last_error = "Directory not empty"
+            return False
         self._client.clean(target)
         return True
 

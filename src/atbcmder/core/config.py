@@ -5,7 +5,9 @@ Stores and retrieves settings from an XML config file compatible with atbcmder.x
 import logging
 import os
 import re
+import shutil
 import sys
+import tempfile
 import threading
 
 logger = logging.getLogger(__name__)
@@ -298,7 +300,7 @@ _DEFAULTS: dict[str, Any] = {
     },
     "log": {
         "enabled": True,
-        "filename": "%ATMCMDER_CONFIG_PATH%/atbcmder.log",
+        "filename": "%ATBCMDER_CONFIG_PATH%/atbcmder.log",
         "include_date": False,
         "file_count": 0,
         "rotation_enabled": True,
@@ -478,7 +480,7 @@ class Config:
     """Application configuration singleton."""
 
     _instance: "Config | None" = None
-    _lock = threading.Lock()
+    _lock = threading.RLock()
 
     def __new__(cls) -> "Config":
         if cls._instance is None:
@@ -491,52 +493,53 @@ class Config:
 
     def _load(self) -> None:
         """Load config from disk, merging with defaults."""
-        self._data = _deep_copy(_DEFAULTS)
-        needs_save = False
-        if _CONFIG_FILE.exists():
-            try:
-                tree = ET.parse(_CONFIG_FILE)
-                root = tree.getroot()
-                loaded_version = root.attrib.get("app_version", "0.0.0")
-                current_version = get_current_version()
-                
-                saved = xml_to_dict(root)
-                if isinstance(saved, dict):
-                    # Run migrations if older version
-                    if _parse_version(loaded_version) < _parse_version(current_version):
-                        saved = run_migrations(saved, loaded_version, current_version)
-                        needs_save = True
-
-                    coerced = coerce_types(saved, _DEFAULTS)
-                    _deep_merge(self._data, coerced)
-            except Exception as exc:
-                logger.error("Failed to parse config XML %s: %s", _CONFIG_FILE, exc)
+        with self._lock:
+            self._data = _deep_copy(_DEFAULTS)
+            needs_save = False
+            if _CONFIG_FILE.exists():
                 try:
-                    import shutil, time
-                    backup_path = _CONFIG_FILE.with_suffix(f".xml.bak.{int(time.time())}")
-                    shutil.copy2(_CONFIG_FILE, backup_path)
-                    logger.warning("Corrupt config backed up to %s", backup_path)
-                except Exception as backup_exc:
-                    logger.error("Failed to backup corrupt config: %s", backup_exc)
+                    tree = ET.parse(_CONFIG_FILE)
+                    root = tree.getroot()
+                    loaded_version = root.attrib.get("app_version", "0.0.0")
+                    current_version = get_current_version()
+                    
+                    saved = xml_to_dict(root)
+                    if isinstance(saved, dict):
+                        # Run migrations if older version
+                        if _parse_version(loaded_version) < _parse_version(current_version):
+                            saved = run_migrations(saved, loaded_version, current_version)
+                            needs_save = True
 
-            # Migration: purge legacy hotkeys block from atbcmder.xml
-            if "hotkeys" in self._data:
-                del self._data["hotkeys"]
-                needs_save = True
+                        coerced = coerce_types(saved, _DEFAULTS)
+                        _deep_merge(self._data, coerced)
+                except Exception as exc:
+                    logger.error("Failed to parse config XML %s: %s", _CONFIG_FILE, exc)
+                    try:
+                        import shutil, time
+                        backup_path = _CONFIG_FILE.with_suffix(f".xml.bak.{int(time.time())}")
+                        shutil.copy2(_CONFIG_FILE, backup_path)
+                        logger.warning("Corrupt config backed up to %s", backup_path)
+                    except Exception as backup_exc:
+                        logger.error("Failed to backup corrupt config: %s", backup_exc)
 
-            # Migration: auto_fit_columns -> auto_fit_mode
-            view_data = self._data.get("view", {})
-            if "auto_fit_columns" in view_data:
-                legacy_val = view_data["auto_fit_columns"]
-                if legacy_val is True:
-                    view_data["auto_fit_mode"] = "max"
-                elif legacy_val is False:
-                    view_data["auto_fit_mode"] = "fixed"
-                del view_data["auto_fit_columns"]
-                needs_save = True
-            
-            if needs_save:
-                self.save()
+                # Migration: purge legacy hotkeys block from atbcmder.xml
+                if "hotkeys" in self._data:
+                    del self._data["hotkeys"]
+                    needs_save = True
+
+                # Migration: auto_fit_columns -> auto_fit_mode
+                view_data = self._data.get("view", {})
+                if "auto_fit_columns" in view_data:
+                    legacy_val = view_data["auto_fit_columns"]
+                    if legacy_val is True:
+                        view_data["auto_fit_mode"] = "max"
+                    elif legacy_val is False:
+                        view_data["auto_fit_mode"] = "fixed"
+                    del view_data["auto_fit_columns"]
+                    needs_save = True
+                
+                if needs_save:
+                    self.save()
 
     def load(self) -> None:
         """Load config from disk (alias for _load)."""
@@ -544,8 +547,9 @@ class Config:
 
     def save(self) -> None:
         """Persist current config to disk in XML format."""
-        _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        self.write_xml(_CONFIG_FILE, self._data, with_meta=False, app_version=get_current_version())
+        with self._lock:
+            _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+            self.write_xml(_CONFIG_FILE, self._data, with_meta=False, app_version=get_current_version())
 
     def export_to(self, path: str | Path) -> None:
         """Export the full configuration to an XML file at *path*.
@@ -554,7 +558,8 @@ class Config:
         prepended so the backup is self-identifying. The on-disk config
         file is not touched.
         """
-        self.write_xml(Path(path), self._data, with_meta=True, app_version=get_current_version())
+        with self._lock:
+            self.write_xml(Path(path), self._data, with_meta=True, app_version=get_current_version())
 
     def import_from(self, path: str | Path) -> None:
         """Replace the current configuration with the contents of *path*.
@@ -579,24 +584,36 @@ class Config:
             saved = run_migrations(saved, loaded_version, current_version)
             
         coerced = coerce_types(saved, _DEFAULTS)
-        self._data = _deep_copy(_DEFAULTS)
-        _deep_merge(self._data, coerced)
-        self.save()
+        with self._lock:
+            self._data = _deep_copy(_DEFAULTS)
+            _deep_merge(self._data, coerced)
+            self.save()
 
     def export_all_to_zip(self, zip_path: str | Path) -> None:
         """Export all XML configuration files to a ZIP archive."""
-        self.save()
-        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-            for xml_file in _CONFIG_DIR.glob("*.xml"):
-                zf.write(xml_file, xml_file.name)
+        with self._lock:
+            self.save()
+            with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+                for xml_file in _CONFIG_DIR.glob("*.xml"):
+                    zf.write(xml_file, xml_file.name)
 
     def import_all_from_zip(self, zip_path: str | Path) -> None:
         """Import all configuration files from a ZIP archive and reload."""
-        with zipfile.ZipFile(zip_path, "r") as zf:
-            for name in zf.namelist():
-                if name.endswith(".xml") and "/" not in name and "\\" not in name:
-                    zf.extract(name, path=_CONFIG_DIR)
-        self.load()
+        with self._lock:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp_dir_path = Path(tmpdir)
+                with zipfile.ZipFile(zip_path, "r") as zf:
+                    for name in zf.namelist():
+                        # Validate safe XML filename without directory traversal
+                        if name.endswith(".xml") and "/" not in name and "\\" not in name and ".." not in name:
+                            zf.extract(name, path=tmp_dir_path)
+                # Ensure valid files exist before overwriting config dir
+                extracted_xmls = list(tmp_dir_path.glob("*.xml"))
+                if not extracted_xmls:
+                    raise ValueError("No valid XML configuration files found in archive")
+                for xml_file in extracted_xmls:
+                    shutil.copy2(xml_file, _CONFIG_DIR / xml_file.name)
+            self.load()
 
     @staticmethod
     def write_xml(
@@ -637,80 +654,83 @@ class Config:
     _NO_DEFAULT = object()
 
     def get(self, *keys: str, default: Any = _NO_DEFAULT) -> Any:
-        if not keys:
-            return None if default is self._NO_DEFAULT else default
+        with self._lock:
+            if not keys:
+                return None if default is self._NO_DEFAULT else default
 
-        # Case 1: Caller explicitly supplied default keyword argument
-        if default is not self._NO_DEFAULT:
-            # First check if the full key path is directly in self._data (e.g. "System/LastVersion")
-            if len(keys) == 1 and keys[0] in self._data:
-                return self._data[keys[0]]
+            # Case 1: Caller explicitly supplied default keyword argument
+            if default is not self._NO_DEFAULT:
+                # First check if the full key path is directly in self._data (e.g. "System/LastVersion")
+                if len(keys) == 1 and keys[0] in self._data:
+                    return self._data[keys[0]]
 
-            # Otherwise traverse by keys
-            parts: list[str] = []
-            for k in keys:
-                if isinstance(k, str) and "/" in k:
-                    parts.extend(k.split("/"))
-                else:
-                    parts.append(k)
+                # Otherwise traverse by keys
+                parts: list[str] = []
+                for k in keys:
+                    if isinstance(k, str) and "/" in k:
+                        parts.extend(k.split("/"))
+                    else:
+                        parts.append(k)
 
-            node = self._data
-            for p in parts:
-                if not isinstance(node, dict) or p not in node:
-                    return default
-                node = node[p]
-            return node
-
-        # Case 2: No keyword default supplied. Check positional forms.
-        if len(keys) == 1:
-            k = keys[0]
-            if k in self._data:
-                return self._data[k]
-            if isinstance(k, str) and "/" in k:
-                parts = k.split("/")
                 node = self._data
                 for p in parts:
                     if not isinstance(node, dict) or p not in node:
-                        return None
+                        return default
                     node = node[p]
                 return node
-            return None
 
-        if len(keys) == 2:
-            k1, k2 = keys
-            # Nested in self._data?
-            if k1 in self._data:
-                if isinstance(self._data[k1], dict):
-                    if k2 in self._data[k1]:
-                        return self._data[k1][k2]
-                else:
-                    # k1 was a flat key and matched, k2 was positional default
-                    return self._data[k1]
-            # Nested in _DEFAULTS?
-            if k1 in _DEFAULTS and isinstance(_DEFAULTS[k1], dict) and k2 in _DEFAULTS[k1]:
-                return _DEFAULTS[k1][k2]
-            # k1 not found, k2 is positional default
-            return k2
-
-        # len(keys) > 2
-        node = self._data
-        for p in keys:
-            if not isinstance(node, dict) or p not in node:
+            # Case 2: No keyword default supplied. Check positional forms.
+            if len(keys) == 1:
+                k = keys[0]
+                if k in self._data:
+                    return self._data[k]
+                if isinstance(k, str) and "/" in k:
+                    parts = k.split("/")
+                    node = self._data
+                    for p in parts:
+                        if not isinstance(node, dict) or p not in node:
+                            return None
+                        node = node[p]
+                    return node
                 return None
-            node = node[p]
-        return node
+
+            if len(keys) == 2:
+                k1, k2 = keys
+                # Nested in self._data?
+                if k1 in self._data:
+                    if isinstance(self._data[k1], dict):
+                        if k2 in self._data[k1]:
+                            return self._data[k1][k2]
+                    else:
+                        # k1 was a flat key and matched, k2 was positional default
+                        return self._data[k1]
+                # Nested in _DEFAULTS?
+                if k1 in _DEFAULTS and isinstance(_DEFAULTS[k1], dict) and k2 in _DEFAULTS[k1]:
+                    return _DEFAULTS[k1][k2]
+                # k1 not found, k2 is positional default
+                return k2
+
+            # len(keys) > 2
+            node = self._data
+            for p in keys:
+                if not isinstance(node, dict) or p not in node:
+                    return None
+                node = node[p]
+            return node
 
     def set(self, *keys_and_value: Any) -> None:
         """set('section', 'key', value)"""
         *keys, value = keys_and_value
-        node = self._data
-        for k in keys[:-1]:
-            node = node.setdefault(k, {})
-        node[keys[-1]] = value
+        with self._lock:
+            node = self._data
+            for k in keys[:-1]:
+                node = node.setdefault(k, {})
+            node[keys[-1]] = value
 
     def update(self, overrides: dict[str, Any]) -> None:
         """Recursively update configuration with a dictionary of changes."""
-        _deep_merge(self._data, overrides)
+        with self._lock:
+            _deep_merge(self._data, overrides)
 
     @property
     def clipboard_service(self) -> Any:

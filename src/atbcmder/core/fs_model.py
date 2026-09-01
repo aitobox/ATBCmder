@@ -164,9 +164,9 @@ class FileEntry:
     @property
     def size_str(self) -> str:
         if self.is_dir and self.size == -1:
-            return "<DIR>"
+            return tr("<DIR>")
         if self.size == -2:
-            return "⏳..."
+            return tr("⏳...")
         return _format_size(self.size)
 
     @property
@@ -2147,7 +2147,8 @@ class FileSystemModel(QAbstractTableModel):
         for i, entry in enumerate(self._entries):
             if entry.path in path_set:
                 self._selected.add(i)
-        self.dataChanged.emit(self.index(0, 0), self.index(len(self._entries) - 1, NUM_COLS - 1))
+        if self._entries:
+            self.dataChanged.emit(self.index(0, 0), self.index(len(self._entries) - 1, NUM_COLS - 1))
         self._emit_selection_changed()
 
     def restore_selection(self) -> None:
@@ -2155,14 +2156,16 @@ class FileSystemModel(QAbstractTableModel):
         for i, entry in enumerate(self._entries):
             if entry.name in getattr(self, "_saved_selection", set()):
                 self._selected.add(i)
-        self.dataChanged.emit(self.index(0, 0), self.index(len(self._entries) - 1, NUM_COLS - 1))
+        if self._entries:
+            self.dataChanged.emit(self.index(0, 0), self.index(len(self._entries) - 1, NUM_COLS - 1))
         self._emit_selection_changed()
 
     def _emit_row_changed(self, row: int) -> None:
-        self.dataChanged.emit(
-            self.index(row, 0),
-            self.index(row, NUM_COLS - 1),
-        )
+        if 0 <= row < len(self._entries):
+            self.dataChanged.emit(
+                self.index(row, 0),
+                self.index(row, NUM_COLS - 1),
+            )
 
     def _emit_selection_changed(self) -> None:
         self.selection_changed.emit(len(self._selected), len(self._entries))

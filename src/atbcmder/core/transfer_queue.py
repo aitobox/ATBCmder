@@ -79,7 +79,8 @@ class TransferQueue(QThread):
 
     @property
     def is_busy(self) -> bool:
-        return self._current is not None
+        with QMutexLocker(self._mutex):
+            return self._current is not None
 
     def enqueue(self, task: TransferTask) -> None:
         """Add a task to the end of the queue."""
@@ -95,7 +96,7 @@ class TransferQueue(QThread):
             else:
                 should_start = False
         self.queue_changed.emit()
-        if should_start and not self.isRunning():
+        if should_start:
             self.start()
 
     def cancel_task(self, task: TransferTask) -> None:
@@ -128,71 +129,72 @@ class TransferQueue(QThread):
 
     def run(self) -> None:
         """Process tasks from the queue sequentially."""
-        while True:
-            with QMutexLocker(self._mutex):
-                if not self._tasks:
-                    self._current = None
-                    self._running = False
-                    break
-                task = self._tasks.popleft()
-                if task.status == STATUS_CANCELLED:
-                    continue
-                task.status = STATUS_RUNNING
-                self._current = task
+        try:
+            while True:
+                with QMutexLocker(self._mutex):
+                    if not self._tasks:
+                        self._current = None
+                        self._running = False
+                        break
+                    task = self._tasks.popleft()
+                    if task.status == STATUS_CANCELLED:
+                        continue
+                    task.status = STATUS_RUNNING
+                    self._current = task
 
-            self.task_started.emit(task)
-            self.queue_changed.emit()
+                self.task_started.emit(task)
+                self.queue_changed.emit()
 
-            # Create the appropriate worker based on whether this is a VFS transfer.
-            is_vfs = (
-                any(s.startswith("vfs://") for s in task.sources)
-                or task.dest.startswith("vfs://")
-            )
-            if is_vfs:
-                from atbcmder.vfs.network_transfer import NetworkTransferWorker
-                worker = NetworkTransferWorker(
-                    task.sources, task.dest,
-                    move=task.move, options=task.options,
+                # Create the appropriate worker based on whether this is a VFS transfer.
+                is_vfs = (
+                    any(s.startswith("vfs://") for s in task.sources)
+                    or task.dest.startswith("vfs://")
                 )
-            else:
-                from atbcmder.core.transfer_dispatcher import TransferDispatcher
-                worker = TransferDispatcher.create_worker(
-                    task.sources, task.dest,
-                    move=task.move, options=task.options,
-                )
+                if is_vfs:
+                    from atbcmder.vfs.network_transfer import NetworkTransferWorker
+                    worker = NetworkTransferWorker(
+                        task.sources, task.dest,
+                        move=task.move, options=task.options,
+                    )
+                else:
+                    from atbcmder.core.transfer_dispatcher import TransferDispatcher
+                    worker = TransferDispatcher.create_worker(
+                        task.sources, task.dest,
+                        move=task.move, options=task.options,
+                    )
 
+                with QMutexLocker(self._mutex):
+                    task.worker = worker
+
+                # Capture the worker's finished signal via DirectConnection so the
+                # slot runs immediately in the worker's thread when emitted (no
+                # event loop needed in this queue thread).
+                result = {"success": True, "message": ""}
+
+                def _on_finished(success: bool, message: str, _r=result) -> None:
+                    _r["success"] = success
+                    _r["message"] = message
+
+                worker.finished.connect(_on_finished, Qt.ConnectionType.DirectConnection)
+                worker.start()
+                worker.wait()
+
+                success = result["success"]
+                message = result["message"]
+
+                with QMutexLocker(self._mutex):
+                    if not success and task.status != STATUS_CANCELLED:
+                        task.status = STATUS_FAILED
+                        task.error_msg = message
+                    elif success and task.status != STATUS_CANCELLED:
+                        task.status = STATUS_COMPLETED
+
+                self.task_finished.emit(task, success, message)
+                self.queue_changed.emit()
+        finally:
             with QMutexLocker(self._mutex):
-                task.worker = worker
-
-            # Capture the worker's finished signal via DirectConnection so the
-            # slot runs immediately in the worker's thread when emitted (no
-            # event loop needed in this queue thread).
-            result = {"success": True, "message": ""}
-
-            def _on_finished(success: bool, message: str, _r=result) -> None:
-                _r["success"] = success
-                _r["message"] = message
-
-            worker.finished.connect(_on_finished, Qt.ConnectionType.DirectConnection)
-            worker.start()
-            worker.wait()
-
-            success = result["success"]
-            message = result["message"]
-
-            with QMutexLocker(self._mutex):
-                if not success and task.status != STATUS_CANCELLED:
-                    task.status = STATUS_FAILED
-                    task.error_msg = message
-                elif success and task.status != STATUS_CANCELLED:
-                    task.status = STATUS_COMPLETED
-
-            self.task_finished.emit(task, success, message)
-            self.queue_changed.emit()
-
-        with QMutexLocker(self._mutex):
-            self._current = None
-            self._running = False
+                self._current = None
+                self._running = False
 
 
 class TransferQueueManager(QObject):

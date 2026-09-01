@@ -36,12 +36,11 @@ class _VFSSessionCache:
             with self._lock:
                 if key in self._temp_passwords:
                     url_obj.password = self._temp_passwords[key]
-                    
+
         if not url_obj.password:
             try:
                 from atbcmder.vfs.connection_manager import ConnectionManager
-                cm = ConnectionManager()
-                for conn in cm.list_connections():
+                for conn in ConnectionManager().list_connections():
                     if (conn.scheme == url_obj.scheme and 
                         conn.host == url_obj.host and 
                         (conn.user == url_obj.user or (not conn.user and not url_obj.user)) and
@@ -51,7 +50,7 @@ class _VFSSessionCache:
                             break
             except Exception:
                 pass
-        
+
         with self._lock:
             if key in self._sessions:
                 driver = self._sessions[key]
@@ -59,31 +58,33 @@ class _VFSSessionCache:
                     return driver
                 else:
                     del self._sessions[key]
-                
+
         # Connect outside the lock to avoid blocking other threads
         driver = create_driver(url_obj)
         if driver and driver.connect():
             driver_to_close = None
+            active_driver = driver
             with self._lock:
-                # Double-check if another thread already connected
+                # Double-check if another thread already connected while we were connecting
                 if key in self._sessions:
-                    existing_driver = self._sessions[key]
-                    if existing_driver.is_connected:
+                    existing = self._sessions[key]
+                    if existing.is_connected:
                         driver_to_close = driver
+                        active_driver = existing
                     else:
-                        driver_to_close = existing_driver
+                        driver_to_close = existing
                         self._sessions[key] = driver
+                        active_driver = driver
                 else:
                     self._sessions[key] = driver
-            
-            if driver_to_close:
+                    active_driver = driver
+
+            if driver_to_close is not None:
                 try:
                     driver_to_close.close()
                 except Exception:
                     pass
-                if driver_to_close is driver and 'existing_driver' in locals():
-                    return existing_driver
-            return driver
+            return active_driver
         return None
 
     def disconnect(self, uri: str) -> None:

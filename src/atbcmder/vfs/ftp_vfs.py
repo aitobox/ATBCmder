@@ -65,7 +65,11 @@ class FTPVFS(BaseNetworkVFS):
     def _ensure_connected(self) -> bool:
         if self._ftp is not None and self._connected:
             try:
+                if hasattr(self._ftp, "sock") and self._ftp.sock:
+                    self._ftp.sock.settimeout(10.0)
                 self._ftp.voidcmd("NOOP")
+                if hasattr(self._ftp, "sock") and self._ftp.sock:
+                    self._ftp.sock.settimeout(float(self.CONNECT_TIMEOUT))
                 return True
             except Exception:
                 logger.debug("FTP connection lost (NOOP failed), attempting reconnect...")
@@ -353,20 +357,28 @@ class FTPVFS(BaseNetworkVFS):
 
     @_handle_ftp_errors
     def rmdir(self, path: str) -> bool:
+        if not self._ftp:
+            return False
         self._ftp.rmd(path)
         return True
 
     @_handle_ftp_errors
     def remove(self, path: str) -> bool:
+        if not self._ftp:
+            return False
         self._ftp.delete(path)
         return True
 
     @_handle_ftp_errors
     def mkdir(self, path: str) -> bool:
+        if not self._ftp:
+            return False
         self._ftp.mkd(path)
         return True
 
     @_handle_ftp_errors
     def rename(self, old_path: str, new_path: str) -> bool:
+        if not self._ftp:
+            return False
         self._ftp.rename(old_path, new_path)
         return True

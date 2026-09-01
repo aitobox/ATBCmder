@@ -111,6 +111,13 @@ class NavigationHistory(QObject):
     def get_recent_list(self, limit: int = 20) -> list[str]:
         return self._recent_paths[:limit]
 
+    MAX_CACHE_ENTRIES = 200
+
+    def _bound_cache(self, cache: dict) -> None:
+        while len(cache) > self.MAX_CACHE_ENTRIES:
+            oldest = next(iter(cache))
+            del cache[oldest]
+
     # --- selection memory ---
 
     def get_selection(self, path: str) -> Set[str]:
@@ -120,12 +127,14 @@ class NavigationHistory(QObject):
     def save_selection(self, path: str, selection: set[str]) -> None:
         """Save the current selection for *path*."""
         self._selection_cache[path] = selection
+        self._bound_cache(self._selection_cache)
 
     def get_cursor(self, path: str) -> Optional[str]:
         return self._cursor_cache.get(path)
 
     def save_cursor(self, path: str, cursor: str) -> None:
         self._cursor_cache[path] = cursor
+        self._bound_cache(self._cursor_cache)
 
     # --- manage ---
 
@@ -145,4 +154,5 @@ class NavigationHistory(QObject):
         if path in self._recent_paths:
             self._recent_paths.remove(path)
         self._recent_paths.insert(0, path)
-        del self._recent_paths[self._max_size:]
+        if len(self._recent_paths) > self._max_size:
+            del self._recent_paths[self._max_size:]

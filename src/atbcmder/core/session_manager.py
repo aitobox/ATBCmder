@@ -9,6 +9,7 @@ from typing import Optional
 import xml.etree.ElementTree as ET
 
 from atbcmder.core.config import config_directory
+from atbcmder.core.version_manager import get_current_version
 
 logger = logging.getLogger(__name__)
 
@@ -46,7 +47,7 @@ class SessionManager:
 
     @classmethod
     def save(cls, state: SessionState) -> None:
-        root = ET.Element("SESSION", app_version="1.0.0")
+        root = ET.Element("SESSION", app_version=get_current_version())
 
         win = ET.SubElement(root, "window")
         if state.window_x is not None:

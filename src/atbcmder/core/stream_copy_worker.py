@@ -169,11 +169,12 @@ class StreamCopyWorker(BaseTransferWorker):
         elif res == "auto_rename":
             try:
                 new_dest = self._auto_rename_vfs_path(dst_fs, target_path)
-                # Ensure the parent directory for the renamed file exists, though it should be the same
+                # Rename the existing target so current copy can use target_path
                 dst_fs.rename(target_path, new_dest)
-            except Exception:
-                pass
-            return True, target_path
+                return True, target_path
+            except Exception as e:
+                self.operation_failed.emit(tr("Auto-rename existing file failed: ") + str(e))
+                return False, target_path
         elif res == "overwrite":
             return True, target_path
 
@@ -278,11 +279,21 @@ class StreamCopyWorker(BaseTransferWorker):
                         if dst_parent in self._dir_ls_cache:
                             self._dir_ls_cache[dst_parent].add(final_dest_path.strip("/"))
                     except CancelledError:
+                        try:
+                            if dst_fs.exists(final_dest_path):
+                                dst_fs.rm(final_dest_path)
+                        except Exception:
+                            pass
                         self.operation_failed.emit(tr("Operation cancelled"))
                         self.finished.emit(False, tr("Operation cancelled"))
                         self.operation_completed.emit(False, tr("Operation cancelled"))
                         return
                     except Exception as e:
+                        try:
+                            if dst_fs.exists(final_dest_path):
+                                dst_fs.rm(final_dest_path)
+                        except Exception:
+                            pass
                         self.operation_failed.emit(str(e))
                         self.finished.emit(False, str(e))
                         self.operation_completed.emit(False, str(e))
@@ -349,8 +360,18 @@ class StreamCopyWorker(BaseTransferWorker):
                                 self._files_copied += 1
                                 self._emit_detailed_progress(display_name)
                             except CancelledError:
+                                try:
+                                    if dst_fs.exists(final_d_file):
+                                        dst_fs.rm(final_d_file)
+                                except Exception:
+                                    pass
                                 break
                             except Exception as e:
+                                try:
+                                    if dst_fs.exists(final_d_file):
+                                        dst_fs.rm(final_d_file)
+                                except Exception:
+                                    pass
                                 _copy_errors += 1
                                 self.operation_failed.emit(tr("Error copying file: ") + str(e))
 
@@ -358,7 +379,7 @@ class StreamCopyWorker(BaseTransferWorker):
                         if _copy_errors == 0:
                             src_fs.rm(clean_src, recursive=True)
                         else:
-                            self.operation_failed.emit(tr(f"Source preserved due to {_copy_errors} copy errors."))
+                            self.operation_failed.emit(tr("Source preserved due to %d copy errors.") % _copy_errors)
 
             if self._cancelled:
                 self.operation_failed.emit(tr("Operation cancelled"))

@@ -88,35 +88,37 @@ class CopyMoveWorker(BaseTransferWorker):
         self._wait_cond = QWaitCondition()
         self._resolution = None
 
-        # If legacy `overwrite=True` is passed without options, map it to
-        # conflict_file=OVERWRITE for backward compatibility.
-        # Also honor legacy `confirm_overwrite=False` config when no options given.
-        self._options = options if options is not None else CopyOptions()
-        if overwrite and options is None:
-            self._options.conflict_file = ConflictMode.OVERWRITE
-        elif options is None:
-            if not Config().get("operations", "confirm_overwrite", default=True):
-                self._options.conflict_file = ConflictMode.OVERWRITE
-
     def resolve_conflict(self, resolution: str) -> None:
         self._mutex.lock()
-        self._resolution = resolution
-        self._wait_cond.wakeAll()
-        self._mutex.unlock()
+        try:
+            self._resolution = resolution
+            self._wait_cond.wakeAll()
+        finally:
+            self._mutex.unlock()
 
     def cancel(self) -> None:
         self._cancelled = True
         self._mutex.lock()
-        self._wait_cond.wakeAll()
-        self._mutex.unlock()
+        try:
+            self._wait_cond.wakeAll()
+        finally:
+            self._mutex.unlock()
         self.resume()
 
     def pause(self) -> None:
-        self._paused = True
+        self._pause_mutex.lock()
+        try:
+            self._paused = True
+        finally:
+            self._pause_mutex.unlock()
 
     def resume(self) -> None:
-        self._paused = False
-        self._pause_cond.wakeAll()
+        self._pause_mutex.lock()
+        try:
+            self._paused = False
+            self._pause_cond.wakeAll()
+        finally:
+            self._pause_mutex.unlock()
 
     def _check_pause_and_cancel(self) -> bool:
         """Returns True if cancelled, otherwise handles pause and returns False."""
@@ -275,22 +277,25 @@ class CopyMoveWorker(BaseTransferWorker):
 
         if os.path.islink(src) and not follow:
             # Preserve the symlink itself.
-            link_target = os.readlink(src)
-            if os.path.exists(dest) or os.path.islink(dest):
-                if os.path.isdir(dest) and not os.path.islink(dest):
-                    shutil.rmtree(dest)
-                else:
-                    os.unlink(dest)
-            os.symlink(link_target, dest)
-            if not self._cancelled:
-                self._files_copied += 1
-                try:
-                    self._bytes_copied += os.lstat(src).st_size
-                except OSError:
-                    pass
-                self._emit_detailed_progress(src)
-                if is_move:
-                    os.unlink(src)
+            try:
+                link_target = os.readlink(src)
+                if os.path.exists(dest) or os.path.islink(dest):
+                    if os.path.isdir(dest) and not os.path.islink(dest):
+                        shutil.rmtree(dest)
+                    else:
+                        os.unlink(dest)
+                os.symlink(link_target, dest)
+                if not self._cancelled:
+                    self._files_copied += 1
+                    try:
+                        self._bytes_copied += os.lstat(src).st_size
+                    except OSError:
+                        pass
+                    self._emit_detailed_progress(src)
+                    if is_move:
+                        os.unlink(src)
+            except Exception as exc:
+                self._errors.append(tr("Failed to process symlink '%s': %s") % (src, exc))
 
         elif os.path.islink(src) and follow:
             # Follow the link: copy the real target file/dir content.
@@ -418,15 +423,19 @@ class CopyMoveWorker(BaseTransferWorker):
 
             src_hash = _hash_file(src)
             dest_hash = _hash_file(dest)
-            if src_hash is not None and dest_hash is not None and src_hash != dest_hash:
+            if src_hash is None:
+                mismatches.append(f"{label} ({tr('unreadable source')})")
+            elif dest_hash is None:
+                mismatches.append(f"{label} ({tr('unreadable destination')})")
+            elif src_hash != dest_hash:
                 mismatches.append(label)
 
         if mismatches:
-            msg = "Verify failed: " + ", ".join(mismatches[:20])
+            msg = tr("Verify failed: ") + ", ".join(mismatches[:20])
             if len(mismatches) > 20:
-                msg += f" ... and {len(mismatches) - 20} more"
+                msg += " " + (tr("... and %d more") % (len(mismatches) - 20))
             return False, msg
-        return True, f"Verified {len(pairs)} file pair(s)"
+        return True, tr("Verified %d file pair(s)") % len(pairs)
 
     def run(self) -> None:
         self._paused = False
@@ -531,22 +540,12 @@ class CopyMoveWorker(BaseTransferWorker):
                             resolution = None
 
                 if resolution == "skip":
-                    skipped_files, skipped_bytes = self._scan_sources([src])
-                    self._files_copied += skipped_files
-                    self._bytes_copied += skipped_bytes
                     continue
-                elif resolution == "overwrite":
-                    if os.path.isdir(dest) and not os.path.islink(dest):
-                        shutil.rmtree(dest)
-                    else:
-                        try:
-                            os.unlink(dest)
-                        except OSError:
-                            pass
 
                 if self._move:
                     try:
                         moved_files, moved_bytes = self._scan_sources([src])
+                        # If destination is existing file on Windows or cross-device, rename may raise OSError
                         os.rename(src, dest)
                         if not self._cancelled:
                             self._files_copied += moved_files

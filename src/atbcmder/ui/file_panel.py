@@ -1684,9 +1684,9 @@ class FilePanel(QWidget):
         if len(self.tabs) <= 1:
             return  # Keep at least one tab
         tab = self.tabs.pop(index)
+        self.tab_widget.removeTab(index)
         if getattr(tab, "model", None):
             tab.model.shutdown()
-        self.tab_widget.removeTab(index)
         tab.deleteLater()
 
     def collect_state(self) -> PanelState:
@@ -1857,9 +1857,9 @@ class FilePanel(QWidget):
             model = self.current_model()
             if model:
                 model.set_filter(text, options)
-            self._set_quick_status("FILTER", text)
+            self._set_quick_status(tr("FILTER"), text)
         else:
-            self._set_quick_status("SEARCH", text)
+            self._set_quick_status(tr("SEARCH"), text)
             self._find_first_quick_match(text)
 
     def _find_first_quick_match(self, text: str) -> None:

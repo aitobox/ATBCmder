@@ -61,25 +61,25 @@ class ElevatorBase(ABC):
 
     def copy(self, src: str, dst: str) -> ElevatedResult:
         return self.run_elevated(
-            [sys.executable, "-c", f"import shutil; shutil.copy2({src!r}, {dst!r})"],
+            [sys.executable, "-c", "import sys, shutil; shutil.copy2(sys.argv[1], sys.argv[2])", src, dst],
             description=f"Copy {src} → {dst}",
         )
 
     def move(self, src: str, dst: str) -> ElevatedResult:
         return self.run_elevated(
-            [sys.executable, "-c", f"import shutil; shutil.move({src!r}, {dst!r})"],
+            [sys.executable, "-c", "import sys, shutil; shutil.move(sys.argv[1], sys.argv[2])", src, dst],
             description=f"Move {src} → {dst}",
         )
 
     def delete(self, path: str) -> ElevatedResult:
         return self.run_elevated(
-            [sys.executable, "-c", f"import os, shutil; shutil.rmtree({path!r}) if os.path.isdir({path!r}) else os.remove({path!r})"],
+            [sys.executable, "-c", "import sys, os, shutil; shutil.rmtree(sys.argv[1]) if os.path.isdir(sys.argv[1]) else os.remove(sys.argv[1])", path],
             description=f"Delete {path}",
         )
 
     def mkdir(self, path: str, mode: int = 0o755) -> ElevatedResult:
         return self.run_elevated(
-            [sys.executable, "-c", f"import os; os.makedirs({path!r}, exist_ok=True, mode={mode!r})"],
+            [sys.executable, "-c", "import sys, os; os.makedirs(sys.argv[1], exist_ok=True, mode=int(sys.argv[2]))", path, str(mode)],
             description=f"Create directory {path}",
         )
 
@@ -200,6 +200,8 @@ class WindowsElevator(ElevatorBase):
             # Write command without shell output redirection to avoid the static
             # filename race condition. Each argument is shell-quoted for cmd.exe.
             batch.write(" ".join(self._quote(a) for a in command) + "\n")
+            # Batch file self-deletes upon completion to avoid race with async ShellExecuteW
+            batch.write('del "%~f0" >nul 2>&1\n')
             batch.close()
 
             hwnd = 0
@@ -212,10 +214,6 @@ class WindowsElevator(ElevatorBase):
             )
             # ShellExecuteW returns HINSTANCE > 32 on success
             success = result > 32
-            try:
-                os.unlink(batch.name)
-            except OSError:
-                pass  # best-effort cleanup
 
             return ElevatedResult(
                 success=success,

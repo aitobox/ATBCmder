@@ -3,9 +3,13 @@ Hotkey manager - maps key sequences to command names.
 """
 from __future__ import annotations
 
+import logging
+import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
+
+logger = logging.getLogger(__name__)
 
 from PySide6.QtGui import QKeySequence, QKeyEvent
 from PySide6.QtCore import Qt, QObject, Signal
@@ -124,7 +128,7 @@ class HotkeyManager:
                         self._bindings[ctx_name][key] = cmd
                         self._user_overrides.setdefault(ctx_name, {})[key] = cmd
         except Exception as e:
-            print(f"Error loading {path}: {e}")
+            logger.warning("Error loading %s: %s", path, e)
 
     def save_user_hotkeys(self) -> None:
         path = hotkey_config_path()
@@ -137,7 +141,9 @@ class HotkeyManager:
                 ET.SubElement(ctx_elem, "shortcut", key=key, command=cmd)
         
         xml_str = minidom.parseString(ET.tostring(root)).toprettyxml(indent="  ")
-        path.write_text(xml_str, encoding="utf-8")
+        tmp_path = path.with_suffix(f"{path.suffix}.tmp")
+        tmp_path.write_text(xml_str, encoding="utf-8")
+        os.replace(tmp_path, path)
 
     def command_for_key(self, key_seq: str, context: str = "Main") -> str | None:
         key_seq = self._normalize_key(key_seq)

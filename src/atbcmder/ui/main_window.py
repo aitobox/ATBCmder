@@ -872,7 +872,6 @@ class MainWindow(QMainWindow):
             self.cmd_View()
             return
         if handler:
-            import inspect
             try:
                 sig = inspect.signature(handler)
                 if len(sig.parameters) > 0 and event is not None:
@@ -883,7 +882,6 @@ class MainWindow(QMainWindow):
                 self.command_registry.execute(cmd)
 
     def cmd_SelectOrDeselectFile(self, event=None) -> None:
-        print("cmd_SelectOrDeselectFile CALLED! active_panel:", self.active_panel)
         if self.active_panel:
             view = self.active_panel.current_view()
             if view:
@@ -1449,17 +1447,17 @@ class MainWindow(QMainWindow):
         mark_menu = menubar.addMenu(tr("Mark"))
 
         act_sel_all = QAction(tr("Select All"), self)
-        act_sel_all.triggered.connect(lambda: self.active_panel.current_model().select_all())
+        act_sel_all.triggered.connect(lambda: self.active_panel and self.active_panel.current_model() and self.active_panel.current_model().select_all())
         mark_menu.addAction(act_sel_all)
         add_act("cm_MarkMarkAll", act_sel_all)
 
         act_desel_all = QAction(tr("Deselect All"), self)
-        act_desel_all.triggered.connect(lambda: self.active_panel.current_model().deselect_all())
+        act_desel_all.triggered.connect(lambda: self.active_panel and self.active_panel.current_model() and self.active_panel.current_model().deselect_all())
         mark_menu.addAction(act_desel_all)
         add_act("cm_MarkUnmarkAll", act_desel_all)
 
         act_invert = QAction(tr("Invert Selection"), self)
-        act_invert.triggered.connect(lambda: self.active_panel.current_model().invert_selection())
+        act_invert.triggered.connect(lambda: self.active_panel and self.active_panel.current_model() and self.active_panel.current_model().invert_selection())
         mark_menu.addAction(act_invert)
         add_act("cm_MarkInvert", act_invert)
 
@@ -2024,10 +2022,10 @@ class MainWindow(QMainWindow):
                 command = ["open", "-a", app_path] + selected_paths
             else:
                 command = [app_path] + selected_paths
-            work_dir = self.active_panel.current_model().current_path
+            work_dir = self.active_panel.current_model().current_path if self.active_panel and self.active_panel.current_model() else ""
             self._launch_external(command, work_dir, use_work_dir=False)
         except Exception as e:
-            QMessageBox.critical(self, tr("Error"), tr(f"Failed to launch application:\n{str(e)}"))
+            QMessageBox.critical(self, tr("Error"), tr("Failed to launch application:\n%s") % str(e))
 
     def _open_with_other(self, selected_paths: list[str]) -> None:
         """Prompt user to select an application and launch it with selected paths."""
@@ -2377,7 +2375,6 @@ class MainWindow(QMainWindow):
 
         editor.closed.connect(_cleanup_vfs_new)
         editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        editor.destroyed.connect(lambda: _cleanup_vfs_new())
         self._show_editor(editor)
         return editor
 
@@ -2414,7 +2411,6 @@ class MainWindow(QMainWindow):
         editor.file_saved.connect(_on_save)
         editor.closed.connect(_cleanup_temp)
         editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        editor.destroyed.connect(lambda: _cleanup_temp())
         self._show_editor(editor)
         return editor
 
@@ -2772,17 +2768,24 @@ class MainWindow(QMainWindow):
         pass  # Stub: Tree view is not implemented yet
 
     def cmd_Exchange(self) -> None:
-        left_path = self.left_panel.current_model().current_path
-        right_path = self.right_panel.current_model().current_path
-        self.left_panel.current_model().navigate_to(right_path)
-        self.right_panel.current_model().navigate_to(left_path)
+        if not self.left_panel or not self.right_panel:
+            return
+        left_m = self.left_panel.current_model()
+        right_m = self.right_panel.current_model()
+        if not left_m or not right_m:
+            return
+        left_path = left_m.current_path
+        right_path = right_m.current_path
+        left_m.navigate_to(right_path)
+        right_m.navigate_to(left_path)
 
     def cmd_EditPath(self) -> None:
-        self.active_panel.path_edit.setFocus()
-        self.active_panel.path_edit.selectAll()
+        if self.active_panel and hasattr(self.active_panel, "path_edit"):
+            self.active_panel.path_edit.setFocus()
+            self.active_panel.path_edit.selectAll()
 
     def _sort_active_panel(self, col_index: int) -> None:
-        model = self.active_panel.current_model()
+        model = self.active_panel.current_model() if self.active_panel else None
         if model:
             order = Qt.SortOrder.AscendingOrder
             if model._sort_col == col_index:
@@ -2795,7 +2798,7 @@ class MainWindow(QMainWindow):
     def cmd_SortByDate(self) -> None: self._sort_active_panel(3)
     def cmd_SortByAttr(self) -> None: self._sort_active_panel(4)
     def cmd_ReverseOrder(self) -> None:
-        model = self.active_panel.current_model()
+        model = self.active_panel.current_model() if self.active_panel else None
         if model:
             order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
             model.sort(model._sort_col, order)
@@ -2804,32 +2807,57 @@ class MainWindow(QMainWindow):
     def cmd_UniversalSingleDirectSort(self) -> None: pass
 
     # Panel-specific sorting commands
-    def cmd_LeftSortByName(self) -> None: self.left_panel.current_model().sort(0, Qt.SortOrder.AscendingOrder)
-    def cmd_LeftSortByExt(self) -> None: self.left_panel.current_model().sort(1, Qt.SortOrder.AscendingOrder)
-    def cmd_LeftSortBySize(self) -> None: self.left_panel.current_model().sort(2, Qt.SortOrder.AscendingOrder)
-    def cmd_LeftSortByDate(self) -> None: self.left_panel.current_model().sort(3, Qt.SortOrder.AscendingOrder)
-    def cmd_LeftSortByAttr(self) -> None: self.left_panel.current_model().sort(4, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByName(self) -> None:
+        m = self.left_panel.current_model() if self.left_panel else None
+        if m: m.sort(0, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByExt(self) -> None:
+        m = self.left_panel.current_model() if self.left_panel else None
+        if m: m.sort(1, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortBySize(self) -> None:
+        m = self.left_panel.current_model() if self.left_panel else None
+        if m: m.sort(2, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByDate(self) -> None:
+        m = self.left_panel.current_model() if self.left_panel else None
+        if m: m.sort(3, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByAttr(self) -> None:
+        m = self.left_panel.current_model() if self.left_panel else None
+        if m: m.sort(4, Qt.SortOrder.AscendingOrder)
     def cmd_LeftReverseOrder(self) -> None:
-        m = self.left_panel.current_model()
-        m.sort(m._sort_col, Qt.SortOrder.DescendingOrder if m._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder)
+        m = self.left_panel.current_model() if self.left_panel else None
+        if m:
+            m.sort(m._sort_col, Qt.SortOrder.DescendingOrder if m._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder)
 
-    def cmd_RightSortByName(self) -> None: self.right_panel.current_model().sort(0, Qt.SortOrder.AscendingOrder)
-    def cmd_RightSortByExt(self) -> None: self.right_panel.current_model().sort(1, Qt.SortOrder.AscendingOrder)
-    def cmd_RightSortBySize(self) -> None: self.right_panel.current_model().sort(2, Qt.SortOrder.AscendingOrder)
-    def cmd_RightSortByDate(self) -> None: self.right_panel.current_model().sort(3, Qt.SortOrder.AscendingOrder)
-    def cmd_RightSortByAttr(self) -> None: self.right_panel.current_model().sort(4, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByName(self) -> None:
+        m = self.right_panel.current_model() if self.right_panel else None
+        if m: m.sort(0, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByExt(self) -> None:
+        m = self.right_panel.current_model() if self.right_panel else None
+        if m: m.sort(1, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortBySize(self) -> None:
+        m = self.right_panel.current_model() if self.right_panel else None
+        if m: m.sort(2, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByDate(self) -> None:
+        m = self.right_panel.current_model() if self.right_panel else None
+        if m: m.sort(3, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByAttr(self) -> None:
+        m = self.right_panel.current_model() if self.right_panel else None
+        if m: m.sort(4, Qt.SortOrder.AscendingOrder)
     def cmd_RightReverseOrder(self) -> None:
-        m = self.right_panel.current_model()
-        m.sort(m._sort_col, Qt.SortOrder.DescendingOrder if m._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder)
+        m = self.right_panel.current_model() if self.right_panel else None
+        if m:
+            m.sort(m._sort_col, Qt.SortOrder.DescendingOrder if m._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder)
 
     def cmd_MarkInvert(self) -> None:
-        self.active_panel.current_model().invert_selection()
+        m = self.active_panel.current_model() if self.active_panel else None
+        if m: m.invert_selection()
 
     def cmd_MarkMarkAll(self) -> None:
-        self.active_panel.current_model().select_all()
+        m = self.active_panel.current_model() if self.active_panel else None
+        if m: m.select_all()
 
     def cmd_MarkUnmarkAll(self) -> None:
-        self.active_panel.current_model().deselect_all()
+        m = self.active_panel.current_model() if self.active_panel else None
+        if m: m.deselect_all()
 
     def cmd_MarkCurrentName(self) -> None:
         model = self.active_panel.current_model()
@@ -3283,7 +3311,9 @@ class MainWindow(QMainWindow):
         if not sources:
             return
 
-        dest_dir = self._opposite_panel().current_model().current_path
+        opp = self._opposite_panel()
+        opp_model = opp.current_model() if opp else None
+        dest_dir = opp_model.current_path if opp_model else ""
 
         # Show the full TC-style CopyDialog instead of a simple QInputDialog.
         dlg = CopyDialog(sources, dest_dir, move=move, parent=self)
@@ -3550,18 +3580,21 @@ class MainWindow(QMainWindow):
             from ..core.transfer_dispatcher import TransferDispatcher
             worker = TransferDispatcher.create_worker(sources, dest_dir, move=move, options=opts)
 
-        self._start_copy_move_worker(worker, tr("%s Progress") % op_name)
-
         # Handle copy/move-and-rename: after foreground copy/move completes, rename the file.
         if rename_to and len(sources) == 1:
             src_name = os.path.basename(sources[0].rstrip(os.sep))
             copied_path = os.path.join(dest_dir, src_name)
             renamed_path = os.path.join(dest_dir, rename_to)
-            if os.path.exists(copied_path) and not os.path.exists(renamed_path):
-                try:
-                    os.rename(copied_path, renamed_path)
-                except OSError:
-                    pass
+            def _on_rename_after_copy(success: bool, msg: str, cp=copied_path, rp=renamed_path) -> None:
+                if success and os.path.exists(cp) and not os.path.exists(rp):
+                    try:
+                        os.rename(cp, rp)
+                    except OSError:
+                        pass
+            if hasattr(worker, "finished"):
+                worker.finished.connect(_on_rename_after_copy)
+
+        self._start_copy_move_worker(worker, tr("%s Progress") % op_name)
 
     def cmd_OperationsPanel(self) -> None:
         """Show the background operations queue viewer dialog (alias for cmd_OperationsViewer)."""
@@ -3660,10 +3693,12 @@ class MainWindow(QMainWindow):
                     if has_sources or panel == self.active_panel:
                         model.deselect_all()
 
-        self.left_panel.current_model().set_file_op_in_progress(False)
-        self.right_panel.current_model().set_file_op_in_progress(False)
-        self.left_panel.current_model().refresh()
-        self.right_panel.current_model().refresh()
+        for panel in (self.left_panel, self.right_panel):
+            if panel:
+                model = panel.current_model()
+                if model:
+                    model.set_file_op_in_progress(False)
+                    model.refresh()
 
     def _on_queue_task_finished(self, task, success: bool, message: str) -> None:
         if task and getattr(task, "move", False):
@@ -3807,7 +3842,14 @@ class MainWindow(QMainWindow):
         sources = self._get_selected_or_current_paths()
         if not sources:
             return
-        dest_dir = self._opposite_panel().current_model().current_path
+        opp = self._opposite_panel()
+        opp_model = opp.current_model() if opp else None
+        if not opp_model:
+            return
+        dest_dir = opp_model.current_path
+        if dest_dir.startswith("vfs://"):
+            QMessageBox.warning(self, tr("Link Error"), tr("Links cannot be created on virtual/network filesystems."))
+            return
         op_name = tr("Symbolic Link") if symbolic else tr("Hard Link")
 
         for src in sources:
@@ -4150,7 +4192,13 @@ class MainWindow(QMainWindow):
                 lines.append(f"{entry.name} \"{new_comment}\"")
         elif new_comment:
             lines.append(f"{entry.name} \"{new_comment}\"")
-        comment_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        if lines:
+            comment_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        elif comment_file.exists():
+            try:
+                comment_file.unlink()
+            except OSError:
+                pass
 
     def cmd_CountDirContent(self) -> None:
         """Calculate occupied space for ALL directories in the active panel.
@@ -4364,11 +4412,18 @@ class MainWindow(QMainWindow):
             return
 
         # Find matching file in opposite panel
-        opp_model = self._opposite_panel().current_model()
+        opp = self._opposite_panel()
+        opp_model = opp.current_model() if opp else None
         if not opp_model:
             return
 
         opp_path = os.path.join(opp_model.current_path, entry.name)
+        if entry.path.startswith("vfs://") or opp_path.startswith("vfs://"):
+            QMessageBox.information(
+                self, tr("Compare Contents"),
+                tr("Compare by contents currently only supports local files."))
+            return
+
         if not os.path.isfile(opp_path):
             QMessageBox.information(
                 self, tr("Compare Contents"),
@@ -4732,21 +4787,20 @@ class MainWindow(QMainWindow):
         dlg.resize(700, 500)
         layout = QVBoxLayout(dlg)
         browser = QTextBrowser(dlg)
-        browser.setHtml("""
+        browser.setHtml(f"""
 <h1>ATBCmder</h1>
-<h2>Help Index</h2>
+<h2>{tr("Help Index")}</h2>
 <ul>
-<li><b>File Operations</b> — F5 Copy, F6 Move, F8 Delete, F7 MkDir</li>
-<li><b>File Viewing/Editing</b> — F3 View, F4 Edit</li>
-<li><b>Navigation</b> — Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)</li>
-<li><b>Tab Management</b> — Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)</li>
-<li><b>Selection</b> — Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)</li>
-<li><b>Archive</b> — Alt+F7 (pack), Alt+F8 (extract)</li>
-<li><b>Tools</b> — Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)</li>
-<li><b>Configuration</b> — Preferences dialog, Save Settings, Save Position</li>
+<li><b>{tr("File Operations")}</b> — {tr("F5 Copy, F6 Move, F8 Delete, F7 MkDir")}</li>
+<li><b>{tr("File Viewing/Editing")}</b> — {tr("F3 View, F4 Edit")}</li>
+<li><b>{tr("Navigation")}</b> — {tr("Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)")}</li>
+<li><b>{tr("Tab Management")}</b> — {tr("Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)")}</li>
+<li><b>{tr("Selection")}</b> — {tr("Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)")}</li>
+<li><b>{tr("Archive")}</b> — {tr("Alt+F7 (pack), Alt+F8 (extract)")}</li>
+<li><b>{tr("Tools")}</b> — {tr("Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)")}</li>
+<li><b>{tr("Configuration")}</b> — {tr("Preferences dialog, Save Settings, Save Position")}</li>
 </ul>
-<p>This is a Python port of <a href='https://cmder.aitobox.com'>ATBCmder</a>,
-originally written in Pascal (Lazarus/FPC).</p>
+<p>{tr("This is a Python port of ATBCmder, originally written in Pascal (Lazarus/FPC).")}</p>
 """)
         layout.addWidget(browser)
         btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
@@ -6203,6 +6257,11 @@ originally written in Pascal (Lazarus/FPC).</p>
             SessionManager.save(state)
         except Exception as e:
             logger.warning("Failed to save session state on close: %s", e)
+        if hasattr(self, "_i18n_unsub") and callable(self._i18n_unsub):
+            try:
+                self._i18n_unsub()
+            except Exception:
+                pass
         try:
             QApplication.instance().focusChanged.disconnect(self._on_focus_changed)
         except (TypeError, RuntimeError):

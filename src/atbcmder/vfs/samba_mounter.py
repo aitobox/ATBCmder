@@ -42,9 +42,15 @@ class SambaMounter(BaseNetworkVFS):
                 for line in res.stdout.splitlines():
                     if "smbfs" in line.lower() and " on " in line:
                         parts = line.split(" on ", 1)
-                        device_part = parts[0].strip()
+                        device_part = parts[0].strip().lower()
                         rest = parts[1].split(" (", 1)[0].strip()
-                        if target_host in device_part.lower() and target_share in device_part.lower():
+                        clean_dev = device_part.lstrip("/")
+                        if "@" in clean_dev:
+                            clean_dev = clean_dev.split("@", 1)[1]
+                        dev_parts = clean_dev.split("/", 1)
+                        dev_host = dev_parts[0].split(":")[0]
+                        dev_share = dev_parts[1].rstrip("/") if len(dev_parts) > 1 else ""
+                        if dev_host == target_host and dev_share == target_share:
                             if os.path.exists(rest) and os.path.ismount(rest):
                                 return rest
         except Exception:
@@ -174,7 +180,7 @@ class SambaMounter(BaseNetworkVFS):
 
     def _get_local_path(self, remote_path: str) -> str:
         """Convert a remote path to a local absolute path in the mount point."""
-        if not self.local_mount_path:
+        if not self.local_mount_path or not self.is_connected:
             raise RuntimeError("Not connected")
         
         # Strip the share name from the remote path if present

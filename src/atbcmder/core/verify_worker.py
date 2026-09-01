@@ -100,6 +100,7 @@ class VerifyWorker(QThread):
             if os.path.isdir(src) or os.path.islink(src):
                 continue
             if not os.path.exists(dest) or os.path.islink(dest):
+                errors.append(f"{label}: destination does not exist or is symlink")
                 continue
 
             src_hash = self._hash_file(src)

@@ -2,6 +2,7 @@ import sys
 from unittest.mock import patch, MagicMock
 from atbcmder.main import main
 
+
 @patch("atbcmder.main.QApplication")
 @patch("atbcmder.main.MainWindow")
 @patch("atbcmder.main.sys.exit")
@@ -11,22 +12,23 @@ from atbcmder.main import main
 @patch("atbcmder.platform.macos_sandbox.is_sandboxed")
 @patch("atbcmder.platform.macos_sandbox.get_bookmark_manager")
 @patch("atbcmder.ui.permission_onboarding.PermissionOnboardingDialog")
+@patch("atbcmder.ui.utils.get_app_icon", return_value=MagicMock())
 def test_main_sandboxed_first_run(
-    mock_onboarding, mock_get_bm, mock_is_sandboxed, mock_theme, mock_i18n,
+    mock_icon, mock_onboarding, mock_get_bm, mock_is_sandboxed, mock_theme, mock_i18n,
     mock_init_cfg, mock_exit, mock_window, mock_qapp,
 ):
     # Setup mocks
     mock_is_sandboxed.return_value = True
-    
+
     mock_cfg = MagicMock()
     # first call for sandbox_first_run_done returns False
     # next calls could be for window/maximized
     mock_cfg.get.side_effect = lambda *args, **kwargs: False if args and args[0] == "sandbox_first_run_done" else kwargs.get("default", None)
     mock_init_cfg.return_value = mock_cfg
-    
+
     mock_bm = MagicMock()
     mock_get_bm.return_value = mock_bm
-    
+
     mock_app = MagicMock()
     mock_qapp.return_value = mock_app
 
@@ -35,7 +37,7 @@ def test_main_sandboxed_first_run(
     with mock_platform:
         # Run main
         main()
-        
+
     # Assertions
     mock_bm.restore_all.assert_called_once()
     mock_app.aboutToQuit.connect.assert_any_call(mock_bm.stop_all)
@@ -44,6 +46,7 @@ def test_main_sandboxed_first_run(
     mock_cfg.set.assert_called_once_with("sandbox_first_run_done", True)
     mock_cfg.save.assert_called_once_with()
 
+
 @patch("atbcmder.main.QApplication")
 @patch("atbcmder.main.MainWindow")
 @patch("atbcmder.main.sys.exit")
@@ -53,28 +56,31 @@ def test_main_sandboxed_first_run(
 @patch("atbcmder.platform.macos_sandbox.is_sandboxed")
 @patch("atbcmder.platform.macos_sandbox.get_bookmark_manager")
 @patch("atbcmder.ui.permission_onboarding.PermissionOnboardingDialog")
+@patch("atbcmder.ui.utils.get_app_icon", return_value=MagicMock())
 def test_main_sandboxed_not_first_run(
-    mock_onboarding, mock_get_bm, mock_is_sandboxed, mock_theme, mock_i18n, mock_init_cfg, mock_exit, mock_window, mock_qapp
+    mock_icon, mock_onboarding, mock_get_bm, mock_is_sandboxed, mock_theme, mock_i18n,
+    mock_init_cfg, mock_exit, mock_window, mock_qapp,
 ):
     mock_is_sandboxed.return_value = True
-    
+
     mock_cfg = MagicMock()
     mock_cfg.get.side_effect = lambda *args, **kwargs: True if args and args[0] == "sandbox_first_run_done" else kwargs.get("default", None)
     mock_init_cfg.return_value = mock_cfg
-    
+
     mock_bm = MagicMock()
     mock_get_bm.return_value = mock_bm
-    
+
     mock_platform = patch("atbcmder.main.sys.platform", "linux")
 
     with mock_platform:
         main()
-        
+
     mock_bm.restore_all.assert_called_once()
     mock_onboarding.assert_not_called()
     mock_cfg.set.assert_not_called()
     mock_cfg.save.assert_not_called()
 
+
 @patch("atbcmder.main.QApplication")
 @patch("atbcmder.main.MainWindow")
 @patch("atbcmder.main.sys.exit")
@@ -84,8 +90,10 @@ def test_main_sandboxed_not_first_run(
 @patch("atbcmder.platform.macos_sandbox.is_sandboxed")
 @patch("atbcmder.platform.macos_sandbox.get_bookmark_manager")
 @patch("atbcmder.ui.permission_onboarding.PermissionOnboardingDialog")
+@patch("atbcmder.ui.utils.get_app_icon", return_value=MagicMock())
 def test_main_not_sandboxed(
-    mock_onboarding, mock_get_bm, mock_is_sandboxed, mock_theme, mock_i18n, mock_init_cfg, mock_exit, mock_window, mock_qapp
+    mock_icon, mock_onboarding, mock_get_bm, mock_is_sandboxed, mock_theme, mock_i18n,
+    mock_init_cfg, mock_exit, mock_window, mock_qapp,
 ):
     mock_is_sandboxed.return_value = False
     mock_cfg = MagicMock()
@@ -98,3 +106,4 @@ def test_main_not_sandboxed(
 
     mock_get_bm.assert_not_called()
     mock_onboarding.assert_not_called()
+

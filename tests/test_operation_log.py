@@ -42,7 +42,7 @@ def _enable_log(path: str) -> Config:
 def test_log_defaults_match_double_commander_with_renamed_file() -> None:
     cfg = Config()
     assert cfg.get("log", "enabled") is True
-    assert cfg.get("log", "filename") == "%ATMCMDER_CONFIG_PATH%/atbcmder.log"
+    assert cfg.get("log", "filename") == "%ATBCMDER_CONFIG_PATH%/atbcmder.log"
     assert cfg.get("log", "include_date") is False
     assert cfg.get("log", "file_count") == 0
     assert cfg.get("log", "rotation_enabled") is True
@@ -309,7 +309,7 @@ def test_log_page_dependencies_and_save(qtbot: Any, tmp_path: Path) -> None:
 
     page = LogPage()
     qtbot.addWidget(page)
-    assert page._filename_edit.text() == "%ATMCMDER_CONFIG_PATH%/atbcmder.log"
+    assert page._filename_edit.text() == "%ATBCMDER_CONFIG_PATH%/atbcmder.log"
     assert page._enabled_check.isChecked()
     assert page._include_date_check.isEnabled()
     assert not page._file_count_check.isEnabled()
@@ -383,19 +383,24 @@ def test_setup_app_logging_records_errors_and_excepthook(tmp_path: Path) -> None
     root_logger = logging.getLogger()
     root_logger.handlers = [h for h in root_logger.handlers if not isinstance(h, ATBCmderLogHandler)]
 
-    setup_app_logging()
+    original_excepthook = sys.excepthook
+    try:
+        setup_app_logging()
 
-    logger = logging.getLogger("test_module")
-    logger.error("Test error logging")
+        logger = logging.getLogger("test_module")
+        logger.error("Test error logging")
 
-    assert log_path.exists()
-    content = log_path.read_text(encoding="utf-8")
-    assert "Error: [test_module] ERROR: Test error logging" in content
+        assert log_path.exists()
+        content = log_path.read_text(encoding="utf-8")
+        assert "Error: [test_module] ERROR: Test error logging" in content
 
-    # Test global excepthook
-    sys.excepthook(RuntimeError, RuntimeError("Simulated crash"), None)
+        # Test global excepthook
+        sys.excepthook(RuntimeError, RuntimeError("Simulated crash"), None)
 
-    content_after = log_path.read_text(encoding="utf-8")
-    assert "Unhandled Exception (RuntimeError): Simulated crash" in content_after
+        content_after = log_path.read_text(encoding="utf-8")
+        assert "Unhandled Exception (RuntimeError): Simulated crash" in content_after
+    finally:
+        # Restore the original excepthook to avoid polluting subsequent tests
+        sys.excepthook = original_excepthook
+        root_logger.handlers = [h for h in root_logger.handlers if not isinstance(h, ATBCmderLogHandler)]
 
-    root_logger.handlers = [h for h in root_logger.handlers if not isinstance(h, ATBCmderLogHandler)]

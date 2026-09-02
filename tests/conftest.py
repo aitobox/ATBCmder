@@ -57,6 +57,26 @@ def _cleanup_io_worker_pool():
 
 
 @pytest.fixture(autouse=True)
+def _cleanup_qthreadpool():
+    """Wait for any stray QThreadPool tasks to finish before moving to next test."""
+    yield
+    from PySide6.QtCore import QThreadPool
+    QThreadPool.globalInstance().waitForDone(1000)
+
+
+@pytest.fixture(autouse=True)
+def _cleanup_i18n():
+    """Reset i18n subscribers and restore default English language after each test."""
+    yield
+    try:
+        from atbcmder.core import i18n
+        i18n._subscribers.clear()
+        i18n.change_language("en")
+    except Exception:
+        pass
+
+
+@pytest.fixture(autouse=True)
 def _cleanup_main_windows():
     """Ensure all MainWindow instances and FileSystemModels are shut down cleanly after each test."""
     yield

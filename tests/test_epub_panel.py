@@ -10,10 +10,10 @@ from unittest.mock import MagicMock, patch
 # ---------------------------------------------------------------------------
 # Mock optional heavy dependencies BEFORE importing epub_panel
 # ---------------------------------------------------------------------------
-sys.modules["ebooklib"] = MagicMock()
-sys.modules["ebooklib.epub"] = MagicMock()
-sys.modules["PySide6.QtWebEngineWidgets"] = MagicMock()
-sys.modules["PySide6.QtWebEngineCore"] = MagicMock()
+if "ebooklib" not in sys.modules:
+    sys.modules["ebooklib"] = MagicMock()
+if "ebooklib.epub" not in sys.modules:
+    sys.modules["ebooklib.epub"] = MagicMock()
 
 import pytest
 

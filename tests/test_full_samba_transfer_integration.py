@@ -21,8 +21,14 @@ def test_full_isolated_transfer_flow(tmp_path, qtbot):
     with qtbot.waitSignal(worker.finished, timeout=10000):
         worker.start()
 
+    # Wait for QThread to exit fully before the test's local `worker` reference
+    # is dropped. Without this wait, Python can GC the QThread while its OS
+    # thread is still winding down, causing a Qt abort (SIGABRT / exit -6).
+    worker.wait(5000)
+
     assert len(finished_results) == 1
     assert finished_results[0][0] is True
     copied_file = dest_dir / "big_sample.mkv"
     assert copied_file.exists()
     assert copied_file.stat().st_size == 10 * 1024 * 1024
+

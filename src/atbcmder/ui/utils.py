@@ -73,20 +73,28 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIc
 
 
 def get_app_icon() -> QIcon:
-    """Return the main application icon using AppIcon.icns."""
+    """Return the main application icon using AppIcon.icns.
+
+    Returns an empty QIcon immediately if no QGuiApplication exists (e.g.,
+    during unit tests that mock QApplication) to prevent a Qt abort.
+    """
     import sys
-    
+    from PySide6.QtGui import QGuiApplication
+
+    if QGuiApplication.instance() is None:
+        return QIcon()
+
     candidates = [
         # Packaged path
         Path(sys.executable).parent / "resource" / "AppIcon.icns",
         # Source path
         Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
     ]
-    
+
     for c in candidates:
         if c.exists():
             return QIcon(str(c))
-            
+
     # Fallbacks
     fallback_pngs = [
         Path(sys.executable).parent / "resource" / "images" / "IconComposer-iOS-Default-1024x1024@1x.png",
@@ -95,25 +103,35 @@ def get_app_icon() -> QIcon:
         Path(sys.executable).parent / "resource" / "images" / "logo2.png",
         Path(__file__).parent.parent.parent.parent / "resource" / "images" / "logo2.png"
     ]
-    
+
     for p in fallback_pngs:
         if p.exists():
             return QIcon(str(p))
-            
+
     return get_action_icon(None, "cm_restorefromtray")
 
 
 def get_tray_icon() -> QIcon:
-    """Return the tray icon using AppIcon.icns."""
+    """Return the tray icon using AppIcon.icns.
+
+    Returns an empty QIcon immediately if no QGuiApplication exists to prevent
+    a Qt abort during tests.
+    """
     import sys
+    from PySide6.QtGui import QGuiApplication
+
+    if QGuiApplication.instance() is None:
+        return QIcon()
+
     root_p = Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
     if root_p.exists():
         icon = QIcon(str(root_p))
     else:
         icon = get_app_icon()
-        
+
     # Commented out setIsMask so the custom tray icon design shows with its original colors
     # if sys.platform == "darwin":
     #     icon.setIsMask(True)
-        
+
     return icon
+

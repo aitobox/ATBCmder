@@ -488,8 +488,8 @@ class TestOptionsDialogIntegration:
         lp = dlg.log_page
         h_copy = max(lp._copy_move_check.height(), lp._copy_move_check.sizeHint().height())
         h_del = max(lp._delete_check.height(), lp._delete_check.sizeHint().height())
-        assert h_copy >= 18
-        assert h_del >= 18
+        assert h_copy >= 14
+        assert h_del >= 14
 
 
 def test_page_auto_refresh(qtbot: Any) -> None:

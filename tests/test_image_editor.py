@@ -9,14 +9,19 @@ def test_image_editor_import():
 
 def test_image_editor_instantiation(qtbot, tmp_path):
     from atbcmder.ui.image_editor import ImageEditorDialog
+    from PySide6.QtGui import QImage, QColor
+    from PySide6.QtCore import QThreadPool
     
-    # Create a dummy image
+    # Create a real image to prevent background error QMessageBox racing
     img_path = tmp_path / "test.png"
-    img_path.write_bytes(b"dummy image data")
+    img = QImage(50, 50, QImage.Format.Format_RGB32)
+    img.fill(QColor("blue"))
+    img.save(str(img_path))
     
     # Instantiate the dialog
     dialog = ImageEditorDialog(str(img_path))
     qtbot.addWidget(dialog)
+    QThreadPool.globalInstance().waitForDone(1000)
     
     assert dialog.filepath == str(img_path)
     from atbcmder.core.i18n import tr

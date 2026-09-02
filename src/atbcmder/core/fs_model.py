@@ -207,8 +207,8 @@ class FileEntry:
 
 class IsDirChecker(QThread):
     """
-    Background worker that checks if a path is a directory
-    using the global IO process pool. Emits the result when done.
+    Background worker that checks if a path is a directory.
+    Emits the result when done.
     """
     result_ready = Signal(str, bool)  # path, is_dir
 
@@ -218,11 +218,7 @@ class IsDirChecker(QThread):
 
     def run(self) -> None:
         try:
-            pool = get_io_pool()
-            # Submit to process pool
-            future = pool.submit(do_isdir, self.path)
-            # Wait for result (blocks this QThread, but NOT the main GUI thread)
-            is_dir = future.result()
+            is_dir = do_isdir(self.path)
             self.result_ready.emit(self.path, is_dir)
         except Exception:
             # On exception, assume false (or handle safely)

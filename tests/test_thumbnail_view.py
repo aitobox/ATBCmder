@@ -245,7 +245,8 @@ def test_cmd_thumbnails_view_active_panel_only(qtbot, temp_dir_with_images, monk
             return temp_dir
         return default
 
-    with patch('atbcmder.core.config.Config.get', side_effect=mock_get):
+    with patch('atbcmder.core.config.Config.get', side_effect=mock_get), \
+         patch('atbcmder.core.session_manager.SessionManager.load', return_value=None):
         window = MainWindow()
         qtbot.addWidget(window)
 
@@ -348,4 +349,261 @@ def test_thumbnail_view_arrow_keys_navigation(qtbot, tmp_path):
     thumb.keyPressEvent(event_left)
     assert thumb.currentIndex().row() == 0
 
+    _cleanup_model(model)
+
+
+def test_thumbnail_view_cmd_ctrl_click_selection(qtbot, tmp_path):
+    """Cmd+Click and Ctrl+Click toggle selection of multiple items."""
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    for i in range(5):
+        (tmp_path / f"file_{i:02d}.png").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    thumb = ThumbnailView(model)
+    thumb.space_pressed.connect(model.toggle_selection)
+    thumb.resize(400, 300)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    rect1 = thumb.visualRect(model.index(1, 0))
+    rect2 = thumb.visualRect(model.index(2, 0))
+    pos1 = QPointF(rect1.center())
+    pos2 = QPointF(rect2.center())
+
+    # Ctrl+Click on row 1
+    ev_press1 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos1, pos1, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.ControlModifier)
+    thumb.mousePressEvent(ev_press1)
+    assert 1 in model.selected_indices
+
+    # Cmd+Click on row 2 (MetaModifier on macOS)
+    ev_press2 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos2, pos2, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.MetaModifier)
+    thumb.mousePressEvent(ev_press2)
+    assert 2 in model.selected_indices
+    assert 1 in model.selected_indices
+    assert len(model.selected_indices) == 2
+
+    # Cmd+Click on row 1 again -> deselects row 1, keeps row 2
+    thumb.mousePressEvent(ev_press1)
+    assert 1 not in model.selected_indices
+    assert 2 in model.selected_indices
+
+    _cleanup_model(model)
+
+
+def test_thumbnail_view_shift_click_range_selection(qtbot, tmp_path):
+    """Shift+Click selects continuous range of items from anchor."""
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    for i in range(6):
+        (tmp_path / f"file_{i:02d}.png").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    thumb = ThumbnailView(model)
+    thumb.space_pressed.connect(model.toggle_selection)
+    thumb.resize(400, 300)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    pos1 = QPointF(thumb.visualRect(model.index(1, 0)).center())
+    pos4 = QPointF(thumb.visualRect(model.index(4, 0)).center())
+
+    # Normal click on row 1 sets anchor
+    ev_press1 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos1, pos1, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    thumb.mousePressEvent(ev_press1)
+
+    # Shift+Click on row 4
+    ev_shift4 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos4, pos4, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.ShiftModifier)
+    thumb.mousePressEvent(ev_shift4)
+
+    assert {1, 2, 3, 4}.issubset(model.selected_indices)
+
+    _cleanup_model(model)
+
+
+def test_thumbnail_view_background_click_deselects(qtbot, tmp_path):
+    """Clicking empty background without modifiers deselects all items."""
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    for i in range(4):
+        (tmp_path / f"file_{i:02d}.png").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    thumb = ThumbnailView(model)
+    thumb.space_pressed.connect(model.toggle_selection)
+    thumb.resize(400, 300)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    model.select_all()
+    assert len(model.selected_indices) >= 4
+
+    # Click in bottom-right corner (empty background)
+    empty_pos = QPointF(380, 280)
+    ev = QMouseEvent(QMouseEvent.Type.MouseButtonPress, empty_pos, empty_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    thumb.mousePressEvent(ev)
+
+    assert len(model.selected_indices) == 0
+
+    _cleanup_model(model)
+
+
+def test_thumbnail_view_rubberband_drag_selection(qtbot, tmp_path):
+    """Dragging on empty canvas draws a rubberband and selects items within rectangle."""
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    for i in range(6):
+        (tmp_path / f"file_{i:02d}.png").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    thumb = ThumbnailView(model)
+    thumb.space_pressed.connect(model.toggle_selection)
+    thumb.resize(500, 400)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    r1 = thumb.visualRect(model.index(1, 0))
+    r2 = thumb.visualRect(model.index(2, 0))
+
+    # Start rubberband from empty top-left edge
+    start_pos = QPointF(0, 0)
+    press_ev = QMouseEvent(QMouseEvent.Type.MouseButtonPress, start_pos, start_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    thumb.mousePressEvent(press_ev)
+    assert thumb._rubberband_active is True
+
+    # Move to enclose r1 and r2
+    end_pos = QPointF(max(r1.right(), r2.right()) + 5, max(r1.bottom(), r2.bottom()) + 5)
+    move_ev = QMouseEvent(QMouseEvent.Type.MouseMove, end_pos, end_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    thumb.mouseMoveEvent(move_ev)
+
+    assert 1 in model.selected_indices
+    assert 2 in model.selected_indices
+
+    # Release mouse
+    release_ev = QMouseEvent(QMouseEvent.Type.MouseButtonRelease, end_pos, end_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier)
+    thumb.mouseReleaseEvent(release_ev)
+    assert thumb._rubberband_active is False
+    assert 1 in model.selected_indices
+
+    _cleanup_model(model)
+
+
+def test_thumbnail_view_shift_arrows_selection(qtbot, tmp_path):
+    """Shift + Arrow keys extend selection."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QKeyEvent
+
+    for i in range(10):
+        (tmp_path / f"file_{i:02d}.png").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    thumb = ThumbnailView(model)
+    thumb.space_pressed.connect(model.toggle_selection)
+    thumb.resize(400, 300)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    thumb.setCurrentIndex(model.index(1, 0))
+
+    # Shift + Right
+    ev_right = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Right, Qt.KeyboardModifier.ShiftModifier)
+    thumb.keyPressEvent(ev_right)
+    assert {1, 2}.issubset(model.selected_indices)
+
+    # Shift + Right again
+    thumb.keyPressEvent(ev_right)
+    assert {1, 2, 3}.issubset(model.selected_indices)
+
+    _cleanup_model(model)
+
+
+def test_thumbnail_view_shift_home_end_selection(qtbot, tmp_path):
+    """Shift + End / Shift + Home select range to boundary."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QKeyEvent
+
+    for i in range(8):
+        (tmp_path / f"file_{i:02d}.png").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    thumb = ThumbnailView(model)
+    thumb.space_pressed.connect(model.toggle_selection)
+    thumb.resize(400, 300)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    thumb.setCurrentIndex(model.index(2, 0))
+
+    # Shift + End (from row 2 through row 8)
+    ev_end = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_End, Qt.KeyboardModifier.ShiftModifier)
+    thumb.keyPressEvent(ev_end)
+    for r in range(2, 8):
+        assert r in model.selected_indices
+
+    # Clear and move to 5
+    model.deselect_all()
+    thumb.setCurrentIndex(model.index(5, 0))
+
+    # Shift + Home (row 0 is "..", so selectable rows are 1..5)
+    ev_home = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Home, Qt.KeyboardModifier.ShiftModifier)
+    thumb.keyPressEvent(ev_home)
+    for r in range(1, 6):
+        assert r in model.selected_indices
+
+    _cleanup_model(model)
+
+
+def test_thumbnail_item_delegate_paint_selected(qtbot, tmp_path):
+    """ThumbnailItemDelegate renders selected state with card highlight and badge."""
+    from PySide6.QtCore import Qt, QRect
+    from PySide6.QtGui import QPixmap, QPainter
+    from PySide6.QtWidgets import QStyleOptionViewItem
+    from atbcmder.ui.delegates import ThumbnailItemDelegate
+
+    (tmp_path / "test.png").touch()
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+
+    thumb = ThumbnailView(model)
+    qtbot.addWidget(thumb)
+
+    model.toggle_selection(1)
+    assert 1 in model.selected_indices
+
+    delegate = ThumbnailItemDelegate(thumb)
+    option = QStyleOptionViewItem()
+    option.rect = QRect(0, 0, 100, 100)
+    option.widget = thumb
+
+    pix = QPixmap(100, 100)
+    painter = QPainter(pix)
+    try:
+        delegate.paint(painter, option, model.index(1, 0))
+    finally:
+        painter.end()
+
+    assert not pix.isNull()
     _cleanup_model(model)

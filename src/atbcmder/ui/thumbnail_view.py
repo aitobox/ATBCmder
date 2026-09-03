@@ -6,16 +6,16 @@ actual content as thumbnails; non-image files show the system file icon.
 """
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, Signal, QModelIndex, QSize, QMimeData, QUrl
+from PySide6.QtCore import Qt, Signal, QModelIndex, QSize, QMimeData, QUrl, QPoint, QRect, QTimer
 from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QWheelEvent, QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
 )
-from PySide6.QtWidgets import QListView, QAbstractItemView, QApplication
+from PySide6.QtWidgets import QListView, QAbstractItemView, QApplication, QRubberBand
 
 from ..core.fs_model import FileSystemModel, FileEntry
 from ..core.hotkeys import HotkeyManager
 from ..core.i18n import tr
-from .delegates import RenameDelegate
+from .delegates import RenameDelegate, ThumbnailItemDelegate
 
 
 class ThumbnailView(QListView):
@@ -46,6 +46,22 @@ class ThumbnailView(QListView):
         self.setModelColumn(0)
         self._current_thumb_size = self.DEFAULT_THUMB_SIZE
 
+        # Selection state
+        self._anchor_row: int = -1
+        self._drag_start_pos: QPoint | None = None
+        self._rubber_band: QRubberBand | None = None
+        self._rubberband_active: bool = False
+        self._rubberband_origin: QPoint = QPoint()
+        self._rubberband_initial_selected: set[int] = set()
+
+        # Right-click context timer (Double Commander style)
+        self._right_click_timer = QTimer(self)
+        self._right_click_timer.setSingleShot(True)
+        self._right_click_timer.setInterval(500)
+        self._right_click_timer.timeout.connect(self._on_right_click_timeout)
+        self._right_click_pos: QPoint | None = None
+        self._is_background_click: bool = False
+
         # Icon-mode grid layout
         self.setViewMode(QListView.ViewMode.IconMode)
         self.setFlow(QListView.Flow.LeftToRight)
@@ -62,8 +78,8 @@ class ThumbnailView(QListView):
         # Selection policy — matches FileTableView
         self.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
 
-        # Custom delegate for renaming
-        self.setItemDelegate(RenameDelegate(self))
+        # Custom delegate for thumbnails (card highlight, checkmark, rename)
+        self.setItemDelegate(ThumbnailItemDelegate(self))
 
         # Drag and drop
         self.setDragEnabled(True)
@@ -125,32 +141,23 @@ class ThumbnailView(QListView):
     def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
         if current.isValid():
             self.model().set_active_row(current.row())
+            if not (QApplication.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier):
+                self._anchor_row = current.row()
             entry = self.model().entry_at(current.row())
             if entry:
                 self.active_item_changed.emit(str(entry.path))
         else:
             self.model().set_active_row(-1)
+            self._anchor_row = -1
 
-    # -- mouse handling -------------------------------------------------------
-
-    def mousePressEvent(self, event: QMouseEvent) -> None:
-        index = self.indexAt(event.position().toPoint())
-        if index.isValid():
-            row = index.row()
-            self.setCurrentIndex(index)
-
-            if event.button() == Qt.MouseButton.LeftButton and event.modifiers() & Qt.KeyboardModifier.ControlModifier:
-                self.space_pressed.emit(row)
-                event.accept()
-                return
-
-            if event.button() == Qt.MouseButton.RightButton:
-                window = self.window()
-                if hasattr(window, "show_context_menu"):
-                    window.show_context_menu(event.globalPosition().toPoint(), self.parent().parent().parent())
-                event.accept()
-                return
-        super().mousePressEvent(event)
+    def _on_right_click_timeout(self) -> None:
+        if self._right_click_pos:
+            window = self.window()
+            if hasattr(window, "show_context_menu"):
+                panel = self.parent()
+                while panel and type(panel).__name__ != "FilePanel":
+                    panel = panel.parent()
+                window.show_context_menu(self._right_click_pos, panel, background=self._is_background_click)
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         index = self.indexAt(event.position().toPoint())
@@ -243,10 +250,17 @@ class ThumbnailView(QListView):
                     else:
                         target_row = min(self.model().rowCount() - 1, row + page_step)
 
+                anchor = getattr(self, "_anchor_row", -1)
+                if anchor < 0:
+                    anchor = row
+                    self._anchor_row = anchor
+
                 m = self.model()
                 from PySide6.QtCore import QSortFilterProxyModel
                 src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
-                if hasattr(src, "toggle_range_selection"):
+                if hasattr(src, "select_range"):
+                    src.select_range(anchor, target_row, True)
+                elif hasattr(src, "toggle_range_selection"):
                     src.toggle_range_selection(row, target_row)
 
                 self.setCurrentIndex(self.model().index(target_row, 0))
@@ -264,17 +278,27 @@ class ThumbnailView(QListView):
             return
 
         meta_or_ctrl = bool(mods & (Qt.KeyboardModifier.MetaModifier | Qt.KeyboardModifier.ControlModifier))
-        if meta_or_ctrl and not bool(mods & Qt.KeyboardModifier.AltModifier):
-            if event.key() in (Qt.Key.Key_Up, Qt.Key.Key_Home):
-                if self.model().rowCount() > 0:
-                    self.setCurrentIndex(self.model().index(0, 0))
-                event.accept()
-                return
-            elif event.key() in (Qt.Key.Key_Down, Qt.Key.Key_End):
-                if self.model().rowCount() > 0:
-                    self.setCurrentIndex(self.model().index(self.model().rowCount() - 1, 0))
-                event.accept()
-                return
+        is_top_key = (event.key() == Qt.Key.Key_Home) or (meta_or_ctrl and event.key() in (Qt.Key.Key_Up, Qt.Key.Key_Home))
+        is_bottom_key = (event.key() == Qt.Key.Key_End) or (meta_or_ctrl and event.key() in (Qt.Key.Key_Down, Qt.Key.Key_End))
+
+        if (is_top_key or is_bottom_key) and not bool(mods & Qt.KeyboardModifier.AltModifier):
+            if self.model().rowCount() > 0:
+                target_row = 0 if is_top_key else self.model().rowCount() - 1
+                if mods & Qt.KeyboardModifier.ShiftModifier:
+                    anchor = getattr(self, "_anchor_row", -1)
+                    if anchor < 0:
+                        anchor = max(0, row)
+                        self._anchor_row = anchor
+                    m = self.model()
+                    from PySide6.QtCore import QSortFilterProxyModel
+                    src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                    if hasattr(src, "select_range"):
+                        src.select_range(anchor, target_row, True)
+                else:
+                    self._anchor_row = target_row
+                self.setCurrentIndex(self.model().index(target_row, 0))
+            event.accept()
+            return
 
         nav_actions = {
             Qt.Key.Key_Down: QAbstractItemView.CursorAction.MoveDown,
@@ -283,26 +307,31 @@ class ThumbnailView(QListView):
             Qt.Key.Key_Right: QAbstractItemView.CursorAction.MoveRight,
             Qt.Key.Key_PageUp: QAbstractItemView.CursorAction.MovePageUp,
             Qt.Key.Key_PageDown: QAbstractItemView.CursorAction.MovePageDown,
-            Qt.Key.Key_Home: QAbstractItemView.CursorAction.MoveHome,
-            Qt.Key.Key_End: QAbstractItemView.CursorAction.MoveEnd,
         }
 
         if event.key() in nav_actions:
-            if event.modifiers() & Qt.KeyboardModifier.ShiftModifier and event.key() in (
-                Qt.Key.Key_Down,
-                Qt.Key.Key_Up,
-                Qt.Key.Key_Left,
-                Qt.Key.Key_Right,
-            ):
-                if row >= 0:
-                    self.space_pressed.emit(row)
-
             if self.model().rowCount() > 0:
                 if row < 0:
                     self.setCurrentIndex(self.model().index(0, 0))
+                    self._anchor_row = 0
                 else:
                     target_index = self.moveCursor(nav_actions[event.key()], event.modifiers())
                     if target_index.isValid():
+                        target_row = target_index.row()
+                        if event.modifiers() & Qt.KeyboardModifier.ShiftModifier:
+                            anchor = getattr(self, "_anchor_row", -1)
+                            if anchor < 0:
+                                anchor = row
+                                self._anchor_row = row
+                            m = self.model()
+                            from PySide6.QtCore import QSortFilterProxyModel
+                            src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                            if hasattr(src, "select_range"):
+                                src.select_range(anchor, target_row, True)
+                            elif hasattr(src, "toggle_range_selection"):
+                                src.toggle_range_selection(row, target_row)
+                        else:
+                            self._anchor_row = target_row
                         self.setCurrentIndex(target_index)
             event.accept()
             return
@@ -310,25 +339,136 @@ class ThumbnailView(QListView):
         super().keyPressEvent(event)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton:
-            index = self.indexAt(event.position().toPoint())
-            if index.isValid():
-                self._drag_start_pos = event.position().toPoint()
-            else:
-                self._drag_start_pos = None
+        pos = event.position().toPoint()
+        index = self.indexAt(pos)
+        self._is_background_click = not index.isValid()
+        mods = event.modifiers()
+        has_cmd_or_ctrl = bool(mods & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier))
+        has_shift = bool(mods & Qt.KeyboardModifier.ShiftModifier)
+
+        if not self._is_background_click:
+            row = index.row()
+            if event.button() == Qt.MouseButton.LeftButton:
+                if has_cmd_or_ctrl:
+                    self.setCurrentIndex(index)
+                    self._anchor_row = row
+                    self.space_pressed.emit(row)
+                    self._drag_start_pos = pos
+                    event.accept()
+                    return
+                elif has_shift:
+                    anchor = getattr(self, "_anchor_row", -1)
+                    if anchor < 0:
+                        curr = self.currentIndex().row()
+                        anchor = curr if curr >= 0 else 0
+                    self.setCurrentIndex(index)
+                    m = self.model()
+                    from PySide6.QtCore import QSortFilterProxyModel
+                    src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                    if hasattr(src, "select_range"):
+                        src.select_range(anchor, row, True)
+                    elif hasattr(src, "toggle_range_selection"):
+                        src.toggle_range_selection(anchor, row)
+                    self._drag_start_pos = pos
+                    event.accept()
+                    return
+                else:
+                    self.setCurrentIndex(index)
+                    self._anchor_row = row
+                    self._drag_start_pos = pos
+
+            elif event.button() == Qt.MouseButton.RightButton:
+                self.setCurrentIndex(index)
+                self._anchor_row = row
+                self.space_pressed.emit(row)
+                self._right_click_pos = event.globalPosition().toPoint()
+                self._right_click_timer.start()
+                event.accept()
+                return
+        else:
+            self._drag_start_pos = None
+            if event.button() == Qt.MouseButton.LeftButton:
+                m = self.model()
+                from PySide6.QtCore import QSortFilterProxyModel
+                src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                if not (has_cmd_or_ctrl or has_shift):
+                    if hasattr(src, "deselect_all"):
+                        src.deselect_all()
+                    self._rubberband_initial_selected = set()
+                else:
+                    self._rubberband_initial_selected = set(getattr(src, "selected_indices", set()))
+
+                self._rubberband_origin = pos
+                if self._rubber_band is None:
+                    self._rubber_band = QRubberBand(QRubberBand.Shape.Rectangle, self.viewport())
+                self._rubber_band.setGeometry(QRect(self._rubberband_origin, QSize()))
+                self._rubber_band.show()
+                self._rubberband_active = True
+                event.accept()
+                return
+
+            elif event.button() == Qt.MouseButton.RightButton:
+                self._right_click_pos = event.globalPosition().toPoint()
+                self._right_click_timer.start()
+                event.accept()
+                return
+
         super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        if self._right_click_timer.isActive() and self._right_click_pos is not None:
+            dist = (event.globalPosition().toPoint() - self._right_click_pos).manhattanLength()
+            if dist > QApplication.startDragDistance():
+                self._right_click_timer.stop()
+
+        if getattr(self, "_rubberband_active", False) and self._rubber_band:
+            pos = event.position().toPoint()
+            rect = QRect(self._rubberband_origin, pos).normalized()
+            self._rubber_band.setGeometry(rect)
+
+            m = self.model()
+            from PySide6.QtCore import QSortFilterProxyModel
+            src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+
+            intersected: set[int] = set()
+            count = m.rowCount()
+            for r in range(count):
+                idx = m.index(r, 0)
+                if self.visualRect(idx).intersects(rect):
+                    src_row = r if src is m else m.mapToSource(idx).row()
+                    intersected.add(src_row)
+
+            combined = set(self._rubberband_initial_selected) | intersected
+            if hasattr(src, "select_indices"):
+                src.select_indices(combined, add=False)
+
+            self.viewport().update()
+            event.accept()
+            return
+
         if bool(event.buttons() & Qt.MouseButton.LeftButton) and getattr(self, "_drag_start_pos", None) is not None:
             dist = (event.position().toPoint() - self._drag_start_pos).manhattanLength()
             if dist >= QApplication.startDragDistance():
                 self._drag_start_pos = None
                 self.startDrag(Qt.DropAction.CopyAction | Qt.DropAction.MoveAction)
                 return
+
         super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
         self._drag_start_pos = None
+        if getattr(self, "_rubberband_active", False):
+            if self._rubber_band:
+                self._rubber_band.hide()
+            self._rubberband_active = False
+            self._rubberband_initial_selected = set()
+            self.viewport().update()
+            event.accept()
+            return
+
+        if event.button() == Qt.MouseButton.RightButton and self._right_click_timer.isActive():
+            self._right_click_timer.stop()
+
         super().mouseReleaseEvent(event)
 
     def startDrag(self, supportedActions: Qt.DropAction) -> None:

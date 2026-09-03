@@ -1427,6 +1427,47 @@ class FileSystemModel(QAbstractTableModel):
         )
         self._emit_selection_changed()
 
+    def select_range(self, start_row: int, end_row: int, selected: bool = True) -> None:
+        """Set selection state for all entries between start_row and end_row inclusive."""
+        if not self._entries:
+            return
+        min_row = max(0, min(start_row, end_row))
+        max_row = min(len(self._entries) - 1, max(start_row, end_row))
+        if min_row > max_row:
+            return
+
+        for row in range(min_row, max_row + 1):
+            if self._entries[row].name == "..":
+                continue
+            if selected:
+                self._selected.add(row)
+            else:
+                self._selected.discard(row)
+
+        self.dataChanged.emit(
+            self.index(min_row, 0),
+            self.index(max_row, NUM_COLS - 1),
+        )
+        self._emit_selection_changed()
+
+    def select_indices(self, indices: set[int] | list[int], add: bool = False) -> None:
+        """Set selected indices directly or add to existing selection."""
+        valid_indices = {
+            i for i in indices
+            if 0 <= i < len(self._entries) and self._entries[i].name != ".."
+        }
+        if add:
+            self._selected.update(valid_indices)
+        else:
+            self._selected = valid_indices
+
+        if self._entries:
+            self.dataChanged.emit(
+                self.index(0, 0),
+                self.index(len(self._entries) - 1, NUM_COLS - 1),
+            )
+        self._emit_selection_changed()
+
     def select_all(self) -> None:
         self._selected = {
             i for i, entry in enumerate(self._entries)

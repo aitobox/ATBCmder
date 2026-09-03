@@ -307,3 +307,127 @@ class MacComboBoxDelegate(QStyledItemDelegate):
             opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
 
         super().paint(painter, opt, index)
+
+
+class ThumbnailItemDelegate(RenameDelegate):
+    """
+    Delegate providing card-style selection and focus rendering for ThumbnailView.
+    Renders rounded card background, selection accent, checkmark badge, and focus ring.
+    """
+    CORNER_RADIUS = 6
+
+    def paint(
+        self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex
+    ) -> None:
+        from PySide6.QtWidgets import QStyle
+        from PySide6.QtCore import QRect
+        from PySide6.QtGui import QPen
+
+        opt = QStyleOptionViewItem(option)
+        self.initStyleOption(opt, index)
+
+        model = index.model()
+        row = index.row()
+        is_active_row = False
+        is_marked = False
+
+        if hasattr(model, "mapToSource"):
+            src_idx = model.mapToSource(index)
+            src_model = model.sourceModel()
+            if hasattr(src_model, "_active_row"):
+                is_active_row = (src_idx.row() == src_model._active_row)
+            if hasattr(src_model, "_selected"):
+                is_marked = (src_idx.row() in src_model._selected)
+        else:
+            if hasattr(model, "_active_row"):
+                is_active_row = (row == model._active_row)
+            if hasattr(model, "_selected"):
+                is_marked = (row in model._selected)
+
+        is_selected_state = bool(opt.state & QStyle.StateFlag.State_Selected)
+        is_selected = is_marked or is_selected_state
+
+        is_focused = False
+        if option.widget:
+            is_focused = option.widget.hasFocus()
+        else:
+            is_focused = bool(opt.state & QStyle.StateFlag.State_HasFocus)
+
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            if ThemeManager.instance().get_theme() == "dark":
+                is_dark = True
+        except Exception:
+            pass
+        if not is_dark and option.widget:
+            is_dark = option.widget.palette().color(QPalette.ColorRole.Base).lightness() < 128
+
+        card_rect = opt.rect.adjusted(2, 2, -2, -2)
+
+        painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+
+        if is_selected:
+            # Card background and border for selected thumbnail
+            if is_dark:
+                bg_color = QColor(10, 132, 255, 60)
+                border_color = QColor(10, 132, 255, 200)
+                badge_bg = QColor("#0A84FF")
+                badge_fg = QColor("#FFFFFF")
+                text_color = QColor("#99CCFF")
+            else:
+                bg_color = QColor(0, 122, 255, 38)
+                border_color = QColor(0, 122, 255, 180)
+                badge_bg = QColor("#007AFF")
+                badge_fg = QColor("#FFFFFF")
+                text_color = QColor("#004085")
+
+            if is_active_row and is_focused:
+                border_pen = QPen(border_color, 2.0)
+            else:
+                border_pen = QPen(border_color, 1.5)
+
+            painter.setPen(border_pen)
+            painter.setBrush(bg_color)
+            painter.drawRoundedRect(card_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
+
+            # Circular checkmark badge in upper-right corner
+            badge_size = 18
+            badge_rect = QRect(card_rect.right() - badge_size - 3, card_rect.top() + 3, badge_size, badge_size)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(badge_bg)
+            painter.drawEllipse(badge_rect)
+
+            check_pen = QPen(badge_fg, 1.8)
+            check_pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+            check_pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+            painter.setPen(check_pen)
+            cx, cy = badge_rect.center().x(), badge_rect.center().y()
+            painter.drawLine(cx - 4, cy, cx - 1, cy + 3)
+            painter.drawLine(cx - 1, cy + 3, cx + 4, cy - 3)
+
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
+            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
+
+        elif is_active_row and is_focused:
+            # Focus outline for active cursor
+            focus_border = QColor("#0A84FF" if is_dark else "#007AFF")
+            painter.setPen(QPen(focus_border, 1.5, Qt.PenStyle.DashLine))
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            painter.drawRoundedRect(card_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
+
+        elif bool(opt.state & QStyle.StateFlag.State_MouseOver):
+            # Subtle hover card
+            hover_bg = QColor(255, 255, 255, 20) if is_dark else QColor(0, 0, 0, 12)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(hover_bg)
+            painter.drawRoundedRect(card_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
+
+        painter.restore()
+
+        opt.state &= ~QStyle.StateFlag.State_Selected
+        opt.state &= ~QStyle.StateFlag.State_HasFocus
+        opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
+
+        super().paint(painter, opt, index)

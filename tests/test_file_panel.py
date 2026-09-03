@@ -542,3 +542,129 @@ def test_drive_combo_box_many_items_and_file_panel_integration(qtbot, tmp_path):
     panel.current_model().shutdown()
 
 
+def test_file_table_view_background_click_deselects(qtbot, tmp_path):
+    """Clicking empty space below rows deselects all items."""
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    for i in range(4):
+        (tmp_path / f"test_{i}.txt").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model.rowCount() >= 4, timeout=2000)
+
+    view = FileTableView(model)
+    view.resize(500, 400)
+    view.show()
+    qtbot.addWidget(view)
+
+    model.select_all()
+    assert len(model.selected_indices) >= 4
+
+    # Click in empty area below the rows
+    empty_pos = QPointF(50, 350)
+    press_ev = QMouseEvent(QMouseEvent.Type.MouseButtonPress, empty_pos, empty_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    view.mousePressEvent(press_ev)
+
+    assert len(model.selected_indices) == 0
+
+    release_ev = QMouseEvent(QMouseEvent.Type.MouseButtonRelease, empty_pos, empty_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier)
+    view.mouseReleaseEvent(release_ev)
+
+    assert len(model.selected_indices) == 0
+    model.shutdown()
+
+
+def test_file_table_view_rubberband_drag_selection(qtbot, tmp_path):
+    """Dragging on empty canvas draws a rubberband and selects items within rectangle."""
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    for i in range(5):
+        (tmp_path / f"file_{i}.txt").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model.rowCount() >= 5, timeout=2000)
+
+    view = FileTableView(model)
+    view.resize(500, 400)
+    view.show()
+    qtbot.addWidget(view)
+
+    # Start rubberband from empty area below rows
+    start_pos = QPointF(50, 350)
+    press_ev = QMouseEvent(QMouseEvent.Type.MouseButtonPress, start_pos, start_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    view.mousePressEvent(press_ev)
+    assert view._rubberband_active is True
+
+    # Drag upwards to enclose row 1 and row 2 (row 0 is "..")
+    r1_top = view.rowViewportPosition(1)
+    end_pos = QPointF(300, r1_top + 2)
+    move_ev = QMouseEvent(QMouseEvent.Type.MouseMove, end_pos, end_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    view.mouseMoveEvent(move_ev)
+
+    assert 1 in model.selected_indices
+    assert 2 in model.selected_indices
+
+    # Release mouse
+    release_ev = QMouseEvent(QMouseEvent.Type.MouseButtonRelease, end_pos, end_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier)
+    view.mouseReleaseEvent(release_ev)
+    assert view._rubberband_active is False
+    assert 1 in model.selected_indices
+    assert 2 in model.selected_indices
+
+    model.shutdown()
+
+
+def test_file_table_view_cmd_ctrl_and_shift_click(qtbot, tmp_path):
+    """Cmd/Ctrl+Click toggles items and Shift+Click selects range."""
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    for i in range(6):
+        (tmp_path / f"doc_{i}.txt").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model.rowCount() >= 6, timeout=2000)
+
+    view = FileTableView(model)
+    view.space_pressed.connect(model.toggle_selection)
+    view.resize(500, 400)
+    view.show()
+    qtbot.addWidget(view)
+
+    pos1 = QPointF(view.visualRect(model.index(1, 0)).center())
+    pos3 = QPointF(view.visualRect(model.index(3, 0)).center())
+
+    # Ctrl+Click row 1
+    ev_ctrl1 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos1, pos1, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.ControlModifier)
+    view.mousePressEvent(ev_ctrl1)
+    assert 1 in model.selected_indices
+
+    # Cmd+Click row 3 (MetaModifier)
+    ev_cmd3 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos3, pos3, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.MetaModifier)
+    view.mousePressEvent(ev_cmd3)
+    assert 1 in model.selected_indices
+    assert 3 in model.selected_indices
+
+    # Deselect all by clicking background
+    empty_pos = QPointF(50, 350)
+    ev_bg = QMouseEvent(QMouseEvent.Type.MouseButtonPress, empty_pos, empty_pos, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    view.mousePressEvent(ev_bg)
+    assert len(model.selected_indices) == 0
+
+    # Normal click row 1 sets anchor
+    ev_click1 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos1, pos1, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    view.mousePressEvent(ev_click1)
+
+    # Shift+Click row 3 selects range [1..3]
+    ev_shift3 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos3, pos3, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.ShiftModifier)
+    view.mousePressEvent(ev_shift3)
+    assert {1, 2, 3}.issubset(model.selected_indices)
+
+    model.shutdown()
+
+

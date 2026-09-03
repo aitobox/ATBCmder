@@ -1,7 +1,14 @@
-CurrentVersion: 1.6.1
+CurrentVersion: 1.6.2
 
 Release Note:
 ===========
+
+## 1.6.2 (2026-09-03)
+
+- Selección por marco y mejoras de interacción: Soporte para selección múltiple arrastrando el ratón (Rubberband) en vistas de tabla y miniaturas, y deselección haciendo clic en espacios vacíos
+- Atajo de teclado global de ventana: Se añadió un atajo global configurable para mostrar/ocultar la ventana; corrección del registro de combinaciones de 4 teclas
+- Corrección de restauración de Dock y bandeja en macOS: Se solucionó el fallo por el que hacer clic en el Dock tras minimizar a la bandeja no restauraba correctamente la ventana
+- Mejoras de estabilidad y robustez: Corrección de posibles cuelgues en el ciclo de vida de hilos y objetos, fortalecimiento del VFS y estabilización de la suite de pruebas
 
 ## 1.6.1 (2026-08-27)
 

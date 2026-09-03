@@ -1,7 +1,14 @@
-CurrentVersion: 1.6.1
+CurrentVersion: 1.6.2
 
 Release Note:
 ===========
+
+## 1.6.2 (2026-09-03)
+
+- Sélection par rectangle élastique et interactions : Prise en charge de la sélection multiple par glisser-déposer de la souris (sélection élastique) en vue liste et miniatures, et désélection en cliquant dans le vide
+- Raccourci global de fenêtre et saisie de touches : Ajout d'un raccourci global configurable pour afficher/masquer la fenêtre ; correction de la détection des combinaisons à 4 touches
+- Restauration Dock et barre d'état macOS : Résolution du problème où le clic sur l'icône du Dock ne restaurait pas correctement la fenêtre principale après masquage dans la barre d'état
+- Renforcement de la stabilité : Correction des plantages potentiels de cycle de vie et de threads, renforcement du système VFS et fiabilisation des tests
 
 ## 1.6.1 (2026-08-27)
 

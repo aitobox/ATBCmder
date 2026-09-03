@@ -1,7 +1,14 @@
-CurrentVersion: 1.6.1
+CurrentVersion: 1.6.2
 
 Release Note:
 ===========
+
+## 1.6.2 (2026-09-03)
+
+- Rahmenauswahl & verbesserte Interaktion: Unterstützung für Bereichsauswahl per Maus-Drag (Rubberband Selection) in Tabellen- und Miniaturansichten sowie Aufhebung der Auswahl per Klick in freie Bereiche
+- Globaler Fenster-Hotkey & Tastenaufnahme: Neuer konfigurierbarer globaler Hotkey zum Ein-/Ausblenden des Fensters; Erfassung von 4-Tasten-Kombinationen in den Einstellungen behoben
+- macOS Dock- & Tray-Wiederherstellung: Problem behoben, bei dem das Klicken auf das Dock-Icon nach dem Minimieren in die Menüleiste das Fenster nicht zuverlässig wiederherstellte
+- Stabilitätsverbesserungen & Kernoptimierung: Potenzielle Abstürze beim Thread-Beenden behoben, VFS-Dateisysteme gehärtet und Test-Stabilität gesteigert
 
 ## 1.6.1 (2026-08-27)
 

@@ -1,7 +1,14 @@
-CurrentVersion: 1.6.1
+CurrentVersion: 1.6.2
 
 Release Note:
 ===========
+
+## 1.6.2 (2026-09-03)
+
+- Rubberband Drag Selection & Interaction: Added mouse rubberband drag selection in both File Table View and Thumbnail View, along with clicking empty space to deselect all
+- Global Window Hotkey & Shortcut Input: Added a configurable global hotkey to show/hide the application window; fixed 4-key modifier combinations input in hotkey settings
+- macOS Dock & Tray Restore Fix: Resolved an issue where clicking the Dock icon while minimized to the tray could fail to restore the main window or show a blank frame
+- Core Hardening & Stability Improvements: Fixed potential lifecycle segfaults, strengthened VFS backends, and stabilized thread teardown and test suites
 
 ## 1.6.1 (2026-08-27)
 

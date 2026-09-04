@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint, QSize, QRect
+from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint, QSize, QRect
 from PySide6.QtGui import (
     QKeyEvent, QKeySequence, QAction, QMouseEvent,
     QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics
@@ -866,6 +866,7 @@ class FilePanelTab(QWidget):
 
     def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left", tab_state: TabState | None = None) -> None:
         super().__init__(parent)
+        self.initial_path = initial_path
         self.lock_mode = "normal"
         self.tree_mode = "none"
         self.model = FileSystemModel(self)
@@ -1103,6 +1104,63 @@ class FilePanelTab(QWidget):
 class ATBTabBar(QTabBar):
     """Custom QTabBar ensuring comfortable right margin for tab close buttons."""
 
+    def __init__(self, parent: QWidget | None = None, panel: FilePanel | None = None) -> None:
+        super().__init__(parent)
+        self._panel = panel
+
+    def _get_panel(self) -> FilePanel | None:
+        if self._panel is not None:
+            return self._panel
+        p = self.parentWidget()
+        while p:
+            if isinstance(p, FilePanel):
+                return p
+            p = p.parentWidget()
+        return None
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        panel = self._get_panel()
+        if panel and Config().get("tabs", "activate_panel_on_click", default=True):
+            panel.activate()
+        if event.button() == Qt.MouseButton.MiddleButton and panel:
+            pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
+            tab_idx = self.tabAt(pos)
+            if tab_idx >= 0:
+                panel.activate()
+                panel.close_tab(tab_idx)
+                event.accept()
+                return
+        super().mousePressEvent(event)
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        panel = self._get_panel()
+        if event.button() == Qt.MouseButton.LeftButton and panel:
+            pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
+            tab_idx = self.tabAt(pos)
+            if tab_idx < 0:
+                panel.activate()
+                path = panel.current_model().current_path if panel.current_model() else ""
+                panel.add_tab(path)
+                event.accept()
+                return
+            else:
+                cfg = Config()
+                action = cfg.get("tabs", "action_on_double_click", default="favorite_tabs")
+                close_on_dbl = cfg.get("tabs", "close_on_doubleclick", default=False)
+                if close_on_dbl or action == "close_tab":
+                    panel.activate()
+                    panel.close_tab(tab_idx)
+                    event.accept()
+                    return
+                elif action == "favorite_tabs":
+                    win = panel.window()
+                    if hasattr(win, "cmd_LoadFavoriteTabs"):
+                        panel.activate()
+                        win.cmd_LoadFavoriteTabs()
+                        event.accept()
+                        return
+        super().mouseDoubleClickEvent(event)
+
     def tabLayoutChange(self) -> None:
         super().tabLayoutChange()
         self._adjust_close_buttons()
@@ -1188,7 +1246,7 @@ class FilePanel(QWidget):
         self.breadcrumb_bar.open_in_new_tab_requested.connect(self.add_tab)
         
         self.tab_widget = QTabWidget(self)
-        self.tab_bar = ATBTabBar(self.tab_widget)
+        self.tab_bar = ATBTabBar(self.tab_widget, panel=self)
         self.tab_widget.setTabBar(self.tab_bar)
         self.tab_widget.setTabsClosable(True)
         self.tab_widget.setMovable(True)
@@ -1363,6 +1421,8 @@ class FilePanel(QWidget):
         # Connections
         self.tab_widget.tabCloseRequested.connect(self.close_tab)
         self.tab_widget.currentChanged.connect(self._on_tab_changed)
+        self.tab_widget.tabBar().tabMoved.connect(self._on_tab_moved)
+        self.tab_widget.installEventFilter(self)
         self.path_edit.returnPressed.connect(self._on_path_edit_return_pressed)
         ThemeManager.instance().theme_changed.connect(self._update_theme_style)
         self._update_theme_style()
@@ -1391,6 +1451,15 @@ class FilePanel(QWidget):
             self.breadcrumb_bar.style().unpolish(self.breadcrumb_bar)
             self.breadcrumb_bar.style().polish(self.breadcrumb_bar)
             self.breadcrumb_bar.update()
+
+    def activate(self) -> None:
+        """Activate this panel in the main window and focus its current view."""
+        win = self.window()
+        if hasattr(win, "_set_active_panel"):
+            win._set_active_panel(self)
+        view = self.current_view()
+        if view:
+            view.setFocus()
 
     equal_clicked = Signal()
 
@@ -1601,64 +1670,101 @@ class FilePanel(QWidget):
     def _show_tab_bar_context_menu(self, pos: QPoint) -> None:
         from PySide6.QtWidgets import QMenu
         from atbcmder.core.favorite_tabs import FavoriteTabsManager
-        
+
+        # Ensure this panel is activated when showing tab context menu
+        self.activate()
+
         tab_idx = self.tab_widget.tabBar().tabAt(pos)
-        
+        has_tab = 0 <= tab_idx < len(self.tabs)
+        can_close = len(self.tabs) > 1
+
         menu = QMenu(self)
-        
+
+        # Determine target path for new tab: right-clicked tab's path or current panel path
+        target_path = ""
+        if has_tab and self.tabs[tab_idx].model:
+            target_path = self.tabs[tab_idx].model.current_path or getattr(self.tabs[tab_idx], "initial_path", "")
+        elif self.current_model():
+            target_path = self.current_model().current_path or getattr(self.current_tab(), "initial_path", "")
+
         # Standard tab actions
         act_new = menu.addAction(tr("New Tab"))
-        if hasattr(self.window(), "cmd_NewTab"):
-            act_new.triggered.connect(self.window().cmd_NewTab)
-            
+        act_new.triggered.connect(lambda: (self.activate(), self.add_tab(target_path)))
+
+        if hasattr(self.window(), "cmd_OpenDirInNewTab"):
+            act_open_dir = menu.addAction(tr("Open Current Directory in New Tab"))
+            act_open_dir.triggered.connect(lambda: (self.activate(), self.window().cmd_OpenDirInNewTab()))
+
         act_rename = menu.addAction(tr("Rename Tab"))
-        if tab_idx >= 0 and hasattr(self.window(), "cmd_RenameTab"):
-            # We would ideally select the tab first, or pass the index
-            act_rename.triggered.connect(lambda: (self.tab_widget.setCurrentIndex(tab_idx), self.window().cmd_RenameTab()))
-            
+        if has_tab and hasattr(self.window(), "cmd_RenameTab"):
+            act_rename.triggered.connect(lambda: (self.activate(), self.tab_widget.setCurrentIndex(tab_idx), self.window().cmd_RenameTab()))
+        else:
+            act_rename.setEnabled(False)
+
         menu.addSeparator()
-        
+
         act_close = menu.addAction(tr("Close Tab"))
-        if tab_idx >= 0:
-            act_close.triggered.connect(lambda: self.close_tab(tab_idx))
-            
+        if has_tab and can_close:
+            act_close.triggered.connect(lambda: (self.activate(), self.close_tab(tab_idx)))
+        else:
+            act_close.setEnabled(False)
+
+        act_close_other = menu.addAction(tr("Close Other Tabs"))
+        if has_tab and can_close:
+            target_tab = self.tabs[tab_idx]
+            def _close_other_tabs(checked: bool = False, keep_tab: FilePanelTab = target_tab) -> None:
+                self.activate()
+                for i in range(len(self.tabs) - 1, -1, -1):
+                    if self.tabs[i] is not keep_tab:
+                        self.close_tab(i)
+            act_close_other.triggered.connect(_close_other_tabs)
+        else:
+            act_close_other.setEnabled(False)
+
         if hasattr(self.window(), "cmd_CloseAllTabs"):
             act_close_all = menu.addAction(tr("Close All Tabs"))
-            act_close_all.triggered.connect(self.window().cmd_CloseAllTabs)
-            
+            if can_close:
+                act_close_all.triggered.connect(lambda: (self.activate(), self.window().cmd_CloseAllTabs()))
+            else:
+                act_close_all.setEnabled(False)
+
+        if hasattr(self.window(), "cmd_CloseDuplicateTabs"):
+            act_close_dup = menu.addAction(tr("Close Duplicate Tabs"))
+            act_close_dup.triggered.connect(lambda: (self.activate(), self.window().cmd_CloseDuplicateTabs()))
+
         menu.addSeparator()
-        
+
         # Save / Load standard tabs
         if hasattr(self.window(), "cmd_SaveTabs"):
             act_save = menu.addAction(tr("Save Tabs to File"))
-            act_save.triggered.connect(self.window().cmd_SaveTabs)
-            
+            act_save.triggered.connect(lambda: (self.activate(), self.window().cmd_SaveTabs()))
+
         if hasattr(self.window(), "cmd_LoadTabs"):
             act_load = menu.addAction(tr("Load Tabs from File"))
-            act_load.triggered.connect(self.window().cmd_LoadTabs)
-            
+            act_load.triggered.connect(lambda: (self.activate(), self.window().cmd_LoadTabs()))
+
         menu.addSeparator()
-        
+
         # Favorite Tabs
         if hasattr(self.window(), "cmd_SaveFavoriteTabs"):
             act_fav_save = menu.addAction(tr("Save current tabs to a New Favorite Tabs"))
-            act_fav_save.triggered.connect(self.window().cmd_SaveFavoriteTabs)
-            
+            act_fav_save.triggered.connect(lambda: (self.activate(), self.window().cmd_SaveFavoriteTabs()))
+
         if hasattr(self.window(), "_load_favorite_set"):
             fav_menu = menu.addMenu(tr("Load tabs from Favorite Tabs"))
             manager = FavoriteTabsManager()
             for s in manager.list_sets():
                 act = fav_menu.addAction(s.name)
                 # Capture the name in lambda closure
-                act.triggered.connect(lambda checked=False, name=s.name: self.window()._load_favorite_set(name))
-                
+                act.triggered.connect(lambda checked=False, name=s.name: (self.activate(), self.window()._load_favorite_set(name)))
+
         menu.addSeparator()
-        
+
         # Configurations
         if hasattr(self.window(), "cmd_ConfigFolderTabs"):
             act_conf_tabs = menu.addAction(tr("Configuration of folder tabs"))
             act_conf_tabs.triggered.connect(self.window().cmd_ConfigFolderTabs)
-            
+
         if hasattr(self.window(), "cmd_ConfigFavoriteTabs"):
             act_conf_fav = menu.addAction(tr("Configuration of Favorite Tabs"))
             act_conf_fav.triggered.connect(self.window().cmd_ConfigFavoriteTabs)
@@ -1821,6 +1927,8 @@ class FilePanel(QWidget):
         super().dropEvent(event)
 
     def close_tab(self, index: int) -> None:
+        if not (0 <= index < len(self.tabs)):
+            return
         if len(self.tabs) <= 1:
             return  # Keep at least one tab
         tab = self.tabs.pop(index)
@@ -1877,6 +1985,16 @@ class FilePanel(QWidget):
             window = self.window()
             if hasattr(window, "_update_view_actions_state"):
                 window._update_view_actions_state()
+            if hasattr(window, "active_panel") and window.active_panel == self:
+                view = self.current_view()
+                if view:
+                    view.setFocus()
+
+    def _on_tab_moved(self, from_idx: int, to_idx: int) -> None:
+        """Keep self.tabs in sync when tabs are reordered in QTabBar."""
+        if 0 <= from_idx < len(self.tabs) and 0 <= to_idx < len(self.tabs):
+            tab = self.tabs.pop(from_idx)
+            self.tabs.insert(to_idx, tab)
             
     def _on_tab_path_changed(self, path: str) -> None:
         sender = self.sender()
@@ -2188,6 +2306,32 @@ class FilePanel(QWidget):
             self._background_filter = (model._filter_text, options)
         else:
             self._background_filter = None
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if watched is self.tab_widget:
+            etype = event.type()
+            if etype == QEvent.Type.MouseButtonDblClick and event.button() == Qt.MouseButton.LeftButton:
+                pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
+                tb_geom = self.tab_bar.geometry()
+                if tb_geom.top() <= pos.y() <= tb_geom.bottom() + 4:
+                    self.activate()
+                    path = (self.current_model().current_path if self.current_model() else "") or getattr(self.current_tab(), "initial_path", "")
+                    self.add_tab(path)
+                    return True
+            elif etype == QEvent.Type.MouseButtonPress:
+                pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
+                tb_geom = self.tab_bar.geometry()
+                if tb_geom.top() <= pos.y() <= tb_geom.bottom() + 4:
+                    if Config().get("tabs", "activate_panel_on_click", default=True):
+                        self.activate()
+            elif etype == QEvent.Type.ContextMenu:
+                pos = event.pos() if hasattr(event, "pos") else QPoint(0, 0)
+                tb_geom = self.tab_bar.geometry()
+                if pos.x() < 0 or (tb_geom.top() <= pos.y() <= tb_geom.bottom() + 4):
+                    menu_pos = self.tab_bar.mapFromParent(pos) if pos.x() >= 0 else QPoint(0, 0)
+                    self._show_tab_bar_context_menu(menu_pos)
+                    return True
+        return super().eventFilter(watched, event)
 
     def focusInEvent(self, event: QEvent) -> None:
         super().focusInEvent(event)

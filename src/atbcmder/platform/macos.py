@@ -65,14 +65,17 @@ def build_mdfind_query(
     min_size: int = 0,
     max_size: int = -1,
     days_old: int = -1,
+    is_regex: bool = False,
 ) -> str:
     """Build a Spotlight mdfind query string based on standard search filters."""
     parts = []
     
     # Pattern
-    if pattern and pattern != "*":
-        patterns = [p.strip() for p in pattern.split(";") if p.strip()]
-        if patterns:
+    if not is_regex and pattern and pattern != "*":
+        raw_patterns = [p.strip() for p in pattern.split(";") if p.strip()]
+        if raw_patterns:
+            # If pattern has no wildcards (* or ?), wrap with * for fuzzy substring search
+            patterns = [p if ("*" in p or "?" in p) else f"*{p}*" for p in raw_patterns]
             # e.g., kMDItemDisplayName == "*.py"c
             p_queries = [f'kMDItemDisplayName == "{p}"c' for p in patterns]
             parts.append("(" + " || ".join(p_queries) + ")")

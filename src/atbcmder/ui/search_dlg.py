@@ -5,6 +5,7 @@ Allows finding files by pattern, size, date, content search, and feeds results b
 from __future__ import annotations
 
 import os
+import re
 import fnmatch
 import datetime
 from pathlib import Path
@@ -67,9 +68,16 @@ class SearchDialog(QDialog):
         
         self.pattern_input = QLineEdit("*", self.gen_group)
         self.pattern_input.textChanged.connect(self.instant_search_timer.start)
-        self.pattern_input.setPlaceholderText(tr("e.g. *.txt; *.py (semicolon separated)"))
+        self.regex_cb = QCheckBox(tr("Regular Expression"), self.gen_group)
+        self.regex_cb.setChecked(False)
+        self.regex_cb.toggled.connect(self._on_regex_toggled)
+        self._update_pattern_placeholder()
+
+        pattern_layout = QHBoxLayout()
+        pattern_layout.addWidget(self.pattern_input)
+        pattern_layout.addWidget(self.regex_cb)
         self.label_pattern = QLabel(tr("File names pattern:"))
-        gen_form.addRow(self.label_pattern, self.pattern_input)
+        gen_form.addRow(self.label_pattern, pattern_layout)
         
         options_layout.addWidget(self.gen_group)
         
@@ -159,6 +167,16 @@ class SearchDialog(QDialog):
         # Set splitter sizes
         splitter.setSizes([300, 250])
 
+    def _on_regex_toggled(self, checked: bool) -> None:
+        self._update_pattern_placeholder()
+        self.instant_search_timer.start()
+
+    def _update_pattern_placeholder(self) -> None:
+        if hasattr(self, "regex_cb") and self.regex_cb.isChecked():
+            self.pattern_input.setPlaceholderText(tr("e.g. ^test_.*\\.py$, \\d+ (regular expression)"))
+        else:
+            self.pattern_input.setPlaceholderText(tr("e.g. txt, test, *.py (wildcards & substrings)"))
+
     def _browse_dir(self) -> None:
         path = QFileDialog.getExistingDirectory(self, tr("Select Search Start Directory"), self.path_input.text())
         if path:
@@ -178,6 +196,17 @@ class SearchDialog(QDialog):
     def _start_search(self, worker_cls: type[BaseSearchWorker]) -> None:
         self._stop_search()
         
+        is_regex = self.regex_cb.isChecked()
+        pattern = self.pattern_input.text().strip()
+
+        # Check regex validity before launching search
+        if is_regex and pattern and pattern not in ("*", ".*"):
+            try:
+                re.compile(pattern)
+            except re.error as e:
+                self.status_label.setText(tr("Invalid regular expression: %s") % str(e))
+                return
+
         self.results_list.clear()
         self.deep_scan_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
@@ -191,12 +220,13 @@ class SearchDialog(QDialog):
         
         self.worker = worker_cls(
             start_dir=self.path_input.text(),
-            pattern=self.pattern_input.text().strip(),
+            pattern=pattern,
             content_text=self.content_input.text(),
             case_sensitive=self.case_sensitive_cb.isChecked(),
             min_size=min_bytes,
             max_size=max_bytes,
-            days_old=days_old
+            days_old=days_old,
+            is_regex=is_regex,
         )
         
         self.worker.file_found.connect(self._on_file_found)
@@ -258,7 +288,8 @@ class SearchDialog(QDialog):
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Find Files"))
         self.gen_group.setTitle(tr("General"))
-        self.pattern_input.setPlaceholderText(tr("e.g. *.txt; *.py (semicolon separated)"))
+        self._update_pattern_placeholder()
+        self.regex_cb.setText(tr("Regular Expression"))
         self.label_search_in.setText(tr("Search in directory:"))
         self.label_pattern.setText(tr("File names pattern:"))
         self.adv_group.setTitle(tr("Advanced Filters"))

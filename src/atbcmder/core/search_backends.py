@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import sys
+import re
 import fnmatch
 import datetime
 import subprocess
@@ -30,6 +31,7 @@ class BaseSearchWorker(QThread):
         min_size: int = 0,
         max_size: int = -1,
         days_old: int = -1,
+        is_regex: bool = False,
     ) -> None:
         super().__init__()
         self.start_dir = start_dir
@@ -39,6 +41,7 @@ class BaseSearchWorker(QThread):
         self.min_size = min_size
         self.max_size = max_size
         self.days_old = days_old
+        self.is_regex = is_regex
         self._cancelled = False
 
     def cancel(self) -> None:
@@ -50,7 +53,23 @@ class DeepScanWorker(BaseSearchWorker):
     def run(self) -> None:
         count = 0
         now = datetime.datetime.now()
-        
+
+        regex = None
+        patterns: list[str] = []
+        if self.pattern and self.pattern != "*":
+            if self.is_regex:
+                if self.pattern != ".*":
+                    try:
+                        regex = re.compile(self.pattern, re.IGNORECASE)
+                    except re.error as e:
+                        self.progress.emit(tr("Invalid regular expression: %s") % str(e))
+                        self.finished_search.emit(0, False)
+                        return
+            else:
+                raw_patterns = [p.strip() for p in self.pattern.split(";") if p.strip()]
+                # If a pattern doesn't contain * or ?, wrap with * for fuzzy substring search
+                patterns = [p if ("*" in p or "?" in p) else f"*{p}*" for p in raw_patterns]
+
         for root, dirs, files in os.walk(self.start_dir):
             if self._cancelled:
                 break
@@ -62,13 +81,13 @@ class DeepScanWorker(BaseSearchWorker):
                     break
                     
                 # Match pattern
-                if self.pattern and self.pattern != "*":
-                    # Simple support for semicolon separated patterns
-                    patterns = [p.strip() for p in self.pattern.split(";") if p.strip()]
-                    if patterns:
-                        matched = any(fnmatch.fnmatch(filename, p) for p in patterns)
-                        if not matched:
-                            continue
+                if self.is_regex:
+                    if regex is not None and not regex.search(filename):
+                        continue
+                elif patterns:
+                    matched = any(fnmatch.fnmatchcase(filename.lower(), p.lower()) for p in patterns)
+                    if not matched:
+                        continue
                         
                 filepath = os.path.join(root, filename)
                 
@@ -122,9 +141,23 @@ class SpotlightSearchWorker(BaseSearchWorker):
             return
 
         from ..platform.macos import build_mdfind_query
-        
+
+        regex = None
+        if self.is_regex and self.pattern and self.pattern not in ("*", ".*"):
+            try:
+                regex = re.compile(self.pattern, re.IGNORECASE)
+            except re.error as e:
+                self.progress.emit(tr("Invalid regular expression: %s") % str(e))
+                self.finished_search.emit(0, False)
+                return
+
         query_str = build_mdfind_query(
-            self.pattern, self.content_text, self.min_size, self.max_size, self.days_old
+            self.pattern,
+            self.content_text,
+            self.min_size,
+            self.max_size,
+            self.days_old,
+            is_regex=self.is_regex,
         )
         
         cmd = ["mdfind", "-onlyin", self.start_dir]
@@ -153,6 +186,10 @@ class SpotlightSearchWorker(BaseSearchWorker):
                     
                 filepath = line.strip()
                 if filepath:
+                    if regex is not None:
+                        filename = os.path.basename(filepath)
+                        if not regex.search(filename):
+                            continue
                     self.file_found.emit(filepath)
                     count += 1
                     

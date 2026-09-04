@@ -4565,6 +4565,10 @@ class MainWindow(QMainWindow):
         from .search_dlg import SearchDialog
         path = self.active_panel.current_model().current_path if self.active_panel.current_model() else os.getcwd()
         dlg = SearchDialog(path, self)
+        dlg.go_to_file_requested.connect(self._navigate_to_file)
+        dlg.view_file_requested.connect(self._on_search_view_file)
+        dlg.edit_file_requested.connect(self._on_search_edit_file)
+        dlg.feed_to_listbox_requested.connect(self._on_search_feed_to_listbox)
         self._search_dialogs.append(dlg)
         dlg.show()
 
@@ -5318,6 +5322,9 @@ class MainWindow(QMainWindow):
             return
         dlg = SearchDialog(model.current_path, self)
         dlg.go_to_file_requested.connect(self._navigate_to_file)
+        dlg.view_file_requested.connect(self._on_search_view_file)
+        dlg.edit_file_requested.connect(self._on_search_edit_file)
+        dlg.feed_to_listbox_requested.connect(self._on_search_feed_to_listbox)
         dlg.exec()
 
     def _navigate_to_file(self, filepath: str) -> None:
@@ -5336,6 +5343,34 @@ class MainWindow(QMainWindow):
                     if view:
                         view.setCurrentIndex(model.index(idx, 0))
                         view.scrollTo(model.index(idx, 0))
+
+    def _on_search_view_file(self, filepath: str) -> None:
+        if not filepath or not os.path.exists(filepath):
+            return
+        if filepath.lower().endswith(AUDIO_EXTS):
+            if self._active_audio_player:
+                self._active_audio_player.append_tracks([filepath])
+            else:
+                self._active_audio_player = AudioPlayerDialog([filepath], 0, self)
+                self._active_audio_player.background_requested.connect(self._on_audio_background_requested)
+                self._active_audio_player.track_changed.connect(self._on_audio_track_changed)
+                self._active_audio_player.finished.connect(self._on_audio_player_finished)
+                self._active_audio_player.show()
+            return
+        if is_image_file(filepath):
+            self._show_viewer(ImageViewerDialog(filepath, [filepath], 0, self))
+            return
+        self._show_viewer(UniversalViewerDialog(filepath, self))
+
+    def _on_search_edit_file(self, filepath: str) -> None:
+        if not filepath or not os.path.exists(filepath):
+            return
+        self._open_editor(filepath)
+
+    def _on_search_feed_to_listbox(self, filepaths: list[str]) -> None:
+        if not filepaths:
+            return
+        self.active_panel.add_search_results_tab(filepaths)
 
     def cmd_MultiRename(self) -> None:
         sources = self._get_selected_or_current_paths()

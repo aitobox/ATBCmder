@@ -1686,6 +1686,8 @@ class FilePanel(QWidget):
     def _get_tab_title(self, path: str) -> str:
         if not path:
             return ""
+        if path.startswith("search://"):
+            return tr("Search Results")
         clean_path = path.rstrip("/")
         if clean_path.startswith("vfs://"):
             name = os.path.basename(clean_path)
@@ -1718,6 +1720,31 @@ class FilePanel(QWidget):
         if idx >= 0:
             self.tab_widget.setTabToolTip(idx, path)
         self.tab_widget.setCurrentWidget(tab)
+
+    def add_search_results_tab(self, filepaths: list[str], title: str = "Search Results") -> None:
+        """Create a new tab and populate it with search results."""
+        tab = FilePanelTab("search://Search Results", self, side=self._side)
+        tab.path_changed.connect(self._on_tab_path_changed)
+        tab.activated_entry.connect(self._on_entry_activated)
+        tab.model.status_changed.connect(lambda msg, t=tab: self._on_tab_status_changed(t, msg))
+        tab.files_dropped.connect(self.files_dropped.emit)
+        if hasattr(tab, "active_item_changed"):
+            tab.active_item_changed.connect(self.active_item_changed.emit)
+        if hasattr(tab, "drop_requested"):
+            tab.drop_requested.connect(self.drop_requested.emit)
+        tab.quick_search_triggered.connect(self._on_quick_search_triggered)
+        tab.model.load_error.connect(lambda msg, t=tab: self._on_tab_load_error(t, msg))
+        tab.loading_changed.connect(lambda loading, t=tab: self._on_tab_loading_changed(t, loading))
+        tab.model_error.connect(lambda msg, t=tab: self._on_tab_model_error(t, msg))
+
+        self.tabs.append(tab)
+        tab_title = tr("Search Results")
+        self.tab_widget.addTab(tab, tab_title)
+        idx = self.tab_widget.indexOf(tab)
+        if idx >= 0:
+            self.tab_widget.setTabToolTip(idx, f"{len(filepaths)} files")
+        self.tab_widget.setCurrentWidget(tab)
+        tab.model.set_search_results(filepaths, search_name=title)
 
     def _on_tab_status_changed(self, tab: FilePanelTab, msg: str) -> None:
         if tab == self.current_tab():

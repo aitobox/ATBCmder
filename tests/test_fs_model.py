@@ -381,3 +381,22 @@ def test_toggle_range_selection(qtbot, tmp_path):
     assert 5 in model._selected
 
     model.shutdown()
+
+
+def test_set_search_results(tmp_path):
+    f1 = tmp_path / "file1.txt"
+    f2 = tmp_path / "file2.py"
+    f1.write_text("hello")
+    f2.write_text("world")
+
+    model = FileSystemModel()
+    model.set_search_results([str(f1), str(f2)], search_name="My Search")
+    assert model.current_path == "search://My Search"
+    assert model.rowCount() == 2
+    assert model.entry_at(0).name == "file1.txt"
+    assert model.entry_at(0).path == str(f1)
+    assert model.entry_at(1).name == "file2.py"
+    assert model.entry_at(1).path == str(f2)
+    idx_path = model.index(0, 6)
+    assert model.data(idx_path) == str(f1)
+    model.shutdown()

@@ -55,3 +55,90 @@ def test_search_dlg_invalid_regex_status_message(qtbot, tmp_path):
 
     assert "Invalid regular expression" in dlg.status_label.text()
     assert dlg.worker is None or not dlg.worker.isRunning()
+
+
+def test_search_dlg_buttons_and_signals(qtbot, tmp_path):
+    f1 = str(tmp_path / "result1.txt")
+    f2 = str(tmp_path / "result2.py")
+
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    # Initial states
+    assert not dlg.go_to_btn.isEnabled()
+    assert not dlg.view_btn.isEnabled()
+    assert not dlg.edit_btn.isEnabled()
+    assert not dlg.feed_to_listbox_btn.isEnabled()
+
+    # Simulate files found
+    dlg._on_file_found(f1)
+    dlg._on_file_found(f2)
+    assert dlg.feed_to_listbox_btn.isEnabled()
+    assert not dlg.go_to_btn.isEnabled()  # nothing selected yet
+
+    # Select first item
+    dlg.results_list.setCurrentRow(0)
+    assert dlg.go_to_btn.isEnabled()
+    assert dlg.view_btn.isEnabled()
+    assert dlg.edit_btn.isEnabled()
+
+    # Test view_file_requested signal
+    with qtbot.waitSignal(dlg.view_file_requested) as blocker:
+        dlg.view_btn.click()
+    assert blocker.args == [f1]
+
+    # Test edit_file_requested signal
+    with qtbot.waitSignal(dlg.edit_file_requested) as blocker:
+        dlg.edit_btn.click()
+    assert blocker.args == [f1]
+
+    # Test F3 shortcut
+    with qtbot.waitSignal(dlg.view_file_requested) as blocker:
+        dlg.f3_shortcut.activated.emit()
+    assert blocker.args == [f1]
+
+    # Test F4 shortcut
+    with qtbot.waitSignal(dlg.edit_file_requested) as blocker:
+        dlg.f4_shortcut.activated.emit()
+    assert blocker.args == [f1]
+
+    # Test feed_to_listbox_requested signal
+    with qtbot.waitSignal(dlg.feed_to_listbox_requested) as blocker:
+        dlg.feed_to_listbox_btn.click()
+    assert blocker.args == [[f1, f2]]
+
+    # Test go_to_file_requested signal via item activation
+    with qtbot.waitSignal(dlg.go_to_file_requested) as blocker:
+        dlg._on_item_activated(dlg.results_list.item(1))
+    assert blocker.args == [f2]
+
+
+def test_search_dlg_session_state_memory(qtbot, tmp_path):
+    dlg1 = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg1)
+
+    dlg1.pattern_input.setText("*.custom")
+    dlg1.regex_cb.setChecked(True)
+    dlg1.done(1)
+
+    dlg2 = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg2)
+
+    assert dlg2.pattern_input.text() == "*.custom"
+    assert dlg2.regex_cb.isChecked() is True
+
+    # Reset static session state for other tests
+    SearchDialog._last_pattern = "*"
+    SearchDialog._last_is_regex = False
+
+
+def test_search_dlg_enter_triggers_search(qtbot, tmp_path):
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    searches_started = []
+    dlg._start_search = lambda backend: searches_started.append(backend)
+
+    dlg._trigger_enter_search()
+    assert len(searches_started) == 1
+

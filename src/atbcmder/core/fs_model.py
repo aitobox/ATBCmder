@@ -1393,6 +1393,44 @@ class FileSystemModel(QAbstractTableModel):
         )
         return True
 
+    def set_search_results(
+        self,
+        filepaths: list[str],
+        search_name: str = "Search Results",
+    ) -> None:
+        """Load a list of search result file paths into the model."""
+        entries: list[FileEntry] = []
+        for fp in filepaths:
+            if not os.path.exists(fp) and not os.path.islink(fp):
+                continue
+            fe = FileEntry(filepath=fp)
+            fe.rel_dir = os.path.dirname(fp)
+            entries.append(fe)
+
+        self._loader_token += 1
+        if is_thread_running(self._loader):
+            try:
+                self._loader.cancel()
+            except (TypeError, RuntimeError):
+                pass
+        watched = self._watcher.directories()
+        if watched:
+            self._watcher.removePaths(watched)
+
+        self.beginResetModel()
+        self._path = f"search://{search_name}"
+        self._all_entries = list(entries)
+        self._entries = list(entries)
+        self._selected.clear()
+        self._active_row = 0 if entries else -1
+        self._filter_text = ""
+        self.endResetModel()
+        self.path_changed.emit(self._path)
+        self._emit_selection_changed()
+        if self._active_row >= 0:
+            self.cursor_restored.emit(self._active_row)
+        self.status_changed.emit(tr("%d search result(s)") % len(entries))
+
     def toggle_selection(self, row: int) -> None:
         if 0 <= row < len(self._entries):
             if self._entries[row].name == "..":
@@ -2122,6 +2160,8 @@ class FileSystemModel(QAbstractTableModel):
         if col == COL_IDX.get("owner", 5):
             return entry.owner
         if col == COL_IDX.get("path", 6):
+            if entry.path:
+                return entry.path
             if entry.rel_dir and entry.rel_dir != ".":
                 return entry.rel_dir + "/" + entry.name
             return entry.name

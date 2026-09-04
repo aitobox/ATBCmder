@@ -668,3 +668,20 @@ def test_file_table_view_cmd_ctrl_and_shift_click(qtbot, tmp_path):
     model.shutdown()
 
 
+def test_file_panel_add_search_results_tab(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanel
+    panel = FilePanel(str(tmp_path), side="left")
+    qtbot.addWidget(panel)
+
+    f1 = tmp_path / "a.txt"
+    f2 = tmp_path / "b.log"
+    f1.write_text("1")
+    f2.write_text("2")
+
+    panel.add_search_results_tab([str(f1), str(f2)], title="Custom Search")
+    assert len(panel.tabs) == 2
+    curr_tab = panel.current_tab()
+    assert curr_tab.model.current_path == "search://Custom Search"
+    assert curr_tab.model.rowCount() == 2
+
+

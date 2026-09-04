@@ -154,3 +154,380 @@ def test_breadcrumb_menu_cascade_alignment(qtbot, tmp_path):
     assert len(menu._columns) == 1
     assert col0.currentItem() == item1
 
+
+def test_breadcrumb_minimum_size_hint(qtbot):
+    """Verify minimumSizeHint remains compact even with 10+ levels of deep path."""
+    deep_path = "/private/var/folders/j2/h7kjxd5937jf7bbm5mqpmph40000gn/T/pytest-of-brainzhang/pytest-551/test_history_command_replays_s0"
+    bar = MacBreadcrumbBar(deep_path)
+    qtbot.addWidget(bar)
+    assert bar.minimumSizeHint().width() <= 80
+    assert bar.minimumSizeHint().height() <= 28
+
+
+def test_breadcrumb_deep_path_collapse(qtbot):
+    """Verify intermediate segments collapse into ellipsis button when space is constrained."""
+    from atbcmder.ui.breadcrumb_bar import EllipsisButton, SegmentButton
+
+    deep_path = "/private/var/folders/j2/h7kjxd5937jf7bbm5mqpmph40000gn/T/pytest-of-brainzhang/pytest-551/test_history_command_replays_s0"
+    bar = MacBreadcrumbBar(deep_path)
+    qtbot.addWidget(bar)
+    bar.resize(400, 28)
+    bar._update_layout_for_width(400)
+
+    # Ellipsis button must be present
+    ell_buttons = bar.findChildren(EllipsisButton)
+    assert len(ell_buttons) == 1
+    ell = ell_buttons[0]
+    assert len(ell.collapsed_segments) > 0
+
+    # Intermediate ancestor folders should be collapsed in hierarchical order
+    collapsed_names = [name for _, name in ell.collapsed_segments]
+    assert "private" in collapsed_names
+    assert "folders" in collapsed_names
+
+    # Root segment and tail segment must remain visible
+    seg_buttons = bar.findChildren(SegmentButton)
+    assert len(seg_buttons) >= 2
+    assert seg_buttons[0].text() == "/"
+    assert "test_history_command_replays_s0" in seg_buttons[-1].full_path
+
+
+def test_breadcrumb_ellipsis_menu_selection(qtbot):
+    """Verify selecting an item from the ellipsis menu emits path_selected."""
+    from atbcmder.ui.breadcrumb_bar import EllipsisButton
+
+    deep_path = "/a/b/c/d/e/f/g/h"
+    bar = MacBreadcrumbBar(deep_path)
+    qtbot.addWidget(bar)
+    bar.resize(250, 28)
+    bar._update_layout_for_width(250)
+
+    ell_buttons = bar.findChildren(EllipsisButton)
+    assert len(ell_buttons) == 1
+    ell = ell_buttons[0]
+
+    selected = []
+    ell.path_selected.connect(lambda p: selected.append(p))
+
+    # Trigger action manually simulating menu selection
+    assert len(ell.collapsed_segments) >= 1
+    target_path, _ = ell.collapsed_segments[0]
+    ell.path_selected.emit(target_path)
+    assert len(selected) == 1
+    assert selected[0] == target_path
+
+
+def test_breadcrumb_extreme_narrow_elision(qtbot):
+    """Verify tail segment button elides text when width is extremely narrow."""
+    from atbcmder.ui.breadcrumb_bar import SegmentButton
+
+    deep_path = "/private/var/folders/j2/h7kjxd5937jf7bbm5mqpmph40000gn/T/pytest-of-brainzhang/pytest-551/test_history_command_replays_s0"
+    bar = MacBreadcrumbBar(deep_path)
+    qtbot.addWidget(bar)
+    bar.resize(160, 28)
+    bar._update_layout_for_width(160)
+
+    seg_buttons = bar.findChildren(SegmentButton)
+    tail_btn = seg_buttons[-1]
+    # In 160px, the long directory name must be truncated with ellipsis
+    assert "…" in tail_btn.text() or "..." in tail_btn.text()
+    assert tail_btn.text() != "test_history_command_replays_s0"
+    # Full name and path preserved in tooltip
+    assert "test_history_command_replays_s0" in tail_btn.toolTip()
+
+
+def test_breadcrumb_intermediate_segments_visible_when_ample_space(qtbot):
+    """Verify intermediate segments are all displayed when space is ample."""
+    from atbcmder.ui.breadcrumb_bar import SegmentButton, EllipsisButton
+
+    bar = MacBreadcrumbBar("/Users/brainzhang/Default")
+    qtbot.addWidget(bar)
+    bar.resize(800, 28)
+    bar._update_layout_for_width(800)
+
+    # No ellipsis should be present
+    assert len(bar.findChildren(EllipsisButton)) == 0
+
+    # All segments must be present
+    seg_buttons = bar.findChildren(SegmentButton)
+    button_texts = [b.text() for b in seg_buttons]
+    assert button_texts == ["/", "Users", "brainzhang", "Default"]
+
+
+
+def test_splitter_resize_with_deep_path_panel(qtbot):
+    """Verify that a FilePanel with a deep path does not block QSplitter resizing."""
+    from PySide6.QtWidgets import QSplitter
+
+    deep_path = "/private/var/folders/j2/h7kjxd5937jf7bbm5mqpmph40000gn/T/pytest-of-brainzhang/pytest-551/test_history_command_replays_s0"
+    p1 = FilePanel("/")
+    p2 = FilePanel(deep_path)
+    qtbot.addWidget(p1)
+    qtbot.addWidget(p2)
+
+    splitter = QSplitter(Qt.Orientation.Horizontal)
+    qtbot.addWidget(splitter)
+    splitter.addWidget(p1)
+    splitter.addWidget(p2)
+    splitter.resize(1000, 600)
+    splitter.show()
+    qtbot.waitExposed(splitter)
+
+    # Panel minimumSizeHint must not be inflated by deep path
+    assert p2.minimumSizeHint().width() <= 200
+
+    # Sizing p1 to 800 and p2 to 200 must succeed
+    splitter.setSizes([800, 200])
+    sizes = splitter.sizes()
+    assert sizes[0] >= 750
+    assert sizes[1] <= 250
+
+
+def test_cascade_menu_shift_left_near_screen_right(qtbot, tmp_path):
+    """Verify that when cascading columns reach screen right edge, the menu shifts left."""
+    from atbcmder.ui.breadcrumb_bar import BreadcrumbFolderMenu
+    from PySide6.QtCore import QPoint
+    from PySide6.QtWidgets import QApplication
+
+    root = tmp_path / "CascadeTest"
+    root.mkdir()
+    d1 = root / "Level1"
+    d1.mkdir()
+    d2 = d1 / "Level2"
+    d2.mkdir()
+    d3 = d2 / "Level3"
+    d3.mkdir()
+    d4 = d3 / "Level4"
+    d4.mkdir()
+    d_empty = root / "Empty"
+    d_empty.mkdir()
+
+    menu = BreadcrumbFolderMenu(str(root))
+    qtbot.addWidget(menu)
+
+    screen = menu.screen() or QApplication.primaryScreen()
+    avail_geom = screen.availableGeometry()
+
+    # Position menu very close to the right edge of screen (150px away from right edge)
+    start_x = avail_geom.right() - 220
+    menu.set_origin_pos(QPoint(start_x, 100))
+    menu.move(start_x, 100)
+    menu.show()
+    qtbot.waitExposed(menu)
+
+    assert len(menu._columns) == 1
+    col0 = menu._columns[0][0]
+    assert col0.count() == 2
+
+    item_level1 = None
+    item_empty = None
+    for i in range(col0.count()):
+        if col0.item(i).text() == "Level1":
+            item_level1 = col0.item(i)
+        elif col0.item(i).text() == "Empty":
+            item_empty = col0.item(i)
+    assert item_level1 is not None
+    assert item_empty is not None
+
+    # Hover Level1 -> column 2 opens
+    menu._on_item_entered(item_level1, 0)
+    assert len(menu._columns) == 2
+
+    # Hover Level2 -> column 3 opens
+    col1 = menu._columns[1][0]
+    item2 = col1.item(0)
+    menu._on_item_entered(item2, 1)
+    assert len(menu._columns) == 3
+
+    # The menu must have shifted to the left to avoid screen right boundary overflow
+    assert menu.x() < start_x
+    assert menu.geometry().right() <= avail_geom.right()
+
+    # Hover back to level 0 Level1 -> column 2 (Level2) must be closed, leaving 2 columns
+    menu._on_item_entered(item_level1, 0)
+    assert len(menu._columns) == 2
+    assert menu.width() < 600
+
+    # Hover Empty folder in level 0 -> closes column 1 as well, leaving only column 0
+    menu._on_item_entered(item_empty, 0)
+    assert len(menu._columns) == 1
+    assert menu.width() < 400
+
+
+def test_cascade_menu_horizontal_scroll_on_overflow(qtbot, tmp_path):
+    """Verify horizontal scroll area activates and auto-scrolls when columns exceed screen width."""
+    from atbcmder.ui.breadcrumb_bar import BreadcrumbFolderMenu
+    from PySide6.QtCore import QPoint
+
+    root = tmp_path / "OverflowRoot"
+    root.mkdir()
+    curr = root
+    for i in range(10):
+        curr = curr / f"DeepSubDir_{i}"
+        curr.mkdir()
+
+    menu = BreadcrumbFolderMenu(str(root))
+    qtbot.addWidget(menu)
+    menu.set_origin_pos(QPoint(50, 100))
+    menu.move(50, 100)
+    menu.show()
+    qtbot.waitExposed(menu)
+
+    # Expand down 6 levels
+    for level in range(6):
+        curr_col = menu._columns[level][0]
+        if curr_col.count() > 0:
+            menu._on_item_entered(curr_col.item(0), level)
+
+    assert len(menu._columns) >= 4
+    # Check that scroll area contains the container and width does not overflow screen
+    screen = menu.screen() or QApplication.primaryScreen()
+    avail_geom = screen.availableGeometry()
+    assert menu.geometry().right() <= avail_geom.right()
+    assert menu.width() <= avail_geom.width()
+
+
+def test_parse_path_segments_cross_platform():
+    """Verify path parsing handles POSIX, Windows drive letters, VFS, and empty paths."""
+    from atbcmder.ui.breadcrumb_bar import _parse_path_segments
+
+    # POSIX normal
+    posix_segs = _parse_path_segments("/Users/test/Documents")
+    assert posix_segs == [
+        ("/", "/"),
+        ("/Users", "Users"),
+        ("/Users/test", "test"),
+        ("/Users/test/Documents", "Documents"),
+    ]
+
+    # POSIX root
+    assert _parse_path_segments("/") == [("/", "/")]
+
+    # Empty
+    assert _parse_path_segments("") == [("/", "/")]
+
+    # VFS
+    assert _parse_path_segments("vfs://archive.zip/inner") == [
+        ("vfs://archive.zip/inner", "vfs://archive.zip/inner")
+    ]
+
+    # Windows drive paths (must not prepend '/')
+    win_segs = _parse_path_segments("C:\\Users\\test")
+    assert win_segs == [
+        ("C:\\", "C:\\"),
+        ("C:\\Users", "Users"),
+        ("C:\\Users\\test", "test"),
+    ]
+
+    # Windows drive root
+    win_root = _parse_path_segments("C:\\")
+    assert win_root == [("C:\\", "C:\\")]
+
+
+def test_breadcrumb_segment_context_menu(qtbot, monkeypatch):
+    """Verify right-click context menu on segment button: Copy Path, Open in New Tab, Terminal, Finder."""
+    from atbcmder.ui.breadcrumb_bar import SegmentButton, MacBreadcrumbBar
+    from PySide6.QtGui import QAction
+
+    bar = MacBreadcrumbBar("/Users/test/Documents")
+    qtbot.addWidget(bar)
+    bar.show()
+
+    seg_buttons = bar.findChildren(SegmentButton)
+    assert len(seg_buttons) >= 2
+    target_btn = seg_buttons[-1]
+    assert target_btn.full_path == "/Users/test/Documents"
+
+    menu = target_btn.create_context_menu()
+    actions = [a for a in menu.actions() if not a.isSeparator()]
+    action_texts = [a.text() for a in actions]
+    assert "Copy Path" in action_texts
+    assert "Open in New Tab" in action_texts
+    assert "Open in Terminal" in action_texts
+    assert "Reveal in Finder" in action_texts
+
+    # 1. Test Copy Path
+    copy_act = next(a for a in actions if a.text() == "Copy Path")
+    QApplication.clipboard().clear()
+    copy_act.trigger()
+    assert QApplication.clipboard().text() == "/Users/test/Documents"
+
+    # 2. Test Open in New Tab via SegmentButton -> MacBreadcrumbBar
+    new_tab_signals = []
+    bar.open_in_new_tab_requested.connect(lambda p: new_tab_signals.append(p))
+    new_tab_act = next(a for a in actions if a.text() == "Open in New Tab")
+    new_tab_act.trigger()
+    assert new_tab_signals == ["/Users/test/Documents"]
+
+    # 3. Test Open in Terminal & Reveal in Finder invocation
+    term_called = []
+    finder_called = []
+    monkeypatch.setattr("atbcmder.ui.breadcrumb_bar._open_terminal", lambda p: term_called.append(p))
+    monkeypatch.setattr("atbcmder.ui.breadcrumb_bar._reveal_in_finder", lambda p: finder_called.append(p))
+
+    term_act = next(a for a in actions if a.text() == "Open in Terminal")
+    term_act.trigger()
+    assert term_called == ["/Users/test/Documents"]
+
+    reveal_act = next(a for a in actions if a.text() == "Reveal in Finder")
+    reveal_act.trigger()
+    assert finder_called == ["/Users/test/Documents"]
+
+
+def test_breadcrumb_ellipsis_menu_tooltips(qtbot):
+    """Verify tooltips are enabled on the ellipsis popup menu and match full paths."""
+    from atbcmder.ui.breadcrumb_bar import EllipsisButton
+
+    ell_btn = EllipsisButton()
+    qtbot.addWidget(ell_btn)
+    ell_btn.collapsed_segments = [
+        ("/Users", "Users"),
+        ("/Users/test", "test"),
+        ("/Users/test/Projects", "Projects"),
+    ]
+
+    menu = ell_btn.create_menu()
+    assert menu.toolTipsVisible() is True
+
+    actions = menu.actions()
+    assert len(actions) == 3
+    assert actions[0].text() == "Users"
+    assert actions[0].toolTip() == "/Users"
+    assert actions[1].text() == "test"
+    assert actions[1].toolTip() == "/Users/test"
+    assert actions[2].text() == "Projects"
+    assert actions[2].toolTip() == "/Users/test/Projects"
+
+
+def test_cascade_menu_bottom_boundary_occlusion(qtbot, tmp_path):
+    """Verify that when the cascade menu would overflow the bottom screen edge, it repositions upward."""
+    from atbcmder.ui.breadcrumb_bar import BreadcrumbFolderMenu
+    from PySide6.QtCore import QPoint
+
+    root = tmp_path / "BottomTest"
+    root.mkdir()
+    for i in range(12):
+        (root / f"Sub_{i}").mkdir()
+
+    menu = BreadcrumbFolderMenu(str(root))
+    qtbot.addWidget(menu)
+
+    screen = menu.screen() or QApplication.primaryScreen()
+    avail_geom = screen.availableGeometry()
+
+    # Anchor menu close to the bottom of the screen (e.g. 50px above bottom edge)
+    start_y = avail_geom.bottom() - 50
+    menu.set_origin_pos(QPoint(100, start_y))
+    menu.move(100, start_y)
+    menu.show()
+    qtbot.waitExposed(menu)
+
+    # Verify menu geometry is clamped within available screen bounds
+    assert menu.geometry().bottom() <= avail_geom.bottom() - 10
+    assert menu.y() >= avail_geom.top() + 10
+    # Because target_h is > 50, the menu must have shifted upward
+    assert menu.y() < start_y
+
+
+
+

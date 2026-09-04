@@ -1185,6 +1185,7 @@ class FilePanel(QWidget):
         
         self.breadcrumb_bar = MacBreadcrumbBar(initial_path, self)
         self.breadcrumb_bar.path_selected.connect(self._on_breadcrumb_path_selected)
+        self.breadcrumb_bar.open_in_new_tab_requested.connect(self.add_tab)
         
         self.tab_widget = QTabWidget(self)
         self.tab_bar = ATBTabBar(self.tab_widget)
@@ -1374,6 +1375,11 @@ class FilePanel(QWidget):
         
         # Set focus proxy
         self.setFocusProxy(self.tab_widget)
+        self.setMinimumWidth(120)
+
+    def minimumSizeHint(self) -> QSize:
+        """Allow panel to be resized gracefully by splitters down to compact widths."""
+        return QSize(150, 150)
 
     def set_active_appearance(self, active: bool) -> None:
         """Update active panel visual indicator on container and breadcrumb bar."""

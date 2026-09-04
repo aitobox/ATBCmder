@@ -2,13 +2,20 @@
 from __future__ import annotations
 
 import os
+import sys
+import logging
+import subprocess
 from PySide6.QtCore import Qt, Signal, QFileInfo, QSize, QPoint, QTimer, QRect
-from PySide6.QtGui import QKeyEvent, QMouseEvent, QPainter, QColor, QFontMetrics
+from PySide6.QtGui import (
+    QKeyEvent, QMouseEvent, QContextMenuEvent, QAction, QPainter, QColor,
+    QFontMetrics, QFont, QResizeEvent
+)
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
     QToolButton, QLabel, QFrame, QSizePolicy, QMenu,
     QFileIconProvider, QWidgetAction, QListWidget, QListWidgetItem,
-    QStyledItemDelegate, QStyleOptionViewItem, QStyle, QApplication, QVBoxLayout
+    QStyledItemDelegate, QStyleOptionViewItem, QStyle, QApplication, QVBoxLayout,
+    QScrollArea
 )
 
 
@@ -19,27 +26,62 @@ def _parse_path_segments(path: str) -> list[tuple[str, str]]:
     """
     if not path:
         return [("/", "/")]
-    
-    clean_path = os.path.normpath(path)
-    if clean_path == "/":
-        return [("/", "/")]
-    
-    if clean_path.startswith("vfs://"):
-        return [(clean_path, clean_path)]
+
+    if path.startswith("vfs://"):
+        return [(path, path)]
+
+    import ntpath
+    path_module = ntpath if (len(path) >= 2 and path[1] == ":" and path[0].isalpha()) else os.path
+
+    clean_path = path_module.normpath(path)
+    if clean_path in ("/", "\\", ""):
+        return [(clean_path or "/", clean_path or "/")]
 
     curr = clean_path
     subpaths = []
-    while curr and curr != "/":
-        name = os.path.basename(curr) or curr
-        subpaths.append((curr, name))
-        parent = os.path.dirname(curr)
-        if parent == curr:
+    while curr:
+        parent = path_module.dirname(curr)
+        if parent == curr or not parent:
+            name = curr
+            subpaths.append((curr, name))
             break
+        name = path_module.basename(curr) or curr
+        subpaths.append((curr, name))
         curr = parent
 
-    subpaths.append(("/", "/"))
     subpaths.reverse()
     return subpaths
+
+
+def _open_terminal(path: str) -> None:
+    """Launch system terminal at specified directory."""
+    if not os.path.exists(path):
+        return
+    try:
+        if sys.platform == "darwin":
+            subprocess.run(["open", "-a", "Terminal", path], check=False)
+        elif sys.platform == "win32":
+            subprocess.Popen(["cmd.exe"], cwd=path, creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+        else:
+            term = os.environ.get("TERMINAL") or "x-terminal-emulator"
+            subprocess.Popen([term], cwd=path)
+    except Exception as e:
+        logging.getLogger(__name__).error(f"Failed to open terminal at {path}: {e}")
+
+
+def _reveal_in_finder(path: str) -> None:
+    """Reveal the specified path in system file manager."""
+    if not os.path.exists(path):
+        return
+    try:
+        if sys.platform == "darwin":
+            subprocess.run(["open", "-R", path], check=False)
+        elif sys.platform == "win32":
+            subprocess.run(["explorer", f"/select,{os.path.normpath(path)}"], check=False)
+        else:
+            subprocess.run(["xdg-open", path if os.path.isdir(path) else os.path.dirname(path)], check=False)
+    except Exception as e:
+        logging.getLogger(__name__).error(f"Failed to reveal {path} in file manager: {e}")
 
 
 class BreadcrumbLineEdit(QLineEdit):
@@ -60,16 +102,117 @@ class BreadcrumbLineEdit(QLineEdit):
 
 class SegmentButton(QToolButton):
     """Button representing a single segment in the path bar."""
+    open_in_new_tab_requested = Signal(str)
 
     def __init__(self, text: str, full_path: str, is_last: bool, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.full_path = full_path
         self.is_last = is_last
+        self.raw_text = text
         self.setText(text)
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.setToolTip(full_path)
         self._update_style()
+
+    def set_display_text(self, display_text: str) -> None:
+        self.setText(display_text)
+        if display_text != self.raw_text:
+            self.setToolTip(f"{self.raw_text}\n{self.full_path}")
+        else:
+            self.setToolTip(self.full_path)
+
+    def create_context_menu(self) -> QMenu:
+        """Create the right-click context menu for this path segment."""
+        from atbcmder.core.i18n import tr
+        menu = QMenu(self)
+        menu.setObjectName("SegmentContextMenu")
+
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+
+        if is_dark:
+            menu.setStyleSheet("""
+                QMenu#SegmentContextMenu {
+                    background-color: #2C2C2E;
+                    border: 1px solid #3A3A3C;
+                    border-radius: 8px;
+                    padding: 4px;
+                }
+                QMenu#SegmentContextMenu::item {
+                    padding: 5px 24px 5px 8px;
+                    border-radius: 4px;
+                    color: #FFFFFF;
+                    font-size: 13px;
+                }
+                QMenu#SegmentContextMenu::item:selected {
+                    background-color: #0A84FF;
+                    color: #FFFFFF;
+                }
+                QMenu#SegmentContextMenu::separator {
+                    height: 1px;
+                    background: #3A3A3C;
+                    margin: 4px 6px;
+                }
+            """)
+        else:
+            menu.setStyleSheet("""
+                QMenu#SegmentContextMenu {
+                    background-color: #FFFFFF;
+                    border: 1px solid #D0D0D4;
+                    border-radius: 8px;
+                    padding: 4px;
+                }
+                QMenu#SegmentContextMenu::item {
+                    padding: 5px 24px 5px 8px;
+                    border-radius: 4px;
+                    color: #1A1A1A;
+                    font-size: 13px;
+                }
+                QMenu#SegmentContextMenu::item:selected {
+                    background-color: #007AFF;
+                    color: #FFFFFF;
+                }
+                QMenu#SegmentContextMenu::separator {
+                    height: 1px;
+                    background: #E5E5EA;
+                    margin: 4px 6px;
+                }
+            """)
+
+        # 1. Copy Path
+        act_copy = QAction(tr("Copy Path"), menu)
+        act_copy.triggered.connect(lambda checked=False: QApplication.clipboard().setText(self.full_path))
+        menu.addAction(act_copy)
+
+        # 2. Open in New Tab
+        act_new_tab = QAction(tr("Open in New Tab"), menu)
+        act_new_tab.triggered.connect(lambda checked=False: self.open_in_new_tab_requested.emit(self.full_path))
+        menu.addAction(act_new_tab)
+
+        menu.addSeparator()
+
+        # 3. Open in Terminal
+        act_terminal = QAction(tr("Open in Terminal"), menu)
+        act_terminal.triggered.connect(lambda checked=False: _open_terminal(self.full_path))
+        menu.addAction(act_terminal)
+
+        # 4. Reveal in Finder
+        act_reveal = QAction(tr("Reveal in Finder"), menu)
+        act_reveal.triggered.connect(lambda checked=False: _reveal_in_finder(self.full_path))
+        menu.addAction(act_reveal)
+
+        return menu
+
+    def contextMenuEvent(self, event: QContextMenuEvent) -> None:
+        menu = self.create_context_menu()
+        menu.exec(event.globalPos())
+        event.accept()
 
     def _update_style(self) -> None:
         is_dark = False
@@ -178,6 +321,7 @@ class BreadcrumbFolderMenu(QFrame):
     """
     Finder-style hierarchical vertical popup menu for subdirectories.
     Renders clean single-column lists with unified multi-column cascade container.
+    Features screen-boundary collision detection with shift-left and auto-scroll viewport.
     """
     path_selected = Signal(str)
 
@@ -189,26 +333,48 @@ class BreadcrumbFolderMenu(QFrame):
         self._icon_provider = QFileIconProvider()
         # Each column entry: (list_widget, path, wrapper_widget, top_offset)
         self._columns: list[tuple[QListWidget, str, QWidget, int]] = []
+        self._origin_pos: QPoint | None = None
+        self._origin_x: int = 0
+        self._origin_y: int = 0
 
         # Outer layout for the drop shadow / translucent padding
         self._outer_layout = QHBoxLayout(self)
         self._outer_layout.setContentsMargins(0, 0, 0, 0)
         self._outer_layout.setSpacing(0)
-        self._outer_layout.setSizeConstraint(QHBoxLayout.SizeConstraint.SetFixedSize)
+
+        # Scroll area for multi-column horizontal scrolling
+        self._scroll_area = QScrollArea(self)
+        self._scroll_area.setObjectName("CascadeScrollArea")
+        self._scroll_area.setFrameShape(QScrollArea.Shape.NoFrame)
+        self._scroll_area.setWidgetResizable(True)
+        self._scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self._scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
         # Inner container for the actual background and border
-        self._container = QFrame(self)
+        self._container = QFrame(self._scroll_area)
         self._container.setObjectName("CascadeContainer")
-        self._outer_layout.addWidget(self._container)
 
         self._layout = QHBoxLayout(self._container)
         self._layout.setContentsMargins(0, 0, 0, 0)
         self._layout.setSpacing(2)
         self._layout.setSizeConstraint(QHBoxLayout.SizeConstraint.SetFixedSize)
 
+        self._scroll_area.setWidget(self._container)
+        self._outer_layout.addWidget(self._scroll_area)
+
         self._update_style()
 
+    def set_origin_pos(self, pos: QPoint) -> None:
+        """Record the initial popup anchor position."""
+        self._origin_pos = pos
+        self._origin_x = pos.x()
+        self._origin_y = pos.y()
+
     def showEvent(self, event) -> None:
+        if self._origin_pos is None:
+            self._origin_pos = self.pos()
+            self._origin_x = self.x()
+            self._origin_y = self.y()
         self._populate()
         super().showEvent(event)
 
@@ -221,6 +387,25 @@ class BreadcrumbFolderMenu(QFrame):
             pass
 
         if is_dark:
+            self._scroll_area.setStyleSheet("""
+                QScrollArea#CascadeScrollArea {
+                    background: transparent;
+                    border: none;
+                }
+                QScrollArea#CascadeScrollArea > QWidget > QWidget {
+                    background: transparent;
+                }
+                QScrollBar:horizontal {
+                    background: transparent;
+                    height: 7px;
+                    margin: 0 2px 2px 2px;
+                }
+                QScrollBar::handle:horizontal {
+                    background: rgba(255, 255, 255, 0.25);
+                    border-radius: 3px;
+                    min-width: 20px;
+                }
+            """)
             self._container.setStyleSheet("""
                 QFrame#CascadeContainer {
                     background: transparent;
@@ -245,6 +430,25 @@ class BreadcrumbFolderMenu(QFrame):
                 }
             """)
         else:
+            self._scroll_area.setStyleSheet("""
+                QScrollArea#CascadeScrollArea {
+                    background: transparent;
+                    border: none;
+                }
+                QScrollArea#CascadeScrollArea > QWidget > QWidget {
+                    background: transparent;
+                }
+                QScrollBar:horizontal {
+                    background: transparent;
+                    height: 7px;
+                    margin: 0 2px 2px 2px;
+                }
+                QScrollBar::handle:horizontal {
+                    background: rgba(0, 0, 0, 0.25);
+                    border-radius: 3px;
+                    min-width: 20px;
+                }
+            """)
             self._container.setStyleSheet("""
                 QFrame#CascadeContainer {
                     background: transparent;
@@ -273,8 +477,69 @@ class BreadcrumbFolderMenu(QFrame):
         while self._columns:
             _, _, wrapper, _ = self._columns.pop()
             self._layout.removeWidget(wrapper)
+            wrapper.setParent(None)
             wrapper.deleteLater()
         self._add_column(self.root_path, top_offset=0)
+
+    def _scroll_to_end(self) -> None:
+        hbar = self._scroll_area.horizontalScrollBar()
+        if hbar:
+            hbar.setValue(hbar.maximum())
+
+    def _adjust_geometry_and_scroll(self) -> None:
+        if not self._columns:
+            return
+
+        screen = self.screen() or QApplication.primaryScreen()
+        if screen:
+            avail_geom = screen.availableGeometry()
+        else:
+            avail_geom = QRect(0, 0, 1920, 1080)
+
+        total_columns_width = sum(col[0].width() for col in self._columns) + 2 * max(0, len(self._columns) - 1)
+        max_col_h = max((col[0].height() + col[3]) for col in self._columns) if self._columns else 100
+
+        screen_padding = 12
+        avail_w = max(200, avail_geom.width() - 2 * screen_padding)
+        avail_left = avail_geom.left() + screen_padding
+        avail_right = avail_geom.right() - screen_padding
+
+        origin_x = self._origin_x if self._origin_x != 0 else self.x()
+        if origin_x < avail_left:
+            origin_x = avail_left
+        elif origin_x > avail_right - 100:
+            origin_x = max(avail_left, avail_right - 100)
+
+        right_edge = origin_x + total_columns_width
+        is_scrolling = False
+
+        if right_edge <= avail_right:
+            new_x = origin_x
+            actual_w = total_columns_width
+        elif total_columns_width <= avail_w:
+            overflow = right_edge - avail_right
+            new_x = max(avail_left, origin_x - overflow)
+            actual_w = total_columns_width
+        else:
+            new_x = avail_left
+            actual_w = avail_w
+            is_scrolling = True
+
+        extra_h = 10 if is_scrolling else 0
+        target_h = min(max_col_h + extra_h, avail_geom.height() - 20)
+
+        origin_y = self._origin_y if hasattr(self, "_origin_y") and self._origin_y != 0 else self.y()
+        if origin_y + target_h > avail_geom.bottom() - 10:
+            new_y = max(avail_geom.top() + 10, avail_geom.bottom() - 10 - target_h)
+        else:
+            new_y = max(avail_geom.top() + 10, origin_y)
+
+        self._container.setFixedSize(total_columns_width, max_col_h)
+        self.setFixedSize(actual_w, target_h)
+        self.move(new_x, new_y)
+
+        if is_scrolling:
+            QTimer.singleShot(0, self._scroll_to_end)
 
     def _add_column(self, path: str, top_offset: int = 0) -> QListWidget:
         from atbcmder.core.i18n import tr
@@ -356,13 +621,14 @@ class BreadcrumbFolderMenu(QFrame):
 
         self._layout.addWidget(wrapper, 0, Qt.AlignmentFlag.AlignTop)
         self._columns.append((list_widget, path, wrapper, top_offset))
-        self.adjustSize()
+        self._adjust_geometry_and_scroll()
         return list_widget
 
     def _on_item_entered(self, item: QListWidgetItem, col_idx: int) -> None:
         while len(self._columns) > col_idx + 1:
             _, _, wrapper, _ = self._columns.pop()
             self._layout.removeWidget(wrapper)
+            wrapper.setParent(None)
             wrapper.deleteLater()
 
         if col_idx < len(self._columns):
@@ -383,7 +649,7 @@ class BreadcrumbFolderMenu(QFrame):
             desired_top_offset = max(0, curr_top_offset + item_top_in_list - 2)
             self._add_column(target_path, top_offset=desired_top_offset)
         else:
-            self.adjustSize()
+            self._adjust_geometry_and_scroll()
 
     def _on_item_clicked(self, item: QListWidgetItem) -> None:
         target = item.data(Qt.ItemDataRole.UserRole)
@@ -412,6 +678,7 @@ class ChevronButton(QToolButton):
 
     def _on_clicked(self) -> None:
         pos = self.mapToGlobal(QPoint(0, self.height() + 2))
+        self._menu.set_origin_pos(pos)
         self._menu.move(pos)
         self._menu.show()
 
@@ -453,9 +720,132 @@ class ChevronButton(QToolButton):
         """)
 
 
+class EllipsisButton(QToolButton):
+    """Button representing collapsed intermediate ancestor path segments."""
+    path_selected = Signal(str)
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.collapsed_segments: list[tuple[str, str]] = []
+        self.setText("…")
+        self.setAutoRaise(True)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        from atbcmder.core.i18n import tr
+        self.setToolTip(tr("Show hidden path segments"))
+        self._update_style()
+        self.clicked.connect(self._show_menu)
+
+    def _update_style(self) -> None:
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+
+        text_color = "rgba(255, 255, 255, 0.7)" if is_dark else "rgba(60, 60, 67, 0.75)"
+        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 122, 255, 0.08)"
+        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 122, 255, 0.16)"
+
+        self.setStyleSheet(f"""
+            QToolButton {{
+                border: none;
+                background: transparent;
+                padding: 3px 6px;
+                border-radius: 4px;
+                font-size: 13px;
+                font-weight: bold;
+                color: {text_color};
+            }}
+            QToolButton:hover {{
+                background: {hover_bg};
+                color: {"#0A84FF" if is_dark else "#007AFF"};
+            }}
+            QToolButton:pressed {{
+                background: {pressed_bg};
+            }}
+        """)
+
+    def create_menu(self) -> QMenu:
+        """Create and populate the collapsed segments popup menu."""
+        menu = QMenu(self)
+        menu.setObjectName("BreadcrumbEllipsisMenu")
+        menu.setToolTipsVisible(True)
+
+        is_dark = False
+        try:
+            from ..core.theme_manager import ThemeManager
+            is_dark = ThemeManager.instance().get_theme() == "dark"
+        except Exception:
+            pass
+
+        if is_dark:
+            menu.setStyleSheet("""
+                QMenu#BreadcrumbEllipsisMenu {
+                    background-color: #2C2C2E;
+                    border: 1px solid #3A3A3C;
+                    border-radius: 8px;
+                    padding: 4px;
+                }
+                QMenu#BreadcrumbEllipsisMenu::item {
+                    padding: 5px 24px 5px 8px;
+                    border-radius: 4px;
+                    color: #FFFFFF;
+                    font-size: 13px;
+                }
+                QMenu#BreadcrumbEllipsisMenu::item:selected {
+                    background-color: #0A84FF;
+                    color: #FFFFFF;
+                }
+            """)
+        else:
+            menu.setStyleSheet("""
+                QMenu#BreadcrumbEllipsisMenu {
+                    background-color: #FFFFFF;
+                    border: 1px solid #D0D0D4;
+                    border-radius: 8px;
+                    padding: 4px;
+                }
+                QMenu#BreadcrumbEllipsisMenu::item {
+                    padding: 5px 24px 5px 8px;
+                    border-radius: 4px;
+                    color: #1A1A1A;
+                    font-size: 13px;
+                }
+                QMenu#BreadcrumbEllipsisMenu::item:selected {
+                    background-color: #007AFF;
+                    color: #FFFFFF;
+                }
+            """)
+
+        icon_provider = QFileIconProvider()
+        for full_path, name in self.collapsed_segments:
+            icon = icon_provider.icon(QFileInfo(full_path))
+            action = menu.addAction(icon, name)
+            action.setToolTip(full_path)
+            action.triggered.connect(lambda checked=False, p=full_path: self.path_selected.emit(p))
+
+        return menu
+
+    def _show_menu(self) -> None:
+        if not self.collapsed_segments:
+            return
+
+        menu = self.create_menu()
+        pos = self.mapToGlobal(QPoint(0, self.height() + 2))
+        menu.exec(pos)
+
+
 class BreadcrumbContainerWidget(QWidget):
     """Container widget for breadcrumbs."""
     double_clicked = Signal()
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(50, 24)
+
+    def sizeHint(self) -> QSize:
+        return QSize(100, 26)
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
@@ -470,11 +860,15 @@ class MacBreadcrumbBar(QWidget):
     or a new path is entered in edit mode.
     """
     path_selected = Signal(str)
+    open_in_new_tab_requested = Signal(str)
 
     def __init__(self, initial_path: str = "/", parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._current_path = initial_path
         self._segments: list[tuple[str, str]] = []
+        self._last_rendered_config: tuple | None = None
+
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
         # Outer layout
         layout = QHBoxLayout(self)
@@ -482,10 +876,12 @@ class MacBreadcrumbBar(QWidget):
         layout.setSpacing(0)
 
         self._stack = QStackedWidget(self)
+        self._stack.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         layout.addWidget(self._stack)
 
         # 1. Segment view container
         self._container = BreadcrumbContainerWidget(self)
+        self._container.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self._segment_layout = QHBoxLayout(self._container)
         self._segment_layout.setContentsMargins(2, 0, 2, 0)
         self._segment_layout.setSpacing(1)
@@ -517,9 +913,21 @@ class MacBreadcrumbBar(QWidget):
         self._update_style()
         self.set_path(initial_path)
 
+    def minimumSizeHint(self) -> QSize:
+        return QSize(80, 26)
+
+    def sizeHint(self) -> QSize:
+        return QSize(200, 28)
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        self._relayout_for_width(event.size().width())
+
     def _on_theme_changed(self, theme: str) -> None:
         self._update_style()
-        self._rebuild_segments()
+        self._last_rendered_config = None
+        w = self._container.width() or self.width() or 800
+        self._relayout_for_width(w)
 
     def _update_style(self) -> None:
         is_dark = False
@@ -552,27 +960,156 @@ class MacBreadcrumbBar(QWidget):
     def set_path(self, path: str) -> None:
         self._current_path = path or "/"
         self._segments = _parse_path_segments(self._current_path)
-        self._rebuild_segments()
+        self._last_rendered_config = None
+        w = self._container.width()
+        if w <= 10:
+            w = self.width()
+        if w <= 10:
+            w = 800
+        self._relayout_for_width(w)
         if self._stack.currentWidget() == self._line_edit:
             self.disable_edit_mode()
 
     def _rebuild_segments(self) -> None:
-        # Clear existing items in segment layout
+        """Rebuild segments (delegates to width-aware relayout)."""
+        self._last_rendered_config = None
+        w = self._container.width() or self.width() or 800
+        self._relayout_for_width(w)
+
+    def _relayout_for_width(self, available_width: int) -> None:
+        if self._stack.currentWidget() == self._line_edit:
+            return
+        if not self._segments:
+            return
+        self._update_layout_for_width(available_width)
+
+    def _update_layout_for_width(self, available_width: int) -> None:
+        if not self._segments:
+            return
+
+        total_segments = len(self._segments)
+        content_w = max(40, available_width - 20)
+
+        font = self.font()
+        font.setPointSizeF(12.5)
+        fm = QFontMetrics(font)
+        bold_font = QFont(font)
+        bold_font.setWeight(QFont.Weight.DemiBold)
+        bold_fm = QFontMetrics(bold_font)
+
+        # Measure each segment (button text + padding + chevron + spacing)
+        seg_widths: list[int] = []
+        for idx, (path, name) in enumerate(self._segments):
+            is_last = (idx == total_segments - 1)
+            metric = bold_fm if is_last else fm
+            txt_w = metric.horizontalAdvance(name)
+            btn_w = txt_w + 14
+            seg_w = btn_w + 16 + 2
+            seg_widths.append(seg_w)
+
+        ellipsis_w = 40
+        total_req_w = sum(seg_widths)
+
+        collapsed_indices: list[int] = []
+        kept_intermediate: list[int] = []
+        tail_elided_text: str | None = None
+
+        if total_segments <= 2 or total_req_w <= content_w:
+            if total_segments > 2:
+                kept_intermediate = list(range(1, total_segments - 1))
+            elif total_segments == 2 and total_req_w > content_w:
+                root_w = seg_widths[0]
+                tail_max_w = max(24, content_w - root_w - 32)
+                tail_name = self._segments[1][1]
+                tail_elided_text = bold_fm.elidedText(tail_name, Qt.TextElideMode.ElideRight, tail_max_w)
+        else:
+            root_w = seg_widths[0]
+            tail_w = seg_widths[-1]
+            base_w = root_w + ellipsis_w + tail_w
+
+            rem_w = content_w - base_w
+            if rem_w >= 0:
+                for idx in range(total_segments - 2, 0, -1):
+                    if seg_widths[idx] <= rem_w:
+                        kept_intermediate.append(idx)
+                        rem_w -= seg_widths[idx]
+                    else:
+                        break
+                kept_intermediate.reverse()
+                collapsed_indices = [i for i in range(1, total_segments - 1) if i not in kept_intermediate]
+            else:
+                collapsed_indices = list(range(1, total_segments - 1))
+                tail_max_w = max(24, content_w - root_w - ellipsis_w - 32)
+                tail_name = self._segments[-1][1]
+                tail_elided_text = bold_fm.elidedText(tail_name, Qt.TextElideMode.ElideRight, tail_max_w)
+
+        render_config = (
+            self._current_path,
+            tuple(collapsed_indices),
+            tuple(kept_intermediate),
+            tail_elided_text,
+        )
+        if render_config == self._last_rendered_config:
+            return
+        self._last_rendered_config = render_config
+
+        # Clear layout
         while self._segment_layout.count() > 0:
             item = self._segment_layout.takeAt(0)
             if item.widget():
-                item.widget().deleteLater()
+                w = item.widget()
+                w.setParent(None)
+                w.deleteLater()
 
-        total = len(self._segments)
-        for idx, (full_path, name) in enumerate(self._segments):
-            is_last = (idx == total - 1)
-            btn = SegmentButton(name, full_path, is_last, self._container)
-            btn.clicked.connect(lambda checked=False, p=full_path: self.path_selected.emit(p))
+        # 1. Root segment
+        root_path, root_name = self._segments[0]
+        root_btn = SegmentButton(root_name, root_path, is_last=(total_segments == 1), parent=self._container)
+        root_btn.clicked.connect(lambda checked=False, p=root_path: self.path_selected.emit(p))
+        root_btn.open_in_new_tab_requested.connect(self.open_in_new_tab_requested)
+        self._segment_layout.addWidget(root_btn)
+
+        root_chev = ChevronButton(root_path, self._container)
+        root_chev.path_selected.connect(self.path_selected)
+        self._segment_layout.addWidget(root_chev)
+
+        # 2. Ellipsis button if segments collapsed
+        if collapsed_indices:
+            ell_btn = EllipsisButton(self._container)
+            ell_btn.collapsed_segments = [self._segments[i] for i in collapsed_indices]
+            ell_btn.path_selected.connect(self.path_selected)
+            self._segment_layout.addWidget(ell_btn)
+
+            last_collapsed_path = self._segments[collapsed_indices[-1]][0]
+            ell_chev = ChevronButton(last_collapsed_path, self._container)
+            ell_chev.path_selected.connect(self.path_selected)
+            self._segment_layout.addWidget(ell_chev)
+
+        # 3. Kept intermediate segments
+        for idx in kept_intermediate:
+            seg_path, seg_name = self._segments[idx]
+            btn = SegmentButton(seg_name, seg_path, is_last=False, parent=self._container)
+            btn.clicked.connect(lambda checked=False, p=seg_path: self.path_selected.emit(p))
+            btn.open_in_new_tab_requested.connect(self.open_in_new_tab_requested)
             self._segment_layout.addWidget(btn)
 
-            chevron_btn = ChevronButton(full_path, self._container)
-            chevron_btn.path_selected.connect(self.path_selected)
-            self._segment_layout.addWidget(chevron_btn)
+            chev = ChevronButton(seg_path, self._container)
+            chev.path_selected.connect(self.path_selected)
+            self._segment_layout.addWidget(chev)
+
+        # 4. Tail segment
+        if total_segments >= 2:
+            tail_path, tail_name = self._segments[-1]
+            disp_text = tail_elided_text if (tail_elided_text and tail_elided_text != tail_name) else tail_name
+            tail_btn = SegmentButton(disp_text, tail_path, is_last=True, parent=self._container)
+            if disp_text != tail_name:
+                tail_btn.setToolTip(f"{tail_name}\n{tail_path}")
+            tail_btn.clicked.connect(lambda checked=False, p=tail_path: self.path_selected.emit(p))
+            tail_btn.open_in_new_tab_requested.connect(self.open_in_new_tab_requested)
+            self._segment_layout.addWidget(tail_btn)
+
+            tail_chev = ChevronButton(tail_path, self._container)
+            tail_chev.path_selected.connect(self.path_selected)
+            self._segment_layout.addWidget(tail_chev)
 
         self._segment_layout.addStretch()
 

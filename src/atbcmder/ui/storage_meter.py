@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 from PySide6.QtWidgets import QWidget, QHBoxLayout, QProgressBar, QLabel
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QSize
 
 
 class MacStorageMeter(QWidget):
     """Visual storage capacity meter featuring a mini progress bar and text summary."""
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(66, 16)
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)

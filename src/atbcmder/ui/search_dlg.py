@@ -45,13 +45,7 @@ class SearchDialog(QDialog):
         self.resize(750, 550)
         self.initial_path = initial_path
         self.worker: BaseSearchWorker | None = None
-        
-        from PySide6.QtCore import QTimer
-        self.instant_search_timer = QTimer(self)
-        self.instant_search_timer.setSingleShot(True)
-        self.instant_search_timer.setInterval(300)
-        self.instant_search_timer.timeout.connect(self._start_instant_search)
-
+        self._is_searching: bool = False
         
         layout = QVBoxLayout(self)
         
@@ -69,7 +63,6 @@ class SearchDialog(QDialog):
         gen_form = QFormLayout(self.gen_group)
         
         self.path_input = QLineEdit(initial_path, self.gen_group)
-        self.path_input.textChanged.connect(self.instant_search_timer.start)
         self.path_input.returnPressed.connect(self._trigger_enter_search)
         self.browse_btn = QPushButton("...", self.gen_group)
         self.browse_btn.clicked.connect(self._browse_dir)
@@ -80,7 +73,6 @@ class SearchDialog(QDialog):
         gen_form.addRow(self.label_search_in, path_layout)
         
         self.pattern_input = QLineEdit(self._last_pattern, self.gen_group)
-        self.pattern_input.textChanged.connect(self.instant_search_timer.start)
         self.pattern_input.returnPressed.connect(self._trigger_enter_search)
         self.regex_cb = QCheckBox(tr("Regular Expression"), self.gen_group)
         self.regex_cb.setChecked(self._last_is_regex)
@@ -100,11 +92,9 @@ class SearchDialog(QDialog):
         adv_form = QFormLayout(self.adv_group)
         
         self.content_input = QLineEdit(self.adv_group)
-        self.content_input.textChanged.connect(self.instant_search_timer.start)
         self.content_input.returnPressed.connect(self._trigger_enter_search)
         self.content_input.setPlaceholderText(tr("Find text inside files..."))
         self.case_sensitive_cb = QCheckBox(tr("Case sensitive content search"), self.adv_group)
-        self.case_sensitive_cb.stateChanged.connect(self.instant_search_timer.start)
         
         content_layout = QVBoxLayout()
         content_layout.addWidget(self.content_input)
@@ -117,12 +107,10 @@ class SearchDialog(QDialog):
         self.min_size_spin = QSpinBox(self.adv_group)
         self.min_size_spin.setRange(0, 999999999)
         self.min_size_spin.setSuffix(" KB")
-        self.min_size_spin.valueChanged.connect(self.instant_search_timer.start)
         self.max_size_spin = QSpinBox(self.adv_group)
         self.max_size_spin.setRange(0, 999999999)
         self.max_size_spin.setValue(0)
         self.max_size_spin.setSuffix(" KB")
-        self.max_size_spin.valueChanged.connect(self.instant_search_timer.start)
         self.label_min_size = QLabel(tr("Min size:"), self.adv_group)
         self.label_max_size = QLabel(tr("Max size (0=unlimited):"), self.adv_group)
         size_layout.addWidget(self.label_min_size)
@@ -136,7 +124,6 @@ class SearchDialog(QDialog):
         self.days_spin = QSpinBox(self.adv_group)
         self.days_spin.setRange(0, 3650)
         self.days_spin.setSuffix(" days")
-        self.days_spin.valueChanged.connect(self.instant_search_timer.start)
         self.label_modified = QLabel(tr("Modified within last:"))
         adv_form.addRow(self.label_modified, self.days_spin)
         
@@ -163,11 +150,13 @@ class SearchDialog(QDialog):
         
         # Search / Control Action buttons
         btn_layout = QHBoxLayout()
+        self.search_btn = QPushButton(tr("&Start Search"), results_widget)
+        self.search_btn.setDefault(True)
+        self.search_btn.clicked.connect(self._on_search_btn_clicked)
+        self.stop_btn = self.search_btn  # Backward-compatible alias
+
         self.deep_scan_btn = QPushButton(tr("Deep Scan"), results_widget)
         self.deep_scan_btn.clicked.connect(self._start_deep_scan)
-        self.stop_btn = QPushButton(tr("Stop"), results_widget)
-        self.stop_btn.setEnabled(False)
-        self.stop_btn.clicked.connect(self._stop_search)
 
         self.view_btn = QPushButton(tr("View (F3)"), results_widget)
         self.view_btn.setEnabled(False)
@@ -185,8 +174,8 @@ class SearchDialog(QDialog):
         self.feed_to_listbox_btn.setEnabled(False)
         self.feed_to_listbox_btn.clicked.connect(self._feed_to_listbox)
         
+        btn_layout.addWidget(self.search_btn)
         btn_layout.addWidget(self.deep_scan_btn)
-        btn_layout.addWidget(self.stop_btn)
         btn_layout.addWidget(self.view_btn)
         btn_layout.addWidget(self.edit_btn)
         btn_layout.addWidget(self.go_to_btn)
@@ -207,7 +196,6 @@ class SearchDialog(QDialog):
 
     def _on_regex_toggled(self, checked: bool) -> None:
         self._update_pattern_placeholder()
-        self.instant_search_timer.start()
 
     def _update_pattern_placeholder(self) -> None:
         if hasattr(self, "regex_cb") and self.regex_cb.isChecked():
@@ -215,12 +203,23 @@ class SearchDialog(QDialog):
         else:
             self.pattern_input.setPlaceholderText(tr("e.g. txt, test, *.py (wildcards & substrings)"))
 
-    def _trigger_enter_search(self) -> None:
+    def _on_search_btn_clicked(self) -> None:
+        if self._is_searching:
+            self._stop_search()
+        else:
+            self._start_default_search()
+
+    def _start_default_search(self) -> None:
         import sys
         if sys.platform == "darwin":
-            self._start_instant_search()
+            self._start_search(SpotlightSearchWorker)
+            self.status_label.setText(tr("⚡️ Spotlight searching..."))
         else:
             self._start_deep_scan()
+
+    def _trigger_enter_search(self) -> None:
+        if not self._is_searching:
+            self._start_default_search()
 
     def _browse_dir(self) -> None:
         path = QFileDialog.getExistingDirectory(self, tr("Select Search Start Directory"), self.path_input.text())
@@ -228,12 +227,7 @@ class SearchDialog(QDialog):
             self.path_input.setText(path)
 
     def _start_instant_search(self) -> None:
-        import sys
-        if sys.platform != "darwin":
-            return
-            
-        self._start_search(SpotlightSearchWorker)
-        self.status_label.setText(tr("⚡️ Spotlight searching..."))
+        self._start_default_search()
 
     def _start_deep_scan(self) -> None:
         self._start_search(DeepScanWorker)
@@ -254,15 +248,17 @@ class SearchDialog(QDialog):
             if err:
                 self.results_list.clear()
                 self.progress_bar.setVisible(False)
+                self._is_searching = False
+                self.search_btn.setText(tr("&Start Search"))
                 self.deep_scan_btn.setEnabled(True)
-                self.stop_btn.setEnabled(False)
                 self.feed_to_listbox_btn.setEnabled(False)
                 self.status_label.setText(tr("Invalid regular expression: %s") % err)
                 return
 
         self.results_list.clear()
+        self._is_searching = True
+        self.search_btn.setText(tr("&Stop Search"))
         self.deep_scan_btn.setEnabled(False)
-        self.stop_btn.setEnabled(True)
         self.go_to_btn.setEnabled(False)
         self.view_btn.setEnabled(False)
         self.edit_btn.setEnabled(False)
@@ -307,8 +303,9 @@ class SearchDialog(QDialog):
         )
 
     def _on_finished(self, total_count: int, cancelled: bool = False) -> None:
+        self._is_searching = False
+        self.search_btn.setText(tr("&Start Search"))
         self.deep_scan_btn.setEnabled(True)
-        self.stop_btn.setEnabled(False)
         self.progress_bar.setVisible(False)
         self.feed_to_listbox_btn.setEnabled(total_count > 0)
         self._update_item_buttons()
@@ -375,6 +372,13 @@ class SearchDialog(QDialog):
     def _on_item_double_clicked(self, item: QListWidgetItem) -> None:
         self._on_item_activated(item)
 
+    def keyPressEvent(self, event) -> None:
+        if event.key() == Qt.Key.Key_Escape and self._is_searching:
+            self._stop_search()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
     def done(self, result: int) -> None:
         self._stop_search()
         SearchDialog._last_pattern = self.pattern_input.text()
@@ -403,8 +407,8 @@ class SearchDialog(QDialog):
         self.label_file_size.setText(tr("File size:"))
         self.label_modified.setText(tr("Modified within last:"))
         self.status_label.setText(tr("Ready."))
+        self.search_btn.setText(tr("&Stop Search") if self._is_searching else tr("&Start Search"))
         self.deep_scan_btn.setText(tr("Deep Scan"))
-        self.stop_btn.setText(tr("Stop"))
         self.view_btn.setText(tr("View (F3)"))
         self.edit_btn.setText(tr("Edit (F4)"))
         self.go_to_btn.setText(tr("Go To File"))

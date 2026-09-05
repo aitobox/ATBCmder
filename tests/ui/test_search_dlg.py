@@ -162,4 +162,66 @@ def test_search_dlg_star_hotkeys_regex_no_error(qtbot, tmp_path):
     dlg.worker.wait()
 
 
+def test_search_dlg_no_instant_search_on_typing(qtbot, tmp_path):
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    # Typing should NOT start search automatically
+    dlg.pattern_input.setText("keyword")
+    dlg.content_input.setText("search_text")
+    dlg.regex_cb.setChecked(True)
+    dlg.min_size_spin.setValue(10)
+
+    qtbot.wait(100)
+    assert dlg.worker is None
+    assert not dlg._is_searching
+
+
+def test_search_dlg_start_stop_button_toggle(qtbot, tmp_path):
+    (tmp_path / "test_file.txt").write_text("hello")
+
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    # Initial state
+    assert dlg.search_btn.text() == tr("&Start Search")
+    assert dlg.deep_scan_btn.isEnabled()
+    assert not dlg._is_searching
+
+    # Mock long-running search
+    searches = []
+    dlg._start_default_search = lambda: dlg._start_search(DeepScanWorker)
+    from atbcmder.core.search_backends import DeepScanWorker
+
+    dlg.search_btn.click()
+    assert dlg._is_searching
+    assert dlg.search_btn.text() == tr("&Stop Search")
+    assert not dlg.deep_scan_btn.isEnabled()
+
+    # Click stop
+    dlg.search_btn.click()
+    assert not dlg._is_searching
+    assert dlg.search_btn.text() == tr("&Start Search")
+    assert dlg.deep_scan_btn.isEnabled()
+
+
+def test_search_dlg_escape_stops_search(qtbot, tmp_path):
+    from PySide6.QtGui import QKeyEvent
+
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    from atbcmder.core.search_backends import DeepScanWorker
+    dlg._start_search(DeepScanWorker)
+    assert dlg._is_searching
+
+    # Press Escape
+    key_event = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier)
+    dlg.keyPressEvent(key_event)
+
+    assert not dlg._is_searching
+    assert dlg.search_btn.text() == tr("&Start Search")
+
+
+
 

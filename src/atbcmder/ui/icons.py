@@ -13,7 +13,7 @@ def _get_theme_icon_color(color: QColor | str | None = None) -> QColor:
         return QColor(color) if isinstance(color, str) else color
     try:
         from ..core.theme_manager import ThemeManager
-        if ThemeManager.instance().get_theme() == "dark":
+        if ThemeManager.instance().is_dark():
             return QColor("#E5E5EA")
     except Exception:
         pass

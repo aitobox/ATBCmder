@@ -111,11 +111,14 @@ def test_delegate_unfocused_active_row_not_highlighted(qtbot, tmp_path):
     # Allow ~6% tolerance per channel to accommodate platform rendering variation.
     pixel1 = image1.pixelColor(100, 12)
     r1, g1, b1 = pixel1.red(), pixel1.green(), pixel1.blue()
-    # Expected base: #D6E8FD = (214, 232, 253)  or similar light selection blue
-    # Check: b > g > r (characteristic of light blue), and all channels > 180
-    assert b1 > g1 > r1 and b1 > 200 and r1 > 180, (
-        f"Marked row should show soft blue selection highlight, got {pixel1.name()}"
-    )
+    if ThemeManager.instance().is_dark():
+        assert b1 > g1 > r1 and b1 > 50, (
+            f"Marked row should show soft blue selection highlight in dark mode, got {pixel1.name()}"
+        )
+    else:
+        assert b1 > g1 > r1 and b1 > 200 and r1 > 180, (
+            f"Marked row should show soft blue selection highlight, got {pixel1.name()}"
+        )
 
 
 def test_view_focus_events(qtbot, tmp_path):

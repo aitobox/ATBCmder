@@ -2,7 +2,10 @@ import sys
 import pytest
 from unittest.mock import patch, MagicMock
 from PySide6.QtWidgets import QApplication
-from atbcmder.core.theme_manager import ThemeManager, CLASSIC_QSS, STYLISH_QSS, DARK_EXTRA_QSS, LIGHT_EXTRA_QSS
+from atbcmder.core.theme_manager import (
+    ThemeManager, CLASSIC_QSS, STYLISH_QSS, STYLISH_LIGHT_QSS, STYLISH_DARK_QSS,
+    DARK_EXTRA_QSS, LIGHT_EXTRA_QSS, create_dark_palette,
+)
 
 
 def test_theme_manager_classic(qapp: QApplication) -> None:
@@ -39,8 +42,9 @@ def test_theme_manager_qdarktheme_import_error(qapp: QApplication) -> None:
     with patch.dict("sys.modules", {"qdarktheme": None}):
         manager.apply("dark")
         
-    # Should fallback to stylish
-    assert qapp.styleSheet() == STYLISH_QSS
+    # Should fallback to stylish (adapting to system mode)
+    expected = STYLISH_DARK_QSS if manager.is_system_dark() else STYLISH_LIGHT_QSS
+    assert qapp.styleSheet() == expected
 
 
 def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
@@ -50,8 +54,9 @@ def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
     
     manager.apply("unknown_theme")
     
-    # Should fallback to stylish
-    assert qapp.styleSheet() == STYLISH_QSS
+    # Should fallback to stylish (adapting to system mode)
+    expected = STYLISH_DARK_QSS if manager.is_system_dark() else STYLISH_LIGHT_QSS
+    assert qapp.styleSheet() == expected
 
 
 def test_theme_manager_stylish(qapp: QApplication) -> None:
@@ -67,10 +72,28 @@ def test_theme_manager_stylish(qapp: QApplication) -> None:
     assert "QToolTip {" in qapp.styleSheet()
     assert "QSlider::sub-page:horizontal" in qapp.styleSheet()
     assert "QPushButton:default" in qapp.styleSheet()
-    assert "#007AFF" in qapp.styleSheet()
+    accent_color = "#0A84FF" if manager.is_system_dark() else "#007AFF"
+    assert accent_color in qapp.styleSheet()
     assert "combobox-popup: 0;" in qapp.styleSheet()
-    assert len(signal_received) == 1
-    assert signal_received[0] == "stylish"
+    assert len(signal_received) >= 1
+    assert signal_received[-1] == "stylish"
+
+
+def test_theme_manager_stylish_explicit_light_and_dark(qapp: QApplication) -> None:
+    manager = ThemeManager.instance()
+
+    with patch.object(ThemeManager, "is_system_dark", return_value=False):
+        manager.apply("stylish")
+        assert manager.is_dark() is False
+        assert qapp.styleSheet() == STYLISH_LIGHT_QSS
+        assert "#007AFF" in qapp.styleSheet()
+
+    with patch.object(ThemeManager, "is_system_dark", return_value=True):
+        manager.apply("stylish")
+        assert manager.is_dark() is True
+        assert qapp.styleSheet() == STYLISH_DARK_QSS
+        assert "#0A84FF" in qapp.styleSheet()
+        assert "#1C1C1E" in qapp.styleSheet()
 
 
 def test_theme_manager_combobox_popup_style(qtbot, qapp: QApplication) -> None:
@@ -91,13 +114,14 @@ def test_theme_manager_combobox_popup_style(qtbot, qapp: QApplication) -> None:
     container = view.parentWidget()
     img = container.grab().toImage()
     
-    # Verify no black pixels in popup background or selection
-    black_pixels = 0
+    # In dark mode background is #252528, in light mode #FFFFFF; neither should be pitch black #000000
+    pitch_black_pixels = 0
     for y in range(5, img.height() - 5, 5):
         c = QColor(img.pixel(img.width() // 2, y))
         if c.name() in ("#000000", "#060b10"):
-            black_pixels += 1
+            pitch_black_pixels += 1
             
-    assert black_pixels == 0
+    assert pitch_black_pixels == 0
     cb.hidePopup()
+
 

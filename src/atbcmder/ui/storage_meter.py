@@ -46,7 +46,7 @@ class MacStorageMeter(QWidget):
     def _is_dark_theme(self) -> bool:
         try:
             from ..core.theme_manager import ThemeManager
-            return ThemeManager.instance().get_theme() == "dark"
+            return ThemeManager.instance().is_dark()
         except Exception:
             return False
 

@@ -1016,10 +1016,10 @@ class FileSystemModel(QAbstractTableModel):
 
         if role == Qt.ItemDataRole.ForegroundRole:
             theme = ThemeManager.instance().get_theme()
-            is_dark = theme == "dark"
+            is_dark = ThemeManager.instance().is_dark()
             if row in self._selected:
                 if theme == "stylish":
-                    return QColor("#FFFFFF") if (row == self._active_row and getattr(self, "_is_active_panel", True)) else QColor("#004085")
+                    return QColor("#FFFFFF") if (row == self._active_row and getattr(self, "_is_active_panel", True)) else QColor("#99CCFF" if is_dark else "#004085")
                 return QColor("#FFFFFF")
             if entry.is_link:
                 if entry.is_dir:
@@ -1033,7 +1033,7 @@ class FileSystemModel(QAbstractTableModel):
             theme = ThemeManager.instance().get_theme()
             if theme == "stylish":
                 return None
-            is_dark = theme == "dark"
+            is_dark = ThemeManager.instance().is_dark()
             is_sel = row in self._selected
             is_act = (row == self._active_row) and getattr(self, "_is_active_panel", True)
             if is_sel and is_act:
@@ -2160,7 +2160,7 @@ class FileSystemModel(QAbstractTableModel):
         if col == COL_IDX.get("owner", 5):
             return entry.owner
         if col == COL_IDX.get("path", 6):
-            if entry.path:
+            if self._path.startswith("search://"):
                 return entry.path
             if entry.rel_dir and entry.rel_dir != ".":
                 return entry.rel_dir + "/" + entry.name

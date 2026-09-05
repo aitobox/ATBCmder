@@ -3,8 +3,9 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import QObject, Signal, Qt
 from PySide6.QtWidgets import QApplication
+from PySide6.QtGui import QPalette, QColor
 
 logger = logging.getLogger(__name__)
 
@@ -13,12 +14,71 @@ _CHEVRON_DOWN_SVG = (_ICONS_DIR / "chevron_down.svg").as_posix()
 _CHEVRON_DOWN_HOVER_SVG = (_ICONS_DIR / "chevron_down_hover.svg").as_posix()
 _CHEVRON_DOWN_DARK_SVG = (_ICONS_DIR / "chevron_down_dark.svg").as_posix()
 
+
+def create_dark_palette() -> QPalette:
+    """Create a native macOS dark mode QPalette for Fusion style."""
+    palette = QPalette()
+    # Base backgrounds & text - macOS Native Dark Depth Palette
+    palette.setColor(QPalette.ColorRole.Window, QColor("#1C1C1E"))
+    palette.setColor(QPalette.ColorRole.WindowText, QColor("#F5F5F7"))
+    palette.setColor(QPalette.ColorRole.Base, QColor("#1E1E1E"))
+    palette.setColor(QPalette.ColorRole.AlternateBase, QColor("#242426"))
+    palette.setColor(QPalette.ColorRole.ToolTipBase, QColor("#2C2C2E"))
+    palette.setColor(QPalette.ColorRole.ToolTipText, QColor("#F5F5F7"))
+    palette.setColor(QPalette.ColorRole.Text, QColor("#F5F5F7"))
+    palette.setColor(QPalette.ColorRole.Button, QColor("#2C2C2E"))
+    palette.setColor(QPalette.ColorRole.ButtonText, QColor("#F5F5F7"))
+    palette.setColor(QPalette.ColorRole.BrightText, QColor("#FFFFFF"))
+    palette.setColor(QPalette.ColorRole.Link, QColor("#0A84FF"))
+    palette.setColor(QPalette.ColorRole.Highlight, QColor("#0A84FF"))
+    palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#FFFFFF"))
+
+    # Disabled states
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.WindowText, QColor("#636366"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text, QColor("#636366"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.ButtonText, QColor("#636366"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Highlight, QColor("#3A3A3C"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.HighlightedText, QColor("#636366"))
+    return palette
+
+
+def create_light_palette() -> QPalette:
+    """Create a native macOS light mode QPalette for Fusion style."""
+    palette = QPalette()
+    palette.setColor(QPalette.ColorRole.Window, QColor("#F2F5F9"))
+    palette.setColor(QPalette.ColorRole.WindowText, QColor("#1D1D1F"))
+    palette.setColor(QPalette.ColorRole.Base, QColor("#FFFFFF"))
+    palette.setColor(QPalette.ColorRole.AlternateBase, QColor("#F7FAFE"))
+    palette.setColor(QPalette.ColorRole.ToolTipBase, QColor("#FFFFFF"))
+    palette.setColor(QPalette.ColorRole.ToolTipText, QColor("#1D1D1F"))
+    palette.setColor(QPalette.ColorRole.Text, QColor("#1D1D1F"))
+    palette.setColor(QPalette.ColorRole.Button, QColor("#F5F8FC"))
+    palette.setColor(QPalette.ColorRole.ButtonText, QColor("#1D1D1F"))
+    palette.setColor(QPalette.ColorRole.BrightText, QColor("#FFFFFF"))
+    palette.setColor(QPalette.ColorRole.Link, QColor("#007AFF"))
+    palette.setColor(QPalette.ColorRole.Highlight, QColor("#007AFF"))
+    palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#FFFFFF"))
+
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.WindowText, QColor("#A0AEC0"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text, QColor("#A0AEC0"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.ButtonText, QColor("#A0AEC0"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Highlight, QColor("#DCEBFC"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.HighlightedText, QColor("#A0AEC0"))
+    return palette
+
+
 _STYLISH_TEMPLATE = """
 /* Window & Dialog Base - macOS Native Depth Palette */
 QMainWindow, QDialog {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                                 stop:0 #F9FBFC, stop:0.5 #F2F5F9, stop:1 #E9EEF5);
     color: #1D1D1F;
+}
+QDialog QLabel {
+    color: #1D1D1F;
+}
+QStackedWidget, QScrollArea, QScrollArea > QWidget > QWidget {
+    background: transparent;
 }
 QWidget#centralWidget {
     background: transparent;
@@ -608,6 +668,618 @@ QPushButton#FKeyButton:pressed {
 }
 """
 
+_STYLISH_DARK_TEMPLATE = """
+/* Window & Dialog Base - macOS Native Dark Depth Palette */
+QMainWindow, QDialog {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #28282A, stop:0.5 #232325, stop:1 #1C1C1E);
+    color: #F5F5F7;
+}
+QDialog QLabel {
+    color: #F5F5F7;
+}
+QStackedWidget, QScrollArea, QScrollArea > QWidget > QWidget {
+    background: transparent;
+}
+QWidget#centralWidget {
+    background: transparent;
+}
+QSplitter::handle {
+    background-color: transparent;
+}
+QSplitter::handle:horizontal {
+    width: 8px;
+    background: transparent;
+}
+QSplitter::handle:vertical {
+    height: 8px;
+    background: transparent;
+}
+QSplitter::handle:hover,
+QSplitter::handle:pressed {
+    background-color: #0A84FF;
+}
+
+/* QTabWidget & QTabBar - macOS Finder / Safari style tabs */
+QTabWidget::tab-bar {
+    alignment: left;
+}
+QTabWidget::pane {
+    border: 1px solid #38383A;
+    border-radius: 6px;
+    top: -1px;
+    background: #1E1E1E;
+}
+QTabBar {
+    background: transparent;
+    qproperty-drawBase: 0;
+}
+QTabBar::tab {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2C2C2E, stop:1 #242426);
+    color: #98989D;
+    border: 1px solid #38383A;
+    border-bottom: 1px solid #38383A;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    min-width: 70px;
+    max-width: 220px;
+    height: 24px;
+    padding: 1px 20px 1px 10px;
+    margin-right: 2px;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+QTabBar::tab:selected {
+    background: #323234;
+    color: #F5F5F7;
+    font-weight: 600;
+    border-bottom: 1px solid #323234;
+    border-color: #48484A;
+}
+QTabBar::tab:hover:!selected {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #353538, stop:1 #2A2A2D);
+    color: #F5F5F7;
+}
+
+/* QMenu - macOS Context Menu Polish */
+QMenu {
+    background-color: #28282A;
+    border: 1px solid #3E3E42;
+    border-radius: 8px;
+    padding: 5px 0px;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+    font-size: 13.5px;
+}
+QMenu::item {
+    height: 26px;
+    padding: 3px 20px 3px 28px;
+    color: #F5F5F7;
+    border-radius: 5px;
+    margin: 1px 5px;
+    font-size: 13px;
+}
+QMenu::item:selected {
+    background-color: #0A84FF;
+    color: #FFFFFF;
+}
+QMenu::item:disabled {
+    color: #636366;
+}
+QMenu::separator {
+    height: 1px;
+    background-color: #38383A;
+    margin: 4px 10px;
+}
+
+/* Inputs & Text Fields */
+QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox {
+    background-color: #1C1C1E;
+    color: #F5F5F7;
+    border: 1px solid #3A3A3C;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    min-height: 24px;
+    selection-background-color: #0A84FF;
+    selection-color: #FFFFFF;
+}
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 1px solid #0A84FF;
+}
+QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled, QSpinBox:disabled {
+    background-color: #252528;
+    color: #636366;
+    border-color: #333336;
+}
+
+/* Buttons */
+QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #3A3A3C, stop:1 #323234);
+    color: #F5F5F7;
+    border: 1px solid #48484A;
+    border-radius: 6px;
+    padding: 5px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 24px;
+}
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #444446, stop:1 #3A3A3C);
+    border-color: #636366;
+}
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #28282A, stop:1 #222224);
+}
+QPushButton:default, QPushButton[default="true"], QPushButton#primaryButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #0A84FF, stop:1 #006CE6);
+    color: #FFFFFF;
+    border: 1px solid #0A84FF;
+}
+QPushButton:default:hover, QPushButton[default="true"]:hover, QPushButton#primaryButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2691FF, stop:1 #0A7DF5);
+}
+QPushButton:default:pressed, QPushButton[default="true"]:pressed, QPushButton#primaryButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #0056BD, stop:1 #00479E);
+}
+QPushButton:disabled {
+    background-color: #252528;
+    color: #636366;
+    border-color: #333336;
+}
+
+QToolButton {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 5px;
+    padding: 3px;
+    color: #F5F5F7;
+}
+QToolButton:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.20);
+}
+QToolButton:pressed {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+QToolButton:checked {
+    background-color: rgba(10, 132, 255, 0.25);
+    border: 1px solid rgba(10, 132, 255, 0.50);
+}
+
+/* CheckBoxes & RadioButtons */
+QCheckBox, QRadioButton {
+    color: #F5F5F7;
+    spacing: 6px;
+    font-size: 13px;
+}
+QCheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #48484A;
+    border-radius: 4px;
+    background: #2C2C2E;
+}
+QCheckBox::indicator:hover {
+    border-color: #0A84FF;
+}
+QCheckBox::indicator:checked {
+    background-color: #0A84FF;
+    border-color: #0A84FF;
+}
+QRadioButton::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #48484A;
+    border-radius: 7px;
+    background: #2C2C2E;
+}
+QRadioButton::indicator:hover {
+    border-color: #0A84FF;
+}
+QRadioButton::indicator:checked {
+    background-color: #0A84FF;
+    border-color: #0A84FF;
+}
+
+/* QComboBox - Apple Native Dark Style */
+QComboBox {
+    combobox-popup: 0;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #323234, stop:1 #28282A);
+    color: #F5F5F7;
+    border: 1px solid #48484A;
+    border-radius: 6px;
+    padding: 2px 22px 2px 8px;
+    font-size: 12.5px;
+    min-height: 24px;
+    max-height: 26px;
+}
+QComboBox:hover {
+    border-color: #636366;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #3A3A3C, stop:1 #2E2E30);
+}
+QComboBox:focus {
+    border-color: #0A84FF;
+}
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 20px;
+    border: none;
+    background: transparent;
+}
+QComboBox::down-arrow {
+    image: url("__CHEVRON_DOWN_DARK_SVG__");
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+}
+QComboBox::down-arrow:hover {
+    image: url("__CHEVRON_DOWN_DARK_SVG__");
+}
+
+QComboBox QAbstractItemView,
+QComboBox QListView {
+    background-color: #252528;
+    color: #F5F5F7;
+    border: 1px solid #3A3A3C;
+    border-radius: 6px;
+    outline: none;
+    padding: 4px;
+    show-decoration-selected: 1;
+    selection-background-color: #0A84FF;
+    selection-color: #FFFFFF;
+}
+QComboBox QAbstractItemView::item {
+    background-color: transparent;
+    color: #F5F5F7;
+    padding: 4px 8px;
+    min-height: 24px;
+    border-radius: 4px;
+}
+QComboBox QAbstractItemView::item:selected {
+    background-color: #0A84FF;
+    color: #FFFFFF;
+}
+QComboBox QAbstractItemView::item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #F5F5F7;
+}
+
+/* QGroupBox - Apple Settings Card Style */
+QGroupBox {
+    border: 1px solid #3A3A3C;
+    border-radius: 8px;
+    margin-top: 24px;
+    padding: 12px 10px 8px 10px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2C2C2E, stop:1 #262628);
+    font-weight: 600;
+    font-size: 13.5px;
+    color: #F5F5F7;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 4px;
+    top: 2px;
+    padding: 0 4px;
+    color: #F5F5F7;
+    font-weight: 600;
+    font-size: 13.5px;
+}
+
+/* Options dialog category sidebar */
+QListWidget#optionsCategoryList {
+    font-size: 14px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    padding: 4px;
+    color: #F5F5F7;
+}
+QListWidget#optionsCategoryList::item {
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    min-height: 24px;
+    color: #F5F5F7;
+}
+QListWidget#optionsCategoryList::item:selected {
+    background-color: #0A84FF;
+    color: #FFFFFF;
+}
+QListWidget#optionsCategoryList::item:hover:!selected {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* QTableView & QTableWidget tables */
+QTableView, QTableWidget {
+    background-color: #1E1E1E;
+    gridline-color: #2C2C2E;
+    outline: 0;
+    selection-background-color: #0A84FF;
+    selection-color: #FFFFFF;
+    alternate-background-color: #242426;
+    color: #F5F5F7;
+    font-size: 13px;
+}
+QTableView::item, QTableWidget::item {
+    border: none;
+    padding: 2px 4px;
+}
+QTableView::item:selected, QTableWidget::item:selected {
+    background-color: #0A84FF;
+    color: #FFFFFF;
+}
+QTableView::item:hover, QTableWidget::item:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+QHeaderView::section {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2C2C2E, stop:1 #242426);
+    color: #98989D;
+    border: none;
+    border-bottom: 1px solid #38383A;
+    border-right: 1px solid #38383A;
+    padding: 4px 8px;
+    min-height: 24px;
+    font-weight: 500;
+    font-size: 12.5px;
+}
+QHeaderView::section:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #333336, stop:1 #2A2A2D);
+    color: #F5F5F7;
+}
+
+/* QSlider - macOS Media Scrubber & Volume */
+QSlider::groove:horizontal {
+    height: 4px;
+    background: #3A3A3C;
+    border-radius: 2px;
+}
+QSlider::sub-page:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #0A84FF, stop:1 #409CFF);
+    border-radius: 2px;
+}
+QSlider::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #FFFFFF, stop:1 #E5E5EA);
+    border: 1px solid #3A3A3C;
+    width: 14px;
+    margin-top: -5px;
+    margin-bottom: -5px;
+    border-radius: 7px;
+}
+QSlider::handle:horizontal:hover {
+    border-color: #0A84FF;
+}
+
+/* QProgressBar */
+QProgressBar, QProgressBar#LoadingBar {
+    background-color: #2C2C2E;
+    border-radius: 4px;
+    height: 10px;
+    text-align: center;
+    font-size: 11px;
+    color: #F5F5F7;
+    border: none;
+}
+QProgressBar::chunk, QProgressBar#LoadingBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #0A84FF, stop:1 #409CFF);
+    border-radius: 4px;
+}
+
+/* QToolTip - macOS native clean card style */
+QToolTip {
+    background-color: #2C2C2E;
+    color: #F5F5F7;
+    border: 1px solid #3A3A3C;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+/* QScrollBar overlay style */
+QScrollBar:vertical {
+    width: 6px;
+    background: transparent;
+    margin: 0;
+}
+QScrollBar::handle:vertical {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 3px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover {
+    background: rgba(10, 132, 255, 0.60);
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}
+QScrollBar:horizontal {
+    height: 6px;
+    background: transparent;
+}
+QScrollBar::handle:horizontal {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 3px;
+    min-width: 30px;
+}
+QScrollBar::handle:horizontal:hover {
+    background: rgba(10, 132, 255, 0.60);
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0;
+}
+
+/* Panel Horizontal Dividers & Containers */
+#DriveContainer {
+    border-bottom: 1px solid #38383A;
+    padding-bottom: 3px;
+    margin-bottom: 1px;
+}
+MacBreadcrumbBar {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2A2A2C, stop:1 #202022);
+    border: 1px solid #38383A;
+    border-radius: 6px;
+    min-height: 28px;
+    max-height: 32px;
+    padding: 0px 4px;
+}
+MacBreadcrumbBar[activePanel="true"] {
+    border: 1px solid #0A84FF;
+}
+#StatusContainer {
+    border-top: 1px solid #38383A;
+    padding-top: 2px;
+}
+
+/* Header - Modern macOS Gradient Toolbar */
+QToolBar#MainToolBar, QToolBar {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2C2C2E, stop:1 #242426);
+    border: none;
+    border-bottom: 1px solid #38383A;
+    padding: 4px 8px;
+    spacing: 4px;
+}
+QToolBar QToolButton {
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 3px 4px;
+    background: transparent;
+    color: #F5F5F7;
+}
+QToolBar QToolButton:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+QToolBar QToolButton:pressed {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.40);
+}
+QToolBar QToolButton:checked {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #1E3A5F, stop:1 #162E4D);
+    border: 1px solid #0A84FF;
+}
+
+/* Middle Toolbar Divider Widget */
+MiddleToolBarWidget {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #2C2C2E, stop:1 #242426);
+    border-left: 1px solid #38383A;
+    border-right: 1px solid #38383A;
+}
+
+/* Footer - Command Line & Function Buttons */
+QWidget#CmdLineWidget {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #242426, stop:1 #1C1C1E);
+    border-top: 1px solid #38383A;
+    padding: 3px 6px;
+}
+QLabel#CmdPrompt {
+    color: #0A84FF;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 0px 4px;
+}
+QPushButton#FKeyButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #323234, stop:1 #28282A);
+    color: #E5E5EA;
+    border: 1px solid #3E3E42;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    min-height: 26px;
+}
+QPushButton#FKeyButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #3D3D42, stop:1 #323236);
+    border-color: #0A84FF;
+    color: #0A84FF;
+}
+QPushButton#FKeyButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #1E3048, stop:1 #152438);
+    border-color: #006CE6;
+    color: #0A84FF;
+}
+
+/* Quick Search Overlay */
+#QuickSearchOverlay {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2C2C2E, stop:1 #242426);
+    border: 1px solid #38383A;
+    border-radius: 6px;
+    padding: 3px;
+}
+#QuickSearchOverlay QToolButton {
+    border: 1px solid #3E3E42;
+    border-radius: 4px;
+    background: #323234;
+    color: #F5F5F7;
+    padding: 2px 6px;
+}
+#QuickSearchOverlay QToolButton:hover {
+    background: #3D3D42;
+    border-color: #0A84FF;
+}
+#QuickSearchOverlay QToolButton:checked {
+    background: #1E3A5F;
+    border-color: #0A84FF;
+    color: #0A84FF;
+}
+#QuickSearchOverlay QLineEdit {
+    padding: 2px 6px;
+    min-height: 22px;
+}
+
+/* Image Editor Scoped Panels */
+#ImageEditorRightPanel {
+    background-color: #242426;
+    border-left: 1px solid #38383A;
+}
+#ImageEditorIconStrip {
+    background-color: #1E1E1E;
+    border-left: 1px solid #2C2C2E;
+}
+#ImageEditorIconStrip QPushButton {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 6px;
+}
+#ImageEditorIconStrip QPushButton:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.20);
+}
+#ImageEditorStatusBar {
+    background-color: #242426;
+    border-top: 1px solid #38383A;
+    font-size: 11px;
+}
+"""
+
+
 
 _CLASSIC_TEMPLATE = """
 QTabWidget::tab-bar { alignment: left; }
@@ -726,11 +1398,18 @@ QToolTip {
 }
 """
 
-STYLISH_QSS = (
+STYLISH_LIGHT_QSS = (
     _STYLISH_TEMPLATE
     .replace("__CHEVRON_DOWN_SVG__", _CHEVRON_DOWN_SVG)
     .replace("__CHEVRON_DOWN_HOVER_SVG__", _CHEVRON_DOWN_HOVER_SVG)
 )
+
+STYLISH_DARK_QSS = (
+    _STYLISH_DARK_TEMPLATE
+    .replace("__CHEVRON_DOWN_DARK_SVG__", _CHEVRON_DOWN_DARK_SVG)
+)
+
+STYLISH_QSS = STYLISH_LIGHT_QSS
 
 CLASSIC_QSS = _CLASSIC_TEMPLATE.replace("__CHEVRON_DOWN_SVG__", _CHEVRON_DOWN_SVG)
 
@@ -747,6 +1426,7 @@ class ThemeManager(QObject):
     def __init__(self) -> None:
         super().__init__()
         self._current_theme = "stylish"
+        self._connected_hints = False
 
     @classmethod
     def instance(cls) -> ThemeManager:
@@ -756,6 +1436,44 @@ class ThemeManager(QObject):
 
     def get_theme(self) -> str:
         return self._current_theme
+
+    @staticmethod
+    def is_system_dark() -> bool:
+        """Check if the operating system is currently in dark mode."""
+        app = QApplication.instance()
+        if app is not None:
+            hints = app.styleHints()
+            if hasattr(hints, "colorScheme"):
+                return hints.colorScheme() == Qt.ColorScheme.Dark
+            palette = app.palette()
+            return palette.color(QPalette.ColorRole.Window).lightness() < 128
+        return False
+
+    def is_dark(self) -> bool:
+        """Return True if the current applied appearance should use dark mode styling."""
+        if self._current_theme == "dark":
+            return True
+        if self._current_theme == "stylish":
+            return self.is_system_dark()
+        return False
+
+    def _setup_system_scheme_listener(self) -> None:
+        if self._connected_hints:
+            return
+        app = QApplication.instance()
+        if app is not None:
+            hints = app.styleHints()
+            if hasattr(hints, "colorSchemeChanged"):
+                try:
+                    hints.colorSchemeChanged.connect(self._on_system_color_scheme_changed)
+                    self._connected_hints = True
+                except Exception as e:
+                    logger.debug("Could not connect colorSchemeChanged: %s", e)
+
+    def _on_system_color_scheme_changed(self, *args, **kwargs) -> None:
+        if self._current_theme == "stylish":
+            logger.info("System appearance changed, refreshing stylish theme (is_dark=%s)", self.is_dark())
+            self.apply("stylish")
 
     def apply(self, theme: str) -> None:
         """Apply theme by name: 'stylish', 'classic', 'dark', or 'light'."""
@@ -771,9 +1489,14 @@ class ThemeManager(QObject):
                 app.setPalette(app.style().standardPalette())
                 app.setStyleSheet(CLASSIC_QSS)
             elif theme == "stylish":
+                self._setup_system_scheme_listener()
                 app.setStyle("Fusion")
-                app.setPalette(app.style().standardPalette())
-                app.setStyleSheet(STYLISH_QSS)
+                if self.is_system_dark():
+                    app.setPalette(create_dark_palette())
+                    app.setStyleSheet(STYLISH_DARK_QSS)
+                else:
+                    app.setPalette(create_light_palette())
+                    app.setStyleSheet(STYLISH_LIGHT_QSS)
             elif theme in ("dark", "light"):
                 try:
                     import qdarktheme
@@ -782,14 +1505,25 @@ class ThemeManager(QObject):
                 except ImportError:
                     logger.warning(f"qdarktheme not installed, cannot apply {theme} theme. Falling back to stylish.")
                     self._current_theme = "stylish"
+                    self._setup_system_scheme_listener()
                     app.setStyle("Fusion")
-                    app.setPalette(app.style().standardPalette())
-                    app.setStyleSheet(STYLISH_QSS)
+                    if self.is_system_dark():
+                        app.setPalette(create_dark_palette())
+                        app.setStyleSheet(STYLISH_DARK_QSS)
+                    else:
+                        app.setPalette(create_light_palette())
+                        app.setStyleSheet(STYLISH_LIGHT_QSS)
             else:
                 logger.warning(f"Unrecognized theme: '{theme}'. Falling back to stylish.")
                 self._current_theme = "stylish"
+                self._setup_system_scheme_listener()
                 app.setStyle("Fusion")
-                app.setPalette(app.style().standardPalette())
-                app.setStyleSheet(STYLISH_QSS)
+                if self.is_system_dark():
+                    app.setPalette(create_dark_palette())
+                    app.setStyleSheet(STYLISH_DARK_QSS)
+                else:
+                    app.setPalette(create_light_palette())
+                    app.setStyleSheet(STYLISH_LIGHT_QSS)
 
         self.theme_changed.emit(self._current_theme)
+

@@ -46,6 +46,11 @@ class MiddleToolBarWidget(QWidget):
         self._start_left_size = 0
         self._start_right_size = 0
         self._ratio = 0.5
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+
+    def _on_theme_changed(self, _theme: str) -> None:
+        self.set_horizontal_panels_mode(self._is_horizontal_panels)
+        self.update()
 
     # ------------------------------------------------------------------
     # Visual appearance
@@ -61,19 +66,26 @@ class MiddleToolBarWidget(QWidget):
         self.layout.setDirection(dir_mode)
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
 
+        is_dark = ThemeManager.instance().is_dark()
+        border_color = "#38383A" if is_dark else "#D8DFE8"
+
         if is_horizontal:
             self.setFixedHeight(38)
             self.setMinimumWidth(100)
             self.setMaximumWidth(16777215)
             self.setMinimumHeight(0)
             self.setMaximumHeight(38)
-            self.setStyleSheet("""
-                MiddleToolBarWidget {
-                    border-top: 1px solid #D8DFE8;
-                    border-bottom: 1px solid #D8DFE8;
-                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                        stop:0 #FAFBFD, stop:1 #EEF2F7);
-                }
+            bg_grad = (
+                "qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2C2C2E, stop:1 #242426)"
+                if is_dark else
+                "qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FAFBFD, stop:1 #EEF2F7)"
+            )
+            self.setStyleSheet(f"""
+                MiddleToolBarWidget {{
+                    border-top: 1px solid {border_color};
+                    border-bottom: 1px solid {border_color};
+                    background: {bg_grad};
+                }}
             """)
         else:
             w = 40
@@ -86,13 +98,17 @@ class MiddleToolBarWidget(QWidget):
             self.setMaximumHeight(16777215)
             self.setMinimumWidth(0)
             self.setMaximumWidth(w)
-            self.setStyleSheet("""
-                MiddleToolBarWidget {
-                    border-left: 1px solid #D8DFE8;
-                    border-right: 1px solid #D8DFE8;
-                    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                        stop:0 #FAFBFD, stop:1 #EEF2F7);
-                }
+            bg_grad = (
+                "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #2C2C2E, stop:1 #242426)"
+                if is_dark else
+                "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #FAFBFD, stop:1 #EEF2F7)"
+            )
+            self.setStyleSheet(f"""
+                MiddleToolBarWidget {{
+                    border-left: 1px solid {border_color};
+                    border-right: 1px solid {border_color};
+                    background: {bg_grad};
+                }}
             """)
 
         for i in range(self.layout.count()):
@@ -105,7 +121,8 @@ class MiddleToolBarWidget(QWidget):
         super().paintEvent(event)
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        dot_color = QColor("#8AABCC")
+        is_dark = ThemeManager.instance().is_dark()
+        dot_color = QColor("#636366" if is_dark else "#8AABCC")
         painter.setBrush(dot_color)
         painter.setPen(Qt.PenStyle.NoPen)
 

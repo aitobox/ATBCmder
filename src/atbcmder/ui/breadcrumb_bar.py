@@ -132,7 +132,7 @@ class SegmentButton(QToolButton):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            is_dark = ThemeManager.instance().is_dark()
         except Exception:
             pass
 
@@ -218,7 +218,7 @@ class SegmentButton(QToolButton):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            is_dark = ThemeManager.instance().is_dark()
         except Exception:
             pass
 
@@ -274,7 +274,7 @@ class BreadcrumbFolderDelegate(QStyledItemDelegate):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            is_dark = ThemeManager.instance().is_dark()
         except Exception:
             pass
 
@@ -382,7 +382,7 @@ class BreadcrumbFolderMenu(QFrame):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            is_dark = ThemeManager.instance().is_dark()
         except Exception:
             pass
 
@@ -686,7 +686,7 @@ class ChevronButton(QToolButton):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            is_dark = ThemeManager.instance().is_dark()
         except Exception:
             pass
 
@@ -740,7 +740,7 @@ class EllipsisButton(QToolButton):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            is_dark = ThemeManager.instance().is_dark()
         except Exception:
             pass
 
@@ -776,7 +776,7 @@ class EllipsisButton(QToolButton):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            is_dark = ThemeManager.instance().is_dark()
         except Exception:
             pass
 
@@ -933,7 +933,7 @@ class MacBreadcrumbBar(QWidget):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            is_dark = ThemeManager.instance().is_dark()
         except Exception:
             pass
 

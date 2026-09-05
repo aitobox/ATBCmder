@@ -69,7 +69,7 @@ class DiffEditor(QPlainTextEdit):
     def _is_dark_theme(self) -> bool:
         try:
             from ..core.theme_manager import ThemeManager
-            if ThemeManager.instance().get_theme() == "dark":
+            if ThemeManager.instance().is_dark():
                 return True
         except Exception:
             pass

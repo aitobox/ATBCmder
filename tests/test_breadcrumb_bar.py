@@ -262,9 +262,6 @@ def test_splitter_resize_with_deep_path_panel(qtbot):
     deep_path = "/private/var/folders/j2/h7kjxd5937jf7bbm5mqpmph40000gn/T/pytest-of-brainzhang/pytest-551/test_history_command_replays_s0"
     p1 = FilePanel("/")
     p2 = FilePanel(deep_path)
-    qtbot.addWidget(p1)
-    qtbot.addWidget(p2)
-
     splitter = QSplitter(Qt.Orientation.Horizontal)
     qtbot.addWidget(splitter)
     splitter.addWidget(p1)

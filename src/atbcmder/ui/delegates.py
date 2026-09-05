@@ -140,7 +140,7 @@ class MacFileItemDelegate(RenameDelegate):
         def _is_dark() -> bool:
             try:
                 from ..core.theme_manager import ThemeManager
-                if ThemeManager.instance().get_theme() == "dark":
+                if ThemeManager.instance().is_dark():
                     return True
             except Exception:
                 pass
@@ -276,7 +276,7 @@ class MacComboBoxDelegate(QStyledItemDelegate):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            if ThemeManager.instance().get_theme() == "dark":
+            if ThemeManager.instance().is_dark():
                 is_dark = True
         except Exception:
             pass
@@ -356,7 +356,7 @@ class ThumbnailItemDelegate(RenameDelegate):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            if ThemeManager.instance().get_theme() == "dark":
+            if ThemeManager.instance().is_dark():
                 is_dark = True
         except Exception:
             pass

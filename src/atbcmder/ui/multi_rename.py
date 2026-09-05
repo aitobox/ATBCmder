@@ -303,7 +303,7 @@ class MultiRenameDialog(QDialog):
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().get_theme() == "dark"
+            is_dark = ThemeManager.instance().is_dark()
         except Exception:
             pass
 

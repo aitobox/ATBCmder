@@ -24,6 +24,8 @@ from .universal_viewer.media_panel import MediaPanel
 from .universal_viewer.pdf_panel import PdfPanel
 from .universal_viewer.data_panel import DataPanel
 from .universal_viewer.document_panel import DocumentPanel
+from .universal_viewer.presentation_panel import PresentationPanel
+from .universal_viewer.spreadsheet_panel import SpreadsheetPanel
 from .universal_viewer.image_panel import ImagePanel
 from .image_viewer import is_image_file
 
@@ -334,12 +336,12 @@ class QuickViewContainer(QWidget):
             panel.audio_output.setMuted(True)
             panel.osd_controls.set_volume_display(100, muted=True)
             return panel
+        if ext in SpreadsheetPanel.SUPPORTED_EXTENSIONS:
+            return SpreadsheetPanel(self)
         if ext in DocumentPanel.SUPPORTED_EXTENSIONS:
-            try:
-                import docx  # noqa: F401
-                return DocumentPanel(self)
-            except ImportError:
-                pass
+            return DocumentPanel(self)
+        if ext in PresentationPanel.SUPPORTED_EXTENSIONS:
+            return PresentationPanel(self)
         if ext in DataPanel.SUPPORTED_EXTENSIONS:
             return DataPanel(self)
         if ext in ImagePanel.SUPPORTED_EXTENSIONS or is_image_file(filepath):

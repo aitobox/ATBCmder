@@ -26,6 +26,8 @@ from .file_navigator import ViewerFileNavigator
 from .image_panel import ImagePanel
 from .media_panel import MediaPanel
 from .pdf_panel import PdfPanel
+from .presentation_panel import PresentationPanel
+from .spreadsheet_panel import SpreadsheetPanel
 from .text_panel import TextPanel
 
 _log = logging.getLogger(__name__)
@@ -202,12 +204,12 @@ class UniversalViewerDialog(QMainWindow):
             return get_epub_panel_class()
         if ext in MediaPanel.SUPPORTED_EXTENSIONS:
             return MediaPanel
+        if ext in SpreadsheetPanel.SUPPORTED_EXTENSIONS:
+            return SpreadsheetPanel
         if ext in DocumentPanel.SUPPORTED_EXTENSIONS:
-            try:
-                import docx  # noqa: F401
-                return DocumentPanel
-            except ImportError:
-                pass
+            return DocumentPanel
+        if ext in PresentationPanel.SUPPORTED_EXTENSIONS:
+            return PresentationPanel
         if ext in DataPanel.SUPPORTED_EXTENSIONS:
             return DataPanel
         return TextPanel
@@ -352,6 +354,15 @@ class UniversalViewerDialog(QMainWindow):
         current = self.stack.currentWidget()
         if hasattr(current, "toggle_hex_mode"):
             current.toggle_hex_mode(hex_mode)
+        else:
+            text_panel = TextPanel(self)
+            text_panel.request_next_file.connect(self.navigate_next_file)
+            self.stack.addWidget(text_panel)
+            self.stack.setCurrentWidget(text_panel)
+            text_panel.load(self.filepath)
+            if hex_mode:
+                text_panel.toggle_hex_mode(True)
+            self._update_toolbar_for_panel(text_panel)
 
     def _toggle_word_wrap(self) -> None:
         current = self.stack.currentWidget()

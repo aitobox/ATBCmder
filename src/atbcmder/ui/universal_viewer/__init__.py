@@ -3,6 +3,8 @@ from .base_panel import BaseViewerPanel
 from .text_panel import TextPanel
 from .media_panel import MediaPanel
 from .document_panel import DocumentPanel
+from .spreadsheet_panel import SpreadsheetPanel
+from .presentation_panel import PresentationPanel
 from .data_panel import DataPanel
 from .pdf_panel import PdfPanel
 from .pdf_password_dialog import PdfPasswordDialog
@@ -22,6 +24,8 @@ __all__ = [
     "TextPanel",
     "MediaPanel",
     "DocumentPanel",
+    "SpreadsheetPanel",
+    "PresentationPanel",
     "DataPanel",
     "PdfPanel",
     "PdfPasswordDialog",

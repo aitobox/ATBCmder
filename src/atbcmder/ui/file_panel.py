@@ -930,7 +930,9 @@ class FilePanelTab(QWidget):
         self.tree_view.path_selected.connect(self._on_tree_path_selected)
         self.model.path_changed.connect(self.tree_view.sync_to_path)
 
-        if tab_state:
+        if initial_path.startswith("search://"):
+            self.model._path = initial_path
+        elif tab_state:
             self.restore_tab_state(tab_state, load_path=False)
             fv = getattr(tab_state, "flat_view", False) or tab_state.view_mode == "flat"
             self.model.navigate_to(initial_path, push_history=False, flat_view=fv)
@@ -1793,7 +1795,8 @@ class FilePanel(QWidget):
         if not path:
             return ""
         if path.startswith("search://"):
-            return tr("Search Results")
+            sub = path[len("search://"):].strip()
+            return tr("Search Results") if not sub or sub == "Search Results" else sub
         clean_path = path.rstrip("/")
         if clean_path.startswith("vfs://"):
             name = os.path.basename(clean_path)
@@ -1829,7 +1832,7 @@ class FilePanel(QWidget):
 
     def add_search_results_tab(self, filepaths: list[str], title: str = "Search Results") -> None:
         """Create a new tab and populate it with search results."""
-        tab = FilePanelTab("search://Search Results", self, side=self._side)
+        tab = FilePanelTab(f"search://{title}", self, side=self._side)
         tab.path_changed.connect(self._on_tab_path_changed)
         tab.activated_entry.connect(self._on_entry_activated)
         tab.model.status_changed.connect(lambda msg, t=tab: self._on_tab_status_changed(t, msg))
@@ -1843,8 +1846,14 @@ class FilePanel(QWidget):
         tab.loading_changed.connect(lambda loading, t=tab: self._on_tab_loading_changed(t, loading))
         tab.model_error.connect(lambda msg, t=tab: self._on_tab_model_error(t, msg))
 
+        # Ensure Path column is visible for search results
+        from ..core.fs_model import COL_IDX
+        path_col = COL_IDX.get("path")
+        if path_col is not None and hasattr(tab.table_view, "setColumnHidden"):
+            tab.table_view.setColumnHidden(path_col, False)
+
         self.tabs.append(tab)
-        tab_title = tr("Search Results")
+        tab_title = tr("Search Results") if title == "Search Results" else title
         self.tab_widget.addTab(tab, tab_title)
         idx = self.tab_widget.indexOf(tab)
         if idx >= 0:
@@ -2097,7 +2106,7 @@ class FilePanel(QWidget):
 
         # Fallback panel path if the current path is a broken VFS URL to prevent infinite refresh loops
         model = self.current_model()
-        if model and (model.current_path.startswith("vfs://") or not os.path.exists(model.current_path)):
+        if model and not model.current_path.startswith("search://") and (model.current_path.startswith("vfs://") or not os.path.exists(model.current_path)):
             from ..core.config import _default_panel_path
             prev_history = getattr(model, "_nav_history", None)
             prev_path = prev_history.current if (prev_history and hasattr(prev_history, "current") and prev_history.current != model.current_path) else None

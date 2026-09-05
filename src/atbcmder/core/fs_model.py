@@ -1112,6 +1112,10 @@ class FileSystemModel(QAbstractTableModel):
         return self._semantic_snapshot is not None
 
     @property
+    def is_search_results(self) -> bool:
+        return self._path.startswith("search://")
+
+    @property
     def entries(self) -> list[FileEntry]:
         return self._entries
 
@@ -1141,6 +1145,8 @@ class FileSystemModel(QAbstractTableModel):
         """Change the directory. Does nothing if already there."""
         if self.is_semantic_results:
             self.exit_semantic_results()
+        if path.startswith("search://"):
+            return
         is_vfs = path.startswith("vfs://")
         if not is_vfs:
             path = os.path.normpath(expand_path(path))
@@ -1318,6 +1324,11 @@ class FileSystemModel(QAbstractTableModel):
                          if os.path.exists(entry.path)]
             self.set_semantic_results(refreshed, self._semantic_query)
             return
+        if self.is_search_results:
+            refreshed = [fe.path for fe in self._all_entries if os.path.exists(fe.path) or os.path.islink(fe.path)]
+            search_title = self._path[len("search://"):] if self._path.startswith("search://") else "Search Results"
+            self.set_search_results(refreshed, search_name=search_title)
+            return
         self._load_directory()
 
     def set_semantic_results(
@@ -1399,6 +1410,14 @@ class FileSystemModel(QAbstractTableModel):
         search_name: str = "Search Results",
     ) -> None:
         """Load a list of search result file paths into the model."""
+        self._nav_token += 1
+        for ch in list(self._isdir_checkers):
+            try:
+                ch.result_ready.disconnect()
+            except (RuntimeError, TypeError):
+                pass
+            self._remove_isdir_checker(ch)
+
         entries: list[FileEntry] = []
         for fp in filepaths:
             if not os.path.exists(fp) and not os.path.islink(fp):
@@ -2160,7 +2179,7 @@ class FileSystemModel(QAbstractTableModel):
         if col == COL_IDX.get("owner", 5):
             return entry.owner
         if col == COL_IDX.get("path", 6):
-            if self._path.startswith("search://"):
+            if self.is_search_results:
                 return entry.path
             if entry.rel_dir and entry.rel_dir != ".":
                 return entry.rel_dir + "/" + entry.name

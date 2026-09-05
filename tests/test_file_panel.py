@@ -670,6 +670,7 @@ def test_file_table_view_cmd_ctrl_and_shift_click(qtbot, tmp_path):
 
 def test_file_panel_add_search_results_tab(qtbot, tmp_path):
     from atbcmder.ui.file_panel import FilePanel
+    from atbcmder.core.fs_model import COL_IDX
     panel = FilePanel(str(tmp_path), side="left")
     qtbot.addWidget(panel)
 
@@ -683,5 +684,21 @@ def test_file_panel_add_search_results_tab(qtbot, tmp_path):
     curr_tab = panel.current_tab()
     assert curr_tab.model.current_path == "search://Custom Search"
     assert curr_tab.model.rowCount() == 2
+
+    # Verify path column is unhidden
+    path_col = COL_IDX.get("path")
+    if path_col is not None:
+        assert not curr_tab.table_view.isColumnHidden(path_col)
+
+    # Allow Qt event loop to run; verify search results tab does NOT get overwritten by IsDirChecker
+    qtbot.wait(300)
+    assert curr_tab.model.current_path == "search://Custom Search"
+    assert curr_tab.model.rowCount() == 2
+
+    # Test refresh after deleting one file
+    f2.unlink()
+    curr_tab.model.refresh()
+    assert curr_tab.model.rowCount() == 1
+    assert curr_tab.model.entry_at(0).path == str(f1)
 
 

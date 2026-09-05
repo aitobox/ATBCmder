@@ -27,7 +27,7 @@ def _parse_path_segments(path: str) -> list[tuple[str, str]]:
     if not path:
         return [("/", "/")]
 
-    if path.startswith("vfs://"):
+    if path.startswith("vfs://") or path.startswith("search://"):
         return [(path, path)]
 
     import ntpath

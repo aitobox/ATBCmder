@@ -273,6 +273,38 @@ def test_search_dlg_stop_search_idempotent_and_ui_state(qtbot, tmp_path):
     assert dlg.status_label.text() == current_status
 
 
+def test_search_dlg_feed_to_listbox_integration(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanel
+
+    f1 = tmp_path / "found_1.txt"
+    f2 = tmp_path / "found_2.py"
+    f1.write_text("a")
+    f2.write_text("b")
+
+    panel = FilePanel(str(tmp_path), side="left")
+    qtbot.addWidget(panel)
+
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+    dlg.feed_to_listbox_requested.connect(panel.add_search_results_tab)
+
+    dlg._on_file_found(str(f1))
+    dlg._on_file_found(str(f2))
+
+    dlg.feed_to_listbox_btn.click()
+
+    assert len(panel.tabs) == 2
+    curr_tab = panel.current_tab()
+    assert curr_tab.model.current_path == "search://Search Results"
+    assert curr_tab.model.rowCount() == 2
+
+    # Verify event loop stability
+    qtbot.wait(300)
+    assert curr_tab.model.current_path == "search://Search Results"
+    assert curr_tab.model.rowCount() == 2
+
+
+
 
 
 

@@ -411,6 +411,7 @@ class SearchDialog(QDialog):
             self.edit_file_requested.emit(filepath)
 
     def _feed_to_listbox(self) -> None:
+        self._stop_search()
         filepaths = list(self._found_filepaths) if self._found_filepaths else [
             self.results_list.item(i).data(Qt.ItemDataRole.UserRole)
             for i in range(self.results_list.count())

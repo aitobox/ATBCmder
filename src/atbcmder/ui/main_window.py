@@ -3313,7 +3313,7 @@ class MainWindow(QMainWindow):
 
         opp = self._opposite_panel()
         opp_model = opp.current_model() if opp else None
-        dest_dir = opp_model.current_path if opp_model else ""
+        dest_dir = opp_model.current_path if (opp_model and not opp_model.current_path.startswith("search://")) else ""
 
         # Show the full TC-style CopyDialog instead of a simple QInputDialog.
         dlg = CopyDialog(sources, dest_dir, move=move, parent=self)
@@ -4564,6 +4564,9 @@ class MainWindow(QMainWindow):
         """Open a new independent search dialog instance."""
         from .search_dlg import SearchDialog
         path = self.active_panel.current_model().current_path if self.active_panel.current_model() else os.getcwd()
+        if path.startswith("search://"):
+            from ..core.config import _default_panel_path
+            path = _default_panel_path()
         dlg = SearchDialog(path, self)
         dlg.go_to_file_requested.connect(self._navigate_to_file)
         dlg.view_file_requested.connect(self._on_search_view_file)
@@ -5320,7 +5323,11 @@ class MainWindow(QMainWindow):
         model = self.active_panel.current_model()
         if not model:
             return
-        dlg = SearchDialog(model.current_path, self)
+        path = model.current_path
+        if path.startswith("search://"):
+            from ..core.config import _default_panel_path
+            path = _default_panel_path()
+        dlg = SearchDialog(path, self)
         dlg.go_to_file_requested.connect(self._navigate_to_file)
         dlg.view_file_requested.connect(self._on_search_view_file)
         dlg.edit_file_requested.connect(self._on_search_edit_file)

@@ -1213,6 +1213,17 @@ class FileSystemModel(QAbstractTableModel):
         if self.is_semantic_results:
             self.exit_semantic_results()
             return
+        if self.is_search_results:
+            active_fe = self.get_active_entry()
+            if active_fe and active_fe.path:
+                parent_dir = os.path.dirname(active_fe.path)
+                if os.path.exists(parent_dir):
+                    self._save_cursor_for_path(parent_dir, os.path.basename(active_fe.path))
+                    self.navigate_to(parent_dir)
+                    return
+            if self.history_back():
+                return
+            return
         if self._path.startswith("vfs://"):
             # Check if this is a network VFS (vfs://scheme://...) or archive VFS (vfs:///path/to/file/...)
             path_without_vfs = self._path[6:]  # strip "vfs://"

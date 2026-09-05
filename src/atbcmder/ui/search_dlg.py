@@ -237,6 +237,20 @@ class SearchDialog(QDialog):
         
     def _start_search(self, worker_cls: type[BaseSearchWorker]) -> None:
         self._stop_search()
+
+        start_dir = self.path_input.text().strip()
+        if not start_dir or not os.path.isdir(start_dir):
+            self.results_list.setUpdatesEnabled(False)
+            self.results_list.clear()
+            self.results_list.setUpdatesEnabled(True)
+            self._found_filepaths.clear()
+            self.progress_bar.setVisible(False)
+            self._is_searching = False
+            self.search_btn.setText(tr("&Start Search"))
+            self.deep_scan_btn.setEnabled(True)
+            self.feed_to_listbox_btn.setEnabled(False)
+            self.status_label.setText(tr("Directory not found: %s") % (start_dir or "''"))
+            return
         
         is_regex = self.regex_cb.isChecked()
         pattern = self.pattern_input.text().strip()

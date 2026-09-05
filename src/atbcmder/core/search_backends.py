@@ -91,6 +91,11 @@ class DeepScanWorker(BaseSearchWorker):
         count = 0
         now = datetime.datetime.now()
 
+        if not os.path.isdir(self.start_dir):
+            self.progress.emit(tr("Directory not found: %s") % self.start_dir)
+            self.finished_search.emit(0, False)
+            return
+
         regex = None
         patterns: list[str] = []
         if self.pattern and self.pattern != "*":
@@ -118,48 +123,66 @@ class DeepScanWorker(BaseSearchWorker):
                 self.progress.emit(tr("Scanning: %s") % root)
                 last_progress_time = now_time
             
-            for filename in files:
+            # If content_text is empty, match both files and directories
+            candidates: list[tuple[str, bool]] = [(f, False) for f in files]
+            if not self.content_text:
+                candidates.extend((d, True) for d in dirs)
+
+            for name, is_dir in candidates:
                 if self._cancelled:
                     break
                     
                 # Match pattern
                 if self.is_regex:
-                    if regex is not None and not regex.search(filename):
+                    if regex is not None and not regex.search(name):
                         continue
                 elif patterns:
-                    matched = any(fnmatch.fnmatchcase(filename.lower(), p.lower()) for p in patterns)
+                    matched = any(fnmatch.fnmatchcase(name.lower(), p.lower()) for p in patterns)
                     if not matched:
                         continue
                         
-                filepath = os.path.join(root, filename)
+                filepath = os.path.join(root, name)
                 
                 try:
                     st = os.stat(filepath)
-                    # Size filter
-                    if self.min_size > 0 and st.st_size < self.min_size:
-                        continue
-                    if self.max_size >= 0 and st.st_size > self.max_size:
-                        continue
+                    if not is_dir:
+                        # Size filter (files only)
+                        if self.min_size > 0 and st.st_size < self.min_size:
+                            continue
+                        if self.max_size >= 0 and st.st_size > self.max_size:
+                            continue
                         
                     # Date filter
                     if self.days_old > 0:
-                        file_date = datetime.datetime.fromtimestamp(st.st_mtime)
-                        if (now - file_date).days > self.days_old:
+                        item_date = datetime.datetime.fromtimestamp(st.st_mtime)
+                        if (now - item_date).days > self.days_old:
                             continue
                             
-                    # Content text filter
+                    # Content text filter (files only)
                     if self.content_text:
+                        if is_dir:
+                            continue
                         found_content = False
+                        target = self.content_text if self.case_sensitive else self.content_text.lower()
+                        target_len = len(target)
+                        overlap_size = target_len - 1
                         try:
-                            # Search first 1MB of the file for text matches
                             with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
-                                chunk = f.read(1024 * 1024)
-                                if self.case_sensitive:
-                                    if self.content_text in chunk:
+                                chunk_size = 65536
+                                carry = ""
+                                bytes_read = 0
+                                max_bytes = 50 * 1024 * 1024  # Scan up to 50MB
+                                while bytes_read < max_bytes:
+                                    chunk = f.read(chunk_size)
+                                    if not chunk:
+                                        break
+                                    bytes_read += len(chunk.encode("utf-8", errors="ignore"))
+                                    text = carry + chunk
+                                    search_in = text if self.case_sensitive else text.lower()
+                                    if target in search_in:
                                         found_content = True
-                                else:
-                                    if self.content_text.lower() in chunk.lower():
-                                        found_content = True
+                                        break
+                                    carry = text[-overlap_size:] if overlap_size > 0 else ""
                         except OSError:
                             pass
                         if not found_content:
@@ -202,6 +225,11 @@ class SpotlightSearchWorker(BaseSearchWorker):
         count = 0
         if sys.platform != "darwin":
             self.finished_search.emit(count, self._cancelled)
+            return
+
+        if not os.path.isdir(self.start_dir):
+            self.progress.emit(tr("Directory not found: %s") % self.start_dir)
+            self.finished_search.emit(0, False)
             return
 
         from ..platform.macos import build_mdfind_query
@@ -257,6 +285,8 @@ class SpotlightSearchWorker(BaseSearchWorker):
                     
                 filepath = line.strip()
                 if filepath:
+                    if not os.path.exists(filepath):
+                        continue
                     if regex is not None:
                         filename = os.path.basename(filepath)
                         if not regex.search(filename):

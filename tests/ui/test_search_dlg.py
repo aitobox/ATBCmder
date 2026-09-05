@@ -1,3 +1,4 @@
+import os
 import pytest
 from PySide6.QtCore import Qt
 from atbcmder.ui.search_dlg import SearchDialog
@@ -302,6 +303,39 @@ def test_search_dlg_feed_to_listbox_integration(qtbot, tmp_path):
     qtbot.wait(300)
     assert curr_tab.model.current_path == "search://Search Results"
     assert curr_tab.model.rowCount() == 2
+
+
+def test_search_dlg_invalid_start_directory(qtbot, tmp_path):
+    dlg = SearchDialog(str(tmp_path / "non_existent_folder"))
+    qtbot.addWidget(dlg)
+
+    from atbcmder.core.search_backends import DeepScanWorker
+    dlg._start_search(DeepScanWorker)
+
+    assert "Directory not found" in dlg.status_label.text()
+    assert dlg.worker is None or not dlg.worker.isRunning()
+
+
+def test_search_results_navigate_parent_to_item_directory(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanel
+    sub = tmp_path / "subfolder"
+    sub.mkdir()
+    f1 = sub / "item.txt"
+    f1.write_text("test")
+
+    panel = FilePanel(str(tmp_path), side="left")
+    qtbot.addWidget(panel)
+
+    panel.add_search_results_tab([str(f1)], title="Search Results")
+    curr_tab = panel.current_tab()
+    assert curr_tab.model.is_search_results
+
+    # With active row on f1, navigate_parent should jump to subfolder, NOT "search:"
+    curr_tab.model.navigate_parent()
+    expected_path = os.path.normpath(str(sub))
+    qtbot.waitUntil(lambda: os.path.normpath(curr_tab.model.current_path) == expected_path, timeout=3000)
+    assert not curr_tab.model.current_path.startswith("search:")
+
 
 
 

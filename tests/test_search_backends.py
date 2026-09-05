@@ -155,3 +155,63 @@ def test_deep_scan_worker_glob_pattern_in_regex_mode(tmp_path):
     assert "hotkeys.py" in basenames
     assert "settings.py" not in basenames
 
+
+def test_deep_scan_worker_matches_directories(tmp_path):
+    from atbcmder.core.search_backends import DeepScanWorker
+    docs_dir = tmp_path / "docs"
+    docs_dir.mkdir()
+    (docs_dir / "notes.txt").write_text("hello")
+    src_dir = tmp_path / "src"
+    src_dir.mkdir()
+
+    # Search for "doc" -> should match "docs" directory
+    found = []
+    worker = DeepScanWorker(str(tmp_path), pattern="*doc*", is_regex=False)
+    worker.file_found.connect(found.append)
+    worker.run()
+
+    basenames = [f.rstrip("/").split("/")[-1] for f in found]
+    assert "docs" in basenames
+
+    # If content_text is specified, directories should NOT be matched
+    found_content = []
+    worker2 = DeepScanWorker(str(tmp_path), pattern="*doc*", content_text="hello", is_regex=False)
+    worker2.file_found.connect(found_content.append)
+    worker2.run()
+
+    basenames2 = [f.rstrip("/").split("/")[-1] for f in found_content]
+    assert "docs" not in basenames2
+
+
+def test_deep_scan_worker_content_search_streaming_large_file(tmp_path):
+    from atbcmder.core.search_backends import DeepScanWorker
+    # Create a 1.5MB file with target text near 1.2MB
+    large_file = tmp_path / "large.log"
+    padding = "A" * (1024 * 1024 + 200 * 1024)
+    target = "SUPER_SECRET_KEYWORD"
+    large_file.write_text(padding + target + "\n")
+
+    found = []
+    worker = DeepScanWorker(str(tmp_path), pattern="*", content_text="SUPER_SECRET_KEYWORD")
+    worker.file_found.connect(found.append)
+    worker.run()
+
+    assert len(found) == 1
+    assert found[0].endswith("large.log")
+
+
+def test_deep_scan_worker_invalid_directory(tmp_path):
+    from atbcmder.core.search_backends import DeepScanWorker
+    missing_dir = str(tmp_path / "non_existent_subfolder")
+    progress_msgs = []
+    finished = []
+
+    worker = DeepScanWorker(missing_dir, pattern="*")
+    worker.progress.connect(progress_msgs.append)
+    worker.finished_search.connect(lambda count, cancelled: finished.append((count, cancelled)))
+    worker.run()
+
+    assert any("Directory not found" in msg for msg in progress_msgs)
+    assert finished == [(0, False)]
+
+

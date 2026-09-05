@@ -16,9 +16,11 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
 
 from atbcmder.core.i18n import tr
 from .base_panel import BaseViewerPanel
+from .search_bar import ViewerSearchBar
 
 _PPT_CSS = """
 <style>
@@ -156,6 +158,51 @@ class PresentationPanel(BaseViewerPanel):
         # Central browser
         self.browser = QTextBrowser(self)
         layout.addWidget(self.browser)
+
+        # Search Bar
+        self.search_bar = ViewerSearchBar(self)
+        self.search_bar.hide()
+        self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
+        self.search_bar.find_next_requested.connect(lambda: self._find_text(self.search_bar.search_input.text(), forward=True))
+        self.search_bar.find_prev_requested.connect(lambda: self._find_text(self.search_bar.search_input.text(), forward=False))
+        self.search_bar.closed.connect(self._on_search_closed)
+        layout.addWidget(self.search_bar)
+
+        # Zoom shortcuts
+        self._zoom_in = QShortcut(QKeySequence.StandardKey.ZoomIn, self)
+        self._zoom_in.activated.connect(self.browser.zoomIn)
+        self._zoom_out = QShortcut(QKeySequence.StandardKey.ZoomOut, self)
+        self._zoom_out.activated.connect(self.browser.zoomOut)
+
+    def show_search_bar(self) -> None:
+        """Display search bar for finding text in slides."""
+        self.search_bar.show_and_focus()
+
+    def _on_search_closed(self) -> None:
+        self.search_bar.hide()
+        self.browser.setFocus()
+
+    def _find_text(self, text: str, forward: bool = True) -> None:
+        if not text:
+            self.search_bar.set_match_info(0, 0)
+            return
+        flags = QTextDocument.FindFlag(0)
+        if not forward:
+            flags |= QTextDocument.FindFlag.FindBackward
+        found = self.browser.find(text, flags)
+        if not found:
+            cursor = self.browser.textCursor()
+            if forward:
+                cursor.movePosition(cursor.MoveOperation.Start)
+            else:
+                cursor.movePosition(cursor.MoveOperation.End)
+            self.browser.setTextCursor(cursor)
+            found = self.browser.find(text, flags)
+
+        if found:
+            self.search_bar.set_match_info(1, 1)
+        else:
+            self.search_bar.set_match_info(0, 0)
 
     def load(self, filepath: str) -> None:
         """Load and display presentation content."""

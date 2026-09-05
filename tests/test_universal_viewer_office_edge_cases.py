@@ -101,3 +101,74 @@ def test_dialog_hex_mode_switch_from_spreadsheet(tmp_path, qapp: QApplication) -
         assert current._hex_mode is True
     finally:
         dlg.close()
+
+
+def test_spreadsheet_search_bar(tmp_path, qapp: QApplication) -> None:
+    """Verify search bar in SpreadsheetPanel highlights and navigates matching cells."""
+    csv_file = tmp_path / "search.csv"
+    csv_file.write_text("ID,Name,Role\n1,Alice,Engineer\n2,Bob,Manager\n3,Charlie,Engineer\n")
+
+    panel = SpreadsheetPanel()
+    panel.show()
+    panel.load(str(csv_file))
+
+    panel.show_search_bar()
+    assert not panel.search_bar.isHidden()
+
+    # Search for "Engineer"
+    panel.search_bar.search_input.setText("Engineer")
+    # Matches should be found (2 matches)
+    assert "1/2" in panel.search_bar.match_label.text()
+    assert panel.table_view.currentIndex().row() == 1
+    assert panel.table_view.currentIndex().column() == 2
+
+    # Find next match
+    panel.search_bar.find_next_requested.emit()
+    assert "2/2" in panel.search_bar.match_label.text()
+    assert panel.table_view.currentIndex().row() == 3
+    assert panel.table_view.currentIndex().column() == 2
+
+
+def test_document_search_and_zoom(tmp_path, qapp: QApplication) -> None:
+    """Verify search and zoom in DocumentPanel."""
+    import docx
+    doc_path = tmp_path / "search_doc.docx"
+    doc = docx.Document()
+    doc.add_paragraph("First paragraph with target keyword.")
+    doc.add_paragraph("Second paragraph without it.")
+    doc.save(str(doc_path))
+
+    panel = DocumentPanel()
+    panel.show()
+    panel.load(str(doc_path))
+
+    panel.show_search_bar()
+    assert not panel.search_bar.isHidden()
+    panel._find_text("target")
+    assert "1/1" in panel.search_bar.match_label.text()
+
+    # Zoom in / out
+    panel._zoom_in.activated.emit()
+    panel._zoom_out.activated.emit()
+
+
+def test_presentation_search_and_zoom(tmp_path, qapp: QApplication) -> None:
+    """Verify search and zoom in PresentationPanel."""
+    from pptx import Presentation
+    pptx_path = tmp_path / "search_ppt.pptx"
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[0])
+    slide.shapes.title.text = "Strategic Roadmap"
+    prs.save(str(pptx_path))
+
+    panel = PresentationPanel()
+    panel.show()
+    panel.load(str(pptx_path))
+
+    panel.show_search_bar()
+    assert not panel.search_bar.isHidden()
+    panel._find_text("Roadmap")
+    assert "1/1" in panel.search_bar.match_label.text()
+
+    panel._zoom_in.activated.emit()
+    panel._zoom_out.activated.emit()

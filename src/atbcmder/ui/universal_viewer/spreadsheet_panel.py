@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import tr
 from .base_panel import BaseViewerPanel
+from .search_bar import ViewerSearchBar
 
 _NUMERIC_RE = re.compile(r"^-?\$?\d+([.,]\d+)?%?$")
 
@@ -91,6 +92,15 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
                 self._has_more = False
 
         return count
+
+    def close(self) -> None:
+        """Close underlying generator and release any file handles."""
+        self._has_more = False
+        if hasattr(self._iterator, "close"):
+            try:
+                self._iterator.close()
+            except Exception:
+                pass
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
         if parent.isValid():
@@ -165,6 +175,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         super().__init__(parent)
         self.filepath: str = ""
         self._current_wb = None
+        self._current_xls_book = None
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -212,6 +223,15 @@ class SpreadsheetPanel(BaseViewerPanel):
         bottom_bar_layout.addWidget(self.status_label)
 
         layout.addWidget(bottom_bar)
+
+        # 4. Search bar (Ctrl+F)
+        self.search_bar = ViewerSearchBar(self)
+        self.search_bar.hide()
+        self.search_bar.search_text_changed.connect(lambda t: self._find_cell(t, forward=True))
+        self.search_bar.find_next_requested.connect(lambda: self._find_cell(self.search_bar.search_input.text(), forward=True))
+        self.search_bar.find_prev_requested.connect(lambda: self._find_cell(self.search_bar.search_input.text(), forward=False))
+        self.search_bar.closed.connect(self._on_search_closed)
+        layout.addWidget(self.search_bar)
 
         # Shortcuts
         self._copy_shortcut = QShortcut(QKeySequence.StandardKey.Copy, self.table_view)
@@ -318,6 +338,10 @@ class SpreadsheetPanel(BaseViewerPanel):
     def _switch_to_sheet(self, sheet_name: str) -> None:
         if not self._current_wb:
             return
+        old_model = self.table_view.model()
+        if hasattr(old_model, "close"):
+            old_model.close()
+
         ws = self._current_wb[sheet_name]
 
         def sheet_generator() -> Iterator[list[str]]:
@@ -329,12 +353,34 @@ class SpreadsheetPanel(BaseViewerPanel):
         self._auto_fit_columns()
         self._update_status(model)
 
-    def _on_sheet_tab_changed(self, index: int) -> None:
-        if index < 0 or not self._current_wb:
+    def _switch_to_xls_sheet(self, sheet_idx: int) -> None:
+        if not self._current_xls_book:
             return
-        sheet_names = self._current_wb.sheetnames
-        if 0 <= index < len(sheet_names):
-            self._switch_to_sheet(sheet_names[index])
+        old_model = self.table_view.model()
+        if hasattr(old_model, "close"):
+            old_model.close()
+
+        sheet = self._current_xls_book.sheet_by_index(sheet_idx)
+
+        def xls_gen() -> Iterator[list[str]]:
+            for r in range(sheet.nrows):
+                yield [str(sheet.cell_value(r, c)) for c in range(sheet.ncols)]
+
+        model = VirtualSpreadsheetModel(xls_gen(), batch_size=500, parent=self)
+        self.table_view.setModel(model)
+        self._auto_fit_columns()
+        self._update_status(model)
+
+    def _on_sheet_tab_changed(self, index: int) -> None:
+        if index < 0:
+            return
+        if self._current_wb:
+            sheet_names = self._current_wb.sheetnames
+            if 0 <= index < len(sheet_names):
+                self._switch_to_sheet(sheet_names[index])
+        elif self._current_xls_book:
+            if 0 <= index < self._current_xls_book.nsheets:
+                self._switch_to_xls_sheet(index)
 
     def _load_xls(self, filepath: str) -> None:
         if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
@@ -345,18 +391,11 @@ class SpreadsheetPanel(BaseViewerPanel):
             import xlrd
 
             book = xlrd.open_workbook(filepath)
+            self._current_xls_book = book
             for name in book.sheet_names():
                 self.tab_bar.addTab(name)
 
-            def xls_gen() -> Iterator[list[str]]:
-                sheet = book.sheet_by_index(0)
-                for r in range(sheet.nrows):
-                    yield [str(sheet.cell_value(r, c)) for c in range(sheet.ncols)]
-
-            model = VirtualSpreadsheetModel(xls_gen(), batch_size=500, parent=self)
-            self.table_view.setModel(model)
-            self._auto_fit_columns()
-            self._update_status(model)
+            self._switch_to_xls_sheet(0)
         except ImportError:
             self._show_error(
                 tr("Legacy Excel (XLS) preview requires 'xlrd' library. Please convert to XLSX.")
@@ -409,13 +448,82 @@ class SpreadsheetPanel(BaseViewerPanel):
         if clipboard:
             clipboard.setText(tsv_data)
 
+    def show_search_bar(self) -> None:
+        """Display bottom search bar for finding text in table cells."""
+        self.search_bar.show_and_focus()
+
+    def _on_search_closed(self) -> None:
+        self.search_bar.hide()
+        self.table_view.setFocus()
+
+    def _find_cell(self, text: str, forward: bool = True) -> None:
+        """Locate and select matching cells in the loaded model."""
+        if not text:
+            self.search_bar.set_match_info(0, 0)
+            return
+
+        model = self.table_view.model()
+        if not isinstance(model, VirtualSpreadsheetModel) or not model._loaded_rows:
+            self.search_bar.set_match_info(0, 0)
+            return
+
+        text_lower = text.lower()
+        matches: list[tuple[int, int]] = []
+        for r_idx, row in enumerate(model._loaded_rows):
+            for c_idx, cell_val in enumerate(row):
+                if text_lower in cell_val.lower():
+                    matches.append((r_idx, c_idx))
+
+        if not matches:
+            self.search_bar.set_match_info(0, 0)
+            return
+
+        curr_idx = self.table_view.currentIndex()
+        curr_pos = (curr_idx.row(), curr_idx.column()) if curr_idx.isValid() else (-1, -1)
+
+        target = None
+        target_pos_in_matches = 0
+        if forward:
+            for m_idx, pos in enumerate(matches):
+                if pos > curr_pos:
+                    target = pos
+                    target_pos_in_matches = m_idx + 1
+                    break
+            if target is None:
+                target = matches[0]
+                target_pos_in_matches = 1
+        else:
+            for m_idx in range(len(matches) - 1, -1, -1):
+                pos = matches[m_idx]
+                if pos < curr_pos:
+                    target = pos
+                    target_pos_in_matches = m_idx + 1
+                    break
+            if target is None:
+                target = matches[-1]
+                target_pos_in_matches = len(matches)
+
+        self.search_bar.set_match_info(target_pos_in_matches, len(matches))
+        idx = model.index(target[0], target[1])
+        self.table_view.setCurrentIndex(idx)
+        self.table_view.scrollTo(idx)
+
     def cleanup(self) -> None:
+        model = self.table_view.model()
+        if hasattr(model, "close"):
+            model.close()
         if self._current_wb:
             try:
                 self._current_wb.close()
             except Exception:
                 pass
             self._current_wb = None
+        if self._current_xls_book:
+            try:
+                self._current_xls_book.release_resources()
+            except Exception:
+                pass
+            self._current_xls_book = None
 
     def retranslate_ui(self) -> None:
         model = self.table_view.model()

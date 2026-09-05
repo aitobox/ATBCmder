@@ -436,7 +436,7 @@
       <Item Value="cm_Open" Key="Enter"/>
       <Item Value="cm_SwitchPanel" Key="Tab"/>
       <Item Value="cm_EditComment" Key="Ctrl+Z"/>
-      <Item Value="cm_MarkUnmarkAll" Key="Ctrl+Num-"/>
+      <Item Value="cm_MarkUnmarkAll" Key="Ctrl+Shift+A"/>
       <Item Value="cm_MarkCurrentExtension" Key="Shift+Num+"/>
       <Item Value="cm_UnmarkCurrentExtension" Key="Shift+Num-"/>
       <Item Value="cm_MarkCurrentExtension" Key="Alt+Num+"/>

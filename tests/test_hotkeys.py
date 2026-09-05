@@ -168,3 +168,25 @@ def test_qt_key_to_pynput_conversion():
     # Invalid inputs
     assert _qt_key_to_pynput("") == ""
     assert _qt_key_to_pynput("Ctrl+H, Alt+J") == ""   # multi-chord
+
+
+def test_cm_mark_unmark_all_default_hotkey():
+    """cm_MarkUnmarkAll must have Ctrl+Shift+A as its primary default hotkey."""
+    import atbcmder.core.commands
+    from atbcmder.core.cmd_registry import get_registry
+
+    reg = get_registry()
+    info = reg.get_info("cm_MarkUnmarkAll")
+    assert info is not None
+    assert info.default_shortcuts[0] == "Ctrl+Shift+A"
+
+    HotkeyManager._reset_instance()
+    try:
+        mgr = HotkeyManager()
+        assert mgr.resolve_key("Main", "Ctrl+Shift+A") == "cm_MarkUnmarkAll"
+        keys = mgr.keys_for_command("cm_MarkUnmarkAll", "Main")
+        assert len(keys) >= 1
+        assert keys[0] == "Ctrl+Shift+A"
+    finally:
+        HotkeyManager._reset_instance()
+

@@ -98,3 +98,92 @@ def test_docx_with_embedded_images(tmp_path, qapp: QApplication) -> None:
     assert "data:image/png;base64" in html
     assert not panel.error_banner.isVisible()
 
+
+def test_docx_pagination_and_footer(tmp_path, qapp: QApplication) -> None:
+    """Verify DocumentPanel pagination, page jumping, footer controls, and shortcuts."""
+    import docx
+    from PySide6.QtCore import QEvent, Qt
+    from PySide6.QtGui import QKeyEvent
+
+    doc_path = tmp_path / "multipage.docx"
+    doc = docx.Document()
+    doc.add_heading("Section 1", level=1)
+    doc.add_paragraph("Content on page 1.")
+    doc.add_page_break()
+    doc.add_heading("Section 2", level=1)
+    doc.add_paragraph("Content on page 2.")
+    doc.add_page_break()
+    doc.add_heading("Section 3", level=1)
+    doc.add_paragraph("Content on page 3.")
+    doc.save(str(doc_path))
+
+    panel = DocumentPanel()
+    panel.load(str(doc_path))
+    assert panel.is_loaded is True
+
+    # 1. Total pages and initial footer state
+    assert panel._total_pages == 3
+    assert panel._current_page == 1
+    assert panel.page_spin.maximum() == 3
+    assert panel.page_spin.value() == 1
+    assert panel.total_lbl.text() == "/ 3"
+    assert panel.prev_btn.isEnabled() is False
+    assert panel.next_btn.isEnabled() is True
+    assert "3 pages" in panel.info_lbl.text()
+
+    # 2. Forward navigation
+    panel.go_next_page()
+    assert panel._current_page == 2
+    assert panel.page_spin.value() == 2
+    assert panel.prev_btn.isEnabled() is True
+    assert panel.next_btn.isEnabled() is True
+
+    # 3. Direct jump to last page
+    panel.jump_to_page(3)
+    assert panel._current_page == 3
+    assert panel.page_spin.value() == 3
+    assert panel.prev_btn.isEnabled() is True
+    assert panel.next_btn.isEnabled() is False
+
+    # 4. Backward navigation
+    panel.go_prev_page()
+    assert panel._current_page == 2
+    assert panel.page_spin.value() == 2
+
+    # 5. Keyboard eventFilter (PageDown / PageUp)
+    event_pagedown = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_PageDown, Qt.KeyboardModifier.NoModifier)
+    handled = panel.eventFilter(panel.browser, event_pagedown)
+    assert handled is True
+    assert panel._current_page == 3
+
+    event_pageup = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_PageUp, Qt.KeyboardModifier.NoModifier)
+    handled = panel.eventFilter(panel.browser, event_pageup)
+    assert handled is True
+    assert panel._current_page == 2
+
+    # 6. Cleanup resets state
+    panel.cleanup()
+    assert panel._current_page == 1
+    assert panel._total_pages == 1
+    assert panel.page_spin.maximum() == 1
+    assert panel.page_spin.value() == 1
+    assert panel.total_lbl.text() == "/ 1"
+    assert panel.prev_btn.isEnabled() is False
+    assert panel.next_btn.isEnabled() is False
+
+
+def test_huahuadie_docx_pagination_if_exists(qapp: QApplication) -> None:
+    """Verify that 花蝴蝶.docx (picture book) paginates into exactly 6 pages."""
+    target_path = "/Users/brainzhang/Documents/邻居小朋友/花蝴蝶/花蝴蝶.docx"
+    if not os.path.exists(target_path):
+        pytest.skip("Test file 花蝴蝶.docx not present in local environment.")
+
+    panel = DocumentPanel()
+    panel.load(target_path)
+    assert panel.is_loaded is True
+    assert panel._total_pages == 6
+    assert panel.page_spin.maximum() == 6
+    assert panel.total_lbl.text() == "/ 6"
+    assert "6 pages" in panel.info_lbl.text()
+    assert len(panel._page_start_blocks) == 6
+

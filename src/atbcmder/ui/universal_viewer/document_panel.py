@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+import bisect
 import html
 import os
 import re
@@ -10,11 +11,13 @@ import sys
 import zipfile
 from typing import Any, Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, QObject, QPoint, QTimer, Qt
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QPushButton,
+    QSpinBox,
     QTextBrowser,
     QVBoxLayout,
     QWidget,
@@ -32,9 +35,29 @@ body {
     font-size: 14px;
     line-height: 1.6;
     color: #24292e;
-    padding: 24px 32px;
+    background-color: #f4f5f7;
+    padding: 16px 20px;
+    margin: 0;
+}
+.doc-page {
+    background-color: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    padding: 32px 40px;
+    margin: 16px auto;
     max-width: 860px;
-    margin: 0 auto;
+}
+.page-header {
+    border-bottom: 1px solid #eaecef;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+    text-align: right;
+    font-size: 11px;
+    color: #8c959f;
+    font-weight: 500;
+}
+.page-content {
+    min-height: 100px;
 }
 h1, h2, h3, h4, h5, h6 {
     color: #1a1a1a;
@@ -49,6 +72,22 @@ h4 { font-size: 1.05em; }
 p {
     margin-top: 0.5em;
     margin-bottom: 0.8em;
+}
+code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background-color: #f6f8fa;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+pre {
+    background-color: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.45;
 }
 ul, ol {
     margin-top: 0.4em;
@@ -82,22 +121,6 @@ blockquote {
     color: #57606a;
     margin: 1em 0;
     background-color: #f6f8fa;
-}
-code {
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.9em;
-    background-color: #f6f8fa;
-    padding: 2px 5px;
-    border-radius: 4px;
-}
-pre {
-    background-color: #f6f8fa;
-    border: 1px solid #d0d7de;
-    border-radius: 6px;
-    padding: 12px 16px;
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 13px;
-    line-height: 1.45;
 }
 hr {
     border: 0;
@@ -166,6 +189,10 @@ class DocumentPanel(BaseViewerPanel):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.filepath: str = ""
+        self._current_page: int = 1
+        self._total_pages: int = 1
+        self._page_start_blocks: list[int] = []
+        self._is_jumping: bool = False
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -189,6 +216,8 @@ class DocumentPanel(BaseViewerPanel):
         # 2. Main rich text browser
         self.browser = QTextBrowser(self)
         self.browser.setOpenExternalLinks(True)
+        self.browser.installEventFilter(self)
+        self.browser.verticalScrollBar().valueChanged.connect(self._on_scroll)
         layout.addWidget(self.browser)
 
         # 3. Search Bar
@@ -200,11 +229,134 @@ class DocumentPanel(BaseViewerPanel):
         self.search_bar.closed.connect(self._on_search_closed)
         layout.addWidget(self.search_bar)
 
+        # 4. Bottom Footer / Navigation Toolbar
+        self.footer_widget = QWidget(self)
+        self.footer_widget.setObjectName("DocumentFooter")
+        self.footer_widget.setStyleSheet(
+            "QWidget#DocumentFooter { background-color: #f8f9fa; border-top: 1px solid #d0d7de; min-height: 32px; }"
+            "QPushButton { border: 1px solid #c0c6cc; border-radius: 3px; background-color: #ffffff; padding: 2px 6px; font-size: 11px; }"
+            "QPushButton:hover { background-color: #f0f2f5; border-color: #a0a6ac; }"
+            "QPushButton:pressed { background-color: #e2e5e8; }"
+            "QPushButton:disabled { background-color: #f6f8fa; color: #b0b8c0; border-color: #e1e4e8; }"
+            "QSpinBox { border: 1px solid #c0c6cc; border-radius: 3px; padding: 2px 4px; background-color: #ffffff; font-size: 12px; }"
+            "QLabel { font-size: 12px; color: #57606a; }"
+        )
+        footer_layout = QHBoxLayout(self.footer_widget)
+        footer_layout.setContentsMargins(8, 4, 8, 4)
+        footer_layout.setSpacing(6)
+
+        self.prev_btn = QPushButton("◀", self.footer_widget)
+        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.prev_btn.setAutoDefault(False)
+        self.prev_btn.setToolTip(tr("Previous Page"))
+        self.prev_btn.setFixedWidth(28)
+        self.prev_btn.setEnabled(False)
+        self.prev_btn.clicked.connect(self.go_prev_page)
+        footer_layout.addWidget(self.prev_btn)
+
+        self.page_spin = QSpinBox(self.footer_widget)
+        self.page_spin.setMinimum(1)
+        self.page_spin.setMaximum(1)
+        self.page_spin.setValue(1)
+        self.page_spin.setFixedWidth(56)
+        self.page_spin.setKeyboardTracking(False)
+        self.page_spin.setToolTip(tr("Page Number"))
+        self.page_spin.valueChanged.connect(self.jump_to_page)
+        footer_layout.addWidget(self.page_spin)
+
+        self.total_lbl = QLabel("/ 1", self.footer_widget)
+        footer_layout.addWidget(self.total_lbl)
+
+        self.next_btn = QPushButton("▶", self.footer_widget)
+        self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.next_btn.setAutoDefault(False)
+        self.next_btn.setToolTip(tr("Next Page"))
+        self.next_btn.setFixedWidth(28)
+        self.next_btn.setEnabled(False)
+        self.next_btn.clicked.connect(self.go_next_page)
+        footer_layout.addWidget(self.next_btn)
+
+        footer_layout.addStretch()
+
+        self.info_lbl = QLabel(self.footer_widget)
+        self.info_lbl.setStyleSheet("color: #8c959f; font-size: 11px;")
+        footer_layout.addWidget(self.info_lbl)
+
+        layout.addWidget(self.footer_widget)
+
         # Zoom shortcuts
         self._zoom_in = QShortcut(QKeySequence.StandardKey.ZoomIn, self)
         self._zoom_in.activated.connect(self.browser.zoomIn)
         self._zoom_out = QShortcut(QKeySequence.StandardKey.ZoomOut, self)
         self._zoom_out.activated.connect(self.browser.zoomOut)
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if watched == self.browser and event.type() == QEvent.Type.KeyPress:
+            if event.key() == Qt.Key.Key_PageDown:
+                if self._total_pages > 1 and self._current_page < self._total_pages:
+                    self.go_next_page()
+                    return True
+            elif event.key() == Qt.Key.Key_PageUp:
+                if self._total_pages > 1 and self._current_page > 1:
+                    self.go_prev_page()
+                    return True
+        return super().eventFilter(watched, event)
+
+    def go_next_page(self) -> None:
+        """Navigate to the next page."""
+        if self._total_pages > 1 and self._current_page < self._total_pages:
+            self.jump_to_page(self._current_page + 1)
+
+    def go_prev_page(self) -> None:
+        """Navigate to the previous page."""
+        if self._total_pages > 1 and self._current_page > 1:
+            self.jump_to_page(self._current_page - 1)
+
+    def jump_to_page(self, page_num: int) -> None:
+        """Jump to specified 1-based page number."""
+        if self._total_pages <= 0:
+            return
+        page_num = max(1, min(page_num, self._total_pages))
+        self._current_page = page_num
+        self._is_jumping = True
+
+        self.page_spin.blockSignals(True)
+        self.page_spin.setValue(page_num)
+        self.page_spin.blockSignals(False)
+        self._update_nav_buttons()
+
+        self.browser.scrollToAnchor(f"page_{page_num}")
+        QTimer.singleShot(150, self._finish_jump)
+
+    def _finish_jump(self) -> None:
+        self._is_jumping = False
+
+    def _update_nav_buttons(self) -> None:
+        has_pages = self._total_pages > 1
+        self.prev_btn.setEnabled(has_pages and self._current_page > 1)
+        self.next_btn.setEnabled(has_pages and self._current_page < self._total_pages)
+
+    def _on_scroll(self, value: int) -> None:
+        if self._is_jumping or not self._page_start_blocks or self._total_pages <= 1:
+            return
+
+        scrollbar = self.browser.verticalScrollBar()
+        if scrollbar.value() <= 5:
+            idx = 1
+        elif scrollbar.maximum() > 0 and scrollbar.value() >= scrollbar.maximum() - 5:
+            idx = self._total_pages
+        else:
+            top_cursor = self.browser.cursorForPosition(QPoint(20, 20))
+            top_block = top_cursor.blockNumber()
+            idx = bisect.bisect_right(self._page_start_blocks, top_block)
+            idx = max(1, min(idx, self._total_pages))
+
+        if idx != self._current_page:
+            self._current_page = idx
+            self.page_spin.blockSignals(True)
+            self.page_spin.setValue(idx)
+            self.page_spin.blockSignals(False)
+            self._update_nav_buttons()
 
     def show_search_bar(self) -> None:
         """Display search bar for finding text in document."""
@@ -245,6 +397,7 @@ class DocumentPanel(BaseViewerPanel):
 
         if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
             self._show_error(tr("Document is empty."))
+            self._render_pages([], 0)
             return
 
         ext = os.path.splitext(filepath)[1].lower()
@@ -259,13 +412,79 @@ class DocumentPanel(BaseViewerPanel):
         self.error_label.setText(message)
         self.error_banner.show()
 
+    def _render_pages(self, pages: list[str], total_words: int) -> None:
+        """Render segmented pages into HTML cards and update navigation state."""
+        total_pages = max(1, len(pages))
+        self._total_pages = total_pages
+        self._current_page = 1
+
+        if pages:
+            cards = []
+            for idx, p_html in enumerate(pages, start=1):
+                header_tag = tr("Page %d / %d") % (idx, total_pages)
+                cards.append(
+                    f'<div class="doc-page">'
+                    f'<a name="page_{idx}"></a>'
+                    f'<div class="page-header"><span class="page-number-tag">{header_tag}</span></div>'
+                    f'<div class="page-content">{p_html}</div>'
+                    f'</div>'
+                )
+
+            full_html = f"<html><head>{_DOC_CSS}</head><body>{''.join(cards)}</body></html>"
+            self.browser.setHtml(full_html)
+
+            # Index page header block numbers for scroll tracking
+            self._page_start_blocks.clear()
+            for idx in range(1, total_pages + 1):
+                hdr = tr("Page %d / %d") % (idx, total_pages)
+                cursor = self.browser.document().find(hdr)
+                if not cursor.isNull():
+                    self._page_start_blocks.append(cursor.blockNumber())
+                else:
+                    self._page_start_blocks.append(
+                        self._page_start_blocks[-1] if self._page_start_blocks else 0
+                    )
+        else:
+            self._page_start_blocks.clear()
+
+        # Update footer controls
+        self.page_spin.blockSignals(True)
+        self.page_spin.setMinimum(1)
+        self.page_spin.setMaximum(total_pages)
+        self.page_spin.setValue(1)
+        self.page_spin.blockSignals(False)
+
+        self.total_lbl.setText(f"/ {total_pages}")
+        if total_words > 0:
+            self.info_lbl.setText(tr("%d pages, %d words") % (total_pages, total_words))
+        elif total_pages > 1:
+            self.info_lbl.setText(tr("%d pages") % total_pages)
+        else:
+            self.info_lbl.setText("")
+
+        self._update_nav_buttons()
+
     def _load_docx(self, filepath: str) -> None:
         try:
             import docx
             from docx.opc.exceptions import PackageNotFoundError
 
             doc = docx.Document(filepath)
-            body_parts = []
+            pages: list[str] = []
+            current_page_items: list[str] = []
+            current_page_chars: int = 0
+            current_page_has_image: bool = False
+            total_words: int = 0
+
+            def finish_page() -> None:
+                nonlocal current_page_items, current_page_chars, current_page_has_image
+                if current_page_items:
+                    pages.append("".join(current_page_items))
+                    current_page_items = []
+                    current_page_chars = 0
+                    current_page_has_image = False
+
+            found_rids: set[str] = set()
 
             for elem in doc.element.body:
                 tag = elem.tag.split("}")[-1] if "}" in elem.tag else elem.tag
@@ -273,12 +492,29 @@ class DocumentPanel(BaseViewerPanel):
                     p = docx.text.paragraph.Paragraph(elem, doc)
                     style_name = p.style.name.lower() if p.style and p.style.name else ""
 
-                    p_parts = []
-                    found_rids = set()
+                    pPr = elem.find("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}pPr")
+                    if pPr is not None and pPr.find("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}pageBreakBefore") is not None:
+                        finish_page()
 
-                    # Process runs for text and images
+                    if ("heading 1" in style_name or "title" in style_name) and current_page_chars > 300:
+                        finish_page()
+
+                    p_text_parts: list[str] = []
+
                     for run in p.runs:
-                        run_imgs = []
+                        has_page_break = False
+                        for _ in run._element.xpath(
+                            ".//*[local-name()='br' and @*[local-name()='type']='page'] | .//*[local-name()='lastRenderedPageBreak']"
+                        ):
+                            has_page_break = True
+                            break
+                        if has_page_break:
+                            if p_text_parts:
+                                current_page_items.append(f'<p>{"".join(p_text_parts)}</p>')
+                                p_text_parts = []
+                            finish_page()
+
+                        run_imgs: list[str] = []
                         for node in run._element.xpath(".//*[local-name()='blip' or local-name()='imagedata']"):
                             r_id = _get_rel_id(node)
                             if r_id and r_id not in found_rids:
@@ -287,63 +523,86 @@ class DocumentPanel(BaseViewerPanel):
                                 if img_tag:
                                     run_imgs.append(img_tag)
 
-                        run_text = html.escape(run.text)
-                        if run_text:
+                        t = run.text
+                        if t:
+                            words = len(re.findall(r"\b\w+\b", t))
+                            total_words += words
+                            run_escaped = html.escape(t)
                             if run.bold:
-                                run_text = f"<b>{run_text}</b>"
+                                run_escaped = f"<b>{run_escaped}</b>"
                             if run.italic:
-                                run_text = f"<i>{run_text}</i>"
+                                run_escaped = f"<i>{run_escaped}</i>"
                             if run.underline:
-                                run_text = f"<u>{run_text}</u>"
+                                run_escaped = f"<u>{run_escaped}</u>"
                             if run.font.name and any(
                                 mono in run.font.name.lower()
                                 for mono in ("consolas", "courier", "mono", "menlo", "monaco")
                             ):
-                                run_text = f"<code>{run_text}</code>"
-                            p_parts.append(run_text)
+                                run_escaped = f"<code>{run_escaped}</code>"
+                            p_text_parts.append(run_escaped)
+                            current_page_chars += len(t)
 
                         if run_imgs:
-                            p_parts.extend(run_imgs)
+                            if current_page_chars > 0 or current_page_has_image:
+                                if p_text_parts:
+                                    current_page_items.append(f'<p>{"".join(p_text_parts)}</p>')
+                                    p_text_parts = []
+                                finish_page()
+                            for img in run_imgs:
+                                if current_page_has_image:
+                                    finish_page()
+                                current_page_items.append(img)
+                                current_page_has_image = True
+                                finish_page()
 
-                    # Also check paragraph-level images not tied to runs
                     for node in p._element.xpath(".//*[local-name()='blip' or local-name()='imagedata']"):
                         r_id = _get_rel_id(node)
                         if r_id and r_id not in found_rids:
                             found_rids.add(r_id)
                             img_tag = _extract_image_from_part(doc, r_id)
                             if img_tag:
-                                p_parts.append(img_tag)
+                                if current_page_chars > 0 or current_page_has_image:
+                                    if p_text_parts:
+                                        current_page_items.append(f'<p>{"".join(p_text_parts)}</p>')
+                                        p_text_parts = []
+                                    finish_page()
+                                current_page_items.append(img_tag)
+                                current_page_has_image = True
+                                finish_page()
 
-                    joined = "".join(p_parts).strip()
-                    if not joined:
-                        continue
+                    if p_text_parts:
+                        joined = "".join(p_text_parts).strip()
+                        if joined:
+                            if "heading 1" in style_name:
+                                current_page_items.append(f"<h2>{joined}</h2>")
+                            elif "heading 2" in style_name:
+                                current_page_items.append(f"<h3>{joined}</h3>")
+                            elif "heading 3" in style_name:
+                                current_page_items.append(f"<h4>{joined}</h4>")
+                            elif "title" in style_name:
+                                current_page_items.append(f"<h1>{joined}</h1>")
+                            elif "quote" in style_name:
+                                current_page_items.append(f"<blockquote><p>{joined}</p></blockquote>")
+                            elif "code" in style_name or "macro" in style_name:
+                                current_page_items.append(f"<pre><code>{joined}</code></pre>")
+                            else:
+                                current_page_items.append(f"<p>{joined}</p>")
 
-                    # If joined consists solely of centered paragraph images, append directly
-                    if joined.startswith("<p align=\"center\"><img") and joined.endswith("</p>"):
-                        body_parts.append(joined)
-                    elif "heading 1" in style_name:
-                        body_parts.append(f"<h2>{joined}</h2>")
-                    elif "heading 2" in style_name:
-                        body_parts.append(f"<h3>{joined}</h3>")
-                    elif "heading 3" in style_name:
-                        body_parts.append(f"<h4>{joined}</h4>")
-                    elif "title" in style_name:
-                        body_parts.append(f"<h1>{joined}</h1>")
-                    elif "quote" in style_name:
-                        body_parts.append(f"<blockquote><p>{joined}</p></blockquote>")
-                    elif "code" in style_name or "macro" in style_name:
-                        body_parts.append(f"<pre><code>{joined}</code></pre>")
-                    else:
-                        body_parts.append(f"<p>{joined}</p>")
+                    if current_page_chars >= 2000:
+                        finish_page()
 
                 elif tag == "tbl":
                     tbl = docx.table.Table(elem, doc)
                     t_html = ["<table>"]
+                    t_chars = 0
                     for r_idx, row in enumerate(tbl.rows):
                         t_html.append("<tr>")
                         cell_tag = "th" if r_idx == 0 else "td"
                         for cell in row.cells:
                             c_text = html.escape(cell.text.strip())
+                            t_chars += len(c_text)
+                            cell_words = len(re.findall(r"\b\w+\b", c_text))
+                            total_words += cell_words
                             cell_imgs = []
                             for node in cell._element.xpath(".//*[local-name()='blip' or local-name()='imagedata']"):
                                 r_id = _get_rel_id(node)
@@ -354,20 +613,26 @@ class DocumentPanel(BaseViewerPanel):
                             t_html.append(f"<{cell_tag}>{cell_content}</{cell_tag}>")
                         t_html.append("</tr>")
                     t_html.append("</table>")
-                    body_parts.append("".join(t_html))
+                    current_page_items.append("".join(t_html))
+                    current_page_chars += t_chars
+                    if current_page_chars >= 2000:
+                        finish_page()
 
-            if not body_parts:
+            finish_page()
+
+            if not pages:
                 self.browser.setHtml(
                     f"<html><head>{_DOC_CSS}</head><body><p><i>{tr('(Document contains no readable content)')}</i></p></body></html>"
                 )
+                self._render_pages([], 0)
                 return
 
-            full_html = f"<html><head>{_DOC_CSS}</head><body>{''.join(body_parts)}</body></html>"
-            self.browser.setHtml(full_html)
+            self._render_pages(pages, total_words)
 
         except (zipfile.BadZipFile, Exception) as e:
             self._show_error(tr("Could not read DOCX document: %s") % str(e))
             self.browser.setPlainText(tr("Unable to display document."))
+            self._render_pages([], 0)
 
     def _load_legacy_doc(self, filepath: str, ext: str) -> None:
         # On macOS, textutil is a built-in tool that natively converts doc, rtf, odt to HTML
@@ -376,7 +641,31 @@ class DocumentPanel(BaseViewerPanel):
                 cmd = ["/usr/bin/textutil", "-convert", "html", "-stdout", filepath]
                 res = subprocess.run(cmd, capture_output=True, text=True, check=False)
                 if res.returncode == 0 and res.stdout.strip():
-                    self.browser.setHtml(res.stdout)
+                    body_match = re.search(r"<body[^>]*>(.*?)</body>", res.stdout, re.DOTALL | re.IGNORECASE)
+                    body_html = body_match.group(1) if body_match else res.stdout
+                    p_tags = re.findall(
+                        r"<p[^>]*>.*?</p>|<div[^>]*>.*?</div>|<table[^>]*>.*?</table>",
+                        body_html,
+                        re.DOTALL | re.IGNORECASE,
+                    )
+                    if not p_tags:
+                        p_tags = [body_html]
+                    pages: list[str] = []
+                    curr_page: list[str] = []
+                    curr_chars = 0
+                    total_words = 0
+                    for p in p_tags:
+                        plain = re.sub(r"<[^>]+>", "", p)
+                        total_words += len(re.findall(r"\b\w+\b", plain))
+                        curr_page.append(p)
+                        curr_chars += len(plain)
+                        if curr_chars >= 2000:
+                            pages.append("".join(curr_page))
+                            curr_page = []
+                            curr_chars = 0
+                    if curr_page:
+                        pages.append("".join(curr_page))
+                    self._render_pages(pages or [body_html], total_words)
                     return
             except Exception:
                 pass
@@ -389,14 +678,46 @@ class DocumentPanel(BaseViewerPanel):
             self._show_error(
                 tr("Showing extracted text preview for legacy format (%s).") % ext
             )
-            full_html = f"<html><head>{_DOC_CSS}</head><body><p>{extracted}</p></body></html>"
-            self.browser.setHtml(full_html)
+            paragraphs = extracted.split("<br/>")
+            pages = []
+            curr_page = []
+            curr_chars = 0
+            total_words = 0
+            for p in paragraphs:
+                if not p.strip():
+                    continue
+                words = len(re.findall(r"\b\w+\b", p))
+                total_words += words
+                curr_page.append(f"<p>{p}</p>")
+                curr_chars += len(p)
+                if curr_chars >= 2000:
+                    pages.append("".join(curr_page))
+                    curr_page = []
+                    curr_chars = 0
+            if curr_page:
+                pages.append("".join(curr_page))
+            self._render_pages(pages or [f"<p>{extracted}</p>"], total_words)
         except Exception as e:
             self._show_error(tr("Error loading file: %s") % str(e))
             self.browser.setPlainText("")
+            self._render_pages([], 0)
 
     def cleanup(self) -> None:
         self.browser.clear()
+        self._current_page = 1
+        self._total_pages = 1
+        self._page_start_blocks.clear()
+        self._is_jumping = False
+        self.page_spin.blockSignals(True)
+        self.page_spin.setValue(1)
+        self.page_spin.setMaximum(1)
+        self.page_spin.blockSignals(False)
+        self.total_lbl.setText("/ 1")
+        self.info_lbl.setText("")
+        self._update_nav_buttons()
 
     def retranslate_ui(self) -> None:
-        pass
+        self.prev_btn.setToolTip(tr("Previous Page"))
+        self.next_btn.setToolTip(tr("Next Page"))
+        self.page_spin.setToolTip(tr("Page Number"))
+

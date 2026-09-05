@@ -351,7 +351,11 @@ class MainWindow(QMainWindow):
         self.left_panel = FilePanel(left_path, self, side="left")
         self.right_panel = FilePanel(right_path, self, side="right")
 
-        self.use_classic_splitter = self._cfg.get("middle_toolbar", "use_classic_splitter", default=True)
+        show_tb = self._cfg.get("middle_toolbar", "show_toolbar", default=None)
+        if show_tb is not None:
+            self.use_classic_splitter = not bool(show_tb)
+        else:
+            self.use_classic_splitter = self._cfg.get("middle_toolbar", "use_classic_splitter", default=True)
         self._horizontal_mode = self._cfg.get("view", "horizontal_panels", default=False)
         
         if self.use_classic_splitter:
@@ -4402,41 +4406,110 @@ class MainWindow(QMainWindow):
             )
             QMessageBox.warning(self, tr("Test Archive"), tr("Cannot test archive:\n%s\n\n%s") % (entry.name, str(e)))
 
-    def cmd_CompareContents(self) -> None:
-        """Open side-by-side diff viewer for the selected file vs opposite panel."""
-        model = self.active_panel.current_model()
-        view = self.active_panel.current_view()
+    def _get_panel_selected_files(self, panel: FilePanel | None) -> list[str]:
+        """Get list of selected non-directory file paths in panel."""
+        if not panel:
+            return []
+        model = panel.current_model()
+        if not model:
+            return []
+        return [e.path for e in model.selected_entries() if not e.is_dir and e.name != ".."]
+
+    def _get_panel_cursor_file(self, panel: FilePanel | None) -> str | None:
+        """Get the file path under cursor in panel, if it is a non-directory file."""
+        if not panel:
+            return None
+        model = panel.current_model()
+        view = panel.current_view()
         if not model or not view:
-            return
-
+            return None
         row = view.currentIndex().row()
-        if row < 0:
-            return
+        if row >= 0:
+            entry = model.entry_at(row)
+            if entry and not entry.is_dir and entry.name != "..":
+                return entry.path
+        return None
 
-        entry = model.entry_at(row)
-        if not entry or entry.is_dir:
-            return
-
-        # Find matching file in opposite panel
+    def cmd_CompareContents(self) -> None:
+        """Open side-by-side diff viewer for two files."""
+        active = self.active_panel
         opp = self._opposite_panel()
-        opp_model = opp.current_model() if opp else None
-        if not opp_model:
+        if not active or not opp:
             return
 
-        opp_path = os.path.join(opp_model.current_path, entry.name)
-        if entry.path.startswith("vfs://") or opp_path.startswith("vfs://"):
+        left_p = getattr(self, "left_panel", None)
+        right_p = getattr(self, "right_panel", None)
+
+        active_selected = self._get_panel_selected_files(active)
+        opp_selected = self._get_panel_selected_files(opp)
+
+        left_path: str | None = None
+        right_path: str | None = None
+
+        # Case 1: Active panel has 2+ selected files, opposite panel has no selections
+        # Compare first two selected files in active panel
+        if len(active_selected) >= 2 and len(opp_selected) == 0:
+            left_path = active_selected[0]
+            right_path = active_selected[1]
+        else:
+            # Settle the active panel file
+            active_file: str | None = active_selected[0] if active_selected else self._get_panel_cursor_file(active)
+            if not active_file:
+                QMessageBox.information(
+                    self, tr("Compare Contents"),
+                    tr("Please select two files to compare (one in each panel, or two in the active panel)."))
+                return
+
+            # Settle the opposite panel file
+            opp_file: str | None = None
+            if opp_selected:
+                opp_file = opp_selected[0]
+            else:
+                # If no file is explicitly selected on opposite side, try matching by same name first
+                fname = os.path.basename(active_file)
+                opp_model = opp.current_model()
+                if opp_model and hasattr(opp_model, "current_path"):
+                    candidate = os.path.join(opp_model.current_path, fname)
+                    if os.path.isfile(candidate) and not candidate.startswith("vfs://"):
+                        opp_file = candidate
+
+                # If still not found, fall back to opposite panel's cursor file
+                if not opp_file:
+                    opp_file = self._get_panel_cursor_file(opp)
+
+            if not opp_file:
+                QMessageBox.information(
+                    self, tr("Compare Contents"),
+                    tr("Please select two files to compare (one in each panel, or two in the active panel)."))
+                return
+
+            # Assign Left to Left panel, Right to Right panel
+            if active == left_p:
+                left_path = active_file
+                right_path = opp_file
+            else:
+                left_path = opp_file
+                right_path = active_file
+
+        if left_path.startswith("vfs://") or right_path.startswith("vfs://"):
             QMessageBox.information(
                 self, tr("Compare Contents"),
                 tr("Compare by contents currently only supports local files."))
             return
 
-        if not os.path.isfile(opp_path):
-            QMessageBox.information(
+        if not os.path.isfile(left_path):
+            QMessageBox.warning(
                 self, tr("Compare Contents"),
-                tr("File '%s' not found in opposite panel.") % entry.name)
+                tr("File not found: %s") % left_path)
             return
 
-        dlg = DiffViewerDialog(entry.path, opp_path, self)
+        if not os.path.isfile(right_path):
+            QMessageBox.warning(
+                self, tr("Compare Contents"),
+                tr("File not found: %s") % right_path)
+            return
+
+        dlg = DiffViewerDialog(left_path, right_path, self)
         dlg.exec()
 
     def cmd_CmdLineNext(self) -> None:

@@ -2,22 +2,23 @@
 Side-by-side file diff viewer dialog (F3-equivalent for compare).
 
 Shows two files in a synchronized splitter with color-coded diff hunks,
-ignore options, and hunk navigation.
+ignore options, hunk navigation, freeform editing, bidirectional hunk copying,
+and saving changes.
 """
 from __future__ import annotations
 
 import os
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QEvent, Signal
+from PySide6.QtCore import Qt, QEvent, QTimer, Signal
 from PySide6.QtGui import (
-    QColor, QFont, QTextCharFormat, QTextCursor, QTextFormat,
+    QCloseEvent, QColor, QFont, QPalette, QTextCharFormat, QTextCursor, QTextFormat,
     QKeySequence, QShortcut,
 )
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QDialog, QFrame, QHBoxLayout, QLabel,
-    QPlainTextEdit, QPushButton, QSplitter, QStatusBar, QTextEdit,
-    QToolBar, QVBoxLayout, QWidget,
+    QMessageBox, QPlainTextEdit, QPushButton, QSizePolicy, QSplitter, QStatusBar,
+    QTextEdit, QToolBar, QVBoxLayout, QWidget,
 )
 
 from atbcmder.core.differ import DiffHunk, DiffType, TextDiffResult, TextDiffer
@@ -54,34 +55,85 @@ _LINE_COLORS = {
 # ---------------------------------------------------------------------------
 
 class DiffEditor(QPlainTextEdit):
-    """Read-only text editor that highlights diff lines."""
+    """Text editor that highlights diff lines and supports editing and hunk replacement."""
+
+    modified_changed = Signal(bool)
 
     def __init__(self, side: str, parent=None) -> None:
         super().__init__(parent)
         self._side = side  # "left" or "right"
-        self.setReadOnly(True)
+        self.setReadOnly(False)
         self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
         font = QFont("Menlo", 11)
         font.setStyleHint(QFont.StyleHint.Monospace)
         self.setFont(font)
         self._line_formats: dict[int, QTextCharFormat] = {}
+        self._modified = False
+        self._suppress_modified = False
+        self.textChanged.connect(self._on_text_changed)
 
     def _is_dark_theme(self) -> bool:
         try:
             from ..core.theme_manager import ThemeManager
-            if ThemeManager.instance().is_dark():
-                return True
+            return ThemeManager.instance().is_dark()
         except Exception:
             pass
         return self.palette().color(QPalette.ColorRole.Base).lightness() < 128
 
+    def _on_text_changed(self) -> None:
+        if self._suppress_modified:
+            return
+        if not self._modified:
+            self._modified = True
+            self.modified_changed.emit(True)
+
+    def is_modified(self) -> bool:
+        return self._modified
+
+    def set_modified(self, mod: bool) -> None:
+        if self._modified != mod:
+            self._modified = mod
+            self.modified_changed.emit(mod)
+
+    def get_lines(self) -> list[str]:
+        return self.toPlainText().split("\n")
+
     def set_lines(self, lines: list[str], hunks: list[DiffHunk]) -> None:
-        """Load lines and apply diff highlighting."""
+        """Load lines and apply diff highlighting without setting modified flag."""
+        self._suppress_modified = True
         self.setPlainText("\n".join(lines))
+        self._suppress_modified = False
+        self.set_modified(False)
+        self.apply_hunks(hunks)
+
+    def apply_hunks(self, hunks: list[DiffHunk]) -> None:
+        """Apply diff highlighting to the current text."""
         self._apply_hunk_highlights(hunks)
+
+    def replace_hunk(self, start_line: int, end_line: int, replacement_lines: list[str]) -> None:
+        """Replace a line range (1-indexed start_line and end_line) with replacement_lines."""
+        lines = self.get_lines()
+        if start_line > end_line:
+            i1 = start_line - 1
+            i2 = start_line - 1
+        else:
+            i1 = start_line - 1
+            i2 = end_line
+        i1 = max(0, min(len(lines), i1))
+        i2 = max(0, min(len(lines), i2))
+
+        new_lines = lines[:i1] + replacement_lines + lines[i2:]
+
+        cursor = self.textCursor()
+        cursor.beginEditBlock()
+        cursor.select(QTextCursor.SelectionType.Document)
+        cursor.insertText("\n".join(new_lines))
+        cursor.endEditBlock()
+        self.set_modified(True)
 
     def _apply_hunk_highlights(self, hunks: list[DiffHunk]) -> None:
         """Highlight lines that are part of diff hunks."""
+        self._line_formats.clear()
         doc = self.document()
         is_dark = self._is_dark_theme()
         color_map = _COLORS_DARK if is_dark else _COLORS_LIGHT
@@ -105,14 +157,6 @@ class DiffEditor(QPlainTextEdit):
                 block = doc.findBlockByNumber(line_no)
                 if not block.isValid():
                     continue
-                sel = QTextEdit.ExtraSelection()
-                sel.format = fmt
-                sel.cursor = QTextCursor(block)
-                sel.cursor.movePosition(QTextCursor.MoveOperation.EndOfBlock,
-                                        QTextCursor.MoveMode.KeepAnchor)
-                sel.cursor.movePosition(QTextCursor.MoveOperation.StartOfBlock,
-                                        QTextCursor.MoveMode.MoveAnchor)
-                # We'll collect and set all at once
                 self._line_formats[line_no] = fmt
 
         self._refresh_extra_selections()
@@ -148,16 +192,11 @@ class DiffEditor(QPlainTextEdit):
 
 
 # ---------------------------------------------------------------------------
-# Line number gutter (optional — can be added later)
-# ---------------------------------------------------------------------------
-
-
-# ---------------------------------------------------------------------------
 # Main diff dialog
 # ---------------------------------------------------------------------------
 
 class DiffViewerDialog(QDialog):
-    """Side-by-side file diff viewer."""
+    """Side-by-side file diff viewer with vimdiff-like editing and hunk copying."""
 
     _IGNORE_WS_DEFAULT = False
     _IGNORE_CASE_DEFAULT = False
@@ -171,13 +210,17 @@ class DiffViewerDialog(QDialog):
         self._current_hunk_idx = -1
         self._hunk_positions: list[int] = []  # line numbers for each hunk (left side)
 
-        self.setWindowTitle(tr("Compare — %s ↔ %s") % (
-            os.path.basename(left_path), os.path.basename(right_path)))
-        self.resize(1000, 650)
+        self._debounce_timer = QTimer(self)
+        self._debounce_timer.setSingleShot(True)
+        self._debounce_timer.setInterval(600)
+        self._debounce_timer.timeout.connect(self._recompare_editors)
+
+        self.resize(1060, 680)
 
         self._build_ui()
         self._setup_shortcuts()
-        self._compare()
+        self._compare(initial=True)
+        self._update_title_and_labels()
 
     # ------------------------------------------------------------------
     # UI construction
@@ -193,30 +236,64 @@ class DiffViewerDialog(QDialog):
         self._toolbar.setMovable(False)
         layout.addWidget(self._toolbar)
 
-        self._cb_ws = QCheckBox(tr("Ignore &whitespace"))
-        self._cb_ws.setChecked(self._IGNORE_WS_DEFAULT)
-        self._cb_ws.toggled.connect(self._compare)
-        self._toolbar.addWidget(self._cb_ws)
+        # Save actions
+        self._btn_save_left = QPushButton(tr("💾 Save Left"))
+        self._btn_save_left.setToolTip(tr("Save changes to left file (Ctrl+S when left focused)"))
+        self._btn_save_left.clicked.connect(lambda: self._save_file("left"))
+        self._toolbar.addWidget(self._btn_save_left)
 
-        self._cb_case = QCheckBox(tr("Ignore &case"))
-        self._cb_case.setChecked(self._IGNORE_CASE_DEFAULT)
-        self._cb_case.toggled.connect(self._compare)
-        self._toolbar.addWidget(self._cb_case)
+        self._btn_save_right = QPushButton(tr("💾 Save Right"))
+        self._btn_save_right.setToolTip(tr("Save changes to right file (Ctrl+S when right focused)"))
+        self._btn_save_right.clicked.connect(lambda: self._save_file("right"))
+        self._toolbar.addWidget(self._btn_save_right)
 
-        self._cb_blank = QCheckBox(tr("Ignore &blank lines"))
-        self._cb_blank.setChecked(self._IGNORE_BLANK_DEFAULT)
-        self._cb_blank.toggled.connect(self._compare)
-        self._toolbar.addWidget(self._cb_blank)
+        self._toolbar.addSeparator()
+
+        # Copy hunk actions (vimdiff dp / do)
+        self._btn_copy_l2r = QPushButton(tr("Copy to Right →"))
+        self._btn_copy_l2r.setToolTip(tr("Copy current difference from left to right (Alt+Right / Alt+P)"))
+        self._btn_copy_l2r.clicked.connect(self._copy_left_to_right)
+        self._toolbar.addWidget(self._btn_copy_l2r)
+
+        self._btn_copy_r2l = QPushButton(tr("← Copy to Left"))
+        self._btn_copy_r2l.setToolTip(tr("Copy current difference from right to left (Alt+Left / Alt+O)"))
+        self._btn_copy_r2l.clicked.connect(self._copy_right_to_left)
+        self._toolbar.addWidget(self._btn_copy_r2l)
 
         self._toolbar.addSeparator()
 
         self._btn_prev = QPushButton(tr("← Prev"))
+        self._btn_prev.setToolTip(tr("Previous difference (Ctrl+Up / Alt+Up)"))
         self._btn_prev.clicked.connect(self._goto_prev_hunk)
         self._toolbar.addWidget(self._btn_prev)
 
         self._btn_next = QPushButton(tr("Next →"))
+        self._btn_next.setToolTip(tr("Next difference (Ctrl+Down / Alt+Down)"))
         self._btn_next.clicked.connect(self._goto_next_hunk)
         self._toolbar.addWidget(self._btn_next)
+
+        self._btn_refresh = QPushButton(tr("🔄 Re-compare"))
+        self._btn_refresh.setToolTip(tr("Recalculate differences (F5 / Ctrl+R)"))
+        self._btn_refresh.clicked.connect(self._recompare_editors)
+        self._toolbar.addWidget(self._btn_refresh)
+
+        self._toolbar.addSeparator()
+
+        # Options
+        self._cb_ws = QCheckBox(tr("Ignore &whitespace"))
+        self._cb_ws.setChecked(self._IGNORE_WS_DEFAULT)
+        self._cb_ws.toggled.connect(lambda: self._compare(initial=False))
+        self._toolbar.addWidget(self._cb_ws)
+
+        self._cb_case = QCheckBox(tr("Ignore &case"))
+        self._cb_case.setChecked(self._IGNORE_CASE_DEFAULT)
+        self._cb_case.toggled.connect(lambda: self._compare(initial=False))
+        self._toolbar.addWidget(self._cb_case)
+
+        self._cb_blank = QCheckBox(tr("Ignore &blank lines"))
+        self._cb_blank.setChecked(self._IGNORE_BLANK_DEFAULT)
+        self._cb_blank.toggled.connect(lambda: self._compare(initial=False))
+        self._toolbar.addWidget(self._cb_blank)
 
         self._toolbar.addSeparator()
 
@@ -225,7 +302,8 @@ class DiffViewerDialog(QDialog):
 
         # Splitter with two editors
         self._splitter = QSplitter(Qt.Orientation.Horizontal)
-        layout.addWidget(self._splitter)
+        self._splitter.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        layout.addWidget(self._splitter, 1)
 
         # Left panel
         left_panel = QWidget()
@@ -235,7 +313,7 @@ class DiffViewerDialog(QDialog):
         self._lbl_left.setStyleSheet("font-weight: bold; padding: 2px;")
         left_layout.addWidget(self._lbl_left)
         self._editor_left = DiffEditor("left")
-        left_layout.addWidget(self._editor_left)
+        left_layout.addWidget(self._editor_left, 1)
         self._splitter.addWidget(left_panel)
 
         # Right panel
@@ -246,7 +324,7 @@ class DiffViewerDialog(QDialog):
         self._lbl_right.setStyleSheet("font-weight: bold; padding: 2px;")
         right_layout.addWidget(self._lbl_right)
         self._editor_right = DiffEditor("right")
-        right_layout.addWidget(self._editor_right)
+        right_layout.addWidget(self._editor_right, 1)
         self._splitter.addWidget(right_panel)
 
         # Synchronized scrolling
@@ -255,21 +333,37 @@ class DiffViewerDialog(QDialog):
         self._editor_right.verticalScrollBar().valueChanged.connect(
             self._editor_left.verticalScrollBar().setValue)
 
+        # Editor modification listeners
+        self._editor_left.modified_changed.connect(self._update_title_and_labels)
+        self._editor_right.modified_changed.connect(self._update_title_and_labels)
+        self._editor_left.textChanged.connect(self._on_editor_text_changed)
+        self._editor_right.textChanged.connect(self._on_editor_text_changed)
+
         # Status bar
         self._status = QStatusBar()
-        layout.addWidget(self._status)
+        self._status.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        layout.addWidget(self._status, 0)
         self._status.showMessage(tr("Ready"))
 
     def _setup_shortcuts(self) -> None:
         QShortcut(QKeySequence("Ctrl+Up"), self, self._goto_prev_hunk)
         QShortcut(QKeySequence("Ctrl+Down"), self, self._goto_next_hunk)
+        QShortcut(QKeySequence("Alt+Up"), self, self._goto_prev_hunk)
+        QShortcut(QKeySequence("Alt+Down"), self, self._goto_next_hunk)
+        QShortcut(QKeySequence("Alt+Right"), self, self._copy_left_to_right)
+        QShortcut(QKeySequence("Alt+Left"), self, self._copy_right_to_left)
+        QShortcut(QKeySequence("Alt+P"), self, self._vim_diffput)
+        QShortcut(QKeySequence("Alt+O"), self, self._vim_diffget)
+        QShortcut(QKeySequence.StandardKey.Save, self, self._save_active_or_all)
+        QShortcut(QKeySequence("F5"), self, self._recompare_editors)
+        QShortcut(QKeySequence("Ctrl+R"), self, self._recompare_editors)
         QShortcut(QKeySequence("Escape"), self, self.close)
 
     # ------------------------------------------------------------------
     # Comparison
     # ------------------------------------------------------------------
 
-    def _compare(self) -> None:
+    def _compare(self, initial: bool = False) -> None:
         """Run the diff and update the display."""
         differ = TextDiffer(
             ignore_whitespace=self._cb_ws.isChecked(),
@@ -277,34 +371,54 @@ class DiffViewerDialog(QDialog):
             ignore_blank=self._cb_blank.isChecked(),
         )
 
-        left_lines = differ._read_lines(self._left_path, "utf-8")
-        right_lines = differ._read_lines(self._right_path, "utf-8")
+        if initial:
+            left_lines = differ._read_lines(self._left_path, "utf-8")
+            right_lines = differ._read_lines(self._right_path, "utf-8")
+            self._editor_left.set_lines(left_lines, [])
+            self._editor_right.set_lines(right_lines, [])
+        else:
+            left_lines = self._editor_left.get_lines()
+            right_lines = self._editor_right.get_lines()
 
         self._result = differ.diff_lines(
             left_lines, right_lines, self._left_path, self._right_path)
 
-        # Show files
-        self._editor_left.set_lines(left_lines, self._result.hunks)
-        self._editor_right.set_lines(right_lines, self._result.hunks)
+        # Update highlighting
+        self._editor_left.apply_hunks(self._result.hunks)
+        self._editor_right.apply_hunks(self._result.hunks)
 
-        # Update hunk list
+        # Update hunk positions
         self._hunk_positions = [h.left_start for h in self._result.hunks]
-        self._current_hunk_idx = -1
 
-        # Update status
         n = len(self._result.hunks)
         if n == 0:
+            self._current_hunk_idx = -1
             self._lbl_hunk.setText(tr("Files are identical"))
             self._status.showMessage(tr("No differences found"))
         else:
+            if self._current_hunk_idx < 0 or self._current_hunk_idx >= n:
+                self._current_hunk_idx = 0
             self._lbl_hunk.setText(tr("%d differences") % n)
             self._status.showMessage(
                 tr("Left: %d lines  |  Right: %d lines  |  %d differences") % (
                     self._result.total_left_lines,
                     self._result.total_right_lines,
                     n))
+            if initial:
+                self._show_current_hunk()
 
         self._update_nav_buttons()
+        self._update_save_buttons()
+
+    def _on_editor_text_changed(self) -> None:
+        """Triggered on text edit; restarts the debounce timer for re-diff."""
+        if not getattr(self, "_debounce_timer", None):
+            return
+        self._debounce_timer.start()
+
+    def _recompare_editors(self) -> None:
+        """Re-run diff on current in-memory text without reloading from disk."""
+        self._compare(initial=False)
 
     # ------------------------------------------------------------------
     # Navigation
@@ -329,7 +443,7 @@ class DiffViewerDialog(QDialog):
         self._show_current_hunk()
 
     def _show_current_hunk(self) -> None:
-        if not self._result or self._current_hunk_idx < 0:
+        if not self._result or self._current_hunk_idx < 0 or self._current_hunk_idx >= len(self._result.hunks):
             return
         hunk = self._result.hunks[self._current_hunk_idx]
         self._editor_left.goto_line(hunk.left_start)
@@ -337,8 +451,159 @@ class DiffViewerDialog(QDialog):
         self._lbl_hunk.setText(
             tr("Difference %d of %d") % (
                 self._current_hunk_idx + 1, len(self._result.hunks)))
+        self._update_nav_buttons()
 
     def _update_nav_buttons(self) -> None:
         has_hunks = bool(self._result and self._result.hunks)
         self._btn_prev.setEnabled(has_hunks)
         self._btn_next.setEnabled(has_hunks)
+        has_active_hunk = has_hunks and (0 <= self._current_hunk_idx < len(self._result.hunks))
+        self._btn_copy_l2r.setEnabled(has_active_hunk)
+        self._btn_copy_r2l.setEnabled(has_active_hunk)
+
+    def _update_save_buttons(self) -> None:
+        self._btn_save_left.setEnabled(self._editor_left.is_modified())
+        self._btn_save_right.setEnabled(self._editor_right.is_modified())
+
+    def _update_title_and_labels(self) -> None:
+        left_name = os.path.basename(self._left_path)
+        right_name = os.path.basename(self._right_path)
+        left_mod = self._editor_left.is_modified()
+        right_mod = self._editor_right.is_modified()
+
+        left_disp = f"{left_name} *" if left_mod else left_name
+        right_disp = f"{right_name} *" if right_mod else right_name
+
+        self.setWindowTitle(tr("Compare — %s ↔ %s") % (left_disp, right_disp))
+        self._lbl_left.setText(f"{self._left_path} *" if left_mod else self._left_path)
+        self._lbl_right.setText(f"{self._right_path} *" if right_mod else self._right_path)
+        self._update_save_buttons()
+
+    # ------------------------------------------------------------------
+    # Hunk Copying (vimdiff dp / do)
+    # ------------------------------------------------------------------
+
+    def _copy_left_to_right(self) -> None:
+        """Copy current diff hunk from left editor to right editor (dp / diffput)."""
+        if not self._result or not self._result.hunks or self._current_hunk_idx < 0:
+            return
+        hunk = self._result.hunks[self._current_hunk_idx]
+        l_lines = self._editor_left.get_lines()
+        if hunk.left_start > hunk.left_end:
+            src_lines: list[str] = []
+        else:
+            src_lines = l_lines[hunk.left_start - 1 : hunk.left_end]
+
+        self._editor_right.replace_hunk(hunk.right_start, hunk.right_end, src_lines)
+        self._compare(initial=False)
+        if self._result and self._result.hunks:
+            self._show_current_hunk()
+
+    def _copy_right_to_left(self) -> None:
+        """Copy current diff hunk from right editor to left editor (do / diffget)."""
+        if not self._result or not self._result.hunks or self._current_hunk_idx < 0:
+            return
+        hunk = self._result.hunks[self._current_hunk_idx]
+        r_lines = self._editor_right.get_lines()
+        if hunk.right_start > hunk.right_end:
+            src_lines: list[str] = []
+        else:
+            src_lines = r_lines[hunk.right_start - 1 : hunk.right_end]
+
+        self._editor_left.replace_hunk(hunk.left_start, hunk.left_end, src_lines)
+        self._compare(initial=False)
+        if self._result and self._result.hunks:
+            self._show_current_hunk()
+
+    def _vim_diffput(self) -> None:
+        """Vimdiff 'dp': put difference from focused editor to the other editor."""
+        if self._editor_right.hasFocus():
+            self._copy_right_to_left()
+        else:
+            self._copy_left_to_right()
+
+    def _vim_diffget(self) -> None:
+        """Vimdiff 'do': obtain difference from the other editor into focused editor."""
+        if self._editor_right.hasFocus():
+            self._copy_left_to_right()
+        else:
+            self._copy_right_to_left()
+
+    # ------------------------------------------------------------------
+    # Saving & Exit Protection
+    # ------------------------------------------------------------------
+
+    def _save_file(self, side: str) -> bool:
+        """Save editor content to file on disk."""
+        if side == "left":
+            path = self._left_path
+            editor = self._editor_left
+        else:
+            path = self._right_path
+            editor = self._editor_right
+
+        if not editor.is_modified():
+            return True
+
+        content = editor.toPlainText()
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(content)
+            editor.set_modified(False)
+            self._update_title_and_labels()
+            self._status.showMessage(tr("Saved %s") % os.path.basename(path), 3000)
+            return True
+        except Exception as exc:
+            QMessageBox.critical(
+                self, tr("Save Error"),
+                tr("Failed to save file '%s':\n%s") % (path, str(exc)))
+            return False
+
+    def _save_active_or_all(self) -> None:
+        """Save the focused editor, or both if neither has focus."""
+        if self._editor_left.hasFocus():
+            self._save_file("left")
+        elif self._editor_right.hasFocus():
+            self._save_file("right")
+        else:
+            if self._editor_left.is_modified():
+                self._save_file("left")
+            if self._editor_right.is_modified():
+                self._save_file("right")
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        """Prompt to save unsaved changes before closing."""
+        left_mod = self._editor_left.is_modified()
+        right_mod = self._editor_right.is_modified()
+        if left_mod or right_mod:
+            names = []
+            if left_mod:
+                names.append(os.path.basename(self._left_path))
+            if right_mod:
+                names.append(os.path.basename(self._right_path))
+            file_str = ", ".join(names)
+
+            reply = QMessageBox.question(
+                self,
+                tr("Unsaved Changes"),
+                tr("Save changes to %s before closing?") % file_str,
+                QMessageBox.StandardButton.Save | QMessageBox.StandardButton.Discard | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Save,
+            )
+            if reply == QMessageBox.StandardButton.Save:
+                saved = True
+                if left_mod:
+                    saved = saved and self._save_file("left")
+                if right_mod:
+                    saved = saved and self._save_file("right")
+                if not saved:
+                    event.ignore()
+                    return
+                event.accept()
+            elif reply == QMessageBox.StandardButton.Discard:
+                event.accept()
+            else:
+                event.ignore()
+                return
+        else:
+            event.accept()

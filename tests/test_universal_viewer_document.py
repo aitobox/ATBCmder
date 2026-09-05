@@ -66,3 +66,35 @@ def test_supported_extensions() -> None:
     assert ".doc" in panel_cls.SUPPORTED_EXTENSIONS
     assert ".rtf" in panel_cls.SUPPORTED_EXTENSIONS
     assert ".odt" in panel_cls.SUPPORTED_EXTENSIONS
+
+
+def test_docx_with_embedded_images(tmp_path, qapp: QApplication) -> None:
+    """Verify that DOCX files with embedded images (and empty text paragraphs) render properly."""
+    import io
+    import docx
+    from PySide6.QtGui import QImage
+    from PySide6.QtCore import QByteArray, QBuffer, QIODevice
+
+    # Create dummy PNG
+    img = QImage(40, 40, QImage.Format.Format_RGB32)
+    img.fill(0x00ff00)
+    ba = QByteArray()
+    buf = QBuffer(ba)
+    buf.open(QIODevice.OpenModeFlag.WriteOnly)
+    img.save(buf, "PNG")
+
+    doc_path = tmp_path / "picture_doc.docx"
+    doc = docx.Document()
+    p = doc.add_paragraph()  # Empty text paragraph with just an image
+    r = p.add_run()
+    r.add_picture(io.BytesIO(ba.data()))
+    doc.save(str(doc_path))
+
+    panel = DocumentPanel()
+    panel.load(str(doc_path))
+    assert panel.is_loaded is True
+
+    html = panel.browser.toHtml()
+    assert "data:image/png;base64" in html
+    assert not panel.error_banner.isVisible()
+

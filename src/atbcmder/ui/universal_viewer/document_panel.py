@@ -1,13 +1,14 @@
 """DocumentPanel — Rich structured document viewer for DOCX, DOC, RTF, and ODT files."""
 from __future__ import annotations
 
+import base64
 import html
 import os
 import re
 import subprocess
 import sys
 import zipfile
-from typing import Optional
+from typing import Any, Optional
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
@@ -106,9 +107,35 @@ hr {
 }
 img {
     max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 8px auto;
 }
 </style>
 """
+
+
+def _get_rel_id(elem: Any) -> Optional[str]:
+    """Extract OpenXML relationship ID (r:embed or r:id) from an XML element."""
+    for k, v in elem.attrib.items():
+        if k.endswith("}embed") or k.endswith("}id") or k in ("embed", "id"):
+            return str(v)
+    return None
+
+
+def _extract_image_from_part(doc: Any, r_id: str) -> Optional[str]:
+    """Extract image bytes as a base64 data URI img tag from document part relationships."""
+    if not r_id or not hasattr(doc, "part") or not hasattr(doc.part, "related_parts"):
+        return None
+    part = doc.part.related_parts.get(r_id)
+    if not part or not hasattr(part, "blob"):
+        return None
+    blob = part.blob
+    if not blob or len(blob) > 20 * 1024 * 1024:
+        return None
+    content_type = getattr(part, "content_type", "image/png")
+    b64 = base64.b64encode(blob).decode("ascii")
+    return f'<p align="center"><img src="data:{content_type};base64,{b64}"/></p>'
 
 
 def _extract_printable_text(raw_bytes: bytes) -> str:
@@ -244,25 +271,24 @@ class DocumentPanel(BaseViewerPanel):
                 tag = elem.tag.split("}")[-1] if "}" in elem.tag else elem.tag
                 if tag == "p":
                     p = docx.text.paragraph.Paragraph(elem, doc)
-                    text = p.text.strip()
-                    if not text:
-                        continue
-
                     style_name = p.style.name.lower() if p.style and p.style.name else ""
-                    # Handle heading levels
-                    if "heading 1" in style_name:
-                        body_parts.append(f"<h2>{html.escape(text)}</h2>")
-                    elif "heading 2" in style_name:
-                        body_parts.append(f"<h3>{html.escape(text)}</h3>")
-                    elif "heading 3" in style_name:
-                        body_parts.append(f"<h4>{html.escape(text)}</h4>")
-                    elif "title" in style_name:
-                        body_parts.append(f"<h1>{html.escape(text)}</h1>")
-                    else:
-                        # Construct paragraph with run formatting (bold, italic, monospace)
-                        p_html = []
-                        for run in p.runs:
-                            run_text = html.escape(run.text)
+
+                    p_parts = []
+                    found_rids = set()
+
+                    # Process runs for text and images
+                    for run in p.runs:
+                        run_imgs = []
+                        for node in run._element.xpath(".//*[local-name()='blip' or local-name()='imagedata']"):
+                            r_id = _get_rel_id(node)
+                            if r_id and r_id not in found_rids:
+                                found_rids.add(r_id)
+                                img_tag = _extract_image_from_part(doc, r_id)
+                                if img_tag:
+                                    run_imgs.append(img_tag)
+
+                        run_text = html.escape(run.text)
+                        if run_text:
                             if run.bold:
                                 run_text = f"<b>{run_text}</b>"
                             if run.italic:
@@ -274,15 +300,41 @@ class DocumentPanel(BaseViewerPanel):
                                 for mono in ("consolas", "courier", "mono", "menlo", "monaco")
                             ):
                                 run_text = f"<code>{run_text}</code>"
-                            p_html.append(run_text)
-                        joined = "".join(p_html) if p_html else html.escape(text)
+                            p_parts.append(run_text)
 
-                        if "quote" in style_name:
-                            body_parts.append(f"<blockquote><p>{joined}</p></blockquote>")
-                        elif "code" in style_name or "macro" in style_name:
-                            body_parts.append(f"<pre><code>{joined}</code></pre>")
-                        else:
-                            body_parts.append(f"<p>{joined}</p>")
+                        if run_imgs:
+                            p_parts.extend(run_imgs)
+
+                    # Also check paragraph-level images not tied to runs
+                    for node in p._element.xpath(".//*[local-name()='blip' or local-name()='imagedata']"):
+                        r_id = _get_rel_id(node)
+                        if r_id and r_id not in found_rids:
+                            found_rids.add(r_id)
+                            img_tag = _extract_image_from_part(doc, r_id)
+                            if img_tag:
+                                p_parts.append(img_tag)
+
+                    joined = "".join(p_parts).strip()
+                    if not joined:
+                        continue
+
+                    # If joined consists solely of centered paragraph images, append directly
+                    if joined.startswith("<p align=\"center\"><img") and joined.endswith("</p>"):
+                        body_parts.append(joined)
+                    elif "heading 1" in style_name:
+                        body_parts.append(f"<h2>{joined}</h2>")
+                    elif "heading 2" in style_name:
+                        body_parts.append(f"<h3>{joined}</h3>")
+                    elif "heading 3" in style_name:
+                        body_parts.append(f"<h4>{joined}</h4>")
+                    elif "title" in style_name:
+                        body_parts.append(f"<h1>{joined}</h1>")
+                    elif "quote" in style_name:
+                        body_parts.append(f"<blockquote><p>{joined}</p></blockquote>")
+                    elif "code" in style_name or "macro" in style_name:
+                        body_parts.append(f"<pre><code>{joined}</code></pre>")
+                    else:
+                        body_parts.append(f"<p>{joined}</p>")
 
                 elif tag == "tbl":
                     tbl = docx.table.Table(elem, doc)
@@ -292,10 +344,23 @@ class DocumentPanel(BaseViewerPanel):
                         cell_tag = "th" if r_idx == 0 else "td"
                         for cell in row.cells:
                             c_text = html.escape(cell.text.strip())
-                            t_html.append(f"<{cell_tag}>{c_text}</{cell_tag}>")
+                            cell_imgs = []
+                            for node in cell._element.xpath(".//*[local-name()='blip' or local-name()='imagedata']"):
+                                r_id = _get_rel_id(node)
+                                img_tag = _extract_image_from_part(doc, r_id)
+                                if img_tag:
+                                    cell_imgs.append(img_tag)
+                            cell_content = (c_text + "".join(cell_imgs)) if (c_text or cell_imgs) else ""
+                            t_html.append(f"<{cell_tag}>{cell_content}</{cell_tag}>")
                         t_html.append("</tr>")
                     t_html.append("</table>")
                     body_parts.append("".join(t_html))
+
+            if not body_parts:
+                self.browser.setHtml(
+                    f"<html><head>{_DOC_CSS}</head><body><p><i>{tr('(Document contains no readable content)')}</i></p></body></html>"
+                )
+                return
 
             full_html = f"<html><head>{_DOC_CSS}</head><body>{''.join(body_parts)}</body></html>"
             self.browser.setHtml(full_html)

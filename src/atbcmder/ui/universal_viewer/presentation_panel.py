@@ -1,6 +1,7 @@
 """PresentationPanel — Slide card reader for PPTX and PPT files."""
 from __future__ import annotations
 
+import base64
 import html
 import os
 import re
@@ -103,6 +104,12 @@ th, td {
 th {
     background-color: #f6f8fa;
     font-weight: 600;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 8px auto;
 }
 </style>
 """
@@ -299,6 +306,17 @@ class PresentationPanel(BaseViewerPanel):
                             t_html.append("</tr>")
                         t_html.append("</table>")
                         body_parts.append("".join(t_html))
+
+                    # Picture shape
+                    elif hasattr(shape, "image"):
+                        try:
+                            img_blob = shape.image.blob
+                            if img_blob and len(img_blob) <= 20 * 1024 * 1024:
+                                ct = getattr(shape.image, "content_type", "image/png")
+                                b64 = base64.b64encode(img_blob).decode("ascii")
+                                body_parts.append(f'<p align="center"><img src="data:{ct};base64,{b64}"/></p>')
+                        except Exception:
+                            pass
 
                     # Text shape
                     elif shape.has_text_frame:

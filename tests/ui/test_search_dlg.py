@@ -142,3 +142,24 @@ def test_search_dlg_enter_triggers_search(qtbot, tmp_path):
     dlg._trigger_enter_search()
     assert len(searches_started) == 1
 
+
+def test_search_dlg_star_hotkeys_regex_no_error(qtbot, tmp_path):
+    f = tmp_path / "page_hotkeys.py"
+    f.write_text("content")
+
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    dlg.pattern_input.setText("*hotkeys*")
+    dlg.regex_cb.setChecked(True)
+
+    from atbcmder.core.search_backends import DeepScanWorker
+    dlg._start_search(DeepScanWorker)
+
+    assert "Invalid regular expression" not in dlg.status_label.text()
+    assert dlg.worker is not None
+    qtbot.waitUntil(lambda: dlg.results_list.count() == 1, timeout=3000)
+    dlg.worker.wait()
+
+
+

@@ -48,6 +48,41 @@ class BaseSearchWorker(QThread):
         self._cancelled = True
 
 
+def compile_search_regex(pattern: str) -> tuple[re.Pattern | None, str | None]:
+    """Compile a search pattern into a regular expression object.
+
+    If pattern is empty, '*', or '.*', returns (None, None) meaning match all files.
+    If direct regex compilation fails due to unescaped glob wildcards (*, ? or ;)
+    such as ``*hotkeys*``, ``*.py``, or ``*.py; *.txt``, attempts graceful normalization
+    so that typical file patterns work seamlessly even in regex mode.
+
+    Returns:
+        tuple[re.Pattern | None, str | None]: (compiled_regex, error_msg)
+    """
+    clean = pattern.strip() if pattern else ""
+    if not clean or clean in ("*", ".*"):
+        return None, None
+
+    first_err_msg = ""
+    try:
+        return re.compile(clean, re.IGNORECASE), None
+    except re.error as e:
+        first_err_msg = str(e)
+
+    # Graceful fallback for glob-like wildcards (* -> .*, ? -> ., ; -> |)
+    fixed = re.sub(r"(?<![.\\])\*", ".*", clean)
+    fixed = re.sub(r"(?<![.\\(?])\?", ".", fixed)
+    if ";" in fixed:
+        fixed = "|".join(f"(?:{p.strip()})" for p in fixed.split(";") if p.strip())
+
+    try:
+        return re.compile(fixed, re.IGNORECASE), None
+    except re.error:
+        pass
+
+    return None, first_err_msg
+
+
 class DeepScanWorker(BaseSearchWorker):
     """Background worker for recursive directory search using os.walk."""
     def run(self) -> None:
@@ -58,13 +93,11 @@ class DeepScanWorker(BaseSearchWorker):
         patterns: list[str] = []
         if self.pattern and self.pattern != "*":
             if self.is_regex:
-                if self.pattern != ".*":
-                    try:
-                        regex = re.compile(self.pattern, re.IGNORECASE)
-                    except re.error as e:
-                        self.progress.emit(tr("Invalid regular expression: %s") % str(e))
-                        self.finished_search.emit(0, False)
-                        return
+                regex, err = compile_search_regex(self.pattern)
+                if err:
+                    self.progress.emit(tr("Invalid regular expression: %s") % err)
+                    self.finished_search.emit(0, False)
+                    return
             else:
                 raw_patterns = [p.strip() for p in self.pattern.split(";") if p.strip()]
                 # If a pattern doesn't contain * or ?, wrap with * for fuzzy substring search
@@ -143,11 +176,10 @@ class SpotlightSearchWorker(BaseSearchWorker):
         from ..platform.macos import build_mdfind_query
 
         regex = None
-        if self.is_regex and self.pattern and self.pattern not in ("*", ".*"):
-            try:
-                regex = re.compile(self.pattern, re.IGNORECASE)
-            except re.error as e:
-                self.progress.emit(tr("Invalid regular expression: %s") % str(e))
+        if self.is_regex:
+            regex, err = compile_search_regex(self.pattern)
+            if err:
+                self.progress.emit(tr("Invalid regular expression: %s") % err)
                 self.finished_search.emit(0, False)
                 return
 
@@ -163,6 +195,8 @@ class SpotlightSearchWorker(BaseSearchWorker):
         cmd = ["mdfind", "-onlyin", self.start_dir]
         if query_str:
             cmd.append(query_str)
+        else:
+            cmd.append("kMDItemDisplayName == '*'")
             
         self.progress.emit(tr("Searching Spotlight..."))
         

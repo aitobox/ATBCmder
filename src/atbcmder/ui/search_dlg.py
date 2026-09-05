@@ -19,7 +19,12 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import ntr, tr
-from ..core.search_backends import BaseSearchWorker, DeepScanWorker, SpotlightSearchWorker
+from ..core.search_backends import (
+    BaseSearchWorker,
+    DeepScanWorker,
+    SpotlightSearchWorker,
+    compile_search_regex,
+)
 
 
 class SearchDialog(QDialog):
@@ -31,7 +36,7 @@ class SearchDialog(QDialog):
     edit_file_requested = Signal(str)         # Emitted to edit file (F4)
     feed_to_listbox_requested = Signal(list)  # Emitted with list of filepaths to open in panel tab
 
-    _last_pattern: str = "*"
+    _last_pattern: str = ""
     _last_is_regex: bool = False
 
     def __init__(self, initial_path: str, parent=None) -> None:
@@ -244,11 +249,15 @@ class SearchDialog(QDialog):
         SearchDialog._last_is_regex = is_regex
 
         # Check regex validity before launching search
-        if is_regex and pattern and pattern not in ("*", ".*"):
-            try:
-                re.compile(pattern)
-            except re.error as e:
-                self.status_label.setText(tr("Invalid regular expression: %s") % str(e))
+        if is_regex:
+            _, err = compile_search_regex(pattern)
+            if err:
+                self.results_list.clear()
+                self.progress_bar.setVisible(False)
+                self.deep_scan_btn.setEnabled(True)
+                self.stop_btn.setEnabled(False)
+                self.feed_to_listbox_btn.setEnabled(False)
+                self.status_label.setText(tr("Invalid regular expression: %s") % err)
                 return
 
         self.results_list.clear()

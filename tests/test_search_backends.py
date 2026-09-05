@@ -96,3 +96,62 @@ def test_deep_scan_worker_invalid_regex(tmp_path):
 
     assert len(found) == 0
     assert any("Invalid regular expression" in msg for msg in progress_msgs)
+
+
+def test_compile_search_regex():
+    from atbcmder.core.search_backends import compile_search_regex
+
+    # Empty and wildcards match all
+    rx, err = compile_search_regex("")
+    assert rx is None and err is None
+    rx, err = compile_search_regex("*")
+    assert rx is None and err is None
+    rx, err = compile_search_regex(".*")
+    assert rx is None and err is None
+
+    # Glob-style pattern with leading star
+    rx, err = compile_search_regex("*hotkeys*")
+    assert err is None
+    assert rx is not None
+    assert rx.search("page_hotkeys.py")
+    assert rx.search("hotkeys.py")
+    assert not rx.search("other.py")
+
+    # Semicolon separated glob pattern in regex mode
+    rx, err = compile_search_regex("*.py; *.txt")
+    assert err is None
+    assert rx is not None
+    assert rx.search("main.py")
+    assert rx.search("notes.txt")
+    assert not rx.search("archive.zip")
+
+    # Pure regex unchanged
+    rx, err = compile_search_regex(r"^test_.*\.py$")
+    assert err is None
+    assert rx is not None
+    assert rx.search("test_foo.py")
+    assert not rx.search("foo_test_foo.py")
+
+    # Invalid regex still reports error
+    rx, err = compile_search_regex("[unclosed")
+    assert rx is None
+    assert err is not None
+    assert "unterminated" in err
+
+
+def test_deep_scan_worker_glob_pattern_in_regex_mode(tmp_path):
+    from atbcmder.core.search_backends import DeepScanWorker
+    (tmp_path / "page_hotkeys.py").write_text("1")
+    (tmp_path / "hotkeys.py").write_text("2")
+    (tmp_path / "settings.py").write_text("3")
+
+    found = []
+    worker = DeepScanWorker(str(tmp_path), pattern="*hotkeys*", is_regex=True)
+    worker.file_found.connect(found.append)
+    worker.run()
+
+    basenames = [f.split("/")[-1] for f in found]
+    assert "page_hotkeys.py" in basenames
+    assert "hotkeys.py" in basenames
+    assert "settings.py" not in basenames
+

@@ -28,6 +28,12 @@ from .media_panel import MediaPanel
 from .pdf_panel import PdfPanel
 from .presentation_panel import PresentationPanel
 from .spreadsheet_panel import SpreadsheetPanel
+from .sqlite_panel import SqlitePanel
+from .markdown_panel import MarkdownPanel
+from .archive_panel import ArchiveInspectorPanel
+from .font_panel import FontPanel
+from .email_panel import EmailPanel
+from .notebook_panel import NotebookPanel
 from .text_panel import TextPanel
 
 _log = logging.getLogger(__name__)
@@ -210,6 +216,18 @@ class UniversalViewerDialog(QMainWindow):
             return DocumentPanel
         if ext in PresentationPanel.SUPPORTED_EXTENSIONS:
             return PresentationPanel
+        if ext in SqlitePanel.SUPPORTED_EXTENSIONS:
+            return SqlitePanel
+        if ext in MarkdownPanel.SUPPORTED_EXTENSIONS:
+            return MarkdownPanel
+        if ext in ArchiveInspectorPanel.SUPPORTED_EXTENSIONS:
+            return ArchiveInspectorPanel
+        if ext in FontPanel.SUPPORTED_EXTENSIONS:
+            return FontPanel
+        if ext in EmailPanel.SUPPORTED_EXTENSIONS:
+            return EmailPanel
+        if ext in NotebookPanel.SUPPORTED_EXTENSIONS:
+            return NotebookPanel
         if ext in DataPanel.SUPPORTED_EXTENSIONS:
             return DataPanel
         return TextPanel

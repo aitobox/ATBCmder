@@ -47,13 +47,15 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
         self,
         row_generator: Iterator[Sequence[Any]],
         batch_size: int = 500,
+        headers: Optional[Sequence[str]] = None,
         parent: Optional[QWidget] = None,
     ) -> None:
         super().__init__(parent)
         self._iterator: Iterator[Sequence[Any]] = iter(row_generator)
         self._batch_size: int = max(50, batch_size)
+        self._headers: Optional[list[str]] = list(headers) if headers is not None else None
         self._loaded_rows: list[list[str]] = []
-        self._col_count: int = 0
+        self._col_count: int = len(self._headers) if self._headers else 0
         self._has_more: bool = True
         self._peek: Optional[list[str]] = None
 
@@ -150,6 +152,8 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
         if role != Qt.ItemDataRole.DisplayRole:
             return None
         if orientation == Qt.Orientation.Horizontal:
+            if self._headers and 0 <= section < len(self._headers):
+                return self._headers[section]
             return _col_idx_to_letter(section)
         return str(section + 1)
 

@@ -142,11 +142,16 @@ class AudioWidget(QWidget):
         self.album_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.album_label.setStyleSheet("color: #64748B;")
 
+        self.tech_info_label = QLabel("", self)
+        self.tech_info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.tech_info_label.setStyleSheet("color: #38BDF8; font-size: 12px; font-weight: 500; margin-top: 4px;")
+
         self.layout.addStretch()
         self.layout.addWidget(self.cover_label)
         self.layout.addWidget(self.title_label)
         self.layout.addWidget(self.artist_label)
         self.layout.addWidget(self.album_label)
+        self.layout.addWidget(self.tech_info_label)
         self.layout.addStretch()
 
         self.setDefaultCover()
@@ -162,6 +167,7 @@ class AudioWidget(QWidget):
         self.title_label.setText(os.path.basename(filepath))
         self.artist_label.setText(tr("Unknown Artist"))
         self.album_label.setText(tr("Unknown Album"))
+        self.tech_info_label.setText("")
         self.setDefaultCover()
 
         if not MUTAGEN_AVAILABLE:
@@ -172,17 +178,56 @@ class AudioWidget(QWidget):
             if f is None:
                 return
 
+            def _clean(val: Any) -> str:
+                if isinstance(val, (list, tuple)) and val:
+                    return str(val[0])
+                return str(val) if val is not None else ""
+
             title = f.get("TIT2") or f.get("title") or f.get("©nam")
             if title:
-                self.title_label.setText(str(title[0] if isinstance(title, list) else title))
+                self.title_label.setText(_clean(title))
 
             artist = f.get("TPE1") or f.get("artist") or f.get("©ART")
             if artist:
-                self.artist_label.setText(str(artist[0] if isinstance(artist, list) else artist))
+                self.artist_label.setText(_clean(artist))
 
             album = f.get("TALB") or f.get("album") or f.get("©alb")
+            year = f.get("TDRC") or f.get("TYER") or f.get("date") or f.get("©day")
+            genre = f.get("TCON") or f.get("genre") or f.get("©gen")
+
+            album_parts = []
             if album:
-                self.album_label.setText(str(album[0] if isinstance(album, list) else album))
+                album_parts.append(_clean(album))
+            if year:
+                album_parts.append(f"({_clean(year)[:4]})")
+            if genre:
+                album_parts.append(f"• {_clean(genre)}")
+            if album_parts:
+                self.album_label.setText(" ".join(album_parts))
+
+            # Technical details
+            tech_parts = []
+            ext = os.path.splitext(filepath)[1].upper().replace(".", "")
+            if ext:
+                tech_parts.append(ext)
+
+            if hasattr(f, "info") and f.info:
+                bitrate = getattr(f.info, "bitrate", 0)
+                if bitrate and bitrate > 0:
+                    tech_parts.append(f"{bitrate // 1000} kbps")
+                sample_rate = getattr(f.info, "sample_rate", 0)
+                if sample_rate and sample_rate > 0:
+                    tech_parts.append(f"{sample_rate / 1000:.1f} kHz")
+                channels = getattr(f.info, "channels", 0)
+                if channels == 2:
+                    tech_parts.append("Stereo")
+                elif channels == 1:
+                    tech_parts.append("Mono")
+                elif channels > 2:
+                    tech_parts.append(f"{channels} ch")
+
+            if tech_parts:
+                self.tech_info_label.setText(" • ".join(tech_parts))
 
             art_data = None
             if hasattr(f, "tags") and f.tags:
@@ -214,7 +259,9 @@ class AudioWidget(QWidget):
 class MediaPanel(BaseViewerPanel):
     """Universal Viewer media playback panel supporting video, audio, subtitles, playlists, and OSD."""
 
-    AUDIO_EXTENSIONS = frozenset({".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac", ".wma", ".aiff"})
+    AUDIO_EXTENSIONS = frozenset({
+        ".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac", ".wma", ".aiff", ".opus", ".ape", ".mp2"
+    })
     VIDEO_EXTENSIONS = frozenset({".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv", ".wmv", ".m4v", ".ts"})
     SUPPORTED_EXTENSIONS = frozenset(AUDIO_EXTENSIONS | VIDEO_EXTENSIONS)
     REQUIRED_PACKAGES = []

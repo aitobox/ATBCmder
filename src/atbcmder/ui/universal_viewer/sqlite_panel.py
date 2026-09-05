@@ -1,0 +1,459 @@
+"""SqlitePanel — High-performance SQLite database viewer for .sqlite, .sqlite3, and .db files."""
+from __future__ import annotations
+
+import logging
+import os
+import sqlite3
+from typing import Any, Iterator, Optional, Sequence
+
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtWidgets import (
+    QFrame,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QLineEdit,
+    QListWidget,
+    QListWidgetItem,
+    QPlainTextEdit,
+    QPushButton,
+    QSplitter,
+    QTableView,
+    QVBoxLayout,
+    QWidget,
+)
+
+from atbcmder.core.i18n import tr
+from .base_panel import BaseViewerPanel
+from .search_bar import ViewerSearchBar
+from .spreadsheet_panel import VirtualSpreadsheetModel
+
+_log = logging.getLogger(__name__)
+
+
+def _format_cell_value(val: Any) -> str:
+    """Format SQLite cell value safely for tabular display."""
+    if val is None:
+        return "NULL"
+    if isinstance(val, (bytes, bytearray, memoryview)):
+        return f"<BLOB: {len(val)} B>"
+    return str(val)
+
+
+class SqlitePanel(BaseViewerPanel):
+    """Panel providing structured schema and data view for SQLite database files."""
+
+    SUPPORTED_EXTENSIONS = frozenset({".sqlite", ".sqlite3", ".db"})
+
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("SqlitePanel")
+
+        self._conn: Optional[sqlite3.Connection] = None
+        self._active_cursor: Optional[sqlite3.Cursor] = None
+        self._current_table: Optional[str] = None
+        self._all_objects: list[tuple[str, str, int, str]] = []  # (type, name, row_count, ddl)
+
+        self._setup_ui()
+        self._connect_signals()
+
+    def _setup_ui(self) -> None:
+        main_layout = QVBoxLayout(self)
+        main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setSpacing(0)
+
+        # 1. Error banner
+        self.error_banner = QFrame(self)
+        self.error_banner.setObjectName("SqliteErrorBanner")
+        self.error_banner.setStyleSheet("background-color: #ffebe9; border-bottom: 1px solid #ff8182;")
+        eb_layout = QHBoxLayout(self.error_banner)
+        eb_layout.setContentsMargins(12, 6, 12, 6)
+        self.error_label = QLabel(self.error_banner)
+        self.error_label.setStyleSheet("color: #cf222e; font-weight: 500;")
+        eb_layout.addWidget(self.error_label)
+        self.error_banner.hide()
+        main_layout.addWidget(self.error_banner)
+
+        # 2. Main horizontal splitter
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        self.splitter.setChildrenCollapsible(False)
+        main_layout.addWidget(self.splitter, 1)
+
+        # Left panel: Search filter + Tables & Views List
+        left_widget = QWidget(self.splitter)
+        left_layout = QVBoxLayout(left_widget)
+        left_layout.setContentsMargins(8, 8, 4, 8)
+        left_layout.setSpacing(6)
+
+        left_header = QLabel(tr("Tables & Views"), left_widget)
+        left_header.setStyleSheet("font-weight: 600; color: #57606a;")
+        left_layout.addWidget(left_header)
+
+        self.filter_edit = QLineEdit(left_widget)
+        self.filter_edit.setPlaceholderText(tr("Filter tables..."))
+        self.filter_edit.setClearButtonEnabled(True)
+        left_layout.addWidget(self.filter_edit)
+
+        self.table_list = QListWidget(left_widget)
+        self.table_list.setAlternatingRowColors(True)
+        left_layout.addWidget(self.table_list, 1)
+        self.splitter.addWidget(left_widget)
+
+        # Right panel: Table data + DDL schema view
+        right_widget = QWidget(self.splitter)
+        right_layout = QVBoxLayout(right_widget)
+        right_layout.setContentsMargins(4, 8, 8, 8)
+        right_layout.setSpacing(6)
+
+        # Right top bar
+        top_bar = QHBoxLayout()
+        top_bar.setContentsMargins(0, 0, 0, 0)
+        self.table_title_label = QLabel(tr("No Table Selected"), right_widget)
+        self.table_title_label.setStyleSheet("font-size: 14px; font-weight: 600;")
+        top_bar.addWidget(self.table_title_label)
+
+        self.row_count_label = QLabel("", right_widget)
+        self.row_count_label.setStyleSheet("color: #57606a; font-size: 12px;")
+        top_bar.addWidget(self.row_count_label)
+        top_bar.addStretch(1)
+
+        self.btn_toggle_ddl = QPushButton(tr("Show Schema DDL"), right_widget)
+        self.btn_toggle_ddl.setCheckable(True)
+        self.btn_toggle_ddl.setChecked(False)
+        top_bar.addWidget(self.btn_toggle_ddl)
+        right_layout.addLayout(top_bar)
+
+        # Right vertical splitter (Table view + DDL pane)
+        self.right_splitter = QSplitter(Qt.Orientation.Vertical, right_widget)
+        self.right_splitter.setChildrenCollapsible(False)
+        right_layout.addWidget(self.right_splitter, 1)
+
+        # Table view
+        self.table_view = QTableView(self.right_splitter)
+        self.table_view.setAlternatingRowColors(True)
+        self.table_view.setSelectionMode(QTableView.SelectionMode.ExtendedSelection)
+        self.table_view.setSelectionBehavior(QTableView.SelectionBehavior.SelectItems)
+        self.table_view.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        self.table_view.horizontalHeader().setStretchLastSection(True)
+        self.right_splitter.addWidget(self.table_view)
+
+        # DDL preview text
+        self.ddl_edit = QPlainTextEdit(self.right_splitter)
+        self.ddl_edit.setReadOnly(True)
+        mono_font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+        mono_font.setPointSize(11)
+        self.ddl_edit.setFont(mono_font)
+        self.ddl_edit.setPlaceholderText(tr("Schema definition (DDL) will appear here."))
+        self.ddl_edit.hide()
+        self.right_splitter.addWidget(self.ddl_edit)
+
+        self.splitter.addWidget(right_widget)
+        self.splitter.setSizes([220, 680])
+
+        # 3. Search Bar
+        self.search_bar = ViewerSearchBar(self)
+        self.search_bar.hide()
+        main_layout.addWidget(self.search_bar)
+
+    def _connect_signals(self) -> None:
+        self.filter_edit.textChanged.connect(self._apply_table_filter)
+        self.table_list.currentRowChanged.connect(self._on_table_selected)
+        self.btn_toggle_ddl.toggled.connect(self._on_toggle_ddl)
+        self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
+        self.search_bar.find_next_requested.connect(
+            lambda: self._find_text(self.search_bar.search_input.text(), forward=True)
+        )
+        self.search_bar.find_prev_requested.connect(
+            lambda: self._find_text(self.search_bar.search_input.text(), forward=False)
+        )
+        self.search_bar.closed.connect(self._on_search_closed)
+
+        # Keyboard shortcuts
+        QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
+        QShortcut(QKeySequence(Qt.Key.Key_Escape), self, self._on_search_closed)
+
+    def show_search_bar(self) -> None:
+        self.search_bar.show_and_focus()
+
+    def _on_search_closed(self) -> None:
+        self.search_bar.hide()
+        self.table_view.setFocus()
+
+    def _find_text(self, text: str, forward: bool = True) -> None:
+        if not text:
+            self.search_bar.set_match_info(0, 0)
+            return
+
+        model = self.table_view.model()
+        if not model:
+            self.search_bar.set_match_info(0, 0)
+            return
+
+        current_idx = self.table_view.currentIndex()
+        start_row = current_idx.row() if current_idx.isValid() else 0
+        start_col = current_idx.column() if current_idx.isValid() else 0
+
+        rows = model.rowCount()
+        cols = model.columnCount()
+        if rows == 0 or cols == 0:
+            self.search_bar.set_match_info(0, 0)
+            return
+
+        query = text.lower()
+        found = False
+
+        if forward:
+            indices = [
+                (r, c)
+                for r in range(rows)
+                for c in range(cols)
+                if (r > start_row) or (r == start_row and c > start_col)
+            ] + [
+                (r, c)
+                for r in range(start_row + 1)
+                for c in range(cols)
+                if (r < start_row) or (r == start_row and c <= start_col)
+            ]
+        else:
+            indices = [
+                (r, c)
+                for r in range(rows - 1, -1, -1)
+                for c in range(cols - 1, -1, -1)
+                if (r < start_row) or (r == start_row and c < start_col)
+            ] + [
+                (r, c)
+                for r in range(rows - 1, start_row - 1, -1)
+                for c in range(cols - 1, -1, -1)
+                if (r > start_row) or (r == start_row and c >= start_col)
+            ]
+
+        for r, c in indices:
+            val = str(model.data(model.index(r, c), Qt.ItemDataRole.DisplayRole) or "").lower()
+            if query in val:
+                idx = model.index(r, c)
+                self.table_view.setCurrentIndex(idx)
+                self.table_view.scrollTo(idx)
+                self.search_bar.set_match_info(1, 1)
+                found = True
+                break
+
+        if not found:
+            self.search_bar.set_match_info(0, 0)
+
+    def _show_error(self, message: str) -> None:
+        self.error_label.setText(message)
+        self.error_banner.show()
+
+    def _on_toggle_ddl(self, checked: bool) -> None:
+        self.ddl_edit.setVisible(checked)
+        self.btn_toggle_ddl.setText(tr("Hide Schema DDL") if checked else tr("Show Schema DDL"))
+        if checked:
+            self.right_splitter.setSizes([450, 150])
+
+    def load(self, filepath: str) -> None:
+        self.filepath = filepath
+        self._is_loaded = True
+        self.error_banner.hide()
+        self.table_list.clear()
+        self.ddl_edit.clear()
+        self._all_objects.clear()
+        self._current_table = None
+
+        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
+            self._show_error(tr("Database file is empty or missing."))
+            self._load_empty_table()
+            return
+
+        try:
+            # Open read-only to avoid lock contention
+            abs_path = os.path.abspath(filepath)
+            uri_path = f"file:{abs_path}?mode=ro"
+            self._conn = sqlite3.connect(uri_path, uri=True, check_same_thread=False)
+
+            cur = self._conn.cursor()
+            cur.execute(
+                "SELECT type, name, sql FROM sqlite_master "
+                "WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%' "
+                "ORDER BY CASE type WHEN 'table' THEN 1 ELSE 2 END, name ASC"
+            )
+            rows = cur.fetchall()
+
+            for obj_type, name, sql in rows:
+                row_count = 0
+                try:
+                    escaped_name = name.replace('"', '""')
+                    cnt_cur = self._conn.cursor()
+                    cnt_cur.execute(f'SELECT count(*) FROM "{escaped_name}"')
+                    row_count = cnt_cur.fetchone()[0]
+                    cnt_cur.close()
+                except Exception:
+                    row_count = -1
+
+                self._all_objects.append((obj_type, name, row_count, sql or ""))
+
+            cur.close()
+
+            if not self._all_objects:
+                self._show_error(tr("Database contains no tables or views."))
+                self._load_empty_table()
+                return
+
+            self._populate_table_list()
+            if self.table_list.count() > 0:
+                self.table_list.setCurrentRow(0)
+
+        except (sqlite3.DatabaseError, sqlite3.OperationalError, Exception) as e:
+            _log.warning("Failed to read SQLite database %s: %s", filepath, e)
+            self._show_error(tr("Could not open SQLite database: %s") % str(e))
+            self._load_empty_table()
+
+    def _populate_table_list(self) -> None:
+        self.table_list.clear()
+        filter_text = self.filter_edit.text().strip().lower()
+
+        for obj_type, name, count, _ in self._all_objects:
+            if filter_text and filter_text not in name.lower():
+                continue
+
+            type_tag = "[T]" if obj_type == "table" else "[V]"
+            count_str = f" ({count:,})" if count >= 0 else ""
+            item_text = f"{type_tag} {name}{count_str}"
+            item = QListWidgetItem(item_text)
+            item.setData(Qt.ItemDataRole.UserRole, name)
+            self.table_list.addItem(item)
+
+    def _apply_table_filter(self) -> None:
+        current_name = self._current_table
+        self._populate_table_list()
+        if current_name:
+            for idx in range(self.table_list.count()):
+                item = self.table_list.item(idx)
+                if item.data(Qt.ItemDataRole.UserRole) == current_name:
+                    self.table_list.setCurrentRow(idx)
+                    return
+        if self.table_list.count() > 0:
+            self.table_list.setCurrentRow(0)
+
+    def _on_table_selected(self, row: int) -> None:
+        if row < 0:
+            return
+        item = self.table_list.item(row)
+        if not item:
+            return
+        table_name = item.data(Qt.ItemDataRole.UserRole)
+        self._switch_to_table(table_name)
+
+    def _switch_to_table(self, table_name: str) -> None:
+        if not self._conn or not table_name:
+            return
+
+        self._current_table = table_name
+
+        obj_meta = next((m for m in self._all_objects if m[1] == table_name), None)
+        obj_type = obj_meta[0] if obj_meta else "table"
+        row_count = obj_meta[2] if obj_meta else -1
+        ddl = obj_meta[3] if obj_meta else ""
+
+        self.table_title_label.setText(f"{table_name} ({obj_type.upper()})")
+        if row_count >= 0:
+            self.row_count_label.setText(tr("%d rows") % row_count)
+        else:
+            self.row_count_label.setText("")
+
+        self.ddl_edit.setPlainText(ddl)
+
+        if self._active_cursor:
+            try:
+                self._active_cursor.close()
+            except Exception:
+                pass
+            self._active_cursor = None
+
+        try:
+            cur = self._conn.cursor()
+            escaped_name = table_name.replace('"', '""')
+            cur.execute(f'SELECT * FROM "{escaped_name}"')
+            self._active_cursor = cur
+
+            headers = [desc[0] for desc in cur.description] if cur.description else []
+
+            def row_generator() -> Iterator[list[str]]:
+                while True:
+                    batch = cur.fetchmany(500)
+                    if not batch:
+                        break
+                    for row in batch:
+                        yield [_format_cell_value(cell) for cell in row]
+
+            model = VirtualSpreadsheetModel(
+                row_generator(),
+                batch_size=500,
+                headers=headers,
+                parent=self,
+            )
+            old_model = self.table_view.model()
+            self.table_view.setModel(model)
+            if hasattr(old_model, "close"):
+                old_model.close()
+            if old_model is not None:
+                old_model.deleteLater()
+
+            cols = min(model.columnCount(), 50)
+            for c in range(cols):
+                self.table_view.resizeColumnToContents(c)
+                if self.table_view.columnWidth(c) < 60:
+                    self.table_view.setColumnWidth(c, 60)
+                elif self.table_view.columnWidth(c) > 300:
+                    self.table_view.setColumnWidth(c, 300)
+
+        except Exception as e:
+            _log.warning("Failed to query table %s: %s", table_name, e)
+            self._show_error(tr("Error loading table data: %s") % str(e))
+            self._load_empty_table()
+
+    def _load_empty_table(self) -> None:
+        def empty_gen() -> Iterator[list[str]]:
+            return iter([])
+
+        model = VirtualSpreadsheetModel(empty_gen(), batch_size=50, headers=[], parent=self)
+        old_model = self.table_view.model()
+        self.table_view.setModel(model)
+        if hasattr(old_model, "close"):
+            old_model.close()
+        if old_model is not None:
+            old_model.deleteLater()
+        self.table_title_label.setText(tr("No Data"))
+        self.row_count_label.setText("")
+
+    def cleanup(self) -> None:
+        """Close cursors and SQLite database connection."""
+        if self._active_cursor:
+            try:
+                self._active_cursor.close()
+            except Exception:
+                pass
+            self._active_cursor = None
+
+        if self._conn:
+            try:
+                self._conn.close()
+            except Exception:
+                pass
+            self._conn = None
+
+        old_model = self.table_view.model()
+        if hasattr(old_model, "close"):
+            old_model.close()
+
+        self._all_objects.clear()
+        self._current_table = None
+        self.table_list.clear()
+        self.ddl_edit.clear()
+
+    def retranslate_ui(self) -> None:
+        self.filter_edit.setPlaceholderText(tr("Filter tables..."))
+        if self.btn_toggle_ddl.isChecked():
+            self.btn_toggle_ddl.setText(tr("Hide Schema DDL"))
+        else:
+            self.btn_toggle_ddl.setText(tr("Show Schema DDL"))

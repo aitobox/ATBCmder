@@ -1,0 +1,309 @@
+"""ArchiveInspectorPanel — Fast archive manifest and compression summary viewer."""
+from __future__ import annotations
+
+import datetime
+import logging
+import os
+import tarfile
+import zipfile
+from typing import Optional
+
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtWidgets import (
+    QFrame,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QLineEdit,
+    QTreeWidget,
+    QTreeWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
+
+from atbcmder.core.i18n import tr
+from .base_panel import BaseViewerPanel
+
+_log = logging.getLogger(__name__)
+
+
+def _format_size(size_bytes: int) -> str:
+    """Format bytes to human readable string (B, KB, MB, GB)."""
+    if size_bytes < 0:
+        return "-"
+    if size_bytes < 1024:
+        return f"{size_bytes} B"
+    for unit in ["KB", "MB", "GB", "TB"]:
+        size_bytes /= 1024.0
+        if size_bytes < 1024.0 or unit == "TB":
+            return f"{size_bytes:.1f} {unit}"
+    return f"{size_bytes:.1f} PB"
+
+
+class ArchiveInspectorPanel(BaseViewerPanel):
+    """Panel displaying archive manifest, compression ratios, and directory structure."""
+
+    SUPPORTED_EXTENSIONS = frozenset({
+        ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".7z", ".whl", ".jar", ".apk"
+    })
+
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("ArchiveInspectorPanel")
+
+        self._entries: list[tuple[str, int, int, str, str, bool]] = []
+        self._all_items: list[QTreeWidgetItem] = []
+
+        self._setup_ui()
+        self._connect_signals()
+
+    def _setup_ui(self) -> None:
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+
+        # 1. Error Banner
+        self.error_banner = QFrame(self)
+        self.error_banner.setObjectName("ArchiveErrorBanner")
+        self.error_banner.setStyleSheet("background-color: #ffebe9; border-bottom: 1px solid #ff8182;")
+        eb_layout = QHBoxLayout(self.error_banner)
+        eb_layout.setContentsMargins(12, 6, 12, 6)
+        self.error_label = QLabel(self.error_banner)
+        self.error_label.setStyleSheet("color: #cf222e; font-weight: 500;")
+        eb_layout.addWidget(self.error_label)
+        self.error_banner.hide()
+        layout.addWidget(self.error_banner)
+
+        # 2. Summary Card Header
+        self.summary_card = QFrame(self)
+        self.summary_card.setStyleSheet(
+            "background-color: #f6f8fa; border-bottom: 1px solid #d0d7de; padding: 4px;"
+        )
+        sc_layout = QHBoxLayout(self.summary_card)
+        sc_layout.setContentsMargins(12, 8, 12, 8)
+        sc_layout.setSpacing(16)
+
+        self.format_badge = QLabel(self.summary_card)
+        self.format_badge.setStyleSheet(
+            "background-color: #0969da; color: white; font-weight: 600; "
+            "border-radius: 4px; padding: 3px 8px; font-size: 11px;"
+        )
+        sc_layout.addWidget(self.format_badge)
+
+        self.summary_stats_label = QLabel("", self.summary_card)
+        self.summary_stats_label.setStyleSheet("color: #24292e; font-size: 13px; font-weight: 500;")
+        sc_layout.addWidget(self.summary_stats_label)
+
+        sc_layout.addStretch(1)
+
+        self.filter_edit = QLineEdit(self.summary_card)
+        self.filter_edit.setPlaceholderText(tr("Filter files (Ctrl+F)..."))
+        self.filter_edit.setClearButtonEnabled(True)
+        self.filter_edit.setMaximumWidth(260)
+        sc_layout.addWidget(self.filter_edit)
+
+        layout.addWidget(self.summary_card)
+
+        # 3. File List Tree Widget
+        self.tree = QTreeWidget(self)
+        self.tree.setHeaderLabels([
+            tr("Name"),
+            tr("Size"),
+            tr("Packed"),
+            tr("Ratio"),
+            tr("Modified"),
+            tr("CRC / Mode"),
+        ])
+        self.tree.setAlternatingRowColors(True)
+        self.tree.setSortingEnabled(True)
+
+        header = self.tree.header()
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Interactive)
+        header.setSectionResizeMode(3, QHeaderView.ResizeMode.Interactive)
+        header.setSectionResizeMode(4, QHeaderView.ResizeMode.Interactive)
+        header.setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
+
+        self.tree.setColumnWidth(1, 100)
+        self.tree.setColumnWidth(2, 100)
+        self.tree.setColumnWidth(3, 80)
+        self.tree.setColumnWidth(4, 150)
+
+        mono_font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+        mono_font.setPointSize(11)
+        self.tree.setFont(mono_font)
+
+        layout.addWidget(self.tree, 1)
+
+    def _connect_signals(self) -> None:
+        self.filter_edit.textChanged.connect(self._apply_filter)
+        QShortcut(QKeySequence.StandardKey.Find, self, lambda: self.filter_edit.setFocus())
+        QShortcut(QKeySequence(Qt.Key.Key_Escape), self, lambda: self.filter_edit.clear())
+
+    def _show_error(self, message: str) -> None:
+        self.error_label.setText(message)
+        self.error_banner.show()
+
+    def load(self, filepath: str) -> None:
+        self.filepath = filepath
+        self._is_loaded = True
+        self.error_banner.hide()
+        self.tree.clear()
+        self._entries.clear()
+        self._all_items.clear()
+
+        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
+            self._show_error(tr("Archive file is empty or missing."))
+            return
+
+        ext = os.path.splitext(filepath)[1].lower()
+        file_size = os.path.getsize(filepath)
+
+        try:
+            if ext in (".zip", ".whl", ".jar", ".apk"):
+                self._load_zip(filepath)
+            elif ext == ".7z":
+                self._load_7z(filepath)
+            else:
+                self._load_tar(filepath)
+
+            self._populate_tree(file_size, ext)
+        except Exception as e:
+            _log.warning("Failed to inspect archive %s: %s", filepath, e)
+            self._show_error(tr("Could not read archive: %s") % str(e))
+
+    def _load_zip(self, filepath: str) -> None:
+        with zipfile.ZipFile(filepath, "r") as zf:
+            for info in zf.infolist():
+                is_dir = info.is_dir()
+                try:
+                    dt = datetime.datetime(*info.date_time).strftime("%Y-%m-%d %H:%M:%S")
+                except Exception:
+                    dt = "-"
+                crc_str = f"{info.CRC:08X}" if info.CRC else "-"
+                self._entries.append((
+                    info.filename,
+                    info.file_size,
+                    info.compress_size,
+                    dt,
+                    crc_str,
+                    is_dir,
+                ))
+
+    def _load_tar(self, filepath: str) -> None:
+        with tarfile.open(filepath, "r:*") as tf:
+            for member in tf.getmembers():
+                is_dir = member.isdir()
+                try:
+                    dt = datetime.datetime.fromtimestamp(member.mtime).strftime("%Y-%m-%d %H:%M:%S")
+                except Exception:
+                    dt = "-"
+                mode_str = oct(member.mode)[-4:]
+                self._entries.append((
+                    member.name,
+                    member.size,
+                    member.size,  # TAR members are uncompressed within container
+                    dt,
+                    mode_str,
+                    is_dir,
+                ))
+
+    def _load_7z(self, filepath: str) -> None:
+        import py7zr
+
+        with py7zr.SevenZipFile(filepath, "r") as sz:
+            for f in sz.list():
+                is_dir = f.is_directory
+                dt = f.creationtime.strftime("%Y-%m-%d %H:%M:%S") if f.creationtime else "-"
+                crc_str = f"{f.crc32:08X}" if f.crc32 else "-"
+                self._entries.append((
+                    f.filename,
+                    f.uncompressed or 0,
+                    f.compressed or 0,
+                    dt,
+                    crc_str,
+                    is_dir,
+                ))
+
+    def _populate_tree(self, archive_file_size: int, ext: str) -> None:
+        total_uncompressed = 0
+        total_files = 0
+        total_dirs = 0
+
+        self.format_badge.setText(ext.upper().replace(".", ""))
+
+        self.tree.setSortingEnabled(False)
+        self.tree.setUpdatesEnabled(False)
+
+        for name, size, packed, dt, crc_mode, is_dir in self._entries:
+            if is_dir:
+                total_dirs += 1
+                ratio_str = "-"
+                size_str = "-"
+                packed_str = "-"
+            else:
+                total_files += 1
+                total_uncompressed += size
+                size_str = _format_size(size)
+                packed_str = _format_size(packed)
+                if size > 0:
+                    pct = max(0.0, min(100.0, (1.0 - (packed / size)) * 100.0))
+                    ratio_str = f"{pct:.1f}%"
+                else:
+                    ratio_str = "0%"
+
+            display_name = f"📁 {name}" if is_dir else f"📄 {name}"
+            item = QTreeWidgetItem([
+                display_name,
+                size_str,
+                packed_str,
+                ratio_str,
+                dt,
+                crc_mode,
+            ])
+            # Right-align numeric columns
+            item.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            item.setTextAlignment(2, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            item.setTextAlignment(3, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            item.setData(0, Qt.ItemDataRole.UserRole, name)
+
+            self.tree.addTopLevelItem(item)
+            self._all_items.append(item)
+
+        self.tree.setUpdatesEnabled(True)
+        self.tree.setSortingEnabled(True)
+
+        # Summary statistics
+        if total_uncompressed > 0 and archive_file_size > 0:
+            saved_pct = max(0.0, min(100.0, (1.0 - (archive_file_size / total_uncompressed)) * 100.0))
+            ratio_text = tr("Saved %0.1f%%") % saved_pct
+        else:
+            ratio_text = "-"
+
+        self.summary_stats_label.setText(
+            tr("%d files, %d folders | Total: %s | Packed: %s | %s")
+            % (
+                total_files,
+                total_dirs,
+                _format_size(total_uncompressed),
+                _format_size(archive_file_size),
+                ratio_text,
+            )
+        )
+
+    def _apply_filter(self) -> None:
+        query = self.filter_edit.text().strip().lower()
+        for item in self._all_items:
+            name = str(item.data(0, Qt.ItemDataRole.UserRole) or "").lower()
+            item.setHidden(bool(query and query not in name))
+
+    def cleanup(self) -> None:
+        self.tree.clear()
+        self._entries.clear()
+        self._all_items.clear()
+        self.summary_stats_label.setText("")
+
+    def retranslate_ui(self) -> None:
+        self.filter_edit.setPlaceholderText(tr("Filter files (Ctrl+F)..."))

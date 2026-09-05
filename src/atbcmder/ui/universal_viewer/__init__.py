@@ -6,6 +6,12 @@ from .document_panel import DocumentPanel
 from .spreadsheet_panel import SpreadsheetPanel
 from .presentation_panel import PresentationPanel
 from .data_panel import DataPanel
+from .sqlite_panel import SqlitePanel
+from .markdown_panel import MarkdownPanel
+from .archive_panel import ArchiveInspectorPanel
+from .font_panel import FontPanel
+from .email_panel import EmailPanel
+from .notebook_panel import NotebookPanel
 from .pdf_panel import PdfPanel
 from .pdf_password_dialog import PdfPasswordDialog
 from .pdf_properties_dialog import PdfPropertiesDialog
@@ -27,6 +33,12 @@ __all__ = [
     "SpreadsheetPanel",
     "PresentationPanel",
     "DataPanel",
+    "SqlitePanel",
+    "MarkdownPanel",
+    "ArchiveInspectorPanel",
+    "FontPanel",
+    "EmailPanel",
+    "NotebookPanel",
     "PdfPanel",
     "PdfPasswordDialog",
     "PdfPropertiesDialog",

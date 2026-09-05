@@ -223,5 +223,56 @@ def test_search_dlg_escape_stops_search(qtbot, tmp_path):
     assert dlg.search_btn.text() == tr("&Start Search")
 
 
+def test_search_dlg_large_batch_handling(qtbot, tmp_path):
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    items_1 = [str(tmp_path / f"batch1_file_{i}.txt") for i in range(500)]
+    items_2 = [str(tmp_path / f"batch2_file_{i}.txt") for i in range(500)]
+
+    dlg._on_batch_found(items_1)
+    assert dlg.results_list.count() == 500
+    assert len(dlg._found_filepaths) == 500
+    assert dlg.feed_to_listbox_btn.isEnabled()
+
+    dlg._on_batch_found(items_2)
+    assert dlg.results_list.count() == 1000
+    assert len(dlg._found_filepaths) == 1000
+
+    # Feed to listbox should return all 1000 items directly from _found_filepaths
+    with qtbot.waitSignal(dlg.feed_to_listbox_requested) as blocker:
+        dlg._feed_to_listbox()
+    assert len(blocker.args[0]) == 1000
+    assert blocker.args[0][0] == items_1[0]
+    assert blocker.args[0][-1] == items_2[-1]
+
+
+def test_search_dlg_stop_search_idempotent_and_ui_state(qtbot, tmp_path):
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    from atbcmder.core.search_backends import DeepScanWorker
+    dlg._start_search(DeepScanWorker)
+    assert dlg._is_searching
+    assert dlg.search_btn.text() == tr("&Stop Search")
+
+    items = [str(tmp_path / f"file_{i}.txt") for i in range(50)]
+    dlg._on_batch_found(items)
+
+    dlg._stop_search()
+    assert not dlg._is_searching
+    assert dlg.search_btn.text() == tr("&Start Search")
+    assert dlg.deep_scan_btn.isEnabled()
+    assert "Search stopped" in dlg.status_label.text()
+    assert "50" in dlg.status_label.text()
+    assert dlg.feed_to_listbox_btn.isEnabled()
+
+    # Second stop should be a no-op and not raise or change status
+    current_status = dlg.status_label.text()
+    dlg._stop_search()
+    assert dlg.status_label.text() == current_status
+
+
+
 
 

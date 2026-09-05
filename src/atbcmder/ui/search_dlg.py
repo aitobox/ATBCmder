@@ -8,8 +8,9 @@ import os
 import re
 import fnmatch
 import datetime
+import time
 from pathlib import Path
-from PySide6.QtCore import Qt, QThread, Signal, QObject
+from PySide6.QtCore import Qt, QThread, Signal, QObject, QCoreApplication
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
@@ -46,6 +47,8 @@ class SearchDialog(QDialog):
         self.initial_path = initial_path
         self.worker: BaseSearchWorker | None = None
         self._is_searching: bool = False
+        self._found_filepaths: list[str] = []
+        self._last_status_update: float = 0.0
         
         layout = QVBoxLayout(self)
         
@@ -246,7 +249,10 @@ class SearchDialog(QDialog):
         if is_regex:
             _, err = compile_search_regex(pattern)
             if err:
+                self.results_list.setUpdatesEnabled(False)
                 self.results_list.clear()
+                self.results_list.setUpdatesEnabled(True)
+                self._found_filepaths.clear()
                 self.progress_bar.setVisible(False)
                 self._is_searching = False
                 self.search_btn.setText(tr("&Start Search"))
@@ -255,7 +261,11 @@ class SearchDialog(QDialog):
                 self.status_label.setText(tr("Invalid regular expression: %s") % err)
                 return
 
+        self.results_list.setUpdatesEnabled(False)
         self.results_list.clear()
+        self.results_list.setUpdatesEnabled(True)
+        self._found_filepaths.clear()
+        self._last_status_update = 0.0
         self._is_searching = True
         self.search_btn.setText(tr("&Stop Search"))
         self.deep_scan_btn.setEnabled(False)
@@ -281,47 +291,95 @@ class SearchDialog(QDialog):
             is_regex=is_regex,
         )
         
-        self.worker.file_found.connect(self._on_file_found)
-        self.worker.progress.connect(self.status_label.setText)
+        self.worker.batch_found.connect(self._on_batch_found)
+        self.worker.progress.connect(self._on_progress)
         self.worker.finished_search.connect(self._on_finished)
         self.worker.start()
 
+    def _on_progress(self, msg: str) -> None:
+        if not self._is_searching:
+            return
+        if self._found_filepaths:
+            self.status_label.setText(f"{msg} ({tr('Found %d item(s)...') % len(self._found_filepaths)})")
+        else:
+            self.status_label.setText(msg)
+
     def _stop_search(self) -> None:
+        if not self._is_searching:
+            if self.worker and self.worker.isRunning():
+                self.worker.cancel()
+                self.worker.wait(500)
+            return
+
+        self._is_searching = False
         if self.worker:
+            try:
+                self.worker.batch_found.disconnect(self._on_batch_found)
+            except (RuntimeError, TypeError):
+                pass
+            try:
+                self.worker.progress.disconnect(self._on_progress)
+            except (RuntimeError, TypeError):
+                pass
+            try:
+                self.worker.finished_search.disconnect(self._on_finished)
+            except (RuntimeError, TypeError):
+                pass
             self.worker.cancel()
-            self.worker.wait()
-        self._on_finished(self.results_list.count(), cancelled=True)
+            self.worker.wait(1000)
+        self._on_finished(len(self._found_filepaths), cancelled=True)
+
+    def _on_batch_found(self, filepaths: list[str]) -> None:
+        if not filepaths:
+            return
+        if not self._is_searching and self.worker is not None:
+            return
+        self._found_filepaths.extend(filepaths)
+        base_dir = self.path_input.text()
+        self.results_list.setUpdatesEnabled(False)
+        for fp in filepaths:
+            try:
+                rel_path = os.path.relpath(fp, base_dir)
+            except ValueError:
+                rel_path = fp
+            item = QListWidgetItem(f"{rel_path} ({fp})")
+            item.setData(Qt.ItemDataRole.UserRole, fp)
+            self.results_list.addItem(item)
+        self.results_list.setUpdatesEnabled(True)
+        self.feed_to_listbox_btn.setEnabled(True)
+
+        now = time.time()
+        if now - self._last_status_update >= 0.1:
+            self.status_label.setText(
+                tr("Found %d item(s)...") % len(self._found_filepaths)
+            )
+            self._last_status_update = now
+            QCoreApplication.processEvents()
 
     def _on_file_found(self, filepath: str) -> None:
-        rel_path = os.path.relpath(filepath, self.path_input.text())
-        item = QListWidgetItem(f"{rel_path} ({filepath})")
-        item.setData(Qt.ItemDataRole.UserRole, filepath)
-        self.results_list.addItem(item)
-        self.feed_to_listbox_btn.setEnabled(True)
-        self.status_label.setText(
-            tr("Found %d item(s)...") % self.results_list.count()
-        )
+        self._on_batch_found([filepath])
 
     def _on_finished(self, total_count: int, cancelled: bool = False) -> None:
         self._is_searching = False
         self.search_btn.setText(tr("&Start Search"))
         self.deep_scan_btn.setEnabled(True)
         self.progress_bar.setVisible(False)
-        self.feed_to_listbox_btn.setEnabled(total_count > 0)
+        count = len(self._found_filepaths) if self._found_filepaths else total_count
+        self.feed_to_listbox_btn.setEnabled(count > 0)
         self._update_item_buttons()
         
-        noun = ntr("file", "files", total_count)
+        noun = ntr("file", "files", count)
         if cancelled:
             self.status_label.setText(
-                tr("Search stopped. %d %s found.") % (total_count, noun)
+                tr("Search stopped. %d %s found.") % (count, noun)
             )
-        elif total_count == 0 and isinstance(self.worker, SpotlightSearchWorker):
+        elif count == 0 and isinstance(self.worker, SpotlightSearchWorker):
             self.status_label.setText(
                 tr("0 files found. Try Deep Scan for full directory traversal.")
             )
         else:
             self.status_label.setText(
-                tr("Search finished. %d %s found.") % (total_count, noun)
+                tr("Search finished. %d %s found.") % (count, noun)
             )
 
     def _get_selected_filepath(self) -> str | None:
@@ -353,12 +411,11 @@ class SearchDialog(QDialog):
             self.edit_file_requested.emit(filepath)
 
     def _feed_to_listbox(self) -> None:
-        filepaths: list[str] = []
-        for i in range(self.results_list.count()):
-            item = self.results_list.item(i)
-            fp = item.data(Qt.ItemDataRole.UserRole)
-            if fp:
-                filepaths.append(fp)
+        filepaths = list(self._found_filepaths) if self._found_filepaths else [
+            self.results_list.item(i).data(Qt.ItemDataRole.UserRole)
+            for i in range(self.results_list.count())
+            if self.results_list.item(i).data(Qt.ItemDataRole.UserRole)
+        ]
         if filepaths:
             self.feed_to_listbox_requested.emit(filepaths)
             self.accept()

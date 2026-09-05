@@ -11,6 +11,7 @@ import re
 import fnmatch
 import datetime
 import subprocess
+import time
 from PySide6.QtCore import QThread, Signal
 
 from .i18n import tr
@@ -18,8 +19,9 @@ from .i18n import tr
 
 class BaseSearchWorker(QThread):
     """Base interface for search workers."""
-    file_found = Signal(str)  # filepath
-    progress = Signal(str)    # status message
+    file_found = Signal(str)      # filepath (individual, backward-compatible)
+    batch_found = Signal(list)    # batch of filepaths (list[str])
+    progress = Signal(str)        # status message
     finished_search = Signal(int, bool)  # total count, cancelled flag
 
     def __init__(
@@ -103,11 +105,18 @@ class DeepScanWorker(BaseSearchWorker):
                 # If a pattern doesn't contain * or ?, wrap with * for fuzzy substring search
                 patterns = [p if ("*" in p or "?" in p) else f"*{p}*" for p in raw_patterns]
 
+        batch: list[str] = []
+        last_emit_time = time.time()
+        last_progress_time = 0.0
+
         for root, dirs, files in os.walk(self.start_dir):
             if self._cancelled:
                 break
                 
-            self.progress.emit(tr("Scanning: %s") % root)
+            now_time = time.time()
+            if now_time - last_progress_time >= 0.15:
+                self.progress.emit(tr("Scanning: %s") % root)
+                last_progress_time = now_time
             
             for filename in files:
                 if self._cancelled:
@@ -157,16 +166,38 @@ class DeepScanWorker(BaseSearchWorker):
                             continue
                             
                     self.file_found.emit(filepath)
+                    batch.append(filepath)
                     count += 1
+                    
+                    now_check = time.time()
+                    if len(batch) >= 150 or (now_check - last_emit_time >= 0.05):
+                        self.batch_found.emit(batch)
+                        batch = []
+                        last_emit_time = now_check
                     
                 except OSError:
                     pass
+
+        if batch and not self._cancelled:
+            self.batch_found.emit(batch)
                     
         self.finished_search.emit(count, self._cancelled)
 
 
 class SpotlightSearchWorker(BaseSearchWorker):
     """Background worker for searching using macOS Spotlight (mdfind)."""
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self._process: subprocess.Popen | None = None
+
+    def cancel(self) -> None:
+        super().cancel()
+        if self._process and self._process.poll() is None:
+            try:
+                self._process.terminate()
+            except OSError:
+                pass
+
     def run(self) -> None:
         count = 0
         if sys.platform != "darwin":
@@ -201,7 +232,7 @@ class SpotlightSearchWorker(BaseSearchWorker):
         self.progress.emit(tr("Searching Spotlight..."))
         
         try:
-            process = subprocess.Popen(
+            self._process = subprocess.Popen(
                 cmd,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
@@ -209,13 +240,19 @@ class SpotlightSearchWorker(BaseSearchWorker):
                 bufsize=1,
             )
             
-            if process.stdout is None:
+            if self._process.stdout is None:
                 self.finished_search.emit(0, self._cancelled)
                 return
-                
-            for line in process.stdout:
+
+            batch: list[str] = []
+            last_emit_time = time.time()
+            
+            for line in self._process.stdout:
                 if self._cancelled:
-                    process.terminate()
+                    try:
+                        self._process.terminate()
+                    except OSError:
+                        pass
                     break
                     
                 filepath = line.strip()
@@ -225,11 +262,28 @@ class SpotlightSearchWorker(BaseSearchWorker):
                         if not regex.search(filename):
                             continue
                     self.file_found.emit(filepath)
+                    batch.append(filepath)
                     count += 1
                     
-            process.wait()
+                    now_check = time.time()
+                    if len(batch) >= 150 or (now_check - last_emit_time >= 0.05):
+                        self.batch_found.emit(batch)
+                        batch = []
+                        last_emit_time = now_check
+                    
+            if batch and not self._cancelled:
+                self.batch_found.emit(batch)
+
+            if self._process:
+                self._process.wait()
         except (FileNotFoundError, OSError):
             pass
+        finally:
+            if self._process and self._process.poll() is None:
+                try:
+                    self._process.kill()
+                except OSError:
+                    pass
             
         self.finished_search.emit(count, self._cancelled)
 

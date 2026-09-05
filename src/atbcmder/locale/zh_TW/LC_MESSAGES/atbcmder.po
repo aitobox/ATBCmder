@@ -6681,3 +6681,65 @@ msgid ""
 "to apply the changes."
 msgstr "更新已安裝完成。請手動重啟 ATBCmder 以套用新版本。"
 
+msgid "&Start Search"
+msgstr "開始搜尋 (&S)"
+
+msgid "&Stop Search"
+msgstr "停止搜尋 (&S)"
+
+msgid "Stop Search"
+msgstr "停止搜尋"
+
+msgid "&Deep Scan"
+msgstr "深度掃描 (&D)"
+
+msgid "Deep Scan"
+msgstr "深度掃描"
+
+msgid "Feed to &listbox"
+msgstr "傳送到列表框 (&L)"
+
+msgid "Feed to listbox"
+msgstr "傳送到列表框"
+
+msgid "&Go to File"
+msgstr "移至檔案 (&G)"
+
+msgid "Regular Expression"
+msgstr "正規表示式"
+
+msgid "View (F3)"
+msgstr "檢視 (F3)"
+
+msgid "Edit (F4)"
+msgstr "編輯 (F4)"
+
+msgid "days"
+msgstr "天"
+
+msgid "Search Results"
+msgstr "搜尋結果"
+
+msgid "%d search result(s)"
+msgstr "%d 項搜尋結果"
+
+msgid "Directory not found: %s"
+msgstr "找不到目錄: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr "無效的正規表示式: %s"
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr "未找到檔案。可嘗試使用「深度掃描」走訪全部目錄。"
+
+msgid "⚡️ Spotlight searching..."
+msgstr "⚡️ Spotlight 搜尋中..."
+
+msgid "Searching Spotlight..."
+msgstr "正在使用 Spotlight 搜尋..."
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr "例如 ^test_.*\\.py$, \\d+ (正規表示式)"
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr "例如 txt, test, *.py (萬用字元或子字串)"

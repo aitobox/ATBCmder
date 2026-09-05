@@ -126,7 +126,7 @@ class SearchDialog(QDialog):
         # Date filter
         self.days_spin = QSpinBox(self.adv_group)
         self.days_spin.setRange(0, 3650)
-        self.days_spin.setSuffix(" days")
+        self.days_spin.setSuffix(f" {tr('days')}")
         self.label_modified = QLabel(tr("Modified within last:"))
         adv_form.addRow(self.label_modified, self.days_spin)
         
@@ -158,7 +158,7 @@ class SearchDialog(QDialog):
         self.search_btn.clicked.connect(self._on_search_btn_clicked)
         self.stop_btn = self.search_btn  # Backward-compatible alias
 
-        self.deep_scan_btn = QPushButton(tr("Deep Scan"), results_widget)
+        self.deep_scan_btn = QPushButton(tr("&Deep Scan"), results_widget)
         self.deep_scan_btn.clicked.connect(self._start_deep_scan)
 
         self.view_btn = QPushButton(tr("View (F3)"), results_widget)
@@ -169,11 +169,11 @@ class SearchDialog(QDialog):
         self.edit_btn.setEnabled(False)
         self.edit_btn.clicked.connect(self._edit_selected)
 
-        self.go_to_btn = QPushButton(tr("Go To File"), results_widget)
+        self.go_to_btn = QPushButton(tr("&Go to File"), results_widget)
         self.go_to_btn.setEnabled(False)
         self.go_to_btn.clicked.connect(self._go_to_selected)
 
-        self.feed_to_listbox_btn = QPushButton(tr("Feed to listbox"), results_widget)
+        self.feed_to_listbox_btn = QPushButton(tr("Feed to &listbox"), results_widget)
         self.feed_to_listbox_btn.setEnabled(False)
         self.feed_to_listbox_btn.clicked.connect(self._feed_to_listbox)
         
@@ -478,10 +478,11 @@ class SearchDialog(QDialog):
         self.label_max_size.setText(tr("Max size (0=unlimited):"))
         self.label_file_size.setText(tr("File size:"))
         self.label_modified.setText(tr("Modified within last:"))
+        self.days_spin.setSuffix(f" {tr('days')}")
         self.status_label.setText(tr("Ready."))
         self.search_btn.setText(tr("&Stop Search") if self._is_searching else tr("&Start Search"))
-        self.deep_scan_btn.setText(tr("Deep Scan"))
+        self.deep_scan_btn.setText(tr("&Deep Scan"))
         self.view_btn.setText(tr("View (F3)"))
         self.edit_btn.setText(tr("Edit (F4)"))
-        self.go_to_btn.setText(tr("Go To File"))
-        self.feed_to_listbox_btn.setText(tr("Feed to listbox"))
+        self.go_to_btn.setText(tr("&Go to File"))
+        self.feed_to_listbox_btn.setText(tr("Feed to &listbox"))

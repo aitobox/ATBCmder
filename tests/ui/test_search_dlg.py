@@ -24,16 +24,16 @@ def test_search_dlg_regex_checkbox_default_and_toggle(qtbot, tmp_path):
     # By default, regex checkbox is unchecked
     assert hasattr(dlg, "regex_cb")
     assert not dlg.regex_cb.isChecked()
-    assert "wildcards & substrings" in dlg.pattern_input.placeholderText()
+    assert dlg.pattern_input.placeholderText() == tr("e.g. txt, test, *.py (wildcards & substrings)")
 
     # Toggle regex checkbox
     dlg.regex_cb.setChecked(True)
     assert dlg.regex_cb.isChecked()
-    assert "regular expression" in dlg.pattern_input.placeholderText()
+    assert dlg.pattern_input.placeholderText() == tr("e.g. ^test_.*\\.py$, \\d+ (regular expression)")
 
     # Toggle back
     dlg.regex_cb.setChecked(False)
-    assert "wildcards & substrings" in dlg.pattern_input.placeholderText()
+    assert dlg.pattern_input.placeholderText() == tr("e.g. txt, test, *.py (wildcards & substrings)")
 
 
 def test_search_dlg_retranslate_ui(qtbot, tmp_path):
@@ -42,6 +42,26 @@ def test_search_dlg_retranslate_ui(qtbot, tmp_path):
 
     dlg.retranslate_ui()
     assert dlg.regex_cb.text() == tr("Regular Expression")
+
+
+def test_search_dlg_chinese_translation(qtbot, tmp_path):
+    from atbcmder.core.i18n import change_language, _current_language
+    old_lang = _current_language
+    try:
+        change_language("zh_CN")
+        dlg = SearchDialog(str(tmp_path))
+        qtbot.addWidget(dlg)
+
+        dlg.retranslate_ui()
+        assert dlg.windowTitle() == "查找文件"
+        assert dlg.search_btn.text() == "开始搜索 (&S)"
+        assert dlg.deep_scan_btn.text() == "深度扫描 (&D)"
+        assert dlg.feed_to_listbox_btn.text() == "发送到列表框 (&L)"
+        assert dlg.go_to_btn.text() == "转到文件 (&G)"
+        assert dlg.regex_cb.text() == "正则表达式"
+        assert "天" in dlg.days_spin.suffix()
+    finally:
+        change_language(old_lang)
 
 
 def test_search_dlg_invalid_regex_status_message(qtbot, tmp_path):

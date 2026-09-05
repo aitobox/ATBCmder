@@ -2086,7 +2086,7 @@ class MainWindow(QMainWindow):
         if not background:
             # --- Foreground Menu (File Selected) ---
             if model and getattr(model, "is_search_results", False) and selected_paths:
-                act_goto = QAction(tr("Go to File"), self)
+                act_goto = QAction(tr("&Go to File"), self)
                 act_goto.triggered.connect(lambda checked=False, p=selected_paths[0]: self._navigate_to_file(p))
                 menu.addAction(act_goto)
                 menu.addSeparator()

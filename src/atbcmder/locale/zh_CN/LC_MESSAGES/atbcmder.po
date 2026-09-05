@@ -6998,7 +6998,65 @@ msgstr "缩放比例:"
 msgid "Apply Resize"
 msgstr "应用调整"
 
+msgid "&Start Search"
+msgstr "开始搜索 (&S)"
 
+msgid "&Stop Search"
+msgstr "停止搜索 (&S)"
 
+msgid "Stop Search"
+msgstr "停止搜索"
 
+msgid "&Deep Scan"
+msgstr "深度扫描 (&D)"
 
+msgid "Deep Scan"
+msgstr "深度扫描"
+
+msgid "Feed to &listbox"
+msgstr "发送到列表框 (&L)"
+
+msgid "Feed to listbox"
+msgstr "发送到列表框"
+
+msgid "&Go to File"
+msgstr "转到文件 (&G)"
+
+msgid "Regular Expression"
+msgstr "正则表达式"
+
+msgid "View (F3)"
+msgstr "查看 (F3)"
+
+msgid "Edit (F4)"
+msgstr "编辑 (F4)"
+
+msgid "days"
+msgstr "天"
+
+msgid "Search Results"
+msgstr "搜索结果"
+
+msgid "%d search result(s)"
+msgstr "%d 项搜索结果"
+
+msgid "Directory not found: %s"
+msgstr "未找到目录: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr "无效的正则表达式: %s"
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr "未找到文件。可尝试使用“深度扫描”遍历全部目录。"
+
+msgid "⚡️ Spotlight searching..."
+msgstr "⚡️ Spotlight 搜索中..."
+
+msgid "Searching Spotlight..."
+msgstr "正在使用 Spotlight 搜索..."
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr "例如 ^test_.*\\.py$, \\d+ (正则表达式)"
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr "例如 txt, test, *.py (通配符或子串)"

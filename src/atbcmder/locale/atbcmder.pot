@@ -9598,3 +9598,56 @@ msgstr ""
 msgid "🗑 Delete"
 msgstr ""
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
+msgid "Stop Search"
+msgstr ""
+
+msgid "&Deep Scan"
+msgstr ""
+
+msgid "Feed to &listbox"
+msgstr ""
+
+msgid "Feed to listbox"
+msgstr ""
+
+msgid "&Go to File"
+msgstr ""
+
+msgid "Regular Expression"
+msgstr ""
+
+msgid "View (F3)"
+msgstr ""
+
+msgid "Edit (F4)"
+msgstr ""
+
+msgid "days"
+msgstr ""
+
+msgid "Search Results"
+msgstr ""
+
+msgid "%d search result(s)"
+msgstr ""
+
+msgid "Directory not found: %s"
+msgstr ""
+
+msgid "Invalid regular expression: %s"
+msgstr ""
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""

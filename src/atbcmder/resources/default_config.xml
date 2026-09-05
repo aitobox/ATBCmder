@@ -511,8 +511,8 @@
     <path_relative_to Value="%COMMANDER_PATH%"/>
   </Item>
   <Item Key="quick_search">
-    <match_beginning Value="true"/>
-    <match_ending Value="true"/>
+    <match_beginning Value="false"/>
+    <match_ending Value="false"/>
     <case_sensitive Value="false"/>
     <items Value="files_and_directories"/>
     <diacritics Value="true"/>

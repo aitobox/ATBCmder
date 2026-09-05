@@ -7,7 +7,7 @@ import re
 import zipfile
 from typing import Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, QObject, Qt
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -168,11 +168,39 @@ class PresentationPanel(BaseViewerPanel):
         self.search_bar.closed.connect(self._on_search_closed)
         layout.addWidget(self.search_bar)
 
+        self._current_slide_idx: int = 1
+        self._total_slides: int = 0
+        self.browser.installEventFilter(self)
+
         # Zoom shortcuts
         self._zoom_in = QShortcut(QKeySequence.StandardKey.ZoomIn, self)
         self._zoom_in.activated.connect(self.browser.zoomIn)
         self._zoom_out = QShortcut(QKeySequence.StandardKey.ZoomOut, self)
         self._zoom_out.activated.connect(self.browser.zoomOut)
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if watched == self.browser and event.type() == QEvent.Type.KeyPress:
+            if event.key() == Qt.Key.Key_PageDown:
+                if self._total_slides > 1:
+                    self.go_next_slide()
+                    return True
+            elif event.key() == Qt.Key.Key_PageUp:
+                if self._total_slides > 1:
+                    self.go_prev_slide()
+                    return True
+        return super().eventFilter(watched, event)
+
+    def go_next_slide(self) -> None:
+        """Navigate smoothly to the next slide."""
+        if self._total_slides > 0 and self._current_slide_idx < self._total_slides:
+            self._current_slide_idx += 1
+            self.browser.scrollToAnchor(f"slide_{self._current_slide_idx}")
+
+    def go_prev_slide(self) -> None:
+        """Navigate smoothly to the previous slide."""
+        if self._total_slides > 0 and self._current_slide_idx > 1:
+            self._current_slide_idx -= 1
+            self.browser.scrollToAnchor(f"slide_{self._current_slide_idx}")
 
     def show_search_bar(self) -> None:
         """Display search bar for finding text in slides."""
@@ -208,6 +236,8 @@ class PresentationPanel(BaseViewerPanel):
         """Load and display presentation content."""
         self.filepath = filepath
         self._is_loaded = True
+        self._current_slide_idx = 1
+        self._total_slides = 0
         self.error_banner.hide()
         self.browser.clear()
 
@@ -238,6 +268,9 @@ class PresentationPanel(BaseViewerPanel):
             if total == 0:
                 self._show_error(tr("Presentation contains no slides."))
                 return
+
+            self._total_slides = total
+            self._current_slide_idx = 1
 
             cards_html = []
             for idx, slide in enumerate(slides, start=1):
@@ -287,6 +320,7 @@ class PresentationPanel(BaseViewerPanel):
 
                 # Build slide card HTML
                 card = ['<div class="slide-card">']
+                card.append(f'<a name="slide_{idx}"></a>')
                 card.append('<div class="slide-header">')
                 card.append(f'<div class="slide-badge">{tr("Slide %d / %d") % (idx, total)}</div>')
                 card_title = html.escape(title_text) if title_text else tr("Untitled Slide")
@@ -336,6 +370,8 @@ class PresentationPanel(BaseViewerPanel):
             self.browser.setPlainText("")
 
     def cleanup(self) -> None:
+        self._current_slide_idx = 1
+        self._total_slides = 0
         self.browser.clear()
 
     def retranslate_ui(self) -> None:

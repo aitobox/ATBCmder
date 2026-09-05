@@ -82,6 +82,31 @@ blockquote {
     margin: 1em 0;
     background-color: #f6f8fa;
 }
+code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background-color: #f6f8fa;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+pre {
+    background-color: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+}
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #d0d7de;
+    margin: 1.5em 0;
+}
+img {
+    max-width: 100%;
+}
 </style>
 """
 
@@ -234,7 +259,7 @@ class DocumentPanel(BaseViewerPanel):
                     elif "title" in style_name:
                         body_parts.append(f"<h1>{html.escape(text)}</h1>")
                     else:
-                        # Construct paragraph with run formatting (bold, italic)
+                        # Construct paragraph with run formatting (bold, italic, monospace)
                         p_html = []
                         for run in p.runs:
                             run_text = html.escape(run.text)
@@ -244,9 +269,20 @@ class DocumentPanel(BaseViewerPanel):
                                 run_text = f"<i>{run_text}</i>"
                             if run.underline:
                                 run_text = f"<u>{run_text}</u>"
+                            if run.font.name and any(
+                                mono in run.font.name.lower()
+                                for mono in ("consolas", "courier", "mono", "menlo", "monaco")
+                            ):
+                                run_text = f"<code>{run_text}</code>"
                             p_html.append(run_text)
                         joined = "".join(p_html) if p_html else html.escape(text)
-                        body_parts.append(f"<p>{joined}</p>")
+
+                        if "quote" in style_name:
+                            body_parts.append(f"<blockquote><p>{joined}</p></blockquote>")
+                        elif "code" in style_name or "macro" in style_name:
+                            body_parts.append(f"<pre><code>{joined}</code></pre>")
+                        else:
+                            body_parts.append(f"<p>{joined}</p>")
 
                 elif tag == "tbl":
                     tbl = docx.table.Table(elem, doc)

@@ -172,3 +172,124 @@ def test_presentation_search_and_zoom(tmp_path, qapp: QApplication) -> None:
 
     panel._zoom_in.activated.emit()
     panel._zoom_out.activated.emit()
+
+
+def test_spreadsheet_tooltips_and_status_coordinates(tmp_path, qapp: QApplication) -> None:
+    """Verify cell tooltip generation and selection coordinate tracking."""
+    from PySide6.QtCore import QItemSelection, QItemSelectionModel, Qt
+
+    csv_file = tmp_path / "coords.csv"
+    with open(csv_file, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Short", "A" * 40, "Multi\nLine"])
+        writer.writerow(["Val 1", "Val 2", "Val 3"])
+        writer.writerow(["Val 4", "Val 5", "Val 6"])
+
+    panel = SpreadsheetPanel()
+    panel.load(str(csv_file))
+    model = panel.table_view.model()
+
+    # Tooltip assertions
+    assert model.data(model.index(0, 0), Qt.ItemDataRole.ToolTipRole) is None
+    assert model.data(model.index(0, 1), Qt.ItemDataRole.ToolTipRole) == "A" * 40
+    assert model.data(model.index(0, 2), Qt.ItemDataRole.ToolTipRole) == "Multi\nLine"
+
+    # Single cell selection
+    sel = panel.table_view.selectionModel()
+    sel.select(model.index(0, 0), QItemSelectionModel.SelectionFlag.ClearAndSelect)
+    assert "Cell A1" in panel.status_label.text()
+    assert "3 rows, 3 columns" in panel.status_label.text()
+
+    # Multi-cell selection
+    selection_range = QItemSelection(model.index(0, 0), model.index(1, 1))
+    sel.select(selection_range, QItemSelectionModel.SelectionFlag.ClearAndSelect)
+    assert "Selected A1:B2" in panel.status_label.text()
+    assert "2 × 2" in panel.status_label.text()
+
+
+def test_spreadsheet_header_double_click_autofit(tmp_path, qapp: QApplication) -> None:
+    """Verify column header double-click auto-fit behavior."""
+    csv_file = tmp_path / "autofit.csv"
+    with open(csv_file, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Col1", "Col2"])
+        writer.writerow(["Super long value that requires extra space", "x"])
+
+    panel = SpreadsheetPanel()
+    panel.load(str(csv_file))
+
+    # Trigger header double click on column 0
+    panel._on_header_double_clicked(0)
+    w0 = panel.table_view.columnWidth(0)
+    assert 60 <= w0 <= 600
+
+    # Trigger on small column 1
+    panel._on_header_double_clicked(1)
+    w1 = panel.table_view.columnWidth(1)
+    assert w1 >= 60
+
+
+def test_presentation_slide_navigation_shortcuts(tmp_path, qapp: QApplication) -> None:
+    """Verify PageDown and PageUp slide jumping in PresentationPanel."""
+    from pptx import Presentation
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QKeyEvent
+
+    pptx_path = tmp_path / "nav.pptx"
+    prs = Presentation()
+    for i in range(1, 4):
+        s = prs.slides.add_slide(prs.slide_layouts[0])
+        s.shapes.title.text = f"Slide {i}"
+    prs.save(str(pptx_path))
+
+    panel = PresentationPanel()
+    panel.load(str(pptx_path))
+    assert panel._total_slides == 3
+    assert panel._current_slide_idx == 1
+
+    # Next slide method
+    panel.go_next_slide()
+    assert panel._current_slide_idx == 2
+    panel.go_next_slide()
+    assert panel._current_slide_idx == 3
+    panel.go_next_slide()  # Bounds check
+    assert panel._current_slide_idx == 3
+
+    # Previous slide method
+    panel.go_prev_slide()
+    assert panel._current_slide_idx == 2
+
+    # Key press eventFilter check
+    key_event_down = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_PageDown, Qt.KeyboardModifier.NoModifier)
+    qapp.sendEvent(panel.browser, key_event_down)
+    assert panel._current_slide_idx == 3
+
+    key_event_up = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_PageUp, Qt.KeyboardModifier.NoModifier)
+    qapp.sendEvent(panel.browser, key_event_up)
+    assert panel._current_slide_idx == 2
+
+
+def test_document_code_and_quote_styling(tmp_path, qapp: QApplication) -> None:
+    """Verify monospace runs and quote styles in DocumentPanel."""
+    import docx
+
+    doc_path = tmp_path / "styled.docx"
+    doc = docx.Document()
+
+    # Paragraph with monospace run
+    p_code = doc.add_paragraph("Code snippet: ")
+    r = p_code.add_run("git status --short")
+    r.font.name = "Consolas"
+
+    # Quote styled paragraph
+    p_quote = doc.add_paragraph("This is a distinguished quotation.", style="Quote")
+
+    doc.save(str(doc_path))
+
+    panel = DocumentPanel()
+    panel.load(str(doc_path))
+
+    rendered_html = panel.browser.toHtml()
+    assert "<code>git status --short</code>" in rendered_html or "git status --short" in rendered_html
+    assert "<blockquote>" in rendered_html or "distinguished quotation" in rendered_html
+

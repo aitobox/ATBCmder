@@ -127,6 +127,11 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
         if role == Qt.ItemDataRole.DisplayRole:
             return val
 
+        if role == Qt.ItemDataRole.ToolTipRole:
+            if len(val) > 25 or "\n" in val:
+                return val
+            return None
+
         if role == Qt.ItemDataRole.TextAlignmentRole:
             # Check if numeric for right alignment
             stripped = val.strip()
@@ -202,6 +207,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.table_view.setSelectionMode(QTableView.SelectionMode.ExtendedSelection)
         self.table_view.setSelectionBehavior(QTableView.SelectionBehavior.SelectItems)
         self.table_view.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        self.table_view.horizontalHeader().sectionDoubleClicked.connect(self._on_header_double_clicked)
         self.table_view.verticalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
         self.table_view.verticalHeader().setDefaultSectionSize(24)
         layout.addWidget(self.table_view)
@@ -271,10 +277,35 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.error_label.setText(message)
         self.error_banner.show()
 
+    def _on_header_double_clicked(self, logical_index: int) -> None:
+        """Auto-fit clicked column with bounds [60px, 600px]."""
+        self.table_view.resizeColumnToContents(logical_index)
+        w = self.table_view.columnWidth(logical_index)
+        if w < 60:
+            self.table_view.setColumnWidth(logical_index, 60)
+        elif w > 600:
+            self.table_view.setColumnWidth(logical_index, 600)
+
+    def _set_model(self, model: VirtualSpreadsheetModel) -> None:
+        """Set new model, connect selection tracking, and auto-fit columns."""
+        old_model = self.table_view.model()
+        if hasattr(old_model, "close"):
+            old_model.close()
+
+        self.table_view.setModel(model)
+        sel_model = self.table_view.selectionModel()
+        if sel_model:
+            sel_model.selectionChanged.connect(self._on_selection_changed)
+
+        self._auto_fit_columns()
+        self._update_status()
+
+    def _on_selection_changed(self, selected=None, deselected=None) -> None:
+        self._update_status()
+
     def _load_empty_model(self) -> None:
         model = VirtualSpreadsheetModel(iter([]))
-        self.table_view.setModel(model)
-        self.status_label.setText(tr("0 rows, 0 columns"))
+        self._set_model(model)
 
     def _load_csv(self, filepath: str, is_tsv: bool = False) -> None:
         if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
@@ -312,9 +343,7 @@ class SpreadsheetPanel(BaseViewerPanel):
                     yield row
 
         model = VirtualSpreadsheetModel(csv_generator(), batch_size=500, parent=self)
-        self.table_view.setModel(model)
-        self._auto_fit_columns()
-        self._update_status(model)
+        self._set_model(model)
 
     def _load_xlsx(self, filepath: str) -> None:
         if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
@@ -338,9 +367,6 @@ class SpreadsheetPanel(BaseViewerPanel):
     def _switch_to_sheet(self, sheet_name: str) -> None:
         if not self._current_wb:
             return
-        old_model = self.table_view.model()
-        if hasattr(old_model, "close"):
-            old_model.close()
 
         ws = self._current_wb[sheet_name]
 
@@ -349,16 +375,11 @@ class SpreadsheetPanel(BaseViewerPanel):
                 yield [str(cell) if cell is not None else "" for cell in row]
 
         model = VirtualSpreadsheetModel(sheet_generator(), batch_size=500, parent=self)
-        self.table_view.setModel(model)
-        self._auto_fit_columns()
-        self._update_status(model)
+        self._set_model(model)
 
     def _switch_to_xls_sheet(self, sheet_idx: int) -> None:
         if not self._current_xls_book:
             return
-        old_model = self.table_view.model()
-        if hasattr(old_model, "close"):
-            old_model.close()
 
         sheet = self._current_xls_book.sheet_by_index(sheet_idx)
 
@@ -367,9 +388,7 @@ class SpreadsheetPanel(BaseViewerPanel):
                 yield [str(sheet.cell_value(r, c)) for c in range(sheet.ncols)]
 
         model = VirtualSpreadsheetModel(xls_gen(), batch_size=500, parent=self)
-        self.table_view.setModel(model)
-        self._auto_fit_columns()
-        self._update_status(model)
+        self._set_model(model)
 
     def _on_sheet_tab_changed(self, index: int) -> None:
         if index < 0:
@@ -416,10 +435,60 @@ class SpreadsheetPanel(BaseViewerPanel):
             elif self.table_view.columnWidth(c) > 300:
                 self.table_view.setColumnWidth(c, 300)
 
-    def _update_status(self, model: VirtualSpreadsheetModel) -> None:
+    def _update_status(self, model: Optional[VirtualSpreadsheetModel] = None) -> None:
+        """Update status label with active selection coordinates or overall dimensions."""
+        if model is None:
+            m = self.table_view.model()
+            if isinstance(m, VirtualSpreadsheetModel):
+                model = m
+            else:
+                self.status_label.setText("")
+                return
+
         rows = model.rowCount()
         cols = model.columnCount()
-        self.status_label.setText(tr("%d rows, %d columns") % (rows, cols))
+        base_status = tr("%d rows, %d columns") % (rows, cols)
+
+        sel_model = self.table_view.selectionModel()
+        if not sel_model or not sel_model.hasSelection():
+            self.status_label.setText(base_status)
+            return
+
+        indexes = sel_model.selectedIndexes()
+        if not indexes:
+            self.status_label.setText(base_status)
+            return
+
+        if len(indexes) == 1:
+            idx = indexes[0]
+            cell_name = f"{_col_idx_to_letter(idx.column())}{idx.row() + 1}"
+            raw_val = str(idx.data() or "").replace("\r\n", " ").replace("\n", " ").strip()
+            if len(raw_val) > 30:
+                val_repr = f' = "{raw_val[:30]}..."'
+            elif raw_val:
+                val_repr = f' = "{raw_val}"'
+            else:
+                val_repr = ""
+            cell_info = tr("Cell %s%s") % (cell_name, val_repr)
+            self.status_label.setText(f"{cell_info}  |  {base_status}")
+        else:
+            rows_sel = {idx.row() for idx in indexes}
+            cols_sel = {idx.column() for idx in indexes}
+            min_r, max_r = min(rows_sel), max(rows_sel)
+            min_c, max_c = min(cols_sel), max(cols_sel)
+            top_left = f"{_col_idx_to_letter(min_c)}{min_r + 1}"
+            bottom_right = f"{_col_idx_to_letter(max_c)}{max_r + 1}"
+            num_rows = max_r - min_r + 1
+            num_cols = max_c - min_c + 1
+            num_cells = len(indexes)
+            range_info = tr("Selected %s:%s (%d × %d, %d cells)") % (
+                top_left,
+                bottom_right,
+                num_rows,
+                num_cols,
+                num_cells,
+            )
+            self.status_label.setText(f"{range_info}  |  {base_status}")
 
     def copy_selection_to_clipboard(self) -> None:
         """Copy current selection to clipboard formatted as Tab-Separated Values (TSV)."""
@@ -526,6 +595,4 @@ class SpreadsheetPanel(BaseViewerPanel):
             self._current_xls_book = None
 
     def retranslate_ui(self) -> None:
-        model = self.table_view.model()
-        if isinstance(model, VirtualSpreadsheetModel):
-            self._update_status(model)
+        self._update_status()

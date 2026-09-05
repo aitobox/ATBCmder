@@ -295,3 +295,124 @@ class TestDiffEditingAndCopying:
         with patch("atbcmder.ui.diff_viewer.QMessageBox.question", return_value=QMessageBox.StandardButton.Discard):
             dlg.closeEvent(ev)
             assert ev.isAccepted() is True
+
+
+class TestDiffViewerSafetyAndUX:
+    def test_max_diff_lines_cap(self):
+        from atbcmder.core.differ import TextDiffer
+        assert TextDiffer.MAX_DIFF_LINES == 100000
+
+    def test_cursor_position_updates_active_hunk(self, qapp, tmp_path):
+        from PySide6.QtGui import QTextCursor
+        f_left = tmp_path / "left.txt"
+        f_right = tmp_path / "right.txt"
+        f_left.write_text("line1\nAAA\nline3\nBBB\nline5\nCCC\nline7\n")
+        f_right.write_text("line1\nxxx\nline3\nyyy\nline5\nzzz\nline7\n")
+
+        dlg = DiffViewerDialog(str(f_left), str(f_right))
+        assert dlg._result is not None
+        assert len(dlg._result.hunks) == 3
+        assert dlg._current_hunk_idx == 0
+
+        # Move cursor to BBB (line 4, block 3)
+        block = dlg._editor_left.document().findBlockByNumber(3)
+        cursor = QTextCursor(block)
+        dlg._editor_left.setTextCursor(cursor)
+
+        # Trigger cursor position sync
+        dlg._on_cursor_position_changed("left")
+        assert dlg._current_hunk_idx == 1
+        assert "2 of 3" in dlg._lbl_hunk.text()
+
+        # Copy hunk 2 from left to right
+        dlg._copy_left_to_right()
+        # Right should now have BBB instead of yyy, but still have xxx and zzz
+        r_text = dlg._editor_right.toPlainText()
+        assert "BBB" in r_text
+        assert "xxx" in r_text
+        assert "zzz" in r_text
+
+        dlg._editor_left.set_modified(False)
+        dlg._editor_right.set_modified(False)
+        dlg.close()
+
+    def test_binary_file_detection_and_protection(self, qapp, tmp_path):
+        f_bin = tmp_path / "image.png"
+        f_txt = tmp_path / "file.txt"
+        f_bin.write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+        f_txt.write_text("plain text")
+
+        dlg = DiffViewerDialog(str(f_bin), str(f_txt))
+        assert dlg._left_binary is True
+        assert dlg._editor_left.isReadOnly() is True
+        assert dlg._editor_right.isReadOnly() is True
+        assert dlg._btn_save_left.isEnabled() is False
+        assert dlg._btn_copy_l2r.isEnabled() is False
+        assert dlg._btn_copy_r2l.isEnabled() is False
+
+        # Saving should be blocked
+        assert dlg._save_file("left") is False
+        dlg.close()
+
+    def test_truncated_file_read_only_protection(self, qapp, tmp_path):
+        from unittest.mock import patch
+        f_left = tmp_path / "big_left.txt"
+        f_right = tmp_path / "right.txt"
+        f_left.write_text("line1\nline2\n")
+        f_right.write_text("line1\nline2\n")
+
+        with patch("atbcmder.core.differ.TextDiffer.read_file_safe") as mock_read:
+            mock_read.side_effect = [
+                (["line1", "[Truncated]"], "utf-8", "\n", False, True),
+                (["line1", "line2"], "utf-8", "\n", False, False),
+            ]
+            dlg = DiffViewerDialog(str(f_left), str(f_right))
+            assert dlg._left_truncated is True
+            assert dlg._editor_left.isReadOnly() is True
+            assert dlg._save_file("left") is False
+            dlg.close()
+
+    def test_crlf_and_encoding_preservation(self, qapp, tmp_path):
+        f_left = tmp_path / "crlf.txt"
+        f_right = tmp_path / "normal.txt"
+        f_left.write_bytes(b"hello\r\nworld\r\n")
+        f_right.write_text("hello\nworld\n")
+
+        dlg = DiffViewerDialog(str(f_left), str(f_right))
+        assert dlg._left_newline == "\r\n"
+
+        # Edit left editor
+        dlg._editor_left.setPlainText("hello\r\nnew world\r\n")
+        dlg._editor_left.set_modified(True)
+
+        dlg._save_file("left")
+        raw = f_left.read_bytes()
+        assert b"\r\n" in raw
+        assert b"new world\r\n" in raw
+
+        dlg.close()
+
+    def test_line_number_area(self, qapp, tmp_path):
+        f = tmp_path / "test.txt"
+        f.write_text("a\nb\nc\n")
+        dlg = DiffViewerDialog(str(f), str(f))
+        assert hasattr(dlg._editor_left, "_line_number_area")
+        assert dlg._editor_left.line_number_area_width() > 0
+        dlg.close()
+
+    def test_scroll_synchronization_guards(self, qapp, tmp_path):
+        f_left = tmp_path / "left.txt"
+        f_right = tmp_path / "right.txt"
+        long_text = "\n".join(f"line {i}" for i in range(200))
+        f_left.write_text(long_text)
+        f_right.write_text(long_text)
+
+        dlg = DiffViewerDialog(str(f_left), str(f_right))
+        dlg.show()
+        dlg._editor_left.verticalScrollBar().setValue(50)
+        assert dlg._editor_right.verticalScrollBar().value() == 50
+        assert dlg._syncing_vscroll is False
+
+        dlg._editor_left.horizontalScrollBar().setValue(20)
+        assert dlg._syncing_hscroll is False
+        dlg.close()

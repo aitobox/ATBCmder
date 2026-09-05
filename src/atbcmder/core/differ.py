@@ -16,7 +16,10 @@ from typing import Generator, Optional
 import difflib
 import filecmp
 import hashlib
+import logging
 import os
+
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -66,8 +69,94 @@ class TextDiffResult:
     total_right_lines: int
 
 
+def detect_file_attributes(path: str) -> tuple[bool, str, str]:
+    """Detect if file is binary, its encoding, and its predominant line ending ('\r\n' or '\n').
+
+    Returns (is_binary, encoding, newline).
+    """
+    if not os.path.exists(path) or os.path.isdir(path):
+        return False, "utf-8", "\n"
+
+    try:
+        with open(path, "rb") as f:
+            sample = f.read(8192)
+    except Exception as exc:
+        logger.warning("Failed to inspect %s: %s", path, exc)
+        return False, "utf-8", "\n"
+
+    if not sample:
+        return False, "utf-8", "\n"
+
+    # Binary check: null bytes in sample indicate binary data
+    is_binary = b"\x00" in sample
+
+    # Line ending detection
+    newline = "\r\n" if b"\r\n" in sample else "\n"
+
+    # Encoding detection
+    if sample.startswith(b"\xef\xbb\xbf"):
+        encoding = "utf-8-sig"
+    elif sample.startswith(b"\xff\xfe"):
+        encoding = "utf-16-le"
+    elif sample.startswith(b"\xfe\xff"):
+        encoding = "utf-16-be"
+    else:
+        try:
+            sample.decode("utf-8")
+            encoding = "utf-8"
+        except UnicodeDecodeError:
+            try:
+                sample.decode("gb18030")
+                encoding = "gb18030"
+            except UnicodeDecodeError:
+                encoding = "latin-1"
+
+    return is_binary, encoding, newline
+
+
 class TextDiffer:
     """Text file comparison using ``difflib``."""
+
+    MAX_DIFF_FILE_SIZE = 50 * 1024 * 1024  # 50 MB
+    MAX_DIFF_LINES = 100000  # Safe cap to prevent SequenceMatcher O(N^2) GUI freezes
+
+    @classmethod
+    def read_file_safe(cls, path: str) -> tuple[list[str], str, str, bool, bool]:
+        """Safely read lines from file with attributes.
+
+        Returns (lines, encoding, newline, is_binary, is_truncated).
+        """
+        is_binary, encoding, newline = detect_file_attributes(path)
+        if is_binary:
+            return [], encoding, newline, True, False
+
+        if not os.path.exists(path):
+            return [], encoding, newline, False, False
+
+        try:
+            size = os.path.getsize(path)
+            if size > cls.MAX_DIFF_FILE_SIZE:
+                return (
+                    [f"[File '{os.path.basename(path)}' exceeds maximum diff size limit]"],
+                    encoding,
+                    newline,
+                    False,
+                    True,
+                )
+
+            lines = []
+            is_truncated = False
+            with open(path, "r", encoding=encoding, errors="replace") as f:
+                for idx, line in enumerate(f):
+                    if idx >= cls.MAX_DIFF_LINES:
+                        lines.append(f"[Truncated: Exceeded {cls.MAX_DIFF_LINES} lines limit]")
+                        is_truncated = True
+                        break
+                    lines.append(line.rstrip("\r\n"))
+            return lines, encoding, newline, False, is_truncated
+        except Exception as exc:
+            logger.warning("Failed to read lines from %s: %s", path, exc)
+            return [], encoding, newline, False, False
 
     def __init__(self, ignore_whitespace: bool = False, ignore_case: bool = False,
                  ignore_blank: bool = False) -> None:
@@ -123,9 +212,6 @@ class TextDiffer:
             total_left_lines=len(left_lines),
             total_right_lines=len(right_lines),
         )
-
-    MAX_DIFF_FILE_SIZE = 50 * 1024 * 1024  # 50 MB
-    MAX_DIFF_LINES = 10000  # Safe cap to prevent SequenceMatcher O(N^2) GUI freezes
 
     def _read_lines(self, path: str, encoding: str) -> list[str]:
         try:

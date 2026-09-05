@@ -10,10 +10,10 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QEvent, QTimer, Signal
+from PySide6.QtCore import QPoint, QRect, QSize, Qt, QEvent, QTimer, Signal
 from PySide6.QtGui import (
-    QCloseEvent, QColor, QFont, QPalette, QTextCharFormat, QTextCursor, QTextFormat,
-    QKeySequence, QShortcut,
+    QCloseEvent, QColor, QFont, QPainter, QPaintEvent, QPalette, QResizeEvent,
+    QTextCharFormat, QTextCursor, QTextFormat, QKeySequence, QShortcut,
 )
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QDialog, QFrame, QHBoxLayout, QLabel,
@@ -21,7 +21,9 @@ from PySide6.QtWidgets import (
     QTextEdit, QToolBar, QVBoxLayout, QWidget,
 )
 
-from atbcmder.core.differ import DiffHunk, DiffType, TextDiffResult, TextDiffer
+from atbcmder.core.differ import (
+    BinaryDiffer, DiffHunk, DiffType, TextDiffResult, TextDiffer,
+)
 from atbcmder.core.i18n import tr
 
 
@@ -41,6 +43,19 @@ _COLORS_DARK = {
     DiffType.CHANGED: QColor(80, 70, 30),    # dark amber bg
 }
 
+# Deeper / distinct colors for the active hunk currently selected
+_ACTIVE_COLORS_LIGHT = {
+    DiffType.ADDED:   QColor("#a3e9b2"),   # active green bg
+    DiffType.REMOVED: QColor("#fbaab2"),   # active red bg
+    DiffType.CHANGED: QColor("#ffe082"),   # active yellow bg
+}
+
+_ACTIVE_COLORS_DARK = {
+    DiffType.ADDED:   QColor(55, 120, 70),   # active dark green bg
+    DiffType.REMOVED: QColor(135, 50, 60),   # active dark red bg
+    DiffType.CHANGED: QColor(130, 110, 45),  # active dark amber bg
+}
+
 _COLORS = _COLORS_LIGHT
 
 _LINE_COLORS = {
@@ -54,8 +69,22 @@ _LINE_COLORS = {
 # Diff-aware text editor
 # ---------------------------------------------------------------------------
 
+class LineNumberArea(QWidget):
+    """Gutter area widget displaying line numbers for DiffEditor."""
+
+    def __init__(self, editor: DiffEditor) -> None:
+        super().__init__(editor)
+        self._editor: DiffEditor = editor
+
+    def sizeHint(self) -> QSize:
+        return QSize(self._editor.line_number_area_width(), 0)
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        self._editor.line_number_area_paint_event(event)
+
+
 class DiffEditor(QPlainTextEdit):
-    """Text editor that highlights diff lines and supports editing and hunk replacement."""
+    """Text editor that highlights diff lines, displays line numbers, and supports editing and hunk replacement."""
 
     modified_changed = Signal(bool)
 
@@ -71,6 +100,75 @@ class DiffEditor(QPlainTextEdit):
         self._modified = False
         self._suppress_modified = False
         self.textChanged.connect(self._on_text_changed)
+
+        # Line number gutter
+        self._line_number_area = LineNumberArea(self)
+        self.blockCountChanged.connect(self.update_line_number_area_width)
+        self.updateRequest.connect(self.update_line_number_area)
+        self.update_line_number_area_width(0)
+
+    def line_number_area_width(self) -> int:
+        digits = max(1, len(str(max(1, self.blockCount()))))
+        char_width = self.fontMetrics().horizontalAdvance('9')
+        return 8 + char_width * digits + 8
+
+    def update_line_number_area_width(self, new_block_count: int = 0) -> None:
+        self.setViewportMargins(self.line_number_area_width(), 0, 0, 0)
+
+    def update_line_number_area(self, rect: QRect, dy: int) -> None:
+        if dy != 0:
+            self._line_number_area.scroll(0, dy)
+        else:
+            self._line_number_area.update(0, rect.y(), self._line_number_area.width(), rect.height())
+        if rect.contains(self.viewport().rect()):
+            self.update_line_number_area_width(0)
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        cr = self.contentsRect()
+        self._line_number_area.setGeometry(
+            QRect(cr.left(), cr.top(), self.line_number_area_width(), cr.height())
+        )
+
+    def line_number_area_paint_event(self, event: QPaintEvent) -> None:
+        painter = QPainter(self._line_number_area)
+        palette = self.palette()
+        base_bg = palette.color(self.backgroundRole())
+        is_dark = base_bg.lightness() < 128
+        if is_dark:
+            gutter_bg = palette.color(self.backgroundRole()).lighter(110)
+            text_color = palette.color(self.foregroundRole()).darker(140)
+        else:
+            gutter_bg = palette.color(self.backgroundRole()).darker(105)
+            text_color = palette.color(self.foregroundRole()).lighter(160)
+
+        painter.fillRect(event.rect(), gutter_bg)
+
+        block = self.firstVisibleBlock()
+        block_number = block.blockNumber()
+        top = int(self.blockBoundingGeometry(block).translated(self.contentOffset()).top())
+        bottom = top + int(self.blockBoundingRect(block).height())
+
+        painter.setFont(self.font())
+        painter.setPen(text_color)
+        area_width = self._line_number_area.width()
+        font_height = self.fontMetrics().height()
+
+        while block.isValid() and top <= event.rect().bottom():
+            if block.isVisible() and bottom >= event.rect().top():
+                number_str = str(block_number + 1)
+                painter.drawText(
+                    0,
+                    top,
+                    area_width - 6,
+                    font_height,
+                    Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+                    number_str,
+                )
+            block = block.next()
+            top = bottom
+            bottom = top + int(self.blockBoundingRect(block).height())
+            block_number += 1
 
     def _is_dark_theme(self) -> bool:
         try:
@@ -98,17 +196,47 @@ class DiffEditor(QPlainTextEdit):
     def get_lines(self) -> list[str]:
         return self.toPlainText().split("\n")
 
-    def set_lines(self, lines: list[str], hunks: list[DiffHunk]) -> None:
+    def set_lines(self, lines: list[str], hunks: list[DiffHunk], active_idx: int = -1) -> None:
         """Load lines and apply diff highlighting without setting modified flag."""
         self._suppress_modified = True
         self.setPlainText("\n".join(lines))
         self._suppress_modified = False
         self.set_modified(False)
-        self.apply_hunks(hunks)
+        self.apply_hunks(hunks, active_idx=active_idx)
 
-    def apply_hunks(self, hunks: list[DiffHunk]) -> None:
-        """Apply diff highlighting to the current text."""
-        self._apply_hunk_highlights(hunks)
+    def apply_hunks(self, hunks: list[DiffHunk], active_idx: int = -1) -> None:
+        """Apply diff highlighting to the current text, giving active_idx distinct emphasis."""
+        self._line_formats.clear()
+        doc = self.document()
+        is_dark = self._is_dark_theme()
+        normal_colors = _COLORS_DARK if is_dark else _COLORS_LIGHT
+        active_colors = _ACTIVE_COLORS_DARK if is_dark else _ACTIVE_COLORS_LIGHT
+
+        for idx, hunk in enumerate(hunks):
+            if self._side == "left":
+                start = hunk.left_start - 1
+                end = hunk.left_end - 1
+            else:
+                start = hunk.right_start - 1
+                end = hunk.right_end - 1
+
+            is_active = (idx == active_idx)
+            bg = active_colors.get(hunk.diff_type) if is_active else normal_colors.get(hunk.diff_type)
+            if bg is None:
+                continue
+
+            fmt = QTextCharFormat()
+            fmt.setBackground(bg)
+            if is_active:
+                fmt.setFontWeight(QFont.Weight.Bold)
+
+            for line_no in range(start, end + 1):
+                block = doc.findBlockByNumber(line_no)
+                if not block.isValid():
+                    continue
+                self._line_formats[line_no] = fmt
+
+        self._refresh_extra_selections()
 
     def replace_hunk(self, start_line: int, end_line: int, replacement_lines: list[str]) -> None:
         """Replace a line range (1-indexed start_line and end_line) with replacement_lines."""
@@ -130,36 +258,6 @@ class DiffEditor(QPlainTextEdit):
         cursor.insertText("\n".join(new_lines))
         cursor.endEditBlock()
         self.set_modified(True)
-
-    def _apply_hunk_highlights(self, hunks: list[DiffHunk]) -> None:
-        """Highlight lines that are part of diff hunks."""
-        self._line_formats.clear()
-        doc = self.document()
-        is_dark = self._is_dark_theme()
-        color_map = _COLORS_DARK if is_dark else _COLORS_LIGHT
-
-        for hunk in hunks:
-            if self._side == "left":
-                start = hunk.left_start - 1
-                end = hunk.left_end - 1
-            else:
-                start = hunk.right_start - 1
-                end = hunk.right_end - 1
-
-            bg = color_map.get(hunk.diff_type)
-            if bg is None:
-                continue
-
-            fmt = QTextCharFormat()
-            fmt.setBackground(bg)
-
-            for line_no in range(start, end + 1):
-                block = doc.findBlockByNumber(line_no)
-                if not block.isValid():
-                    continue
-                self._line_formats[line_no] = fmt
-
-        self._refresh_extra_selections()
 
     def _refresh_extra_selections(self) -> None:
         """Rebuild the extra selections list from stored formats."""
@@ -210,6 +308,22 @@ class DiffViewerDialog(QDialog):
         self._current_hunk_idx = -1
         self._hunk_positions: list[int] = []  # line numbers for each hunk (left side)
 
+        # File metadata and safety guards
+        self._left_encoding = "utf-8"
+        self._left_newline = "\n"
+        self._left_truncated = False
+        self._left_binary = False
+
+        self._right_encoding = "utf-8"
+        self._right_newline = "\n"
+        self._right_truncated = False
+        self._right_binary = False
+
+        # Guard flags
+        self._syncing_vscroll = False
+        self._syncing_hscroll = False
+        self._navigating_hunk = False
+
         self._debounce_timer = QTimer(self)
         self._debounce_timer.setSingleShot(True)
         self._debounce_timer.setInterval(600)
@@ -251,12 +365,12 @@ class DiffViewerDialog(QDialog):
 
         # Copy hunk actions (vimdiff dp / do)
         self._btn_copy_l2r = QPushButton(tr("Copy to Right →"))
-        self._btn_copy_l2r.setToolTip(tr("Copy current difference from left to right (Alt+Right / Alt+P)"))
+        self._btn_copy_l2r.setToolTip(tr("Copy current difference from left to right (Alt+Right / Ctrl+Alt+Right / Alt+P)"))
         self._btn_copy_l2r.clicked.connect(self._copy_left_to_right)
         self._toolbar.addWidget(self._btn_copy_l2r)
 
         self._btn_copy_r2l = QPushButton(tr("← Copy to Left"))
-        self._btn_copy_r2l.setToolTip(tr("Copy current difference from right to left (Alt+Left / Alt+O)"))
+        self._btn_copy_r2l.setToolTip(tr("Copy current difference from right to left (Alt+Left / Ctrl+Alt+Left / Alt+O)"))
         self._btn_copy_r2l.clicked.connect(self._copy_right_to_left)
         self._toolbar.addWidget(self._btn_copy_r2l)
 
@@ -327,17 +441,21 @@ class DiffViewerDialog(QDialog):
         right_layout.addWidget(self._editor_right, 1)
         self._splitter.addWidget(right_panel)
 
-        # Synchronized scrolling
-        self._editor_left.verticalScrollBar().valueChanged.connect(
-            self._editor_right.verticalScrollBar().setValue)
-        self._editor_right.verticalScrollBar().valueChanged.connect(
-            self._editor_left.verticalScrollBar().setValue)
+        # Synchronized scrolling with reentrancy guard
+        self._editor_left.verticalScrollBar().valueChanged.connect(self._on_left_vscroll)
+        self._editor_right.verticalScrollBar().valueChanged.connect(self._on_right_vscroll)
+        self._editor_left.horizontalScrollBar().valueChanged.connect(self._on_left_hscroll)
+        self._editor_right.horizontalScrollBar().valueChanged.connect(self._on_right_hscroll)
 
         # Editor modification listeners
         self._editor_left.modified_changed.connect(self._update_title_and_labels)
         self._editor_right.modified_changed.connect(self._update_title_and_labels)
         self._editor_left.textChanged.connect(self._on_editor_text_changed)
         self._editor_right.textChanged.connect(self._on_editor_text_changed)
+
+        # Cursor position listeners for active hunk synchronization
+        self._editor_left.cursorPositionChanged.connect(lambda: self._on_cursor_position_changed("left"))
+        self._editor_right.cursorPositionChanged.connect(lambda: self._on_cursor_position_changed("right"))
 
         # Status bar
         self._status = QStatusBar()
@@ -350,20 +468,151 @@ class DiffViewerDialog(QDialog):
         QShortcut(QKeySequence("Ctrl+Down"), self, self._goto_next_hunk)
         QShortcut(QKeySequence("Alt+Up"), self, self._goto_prev_hunk)
         QShortcut(QKeySequence("Alt+Down"), self, self._goto_next_hunk)
+
+        # Hunk copying shortcuts (standard + macOS friendly)
         QShortcut(QKeySequence("Alt+Right"), self, self._copy_left_to_right)
+        QShortcut(QKeySequence("Ctrl+Alt+Right"), self, self._copy_left_to_right)
         QShortcut(QKeySequence("Alt+Left"), self, self._copy_right_to_left)
+        QShortcut(QKeySequence("Ctrl+Alt+Left"), self, self._copy_right_to_left)
+
+        # Vimdiff dp / do
         QShortcut(QKeySequence("Alt+P"), self, self._vim_diffput)
         QShortcut(QKeySequence("Alt+O"), self, self._vim_diffget)
+
         QShortcut(QKeySequence.StandardKey.Save, self, self._save_active_or_all)
         QShortcut(QKeySequence("F5"), self, self._recompare_editors)
         QShortcut(QKeySequence("Ctrl+R"), self, self._recompare_editors)
         QShortcut(QKeySequence("Escape"), self, self.close)
 
     # ------------------------------------------------------------------
+    # Synchronized Scrolling Handlers
+    # ------------------------------------------------------------------
+
+    def _on_left_vscroll(self, val: int) -> None:
+        if self._syncing_vscroll:
+            return
+        self._syncing_vscroll = True
+        try:
+            self._editor_right.verticalScrollBar().setValue(val)
+        finally:
+            self._syncing_vscroll = False
+
+    def _on_right_vscroll(self, val: int) -> None:
+        if self._syncing_vscroll:
+            return
+        self._syncing_vscroll = True
+        try:
+            self._editor_left.verticalScrollBar().setValue(val)
+        finally:
+            self._syncing_vscroll = False
+
+    def _on_left_hscroll(self, val: int) -> None:
+        if self._syncing_hscroll:
+            return
+        self._syncing_hscroll = True
+        try:
+            self._editor_right.horizontalScrollBar().setValue(val)
+        finally:
+            self._syncing_hscroll = False
+
+    def _on_right_hscroll(self, val: int) -> None:
+        if self._syncing_hscroll:
+            return
+        self._syncing_hscroll = True
+        try:
+            self._editor_left.horizontalScrollBar().setValue(val)
+        finally:
+            self._syncing_hscroll = False
+
+    # ------------------------------------------------------------------
+    # Cursor Position & Active Hunk Sync
+    # ------------------------------------------------------------------
+
+    def _on_cursor_position_changed(self, side: str) -> None:
+        """When user clicks or moves cursor into a diff hunk, update active hunk index."""
+        if self._navigating_hunk or not self._result or not self._result.hunks:
+            return
+        editor = self._editor_left if side == "left" else self._editor_right
+        line = editor.textCursor().blockNumber() + 1
+
+        for idx, hunk in enumerate(self._result.hunks):
+            if side == "left":
+                h_start = hunk.left_start
+                h_end = max(hunk.left_start, hunk.left_end)
+            else:
+                h_start = hunk.right_start
+                h_end = max(hunk.right_start, hunk.right_end)
+
+            if h_start <= line <= h_end:
+                if self._current_hunk_idx != idx:
+                    self._current_hunk_idx = idx
+                    self._lbl_hunk.setText(
+                        tr("Difference %d of %d") % (idx + 1, len(self._result.hunks)))
+                    self._update_nav_buttons()
+                    self._editor_left.apply_hunks(self._result.hunks, active_idx=idx)
+                    self._editor_right.apply_hunks(self._result.hunks, active_idx=idx)
+                break
+
+    # ------------------------------------------------------------------
     # Comparison
     # ------------------------------------------------------------------
 
-    def _compare(self, initial: bool = False) -> None:
+    def _handle_binary_compare(self) -> None:
+        """Handle binary files by running BinaryDiffer and disabling text editing/saving."""
+        differ = BinaryDiffer()
+        bd = differ.compare(self._left_path, self._right_path)
+        hash_left = differ._file_hash(self._left_path)
+        hash_right = differ._file_hash(self._right_path)
+
+        if bd.identical:
+            msg = tr("Binary files are identical")
+        else:
+            msg = tr("Binary files differ (first diff at byte offset %d)") % bd.first_diff_offset
+
+        self._lbl_hunk.setText(msg)
+        self._status.showMessage(msg)
+
+        info_left = [
+            tr("=== BINARY FILE (READ-ONLY) ==="),
+            "",
+            tr("Path: %s") % self._left_path,
+            tr("Size: %s bytes") % f"{bd.left_size:,}",
+            tr("SHA-256: %s") % hash_left,
+            "",
+            tr("Binary comparison mode: editing and merging disabled."),
+        ]
+        info_right = [
+            tr("=== BINARY FILE (READ-ONLY) ==="),
+            "",
+            tr("Path: %s") % self._right_path,
+            tr("Size: %s bytes") % f"{bd.right_size:,}",
+            tr("SHA-256: %s") % hash_right,
+            "",
+            tr("Binary comparison mode: editing and merging disabled."),
+        ]
+
+        self._editor_left.set_lines(info_left, [])
+        self._editor_right.set_lines(info_right, [])
+        self._editor_left.setReadOnly(True)
+        self._editor_right.setReadOnly(True)
+        self._current_hunk_idx = -1
+        self._update_nav_buttons()
+        self._update_save_buttons()
+
+    def _handle_truncated_warning(self) -> None:
+        """Lock truncated files to read-only to prevent destructive overwriting of remainder."""
+        parts = []
+        if self._left_truncated:
+            self._editor_left.setReadOnly(True)
+            parts.append(os.path.basename(self._left_path))
+        if self._right_truncated:
+            self._editor_right.setReadOnly(True)
+            parts.append(os.path.basename(self._right_path))
+
+        msg = tr("Warning: %s exceeded line/size limit. Read-only protection enabled.") % ", ".join(parts)
+        self._status.showMessage(msg, 10000)
+
+    def _compare(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
         """Run the diff and update the display."""
         differ = TextDiffer(
             ignore_whitespace=self._cb_ws.isChecked(),
@@ -372,8 +621,29 @@ class DiffViewerDialog(QDialog):
         )
 
         if initial:
-            left_lines = differ._read_lines(self._left_path, "utf-8")
-            right_lines = differ._read_lines(self._right_path, "utf-8")
+            (
+                left_lines,
+                self._left_encoding,
+                self._left_newline,
+                self._left_binary,
+                self._left_truncated,
+            ) = differ.read_file_safe(self._left_path)
+
+            (
+                right_lines,
+                self._right_encoding,
+                self._right_newline,
+                self._right_binary,
+                self._right_truncated,
+            ) = differ.read_file_safe(self._right_path)
+
+            if self._left_binary or self._right_binary:
+                self._handle_binary_compare()
+                return
+
+            if self._left_truncated or self._right_truncated:
+                self._handle_truncated_warning()
+
             self._editor_left.set_lines(left_lines, [])
             self._editor_right.set_lines(right_lines, [])
         else:
@@ -383,10 +653,6 @@ class DiffViewerDialog(QDialog):
         self._result = differ.diff_lines(
             left_lines, right_lines, self._left_path, self._right_path)
 
-        # Update highlighting
-        self._editor_left.apply_hunks(self._result.hunks)
-        self._editor_right.apply_hunks(self._result.hunks)
-
         # Update hunk positions
         self._hunk_positions = [h.left_start for h in self._result.hunks]
 
@@ -395,15 +661,34 @@ class DiffViewerDialog(QDialog):
             self._current_hunk_idx = -1
             self._lbl_hunk.setText(tr("Files are identical"))
             self._status.showMessage(tr("No differences found"))
+            self._editor_left.apply_hunks([], active_idx=-1)
+            self._editor_right.apply_hunks([], active_idx=-1)
         else:
-            if self._current_hunk_idx < 0 or self._current_hunk_idx >= n:
+            if preserve_near_line is not None:
+                target_line, target_side = preserve_near_line
+                best_idx = 0
+                min_dist = float("inf")
+                for idx, h in enumerate(self._result.hunks):
+                    ref_line = h.left_start if target_side == "left" else h.right_start
+                    dist = abs(ref_line - target_line)
+                    if dist < min_dist:
+                        min_dist = dist
+                        best_idx = idx
+                self._current_hunk_idx = best_idx
+            elif self._current_hunk_idx < 0 or self._current_hunk_idx >= n:
                 self._current_hunk_idx = 0
-            self._lbl_hunk.setText(tr("%d differences") % n)
+
+            self._lbl_hunk.setText(
+                tr("Difference %d of %d") % (self._current_hunk_idx + 1, n))
             self._status.showMessage(
                 tr("Left: %d lines  |  Right: %d lines  |  %d differences") % (
                     self._result.total_left_lines,
                     self._result.total_right_lines,
                     n))
+
+            self._editor_left.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
+            self._editor_right.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
+
             if initial:
                 self._show_current_hunk()
 
@@ -417,8 +702,12 @@ class DiffViewerDialog(QDialog):
         self._debounce_timer.start()
 
     def _recompare_editors(self) -> None:
-        """Re-run diff on current in-memory text without reloading from disk."""
-        self._compare(initial=False)
+        """Re-run diff on current in-memory text without reloading from disk, preserving position."""
+        focused_left = self._editor_left.hasFocus()
+        target_editor = self._editor_left if focused_left else self._editor_right
+        saved_line = target_editor.textCursor().blockNumber() + 1
+        saved_side = "left" if focused_left else "right"
+        self._compare(initial=False, preserve_near_line=(saved_line, saved_side))
 
     # ------------------------------------------------------------------
     # Navigation
@@ -445,25 +734,35 @@ class DiffViewerDialog(QDialog):
     def _show_current_hunk(self) -> None:
         if not self._result or self._current_hunk_idx < 0 or self._current_hunk_idx >= len(self._result.hunks):
             return
-        hunk = self._result.hunks[self._current_hunk_idx]
-        self._editor_left.goto_line(hunk.left_start)
-        self._editor_right.goto_line(hunk.right_start)
-        self._lbl_hunk.setText(
-            tr("Difference %d of %d") % (
-                self._current_hunk_idx + 1, len(self._result.hunks)))
-        self._update_nav_buttons()
+        self._navigating_hunk = True
+        try:
+            hunk = self._result.hunks[self._current_hunk_idx]
+            self._editor_left.goto_line(hunk.left_start)
+            self._editor_right.goto_line(hunk.right_start)
+            self._lbl_hunk.setText(
+                tr("Difference %d of %d") % (
+                    self._current_hunk_idx + 1, len(self._result.hunks)))
+            self._update_nav_buttons()
+            self._editor_left.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
+            self._editor_right.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
+        finally:
+            self._navigating_hunk = False
 
     def _update_nav_buttons(self) -> None:
         has_hunks = bool(self._result and self._result.hunks)
         self._btn_prev.setEnabled(has_hunks)
         self._btn_next.setEnabled(has_hunks)
         has_active_hunk = has_hunks and (0 <= self._current_hunk_idx < len(self._result.hunks))
-        self._btn_copy_l2r.setEnabled(has_active_hunk)
-        self._btn_copy_r2l.setEnabled(has_active_hunk)
+        can_copy_l2r = has_active_hunk and not self._right_truncated and not self._right_binary
+        can_copy_r2l = has_active_hunk and not self._left_truncated and not self._left_binary
+        self._btn_copy_l2r.setEnabled(can_copy_l2r)
+        self._btn_copy_r2l.setEnabled(can_copy_r2l)
 
     def _update_save_buttons(self) -> None:
-        self._btn_save_left.setEnabled(self._editor_left.is_modified())
-        self._btn_save_right.setEnabled(self._editor_right.is_modified())
+        can_save_left = self._editor_left.is_modified() and not self._left_truncated and not self._left_binary
+        can_save_right = self._editor_right.is_modified() and not self._right_truncated and not self._right_binary
+        self._btn_save_left.setEnabled(can_save_left)
+        self._btn_save_right.setEnabled(can_save_right)
 
     def _update_title_and_labels(self) -> None:
         left_name = os.path.basename(self._left_path)
@@ -485,6 +784,9 @@ class DiffViewerDialog(QDialog):
 
     def _copy_left_to_right(self) -> None:
         """Copy current diff hunk from left editor to right editor (dp / diffput)."""
+        if self._right_truncated or self._right_binary:
+            self._status.showMessage(tr("Cannot modify right file: read-only protection active"), 3000)
+            return
         if not self._result or not self._result.hunks or self._current_hunk_idx < 0:
             return
         hunk = self._result.hunks[self._current_hunk_idx]
@@ -495,12 +797,15 @@ class DiffViewerDialog(QDialog):
             src_lines = l_lines[hunk.left_start - 1 : hunk.left_end]
 
         self._editor_right.replace_hunk(hunk.right_start, hunk.right_end, src_lines)
-        self._compare(initial=False)
+        self._compare(initial=False, preserve_near_line=(hunk.left_start, "left"))
         if self._result and self._result.hunks:
             self._show_current_hunk()
 
     def _copy_right_to_left(self) -> None:
         """Copy current diff hunk from right editor to left editor (do / diffget)."""
+        if self._left_truncated or self._left_binary:
+            self._status.showMessage(tr("Cannot modify left file: read-only protection active"), 3000)
+            return
         if not self._result or not self._result.hunks or self._current_hunk_idx < 0:
             return
         hunk = self._result.hunks[self._current_hunk_idx]
@@ -511,7 +816,7 @@ class DiffViewerDialog(QDialog):
             src_lines = r_lines[hunk.right_start - 1 : hunk.right_end]
 
         self._editor_left.replace_hunk(hunk.left_start, hunk.left_end, src_lines)
-        self._compare(initial=False)
+        self._compare(initial=False, preserve_near_line=(hunk.right_start, "right"))
         if self._result and self._result.hunks:
             self._show_current_hunk()
 
@@ -534,20 +839,41 @@ class DiffViewerDialog(QDialog):
     # ------------------------------------------------------------------
 
     def _save_file(self, side: str) -> bool:
-        """Save editor content to file on disk."""
+        """Save editor content to file on disk with encoding and CRLF preservation."""
         if side == "left":
             path = self._left_path
             editor = self._editor_left
+            is_trunc = self._left_truncated
+            is_bin = self._left_binary
+            encoding = self._left_encoding
+            newline = self._left_newline
         else:
             path = self._right_path
             editor = self._editor_right
+            is_trunc = self._right_truncated
+            is_bin = self._right_binary
+            encoding = self._right_encoding
+            newline = self._right_newline
+
+        if is_bin:
+            QMessageBox.warning(self, tr("Save Blocked"), tr("Cannot save binary file."))
+            return False
+
+        if is_trunc:
+            QMessageBox.warning(
+                self, tr("Save Blocked"),
+                tr("File was truncated when loaded. Saving is blocked to prevent data loss."))
+            return False
 
         if not editor.is_modified():
             return True
 
         content = editor.toPlainText()
+        if newline == "\r\n":
+            content = content.replace("\r\n", "\n").replace("\n", "\r\n")
+
         try:
-            with open(path, "w", encoding="utf-8") as f:
+            with open(path, "w", encoding=encoding, newline="") as f:
                 f.write(content)
             editor.set_modified(False)
             self._update_title_and_labels()

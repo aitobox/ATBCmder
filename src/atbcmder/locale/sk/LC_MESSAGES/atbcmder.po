@@ -61,6 +61,9 @@ msgstr "%d z %d súborov dokončených."
 msgid "%d results via %s"
 msgstr "%d výsledkov prostredníctvom %s"
 
+msgid "%d search result(s)"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:949
 msgid "%s $"
 msgstr "%s $"
@@ -108,6 +111,9 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Kopírovať všetky karty do protějšího panelu (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 msgid "&Edit"
 msgstr ""
 
@@ -129,6 +135,9 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:1518
 msgid "&Flat view"
 msgstr "&Ploché zobrazenie"
+
+msgid "&Go to File"
+msgstr ""
 
 msgid "&Go to Line..."
 msgstr ""
@@ -222,6 +231,12 @@ msgstr "&Hľadať..."
 msgid "&Show"
 msgstr "&Zobraziť"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1639
 msgid "&Tabs"
 msgstr "&Karty"
@@ -266,6 +281,9 @@ msgstr "... a %d ďalších chýb"
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
 msgstr "... a %d ďalších chýb."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
@@ -936,17 +954,9 @@ msgstr "Vypočítajte priestor"
 msgid "Calculate checksum"
 msgstr "Vypočítajte kontrolný súčet"
 
-#: cmd:cm_CalculateSpace:0
-msgid "Calculate selected directory space"
-msgstr "Vypočítajte vybratý adresárový priestor"
-
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate space"
 msgstr "Vypočítajte priestor"
-
-#: cmd:cm_CountDirContent:0
-msgid "Calculate space occupied by directories"
-msgstr "Vypočítajte miesto, ktoré zaberajú adresáre"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate statistics"
@@ -1461,10 +1471,6 @@ msgstr "Porovnajte adresáre"
 msgid "Compare files"
 msgstr "Porovnajte súbory"
 
-#: cmd:cm_CompareFiles:0
-msgid "Compare files by content"
-msgstr "Porovnajte súbory podľa obsahu"
-
 #: src/atbcmder/ui/sync_dirs_dlg.py:274
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1683,10 +1689,6 @@ msgstr "Konfigurácia prehliadača"
 #: src/atbcmder/ui/main_window.py:5144
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "Pred použitím sémantického filtra nakonfigurujte poskytovateľa AI."
-
-#: cmd:cm_ConfigDirHotList:0
-msgid "Configure directory hotlist"
-msgstr "Nakonfigurujte hotlist adresárov"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -2031,14 +2033,6 @@ msgstr "Kopírovať doľava"
 msgid "Copy to Right"
 msgstr "Kopírovať doprava"
 
-#: cmd:cm_CopyToClipboard:0
-msgid "Copy to clipboard"
-msgstr "Kopírovať do schránky"
-
-#: cmd:cm_CopySamePanel:0
-msgid "Copy to same panel"
-msgstr "Skopírujte na rovnaký panel"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:52
 #: cmd:cm_CopyNoConfirm:0
 msgid "Copy without confirmation"
@@ -2179,10 +2173,6 @@ msgstr "Vytvorte súbor denníka:"
 msgid "Create and Edit New File"
 msgstr "Vytvoriť a upraviť nový súbor"
 
-#: cmd:cm_EditNew:0
-msgid "Create and edit new file"
-msgstr "Vytvorte a upravte nový súbor"
-
 #: src/atbcmder/ui/archive_dlg.py:260
 #: src/atbcmder/ui/archive_dlg.py:457
 msgid "Create archive file:"
@@ -2265,10 +2255,6 @@ msgstr "Vystrihnúť vybrané do schránky"
 msgid "Cut Selection"
 msgstr "Vystrihnúť výber"
 
-#: cmd:cm_CutToClipboard:0
-msgid "Cut to clipboard"
-msgstr "Vystrihnúť do schránky"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
 msgstr "Vystrihnúť do schránky"
@@ -2321,6 +2307,9 @@ msgstr "Režim ladenia"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "Zmenšiť veľkosť písma"
+
+msgid "Deep Scan"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -2466,10 +2455,6 @@ msgstr "Zrušte výber zodpovedajúceho rozšírenia"
 msgid "Deselect all"
 msgstr "Zrušte výber všetkých"
 
-#: cmd:cm_MarkUnmarkAll:0
-msgid "Deselect all items in current panel"
-msgstr "Zrušte výber všetkých položiek v aktuálnom paneli"
-
 #: src/atbcmder/ui/main_window.py:5483
 msgid "Deselected"
 msgstr "Výber bol zrušený"
@@ -2531,6 +2516,9 @@ msgstr ""
 #: cmd:cm_OptionsDirectoryHotlist:0
 msgid "Directory hotlist configuration"
 msgstr "Konfigurácia hotlistu adresára"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 #: cmd:cm_DirectoryHotlist:0
@@ -2756,12 +2744,18 @@ msgstr "ETA: --"
 msgid "ETA: N/A"
 msgstr "Predpokladaný príchod: neuvádza sa"
 
+msgid "EXIF Metadata"
+msgstr ""
+
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1206
 msgid "Edit"
 msgstr "Upraviť"
+
+msgid "Edit (F4)"
+msgstr ""
 
 msgid "Edit - %s%s"
 msgstr ""
@@ -3340,6 +3334,12 @@ msgstr "Obľúbené karty"
 msgid "Favorites configuration"
 msgstr "Obľúbená konfigurácia"
 
+msgid "Feed to &listbox"
+msgstr ""
+
+msgid "Feed to listbox"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1199
 #: src/atbcmder/ui/main_window.py:2090
 #: src/atbcmder/core/tree_model.py:165
@@ -3665,6 +3665,9 @@ msgstr "Prispôsobiť"
 msgid "Fit height"
 msgstr "Prispôsobená výška"
 
+msgid "Fit to Window"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:124
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:126
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:420
@@ -3689,10 +3692,6 @@ msgstr "Ploché gombíky"
 msgid "Flat view"
 msgstr "Plochý výhľad"
 
-#: cmd:cm_FlatViewSel:0
-msgid "Flat view (selected directories)"
-msgstr "Ploché zobrazenie (vybrané adresáre)"
-
 #: src/atbcmder/core/fs_model.py:1739
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
@@ -3700,6 +3699,9 @@ msgid ""
 msgstr ""
 "Ploché zobrazenie skrátené pri %d súboroch – zúžiť rozsah alebo "
 "zvýšiť soft_cap v nastaveniach"
+
+msgid "Flip Horizontal"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:214
 msgid "Focus Command Line"
@@ -4096,6 +4098,9 @@ msgstr ""
 msgid "Hex View"
 msgstr "Hexadecimálny pohľad"
 
+msgid "Hide Main Window"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
 msgstr "Skryť panel filtra, keď nie je zaostrené"
@@ -4119,10 +4124,6 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
-msgstr "Horizontálne panely súborov"
-
-#: cmd:cm_HorizontalFilePanels:0
-msgid "Horizontal file panels"
 msgstr "Horizontálne panely súborov"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:451
@@ -4284,6 +4285,9 @@ msgstr "Inštalovať"
 msgid "Install Application/Plugin"
 msgstr "Nainštalujte aplikáciu/doplnok"
 
+msgid "Install Complete"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:246
 #: src/atbcmder/ui/options/page_hotkeys.py:247
 msgid "Install DSX Plugin"
@@ -4329,6 +4333,9 @@ msgstr "Neplatný identifikátor URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Neplatná cesta VFS: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1336
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -5101,14 +5108,6 @@ msgstr "Meno:"
 msgid "Natural (numeric) sorting"
 msgstr "Prirodzené (číselné) triedenie"
 
-#: cmd:cm_ViewHistoryPrev:0
-msgid "Navigate history back"
-msgstr "Prechod späť do histórie"
-
-#: cmd:cm_ViewHistoryNext:0
-msgid "Navigate history forward"
-msgstr "Navigácia v histórii dopredu"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:136
 #: cmd:cm_GoToUp:0
 msgid "Navigate up"
@@ -5516,14 +5515,6 @@ msgstr "Otvoriť s"
 msgid "Open drive"
 msgstr "Otvorte disk"
 
-#: cmd:cm_LeftOpenDrives:0
-msgid "Open drive list on left panel"
-msgstr "Otvorte zoznam jednotiek na ľavom paneli"
-
-#: cmd:cm_RightOpenDrives:0
-msgid "Open drive list on right panel"
-msgstr "Otvorte zoznam jednotiek na pravom paneli"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 #: cmd:cm_Open:0
 msgid "Open file/folder"
@@ -5707,6 +5698,9 @@ msgstr "Strom možností"
 msgid "OptionsView"
 msgstr "MožnostiZobraziť"
 
+msgid "Original Size"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:77
 msgid "Other options"
 msgstr "Ďalšie možnosti"
@@ -5840,16 +5834,8 @@ msgstr "Vložiť"
 msgid "Paste From Clipboard"
 msgstr "Prilepiť zo schránky"
 
-#: cmd:cm_PasteAsMove:0
-msgid "Paste as move"
-msgstr "Prilepiť ako ťah"
-
 #: src/atbcmder/ui/options/page_hotkeys.py:177
 msgid "Paste from Clipboard"
-msgstr "Prilepiť zo schránky"
-
-#: cmd:cm_PasteFromClipboard:0
-msgid "Paste from clipboard"
 msgstr "Prilepiť zo schránky"
 
 #: src/atbcmder/core/fs_model.py:75
@@ -5925,6 +5911,9 @@ msgid "Play Wave File"
 msgstr "Prehrať súbor Wave"
 
 msgid "Play in background"
+msgstr ""
+
+msgid "Play/Pause Slideshow"
 msgstr ""
 
 msgid "Playback Speed ([ / ])"
@@ -6090,6 +6079,9 @@ msgstr "Vlastnosti – %s"
 #: cmd:cm_SetFileProperties:0
 msgid "Properties / attributes"
 msgstr "Vlastnosti / atribúty"
+
+msgid "Property"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:122
 #: src/atbcmder/ui/network_connection_dialog.py:83
@@ -6297,6 +6289,9 @@ msgstr "RefreshNoClear"
 msgid "Regex"
 msgstr ""
 
+msgid "Regular Expression"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "Relative"
 msgstr "Relatívna"
@@ -6397,10 +6392,6 @@ msgstr "Premenovanie bolo skopírované"
 #: cmd:cm_Rename:0
 msgid "Rename selected file"
 msgstr "Premenujte vybraný súbor"
-
-#: cmd:cm_RenameOnly:0
-msgid "Rename selected file (inline)"
-msgstr "Premenovať vybraný súbor (inline)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 #: cmd:cm_RenameNoDialog:0
@@ -6577,6 +6568,12 @@ msgid "Rotate 90° (R)"
 msgstr ""
 
 msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
 msgstr ""
 
 msgid "Rotate: %d°"
@@ -6813,6 +6810,9 @@ msgstr "Nastavenie vyhľadávania"
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
+msgid "Search Results"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
 msgstr "Vyhľadávanie podľa veľkosti písmen"
@@ -6821,10 +6821,6 @@ msgid "Search configuration is available via the search dialog options."
 msgstr ""
 "Nastavenie vyhľadávania je dostupné v možnostiach vyhľadávacieho"
 " dialógu."
-
-#: cmd:cm_Search:0
-msgid "Search files"
-msgstr "Vyhľadajte súbory"
 
 #: src/atbcmder/ui/search_dlg.py:296
 msgid "Search finished. %d %s found."
@@ -6904,6 +6900,9 @@ msgstr "SearchInNext"
 #: cmd:cm_SearchInPrev:0
 msgid "SearchInPrev"
 msgstr "SearchInPrev"
+
+msgid "Searching Spotlight..."
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:5280
 msgid "Searching with Spotlight..."
@@ -7038,10 +7037,6 @@ msgstr ""
 msgid "Select all"
 msgstr "Vybrať všetko"
 
-#: cmd:cm_MarkMarkAll:0
-msgid "Select all items in current panel"
-msgstr "Vyberte všetky položky v aktuálnom paneli"
-
 #: src/atbcmder/ui/options/page_hotkeys.py:257
 msgid "Select by Attributes"
 msgstr "Vyberte podľa atribútov"
@@ -7091,10 +7086,6 @@ msgstr "Vyberte program"
 
 msgid "Select tab set:"
 msgstr "Vybrať sadu kariet:"
-
-#: cmd:cm_SelectAll:0
-msgid "SelectAll"
-msgstr "Vybrať všetko"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 #: cmd:cm_SelectSave:0
@@ -7635,10 +7626,6 @@ msgstr "Zobraziť striešku"
 msgid "Show changelog"
 msgstr "Zobraziť protokol zmien"
 
-#: cmd:cm_ShowCmdLineHistory:0
-msgid "Show command line history"
-msgstr "Zobraziť históriu príkazového riadku"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 #: cmd:cm_DirHistory:0
 msgid "Show directory history"
@@ -7696,13 +7683,17 @@ msgstr "Zobraziť systémové informácie"
 msgid "Show tab options"
 msgstr "Zobraziť možnosti karty"
 
-#: cmd:cm_ShowTabsList:0
-msgid "Show tabs list"
-msgstr "Zobraziť zoznam kariet"
-
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
 msgstr "Ukážte transparentnosť"
+
+msgid "Show vertical toolbar (restart required)"
+msgstr ""
+
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1553
 msgid "Show/Hide &Toolbar"
@@ -8128,11 +8119,6 @@ msgstr "Začať o:"
 msgid "Start Rename"
 msgstr "Spustite premenovanie"
 
-#: src/atbcmder/ui/search_dlg.py:217
-#: src/atbcmder/ui/search_dlg.py:335
-msgid "Start Search"
-msgstr "Spustite vyhľadávanie"
-
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
 msgstr "Spustiť/Vypnúť"
@@ -8163,6 +8149,9 @@ msgstr "Stop"
 #: src/atbcmder/ui/options/page_hotkeys.py:458
 msgid "Stop Copy Operation"
 msgstr "Zastavenie operácie kopírovania"
+
+msgid "Stop Search"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 #: cmd:cm_StopCopy:0
@@ -8910,10 +8899,6 @@ msgstr "Zrušiť označenie skupiny"
 msgid "Unmark group by pattern"
 msgstr "Zrušte označenie skupiny podľa vzoru"
 
-#: cmd:cm_UnmarkAll:0
-msgid "UnmarkAll"
-msgstr "Zrušte označenie všetkých"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 #: cmd:cm_UnmarkEverything:0
 msgid "UnmarkEverything"
@@ -8938,6 +8923,16 @@ msgstr ""
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "Aktualizácia URL nie je nakonfigurovaná."
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr ""
 
 #: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
@@ -9045,6 +9040,9 @@ msgstr "Video"
 #: src/atbcmder/ui/main_window.py:1201
 msgid "View"
 msgstr "Zobraziť"
+
+msgid "View (F3)"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
@@ -9387,10 +9385,19 @@ msgstr "[Sémantické] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2 cesta:"
 
+msgid "days"
+msgstr ""
+
 #: src/atbcmder/ui/search_dlg.py:150
 #: src/atbcmder/ui/search_dlg.py:323
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "napr. *.txt; *.py (oddelené bodkočiarkou)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -9498,6 +9505,9 @@ msgstr ""
 msgid "● Modified"
 msgstr ""
 
+msgid "⚡️ Spotlight searching..."
+msgstr ""
+
 #: src/atbcmder/ui/connection_manager_dialog.py:277
 msgid "➕ New"
 msgstr "➕ Nové"
@@ -9529,20 +9539,4 @@ msgstr "🔗 Pripojte sa"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Odstrániť"
-
-msgid ""
-msgstr ""
-
-msgid ""
-"Update downloaded successfully. Do you want to install it now?\n"
-"(Please restart ATBCmder manually after installation)"
-msgstr ""
-
-msgid "Install Complete"
-msgstr ""
-
-msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
-msgstr ""
 

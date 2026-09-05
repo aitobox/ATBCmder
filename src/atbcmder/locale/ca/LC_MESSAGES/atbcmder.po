@@ -61,6 +61,9 @@ msgstr "%d de %d fitxers completats."
 msgid "%d results via %s"
 msgstr "%d resultats mitjançant %s"
 
+msgid "%d search result(s)"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:949
 msgid "%s $"
 msgstr "%s $"
@@ -108,6 +111,9 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Copia totes les pestanyes al panell oposat (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 msgid "&Edit"
 msgstr ""
 
@@ -129,6 +135,9 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:1518
 msgid "&Flat view"
 msgstr "&Vista plana"
+
+msgid "&Go to File"
+msgstr ""
 
 msgid "&Go to Line..."
 msgstr ""
@@ -222,6 +231,12 @@ msgstr "&Cerca"
 msgid "&Show"
 msgstr "&Visualització"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1639
 msgid "&Tabs"
 msgstr "&Pestanyes"
@@ -266,6 +281,9 @@ msgstr "... i %d errors més"
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
 msgstr "... i %d errors més."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
@@ -945,17 +963,9 @@ msgstr "Calcula l'espai"
 msgid "Calculate checksum"
 msgstr "Calcula la suma de control"
 
-#: cmd:cm_CalculateSpace:0
-msgid "Calculate selected directory space"
-msgstr "Calcula l'espai de directori seleccionat"
-
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate space"
 msgstr "Calcula l'espai"
-
-#: cmd:cm_CountDirContent:0
-msgid "Calculate space occupied by directories"
-msgstr "Calcula l'espai ocupat pels directoris"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate statistics"
@@ -1474,10 +1484,6 @@ msgstr "Compara directoris"
 msgid "Compare files"
 msgstr "Compara fitxers"
 
-#: cmd:cm_CompareFiles:0
-msgid "Compare files by content"
-msgstr "Compara fitxers per contingut"
-
 #: src/atbcmder/ui/sync_dirs_dlg.py:274
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1696,10 +1702,6 @@ msgstr "Configura el visualitzador"
 #: src/atbcmder/ui/main_window.py:5144
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "Configureu un proveïdor d'IA abans d'utilitzar el filtre semàntic."
-
-#: cmd:cm_ConfigDirHotList:0
-msgid "Configure directory hotlist"
-msgstr "Configura la llista de directoris"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -2044,14 +2046,6 @@ msgstr "Copia a l'esquerra"
 msgid "Copy to Right"
 msgstr "Còpia a la dreta"
 
-#: cmd:cm_CopyToClipboard:0
-msgid "Copy to clipboard"
-msgstr "Copia al porta-retalls"
-
-#: cmd:cm_CopySamePanel:0
-msgid "Copy to same panel"
-msgstr "Copia al mateix panell"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:52
 #: cmd:cm_CopyNoConfirm:0
 msgid "Copy without confirmation"
@@ -2192,10 +2186,6 @@ msgstr "Creeu un fitxer de registre:"
 msgid "Create and Edit New File"
 msgstr "Crear i editar un fitxer nou"
 
-#: cmd:cm_EditNew:0
-msgid "Create and edit new file"
-msgstr "Creeu i editeu un fitxer nou"
-
 #: src/atbcmder/ui/archive_dlg.py:260
 #: src/atbcmder/ui/archive_dlg.py:457
 msgid "Create archive file:"
@@ -2278,10 +2268,6 @@ msgstr "Retalla la selecció al porta-retalls"
 msgid "Cut Selection"
 msgstr "Tallar la selecció"
 
-#: cmd:cm_CutToClipboard:0
-msgid "Cut to clipboard"
-msgstr "Retalla al porta-retalls"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
 msgstr "CutToClipboard"
@@ -2334,6 +2320,9 @@ msgstr "Mode de depuració"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "Disminueix la mida de la lletra"
+
+msgid "Deep Scan"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -2479,10 +2468,6 @@ msgstr "Desseleccioneu l'extensió coincident"
 msgid "Deselect all"
 msgstr "Desseleccioneu-ho tot"
 
-#: cmd:cm_MarkUnmarkAll:0
-msgid "Deselect all items in current panel"
-msgstr "Desseleccioneu tots els elements del tauler actual"
-
 #: src/atbcmder/ui/main_window.py:5483
 msgid "Deselected"
 msgstr "Desseleccionat"
@@ -2544,6 +2529,9 @@ msgstr ""
 #: cmd:cm_OptionsDirectoryHotlist:0
 msgid "Directory hotlist configuration"
 msgstr "Configuració de la llista directa de directoris"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 #: cmd:cm_DirectoryHotlist:0
@@ -2769,12 +2757,18 @@ msgstr "ETA: --"
 msgid "ETA: N/A"
 msgstr "ETA: N/A"
 
+msgid "EXIF Metadata"
+msgstr ""
+
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1206
 msgid "Edit"
 msgstr "Edita"
+
+msgid "Edit (F4)"
+msgstr ""
 
 msgid "Edit - %s%s"
 msgstr ""
@@ -3353,6 +3347,12 @@ msgstr "Pestanyes preferides"
 msgid "Favorites configuration"
 msgstr "Configuració de preferits"
 
+msgid "Feed to &listbox"
+msgstr ""
+
+msgid "Feed to listbox"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1199
 #: src/atbcmder/ui/main_window.py:2090
 #: src/atbcmder/core/tree_model.py:165
@@ -3678,6 +3678,9 @@ msgstr "Ajusta"
 msgid "Fit height"
 msgstr "Alçada d'ajust"
 
+msgid "Fit to Window"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:124
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:126
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:420
@@ -3702,10 +3705,6 @@ msgstr "Botons plans"
 msgid "Flat view"
 msgstr "Vista plana"
 
-#: cmd:cm_FlatViewSel:0
-msgid "Flat view (selected directories)"
-msgstr "Vista plana (directoris seleccionats)"
-
 #: src/atbcmder/core/fs_model.py:1739
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
@@ -3713,6 +3712,9 @@ msgid ""
 msgstr ""
 "Vista plana truncada a %d fitxers: redueix l'abast o augmenta so"
 "ft_cap a la configuració"
+
+msgid "Flip Horizontal"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:214
 msgid "Focus Command Line"
@@ -4109,6 +4111,9 @@ msgstr ""
 msgid "Hex View"
 msgstr "Vista hexagonal"
 
+msgid "Hide Main Window"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
 msgstr "Amaga el panell de filtres quan no estigui enfocat"
@@ -4133,10 +4138,6 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
 msgstr "Taulers de fitxers horitzontals"
-
-#: cmd:cm_HorizontalFilePanels:0
-msgid "Horizontal file panels"
-msgstr "Panells d'arxius horitzontals"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:451
 #: src/atbcmder/ui/connection_manager_dialog.py:487
@@ -4297,6 +4298,9 @@ msgstr "Instal·lar"
 msgid "Install Application/Plugin"
 msgstr "Instal·leu l'aplicació/connector"
 
+msgid "Install Complete"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:246
 #: src/atbcmder/ui/options/page_hotkeys.py:247
 msgid "Install DSX Plugin"
@@ -4342,6 +4346,9 @@ msgstr "URI no vàlid"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Camí VFS no vàlid: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1336
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -5116,14 +5123,6 @@ msgstr "Nom:"
 msgid "Natural (numeric) sorting"
 msgstr "Ordenació natural (numèrica)."
 
-#: cmd:cm_ViewHistoryPrev:0
-msgid "Navigate history back"
-msgstr "Navega a l'historial enrere"
-
-#: cmd:cm_ViewHistoryNext:0
-msgid "Navigate history forward"
-msgstr "Navegueu per l'historial cap endavant"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:136
 #: cmd:cm_GoToUp:0
 msgid "Navigate up"
@@ -5531,14 +5530,6 @@ msgstr "Obre amb ..."
 msgid "Open drive"
 msgstr "Unitat oberta"
 
-#: cmd:cm_LeftOpenDrives:0
-msgid "Open drive list on left panel"
-msgstr "Obriu la llista de unitats al tauler esquerre"
-
-#: cmd:cm_RightOpenDrives:0
-msgid "Open drive list on right panel"
-msgstr "Obriu la llista de unitats al tauler dret"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 #: cmd:cm_Open:0
 msgid "Open file/folder"
@@ -5722,6 +5713,9 @@ msgstr "Arbre d'opcions"
 msgid "OptionsView"
 msgstr "Visualització d'opcions"
 
+msgid "Original Size"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:77
 msgid "Other options"
 msgstr "Altres opcions"
@@ -5855,16 +5849,8 @@ msgstr "Enganxa"
 msgid "Paste From Clipboard"
 msgstr "Enganxa des del porta-retalls"
 
-#: cmd:cm_PasteAsMove:0
-msgid "Paste as move"
-msgstr "Enganxa com a moviment"
-
 #: src/atbcmder/ui/options/page_hotkeys.py:177
 msgid "Paste from Clipboard"
-msgstr "Enganxa des del porta-retalls"
-
-#: cmd:cm_PasteFromClipboard:0
-msgid "Paste from clipboard"
 msgstr "Enganxa des del porta-retalls"
 
 #: src/atbcmder/core/fs_model.py:75
@@ -5940,6 +5926,9 @@ msgid "Play Wave File"
 msgstr "Reprodueix Wave File"
 
 msgid "Play in background"
+msgstr ""
+
+msgid "Play/Pause Slideshow"
 msgstr ""
 
 msgid "Playback Speed ([ / ])"
@@ -6105,6 +6094,9 @@ msgstr "Propietats - %s"
 #: cmd:cm_SetFileProperties:0
 msgid "Properties / attributes"
 msgstr "Propietats/atributs"
+
+msgid "Property"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:122
 #: src/atbcmder/ui/network_connection_dialog.py:83
@@ -6312,6 +6304,9 @@ msgstr "RefreshNoClear"
 msgid "Regex"
 msgstr ""
 
+msgid "Regular Expression"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "Relative"
 msgstr "Relatiu"
@@ -6412,10 +6407,6 @@ msgstr "S'ha copiat el canvi de nom"
 #: cmd:cm_Rename:0
 msgid "Rename selected file"
 msgstr "Canvia el nom del fitxer seleccionat"
-
-#: cmd:cm_RenameOnly:0
-msgid "Rename selected file (inline)"
-msgstr "Canvia el nom del fitxer seleccionat (en línia)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 #: cmd:cm_RenameNoDialog:0
@@ -6592,6 +6583,12 @@ msgid "Rotate 90° (R)"
 msgstr ""
 
 msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
 msgstr ""
 
 msgid "Rotate: %d°"
@@ -6830,6 +6827,9 @@ msgstr "Configuració de cerca"
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
+msgid "Search Results"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
 msgstr "Us de Majúscules"
@@ -6838,10 +6838,6 @@ msgid "Search configuration is available via the search dialog options."
 msgstr ""
 "La configuració de cerca està disponible a les opcions del diàle"
 "g de cerca."
-
-#: cmd:cm_Search:0
-msgid "Search files"
-msgstr "Cerca fitxers"
 
 #: src/atbcmder/ui/search_dlg.py:296
 msgid "Search finished. %d %s found."
@@ -6921,6 +6917,9 @@ msgstr "Cerca al següent"
 #: cmd:cm_SearchInPrev:0
 msgid "SearchInPrev"
 msgstr "Cerca a l'anterior"
+
+msgid "Searching Spotlight..."
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:5280
 msgid "Searching with Spotlight..."
@@ -7055,10 +7054,6 @@ msgstr ""
 msgid "Select all"
 msgstr "Selecciona tot"
 
-#: cmd:cm_MarkMarkAll:0
-msgid "Select all items in current panel"
-msgstr "Seleccioneu tots els elements del tauler actual"
-
 #: src/atbcmder/ui/options/page_hotkeys.py:257
 msgid "Select by Attributes"
 msgstr "Seleccioneu per atributs"
@@ -7108,10 +7103,6 @@ msgstr "Seleccioneu el programa"
 
 msgid "Select tab set:"
 msgstr "Seleccioneu el grup de pestanyes:"
-
-#: cmd:cm_SelectAll:0
-msgid "SelectAll"
-msgstr "Seleccioneu-ho tot"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 #: cmd:cm_SelectSave:0
@@ -7652,10 +7643,6 @@ msgstr "Mostra el cursor"
 msgid "Show changelog"
 msgstr "Mostra el registre de canvis"
 
-#: cmd:cm_ShowCmdLineHistory:0
-msgid "Show command line history"
-msgstr "Mostra l'historial de la línia d'ordres"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 #: cmd:cm_DirHistory:0
 msgid "Show directory history"
@@ -7713,13 +7700,17 @@ msgstr "Mostra la informació del sistema"
 msgid "Show tab options"
 msgstr "Mostra les opcions de la pestanya"
 
-#: cmd:cm_ShowTabsList:0
-msgid "Show tabs list"
-msgstr "Mostra la llista de pestanyes"
-
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
 msgstr "Mostra transparència"
+
+msgid "Show vertical toolbar (restart required)"
+msgstr ""
+
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1553
 msgid "Show/Hide &Toolbar"
@@ -8145,11 +8136,6 @@ msgstr "Comença a:"
 msgid "Start Rename"
 msgstr "Comença a canviar el nom"
 
-#: src/atbcmder/ui/search_dlg.py:217
-#: src/atbcmder/ui/search_dlg.py:335
-msgid "Start Search"
-msgstr "Inicieu la cerca"
-
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
 msgstr "Inici/apagat"
@@ -8180,6 +8166,9 @@ msgstr "Atureu-vos"
 #: src/atbcmder/ui/options/page_hotkeys.py:458
 msgid "Stop Copy Operation"
 msgstr "Atura l'operació de còpia"
+
+msgid "Stop Search"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 #: cmd:cm_StopCopy:0
@@ -8932,10 +8921,6 @@ msgstr "Desmarca el grup"
 msgid "Unmark group by pattern"
 msgstr "Desmarca el grup per patró"
 
-#: cmd:cm_UnmarkAll:0
-msgid "UnmarkAll"
-msgstr "Desmarca-ho tot"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 #: cmd:cm_UnmarkEverything:0
 msgid "UnmarkEverything"
@@ -8960,6 +8945,16 @@ msgstr ""
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "L'URL d'actualització no està configurat."
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr ""
 
 #: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
@@ -9067,6 +9062,9 @@ msgstr "Vídeo"
 #: src/atbcmder/ui/main_window.py:1201
 msgid "View"
 msgstr "Visualització"
+
+msgid "View (F3)"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
@@ -9409,10 +9407,19 @@ msgstr "[Semàntica] %s $"
 msgid "bzip2 path:"
 msgstr "camí bzip2:"
 
+msgid "days"
+msgstr ""
+
 #: src/atbcmder/ui/search_dlg.py:150
 #: src/atbcmder/ui/search_dlg.py:323
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "p. ex. *.txt; *.py (separat amb punt i coma)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -9521,6 +9528,9 @@ msgstr ""
 msgid "● Modified"
 msgstr ""
 
+msgid "⚡️ Spotlight searching..."
+msgstr ""
+
 #: src/atbcmder/ui/connection_manager_dialog.py:277
 msgid "➕ New"
 msgstr "➕ Nou"
@@ -9552,20 +9562,4 @@ msgstr "🔗 Connecta't"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Esborrar"
-
-msgid ""
-msgstr ""
-
-msgid ""
-"Update downloaded successfully. Do you want to install it now?\n"
-"(Please restart ATBCmder manually after installation)"
-msgstr ""
-
-msgid "Install Complete"
-msgstr ""
-
-msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
-msgstr ""
 

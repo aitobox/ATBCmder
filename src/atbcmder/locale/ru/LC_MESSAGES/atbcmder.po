@@ -52,6 +52,9 @@ msgstr "%d из %d файлов завершено."
 msgid "%d results via %s"
 msgstr "%d результатов через %s"
 
+msgid "%d search result(s)"
+msgstr ""
+
 msgid "%s $"
 msgstr "%s $"
 
@@ -93,6 +96,9 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Копировать все вкладки на противоположную панель (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 msgid "&Edit"
 msgstr ""
 
@@ -110,6 +116,9 @@ msgstr ""
 
 msgid "&Flat view"
 msgstr "Показать все фа&йлы без подкаталогов"
+
+msgid "&Go to File"
+msgstr ""
 
 msgid "&Go to Line..."
 msgstr ""
@@ -190,6 +199,12 @@ msgstr "&Поиск..."
 msgid "&Show"
 msgstr "&Показать"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 msgid "&Tabs"
 msgstr "Вк&ладки"
 
@@ -229,6 +244,9 @@ msgstr "... и еще %d ошибок"
 
 msgid "... and %d more errors."
 msgstr "... и еще %d ошибок."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 msgid "1.44 MB (Floppy)"
 msgstr "1,44 МБ (дискета)"
@@ -728,16 +746,8 @@ msgstr "Рассчитать пространство"
 msgid "Calculate checksum"
 msgstr "Вычислить контрольную сумму"
 
-#: cmd:cm_CalculateSpace:0
-msgid "Calculate selected directory space"
-msgstr "Рассчитать выбранное пространство каталога"
-
 msgid "Calculate space"
 msgstr "Рассчитать пространство"
-
-#: cmd:cm_CountDirContent:0
-msgid "Calculate space occupied by directories"
-msgstr "Рассчитать место, занимаемое каталогами"
 
 msgid "Calculate statistics"
 msgstr "Рассчитать статистику"
@@ -1099,10 +1109,6 @@ msgstr "Сравнить каталоги"
 msgid "Compare files"
 msgstr "Сравнить файлы"
 
-#: cmd:cm_CompareFiles:0
-msgid "Compare files by content"
-msgstr "Сравнить файлы по содержимому"
-
 msgid "Compare subdirectories"
 msgstr "Сравнить подкаталоги"
 
@@ -1264,10 +1270,6 @@ msgid "Configure an AI provider before using Semantic Filter."
 msgstr ""
 "Настройте поставщика AI перед использованием семантического филь"
 "тра."
-
-#: cmd:cm_ConfigDirHotList:0
-msgid "Configure directory hotlist"
-msgstr "Настроить горячий список каталогов"
 
 msgid "Configure..."
 msgstr "Настроить..."
@@ -1507,14 +1509,6 @@ msgstr "Копировать слева"
 msgid "Copy to Right"
 msgstr "Копировать вправо"
 
-#: cmd:cm_CopyToClipboard:0
-msgid "Copy to clipboard"
-msgstr "Скопировать в буфер обмена"
-
-#: cmd:cm_CopySamePanel:0
-msgid "Copy to same panel"
-msgstr "Копировать на ту же панель"
-
 msgid "Copy without confirmation"
 msgstr "Копировать без подтверждения"
 
@@ -1616,10 +1610,6 @@ msgstr "Создайте файл журнала:"
 msgid "Create and Edit New File"
 msgstr "Создать и редактировать новый файл"
 
-#: cmd:cm_EditNew:0
-msgid "Create and edit new file"
-msgstr "Создать и редактировать новый файл"
-
 msgid "Create archive file:"
 msgstr "Создать архивный файл:"
 
@@ -1680,10 +1670,6 @@ msgstr "Вырезать выделенное в буфер обмена"
 msgid "Cut Selection"
 msgstr "Вырезать выделение"
 
-#: cmd:cm_CutToClipboard:0
-msgid "Cut to clipboard"
-msgstr "Вырезать в буфер обмена"
-
 msgid "CutToClipboard"
 msgstr "Вырезать в буфер обмена"
 
@@ -1722,6 +1708,9 @@ msgstr "Режим отладки"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "Уменьшить размер шрифта"
+
+msgid "Deep Scan"
+msgstr ""
 
 msgid "Default"
 msgstr "По умолчанию"
@@ -1825,10 +1814,6 @@ msgstr "Отменить выбор соответствующего расши�
 msgid "Deselect all"
 msgstr "Отменить выбор всех"
 
-#: cmd:cm_MarkUnmarkAll:0
-msgid "Deselect all items in current panel"
-msgstr "Отменить выбор всех элементов на текущей панели"
-
 msgid "Deselected"
 msgstr "Отменено выделение"
 
@@ -1870,6 +1855,9 @@ msgstr ""
 
 msgid "Directory hotlist configuration"
 msgstr "Настройка быстрого перехода"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 msgid "DirectoryHotlist"
 msgstr "КаталогГорячий список"
@@ -2034,11 +2022,17 @@ msgstr "Расчетное время прибытия: --"
 msgid "ETA: N/A"
 msgstr "Расчетное время прибытия: н/д"
 
+msgid "EXIF Metadata"
+msgstr ""
+
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr ""
 
 msgid "Edit"
 msgstr "Редактировать"
+
+msgid "Edit (F4)"
+msgstr ""
 
 msgid "Edit - %s%s"
 msgstr ""
@@ -2444,6 +2438,12 @@ msgstr "Избранные вкладки"
 msgid "Favorites configuration"
 msgstr "Настройка избранного"
 
+msgid "Feed to &listbox"
+msgstr ""
+
+msgid "Feed to listbox"
+msgstr ""
+
 msgid "File"
 msgstr "Файл"
 
@@ -2671,6 +2671,9 @@ msgstr "Вписать"
 msgid "Fit height"
 msgstr "Высота установки"
 
+msgid "Fit to Window"
+msgstr ""
+
 msgid "Fit width"
 msgstr "Подходит по ширине"
 
@@ -2686,16 +2689,15 @@ msgstr "Плоские кнопки"
 msgid "Flat view"
 msgstr "Плоский вид"
 
-#: cmd:cm_FlatViewSel:0
-msgid "Flat view (selected directories)"
-msgstr "Плоский вид (выбранные каталоги)"
-
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
 "Плоское представление усечено в файлах %d — сузьте область дейст"
 "вия или увеличьте soft_cap в настройках."
+
+msgid "Flip Horizontal"
+msgstr ""
 
 msgid "Focus Command Line"
 msgstr "Командная строка фокусировки"
@@ -2964,6 +2966,9 @@ msgstr ""
 msgid "Hex View"
 msgstr "Шестнадцатеричный вид"
 
+msgid "Hide Main Window"
+msgstr ""
+
 msgid "Hide filter panel when not focused"
 msgstr "Скрыть панель фильтров, когда она не в фокусе"
 
@@ -2980,10 +2985,6 @@ msgid "Home (~)"
 msgstr ""
 
 msgid "Horizontal File Panels"
-msgstr "Горизонтальные файловые панели"
-
-#: cmd:cm_HorizontalFilePanels:0
-msgid "Horizontal file panels"
 msgstr "Горизонтальные файловые панели"
 
 msgid "Host is required."
@@ -3099,6 +3100,9 @@ msgstr "Установить"
 msgid "Install Application/Plugin"
 msgstr "Установить приложение/плагин"
 
+msgid "Install Complete"
+msgstr "Установка завершена"
+
 msgid "Install DSX Plugin"
 msgstr "Установите плагин DSX"
 
@@ -3133,6 +3137,9 @@ msgstr "Неверный URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Неверный путь к VFS: %s."
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 msgid "Invert Selection"
 msgstr "Инвертировать выделение"
@@ -3687,14 +3694,6 @@ msgstr "Имя:"
 msgid "Natural (numeric) sorting"
 msgstr "Естественная (числовая) сортировка"
 
-#: cmd:cm_ViewHistoryPrev:0
-msgid "Navigate history back"
-msgstr "Перейти к истории назад"
-
-#: cmd:cm_ViewHistoryNext:0
-msgid "Navigate history forward"
-msgstr "Перейти к истории вперед"
-
 msgid "Navigate up"
 msgstr "Перейти на уровень вверх"
 
@@ -3999,14 +3998,6 @@ msgstr "Открыть с помощью"
 msgid "Open drive"
 msgstr "Открытый диск"
 
-#: cmd:cm_LeftOpenDrives:0
-msgid "Open drive list on left panel"
-msgstr "Открыть список дисков на левой панели"
-
-#: cmd:cm_RightOpenDrives:0
-msgid "Open drive list on right panel"
-msgstr "Открыть список дисков на правой панели"
-
 msgid "Open file/folder"
 msgstr "Открыть файл/папку"
 
@@ -4126,6 +4117,9 @@ msgstr "ПараметрыДерево"
 msgid "OptionsView"
 msgstr "ПараметрыПросмотр"
 
+msgid "Original Size"
+msgstr ""
+
 msgid "Other options"
 msgstr "Другие настройки"
 
@@ -4207,15 +4201,7 @@ msgstr "Вставить"
 msgid "Paste From Clipboard"
 msgstr "Вставить из буфера обмена"
 
-#: cmd:cm_PasteAsMove:0
-msgid "Paste as move"
-msgstr "Вставить как перемещение"
-
 msgid "Paste from Clipboard"
-msgstr "Вставить из буфера обмена"
-
-#: cmd:cm_PasteFromClipboard:0
-msgid "Paste from clipboard"
 msgstr "Вставить из буфера обмена"
 
 msgid "Path"
@@ -4264,6 +4250,9 @@ msgid "Play Wave File"
 msgstr "Воспроизвести волновой файл"
 
 msgid "Play in background"
+msgstr ""
+
+msgid "Play/Pause Slideshow"
 msgstr ""
 
 msgid "Playback Speed ([ / ])"
@@ -4380,6 +4369,9 @@ msgstr "Свойства - %s"
 
 msgid "Properties / attributes"
 msgstr "Свойства / атрибуты"
+
+msgid "Property"
+msgstr ""
 
 msgid "Protocol:"
 msgstr "Протокол:"
@@ -4510,6 +4502,9 @@ msgstr "ОбновитьНетОчистить"
 msgid "Regex"
 msgstr ""
 
+msgid "Regular Expression"
+msgstr ""
+
 msgid "Relative"
 msgstr "Родственник"
 
@@ -4576,10 +4571,6 @@ msgstr "Переименовать скопировано"
 
 msgid "Rename selected file"
 msgstr "Переименовать выбранный файл"
-
-#: cmd:cm_RenameOnly:0
-msgid "Rename selected file (inline)"
-msgstr "Переименовать выбранный файл (встроенный)"
 
 msgid "RenameNoDialog"
 msgstr "ПереименоватьNoDialog"
@@ -4715,6 +4706,12 @@ msgid "Rotate 90° (R)"
 msgstr ""
 
 msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
 msgstr ""
 
 msgid "Rotate: %d°"
@@ -4891,15 +4888,14 @@ msgstr "Настройка поиска"
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
+msgid "Search Results"
+msgstr ""
+
 msgid "Search case"
 msgstr "Регистр поиска"
 
 msgid "Search configuration is available via the search dialog options."
 msgstr "Настройка поиска доступна через параметры диалога поиска."
-
-#: cmd:cm_Search:0
-msgid "Search files"
-msgstr "Поиск файлов"
 
 msgid "Search finished. %d %s found."
 msgstr "Поиск завершен. %d %s найдено."
@@ -4951,6 +4947,9 @@ msgstr "ПоискВСледующем"
 
 msgid "SearchInPrev"
 msgstr "ПоискInPrev"
+
+msgid "Searching Spotlight..."
+msgstr ""
 
 msgid "Searching with Spotlight..."
 msgstr "Поиск с помощью Spotlight..."
@@ -5056,10 +5055,6 @@ msgstr ""
 msgid "Select all"
 msgstr "Выделить &всё"
 
-#: cmd:cm_MarkMarkAll:0
-msgid "Select all items in current panel"
-msgstr "Выбрать все элементы на текущей панели"
-
 msgid "Select by Attributes"
 msgstr "Выбрать по атрибутам"
 
@@ -5095,10 +5090,6 @@ msgstr "Выберите программу"
 
 msgid "Select tab set:"
 msgstr "Выберите набор вкладок:"
-
-#: cmd:cm_SelectAll:0
-msgid "SelectAll"
-msgstr "Выбрать все"
 
 msgid "SelectSave"
 msgstr "ВыберитеСохранить"
@@ -5489,10 +5480,6 @@ msgstr "Показать каретку"
 msgid "Show changelog"
 msgstr "Показать список изменений"
 
-#: cmd:cm_ShowCmdLineHistory:0
-msgid "Show command line history"
-msgstr "Показать историю командной строки"
-
 msgid "Show directory history"
 msgstr "Показать историю каталогов"
 
@@ -5529,12 +5516,18 @@ msgstr "Показать системную информацию"
 msgid "Show tab options"
 msgstr "Показать параметры вкладок"
 
-#: cmd:cm_ShowTabsList:0
-msgid "Show tabs list"
-msgstr "Показать список вкладок"
-
 msgid "Show transparency"
 msgstr "Показать прозрачность"
+
+msgid "Show vertical toolbar (restart required)"
+msgstr "Показать вертикальную панель инструментов (требуется перезагрузка)"
+
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
+"Показывать вертикальную панель инструментов между панелями файло"
+"в. Требуется перезапуск ATBCmder."
 
 msgid "Show/Hide &Toolbar"
 msgstr "Показать/скрыть &панель инструментов"
@@ -5800,9 +5793,6 @@ msgstr "Начать с:"
 msgid "Start Rename"
 msgstr "Начать переименование"
 
-msgid "Start Search"
-msgstr "Начать поиск"
-
 msgid "Start/shutdown"
 msgstr "Запуск / завершение"
 
@@ -5817,6 +5807,9 @@ msgstr "Стоп"
 
 msgid "Stop Copy Operation"
 msgstr "Остановить операцию копирования"
+
+msgid "Stop Search"
+msgstr ""
 
 msgid "StopCopy"
 msgstr "Остановить копирование"
@@ -6357,10 +6350,6 @@ msgstr "Снять пометку с группы"
 msgid "Unmark group by pattern"
 msgstr "Снять пометку с группы по шаблону"
 
-#: cmd:cm_UnmarkAll:0
-msgid "UnmarkAll"
-msgstr "Снять все отметки"
-
 msgid "UnmarkEverything"
 msgstr "Снять пометку со всего"
 
@@ -6382,6 +6371,20 @@ msgstr ""
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "URL-адрес обновления не настроен."
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+"Обновление успешно загружено. Установить сейчас?\n(После установ"
+"ки необходимо вручную перезапустить ATBCmder)"
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr ""
+"Обновление успешно установлено. Пожалуйста, перезапустите ATBCmd"
+"er вручную."
 
 msgid "Updated files position:"
 msgstr "Обновлена позиция файлов:"
@@ -6456,6 +6459,9 @@ msgstr "Видео"
 
 msgid "View"
 msgstr "Просмотреть"
+
+msgid "View (F3)"
+msgstr ""
 
 msgid "View - %s"
 msgstr "Просмотр - %s"
@@ -6701,8 +6707,17 @@ msgstr "[Семантика] %s $"
 msgid "bzip2 path:"
 msgstr "Путь к bzip2:"
 
+msgid "days"
+msgstr ""
+
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "например *.текст; *.py (через точку с запятой)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -6798,6 +6813,9 @@ msgstr ""
 msgid "● Modified"
 msgstr ""
 
+msgid "⚡️ Spotlight searching..."
+msgstr ""
+
 msgid "➕ New"
 msgstr "➕ Новинка"
 
@@ -6821,24 +6839,4 @@ msgstr "🔗 Подключайтесь"
 
 msgid "🗑 Delete"
 msgstr "🗑 Удалить"
-
-msgid ""
-msgstr ""
-
-msgid ""
-"Update downloaded successfully. Do you want to install it now?\n"
-"(Please restart ATBCmder manually after installation)"
-msgstr ""
-"Обновление успешно загружено. Установить сейчас?\n(После установ"
-"ки необходимо вручную перезапустить ATBCmder)"
-
-msgid "Install Complete"
-msgstr "Установка завершена"
-
-msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
-msgstr ""
-"Обновление успешно установлено. Пожалуйста, перезапустите ATBCmd"
-"er вручную."
 

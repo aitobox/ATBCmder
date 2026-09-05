@@ -352,10 +352,13 @@ class MainWindow(QMainWindow):
         self.right_panel = FilePanel(right_path, self, side="right")
 
         show_tb = self._cfg.get("middle_toolbar", "show_toolbar", default=None)
-        if show_tb is not None:
+        classic = self._cfg.get("middle_toolbar", "use_classic_splitter", default=None)
+        if classic is not None and show_tb is None:
+            self.use_classic_splitter = bool(classic)
+        elif show_tb is not None:
             self.use_classic_splitter = not bool(show_tb)
         else:
-            self.use_classic_splitter = self._cfg.get("middle_toolbar", "use_classic_splitter", default=True)
+            self.use_classic_splitter = True
         self._horizontal_mode = self._cfg.get("view", "horizontal_panels", default=False)
         
         if self.use_classic_splitter:

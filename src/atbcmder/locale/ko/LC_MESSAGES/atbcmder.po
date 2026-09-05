@@ -52,6 +52,9 @@ msgstr "%d개 파일 중 %d개가 완료되었습니다."
 msgid "%d results via %s"
 msgstr "%s을(를) 통해 %d개의 결과"
 
+msgid "%d search result(s)"
+msgstr ""
+
 msgid "%s $"
 msgstr "%s$"
 
@@ -93,6 +96,9 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "모든 탭을 반대쪽 패널로 복사 (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 msgid "&Edit"
 msgstr ""
 
@@ -110,6 +116,9 @@ msgstr ""
 
 msgid "&Flat view"
 msgstr "평면 보기(&F)"
+
+msgid "&Go to File"
+msgstr ""
 
 msgid "&Go to Line..."
 msgstr ""
@@ -190,6 +199,12 @@ msgstr "검색(&S)..."
 msgid "&Show"
 msgstr "표시(&S)"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 msgid "&Tabs"
 msgstr "탭(&T)"
 
@@ -229,6 +244,9 @@ msgstr "... 그리고 %d개의 추가 오류"
 
 msgid "... and %d more errors."
 msgstr "... 그리고 %d개 이상의 오류가 발생했습니다."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 msgid "1.44 MB (Floppy)"
 msgstr "1.44MB(플로피)"
@@ -719,16 +737,8 @@ msgstr "공간 계산"
 msgid "Calculate checksum"
 msgstr "체크섬 계산"
 
-#: cmd:cm_CalculateSpace:0
-msgid "Calculate selected directory space"
-msgstr "선택한 디렉토리 공간 계산"
-
 msgid "Calculate space"
 msgstr "공간 계산"
-
-#: cmd:cm_CountDirContent:0
-msgid "Calculate space occupied by directories"
-msgstr "디렉토리가 차지하는 공간 계산"
 
 msgid "Calculate statistics"
 msgstr "통계 계산"
@@ -1088,10 +1098,6 @@ msgstr "디렉토리 비교"
 msgid "Compare files"
 msgstr "파일 비교"
 
-#: cmd:cm_CompareFiles:0
-msgid "Compare files by content"
-msgstr "콘텐츠별로 파일 비교"
-
 msgid "Compare subdirectories"
 msgstr "하위 디렉터리 비교"
 
@@ -1251,10 +1257,6 @@ msgstr "뷰어 구성"
 
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "의미 체계 필터를 사용하기 전에 AI 공급자를 구성하세요."
-
-#: cmd:cm_ConfigDirHotList:0
-msgid "Configure directory hotlist"
-msgstr "디렉터리 핫리스트 구성"
 
 msgid "Configure..."
 msgstr "구성..."
@@ -1494,14 +1496,6 @@ msgstr "왼쪽으로 복사"
 msgid "Copy to Right"
 msgstr "오른쪽으로 복사"
 
-#: cmd:cm_CopyToClipboard:0
-msgid "Copy to clipboard"
-msgstr "클립보드에 복사"
-
-#: cmd:cm_CopySamePanel:0
-msgid "Copy to same panel"
-msgstr "동일한 패널에 복사"
-
 msgid "Copy without confirmation"
 msgstr "확인 없이 복사"
 
@@ -1603,10 +1597,6 @@ msgstr "로그 파일을 생성합니다:"
 msgid "Create and Edit New File"
 msgstr "새 파일 생성 및 편집"
 
-#: cmd:cm_EditNew:0
-msgid "Create and edit new file"
-msgstr "새 파일 생성 및 편집"
-
 msgid "Create archive file:"
 msgstr "아카이브 파일 생성:"
 
@@ -1667,10 +1657,6 @@ msgstr "선택한 항목을 클립보드로 잘라내기"
 msgid "Cut Selection"
 msgstr "컷 선택"
 
-#: cmd:cm_CutToClipboard:0
-msgid "Cut to clipboard"
-msgstr "클립보드로 잘라내기"
-
 msgid "CutToClipboard"
 msgstr "클립보드로 잘라내기"
 
@@ -1709,6 +1695,9 @@ msgstr "디버그 모드"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "글꼴 크기 줄이기"
+
+msgid "Deep Scan"
+msgstr ""
 
 msgid "Default"
 msgstr "기본값"
@@ -1812,10 +1801,6 @@ msgstr "일치하는 확장 프로그램 선택 취소"
 msgid "Deselect all"
 msgstr "모두 선택 취소"
 
-#: cmd:cm_MarkUnmarkAll:0
-msgid "Deselect all items in current panel"
-msgstr "현재 패널의 모든 항목 선택 취소"
-
 msgid "Deselected"
 msgstr "선택 해제됨"
 
@@ -1857,6 +1842,9 @@ msgstr ""
 
 msgid "Directory hotlist configuration"
 msgstr "디렉토리 핫리스트 구성"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 msgid "DirectoryHotlist"
 msgstr "디렉토리핫리스트"
@@ -2021,11 +2009,17 @@ msgstr "도착 예정 시간: --"
 msgid "ETA: N/A"
 msgstr "예상 시간: 해당 없음"
 
+msgid "EXIF Metadata"
+msgstr ""
+
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr ""
 
 msgid "Edit"
 msgstr "편집"
+
+msgid "Edit (F4)"
+msgstr ""
 
 msgid "Edit - %s%s"
 msgstr ""
@@ -2429,6 +2423,12 @@ msgstr "즐겨찾기 탭"
 msgid "Favorites configuration"
 msgstr "즐겨찾기 구성"
 
+msgid "Feed to &listbox"
+msgstr ""
+
+msgid "Feed to listbox"
+msgstr ""
+
 msgid "File"
 msgstr "파일"
 
@@ -2656,6 +2656,9 @@ msgstr "맞춤"
 msgid "Fit height"
 msgstr "맞는 높이"
 
+msgid "Fit to Window"
+msgstr ""
+
 msgid "Fit width"
 msgstr "너비에 맞게"
 
@@ -2671,14 +2674,13 @@ msgstr "플랫 버튼"
 msgid "Flat view"
 msgstr "평면도"
 
-#: cmd:cm_FlatViewSel:0
-msgid "Flat view (selected directories)"
-msgstr "평면 보기(선택한 디렉터리)"
-
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr "평면 보기가 %d개의 파일에서 잘렸습니다. 범위를 좁히거나 설정에서 Soft_cap을 높이세요."
+
+msgid "Flip Horizontal"
+msgstr ""
 
 msgid "Focus Command Line"
 msgstr "포커스 명령줄"
@@ -2945,6 +2947,9 @@ msgstr ""
 msgid "Hex View"
 msgstr "16진수 보기"
 
+msgid "Hide Main Window"
+msgstr ""
+
 msgid "Hide filter panel when not focused"
 msgstr "초점이 맞지 않을 때 필터 패널 숨기기"
 
@@ -2961,10 +2966,6 @@ msgid "Home (~)"
 msgstr ""
 
 msgid "Horizontal File Panels"
-msgstr "수평 파일 패널"
-
-#: cmd:cm_HorizontalFilePanels:0
-msgid "Horizontal file panels"
 msgstr "수평 파일 패널"
 
 msgid "Host is required."
@@ -3078,6 +3079,9 @@ msgstr "설치"
 msgid "Install Application/Plugin"
 msgstr "애플리케이션/플러그인 설치"
 
+msgid "Install Complete"
+msgstr "설치 완료"
+
 msgid "Install DSX Plugin"
 msgstr "DSX 플러그인 설치"
 
@@ -3112,6 +3116,9 @@ msgstr "잘못된 URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "잘못된 VFS 경로: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 msgid "Invert Selection"
 msgstr "선택 반전"
@@ -3664,14 +3671,6 @@ msgstr "이름:"
 msgid "Natural (numeric) sorting"
 msgstr "자연(숫자) 정렬"
 
-#: cmd:cm_ViewHistoryPrev:0
-msgid "Navigate history back"
-msgstr "기록을 뒤로 탐색"
-
-#: cmd:cm_ViewHistoryNext:0
-msgid "Navigate history forward"
-msgstr "역사를 앞으로 탐색"
-
 msgid "Navigate up"
 msgstr "위로 탐색"
 
@@ -3974,14 +3973,6 @@ msgstr "다음으로 열기"
 msgid "Open drive"
 msgstr "드라이브 열기"
 
-#: cmd:cm_LeftOpenDrives:0
-msgid "Open drive list on left panel"
-msgstr "왼쪽 패널에서 드라이브 목록 열기"
-
-#: cmd:cm_RightOpenDrives:0
-msgid "Open drive list on right panel"
-msgstr "오른쪽 패널에서 드라이브 목록 열기"
-
 msgid "Open file/folder"
 msgstr "파일/폴더 열기"
 
@@ -4100,6 +4091,9 @@ msgstr "옵션트리"
 msgid "OptionsView"
 msgstr "옵션보기"
 
+msgid "Original Size"
+msgstr ""
+
 msgid "Other options"
 msgstr "기타 옵션"
 
@@ -4181,15 +4175,7 @@ msgstr "붙여넣기"
 msgid "Paste From Clipboard"
 msgstr "클립보드에서 붙여넣기"
 
-#: cmd:cm_PasteAsMove:0
-msgid "Paste as move"
-msgstr "이동으로 붙여넣기"
-
 msgid "Paste from Clipboard"
-msgstr "클립보드에서 붙여넣기"
-
-#: cmd:cm_PasteFromClipboard:0
-msgid "Paste from clipboard"
 msgstr "클립보드에서 붙여넣기"
 
 msgid "Path"
@@ -4238,6 +4224,9 @@ msgid "Play Wave File"
 msgstr "웨이브 파일 재생"
 
 msgid "Play in background"
+msgstr ""
+
+msgid "Play/Pause Slideshow"
 msgstr ""
 
 msgid "Playback Speed ([ / ])"
@@ -4354,6 +4343,9 @@ msgstr "속성 - %s"
 
 msgid "Properties / attributes"
 msgstr "속성/속성"
+
+msgid "Property"
+msgstr ""
 
 msgid "Protocol:"
 msgstr "프로토콜:"
@@ -4484,6 +4476,9 @@ msgstr "새로 고침 없음지우기"
 msgid "Regex"
 msgstr ""
 
+msgid "Regular Expression"
+msgstr ""
+
 msgid "Relative"
 msgstr "친척"
 
@@ -4550,10 +4545,6 @@ msgstr "복사된 이름 바꾸기"
 
 msgid "Rename selected file"
 msgstr "선택한 파일 이름 바꾸기"
-
-#: cmd:cm_RenameOnly:0
-msgid "Rename selected file (inline)"
-msgstr "선택한 파일 이름 바꾸기(인라인)"
 
 msgid "RenameNoDialog"
 msgstr "이름 바꾸기NoDialog"
@@ -4689,6 +4680,12 @@ msgid "Rotate 90° (R)"
 msgstr ""
 
 msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
 msgstr ""
 
 msgid "Rotate: %d°"
@@ -4861,15 +4858,14 @@ msgstr "검색 설정"
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
+msgid "Search Results"
+msgstr ""
+
 msgid "Search case"
 msgstr "검색 조건"
 
 msgid "Search configuration is available via the search dialog options."
 msgstr "검색 설정은 검색 대화 상자의 옵션을 통해 사용할 수 있습니다."
-
-#: cmd:cm_Search:0
-msgid "Search files"
-msgstr "파일 검색"
 
 msgid "Search finished. %d %s found."
 msgstr "검색이 완료되었습니다. %d%s을(를) 찾았습니다."
@@ -4921,6 +4917,9 @@ msgstr "다음에서 검색"
 
 msgid "SearchInPrev"
 msgstr "이전 검색"
+
+msgid "Searching Spotlight..."
+msgstr ""
 
 msgid "Searching with Spotlight..."
 msgstr "Spotlight로 검색 중..."
@@ -5026,10 +5025,6 @@ msgstr ""
 msgid "Select all"
 msgstr "모두 선택"
 
-#: cmd:cm_MarkMarkAll:0
-msgid "Select all items in current panel"
-msgstr "현재 패널의 모든 항목 선택"
-
 msgid "Select by Attributes"
 msgstr "속성으로 선택"
 
@@ -5065,10 +5060,6 @@ msgstr "프로그램 선택"
 
 msgid "Select tab set:"
 msgstr "탭 세트 선택:"
-
-#: cmd:cm_SelectAll:0
-msgid "SelectAll"
-msgstr "모두 선택"
 
 msgid "SelectSave"
 msgstr "선택저장"
@@ -5459,10 +5450,6 @@ msgstr "캐럿 표시"
 msgid "Show changelog"
 msgstr "변경 내역 표시"
 
-#: cmd:cm_ShowCmdLineHistory:0
-msgid "Show command line history"
-msgstr "명령줄 기록 표시"
-
 msgid "Show directory history"
 msgstr "디렉토리 기록 표시"
 
@@ -5499,12 +5486,16 @@ msgstr "시스템 정보 표시"
 msgid "Show tab options"
 msgstr "탭 옵션 표시"
 
-#: cmd:cm_ShowTabsList:0
-msgid "Show tabs list"
-msgstr "탭 목록 표시"
-
 msgid "Show transparency"
 msgstr "투명도 표시"
+
+msgid "Show vertical toolbar (restart required)"
+msgstr "세로 도구 모음 표시(다시 시작해야 함)"
+
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr "파일 패널 사이에 세로 도구 모음을 표시합니다. 적용하려면 ATBCmder를 다시 시작해야 합니다."
 
 msgid "Show/Hide &Toolbar"
 msgstr "도구 모음 표시/숨기기(&T)"
@@ -5770,9 +5761,6 @@ msgstr "시작 시간:"
 msgid "Start Rename"
 msgstr "이름 바꾸기 시작"
 
-msgid "Start Search"
-msgstr "검색 시작"
-
 msgid "Start/shutdown"
 msgstr "시작/종료"
 
@@ -5787,6 +5775,9 @@ msgstr "중지"
 
 msgid "Stop Copy Operation"
 msgstr "복사 작업 중지"
+
+msgid "Stop Search"
+msgstr ""
 
 msgid "StopCopy"
 msgstr "복사 중지"
@@ -6322,10 +6313,6 @@ msgstr "그룹 표시 해제"
 msgid "Unmark group by pattern"
 msgstr "패턴별 그룹 표시 해제"
 
-#: cmd:cm_UnmarkAll:0
-msgid "UnmarkAll"
-msgstr "모두 표시 해제"
-
 msgid "UnmarkEverything"
 msgstr "모든 항목 표시 해제"
 
@@ -6347,6 +6334,16 @@ msgstr ""
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "업데이트 URL이 구성되지 않았습니다."
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr "업데이트 다운로드가 완료되었습니다. 지금 설치하시겠습니까?\n(설치 후 ATBCmder를 수동으로 다시 시작해야 합니다)"
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr "업데이트가 성공적으로 설치되었습니다. 변경 사항을 적용하려면 ATBCmder를 수동으로 다시 시작하세요。"
 
 msgid "Updated files position:"
 msgstr "업데이트된 파일 위치:"
@@ -6421,6 +6418,9 @@ msgstr "비디오"
 
 msgid "View"
 msgstr "보기"
+
+msgid "View (F3)"
+msgstr ""
 
 msgid "View - %s"
 msgstr "보기 - %s"
@@ -6661,8 +6661,17 @@ msgstr "[의미] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2 경로:"
 
+msgid "days"
+msgstr ""
+
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "예를 들어 *.txt; *.py(세미콜론으로 구분)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -6751,6 +6760,9 @@ msgstr ""
 msgid "● Modified"
 msgstr ""
 
+msgid "⚡️ Spotlight searching..."
+msgstr ""
+
 msgid "➕ New"
 msgstr "➕ 신규"
 
@@ -6774,20 +6786,4 @@ msgstr "🔗 연결"
 
 msgid "🗑 Delete"
 msgstr "🗑 삭제"
-
-msgid ""
-msgstr ""
-
-msgid ""
-"Update downloaded successfully. Do you want to install it now?\n"
-"(Please restart ATBCmder manually after installation)"
-msgstr "업데이트 다운로드가 완료되었습니다. 지금 설치하시겠습니까?\n(설치 후 ATBCmder를 수동으로 다시 시작해야 합니다)"
-
-msgid "Install Complete"
-msgstr "설치 완료"
-
-msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
-msgstr "업데이트가 성공적으로 설치되었습니다. 변경 사항을 적용하려면 ATBCmder를 수동으로 다시 시작하세요。"
 

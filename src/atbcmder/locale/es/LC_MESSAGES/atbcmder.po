@@ -52,6 +52,9 @@ msgstr "%d de %d archivos completados."
 msgid "%d results via %s"
 msgstr "%d resultados a través de %s"
 
+msgid "%d search result(s)"
+msgstr ""
+
 msgid "%s $"
 msgstr "%s$"
 
@@ -93,6 +96,9 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Copiar todas las pestañas al panel opuesto (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 msgid "&Edit"
 msgstr ""
 
@@ -110,6 +116,9 @@ msgstr ""
 
 msgid "&Flat view"
 msgstr "Ver archivos anidados"
+
+msgid "&Go to File"
+msgstr ""
 
 msgid "&Go to Line..."
 msgstr ""
@@ -190,6 +199,12 @@ msgstr "&Buscar..."
 msgid "&Show"
 msgstr "&Vista"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 msgid "&Tabs"
 msgstr "Pes&tañas"
 
@@ -229,6 +244,9 @@ msgstr "... y %d errores más"
 
 msgid "... and %d more errors."
 msgstr "... y %d errores más."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 msgid "1.44 MB (Floppy)"
 msgstr "1,44 MB (disquete)"
@@ -733,16 +751,8 @@ msgstr "Calcular espacio"
 msgid "Calculate checksum"
 msgstr "Calcular suma de comprobación"
 
-#: cmd:cm_CalculateSpace:0
-msgid "Calculate selected directory space"
-msgstr "Calcular el espacio del directorio seleccionado"
-
 msgid "Calculate space"
 msgstr "calcular el espacio"
-
-#: cmd:cm_CountDirContent:0
-msgid "Calculate space occupied by directories"
-msgstr "Calcular el espacio ocupado por directorios"
 
 msgid "Calculate statistics"
 msgstr "Calcular estadísticas"
@@ -1106,10 +1116,6 @@ msgstr "Comparar directorios"
 msgid "Compare files"
 msgstr "Comparar archivos"
 
-#: cmd:cm_CompareFiles:0
-msgid "Compare files by content"
-msgstr "Comparar archivos por contenido"
-
 msgid "Compare subdirectories"
 msgstr "Comparar subdirectorios"
 
@@ -1269,10 +1275,6 @@ msgstr "Configurar el visor"
 
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "Configure un proveedor de IA antes de usar el filtro semántico."
-
-#: cmd:cm_ConfigDirHotList:0
-msgid "Configure directory hotlist"
-msgstr "Configurar la lista activa de directorios"
 
 msgid "Configure..."
 msgstr "Configurar..."
@@ -1512,14 +1514,6 @@ msgstr "Copiar a la izquierda"
 msgid "Copy to Right"
 msgstr "Copiar a la derecha"
 
-#: cmd:cm_CopyToClipboard:0
-msgid "Copy to clipboard"
-msgstr "Copiar al portapapeles"
-
-#: cmd:cm_CopySamePanel:0
-msgid "Copy to same panel"
-msgstr "Copiar al mismo panel"
-
 msgid "Copy without confirmation"
 msgstr "Copiar sin confirmación"
 
@@ -1621,10 +1615,6 @@ msgstr "Cree un archivo de registro:"
 msgid "Create and Edit New File"
 msgstr "Crear y editar un nuevo archivo"
 
-#: cmd:cm_EditNew:0
-msgid "Create and edit new file"
-msgstr "Crear y editar nuevo archivo"
-
 msgid "Create archive file:"
 msgstr "Crear archivo de almacenamiento:"
 
@@ -1685,10 +1675,6 @@ msgstr "Cortar seleccionado al portapapeles"
 msgid "Cut Selection"
 msgstr "Selección de corte"
 
-#: cmd:cm_CutToClipboard:0
-msgid "Cut to clipboard"
-msgstr "Cortar al portapapeles"
-
 msgid "CutToClipboard"
 msgstr "Cortar al portapapeles"
 
@@ -1727,6 +1713,9 @@ msgstr "Modo de depuración"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "Disminuir el tamaño de fuente"
+
+msgid "Deep Scan"
+msgstr ""
 
 msgid "Default"
 msgstr "Predeterminado"
@@ -1830,10 +1819,6 @@ msgstr "Deseleccionar extensión coincidente"
 msgid "Deselect all"
 msgstr "Deseleccionar todo"
 
-#: cmd:cm_MarkUnmarkAll:0
-msgid "Deselect all items in current panel"
-msgstr "Deseleccionar todos los elementos en el panel actual"
-
 msgid "Deselected"
 msgstr "Deseleccionado"
 
@@ -1875,6 +1860,9 @@ msgstr ""
 
 msgid "Directory hotlist configuration"
 msgstr "Configuración de marcadores de directorio"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 msgid "DirectoryHotlist"
 msgstr "DirectorioHotlist"
@@ -2039,11 +2027,17 @@ msgstr "Hora estimada de llegada: --"
 msgid "ETA: N/A"
 msgstr "Hora estimada de llegada: N/A"
 
+msgid "EXIF Metadata"
+msgstr ""
+
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr ""
 
 msgid "Edit"
 msgstr "Editar"
+
+msgid "Edit (F4)"
+msgstr ""
 
 msgid "Edit - %s%s"
 msgstr ""
@@ -2447,6 +2441,12 @@ msgstr "Pestañas favoritas"
 msgid "Favorites configuration"
 msgstr "Configuración de favoritos"
 
+msgid "Feed to &listbox"
+msgstr ""
+
+msgid "Feed to listbox"
+msgstr ""
+
 msgid "File"
 msgstr "Archivo"
 
@@ -2674,6 +2674,9 @@ msgstr "Ajustar"
 msgid "Fit height"
 msgstr "Altura de ajuste"
 
+msgid "Fit to Window"
+msgstr ""
+
 msgid "Fit width"
 msgstr "Ancho de ajuste"
 
@@ -2689,16 +2692,15 @@ msgstr "Botones planos"
 msgid "Flat view"
 msgstr "Vista plana"
 
-#: cmd:cm_FlatViewSel:0
-msgid "Flat view (selected directories)"
-msgstr "Vista plana (directorios seleccionados)"
-
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
 "Vista plana truncada en %d archivos: alcance reducido o aumente "
 "soft_cap en la configuración"
+
+msgid "Flip Horizontal"
+msgstr ""
 
 msgid "Focus Command Line"
 msgstr "Línea de comando de enfoque"
@@ -2967,6 +2969,9 @@ msgstr ""
 msgid "Hex View"
 msgstr "Vista hexagonal"
 
+msgid "Hide Main Window"
+msgstr ""
+
 msgid "Hide filter panel when not focused"
 msgstr "Ocultar panel de filtro cuando no esté enfocado"
 
@@ -2983,10 +2988,6 @@ msgid "Home (~)"
 msgstr ""
 
 msgid "Horizontal File Panels"
-msgstr "Paneles de archivos horizontales"
-
-#: cmd:cm_HorizontalFilePanels:0
-msgid "Horizontal file panels"
 msgstr "Paneles de archivos horizontales"
 
 msgid "Host is required."
@@ -3102,6 +3103,9 @@ msgstr "Instalar"
 msgid "Install Application/Plugin"
 msgstr "Instalar aplicación/complemento"
 
+msgid "Install Complete"
+msgstr "Instalación completada"
+
 msgid "Install DSX Plugin"
 msgstr "Instalar el complemento DSX"
 
@@ -3136,6 +3140,9 @@ msgstr "URI no válida"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Ruta VFS no válida: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 msgid "Invert Selection"
 msgstr "Invertir selección"
@@ -3692,14 +3699,6 @@ msgstr "Nombre:"
 msgid "Natural (numeric) sorting"
 msgstr "Clasificación natural (numérica)"
 
-#: cmd:cm_ViewHistoryPrev:0
-msgid "Navigate history back"
-msgstr "Navegar hacia atrás en el historial"
-
-#: cmd:cm_ViewHistoryNext:0
-msgid "Navigate history forward"
-msgstr "Navegar por el historial hacia adelante"
-
 msgid "Navigate up"
 msgstr "Subir nivel"
 
@@ -4006,14 +4005,6 @@ msgstr "Abrir con..."
 msgid "Open drive"
 msgstr "Abrir unidad"
 
-#: cmd:cm_LeftOpenDrives:0
-msgid "Open drive list on left panel"
-msgstr "Abrir lista de unidades en el panel izquierdo"
-
-#: cmd:cm_RightOpenDrives:0
-msgid "Open drive list on right panel"
-msgstr "Abrir lista de unidades en el panel derecho"
-
 msgid "Open file/folder"
 msgstr "Abrir archivo/carpeta"
 
@@ -4133,6 +4124,9 @@ msgstr "Árbol de opciones"
 msgid "OptionsView"
 msgstr "OpcionesVer"
 
+msgid "Original Size"
+msgstr ""
+
 msgid "Other options"
 msgstr "Otras opciones:"
 
@@ -4214,15 +4208,7 @@ msgstr "Pegar"
 msgid "Paste From Clipboard"
 msgstr "Pegar desde el portapapeles"
 
-#: cmd:cm_PasteAsMove:0
-msgid "Paste as move"
-msgstr "Pegar como mover"
-
 msgid "Paste from Clipboard"
-msgstr "Pegar desde el portapapeles"
-
-#: cmd:cm_PasteFromClipboard:0
-msgid "Paste from clipboard"
 msgstr "Pegar desde el portapapeles"
 
 msgid "Path"
@@ -4271,6 +4257,9 @@ msgid "Play Wave File"
 msgstr "Reproducir archivo Wave"
 
 msgid "Play in background"
+msgstr ""
+
+msgid "Play/Pause Slideshow"
 msgstr ""
 
 msgid "Playback Speed ([ / ])"
@@ -4387,6 +4376,9 @@ msgstr "Propiedades - %s"
 
 msgid "Properties / attributes"
 msgstr "Propiedades / atributos"
+
+msgid "Property"
+msgstr ""
 
 msgid "Protocol:"
 msgstr "Protocolo:"
@@ -4517,6 +4509,9 @@ msgstr "ActualizarNoBorrar"
 msgid "Regex"
 msgstr ""
 
+msgid "Regular Expression"
+msgstr ""
+
 msgid "Relative"
 msgstr "relativo"
 
@@ -4583,10 +4578,6 @@ msgstr "Cambiar nombre copiado"
 
 msgid "Rename selected file"
 msgstr "Cambiar el nombre del archivo seleccionado"
-
-#: cmd:cm_RenameOnly:0
-msgid "Rename selected file (inline)"
-msgstr "Cambiar el nombre del archivo seleccionado (en línea)"
 
 msgid "RenameNoDialog"
 msgstr "Cambiar nombreNoDiálogo"
@@ -4722,6 +4713,12 @@ msgid "Rotate 90° (R)"
 msgstr ""
 
 msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
 msgstr ""
 
 msgid "Rotate: %d°"
@@ -4900,6 +4897,9 @@ msgstr "Configuración de búsqueda"
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
+msgid "Search Results"
+msgstr ""
+
 msgid "Search case"
 msgstr "Buscar por capitalización"
 
@@ -4907,10 +4907,6 @@ msgid "Search configuration is available via the search dialog options."
 msgstr ""
 "La configuración de búsqueda está disponible a través de las opc"
 "iones del diálogo de búsqueda."
-
-#: cmd:cm_Search:0
-msgid "Search files"
-msgstr "Buscar archivos"
 
 msgid "Search finished. %d %s found."
 msgstr "Búsqueda finalizada. %d %s encontrados."
@@ -4962,6 +4958,9 @@ msgstr "Buscar enSiguiente"
 
 msgid "SearchInPrev"
 msgstr "BuscarEnAnterior"
+
+msgid "Searching Spotlight..."
+msgstr ""
 
 msgid "Searching with Spotlight..."
 msgstr "Buscando con Spotlight..."
@@ -5067,10 +5066,6 @@ msgstr ""
 msgid "Select all"
 msgstr "Seleccionar todo"
 
-#: cmd:cm_MarkMarkAll:0
-msgid "Select all items in current panel"
-msgstr "Seleccionar todos los elementos en el panel actual"
-
 msgid "Select by Attributes"
 msgstr "Seleccionar por atributos"
 
@@ -5106,10 +5101,6 @@ msgstr "Seleccionar programa"
 
 msgid "Select tab set:"
 msgstr "Seleccionar grupo de pestañas:"
-
-#: cmd:cm_SelectAll:0
-msgid "SelectAll"
-msgstr "Seleccionar todo"
 
 msgid "SelectSave"
 msgstr "SeleccioneGuardar"
@@ -5502,10 +5493,6 @@ msgstr "Mostrar cursor"
 msgid "Show changelog"
 msgstr "Mostrar registro de cambios"
 
-#: cmd:cm_ShowCmdLineHistory:0
-msgid "Show command line history"
-msgstr "Mostrar historial de línea de comando"
-
 msgid "Show directory history"
 msgstr "Mostrar historial de directorios"
 
@@ -5542,12 +5529,18 @@ msgstr "Mostrar información del sistema"
 msgid "Show tab options"
 msgstr "Mostrar opciones de pestaña"
 
-#: cmd:cm_ShowTabsList:0
-msgid "Show tabs list"
-msgstr "Mostrar lista de pestañas"
-
 msgid "Show transparency"
 msgstr "Mostrar transparencia"
+
+msgid "Show vertical toolbar (restart required)"
+msgstr "Mostrar barra de herramientas vertical (es necesario reiniciar)"
+
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
+"Mostrar la barra de herramientas vertical entre paneles de archi"
+"vos. Requiere reiniciar ATBCmder."
 
 msgid "Show/Hide &Toolbar"
 msgstr "Mostrar/Ocultar &barra de herramientas"
@@ -5813,9 +5806,6 @@ msgstr "Empezar en:"
 msgid "Start Rename"
 msgstr "Iniciar cambio de nombre"
 
-msgid "Start Search"
-msgstr "Iniciar búsqueda"
-
 msgid "Start/shutdown"
 msgstr "Encendido/apa&gado"
 
@@ -5830,6 +5820,9 @@ msgstr "Detener"
 
 msgid "Stop Copy Operation"
 msgstr "Detener operación de copia"
+
+msgid "Stop Search"
+msgstr ""
 
 msgid "StopCopy"
 msgstr "Detener copia"
@@ -6374,10 +6367,6 @@ msgstr "Desmarcar grupo"
 msgid "Unmark group by pattern"
 msgstr "Desmarcar grupo por patrón"
 
-#: cmd:cm_UnmarkAll:0
-msgid "UnmarkAll"
-msgstr "Desmarcar todo"
-
 msgid "UnmarkEverything"
 msgstr "Desmarcar todo"
 
@@ -6399,6 +6388,18 @@ msgstr ""
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "URL de actualización no configurada."
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+"Actualización descargada con éxito. ¿Instalar ahora?\n(Deberá re"
+"iniciar ATBCmder manualmente después de la instalación)"
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr "Actualización instalada con éxito. Reinicie ATBCmder manualmente."
 
 msgid "Updated files position:"
 msgstr "Posición de archivos actualizados:"
@@ -6473,6 +6474,9 @@ msgstr "Vídeo"
 
 msgid "View"
 msgstr "Ver"
+
+msgid "View (F3)"
+msgstr ""
 
 msgid "View - %s"
 msgstr "Ver - %s"
@@ -6716,8 +6720,17 @@ msgstr "[Semántico] %s $"
 msgid "bzip2 path:"
 msgstr "Ruta de bzip2:"
 
+msgid "days"
+msgstr ""
+
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "por ej. *.TXT; *.py (separado por punto y coma)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -6811,6 +6824,9 @@ msgstr ""
 msgid "● Modified"
 msgstr ""
 
+msgid "⚡️ Spotlight searching..."
+msgstr ""
+
 msgid "➕ New"
 msgstr "➕ Nuevo"
 
@@ -6834,22 +6850,4 @@ msgstr "🔗 Conectar"
 
 msgid "🗑 Delete"
 msgstr "🗑 Eliminar"
-
-msgid ""
-msgstr ""
-
-msgid ""
-"Update downloaded successfully. Do you want to install it now?\n"
-"(Please restart ATBCmder manually after installation)"
-msgstr ""
-"Actualización descargada con éxito. ¿Instalar ahora?\n(Deberá re"
-"iniciar ATBCmder manualmente después de la instalación)"
-
-msgid "Install Complete"
-msgstr "Instalación completada"
-
-msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
-msgstr "Actualización instalada con éxito. Reinicie ATBCmder manualmente."
 

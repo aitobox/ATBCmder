@@ -52,6 +52,9 @@ msgstr "已完成 %d / %d 个檔案。"
 msgid "%d results via %s"
 msgstr "通过 %s 找到 %d 个结果"
 
+msgid "%d search result(s)"
+msgstr "%d 項搜尋結果"
+
 msgid "%s $"
 msgstr "%s $"
 
@@ -92,6 +95,9 @@ msgstr "複製(&C)"
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "複製所有標籤到对侧面板 (&C)"
 
+msgid "&Deep Scan"
+msgstr "深度掃描 (&D)"
+
 msgid "&Edit"
 msgstr "編輯(&E)"
 
@@ -109,6 +115,9 @@ msgstr "尋找(&F)..."
 
 msgid "&Flat view"
 msgstr "平面视图(&F)"
+
+msgid "&Go to File"
+msgstr "移至檔案 (&G)"
 
 msgid "&Go to Line..."
 msgstr "跳转到行(&G)..."
@@ -189,6 +198,12 @@ msgstr "搜尋(&S)"
 msgid "&Show"
 msgstr "顯示(&S)"
 
+msgid "&Start Search"
+msgstr "開始搜尋 (&S)"
+
+msgid "&Stop Search"
+msgstr "停止搜尋 (&S)"
+
 msgid "&Tabs"
 msgstr "標籤(&T)"
 
@@ -228,6 +243,9 @@ msgstr "....還有 %d 個錯誤"
 
 msgid "... and %d more errors."
 msgstr "... 以及另外 %d 个錯誤。"
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr "未找到檔案。可嘗試使用「深度掃描」走訪全部目錄。"
 
 msgid "1.44 MB (Floppy)"
 msgstr "1.44 MB (软盘)"
@@ -699,14 +717,8 @@ msgstr "計算Space"
 msgid "Calculate checksum"
 msgstr "計算 校验和"
 
-msgid "Calculate selected directory space"
-msgstr "計算所选目錄占用的空间"
-
 msgid "Calculate space"
 msgstr "計算空间"
-
-msgid "Calculate space occupied by directories"
-msgstr "計算目錄占用的空间"
 
 msgid "Calculate statistics"
 msgstr "計算统计資訊"
@@ -1060,9 +1072,6 @@ msgstr "比較 目錄"
 msgid "Compare files"
 msgstr "比較 檔案"
 
-msgid "Compare files by content"
-msgstr "按內容比較檔案"
-
 msgid "Compare subdirectories"
 msgstr "比較子目錄"
 
@@ -1221,9 +1230,6 @@ msgstr "配置查看器"
 
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "在使用语义过滤前配置 AI 提供商。"
-
-msgid "Configure directory hotlist"
-msgstr "配置目錄常用列表"
 
 msgid "Configure..."
 msgstr "配置..."
@@ -1463,12 +1469,6 @@ msgstr "複製到左侧"
 msgid "Copy to Right"
 msgstr "複製到右侧"
 
-msgid "Copy to clipboard"
-msgstr "複製到剪贴板"
-
-msgid "Copy to same panel"
-msgstr "複製到同侧面板"
-
 msgid "Copy without confirmation"
 msgstr "複製 无需 確認"
 
@@ -1570,9 +1570,6 @@ msgstr "建立日志檔案:"
 msgid "Create and Edit New File"
 msgstr "建立并編輯新檔案"
 
-msgid "Create and edit new file"
-msgstr "建立并編輯新檔案"
-
 msgid "Create archive file:"
 msgstr "建立壓縮檔案:"
 
@@ -1630,9 +1627,6 @@ msgstr "剪切选定项到剪贴板"
 msgid "Cut Selection"
 msgstr "剪切選擇內容"
 
-msgid "Cut to clipboard"
-msgstr "剪切到剪贴板"
-
 msgid "CutToClipboard"
 msgstr "剪切 到 剪贴板"
 
@@ -1669,6 +1663,9 @@ msgstr "调试模式"
 
 msgid "Decrease font size"
 msgstr ""
+
+msgid "Deep Scan"
+msgstr "深度掃描"
 
 msgid "Default"
 msgstr "預設"
@@ -1772,9 +1769,6 @@ msgstr "取消選擇同扩展名檔案"
 msgid "Deselect all"
 msgstr "取消選擇 全部"
 
-msgid "Deselect all items in current panel"
-msgstr "取消選擇目前面板中的所有項目"
-
 msgid "Deselected"
 msgstr "已取消選擇"
 
@@ -1816,6 +1810,9 @@ msgstr "目錄播放列表"
 
 msgid "Directory hotlist configuration"
 msgstr "目錄 常用目錄列表 配置"
+
+msgid "Directory not found: %s"
+msgstr "找不到目錄: %s"
 
 msgid "DirectoryHotlist"
 msgstr "目錄 常用目錄列表"
@@ -1974,11 +1971,17 @@ msgstr "预计剩余时间: --"
 msgid "ETA: N/A"
 msgstr "预计剩余时间: N/A"
 
+msgid "EXIF Metadata"
+msgstr ""
+
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr "未安装电子书支持模块。\n请运行安装：pip install ebooklib"
 
 msgid "Edit"
 msgstr "編輯"
+
+msgid "Edit (F4)"
+msgstr "編輯 (F4)"
 
 msgid "Edit - %s%s"
 msgstr "編輯 - %s%s"
@@ -2374,6 +2377,12 @@ msgstr "收藏夹標籤"
 msgid "Favorites configuration"
 msgstr "收藏夹 配置"
 
+msgid "Feed to &listbox"
+msgstr "傳送到列表框 (&L)"
+
+msgid "Feed to listbox"
+msgstr "傳送到列表框"
+
 msgid "File"
 msgstr "檔案"
 
@@ -2601,6 +2610,9 @@ msgstr "适应視窗"
 msgid "Fit height"
 msgstr "适应高度"
 
+msgid "Fit to Window"
+msgstr ""
+
 msgid "Fit width"
 msgstr "适应宽度"
 
@@ -2616,13 +2628,13 @@ msgstr "扁平按钮"
 msgid "Flat view"
 msgstr "平铺 视图"
 
-msgid "Flat view (selected directories)"
-msgstr "平铺视图（所选目錄）"
-
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr "平面视图在 %d 个檔案处截断 - 请缩小范围或在設定中提高 soft_cap"
+
+msgid "Flip Horizontal"
+msgstr ""
 
 msgid "Focus Command Line"
 msgstr "聚焦命令行"
@@ -2905,9 +2917,6 @@ msgstr "用户目錄 (~)"
 msgid "Horizontal File Panels"
 msgstr "Horizontal檔案面板"
 
-msgid "Horizontal file panels"
-msgstr "水平檔案面板"
-
 msgid "Host is required."
 msgstr "需要主机名。"
 
@@ -3018,6 +3027,9 @@ msgstr "安装"
 msgid "Install Application/Plugin"
 msgstr "安装套用/插件"
 
+msgid "Install Complete"
+msgstr "安裝完成"
+
 msgid "Install DSX Plugin"
 msgstr "安装 DSX 插件"
 
@@ -3051,6 +3063,9 @@ msgstr "無效的 URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "無效的 VFS 路徑：%s"
+
+msgid "Invalid regular expression: %s"
+msgstr "無效的正規表示式: %s"
 
 msgid "Invert Selection"
 msgstr "反向選擇"
@@ -3602,12 +3617,6 @@ msgstr "名稱："
 msgid "Natural (numeric) sorting"
 msgstr "自然数排序"
 
-msgid "Navigate history back"
-msgstr "历史记录后退"
-
-msgid "Navigate history forward"
-msgstr "历史记录前进"
-
 msgid "Navigate up"
 msgstr "向上导航"
 
@@ -3904,12 +3913,6 @@ msgstr "開啟方式"
 msgid "Open drive"
 msgstr "開啟 驱动器"
 
-msgid "Open drive list on left panel"
-msgstr "在左侧面板開啟驱动器列表"
-
-msgid "Open drive list on right panel"
-msgstr "在右侧面板開啟驱动器列表"
-
 msgid "Open file/folder"
 msgstr "開啟 檔案/檔案夹"
 
@@ -4023,6 +4026,9 @@ msgstr "选项 树"
 msgid "OptionsView"
 msgstr "选项 视图"
 
+msgid "Original Size"
+msgstr ""
+
 msgid "Other options"
 msgstr "其他选项"
 
@@ -4104,13 +4110,7 @@ msgstr "粘贴"
 msgid "Paste From Clipboard"
 msgstr "粘贴从剪贴板"
 
-msgid "Paste as move"
-msgstr "粘贴并移動"
-
 msgid "Paste from Clipboard"
-msgstr "从剪贴板粘贴"
-
-msgid "Paste from clipboard"
 msgstr "从剪贴板粘贴"
 
 msgid "Path"
@@ -4160,6 +4160,9 @@ msgstr "播放波形檔案"
 
 msgid "Play in background"
 msgstr "后台播放"
+
+msgid "Play/Pause Slideshow"
+msgstr ""
 
 msgid "Playback Speed ([ / ])"
 msgstr "播放倍速 ([ / ])"
@@ -4274,6 +4277,9 @@ msgstr "屬性 - %s"
 
 msgid "Properties / attributes"
 msgstr "屬性 / 屬性"
+
+msgid "Property"
+msgstr ""
 
 msgid "Protocol:"
 msgstr "协议:"
@@ -4404,6 +4410,9 @@ msgstr "重新整理 不 清除"
 msgid "Regex"
 msgstr "正则表达式"
 
+msgid "Regular Expression"
+msgstr "正規表示式"
+
 msgid "Relative"
 msgstr "相对"
 
@@ -4469,9 +4478,6 @@ msgstr "重命名複製的檔案"
 
 msgid "Rename selected file"
 msgstr "重命名 选中 檔案"
-
-msgid "Rename selected file (inline)"
-msgstr "重命名选中的檔案（行内）"
 
 msgid "RenameNoDialog"
 msgstr "重命名 不 对话框"
@@ -4607,6 +4613,12 @@ msgstr "旋转 90° (R)"
 
 msgid "Rotate 90° Clockwise"
 msgstr "顺时针旋转 90°"
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
+msgstr ""
 
 msgid "Rotate: %d°"
 msgstr "旋转：%d°"
@@ -4778,14 +4790,14 @@ msgstr "搜尋配置"
 msgid "Search Document (Ctrl+F)"
 msgstr "搜尋文档 (Ctrl+F)"
 
+msgid "Search Results"
+msgstr "搜尋結果"
+
 msgid "Search case"
 msgstr "搜尋大小寫"
 
 msgid "Search configuration is available via the search dialog options."
 msgstr "可以通过搜尋对话框的选项来进行搜尋配置。"
-
-msgid "Search files"
-msgstr "搜尋檔案"
 
 msgid "Search finished. %d %s found."
 msgstr "搜尋完成。找到 %d 个 %s。"
@@ -4837,6 +4849,9 @@ msgstr "搜尋 在 下一个"
 
 msgid "SearchInPrev"
 msgstr "搜尋 在 上一个"
+
+msgid "Searching Spotlight..."
+msgstr "正在使用 Spotlight 搜尋..."
 
 msgid "Searching with Spotlight..."
 msgstr "正在使用 Spotlight 搜尋..."
@@ -4941,9 +4956,6 @@ msgstr "選擇字幕檔案"
 msgid "Select all"
 msgstr "全选"
 
-msgid "Select all items in current panel"
-msgstr "選擇目前面板中的所有項目"
-
 msgid "Select by Attributes"
 msgstr "按屬性選擇"
 
@@ -4979,9 +4991,6 @@ msgstr "選擇程序"
 
 msgid "Select tab set:"
 msgstr "選擇標籤组："
-
-msgid "SelectAll"
-msgstr "全选"
 
 msgid "SelectSave"
 msgstr "選擇 儲存"
@@ -5368,9 +5377,6 @@ msgstr "顯示光标"
 msgid "Show changelog"
 msgstr "顯示 更新日志"
 
-msgid "Show command line history"
-msgstr "顯示命令行历史记录"
-
 msgid "Show directory history"
 msgstr "顯示 目錄 历史"
 
@@ -5407,11 +5413,16 @@ msgstr "顯示 系统 資訊"
 msgid "Show tab options"
 msgstr "顯示 標籤页 选项"
 
-msgid "Show tabs list"
-msgstr "顯示標籤页列表"
-
 msgid "Show transparency"
 msgstr "顯示透明度"
+
+msgid "Show vertical toolbar (restart required)"
+msgstr "顯示垂直工具欄 (需要重啟)"
+
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr "在左右檔案面板之間顯示垂直工具欄。重啟 ATBCmder 後生效。"
 
 msgid "Show/Hide &Toolbar"
 msgstr "顯示/隱藏工具栏(&T)"
@@ -5677,9 +5688,6 @@ msgstr "开始于:"
 msgid "Start Rename"
 msgstr "开始重命名"
 
-msgid "Start Search"
-msgstr "开始搜尋"
-
 msgid "Start/shutdown"
 msgstr "启动/关机"
 
@@ -5694,6 +5702,9 @@ msgstr "停止"
 
 msgid "Stop Copy Operation"
 msgstr "停止複製操作"
+
+msgid "Stop Search"
+msgstr "停止搜尋"
 
 msgid "StopCopy"
 msgstr "停止 複製"
@@ -6223,9 +6234,6 @@ msgstr "取消标记 组"
 msgid "Unmark group by pattern"
 msgstr "取消标记 组 按 模式"
 
-msgid "UnmarkAll"
-msgstr "取消全部标记"
-
 msgid "UnmarkEverything"
 msgstr "取消标记 所有"
 
@@ -6246,6 +6254,16 @@ msgstr "无标题"
 
 msgid "Update URL not configured."
 msgstr ""
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr "更新下載完成。是否立即安裝？\n（安裝完成後請手動重啟 ATBCmder）"
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr "更新已安裝完成。請手動重啟 ATBCmder 以套用新版本。"
 
 msgid "Updated files position:"
 msgstr "已更新檔案位置:"
@@ -6320,6 +6338,9 @@ msgstr "视频"
 
 msgid "View"
 msgstr "视图"
+
+msgid "View (F3)"
+msgstr "檢視 (F3)"
 
 msgid "View - %s"
 msgstr "查看 - %s"
@@ -6556,8 +6577,17 @@ msgstr "[语义] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2 路徑:"
 
+msgid "days"
+msgstr "天"
+
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "例如 *.txt; *.py (用分号分隔)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr "例如 ^test_.*\\.py$, \\d+ (正規表示式)"
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr "例如 txt, test, *.py (萬用字元或子字串)"
 
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
 msgstr ""
@@ -6641,6 +6671,9 @@ msgstr "◀ 上一个 (P)"
 msgid "● Modified"
 msgstr "● 已修改"
 
+msgid "⚡️ Spotlight searching..."
+msgstr "⚡️ Spotlight 搜尋中..."
+
 msgid "➕ New"
 msgstr "➕ 新建"
 
@@ -6665,81 +6698,3 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
-msgid ""
-msgstr ""
-
-msgid ""
-"Update downloaded successfully. Do you want to install it now?\n"
-"(Please restart ATBCmder manually after installation)"
-msgstr "更新下載完成。是否立即安裝？\n（安裝完成後請手動重啟 ATBCmder）"
-
-msgid "Install Complete"
-msgstr "安裝完成"
-
-msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
-msgstr "更新已安裝完成。請手動重啟 ATBCmder 以套用新版本。"
-
-msgid "&Start Search"
-msgstr "開始搜尋 (&S)"
-
-msgid "&Stop Search"
-msgstr "停止搜尋 (&S)"
-
-msgid "Stop Search"
-msgstr "停止搜尋"
-
-msgid "&Deep Scan"
-msgstr "深度掃描 (&D)"
-
-msgid "Deep Scan"
-msgstr "深度掃描"
-
-msgid "Feed to &listbox"
-msgstr "傳送到列表框 (&L)"
-
-msgid "Feed to listbox"
-msgstr "傳送到列表框"
-
-msgid "&Go to File"
-msgstr "移至檔案 (&G)"
-
-msgid "Regular Expression"
-msgstr "正規表示式"
-
-msgid "View (F3)"
-msgstr "檢視 (F3)"
-
-msgid "Edit (F4)"
-msgstr "編輯 (F4)"
-
-msgid "days"
-msgstr "天"
-
-msgid "Search Results"
-msgstr "搜尋結果"
-
-msgid "%d search result(s)"
-msgstr "%d 項搜尋結果"
-
-msgid "Directory not found: %s"
-msgstr "找不到目錄: %s"
-
-msgid "Invalid regular expression: %s"
-msgstr "無效的正規表示式: %s"
-
-msgid "0 files found. Try Deep Scan for full directory traversal."
-msgstr "未找到檔案。可嘗試使用「深度掃描」走訪全部目錄。"
-
-msgid "⚡️ Spotlight searching..."
-msgstr "⚡️ Spotlight 搜尋中..."
-
-msgid "Searching Spotlight..."
-msgstr "正在使用 Spotlight 搜尋..."
-
-msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
-msgstr "例如 ^test_.*\\.py$, \\d+ (正規表示式)"
-
-msgid "e.g. txt, test, *.py (wildcards & substrings)"
-msgstr "例如 txt, test, *.py (萬用字元或子字串)"

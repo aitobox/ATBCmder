@@ -52,6 +52,9 @@ msgstr "%d/%d ファイルが完了しました。"
 msgid "%d results via %s"
 msgstr "%s 経由の %d 件の結果"
 
+msgid "%d search result(s)"
+msgstr ""
+
 msgid "%s $"
 msgstr "%s $"
 
@@ -93,6 +96,9 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "すべてのタブを反対側のパネルにコピー (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 msgid "&Edit"
 msgstr ""
 
@@ -110,6 +116,9 @@ msgstr ""
 
 msgid "&Flat view"
 msgstr "フラットビュー(&F)"
+
+msgid "&Go to File"
+msgstr ""
 
 msgid "&Go to Line..."
 msgstr ""
@@ -190,6 +199,12 @@ msgstr "検索(&S)…"
 msgid "&Show"
 msgstr "表示(&S)"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 msgid "&Tabs"
 msgstr "タブ(&T)"
 
@@ -229,6 +244,9 @@ msgstr "...さらに %d 個のエラー"
 
 msgid "... and %d more errors."
 msgstr "...さらに %d 件のエラーが発生しました。"
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 msgid "1.44 MB (Floppy)"
 msgstr "1.44MB (フロッピー)"
@@ -719,16 +737,8 @@ msgstr "スペースを計算する"
 msgid "Calculate checksum"
 msgstr "チェックサムを計算する"
 
-#: cmd:cm_CalculateSpace:0
-msgid "Calculate selected directory space"
-msgstr "選択したディレクトリのスペースを計算する"
-
 msgid "Calculate space"
 msgstr "スペースを計算する"
-
-#: cmd:cm_CountDirContent:0
-msgid "Calculate space occupied by directories"
-msgstr "ディレクトリが占めるスペースを計算する"
 
 msgid "Calculate statistics"
 msgstr "統計を計算する"
@@ -1088,10 +1098,6 @@ msgstr "ディレクトリを比較する"
 msgid "Compare files"
 msgstr "ファイルを比較する"
 
-#: cmd:cm_CompareFiles:0
-msgid "Compare files by content"
-msgstr "コンテンツごとにファイルを比較する"
-
 msgid "Compare subdirectories"
 msgstr "サブディレクトリの比較"
 
@@ -1251,10 +1257,6 @@ msgstr "ビューアの設定"
 
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "セマンティック フィルターを使用する前に AI プロバイダーを構成します。"
-
-#: cmd:cm_ConfigDirHotList:0
-msgid "Configure directory hotlist"
-msgstr "ディレクトリホットリストの構成"
 
 msgid "Configure..."
 msgstr "設定..."
@@ -1494,14 +1496,6 @@ msgstr "左にコピー"
 msgid "Copy to Right"
 msgstr "右にコピー"
 
-#: cmd:cm_CopyToClipboard:0
-msgid "Copy to clipboard"
-msgstr "クリップボードにコピー"
-
-#: cmd:cm_CopySamePanel:0
-msgid "Copy to same panel"
-msgstr "同じパネルにコピー"
-
 msgid "Copy without confirmation"
 msgstr "確認せずにコピーする"
 
@@ -1603,10 +1597,6 @@ msgstr "ログ ファイルを作成します。"
 msgid "Create and Edit New File"
 msgstr "新しいファイルの作成と編集"
 
-#: cmd:cm_EditNew:0
-msgid "Create and edit new file"
-msgstr "新しいファイルの作成と編集"
-
 msgid "Create archive file:"
 msgstr "アーカイブ ファイルを作成します。"
 
@@ -1667,10 +1657,6 @@ msgstr "選択したものをクリップボードに切り取る"
 msgid "Cut Selection"
 msgstr "選択範囲のカット"
 
-#: cmd:cm_CutToClipboard:0
-msgid "Cut to clipboard"
-msgstr "クリップボードに切り取る"
-
 msgid "CutToClipboard"
 msgstr "クリップボードにカット"
 
@@ -1709,6 +1695,9 @@ msgstr "デバッグモード"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "フォントサイズを小さくする"
+
+msgid "Deep Scan"
+msgstr ""
 
 msgid "Default"
 msgstr "デフォルト"
@@ -1812,10 +1801,6 @@ msgstr "一致する内線番号の選択を解除します"
 msgid "Deselect all"
 msgstr "すべての選択を解除します"
 
-#: cmd:cm_MarkUnmarkAll:0
-msgid "Deselect all items in current panel"
-msgstr "現在のパネル内のすべての項目の選択を解除します"
-
 msgid "Deselected"
 msgstr "選択解除"
 
@@ -1857,6 +1842,9 @@ msgstr ""
 
 msgid "Directory hotlist configuration"
 msgstr "ディレクトリホットリスト構成"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 msgid "DirectoryHotlist"
 msgstr "ディレクトリホットリスト"
@@ -2021,11 +2009,17 @@ msgstr "到着予定時刻: --"
 msgid "ETA: N/A"
 msgstr "到着予定時刻: N/A"
 
+msgid "EXIF Metadata"
+msgstr ""
+
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr ""
 
 msgid "Edit"
 msgstr "編集"
+
+msgid "Edit (F4)"
+msgstr ""
 
 msgid "Edit - %s%s"
 msgstr ""
@@ -2429,6 +2423,12 @@ msgstr "お気に入りのタブ"
 msgid "Favorites configuration"
 msgstr "お気に入りの設定"
 
+msgid "Feed to &listbox"
+msgstr ""
+
+msgid "Feed to listbox"
+msgstr ""
+
 msgid "File"
 msgstr "ファイル"
 
@@ -2656,6 +2656,9 @@ msgstr "ウィンドウに合わせる"
 msgid "Fit height"
 msgstr "適合高さ"
 
+msgid "Fit to Window"
+msgstr ""
+
 msgid "Fit width"
 msgstr "フィット幅"
 
@@ -2671,14 +2674,13 @@ msgstr "フラットボタン"
 msgid "Flat view"
 msgstr "平面図"
 
-#: cmd:cm_FlatViewSel:0
-msgid "Flat view (selected directories)"
-msgstr "フラット ビュー (選択したディレクトリ)"
-
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr "フラット ビューは %d ファイルで切り詰められています - 範囲を狭くするか、設定で Soft_cap を上げてください"
+
+msgid "Flip Horizontal"
+msgstr ""
 
 msgid "Focus Command Line"
 msgstr "フォーカスコマンドライン"
@@ -2945,6 +2947,9 @@ msgstr ""
 msgid "Hex View"
 msgstr "ヘックスビュー"
 
+msgid "Hide Main Window"
+msgstr ""
+
 msgid "Hide filter panel when not focused"
 msgstr "フォーカスされていないときはフィルター パネルを非表示にする"
 
@@ -2961,10 +2966,6 @@ msgid "Home (~)"
 msgstr ""
 
 msgid "Horizontal File Panels"
-msgstr "水平ファイルパネル"
-
-#: cmd:cm_HorizontalFilePanels:0
-msgid "Horizontal file panels"
 msgstr "水平ファイルパネル"
 
 msgid "Host is required."
@@ -3078,6 +3079,9 @@ msgstr "インストール"
 msgid "Install Application/Plugin"
 msgstr "アプリケーション/プラグインのインストール"
 
+msgid "Install Complete"
+msgstr "インストール完了"
+
 msgid "Install DSX Plugin"
 msgstr "DSX プラグインをインストールする"
 
@@ -3112,6 +3116,9 @@ msgstr "無効な URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "無効な VFS パス: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 msgid "Invert Selection"
 msgstr "選択の反転"
@@ -3664,14 +3671,6 @@ msgstr "名前："
 msgid "Natural (numeric) sorting"
 msgstr "自然 (数値) ソート"
 
-#: cmd:cm_ViewHistoryPrev:0
-msgid "Navigate history back"
-msgstr "履歴を元に戻す"
-
-#: cmd:cm_ViewHistoryNext:0
-msgid "Navigate history forward"
-msgstr "履歴を前方に移動する"
-
 msgid "Navigate up"
 msgstr "上に移動"
 
@@ -3974,14 +3973,6 @@ msgstr "ファイルを開くアプリケーション"
 msgid "Open drive"
 msgstr "ドライブを開く"
 
-#: cmd:cm_LeftOpenDrives:0
-msgid "Open drive list on left panel"
-msgstr "左側のパネルでドライブリストを開く"
-
-#: cmd:cm_RightOpenDrives:0
-msgid "Open drive list on right panel"
-msgstr "右側のパネルでドライブリストを開く"
-
 msgid "Open file/folder"
 msgstr "ファイル/フォルダーを開く"
 
@@ -4100,6 +4091,9 @@ msgstr "オプションツリー"
 msgid "OptionsView"
 msgstr "オプションビュー"
 
+msgid "Original Size"
+msgstr ""
+
 msgid "Other options"
 msgstr "その他のオプション"
 
@@ -4181,15 +4175,7 @@ msgstr "貼り付け"
 msgid "Paste From Clipboard"
 msgstr "クリップボードから貼り付け"
 
-#: cmd:cm_PasteAsMove:0
-msgid "Paste as move"
-msgstr "移動として貼り付け"
-
 msgid "Paste from Clipboard"
-msgstr "クリップボードから貼り付け"
-
-#: cmd:cm_PasteFromClipboard:0
-msgid "Paste from clipboard"
 msgstr "クリップボードから貼り付け"
 
 msgid "Path"
@@ -4238,6 +4224,9 @@ msgid "Play Wave File"
 msgstr "Wave ファイルを再生する"
 
 msgid "Play in background"
+msgstr ""
+
+msgid "Play/Pause Slideshow"
 msgstr ""
 
 msgid "Playback Speed ([ / ])"
@@ -4354,6 +4343,9 @@ msgstr "プロパティ - %s"
 
 msgid "Properties / attributes"
 msgstr "プロパティ/属性"
+
+msgid "Property"
+msgstr ""
 
 msgid "Protocol:"
 msgstr "プロトコル:"
@@ -4484,6 +4476,9 @@ msgstr "リフレッシュなしクリア"
 msgid "Regex"
 msgstr ""
 
+msgid "Regular Expression"
+msgstr ""
+
 msgid "Relative"
 msgstr "相対的"
 
@@ -4550,10 +4545,6 @@ msgstr "コピーした名前を変更"
 
 msgid "Rename selected file"
 msgstr "選択したファイルの名前を変更する"
-
-#: cmd:cm_RenameOnly:0
-msgid "Rename selected file (inline)"
-msgstr "選択したファイルの名前を変更します (インライン)"
 
 msgid "RenameNoDialog"
 msgstr "ダイアログ名の変更"
@@ -4689,6 +4680,12 @@ msgid "Rotate 90° (R)"
 msgstr ""
 
 msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
 msgstr ""
 
 msgid "Rotate: %d°"
@@ -4861,15 +4858,14 @@ msgstr "検索設定"
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
+msgid "Search Results"
+msgstr ""
+
 msgid "Search case"
 msgstr "検索ケース"
 
 msgid "Search configuration is available via the search dialog options."
 msgstr "検索設定は、検索ダイアログのオプションから利用できます。"
-
-#: cmd:cm_Search:0
-msgid "Search files"
-msgstr "ファイルの検索"
 
 msgid "Search finished. %d %s found."
 msgstr "検索が終了しました。 %d %s が見つかりました。"
@@ -4921,6 +4917,9 @@ msgstr "次で検索"
 
 msgid "SearchInPrev"
 msgstr "前で検索"
+
+msgid "Searching Spotlight..."
+msgstr ""
 
 msgid "Searching with Spotlight..."
 msgstr "スポットライトで検索しています..."
@@ -5026,10 +5025,6 @@ msgstr ""
 msgid "Select all"
 msgstr "全て選択"
 
-#: cmd:cm_MarkMarkAll:0
-msgid "Select all items in current panel"
-msgstr "現在のパネル内のすべての項目を選択します"
-
 msgid "Select by Attributes"
 msgstr "属性による選択"
 
@@ -5065,10 +5060,6 @@ msgstr "プログラムを選択する"
 
 msgid "Select tab set:"
 msgstr "タブセットを選択してください："
-
-#: cmd:cm_SelectAll:0
-msgid "SelectAll"
-msgstr "すべて選択"
 
 msgid "SelectSave"
 msgstr "保存を選択"
@@ -5459,10 +5450,6 @@ msgstr "キャレットを表示"
 msgid "Show changelog"
 msgstr "変更ログを表示"
 
-#: cmd:cm_ShowCmdLineHistory:0
-msgid "Show command line history"
-msgstr "コマンドライン履歴を表示"
-
 msgid "Show directory history"
 msgstr "ディレクトリ履歴を表示する"
 
@@ -5499,12 +5486,16 @@ msgstr "システム情報を表示する"
 msgid "Show tab options"
 msgstr "タブオプションを表示"
 
-#: cmd:cm_ShowTabsList:0
-msgid "Show tabs list"
-msgstr "タブリストを表示"
-
 msgid "Show transparency"
 msgstr "透明度を表示"
+
+msgid "Show vertical toolbar (restart required)"
+msgstr "垂直ツールバーを表示 (再起動が必要)"
+
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr "ファイルパネルの間に垂直ツールバーを表示します。有効にするにはATBCmderの再起動が必要です。"
 
 msgid "Show/Hide &Toolbar"
 msgstr "ツールバーの表示/非表示(&H)"
@@ -5770,9 +5761,6 @@ msgstr "開始時刻:"
 msgid "Start Rename"
 msgstr "名前の変更を開始"
 
-msgid "Start Search"
-msgstr "検索を開始する"
-
 msgid "Start/shutdown"
 msgstr "起動/シャットダウン"
 
@@ -5787,6 +5775,9 @@ msgstr "停止"
 
 msgid "Stop Copy Operation"
 msgstr "コピー操作の停止"
+
+msgid "Stop Search"
+msgstr ""
 
 msgid "StopCopy"
 msgstr "停止コピー"
@@ -6322,10 +6313,6 @@ msgstr "グループのマークを解除する"
 msgid "Unmark group by pattern"
 msgstr "パターンごとにグループのマークを解除する"
 
-#: cmd:cm_UnmarkAll:0
-msgid "UnmarkAll"
-msgstr "すべてのマークを解除する"
-
 msgid "UnmarkEverything"
 msgstr "すべてのマークを外す"
 
@@ -6347,6 +6334,18 @@ msgstr ""
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "更新 URL が設定されていません。"
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+"アップデートのダウンロードが完了しました。今すぐインストールしますか？\n（インストール後に ATBCmder を手動で再起動し"
+"てください）"
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr "アップデートが正常にインストールされました。変更を適用するには ATBCmder を手動で再起動してください。"
 
 msgid "Updated files position:"
 msgstr "更新されたファイルの位置:"
@@ -6421,6 +6420,9 @@ msgstr "ビデオ"
 
 msgid "View"
 msgstr "ビュー"
+
+msgid "View (F3)"
+msgstr ""
 
 msgid "View - %s"
 msgstr "表示 - %s"
@@ -6659,8 +6661,17 @@ msgstr "[セマンティック] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2のパス:"
 
+msgid "days"
+msgstr ""
+
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "例: *。TXT; *.py (セミコロン区切り)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -6751,6 +6762,9 @@ msgstr ""
 msgid "● Modified"
 msgstr ""
 
+msgid "⚡️ Spotlight searching..."
+msgstr ""
+
 msgid "➕ New"
 msgstr "➕ 新しい"
 
@@ -6774,22 +6788,4 @@ msgstr "🔗 接続する"
 
 msgid "🗑 Delete"
 msgstr "🗑 削除"
-
-msgid ""
-msgstr ""
-
-msgid ""
-"Update downloaded successfully. Do you want to install it now?\n"
-"(Please restart ATBCmder manually after installation)"
-msgstr ""
-"アップデートのダウンロードが完了しました。今すぐインストールしますか？\n（インストール後に ATBCmder を手動で再起動し"
-"てください）"
-
-msgid "Install Complete"
-msgstr "インストール完了"
-
-msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
-msgstr "アップデートが正常にインストールされました。変更を適用するには ATBCmder を手動で再起動してください。"
 

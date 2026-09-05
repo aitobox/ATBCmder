@@ -614,16 +614,29 @@ class MiddleToolbarOptionsPage(ToolbarEditorBase):
     
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.use_classic_check = QCheckBox(tr("Use classic splitter (restart required)"))
-        self.use_classic_check.setChecked(self.cfg.get("middle_toolbar", "use_classic_splitter", default=True))
+        self.show_toolbar_check = QCheckBox(tr("Show vertical toolbar (restart required)"))
+        self.show_toolbar_check.setToolTip(
+            tr("Show vertical toolbar between file panels. Requires restarting ATBCmder to take effect.")
+        )
+        
+        cfg_val = self.cfg.get("middle_toolbar", "show_toolbar", default=None)
+        if cfg_val is not None:
+            initial_checked = bool(cfg_val)
+        else:
+            initial_checked = not self.cfg.get("middle_toolbar", "use_classic_splitter", default=True)
+            
+        self.show_toolbar_check.setChecked(initial_checked)
+        self.use_classic_check = self.show_toolbar_check
         
         # Add checkbox to the top of the appearance group
         if hasattr(self, 'app_group') and self.app_group.layout():
-            self.app_group.layout().insertWidget(0, self.use_classic_check)
+            self.app_group.layout().insertWidget(0, self.show_toolbar_check)
 
     def save_settings(self) -> None:
         super().save_settings()
-        self.cfg.set("middle_toolbar", "use_classic_splitter", self.use_classic_check.isChecked())
+        is_shown = self.show_toolbar_check.isChecked()
+        self.cfg.set("middle_toolbar", "show_toolbar", is_shown)
+        self.cfg.set("middle_toolbar", "use_classic_splitter", not is_shown)
         self.cfg.save()
 
     def _apply_appearance(self, main_window) -> None:

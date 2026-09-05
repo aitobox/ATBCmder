@@ -61,6 +61,9 @@ msgstr "%d van %d bestanden voltooid."
 msgid "%d results via %s"
 msgstr "%d resultaten via %s"
 
+msgid "%d search result(s)"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:949
 msgid "%s $"
 msgstr "%s $"
@@ -108,6 +111,9 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Kopieer alle tabbladen naar het tegenoverliggende paneel (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 msgid "&Edit"
 msgstr ""
 
@@ -129,6 +135,9 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:1518
 msgid "&Flat view"
 msgstr "&Vlakke weergave"
+
+msgid "&Go to File"
+msgstr ""
 
 msgid "&Go to Line..."
 msgstr ""
@@ -222,6 +231,12 @@ msgstr "&Zoeken..."
 msgid "&Show"
 msgstr "&Tonen"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1639
 msgid "&Tabs"
 msgstr "&Tabbladen"
@@ -266,6 +281,9 @@ msgstr "... en %d meer fouten"
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
 msgstr "... en %d meer fouten."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
@@ -944,17 +962,9 @@ msgstr "Bereken de ruimte"
 msgid "Calculate checksum"
 msgstr "Bereken de controlesom"
 
-#: cmd:cm_CalculateSpace:0
-msgid "Calculate selected directory space"
-msgstr "Bereken de geselecteerde mapruimte"
-
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate space"
 msgstr "Bereken de ruimte"
-
-#: cmd:cm_CountDirContent:0
-msgid "Calculate space occupied by directories"
-msgstr "Bereken de ruimte die wordt ingenomen door mappen"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate statistics"
@@ -1471,10 +1481,6 @@ msgstr "Vergelijk mappen"
 msgid "Compare files"
 msgstr "Vergelijk bestanden"
 
-#: cmd:cm_CompareFiles:0
-msgid "Compare files by content"
-msgstr "Vergelijk bestanden op inhoud"
-
 #: src/atbcmder/ui/sync_dirs_dlg.py:274
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -1693,10 +1699,6 @@ msgstr "Configureer Kijker"
 #: src/atbcmder/ui/main_window.py:5144
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "Configureer een AI-provider voordat u Semantisch filter gebruikt."
-
-#: cmd:cm_ConfigDirHotList:0
-msgid "Configure directory hotlist"
-msgstr "Directory-hotlist configureren"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -2041,14 +2043,6 @@ msgstr "Kopieer naar links"
 msgid "Copy to Right"
 msgstr "Kopieer naar rechts"
 
-#: cmd:cm_CopyToClipboard:0
-msgid "Copy to clipboard"
-msgstr "Kopiëren naar klembord"
-
-#: cmd:cm_CopySamePanel:0
-msgid "Copy to same panel"
-msgstr "Kopieer naar hetzelfde paneel"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:52
 #: cmd:cm_CopyNoConfirm:0
 msgid "Copy without confirmation"
@@ -2189,10 +2183,6 @@ msgstr "Maak een logbestand:"
 msgid "Create and Edit New File"
 msgstr "Nieuw bestand maken en bewerken"
 
-#: cmd:cm_EditNew:0
-msgid "Create and edit new file"
-msgstr "Nieuw bestand maken en bewerken"
-
 #: src/atbcmder/ui/archive_dlg.py:260
 #: src/atbcmder/ui/archive_dlg.py:457
 msgid "Create archive file:"
@@ -2275,10 +2265,6 @@ msgstr "Geselecteerd naar klembord knippen"
 msgid "Cut Selection"
 msgstr "Selectie knippen"
 
-#: cmd:cm_CutToClipboard:0
-msgid "Cut to clipboard"
-msgstr "Knippen naar klembord"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
 msgstr "KnipNaarKlembord"
@@ -2331,6 +2317,9 @@ msgstr "Foutopsporingsmodus"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "Verklein de lettergrootte"
+
+msgid "Deep Scan"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -2476,10 +2465,6 @@ msgstr "Deselecteer Overeenkomende extensie"
 msgid "Deselect all"
 msgstr "Deselecteer alles"
 
-#: cmd:cm_MarkUnmarkAll:0
-msgid "Deselect all items in current panel"
-msgstr "Deselecteer alle items in het huidige paneel"
-
 #: src/atbcmder/ui/main_window.py:5483
 msgid "Deselected"
 msgstr "Gedeselecteerd"
@@ -2541,6 +2526,9 @@ msgstr ""
 #: cmd:cm_OptionsDirectoryHotlist:0
 msgid "Directory hotlist configuration"
 msgstr "Configuratie van directory-hotlist"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 #: cmd:cm_DirectoryHotlist:0
@@ -2764,12 +2752,18 @@ msgstr "verwachte aankomsttijd: --"
 msgid "ETA: N/A"
 msgstr "verwachte aankomsttijd: n.v.t"
 
+msgid "EXIF Metadata"
+msgstr ""
+
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1206
 msgid "Edit"
 msgstr "Bewerken"
+
+msgid "Edit (F4)"
+msgstr ""
 
 msgid "Edit - %s%s"
 msgstr ""
@@ -3348,6 +3342,12 @@ msgstr "Favoriete tabbladen"
 msgid "Favorites configuration"
 msgstr "Favorieten configuratie"
 
+msgid "Feed to &listbox"
+msgstr ""
+
+msgid "Feed to listbox"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1199
 #: src/atbcmder/ui/main_window.py:2090
 #: src/atbcmder/core/tree_model.py:165
@@ -3673,6 +3673,9 @@ msgstr "Passend"
 msgid "Fit height"
 msgstr "Pas hoogte"
 
+msgid "Fit to Window"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:124
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:126
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:420
@@ -3697,10 +3700,6 @@ msgstr "Platte knoppen"
 msgid "Flat view"
 msgstr "Vlak zicht"
 
-#: cmd:cm_FlatViewSel:0
-msgid "Flat view (selected directories)"
-msgstr "Platte weergave (geselecteerde mappen)"
-
 #: src/atbcmder/core/fs_model.py:1739
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
@@ -3708,6 +3707,9 @@ msgid ""
 msgstr ""
 "Platte weergave afgekapt bij %d bestanden - verklein de reikwijd"
 "te of verhoog de soft_cap in de instellingen"
+
+msgid "Flip Horizontal"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:214
 msgid "Focus Command Line"
@@ -4104,6 +4106,9 @@ msgstr ""
 msgid "Hex View"
 msgstr "Hex-weergave"
 
+msgid "Hide Main Window"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
 msgstr "Verberg het filterpaneel wanneer niet scherpgesteld"
@@ -4127,10 +4132,6 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
-msgstr "Horizontale dossierpanelen"
-
-#: cmd:cm_HorizontalFilePanels:0
-msgid "Horizontal file panels"
 msgstr "Horizontale dossierpanelen"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:451
@@ -4292,6 +4293,9 @@ msgstr "Installeren"
 msgid "Install Application/Plugin"
 msgstr "Installeer applicatie/plug-in"
 
+msgid "Install Complete"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:246
 #: src/atbcmder/ui/options/page_hotkeys.py:247
 msgid "Install DSX Plugin"
@@ -4337,6 +4341,9 @@ msgstr "Ongeldige URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Ongeldig VFS-pad: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1336
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -5107,14 +5114,6 @@ msgstr "Naam:"
 msgid "Natural (numeric) sorting"
 msgstr "Natuurlijke (numerieke) sortering"
 
-#: cmd:cm_ViewHistoryPrev:0
-msgid "Navigate history back"
-msgstr "Navigeer terug in de geschiedenis"
-
-#: cmd:cm_ViewHistoryNext:0
-msgid "Navigate history forward"
-msgstr "Navigeer de geschiedenis vooruit"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:136
 #: cmd:cm_GoToUp:0
 msgid "Navigate up"
@@ -5522,14 +5521,6 @@ msgstr "Open met"
 msgid "Open drive"
 msgstr "Open schijf"
 
-#: cmd:cm_LeftOpenDrives:0
-msgid "Open drive list on left panel"
-msgstr "Open de stationslijst in het linkerpaneel"
-
-#: cmd:cm_RightOpenDrives:0
-msgid "Open drive list on right panel"
-msgstr "Open de stationslijst in het rechterpaneel"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 #: cmd:cm_Open:0
 msgid "Open file/folder"
@@ -5713,6 +5704,9 @@ msgstr "OptiesBoom"
 msgid "OptionsView"
 msgstr "OptiesBekijken"
 
+msgid "Original Size"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:77
 msgid "Other options"
 msgstr "Andere opties"
@@ -5846,16 +5840,8 @@ msgstr "Plakken"
 msgid "Paste From Clipboard"
 msgstr "Plakken vanaf klembord"
 
-#: cmd:cm_PasteAsMove:0
-msgid "Paste as move"
-msgstr "Plakken als verplaatsing"
-
 #: src/atbcmder/ui/options/page_hotkeys.py:177
 msgid "Paste from Clipboard"
-msgstr "Plakken vanaf klembord"
-
-#: cmd:cm_PasteFromClipboard:0
-msgid "Paste from clipboard"
 msgstr "Plakken vanaf klembord"
 
 #: src/atbcmder/core/fs_model.py:75
@@ -5931,6 +5917,9 @@ msgid "Play Wave File"
 msgstr "Wave-bestand afspelen"
 
 msgid "Play in background"
+msgstr ""
+
+msgid "Play/Pause Slideshow"
 msgstr ""
 
 msgid "Playback Speed ([ / ])"
@@ -6096,6 +6085,9 @@ msgstr "Eigenschappen - %s"
 #: cmd:cm_SetFileProperties:0
 msgid "Properties / attributes"
 msgstr "Eigenschappen / attributen"
+
+msgid "Property"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:122
 #: src/atbcmder/ui/network_connection_dialog.py:83
@@ -6303,6 +6295,9 @@ msgstr "VernieuwenNeeClear"
 msgid "Regex"
 msgstr ""
 
+msgid "Regular Expression"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "Relative"
 msgstr "Relatief"
@@ -6403,10 +6398,6 @@ msgstr "Hernoeming gekopieerd"
 #: cmd:cm_Rename:0
 msgid "Rename selected file"
 msgstr "Hernoem het geselecteerde bestand"
-
-#: cmd:cm_RenameOnly:0
-msgid "Rename selected file (inline)"
-msgstr "Hernoem het geselecteerde bestand (inline)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 #: cmd:cm_RenameNoDialog:0
@@ -6583,6 +6574,12 @@ msgid "Rotate 90° (R)"
 msgstr ""
 
 msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
 msgstr ""
 
 msgid "Rotate: %d°"
@@ -6819,16 +6816,15 @@ msgstr "Zoekconfiguratie"
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
+msgid "Search Results"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
 msgstr "Zoek hoofdletters/kleine letters"
 
 msgid "Search configuration is available via the search dialog options."
 msgstr "Zoekconfiguratie is beschikbaar via de opties van de zoekdialoog."
-
-#: cmd:cm_Search:0
-msgid "Search files"
-msgstr "Zoek bestanden"
 
 #: src/atbcmder/ui/search_dlg.py:296
 msgid "Search finished. %d %s found."
@@ -6908,6 +6904,9 @@ msgstr "ZoekInVolgende"
 #: cmd:cm_SearchInPrev:0
 msgid "SearchInPrev"
 msgstr "ZoekenInVorige"
+
+msgid "Searching Spotlight..."
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:5280
 msgid "Searching with Spotlight..."
@@ -7042,10 +7041,6 @@ msgstr ""
 msgid "Select all"
 msgstr "Selecteer alles"
 
-#: cmd:cm_MarkMarkAll:0
-msgid "Select all items in current panel"
-msgstr "Selecteer alle items in het huidige paneel"
-
 #: src/atbcmder/ui/options/page_hotkeys.py:257
 msgid "Select by Attributes"
 msgstr "Selecteer op attributen"
@@ -7095,10 +7090,6 @@ msgstr "Selecteer programma"
 
 msgid "Select tab set:"
 msgstr "Selecteer tabbladgroep:"
-
-#: cmd:cm_SelectAll:0
-msgid "SelectAll"
-msgstr "Selecteer Alles"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 #: cmd:cm_SelectSave:0
@@ -7637,10 +7628,6 @@ msgstr "Toon caret"
 msgid "Show changelog"
 msgstr "Wijzigingenlog tonen"
 
-#: cmd:cm_ShowCmdLineHistory:0
-msgid "Show command line history"
-msgstr "Toon opdrachtregelgeschiedenis"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 #: cmd:cm_DirHistory:0
 msgid "Show directory history"
@@ -7698,13 +7685,17 @@ msgstr "Systeeminformatie weergeven"
 msgid "Show tab options"
 msgstr "Tabbladopties weergeven"
 
-#: cmd:cm_ShowTabsList:0
-msgid "Show tabs list"
-msgstr "Lijst met tabbladen weergeven"
-
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
 msgstr "Toon transparantie"
+
+msgid "Show vertical toolbar (restart required)"
+msgstr ""
+
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1553
 msgid "Show/Hide &Toolbar"
@@ -8130,11 +8121,6 @@ msgstr "Begin bij:"
 msgid "Start Rename"
 msgstr "Begin met Hernoemen"
 
-#: src/atbcmder/ui/search_dlg.py:217
-#: src/atbcmder/ui/search_dlg.py:335
-msgid "Start Search"
-msgstr "Zoekopdracht starten"
-
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
 msgstr "Starten/afsluiten"
@@ -8165,6 +8151,9 @@ msgstr "Stop"
 #: src/atbcmder/ui/options/page_hotkeys.py:458
 msgid "Stop Copy Operation"
 msgstr "Stop de kopieerbewerking"
+
+msgid "Stop Search"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 #: cmd:cm_StopCopy:0
@@ -8913,10 +8902,6 @@ msgstr "Groep uitvinken"
 msgid "Unmark group by pattern"
 msgstr "Deselecteer groeperen op patroon"
 
-#: cmd:cm_UnmarkAll:0
-msgid "UnmarkAll"
-msgstr "Markeer alles"
-
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 #: cmd:cm_UnmarkEverything:0
 msgid "UnmarkEverything"
@@ -8941,6 +8926,16 @@ msgstr ""
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "Update-URL niet geconfigureerd."
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr ""
 
 #: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
@@ -9048,6 +9043,9 @@ msgstr "Video"
 #: src/atbcmder/ui/main_window.py:1201
 msgid "View"
 msgstr "Overzicht"
+
+msgid "View (F3)"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
@@ -9388,10 +9386,19 @@ msgstr "[Semantisch] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2-pad:"
 
+msgid "days"
+msgstr ""
+
 #: src/atbcmder/ui/search_dlg.py:150
 #: src/atbcmder/ui/search_dlg.py:323
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "bijv. *.txt; *.py (puntkomma gescheiden)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -9500,6 +9507,9 @@ msgstr ""
 msgid "● Modified"
 msgstr ""
 
+msgid "⚡️ Spotlight searching..."
+msgstr ""
+
 #: src/atbcmder/ui/connection_manager_dialog.py:277
 msgid "➕ New"
 msgstr "➕ Nieuw"
@@ -9531,20 +9541,4 @@ msgstr "🔗Verbind"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Verwijderen"
-
-msgid ""
-msgstr ""
-
-msgid ""
-"Update downloaded successfully. Do you want to install it now?\n"
-"(Please restart ATBCmder manually after installation)"
-msgstr ""
-
-msgid "Install Complete"
-msgstr ""
-
-msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
-msgstr ""
 

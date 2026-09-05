@@ -7681,6 +7681,14 @@ msgstr ""
 msgid "Show Vertical Tabs"
 msgstr ""
 
+#: src/atbcmder/ui/options/page_toolbar.py:617
+msgid "Show vertical toolbar (restart required)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_toolbar.py:619
+msgid "Show vertical toolbar between file panels. Requires restarting ATBCmder to take effect."
+msgstr ""
+
 #: src/atbcmder/ui/options/page_tabs.py:95
 msgid "Show asterisk (*) for locked tabs"
 msgstr ""

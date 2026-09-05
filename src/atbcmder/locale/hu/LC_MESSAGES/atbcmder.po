@@ -52,6 +52,9 @@ msgstr "%d/%d fájl kész."
 msgid "%d results via %s"
 msgstr "%d találat %s alapján"
 
+msgid "%d search result(s)"
+msgstr ""
+
 msgid "%s $"
 msgstr "%s $"
 
@@ -93,6 +96,9 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Összes fül másolása a szemközti panelre (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 msgid "&Edit"
 msgstr ""
 
@@ -110,6 +116,9 @@ msgstr ""
 
 msgid "&Flat view"
 msgstr "Lapos nézet"
+
+msgid "&Go to File"
+msgstr ""
 
 msgid "&Go to Line..."
 msgstr ""
@@ -190,6 +199,12 @@ msgstr "Kere&sés..."
 msgid "&Show"
 msgstr "Megjele&nítés"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 msgid "&Tabs"
 msgstr "La&pok"
 
@@ -229,6 +244,9 @@ msgstr "... és további %d hiba"
 
 msgid "... and %d more errors."
 msgstr "... és további %d hiba."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 msgid "1.44 MB (Floppy)"
 msgstr "1.44 MB (Floppy)"
@@ -733,16 +751,8 @@ msgstr "Számítsa ki a helyet"
 msgid "Calculate checksum"
 msgstr "Ellenőrző összeg számítása"
 
-#: cmd:cm_CalculateSpace:0
-msgid "Calculate selected directory space"
-msgstr "A kiválasztott könyvtárterület kiszámítása"
-
 msgid "Calculate space"
 msgstr "Számítsa ki a helyet"
-
-#: cmd:cm_CountDirContent:0
-msgid "Calculate space occupied by directories"
-msgstr "Számítsa ki a könyvtárak által elfoglalt területet"
 
 msgid "Calculate statistics"
 msgstr "Statisztikák számítása"
@@ -1102,10 +1112,6 @@ msgstr "Hasonlítsa össze a könyvtárakat"
 msgid "Compare files"
 msgstr "Hasonlítsa össze a fájlokat"
 
-#: cmd:cm_CompareFiles:0
-msgid "Compare files by content"
-msgstr "Hasonlítsa össze a fájlokat tartalom szerint"
-
 msgid "Compare subdirectories"
 msgstr "Alkonyvtárak összehasonlítása"
 
@@ -1267,10 +1273,6 @@ msgid "Configure an AI provider before using Semantic Filter."
 msgstr ""
 "A szemantikus szűrő használata előtt állítson be egy AI-szolgált"
 "atót."
-
-#: cmd:cm_ConfigDirHotList:0
-msgid "Configure directory hotlist"
-msgstr "Címtár hotlist konfigurálása"
 
 msgid "Configure..."
 msgstr "Beállítás..."
@@ -1510,14 +1512,6 @@ msgstr "Másolás balra"
 msgid "Copy to Right"
 msgstr "Másolás jobbra"
 
-#: cmd:cm_CopyToClipboard:0
-msgid "Copy to clipboard"
-msgstr "Másolás a vágólapra"
-
-#: cmd:cm_CopySamePanel:0
-msgid "Copy to same panel"
-msgstr "Másolás ugyanarra a panelre"
-
 msgid "Copy without confirmation"
 msgstr "Másolás megerősítés nélkül"
 
@@ -1619,10 +1613,6 @@ msgstr "Naplófájl létrehozása:"
 msgid "Create and Edit New File"
 msgstr "Új fájl létrehozása és szerkesztése"
 
-#: cmd:cm_EditNew:0
-msgid "Create and edit new file"
-msgstr "Új fájl létrehozása és szerkesztése"
-
 msgid "Create archive file:"
 msgstr "Archívum létrehozása:"
 
@@ -1683,10 +1673,6 @@ msgstr "A kijelöltek kivágása a vágólapra"
 msgid "Cut Selection"
 msgstr "Kijelölés kivágása"
 
-#: cmd:cm_CutToClipboard:0
-msgid "Cut to clipboard"
-msgstr "Vágás vágólapra"
-
 msgid "CutToClipboard"
 msgstr "CutToClipboard"
 
@@ -1725,6 +1711,9 @@ msgstr "Hibakeresési mód"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:357
 msgid "Decrease font size"
 msgstr "Csökkentse a betűméretet"
+
+msgid "Deep Scan"
+msgstr ""
 
 msgid "Default"
 msgstr "Alapértelmezett"
@@ -1828,10 +1817,6 @@ msgstr "Azonos kiterjesztés kijelölésének megszüntetése"
 msgid "Deselect all"
 msgstr "Összes kijelölés megszüntetése"
 
-#: cmd:cm_MarkUnmarkAll:0
-msgid "Deselect all items in current panel"
-msgstr "Törölje az összes elem kijelölését az aktuális panelen"
-
 msgid "Deselected"
 msgstr "Kijelölés megszüntetve"
 
@@ -1873,6 +1858,9 @@ msgstr ""
 
 msgid "Directory hotlist configuration"
 msgstr "Könyvtár kedvencek konfigurációja"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 msgid "DirectoryHotlist"
 msgstr "DirectoryHotlist"
@@ -2038,11 +2026,17 @@ msgstr "Várható idő: --"
 msgid "ETA: N/A"
 msgstr "Várható idő: N/A"
 
+msgid "EXIF Metadata"
+msgstr ""
+
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr ""
 
 msgid "Edit"
 msgstr "Szerkesztés"
+
+msgid "Edit (F4)"
+msgstr ""
 
 msgid "Edit - %s%s"
 msgstr ""
@@ -2446,6 +2440,12 @@ msgstr "Kedvenc lapok"
 msgid "Favorites configuration"
 msgstr "Kedvencek konfigurációja"
 
+msgid "Feed to &listbox"
+msgstr ""
+
+msgid "Feed to listbox"
+msgstr ""
+
 msgid "File"
 msgstr "Fájl"
 
@@ -2673,6 +2673,9 @@ msgstr "Illeszkedés"
 msgid "Fit height"
 msgstr "Igazítás magassághoz"
 
+msgid "Fit to Window"
+msgstr ""
+
 msgid "Fit width"
 msgstr "Igazítás szélességhez"
 
@@ -2688,16 +2691,15 @@ msgstr "Lapos gombok"
 msgid "Flat view"
 msgstr "Lapos kilátás"
 
-#: cmd:cm_FlatViewSel:0
-msgid "Flat view (selected directories)"
-msgstr "Lapos nézet (kiválasztott könyvtárak)"
-
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
 "Lapos nézet %d fájlnál csonkolva – szűkítse a hatókört, vagy eme"
 "lje fel a soft_cap értéket a beállításokban"
+
+msgid "Flip Horizontal"
+msgstr ""
 
 msgid "Focus Command Line"
 msgstr "Fókusz Parancssor"
@@ -2970,6 +2972,9 @@ msgstr ""
 msgid "Hex View"
 msgstr "Hex nézet"
 
+msgid "Hide Main Window"
+msgstr ""
+
 msgid "Hide filter panel when not focused"
 msgstr "Szűrőpanel elrejtése, ha nincs fókuszban"
 
@@ -2986,10 +2991,6 @@ msgid "Home (~)"
 msgstr ""
 
 msgid "Horizontal File Panels"
-msgstr "Vízszintes fájlpanelek"
-
-#: cmd:cm_HorizontalFilePanels:0
-msgid "Horizontal file panels"
 msgstr "Vízszintes fájlpanelek"
 
 msgid "Host is required."
@@ -3105,6 +3106,9 @@ msgstr "Telepítés"
 msgid "Install Application/Plugin"
 msgstr "Alkalmazás/bővítmény telepítése"
 
+msgid "Install Complete"
+msgstr ""
+
 msgid "Install DSX Plugin"
 msgstr "Telepítse a DSX plugint"
 
@@ -3139,6 +3143,9 @@ msgstr "Érvénytelen URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Érvénytelen VFS elérési út: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 msgid "Invert Selection"
 msgstr "Kijelölés megfordítása"
@@ -3691,14 +3698,6 @@ msgstr "Név:"
 msgid "Natural (numeric) sorting"
 msgstr "Természetes (numerikus) rendezés"
 
-#: cmd:cm_ViewHistoryPrev:0
-msgid "Navigate history back"
-msgstr "Navigáljon vissza az előzményekhez"
-
-#: cmd:cm_ViewHistoryNext:0
-msgid "Navigate history forward"
-msgstr "Előre navigálás az előzményekben"
-
 msgid "Navigate up"
 msgstr "Ugrás feljebb"
 
@@ -4006,14 +4005,6 @@ msgstr "Társítás"
 msgid "Open drive"
 msgstr "Meghajtó megnyitása"
 
-#: cmd:cm_LeftOpenDrives:0
-msgid "Open drive list on left panel"
-msgstr "Nyissa meg a meghajtólistát a bal oldali panelen"
-
-#: cmd:cm_RightOpenDrives:0
-msgid "Open drive list on right panel"
-msgstr "Nyissa meg a meghajtólistát a jobb oldali panelen"
-
 msgid "Open file/folder"
 msgstr "Fájl/mappa megnyitása"
 
@@ -4133,6 +4124,9 @@ msgstr "OptionsTree"
 msgid "OptionsView"
 msgstr "OptionsView"
 
+msgid "Original Size"
+msgstr ""
+
 msgid "Other options"
 msgstr "Egyéb beállítások"
 
@@ -4214,15 +4208,7 @@ msgstr "Beillesztés"
 msgid "Paste From Clipboard"
 msgstr "Beillesztés a vágólapról"
 
-#: cmd:cm_PasteAsMove:0
-msgid "Paste as move"
-msgstr "Beillesztés mozgásként"
-
 msgid "Paste from Clipboard"
-msgstr "Beillesztés a vágólapról"
-
-#: cmd:cm_PasteFromClipboard:0
-msgid "Paste from clipboard"
 msgstr "Beillesztés a vágólapról"
 
 msgid "Path"
@@ -4274,6 +4260,9 @@ msgid "Play Wave File"
 msgstr "Játssz Wave fájlt"
 
 msgid "Play in background"
+msgstr ""
+
+msgid "Play/Pause Slideshow"
 msgstr ""
 
 msgid "Playback Speed ([ / ])"
@@ -4390,6 +4379,9 @@ msgstr "Tulajdonságok - %s"
 
 msgid "Properties / attributes"
 msgstr "Tulajdonságok / attribútumok"
+
+msgid "Property"
+msgstr ""
 
 msgid "Protocol:"
 msgstr "Protokoll:"
@@ -4520,6 +4512,9 @@ msgstr "RefreshNoClear"
 msgid "Regex"
 msgstr ""
 
+msgid "Regular Expression"
+msgstr ""
+
 msgid "Relative"
 msgstr "Rokon"
 
@@ -4586,10 +4581,6 @@ msgstr "Másolt fájlok átnevezése"
 
 msgid "Rename selected file"
 msgstr "Kijelölt fájl átnevezése"
-
-#: cmd:cm_RenameOnly:0
-msgid "Rename selected file (inline)"
-msgstr "A kiválasztott fájl átnevezése (inline)"
 
 msgid "RenameNoDialog"
 msgstr "RenameNoDialog"
@@ -4725,6 +4716,12 @@ msgid "Rotate 90° (R)"
 msgstr ""
 
 msgid "Rotate 90° Clockwise"
+msgstr ""
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
 msgstr ""
 
 msgid "Rotate: %d°"
@@ -4901,6 +4898,9 @@ msgstr "Keresési beállítások"
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
+msgid "Search Results"
+msgstr ""
+
 msgid "Search case"
 msgstr "Kis/nagybetű érzékeny keresés"
 
@@ -4908,10 +4908,6 @@ msgid "Search configuration is available via the search dialog options."
 msgstr ""
 "A keresési beállítások a keresési párbeszédpanel opcióiban érhet"
 "ők el."
-
-#: cmd:cm_Search:0
-msgid "Search files"
-msgstr "Fájlok keresése"
 
 msgid "Search finished. %d %s found."
 msgstr "Keresés befejeződött. %d %s találat."
@@ -4963,6 +4959,9 @@ msgstr "SearchInNext"
 
 msgid "SearchInPrev"
 msgstr "SearchInPrev"
+
+msgid "Searching Spotlight..."
+msgstr ""
 
 msgid "Searching with Spotlight..."
 msgstr "Keresés Spotlight segítségével..."
@@ -5068,10 +5067,6 @@ msgstr ""
 msgid "Select all"
 msgstr "Összes kijelölése"
 
-#: cmd:cm_MarkMarkAll:0
-msgid "Select all items in current panel"
-msgstr "Válassza ki az összes elemet az aktuális panelen"
-
 msgid "Select by Attributes"
 msgstr "Válassza ki az attribútumok alapján"
 
@@ -5107,10 +5102,6 @@ msgstr "Program kiválasztása"
 
 msgid "Select tab set:"
 msgstr "Fülkészlet kiválasztása:"
-
-#: cmd:cm_SelectAll:0
-msgid "SelectAll"
-msgstr "Select All"
 
 msgid "SelectSave"
 msgstr "Válassza a Mentés lehetőséget"
@@ -5501,10 +5492,6 @@ msgstr "Kurzor mutatása"
 msgid "Show changelog"
 msgstr "Változások listája"
 
-#: cmd:cm_ShowCmdLineHistory:0
-msgid "Show command line history"
-msgstr "Parancssori előzmények megjelenítése"
-
 msgid "Show directory history"
 msgstr "Könyvtár előzmények"
 
@@ -5541,12 +5528,18 @@ msgstr "Rendszerinformációk"
 msgid "Show tab options"
 msgstr "Lapbeállítások megjelenítése"
 
-#: cmd:cm_ShowTabsList:0
-msgid "Show tabs list"
-msgstr "Laplista megjelenítése"
-
 msgid "Show transparency"
 msgstr "Átlátszóság mutatása"
+
+msgid "Show vertical toolbar (restart required)"
+msgstr "Függőleges eszköztár megjelenítése (újraindítás szükséges)"
+
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
+"Függőleges eszköztár megjelenítése a fájlpanelek között. Az ATBC"
+"mder újraindítása szükséges."
 
 msgid "Show/Hide &Toolbar"
 msgstr "Eszköztár megjelenítése/elrejtése(&T)"
@@ -5812,9 +5805,6 @@ msgstr "Indítás itt:"
 msgid "Start Rename"
 msgstr "Átnevezés indítása"
 
-msgid "Start Search"
-msgstr "Keresés indítása"
-
 msgid "Start/shutdown"
 msgstr "Indítás/leállítás"
 
@@ -5829,6 +5819,9 @@ msgstr "Állj"
 
 msgid "Stop Copy Operation"
 msgstr "A másolási művelet leállítása"
+
+msgid "Stop Search"
+msgstr ""
 
 msgid "StopCopy"
 msgstr "StopCopy"
@@ -6369,10 +6362,6 @@ msgstr "Csoport kijelölésének megszüntetése"
 msgid "Unmark group by pattern"
 msgstr "Csoport kijelölésének megszüntetése minta szerint"
 
-#: cmd:cm_UnmarkAll:0
-msgid "UnmarkAll"
-msgstr "Minden jelölés törlése"
-
 msgid "UnmarkEverything"
 msgstr "Minden jelölés törlése"
 
@@ -6394,6 +6383,16 @@ msgstr ""
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
 msgstr "A frissítési URL nincs konfigurálva."
+
+msgid ""
+"Update downloaded successfully. Do you want to install it now?\n"
+"(Please restart ATBCmder manually after installation)"
+msgstr ""
+
+msgid ""
+"Update installed successfully. Please restart ATBCmder manually "
+"to apply the changes."
+msgstr ""
 
 msgid "Updated files position:"
 msgstr "Frissített fájlok pozíciója:"
@@ -6468,6 +6467,9 @@ msgstr "Videó"
 
 msgid "View"
 msgstr "Nézet"
+
+msgid "View (F3)"
+msgstr ""
 
 msgid "View - %s"
 msgstr "Megtekintés - %s"
@@ -6711,8 +6713,17 @@ msgstr "[Szemantikus] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2 útvonal:"
 
+msgid "days"
+msgstr ""
+
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "pl. *.txt; *.py (pontosvesszővel elválasztva)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:122
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -6808,6 +6819,9 @@ msgstr ""
 msgid "● Modified"
 msgstr ""
 
+msgid "⚡️ Spotlight searching..."
+msgstr ""
+
 msgid "➕ New"
 msgstr "➕ Új"
 
@@ -6831,20 +6845,4 @@ msgstr "🔗 Csatlakozás"
 
 msgid "🗑 Delete"
 msgstr "🗑 Törlés"
-
-msgid ""
-msgstr ""
-
-msgid ""
-"Update downloaded successfully. Do you want to install it now?\n"
-"(Please restart ATBCmder manually after installation)"
-msgstr ""
-
-msgid "Install Complete"
-msgstr ""
-
-msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
-msgstr ""
 

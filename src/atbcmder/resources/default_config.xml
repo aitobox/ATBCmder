@@ -615,10 +615,11 @@
   </Item>
   <Item Value="" Key="System/LastVersion"/>
   <Item Key="middle_toolbar">
+    <show_toolbar Value="false"/>
+    <use_classic_splitter Value="true"/>
     <bar_size Value="24"/>
     <icon_size Value="24"/>
     <flat_buttons Value="true"/>
     <show_captions Value="false"/>
-    <use_classic_splitter Value="false"/>
   </Item>
 </CONFIG>

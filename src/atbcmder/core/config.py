@@ -183,6 +183,12 @@ _DEFAULTS: dict[str, Any] = {
         "flat_buttons": True,
         "show_captions": False,
     },
+    "middle_toolbar": {
+        "bar_size": 24,
+        "icon_size": 24,
+        "flat_buttons": True,
+        "show_captions": False,
+    },
     "packer": {
         "default_format": "zip",
         "seven_zip_path": "7z",

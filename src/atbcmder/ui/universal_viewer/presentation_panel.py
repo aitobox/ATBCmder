@@ -2,17 +2,20 @@
 from __future__ import annotations
 
 import base64
+import bisect
 import html
 import os
 import re
 import zipfile
-from typing import Optional
+from typing import Any, Optional
 
-from PySide6.QtCore import QEvent, QObject, Qt
+from PySide6.QtCore import QEvent, QObject, QPoint, QTimer, Qt
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QPushButton,
+    QSpinBox,
     QTextBrowser,
     QVBoxLayout,
     QWidget,
@@ -27,7 +30,7 @@ _PPT_CSS = """
 <style>
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f4f5f7;
+    background-color: #f1f3f5;
     color: #24292e;
     padding: 24px;
     margin: 0;
@@ -36,17 +39,18 @@ body {
     background: #ffffff;
     border: 1px solid #d0d7de;
     border-radius: 8px;
-    padding: 24px 32px;
-    margin-bottom: 24px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    max-width: 820px;
-    margin-left: auto;
-    margin-right: auto;
+    padding: 28px 36px;
+    margin: 0 auto 24px auto;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    max-width: 860px;
 }
 .slide-header {
     border-bottom: 2px solid #0969da;
-    padding-bottom: 8px;
-    margin-bottom: 16px;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+.slide-badge-row {
+    margin-bottom: 8px;
 }
 .slide-badge {
     display: inline-block;
@@ -54,65 +58,402 @@ body {
     color: #ffffff;
     font-size: 11px;
     font-weight: 600;
-    padding: 2px 8px;
+    padding: 2px 10px;
     border-radius: 12px;
-    margin-bottom: 6px;
+}
+.slide-subtag {
+    display: inline-block;
+    background-color: #eef2f8;
+    color: #0969da;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    letter-spacing: 0.5px;
 }
 .slide-title {
-    font-size: 1.5em;
+    font-size: 1.55em;
     font-weight: 700;
     color: #1f2328;
     margin: 4px 0 0 0;
+    line-height: 1.3;
 }
 .slide-body {
     font-size: 14px;
     line-height: 1.6;
-    color: #333333;
-}
-.slide-body ul {
-    padding-left: 24px;
-    margin: 8px 0;
-}
-.slide-body li {
-    margin-bottom: 6px;
-}
-.slide-notes {
-    margin-top: 18px;
-    padding: 10px 14px;
-    background-color: #f6f8fa;
-    border-left: 4px solid #8c959f;
-    border-radius: 0 4px 4px 0;
-    font-size: 12px;
-    color: #57606a;
-}
-.notes-title {
-    font-weight: 600;
-    margin-bottom: 4px;
     color: #24292e;
 }
-table {
+.slide-col-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 10px 0;
+}
+.slide-row-item {
+    margin: 8px 0;
+}
+.card-num {
+    display: inline-block;
+    font-size: 1.25em;
+    font-weight: 700;
+    color: #0969da;
+    margin-right: 6px;
+}
+.card-heading {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 4px 0;
+}
+.card-subheading {
+    font-size: 0.9em;
+    font-weight: 500;
+    color: #64748b;
+    margin: 2px 0 4px 0;
+}
+.card-text {
+    font-size: 13.5px;
+    color: #334155;
+    margin: 4px 0;
+    line-height: 1.55;
+}
+.slide-meta-row {
+    margin: 12px 0 4px 0;
+}
+.slide-meta {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-right: 8px;
+    margin-bottom: 6px;
+}
+.slide-table-container {
+    margin: 14px 0;
+}
+.slide-table {
     border-collapse: collapse;
     width: 100%;
-    margin: 12px 0;
 }
-th, td {
-    border: 1px solid #d0d7de;
-    padding: 6px 10px;
+.slide-table th, .slide-table td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
     text-align: left;
     font-size: 13px;
 }
-th {
-    background-color: #f6f8fa;
+.slide-table th {
+    background-color: #f1f5f9;
     font-weight: 600;
+    color: #1e293b;
 }
-img {
+.slide-table tr:nth-child(even) td {
+    background-color: #f8fafc;
+}
+.slide-image-wrap {
+    text-align: center;
+    margin: 14px 0;
+}
+.slide-image-wrap img {
     max-width: 100%;
     height: auto;
-    border-radius: 4px;
-    margin: 8px auto;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.slide-notes {
+    margin-top: 20px;
+    padding: 12px 16px;
+    background-color: #f8fafc;
+    border-left: 4px solid #0969da;
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+    color: #475569;
+}
+.notes-title {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+ul {
+    padding-left: 24px;
+    margin: 8px 0;
+}
+li {
+    margin-bottom: 6px;
 }
 </style>
 """
+
+
+def _find_best_title(slide: Any, slide_h: int) -> tuple[str, str]:
+    """Identify the most prominent title and optional subtitle for a slide."""
+    if slide.shapes.title and slide.shapes.title.has_text_frame and slide.shapes.title.text.strip():
+        title = slide.shapes.title.text.strip()
+        sub = ""
+        for s in slide.shapes:
+            if s != slide.shapes.title and s.has_text_frame:
+                for p in s.text_frame.paragraphs:
+                    t = p.text.strip()
+                    if t and re.match(r"^(PART \d+|CONTENTS|第[一二三四五六七八九十]部分)$", t, re.I):
+                        sub = t
+                        break
+                if sub:
+                    break
+        return title, sub
+
+    candidates: list[tuple[float, float, float, str]] = []
+
+    def scan(s: Any) -> None:
+        if hasattr(s, "shapes"):
+            for sub in s.shapes:
+                scan(sub)
+        elif s.has_text_frame:
+            top = getattr(s, "top", 0) or 0
+            for p in s.text_frame.paragraphs:
+                txt = p.text.strip()
+                if not txt:
+                    continue
+                # Filter out boilerplate / templates / urls / slogans
+                if any(ign in txt for ign in [
+                    "某某公司", "企业标志", "PPT模板", "http://", "https://",
+                    "1ppt.com", "ibaotu.com", "泰/然/自/若",
+                ]):
+                    continue
+                if txt in {"合作", "创新", "共赢"}:
+                    continue
+                if re.match(r"^(\d{1,2}|[IVXLCDM]+|[一二三四五六七八九十壹贰叁肆伍陆柒捌玖拾])$", txt):
+                    continue
+
+                max_sz = 0.0
+                for r in p.runs:
+                    if r.font and r.font.size:
+                        max_sz = max(max_sz, r.font.size.pt)
+
+                score = max_sz * 2.0
+                if top < slide_h * 0.45:
+                    score += 25.0
+                if 2 <= len(txt) <= 30:
+                    score += 20.0
+                elif len(txt) > 60:
+                    score -= 40.0
+
+                candidates.append((score, max_sz, top, txt))
+
+    for s in slide.shapes:
+        scan(s)
+
+    if not candidates:
+        return tr("Untitled Slide"), ""
+
+    candidates.sort(key=lambda c: -c[0])
+    main_title = candidates[0][3]
+    sub_title = ""
+
+    for c in candidates[1:]:
+        cand_txt = c[3]
+        if cand_txt != main_title:
+            if re.match(r"^(PART \d+|CONTENTS|第[一二三四五六七八九十]部分)$", cand_txt, re.I) or (
+                len(cand_txt) <= 15 and c[2] < slide_h * 0.4
+            ):
+                sub_title = cand_txt
+                break
+
+    return main_title, sub_title
+
+
+def _format_slide_content(slide: Any, main_title: str, sub_title: str, slide_w: int, slide_h: int) -> str:
+    body_html: list[str] = []
+    meta_items: list[str] = []
+
+    shapes = list(slide.shapes)
+    shapes.sort(key=lambda s: (getattr(s, "top", 0) or 0, getattr(s, "left", 0) or 0))
+
+    has_body_groups = any(hasattr(s, "shapes") for s in shapes if (getattr(s, "top", 0) or 0) >= 1.5 * 914400)
+
+    def extract_leaf_items(s: Any) -> list[tuple[str, Any]]:
+        res: list[tuple[str, Any]] = []
+        if hasattr(s, "shapes"):
+            children = list(s.shapes)
+            children.sort(key=lambda c: (getattr(c, "top", 0) or 0, getattr(c, "left", 0) or 0))
+            for c in children:
+                res.extend(extract_leaf_items(c))
+        elif s.has_table:
+            res.append(("table", s.table))
+        elif hasattr(s, "image"):
+            w = getattr(s, "width", 0) or 0
+            h = getattr(s, "height", 0) or 0
+            top = getattr(s, "top", 0) or 0
+            left = getattr(s, "left", 0) or 0
+            is_bg = (w >= slide_w * 0.9 and h >= slide_h * 0.9 and top == 0 and left == 0)
+            if not is_bg:
+                res.append(("image", s.image))
+        elif s.has_text_frame:
+            for p in s.text_frame.paragraphs:
+                txt = p.text.strip()
+                if txt:
+                    max_sz = 0.0
+                    for r in p.runs:
+                        if r.font and r.font.size:
+                            max_sz = max(max_sz, r.font.size.pt)
+                    res.append(("text", txt, max_sz, p.level))
+        return res
+
+    def render_items(items: list[tuple[str, Any]], is_group: bool) -> str:
+        card_parts = []
+        for it in items:
+            if it[0] == "text":
+                t = it[1]
+                sz = it[2]
+                lvl = it[3]
+                esc = html.escape(t)
+                if re.match(r"^(\d{1,2}|[IVXLCDM]+|[一二三四五六七八九十壹贰叁肆伍陆柒捌玖拾])$", t):
+                    card_parts.append(f'<span class="card-num">{esc}</span>')
+                elif sz >= 20 or (len(t) <= 15 and any(k in t for k in ["标题", "回顾", "计划", "分析", "总结", "教训"])):
+                    card_parts.append(f'<div class="card-heading">{esc.replace(chr(10), " ")}</div>')
+                elif re.match(r"^[A-Za-z ]{3,30}$", t):
+                    card_parts.append(f'<div class="card-subheading">{esc}</div>')
+                elif lvl > 0 or t.startswith(("•", "-", "*")):
+                    clean_t = t.lstrip("•-* ").strip()
+                    card_parts.append(f'<ul><li>{html.escape(clean_t)}</li></ul>')
+                else:
+                    card_parts.append(f'<p class="card-text">{esc.replace(chr(10), " ")}</p>')
+            elif it[0] == "table":
+                tbl = it[1]
+                t_html = ['<div class="slide-table-container"><table class="slide-table">']
+                for r_idx, row in enumerate(tbl.rows):
+                    t_html.append('<tr>')
+                    tag = 'th' if r_idx == 0 else 'td'
+                    for cell in row.cells:
+                        c_text = html.escape(cell.text.strip())
+                        t_html.append(f'<{tag}>{c_text}</{tag}>')
+                    t_html.append('</tr>')
+                t_html.append('</table></div>')
+                card_parts.append(''.join(t_html))
+            elif it[0] == "image":
+                try:
+                    img = it[1]
+                    blob = img.blob
+                    if blob and len(blob) <= 20 * 1024 * 1024:
+                        ct = getattr(img, "content_type", "image/png")
+                        b64 = base64.b64encode(blob).decode("ascii")
+                        card_parts.append(f'<div class="slide-image-wrap"><img src="data:{ct};base64,{b64}"/></div>')
+                except Exception:
+                    pass
+
+        if card_parts:
+            tag_cls = "slide-col-card" if is_group else "slide-row-item"
+            return f'<div class="{tag_cls}">{" ".join(card_parts)}</div>'
+        return ""
+
+    if not has_body_groups:
+        header_shapes = []
+        body_shapes = []
+        for s in shapes:
+            if s == slide.shapes.title:
+                continue
+            top = getattr(s, "top", 0) or 0
+            if top < 1.5 * 914400:
+                header_shapes.append(s)
+            else:
+                body_shapes.append(s)
+
+        for s in header_shapes:
+            items = extract_leaf_items(s)
+            filt = []
+            for it in items:
+                if it[0] == "text":
+                    t = it[1]
+                    if t == main_title or t == sub_title or any(ign in t for ign in [
+                        "某某公司", "企业标志", "PPT模板", "http://", "https://",
+                        "1ppt.com", "ibaotu.com", "泰/然/自/若",
+                    ]):
+                        continue
+                    if re.match(r"^(汇报[：:]|时间[：:]|演讲者[：:]|作者[：:]|日期[：:])", t):
+                        meta_items.append(t)
+                        continue
+                    filt.append(it)
+                else:
+                    filt.append(it)
+            res = render_items(filt, False)
+            if res:
+                body_html.append(res)
+
+        # Cluster body shapes horizontally by center_x
+        positioned_items = []
+        for s in body_shapes:
+            left = getattr(s, "left", 0) or 0
+            top = getattr(s, "top", 0) or 0
+            w = getattr(s, "width", 0) or 0
+            center_x = (left + w / 2) / 914400
+            items = extract_leaf_items(s)
+            filt = []
+            for it in items:
+                if it[0] == "text":
+                    t = it[1]
+                    if t == main_title or t == sub_title or any(ign in t for ign in [
+                        "某某公司", "企业标志", "PPT模板", "http://", "https://",
+                        "1ppt.com", "ibaotu.com", "泰/然/自/若",
+                    ]):
+                        continue
+                    if re.match(r"^(汇报[：:]|时间[：:]|演讲者[：:]|作者[：:]|日期[：:])", t):
+                        meta_items.append(t)
+                        continue
+                    filt.append(it)
+                else:
+                    filt.append(it)
+            if filt:
+                positioned_items.append((center_x, top / 914400, filt))
+
+        positioned_items.sort(key=lambda x: x[0])
+        clusters: list[dict[str, Any]] = []
+        for item in positioned_items:
+            placed = False
+            for c in clusters:
+                if abs(c["center_x"] - item[0]) < 1.2:
+                    c["items"].extend(item[2])
+                    c["center_x"] = (c["center_x"] + item[0]) / 2.0
+                    placed = True
+                    break
+            if not placed:
+                clusters.append({"center_x": item[0], "items": list(item[2])})
+        clusters.sort(key=lambda c: c["center_x"])
+
+        for c in clusters:
+            res = render_items(c["items"], True)
+            if res:
+                body_html.append(res)
+    else:
+        for s in shapes:
+            if s == slide.shapes.title:
+                continue
+            items = extract_leaf_items(s)
+            filt = []
+            for it in items:
+                if it[0] == "text":
+                    t = it[1]
+                    if t == main_title or t == sub_title or any(ign in t for ign in [
+                        "某某公司", "企业标志", "PPT模板", "http://", "https://",
+                        "1ppt.com", "ibaotu.com", "泰/然/自/若",
+                    ]):
+                        continue
+                    if re.match(r"^(汇报[：:]|时间[：:]|演讲者[：:]|作者[：:]|日期[：:])", t):
+                        meta_items.append(t)
+                        continue
+                    filt.append(it)
+                else:
+                    filt.append(it)
+            res = render_items(filt, hasattr(s, "shapes"))
+            if res:
+                body_html.append(res)
+
+    if meta_items:
+        meta_html = "".join(f'<span class="slide-meta">{html.escape(m)}</span>' for m in meta_items)
+        body_html.append(f'<div class="slide-meta-row">{meta_html}</div>')
+
+    return "".join(body_html)
 
 
 def _extract_printable_text(raw_bytes: bytes) -> str:
@@ -142,12 +483,16 @@ class PresentationPanel(BaseViewerPanel):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.filepath: str = ""
+        self._current_slide_idx: int = 1
+        self._total_slides: int = 0
+        self._slide_start_blocks: list[int] = []
+        self._is_jumping: bool = False
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
-        # Error / Notification banner
+        # 1. Error / Notification banner
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("ErrorBanner")
         self.error_banner.setStyleSheet(
@@ -162,11 +507,13 @@ class PresentationPanel(BaseViewerPanel):
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
-        # Central browser
+        # 2. Central browser
         self.browser = QTextBrowser(self)
+        self.browser.installEventFilter(self)
+        self.browser.verticalScrollBar().valueChanged.connect(self._on_scroll)
         layout.addWidget(self.browser)
 
-        # Search Bar
+        # 3. Search Bar
         self.search_bar = ViewerSearchBar(self)
         self.search_bar.hide()
         self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
@@ -175,9 +522,60 @@ class PresentationPanel(BaseViewerPanel):
         self.search_bar.closed.connect(self._on_search_closed)
         layout.addWidget(self.search_bar)
 
-        self._current_slide_idx: int = 1
-        self._total_slides: int = 0
-        self.browser.installEventFilter(self)
+        # 4. Bottom Footer / Navigation Toolbar
+        self.footer_widget = QWidget(self)
+        self.footer_widget.setObjectName("PresentationFooter")
+        self.footer_widget.setStyleSheet(
+            "QWidget#PresentationFooter { background-color: #f8f9fa; border-top: 1px solid #d0d7de; min-height: 32px; }"
+            "QPushButton { border: 1px solid #c0c6cc; border-radius: 3px; background-color: #ffffff; padding: 2px 6px; font-size: 11px; }"
+            "QPushButton:hover { background-color: #f0f2f5; border-color: #a0a6ac; }"
+            "QPushButton:pressed { background-color: #e2e5e8; }"
+            "QPushButton:disabled { background-color: #f6f8fa; color: #b0b8c0; border-color: #e1e4e8; }"
+            "QSpinBox { border: 1px solid #c0c6cc; border-radius: 3px; padding: 2px 4px; background-color: #ffffff; font-size: 12px; }"
+            "QLabel { font-size: 12px; color: #57606a; }"
+        )
+        footer_layout = QHBoxLayout(self.footer_widget)
+        footer_layout.setContentsMargins(8, 4, 8, 4)
+        footer_layout.setSpacing(6)
+
+        self.prev_btn = QPushButton("◀", self.footer_widget)
+        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.prev_btn.setAutoDefault(False)
+        self.prev_btn.setToolTip(tr("Previous Slide"))
+        self.prev_btn.setFixedWidth(28)
+        self.prev_btn.setEnabled(False)
+        self.prev_btn.clicked.connect(self.go_prev_slide)
+        footer_layout.addWidget(self.prev_btn)
+
+        self.slide_spin = QSpinBox(self.footer_widget)
+        self.slide_spin.setMinimum(1)
+        self.slide_spin.setMaximum(1)
+        self.slide_spin.setValue(1)
+        self.slide_spin.setFixedWidth(56)
+        self.slide_spin.setKeyboardTracking(False)
+        self.slide_spin.setToolTip(tr("Slide Number"))
+        self.slide_spin.valueChanged.connect(self.jump_to_slide)
+        footer_layout.addWidget(self.slide_spin)
+
+        self.total_lbl = QLabel("/ 1", self.footer_widget)
+        footer_layout.addWidget(self.total_lbl)
+
+        self.next_btn = QPushButton("▶", self.footer_widget)
+        self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.next_btn.setAutoDefault(False)
+        self.next_btn.setToolTip(tr("Next Slide"))
+        self.next_btn.setFixedWidth(28)
+        self.next_btn.setEnabled(False)
+        self.next_btn.clicked.connect(self.go_next_slide)
+        footer_layout.addWidget(self.next_btn)
+
+        footer_layout.addStretch()
+
+        self.info_lbl = QLabel(self.footer_widget)
+        self.info_lbl.setStyleSheet("color: #8c959f; font-size: 11px;")
+        footer_layout.addWidget(self.info_lbl)
+
+        layout.addWidget(self.footer_widget)
 
         # Zoom shortcuts
         self._zoom_in = QShortcut(QKeySequence.StandardKey.ZoomIn, self)
@@ -188,11 +586,11 @@ class PresentationPanel(BaseViewerPanel):
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         if watched == self.browser and event.type() == QEvent.Type.KeyPress:
             if event.key() == Qt.Key.Key_PageDown:
-                if self._total_slides > 1:
+                if self._total_slides > 1 and self._current_slide_idx < self._total_slides:
                     self.go_next_slide()
                     return True
             elif event.key() == Qt.Key.Key_PageUp:
-                if self._total_slides > 1:
+                if self._total_slides > 1 and self._current_slide_idx > 1:
                     self.go_prev_slide()
                     return True
         return super().eventFilter(watched, event)
@@ -200,14 +598,58 @@ class PresentationPanel(BaseViewerPanel):
     def go_next_slide(self) -> None:
         """Navigate smoothly to the next slide."""
         if self._total_slides > 0 and self._current_slide_idx < self._total_slides:
-            self._current_slide_idx += 1
-            self.browser.scrollToAnchor(f"slide_{self._current_slide_idx}")
+            self.jump_to_slide(self._current_slide_idx + 1)
 
     def go_prev_slide(self) -> None:
         """Navigate smoothly to the previous slide."""
         if self._total_slides > 0 and self._current_slide_idx > 1:
-            self._current_slide_idx -= 1
-            self.browser.scrollToAnchor(f"slide_{self._current_slide_idx}")
+            self.jump_to_slide(self._current_slide_idx - 1)
+
+    def jump_to_slide(self, slide_num: int) -> None:
+        """Jump to specified 1-based slide number."""
+        if self._total_slides <= 0:
+            return
+        slide_num = max(1, min(slide_num, self._total_slides))
+        self._current_slide_idx = slide_num
+        self._is_jumping = True
+
+        self.slide_spin.blockSignals(True)
+        self.slide_spin.setValue(slide_num)
+        self.slide_spin.blockSignals(False)
+        self._update_nav_buttons()
+
+        self.browser.scrollToAnchor(f"slide_{slide_num}")
+        QTimer.singleShot(150, self._finish_jump)
+
+    def _finish_jump(self) -> None:
+        self._is_jumping = False
+
+    def _update_nav_buttons(self) -> None:
+        has_slides = self._total_slides > 1
+        self.prev_btn.setEnabled(has_slides and self._current_slide_idx > 1)
+        self.next_btn.setEnabled(has_slides and self._current_slide_idx < self._total_slides)
+
+    def _on_scroll(self, value: int) -> None:
+        if self._is_jumping or not self._slide_start_blocks or self._total_slides <= 1:
+            return
+
+        scrollbar = self.browser.verticalScrollBar()
+        if scrollbar.value() <= 5:
+            idx = 1
+        elif scrollbar.maximum() > 0 and scrollbar.value() >= scrollbar.maximum() - 5:
+            idx = self._total_slides
+        else:
+            top_cursor = self.browser.cursorForPosition(QPoint(20, 20))
+            top_block = top_cursor.blockNumber()
+            idx = bisect.bisect_right(self._slide_start_blocks, top_block)
+            idx = max(1, min(idx, self._total_slides))
+
+        if idx != self._current_slide_idx:
+            self._current_slide_idx = idx
+            self.slide_spin.blockSignals(True)
+            self.slide_spin.setValue(idx)
+            self.slide_spin.blockSignals(False)
+            self._update_nav_buttons()
 
     def show_search_bar(self) -> None:
         """Display search bar for finding text in slides."""
@@ -245,11 +687,13 @@ class PresentationPanel(BaseViewerPanel):
         self._is_loaded = True
         self._current_slide_idx = 1
         self._total_slides = 0
+        self._slide_start_blocks.clear()
         self.error_banner.hide()
         self.browser.clear()
 
         if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
             self._show_error(tr("Presentation is empty."))
+            self._update_footer_state(0)
             return
 
         ext = os.path.splitext(filepath)[1].lower()
@@ -264,6 +708,21 @@ class PresentationPanel(BaseViewerPanel):
         self.error_label.setText(message)
         self.error_banner.show()
 
+    def _update_footer_state(self, total: int) -> None:
+        self._total_slides = max(1, total) if total > 0 else 0
+        self._current_slide_idx = 1
+        self.slide_spin.blockSignals(True)
+        self.slide_spin.setMinimum(1)
+        self.slide_spin.setMaximum(max(1, total))
+        self.slide_spin.setValue(1)
+        self.slide_spin.blockSignals(False)
+        self.total_lbl.setText(f"/ {max(1, total)}")
+        if total > 0:
+            self.info_lbl.setText(tr("%d slides") % total)
+        else:
+            self.info_lbl.setText("")
+        self._update_nav_buttons()
+
     def _load_pptx(self, filepath: str) -> None:
         try:
             from pptx import Presentation
@@ -274,62 +733,19 @@ class PresentationPanel(BaseViewerPanel):
 
             if total == 0:
                 self._show_error(tr("Presentation contains no slides."))
+                self._update_footer_state(0)
                 return
 
-            self._total_slides = total
-            self._current_slide_idx = 1
+            slide_w = prs.slide_width
+            slide_h = prs.slide_height
 
             cards_html = []
             for idx, slide in enumerate(slides, start=1):
-                title_text = ""
-                body_parts = []
+                title_text, sub_title = _find_best_title(slide, slide_h)
+                body_content = _format_slide_content(slide, title_text, sub_title, slide_w, slide_h)
                 notes_text = ""
 
-                # Extract title
-                if slide.shapes.title and slide.shapes.title.has_text_frame:
-                    title_text = slide.shapes.title.text.strip()
-
-                for shape in slide.shapes:
-                    if shape == slide.shapes.title:
-                        continue
-
-                    # Table shape
-                    if shape.has_table:
-                        tbl = shape.table
-                        t_html = ["<table>"]
-                        for r_idx, row in enumerate(tbl.rows):
-                            t_html.append("<tr>")
-                            tag = "th" if r_idx == 0 else "td"
-                            for cell in row.cells:
-                                c_text = html.escape(cell.text.strip())
-                                t_html.append(f"<{tag}>{c_text}</{tag}>")
-                            t_html.append("</tr>")
-                        t_html.append("</table>")
-                        body_parts.append("".join(t_html))
-
-                    # Picture shape
-                    elif hasattr(shape, "image"):
-                        try:
-                            img_blob = shape.image.blob
-                            if img_blob and len(img_blob) <= 20 * 1024 * 1024:
-                                ct = getattr(shape.image, "content_type", "image/png")
-                                b64 = base64.b64encode(img_blob).decode("ascii")
-                                body_parts.append(f'<p align="center"><img src="data:{ct};base64,{b64}"/></p>')
-                        except Exception:
-                            pass
-
-                    # Text shape
-                    elif shape.has_text_frame:
-                        for p in shape.text_frame.paragraphs:
-                            p_text = p.text.strip()
-                            if not p_text:
-                                continue
-                            if not title_text and not body_parts:
-                                title_text = p_text
-                            else:
-                                body_parts.append(f"<p>• {html.escape(p_text)}</p>")
-
-                # Extract notes
+                # Extract presenter notes
                 try:
                     if slide.has_notes_slide and slide.notes_slide.notes_text_frame:
                         notes_text = slide.notes_slide.notes_text_frame.text.strip()
@@ -337,36 +753,55 @@ class PresentationPanel(BaseViewerPanel):
                     pass
 
                 # Build slide card HTML
+                badge_text = tr("Slide %d / %d") % (idx, total)
                 card = ['<div class="slide-card">']
                 card.append(f'<a name="slide_{idx}"></a>')
                 card.append('<div class="slide-header">')
-                card.append(f'<div class="slide-badge">{tr("Slide %d / %d") % (idx, total)}</div>')
-                card_title = html.escape(title_text) if title_text else tr("Untitled Slide")
-                card.append(f'<div class="slide-title">{card_title}</div>')
-                card.append("</div>")
+                card.append('<div class="slide-badge-row">')
+                card.append(f'<span class="slide-badge">{badge_text}</span>')
+                if sub_title:
+                    card.append(f'<span class="slide-subtag">{html.escape(sub_title)}</span>')
+                card.append('</div>')
+                card.append(f'<div class="slide-title">{html.escape(title_text)}</div>')
+                card.append('</div>')
 
                 card.append('<div class="slide-body">')
-                if body_parts:
-                    card.append("".join(body_parts))
-                elif not title_text:
-                    card.append(f"<p><i>{tr('(No text content)')}</i></p>")
-                card.append("</div>")
+                if body_content:
+                    card.append(body_content)
+                else:
+                    card.append(f'<p><i>{tr("(No text content)")}</i></p>')
+                card.append('</div>')
 
                 if notes_text:
                     card.append('<div class="slide-notes">')
                     card.append(f'<div class="notes-title">{tr("Presenter Notes:")}</div>')
-                    card.append(f"<p>{html.escape(notes_text)}</p>")
-                    card.append("</div>")
+                    card.append(f'<p>{html.escape(notes_text)}</p>')
+                    card.append('</div>')
 
-                card.append("</div>")
-                cards_html.append("".join(card))
+                card.append('</div>')
+                cards_html.append(''.join(card))
 
             full_html = f"<html><head>{_PPT_CSS}</head><body>{''.join(cards_html)}</body></html>"
             self.browser.setHtml(full_html)
 
+            # Index block numbers for scroll synchronization
+            self._slide_start_blocks.clear()
+            for idx in range(1, total + 1):
+                hdr = tr("Slide %d / %d") % (idx, total)
+                cursor = self.browser.document().find(hdr)
+                if not cursor.isNull():
+                    self._slide_start_blocks.append(cursor.blockNumber())
+                else:
+                    self._slide_start_blocks.append(
+                        self._slide_start_blocks[-1] if self._slide_start_blocks else 0
+                    )
+
+            self._update_footer_state(total)
+
         except (zipfile.BadZipFile, Exception) as e:
             self._show_error(tr("Could not read PPTX presentation: %s") % str(e))
             self.browser.setPlainText(tr("Unable to display presentation."))
+            self._update_footer_state(0)
 
     def _load_ppt(self, filepath: str) -> None:
         try:
@@ -383,14 +818,28 @@ class PresentationPanel(BaseViewerPanel):
             )
             full_html = f"<html><head>{_PPT_CSS}</head><body>{card}</body></html>"
             self.browser.setHtml(full_html)
+            self._update_footer_state(1)
         except Exception as e:
             self._show_error(tr("Error loading presentation: %s") % str(e))
             self.browser.setPlainText("")
+            self._update_footer_state(0)
 
     def cleanup(self) -> None:
         self._current_slide_idx = 1
         self._total_slides = 0
+        self._slide_start_blocks.clear()
+        self._is_jumping = False
         self.browser.clear()
+        self.slide_spin.blockSignals(True)
+        self.slide_spin.setValue(1)
+        self.slide_spin.setMaximum(1)
+        self.slide_spin.blockSignals(False)
+        self.total_lbl.setText("/ 1")
+        self.info_lbl.setText("")
+        self._update_nav_buttons()
 
     def retranslate_ui(self) -> None:
-        pass
+        self.prev_btn.setToolTip(tr("Previous Slide"))
+        self.next_btn.setToolTip(tr("Next Slide"))
+        self.slide_spin.setToolTip(tr("Slide Number"))
+

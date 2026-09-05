@@ -103,3 +103,96 @@ def test_pptx_with_embedded_images(tmp_path, qapp: QApplication) -> None:
     assert "data:image/png;base64" in html
     assert not panel.error_banner.isVisible()
 
+
+def test_pptx_navigation_footer_and_jump(tmp_path, qapp: QApplication) -> None:
+    """Verify PresentationPanel footer navigation toolbar, spinbox, shortcuts, and cleanup."""
+    from PySide6.QtCore import QEvent, Qt
+    from PySide6.QtGui import QKeyEvent
+
+    pptx_path = tmp_path / "three_slides.pptx"
+    prs = Presentation()
+    for i in range(1, 4):
+        s = prs.slides.add_slide(prs.slide_layouts[0])
+        s.shapes.title.text = f"Slide Title {i}"
+    prs.save(str(pptx_path))
+
+    panel = PresentationPanel()
+    panel.load(str(pptx_path))
+    assert panel.is_loaded is True
+
+    # 1. Initial footer state
+    assert panel._total_slides == 3
+    assert panel._current_slide_idx == 1
+    assert panel.slide_spin.maximum() == 3
+    assert panel.slide_spin.value() == 1
+    assert panel.total_lbl.text() == "/ 3"
+    assert panel.prev_btn.isEnabled() is False
+    assert panel.next_btn.isEnabled() is True
+    assert "3 slides" in panel.info_lbl.text()
+
+    # 2. Forward navigation
+    panel.go_next_slide()
+    assert panel._current_slide_idx == 2
+    assert panel.slide_spin.value() == 2
+    assert panel.prev_btn.isEnabled() is True
+    assert panel.next_btn.isEnabled() is True
+
+    # 3. Direct jump to last slide
+    panel.jump_to_slide(3)
+    assert panel._current_slide_idx == 3
+    assert panel.slide_spin.value() == 3
+    assert panel.prev_btn.isEnabled() is True
+    assert panel.next_btn.isEnabled() is False
+
+    # 4. Backward navigation
+    panel.go_prev_slide()
+    assert panel._current_slide_idx == 2
+    assert panel.slide_spin.value() == 2
+
+    # 5. Keyboard eventFilter (PageDown / PageUp)
+    event_pagedown = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_PageDown, Qt.KeyboardModifier.NoModifier)
+    handled = panel.eventFilter(panel.browser, event_pagedown)
+    assert handled is True
+    assert panel._current_slide_idx == 3
+
+    event_pageup = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_PageUp, Qt.KeyboardModifier.NoModifier)
+    handled = panel.eventFilter(panel.browser, event_pageup)
+    assert handled is True
+    assert panel._current_slide_idx == 2
+
+    # 6. Cleanup resets state
+    panel.cleanup()
+    assert panel._current_slide_idx == 1
+    assert panel._total_slides == 0
+    assert panel.slide_spin.maximum() == 1
+    assert panel.slide_spin.value() == 1
+    assert panel.total_lbl.text() == "/ 1"
+    assert panel.prev_btn.isEnabled() is False
+    assert panel.next_btn.isEnabled() is False
+
+
+def test_gongzuozongjie_pptx_if_exists(qapp: QApplication) -> None:
+    """Verify that 工作总结.pptx loads all 26 slides with accurate titles and tables."""
+    import os
+    target_path = "/Volumes/NASPool/work/ATBCmderShow/document/工作总结.pptx"
+    if not os.path.exists(target_path):
+        pytest.skip("Test file 工作总结.pptx not present in local environment.")
+
+    panel = PresentationPanel()
+    panel.load(target_path)
+    assert panel.is_loaded is True
+    assert panel._total_slides == 26
+    assert panel.slide_spin.maximum() == 26
+    assert panel.total_lbl.text() == "/ 26"
+    assert "26 slides" in panel.info_lbl.text()
+
+    html = panel.browser.toHtml()
+    assert "年中工作总结汇报" in html
+    assert "目录" in html
+    assert "上半年成果回顾" in html
+    assert "挑战与问题分析" in html
+    assert "工作经验与教训" in html
+    assert "下半年工作计划" in html
+    # Check table is present
+    assert "<table" in html
+

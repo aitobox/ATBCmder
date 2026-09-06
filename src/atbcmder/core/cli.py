@@ -79,6 +79,9 @@ def create_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--epub-reader",
+        nargs="?",
+        const="simple",
+        default=None,
         choices=["webengine", "simple"],
         help="Force specific EPUB reader implementation",
     )

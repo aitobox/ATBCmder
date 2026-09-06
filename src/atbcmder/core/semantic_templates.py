@@ -5,13 +5,15 @@ import gettext
 import re
 import sys
 import unicodedata
+import xml.etree.ElementTree as ET
+
 # C1-5 fix: prefer defusedxml to prevent XXE / billion-laughs attacks when
 # parsing user-provided template files. Falls back to stdlib ET (which already
 # has the DOCTYPE text check below) if defusedxml is not installed.
 try:
-    import defusedxml.ElementTree as ET  # type: ignore[import]
+    import defusedxml.ElementTree as defused_ET  # type: ignore[import]
 except ImportError:
-    import xml.etree.ElementTree as ET  # type: ignore[assignment]
+    defused_ET = None  # type: ignore[assignment]
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -268,6 +270,8 @@ class SemanticTemplateCatalog(QObject):
             raise SemanticTemplateError("DOCTYPE and XML entities are not allowed")
         # defusedxml.fromstring raises DefusedXmlException for any entity attack;
         # stdlib ET.fromstring is safe enough here given the size limit + text scan above.
+        if defused_ET is not None:
+            return defused_ET.fromstring(content)
         return ET.fromstring(content)
 
     def _parse_definition(self, node: ET.Element) -> TemplateDefinition:

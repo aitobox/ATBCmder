@@ -40,6 +40,7 @@ lib/
 __pycache__
 .worktrees/
 # Python project runtime data
+*.egg-info/
 .omo
 .superpowers
 src/locale/**/*.mo

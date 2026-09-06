@@ -424,3 +424,15 @@ def test_history_command_replays_selected_command(qtbot, tmp_path: Path) -> None
     assert "/history" not in [
         entry.command for entry in window._semantic_history.entries()
     ]
+
+
+def test_ensure_user_template_creation(tmp_path: Path) -> None:
+    user_file = tmp_path / "user_templates.xml"
+    assert not user_file.exists()
+    catalog = SemanticTemplateCatalog(user_path=user_file, watch=False)
+    assert user_file.exists()
+    content = user_file.read_text(encoding="utf-8")
+    assert "SemanticCommandTemplates" in content
+    assert "DisabledCommands" in content
+    assert catalog.user_path == user_file
+

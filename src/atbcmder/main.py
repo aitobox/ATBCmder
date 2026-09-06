@@ -205,6 +205,10 @@ def main() -> None:
     # Parse CLI arguments and set overrides
     try:
         cli_opts = parse_args()
+        if cli_opts.version:
+            from . import __app_name__, __version__
+            print(f"{__app_name__} {__version__}")
+            sys.exit(0)
         if cli_opts.epub_reader:
             cfg.set("viewer", "force_epub_reader", cli_opts.epub_reader)
     except SystemExit as e:

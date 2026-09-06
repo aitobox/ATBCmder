@@ -21,6 +21,7 @@ if [ ! -d "$APP_PATH" ]; then
 fi
 
 echo "Signing application bundle with App Store certificate..."
+/usr/bin/xattr -cr "$APP_PATH"
 # Sign inner binaries and frameworks
 find "$APP_PATH" -type f -name "*.dylib" -o -name "*.so" | xargs -I {} codesign --force --sign "$APP_CERT" --options runtime --entitlements "$ENTITLEMENTS" {}
 

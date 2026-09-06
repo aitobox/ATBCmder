@@ -19,6 +19,7 @@ if [ ! -d "$APP_PATH" ]; then
 fi
 
 echo "Signing application bundle with Developer ID..."
+/usr/bin/xattr -cr "$APP_PATH"
 # Deep sign for DMG distribution (Hardened Runtime but no strict MAS sandbox)
 find "$APP_PATH" -type f -name "*.dylib" -o -name "*.so" | xargs -I {} codesign --force --sign "$DEV_ID_CERT" --options runtime {}
 codesign --force --sign "$DEV_ID_CERT" --options runtime "$APP_PATH"

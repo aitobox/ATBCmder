@@ -116,8 +116,8 @@ _DEFAULTS: dict[str, Any] = {
         "columns_right": ["name", "size", "modified", "permissions"],
         "column_widths_left": {},
         "column_widths_right": {},
-        "auto_fit_mode": "max",
-        "auto_fit_padding": 3.0,
+        "auto_fit_mode": "average",
+        "auto_fit_padding": 1.0,
         "sort_case_sensitive": False,
         "sort_natural": False,
         "sort_special": False,
@@ -538,7 +538,7 @@ class Config:
                 if "auto_fit_columns" in view_data:
                     legacy_val = view_data["auto_fit_columns"]
                     if legacy_val is True:
-                        view_data["auto_fit_mode"] = "max"
+                        view_data["auto_fit_mode"] = "average"
                     elif legacy_val is False:
                         view_data["auto_fit_mode"] = "fixed"
                     del view_data["auto_fit_columns"]

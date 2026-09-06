@@ -60,8 +60,8 @@
       <permissions Value="100"/>
       <owner Value="100"/>
     </column_widths_right>
-    <auto_fit_mode Value="fixed"/>
-    <auto_fit_padding Value="3.0"/>
+    <auto_fit_mode Value="average"/>
+    <auto_fit_padding Value="1.0"/>
     <sort_case_sensitive Value="false"/>
     <sort_natural Value="false"/>
     <sort_special Value="false"/>

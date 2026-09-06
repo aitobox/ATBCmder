@@ -63,6 +63,8 @@ class FileTableView(QTableView):
         self._width_dirty = False
         self._brief_view = False
         self._init_done = False
+        self._header_mouse_pressed = False
+        self._simulating_user_drag = False
 
         # Configure visual behavior
         self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -148,11 +150,20 @@ class FileTableView(QTableView):
             pass
 
         # Detect manual user drags to auto-disable auto-fit and persist widths.
-        # Connected LAST, after all programmatic column setup (sorting, dnd,
-        # width apply) is done, so those internal resizes are never misread as a
-        # user drag.
+        header.installEventFilter(self)
         header.sectionResized.connect(self._on_section_resized)
         self._init_done = True
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if watched is self.horizontalHeader():
+            etype = event.type()
+            if etype == QEvent.Type.MouseButtonPress:
+                if getattr(event, "button", None) and event.button() == Qt.MouseButton.LeftButton:
+                    self._header_mouse_pressed = True
+            elif etype == QEvent.Type.MouseButtonRelease:
+                if getattr(event, "button", None) and event.button() == Qt.MouseButton.LeftButton:
+                    self._header_mouse_pressed = False
+        return super().eventFilter(watched, event)
 
     def _on_right_click_timeout(self) -> None:
         if self._right_click_pos:
@@ -179,6 +190,7 @@ class FileTableView(QTableView):
         self.viewport().update()
 
     def focusOutEvent(self, event: QEvent) -> None:
+        self._header_mouse_pressed = False
         super().focusOutEvent(event)
         model = self.model()
         if model and hasattr(model, "set_active_panel"):
@@ -230,7 +242,7 @@ class FileTableView(QTableView):
 
     def _apply_column_widths(self) -> None:
         """Apply either auto-fit or restored fixed widths to all visible columns."""
-        mode = self._cfg.get("view", "auto_fit_mode", default="max")
+        mode = self._cfg.get("view", "auto_fit_mode", default="average")
         if mode in ("max", "average"):
             self._auto_fit_columns(mode)
         else:
@@ -242,7 +254,7 @@ class FileTableView(QTableView):
         if model is None or model.rowCount() == 0:
             return
         fm = QFontMetrics(self.font())
-        padding = float(self._cfg.get("view", "auto_fit_padding", default=3.0))
+        padding = float(self._cfg.get("view", "auto_fit_padding", default=1.0))
         n_rows = model.rowCount()
         step = max(1, (n_rows + self._MAX_SAMPLE - 1) // self._MAX_SAMPLE) if n_rows > self._MAX_SAMPLE else 1
         self._auto_fitting = True
@@ -252,25 +264,50 @@ class FileTableView(QTableView):
                     continue
                 widths = []
                 for row in range(0, n_rows, step):
+                    # Skip parent directory entry ".." so it does not skew file width metrics
+                    name_idx = model.index(row, 0)
+                    if model.data(name_idx, Qt.ItemDataRole.DisplayRole) == "..":
+                        continue
                     idx = model.index(row, col)
                     text = model.data(idx, Qt.ItemDataRole.DisplayRole)
                     if text:
                         widths.append(fm.horizontalAdvance(str(text)))
+
                 header_label = model.headerData(col, Qt.Orientation.Horizontal, Qt.ItemDataRole.DisplayRole)
-                if header_label:
-                    widths.append(fm.horizontalAdvance(str(header_label)))
-                
+                header_w = fm.horizontalAdvance(str(header_label)) if header_label else 0
+                min_header_w = header_w + 35 if header_w else self._MIN_WIDTH
+
                 if not widths:
-                    avg = self._MIN_WIDTH
-                    max_w = self._MIN_WIDTH
+                    avg = 0
+                    max_w = 0
                 else:
                     avg = int(sum(widths) / len(widths))
                     max_w = max(widths)
-                
-                if mode == "max":
-                    w = max(self._MIN_WIDTH, max_w + 50)
+
+                if col == 0:
+                    # Name column: accounts for icon (16px), cell padding and breathing room
+                    extra = 40
+                    if not widths:
+                        w = max(min_header_w, 200)
+                    elif mode == "max":
+                        w = max(min_header_w, max_w + 50, 200)
+                    else:
+                        calc_w = int(avg * padding) + extra
+                        w = max(min_header_w, max_w + extra, calc_w, 200)
                 else:
-                    w = max(self._MIN_WIDTH, int(avg * padding))
+                    # Secondary columns (Ext, Size, Date, Permissions, Owner, Path)
+                    fallback = self._FALLBACK_WIDTHS.get(col, 100)
+                    if not widths:
+                        w = max(min_header_w, fallback)
+                    elif col == 6 and mode == "average":  # Path column in flat view
+                        calc_w = int(avg * padding) + 20
+                        w = max(min_header_w, max_w + 20, calc_w)
+                    elif mode == "max":
+                        w = max(min_header_w, max_w + 30)
+                    else:
+                        w = max(min_header_w, max_w + 30)
+                        w = min(w, fallback * 2)
+
                 self.setColumnWidth(col, w)
         finally:
             self._auto_fitting = False
@@ -297,6 +334,9 @@ class FileTableView(QTableView):
         # no-op emissions (Qt can fire with old == new).
         if self._auto_fitting or not self._init_done or new == old:
             return
+        # Ignore programmatic hiding/collapsing of columns (e.g. setColumnHidden)
+        if new <= 0 or self.isColumnHidden(logical):
+            return
         # With StretchLastSection=True, Qt stretches the last visible column to
         # fill leftover space whenever other sections are resized or the view
         # width changes (e.g. async model reset).  Those auto-stretches are NOT
@@ -309,13 +349,22 @@ class FileTableView(QTableView):
                     last_logical = c
             if logical == last_logical:
                 return
-        # A user dragged a column border: auto-disable auto-fit and persist widths.
-        if self._cfg.get("view", "auto_fit_mode", default="max") != "fixed":
-            self._cfg.set("view", "auto_fit_mode", "fixed")
-        self._width_dirty = True
-        self._persist_timer.start()
+        # Only treat as a user drag if the mouse was actually pressed on the header
+        # or if explicitly flagged during testing.
+        is_user_drag = getattr(self, "_header_mouse_pressed", False) or getattr(self, "_simulating_user_drag", False)
+        if not is_user_drag:
+            return
+        # A user manually resized a column in this view.
+        # Manual adjustments are local/temporary to this view and MUST NOT alter
+        # the global configuration (such as auto_fit_mode).
+        # Only persist fixed column widths if the global mode is already 'fixed'.
+        if self._cfg.get("view", "auto_fit_mode", default="average") == "fixed":
+            self._width_dirty = True
+            self._persist_timer.start()
 
     def _persist_widths(self) -> None:
+        if hasattr(self, "_persist_timer") and self._persist_timer.isActive():
+            self._persist_timer.stop()
         if not self._width_dirty:
             return
         self._width_dirty = False
@@ -329,6 +378,12 @@ class FileTableView(QTableView):
                 widths[col_name] = self.columnWidth(col)
         self._cfg.set("view", key, widths)
         self._cfg.save()
+
+    def closeEvent(self, event) -> None:
+        self._header_mouse_pressed = False
+        if hasattr(self, "_persist_timer") and self._persist_timer.isActive():
+            self._persist_timer.stop()
+        super().closeEvent(event)
 
     @staticmethod
     def _col_name_for(col: int) -> str | None:
@@ -2003,11 +2058,13 @@ class FilePanel(QWidget):
                     self.quick_search_overlay.edit.text(),
                     self.quick_search_overlay.current_options(),
                 )
+            view = self.current_view()
+            if view and hasattr(view, "_apply_column_widths"):
+                view._apply_column_widths()
             window = self.window()
             if hasattr(window, "_update_view_actions_state"):
                 window._update_view_actions_state()
             if hasattr(window, "active_panel") and window.active_panel == self:
-                view = self.current_view()
                 if view:
                     view.setFocus()
 

@@ -24,7 +24,7 @@ Currently, ATBCmder automatically sizes file panel columns using an "Average tex
 - If `"fixed"`, restore fixed widths.
 - If `"max"`, calculate max width for sampled rows, and set column width to `max_width + 20px`.
 - If `"average"`, calculate average width and multiply by padding.
-- When a user manually resizes a column, `_on_section_resized` should set `auto_fit_mode` to `"fixed"`.
+- When a user manually resizes a column, it is treated as a temporary action for the current view and does not modify the global `auto_fit_mode` option.
 
 
 ---

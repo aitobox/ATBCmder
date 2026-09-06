@@ -166,10 +166,10 @@ class FileViewPage(BaseOptionsPage):
 
         self._datetime_edit.setText(cfg.get("view", "datetime_format_long", default="%Y-%m-%d %H:%M:%S"))
         self._sync_dt_edit.setText(cfg.get("view", "datetime_format_sync", default="%Y.%m.%d %H:%M:%S"))
-        mode = cfg.get("view", "auto_fit_mode", default="max")
+        mode = cfg.get("view", "auto_fit_mode", default="average")
         idx = self._autofit_mode_combo.findData(mode)
         self._autofit_mode_combo.setCurrentIndex(idx if idx >= 0 else 0)
-        self._padding_spin.setValue(float(cfg.get("view", "auto_fit_padding", default=3.0)))
+        self._padding_spin.setValue(float(cfg.get("view", "auto_fit_padding", default=1.0)))
         self.mark_clean()
 
     def save_settings(self) -> None:

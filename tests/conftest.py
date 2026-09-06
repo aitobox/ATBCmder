@@ -1,8 +1,147 @@
+import atexit
+import gc
+import logging
+import os
+import shutil
+import tempfile
+from pathlib import Path
+
 import pytest
 from atbcmder.core.config import Config
 import atbcmder.core.config as cfg_mod
 import atbcmder.vfs.vfs_config as vfs_cfg_mod
 from atbcmder.vfs.vfs_config import VFSConfig
+
+logger = logging.getLogger(__name__)
+
+# ---------------------------------------------------------------------------
+# Global user config backup and restoration
+# ---------------------------------------------------------------------------
+_CONFIG_BACKUP_DATA: dict[Path, bytes] = {}
+_CONFIG_INITIAL_FILES: dict[Path, set[Path]] = {}
+_CONFIG_DIRS_EXISTED: dict[Path, bool] = {}
+_DISK_BACKUP_DIR: Path | None = None
+_ORIG_CFG_DIR: Path = cfg_mod._CONFIG_DIR
+_ORIG_CFG_FILE: Path = cfg_mod._CONFIG_FILE
+_ORIG_VFS_CFG_DIR: Path = vfs_cfg_mod._CONFIG_DIR
+_ORIG_VFS_CFG_FILE: Path = vfs_cfg_mod._VFS_CONFIG_FILE
+
+
+def _get_user_config_dirs() -> list[Path]:
+    """Find all potential user config directories that could be modified."""
+    candidates = []
+    for env_k in ("ATBCMDER_CONFIG_PATH", "ATMCMDER_CONFIG_PATH", "DOUBLECMD_CONFIG_PATH"):
+        val = os.environ.get(env_k)
+        if val:
+            candidates.append(Path(val).expanduser())
+    candidates.append(_ORIG_CFG_DIR)
+    candidates.append(Path.home() / "Library" / "Preferences" / "atbcmder")
+    candidates.append(Path.home() / ".config" / "atbcmder")
+
+    seen = set()
+    result = []
+    for p in candidates:
+        try:
+            resolved = p.resolve()
+            if resolved not in seen:
+                seen.add(resolved)
+                result.append(resolved)
+        except Exception:
+            pass
+    return result
+
+
+def _backup_user_configs() -> None:
+    """Back up all existing configuration files before any tests run."""
+    global _DISK_BACKUP_DIR
+    if _CONFIG_BACKUP_DATA:
+        return
+
+    if _DISK_BACKUP_DIR is None:
+        try:
+            _DISK_BACKUP_DIR = Path(tempfile.mkdtemp(prefix="atbcmder_test_backup_"))
+        except Exception:
+            _DISK_BACKUP_DIR = None
+
+    for d in _get_user_config_dirs():
+        existed = d.exists()
+        _CONFIG_DIRS_EXISTED[d] = existed
+        if not existed:
+            _CONFIG_INITIAL_FILES[d] = set()
+            continue
+
+        initial_files = set()
+        for f in d.rglob("*"):
+            if f.is_file():
+                initial_files.add(f.resolve())
+                try:
+                    data = f.read_bytes()
+                    _CONFIG_BACKUP_DATA[f.resolve()] = data
+                    if _DISK_BACKUP_DIR:
+                        rel = f.resolve().relative_to(d.resolve())
+                        disk_dest = _DISK_BACKUP_DIR / d.name / rel
+                        disk_dest.parent.mkdir(parents=True, exist_ok=True)
+                        disk_dest.write_bytes(data)
+                except Exception as exc:
+                    logger.warning("Failed to back up user config file %s: %s", f, exc)
+        _CONFIG_INITIAL_FILES[d] = initial_files
+
+
+def _restore_user_configs() -> None:
+    """Restore all original configuration files and remove test artifacts."""
+    # 1. Restore all original files whose content changed or that were deleted
+    for file_path, original_bytes in _CONFIG_BACKUP_DATA.items():
+        try:
+            if not file_path.exists() or file_path.read_bytes() != original_bytes:
+                file_path.parent.mkdir(parents=True, exist_ok=True)
+                file_path.write_bytes(original_bytes)
+        except Exception as exc:
+            logger.warning("Failed to restore user config file %s: %s", file_path, exc)
+
+    # 2. Delete any new files created inside tracked config dirs during tests
+    for d, initial_files in _CONFIG_INITIAL_FILES.items():
+        if not d.exists():
+            continue
+        try:
+            for current_file in list(d.rglob("*")):
+                if current_file.is_file() and current_file.resolve() not in initial_files:
+                    try:
+                        current_file.unlink()
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+
+    # 3. If a directory did not exist before tests, remove it if empty
+    for d, existed in _CONFIG_DIRS_EXISTED.items():
+        if not existed and d.exists():
+            try:
+                shutil.rmtree(d, ignore_errors=True)
+            except Exception:
+                pass
+
+
+# Snapshot immediately on module load
+_backup_user_configs()
+atexit.register(_restore_user_configs)
+
+
+def pytest_sessionstart(session):
+    """Ensure user configs are backed up at session start."""
+    _backup_user_configs()
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """Restore all user configs to their pre-test state when session finishes."""
+    _restore_user_configs()
+    # Restore original module-level config paths and reset singletons
+    cfg_mod._CONFIG_DIR = _ORIG_CFG_DIR
+    cfg_mod._CONFIG_FILE = _ORIG_CFG_FILE
+    vfs_cfg_mod._CONFIG_DIR = _ORIG_VFS_CFG_DIR
+    vfs_cfg_mod._VFS_CONFIG_FILE = _ORIG_VFS_CFG_FILE
+    Config._instance = None
+    VFSConfig._instance = None
+
 
 @pytest.fixture(autouse=True)
 def _isolate_config_global(tmp_path, monkeypatch):
@@ -25,6 +164,25 @@ def _isolate_config_global(tmp_path, monkeypatch):
         pass
 
     yield
+
+    # Clean up any pending timers / views before un-monkeypatching
+    try:
+        from atbcmder.ui.file_panel import FileTableView
+        for obj in list(gc.get_objects()):
+            if isinstance(obj, FileTableView):
+                if hasattr(obj, "_persist_timer") and obj._persist_timer.isActive():
+                    obj._persist_timer.stop()
+    except Exception:
+        pass
+
+    try:
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance()
+        if app:
+            app.processEvents()
+    except Exception:
+        pass
+
     Config._instance = None
     VFSConfig._instance = None
     # Reset HotkeyManager again on teardown to avoid cross-test pollution
@@ -34,6 +192,10 @@ def _isolate_config_global(tmp_path, monkeypatch):
     except Exception:
         pass
 
+    # Safety check: restore user config files immediately if any test managed to alter them
+    _restore_user_configs()
+
+
 @pytest.fixture(autouse=True)
 def _mock_qmessagebox(monkeypatch):
     """Prevent QMessageBox from blocking tests."""
@@ -41,6 +203,7 @@ def _mock_qmessagebox(monkeypatch):
     monkeypatch.setattr(QMessageBox, "warning", lambda *args, **kwargs: QMessageBox.StandardButton.Ok)
     monkeypatch.setattr(QMessageBox, "information", lambda *args, **kwargs: QMessageBox.StandardButton.Ok)
     monkeypatch.setattr(QMessageBox, "critical", lambda *args, **kwargs: QMessageBox.StandardButton.Ok)
+
 
 @pytest.fixture(autouse=True)
 def _cleanup_io_worker_pool():
@@ -78,11 +241,11 @@ def _cleanup_i18n():
 
 @pytest.fixture(autouse=True)
 def _cleanup_main_windows():
-    """Ensure all MainWindow instances and FileSystemModels are shut down cleanly after each test."""
+    """Ensure all MainWindow instances, FileTableViews, and FileSystemModels are shut down cleanly after each test."""
     yield
     from atbcmder.ui.main_window import MainWindow
+    from atbcmder.ui.file_panel import FileTableView
     from atbcmder.core.fs_model import FileSystemModel
-    import gc
 
     for obj in list(gc.get_objects()):
         try:
@@ -92,6 +255,16 @@ def _cleanup_main_windows():
                         for tab in p.tabs:
                             if hasattr(tab, "model") and tab.model:
                                 tab.model.shutdown()
+                            view = getattr(tab, "view", None)
+                            if view and hasattr(view, "_persist_timer") and view._persist_timer.isActive():
+                                view._persist_timer.stop()
+                try:
+                    obj.close()
+                except Exception:
+                    pass
+            elif isinstance(obj, FileTableView):
+                if hasattr(obj, "_persist_timer") and obj._persist_timer.isActive():
+                    obj._persist_timer.stop()
                 try:
                     obj.close()
                 except Exception:
@@ -100,4 +273,5 @@ def _cleanup_main_windows():
                 obj.shutdown()
         except (ReferenceError, RuntimeError, Exception):
             pass
+
 

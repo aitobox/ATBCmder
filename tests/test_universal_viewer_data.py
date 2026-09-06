@@ -71,6 +71,31 @@ enabled = false
     panel.deleteLater()
 
 
+def test_data_panel_yaml(tmp_path, qapp: QApplication):
+    yaml_file = tmp_path / "config.yaml"
+    content = """
+app: ATBCmder
+version: 1.6.2
+database:
+  host: localhost
+  port: 5432
+features:
+  - markdown
+  - viewer
+"""
+    yaml_file.write_text(content, encoding="utf-8")
+
+    panel = DataPanel()
+    panel.load(str(yaml_file))
+    assert panel.is_loaded is True
+    assert panel.error_banner.isHidden()
+
+    root = panel.tree.invisibleRootItem()
+    assert root.childCount() == 4
+    panel.cleanup()
+    panel.deleteLater()
+
+
 def test_data_panel_xml(tmp_path, qapp: QApplication):
     xml_file = tmp_path / "data.xml"
     content = """<?xml version="1.0" encoding="utf-8"?>

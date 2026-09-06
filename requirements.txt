@@ -58,6 +58,7 @@ pydantic==2.11.1
 pydantic_core==2.33.0
 Pygments==2.20.0
 PyNaCl==1.6.2
+PyYAML==6.0.3
 pyobjc-core==12.2.1
 pyobjc-framework-Cocoa==12.2.1
 pyobjc-framework-CoreServices==12.2.1

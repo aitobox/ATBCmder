@@ -17,6 +17,13 @@ dependencies = [
     "webdav4>=0.9.8",
     "pynput>=1.8.0",
     "opencv-python-headless>=4.8.0",
+    "Markdown>=3.5.0",
+    "Pygments>=2.17.0",
+    "mutagen>=1.47.0",
+    "PyYAML>=6.0",
+    "python-docx>=1.0.0",
+    "python-pptx>=0.6.23",
+    "openpyxl>=3.1.0",
 ]
 
 [project.optional-dependencies]

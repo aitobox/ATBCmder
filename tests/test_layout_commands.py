@@ -14,6 +14,10 @@ def test_layout_commands(qtbot, monkeypatch):
     real_get = Config.get
     def mock_get(self_cfg, *keys, default=None):
         key = "/".join(keys)
+        if "middle_toolbar/show_toolbar" in key:
+            return False
+        if "middle_toolbar/use_classic_splitter" in key:
+            return True
         if "path" in key:
             return temp_dir
         return real_get(self_cfg, *keys, default=default)

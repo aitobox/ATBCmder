@@ -252,6 +252,7 @@ def _capture_language() -> None:
 
 
 def _new_main_window(cfg: Config, *, middle_toolbar: bool = False) -> MainWindow:
+    cfg.set("middle_toolbar", "show_toolbar", middle_toolbar)
     cfg.set("middle_toolbar", "use_classic_splitter", not middle_toolbar)
     window = MainWindow()
     window.resize(1280, 800)

@@ -623,7 +623,11 @@ class MiddleToolbarOptionsPage(ToolbarEditorBase):
         if cfg_val is not None:
             initial_checked = bool(cfg_val)
         else:
-            initial_checked = not self.cfg.get("middle_toolbar", "use_classic_splitter", default=True)
+            classic_val = self.cfg.get("middle_toolbar", "use_classic_splitter", default=None)
+            if classic_val is not None:
+                initial_checked = not bool(classic_val)
+            else:
+                initial_checked = True
             
         self.show_toolbar_check.setChecked(initial_checked)
         self.use_classic_check = self.show_toolbar_check

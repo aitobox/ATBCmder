@@ -184,6 +184,8 @@ _DEFAULTS: dict[str, Any] = {
         "show_captions": False,
     },
     "middle_toolbar": {
+        "show_toolbar": True,
+        "use_classic_splitter": False,
         "bar_size": 24,
         "icon_size": 24,
         "flat_buttons": True,

@@ -117,3 +117,42 @@ def test_middle_toolbar_options_page_save(qtbot, monkeypatch):
     assert cfg.get("middle_toolbar", "show_toolbar") is False
     assert cfg.get("middle_toolbar", "use_classic_splitter") is True
 
+
+def test_middle_toolbar_default_enabled(qtbot):
+    from atbcmder.core.config import Config
+    from atbcmder.ui.options.page_toolbar import MiddleToolbarOptionsPage
+
+    cfg = Config()
+    cfg.set("middle_toolbar", "show_toolbar", None)
+    cfg.set("middle_toolbar", "use_classic_splitter", None)
+
+    page = MiddleToolbarOptionsPage()
+    qtbot.addWidget(page)
+    assert page.show_toolbar_check.isChecked() is True
+
+
+def test_middle_toolbar_clean_config_default_enabled(qtbot):
+    from atbcmder.core.config import Config
+    from atbcmder.ui.options.page_toolbar import MiddleToolbarOptionsPage
+
+    cfg = Config()
+    cfg._config = {}
+
+    page = MiddleToolbarOptionsPage()
+    qtbot.addWidget(page)
+    assert page.show_toolbar_check.isChecked() is True
+
+
+def test_main_window_default_shows_middle_toolbar(qtbot):
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.core.config import Config
+
+    cfg = Config()
+    cfg.set("middle_toolbar", "show_toolbar", None)
+    cfg.set("middle_toolbar", "use_classic_splitter", None)
+    w = MainWindow()
+    assert hasattr(w, "middle_toolbar_bar")
+    assert not hasattr(w, "splitter")
+
+
+

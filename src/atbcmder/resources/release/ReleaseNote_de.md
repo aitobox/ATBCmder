@@ -1,7 +1,14 @@
-CurrentVersion: 1.6.2
+CurrentVersion: 1.7.0
 
 Release Note:
 ===========
+
+## 1.7.0 (2026-09-06)
+
+- Universeller Dateibetrachter & Office-Vorschau: Native Vorschau für Excel (virtuelles Laden), Word (Seitennavigation & Bildeinbettung) und PowerPoint (Folienkarten); Unterstützung für SQLite, Markdown (mit Inhaltsverzeichnis), Jupyter Notebooks, Schriftarten, Archive, Audio; Streaming-Endlos-Scrollen für große Textdateien
+- Integrierter Zwei-Wege-Datei-Diff-Betrachter: Vimdiff-ähnliches Vergleichstool mit Hervorhebung auf Zeichenebene, Hunk-Kopieren, Direktbearbeitung und Kodierungsschutz
+- Überarbeitetes Suchsubsystem: Standardmäßige Fuzzy-Teilstring- und Regex-Suche; neue Funktion "An Dateiliste übergeben (Feed to ListBox)"; optimierte Batch-Verarbeitung verhindert UI-Einfrieren bei vielen Treffern
+- Dateioperationen & UI-Verbesserungen: Doppelte Überschreibabfragen beim geräteübergreifenden Verschieben sowie Übertragungswarteschlangen-Deadlocks behoben; Dateierstellungsdatum in Eigenschaftenanzeige; vertikale Symbolleiste standardmäßig aktiv
 
 ## 1.6.2 (2026-09-03)
 

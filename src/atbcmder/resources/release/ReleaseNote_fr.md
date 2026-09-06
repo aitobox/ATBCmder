@@ -1,7 +1,14 @@
-CurrentVersion: 1.6.2
+CurrentVersion: 1.7.0
 
 Release Note:
 ===========
+
+## 1.7.0 (2026-09-06)
+
+- Visionneuse universelle et aperçu Office : Moteur d'aperçu natif pour Excel (chargement virtuel), Word (pagination et images intégrées) et PowerPoint (cartes de diapositives) ; prise en charge de SQLite, Markdown (avec table des matières), Jupyter Notebooks, polices, archives, audio ; défilement infini pour les gros fichiers texte
+- Comparateur de fichiers bidirectionnel : Outil Diff intégré avec surbrillance au niveau des caractères, fusion de blocs, édition en direct et préservation de l'encodage
+- Moteur de recherche avancé : Prise en charge par défaut de la recherche floue et regex ; nouvel onglet "Envoyer vers la liste (Feed to Listbox)" ; rendu par lots fluide sans blocage de l'interface
+- Opérations de fichiers et interface : Suppression des invites de confirmation en double lors des déplacements inter-disques ; ajout de la date de création dans les propriétés ; barre d'outils verticale activée par défaut
 
 ## 1.6.2 (2026-09-03)
 

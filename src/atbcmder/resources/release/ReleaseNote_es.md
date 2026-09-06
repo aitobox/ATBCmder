@@ -1,7 +1,14 @@
-CurrentVersion: 1.6.2
+CurrentVersion: 1.7.0
 
 Release Note:
 ===========
+
+## 1.7.0 (2026-09-06)
+
+- Visor universal y previsualización de Office: Soporte nativo para hojas de Excel (con carga virtual), documentos de Word (con paginación e imágenes) y presentaciones de PowerPoint (vista de diapositivas); soporte para SQLite, Markdown (con índice), Jupyter Notebooks, fuentes, archivos comprimidos y audio; desplazamiento continuo para archivos de texto gigantes
+- Comparador visual de archivos (Diff): Herramienta integrada de comparación bidireccional con resaltado a nivel de caracteres, combinación de bloques, edición en directo y preservación de codificación
+- Sistema de búsqueda avanzado: Búsqueda difusa por subcadenas y soporte regex por defecto; nueva pestaña "Enviar a lista (Feed to ListBox)"; renderizado fluido por lotes para evitar bloqueos con listas masivas
+- Operaciones de archivos y mejoras de UI: Corrección de confirmaciones duplicadas en movimientos entre discos y bloqueos de cola; fecha de creación en propiedades; barra de herramientas vertical activa por defecto
 
 ## 1.6.2 (2026-09-03)
 

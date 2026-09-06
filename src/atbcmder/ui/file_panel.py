@@ -1796,6 +1796,9 @@ class FilePanel(QWidget):
         tab = self.current_tab()
         return tab.model if tab else None
 
+    def all_models(self) -> list[FileSystemModel]:
+        return [tab.model for tab in self.tabs if getattr(tab, 'model', None) is not None]
+
     def current_view(self) -> FileTableView | None:
         tab = self.current_tab()
         return tab.view if tab else None

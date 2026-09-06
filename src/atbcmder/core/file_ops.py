@@ -87,6 +87,8 @@ class CopyMoveWorker(BaseTransferWorker):
         self._mutex = QMutex()
         self._wait_cond = QWaitCondition()
         self._resolution = None
+        self._always_overwrite = self._options.conflict_file == ConflictMode.OVERWRITE
+        self._always_skip = self._options.conflict_file == ConflictMode.SKIP
 
     @property
     def sources(self) -> list[str]:
@@ -107,6 +109,97 @@ class CopyMoveWorker(BaseTransferWorker):
             self._wait_cond.wakeAll()
         finally:
             self._mutex.unlock()
+
+    def _handle_conflict(self, src: str, dest: str) -> tuple[bool, str]:
+        """Check for conflict at destination and resolve according to options and UI.
+
+        Returns:
+            (should_proceed, resolved_dest)
+        """
+        if not (os.path.exists(dest) or os.path.islink(dest)):
+            return True, dest
+
+        # Check if source and destination are the exact same file
+        try:
+            if os.path.exists(src) and os.path.exists(dest) and os.path.samefile(src, dest):
+                if not self._move:
+                    if self._options.conflict_file == ConflictMode.RENAME_COPIED:
+                        dest = auto_rename_target(dest)
+                        return True, dest
+                    else:
+                        self._errors.append(tr("Cannot copy file '%s' onto itself") % src)
+                        return False, dest
+                else:
+                    return False, dest
+        except OSError:
+            pass
+
+        if self._always_overwrite:
+            return True, dest
+        if self._always_skip:
+            return False, dest
+
+        conflict_file = self._options.conflict_file
+        if conflict_file == ConflictMode.OVERWRITE:
+            return True, dest
+        elif conflict_file == ConflictMode.SKIP:
+            return False, dest
+        elif conflict_file == ConflictMode.OVERWRITE_OLDER:
+            try:
+                src_mtime = os.path.getmtime(src)
+                dest_mtime = os.path.getmtime(dest)
+                if src_mtime > dest_mtime:
+                    return True, dest
+                return False, dest
+            except OSError:
+                return True, dest
+        elif conflict_file == ConflictMode.RENAME_COPIED:
+            dest = auto_rename_target(dest)
+            return True, dest
+        elif conflict_file == ConflictMode.AUTO_RENAME_TARGET:
+            try:
+                os.rename(dest, auto_rename_target(dest))
+            except OSError:
+                pass
+            return True, dest
+
+        # ConflictMode.ASK -> Emit conflict_detected and wait for UI resolution
+        self._mutex.lock()
+        self._resolution = None
+        self._mutex.unlock()
+
+        self.conflict_detected.emit(src, dest)
+
+        self._mutex.lock()
+        try:
+            while self._resolution is None and not self._cancelled:
+                self._wait_cond.wait(self._mutex, 30000)
+        finally:
+            self._mutex.unlock()
+
+        if self._cancelled or self._resolution == "cancel":
+            self._cancelled = True
+            return False, dest
+
+        res = self._resolution
+        if res == "overwrite_all":
+            self._always_overwrite = True
+            return True, dest
+        elif res == "overwrite":
+            return True, dest
+        elif res == "skip_all":
+            self._always_skip = True
+            return False, dest
+        elif res == "skip":
+            return False, dest
+        elif res in ("rename_copied", "auto_rename"):
+            dest = auto_rename_target(dest)
+            return True, dest
+        elif isinstance(res, str) and res.startswith("rename:"):
+            dest = res[7:]
+            return True, dest
+
+        return False, dest
 
     def cancel(self) -> None:
         self._cancelled = True
@@ -209,6 +302,14 @@ class CopyMoveWorker(BaseTransferWorker):
             self.progress.emit(name, self._files_copied, self._total_files)
 
     def _copy_file_chunked(self, src: str, dest: str) -> None:
+        # Prevent truncating if src and dest are the same file
+        try:
+            if os.path.exists(dest) and os.path.samefile(src, dest):
+                self._errors.append(tr("Cannot copy file '%s' onto itself") % src)
+                return
+        except OSError:
+            pass
+
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         bytes_this_file = 0
 
@@ -326,12 +427,19 @@ class CopyMoveWorker(BaseTransferWorker):
                             pass
 
         elif os.path.isdir(src):
+            # Guard against copying a directory into itself or a subdirectory of itself
+            src_real = os.path.realpath(src)
+            dest_real = os.path.realpath(dest)
+            if dest_real == src_real or dest_real.startswith(src_real + os.sep):
+                self._errors.append(tr("Cannot copy directory '%s' into itself or a subdirectory of itself") % src)
+                return
+
             # Directory: create only if not excluding empty dirs (lazy creation).
             if not self._options.exclude_empty_dirs:
                 try:
                     os.makedirs(dest, exist_ok=True)
                 except OSError as exc:
-                    self._errors.append(f"Cannot create directory '{dest}': {exc}")
+                    self._errors.append(tr("Cannot create directory '%s': %s") % (dest, exc))
                     return
             try:
                 entries = list(os.scandir(src))
@@ -354,8 +462,11 @@ class CopyMoveWorker(BaseTransferWorker):
                 except OSError:
                     pass
         else:
+            should_copy, resolved_dest = self._handle_conflict(src, dest)
+            if not should_copy:
+                return
             try:
-                self._copy_file_chunked(src, dest)
+                self._copy_file_chunked(src, resolved_dest)
                 if not self._cancelled:
                     self._files_copied += 1
                     self._emit_detailed_progress(src)
@@ -461,22 +572,31 @@ class CopyMoveWorker(BaseTransferWorker):
 
         # Check free space before starting (if enabled).
         if self._options.check_free_space and self._total_bytes > 0:
-            try:
-                disk = shutil.disk_usage(self._dest_dir)
-                if disk.free < self._total_bytes:
-                    self.finished.emit(
-                        False,
-                        f"Insufficient space: need {self._total_bytes} bytes, "
-                        f"have {disk.free} bytes",
-                    )
-                    return
-            except OSError:
-                pass  # Can't check (e.g. VFS path) — proceed without check.
+            is_same_fs_move = False
+            if self._move and self._sources:
+                try:
+                    src_stat = os.stat(self._sources[0])
+                    dest_stat = os.stat(self._dest_dir)
+                    if src_stat.st_dev == dest_stat.st_dev:
+                        is_same_fs_move = True
+                except OSError:
+                    pass
 
-        # Conflict mode from options. Legacy overwrite=True was mapped in __init__.
-        conflict_file = self._options.conflict_file
-        always_overwrite = conflict_file == ConflictMode.OVERWRITE
-        always_skip = False
+            if not is_same_fs_move:
+                try:
+                    disk = shutil.disk_usage(self._dest_dir)
+                    if disk.free < self._total_bytes:
+                        self.finished.emit(
+                            False,
+                            tr("Insufficient space: need %d bytes, have %d bytes") % (self._total_bytes, disk.free),
+                        )
+                        return
+                except OSError:
+                    pass  # Can't check (e.g. VFS path) — proceed without check.
+
+        # Conflict mode from options.
+        self._always_overwrite = self._options.conflict_file == ConflictMode.OVERWRITE
+        self._always_skip = self._options.conflict_file == ConflictMode.SKIP
 
         for src in self._sources:
             if self._check_pause_and_cancel():
@@ -488,71 +608,16 @@ class CopyMoveWorker(BaseTransferWorker):
             dest = os.path.join(self._dest_dir, name)
 
             try:
-                resolution = None
-                if os.path.exists(dest) or os.path.islink(dest):
-                    if always_overwrite:
-                        resolution = "overwrite"
-                    elif always_skip:
-                        resolution = "skip"
-                    elif conflict_file == ConflictMode.SKIP:
-                        resolution = "skip"
-                    elif conflict_file == ConflictMode.OVERWRITE_OLDER:
-                        # Overwrite only if source is newer than destination.
-                        try:
-                            src_mtime = os.path.getmtime(src)
-                            dest_mtime = os.path.getmtime(dest)
-                            resolution = "overwrite" if src_mtime > dest_mtime else "skip"
-                        except OSError:
-                            resolution = "overwrite"  # Can't compare — default to overwrite.
-                    elif conflict_file == ConflictMode.RENAME_COPIED:
-                        # Rename the new copy to name (1).ext — don't touch existing dest.
-                        dest = auto_rename_target(dest)
-                        resolution = None  # No conflict — new name is unique.
-                    elif conflict_file == ConflictMode.AUTO_RENAME_TARGET:
-                        # Rename the existing target to name (1).ext, then copy with original name.
-                        try:
-                            os.rename(dest, auto_rename_target(dest))
-                        except OSError:
-                            pass
-                        resolution = None  # Original name slot is now free.
-                    else:
-                        # ASK mode: emit conflict_detected and wait for UI resolution.
-                        self._mutex.lock()
-                        self._resolution = None
-                        self._mutex.unlock()
-
-                        self.conflict_detected.emit(src, dest)
-
-                        self._mutex.lock()
-                        try:
-                            while self._resolution is None and not self._cancelled:
-                                self._wait_cond.wait(self._mutex)
-                        finally:
-                            self._mutex.unlock()
-
-                        if self._cancelled or self._resolution == "cancel":
-                            self.finished.emit(False, "Cancelled")
-                            return
-
-                        resolution = self._resolution
-                        if resolution == "overwrite_all":
-                            always_overwrite = True
-                            resolution = "overwrite"
-                        elif resolution == "skip_all":
-                            always_skip = True
-                            resolution = "skip"
-                        elif resolution == "rename_copied":
-                            dest = auto_rename_target(dest)
-                            resolution = None
-                        elif resolution == "auto_rename":
-                            try:
-                                os.rename(dest, auto_rename_target(dest))
-                            except OSError:
-                                pass
-                            resolution = None
-
-                if resolution == "skip":
-                    continue
+                if not os.path.isdir(src):
+                    should_proceed, dest = self._handle_conflict(src, dest)
+                    if not should_proceed:
+                        continue
+                else:
+                    src_real = os.path.realpath(src)
+                    dest_real = os.path.realpath(dest)
+                    if dest_real == src_real or dest_real.startswith(src_real + os.sep):
+                        self._errors.append(tr("Cannot copy directory '%s' into itself or a subdirectory of itself") % src)
+                        continue
 
                 if self._move:
                     try:
@@ -831,7 +896,7 @@ class WipeWorker(QThread):
         if errors:
             self.finished.emit(False, "\n".join(errors[:10]))
         else:
-            self.finished.emit(True, f"Wiped {total} item(s)")
+            self.finished.emit(True, tr("Wiped %d item(s)") % total)
 
     def _wipe_recursive(self, path: str) -> None:
         if self._cancelled:
@@ -959,7 +1024,7 @@ def make_directory(path: str) -> FileOpResult:
             [LogCategory.DIRECTORY_OPERATIONS],
             LogStatus.ERROR,
         )
-        return FileOpResult(False, f"Already exists: {path}")
+        return FileOpResult(False, tr("Already exists: %s") % path)
     except OSError as e:
         log_operation(
             f"Create directory {path}: {e}",
@@ -1220,7 +1285,7 @@ class VFSDeleteWorker(QThread):
                         )
                 except Exception as ex:
                     logger.debug("VFSManager delete failed: %s", ex)
-                    errors.append(f"Failed to delete {path}: {ex}")
+                    errors.append(tr("Failed to delete %s: %s") % (path, ex))
 
             if self._cancelled:
                 self.finished.emit(False, "Cancelled")
@@ -1229,7 +1294,7 @@ class VFSDeleteWorker(QThread):
             if errors:
                 self.finished.emit(False, "\n".join(errors))
             else:
-                self.finished.emit(True, f"Deleted {total} item(s)")
+                self.finished.emit(True, tr("Deleted %d item(s)") % total)
         except Exception as outer_err:
             logger.error("VFSDeleteWorker outer exception: %s", outer_err, exc_info=True)
             self.finished.emit(False, str(outer_err))

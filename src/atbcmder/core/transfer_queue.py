@@ -54,6 +54,7 @@ class TransferQueue(QThread):
     task_started = Signal(object)   # TransferTask
     task_finished = Signal(object, bool, str)  # TransferTask, success, message
     queue_changed = Signal()        # Generic change notification (add/remove/reorder)
+    conflict_detected = Signal(object, str, str)  # TransferTask, src, dest
 
     def __init__(self, queue_id: int, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -176,6 +177,18 @@ class TransferQueue(QThread):
                     _r["message"] = message
 
                 worker.finished.connect(_on_finished, Qt.ConnectionType.DirectConnection)
+
+                if hasattr(worker, "conflict_detected"):
+                    from PySide6.QtCore import QMetaMethod
+                    def _on_conflict(s: str, d: str, w=worker, t=task) -> None:
+                        if self.isSignalConnected(QMetaMethod.fromSignal(self.conflict_detected)):
+                            self.conflict_detected.emit(t, s, d)
+                        else:
+                            if hasattr(w, "resolve_conflict"):
+                                w.resolve_conflict("skip")
+
+                    worker.conflict_detected.connect(_on_conflict, Qt.ConnectionType.DirectConnection)
+
                 worker.start()
                 worker.wait()
 
@@ -201,6 +214,7 @@ class TransferQueueManager(QObject):
     """Singleton manager for 3 parallel transfer queues."""
 
     queues_changed = Signal()
+    conflict_detected = Signal(object, str, str)  # TransferTask, src, dest
 
     def __init__(self, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -208,6 +222,7 @@ class TransferQueueManager(QObject):
         for i in range(3):
             q = TransferQueue(i, self)
             q.queue_changed.connect(self.queues_changed)
+            q.conflict_detected.connect(self.conflict_detected)
             self._queues.append(q)
 
     @property

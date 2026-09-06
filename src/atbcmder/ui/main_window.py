@@ -486,9 +486,10 @@ class MainWindow(QMainWindow):
         self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
         self.right_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
 
-        # Transfer Queue finished events
+        # Transfer Queue finished and conflict events
         for q in get_queue_manager().queues:
             q.task_finished.connect(self._on_queue_task_finished)
+        get_queue_manager().conflict_detected.connect(self._on_queue_conflict_detected)
 
         # Command line shell executor
         self.cmd_line_widget = QWidget(self)
@@ -576,6 +577,7 @@ class MainWindow(QMainWindow):
         # Status operations worker
         self._op_worker = None
         self._op_dialog = None
+        self._worker_dialogs: dict = {}
         self._active_workers = set()
         # Background operations: list of dicts with worker, dialog, progress_btn, title
         self._background_ops: list[dict] = []
@@ -3430,10 +3432,11 @@ class MainWindow(QMainWindow):
         )
 
         self._active_workers.add(worker)
-        if self.left_panel and self.left_panel.current_model():
-            self.left_panel.current_model().set_file_op_in_progress(True)
-        if self.right_panel and self.right_panel.current_model():
-            self.right_panel.current_model().set_file_op_in_progress(True)
+        self._worker_dialogs[worker] = self._op_dialog
+        for panel in (self.left_panel, self.right_panel):
+            if panel:
+                for model in panel.all_models():
+                    model.set_file_op_in_progress(True)
         self._op_worker.start()
         self._op_dialog.exec()
 
@@ -3643,8 +3646,11 @@ class MainWindow(QMainWindow):
             self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
 
             self._active_workers.add(self._op_worker)
-            self.left_panel.current_model().set_file_op_in_progress(True)
-            self.right_panel.current_model().set_file_op_in_progress(True)
+            self._worker_dialogs[self._op_worker] = self._op_dialog
+            for panel in (self.left_panel, self.right_panel):
+                if panel:
+                    for model in panel.all_models():
+                        model.set_file_op_in_progress(True)
             self._op_worker.start()
             self._op_dialog.exec()
 
@@ -3664,8 +3670,11 @@ class MainWindow(QMainWindow):
                 self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
 
                 self._active_workers.add(self._op_worker)
-                self.left_panel.current_model().set_file_op_in_progress(True)
-                self.right_panel.current_model().set_file_op_in_progress(True)
+                self._worker_dialogs[self._op_worker] = self._op_dialog
+                for panel in (self.left_panel, self.right_panel):
+                    if panel:
+                        for model in panel.all_models():
+                            model.set_file_op_in_progress(True)
                 self._op_worker.start()
                 self._op_dialog.exec()
 
@@ -3683,11 +3692,19 @@ class MainWindow(QMainWindow):
                 self._remove_bg_indicator(entry)
                 break
 
-        if self._op_dialog and worker == self._op_worker:
+        # Close and clean up the dialog associated with this specific worker
+        dlg = getattr(self, '_worker_dialogs', {}).pop(worker, None)
+        if dlg:
+            dlg.accept()
+            dlg.deleteLater()
+        elif self._op_dialog and worker == self._op_worker:
             self._op_dialog.accept()
             self._op_dialog.deleteLater()
+
+        if worker == self._op_worker:
             self._op_worker = None
             self._op_dialog = None
+
         if not success and message != "Cancelled":
             QMessageBox.critical(self, tr("Operation Failed"), message)
 
@@ -3700,31 +3717,43 @@ class MainWindow(QMainWindow):
         if is_move:
             sources = getattr(worker, 'sources', None) or getattr(worker, '_sources', [])
             for panel in (self.left_panel, self.right_panel):
-                model = panel.current_model()
-                if model:
-                    panel_path = model.current_path.rstrip("/\\")
-                    has_sources = any(s.startswith(panel_path) for s in sources) if sources else False
-                    if has_sources or panel == self.active_panel:
-                        model.deselect_all()
+                if panel:
+                    for tab in getattr(panel, 'tabs', []):
+                        model = getattr(tab, 'model', None)
+                        if model:
+                            panel_path = model.current_path.rstrip("/\\")
+                            has_sources = any(s.startswith(panel_path) for s in sources) if sources else False
+                            if has_sources or (panel == self.active_panel and tab == panel.current_tab()):
+                                model.deselect_all()
 
-        for panel in (self.left_panel, self.right_panel):
-            if panel:
-                model = panel.current_model()
-                if model:
-                    model.set_file_op_in_progress(False)
-                    model.refresh()
+        # Only reset file_op_in_progress when ALL active operations have completed
+        if not self._active_workers:
+            for panel in (self.left_panel, self.right_panel):
+                if panel:
+                    for model in panel.all_models():
+                        model.set_file_op_in_progress(False)
+                        model.refresh()
+        else:
+            for panel in (self.left_panel, self.right_panel):
+                if panel:
+                    for model in panel.all_models():
+                        model.refresh()
 
     def _on_queue_task_finished(self, task, success: bool, message: str) -> None:
         if task and getattr(task, "move", False):
             sources = getattr(task, "sources", [])
             for panel in (self.left_panel, self.right_panel):
-                model = panel.current_model()
-                if model:
-                    panel_path = model.current_path.rstrip("/\\")
-                    if any(s.startswith(panel_path) for s in sources):
-                        model.deselect_all()
-        self.left_panel.current_model().refresh()
-        self.right_panel.current_model().refresh()
+                if panel:
+                    for tab in getattr(panel, 'tabs', []):
+                        model = getattr(tab, 'model', None)
+                        if model:
+                            panel_path = model.current_path.rstrip("/\\")
+                            if any(s.startswith(panel_path) for s in sources):
+                                model.deselect_all()
+        for panel in (self.left_panel, self.right_panel):
+            if panel:
+                for model in panel.all_models():
+                    model.refresh()
 
     def _on_conflict_detected(self, src: str, dest: str) -> None:
         dlg = OverwriteDialog(src, dest, self)
@@ -3732,6 +3761,14 @@ class MainWindow(QMainWindow):
         choice = dlg.resolution
         worker = self.sender()
         if worker:
+            worker.resolve_conflict(choice)
+
+    def _on_queue_conflict_detected(self, task, src: str, dest: str) -> None:
+        dlg = OverwriteDialog(src, dest, self)
+        dlg.exec()
+        choice = dlg.resolution
+        worker = getattr(task, "worker", None)
+        if worker and hasattr(worker, "resolve_conflict"):
             worker.resolve_conflict(choice)
 
     def _on_trash_unavailable(self, path: str, error_message: str) -> None:

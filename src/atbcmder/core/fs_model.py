@@ -760,6 +760,10 @@ class FileSystemModel(QAbstractTableModel):
     # Qt model interface
     # ------------------------------------------------------------------
 
+    @property
+    def file_op_in_progress(self) -> bool:
+        return self._file_op_in_progress
+
     def set_file_op_in_progress(self, in_progress: bool) -> None:
         self._file_op_in_progress = in_progress
         if in_progress:

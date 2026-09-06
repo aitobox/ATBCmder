@@ -67,7 +67,7 @@ ATBCmder organizes power into a clean, intuitive layout designed to give you ins
 1. **Menu Bar & Native macOS Integration (`[1]`)**: Complete macOS application menu support, standard shortcuts (`⌘,`, `⌘Q`, `⌘W`), and full menu access to every internal Commander command (`cm_*`).
 2. **Main Toolbar & Fast Launchers (`[2]`)**: Immediate one-click access to Search (`Alt+F7`), Background Transfer Queue (`cm_OperationsPanel`), Preferences (`Cmd+,`), and Drive selectors.
 3. **Interactive Breadcrumb Path Bar (`[3]`)**: Click any directory segment in the path to jump directly up the hierarchy. Click the segment dropdown arrow to browse subdirectories.
-4. **Folder Tabs & Workspaces (`[4]`)**: Open unlimited tabs in each panel (`Cmd+T`), close tabs (`Cmd+W`), lock favourite locations, and save entire dual-panel tab workspaces (`cm_SaveFavoriteTabs`).
+4. **Folder Tabs & Workspaces (`[4]`)**: Open unlimited tabs in each panel (`Cmd+T`), close tabs (`Cmd+W`), lock favorite locations, and save entire dual-panel tab workspaces (`cm_SaveFavoriteTabs`).
 5. **Dual File Panels (`[5]`)**: Independent file tables. The active panel displays a distinct accent border and focused cursor. Switch focus instantly with `Tab`.
 6. **Middle Toolbar & Draggable Splitter (`[6]`)**: A vertical quick-action strip placed directly on the panel divider. Provides one-click triggers for View (`F3`), Edit (`F4`), Copy (`F5`), Move (`F6`), New Folder (`F7`), Delete (`F8`), Wipe, and Swap Panels (`cm_Exchange`). Drag the splitter left or right to resize panels.
 7. **Status Bar & Drive Storage Meter (`[7]`)**: Shows live file counts, selected item statistics, aggregate byte sizes, and an active volume storage capacity gauge with free space calculation.

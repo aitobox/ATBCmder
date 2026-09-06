@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QStandardItemModel, QStandardItem, QTextDocument
 from .base_panel import BaseViewerPanel
+from .footer_bar import CenteredFooterBar
 from atbcmder.core.i18n import tr
 from atbcmder.core.config import Config
 
@@ -411,46 +412,29 @@ class EpubPanel(BaseViewerPanel):
         self._main_layout.addWidget(self.splitter, stretch=1)
 
         # ── Bottom Bar: Status and Page Jump ─────────────────────────────────
-        self.bottom_widget = QWidget()
-        self.bottom_layout = QGridLayout(self.bottom_widget)
-        self.bottom_layout.setContentsMargins(6, 2, 6, 2)
+        self.bottom_widget = CenteredFooterBar(self)
+        self.bottom_widget.setObjectName("EpubFooter")
 
-        self.status_lbl = QLabel()
-        self.bottom_layout.addWidget(self.status_lbl, 0, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        self.status_lbl = QLabel(self.bottom_widget)
+        self.bottom_widget.left_layout.addWidget(self.status_lbl)
 
-        center_widget = QWidget()
-        center_layout = QHBoxLayout(center_widget)
-        center_layout.setContentsMargins(0, 0, 0, 0)
-
-        self.page_slider = QSlider(Qt.Orientation.Horizontal)
+        self.page_slider = QSlider(Qt.Orientation.Horizontal, self.bottom_widget)
         self.page_slider.setMinimum(1)
         self.page_slider.setMinimumWidth(150)
         self.page_slider.setTracking(False)  # only emit valueChanged when released
         self.page_slider.valueChanged.connect(self._on_page_jumped)
 
-        self.page_spinbox = QSpinBox()
+        self.page_spinbox = QSpinBox(self.bottom_widget)
         self.page_spinbox.setMinimum(1)
         self.page_spinbox.setKeyboardTracking(False)
         self.page_spinbox.valueChanged.connect(self._on_page_jumped)
 
-        self.page_total_lbl = QLabel("/ 0")
+        self.page_total_lbl = QLabel("/ 0", self.bottom_widget)
 
-        center_layout.addWidget(self.page_spinbox)
-        center_layout.addWidget(self.page_total_lbl)
+        self.bottom_widget.center_layout.addWidget(self.page_spinbox)
+        self.bottom_widget.center_layout.addWidget(self.page_total_lbl)
 
-        self.bottom_layout.addWidget(center_widget, 0, 1, Qt.AlignmentFlag.AlignCenter)
-
-        right_widget = QWidget()
-        right_layout = QHBoxLayout(right_widget)
-        right_layout.setContentsMargins(30, 0, 0, 0)
-        right_layout.addWidget(self.page_slider, stretch=9)
-        right_layout.addStretch(1)
-
-        self.bottom_layout.addWidget(right_widget, 0, 2)
-        
-        self.bottom_layout.setColumnStretch(0, 1)
-        self.bottom_layout.setColumnStretch(1, 0)
-        self.bottom_layout.setColumnStretch(2, 1)
+        self.bottom_widget.right_layout.addWidget(self.page_slider)
 
         self._main_layout.addWidget(self.bottom_widget)
 
@@ -496,6 +480,7 @@ class EpubPanel(BaseViewerPanel):
             self.page_slider.setMaximum(total_pages)
             self.page_spinbox.setMaximum(total_pages)
             self.page_total_lbl.setText(f"/ {total_pages}")
+            self.bottom_widget.do_layout()
 
         self._current_chapter_index = 0
         self._restore_progress()
@@ -825,40 +810,30 @@ class SimpleEpubPanel(BaseViewerPanel):
         self._main_layout.addWidget(self.splitter, stretch=1)
         
         # Bottom Bar
-        self.bottom_widget = QWidget()
-        self.bottom_layout = QGridLayout(self.bottom_widget)
-        self.bottom_layout.setContentsMargins(6, 2, 6, 2)
-        self.status_lbl = QLabel()
-        self.bottom_layout.addWidget(self.status_lbl, 0, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
-        
-        center_widget = QWidget()
-        center_layout = QHBoxLayout(center_widget)
-        center_layout.setContentsMargins(0, 0, 0, 0)
-        self.page_slider = QSlider(Qt.Orientation.Horizontal)
+        self.bottom_widget = CenteredFooterBar(self)
+        self.bottom_widget.setObjectName("SimpleEpubFooter")
+
+        self.status_lbl = QLabel(self.bottom_widget)
+        self.bottom_widget.left_layout.addWidget(self.status_lbl)
+
+        self.page_slider = QSlider(Qt.Orientation.Horizontal, self.bottom_widget)
         self.page_slider.setMinimum(1)
         self.page_slider.setMinimumWidth(150)
         self.page_slider.setTracking(False)
         self.page_slider.valueChanged.connect(self._on_page_jumped)
-        self.page_spinbox = QSpinBox()
+
+        self.page_spinbox = QSpinBox(self.bottom_widget)
         self.page_spinbox.setMinimum(1)
         self.page_spinbox.setKeyboardTracking(False)
         self.page_spinbox.valueChanged.connect(self._on_page_jumped)
-        self.page_total_lbl = QLabel("/ 0")
-        
-        center_layout.addWidget(self.page_spinbox)
-        center_layout.addWidget(self.page_total_lbl)
-        self.bottom_layout.addWidget(center_widget, 0, 1, Qt.AlignmentFlag.AlignCenter)
-        
-        right_widget = QWidget()
-        right_layout = QHBoxLayout(right_widget)
-        right_layout.setContentsMargins(30, 0, 0, 0)
-        right_layout.addWidget(self.page_slider, stretch=9)
-        right_layout.addStretch(1)
-        self.bottom_layout.addWidget(right_widget, 0, 2)
-        
-        self.bottom_layout.setColumnStretch(0, 1)
-        self.bottom_layout.setColumnStretch(1, 0)
-        self.bottom_layout.setColumnStretch(2, 1)
+
+        self.page_total_lbl = QLabel("/ 0", self.bottom_widget)
+
+        self.bottom_widget.center_layout.addWidget(self.page_spinbox)
+        self.bottom_widget.center_layout.addWidget(self.page_total_lbl)
+
+        self.bottom_widget.right_layout.addWidget(self.page_slider)
+
         self._main_layout.addWidget(self.bottom_widget)
 
     def load(self, filepath: str) -> None:
@@ -880,6 +855,7 @@ class SimpleEpubPanel(BaseViewerPanel):
             self.page_slider.setMaximum(total_pages)
             self.page_spinbox.setMaximum(total_pages)
             self.page_total_lbl.setText(f"/ {total_pages}")
+            self.bottom_widget.do_layout()
             
         self._current_chapter_index = 0
         self._restore_progress()

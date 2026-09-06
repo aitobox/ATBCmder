@@ -9,13 +9,15 @@ import zipfile
 from typing import Optional
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
+    QApplication,
     QFrame,
     QHBoxLayout,
     QHeaderView,
     QLabel,
     QLineEdit,
+    QMenu,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
@@ -39,6 +41,23 @@ def _format_size(size_bytes: int) -> str:
         if size_bytes < 1024.0 or unit == "TB":
             return f"{size_bytes:.1f} {unit}"
     return f"{size_bytes:.1f} PB"
+
+
+class ArchiveTreeWidgetItem(QTreeWidgetItem):
+    """QTreeWidgetItem supporting accurate numerical comparison for size and ratio columns."""
+
+    def __lt__(self, other: QTreeWidgetItem) -> bool:
+        tree = self.treeWidget()
+        col = tree.sortColumn() if tree else 0
+        if col in (1, 2, 3):
+            val1 = self.data(col, Qt.ItemDataRole.UserRole)
+            val2 = other.data(col, Qt.ItemDataRole.UserRole)
+            if val1 is not None and val2 is not None:
+                try:
+                    return float(val1) < float(val2)
+                except (ValueError, TypeError):
+                    pass
+        return self.text(col) < other.text(col)
 
 
 class ArchiveInspectorPanel(BaseViewerPanel):
@@ -134,13 +153,44 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         mono_font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
         mono_font.setPointSize(11)
         self.tree.setFont(mono_font)
+        self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
 
         layout.addWidget(self.tree, 1)
 
     def _connect_signals(self) -> None:
         self.filter_edit.textChanged.connect(self._apply_filter)
-        QShortcut(QKeySequence.StandardKey.Find, self, lambda: self.filter_edit.setFocus())
+        self.tree.customContextMenuRequested.connect(self._show_context_menu)
+        QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
         QShortcut(QKeySequence(Qt.Key.Key_Escape), self, lambda: self.filter_edit.clear())
+
+    def show_search_bar(self) -> None:
+        self.filter_edit.setFocus()
+        self.filter_edit.selectAll()
+
+    def _show_context_menu(self, pos) -> None:
+        item = self.tree.itemAt(pos)
+        if not item:
+            return
+
+        menu = QMenu(self)
+        name = item.data(0, Qt.ItemDataRole.UserRole) or item.text(0)
+        action_copy_name = QAction(tr("Copy Name"), menu)
+        action_copy_name.triggered.connect(lambda: self._copy_to_clipboard(str(name)))
+        menu.addAction(action_copy_name)
+
+        size_text = item.text(1)
+        if size_text and size_text != "-":
+            action_copy_size = QAction(tr("Copy Size (%s)") % size_text, menu)
+            action_copy_size.triggered.connect(lambda: self._copy_to_clipboard(size_text))
+            menu.addAction(action_copy_size)
+
+        menu.exec(self.tree.viewport().mapToGlobal(pos))
+
+    def _copy_to_clipboard(self, text: str) -> None:
+        if text:
+            clipboard = QApplication.clipboard()
+            if clipboard:
+                clipboard.setText(text)
 
     def _show_error(self, message: str) -> None:
         self.error_label.setText(message)
@@ -193,22 +243,60 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                 ))
 
     def _load_tar(self, filepath: str) -> None:
-        with tarfile.open(filepath, "r:*") as tf:
-            for member in tf.getmembers():
-                is_dir = member.isdir()
-                try:
-                    dt = datetime.datetime.fromtimestamp(member.mtime).strftime("%Y-%m-%d %H:%M:%S")
-                except Exception:
-                    dt = "-"
-                mode_str = oct(member.mode)[-4:]
-                self._entries.append((
-                    member.name,
-                    member.size,
-                    member.size,  # TAR members are uncompressed within container
-                    dt,
-                    mode_str,
-                    is_dir,
-                ))
+        try:
+            with tarfile.open(filepath, "r:*") as tf:
+                for member in tf.getmembers():
+                    is_dir = member.isdir()
+                    try:
+                        dt = datetime.datetime.fromtimestamp(member.mtime).strftime("%Y-%m-%d %H:%M:%S")
+                    except Exception:
+                        dt = "-"
+                    mode_str = oct(member.mode)[-4:]
+                    self._entries.append((
+                        member.name,
+                        member.size,
+                        member.size,  # TAR members are uncompressed within container
+                        dt,
+                        mode_str,
+                        is_dir,
+                    ))
+        except (tarfile.ReadError, tarfile.CompressionError):
+            self._load_single_compressed(filepath)
+
+    def _load_single_compressed(self, filepath: str) -> None:
+        ext = os.path.splitext(filepath)[1].lower()
+        packed_size = os.path.getsize(filepath)
+        try:
+            dt = datetime.datetime.fromtimestamp(os.path.getmtime(filepath)).strftime("%Y-%m-%d %H:%M:%S")
+        except Exception:
+            dt = "-"
+
+        uncompressed_size = packed_size
+        inner_name = os.path.basename(filepath)
+        if inner_name.lower().endswith(ext):
+            inner_name = inner_name[:-len(ext)]
+
+        if ext in (".gz", ".tgz"):
+            try:
+                with open(filepath, "rb") as raw:
+                    raw.seek(-4, os.SEEK_END)
+                    import struct
+                    uncompressed_size = struct.unpack("<I", raw.read(4))[0]
+            except Exception:
+                uncompressed_size = packed_size
+        elif ext in (".bz2", ".tbz2"):
+            uncompressed_size = packed_size
+        elif ext in (".xz", ".txz"):
+            uncompressed_size = packed_size
+
+        self._entries.append((
+            inner_name,
+            uncompressed_size,
+            packed_size,
+            dt,
+            "-",
+            False,
+        ))
 
     def _load_7z(self, filepath: str) -> None:
         import py7zr
@@ -238,6 +326,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.tree.setUpdatesEnabled(False)
 
         for name, size, packed, dt, crc_mode, is_dir in self._entries:
+            pct = 0.0
             if is_dir:
                 total_dirs += 1
                 ratio_str = "-"
@@ -255,7 +344,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                     ratio_str = "0%"
 
             display_name = f"📁 {name}" if is_dir else f"📄 {name}"
-            item = QTreeWidgetItem([
+            item = ArchiveTreeWidgetItem([
                 display_name,
                 size_str,
                 packed_str,
@@ -268,6 +357,9 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             item.setTextAlignment(2, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             item.setTextAlignment(3, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             item.setData(0, Qt.ItemDataRole.UserRole, name)
+            item.setData(1, Qt.ItemDataRole.UserRole, size if not is_dir else -1)
+            item.setData(2, Qt.ItemDataRole.UserRole, packed if not is_dir else -1)
+            item.setData(3, Qt.ItemDataRole.UserRole, pct if not is_dir else -1.0)
 
             self.tree.addTopLevelItem(item)
             self._all_items.append(item)
@@ -307,3 +399,11 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
     def retranslate_ui(self) -> None:
         self.filter_edit.setPlaceholderText(tr("Filter files (Ctrl+F)..."))
+        self.tree.setHeaderLabels([
+            tr("Name"),
+            tr("Size"),
+            tr("Packed"),
+            tr("Ratio"),
+            tr("Modified"),
+            tr("CRC / Mode"),
+        ])

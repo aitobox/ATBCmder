@@ -38,6 +38,17 @@ def test_font_panel_load(qapp: QApplication):
     panel.btn_reset_text.click()
     assert panel.preview_input.text() != "Testing Typography 123"
 
+    # Verify zoom methods
+    panel.zoom_in()
+    panel.zoom_out()
+    panel.reset_zoom()
+
+    # Verify search and retranslate
+    panel.show_search_bar()
+    panel.retranslate_ui()
+    assert panel.input_lbl.text() != ""
+    assert panel.ac_title.text() != ""
+
     panel.cleanup()
     assert panel._font_id == -1
     panel.deleteLater()

@@ -17,6 +17,7 @@ from .pdf_password_dialog import PdfPasswordDialog
 from .pdf_properties_dialog import PdfPropertiesDialog
 from .pdf_thumbnail_list import PdfThumbnailList
 from .epub_panel import EpubPanel, SimpleEpubPanel, get_epub_panel_class
+from .footer_bar import CenteredFooterBar
 from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
 from .search_bar import ViewerSearchBar
@@ -27,6 +28,7 @@ from .file_navigator import ViewerFileNavigator
 __all__ = [
     "UniversalViewerDialog",
     "BaseViewerPanel",
+    "CenteredFooterBar",
     "TextPanel",
     "MediaPanel",
     "DocumentPanel",

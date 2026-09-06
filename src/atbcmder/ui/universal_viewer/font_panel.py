@@ -90,9 +90,9 @@ class FontPanel(BaseViewerPanel):
         input_row.setContentsMargins(0, 8, 0, 0)
         input_row.setSpacing(8)
 
-        input_lbl = QLabel(tr("Preview Text:"), header_frame)
-        input_lbl.setStyleSheet("font-size: 12px; font-weight: 600; color: #57606a;")
-        input_row.addWidget(input_lbl)
+        self.input_lbl = QLabel(tr("Preview Text:"), header_frame)
+        self.input_lbl.setStyleSheet("font-size: 12px; font-weight: 600; color: #57606a;")
+        input_row.addWidget(self.input_lbl)
 
         self.preview_input = QLineEdit(header_frame)
         self.preview_input.setText(DEFAULT_PREVIEW_TEXT)
@@ -129,9 +129,9 @@ class FontPanel(BaseViewerPanel):
         ac_layout.setContentsMargins(12, 10, 12, 10)
         ac_layout.setSpacing(6)
 
-        ac_title = QLabel(tr("GLYPH OVERVIEW"), alpha_card)
-        ac_title.setStyleSheet("font-size: 11px; font-weight: 700; color: #57606a; letter-spacing: 0.5px;")
-        ac_layout.addWidget(ac_title)
+        self.ac_title = QLabel(tr("GLYPH OVERVIEW"), alpha_card)
+        self.ac_title.setStyleSheet("font-size: 11px; font-weight: 700; color: #57606a; letter-spacing: 0.5px;")
+        ac_layout.addWidget(self.ac_title)
 
         self.alpha_upper = QLabel("ABCDEFGHIJKLMNOPQRSTUVWXYZ", alpha_card)
         self.alpha_lower = QLabel("abcdefghijklmnopqrstuvwxyz", alpha_card)
@@ -207,8 +207,10 @@ class FontPanel(BaseViewerPanel):
         self._font_family = family_name
 
         self.font_title_label.setText(family_name)
+        styles = QFontDatabase.styles(family_name)
+        styles_str = f" • Styles: {', '.join(styles[:4])}" if styles else ""
         self.font_info_label.setText(
-            f"{ext} • {_format_size(file_size)} • {os.path.basename(filepath)}"
+            f"{ext} • {_format_size(file_size)} • {os.path.basename(filepath)}{styles_str}"
         )
 
         # Apply custom font to glyph overview labels
@@ -221,6 +223,27 @@ class FontPanel(BaseViewerPanel):
         for size, lbl in self._waterfall_labels:
             wf_font = QFont(family_name, size)
             lbl.setFont(wf_font)
+
+    def show_search_bar(self) -> None:
+        self.preview_input.setFocus()
+        self.preview_input.selectAll()
+
+    def zoom_in(self) -> None:
+        for size, lbl in self._waterfall_labels:
+            font = lbl.font()
+            font.setPointSize(min(96, font.pointSize() + 2))
+            lbl.setFont(font)
+
+    def zoom_out(self) -> None:
+        for size, lbl in self._waterfall_labels:
+            font = lbl.font()
+            font.setPointSize(max(8, font.pointSize() - 2))
+            lbl.setFont(font)
+
+    def reset_zoom(self) -> None:
+        if self._font_family:
+            for size, lbl in self._waterfall_labels:
+                lbl.setFont(QFont(self._font_family, size))
 
     def cleanup(self) -> None:
         if self._font_id >= 0:
@@ -237,3 +260,7 @@ class FontPanel(BaseViewerPanel):
     def retranslate_ui(self) -> None:
         self.btn_reset_text.setText(tr("Reset"))
         self.preview_input.setPlaceholderText(tr("Type here to preview custom text..."))
+        self.input_lbl.setText(tr("Preview Text:"))
+        self.ac_title.setText(tr("GLYPH OVERVIEW"))
+        if self._font_id < 0:
+            self.font_title_label.setText(tr("No Font Loaded"))

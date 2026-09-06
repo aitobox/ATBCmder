@@ -114,6 +114,32 @@ th {
     background-color: #f6f8fa;
     font-weight: 600;
 }
+table.dataframe {
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 13px;
+    border: 1px solid #d0d7de;
+}
+table.dataframe th, table.dataframe td {
+    padding: 6px 12px;
+    border: 1px solid #e1e4e8;
+}
+table.dataframe th {
+    background-color: #f6f8fa;
+    font-weight: 600;
+}
+table.dataframe tbody tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+.output-raw {
+    background-color: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+}
 blockquote {
     border-left: 3px solid #d0d7de;
     color: #57606a;
@@ -290,6 +316,7 @@ class NotebookPanel(BaseViewerPanel):
                 tr("%d cells (%d code, %d markdown)") % (len(cells), code_count, md_count)
             )
 
+            self._last_stats = (len(cells), code_count, md_count)
             cards_html = []
             for idx, cell in enumerate(cells, start=1):
                 cell_type = cell.get("cell_type", "code")
@@ -301,6 +328,10 @@ class NotebookPanel(BaseViewerPanel):
                 elif cell_type == "code":
                     code_card = self._render_code_cell(cell, lang_name)
                     cards_html.append(f'<div class="cell-container">{code_card}</div>')
+                elif cell_type == "raw":
+                    cards_html.append(
+                        f'<div class="cell-container"><div class="output-raw"><pre><code>{html.escape(src)}</code></pre></div></div>'
+                    )
 
             full_html = f"<html><head>{_NOTEBOOK_CSS}</head><body>{''.join(cards_html)}</body></html>"
             self.browser.setHtml(full_html)
@@ -350,11 +381,16 @@ class NotebookPanel(BaseViewerPanel):
 
         if out_type in ("execute_result", "display_data"):
             data = out.get("data", {})
+            if "image/svg+xml" in data:
+                import urllib.parse
+                svg_code = _clean_source(data["image/svg+xml"])
+                encoded_svg = urllib.parse.quote(svg_code)
+                return f'<p><img class="output-img" src="data:image/svg+xml;utf8,{encoded_svg}"/></p>'
             if "image/png" in data:
-                b64 = str(data["image/png"]).strip().replace("\n", "")
+                b64 = _clean_source(data["image/png"]).strip().replace("\n", "").replace("\r", "")
                 return f'<p><img class="output-img" src="data:image/png;base64,{b64}"/></p>'
             if "image/jpeg" in data:
-                b64 = str(data["image/jpeg"]).strip().replace("\n", "")
+                b64 = _clean_source(data["image/jpeg"]).strip().replace("\n", "").replace("\r", "")
                 return f'<p><img class="output-img" src="data:image/jpeg;base64,{b64}"/></p>'
             if "text/html" in data:
                 html_snippet = _clean_source(data["text/html"])
@@ -371,10 +407,26 @@ class NotebookPanel(BaseViewerPanel):
 
         return ""
 
+    def zoom_in(self) -> None:
+        self.browser.zoomIn(1)
+
+    def zoom_out(self) -> None:
+        self.browser.zoomOut(1)
+
+    def reset_zoom(self) -> None:
+        doc = self.browser.document()
+        font = doc.defaultFont()
+        font.setPointSize(14)
+        doc.setDefaultFont(font)
+
     def cleanup(self) -> None:
         self.browser.clear()
         self.kernel_badge.setText("")
         self.stats_label.setText("")
+        self._last_stats = None
 
     def retranslate_ui(self) -> None:
-        pass
+        if getattr(self, "_last_stats", None):
+            self.stats_label.setText(
+                tr("%d cells (%d code, %d markdown)") % self._last_stats
+            )

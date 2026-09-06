@@ -143,3 +143,39 @@ def test_dialog_routes_sqlite(tmp_path, qapp: QApplication):
     assert isinstance(current, SqlitePanel)
     dlg.close()
     dlg.deleteLater()
+
+
+def test_sqlite_copy_and_retranslate(tmp_path, qapp: QApplication):
+    db_path = str(tmp_path / "copy_test.db")
+    conn = sqlite3.connect(db_path)
+    conn.execute("CREATE TABLE products (id INT, name TEXT, price REAL)")
+    conn.execute("INSERT INTO products VALUES (1, 'Widget', 19.99)")
+    conn.execute("INSERT INTO products VALUES (2, 'Gadget', 29.50)")
+    conn.commit()
+    conn.close()
+
+    panel = SqlitePanel()
+    panel.load(db_path)
+    assert panel.is_loaded is True
+
+    # Select cells (0, 0) to (1, 2)
+    model = panel.table_view.model()
+    top_left = model.index(0, 0)
+    bottom_right = model.index(1, 2)
+    from PySide6.QtCore import QItemSelection
+    sel = QItemSelection(top_left, bottom_right)
+    panel.table_view.selectionModel().select(sel, panel.table_view.selectionModel().SelectionFlag.Select)
+
+    # Trigger copy
+    panel.copy_selection_to_clipboard()
+    cb_text = QApplication.clipboard().text()
+    assert "Widget\t19.99" in cb_text
+    assert "Gadget\t29.5" in cb_text
+
+    # Test retranslate_ui
+    panel.retranslate_ui()
+    assert panel.left_header.text() != ""
+
+    panel.cleanup()
+    panel.deleteLater()
+

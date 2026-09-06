@@ -106,3 +106,58 @@ def test_dialog_routes_email(tmp_path, qapp: QApplication):
     assert isinstance(dlg.stack.currentWidget(), EmailPanel)
     dlg.close()
     dlg.deleteLater()
+
+
+def test_email_panel_inline_cid_and_zoom(tmp_path, qapp: QApplication):
+    import base64
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QTextDocument
+
+    # Minimal 1x1 transparent PNG
+    png_bytes = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=")
+
+    eml_file = tmp_path / "inline_cid.eml"
+    eml_content = f"""From: test@example.com
+Subject: Inline CID Test
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="BOUND_CID"
+
+--BOUND_CID
+Content-Type: text/html; charset="utf-8"
+
+<p>Hello <img src="cid:logo123@domain.com" /> world</p>
+
+--BOUND_CID
+Content-Type: image/png
+Content-ID: <logo123@domain.com>
+Content-Disposition: inline
+Content-Transfer-Encoding: base64
+
+{base64.b64encode(png_bytes).decode('ascii')}
+--BOUND_CID--
+"""
+    eml_file.write_text(eml_content, encoding="utf-8")
+
+    panel = EmailPanel()
+    panel.load(str(eml_file))
+    assert panel.is_loaded is True
+
+    # Check resource was added into QTextDocument
+    res = panel.browser.document().resource(
+        QTextDocument.ResourceType.ImageResource,
+        QUrl("cid:logo123@domain.com")
+    )
+    assert res is not None
+
+    # Test zoom methods
+    panel.zoom_in()
+    panel.zoom_out()
+    panel.reset_zoom()
+
+    # Test retranslate_ui
+    panel.retranslate_ui()
+    assert panel.af_title.text() != ""
+
+    panel.cleanup()
+    panel.deleteLater()
+

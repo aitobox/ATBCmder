@@ -264,6 +264,7 @@ class MarkdownPanel(BaseViewerPanel):
         self.outline_filter_edit.textChanged.connect(self._apply_outline_filter)
         self.outline_tree.itemClicked.connect(self._on_outline_item_clicked)
 
+        self.browser.anchorClicked.connect(self._on_browser_anchor_clicked)
         self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
         self.search_bar.find_next_requested.connect(
             lambda: self._find_text(self.search_bar.search_input.text(), forward=True)
@@ -278,6 +279,40 @@ class MarkdownPanel(BaseViewerPanel):
         QShortcut(QKeySequence("Ctrl+Shift+V"), self, self._toggle_mode)
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
         QShortcut(QKeySequence(Qt.Key.Key_Escape), self, self._on_search_closed)
+
+    def _on_browser_anchor_clicked(self, url: QUrl) -> None:
+        scheme = url.scheme().lower()
+        if scheme in ("http", "https", "mailto"):
+            from PySide6.QtGui import QDesktopServices
+            QDesktopServices.openUrl(url)
+        elif url.fragment():
+            self.browser.scrollToAnchor(url.fragment())
+        elif scheme == "file" or not scheme:
+            local_path = url.toLocalFile() if scheme == "file" else url.toString()
+            if os.path.exists(local_path):
+                from PySide6.QtGui import QDesktopServices
+                QDesktopServices.openUrl(QUrl.fromLocalFile(local_path))
+
+    def zoom_in(self) -> None:
+        if self._is_preview_mode:
+            self.browser.zoomIn(1)
+        else:
+            self.source_edit.zoomIn(1)
+
+    def zoom_out(self) -> None:
+        if self._is_preview_mode:
+            self.browser.zoomOut(1)
+        else:
+            self.source_edit.zoomOut(1)
+
+    def reset_zoom(self) -> None:
+        doc = self.browser.document()
+        font = doc.defaultFont()
+        font.setPointSize(14)
+        doc.setDefaultFont(font)
+        source_font = self.source_edit.font()
+        source_font.setPointSize(12)
+        self.source_edit.setFont(source_font)
 
     def _toggle_outline_shortcut(self) -> None:
         self.btn_toggle_outline.setChecked(not self.btn_toggle_outline.isChecked())

@@ -187,3 +187,26 @@ def test_huahuadie_docx_pagination_if_exists(qapp: QApplication) -> None:
     assert "6 pages" in panel.info_lbl.text()
     assert len(panel._page_start_blocks) == 6
 
+
+def test_document_footer_controls_centered(qapp: QApplication) -> None:
+    """Verify that pagination controls are strictly centered in DocumentFooter."""
+    panel = DocumentPanel()
+    panel.resize(800, 600)
+    panel.show()
+    qapp.processEvents()
+
+    footer = panel.footer_widget
+    assert hasattr(footer, "center_box")
+    cx = footer.center_box.geometry().center().x()
+    expected = footer.width() // 2
+    assert abs(cx - expected) <= 1
+
+    for width in [640, 960, 1280]:
+        panel.resize(width, 600)
+        footer.resize(width, 32)
+        footer.do_layout()
+        cx = footer.center_box.geometry().center().x()
+        expected = width // 2
+        assert abs(cx - expected) <= 1
+
+

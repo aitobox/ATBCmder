@@ -9,8 +9,8 @@ import os
 import re
 from typing import Optional
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont, QKeySequence, QShortcut, QTextDocument
+from PySide6.QtCore import QUrl, Qt
+from PySide6.QtGui import QFont, QImage, QKeySequence, QShortcut, QTextDocument
 from PySide6.QtWidgets import (
     QFileDialog,
     QFrame,
@@ -158,9 +158,9 @@ class EmailPanel(BaseViewerPanel):
         af_layout.setContentsMargins(16, 6, 16, 6)
         af_layout.setSpacing(8)
 
-        af_title = QLabel(tr("📎 Attachments:"), self.attach_frame)
-        af_title.setStyleSheet("font-size: 12px; font-weight: 600; color: #0969da;")
-        af_layout.addWidget(af_title)
+        self.af_title = QLabel(tr("📎 Attachments:"), self.attach_frame)
+        self.af_title.setStyleSheet("font-size: 12px; font-weight: 600; color: #0969da;")
+        af_layout.addWidget(self.af_title)
 
         self.attach_list = QListWidget(self.attach_frame)
         self.attach_list.setFlow(QListWidget.Flow.LeftToRight)
@@ -278,9 +278,23 @@ class EmailPanel(BaseViewerPanel):
                     filename = _decode_header_str(filename)
                 content_type = part.get_content_type()
 
-                if "attachment" in content_disposition.lower() or (filename and "inline" not in content_disposition.lower()):
+                cid = part.get("Content-ID")
+                clean_cid = str(cid).strip("<> \r\n") if cid else ""
+
+                if "attachment" in content_disposition.lower() or (filename and "inline" not in content_disposition.lower() and not clean_cid):
                     payload = part.get_payload(decode=True) or b""
                     self._attachments.append((filename or "attachment.bin", len(payload), payload))
+                elif content_type.startswith("image/") and clean_cid:
+                    # Inline CID image embedded in HTML body
+                    payload = part.get_payload(decode=True) or b""
+                    if payload:
+                        img = QImage.fromData(payload)
+                        if not img.isNull():
+                            self.browser.document().addResource(
+                                QTextDocument.ResourceType.ImageResource,
+                                QUrl(f"cid:{clean_cid}"),
+                                img,
+                            )
                 elif content_type == "text/html" and html_body is None:
                     payload_bytes = part.get_payload(decode=True) or b""
                     charset = part.get_content_charset() or "utf-8"
@@ -333,6 +347,18 @@ class EmailPanel(BaseViewerPanel):
                 except Exception as e:
                     QMessageBox.warning(self, tr("Error"), tr("Failed to save attachment: %s") % str(e))
 
+    def zoom_in(self) -> None:
+        self.browser.zoomIn(1)
+
+    def zoom_out(self) -> None:
+        self.browser.zoomOut(1)
+
+    def reset_zoom(self) -> None:
+        doc = self.browser.document()
+        font = doc.defaultFont()
+        font.setPointSize(14)
+        doc.setDefaultFont(font)
+
     def cleanup(self) -> None:
         self.browser.clear()
         self.subject_label.setText(tr("No Subject"))
@@ -344,4 +370,5 @@ class EmailPanel(BaseViewerPanel):
         self.attach_frame.hide()
 
     def retranslate_ui(self) -> None:
+        self.af_title.setText(tr("📎 Attachments:"))
         self.btn_save_attach.setText(tr("Save Attachment..."))

@@ -131,8 +131,27 @@ class DataPanel(BaseViewerPanel):
         self.btn_collapse_all.clicked.connect(self._collapse_to_root)
         self.tree.customContextMenuRequested.connect(self._show_context_menu)
 
-        QShortcut(QKeySequence.StandardKey.Find, self, lambda: self.filter_edit.setFocus())
+        QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
         QShortcut(QKeySequence(Qt.Key.Key_Escape), self, lambda: self.filter_edit.clear())
+
+    def show_search_bar(self) -> None:
+        self.filter_edit.setFocus()
+        self.filter_edit.selectAll()
+
+    def zoom_in(self) -> None:
+        font = self.tree.font()
+        font.setPointSize(min(32, font.pointSize() + 1))
+        self.tree.setFont(font)
+
+    def zoom_out(self) -> None:
+        font = self.tree.font()
+        font.setPointSize(max(8, font.pointSize() - 1))
+        self.tree.setFont(font)
+
+    def reset_zoom(self) -> None:
+        font = self.tree.font()
+        font.setPointSize(11)
+        self.tree.setFont(font)
 
     def _collapse_to_root(self) -> None:
         self.tree.collapseAll()
@@ -278,7 +297,8 @@ class DataPanel(BaseViewerPanel):
                 if isinstance(v, (dict, list)):
                     self._build_tree(v, item, depth + 1, curr_path)
         elif isinstance(data, list):
-            for i, v in enumerate(data):
+            max_preview_items = 1000
+            for i, v in enumerate(data[:max_preview_items]):
                 curr_path = f"{path}[{i}]"
                 type_lbl = _get_type_label(v)
                 val_str = "" if isinstance(v, (dict, list)) else ("null" if v is None else str(v))
@@ -287,6 +307,11 @@ class DataPanel(BaseViewerPanel):
                 self._all_items.append(item)
                 if isinstance(v, (dict, list)):
                     self._build_tree(v, item, depth + 1, curr_path)
+            if len(data) > max_preview_items:
+                remaining = len(data) - max_preview_items
+                trunc_item = QTreeWidgetItem(parent_item, [f"... ({remaining} more items)", "", ""])
+                trunc_item.setForeground(0, Qt.GlobalColor.gray)
+                self._all_items.append(trunc_item)
         else:
             item = QTreeWidgetItem(parent_item, ["", str(data), _get_type_label(data)])
             item.setData(0, Qt.ItemDataRole.UserRole, path)

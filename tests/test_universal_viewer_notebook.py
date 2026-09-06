@@ -111,9 +111,62 @@ def test_notebook_corrupt_or_empty(tmp_path, qapp: QApplication):
 
 def test_dialog_routes_notebook(tmp_path, qapp: QApplication):
     nb_file = tmp_path / "test.ipynb"
-    nb_file.write_text(json.dumps({"cells": [], "metadata": {}}), encoding="utf-8")
+    nb_file.write_text('{"cells": [], "metadata": {}}', encoding="utf-8")
 
     dlg = UniversalViewerDialog(str(nb_file))
     assert isinstance(dlg.stack.currentWidget(), NotebookPanel)
     dlg.close()
     dlg.deleteLater()
+
+
+def test_notebook_raw_cells_svg_multiline_and_zoom(tmp_path, qapp: QApplication):
+    nb_file = tmp_path / "extended.ipynb"
+    nb_data = {
+        "cells": [
+            {
+                "cell_type": "raw",
+                "source": ["RAW METADATA BLOCK\n"],
+            },
+            {
+                "cell_type": "code",
+                "execution_count": 1,
+                "source": ["plot_svg()"],
+                "outputs": [
+                    {
+                        "output_type": "display_data",
+                        "data": {
+                            "image/svg+xml": ["<svg width='100' height='100'><circle cx='50' cy='50' r='40'/></svg>"],
+                        },
+                    },
+                    {
+                        "output_type": "display_data",
+                        "data": {
+                            "image/png": ["iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ", "AAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="],
+                        },
+                    },
+                ],
+            },
+        ],
+        "metadata": {
+            "language_info": {"name": "python"},
+        },
+    }
+    nb_file.write_text(json.dumps(nb_data), encoding="utf-8")
+
+    panel = NotebookPanel()
+    panel.load(str(nb_file))
+    assert panel.is_loaded is True
+
+    html_content = panel.browser.toHtml()
+    assert "RAW METADATA BLOCK" in html_content
+    assert "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" in html_content
+    assert "image/svg+xml" in html_content
+
+    # Test zoom and retranslate
+    panel.zoom_in()
+    panel.zoom_out()
+    panel.reset_zoom()
+    panel.retranslate_ui()
+
+    panel.cleanup()
+    panel.deleteLater()

@@ -98,3 +98,53 @@ def test_dialog_routes_archive(tmp_path, qapp: QApplication):
     assert isinstance(dlg.stack.currentWidget(), ArchiveInspectorPanel)
     dlg.close()
     dlg.deleteLater()
+
+
+def test_archive_panel_standalone_gzip(tmp_path, qapp: QApplication):
+    import gzip
+
+    gz_path = str(tmp_path / "access.log.gz")
+    with gzip.open(gz_path, "wb") as gz:
+        gz.write(b"127.0.0.1 - - [01/Jan/2026] GET / HTTP/1.1 200\n" * 20)
+
+    panel = ArchiveInspectorPanel()
+    panel.load(gz_path)
+    assert panel.is_loaded is True
+    assert panel.error_banner.isHidden()
+    assert panel.tree.topLevelItemCount() == 1
+
+    # Verify search bar bridge
+    panel.show_search_bar()
+    panel.filter_edit.setText("access")
+    assert not panel.tree.topLevelItem(0).isHidden()
+
+    # Verify retranslate_ui
+    panel.retranslate_ui()
+
+    panel.cleanup()
+    panel.deleteLater()
+
+
+def test_archive_numeric_sorting(tmp_path, qapp: QApplication):
+    zip_path = str(tmp_path / "sort_test.zip")
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        # Small file: 10 bytes
+        zf.writestr("small.txt", "1234567890")
+        # Large file: 10,000 bytes
+        zf.writestr("large.txt", "X" * 10000)
+        # Medium file: 500 bytes
+        zf.writestr("medium.txt", "M" * 500)
+
+    panel = ArchiveInspectorPanel()
+    panel.load(zip_path)
+
+    # Sort column 1 (Size) ascending
+    panel.tree.sortByColumn(1, Qt.SortOrder.AscendingOrder)
+    item_first = panel.tree.topLevelItem(0)
+    item_last = panel.tree.topLevelItem(2)
+    assert "small.txt" in item_first.text(0)
+    assert "large.txt" in item_last.text(0)
+
+    panel.cleanup()
+    panel.deleteLater()
+

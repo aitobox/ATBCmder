@@ -525,6 +525,10 @@ class UniversalViewerDialog(QMainWindow):
                 current.zoom_reset()
                 event.accept()
                 return
+            if hasattr(current, "reset_zoom"):
+                current.reset_zoom()
+                event.accept()
+                return
 
         # Single key shortcuts (1, 2, N, P) when not typing into an editable widget
         focus_w = self.focusWidget()

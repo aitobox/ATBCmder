@@ -4,11 +4,13 @@ from __future__ import annotations
 import logging
 import os
 import sqlite3
+import urllib.request
 from typing import Any, Iterator, Optional, Sequence
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
+    QApplication,
     QFrame,
     QHBoxLayout,
     QHeaderView,
@@ -16,6 +18,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QListWidgetItem,
+    QMenu,
     QPlainTextEdit,
     QPushButton,
     QSplitter,
@@ -86,9 +89,9 @@ class SqlitePanel(BaseViewerPanel):
         left_layout.setContentsMargins(8, 8, 4, 8)
         left_layout.setSpacing(6)
 
-        left_header = QLabel(tr("Tables & Views"), left_widget)
-        left_header.setStyleSheet("font-weight: 600; color: #57606a;")
-        left_layout.addWidget(left_header)
+        self.left_header = QLabel(tr("Tables & Views"), left_widget)
+        self.left_header.setStyleSheet("font-weight: 600; color: #57606a;")
+        left_layout.addWidget(self.left_header)
 
         self.filter_edit = QLineEdit(left_widget)
         self.filter_edit.setPlaceholderText(tr("Filter tables..."))
@@ -97,6 +100,7 @@ class SqlitePanel(BaseViewerPanel):
 
         self.table_list = QListWidget(left_widget)
         self.table_list.setAlternatingRowColors(True)
+        self.table_list.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         left_layout.addWidget(self.table_list, 1)
         self.splitter.addWidget(left_widget)
 
@@ -136,6 +140,7 @@ class SqlitePanel(BaseViewerPanel):
         self.table_view.setSelectionBehavior(QTableView.SelectionBehavior.SelectItems)
         self.table_view.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         self.table_view.horizontalHeader().setStretchLastSection(True)
+        self.table_view.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.right_splitter.addWidget(self.table_view)
 
         # DDL preview text
@@ -159,6 +164,8 @@ class SqlitePanel(BaseViewerPanel):
     def _connect_signals(self) -> None:
         self.filter_edit.textChanged.connect(self._apply_table_filter)
         self.table_list.currentRowChanged.connect(self._on_table_selected)
+        self.table_list.customContextMenuRequested.connect(self._show_table_context_menu)
+        self.table_view.customContextMenuRequested.connect(self._show_cell_context_menu)
         self.btn_toggle_ddl.toggled.connect(self._on_toggle_ddl)
         self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
         self.search_bar.find_next_requested.connect(
@@ -171,6 +178,7 @@ class SqlitePanel(BaseViewerPanel):
 
         # Keyboard shortcuts
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
+        QShortcut(QKeySequence.StandardKey.Copy, self.table_view, self.copy_selection_to_clipboard)
         QShortcut(QKeySequence(Qt.Key.Key_Escape), self, self._on_search_closed)
 
     def show_search_bar(self) -> None:
@@ -241,6 +249,84 @@ class SqlitePanel(BaseViewerPanel):
         if not found:
             self.search_bar.set_match_info(0, 0)
 
+    def copy_selection_to_clipboard(self) -> None:
+        """Copy selected table cells to clipboard as Tab-Separated Values (TSV)."""
+        selection_model = self.table_view.selectionModel()
+        if not selection_model or not selection_model.hasSelection():
+            return
+
+        indexes = selection_model.selectedIndexes()
+        if not indexes:
+            return
+
+        rows = sorted(set(idx.row() for idx in indexes))
+        cols = sorted(set(idx.column() for idx in indexes))
+        idx_set = {(idx.row(), idx.column()): idx for idx in indexes}
+
+        model = self.table_view.model()
+        lines = []
+        for r in rows:
+            row_vals = []
+            for c in cols:
+                idx = idx_set.get((r, c))
+                if idx is not None:
+                    val = str(model.data(idx, Qt.ItemDataRole.DisplayRole) or "")
+                else:
+                    val = ""
+                row_vals.append(val)
+            lines.append("\t".join(row_vals))
+
+        tsv_data = "\n".join(lines)
+        clipboard = QApplication.clipboard()
+        if clipboard:
+            clipboard.setText(tsv_data)
+
+    def _show_cell_context_menu(self, pos) -> None:
+        index = self.table_view.indexAt(pos)
+        menu = QMenu(self)
+
+        if index.isValid():
+            val = str(self.table_view.model().data(index, Qt.ItemDataRole.DisplayRole) or "")
+            action_copy_cell = QAction(tr("Copy Cell Value"), menu)
+            action_copy_cell.triggered.connect(lambda: self._copy_to_clipboard(val))
+            menu.addAction(action_copy_cell)
+
+        action_copy_sel = QAction(tr("Copy Selection (TSV)"), menu)
+        action_copy_sel.setShortcut(QKeySequence.StandardKey.Copy)
+        action_copy_sel.triggered.connect(self.copy_selection_to_clipboard)
+        menu.addAction(action_copy_sel)
+
+        menu.exec(self.table_view.viewport().mapToGlobal(pos))
+
+    def _show_table_context_menu(self, pos) -> None:
+        item = self.table_list.itemAt(pos)
+        if not item:
+            return
+
+        table_name = item.data(Qt.ItemDataRole.UserRole)
+        if not table_name:
+            return
+
+        menu = QMenu(self)
+        action_copy_name = QAction(tr("Copy Table Name"), menu)
+        action_copy_name.triggered.connect(lambda: self._copy_to_clipboard(str(table_name)))
+        menu.addAction(action_copy_name)
+
+        obj_meta = next((m for m in self._all_objects if m[1] == table_name), None)
+        if obj_meta and obj_meta[3]:
+            ddl = obj_meta[3]
+            action_copy_ddl = QAction(tr("Copy DDL (Schema)"), menu)
+            action_copy_ddl.triggered.connect(lambda: self._copy_to_clipboard(ddl))
+            menu.addAction(action_copy_ddl)
+
+        menu.exec(self.table_list.viewport().mapToGlobal(pos))
+
+    def _copy_to_clipboard(self, text: str) -> None:
+        if text:
+            clipboard = QApplication.clipboard()
+            if clipboard:
+                clipboard.setText(text)
+
     def _show_error(self, message: str) -> None:
         self.error_label.setText(message)
         self.error_banner.show()
@@ -268,7 +354,7 @@ class SqlitePanel(BaseViewerPanel):
         try:
             # Open read-only to avoid lock contention
             abs_path = os.path.abspath(filepath)
-            uri_path = f"file:{abs_path}?mode=ro"
+            uri_path = f"file:{urllib.request.pathname2url(abs_path)}?mode=ro"
             self._conn = sqlite3.connect(uri_path, uri=True, check_same_thread=False)
 
             cur = self._conn.cursor()
@@ -379,12 +465,18 @@ class SqlitePanel(BaseViewerPanel):
             headers = [desc[0] for desc in cur.description] if cur.description else []
 
             def row_generator() -> Iterator[list[str]]:
-                while True:
-                    batch = cur.fetchmany(500)
-                    if not batch:
-                        break
-                    for row in batch:
-                        yield [_format_cell_value(cell) for cell in row]
+                try:
+                    while True:
+                        batch = cur.fetchmany(500)
+                        if not batch:
+                            break
+                        for row in batch:
+                            yield [_format_cell_value(cell) for cell in row]
+                finally:
+                    try:
+                        cur.close()
+                    except Exception:
+                        pass
 
             model = VirtualSpreadsheetModel(
                 row_generator(),
@@ -452,7 +544,10 @@ class SqlitePanel(BaseViewerPanel):
         self.ddl_edit.clear()
 
     def retranslate_ui(self) -> None:
+        self.left_header.setText(tr("Tables & Views"))
         self.filter_edit.setPlaceholderText(tr("Filter tables..."))
+        if self._current_table is None:
+            self.table_title_label.setText(tr("No Table Selected"))
         if self.btn_toggle_ddl.isChecked():
             self.btn_toggle_ddl.setText(tr("Hide Schema DDL"))
         else:

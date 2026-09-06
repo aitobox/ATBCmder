@@ -841,6 +841,10 @@ class BreadcrumbContainerWidget(QWidget):
     """Container widget for breadcrumbs."""
     double_clicked = Signal()
 
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+
     def minimumSizeHint(self) -> QSize:
         return QSize(50, 24)
 
@@ -864,6 +868,7 @@ class MacBreadcrumbBar(QWidget):
 
     def __init__(self, initial_path: str = "/", parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._current_path = initial_path
         self._segments: list[tuple[str, str]] = []
         self._last_rendered_config: tuple | None = None
@@ -929,6 +934,13 @@ class MacBreadcrumbBar(QWidget):
         w = self._container.width() or self.width() or 800
         self._relayout_for_width(w)
 
+    def set_active_appearance(self, active: bool) -> None:
+        """Update active panel visual state."""
+        self.setProperty("activePanel", active)
+        self.style().unpolish(self)
+        self.style().polish(self)
+        self.update()
+
     def _update_style(self) -> None:
         is_dark = False
         try:
@@ -949,6 +961,7 @@ class MacBreadcrumbBar(QWidget):
                 max-height: 28px;
             }}
         """)
+
 
     @property
     def current_path(self) -> str:

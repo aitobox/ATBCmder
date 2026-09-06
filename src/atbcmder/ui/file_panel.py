@@ -8,14 +8,15 @@ from pathlib import Path
 from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint, QSize, QRect
 from PySide6.QtGui import (
     QKeyEvent, QKeySequence, QAction, QMouseEvent,
-    QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics
+    QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics,
+    QPainter, QPaintEvent, QColor
 )
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget, QTabBar,
     QTableView, QHeaderView, QLabel, QMenu, QMessageBox,
     QInputDialog, QAbstractItemView, QToolButton, QComboBox,
     QStackedWidget, QSplitter, QApplication, QSizePolicy, QProgressBar,
-    QStyle, QRubberBand
+    QStyle, QRubberBand, QFrame
 )
 
 from ..core.config import Config
@@ -1235,6 +1236,30 @@ class ATBTabBar(QTabBar):
         super().resizeEvent(event)
         self._adjust_close_buttons()
 
+    def paintEvent(self, event: QPaintEvent) -> None:
+        super().paintEvent(event)
+
+        panel = self._get_panel()
+        is_panel_active = False
+        if panel is not None:
+            is_panel_active = getattr(panel, "_is_active_panel", False) or (panel.property("activePanel") is True)
+
+        cur_idx = self.currentIndex()
+        if is_panel_active and cur_idx >= 0:
+            rect = self.tabRect(cur_idx)
+            if rect.isValid() and not rect.isEmpty():
+                painter = QPainter(self)
+                is_dark = False
+                try:
+                    is_dark = ThemeManager.instance().is_dark()
+                except Exception:
+                    pass
+                accent_color = QColor("#0A84FF" if is_dark else "#007AFF")
+                bar_height = 3
+                bar_rect = QRect(rect.left() + 2, rect.bottom() - bar_height + 1, rect.width() - 4, bar_height)
+                painter.fillRect(bar_rect, accent_color)
+                painter.end()
+
     def _adjust_close_buttons(self) -> None:
         for i in range(self.count()):
             btn = self.tabButton(i, QTabBar.ButtonPosition.RightSide)
@@ -1474,6 +1499,8 @@ class FilePanel(QWidget):
         # Initialize drives list
         self._refresh_drive_list()
 
+        self._is_active_panel = False
+
         layout = QVBoxLayout(self)
         layout.setContentsMargins(3, 3, 3, 3)
         layout.setSpacing(3)
@@ -1503,20 +1530,35 @@ class FilePanel(QWidget):
         self.setFocusProxy(self.tab_widget)
         self.setMinimumWidth(120)
 
+    @property
+    def is_active(self) -> bool:
+        return getattr(self, "_is_active_panel", False)
+
     def minimumSizeHint(self) -> QSize:
         """Allow panel to be resized gracefully by splitters down to compact widths."""
         return QSize(150, 150)
 
     def set_active_appearance(self, active: bool) -> None:
-        """Update active panel visual indicator on container and breadcrumb bar."""
+        """Update active panel visual indicator on container, tab widget, tab bar, and status bar."""
+        self._is_active_panel = active
         self.setProperty("activePanel", active)
         self.style().unpolish(self)
         self.style().polish(self)
-        if hasattr(self, "breadcrumb_bar") and self.breadcrumb_bar:
-            self.breadcrumb_bar.setProperty("activePanel", active)
-            self.breadcrumb_bar.style().unpolish(self.breadcrumb_bar)
-            self.breadcrumb_bar.style().polish(self.breadcrumb_bar)
-            self.breadcrumb_bar.update()
+        if hasattr(self, "tab_widget") and self.tab_widget:
+            self.tab_widget.setProperty("activePanel", active)
+            self.tab_widget.style().unpolish(self.tab_widget)
+            self.tab_widget.style().polish(self.tab_widget)
+            self.tab_widget.update()
+        if hasattr(self, "tab_bar") and self.tab_bar:
+            self.tab_bar.setProperty("activePanel", active)
+            self.tab_bar.style().unpolish(self.tab_bar)
+            self.tab_bar.style().polish(self.tab_bar)
+            self.tab_bar.update()
+        if hasattr(self, "status_container") and self.status_container:
+            self.status_container.setProperty("activePanel", active)
+            self.status_container.style().unpolish(self.status_container)
+            self.status_container.style().polish(self.status_container)
+            self.status_container.update()
 
     def activate(self) -> None:
         """Activate this panel in the main window and focus its current view."""
@@ -2125,6 +2167,9 @@ class FilePanel(QWidget):
         else:
             for tab in self.tabs:
                 tab.table_view.setItemDelegate(RenameDelegate(tab.table_view))
+
+        if hasattr(self, "tab_bar") and self.tab_bar:
+            self.tab_bar.update()
 
     def _on_entry_activated(self, entry: FileEntry) -> None:
         self.activated_file.emit(entry.path)

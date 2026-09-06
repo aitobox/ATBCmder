@@ -539,12 +539,17 @@ MacBreadcrumbBar {
     max-height: 32px;
     padding: 0px 4px;
 }
-MacBreadcrumbBar[activePanel="true"] {
-    border: 1px solid #007AFF;
-}
 #StatusContainer {
     border-top: 1px solid #D8DFE8;
     padding-top: 2px;
+}
+#StatusContainer[activePanel="true"] {
+    border-top: 2px solid #007AFF;
+    padding-top: 2px;
+}
+FilePanel[activePanel="true"] QTabBar::tab:selected {
+    border-bottom: 2px solid #007AFF;
+    color: #007AFF;
 }
 
 /* Header - Modern macOS Gradient Toolbar */
@@ -1142,12 +1147,17 @@ MacBreadcrumbBar {
     max-height: 32px;
     padding: 0px 4px;
 }
-MacBreadcrumbBar[activePanel="true"] {
-    border: 1px solid #0A84FF;
-}
 #StatusContainer {
     border-top: 1px solid #38383A;
     padding-top: 2px;
+}
+#StatusContainer[activePanel="true"] {
+    border-top: 2px solid #0A84FF;
+    padding-top: 2px;
+}
+FilePanel[activePanel="true"] QTabBar::tab:selected {
+    border-bottom: 2px solid #0A84FF;
+    color: #0A84FF;
 }
 
 /* Header - Modern macOS Gradient Toolbar */
@@ -1300,6 +1310,14 @@ QTabBar::tab {
     border-top: 1px solid #D0D0D4;
     padding-top: 2px;
 }
+#StatusContainer[activePanel="true"] {
+    border-top: 2px solid #007AFF;
+    padding-top: 2px;
+}
+FilePanel[activePanel="true"] QTabBar::tab:selected {
+    border-bottom: 2px solid #007AFF;
+    color: #007AFF;
+}
 QComboBox::drop-down {
     border: none;
     background: transparent;
@@ -1339,6 +1357,14 @@ QTabBar::tab {
     border-top: 1px solid #3A3A3C;
     padding-top: 2px;
 }
+#StatusContainer[activePanel="true"] {
+    border-top: 2px solid #0A84FF;
+    padding-top: 2px;
+}
+FilePanel[activePanel="true"] QTabBar::tab:selected {
+    border-bottom: 2px solid #0A84FF;
+    color: #0A84FF;
+}
 QComboBox::drop-down {
     border: none;
     background: transparent;
@@ -1377,6 +1403,14 @@ QTabBar::tab {
 #StatusContainer {
     border-top: 1px solid #D0D0D4;
     padding-top: 2px;
+}
+#StatusContainer[activePanel="true"] {
+    border-top: 2px solid #007AFF;
+    padding-top: 2px;
+}
+FilePanel[activePanel="true"] QTabBar::tab:selected {
+    border-bottom: 2px solid #007AFF;
+    color: #007AFF;
 }
 QComboBox::drop-down {
     border: none;

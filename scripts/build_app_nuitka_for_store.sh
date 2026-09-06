@@ -86,7 +86,7 @@ mkdir -p "$OUTPUT_DIR"
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
     fi
-PYTHONPATH=src python -m nuitka \
+PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --standalone \
     --macos-create-app-bundle \
     --macos-app-icon="$ICON_PATH" \

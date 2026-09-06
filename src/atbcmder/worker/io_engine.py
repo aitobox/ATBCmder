@@ -152,34 +152,6 @@ class ProcessIOEngine:
 
         follow = options.follow_links is True
 
-        # Fast path for local move on same filesystem
-        if is_move and not os.path.islink(src):
-            should_copy, final_dest = self._should_copy_file(src, dest, options)
-            if self.cancelled:
-                return False, "Cancelled"
-            if not should_copy:
-                try:
-                    size = self.scan_size(src)
-                    self.bytes_copied += size
-                    if self.on_progress:
-                        tot = max(self.total_bytes, self.bytes_copied)
-                        self.on_progress(src, self.bytes_copied, tot)
-                except OSError:
-                    pass
-                return True, "Skipped"
-
-            try:
-                os.makedirs(os.path.dirname(final_dest), exist_ok=True)
-                os.rename(src, final_dest)
-                size = self.scan_size(final_dest)
-                self.bytes_copied += size
-                if self.on_progress:
-                    tot = max(self.total_bytes, self.bytes_copied)
-                    self.on_progress(src, self.bytes_copied, tot)
-                return True, "Success"
-            except OSError:
-                pass  # Fall back to recursive copy + delete across filesystems or for non-empty dir targets
-
         if os.path.islink(src) and not follow:
             should_copy, final_dest = self._should_copy_file(src, dest, options)
             if self.cancelled:
@@ -228,6 +200,23 @@ class ProcessIOEngine:
             return ok, msg
 
         elif os.path.isdir(src):
+            if os.path.exists(dest) and not os.path.isdir(dest):
+                return False, _("Cannot overwrite non-directory %s with directory %s") % (dest, src)
+
+            # Fast path for directory move when destination does not exist
+            if is_move and not os.path.exists(dest):
+                try:
+                    os.makedirs(os.path.dirname(dest), exist_ok=True)
+                    os.rename(src, dest)
+                    size = self.scan_size(dest)
+                    self.bytes_copied += size
+                    if self.on_progress:
+                        tot = max(self.total_bytes, self.bytes_copied)
+                        self.on_progress(src, self.bytes_copied, tot)
+                    return True, "Success"
+                except OSError:
+                    pass  # Cross-device move, fall back to recursive copy + delete
+
             if not options.exclude_empty_dirs:
                 try:
                     os.makedirs(dest, exist_ok=True)
@@ -262,6 +251,9 @@ class ProcessIOEngine:
             return True, "Success"
 
         else:
+            if os.path.exists(dest) and os.path.isdir(dest):
+                return False, _("Cannot overwrite directory %s with non-directory %s") % (dest, src)
+
             should_copy, final_dest = self._should_copy_file(src, dest, options)
             if self.cancelled:
                 return False, "Cancelled"
@@ -275,6 +267,19 @@ class ProcessIOEngine:
                 except OSError:
                     pass
                 return True, "Skipped"
+
+            if is_move:
+                try:
+                    os.makedirs(os.path.dirname(final_dest), exist_ok=True)
+                    os.rename(src, final_dest)
+                    size = self.scan_size(final_dest)
+                    self.bytes_copied += size
+                    if self.on_progress:
+                        tot = max(self.total_bytes, self.bytes_copied)
+                        self.on_progress(src, self.bytes_copied, tot)
+                    return True, "Success"
+                except OSError:
+                    pass  # Cross-device move or locked file, fall back to copy_file + remove
 
             return self.copy_file(src, final_dest, options, is_move=is_move)
 

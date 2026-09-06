@@ -465,6 +465,20 @@ class CopyMoveWorker(BaseTransferWorker):
             should_copy, resolved_dest = self._handle_conflict(src, dest)
             if not should_copy:
                 return
+            if is_move:
+                try:
+                    os.makedirs(os.path.dirname(resolved_dest), exist_ok=True)
+                    os.rename(src, resolved_dest)
+                    if not self._cancelled:
+                        self._files_copied += 1
+                        try:
+                            self._bytes_copied += os.path.getsize(resolved_dest)
+                        except OSError:
+                            pass
+                        self._emit_detailed_progress(src)
+                    return
+                except OSError:
+                    pass  # Cross-device move or Windows existing file, fall back to chunked copy + unlink
             try:
                 self._copy_file_chunked(src, resolved_dest)
                 if not self._cancelled:
@@ -608,30 +622,30 @@ class CopyMoveWorker(BaseTransferWorker):
             dest = os.path.join(self._dest_dir, name)
 
             try:
-                if not os.path.isdir(src):
-                    should_proceed, dest = self._handle_conflict(src, dest)
-                    if not should_proceed:
-                        continue
-                else:
+                if os.path.isdir(src):
                     src_real = os.path.realpath(src)
                     dest_real = os.path.realpath(dest)
                     if dest_real == src_real or dest_real.startswith(src_real + os.sep):
                         self._errors.append(tr("Cannot copy directory '%s' into itself or a subdirectory of itself") % src)
                         continue
 
-                if self._move:
-                    try:
-                        moved_files, moved_bytes = self._scan_sources([src])
-                        # If destination is existing file on Windows or cross-device, rename may raise OSError
-                        os.rename(src, dest)
-                        if not self._cancelled:
-                            self._files_copied += moved_files
-                            self._bytes_copied += moved_bytes
-                            self._emit_detailed_progress(src)
-                    except OSError:
-                        self._copy_or_move_recursive(src, dest, is_move=True)
+                    # Fast path for directory move when destination does not exist
+                    if self._move and not os.path.exists(dest):
+                        try:
+                            os.makedirs(os.path.dirname(dest), exist_ok=True)
+                            moved_files, moved_bytes = self._scan_sources([src])
+                            os.rename(src, dest)
+                            if not self._cancelled:
+                                self._files_copied += moved_files
+                                self._bytes_copied += moved_bytes
+                                self._emit_detailed_progress(src)
+                            continue
+                        except OSError:
+                            pass  # Cross-device move, fall back to recursive copy + delete
+
+                    self._copy_or_move_recursive(src, dest, is_move=self._move)
                 else:
-                    self._copy_or_move_recursive(src, dest, is_move=False)
+                    self._copy_or_move_recursive(src, dest, is_move=self._move)
 
                 if not self._cancelled:
                     action = "Move file" if self._move else "Copy file"

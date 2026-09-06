@@ -268,7 +268,7 @@ EOF
     echo "🔐 [3/5] Deep signing application with Developer ID..."
 
     echo "   -> Removing quarantine attributes..."
-    xattr -cr "$APP_BUNDLE"
+    /usr/bin/xattr -cr "$APP_BUNDLE"
 
     echo "   -> Fixing permissions for non-code files..."
     find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do

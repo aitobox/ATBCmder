@@ -244,7 +244,7 @@ echo "🔐 [3/5] Performing deep code signing..."
 
 # 1. 清除隔离属性
 echo "   -> Removing quarantine attributes..."
-xattr -cr "$APP_BUNDLE"
+/usr/bin/xattr -cr "$APP_BUNDLE"
 
 # 2. 剥离非二进制数据文件的可执行权限 (防止被误认为代码)
 echo "   -> Fixing permissions for non-code files..."

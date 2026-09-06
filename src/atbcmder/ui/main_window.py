@@ -2133,7 +2133,7 @@ class MainWindow(QMainWindow):
 
             act_move = QAction(tr("Move"), self)
             act_move.setShortcut(QKeySequence("F6"))
-            act_move.triggered.connect(self.cmd_Rename)
+            act_move.triggered.connect(self.cmd_Move)
             menu.addAction(act_move)
 
             act_copy = QAction(tr("Copy"), self)
@@ -3694,10 +3694,11 @@ class MainWindow(QMainWindow):
         is_move = (
             getattr(worker, 'is_move', False)
             or getattr(worker, 'move', False)
+            or getattr(worker, '_move', False)
             or (hasattr(self, '_op_dialog_title') and self._op_dialog_title and tr("Move") in self._op_dialog_title)
         )
         if is_move:
-            sources = getattr(worker, 'sources', [])
+            sources = getattr(worker, 'sources', None) or getattr(worker, '_sources', [])
             for panel in (self.left_panel, self.right_panel):
                 model = panel.current_model()
                 if model:

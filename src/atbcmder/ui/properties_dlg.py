@@ -5,6 +5,7 @@ Displays metadata (size, path, times) and allows editing permissions (chmod) and
 from __future__ import annotations
 
 import os
+import sys
 import stat
 import datetime
 from pathlib import Path
@@ -26,7 +27,7 @@ class PropertiesDialog(QDialog):
         super().__init__(parent)
         self.filepath = filepath
         self.setWindowTitle(tr("Properties - %s") % os.path.basename(filepath))
-        self.resize(450, 420)
+        self.resize(450, 440)
 
         layout = QVBoxLayout(self)
 
@@ -45,6 +46,21 @@ class PropertiesDialog(QDialog):
             size_str = f"{self.st.st_size} bytes"
             mtime_str = datetime.datetime.fromtimestamp(self.st.st_mtime).strftime("%Y-%m-%d %H:%M:%S")
             atime_str = datetime.datetime.fromtimestamp(self.st.st_atime).strftime("%Y-%m-%d %H:%M:%S")
+
+            btime = getattr(self.st, "st_birthtime", None)
+            if btime is None and sys.platform == "win32":
+                btime = getattr(self.st, "st_ctime", None)
+
+            self._btime_available = False
+            if btime is not None and btime > 0:
+                try:
+                    btime_str = datetime.datetime.fromtimestamp(btime).strftime("%Y-%m-%d %H:%M:%S")
+                    self._btime_available = True
+                except (ValueError, OSError):
+                    btime_str = tr("N/A")
+            else:
+                btime_str = tr("N/A")
+
             mode = self.st.st_mode
         except OSError as e:
             QMessageBox.critical(self, tr("Error"), tr("Could not read properties:\n%s") % str(e))
@@ -52,12 +68,15 @@ class PropertiesDialog(QDialog):
             return
 
         self.size_value_lbl = QLabel(size_str, self.meta_group)
+        self.btime_value_lbl = QLabel(btime_str, self.meta_group)
         self.mtime_value_lbl = QLabel(mtime_str, self.meta_group)
         self.atime_value_lbl = QLabel(atime_str, self.meta_group)
         self.lbl_size = QLabel(tr("Size:"))
+        self.lbl_created = QLabel(tr("Created:"))
         self.lbl_modified = QLabel(tr("Last Modified:"))
         self.lbl_accessed = QLabel(tr("Last Accessed:"))
         meta_form.addRow(self.lbl_size, self.size_value_lbl)
+        meta_form.addRow(self.lbl_created, self.btime_value_lbl)
         meta_form.addRow(self.lbl_modified, self.mtime_value_lbl)
         meta_form.addRow(self.lbl_accessed, self.atime_value_lbl)
 
@@ -218,8 +237,11 @@ class PropertiesDialog(QDialog):
         self.meta_group.setTitle(tr("Metadata"))
         self.lbl_full_path.setText(tr("Full Path:"))
         self.lbl_size.setText(tr("Size:"))
+        self.lbl_created.setText(tr("Created:"))
         self.lbl_modified.setText(tr("Last Modified:"))
         self.lbl_accessed.setText(tr("Last Accessed:"))
+        if not self._btime_available:
+            self.btime_value_lbl.setText(tr("N/A"))
         self.perm_group.setTitle(tr("Permissions (UNIX)"))
         self.lbl_octal_mode.setText(tr("Octal Mode:"))
         self.owner_box.setTitle(tr("Owner"))

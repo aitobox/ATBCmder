@@ -88,6 +88,18 @@ class CopyMoveWorker(BaseTransferWorker):
         self._wait_cond = QWaitCondition()
         self._resolution = None
 
+    @property
+    def sources(self) -> list[str]:
+        return self._sources
+
+    @property
+    def move(self) -> bool:
+        return self._move
+
+    @property
+    def is_move(self) -> bool:
+        return self._move
+
     def resolve_conflict(self, resolution: str) -> None:
         self._mutex.lock()
         try:

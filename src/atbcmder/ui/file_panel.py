@@ -100,6 +100,7 @@ class FileTableView(QTableView):
             self._auto_fitting = False
 
         # Recalc triggers: model reset (dir load/filter) re-fits when auto-fit on.
+        model.modelAboutToBeReset.connect(self._on_model_about_to_reset)
         model.modelReset.connect(self._on_model_reset)
         # Debounced persistence of manually-dragged widths.
         self._persist_timer = QTimer(self)
@@ -215,9 +216,17 @@ class FileTableView(QTableView):
     _MIN_WIDTH = 24
     _MAX_SAMPLE = 2000  # cap rows sampled for average-text-width computation
 
+    def _on_model_about_to_reset(self) -> None:
+        self._saved_vscroll = self.verticalScrollBar().value()
+        self._saved_hscroll = self.horizontalScrollBar().value()
+
     def _on_model_reset(self) -> None:
-        """Re-apply column widths after a directory load/filter reset."""
+        """Re-apply column widths and restore scroll position after a directory load/filter reset."""
         self._apply_column_widths()
+        if hasattr(self, "_saved_vscroll"):
+            self.verticalScrollBar().setValue(self._saved_vscroll)
+        if hasattr(self, "_saved_hscroll"):
+            self.horizontalScrollBar().setValue(self._saved_hscroll)
 
     def _apply_column_widths(self) -> None:
         """Apply either auto-fit or restored fixed widths to all visible columns."""
@@ -966,11 +975,11 @@ class FilePanelTab(QWidget):
                         index,
                         QItemSelectionModel.SelectionFlag.NoUpdate,
                     )
-                view.scrollTo(index, QAbstractItemView.ScrollHint.PositionAtCenter)
+                view.scrollTo(index, QAbstractItemView.ScrollHint.EnsureVisible)
             focus = QApplication.focusWidget()
             if focus is None or not isinstance(focus, QLineEdit):
                 active_panel = getattr(self.window(), "active_panel", None)
-                if active_panel is None or active_panel.current_tab() is self:
+                if active_panel is not None and active_panel.current_tab() is self:
                     self.view.setFocus()
 
     def set_view_mode(self, mode: str) -> None:

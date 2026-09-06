@@ -786,24 +786,28 @@ class FileSystemModel(QAbstractTableModel):
         self._update_watcher_path()
 
     def _update_watcher_path(self) -> None:
-        watched = self._watcher.directories()
-        if watched:
-            self._watcher.removePaths(watched)
-
-        if self._flat_view or not os.path.isdir(self._path) or self._file_op_in_progress:
-            return
-
+        watched = set(self._watcher.directories())
+        should_watch = (
+            not self._flat_view
+            and os.path.isdir(self._path)
+            and not self._file_op_in_progress
+            and not self._is_path_excluded(self._path)
+        )
         cfg = Config()
         if not cfg.get("auto_refresh", "watch_file_name_change"):
-            return
+            should_watch = False
 
         if cfg.get("auto_refresh", "watch_only_foreground") and not self._app_is_active:
-            return
+            should_watch = False
 
-        if self._is_path_excluded(self._path):
-            return
-
-        self._watcher.addPath(self._path)
+        if should_watch:
+            if watched != {self._path}:
+                if watched:
+                    self._watcher.removePaths(list(watched))
+                self._watcher.addPath(self._path)
+        else:
+            if watched:
+                self._watcher.removePaths(list(watched))
 
     def set_app_active(self, active: bool) -> None:
         self._app_is_active = active
@@ -820,7 +824,7 @@ class FileSystemModel(QAbstractTableModel):
 
     def _update_attr_snapshot(self) -> None:
         self._last_attr_snapshot = {
-            e.name: (e.size, e.mtime) for e in self._entries
+            e.name: (e.size, e.mtime) for e in self._all_entries if e.name != ".."
         }
 
     def _poll_attributes(self) -> None:
@@ -831,13 +835,15 @@ class FileSystemModel(QAbstractTableModel):
         if cfg.get("auto_refresh", "watch_only_foreground") and not self._app_is_active:
             return
             
-        if self._is_path_excluded(self._path):
+        if not os.path.isdir(self._path) or self._path.startswith("vfs://") or self._is_path_excluded(self._path):
             return
 
         try:
             changed = False
             current_names = set()
             for entry in os.scandir(self._path):
+                if not self.show_hidden and entry.name.startswith("."):
+                    continue
                 current_names.add(entry.name)
                 stat = entry.stat()
                 size = stat.st_size
@@ -852,10 +858,7 @@ class FileSystemModel(QAbstractTableModel):
                 changed = True
                 
             if changed:
-                self._update_attr_snapshot()
                 self._do_refresh()
-            else:
-                self._update_attr_snapshot()
         except OSError:
             pass
 
@@ -1801,10 +1804,6 @@ class FileSystemModel(QAbstractTableModel):
         self._loader_token += 1
         token = self._loader_token
 
-        dirs = self._watcher.directories()
-        if dirs:
-            self._watcher.removePaths(dirs)
-
         excludes_cfg = self._cfg.get("flat_view", "exclude_dirs", default=[])
         excludes = set(DirectoryLoader._DEFAULT_EXCLUDES) | set(excludes_cfg or [])
         batch_size = self._cfg.get("flat_view", "batch_size", default=400)
@@ -1986,7 +1985,7 @@ class FileSystemModel(QAbstractTableModel):
 
         Strategy:
         - Same file set → pure dataChanged (fastest, zero scroll impact)
-        - Files added / removed → incremental insertRows/removeRows
+        - Files added / removed → clean model reset with preserved selection and cursor
         """
         new_by_name: dict[str, FileEntry] = {e.name: e for e in entries}
         
@@ -2001,6 +2000,12 @@ class FileSystemModel(QAbstractTableModel):
         old_name_set: set[str] = {e.name for e in self._all_entries}
         new_name_set: set[str] = set(new_by_name.keys())
 
+        active_name = self.active_entry_name()
+        if self._pending_focus_name:
+            active_name = self._pending_focus_name
+            self._pending_focus_name = ""
+        selected_names = self._selected_entry_names()
+
         if old_name_set == new_name_set:
             # Fast path: same files, only metadata may have changed
             self._all_entries = [
@@ -2013,63 +2018,8 @@ class FileSystemModel(QAbstractTableModel):
                     self.index(0, 0),
                     self.index(len(self._entries) - 1, NUM_COLS - 1),
                 )
-            if self._pending_focus_name:
-                idx = self.index_of_name(self._pending_focus_name)
-                if idx >= 0:
-                    self._active_row = idx
-                    self.cursor_restored.emit(idx)
-                self._pending_focus_name = ""
-        else:
-            # Files added or removed: rebuild with insertRows/removeRows
-            # First remove rows not in new set
-            active_name = self.active_entry_name()
-            selected_names = self._selected_entry_names()
-
-            removed_names = old_name_set - new_name_set
-            # Remove from back to front to keep indices stable
-            for name in removed_names:
-                idx = self.index_of_name(name)
-                if idx >= 0:
-                    self.beginRemoveRows(QModelIndex(), idx, idx)
-                    self._all_entries.pop(idx)
-                    self._entries.pop(idx)
-                    self.endRemoveRows()
-
-            # Update existing entries metadata
-            for i, entry in enumerate(self._all_entries):
-                if entry.name in new_by_name:
-                    self._all_entries[i] = new_by_name[entry.name]
-
-            # Add new entries
-            added_names = new_name_set - old_name_set
-            if added_names:
-                new_to_add = [new_by_name[n] for n in added_names]
-                insert_pos = len(self._all_entries)
-                self.beginInsertRows(QModelIndex(), insert_pos, insert_pos + len(new_to_add) - 1)
-                self._all_entries.extend(new_to_add)
-                self._entries = list(self._all_entries)
-                self.endInsertRows()
-
-            # Re-apply filter and sort
-            self._apply_filter(emit_reset=False)
-            self._sort_entries()
-            if self._entries:
-                self.dataChanged.emit(
-                    self.index(0, 0),
-                    self.index(len(self._entries) - 1, NUM_COLS - 1),
-                )
-
-            # Restore selection and cursor without emitting cursor_restored
             self._selected.clear()
             new_active_row = -1
-            
-            if self._pending_focus_name:
-                active_name = self._pending_focus_name
-                emit_cursor_restored = True
-                self._pending_focus_name = ""
-            else:
-                emit_cursor_restored = False
-
             for i, entry in enumerate(self._entries):
                 if entry.name in selected_names:
                     self._selected.add(i)
@@ -2079,12 +2029,32 @@ class FileSystemModel(QAbstractTableModel):
                 self._active_row = new_active_row
             elif self._active_row >= len(self._entries):
                 self._active_row = max(len(self._entries) - 1, 0)
-                
-            if emit_cursor_restored and self._active_row >= 0:
+        else:
+            # Files added or removed: cleanly reset model with new entries
+            self.beginResetModel()
+            self._all_entries = entries
+            self._apply_filter(emit_reset=False)
+            self._sort_entries()
+
+            self._selected.clear()
+            new_active_row = -1
+            for i, entry in enumerate(self._entries):
+                if entry.name in selected_names:
+                    self._selected.add(i)
+                if active_name and entry.name == active_name:
+                    new_active_row = i
+
+            if new_active_row >= 0:
+                self._active_row = new_active_row
+            elif self._active_row >= len(self._entries):
+                self._active_row = max(len(self._entries) - 1, 0)
+
+            self.endResetModel()
+
+            if self._active_row >= 0:
                 self.cursor_restored.emit(self._active_row)
 
         self._update_attr_snapshot()
-        self._update_watcher_path()
         self._emit_selection_changed()
 
     def _on_load_error(self, msg: str, path: str, token: int = -1) -> None:

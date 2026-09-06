@@ -122,14 +122,17 @@ class TestTextPanelLoad:
         assert "first content" not in panel.text_edit.toPlainText()
         panel.cleanup()
 
-    def test_load_large_file_shows_truncation_notice(self, qtbot, tmp_path):
-        big = tmp_path / "big.bin"
+    def test_load_large_file_seamless_stream(self, qtbot, tmp_path):
+        big = tmp_path / "big.txt"
         # Write slightly more than MAX_TEXT_SIZE bytes.
-        big.write_bytes(b"x" * (MAX_TEXT_SIZE + 1))
+        big.write_bytes(b"x" * (MAX_TEXT_SIZE + 100))
         panel = TextPanel()
         qtbot.addWidget(panel)
         panel.load(str(big))
-        qtbot.waitUntil(lambda: "chunk preview" in panel.text_edit.toPlainText().lower(), timeout=2000)
+        # Seamless streaming: no chunk preview banner, full content streamed
+        qtbot.waitUntil(lambda: len(panel.text_edit.toPlainText()) >= MAX_TEXT_SIZE + 100, timeout=3000)
+        assert "chunk preview" not in panel.text_edit.toPlainText().lower()
+        panel.cleanup()
 
 
 # ===========================================================================

@@ -271,6 +271,7 @@ def test_text_panel_large_file_pagination(tmp_path, qtbot):
     big_file.write_bytes(chunk_data)
 
     panel = TextPanel()
+    panel.auto_stream_threshold = 1 * 1024 * 1024  # Trigger pagination for test
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(big_file))

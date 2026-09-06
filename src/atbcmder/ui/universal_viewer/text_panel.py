@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 import chardet
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QTextCharFormat, QTextCursor, QTextFormat
 from PySide6.QtWidgets import (
     QHBoxLayout, QInputDialog, QLabel, QPushButton, QSlider,
@@ -33,6 +33,7 @@ class FileLoaderWorker(QThread):
     """Background worker thread for asynchronous file loading and decoding."""
 
     chunk_ready = Signal(str)
+    chunk_loaded = Signal(str, int, bool)  # (content, actual_bytes_read, is_eof)
     error = Signal(str)
     encoding_detected = Signal(str)
     hex_mode_detected = Signal(bool)
@@ -44,6 +45,8 @@ class FileLoaderWorker(QThread):
         size: int,
         encoding: str | None = None,
         hex_mode: bool = False,
+        align_lines: bool = True,
+        is_jump: bool = False,
         parent: Optional[QWidget] = None,
     ) -> None:
         super().__init__(parent)
@@ -52,6 +55,8 @@ class FileLoaderWorker(QThread):
         self.size: int = size
         self.encoding: str | None = encoding
         self.hex_mode: bool = hex_mode
+        self.align_lines: bool = align_lines
+        self.is_jump: bool = is_jump
         self._cancelled: bool = False
 
     def cancel(self) -> None:
@@ -62,30 +67,77 @@ class FileLoaderWorker(QThread):
         """Read bytes, perform auto-detection, decode content, and emit signals."""
         try:
             with open(self.filepath, "rb") as fh:
+                fh.seek(0, os.SEEK_END)
+                total_file_size = fh.tell()
+
                 fh.seek(self.offset)
                 raw = fh.read(self.size)
 
             if self._cancelled:
                 return
 
-            if b"\x00" in raw:
+            actual_bytes = len(raw)
+            is_eof = (self.offset + actual_bytes >= total_file_size)
+
+            if b"\x00" in raw and not self.hex_mode:
                 self.hex_mode = True
                 self.hex_mode_detected.emit(True)
 
             if self.hex_mode:
+                if not is_eof and actual_bytes > 16:
+                    aligned_len = (actual_bytes // 16) * 16
+                    raw = raw[:aligned_len]
+                    actual_bytes = aligned_len
                 content = _build_hex_dump(raw, start_offset=self.offset)
             else:
+                # 1. Arbitrary offset jump: if is_jump and offset > 0, skip leading partial line
+                if self.is_jump and self.offset > 0 and self.align_lines and actual_bytes > 4096:
+                    first_newline = raw.find(b"\n")
+                    if 0 <= first_newline < 4096:
+                        skip_leading = first_newline + 1
+                        raw = raw[skip_leading:]
+
+                # 2. Line snapping at chunk boundary
+                if not is_eof and self.align_lines and len(raw) > 4096:
+                    last_newline = raw.rfind(b"\n")
+                    if last_newline != -1 and (len(raw) - last_newline) < 65536:
+                        aligned_len = last_newline + 1
+                        diff = len(raw) - aligned_len
+                        raw = raw[:aligned_len]
+                        actual_bytes -= diff
+                    else:
+                        # 3. If no newline near end, check incomplete UTF-8 boundary to avoid \ufffd
+                        enc_check = (self.encoding or "utf-8").lower().replace("-", "")
+                        if enc_check in ("utf8", "utf8sig", "utf_8", "ascii", "usascii"):
+                            for i in range(1, min(5, len(raw))):
+                                b = raw[-i]
+                                if (b & 0x80) == 0:
+                                    break
+                                if (b & 0xC0) == 0xC0:
+                                    expected = 2 if (b & 0xE0) == 0xC0 else (3 if (b & 0xF0) == 0xE0 else 4)
+                                    if i < expected:
+                                        raw = raw[:-i]
+                                        actual_bytes -= i
+                                    break
+
+                # 4. Detect encoding and promote ASCII to UTF-8
                 if self.encoding is None or self.encoding.lower() == "auto-detect":
                     sample = raw[:65536]
                     try:
                         detected = chardet.detect(sample)
-                        self.encoding = detected.get("encoding") or "utf-8"
+                        enc = detected.get("encoding") or "utf-8"
                     except Exception:
-                        self.encoding = "utf-8"
+                        enc = "utf-8"
+                    if enc.lower() in ("ascii", "us-ascii"):
+                        enc = "utf-8"
+                    self.encoding = enc
                     self.encoding_detected.emit(self.encoding)
+                elif self.encoding.lower() in ("ascii", "us-ascii"):
+                    self.encoding = "utf-8"
 
                 if self._cancelled:
                     return
+
                 content = raw.decode(self.encoding, errors="replace")
 
                 # Break extremely long unbroken lines for UI responsiveness
@@ -94,14 +146,19 @@ class FileLoaderWorker(QThread):
 
             if self._cancelled:
                 return
+
+            self.chunk_loaded.emit(content, actual_bytes, is_eof)
             self.chunk_ready.emit(content)
         except Exception as e:
             if not self._cancelled:
                 self.error.emit(str(e))
 
 
-# Files larger than this limit are chunked/streamed (1MB)
-MAX_TEXT_SIZE: int = 1 * 1024 * 1024  # 1 MB
+# Streaming chunk size and thresholds
+CHUNK_SIZE: int = 1 * 1024 * 1024  # 1 MB chunk
+MAX_TEXT_SIZE: int = CHUNK_SIZE  # Backward-compatible alias
+AUTO_STREAM_THRESHOLD: int = 10 * 1024 * 1024  # 10 MB: auto-stream completely in background
+MAX_STREAM_LIMIT: int = 50 * 1024 * 1024  # 50 MB: memory protection limit
 
 
 class TextPanel(BaseViewerPanel):
@@ -116,9 +173,20 @@ class TextPanel(BaseViewerPanel):
         self._filepath: str = ""
         self._file_size: int = 0
         self._current_offset: int = 0
+        self._loaded_bytes: int = 0
+        self._is_streaming: bool = False
+        self._stream_eof: bool = False
         self._hex_mode: bool = False
         self._detected_encoding: Optional[str] = None
         self._active_worker: Optional[FileLoaderWorker] = None
+        self.auto_stream_threshold: int = AUTO_STREAM_THRESHOLD
+        self.max_stream_limit: int = MAX_STREAM_LIMIT
+        self._load_generation: int = 0
+
+        # Managed single-shot timer for seamless stream scheduling
+        self._stream_timer: QTimer = QTimer(self)
+        self._stream_timer.setSingleShot(True)
+        self._stream_timer.timeout.connect(self._load_next_stream_chunk)
 
         # Search matches state
         self._search_matches: list[tuple[int, int]] = []
@@ -126,6 +194,13 @@ class TextPanel(BaseViewerPanel):
 
         self._setup_ui()
         self._connect_signals()
+
+    @property
+    def _effective_stream_threshold(self) -> int:
+        """Return auto-stream threshold (lowered to 2MB in hex mode due to ~5x formatted text expansion)."""
+        if self._hex_mode:
+            return min(self.auto_stream_threshold, 2 * 1024 * 1024)
+        return self.auto_stream_threshold
 
     def _setup_ui(self) -> None:
         """Initialize UI layout, code viewer, search bar, nav bar, and status bar."""
@@ -157,7 +232,7 @@ class TextPanel(BaseViewerPanel):
         self.search_bar.hide()
         self._main_layout.addWidget(self.search_bar)
 
-        # 4. Pagination/Chunking Navigation Bar (Visible only when file > 1MB)
+        # 4. Pagination/Chunking Navigation Bar (Visible only when file > auto_stream_threshold)
         self.nav_widget = QWidget(self)
         self.nav_layout = QHBoxLayout(self.nav_widget)
         self.nav_layout.setContentsMargins(6, 4, 6, 4)
@@ -187,6 +262,9 @@ class TextPanel(BaseViewerPanel):
         """Connect all signals between components."""
         # Cursor & Selection tracking
         self.code_viewer.cursorPositionChanged.connect(self._on_cursor_changed)
+
+        # Scrollbar tracking for infinite scroll
+        self.code_viewer.verticalScrollBar().valueChanged.connect(self._on_vertical_scroll)
 
         # Search Bar signals
         self.search_bar.search_text_changed.connect(self._on_search_query_changed)
@@ -219,11 +297,16 @@ class TextPanel(BaseViewerPanel):
         encoding: Optional[str] = None,
     ) -> None:
         """Load *filepath* and display its content in text or hex mode."""
+        self._load_generation += 1
+        self._stream_timer.stop()
         self._is_loaded = True
         self._filepath = os.path.abspath(filepath)
         self._hex_mode = hex_mode
         self._detected_encoding = encoding
         self._current_offset = 0
+        self._loaded_bytes = 0
+        self._is_streaming = False
+        self._stream_eof = False
 
         if encoding:
             self.status_bar.update_encoding(encoding)
@@ -248,13 +331,14 @@ class TextPanel(BaseViewerPanel):
 
         self.status_bar.update_file_info(self._file_size)
 
-        if self._file_size > MAX_TEXT_SIZE:
+        self.slider.blockSignals(True)
+        self.slider.setRange(0, self._file_size)
+        self.slider.setValue(0)
+        self.slider.blockSignals(False)
+        self._update_nav_state()
+
+        if self._file_size > self._effective_stream_threshold:
             self.nav_widget.show()
-            self.slider.blockSignals(True)
-            self.slider.setRange(0, self._file_size)
-            self.slider.setValue(0)
-            self.slider.blockSignals(False)
-            self._update_nav_state()
         else:
             self.nav_widget.hide()
 
@@ -262,6 +346,9 @@ class TextPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Release background threads, stop tail watcher, and clear buffer."""
+        self._load_generation += 1
+        self._stream_timer.stop()
+
         if self.tail_watcher.is_tailing:
             self.tail_watcher.stop_tail()
         self.status_bar.set_tail_status(False)
@@ -271,6 +358,9 @@ class TextPanel(BaseViewerPanel):
             self._active_worker.wait()
             self._active_worker = None
 
+        self._is_streaming = False
+        self._stream_eof = False
+        self._loaded_bytes = 0
         self._detected_encoding = None
         self._search_matches.clear()
         self._current_match_index = -1
@@ -332,6 +422,11 @@ class TextPanel(BaseViewerPanel):
             new_state = enabled
 
         if new_state:
+            # If large file and not at EOF, fast-forward view to near end before tailing
+            if not self._stream_eof and self._file_size > 500 * 1024:
+                self._current_offset = max(0, self._file_size - 100 * 1024)
+                self._sync_slider()
+                self._load_current_chunk()
             enc = self._detected_encoding or "utf-8"
             self.tail_watcher.start_tail(self._filepath, initial_offset=self._file_size, encoding=enc)
             self.status_bar.set_tail_status(True)
@@ -348,6 +443,11 @@ class TextPanel(BaseViewerPanel):
         if not self._search_matches:
             self._perform_search()
             return
+
+        # If navigating near end of current matches in incomplete file, stream deeper
+        if self._current_match_index >= len(self._search_matches) - 1 and not self._stream_eof:
+            if self._loaded_bytes < self.max_stream_limit:
+                self._load_next_stream_chunk()
 
         self._current_match_index = (self._current_match_index + 1) % len(self._search_matches)
         self.search_bar.set_match_info(self._current_match_index + 1, len(self._search_matches))
@@ -491,6 +591,16 @@ class TextPanel(BaseViewerPanel):
         if total_count == 0:
             self._current_match_index = -1
             self.search_bar.set_match_info(0, 0)
+            if not self._stream_eof and self._file_size > 0:
+                mb_loaded = (self._current_offset + self._loaded_bytes) / (1024 * 1024)
+                mb_total = self._file_size / (1024 * 1024)
+                self.status_bar.show_message(
+                    self.tr("No match in loaded segment (%.1f/%.1f MB). Searching deeper...")
+                    % (mb_loaded, mb_total),
+                    3000,
+                )
+                if self._loaded_bytes < self.max_stream_limit:
+                    self._load_next_stream_chunk()
         else:
             # Pick match closest to current cursor position
             current_pos = self.code_viewer.textCursor().selectionStart()
@@ -582,51 +692,65 @@ class TextPanel(BaseViewerPanel):
     # ------------------------------------------------------------------
 
     def _go_prev(self) -> None:
-        """Navigate to previous 1MB chunk."""
-        self._current_offset = max(0, self._current_offset - MAX_TEXT_SIZE)
+        """Navigate to previous chunk."""
+        self._current_offset = max(0, self._current_offset - CHUNK_SIZE)
         self._sync_slider()
         self._load_current_chunk()
 
     def _go_next(self) -> None:
-        """Navigate to next 1MB chunk."""
-        if self._current_offset + MAX_TEXT_SIZE < self._file_size:
-            self._current_offset += MAX_TEXT_SIZE
+        """Navigate to next chunk."""
+        step = max(CHUNK_SIZE, self._loaded_bytes)
+        if self._current_offset + step < self._file_size:
+            self._current_offset += step
+            self._sync_slider()
+            self._load_current_chunk()
+        elif self._current_offset + CHUNK_SIZE < self._file_size:
+            self._current_offset += CHUNK_SIZE
             self._sync_slider()
             self._load_current_chunk()
 
     def _on_slider_changed(self, value: int) -> None:
         """Handle slider position change."""
         self._current_offset = value
+        self._loaded_bytes = 0
         self._update_nav_state()
 
     def _sync_slider(self) -> None:
         """Sync slider handle position to current byte offset."""
         self.slider.blockSignals(True)
-        self.slider.setValue(self._current_offset)
+        self.slider.setValue(self._current_offset + self._loaded_bytes)
         self.slider.blockSignals(False)
         self._update_nav_state()
 
     def _update_nav_state(self) -> None:
         """Update pagination buttons and offset label."""
-        mb_offset = self._current_offset / (1024 * 1024)
+        mb_offset = (self._current_offset + self._loaded_bytes) / (1024 * 1024)
         mb_total = self._file_size / (1024 * 1024) if self._file_size else 0.0
         self.offset_label.setText(f"Offset: {mb_offset:.1f} MB / {mb_total:.1f} MB")
         self.prev_btn.setEnabled(self._current_offset > 0)
-        self.next_btn.setEnabled(self._current_offset + MAX_TEXT_SIZE < self._file_size)
+        self.next_btn.setEnabled(self._current_offset + self._loaded_bytes < self._file_size)
 
     def _load_current_chunk(self) -> None:
         """Spawn background worker to load current file chunk."""
         if not self._filepath:
             return
 
+        self._load_generation += 1
+        self._stream_timer.stop()
+
         offset = self._current_offset
         if self._hex_mode:
             offset = offset - (offset % 16)
+            self._current_offset = offset
 
         if self._active_worker:
             self._active_worker.cancel()
             self._active_worker.wait()
             self._active_worker = None
+
+        self._is_streaming = True
+        self._loaded_bytes = 0
+        self._stream_eof = False
 
         mb_total = self._file_size / (1024 * 1024) if self._file_size else 0.0
         self.overlay_label.setText(self.tr("⏳ Loading... (%0.1f MB)") % mb_total)
@@ -636,12 +760,14 @@ class TextPanel(BaseViewerPanel):
         self._active_worker = FileLoaderWorker(
             filepath=self._filepath,
             offset=offset,
-            size=MAX_TEXT_SIZE,
+            size=CHUNK_SIZE,
             encoding=self._detected_encoding,
             hex_mode=self._hex_mode,
+            align_lines=not self._hex_mode,
+            is_jump=(offset > 0),
             parent=self,
         )
-        self._active_worker.chunk_ready.connect(self._on_chunk_ready)
+        self._active_worker.chunk_loaded.connect(self._on_initial_chunk_loaded)
         self._active_worker.error.connect(self._on_error)
         self._active_worker.encoding_detected.connect(self._on_encoding_detected)
         self._active_worker.hex_mode_detected.connect(self._on_hex_mode_detected)
@@ -654,15 +780,20 @@ class TextPanel(BaseViewerPanel):
             self.highlighter.setDocument(None)
 
     def _on_encoding_detected(self, encoding: str) -> None:
-        """Handle encoding detection from worker."""
+        """Handle encoding detection from worker, promoting ASCII to UTF-8."""
+        if encoding.lower() in ("ascii", "us-ascii"):
+            encoding = "utf-8"
         self._detected_encoding = encoding
         self.status_bar.update_encoding(encoding)
         if self.tail_watcher.is_tailing:
             self.tail_watcher.set_encoding(encoding)
 
-    def _on_chunk_ready(self, content: str) -> None:
-        """Receive loaded text chunk, update status indicators, and display text."""
+    def _on_initial_chunk_loaded(self, content: str, bytes_read: int, is_eof: bool) -> None:
+        """Receive loaded initial text chunk, update status indicators, and display text."""
         self.overlay_label.hide()
+        self._is_streaming = False
+        self._loaded_bytes = bytes_read
+        self._stream_eof = is_eof or (self._current_offset + self._loaded_bytes >= self._file_size)
 
         # EOL format detection
         if "\r\n" in content:
@@ -675,27 +806,139 @@ class TextPanel(BaseViewerPanel):
             eol = "LF"
         self.status_bar.update_eol_format(eol)
 
-        if self._file_size > MAX_TEXT_SIZE:
-            header = f"--- [CHUNK PREVIEW: {self._current_offset} bytes] ---\n\n"
-            content = header + content
-
         self.code_viewer.setPlainText(content)
 
         # Calculate progress %
         if self._file_size > 0:
-            pct = min(100.0, (float(self._current_offset + len(content.encode(self._detected_encoding or "utf-8", errors="ignore"))) / self._file_size) * 100.0)
+            pct = min(100.0, (float(self._current_offset + self._loaded_bytes) / self._file_size) * 100.0)
         else:
             pct = 100.0
         self.status_bar.update_file_info(self._file_size, pct)
+        self._sync_slider()
 
         self._on_cursor_changed()
 
         if self.search_bar.isVisible() and self.search_bar.search_text:
             self._perform_search()
 
+        # Seamless auto-streaming:
+        if not self._stream_eof and self._file_size <= self._effective_stream_threshold:
+            self._stream_timer.start(10)
+        elif not self._stream_eof and self._file_size > self._effective_stream_threshold:
+            if self.code_viewer.verticalScrollBar().maximum() <= 0:
+                self._stream_timer.start(50)
+
+    def _on_chunk_ready(self, content: str) -> None:
+        """Backward compatibility stub for tests or direct callers."""
+        self._on_initial_chunk_loaded(
+            content,
+            len(content.encode(self._detected_encoding or "utf-8", errors="ignore")),
+            False,
+        )
+
+    def _on_vertical_scroll(self, value: int) -> None:
+        """Detect scroll near bottom to lazily append next chunk (infinite scroll)."""
+        if self._stream_eof or self._is_streaming or not self._filepath:
+            return
+        if self._loaded_bytes >= self.max_stream_limit:
+            self.status_bar.show_message(
+                self.tr("⚠️ Stream limit (50MB) reached. Use slider to navigate further."), 4000
+            )
+            return
+
+        scrollbar = self.code_viewer.verticalScrollBar()
+        max_val = scrollbar.maximum()
+        if max_val <= 0:
+            return
+
+        # Scrolled past 85% of scrollbar height
+        if value >= int(max_val * 0.85):
+            self._load_next_stream_chunk()
+
+    def _load_next_stream_chunk(self) -> None:
+        """Load and append next chunk silently in the background."""
+        if self._is_streaming or self._stream_eof or not self._filepath:
+            return
+        if self._loaded_bytes >= self.max_stream_limit:
+            self.status_bar.show_message(
+                self.tr("⚠️ Stream limit (50MB) reached. Use slider to navigate further."), 4000
+            )
+            return
+
+        next_offset = self._current_offset + self._loaded_bytes
+        if next_offset >= self._file_size:
+            self._stream_eof = True
+            return
+
+        self._is_streaming = True
+        current_gen = self._load_generation
+
+        worker = FileLoaderWorker(
+            filepath=self._filepath,
+            offset=next_offset,
+            size=CHUNK_SIZE,
+            encoding=self._detected_encoding,
+            hex_mode=self._hex_mode,
+            align_lines=not self._hex_mode,
+            parent=self,
+        )
+        self._active_worker = worker
+        worker.chunk_loaded.connect(
+            lambda content, bytes_read, is_eof: self._on_append_chunk_loaded(
+                content, bytes_read, is_eof, gen=current_gen
+            )
+        )
+        worker.error.connect(self._on_append_chunk_error)
+        worker.start()
+
+    def _on_append_chunk_loaded(
+        self, content: str, bytes_read: int, is_eof: bool, gen: Optional[int] = None
+    ) -> None:
+        """Append newly loaded chunk to the end of the text viewer seamlessly."""
+        self._is_streaming = False
+        if gen is not None and gen != self._load_generation:
+            return
+        if bytes_read <= 0:
+            self._stream_eof = True
+            return
+
+        self._loaded_bytes += bytes_read
+        self._stream_eof = is_eof or (self._current_offset + self._loaded_bytes >= self._file_size)
+
+        # 1. Preserve scroll position so viewport doesn't jump
+        scrollbar = self.code_viewer.verticalScrollBar()
+        saved_scroll = scrollbar.value()
+
+        # 2. Append content to document end using QTextCursor
+        cursor = self.code_viewer.textCursor()
+        cursor.beginEditBlock()
+        cursor.movePosition(QTextCursor.MoveOperation.End)
+        cursor.insertText(content)
+        cursor.endEditBlock()
+
+        # 3. Restore scroll position
+        scrollbar.setValue(saved_scroll)
+
+        # 4. Update status bar progress
+        if self._file_size > 0:
+            pct = min(100.0, (float(self._current_offset + self._loaded_bytes) / self._file_size) * 100.0)
+        else:
+            pct = 100.0
+        self.status_bar.update_file_info(self._file_size, pct)
+        self._sync_slider()
+
+        # 5. If file is <= _effective_stream_threshold, continue auto-streaming sequentially until EOF
+        if not self._stream_eof and self._file_size <= self._effective_stream_threshold:
+            self._stream_timer.start(10)
+
+    def _on_append_chunk_error(self, error_msg: str) -> None:
+        """Handle error when loading subsequent stream chunk."""
+        self._is_streaming = False
+
     def _on_error(self, error_msg: str) -> None:
         """Handle file loading error from worker."""
         self.overlay_label.hide()
+        self._is_streaming = False
         self.code_viewer.setPlainText(self.tr("[Error reading file: %s]") % error_msg)
 
 

@@ -44,15 +44,32 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --noinclude-qt-translations \
     --include-package-data=atbcmder \
     --include-package-data=pypinyin \
+    --include-package-data=qdarktheme \
+    --include-package-data=docx \
+    --include-package-data=pptx \
     --include-package=fsspec \
     --include-package=smbprotocol \
     --include-package=paramiko \
-    --include-package=webdav4 \
+    --include-package=webdav3 \
     --include-package=keyring \
     --include-package=pynput \
     --include-package=send2trash \
     --include-package=cv2 \
     --include-package=numpy \
+    --include-package=PIL \
+    --include-package=chardet \
+    --include-package=psutil \
+    --include-package=py7zr \
+    --include-package=pyzipper \
+    --include-package=markdown \
+    --include-package=pygments \
+    --include-package=mutagen \
+    --include-package=yaml \
+    --include-package=docx \
+    --include-package=pptx \
+    --include-package=openpyxl \
+    --include-package=xlrd \
+    --include-package=defusedxml \
     --include-data-dir=resource=resource \
         "${EPUB_ARGS[@]}" \
     --nofollow-import-to=fitz \

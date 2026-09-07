@@ -226,6 +226,9 @@ Each panel records its own chronological path history stack:
 
 On macOS, all internal partitions, external USB-C / Thunderbolt drives, mounted DMGs, and network shares reside under `/Volumes`. ATBCmder provides dedicated commands to switch between these targets:
 
+![Drive and Volume Switcher Menu](images/driver_select.png)  
+*Instant mounted drive and volume selector triggered via Alt+F1 (Left Panel), Alt+F2 (Right Panel), or Alt+D*
+
 - **Left Panel Drive Switcher (`Alt+F1` / `⌥F1` / `cm_LeftOpenDrives`)**: Classic Commander core shortcut that opens the drive and volume selection menu targeting the Left Panel.
 - **Right Panel Drive Switcher (`Alt+F2` / `⌥F2` / `cm_RightOpenDrives`)**: Classic Commander core shortcut that opens the drive and volume selection menu targeting the Right Panel.
 - **Active Panel Drive Menu (`Alt+D` / `⌥D` / `cm_Drives`)**: Opens a popup menu listing all mounted volumes, root filesystem `/`, user home `~`, and connected network endpoints for the currently focused panel.

@@ -209,6 +209,10 @@ For technical users, data analysts, and software engineers, ATBCmder provides in
 
 #### 3.2.1 High-Performance Spreadsheets (`SpreadsheetPanel`)
 Opening large CSV files or multi-sheet Excel workbooks in heavy office suites can take 10–20 seconds. ATBCmder’s `SpreadsheetPanel` renders them instantly:
+
+![Excel Spreadsheet and Data Preview](images/xls_viewer.png)  
+*High-performance Excel spreadsheet preview in Universal Lister with multi-sheet tabs and frozen coordinates*
+
 - **Format Support**: Microsoft Excel (`.xlsx`, `.xls`), Comma-Separated Values (`.csv`), and Tab-Separated Values (`.tsv`).
 - **Multi-Sheet Tabs**: Workbooks with multiple sheets feature a bottom tab bar (`QTabBar`), enabling rapid switching between data sheets.
 - **Virtual Table Model (`VirtualSpreadsheetModel`)**: Utilizes lazy incremental row loading via `canFetchMore` and `fetchMore`. You can scroll through CSVs or worksheets with hundreds of thousands of rows smoothly with minimal memory footprint.

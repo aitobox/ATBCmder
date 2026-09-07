@@ -209,6 +209,10 @@ ATBCmder 内置了强大的文档解析核心，无需等待笨重的 Office 办
 
 #### 3.2.1 高性能电子表格 (`SpreadsheetPanel`)
 在大型 Office 套件中打开几十兆的 CSV 或多工作表 Excel 往往需要耗费十余秒，而在 ATBCmder 中则是毫秒级瞬开：
+
+![Excel 电子表格与数据预览](images/xls_viewer.png)  
+*全能查看器中的 Excel 表格流式预览，支持多工作表标签栏与行列坐标定位*
+
 - **全格式支持**：兼容 Excel (`.xlsx`, `.xls`)、逗号分隔符 (`.csv`) 与制表符分隔符 (`.tsv`)。
 - **多工作表标签栏**：包含多个 Sheet 的工作簿会在底部展示原生的 `QTabBar` 标签，点击自由切换。
 - **虚拟表格流式模型 (`VirtualSpreadsheetModel`)**：利用 `canFetchMore` 和 `fetchMore` 实现按需流式懒加载。面对几十万行的巨型 CSV 数据，内存消耗极低，上下滚动不卡顿。

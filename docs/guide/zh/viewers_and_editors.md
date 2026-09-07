@@ -542,7 +542,7 @@ code --goto %f
 | **全能查看器** | 查找文本内容 | `Cmd+F` / `⌘F` | `Ctrl+F` | — *(Lister/Editor)* |
 | **全能查看器** | 精准跳转到指定行号 | `Cmd+G` / `⌘G` | `Ctrl+G` | — *(Lister/Editor)* |
 | **全能查看器** | 调用 macOS 系统默认应用打开 | `Cmd+O` / `⌘O` | `Ctrl+O` | — *(Lister 内部)* |
-| **全能查看器** | 全屏沉浸模式切换 | `F11` / `Fn+F11` | `Alt+Enter` | `cm_FullScreen` |
+| **全能查看器** | 全屏沉浸模式切换 | `F11` / `Fn+F11` | `F11` | `cm_FullScreen` |
 | **内置编辑器** | 编辑所选文件（智能分发代码/图片） | `F4` / `Fn+F4` | `F4` | `cm_Edit` |
 | **内置编辑器** | 新建文件并立即进入编辑 | `Shift+F4` / `⇧F4` | `Shift+F4` | `cm_EditNew` |
 | **内置编辑器** | 原子级安全保存当前文件 | `Cmd+S` / `⌘S` | `Ctrl+S` | — *(Editor 内部)* |

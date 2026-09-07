@@ -41,8 +41,8 @@ In ATBCmder, each panel operates as an autonomous browsing engine equipped with 
 | **Directory Hotlist** | `Ctrl+D` / `⌃D` | `Ctrl+D` | `cm_DirHotList` | Open instant fuzzy bookmark popup. |
 | **History Back** | `Cmd+[` / `⌘[` | `Alt+Left` | `cm_ViewHistoryPrev` | Go back to previously visited folder. |
 | **History Forward** | `Cmd+]` / `⌘]` | `Alt+Right` | `cm_ViewHistoryNext` | Move forward in directory history. |
-| **History Popup** | `Alt+F8` / `⌥F8` | `Ctrl+Down` | `cm_DirHistory` | Display history dropdown list. |
-| **Drive / Volume List** | `Alt+D` / `⌥D` | `Alt+D` | `cm_Drives` | Open drive and mounted volume menu. |
+| **History Dropdown List** | `Alt+F8` / `⌥F8` | `Ctrl+Down` | `cm_DirHistory` | Display history dropdown list. |
+| **Drive / Volume List (Left / Right)** | `⌥F1` / `⌥F2` (`⌥D`) | `Alt+F1` / `Alt+F2` (`Alt+D`) | `cm_LeftOpenDrives` / `cm_RightOpenDrives` (`cm_Drives`) | Open drive menu for left or right panel (`Alt+D` for active panel). |
 | **Quick Search** | `Ctrl+S` / `⌃S` | `Ctrl+S` | `cm_QuickSearch` | Open real-time search overlay in panel. |
 
 ---
@@ -226,9 +226,9 @@ Each panel records its own chronological path history stack:
 
 On macOS, all internal partitions, external USB-C / Thunderbolt drives, mounted DMGs, and network shares reside under `/Volumes`. ATBCmder provides dedicated commands to switch between these targets:
 
-- **Global Drive Menu (`Alt+D` / `⌥D` / `cm_Drives`)**: Opens a popup menu listing all mounted volumes, root filesystem `/`, user home `~`, and connected network endpoints.
-- **Left Panel Drive Switcher (`Alt+F1` / `⌥F1` / `cm_LeftOpenDrives`)**: Opens the volume selection menu targeting the Left Panel.
-- **Right Panel Drive Switcher (`Alt+F2` / `⌥F2` / `cm_RightOpenDrives`)**: Opens the volume selection menu targeting the Right Panel.
+- **Left Panel Drive Switcher (`Alt+F1` / `⌥F1` / `cm_LeftOpenDrives`)**: Classic Commander core shortcut that opens the drive and volume selection menu targeting the Left Panel.
+- **Right Panel Drive Switcher (`Alt+F2` / `⌥F2` / `cm_RightOpenDrives`)**: Classic Commander core shortcut that opens the drive and volume selection menu targeting the Right Panel.
+- **Active Panel Drive Menu (`Alt+D` / `⌥D` / `cm_Drives`)**: Opens a popup menu listing all mounted volumes, root filesystem `/`, user home `~`, and connected network endpoints for the currently focused panel.
 
 > [!NOTE]
 > **macOS External Drive Permissions**: When navigating to external drives under `/Volumes` for the first time, macOS App Sandbox may prompt you for permission. ATBCmder will display an authorization dialog to create a persistent Security-Scoped Bookmark for that drive.
@@ -461,9 +461,9 @@ Here are three real-world recipes showcasing how navigation, tabs, and hotlists 
 | | History Backward | `Cmd+[` / `⌘[` | `Alt+Left` | `cm_ViewHistoryPrev` |
 | | History Forward | `Cmd+]` / `⌘]` | `Alt+Right` | `cm_ViewHistoryNext` |
 | | History Dropdown List | `Alt+F8` / `⌥F8` | `Ctrl+Down` | `cm_DirHistory` |
-| **Drives & Volumes** | Drive Menu | `Alt+D` / `⌥D` | `Alt+D` | `cm_Drives` |
-| | Left Panel Drives | `Alt+F1` / `⌥F1` | `Alt+F1` | `cm_LeftOpenDrives` |
+| **Drives & Volumes** | Left Panel Drives | `Alt+F1` / `⌥F1` | `Alt+F1` | `cm_LeftOpenDrives` |
 | | Right Panel Drives | `Alt+F2` / `⌥F2` | `Alt+F2` | `cm_RightOpenDrives` |
+| | Active Panel Drive Menu | `Alt+D` / `⌥D` | `Alt+D` | `cm_Drives` |
 | **View Modes** | Full Columns View | `Ctrl+F2` / `⌃F2` | `Ctrl+F2` | `cm_ColumnsView` |
 | | Brief View | `Ctrl+F1` / `⌃F1` | `Ctrl+F1` | `cm_BriefView` |
 | | Thumbnails View | `Ctrl+Shift+F1` / `⌃⇧F1` | `Ctrl+Shift+F1` | `cm_ThumbnailsView` |

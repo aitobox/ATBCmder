@@ -45,7 +45,7 @@ Orthodox file managers use a **Source ➔ Target** directional model. When you i
 | **Permanent Delete** | `Shift+Delete` / `⇧⌦` | `Shift+F8` | `cm_Delete` | Bypasses Trash and permanently unlinks files. |
 | **Inline Quick Rename**| `F2` / `Shift+F6` | `Shift+F6` | `cm_RenameOnly` | Renames active item directly inside the table row. |
 | **File Properties** | `Alt+Enter` / `⌥⏎` | `Alt+Enter` | `cm_SetFileProperties` | Opens UNIX permissions, timestamps, and metadata dialog. |
-| **Calculate Folder Space**| `Alt+Shift+Enter` | `Alt+Shift+Enter` | `cm_CalculateSpace` | Calculates occupied recursive bytes for directories. |
+| **Calculate Folder Space**| `Alt+Shift+Enter` / `⌥⇧⏎` | `Alt+Shift+Enter` | `cm_CountDirContent` | Calculates recursive bytes for directories (`Ctrl+L` / `cm_CalculateSpace` for selected total). |
 | **Background Queue** | `Toolbar ⚡` | — | `cm_OperationsPanel` | Opens the 3-queue background transfer monitor. |
 
 ### Visual Landmark: The Middle Toolbar
@@ -488,15 +488,16 @@ Inspect and modify POSIX file attributes using the comprehensive **Properties Di
 
 ---
 
-### 7.3 Occupied Space Calculation (`cm_CalculateSpace` / `Space`)
+### 7.3 Occupied Space Calculation (`cm_CountDirContent` / `cm_CalculateSpace` / `Space`)
 
 By default, file managers show directory sizes as `<DIR>` or `--` because calculating recursive folder sizes across millions of files would degrade filesystem performance. ATBCmder gives you instant, on-demand calculation:
 
-- **Single Folder Size (`Space`)**: Press `Space` while resting on any folder. ATBCmder calculates the folder's total recursive bytes in the background and replaces `<DIR>` with the exact size (e.g., `14.2 GB`).
-- **All Folders in Active Panel (`Alt+Shift+Enter` / `cm_CalculateSpace`)**:
+- **Single Folder Size (`Space` / `Insert` / `cm_SelectOrDeselectFile`)**: Press `Space` while resting on any folder. ATBCmder calculates the folder's total recursive bytes in the background and replaces `<DIR>` with the exact size (e.g., `14.2 GB`).
+- **All Folders in Active Panel (`Alt+Shift+Enter` / `⌥⇧⏎` / `cm_CountDirContent`)**:
   - Scans every directory visible in the current panel.
   - Updates table rows with precise byte totals.
-  - Summarizes total file counts, directory counts, and cumulative bytes in the status bar.
+- **Cumulative Selected Directory Size (`Ctrl+L` / `⌃L` / `cm_CalculateSpace`)**:
+  - Accumulates total recursive bytes for selected folders and summarizes file count, folder count, and storage size in the status bar.
 
 ---
 
@@ -653,7 +654,7 @@ Step 7: Press Toolbar ⚡ (cm_OperationsPanel) to watch both queues stream concu
 | **Links & Space** | Create Symlink | *Menu File* | — | `cm_SymLink` | Creates symbolic link in target panel. |
 | | Create Hard Link | *Menu File* | — | `cm_HardLink` | Creates hard link in target panel. |
 | | Properties / Chmod | `Alt+Enter` / `⌥⏎` | `Alt+Enter` | `cm_SetFileProperties` | Opens permissions, octal chmod, and timestamps. |
-| | Calculate Space | `Alt+Shift+Enter` | `Alt+Shift+Enter` | `cm_CalculateSpace` | Calculates recursive directory sizes. |
+| | Calculate Space | `Alt+Shift+Enter` / `⌥⇧⏎` | `Alt+Shift+Enter` | `cm_CountDirContent` | Calculates recursive directory sizes (`Ctrl+L` / `cm_CalculateSpace` for selected total). |
 | **Transfer Queue**| Background Queue | `Toolbar ⚡` | — | `cm_OperationsPanel` | Opens 3-queue background transfer monitor. |
 
 ---

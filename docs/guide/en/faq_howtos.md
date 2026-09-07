@@ -50,7 +50,7 @@ The following decision matrix maps common file management objectives and technic
 | **Grant Filesystem Access**| Menu: File / Help | — | `cm_GrantFilesystemAccess`| Launches macOS App Sandbox permission assistant. |
 | **Manual Panel Refresh** | `Ctrl+R` / `⌃R` or `Cmd+R` / `⌘R` | `Ctrl+R` | `cm_Refresh` | Forces an immediate directory re-read from disk. |
 | **Launch System Terminal** | `Ctrl+J` / `⌃J` | `Ctrl+J` | `cm_RunTerm` | Spawns macOS Terminal at current panel path. |
-| **Calculate File Size** | `Space` / `␣` | `Space` | `cm_CalculateSpace` | Computes aggregate byte size of selected directory. |
+| **Calculate Folder Space** | `Alt+Shift+Enter` (`Space`) | `Alt+Shift+Enter` (`Space`) | `cm_CountDirContent` / `cm_CalculateSpace` | Computes aggregate recursive byte size (`Space` for single, `Ctrl+L` for selected total). |
 | **Secure Wipe (Shred)** | `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` | Multi-pass overwrite and permanent file deletion. |
 
 ---

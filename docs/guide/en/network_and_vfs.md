@@ -445,12 +445,12 @@ Need to edit an `nginx.conf` or a Python script directly on a remote server?
 | **Archive Operations** | Pack Selected Files / Folders | `Alt+F5` / `⌥F5` | `Alt+F5` | `cm_PackFiles` |
 | **Archive Operations** | Extract Selected Archive(s) | `Alt+F9` / `⌥F9` | `Alt+F9` | `cm_ExtractFiles` |
 | **Archive Operations** | Browse Inside Archive Container| `Enter` / `⏎` | `Enter` | `cm_Open` |
-| **Archive Operations** | Exit Archive to Parent Directory| `Backspace` / `⌫` | `Backspace` | `cm_GoToParent` |
+| **Archive Operations** | Exit Archive to Parent Directory| `Backspace` / `⌫` | `Backspace` | `cm_ChangeDirToParent` |
 | **Archive Operations** | Preview File inside Archive | `F3` / `Fn+F3` | `F3` | `cm_View` |
 | **Archive Operations** | Edit File inside Archive (Live)| `F4` / `Fn+F4` | `F4` | `cm_Edit` |
 | **Archive Operations** | Extract Selected Items Only | `F5` / `Fn+F5` | `F5` | `cm_Copy` |
-| **Archive Operations** | Split Large Archive into Volumes| `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` |
-| **Archive Operations** | Reassemble Split Volume Pieces | Menu: Files | `Alt+F7` (Menu) | `cm_FileLinker` |
+| **Archive Operations** | Split Large Archive into Volumes| `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` |
+| **Archive Operations** | Reassemble Split Volume Pieces | Menu: Files ➔ Combine Files | — | `cm_FileLinker` / `cm_Combine` |
 | **Network Connections**| Quick Network Connect Dialog | Menu: Network | — | `cm_NetworkConnect` |
 | **Network Connections**| Manage Network Connections | Menu: Network | — | `cm_ManageConnections` |
 | **Network Connections**| Quick Connect to FTP Server | `Ctrl+S` / `⌃S` | `Ctrl+S` | `cm_FTPConnect` |

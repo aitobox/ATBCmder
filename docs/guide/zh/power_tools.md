@@ -35,13 +35,13 @@ ATBCmder 将高阶工具与自动化系统划分为六大核心领域，与双�
 | 操作功能 | macOS 原生快捷键 | 经典 Commander 键位 | 命令标识 (Command ID) | 核心用途说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | **多重批量重命名** | `Ctrl+M` / `⌃M` | `Ctrl+M` | `cm_MultiRename` | 唤起批量重命名配置对话框 |
-| **双栏文件差异比对**| `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_CompareContents` / `cm_FileDiff` | 可视化并排对比两个文件的内容差异 |
+| **双栏文件差异比对**| `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_FileDiff` / `cm_CompareFiles` | 可视化并排对比两个文件的内容差异（`Shift+F3` 为快速对比 `cm_CompareContents`） |
 | **文件夹双向同步** | `Shift+F12` / `⇧F12` | `Shift+F12` | `cm_SyncDirs` | 深度比对左右面板目录树并执行双向/单向镜像同步 |
 | **多功能高级搜索** | `Alt+F7` / `⌥F7` | `Alt+F7` | `cm_Search` / `cm_FileSearch` | 唤起具备多维度过滤条件的文件搜索窗口 |
 | **Spotlight 极速搜索** | `Ctrl+Shift+F` / `⌃⇧F` | `Ctrl+Shift+F` | *(命令菜单)* | 基于系统元数据索引发起瞬间检索 |
 | **语义命令输入** | `/` | `/` | `cm_VisSemanticCommand` | 聚焦底部自然语言命令与智能过滤栏 |
 | **超大文件分割** | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` | 将大文件均匀切分成带序号的连续数据块 |
-| **分卷文件合并** | `Alt+F7` (菜单项) | `Alt+F7` | `cm_FileLinker` / `cm_Combine` | 将有序分卷碎片复原为原始二进制文件 |
+| **分卷文件合并** | 菜单: 文件 ➔ 合并文件 | — | `cm_FileLinker` / `cm_Combine` | 将有序分卷碎片复原为原始二进制文件 |
 | **计算哈希校验值** | `Ctrl+X` / `⌃X` | `Ctrl+X` | `cm_CheckSumCalc` / `cm_CalculateChecksum` | 计算 MD5, SHA-1, SHA-256, SHA-512 安全哈希 |
 | **校验文件完整性** | 菜单: 工具 | — | `cm_CheckSumVerify` / `cm_VerifyChecksum` | 读取 `.md5` / `.sha256` 清单核验磁盘文件完整性 |
 | **物理安全粉碎抹除**| `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` | 多轮覆写物理扇区，永久安全粉碎机密文件 |
@@ -703,7 +703,7 @@ ATBCmder 采用了双轨制的搜索后台工作机制：
 | **批量重命名** | 唤起多重批量重命名工具 | `Ctrl+M` / `⌃M` | `Ctrl+M` | `cm_MultiRename` |
 | **批量重命名** | 执行更名操作 | `Enter` / `⏎` | `Enter` | — *(窗口内部)* |
 | **批量重命名** | 取消放弃并退出 | `Esc` | `Esc` | — *(窗口内部)* |
-| **差异比对** | 并排比对选中文件 / 面板 | `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_CompareContents` / `cm_FileDiff` |
+| **差异比对** | 并排比对选中文件 / 面板 | `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_FileDiff` / `cm_CompareFiles` |
 | **差异比对** | 光标跳转至下一处差异 | `Alt+Down` / `⌥↓` | `Ctrl+Down` | — *(窗口内部)* |
 | **差异比对** | 光标跳转至上一处差异 | `Alt+Up` / `⌥↑` | `Ctrl+Up` | — *(窗口内部)* |
 | **差异比对** | 将当前块从左向右合并 | `Alt+Right` / `⌥→` / `Alt+P` | `Ctrl+Alt+Right` | — *(窗口内部)* |
@@ -722,7 +722,7 @@ ATBCmder 采用了双轨制的搜索后台工作机制：
 | **Spotlight/语义**| 激活底部语义命令与过滤栏 | `/` | `/` | `cm_VisSemanticCommand` |
 | **Spotlight/语义**| 取消过滤，还原完整列表 | `Esc` | `Esc` | — *(输入栏内部)* |
 | **实用工具** | 超大文件均匀分卷切片 | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` |
-| **实用工具** | 序列分卷文件合并复原 | `Alt+F7` (菜单项) | `Alt+F7` (菜单项) | `cm_FileLinker` / `cm_Combine` |
+| **实用工具** | 序列分卷文件合并复原 | 菜单: 文件 ➔ 合并文件 | — | `cm_FileLinker` / `cm_Combine` |
 | **实用工具** | 计算文件安全哈希值 (Checksum)| `Ctrl+X` / `⌃X` | `Ctrl+X` | `cm_CheckSumCalc` / `cm_CalculateChecksum` |
 | **实用工具** | 验证校验清单文件完整性 | 菜单: 工具 | 菜单: 工具 | `cm_CheckSumVerify` / `cm_VerifyChecksum` |
 | **实用工具** | 多轮覆写安全粉碎抹除 (Wipe) | `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` |

@@ -35,13 +35,13 @@ ATBCmder divides power tools and automation into six specialized functional doma
 | Action | macOS Shortcut | Classic Commander Key | Command ID | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | **Batch Multi-Rename** | `Ctrl+M` / `⌃M` | `Ctrl+M` | `cm_MultiRename` | Opens the Batch Multi-Rename tool dialog. |
-| **Side-by-Side File Diff** | `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_CompareContents` / `cm_FileDiff` | Compares two selected files side by side. |
+| **Side-by-Side File Diff** | `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_FileDiff` / `cm_CompareFiles` | Compares two selected files side by side (`Shift+F3` for `cm_CompareContents`). |
 | **Directory Synchronize** | `Shift+F12` / `⇧F12` | `Shift+F12` | `cm_SyncDirs` | Compares and synchronizes dual panel directories. |
 | **Advanced File Search** | `Alt+F7` / `⌥F7` | `Alt+F7` | `cm_Search` / `cm_FileSearch` | Opens the multi-filter search dialog. |
 | **Spotlight Fast Search** | `Ctrl+Shift+F` / `⌃⇧F` | `Ctrl+Shift+F` | *(Commands Menu)* | Initiates instant Spotlight metadata search. |
 | **Semantic Command Input**| `/` | `/` | `cm_VisSemanticCommand` | Activates embedded natural language command bar. |
 | **Split Large File** | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` | Splits large file into numbered chunks. |
-| **Combine Split Files** | `Alt+F7` / `⌥F7` (in menu) | `Alt+F7` | `cm_FileLinker` / `cm_Combine` | Reassembles `.001`, `.002` chunks into single file. |
+| **Combine Split Files** | Menu: Files ➔ Combine Files | — | `cm_FileLinker` / `cm_Combine` | Reassembles `.001`, `.002` chunks into single file. |
 | **Calculate Checksum** | `Ctrl+X` / `⌃X` | `Ctrl+X` | `cm_CheckSumCalc` / `cm_CalculateChecksum` | Computes MD5, SHA-1, SHA-256, or SHA-512 hashes. |
 | **Verify Checksum File** | Tools Menu | — | `cm_CheckSumVerify` / `cm_VerifyChecksum` | Verifies files against `.md5`, `.sha256`, or `.sfv`. |
 | **Secure Wipe (Shred)** | `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` | Securely overwrites and deletes files. |
@@ -704,7 +704,7 @@ While ATBCmder excels at graphical dual-panel workflows, shell access is often r
 | **Multi-Rename** | Launch Batch Multi-Rename Tool | `Ctrl+M` / `⌃M` | `Ctrl+M` | `cm_MultiRename` |
 | **Multi-Rename** | Execute / Start Rename | `Enter` / `⏎` | `Enter` | — |
 | **Multi-Rename** | Cancel / Close Tool | `Esc` | `Esc` | — |
-| **File Diff** | Compare Selected Files / Panes | `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_CompareContents` / `cm_FileDiff` |
+| **File Diff** | Compare Selected Files / Panes | `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_FileDiff` / `cm_CompareFiles` |
 | **File Diff** | Jump to Next Difference | `Alt+Down` / `⌥↓` | `Ctrl+Down` | — |
 | **File Diff** | Jump to Previous Difference | `Alt+Up` / `⌥↑` | `Ctrl+Up` | — |
 | **File Diff** | Copy Hunk Left to Right | `Alt+Right` / `⌥→` / `Alt+P` | `Ctrl+Alt+Right` | — |
@@ -723,7 +723,7 @@ While ATBCmder excels at graphical dual-panel workflows, shell access is often r
 | **Spotlight & NLP**| Activate Semantic Command Bar | `/` | `/` | `cm_VisSemanticCommand` |
 | **Spotlight & NLP**| Dismiss Semantic Filter | `Esc` | `Esc` | — |
 | **File Utilities**| Split File into Chunks | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` |
-| **File Utilities**| Combine Numbered Split Chunks | `Alt+F7` (Menu) | `Alt+F7` (Menu) | `cm_FileLinker` / `cm_Combine` |
+| **File Utilities**| Combine Numbered Split Chunks | Menu: Files ➔ Combine Files | — | `cm_FileLinker` / `cm_Combine` |
 | **File Utilities**| Calculate Checksum (Hash) | `Ctrl+X` / `⌃X` | `Ctrl+X` | `cm_CheckSumCalc` / `cm_CalculateChecksum` |
 | **File Utilities**| Verify Checksum Manifest File | Tools Menu | Tools Menu | `cm_CheckSumVerify` / `cm_VerifyChecksum` |
 | **File Utilities**| Secure Multi-Pass Wipe (Shred)| `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` |

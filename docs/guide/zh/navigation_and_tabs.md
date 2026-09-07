@@ -42,7 +42,7 @@
 | **历史后退** | `Cmd+[` / `⌘[` | `Alt+Left` | `cm_ViewHistoryPrev` | 后退至上一个访问过的文件夹。 |
 | **历史前进** | `Cmd+]` / `⌘]` | `Alt+Right` | `cm_ViewHistoryNext` | 前进至下一个文件夹。 |
 | **历史记录下拉列表**| `Alt+F8` / `⌥F8` | `Ctrl+Down` | `cm_DirHistory` | 展开显示最近访问的目录清单。 |
-| **磁盘驱动器列表** | `Alt+D` / `⌥D` | `Alt+D` | `cm_Drives` | 呼出系统挂载磁盘与驱动器菜单。 |
+| **磁盘驱动器列表 (左 / 右)** | `⌥F1` / `⌥F2` (`⌥D`) | `Alt+F1` / `Alt+F2` (`Alt+D`) | `cm_LeftOpenDrives` / `cm_RightOpenDrives` (`cm_Drives`) | 快速切换左侧或右侧面板挂载磁盘卷宗与驱动器列表（`Alt+D` 为当前激活面板）。 |
 | **列表内即时快搜** | `Ctrl+S` / `⌃S` | `Ctrl+S` | `cm_QuickSearch` | 在面板底部展开实时匹配搜索条。 |
 
 ---
@@ -225,9 +225,9 @@ ATBCmder 为每一次浏览都留下了清晰的历史足迹，让您可以像�
 
 在 macOS 中，所有内置主硬盘分区、外接 USB-C / 移动雷电硬盘、挂载的 DMG 镜像以及局域网 SMB 共享均统一挂载在 `/Volumes` 之下。ATBCmder 提供高效的专用盘符切换指令：
 
-- **全局磁盘菜单 (`Alt+D` / `⌥D` / `cm_Drives`)**：弹出当前系统中全部已挂载磁盘卷、系统根目录 `/`、用户家目录 `~` 以及已连网络端点的切换列表。
-- **左侧面板驱动器切换 (`Alt+F1` / `⌥F1` / `cm_LeftOpenDrives`)**：仅打开针对左侧面板的驱动器选取菜单。
-- **右侧面板驱动器切换 (`Alt+F2` / `⌥F2` / `cm_RightOpenDrives`)**：仅打开针对右侧面板的驱动器选取菜单。
+- **左侧面板驱动器切换 (`Alt+F1` / `⌥F1` / `cm_LeftOpenDrives`)**：正统 Commander 核心快捷键，专为左侧面板呼出驱动器与磁盘卷选取菜单。
+- **右侧面板驱动器切换 (`Alt+F2` / `⌥F2` / `cm_RightOpenDrives`)**：正统 Commander 核心快捷键，专为右侧面板呼出驱动器与磁盘卷选取菜单。
+- **全局当前面板磁盘菜单 (`Alt+D` / `⌥D` / `cm_Drives`)**：为当前处于激活焦点的面板弹出系统全部已挂载磁盘卷、系统根目录 `/`、用户家目录 `~` 以及已连网络端点的切换列表。
 
 > [!NOTE]
 > **外接磁盘沙盒访问授权**：当首次访问 `/Volumes` 下新挂载的外接磁盘时，系统沙盒可能会触发安全边界，ATBCmder 会自动弹出授权对话框，为该存储介质签发长效持久的安全书签。
@@ -460,9 +460,9 @@ ATBCmder 提供 5 种各有所长的视图模式，帮您在不同的文件管�
 | | 历史后退 | `Cmd+[` / `⌘[` | `Alt+Left` | `cm_ViewHistoryPrev` |
 | | 历史前进 | `Cmd+]` / `⌘]` | `Alt+Right` | `cm_ViewHistoryNext` |
 | | 历史记录下拉菜单 | `Alt+F8` / `⌥F8` | `Ctrl+Down` | `cm_DirHistory` |
-| **磁盘与驱动器** | 驱动器汇总菜单 | `Alt+D` / `⌥D` | `Alt+D` | `cm_Drives` |
-| | 左侧面板驱动器 | `Alt+F1` / `⌥F1` | `Alt+F1` | `cm_LeftOpenDrives` |
-| | 右侧面板驱动器 | `Alt+F2` / `⌥F2` | `Alt+F2` | `cm_RightOpenDrives` |
+| **磁盘与驱动器** | 左侧面板驱动器列表 | `Alt+F1` / `⌥F1` | `Alt+F1` | `cm_LeftOpenDrives` |
+| | 右侧面板驱动器列表 | `Alt+F2` / `⌥F2` | `Alt+F2` | `cm_RightOpenDrives` |
+| | 当前面板驱动器汇总 | `Alt+D` / `⌥D` | `Alt+D` | `cm_Drives` |
 | **面板视图模式** | 详细多列列表 | `Ctrl+F2` / `⌃F2` | `Ctrl+F2` | `cm_ColumnsView` |
 | | 简要紧凑视图 | `Ctrl+F1` / `⌃F1` | `Ctrl+F1` | `cm_BriefView` |
 | | 缩略图画廊视图 | `Ctrl+Shift+F1` | `Ctrl+Shift+F1` | `cm_ThumbnailsView` |

@@ -443,12 +443,12 @@ ATBCmder 内置的 `stream_copy_file` 引擎支持**跨协议直接管道流式�
 | **压缩归档操作** | 打包选中的文件 / 文件夹 | `Alt+F5` / `⌥F5` | `Alt+F5` | `cm_PackFiles` |
 | **压缩归档操作** | 解压提取选中的压缩包 | `Alt+F9` / `⌥F9` | `Alt+F9` | `cm_ExtractFiles` |
 | **压缩归档操作** | 进入压缩包内部虚拟浏览 | `Enter` / `⏎` | `Enter` | `cm_Open` |
-| **压缩归档操作** | 退出压缩包返回上级物理目录 | `Backspace` / `⌫` | `Backspace` | `cm_GoToParent` |
+| **压缩归档操作** | 退出压缩包返回上级物理目录 | `Backspace` / `⌫` | `Backspace` | `cm_ChangeDirToParent` |
 | **压缩归档操作** | 在全能查看器中预览包内单项 | `F3` / `Fn+F3` | `F3` | `cm_View` |
 | **压缩归档操作** | 在编辑器中实时修改包内文件 | `F4` / `Fn+F4` | `F4` | `cm_Edit` |
 | **压缩归档操作** | 将包内选中文件单独拷出 | `F5` / `Fn+F5` | `F5` | `cm_Copy` |
-| **压缩归档操作** | 将大归档分割为多介质分卷 | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` |
-| **压缩归档操作** | 合并多卷分卷切片为完整归档 | 菜单：文件 | `Alt+F7` (菜单) | `cm_FileLinker` |
+| **压缩归档操作** | 将大归档分割为多介质分卷 | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` |
+| **压缩归档操作** | 合并多卷分卷切片为完整归档 | 菜单：文件 ➔ 合并文件 | — | `cm_FileLinker` / `cm_Combine` |
 | **远程网络连接** | 打开快速临时拨号连接弹窗 | 菜单：网络 | — | `cm_NetworkConnect` |
 | **远程网络连接** | 打开网络连接管理器 | 菜单：网络 | — | `cm_ManageConnections` |
 | **远程网络连接** | 快捷连接至 FTP 服务器 | `Ctrl+S` / `⌃S` | `Ctrl+S` | `cm_FTPConnect` |

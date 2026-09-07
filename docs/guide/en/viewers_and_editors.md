@@ -545,7 +545,7 @@ Step 8: Check the "Execute" permission for Owner (chmod +x) and press Enter.
 | **Lister** | Find Text | `Cmd+F` / `⌘F` | `Ctrl+F` | — *(Lister/Editor)* |
 | **Lister** | Go to Line Number | `Cmd+G` / `⌘G` | `Ctrl+G` | — *(Lister/Editor)* |
 | **Lister** | Open in System Default App | `Cmd+O` / `⌘O` | `Ctrl+O` | — *(Lister)* |
-| **Lister** | Fullscreen Toggle | `F11` / `Fn+F11` | `Alt+Enter` | `cm_FullScreen` |
+| **Lister** | Fullscreen Toggle | `F11` / `Fn+F11` | `F11` | `cm_FullScreen` |
 | **Editor** | Edit Selected File (Code / Image) | `F4` / `Fn+F4` | `F4` | `cm_Edit` |
 | **Editor** | Create and Edit New File | `Shift+F4` / `⇧F4` | `Shift+F4` | `cm_EditNew` |
 | **Editor** | Save File (Atomic) | `Cmd+S` / `⌘S` | `Ctrl+S` | — |

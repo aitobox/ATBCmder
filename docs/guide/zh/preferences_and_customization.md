@@ -44,9 +44,9 @@ ATBCmder 将全套用户个性化配置统一收敛在由 16 个专项配置页�
 | 操作名称 | macOS 原生快捷键 | 传统 Commander 键 | 命令 ID | 功能说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | **打开偏好设置** | `Cmd+,` / `⌘,` | `Alt+O` / `⌥O` | `cm_Options` | 呼出包含 16 大分类的综合配置中心对话框。 |
-| **配置快捷键映射** | 菜单：配置 | — | `cm_Options` (快捷键) | 直接定位至键盘热键分配与冲突检测面板。 |
+| **配置快捷键映射** | `Cmd+,` ➔ 快捷键 | — | `cm_Options` (快捷键) | 直接定位至键盘热键分配与冲突检测面板。 |
 | **配置文件扩展名关联**| 菜单：配置 | — | `cm_FileAssoc` | 将文件后缀与内置/外部查看器及编辑器绑定。 |
-| **常用目录书签管理** | `Ctrl+D` / `⌃D` | `Ctrl+D` | `cm_ConfigDirHotList` | 编辑、分类与排序已保存的文件夹快速书签。 |
+| **常用目录书签管理** | `Ctrl+Shift+D` / `⌃⇧D` | `Ctrl+Shift+D` | `cm_ConfigDirHotList` | 编辑、分类与排序已保存的文件夹快速书签（`Ctrl+D` 为呼出书签列表）。 |
 | **常用标签页组配置** | 菜单：配置 | — | `cm_ConfigFavoriteTabs`| 维护与整理双面板多标签页工作区方案。 |
 | **配置外部压缩程序** | 菜单：配置 | — | `cm_ConfigArchivers` | 配置调用外部 7-Zip、tar 等打包执行程序与参数。 |
 | **导出全局便携配置** | 菜单：配置 | — | `cm_ExportConfiguration`| 将所有 XML 设置一键打包为可迁移的 ZIP 归档。 |
@@ -656,7 +656,7 @@ ATBCmder 内置了半透明磨砂质感的浮动元数据提示卡片，在鼠�
 | **快捷键** | 打开图形化快捷键编辑器 | `Cmd+,` ➔ 快捷键 | — | `cm_Options` |
 | **快捷键** | 全局呼出/隐藏主窗口快捷键 | `Ctrl+Alt+H` / `⌘⌥H` | `Ctrl+Alt+H` | *(全局系统热键)* |
 | **文件关联** | 打开文件扩展名关联管理器 | 菜单：配置 | — | `cm_FileAssoc` |
-| **目录书签** | 打开常用目录书签管理器 | `Ctrl+D` / `⌃D` | `Ctrl+D` | `cm_ConfigDirHotList` |
+| **目录书签** | 打开常用目录书签管理器 | `Ctrl+Shift+D` / `⌃⇧D` | `Ctrl+Shift+D` | `cm_ConfigDirHotList` |
 | **目录书签** | 将当前激活路径添加到书签 | 菜单：书签 | — | `cm_AddDirToHotlist` |
 | **常用标签页** | 常用标签页工作区管理器 | 菜单：配置 | — | `cm_ConfigFavoriteTabs` |
 | **常用标签页** | 将当前标签页存为常用方案 | 菜单：标签 | — | `cm_SaveFavoriteTabs` |
@@ -664,7 +664,7 @@ ATBCmder 内置了半透明磨砂质感的浮动元数据提示卡片，在鼠�
 | **配置迁移** | 导出全部配置为便携 ZIP | 菜单：配置 | — | `cm_ExportConfiguration` |
 | **配置迁移** | 从 ZIP 归档恢复导入配置 | 菜单：配置 | — | `cm_ImportConfiguration` |
 | **配置迁移** | 在面板中直达本地配置目录 | 菜单：配置 | — | `cm_OpenConfigDirectory` |
-| **视图模式** | 开启或关闭缩略图网格视图 | 菜单：视图 | — | `cm_ThumbnailsView` |
+| **视图模式** | 开启或关闭缩略图网格视图 | `Ctrl+Shift+F1` / `⌃⇧F1` | `Ctrl+Shift+F1` | `cm_ThumbnailsView` |
 | **视图模式** | 手动刷新当前面板文件列表 | `Ctrl+R` / `⌃R` | `Ctrl+R` | `cm_Refresh` |
 
 ---

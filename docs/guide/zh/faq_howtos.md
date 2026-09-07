@@ -50,7 +50,7 @@
 | **授予磁盘读写权限** | 菜单: 文件 / 帮助 | — | `cm_GrantFilesystemAccess` | 启动 macOS 沙盒权限指引助手 |
 | **手动刷新面板** | `Cmd+R` / `⌘R` 或 `Ctrl+R` | `Ctrl+R` | `cm_Refresh` | 强制绕过缓存，重新自物理磁盘读取目录 |
 | **打开系统终端** | `Ctrl+J` / `⌃J` | `Ctrl+J` | `cm_RunTerm` | 在当前面板所在路径下唤起 macOS 终端窗口 |
-| **计算文件夹占用大小** | `Space` / `␣` (空格键) | `Space` | `cm_CalculateSpace` | 实时递归计算当前光标所选文件夹的真实字节容量 |
+| **计算文件夹占用大小** | `Alt+Shift+Enter` (`Space`) | `Alt+Shift+Enter` (`Space`) | `cm_CountDirContent` / `cm_CalculateSpace` | 实时递归统计光标处或全部文件夹实际字节容量（空格键为当前文件夹，`Ctrl+L` 为累计）。 |
 | **安全粉碎抹除** | `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` | 多轮覆写物理数据块，彻底永久抹除机密文件 |
 
 ---

@@ -45,7 +45,7 @@
 | **永久彻底删除** | `Shift+Delete` / `⇧⌦` | `Shift+F8` | `cm_Delete` | 绕过废纸篓，物理直接解除底层文件链接 |
 | **行内即时重命名** | `F2` / `Shift+F6` | `Shift+F6` | `cm_RenameOnly` | 直接在表格当前行中快速重命名单个文件 |
 | **文件属性与权限** | `Alt+Enter` / `⌥⏎` | `Alt+Enter` | `cm_SetFileProperties` | 打开详细属性对话框，编辑 UNIX 权限与时间戳 |
-| **计算目录占用大小** | `Alt+Shift+Enter` | `Alt+Shift+Enter` | `cm_CalculateSpace` | 递归统计当前面板所有文件夹的实际字节容量 |
+| **计算目录占用大小** | `Alt+Shift+Enter` / `⌥⇧⏎` | `Alt+Shift+Enter` | `cm_CountDirContent` | 递归统计当前面板所有文件夹实际容量（`Ctrl+L` / `cm_CalculateSpace` 统计累计大小） |
 | **后台任务队列** | 工具栏 `⚡` | — | `cm_OperationsPanel` | 打开 3 队列后台多任务传输监控面板 |
 
 ### 视觉地标：中间分割条快捷工具栏
@@ -481,15 +481,16 @@ macOS 建立在 UNIX 之上，原生支持两种截然不同的链接技术：
 
 ---
 
-### 7.3 文件夹容量实时统计 (`cm_CalculateSpace` / `Space`)
+### 7.3 文件夹容量实时统计 (`cm_CountDirContent` / `cm_CalculateSpace` / `Space`)
 
 出于文件系统性能保护考虑，所有文件管理器在打开目录时默认只会将文件夹的大小显示为 `<DIR>` 或 `--`，因为递归遍历百万文件的子树会极大地拖慢列表速度。ATBCmder 提供了按需极速统计：
 
-- **统计单个文件夹大小 (`Space`)**：把光标停在任意文件夹上按一下 **空格键 (`Space`)**，系统会在后台子线程极速统计并将其体积替换显示在列表中（如 `14.2 GB`）。
-- **统计面板内所有文件夹大小 (`Alt+Shift+Enter` / `cm_CalculateSpace`)**：
+- **统计单个文件夹大小 (`Space` / `Insert` / `cm_SelectOrDeselectFile`)**：把光标停在任意文件夹上按一下 **空格键 (`Space`)**，系统会在后台子线程极速统计并将其体积替换显示在列表中（如 `14.2 GB`）。
+- **统计面板内所有文件夹大小 (`Alt+Shift+Enter` / `⌥⇧⏎` / `cm_CountDirContent`)**：
   - 一键遍历当前面板中所有的可见文件夹。
   - 自动更新每一行目录的具体字节总量。
-  - 并在底部状态栏汇总累计的文件总数、目录总数与总容量占用。
+- **统计选中文件夹累计大小 (`Ctrl+L` / `⌃L` / `cm_CalculateSpace`)**：
+  - 汇总所选目录的字节总量，并在底部状态栏汇总累计的文件总数、目录总数与总容量占用。
 
 ---
 
@@ -644,7 +645,7 @@ macOS 建立在 UNIX 之上，原生支持两种截然不同的链接技术：
 | **链接与属性** | 创建符号链接 | *菜单: 文件* | — | `cm_SymLink` | 在对侧目标面板生成软链接 |
 | | 创建硬链接 | *菜单: 文件* | — | `cm_HardLink` | 在对侧目标面板生成硬链接 |
 | | 文件属性 / 权限 | `Alt+Enter` / `⌥⏎` | `Alt+Enter` | `cm_SetFileProperties` | 打开详细属性面板，八进制编辑 chmod |
-| | 统计文件夹容量 | `Alt+Shift+Enter` | `Alt+Shift+Enter` | `cm_CalculateSpace` | 递归统计当前面板所有文件夹大小 |
+| | 统计文件夹容量 | `Alt+Shift+Enter` / `⌥⇧⏎` | `Alt+Shift+Enter` | `cm_CountDirContent` | 递归统计当前面板所有文件夹大小（累计可用 `Ctrl+L` / `cm_CalculateSpace`） |
 | **传输队列** | 后台任务管理 | 工具栏 `⚡` | — | `cm_OperationsPanel` | 展开 3 通道后台异步传输监控窗口 |
 
 ---

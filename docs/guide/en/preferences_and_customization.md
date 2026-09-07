@@ -44,9 +44,9 @@ ATBCmder centralizes all user settings into a unified preferences architecture c
 | Action | macOS Shortcut | Classic Commander Key | Command ID | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | **Open Preferences** | `Cmd+,` / `⌘,` | `Alt+O` / `⌥O` | `cm_Options` | Opens the main multi-page Preferences dialog. |
-| **Configure Hotkeys** | Menu: Configuration | — | `cm_Options` (Hotkeys) | Direct access to the keyboard shortcut binding table. |
+| **Configure Hotkeys** | `Cmd+,` ➔ Hotkeys | — | `cm_Options` (Hotkeys) | Direct access to the keyboard shortcut binding table. |
 | **Configure File Associations**| Menu: Configuration | — | `cm_FileAssoc` | Maps file extensions to internal or external viewers/editors. |
-| **Directory Hotlist Setup** | `Ctrl+D` / `⌃D` | `Ctrl+D` | `cm_ConfigDirHotList` | Edits saved folder bookmarks and active hotkeys. |
+| **Directory Hotlist Setup** | `Ctrl+Shift+D` / `⌃⇧D` | `Ctrl+Shift+D` | `cm_ConfigDirHotList` | Edits saved folder bookmarks and active hotkeys (`Ctrl+D` to open hotlist). |
 | **Configure Favorite Tabs** | Menu: Configuration | — | `cm_ConfigFavoriteTabs`| Manages saved dual-panel folder tab sets. |
 | **Configure Archivers** | Menu: Configuration | — | `cm_ConfigArchivers` | Configures external archiver executables and compression rules. |
 | **Export Configuration** | Menu: Configuration | — | `cm_ExportConfiguration`| Exports all configuration XML files into a portable `.zip` bundle. |
@@ -656,7 +656,7 @@ ATBCmder includes rich floating metadata tooltips that display file dimensions, 
 | **Hotkeys** | Open Hotkey Editor Page | `Cmd+,` ➔ Hotkeys | — | `cm_Options` |
 | **Hotkeys** | Global Show/Hide Window Hotkey | `Ctrl+Alt+H` / `⌘⌥H` | `Ctrl+Alt+H` | *(Global System Hotkey)* |
 | **Associations** | Open File Associations Manager | Menu: Configuration | — | `cm_FileAssoc` |
-| **Bookmarks** | Directory Hotlist Manager | `Ctrl+D` / `⌃D` | `Ctrl+D` | `cm_ConfigDirHotList` |
+| **Bookmarks** | Directory Hotlist Manager | `Ctrl+Shift+D` / `⌃⇧D` | `Ctrl+Shift+D` | `cm_ConfigDirHotList` |
 | **Bookmarks** | Add Current Directory to Hotlist | Menu: Bookmarks | — | `cm_AddDirToHotlist` |
 | **Folder Tabs** | Favorite Folder Tabs Manager | Menu: Configuration | — | `cm_ConfigFavoriteTabs` |
 | **Folder Tabs** | Save Current Tabs as Favorite Set| Menu: Tabs | — | `cm_SaveFavoriteTabs` |
@@ -664,7 +664,7 @@ ATBCmder includes rich floating metadata tooltips that display file dimensions, 
 | **Portability** | Export Configuration to ZIP | Menu: Configuration | — | `cm_ExportConfiguration` |
 | **Portability** | Import Configuration from ZIP | Menu: Configuration | — | `cm_ImportConfiguration` |
 | **Portability** | Open Configuration Folder | Menu: Configuration | — | `cm_OpenConfigDirectory` |
-| **View Modes** | Toggle Thumbnail Grid View | Menu: View | — | `cm_ThumbnailsView` |
+| **View Modes** | Toggle Thumbnail Grid View | `Ctrl+Shift+F1` / `⌃⇧F1` | `Ctrl+Shift+F1` | `cm_ThumbnailsView` |
 | **View Modes** | Refresh Active Panel Listing | `Ctrl+R` / `⌃R` | `Ctrl+R` | `cm_Refresh` |
 
 ---

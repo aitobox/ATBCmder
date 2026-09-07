@@ -1,8 +1,10 @@
 # ATBCmder 🚀
 
 > **Two panels. Zero clicks.**
+>
+> **平台支持**：macOS 12.0+（仅支持 Apple Silicon / ARM64 芯片，暂不支持 Intel x86_64 架构）
 
-A modern, keyboard-native dual-panel file manager engineered for macOS power users. Fusing classic hotkey workflows with lightning-fast semantic filtering. 
+A modern, keyboard-native dual-panel file manager engineered for macOS power users on Apple Silicon. Fusing classic hotkey workflows with lightning-fast semantic filtering. 
 
 
 ATBCmder is a hardcore dual-panel file manager built for macOS developers and system administrators. By shedding the bloat of traditional UI and embracing a 100% keyboard-driven paradigm, it grants you absolute control over your environment. Featuring seamless terminal synchronization, cross-platform RPC plugin architecture, and an ultra-fast natural language filtering engine (powered by macOS native mdfind), ATBCmder transforms your file system into a high-speed command center. Never reach for your mouse again.
@@ -107,17 +109,11 @@ NOTARY_PROFILE="ATBCmder-Build-IMG-profile" ./scripts/build_app_dmg.sh
 
 # 脚本已经设置好了直接执行就可以
 
-# 构建 ARM64 (Apple Silicon) 架构 DMG 包
+# 构建 ARM64 (Apple Silicon) 架构 DMG 包（当前正式支持）
 ./scripts/build_app_dmg.sh arm64
 
-# 构建 x86_64 (Intel) 架构 DMG 包
-./scripts/build_app_dmg.sh x86_64
-
-# 一键依次构建两种架构的 DMG 包
-./scripts/build_app_dmg.sh all
-
-# 不加参数：自动检测当前系统架构
-./scripts/build_app_dmg.sh
+# 注意：目前正式发布仅支持 Apple Silicon (ARM64) 芯片，x86_64 暂不开放正式支持
+# ./scripts/build_app_dmg.sh x86_64
 ```
 
 **效果**：

@@ -2,6 +2,12 @@
 
 感谢您对 ATBCmder 的关注与支持！我们提供两种便捷的安装方式，满足不同的使用偏好与场景需求。
 
+> [!IMPORTANT]
+> **系统与硬件芯片要求**  
+> - **支持系统**：macOS 12.0 (Monterey) 及更高版本（全面兼容 macOS 13 Ventura、macOS 14 Sonoma 与 macOS 15 Sequoia）。  
+> - **硬件架构支持**：仅支持 **Apple Silicon (M1 / M2 / M3 / M4，ARM64 架构)** 芯片。  
+> - **Intel (x86_64) 架构说明**：目前应用**暂不支持** Intel (x86_64) 架构的 Mac 电脑。
+
 ## 1. Mac App Store 商店版（推荐）
 
 这是最推荐普通用户选择的安装方式。**ATBCmder 现已正式上架 Mac App Store！** 通过官方商店下载，可享受全自动后台静默更新、原生 macOS 应用沙盒安全保护以及最深度的系统级整合。
@@ -10,11 +16,11 @@
 
 ## 2. 独立 DMG 安装包下载
 
-若您无法访问 Mac App Store，或偏好直接使用独立分发版本，我们同时提供 DMG 磁盘映像安装包。
+若您无法访问 Mac App Store，或偏好直接使用独立分发版本，我们同时提供专为 Apple Silicon (ARM64) 芯片原生构建的 DMG 磁盘映像安装包。
 
-- **DMG 安装包直接下载**：[点击下载最新版 ATBCmder DMG 镜像](https://storage.aitobox.com/@s/bNAshV6G/ATBCmder)
+- **DMG 安装包直接下载**：[点击下载最新版 ATBCmder DMG 镜像](https://storage.aitobox.com/@s/bNAshV6G/ATBCmder)（仅限 Apple Silicon / ARM64 架构）
 
-*注意：通过 DMG 首次打开应用时，macOS 安全机制可能会提示“无法打开或未验证的应用”。只需前往 **系统设置 > 隐私与安全性**，点击“仍要打开”即可正常运行。*
+*注意：通过 DMG 首次打开应用时，macOS 安全机制可能会提示“无法打开或未验证的应用”。只需前往 **系统设置 > 隐私与安全性**，点击“仍要打开”即可正常运行。目前暂不支持 Intel (x86_64) 架构设备。*
 
 ### ⚠️ 授予“完全磁盘访问权限”
 

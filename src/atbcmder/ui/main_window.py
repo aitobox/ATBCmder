@@ -302,7 +302,7 @@ class MainWindow(QMainWindow):
 
     def __init__(self) -> None:
         super().__init__()
-        
+
         self._cfg = Config()
         self.clipboard_service = self._cfg.clipboard_service
         self.setWindowTitle(tr("ATBCmder"))
@@ -333,7 +333,7 @@ class MainWindow(QMainWindow):
         # Non-modal editor windows: keep strong references so Python's GC
         # doesn't destroy them immediately after creation.
         self._open_editors: list = []
-        
+
         # Load paths from config
         from ..core.config import _default_panel_path
         _safe_fallback = _default_panel_path()
@@ -360,14 +360,14 @@ class MainWindow(QMainWindow):
         else:
             self.use_classic_splitter = False
         self._horizontal_mode = self._cfg.get("view", "horizontal_panels", default=False)
-        
+
         if self.use_classic_splitter:
             orient = Qt.Orientation.Vertical if self._horizontal_mode else Qt.Orientation.Horizontal
             self.splitter = QSplitter(orient, self)
             self.splitter.addWidget(self.left_panel)
             self.splitter.addWidget(self.right_panel)
             main_layout.addWidget(self.splitter)
-            
+
             ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
             total_size = self.height() if self._horizontal_mode else self.width()
             self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
@@ -382,7 +382,7 @@ class MainWindow(QMainWindow):
             )
             self.panels_layout.setContentsMargins(0, 0, 0, 0)
             self.panels_layout.setSpacing(0)
-            
+
             self.middle_toolbar_bar = MiddleToolBarWidget(self.left_panel, self.right_panel, self.panels_container)
             self.middle_toolbar_bar.set_horizontal_panels_mode(self._horizontal_mode)
             self.middle_toolbar_bar.panel_ratio_changed.connect(self._on_middle_toolbar_panel_ratio_changed)
@@ -390,14 +390,14 @@ class MainWindow(QMainWindow):
             self.panels_layout.addWidget(self.left_panel)
             self.panels_layout.addWidget(self.middle_toolbar_bar)
             self.panels_layout.addWidget(self.right_panel)
-            
+
             ratio = self._cfg.get("window", "panel_ratio", default=None)
             if ratio is None:
                  ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
             self.middle_toolbar_bar.set_ratio(ratio)
             self.panels_layout.setStretch(0, int(ratio * 1000))
             self.panels_layout.setStretch(2, int((1 - ratio) * 1000))
-            
+
             main_layout.addWidget(self.panels_container)
 
         self._window_edge_resize = WindowEdgeResizeController(self)
@@ -410,7 +410,7 @@ class MainWindow(QMainWindow):
                     self.left_panel.restore_state(session.left)
                 if session.right.tabs:
                     self.right_panel.restore_state(session.right)
-                
+
                 if session.window_x is not None and session.window_y is not None:
                     from PySide6.QtGui import QGuiApplication
                     from PySide6.QtCore import QPoint
@@ -421,13 +421,13 @@ class MainWindow(QMainWindow):
                     )
                     if screen_valid:
                         self.move(session.window_x, session.window_y)
-                
+
                 if session.window_width > 0 and session.window_height > 0:
                     self.resize(session.window_width, session.window_height)
-                
+
                 if session.maximized:
                     self.showMaximized()
-                    
+
                 if hasattr(self, 'splitter'):
                     total_size = self.height() if self._horizontal_mode else self.width()
                     r = session.splitter_ratio
@@ -600,7 +600,7 @@ class MainWindow(QMainWindow):
         from atbcmder.core.cmd_registry import get_registry
         import atbcmder.core.commands  # Ensure all stubs are registered
         self.command_registry = get_registry()
-        
+
         for attr_name in dir(self):
             if attr_name.startswith("cmd_"):
                 attr = getattr(self, attr_name)
@@ -745,17 +745,17 @@ class MainWindow(QMainWindow):
             tray_icon = icon
         self.tray_icon = QSystemTrayIcon(tray_icon, self)
         self.tray_menu = QMenu(self)
-        
+
         self.action_tray_restore = self.tray_menu.addAction(tr("Show Main Window"))
         self.action_tray_restore.triggered.connect(self.restore_or_activate_window)
-        
+
         self.tray_menu.addSeparator()
-        
+
         self.action_tray_options = self.tray_menu.addAction(tr("Options"))
         self.action_tray_options.triggered.connect(self.cmd_Options)
-        
+
         self.tray_menu.addSeparator()
-        
+
         self.action_tray_exit = self.tray_menu.addAction(tr("Exit"))
         self.action_tray_exit.triggered.connect(self.close)
         # We DO NOT setContextMenu(self.tray_menu) because on macOS Accessory mode,
@@ -797,12 +797,12 @@ class MainWindow(QMainWindow):
     def _update_tray_visibility(self, is_visible: bool | None = None) -> None:
         if is_visible is None:
             is_visible = self.isVisible()
-        
+
         if sys.platform == "darwin":
             from ..platform.macos import set_dock_icon_visible
             if self._minimize_to_tray_enabled:
                 set_dock_icon_visible(is_visible)
-                
+
         if hasattr(self, "tray_icon") and self.tray_icon and QSystemTrayIcon.isSystemTrayAvailable():
             if hasattr(self, "action_tray_restore") and self.action_tray_restore:
                 if is_visible:
@@ -825,7 +825,7 @@ class MainWindow(QMainWindow):
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.WindowStateChange:
             if self.isMinimized() and self._minimize_to_tray_enabled:
-                # Delay hiding by 600ms to allow Cocoa minimize animation to complete, 
+                # Delay hiding by 600ms to allow Cocoa minimize animation to complete,
                 # preventing a blank grey screen when restoring.
                 QTimer.singleShot(600, self._hide_to_tray)
         super().changeEvent(event)
@@ -1838,7 +1838,7 @@ class MainWindow(QMainWindow):
 
         # 7. Favorites Menu
         self._fav_menu = menubar.addMenu(tr("F&avorites"))
-        
+
         self._act_fav_save = QAction(tr("Save current tabs to a New Favorite Tabs"), self)
         self._act_fav_save.triggered.connect(self.cmd_SaveFavoriteTabs)
         self._fav_menu.addAction(self._act_fav_save)
@@ -1858,7 +1858,7 @@ class MainWindow(QMainWindow):
         self._act_conf_favtabs.triggered.connect(self.cmd_ConfigFavoriteTabs)
         self._fav_menu.addAction(self._act_conf_favtabs)
         add_act("cm_ConfigFavoriteTabs", self._act_conf_favtabs)
-        
+
         self._build_favorites_menu()
 
         # 8. Configuration Menu
@@ -1986,35 +1986,35 @@ class MainWindow(QMainWindow):
             keys = mgr.keys_for_command(cmd, "Main")
             if not actions:
                 continue
-            
+
             # Register all shortcuts on the first QAction so they all work
             qkeys = [QKeySequence(k) for k in keys]
             actions[0].setShortcuts(qkeys)
-            
+
             # Clear shortcuts on duplicate actions to prevent ambiguity
             for action in actions[1:]:
                 action.setShortcut(QKeySequence())
 
     def _build_favorites_menu(self) -> None:
         self._fav_menu.clear()
-        
+
         # Re-add standard actions
         self._fav_menu.addAction(self._act_fav_save)
         self._fav_menu.addAction(self._act_fav_resave)
         self._fav_menu.addAction(self._act_fav_reload)
         self._fav_menu.addAction(self._act_conf_favtabs)
-        
+
         from atbcmder.core.favorite_tabs import FavoriteTabsManager
         manager = FavoriteTabsManager()
         sets = manager.list_sets()
-        
+
         if sets:
             self._fav_menu.addSeparator()
-            
+
             # Show active one with a checkmark if we can determine it
             from atbcmder.core.fav_tab_config import FavTabConfig
             last_loaded = FavTabConfig().get_last_loaded()
-            
+
             for s in sets:
                 act = self._fav_menu.addAction(s.name)
                 act.setCheckable(True)
@@ -2055,7 +2055,7 @@ class MainWindow(QMainWindow):
         """Reveal the selected paths in macOS Finder."""
         if sys.platform != "darwin" or not selected_paths:
             return
-            
+
         import subprocess
         import logging
         for path in selected_paths:
@@ -2640,7 +2640,7 @@ class MainWindow(QMainWindow):
         if filepath.lower().endswith(AUDIO_EXTS):
             self.cmd_View()
             return
-            
+
         from atbcmder.ui.universal_viewer import UniversalViewerDialog
         file_list = self._get_panel_file_list()
         self._show_viewer(UniversalViewerDialog(filepath, self, file_list=file_list))
@@ -3060,15 +3060,15 @@ class MainWindow(QMainWindow):
             row = view.currentIndex().row()
             if row >= 0:
                 entries = [model.entry_at(row)]
-                
+
         if not entries:
             return
-            
+
         audio_paths = [e.path for e in entries if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS)]
-        
+
         if audio_paths:
             start_idx = 0
-                
+
             if self._active_audio_player:
                 self._active_audio_player.append_tracks(audio_paths)
             else:
@@ -3115,45 +3115,45 @@ class MainWindow(QMainWindow):
             bg_layout = QHBoxLayout(self._audio_bg_widget)
             bg_layout.setContentsMargins(2, 2, 2, 2)
             bg_layout.setSpacing(4)
-            
+
             self._audio_prev_btn = QToolButton()
             self._audio_prev_btn.setText("⏮")
             self._audio_prev_btn.setToolTip(tr("Previous Track"))
             self._audio_prev_btn.clicked.connect(lambda: self._active_audio_player.play_previous() if self._active_audio_player else None)
-            
+
             self._audio_play_btn = QToolButton()
             self._audio_play_btn.setText("⏸" if self._active_audio_player and self._active_audio_player.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState else "▶")
             self._audio_play_btn.setToolTip(tr("Play / Pause"))
             self._audio_play_btn.clicked.connect(lambda: self._active_audio_player._toggle_play() if self._active_audio_player else None)
-            
+
             self._audio_next_btn = QToolButton()
             self._audio_next_btn.setText("⏭")
             self._audio_next_btn.setToolTip(tr("Next Track"))
             self._audio_next_btn.clicked.connect(lambda: self._active_audio_player.play_next() if self._active_audio_player else None)
-            
+
             self._audio_marquee_label = QLabel(tr("🎵 Audio Playing"))
             self._audio_marquee_label.setFixedWidth(120)
-            
+
             self._audio_restore_btn = QToolButton()
             self._audio_restore_btn.setText("↗")
             self._audio_restore_btn.setToolTip(tr("Restore Audio Player"))
             self._audio_restore_btn.clicked.connect(self._restore_audio_dialog)
-            
+
             bg_layout.addWidget(self._audio_prev_btn)
             bg_layout.addWidget(self._audio_play_btn)
             bg_layout.addWidget(self._audio_next_btn)
             bg_layout.addWidget(self._audio_marquee_label)
             bg_layout.addWidget(self._audio_restore_btn)
-            
+
             self.right_panel.bg_ops_container.layout().addWidget(self._audio_bg_widget)
             self.right_panel.bg_ops_container.setVisible(True)
-            
+
             self._audio_marquee_timer = QTimer(self)
             self._audio_marquee_timer.timeout.connect(self._update_audio_marquee)
-            
+
             if self._active_audio_player:
                 self._active_audio_player.player.playbackStateChanged.connect(self._update_audio_play_btn_state)
-            
+
             if self._active_audio_player and self._active_audio_player.filepaths:
                 current_file = self._active_audio_player.filepaths[self._active_audio_player.current_index]
                 from atbcmder.ui.audio_player_dialog import extract_audio_metadata
@@ -3161,10 +3161,10 @@ class MainWindow(QMainWindow):
                 self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
             else:
                 self._audio_marquee_text = tr("Audio Playing")
-                
+
             self._audio_marquee_pos = 0
             self._audio_marquee_timer.start(250)
-            
+
         else:
             self._audio_bg_widget.setVisible(True)
             self._audio_marquee_timer.start(250)
@@ -3188,7 +3188,7 @@ class MainWindow(QMainWindow):
                 display_text = (text + " *** " + text)[self._audio_marquee_pos : self._audio_marquee_pos + 15]
                 self._audio_marquee_label.setText(f"🎵 {display_text}")
                 self._audio_marquee_pos = (self._audio_marquee_pos + 1) % (len(text) + 5)
-            
+
     def _on_audio_track_changed(self, filepath: str) -> None:
         if hasattr(self, '_audio_marquee_label'):
             from atbcmder.ui.audio_player_dialog import extract_audio_metadata
@@ -3196,7 +3196,7 @@ class MainWindow(QMainWindow):
             self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
             self._audio_marquee_pos = 0
             self._audio_marquee_label.setToolTip(self._audio_marquee_text)
-            
+
     def _restore_audio_dialog(self) -> None:
         if self._active_audio_player:
             self._active_audio_player.showNormal()
@@ -3869,7 +3869,7 @@ class MainWindow(QMainWindow):
                 for tab in panel.tabs:
                     if hasattr(tab, 'model') and tab.model:
                         tab.model.apply_auto_refresh_config()
-                
+
                 panel.quick_search_overlay.load_options()
                 view = panel.current_view()
                 if view is not None and hasattr(view, "_apply_column_widths"):
@@ -4700,13 +4700,13 @@ class MainWindow(QMainWindow):
         name, ok = QInputDialog.getText(self, tr("Save Favorite Tabs"), tr("Enter name for tab set:"))
         if not (ok and name):
             return
-        
+
         from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet, FavoriteTabEntry
         manager = FavoriteTabsManager()
-        
+
         left_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.left_panel.tabs]
         right_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.right_panel.tabs]
-        
+
         fav = FavoriteTabSet(name=name, left_tabs=left_tabs, right_tabs=right_tabs)
         manager.add_set(fav)
         from atbcmder.core.fav_tab_config import FavTabConfig
@@ -4723,12 +4723,12 @@ class MainWindow(QMainWindow):
         if not sets:
             QMessageBox.information(self, tr("Favorite Tabs"), tr("No saved tab sets found."))
             return
-            
+
         names = [s.name for s in sets]
         name, ok = QInputDialog.getItem(self, tr("Load Favorite Tabs"), tr("Select tab set:"), names, 0, False)
         if not (ok and name):
             return
-            
+
         self._load_favorite_set(name)
 
     def _load_favorite_set(self, name: str) -> None:
@@ -4737,26 +4737,26 @@ class MainWindow(QMainWindow):
         fav = manager.get_set(name)
         if not fav:
             return
-            
+
         for panel, tabs_data in [(self.left_panel, fav.left_tabs), (self.right_panel, fav.right_tabs)]:
             if not tabs_data:
                 continue
-                
+
             # Close all but the first tab
             while len(panel.tabs) > 1:
                 panel.close_tab(1)
-                
+
             # Add all the new tabs
             for tab_data in tabs_data:
                 panel.add_tab(tab_data.path)
                 tab = panel.current_tab()
                 if tab:
                     tab.lock_mode = tab_data.lock_mode
-                    
+
             # Remove the old tab that was originally left open
             if len(panel.tabs) > len(tabs_data):
                 panel.close_tab(0)
-                    
+
         from atbcmder.core.fav_tab_config import FavTabConfig
         fav_cfg = FavTabConfig()
         fav_cfg.set_last_loaded(name)
@@ -4811,13 +4811,13 @@ class MainWindow(QMainWindow):
         if not current:
             self.cmd_SaveFavoriteTabs()
             return
-            
+
         from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet, FavoriteTabEntry
         manager = FavoriteTabsManager()
-        
+
         left_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.left_panel.tabs]
         right_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.right_panel.tabs]
-        
+
         fav = FavoriteTabSet(name=current, left_tabs=left_tabs, right_tabs=right_tabs)
         manager.update_set(fav)
 
@@ -4927,7 +4927,6 @@ class MainWindow(QMainWindow):
 <li><b>{tr("Tools")}</b> — {tr("Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)")}</li>
 <li><b>{tr("Configuration")}</b> — {tr("Preferences dialog, Save Settings, Save Position")}</li>
 </ul>
-<p>{tr("This is a Python port of ATBCmder, originally written in Pascal (Lazarus/FPC).")}</p>
 """)
         layout.addWidget(browser)
         btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
@@ -5265,7 +5264,7 @@ class MainWindow(QMainWindow):
                 ratio = sizes[0] / sum(sizes)
         elif hasattr(self, 'middle_toolbar_bar'):
             ratio = self.middle_toolbar_bar.get_ratio()
-            
+
         return SessionState(
             window_x=geo.x(), window_y=geo.y(),
             window_width=geo.width(), window_height=geo.height(),
@@ -5284,7 +5283,7 @@ class MainWindow(QMainWindow):
         if hasattr(self, 'splitter'):
             self._cfg.set("MainWindow", "splitter", self.splitter.sizes())
         self._cfg.save()
-        
+
         # New session logic
         try:
             state = self._collect_session_state()
@@ -6453,7 +6452,7 @@ class MainWindow(QMainWindow):
         )
 
         super().closeEvent(event)
-        
+
         # When closing the main window, we explicitly quit the application
         # since we set quitOnLastWindowClosed(False) for the tray icon to work.
         # We use QTimer.singleShot to ensure the event loop finishes processing the close event safely.

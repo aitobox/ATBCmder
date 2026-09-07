@@ -15,11 +15,10 @@ TEAM_ID="WC7C59Q92T"
 APP_NAME="ATBCmder"
 BUNDLE_ID="com.aitobox.atbcmder"
 APP_VERSION="1.7.0" # App Store 要求标准的三段式版本号
+BUILD_NUMBER="${BUILD_NUMBER:-2}" # 每次向 App Store 提交新 build 时必须严格递增 (CFBundleVersion)
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
 OUTPUT_DIR="build"
-
-#plutil -replace CFBundleVersion -string "3" "$INFO_PLIST" # Build Number
 
 # 证书配置：请在“钥匙串访问”中找到这两张证书的精确全名
 # 注意：一定要包含括号里的 Team ID
@@ -175,7 +174,7 @@ fi
 INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
 plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
 plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
-plutil -replace CFBundleVersion -string "1" "$INFO_PLIST" # Build Number
+plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$INFO_PLIST" # Build Number
 
 # 设置应用分类（效率工具）
 plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"
@@ -246,11 +245,13 @@ echo "🔐 [3/5] Performing deep code signing..."
 echo "   -> Removing quarantine attributes..."
 /usr/bin/xattr -cr "$APP_BUNDLE"
 
-# 2. 剥离非二进制数据文件的可执行权限 (防止被误认为代码)
-echo "   -> Fixing permissions for non-code files..."
+# 2. 统一规范权限 (防止 App Store 409: "files that are only readable by the root user" 报错)
+echo "   -> Normalizing permissions across bundle..."
+find "$APP_BUNDLE" -type d -exec chmod 755 {} +
+find "$APP_BUNDLE" -type f -exec chmod 644 {} +
 find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
-    if ! file "$filepath" | grep -q "Mach-O"; then
-        chmod -x "$filepath"
+    if file "$filepath" | grep -q "Mach-O"; then
+        chmod 755 "$filepath"
     fi
 done
 

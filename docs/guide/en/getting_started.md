@@ -95,7 +95,7 @@ ATBCmder provides a clean, native macOS interface built with Qt6 and PySide6, de
 Fully integrated into the macOS top menu bar. All operations, view toggles, power tools, and preferences are categorized logically:
 - **File**: New Tab, Close Tab, File Properties, Sandbox Permissions, Exit.
 - **Mark**: Select Group (`Num+`), Unselect Group (`Num-`), Invert Selection (`Num*`), Select All (`Cmd+A`).
-- **Commands**: Search (`Alt+F7`), Directory Hotlist (`Ctrl+D`), Sync Directories (`Shift+F12`), Swap Panels (`Ctrl+U`), Terminal (`Ctrl+J`).
+- **Commands**: Directory Hotlist (`Ctrl+D`), Left/Right Drives (`Alt+F1/F2`), Search (`Alt+F7`), Sync Directories (`Shift+F12`), Swap Panels (`Ctrl+U`), Terminal (`Ctrl+J`).
 - **Show**: View mode toggles (Brief, Full Columns, Thumbnails, Tree, Flat Branch View), Toolbar visibility, Horizontal Panels layout.
 - **Configuration**: Options / Preferences (`Cmd+,`), Save Position (`cm_ConfigSavePos`), Save Tabs.
 
@@ -386,6 +386,8 @@ ATBCmder provides full dual-matrix keyboard support: use native macOS shortcuts 
 
 | Core Action | Command ID | macOS Native (`Cmd ⌘`) | Classic Commander (`Fn`) | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| **Directory Hotlist** | `cm_DirHotList` | `Cmd+D` / `⌘D` | `Ctrl+D` / `⌃D` | Opens directory bookmarks popup with instant fuzzy search. |
+| **Drive List (Left / Right)** | `cm_LeftOpenDrives` / `cm_RightOpenDrives` | `⌥F1` / `⌥F2` (`⌥D`) | `Alt+F1` / `Alt+F2` (`Alt+D`) | Opens drive & volume menu for left or right panel (`Alt+D` for active panel). |
 | **Copy Files** | `cm_Copy` | `Cmd+C` ➔ `Cmd+V` | `F5` (or `Fn+F5`) | Copies selected items from active panel to inactive panel. |
 | **Move Files** | `cm_Move` | `Cmd+C` ➔ `Opt+Cmd+V` | `F6` (or `Fn+F6`) | Moves selected items from active panel to inactive panel. |
 | **View in Lister** | `cm_View` | `Space` / `Cmd+Y` | `F3` (or `Fn+F3`) | Opens file in Universal Lister (code, hex, image, pdf, audio). |

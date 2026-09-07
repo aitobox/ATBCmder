@@ -145,8 +145,7 @@ File operations form the backbone of daily work. Every operation defaults to the
 | `cm_HardLink` | Create filesystem hard link in target panel | `⌥⌘H` | *(Menu: Files ➔ Hardlink)* | Main |
 | `cm_PackFiles` | Pack / compress selected files into archive (`.zip`, `.tar`, `.7z`) | `⌥F5` / `⌥⌘P` | `Alt+F5` | Main |
 | `cm_ExtractFiles` | Extract archive contents directly into target panel | `⌥F9` / `⌥⌘E` | `Alt+F9` | Main |
-| `cm_OpenArchive` | Enter archive as a virtual filesystem directory (`vfs://`) | `⌃⇟` *(Ctrl+PgDn)* / `⌘↓` | `Ctrl+PgDn` | Main |
-| `cm_TestArchive` | Test archive file data integrity | `⌥⇧F9` | `Alt+Shift+F9` | Main |
+| `cm_ArchiveView` | Enter archive as a virtual filesystem directory (`vfs://`) | `⌃⇟` *(Ctrl+PgDn)* / `⌘↓` | `Ctrl+PgDn` | Main |
 | `cm_CompareContents` | Compare contents of two selected files | `⇧F3` | `Shift+F3` | Main |
 
 ---
@@ -266,7 +265,6 @@ Launch advanced automation tools, batch utilities, and embedded system tools dir
 | Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
 | `cm_FileSearch` / `cm_Search` | Open Advanced Multi-Filter Search Dialog | `⌥F7` / `⌥⌘F` | `Alt+F7` | Main |
-| `cm_AddNewSearch` | Open new standalone background search instance | `⌃⇧F7` | `Ctrl+Shift+F7` | Main |
 | `cm_FileDiff` / `cm_CompareFiles` | Open Side-by-Side Visual File Difference Viewer | `⌘⇧F12` | `Meta+Shift+F12` | Main |
 | `cm_SyncDirs` | Open Two-Way Directory Synchronization Tool | `⇧F12` | `Shift+F12` | Main |
 | `cm_MultiRename` | Open Batch Multi-Rename Tool (RegEx & tokens) | `⌘M` | `Ctrl+M` | Main |
@@ -278,11 +276,9 @@ Launch advanced automation tools, batch utilities, and embedded system tools dir
 | `cm_FocusCmdLine` | Shift keyboard focus directly to bottom command line | `⇧F2` | `Shift+F2` | Main |
 | `cm_ShowCmdLineHistory` | Open history dropdown of past shell commands | `⌥↓` / `⌃↓` | `Alt+F8` / `Ctrl+Down` | Main |
 | `cm_AddPathToCmdLine` | Append active directory path to command line | `⌘P` | `Ctrl+P` | Main |
-| `cm_AddFilenameToCmdLine` | Append focused filename to command line | `⌘⏎` *(Cmd+Enter)* | `Ctrl+Enter` | Main |
-| `cm_AddPathAndFilenameToCmdLine` | Append full absolute path of focused file to cmdline | `⇧⌘⏎` *(Cmd+Shift+Enter)* | `Ctrl+Shift+Enter` | Main |
-| `cm_ToggleFullscreenConsole` | Toggle docked bottom terminal drawer | `⌘O` | `Ctrl+O` | Main |
+| `cm_ShowCommandLine` | Toggle bottom command line / console input bar | `⌘O` | `Ctrl+O` | Main |
 | `cm_DiskBenchmark` | Run storage drive read/write performance benchmark | `cm_DiskBenchmark` | *(Menu: Commands ➔ Benchmark)* | Main |
-| `cm_DoAnyCmCommand` | Open Command Palette to search & execute any command | `⇧F12` | `Shift+F12` | Main |
+| `cm_VisSemanticCommand` | Open Semantic Search & Natural Language Command Bar | `/` / `⇧⌘P` | `/` | Main |
 
 ---
 
@@ -306,36 +302,36 @@ Access application preferences, configuration management, software updates, and 
 
 ## 5. Modal Tool Context Shortcuts
 
-When opening specialized tools such as Universal Lister, the built-in text editor, the side-by-side differ, or batch dialogs, ATBCmder activates context-specific keymaps.
+When opening specialized tools such as Universal Lister, the built-in text editor, the side-by-side differ, or batch dialogs, ATBCmder activates context-specific keymaps. These shortcuts operate directly within each tool window rather than through global application-wide `cm_*` registry commands.
 
 ### 5.1 Universal Lister (`Viewer` Context)
 
 Active when previewing documents, text, code, images, audio, video, or raw hex bytes.
 
-| Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_SelectAll` | Select all text / content in viewer | `⌘A` | `Ctrl+A` | Viewer |
-| `cm_ShowAsText` | Switch to Plain Text mode | `1` | `1` | Viewer |
-| `cm_ShowAsBin` | Switch to Binary mode | `2` | `2` | Viewer |
-| `cm_ShowAsHex` | Switch to Raw Hex byte inspection mode | `3` | `3` | Viewer |
-| `cm_ShowAsDec` | Switch to Decimal mode | `4` | `4` | Viewer |
-| `cm_ShowAsBook` | Switch to Paginated Book mode | `5` | `5` | Viewer |
-| `cm_ShowGraphics` | Switch to Image viewer mode | `6` | `6` | Viewer |
-| `cm_ShowPlugins` | Switch to Custom plugin viewer | `7` | `7` | Viewer |
-| `cm_ShowOffice` | Switch to PDF / Office document reader mode | `8` | `8` | Viewer |
-| `cm_ShowCode` | Switch to Syntax-highlighted code mode | `9` | `9` | Viewer |
-| `cm_ImageCenter` | Center image within viewer window | `C` | `C` | Viewer |
-| `cm_StretchImage` | Fit image to window dimensions | `F` | `F` | Viewer |
-| `cm_StretchOnlyLarge` | Downscale only if image exceeds window dimensions | `L` | `L` | Viewer |
-| `cm_WrapText` | Toggle line wrapping on / off | `W` | `W` | Viewer |
-| `cm_ShowCaret` | Toggle visible text cursor caret | `F6` | `F6` | Viewer |
-| `cm_Find` | Find text within document | `⌘F` / `F7` | `F7` | Viewer |
-| `cm_FindNext` | Find next search match | `⌘G` / `F3` | `F3` | Viewer |
-| `cm_FindPrev` | Find previous search match | `⇧⌘G` / `⇧F3` | `Shift+F3` | Viewer |
-| `cm_ZoomIn` | Zoom in image or PDF | `⌘+` / `Num+` | `Num+` | Viewer |
-| `cm_ZoomOut` | Zoom out image or PDF | `⌘-` / `Num-` | `Num-` | Viewer |
-| `cm_Fullscreen` | Toggle full screen viewing mode | `⌃⌘F` / `⌥⏎` | `Alt+Enter` | Viewer |
-| `cm_ExitViewer` | Close Lister viewer window | `⎋` *(Esc)* / `Q` | `Escape` / `Q` | Viewer |
+| Select All | Select all text / content in viewer | `⌘A` | `Ctrl+A` | Viewer |
+| Plain Text Mode | Switch to Plain Text mode | `1` | `1` | Viewer |
+| Binary Mode | Switch to Binary mode | `2` | `2` | Viewer |
+| Raw Hex Mode | Switch to Raw Hex byte inspection mode | `3` | `3` | Viewer |
+| Decimal Mode | Switch to Decimal mode | `4` | `4` | Viewer |
+| Book View | Switch to Paginated Book mode | `5` | `5` | Viewer |
+| Image View | Switch to Image viewer mode | `6` | `6` | Viewer |
+| Custom Plugins | Switch to Custom plugin viewer | `7` | `7` | Viewer |
+| PDF / Office View | Switch to PDF / Office document reader mode | `8` | `8` | Viewer |
+| Code Mode | Switch to Syntax-highlighted code mode | `9` | `9` | Viewer |
+| Center Image | Center image within viewer window | `C` | `C` | Viewer |
+| Fit to Window | Fit image to window dimensions | `F` | `F` | Viewer |
+| Fit Large Only | Downscale only if image exceeds window dimensions | `L` | `L` | Viewer |
+| Toggle Wrap | Toggle line wrapping on / off | `W` | `W` | Viewer |
+| Toggle Caret | Toggle visible text cursor caret | `F6` | `F6` | Viewer |
+| Find Text | Find text within document | `⌘F` / `F7` | `F7` | Viewer |
+| Find Next | Jump to next search match | `⌘G` / `F3` | `F3` | Viewer |
+| Find Previous | Jump to previous search match | `⇧⌘G` / `⇧F3` | `Shift+F3` | Viewer |
+| Zoom In | Zoom in image or PDF | `⌘+` / `Num+` | `Num+` | Viewer |
+| Zoom Out | Zoom out image or PDF | `⌘-` / `Num-` | `Num-` | Viewer |
+| Full Screen | Toggle full screen viewing mode | `⌃⌘F` / `⌥⏎` | `Alt+Enter` | Viewer |
+| Close Viewer | Close Lister viewer window | `⎋` *(Esc)* / `Q` | `Escape` / `Q` | Viewer |
 
 ---
 
@@ -343,19 +339,19 @@ Active when previewing documents, text, code, images, audio, video, or raw hex b
 
 Active when creating or modifying text and source code files.
 
-| Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_FileSave` | Save modified file to disk | `⌘S` / `F2` | `F2` | Editor |
-| `cm_EditFind` | Find text in editor document | `⌘F` / `F7` | `F7` | Editor |
-| `cm_EditFindNext` | Jump to next search match | `⌘G` / `F3` | `F3` | Editor |
-| `cm_EditFindPrevious` | Jump to previous search match | `⇧⌘G` / `⇧F3` | `Shift+F3` | Editor |
-| `cm_EditCut` | Cut selected text to clipboard | `⌘X` | `Ctrl+X` | Editor |
-| `cm_EditCopy` | Copy selected text to clipboard | `⌘C` | `Ctrl+C` | Editor |
-| `cm_EditPaste` | Paste text from clipboard | `⌘V` | `Ctrl+V` | Editor |
-| `cm_EditUndo` | Undo last typing action | `⌘Z` | `Ctrl+Z` | Editor |
-| `cm_EditRedo` | Redo last undone action | `⇧⌘Z` | `Ctrl+Shift+Z` | Editor |
-| `cm_EditSelectAll` | Select entire document text | `⌘A` | `Ctrl+A` | Editor |
-| `cm_FileExit` | Close text editor window | `⎋` *(Esc)* / `⌘W` | `Esc` / `Alt+X` | Editor |
+| Save File | Save modified file to disk | `⌘S` / `F2` | `F2` | Editor |
+| Find Text | Find text in editor document | `⌘F` / `F7` | `F7` | Editor |
+| Find Next | Jump to next search match | `⌘G` / `F3` | `F3` | Editor |
+| Find Previous | Jump to previous search match | `⇧⌘G` / `⇧F3` | `Shift+F3` | Editor |
+| Cut | Cut selected text to clipboard | `⌘X` | `Ctrl+X` | Editor |
+| Copy | Copy selected text to clipboard | `⌘C` | `Ctrl+C` | Editor |
+| Paste | Paste text from clipboard | `⌘V` | `Ctrl+V` | Editor |
+| Undo | Undo last typing action | `⌘Z` | `Ctrl+Z` | Editor |
+| Redo | Redo last undone action | `⇧⌘Z` | `Ctrl+Shift+Z` | Editor |
+| Select All | Select entire document text | `⌘A` | `Ctrl+A` | Editor |
+| Close Editor | Close text editor window | `⎋` *(Esc)* / `⌘W` | `Esc` / `Alt+X` | Editor |
 
 ---
 
@@ -363,19 +359,19 @@ Active when creating or modifying text and source code files.
 
 Active inside the visual difference comparison tool.
 
-| Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_Find` | Search text within difference panes | `⌘F` / `F7` | `F7` | Differ |
-| `cm_FindNext` | Jump to next search occurrence | `⌘G` / `F3` | `F3` | Differ |
-| `cm_FindPrev` | Jump to previous search occurrence | `⇧⌘G` / `⇧F3` | `Shift+F3` | Differ |
-| `cm_NextDifference` | Jump cursor to next difference block | `⌥↓` *(Option+Down)* | `Alt+Down` | Differ |
-| `cm_PrevDifference` | Jump cursor to previous difference block | `⌥↑` *(Option+Up)* | `Alt+Up` | Differ |
-| `cm_FirstDifference` | Jump directly to first difference in files | `⌥Fn+←` *(Opt+Home)* | `Alt+Home` | Differ |
-| `cm_LastDifference` | Jump directly to last difference in files | `⌥Fn+→` *(Opt+End)* | `Alt+End` | Differ |
-| `cm_CopyRightToLeft` | Copy difference block from Right pane to Left pane | `⌥←` *(Option+Left)* | `Alt+Left` | Differ |
-| `cm_CopyLeftToRight` | Copy difference block from Left pane to Right pane | `⌥→` *(Option+Right)* | `Alt+Right` | Differ |
-| `cm_Reload` | Reread files from disk and re-run difference comparison | `⌘R` | `Ctrl+R` | Differ |
-| `cm_Exit` | Close difference comparison window | `⎋` *(Esc)* / `⌘W` | `Alt+X` / `Esc` | Differ |
+| Find Text | Search text within difference panes | `⌘F` / `F7` | `F7` | Differ |
+| Find Next | Jump to next search occurrence | `⌘G` / `F3` | `F3` | Differ |
+| Find Previous | Jump to previous search occurrence | `⇧⌘G` / `⇧F3` | `Shift+F3` | Differ |
+| Next Difference | Jump cursor to next difference block | `⌥↓` *(Option+Down)* | `Alt+Down` | Differ |
+| Previous Difference | Jump cursor to previous difference block | `⌥↑` *(Option+Up)* | `Alt+Up` | Differ |
+| First Difference | Jump directly to first difference in files | `⌥Fn+←` *(Opt+Home)* | `Alt+Home` | Differ |
+| Last Difference | Jump directly to last difference in files | `⌥Fn+→` *(Opt+End)* | `Alt+End` | Differ |
+| Copy Right to Left | Copy difference block from Right pane to Left pane | `⌥←` *(Option+Left)* | `Alt+Left` | Differ |
+| Copy Left to Right | Copy difference block from Left pane to Right pane | `⌥→` *(Option+Right)* | `Alt+Right` | Differ |
+| Refresh / Rescan | Reread files from disk and re-run difference comparison | `⌘R` | `Ctrl+R` | Differ |
+| Close Differ | Close difference comparison window | `⎋` *(Esc)* / `⌘W` | `Alt+X` / `Esc` | Differ |
 
 ---
 
@@ -383,15 +379,15 @@ Active inside the visual difference comparison tool.
 
 Active inside the background multi-threaded search dialog.
 
-| Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_Start` | Start search execution | `⏎` *(Return)* / `F9` | `F9` | FindFiles |
-| `cm_CancelClose` | Cancel running search or close dialog | `⎋` *(Esc)* | `Esc` | FindFiles |
-| `cm_View` | View selected search result in Lister | `⌘3` / `F3` | `F3` | FindFiles |
-| `cm_Edit` | Open selected search result in Editor | `⌘4` / `F4` | `F4` | FindFiles |
-| `cm_NewSearch` | Reset search query and prepare new search | `⌘N` | `Ctrl+N` | FindFiles |
-| `cm_NewSearchClearFilters` | New search with all date/size/attribute filters cleared | `⇧⌘N` | `Ctrl+Shift+N` | FindFiles |
-| `cm_LastSearch` | Recall parameters from previous search | `⌘L` | `Ctrl+L` | FindFiles |
+| Start Search | Start search execution | `⏎` *(Return)* / `F9` | `F9` | FindFiles |
+| Cancel / Close | Cancel running search or close dialog | `⎋` *(Esc)* | `Esc` | FindFiles |
+| View Selected | View selected search result in Lister | `⌘3` / `F3` | `F3` | FindFiles |
+| Edit Selected | Open selected search result in Editor | `⌘4` / `F4` | `F4` | FindFiles |
+| New Search | Reset search query and prepare new search | `⌘N` | `Ctrl+N` | FindFiles |
+| Clear Filters | New search with all date/size/attribute filters cleared | `⇧⌘N` | `Ctrl+Shift+N` | FindFiles |
+| Recall Previous | Recall parameters from previous search | `⌘L` | `Ctrl+L` | FindFiles |
 
 ---
 
@@ -399,11 +395,11 @@ Active inside the background multi-threaded search dialog.
 
 Active inside the batch renaming workspace.
 
-| Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_ResetAll` | Reset renaming mask and pattern rules to default | `⌘R` | `Ctrl+R` | MultiRename |
-| `cm_InvokeEditor` | Open target filename list in external editor for manual editing | `⌘I` | `Ctrl+I` | MultiRename |
-| `cm_LoadNamesFromFile` | Load replacement names from an external text file | `F3` | `F3` | MultiRename |
+| Reset Rules | Reset renaming mask and pattern rules to default | `⌘R` | `Ctrl+R` | MultiRename |
+| Edit Names in Editor | Open target filename list in external editor for manual editing | `⌘I` | `Ctrl+I` | MultiRename |
+| Load Names File | Load replacement names from an external text file | `F3` | `F3` | MultiRename |
 
 ---
 

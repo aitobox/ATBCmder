@@ -54,7 +54,7 @@ ATBCmder centralizes all user settings into a unified preferences architecture c
 | **Open Config Directory** | Menu: Configuration | — | `cm_OpenConfigDirectory`| Navigates the active panel directly to ATBCmder's configuration folder. |
 | **Save Settings Immediately** | Menu: Configuration | — | `cm_ConfigSaveSettings`| Flushes all in-memory configuration changes to disk immediately. |
 | **Save Window Position** | Menu: Configuration | — | `cm_ConfigSavePos` | Persists current window geometry and splitter proportions. |
-| **Toggle File Tooltips** | Menu: Configuration | — | `cm_ConfigTooltip` | Enables or disables detailed floating metadata tooltips. |
+| **Toggle File Tooltips** | Preferences: File Views | — | *(Preferences)* | Enables or disables detailed floating metadata tooltips. |
 | **Grant System Permissions** | Menu: Configuration | — | `cm_GrantFilesystemAccess`| Launches the macOS App Sandbox Full Disk Access onboarding guide. |
 
 ---
@@ -153,8 +153,8 @@ Keyboard efficiency is the core philosophy of dual-panel file management. ATBCmd
 ├──────────────────────┼────────────────────────┼───────────────────┼────────────────────┤
 │ cm_Copy              │ Copy Files or Folders  │ F5                │ Cmd+C              │
 │ cm_CopySamePanel     │ Duplicate File in Pane │ Shift+F5          │ Cmd+D              │
-│ cm_CopyLeftToRight   │ Copy Left to Right     │ Alt+F5            │                    │
-│ cm_CopyFullNamesTo...│ Copy Full Path Names   │ Ctrl+Shift+C      │ Cmd+Opt+C          │
+│ cm_CopyRightPanel     │ Copy to Right Panel    │ Alt+F5            │                    │
+│ cm_CopyFullNamesToClip│ Copy Full Path Names   │ Ctrl+Shift+C      │ Cmd+Opt+C          │
 ├──────────────────────┴────────────────────────┴───────────────────┴────────────────────┤
 │  [ Edit Shortcut... ]           [ Clear Shortcuts ]            [ Reset to Defaults ]   │
 └────────────────────────────────────────────────────────────────────────────────────────┘
@@ -166,7 +166,7 @@ To avoid shortcut exhaustion, ATBCmder separates key combinations into **Context
 
 - **Main**: Global application shortcuts available across all windows (e.g., `Cmd+,` for Preferences, `Cmd+Q` for Quit).
 - **FilePanel**: Active whenever the left or right file list has keyboard focus (e.g., `F5` copies, `Space` calculates directory size, `Backspace` navigates to parent).
-- **Viewer**: Active inside Universal Lister (`F3`): controls text encodings, hex view toggles (`cm_ShowAsHex`), image zoom, and media playback.
+- **Viewer**: Active inside Universal Lister (`F3`): controls text encodings, hex view toggles (`2` / Hex Mode), image zoom, and media playback.
 - **Editor**: Active inside the built-in text editor (`F4`): controls syntax highlighting, indentation, find/replace (`Cmd+F`), and file saving (`Cmd+S`).
 - **Differ**: Active inside Side-by-Side File Diff: hunk navigation (`F7`/`F8`), line synchronization, and merge operations.
 - **FindFiles**: Active in the Multi-Filter Search dialog: triggering new searches, navigating results, and feeding to listbox.
@@ -306,7 +306,7 @@ Fine-tune how items order themselves inside the table views:
 
 For photographers, designers, and video editors, ATBCmder provides an integrated **Thumbnail Grid View** (`cm_ThumbnailsView`), replacing tabular rows with visual image previews.
 
-![Thumbnail Grid View](images/缩略图显示.png)  
+![Thumbnail Grid View](images/thumbnails_grid_view.png)  
 *Figure 7.2: High-performance thumbnail view displaying image previews with custom grid spacing.*
 
 #### Sizing & Dynamic Zooming
@@ -500,8 +500,8 @@ When configuring custom buttons, click the icon preview button to open the integ
 │  ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐ │ PREVIEW:        │
 │  │ 💻 │   │ 🖥️ │   │ ⌨️ │   │ ⚙️ │   │ 📁 │   │ 🔍 │ │                 │
 │  └────┘   └────┘   └────┘   └────┘   └────┘   └────┘ │      💻         │
-│  cm_runterm  console  terminal  bash   sh      zsh   │                 │
-│  ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐ │ Name: cm_runterm│
+│  cm_RunTerm  console  terminal  bash   sh      zsh   │                 │
+│  ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐ │ Name: cm_RunTerm│
 │  │ 📄 │   │ ✏️ │   │ ✂️ │   │ 📋 │   │ 🗑️ │   │ 🔒 │ │ Size: 48x48     │
 │  └────┘   └────┘   └────┘   └────┘   └────┘   └────┘ │ Format: SVG/PNG │
 ├──────────────────────────────────────────────────────┴─────────────────┤
@@ -516,7 +516,7 @@ When configuring custom buttons, click the icon preview button to open the integ
 - **Directory Hotlist (`page_hotlist.py`)**: Manage your `Ctrl+D` bookmarks. Add current paths, reorder bookmarks using drag-and-drop, configure target panel synchronization, and assign access keys.
 - **Favorite Tabs (`page_favorite_tabs.py`)**: Save complete dual-panel multi-tab workspace layouts. Restore your exact development or photo editing directory sets in one click.
 
-![Directory Hotlist](images/快捷访问路径.png)  
+![Directory Hotlist](images/quick_access_paths.png)  
 *Figure 7.4: Managing directory hotlist bookmarks and paths.*
 
 ---
@@ -621,7 +621,7 @@ When working across enterprise SMB/NFS file servers containing millions of files
 When configuring custom external toolbar buttons or file associations, ATBCmder automatically inherits your user shell environment (`PATH`, `HOME`, `USER`). You can invoke command-line utilities installed via Homebrew (`/opt/homebrew/bin/`) directly without providing full absolute executable paths.
 
 ### Pro Tip 4: Floating File Tooltips Configuration
-ATBCmder includes rich floating metadata tooltips that display file dimensions, EXIF data, audio bitrate, and archive member counts when hovering over items. You can toggle tooltips on or off instantly using `cm_ConfigTooltip` without opening the Preferences dialog.
+ATBCmder includes rich floating metadata tooltips that display file dimensions, EXIF data, audio bitrate, and archive member counts when hovering over items. You can toggle tooltips on or off in **Preferences ➔ File Views**.
 
 ![Helpful Tooltips](images/helpful_tooltips.png)  
 *Figure 7.5: Rich metadata tooltips displaying detailed file properties on mouse hover.*
@@ -651,7 +651,7 @@ ATBCmder includes rich floating metadata tooltips that display file dimensions, 
 | **Preferences** | Open Main Preferences Dialog | `Cmd+,` / `⌘,` | `Alt+O` / `⌥O` | `cm_Options` |
 | **Preferences** | Save Settings to XML Now | Menu: Configuration | — | `cm_ConfigSaveSettings` |
 | **Preferences** | Save Window Position & Size | Menu: Configuration | — | `cm_ConfigSavePos` |
-| **Preferences** | Toggle File Tooltips | Menu: Configuration | — | `cm_ConfigTooltip` |
+| **Preferences** | Toggle File Tooltips | Preferences ➔ File Views | — | *(Preferences)* |
 | **Preferences** | Grant Full Disk Permissions | Menu: Configuration | — | `cm_GrantFilesystemAccess` |
 | **Hotkeys** | Open Hotkey Editor Page | `Cmd+,` ➔ Hotkeys | — | `cm_Options` |
 | **Hotkeys** | Global Show/Hide Window Hotkey | `Ctrl+Alt+H` / `⌘⌥H` | `Ctrl+Alt+H` | *(Global System Hotkey)* |
@@ -665,7 +665,7 @@ ATBCmder includes rich floating metadata tooltips that display file dimensions, 
 | **Portability** | Import Configuration from ZIP | Menu: Configuration | — | `cm_ImportConfiguration` |
 | **Portability** | Open Configuration Folder | Menu: Configuration | — | `cm_OpenConfigDirectory` |
 | **View Modes** | Toggle Thumbnail Grid View | Menu: View | — | `cm_ThumbnailsView` |
-| **View Modes** | Refresh Active Panel Listing | `Ctrl+R` / `⌃R` | `Ctrl+R` | `cm_Reload` / `cm_Refresh` |
+| **View Modes** | Refresh Active Panel Listing | `Ctrl+R` / `⌃R` | `Ctrl+R` | `cm_Refresh` |
 
 ---
 

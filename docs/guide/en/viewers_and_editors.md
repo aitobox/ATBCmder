@@ -36,12 +36,12 @@ ATBCmder divides file inspection and modification into two distinct paradigms:
 | :--- | :--- | :--- | :--- | :--- |
 | **Toggle Quick View** | `Cmd+Q` / `⌘Q` | `Ctrl+Q` | `cm_QuickView` | Opens live preview in opposing panel. |
 | **Universal Lister** | `F3` / `Fn+F3` | `F3` | `cm_View` | Opens selected item in Universal Lister. |
-| **Internal Editor** | `F4` / `Fn+F4` | `F4` | `cm_Edit` | Opens selected file in Code Editor. |
+| **Internal Editor** | `F4` / `Fn+F4` | `F4` | `cm_Edit` | Opens Code Editor for text or Image Editor for graphics. |
 | **Create & Edit New File** | `Shift+F4` / `⇧F4` | `Shift+F4` | `cm_EditNew` | Prompts for name and opens editor. |
 | **Switch Panel Focus** | `Tab` / `⇥` | `Tab` | `cm_SwitchPanel` | Switches focus; flips Quick View symmetrically. |
-| **Hex View Mode** | `2` | `2` | `cm_ViewHex` | Toggles byte-level hexadecimal inspection in Lister. |
-| **Text View Mode** | `1` | `1` | — | Returns Lister to formatted plain text mode. |
-| **Word Wrap Toggle** | `Alt+W` / `⌥W` | `Alt+W` | `cm_ViewWrap` | Toggles soft line wrapping in Lister and Editor. |
+| **Hex View Mode** | `2` | `2` | — *(Lister)* | Toggles byte-level hexadecimal inspection in Lister. |
+| **Text View Mode** | `1` | `1` | — *(Lister)* | Returns Lister to formatted plain text mode. |
+| **Word Wrap Toggle** | `Alt+W` / `⌥W` | `Alt+W` | — *(Lister/Editor)* | Toggles soft line wrapping in Lister and Editor. |
 | **Line Numbers Toggle**| `Alt+L` / `⌥L` | `Alt+L` | — | Toggles left gutter line numbers. |
 | **Live Log Tail Mode** | `F5` / `Fn+F5` | `F5` | — | Streams newly appended log entries in real time. |
 | **Background Audio** | `Background` Button | — | — | Docks audio playback into panel status strip. |
@@ -53,7 +53,7 @@ ATBCmder divides file inspection and modification into two distinct paradigms:
 
 The **Quick View Panel** is one of the most powerful workflows in orthodox file managers. Rather than opening and closing floating windows as you inspect a folder containing hundreds of items, Quick View transforms the inactive panel into an embedded, contextual viewport.
 
-![Quick View Panel](images/快速查看Panel.png)  
+![Quick View Panel](images/quick_view_panel.png)  
 *Figure 4.1: Quick View embedded in the opposing panel displaying live syntax-highlighted code alongside directory navigation.*
 
 ### 2.1 The Dual-Panel Preview Advantage
@@ -133,11 +133,11 @@ When you highlight a directory or a file format that cannot be rendered as text 
 
 ## 3. Universal Lister (`F3` / `Fn+F3` / `cm_View`)
 
-While Quick View is optimized for fast previews within the dual-panel window, the **Universal Lister** (`F3` / `Fn+F3` / `cm_View`) opens a dedicated, top-level non-modal window (`UniversalViewerDialog`). Multiple Universal Lister windows can be open simultaneously, allowing you to compare documents or keep logs open on secondary displays.
+While Quick View is optimized for fast previews within the dual-panel window, the **Universal Lister** (`F3` / `Fn+F3` / `cm_View`) opens a dedicated, top-level non-modal window (`UniversalViewerDialog`). Multiple Universal Lister windows can be open simultaneously, allowing you to compare documents side-by-side or keep logs streaming on secondary displays.
 
 ### Top Quick-Action Toolbar
 
-The Lister features a top toolbar providing rapid access to view modes, navigation, and display settings:
+The Lister features an integrated quick-action toolbar providing rapid access to view modes, navigation, and display settings:
 
 ```
 [Text (1)] [Hex (2)] [Wrap (Alt+W)] [Line Numbers (Alt+L)] [Tail (F5)] | [◀ Prev (P)] [Next ▶ (N)] | [🔍 Search (Ctrl+F)] [Go to Line (Ctrl+G)] | [Open in System (Ctrl+O)] [Fullscreen (F11)]
@@ -146,163 +146,181 @@ The Lister features a top toolbar providing rapid access to view modes, navigati
 - **Text Mode (`1`) / Hex Mode (`2`)**: Instantly toggle between decoded character display and raw byte inspection.
 - **Word Wrap (`Alt+W` / `⌥W`)**: Toggles soft word wrapping for long lines.
 - **Line Numbers (`Alt+L` / `⌥L`)**: Toggles the line numbering gutter.
-- **Tail Mode (`F5`)**: Automatically scrolls and captures newly written log data.
+- **Tail Mode (`F5`)**: Automatically scrolls and captures newly written log data in real time.
 - **Previous File (`P`) / Next File (`N`)**: Navigates to the adjacent file in the parent folder's file table without closing the viewer window.
-- **Find (`Ctrl+F` / `Cmd+F`)**: Opens the bottom search bar.
+- **Find (`Ctrl+F` / `Cmd+F`)**: Opens the docked bottom search bar.
 - **Go to Line (`Ctrl+G` / `Cmd+G`)**: Prompts for a line number to jump directly to target code.
 - **Open in System (`Ctrl+O` / `Cmd+O`)**: Hands the file off to the macOS system default application (e.g. Preview, Safari, or Xcode).
 - **Fullscreen (`F11` / `Alt+Enter`)**: Maximizes the Lister window to fill the display.
 
 ---
 
-### 3.1 Code & Plain Text Viewing
+### 3.1 Domain 1: Documents & Structured Books
 
-The text viewer engine (`TextPanel`) is engineered for speed, syntax clarity, and handling large data files.
+ATBCmder embeds specialized layout engines for structured documents, slide decks, electronic books, and formatted text, eliminating the need to wait for external office suites to launch.
 
-#### High-Performance Chunked Streaming
-Opening massive log files or data dumps (greater than 1 MB) in standard text editors can easily exhaust memory or freeze the main thread. ATBCmder employs a background multi-threaded loader (`FileLoaderWorker`):
-- Reads data in optimized 64 KB binary chunks.
-- Automatically snaps chunk boundaries to the nearest newline character (`\n`) to prevent splitting lines or corrupting multi-byte UTF-8 character sequences.
-- Supports arbitrary offset jumping and virtual pagination navigation for multi-gigabyte log archives.
+#### 3.1.1 Word & Rich Text Documents (`DocumentPanel`)
+When pressing `F3` on Microsoft Word (`.docx`, `.doc`), Rich Text (`.rtf`), or OpenDocument (`.odt`) files, ATBCmder engages `DocumentPanel`:
+- **Document Page Cards**: Renders structured pages on centered paper cards (`.doc-page`) with crisp typography and margins matching modern word processor layouts.
+- **Formatting Preservation**: Preserves paragraph hierarchies, bold/italic/underline styles, font color variations, unordered and numbered lists, and inline hyperlinks.
+- **Complex Table & Embedded Image Rendering**: Parses complex multi-column table grids with bordered cell spacing and renders embedded inline raster illustrations.
+- **Page Zoom & Search**: Granular page zoom controls (`Ctrl++` / `Ctrl+-` or zoom spin box) and integrated in-document search bar (`ViewerSearchBar`).
 
-#### Pygments Syntax Highlighting
-Text files are automatically parsed by the built-in Pygments highlighting engine (`PygmentsHighlighter`):
-- Recognizes over 150 programming languages, scripting languages, configuration formats, and markup types (Python, Rust, C/C++, Swift, Go, JavaScript, TypeScript, JSON, XML, YAML, TOML, Markdown, INI, Shell, SQL, and Dockerfile).
-- Adapts dynamically to system Light or Dark mode, rendering crisp typography with distinct keyword, comment, string, and type coloring.
+#### 3.1.2 Presentation Slide Decks (`PresentationPanel`)
+For Microsoft PowerPoint presentations (`.pptx`, `.ppt`), ATBCmder launches `PresentationPanel`:
+- **Slide Card Reader**: Each slide is extracted and formatted as a distinct, shadowed presentation card (`.slide-card`), letting you review content sequentially.
+- **Slide Selector Strip**: A visual navigation drawer lists all slides with thumbnail indices, allowing you to jump instantly to any slide in a 100-slide deck.
+- **Slide Search**: Press `Cmd+F` to search slide titles, bullet points, speaker notes, and callout text blocks across the entire deck.
 
-#### Dynamic Encoding Switcher
-Files encoded in legacy or international character sets are decoded automatically using statistical charset detection (`chardet`). You can also manually switch the active encoding on-the-fly via the status bar dropdown:
-- **Unicode**: `UTF-8`, `UTF-8 with BOM`, `UTF-16 LE`, `UTF-16 BE`
-- **East Asian**: `GB18030`, `GBK`, `Big5`, `Shift-JIS`, `EUC-JP`, `EUC-KR`
-- **Western & Legacy**: `Windows-1252`, `ISO-8859-1` (Latin-1), `ASCII`
-
----
-
-### 3.2 Raw Hex View (`cm_ViewHex` / `2`)
-
-When inspecting compiled binaries, corrupted archives, firmware images, or unknown file formats, press **`2`** (or click **Hex (2)** on the toolbar) to engage **Hex Mode**:
-
-```
-00000000  7f 45 4c 46 02 01 01 00  00 00 00 00 00 00 00 00  |.ELF............|
-00000010  03 00 3e 00 01 00 00 00  90 58 01 00 00 00 00 00  |..>......X......|
-00000020  40 00 00 00 00 00 00 00  28 9f 05 00 00 00 00 00  |@.......(.......|
-00000030  00 00 00 00 40 00 38 00  09 00 40 00 1f 00 1e 00  |....@.8...@.....|
-```
-
-- **Offset Column**: 8-digit hexadecimal offset address tracking byte position from the beginning of the file.
-- **Hexadecimal Body**: 16 bytes per row formatted as two 8-byte groups separated by whitespace for rapid visual parsing.
-- **ASCII Representation**: Printable ASCII characters (`0x20` through `0x7E`) rendered verbatim; non-printable control characters and binary bytes are displayed as dots (`.`).
-- **Binary Detection**: If ATBCmder detects null bytes (`\x00`) in the leading 1 KB of a file upon opening, it automatically engages Hex Mode to protect you from binary garble.
-
----
-
-### 3.3 Image Viewer & Built-in Editor
-
-When you press `F3` on any supported image format (`.png`, `.jpg`, `.webp`, `.svg`, `.gif`, `.bmp`, `.ico`, `.tiff`), ATBCmder launches the dedicated **Image Viewer** (`ImagePanel`).
-
-![Image Viewer](images/图像查看器.png)  
-*Figure 4.2: Integrated Image Viewer with interactive canvas zoom, rotation, and EXIF metadata extraction.*
-
-#### Interactive Canvas Navigation
-- **Smooth Mouse Wheel Zoom**: Zooms into the exact point under your cursor using bilinear interpolation (`SmoothPixmapTransform`).
-- **One-to-One Pixels (`1:1`)**: Resets the canvas to 100% native resolution for pixel-level inspection.
-- **Fit to Window**: Scales the image to fill the available window area while strictly preserving original aspect ratios.
-- **Hand Drag Panning**: Click and drag anywhere on the canvas to pan across high-resolution photographs or panoramic graphics.
-
-#### EXIF Metadata Inspector
-Clicking **EXIF Info** opens a detailed camera telemetry dialog extracted directly from the image headers (powered by Pillow/ExifTags):
-- **Camera Details**: Make, Model, Serial Number, Firmware version.
-- **Optics & Lens**: Focal length, 35mm equivalent, Lens model, Maximum aperture.
-- **Exposure Settings**: Exposure time (shutter speed), F-stop aperture, ISO speed rating, Exposure bias, Metering mode, Flash status.
-- **Geolocation & Timestamps**: GPS Latitude, Longitude, Altitude (with direct coordinates for mapping), Date and time digitized.
-
-#### Built-in Image Editor (`ImageEditor`)
-Need to make quick adjustments before sharing or deploying an asset? Click **Edit Image** to open the integrated editor:
-- **Crop Tool**: Drag handles to frame a region. Supports freeform cropping or fixed aspect ratios (`1:1 Square`, `4:3`, `16:9 Cinema`).
-- **Canvas Annotations**:
-  - *Rectangles & Circles*: Highlight areas of interest with customizable border width and color.
-  - *Directional Arrows*: Draw crisp vector callouts pointing to key interface elements.
-  - *Freehand Pen*: Sketch freehand notes directly onto the canvas.
-  - *Text Stamps*: Add scalable typography with font family, size, and drop-shadow options.
-- **Privacy Obfuscation (Mosaic / Blur)**: Select sensitive credentials, phone numbers, or personal avatars and apply variable-radius pixelation or Gaussian blur to redact information securely.
-- **Watermark Module**: Stamp single logos or apply tiled text watermarks with opacity and angle controls.
-- **Geometric Transforms**: Rotate 90° clockwise/counter-clockwise, arbitrary angle leveling, and horizontal/vertical mirroring.
-- **Checkerboard Background**: Transparent areas in PNG, WebP, and SVG images are rendered over an industry-standard gray-and-white checkerboard grid (`CheckerboardScene`), ensuring transparency boundaries are clearly visible.
-
----
-
-### 3.4 Audio Player & Background Playback Mode
-
-Managing sound libraries, podcasts, or music collections is seamless with ATBCmder’s integrated **Audio Player** (`AudioPlayerDialog`).
-
-![Audio Player](images/audio_player.png)  
-*Figure 4.3: Integrated Audio Player featuring ID3 tag parsing, album artwork, and drag-and-drop playlist management.*
-
-#### Core Playback Features
-- **Format Support**: MP3, FLAC, WAV, AAC, M4A, OGG, and AIFF.
-- **Metadata & Cover Art**: Automatically extracts ID3 tags (`mutagen`), rendering track title, artist, album name, and embedded cover art.
-- **JumpSlider Progress Bar**: Click anywhere along the timeline slider to jump instantly to that position in the track.
-- **Interactive Playlist**: Reorder upcoming tracks using drag-and-drop. Remove tracks with `Delete` or `Backspace`. Double-click any track to play it immediately.
-
-#### Background Playback Mode
-The defining feature of ATBCmder's audio system is **Background Playback Mode**:
-
-![Music Player in Panel](images/音乐播放器.png)  
-*Figure 4.4: Background mini-player embedded directly in the panel operations bar.*
-
-1. In the Audio Player dialog, click the **Background** button.
-2. The player dialog hides itself, but the music continues playing without a single hiccup.
-3. A compact **mini-player controller** docks directly into the Right Panel's background operations area (`bg_ops_container`):
-   - Displays the current track title and artist.
-   - Provides instant mouse controls: Previous (`⏮`), Play/Pause (`▶` / `⏸`), and Next (`⏭`).
-   - Clicking the track title instantly re-expands the full Audio Player dialog with its complete playlist and album artwork.
-4. You can continue organizing files, running batch renames, or copying data across panels while listening to your playlist.
-
----
-
-### 3.5 Video Player
-
-For video assets (`.mp4`, `.mkv`, `.mov`, `.avi`, `.webm`), ATBCmder includes a native hardware-accelerated **Video Player** (`MediaPanel`):
-
-![Video Player](images/视频播放器.png)  
-*Figure 4.5: Hardware-accelerated Video Player with floating on-screen display (OSD) controls.*
-
-- **Hardware Acceleration**: Built on `QtMultimedia`, taking full advantage of Apple Silicon (Metal) and macOS VideoToolbox for zero-overhead decoding.
-- **Auto-Hiding OSD Controls**: Play/pause, scrub slider, elapsed/total time, volume slider, and mute toggles float over the video and automatically fade out during playback.
-- **Track & Subtitle Selection**: Toggle between multiple embedded audio tracks and external or embedded subtitle streams (`.srt`, `.vtt`).
-- **Fullscreen Mode**: Press **`F11`** or double-click the video canvas to enter seamless fullscreen playback; press `Esc` to return to windowed mode.
-
----
-
-### 3.6 PDF Viewer
-
-ATBCmder embeds an enterprise-grade **PDF Viewer** (`PdfPanel`) powered natively by `PySide6.QtPdf` and `QPdfView`.
+#### 3.1.3 PDF Document Viewer (`PdfPanel`)
+Powered natively by `PySide6.QtPdf` and `QPdfView`, ATBCmder embeds an enterprise-grade PDF reader:
 
 ![PDF Viewer](images/pdf_viewer.png)  
-*Figure 4.6: PDF Viewer featuring bookmarks outline, thumbnail sidebar, in-document search, and dark reading theme.*
+*Figure 4.2: Integrated PDF Viewer featuring bookmarks outline, page thumbnail strip, in-document search, and reading themes.*
 
-#### Navigation & Reading Modes
-- **Continuous Scrolling**: Seamlessly scroll across hundreds of pages in multi-page mode (`QPdfView.PageMode.MultiPage`), or switch to single-page and two-page book spread views.
+- **Continuous Multi-Page Scrolling**: Seamlessly scroll across hundreds of pages in multi-page mode (`QPdfView.PageMode.MultiPage`), or switch to single-page and two-page book spread views.
 - **Document Sidebar**:
-  - *Outline / Bookmarks Tree*: Click any chapter or section heading in the PDF table of contents (`QPdfBookmarkModel`) to navigate directly to that section.
-  - *Page Thumbnails*: Visually scan page layout via the thumbnail gallery strip (`PdfThumbnailList`).
-- **Zoom Presets**: Instant switching between *Fit to Width*, *Fit to Page*, *100% Actual Size*, or granular zoom via the slider.
-
-#### In-Document Search & Themes
-- **Full-Text Search Bar**: Press `Ctrl+F` (`Cmd+F`) to search text. Occurrences are highlighted across pages with real-time match indexing (`Match 3 of 28`). Jump between occurrences with `Enter` or `Shift+Enter`.
+  - *Outline / Bookmarks Tree*: Click any chapter or section heading in the PDF table of contents (`QPdfBookmarkModel`) to jump directly to that section.
+  - *Page Thumbnails Strip*: Visually scan layout and graphic elements via the vertical thumbnail list (`PdfThumbnailList`).
+- **In-Document Search & Highlighting**: Press `Cmd+F` to search text across the document. Matches are highlighted on-screen with real-time occurrence indexing (`Match 3 of 28`). Jump between occurrences with `Enter` or `Shift+Enter`.
 - **Reading Themes**:
   - *Normal*: Standard document paper rendering.
   - *Inverted Night Mode*: Inverts RGB pixel luminance (`InvertColorEffect`) for comfortable reading in dark environments without eye strain.
   - *Sepia Warmth*: Soft warm tone reducing blue light emission during extended document review.
-- **Security & Metadata**: Seamlessly handles encrypted, password-protected PDF files via `PdfPasswordDialog` and inspects creator/producer metadata via `PdfPropertiesDialog`.
+- **Security & Encryption**: Seamlessly prompts for passwords on encrypted PDF files via `PdfPasswordDialog` and inspects creator/producer metadata via `PdfPropertiesDialog`.
+
+#### 3.1.4 EPUB eBooks (`EpubPanel`)
+Managing technical documentation, manuals, or digital books in EPUB format (`.epub`) is native to ATBCmder:
+- **Dual-Engine Architecture**: Employs a high-fidelity WebEngine renderer (`QWebEngineView` with `EpubUrlSchemeHandler` for rich CSS styling and SVG vector illustrations) with an automatic fallback to `QTextBrowser` on minimal environments.
+- **Table of Contents Sidebar**: Displays nested chapter trees (`QTreeView`), allowing one-click jumping between book chapters and appendices.
+- **Typography & Font Scaling**: Dynamically scale reading text size via the bottom toolbar font slider.
+- **Reading Comfort Themes**: Instant toggling between Light, Dark, and Sepia color palettes.
+
+#### 3.1.5 Markdown Documents (`MarkdownPanel`)
+For README files, technical notes, and developer documentation (`.md`, `.markdown`):
+- **GitHub-Flavored Markdown (GFM)**: Renders headers, blockquotes, horizontal rules, task lists (`- [x]`), and multi-column tables.
+- **Code Block Syntax Styling**: Automatically formats fenced code blocks (```python, ```bash, ```json) with distinct background shading, monospaced typography, and syntax coloring.
 
 ---
 
-## 4. Internal Code Editor (`F4` / `Fn+F4` / `cm_Edit`)
+### 3.2 Domain 2: Data, Tables & Developer Runtimes
 
-When you need to edit configuration files, write shell scripts, or tweak code, pressing **`F4`** (or `Fn+F4` on Apple keyboards, or clicking **Edit** on the Middle Toolbar) opens the **Internal Code Editor** (`EditorWindow`).
+For technical users, data analysts, and software engineers, ATBCmder provides instant, offline data inspection tools that eliminate the overhead of external database clients or spreadsheet applications.
+
+#### 3.2.1 High-Performance Spreadsheets (`SpreadsheetPanel`)
+Opening large CSV files or multi-sheet Excel workbooks in heavy office suites can take 10–20 seconds. ATBCmder’s `SpreadsheetPanel` renders them instantly:
+- **Format Support**: Microsoft Excel (`.xlsx`, `.xls`), Comma-Separated Values (`.csv`), and Tab-Separated Values (`.tsv`).
+- **Multi-Sheet Tabs**: Workbooks with multiple sheets feature a bottom tab bar (`QTabBar`), enabling rapid switching between data sheets.
+- **Virtual Table Model (`VirtualSpreadsheetModel`)**: Utilizes lazy incremental row loading via `canFetchMore` and `fetchMore`. You can scroll through CSVs or worksheets with hundreds of thousands of rows smoothly with minimal memory footprint.
+- **Frozen Column & Row Headers**: Standard spreadsheet coordinates (`A, B, C...` and `1, 2, 3...`) remain pinned during scrolling for clear orientation.
+- **Clipboard TSV Export**: Select any cell range and press **`Cmd+C`** (`⌘C`) to copy data formatted as clean Tab-Separated Values ready for pasting into code, Slack, or terminal pipes.
+- **Fast Search**: Press `Cmd+F` to search cell contents across all columns with real-time cell focus.
+
+#### 3.2.2 SQLite Database Browser (`SqlitePanel`)
+Inspect SQLite databases (`.sqlite`, `.sqlite3`, `.db`) directly without external GUI clients:
+- **Tables & Views Directory**: Left sidebar lists all database tables and views alongside their active row counts. Clicking any table loads its contents immediately.
+- **Virtualized Data View**: Uses the high-performance `VirtualSpreadsheetModel` for seamless scrolling through massive tables.
+- **Interactive SQL Query Console**: Type custom SQL queries in the top query editor and press **`Ctrl+Return`** (or `Cmd+Return`) to execute. Results populate into the table view instantly.
+- **Data Type Formatting**: Handles data safely—formats binary blobs as `<BLOB: N B>` and displays empty fields as italicized `NULL`.
+- **Export Data**: Right-click to copy selected records or export query results to CSV or TSV.
+
+#### 3.2.3 Jupyter Notebooks (`NotebookPanel`)
+Review data science experiments, machine learning runs, and Python analysis notebooks (`.ipynb`):
+- **Zero-Server Native Rendering**: Parses JSON notebook structures completely offline without requiring an active Jupyter or JupyterLab server daemon.
+- **Card-Based Cell Layout**:
+  - *Markdown Cells*: Rendered into clean typography with headings, bold text, and lists.
+  - *Code Cells*: Formatted with syntax-highlighted Python code, line numbers, and cell execution badges (e.g. `[1]`, `[14]`).
+  - *Output Blocks*: Displays console output streams, error tracebacks, and inline base64-encoded charts and graphs (PNG/SVG).
+
+#### 3.2.4 Code & Plain Text Viewing (`TextPanel`)
+The primary text inspection engine is optimized for high-speed browsing and huge data dumps:
+- **Chunked 64 KB Loader (`FileLoaderWorker`)**: Reads large files in 64 KB blocks with automatic newline boundary snapping, preventing thread freezing and UTF-8 multibyte character corruption.
+- **Pygments Syntax Highlighting**: Over 150 programming and configuration languages supported with dynamic Light/Dark mode adaptation.
+- **Dynamic Encoding Switcher**: Statistical charset detection (`chardet`) with status bar manual switching between UTF-8, GB18030, Big5, Shift-JIS, Windows-1252, and ISO-8859-1.
+- **Live Tail Mode (`F5`)**: Engage `FileTailWatcher` to stream appending log lines in real time, matching UNIX `tail -f`. Press `F5` again to pause.
+
+#### 3.2.5 Raw Hex Byte Inspection (`2` / Hex Mode)
+When inspecting binaries, firmware dumps, compiled libraries, or corrupted files:
+- **16-Byte Hex Grid**: Displays 8-digit hex offset addresses, 16 hexadecimal bytes split into two 8-byte visual columns, and printable ASCII text on the right (`.` for control bytes).
+- **Auto-Hex Detection**: If null bytes (`\x00`) are detected within the first 1 KB of a file, ATBCmder automatically switches to Hex mode to prevent terminal garble.
+
+---
+
+### 3.3 Domain 3: Media & System Assets
+
+ATBCmder includes hardware-accelerated media players, graphics viewers, and typography inspectors built directly into the core.
+
+#### 3.3.1 Image Viewer (`ImagePanel`)
+Press `F3` on any supported image format (`.png`, `.jpg`, `.webp`, `.svg`, `.gif`, `.bmp`, `.ico`, `.tiff`):
+
+![Image Viewer](images/image_viewer_window.png)  
+*Figure 4.3: Integrated Image Viewer with interactive canvas zoom, rotation, and EXIF metadata extraction.*
+
+- **Interactive Canvas**: Smooth mouse wheel zooming anchored to cursor position (`SmoothPixmapTransform`), 1:1 pixel inspection, Fit to Window, and hand drag panning.
+- **EXIF Telemetry Inspector**: Clicking **EXIF Info** extracts camera metadata: make, model, lens focal length, exposure time, aperture, ISO, and GPS coordinates.
+- **Checkerboard Transparency Scene (`CheckerboardScene`)**: Transparent alpha channels in PNG, WebP, and SVG images are rendered over an industry-standard gray-and-white checkerboard grid.
+
+#### 3.3.2 Audio Player & Background Playback Mode (`AudioPlayerDialog`)
+Play podcasts, sound effects, or music collections while you work:
+
+![Audio Player](images/audio_player.png)  
+*Figure 4.4: Integrated Audio Player featuring ID3 tag parsing, album artwork, and drag-and-drop playlist management.*
+
+- **Supported Formats**: MP3, FLAC, WAV, AAC, M4A, OGG, and AIFF with mutagen ID3 tag and cover artwork extraction.
+- **Background Playback Mode**: Click the **Background** button in the player. The player window docks into a compact **mini-player controller** in the Right Panel's background operations bar (`bg_ops_container`):
+  - Displays currently playing track title and artist.
+  - Interactive playback buttons: Previous (`⏮`), Play/Pause (`▶` / `⏸`), and Next (`⏭`).
+  - Music plays uninterrupted while you browse files, run batch renames, or sync folders.
+  - Pressing `F3` on additional audio files in the file panel automatically appends them to the running playlist!
+
+![Music Player in Panel](images/music_player_window.png)  
+*Figure 4.5: Background mini-player embedded directly in the panel operations bar.*
+
+#### 3.3.3 Hardware-Accelerated Video Player (`MediaPanel`)
+For video files (`.mp4`, `.mkv`, `.mov`, `.avi`, `.webm`):
+
+![Video Player](images/video_player_window.png)  
+*Figure 4.6: Hardware-accelerated Video Player with floating on-screen display (OSD) controls.*
+
+- **Zero-Overhead Decoding**: Powered by `QtMultimedia` utilizing macOS VideoToolbox and Apple Silicon GPU acceleration.
+- **Auto-Fading OSD Controls**: Floating timeline scrubber, volume slider, and playback controls fade out during playback.
+- **Subtitle & Track Switching**: Switch between embedded audio streams and external subtitle files (`.srt`, `.vtt`).
+- **Fullscreen Mode**: Press **`F11`** or double-click to enter fullscreen; press `Esc` to return.
+
+#### 3.3.4 Font Typography Inspector (`FontPanel`)
+Preview system and design fonts (`.ttf`, `.otf`, `.woff`, `.woff2`, `.ttc`):
+- **Waterfall Size Previews**: Renders preview text across standard design point sizes: 12, 16, 20, 24, 32, 48, and 64 pt.
+- **Custom Test String**: Enter custom strings to test specific character kerning and punctuation.
+- **Bilingual Pangrams**: Default preview displays complete bilingual pangrams: *"The quick brown fox jumps over the lazy dog 1234567890 敏捷的棕狐跃过懒狗"*.
+
+---
+
+### 3.4 Domain 4: System Archives & Communications
+
+#### 3.4.1 In-Lister Archive Inspector (`ArchivePanel`)
+While pressing `Enter` opens archives directly in the file panel via Archive VFS, pressing **`F3`** on an archive (`.zip`, `.tar`, `.7z`, `.tar.gz`, `.tar.bz2`, `.tar.xz`) opens the **Archive Inspector**:
+- Inspect internal directory hierarchies, member counts, uncompressed byte sizes, compressed byte sizes, and compression ratios in a fast, read-only tree view.
+
+#### 3.4.2 Email Archive Viewer (`EmailPanel`)
+For saved email communications and message archives (`.eml`, `.msg`):
+- **RFC 2047 MIME Header Decoding**: Accurately decodes international sender names, dates, CC recipients, and email subjects.
+- **Visual Header Card**: Formats email headers into a clean metadata card.
+- **Rich Body Toggle**: Switch between formatted HTML email bodies and raw plain text.
+- **Attachment Extraction**: Lists all embedded attachments with file sizes and provides a **"Save Attachment As..."** button to extract files directly to disk.
+
+---
+
+## 4. Internal Editors: Dual-Mode Architecture (`F4` / `Fn+F4` / `cm_Edit`)
+
+ATBCmder features an intelligent **Dual-Mode Editor Dispatch Engine**:
+- **When cursor is on text, code, or configuration files**: Pressing `F4` opens the **Internal Code Editor** (`EditorWindow`).
+- **When cursor is on image files (`.png`, `.jpg`, `.webp`, `.bmp`, `.svg`)**: Pressing `F4` automatically launches the **Dedicated Image Editor** (`ImageEditorDialog`)!
 
 To create and edit a brand-new file from scratch in the active folder, press **`Shift+F4`** (`cm_EditNew`). ATBCmder prompts you for a file name (e.g. `deploy.sh` or `docker-compose.yml`), initializes the file, and immediately opens it in the editor.
+
+---
+
+### 4.1 Internal Code Editor (`EditorWindow`)
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
@@ -326,37 +344,68 @@ To create and edit a brand-new file from scratch in the active folder, press **`
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.1 Core Code Editor Capabilities
+#### Core Code Editor Capabilities
+- **Pygments Syntax Highlighting**: Recognizes over 150 programming, scripting, and configuration formats with automatic language detection from file extensions and shebang lines.
+- **Dynamic Line Number Gutter**: Left margin dynamically expands to accommodate line numbers with visual alignment.
+- **Smart Auto-Indentation & Block Indent**: Pressing `Enter` carries forward indentation whitespace; select blocks and press `Tab` to indent or `Shift+Tab` to unindent.
+- **Soft Word Wrap (`Alt+W` / `⌥W`)**: Wraps long lines at window boundaries without inserting hard newline breaks.
+- **Zoom Controls**: Scale typography effortlessly using `Cmd++` (`⌘+`), `Cmd+-` (`⌘-`), or reset with `Cmd+0` (`⌘0`).
 
-- **Syntax Highlighting**: Leverages Pygments to colorize code across 150+ languages with automatic language detection based on file extension and shebang headers (`#!/usr/bin/env python3`).
-- **Dynamic Line Number Gutter**: Left gutter dynamically adjusts its width to accommodate file line counts, providing clear visual alignment.
-- **Smart Auto-Indentation**:
-  - Pressing `Enter` automatically carries forward the indentation whitespace (spaces or tabs) of the preceding line.
-  - Configurable tab size (default: 4 spaces).
-- **Block Indentation (`Tab` / `Shift+Tab`)**: Select multiple lines and press `Tab` to indent the entire block, or `Shift+Tab` (`Backtab`) to unindent.
-- **Word Wrap (`Alt+W` / `⌥W`)**: Wraps long lines at window boundaries without inserting hard newline breaks into the underlying file.
-- **Zoom Controls**: Scale font size effortlessly using `Cmd++` (`⌘+`), `Cmd+-` (`⌘-`), or reset to default with `Cmd+0` (`⌘0`).
+#### Interactive Find & Replace Bar (`EditorReplaceBar`)
+Pressing **`Cmd+F`** (`⌘F`) or **`Cmd+Option+F`** (`⌥⌘F`) docks the Find & Replace bar at the bottom:
+- Real-time incremental search with occurrence indexing (`Match 4 of 19`).
+- Search flags: Case Sensitive (`[Aa]`), Whole Word (`[\b]`), and Python Regular Expressions (`[.*]`).
+- Batch actions: **Replace** (current occurrence) and **Replace All** (entire document).
 
-### 4.2 Interactive Find & Replace Bar
+#### Status Bar & Atomic Save Protection
+- **Telemetry**: Displays line, column, total line count, encoding, and newline convention (`LF` vs `CRLF`).
+- **Dirty State Badge**: A prominent `*` indicator appears in the title bar and status bar whenever unsaved edits exist.
+- **Atomic Save Protection**: When pressing `Cmd+S`, ATBCmder writes data to a temporary file on the same volume, syncs disk buffers, and executes an atomic replace, ensuring your original file is never corrupted if a crash or power cut occurs mid-save.
 
-Pressing **`Cmd+F`** (`⌘F`) or **`Cmd+Option+F`** (`⌥⌘F`) slides open the docked Find & Replace Bar (`EditorReplaceBar`) at the bottom of the editor:
-- **Real-Time Incremental Search**: Highlights matching occurrences as you type.
-- **Match Telemetry**: Displays exact occurrence indexing (e.g. `Match 4 of 19`).
-- **Precision Matching Flags**:
-  - **`[Aa]` Match Case**: Toggles case-sensitive searching.
-  - **`[\b]` Whole Word**: Matches query only when bounded by word delimiters.
-  - **`[.*]` Regular Expressions**: Enables full Python regex syntax, including capture groups (`$1`, `$2`) for replacements.
-- **Batch Replacement**: Click **Replace** to substitute the active match and advance, or **Replace All** to transform all occurrences across the document instantaneously.
+---
 
-### 4.3 Status Bar & Atomic Save Protection
+### 4.2 Dedicated Image Editor (`ImageEditorDialog`)
 
-The editor footer bar (`EditorStatusBar`) keeps you informed of critical file properties:
-- **Cursor Telemetry**: Current line number, column number, total document line count, and character selection length.
-- **Dirty State Indicator**: A prominent `*` badge appears in the status bar and window title whenever unsaved modifications exist.
-- **Character Encoding Selector**: Click the encoding badge to re-encode the file to UTF-8, GB18030, UTF-16, ISO-8859-1, or Windows-1252.
-- **End-of-Line (EOL) Switcher**: Click to convert line endings between `LF` (macOS/Linux), `CRLF` (Windows), and legacy `CR`.
-- **Atomic Save Protection**: When you press **`Cmd+S`** (`⌘S`), ATBCmder writes data to a temporary file on the same volume first, synchronizes buffers to disk, and executes an atomic file system replace. If your Mac loses power or crashes mid-save, your original file remains completely intact without corruption.
-- **Unsaved Changes Guard**: Attempting to close the editor window with unsaved edits triggers a confirmation dialog offering to **Save**, **Discard**, or **Cancel**.
+When you press **`F4`** on any graphic or screenshot, ATBCmder opens the comprehensive **Image Editor**:
+
+#### Interactive Canvas & Transforms
+- **Checkerboard Background (`CheckerboardScene`)**: Transparent graphics are rendered over a clean gray-and-white grid, ensuring alpha borders are clearly visible.
+- **Rotation & Flipping**: Rotate 90° clockwise/counter-clockwise, fine-tune arbitrary leveling angles, or mirror horizontally and vertically.
+- **Zoom & Panning**: Smooth zooming with cursor tracking and hand drag navigation.
+
+#### Cropping with Aspect Ratio Presets
+- Drag canvas handles to define crop boundaries.
+- Switch between **Freeform**, **1:1 Square** (avatars/app icons), **4:3 Classic**, and **16:9 Cinema** aspect ratios. Press `Enter` to apply.
+
+#### Vector Annotations
+- **Rectangles & Circles**: Highlight interface elements with custom border widths and palette colors.
+- **Directional Arrows**: Draw sharp vector callout arrows.
+- **Freehand Pen**: Sketch freehand corrections or signatures directly onto the canvas.
+- **Text Stamps**: Add typography with customizable fonts, sizes, colors, and subtle drop shadows.
+
+#### Privacy Redaction (Mosaic / Blur)
+Need to share a screenshot containing confidential tokens, customer names, or phone numbers?
+- Select the **Mosaic / Blur** tool.
+- Drag a selection box over the sensitive information.
+- ATBCmder applies variable-radius pixelation or Gaussian blur, securely redacting sensitive data before export.
+
+#### Watermark Module
+Apply professional ownership branding using 4 preset placements:
+- **Tiled (`tiled`)**: Angled, repeating watermark pattern covering the entire canvas (ideal for confidential drafts).
+- **Stamp (`stamp`)**: Distinct authentication stamp placed in the lower-right corner.
+- **Banner (`banner`)**: Horizontal semi-transparent branding banner running across the canvas.
+- **Single Logo (`single`)**: Freely positionable single logo or text watermark with opacity slider.
+
+---
+
+### 4.3 Seamless Round-Trip VFS Editing (Remote & Archives)
+
+The most powerful aspect of ATBCmder's editor subsystem is its **Universal VFS Integration**:
+- Whether you press `F4` on a shell script stored on a remote SFTP server, a configuration file inside an AWS Nextcloud WebDAV mount, or a screenshot inside a nested `.zip` archive (`vfs://`):
+  1. ATBCmder downloads the file asynchronously to a secure temporary sandbox.
+  2. The file opens in either `EditorWindow` or `ImageEditorDialog`.
+  3. When you press `Cmd+S`, ATBCmder intercepts the save event, synchronizes the modified file, and automatically streams the updated data back over SFTP/SMB or engages `RepackWorker` to repack the archive!
+  4. Upon closing the editor, temporary cache files are scrubbed cleanly. You never have to manually unpack, edit, and re-upload files.
 
 ---
 
@@ -486,18 +535,18 @@ Step 8: Check the "Execute" permission for Owner (chmod +x) and press Enter.
 | **Quick View** | Toggle Opposing Panel Preview | `Cmd+Q` / `⌘Q` | `Ctrl+Q` | `cm_QuickView` |
 | **Quick View** | Switch Panel & Flip Preview | `Tab` / `⇥` | `Tab` | `cm_SwitchPanel` |
 | **Lister** | Open File in Universal Lister | `F3` / `Fn+F3` | `F3` | `cm_View` |
-| **Lister** | Plain Text View Mode | `1` | `1` | — |
-| **Lister** | Raw Hexadecimal View Mode | `2` | `2` | `cm_ViewHex` |
-| **Lister** | Toggle Word Wrap | `Alt+W` / `⌥W` | `Alt+W` | `cm_ViewWrap` |
-| **Lister** | Toggle Line Numbers | `Alt+L` / `⌥L` | `Alt+L` | — |
-| **Lister** | Toggle Live Log Tail Mode | `F5` / `Fn+F5` | `F5` | — |
-| **Lister** | Previous File in Directory | `P` | `P` | — |
-| **Lister** | Next File in Directory | `N` | `N` | — |
-| **Lister** | Find Text | `Cmd+F` / `⌘F` | `Ctrl+F` | — |
-| **Lister** | Go to Line Number | `Cmd+G` / `⌘G` | `Ctrl+G` | — |
-| **Lister** | Open in System Default App | `Cmd+O` / `⌘O` | `Ctrl+O` | — |
-| **Lister** | Fullscreen Toggle | `F11` / `Fn+F11` | `Alt+Enter` | — |
-| **Editor** | Edit Selected File | `F4` / `Fn+F4` | `F4` | `cm_Edit` |
+| **Lister** | Plain Text View Mode | `1` | `1` | — *(Lister)* |
+| **Lister** | Raw Hexadecimal View Mode | `2` | `2` | — *(Lister)* |
+| **Lister** | Toggle Word Wrap | `Alt+W` / `⌥W` | `Alt+W` | — *(Lister/Editor)* |
+| **Lister** | Toggle Line Numbers | `Alt+L` / `⌥L` | `Alt+L` | — *(Lister/Editor)* |
+| **Lister** | Toggle Live Log Tail Mode | `F5` / `Fn+F5` | `F5` | — *(Lister)* |
+| **Lister** | Previous File in Directory | `P` | `P` | — *(Lister)* |
+| **Lister** | Next File in Directory | `N` | `N` | — *(Lister)* |
+| **Lister** | Find Text | `Cmd+F` / `⌘F` | `Ctrl+F` | — *(Lister/Editor)* |
+| **Lister** | Go to Line Number | `Cmd+G` / `⌘G` | `Ctrl+G` | — *(Lister/Editor)* |
+| **Lister** | Open in System Default App | `Cmd+O` / `⌘O` | `Ctrl+O` | — *(Lister)* |
+| **Lister** | Fullscreen Toggle | `F11` / `Fn+F11` | `Alt+Enter` | `cm_FullScreen` |
+| **Editor** | Edit Selected File (Code / Image) | `F4` / `Fn+F4` | `F4` | `cm_Edit` |
 | **Editor** | Create and Edit New File | `Shift+F4` / `⇧F4` | `Shift+F4` | `cm_EditNew` |
 | **Editor** | Save File (Atomic) | `Cmd+S` / `⌘S` | `Ctrl+S` | — |
 | **Editor** | Save File As | `Shift+Cmd+S` / `⇧⌘S` | `F12` | — |

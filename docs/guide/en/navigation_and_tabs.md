@@ -93,7 +93,7 @@ Keep your hands on the home row with these dedicated navigation commands:
 
 Working on complex software projects, photo libraries, or server backups often requires juggling multiple folders simultaneously. Rather than opening dozens of windows, ATBCmder incorporates independent multi-tab strips for both panels.
 
-![Folder Tabs and Splitters](images/快捷访问路径.png)  
+![Folder Tabs and Splitters](images/quick_access_paths.png)  
 *Multi-tab management and quick navigation in ATBCmder*
 
 ### Native macOS Tab Bar Design
@@ -170,8 +170,8 @@ A Favorite Tab set encapsulates:
   - Updates the currently active workspace set with any newly opened, closed, or navigated tabs without prompting for a new name.
 - **Reload Favorite Tabs (`cm_ReloadFavoriteTabs`)**:
   - Reverts both panels back to the clean saved state of the active workspace, discarding any exploratory tabs opened during the session.
-- **Cycle Workspaces (`cm_NextFavoriteTabs` / `cm_PreviousFavoriteTabs`)**:
-  - Rapidly switch between different project workspaces with a single keystroke.
+- **Cycle Workspaces (Next / Previous Favorite Tabs)**:
+  - Rapidly switch between different saved project workspaces sequentially from the Favorites menu.
 - **Configuration (`cm_ConfigFavoriteTabs`)**:
   - Open **Preferences** → **Favorite Tabs** to reorder sets, rename workspaces, edit individual tab paths manually, or delete obsolete sets.
 
@@ -181,7 +181,7 @@ A Favorite Tab set encapsulates:
 
 The **Directory Hotlist** provides global, instantaneous access to your most frequently used folders across local drives, external disks, and remote network mounts.
 
-![Directory Hotlist](images/快捷访问路径.png)  
+![Directory Hotlist](images/quick_access_paths.png)  
 *Directory Hotlist popup with real-time fuzzy search*
 
 ### Instant Hotlist Popup (`Ctrl+D` / `⌃D` / `cm_DirHotList`)
@@ -264,7 +264,7 @@ Brief View strips away metadata columns, organizing files into multiple compact 
 
 Thumbnails View converts the file list into an image and media icon grid.
 
-![Thumbnails View](images/缩略图显示.png)  
+![Thumbnails View](images/thumbnails_grid_view.png)  
 *Thumbnails View displaying media previews in the active panel*
 
 - **Supported Media**: Instant previews for photos (JPEG, PNG, HEIC, TIFF, WebP, GIF), vector formats (SVG), PDF documents, and video thumbnails (MP4, MOV, MKV).
@@ -349,11 +349,20 @@ Tired of manual column resizing or truncated filenames? ATBCmder features an int
 
 By default, ATBCmder places the two file panels side-by-side (vertical split). On ultra-wide monitors or vertical portrait displays, you can switch to stacked horizontal panels:
 
-![Horizontal Dual Panels Mode](images/水平面板显示.png)  
+![Horizontal Dual Panels Mode](images/horizontal_panels_view.png)  
 *Horizontal stacked panel orientation with top and bottom panels*
 
 - Toggle via Menu **Show** → **Horizontal Panels Mode** or press `Ctrl+Shift+H` (`cm_HorizontalFilePanels`).
 - The Active/Inactive paradigm remains identical: operations flow smoothly between Top (Source) and Bottom (Target) panels.
+
+### Per-Tab View Settings Persistence
+
+In most file managers, changing the sort column or switching from detailed columns to thumbnails forces the entire window to change globally.
+
+ATBCmder isolates and remembers view preferences at the individual **Tab level** (`TabState`), automatically persisted across restarts via `SessionManager` (`atbcmder_session.xml`):
+- **Independent View Modes**: You can keep Tab 1 in **Full Columns View** for code reviews, Tab 2 in **Thumbnails Grid View** for graphics assets, and Tab 3 in **Brief View** for rapid skimming.
+- **Independent Sorting**: Each tab remembers its own sort column (Name, Extension, Size, Date, or Permissions) and sort direction (ascending vs. descending). Switching between tabs never resets your sort priorities.
+- **Independent Flat & Tree States**: A tab set to **Flat Branch View** (`Cmd+B` / `cm_FlatView`) or **Tree View Mode** maintains its recursive directory flattening without altering the view state of any other tab in either panel.
 
 ---
 

@@ -38,7 +38,7 @@ ATBCmder divides power tools and automation into six specialized functional doma
 | **Side-by-Side File Diff** | `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_CompareContents` / `cm_FileDiff` | Compares two selected files side by side. |
 | **Directory Synchronize** | `Shift+F12` / `⇧F12` | `Shift+F12` | `cm_SyncDirs` | Compares and synchronizes dual panel directories. |
 | **Advanced File Search** | `Alt+F7` / `⌥F7` | `Alt+F7` | `cm_Search` / `cm_FileSearch` | Opens the multi-filter search dialog. |
-| **Spotlight Fast Search** | `Ctrl+Shift+F` / `⌃⇧F` | `Ctrl+Shift+F` | `cm_SpotlightSearch` | Initiates instant Spotlight metadata search. |
+| **Spotlight Fast Search** | `Ctrl+Shift+F` / `⌃⇧F` | `Ctrl+Shift+F` | *(Commands Menu)* | Initiates instant Spotlight metadata search. |
 | **Semantic Command Input**| `/` | `/` | `cm_VisSemanticCommand` | Activates embedded natural language command bar. |
 | **Split Large File** | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` | Splits large file into numbered chunks. |
 | **Combine Split Files** | `Alt+F7` / `⌥F7` (in menu) | `Alt+F7` | `cm_FileLinker` / `cm_Combine` | Reassembles `.001`, `.002` chunks into single file. |
@@ -53,7 +53,7 @@ ATBCmder divides power tools and automation into six specialized functional doma
 
 Renaming dozens or hundreds of files manually is tedious and error-prone. The **Batch Multi-Rename Tool** (`cm_MultiRename`, mapped to `fmultirename.pas` in the classic architecture) allows you to define flexible naming patterns, apply dynamic sequence counters, perform case conversions, and execute powerful Regular Expression (RegEx) find-and-replace rules with real-time visual safety guarantees.
 
-![Batch Multi-Rename Tool](images/批量重命名.png)  
+![Batch Multi-Rename Tool](images/multi_rename_dialog.png)  
 *Figure 5.1: The Batch Multi-Rename Tool featuring live preview rows, token masks, numeric counter parameters, and duplicate detection.*
 
 ### 2.1 The Multi-Rename Workflow
@@ -276,7 +276,7 @@ If either file selected for comparison contains null bytes or binary MIME signat
 
 Keeping directory trees synchronized across local disks, backup drives, and network storage is a cornerstone of reliable systems. ATBCmder’s **Directory Synchronizer** (`SyncDirsDialog`, mapped to `fsyncdirsdlg.pas`) compares entire folder hierarchies, determines exact directional operations, and previews every file copy and deletion before touching your storage.
 
-![Directory Synchronization](images/文件夹同步.png)  
+![Directory Synchronization](images/folder_synchronization.png)  
 *Figure 5.2: Directory Synchronization dialog displaying recursive comparison status, directional sync arrows, and asymmetric mirror controls.*
 
 ### 4.1 Launching Directory Sync
@@ -351,7 +351,7 @@ ATBCmder supports two fundamentally different synchronization philosophies:
 
 Locating specific files across nested folder structures is a common administrative bottleneck. ATBCmder provides a high-performance **Advanced File Search Dialog** (`SearchDialog`, mapped to `fFindDlg.pas`), combining native macOS Spotlight indexing with a deep filesystem scanning engine and the indispensable **Feed to Listbox** capability.
 
-![Advanced File Search](images/多功能搜索.png)  
+![Advanced File Search](images/advanced_search_dialog.png)  
 *Figure 5.3: Advanced File Search dialog with multi-filter parameters, deep scan controls, and the Feed to Listbox button.*
 
 ### 5.1 Launching Search
@@ -438,7 +438,7 @@ The most transformative feature of orthodox file managers is **Feed to Listbox**
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-1. In the Search Dialog, once matching files are found, click **Feed to listbox** (`cm_FeedToListbox`).
+1. In the Search Dialog, once matching files are found, click the **Feed to listbox** button.
 2. ATBCmder closes the dialog and opens a new **virtual search results tab** in the active panel.
 3. Rather than navigating to each folder individually, all matching files from different directory depths appear in a single, flat table.
 4. **Execute Any Commander Action**:
@@ -456,7 +456,7 @@ Modern workflows require agile querying beyond rigid filter dialogs. ATBCmder in
 ![Semantic Command Bar](images/semantic_command.png)  
 *Figure 5.4: The Semantic Command Bar parsing a natural language query with live auto-completion templates.*
 
-![Semantic Search](images/语意化搜索.png)  
+![Semantic Search](images/semantic_search_bar.png)  
 *Figure 5.5: Semantic Search results displayed directly inside the active panel.*
 
 ### 6.1 Activating Semantic Commands
@@ -718,8 +718,8 @@ While ATBCmder excels at graphical dual-panel workflows, shell access is often r
 | **File Search** | View Result in Universal Lister | `F3` / `Fn+F3` | `F3` | `cm_View` |
 | **File Search** | Edit Result in Text Editor | `F4` / `Fn+F4` | `F4` | `cm_Edit` |
 | **File Search** | Go to File in Active Panel | `Enter` / `⏎` | `Enter` | — |
-| **File Search** | Feed Results to Virtual Panel | Click `Feed to listbox` | Click `Feed to listbox` | `cm_FeedToListbox` |
-| **Spotlight & NLP**| Spotlight Fast Search | `Ctrl+Shift+F` / `⌃⇧F` | `Ctrl+Shift+F` | `cm_SpotlightSearch` |
+| **File Search** | Feed Results to Virtual Panel | Click `Feed to listbox` | Click `Feed to listbox` | — *(Dialog Action)* |
+| **Spotlight & NLP**| Spotlight Fast Search | `Ctrl+Shift+F` / `⌃⇧F` | `Ctrl+Shift+F` | *(Commands Menu)* |
 | **Spotlight & NLP**| Activate Semantic Command Bar | `/` | `/` | `cm_VisSemanticCommand` |
 | **Spotlight & NLP**| Dismiss Semantic Filter | `Esc` | `Esc` | — |
 | **File Utilities**| Split File into Chunks | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` |

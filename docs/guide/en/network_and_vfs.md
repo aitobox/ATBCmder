@@ -196,7 +196,7 @@ ATBCmder makes editing files inside archives as effortless as editing standard l
 
 ATBCmder provides dedicated background workers for creating and extracting archives, ensuring your file panels remain responsive even during long-running compression jobs.
 
-![Pack and Extract Archives](images/压缩_解压文件.png)  
+![Pack and Extract Archives](images/archive_pack_extract.png)  
 *Figure 6.2: The Archive Parameters dialog (Alt+F5 / cm_PackFiles) showing destination path, format selection, compression levels, and password encryption.*
 
 ### 5.1 Compressing Files (`Alt+F5` / `⌥F5` / `cm_PackFiles`)
@@ -253,7 +253,7 @@ ATBCmder includes a multi-protocol network client engine capable of mounting, br
 ![Network VFS Client](images/network_vfs.png)  
 *Figure 6.3: Browsing remote Linux server directories over secure SFTP with live file attributes, ownership permissions, and dual-panel transfer.*
 
-![Remote Connection Overview](images/smb_sftp_ftp远程访问.png)  
+![Remote Connection Overview](images/smb_sftp_ftp_remote_access.png)  
 *Figure 6.4: Supported network connection types: FTP/FTPS, secure SFTP, WebDAV cloud storage, and SMB network shares.*
 
 ### 6.1 Supported Network Protocols

@@ -56,8 +56,8 @@ When you initiate an operation in ATBCmder, the application automatically unders
 
 | Action | macOS Shortcut | Classic Commander Key | Command ID | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| **Switch Focus** | `Tab` | `Tab` | `cm_FocusNextPanel` | Alternates keyboard focus between left and right panels. |
-| **Reverse Focus** | `Shift+Tab` | `Shift+Tab` | `cm_FocusPrevPanel` | Reverses focus order across panels and controls. |
+| **Switch Focus** | `Tab` | `Tab` | `cm_FocusSwap` | Alternates keyboard focus between left and right panels (`cm_SwitchPanel`). |
+| **Reverse Focus** | `Shift+Tab` | `Shift+Tab` | `cm_FocusSwap` | Reverses focus order across panels and controls. |
 | **Swap Left & Right** | `Ctrl+U` | `Ctrl+U` | `cm_Exchange` | Swaps directory paths between left and right panels without losing tabs or selection. |
 | **Equalize Ratio** | `Double-click splitter` | `Double-click splitter` | — | Automatically resets middle splitter to a clean 50/50 balance. |
 
@@ -314,6 +314,18 @@ To switch layouts:
 - **Instant 50/50 Balance**: Double-click anywhere on the middle splitter bar or separator line. The panels immediately snap back to an exact 50% / 50% split.
 - **Ratio Presets**: In the "Stylish" theme, clicking the middle segmented buttons snaps the layout to `50:50`, `70:30` (emphasizing the source panel), or `30:70` (emphasizing the destination panel).
 
+### Tip 4: Automatic Session Restore & Workspace Persistence
+
+ATBCmder features an intelligent session management subsystem (`SessionManager`) that ensures your working environment is always preserved:
+
+- **Session XML Storage**: Session state is persisted automatically to `atbcmder_session.xml` inside your configuration directory (`~/Library/Application Support/ATBCmder/`).
+- **Window Geometry Memory**: Restores exact window coordinates (`x`, `y`), dimensions (`width`, `height`), maximized state, and the middle divider proportion (`splitter_ratio`).
+- **Dual-Panel Tab Restoration**:
+  - Restores all open tabs in both the Left and Right panels upon launch.
+  - Remembers the active tab index in each panel.
+  - Automatically loads the exact working directory for every tab, eliminating the friction of manually re-navigating to deep project folders.
+- **Default Position Locking**: You can also permanently lock your current window geometry and splitter ratio as the default startup configuration using **Configuration ➔ Save Position** (`cm_ConfigSavePos`).
+
 ---
 
 ## 6. Safety & System Alerts: macOS Function (Fn) Key Setup
@@ -382,7 +394,7 @@ ATBCmder provides full dual-matrix keyboard support: use native macOS shortcuts 
 | **New Directory** | `cm_MkDir` | `Shift+Cmd+N` | `F7` (or `Fn+F7`) | Creates a new folder in the active panel. |
 | **Delete to Trash** | `cm_Delete` | `Cmd+Backspace` | `F8` (or `Fn+F8`) | Safely moves selected files to macOS Trash. |
 | **Inline Rename** | `cm_Rename` | `Return` | `F2` / `Shift+F6` | Renames highlighted file in-place. |
-| **Switch Panel** | `cm_FocusNextPanel` | `Tab` | `Tab` | Shifts keyboard focus to opposite panel. |
+| **Switch Panel** | `cm_FocusSwap` | `Tab` | `Tab` | Shifts keyboard focus to opposite panel (`cm_SwitchPanel`). |
 | **Swap Left/Right** | `cm_Exchange` | `Ctrl+U` | `Ctrl+U` | Exchanges directory paths between left and right panels. |
 | **New Tab** | `cm_NewTab` | `Cmd+T` | `Ctrl+T` | Opens a new folder tab in the current panel. |
 | **Close Tab** | `cm_CloseTab` | `Cmd+W` | `Ctrl+W` | Closes the active tab. |

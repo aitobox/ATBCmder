@@ -21,13 +21,13 @@ The following decision matrix maps common file management objectives and technic
 │  ──────────────────────────────────────    ───────────────────────  ─────────────────  │
 │  [1] Mirror local projects to backup       Directory Synchronizer   Shift+F12 (⇧F12)   │
 │  [2] Reorganize photo libraries by date    Batch Multi-Rename Tool  Ctrl+M (⌃M)        │
-│  [3] Mount home/office NAS or server       Network VFS Manager      cm_ManageConn      │
+│  [3] Mount home/office NAS or server       Network VFS Manager      cm_ManageConnections│
 │  [4] Update config file in .zip archive    Archive VFS + Lister     Enter ➔ F4 ➔ Save  │
 │  [5] Reclaim disk space from nested clutter Flat Branch View         Cmd+B (⌘B) / Alt+F7│
 │                                                                                        │
 │  ISSUE / SYMPTOM                           ROOT CAUSE               RESOLUTION         │
 │  ──────────────────────────────────────    ───────────────────────  ─────────────────  │
-│  "Operation not permitted" error           macOS Sandbox / TCC      cm_GrantAccess     │
+│  "Operation not permitted" error           macOS Sandbox / TCC      cm_GrantFilesystemAccess│
 │  Panels don't update external drives       FSEvents missing on FAT  attr_poll_interval │
 │  Want to experiment without risk           Production XML safety    ATBCmder_test.sh   │
 │  F-keys change brightness or volume        macOS hardware F-keys    Fn key or Settings │
@@ -48,9 +48,9 @@ The following decision matrix maps common file management objectives and technic
 | **Flat Branch View** | `Cmd+B` / `⌘B` | `Ctrl+B` | `cm_FlatView` | Recursively displays all nested files in a single flat list. |
 | **Advanced Search** | `Alt+F7` / `⌥F7` | `Alt+F7` | `cm_Search` | Multi-filter file search with "Feed to Listbox" output. |
 | **Grant Filesystem Access**| Menu: File / Help | — | `cm_GrantFilesystemAccess`| Launches macOS App Sandbox permission assistant. |
-| **Manual Panel Refresh** | `Ctrl+R` / `⌃R` or `Cmd+R` / `⌘R` | `Ctrl+R` | `cm_RereadSource` | Forces an immediate directory re-read from disk. |
+| **Manual Panel Refresh** | `Ctrl+R` / `⌃R` or `Cmd+R` / `⌘R` | `Ctrl+R` | `cm_Refresh` | Forces an immediate directory re-read from disk. |
 | **Launch System Terminal** | `Ctrl+J` / `⌃J` | `Ctrl+J` | `cm_RunTerm` | Spawns macOS Terminal at current panel path. |
-| **Calculate File Size** | `Space` / `␣` | `Space` | `cm_ShowSpace` | Computes aggregate byte size of selected directory. |
+| **Calculate File Size** | `Space` / `␣` | `Space` | `cm_CalculateSpace` | Computes aggregate byte size of selected directory. |
 | **Secure Wipe (Shred)** | `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` | Multi-pass overwrite and permanent file deletion. |
 
 ---
@@ -61,7 +61,7 @@ The following decision matrix maps common file management objectives and technic
 
 **Objective**: Ensure that an external backup drive or network folder contains an exact, up-to-date replica of your active project directory, with complete visibility into added, modified, or deleted files before making changes.
 
-![Directory Synchronization](images/文件夹同步.png)  
+![Directory Synchronization](images/folder_synchronization.png)  
 *Figure 9.1: The Directory Synchronization dialog displaying side-by-side directory comparisons, directional copy arrows, and asymmetric mirror options.*
 
 #### Step-by-Step Procedure
@@ -104,7 +104,7 @@ The following decision matrix maps common file management objectives and technic
 
 **Objective**: Transform hundreds of unorganized camera files (e.g., `DSC_0012.JPG`, `DSC_0013.JPG`, `IMG_4901.CR3`) into clean, sortable filenames such as `2026-09-06_Vacation_001.jpg` with zero-padded sequence counters and live safety previews.
 
-![Batch Multi-Rename Tool](images/批量重命名.png)  
+![Batch Multi-Rename Tool](images/multi_rename_dialog.png)  
 *Figure 9.2: The Batch Multi-Rename Tool featuring real-time preview rows, metadata tokens, numeric counter controls, and collision detection.*
 
 #### Step-by-Step Procedure
@@ -150,7 +150,7 @@ The following decision matrix maps common file management objectives and technic
 
 > [!TIP]
 > **⚡ Pro Tip: External Editor Workflow (`⌘I`)**:
-> If you have an irregular list of client names or track titles, press **`Cmd+I`** (`⌘I` / `cm_InvokeEditor`) inside the Multi-Rename tool. ATBCmder exports the target names to your default text editor. Edit the list in Vim, VS Code, or TextEdit, save the document, and ATBCmder immediately imports the revised names into the preview grid.
+> If you have an irregular list of client names or track titles, press **`Cmd+I`** (`⌘I` / Edit in External Editor) inside the Multi-Rename tool. ATBCmder exports the target names to your default text editor. Edit the list in Vim, VS Code, or TextEdit, save the document, and ATBCmder immediately imports the revised names into the preview grid.
 
 ---
 
@@ -158,7 +158,7 @@ The following decision matrix maps common file management objectives and technic
 
 **Objective**: Mount an on-premise TrueNAS or Synology storage pool, an AWS EC2 Linux server, or a Nextcloud WebDAV cloud repository into a dual-panel tab without juggling separate terminal commands or Finder connection sheets.
 
-![Remote VFS Connection](images/smb_sftp_ftp远程访问.png)  
+![Remote VFS Connection](images/smb_sftp_ftp_remote_access.png)  
 *Figure 9.3: Configuring secure remote network shares across SMB, SFTP, and WebDAV protocols.*
 
 #### Step-by-Step Procedure
@@ -259,7 +259,7 @@ The following decision matrix maps common file management objectives and technic
    - Click the **Size** column header, or press **`Ctrl+F6`** (`cm_SortBySize`) to sort largest files to the top.
    - Giant ISO files, database dumps, and virtual machine images immediately float to the top of your panel.
 4. **Calculate Directory Space**:
-   - For subfolders visible in standard views, place your cursor on any folder and press **`Space`** (`␣` / `cm_ShowSpace`). ATBCmder calculates the total recursive byte footprint and displays it in place of the default `<DIR>` label.
+   - For subfolders visible in standard views, place your cursor on any folder and press **`Space`** (`␣` / `cm_CalculateSpace`). ATBCmder calculates the total recursive byte footprint and displays it in place of the default `<DIR>` label.
 5. **Exit Branch View**:
    - Press **`Cmd+B`** again, or press `Esc` / `Backspace` on `..` to return to normal hierarchical directory navigation.
 
@@ -267,7 +267,7 @@ The following decision matrix maps common file management objectives and technic
 
 #### Method B: Targeted Filtering via Advanced Search (`Alt+F7`) & "Feed to Listbox"
 
-![Advanced Search](images/多功能搜索.png)  
+![Advanced Search](images/advanced_search_dialog.png)  
 *Figure 9.6: Advanced Search dialog with size filter criteria and the "Feed to Listbox" button.*
 
 1. **Launch Advanced Search**:
@@ -280,7 +280,7 @@ The following decision matrix maps common file management objectives and technic
 3. **Execute the Search**:
    - Click **Start Search**.
 4. **Feed Results into a Virtual Panel Tab ("Feed to Listbox")**:
-   - Once results populate, click the **Feed to listbox** button (`cm_FeedToListbox`).
+   - Once results populate, click the **Feed to listbox** button.
    - The entire search result set is transferred into a **dedicated virtual tab** in your active panel.
    - Unlike a static modal dialog, files in this tab behave like normal file panel items: you can preview them with Quick View (`Ctrl+Q` / `⌘Q`), inspect them in Universal Lister (`F3`), or mark multiple files with `Insert` / `Space`.
 5. **Review and Delete**:
@@ -395,7 +395,7 @@ ATBCmder uses a multi-tiered file monitoring engine:
      `[ ] Disable auto-refresh when ATBCmder is in the background`
    - Uncheck this option if you want ATBCmder to continuously reflect background build outputs and external downloads.
 4. **Force an Immediate Manual Refresh**:
-   - At any time, press **`Ctrl+R`** (`⌃R`) or **`Cmd+R`** (`⌘R`) (`cm_RereadSource`).
+   - At any time, press **`Ctrl+R`** (`⌃R`) or **`Cmd+R`** (`⌘R`) (`cm_Refresh`).
    - This bypasses all caching layers, flushes internal directory models, and immediately re-reads the directory contents from the storage controller.
 
 ---
@@ -573,7 +573,7 @@ Press the **`Tab`** (`⇥`) key. Focus toggles instantly between the active and 
 Press **`Ctrl+U`** (`⌃U`) or execute command **`cm_Exchange`**. The directories, folder tabs, and cursor positions of the left and right panels swap instantly. To equalize panel widths to an exact 50/50 split, double-click anywhere on the vertical middle splitter bar.
 
 #### Q3: How do I select files using wildcard patterns?
-Press the **`+`** key on your keyboard (or choose **Mark ➔ Select Group...** / `cm_SpreadSelection`). Enter a wildcard pattern such as `*.pdf` or `photo_2026_*.jpg`. To deselect files matching a pattern, press the **`-`** key (`cm_ShrinkSelection`). To invert your current selection, press **`*`** (`cm_InvertSelection`).
+Press the **`+`** key on your keyboard (or choose **Mark ➔ Select Group...** / `cm_MarkPlus`). Enter a wildcard pattern such as `*.pdf` or `photo_2026_*.jpg`. To deselect files matching a pattern, press the **`-`** key (`cm_MarkMinus`). To invert your current selection, press **`*`** (`cm_MarkInvert`).
 
 #### Q4: How do I toggle the visibility of hidden dotfiles?
 Press **`Cmd+H`** (`⌘H`) or **`Cmd+Shift+Period`** (`⇧⌘.`), or execute command **`cm_ShowSysFiles`**. Hidden Unix files (files starting with a dot, such as `.zshrc`, `.gitignore`, `.env`) toggle between visible and hidden states immediately.

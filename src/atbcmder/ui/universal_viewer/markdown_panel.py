@@ -278,7 +278,6 @@ class MarkdownPanel(BaseViewerPanel):
         QShortcut(QKeySequence("Alt+O"), self, self._toggle_outline_shortcut)
         QShortcut(QKeySequence("Ctrl+Shift+V"), self, self._toggle_mode)
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
-        QShortcut(QKeySequence(Qt.Key.Key_Escape), self, self._on_search_closed)
 
     def _on_browser_anchor_clicked(self, url: QUrl) -> None:
         scheme = url.scheme().lower()
@@ -515,6 +514,9 @@ class MarkdownPanel(BaseViewerPanel):
             self.empty_outline_lbl.show()
 
     def cleanup(self) -> None:
+        self.search_bar.clear_search()
+        self.search_bar.hide()
+        self.outline_filter_edit.clear()
         self.browser.clear()
         self.source_edit.clear()
         self.outline_tree.clear()

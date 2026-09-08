@@ -318,6 +318,8 @@ class MediaPanel(BaseViewerPanel):
         self._inactivity_timer.setInterval(2500)
         self._inactivity_timer.timeout.connect(self._on_inactivity_timeout)
 
+        self._is_active: bool = True
+
         # Signals
         self._connect_signals()
 
@@ -379,6 +381,8 @@ class MediaPanel(BaseViewerPanel):
             QTimer.singleShot(150, lambda: self._apply_resume_position(saved_pos))
 
     def _apply_resume_position(self, pos_ms: int) -> None:
+        if not getattr(self, "_is_active", True):
+            return
         self.player.setPosition(pos_ms)
         self.show_hud("⏱", tr("Resumed from %s") % format_time_ms(pos_ms))
 
@@ -819,6 +823,7 @@ class MediaPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Save history and release media resources cleanly."""
+        self._is_active = False
         self._inactivity_timer.stop()
         self._save_current_position()
         self.player.stop()

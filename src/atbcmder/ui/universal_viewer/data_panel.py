@@ -132,7 +132,6 @@ class DataPanel(BaseViewerPanel):
         self.tree.customContextMenuRequested.connect(self._show_context_menu)
 
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
-        QShortcut(QKeySequence(Qt.Key.Key_Escape), self, lambda: self.filter_edit.clear())
 
     def show_search_bar(self) -> None:
         self.filter_edit.setFocus()
@@ -349,6 +348,7 @@ class DataPanel(BaseViewerPanel):
         self.tree.setUpdatesEnabled(True)
 
     def cleanup(self) -> None:
+        self.filter_edit.clear()
         self.tree.clear()
         self._all_items.clear()
         self._raw_data = None

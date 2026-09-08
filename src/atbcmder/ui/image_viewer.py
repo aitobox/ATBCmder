@@ -12,7 +12,10 @@ import os
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QSize, QEvent, QTimer
-from PySide6.QtGui import QPixmap, QKeyEvent, QWheelEvent, QMovie, QImageReader
+from PySide6.QtGui import (
+    QPixmap, QKeyEvent, QWheelEvent, QMovie, QImageReader,
+    QKeySequence, QShortcut
+)
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea,
     QPushButton, QMessageBox, QSizePolicy,
@@ -86,6 +89,11 @@ class ImageViewerDialog(QMainWindow):
         self._zoom = 1.0
         self._pixmap = QPixmap()
         self._auto_fit = True  # default: auto-fit on load and resize
+
+        # Window-level ESC shortcut for uniform exit behavior
+        self._esc_shortcut = QShortcut(QKeySequence(Qt.Key.Key_Escape), self)
+        self._esc_shortcut.setContext(Qt.ShortcutContext.WindowShortcut)
+        self._esc_shortcut.activated.connect(self._handle_escape)
 
         # Central widget
         central = QWidget(self)
@@ -306,6 +314,10 @@ class ImageViewerDialog(QMainWindow):
 
     # -- keyboard -------------------------------------------------------------
 
+    def _handle_escape(self) -> None:
+        """Handle ESC key globally to close image viewer."""
+        self.close()
+
     def keyPressEvent(self, event: QKeyEvent) -> None:
         key = event.key()
         mod = event.modifiers()
@@ -321,7 +333,7 @@ class ImageViewerDialog(QMainWindow):
             return
 
         if key == Qt.Key.Key_Escape:
-            self.close()
+            self._handle_escape()
             event.accept()
             return
 

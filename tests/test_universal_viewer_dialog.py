@@ -388,3 +388,262 @@ def test_universal_viewer_dialog_pdf_toolbar_hidden(tmp_path, qtbot):
     dlg.close()
 
 
+def test_universal_viewer_escape_markdown_panel(tmp_path, qtbot, monkeypatch):
+    """Test that pressing ESC in Markdown viewer closes the dialog (or hides search bar first)."""
+    from atbcmder.ui.universal_viewer.markdown_panel import MarkdownPanel
+    md_file = tmp_path / "test.md"
+    md_file.write_text("# Hello Markdown\n\nThis is a test.")
+
+    dlg = UniversalViewerDialog(str(md_file))
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, MarkdownPanel)
+
+    closed = []
+    monkeypatch.setattr(dlg, "close", lambda: closed.append(True))
+
+    # 1. Normal state: ESC must close the dialog
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+    # 2. Search bar open: first ESC hides search bar, second ESC closes dialog
+    closed.clear()
+    panel.show_search_bar()
+    assert panel.search_bar.isVisible()
+
+    dlg._esc_shortcut.activated.emit()
+    assert not panel.search_bar.isVisible()
+    assert len(closed) == 0
+
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+
+def test_universal_viewer_escape_sqlite_panel(tmp_path, qtbot, monkeypatch):
+    """Test that pressing ESC in SQLite viewer closes the dialog (or hides search bar first)."""
+    import sqlite3
+    from atbcmder.ui.universal_viewer.sqlite_panel import SqlitePanel
+    db_file = tmp_path / "test.db"
+    conn = sqlite3.connect(str(db_file))
+    conn.execute("CREATE TABLE t (id INT, val TEXT)")
+    conn.execute("INSERT INTO t VALUES (1, 'demo')")
+    conn.commit()
+    conn.close()
+
+    dlg = UniversalViewerDialog(str(db_file))
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, SqlitePanel)
+
+    closed = []
+    monkeypatch.setattr(dlg, "close", lambda: closed.append(True))
+
+    # Normal state: ESC closes dialog
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+    # Search open: first ESC hides search, second closes dialog
+    closed.clear()
+    panel.show_search_bar()
+    assert panel.search_bar.isVisible()
+
+    dlg._esc_shortcut.activated.emit()
+    assert not panel.search_bar.isVisible()
+    assert len(closed) == 0
+
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+
+def test_universal_viewer_escape_data_panel(tmp_path, qtbot, monkeypatch):
+    """Test that pressing ESC in Data viewer closes dialog (or clears filter if focused and has text)."""
+    from atbcmder.ui.universal_viewer.data_panel import DataPanel
+    json_file = tmp_path / "data.json"
+    json_file.write_text('{"name": "test", "items": [1, 2, 3]}')
+
+    dlg = UniversalViewerDialog(str(json_file))
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, DataPanel)
+
+    closed = []
+    monkeypatch.setattr(dlg, "close", lambda: closed.append(True))
+
+    # 1. Normal state: ESC closes dialog
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+    # 2. Filter edit with text: first ESC clears text, second ESC closes dialog
+    closed.clear()
+    panel.filter_edit.setText("test filter")
+    assert panel.filter_edit.text() == "test filter"
+
+    dlg._esc_shortcut.activated.emit()
+    assert panel.filter_edit.text() == ""
+    assert len(closed) == 0
+
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+
+def test_universal_viewer_escape_pdf_panel(tmp_path, qtbot, monkeypatch):
+    """Test that pressing ESC in PDF viewer hides search_bar_widget first, then closes dialog."""
+    from atbcmder.ui.universal_viewer.pdf_panel import QTPDF_AVAILABLE, PdfPanel
+    if not QTPDF_AVAILABLE:
+        return
+
+    pdf_file = tmp_path / "sample.pdf"
+    pdf_file.write_text("dummy pdf")
+
+    dlg = UniversalViewerDialog(str(pdf_file))
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, PdfPanel)
+
+    closed = []
+    monkeypatch.setattr(dlg, "close", lambda: closed.append(True))
+
+    # Normal state: ESC closes dialog
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+    # Search open: first ESC hides search, second closes dialog
+    closed.clear()
+    panel.show_search_bar()
+    assert panel.search_bar_widget.isVisible()
+
+    dlg._esc_shortcut.activated.emit()
+    assert not panel.search_bar_widget.isVisible()
+    assert len(closed) == 0
+
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+
+def test_universal_viewer_escape_fullscreen(tmp_path, qtbot, monkeypatch):
+    """Test that ESC exits fullscreen first, then closes dialog on second press."""
+    txt_file = tmp_path / "hello.txt"
+    txt_file.write_text("hello")
+
+    dlg = UniversalViewerDialog(str(txt_file))
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    closed = []
+    monkeypatch.setattr(dlg, "close", lambda: closed.append(True))
+    monkeypatch.setattr(dlg, "isFullScreen", lambda: True)
+
+    normal_called = []
+    monkeypatch.setattr(dlg, "showNormal", lambda: normal_called.append(True))
+
+    # In fullscreen: first ESC calls showNormal
+    dlg._esc_shortcut.activated.emit()
+    assert len(normal_called) == 1
+    assert len(closed) == 0
+
+    # Next press when not fullscreen: closes dialog
+    monkeypatch.setattr(dlg, "isFullScreen", lambda: False)
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+
+def test_universal_viewer_switch_file_resets_search_bar(tmp_path, qtbot, monkeypatch):
+    """Test that navigating next file resets search bar, allowing ESC to close dialog immediately."""
+    from atbcmder.ui.universal_viewer.markdown_panel import MarkdownPanel
+    f1 = tmp_path / "doc1.md"
+    f2 = tmp_path / "doc2.md"
+    f1.write_text("# Doc 1")
+    f2.write_text("# Doc 2")
+
+    dlg = UniversalViewerDialog(str(f1), file_list=[str(f1), str(f2)])
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, MarkdownPanel)
+
+    # Open search bar in doc1
+    panel.show_search_bar()
+    panel.search_bar.search_input.setText("keyword")
+    assert panel.search_bar.isVisible()
+    assert panel.search_bar.search_input.text() == "keyword"
+
+    # Navigate next file
+    dlg.navigate_next_file()
+    assert "doc2.md" in dlg.windowTitle()
+
+    # Search bar should be closed and reset for doc2
+    assert not panel.search_bar.isVisible()
+    assert panel.search_bar.search_input.text() == ""
+
+    # ESC should immediately close the dialog on doc2
+    closed = []
+    monkeypatch.setattr(dlg, "close", lambda: closed.append(True))
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+
+def test_universal_viewer_switch_file_resets_data_filter(tmp_path, qtbot, monkeypatch):
+    """Test that navigating between data files resets the filter text."""
+    from atbcmder.ui.universal_viewer.data_panel import DataPanel
+    f1 = tmp_path / "d1.json"
+    f2 = tmp_path / "d2.json"
+    f1.write_text('{"a": 1}')
+    f2.write_text('{"b": 2}')
+
+    dlg = UniversalViewerDialog(str(f1), file_list=[str(f1), str(f2)])
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, DataPanel)
+
+    # Type filter in d1
+    panel.filter_edit.setText("test_filter")
+    assert panel.filter_edit.text() == "test_filter"
+
+    # Navigate next
+    dlg.navigate_next_file()
+    assert "d2.json" in dlg.windowTitle()
+
+    # Filter should be cleared
+    assert panel.filter_edit.text() == ""
+
+    # ESC closes dialog
+    closed = []
+    monkeypatch.setattr(dlg, "close", lambda: closed.append(True))
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+
+def test_image_viewer_dialog_esc_shortcut(tmp_path, qtbot, monkeypatch):
+    """Test that standalone ImageViewerDialog has window-level ESC shortcut that closes it."""
+    from atbcmder.ui.image_viewer import ImageViewerDialog
+    from PySide6.QtGui import QImage
+
+    img_path = tmp_path / "test.png"
+    img = QImage(100, 100, QImage.Format.Format_RGB32)
+    img.fill(0xFF0000)
+    img.save(str(img_path))
+
+    dlg = ImageViewerDialog(str(img_path))
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    closed = []
+    monkeypatch.setattr(dlg, "close", lambda: closed.append(True))
+
+    dlg._esc_shortcut.activated.emit()
+    assert len(closed) == 1
+
+
+
+

@@ -203,7 +203,6 @@ class EmailPanel(BaseViewerPanel):
         self.search_bar.closed.connect(self._on_search_closed)
 
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
-        QShortcut(QKeySequence(Qt.Key.Key_Escape), self, self._on_search_closed)
 
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
@@ -360,6 +359,8 @@ class EmailPanel(BaseViewerPanel):
         doc.setDefaultFont(font)
 
     def cleanup(self) -> None:
+        self.search_bar.clear_search()
+        self.search_bar.hide()
         self.browser.clear()
         self.subject_label.setText(tr("No Subject"))
         self.from_label.setText("")

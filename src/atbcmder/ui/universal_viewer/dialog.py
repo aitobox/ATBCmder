@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Optional
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction, QKeyEvent
+from PySide6.QtGui import QAction, QKeyEvent, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QLineEdit,
     QMainWindow,
@@ -73,6 +73,7 @@ class UniversalViewerDialog(QMainWindow):
         self._setup_toolbar()
         self._update_title()
         self._update_nav_actions()
+        self._setup_shortcuts()
         self._load_file()
 
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
@@ -296,6 +297,7 @@ class UniversalViewerDialog(QMainWindow):
             self.stack.setCurrentWidget(panel)
 
         self._update_toolbar_for_panel(panel)
+        self._reset_panel_search_state(panel)
 
         try:
             panel.load(self.filepath)
@@ -315,7 +317,28 @@ class UniversalViewerDialog(QMainWindow):
                 self.stack.addWidget(fallback)
                 self.stack.setCurrentWidget(fallback)
                 self._update_toolbar_for_panel(fallback)
+                self._reset_panel_search_state(fallback)
                 fallback.load(self.filepath)
+
+    def _reset_panel_search_state(self, panel: Optional[QWidget]) -> None:
+        """Reset and hide any search bar or filter field on the panel when switching files."""
+        if not panel:
+            return
+        if hasattr(panel, "search_bar") and hasattr(panel.search_bar, "hide"):
+            if hasattr(panel.search_bar, "clear_search"):
+                panel.search_bar.clear_search()
+            panel.search_bar.hide()
+        if hasattr(panel, "search_bar_widget") and hasattr(panel.search_bar_widget, "hide"):
+            if hasattr(panel, "hide_search_bar"):
+                panel.hide_search_bar()
+            else:
+                panel.search_bar_widget.hide()
+            if hasattr(panel, "search_input") and hasattr(panel.search_input, "clear"):
+                panel.search_input.clear()
+        if hasattr(panel, "filter_edit") and hasattr(panel.filter_edit, "clear"):
+            panel.filter_edit.clear()
+        if hasattr(panel, "outline_filter_edit") and hasattr(panel.outline_filter_edit, "clear"):
+            panel.outline_filter_edit.clear()
 
     def navigate_next_file(self) -> None:
         """Advance to next file in navigator and load it."""
@@ -350,12 +373,18 @@ class UniversalViewerDialog(QMainWindow):
     def closeEvent(self, event) -> None:
         """Clean up background workers and unsubscribe event listeners."""
         if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
-            self._unsubscribe_i18n()
+            try:
+                self._unsubscribe_i18n()
+            except Exception:
+                _log.exception("Error unsubscribing i18n in UniversalViewerDialog")
 
         for i in range(self.stack.count()):
             widget = self.stack.widget(i)
             if isinstance(widget, BaseViewerPanel):
-                widget.cleanup()
+                try:
+                    widget.cleanup()
+                except Exception:
+                    _log.exception("Error cleaning up panel %s", type(widget).__name__)
         super().closeEvent(event)
 
     def open_with_system(self) -> bool:
@@ -417,6 +446,60 @@ class UniversalViewerDialog(QMainWindow):
             else:
                 self.showFullScreen()
 
+    def _setup_shortcuts(self) -> None:
+        """Register window-level shortcuts to guarantee uniform behavior."""
+        self._esc_shortcut = QShortcut(QKeySequence(Qt.Key.Key_Escape), self)
+        self._esc_shortcut.setContext(Qt.ShortcutContext.WindowShortcut)
+        self._esc_shortcut.activated.connect(self._handle_escape)
+
+    def _handle_escape(self) -> None:
+        """Centralized Escape key handler for all viewer formats.
+
+        Tiered exit behavior:
+        1. If panel search bar is visible -> close search bar and restore focus to content.
+        2. If panel filter edit has focus and text -> clear filter edit.
+        3. If window is in fullscreen -> exit fullscreen.
+        4. Otherwise -> close the viewer dialog.
+        """
+        current = self.stack.currentWidget()
+        if current:
+            # 1. Standard search_bar (TextPanel, MarkdownPanel, SqlitePanel, NotebookPanel, EmailPanel, etc.)
+            if hasattr(current, "search_bar") and current.search_bar.isVisible():
+                current.search_bar.hide()
+                if hasattr(current, "code_viewer"):
+                    current.code_viewer.setFocus()
+                elif hasattr(current, "browser"):
+                    current.browser.setFocus()
+                elif hasattr(current, "table_view"):
+                    current.table_view.setFocus()
+                elif hasattr(current, "tree"):
+                    current.tree.setFocus()
+                return
+
+            # 2. PDF search_bar_widget
+            if hasattr(current, "search_bar_widget") and current.search_bar_widget.isVisible():
+                if hasattr(current, "hide_search_bar"):
+                    current.hide_search_bar()
+                else:
+                    current.search_bar_widget.hide()
+                return
+
+            # 3. Filter edit with active filter text (DataPanel, ArchiveInspectorPanel)
+            if hasattr(current, "filter_edit") and current.filter_edit.text():
+                current.filter_edit.clear()
+                return
+
+        # 4. Exit fullscreen if active
+        if self.isFullScreen():
+            if current and hasattr(current, "toggle_fullscreen"):
+                current.toggle_fullscreen()
+            else:
+                self.showNormal()
+            return
+
+        # 5. Regular browsing state: close the viewer window
+        self.close()
+
     # ------------------------------------------------------------------
     # Central keyboard shortcut dispatching
     # ------------------------------------------------------------------
@@ -430,22 +513,9 @@ class UniversalViewerDialog(QMainWindow):
 
         current = self.stack.currentWidget()
 
-        # 1. Esc: Hide search bar first, or exit fullscreen, or close window
+        # 1. Esc: delegate to central _handle_escape()
         if key == Qt.Key.Key_Escape:
-            if current and hasattr(current, "search_bar") and current.search_bar.isVisible():
-                current.search_bar.hide()
-                if hasattr(current, "code_viewer"):
-                    current.code_viewer.setFocus()
-                event.accept()
-                return
-            if self.isFullScreen():
-                if hasattr(current, "toggle_fullscreen"):
-                    current.toggle_fullscreen()
-                else:
-                    self.showNormal()
-                event.accept()
-                return
-            self.close()
+            self._handle_escape()
             event.accept()
             return
 

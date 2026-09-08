@@ -161,7 +161,6 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.filter_edit.textChanged.connect(self._apply_filter)
         self.tree.customContextMenuRequested.connect(self._show_context_menu)
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
-        QShortcut(QKeySequence(Qt.Key.Key_Escape), self, lambda: self.filter_edit.clear())
 
     def show_search_bar(self) -> None:
         self.filter_edit.setFocus()
@@ -392,6 +391,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             item.setHidden(bool(query and query not in name))
 
     def cleanup(self) -> None:
+        self.filter_edit.clear()
         self.tree.clear()
         self._entries.clear()
         self._all_items.clear()

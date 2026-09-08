@@ -179,7 +179,6 @@ class SqlitePanel(BaseViewerPanel):
         # Keyboard shortcuts
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
         QShortcut(QKeySequence.StandardKey.Copy, self.table_view, self.copy_selection_to_clipboard)
-        QShortcut(QKeySequence(Qt.Key.Key_Escape), self, self._on_search_closed)
 
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
@@ -542,6 +541,9 @@ class SqlitePanel(BaseViewerPanel):
         self._current_table = None
         self.table_list.clear()
         self.ddl_edit.clear()
+        self.filter_edit.clear()
+        self.search_bar.clear_search()
+        self.search_bar.hide()
 
     def retranslate_ui(self) -> None:
         self.left_header.setText(tr("Tables & Views"))

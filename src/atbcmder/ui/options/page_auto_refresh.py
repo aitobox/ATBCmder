@@ -61,6 +61,8 @@ class AutoRefreshPage(BaseOptionsPage):
         self.cb_foreground.toggled.connect(self.mark_dirty)
         self.cb_exclude.toggled.connect(self.mark_dirty)
         self.txt_exclude.textChanged.connect(self.mark_dirty)
+        self.load_settings()
+        self.mark_clean()
         
     def _on_enable_changed(self) -> None:
         enabled = self.cb_file_name.isChecked() or self.cb_attributes.isChecked()

@@ -1,19 +1,30 @@
 """
 File associations system — map file extensions to custom actions ("Open With").
 
-Supports both internal (``cm_*``) commands and external shell commands
-with token substitution (``%f``, ``%d``, ``%n``, ``%e``).
+Persists associations in a **standalone XML file** (``atbcmder_file_associations.xml``)
+separate from the main app config. Supports both internal (``cm_*``) commands and
+external shell commands with token substitution (``%f``, ``%d``, ``%n``, ``%e``).
 """
-
 from __future__ import annotations
 
+import logging
+import os
+import sys
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from pathlib import Path
+from typing import Optional
 
-from atbcmder.core.config import Config
+from atbcmder.core.config import Config, config_directory
+
+_log = logging.getLogger(__name__)
+
+_ASSOC_FILENAME = "atbcmder_file_associations.xml"
 
 
-CONF_SECTION = "file_associations"
+def associations_file_path() -> Path:
+    """Return the absolute path to the file associations XML file."""
+    return config_directory() / _ASSOC_FILENAME
 
 
 # ---------------------------------------------------------------------------
@@ -21,19 +32,31 @@ CONF_SECTION = "file_associations"
 # ---------------------------------------------------------------------------
 
 def substitute_tokens(command: str, filepath: str) -> str:
-    """Replace %f, %d, %n, %e tokens in *command* with values from *filepath*."""
-    import os
+    """Replace %f, %d, %n, %e tokens in *command* with values from *filepath*.
+
+    If a replaced value contains spaces and is not already surrounded by quotes,
+    it will be safely enclosed in double quotes.
+    """
     directory = os.path.dirname(filepath)
     filename = os.path.basename(filepath)
     name, ext = os.path.splitext(filename)
-    ext = ext.lstrip(".")
+    ext_no_dot = ext.lstrip(".")
 
-    result = command
-    result = result.replace("%f", filepath)
-    result = result.replace("%d", directory)
-    result = result.replace("%n", name)
-    result = result.replace("%e", ext)
+    def _safe_replace(cmd: str, token: str, val: str) -> str:
+        if f'"{token}"' in cmd:
+            return cmd.replace(f'"{token}"', f'"{val}"')
+        if f"'{token}'" in cmd:
+            return cmd.replace(f"'{token}'", f"'{val}'")
+        if " " in val:
+            return cmd.replace(token, f'"{val}"')
+        return cmd.replace(token, val)
+
+    result = _safe_replace(command, "%f", filepath)
+    result = _safe_replace(result, "%d", directory)
+    result = _safe_replace(result, "%n", name)
+    result = _safe_replace(result, "%e", ext_no_dot)
     return result
+
 
 
 # ---------------------------------------------------------------------------
@@ -46,6 +69,7 @@ class FileAction:
     label: str                           # display label (e.g. "Open in VS Code")
     command: str                         # internal cm_* or external shell command
     is_internal: bool = False            # True → cm_* command, False → shell command
+    mode: str = "both"                   # "view", "edit", or "both"
     icon: Optional[str] = None
 
 
@@ -68,72 +92,253 @@ class FileAssociation:
 # ---------------------------------------------------------------------------
 
 class AssociationManager:
-    """Manages file associations — load, save, match files."""
+    """Manages file associations — load, save, match files.
+
+    Persistence uses a standalone XML file (``atbcmder_file_associations.xml``)
+    in the config directory. On first load, legacy entries from the main
+    config are automatically migrated.
+    """
+
+    _EXTERNAL_TAG = "[external]"  # prefix to mark auto-remembered entries
 
     def __init__(self) -> None:
         self._associations: list[FileAssociation] = []
         self.load()
 
-    # --- persistence ---
+    # --- persistence (XML) ---
 
     def load(self) -> None:
-        """Load associations from config."""
-        self._associations.clear()
-        cfg = Config()
-        raw = cfg.get("file_types", "associations", default=None)
-        if raw is None:
-            self._load_defaults()
-            return
+        """Load associations from the standalone XML file.
 
-        if isinstance(raw, list):
+        If the file does not exist, attempt migration from the legacy
+        main config, then fall back to built-in defaults.
+        """
+        self._associations.clear()
+        xml_path = associations_file_path()
+
+        if xml_path.exists():
+            self._load_xml(xml_path)
+        else:
+            # Try to migrate from legacy config
+            if self._migrate_legacy():
+                _log.info("Migrated legacy file associations to %s", xml_path)
+            else:
+                self._load_defaults()
+            self.save()
+
+    def save(self) -> None:
+        """Save associations to the standalone XML file."""
+        xml_path = associations_file_path()
+        xml_path.parent.mkdir(parents=True, exist_ok=True)
+        self._save_xml(xml_path)
+
+    def _load_xml(self, path: Path) -> None:
+        """Parse associations from an XML file."""
+        try:
+            tree = ET.parse(path)
+            root = tree.getroot()
+
+            for assoc_elem in root.findall("Association"):
+                pattern_elem = assoc_elem.find("Pattern")
+                pattern = pattern_elem.text.strip() if pattern_elem is not None and pattern_elem.text else "*"
+
+                actions: list[FileAction] = []
+                actions_elem = assoc_elem.find("Actions")
+                if actions_elem is not None:
+                    for action_elem in actions_elem.findall("Action"):
+                        label = _xml_text(action_elem, "Label", "Open")
+                        command = _xml_text(action_elem, "Command", "cm_Open")
+                        mode = _xml_text(action_elem, "Mode", "both")
+                        is_internal = _xml_text(action_elem, "IsInternal", "false").lower() == "true"
+                        icon = _xml_text(action_elem, "Icon", "") or None
+
+                        actions.append(FileAction(
+                            label=label,
+                            command=command,
+                            is_internal=is_internal,
+                            mode=mode,
+                            icon=icon,
+                        ))
+
+                default_idx_str = assoc_elem.get("defaultAction", "0")
+                try:
+                    default_idx = int(default_idx_str)
+                except ValueError:
+                    default_idx = 0
+
+                self._associations.append(FileAssociation(
+                    pattern=pattern,
+                    actions=actions,
+                    default_action_index=default_idx,
+                ))
+        except (ET.ParseError, OSError) as e:
+            _log.error("Failed to parse file associations XML %s: %s", path, e)
+            self._load_defaults()
+
+    def _save_xml(self, path: Path) -> None:
+        """Write associations to an XML file."""
+        root = ET.Element("FileAssociations", version="1")
+
+        for assoc in self._associations:
+            assoc_elem = ET.SubElement(root, "Association")
+            if assoc.default_action_index != 0:
+                assoc_elem.set("defaultAction", str(assoc.default_action_index))
+
+            pattern_elem = ET.SubElement(assoc_elem, "Pattern")
+            pattern_elem.text = assoc.pattern
+
+            actions_elem = ET.SubElement(assoc_elem, "Actions")
+            for action in assoc.actions:
+                action_elem = ET.SubElement(actions_elem, "Action")
+
+                label_elem = ET.SubElement(action_elem, "Label")
+                label_elem.text = action.label
+
+                cmd_elem = ET.SubElement(action_elem, "Command")
+                cmd_elem.text = action.command
+
+                mode_elem = ET.SubElement(action_elem, "Mode")
+                mode_elem.text = action.mode
+
+                internal_elem = ET.SubElement(action_elem, "IsInternal")
+                internal_elem.text = str(action.is_internal).lower()
+
+                if action.icon:
+                    icon_elem = ET.SubElement(action_elem, "Icon")
+                    icon_elem.text = action.icon
+
+        tree = ET.ElementTree(root)
+        ET.indent(tree, space="  ")
+        tree.write(path, encoding="utf-8", xml_declaration=True)
+
+    # --- migration from legacy config ---
+
+    def _migrate_legacy(self) -> bool:
+        """Migrate associations from the old main config (``file_types.associations``
+        and ``tools.viewer`` / ``tools.editor``) to the new system.
+
+        Returns True if any legacy data was found and migrated.
+        """
+        migrated = False
+        cfg = Config()
+
+        # 1. Migrate old file_types.associations (JSON list in main config)
+        raw = cfg.get("file_types", "associations", default=None)
+        if raw and isinstance(raw, list):
             for assoc_data in raw:
                 if isinstance(assoc_data, dict):
-                    actions = [
-                        FileAction(**{k: v for k, v in a.items() if k in FileAction.__dataclass_fields__})
-                        for a in assoc_data.get("actions", [])
-                    ]
+                    actions = []
+                    for a in assoc_data.get("actions", []):
+                        if isinstance(a, dict):
+                            actions.append(FileAction(
+                                label=a.get("label", "Open"),
+                                command=a.get("command", "cm_Open"),
+                                is_internal=a.get("is_internal", False),
+                                mode=a.get("mode", "both"),
+                                icon=a.get("icon"),
+                            ))
                     self._associations.append(FileAssociation(
                         pattern=assoc_data.get("pattern", "*"),
                         actions=actions,
                         default_action_index=assoc_data.get("default_action_index", 0),
                     ))
+            migrated = True
 
-    def save(self) -> None:
-        """Save associations to config."""
-        cfg = Config()
-        data = []
-        for assoc in self._associations:
-            data.append({
-                "pattern": assoc.pattern,
-                "actions": [
-                    {k: v for k, v in a.__dict__.items() if v is not None}
-                    for a in assoc.actions
-                ],
-                "default_action_index": assoc.default_action_index,
-            })
-        cfg.set("file_types", "associations", data)
+        # 2. Migrate old "External Viewer" (tools.viewer)
+        viewer_path = cfg.get("tools", "viewer", default="")
+        viewer_enabled = cfg.get("tools", "viewer_enabled", default=False)
+        if viewer_path and viewer_enabled:
+            params = cfg.get("tools", "viewer_params", default="%f")
+            if not params:
+                params = "%f"
+            if sys.platform == "darwin" and viewer_path.endswith(".app"):
+                command = f'open -a "{viewer_path}" {params}'
+            else:
+                command = f'"{viewer_path}" {params}'
+
+            app_name = Path(viewer_path).stem
+            if app_name.endswith(".app"):
+                app_name = app_name[:-4]
+
+            # Add as a catch-all view association
+            viewer_action = FileAction(
+                label=f"{self._EXTERNAL_TAG} View with {app_name}",
+                command=command,
+                is_internal=False,
+                mode="view",
+            )
+            # Check if we already have a catch-all; if so, add action to it
+            catch_all = next((a for a in self._associations if a.pattern == "*"), None)
+            if catch_all:
+                catch_all.actions.insert(0, viewer_action)
+                catch_all.default_action_index = 0
+            else:
+                self._associations.append(FileAssociation(
+                    pattern="*",
+                    actions=[viewer_action],
+                    default_action_index=0,
+                ))
+            migrated = True
+
+        # 3. Migrate old "External Editor" (tools.editor)
+        editor_path = cfg.get("tools", "editor", default="")
+        editor_enabled = cfg.get("tools", "editor_enabled", default=False)
+        if editor_path and editor_enabled:
+            params = cfg.get("tools", "editor_params", default="%f")
+            if not params:
+                params = "%f"
+            if sys.platform == "darwin" and editor_path.endswith(".app"):
+                command = f'open -a "{editor_path}" {params}'
+            else:
+                command = f'"{editor_path}" {params}'
+
+            app_name = Path(editor_path).stem
+            if app_name.endswith(".app"):
+                app_name = app_name[:-4]
+
+            editor_action = FileAction(
+                label=f"{self._EXTERNAL_TAG} Edit with {app_name}",
+                command=command,
+                is_internal=False,
+                mode="edit",
+            )
+            catch_all = next((a for a in self._associations if a.pattern == "*"), None)
+            if catch_all:
+                catch_all.actions.insert(0, editor_action)
+            else:
+                self._associations.append(FileAssociation(
+                    pattern="*",
+                    actions=[editor_action],
+                    default_action_index=0,
+                ))
+            migrated = True
+
+        return migrated
+
+    # --- defaults ---
 
     def _load_defaults(self) -> None:
-        """Load default associations."""
+        """Load built-in default associations."""
         self._associations = [
             FileAssociation(
                 pattern="*.py",
                 actions=[
-                    FileAction(label="Edit", command="cm_Edit", is_internal=True),
-                    FileAction(label="Run", command="python3 %f"),
+                    FileAction(label="Edit", command="cm_Edit", is_internal=True, mode="edit"),
+                    FileAction(label="View", command="cm_View", is_internal=True, mode="view"),
+                    FileAction(label="Run", command="python3 %f", mode="edit"),
                 ],
             ),
             FileAssociation(
                 pattern="*.txt",
                 actions=[
-                    FileAction(label="View", command="cm_View", is_internal=True),
-                    FileAction(label="Edit", command="cm_Edit", is_internal=True),
+                    FileAction(label="View", command="cm_View", is_internal=True, mode="view"),
+                    FileAction(label="Edit", command="cm_Edit", is_internal=True, mode="edit"),
                 ],
             ),
             FileAssociation(
                 pattern="*",
                 actions=[
-                    FileAction(label="Open", command="cm_Open", is_internal=True),
+                    FileAction(label="Open", command="cm_Open", is_internal=True, mode="both"),
                 ],
             ),
         ]
@@ -141,14 +346,19 @@ class AssociationManager:
     # --- match ---
 
     def match(self, filepath: str) -> list[FileAssociation]:
-        """Return associations matching *filepath*, most specific first."""
+        """Return associations matching *filepath*, most specific first.
+
+        Matching is case-insensitive (e.g. *.jpg matches PHOTO.JPG) and handles
+        both POSIX and Windows path separators.
+        """
         import fnmatch
-        name = filepath.split("/")[-1] if "/" in filepath else filepath
+        name = os.path.basename(filepath)
+        name_lower = name.lower()
 
         matches: list[FileAssociation] = []
         for assoc in self._associations:
             pattern = assoc.pattern
-            if fnmatch.fnmatch(name, pattern):
+            if fnmatch.fnmatch(name_lower, pattern.lower()):
                 matches.append(assoc)
 
         # Sort by specificity: more characters in pattern = more specific
@@ -176,11 +386,36 @@ class AssociationManager:
                     seen.add(key)
         return actions
 
+    def get_action_for_mode(self, filepath: str, mode: str = "view") -> Optional[FileAction]:
+        """Return the best action for *filepath* matching *mode* ('view' or 'edit').
+
+        Skips the generic catch-all '*' pattern so specific user associations
+        take precedence. Checks action.mode ('view', 'edit', 'both') or
+        label matching.
+        """
+        mode_lower = mode.lower()
+        matches = self.match(filepath)
+        for assoc in matches:
+            if assoc.pattern == "*":
+                continue  # Skip generic catch-all fallback
+            for action in assoc.actions:
+                act_mode = (action.mode or "both").lower()
+                if act_mode in (mode_lower, "both"):
+                    return action
+                if mode_lower in action.label.lower():
+                    return action
+        return None
+
     # --- CRUD ---
 
     def list_associations(self) -> list[FileAssociation]:
         """List all associations."""
         return list(self._associations)
+
+    def set_associations(self, associations: list[FileAssociation]) -> None:
+        """Replace all associations with *associations* and save."""
+        self._associations = list(associations)
+        self.save()
 
     def add_association(self, assoc: FileAssociation) -> None:
         """Add an association."""
@@ -199,7 +434,97 @@ class AssociationManager:
             self.save()
         return removed
 
+    # --- External app remember helpers ---
+
+    def remember_external_app(
+        self,
+        extension: str,
+        app_name: str,
+        app_path: str,
+        mode: str = "view",
+    ) -> None:
+        """Persist the user's choice to always open *extension* with *app_name*.
+
+        Args:
+            extension: Dot-prefixed lowercase extension, e.g. ``".pages"``.
+            app_name: Human-readable app name, e.g. ``"Keynote"``.
+            app_path: Full path to the app executable/bundle.
+            mode: ``"view"`` or ``"edit"`` — determines the command label.
+        """
+        pattern = f"*{extension}"
+
+        # Build the shell command for launching the app
+        if sys.platform == "darwin":
+            command = f'open -a "{app_path}" %f'
+        else:
+            command = f'"{app_path}" %f'
+
+        label = f"{self._EXTERNAL_TAG} {mode.capitalize()} with {app_name}"
+        action = FileAction(label=label, command=command, is_internal=False, mode=mode)
+
+        # Check if we already have a remembered entry for this pattern + mode
+        for assoc in self._associations:
+            if assoc.pattern.lower() == pattern.lower():
+                for i, existing_action in enumerate(assoc.actions):
+                    if (
+                        existing_action.label.startswith(self._EXTERNAL_TAG)
+                        and mode in existing_action.label.lower()
+                    ) or (
+                        existing_action.mode in (mode, "both")
+                    ):
+                        # Update existing entry
+                        assoc.actions[i] = action
+                        assoc.default_action_index = i
+                        self.save()
+                        return
+                # Pattern exists but no matching mode action — add it
+                assoc.actions.append(action)
+                self.save()
+                return
+
+        # Add new association — insert before the catch-all "*" pattern
+        new_assoc = FileAssociation(
+            pattern=pattern,
+            actions=[action],
+            default_action_index=0,
+        )
+        insert_idx = len(self._associations)
+        for i, a in enumerate(self._associations):
+            if a.pattern == "*":
+                insert_idx = i
+                break
+        self._associations.insert(insert_idx, new_assoc)
+        self.save()
+
+    def get_remembered_app(self, filepath: str, mode: str = "view") -> Optional[FileAction]:
+        """Return a remembered or configured external app action for *filepath*, if any.
+
+        Args:
+            filepath: File path to look up.
+            mode: ``"view"`` or ``"edit"``.
+
+        Returns:
+            The :class:`FileAction` if an external handler is configured for this file and mode,
+            or ``None``.
+        """
+        action = self.get_action_for_mode(filepath, mode)
+        if action and not action.is_internal:
+            return action
+        return None
+
     def reset_to_defaults(self) -> None:
         """Reset to default associations."""
         self._load_defaults()
         self.save()
+
+
+# ---------------------------------------------------------------------------
+# XML helpers
+# ---------------------------------------------------------------------------
+
+def _xml_text(parent: ET.Element, tag: str, default: str = "") -> str:
+    """Get text content of a child element, or *default* if missing."""
+    elem = parent.find(tag)
+    if elem is not None and elem.text:
+        return elem.text.strip()
+    return default

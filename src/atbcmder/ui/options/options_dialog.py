@@ -8,6 +8,7 @@ from .page_language import LanguagePage
 from .page_packer import PackerPage
 from .page_viewer import ViewerPage
 from .page_editor import EditorPage
+from .page_file_associations import FileAssociationsPage
 from .page_hotlist import DirectoryHotlistPage
 from .page_quicksearch import QuickSearchPage
 from .page_semantic_filter import SemanticFilterPage
@@ -68,6 +69,7 @@ class OptionsDialog(QDialog):
         self._add_page(PackerPage())
         self._add_page(ViewerPage())
         self._add_page(EditorPage())
+        self._add_page(FileAssociationsPage())
         self._add_page(DirectoryHotlistPage())
         self._add_page(QuickSearchPage())
         self.semantic_filter_page = SemanticFilterPage(self)
@@ -133,6 +135,11 @@ class OptionsDialog(QDialog):
         # Display uses the translated page title; raw English is kept on the
         # page object as ``page_title`` for identity.
         self._list.addItem(tr(page.page_title))  # i18n: dynamic
+        if hasattr(page, "load_settings") and callable(page.load_settings) and not getattr(page, "_dirty", False):
+            try:
+                page.load_settings()
+            except Exception:
+                pass
 
     def _get_page_titles(self) -> list[str]:
         """Return all page titles in their raw (English source) form."""

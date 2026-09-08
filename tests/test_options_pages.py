@@ -192,20 +192,6 @@ class TestViewerPage:
         assert Config().get("viewer", "wrap_text") is True
         Config().set("viewer", "wrap_text", False)
 
-    def test_external_viewer_settings(self, qtbot):
-        from atbcmder.ui.options.page_viewer import ViewerPage
-        from atbcmder.core.config import Config
-        page = ViewerPage()
-        qtbot.addWidget(page)
-        page._ext_enabled_check.setChecked(True)
-        page._ext_path_edit.setText("/usr/bin/less")
-        page.save_settings()
-        assert Config().get("tools", "viewer_enabled") is True
-        assert Config().get("tools", "viewer") == "/usr/bin/less"
-        Config().set("tools", "viewer_enabled", False)
-        Config().set("tools", "viewer", "")
-
-
 class TestEditorPage:
     def test_creation(self, qtbot):
         from atbcmder.ui.options.page_editor import EditorPage
@@ -225,18 +211,14 @@ class TestEditorPage:
         assert Config().get("editor", "tab_width") == 4
         Config().set("editor", "tab_width", 8)
 
-    def test_external_editor(self, qtbot):
-        from atbcmder.ui.options.page_editor import EditorPage
-        from atbcmder.core.config import Config
-        page = EditorPage()
+
+class TestFileAssociationsOptionsPage:
+    def test_creation(self, qtbot):
+        from atbcmder.ui.options.page_file_associations import FileAssociationsPage
+        page = FileAssociationsPage()
         qtbot.addWidget(page)
-        page._ext_enabled_check.setChecked(True)
-        page._ext_path_edit.setText("/usr/bin/vim")
-        page.save_settings()
-        assert Config().get("tools", "editor_enabled") is True
-        assert Config().get("tools", "editor") == "/usr/bin/vim"
-        Config().set("tools", "editor_enabled", False)
-        Config().set("tools", "editor", "")
+        assert page.page_title == "File Associations"
+        assert page.page_category == "Tools"
 
 
 class TestHotlistPage:
@@ -461,6 +443,7 @@ class TestOptionsDialogIntegration:
         assert "Folder Tabs" in page_titles
         assert "File Views" in page_titles
         assert "Auto Refresh" in page_titles
+        assert "File Associations" in page_titles
 
     def test_page_switching(self, qtbot):
         from atbcmder.ui.options.options_dialog import OptionsDialog
@@ -473,7 +456,7 @@ class TestOptionsDialogIntegration:
         from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
-        assert len(dlg._pages) == 17
+        assert len(dlg._pages) == 18
 
     def test_log_page_layout_no_squish(self, qtbot):
         from atbcmder.ui.options.options_dialog import OptionsDialog

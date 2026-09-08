@@ -2429,19 +2429,209 @@ class MainWindow(QMainWindow):
         self._show_editor(editor)
         return editor
 
+    def _launch_associated_action(self, action: Any, filepath: str) -> bool:
+        """Launch an associated external action for a file, handling VFS files if needed."""
+        import subprocess
+        from atbcmder.core.file_associations import substitute_tokens
+
+        local_path = filepath
+        temp_cleanup = None
+
+        if filepath.startswith("vfs://"):
+            downloaded = self._download_vfs_temp(filepath)
+            if not downloaded:
+                return False
+            local_path = downloaded
+
+            def _cleanup() -> None:
+                if os.path.exists(local_path):
+                    try:
+                        os.unlink(local_path)
+                    except OSError:
+                        pass
+            temp_cleanup = _cleanup
+
+        cmd = substitute_tokens(action.command, local_path)
+        try:
+            proc = subprocess.Popen(
+                cmd,
+                shell=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            # Check if process died immediately with an error (e.g. invalid app path)
+            try:
+                ret = proc.wait(timeout=0.15)
+                if ret != 0:
+                    QMessageBox.warning(
+                        self,
+                        tr("Launch Failed"),
+                        tr("Failed to launch %s. The application may have been moved or deleted.")
+                        % (action.label or cmd),
+                    )
+                    if temp_cleanup:
+                        temp_cleanup()
+                    return False
+            except subprocess.TimeoutExpired:
+                pass
+
+            return True
+        except (OSError, subprocess.SubprocessError) as e:
+            logger.warning("Failed to launch associated action: %s", e)
+            QMessageBox.warning(
+                self,
+                tr("Launch Failed"),
+                tr("Failed to launch %s. The application may have been moved or deleted.")
+                % (action.label or cmd),
+            )
+            if temp_cleanup:
+                temp_cleanup()
+            return False
+
     def _open_editor(self, filepath: str) -> EditorWindow | None:
         """Open an editor window for the given filepath (local or VFS), tracking the instance."""
         if filepath.startswith("vfs://") and "://" in filepath[6:]:
             return self._open_vfs_editor(filepath)
 
+        # 1. Check if user configured a custom external association for edit mode
+        from atbcmder.core.file_associations import AssociationManager
+        assoc_mgr = AssociationManager()
+        custom_action = assoc_mgr.get_action_for_mode(filepath, mode="edit")
+        if custom_action and not custom_action.is_internal:
+            if self._launch_associated_action(custom_action, filepath):
+                return None
+
         if is_image_file(filepath):
             from .image_editor import ImageEditorDialog
             editor = ImageEditorDialog(filepath, self)
         else:
+            # Check if the file is a type our built-in editor handles
+            from atbcmder.core.external_app_finder import is_builtin_editable
+            if not is_builtin_editable(filepath):
+                if self._try_external_app_fallback(filepath, mode="edit"):
+                    return None
             editor = EditorDialog(filepath, self)
         editor.file_saved.connect(self._on_editor_file_saved)
         self._show_editor(editor)
         return editor
+
+    def _try_external_app_fallback(self, filepath: str, mode: str = "view") -> bool:
+        """Try to open *filepath* with an external app when no built-in handler exists.
+
+        Shows a dialog asking the user whether to use the discovered external app,
+        with an option to remember the choice. Falls back to hex mode if no app
+        is found or the user declines.
+        """
+        import os
+        from atbcmder.core.file_associations import AssociationManager, substitute_tokens
+        from atbcmder.core.external_app_finder import (
+            ExternalAppInfo,
+            find_external_app,
+            launch_external_app,
+        )
+        from atbcmder.ui.external_app_dialog import (
+            ExternalAppChoice,
+            ExternalAppDialog,
+            NoExternalAppDialog,
+        )
+
+        ext = os.path.splitext(filepath)[1].lower()
+
+        # Handle VFS: download/extract to a temporary location for external app access
+        local_filepath = filepath
+        if filepath.startswith("vfs://"):
+            downloaded = self._download_vfs_temp(filepath)
+            if not downloaded:
+                return False
+            local_filepath = downloaded
+
+        # 1. Check for a previously remembered or configured external app choice
+        assoc_mgr = AssociationManager()
+        remembered = assoc_mgr.get_remembered_app(filepath, mode)
+        if remembered:
+            if self._launch_associated_action(remembered, local_filepath):
+                return True
+            # If launch failed, fall through to re-discover/ask user
+
+        # 2. Try to find an external application
+        app = find_external_app(local_filepath, for_editing=(mode == "edit"))
+
+        if app:
+            # 3a. Found an app — show the choice dialog
+            dlg = ExternalAppDialog(
+                filepath=local_filepath,
+                app_name=app.name,
+                app_path=app.path,
+                mode=mode,
+                parent=self,
+            )
+            dlg.exec()
+
+            if dlg.choice == ExternalAppChoice.OPEN_EXTERNAL:
+                final_name = dlg.selected_app_name
+                final_path = dlg.selected_app_path
+                if dlg.remember and ext:
+                    assoc_mgr.remember_external_app(
+                        extension=ext,
+                        app_name=final_name,
+                        app_path=final_path,
+                        mode=mode,
+                    )
+                final_app = ExternalAppInfo(name=final_name, path=final_path)
+                if not launch_external_app(final_app, local_filepath):
+                    QMessageBox.warning(
+                        self,
+                        tr("Launch Failed"),
+                        tr("Failed to launch %s. The application may have been moved or deleted.")
+                        % final_name,
+                    )
+                return True
+
+            elif dlg.choice == ExternalAppChoice.OPEN_HEX:
+                self._open_hex_fallback(local_filepath, mode)
+                return True
+            else:
+                return True
+        else:
+            # 3b. No external app found — offer browse / hex mode
+            dlg = NoExternalAppDialog(filepath=local_filepath, mode=mode, parent=self)
+            dlg.exec()
+
+            if dlg.choice == ExternalAppChoice.OPEN_CUSTOM:
+                final_name = dlg.selected_app_name
+                final_path = dlg.selected_app_path
+                if dlg.remember and ext:
+                    assoc_mgr.remember_external_app(
+                        extension=ext,
+                        app_name=final_name,
+                        app_path=final_path,
+                        mode=mode,
+                    )
+                final_app = ExternalAppInfo(name=final_name, path=final_path)
+                if not launch_external_app(final_app, local_filepath):
+                    QMessageBox.warning(
+                        self,
+                        tr("Launch Failed"),
+                        tr("Failed to launch %s. The application may have been moved or deleted.")
+                        % final_name,
+                    )
+            elif dlg.choice == ExternalAppChoice.OPEN_HEX:
+                self._open_hex_fallback(local_filepath, mode)
+            return True
+
+    def _open_hex_fallback(self, filepath: str, mode: str = "view") -> None:
+        """Open *filepath* in the built-in hex viewer as a last resort."""
+        if mode == "view":
+            file_list = self._get_panel_file_list()
+            viewer = UniversalViewerDialog(filepath, self, file_list=file_list)
+            self._show_viewer(viewer)
+            # Switch to hex mode after the viewer is shown
+            viewer._set_hex_mode(True)
+        else:
+            # For edit mode, open in the text editor (which can toggle to hex)
+            editor = EditorDialog(filepath, self)
+            editor.file_saved.connect(self._on_editor_file_saved)
+            self._show_editor(editor)
 
     def _download_vfs_temp(self, vfs_path: str) -> str | None:
         """Download a remote VFS file to a local temporary file asynchronously via VFSManager or QThread worker."""
@@ -2589,24 +2779,17 @@ class MainWindow(QMainWindow):
             return
 
         # Check user-configured custom file associations
-        from atbcmder.core.config import Config
-        if Config().get("file_types", "associations", default=None):
-            from atbcmder.core.file_associations import AssociationManager, substitute_tokens
-            assoc_mgr = AssociationManager()
-            for assoc in assoc_mgr.match(filepath):
-                if assoc.pattern != "*" and assoc.default_action:
-                    default_action = assoc.default_action
-                    if default_action.is_internal:
-                        from atbcmder.core.command_registry import CommandRegistry
-                        CommandRegistry.instance().execute(default_action.command, self)
-                    else:
-                        cmd_str = substitute_tokens(default_action.command, filepath)
-                        import shlex, subprocess
-                        try:
-                            subprocess.Popen(shlex.split(cmd_str))
-                        except Exception:
-                            pass
-                    return
+        from atbcmder.core.file_associations import AssociationManager
+        assoc_mgr = AssociationManager()
+        for assoc in assoc_mgr.match(filepath):
+            if assoc.pattern != "*" and assoc.default_action:
+                default_action = assoc.default_action
+                if default_action.is_internal:
+                    from atbcmder.core.command_registry import CommandRegistry
+                    CommandRegistry.instance().execute(default_action.command, self)
+                else:
+                    self._launch_associated_action(default_action, filepath)
+                return
 
         from atbcmder.core.file_type_detector import is_viewer_supported
 
@@ -3089,12 +3272,25 @@ class MainWindow(QMainWindow):
                 self._open_vfs_file(entry.path)
                 return
 
+            # Check if user configured a custom external association for view mode
+            from atbcmder.core.file_associations import AssociationManager
+            assoc_mgr = AssociationManager()
+            custom_action = assoc_mgr.get_action_for_mode(entry.path, mode="view")
+            if custom_action and not custom_action.is_internal:
+                if self._launch_associated_action(custom_action, entry.path):
+                    return
+
             if is_image_file(entry.path):
                 image_list, current_idx = self._build_image_list(entry.path)
                 self._show_viewer(ImageViewerDialog(entry.path, image_list, current_idx, self))
                 return
 
             file_list = self._get_panel_file_list()
+            # Check if file type is natively viewable; if not, try external app
+            from atbcmder.core.external_app_finder import is_builtin_viewable
+            if not is_builtin_viewable(entry.path):
+                if self._try_external_app_fallback(entry.path, mode="view"):
+                    return
             self._show_viewer(UniversalViewerDialog(entry.path, self, file_list=file_list))
 
     def _build_audio_list(self, current_path: str, model: FileSystemModel) -> tuple[list[str], int]:

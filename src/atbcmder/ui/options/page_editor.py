@@ -1,9 +1,9 @@
-"""Editor options page — internal editor settings + external editor tool."""
+"""Editor options page — internal editor settings."""
 from __future__ import annotations
 
-from PySide6.QtWidgets import (QFormLayout, QCheckBox, QSpinBox, QLineEdit,
+from PySide6.QtWidgets import (QFormLayout, QCheckBox, QSpinBox,
                                 QVBoxLayout, QGroupBox, QFontComboBox,
-                                QLabel, QVBoxLayout, QWidget)
+                                QLabel)
 from PySide6.QtGui import QFont
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
@@ -23,30 +23,6 @@ class EditorPage(BaseOptionsPage):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-
-        # External editor
-        self._ext_group = QGroupBox()
-        ext_form = QFormLayout(self._ext_group)
-
-        self._ext_enabled_check = QCheckBox()
-        self._ext_enabled_check.toggled.connect(self.mark_dirty)
-        ext_form.addRow(self._ext_enabled_check)
-
-        self._ext_path_edit = QLineEdit()
-        self._ext_path_edit.textChanged.connect(self.mark_dirty)
-        self._ext_path_label = QLabel()
-        ext_form.addRow(self._ext_path_label, self._ext_path_edit)
-
-        self._ext_params_edit = QLineEdit()
-        self._ext_params_edit.textChanged.connect(self.mark_dirty)
-        self._ext_params_label = QLabel()
-        ext_form.addRow(self._ext_params_label, self._ext_params_edit)
-
-        self._ext_terminal_check = QCheckBox()
-        self._ext_terminal_check.toggled.connect(self.mark_dirty)
-        ext_form.addRow(self._ext_terminal_check)
-
-        layout.addWidget(self._ext_group)
 
         # Internal editor
         self._int_group = QGroupBox()
@@ -103,12 +79,6 @@ class EditorPage(BaseOptionsPage):
     def retranslate_ui(self) -> None:
         """Re-apply all user-visible strings via tr(). Called at build and on
         live language switch."""
-        self._ext_group.setTitle(tr("External Editor"))
-        self._ext_enabled_check.setText(tr("Use external editor"))
-        self._ext_path_label.setText(tr("Program path:"))
-        self._ext_params_label.setText(tr("Parameters:"))
-        self._ext_terminal_check.setText(tr("Run in terminal"))
-
         self._int_group.setTitle(tr("Internal Editor"))
         self._font_label.setText(tr("Font:"))
         self._font_size_label.setText(tr("Font size:"))
@@ -124,11 +94,6 @@ class EditorPage(BaseOptionsPage):
         from atbcmder.core.config import Config
         cfg = Config()
 
-        self._ext_enabled_check.setChecked(cfg.get("tools", "editor_enabled", default=False))
-        self._ext_path_edit.setText(cfg.get("tools", "editor", default=""))
-        self._ext_params_edit.setText(cfg.get("tools", "editor_params", default=""))
-        self._ext_terminal_check.setChecked(cfg.get("tools", "editor_run_in_terminal", default=False))
-
         self._font_combo.setCurrentFont(QFont(cfg.get("editor", "font_name", default="Menlo")))
         self._font_size_spin.setValue(cfg.get("editor", "font_size", default=14))
         self._tab_spin.setValue(cfg.get("editor", "tab_width", default=8))
@@ -142,11 +107,6 @@ class EditorPage(BaseOptionsPage):
     def save_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
-
-        cfg.set("tools", "editor_enabled", self._ext_enabled_check.isChecked())
-        cfg.set("tools", "editor", self._ext_path_edit.text())
-        cfg.set("tools", "editor_params", self._ext_params_edit.text())
-        cfg.set("tools", "editor_run_in_terminal", self._ext_terminal_check.isChecked())
 
         cfg.set("editor", "font_name", self._font_combo.currentFont().family())
         cfg.set("editor", "font_size", self._font_size_spin.value())

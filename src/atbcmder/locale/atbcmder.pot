@@ -1,20 +1,10 @@
-# Translations template for atbcmder.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the atbcmder package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
+"nguage-Team: atbcmder <@li.org>\nLanguage: \nMIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encodi"
+"ng: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -7686,7 +7676,9 @@ msgid "Show vertical toolbar (restart required)"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_toolbar.py:619
-msgid "Show vertical toolbar between file panels. Requires restarting ATBCmder to take effect."
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
 msgstr ""
 
 #: src/atbcmder/ui/options/page_tabs.py:95
@@ -9659,3 +9651,149 @@ msgstr ""
 
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
 msgstr ""
+
+# Translations template for atbcmder.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the atbcmder package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+msgid ""
+msgstr ""
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPOT-Cr"
+"eation-Date: \nPO-Revision-Date: \nLast-Translator: \nLanguage-T"
+"eam: \nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: np"
+"lurals=INTEGER; plural=EXPRESSION;\n"
+
+msgid "Edit — No Built-in Editor"
+msgstr ""
+
+msgid "View — No Built-in Viewer"
+msgstr ""
+
+msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
+msgstr ""
+
+msgid "Always use %s for \"%s\" files"
+msgstr ""
+
+msgid ""
+"Remember this choice so that next time, the file opens directly "
+"in %s."
+msgstr ""
+
+msgid "Edit with %s"
+msgstr ""
+
+msgid "View with %s"
+msgstr ""
+
+msgid "Open with %s"
+msgstr ""
+
+msgid "Open with <b>%s</b>?"
+msgstr ""
+
+msgid "Browse…"
+msgstr ""
+
+msgid "Choose a different application"
+msgstr ""
+
+msgid "Open in Hex Mode"
+msgstr ""
+
+msgid "Open with built-in hex viewer"
+msgstr ""
+
+msgid "(no extension)"
+msgstr ""
+
+msgid "Edit — No Handler Found"
+msgstr ""
+
+msgid "View — No Handler Found"
+msgstr ""
+
+msgid ""
+"No built-in handler or external application found for \"%s\" fil"
+"es.\n\nYou can choose an application to open it, or use hex mode"
+" to inspect the raw binary content."
+msgstr ""
+
+msgid "Choose an application to open this file"
+msgstr ""
+
+msgid "Change…"
+msgstr ""
+
+msgid "Launch Failed"
+msgstr ""
+
+msgid "Failed to launch %s. The application may have been moved or deleted."
+msgstr ""
+
+msgid "Add File Association"
+msgstr ""
+
+msgid "Edit File Association"
+msgstr ""
+
+msgid "Pattern:"
+msgstr ""
+
+msgid "Mode:"
+msgstr ""
+
+msgid "Both"
+msgstr ""
+
+msgid "Use internal command"
+msgstr ""
+
+msgid "Application:"
+msgstr ""
+
+msgid "Applications (*.app);;All Files (*)"
+msgstr ""
+
+msgid "Executables (*.exe);;All Files (*)"
+msgstr ""
+
+msgid "e.g. *.ext"
+msgstr ""
+
+msgid "Pattern"
+msgstr ""
+
+msgid "Mode"
+msgstr ""
+
+msgid "Application"
+msgstr ""
+
+msgid "Add…"
+msgstr ""
+
+msgid "Edit…"
+msgstr ""
+
+msgid ""
+"%f = full path, %d = directory, %n = name without ext, %e = exte"
+"nsion"
+msgstr ""
+
+msgid "(internal)"
+msgstr ""
+
+msgid "External"
+msgstr ""
+
+msgid "Are you sure you want to delete the selected associations?"
+msgstr ""
+
+msgid "Confirm Reset"
+msgstr ""
+
+msgid "Are you sure you want to restore factory default file associations?"
+msgstr ""
+

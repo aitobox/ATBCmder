@@ -1,9 +1,8 @@
 """Viewer options page — internal viewer settings + external viewer tool."""
 from __future__ import annotations
 
-from PySide6.QtWidgets import (QFormLayout, QCheckBox, QSpinBox, QLineEdit,
-                                QVBoxLayout, QGroupBox, QLabel, QFontComboBox,
-                                QPushButton, QFileDialog, QHBoxLayout, QWidget)
+from PySide6.QtWidgets import (QFormLayout, QCheckBox, QSpinBox,
+                                QVBoxLayout, QGroupBox, QLabel, QFontComboBox)
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.i18n import tr
@@ -22,42 +21,6 @@ class ViewerPage(BaseOptionsPage):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-
-        # External viewer group
-        self._ext_group = QGroupBox()
-        ext_form = QFormLayout(self._ext_group)
-
-        self._ext_enabled_check = QCheckBox()
-        self._ext_enabled_check.toggled.connect(self.mark_dirty)
-        ext_form.addRow(self._ext_enabled_check)
-
-        self._ext_path_edit = QLineEdit()
-        self._ext_path_edit.textChanged.connect(self.mark_dirty)
-        path_row = QHBoxLayout()
-        path_row.addWidget(self._ext_path_edit)
-        browse_btn = QPushButton("...")
-        browse_btn.setMaximumWidth(30)
-        browse_btn.clicked.connect(lambda: self._browse(self._ext_path_edit))
-        path_row.addWidget(browse_btn)
-        path_container = QWidget()
-        path_container.setLayout(path_row)
-        self._ext_path_label = QLabel()
-        ext_form.addRow(self._ext_path_label, path_container)
-
-        self._ext_params_edit = QLineEdit()
-        self._ext_params_edit.textChanged.connect(self.mark_dirty)
-        self._ext_params_label = QLabel()
-        ext_form.addRow(self._ext_params_label, self._ext_params_edit)
-
-        self._ext_terminal_check = QCheckBox()
-        self._ext_terminal_check.toggled.connect(self.mark_dirty)
-        ext_form.addRow(self._ext_terminal_check)
-
-        self._ext_keep_check = QCheckBox()
-        self._ext_keep_check.toggled.connect(self.mark_dirty)
-        ext_form.addRow(self._ext_keep_check)
-
-        layout.addWidget(self._ext_group)
 
         # Internal viewer group
         self._int_group = QGroupBox()
@@ -136,13 +99,6 @@ class ViewerPage(BaseOptionsPage):
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
-        self._ext_group.setTitle(tr("External Viewer"))
-        self._ext_enabled_check.setText(tr("Use external viewer"))
-        self._ext_path_label.setText(tr("Program path:"))
-        self._ext_params_label.setText(tr("Parameters:"))
-        self._ext_terminal_check.setText(tr("Run in terminal"))
-        self._ext_keep_check.setText(tr("Keep terminal open"))
-
         self._int_group.setTitle(tr("Internal Viewer"))
         self._font_label.setText(tr("Font:"))
         self._font_size_label.setText(tr("Font size:"))
@@ -160,18 +116,9 @@ class ViewerPage(BaseOptionsPage):
         self._transparency_check.setText(tr("Show transparency"))
         self._center_check.setText(tr("Center images"))
 
-    def _browse(self, edit: QLineEdit) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, tr("Select program"))
-        if path:
-            edit.setText(path)
-
     def load_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
-        self._ext_enabled_check.setChecked(cfg.get("tools", "viewer_enabled", default=False))
-        self._ext_path_edit.setText(cfg.get("tools", "viewer", default=""))
-        self._ext_params_edit.setText(cfg.get("tools", "viewer_params", default=""))
-        self._ext_terminal_check.setChecked(cfg.get("tools", "viewer_run_in_terminal", default=False))
 
         font_name = cfg.get("viewer", "font_name", default="Menlo")
         from PySide6.QtGui import QFont
@@ -194,10 +141,6 @@ class ViewerPage(BaseOptionsPage):
     def save_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
-        cfg.set("tools", "viewer_enabled", self._ext_enabled_check.isChecked())
-        cfg.set("tools", "viewer", self._ext_path_edit.text())
-        cfg.set("tools", "viewer_params", self._ext_params_edit.text())
-        cfg.set("tools", "viewer_run_in_terminal", self._ext_terminal_check.isChecked())
 
         cfg.set("viewer", "font_name", self._font_combo.currentFont().family())
         cfg.set("viewer", "font_size", self._font_size_spin.value())

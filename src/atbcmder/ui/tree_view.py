@@ -41,13 +41,17 @@ class DirTreeView(QTreeView):
             self.setColumnHidden(2, True)
             self.setColumnHidden(3, True)
 
-    def _show_context_menu(self, pos: QPoint) -> None:
+    def _create_context_menu(self) -> QMenu:
         menu = QMenu(self)
         menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         act = QAction(tr("Show Files"), menu, checkable=True)
         act.setChecked(self.tree_model.show_files)
         act.triggered.connect(self._toggle_show_files)
         menu.addAction(act)
+        return menu
+
+    def _show_context_menu(self, pos: QPoint) -> None:
+        menu = self._create_context_menu()
         menu.exec(self.mapToGlobal(pos))
 
     def _toggle_show_files(self, checked: bool) -> None:

@@ -18,12 +18,8 @@ def test_tree_view_toggle_show_files(qtbot, tmp_path, monkeypatch):
     old_model = view.tree_model
     assert not old_model.show_files
     
-    with patch.object(QMenu, "exec", return_value=None):
-        view._show_context_menu(QPoint(10, 10))
-    
-    menus = view.findChildren(QMenu)
-    assert len(menus) == 1
-    action = menus[0].actions()[0]
+    menu = view._create_context_menu()
+    action = menu.actions()[0]
     
     action.trigger()
     
@@ -35,12 +31,7 @@ def test_tree_view_show_context_menu(qtbot, tmp_path, monkeypatch):
     view = DirTreeView(root_path=str(tmp_path))
     qtbot.addWidget(view)
     
-    with patch.object(QMenu, "exec", return_value=None):
-        view._show_context_menu(QPoint(10, 10))
-    
-    menus = view.findChildren(QMenu)
-    assert len(menus) == 1
-    menu = menus[0]
+    menu = view._create_context_menu()
     
     actions = menu.actions()
     assert len(actions) == 1

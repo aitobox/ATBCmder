@@ -322,3 +322,11 @@ def _cleanup_main_windows():
             pass
 
 
+
+@pytest.fixture(autouse=True)
+def _mock_qfileiconprovider(monkeypatch):
+    """Prevent QFileIconProvider from hanging on headless macOS runners."""
+    from PySide6.QtWidgets import QFileIconProvider
+    from PySide6.QtGui import QIcon
+    dummy_icon = QIcon()
+    monkeypatch.setattr(QFileIconProvider, "icon", lambda *args, **kwargs: dummy_icon)

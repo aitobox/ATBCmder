@@ -19,9 +19,9 @@ Orthodox file managers use a **Source ➔ Target** directional model. When you i
 │  ▸ [..]                              --:--   │   │  ▸ [..]                             │
 │  ✔ database_dump.sql        1.8 GB   14:10   │ C │  ▸ client_portal            <DIR>   │
 │  ✔ schema_migration.sql      42 KB   14:12   │ O │  ▸ microservices            <DIR>   │
-│  ● notes.txt                  4 KB   09:30   │ P │  ● .env.production          2.1 KB │
+│  ● notes.txt                  4 KB   09:30   │ P │  ● .env.production          2.1 KB  │
 │                                              │ Y │                                     │
-│  [2 files selected: 1.8 GB]                  │ ➔ │  [Destination ready for ingest]    │
+│  [2 files selected: 1.8 GB]                  │ ➔ │  [Destination ready for ingest]     │
 ├──────────────────────────────────────────────┴───┴─────────────────────────────────────┤
 │                         ▼ Press F5 (Copy) or F6 (Move) ▼                               │
 │  ┌──────────────────────────────────────────────────────────────────────────────────┐  │
@@ -70,7 +70,7 @@ To copy files or directories:
 3. The **Copy Dialog** appears:
    - **Destination Line**: Automatically populated with the opposite panel's current directory path. You can edit this path manually, append a new subfolder name to copy and create simultaneously, or click `...` to browse.
    - **Start (`Enter`)**: Begins immediate foreground copying with a real-time progress dialog.
-   - **Add To Queue (`F2`)**: Queues the transfer to run in the background (see [Section 7.4](#74-background-operations-queue)).
+   - **Add To Queue (`F2`)**: Queues the transfer to run in the background (see [Section 7.4](#74-background-operations-queue-cm_operationspanel)).
    - **Options**: Expands advanced conflict rules, attribute preservation, and checksum verifications.
 
 ```
@@ -84,11 +84,13 @@ To copy files or directories:
 
 #### In-Panel Duplication (`Shift+F5` / `cm_CopySamePanel`)
 To quickly clone a file within the current directory (for example, creating a backup before editing `nginx.conf`):
+
 - Highlight the item and press `Shift+F5` (or `⇧F5`).
 - ATBCmder prompts with a destination path in the *same* directory, allowing you to enter a new name (e.g., `nginx.conf.bak`).
 
 #### Standard macOS Clipboard (`Cmd+C` ➔ `Cmd+V`)
 ATBCmder fully integrates with macOS system clipboard shortcuts:
+
 - **`Cmd+C` (`⌘C`)**: Copies selected file paths to the clipboard (`cm_CopyToClipboard`).
 - **`Cmd+V` (`⌘V`)**: Pastes files from clipboard into the active panel (`cm_PasteFromClipboard`).
 - **`Cmd+Option+V` (`⌥⌘V`)**: Moves clipboard files into the active panel (`cm_PasteAsMove`).
@@ -104,7 +106,7 @@ Moving transfers files out of the source directory and into the target directory
 3. Press **`Enter`** to execute:
    - **Same-Filesystem Move**: Instantaneous and atomic on APFS/HFS+ volumes by updating filesystem catalog references without moving raw disk blocks.
    - **Cross-Filesystem Move**: Streams data across volumes to the destination, verifies byte completion, and safely removes the source upon verified arrival.
-4. If an existing file with the same name resides at the destination, ATBCmder pauses and summons the **Overwrite Dialog** (see [Section 6](#6-collision-handling--conflict-resolution)).
+4. If an existing file with the same name resides at the destination, ATBCmder pauses and summons the **Overwrite Dialog** (see [Section 6](#6-collision-handling-conflict-resolution)).
 
 ---
 
@@ -181,6 +183,7 @@ You can choose to **Delete Permanently**, **Skip**, or check **Apply to all rema
 
 #### Secure Multi-Pass Shredding (`Alt+Delete` / `cm_Wipe`)
 For sensitive documents, credentials, or private keys that must not remain recoverable via raw flash recovery tools:
+
 - Highlight the item and select **Menu File** → **Wipe** (`Alt+Delete` / `cm_Wipe`).
 - ATBCmder performs a multi-pass overwrite with random bit patterns and zeros before unlinking the inode.
 
@@ -196,7 +199,7 @@ Renaming a single file shouldn't require complex menus or dialog popups. ATBCmde
 │  ▸ [..]                                         --:--     drwxr-xr-x            │
 │  ● Annual_Financial_Report_2025        .pdf     4.2 MB    Today, 11:20          │
 │    ▲                                                                            │
-│    └── [Editable Text Box: Stem highlighted, .pdf extension preserved]         │
+│    └── [Editable Text Box: Stem highlighted, .pdf extension preserved]          │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -209,6 +212,7 @@ Renaming a single file shouldn't require complex menus or dialog popups. ATBCmde
 ### Intelligent Extension Preservation
 
 When renaming a file such as `invoice_september.pdf`:
+
 - ATBCmder automatically pre-selects only the base filename (`invoice_september`).
 - The file extension (`.pdf`) remains unselected and intact, preventing accidental extension stripping that would break macOS file associations.
 - If you wish to modify the extension, simply use the arrow keys or press `Cmd+A` inside the edit box.
@@ -326,6 +330,7 @@ ATBCmder treats drag-and-drop as a first-class citizen while maintaining complet
 
 ### Spring-Loaded Folders
 When dragging files over a nested directory in ATBCmder:
+
 - Hover your mouse cursor over the target folder for **750 milliseconds**.
 - The folder automatically flashes and springs open, navigating inside.
 - You can navigate multiple levels deep into nested subdirectories without releasing the mouse button, then drop your payload exactly where desired.
@@ -382,14 +387,14 @@ For large automated batch jobs or unattended backups, you can pre-configure conf
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ Copy Options Panel                                                           │
-│ ┌─ Conflict Resolution ─────────────────┐ ┌─ Attributes & Behaviors ──────┐ │
+│ ┌─ Conflict Resolution ─────────────────┐ ┌─ Attributes & Behaviors ──────┐  │
 │ │ When file exists:      [Ask          ▾]│ │ [✔] Check free space          │ │
 │ │ When directory exists: [Merge        ▾]│ │ [✔] Copy date/time            │ │
 │ │ When cannot set attr:  [Skip         ▾]│ │ [✔] Copy attributes           │ │
-│ └───────────────────────────────────────┘ │ [ ] Drop readonly flag        │ │
+│ └───────────────────────────────────────┘ │ [ ] Drop readonly flag        │  │
 │ ┌─ Filters ─────────────────────────────┐ │ [✔] Copy ownership (POSIX)     │ │
 │ │ [ ] Exclude empty directories         │ │ [✔] Verify after copy: [SHA256]│ │
-│ └───────────────────────────────────────┘ └───────────────────────────────┘ │
+│ └───────────────────────────────────────┘ └───────────────────────────────┘  │
 │ [Save these options as default]                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```

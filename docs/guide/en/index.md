@@ -2,10 +2,10 @@
 
 [![macOS](https://img.shields.io/badge/platform-macOS%2012%2B-blue.svg)](download.md)
 [![Architecture](https://img.shields.io/badge/arch-Apple%20Silicon%20(ARM64)-orange.svg)](download.md)
-[![Release](https://img.shields.io/badge/version-v1.7.0-green.svg)](download.md)
+[![Release](https://img.shields.io/badge/release-latest-green.svg)](download.md)
 [![Privacy](https://img.shields.io/badge/telemetry-zero%20tracking-brightgreen.svg)](privacy_policy.md)
 
-Welcome to the official documentation portal for **ATBCmder v1.7.0** — the fast, keyboard-first, dual-panel file manager designed specifically for macOS. ATBCmder unites the speed and command heritage of orthodox file managers (Total Commander, Double Commander, Norton Commander) with modern macOS design, native system integration, and advanced power tools.
+Welcome to the official documentation portal for **ATBCmder** — the fast, keyboard-first, dual-panel file manager designed specifically for macOS. ATBCmder unites the speed and command heritage of orthodox file managers (Total Commander, Double Commander, Norton Commander) with modern macOS design, native system integration, and advanced power tools.
 
 ---
 
@@ -23,11 +23,12 @@ The ATBCmder Way (Orthodox Dual-Panel):
 ┌───────────────────────────────┬───────────────────────────────┐
 │     ACTIVE PANEL (Source)     │    INACTIVE PANEL (Target)    │
 │  Files waiting for action     │  Predictable destination      │
-│  [ Copy / Move / Diff / Sync  ═════════════════════════════► ] │
+│  [ Copy / Move / Diff / Sync  ═════════════════════════════► ]│
 └───────────────────────────────┴───────────────────────────────┘
 ```
 
 ATBCmder solves this through the **Source-Target Dual-Panel Paradigm**:
+
 - **Constant Orientation**: Two independent directory views are visible side-by-side at all times.
 - **Predictable Directional Operations**: When you trigger Copy (`F5`) or Move (`F6`), ATBCmder automatically transfers items from the **Active Panel** (where your cursor is) to the **Inactive Panel** (the opposite view). No dragging, no guessing, no searching for hidden destination windows.
 - **Keyboard Velocity**: Keep your hands on the keyboard. Jump through directories, select files with wildcards, inspect archives, and execute batch transforms in milliseconds.
@@ -43,9 +44,9 @@ ATBCmder organizes power into a clean, intuitive layout designed to give you ins
 ┌──────────────────────────────────────────────────────────────────────────────────────────┐
 │ [1] Menu Bar: File   Mark   Commands   Show   Configuration   Help                       │
 ├──────────────────────────────────────────────────────────────────────────────────────────┤
-│ [2] Main Toolbar:  [🔍 Search]  [⚡ Queue]  [⚙️ Preferences]  [📁 Drive Bar]              │
+│ [2] Main Toolbar:  [🔍 Search]  [⚡ Queue]  [⚙️ Preferences]  [📁 Drive Bar]             │
 ├─────────────────────────────────────────────┬────────────────────────────────────────────┤
-│ [3] Breadcrumbs: 🏠 > Users > brain > work │ [3] Breadcrumbs: 💾 > Volumes > Backup     │
+│ [3] Breadcrumbs: 🏠 > Users > brain > work  │ [3] Breadcrumbs: 💾 > Volumes > Backup     │
 ├─────────────────────────────────────────────┼────────────────────────────────────────────┤
 │ [4] Tab Bar: [Project Alpha ✕] [Docs] [+]   │ [4] Tab Bar: [2026 Archive ✕] [+]          │
 ├──────────────────────────────────────┬──────┼────────────────────────────────────────────┤
@@ -58,7 +59,7 @@ ATBCmder organizes power into a clean, intuitive layout designed to give you ins
 │ 📄 config.json            2.1 KB     │  E   │ 📦 backup_bundle.zip           128.4 MB    │
 │                                      │      │                                            │
 ├──────────────────────────────────────┴──────┴────────────────────────────────────────────┤
-│ [7] Status Bar: 6 items | 2 selected (10.5 KB)    │ Drive: 142.6 GB free / 494.3 GB total│
+│ [7] Status Bar: 6 items | 2 selected (10.5 KB)   │ Drive: 142.6 GB free / 494.3 GB total │
 └──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 

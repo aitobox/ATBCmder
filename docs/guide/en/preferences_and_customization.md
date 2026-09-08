@@ -2,7 +2,7 @@
 
 A truly efficient file manager must adapt to your workflow, not force you to adapt to its defaults. Every engineer, system administrator, digital archivist, and creative professional brings distinct muscle memory, display requirements, and operational habits: some rely strictly on orthodox Norton Commander / Total Commander function keys (`F1`–`F10`), while others expect native macOS shortcuts (`Cmd+C`, `Cmd+V`, `Cmd+O`); some demand dynamic column auto-fitting with sub-pixel typographic metrics, while others need rigid, fixed column boundaries; some require aggressive real-time filesystem event monitoring, while others run across high-latency network shares where passive polling is mandatory.
 
-ATBCmder v1.7.0 is engineered from the ground up for total configurability. Through its modular **Preferences Dialog** (`Cmd+,` / `⌘,` / `cm_Options`), intuitive **Hotkey Editor** with real-time conflict detection, intelligent **Column Auto-Fitting Engine**, customizable **File Associations** with external token macros, and portable **ZIP Configuration Bundles** (`cm_ExportConfiguration`), ATBCmder lets you fine-tune every dimension of your dual-panel environment and carry your tailored setup seamlessly across all your Mac systems.
+ATBCmder is engineered from the ground up for total configurability. Through its modular **Preferences Dialog** (`Cmd+,` / `⌘,` / `cm_Options`), intuitive **Hotkey Editor** with real-time conflict detection, intelligent **Column Auto-Fitting Engine**, customizable **File Associations** with external token macros, and portable **ZIP Configuration Bundles** (`cm_ExportConfiguration`), ATBCmder lets you fine-tune every dimension of your dual-panel environment and carry your tailored setup seamlessly across all your Mac systems.
 
 ---
 
@@ -12,7 +12,7 @@ ATBCmder centralizes all user settings into a unified preferences architecture c
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                          ATBCMDER PREFERENCES CENTER (Cmd+,)                          │
+│                          ATBCMDER PREFERENCES CENTER (Cmd+,)                           │
 ├──────────────────────┬─────────────────────────────────────────────────────────────────┤
 │  CATEGORY NAVIGATION │  ACTIVE CONFIGURATION PAGE                                      │
 ├──────────────────────┼─────────────────────────────────────────────────────────────────┤
@@ -32,9 +32,9 @@ ATBCmder centralizes all user settings into a unified preferences architecture c
 │  • Middle Toolbar    │  Date/Time Format:                                              │
 │  • Log               │  Long Format: [ %Y-%m-%d %H:%M:%S                             ] │
 │  • Quick Search      │                                                                 │
-│  • Semantic Filter   │  [ Revert Changes ]                     [ Apply ] [ OK ] [Cancel]│
+│  • Semantic Filter   │  [ Revert Changes ]                   [ Apply ] [ OK ] [Cancel] │
 ├──────────────────────┴─────────────────────────────────────────────────────────────────┤
-│  CONFIG BACKEND:  atbcmder.xml  |  atbcmder_hotkeys.xml  |  favtabs.xml  |  hotlist.xml │
+│  CONFIG BACKEND:  atbcmder.xml  |  atbcmder_hotkeys.xml  |  favtabs.xml  |  hotlist.xml│
 │  PORTABILITY:     cm_ExportConfiguration (ZIP)  ➔  cm_ImportConfiguration (ZIP)        │
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -85,7 +85,7 @@ The Preferences dialog utilizes a master-detail split layout designed for clarit
 │  [ Auto Refresh ]    File monitoring events, polling, background sleep     │
 │  [ Operations ]      Collision defaults (overwrite/rename), permissions    │
 │  [ Packer ]          Archive formats (ZIP, 7Z, TAR), external binaries     │
-│  [ Directory Hotlist]Bookmarks management, target panels, drag-and-drop   │
+│  [ Directory Hotlist]Bookmarks management, target panels, drag-and-drop    │
 │  [ Favorite Tabs ]   Dual-panel workspace sets, layout persistence         │
 │  [ Editor ]          Internal code editor typography, external editor CLI  │
 │  [ Viewer ]          Universal Lister fonts, image rendering, external CLI │
@@ -153,8 +153,8 @@ Keyboard efficiency is the core philosophy of dual-panel file management. ATBCmd
 ├──────────────────────┼────────────────────────┼───────────────────┼────────────────────┤
 │ cm_Copy              │ Copy Files or Folders  │ F5                │ Cmd+C              │
 │ cm_CopySamePanel     │ Duplicate File in Pane │ Shift+F5          │ Cmd+D              │
-│ cm_CopyRightPanel     │ Copy to Right Panel    │ Alt+F5            │                    │
-│ cm_CopyFullNamesToClip│ Copy Full Path Names   │ Ctrl+Shift+C      │ Cmd+Opt+C          │
+│ cm_CopyRightPanel     │ Copy to Right Panel    │ Alt+F5            │                   │
+│ cm_CopyFullNamesToClip│ Copy Full Path Names   │ Ctrl+Shift+C      │ Cmd+Opt+C         │
 ├──────────────────────┴────────────────────────┴───────────────────┴────────────────────┤
 │  [ Edit Shortcut... ]           [ Clear Shortcuts ]            [ Reset to Defaults ]   │
 └────────────────────────────────────────────────────────────────────────────────────────┘
@@ -401,6 +401,7 @@ High-churn directories—such as `node_modules`, Git metadata repositories (`.gi
    /Users/username/Developer/linux/.git
    /Volumes/ProductionNAS/RenderingQueue
    ```
+
 3. Click **Apply**. ATBCmder ignores filesystem events occurring inside these path trees, eliminating unwanted UI refreshes and CPU spikes.
 
 ---
@@ -488,6 +489,7 @@ Toolbar items are organized in a hierarchical tree supporting three element type
 
 #### The Built-in Icon Picker (`IconPickerDialog`)
 When configuring custom buttons, click the icon preview button to open the integrated **Icon Picker**:
+
 - Features an instant search filter across hundreds of bundled SVG and PNG icons.
 - Displays icons in a uniform grid with high-resolution preview and asset stem names.
 
@@ -498,7 +500,7 @@ When configuring custom buttons, click the icon preview button to open the integ
 │ Search: [ terminal                                                   ] │
 ├──────────────────────────────────────────────────────┬─────────────────┤
 │  ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐ │ PREVIEW:        │
-│  │ 💻 │   │ 🖥️ │   │ ⌨️ │   │ ⚙️ │   │ 📁 │   │ 🔍 │ │                 │
+│  │ 💻 │   │ 🖥️ │   │ ⌨️ │   │ ⚙️ │   │ 📁 │   │ 🔍 │ │                  │
 │  └────┘   └────┘   └────┘   └────┘   └────┘   └────┘ │      💻         │
 │  cm_RunTerm  console  terminal  bash   sh      zsh   │                 │
 │  ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐ │ Name: cm_RunTerm│
@@ -611,6 +613,7 @@ chezmoi add ~/Library/Preferences/atbcmder/atbcmder_hotkeys.xml
 
 ### Pro Tip 2: High-Performance Network Watcher Tuning
 When working across enterprise SMB/NFS file servers containing millions of files, active recursive event monitoring can cause network congestion.
+
 1. Open **Preferences ➔ Auto Refresh**.
 2. Uncheck **When size, date or attributes change**.
 3. Set **Polling interval** to `15` or `30` seconds.

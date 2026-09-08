@@ -4,6 +4,7 @@ import logging
 import os
 import shutil
 import tempfile
+import weakref
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,50 @@ import atbcmder.vfs.vfs_config as vfs_cfg_mod
 from atbcmder.vfs.vfs_config import VFSConfig
 
 logger = logging.getLogger(__name__)
+
+# ---------------------------------------------------------------------------
+# Qt/UI Object Lifecycle Tracking via WeakSet (O(1) instead of gc.get_objects())
+# ---------------------------------------------------------------------------
+_TRACKED_MAIN_WINDOWS: weakref.WeakSet = weakref.WeakSet()
+_TRACKED_TABLE_VIEWS: weakref.WeakSet = weakref.WeakSet()
+_TRACKED_FS_MODELS: weakref.WeakSet = weakref.WeakSet()
+
+
+def _install_lifecycle_trackers() -> None:
+    """Instrument UI and model classes to track instances via WeakSet."""
+    try:
+        from atbcmder.ui.main_window import MainWindow
+        orig_mw_init = MainWindow.__init__
+        def mw_init(self, *args, **kwargs):
+            _TRACKED_MAIN_WINDOWS.add(self)
+            return orig_mw_init(self, *args, **kwargs)
+        MainWindow.__init__ = mw_init
+    except Exception:
+        pass
+
+    try:
+        from atbcmder.ui.file_panel import FileTableView
+        orig_tv_init = FileTableView.__init__
+        def tv_init(self, *args, **kwargs):
+            _TRACKED_TABLE_VIEWS.add(self)
+            return orig_tv_init(self, *args, **kwargs)
+        FileTableView.__init__ = tv_init
+    except Exception:
+        pass
+
+    try:
+        from atbcmder.core.fs_model import FileSystemModel
+        orig_fsm_init = FileSystemModel.__init__
+        def fsm_init(self, *args, **kwargs):
+            _TRACKED_FS_MODELS.add(self)
+            return orig_fsm_init(self, *args, **kwargs)
+        FileSystemModel.__init__ = fsm_init
+    except Exception:
+        pass
+
+
+_install_lifecycle_trackers()
+
 
 # ---------------------------------------------------------------------------
 # Global user config backup and restoration
@@ -167,11 +212,9 @@ def _isolate_config_global(tmp_path, monkeypatch):
 
     # Clean up any pending timers / views before un-monkeypatching
     try:
-        from atbcmder.ui.file_panel import FileTableView
-        for obj in list(gc.get_objects()):
-            if isinstance(obj, FileTableView):
-                if hasattr(obj, "_persist_timer") and obj._persist_timer.isActive():
-                    obj._persist_timer.stop()
+        for obj in list(_TRACKED_TABLE_VIEWS):
+            if hasattr(obj, "_persist_timer") and obj._persist_timer.isActive():
+                obj._persist_timer.stop()
     except Exception:
         pass
 
@@ -243,34 +286,38 @@ def _cleanup_i18n():
 def _cleanup_main_windows():
     """Ensure all MainWindow instances, FileTableViews, and FileSystemModels are shut down cleanly after each test."""
     yield
-    from atbcmder.ui.main_window import MainWindow
-    from atbcmder.ui.file_panel import FileTableView
-    from atbcmder.core.fs_model import FileSystemModel
 
-    for obj in list(gc.get_objects()):
+    for obj in list(_TRACKED_MAIN_WINDOWS):
         try:
-            if isinstance(obj, MainWindow):
-                for p in [getattr(obj, "left_panel", None), getattr(obj, "right_panel", None)]:
-                    if p and hasattr(p, "tabs"):
-                        for tab in p.tabs:
-                            if hasattr(tab, "model") and tab.model:
-                                tab.model.shutdown()
-                            view = getattr(tab, "view", None)
-                            if view and hasattr(view, "_persist_timer") and view._persist_timer.isActive():
-                                view._persist_timer.stop()
-                try:
-                    obj.close()
-                except Exception:
-                    pass
-            elif isinstance(obj, FileTableView):
-                if hasattr(obj, "_persist_timer") and obj._persist_timer.isActive():
-                    obj._persist_timer.stop()
-                try:
-                    obj.close()
-                except Exception:
-                    pass
-            elif isinstance(obj, FileSystemModel):
-                obj.shutdown()
+            for p in [getattr(obj, "left_panel", None), getattr(obj, "right_panel", None)]:
+                if p and hasattr(p, "tabs"):
+                    for tab in p.tabs:
+                        if hasattr(tab, "model") and tab.model:
+                            tab.model.shutdown()
+                        view = getattr(tab, "view", None)
+                        if view and hasattr(view, "_persist_timer") and view._persist_timer.isActive():
+                            view._persist_timer.stop()
+            try:
+                obj.close()
+            except Exception:
+                pass
+        except (ReferenceError, RuntimeError, Exception):
+            pass
+
+    for obj in list(_TRACKED_TABLE_VIEWS):
+        try:
+            if hasattr(obj, "_persist_timer") and obj._persist_timer.isActive():
+                obj._persist_timer.stop()
+            try:
+                obj.close()
+            except Exception:
+                pass
+        except (ReferenceError, RuntimeError, Exception):
+            pass
+
+    for obj in list(_TRACKED_FS_MODELS):
+        try:
+            obj.shutdown()
         except (ReferenceError, RuntimeError, Exception):
             pass
 

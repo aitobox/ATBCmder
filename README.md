@@ -1,5 +1,7 @@
 # ATBCmder 🚀
 
+[![CI](https://github.com/aitobox/ATBCmder/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/aitobox/ATBCmder/actions/workflows/test.yml)
+
 > **Two panels. Zero clicks.**
 >
 > **平台支持**：macOS 12.0+（仅支持 Apple Silicon / ARM64 芯片，暂不支持 Intel x86_64 架构）

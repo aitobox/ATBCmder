@@ -1135,8 +1135,8 @@ class MainWindow(QMainWindow):
 
         # Retranslate F-keys
         if hasattr(self, '_fkey_buttons'):
-            for label, btn in self._fkey_buttons:
-                btn.setText(tr(label))
+            for msgid, btn in self._fkey_buttons:
+                btn.setText(tr(msgid))  # i18n: dynamic
 
         # Retranslate status bars
         self.left_panel.current_model().update_status()
@@ -2245,24 +2245,24 @@ class MainWindow(QMainWindow):
 
     def _init_fkeys(self) -> None:
         fkeys = [
-            (tr("F3 View"), self.cmd_View),
-            (tr("F4 Edit"), self.cmd_Edit),
-            (tr("F5 Copy"), self.cmd_Copy),
-            (tr("F6 Move"), self.cmd_Move),
-            (tr("F7 Mkdir"), self.cmd_MakeDir),
-            (tr("F8 Delete"), self.cmd_Delete),
-            (tr("F9 Refresh"), self.cmd_Refresh),
-            (tr("F10 Exit"), self.close)
+            (tr("F3 View"), "F3 View", self.cmd_View),
+            (tr("F4 Edit"), "F4 Edit", self.cmd_Edit),
+            (tr("F5 Copy"), "F5 Copy", self.cmd_Copy),
+            (tr("F6 Move"), "F6 Move", self.cmd_Move),
+            (tr("F7 Mkdir"), "F7 Mkdir", self.cmd_MakeDir),
+            (tr("F8 Delete"), "F8 Delete", self.cmd_Delete),
+            (tr("F9 Refresh"), "F9 Refresh", self.cmd_Refresh),
+            (tr("F10 Exit"), "F10 Exit", self.close)
         ]
 
         self._fkey_buttons = []
-        for label, slot in fkeys:
-            btn = QPushButton(label, self)
+        for initial_label, msgid, slot in fkeys:
+            btn = QPushButton(initial_label, self)
             btn.setObjectName("FKeyButton")
             btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             btn.clicked.connect(slot)
             self.fkeys_layout.addWidget(btn)
-            self._fkey_buttons.append((label, btn))
+            self._fkey_buttons.append((msgid, btn))
 
     def _toggle_show_hidden(self, checked: bool) -> None:
         self.left_panel.current_model().set_show_hidden(checked)

@@ -146,3 +146,73 @@ def test_trash_unavailable_dialog(qtbot):
     dlg._on_accept()
     assert dlg.resolution == "delete"
     assert dlg.apply_to_all is True
+
+
+def test_main_window_fkeys_dynamic_retranslation(qapp):
+    """Test that bottom function key labels (F3-F10) dynamically switch when changing language."""
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.ui.options.options_dialog import OptionsDialog
+    from atbcmder.core.config import Config
+
+    # Start with Chinese locale
+    i18n.setup(language="zh_CN")
+    window = MainWindow()
+    try:
+        # 1. Initial zh_CN labels
+        texts_zh = [btn.text() for _, btn in window._fkey_buttons]
+        assert "F3 查看" in texts_zh
+        assert "F4 编辑" in texts_zh
+        assert "F5 复制" in texts_zh
+        assert "F6 移动" in texts_zh
+        assert "F7 新建目录" in texts_zh
+        assert "F8 删除" in texts_zh
+        assert "F9 刷新" in texts_zh
+        assert "F10 退出" in texts_zh
+
+        # 2. Dynamic live reload to English
+        i18n.change_language("en")
+        texts_en = [btn.text() for _, btn in window._fkey_buttons]
+        assert "F3 View" in texts_en
+        assert "F4 Edit" in texts_en
+        assert "F5 Copy" in texts_en
+        assert "F6 Move" in texts_en
+        assert "F7 Mkdir" in texts_en
+        assert "F8 Delete" in texts_en
+        assert "F9 Refresh" in texts_en
+        assert "F10 Exit" in texts_en
+
+        # 3. Dynamic live reload to Russian
+        i18n.change_language("ru")
+        texts_ru = [btn.text() for _, btn in window._fkey_buttons]
+        assert "F3 Посмотреть" in texts_ru
+        assert "F5 Копировать" in texts_ru
+        assert "F10 Выход" in texts_ru
+
+        # 4. Language switch through OptionsDialog
+        dlg = OptionsDialog(window)
+        try:
+            lang_pages = [p for p in dlg._pages if getattr(p, "page_title", "") == "Language"]
+            assert len(lang_pages) == 1
+            lang_page = lang_pages[0]
+            idx_zh = lang_page._lang_combo.findData("zh_CN")
+            assert idx_zh >= 0
+            lang_page._lang_combo.setCurrentIndex(idx_zh)
+            dlg._on_apply()
+
+            texts_zh_applied = [btn.text() for _, btn in window._fkey_buttons]
+            assert "F3 查看" in texts_zh_applied
+            assert "F5 复制" in texts_zh_applied
+        finally:
+            dlg.setParent(None)
+            import shiboken6
+            if shiboken6.isValid(dlg):
+                shiboken6.delete(dlg)
+
+    finally:
+        i18n.change_language("en")
+        window._i18n_unsub()
+        window.setParent(None)
+        import shiboken6
+        if shiboken6.isValid(window):
+            shiboken6.delete(window)
+        qapp.processEvents()

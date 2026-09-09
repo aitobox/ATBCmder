@@ -31,6 +31,9 @@ def test_main_window_tray_visibility_toggle(qtbot, monkeypatch):
     monkeypatch.setattr(win.tray_icon, "hide", dummy_hide)
     monkeypatch.setattr(win.tray_icon, "isVisible", dummy_is_visible)
     
+    from PySide6.QtWidgets import QSystemTrayIcon
+    monkeypatch.setattr(QSystemTrayIcon, "isSystemTrayAvailable", lambda: True)
+    
     Config().set("ui", "minimize_to_tray", True)
     win._minimize_to_tray_enabled = True
     win.show()

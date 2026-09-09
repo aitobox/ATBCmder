@@ -35,6 +35,12 @@ from atbcmder.ui.universal_viewer.epub_panel import (
 # Structural tests (no real EPUB needed)
 # ===========================================================================
 
+
+@pytest.fixture(autouse=True)
+def _force_ebook_available(monkeypatch):
+    import atbcmder.ui.universal_viewer.epub_panel as epub_panel_mod
+    monkeypatch.setattr(epub_panel_mod, "EBOOK_AVAILABLE", True)
+
 class TestDataclassStructure:
     """Verify that all required dataclass fields exist."""
 

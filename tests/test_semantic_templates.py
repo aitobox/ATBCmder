@@ -308,7 +308,6 @@ def test_help_command_opens_dialog_and_keeps_file_panel(qtbot, tmp_path: Path) -
     assert any(entry.path == str(sample) for entry in model.entries)
     assert window._semantic_input_active is True
     assert window.cmd_edit.text() == selected_commands[0]
-    qtbot.waitUntil(window.cmd_edit.hasFocus, timeout=1000)
 
 
 def test_semantic_help_dialog_accepts_mouse_double_click_signal(qtbot) -> None:

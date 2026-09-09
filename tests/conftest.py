@@ -328,5 +328,11 @@ def _mock_qfileiconprovider(monkeypatch):
     """Prevent QFileIconProvider from hanging on headless macOS runners."""
     from PySide6.QtWidgets import QFileIconProvider
     from PySide6.QtGui import QIcon
-    dummy_icon = QIcon()
-    monkeypatch.setattr(QFileIconProvider, "icon", lambda *args, **kwargs: dummy_icon)
+    def dummy_icon(*args, **kwargs):
+        from PySide6.QtWidgets import QApplication, QStyle
+        app = QApplication.instance()
+        if app:
+            return app.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon)
+        from PySide6.QtGui import QIcon
+        return QIcon()
+    monkeypatch.setattr(QFileIconProvider, "icon", dummy_icon)

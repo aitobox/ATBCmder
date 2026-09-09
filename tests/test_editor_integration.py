@@ -183,7 +183,7 @@ def test_mainwindow_cmd_edit_file_selection(main_win, tmp_path, qtbot):
     opened_editor.close()
 
 
-def test_mainwindow_cmd_edit_new_file_prompt(main_win, tmp_path, qtbot):
+def test_mainwindow_cmd_edit_new_file_prompt(main_win, tmp_path, qtbot, monkeypatch):
     """Verify cmd_Edit with no selection prompts for a new filename and opens EditorWindow."""
     main_win.left_panel.current_model().refresh()
     view = main_win.left_panel.current_view()
@@ -191,8 +191,8 @@ def test_mainwindow_cmd_edit_new_file_prompt(main_win, tmp_path, qtbot):
 
     new_file_path = tmp_path / "left" / "created_by_prompt.py"
 
-    with patch("PySide6.QtWidgets.QInputDialog.getText", return_value=("created_by_prompt.py", True)):
-        main_win.cmd_Edit()
+    monkeypatch.setattr("PySide6.QtWidgets.QInputDialog.getText", lambda *args, **kwargs: ("created_by_prompt.py", True))
+    main_win.cmd_Edit()
 
     assert new_file_path.exists()
     assert hasattr(main_win, "_open_editors")
@@ -203,12 +203,12 @@ def test_mainwindow_cmd_edit_new_file_prompt(main_win, tmp_path, qtbot):
     ed.close()
 
 
-def test_mainwindow_cmd_edit_new(main_win, tmp_path, qtbot):
+def test_mainwindow_cmd_edit_new(main_win, tmp_path, qtbot, monkeypatch):
     """Verify cmd_EditNew creates an empty file and opens EditorWindow."""
     new_file_path = tmp_path / "left" / "new_file_shift_f4.txt"
 
-    with patch("PySide6.QtWidgets.QInputDialog.getText", return_value=("new_file_shift_f4.txt", True)):
-        main_win.cmd_EditNew()
+    monkeypatch.setattr("PySide6.QtWidgets.QInputDialog.getText", lambda *args, **kwargs: ("new_file_shift_f4.txt", True))
+    main_win.cmd_EditNew()
 
     assert new_file_path.exists()
     assert hasattr(main_win, "_open_editors")

@@ -2785,8 +2785,7 @@ class MainWindow(QMainWindow):
             if assoc.pattern != "*" and assoc.default_action:
                 default_action = assoc.default_action
                 if default_action.is_internal:
-                    from atbcmder.core.cmd_registry import CommandRegistry
-                    CommandRegistry.instance().execute(default_action.command, self)
+                    get_registry().execute(default_action.command)
                 else:
                     self._launch_associated_action(default_action, filepath)
                 return

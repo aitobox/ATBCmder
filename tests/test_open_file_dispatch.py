@@ -17,9 +17,17 @@ def main_win(app):
         yield win
         win.close()
 
-def test_open_file_supported_format_opens_viewer(main_win, tmp_path):
+def test_open_file_supported_format_opens_viewer(main_win, tmp_path, qtbot):
     txt_file = tmp_path / "test.txt"
     txt_file.write_text("Hello World", encoding="utf-8")
+    
+    model = main_win.active_panel.current_model()
+    view = main_win.active_panel.current_view()
+    model.navigate_to(str(tmp_path))
+    
+    qtbot.waitUntil(lambda: any(e.name == "test.txt" for e in model.entries), timeout=2000)
+    row = next(i for i, e in enumerate(model.entries) if e.name == "test.txt")
+    view.setCurrentIndex(model.index(row, 0))
 
     with patch.object(main_win, "_show_viewer") as mock_show:
         main_win._open_file(str(txt_file))

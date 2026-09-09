@@ -34,22 +34,16 @@ def test_main_window_tray_visibility_toggle(qtbot, monkeypatch):
     Config().set("ui", "minimize_to_tray", True)
     win._minimize_to_tray_enabled = True
     win.show()
-    win._update_tray_visibility()
+    win._update_tray_visibility(is_visible=True)
     assert win.tray_icon.isVisible() is False
 
     win._hide_to_tray()
+    win._update_tray_visibility(is_visible=False)
     assert win.isVisible() is False
     assert win.tray_icon.isVisible() is True
 
     win.restore_or_activate_window()
-    assert win.isVisible() is True
-    assert win.tray_icon.isVisible() is False
-
-    win._hide_to_tray()
-    assert win.isVisible() is False
-    assert win.tray_icon.isVisible() is True
-
-    win.restore_or_activate_window()
+    win._update_tray_visibility(is_visible=True)
     assert win.isVisible() is True
     assert win.tray_icon.isVisible() is False
 

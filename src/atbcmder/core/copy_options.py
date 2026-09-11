@@ -56,6 +56,30 @@ class CopyOptions:
             d["follow_links"] = "default"
         return d
 
+    @classmethod
+    def from_dict(cls, d: dict) -> CopyOptions:
+        fl = d.get("follow_links")
+        if fl == "default":
+            fl = None
+        elif fl is not None:
+            fl = bool(fl)
+        return cls(
+            conflict_file=d.get("conflict_file", ConflictMode.ASK),
+            conflict_dir=d.get("conflict_dir", ConflictMode.ASK),
+            conflict_attr=d.get("conflict_attr", ConflictMode.ASK),
+            check_free_space=bool(d.get("check_free_space", True)),
+            reserve_space=bool(d.get("reserve_space", True)),
+            follow_links=fl,
+            correct_links=bool(d.get("correct_links", False)),
+            copy_attributes=bool(d.get("copy_attributes", True)),
+            drop_readonly=bool(d.get("drop_readonly", False)),
+            copy_date_time=bool(d.get("copy_date_time", True)),
+            copy_ownership=bool(d.get("copy_ownership", False)),
+            exclude_empty_dirs=bool(d.get("exclude_empty_dirs", True)),
+            verify=bool(d.get("verify", False)),
+            verify_algorithm=d.get("verify_algorithm", "sha256"),
+        )
+
 
 def from_config() -> CopyOptions:
     """Build a CopyOptions instance from the persisted Config operations block."""

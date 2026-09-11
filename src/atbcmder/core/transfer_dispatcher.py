@@ -28,7 +28,7 @@ def should_use_process_worker(
     return False
 
 class ProcessTransferWorker(QThread):
-    progress = Signal(str, int, int)
+    progress = Signal(str, object, object)
     progress_detailed = Signal(str, float, float, int, int, float, float)
     finished = Signal(bool, str)
     conflict_detected = Signal(str, str)
@@ -97,7 +97,10 @@ class ProcessTransferWorker(QThread):
             cmd = [sys.executable, "--worker"]
 
         env = dict(os.environ)
-        env["PYTHONPATH"] = "src"
+        # Ensure PYTHONPATH includes project src directory regardless of cwd
+        src_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+        existing_pythonpath = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = f"{src_dir}:{existing_pythonpath}" if existing_pythonpath else src_dir
         env["PYTHONIOENCODING"] = "utf-8"
 
         try:
@@ -132,11 +135,13 @@ class ProcessTransferWorker(QThread):
                 "dest": self.dest_dir,
                 "move": self.move,
                 "low_impact": self.low_impact,
+                "options": self.options.to_dict() if self.options else None,
             }
         )
         self.process.stdin.write(start_msg)
         self.process.stdin.flush()
 
+        finished_emitted = False
         start_time = time.time()
         for line in self.process.stdout:
             try:
@@ -162,22 +167,35 @@ class ProcessTransferWorker(QThread):
                         self.progress.emit(file_path, bytes_done, total_bytes)
                         self.progress_detailed.emit(
                             file_path,
-                            bytes_done,
-                            total_bytes,
+                            float(bytes_done),
+                            float(total_bytes),
                             1, 1,
-                            speed,
-                            eta,
+                            float(speed),
+                            float(eta),
                         )
                 elif evt == "conflict":
                     self.conflict_detected.emit(payload.get("src", ""), payload.get("dest", ""))
                 elif evt == "finished":
+                    finished_emitted = True
                     success = payload.get("success", False)
                     msg = payload.get("message", "")
                     self.finished.emit(success, msg)
                     break
             except Exception as e:
+                finished_emitted = True
                 self.finished.emit(False, str(e))
                 break
+
+        if not finished_emitted:
+            err_msg = ""
+            if self.process and self.process.stderr:
+                try:
+                    stderr_data = self.process.stderr.read()
+                    if stderr_data:
+                        err_msg = stderr_data.strip()
+                except Exception:
+                    pass
+            self.finished.emit(False, err_msg or "Transfer process terminated unexpectedly")
 
     def cancel(self) -> None:
         if self.process and self.process.poll() is None:

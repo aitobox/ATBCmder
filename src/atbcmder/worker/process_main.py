@@ -94,7 +94,35 @@ def main() -> None:
 
             engine.total_bytes = sum(engine.scan_size(s) for s in sources)
 
-            options = CopyOptions()
+            options_data = payload.get("options")
+            if options_data and isinstance(options_data, dict):
+                options = CopyOptions.from_dict(options_data)
+            else:
+                options = CopyOptions()
+
+            # Pre-check free space if enabled
+            if options.check_free_space and engine.total_bytes > 0:
+                is_same_fs_move = False
+                if move and sources:
+                    try:
+                        src_stat = os.stat(sources[0])
+                        dest_stat = os.stat(dest)
+                        if src_stat.st_dev == dest_stat.st_dev:
+                            is_same_fs_move = True
+                    except OSError:
+                        pass
+                if not is_same_fs_move:
+                    try:
+                        check_target = dest if os.path.exists(dest) else os.path.dirname(dest)
+                        if check_target and os.path.exists(check_target):
+                            import shutil
+                            disk = shutil.disk_usage(check_target)
+                            if disk.free < engine.total_bytes:
+                                send_event("finished", success=False, message=f"Insufficient space: need {engine.total_bytes} bytes, have {disk.free} bytes")
+                                return
+                    except OSError:
+                        pass
+
             success_all = True
             for src in sources:
                 if engine.cancelled:

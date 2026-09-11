@@ -197,7 +197,7 @@ class DownloadWorker(QThread):
         error:    Emitted with a human-readable message on failure.
     """
 
-    progress = Signal(int, int)  # downloaded, total
+    progress = Signal(object, object)  # downloaded, total (object avoids int32 overflow)
     finished = Signal(str)  # dest_path
     error = Signal(str)
 

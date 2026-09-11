@@ -13,7 +13,7 @@ from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
 
 
 class NetworkTransferWorker(BaseTransferWorker):
-    progress = Signal(str, int, int)
+    progress = Signal(str, object, object)
 
     def __init__(
         self,

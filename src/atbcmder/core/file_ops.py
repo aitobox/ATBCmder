@@ -36,7 +36,7 @@ class FileOpResult:
 class CopyMoveWorker(BaseTransferWorker):
     """Background worker for copy/move operations."""
 
-    progress = Signal(str, int, int)   # current_file, done, total (for compatibility)
+    progress = Signal(str, object, object)   # current_file, done, total (for compatibility, object avoids int32 overflow)
     progress_detailed = Signal(str, float, float, int, int, float, float)  # name, bytes_done, bytes_total, files_done, files_total, speed_bps, eta_seconds
     finished = Signal(bool, str)       # success, message
     conflict_detected = Signal(str, str)

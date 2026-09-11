@@ -34,7 +34,7 @@ class VerifyWorker(QThread):
     """Background worker that verifies source/dest file pairs by checksum."""
 
     # (current_pair_label, index, total)
-    progress = Signal(str, int, int)
+    progress = Signal(str, object, object)
     # (success: bool, message: str) — message lists any mismatches
     finished_verify = Signal(bool, str)
 

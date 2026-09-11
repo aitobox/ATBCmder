@@ -30,14 +30,14 @@ class ProcessIOEngine:
         self.total_bytes = 0
 
         if is_remote:
-            self.buffer_size = 65536  # 64KB for remote/network shares
+            self.buffer_size = 262144  # 256KB default for remote/network shares
         else:
-            self.buffer_size = 262144  # 256KB for local disk
+            self.buffer_size = 524288  # 512KB default for local disk
 
         if low_impact:
             self.yield_delay = 0.015  # 15ms sleep between chunks
         else:
-            self.yield_delay = 0.001  # 1ms active GIL yield
+            self.yield_delay = 0.0  # Dedicated worker process does not need artificial sleep
 
     def scan_size(self, path: str) -> int:
         """Calculate total size of a file or directory tree."""
@@ -316,11 +316,13 @@ class ProcessIOEngine:
                     except OSError:
                         pass
 
+                active_buffer_size = max(self.buffer_size, 1024 * 1024) if file_size > 50 * 1024 * 1024 else self.buffer_size
+
                 while not self.cancelled:
                     while self.paused and not self.cancelled:
                         time.sleep(0.1)
 
-                    chunk = fsrc.read(self.buffer_size)
+                    chunk = fsrc.read(active_buffer_size)
                     if not chunk:
                         break
                     fdst.write(chunk)
@@ -354,6 +356,13 @@ class ProcessIOEngine:
                 try:
                     shutil.copystat(src, dest)
                 except OSError:
+                    pass
+
+            if options.copy_attributes:
+                try:
+                    from atbcmder.platform.macos_xattr import copy_xattrs
+                    copy_xattrs(src, dest)
+                except Exception:
                     pass
 
             if is_move and not self.cancelled:

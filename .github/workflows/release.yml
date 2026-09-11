@@ -27,7 +27,7 @@ jobs:
             type: dmg
             arch: arm64
           - target: dmg-x86_64
-            os: macos-13
+            os: macos-12
             type: dmg
             arch: x86_64
           - target: store-arm64
@@ -35,7 +35,7 @@ jobs:
             type: store
             arch: arm64
           - target: store-x86_64
-            os: macos-13
+            os: macos-12
             type: store
             arch: x86_64
 

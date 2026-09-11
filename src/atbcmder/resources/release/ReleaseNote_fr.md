@@ -1,7 +1,14 @@
-CurrentVersion: 1.7.0
+CurrentVersion: 1.8.0
 
 Release Note:
 ===========
+
+## 1.8.0 (2026-09-11)
+
+- Associations de fichiers intelligentes et applications externes : Nouveau système de gestion des associations (`extassoc.xml`) pour définir des actions et des éditeurs/visionneuses externes par extension ; bascule intelligente vers macOS LaunchServices et boîte de dialogue "Ouvrir avec"
+- Transfert de fichiers volumineux et protection anti-dépassement 64 bits : Élimination complète des dépassements d'entier 32 bits dans les signaux de progression pour les fichiers de plus de 2 Go sur volumes montés et partages réseau
+- Hiérarchie d'échappement ESC unifiée dans le visualiseur : Fermeture étagée via la touche Échap (barre de recherche → filtre actif → plein écran → fermeture de fenêtre) pour éliminer les conflits et optimiser la navigation
+- Retransduction dynamique en direct : La barre des touches de fonction inférieures (F3 à F8) se réactualise immédiatement lors d'un changement de langue sans redémarrage
 
 ## 1.7.0 (2026-09-06)
 

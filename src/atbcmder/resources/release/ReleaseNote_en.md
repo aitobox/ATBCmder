@@ -1,7 +1,14 @@
-CurrentVersion: 1.7.0
+CurrentVersion: 1.8.0
 
 Release Note:
 ===========
+
+## 1.8.0 (2026-09-11)
+
+- Smart File Associations & External Apps: Introduced standalone file associations management (`extassoc.xml`) allowing custom actions, external viewers, and editors per extension; integrated smart fallback to macOS LaunchServices and a dedicated "Open With" dialog
+- Large File Transfer & 64-bit Overflow Protection: Completely eliminated 32-bit integer overflow issues in progress signals and text panel sliders, ensuring seamless transfers and accurate progress reporting for files larger than 2GB across mounted volumes and network shares
+- Unified Viewer ESC Navigation Hierarchy: Standardized ESC key handling across all preview panels with tiered dismissals (search bar → active filter → fullscreen → close window), eliminating shortcut collisions and optimizing rapid file switching
+- Real-Time Dynamic Localization: Bottom function key bar (F3–F8) now instantly retranslates upon language changes in Preferences without requiring an application restart
 
 ## 1.7.0 (2026-09-06)
 

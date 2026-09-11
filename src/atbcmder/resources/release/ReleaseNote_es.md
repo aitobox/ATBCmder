@@ -1,7 +1,14 @@
-CurrentVersion: 1.7.0
+CurrentVersion: 1.8.0
 
 Release Note:
 ===========
+
+## 1.8.0 (2026-09-11)
+
+- Asociaciones de archivos inteligentes y apps externas: Nuevo sistema de asociaciones (`extassoc.xml`) para configurar acciones, editores y visores externos por extensión; alternancia inteligente con macOS LaunchServices y diálogo "Abrir con"
+- Transferencia de archivos grandes y protección contra desbordamiento de 64 bits: Eliminación de desbordamientos de enteros de 32 bits en señales de progreso para garantizar transferencias fluidas de archivos superiores a 2 GB
+- Jerarquía unificada de salida con tecla ESC en visor: Control escalonado de la tecla ESC (barra de búsqueda → filtro → pantalla completa → cerrar ventana) para evitar conflictos de atajos
+- Localización dinámica en tiempo real: La barra de teclas de función inferior (F3–F8) se actualiza de inmediato al cambiar el idioma en las preferencias sin necesidad de reiniciar
 
 ## 1.7.0 (2026-09-06)
 

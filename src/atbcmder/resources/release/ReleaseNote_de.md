@@ -1,7 +1,14 @@
-CurrentVersion: 1.7.0
+CurrentVersion: 1.8.0
 
 Release Note:
 ===========
+
+## 1.8.0 (2026-09-11)
+
+- Intelligente Dateizuordnungen & externe Apps: Neues Dateizuordnungssystem (`extassoc.xml`) zur Konfiguration benutzerdefinierter Aktionen, externer Editoren und Betrachter; intelligenter Fallback auf macOS LaunchServices und dedizierter "Öffnen mit"-Auswahldialog
+- Übertragung großer Dateien & 64-Bit-Überlaufschutz: Behebung von 32-Bit-Integer-Überläufen in Fortschrittssignalen und Schiebereglern für reibungslose Übertragungen und präzise Fortschrittsanzeige bei Dateien über 2 GB
+- Vereinheitlichtes ESC-Verhalten im Viewer: Standardisierte mehrstufige ESC-Tastensteuerung (Suchleiste → Filter → Vollbild → Fenster schließen) zur Vermeidung von Tastaturkonflikten und verbesserter Ressourcenbereinigung
+- Sofortige dynamische Lokalisierung: Die untere Funktionstastenleiste (F3–F8) wird beim Sprachwechsel in den Einstellungen sofort ohne App-Neustart aktualisiert
 
 ## 1.7.0 (2026-09-06)
 

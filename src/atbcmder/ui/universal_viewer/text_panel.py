@@ -159,6 +159,8 @@ CHUNK_SIZE: int = 1 * 1024 * 1024  # 1 MB chunk
 MAX_TEXT_SIZE: int = CHUNK_SIZE  # Backward-compatible alias
 AUTO_STREAM_THRESHOLD: int = 10 * 1024 * 1024  # 10 MB: auto-stream completely in background
 MAX_STREAM_LIMIT: int = 50 * 1024 * 1024  # 50 MB: memory protection limit
+SLIDER_MAX_STEPS: int = 10000  # Normalized steps to prevent QSlider int32 overflow for large files
+MAX_SLIDER_INT: int = 2_147_483_647  # Maximum signed 32-bit integer for Qt controls
 
 
 class TextPanel(BaseViewerPanel):
@@ -172,6 +174,7 @@ class TextPanel(BaseViewerPanel):
 
         self._filepath: str = ""
         self._file_size: int = 0
+        self._slider_scale: float = 1.0
         self._current_offset: int = 0
         self._loaded_bytes: int = 0
         self._is_streaming: bool = False
@@ -331,8 +334,15 @@ class TextPanel(BaseViewerPanel):
 
         self.status_bar.update_file_info(self._file_size)
 
+        if self._file_size > MAX_SLIDER_INT:
+            self._slider_scale = self._file_size / float(SLIDER_MAX_STEPS)
+            max_slider_val = SLIDER_MAX_STEPS
+        else:
+            self._slider_scale = 1.0
+            max_slider_val = self._file_size
+
         self.slider.blockSignals(True)
-        self.slider.setRange(0, self._file_size)
+        self.slider.setRange(0, max_slider_val)
         self.slider.setValue(0)
         self.slider.blockSignals(False)
         self._update_nav_state()
@@ -711,14 +721,31 @@ class TextPanel(BaseViewerPanel):
 
     def _on_slider_changed(self, value: int) -> None:
         """Handle slider position change."""
-        self._current_offset = value
+        if self._file_size > 0:
+            if self._slider_scale != 1.0:
+                target_offset = int(value * self._slider_scale)
+            else:
+                target_offset = value
+            if self._hex_mode:
+                target_offset -= target_offset % 16
+            self._current_offset = target_offset
+        else:
+            self._current_offset = 0
         self._loaded_bytes = 0
         self._update_nav_state()
 
     def _sync_slider(self) -> None:
         """Sync slider handle position to current byte offset."""
         self.slider.blockSignals(True)
-        self.slider.setValue(self._current_offset + self._loaded_bytes)
+        if self._file_size > 0:
+            current_pos = min(self._file_size, self._current_offset + self._loaded_bytes)
+            if self._slider_scale != 1.0:
+                val = int(round(current_pos / self._slider_scale))
+            else:
+                val = int(current_pos)
+            self.slider.setValue(val)
+        else:
+            self.slider.setValue(0)
         self.slider.blockSignals(False)
         self._update_nav_state()
 

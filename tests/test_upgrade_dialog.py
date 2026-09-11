@@ -182,8 +182,8 @@ class TestDownloadProgressDialog:
             import time
             dlg.start_time = time.time() - 1.0  # 1 second ago
             dlg.on_progress(512 * 1024, 1024 * 1024)  # 512 KB of 1 MB
-            assert dlg.progress.value() == 512 * 1024
-            assert dlg.progress.maximum() == 1024 * 1024
+            assert dlg.progress.value() == 500
+            assert dlg.progress.maximum() == 1000
             text = dlg.stats_label.text()
             assert "MB" in text
             assert "KB/s" in text

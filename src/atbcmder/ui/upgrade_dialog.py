@@ -168,7 +168,7 @@ class DownloadProgressDialog(QDialog):
         layout.addWidget(self.label)
 
         self.progress = QProgressBar(self)
-        self.progress.setRange(0, 100)
+        self.progress.setRange(0, 1000)
         self.progress.setValue(0)
         layout.addWidget(self.progress)
 
@@ -222,8 +222,9 @@ class DownloadProgressDialog(QDialog):
             total:      Expected file size in bytes, or 0 if unknown.
         """
         if total > 0:
-            self.progress.setMaximum(total)
-            self.progress.setValue(downloaded)
+            self.progress.setRange(0, 1000)
+            pct = min(1000, max(0, int((downloaded / total) * 1000)))
+            self.progress.setValue(pct)
         else:
             # Indeterminate — keep the bar busy-spinning.
             self.progress.setRange(0, 0)

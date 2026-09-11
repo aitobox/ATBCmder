@@ -54,7 +54,7 @@ class StreamCopyWorker(BaseTransferWorker):
     Supports conflict detection (overwrite/skip/auto-rename) via Qt signals.
     """
 
-    progress_updated = Signal(int, int, str)  # Legacy support for calculating phase
+    progress_updated = Signal(object, object, str)  # Legacy support for calculating phase
     operation_completed = Signal(bool, str)   # (success, message)
     operation_failed = Signal(str)            # (error_msg)
 

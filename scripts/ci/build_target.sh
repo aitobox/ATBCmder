@@ -1,0 +1,326 @@
+#!/usr/bin/env bash
+# scripts/ci/build_target.sh: CI target builder for DMG and App Store bundles
+set -eo pipefail
+
+PROJECT_ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+cd "$PROJECT_ROOT"
+
+TYPE="${1:-}"
+TARGET_ARCH="${2:-}"
+
+print_usage() {
+    echo "Usage: $0 <dmg|store> <arm64|x86_64>" >&2
+}
+
+if [ -z "$TYPE" ] || [ -z "$TARGET_ARCH" ]; then
+    print_usage
+    exit 1
+fi
+
+case "$TYPE" in
+    dmg|store) ;;
+    *)
+        echo "❌ Error: Invalid build type '$TYPE'. Must be 'dmg' or 'store'." >&2
+        exit 1
+        ;;
+esac
+
+case "$TARGET_ARCH" in
+    arm64|aarch64)
+        TARGET_ARCH="arm64"
+        ;;
+    x86_64|amd64|intel)
+        TARGET_ARCH="x86_64"
+        ;;
+    *)
+        echo "❌ Error: Invalid architecture '$TARGET_ARCH'. Must be 'arm64' or 'x86_64'." >&2
+        exit 1
+        ;;
+esac
+
+# ==========================================
+# 1. Configuration & Metadata
+# ==========================================
+APP_NAME="ATBCmder"
+BUNDLE_ID="com.aitobox.atbcmder"
+ENTRY_POINT="run_atbcmder.py"
+ICON_PATH="resource/AppIcon.icns"
+TEAM_ID="${APPLE_TEAM_ID:-WC7C59Q92T}"
+
+# Derive version from git tag or fallback to pyproject.toml / default
+if git describe --tags --exact-match >/dev/null 2>&1; then
+    APP_VERSION=$(git describe --tags --exact-match | sed 's/^v//')
+else
+    APP_VERSION="1.8.0"
+fi
+BUILD_NUMBER=$(git rev-list --count HEAD 2>/dev/null || echo "1")
+
+echo "=========================================="
+echo "🚀 Building ATBCmder"
+echo "   Type:         $TYPE"
+echo "   Arch:         $TARGET_ARCH"
+echo "   Version:      $APP_VERSION (Build $BUILD_NUMBER)"
+echo "   Team ID:      $TEAM_ID"
+echo "=========================================="
+
+# Python executable
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+
+# ==========================================
+# 2. Pre-build: Patch urllib/parse.py for itms-services
+# ==========================================
+echo "🩹 Pre-build: Checking Python stdlib for itms-services literal..."
+URLLIB_PARSE=$("$PYTHON_BIN" -c "import urllib.parse; print(urllib.parse.__file__)" 2>/dev/null || true)
+if [ -n "$URLLIB_PARSE" ] && [ -f "$URLLIB_PARSE" ]; then
+    if grep -q "'itms-services'" "$URLLIB_PARSE"; then
+        sed -i.bak "s/'itms-services'/'itms' '-services'/g" "$URLLIB_PARSE"
+        echo "   -> Patched: $URLLIB_PARSE"
+    fi
+fi
+
+# Ensure icons
+LOGO_PATH="resource/images/IconComposer-iOS-Default-1024x1024@1x.png"
+if [ ! -f "$ICON_PATH" ] || [ "$LOGO_PATH" -nt "$ICON_PATH" ]; then
+    echo "🎨 Building application icon..."
+    ./scripts/build_icons.sh
+fi
+
+OUTPUT_DIR="build/${TARGET_ARCH}_${TYPE}"
+APP_BUNDLE="${OUTPUT_DIR}/${APP_NAME}.app"
+DIST_DIR="build/dist"
+mkdir -p "$OUTPUT_DIR" "$DIST_DIR"
+
+# ==========================================
+# 3. Nuitka Compilation Stage
+# ==========================================
+echo "🛠️  Compiling with Nuitka ($TYPE - $TARGET_ARCH)..."
+
+NUITKA_EXTRA_ARGS=()
+if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then
+    NUITKA_EXTRA_ARGS+=(
+        "--nofollow-import-to=PySide6.QtWebEngineWidgets"
+        "--nofollow-import-to=PySide6.QtWebEngineCore"
+    )
+fi
+
+if [ "$TYPE" = "store" ]; then
+    NUITKA_EXTRA_ARGS+=(
+        "--macos-disable-console"
+        "--nofollow-import-to=atbcmder.core.upgrade_manager"
+        "--nofollow-import-to=atbcmder.ui.upgrade_dialog"
+    )
+fi
+
+PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
+    --standalone \
+    --macos-create-app-bundle \
+    --macos-app-icon="$ICON_PATH" \
+    --macos-app-name="$APP_NAME" \
+    --macos-app-version="$APP_VERSION" \
+    --macos-target-arch="$TARGET_ARCH" \
+    --enable-plugin=pyside6 \
+    --include-qt-plugins=sensible,multimedia \
+    --noinclude-qt-translations \
+    --include-package-data=atbcmder \
+    --include-package-data=pypinyin \
+    --include-package-data=qdarktheme \
+    --include-package-data=docx \
+    --include-package-data=pptx \
+    --include-package=fsspec \
+    --include-package=smbprotocol \
+    --include-package=paramiko \
+    --include-package=webdav3 \
+    --include-package=keyring \
+    --include-package=pynput \
+    --include-package=send2trash \
+    --include-package=cv2 \
+    --include-package=numpy \
+    --include-package=PIL \
+    --include-package=chardet \
+    --include-package=psutil \
+    --include-package=py7zr \
+    --include-package=pyzipper \
+    --include-package=markdown \
+    --include-package=pygments \
+    --include-package=mutagen \
+    --include-package=yaml \
+    --include-package=docx \
+    --include-package=pptx \
+    --include-package=openpyxl \
+    --include-package=xlrd \
+    --include-package=defusedxml \
+    --include-package=ebooklib \
+    --include-data-dir=resource=resource \
+    --nofollow-import-to=fitz \
+    --nofollow-import-to=pymupdf \
+    --nofollow-import-to=pytest \
+    --output-dir="$OUTPUT_DIR" \
+    --assume-yes-for-downloads \
+    "${NUITKA_EXTRA_ARGS[@]}" \
+    "$ENTRY_POINT"
+
+if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
+    rm -rf "$APP_BUNDLE"
+    mv "$OUTPUT_DIR/run_atbcmder.app" "$APP_BUNDLE"
+fi
+
+# ==========================================
+# 4. Packaging & Distribution
+# ==========================================
+if [ "$TYPE" = "store" ]; then
+    echo "📦 Packaging intermediate App Store bundle for universal merge..."
+    TAR_PATH="${DIST_DIR}/store-${TARGET_ARCH}-app.tar.gz"
+    tar -czf "$TAR_PATH" -C "$OUTPUT_DIR" "${APP_NAME}.app"
+    echo "✅ Intermediate bundle created at: $TAR_PATH"
+    exit 0
+fi
+
+# ==========================================
+# 5. DMG Post-Build, Signing & Notarization
+# ==========================================
+echo "🔧 Configuring metadata and Hardened Runtime entitlements for DMG..."
+
+mkdir -p "$APP_BUNDLE/Contents/Resources"
+cat <<EOF > "$APP_BUNDLE/Contents/Resources/qt.conf"
+[Paths]
+Prefix = ../MacOS
+Plugins = PySide6/qt-plugins
+Imports = PySide6
+Qml2Imports = PySide6/qml
+EOF
+
+INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
+plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
+plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
+plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$INFO_PLIST"
+plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"
+plutil -replace CFBundlePackageType -string "APPL" "$INFO_PLIST"
+plutil -replace LSMinimumSystemVersion -string "12.0" "$INFO_PLIST"
+plutil -replace CFBundleSupportedPlatforms -json '["MacOSX"]' "$INFO_PLIST"
+plutil -replace ITSAppUsesNonExemptEncryption -bool false "$INFO_PLIST"
+plutil -replace NSCameraUsageDescription -string "ATBCmder requires camera access to initialize the QtMultimedia framework used for local video file rendering and preview." "$INFO_PLIST"
+plutil -replace NSMicrophoneUsageDescription -string "ATBCmder requires microphone access to initialize the QtMultimedia framework used for decoding and playing local audio tracks." "$INFO_PLIST"
+
+ENTITLEMENTS_FILE="${OUTPUT_DIR}/entitlements.dmg.plist"
+cat <<EOF > "$ENTITLEMENTS_FILE"
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+</dict>
+</plist>
+EOF
+
+echo "🔍 Running binary itms-services patch..."
+"$PYTHON_BIN" "$PROJECT_ROOT/scripts/patch_itms_services.py" "$APP_BUNDLE"
+
+# Resolve Developer ID certificate
+DEV_ID_CERT=$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "")
+if [ -z "$DEV_ID_CERT" ]; then
+    DEV_ID_CERT=$(security find-identity -v -p codesigning 2>/dev/null | grep "${TEAM_ID}" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "-")
+fi
+
+echo "🔐 Signing identity: $DEV_ID_CERT"
+
+/usr/bin/xattr -cr "$APP_BUNDLE"
+find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
+    if ! file "$filepath" | grep -q "Mach-O"; then
+        chmod -x "$filepath"
+    fi
+done
+find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
+find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
+
+sign_file_with_retry() {
+    local filepath="$1"
+    local use_timestamp="$2"
+    shift 2
+    local max_retries=5
+    local attempt=1
+    
+    while [ $attempt -le $max_retries ]; do
+        if [ "$use_timestamp" = "yes" ]; then
+            if codesign --force --timestamp --sign "$DEV_ID_CERT" "$@" "$filepath" 2>/dev/null; then
+                return 0
+            fi
+        else
+            if codesign --force --timestamp=none --sign "$DEV_ID_CERT" "$@" "$filepath" 2>/dev/null; then
+                return 0
+            fi
+        fi
+        sleep 2
+        ((attempt++))
+    done
+    echo "❌ Failed to sign $filepath after $max_retries attempts." >&2
+    exit 1
+}
+
+echo "   -> Signing internal libraries and binaries..."
+find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
+    if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
+        if file "$filepath" | grep -q "Mach-O"; then
+            sign_file_with_retry "$filepath" "yes"
+        else
+            sign_file_with_retry "$filepath" "no"
+        fi
+    fi
+done
+
+if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
+    find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
+        sign_file_with_retry "$framework" "yes"
+    done
+fi
+
+echo "   -> Signing main application bundle..."
+sign_file_with_retry "$APP_BUNDLE" "yes" --options runtime --entitlements "$ENTITLEMENTS_FILE"
+
+# Create DMG
+DMG_PATH="${DIST_DIR}/ATBCmder-${APP_VERSION}-${TARGET_ARCH}.dmg"
+echo "📦 Packaging signed App into DMG: $DMG_PATH"
+
+TMP_DIR=$(mktemp -d /tmp/dmg_build.XXXXXX)
+trap 'rm -rf "$TMP_DIR"' EXIT INT TERM
+cp -a "$APP_BUNDLE" "$TMP_DIR/"
+ln -s /Applications "$TMP_DIR/Applications"
+
+rm -f "$DMG_PATH"
+hdiutil create -volname "$APP_NAME" -srcfolder "$TMP_DIR" -ov -format UDZO "$DMG_PATH"
+rm -rf "$TMP_DIR"
+trap - EXIT INT TERM
+
+echo "   -> Signing DMG image..."
+sign_file_with_retry "$DMG_PATH" "yes"
+
+# Notarization
+if [ -n "$APPLE_ID" ] && [ -n "$APPLE_PASSWORD" ]; then
+    echo "🌐 Submitting DMG to Apple Notary Service..."
+    set +e
+    NOTARY_OUTPUT=$(xcrun notarytool submit "$DMG_PATH" \
+        --apple-id "$APPLE_ID" \
+        --password "$APPLE_PASSWORD" \
+        --team-id "$TEAM_ID" \
+        --wait 2>&1)
+    NOTARY_EXIT_CODE=$?
+    set -e
+
+    echo "$NOTARY_OUTPUT"
+
+    if [ $NOTARY_EXIT_CODE -eq 0 ] && echo "$NOTARY_OUTPUT" | grep -q "status: Accepted"; then
+        echo "   -> Stapling notarization ticket to DMG..."
+        xcrun stapler staple "$DMG_PATH"
+        echo "✅ Notarization complete and ticket stapled!"
+    else
+        echo "⚠️  Notarization failed or returned non-accepted status."
+    fi
+else
+    echo "⚠️  Apple ID credentials not provided. Skipping notarization."
+fi
+
+echo "🎉 Successfully built DMG: $DMG_PATH"

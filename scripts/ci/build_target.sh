@@ -46,6 +46,7 @@ BUNDLE_ID="com.aitobox.atbcmder"
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
 TEAM_ID="${APPLE_TEAM_ID:-WC7C59Q92T}"
+export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-12.0}"
 
 # Derive version from git tag or fallback to pyproject.toml / default
 if git describe --tags --exact-match >/dev/null 2>&1; then
@@ -61,6 +62,7 @@ echo "   Type:         $TYPE"
 echo "   Arch:         $TARGET_ARCH"
 echo "   Version:      $APP_VERSION (Build $BUILD_NUMBER)"
 echo "   Team ID:      $TEAM_ID"
+echo "   MinOS:        $MACOSX_DEPLOYMENT_TARGET"
 echo "=========================================="
 
 # Python executable

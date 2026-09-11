@@ -52,6 +52,19 @@ jobs:
           cache: 'pip'
           cache-dependency-path: 'pyproject.toml'
 
+      - name: Install system dependencies (ccache)
+        run: brew install ccache
+
+      - name: Set up Nuitka & CCache Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/Nuitka
+            ~/.ccache
+          key: ${{ runner.os }}-${{ matrix.arch }}-nuitka-${{ hashFiles('src/**/*.py', 'pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ matrix.arch }}-nuitka-
+
       - name: Install build dependencies
         run: |
           python -m pip install --upgrade pip
@@ -67,6 +80,7 @@ jobs:
       - name: Compile and Package Target (${{ matrix.type }} ${{ matrix.arch }})
         run: ./scripts/ci/build_target.sh ${{ matrix.type }} ${{ matrix.arch }}
         env:
+          MACOSX_DEPLOYMENT_TARGET: "12.0"
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -144,6 +158,7 @@ jobs:
         run: ./scripts/ci/package_store_pkg.sh build/universal/ATBCmder.app
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          MAC_PROVISION_PROFILE_BASE64: ${{ secrets.MAC_PROVISION_PROFILE_BASE64 }}
 
       - name: Upload Universal PKG Artifact
         uses: actions/upload-artifact@v4

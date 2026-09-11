@@ -36,6 +36,11 @@ fi
 
 PROVISION_FILE="$PROJECT_ROOT/certs/ATBCmder_MAC_Profile.provisionprofile"
 
+if [ -n "$MAC_PROVISION_PROFILE_BASE64" ]; then
+    mkdir -p "$PROJECT_ROOT/certs"
+    echo "$MAC_PROVISION_PROFILE_BASE64" | base64 --decode > "$PROVISION_FILE"
+fi
+
 echo "=========================================="
 echo "📦 Packaging Mac App Store Universal PKG"
 echo "   App Bundle:     $APP_BUNDLE"

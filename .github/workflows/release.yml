@@ -5,6 +5,11 @@ name: Release Multi-Architecture Build
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release Tag (e.g. v1.8.0; leave blank to auto-detect from package version)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -229,10 +234,24 @@ jobs:
       - name: List Release Assets
         run: ls -lh release_assets/
 
+      - name: Determine Release Tag
+        id: tag
+        run: |
+          if [ -n "${{ inputs.release_tag }}" ]; then
+            TAG="${{ inputs.release_tag }}"
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            TAG="${{ github.ref_name }}"
+          else
+            VER=$(ls release_assets/ATBCmder-*-arm64.dmg 2>/dev/null | sed -E 's/.*ATBCmder-(.*)-arm64\.dmg/\1/' | head -n 1)
+            TAG="v${VER:-1.8.0}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "🏷️ Target Release Tag: ${TAG}"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/v')
         with:
+          tag_name: ${{ steps.tag.outputs.tag }}
           files: release_assets/*
           generate_release_notes: true
         env:

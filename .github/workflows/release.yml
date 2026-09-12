@@ -4,10 +4,11 @@ name: Release Multi-Architecture Build
   push:
     tags:
       - 'v*'
+      - '[0-9]+.*'
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release Tag (e.g. v1.8.0; leave blank to auto-detect from package version)'
+        description: 'Release Tag (e.g. 1.8.0; leave blank to auto-detect from package version)'
         required: false
         default: ''
 
@@ -243,7 +244,7 @@ jobs:
             TAG="${{ github.ref_name }}"
           else
             VER=$(ls release_assets/ATBCmder-*-arm64.dmg 2>/dev/null | sed -E 's/.*ATBCmder-(.*)-arm64\.dmg/\1/' | head -n 1)
-            TAG="v${VER:-1.8.0}"
+            TAG="${VER:-1.8.0}"
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "🏷️ Target Release Tag: ${TAG}"

@@ -6,6 +6,7 @@ PROJECT_ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$PROJECT_ROOT"
 
 APP_BUNDLE="${1:-build/universal/ATBCmder.app}"
+PKG_SUFFIX="${2:-universal}"
 
 if [ ! -d "$APP_BUNDLE" ]; then
     echo "❌ Error: App bundle not found at '$APP_BUNDLE'" >&2
@@ -42,7 +43,7 @@ if [ -n "$MAC_PROVISION_PROFILE_BASE64" ]; then
 fi
 
 echo "=========================================="
-echo "📦 Packaging Mac App Store Universal PKG"
+echo "📦 Packaging Mac App Store (${PKG_SUFFIX}) PKG"
 echo "   App Bundle:     $APP_BUNDLE"
 echo "   Version:        $APP_VERSION (Build $BUILD_NUMBER)"
 echo "   App Cert:       $APP_CERT_NAME"
@@ -147,14 +148,14 @@ codesign --force --verify --verbose --sign "$APP_CERT_NAME" --options runtime --
 # 7. Package into PKG
 DIST_DIR="build/dist"
 mkdir -p "$DIST_DIR"
-PKG_PATH="${DIST_DIR}/ATBCmder-${APP_VERSION}-universal.pkg"
+PKG_PATH="${DIST_DIR}/ATBCmder-${APP_VERSION}-${PKG_SUFFIX}.pkg"
 
 echo "📦 Generating signed PKG: $PKG_PATH"
 productbuild --component "$APP_BUNDLE" /Applications --sign "$INSTALL_CERT_NAME" "$PKG_PATH"
 
 if [ -f "$PKG_PATH" ]; then
     pkgutil --check-signature "$PKG_PATH" || true
-    echo "🎉 Successfully built Universal PKG: $PKG_PATH"
+    echo "🎉 Successfully built ${PKG_SUFFIX} PKG: $PKG_PATH"
 else
     echo "❌ Error: Failed to create PKG at $PKG_PATH" >&2
     exit 1

@@ -31,6 +31,14 @@ def test_release_workflow_syntax():
     assert "store-arm64" in targets
     assert "store-x86_64" in targets
 
+    # Verify release downloads include arm64 pkg
+    publish_steps = jobs["publish-release"].get("steps", [])
+    download_names = [step.get("with", {}).get("name") for step in publish_steps if "with" in step]
+    assert "pkg-arm64" in download_names
+    assert "pkg-universal" in download_names
+    assert "dmg-arm64" in download_names
+    assert "dmg-x86_64" in download_names
+
 def test_testx86_workflow_syntax():
     testx86_path = os.path.abspath(".github/workflows/testx86.yml")
     assert os.path.exists(testx86_path), f"Workflow not found at {testx86_path}"

@@ -139,9 +139,10 @@ git push origin v1.0.0
   *(由于我们配置了 CI 缓存，修改代码后的第二次构建时长通常会在 5 分钟以内。)*
 - 等待所有打钩变为绿色的 `✅ Success`，系统会自动在仓库的 **Releases** 页面发布一个新版本。
 - 你可以从 Releases 直接下载打包好的产物：
-  - 📦 `ATBCmder-1.0.0-arm64.dmg`（直接给 M系列 / Apple Silicon 芯片用户安装）
-  - 📦 `ATBCmder-1.0.0-x86_64.dmg`（直接给 Intel 芯片用户安装）
-  - 📦 `ATBCmder-1.0.0-universal.pkg`（提交版包体：使用官方的 [Transporter](https://apps.apple.com/cn/app/transporter/id1450874784?mt=12) 拖入上传至 App Store Connect 即可上架）。
+  - 📦 `ATBCmder-1.0.0-arm64.dmg`（直装版：直接给 M系列 / Apple Silicon 芯片用户安装）
+  - 📦 `ATBCmder-1.0.0-x86_64.dmg`（直装版：直接给 Intel 芯片用户安装）
+  - 📦 `ATBCmder-1.0.0-arm64.pkg`（App Store 版：ARM64 独立架构安装/提交包）
+  - 📦 `ATBCmder-1.0.0-universal.pkg`（App Store 版：Universal 双架构提交包，使用官方 [Transporter](https://apps.apple.com/cn/app/transporter/id1450874784?mt=12) 拖入上传即可）。
 
 ---
 

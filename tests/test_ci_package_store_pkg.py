@@ -15,3 +15,9 @@ def test_package_store_pkg_missing_app():
     result = subprocess.run(["bash", SCRIPT_PATH, "/nonexistent/path/ATBCmder.app"], capture_output=True, text=True)
     assert result.returncode != 0
     assert "not found" in result.stderr or "not found" in result.stdout
+
+def test_package_store_pkg_custom_suffix():
+    assert os.path.exists(SCRIPT_PATH), f"Script not found at {SCRIPT_PATH}"
+    result = subprocess.run(["bash", SCRIPT_PATH, "/nonexistent/path/ATBCmder.app", "arm64"], capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "not found" in result.stderr or "not found" in result.stdout

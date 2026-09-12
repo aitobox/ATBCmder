@@ -154,17 +154,30 @@ jobs:
           MAC_CERTS_P12_BASE64: ${{ secrets.MAC_CERTS_P12_BASE64 }}
           MAC_CERTS_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
 
-      - name: Package and Sign Mac App Store PKG
-        run: ./scripts/ci/package_store_pkg.sh build/universal/ATBCmder.app
+      - name: Package and Sign ARM64 Mac App Store PKG
+        run: ./scripts/ci/package_store_pkg.sh build/unpacked/arm64/ATBCmder.app arm64
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           MAC_PROVISION_PROFILE_BASE64: ${{ secrets.MAC_PROVISION_PROFILE_BASE64 }}
+
+      - name: Package and Sign Universal Mac App Store PKG
+        run: ./scripts/ci/package_store_pkg.sh build/universal/ATBCmder.app universal
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          MAC_PROVISION_PROFILE_BASE64: ${{ secrets.MAC_PROVISION_PROFILE_BASE64 }}
+
+      - name: Upload ARM64 PKG Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pkg-arm64
+          path: build/dist/*arm64.pkg
+          if-no-files-found: error
 
       - name: Upload Universal PKG Artifact
         uses: actions/upload-artifact@v4
         with:
           name: pkg-universal
-          path: build/dist/*.pkg
+          path: build/dist/*universal.pkg
           if-no-files-found: error
 
       - name: Teardown Keychain
@@ -191,6 +204,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dmg-x86_64
+          path: release_assets
+
+      - name: Download ARM64 PKG
+        uses: actions/download-artifact@v4
+        with:
+          name: pkg-arm64
           path: release_assets
 
       - name: Download Universal PKG

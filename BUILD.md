@@ -2,12 +2,12 @@
 
 本文档面向所有开发者，详细介绍了如何从零开始配置 GitHub Actions，实现 ATBCmder 的全自动多架构编译、代码签名、Apple 公证以及 App Store 专用包（PKG）的生成。哪怕你是完全的小白，只要跟着这篇教程一步一步做，也能顺利搭建起一条极其自动化的发布流水线。
 
-## 概览
-当你在 GitHub 推送了形如 `v1.x.x` 的标签（Tag）时，GitHub Actions 会全自动执行以下流程：
-1. **多架构并发编译**：同时启动 `macos-13` (x86_64) 和 `macos-14` (arm64) 的环境，利用 Nuitka 和构建缓存进行极速 C 级编译。
-2. **生成 DMG**：分别为两套架构生成供用户直接下载安装的 `.dmg` 包，并自动向苹果服务器提交公证（Notarization）。
-3. **App Store 打大包**：将 x86_64 和 arm64 的核心 `.app` 合并为 Universal 2 胖二进制，注入沙盒描述文件进行深度签名，最终生成用于上架 Mac App Store 的 `.pkg` 包。
-4. **自动发布**：自动创建 GitHub Release，并将最终产物挂载供用户下载。
+## 概览（云端 + 本地混合构建架构）
+当你在 GitHub 推送了形如 `v1.x.x` 的标签（Tag）时，GitHub Actions 会全自动执行以下混合流水线：
+1. **ARM64 编译（GitHub 云端）**：由云端 `macos-14` (Apple Silicon) 自动并发编译 `arm64` 的 DMG 和 App Store 中间包。
+2. **x86_64 编译（本地 Intel Mac）**：由你本地闲置的 Intel Mac 挂载的 Self-Hosted Runner 极速编译 `x86_64` 的 DMG 和 App Store 中间包（免排队、完全零花费）。
+3. **App Store 打大包（GitHub 云端）**：云端自动下载两端的产物，执行 `lipo` 合并为 Universal 2 胖二进制，注入沙盒描述文件进行深度签名，最终生成用于上架 Mac App Store 的 `.pkg` 包。
+4. **自动发布（GitHub 云端）**：自动创建 GitHub Release，并将 3 个最终产物挂载供下载。
 
 ---
 
@@ -73,7 +73,51 @@
 
 ---
 
-## 第三步：触发自动构建流程
+## 第三步：将本地 Intel Mac 挂载为 Self-Hosted Runner（3分钟搞定）
+
+> **为什么需要这一步？**
+> GitHub 官方已经全网废弃/关停了免费的 Intel x86_64 macOS 虚拟机。如果你在云端排队，会永久卡在 `Waiting for a runner`。
+> 将本地的 Intel Mac 作为编译节点，不仅永远不用排队，而且本地 CPU 编译速度快数倍，完全不扣 GitHub Actions 额度！
+
+在你的本地 **Intel Mac** 电脑上操作：
+
+1. **环境准备**：
+   确保你的 Intel Mac 安装了 Xcode Command Line Tools 和 Python 3.12：
+   ```bash
+   xcode-select --install
+   # 确认 python3 或 brew 存在
+   ```
+
+2. **获取 Runner 安装脚本**：
+   - 打开 GitHub 仓库页面，点击 **Settings** -> **Actions** -> **Runners**。
+   - 点击右上角绿色的 **"New self-hosted runner"**。
+   - **Runner image** 选择 `macOS`，**Architecture** 选择 `x64`。
+
+3. **在 Intel Mac 终端运行配置命令**：
+   直接复制 GitHub 网页上为你生成的命令逐行执行（类似如下）：
+   ```bash
+   # 1. 创建目录并下载 runner
+   mkdir actions-runner && cd actions-runner
+   curl -o actions-runner-osx-x64-2.322.0.tar.gz -L https://github.com/actions/runner/releases/download/v2.322.0/actions-runner-osx-x64-2.322.0.tar.gz
+   tar xzf ./actions-runner-osx-x64-2.322.0.tar.gz
+
+   # 2. 配置并连接仓库（token 在 GitHub 网页上自动生成）
+   ./config.sh --url https://github.com/aitobox/ATBCmder --token YOUR_REGISTRATION_TOKEN
+
+   # 3. 启动监听（直接回车接受所有默认设置即可）
+   ./run.sh
+   ```
+   *控制台输出 `Listening for Jobs` 时，表示你的 Intel Mac 已经就绪，时刻准备接收打包任务！*
+
+   > 💡 **长期后台运行小贴士**：如果希望关闭终端窗口依然在后台运行，可以执行：
+   > ```bash
+   > ./svc.sh install
+   > ./svc.sh start
+   > ```
+
+---
+
+## 第四步：触发自动构建流程
 
 环境配置好后，整个构建系统就可以顺畅运转了。以后每次你需要发布新版本时，完全不需要在本地跑脚本，只需要通过 Git 打一个以 `v` 开头的标签（例如 `v1.0.0`）即可：
 
@@ -88,7 +132,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-## 第四步：收获成果
+## 第五步：收获成果
 
 推送完成后，点击 GitHub 仓库页面顶部的 **Actions** 标签卡。
 - 流程大概会花费 5 ~ 30 分钟。
@@ -98,3 +142,16 @@ git push origin v1.0.0
   - 📦 `ATBCmder-1.0.0-arm64.dmg`（直接给 M系列 / Apple Silicon 芯片用户安装）
   - 📦 `ATBCmder-1.0.0-x86_64.dmg`（直接给 Intel 芯片用户安装）
   - 📦 `ATBCmder-1.0.0-universal.pkg`（提交版包体：使用官方的 [Transporter](https://apps.apple.com/cn/app/transporter/id1450874784?mt=12) 拖入上传至 App Store Connect 即可上架）。
+
+---
+
+## 附录：使用 GitHub Enterprise 纯云端构建 (`release-enterprise.yml`)
+
+如果你拥有 **GitHub Enterprise** 套餐，可以使用我们专为你准备的纯云端工作流：
+- **文件路径**：`.github/workflows/release-enterprise.yml`
+- **特点**：x86_64 任务直接调度官方云端的 `macos-13` 镜像，arm64 调度 `macos-14`，全流程 100% 运行在 GitHub 云端。
+- **手工触发方法**：
+  1. 进入 GitHub 仓库 -> **Actions** 页面。
+  2. 在左侧列表中点击 **"Release Multi-Architecture Build (Enterprise Cloud macos-13)"**。
+  3. 点击右侧 **"Run workflow"** 下拉按钮。
+  4. 可选填写版本 Tag（如 `v1.8.0-enterprise`；若留空则只编译并生成 Artifacts 供下载验证，不向 Releases 发布），然后点击绿色的 **"Run workflow"** 即可开始纯云端构建！

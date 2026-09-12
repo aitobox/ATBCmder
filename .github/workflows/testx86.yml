@@ -1,0 +1,45 @@
+name: Test on Self-Hosted x86 macOS
+
+'on':
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Pytest on Self-Hosted x86 macOS
+    runs-on: [self-hosted, macOS, X64]
+    timeout-minutes: 45
+
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONPATH: src:.
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'pyproject.toml'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+          pip install nuitka ebooklib
+
+      - name: Run pytest
+        run: |
+          pytest -v --durations=10 --tb=short

@@ -1,12 +1,9 @@
-name: CI
+name: Test on Cloud ARM64 macOS
 
 'on':
   push:
     tags:
       - 'v*'
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -18,8 +15,8 @@ concurrency:
 
 jobs:
   test:
-    name: Pytest on macOS
-    runs-on: macos-latest
+    name: Pytest on ARM64 macOS
+    runs-on: macos-14
     timeout-minutes: 30
 
     env:

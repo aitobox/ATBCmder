@@ -106,6 +106,10 @@ jobs:
         if: always()
         run: ./scripts/ci/setup_keychain.sh --cleanup
 
+      - name: Cleanup build directory
+        if: always()
+        run: rm -rf build/ || true
+
   build-universal-pkg:
     name: Assemble & Sign Universal PKG
     needs: build-matrix
@@ -183,6 +187,10 @@ jobs:
       - name: Teardown Keychain
         if: always()
         run: ./scripts/ci/setup_keychain.sh --cleanup
+
+      - name: Cleanup build directory
+        if: always()
+        run: rm -rf build/ download/ || true
 
   publish-release:
     name: Publish GitHub Release

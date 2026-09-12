@@ -156,6 +156,7 @@ build_single_arch() {
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
     fi
+    export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
     PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
         --standalone \
         --macos-create-app-bundle \

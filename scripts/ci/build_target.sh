@@ -95,7 +95,10 @@ mkdir -p "$OUTPUT_DIR" "$DIST_DIR"
 # ==========================================
 # 3. Nuitka Compilation Stage
 # ==========================================
-echo "🛠️  Compiling with Nuitka ($TYPE - $TARGET_ARCH)..."
+# Ensure AppKit is linked into the main executable so dyld registers with LaunchServices
+# at process startup. This prevents App Sandbox from aborting in _RegisterApplication
+# when NSApplication is initialized later via dlopen in Qt/PySide6.
+export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
 
 NUITKA_EXTRA_ARGS=()
 if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then

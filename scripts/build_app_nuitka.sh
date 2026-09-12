@@ -33,6 +33,7 @@ mkdir -p "$OUTPUT_DIR"
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
     fi
+export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
 PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --standalone \
     --macos-create-app-bundle \

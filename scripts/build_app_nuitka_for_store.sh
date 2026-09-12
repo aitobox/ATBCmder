@@ -81,10 +81,12 @@ mkdir -p "$OUTPUT_DIR"
     EPUB_ARGS+=( "--include-package=ebooklib" )
 
     if [ "${BUILD_WEBENGINE:-1}" = "0" ]; then
-        echo "   -> Excluding PySide6.QtWebEngine* to build a lightweight DMG..."
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
     fi
+
+    export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
+
 PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --standalone \
     --macos-create-app-bundle \

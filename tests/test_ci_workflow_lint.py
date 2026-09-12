@@ -64,3 +64,43 @@ def test_testarm_workflow_syntax():
     assert "workflow_dispatch" in triggers
     assert "push" in triggers
     assert "tags" in triggers["push"]
+
+
+def test_pyproject_pyside6_architecture_split():
+    import tomllib
+    pyproject_path = os.path.abspath("pyproject.toml")
+    assert os.path.exists(pyproject_path)
+    with open(pyproject_path, "rb") as f:
+        data = tomllib.load(f)
+
+    deps = data.get("project", {}).get("dependencies", [])
+    pyside6_deps = [d for d in deps if "PySide6" in d]
+    assert len(pyside6_deps) == 2
+
+    # Check non-x86_64 rule
+    non_x86 = [d for d in pyside6_deps if "platform_machine != 'x86_64'" in d]
+    assert len(non_x86) == 1
+    assert ">=6.6.0" in non_x86[0]
+
+    # Check x86_64 rule
+    x86 = [d for d in pyside6_deps if "platform_machine == 'x86_64'" in d]
+    assert len(x86) == 1
+    assert ">=6.8.0,<6.10.0" in x86[0]
+
+
+def test_build_scripts_link_appkit():
+    scripts = [
+        "scripts/ci/build_target.sh",
+        "scripts/build_app_nuitka_for_store.sh",
+        "scripts/build_app_dmg.sh",
+        "scripts/build_app_nuitka.sh",
+    ]
+    for script in scripts:
+        script_path = os.path.abspath(script)
+        assert os.path.exists(script_path), f"Script missing: {script}"
+        with open(script_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        assert "-Wl,-needed_framework,AppKit" in content, (
+            f"{script} must export -Wl,-needed_framework,AppKit to avoid App Sandbox crash"
+        )
+

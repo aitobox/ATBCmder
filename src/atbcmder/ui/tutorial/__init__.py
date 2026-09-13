@@ -1,0 +1,20 @@
+"""
+Interactive Newbie Tutorial package for ATBCmder.
+
+Provides step definitions, spotlight overlays, floating tooltip cards, and
+tutorial engine state machine for onboarding first-time users.
+"""
+
+from atbcmder.ui.tutorial.tutorial_steps import (
+    Chapter,
+    TutorialStep,
+    get_chapters,
+    get_tutorial_steps,
+)
+
+__all__ = [
+    "Chapter",
+    "TutorialStep",
+    "get_chapters",
+    "get_tutorial_steps",
+]

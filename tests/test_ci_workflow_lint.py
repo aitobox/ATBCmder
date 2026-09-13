@@ -39,11 +39,13 @@ def test_release_workflow_syntax():
     assert "dmg-arm64" in download_names
     assert "dmg-x86_64" in download_names
 
-    # Verify AppKit sandbox anti-crash LDFLAGS and lack of hardcoded PySide6
+    # Verify AppKit sandbox anti-crash LDFLAGS, ebooklib dependency, cleanup, and lack of hardcoded PySide6
     with open(WORKFLOW_PATH, "r", encoding="utf-8") as f:
         workflow_text = f.read()
     assert 'LDFLAGS: "-Wl,-needed_framework,AppKit"' in workflow_text
     assert "PySide6>=6.8.0" not in workflow_text
+    assert "ebooklib" in workflow_text
+    assert "rm -rf build/" in workflow_text
 
 def test_testx86_workflow_syntax():
     testx86_path = os.path.abspath(".github/workflows/testx86.yml")

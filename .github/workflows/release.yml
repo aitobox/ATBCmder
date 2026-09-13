@@ -75,7 +75,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e .
-          pip install nuitka
+          pip install nuitka ebooklib
 
       - name: Configure Ephemeral Keychain & Certificates
         run: ./scripts/ci/setup_keychain.sh
@@ -112,6 +112,10 @@ jobs:
       - name: Teardown Keychain
         if: always()
         run: ./scripts/ci/setup_keychain.sh --cleanup
+
+      - name: Cleanup build directory
+        if: always()
+        run: rm -rf build/ || true
 
   build-universal-pkg:
     name: Assemble & Sign Universal PKG
@@ -190,6 +194,10 @@ jobs:
       - name: Teardown Keychain
         if: always()
         run: ./scripts/ci/setup_keychain.sh --cleanup
+
+      - name: Cleanup build directory
+        if: always()
+        run: rm -rf build/ download/ || true
 
   publish-release:
     name: Publish GitHub Release

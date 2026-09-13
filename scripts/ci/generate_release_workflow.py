@@ -143,7 +143,7 @@ def generate_workflow_yaml(
         "        run: |",
         "          python -m pip install --upgrade pip",
         "          pip install -e .",
-        "          pip install nuitka",
+        "          pip install nuitka ebooklib",
         "",
         "      - name: Configure Ephemeral Keychain & Certificates",
         "        run: ./scripts/ci/setup_keychain.sh",
@@ -190,7 +190,11 @@ def generate_workflow_yaml(
         "",
         "      - name: Teardown Keychain",
         "        if: always()",
-        "        run: ./scripts/ci/setup_keychain.sh --cleanup"
+        "        run: ./scripts/ci/setup_keychain.sh --cleanup",
+        "",
+        "      - name: Cleanup build directory",
+        "        if: always()",
+        "        run: rm -rf build/ || true"
     ])
 
     # Universal PKG assembly job (when both architectures and pkg format are selected)
@@ -273,7 +277,11 @@ def generate_workflow_yaml(
             "",
             "      - name: Teardown Keychain",
             "        if: always()",
-            "        run: ./scripts/ci/setup_keychain.sh --cleanup"
+            "        run: ./scripts/ci/setup_keychain.sh --cleanup",
+            "",
+            "      - name: Cleanup build directory",
+            "        if: always()",
+            "        run: rm -rf build/ download/ || true"
         ])
 
     # Publish Release job (if user requested automated release)

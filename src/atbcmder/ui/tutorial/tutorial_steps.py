@@ -295,6 +295,21 @@ def get_tutorial_steps() -> list[TutorialStep]:
             expected_command="cm_DirHistory",
             placement="bottom",
         ),
+        TutorialStep(
+            id="nav_quick_search",
+            chapter="ch_navigation",
+            title=tr("Quick Search & Filter"),
+            description=safe_tr(
+                "Type any matching letters directly in the panel, select Commands → Quick Search from the menu bar, "
+                "or press %s to instantly jump focus to the first matching file. Press Esc to close the search bar.",
+                "⌘S" if is_mac else "Ctrl+S",
+            ),
+            target_name="active_panel",
+            mode="interactive",
+            shortcut_hint="⌘S" if is_mac else "Ctrl+S",
+            expected_command="cm_QuickSearch",
+            placement="bottom",
+        ),
         # Chapter 5: View Modes & Layout (Interactive)
         TutorialStep(
             id="view_thumbnails",

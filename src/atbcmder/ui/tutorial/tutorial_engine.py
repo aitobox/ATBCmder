@@ -135,6 +135,11 @@ class TutorialEngine(QObject):
                 active._hotlist_popup.close()
             except Exception:
                 pass
+        if active and hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
+            try:
+                active._cancel_quick_search()
+            except Exception:
+                pass
 
         step = self._steps[index]
         self.current_index = index
@@ -210,6 +215,11 @@ class TutorialEngine(QObject):
                 active._hotlist_popup.close()
             except Exception:
                 pass
+        if active and hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
+            try:
+                active._cancel_quick_search()
+            except Exception:
+                pass
         try:
             self._main_window.removeEventFilter(self)
         except Exception:
@@ -264,10 +274,11 @@ class TutorialEngine(QObject):
         expected = step.expected_command.strip()
         actual = cmd_name.strip()
 
-        # Check match, including drive selector aliases
+        # Check match, including drive selector and quick search aliases
         matches = (
             expected == actual
             or (expected == "cm_LeftOpenDrives" and actual in ("cm_LeftOpenDrives", "cm_RightOpenDrives", "cm_Drives"))
+            or (expected == "cm_QuickSearch" and actual in ("cm_QuickSearch", "cm_QuickFilter"))
         )
 
         if matches:

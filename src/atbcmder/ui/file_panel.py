@@ -2252,6 +2252,9 @@ class FilePanel(QWidget):
                 model.navigate_to(fallback, push_history=False)
 
     def _on_quick_search_triggered(self, text: str) -> None:
+        win = self.window()
+        if hasattr(win, "command_executed"):
+            win.command_executed.emit("cm_QuickSearch")
         self._remember_background_filter()
         self.quick_search_overlay.show_for_mode("search", text)
 
@@ -2433,10 +2436,16 @@ class FilePanel(QWidget):
         self._cancel_quick_search()
 
     def show_quick_search(self) -> None:
+        win = self.window()
+        if hasattr(win, "command_executed"):
+            win.command_executed.emit("cm_QuickSearch")
         self._remember_background_filter()
         self.quick_search_overlay.show_for_mode("search")
 
     def show_quick_filter(self) -> None:
+        win = self.window()
+        if hasattr(win, "command_executed"):
+            win.command_executed.emit("cm_QuickFilter")
         self.quick_search_overlay.show_for_mode("filter")
 
     def toggle_quick_filter(self) -> None:

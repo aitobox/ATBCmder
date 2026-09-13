@@ -98,6 +98,7 @@ def test_macos_and_crossplatform_shortcut_hints():
         assert mac_steps["nav_drive"].shortcut_hint == "⌥F1"
         assert mac_steps["nav_history_prev"].shortcut_hint == "⌘["
         assert mac_steps["nav_history_list"].shortcut_hint == "⌥↓"
+        assert mac_steps["nav_quick_search"].shortcut_hint == "⌘S"
         assert mac_steps["file_ops_delete"].shortcut_hint == "F8"
 
         # Verify that ALL shortcuts on macOS are single primary shortcuts (no '/' or dual shortcuts)
@@ -117,6 +118,7 @@ def test_macos_and_crossplatform_shortcut_hints():
         assert linux_steps["nav_hotlist"].shortcut_hint == "Ctrl+D"
         assert linux_steps["tab_favorite"].shortcut_hint == "Ctrl+Shift+D"
         assert linux_steps["nav_parent"].shortcut_hint == "Backspace"
+        assert linux_steps["nav_quick_search"].shortcut_hint == "Ctrl+S"
 
 
 def test_nav_hotlist_step_position_before_favorite_tabs():
@@ -131,4 +133,19 @@ def test_nav_hotlist_step_position_before_favorite_tabs():
     assert hotlist_idx + 1 == favorite_idx, "nav_hotlist must precede tab_favorite immediately"
     assert steps[hotlist_idx].expected_command == "cm_DirHotList"
     assert steps[hotlist_idx].target_name == "active_panel.btn_hotlist"
+
+
+def test_nav_quick_search_step_properties():
+    """Verify that nav_quick_search is inserted in ch_navigation immediately after nav_history_list."""
+    steps = get_tutorial_steps()
+    step_ids = [s.id for s in steps]
+    history_idx = step_ids.index("nav_history_list")
+    quick_idx = step_ids.index("nav_quick_search")
+
+    assert quick_idx == history_idx + 1, "nav_quick_search must directly follow nav_history_list"
+    step = steps[quick_idx]
+    assert step.chapter == "ch_navigation"
+    assert step.mode == "interactive"
+    assert step.expected_command == "cm_QuickSearch"
+    assert step.target_name == "active_panel"
 

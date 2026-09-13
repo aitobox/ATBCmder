@@ -9942,6 +9942,17 @@ msgid ""
 "the breadcrumb bar, or press %s to view and jump directly to recent folders."
 msgstr "通过菜单栏“命令 → 显示目录历史”，点击面包屑路径栏上的历史图标，或按快捷键 %s 查看并快速跳转至最近访问的文件夹。"
 
+msgid "&Quick Search"
+msgstr "快速搜索(&Q)"
+
+msgid "Quick Search & Filter"
+msgstr "快捷过滤与快速定位"
+
+msgid ""
+"Type any matching letters directly in the panel, select Commands → Quick Search from the menu bar, "
+"or press %s to instantly jump focus to the first matching file. Press Esc to close the search bar."
+msgstr "在面板中直接键入任意匹配词，通过菜单栏“命令 → 快速搜索”，或按快捷键 %s，即可即时唤起搜索栏并将焦点自动跳转到第一个匹配的文件。按 Esc 退出。"
+
 msgid "Thumbnail View"
 msgstr "缩略图视图"
 

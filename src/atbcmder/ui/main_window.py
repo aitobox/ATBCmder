@@ -1586,6 +1586,11 @@ class MainWindow(QMainWindow):
         commands_menu.addAction(act_hotlist)
         add_act("cm_DirHotList", act_hotlist)
 
+        act_quick_search = QAction(tr("&Quick Search"), self)
+        act_quick_search.triggered.connect(self.cmd_QuickSearch)
+        commands_menu.addAction(act_quick_search)
+        add_act("cm_QuickSearch", act_quick_search)
+
         act_parent = QAction(tr("Go to Parent Directory"), self)
         act_parent.triggered.connect(lambda: self.execute_command("cm_ChangeDirToParent"))
         commands_menu.addAction(act_parent)
@@ -5949,6 +5954,7 @@ class MainWindow(QMainWindow):
 
 
     def cmd_QuickSearch(self) -> None:
+        self.command_executed.emit("cm_QuickSearch")
         if self.active_panel:
             self.active_panel.show_quick_search()
 
@@ -5956,6 +5962,7 @@ class MainWindow(QMainWindow):
         self.show_semantic_filter()
 
     def cmd_QuickFilter(self) -> None:
+        self.command_executed.emit("cm_QuickFilter")
         if self.active_panel:
             self.active_panel.show_quick_filter()
 

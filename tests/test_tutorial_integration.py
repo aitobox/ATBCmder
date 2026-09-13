@@ -229,3 +229,42 @@ def test_nav_hotlist_emits_command_and_advances_tutorial(main_win, qtbot):
     assert engine.current_step.id == "tab_favorite"
 
     engine.stop()
+
+
+def test_nav_quick_search_emits_command_and_advances_tutorial(main_win, qtbot):
+    """Verify that cmd_QuickSearch emits cm_QuickSearch and advances tutorial."""
+    win = main_win
+    win.show()
+
+    executed_cmds = []
+    win.command_executed.connect(executed_cmds.append)
+
+    active_panel = win.active_panel
+    assert active_panel is not None
+    assert hasattr(active_panel, "quick_search_overlay")
+
+    # 1. Test cmd_QuickSearch
+    win.cmd_QuickSearch()
+    assert "cm_QuickSearch" in executed_cmds
+    assert active_panel.quick_search_overlay.isVisible()
+
+    # 2. Test Tutorial Engine auto-advance on cm_QuickSearch
+    win.cmd_Tutorial()
+    engine = win._tutorial_engine
+    assert engine.is_running
+
+    quick_idx = next(i for i, s in enumerate(engine._steps) if s.id == "nav_quick_search")
+    engine.start(quick_idx)
+    assert engine.current_step.id == "nav_quick_search"
+    assert engine.resolve_target_rect(engine.current_step) is not None
+
+    # Simulate command execution
+    win.execute_command("cm_QuickSearch")
+    qtbot.waitUntil(lambda: engine.current_index == quick_idx + 1, timeout=2000)
+    assert engine.current_index == quick_idx + 1
+    assert engine.current_step.id == "view_thumbnails"
+
+    # Verify overlay closed on transition
+    assert not active_panel.quick_search_overlay.isVisible()
+
+    engine.stop()

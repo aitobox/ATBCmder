@@ -9949,6 +9949,17 @@ msgid ""
 "the breadcrumb bar, or press %s to view and jump directly to recent folders."
 msgstr ""
 
+msgid "&Quick Search"
+msgstr ""
+
+msgid "Quick Search & Filter"
+msgstr ""
+
+msgid ""
+"Type any matching letters directly in the panel, select Commands → Quick Search from the menu bar, "
+"or press %s to instantly jump focus to the first matching file. Press Esc to close the search bar."
+msgstr ""
+
 msgid "Thumbnail View"
 msgstr ""
 

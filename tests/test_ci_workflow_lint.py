@@ -112,3 +112,21 @@ def test_build_scripts_link_appkit():
             f"{script} must export -Wl,-needed_framework,AppKit to avoid App Sandbox crash"
         )
 
+
+def test_macos_release_builder_skill():
+    skill_path = os.path.abspath(".agents/skills/macos-release-builder/SKILL.md")
+    assert os.path.exists(skill_path), f"Skill file not found at {skill_path}"
+    with open(skill_path, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    # Verify frontmatter
+    assert "name: macos-release-builder" in content
+    assert "description:" in content
+
+    # Verify 3 core requirements
+    assert "generate_release_workflow.py" in content
+    assert "arm" in content and "x86" in content
+    assert "dmg" in content and "pkg" in content
+    assert "release" in content
+
+

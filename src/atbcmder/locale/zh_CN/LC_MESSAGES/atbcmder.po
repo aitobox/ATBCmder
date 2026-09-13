@@ -10054,3 +10054,9 @@ msgstr "稍后再说"
 
 msgid "Start Tour"
 msgstr "开始导览"
+
+msgid "File inspection (F3 Viewer & F4 Editor)"
+msgstr "文件检视（F3 查看器与 F4 编辑器）"
+
+msgid "Advanced features (archives, search, sync, network)"
+msgstr "进阶功能（压缩包、搜索、同步、网络连接）"

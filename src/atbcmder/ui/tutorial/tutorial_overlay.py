@@ -330,15 +330,17 @@ class TutorialOverlay(QWidget):
         event.accept()
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
-        """Handle mouse press: forward if in target during interactive mode; absorb otherwise."""
+        """Handle mouse press: card clicks always have priority; forward if in target during interactive mode; absorb otherwise."""
         pos = event.position().toPoint()
+        # Card interactions always have top priority to prevent target-forwarding
+        # when card overlaps target geometry.
+        if self.card.geometry().contains(pos):
+            event.accept()
+            return
+
         if self.mode == "interactive" and self._is_inside_target(pos):
             self._pressed_in_target = True
             self._forward_mouse_event(event)
-            return
-
-        if self.card.geometry().contains(pos):
-            event.accept()
             return
 
         event.accept()
@@ -353,20 +355,24 @@ class TutorialOverlay(QWidget):
             self._forward_mouse_event(event)
             return
 
+        if self.card.geometry().contains(pos):
+            event.accept()
+            return
+
         if self.mode == "interactive" and self._is_inside_target(pos):
             self._forward_mouse_event(event)
             return
         event.accept()
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
-        """Handle mouse double-click: forward if in target during interactive mode; absorb otherwise."""
+        """Handle mouse double-click: card clicks have priority; forward if in target during interactive mode; absorb otherwise."""
         pos = event.position().toPoint()
-        if self.mode == "interactive" and self._is_inside_target(pos):
-            self._forward_mouse_event(event)
-            return
-
         if self.card.geometry().contains(pos):
             event.accept()
+            return
+
+        if self.mode == "interactive" and self._is_inside_target(pos):
+            self._forward_mouse_event(event)
             return
 
         event.accept()
@@ -392,21 +398,56 @@ class TutorialOverlay(QWidget):
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
         """
-        In observe mode, consume dangerous shortcut keys and warn the user.
-        All other keys are passed through to the parent window.
+        Keyboard navigation & shortcut handling:
+        - Escape exits tutorial in any mode.
+        - In observe mode: Enter/Space/Right advances to next step, Left navigates back.
+        - In observe mode: dangerous shortcut keys are consumed with a warning Toast.
+        - Other keys are passed through to the parent window.
         """
-        if self.mode == "observe" and event.key() in self._OBSERVE_BLOCKED_KEYS:
+        key = event.key()
+
+        # Escape exits the tutorial from any step
+        if key == Qt.Key.Key_Escape:
             event.accept()
-            self._show_observe_toast()
+            self.card.exit_requested.emit()
             return
-        # In interactive mode (or non-dangerous keys), let the key reach MainWindow
+
+        if self.mode == "observe":
+            # Keyboard navigation in observe mode
+            if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Space, Qt.Key.Key_Right):
+                event.accept()
+                self.card.next_requested.emit()
+                return
+            if key == Qt.Key.Key_Left:
+                event.accept()
+                self.card.back_requested.emit()
+                return
+
+            # Intercept destructive keys
+            if key in self._OBSERVE_BLOCKED_KEYS:
+                event.accept()
+                self._show_observe_toast()
+                return
+
+        # In interactive mode (or other keys), let the key reach MainWindow
         event.ignore()
 
     def keyReleaseEvent(self, event: QKeyEvent) -> None:
         """Mirror keyPressEvent: consume matching releases in observe mode."""
-        if self.mode == "observe" and event.key() in self._OBSERVE_BLOCKED_KEYS:
+        key = event.key()
+        if key == Qt.Key.Key_Escape:
             event.accept()
             return
+        if self.mode == "observe":
+            if key in (
+                Qt.Key.Key_Return,
+                Qt.Key.Key_Enter,
+                Qt.Key.Key_Space,
+                Qt.Key.Key_Right,
+                Qt.Key.Key_Left,
+            ) or key in self._OBSERVE_BLOCKED_KEYS:
+                event.accept()
+                return
         event.ignore()
 
     def _show_observe_toast(self) -> None:

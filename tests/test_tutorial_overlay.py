@@ -279,14 +279,16 @@ def test_tutorial_overlay_outside_click_signal_and_reminder(qtbot):
 
 
 def test_tutorial_overlay_key_events_ignored(qtbot):
-    """Test that key presses are ignored by the overlay so parent handles shortcuts."""
+    """Test that non-navigation keys are ignored so parent handles shortcuts."""
     parent = QWidget()
     parent.resize(800, 600)
     qtbot.addWidget(parent)
 
     overlay = TutorialOverlay(parent)
+    overlay.set_target_rect(QRect(100, 100, 100, 100), mode="interactive")
     from PySide6.QtGui import QKeyEvent
 
+    # Tab in interactive mode should pass through to parent
     key_event = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Tab, Qt.KeyboardModifier.NoModifier)
     overlay.keyPressEvent(key_event)
     assert not key_event.isAccepted()
@@ -294,6 +296,106 @@ def test_tutorial_overlay_key_events_ignored(qtbot):
     release_event = QKeyEvent(QKeyEvent.Type.KeyRelease, Qt.Key.Key_Tab, Qt.KeyboardModifier.NoModifier)
     overlay.keyReleaseEvent(release_event)
     assert not release_event.isAccepted()
+
+
+def test_tutorial_overlay_escape_exits_tutorial(qtbot):
+    """Test that Escape key emits exit_requested from any step."""
+    parent = QWidget()
+    parent.resize(800, 600)
+    qtbot.addWidget(parent)
+
+    overlay = TutorialOverlay(parent)
+    exit_signals = []
+    overlay.card.exit_requested.connect(lambda: exit_signals.append(True))
+
+    from PySide6.QtGui import QKeyEvent
+
+    esc_press = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier)
+    overlay.keyPressEvent(esc_press)
+    assert esc_press.isAccepted()
+    assert len(exit_signals) == 1
+
+    esc_release = QKeyEvent(QKeyEvent.Type.KeyRelease, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier)
+    overlay.keyReleaseEvent(esc_release)
+    assert esc_release.isAccepted()
+
+
+def test_tutorial_overlay_observe_keyboard_navigation(qtbot):
+    """Test Enter/Space/Right to advance and Left to back in observe mode."""
+    parent = QWidget()
+    parent.resize(800, 600)
+    qtbot.addWidget(parent)
+
+    overlay = TutorialOverlay(parent)
+    overlay.set_target_rect(QRect(50, 50, 100, 100), mode="observe")
+
+    next_signals = []
+    back_signals = []
+    overlay.card.next_requested.connect(lambda: next_signals.append(True))
+    overlay.card.back_requested.connect(lambda: back_signals.append(True))
+
+    from PySide6.QtGui import QKeyEvent
+
+    # Right arrow -> next
+    right_press = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Right, Qt.KeyboardModifier.NoModifier)
+    overlay.keyPressEvent(right_press)
+    assert right_press.isAccepted()
+    assert len(next_signals) == 1
+
+    # Enter -> next
+    enter_press = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Return, Qt.KeyboardModifier.NoModifier)
+    overlay.keyPressEvent(enter_press)
+    assert enter_press.isAccepted()
+    assert len(next_signals) == 2
+
+    # Space -> next
+    space_press = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Space, Qt.KeyboardModifier.NoModifier)
+    overlay.keyPressEvent(space_press)
+    assert space_press.isAccepted()
+    assert len(next_signals) == 3
+
+    # Left arrow -> back
+    left_press = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Left, Qt.KeyboardModifier.NoModifier)
+    overlay.keyPressEvent(left_press)
+    assert left_press.isAccepted()
+    assert len(back_signals) == 1
+
+
+def test_tutorial_overlay_card_click_priority_over_target(qtbot):
+    """Test that when target_rect covers the card, clicking the card is NOT forwarded to the target widget."""
+    parent = QWidget()
+    parent.resize(800, 600)
+    btn = QPushButton("Underlying Target", parent)
+    btn.setGeometry(0, 0, 800, 600)
+    clicked = []
+    btn.clicked.connect(lambda: clicked.append(True))
+    qtbot.addWidget(parent)
+    parent.show()
+
+    overlay = TutorialOverlay(parent)
+    overlay.resize(800, 600)
+    overlay.show()
+
+    # Target is the ENTIRE parent window, so card is strictly inside target rect
+    overlay.set_target_rect(QRect(0, 0, 800, 600), mode="interactive")
+
+    card_center = overlay.card.geometry().center()
+
+    # Click on the card
+    press_event = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        QPointF(card_center),
+        QPointF(card_center),
+        overlay.mapToGlobal(card_center),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    overlay.mousePressEvent(press_event)
+
+    # Click must NOT have been forwarded to the underlying button
+    assert overlay._pressed_in_target is False
+    assert len(clicked) == 0
 
 
 def test_tutorial_overlay_parent_event_filter_resize(qtbot):

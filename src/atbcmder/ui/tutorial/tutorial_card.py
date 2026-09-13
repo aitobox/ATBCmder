@@ -460,7 +460,7 @@ class TutorialCard(QFrame):
         if self._step_index >= self._total_steps and self._total_steps > 0:
             self.next_btn.setText(tr("Finish"))
         else:
-            self.next_btn.setText(tr("Next"))
+            self.next_btn.setText(tr("Next Step"))
 
     def changeEvent(self, event: QEvent) -> None:
         if not self._updating_style and event.type() in (

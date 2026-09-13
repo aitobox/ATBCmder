@@ -70,9 +70,18 @@ def test_tutorial_steps_chinese_generation():
     assert "内置文本编辑器" in step_titles
     assert "恭喜！" in step_titles
 
-    # Verify descriptions are non-empty and in Chinese
-    intro_step = next(s for s in steps if s.id == "dual_panel_intro")
-    assert "并排显示两个文件面板" in intro_step.description
+    # Verify all 23 steps have Chinese characters in their title and description
+    def has_chinese(text: str) -> bool:
+        return any("\u4e00" <= c <= "\u9fff" for c in text)
+
+    assert len(steps) == 23
+    for s in steps:
+        assert has_chinese(s.title), f"Step {s.id} title missing Chinese: {s.title}"
+        assert has_chinese(s.description), f"Step {s.id} desc missing Chinese: {s.description}"
+
+    # Toast and command descriptions
+    assert tr("Please follow the tutorial step before using this shortcut.") == "请先完成当前教程步骤，再使用此快捷键。"
+    assert tr("Interactive tutorial") == "交互式教程"
 
 
 def test_tutorial_card_translations(qtbot):
@@ -94,7 +103,7 @@ def test_tutorial_card_translations(qtbot):
     assert card.exit_btn.text() == "退出"
     assert card.back_btn.text() == "上一步"
     assert card.skip_btn.text() == "跳过"
-    assert card.next_btn.text() in ("下一个", "下一步")
+    assert card.next_btn.text() == "下一步"
 
     # Prompt
     assert "请尝试按下快捷键" in card.interactive_prompt_label.text()

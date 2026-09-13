@@ -41,8 +41,9 @@ def test_tutorial_engine_transitions(qtbot):
     engine.next_step()
     assert engine.current_index == 1
 
-    # Trigger matching command
+    # Trigger matching command — now uses 400ms QTimer delay before advancing
     engine.handle_command_executed("cm_NewTab")
+    qtbot.wait(500)  # wait for 400ms QTimer.singleShot to fire
     assert engine.is_finished or engine.current_index > 1
 
 
@@ -159,8 +160,9 @@ def test_tutorial_engine_command_matching(qtbot):
     engine.handle_command_executed("cm_WrongCommand")
     assert engine.current_index == 1
 
-    # Correct command advances
+    # Correct command advances — now via 400ms timer
     engine.handle_command_executed("cm_NewTab")
+    qtbot.wait(500)  # wait for 400ms QTimer.singleShot to fire
     assert engine.current_index == 2
 
     # Not running should ignore commands
@@ -383,9 +385,10 @@ def test_tutorial_engine_signals(qtbot):
     assert len(step_changed_spy) == 1
     assert step_changed_spy[-1] == (0, "s1")
 
-    # Command matched
+    # Command matched — advances after 400ms timer
     engine.handle_command_executed("cm_NewTab")
     assert cmd_matched_spy == ["cm_NewTab"]
+    qtbot.wait(500)  # wait for 400ms QTimer.singleShot to fire
     assert len(step_changed_spy) == 2
     assert step_changed_spy[-1] == (1, "s2")
 

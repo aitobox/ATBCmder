@@ -1,0 +1,72 @@
+"""Tests for scripts/ci/generate_release_workflow.py."""
+import os
+import subprocess
+import tempfile
+import yaml
+import pytest
+from scripts.ci.generate_release_workflow import generate_workflow_yaml, parse_args
+
+def test_generate_workflow_both_both_yes():
+    yaml_str = generate_workflow_yaml(arch="both", package_type="both", create_release=True)
+    data = yaml.safe_load(yaml_str)
+    jobs = data.get("jobs", {})
+    assert "build-matrix" in jobs
+    assert "build-universal-pkg" in jobs
+    assert "publish-release" in jobs
+    matrix = jobs["build-matrix"]["strategy"]["matrix"]["include"]
+    assert len(matrix) == 4
+    targets = [m["target"] for m in matrix]
+    assert "dmg-arm64" in targets
+    assert "dmg-x86_64" in targets
+    assert "store-arm64" in targets
+    assert "store-x86_64" in targets
+
+def test_generate_workflow_arm64_dmg_only_no_release():
+    yaml_str = generate_workflow_yaml(arch="arm64", package_type="dmg", create_release=False)
+    data = yaml.safe_load(yaml_str)
+    jobs = data.get("jobs", {})
+    assert "build-matrix" in jobs
+    assert "build-universal-pkg" not in jobs
+    assert "publish-release" not in jobs
+    matrix = jobs["build-matrix"]["strategy"]["matrix"]["include"]
+    assert len(matrix) == 1
+    assert matrix[0]["target"] == "dmg-arm64"
+    assert matrix[0]["arch"] == "arm64"
+
+def test_generate_workflow_x86_pkg_only():
+    yaml_str = generate_workflow_yaml(arch="x86_64", package_type="pkg", create_release=True)
+    data = yaml.safe_load(yaml_str)
+    jobs = data.get("jobs", {})
+    assert "build-matrix" in jobs
+    assert "build-universal-pkg" not in jobs
+    assert "publish-release" in jobs
+    matrix = jobs["build-matrix"]["strategy"]["matrix"]["include"]
+    assert len(matrix) == 1
+    assert matrix[0]["target"] == "store-x86_64"
+
+def test_generate_workflow_x86_runner_customization():
+    yaml_str_hosted = generate_workflow_yaml(arch="x86_64", package_type="dmg", create_release=False, x86_runner="macos-13")
+    data = yaml.safe_load(yaml_str_hosted)
+    matrix = data["jobs"]["build-matrix"]["strategy"]["matrix"]["include"]
+    assert matrix[0]["os"] == "macos-13"
+
+def test_cli_invocation():
+    with tempfile.NamedTemporaryFile(suffix=".yml", delete=False) as tf:
+        out_path = tf.name
+    try:
+        cmd = [
+            "python", "scripts/ci/generate_release_workflow.py",
+            "--arch", "both",
+            "--package-type", "both",
+            "--create-release", "yes",
+            "--output", out_path
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        assert res.returncode == 0, f"CLI failed: {res.stderr}"
+        with open(out_path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+        assert "jobs" in data
+        assert "build-matrix" in data["jobs"]
+    finally:
+        if os.path.exists(out_path):
+            os.remove(out_path)

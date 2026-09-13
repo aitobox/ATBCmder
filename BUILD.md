@@ -146,6 +146,36 @@ git push origin 1.8.0
 
 ---
 
+## 第六步：定制发布配置（使用 macos-release-builder Skill）
+
+如果需要根据团队或项目需求调整发布流水线（例如：仅针对 ARM 架构打包、只生成 DMG 安装包而不生成 App Store PKG 包、或者修改 Self-Hosted Runner 标签），你可以使用项目专用的 Skill 或生成脚本快速定制：
+
+### 方式一：在 AI 对话中调用 Skill
+直接在对话中输入：
+> 请调用 `macos-release-builder` 帮我定制打包配置
+
+AI 将主动向你询问 3 个配置问题：
+1. **适配架构**：`arm`（仅 Apple Silicon）、`x86`（仅 Intel）还是 `both`（两者都支持，App Store 版自动打为 Universal 胖二进制）
+2. **打包格式**：`dmg`（本地直装包）、`pkg`（App Store 专用包）还是 `both`
+3. **自动 Release**：推送 Tag 时是否自动创建 GitHub Release（`yes` / `no`）
+
+确认后将自动更新 `.github/workflows/release.yml`。
+
+### 方式二：通过命令行快速生成
+在项目根目录下直接运行生成脚本：
+```bash
+# 示例 1: 仅打包 ARM64 DMG 安装包，推送 Tag 时自动发布 Release
+python scripts/ci/generate_release_workflow.py --arch arm64 --package-type dmg --create-release yes
+
+# 示例 2: 全量打包（ARM64 + x86_64，DMG + PKG，自动 Release）
+python scripts/ci/generate_release_workflow.py --arch both --package-type both --create-release yes
+
+# 示例 3: 自定义 x86_64 运行器标签（例如使用专用的 runner label）
+python scripts/ci/generate_release_workflow.py --arch both --package-type both --x86-runner "my-intel-mac"
+```
+
+---
+
 ## 附录：使用 GitHub Enterprise 纯云端构建 (`release-enterprise.yml`)
 
 如果你拥有 **GitHub Enterprise** 套餐，可以使用我们专为你准备的纯云端工作流：

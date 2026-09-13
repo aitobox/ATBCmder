@@ -1,7 +1,14 @@
-CurrentVersion: 1.8.0
+CurrentVersion: 1.9.0
 
 Release Note:
 ===========
+
+## 1.9.0 (2026-09-13)
+
+- Sistema de tutorial interactivo para principiantes: Nuevo recorrido de aprendizaje de 24 pasos con diálogo de bienvenida en el primer inicio (accesible desde "Ayuda → Tutorial interactivo"); incluye máscara de foco resaltado, tarjetas flotantes adaptativas y visualización dual de menú y atajos nativos
+- Actualización de seguridad de red SFTP: Sustitución de la aceptación automática de claves por una estricta política TOFU (confianza en el primer uso); confirmación interactiva de huella SHA-256 para prevenir ataques MITM y guardado seguro en `known_hosts`
+- Atajos de teclado nativos y navegación macOS: Corrección de conflictos en `Command+Arriba` (directorio superior) y `Command+Shift+F1` (vista en miniatura) con estandarización de símbolos macOS (⌘, ⌥, ⌃, ⇧)
+- Rendimiento del núcleo y automatización de versiones: Optimización del emparejamiento de plantillas semánticas y autocompletado; rediseño de GitHub Actions con protecciones contra fallos del sandbox de AppKit
 
 ## 1.8.0 (2026-09-11)
 

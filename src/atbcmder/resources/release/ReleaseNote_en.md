@@ -1,7 +1,14 @@
-CurrentVersion: 1.8.0
+CurrentVersion: 1.9.0
 
 Release Note:
 ===========
+
+## 1.9.0 (2026-09-13)
+
+- Newbie Interactive Tutorial System: Added a 24-step interactive onboarding curriculum for newcomers with a first-run welcome prompt (accessible anytime via "Help → Interactive Tutorial"); features a spotlight cutout overlay, adaptive floating cards, and dual menu-path + native shortcut prompts
+- SFTP Network Security Upgrade: Replaced insecure host key auto-acceptance with a strict TOFU (Trust-On-First-Use) verification policy; connecting to unknown SFTP hosts now prompts with an interactive SHA-256 fingerprint confirmation dialog and safely persists keys to `~/.ssh/known_hosts` against MITM attacks
+- macOS Native Shortcuts & Navigation Polish: Fixed `Command+Up` (parent folder navigation) and `Command+Shift+F1` (thumbnail view toggle) modifier handling, standardizing all key prompts with native macOS symbols (⌘, ⌥, ⌃, ⇧)
+- Core Performance & Packaging Pipeline: Optimized semantic template matching and autocompletion responsiveness; restructured GitHub Actions automated release workflows with AppKit sandbox anti-crash protections
 
 ## 1.8.0 (2026-09-11)
 

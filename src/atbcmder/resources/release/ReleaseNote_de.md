@@ -1,7 +1,14 @@
-CurrentVersion: 1.8.0
+CurrentVersion: 1.9.0
 
 Release Note:
 ===========
+
+## 1.9.0 (2026-09-13)
+
+- Interaktives Einführungstutorial: Neues 24-stufiges interaktives Tutorial mit Begrüßungsdialog beim ersten Start (jederzeit über "Hilfe → Interaktives Tutorial" aufrufbar); ausgestattet mit Spotlight-Ausschnittsmaske, dynamischer Infokarte und kombinierter Menü-/Tastenkürzel-Anzeige
+- SFTP-Netzwerksicherheits-Upgrade: Unsichere Richtlinien durch strikte TOFU-Hostschlüssel-Verifizierung (Trust-On-First-Use) ersetzt; neue SFTP-Verbindungen fordern nun eine SHA-256-Fingerabdruck-Bestätigung an, um MITM-Angriffe abzuwehren und Schlüssel sicher in `known_hosts` zu speichern
+- macOS Tastenkürzel- & Navigationsoptimierung: Behebung von Tastenkonflikten bei `Command+Up` (Übergeordneter Ordner) und `Command+Shift+F1` (Miniaturansicht) sowie Vereinheitlichung der macOS-Tastatursymbole (⌘, ⌥, ⌃, ⇧)
+- Kernleistung & Build-Workflows: Optimierte semantische Vorlagenzuordnung und Autovervollständigung; Neugestaltung der GitHub Actions Release-Workflows mit AppKit-Sandbox-Absturzsicherung
 
 ## 1.8.0 (2026-09-11)
 

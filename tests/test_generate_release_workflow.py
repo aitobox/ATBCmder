@@ -8,6 +8,8 @@ from scripts.ci.generate_release_workflow import generate_workflow_yaml, parse_a
 
 def test_generate_workflow_both_both_yes():
     yaml_str = generate_workflow_yaml(arch="both", package_type="both", create_release=True)
+    assert 'LDFLAGS: "-Wl,-needed_framework,AppKit"' in yaml_str
+    assert "PySide6>=6.8.0" not in yaml_str
     data = yaml.safe_load(yaml_str)
     jobs = data.get("jobs", {})
     assert "build-matrix" in jobs

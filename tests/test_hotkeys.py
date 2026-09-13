@@ -190,3 +190,34 @@ def test_cm_mark_unmark_all_default_hotkey():
     finally:
         HotkeyManager._reset_instance()
 
+
+def test_cmd_up_keypad_modifier_parent_directory():
+    """Verify that Cmd+Up with macOS KeypadModifier resolves to cm_ChangeDirToParent."""
+    HotkeyManager._reset_instance()
+    try:
+        mgr = HotkeyManager()
+
+        # Simulate macOS Cocoa arrow key event with KeypadModifier and ControlModifier (Cmd)
+        event_cmd_up = QKeyEvent(
+            QEvent.Type.KeyPress,
+            Qt.Key.Key_Up,
+            Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.KeypadModifier,
+        )
+        assert mgr.resolve_key("Main", event_cmd_up) == "cm_ChangeDirToParent"
+        assert mgr.resolve_key("FilePanel", event_cmd_up) == "cm_ChangeDirToParent"
+
+        # Simulate Alt+Down with KeypadModifier
+        event_alt_down = QKeyEvent(
+            QEvent.Type.KeyPress,
+            Qt.Key.Key_Down,
+            Qt.KeyboardModifier.AltModifier | Qt.KeyboardModifier.KeypadModifier,
+        )
+        assert mgr.resolve_key("Main", event_alt_down) == "cm_DirHistory"
+
+        # Verify normalization
+        assert mgr._normalize_key("Option+Down") == "Alt+Down"
+        assert mgr._normalize_key("Cmd+Up") == "Ctrl+Up"
+        assert mgr._normalize_key("Ctrl+Num+Up") == "Ctrl+Up"
+    finally:
+        HotkeyManager._reset_instance()
+

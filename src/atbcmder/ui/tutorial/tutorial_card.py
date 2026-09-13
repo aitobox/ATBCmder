@@ -439,6 +439,12 @@ class TutorialCard(QFrame):
                         self._current_step = fresh_step
                         self.title_label.setText(fresh_step.title)
                         self.desc_label.setText(fresh_step.description)
+                        if fresh_step.shortcut_hint:
+                            self.shortcut_badge.setText(fresh_step.shortcut_hint)
+                            self.shortcut_badge.setVisible(True)
+                        else:
+                            self.shortcut_badge.setText("")
+                            self.shortcut_badge.setVisible(False)
             except Exception:
                 pass
 

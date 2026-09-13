@@ -1586,6 +1586,26 @@ class MainWindow(QMainWindow):
         commands_menu.addAction(act_hotlist)
         add_act("cm_DirHotList", act_hotlist)
 
+        act_parent = QAction(tr("Go to Parent Directory"), self)
+        act_parent.triggered.connect(lambda: self.execute_command("cm_ChangeDirToParent"))
+        commands_menu.addAction(act_parent)
+        add_act("cm_ChangeDirToParent", act_parent)
+
+        act_history = QAction(tr("Show Directory History"), self)
+        act_history.triggered.connect(lambda: self.execute_command("cm_DirHistory"))
+        commands_menu.addAction(act_history)
+        add_act("cm_DirHistory", act_history)
+
+        act_history_prev = QAction(tr("History Back"), self)
+        act_history_prev.triggered.connect(lambda: self.execute_command("cm_ViewHistoryPrev"))
+        commands_menu.addAction(act_history_prev)
+        add_act("cm_ViewHistoryPrev", act_history_prev)
+
+        act_history_next = QAction(tr("History Forward"), self)
+        act_history_next.triggered.connect(lambda: self.execute_command("cm_ViewHistoryNext"))
+        commands_menu.addAction(act_history_next)
+        add_act("cm_ViewHistoryNext", act_history_next)
+
         act_sync = QAction(tr("Syn&chronize dirs..."), self)
         act_sync.triggered.connect(self.cmd_SyncDirs)
         commands_menu.addAction(act_sync)
@@ -1998,6 +2018,10 @@ class MainWindow(QMainWindow):
             keys = mgr.keys_for_command(cmd, "Main")
             if not actions:
                 continue
+
+            # On macOS, ensure Cmd+Up is the primary display shortcut for parent directory
+            if sys.platform == "darwin" and cmd == "cm_ChangeDirToParent":
+                keys = sorted(keys, key=lambda k: 0 if k in ("Ctrl+Up", "Cmd+Up") else 1)
 
             # Register all shortcuts on the first QAction so they all work
             qkeys = [QKeySequence(k) for k in keys]
@@ -4807,6 +4831,7 @@ class MainWindow(QMainWindow):
 
     def cmd_DirHotList(self) -> None:
         """Show directory bookmarks/hotlist popup for the active panel."""
+        self.command_executed.emit("cm_DirHotList")
         if self.active_panel:
             self.active_panel._show_bookmarks_menu()
 
@@ -4904,6 +4929,7 @@ class MainWindow(QMainWindow):
 
     def cmd_SaveFavoriteTabs(self) -> None:
         """Save both panels' tabs as a named favorite tabs set."""
+        self.command_executed.emit("cm_SaveFavoriteTabs")
         name, ok = QInputDialog.getText(self, tr("Save Favorite Tabs"), tr("Enter name for tab set:"))
         if not (ok and name):
             return

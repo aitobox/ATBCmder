@@ -75,3 +75,60 @@ def test_tutorial_step_validation():
             mode="observe",
             placement="invalid_placement",
         )
+
+
+def test_macos_and_crossplatform_shortcut_hints():
+    """Verify that macOS shortcuts use native symbols and only show the primary shortcut."""
+    from unittest.mock import patch
+
+    with patch("sys.platform", "darwin"):
+        mac_steps = {s.id: s for s in get_tutorial_steps()}
+
+        # Verify key steps on macOS
+        assert mac_steps["view_thumbnails"].shortcut_hint == "⌘⇧F1"
+        assert mac_steps["view_flat"].shortcut_hint == "⌘B"
+        assert mac_steps["view_columns"].shortcut_hint == "⌘F2"
+        assert mac_steps["view_tree"].shortcut_hint == "⌘⇧F8"
+        assert mac_steps["tab_switch"].shortcut_hint == "⌃Tab"
+        assert mac_steps["tab_new"].shortcut_hint == "⌘T"
+        assert mac_steps["tab_close"].shortcut_hint == "⌘W"
+        assert mac_steps["nav_hotlist"].shortcut_hint == "⌘D"
+        assert mac_steps["tab_favorite"].shortcut_hint == "⌘⇧D"
+        assert mac_steps["nav_parent"].shortcut_hint == "⌘↑"
+        assert mac_steps["nav_drive"].shortcut_hint == "⌥F1"
+        assert mac_steps["nav_history_prev"].shortcut_hint == "⌘["
+        assert mac_steps["nav_history_list"].shortcut_hint == "⌥↓"
+        assert mac_steps["file_ops_delete"].shortcut_hint == "F8"
+
+        # Verify that ALL shortcuts on macOS are single primary shortcuts (no '/' or dual shortcuts)
+        for s in mac_steps.values():
+            if s.shortcut_hint:
+                assert "/" not in s.shortcut_hint, f"Step {s.id} should only show single primary shortcut, got {s.shortcut_hint}"
+                # Must not contain untranslated Windows modifier on macOS
+                assert "Ctrl+" not in s.shortcut_hint, f"Step {s.id} contains 'Ctrl+' on macOS: {s.shortcut_hint}"
+
+    with patch("sys.platform", "linux"):
+        linux_steps = {s.id: s for s in get_tutorial_steps()}
+        assert linux_steps["view_thumbnails"].shortcut_hint == "Ctrl+Shift+F1"
+        assert linux_steps["view_flat"].shortcut_hint == "Ctrl+B"
+        assert linux_steps["view_columns"].shortcut_hint == "Ctrl+F2"
+        assert linux_steps["view_tree"].shortcut_hint == "Ctrl+Shift+F8"
+        assert linux_steps["tab_switch"].shortcut_hint == "Ctrl+Tab"
+        assert linux_steps["nav_hotlist"].shortcut_hint == "Ctrl+D"
+        assert linux_steps["tab_favorite"].shortcut_hint == "Ctrl+Shift+D"
+        assert linux_steps["nav_parent"].shortcut_hint == "Backspace"
+
+
+def test_nav_hotlist_step_position_before_favorite_tabs():
+    """Verify that nav_hotlist is inserted as the 10th item (index 9) directly before tab_favorite."""
+    steps = get_tutorial_steps()
+    step_ids = [s.id for s in steps]
+    hotlist_idx = step_ids.index("nav_hotlist")
+    favorite_idx = step_ids.index("tab_favorite")
+
+    assert hotlist_idx == 9, f"nav_hotlist should be 10th item (index 9), got {hotlist_idx}"
+    assert favorite_idx == 10, f"tab_favorite should be 11th item (index 10), got {favorite_idx}"
+    assert hotlist_idx + 1 == favorite_idx, "nav_hotlist must precede tab_favorite immediately"
+    assert steps[hotlist_idx].expected_command == "cm_DirHotList"
+    assert steps[hotlist_idx].target_name == "active_panel.btn_hotlist"
+

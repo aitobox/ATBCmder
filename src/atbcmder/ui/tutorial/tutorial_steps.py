@@ -12,7 +12,7 @@ from __future__ import annotations
 import sys
 from dataclasses import dataclass
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 
 @dataclass
@@ -86,9 +86,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="dual_panel_switch",
             chapter="ch_dual_panel",
             title=tr("Switch Active Panel"),
-            description=tr(
-                "Press Tab or click the right panel to toggle active focus between "
-                "the two panels. Notice how the active header highlight updates."
+            description=safe_tr(
+                "Press %s or click the opposite panel to toggle active focus between "
+                "the two panels (or use Commands → Swap Panels to swap them).",
+                "Tab",
             ),
             target_name="right_panel",
             mode="interactive",
@@ -101,9 +102,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="file_ops_mkdir",
             chapter="ch_file_ops",
             title=tr("Create New Folder"),
-            description=tr(
-                "Press F7 to create a new folder in the active directory, "
-                "or Shift+F4 to create a new empty text file."
+            description=safe_tr(
+                "Select File → Create Directory from the menu bar, or press %s "
+                "to create a new folder in the active directory (or Shift+F4 for a new text file).",
+                "F7",
             ),
             target_name="fkey_F7",
             mode="observe",
@@ -115,9 +117,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="file_ops_copy",
             chapter="ch_file_ops",
             title=tr("Copy to Opposite Panel"),
-            description=tr(
-                "Press F5 to copy selected files or directories from the active "
-                "panel directly into the destination panel."
+            description=safe_tr(
+                "Select File → Copy from the menu bar, or press %s to copy "
+                "selected files or directories from the active panel directly into the destination panel.",
+                "F5",
             ),
             target_name="fkey_F5",
             mode="observe",
@@ -129,9 +132,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="file_ops_move",
             chapter="ch_file_ops",
             title=tr("Move / Rename"),
-            description=tr(
-                "Press F6 to move selected items to the opposite panel, "
-                "or rename them in-place with Shift+F6."
+            description=safe_tr(
+                "Select File → Move from the menu bar, or press %s to move "
+                "selected items to the opposite panel (or File → Rename / Shift+F6 to rename in-place).",
+                "F6",
             ),
             target_name="fkey_F6",
             mode="observe",
@@ -143,9 +147,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="file_ops_delete",
             chapter="ch_file_ops",
             title=tr("Delete Files"),
-            description=tr(
-                "Press F8 or Delete to move selected files to the system Trash, "
-                "or Shift+F8 to permanently delete."
+            description=safe_tr(
+                "Select File → Delete from the menu bar, or press %s to move "
+                "selected files to the Trash (or Shift+F8 to permanently delete).",
+                "F8",
             ),
             target_name="fkey_F8",
             mode="observe",
@@ -158,9 +163,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="tab_new",
             chapter="ch_tabs",
             title=tr("Open a New Tab"),
-            description=tr(
-                "Each panel supports multi-tab browsing. Press Ctrl+T (or ⌘T on macOS) "
-                "or double-click the tab strip to open a new tab."
+            description=safe_tr(
+                "Select Tabs → New Tab from the menu bar, press %s, "
+                "or double-click the tab strip to open a new folder tab.",
+                "⌘T" if is_mac else "Ctrl+T",
             ),
             target_name="active_panel.tab_widget",
             mode="interactive",
@@ -172,12 +178,14 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="tab_switch",
             chapter="ch_tabs",
             title=tr("Switch Between Tabs"),
-            description=tr(
-                "Press Ctrl+Tab or click a tab header to quickly cycle through open folder tabs."
+            description=safe_tr(
+                "Select Tabs → Switch to Next Tab from the menu bar, press %s, "
+                "or click any tab header to cycle through open folder tabs.",
+                "⌃Tab" if is_mac else "Ctrl+Tab",
             ),
             target_name="active_panel.tab_widget",
             mode="interactive",
-            shortcut_hint="Ctrl+Tab",
+            shortcut_hint="⌃Tab" if is_mac else "Ctrl+Tab",
             expected_command="cm_NextTab",
             placement="bottom",
         ),
@@ -185,9 +193,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="tab_close",
             chapter="ch_tabs",
             title=tr("Close Active Tab"),
-            description=tr(
-                "Press Ctrl+W (or ⌘W on macOS) to close the current tab. "
-                "The last remaining tab cannot be closed."
+            description=safe_tr(
+                "Select Tabs → Close Tab from the menu bar, press %s, "
+                "or middle-click a tab header to close the current tab. The last remaining tab cannot be closed.",
+                "⌘W" if is_mac else "Ctrl+W",
             ),
             target_name="active_panel.tab_widget",
             mode="interactive",
@@ -196,16 +205,32 @@ def get_tutorial_steps() -> list[TutorialStep]:
             placement="bottom",
         ),
         TutorialStep(
+            id="nav_hotlist",
+            chapter="ch_tabs",
+            title=tr("Directory Bookmarks (Hotlist)"),
+            description=safe_tr(
+                "Select Commands → Directory Hotlist from the menu bar, click the star icon above the panel, "
+                "or press %s to quickly bookmark and jump to frequently used directories.",
+                "⌘D" if is_mac else "Ctrl+D",
+            ),
+            target_name="active_panel.btn_hotlist",
+            mode="interactive",
+            shortcut_hint="⌘D" if is_mac else "Ctrl+D",
+            expected_command="cm_DirHotList",
+            placement="bottom",
+        ),
+        TutorialStep(
             id="tab_favorite",
             chapter="ch_tabs",
             title=tr("Favorite Tabs"),
-            description=tr(
-                "Use Tabs → Save Favorite Tabs to bookmark the current tab layout as a favorite "
-                "for quick recall later."
+            description=safe_tr(
+                "Select Favorites → Save current tabs to a New Favorite Tabs from the menu bar, "
+                "press %s, or right-click any tab to bookmark the current tab layout as a favorite group.",
+                "⌘⇧D" if is_mac else "Ctrl+Shift+D",
             ),
             target_name="active_panel.tab_widget",
             mode="interactive",
-            shortcut_hint=None,
+            shortcut_hint="⌘⇧D" if is_mac else "Ctrl+Shift+D",
             expected_command="cm_SaveFavoriteTabs",
             placement="bottom",
         ),
@@ -214,9 +239,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="nav_drive",
             chapter="ch_navigation",
             title=tr("Drive and Volume Selector"),
-            description=tr(
-                "Use the drive selector button or press Alt+F1/Alt+F2 to quickly switch "
-                "between mounted disks, network shares, and root paths."
+            description=safe_tr(
+                "Click the drive selector button above the panel, or press %s "
+                "(⌥F1 for Left, ⌥F2 for Right) to quickly switch between mounted disks, network shares, and root paths.",
+                "⌥F1" if is_mac else "Alt+F1",
             ),
             target_name="active_panel.drive_combo",
             mode="interactive",
@@ -228,13 +254,14 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="nav_parent",
             chapter="ch_navigation",
             title=tr("Navigate to Parent Directory"),
-            description=tr(
-                "Press Backspace (or ⌘↑ on macOS) or click the parent directory button [..] "
-                "to move up one folder level."
+            description=safe_tr(
+                "Select Commands → Go to Parent Directory from the menu bar, press %s "
+                "(or Backspace), or click the parent directory button [..] to move up one folder level.",
+                "⌘↑" if is_mac else "Backspace",
             ),
             target_name="active_panel.breadcrumb_bar",
             mode="interactive",
-            shortcut_hint="⌫ / ⌘↑" if is_mac else "Backspace",
+            shortcut_hint="⌘↑" if is_mac else "Backspace",
             expected_command="cm_ChangeDirToParent",
             placement="bottom",
         ),
@@ -242,9 +269,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="nav_history_prev",
             chapter="ch_navigation",
             title=tr("History Back Navigation"),
-            description=tr(
-                "Press Alt+Left (or ⌘[ on macOS) to go back to previously visited "
-                "directories in your browsing history."
+            description=safe_tr(
+                "Select Commands → History Back from the menu bar, click the back arrow on the toolbar, "
+                "or press %s to return to previously visited directories.",
+                "⌘[" if is_mac else "Alt+Left",
             ),
             target_name="toolbar_history",
             mode="interactive",
@@ -256,9 +284,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="nav_history_list",
             chapter="ch_navigation",
             title=tr("Directory History List"),
-            description=tr(
-                "Press Alt+Down (or Ctrl+H) or click the history icon to view "
-                "and jump directly to recent folders."
+            description=safe_tr(
+                "Select Commands → Show Directory History from the menu bar, click the history icon on the breadcrumb bar, "
+                "or press %s to view and jump directly to recent folders.",
+                "⌥↓" if is_mac else "Alt+Down",
             ),
             target_name="active_panel.breadcrumb_bar",
             mode="interactive",
@@ -271,13 +300,14 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="view_thumbnails",
             chapter="ch_views",
             title=tr("Thumbnail View"),
-            description=tr(
-                "Switch to Thumbnail View (Ctrl+Shift+F1) for viewing picture, "
-                "video, and document previews. Use the View menu or toolbar."
+            description=safe_tr(
+                "Select Show → Thumbnails view from the menu bar, click the thumbnail icon on the toolbar, "
+                "or press %s to preview pictures, videos, and documents.",
+                "⌘⇧F1" if is_mac else "Ctrl+Shift+F1",
             ),
             target_name="main_toolbar",
             mode="interactive",
-            shortcut_hint="⌃⇧F1" if is_mac else "Ctrl+Shift+F1",
+            shortcut_hint="⌘⇧F1" if is_mac else "Ctrl+Shift+F1",
             expected_command="cm_ThumbnailsView",
             placement="bottom",
         ),
@@ -285,13 +315,14 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="view_flat",
             chapter="ch_views",
             title=tr("Flat View (Branch View)"),
-            description=tr(
-                "Switch to Flat View (Ctrl+B) to display all files in all "
-                "subdirectories as a single unified list."
+            description=safe_tr(
+                "Select Show → Flat view from the menu bar, click the flat view button on the toolbar, "
+                "or press %s to display all files in all subdirectories as a single unified list.",
+                "⌘B" if is_mac else "Ctrl+B",
             ),
             target_name="main_toolbar",
             mode="interactive",
-            shortcut_hint="⌃B" if is_mac else "Ctrl+B",
+            shortcut_hint="⌘B" if is_mac else "Ctrl+B",
             expected_command="cm_FlatView",
             placement="bottom",
         ),
@@ -299,13 +330,14 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="view_columns",
             chapter="ch_views",
             title=tr("Detailed Columns View"),
-            description=tr(
-                "Switch to Detailed Columns View (Ctrl+F2) for full file metadata "
-                "including size, date, permissions, and attributes."
+            description=safe_tr(
+                "Select Show → Full from the menu bar, click the list icon on the toolbar, "
+                "or press %s for full file metadata including size, date, permissions, and attributes.",
+                "⌘F2" if is_mac else "Ctrl+F2",
             ),
             target_name="main_toolbar",
             mode="interactive",
-            shortcut_hint="⌃F2" if is_mac else "Ctrl+F2",
+            shortcut_hint="⌘F2" if is_mac else "Ctrl+F2",
             expected_command="cm_ColumnsView",
             placement="bottom",
         ),
@@ -313,13 +345,14 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="view_tree",
             chapter="ch_views",
             title=tr("Directory Tree View"),
-            description=tr(
-                "Toggle the Directory Tree panel (View → Tree View) to inspect and navigate nested "
-                "directory hierarchies with ease."
+            description=safe_tr(
+                "Select Show → Tree View (Replace) from the menu bar, or press %s "
+                "to inspect and navigate nested directory hierarchies with ease in the active panel.",
+                "⌘⇧F8" if is_mac else "Ctrl+Shift+F8",
             ),
             target_name="menu_view",
             mode="interactive",
-            shortcut_hint="⌃⇧F8" if is_mac else "Ctrl+Shift+F8",
+            shortcut_hint="⌘⇧F8" if is_mac else "Ctrl+Shift+F8",
             expected_command="cm_TreeView",
             placement="bottom",
         ),
@@ -328,8 +361,8 @@ def get_tutorial_steps() -> list[TutorialStep]:
             chapter="ch_views",
             title=tr("Horizontal / Vertical Layout"),
             description=tr(
-                "Toggle between vertical (side-by-side) and horizontal "
-                "(top-and-bottom) dual-panel split layouts via View → Horizontal Panels."
+                "Select Show → Horizontal Panels Mode from the menu bar, or click the layout toggle icon on the toolbar "
+                "to switch between side-by-side and top-and-bottom dual-panel split layouts."
             ),
             target_name="menu_view",
             mode="interactive",
@@ -343,9 +376,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="inspect_viewer",
             chapter="ch_inspect",
             title=tr("Universal File Viewer"),
-            description=tr(
-                "Press F3 to open the built-in Universal Viewer. It previews text, "
-                "images, media, PDFs, markdown, sqlite, and raw hex."
+            description=safe_tr(
+                "Select File → View from the menu bar, or press %s to open the built-in Universal Viewer "
+                "for previewing text, images, media, PDFs, markdown, sqlite, and raw hex.",
+                "F3",
             ),
             target_name="fkey_F3",
             mode="observe",
@@ -357,9 +391,10 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="inspect_editor",
             chapter="ch_inspect",
             title=tr("Internal Text Editor"),
-            description=tr(
-                "Press F4 to open the integrated code and text editor with syntax "
-                "highlighting, line numbers, and search."
+            description=safe_tr(
+                "Select File → Edit from the menu bar, or press %s to open the integrated code and text editor "
+                "with syntax highlighting, line numbers, and search.",
+                "F4",
             ),
             target_name="fkey_F4",
             mode="observe",
@@ -373,9 +408,9 @@ def get_tutorial_steps() -> list[TutorialStep]:
             chapter="ch_advanced",
             title=tr("Advanced Capabilities"),
             description=tr(
-                "Explore more features: Archive compression/decompression, "
-                "full-text Search (Alt+F7), Folder Sync, Semantic AI Search, "
-                "and remote network connections (FTP/SFTP/Samba/WebDAV). "
+                "Explore more features: File Archiving (File → Pack Files...), "
+                "Full-Text Search (Commands → Search... or Alt+F7), Folder Sync (Commands → Synchronize dirs...), "
+                "and Remote Network Connections (Network → Quick Connect...). "
                 'Visit <a href="https://cmder.aitobox.com">cmder.aitobox.com</a> for guides.'
             ),
             target_name="window_center",
@@ -391,7 +426,7 @@ def get_tutorial_steps() -> list[TutorialStep]:
             title=tr("Congratulations!"),
             description=tr(
                 "You have completed the ATBCmder onboarding tutorial. You can reopen "
-                "this guide anytime from the Help menu: Help -> Interactive Tutorial..."
+                "this guide anytime from the Help menu: Help → Interactive Tutorial..."
             ),
             target_name="window_center",
             mode="observe",

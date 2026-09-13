@@ -9841,174 +9841,186 @@ msgid "Switch Active Panel"
 msgstr ""
 
 msgid ""
-"Press Tab or click the right panel to toggle active focus betwee"
-"n the two panels. Notice how the active header highlight updates"
-"."
+"Press %s or click the opposite panel to toggle active focus between "
+"the two panels (or use Commands → Swap Panels to swap them)."
 msgstr ""
 
 msgid "Create New Folder"
 msgstr ""
 
 msgid ""
-"Press F7 to create a new folder in the active directory, or Shif"
-"t+F4 to create a new empty text file."
+"Select File → Create Directory from the menu bar, or press %s to create a new folder "
+"in the active directory (or Shift+F4 for a new text file)."
 msgstr ""
 
 msgid "Copy to Opposite Panel"
 msgstr ""
 
 msgid ""
-"Press F5 to copy selected files or directories from the active p"
-"anel directly into the destination panel."
+"Select File → Copy from the menu bar, or press %s to copy selected files or directories "
+"from the active panel directly into the destination panel."
 msgstr ""
 
 msgid "Move / Rename"
 msgstr ""
 
 msgid ""
-"Press F6 to move selected items to the opposite panel, or rename"
-" them in-place with Shift+F6."
+"Select File → Move from the menu bar, or press %s to move selected items to the "
+"opposite panel (or File → Rename / Shift+F6 to rename in-place)."
+msgstr ""
+
+msgid "Delete Files"
 msgstr ""
 
 msgid ""
-"Press F8 or Delete to move selected files to the system Trash, o"
-"r Shift+F8 to permanently delete."
+"Select File → Delete from the menu bar, or press %s to move selected files to the "
+"Trash (or Shift+F8 to permanently delete)."
 msgstr ""
 
 msgid "Open a New Tab"
 msgstr ""
 
 msgid ""
-"Each panel supports multi-tab browsing. Press Ctrl+T (or ⌘T on m"
-"acOS) or double-click the tab strip to open a new tab."
+"Select Tabs → New Tab from the menu bar, press %s, or double-click the tab strip "
+"to open a new folder tab."
 msgstr ""
 
 msgid "Switch Between Tabs"
 msgstr ""
 
 msgid ""
-"Press Ctrl+Tab or click a tab header to quickly cycle through op"
-"en folder tabs."
+"Select Tabs → Switch to Next Tab from the menu bar, press %s, or click any tab "
+"header to cycle through open folder tabs."
 msgstr ""
 
 msgid "Close Active Tab"
 msgstr ""
 
 msgid ""
-"Press Ctrl+W (or ⌘W on macOS) to close the current tab. The last"
-" remaining tab cannot be closed."
+"Select Tabs → Close Tab from the menu bar, press %s, or middle-click a tab header "
+"to close the current tab. The last remaining tab cannot be closed."
+msgstr ""
+
+msgid "Directory Bookmarks (Hotlist)"
 msgstr ""
 
 msgid ""
-"Use Tabs → Save Favorite Tabs to bookmark the current tab layout as a "
-"favorite for quick recall later."
+"Select Commands → Directory Hotlist from the menu bar, click the star icon above the panel, "
+"or press %s to quickly bookmark and jump to frequently used directories."
+msgstr ""
+
+msgid "Favorite Tabs"
+msgstr ""
+
+msgid ""
+"Select Favorites → Save current tabs to a New Favorite Tabs from the menu bar, "
+"press %s, or right-click any tab to bookmark the current tab layout as a favorite group."
 msgstr ""
 
 msgid "Drive and Volume Selector"
 msgstr ""
 
 msgid ""
-"Use the drive selector button or press Alt+F1/Alt+F2 to quickly "
-"switch between mounted disks, network shares, and root paths."
+"Click the drive selector button above the panel, or press %s (⌥F1 for Left, ⌥F2 for Right) "
+"to quickly switch between mounted disks, network shares, and root paths."
 msgstr ""
 
 msgid "Navigate to Parent Directory"
 msgstr ""
 
 msgid ""
-"Press Backspace (or ⌘↑ on macOS) or click the parent directory b"
-"utton [..] to move up one folder level."
+"Select Commands → Go to Parent Directory from the menu bar, press %s (or Backspace), "
+"or click the parent directory button [..] to move up one folder level."
 msgstr ""
 
 msgid "History Back Navigation"
 msgstr ""
 
 msgid ""
-"Press Alt+Left (or ⌘[ on macOS) to go back to previously visited"
-" directories in your browsing history."
+"Select Commands → History Back from the menu bar, click the back arrow on the toolbar, "
+"or press %s to return to previously visited directories."
 msgstr ""
 
 msgid "Directory History List"
 msgstr ""
 
 msgid ""
-"Press Alt+Down (or Ctrl+H) or click the history icon to view and"
-" jump directly to recent folders."
+"Select Commands → Show Directory History from the menu bar, click the history icon on "
+"the breadcrumb bar, or press %s to view and jump directly to recent folders."
 msgstr ""
 
 msgid "Thumbnail View"
 msgstr ""
 
 msgid ""
-"Switch to Thumbnail View (Ctrl+Shift+F1) for viewing picture, vi"
-"deo, and document previews. Use the View menu or toolbar."
+"Select Show → Thumbnails view from the menu bar, click the thumbnail icon on the toolbar, "
+"or press %s to preview pictures, videos, and documents."
 msgstr ""
 
 msgid "Flat View (Branch View)"
 msgstr ""
 
 msgid ""
-"Switch to Flat View (Ctrl+B) to display all files in all subdire"
-"ctories as a single unified list."
+"Select Show → Flat view from the menu bar, click the flat view button on the toolbar, "
+"or press %s to display all files in all subdirectories as a single unified list."
 msgstr ""
 
 msgid "Detailed Columns View"
 msgstr ""
 
 msgid ""
-"Switch to Detailed Columns View (Ctrl+F2) for full file metadata"
-" including size, date, permissions, and attributes."
+"Select Show → Full from the menu bar, click the list icon on the toolbar, "
+"or press %s for full file metadata including size, date, permissions, and attributes."
 msgstr ""
 
 msgid "Directory Tree View"
 msgstr ""
 
 msgid ""
-"Toggle the Directory Tree panel (View → Tree View) to inspect and navigate "
-"nested directory hierarchies with ease."
+"Select Show → Tree View (Replace) from the menu bar, or press %s "
+"to inspect and navigate nested directory hierarchies with ease in the active panel."
 msgstr ""
 
 msgid "Horizontal / Vertical Layout"
 msgstr ""
 
 msgid ""
-"Toggle between vertical (side-by-side) and horizontal (top-and-b"
-"ottom) dual-panel split layouts via View → Horizontal Panels."
+"Select Show → Horizontal Panels Mode from the menu bar, or click the layout toggle icon "
+"on the toolbar to switch between side-by-side and top-and-bottom dual-panel split layouts."
 msgstr ""
 
 msgid "Universal File Viewer"
 msgstr ""
 
 msgid ""
-"Press F3 to open the built-in Universal Viewer. It previews text"
-", images, media, PDFs, markdown, sqlite, and raw hex."
+"Select File → View from the menu bar, or press %s to open the built-in Universal Viewer "
+"for previewing text, images, media, PDFs, markdown, sqlite, and raw hex."
 msgstr ""
 
 msgid "Internal Text Editor"
 msgstr ""
 
 msgid ""
-"Press F4 to open the integrated code and text editor with syntax"
-" highlighting, line numbers, and search."
+"Select File → Edit from the menu bar, or press %s to open the integrated code and "
+"text editor with syntax highlighting, line numbers, and search."
 msgstr ""
 
 msgid "Advanced Capabilities"
 msgstr ""
 
 msgid ""
-"Explore more features: Archive compression/decompression, full-t"
-"ext Search (Alt+F7), Folder Sync, Semantic AI Search, and remote"
-" network connections (FTP/SFTP/Samba/WebDAV). Visit <a href=\"https://"
-"cmder.aitobox.com\">cmder.aitobox.com</a> for guides."
+"Explore more features: File Archiving (File → Pack Files...), "
+"Full-Text Search (Commands → Search... or Alt+F7), Folder Sync (Commands → Synchronize dirs...), "
+"and Remote Network Connections (Network → Quick Connect...). "
+"Visit <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guides."
 msgstr ""
 
 msgid "Congratulations!"
 msgstr ""
 
 msgid ""
-"You have completed the ATBCmder onboarding tutorial. You can reo"
-"pen this guide anytime from the Help menu: Help -> Interactive T"
-"utorial..."
+"You have completed the ATBCmder onboarding tutorial. You can reopen "
+"this guide anytime from the Help menu: Help → Interactive Tutorial..."
 msgstr ""
 
 msgid "Step %d / %d"
@@ -10073,4 +10085,10 @@ msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 
 msgid "Interactive tutorial"
+msgstr ""
+
+msgid "History Back"
+msgstr ""
+
+msgid "History Forward"
 msgstr ""

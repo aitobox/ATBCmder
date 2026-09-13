@@ -68,20 +68,35 @@ def test_tutorial_steps_chinese_generation():
     assert "打开新标签页" in step_titles
     assert "通用文件查看器" in step_titles
     assert "内置文本编辑器" in step_titles
+    assert "快捷路径（常用目录）" in step_titles
     assert "恭喜！" in step_titles
 
-    # Verify all 23 steps have Chinese characters in their title and description
+    # Verify all 24 steps have Chinese characters in their title and description
     def has_chinese(text: str) -> bool:
         return any("\u4e00" <= c <= "\u9fff" for c in text)
 
-    assert len(steps) == 23
+    assert len(steps) == 24
     for s in steps:
         assert has_chinese(s.title), f"Step {s.id} title missing Chinese: {s.title}"
         assert has_chinese(s.description), f"Step {s.id} desc missing Chinese: {s.description}"
 
+    # Verify dual menu and shortcut notation in key step descriptions
+    step_dict = {s.id: s for s in steps}
+    assert "新建目录" in step_dict["file_ops_mkdir"].description and "F7" in step_dict["file_ops_mkdir"].description
+    assert "新建标签页" in step_dict["tab_new"].description
+    assert "常用文件夹列表" in step_dict["nav_hotlist"].description and ("⌘D" in step_dict["nav_hotlist"].description or "Ctrl+D" in step_dict["nav_hotlist"].description)
+    assert "常用标签组" in step_dict["tab_favorite"].description and ("⌘⇧D" in step_dict["tab_favorite"].description or "Ctrl+Shift+D" in step_dict["tab_favorite"].description)
+    assert "返回上级目录" in step_dict["nav_parent"].description
+    assert "返回历史" in step_dict["nav_history_prev"].description
+    assert "缩略图视图" in step_dict["view_thumbnails"].description
+    assert "显示 → 详细信息" in step_dict["view_columns"].description and ("⌘F2" in step_dict["view_columns"].description or "Ctrl+F2" in step_dict["view_columns"].description)
+    assert "显示 → 完整" not in step_dict["view_columns"].description
+
     # Toast and command descriptions
     assert tr("Please follow the tutorial step before using this shortcut.") == "请先完成当前教程步骤，再使用此快捷键。"
     assert tr("Interactive tutorial") == "交互式教程"
+    assert tr("History Back") == "返回历史"
+    assert tr("History Forward") == "前进历史"
 
 
 def test_tutorial_card_translations(qtbot):

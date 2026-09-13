@@ -72,7 +72,13 @@ class HotkeyManager:
         """Normalize key sequence, mapping Cmd+ to Ctrl+ for macOS compatibility."""
         if not key:
             return ""
-        return key.replace("Cmd+", "Ctrl+").replace("cmd+", "Ctrl+")
+        return (
+            key.replace("Cmd+", "Ctrl+")
+            .replace("cmd+", "Ctrl+")
+            .replace("Option+", "Alt+")
+            .replace("option+", "Alt+")
+            .replace("Num+", "")
+        )
 
 
     def _load(self) -> None:
@@ -184,7 +190,11 @@ class HotkeyManager:
         if isinstance(event, str):
             key_seq = self._normalize_key(event)
         else:
-            key_seq = self._normalize_key(QKeySequence(event.keyCombination()).toString())
+            from PySide6.QtCore import QKeyCombination
+            # Filter out KeypadModifier because macOS arrow keys and others carry KeypadModifier
+            mods = event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier
+            combo = QKeyCombination(mods, Qt.Key(event.key()))
+            key_seq = self._normalize_key(QKeySequence(combo).toString())
         
         # Check context
         if context in self._bindings:

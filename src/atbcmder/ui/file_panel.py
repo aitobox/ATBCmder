@@ -687,11 +687,24 @@ class FileTableView(QTableView):
             return
 
         if event.key() == Qt.Key.Key_Backspace:
-            m = self.model()
-            if hasattr(m, 'navigate_parent'):
-                m.navigate_parent()
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command("cm_ChangeDirToParent", event)
+            elif hasattr(self.model(), 'navigate_parent'):
+                self.model().navigate_parent()
             event.accept()
             return
+
+        if (
+            event.key() == Qt.Key.Key_Up
+            and bool(mods & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier))
+            and not bool(mods & Qt.KeyboardModifier.AltModifier)
+        ):
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command("cm_ChangeDirToParent", event)
+                event.accept()
+                return
 
         if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.AltModifier:
             if hasattr(self.model(), 'history_back'):
@@ -1146,7 +1159,11 @@ class FilePanelTab(QWidget):
     def _on_activated_entry(self, entry: FileEntry) -> None:
         if entry.is_dir:
             if entry.name == "..":
-                self.model.navigate_parent()
+                window = self.window()
+                if hasattr(window, "execute_command"):
+                    window.execute_command("cm_ChangeDirToParent")
+                else:
+                    self.model.navigate_parent()
             else:
                 self.model.navigate_to(entry.path)
         else:
@@ -1663,7 +1680,10 @@ class FilePanel(QWidget):
                 QTimer.singleShot(50, view.setFocus)
 
     def _on_btn_up_clicked(self) -> None:
-        if self.current_model():
+        window = self.window()
+        if hasattr(window, "execute_command"):
+            window.execute_command("cm_ChangeDirToParent")
+        elif self.current_model():
             self.current_model().navigate_parent()
 
     def _on_btn_home_clicked(self) -> None:
@@ -1678,6 +1698,9 @@ class FilePanel(QWidget):
         self.equal_clicked.emit()
 
     def _show_bookmarks_menu(self) -> None:
+        win = self.window()
+        if hasattr(win, "command_executed"):
+            win.command_executed.emit("cm_DirHotList")
         from atbcmder.ui.hotlist_popup import HotlistPopup
         current_path = self.current_model().current_path if self.current_model() else ""
         self._hotlist_popup = HotlistPopup(self._cfg, current_path, self)

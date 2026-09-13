@@ -201,10 +201,24 @@ class ThumbnailView(QListView):
             return
 
         if event.key() == Qt.Key.Key_Backspace:
-            if hasattr(self.model(), "navigate_parent"):
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command("cm_ChangeDirToParent", event)
+            elif hasattr(self.model(), "navigate_parent"):
                 self.model().navigate_parent()
             event.accept()
             return
+
+        if (
+            event.key() == Qt.Key.Key_Up
+            and bool(event.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier))
+            and not bool(event.modifiers() & Qt.KeyboardModifier.AltModifier)
+        ):
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command("cm_ChangeDirToParent", event)
+                event.accept()
+                return
 
         if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.AltModifier:
             if hasattr(self.model(), "history_back"):

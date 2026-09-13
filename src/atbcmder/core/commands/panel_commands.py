@@ -4,6 +4,8 @@ Panel navigation commands.
 
 from __future__ import annotations
 
+import sys
+
 from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
@@ -25,9 +27,9 @@ _COMMANDS = [
     ("cm_ChangeDirToHome", "Change to home directory", ['Ctrl+Shift+Home'], "FilePanel", ""),
     ("cm_ChangeDirToParent", "Change to parent", ['Ctrl+PgUp', 'Cmd+Up', 'Backspace'], "Main", ""),
     ("cm_ChangeDirToRoot", "Change to root", ['Ctrl+\\'], "Main", ""),
-    ("cm_DirHistory", "Show directory history", ['Alt+F8', 'Ctrl+Down'], "Main", ""),
+    ("cm_DirHistory", "Show directory history", ['Alt+Down', 'Alt+F8', 'Ctrl+Down'], "Main", ""),
     ("cm_DirHotList", "Show directory hotlist", ['Ctrl+D'], "Main", ""),
-    ("cm_ConfigDirHotList", "Configure directory hotlist", ['Ctrl+Shift+D'], "Main", ""),
+    ("cm_ConfigDirHotList", "Configure directory hotlist", ['Ctrl+Alt+D'], "Main", ""),
     ("cm_ViewHistoryPrev", "Navigate history back", ['Alt+Left', 'Cmd+['], "Main", "go-previous"),
     ("cm_ViewHistoryNext", "Navigate history forward", ['Alt+Right', 'Cmd+]'], "Main", "go-next"),
     ("cm_AddDirToHotlist", "Add current dir to hotlist", [], "Main", ""),

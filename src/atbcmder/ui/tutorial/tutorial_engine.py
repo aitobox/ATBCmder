@@ -129,6 +129,12 @@ class TutorialEngine(QObject):
             return
 
         self._unhook_drive_combo()
+        active = self._get_active_panel()
+        if active and hasattr(active, "_hotlist_popup") and active._hotlist_popup:
+            try:
+                active._hotlist_popup.close()
+            except Exception:
+                pass
 
         step = self._steps[index]
         self.current_index = index
@@ -198,6 +204,12 @@ class TutorialEngine(QObject):
     def _cleanup(self) -> None:
         """Common teardown: remove event filter, clean up card, hide overlay."""
         self._unhook_drive_combo()
+        active = self._get_active_panel()
+        if active and hasattr(active, "_hotlist_popup") and active._hotlist_popup:
+            try:
+                active._hotlist_popup.close()
+            except Exception:
+                pass
         try:
             self._main_window.removeEventFilter(self)
         except Exception:

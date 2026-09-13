@@ -133,3 +133,99 @@ def test_main_first_run_tutorial_logic_already_shown():
         _check_first_run_tutorial(cfg, mock_win)
 
     mock_dialog_cls.assert_not_called()
+
+
+def test_cm_change_dir_to_parent_emits_command_and_advances_tutorial(main_win, qtbot):
+    """Verify that Cmd+Up / Backspace / Up button routes through cm_ChangeDirToParent and emits signal."""
+    win = main_win
+    win.show()
+
+    executed_cmds = []
+    win.command_executed.connect(executed_cmds.append)
+
+    active_panel = win.active_panel
+    assert active_panel is not None
+    assert hasattr(active_panel, "btn_up")
+
+    # 1. Test clicking btn_up
+    active_panel.btn_up.click()
+    assert "cm_ChangeDirToParent" in executed_cmds
+
+    # 2. Test sending Cmd+Up key event to FileView
+    executed_cmds.clear()
+    view = active_panel.current_view()
+    assert view is not None
+    from PySide6.QtGui import QKeyEvent
+    from PySide6.QtCore import QEvent
+
+    # macOS cocoa key event for Cmd+Up has ControlModifier | KeypadModifier
+    event_cmd_up = QKeyEvent(
+        QEvent.Type.KeyPress,
+        Qt.Key.Key_Up,
+        Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.KeypadModifier,
+    )
+    view.keyPressEvent(event_cmd_up)
+    assert "cm_ChangeDirToParent" in executed_cmds
+
+    # 3. Test sending Backspace key event to FileView
+    executed_cmds.clear()
+    event_backspace = QKeyEvent(
+        QEvent.Type.KeyPress,
+        Qt.Key.Key_Backspace,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    view.keyPressEvent(event_backspace)
+    assert "cm_ChangeDirToParent" in executed_cmds
+
+    # 4. Test Tutorial Engine auto-advance on cm_ChangeDirToParent
+    win.cmd_Tutorial()
+    engine = win._tutorial_engine
+    assert engine.is_running
+    parent_idx = next(i for i, s in enumerate(engine._steps) if s.id == "nav_parent")
+    engine.start(parent_idx)
+    assert engine.current_step.id == "nav_parent"
+
+    # Simulate command execution
+    win.execute_command("cm_ChangeDirToParent")
+    qtbot.waitUntil(lambda: engine.current_index == parent_idx + 1, timeout=2000)
+    assert engine.current_index == parent_idx + 1
+    engine.stop()
+
+
+def test_nav_hotlist_emits_command_and_advances_tutorial(main_win, qtbot):
+    """Verify that clicking btn_hotlist or calling cmd_DirHotList emits cm_DirHotList and advances tutorial."""
+    win = main_win
+    win.show()
+
+    executed_cmds = []
+    win.command_executed.connect(executed_cmds.append)
+
+    active_panel = win.active_panel
+    assert active_panel is not None
+    assert hasattr(active_panel, "btn_hotlist")
+
+    # 1. Test clicking btn_hotlist
+    active_panel.btn_hotlist.click()
+    assert "cm_DirHotList" in executed_cmds
+
+    # Close popup if opened
+    if hasattr(active_panel, "_hotlist_popup") and active_panel._hotlist_popup:
+        active_panel._hotlist_popup.close()
+
+    # 2. Test Tutorial Engine auto-advance on cm_DirHotList
+    win.cmd_Tutorial()
+    engine = win._tutorial_engine
+    assert engine.is_running
+
+    hotlist_idx = next(i for i, s in enumerate(engine._steps) if s.id == "nav_hotlist")
+    engine.start(hotlist_idx)
+    assert engine.current_step.id == "nav_hotlist"
+    assert engine.resolve_target_rect(engine.current_step) is not None
+
+    # Simulate command execution
+    win.execute_command("cm_DirHotList")
+    qtbot.waitUntil(lambda: engine.current_index == hotlist_idx + 1, timeout=2000)
+    assert engine.current_index == hotlist_idx + 1
+    assert engine.current_step.id == "tab_favorite"
+
+    engine.stop()

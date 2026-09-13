@@ -63,6 +63,10 @@ class _AliasEntry:
     kind: str
     locale: str
     priority: int
+    has_alnum: bool = False
+    word_pattern: re.Pattern[str] | None = None
+    tokens: tuple[str, ...] = ()
+    casefold_val: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,6 +76,8 @@ class _ExampleEntry:
     text: str
     summary: str
     canonical: str = ""
+    normalized_text: str = ""
+    precomputed_canonical: str = ""
 
 
 def normalize_template_text(value: str) -> str:
@@ -133,7 +139,11 @@ class SemanticTemplateCatalog(QObject):
         self.locales: tuple[str, ...] = ("en",)
         self.examples: tuple[_ExampleEntry, ...] = ()
         self._aliases: tuple[_AliasEntry, ...] = ()
+        self._action_aliases: tuple[_AliasEntry, ...] = ()
         self._alias_patterns: tuple[tuple[_AliasEntry, re.Pattern[str]], ...] = ()
+        self._canonical_examples_by_normalized: dict[str, _ExampleEntry] = {}
+        self._summary_aliases_by_kind: dict[str, list[tuple[str, str]]] = {}
+        self._canonical_cache: dict[str, str] = {}
         self._translations: dict[str, gettext.NullTranslations] = {}
         self.last_error = ""
 
@@ -172,6 +182,46 @@ class SemanticTemplateCatalog(QObject):
         except OSError:
             pass
 
+    def _apply_loaded_state(
+        self,
+        definitions: dict[str, TemplateDefinition],
+        kinds: dict[str, str],
+        locales: list[str],
+        aliases: list[_AliasEntry],
+        examples: list[_ExampleEntry],
+    ) -> None:
+        self.definitions = definitions
+        self.kinds = kinds
+        self.locales = tuple(locales)
+        self.examples = tuple(examples)
+        self._aliases = tuple(aliases)
+        self._action_aliases = tuple(
+            entry for entry in aliases if entry.kind in ("action", "custom")
+        )
+        self._alias_patterns = tuple(
+            (entry, self._compile_alias_pattern(entry.value)) for entry in aliases
+        )
+        self._canonical_cache = {}
+
+        canonical_examples: dict[str, _ExampleEntry] = {}
+        for ex in examples:
+            if ex.canonical:
+                canonical_examples.setdefault(ex.normalized_text or normalize_template_text(ex.text), ex)
+        self._canonical_examples_by_normalized = canonical_examples
+
+        summary_aliases: dict[str, list[tuple[str, str]]] = {}
+        for kind in ("target", "condition", "scope", "sort_field", "direction", "group_field", "statistic"):
+            seen: set[str] = set()
+            kind_list: list[tuple[str, str]] = []
+            for entry in aliases:
+                if entry.kind == kind:
+                    cf = entry.canonical.casefold()
+                    if cf not in seen:
+                        seen.add(cf)
+                        kind_list.append((cf, entry.definition_id))
+            summary_aliases[kind] = kind_list
+        self._summary_aliases_by_kind = summary_aliases
+
     def reload(self) -> bool:
         try:
             definitions, kinds, locales, examples = self._load_base()
@@ -193,27 +243,12 @@ class SemanticTemplateCatalog(QObject):
             if not self.definitions:
                 aliases = self._build_alias_index(definitions, kinds, locales)
                 examples_tuple = self._expand_examples(definitions, kinds, examples, locales)
-                self.definitions = definitions
-                self.kinds = kinds
-                self.locales = tuple(locales)
-                self.examples = tuple(examples_tuple)
-                self._aliases = tuple(aliases)
-                self._alias_patterns = tuple(
-                    (entry, self._compile_alias_pattern(entry.value)) for entry in aliases
-                )
+                self._apply_loaded_state(definitions, kinds, locales, aliases, examples_tuple)
             return False
 
         aliases = self._build_alias_index(definitions, kinds, locales)
         examples = self._expand_examples(definitions, kinds, examples, locales)
-
-        self.definitions = definitions
-        self.kinds = kinds
-        self.locales = tuple(locales)
-        self.examples = tuple(examples)
-        self._aliases = tuple(aliases)
-        self._alias_patterns = tuple(
-            (entry, self._compile_alias_pattern(entry.value)) for entry in aliases
-        )
+        self._apply_loaded_state(definitions, kinds, locales, aliases, examples)
         self.last_error = ""
         self._ensure_watch_path()
         self.reloaded.emit()
@@ -409,6 +444,15 @@ class SemanticTemplateCatalog(QObject):
                 normalized = normalize_template_text(value)
                 if not normalized or len(normalized) > 160:
                     continue
+                has_alnum = bool(re.search(r"[a-z0-9]", normalized))
+                word_pattern = (
+                    re.compile(rf"(?<!\w){re.escape(normalized)}(?!\w)")
+                    if has_alnum
+                    else None
+                )
+                split_tokens = [t for t in normalized.split() if len(t) > 1]
+                tokens = tuple(split_tokens) if len(split_tokens) >= 2 else ()
+                casefold_val = value.casefold()
                 entry = _AliasEntry(
                     value=value,
                     normalized=normalized,
@@ -417,6 +461,10 @@ class SemanticTemplateCatalog(QObject):
                     kind=kind,
                     locale=locale,
                     priority=definition.priority,
+                    has_alnum=has_alnum,
+                    word_pattern=word_pattern,
+                    tokens=tokens,
+                    casefold_val=casefold_val,
                 )
                 entries[(definition_id, locale, normalized)] = entry
         return sorted(
@@ -432,7 +480,17 @@ class SemanticTemplateCatalog(QObject):
         examples: list[_ExampleEntry],
         locales: list[str],
     ) -> list[_ExampleEntry]:
-        expanded = list(examples)
+        expanded = [
+            _ExampleEntry(
+                action_id=ex.action_id,
+                locale=ex.locale,
+                text=ex.text,
+                summary=ex.summary,
+                canonical=ex.canonical,
+                normalized_text=normalize_template_text(ex.text),
+            )
+            for ex in examples
+        ]
         explicit = {(example.action_id, example.locale) for example in examples}
         for definition_id, definition in definitions.items():
             if not definition.enabled or kinds.get(definition_id) != "action":
@@ -441,7 +499,15 @@ class SemanticTemplateCatalog(QObject):
                 if (definition_id, locale) in explicit:
                     continue
                 label = self.label_for(definition, locale)
-                expanded.append(_ExampleEntry(definition_id, locale, label, label))
+                expanded.append(
+                    _ExampleEntry(
+                        definition_id,
+                        locale,
+                        label,
+                        label,
+                        normalized_text=normalize_template_text(label),
+                    )
+                )
         return expanded
 
     def label_for(self, definition: TemplateDefinition, locale: str) -> str:
@@ -453,6 +519,10 @@ class SemanticTemplateCatalog(QObject):
         return translated or definition.canonical
 
     def canonicalize(self, text: str) -> str:
+        cached = getattr(self, "_canonical_cache", None)
+        if cached is not None and text in cached:
+            return cached[text]
+
         prefix = ""
         value = text.strip()
         if value.startswith("//"):
@@ -464,7 +534,10 @@ class SemanticTemplateCatalog(QObject):
 
         example = self._example_for_text(value)
         if example is not None:
-            return prefix + example.canonical
+            res = prefix + example.canonical
+            if cached is not None:
+                cached[text] = res
+            return res
 
         placeholders: list[str] = []
 
@@ -473,40 +546,46 @@ class SemanticTemplateCatalog(QObject):
             return f"\x00{len(placeholders) - 1}\x00"
 
         result = re.sub(r"<[^<>]+>", protect_placeholder, value)
+        result_cf = result.casefold()
+
         for entry, pattern in self._alias_patterns:
+            if entry.casefold_val not in result_cf:
+                continue
             result, count = pattern.subn(
                 lambda _match, canonical=entry.canonical: f" {canonical} ",
                 result,
                 count=1,
             )
-            if count and entry.kind in ("action", "custom"):
-                break
+            if count:
+                result_cf = result.casefold()
+                if entry.kind in ("action", "custom"):
+                    break
 
         for entry, pattern in self._alias_patterns:
             if entry.kind in ("action", "custom"):
                 continue
-            result = pattern.sub(
+            if entry.casefold_val not in result_cf:
+                continue
+            result, count = pattern.subn(
                 lambda _match, canonical=entry.canonical: f" {canonical} ",
                 result,
             )
+            if count:
+                result_cf = result.casefold()
+
         result = re.sub(r"\s+", " ", result).strip()
         for index, placeholder in enumerate(placeholders):
             result = result.replace(f"\x00{index}\x00", placeholder)
-        return prefix + result
+        res = prefix + result
+        if cached is not None:
+            cached[text] = res
+        return res
 
     def _example_for_text(self, text: str) -> _ExampleEntry | None:
         normalized = normalize_template_text(text)
         if not normalized:
             return None
-        return next(
-            (
-                example
-                for example in self.examples
-                if example.canonical
-                and normalize_template_text(example.text) == normalized
-            ),
-            None,
-        )
+        return self._canonical_examples_by_normalized.get(normalized)
 
     @staticmethod
     def _compile_alias_pattern(value: str) -> re.Pattern[str]:
@@ -521,9 +600,8 @@ class SemanticTemplateCatalog(QObject):
         if example is not None:
             return example.action_id
         matches = [
-            entry for entry in self._aliases
-            if entry.kind in ("action", "custom")
-            and self._alias_matches(entry.normalized, normalized, allow_partial=allow_partial)
+            entry for entry in self._action_aliases
+            if self._entry_alias_matches(entry, normalized, allow_partial=allow_partial)
         ]
         if not matches:
             return None
@@ -537,6 +615,35 @@ class SemanticTemplateCatalog(QObject):
         )
         definition = self.definitions[matches[0].definition_id]
         return definition.attributes.get("Action", definition.id)
+
+    @staticmethod
+    def _entry_alias_matches(entry: _AliasEntry, text: str, *, allow_partial: bool = False) -> bool:
+        alias = entry.normalized
+        if not alias or not text:
+            return False
+        if alias in text:
+            if entry.word_pattern is not None:
+                if entry.word_pattern.search(text):
+                    return True
+            else:
+                return True
+
+        if entry.tokens:
+            position = 0
+            tokens_match = True
+            for token in entry.tokens:
+                found = text.find(token, position)
+                if found < 0:
+                    tokens_match = False
+                    break
+                position = found + len(token)
+            if tokens_match:
+                return True
+
+        if allow_partial and alias.startswith(text):
+            return True
+
+        return False
 
     @staticmethod
     def _alias_matches(alias: str, text: str, *, allow_partial: bool = False) -> bool:
@@ -608,7 +715,10 @@ class SemanticTemplateCatalog(QObject):
                 continue
             if example.locale == "en" and locale != "en" and example.action_id in localized_actions:
                 continue
-            score = self._example_score(normalized, normalize_template_text(example.text))
+            score = self._example_score(
+                normalized,
+                example.normalized_text or normalize_template_text(example.text),
+            )
             if score <= 0:
                 continue
             completion = semantic_prefix + example.text if semantic_prefix else example.text
@@ -653,16 +763,13 @@ class SemanticTemplateCatalog(QObject):
         definition = self.definitions[action_id]
         parts = [self.label_for(definition, locale)]
         normalized = normalize_template_text(canonical_text)
-        for kind in ("target", "condition", "scope", "sort_field", "direction", "group_field", "statistic"):
-            match = next(
-                (
-                    entry for entry in self._aliases
-                    if entry.kind == kind and entry.canonical.casefold() in normalized
-                ),
+        for kind, kind_entries in self._summary_aliases_by_kind.items():
+            match_def_id = next(
+                (def_id for cf, def_id in kind_entries if cf in normalized),
                 None,
             )
-            if match:
-                child = self.definitions.get(match.definition_id)
+            if match_def_id:
+                child = self.definitions.get(match_def_id)
                 if child:
                     parts.append(self.label_for(child, locale))
         return " · ".join(dict.fromkeys(parts))

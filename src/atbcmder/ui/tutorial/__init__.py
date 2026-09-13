@@ -13,12 +13,15 @@ from atbcmder.ui.tutorial.tutorial_steps import (
     get_chapters,
     get_tutorial_steps,
 )
+from atbcmder.ui.tutorial.tutorial_welcome_dialog import TutorialWelcomeDialog
 
 __all__ = [
     "Chapter",
     "TutorialCard",
     "TutorialOverlay",
     "TutorialStep",
+    "TutorialWelcomeDialog",
     "get_chapters",
     "get_tutorial_steps",
 ]
+

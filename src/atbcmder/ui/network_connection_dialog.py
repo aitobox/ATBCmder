@@ -9,29 +9,107 @@ from PySide6.QtCore import Qt, QThread, Signal
 
 from ..vfs.registry import create_driver
 from ..vfs.base_network import parse_vfs_url
+from ..core.i18n import tr
+
+
+def _make_sftp_host_key_callback(parent_widget=None):
+    """
+    Return a host_key_callback suitable for SFTPVFS that shows a Qt
+    confirmation dialog for unknown SSH host keys (TOFU flow).
+
+    The returned callable must be called from the **main thread** because
+    Qt dialogs can only be created there.  ConnectionTestWorker runs in a
+    background thread, so it uses a blocking inter-thread signal instead
+    (see _HostKeyConfirmSignal below).
+    """
+    def callback(hostname: str, fingerprint: str, key_type: str) -> bool:
+        msg = tr(
+            "The authenticity of host '{host}' cannot be established.\n\n"
+            "Key type: {key_type}\n"
+            "Fingerprint: {fp}\n\n"
+            "Do you want to connect and trust this host?\n"
+            "The key will be saved to ~/.ssh/known_hosts."
+        ).format(host=hostname, key_type=key_type, fp=fingerprint)
+        ret = QMessageBox.question(
+            parent_widget,
+            tr("Unknown SSH Host Key"),
+            msg,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        return ret == QMessageBox.StandardButton.Yes
+
+    return callback
+
 
 class ConnectionTestWorker(QThread):
     finished_test = Signal(bool, str)
-    
-    def __init__(self, uri: str, password: str):
+    # Signal emitted from background thread to ask the main thread whether
+    # to accept an unknown SSH host key.  The main thread handles it
+    # synchronously via a blocking connection and stores the answer in
+    # self._host_key_decision before setting self._host_key_event.
+    _host_key_confirm = Signal(str, str, str)   # hostname, fingerprint, key_type
+
+    def __init__(self, uri: str, password: str, parent_widget=None):
         super().__init__()
         self.uri = uri
         self.password = password
-        
+        self._parent_widget = parent_widget
+        self._host_key_decision: bool = False
+
+        # Wire up cross-thread host-key confirmation using a threading.Event
+        # so the worker thread can block while the main thread shows the dialog.
+        import threading
+        self._host_key_event = threading.Event()
+        self._host_key_confirm.connect(self._on_host_key_confirm_main, Qt.ConnectionType.BlockingQueuedConnection)
+
+    def _on_host_key_confirm_main(self, hostname: str, fingerprint: str, key_type: str) -> None:
+        """Runs on main thread. Shows dialog, stores answer, signals worker."""
+        msg = tr(
+            "The authenticity of host '{host}' cannot be established.\n\n"
+            "Key type: {key_type}\n"
+            "Fingerprint: {fp}\n\n"
+            "Do you want to connect and trust this host?\n"
+            "The key will be saved to ~/.ssh/known_hosts."
+        ).format(host=hostname, key_type=key_type, fp=fingerprint)
+        ret = QMessageBox.question(
+            self._parent_widget,
+            tr("Unknown SSH Host Key"),
+            msg,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        self._host_key_decision = (ret == QMessageBox.StandardButton.Yes)
+        self._host_key_event.set()
+
+    def _host_key_callback(self, hostname: str, fingerprint: str, key_type: str) -> bool:
+        """Called from worker thread. Delegates decision to main thread via signal."""
+        self._host_key_event.clear()
+        self._host_key_confirm.emit(hostname, fingerprint, key_type)
+        # BlockingQueuedConnection makes this return only after the slot has run,
+        # so we don't need to wait on the event explicitly.  The event is kept
+        # as a safety net in case the connection type changes in future.
+        self._host_key_event.wait(timeout=300)  # 5-minute timeout
+        return self._host_key_decision
+
     def run(self):
         url_obj = parse_vfs_url(self.uri)
         if not url_obj:
             self.finished_test.emit(False, tr("Invalid URI"))
             return
-            
+
         if self.password:
             url_obj.password = self.password
-            
-        driver = create_driver(url_obj)
+
+        kwargs = {}
+        if url_obj.scheme == "sftp":
+            kwargs["host_key_callback"] = self._host_key_callback
+
+        driver = create_driver(url_obj, **kwargs)
         if not driver:
             self.finished_test.emit(False, tr("No driver found for scheme: %s") % url_obj.scheme)
             return
-            
+
         try:
             success = driver.connect()
             if success:
@@ -45,8 +123,9 @@ class ConnectionTestWorker(QThread):
             if driver and driver.is_connected:
                 driver.close()
 
+
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
-from ..core.i18n import tr
+
 
 class NetworkConnectionDialog(QDialog):
     def __init__(self, parent=None, conn: ConnectionConfig = None):
@@ -169,7 +248,7 @@ class NetworkConnectionDialog(QDialog):
         self.test_btn.setEnabled(False)
         self.test_btn.setText(tr("Testing..."))
         
-        self.test_worker = ConnectionTestWorker(cfg.uri, cfg.password)
+        self.test_worker = ConnectionTestWorker(cfg.uri, cfg.password, parent_widget=self)
         self.test_worker.finished_test.connect(self._on_test_finished)
         self.test_worker.start()
 

@@ -1,10 +1,19 @@
 """
 SFTP VFS driver using paramiko.
+
+Security: SSH host key verification follows TOFU (Trust On First Use) model.
+- Known hosts are loaded from ~/.ssh/known_hosts (shared with OpenSSH).
+- Unknown hosts trigger a caller-supplied callback (e.g. a Qt confirmation dialog).
+- Accepted keys are persisted back to ~/.ssh/known_hosts.
+- Mismatched keys (possible MITM attack) always raise an exception; they are
+  never silently accepted regardless of callback outcome.
 """
 
 from __future__ import annotations
 
+import hashlib
 import logging
+import os
 import stat
 import posixpath
 from typing import Optional, Callable, Any, TypeVar, cast
@@ -15,6 +24,92 @@ from atbcmder.core.i18n import tr
 logger = logging.getLogger(__name__)
 
 F = TypeVar('F', bound=Callable[..., Any])
+
+# Callback type: (hostname: str, fingerprint_sha256: str, key_type: str) -> bool
+# Return True to accept and persist the key, False to reject.
+HostKeyCallback = Callable[[str, str, str], bool]
+
+
+def _default_host_key_callback(hostname: str, fingerprint: str, key_type: str) -> bool:
+    """Reject unknown host keys by default (safe headless/non-UI mode)."""
+    logger.warning(
+        "Rejecting unknown SSH host key for %s (%s) fingerprint=%s. "
+        "Provide a host_key_callback to allow interactive confirmation.",
+        hostname, key_type, fingerprint,
+    )
+    return False
+
+
+def _known_hosts_path() -> str:
+    """Return the path to the system ~/.ssh/known_hosts file."""
+    return os.path.expanduser("~/.ssh/known_hosts")
+
+
+class _ATBHostKeyPolicy:
+    """
+    Custom Paramiko MissingHostKeyPolicy that implements TOFU.
+
+    Behaviour:
+    - Keys already in ~/.ssh/known_hosts  →  accepted silently (Paramiko
+      verifies them before calling this policy, so we only ever see *missing*
+      keys here, never mismatched ones).
+    - Unknown key + callback returns True  →  key appended to known_hosts.
+    - Unknown key + callback returns False →  SSHException raised (connection
+      aborted).
+
+    Note: Paramiko raises ``BadHostKeyException`` *before* calling any
+    MissingHostKeyPolicy when a key is *present but wrong*.  That exception
+    propagates normally and is therefore handled by the ``connect()`` caller —
+    no special logic is needed here to protect against MITM.
+    """
+
+    def __init__(self, callback: HostKeyCallback) -> None:
+        self._callback = callback
+
+    def missing_host_key(self, client: Any, hostname: str, key: Any) -> None:
+        import paramiko
+
+        key_type = key.get_name()
+        # Use SHA-256 fingerprint (same format as OpenSSH, e.g. "SHA256:abc…")
+        digest = hashlib.sha256(key.asbytes()).digest()
+        import base64
+        fingerprint = "SHA256:" + base64.b64encode(digest).rstrip(b"=").decode()
+
+        logger.info(
+            "Unknown SSH host key for %s: %s %s", hostname, key_type, fingerprint
+        )
+
+        accepted = self._callback(hostname, fingerprint, key_type)
+        if not accepted:
+            raise paramiko.SSHException(
+                tr("SSH host key rejected for %s. Connection aborted.") % hostname
+            )
+
+        # Persist accepted key to ~/.ssh/known_hosts (OpenSSH-compatible)
+        known_hosts = _known_hosts_path()
+        try:
+            os.makedirs(os.path.dirname(known_hosts), mode=0o700, exist_ok=True)
+            # Check if the key is already in the file (race-condition guard)
+            existing_keys: set[str] = set()
+            if os.path.isfile(known_hosts):
+                with open(known_hosts, "r", encoding="utf-8", errors="replace") as fh:
+                    existing_keys = {line.strip() for line in fh}
+
+            # Build the known_hosts line: "<hostname> <key-type> <base64-key>"
+            import base64 as _b64
+            key_b64 = _b64.b64encode(key.asbytes()).decode()
+            new_line = f"{hostname} {key_type} {key_b64}"
+            if new_line not in existing_keys:
+                with open(known_hosts, "a", encoding="utf-8") as fh:
+                    fh.write(new_line + "\n")
+            logger.info("Saved host key for %s to %s", hostname, known_hosts)
+        except OSError as exc:
+            # Persistence failure is non-fatal: key accepted for this session only.
+            logger.warning("Could not save host key to %s: %s", known_hosts, exc)
+
+        # Let paramiko add the key to its in-memory cache so the session continues.
+        client.get_host_keys().add(hostname, key_type, key)
+
 
 def _handle_sftp_errors(func: F) -> F:
     def wrapper(self, *args, **kwargs):
@@ -33,10 +128,18 @@ def _handle_sftp_errors(func: F) -> F:
 class SFTPVFS(BaseNetworkVFS):
     """SFTP VFS driver backed by paramiko."""
 
-    def __init__(self, url: VFSURL, password: str = "") -> None:
+    def __init__(
+        self,
+        url: VFSURL,
+        password: str = "",
+        host_key_callback: Optional[HostKeyCallback] = None,
+    ) -> None:
         super().__init__(url, password)
         self._ssh = None   # type: Any
         self._sftp = None  # type: Any
+        self._host_key_callback: HostKeyCallback = (
+            host_key_callback or _default_host_key_callback
+        )
 
     def connect(self) -> bool:
         try:
@@ -48,26 +151,37 @@ class SFTPVFS(BaseNetworkVFS):
 
         try:
             self._ssh = paramiko.SSHClient()
+            # Load system known_hosts first so already-trusted keys are verified
+            # by paramiko before our policy is even consulted.
             try:
                 self._ssh.load_system_host_keys()
             except Exception:
                 pass
-            # C1-3 fix: WarningPolicy logs unknown host keys rather than silently
-            # trusting them (AutoAddPolicy). Combined with load_system_host_keys()
-            # above, known hosts are properly verified; only genuinely new hosts
-            # emit a warning instead of silently accepting an attacker's key.
-            self._ssh.set_missing_host_key_policy(paramiko.WarningPolicy())
-            
+            # Also load the user known_hosts file (may differ from system-wide one)
+            kh = _known_hosts_path()
+            if os.path.isfile(kh):
+                try:
+                    self._ssh.load_host_keys(kh)
+                except Exception as exc:
+                    logger.warning("Could not load %s: %s", kh, exc)
+
+            # SECURITY: Use our TOFU policy instead of WarningPolicy /
+            # AutoAddPolicy.  Unknown keys are never silently accepted; the
+            # caller must supply a host_key_callback that prompts the user.
+            self._ssh.set_missing_host_key_policy(
+                _ATBHostKeyPolicy(self._host_key_callback)
+            )
+
             user = self._url.user or ""
             pw = self._password or ""
             port = self._port or 22
-            
+
             self._ssh.connect(
                 hostname=self._url.host,
                 port=port,
                 username=user,
                 password=pw,
-                timeout=self.CONNECT_TIMEOUT
+                timeout=self.CONNECT_TIMEOUT,
             )
             self._sftp = self._ssh.open_sftp()
             self._connected = True
@@ -100,10 +214,10 @@ class SFTPVFS(BaseNetworkVFS):
         size = attr.st_size if attr.st_size is not None else -1
         mtime = float(attr.st_mtime) if attr.st_mtime is not None else 0.0
         mode = attr.st_mode if attr.st_mode is not None else 0
-        
+
         name = attr.filename or ""
         full = f"{base_path.rstrip('/')}/{name}" if name else base_path
-        
+
         return RemoteEntry(
             name=name,
             path=full,
@@ -121,7 +235,7 @@ class SFTPVFS(BaseNetworkVFS):
         remote = path or self._url.path
         if not remote:
             remote = "/"
-            
+
         entries: list[RemoteEntry] = []
         try:
             for attr in self._sftp.listdir_attr(remote):

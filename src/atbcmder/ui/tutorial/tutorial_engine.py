@@ -50,6 +50,7 @@ class TutorialEngine(QObject):
         self.is_finished: bool = False
         # Guard: prevents double-advance during the 400ms success animation delay
         self._advance_pending: bool = False
+        self._drive_combo_hooked: tuple[object, object] | None = None
 
         # Create managed spotlight overlay
         self.overlay: TutorialOverlay = TutorialOverlay(self._main_window)
@@ -112,13 +113,37 @@ class TutorialEngine(QObject):
 
         self._show_step(self.current_index)
 
+    def _unhook_drive_combo(self) -> None:
+        """Disconnect drive_combo listener if previously attached."""
+        if self._drive_combo_hooked is not None:
+            combo, slot = self._drive_combo_hooked
+            try:
+                combo.currentIndexChanged.disconnect(slot)
+            except Exception:
+                pass
+            self._drive_combo_hooked = None
+
     def _show_step(self, index: int) -> None:
         """Render the step at the given index in the overlay and callout card."""
         if not (0 <= index < len(self._steps)):
             return
 
+        self._unhook_drive_combo()
+
         step = self._steps[index]
         self.current_index = index
+
+        # If entering nav_drive step, hook active panel's drive_combo index change
+        if step.id == "nav_drive":
+            active = self._get_active_panel()
+            combo = getattr(active, "drive_combo", None)
+            if combo is not None and hasattr(combo, "currentIndexChanged"):
+                slot = lambda idx: self.handle_command_executed("cm_LeftOpenDrives")
+                try:
+                    combo.currentIndexChanged.connect(slot)
+                    self._drive_combo_hooked = (combo, slot)
+                except Exception:
+                    pass
 
         # Ensure overlay geometry covers main window
         self.overlay.setGeometry(self._main_window.rect())
@@ -144,6 +169,8 @@ class TutorialEngine(QObject):
         if not self.is_running:
             return
 
+        self._unhook_drive_combo()
+
         if self.current_index + 1 < len(self._steps):
             self.current_index += 1
             self._show_step(self.current_index)
@@ -155,6 +182,8 @@ class TutorialEngine(QObject):
         """Navigate back to the previous tutorial step."""
         if not self.is_running:
             return
+
+        self._unhook_drive_combo()
 
         if self.current_index > 0:
             self.current_index -= 1
@@ -168,6 +197,7 @@ class TutorialEngine(QObject):
 
     def _cleanup(self) -> None:
         """Common teardown: remove event filter, clean up card, hide overlay."""
+        self._unhook_drive_combo()
         try:
             self._main_window.removeEventFilter(self)
         except Exception:
@@ -216,12 +246,19 @@ class TutorialEngine(QObject):
             return
 
         step = self.current_step
-        if (
-            step is not None
-            and step.mode == "interactive"
-            and step.expected_command
-            and step.expected_command.strip() == cmd_name.strip()
-        ):
+        if step is None or step.mode != "interactive" or not step.expected_command:
+            return
+
+        expected = step.expected_command.strip()
+        actual = cmd_name.strip()
+
+        # Check match, including drive selector aliases
+        matches = (
+            expected == actual
+            or (expected == "cm_LeftOpenDrives" and actual in ("cm_LeftOpenDrives", "cm_RightOpenDrives", "cm_Drives"))
+        )
+
+        if matches:
             self._advance_pending = True
             self.command_matched.emit(cmd_name)
             # Show success tick on card, then advance after 400ms

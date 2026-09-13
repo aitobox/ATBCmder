@@ -224,3 +224,23 @@ def test_tutorial_card_theme_disconnect_on_close(qtbot):
 
     # Emitting theme changed after close should not raise and card remains disconnected
     tm.theme_changed.emit("light")
+
+
+def test_tutorial_card_dynamic_retranslation(qtbot):
+    """Verify that retranslate_ui dynamically updates title and description from step definitions."""
+    from atbcmder.ui.tutorial.tutorial_steps import get_tutorial_steps
+
+    steps = get_tutorial_steps()
+    step1 = steps[0]
+
+    card = TutorialCard()
+    qtbot.addWidget(card)
+
+    card.set_step_info(1, len(steps), step1)
+    assert card.title_label.text() == step1.title
+    assert card.desc_label.text() == step1.description
+
+    # Modify title in card and invoke retranslate_ui -> should restore to fresh step title
+    card.title_label.setText("Temporary Title")
+    card.retranslate_ui()
+    assert card.title_label.text() == step1.title

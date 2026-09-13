@@ -36,8 +36,8 @@ class TutorialWelcomeDialog(QDialog):
         super().__init__(qparent)
         self.setObjectName("TutorialWelcomeDialog")
         self.setModal(True)
-        self.resize(500, 460)
-        self.setMinimumSize(460, 420)
+        self.resize(500, 520)
+        self.setMinimumSize(460, 460)
 
         self._unsubscribe_i18n: Optional[Callable[[], None]] = None
         self._updating_style: bool = False
@@ -112,7 +112,7 @@ class TutorialWelcomeDialog(QDialog):
         features_layout.setContentsMargins(16, 14, 16, 14)
         features_layout.setSpacing(10)
 
-        for _ in range(5):
+        for _ in range(7):
             row = QHBoxLayout()
             row.setSpacing(10)
             row.setContentsMargins(0, 0, 0, 0)
@@ -328,6 +328,8 @@ class TutorialWelcomeDialog(QDialog):
             tr("Tab management & bookmarks"),
             tr("Quick path navigation & history"),
             tr("View modes & layout switching"),
+            tr("File inspection (F3 Viewer & F4 Editor)"),
+            tr("Advanced features (archives, search, sync, network)"),
         ]
         for lbl, text in zip(self.bullet_labels, bullet_texts):
             lbl.setText(text)

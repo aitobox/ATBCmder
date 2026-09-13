@@ -426,8 +426,22 @@ class TutorialCard(QFrame):
 
     def retranslate_ui(self, lang: str | None = None) -> None:
         """
-        Retranslate user-facing texts on the card.
+        Retranslate user-facing texts on the card, including step title and description.
         """
+        # Re-fetch step texts in the current language if a step is loaded
+        if self._current_step is not None:
+            try:
+                from atbcmder.ui.tutorial.tutorial_steps import get_tutorial_steps
+                all_steps = get_tutorial_steps()
+                if 1 <= self._step_index <= len(all_steps):
+                    fresh_step = all_steps[self._step_index - 1]
+                    if fresh_step.id == self._current_step.id:
+                        self._current_step = fresh_step
+                        self.title_label.setText(fresh_step.title)
+                        self.desc_label.setText(fresh_step.description)
+            except Exception:
+                pass
+
         if self._total_steps > 0:
             self.step_badge.setText(
                 safe_tr("Step %d / %d", self._step_index, self._total_steps)

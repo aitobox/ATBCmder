@@ -474,3 +474,42 @@ def test_tutorial_engine_resize_event_filter(qtbot):
     assert engine.overlay.width() == 800
     assert engine.overlay.height() == 500
 
+
+def test_tutorial_engine_nav_drive_completion(qtbot):
+    """Verify that nav_drive step auto-advances on drive_combo change and drive commands."""
+    from PySide6.QtWidgets import QComboBox
+
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    panel = QWidget(win)
+    combo = QComboBox(panel)
+    combo.addItems(["Drive C:", "Drive D:", "Network"])
+    panel.drive_combo = combo
+    win.active_panel = panel
+
+    win.show()
+
+    mock_steps = [
+        TutorialStep("nav_drive", "ch_navigation", "Drives", "Desc", "active_panel.drive_combo", "interactive", expected_command="cm_LeftOpenDrives"),
+        TutorialStep("s2", "ch_navigation", "Step 2", "Desc 2", "window_center", "observe"),
+    ]
+
+    engine = TutorialEngine(win)
+    engine._steps = mock_steps
+    engine.start()
+
+    assert engine.current_index == 0
+
+    # Changing drive combo selection should trigger step advance after 400ms delay
+    combo.setCurrentIndex(1)
+    qtbot.wait(500)
+    assert engine.current_index == 1
+
+    # Restart and test that alias cm_RightOpenDrives also advances nav_drive
+    engine.start(0)
+    assert engine.current_index == 0
+    engine.handle_command_executed("cm_RightOpenDrives")
+    qtbot.wait(500)
+    assert engine.current_index == 1
+

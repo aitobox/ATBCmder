@@ -5,6 +5,7 @@ Provides step definitions, spotlight overlays, floating tooltip cards, and
 tutorial engine state machine for onboarding first-time users.
 """
 
+from atbcmder.ui.tutorial.tutorial_card import TutorialCard
 from atbcmder.ui.tutorial.tutorial_steps import (
     Chapter,
     TutorialStep,
@@ -14,6 +15,7 @@ from atbcmder.ui.tutorial.tutorial_steps import (
 
 __all__ = [
     "Chapter",
+    "TutorialCard",
     "TutorialStep",
     "get_chapters",
     "get_tutorial_steps",

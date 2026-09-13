@@ -9790,3 +9790,267 @@ msgstr "确认重置"
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "您确定要恢复出厂默认的文件关联吗？"
 
+
+msgid "Interactive &Tutorial..."
+msgstr "交互式教程(&T)..."
+
+msgid "Interactive Tutorial"
+msgstr "交互式教程"
+
+msgid "Dual-Panel Basics"
+msgstr "双面板基础"
+
+msgid "File Operations"
+msgstr "文件操作"
+
+msgid "Tab Management"
+msgstr "标签页管理"
+
+msgid "Path Navigation"
+msgstr "路径导航"
+
+msgid "View Modes & Layout"
+msgstr "视图模式与布局"
+
+msgid "File Inspection"
+msgstr "文件查看与编辑"
+
+msgid "Advanced Features & Help"
+msgstr "高级功能与帮助"
+
+msgid "Completion & Next Steps"
+msgstr "教程完成与下一步"
+
+msgid "Dual-Panel Overview"
+msgstr "双面板概述"
+
+msgid ""
+"ATBCmder displays two file panels side-by-side: Source (active) "
+"and Target (inactive). Most file operations naturally transfer i"
+"tems between them."
+msgstr "ATBCmder 并排显示两个文件面板：源面板（活动）和目标面板（非活动）。大多数文件操作都会在它们之间直观地流转传输。"
+
+msgid "Switch Active Panel"
+msgstr "切换活动面板"
+
+msgid ""
+"Press Tab or click the right panel to toggle active focus betwee"
+"n the two panels. Notice how the active header highlight updates"
+"."
+msgstr "按 Tab 键或点击右侧面板可在两个面板之间切换焦点。请注意活动面板标题的高亮变化。"
+
+msgid "Create New Folder"
+msgstr "新建文件夹"
+
+msgid ""
+"Press F7 to create a new folder in the active directory, or Shif"
+"t+F4 to create a new empty text file."
+msgstr "按 F7 在当前目录新建文件夹，或按 Shift+F4 新建空白文本文件。"
+
+msgid "Copy to Opposite Panel"
+msgstr "复制到目标面板"
+
+msgid ""
+"Press F5 to copy selected files or directories from the active p"
+"anel directly into the destination panel."
+msgstr "按 F5 将活动面板中选中的文件或目录直接复制到目标面板。"
+
+msgid "Move / Rename"
+msgstr "移动 / 重命名"
+
+msgid ""
+"Press F6 to move selected items to the opposite panel, or rename"
+" them in-place with Shift+F6."
+msgstr "按 F6 将选中项目移动到目标面板，或按 Shift+F6 原地重命名。"
+
+msgid ""
+"Press F8 or Delete to move selected files to the system Trash, o"
+"r Shift+F8 to permanently delete."
+msgstr "按 F8 或 Delete 键将选中的文件移至系统废纸篓，或按 Shift+F8 永久删除。"
+
+msgid "Open a New Tab"
+msgstr "打开新标签页"
+
+msgid ""
+"Each panel supports multi-tab browsing. Press Ctrl+T (or ⌘T on m"
+"acOS) or double-click the tab strip to open a new tab."
+msgstr "每个面板均支持多标签浏览。按 Ctrl+T（macOS 上为 ⌘T）或双击标签栏即可打开新标签页。"
+
+msgid "Switch Between Tabs"
+msgstr "切换标签页"
+
+msgid ""
+"Press Ctrl+Tab or click a tab header to quickly cycle through op"
+"en folder tabs."
+msgstr "按 Ctrl+Tab 或点击标签页标题，可在已打开的文件夹标签之间快速切换。"
+
+msgid "Close Active Tab"
+msgstr "关闭当前标签页"
+
+msgid ""
+"Press Ctrl+W (or ⌘W on macOS) to close the current tab. The last"
+" remaining tab cannot be closed."
+msgstr "按 Ctrl+W（macOS 上为 ⌘W）关闭当前标签页。最后一个标签页无法关闭。"
+
+msgid ""
+"Right-click a tab or use the Tabs menu to bookmark frequently ac"
+"cessed folder layouts."
+msgstr "右键点击标签页或使用“标签”菜单，将常用文件夹布局添加为书签。"
+
+msgid "Drive and Volume Selector"
+msgstr "磁盘与驱动器选择"
+
+msgid ""
+"Use the drive selector button or press Alt+F1/Alt+F2 to quickly "
+"switch between mounted disks, network shares, and root paths."
+msgstr "使用驱动器选择按钮或按 Alt+F1/Alt+F2，在已挂载磁盘、网络共享与根路径之间快速切换。"
+
+msgid "Navigate to Parent Directory"
+msgstr "返回上级目录"
+
+msgid ""
+"Press Backspace (or ⌘↑ on macOS) or click the parent directory b"
+"utton [..] to move up one folder level."
+msgstr "按退格键 Backspace（macOS 上为 ⌘↑）或点击上级目录按钮 [..] 返回上一级文件夹。"
+
+msgid "History Back Navigation"
+msgstr "后退历史记录"
+
+msgid ""
+"Press Alt+Left (or ⌘[ on macOS) to go back to previously visited"
+" directories in your browsing history."
+msgstr "按 Alt+Left（macOS 上为 ⌘[）后退到浏览历史中先前访问过的目录。"
+
+msgid "Directory History List"
+msgstr "目录历史列表"
+
+msgid ""
+"Press Alt+Down (or Ctrl+H) or click the history icon to view and"
+" jump directly to recent folders."
+msgstr "按 Alt+Down（或 Ctrl+H）或点击历史图标，可查看并直接跳转到最近访问的文件夹。"
+
+msgid "Thumbnail View"
+msgstr "缩略图视图"
+
+msgid ""
+"Switch to Thumbnail View (Ctrl+Shift+F1) for viewing picture, vi"
+"deo, and document previews."
+msgstr "切换到缩略图视图 (Ctrl+Shift+F1)，用于预览图片、视频和文档。"
+
+msgid "Flat View (Branch View)"
+msgstr "平铺视图（展开所有子目录）"
+
+msgid ""
+"Switch to Flat View (Ctrl+B) to display all files in all subdire"
+"ctories as a single unified list."
+msgstr "切换到平铺视图 (Ctrl+B)，将所有子目录中的全部文件作为单个统一列表展示。"
+
+msgid "Detailed Columns View"
+msgstr "详细信息视图"
+
+msgid ""
+"Switch to Detailed Columns View (Ctrl+F2) for full file metadata"
+" including size, date, permissions, and attributes."
+msgstr "切换到详细信息视图 (Ctrl+F2)，查看文件大小、修改日期、权限和属性等完整元数据。"
+
+msgid "Directory Tree View"
+msgstr "目录树视图"
+
+msgid ""
+"Toggle the Directory Tree panel to inspect and navigate nested d"
+"irectory hierarchies with ease."
+msgstr "打开或关闭目录树面板，轻松浏览和导航多层嵌套的目录层级。"
+
+msgid "Horizontal / Vertical Layout"
+msgstr "水平 / 垂直布局"
+
+msgid ""
+"Toggle between vertical (side-by-side) and horizontal (top-and-b"
+"ottom) dual-panel split layouts."
+msgstr "在垂直（左右并排）与水平（上下排列）双面板分割布局之间切换。"
+
+msgid "Universal File Viewer"
+msgstr "通用文件查看器"
+
+msgid ""
+"Press F3 to open the built-in Universal Viewer. It previews text"
+", images, media, PDFs, markdown, sqlite, and raw hex."
+msgstr "按 F3 打开内置通用查看器。支持预览文本、图像、音视频、PDF、Markdown、SQLite 及十六进制数据。"
+
+msgid "Internal Text Editor"
+msgstr "内置文本编辑器"
+
+msgid ""
+"Press F4 to open the integrated code and text editor with syntax"
+" highlighting, line numbers, and search."
+msgstr "按 F4 打开集成代码与文本编辑器，支持语法高亮、行号显示和文本搜索。"
+
+msgid "Advanced Capabilities"
+msgstr "高级功能与特性"
+
+msgid ""
+"Explore more features: Archive compression/decompression, full-t"
+"ext Search (Alt+F7), Folder Sync, Semantic AI Search, and remote"
+" network connections (FTP/SFTP/Samba/WebDAV). Visit https://cmde"
+"r.aitobox.com for guides."
+msgstr ""
+"探索更多强大功能：压缩包打包与解压、全文搜索 (Alt+F7)、目录同步、语义 AI 搜索以及远程网络连接 (FTP/SFTP/"
+"Samba/WebDAV)。访问 https://cmder.aitobox.com 查看使用指南。"
+
+msgid "Congratulations!"
+msgstr "恭喜！"
+
+msgid ""
+"You have completed the ATBCmder onboarding tutorial. You can reo"
+"pen this guide anytime from the Help menu: Help -> Interactive T"
+"utorial..."
+msgstr "您已完成 ATBCmder 新手交互式教程。您可以随时通过菜单重新打开此指南：帮助 -> 交互式教程..."
+
+msgid "Step %d / %d"
+msgstr "步骤 %d / %d"
+
+msgid "Try pressing the shortcut or clicking the control..."
+msgstr "请尝试按下快捷键或点击对应控件..."
+
+msgid "Back"
+msgstr "上一步"
+
+msgid "Finish"
+msgstr "完成"
+
+msgid "Welcome to ATBCmder"
+msgstr "欢迎使用 ATBCmder"
+
+msgid "Welcome to ATBCmder!"
+msgstr "欢迎使用 ATBCmder！"
+
+msgid ""
+"Take a quick 2-minute tour to learn the essential dual-panel ope"
+"rations and shortcuts."
+msgstr "只需 2 分钟的快速导览，即可掌握双面板核心操作与常用快捷键。"
+
+msgid "Dual-panel navigation & switching"
+msgstr "双面板浏览与切换"
+
+msgid "Safe file operations (new folder, copy, move)"
+msgstr "安全文件操作（新建文件夹、复制、移动）"
+
+msgid "Tab management & bookmarks"
+msgstr "标签页管理与书签"
+
+msgid "Quick path navigation & history"
+msgstr "快速路径导航与历史记录"
+
+msgid "View modes & layout switching"
+msgstr "视图模式与布局切换"
+
+msgid ""
+"You can restart this tutorial at any time from Help → Interactiv"
+"e Tutorial."
+msgstr "您可以随时通过“帮助 → 交互式教程”重新启动此教程。"
+
+msgid "Maybe Later"
+msgstr "稍后再说"
+
+msgid "Start Tour"
+msgstr "开始导览"

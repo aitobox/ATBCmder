@@ -9797,3 +9797,265 @@ msgstr ""
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr ""
 
+
+msgid "Interactive &Tutorial..."
+msgstr ""
+
+msgid "Interactive Tutorial"
+msgstr ""
+
+msgid "Dual-Panel Basics"
+msgstr ""
+
+msgid "File Operations"
+msgstr ""
+
+msgid "Tab Management"
+msgstr ""
+
+msgid "Path Navigation"
+msgstr ""
+
+msgid "View Modes & Layout"
+msgstr ""
+
+msgid "File Inspection"
+msgstr ""
+
+msgid "Advanced Features & Help"
+msgstr ""
+
+msgid "Completion & Next Steps"
+msgstr ""
+
+msgid "Dual-Panel Overview"
+msgstr ""
+
+msgid ""
+"ATBCmder displays two file panels side-by-side: Source (active) "
+"and Target (inactive). Most file operations naturally transfer i"
+"tems between them."
+msgstr ""
+
+msgid "Switch Active Panel"
+msgstr ""
+
+msgid ""
+"Press Tab or click the right panel to toggle active focus betwee"
+"n the two panels. Notice how the active header highlight updates"
+"."
+msgstr ""
+
+msgid "Create New Folder"
+msgstr ""
+
+msgid ""
+"Press F7 to create a new folder in the active directory, or Shif"
+"t+F4 to create a new empty text file."
+msgstr ""
+
+msgid "Copy to Opposite Panel"
+msgstr ""
+
+msgid ""
+"Press F5 to copy selected files or directories from the active p"
+"anel directly into the destination panel."
+msgstr ""
+
+msgid "Move / Rename"
+msgstr ""
+
+msgid ""
+"Press F6 to move selected items to the opposite panel, or rename"
+" them in-place with Shift+F6."
+msgstr ""
+
+msgid ""
+"Press F8 or Delete to move selected files to the system Trash, o"
+"r Shift+F8 to permanently delete."
+msgstr ""
+
+msgid "Open a New Tab"
+msgstr ""
+
+msgid ""
+"Each panel supports multi-tab browsing. Press Ctrl+T (or ⌘T on m"
+"acOS) or double-click the tab strip to open a new tab."
+msgstr ""
+
+msgid "Switch Between Tabs"
+msgstr ""
+
+msgid ""
+"Press Ctrl+Tab or click a tab header to quickly cycle through op"
+"en folder tabs."
+msgstr ""
+
+msgid "Close Active Tab"
+msgstr ""
+
+msgid ""
+"Press Ctrl+W (or ⌘W on macOS) to close the current tab. The last"
+" remaining tab cannot be closed."
+msgstr ""
+
+msgid ""
+"Right-click a tab or use the Tabs menu to bookmark frequently ac"
+"cessed folder layouts."
+msgstr ""
+
+msgid "Drive and Volume Selector"
+msgstr ""
+
+msgid ""
+"Use the drive selector button or press Alt+F1/Alt+F2 to quickly "
+"switch between mounted disks, network shares, and root paths."
+msgstr ""
+
+msgid "Navigate to Parent Directory"
+msgstr ""
+
+msgid ""
+"Press Backspace (or ⌘↑ on macOS) or click the parent directory b"
+"utton [..] to move up one folder level."
+msgstr ""
+
+msgid "History Back Navigation"
+msgstr ""
+
+msgid ""
+"Press Alt+Left (or ⌘[ on macOS) to go back to previously visited"
+" directories in your browsing history."
+msgstr ""
+
+msgid "Directory History List"
+msgstr ""
+
+msgid ""
+"Press Alt+Down (or Ctrl+H) or click the history icon to view and"
+" jump directly to recent folders."
+msgstr ""
+
+msgid "Thumbnail View"
+msgstr ""
+
+msgid ""
+"Switch to Thumbnail View (Ctrl+Shift+F1) for viewing picture, vi"
+"deo, and document previews."
+msgstr ""
+
+msgid "Flat View (Branch View)"
+msgstr ""
+
+msgid ""
+"Switch to Flat View (Ctrl+B) to display all files in all subdire"
+"ctories as a single unified list."
+msgstr ""
+
+msgid "Detailed Columns View"
+msgstr ""
+
+msgid ""
+"Switch to Detailed Columns View (Ctrl+F2) for full file metadata"
+" including size, date, permissions, and attributes."
+msgstr ""
+
+msgid "Directory Tree View"
+msgstr ""
+
+msgid ""
+"Toggle the Directory Tree panel to inspect and navigate nested d"
+"irectory hierarchies with ease."
+msgstr ""
+
+msgid "Horizontal / Vertical Layout"
+msgstr ""
+
+msgid ""
+"Toggle between vertical (side-by-side) and horizontal (top-and-b"
+"ottom) dual-panel split layouts."
+msgstr ""
+
+msgid "Universal File Viewer"
+msgstr ""
+
+msgid ""
+"Press F3 to open the built-in Universal Viewer. It previews text"
+", images, media, PDFs, markdown, sqlite, and raw hex."
+msgstr ""
+
+msgid "Internal Text Editor"
+msgstr ""
+
+msgid ""
+"Press F4 to open the integrated code and text editor with syntax"
+" highlighting, line numbers, and search."
+msgstr ""
+
+msgid "Advanced Capabilities"
+msgstr ""
+
+msgid ""
+"Explore more features: Archive compression/decompression, full-t"
+"ext Search (Alt+F7), Folder Sync, Semantic AI Search, and remote"
+" network connections (FTP/SFTP/Samba/WebDAV). Visit https://cmde"
+"r.aitobox.com for guides."
+msgstr ""
+
+msgid "Congratulations!"
+msgstr ""
+
+msgid ""
+"You have completed the ATBCmder onboarding tutorial. You can reo"
+"pen this guide anytime from the Help menu: Help -> Interactive T"
+"utorial..."
+msgstr ""
+
+msgid "Step %d / %d"
+msgstr ""
+
+msgid "Try pressing the shortcut or clicking the control..."
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Finish"
+msgstr ""
+
+msgid "Welcome to ATBCmder"
+msgstr ""
+
+msgid "Welcome to ATBCmder!"
+msgstr ""
+
+msgid ""
+"Take a quick 2-minute tour to learn the essential dual-panel ope"
+"rations and shortcuts."
+msgstr ""
+
+msgid "Dual-panel navigation & switching"
+msgstr ""
+
+msgid "Safe file operations (new folder, copy, move)"
+msgstr ""
+
+msgid "Tab management & bookmarks"
+msgstr ""
+
+msgid "Quick path navigation & history"
+msgstr ""
+
+msgid "View modes & layout switching"
+msgstr ""
+
+msgid ""
+"You can restart this tutorial at any time from Help → Interactiv"
+"e Tutorial."
+msgstr ""
+
+msgid "Maybe Later"
+msgstr ""
+
+msgid "Start Tour"
+msgstr ""

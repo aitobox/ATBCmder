@@ -28,7 +28,10 @@ def test_tutorial_welcome_dialog_modal_and_components(qtbot):
     assert len(dlg.subtitle_label.text()) > 0
     assert len(dlg.start_btn.text()) > 0
     assert len(dlg.later_btn.text()) > 0
-    assert "Help" in dlg.reminder_label.text() or "Interactive Tutorial" in dlg.reminder_label.text()
+    assert any(
+        kw in dlg.reminder_label.text()
+        for kw in ("Help", "Interactive Tutorial", "帮助", "教程")
+    )
 
 
 def test_tutorial_welcome_dialog_accept(qtbot):

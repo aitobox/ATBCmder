@@ -17,7 +17,7 @@ except Exception:
     pass
 
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QApplication, QDialog
+from PySide6.QtWidgets import QApplication, QDialog, QWidget
 from PySide6.QtGui import QFont
 
 from .core import i18n
@@ -323,7 +323,8 @@ def main() -> None:
         cfg.save()
 
     # Check tutorial first-run
-    _check_first_run_tutorial(cfg, window)
+    if isinstance(window, QWidget):
+        _check_first_run_tutorial(cfg, window)
 
     ret = app.exec()
     io_pool.stop()

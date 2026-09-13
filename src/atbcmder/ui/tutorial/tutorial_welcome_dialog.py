@@ -32,7 +32,8 @@ class TutorialWelcomeDialog(QDialog):
     """
 
     def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
+        qparent = parent if isinstance(parent, QWidget) else None
+        super().__init__(qparent)
         self.setObjectName("TutorialWelcomeDialog")
         self.setModal(True)
         self.resize(500, 460)

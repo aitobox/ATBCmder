@@ -156,6 +156,13 @@ def change_language(language: Optional[str]) -> str:
     return resolved
 
 
+def set_language(language: Optional[str]) -> str:
+    """Set the application language and reload translations."""
+    global _current_language
+    _current_language = ""
+    return change_language(language)
+
+
 def tr(message: str) -> str:
     """Translate *message* to the current language.
 

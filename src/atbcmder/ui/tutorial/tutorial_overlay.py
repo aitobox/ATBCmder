@@ -1,0 +1,351 @@
+"""
+Full-window spotlight overlay for interactive tutorial.
+
+Renders a translucent mask over the entire window, hollows out the target
+control with a rounded cutout, paints a glowing accent border, positions
+the TutorialCard adjacent to the target, and controls event passing/absorption
+between observe and interactive modes.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Optional
+
+from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import (
+    QColor,
+    QKeyEvent,
+    QMouseEvent,
+    QPaintEvent,
+    QPainter,
+    QPainterPath,
+    QPen,
+    QResizeEvent,
+)
+from PySide6.QtWidgets import QApplication, QWidget
+
+from atbcmder.ui.tutorial.tutorial_card import TutorialCard
+
+if TYPE_CHECKING:
+    pass
+
+
+class TutorialOverlay(QWidget):
+    """
+    Spotlight overlay widget masking the main interface and highlighting target elements.
+    """
+
+    outside_clicked = Signal(QPoint)
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("TutorialOverlay")
+
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground, True)
+        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.setMouseTracking(True)
+
+        self.target_rect: Optional[QRect] = None
+        self.mode: str = "observe"
+        self.placement: str = "auto"
+        self._padding: int = 6
+        self._corner_radius: float = 8.0
+        self._reminder_active: bool = False
+
+        # Floating callout card
+        self.card = TutorialCard(self)
+
+        if parent is not None:
+            parent.installEventFilter(self)
+            self.setGeometry(parent.rect())
+
+        self.reposition_card()
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        """Keep overlay geometry synchronized with parent widget."""
+        if watched is self.parentWidget() and event.type() == QEvent.Type.Resize:
+            parent = self.parentWidget()
+            if parent:
+                self.setGeometry(parent.rect())
+        return super().eventFilter(watched, event)
+
+    def set_target_rect(
+        self,
+        rect: QRect | None,
+        mode: str = "observe",
+        placement: str = "auto",
+    ) -> None:
+        """
+        Set target rectangle to highlight, interaction mode, and card placement hint.
+
+        :param rect: Target widget rectangle in overlay coordinates, or None for center.
+        :param mode: 'observe' (clicks absorbed) or 'interactive' (clicks forwarded).
+        :param placement: 'auto', 'top', 'bottom', 'left', 'right', or 'center'.
+        """
+        self.target_rect = rect
+        self.mode = mode
+        self.placement = placement
+        self.reposition_card()
+        self.update()
+
+    def clear_target(self) -> None:
+        """
+        Reset target rectangle, center the card, and return to default observe mode.
+        """
+        self.target_rect = None
+        self.mode = "observe"
+        self.placement = "center"
+        self.reposition_card()
+        self.update()
+
+    def reposition_card(self) -> None:
+        """
+        Calculate the optimal position for the callout card and clamp within overlay boundaries.
+        """
+        self.card.adjustSize()
+        cw = self.card.width()
+        ch = self.card.height()
+
+        ow = self.width()
+        oh = self.height()
+        margin = 16
+        gap = 12
+
+        if self.target_rect is None or self.placement == "center":
+            x = (ow - cw) // 2
+            y = (oh - ch) // 2
+        else:
+            pad = self._padding
+            padded_rect = self.target_rect.adjusted(-pad, -pad, pad, pad)
+
+            chosen = self.placement
+            if chosen == "auto":
+                space_bottom = oh - padded_rect.bottom() - gap - margin
+                space_top = padded_rect.top() - gap - margin
+                space_right = ow - padded_rect.right() - gap - margin
+                space_left = padded_rect.left() - gap - margin
+
+                if space_bottom >= ch:
+                    chosen = "bottom"
+                elif space_top >= ch:
+                    chosen = "top"
+                elif space_right >= cw:
+                    chosen = "right"
+                elif space_left >= cw:
+                    chosen = "left"
+                else:
+                    spaces = {
+                        "bottom": space_bottom,
+                        "top": space_top,
+                        "right": space_right,
+                        "left": space_left,
+                    }
+                    chosen = max(spaces, key=spaces.get)
+
+            if chosen == "bottom":
+                x = padded_rect.center().x() - cw // 2
+                y = padded_rect.bottom() + gap
+            elif chosen == "top":
+                x = padded_rect.center().x() - cw // 2
+                y = padded_rect.top() - gap - ch
+            elif chosen == "right":
+                x = padded_rect.right() + gap
+                y = padded_rect.center().y() - ch // 2
+            elif chosen == "left":
+                x = padded_rect.left() - gap - cw
+                y = padded_rect.center().y() - ch // 2
+            else:  # center
+                x = (ow - cw) // 2
+                y = (oh - ch) // 2
+
+        # Clamp within overlay boundaries
+        min_x = margin
+        max_x = max(margin, ow - cw - margin)
+        min_y = margin
+        max_y = max(margin, oh - ch - margin)
+
+        clamped_x = max(min_x, min(x, max_x))
+        clamped_y = max(min_y, min(y, max_y))
+
+        self.card.move(int(clamped_x), int(clamped_y))
+        self.card.show()
+        self.card.raise_()
+
+    def resize(self, *args) -> None:
+        """Override resize to ensure card is repositioned even if unshown."""
+        super().resize(*args)
+        self.reposition_card()
+
+    def setGeometry(self, *args) -> None:
+        """Override setGeometry to ensure card is repositioned even if unshown."""
+        super().setGeometry(*args)
+        self.reposition_card()
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        """Handle resize to re-clamp and reposition the callout card."""
+        super().resizeEvent(event)
+        self.reposition_card()
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        """Draw full-screen dark mask, target rounded cutout, and glowing accent border."""
+        if self.rect().isEmpty():
+            return
+
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+
+        # Translucent dark mask
+        mask_color = QColor(15, 23, 42, 175)
+
+        if self.target_rect is None or not self.target_rect.isValid():
+            painter.fillRect(self.rect(), mask_color)
+            return
+
+        pad = self._padding
+        radius = self._corner_radius
+        padded_rect = QRectF(self.target_rect).adjusted(-pad, -pad, pad, pad)
+
+        # Full screen path
+        full_path = QPainterPath()
+        full_path.addRect(QRectF(self.rect()))
+
+        # Target cutout hole
+        hole_path = QPainterPath()
+        hole_path.addRoundedRect(padded_rect, radius, radius)
+
+        mask_path = full_path.subtracted(hole_path)
+        painter.fillPath(mask_path, mask_color)
+
+        # Draw glowing accent border around the cutout
+        if self._reminder_active:
+            glow_color = QColor(96, 165, 250, 160)
+            border_color = QColor(255, 255, 255, 250)
+            border_width = 3.5
+        else:
+            glow_color = QColor(59, 130, 246, 80)
+            border_color = QColor(59, 130, 246, 240)
+            border_width = 2.5
+
+        # Soft outer glow
+        glow_pen = QPen(glow_color, border_width + 4.0)
+        painter.setPen(glow_pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(
+            padded_rect.adjusted(-2.0, -2.0, 2.0, 2.0),
+            radius + 2.0,
+            radius + 2.0,
+        )
+
+        # Sharp inner accent border
+        accent_pen = QPen(border_color, border_width)
+        painter.setPen(accent_pen)
+        painter.drawRoundedRect(padded_rect, radius, radius)
+
+    def _is_inside_target(self, pos: QPoint) -> bool:
+        """Check if local position falls within the padded target rectangle."""
+        if self.target_rect is None:
+            return False
+        pad = self._padding
+        padded_rect = self.target_rect.adjusted(-pad, -pad, pad, pad)
+        return padded_rect.contains(pos)
+
+    def _forward_mouse_event(self, event: QMouseEvent) -> None:
+        """Forward mouse event to underlying widget beneath the spotlight cutout."""
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        try:
+            pt_global = event.globalPosition().toPoint()
+            target = QApplication.widgetAt(pt_global)
+            if target and target is not self and not self.isAncestorOf(target):
+                local_pt = target.mapFromGlobal(pt_global)
+                forwarded = QMouseEvent(
+                    event.type(),
+                    QPointF(local_pt),
+                    QPointF(local_pt),
+                    event.globalPosition(),
+                    event.button(),
+                    event.buttons(),
+                    event.modifiers(),
+                    event.source(),
+                    event.pointingDevice(),
+                )
+                QApplication.sendEvent(target, forwarded)
+            else:
+                parent = self.parentWidget()
+                if parent and parent is not self:
+                    pt_in_parent = self.mapTo(parent, event.position().toPoint())
+                    child = parent.childAt(pt_in_parent) or parent
+                    if child and child is not self and not self.isAncestorOf(child):
+                        local_pt = child.mapFrom(parent, pt_in_parent)
+                        forwarded = QMouseEvent(
+                            event.type(),
+                            QPointF(local_pt),
+                            QPointF(local_pt),
+                            event.globalPosition(),
+                            event.button(),
+                            event.buttons(),
+                            event.modifiers(),
+                            event.source(),
+                            event.pointingDevice(),
+                        )
+                        QApplication.sendEvent(child, forwarded)
+        finally:
+            self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, False)
+        event.accept()
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        """Handle mouse press: forward if in target during interactive mode; absorb otherwise."""
+        pos = event.position().toPoint()
+        if self.mode == "interactive" and self._is_inside_target(pos):
+            self._forward_mouse_event(event)
+            return
+
+        event.accept()
+        self.outside_clicked.emit(pos)
+        self._trigger_reminder()
+
+    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        """Handle mouse release: forward if in target during interactive mode; absorb otherwise."""
+        pos = event.position().toPoint()
+        if self.mode == "interactive" and self._is_inside_target(pos):
+            self._forward_mouse_event(event)
+            return
+        event.accept()
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        """Handle mouse double-click: forward if in target during interactive mode; absorb otherwise."""
+        pos = event.position().toPoint()
+        if self.mode == "interactive" and self._is_inside_target(pos):
+            self._forward_mouse_event(event)
+            return
+
+        event.accept()
+        self.outside_clicked.emit(pos)
+        self._trigger_reminder()
+
+    def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        """Handle mouse move: forward if in target during interactive mode; absorb otherwise."""
+        pos = event.position().toPoint()
+        if self.mode == "interactive" and self._is_inside_target(pos):
+            self._forward_mouse_event(event)
+            return
+        event.accept()
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        """Ignore key presses to let shortcuts propagate to parent window."""
+        event.ignore()
+
+    def keyReleaseEvent(self, event: QKeyEvent) -> None:
+        """Ignore key releases to let shortcuts propagate to parent window."""
+        event.ignore()
+
+    def _trigger_reminder(self) -> None:
+        """Flash target border briefly to remind user when clicking outside."""
+        self._reminder_active = True
+        self.update()
+        QTimer.singleShot(250, self._clear_reminder)
+
+    def _clear_reminder(self) -> None:
+        """Clear the reminder flash and repaint."""
+        self._reminder_active = False
+        self.update()

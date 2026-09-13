@@ -9900,8 +9900,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Right-click a tab or use the Tabs menu to bookmark frequently ac"
-"cessed folder layouts."
+"Use Tabs → Save Favorite Tabs to bookmark the current tab layout as a "
+"favorite for quick recall later."
 msgstr ""
 
 msgid "Drive and Volume Selector"
@@ -9941,7 +9941,7 @@ msgstr ""
 
 msgid ""
 "Switch to Thumbnail View (Ctrl+Shift+F1) for viewing picture, vi"
-"deo, and document previews."
+"deo, and document previews. Use the View menu or toolbar."
 msgstr ""
 
 msgid "Flat View (Branch View)"
@@ -9964,8 +9964,8 @@ msgid "Directory Tree View"
 msgstr ""
 
 msgid ""
-"Toggle the Directory Tree panel to inspect and navigate nested d"
-"irectory hierarchies with ease."
+"Toggle the Directory Tree panel (View → Tree View) to inspect and navigate "
+"nested directory hierarchies with ease."
 msgstr ""
 
 msgid "Horizontal / Vertical Layout"
@@ -9973,7 +9973,7 @@ msgstr ""
 
 msgid ""
 "Toggle between vertical (side-by-side) and horizontal (top-and-b"
-"ottom) dual-panel split layouts."
+"ottom) dual-panel split layouts via View → Horizontal Panels."
 msgstr ""
 
 msgid "Universal File Viewer"
@@ -9998,8 +9998,8 @@ msgstr ""
 msgid ""
 "Explore more features: Archive compression/decompression, full-t"
 "ext Search (Alt+F7), Folder Sync, Semantic AI Search, and remote"
-" network connections (FTP/SFTP/Samba/WebDAV). Visit https://cmde"
-"r.aitobox.com for guides."
+" network connections (FTP/SFTP/Samba/WebDAV). Visit <a href=\"https://"
+"cmder.aitobox.com\">cmder.aitobox.com</a> for guides."
 msgstr ""
 
 msgid "Congratulations!"
@@ -10018,6 +10018,9 @@ msgid "Try pressing the shortcut or clicking the control..."
 msgstr ""
 
 msgid "Back"
+msgstr ""
+
+msgid "Next Step"
 msgstr ""
 
 msgid "Finish"
@@ -10049,6 +10052,12 @@ msgstr ""
 msgid "View modes & layout switching"
 msgstr ""
 
+msgid "File inspection (F3 Viewer & F4 Editor)"
+msgstr ""
+
+msgid "Advanced features (archives, search, sync, network)"
+msgstr ""
+
 msgid ""
 "You can restart this tutorial at any time from Help → Interactiv"
 "e Tutorial."
@@ -10058,4 +10067,10 @@ msgid "Maybe Later"
 msgstr ""
 
 msgid "Start Tour"
+msgstr ""
+
+msgid "Please follow the tutorial step before using this shortcut."
+msgstr ""
+
+msgid "Interactive tutorial"
 msgstr ""

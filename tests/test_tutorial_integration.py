@@ -1,0 +1,129 @@
+"""
+Integration tests for Interactive Tutorial in MainWindow, Help Menu, and main entrypoint.
+"""
+
+from unittest.mock import MagicMock, patch
+
+import pytest
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import QApplication, QDialog
+
+from atbcmder.core.config import Config
+from atbcmder.ui.main_window import MainWindow
+
+
+@pytest.fixture
+def main_win(qapp, qtbot):
+    with patch("atbcmder.core.config.Config.save"):
+        win = MainWindow()
+        qtbot.addWidget(win)
+        yield win
+        win.close()
+
+
+def test_tutorial_action_in_help_menu(main_win):
+    """Verify MainWindow has cmd_Tutorial and Help menu contains tutorial action."""
+    assert hasattr(main_win, "cmd_Tutorial")
+    assert callable(main_win.cmd_Tutorial)
+
+    # Verify action in menu
+    actions = main_win.findChildren(QAction)
+    tutorial_actions = [
+        a for a in actions if "Tutorial" in a.text() or "教程" in a.text()
+    ]
+    assert len(tutorial_actions) > 0, "Tutorial action should be present in Help menu"
+
+    action = tutorial_actions[0]
+    assert action.isEnabled()
+
+
+def test_execute_command_emits_command_executed(main_win, qtbot):
+    """Verify that execute_command emits command_executed signal."""
+    assert hasattr(main_win, "command_executed")
+
+    received = []
+    main_win.command_executed.connect(received.append)
+
+    # Execute a standard command
+    main_win.execute_command("cm_SwitchPanel")
+
+    assert "cm_SwitchPanel" in received
+
+
+def test_cmd_tutorial_starts_engine_and_overlay(main_win, qtbot):
+    """Verify calling cmd_Tutorial initializes the engine, connects signals, and starts overlay."""
+    main_win.show()
+
+    main_win.cmd_Tutorial()
+
+    assert hasattr(main_win, "_tutorial_engine")
+    engine = main_win._tutorial_engine
+    assert engine is not None
+    assert engine.is_running is True
+    assert engine.overlay is not None
+    assert engine.overlay.isVisible()
+
+    # Calling cmd_Tutorial again restarts or maintains the running engine without creating duplicate
+    main_win.cmd_Tutorial()
+    assert main_win._tutorial_engine is engine
+    assert engine.is_running is True
+
+    # Stop engine cleanly
+    engine.stop()
+    assert engine.is_running is False
+
+
+def test_main_window_close_event_stops_tutorial(main_win):
+    """Verify closing MainWindow stops a running tutorial engine cleanly."""
+    main_win.cmd_Tutorial()
+    assert main_win._tutorial_engine.is_running is True
+
+    main_win.close()
+    assert main_win._tutorial_engine.is_running is False
+
+
+def test_main_first_run_tutorial_logic_accepted():
+    """Verify first-run tutorial check when user accepts."""
+    from atbcmder.main import _check_first_run_tutorial
+
+    cfg = Config()
+    cfg.set("tutorial", "welcome_shown", False)
+
+    mock_dialog_instance = MagicMock()
+    mock_dialog_instance.exec.return_value = QDialog.DialogCode.Accepted
+    mock_dialog_cls = MagicMock(return_value=mock_dialog_instance)
+
+    mock_win = MagicMock()
+
+    with patch(
+        "atbcmder.ui.tutorial.tutorial_welcome_dialog.TutorialWelcomeDialog",
+        mock_dialog_cls,
+    ), patch("PySide6.QtCore.QTimer.singleShot") as mock_timer, patch(
+        "atbcmder.core.config.Config.save"
+    ):
+        _check_first_run_tutorial(cfg, mock_win)
+
+    assert cfg.get("tutorial", "welcome_shown") is True
+    mock_dialog_cls.assert_called_once_with(mock_win)
+    mock_dialog_instance.exec.assert_called_once()
+    mock_timer.assert_called_once_with(200, mock_win.cmd_Tutorial)
+
+
+def test_main_first_run_tutorial_logic_already_shown():
+    """Verify first-run tutorial check is skipped when already shown."""
+    from atbcmder.main import _check_first_run_tutorial
+
+    cfg = Config()
+    cfg.set("tutorial", "welcome_shown", True)
+
+    mock_dialog_cls = MagicMock()
+    mock_win = MagicMock()
+
+    with patch(
+        "atbcmder.ui.tutorial.tutorial_welcome_dialog.TutorialWelcomeDialog",
+        mock_dialog_cls,
+    ):
+        _check_first_run_tutorial(cfg, mock_win)
+
+    mock_dialog_cls.assert_not_called()

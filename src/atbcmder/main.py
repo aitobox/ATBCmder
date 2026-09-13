@@ -16,7 +16,8 @@ try:
 except Exception:
     pass
 
-from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QApplication, QDialog
 from PySide6.QtGui import QFont
 
 from .core import i18n
@@ -168,6 +169,17 @@ def _initialize_llm_config() -> None:
             LlmConfig()
 
 
+def _check_first_run_tutorial(cfg: Config, window: MainWindow) -> None:
+    """Prompt first-time users to take the interactive tutorial tour."""
+    if not cfg.get("tutorial", "welcome_shown", default=False):
+        cfg.set("tutorial", "welcome_shown", True)
+        cfg.save()
+        from .ui.tutorial.tutorial_welcome_dialog import TutorialWelcomeDialog
+        dlg = TutorialWelcomeDialog(window)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            QTimer.singleShot(200, window.cmd_Tutorial)
+
+
 def main() -> None:
     if len(sys.argv) > 1 and ("--worker" in sys.argv or "process_main" in sys.argv[1]):
         from .worker.process_main import main as worker_main
@@ -309,6 +321,9 @@ def main() -> None:
         dlg.exec()
         cfg.set("sandbox_first_run_done", True)
         cfg.save()
+
+    # Check tutorial first-run
+    _check_first_run_tutorial(cfg, window)
 
     ret = app.exec()
     io_pool.stop()

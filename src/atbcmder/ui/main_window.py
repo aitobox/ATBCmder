@@ -298,6 +298,8 @@ class MainWindow(QMainWindow):
     command line executor, and function keys bar.
     """
 
+    command_executed = Signal(str)
+
     _COMMAND_PROMPT_MAX_WIDTH = 800
 
     def __init__(self) -> None:
@@ -871,6 +873,7 @@ class MainWindow(QMainWindow):
                             method(event)
                         else:
                             method()
+                        self.command_executed.emit(cmd)
                         return
                     except Exception:
                         pass
@@ -879,6 +882,7 @@ class MainWindow(QMainWindow):
         # Handle "custom_command" — legacy fallback that maps to cm_View on F3.
         if cmd == "custom_command":
             self.cmd_View()
+            self.command_executed.emit(cmd)
             return
         if handler:
             try:
@@ -887,8 +891,10 @@ class MainWindow(QMainWindow):
                     self.command_registry.execute(cmd, event)
                 else:
                     self.command_registry.execute(cmd)
+                self.command_executed.emit(cmd)
             except Exception:
                 self.command_registry.execute(cmd)
+                self.command_executed.emit(cmd)
 
     def cmd_SelectOrDeselectFile(self, event=None) -> None:
         if self.active_panel:
@@ -1938,6 +1944,11 @@ class MainWindow(QMainWindow):
         act_contents.triggered.connect(self.cmd_HelpIndex)
         help_menu.addAction(act_contents)
         add_act("cm_HelpIndex", act_contents)
+
+        act_tutorial = QAction(tr("Interactive &Tutorial..."), self)
+        act_tutorial.triggered.connect(self.cmd_Tutorial)
+        help_menu.addAction(act_tutorial)
+        add_act("cm_Tutorial", act_tutorial)
 
         act_whats_new = QAction(tr("Release &Notes"), self)
         act_whats_new.triggered.connect(self._show_whats_new)
@@ -5129,6 +5140,14 @@ class MainWindow(QMainWindow):
         layout.addWidget(btn_box)
         dlg.exec()
 
+    def cmd_Tutorial(self) -> None:
+        """Start or restart the interactive onboarding tutorial."""
+        from .tutorial import TutorialEngine
+        if not hasattr(self, "_tutorial_engine") or self._tutorial_engine is None:
+            self._tutorial_engine = TutorialEngine(self)
+            self.command_executed.connect(self._tutorial_engine.handle_command_executed)
+        self._tutorial_engine.start()
+
     def cmd_VisitHomePage(self) -> None:
         """Open ATBCmder home page in browser."""
         from PySide6.QtGui import QDesktopServices
@@ -6563,6 +6582,9 @@ class MainWindow(QMainWindow):
             elapsed += 100
 
     def closeEvent(self, event) -> None:
+        if hasattr(self, "_tutorial_engine") and self._tutorial_engine and self._tutorial_engine.is_running:
+            self._tutorial_engine.stop()
+
         # Check for active file operations before closing
         if self._has_active_operations():
             count = len(self._background_ops) + (1 if (self._op_worker and self._op_worker.isRunning()) else 0)

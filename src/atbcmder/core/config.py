@@ -330,6 +330,10 @@ _DEFAULTS: dict[str, Any] = {
         "download_dir": "",
         "auto_check_on_startup": False,
     },
+    "tutorial": {
+        "completed": False,
+        "welcome_shown": False,
+    },
     "history_size": 50,
 }
 

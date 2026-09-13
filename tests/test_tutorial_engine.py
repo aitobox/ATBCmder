@@ -1,0 +1,467 @@
+"""
+Unit tests for TutorialEngine state machine, target resolution, and overlay management.
+"""
+
+from pathlib import Path
+from PySide6.QtCore import QPoint, QRect, QSize
+from PySide6.QtWidgets import QApplication, QMainWindow, QPushButton, QToolBar, QWidget
+import pytest
+
+from atbcmder.core.config import Config
+from atbcmder.ui.tutorial.tutorial_engine import TutorialEngine
+from atbcmder.ui.tutorial.tutorial_steps import TutorialStep
+
+
+def test_tutorial_engine_transitions(qtbot):
+    """Verify basic forward progression and interactive command matching."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    mock_steps = [
+        TutorialStep("s1", "ch1", "Title 1", "Desc 1", "target1", "observe"),
+        TutorialStep(
+            "s2",
+            "ch1",
+            "Title 2",
+            "Desc 2",
+            "target2",
+            "interactive",
+            expected_command="cm_NewTab",
+        ),
+    ]
+
+    engine = TutorialEngine(win)
+    engine._steps = mock_steps
+    engine.start()
+    assert engine.current_index == 0
+    assert engine.is_running
+    assert not engine.is_finished
+
+    engine.next_step()
+    assert engine.current_index == 1
+
+    # Trigger matching command
+    engine.handle_command_executed("cm_NewTab")
+    assert engine.is_finished or engine.current_index > 1
+
+
+def test_tutorial_engine_prev_step(qtbot):
+    """Verify navigating backwards and boundary clamping at index 0."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    mock_steps = [
+        TutorialStep("s1", "ch1", "Step 1", "Desc 1", "target1", "observe"),
+        TutorialStep("s2", "ch1", "Step 2", "Desc 2", "target2", "observe"),
+        TutorialStep("s3", "ch1", "Step 3", "Desc 3", "target3", "observe"),
+    ]
+
+    engine = TutorialEngine(win)
+    engine._steps = mock_steps
+    engine.start()
+
+    # Step forward twice
+    engine.next_step()
+    assert engine.current_index == 1
+    engine.next_step()
+    assert engine.current_index == 2
+
+    # Step back
+    engine.prev_step()
+    assert engine.current_index == 1
+
+    engine.prev_step()
+    assert engine.current_index == 0
+
+    # Cannot step back below 0
+    engine.prev_step()
+    assert engine.current_index == 0
+
+
+def test_tutorial_engine_skip_and_stop(qtbot):
+    """Verify skip advances to next step and stop terminates tour without finishing."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    mock_steps = [
+        TutorialStep("s1", "ch1", "Step 1", "Desc 1", "target1", "interactive"),
+        TutorialStep("s2", "ch1", "Step 2", "Desc 2", "target2", "observe"),
+    ]
+
+    engine = TutorialEngine(win)
+    engine._steps = mock_steps
+    engine.start()
+
+    assert engine.current_index == 0
+    engine.skip_step()
+    assert engine.current_index == 1
+
+    # Stopping mid-way
+    engine.stop()
+    assert not engine.is_running
+    assert not engine.is_finished
+    assert not engine.overlay.isVisible()
+
+
+def test_tutorial_engine_finish_and_config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, qtbot):
+    """Verify finish updates config persistence and hides overlay."""
+    cfg_file = tmp_path / "atbcmder.xml"
+    monkeypatch.setattr("atbcmder.core.config._CONFIG_DIR", tmp_path)
+    monkeypatch.setattr("atbcmder.core.config._CONFIG_FILE", cfg_file)
+    monkeypatch.setattr("atbcmder.core.config.resolve_config_directory", lambda: tmp_path)
+    Config._instance = None
+
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    mock_steps = [
+        TutorialStep("s1", "ch1", "Step 1", "Desc 1", "window_center", "observe"),
+    ]
+
+    engine = TutorialEngine(win)
+    engine._steps = mock_steps
+    engine.start()
+
+    # Next step on final step finishes tutorial
+    engine.next_step()
+    assert engine.is_finished
+    assert not engine.is_running
+    assert not engine.overlay.isVisible()
+
+    cfg = Config()
+    assert cfg.get("tutorial", "completed") is True
+
+
+def test_tutorial_engine_command_matching(qtbot):
+    """Verify command execution auto-advances only when expected command matches in interactive mode."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    mock_steps = [
+        TutorialStep("s1", "ch1", "Step 1", "Desc 1", "target1", "observe", expected_command="cm_Copy"),
+        TutorialStep("s2", "ch1", "Step 2", "Desc 2", "target2", "interactive", expected_command="cm_NewTab"),
+        TutorialStep("s3", "ch1", "Step 3", "Desc 3", "target3", "interactive", expected_command="cm_CloseTab"),
+    ]
+
+    engine = TutorialEngine(win)
+    engine._steps = mock_steps
+    engine.start()
+
+    # s1 is observe mode: matching command should NOT advance
+    engine.handle_command_executed("cm_Copy")
+    assert engine.current_index == 0
+
+    engine.next_step()
+    assert engine.current_index == 1
+
+    # s2 is interactive with expected_command="cm_NewTab": wrong command does not advance
+    engine.handle_command_executed("cm_WrongCommand")
+    assert engine.current_index == 1
+
+    # Correct command advances
+    engine.handle_command_executed("cm_NewTab")
+    assert engine.current_index == 2
+
+    # Not running should ignore commands
+    engine.stop()
+    engine.handle_command_executed("cm_CloseTab")
+    assert engine.current_index == 2
+
+
+def test_tutorial_engine_target_resolution(qtbot):
+    """Test resolution of various target names on MainWindow."""
+    win = QMainWindow()
+    win.resize(1000, 700)
+    qtbot.addWidget(win)
+
+    # Setup mock UI attributes on win
+    left_panel = QWidget(win)
+    left_panel.setObjectName("left_panel")
+    left_panel.setGeometry(10, 50, 480, 500)
+    win.left_panel = left_panel
+
+    right_panel = QWidget(win)
+    right_panel.setObjectName("right_panel")
+    right_panel.setGeometry(510, 50, 480, 500)
+    win.right_panel = right_panel
+
+    # Active panel child widgets
+    tab_widget = QWidget(left_panel)
+    tab_widget.setGeometry(0, 0, 480, 30)
+    left_panel.tab_widget = tab_widget
+
+    drive_combo = QWidget(left_panel)
+    drive_combo.setGeometry(0, 35, 120, 25)
+    left_panel.drive_combo = drive_combo
+
+    breadcrumb_bar = QWidget(left_panel)
+    breadcrumb_bar.setGeometry(130, 35, 350, 25)
+    left_panel.breadcrumb_bar = breadcrumb_bar
+
+    win.active_panel = left_panel
+
+    # FKeys: list of tuples (msgid, btn)
+    f5_btn = QPushButton("F5 Copy", win)
+    f5_btn.setGeometry(10, 650, 60, 25)
+    f7_btn = QPushButton("F7 Mkdir", win)
+    f7_btn.setGeometry(80, 650, 60, 25)
+    win._fkey_buttons = [("F5 Copy", f5_btn), ("F7 Mkdir", f7_btn)]
+
+    # Main toolbar & middle toolbar
+    main_toolbar = QToolBar("Main Toolbar", win)
+    main_toolbar.setGeometry(0, 0, 1000, 35)
+    win.main_toolbar = main_toolbar
+
+    middle_toolbar = QWidget(win)
+    middle_toolbar.setGeometry(490, 50, 20, 500)
+    win.middle_toolbar_bar = middle_toolbar
+
+    win.show()
+
+    engine = TutorialEngine(win)
+
+    # Test left_panel
+    s_left = TutorialStep("1", "c", "t", "d", "left_panel", "observe")
+    rect_left = engine.resolve_target_rect(s_left)
+    assert rect_left is not None
+    assert rect_left.width() == 480
+    assert rect_left.height() == 500
+
+    # Test right_panel
+    s_right = TutorialStep("2", "c", "t", "d", "right_panel", "observe")
+    rect_right = engine.resolve_target_rect(s_right)
+    assert rect_right is not None
+    assert rect_right.width() == 480
+
+    # Test active_panel.tab_widget
+    s_tab = TutorialStep("3", "c", "t", "d", "active_panel.tab_widget", "interactive")
+    rect_tab = engine.resolve_target_rect(s_tab)
+    assert rect_tab is not None
+    assert rect_tab.width() == 480
+    assert rect_tab.height() == 30
+
+    # Test active_panel.drive_combo
+    s_drive = TutorialStep("4", "c", "t", "d", "active_panel.drive_combo", "interactive")
+    rect_drive = engine.resolve_target_rect(s_drive)
+    assert rect_drive is not None
+    assert rect_drive.width() == 120
+
+    # Test active_panel.breadcrumb_bar
+    s_bread = TutorialStep("5", "c", "t", "d", "active_panel.breadcrumb_bar", "interactive")
+    rect_bread = engine.resolve_target_rect(s_bread)
+    assert rect_bread is not None
+    assert rect_bread.width() == 350
+
+    # Test fkey_F5 and fkey_F7
+    s_f5 = TutorialStep("6", "c", "t", "d", "fkey_F5", "observe")
+    rect_f5 = engine.resolve_target_rect(s_f5)
+    assert rect_f5 is not None
+    assert rect_f5.width() == 60
+
+    s_f7 = TutorialStep("7", "c", "t", "d", "fkey_F7", "observe")
+    rect_f7 = engine.resolve_target_rect(s_f7)
+    assert rect_f7 is not None
+    assert rect_f7.width() == 60
+
+    # Test main_toolbar and middle_toolbar
+    s_mtb = TutorialStep("8", "c", "t", "d", "main_toolbar", "observe")
+    rect_mtb = engine.resolve_target_rect(s_mtb)
+    assert rect_mtb is not None
+
+    s_mid = TutorialStep("9", "c", "t", "d", "middle_toolbar", "interactive")
+    rect_mid = engine.resolve_target_rect(s_mid)
+    assert rect_mid is not None
+    assert rect_mid.width() == 20
+
+    # Test window_center / center -> None
+    s_center = TutorialStep("10", "c", "t", "d", "window_center", "observe")
+    assert engine.resolve_target_rect(s_center) is None
+
+    # Test unknown target -> None
+    s_unk = TutorialStep("11", "c", "t", "d", "non_existent_target_xyz", "observe")
+    assert engine.resolve_target_rect(s_unk) is None
+
+
+def test_tutorial_engine_overlay_card_wiring(qtbot):
+    """Verify card signals directly invoke engine transitions."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    mock_steps = [
+        TutorialStep("s1", "ch1", "Step 1", "Desc 1", "window_center", "interactive"),
+        TutorialStep("s2", "ch1", "Step 2", "Desc 2", "window_center", "observe"),
+        TutorialStep("s3", "ch1", "Step 3", "Desc 3", "window_center", "observe"),
+    ]
+
+    engine = TutorialEngine(win)
+    engine._steps = mock_steps
+    engine.start()
+
+    assert engine.current_index == 0
+
+    # Next via card signal
+    engine.overlay.card.next_requested.emit()
+    assert engine.current_index == 1
+
+    # Back via card signal
+    engine.overlay.card.back_requested.emit()
+    assert engine.current_index == 0
+
+    # Skip via card signal
+    engine.overlay.card.skip_requested.emit()
+    assert engine.current_index == 1
+
+    # Exit via card signal
+    engine.overlay.card.exit_requested.emit()
+    assert not engine.is_running
+
+
+def test_tutorial_engine_empty_steps(qtbot):
+    """Verify handling of empty steps list."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    engine = TutorialEngine(win)
+    engine._steps = []
+    engine.start()
+
+    assert not engine.is_running
+    assert engine.is_finished
+    assert engine.current_step is None
+    assert engine.total_steps == 0
+
+
+def test_tutorial_engine_default_steps_and_properties(qtbot):
+    """Verify default steps initialization and properties."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    engine = TutorialEngine(win)
+    assert engine.total_steps >= 20
+    assert engine.current_index == 0
+    assert not engine.is_running
+    assert not engine.is_finished
+
+    engine.start()
+    assert engine.is_running
+    assert engine.current_step is not None
+    assert engine.current_step.id == "dual_panel_intro"
+
+
+def test_tutorial_engine_signals(qtbot):
+    """Verify engine signals: step_changed, command_matched, finished, stopped."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    mock_steps = [
+        TutorialStep("s1", "ch1", "Step 1", "Desc 1", "window_center", "interactive", expected_command="cm_NewTab"),
+        TutorialStep("s2", "ch1", "Step 2", "Desc 2", "window_center", "observe"),
+    ]
+
+    engine = TutorialEngine(win)
+    engine._steps = mock_steps
+
+    step_changed_spy = []
+    engine.step_changed.connect(lambda idx, step: step_changed_spy.append((idx, step.id)))
+
+    cmd_matched_spy = []
+    engine.command_matched.connect(lambda cmd: cmd_matched_spy.append(cmd))
+
+    finished_spy = []
+    engine.finished.connect(lambda: finished_spy.append(True))
+
+    stopped_spy = []
+    engine.stopped.connect(lambda: stopped_spy.append(True))
+
+    engine.start()
+    assert len(step_changed_spy) == 1
+    assert step_changed_spy[-1] == (0, "s1")
+
+    # Command matched
+    engine.handle_command_executed("cm_NewTab")
+    assert cmd_matched_spy == ["cm_NewTab"]
+    assert len(step_changed_spy) == 2
+    assert step_changed_spy[-1] == (1, "s2")
+
+    # Stop signal
+    engine.stop()
+    assert len(stopped_spy) == 1
+
+    # Restart and finish
+    engine.start(1)
+    engine.finish()
+    assert len(finished_spy) == 1
+
+
+def test_tutorial_engine_fkey_dict_and_children(qtbot):
+    """Verify FKey resolution with dictionary and child button search."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    # Dict format for _fkey_buttons
+    f3_btn = QPushButton("3 View", win)
+    f3_btn.setObjectName("fkey_F3")
+    f3_btn.setGeometry(0, 0, 80, 30)
+
+    f4_btn = QPushButton("F4 Edit", win)
+    f4_btn.setGeometry(100, 0, 80, 30)
+
+    win._fkey_buttons = {"F3": f3_btn, "fkey_F4": f4_btn}
+
+    # Free button with text "F8 Delete"
+    f8_btn = QPushButton("F8 Delete", win)
+    f8_btn.setGeometry(200, 0, 80, 30)
+
+    win.show()
+
+    engine = TutorialEngine(win)
+
+    # Dict match by key "F3"
+    s_f3 = TutorialStep("1", "c", "t", "d", "fkey_F3", "observe")
+    rect_f3 = engine.resolve_target_rect(s_f3)
+    assert rect_f3 is not None
+    assert rect_f3.width() == 80
+
+    # Dict match by full "fkey_F4"
+    s_f4 = TutorialStep("2", "c", "t", "d", "fkey_F4", "observe")
+    rect_f4 = engine.resolve_target_rect(s_f4)
+    assert rect_f4 is not None
+
+    # Child button fallback for "fkey_F8"
+    s_f8 = TutorialStep("3", "c", "t", "d", "fkey_F8", "observe")
+    rect_f8 = engine.resolve_target_rect(s_f8)
+    assert rect_f8 is not None
+    assert rect_f8.width() == 80
+
+
+def test_tutorial_engine_resize_event_filter(qtbot):
+    """Verify resizing main window updates overlay geometry and target rect."""
+    win = QMainWindow()
+    win.resize(600, 400)
+    qtbot.addWidget(win)
+
+    panel = QWidget(win)
+    panel.setGeometry(0, 0, 200, 200)
+    win.left_panel = panel
+
+    win.show()
+
+    mock_steps = [
+        TutorialStep("s1", "ch1", "Step 1", "Desc 1", "left_panel", "observe"),
+    ]
+
+    engine = TutorialEngine(win)
+    engine._steps = mock_steps
+    engine.start()
+
+    assert engine.overlay.width() == 600
+    assert engine.overlay.height() == 400
+
+    # Resize main window
+    win.resize(800, 500)
+    # Give event loop a moment to process resize
+    QApplication.processEvents()
+
+    assert engine.overlay.width() == 800
+    assert engine.overlay.height() == 500
+

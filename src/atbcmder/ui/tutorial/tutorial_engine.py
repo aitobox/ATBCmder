@@ -1,0 +1,372 @@
+"""
+Tutorial engine and state machine for ATBCmder onboarding.
+
+Orchestrates curriculum step transitions, manages the full-window spotlight
+overlay and floating callout card, resolves dynamic target geometries from
+MainWindow, handles interactive command auto-advancement, and updates config
+persistence upon completion.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import TYPE_CHECKING, Optional
+
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt, Signal
+from PySide6.QtWidgets import QMainWindow, QPushButton, QToolBar, QWidget
+
+from atbcmder.core.config import Config
+from atbcmder.core.i18n import tr
+from atbcmder.ui.tutorial.tutorial_overlay import TutorialOverlay
+from atbcmder.ui.tutorial.tutorial_steps import TutorialStep, get_tutorial_steps
+
+if TYPE_CHECKING:
+    pass
+
+logger = logging.getLogger(__name__)
+
+
+class TutorialEngine(QObject):
+    """
+    State machine and coordinator for the interactive onboarding tutorial.
+    """
+
+    step_changed = Signal(int, object)  # (current_index, TutorialStep)
+    finished = Signal()
+    stopped = Signal()
+    command_matched = Signal(str)
+
+    def __init__(
+        self,
+        main_window: QMainWindow | QWidget,
+        parent: QObject | None = None,
+    ) -> None:
+        super().__init__(parent or main_window)
+        self._main_window: QWidget = main_window
+        self._steps: list[TutorialStep] = get_tutorial_steps()
+        self.current_index: int = 0
+        self.is_running: bool = False
+        self.is_finished: bool = False
+
+        # Create managed spotlight overlay
+        self.overlay: TutorialOverlay = TutorialOverlay(self._main_window)
+        self.overlay.hide()
+
+        # Wire overlay card signals to engine navigation methods
+        self.overlay.card.next_requested.connect(self.next_step)
+        self.overlay.card.back_requested.connect(self.prev_step)
+        self.overlay.card.skip_requested.connect(self.skip_step)
+        self.overlay.card.exit_requested.connect(self.stop)
+
+        # Install event filter to track main window resizes and close events
+        self._main_window.installEventFilter(self)
+
+    @property
+    def current_step(self) -> TutorialStep | None:
+        """Return the currently active TutorialStep, or None if out of bounds."""
+        if 0 <= self.current_index < len(self._steps):
+            return self._steps[self.current_index]
+        return None
+
+    @property
+    def total_steps(self) -> int:
+        """Return total number of curriculum steps."""
+        return len(self._steps)
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        """Keep overlay geometry and spotlight cutout synchronized with main window."""
+        if watched is self._main_window:
+            if event.type() == QEvent.Type.Resize:
+                if self.is_running and self.overlay:
+                    self.overlay.setGeometry(self._main_window.rect())
+                    if self.current_step:
+                        rect = self.resolve_target_rect(self.current_step)
+                        self.overlay.set_target_rect(
+                            rect,
+                            mode=self.current_step.mode,
+                            placement=self.current_step.placement,
+                        )
+            elif event.type() == QEvent.Type.Close:
+                if self.is_running:
+                    self.stop()
+        return super().eventFilter(watched, event)
+
+    def start(self, step_index: int = 0) -> None:
+        """
+        Start the interactive tutorial from step_index (default 0).
+        """
+        if not self._steps:
+            self.is_running = False
+            self.is_finished = True
+            return
+
+        self.current_index = max(0, min(step_index, len(self._steps) - 1))
+        self.is_running = True
+        self.is_finished = False
+
+        self._show_step(self.current_index)
+
+    def _show_step(self, index: int) -> None:
+        """Render the step at the given index in the overlay and callout card."""
+        if not (0 <= index < len(self._steps)):
+            return
+
+        step = self._steps[index]
+        self.current_index = index
+
+        # Ensure overlay geometry covers main window
+        self.overlay.setGeometry(self._main_window.rect())
+
+        # Resolve target widget geometry
+        target_rect = self.resolve_target_rect(step)
+
+        # Update overlay mask & callout card
+        self.overlay.set_target_rect(
+            target_rect,
+            mode=step.mode,
+            placement=step.placement,
+        )
+        self.overlay.card.set_step_info(index + 1, len(self._steps), step)
+
+        self.overlay.show()
+        self.overlay.raise_()
+
+        self.step_changed.emit(index, step)
+
+    def next_step(self) -> None:
+        """Advance to the next tutorial step, or finish if reaching the end."""
+        if not self.is_running:
+            return
+
+        if self.current_index + 1 < len(self._steps):
+            self.current_index += 1
+            self._show_step(self.current_index)
+        else:
+            self.current_index = len(self._steps)
+            self.finish()
+
+    def prev_step(self) -> None:
+        """Navigate back to the previous tutorial step."""
+        if not self.is_running:
+            return
+
+        if self.current_index > 0:
+            self.current_index -= 1
+            self._show_step(self.current_index)
+
+    def skip_step(self) -> None:
+        """Skip the current interactive step and advance to the next step."""
+        if not self.is_running:
+            return
+        self.next_step()
+
+    def finish(self) -> None:
+        """
+        Complete the tutorial: persist completion in Config, hide overlay, and emit finished.
+        """
+        self.is_running = False
+        self.is_finished = True
+
+        try:
+            cfg = Config()
+            cfg.set("tutorial", "completed", True)
+            cfg.save()
+        except Exception as e:
+            logger.warning("Failed to persist tutorial completed config: %s", e)
+
+        if self.overlay:
+            self.overlay.hide()
+
+        self.finished.emit()
+
+    def stop(self) -> None:
+        """
+        Exit or abort the tutorial without marking it as completed.
+        """
+        self.is_running = False
+
+        if self.overlay:
+            self.overlay.hide()
+
+        self.stopped.emit()
+
+    def handle_command_executed(self, cmd_name: str) -> None:
+        """
+        Advance to next step if executed command matches current step's expected command.
+        """
+        if not self.is_running or not cmd_name:
+            return
+
+        step = self.current_step
+        if (
+            step is not None
+            and step.mode == "interactive"
+            and step.expected_command
+            and step.expected_command.strip() == cmd_name.strip()
+        ):
+            self.command_matched.emit(cmd_name)
+            self.next_step()
+
+    def _get_active_panel(self) -> QWidget | None:
+        """Helper to safely retrieve the active FilePanel from MainWindow."""
+        active = getattr(self._main_window, "active_panel", None)
+        if callable(active):
+            try:
+                active = active()
+            except Exception:
+                active = None
+        if active is None:
+            active = getattr(self._main_window, "left_panel", None) or getattr(
+                self._main_window, "right_panel", None
+            )
+        return active
+
+    def _resolve_target_widget(self, target_name: str) -> QWidget | None:
+        """
+        Resolve target widget reference from target_name string.
+        """
+        # 1. Active panel dot notation (e.g. active_panel.tab_widget, active_panel.drive_combo)
+        if target_name.startswith("active_panel"):
+            active = self._get_active_panel()
+            if target_name == "active_panel":
+                return active
+            if active is not None and target_name.startswith("active_panel."):
+                child_name = target_name[len("active_panel.") :]
+                child = getattr(active, child_name, None)
+                if child is not None and isinstance(child, QWidget):
+                    return child
+                found = active.findChild(QWidget, child_name)
+                if found is not None:
+                    return found
+
+        # 2. Direct panel references
+        if target_name == "left_panel":
+            return getattr(self._main_window, "left_panel", None)
+        if target_name == "right_panel":
+            return getattr(self._main_window, "right_panel", None)
+
+        # 3. Bottom function keys (e.g. fkey_F3, fkey_F5, fkey_F7)
+        if target_name.startswith("fkey_") or target_name.startswith("fkey"):
+            key = target_name.replace("fkey_", "").replace("fkey", "").upper()
+            fkeys = getattr(self._main_window, "_fkey_buttons", None)
+            if isinstance(fkeys, dict):
+                if target_name in fkeys:
+                    return fkeys[target_name]
+                if key in fkeys:
+                    return fkeys[key]
+                for k, v in fkeys.items():
+                    if key in str(k) and isinstance(v, QWidget):
+                        return v
+            elif isinstance(fkeys, (list, tuple)):
+                for item in fkeys:
+                    if isinstance(item, (tuple, list)) and len(item) >= 2:
+                        msgid, btn = item[0], item[1]
+                        if key in str(msgid) and isinstance(btn, QWidget):
+                            return btn
+                    elif isinstance(item, QWidget):
+                        if hasattr(item, "text") and key in item.text():
+                            return item
+
+            # Search QPushButton children
+            for btn in self._main_window.findChildren(QPushButton):
+                text = btn.text()
+                if text.startswith(key) or f" {key} " in f" {text} ":
+                    return btn
+                if btn.objectName() == target_name:
+                    return btn
+
+        # 4. Toolbars
+        if target_name == "main_toolbar":
+            return getattr(self._main_window, "main_toolbar", None)
+        if target_name in ("middle_toolbar", "middle_toolbar_bar"):
+            return (
+                getattr(self._main_window, "middle_toolbar_bar", None)
+                or getattr(self._main_window, "middle_toolbar", None)
+                or getattr(self._main_window, "main_toolbar", None)
+            )
+        if target_name == "toolbar_history":
+            direct = getattr(self._main_window, "toolbar_history", None)
+            if direct is not None and isinstance(direct, QWidget):
+                return direct
+            tb = getattr(self._main_window, "main_toolbar", None)
+            if tb and isinstance(tb, QToolBar):
+                for action in tb.actions():
+                    if (
+                        "history" in action.text().lower()
+                        or "history" in action.objectName().lower()
+                    ):
+                        w = tb.widgetForAction(action)
+                        if w:
+                            return w
+            active = self._get_active_panel()
+            if active and hasattr(active, "breadcrumb_bar"):
+                return active.breadcrumb_bar
+            return getattr(self._main_window, "main_toolbar", None)
+
+        # 5. Direct attribute or findChild on main window
+        direct_attr = getattr(self._main_window, target_name, None)
+        if direct_attr is not None and isinstance(direct_attr, QWidget):
+            return direct_attr
+
+        child = self._main_window.findChild(QWidget, target_name)
+        if child is not None:
+            return child
+
+        # 6. Generic dot-separated property path
+        if "." in target_name:
+            curr: object = self._main_window
+            for part in target_name.split("."):
+                if curr is None:
+                    break
+                if part == "active_panel":
+                    curr = self._get_active_panel()
+                else:
+                    next_obj = getattr(curr, part, None)
+                    if next_obj is None and isinstance(curr, QWidget):
+                        next_obj = curr.findChild(QWidget, part)
+                    curr = next_obj
+            if isinstance(curr, QWidget):
+                return curr
+
+        return None
+
+    def resolve_target_rect(self, step: TutorialStep | None) -> QRect | None:
+        """
+        Resolve the target widget bounding rectangle mapped to main_window coordinates.
+
+        Returns None if target is center, window_center, None, or unresolved.
+        """
+        if step is None or not step.target_name:
+            return None
+
+        target_name = step.target_name.strip()
+        if target_name in ("center", "window_center", "none", ""):
+            return None
+
+        widget = self._resolve_target_widget(target_name)
+        if widget is None or not isinstance(widget, QWidget):
+            return None
+
+        try:
+            top_left = widget.mapTo(self._main_window, QPoint(0, 0))
+            w_size = widget.size()
+            if w_size.width() <= 0 or w_size.height() <= 0:
+                hint = widget.sizeHint()
+                if hint.isValid() and hint.width() > 0 and hint.height() > 0:
+                    w_size = hint
+                else:
+                    return None
+
+            rect = QRect(top_left, w_size)
+            if rect.isValid() and not rect.isEmpty():
+                return rect
+        except Exception as e:
+            logger.debug("Failed to map widget geometry for %s: %s", target_name, e)
+            try:
+                geom = widget.geometry()
+                if geom.isValid() and not geom.isEmpty():
+                    return geom
+            except Exception:
+                pass
+
+        return None

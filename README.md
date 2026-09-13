@@ -4,7 +4,7 @@
 
 > **Two panels. Zero clicks.**
 >
-> **平台支持**：macOS 12.0+（仅支持 Apple Silicon / ARM64 芯片，暂不支持 Intel x86_64 架构）
+> **平台支持**：macOS 12.0+（支持 Apple Silicon / ARM64 芯片/ Intel x86_64 架构）
 
 A modern, keyboard-native dual-panel file manager engineered for macOS power users on Apple Silicon. Fusing classic hotkey workflows with lightning-fast semantic filtering. 
 

@@ -40,6 +40,7 @@ def main_win(app, tmp_path, monkeypatch):
         right_dir.mkdir()
 
         win = MainWindow()
+        win._set_active_panel(win.left_panel)
         win.left_panel.current_model().navigate_to(str(left_dir))
         win.right_panel.current_model().navigate_to(str(right_dir))
         yield win
@@ -151,6 +152,7 @@ def test_mainwindow_editor_tracking_and_concurrent_instances(main_win, tmp_path,
 
 def test_mainwindow_cmd_edit_file_selection(main_win, tmp_path, qtbot):
     """Verify cmd_Edit opens the currently selected file non-modally in EditorWindow."""
+    main_win._set_active_panel(main_win.left_panel)
     f = tmp_path / "left" / "test_doc.txt"
     f.write_text("line 1\nline 2\n", encoding="utf-8")
 
@@ -185,9 +187,12 @@ def test_mainwindow_cmd_edit_file_selection(main_win, tmp_path, qtbot):
 
 def test_mainwindow_cmd_edit_new_file_prompt(main_win, tmp_path, qtbot, monkeypatch):
     """Verify cmd_Edit with no selection prompts for a new filename and opens EditorWindow."""
-    main_win.left_panel.current_model().refresh()
+    main_win._set_active_panel(main_win.left_panel)
+    model = main_win.left_panel.current_model()
     view = main_win.left_panel.current_view()
-    view.setCurrentIndex(main_win.left_panel.current_model().index(-1, -1))
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+    view.selectionModel().clearSelection()
+    view.setCurrentIndex(model.index(-1, -1))
 
     new_file_path = tmp_path / "left" / "created_by_prompt.py"
 
@@ -203,8 +208,37 @@ def test_mainwindow_cmd_edit_new_file_prompt(main_win, tmp_path, qtbot, monkeypa
     ed.close()
 
 
+def test_mainwindow_cmd_edit_on_parent_dir_prompts_new_file(main_win, tmp_path, qtbot, monkeypatch):
+    """Verify cmd_Edit when cursor is on '..' prompts for a new filename and opens EditorWindow."""
+    main_win._set_active_panel(main_win.left_panel)
+    model = main_win.left_panel.current_model()
+    view = main_win.left_panel.current_view()
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+
+    assert model.rowCount() > 0
+    assert model.entry_at(0).name == ".."
+    view.setCurrentIndex(model.index(0, 0))
+
+    new_file_path = tmp_path / "left" / "created_on_dotdot.py"
+
+    monkeypatch.setattr("PySide6.QtWidgets.QInputDialog.getText", lambda *args, **kwargs: ("created_on_dotdot.py", True))
+    main_win.cmd_Edit()
+
+    assert new_file_path.exists()
+    assert hasattr(main_win, "_open_editors")
+    assert len(main_win._open_editors) >= 1
+    ed = main_win._open_editors[-1]
+    qtbot.addWidget(ed)
+    assert "created_on_dotdot.py" in ed.windowTitle()
+    ed.close()
+
+
 def test_mainwindow_cmd_edit_new(main_win, tmp_path, qtbot, monkeypatch):
     """Verify cmd_EditNew creates an empty file and opens EditorWindow."""
+    main_win._set_active_panel(main_win.left_panel)
+    model = main_win.left_panel.current_model()
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+
     new_file_path = tmp_path / "left" / "new_file_shift_f4.txt"
 
     monkeypatch.setattr("PySide6.QtWidgets.QInputDialog.getText", lambda *args, **kwargs: ("new_file_shift_f4.txt", True))

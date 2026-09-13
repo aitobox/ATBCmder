@@ -3502,13 +3502,17 @@ class MainWindow(QMainWindow):
 
 
     def cmd_Edit(self) -> None:
-        model = self.active_panel.current_model()
-        view = self.active_panel.current_view()
+        panel = self.active_panel
+        if not panel:
+            return
+        model = panel.current_model()
+        view = panel.current_view()
         if not model or not view:
             return
 
         row = view.currentIndex().row()
-        if row < 0:
+        entry = model.entry_at(row) if row >= 0 else None
+        if row < 0 or (entry and entry.name == ".."):
             name, ok = QInputDialog.getText(self, tr("New File"), tr("Enter name of new file:"))
             if ok and name:
                 filepath = os.path.join(model.current_path, name)
@@ -3527,7 +3531,6 @@ class MainWindow(QMainWindow):
                 self._open_editor(filepath)
             return
 
-        entry = model.entry_at(row)
         if entry and not entry.is_dir:
             self._open_editor(entry.path)
 

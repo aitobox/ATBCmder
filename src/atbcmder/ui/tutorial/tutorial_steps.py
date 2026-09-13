@@ -200,12 +200,13 @@ def get_tutorial_steps() -> list[TutorialStep]:
             chapter="ch_tabs",
             title=tr("Favorite Tabs"),
             description=tr(
-                "Right-click a tab or use the Tabs menu to bookmark frequently accessed folder layouts."
+                "Use Tabs → Save Favorite Tabs to bookmark the current tab layout as a favorite "
+                "for quick recall later."
             ),
             target_name="active_panel.tab_widget",
             mode="interactive",
             shortcut_hint=None,
-            expected_command="cm_FavoriteTabs",
+            expected_command="cm_SaveFavoriteTabs",
             placement="bottom",
         ),
         # Chapter 4: Path Navigation (Interactive)
@@ -272,13 +273,13 @@ def get_tutorial_steps() -> list[TutorialStep]:
             title=tr("Thumbnail View"),
             description=tr(
                 "Switch to Thumbnail View (Ctrl+Shift+F1) for viewing picture, "
-                "video, and document previews."
+                "video, and document previews. Use the View menu or toolbar."
             ),
-            target_name="middle_toolbar",
+            target_name="main_toolbar",
             mode="interactive",
             shortcut_hint="Ctrl+Shift+F1",
             expected_command="cm_ThumbnailsView",
-            placement="auto",
+            placement="bottom",
         ),
         TutorialStep(
             id="view_flat",
@@ -288,11 +289,11 @@ def get_tutorial_steps() -> list[TutorialStep]:
                 "Switch to Flat View (Ctrl+B) to display all files in all "
                 "subdirectories as a single unified list."
             ),
-            target_name="middle_toolbar",
+            target_name="main_toolbar",
             mode="interactive",
             shortcut_hint="Ctrl+B",
             expected_command="cm_FlatView",
-            placement="auto",
+            placement="bottom",
         ),
         TutorialStep(
             id="view_columns",
@@ -302,25 +303,25 @@ def get_tutorial_steps() -> list[TutorialStep]:
                 "Switch to Detailed Columns View (Ctrl+F2) for full file metadata "
                 "including size, date, permissions, and attributes."
             ),
-            target_name="middle_toolbar",
+            target_name="main_toolbar",
             mode="interactive",
             shortcut_hint="Ctrl+F2",
             expected_command="cm_ColumnsView",
-            placement="auto",
+            placement="bottom",
         ),
         TutorialStep(
             id="view_tree",
             chapter="ch_views",
             title=tr("Directory Tree View"),
             description=tr(
-                "Toggle the Directory Tree panel to inspect and navigate nested "
+                "Toggle the Directory Tree panel (View → Tree View) to inspect and navigate nested "
                 "directory hierarchies with ease."
             ),
-            target_name="middle_toolbar",
+            target_name="menu_view",
             mode="interactive",
             shortcut_hint="Ctrl+Shift+F8",
             expected_command="cm_TreeView",
-            placement="auto",
+            placement="bottom",
         ),
         TutorialStep(
             id="view_layout",
@@ -328,14 +329,15 @@ def get_tutorial_steps() -> list[TutorialStep]:
             title=tr("Horizontal / Vertical Layout"),
             description=tr(
                 "Toggle between vertical (side-by-side) and horizontal "
-                "(top-and-bottom) dual-panel split layouts."
+                "(top-and-bottom) dual-panel split layouts via View → Horizontal Panels."
             ),
-            target_name="middle_toolbar",
+            target_name="menu_view",
             mode="interactive",
             shortcut_hint=None,
             expected_command="cm_HorizontalPanels",
-            placement="auto",
+            placement="bottom",
         ),
+
         # Chapter 6: File Inspection (Safe Observe Mode)
         TutorialStep(
             id="inspect_viewer",
@@ -374,7 +376,7 @@ def get_tutorial_steps() -> list[TutorialStep]:
                 "Explore more features: Archive compression/decompression, "
                 "full-text Search (Alt+F7), Folder Sync, Semantic AI Search, "
                 "and remote network connections (FTP/SFTP/Samba/WebDAV). "
-                "Visit https://cmder.aitobox.com for guides."
+                'Visit <a href="https://cmder.aitobox.com">cmder.aitobox.com</a> for guides.'
             ),
             target_name="window_center",
             mode="observe",

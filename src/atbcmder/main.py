@@ -322,9 +322,9 @@ def main() -> None:
         cfg.set("sandbox_first_run_done", True)
         cfg.save()
 
-    # Check tutorial first-run
-    if isinstance(window, QWidget):
-        _check_first_run_tutorial(cfg, window)
+    # Schedule tutorial first-run check to run 400ms after app.exec() starts,
+    # ensuring the main window has fully painted and laid out before the dialog.
+    QTimer.singleShot(400, window.check_first_run_tutorial)
 
     ret = app.exec()
     io_pool.stop()

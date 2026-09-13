@@ -16,6 +16,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Literal, Optional
 
+from PySide6.QtCore import QObject, Signal
+
 
 # ---------------------------------------------------------------------------
 # Command metadata
@@ -42,10 +44,16 @@ class CommandInfo:
 # Registry
 # ---------------------------------------------------------------------------
 
-class CommandRegistry:
+class CommandRegistry(QObject):
     """Registry for mapping command names to handlers + metadata."""
 
+    # Emitted whenever a command handler is successfully invoked.
+    # Connected to by TutorialEngine to track command execution from all
+    # code paths (menu actions, toolbar buttons, keyboard shortcuts).
+    command_executed = Signal(str)  # cmd_name
+
     def __init__(self) -> None:
+        super().__init__(None)
         self._commands: Dict[str, CommandInfo] = {}
         self._shortcut_map: Dict[str, str] = {}
 
@@ -139,7 +147,10 @@ class CommandRegistry:
         info = self._commands.get(name)
         if info is None or info.handler is None:
             return None
-        return info.handler(*args, **kwargs)
+        result = info.handler(*args, **kwargs)
+        # Notify all listeners (e.g. TutorialEngine) that a command ran.
+        self.command_executed.emit(name)
+        return result
 
     # --- query ---------------------------------------------------------------
 

@@ -1637,6 +1637,7 @@ class MainWindow(QMainWindow):
 
         # 4. Show Menu
         show_menu = menubar.addMenu(tr("&Show"))
+        self.show_menu = show_menu  # expose for TutorialEngine target resolution
 
         act_brief = QAction(tr("Brief view"), self, checkable=True)
         act_brief.triggered.connect(self.cmd_BriefView)
@@ -5147,6 +5148,39 @@ class MainWindow(QMainWindow):
             self._tutorial_engine = TutorialEngine(self)
             self.command_executed.connect(self._tutorial_engine.handle_command_executed)
         self._tutorial_engine.start()
+
+    def check_first_run_tutorial(self) -> None:
+        """
+        Show the tutorial welcome dialog on first run.
+
+        Called via QTimer.singleShot(400) from main() after the main window
+        is visible and the event loop has started, so the dialog appears over
+        a fully rendered window.
+
+        Skipped if:
+        - welcome_shown is already True (shown before)
+        - tutorial.completed is True (already finished)
+        """
+        cfg = self._cfg
+        already_shown = cfg.get("tutorial", "welcome_shown", default=False)
+        already_completed = cfg.get("tutorial", "completed", default=False)
+        if already_shown or already_completed:
+            return
+
+        from PySide6.QtWidgets import QDialog
+        from PySide6.QtCore import QTimer
+        from .tutorial.tutorial_welcome_dialog import TutorialWelcomeDialog
+
+        dlg = TutorialWelcomeDialog(self)
+        # Only persist welcome_shown after the dialog is displayed successfully
+        cfg.set("tutorial", "welcome_shown", True)
+        try:
+            cfg.save()
+        except Exception:
+            pass
+
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            QTimer.singleShot(200, self.cmd_Tutorial)
 
     def cmd_VisitHomePage(self) -> None:
         """Open ATBCmder home page in browser."""

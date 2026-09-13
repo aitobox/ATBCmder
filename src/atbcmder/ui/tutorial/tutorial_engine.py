@@ -12,9 +12,10 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Optional
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt, QTimer, Signal
 from PySide6.QtWidgets import QMainWindow, QPushButton, QToolBar, QWidget
 
+from atbcmder.core.cmd_registry import get_registry
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import tr
 from atbcmder.ui.tutorial.tutorial_overlay import TutorialOverlay
@@ -47,6 +48,8 @@ class TutorialEngine(QObject):
         self.current_index: int = 0
         self.is_running: bool = False
         self.is_finished: bool = False
+        # Guard: prevents double-advance during the 400ms success animation delay
+        self._advance_pending: bool = False
 
         # Create managed spotlight overlay
         self.overlay: TutorialOverlay = TutorialOverlay(self._main_window)
@@ -57,6 +60,9 @@ class TutorialEngine(QObject):
         self.overlay.card.back_requested.connect(self.prev_step)
         self.overlay.card.skip_requested.connect(self.skip_step)
         self.overlay.card.exit_requested.connect(self.stop)
+
+        # Connect to CommandRegistry so toolbar/menu clicks also advance steps
+        get_registry().command_executed.connect(self.handle_command_executed)
 
         # Install event filter to track main window resizes and close events
         self._main_window.installEventFilter(self)
@@ -160,23 +166,36 @@ class TutorialEngine(QObject):
             return
         self.next_step()
 
+    def _cleanup(self) -> None:
+        """Common teardown: remove event filter, clean up card, hide overlay."""
+        try:
+            self._main_window.removeEventFilter(self)
+        except Exception:
+            pass
+        if self.overlay:
+            try:
+                self.overlay.card.cleanup()
+            except Exception:
+                pass
+            self.overlay.hide()
+
     def finish(self) -> None:
         """
         Complete the tutorial: persist completion in Config, hide overlay, and emit finished.
         """
         self.is_running = False
         self.is_finished = True
+        self._advance_pending = False
 
         try:
             cfg = Config()
             cfg.set("tutorial", "completed", True)
+            cfg.set("tutorial", "welcome_shown", True)
             cfg.save()
         except Exception as e:
             logger.warning("Failed to persist tutorial completed config: %s", e)
 
-        if self.overlay:
-            self.overlay.hide()
-
+        self._cleanup()
         self.finished.emit()
 
     def stop(self) -> None:
@@ -184,17 +203,16 @@ class TutorialEngine(QObject):
         Exit or abort the tutorial without marking it as completed.
         """
         self.is_running = False
-
-        if self.overlay:
-            self.overlay.hide()
-
+        self._advance_pending = False
+        self._cleanup()
         self.stopped.emit()
 
     def handle_command_executed(self, cmd_name: str) -> None:
         """
         Advance to next step if executed command matches current step's expected command.
+        Shows a 400ms success tick animation before transitioning.
         """
-        if not self.is_running or not cmd_name:
+        if not self.is_running or not cmd_name or self._advance_pending:
             return
 
         step = self.current_step
@@ -204,8 +222,21 @@ class TutorialEngine(QObject):
             and step.expected_command
             and step.expected_command.strip() == cmd_name.strip()
         ):
+            self._advance_pending = True
             self.command_matched.emit(cmd_name)
+            # Show success tick on card, then advance after 400ms
+            try:
+                self.overlay.card.show_success_tick()
+            except Exception:
+                pass
+            QTimer.singleShot(400, self._do_advance)
+
+    def _do_advance(self) -> None:
+        """Perform the deferred step advance after success animation."""
+        self._advance_pending = False
+        if self.is_running:
             self.next_step()
+
 
     def _get_active_panel(self) -> QWidget | None:
         """Helper to safely retrieve the active FilePanel from MainWindow."""
@@ -275,7 +306,7 @@ class TutorialEngine(QObject):
                 if btn.objectName() == target_name:
                     return btn
 
-        # 4. Toolbars
+        # 4. Toolbars and menus
         if target_name == "main_toolbar":
             return getattr(self._main_window, "main_toolbar", None)
         if target_name in ("middle_toolbar", "middle_toolbar_bar"):
@@ -284,6 +315,14 @@ class TutorialEngine(QObject):
                 or getattr(self._main_window, "middle_toolbar", None)
                 or getattr(self._main_window, "main_toolbar", None)
             )
+        if target_name == "menu_view":
+            # The &Show menu contains view-mode actions (TreeView, HorizontalPanels, etc.)
+            show_menu = getattr(self._main_window, "show_menu", None)
+            if show_menu is not None and isinstance(show_menu, QWidget):
+                return show_menu
+            # Fallback: use main_toolbar so something visible is highlighted
+            return getattr(self._main_window, "main_toolbar", None)
+
         if target_name == "toolbar_history":
             direct = getattr(self._main_window, "toolbar_history", None)
             if direct is not None and isinstance(direct, QWidget):

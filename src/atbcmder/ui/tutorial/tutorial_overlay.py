@@ -43,7 +43,8 @@ class TutorialOverlay(QWidget):
 
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground, True)
-        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        # StrongFocus so keyPressEvent reaches us when in observe mode
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setMouseTracking(True)
 
         self.target_rect: Optional[QRect] = None
@@ -58,11 +59,21 @@ class TutorialOverlay(QWidget):
         # Floating callout card
         self.card = TutorialCard(self)
 
+        # Toast label for observe-mode hotkey intercept warnings
+        from PySide6.QtWidgets import QLabel
+        self._toast_label: Optional[QLabel] = None
+
         if parent is not None:
             parent.installEventFilter(self)
             self.setGeometry(parent.rect())
 
         self.reposition_card()
+
+    def showEvent(self, event: QEvent) -> None:
+        """Grab keyboard focus in observe mode so we can intercept danger keys."""
+        super().showEvent(event)
+        if self.mode == "observe":
+            self.setFocus(Qt.FocusReason.OtherFocusReason)
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         """Keep overlay geometry synchronized with parent widget."""
@@ -92,6 +103,10 @@ class TutorialOverlay(QWidget):
         self._pressed_target_widget = None
         self.reposition_card()
         self.update()
+        # Grab keyboard focus in observe mode so keyPressEvent can intercept
+        # destructive shortcuts (F5/F6/F7/F8/Delete) before MainWindow acts on them.
+        if mode == "observe" and self.isVisible():
+            self.setFocus(Qt.FocusReason.OtherFocusReason)
 
     def clear_target(self) -> None:
         """
@@ -366,13 +381,74 @@ class TutorialOverlay(QWidget):
             return
         event.accept()
 
+    # Keys that trigger destructive file operations in MainWindow
+    _OBSERVE_BLOCKED_KEYS = frozenset({
+        Qt.Key.Key_F5,   # Copy
+        Qt.Key.Key_F6,   # Move / Rename
+        Qt.Key.Key_F7,   # New Folder
+        Qt.Key.Key_F8,   # Delete
+        Qt.Key.Key_Delete,
+    })
+
     def keyPressEvent(self, event: QKeyEvent) -> None:
-        """Ignore key presses to let shortcuts propagate to parent window."""
+        """
+        In observe mode, consume dangerous shortcut keys and warn the user.
+        All other keys are passed through to the parent window.
+        """
+        if self.mode == "observe" and event.key() in self._OBSERVE_BLOCKED_KEYS:
+            event.accept()
+            self._show_observe_toast()
+            return
+        # In interactive mode (or non-dangerous keys), let the key reach MainWindow
         event.ignore()
 
     def keyReleaseEvent(self, event: QKeyEvent) -> None:
-        """Ignore key releases to let shortcuts propagate to parent window."""
+        """Mirror keyPressEvent: consume matching releases in observe mode."""
+        if self.mode == "observe" and event.key() in self._OBSERVE_BLOCKED_KEYS:
+            event.accept()
+            return
         event.ignore()
+
+    def _show_observe_toast(self) -> None:
+        """
+        Display a brief macOS-style warning toast:
+        'Please follow the tutorial step before using this shortcut.'
+        Auto-hides after 1.5 s.
+        """
+        from atbcmder.core.i18n import tr
+        from PySide6.QtWidgets import QLabel
+
+        msg = tr("Please follow the tutorial step before using this shortcut.")
+
+        if self._toast_label is None:
+            self._toast_label = QLabel(self)
+            self._toast_label.setObjectName("TutorialToast")
+            self._toast_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            self._toast_label.setWordWrap(True)
+            self._toast_label.setStyleSheet(
+                "QLabel#TutorialToast {"
+                "  background: rgba(0,0,0,0.78);"
+                "  color: white;"
+                "  border-radius: 10px;"
+                "  padding: 10px 18px;"
+                "  font-size: 13px;"
+                "}"
+            )
+
+        self._toast_label.setText(msg)
+        # Position toast at 30% from the top, centred horizontally
+        w, h = self.width(), self.height()
+        lw, lh = 300, 52
+        self._toast_label.setGeometry((w - lw) // 2, int(h * 0.30), lw, lh)
+        self._toast_label.raise_()
+        self._toast_label.show()
+
+        QTimer.singleShot(1500, self._hide_toast)
+
+    def _hide_toast(self) -> None:
+        """Hide the observe-mode warning toast."""
+        if self._toast_label is not None:
+            self._toast_label.hide()
 
     def _trigger_reminder(self) -> None:
         """Flash target border briefly to remind user when clicking outside."""

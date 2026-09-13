@@ -116,10 +116,12 @@ class TutorialCard(QFrame):
         self.title_label.setWordWrap(True)
         layout.addWidget(self.title_label)
 
-        # Description
+        # Description — RichText so HTML anchors (e.g. Chapter 7 URL) are rendered
         self.desc_label = QLabel(self)
         self.desc_label.setObjectName("TutorialDescLabel")
         self.desc_label.setWordWrap(True)
+        self.desc_label.setTextFormat(Qt.TextFormat.RichText)
+        self.desc_label.setOpenExternalLinks(True)
         layout.addWidget(self.desc_label)
 
         # Interactive Mode B Prompt
@@ -454,9 +456,18 @@ class TutorialCard(QFrame):
             self._apply_theme_style()
         super().changeEvent(event)
 
-    def closeEvent(self, event: QEvent) -> None:
+    def cleanup(self) -> None:
+        """
+        Release i18n subscriber and ThemeManager signal.
+
+        Must be called explicitly by the owner (TutorialEngine) because
+        closeEvent is never delivered to child widgets by Qt.
+        """
         if self._unsubscribe_i18n:
-            self._unsubscribe_i18n()
+            try:
+                self._unsubscribe_i18n()
+            except Exception:
+                pass
             self._unsubscribe_i18n = None
         if self._theme_connected:
             try:
@@ -466,4 +477,32 @@ class TutorialCard(QFrame):
             except Exception:
                 pass
             self._theme_connected = False
+
+    def closeEvent(self, event: QEvent) -> None:
+        """Redirect to cleanup() for top-level window scenarios."""
+        self.cleanup()
         super().closeEvent(event)
+
+    def show_success_tick(self) -> None:
+        """
+        Briefly animate the Next button as a green checkmark to confirm
+        that the user's action was recognised. Reverts after 350ms.
+        """
+        from PySide6.QtCore import QTimer
+
+        original_text = self.next_btn.text()
+        original_style = self.next_btn.styleSheet()
+        self.next_btn.setText("✓")
+        self.next_btn.setStyleSheet(
+            "QPushButton { background-color: #22C55E; color: white; "
+            "border-radius: 6px; font-weight: bold; }"
+        )
+
+        def _restore() -> None:
+            try:
+                self.next_btn.setText(original_text)
+                self.next_btn.setStyleSheet(original_style)
+            except RuntimeError:
+                pass  # widget already deleted
+
+        QTimer.singleShot(350, _restore)

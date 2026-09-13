@@ -1,7 +1,12 @@
-CurrentVersion: 1.9.0
+CurrentVersion: 1.9.1
 
 Release Note:
 ===========
+
+## 1.9.1 (2026-09-14)
+
+- Étape de recherche rapide ajoutée au tutoriel : Le cursus interactif passe à 25 étapes avec la recherche et le filtrage rapides (`⌘S` / `Ctrl+S`) ; ajout de l'action dans le menu Commandes et nettoyage sécurisé de la superposition
+- Renforcement du pipeline de build CI : Restauration de la dépendance `ebooklib` pour la prévisualisation complète des fichiers EPUB ; amélioration du nettoyage de l'espace de travail pour éviter les conflits de permissions
 
 ## 1.9.0 (2026-09-13)
 

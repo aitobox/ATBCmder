@@ -1,7 +1,12 @@
-CurrentVersion: 1.9.0
+CurrentVersion: 1.9.1
 
 Release Note:
 ===========
+
+## 1.9.1 (2026-09-14)
+
+- Interactive Tutorial Quick Search Step: Expanded curriculum to 25 steps with interactive hands-on training for Quick Search & Filter (`⌘S` / `Ctrl+S`); added a Quick Search entry in the Commands menu and refined overlay cleanup during step transitions
+- CI Packaging Pipeline & Dependency Hardening: Restored `ebooklib` in release build dependencies to ensure full EPUB preview capabilities; improved workspace cleanup steps to prevent permission conflicts
 
 ## 1.9.0 (2026-09-13)
 

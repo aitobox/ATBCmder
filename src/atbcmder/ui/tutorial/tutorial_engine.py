@@ -362,11 +362,6 @@ class TutorialEngine(QObject):
                 return rect
         except Exception as e:
             logger.debug("Failed to map widget geometry for %s: %s", target_name, e)
-            try:
-                geom = widget.geometry()
-                if geom.isValid() and not geom.isEmpty():
-                    return geom
-            except Exception:
-                pass
+            return None
 
         return None

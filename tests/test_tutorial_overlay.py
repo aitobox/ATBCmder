@@ -6,7 +6,7 @@ bounding clamping, target rect changes, clear_target, paint rendering,
 and mouse interaction in observe vs interactive modes.
 """
 
-from PySide6.QtCore import QPoint, QRect, Qt
+from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, Qt
 from PySide6.QtGui import QMouseEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QPushButton, QWidget
@@ -360,3 +360,94 @@ def test_tutorial_overlay_mouse_double_click_and_move(qtbot):
 
     # Move inside target
     QTest.mouseMove(overlay, QPoint(170, 170))
+
+
+def test_tutorial_overlay_drag_release_outside_target_forwarding(qtbot):
+    """Verify that if mouse is pressed inside target rect, releasing outside target rect still forwards release event."""
+    parent = QWidget()
+    parent.resize(800, 600)
+    btn = QPushButton("Target Button", parent)
+    btn.setGeometry(100, 100, 150, 40)
+    qtbot.addWidget(parent)
+    parent.show()
+
+    overlay = TutorialOverlay(parent)
+    overlay.resize(800, 600)
+    overlay.show()
+
+    events_received = []
+
+    class EventFilter(QObject):
+        def eventFilter(self, watched, event):
+            if event.type() in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease):
+                events_received.append(event.type())
+            return False
+
+    ef = EventFilter()
+    btn.installEventFilter(ef)
+
+    overlay.set_target_rect(QRect(100, 100, 150, 40), mode="interactive")
+
+    # Press inside target (120, 120)
+    press_event = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        QPointF(120, 120),
+        QPointF(120, 120),
+        overlay.mapToGlobal(QPoint(120, 120)),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    overlay.mousePressEvent(press_event)
+    assert overlay._pressed_in_target is True
+    assert QEvent.Type.MouseButtonPress in events_received
+
+    # Drag outside target rect to (500, 500) and release
+    release_event = QMouseEvent(
+        QEvent.Type.MouseButtonRelease,
+        QPointF(500, 500),
+        QPointF(500, 500),
+        overlay.mapToGlobal(QPoint(500, 500)),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    overlay.mouseReleaseEvent(release_event)
+    assert overlay._pressed_in_target is False
+    assert QEvent.Type.MouseButtonRelease in events_received
+
+
+def test_tutorial_overlay_card_click_no_outside_signal_or_reminder(qtbot):
+    """Verify clicking on the card does NOT emit outside_clicked or trigger reminder flash."""
+    parent = QWidget()
+    parent.resize(800, 600)
+    qtbot.addWidget(parent)
+    parent.show()
+
+    overlay = TutorialOverlay(parent)
+    overlay.resize(800, 600)
+    overlay.show()
+
+    target = QRect(100, 100, 100, 100)
+    overlay.set_target_rect(target, mode="interactive")
+
+    card_geom = overlay.card.geometry()
+    card_center = card_geom.center()
+
+    outside_signals = []
+    overlay.outside_clicked.connect(outside_signals.append)
+
+    # Click on the card geometry
+    press_event = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        QPointF(card_center),
+        QPointF(card_center),
+        overlay.mapToGlobal(card_center),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    overlay.mousePressEvent(press_event)
+
+    assert len(outside_signals) == 0
+    assert overlay._reminder_active is False

@@ -201,5 +201,26 @@ def test_tutorial_card_close_event_cleanup(qtbot):
     qtbot.addWidget(card)
 
     assert card._unsubscribe_i18n is not None
+    assert card._theme_connected is True
     card.close()
     assert card._unsubscribe_i18n is None
+    assert card._theme_connected is False
+
+
+def test_tutorial_card_theme_disconnect_on_close(qtbot):
+    from atbcmder.core.theme_manager import ThemeManager
+
+    card = TutorialCard()
+    qtbot.addWidget(card)
+    tm = ThemeManager.instance()
+
+    # Verify theme styling can trigger before close
+    assert card._theme_connected is True
+    tm.theme_changed.emit("dark")
+
+    # Close card and verify clean disconnect without error
+    card.close()
+    assert card._theme_connected is False
+
+    # Emitting theme changed after close should not raise and card remains disconnected
+    tm.theme_changed.emit("light")

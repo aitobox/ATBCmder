@@ -24,11 +24,12 @@ def main_win(qapp, qtbot):
 
 def test_tutorial_action_in_help_menu(main_win):
     """Verify MainWindow has cmd_Tutorial and Help menu contains tutorial action."""
-    assert hasattr(main_win, "cmd_Tutorial")
-    assert callable(main_win.cmd_Tutorial)
+    win = main_win
+    assert hasattr(win, "cmd_Tutorial")
+    assert callable(win.cmd_Tutorial)
 
     # Verify action in menu
-    actions = main_win.findChildren(QAction)
+    actions = win.findChildren(QAction)
     tutorial_actions = [
         a for a in actions if "Tutorial" in a.text() or "教程" in a.text()
     ]
@@ -36,6 +37,11 @@ def test_tutorial_action_in_help_menu(main_win):
 
     action = tutorial_actions[0]
     assert action.isEnabled()
+
+    action.trigger()
+    assert win._tutorial_engine is not None
+    assert win._tutorial_engine.is_running
+    win._tutorial_engine.stop()
 
 
 def test_execute_command_emits_command_executed(main_win, qtbot):

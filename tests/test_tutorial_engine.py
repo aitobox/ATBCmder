@@ -3,6 +3,7 @@ Unit tests for TutorialEngine state machine, target resolution, and overlay mana
 """
 
 from pathlib import Path
+from unittest.mock import patch
 from PySide6.QtCore import QPoint, QRect, QSize
 from PySide6.QtWidgets import QApplication, QMainWindow, QPushButton, QToolBar, QWidget
 import pytest
@@ -280,6 +281,11 @@ def test_tutorial_engine_target_resolution(qtbot):
     # Test unknown target -> None
     s_unk = TutorialStep("11", "c", "t", "d", "non_existent_target_xyz", "observe")
     assert engine.resolve_target_rect(s_unk) is None
+
+    # Test mapTo exception cleanly falls back to None (center-screen placement)
+    s_err = TutorialStep("12", "c", "t", "d", "left_panel", "observe")
+    with patch.object(win.left_panel, "mapTo", side_effect=RuntimeError("Coordinate mapping failed")):
+        assert engine.resolve_target_rect(s_err) is None
 
 
 def test_tutorial_engine_overlay_card_wiring(qtbot):

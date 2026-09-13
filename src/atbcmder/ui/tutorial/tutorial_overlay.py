@@ -52,6 +52,8 @@ class TutorialOverlay(QWidget):
         self._padding: int = 6
         self._corner_radius: float = 8.0
         self._reminder_active: bool = False
+        self._pressed_in_target: bool = False
+        self._pressed_target_widget: Optional[QWidget] = None
 
         # Floating callout card
         self.card = TutorialCard(self)
@@ -86,6 +88,8 @@ class TutorialOverlay(QWidget):
         self.target_rect = rect
         self.mode = mode
         self.placement = placement
+        self._pressed_in_target = False
+        self._pressed_target_widget = None
         self.reposition_card()
         self.update()
 
@@ -96,6 +100,8 @@ class TutorialOverlay(QWidget):
         self.target_rect = None
         self.mode = "observe"
         self.placement = "center"
+        self._pressed_in_target = False
+        self._pressed_target_widget = None
         self.reposition_card()
         self.update()
 
@@ -255,8 +261,19 @@ class TutorialOverlay(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
         try:
             pt_global = event.globalPosition().toPoint()
-            target = QApplication.widgetAt(pt_global)
+            target = None
+            if (
+                event.type() == QEvent.Type.MouseButtonRelease
+                and self._pressed_target_widget is not None
+            ):
+                target = self._pressed_target_widget
+
+            if target is None:
+                target = QApplication.widgetAt(pt_global)
+
             if target and target is not self and not self.isAncestorOf(target):
+                if event.type() == QEvent.Type.MouseButtonPress:
+                    self._pressed_target_widget = target
                 local_pt = target.mapFromGlobal(pt_global)
                 forwarded = QMouseEvent(
                     event.type(),
@@ -276,6 +293,8 @@ class TutorialOverlay(QWidget):
                     pt_in_parent = self.mapTo(parent, event.position().toPoint())
                     child = parent.childAt(pt_in_parent) or parent
                     if child and child is not self and not self.isAncestorOf(child):
+                        if event.type() == QEvent.Type.MouseButtonPress:
+                            self._pressed_target_widget = child
                         local_pt = child.mapFrom(parent, pt_in_parent)
                         forwarded = QMouseEvent(
                             event.type(),
@@ -290,6 +309,8 @@ class TutorialOverlay(QWidget):
                         )
                         QApplication.sendEvent(child, forwarded)
         finally:
+            if event.type() == QEvent.Type.MouseButtonRelease:
+                self._pressed_target_widget = None
             self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, False)
         event.accept()
 
@@ -297,7 +318,12 @@ class TutorialOverlay(QWidget):
         """Handle mouse press: forward if in target during interactive mode; absorb otherwise."""
         pos = event.position().toPoint()
         if self.mode == "interactive" and self._is_inside_target(pos):
+            self._pressed_in_target = True
             self._forward_mouse_event(event)
+            return
+
+        if self.card.geometry().contains(pos):
+            event.accept()
             return
 
         event.accept()
@@ -307,6 +333,11 @@ class TutorialOverlay(QWidget):
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
         """Handle mouse release: forward if in target during interactive mode; absorb otherwise."""
         pos = event.position().toPoint()
+        if self._pressed_in_target:
+            self._pressed_in_target = False
+            self._forward_mouse_event(event)
+            return
+
         if self.mode == "interactive" and self._is_inside_target(pos):
             self._forward_mouse_event(event)
             return
@@ -317,6 +348,10 @@ class TutorialOverlay(QWidget):
         pos = event.position().toPoint()
         if self.mode == "interactive" and self._is_inside_target(pos):
             self._forward_mouse_event(event)
+            return
+
+        if self.card.geometry().contains(pos):
+            event.accept()
             return
 
         event.accept()

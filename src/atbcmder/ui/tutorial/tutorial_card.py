@@ -50,6 +50,7 @@ class TutorialCard(QFrame):
         self._current_step: Optional[TutorialStep] = None
         self._unsubscribe_i18n: Optional[Callable[[], None]] = None
         self._updating_style: bool = False
+        self._theme_connected: bool = False
 
         self.setMinimumWidth(340)
         self.setMaximumWidth(460)
@@ -69,6 +70,7 @@ class TutorialCard(QFrame):
             from atbcmder.core.theme_manager import ThemeManager
 
             ThemeManager.instance().theme_changed.connect(self._apply_theme_style)
+            self._theme_connected = True
         except Exception:
             pass
 
@@ -456,4 +458,12 @@ class TutorialCard(QFrame):
         if self._unsubscribe_i18n:
             self._unsubscribe_i18n()
             self._unsubscribe_i18n = None
+        if self._theme_connected:
+            try:
+                from atbcmder.core.theme_manager import ThemeManager
+
+                ThemeManager.instance().theme_changed.disconnect(self._apply_theme_style)
+            except Exception:
+                pass
+            self._theme_connected = False
         super().closeEvent(event)

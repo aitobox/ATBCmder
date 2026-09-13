@@ -23,7 +23,7 @@ jobs:
   build-matrix:
     name: Build ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 90
+    timeout-minutes: 900
     strategy:
       fail-fast: false
       matrix:

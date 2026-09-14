@@ -368,9 +368,10 @@ def test_show_menu_toggles_the_complete_semantic_command_row(qtbot, tmp_path) ->
     assert window._cfg.save.call_count == 2
 
 
-def test_slash_shortcut_restores_hidden_semantic_command_row(qtbot, tmp_path) -> None:
+def test_slash_shortcut_restores_hidden_semantic_command_row(qtbot, tmp_path, monkeypatch) -> None:
     from atbcmder.ui.main_window import MainWindow
 
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "LICENSED")
     with patch("atbcmder.core.config.Config.get") as config_get:
         def value(*keys, default=None):
             if any("path" in k for k in keys):

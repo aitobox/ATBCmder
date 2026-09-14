@@ -139,24 +139,25 @@ def test_main_window_status_bar_and_badge_visibility(qapp, monkeypatch):
 
     monkeypatch.setenv("ATB_LICENSE_MOCK", "LICENSED")
     win = MainWindow()
-    assert not win.statusBar().isVisible()
+    assert win.statusBar().isHidden()
     assert win._license_badge.isHidden()
 
     win._update_license_badge(LicenseState.TRIAL_ACTIVE)
-    assert win.statusBar().isVisible()
+    assert not win.statusBar().isHidden()
     assert not win._license_badge.isHidden()
     assert "Trial:" in win._license_badge.text()
 
     win._update_license_badge(LicenseState.TRIAL_EXPIRED)
-    assert win.statusBar().isVisible()
+    assert not win.statusBar().isHidden()
     assert not win._license_badge.isHidden()
     assert "Trial Expired" in win._license_badge.text()
 
     win._update_license_badge(LicenseState.LICENSED)
-    assert not win.statusBar().isVisible()
+    assert win.statusBar().isHidden()
     assert win._license_badge.isHidden()
 
     win._update_license_badge(LicenseState.UNKNOWN)
-    assert not win.statusBar().isVisible()
+    assert win.statusBar().isHidden()
     assert win._license_badge.isHidden()
+
 

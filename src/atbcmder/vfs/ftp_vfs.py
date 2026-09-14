@@ -300,7 +300,12 @@ class FTPVFS(BaseNetworkVFS):
         return None
 
     @_handle_ftp_errors
-    def download(self, remote_path: str, local_path: str) -> bool:
+    def download(
+        self,
+        remote_path: str,
+        local_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
         if not self._ftp:
             return False
         encs = [self._encoding, "gbk", "utf-8", "gb18030", "latin-1"]
@@ -311,8 +316,17 @@ class FTPVFS(BaseNetworkVFS):
         for enc in enc_list:
             try:
                 self._set_encoding(enc)
+                transferred = 0
+
+                def _write_chunk(data: bytes) -> None:
+                    nonlocal transferred
+                    f.write(data)
+                    transferred += len(data)
+                    if progress_callback:
+                        progress_callback(transferred, -1)
+
                 with open(local_path, "wb") as f:
-                    self._ftp.retrbinary(f"RETR {remote_path}", f.write)
+                    self._ftp.retrbinary(f"RETR {remote_path}", _write_chunk)
                 return True
             except (ftplib.error_perm, UnicodeError) as exc:
                 last_exc = exc
@@ -328,19 +342,42 @@ class FTPVFS(BaseNetworkVFS):
         return False
 
     @_handle_ftp_errors
-    def upload(self, local_path: str, remote_path: str) -> bool:
+    def upload(
+        self,
+        local_path: str,
+        remote_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
         if not self._ftp:
             return False
         encs = [self._encoding, "gbk", "utf-8", "gb18030", "latin-1"]
         seen = set()
         enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
 
+        total_size = os.path.getsize(local_path) if os.path.exists(local_path) else -1
         last_exc: Exception | None = None
         for enc in enc_list:
             try:
                 self._set_encoding(enc)
+                transferred = 0
+
+                class _ProgressReader:
+                    def __init__(self, stream, total, cb):
+                        self._stream = stream
+                        self._total = total
+                        self._cb = cb
+                        self._cur = 0
+
+                    def read(self, blocksize=8192):
+                        chunk = self._stream.read(blocksize)
+                        if chunk and self._cb:
+                            self._cur += len(chunk)
+                            self._cb(self._cur, self._total)
+                        return chunk
+
                 with open(local_path, "rb") as f:
-                    self._ftp.storbinary(f"STOR {remote_path}", f)
+                    reader = _ProgressReader(f, total_size, progress_callback)
+                    self._ftp.storbinary(f"STOR {remote_path}", reader)
                 return True
             except (ftplib.error_perm, UnicodeError) as exc:
                 last_exc = exc
@@ -354,6 +391,7 @@ class FTPVFS(BaseNetworkVFS):
         if last_exc:
             self.last_error = str(last_exc)
         return False
+
 
     @_handle_ftp_errors
     def rmdir(self, path: str) -> bool:

@@ -187,3 +187,34 @@ def test_vfs_transfer_cancellation(tmp_path, mock_vfs_cache):
     # In this mock setup, the file actually gets written locally because our
     # mock download is synchronous and fully writes it before cancel takes effect,
     # but the worker finishes cleanly with a "Cancelled" status as expected.
+
+
+def test_network_transfer_invokes_progress_callback(tmp_path, mock_vfs_cache):
+    """Verify NetworkTransferWorker supplies a progress_callback to vfs.download and tracks bytes."""
+    dest_dir = str(tmp_path / "dest_progress")
+    os.makedirs(dest_dir, exist_ok=True)
+
+    captured_cb = []
+
+    def fake_download(remote_path, local_path, progress_callback=None):
+        if progress_callback:
+            captured_cb.append(progress_callback)
+            progress_callback(5, 9)
+            progress_callback(9, 9)
+        with open(local_path, "wb") as f:
+            f.write(b"123456789")
+        return True
+
+    mock_vfs_cache.download = MagicMock(side_effect=fake_download)
+
+    worker = NetworkTransferWorker(
+        sources=["vfs://mock://user@host/remote/file.txt"],
+        dest_dir=dest_dir,
+        move=False
+    )
+    worker.run()
+
+    assert len(captured_cb) == 1, "progress_callback was not passed to download"
+    assert worker._bytes_copied == 9
+    assert worker._files_copied == 1
+

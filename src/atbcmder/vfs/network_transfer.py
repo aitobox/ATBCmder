@@ -509,11 +509,23 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._errors.append(f"Failed to overwrite {dest}: {e}")
                     return
 
+            initial_bytes = self._bytes_copied
+
+            def _dl_cb(transferred: int, total: int) -> None:
+                if self._check_pause_and_cancel():
+                    return
+                self._bytes_copied = initial_bytes + transferred
+                self._emit_detailed_progress(src_path)
+
             self._emit_detailed_progress(src_path)
-            success = vfs.download(src_path, dest)
+            try:
+                success = vfs.download(src_path, dest, progress_callback=_dl_cb)
+            except TypeError:
+                success = vfs.download(src_path, dest)
             if success and not self._cancelled:
+
                 self._files_copied += 1
-                self._bytes_copied += max(0, stat_info.size)
+                self._bytes_copied = initial_bytes + max(0, stat_info.size)
                 self._emit_detailed_progress(src_path)
                 if is_move:
                     if not vfs.remove(src_path):
@@ -591,15 +603,30 @@ class NetworkTransferWorker(BaseTransferWorker):
                 else:
                     vfs.remove(dest_path)
 
-            self._emit_detailed_progress(src)
-            success = vfs.upload(src, dest_path)
-            if success and not self._cancelled:
-                self._files_copied += 1
-                try:
-                    self._bytes_copied += os.path.getsize(src)
-                except OSError:
-                    pass
+            initial_bytes = self._bytes_copied
+            src_size = 0
+            try:
+                src_size = os.path.getsize(src)
+            except OSError:
+                pass
+
+            def _ul_cb(transferred: int, total: int) -> None:
+                if self._check_pause_and_cancel():
+                    return
+                self._bytes_copied = initial_bytes + transferred
                 self._emit_detailed_progress(src)
+
+            self._emit_detailed_progress(src)
+            try:
+                success = vfs.upload(src, dest_path, progress_callback=_ul_cb)
+            except TypeError:
+                success = vfs.upload(src, dest_path)
+            if success and not self._cancelled:
+
+                self._files_copied += 1
+                self._bytes_copied = initial_bytes + src_size
+                self._emit_detailed_progress(src)
+
                 if is_move:
                     try:
                         os.unlink(src)
@@ -697,14 +724,39 @@ class NetworkTransferWorker(BaseTransferWorker):
             with tempfile.NamedTemporaryFile(delete=False, dir=tmp_dir) as tmp_file:
                 tmp_path = tmp_file.name
             
+            initial_bytes = self._bytes_copied
+            file_size = max(0, stat_info.size)
+
+            def _dl_cb(transferred: int, total: int) -> None:
+                if self._check_pause_and_cancel():
+                    return
+                self._bytes_copied = initial_bytes + (transferred // 2)
+                self._emit_detailed_progress(src_path)
+
+            def _ul_cb(transferred: int, total: int) -> None:
+                if self._check_pause_and_cancel():
+                    return
+                self._bytes_copied = initial_bytes + (file_size // 2) + (transferred // 2)
+                self._emit_detailed_progress(src_path)
+
             try:
-                if src_vfs.download(src_path, tmp_path):
+                try:
+                    dl_ok = src_vfs.download(src_path, tmp_path, progress_callback=_dl_cb)
+                except TypeError:
+                    dl_ok = src_vfs.download(src_path, tmp_path)
+
+                if dl_ok:
                     if self._check_pause_and_cancel():
                         return
-                    if dest_vfs.upload(tmp_path, dest_path):
+                    try:
+                        ul_ok = dest_vfs.upload(tmp_path, dest_path, progress_callback=_ul_cb)
+                    except TypeError:
+                        ul_ok = dest_vfs.upload(tmp_path, dest_path)
+
+                    if ul_ok:
                         if not self._cancelled:
                             self._files_copied += 1
-                            self._bytes_copied += max(0, stat_info.size)
+                            self._bytes_copied = initial_bytes + file_size
                             self._emit_detailed_progress(src_path)
                             if is_move:
                                 if not src_vfs.remove(src_path):
@@ -713,6 +765,8 @@ class NetworkTransferWorker(BaseTransferWorker):
                         self._errors.append(f"Failed to upload to destination: {dest_path}")
                 else:
                     self._errors.append(f"Failed to download from source: {src_path}")
+
+
             finally:
                 if os.path.exists(tmp_path):
                     try:

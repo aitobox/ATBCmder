@@ -201,20 +201,37 @@ class WebDAVVFS(BaseNetworkVFS):
         return self._dict_to_entry(path, info)
 
     @_handle_webdav_errors
-    def download(self, remote_path: str, local_path: str) -> bool:
+    def download(
+        self,
+        remote_path: str,
+        local_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
         if not self._client:
             return False
         target = self._normalize_target_path(remote_path)
         self._client.download_sync(target, local_path)
+        if progress_callback and os.path.exists(local_path):
+            size = os.path.getsize(local_path)
+            progress_callback(size, size)
         return True
 
     @_handle_webdav_errors
-    def upload(self, local_path: str, remote_path: str) -> bool:
+    def upload(
+        self,
+        local_path: str,
+        remote_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
         if not self._client:
             return False
         target = self._normalize_target_path(remote_path)
         self._client.upload_sync(target, local_path)
+        if progress_callback and os.path.exists(local_path):
+            size = os.path.getsize(local_path)
+            progress_callback(size, size)
         return True
+
 
     @_handle_webdav_errors
     def rmdir(self, path: str) -> bool:

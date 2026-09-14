@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 import urllib.parse
 import uuid
-from typing import Optional
+from typing import Optional, Callable
 
 logger = logging.getLogger(__name__)
 
@@ -241,21 +241,58 @@ class SambaMounter(BaseNetworkVFS):
         except OSError:
             return None
 
-    def download(self, remote_path: str, local_path: str) -> bool:
+    def download(
+        self,
+        remote_path: str,
+        local_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
         source_path = self._get_local_path(remote_path)
         try:
-            shutil.copy2(source_path, local_path)
+            if not progress_callback:
+                shutil.copy2(source_path, local_path)
+                return True
+            total = os.path.getsize(source_path) if os.path.exists(source_path) else -1
+            transferred = 0
+            with open(source_path, "rb") as fsrc, open(local_path, "wb") as fdst:
+                while True:
+                    buf = fsrc.read(64 * 1024)
+                    if not buf:
+                        break
+                    fdst.write(buf)
+                    transferred += len(buf)
+                    progress_callback(transferred, total)
+            shutil.copystat(source_path, local_path)
             return True
         except OSError:
             return False
 
-    def upload(self, local_path: str, remote_path: str) -> bool:
+    def upload(
+        self,
+        local_path: str,
+        remote_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
         dest_path = self._get_local_path(remote_path)
         try:
-            shutil.copy2(local_path, dest_path)
+            if not progress_callback:
+                shutil.copy2(local_path, dest_path)
+                return True
+            total = os.path.getsize(local_path) if os.path.exists(local_path) else -1
+            transferred = 0
+            with open(local_path, "rb") as fsrc, open(dest_path, "wb") as fdst:
+                while True:
+                    buf = fsrc.read(64 * 1024)
+                    if not buf:
+                        break
+                    fdst.write(buf)
+                    transferred += len(buf)
+                    progress_callback(transferred, total)
+            shutil.copystat(local_path, dest_path)
             return True
         except OSError:
             return False
+
 
     def rmdir(self, path: str) -> bool:
         local_path = self._get_local_path(path)

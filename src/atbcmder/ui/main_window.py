@@ -1798,11 +1798,11 @@ class MainWindow(QMainWindow):
         network_menu.addAction(act_manage_conn)
         add_act("cm_ManageConnections", act_manage_conn)
 
-        act_net_disconnect = QAction(tr("Network &Disconnect"), self)
-        act_net_disconnect.setEnabled(False)
-        act_net_disconnect.triggered.connect(self.cmd_NetworkDisconnect)
-        network_menu.addAction(act_net_disconnect)
-        add_act("cm_NetworkDisconnect", act_net_disconnect)
+        self.act_net_disconnect = QAction(tr("Network &Disconnect"), self)
+        self.act_net_disconnect.triggered.connect(self.cmd_NetworkDisconnect)
+        network_menu.addAction(self.act_net_disconnect)
+        add_act("cm_NetworkDisconnect", self.act_net_disconnect)
+        network_menu.aboutToShow.connect(self._update_network_menu_state)
         network_menu.addSeparator()
 
         # Saved Sessions submenu — rebuilt dynamically when opened
@@ -5481,9 +5481,60 @@ class MainWindow(QMainWindow):
         manage_act.triggered.connect(self.cmd_ManageConnections)
         menu.addAction(manage_act)
 
+    def _update_network_menu_state(self) -> None:
+        """Update network menu actions based on active path and active sessions."""
+        try:
+            from atbcmder.vfs.session_cache import VFSSessionCache
+            cur_panel = self.active_panel
+            cur_path = cur_panel.current_model().current_path if cur_panel and cur_panel.current_model() else ""
+            is_network = cur_path.startswith("vfs://") or "://" in cur_path
+            has_sessions = bool(list(VFSSessionCache.iter_session_items()))
+            if hasattr(self, "act_net_disconnect"):
+                self.act_net_disconnect.setEnabled(is_network or has_sessions)
+        except Exception:
+            pass
+
     def cmd_NetworkDisconnect(self) -> None:
         """Disconnect from a network resource."""
-        QMessageBox.information(self, tr("Network Disconnect"), tr("Network disconnect is not yet implemented."))
+        from atbcmder.vfs.session_cache import VFSSessionCache
+
+        cur_panel = self.active_panel
+        cur_path = cur_panel.current_model().current_path if cur_panel and cur_panel.current_model() else ""
+
+        if cur_path.startswith("vfs://") or "://" in cur_path:
+            VFSSessionCache.disconnect(cur_path)
+            home_dir = os.path.expanduser("~")
+            if cur_panel and cur_panel.current_model():
+                cur_panel.current_model().navigate_to(home_dir)
+            self.statusBar().showMessage(tr("Disconnected from %s") % cur_path, 4000)
+            return
+
+        active_sessions = list(VFSSessionCache.iter_session_items())
+        if not active_sessions:
+            QMessageBox.information(
+                self,
+                tr("Network Disconnect"),
+                tr("No active network connections found.")
+            )
+            return
+
+        from PySide6.QtWidgets import QInputDialog
+        items = [key for key, _ in active_sessions]
+        item, ok = QInputDialog.getItem(
+            self,
+            tr("Network Disconnect"),
+            tr("Select network connection to disconnect:"),
+            items,
+            0,
+            False,
+        )
+        if ok and item:
+            VFSSessionCache.disconnect(item)
+            for p in (self.left_panel, self.right_panel):
+                if p and p.current_model() and item in p.current_model().current_path:
+                    p.current_model().navigate_to(os.path.expanduser("~"))
+            self.statusBar().showMessage(tr("Disconnected from %s") % item, 4000)
+
 
     def cmd_AddPlugin(self) -> None:
         """Add a VFS plugin."""

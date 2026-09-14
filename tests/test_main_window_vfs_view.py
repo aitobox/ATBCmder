@@ -205,3 +205,53 @@ def test_show_viewer_with_deleted_cpp_object(qtbot):
     assert new_viewer in window._open_viewers
     assert mock_deleted_viewer not in window._open_viewers
 
+
+def test_update_network_menu_state(qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+
+    with patch("atbcmder.vfs.session_cache.VFSSessionCache.iter_session_items", return_value=[]):
+        # Local path, no sessions
+        window.active_panel.current_model()._path = "/tmp"
+        window._update_network_menu_state()
+        assert not window.act_net_disconnect.isEnabled()
+
+        # VFS path
+        window.active_panel.current_model()._path = "vfs://sftp://user@host/path"
+        window._update_network_menu_state()
+        assert window.act_net_disconnect.isEnabled()
+
+    with patch("atbcmder.vfs.session_cache.VFSSessionCache.iter_session_items", return_value=[("vfs://sftp://user@host/path", MagicMock())]):
+        # Local path, but has active sessions
+        window.active_panel.current_model()._path = "/tmp"
+        window._update_network_menu_state()
+        assert window.act_net_disconnect.isEnabled()
+
+
+def test_cmd_network_disconnect_on_vfs_path(qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+
+    vfs_path = "vfs://sftp://user@host/remote/path"
+    window.active_panel.current_model()._path = vfs_path
+
+    with patch("atbcmder.vfs.session_cache.VFSSessionCache.disconnect") as mock_disconnect:
+        with patch.object(window.active_panel.current_model(), "navigate_to") as mock_nav:
+            window.cmd_NetworkDisconnect()
+            mock_disconnect.assert_called_once_with(vfs_path)
+            mock_nav.assert_called_once()
+
+
+def test_cmd_network_disconnect_via_dialog_selection(qtbot):
+    window = MainWindow()
+    qtbot.addWidget(window)
+
+    window.active_panel.current_model()._path = "/tmp"
+    session_uri = "vfs://ftp://ftp.example.com/pub"
+
+    with patch("atbcmder.vfs.session_cache.VFSSessionCache.iter_session_items", return_value=[(session_uri, MagicMock())]):
+        with patch("PySide6.QtWidgets.QInputDialog.getItem", return_value=(session_uri, True)):
+            with patch("atbcmder.vfs.session_cache.VFSSessionCache.disconnect") as mock_disconnect:
+                window.cmd_NetworkDisconnect()
+                mock_disconnect.assert_called_once_with(session_uri)
+

@@ -50,10 +50,11 @@ class ConnectionTestWorker(QThread):
     # self._host_key_decision before setting self._host_key_event.
     _host_key_confirm = Signal(str, str, str)   # hostname, fingerprint, key_type
 
-    def __init__(self, uri: str, password: str, parent_widget=None):
+    def __init__(self, uri: str, password: str, private_key: str = "", parent_widget=None):
         super().__init__()
         self.uri = uri
         self.password = password
+        self.private_key = private_key
         self._parent_widget = parent_widget
         self._host_key_decision: bool = False
 
@@ -104,6 +105,8 @@ class ConnectionTestWorker(QThread):
         kwargs = {}
         if url_obj.scheme == "sftp":
             kwargs["host_key_callback"] = self._host_key_callback
+            if self.private_key:
+                kwargs["private_key"] = self.private_key
 
         driver = create_driver(url_obj, **kwargs)
         if not driver:
@@ -143,7 +146,8 @@ class NetworkConnectionDialog(QDialog):
         self.label_edit.setPlaceholderText(tr("My Server (optional)"))
 
         self.scheme_combo = QComboBox()
-        self.scheme_combo.addItems(["ftp", "ftps", "sftp", "smb", "webdav", "webdavs", "gdrive"])
+        self.scheme_combo.addItems(["ftp", "ftps", "sftp", "smb", "webdav", "webdavs"])
+        self.scheme_combo.currentTextChanged.connect(self._on_scheme_changed)
 
         self.host_edit = QLineEdit()
         self.port_edit = QLineEdit()
@@ -152,6 +156,15 @@ class NetworkConnectionDialog(QDialog):
         self.user_edit = QLineEdit()
         self.pass_edit = QLineEdit()
         self.pass_edit.setEchoMode(QLineEdit.EchoMode.Password)
+
+        key_box = QHBoxLayout()
+        self.key_edit = QLineEdit()
+        self.key_edit.setPlaceholderText(tr("Path to private key (~/.ssh/id_rsa, optional)"))
+        self.key_btn = QPushButton(tr("Browse..."))
+        self.key_btn.clicked.connect(self._browse_private_key)
+        key_box.addWidget(self.key_edit)
+        key_box.addWidget(self.key_btn)
+        self.key_row_label = QLabel(tr("Private Key:"))
         
         self.path_edit = QLineEdit()
         self.path_edit.setText("/")
@@ -164,10 +177,13 @@ class NetworkConnectionDialog(QDialog):
         form.addRow(tr("Port:"), self.port_edit)
         form.addRow(tr("Username:"), self.user_edit)
         form.addRow(tr("Password:"), self.pass_edit)
+        form.addRow(self.key_row_label, key_box)
         form.addRow(tr("Remote Path:"), self.path_edit)
         form.addRow("", self.remember_cb)
 
         layout.addLayout(form)
+        self._on_scheme_changed(self.scheme_combo.currentText())
+
 
         btn_layout = QHBoxLayout()
         self.test_btn = QPushButton(tr("Test Connection"))
@@ -194,6 +210,21 @@ class NetworkConnectionDialog(QDialog):
         if conn:
             self.load_conn(conn)
 
+    def _on_scheme_changed(self, scheme: str):
+        is_sftp = (scheme == "sftp")
+        self.key_edit.setEnabled(is_sftp)
+        self.key_btn.setEnabled(is_sftp)
+        self.key_row_label.setEnabled(is_sftp)
+
+    def _browse_private_key(self):
+        import os
+        from PySide6.QtWidgets import QFileDialog
+        ssh_dir = os.path.expanduser("~/.ssh")
+        start_dir = ssh_dir if os.path.exists(ssh_dir) else os.path.expanduser("~")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Select SSH Private Key"), start_dir)
+        if path:
+            self.key_edit.setText(path)
+
     def load_conn(self, conn: ConnectionConfig):
         self.label_edit.setText(conn.label)
         self.scheme_combo.setCurrentText(conn.scheme)
@@ -202,8 +233,10 @@ class NetworkConnectionDialog(QDialog):
             self.port_edit.setText(str(conn.port))
         self.user_edit.setText(conn.user)
         self.pass_edit.setText(conn.password)
+        self.key_edit.setText(getattr(conn, "private_key", "") or "")
         self.path_edit.setText(conn.remote_path)
         self.remember_cb.setChecked(conn.save_password)
+        self._on_scheme_changed(conn.scheme)
 
     def build_config(self) -> ConnectionConfig:
         port = 0
@@ -222,7 +255,8 @@ class NetworkConnectionDialog(QDialog):
             user=self.user_edit.text().strip(),
             password=self.pass_edit.text(),
             remote_path=self.path_edit.text().strip() or "/",
-            save_password=self.remember_cb.isChecked()
+            save_password=self.remember_cb.isChecked(),
+            private_key=self.key_edit.text().strip(),
         )
 
     def _validate_config(self, cfg: ConnectionConfig) -> bool:
@@ -248,7 +282,12 @@ class NetworkConnectionDialog(QDialog):
         self.test_btn.setEnabled(False)
         self.test_btn.setText(tr("Testing..."))
         
-        self.test_worker = ConnectionTestWorker(cfg.uri, cfg.password, parent_widget=self)
+        self.test_worker = ConnectionTestWorker(
+            cfg.uri,
+            cfg.password,
+            private_key=cfg.private_key,
+            parent_widget=self,
+        )
         self.test_worker.finished_test.connect(self._on_test_finished)
         self.test_worker.start()
 
@@ -278,8 +317,11 @@ class NetworkConnectionDialog(QDialog):
             return
             
         self.result_url = cfg.uri
+        from ..vfs.session_cache import VFSSessionCache
         if not cfg.save_password and cfg.password:
-            from ..vfs.session_cache import VFSSessionCache
             VFSSessionCache.register_temp_password(cfg.uri, cfg.password)
+        if cfg.private_key:
+            VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key)
             
         super().accept()
+

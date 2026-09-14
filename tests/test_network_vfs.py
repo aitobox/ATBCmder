@@ -243,3 +243,106 @@ class TestSessionCachePasswordResolution:
 
         # Should still have attempted connection (with empty password)
         assert connected_without_pw == [""]
+
+    def test_get_or_connect_reads_private_key_from_saved_connection(self):
+        """Saved connection's private_key should be injected into url_obj and passed to create_driver."""
+        from unittest.mock import MagicMock, patch
+        from atbcmder.vfs.session_cache import _VFSSessionCache
+
+        cache = _VFSSessionCache()
+        captured_kwargs = {}
+        captured_url_objs = []
+
+        def fake_create_driver(url_obj, **kwargs):
+            captured_url_objs.append(url_obj)
+            captured_kwargs.update(kwargs)
+            driver = MagicMock()
+            driver.is_connected = True
+            driver.connect.return_value = True
+            return driver
+
+        fake_conn = MagicMock()
+        fake_conn.scheme = "sftp"
+        fake_conn.host = "sftp.example.com"
+        fake_conn.user = "bob"
+        fake_conn.port = 22
+        fake_conn.private_key = "/Users/test/.ssh/id_ed25519"
+
+        fake_cm = MagicMock()
+        fake_cm.list_connections.return_value = [fake_conn]
+        fake_cm.get_password.return_value = ""
+
+        with patch("atbcmder.vfs.session_cache.create_driver", side_effect=fake_create_driver), \
+             patch("atbcmder.vfs.connection_manager.ConnectionManager", return_value=fake_cm):
+            cache.get_or_connect("vfs://sftp://bob@sftp.example.com:22/files")
+
+        assert captured_url_objs, "create_driver was not called"
+        assert captured_url_objs[0].private_key == "/Users/test/.ssh/id_ed25519"
+        assert captured_kwargs.get("private_key") == "/Users/test/.ssh/id_ed25519"
+
+    def test_temp_private_key_registration_and_retrieval(self):
+        """Temporary private key registered via register_temp_private_key should be used in get_or_connect."""
+        from unittest.mock import MagicMock, patch
+        from atbcmder.vfs.session_cache import _VFSSessionCache
+
+        cache = _VFSSessionCache()
+        captured_kwargs = {}
+
+        def fake_create_driver(url_obj, **kwargs):
+            captured_kwargs.update(kwargs)
+            driver = MagicMock()
+            driver.is_connected = True
+            driver.connect.return_value = True
+            return driver
+
+        cache.register_temp_private_key("vfs://sftp://tempuser@test.org:22/", "/tmp/temp_key")
+
+        with patch("atbcmder.vfs.session_cache.create_driver", side_effect=fake_create_driver):
+            cache.get_or_connect("vfs://sftp://tempuser@test.org:22/data")
+
+        assert captured_kwargs.get("private_key") == "/tmp/temp_key"
+
+
+class TestVFSCacheSync:
+    """Verify VFSSessionCache synchronizes eviction with VFSManager."""
+
+    def test_disconnect_evicts_from_vfs_manager(self):
+        from unittest.mock import MagicMock, patch
+        from atbcmder.vfs.session_cache import _VFSSessionCache
+
+        cache = _VFSSessionCache()
+        mock_driver = MagicMock()
+        mock_driver.is_connected = True
+        cache._sessions["sftp://alice@host.com:22"] = mock_driver
+
+        mock_vm = MagicMock()
+        with patch("atbcmder.vfs.vfs_manager.VFSManager.get_instance", return_value=mock_vm):
+            cache.disconnect("vfs://sftp://alice@host.com:22/home")
+
+        assert mock_driver.close.called
+        mock_vm.remove_from_cache.assert_called_once_with("vfs://sftp://alice@host.com:22/home")
+        mock_vm.close_archives_backed_by.assert_called_once_with("vfs://sftp://alice@host.com:22/home")
+
+    def test_close_all_clears_vfs_manager(self):
+        from unittest.mock import MagicMock, patch
+        from atbcmder.vfs.session_cache import _VFSSessionCache
+
+        cache = _VFSSessionCache()
+        mock_driver = MagicMock()
+        cache._sessions["ftp://test@host.com:21"] = mock_driver
+
+        mock_vm = MagicMock()
+        with patch("atbcmder.vfs.vfs_manager.VFSManager.get_instance", return_value=mock_vm):
+            cache.close_all()
+
+        assert mock_driver.close.called
+        mock_vm.clear_cache.assert_called_once()
+
+
+class TestDefaultPorts:
+    """Verify default network ports configuration."""
+
+    def test_webdav_default_port_is_80_and_webdavs_is_443(self):
+        from atbcmder.vfs.base_network import BaseNetworkVFS
+        assert BaseNetworkVFS.DEFAULT_PORTS["webdav"] == 80
+        assert BaseNetworkVFS.DEFAULT_PORTS["webdavs"] == 443

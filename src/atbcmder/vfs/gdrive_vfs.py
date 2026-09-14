@@ -37,11 +37,12 @@ class GDriveVFS(BaseNetworkVFS):
     def stat(self, path: str) -> Optional[RemoteEntry]:
         return None
 
-    def download(self, remote_path: str, local_path: str) -> bool:
+    def download(self, remote_path: str, local_path: str, progress_callback: Optional[Any] = None) -> bool:
         return False
 
-    def upload(self, local_path: str, remote_path: str) -> bool:
+    def upload(self, local_path: str, remote_path: str, progress_callback: Optional[Any] = None) -> bool:
         return False
+
 
     def rmdir(self, path: str) -> bool:
         return False

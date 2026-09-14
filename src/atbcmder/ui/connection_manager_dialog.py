@@ -31,11 +31,45 @@ from ..core.i18n import tr
 
 class _TestWorker(QThread):
     done = Signal(bool, str)
+    _host_key_confirm = Signal(str, str, str)  # hostname, fingerprint, key_type
 
-    def __init__(self, uri: str, password: str) -> None:
+    def __init__(self, uri: str, password: str, private_key: str = "", parent_widget=None) -> None:
         super().__init__()
         self._uri = uri
         self._password = password
+        self._private_key = private_key
+        self._parent_widget = parent_widget
+        self._host_key_decision: bool = False
+
+        import threading
+        self._host_key_event = threading.Event()
+        self._host_key_confirm.connect(self._on_host_key_confirm_main, Qt.ConnectionType.BlockingQueuedConnection)
+
+    def _on_host_key_confirm_main(self, hostname: str, fingerprint: str, key_type: str) -> None:
+        """Runs on main thread. Shows dialog, stores answer, signals worker."""
+        msg = tr(
+            "The authenticity of host '{host}' cannot be established.\n\n"
+            "Key type: {key_type}\n"
+            "Fingerprint: {fp}\n\n"
+            "Do you want to connect and trust this host?\n"
+            "The key will be saved to ~/.ssh/known_hosts."
+        ).format(host=hostname, key_type=key_type, fp=fingerprint)
+        ret = QMessageBox.question(
+            self._parent_widget,
+            tr("Unknown SSH Host Key"),
+            msg,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        self._host_key_decision = (ret == QMessageBox.StandardButton.Yes)
+        self._host_key_event.set()
+
+    def _host_key_callback(self, hostname: str, fingerprint: str, key_type: str) -> bool:
+        """Called from worker thread. Delegates decision to main thread via signal."""
+        self._host_key_event.clear()
+        self._host_key_confirm.emit(hostname, fingerprint, key_type)
+        self._host_key_event.wait(timeout=300)
+        return self._host_key_decision
 
     def run(self) -> None:
         url_obj = parse_vfs_url(self._uri)
@@ -44,7 +78,12 @@ class _TestWorker(QThread):
             return
         if self._password:
             url_obj.password = self._password
-        driver = create_driver(url_obj)
+        kwargs = {}
+        if url_obj.scheme == "sftp":
+            kwargs["host_key_callback"] = self._host_key_callback
+            if self._private_key:
+                kwargs["private_key"] = self._private_key
+        driver = create_driver(url_obj, **kwargs)
         if not driver:
             self.done.emit(False, f"No driver for scheme: {url_obj.scheme}")
             return
@@ -73,7 +112,6 @@ _SCHEME_DEFAULTS: dict[str, int] = {
     "smb":     445,
     "webdav":  80,
     "webdavs": 443,
-    "gdrive":  0,
 }
 
 _SCHEME_ICONS: dict[str, str] = {
@@ -83,8 +121,8 @@ _SCHEME_ICONS: dict[str, str] = {
     "smb":     "🖧",
     "webdav":  "🌐",
     "webdavs": "🔐",
-    "gdrive":  "☁️",
 }
+
 
 
 class _EditPanel(QWidget):
@@ -138,6 +176,16 @@ class _EditPanel(QWidget):
         self.pass_edit.setPlaceholderText(tr("password (not stored unless 'Remember' is checked)"))
         form.addRow(tr("Password:"), self.pass_edit)
 
+        key_box = QHBoxLayout()
+        self.key_edit = QLineEdit()
+        self.key_edit.setPlaceholderText(tr("Path to private key (~/.ssh/id_rsa, optional)"))
+        self.key_btn = QPushButton(tr("Browse..."))
+        self.key_btn.clicked.connect(self._browse_private_key)
+        key_box.addWidget(self.key_edit)
+        key_box.addWidget(self.key_btn)
+        self.key_row_label = QLabel(tr("Private Key:"))
+        form.addRow(self.key_row_label, key_box)
+
         self.path_edit = QLineEdit()
         self.path_edit.setText("/")
         form.addRow(tr("Remote Path:"), self.path_edit)
@@ -150,12 +198,21 @@ class _EditPanel(QWidget):
 
         # Connect signals for live URI preview
         for w in (self.label_edit, self.host_edit, self.port_edit,
-                  self.user_edit, self.path_edit):
+                  self.user_edit, self.pass_edit, self.key_edit, self.path_edit):
             w.textChanged.connect(lambda _: self.changed.emit())
         self.scheme_combo.currentIndexChanged.connect(lambda _: self.changed.emit())
         self.remember_cb.stateChanged.connect(lambda _: self.changed.emit())
 
         self.setEnabled(False)  # disabled until a connection is selected or "New" is clicked
+
+    def _browse_private_key(self) -> None:
+        import os
+        from PySide6.QtWidgets import QFileDialog
+        ssh_dir = os.path.expanduser("~/.ssh")
+        start_dir = ssh_dir if os.path.exists(ssh_dir) else os.path.expanduser("~")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Select SSH Private Key"), start_dir)
+        if path:
+            self.key_edit.setText(path)
 
     def _on_scheme_changed(self, scheme: str) -> None:
         default_port = _SCHEME_DEFAULTS.get(scheme, 0)
@@ -164,6 +221,10 @@ class _EditPanel(QWidget):
         known_defaults = {str(v) for v in _SCHEME_DEFAULTS.values() if v}
         if not current or current in known_defaults:
             self.port_edit.setText(str(default_port) if default_port else "")
+        is_sftp = (scheme == "sftp")
+        self.key_edit.setEnabled(is_sftp)
+        self.key_btn.setEnabled(is_sftp)
+        self.key_row_label.setEnabled(is_sftp)
         self.changed.emit()
 
     # --- public API ----------------------------------------------------------
@@ -179,8 +240,10 @@ class _EditPanel(QWidget):
         # Fetch password lazily from keyring (avoids prompt until actually edited/viewed)
         actual_password = getattr(self, "_cm").get_password(conn.label) if hasattr(self, "_cm") else conn.password
         self.pass_edit.setText(actual_password)
+        self.key_edit.setText(getattr(conn, "private_key", "") or "")
         self.path_edit.setText(conn.remote_path or "/")
         self.remember_cb.setChecked(conn.save_password)
+        self._on_scheme_changed(conn.scheme)
         self.setEnabled(True)
 
     def clear(self) -> None:
@@ -190,8 +253,10 @@ class _EditPanel(QWidget):
         self.port_edit.setText("22")
         self.user_edit.clear()
         self.pass_edit.clear()
+        self.key_edit.clear()
         self.path_edit.setText("/")
         self.remember_cb.setChecked(False)
+        self._on_scheme_changed(self.scheme_combo.currentText())
         self.setEnabled(True)
 
     def build(self) -> ConnectionConfig:
@@ -213,7 +278,9 @@ class _EditPanel(QWidget):
             password=self.pass_edit.text(),
             remote_path=self.path_edit.text().strip() or "/",
             save_password=self.remember_cb.isChecked(),
+            private_key=self.key_edit.text().strip(),
         )
+
 
 
 # ---------------------------------------------------------------------------
@@ -488,7 +555,12 @@ class ConnectionManagerDialog(QDialog):
             return
         self._btn_test.setEnabled(False)
         self._btn_test.setText(tr("Testing…"))
-        self._test_worker = _TestWorker(cfg.uri, cfg.password)
+        self._test_worker = _TestWorker(
+            cfg.uri,
+            cfg.password,
+            private_key=cfg.private_key,
+            parent_widget=self,
+        )
         self._test_worker.done.connect(self._on_test_done)
         self._test_worker.start()
 
@@ -505,9 +577,12 @@ class ConnectionManagerDialog(QDialog):
         if not cfg.host:
             QMessageBox.warning(self, tr("Validation"), tr("Host is required."))
             return
+        from ..vfs.session_cache import VFSSessionCache
         # Register temp password if not saving
         if not cfg.save_password and cfg.password:
-            from ..vfs.session_cache import VFSSessionCache
             VFSSessionCache.register_temp_password(cfg.uri, cfg.password)
+        if cfg.private_key:
+            VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key)
         self.connect_uri = cfg.uri
         self.accept()
+

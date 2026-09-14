@@ -189,3 +189,39 @@ def test_connect_failure_resets_connected_state(mock_client_class):
         "_connected must be False after a failed connect(); "
         "the _handle_webdav_errors decorator must call self.close()"
     )
+
+
+def test_webdav_default_port_uses_http_not_https(mock_client_class, mock_client):
+    """vfs://webdav://dav.example.com/ without port should default to port 80 and HTTP (not HTTPS)."""
+    url = VFSURL(
+        scheme="webdav",
+        user="testuser",
+        password="testpassword",
+        host="dav.example.com",
+        port=0,
+        path="/"
+    )
+    vfs = WebDAVVFS(url)
+    assert vfs._port == 80
+    assert vfs.connect() is True
+    options = mock_client_class.call_args[0][0]
+    assert options['webdav_hostname'].startswith("http://")
+    assert "https://" not in options['webdav_hostname']
+
+
+def test_webdavs_default_port_uses_https(mock_client_class, mock_client):
+    """vfs://webdavs://dav.example.com/ without port should default to port 443 and HTTPS."""
+    url = VFSURL(
+        scheme="webdavs",
+        user="testuser",
+        password="testpassword",
+        host="dav.example.com",
+        port=0,
+        path="/"
+    )
+    vfs = WebDAVVFS(url)
+    assert vfs._port == 443
+    assert vfs.connect() is True
+    options = mock_client_class.call_args[0][0]
+    assert options['webdav_hostname'].startswith("https://")
+

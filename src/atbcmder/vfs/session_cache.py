@@ -10,6 +10,7 @@ class _VFSSessionCache:
     def __init__(self):
         self._sessions: dict[str, BaseNetworkVFS] = {}
         self._temp_passwords: dict[str, str] = {}
+        self._temp_private_keys: dict[str, str] = {}
         self._lock = threading.Lock()
 
     def _get_key(self, url_obj) -> str:
@@ -26,6 +27,14 @@ class _VFSSessionCache:
             key = self._get_key(url_obj)
             with self._lock:
                 self._temp_passwords[key] = password
+
+    def register_temp_private_key(self, uri: str, private_key: str) -> None:
+        url_obj = parse_vfs_url(uri)
+        if url_obj:
+            key = self._get_key(url_obj)
+            with self._lock:
+                self._temp_private_keys[key] = private_key
+
 
     # --- Issue 6: public accessor methods (avoids callers touching private attrs) ---
 
@@ -63,23 +72,31 @@ class _VFSSessionCache:
                 if key in self._temp_passwords:
                     url_obj.password = self._temp_passwords[key]
 
-        # Issue 1 fix: look up password from ConnectionManager via get_password(label)
-        # which reads from keyring — conn.password is intentionally never loaded from XML.
-        if not url_obj.password:
-            try:
-                from atbcmder.vfs.connection_manager import ConnectionManager
-                cm = ConnectionManager()
-                for conn in cm.list_connections():
-                    if (conn.scheme == url_obj.scheme and
-                            conn.host == url_obj.host and
-                            (conn.user == url_obj.user or (not conn.user and not url_obj.user)) and
-                            conn.port == url_obj.port):
+        if not url_obj.private_key:
+            with self._lock:
+                if key in self._temp_private_keys:
+                    url_obj.private_key = self._temp_private_keys[key]
+
+
+        # Look up password and private_key from ConnectionManager
+        # password is read via get_password(label) from keyring
+        try:
+            from atbcmder.vfs.connection_manager import ConnectionManager
+            cm = ConnectionManager()
+            for conn in cm.list_connections():
+                if (conn.scheme == url_obj.scheme and
+                        conn.host == url_obj.host and
+                        (conn.user == url_obj.user or (not conn.user and not url_obj.user)) and
+                        conn.port == url_obj.port):
+                    if not url_obj.password:
                         pwd = cm.get_password(conn.label)  # reads from keyring
                         if pwd:
                             url_obj.password = pwd
-                            break
-            except Exception:
-                pass
+                    if not url_obj.private_key and getattr(conn, "private_key", ""):
+                        url_obj.private_key = conn.private_key
+                    break
+        except Exception:
+            pass
 
         with self._lock:
             if key in self._sessions:
@@ -90,7 +107,11 @@ class _VFSSessionCache:
                     del self._sessions[key]
 
         # Connect outside the lock to avoid blocking other threads
-        driver = create_driver(url_obj)
+        kwargs = {}
+        if url_obj.scheme == "sftp" and url_obj.private_key:
+            kwargs["private_key"] = url_obj.private_key
+
+        driver = create_driver(url_obj, **kwargs)
         if driver and driver.connect():
             driver_to_close = None
             active_driver = driver
@@ -127,6 +148,15 @@ class _VFSSessionCache:
         if driver:
             driver.close()
 
+        # Step 2: Also evict and release fsspec handles in VFSManager to keep caches in sync
+        try:
+            from atbcmder.vfs.vfs_manager import VFSManager
+            vm = VFSManager.get_instance()
+            vm.remove_from_cache(uri)
+            vm.close_archives_backed_by(uri)
+        except Exception:
+            pass
+
     def close_all(self) -> None:
         with self._lock:
             drivers_to_close = list(self._sessions.values())
@@ -134,6 +164,13 @@ class _VFSSessionCache:
 
         for driver in drivers_to_close:
             driver.close()
+
+        # Step 2: Also clear all fsspec handles in VFSManager
+        try:
+            from atbcmder.vfs.vfs_manager import VFSManager
+            VFSManager.get_instance().clear_cache()
+        except Exception:
+            pass
 
 
 VFSSessionCache = _VFSSessionCache()

@@ -21,7 +21,7 @@ import stat
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any, Generator, Optional
+from typing import Any, Callable, Generator, Optional
 from urllib.parse import urlparse, parse_qs, unquote
 
 
@@ -40,6 +40,7 @@ class VFSURL:
     port: int            # port (0 = protocol default)
     path: str            # remote path (always starts with /)
     label: str = ""      # optional display label
+    private_key: str = ""  # SSH private key path (SFTP)
 
     @property
     def uri(self) -> str:
@@ -127,7 +128,8 @@ class BaseNetworkVFS(ABC):
         "ftp": 21,
         "ftps": 990,
         "smb": 445,
-        "webdav": 443,
+        "webdav": 80,
+        "webdavs": 443,
         "gdrive": 443,
     }
 
@@ -169,12 +171,22 @@ class BaseNetworkVFS(ABC):
     # --- file transfer --------------------------------------------------------
 
     @abstractmethod
-    def download(self, remote_path: str, local_path: str) -> bool:
+    def download(
+        self,
+        remote_path: str,
+        local_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
         """Download a remote file to a local path."""
         ...
 
     @abstractmethod
-    def upload(self, local_path: str, remote_path: str) -> bool:
+    def upload(
+        self,
+        local_path: str,
+        remote_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
         """Upload a local file to a remote path."""
         ...
 

@@ -30,9 +30,8 @@ class LicenseState(IntEnum):
 
 
 # C callback types
-# Note: ctypes.c_char_p receives scoped C strings from the Swift bridge and
-# copies them to Python bytes automatically during the call.
-C_RESULT_CALLBACK = ctypes.CFUNCTYPE(None, ctypes.c_int32, ctypes.c_char_p)
+# Note: Swift bridge passes error codes (Int32) instead of error strings.
+C_RESULT_CALLBACK = ctypes.CFUNCTYPE(None, ctypes.c_int32, ctypes.c_int32)
 C_REFRESH_CALLBACK = ctypes.CFUNCTYPE(None, ctypes.c_int32)
 
 
@@ -46,7 +45,7 @@ class LicenseService(QObject):
         self._current_state = LicenseState.UNKNOWN
         self._days_remaining = 90
         self._lib: ctypes.CDLL | None = None
-        self._c_callbacks: list[object] = []  # Keep references to prevent GC
+        self._c_callbacks: list = []  # Keep references to prevent GC
 
         self._init_dylib(dylib_path)
 
@@ -123,6 +122,17 @@ class LicenseService(QObject):
     def days_remaining(self) -> int:
         return self._days_remaining
 
+    def _translate_error_code(self, code: int) -> str:
+        """Translate Swift error code to localized string."""
+        error_map = {
+            0: "",  # No error
+            1: tr("Purchase cancelled by user"),
+            2: tr("Product not found"),
+            3: tr("Purchase failed. Please check your network connection."),
+            4: tr("An unknown error occurred"),
+        }
+        return error_map.get(code, tr("An unknown error occurred"))
+
     def check(self) -> LicenseState:
         """Evaluate and return current licensing state."""
         # 1. Check environment variable mock (for testing/CI)
@@ -174,19 +184,20 @@ class LicenseService(QObject):
                 )
             return
 
-        def py_callback(success: int, error_ptr: bytes | None) -> None:
+        def py_callback(success: int, error_code: int) -> None:
             is_ok = bool(success)
             err_msg: str | None = None
-            if error_ptr:
-                if isinstance(error_ptr, bytes):
-                    err_msg = error_ptr.decode("utf-8", errors="replace")
-                else:
-                    err_msg = str(error_ptr)
+            if not is_ok and error_code:
+                err_msg = self._translate_error_code(error_code)
             if is_ok:
                 self._current_state = LicenseState.LICENSED
                 self.state_changed.emit(self._current_state)
             if on_complete:
                 on_complete(is_ok, err_msg)
+            try:
+                self._c_callbacks.remove(c_cb)
+            except ValueError:
+                pass
 
         c_cb = C_RESULT_CALLBACK(py_callback)
         self._c_callbacks.append(c_cb)
@@ -204,19 +215,20 @@ class LicenseService(QObject):
                 )
             return
 
-        def py_callback(success: int, error_ptr: bytes | None) -> None:
+        def py_callback(success: int, error_code: int) -> None:
             is_ok = bool(success)
             err_msg: str | None = None
-            if error_ptr:
-                if isinstance(error_ptr, bytes):
-                    err_msg = error_ptr.decode("utf-8", errors="replace")
-                else:
-                    err_msg = str(error_ptr)
+            if not is_ok and error_code:
+                err_msg = self._translate_error_code(error_code)
             if is_ok:
                 self._current_state = LicenseState.LICENSED
                 self.state_changed.emit(self._current_state)
             if on_complete:
                 on_complete(is_ok, err_msg)
+            try:
+                self._c_callbacks.remove(c_cb)
+            except ValueError:
+                pass
 
         c_cb = C_RESULT_CALLBACK(py_callback)
         self._c_callbacks.append(c_cb)
@@ -227,8 +239,9 @@ class LicenseService(QObject):
         mock_env = os.environ.get("ATB_LICENSE_MOCK")
         if mock_env:
             old_state = self._current_state
+            old_days = self._days_remaining
             new_state = self.check()
-            if new_state != old_state:
+            if new_state != old_state or self._days_remaining != old_days:
                 self.state_changed.emit(self._current_state)
             return
 
@@ -237,14 +250,20 @@ class LicenseService(QObject):
 
         def py_refresh(raw_state: int) -> None:
             new_state = LicenseState(raw_state)
-            if new_state != self._current_state:
+            new_days = (
+                self._lib.atb_get_trial_days_remaining()
+                if self._lib
+                else 0
+            )
+            old_days = self._days_remaining
+            self._days_remaining = new_days
+            if new_state != self._current_state or new_days != old_days:
                 self._current_state = new_state
-                self._days_remaining = (
-                    self._lib.atb_get_trial_days_remaining()
-                    if self._lib
-                    else 0
-                )
                 self.state_changed.emit(self._current_state)
+            try:
+                self._c_callbacks.remove(c_cb)
+            except ValueError:
+                pass
 
         c_cb = C_REFRESH_CALLBACK(py_refresh)
         self._c_callbacks.append(c_cb)

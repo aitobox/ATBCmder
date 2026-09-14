@@ -1,6 +1,8 @@
 """Tests for PaywallDialog UI component."""
 from __future__ import annotations
 
+import os
+
 import pytest
 from PySide6.QtWidgets import QApplication
 
@@ -26,6 +28,8 @@ def _reset_license_singleton():
     reset_license_service()
     yield
     reset_license_service()
+    os.environ.pop('ATB_LICENSE_MOCK', None)
+    os.environ.pop('ATB_TRIAL_DAYS_MOCK', None)
 
 
 def test_paywall_dialog_creation(qapp, monkeypatch):

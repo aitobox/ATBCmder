@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -12,6 +13,15 @@ from atbcmder.core.license_service import (
     get_license_service,
     reset_license_service,
 )
+
+
+@pytest.fixture(autouse=True)
+def _reset_license_singleton():
+    """Ensure each test gets a fresh LicenseService singleton."""
+    yield
+    reset_license_service()
+    os.environ.pop('ATB_LICENSE_MOCK', None)
+    os.environ.pop('ATB_TRIAL_DAYS_MOCK', None)
 
 
 def test_license_state_enum():
@@ -189,8 +199,8 @@ def test_mock_cdll_purchase_success():
     service.purchase(on_complete)
     assert captured_cb is not None
 
-    # Simulate C callback invocation: success=1, error=None
-    captured_cb(1, None)
+    # Simulate C callback invocation: success=1, error_code=0 (no error)
+    captured_cb(1, 0)
 
     assert cb_result["success"] is True
     assert cb_result["error"] is None
@@ -224,11 +234,11 @@ def test_mock_cdll_purchase_failure():
     service.purchase(on_complete)
     assert captured_cb is not None
 
-    # Simulate C callback invocation: success=0, error=b"Payment failed"
-    captured_cb(0, b"Payment failed")
+    # Simulate C callback invocation: success=0, error_code=1 (cancelled)
+    captured_cb(0, 1)
 
     assert cb_result["success"] is False
-    assert cb_result["error"] == "Payment failed"
+    assert cb_result["error"] == "Purchase cancelled by user"
     assert service.current_state != LicenseState.LICENSED
     assert len(events) == 0
 
@@ -258,7 +268,7 @@ def test_mock_cdll_restore_success():
     service.restore(on_complete)
     assert captured_cb is not None
 
-    captured_cb(1, None)
+    captured_cb(1, 0)
 
     assert cb_result["success"] is True
     assert cb_result["error"] is None

@@ -1,0 +1,43 @@
+{
+  "identifier" : "E2B7A092",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "19.99",
+      "familyShareable" : false,
+      "internalID" : "6478901234",
+      "localizations" : [
+        {
+          "description" : "Lifetime license for ATBCmder Pro",
+          "displayName" : "ATBCmder Pro Lifetime",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "ATBCmder Pro 终身授权",
+          "displayName" : "ATBCmder Pro 终身版",
+          "locale" : "zh_CN"
+        }
+      ],
+      "productID" : "com.aitobox.atbcmder.lifetime",
+      "referenceName" : "ATBCmder Pro Lifetime License",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

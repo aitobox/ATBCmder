@@ -186,3 +186,52 @@ python scripts/ci/generate_release_workflow.py --arch both --package-type both -
   2. 在左侧列表中点击 **"Release Multi-Architecture Build (Enterprise Cloud macos-13)"**。
   3. 点击右侧 **"Run workflow"** 下拉按钮。
   4. 可选填写版本 Tag（如 `v1.8.0-enterprise`；若留空则只编译并生成 Artifacts 供下载验证，不向 Releases 发布），然后点击绿色的 **"Run workflow"** 即可开始纯云端构建！
+
+---
+
+## 原生授权模块编译与打包 (Swift ATBLicenseKit)
+
+ATBCmder 使用原生 Swift 模块（`swift/ATBLicenseKit`）结合 Apple **StoreKit 2** 与 **Keychain Services** 实现应用内购买 (IAP) 终身授权验证与防篡改 90 天试用期管理。
+
+### 1. 本地编译与单元测试
+
+确保系统安装了 Xcode 15+ 或 Command Line Tools（包含 Swift 5.9+）：
+
+```bash
+# 1. 编译 Release 动态链接库 (libATBLicenseKit.dylib)
+./swift/build.sh
+```
+
+该脚本会进入 `swift/ATBLicenseKit` 目录执行 `swift build -c release`，并将生成的动态库输出至 `swift/build/libATBLicenseKit.dylib`。
+
+运行 Swift 原生单元测试：
+```bash
+cd swift/ATBLicenseKit
+swift test
+```
+
+### 2. 本地沙盒测试配置 (StoreKit Configuration)
+
+本地开发和调试 StoreKit 2 购买流程时，无需连接真实 App Store：
+- 配置文件位于 `swift/ATBLicenseKit/ATBLicenseKit.storekit`
+- 配置了非消耗型（Non-Consumable）终身买断商品：`com.aitobox.atbcmder.lifetime`
+- 在 Xcode 中打开该文件可自由模拟购买成功、购买失败、恢复购买等各种沙盒交易场景。
+
+### 3. Python 层动态库查找机制
+
+Python 层的 `LicenseService`（`src/atbcmder/core/license_service.py`）通过 `ctypes` 桥接，按以下优先级自动加载动态库：
+1. **打包后 App Bundle**：`{app_bundle}/Contents/Frameworks/libATBLicenseKit.dylib`
+2. **本地开发仓库**：`{project_root}/swift/build/libATBLicenseKit.dylib`
+3. **降级策略**：若两者均不存在（例如在未编译原生库的开发环境或非 macOS 平台），安全降级为激活试用状态，保证应用完全可用且不阻断任何基础功能。
+
+### 4. 打包与签名集成
+
+在应用打包流程中：
+1. 先调用 `./swift/build.sh` 编译生成目标架构的 `libATBLicenseKit.dylib`。
+2. 将动态库拷贝到应用包体中：
+   ```bash
+   mkdir -p "$APP_BUNDLE/Contents/Frameworks"
+   cp swift/build/libATBLicenseKit.dylib "$APP_BUNDLE/Contents/Frameworks/"
+   ```
+3. 在代码签名脚本（`package_store_pkg.sh` / `build_target.sh`）中，对 `Contents/Frameworks/` 下的动态库进行代码签名，随后完成外层 App 沙盒签名与 PKG 封装。
+

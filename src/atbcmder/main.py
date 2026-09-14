@@ -314,6 +314,21 @@ def main() -> None:
     else:
         window.show()
 
+    # Check license state and trigger launch reminder if expired
+    from .core.license_service import get_license_service, LicenseState
+    lic_svc = get_license_service()
+    current_state = lic_svc.check()
+
+    if current_state == LicenseState.TRIAL_EXPIRED:
+        def _show_paywall() -> None:
+            from .ui.paywall_dialog import PaywallDialog
+            dlg = PaywallDialog(window)
+            dlg.show()
+
+        QTimer.singleShot(600, _show_paywall)
+    elif current_state == LicenseState.UNKNOWN:
+        lic_svc.refresh()
+
     if show_sandbox_onboarding:
         from .ui.permission_onboarding import PermissionOnboardingDialog
 

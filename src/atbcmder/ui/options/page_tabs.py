@@ -66,16 +66,13 @@ class TabsPage(BaseOptionsPage):
         self._limit_label = QLabel()
         appear_form.addRow(self._limit_label, self._limit_spin)
 
-        # Combobox items are config keys — left unwrapped.
         self._position_combo = QComboBox()
-        for k in ["top", "bottom"]: self._position_combo.addItem("", k)
-        self._position_combo.currentTextChanged.connect(self.mark_dirty)
+        self._position_combo.currentIndexChanged.connect(self.mark_dirty)
         self._position_label = QLabel()
         appear_form.addRow(self._position_label, self._position_combo)
 
         self._dblclick_combo = QComboBox()
-        for k in ["favorite_tabs", "close_tab", "do_nothing"]: self._dblclick_combo.addItem("", k)
-        self._dblclick_combo.currentTextChanged.connect(self.mark_dirty)
+        self._dblclick_combo.currentIndexChanged.connect(self.mark_dirty)
         self._dblclick_label = QLabel()
         appear_form.addRow(self._dblclick_label, self._dblclick_combo)
 
@@ -99,6 +96,33 @@ class TabsPage(BaseOptionsPage):
         self._position_label.setText(tr("Tab position:"))
         self._dblclick_label.setText(tr("Double-click action:"))
 
+        # Repopulate position combo with translated labels, preserving current selection
+        _pos_current = self._position_combo.currentData()
+        self._position_combo.blockSignals(True)
+        self._position_combo.clear()
+        for label, key in [
+            (tr("Top"), "top"),
+            (tr("Bottom"), "bottom"),
+        ]:
+            self._position_combo.addItem(label, key)
+        _pos_idx = self._position_combo.findData(_pos_current)
+        self._position_combo.setCurrentIndex(_pos_idx if _pos_idx >= 0 else 0)
+        self._position_combo.blockSignals(False)
+
+        # Repopulate double-click combo with translated labels, preserving current selection
+        _dc_current = self._dblclick_combo.currentData()
+        self._dblclick_combo.blockSignals(True)
+        self._dblclick_combo.clear()
+        for label, key in [
+            (tr("Open favorite tabs"), "favorite_tabs"),
+            (tr("Close tab"), "close_tab"),
+            (tr("Do nothing"), "do_nothing"),
+        ]:
+            self._dblclick_combo.addItem(label, key)
+        _dc_idx = self._dblclick_combo.findData(_dc_current)
+        self._dblclick_combo.setCurrentIndex(_dc_idx if _dc_idx >= 0 else 0)
+        self._dblclick_combo.blockSignals(False)
+
     def load_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
@@ -110,9 +134,17 @@ class TabsPage(BaseOptionsPage):
         self._reuse_check.setChecked(cfg.get("tabs", "reuse_tab_when_possible", default=True))
         self._asterisk_check.setChecked(cfg.get("tabs", "show_asterisk_for_locked", default=True))
         self._limit_spin.setValue(cfg.get("tabs", "limit", default=32))
-        self._position_combo.setCurrentText(cfg.get("tabs", "position", default="top"))
-        self._dblclick_combo.setCurrentText(cfg.get("tabs", "action_on_double_click", default="favorite_tabs"))
+
+        pos_key = cfg.get("tabs", "position", default="top")
+        pos_idx = self._position_combo.findData(pos_key)
+        self._position_combo.setCurrentIndex(pos_idx if pos_idx >= 0 else 0)
+
+        dc_key = cfg.get("tabs", "action_on_double_click", default="favorite_tabs")
+        dc_idx = self._dblclick_combo.findData(dc_key)
+        self._dblclick_combo.setCurrentIndex(dc_idx if dc_idx >= 0 else 0)
+
         self.mark_clean()
+
 
     def save_settings(self) -> None:
         from atbcmder.core.config import Config

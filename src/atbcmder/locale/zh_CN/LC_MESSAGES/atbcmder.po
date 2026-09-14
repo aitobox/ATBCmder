@@ -1,5 +1,5 @@
 msgid ""
-msgstr ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -9862,9 +9862,6 @@ msgid ""
 "opposite panel (or File → Rename / Shift+F6 to rename in-place)."
 msgstr "通过菜单栏“文件 → 移动”，或按 %s 将选中的项目移动到另一侧面板（亦可通过菜单“文件 → 重命名”或按 Shift+F6 原地重命名）。"
 
-msgid "Delete Files"
-msgstr "删除文件"
-
 msgid ""
 "Select File → Delete from the menu bar, or press %s to move selected files to the "
 "Trash (or Shift+F8 to permanently delete)."
@@ -9901,9 +9898,6 @@ msgid ""
 "Select Commands → Directory Hotlist from the menu bar, click the star icon above the panel, "
 "or press %s to quickly bookmark and jump to frequently used directories."
 msgstr "通过菜单栏“命令 → 常用文件夹列表”，点击面板上方的星标按钮，或按快捷键 %s 快速添加书签并跳转到常用目录。"
-
-msgid "Favorite Tabs"
-msgstr "常用标签组"
 
 msgid ""
 "Select Favorites → Save current tabs to a New Favorite Tabs from the menu bar, "
@@ -10221,3 +10215,12 @@ msgstr "点击升级或管理 ATBCmder Pro 授权"
 msgid "Current license status"
 msgstr "当前授权状态"
 
+
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open favorite tabs"
+msgstr "打开收藏标签页"
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Do nothing"
+msgstr "无操作"

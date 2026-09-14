@@ -326,6 +326,41 @@ class TestTabsPage:
         assert Config().get("tabs", "limit") == 10
         Config().set("tabs", "limit", 32)
 
+    def test_combos(self, qtbot):
+        from atbcmder.ui.options.page_tabs import TabsPage
+        from atbcmder.core.config import Config
+        page = TabsPage()
+        qtbot.addWidget(page)
+
+        # Verify items are populated with non-empty text and correct data
+        assert page._position_combo.count() == 2
+        assert page._position_combo.itemText(0) != ""
+        assert page._position_combo.itemData(0) == "top"
+        assert page._position_combo.itemData(1) == "bottom"
+
+        assert page._dblclick_combo.count() == 3
+        assert page._dblclick_combo.itemText(0) != ""
+        assert page._dblclick_combo.itemData(0) == "favorite_tabs"
+        assert page._dblclick_combo.itemData(1) == "close_tab"
+        assert page._dblclick_combo.itemData(2) == "do_nothing"
+
+        # Test changing and saving
+        page._position_combo.setCurrentIndex(1)  # bottom
+        page._dblclick_combo.setCurrentIndex(1)  # close_tab
+        page.save_settings()
+
+        assert Config().get("tabs", "position") == "bottom"
+        assert Config().get("tabs", "action_on_double_click") == "close_tab"
+
+        # Test reload restores correctly
+        page.load_settings()
+        assert page._position_combo.currentData() == "bottom"
+        assert page._dblclick_combo.currentData() == "close_tab"
+
+        # Restore default
+        Config().set("tabs", "position", "top")
+        Config().set("tabs", "action_on_double_click", "favorite_tabs")
+
 
 class TestFileViewPage:
     def test_creation(self, qtbot):

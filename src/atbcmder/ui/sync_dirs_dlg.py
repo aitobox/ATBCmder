@@ -4,402 +4,1100 @@ Compares left and right paths, highlights differences, and synchronizes them.
 """
 from __future__ import annotations
 
+import datetime
+import fnmatch
 import os
 import shutil
 import filecmp
+import stat
+from typing import NamedTuple
 
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QLineEdit,
     QCheckBox, QTableWidget, QTableWidgetItem, QProgressBar, QGroupBox,
-    QMessageBox, QHeaderView, QDialogButtonBox
+    QMessageBox, QHeaderView, QDialogButtonBox, QFileDialog, QMenu
 )
+from PySide6.QtGui import QAction, QColor, QFont, QKeySequence
 
 from ..core.i18n import ntr, tr
 from ..core.operation_log import LogCategory, LogStatus, log_operation
+from .diff_viewer import DiffViewerDialog
+from .universal_viewer import UniversalViewerDialog
+
+# Time tolerance for file modification time comparison (seconds).
+# Accounts for FAT/NTFS timestamp rounding differences.
+_MTIME_TOLERANCE_SECS = 2.0
+
+# Operation direction constants
+OP_EQUAL = "="           # Files are identical
+OP_COPY_RIGHT = "->"     # Copy left to right
+OP_COPY_LEFT = "<-"      # Copy right to left
+OP_DELETE_RIGHT = "X-"   # Delete on right (asymmetric mirror mode)
+OP_DELETE_LEFT = "-X"    # Delete on left
+OP_CONFLICT = "!="       # Dir/file conflict or differing with date ignored
+OP_DO_NOTHING = "--"     # Skip / user chose to do nothing
+
+
+class SyncDiffItem(NamedTuple):
+    """One comparison result row representing differences between left and right."""
+    rel_path: str
+    operation: str           # One of OP_* constants
+    description: str
+    left_path: str           # Always absolute path under left directory
+    right_path: str          # Always absolute path under right directory
+    left_size: int = -1      # -1 if file does not exist on left
+    left_mtime: float = 0.0
+    right_size: int = -1     # -1 if file does not exist on right
+    right_mtime: float = 0.0
+    is_directory: bool = False
+
+
+def _format_file_size(size: int) -> str:
+    """Format file size in human-readable bytes/KB/MB/GB."""
+    if size < 0:
+        return ""
+    if size < 1024:
+        return f"{size} B"
+    elif size < 1024 * 1024:
+        return f"{size / 1024:.1f} KB"
+    elif size < 1024 * 1024 * 1024:
+        return f"{size / (1024 * 1024):.1f} MB"
+    else:
+        return f"{size / (1024 * 1024 * 1024):.2f} GB"
+
+
+def _format_mtime(mtime: float) -> str:
+    """Format Unix timestamp as YYYY-MM-DD HH:MM:SS."""
+    if mtime <= 0:
+        return ""
+    dt = datetime.datetime.fromtimestamp(mtime)
+    return dt.strftime("%Y-%m-%d %H:%M:%S")
 
 
 class SyncCompareWorker(QThread):
-    """Background worker that compares two directories."""
+    """Background worker that compares two directory trees."""
     progress = Signal(str)
-    finished_compare = Signal(list)  # list of differences (tuples)
+    finished_compare = Signal(list)  # list[SyncDiffItem]
 
-    def __init__(self, left_dir: str, right_dir: str, recursive: bool, by_content: bool, ignore_date: bool) -> None:
+    def __init__(
+        self,
+        left_dir: str,
+        right_dir: str,
+        recursive: bool,
+        by_content: bool,
+        ignore_date: bool,
+        asymmetric: bool = False,
+        file_filter: str = "",
+    ) -> None:
         super().__init__()
-        self.left_dir = left_dir
-        self.right_dir = right_dir
+        self.left_dir = os.path.abspath(left_dir)
+        self.right_dir = os.path.abspath(right_dir)
         self.recursive = recursive
         self.by_content = by_content
         self.ignore_date = ignore_date
+        self.asymmetric = asymmetric
+        self.file_filter = file_filter.strip() if file_filter else ""
         self._cancelled = False
 
     def cancel(self) -> None:
         self._cancelled = True
 
+    def _matches_filter(self, name: str) -> bool:
+        """Return True if *name* passes the file-name filter."""
+        if not self.file_filter or self.file_filter in ("*", "*.*"):
+            return True
+        patterns = [p.strip() for p in self.file_filter.split(";") if p.strip()]
+        return any(fnmatch.fnmatch(name, pat) for pat in patterns)
+
     def run(self) -> None:
-        results = []
+        results: list[SyncDiffItem] = []
         self._compare_recursive(self.left_dir, self.right_dir, "", results)
         if self._cancelled:
             self.finished_compare.emit([])
         else:
             self.finished_compare.emit(results)
 
-    def _compare_recursive(self, left_base: str, right_base: str, rel_path: str, results: list) -> None:
+    def _compare_recursive(
+        self, left_base: str, right_base: str, rel_path: str, results: list[SyncDiffItem]
+    ) -> None:
         if self._cancelled:
             return
-            
-        l_dir = os.path.join(left_base, rel_path)
-        r_dir = os.path.join(right_base, rel_path)
-        
+
+        l_dir = os.path.join(left_base, rel_path) if rel_path else left_base
+        r_dir = os.path.join(right_base, rel_path) if rel_path else right_base
+
         try:
             self.progress.emit(tr("Comparing: %s") % (rel_path or "/"))
         except (TypeError, ValueError):
             self.progress.emit(f"Comparing: {rel_path or '/'}")
-        
-        # Gather all items
+
+        # Gather directory entries safely
         try:
-            l_items = set(os.listdir(l_dir)) if os.path.exists(l_dir) else set()
+            l_items = set(os.listdir(l_dir)) if os.path.lexists(l_dir) and os.path.isdir(l_dir) else set()
         except OSError:
             l_items = set()
-            
+
         try:
-            r_items = set(os.listdir(r_dir)) if os.path.exists(r_dir) else set()
+            r_items = set(os.listdir(r_dir)) if os.path.lexists(r_dir) and os.path.isdir(r_dir) else set()
         except OSError:
             r_items = set()
-            
+
         all_items = l_items.union(r_items)
-        
+
         for item in sorted(all_items):
             if self._cancelled:
                 return
-                
-            item_rel = os.path.join(rel_path, item)
+
+            item_rel = os.path.join(rel_path, item) if rel_path else item
             l_path = os.path.join(left_base, item_rel)
             r_path = os.path.join(right_base, item_rel)
-            
-            l_exists = os.path.exists(l_path)
-            r_exists = os.path.exists(r_path)
-            
-            l_is_dir = os.path.isdir(l_path) if l_exists else False
-            r_is_dir = os.path.isdir(r_path) if r_exists else False
-            
+
+            l_exists = os.path.lexists(l_path)
+            r_exists = os.path.lexists(r_path)
+
+            l_is_dir = os.path.isdir(l_path) and not os.path.islink(l_path) if l_exists else False
+            r_is_dir = os.path.isdir(r_path) and not os.path.islink(r_path) if r_exists else False
+
             if l_exists and r_exists:
                 if l_is_dir and r_is_dir:
                     if self.recursive:
                         self._compare_recursive(left_base, right_base, item_rel, results)
                 elif not l_is_dir and not r_is_dir:
-                    # Compare files
-                    equal = False
-                    if self.by_content:
-                        try:
-                            equal = filecmp.cmp(l_path, r_path, shallow=False)
-                        except OSError:
-                            pass
-                    else:
-                        try:
-                            l_stat = os.stat(l_path)
-                            r_stat = os.stat(r_path)
-                            size_eq = l_stat.st_size == r_stat.st_size
-                            date_eq = abs(l_stat.st_mtime - r_stat.st_mtime) < 2.0  # 2 seconds tolerance
-                            equal = size_eq and (self.ignore_date or date_eq)
-                        except OSError:
-                            pass
-                            
-                    if equal:
-                        results.append((item_rel, "=", tr("Equal"), l_path, r_path))
-                    else:
-                        # Decide direction based on mtime
-                        try:
-                            l_mtime = os.path.getmtime(l_path)
-                            r_mtime = os.path.getmtime(r_path)
-                            if l_mtime > r_mtime:
-                                results.append((item_rel, "->", tr("Left is newer"), l_path, r_path))
-                            else:
-                                results.append((item_rel, "<-", tr("Right is newer"), l_path, r_path))
-                        except OSError:
-                            results.append((item_rel, "!=", tr("Conflict"), l_path, r_path))
+                    if not self._matches_filter(item):
+                        continue
+                    self._compare_files(item_rel, l_path, r_path, results)
                 else:
-                    results.append((item_rel, "!=", tr("Dir/File Conflict"), l_path, r_path))
+                    # One side is directory, other side is regular file/symlink
+                    results.append(
+                        SyncDiffItem(
+                            rel_path=item_rel,
+                            operation=OP_CONFLICT,
+                            description=tr("Dir/File Conflict"),
+                            left_path=l_path,
+                            right_path=r_path,
+                            is_directory=True,
+                        )
+                    )
             elif l_exists:
                 if l_is_dir:
                     if self.recursive:
-                        # Direct subfolder comparison
-                        results.append((item_rel, "->", tr("New Directory"), l_path, ""))
-                        self._compare_recursive(left_base, right_base, item_rel, results)
+                        # Check if directory has contents
+                        try:
+                            children = os.listdir(l_path)
+                        except OSError:
+                            children = []
+                        if not children:
+                            results.append(
+                                SyncDiffItem(
+                                    rel_path=item_rel,
+                                    operation=OP_COPY_RIGHT,
+                                    description=tr("Empty Directory"),
+                                    left_path=l_path,
+                                    right_path=r_path,
+                                    is_directory=True,
+                                )
+                            )
+                        else:
+                            self._compare_recursive(left_base, right_base, item_rel, results)
                     else:
-                        results.append((item_rel, "->", tr("New Directory"), l_path, ""))
+                        results.append(
+                            SyncDiffItem(
+                                rel_path=item_rel,
+                                operation=OP_COPY_RIGHT,
+                                description=tr("New Directory"),
+                                left_path=l_path,
+                                right_path=r_path,
+                                is_directory=True,
+                            )
+                        )
                 else:
-                    results.append((item_rel, "->", tr("Right missing"), l_path, ""))
+                    if not self._matches_filter(item):
+                        continue
+                    l_size, l_mtime = -1, 0.0
+                    try:
+                        st = os.lstat(l_path)
+                        l_size, l_mtime = st.st_size, st.st_mtime
+                    except OSError:
+                        pass
+                    results.append(
+                        SyncDiffItem(
+                            rel_path=item_rel,
+                            operation=OP_COPY_RIGHT,
+                            description=tr("Right missing"),
+                            left_path=l_path,
+                            right_path=r_path,
+                            left_size=l_size,
+                            left_mtime=l_mtime,
+                        )
+                    )
             else:
+                # Exists only on right side
                 if r_is_dir:
+                    op = OP_DELETE_RIGHT if self.asymmetric else OP_COPY_LEFT
                     if self.recursive:
-                        results.append((item_rel, "<-", tr("New Directory"), "", r_path))
-                        self._compare_recursive(left_base, right_base, item_rel, results)
+                        try:
+                            children = os.listdir(r_path)
+                        except OSError:
+                            children = []
+                        if not children:
+                            desc = tr("Delete Empty Directory") if self.asymmetric else tr("Empty Directory")
+                            results.append(
+                                SyncDiffItem(
+                                    rel_path=item_rel,
+                                    operation=op,
+                                    description=desc,
+                                    left_path=l_path,
+                                    right_path=r_path,
+                                    is_directory=True,
+                                )
+                            )
+                        else:
+                            self._compare_recursive(left_base, right_base, item_rel, results)
                     else:
-                        results.append((item_rel, "<-", tr("New Directory"), "", r_path))
+                        desc = tr("Delete Directory") if self.asymmetric else tr("New Directory")
+                        results.append(
+                            SyncDiffItem(
+                                rel_path=item_rel,
+                                operation=op,
+                                description=desc,
+                                left_path=l_path,
+                                right_path=r_path,
+                                is_directory=True,
+                            )
+                        )
                 else:
-                    results.append((item_rel, "<-", tr("Left missing"), "", r_path))
+                    if not self._matches_filter(item):
+                        continue
+                    r_size, r_mtime = -1, 0.0
+                    try:
+                        st = os.lstat(r_path)
+                        r_size, r_mtime = st.st_size, st.st_mtime
+                    except OSError:
+                        pass
+
+                    op = OP_DELETE_RIGHT if self.asymmetric else OP_COPY_LEFT
+                    results.append(
+                        SyncDiffItem(
+                            rel_path=item_rel,
+                            operation=op,
+                            description=tr("Left missing"),
+                            left_path=l_path,
+                            right_path=r_path,
+                            right_size=r_size,
+                            right_mtime=r_mtime,
+                        )
+                    )
+
+    def _compare_files(
+        self, item_rel: str, l_path: str, r_path: str, results: list[SyncDiffItem]
+    ) -> None:
+        """Compare two existing files and record their differences."""
+        l_size, l_mtime = -1, 0.0
+        r_size, r_mtime = -1, 0.0
+        try:
+            l_stat = os.lstat(l_path)
+            l_size, l_mtime = l_stat.st_size, l_stat.st_mtime
+        except OSError:
+            pass
+
+        try:
+            r_stat = os.lstat(r_path)
+            r_size, r_mtime = r_stat.st_size, r_stat.st_mtime
+        except OSError:
+            pass
+
+        equal = False
+        if self.by_content:
+            try:
+                equal = filecmp.cmp(l_path, r_path, shallow=False)
+            except OSError:
+                equal = False
+        else:
+            size_eq = l_size == r_size
+            date_eq = abs(l_mtime - r_mtime) < _MTIME_TOLERANCE_SECS
+            equal = size_eq and (self.ignore_date or date_eq)
+
+        if equal:
+            results.append(
+                SyncDiffItem(
+                    rel_path=item_rel,
+                    operation=OP_EQUAL,
+                    description=tr("Equal"),
+                    left_path=l_path,
+                    right_path=r_path,
+                    left_size=l_size,
+                    left_mtime=l_mtime,
+                    right_size=r_size,
+                    right_mtime=r_mtime,
+                )
+            )
+        else:
+            if self.ignore_date:
+                # If date is ignored, differing files cannot deduce direction from timestamp
+                results.append(
+                    SyncDiffItem(
+                        rel_path=item_rel,
+                        operation=OP_CONFLICT,
+                        description=tr("Different (date ignored)"),
+                        left_path=l_path,
+                        right_path=r_path,
+                        left_size=l_size,
+                        left_mtime=l_mtime,
+                        right_size=r_size,
+                        right_mtime=r_mtime,
+                    )
+                )
+            elif abs(l_mtime - r_mtime) < _MTIME_TOLERANCE_SECS:
+                # Same time but content or size differs
+                results.append(
+                    SyncDiffItem(
+                        rel_path=item_rel,
+                        operation=OP_CONFLICT,
+                        description=tr("Conflict (same time, different content)"),
+                        left_path=l_path,
+                        right_path=r_path,
+                        left_size=l_size,
+                        left_mtime=l_mtime,
+                        right_size=r_size,
+                        right_mtime=r_mtime,
+                    )
+                )
+            elif l_mtime > r_mtime:
+                results.append(
+                    SyncDiffItem(
+                        rel_path=item_rel,
+                        operation=OP_COPY_RIGHT,
+                        description=tr("Left is newer"),
+                        left_path=l_path,
+                        right_path=r_path,
+                        left_size=l_size,
+                        left_mtime=l_mtime,
+                        right_size=r_size,
+                        right_mtime=r_mtime,
+                    )
+                )
+            else:
+                # Right is newer
+                # In asymmetric mode, do NOT copy right to left and do NOT delete right!
+                if self.asymmetric:
+                    results.append(
+                        SyncDiffItem(
+                            rel_path=item_rel,
+                            operation=OP_DO_NOTHING,
+                            description=tr("Right is newer (skipped in asymmetric)"),
+                            left_path=l_path,
+                            right_path=r_path,
+                            left_size=l_size,
+                            left_mtime=l_mtime,
+                            right_size=r_size,
+                            right_mtime=r_mtime,
+                        )
+                    )
+                else:
+                    results.append(
+                        SyncDiffItem(
+                            rel_path=item_rel,
+                            operation=OP_COPY_LEFT,
+                            description=tr("Right is newer"),
+                            left_path=l_path,
+                            right_path=r_path,
+                            left_size=l_size,
+                            left_mtime=l_mtime,
+                            right_size=r_size,
+                            right_mtime=r_mtime,
+                        )
+                    )
 
 
 class SyncExecuteWorker(QThread):
-    """Background worker that applies synchronizations."""
+    """Background worker that executes directory synchronizations safely."""
     progress = Signal(str, int, int)
-    finished_sync = Signal(bool, str)
+    finished_sync = Signal(bool, str, int)  # success, message, error_count
 
-    def __init__(self, diffs: list, asymmetric: bool) -> None:
+    def __init__(self, diffs: list[SyncDiffItem]) -> None:
         super().__init__()
         self.diffs = diffs
-        self.asymmetric = asymmetric
         self._cancelled = False
+        self.errors: list[str] = []
 
     def cancel(self) -> None:
         self._cancelled = True
 
+    def _copy_item(self, src: str, dst: str, is_dir: bool) -> None:
+        """Copy a file or create a directory, handling symlinks and read-only targets."""
+        if is_dir:
+            os.makedirs(dst, exist_ok=True)
+            return
+
+        dst_dir = os.path.dirname(dst)
+        if dst_dir:
+            os.makedirs(dst_dir, exist_ok=True)
+
+        # Unlock destination if it exists and is read-only
+        if os.path.lexists(dst) and not os.access(dst, os.W_OK):
+            try:
+                os.chmod(dst, stat.S_IWUSR | stat.S_IRUSR)
+            except OSError:
+                pass
+
+        shutil.copy2(src, dst, follow_symlinks=False)
+
+    def _delete_item(self, target: str, is_dir: bool) -> None:
+        """Safely delete a file or directory tree."""
+        if not os.path.lexists(target):
+            return
+
+        if is_dir:
+            shutil.rmtree(target, ignore_errors=False)
+        else:
+            if not os.access(target, os.W_OK):
+                try:
+                    os.chmod(target, stat.S_IWUSR | stat.S_IRUSR)
+                except OSError:
+                    pass
+            os.unlink(target)
+
     def run(self) -> None:
         total = len(self.diffs)
         success_count = 0
-        
+
         for idx, diff in enumerate(self.diffs):
             if self._cancelled:
                 break
-                
-            rel, op, desc, l_path, r_path = diff
-            self.progress.emit(rel, idx, total)
-            
+
+            self.progress.emit(diff.rel_path, idx, total)
+
             try:
-                if op == "->":
-                    # Copy left to right
-                    dest_dir = os.path.dirname(r_path)
-                    os.makedirs(dest_dir, exist_ok=True)
-                    if os.path.isdir(l_path):
-                        shutil.copytree(l_path, r_path, dirs_exist_ok=True)
-                    else:
-                        shutil.copy2(l_path, r_path)
-                    log_operation(
-                        f"Copy file {l_path} -> {r_path}",
-                        [LogCategory.COPY_MOVE_LINK],
-                        LogStatus.SUCCESS,
-                    )
-                    success_count += 1
-                elif op == "<-":
-                    # Copy right to left
-                    if not self.asymmetric:
-                        dest_dir = os.path.dirname(l_path)
-                        os.makedirs(dest_dir, exist_ok=True)
-                        if os.path.isdir(r_path):
-                            shutil.copytree(r_path, l_path, dirs_exist_ok=True)
-                        else:
-                            shutil.copy2(r_path, l_path)
+                if diff.operation == OP_COPY_RIGHT:
+                    if os.path.lexists(diff.left_path):
+                        self._copy_item(diff.left_path, diff.right_path, diff.is_directory)
                         log_operation(
-                            f"Copy file {r_path} -> {l_path}",
+                            f"Copy {diff.left_path} -> {diff.right_path}",
                             [LogCategory.COPY_MOVE_LINK],
                             LogStatus.SUCCESS,
                         )
                         success_count += 1
-                    else:
-                        # Asymmetric sync deletes files in target (right) that don't exist in source (left)
-                        if r_path and os.path.exists(r_path):
-                            is_directory = os.path.isdir(r_path)
-                            if is_directory:
-                                shutil.rmtree(r_path)
-                            else:
-                                os.unlink(r_path)
-                            action = "Remove directory" if is_directory else "Delete file"
-                            categories = [LogCategory.DELETE]
-                            if is_directory:
-                                categories.append(LogCategory.DIRECTORY_OPERATIONS)
-                            log_operation(
-                                f"{action} {r_path}",
-                                categories,
-                                LogStatus.SUCCESS,
-                            )
-                            success_count += 1
-                elif op == "!=":
-                    # Conflict: skip or prompt. We just skip for bulk sync safety
+                elif diff.operation == OP_COPY_LEFT:
+                    if os.path.lexists(diff.right_path):
+                        self._copy_item(diff.right_path, diff.left_path, diff.is_directory)
+                        log_operation(
+                            f"Copy {diff.right_path} -> {diff.left_path}",
+                            [LogCategory.COPY_MOVE_LINK],
+                            LogStatus.SUCCESS,
+                        )
+                        success_count += 1
+                elif diff.operation == OP_DELETE_RIGHT:
+                    if os.path.lexists(diff.right_path):
+                        self._delete_item(diff.right_path, diff.is_directory)
+                        action = "Remove directory" if diff.is_directory else "Delete file"
+                        categories = [LogCategory.DELETE]
+                        if diff.is_directory:
+                            categories.append(LogCategory.DIRECTORY_OPERATIONS)
+                        log_operation(
+                            f"{action} {diff.right_path}",
+                            categories,
+                            LogStatus.SUCCESS,
+                        )
+                        success_count += 1
+                elif diff.operation == OP_DELETE_LEFT:
+                    if os.path.lexists(diff.left_path):
+                        self._delete_item(diff.left_path, diff.is_directory)
+                        action = "Remove directory" if diff.is_directory else "Delete file"
+                        categories = [LogCategory.DELETE]
+                        if diff.is_directory:
+                            categories.append(LogCategory.DIRECTORY_OPERATIONS)
+                        log_operation(
+                            f"{action} {diff.left_path}",
+                            categories,
+                            LogStatus.SUCCESS,
+                        )
+                        success_count += 1
+                elif diff.operation in (OP_DO_NOTHING, OP_EQUAL, OP_CONFLICT):
                     pass
             except Exception as e:
-                if op == "->":
-                    action = f"Copy file {l_path} -> {r_path}"
-                    categories = [LogCategory.COPY_MOVE_LINK]
-                elif op == "<-" and not self.asymmetric:
-                    action = f"Copy file {r_path} -> {l_path}"
-                    categories = [LogCategory.COPY_MOVE_LINK]
-                else:
-                    is_directory = bool(r_path) and os.path.isdir(r_path)
-                    action_name = "Remove directory" if is_directory else "Delete file"
-                    action = f"{action_name} {r_path}"
-                    categories = [LogCategory.DELETE]
-                    if is_directory:
-                        categories.append(LogCategory.DIRECTORY_OPERATIONS)
-                log_operation(f"{action}: {e}", categories, LogStatus.ERROR)
-                
+                err_msg = f"{diff.rel_path}: {e}"
+                self.errors.append(err_msg)
+                log_operation(f"Sync error on {diff.rel_path}: {e}", [LogCategory.COPY_MOVE_LINK], LogStatus.ERROR)
+
+        error_count = len(self.errors)
         if self._cancelled:
-            self.finished_sync.emit(False, tr("Cancelled."))
+            self.finished_sync.emit(False, tr("Cancelled."), error_count)
         else:
             noun = ntr("item", "items", success_count)
-            self.finished_sync.emit(
-                True, tr("Synchronized %d %s successfully.") % (success_count, noun)
-            )
+            msg = tr("Synchronized %d %s successfully.") % (success_count, noun)
+            if error_count > 0:
+                err_noun = ntr("error", "errors", error_count)
+                msg += " " + tr("%d %s occurred.") % (error_count, err_noun)
+            self.finished_sync.emit(error_count == 0, msg, error_count)
 
 
 class SyncDirsDialog(QDialog):
     """
-    Directory synchronization tool window.
+    Directory synchronization tool window (cm_SyncDirs).
+    Provides side-by-side directory diffing, inspection, and synchronization.
     """
+    # Allowed operations cycling order for user overrides
+    _OP_CYCLE = [OP_COPY_RIGHT, OP_COPY_LEFT, OP_DO_NOTHING, OP_DELETE_RIGHT]
+
     def __init__(self, left_dir: str, right_dir: str, parent=None) -> None:
         super().__init__(parent)
-        self.left_dir = left_dir
-        self.right_dir = right_dir
+        self.left_dir = os.path.abspath(left_dir)
+        self.right_dir = os.path.abspath(right_dir)
+        self.has_synced = False  # Track whether sync succeeded for parent refresh
         self.setWindowTitle(tr("Synchronize Directories"))
-        self.resize(850, 500)
-        self.diffs = []
-        
+        self.resize(1020, 600)
+        self.diffs: list[SyncDiffItem] = []
+
         self.comp_worker: SyncCompareWorker | None = None
         self.exec_worker: SyncExecuteWorker | None = None
-        
+
         layout = QVBoxLayout(self)
-        
-        # Directories display
+
+        # -- Directories display and editing --
         dir_layout = QHBoxLayout()
-        self.label_left_dir = QLabel(tr("Left Directory: <b>%s</b>") % left_dir)
-        self.label_right_dir = QLabel(tr("Right Directory: <b>%s</b>") % right_dir)
-        dir_layout.addWidget(self.label_left_dir)
-        dir_layout.addWidget(self.label_right_dir)
+
+        # Left directory box
+        dir_layout.addWidget(QLabel(tr("Left:"), self))
+        self.left_dir_edit = QLineEdit(self.left_dir, self)
+        self.left_browse_btn = QPushButton("...", self)
+        self.left_browse_btn.setFixedWidth(30)
+        self.left_browse_btn.clicked.connect(self._browse_left_dir)
+        dir_layout.addWidget(self.left_dir_edit)
+        dir_layout.addWidget(self.left_browse_btn)
+
+        # Right directory box
+        dir_layout.addWidget(QLabel(tr("Right:"), self))
+        self.right_dir_edit = QLineEdit(self.right_dir, self)
+        self.right_browse_btn = QPushButton("...", self)
+        self.right_browse_btn.setFixedWidth(30)
+        self.right_browse_btn.clicked.connect(self._browse_right_dir)
+        dir_layout.addWidget(self.right_dir_edit)
+        dir_layout.addWidget(self.right_browse_btn)
+
         layout.addLayout(dir_layout)
-        
-        # Filters & Settings
+
+        # -- Settings group --
         self.settings_group = QGroupBox(tr("Synchronize Settings"), self)
         settings_layout = QHBoxLayout(self.settings_group)
-        
+
         self.recursive_cb = QCheckBox(tr("Compare subdirectories"), self.settings_group)
         self.recursive_cb.setChecked(True)
-        
+
         self.content_cb = QCheckBox(tr("Compare by content"), self.settings_group)
         self.ignore_date_cb = QCheckBox(tr("Ignore date"), self.settings_group)
         self.asymmetric_cb = QCheckBox(
-            tr("Asymmetric (Delete target if missing in source)"), self.settings_group
+            tr("Asymmetric (Left -> Right Mirror)"), self.settings_group
         )
-        
+        self.asymmetric_cb.stateChanged.connect(self._on_asymmetric_changed)
+
+        self.filter_label = QLabel(tr("Filter:"), self.settings_group)
+        self.filter_edit = QLineEdit(self.settings_group)
+        self.filter_edit.setPlaceholderText("*.*")
+        self.filter_edit.setFixedWidth(130)
+        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt"))
+
         settings_layout.addWidget(self.recursive_cb)
         settings_layout.addWidget(self.content_cb)
         settings_layout.addWidget(self.ignore_date_cb)
         settings_layout.addWidget(self.asymmetric_cb)
-        
+        settings_layout.addStretch()
+        settings_layout.addWidget(self.filter_label)
+        settings_layout.addWidget(self.filter_edit)
+
         layout.addWidget(self.settings_group)
-        
-        # Comparison table grid
+
+        # -- Display filter check buttons --
+        filter_bar = QHBoxLayout()
+        filter_bar.addWidget(QLabel(tr("Show:"), self))
+
+        self.show_copy_right_cb = QCheckBox(tr("→ Copy Right"), self)
+        self.show_copy_right_cb.setChecked(True)
+
+        self.show_copy_left_cb = QCheckBox(tr("← Copy Left / Delete Right"), self)
+        self.show_copy_left_cb.setChecked(True)
+
+        self.show_equal_cb = QCheckBox(tr("= Equal"), self)
+        self.show_equal_cb.setChecked(False)
+
+        self.show_conflict_cb = QCheckBox(tr("!= Conflict / Skip"), self)
+        self.show_conflict_cb.setChecked(True)
+
+        for cb in (
+            self.show_copy_right_cb,
+            self.show_copy_left_cb,
+            self.show_equal_cb,
+            self.show_conflict_cb,
+        ):
+            cb.stateChanged.connect(self._apply_display_filter)
+            filter_bar.addWidget(cb)
+
+        filter_bar.addStretch()
+        layout.addLayout(filter_bar)
+
+        # -- Comparison table (Classic 7-Column Layout) --
         self.table = QTableWidget(self)
-        self.table.setColumnCount(4)
-        self.table.setHorizontalHeaderLabels(
-            [tr("Relative Path"), tr("Operation"), tr("Reason"), tr("Details")]
-        )
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.table.setColumnCount(7)
+        self.table.setHorizontalHeaderLabels([
+            tr("Relative Path"),
+            tr("Left Size"),
+            tr("Left Date"),
+            tr("Direction"),
+            tr("Right Date"),
+            tr("Right Size"),
+            tr("Status"),
+        ])
+        self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        self.table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+        self.table.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
+        self.table.horizontalHeader().setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
+        self.table.horizontalHeader().setSectionResizeMode(6, QHeaderView.ResizeMode.ResizeToContents)
+
+        self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.table.setSelectionMode(QTableWidget.SelectionMode.ExtendedSelection)
+        self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.table.customContextMenuRequested.connect(self._show_context_menu)
+        self.table.cellDoubleClicked.connect(self._on_cell_double_clicked)
+
         layout.addWidget(self.table)
-        
-        # Progress and status bars
+
+        # -- Progress bar and status label --
         self.progress_bar = QProgressBar(self)
         self.progress_bar.setVisible(False)
-        self.status_lbl = QLabel(tr("Ready."), self)
-        
+        self.status_lbl = QLabel(tr("Ready. Click 'Compare' to inspect directories."), self)
+
         layout.addWidget(self.progress_bar)
         layout.addWidget(self.status_lbl)
-        
-        # Control actions layout
+
+        # -- Action buttons --
         btn_layout = QHBoxLayout()
         self.compare_btn = QPushButton(tr("Compare"), self)
         self.compare_btn.clicked.connect(self._on_compare)
-        
+
         self.sync_btn = QPushButton(tr("Synchronize"), self)
         self.sync_btn.setEnabled(False)
         self.sync_btn.clicked.connect(self._on_sync)
-        
+
         self.stop_btn = QPushButton(tr("Stop"), self)
         self.stop_btn.setEnabled(False)
         self.stop_btn.clicked.connect(self._on_stop)
-        
+
         self.btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
-        self.btn_box.rejected.connect(self.reject)
-        
+        self.btn_box.rejected.connect(self.close)
+
         btn_layout.addWidget(self.compare_btn)
         btn_layout.addWidget(self.sync_btn)
         btn_layout.addWidget(self.stop_btn)
         btn_layout.addStretch()
         btn_layout.addWidget(self.btn_box)
-        
+
         layout.addLayout(btn_layout)
 
+    # ------------------------------------------------------------------
+    # Directory Browsing
+    # ------------------------------------------------------------------
+
+    def _browse_left_dir(self) -> None:
+        path = QFileDialog.getExistingDirectory(self, tr("Select Left Directory"), self.left_dir_edit.text())
+        if path:
+            self.left_dir_edit.setText(os.path.abspath(path))
+
+    def _browse_right_dir(self) -> None:
+        path = QFileDialog.getExistingDirectory(self, tr("Select Right Directory"), self.right_dir_edit.text())
+        if path:
+            self.right_dir_edit.setText(os.path.abspath(path))
+
+    # ------------------------------------------------------------------
+    # Comparison Workflow
+    # ------------------------------------------------------------------
+
     def _on_compare(self) -> None:
+        self.left_dir = os.path.abspath(self.left_dir_edit.text().strip())
+        self.right_dir = os.path.abspath(self.right_dir_edit.text().strip())
+
+        if not os.path.isdir(self.left_dir):
+            QMessageBox.warning(self, tr("Invalid Directory"), tr("Left directory does not exist:\n%s") % self.left_dir)
+            return
+        if not os.path.isdir(self.right_dir):
+            QMessageBox.warning(self, tr("Invalid Directory"), tr("Right directory does not exist:\n%s") % self.right_dir)
+            return
+
         self.table.setRowCount(0)
+        self.diffs = []
         self.compare_btn.setEnabled(False)
         self.sync_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
+        self.settings_group.setEnabled(False)
         self.progress_bar.setVisible(True)
         self.progress_bar.setRange(0, 0)
-        
+
         self.comp_worker = SyncCompareWorker(
             left_dir=self.left_dir,
             right_dir=self.right_dir,
             recursive=self.recursive_cb.isChecked(),
             by_content=self.content_cb.isChecked(),
-            ignore_date=self.ignore_date_cb.isChecked()
+            ignore_date=self.ignore_date_cb.isChecked(),
+            asymmetric=self.asymmetric_cb.isChecked(),
+            file_filter=self.filter_edit.text(),
         )
         self.comp_worker.progress.connect(self.status_lbl.setText)
         self.comp_worker.finished_compare.connect(self._on_compare_finished)
         self.comp_worker.start()
 
-    def _on_compare_finished(self, diffs: list) -> None:
+    def _on_compare_finished(self, diffs: list[SyncDiffItem]) -> None:
         self.diffs = diffs
         self.compare_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
+        self.settings_group.setEnabled(True)
         self.progress_bar.setVisible(False)
-        
-        # Filter out "Equal" files if we only want to show differences
-        non_equal_diffs = [d for d in diffs if d[1] != "="]
-        
-        self.table.setRowCount(len(non_equal_diffs))
-        for idx, diff in enumerate(non_equal_diffs):
-            rel, op, desc, l_path, r_path = diff
-            self.table.setItem(idx, 0, QTableWidgetItem(rel))
-            self.table.setItem(idx, 1, QTableWidgetItem(op))
-            self.table.setItem(idx, 2, QTableWidgetItem(desc))
-            
-            detail_str = ""
-            if op == "->":
-                detail_str = tr("Copy to Right")
-            elif op == "<-":
-                detail_str = (
-                    tr("Delete from Right") if self.asymmetric_cb.isChecked()
-                    else tr("Copy to Left")
-                )
-            elif op == "!=":
-                detail_str = tr("Conflict")
-            self.table.setItem(idx, 3, QTableWidgetItem(detail_str))
-            
+
+        self._apply_display_filter()
+
+        # Update statistics bar
+        total = len(diffs)
+        equal_cnt = sum(1 for d in diffs if d.operation == OP_EQUAL)
+        copy_r_cnt = sum(1 for d in diffs if d.operation == OP_COPY_RIGHT)
+        copy_l_cnt = sum(1 for d in diffs if d.operation == OP_COPY_LEFT)
+        del_r_cnt = sum(1 for d in diffs if d.operation == OP_DELETE_RIGHT)
+        del_l_cnt = sum(1 for d in diffs if d.operation == OP_DELETE_LEFT)
+        conflict_cnt = sum(1 for d in diffs if d.operation in (OP_CONFLICT, OP_DO_NOTHING))
+
         self.status_lbl.setText(
-            tr("Comparison finished. Found %d differences.") % len(non_equal_diffs)
+            tr("Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, Conflict/Skip: %d)")
+            % (total, equal_cnt, copy_r_cnt, copy_l_cnt, del_r_cnt, conflict_cnt)
         )
-        if non_equal_diffs:
-            self.sync_btn.setEnabled(True)
+
+        # Enable sync if there are actionable items
+        actionable = [d for d in diffs if d.operation in (OP_COPY_RIGHT, OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT)]
+        self.sync_btn.setEnabled(len(actionable) > 0)
+
+    # ------------------------------------------------------------------
+    # Display and Filtering
+    # ------------------------------------------------------------------
+
+    def _detail_for_item(self, item: SyncDiffItem) -> str:
+        """Return human-readable description for table status column."""
+        if item.operation == OP_COPY_RIGHT:
+            return tr("Copy to Right")
+        elif item.operation == OP_COPY_LEFT:
+            return tr("Copy to Left")
+        elif item.operation == OP_DELETE_RIGHT:
+            return tr("Delete from Right")
+        elif item.operation == OP_DELETE_LEFT:
+            return tr("Delete from Left")
+        elif item.operation == OP_CONFLICT:
+            return tr("Conflict (%s)") % item.description
+        elif item.operation == OP_DO_NOTHING:
+            return tr("Skip (%s)") % item.description
+        elif item.operation == OP_EQUAL:
+            return tr("Equal")
+        return item.description
+
+    def _apply_display_filter(self, _state: int = 0) -> None:
+        """Rebuild table rows matching the display filter checkboxes."""
+        show_ops: set[str] = set()
+        if self.show_copy_right_cb.isChecked():
+            show_ops.add(OP_COPY_RIGHT)
+        if self.show_copy_left_cb.isChecked():
+            show_ops.update({OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT})
+        if self.show_equal_cb.isChecked():
+            show_ops.add(OP_EQUAL)
+        if self.show_conflict_cb.isChecked():
+            show_ops.update({OP_CONFLICT, OP_DO_NOTHING})
+
+        visible = [d for d in self.diffs if d.operation in show_ops]
+
+        self.table.setSortingEnabled(False)
+        self.table.setRowCount(len(visible))
+
+        bold_font = QFont()
+        bold_font.setBold(True)
+
+        for idx, diff in enumerate(visible):
+            # 0: Relative Path
+            p_item = QTableWidgetItem(diff.rel_path)
+            p_item.setData(Qt.ItemDataRole.UserRole, diff.rel_path)
+            self.table.setItem(idx, 0, p_item)
+
+            # 1: Left Size
+            ls_item = QTableWidgetItem(_format_file_size(diff.left_size))
+            ls_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            self.table.setItem(idx, 1, ls_item)
+
+            # 2: Left Date
+            ld_item = QTableWidgetItem(_format_mtime(diff.left_mtime))
+            self.table.setItem(idx, 2, ld_item)
+
+            # 3: Direction
+            dir_item = QTableWidgetItem(diff.operation)
+            dir_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            dir_item.setFont(bold_font)
+
+            if diff.operation == OP_COPY_RIGHT:
+                dir_item.setForeground(QColor(0, 128, 0))
+            elif diff.operation == OP_COPY_LEFT:
+                dir_item.setForeground(QColor(0, 102, 204))
+            elif diff.operation in (OP_DELETE_RIGHT, OP_DELETE_LEFT):
+                dir_item.setForeground(QColor(204, 0, 0))
+            elif diff.operation == OP_CONFLICT:
+                dir_item.setForeground(QColor(255, 69, 0))
+            elif diff.operation == OP_DO_NOTHING:
+                dir_item.setForeground(QColor(128, 128, 128))
+
+            self.table.setItem(idx, 3, dir_item)
+
+            # 4: Right Date
+            rd_item = QTableWidgetItem(_format_mtime(diff.right_mtime))
+            self.table.setItem(idx, 4, rd_item)
+
+            # 5: Right Size
+            rs_item = QTableWidgetItem(_format_file_size(diff.right_size))
+            rs_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            self.table.setItem(idx, 5, rs_item)
+
+            # 6: Status
+            st_item = QTableWidgetItem(self._detail_for_item(diff))
+            self.table.setItem(idx, 6, st_item)
+
+    def _on_asymmetric_changed(self, _state: int) -> None:
+        """Update items in self.diffs when asymmetric checkbox is toggled."""
+        asymmetric = self.asymmetric_cb.isChecked()
+        updated = []
+        for d in self.diffs:
+            if not os.path.lexists(d.left_path) and os.path.lexists(d.right_path):
+                # Right-only file
+                new_op = OP_DELETE_RIGHT if asymmetric else OP_COPY_LEFT
+                new_desc = tr("Left missing")
+                updated.append(d._replace(operation=new_op, description=new_desc))
+            elif (
+                os.path.lexists(d.left_path)
+                and os.path.lexists(d.right_path)
+                and d.right_mtime > d.left_mtime
+                and d.operation in (OP_COPY_LEFT, OP_DO_NOTHING)
+            ):
+                # Right is newer
+                new_op = OP_DO_NOTHING if asymmetric else OP_COPY_LEFT
+                new_desc = tr("Right is newer (skipped in asymmetric)") if asymmetric else tr("Right is newer")
+                updated.append(d._replace(operation=new_op, description=new_desc))
+            else:
+                updated.append(d)
+        self.diffs = updated
+        self._apply_display_filter()
+
+    # ------------------------------------------------------------------
+    # User Actions: Double Click, Space, Context Menu
+    # ------------------------------------------------------------------
+
+    def _on_cell_double_clicked(self, row: int, col: int) -> None:
+        """
+        Handle cell double click:
+        - Direction column (col 3): Cycle operation direction.
+        - Other columns: Open DiffViewerDialog or UniversalViewerDialog.
+        """
+        if row < 0 or row >= self.table.rowCount():
+            return
+
+        rel_item = self.table.item(row, 0)
+        if not rel_item:
+            return
+        rel_path = rel_item.data(Qt.ItemDataRole.UserRole) or rel_item.text()
+
+        diff_item = next((d for d in self.diffs if d.rel_path == rel_path), None)
+        if not diff_item:
+            return
+
+        if col == 3:
+            # Cycle direction
+            self._cycle_operation(diff_item, row)
+        else:
+            # View / Diff
+            self._open_diff_or_view(diff_item)
+
+    def _cycle_operation(self, item: SyncDiffItem, row: int) -> None:
+        """Cycle operation among allowed choices."""
+        if item.operation == OP_EQUAL:
+            return
+
+        try:
+            cur_idx = self._OP_CYCLE.index(item.operation)
+            next_op = self._OP_CYCLE[(cur_idx + 1) % len(self._OP_CYCLE)]
+        except ValueError:
+            next_op = OP_DO_NOTHING
+
+        # Update model
+        new_item = item._replace(operation=next_op)
+        for i, d in enumerate(self.diffs):
+            if d.rel_path == item.rel_path:
+                self.diffs[i] = new_item
+                break
+
+        # Update table row
+        dir_item = self.table.item(row, 3)
+        if dir_item:
+            dir_item.setText(next_op)
+            bold_font = dir_item.font()
+            bold_font.setBold(True)
+            dir_item.setFont(bold_font)
+            if next_op == OP_COPY_RIGHT:
+                dir_item.setForeground(QColor(0, 128, 0))
+            elif next_op == OP_COPY_LEFT:
+                dir_item.setForeground(QColor(0, 102, 204))
+            elif next_op in (OP_DELETE_RIGHT, OP_DELETE_LEFT):
+                dir_item.setForeground(QColor(204, 0, 0))
+            elif next_op == OP_DO_NOTHING:
+                dir_item.setForeground(QColor(128, 128, 128))
+
+        st_item = self.table.item(row, 6)
+        if st_item:
+            st_item.setText(self._detail_for_item(new_item))
+
+    def _open_diff_or_view(self, item: SyncDiffItem) -> None:
+        """Launch DiffViewerDialog if both exist, or UniversalViewerDialog if one exists."""
+        l_exists = os.path.lexists(item.left_path) and not item.is_directory
+        r_exists = os.path.lexists(item.right_path) and not item.is_directory
+
+        if l_exists and r_exists:
+            dlg = DiffViewerDialog(item.left_path, item.right_path, self)
+            dlg.exec()
+        elif l_exists:
+            viewer = UniversalViewerDialog(item.left_path, self)
+            viewer.show()
+        elif r_exists:
+            viewer = UniversalViewerDialog(item.right_path, self)
+            viewer.show()
+
+    def keyPressEvent(self, event) -> None:
+        """Handle Space bar (cycle operation) and Return (open diff)."""
+        if event.key() == Qt.Key.Key_Space:
+            selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
+            for row in selected_rows:
+                rel_item = self.table.item(row, 0)
+                if rel_item:
+                    rel_path = rel_item.data(Qt.ItemDataRole.UserRole) or rel_item.text()
+                    item = next((d for d in self.diffs if d.rel_path == rel_path), None)
+                    if item:
+                        self._cycle_operation(item, row)
+            return
+        elif event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
+            if selected_rows:
+                rel_item = self.table.item(selected_rows[0], 0)
+                if rel_item:
+                    rel_path = rel_item.data(Qt.ItemDataRole.UserRole) or rel_item.text()
+                    item = next((d for d in self.diffs if d.rel_path == rel_path), None)
+                    if item:
+                        self._open_diff_or_view(item)
+            return
+
+        super().keyPressEvent(event)
+
+    def _show_context_menu(self, pos) -> None:
+        """Show contextual menu on table items."""
+        selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
+        if not selected_rows:
+            return
+
+        first_row = selected_rows[0]
+        rel_item = self.table.item(first_row, 0)
+        if not rel_item:
+            return
+        rel_path = rel_item.data(Qt.ItemDataRole.UserRole) or rel_item.text()
+        first_diff = next((d for d in self.diffs if d.rel_path == rel_path), None)
+
+        menu = QMenu(self)
+
+        # Diff / View actions
+        diff_action = menu.addAction(tr("Compare by Content (Diff Viewer)"))
+        l_exists = first_diff and os.path.lexists(first_diff.left_path) and not first_diff.is_directory
+        r_exists = first_diff and os.path.lexists(first_diff.right_path) and not first_diff.is_directory
+        diff_action.setEnabled(bool(l_exists and r_exists))
+        diff_action.triggered.connect(lambda: self._open_diff_or_view(first_diff))
+
+        view_left = menu.addAction(tr("View Left File"))
+        view_left.setEnabled(bool(l_exists))
+        view_left.triggered.connect(lambda: UniversalViewerDialog(first_diff.left_path, self).show())
+
+        view_right = menu.addAction(tr("View Right File"))
+        view_right.setEnabled(bool(r_exists))
+        view_right.triggered.connect(lambda: UniversalViewerDialog(first_diff.right_path, self).show())
+
+        menu.addSeparator()
+
+        # Bulk direction setting actions
+        act_cr = menu.addAction(tr("Copy Left -> Right (->)"))
+        act_cl = menu.addAction(tr("Copy Right -> Left (<-)"))
+        act_dr = menu.addAction(tr("Delete on Right (X-)"))
+        act_dn = menu.addAction(tr("Skip / Do Nothing (--)"))
+
+        def apply_op(op_code: str):
+            for r in selected_rows:
+                ri = self.table.item(r, 0)
+                if ri:
+                    rp = ri.data(Qt.ItemDataRole.UserRole) or ri.text()
+                    item = next((d for d in self.diffs if d.rel_path == rp), None)
+                    if item and item.operation != OP_EQUAL:
+                        new_item = item._replace(operation=op_code)
+                        for i, d in enumerate(self.diffs):
+                            if d.rel_path == rp:
+                                self.diffs[i] = new_item
+                                break
+            self._apply_display_filter()
+
+        act_cr.triggered.connect(lambda: apply_op(OP_COPY_RIGHT))
+        act_cl.triggered.connect(lambda: apply_op(OP_COPY_LEFT))
+        act_dr.triggered.connect(lambda: apply_op(OP_DELETE_RIGHT))
+        act_dn.triggered.connect(lambda: apply_op(OP_DO_NOTHING))
+
+        menu.exec(self.table.viewport().mapToGlobal(pos))
+
+    # ------------------------------------------------------------------
+    # Synchronization Execution
+    # ------------------------------------------------------------------
 
     def _on_sync(self) -> None:
+        actionable = [
+            d for d in self.diffs
+            if d.operation in (OP_COPY_RIGHT, OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT)
+        ]
+
+        if not actionable:
+            QMessageBox.information(self, tr("Nothing to Synchronize"), tr("No files are marked for copying or deletion."))
+            return
+
+        copy_r = sum(1 for d in actionable if d.operation == OP_COPY_RIGHT)
+        copy_l = sum(1 for d in actionable if d.operation == OP_COPY_LEFT)
+        del_r = sum(1 for d in actionable if d.operation == OP_DELETE_RIGHT)
+        del_l = sum(1 for d in actionable if d.operation == OP_DELETE_LEFT)
+
+        confirm_msg = (
+            tr("Are you sure you want to perform synchronization?") + "\n\n"
+            + tr("• Copy Left -> Right: %d items") % copy_r + "\n"
+            + tr("• Copy Right -> Left: %d items") % copy_l + "\n"
+            + tr("• Delete from Right: %d items") % del_r + "\n"
+            + tr("• Delete from Left: %d items") % del_l
+        )
+
         res = QMessageBox.question(
-            self, tr("Confirm Synchronization"),
-            tr("Are you sure you want to synchronize the directories?"),
+            self,
+            tr("Confirm Synchronization"),
+            confirm_msg,
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No
+            QMessageBox.StandardButton.No,
         )
         if res != QMessageBox.StandardButton.Yes:
             return
-            
+
         self.compare_btn.setEnabled(False)
         self.sync_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
+        self.settings_group.setEnabled(False)
         self.progress_bar.setVisible(True)
         self.progress_bar.setRange(0, 100)
-        
-        non_equal_diffs = [d for d in self.diffs if d[1] != "="]
-        
-        self.exec_worker = SyncExecuteWorker(non_equal_diffs, self.asymmetric_cb.isChecked())
+
+        self.exec_worker = SyncExecuteWorker(actionable)
         self.exec_worker.progress.connect(self._on_sync_progress)
         self.exec_worker.finished_sync.connect(self._on_sync_finished)
         self.exec_worker.start()
@@ -407,50 +1105,76 @@ class SyncDirsDialog(QDialog):
     def _on_sync_progress(self, filename: str, idx: int, total: int) -> None:
         self.status_lbl.setText(tr("Synchronizing: %s") % filename)
         if total > 0:
-            self.progress_bar.setValue(int((idx / total) * 100))
+            self.progress_bar.setValue(int(((idx + 1) / total) * 100))
 
-    def _on_sync_finished(self, success: bool, message: str) -> None:
+    def _on_sync_finished(self, success: bool, message: str, error_count: int) -> None:
         self.compare_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
+        self.settings_group.setEnabled(True)
         self.progress_bar.setVisible(False)
-        
+
         if success:
-            QMessageBox.information(self, tr("Success"), message)
-            self.table.setRowCount(0)
-            self.sync_btn.setEnabled(False)
+            self.has_synced = True
+            QMessageBox.information(self, tr("Synchronization Completed"), message)
+            # Re-compare automatically to show updated state
+            self._on_compare()
         else:
-            QMessageBox.critical(self, tr("Failed"), message)
-        self.status_lbl.setText(tr("Ready."))
+            detail_text = message
+            if self.exec_worker and self.exec_worker.errors:
+                detail_text += "\n\n" + "\n".join(self.exec_worker.errors[:20])
+            QMessageBox.warning(self, tr("Synchronization Results"), detail_text)
+            self.status_lbl.setText(tr("Ready."))
 
     def _on_stop(self) -> None:
-        if self.comp_worker:
+        if self.comp_worker and self.comp_worker.isRunning():
             self.comp_worker.cancel()
-            self.comp_worker.wait()
-        if self.exec_worker:
+            self.comp_worker.wait(3000)
+        if self.exec_worker and self.exec_worker.isRunning():
             self.exec_worker.cancel()
-            self.exec_worker.wait()
+            self.exec_worker.wait(3000)
+
         self.compare_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
+        self.settings_group.setEnabled(True)
         self.progress_bar.setVisible(False)
         self.status_lbl.setText(tr("Operation stopped."))
 
     def closeEvent(self, event) -> None:
         self._on_stop()
+        if self.has_synced:
+            self.accept()
+        else:
+            self.reject()
         super().closeEvent(event)
+
+    def reject(self) -> None:
+        self._on_stop()
+        if self.has_synced:
+            self.accept()
+        else:
+            super().reject()
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Synchronize Directories"))
-        self.label_left_dir.setText(tr("Left Directory: <b>%s</b>") % self.left_dir)
-        self.label_right_dir.setText(tr("Right Directory: <b>%s</b>") % self.right_dir)
         self.settings_group.setTitle(tr("Synchronize Settings"))
         self.recursive_cb.setText(tr("Compare subdirectories"))
         self.content_cb.setText(tr("Compare by content"))
         self.ignore_date_cb.setText(tr("Ignore date"))
-        self.asymmetric_cb.setText(tr("Asymmetric (Delete target if missing in source)"))
-        self.table.setHorizontalHeaderLabels(
-            [tr("Relative Path"), tr("Operation"), tr("Reason"), tr("Details")]
-        )
-        self.status_lbl.setText(tr("Ready."))
+        self.asymmetric_cb.setText(tr("Asymmetric (Left -> Right Mirror)"))
+        self.filter_label.setText(tr("Filter:"))
+        self.show_copy_right_cb.setText(tr("→ Copy Right"))
+        self.show_copy_left_cb.setText(tr("← Copy Left / Delete Right"))
+        self.show_equal_cb.setText(tr("= Equal"))
+        self.show_conflict_cb.setText(tr("!= Conflict / Skip"))
+        self.table.setHorizontalHeaderLabels([
+            tr("Relative Path"),
+            tr("Left Size"),
+            tr("Left Date"),
+            tr("Direction"),
+            tr("Right Date"),
+            tr("Right Size"),
+            tr("Status"),
+        ])
         self.compare_btn.setText(tr("Compare"))
         self.sync_btn.setText(tr("Synchronize"))
         self.stop_btn.setText(tr("Stop"))

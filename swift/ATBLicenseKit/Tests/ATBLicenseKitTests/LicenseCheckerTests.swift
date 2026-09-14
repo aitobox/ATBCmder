@@ -56,10 +56,5 @@ final class LicenseCheckerTests: XCTestCase {
 
         _ = KeychainStore.shared.writeLicensed(true)
         XCTAssertEqual(atb_check_license(), 3) // LICENSED
-
-        // Test atb_free_string with nil and allocated pointer
-        atb_free_string(ptr: nil)
-        let str = strdup("test")
-        atb_free_string(ptr: str)
     }
 }

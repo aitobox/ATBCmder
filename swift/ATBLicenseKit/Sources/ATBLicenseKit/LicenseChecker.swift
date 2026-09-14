@@ -10,10 +10,24 @@ public final class LicenseChecker {
     private let productID: String
     private let trialDays: Int
     private let keychain = KeychainStore.shared
+    private var updateListenerTask: Task<Void, Never>?
 
     public init(productID: String, trialDays: Int) {
         self.productID = productID
         self.trialDays = trialDays
+        self.updateListenerTask = Task(priority: .background) { [weak self] in
+            for await result in Transaction.updates {
+                guard let self = self else { break }
+                if case .verified(let transaction) = result {
+                    _ = self.keychain.writeLicensed(true)
+                    await transaction.finish()
+                }
+            }
+        }
+    }
+
+    deinit {
+        updateListenerTask?.cancel()
     }
 
     public func checkStatusSynchronous() -> Int32 {
@@ -43,12 +57,12 @@ public final class LicenseChecker {
     }
 
     @MainActor
-    public func purchase(completion: @escaping (Bool, String?) -> Void) {
+    public func purchase(completion: @escaping (Bool, Int32) -> Void) {
         Task {
             do {
                 let products = try await Product.products(for: [productID])
                 guard let product = products.first else {
-                    completion(false, "Product not found in App Store")
+                    completion(false, 2)
                     return
                 }
 
@@ -59,25 +73,25 @@ public final class LicenseChecker {
                     case .verified(let transaction):
                         _ = keychain.writeLicensed(true)
                         await transaction.finish()
-                        completion(true, nil)
-                    case .unverified(_, let error):
-                        completion(false, "Transaction verification failed: \(error.localizedDescription)")
+                        completion(true, 0)
+                    case .unverified(_, _):
+                        completion(false, 3)
                     }
                 case .userCancelled:
-                    completion(false, "User cancelled")
+                    completion(false, 1)
                 case .pending:
-                    completion(false, "Purchase pending authorization")
+                    completion(false, 3)
                 @unknown default:
-                    completion(false, "Unknown purchase status")
+                    completion(false, 4)
                 }
             } catch {
-                completion(false, error.localizedDescription)
+                completion(false, 3)
             }
         }
     }
 
     @MainActor
-    public func restore(completion: @escaping (Bool, String?) -> Void) {
+    public func restore(completion: @escaping (Bool, Int32) -> Void) {
         Task {
             do {
                 try await AppStore.sync()
@@ -93,12 +107,12 @@ public final class LicenseChecker {
 
                 if hasActive {
                     _ = keychain.writeLicensed(true)
-                    completion(true, nil)
+                    completion(true, 0)
                 } else {
-                    completion(false, "No purchases found to restore")
+                    completion(false, 2)
                 }
             } catch {
-                completion(false, error.localizedDescription)
+                completion(false, 3)
             }
         }
     }
@@ -107,20 +121,29 @@ public final class LicenseChecker {
     public func refresh(completion: @escaping (Int32) -> Void) {
         Task {
             // Check entitlements first
+            var hasActiveEntitlement = false
             for await result in Transaction.currentEntitlements {
                 if case .verified(let transaction) = result {
-                    if transaction.productID == productID && transaction.revocationDate == nil {
-                        _ = keychain.writeLicensed(true)
-                        completion(3) // LICENSED
-                        return
+                    if transaction.productID == productID {
+                        if transaction.revocationDate != nil {
+                            hasActiveEntitlement = false
+                        } else {
+                            hasActiveEntitlement = true
+                        }
                     }
                 }
             }
+            _ = keychain.writeLicensed(hasActiveEntitlement)
 
             // If install date is not recorded, initialize it
             if keychain.readInstallDate() == nil {
                 // If App Store provides an original purchase date for app, use that; else now
-                _ = keychain.writeInstallDate(Date())
+                var serverDate = Date()
+                if let appTransaction = try? await AppTransaction.shared,
+                   case .verified(let signed) = appTransaction {
+                    serverDate = signed.originalPurchaseDate
+                }
+                _ = keychain.writeInstallDate(serverDate)
             }
 
             completion(checkStatusSynchronous())

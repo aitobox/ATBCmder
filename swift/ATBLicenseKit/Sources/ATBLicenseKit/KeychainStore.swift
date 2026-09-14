@@ -1,5 +1,7 @@
 import Foundation
 import Security
+import IOKit
+import CryptoKit
 
 public final class KeychainStore {
     public static let shared = KeychainStore()
@@ -16,6 +18,22 @@ public final class KeychainStore {
 
     private init() {}
 
+    private func hardwareUUID() -> String {
+        let service = IOServiceGetMatchingService(kIOMasterPortDefault, 
+            IOServiceMatching("IOPlatformExpertDevice"))
+        defer { IOObjectRelease(service) }
+        guard let uuidData = IORegistryEntryCreateCFProperty(service, 
+            "IOPlatformUUID" as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() as? String
+        else { return "unknown" }
+        return uuidData
+    }
+
+    private func generateLicenseSignature() -> String {
+        let key = SymmetricKey(data: Data("atb_licensed".utf8))
+        let hmac = HMAC<SHA256>.authenticationCode(for: Data((hardwareUUID() + "atb_licensed").utf8), using: key)
+        return Data(hmac).map { String(format: "%02hhx", $0) }.joined()
+    }
+
     public func readInstallDate() -> Date? {
         guard let string = readString(key: installDateKey) else { return nil }
         return isoFormatter.date(from: string)
@@ -30,11 +48,11 @@ public final class KeychainStore {
     }
 
     public func readLicensed() -> Bool {
-        return readString(key: licensedKey) == "1"
+        return readString(key: licensedKey) == generateLicenseSignature()
     }
 
     public func writeLicensed(_ licensed: Bool) -> Bool {
-        let value = licensed ? "1" : "0"
+        let value = licensed ? generateLicenseSignature() : "0"
         return saveString(key: licensedKey, value: value)
     }
 

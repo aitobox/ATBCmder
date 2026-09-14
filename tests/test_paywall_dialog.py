@@ -166,6 +166,35 @@ def test_main_window_toolbar_badge_visibility(qapp, monkeypatch):
     assert win._license_badge.isHidden()
 
 
+def test_main_window_toolbar_badge_position_and_click(qapp, monkeypatch):
+    from atbcmder.ui.main_window import MainWindow
+
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_ACTIVE")
+    monkeypatch.setenv("ATB_TRIAL_DAYS_MOCK", "30")
+    win = MainWindow()
+    win.show()
+    win.resize(1000, 600)
+    qapp.processEvents()
+
+    assert not win._license_badge.isHidden()
+    assert "Trial: 30 days" in win._license_badge.text()
+    # Ensure badge is anchored to the right side of the toolbar
+    badge_x = win._license_badge.x()
+    tb_w = win.main_toolbar.width()
+    assert badge_x > tb_w - 200
+    assert win._license_badge.y() >= 0
+
+    # Test click triggers _open_paywall_dialog
+    opened = []
+    win._open_paywall_dialog = lambda: opened.append(True)
+    from PySide6.QtTest import QTest
+    from PySide6.QtCore import Qt
+    QTest.mouseClick(win._license_badge, Qt.MouseButton.LeftButton)
+    assert opened == [True]
+    win.close()
+
+
+
 def test_about_dialog_license_display(qapp, monkeypatch):
     from atbcmder.ui.dialogs import AboutDialog
 

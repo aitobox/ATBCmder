@@ -558,16 +558,16 @@ class MainWindow(QMainWindow):
         _sb.setSizeGripEnabled(False)
         _sb.hide()
 
-        # Setup license status badge
+        # Setup license status badge (added to the far right of main toolbar)
         self._license_badge = QLabel()
         self._license_badge.setCursor(Qt.PointingHandCursor)
         self._license_badge.mousePressEvent = lambda e: self._open_paywall_dialog()
-        self.statusBar().addPermanentWidget(self._license_badge)
+        self._license_badge_action = None
+        self._license_spacer_action = None
 
         from ..core.license_service import get_license_service, LicenseState
         self._license_svc = get_license_service()
         self._license_svc.state_changed.connect(self._update_license_badge)
-        self._update_license_badge(self._license_svc.check())
 
         # Initialize and build Main Toolbar
         self.main_toolbar = QToolBar("Main Toolbar", self)
@@ -1166,7 +1166,7 @@ class MainWindow(QMainWindow):
         # C++ QAction objects which would cause RuntimeError on next access.
         for action in self.main_toolbar.actions():
             widget = self.main_toolbar.widgetForAction(action)
-            if widget:
+            if widget and widget is not getattr(self, '_license_badge', None):
                 widget.deleteLater()
             action.deleteLater()
         self.main_toolbar.clear()
@@ -1205,6 +1205,15 @@ class MainWindow(QMainWindow):
                     action = self._create_toolbar_action(item, self)
                     if action:
                         self.main_toolbar.addAction(action)
+
+        # Add expanding spacer and license badge at the far right of the toolbar
+        if getattr(self, '_license_badge', None) is not None:
+            spacer = QWidget()
+            spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+            self._license_spacer_action = self.main_toolbar.addWidget(spacer)
+            self._license_badge_action = self.main_toolbar.addWidget(self._license_badge)
+            if hasattr(self, '_license_svc') and self._license_svc:
+                self._update_license_badge(self._license_svc.check())
 
         if hasattr(self, '_update_view_actions_state'):
             self._update_view_actions_state()
@@ -6731,25 +6740,43 @@ class MainWindow(QMainWindow):
 
     def _update_license_badge(self, state: object) -> None:
         from ..core.license_service import LicenseState
+        if not hasattr(self, "_license_badge") or self._license_badge is None:
+            return
+
+        def _set_badge_visible(visible: bool) -> None:
+            if hasattr(self, "_license_badge_action") and self._license_badge_action:
+                self._license_badge_action.setVisible(visible)
+            if hasattr(self, "_license_spacer_action") and self._license_spacer_action:
+                self._license_spacer_action.setVisible(visible)
+            self._license_badge.setVisible(visible)
+
         if state == LicenseState.LICENSED:
             self._license_badge.setText(f" 🟢 {tr('Pro')} ")
             self._license_badge.setToolTip(tr("ATBCmder Pro (Lifetime License) — Click to view"))
-            self._license_badge.setVisible(True)
-            self.statusBar().setVisible(True)
+            self._license_badge.setStyleSheet(
+                "QLabel { padding: 2px 8px; border-radius: 4px; font-weight: bold; background: palette(alternate-base); color: #28a745; margin-right: 6px; }"
+                "QLabel:hover { background: palette(midlight); }"
+            )
+            _set_badge_visible(True)
         elif state == LicenseState.TRIAL_ACTIVE:
             days = self._license_svc.days_remaining()
             self._license_badge.setText(f" 🟡 {tr('Trial: %d days') % days} ")
             self._license_badge.setToolTip(tr("Trial Period — Click to buy or manage license"))
-            self._license_badge.setVisible(True)
-            self.statusBar().setVisible(True)
+            self._license_badge.setStyleSheet(
+                "QLabel { padding: 2px 8px; border-radius: 4px; font-weight: bold; background: palette(alternate-base); color: #d97706; margin-right: 6px; }"
+                "QLabel:hover { background: palette(midlight); }"
+            )
+            _set_badge_visible(True)
         elif state == LicenseState.TRIAL_EXPIRED:
             self._license_badge.setText(f" 🔴 {tr('Trial Expired - Buy Pro')} ")
             self._license_badge.setToolTip(tr("Trial Expired — Click to buy license"))
-            self._license_badge.setVisible(True)
-            self.statusBar().setVisible(True)
+            self._license_badge.setStyleSheet(
+                "QLabel { padding: 2px 8px; border-radius: 4px; font-weight: bold; background: #fee2e2; color: #dc2626; margin-right: 6px; }"
+                "QLabel:hover { background: #fecaca; }"
+            )
+            _set_badge_visible(True)
         else:
-            self._license_badge.setVisible(False)
-            self.statusBar().setVisible(False)
+            _set_badge_visible(False)
 
     def closeEvent(self, event) -> None:
         if hasattr(self, "_tutorial_engine") and self._tutorial_engine and self._tutorial_engine.is_running:

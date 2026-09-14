@@ -10097,3 +10097,127 @@ msgstr "返回历史"
 
 msgid "History Forward"
 msgstr "前进历史"
+
+msgid "Upgrade to ATBCmder Pro"
+msgstr "升级到 ATBCmder Pro"
+
+msgid "✨ ATBCmder Pro Activated"
+msgstr "✨ 已激活 ATBCmder Pro"
+
+msgid "🎉 Support ATBCmder Development"
+msgstr "🎉 支持 ATBCmder 开发"
+
+msgid ""
+"You have full lifetime access to ATBCmder Pro.\n"
+"Thank you for supporting ATBCmder development!"
+msgstr ""
+"您已拥有 ATBCmder Pro 的终身使用权限。\n"
+"感谢您对 ATBCmder 开发的支持！"
+
+msgid ""
+"You are currently in your 90-day free trial period (%d days remaining).\n"
+"Unlock lifetime access now to support ongoing updates!"
+msgstr ""
+"您当前处于 90 天免费试用期（剩余 %d 天）。\n"
+"现在购买终身授权以支持持续开发！"
+
+msgid ""
+"Your 90-day free trial has expired.\n"
+"All features remain fully functional, but your support allows us to continue building ATBCmder!"
+msgstr ""
+"您的 90 天免费试用期已结束。\n"
+"所有功能仍可正常使用，您的支持将帮助我们持续改进 ATBCmder！"
+
+msgid "Lifetime License — Active"
+msgstr "终身授权 — 已激活"
+
+msgid "Licensed for all your Mac devices on the same Apple ID"
+msgstr "同一 Apple ID 下的所有 Mac 设备均可使用"
+
+msgid "Lifetime License — One-time Purchase"
+msgstr "终身授权 — 一次性购买"
+
+msgid "Valid for all your Mac devices on the same Apple ID"
+msgstr "适用于同一 Apple ID 下的所有 Mac 设备"
+
+msgid "Close dialog"
+msgstr "关闭对话框"
+
+msgid "Dismiss dialog and continue trial"
+msgstr "关闭对话框并继续试用"
+
+msgid "Dismiss dialog"
+msgstr "关闭对话框"
+
+msgid "Restore Purchases"
+msgstr "恢复购买"
+
+msgid "Buy Lifetime License"
+msgstr "购买终身授权"
+
+msgid "Purchase lifetime license via Mac App Store"
+msgstr "通过 Mac App Store 购买终身授权"
+
+msgid "Restore previously purchased license from your Apple ID"
+msgstr "从您的 Apple ID 恢复先前购买的授权"
+
+msgid "Operation failed. Please try again."
+msgstr "操作失败，请重试。"
+
+msgid "Purchase cancelled by user"
+msgstr "用户取消了购买"
+
+msgid "Product not found"
+msgstr "未找到该商品"
+
+msgid "Purchase failed. Please check your network connection."
+msgstr "购买失败，请检查您的网络连接。"
+
+msgid "An unknown error occurred"
+msgstr "发生未知错误"
+
+msgid "StoreKit unavailable in this environment"
+msgstr "当前环境中 StoreKit 不可用"
+
+msgid "&License & Registration..."
+msgstr "授权与注册(&L)..."
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "ATBCmder Pro (Lifetime License) — Click to view"
+msgstr "ATBCmder Pro（终身授权）— 点击查看"
+
+msgid "Trial: %d days"
+msgstr "试用期：%d 天"
+
+msgid "Trial Period — Click to buy or manage license"
+msgstr "试用期 — 点击购买或管理授权"
+
+msgid "Trial Expired - Buy Pro"
+msgstr "试用已过期 - 购买 Pro"
+
+msgid "Trial Expired — Click to buy license"
+msgstr "试用期已过期 — 点击购买授权"
+
+msgid "License: ATBCmder Pro (Lifetime)"
+msgstr "授权：ATBCmder Pro（终身）"
+
+msgid "License: Trial (%d days remaining)"
+msgstr "授权：试用期（剩余 %d 天）"
+
+msgid "License: Trial Expired"
+msgstr "授权：试用已过期"
+
+msgid "License: Unregistered"
+msgstr "授权：未注册"
+
+msgid "Buy Pro..."
+msgstr "购买 Pro..."
+
+msgid "Click to upgrade or manage ATBCmder Pro license"
+msgstr "点击升级或管理 ATBCmder Pro 授权"
+
+msgid "Current license status"
+msgstr "当前授权状态"
+

@@ -1162,6 +1162,10 @@ class MainWindow(QMainWindow):
         self.left_panel.current_model().update_status()
         self.right_panel.current_model().update_status()
 
+        # Retranslate license badge
+        if hasattr(self, '_license_svc') and self._license_svc:
+            self._update_license_badge(self._license_svc.check())
+
     def populate_toolbar(self) -> None:
         """Populate or rebuild toolbar actions, support translation and spacers."""
         # Clean up old actions and associated widgets to prevent memory leaks.
@@ -6776,7 +6780,7 @@ class MainWindow(QMainWindow):
             self._license_badge.setVisible(True)
         elif state == LicenseState.TRIAL_ACTIVE:
             days = self._license_svc.days_remaining()
-            self._license_badge.setText(f" 🟡 {tr('Trial: %d days') % days} ")
+            self._license_badge.setText(f" 🟡 {safe_tr('Trial: %d days', days)} ")
             self._license_badge.setToolTip(tr("Trial Period — Click to buy or manage license"))
             self._license_badge.setStyleSheet(
                 "QLabel { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; margin: 0; }"

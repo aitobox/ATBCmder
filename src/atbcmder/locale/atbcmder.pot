@@ -10103,3 +10103,121 @@ msgstr ""
 
 msgid "History Forward"
 msgstr ""
+
+msgid "Upgrade to ATBCmder Pro"
+msgstr ""
+
+msgid "✨ ATBCmder Pro Activated"
+msgstr ""
+
+msgid "🎉 Support ATBCmder Development"
+msgstr ""
+
+msgid ""
+"You have full lifetime access to ATBCmder Pro.\n"
+"Thank you for supporting ATBCmder development!"
+msgstr ""
+
+msgid ""
+"You are currently in your 90-day free trial period (%d days remaining).\n"
+"Unlock lifetime access now to support ongoing updates!"
+msgstr ""
+
+msgid ""
+"Your 90-day free trial has expired.\n"
+"All features remain fully functional, but your support allows us to continue building ATBCmder!"
+msgstr ""
+
+msgid "Lifetime License — Active"
+msgstr ""
+
+msgid "Licensed for all your Mac devices on the same Apple ID"
+msgstr ""
+
+msgid "Lifetime License — One-time Purchase"
+msgstr ""
+
+msgid "Valid for all your Mac devices on the same Apple ID"
+msgstr ""
+
+msgid "Close dialog"
+msgstr ""
+
+msgid "Dismiss dialog and continue trial"
+msgstr ""
+
+msgid "Dismiss dialog"
+msgstr ""
+
+msgid "Restore Purchases"
+msgstr ""
+
+msgid "Buy Lifetime License"
+msgstr ""
+
+msgid "Purchase lifetime license via Mac App Store"
+msgstr ""
+
+msgid "Restore previously purchased license from your Apple ID"
+msgstr ""
+
+msgid "Operation failed. Please try again."
+msgstr ""
+
+msgid "Purchase cancelled by user"
+msgstr ""
+
+msgid "Product not found"
+msgstr ""
+
+msgid "Purchase failed. Please check your network connection."
+msgstr ""
+
+msgid "An unknown error occurred"
+msgstr ""
+
+msgid "StoreKit unavailable in this environment"
+msgstr ""
+
+msgid "&License & Registration..."
+msgstr ""
+
+msgid "Pro"
+msgstr ""
+
+msgid "ATBCmder Pro (Lifetime License) — Click to view"
+msgstr ""
+
+msgid "Trial: %d days"
+msgstr ""
+
+msgid "Trial Period — Click to buy or manage license"
+msgstr ""
+
+msgid "Trial Expired - Buy Pro"
+msgstr ""
+
+msgid "Trial Expired — Click to buy license"
+msgstr ""
+
+msgid "License: ATBCmder Pro (Lifetime)"
+msgstr ""
+
+msgid "License: Trial (%d days remaining)"
+msgstr ""
+
+msgid "License: Trial Expired"
+msgstr ""
+
+msgid "License: Unregistered"
+msgstr ""
+
+msgid "Buy Pro..."
+msgstr ""
+
+msgid "Click to upgrade or manage ATBCmder Pro license"
+msgstr ""
+
+msgid "Current license status"
+msgstr ""
+

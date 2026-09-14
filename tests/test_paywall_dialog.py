@@ -194,6 +194,37 @@ def test_main_window_toolbar_badge_position_and_click(qapp, monkeypatch):
     win.close()
 
 
+def test_main_window_toolbar_badge_i18n(qapp, monkeypatch):
+    from atbcmder.core import i18n
+    from atbcmder.ui.main_window import MainWindow
+
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_ACTIVE")
+    monkeypatch.setenv("ATB_TRIAL_DAYS_MOCK", "15")
+
+    orig_lang = i18n.detect_system_language()
+    try:
+        i18n.change_language("en")
+        win = MainWindow()
+        win.show()
+        qapp.processEvents()
+        assert "Trial: 15 days" in win._license_badge.text()
+        assert win._license_badge.toolTip() == "Trial Period — Click to buy or manage license"
+
+        i18n.change_language("zh_CN")
+        win.retranslate_ui()
+        assert "试用期：15 天" in win._license_badge.text()
+        assert win._license_badge.toolTip() == "试用期 — 点击购买或管理授权"
+
+        i18n.change_language("zh_TW")
+        win.retranslate_ui()
+        assert "試用期：15 天" in win._license_badge.text()
+        assert win._license_badge.toolTip() == "試用期 — 點擊購買或管理授權"
+        win.close()
+    finally:
+        i18n.change_language(orig_lang)
+
+
+
 
 def test_about_dialog_license_display(qapp, monkeypatch):
     from atbcmder.ui.dialogs import AboutDialog
@@ -208,6 +239,85 @@ def test_about_dialog_license_display(qapp, monkeypatch):
     dlg._update_license_info()
     assert "Pro" in dlg.license_label.text()
     assert dlg.buy_btn.isHidden()
+
+
+def test_about_dialog_license_i18n(qapp, monkeypatch):
+    from atbcmder.core import i18n
+    from atbcmder.ui.dialogs import AboutDialog
+
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_ACTIVE")
+    monkeypatch.setenv("ATB_TRIAL_DAYS_MOCK", "25")
+    orig_lang = i18n.detect_system_language()
+    try:
+        i18n.change_language("zh_CN")
+        dlg = AboutDialog()
+        assert "试用期（剩余 25 天）" in dlg.license_label.text()
+        assert dlg.buy_btn.text() == "购买 Pro..."
+        assert dlg.buy_btn.toolTip() == "点击升级或管理 ATBCmder Pro 授权"
+
+        monkeypatch.setenv("ATB_LICENSE_MOCK", "LICENSED")
+        dlg._update_license_info()
+        assert "ATBCmder Pro（终身）" in dlg.license_label.text()
+        assert dlg.buy_btn.isHidden()
+    finally:
+        i18n.change_language(orig_lang)
+
+
+
+def test_paywall_dialog_retranslate_ui(qapp, monkeypatch):
+    from atbcmder.core import i18n
+    from atbcmder.ui.paywall_dialog import PaywallDialog
+
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_ACTIVE")
+    monkeypatch.setenv("ATB_TRIAL_DAYS_MOCK", "60")
+
+    orig_lang = i18n.detect_system_language()
+    try:
+        i18n.change_language("en")
+        dlg = PaywallDialog()
+        assert dlg.windowTitle() == "Upgrade to ATBCmder Pro"
+        assert dlg.restore_button.text() == "Restore Purchases"
+        assert dlg.purchase_button.text() == "Buy Lifetime License"
+
+        i18n.change_language("zh_CN")
+        dlg.retranslate_ui()
+        assert dlg.windowTitle() == "升级到 ATBCmder Pro"
+        assert dlg.restore_button.text() == "恢复购买"
+        assert dlg.purchase_button.text() == "购买终身授权"
+        assert "支持 ATBCmder 开发" in dlg.title_label.text()
+        assert "60" in dlg.info_label.text()
+
+        i18n.change_language("zh_TW")
+        dlg.retranslate_ui()
+        assert dlg.windowTitle() == "升級到 ATBCmder Pro"
+        assert dlg.restore_button.text() == "回復購買"
+        assert dlg.purchase_button.text() == "購買終身授權"
+        assert "支持 ATBCmder 開發" in dlg.title_label.text()
+    finally:
+        i18n.change_language(orig_lang)
+
+
+def test_license_service_error_i18n(monkeypatch):
+    from atbcmder.core import i18n
+    from atbcmder.core.license_service import get_license_service
+
+    svc = get_license_service()
+    orig_lang = i18n.detect_system_language()
+    try:
+        i18n.change_language("zh_CN")
+        assert svc._translate_error_code(1) == "用户取消了购买"
+        assert svc._translate_error_code(2) == "未找到该商品"
+        assert svc._translate_error_code(3) == "购买失败，请检查您的网络连接。"
+        assert svc._translate_error_code(4) == "发生未知错误"
+
+        i18n.change_language("zh_TW")
+        assert svc._translate_error_code(1) == "使用者取消了購買"
+        assert svc._translate_error_code(2) == "找不到該商品"
+        assert svc._translate_error_code(3) == "購買失敗，請檢查您的網路連線。"
+        assert svc._translate_error_code(4) == "發生未知錯誤"
+    finally:
+        i18n.change_language(orig_lang)
+
 
 
 

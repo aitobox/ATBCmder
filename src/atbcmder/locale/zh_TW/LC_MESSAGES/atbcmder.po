@@ -9788,3 +9788,126 @@ msgstr "確認重設"
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "您確定要還原原廠預設的檔案關聯嗎？"
 
+msgid "Upgrade to ATBCmder Pro"
+msgstr "升級到 ATBCmder Pro"
+
+msgid "✨ ATBCmder Pro Activated"
+msgstr "✨ 已啟用 ATBCmder Pro"
+
+msgid "🎉 Support ATBCmder Development"
+msgstr "🎉 支持 ATBCmder 開發"
+
+msgid ""
+"You have full lifetime access to ATBCmder Pro.\n"
+"Thank you for supporting ATBCmder development!"
+msgstr ""
+"您已擁有 ATBCmder Pro 的終身使用權限。\n"
+"感謝您對 ATBCmder 開發的支持！"
+
+msgid ""
+"You are currently in your 90-day free trial period (%d days remaining).\n"
+"Unlock lifetime access now to support ongoing updates!"
+msgstr ""
+"您目前處於 90 天免費試用期（剩餘 %d 天）。\n"
+"現在購買終身授權以支持持續開發！"
+
+msgid ""
+"Your 90-day free trial has expired.\n"
+"All features remain fully functional, but your support allows us to continue building ATBCmder!"
+msgstr ""
+"您的 90 天免費試用期已結束。\n"
+"所有功能仍可正常使用，您的支持將幫助我們持續改進 ATBCmder！"
+
+msgid "Lifetime License — Active"
+msgstr "終身授權 — 已啟用"
+
+msgid "Licensed for all your Mac devices on the same Apple ID"
+msgstr "同一 Apple ID 下的所有 Mac 裝置均可使用"
+
+msgid "Lifetime License — One-time Purchase"
+msgstr "終身授權 — 一次性購買"
+
+msgid "Valid for all your Mac devices on the same Apple ID"
+msgstr "適用於同一 Apple ID 下的所有 Mac 裝置"
+
+msgid "Close dialog"
+msgstr "關閉對話方塊"
+
+msgid "Dismiss dialog and continue trial"
+msgstr "關閉對話方塊並繼續試用"
+
+msgid "Dismiss dialog"
+msgstr "關閉對話方塊"
+
+msgid "Restore Purchases"
+msgstr "回復購買"
+
+msgid "Buy Lifetime License"
+msgstr "購買終身授權"
+
+msgid "Purchase lifetime license via Mac App Store"
+msgstr "透過 Mac App Store 購買終身授權"
+
+msgid "Restore previously purchased license from your Apple ID"
+msgstr "從您的 Apple ID 回復先前購買的授權"
+
+msgid "Operation failed. Please try again."
+msgstr "操作失敗，請重試。"
+
+msgid "Purchase cancelled by user"
+msgstr "使用者取消了購買"
+
+msgid "Product not found"
+msgstr "找不到該商品"
+
+msgid "Purchase failed. Please check your network connection."
+msgstr "購買失敗，請檢查您的網路連線。"
+
+msgid "An unknown error occurred"
+msgstr "發生未知錯誤"
+
+msgid "StoreKit unavailable in this environment"
+msgstr "目前環境中 StoreKit 不可用"
+
+msgid "&License & Registration..."
+msgstr "授權與註冊(&L)..."
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "ATBCmder Pro (Lifetime License) — Click to view"
+msgstr "ATBCmder Pro（終身授權）— 點擊查看"
+
+msgid "Trial: %d days"
+msgstr "試用期：%d 天"
+
+msgid "Trial Period — Click to buy or manage license"
+msgstr "試用期 — 點擊購買或管理授權"
+
+msgid "Trial Expired - Buy Pro"
+msgstr "試用已過期 - 購買 Pro"
+
+msgid "Trial Expired — Click to buy license"
+msgstr "試用期已過期 — 點擊購買授權"
+
+msgid "License: ATBCmder Pro (Lifetime)"
+msgstr "授權：ATBCmder Pro（終身）"
+
+msgid "License: Trial (%d days remaining)"
+msgstr "授權：試用期（剩餘 %d 天）"
+
+msgid "License: Trial Expired"
+msgstr "授權：試用已過期"
+
+msgid "License: Unregistered"
+msgstr "授權：未註冊"
+
+msgid "Buy Pro..."
+msgstr "購買 Pro..."
+
+msgid "Click to upgrade or manage ATBCmder Pro license"
+msgstr "點擊升級或管理 ATBCmder Pro 授權"
+
+msgid "Current license status"
+msgstr "目前授權狀態"
+

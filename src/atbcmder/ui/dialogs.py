@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.config import Config
-from ..core.i18n import tr
+from ..core.i18n import tr, safe_tr
 from .. import __version__
 from ..core.version_manager import (
     get_release_notes,
@@ -79,22 +79,30 @@ class AboutDialog(QDialog):
             state = service.check()
             if state == LicenseState.LICENSED:
                 self.license_label.setText(f"🟢 {tr('License: ATBCmder Pro (Lifetime)')}")
+                self.license_label.setToolTip(tr("Current license status"))
                 self.buy_btn.setVisible(False)
             elif state == LicenseState.TRIAL_ACTIVE:
                 days = service.days_remaining()
-                self.license_label.setText(f"🟡 {tr('License: Trial (%d days remaining)') % days}")
+                self.license_label.setText(f"🟡 {safe_tr('License: Trial (%d days remaining)', days)}")
+                self.license_label.setToolTip(tr("Current license status"))
                 self.buy_btn.setText(tr("Buy Pro..."))
+                self.buy_btn.setToolTip(tr("Click to upgrade or manage ATBCmder Pro license"))
                 self.buy_btn.setVisible(True)
             elif state == LicenseState.TRIAL_EXPIRED:
                 self.license_label.setText(f"🔴 {tr('License: Trial Expired')}")
+                self.license_label.setToolTip(tr("Current license status"))
                 self.buy_btn.setText(tr("Buy Pro..."))
+                self.buy_btn.setToolTip(tr("Click to upgrade or manage ATBCmder Pro license"))
                 self.buy_btn.setVisible(True)
             else:
                 self.license_label.setText(tr("License: Unregistered"))
+                self.license_label.setToolTip(tr("Current license status"))
                 self.buy_btn.setText(tr("Buy Pro..."))
+                self.buy_btn.setToolTip(tr("Click to upgrade or manage ATBCmder Pro license"))
                 self.buy_btn.setVisible(True)
         except Exception:
             self.license_label.setText("")
+            self.license_label.setToolTip("")
             self.buy_btn.setVisible(False)
 
     def _open_buy_dialog(self) -> None:

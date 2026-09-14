@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QProgressBar,
     QWidget,
 )
-from ..core import i18n
+from ..core.i18n import tr, safe_tr
 from ..core.license_service import get_license_service, LicenseState
 
 
@@ -23,11 +23,11 @@ class PaywallDialog(QDialog):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.service = get_license_service()
-        self.setWindowTitle(i18n.tr("Upgrade to ATBCmder Pro"))
         self.setFixedWidth(460)
         self.setWindowModality(Qt.NonModal)
 
         self._init_ui()
+        self.retranslate_ui()
         self.service.state_changed.connect(self._on_state_changed)
 
     def _init_ui(self) -> None:
@@ -36,60 +36,35 @@ class PaywallDialog(QDialog):
         layout.setSpacing(16)
 
         # Message Body & Title
-        state = self.service.check()
-        if state == LicenseState.LICENSED:
-            title_text = i18n.tr("✨ ATBCmder Pro Activated")
-            info_text = i18n.tr(
-                "You have full lifetime access to ATBCmder Pro.\n"
-                "Thank you for supporting ATBCmder development!"
-            )
-        elif state == LicenseState.TRIAL_ACTIVE:
-            title_text = i18n.tr("🎉 Support ATBCmder Development")
-            days = self.service.days_remaining()
-            info_text = i18n.tr(
-                "You are currently in your 90-day free trial period (%d days remaining).\n"
-                "Unlock lifetime access now to support ongoing updates!"
-            ) % days
-        else:
-            title_text = i18n.tr("🎉 Support ATBCmder Development")
-            info_text = i18n.tr(
-                "Your 90-day free trial has expired.\n"
-                "All features remain fully functional, but your support allows us to continue building ATBCmder!"
-            )
-
-        title_label = QLabel(title_text)
-        title_font = title_label.font()
+        self.title_label = QLabel()
+        title_font = self.title_label.font()
         title_font.setPointSize(16)
         title_font.setBold(True)
-        title_label.setFont(title_font)
-        title_label.setAlignment(Qt.AlignCenter)
-        layout.addWidget(title_label)
+        self.title_label.setFont(title_font)
+        self.title_label.setAlignment(Qt.AlignCenter)
+        layout.addWidget(self.title_label)
 
-        self.info_label = QLabel(info_text)
+        self.info_label = QLabel()
         self.info_label.setWordWrap(True)
         self.info_label.setAlignment(Qt.AlignCenter)
         layout.addWidget(self.info_label)
 
         # Price / License Status Box
-        price_box = QWidget()
-        price_box.setStyleSheet(
+        self.price_box = QWidget()
+        self.price_box.setStyleSheet(
             "background-color: palette(alternate-base); border-radius: 8px; padding: 12px;"
         )
-        price_layout = QVBoxLayout(price_box)
-        if state == LicenseState.LICENSED:
-            price_title = QLabel(i18n.tr("Lifetime License — Active"))
-            price_desc = QLabel(i18n.tr("Licensed for all your Mac devices on the same Apple ID"))
-        else:
-            price_title = QLabel(i18n.tr("Lifetime License — One-time Purchase"))
-            price_desc = QLabel(i18n.tr("Valid for all your Mac devices on the same Apple ID"))
-        price_title.setAlignment(Qt.AlignCenter)
-        font = price_title.font()
+        price_layout = QVBoxLayout(self.price_box)
+        self.price_title = QLabel()
+        self.price_title.setAlignment(Qt.AlignCenter)
+        font = self.price_title.font()
         font.setBold(True)
-        price_title.setFont(font)
-        price_desc.setAlignment(Qt.AlignCenter)
-        price_layout.addWidget(price_title)
-        price_layout.addWidget(price_desc)
-        layout.addWidget(price_box)
+        self.price_title.setFont(font)
+        self.price_desc = QLabel()
+        self.price_desc.setAlignment(Qt.AlignCenter)
+        price_layout.addWidget(self.price_title)
+        price_layout.addWidget(self.price_desc)
+        layout.addWidget(self.price_box)
 
         # Error / Status Label
         self.status_label = QLabel("")
@@ -109,25 +84,19 @@ class PaywallDialog(QDialog):
         button_layout = QHBoxLayout()
         button_layout.setSpacing(10)
 
-        if state == LicenseState.LICENSED:
-            self.later_button = QPushButton(i18n.tr("Close"))
-            self.later_button.clicked.connect(self.accept)
-        else:
-            self.later_button = QPushButton(i18n.tr("Maybe Later"))
-            self.later_button.clicked.connect(self.reject)
+        self.later_button = QPushButton()
+        self.later_button.clicked.connect(self._on_later_clicked)
 
-        self.restore_button = QPushButton(i18n.tr("Restore Purchases"))
+        self.restore_button = QPushButton()
         self.restore_button.clicked.connect(self._on_restore)
 
-        self.purchase_button = QPushButton(i18n.tr("Buy Lifetime License"))
+        self.purchase_button = QPushButton()
         self.purchase_button.setDefault(True)
         self.purchase_button.setStyleSheet(
             "QPushButton { background-color: #007aff; color: white; border-radius: 4px; padding: 6px 12px; font-weight: bold; }"
             "QPushButton:hover { background-color: #0062cc; }"
         )
         self.purchase_button.clicked.connect(self._on_purchase)
-        if state == LicenseState.LICENSED:
-            self.purchase_button.setVisible(False)
 
         button_layout.addWidget(self.later_button)
         button_layout.addStretch()
@@ -135,6 +104,67 @@ class PaywallDialog(QDialog):
         button_layout.addWidget(self.purchase_button)
 
         layout.addLayout(button_layout)
+
+    def retranslate_ui(self) -> None:
+        """Apply localized strings to dialog widgets based on current license state."""
+        self.setWindowTitle(tr("Upgrade to ATBCmder Pro"))
+
+        state = self.service.check()
+        if state == LicenseState.LICENSED:
+            self.title_label.setText(tr("✨ ATBCmder Pro Activated"))
+            self.info_label.setText(
+                tr(
+                    "You have full lifetime access to ATBCmder Pro.\n"
+                    "Thank you for supporting ATBCmder development!"
+                )
+            )
+            self.price_title.setText(tr("Lifetime License — Active"))
+            self.price_desc.setText(tr("Licensed for all your Mac devices on the same Apple ID"))
+            self.later_button.setText(tr("Close"))
+            self.later_button.setToolTip(tr("Close dialog"))
+            self.purchase_button.setVisible(False)
+        elif state == LicenseState.TRIAL_ACTIVE:
+            self.title_label.setText(tr("🎉 Support ATBCmder Development"))
+            days = self.service.days_remaining()
+            self.info_label.setText(
+                safe_tr(
+                    "You are currently in your 90-day free trial period (%d days remaining).\n"
+                    "Unlock lifetime access now to support ongoing updates!",
+                    days,
+                )
+            )
+            self.price_title.setText(tr("Lifetime License — One-time Purchase"))
+            self.price_desc.setText(tr("Valid for all your Mac devices on the same Apple ID"))
+            self.later_button.setText(tr("Maybe Later"))
+            self.later_button.setToolTip(tr("Dismiss dialog and continue trial"))
+            self.purchase_button.setText(tr("Buy Lifetime License"))
+            self.purchase_button.setToolTip(tr("Purchase lifetime license via Mac App Store"))
+            self.purchase_button.setVisible(True)
+        else:
+            self.title_label.setText(tr("🎉 Support ATBCmder Development"))
+            self.info_label.setText(
+                tr(
+                    "Your 90-day free trial has expired.\n"
+                    "All features remain fully functional, but your support allows us to continue building ATBCmder!"
+                )
+            )
+            self.price_title.setText(tr("Lifetime License — One-time Purchase"))
+            self.price_desc.setText(tr("Valid for all your Mac devices on the same Apple ID"))
+            self.later_button.setText(tr("Maybe Later"))
+            self.later_button.setToolTip(tr("Dismiss dialog"))
+            self.purchase_button.setText(tr("Buy Lifetime License"))
+            self.purchase_button.setToolTip(tr("Purchase lifetime license via Mac App Store"))
+            self.purchase_button.setVisible(True)
+
+        self.restore_button.setText(tr("Restore Purchases"))
+        self.restore_button.setToolTip(tr("Restore previously purchased license from your Apple ID"))
+
+    def _on_later_clicked(self) -> None:
+        state = self.service.check()
+        if state == LicenseState.LICENSED:
+            self.accept()
+        else:
+            self.reject()
 
     def _set_loading(self, loading: bool) -> None:
         self.purchase_button.setEnabled(not loading)
@@ -157,7 +187,7 @@ class PaywallDialog(QDialog):
         if success:
             self.accept()
         else:
-            self.status_label.setText(error_msg or i18n.tr("Operation failed. Please try again."))
+            self.status_label.setText(error_msg or tr("Operation failed. Please try again."))
             self.status_label.setVisible(True)
 
     def done(self, r: int) -> None:
@@ -170,3 +200,5 @@ class PaywallDialog(QDialog):
     def _on_state_changed(self, state: LicenseState) -> None:
         if state == LicenseState.LICENSED:
             self.accept()
+        else:
+            self.retranslate_ui()

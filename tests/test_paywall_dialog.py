@@ -116,3 +116,43 @@ def test_paywall_dialog_fixed_width(qapp, monkeypatch):
     dialog = PaywallDialog()
     assert dialog.minimumWidth() == 460
     assert dialog.maximumWidth() == 460
+
+
+def test_paywall_done_disconnects_state_changed(qapp, monkeypatch):
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_EXPIRED")
+    dialog = PaywallDialog()
+    accepted = []
+    dialog.accepted.connect(lambda: accepted.append(True))
+    dialog.done(0)
+
+    # Emitting state_changed should no longer trigger dialog.accept
+    dialog.service.state_changed.emit(LicenseState.LICENSED)
+    assert len(accepted) == 0
+
+
+def test_main_window_status_bar_and_badge_visibility(qapp, monkeypatch):
+    from atbcmder.ui.main_window import MainWindow
+
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "LICENSED")
+    win = MainWindow()
+    assert not win.statusBar().isVisible()
+    assert win._license_badge.isHidden()
+
+    win._update_license_badge(LicenseState.TRIAL_ACTIVE)
+    assert win.statusBar().isVisible()
+    assert not win._license_badge.isHidden()
+    assert "Trial:" in win._license_badge.text()
+
+    win._update_license_badge(LicenseState.TRIAL_EXPIRED)
+    assert win.statusBar().isVisible()
+    assert not win._license_badge.isHidden()
+    assert "Trial Expired" in win._license_badge.text()
+
+    win._update_license_badge(LicenseState.LICENSED)
+    assert not win.statusBar().isVisible()
+    assert win._license_badge.isHidden()
+
+    win._update_license_badge(LicenseState.UNKNOWN)
+    assert not win.statusBar().isVisible()
+    assert win._license_badge.isHidden()
+

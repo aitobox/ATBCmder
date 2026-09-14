@@ -143,6 +143,13 @@ class PaywallDialog(QDialog):
             self.status_label.setText(error_msg or i18n.tr("Operation failed. Please try again."))
             self.status_label.setVisible(True)
 
+    def done(self, r: int) -> None:
+        try:
+            self.service.state_changed.disconnect(self._on_state_changed)
+        except (RuntimeError, TypeError):
+            pass
+        super().done(r)
+
     def _on_state_changed(self, state: LicenseState) -> None:
         if state == LicenseState.LICENSED:
             self.accept()

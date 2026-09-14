@@ -6677,11 +6677,14 @@ class MainWindow(QMainWindow):
             days = self._license_svc.days_remaining()
             self._license_badge.setText(f" 🟡 {tr('Trial: %d days') % days} ")
             self._license_badge.setVisible(True)
+            self.statusBar().setVisible(True)
         elif state == LicenseState.TRIAL_EXPIRED:
             self._license_badge.setText(f" 🔴 {tr('Trial Expired - Buy Pro')} ")
             self._license_badge.setVisible(True)
+            self.statusBar().setVisible(True)
         else:
             self._license_badge.setVisible(False)
+            self.statusBar().setVisible(False)
 
     def closeEvent(self, event) -> None:
         if hasattr(self, "_tutorial_engine") and self._tutorial_engine and self._tutorial_engine.is_running:

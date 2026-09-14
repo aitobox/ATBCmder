@@ -133,6 +133,7 @@ class SFTPVFS(BaseNetworkVFS):
         url: VFSURL,
         password: str = "",
         host_key_callback: Optional[HostKeyCallback] = None,
+        private_key: str = "",
     ) -> None:
         super().__init__(url, password)
         self._ssh = None   # type: Any
@@ -140,6 +141,9 @@ class SFTPVFS(BaseNetworkVFS):
         self._host_key_callback: HostKeyCallback = (
             host_key_callback or _default_host_key_callback
         )
+        # Path to an SSH private key file (overrides password auth when set).
+        self._private_key: str = private_key or getattr(url, "private_key", "")
+
 
     def connect(self) -> bool:
         try:
@@ -176,13 +180,22 @@ class SFTPVFS(BaseNetworkVFS):
             pw = self._password or ""
             port = self._port or 22
 
-            self._ssh.connect(
-                hostname=self._url.host,
-                port=port,
-                username=user,
-                password=pw,
-                timeout=self.CONNECT_TIMEOUT,
-            )
+            connect_kwargs: dict[str, Any] = {
+                "hostname": self._url.host,
+                "port": port,
+                "username": user,
+                "timeout": self.CONNECT_TIMEOUT,
+            }
+            # Issue 2: prefer private-key auth when a key file is configured.
+            if self._private_key and os.path.isfile(self._private_key):
+                connect_kwargs["key_filename"] = self._private_key
+                # Still supply password for encrypted keys or password fallback.
+                if pw:
+                    connect_kwargs["password"] = pw
+            else:
+                connect_kwargs["password"] = pw
+
+            self._ssh.connect(**connect_kwargs)
             self._sftp = self._ssh.open_sftp()
             self._connected = True
             return True
@@ -264,13 +277,34 @@ class SFTPVFS(BaseNetworkVFS):
             return None
 
     @_handle_sftp_errors
-    def download(self, remote_path: str, local_path: str) -> bool:
-        self._sftp.get(remote_path, local_path)
+    def download(
+        self,
+        remote_path: str,
+        local_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
+        """Download *remote_path* to *local_path*.
+
+        Issue 3: *progress_callback(bytes_transferred, total_bytes)* is called
+        periodically by paramiko during the transfer, allowing the caller
+        (e.g. NetworkTransferWorker) to update live progress.
+        """
+        self._sftp.get(remote_path, local_path, callback=progress_callback)
         return True
 
     @_handle_sftp_errors
-    def upload(self, local_path: str, remote_path: str) -> bool:
-        self._sftp.put(local_path, remote_path)
+    def upload(
+        self,
+        local_path: str,
+        remote_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
+        """Upload *local_path* to *remote_path*.
+
+        Issue 3: *progress_callback(bytes_transferred, total_bytes)* is called
+        periodically by paramiko during the transfer.
+        """
+        self._sftp.put(local_path, remote_path, callback=progress_callback)
         return True
 
     @_handle_sftp_errors

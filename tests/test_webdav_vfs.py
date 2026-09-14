@@ -149,3 +149,43 @@ def test_mkdir(webdav_vfs, mock_client):
 def test_rename(webdav_vfs, mock_client):
     assert webdav_vfs.rename("/remote/f1.txt", "/remote/f2.txt") is True
     mock_client.move.assert_called_with(remote_path_from="/remote/f1.txt", remote_path_to="/remote/f2.txt")
+
+
+# ---------------------------------------------------------------------------
+# Regression test — Issue 8: WebDAV connect failure resets _connected to False
+# ---------------------------------------------------------------------------
+
+def test_connect_failure_resets_connected_state(mock_client_class):
+    """Regression for Issue 8: if connect() raises internally, _connected must
+    be reset to False by the error handler so is_connected returns False.
+    Without the fix, _connected could stay True from a previous call.
+    """
+    url = VFSURL(
+        scheme="webdav",
+        user="user",
+        password="pw",
+        host="dav.example.com",
+        port=80,
+        path="/"
+    )
+    vfs = WebDAVVFS(url)
+
+    # First successful connect (sets _connected = True)
+    good_client = MagicMock()
+    mock_client_class.return_value = good_client
+    assert vfs.connect() is True
+    assert vfs.is_connected is True
+
+    # Now simulate a re-connect where Client.__init__ succeeds but check() raises
+    bad_client = MagicMock()
+    bad_client.check.side_effect = Exception("Network error")
+    bad_client.list.side_effect = Exception("Network error")
+    mock_client_class.return_value = bad_client
+
+    result = vfs.connect()
+    # connect() should return False and _connected must be False
+    assert result is False
+    assert vfs.is_connected is False, (
+        "_connected must be False after a failed connect(); "
+        "the _handle_webdav_errors decorator must call self.close()"
+    )

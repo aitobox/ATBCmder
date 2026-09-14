@@ -159,3 +159,87 @@ class TestDriverRegistry:
         assert driver is not None
         assert isinstance(driver, BaseNetworkVFS)
         assert driver.is_connected is False
+
+
+# ---------------------------------------------------------------------------
+# Regression tests — Issue 1: VFSSessionCache uses cm.get_password(label)
+# ---------------------------------------------------------------------------
+
+class TestSessionCachePasswordResolution:
+    """Regression for Issue 1: session_cache.get_or_connect() must retrieve
+    passwords from keyring via cm.get_password(label), not from conn.password
+    (which is intentionally always empty in ConnectionConfig after loading).
+    """
+
+    def test_get_or_connect_reads_password_from_keyring(self, tmp_path, monkeypatch):
+        from unittest.mock import MagicMock, patch
+        from atbcmder.vfs.session_cache import _VFSSessionCache
+        from atbcmder.vfs.base_network import VFSURL
+
+        cache = _VFSSessionCache()
+
+        url_obj_captured = []
+
+        def fake_create_driver(url_obj, **kwargs):
+            url_obj_captured.append(url_obj)
+            driver = MagicMock()
+            driver.is_connected = True
+            driver.connect.return_value = True
+            return driver
+
+        fake_conn = MagicMock()
+        fake_conn.scheme = "sftp"
+        fake_conn.host = "host.example.com"
+        fake_conn.user = "alice"
+        fake_conn.port = 22
+
+        fake_cm = MagicMock()
+        fake_cm.list_connections.return_value = [fake_conn]
+        # get_password() returns the real secret from keyring
+        fake_cm.get_password.return_value = "keyring_secret"
+
+        # ConnectionManager is lazily imported inside get_or_connect — patch it
+        # at its definition module so the local `from ... import` picks up the mock.
+        with patch("atbcmder.vfs.session_cache.create_driver", side_effect=fake_create_driver), \
+             patch("atbcmder.vfs.connection_manager.ConnectionManager", return_value=fake_cm):
+            result = cache.get_or_connect("vfs://sftp://alice@host.example.com:22/home")
+
+        # Verify password was resolved via get_password(), not conn.password
+        assert url_obj_captured, "create_driver was not called"
+        resolved_url = url_obj_captured[0]
+        # get_password must have been called (proves we used the keyring path)
+        fake_cm.get_password.assert_called_once()
+        assert resolved_url.password == "keyring_secret"
+
+    def test_get_or_connect_skips_empty_keyring_password(self, tmp_path, monkeypatch):
+        """When get_password returns '' the cache should still attempt to connect
+        (just without a password), rather than breaking."""
+        from unittest.mock import MagicMock, patch
+        from atbcmder.vfs.session_cache import _VFSSessionCache
+
+        cache = _VFSSessionCache()
+        connected_without_pw = []
+
+        def fake_create_driver(url_obj, **kwargs):
+            connected_without_pw.append(url_obj.password)
+            driver = MagicMock()
+            driver.is_connected = True
+            driver.connect.return_value = True
+            return driver
+
+        fake_conn = MagicMock()
+        fake_conn.scheme = "sftp"
+        fake_conn.host = "host.example.com"
+        fake_conn.user = "alice"
+        fake_conn.port = 22
+
+        fake_cm = MagicMock()
+        fake_cm.list_connections.return_value = [fake_conn]
+        fake_cm.get_password.return_value = ""  # nothing in keyring
+
+        with patch("atbcmder.vfs.session_cache.create_driver", side_effect=fake_create_driver), \
+             patch("atbcmder.vfs.connection_manager.ConnectionManager", return_value=fake_cm):
+            cache.get_or_connect("vfs://sftp://alice@host.example.com:22/home")
+
+        # Should still have attempted connection (with empty password)
+        assert connected_without_pw == [""]

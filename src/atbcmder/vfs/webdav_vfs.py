@@ -21,6 +21,7 @@ except Exception:
     pass
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
+from atbcmder.core.i18n import tr
 
 logger = logging.getLogger(__name__)
 
@@ -36,12 +37,16 @@ def _handle_webdav_errors(func: Callable) -> Callable:
             err_msg = str(e)
             logger.error("WebDAV error in %s: %s", func.__name__, err_msg)
             self.last_error = err_msg
+            # Issue 8: if connect() raises, ensure _connected is reset to False.
+            if func.__name__ == "connect":
+                self.close()
             if func.__name__ == "listdir":
                 return []
             if func.__name__ == "stat":
                 return None
             return False
     return wrapper
+
 
 
 def _parse_time(time_str: str | None) -> float:
@@ -219,7 +224,7 @@ class WebDAVVFS(BaseNetworkVFS):
         # Check if directory is empty to avoid accidental recursive deletion
         entries = self.listdir(path)
         if entries:
-            self.last_error = "Directory not empty"
+            self.last_error = tr("Directory not empty")
             return False
         self._client.clean(target)
         return True

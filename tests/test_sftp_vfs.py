@@ -324,10 +324,29 @@ def test_transfer(mock_ssh_client):
     vfs.connect()
 
     assert vfs.upload("/local/path", "/remote/path") is True
-    mock_sftp.put.assert_called_once_with("/local/path", "/remote/path")
+    # callback=None is passed through to paramiko.put
+    mock_sftp.put.assert_called_once_with("/local/path", "/remote/path", callback=None)
 
     assert vfs.download("/remote/path", "/local/path") is True
-    mock_sftp.get.assert_called_once_with("/remote/path", "/local/path")
+    mock_sftp.get.assert_called_once_with("/remote/path", "/local/path", callback=None)
+
+
+def test_transfer_with_progress_callback(mock_ssh_client):
+    """Issue 3: download/upload must forward progress_callback to paramiko."""
+    mock_cls, mock_ssh, mock_sftp = mock_ssh_client
+
+    url = parse_vfs_url("vfs://sftp://user@host/")
+    vfs = SFTPVFS(url)
+    vfs.connect()
+
+    cb = MagicMock()
+
+    assert vfs.upload("/local/path", "/remote/path", progress_callback=cb) is True
+    mock_sftp.put.assert_called_once_with("/local/path", "/remote/path", callback=cb)
+
+    mock_sftp.reset_mock()
+    assert vfs.download("/remote/path", "/local/path", progress_callback=cb) is True
+    mock_sftp.get.assert_called_once_with("/remote/path", "/local/path", callback=cb)
 
 
 def test_error_handling(mock_ssh_client):
@@ -346,3 +365,54 @@ def test_error_handling(mock_ssh_client):
     mock_sftp.stat.side_effect = OSError("Error")
     assert vfs.stat("/remote/test.txt") is None
 
+
+# ---------------------------------------------------------------------------
+# Regression test — Issue 2: SFTP private key authentication
+# ---------------------------------------------------------------------------
+
+def test_connect_with_private_key(mock_ssh_client, tmp_path):
+    """Regression for Issue 2: when private_key is supplied, key_filename must
+    be passed to ssh.connect() instead of only a password."""
+    mock_cls, mock_ssh, mock_sftp = mock_ssh_client
+
+    key_file = tmp_path / "id_rsa"
+    key_file.write_text("fake key content")
+
+    url = parse_vfs_url("vfs://sftp://user@host/")
+    vfs = SFTPVFS(url, password="pw", private_key=str(key_file))
+    result = vfs.connect()
+
+    assert result is True
+    call_kwargs = mock_ssh.connect.call_args[1]
+    assert "key_filename" in call_kwargs, "key_filename must be passed when private_key is set"
+    assert call_kwargs["key_filename"] == str(key_file)
+    # password is still supplied (for encrypted keys / fallback)
+    assert call_kwargs.get("password") == "pw"
+
+
+def test_connect_without_private_key_uses_password_only(mock_ssh_client):
+    """When private_key is not set, connect uses password-only auth."""
+    mock_cls, mock_ssh, mock_sftp = mock_ssh_client
+
+    url = parse_vfs_url("vfs://sftp://user@host/")
+    vfs = SFTPVFS(url, password="secret")
+    result = vfs.connect()
+
+    assert result is True
+    call_kwargs = mock_ssh.connect.call_args[1]
+    assert "key_filename" not in call_kwargs, "key_filename must NOT be passed without private_key"
+    assert call_kwargs.get("password") == "secret"
+
+
+def test_connect_with_nonexistent_key_falls_back_to_password(mock_ssh_client):
+    """When private_key points to a missing file, fall back to password-only."""
+    mock_cls, mock_ssh, mock_sftp = mock_ssh_client
+
+    url = parse_vfs_url("vfs://sftp://user@host/")
+    vfs = SFTPVFS(url, password="secret", private_key="/no/such/file.pem")
+    result = vfs.connect()
+
+    assert result is True
+    call_kwargs = mock_ssh.connect.call_args[1]
+    assert "key_filename" not in call_kwargs
+    assert call_kwargs.get("password") == "secret"

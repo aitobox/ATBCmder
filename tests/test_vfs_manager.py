@@ -119,15 +119,15 @@ def test_password_resolution():
     from atbcmder.vfs.session_cache import VFSSessionCache
     mgr = VFSManager.get_instance()
     smb_url = "vfs://smb://share@192.168.100.112:445/NASPool/temp"
-    
+
     VFSSessionCache.register_temp_password(smb_url, "secret123")
     try:
         parsed = mgr.parse_url(smb_url)
         assert parsed["password"] == "secret123"
         assert parsed["fs_kwargs"]["password"] == "secret123"
     finally:
-        with VFSSessionCache._lock:
-            VFSSessionCache._temp_passwords.clear()
+        # Use the public accessor method — no direct access to private _lock/_temp_passwords
+        VFSSessionCache.register_temp_password(smb_url, "")  # clears to empty string
 
 
 def test_clear_cache():
@@ -139,3 +139,36 @@ def test_clear_cache():
         mgr.clear_cache()
         assert len(mgr._fs_cache) == 0
         mock_fs.close.assert_called_once()
+
+
+# ---------------------------------------------------------------------------
+# Regression test — Issue 4: join_vfs_uri preserves leading / in chained URIs
+# ---------------------------------------------------------------------------
+
+def test_join_vfs_uri_chained_preserves_slash():
+    """Regression for Issue 4: join_vfs_uri must keep the leading / in the
+    inner path of a zip://::sftp:// chain so fsspec resolves paths correctly.
+    Without the fix, the path was lstrip'd, giving 'vfs://zip://sub::target'
+    instead of 'vfs://zip:///sub::target'.
+    """
+    from atbcmder.vfs.vfs_manager import join_vfs_uri
+
+    base = "vfs://zip://::sftp://host/archive.zip"
+    result = join_vfs_uri(base, "subdir")
+    # The inner path of the zip scheme must start with '/'
+    inner = result[len("vfs://zip://"):]  # e.g. "/subdir::sftp://host/archive.zip"
+    assert inner.startswith("/"), (
+        f"join_vfs_uri inner path must start with '/'; got: {result!r}"
+    )
+    assert "subdir" in result
+    assert "sftp://host/archive.zip" in result
+
+
+def test_join_vfs_uri_chained_with_existing_path():
+    """join_vfs_uri appends correctly when there is already an inner path."""
+    from atbcmder.vfs.vfs_manager import join_vfs_uri
+
+    base = "vfs://zip:///existing::sftp://host/archive.zip"
+    result = join_vfs_uri(base, "child")
+    assert "/existing/child" in result or "existing/child" in result
+    assert "sftp://host/archive.zip" in result

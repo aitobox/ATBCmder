@@ -472,7 +472,9 @@ def join_vfs_uri(base_vfs_uri: str, name: str) -> str:
         scheme, inner_path = prefix.split("://", 1) if "://" in prefix else (prefix, "")
         if inner_path.startswith("//"):
             inner_path = inner_path[2:]
-        new_path = posixpath.join("/" + inner_path, name.lstrip("/")).lstrip("/")
+        # Issue 4 fix: preserve the leading "/" so fsspec resolves the path correctly.
+        # e.g. join_vfs_uri("vfs://zip://::sftp://host/a.zip", "sub") -> "vfs://zip:///sub::sftp://host/a.zip"
+        new_path = posixpath.join("/" + inner_path, name.lstrip("/"))
         return f"vfs://{scheme}://{new_path}::{target}"
         
     if "://" not in rest:
@@ -505,18 +507,16 @@ def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> st
         from atbcmder.vfs.session_cache import VFSSessionCache
         from atbcmder.vfs.connection_manager import ConnectionManager
 
-        # 1. Look in VFSSessionCache._temp_passwords
-        with VFSSessionCache._lock:
-            for key, pwd in VFSSessionCache._temp_passwords.items():
-                if pwd and matches(key):
-                    return pwd
+        # 1. Look in VFSSessionCache temp passwords (via public accessor)
+        for key, pwd in VFSSessionCache.iter_temp_password_items():
+            if pwd and matches(key):
+                return pwd
 
-        # 2. Look in VFSSessionCache._sessions active connected drivers
-        with VFSSessionCache._lock:
-            for key, driver in VFSSessionCache._sessions.items():
-                if matches(key):
-                    if hasattr(driver, "url_obj") and getattr(driver.url_obj, "password", None):
-                        return driver.url_obj.password
+        # 2. Look in VFSSessionCache active connected drivers (via public accessor)
+        for key, driver in VFSSessionCache.iter_session_items():
+            if matches(key):
+                if hasattr(driver, "url_obj") and getattr(driver.url_obj, "password", None):
+                    return driver.url_obj.password
 
         # 3. Look in ConnectionManager saved connections
         cm = ConnectionManager()

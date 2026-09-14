@@ -165,10 +165,13 @@ class SambaMounter(BaseNetworkVFS):
         if self.local_mount_path and not self._is_external_mount:
             if not os.path.ismount(self.local_mount_path):
                 try:
-                    os.rmdir(self.local_mount_path)
+                    # Issue 5: use rmtree to fully remove the temp dir even if
+                    # umount left behind hidden/lock files inside it.
+                    shutil.rmtree(self.local_mount_path, ignore_errors=True)
                 except Exception:
                     pass
             self.local_mount_path = None
+
 
     @property
     def is_connected(self) -> bool:
@@ -180,20 +183,22 @@ class SambaMounter(BaseNetworkVFS):
 
     def _get_local_path(self, remote_path: str) -> str:
         """Convert a remote path to a local absolute path in the mount point."""
+        from atbcmder.core.i18n import tr
         if not self.local_mount_path or not self.is_connected:
-            raise RuntimeError("Not connected")
-        
+            raise RuntimeError(tr("Not connected"))
+
         # Strip the share name from the remote path if present
         if remote_path.startswith(f"/{self._share}"):
             subpath = remote_path[len(f"/{self._share}"):].lstrip('/')
         else:
             subpath = remote_path.lstrip('/')
-            
+
         base_path = os.path.abspath(self.local_mount_path)
         final_path = os.path.abspath(os.path.join(base_path, subpath))
         if os.path.commonpath([base_path, final_path]) != base_path:
             raise ValueError(f"Path traversal detected: {remote_path}")
         return final_path
+
 
     def listdir(self, path: str = "") -> list[RemoteEntry]:
         path = path or self._url.path

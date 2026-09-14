@@ -5,6 +5,7 @@ from typing import Optional
 from atbcmder.vfs.base_network import BaseNetworkVFS, parse_vfs_url
 from atbcmder.vfs.registry import create_driver
 
+
 class _VFSSessionCache:
     def __init__(self):
         self._sessions: dict[str, BaseNetworkVFS] = {}
@@ -19,34 +20,63 @@ class _VFSSessionCache:
             return f"{url_obj.scheme}://{user_part}{url_obj.host}:{url_obj.port}/{share}"
         return f"{url_obj.scheme}://{user_part}{url_obj.host}:{url_obj.port}"
 
-    def register_temp_password(self, uri: str, password: str):
+    def register_temp_password(self, uri: str, password: str) -> None:
         url_obj = parse_vfs_url(uri)
         if url_obj:
             key = self._get_key(url_obj)
             with self._lock:
                 self._temp_passwords[key] = password
 
+    # --- Issue 6: public accessor methods (avoids callers touching private attrs) ---
+
+    def get_temp_password(self, key: str) -> str:
+        """Return the temporary (session-only) password for *key*, or empty string."""
+        with self._lock:
+            return self._temp_passwords.get(key, "")
+
+    def get_driver_password(self, key: str) -> str:
+        """Return the password stored on an active driver for *key*, or empty string."""
+        with self._lock:
+            driver = self._sessions.get(key)
+            if driver and hasattr(driver, "url_obj"):
+                return getattr(driver.url_obj, "password", "") or ""
+        return ""
+
+    def iter_temp_password_items(self) -> list[tuple[str, str]]:
+        """Return a snapshot list of (key, password) pairs from _temp_passwords."""
+        with self._lock:
+            return list(self._temp_passwords.items())
+
+    def iter_session_items(self) -> list[tuple[str, BaseNetworkVFS]]:
+        """Return a snapshot list of (key, driver) pairs from _sessions."""
+        with self._lock:
+            return list(self._sessions.items())
+
     def get_or_connect(self, uri: str) -> Optional[BaseNetworkVFS]:
         url_obj = parse_vfs_url(uri)
         if not url_obj:
             return None
-            
+
         key = self._get_key(url_obj)
         if not url_obj.password:
             with self._lock:
                 if key in self._temp_passwords:
                     url_obj.password = self._temp_passwords[key]
 
+        # Issue 1 fix: look up password from ConnectionManager via get_password(label)
+        # which reads from keyring — conn.password is intentionally never loaded from XML.
         if not url_obj.password:
             try:
                 from atbcmder.vfs.connection_manager import ConnectionManager
-                for conn in ConnectionManager().list_connections():
-                    if (conn.scheme == url_obj.scheme and 
-                        conn.host == url_obj.host and 
-                        (conn.user == url_obj.user or (not conn.user and not url_obj.user)) and
-                        conn.port == url_obj.port):
-                        if conn.password:
-                            url_obj.password = conn.password
+                cm = ConnectionManager()
+                for conn in cm.list_connections():
+                    if (conn.scheme == url_obj.scheme and
+                            conn.host == url_obj.host and
+                            (conn.user == url_obj.user or (not conn.user and not url_obj.user)) and
+                            conn.port == url_obj.port):
+                        pwd = cm.get_password(conn.label)  # reads from keyring
+                        if pwd:
+                            url_obj.password = pwd
                             break
             except Exception:
                 pass
@@ -97,12 +127,13 @@ class _VFSSessionCache:
         if driver:
             driver.close()
 
-    def close_all(self):
+    def close_all(self) -> None:
         with self._lock:
             drivers_to_close = list(self._sessions.values())
             self._sessions.clear()
-        
+
         for driver in drivers_to_close:
             driver.close()
+
 
 VFSSessionCache = _VFSSessionCache()

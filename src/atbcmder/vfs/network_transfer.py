@@ -8,6 +8,7 @@ from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
+from atbcmder.core.i18n import tr
 from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
 
@@ -235,7 +236,7 @@ class NetworkTransferWorker(BaseTransferWorker):
         dest_vfs, dest_path = self._get_vfs_and_path(self._dest_dir)
 
         if dest_is_vfs and not dest_vfs:
-            message = "Failed to connect to destination VFS"
+            message = tr("Failed to connect to destination VFS")
             log_operation(
                 message,
                 [LogCategory.FILESYSTEM_PLUGINS],

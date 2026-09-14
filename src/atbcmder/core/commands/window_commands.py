@@ -37,6 +37,7 @@ _COMMANDS = [
     ("cm_MinimizeWindow", "Minimize window", [], "Main", ""),
     ("cm_RestoreWindow", "Restore window", [], "Main", ""),
     ("cm_FullScreen", "Toggle full screen", ['F11'], "Main", "view-fullscreen"),
+    ("cm_License", "License and Registration", [], "Main", "dialog-password"),
     ("cm_About", "About ATBCmder", [], "Main", "help-about"),
     ("cm_Exit", "Exit application", ['F10', 'Alt+F4', 'Alt+X'], "Main", "application-exit"),
 ]

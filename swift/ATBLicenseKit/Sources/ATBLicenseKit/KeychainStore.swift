@@ -19,7 +19,7 @@ public final class KeychainStore {
     private init() {}
 
     private func hardwareUUID() -> String {
-        let service = IOServiceGetMatchingService(kIOMasterPortDefault, 
+        let service = IOServiceGetMatchingService(kIOMainPortDefault, 
             IOServiceMatching("IOPlatformExpertDevice"))
         defer { IOObjectRelease(service) }
         guard let uuidData = IORegistryEntryCreateCFProperty(service, 

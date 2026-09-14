@@ -40,6 +40,22 @@ class AboutDialog(QDialog):
         self.title_label.setFont(font)
 
         self.ver_label = QLabel(f"{tr('Version:')} {__version__}", self)
+
+        # License Info & Action
+        self.license_layout = QHBoxLayout()
+        self.license_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.license_layout.setSpacing(10)
+        self.license_label = QLabel(self)
+        self.buy_btn = QPushButton(tr("Buy Pro..."), self)
+        self.buy_btn.setStyleSheet(
+            "QPushButton { background-color: #007aff; color: white; border-radius: 4px; padding: 3px 10px; font-weight: bold; }"
+            "QPushButton:hover { background-color: #0062cc; }"
+        )
+        self.buy_btn.clicked.connect(self._open_buy_dialog)
+        self.license_layout.addWidget(self.license_label)
+        self.license_layout.addWidget(self.buy_btn)
+        self._update_license_info()
+
         self.desc_label = QLabel(tr("A dual-pane file manager for macOS."), self)
         self.author_label = QLabel(tr("Inspired by ATBCmder / Total Commander."), self)
 
@@ -50,10 +66,45 @@ class AboutDialog(QDialog):
 
         layout.addWidget(self.title_label)
         layout.addWidget(self.ver_label)
+        layout.addLayout(self.license_layout)
         layout.addWidget(self.desc_label)
         layout.addWidget(self.author_label)
         layout.addSpacing(10)
         layout.addWidget(self.ok_btn, alignment=Qt.AlignmentFlag.AlignCenter)
+
+    def _update_license_info(self) -> None:
+        try:
+            from ..core.license_service import LicenseState, get_license_service
+            service = get_license_service()
+            state = service.check()
+            if state == LicenseState.LICENSED:
+                self.license_label.setText(f"🟢 {tr('License: ATBCmder Pro (Lifetime)')}")
+                self.buy_btn.setVisible(False)
+            elif state == LicenseState.TRIAL_ACTIVE:
+                days = service.days_remaining()
+                self.license_label.setText(f"🟡 {tr('License: Trial (%d days remaining)') % days}")
+                self.buy_btn.setText(tr("Buy Pro..."))
+                self.buy_btn.setVisible(True)
+            elif state == LicenseState.TRIAL_EXPIRED:
+                self.license_label.setText(f"🔴 {tr('License: Trial Expired')}")
+                self.buy_btn.setText(tr("Buy Pro..."))
+                self.buy_btn.setVisible(True)
+            else:
+                self.license_label.setText(tr("License: Unregistered"))
+                self.buy_btn.setText(tr("Buy Pro..."))
+                self.buy_btn.setVisible(True)
+        except Exception:
+            self.license_label.setText("")
+            self.buy_btn.setVisible(False)
+
+    def _open_buy_dialog(self) -> None:
+        try:
+            from .paywall_dialog import PaywallDialog
+            dlg = PaywallDialog(self)
+            dlg.exec()
+            self._update_license_info()
+        except Exception:
+            pass
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("About ATBCmder"))
@@ -61,6 +112,7 @@ class AboutDialog(QDialog):
         self.ver_label.setText(f"{tr('Version:')} {__version__}")
         self.desc_label.setText(tr("A dual-pane file manager for macOS."))
         self.author_label.setText(tr("Inspired by ATBCmder / Total Commander."))
+        self._update_license_info()
         self.ok_btn.setText(tr("OK"))
 
 

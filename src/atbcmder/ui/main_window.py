@@ -2013,6 +2013,10 @@ class MainWindow(QMainWindow):
         add_act("cm_VisitHomePage", act_visit)
         help_menu.addSeparator()
 
+        act_license = QAction(tr("&License & Registration..."), self)
+        act_license.triggered.connect(self.cmd_License)
+        help_menu.addAction(act_license)
+        add_act("cm_License", act_license)
 
         act_about = QAction(tr("&About"), self)
         act_about.triggered.connect(self.cmd_About)
@@ -6717,6 +6721,9 @@ class MainWindow(QMainWindow):
     # License badge helpers
     # ------------------------------------------------------------------
 
+    def cmd_License(self) -> None:
+        self._open_paywall_dialog()
+
     def _open_paywall_dialog(self) -> None:
         from .paywall_dialog import PaywallDialog
         dlg = PaywallDialog(self)
@@ -6724,13 +6731,20 @@ class MainWindow(QMainWindow):
 
     def _update_license_badge(self, state: object) -> None:
         from ..core.license_service import LicenseState
-        if state == LicenseState.TRIAL_ACTIVE:
+        if state == LicenseState.LICENSED:
+            self._license_badge.setText(f" 🟢 {tr('Pro')} ")
+            self._license_badge.setToolTip(tr("ATBCmder Pro (Lifetime License) — Click to view"))
+            self._license_badge.setVisible(True)
+            self.statusBar().setVisible(True)
+        elif state == LicenseState.TRIAL_ACTIVE:
             days = self._license_svc.days_remaining()
             self._license_badge.setText(f" 🟡 {tr('Trial: %d days') % days} ")
+            self._license_badge.setToolTip(tr("Trial Period — Click to buy or manage license"))
             self._license_badge.setVisible(True)
             self.statusBar().setVisible(True)
         elif state == LicenseState.TRIAL_EXPIRED:
             self._license_badge.setText(f" 🔴 {tr('Trial Expired - Buy Pro')} ")
+            self._license_badge.setToolTip(tr("Trial Expired — Click to buy license"))
             self._license_badge.setVisible(True)
             self.statusBar().setVisible(True)
         else:

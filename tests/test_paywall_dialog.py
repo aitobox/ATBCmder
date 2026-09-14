@@ -134,10 +134,18 @@ def test_paywall_done_disconnects_state_changed(qapp, monkeypatch):
     assert len(accepted) == 0
 
 
+def test_paywall_dialog_when_already_licensed(qapp, monkeypatch):
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "LICENSED")
+    dialog = PaywallDialog()
+    assert dialog.purchase_button.isHidden()
+    assert "lifetime" in dialog.info_label.text().lower()
+    assert dialog.later_button.text() != ""
+
+
 def test_main_window_status_bar_and_badge_visibility(qapp, monkeypatch):
     from atbcmder.ui.main_window import MainWindow
 
-    monkeypatch.setenv("ATB_LICENSE_MOCK", "LICENSED")
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "UNKNOWN")
     win = MainWindow()
     assert win.statusBar().isHidden()
     assert win._license_badge.isHidden()
@@ -153,11 +161,28 @@ def test_main_window_status_bar_and_badge_visibility(qapp, monkeypatch):
     assert "Trial Expired" in win._license_badge.text()
 
     win._update_license_badge(LicenseState.LICENSED)
-    assert win.statusBar().isHidden()
-    assert win._license_badge.isHidden()
+    assert not win.statusBar().isHidden()
+    assert not win._license_badge.isHidden()
+    assert "Pro" in win._license_badge.text()
 
     win._update_license_badge(LicenseState.UNKNOWN)
     assert win.statusBar().isHidden()
     assert win._license_badge.isHidden()
+
+
+def test_about_dialog_license_display(qapp, monkeypatch):
+    from atbcmder.ui.dialogs import AboutDialog
+
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_ACTIVE")
+    monkeypatch.setenv("ATB_TRIAL_DAYS_MOCK", "42")
+    dlg = AboutDialog()
+    assert "42" in dlg.license_label.text()
+    assert not dlg.buy_btn.isHidden()
+
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "LICENSED")
+    dlg._update_license_info()
+    assert "Pro" in dlg.license_label.text()
+    assert dlg.buy_btn.isHidden()
+
 
 

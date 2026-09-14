@@ -35,8 +35,29 @@ class PaywallDialog(QDialog):
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(16)
 
-        # Header Icon & Title
-        title_label = QLabel(i18n.tr("🎉 Support ATBCmder Development"))
+        # Message Body & Title
+        state = self.service.check()
+        if state == LicenseState.LICENSED:
+            title_text = i18n.tr("✨ ATBCmder Pro Activated")
+            info_text = i18n.tr(
+                "You have full lifetime access to ATBCmder Pro.\n"
+                "Thank you for supporting ATBCmder development!"
+            )
+        elif state == LicenseState.TRIAL_ACTIVE:
+            title_text = i18n.tr("🎉 Support ATBCmder Development")
+            days = self.service.days_remaining()
+            info_text = i18n.tr(
+                "You are currently in your 90-day free trial period (%d days remaining).\n"
+                "Unlock lifetime access now to support ongoing updates!"
+            ) % days
+        else:
+            title_text = i18n.tr("🎉 Support ATBCmder Development")
+            info_text = i18n.tr(
+                "Your 90-day free trial has expired.\n"
+                "All features remain fully functional, but your support allows us to continue building ATBCmder!"
+            )
+
+        title_label = QLabel(title_text)
         title_font = title_label.font()
         title_font.setPointSize(16)
         title_font.setBold(True)
@@ -44,37 +65,27 @@ class PaywallDialog(QDialog):
         title_label.setAlignment(Qt.AlignCenter)
         layout.addWidget(title_label)
 
-        # Message Body
-        state = self.service.check()
-        if state == LicenseState.TRIAL_ACTIVE:
-            days = self.service.days_remaining()
-            info_text = i18n.tr(
-                "You are currently in your 90-day free trial period (%d days remaining).\n"
-                "Unlock lifetime access now to support ongoing updates!"
-            ) % days
-        else:
-            info_text = i18n.tr(
-                "Your 90-day free trial has expired.\n"
-                "All features remain fully functional, but your support allows us to continue building ATBCmder!"
-            )
-
         self.info_label = QLabel(info_text)
         self.info_label.setWordWrap(True)
         self.info_label.setAlignment(Qt.AlignCenter)
         layout.addWidget(self.info_label)
 
-        # Price Box
+        # Price / License Status Box
         price_box = QWidget()
         price_box.setStyleSheet(
             "background-color: palette(alternate-base); border-radius: 8px; padding: 12px;"
         )
         price_layout = QVBoxLayout(price_box)
-        price_title = QLabel(i18n.tr("Lifetime License — One-time Purchase"))
+        if state == LicenseState.LICENSED:
+            price_title = QLabel(i18n.tr("Lifetime License — Active"))
+            price_desc = QLabel(i18n.tr("Licensed for all your Mac devices on the same Apple ID"))
+        else:
+            price_title = QLabel(i18n.tr("Lifetime License — One-time Purchase"))
+            price_desc = QLabel(i18n.tr("Valid for all your Mac devices on the same Apple ID"))
         price_title.setAlignment(Qt.AlignCenter)
         font = price_title.font()
         font.setBold(True)
         price_title.setFont(font)
-        price_desc = QLabel(i18n.tr("Valid for all your Mac devices on the same Apple ID"))
         price_desc.setAlignment(Qt.AlignCenter)
         price_layout.addWidget(price_title)
         price_layout.addWidget(price_desc)
@@ -98,8 +109,12 @@ class PaywallDialog(QDialog):
         button_layout = QHBoxLayout()
         button_layout.setSpacing(10)
 
-        self.later_button = QPushButton(i18n.tr("Maybe Later"))
-        self.later_button.clicked.connect(self.reject)
+        if state == LicenseState.LICENSED:
+            self.later_button = QPushButton(i18n.tr("Close"))
+            self.later_button.clicked.connect(self.accept)
+        else:
+            self.later_button = QPushButton(i18n.tr("Maybe Later"))
+            self.later_button.clicked.connect(self.reject)
 
         self.restore_button = QPushButton(i18n.tr("Restore Purchases"))
         self.restore_button.clicked.connect(self._on_restore)
@@ -111,6 +126,8 @@ class PaywallDialog(QDialog):
             "QPushButton:hover { background-color: #0062cc; }"
         )
         self.purchase_button.clicked.connect(self._on_purchase)
+        if state == LicenseState.LICENSED:
+            self.purchase_button.setVisible(False)
 
         button_layout.addWidget(self.later_button)
         button_layout.addStretch()

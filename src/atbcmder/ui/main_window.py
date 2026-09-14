@@ -558,6 +558,17 @@ class MainWindow(QMainWindow):
         _sb.setSizeGripEnabled(False)
         _sb.hide()
 
+        # Setup license status badge
+        self._license_badge = QLabel()
+        self._license_badge.setCursor(Qt.PointingHandCursor)
+        self._license_badge.mousePressEvent = lambda e: self._open_paywall_dialog()
+        self.statusBar().addPermanentWidget(self._license_badge)
+
+        from ..core.license_service import get_license_service, LicenseState
+        self._license_svc = get_license_service()
+        self._license_svc.state_changed.connect(self._update_license_badge)
+        self._update_license_badge(self._license_svc.check())
+
         # Initialize and build Main Toolbar
         self.main_toolbar = QToolBar("Main Toolbar", self)
         self.main_toolbar.setObjectName("MainToolBar")
@@ -6650,6 +6661,27 @@ class MainWindow(QMainWindow):
             import time as _time
             _time.sleep(0.1)
             elapsed += 100
+
+    # ------------------------------------------------------------------
+    # License badge helpers
+    # ------------------------------------------------------------------
+
+    def _open_paywall_dialog(self) -> None:
+        from .paywall_dialog import PaywallDialog
+        dlg = PaywallDialog(self)
+        dlg.exec()
+
+    def _update_license_badge(self, state: object) -> None:
+        from ..core.license_service import LicenseState
+        if state == LicenseState.TRIAL_ACTIVE:
+            days = self._license_svc.days_remaining()
+            self._license_badge.setText(f" 🟡 {tr('Trial: %d days') % days} ")
+            self._license_badge.setVisible(True)
+        elif state == LicenseState.TRIAL_EXPIRED:
+            self._license_badge.setText(f" 🔴 {tr('Trial Expired - Buy Pro')} ")
+            self._license_badge.setVisible(True)
+        else:
+            self._license_badge.setVisible(False)
 
     def closeEvent(self, event) -> None:
         if hasattr(self, "_tutorial_engine") and self._tutorial_engine and self._tutorial_engine.is_running:

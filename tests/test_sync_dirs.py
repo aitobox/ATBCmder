@@ -406,10 +406,15 @@ class TestSyncDialogUI:
 
         # Trigger compare
         dlg._on_compare()
-        qtbot.waitUntil(lambda: dlg.comp_worker is not None and not dlg.comp_worker.isRunning(), timeout=3000)
+        # Wait until the worker finishes AND the main thread processes the signal and populates the table
+        qtbot.waitUntil(
+            lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 2,
+            timeout=10000,
+        )
 
         assert len(dlg.diffs) == 2
         assert dlg.table.rowCount() == 2
+        dlg.close()
 
     def test_dialog_operation_cycling(self, qtbot, twin_dirs):
         left, right = twin_dirs
@@ -419,19 +424,26 @@ class TestSyncDialogUI:
         qtbot.addWidget(dlg)
 
         dlg._on_compare()
-        qtbot.waitUntil(lambda: dlg.comp_worker is not None and not dlg.comp_worker.isRunning(), timeout=3000)
+        qtbot.waitUntil(
+            lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 1,
+            timeout=10000,
+        )
 
         assert dlg.table.rowCount() == 1
+        assert dlg.table.item(0, 3) is not None
         # Initial operation is OP_COPY_RIGHT ("->")
         assert dlg.table.item(0, 3).text() == OP_COPY_RIGHT
 
         # Double click col 3 (Direction) -> OP_COPY_LEFT ("<-")
         dlg._on_cell_double_clicked(0, 3)
+        assert dlg.table.item(0, 3) is not None
         assert dlg.table.item(0, 3).text() == OP_COPY_LEFT
 
         # Double click col 3 again -> OP_DO_NOTHING ("--")
         dlg._on_cell_double_clicked(0, 3)
+        assert dlg.table.item(0, 3) is not None
         assert dlg.table.item(0, 3).text() == OP_DO_NOTHING
+        dlg.close()
 
     def test_dialog_asymmetric_checkbox_updates_table(self, qtbot, twin_dirs):
         left, right = twin_dirs
@@ -442,14 +454,20 @@ class TestSyncDialogUI:
 
         # In symmetric mode, right-only is OP_COPY_LEFT
         dlg._on_compare()
-        qtbot.waitUntil(lambda: dlg.comp_worker is not None and not dlg.comp_worker.isRunning(), timeout=3000)
+        qtbot.waitUntil(
+            lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 1,
+            timeout=10000,
+        )
 
+        assert dlg.table.item(0, 3) is not None
         assert dlg.table.item(0, 3).text() == OP_COPY_LEFT
 
         # Toggle asymmetric checkbox
         dlg.asymmetric_cb.setChecked(True)
         # Should now be OP_DELETE_RIGHT ("X-")
+        assert dlg.table.item(0, 3) is not None
         assert dlg.table.item(0, 3).text() == OP_DELETE_RIGHT
+        dlg.close()
 
     def test_dialog_has_synced_accept_behavior(self, qtbot, twin_dirs):
         left, right = twin_dirs
@@ -460,4 +478,5 @@ class TestSyncDialogUI:
         dlg.has_synced = True
         dlg.close()
         assert dlg.result() == SyncDirsDialog.DialogCode.Accepted
+
 

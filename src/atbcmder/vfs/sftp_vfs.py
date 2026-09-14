@@ -118,9 +118,10 @@ def _handle_sftp_errors(func: F) -> F:
             return False
         try:
             return func(self, *args, **kwargs)
-        except (IOError, OSError, paramiko.SSHException) as e:
+        except (IOError, OSError, EOFError, paramiko.SSHException) as e:
             logger.error("SFTP error in %s: %s", func.__name__, e)
             self.last_error = str(e)
+            self._connected = False
             return False
     return cast(F, wrapper)
 
@@ -143,6 +144,17 @@ class SFTPVFS(BaseNetworkVFS):
         )
         # Path to an SSH private key file (overrides password auth when set).
         self._private_key: str = private_key or getattr(url, "private_key", "")
+
+    @property
+    def is_connected(self) -> bool:
+        """Liveness check for SFTP connection."""
+        if not self._connected or not self._ssh:
+            return False
+        transport = self._ssh.get_transport()
+        if not transport or not transport.is_active():
+            self._connected = False
+            return False
+        return True
 
 
     def connect(self) -> bool:

@@ -23,7 +23,8 @@ class PaywallDialog(QDialog):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.service = get_license_service()
-        self.setFixedWidth(460)
+        self.setFixedWidth(560)
+        self.setMinimumHeight(340)
         self.setWindowModality(Qt.NonModal)
 
         self._init_ui()
@@ -32,8 +33,8 @@ class PaywallDialog(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(16)
+        layout.setContentsMargins(32, 28, 32, 28)
+        layout.setSpacing(18)
 
         # Message Body & Title
         self.title_label = QLabel()
@@ -47,21 +48,30 @@ class PaywallDialog(QDialog):
         self.info_label = QLabel()
         self.info_label.setWordWrap(True)
         self.info_label.setAlignment(Qt.AlignCenter)
+        info_font = self.info_label.font()
+        info_font.setPointSize(13)
+        self.info_label.setFont(info_font)
         layout.addWidget(self.info_label)
 
         # Price / License Status Box
         self.price_box = QWidget()
+        self.price_box.setObjectName("PriceBox")
         self.price_box.setStyleSheet(
-            "background-color: palette(alternate-base); border-radius: 8px; padding: 12px;"
+            "#PriceBox { background-color: palette(alternate-base); border-radius: 8px; }"
         )
         price_layout = QVBoxLayout(self.price_box)
+        price_layout.setContentsMargins(20, 16, 20, 16)
+        price_layout.setSpacing(8)
+
         self.price_title = QLabel()
         self.price_title.setAlignment(Qt.AlignCenter)
-        font = self.price_title.font()
-        font.setBold(True)
-        self.price_title.setFont(font)
+        self.price_title.setStyleSheet("font-weight: bold; font-size: 14px;")
+
         self.price_desc = QLabel()
         self.price_desc.setAlignment(Qt.AlignCenter)
+        self.price_desc.setStyleSheet("font-size: 13px;")
+        self.price_desc.setWordWrap(True)
+
         price_layout.addWidget(self.price_title)
         price_layout.addWidget(self.price_desc)
         layout.addWidget(self.price_box)
@@ -82,18 +92,24 @@ class PaywallDialog(QDialog):
 
         # Action Buttons
         button_layout = QHBoxLayout()
-        button_layout.setSpacing(10)
+        button_layout.setSpacing(12)
 
         self.later_button = QPushButton()
+        self.later_button.setStyleSheet(
+            "QPushButton { border-radius: 6px; padding: 6px 14px; font-size: 13px; min-height: 20px; }"
+        )
         self.later_button.clicked.connect(self._on_later_clicked)
 
         self.restore_button = QPushButton()
+        self.restore_button.setStyleSheet(
+            "QPushButton { border-radius: 6px; padding: 6px 14px; font-size: 13px; min-height: 20px; }"
+        )
         self.restore_button.clicked.connect(self._on_restore)
 
         self.purchase_button = QPushButton()
         self.purchase_button.setDefault(True)
         self.purchase_button.setStyleSheet(
-            "QPushButton { background-color: #007aff; color: white; border-radius: 4px; padding: 6px 12px; font-weight: bold; }"
+            "QPushButton { background-color: #007aff; color: white; border-radius: 6px; padding: 6px 16px; font-weight: bold; font-size: 13px; min-height: 20px; }"
             "QPushButton:hover { background-color: #0062cc; }"
         )
         self.purchase_button.clicked.connect(self._on_purchase)

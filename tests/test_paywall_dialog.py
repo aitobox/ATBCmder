@@ -118,8 +118,9 @@ def test_paywall_has_correct_window_title(qapp, monkeypatch):
 def test_paywall_dialog_fixed_width(qapp, monkeypatch):
     monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_EXPIRED")
     dialog = PaywallDialog()
-    assert dialog.minimumWidth() == 460
-    assert dialog.maximumWidth() == 460
+    assert dialog.minimumWidth() == 560
+    assert dialog.maximumWidth() == 560
+    assert dialog.minimumHeight() >= 340
 
 
 def test_paywall_done_disconnects_state_changed(qapp, monkeypatch):

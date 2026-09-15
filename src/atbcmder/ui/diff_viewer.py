@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.differ import (
     BinaryDiffer, DiffHunk, DiffType, TextDiffResult, TextDiffer,
+    compute_inline_diff,
 )
 from atbcmder.core.i18n import tr
 
@@ -56,12 +57,17 @@ _ACTIVE_COLORS_DARK = {
     DiffType.CHANGED: QColor(130, 110, 45),  # active dark amber bg
 }
 
-_COLORS = _COLORS_LIGHT
+# Richer colors for inline character/word differences within changed lines
+_INLINE_COLORS_LIGHT = {
+    DiffType.ADDED:   QColor("#abf2bc"),
+    DiffType.REMOVED: QColor("#fbaab2"),
+    DiffType.CHANGED: QColor("#ffd54f"),
+}
 
-_LINE_COLORS = {
-    DiffType.ADDED:   QColor("#28a745"),   # green text
-    DiffType.REMOVED: QColor("#d73a49"),   # red text
-    DiffType.CHANGED: QColor("#e36209"),   # orange text
+_INLINE_COLORS_DARK = {
+    DiffType.ADDED:   QColor(55, 120, 70),
+    DiffType.REMOVED: QColor(135, 50, 60),
+    DiffType.CHANGED: QColor(130, 110, 45),
 }
 
 
@@ -97,6 +103,7 @@ class DiffEditor(QPlainTextEdit):
         font.setStyleHint(QFont.StyleHint.Monospace)
         self.setFont(font)
         self._line_formats: dict[int, QTextCharFormat] = {}
+        self._inline_selections: list[QTextEdit.ExtraSelection] = []
         self._modified = False
         self._suppress_modified = False
         self.textChanged.connect(self._on_text_changed)
@@ -207,10 +214,12 @@ class DiffEditor(QPlainTextEdit):
     def apply_hunks(self, hunks: list[DiffHunk], active_idx: int = -1) -> None:
         """Apply diff highlighting to the current text, giving active_idx distinct emphasis."""
         self._line_formats.clear()
+        self._inline_selections.clear()
         doc = self.document()
         is_dark = self._is_dark_theme()
         normal_colors = _COLORS_DARK if is_dark else _COLORS_LIGHT
         active_colors = _ACTIVE_COLORS_DARK if is_dark else _ACTIVE_COLORS_LIGHT
+        inline_colors = _INLINE_COLORS_DARK if is_dark else _INLINE_COLORS_LIGHT
 
         for idx, hunk in enumerate(hunks):
             if self._side == "left":
@@ -227,6 +236,7 @@ class DiffEditor(QPlainTextEdit):
 
             fmt = QTextCharFormat()
             fmt.setBackground(bg)
+            fmt.setProperty(QTextFormat.Property.FullWidthSelection, True)
             if is_active:
                 fmt.setFontWeight(QFont.Weight.Bold)
 
@@ -235,6 +245,40 @@ class DiffEditor(QPlainTextEdit):
                 if not block.isValid():
                     continue
                 self._line_formats[line_no] = fmt
+
+            # Inline word/character diff highlighting for changed lines
+            if hunk.diff_type == DiffType.CHANGED and hunk.left_lines and hunk.right_lines:
+                inline_bg = inline_colors.get(DiffType.CHANGED)
+                if inline_bg:
+                    inline_fmt = QTextCharFormat()
+                    inline_fmt.setBackground(inline_bg)
+                    if is_active:
+                        inline_fmt.setFontWeight(QFont.Weight.Bold)
+
+                    num_lines = min(len(hunk.left_lines), len(hunk.right_lines))
+                    for k in range(num_lines):
+                        line_no = (hunk.left_start - 1 + k) if self._side == "left" else (hunk.right_start - 1 + k)
+                        block = doc.findBlockByNumber(line_no)
+                        if not block.isValid():
+                            continue
+
+                        l_str = hunk.left_lines[k]
+                        r_str = hunk.right_lines[k]
+                        l_ranges, r_ranges = compute_inline_diff(l_str, r_str)
+                        ranges = l_ranges if self._side == "left" else r_ranges
+
+                        block_pos = block.position()
+                        block_len = block.length()
+                        for char_start, char_end in ranges:
+                            if char_start >= block_len:
+                                continue
+                            sel = QTextEdit.ExtraSelection()
+                            sel.format = inline_fmt
+                            cursor = QTextCursor(doc)
+                            cursor.setPosition(block_pos + char_start)
+                            cursor.setPosition(block_pos + min(char_end, block_len), QTextCursor.MoveMode.KeepAnchor)
+                            sel.cursor = cursor
+                            self._inline_selections.append(sel)
 
         self._refresh_extra_selections()
 
@@ -273,11 +317,14 @@ class DiffEditor(QPlainTextEdit):
             sel.cursor.movePosition(QTextCursor.MoveOperation.EndOfBlock,
                                     QTextCursor.MoveMode.KeepAnchor)
             selections.append(sel)
+        # Overlay inline word diff highlights on top of whole line highlights
+        selections.extend(self._inline_selections)
         self.setExtraSelections(selections)
 
     def clear_highlights(self) -> None:
         """Remove all highlighting."""
         self._line_formats.clear()
+        self._inline_selections.clear()
         self.setExtraSelections([])
 
     def goto_line(self, line_no: int) -> None:
@@ -376,6 +423,11 @@ class DiffViewerDialog(QDialog):
 
         self._toolbar.addSeparator()
 
+        self._btn_first = QPushButton(tr("⏮ First"))
+        self._btn_first.setToolTip(tr("First difference (Ctrl+Home)"))
+        self._btn_first.clicked.connect(self._goto_first_hunk)
+        self._toolbar.addWidget(self._btn_first)
+
         self._btn_prev = QPushButton(tr("← Prev"))
         self._btn_prev.setToolTip(tr("Previous difference (Ctrl+Up / Alt+Up)"))
         self._btn_prev.clicked.connect(self._goto_prev_hunk)
@@ -385,6 +437,11 @@ class DiffViewerDialog(QDialog):
         self._btn_next.setToolTip(tr("Next difference (Ctrl+Down / Alt+Down)"))
         self._btn_next.clicked.connect(self._goto_next_hunk)
         self._toolbar.addWidget(self._btn_next)
+
+        self._btn_last = QPushButton(tr("⏭ Last"))
+        self._btn_last.setToolTip(tr("Last difference (Ctrl+End)"))
+        self._btn_last.clicked.connect(self._goto_last_hunk)
+        self._toolbar.addWidget(self._btn_last)
 
         self._btn_refresh = QPushButton(tr("🔄 Re-compare"))
         self._btn_refresh.setToolTip(tr("Recalculate differences (F5 / Ctrl+R)"))
@@ -464,6 +521,10 @@ class DiffViewerDialog(QDialog):
         self._status.showMessage(tr("Ready"))
 
     def _setup_shortcuts(self) -> None:
+        QShortcut(QKeySequence("Ctrl+Home"), self, self._goto_first_hunk)
+        QShortcut(QKeySequence("Ctrl+End"), self, self._goto_last_hunk)
+        QShortcut(QKeySequence("Alt+Home"), self, self._goto_first_hunk)
+        QShortcut(QKeySequence("Alt+End"), self, self._goto_last_hunk)
         QShortcut(QKeySequence("Ctrl+Up"), self, self._goto_prev_hunk)
         QShortcut(QKeySequence("Ctrl+Down"), self, self._goto_next_hunk)
         QShortcut(QKeySequence("Alt+Up"), self, self._goto_prev_hunk)
@@ -561,8 +622,8 @@ class DiffViewerDialog(QDialog):
         """Handle binary files by running BinaryDiffer and disabling text editing/saving."""
         differ = BinaryDiffer()
         bd = differ.compare(self._left_path, self._right_path)
-        hash_left = differ._file_hash(self._left_path)
-        hash_right = differ._file_hash(self._right_path)
+        hash_left = differ.file_hash(self._left_path)
+        hash_right = differ.file_hash(self._right_path)
 
         if bd.identical:
             msg = tr("Binary files are identical")
@@ -692,12 +753,17 @@ class DiffViewerDialog(QDialog):
             if initial:
                 self._show_current_hunk()
 
+        if initial and hasattr(self, "_debounce_timer"):
+            self._debounce_timer.stop()
+
         self._update_nav_buttons()
         self._update_save_buttons()
 
     def _on_editor_text_changed(self) -> None:
         """Triggered on text edit; restarts the debounce timer for re-diff."""
         if not getattr(self, "_debounce_timer", None):
+            return
+        if getattr(self._editor_left, "_suppress_modified", False) or getattr(self._editor_right, "_suppress_modified", False):
             return
         self._debounce_timer.start()
 
@@ -712,6 +778,18 @@ class DiffViewerDialog(QDialog):
     # ------------------------------------------------------------------
     # Navigation
     # ------------------------------------------------------------------
+
+    def _goto_first_hunk(self) -> None:
+        if not self._result or not self._result.hunks:
+            return
+        self._current_hunk_idx = 0
+        self._show_current_hunk()
+
+    def _goto_last_hunk(self) -> None:
+        if not self._result or not self._result.hunks:
+            return
+        self._current_hunk_idx = len(self._result.hunks) - 1
+        self._show_current_hunk()
 
     def _goto_prev_hunk(self) -> None:
         if not self._result or not self._result.hunks:
@@ -750,8 +828,10 @@ class DiffViewerDialog(QDialog):
 
     def _update_nav_buttons(self) -> None:
         has_hunks = bool(self._result and self._result.hunks)
+        self._btn_first.setEnabled(has_hunks)
         self._btn_prev.setEnabled(has_hunks)
         self._btn_next.setEnabled(has_hunks)
+        self._btn_last.setEnabled(has_hunks)
         has_active_hunk = has_hunks and (0 <= self._current_hunk_idx < len(self._result.hunks))
         can_copy_l2r = has_active_hunk and not self._right_truncated and not self._right_binary
         can_copy_r2l = has_active_hunk and not self._left_truncated and not self._left_binary
@@ -796,7 +876,11 @@ class DiffViewerDialog(QDialog):
         else:
             src_lines = l_lines[hunk.left_start - 1 : hunk.left_end]
 
+        if hasattr(self, "_debounce_timer"):
+            self._debounce_timer.stop()
         self._editor_right.replace_hunk(hunk.right_start, hunk.right_end, src_lines)
+        if hasattr(self, "_debounce_timer"):
+            self._debounce_timer.stop()
         self._compare(initial=False, preserve_near_line=(hunk.left_start, "left"))
         if self._result and self._result.hunks:
             self._show_current_hunk()
@@ -815,7 +899,11 @@ class DiffViewerDialog(QDialog):
         else:
             src_lines = r_lines[hunk.right_start - 1 : hunk.right_end]
 
+        if hasattr(self, "_debounce_timer"):
+            self._debounce_timer.stop()
         self._editor_left.replace_hunk(hunk.left_start, hunk.left_end, src_lines)
+        if hasattr(self, "_debounce_timer"):
+            self._debounce_timer.stop()
         self._compare(initial=False, preserve_near_line=(hunk.right_start, "right"))
         if self._result and self._result.hunks:
             self._show_current_hunk()

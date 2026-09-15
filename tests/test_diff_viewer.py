@@ -298,6 +298,14 @@ class TestDiffEditingAndCopying:
 
 
 class TestDiffViewerSafetyAndUX:
+    @pytest.fixture(autouse=True)
+    def auto_discard_changes(self):
+        from unittest.mock import patch
+        from PySide6.QtWidgets import QMessageBox
+        with patch("atbcmder.ui.diff_viewer.QMessageBox.question", return_value=QMessageBox.StandardButton.Discard), \
+             patch("PySide6.QtWidgets.QMessageBox.question", return_value=QMessageBox.StandardButton.Discard):
+            yield
+
     def test_max_diff_lines_cap(self):
         from atbcmder.core.differ import TextDiffer
         assert TextDiffer.MAX_DIFF_LINES == 100000
@@ -415,4 +423,72 @@ class TestDiffViewerSafetyAndUX:
 
         dlg._editor_left.horizontalScrollBar().setValue(20)
         assert dlg._syncing_hscroll is False
+        dlg.close()
+
+    def test_goto_first_and_last_hunk(self, qapp, tmp_path):
+        f_left = tmp_path / "left.txt"
+        f_right = tmp_path / "right.txt"
+        f_left.write_text("a1\nb\nc1\nd\ne1\n")
+        f_right.write_text("a2\nb\nc2\nd\ne2\n")
+
+        dlg = DiffViewerDialog(str(f_left), str(f_right))
+        assert len(dlg._result.hunks) == 3
+
+        # Jump to last hunk
+        dlg._goto_last_hunk()
+        assert dlg._current_hunk_idx == 2
+        assert "3 of 3" in dlg._lbl_hunk.text()
+
+        # Jump to first hunk
+        dlg._goto_first_hunk()
+        assert dlg._current_hunk_idx == 0
+        assert "1 of 3" in dlg._lbl_hunk.text()
+        dlg.close()
+
+    def test_inline_word_diff_highlighting(self, qapp):
+        from atbcmder.core.differ import DiffHunk, DiffType
+        editor = DiffEditor("left")
+        lines = ["hello AAA world"]
+        hunks = [DiffHunk(
+            diff_type=DiffType.CHANGED,
+            left_start=1, left_end=1,
+            right_start=1, right_end=1,
+            left_lines=["hello AAA world"],
+            right_lines=["hello BBB world"],
+        )]
+        editor.set_lines(lines, hunks)
+        # Should have line format and inline selection
+        assert 0 in editor._line_formats
+        assert len(editor._inline_selections) > 0
+        sel = editor._inline_selections[0]
+        assert sel.cursor.selectedText() == "AAA"
+
+    def test_extra_selection_full_width(self, qapp):
+        from PySide6.QtGui import QTextFormat
+        from atbcmder.core.differ import DiffHunk, DiffType
+        editor = DiffEditor("left")
+        editor.set_lines(["test line"], [
+            DiffHunk(
+                diff_type=DiffType.ADDED,
+                left_start=1, left_end=1,
+                right_start=1, right_end=1,
+                left_lines=["test line"],
+            )
+        ])
+        fmt = editor._line_formats[0]
+        assert fmt.boolProperty(QTextFormat.Property.FullWidthSelection) is True
+
+    def test_copy_hunk_stops_debounce_timer(self, qapp, tmp_path):
+        f_left = tmp_path / "left.txt"
+        f_right = tmp_path / "right.txt"
+        f_left.write_text("line A\n")
+        f_right.write_text("line B\n")
+
+        dlg = DiffViewerDialog(str(f_left), str(f_right))
+        assert dlg._debounce_timer.isActive() is False
+        dlg._copy_left_to_right()
+        # Debounce timer should NOT be running after copy
+        assert dlg._debounce_timer.isActive() is False
+        dlg._editor_left.set_modified(False)
+        dlg._editor_right.set_modified(False)
         dlg.close()

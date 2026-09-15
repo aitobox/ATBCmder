@@ -114,6 +114,29 @@ def detect_file_attributes(path: str) -> tuple[bool, str, str]:
     return is_binary, encoding, newline
 
 
+def compute_inline_diff(left_str: str, right_str: str) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+    """Compute character ranges of differences between two strings.
+
+    Returns (left_diff_ranges, right_diff_ranges) where each range is (char_start, char_end).
+    """
+    if left_str == right_str:
+        return [], []
+
+    matcher = difflib.SequenceMatcher(None, left_str, right_str, autojunk=False)
+    left_ranges: list[tuple[int, int]] = []
+    right_ranges: list[tuple[int, int]] = []
+
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            continue
+        if i1 < i2:
+            left_ranges.append((i1, i2))
+        if j1 < j2:
+            right_ranges.append((j1, j2))
+
+    return left_ranges, right_ranges
+
+
 class TextDiffer:
     """Text file comparison using ``difflib``."""
 
@@ -121,12 +144,14 @@ class TextDiffer:
     MAX_DIFF_LINES = 100000  # Safe cap to prevent SequenceMatcher O(N^2) GUI freezes
 
     @classmethod
-    def read_file_safe(cls, path: str) -> tuple[list[str], str, str, bool, bool]:
+    def read_file_safe(cls, path: str, encoding: str | None = None) -> tuple[list[str], str, str, bool, bool]:
         """Safely read lines from file with attributes.
 
         Returns (lines, encoding, newline, is_binary, is_truncated).
         """
-        is_binary, encoding, newline = detect_file_attributes(path)
+        is_binary, detected_enc, newline = detect_file_attributes(path)
+        if encoding is None:
+            encoding = detected_enc
         if is_binary:
             return [], encoding, newline, True, False
 
@@ -164,19 +189,37 @@ class TextDiffer:
         self._ignore_case = ignore_case
         self._ignore_blank = ignore_blank
 
-    def diff_files(self, left_path: str, right_path: str, encoding: str = "utf-8") -> TextDiffResult:
+    def diff_files(self, left_path: str, right_path: str, encoding: str | None = None) -> TextDiffResult:
         """Compare two text files and return structured diff."""
         left_lines = self._read_lines(left_path, encoding)
         right_lines = self._read_lines(right_path, encoding)
 
         return self.diff_lines(left_lines, right_lines, left_path, right_path)
 
+    @staticmethod
+    def _map_range(idx1: int, idx2: int, index_map: list[int], total_lines: int) -> tuple[int, int]:
+        """Convert filtered slice [idx1:idx2] back to original 0-indexed slice [orig_i1:orig_i2]."""
+        if idx1 == idx2:
+            if not index_map:
+                pos = 0
+            elif idx1 <= 0:
+                pos = 0
+            elif idx1 >= len(index_map):
+                pos = total_lines
+            else:
+                pos = index_map[idx1]
+            return pos, pos
+        else:
+            orig_1 = index_map[idx1]
+            orig_2 = index_map[idx2 - 1] + 1
+            return orig_1, orig_2
+
     def diff_lines(self, left_lines: list[str], right_lines: list[str],
                    left_path: str = "", right_path: str = "") -> TextDiffResult:
         """Compare two pre-read line lists."""
         # Apply filters
-        cmp_left = self._filter_lines(left_lines)
-        cmp_right = self._filter_lines(right_lines)
+        cmp_left, map_left = self._filter_lines(left_lines)
+        cmp_right, map_right = self._filter_lines(right_lines)
 
         matcher = difflib.SequenceMatcher(a=cmp_left, b=cmp_right, autojunk=False)
         hunks: list[DiffHunk] = []
@@ -194,14 +237,17 @@ class TextDiffer:
             else:
                 dt = DiffType.SAME
 
+            orig_i1, orig_i2 = self._map_range(i1, i2, map_left, len(left_lines))
+            orig_j1, orig_j2 = self._map_range(j1, j2, map_right, len(right_lines))
+
             hunks.append(DiffHunk(
                 diff_type=dt,
-                left_start=i1 + 1,
-                left_end=i2,
-                right_start=j1 + 1,
-                right_end=j2,
-                left_lines=left_lines[i1:i2],
-                right_lines=right_lines[j1:j2],
+                left_start=orig_i1 + 1,
+                left_end=orig_i2,
+                right_start=orig_j1 + 1,
+                right_end=orig_j2,
+                left_lines=left_lines[orig_i1:orig_i2],
+                right_lines=right_lines[orig_j1:orig_j2],
             ))
 
         return TextDiffResult(
@@ -213,28 +259,15 @@ class TextDiffer:
             total_right_lines=len(right_lines),
         )
 
-    def _read_lines(self, path: str, encoding: str) -> list[str]:
-        try:
-            if not os.path.exists(path):
-                return []
-            if os.path.getsize(path) > self.MAX_DIFF_FILE_SIZE:
-                return [f"[File '{os.path.basename(path)}' exceeds maximum diff size limit]"]
-            lines = []
-            with open(path, "r", encoding=encoding, errors="replace") as f:
-                for idx, line in enumerate(f):
-                    if idx >= self.MAX_DIFF_LINES:
-                        lines.append(f"[Truncated: Exceeded {self.MAX_DIFF_LINES} lines limit]")
-                        break
-                    lines.append(line.rstrip("\r\n"))
-            return lines
-        except Exception as exc:
-            logger.warning("Failed to read lines from %s: %s", path, exc)
-            return []
+    def _read_lines(self, path: str, encoding: str | None = None) -> list[str]:
+        lines, _, _, _, _ = self.read_file_safe(path, encoding=encoding)
+        return lines
 
-    def _filter_lines(self, lines: list[str]) -> list[str]:
-        """Apply ignore filters to produce comparison lines."""
-        result = []
-        for line in lines:
+    def _filter_lines(self, lines: list[str]) -> tuple[list[str], list[int]]:
+        """Apply ignore filters to produce comparison lines and index map."""
+        result: list[str] = []
+        index_map: list[int] = []
+        for orig_idx, line in enumerate(lines):
             l = line
             if self._ignore_ws:
                 l = l.strip()
@@ -243,15 +276,16 @@ class TextDiffer:
             if self._ignore_blank and l.strip() == "":
                 continue
             result.append(l)
-        return result
+            index_map.append(orig_idx)
+        return result, index_map
 
-    def unified_diff(self, left_path: str, right_path: str, encoding: str = "utf-8",
+    def unified_diff(self, left_path: str, right_path: str, encoding: str | None = None,
                      context: int = 3) -> list[str]:
         """Return unified diff output as a list of lines."""
         left_lines = self._read_lines(left_path, encoding)
         right_lines = self._read_lines(right_path, encoding)
-        cmp_left = self._filter_lines(left_lines)
-        cmp_right = self._filter_lines(right_lines)
+        cmp_left, _ = self._filter_lines(left_lines)
+        cmp_right, _ = self._filter_lines(right_lines)
 
         return list(difflib.unified_diff(
             cmp_left, cmp_right,
@@ -312,9 +346,10 @@ class BinaryDiffer:
 
     def _same_hash(self, left: str, right: str) -> bool:
         """Compare SHA256 hashes. Much faster than byte-by-byte for large identical files."""
-        return self._file_hash(left) == self._file_hash(right)
+        return self.file_hash(left) == self.file_hash(right)
 
-    def _file_hash(self, path: str) -> str:
+    def file_hash(self, path: str) -> str:
+        """Calculate SHA256 hash of a file."""
         h = hashlib.sha256()
         try:
             with open(path, "rb") as f:
@@ -326,6 +361,8 @@ class BinaryDiffer:
             return h.hexdigest()
         except FileNotFoundError:
             return ""
+
+    _file_hash = file_hash
 
     def _find_first_diff(self, left: str, right: str) -> int:
         """Returns the byte offset of the first difference, or -1 if identical."""

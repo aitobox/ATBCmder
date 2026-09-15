@@ -79,6 +79,71 @@ class TestTextDiffer:
         assert result.identical is True
         assert result.total_left_lines == 0
 
+    def test_ignore_blank_index_mapping(self):
+        """Verify that ignore_blank=True preserves correct 1-indexed line numbers and content."""
+        differ = TextDiffer(ignore_blank=True)
+        left = ["alpha", "", "", "CHANGED_LEFT", "omega"]
+        right = ["alpha", "", "", "CHANGED_RIGHT", "omega"]
+        result = differ.diff_lines(left, right, "left", "right")
+
+        assert result.identical is False
+        assert len(result.hunks) == 1
+        hunk = result.hunks[0]
+        assert hunk.diff_type == DiffType.CHANGED
+        # Line 4 in both files is the changed line
+        assert hunk.left_start == 4
+        assert hunk.left_end == 4
+        assert hunk.right_start == 4
+        assert hunk.right_end == 4
+        assert hunk.left_lines == ["CHANGED_LEFT"]
+        assert hunk.right_lines == ["CHANGED_RIGHT"]
+
+    def test_ignore_blank_with_identical_text(self):
+        differ = TextDiffer(ignore_blank=True)
+        left = ["alpha", "", "beta", ""]
+        right = ["alpha", "beta"]
+        result = differ.diff_lines(left, right, "l", "r")
+        assert result.identical is True
+        assert len(result.hunks) == 0
+
+    def test_ignore_combination(self):
+        differ = TextDiffer(ignore_whitespace=True, ignore_case=True, ignore_blank=True)
+        left = ["  HELLO  ", "", "WORLD  "]
+        right = ["hello", "world"]
+        result = differ.diff_lines(left, right, "l", "r")
+        assert result.identical is True
+        assert len(result.hunks) == 0
+
+    def test_compute_inline_diff(self):
+        from atbcmder.core.differ import compute_inline_diff
+        # Identical
+        l_ranges, r_ranges = compute_inline_diff("hello", "hello")
+        assert l_ranges == [] and r_ranges == []
+
+        # Replacement
+        l_ranges, r_ranges = compute_inline_diff("var foo = 1;", "var bar = 1;")
+        assert l_ranges == [(4, 7)]
+        assert r_ranges == [(4, 7)]
+
+        # Insertion
+        l_ranges, r_ranges = compute_inline_diff("apple cherry", "apple banana cherry")
+        assert l_ranges == []
+        assert r_ranges == [(5, 12)]
+
+    def test_diff_files_auto_encoding_detection(self, tmp_path):
+        left = tmp_path / "left_gb.txt"
+        right = tmp_path / "right_gb.txt"
+        left.write_bytes("你好世界".encode("gb18030"))
+        right.write_bytes("你好朋友".encode("gb18030"))
+
+        differ = TextDiffer()
+        # Should auto-detect gb18030 without throwing UnicodeDecodeError
+        result = differ.diff_files(str(left), str(right))
+        assert result.identical is False
+        assert len(result.hunks) == 1
+        assert "世界" in result.hunks[0].left_lines[0]
+        assert "朋友" in result.hunks[0].right_lines[0]
+
     def test_unified_diff(self, tmp_path):
         left = tmp_path / "a.txt"
         right = tmp_path / "b.txt"
@@ -134,6 +199,15 @@ class TestBinaryDiffer:
         assert result.identical is False
         assert result.left_size == 11
         assert result.right_size == 5
+
+    def test_file_hash(self, tmp_path):
+        f = tmp_path / "test.bin"
+        f.write_bytes(b"antigravity test data")
+        differ = BinaryDiffer()
+        h1 = differ.file_hash(str(f))
+        h2 = differ._file_hash(str(f))
+        assert h1 != ""
+        assert h1 == h2
 
 
 # ---------------------------------------------------------------------------

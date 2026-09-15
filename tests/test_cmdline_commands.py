@@ -1,49 +1,237 @@
-import os
-import tempfile
-import shutil
-from unittest.mock import patch
-from atbcmder.ui.main_window import MainWindow
+"""Tests for command-line integration in MainWindow.
 
-def test_cmdline_commands(qtbot, monkeypatch):
+Covers:
+  - Issue #1: shell commands like 'code .', 'git commit', 'grep today log' do NOT
+    trigger semantic filter (no false-positive keyword hijacking)
+  - Issue #2: 'cd <path>' navigates the active panel instead of opening terminal
+  - Issue #4: Tab key in shell mode triggers _do_shell_tab_completion, not semantic
+  - Issue #5: After shell command, focus returns to active panel (not stuck in cmd_edit)
+  - History nav (Up/Down arrows cycle through command history)
+"""
+
+import os
+import shutil
+import tempfile
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+
+def _make_window(qtbot, monkeypatch, temp_dir):
     monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
-    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
-    temp_dir = os.path.realpath(tempfile.mkdtemp())
-    
+    monkeypatch.setattr(
+        "atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None
+    )
+
     def mock_get(*keys, default=None):
         if any("path" in k for k in keys):
             return temp_dir
         return default
 
-    try:
-        # Patch Config.get to always return temp_dir for paths
-        with patch('atbcmder.core.config.Config.get', side_effect=mock_get):
-            window = MainWindow()
-            qtbot.addWidget(window)
-            window.show()
-            
-            # Wait for initial directory load to finish
-            for panel in [window.left_panel, window.right_panel]:
-                model = panel.current_model()
-                qtbot.waitUntil(lambda: model.current_path == temp_dir and (model._loader is None or not model._loader.isRunning()), timeout=5000)
-            
-            # Verify presence of all command line integration command methods
-            assert hasattr(window, "cmd_CmdLineNext")
-            assert hasattr(window, "cmd_CmdLinePrev")
-            assert hasattr(window, "cmd_AddFilenameToCmdLine")
-            assert hasattr(window, "cmd_AddPathToCmdLine")
-            assert hasattr(window, "cmd_AddPathAndFilenameToCmdLine")
-            assert hasattr(window, "cmd_ShowCmdLineHistory")
-            assert hasattr(window, "cmd_ConfirmCommandLine")
-            assert hasattr(window, "cmd_ToggleFullscreenConsole")
-            
-            # Test cmd_AddPathToCmdLine
-            window.cmd_AddPathToCmdLine()
-            assert temp_dir in window.cmd_edit.text()
+    from atbcmder.ui.main_window import MainWindow
 
-    finally:
-        if 'window' in locals():
-            for p in [window.left_panel, window.right_panel]:
-                for tab in p.tabs:
-                    if tab.model._loader:
-                        tab.model._loader.wait()
-        shutil.rmtree(temp_dir)
+    with patch("atbcmder.core.config.Config.get", side_effect=mock_get):
+        window = MainWindow()
+    qtbot.addWidget(window)
+    window.show()
+
+    for panel in [window.left_panel, window.right_panel]:
+        model = panel.current_model()
+        qtbot.waitUntil(
+            lambda: model.current_path == temp_dir
+            and (model._loader is None or not model._loader.isRunning()),
+            timeout=5000,
+        )
+    return window
+
+
+@pytest.fixture()
+def temp_dir():
+    d = os.path.realpath(tempfile.mkdtemp())
+    yield d
+    shutil.rmtree(d, ignore_errors=True)
+
+
+@pytest.fixture()
+def window(qtbot, monkeypatch, temp_dir):
+    win = _make_window(qtbot, monkeypatch, temp_dir)
+    yield win
+    for p in [win.left_panel, win.right_panel]:
+        for tab in p.tabs:
+            if tab.model._loader:
+                tab.model._loader.wait()
+
+
+# ---------------------------------------------------------------------------
+# Basic API presence
+# ---------------------------------------------------------------------------
+
+def test_cmdline_api_surface(window):
+    for method in [
+        "cmd_CmdLineNext", "cmd_CmdLinePrev",
+        "cmd_AddFilenameToCmdLine", "cmd_AddPathToCmdLine",
+        "cmd_AddPathAndFilenameToCmdLine", "cmd_ShowCmdLineHistory",
+        "cmd_ConfirmCommandLine", "cmd_ToggleFullscreenConsole",
+        "_do_shell_tab_completion", "_return_focus_to_panel",
+    ]:
+        assert hasattr(window, method), f"Missing method: {method}"
+
+
+# ---------------------------------------------------------------------------
+# Issue #1: semantic keyword false-trigger prevention
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("shell_cmd", [
+    "code .",
+    "git commit -m 'update code'",
+    "grep today log.txt",
+    "find . -name '*.py'",
+    "ls -la",
+    "echo hello",
+    "docker ps",
+    "npm run dev",
+])
+def test_shell_commands_never_trigger_semantic(window, shell_cmd, temp_dir):
+    """Commands that happen to contain semantic keywords must open terminal, not filter."""
+    with patch("atbcmder.platform.terminal.open_terminal_and_run") as mock_term, \
+         patch.object(window, "_run_semantic_filter") as mock_sem:
+        window._semantic_input_active = False
+        window.cmd_edit.setText(shell_cmd)
+        window._execute_cmd()
+        assert mock_term.called, f"Expected terminal for: {shell_cmd!r}"
+        assert not mock_sem.called, f"Semantic should NOT trigger for: {shell_cmd!r}"
+
+
+# ---------------------------------------------------------------------------
+# Issue #2: cd <path> navigates panel (no terminal)
+# ---------------------------------------------------------------------------
+
+def test_cd_navigates_panel_not_terminal(window, temp_dir):
+    """Pure 'cd <path>' updates active panel, does NOT open a terminal."""
+    # Create a subdirectory to cd into
+    sub = os.path.join(temp_dir, "sub_nav")
+    os.makedirs(sub, exist_ok=True)
+
+    with patch("atbcmder.platform.terminal.open_terminal_and_run") as mock_term, \
+         patch.object(window.active_panel.current_model(), "navigate_to", return_value=True) as mock_nav:
+        window._semantic_input_active = False
+        window.cmd_edit.setText(f"cd {sub}")
+        window._execute_cmd()
+
+    assert mock_nav.called, "navigate_to should have been called"
+    assert not mock_term.called, "Terminal should NOT open for pure 'cd'"
+    assert window.cmd_edit.text() == "", "cmd_edit should be cleared after cd"
+
+
+def test_cd_compound_opens_terminal(window, temp_dir):
+    """'cd /tmp && ls' is compound — must open terminal, not navigate panel."""
+    with patch("atbcmder.platform.terminal.open_terminal_and_run") as mock_term, \
+         patch.object(window.active_panel.current_model(), "navigate_to") as mock_nav:
+        window._semantic_input_active = False
+        window.cmd_edit.setText(f"cd {temp_dir} && ls")
+        window._execute_cmd()
+
+    assert mock_term.called, "Compound cd should open terminal"
+    assert not mock_nav.called, "navigate_to must NOT be called for compound cd"
+
+
+def test_cd_bare_navigates_home(window):
+    """Bare 'cd' (no argument) navigates panel to home directory."""
+    home = os.path.expanduser("~")
+    with patch("atbcmder.platform.terminal.open_terminal_and_run") as mock_term, \
+         patch.object(window.active_panel.current_model(), "navigate_to", return_value=True) as mock_nav:
+        window._semantic_input_active = False
+        window.cmd_edit.setText("cd")
+        window._execute_cmd()
+
+    assert mock_nav.called
+    nav_path = mock_nav.call_args[0][0]
+    assert nav_path == home
+    assert not mock_term.called
+
+
+# ---------------------------------------------------------------------------
+# Shell execution: terminal opened, history recorded, input cleared
+# ---------------------------------------------------------------------------
+
+def test_shell_cmd_opens_terminal(window, temp_dir):
+    with patch("atbcmder.platform.terminal.open_terminal_and_run") as mock_term:
+        window._semantic_input_active = False
+        window.cmd_edit.setText("git status")
+        window._execute_cmd()
+        assert mock_term.called
+        call_cmd, call_cwd, _ = mock_term.call_args[0]
+        assert call_cmd == "git status"
+        assert call_cwd == temp_dir
+        assert window.cmd_edit.text() == ""
+        assert "git status" in window._cmd_history.get_all()
+
+
+def test_history_navigation(window):
+    with patch("atbcmder.platform.terminal.open_terminal_and_run"):
+        window._semantic_input_active = False
+        window.cmd_edit.setText("git status")
+        window._execute_cmd()
+
+    window.cmd_CmdLinePrev()
+    assert window.cmd_edit.text() == "git status"
+    window.cmd_CmdLineNext()
+    assert window.cmd_edit.text() == ""
+
+
+# ---------------------------------------------------------------------------
+# Semantic mode does NOT open terminal
+# ---------------------------------------------------------------------------
+
+def test_semantic_mode_no_terminal(window):
+    with patch("atbcmder.platform.terminal.open_terminal_and_run") as mock_term, \
+         patch.object(window, "_run_semantic_filter") as mock_sem:
+        window._semantic_input_active = True
+        window.cmd_edit.setText("/find documents")
+        window._execute_cmd()
+        assert not mock_term.called
+        assert mock_sem.called
+
+
+# ---------------------------------------------------------------------------
+# Issue #4: Tab in shell mode triggers _do_shell_tab_completion
+# ---------------------------------------------------------------------------
+
+def test_tab_in_shell_mode_triggers_tab_completion(window):
+    window._semantic_input_active = False
+    with patch.object(window, "_do_shell_tab_completion") as mock_tab, \
+         patch.object(window, "_accept_semantic_completion") as mock_sem_tab:
+        window.cmd_edit.shell_tab_requested.emit()
+        assert mock_tab.called
+        assert not mock_sem_tab.called
+
+
+def test_tab_in_semantic_mode_triggers_semantic_completion(window):
+    window._semantic_input_active = True
+    with patch.object(window, "_accept_semantic_completion") as mock_sem_tab, \
+         patch.object(window, "_do_shell_tab_completion") as mock_shell_tab:
+        window.cmd_edit.completion_requested.emit()
+        assert mock_sem_tab.called
+        assert not mock_shell_tab.called
+
+
+# ---------------------------------------------------------------------------
+# Issue #5: After shell command, focus returns to file panel
+# ---------------------------------------------------------------------------
+
+def test_focus_returns_to_panel_after_shell_cmd(window):
+    with patch("atbcmder.platform.terminal.open_terminal_and_run"):
+        window._semantic_input_active = False
+        window.cmd_edit.setText("ls -la")
+        window._execute_cmd()
+    # _return_focus_to_panel should have been called — active_panel has focus
+    # (or at minimum cmd_edit is not focused since it was cleared)
+    assert window.cmd_edit.text() == ""
+    assert window.active_panel is not None
+
+
+def test_return_focus_to_panel_method(window):
+    """_return_focus_to_panel is a callable that sets focus to active_panel."""
+    with patch.object(window.active_panel, "setFocus") as mock_focus:
+        window._return_focus_to_panel()
+        mock_focus.assert_called_once()

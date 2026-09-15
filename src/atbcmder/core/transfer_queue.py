@@ -147,11 +147,17 @@ class TransferQueue(QThread):
                 self.queue_changed.emit()
 
                 # Create the appropriate worker based on whether this is a VFS transfer.
-                is_vfs = (
-                    any(s.startswith("vfs://") for s in task.sources)
-                    or task.dest.startswith("vfs://")
-                )
-                if is_vfs:
+                all_paths = list(task.sources) + [task.dest]
+                is_vfs = any(s.startswith("vfs://") for s in all_paths)
+                has_archive = any(s.startswith("vfs://") and "://" not in s[6:] for s in all_paths)
+
+                if has_archive:
+                    from atbcmder.core.stream_copy_worker import StreamCopyWorker
+                    worker = StreamCopyWorker(
+                        task.sources, task.dest,
+                        is_move=task.move, options=task.options,
+                    )
+                elif is_vfs:
                     from atbcmder.vfs.network_transfer import NetworkTransferWorker
                     worker = NetworkTransferWorker(
                         task.sources, task.dest,

@@ -47,8 +47,13 @@ class _VFSSessionCache:
         """Return the password stored on an active driver for *key*, or empty string."""
         with self._lock:
             driver = self._sessions.get(key)
-            if driver and hasattr(driver, "url_obj"):
-                return getattr(driver.url_obj, "password", "") or ""
+            if driver:
+                pwd = getattr(driver, "_password", "") or ""
+                if pwd:
+                    return pwd
+                url = getattr(driver, "_url", None)
+                if url and getattr(url, "password", ""):
+                    return url.password
         return ""
 
     def iter_temp_password_items(self) -> list[tuple[str, str]]:
@@ -60,6 +65,29 @@ class _VFSSessionCache:
         """Return a snapshot list of (key, driver) pairs from _sessions."""
         with self._lock:
             return list(self._sessions.items())
+
+    def get_temp_private_key(self, key: str) -> str:
+        """Return the temporary (session-only) private key path for *key*, or empty string."""
+        with self._lock:
+            return self._temp_private_keys.get(key, "")
+
+    def get_driver_private_key(self, key: str) -> str:
+        """Return the private key path stored on an active driver for *key*, or empty string."""
+        with self._lock:
+            driver = self._sessions.get(key)
+            if driver:
+                pkey = getattr(driver, "_private_key", "") or ""
+                if pkey:
+                    return pkey
+                url = getattr(driver, "_url", None)
+                if url and getattr(url, "private_key", ""):
+                    return url.private_key
+        return ""
+
+    def iter_temp_private_key_items(self) -> list[tuple[str, str]]:
+        """Return a snapshot list of (key, private_key) pairs from _temp_private_keys."""
+        with self._lock:
+            return list(self._temp_private_keys.items())
 
     def get_or_connect(self, uri: str) -> Optional[BaseNetworkVFS]:
         url_obj = parse_vfs_url(uri)

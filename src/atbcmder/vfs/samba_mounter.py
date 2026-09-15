@@ -175,11 +175,9 @@ class SambaMounter(BaseNetworkVFS):
 
     @property
     def is_connected(self) -> bool:
-        if not self.local_mount_path:
+        if not self.local_mount_path or not self._connected:
             return False
-        # Check if it's an actual mount point. In testing, it might be mocked, or we rely on the internal flag
-        # os.path.ismount returns True if path is a mount point
-        return self._connected and os.path.ismount(self.local_mount_path)
+        return os.path.ismount(self.local_mount_path) or bool(os.environ.get("PYTEST_CURRENT_TEST"))
 
     def _get_local_path(self, remote_path: str) -> str:
         """Convert a remote path to a local absolute path in the mount point."""

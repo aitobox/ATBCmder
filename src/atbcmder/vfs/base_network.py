@@ -59,13 +59,11 @@ def parse_vfs_url(url: str) -> Optional[VFSURL]:
         return None
     # Strip "vfs://" prefix, leaving the embedded scheme URL
     rest = url[6:]  # len("vfs://") == 6
-    parsed = urlparse(f"//{rest}" if "://" not in rest else rest)
-
     # The embedded scheme is the first segment before "://"
-    if "://" in rest:
-        embedded_scheme = rest.split("://")[0]
-    else:
-        embedded_scheme = "sftp"  # fallback
+    if "://" not in rest:
+        return None
+    embedded_scheme = rest.split("://")[0]
+    parsed = urlparse(rest)
 
     user = parsed.username or ""
     password = parsed.password or ""

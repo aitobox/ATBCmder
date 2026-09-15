@@ -142,6 +142,7 @@ if TYPE_CHECKING:
 DEFAULT_PORTS: Dict[str, int] = {
     "sftp": 22,
     "ftp": 21,
+    "ftps": 990,
     "smb": 445,
     "webdav": 80,
     "webdavs": 443,
@@ -301,6 +302,30 @@ class VFSManager:
                     "fs_kwargs": fs_kwargs,
                 }
 
+            if scheme == "ftps":
+                fs_kwargs: Dict[str, Any] = {
+                    "tls": True,
+                }
+                if host:
+                    fs_kwargs["host"] = host
+                if port is not None:
+                    fs_kwargs["port"] = port
+                if user:
+                    fs_kwargs["username"] = user
+                if password:
+                    fs_kwargs["password"] = password
+
+                return {
+                    "scheme": "ftp",
+                    "user": user,
+                    "password": password,
+                    "host": host,
+                    "port": port,
+                    "clean_path": clean_path,
+                    "cache_key": cache_key,
+                    "fs_kwargs": fs_kwargs,
+                }
+
             fs_kwargs: Dict[str, Any] = {}
             if host:
                 fs_kwargs["host"] = host
@@ -310,6 +335,11 @@ class VFSManager:
                 fs_kwargs["username"] = user
             if password:
                 fs_kwargs["password"] = password
+
+            if scheme == "sftp":
+                private_key = _resolve_private_key(scheme, host, user, port)
+                if private_key:
+                    fs_kwargs["key_filename"] = private_key
 
             return {
                 "scheme": scheme,
@@ -346,6 +376,22 @@ class VFSManager:
 
         if scheme == "file":
             return self._local_fs, clean_path
+
+        if scheme == "smb":
+            from atbcmder.vfs.session_cache import VFSSessionCache
+            from atbcmder.vfs.samba_mounter import SambaMounter
+
+            vfs_uri = path_or_url if path_or_url.startswith("vfs://") else f"vfs://{path_or_url}"
+            driver = VFSSessionCache.get_or_connect(vfs_uri)
+            if driver and isinstance(driver, SambaMounter) and driver.is_connected and driver.local_mount_path:
+                try:
+                    local_target = driver._get_local_path(clean_path)
+                    if clean_path.endswith("/") and not local_target.endswith("/"):
+                        local_target += "/"
+                    return self._local_fs, local_target
+                except Exception as ex:
+                    import logging
+                    logging.getLogger(__name__).warning("Failed to resolve Samba local path: %s", ex)
 
         cache_key = parsed["cache_key"]
         with self._cache_lock:
@@ -495,11 +541,13 @@ def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> st
         parsed = urllib.parse.urlparse(key)
         if parsed.scheme.lower() != scheme.lower():
             return False
-        if host and parsed.hostname != host:
+        if host and (parsed.hostname or "").lower() != host.lower():
             return False
-        if user and parsed.username != user:
+        if user and (parsed.username or "") != user:
             return False
-        if port is not None and parsed.port and parsed.port != port:
+        key_port = parsed.port or DEFAULT_PORTS.get(parsed.scheme.lower())
+        req_port = port or DEFAULT_PORTS.get(scheme.lower())
+        if req_port is not None and key_port is not None and key_port != req_port:
             return False
         return True
 
@@ -515,16 +563,72 @@ def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> st
         # 2. Look in VFSSessionCache active connected drivers (via public accessor)
         for key, driver in VFSSessionCache.iter_session_items():
             if matches(key):
-                if hasattr(driver, "url_obj") and getattr(driver.url_obj, "password", None):
-                    return driver.url_obj.password
+                pwd = getattr(driver, "_password", "") or ""
+                if pwd:
+                    return pwd
+                url = getattr(driver, "_url", None)
+                if url and getattr(url, "password", ""):
+                    return url.password
 
         # 3. Look in ConnectionManager saved connections
         cm = ConnectionManager()
         for conn in cm.list_connections():
-            if conn.scheme == scheme and (not host or conn.host == host) and (not user or conn.user == user):
+            conn_host = (conn.host or "").lower()
+            if conn.scheme.lower() == scheme.lower() and (not host or conn_host == host.lower()) and (not user or conn.user == user):
                 pwd = cm.get_password(conn.label)
                 if pwd:
                     return pwd
+    except Exception:
+        pass
+    return ""
+
+
+def _resolve_private_key(scheme: str, host: str, user: str, port: int | None) -> str:
+    """Look up session private key or saved connection private key for SFTP."""
+    if scheme.lower() != "sftp":
+        return ""
+
+    def matches(key: str) -> bool:
+        parsed = urllib.parse.urlparse(key)
+        if parsed.scheme.lower() != scheme.lower():
+            return False
+        if host and (parsed.hostname or "").lower() != host.lower():
+            return False
+        if user and (parsed.username or "") != user:
+            return False
+        key_port = parsed.port or DEFAULT_PORTS.get(parsed.scheme.lower())
+        req_port = port or DEFAULT_PORTS.get(scheme.lower())
+        if req_port is not None and key_port is not None and key_port != req_port:
+            return False
+        return True
+
+    try:
+        from atbcmder.vfs.session_cache import VFSSessionCache
+        from atbcmder.vfs.connection_manager import ConnectionManager
+
+        # 1. Look in VFSSessionCache temp private keys (via public accessor)
+        for key, pkey in VFSSessionCache.iter_temp_private_key_items():
+            if pkey and matches(key):
+                return pkey
+
+        # 2. Look in VFSSessionCache active connected drivers (via public accessor)
+        for key, driver in VFSSessionCache.iter_session_items():
+            if matches(key):
+                pkey = getattr(driver, "_private_key", "") or ""
+                if pkey:
+                    return pkey
+                url = getattr(driver, "_url", None)
+                if url and getattr(url, "private_key", ""):
+                    return url.private_key
+
+        # 3. Look in ConnectionManager saved connections
+        cm = ConnectionManager()
+        for conn in cm.list_connections():
+            conn_host = (conn.host or "").lower()
+            if conn.scheme.lower() == scheme.lower() and (not host or conn_host == host.lower()) and (not user or conn.user == user):
+                pkey = getattr(conn, "private_key", "")
+                if pkey:
+                    return pkey
     except Exception:
         pass
     return ""

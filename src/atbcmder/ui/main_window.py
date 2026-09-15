@@ -60,6 +60,7 @@ from ..core.semantic_filter import (
 )
 from ..core.semantic_templates import CompletionCandidate, SemanticTemplateCatalog
 from ..core.semantic_history import SemanticCommandHistory
+from .command_parser import CommandHistory
 from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
 from .semantic_help_dialog import SemanticHelpDialog
@@ -226,8 +227,14 @@ class GlobalHotkeyWorker(QThread):
 
 class SemanticCommandEdit(QLineEdit):
     escape_pressed = Signal()
-    completion_requested = Signal()
+    completion_requested = Signal()        # Tab in semantic mode
+    shell_tab_requested = Signal()         # Tab in shell mode (filename completion)
     completion_moved = Signal(int)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        # Will be set by MainWindow so we know whether we're in semantic mode
+        self._semantic_mode_getter = lambda: False
 
     def event(self, event: QEvent) -> bool:
         if (
@@ -235,7 +242,10 @@ class SemanticCommandEdit(QLineEdit):
             and isinstance(event, QKeyEvent)
             and event.key() == Qt.Key.Key_Tab
         ):
-            self.completion_requested.emit()
+            if self._semantic_mode_getter():
+                self.completion_requested.emit()
+            else:
+                self.shell_tab_requested.emit()
             event.accept()
             return True
         return super().event(event)
@@ -519,10 +529,15 @@ class MainWindow(QMainWindow):
         self.cmd_edit.returnPressed.connect(self._execute_cmd)
         self.cmd_edit.escape_pressed.connect(self._on_semantic_escape)
         self.cmd_edit.completion_requested.connect(self._accept_semantic_completion)
+        self.cmd_edit.shell_tab_requested.connect(self._do_shell_tab_completion)
         self.cmd_edit.completion_moved.connect(self._move_semantic_completion)
         self.cmd_edit.textChanged.connect(self._update_semantic_completions)
+        # Let SemanticCommandEdit know at runtime whether semantic mode is active
+        self.cmd_edit._semantic_mode_getter = lambda: self._semantic_input_active
         self._semantic_templates = SemanticTemplateCatalog(self)
         self._semantic_history = SemanticCommandHistory()
+        self._cmd_history = CommandHistory()
+        self._cmd_history.load()
         self._semantic_completion = SemanticCompletionPopup(self.cmd_edit)
         self._semantic_candidate: CompletionCandidate | None = None
         self._provider_setup_prompt: QMessageBox | None = None
@@ -4373,13 +4388,18 @@ class MainWindow(QMainWindow):
 
     def cmd_RunTerm(self) -> None:
         path = self.active_panel.current_model().current_path
+        from ..platform.terminal import resolve_terminal_cwd
+        cwd, hint_msg = resolve_terminal_cwd(path)
+        if hint_msg:
+            self._show_panel_message(hint_msg, 4000)
+        terminal_tool = self._cfg.get("tools", "terminal", default="")
         command: list[str] = []
         if os.name == "posix":
-            command = ["open", "-a", "Terminal", path]
+            command = ["open", "-a", terminal_tool or "Terminal", cwd]
         elif os.name == "nt":
-            command = ["cmd.exe"]
+            command = [terminal_tool or "cmd.exe"]
         if command:
-            self._launch_external(command, path)
+            self._launch_external(command, cwd)
 
     def cmd_ShellExecute(self, command: str) -> None:
         import shlex
@@ -4818,10 +4838,18 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def cmd_CmdLineNext(self) -> None:
-        pass
+        cmd = self._cmd_history.down()
+        if cmd is not None:
+            self.cmd_edit.setText(cmd)
+            self.cmd_edit.setCursorPosition(len(cmd))
+        else:
+            self.cmd_edit.clear()
 
     def cmd_CmdLinePrev(self) -> None:
-        pass
+        cmd = self._cmd_history.up()
+        if cmd is not None:
+            self.cmd_edit.setText(cmd)
+            self.cmd_edit.setCursorPosition(len(cmd))
 
     def cmd_AddFilenameToCmdLine(self) -> None:
         model = self.active_panel.current_model()
@@ -4849,7 +4877,15 @@ class MainWindow(QMainWindow):
                     self.cmd_edit.insert(entry.path + " ")
 
     def cmd_ShowCmdLineHistory(self) -> None:
-        pass
+        items = self._cmd_history.get_all()
+        if not items:
+            return
+        menu = QMenu(self)
+        for cmd in reversed(items[-20:]):
+            act = menu.addAction(cmd)
+            act.triggered.connect(lambda checked=False, c=cmd: (self.cmd_edit.setText(c), self.cmd_edit.setFocus()))
+        global_pos = self.cmd_edit.mapToGlobal(QPoint(0, -menu.sizeHint().height()))
+        menu.exec(global_pos)
 
     def cmd_ConfirmCommandLine(self) -> None:
         self._execute_cmd()
@@ -6181,7 +6217,84 @@ class MainWindow(QMainWindow):
     def _on_semantic_escape(self) -> None:
         if self._semantic_completion.close_popup():
             return
-        self.exit_semantic_filter()
+        if self._semantic_input_active:
+            self.exit_semantic_filter()
+        else:
+            self.cmd_edit.clear()
+            self._cmd_history.reset_cursor()
+            self._return_focus_to_panel()
+
+    def _return_focus_to_panel(self) -> None:
+        """Return keyboard focus to the active file panel after a shell command."""
+        if self.active_panel:
+            self.active_panel.setFocus()
+
+    def _do_shell_tab_completion(self) -> None:
+        """Perform basic filename/path completion in shell mode (Tab key).
+
+        Scans the current panel's model entries for names starting with the
+        current word under the cursor and cycles through matches.
+        """
+        text = self.cmd_edit.text()
+        cursor_pos = self.cmd_edit.cursorPosition()
+
+        # Find the start of the current word (split on common shell delimiters)
+        word_start = cursor_pos
+        for i in range(cursor_pos - 1, -1, -1):
+            if text[i] in (" ", "\t", "\"", "'", ";", "&", "|", "(", ")"):
+                break
+            word_start = i
+
+        current_word = text[word_start:cursor_pos]
+        if not current_word:
+            return
+
+        model = self.active_panel.current_model() if self.active_panel else None
+        if model is None:
+            return
+
+        # Gather matching entries from the current panel directory
+        try:
+            import os as _os
+            panel_dir = model.current_path
+            if not panel_dir or not _os.path.isdir(panel_dir):
+                return
+            entries = sorted(_os.listdir(panel_dir))
+        except OSError:
+            return
+
+        matches = [e for e in entries if e.lower().startswith(current_word.lower())]
+        if not matches:
+            return
+
+        # If only one match, complete immediately
+        if len(matches) == 1:
+            completed = matches[0]
+            # Append "/" for directories
+            full_path = _os.path.join(panel_dir, completed)
+            if _os.path.isdir(full_path):
+                completed += "/"
+            new_text = text[:word_start] + completed + text[cursor_pos:]
+            self.cmd_edit.setText(new_text)
+            self.cmd_edit.setCursorPosition(word_start + len(completed))
+            return
+
+        # Multiple matches — find the longest common prefix and complete up to it
+        common = matches[0]
+        for m in matches[1:]:
+            new_common = ""
+            for a, b in zip(common.lower(), m.lower()):
+                if a == b:
+                    new_common += a
+                else:
+                    break
+            common = new_common
+        if len(common) > len(current_word):
+            new_text = text[:word_start] + common + text[cursor_pos:]
+            self.cmd_edit.setText(new_text)
+            self.cmd_edit.setCursorPosition(word_start + len(common))
+        # Show matches in status bar (belt-and-suspenders UX)
+        self._show_panel_message("  ".join(matches[:12]), 4000)
 
     def _update_semantic_completions(self, text: str) -> None:
         self._semantic_candidate = None
@@ -6199,8 +6312,13 @@ class MainWindow(QMainWindow):
         self._semantic_completion.set_candidates(candidates)
 
     def _move_semantic_completion(self, offset: int) -> None:
-        if self._semantic_completion.candidates:
+        if self._semantic_input_active and self._semantic_completion.candidates:
             self._semantic_completion.move_selection(offset)
+        else:
+            if offset < 0:
+                self.cmd_CmdLinePrev()
+            else:
+                self.cmd_CmdLineNext()
 
     def _accept_semantic_completion(self) -> None:
         if not self._semantic_input_active or not self._semantic_completion.candidates:
@@ -6603,11 +6721,22 @@ class MainWindow(QMainWindow):
             and cmd.casefold() != special_commands[template_action_id]
         ):
             template_action_id = None
-        if semantic_enabled and (
-            self._semantic_input_active
-            or looks_like_semantic_filter(cmd)
-            or template_action_id is not None
-        ):
+        # Determine whether input is intended for semantic filter vs shell command
+        # STRICTLY: only activate semantic when:
+        #   (a) user explicitly activated with /, //, or ? prefix, OR
+        #   (b) _semantic_input_active is True (activated from file panel key shortcut), OR
+        #   (c) known special slash-commands (/help, /history) matched exactly
+        is_semantic = False
+        if semantic_enabled:
+            if self._semantic_input_active:
+                is_semantic = True
+            elif cmd.startswith(("/", "//", "?")):
+                is_semantic = True
+            elif template_action_id is not None and template_action_id in special_commands:
+                # Only exact /help and /history matches; no fuzzy keyword hijacking
+                is_semantic = True
+
+        if is_semantic:
             action_id = (
                 self._semantic_candidate.action_id
                 if self._semantic_candidate is not None
@@ -6625,16 +6754,49 @@ class MainWindow(QMainWindow):
             self._run_semantic_filter(canonical)
             return
 
-        cwd = model.current_path
+        # Shell command execution in terminal
+        self._cmd_history.add(cmd)
+        self._cmd_history.save()
+
+        # Check for internal cm_* command
+        if cmd.startswith("cm_"):
+            from ..core.cmd_registry import get_registry
+            reg = get_registry()
+            if reg.is_registered(cmd):
+                try:
+                    reg.execute(cmd)
+                    self.cmd_edit.clear()
+                    self._return_focus_to_panel()
+                    return
+                except Exception as e:
+                    QMessageBox.critical(self, tr("Error Running Command"), str(e))
+                    return
+
+        # Issue #2: Pure `cd <path>` (no compound operators) navigates the panel
+        # instead of opening a terminal.  This mirrors how Double Commander handles it.
+        from ..platform.terminal import _looks_like_cd_only, open_terminal_and_run, resolve_terminal_cwd
+        is_cd_only, cd_target = _looks_like_cd_only(cmd)
+        if is_cd_only:
+            dest = os.path.expanduser(cd_target) if cd_target else os.path.expanduser("~")
+            dest = os.path.normpath(dest) if dest else os.path.expanduser("~")
+            if model.navigate_to(dest):
+                self.cmd_edit.clear()
+                self._return_focus_to_panel()
+            else:
+                self._show_panel_message(tr("cd: directory not found: %s") % dest, 3000)
+            return
+
+        # Resolve working directory for terminal (supports local and VFS)
+        cwd, hint_msg = resolve_terminal_cwd(model.current_path)
+        if hint_msg:
+            self._show_panel_message(hint_msg, 4000)
+
         try:
-            import shlex
-            # C1-1 fix: parse command bar input into argv instead of using shell=True
-            try:
-                cmd_list = shlex.split(cmd)
-            except ValueError:
-                cmd_list = [cmd]
-            self._launch_external(cmd_list, cwd)
+            terminal_tool = self._cfg.get("tools", "terminal", default="")
+            open_terminal_and_run(cmd, cwd, terminal_tool)
             self.cmd_edit.clear()
+            # Issue #5: return keyboard focus to the active file panel immediately
+            self._return_focus_to_panel()
         except Exception as e:
             QMessageBox.critical(self, tr("Error Running Command"), str(e))
 

@@ -1260,6 +1260,7 @@ class VFSDeleteWorker(QThread):
                 name = os.path.basename(path.rstrip('/'))
                 self.progress.emit(name, i, total)
 
+                deleted = False
                 # Attempt deletion via VFSManager fsspec
                 try:
                     vm = VFSManager.get_instance()
@@ -1270,7 +1271,7 @@ class VFSDeleteWorker(QThread):
                     try:
                         info = fs.info(clean_path)
                         is_dir = info.get("type") == "directory"
-                    except Exception as inner_ex:
+                    except Exception:
                         # Attempt to retry connection if dropped
                         vm.remove_from_cache(path)
                         fs, clean_path = vm.get_fs(path)
@@ -1279,12 +1280,13 @@ class VFSDeleteWorker(QThread):
                         
                     try:
                         fs.rm(clean_path, recursive=True)
-                    except Exception as inner_ex:
+                    except Exception:
                         # Attempt to retry connection if dropped during rm
                         vm.remove_from_cache(path)
                         fs, clean_path = vm.get_fs(path)
                         fs.rm(clean_path, recursive=True)
                     
+                    deleted = True
                     if is_dir:
                         log_operation(
                             f"Remove remote directory {path}",
@@ -1298,8 +1300,41 @@ class VFSDeleteWorker(QThread):
                             LogStatus.SUCCESS,
                         )
                 except Exception as ex:
-                    logger.debug("VFSManager delete failed: %s", ex)
-                    errors.append(tr("Failed to delete %s: %s") % (path, ex))
+                    logger.debug("VFSManager delete failed, trying VFSSessionCache fallback: %s", ex)
+
+                # Fallback to VFSSessionCache driver if VFSManager failed
+                if not deleted:
+                    try:
+                        url_obj = parse_vfs_url(path)
+                        if url_obj:
+                            driver = VFSSessionCache.get_or_connect(path)
+                            if driver:
+                                stat_info = driver.stat(url_obj.path)
+                                is_dir = stat_info.is_dir if stat_info else False
+                                ok = False
+                                if is_dir:
+                                    ok = driver.rmdir(url_obj.path)
+                                else:
+                                    ok = driver.remove(url_obj.path)
+                                if ok:
+                                    deleted = True
+                                    if is_dir:
+                                        log_operation(
+                                            f"Remove remote directory {path}",
+                                            [LogCategory.DELETE, LogCategory.DIRECTORY_OPERATIONS],
+                                            LogStatus.SUCCESS,
+                                        )
+                                    else:
+                                        log_operation(
+                                            f"Delete remote file {path}",
+                                            [LogCategory.DELETE],
+                                            LogStatus.SUCCESS,
+                                        )
+                    except Exception as fb_ex:
+                        logger.debug("VFSSessionCache delete fallback failed: %s", fb_ex)
+
+                if not deleted:
+                    errors.append(tr("Failed to delete %s") % path)
 
             if self._cancelled:
                 self.finished.emit(False, "Cancelled")

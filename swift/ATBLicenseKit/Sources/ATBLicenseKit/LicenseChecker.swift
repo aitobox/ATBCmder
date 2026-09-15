@@ -137,11 +137,18 @@ public final class LicenseChecker {
 
             // If install date is not recorded, initialize it
             if keychain.readInstallDate() == nil {
-                // If App Store provides an original purchase date for app, use that; else now
                 var serverDate = Date()
-                if let appTransaction = try? await AppTransaction.shared,
-                   case .verified(let signed) = appTransaction {
-                    serverDate = signed.originalPurchaseDate
+                if #available(macOS 13.0, *) {
+                    if let appTransaction = try? await AppTransaction.shared,
+                       case .verified(let signed) = appTransaction {
+                        serverDate = signed.originalPurchaseDate
+                    }
+                } else {
+                    if let receiptURL = Bundle.main.appStoreReceiptURL,
+                       let attrs = try? FileManager.default.attributesOfItem(atPath: receiptURL.path),
+                       let creationDate = attrs[.creationDate] as? Date {
+                        serverDate = creationDate
+                    }
                 }
                 _ = keychain.writeInstallDate(serverDate)
             }

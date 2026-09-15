@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "ATBLicenseKit",
     platforms: [
-        .macOS(.v13)
+        .macOS(.v12)
     ],
     products: [
         .library(

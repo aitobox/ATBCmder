@@ -7,6 +7,7 @@ import os
 from atbcmder.worker.ipc_protocol import deserialize_ipc_message, serialize_ipc_message, IPCMessageType
 from atbcmder.worker.io_engine import ProcessIOEngine
 from atbcmder.core.copy_options import CopyOptions
+from atbcmder.platform.macos_xattr import is_network_filesystem
 
 import threading
 
@@ -76,7 +77,12 @@ def main() -> None:
             dest = payload.get("dest", "")
             move = payload.get("move", False)
             low_impact = payload.get("low_impact", False)
-            is_remote = any(s.startswith("vfs://") or "smb" in s for s in sources) or dest.startswith("vfs://") or "smb" in dest
+            is_remote = (
+                is_network_filesystem(dest)
+                or any(is_network_filesystem(s) for s in sources)
+                or any("smb" in s.lower() for s in sources)
+                or "smb" in dest.lower()
+            )
 
             def on_progress(file_path, done, total):
                 send_event("progress", file=file_path, bytes=done, total_bytes=total)

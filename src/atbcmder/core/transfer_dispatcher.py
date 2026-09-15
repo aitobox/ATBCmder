@@ -8,6 +8,7 @@ import time
 from PySide6.QtCore import QThread, Signal
 from atbcmder.core.file_ops import CopyMoveWorker
 from atbcmder.core.copy_options import CopyOptions
+from atbcmder.platform.macos_xattr import is_network_filesystem
 from atbcmder.worker.ipc_protocol import serialize_ipc_message, deserialize_ipc_message, IPCMessageType
 
 LARGE_FILE_THRESHOLD_BYTES = 100 * 1024 * 1024  # 100 MB
@@ -23,7 +24,7 @@ def should_use_process_worker(
     if total_size >= LARGE_FILE_THRESHOLD_BYTES:
         return True
     for s in sources + [dest_dir]:
-        if "smb" in s.lower() or "/volumes/" in s.lower() or s.startswith("vfs://"):
+        if "smb" in s.lower() or "/volumes/" in s.lower() or s.startswith("vfs://") or is_network_filesystem(s):
             return True
     return False
 

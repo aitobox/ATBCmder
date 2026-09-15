@@ -358,7 +358,7 @@ class ProcessIOEngine:
                 except OSError:
                     pass
 
-            if options.copy_attributes:
+            if options.copy_attributes and not self.is_remote:
                 try:
                     from atbcmder.platform.macos_xattr import copy_xattrs
                     copy_xattrs(src, dest)

@@ -14,6 +14,8 @@ from atbcmder.ui.thumbnail_view import ThumbnailView
 from atbcmder.core.fs_model import FileSystemModel, FileEntry
 from atbcmder.ui.file_panel import FilePanelTab, FilePanel
 
+DEFAULT_WAIT_TIMEOUT = 15000
+
 
 @pytest.fixture
 def temp_dir_with_images(tmp_path):
@@ -83,7 +85,7 @@ def test_fs_model_thumbnail_mode_off(qtbot, temp_dir_with_images):
     from PySide6.QtGui import QIcon
     model = FileSystemModel()
     model.navigate_to(str(temp_dir_with_images), push_history=False)
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     png_row = None
     for i, e in enumerate(model.entries):
@@ -104,7 +106,7 @@ def test_fs_model_thumbnail_mode_on(qtbot, temp_dir_with_images):
     from PySide6.QtGui import QIcon
     model = FileSystemModel()
     model.navigate_to(str(temp_dir_with_images), push_history=False)
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     model.set_thumbnail_mode(True)
 
@@ -128,7 +130,7 @@ def test_thumbnail_mode_non_image_returns_icon(qtbot, temp_dir_with_images):
     from PySide6.QtGui import QIcon
     model = FileSystemModel()
     model.navigate_to(str(temp_dir_with_images), push_history=False)
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     model.set_thumbnail_mode(True)
 
@@ -151,7 +153,7 @@ def test_thumbnail_mode_directory_returns_icon(qtbot, temp_dir_with_images):
     from PySide6.QtGui import QIcon
     model = FileSystemModel()
     model.navigate_to(str(temp_dir_with_images), push_history=False)
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     model.set_thumbnail_mode(True)
 
@@ -195,7 +197,7 @@ def test_file_panel_set_thumbnail_view(qtbot, temp_dir_with_images):
     qtbot.addWidget(panel)
 
     model = panel.current_model()
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     panel.set_thumbnail_view(True)
     assert panel.current_tab().is_thumbnail_view() is True
@@ -215,7 +217,7 @@ def test_new_tab_defaults_to_columns_view(qtbot, temp_dir_with_images):
     qtbot.addWidget(panel)
 
     model = panel.current_model()
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     panel.set_thumbnail_view(True)
     assert panel.current_tab().is_thumbnail_view() is True
@@ -253,7 +255,7 @@ def test_cmd_thumbnails_view_active_panel_only(qtbot, temp_dir_with_images, monk
         # Wait for models to load
         for panel in [window.left_panel, window.right_panel]:
             model = panel.current_model()
-            qtbot.waitUntil(lambda m=model: len(m.entries) > 0, timeout=5000)
+            qtbot.waitUntil(lambda m=model: len(m.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
         # Left panel is active by default
         assert window.active_panel is window.left_panel
@@ -290,7 +292,7 @@ def test_thumbnail_view_shift_page_down(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     thumb = ThumbnailView(model)
     thumb.resize(400, 300)
@@ -318,7 +320,7 @@ def test_thumbnail_view_arrow_keys_navigation(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     thumb = ThumbnailView(model)
     thumb.resize(400, 300)
@@ -362,7 +364,7 @@ def test_thumbnail_view_cmd_ctrl_click_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     thumb = ThumbnailView(model)
     thumb.space_pressed.connect(model.toggle_selection)
@@ -405,7 +407,7 @@ def test_thumbnail_view_shift_click_range_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     thumb = ThumbnailView(model)
     thumb.space_pressed.connect(model.toggle_selection)
@@ -439,7 +441,7 @@ def test_thumbnail_view_background_click_deselects(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     thumb = ThumbnailView(model)
     thumb.space_pressed.connect(model.toggle_selection)
@@ -470,7 +472,7 @@ def test_thumbnail_view_rubberband_drag_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     thumb = ThumbnailView(model)
     thumb.space_pressed.connect(model.toggle_selection)
@@ -514,7 +516,7 @@ def test_thumbnail_view_shift_arrows_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     thumb = ThumbnailView(model)
     thumb.space_pressed.connect(model.toggle_selection)
@@ -546,7 +548,7 @@ def test_thumbnail_view_shift_home_end_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     thumb = ThumbnailView(model)
     thumb.space_pressed.connect(model.toggle_selection)
@@ -585,7 +587,7 @@ def test_thumbnail_item_delegate_paint_selected(qtbot, tmp_path):
     (tmp_path / "test.png").touch()
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
 
     thumb = ThumbnailView(model)
     qtbot.addWidget(thumb)

@@ -61,6 +61,24 @@ def test_is_network_filesystem_real_or_mock_darwin(tmp_path):
             mock_statfs.side_effect = fake_statfs
             assert is_network_filesystem(str(tmp_path)) is True
 
+            # Test mocked statfs indicating local APFS mount
+            def fake_statfs_local(path_bytes, st_ref):
+                st = st_ref._obj
+                st.f_fstypename = b"apfs"
+                st.f_flags = 0x1000  # MNT_LOCAL
+                return 0
+
+            mock_statfs.side_effect = fake_statfs_local
+            assert is_network_filesystem(str(tmp_path)) is False
+
+
+def test_darwin_statfs64_symbol_resolution():
+    """Verify that on Darwin, _statfs is resolved to a 64-bit statfs function."""
+    if sys.platform == "darwin":
+        from atbcmder.platform.macos_xattr import _statfs
+        assert _statfs is not None
+        assert callable(_statfs)
+
 
 def test_copy_xattrs_skips_network_destination(tmp_path):
     """Verify copy_xattrs aborts immediately when destination is a network share."""

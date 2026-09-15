@@ -36,6 +36,15 @@ _NETWORK_FS_TYPES: set[bytes] = {
     b"sshfs",
 }
 
+_LOCAL_FS_TYPES: set[bytes] = {
+    b"apfs",
+    b"hfs",
+    b"msdos",
+    b"exfat",
+    b"ntfs",
+    b"autofs",
+}
+
 # Dangerous extended attributes that cause kernel/driver crashes, memory corruption,
 # or create unwanted AppleDouble (._) files on network shares or non-native targets.
 # On macOS 12 (Monterey) x86_64, writing com.apple.ResourceFork or com.apple.FinderInfo
@@ -79,9 +88,17 @@ if sys.platform == "darwin":
 
     try:
         _libc = ctypes.CDLL(None)
-        _statfs = _libc.statfs
-        _statfs.argtypes = [ctypes.c_char_p, ctypes.POINTER(_DarwinStatFS)]
-        _statfs.restype = ctypes.c_int
+        # On macOS x86_64, the 64-bit inode statfs is 'statfs64' or 'statfs$INODE64'.
+        # Legacy 'statfs' on x86_64 uses a 32-bit legacy struct with different field offsets.
+        # On ARM64, 'statfs' and 'statfs64' both point to the 64-bit implementation.
+        _statfs = (
+            getattr(_libc, "statfs64", None)
+            or getattr(_libc, "statfs$INODE64", None)
+            or getattr(_libc, "statfs", None)
+        )
+        if _statfs is not None:
+            _statfs.argtypes = [ctypes.c_char_p, ctypes.POINTER(_DarwinStatFS)]
+            _statfs.restype = ctypes.c_int
     except Exception:
         _statfs = None  # type: ignore[assignment]
 else:
@@ -130,6 +147,8 @@ def is_network_filesystem(path: str) -> bool:
                     fstype = st.f_fstypename.rstrip(b"\x00").lower()
                     if fstype in _NETWORK_FS_TYPES:
                         return True
+                    if fstype in _LOCAL_FS_TYPES:
+                        return False
                     # If MNT_LOCAL is not set, this filesystem is remote/network
                     if not (st.f_flags & _MNT_LOCAL):
                         return True

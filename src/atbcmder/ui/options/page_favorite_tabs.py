@@ -98,13 +98,22 @@ class FavoriteTabsPage(BaseOptionsPage):
         selected = self._tree.selectedItems()
         if not selected or selected[0].parent() is not None:
             return
-            
+
         item = selected[0]
         old_name = item.text(0)
         new_name, ok = QInputDialog.getText(self, tr("Rename"), tr("New name:"), text=old_name)
         if ok and new_name and new_name != old_name:
+            new_name = new_name.strip()
+            if not new_name:
+                return
             if self._manager.rename_set(old_name, new_name):
                 item.setText(0, new_name)
+                # Issue #6: keep last_loaded in sync
+                from atbcmder.core.fav_tab_config import FavTabConfig
+                cfg = FavTabConfig()
+                if cfg.get_last_loaded() == old_name:
+                    cfg.set_last_loaded(new_name)
+                    cfg.save()
                 self.mark_dirty()
             else:
                 QMessageBox.warning(self, tr("Error"), tr("Name already exists or invalid."))
@@ -126,6 +135,12 @@ class FavoriteTabsPage(BaseOptionsPage):
         if ans == QMessageBox.StandardButton.Yes:
             self._manager.remove_set(name)
             self._tree.takeTopLevelItem(self._tree.indexOfTopLevelItem(item))
+            # Issue #6: clear last_loaded if we just deleted the active set
+            from atbcmder.core.fav_tab_config import FavTabConfig
+            cfg = FavTabConfig()
+            if cfg.get_last_loaded() == name:
+                cfg.set_last_loaded("")
+                cfg.save()
             self.mark_dirty()
 
     def _on_sort(self) -> None:

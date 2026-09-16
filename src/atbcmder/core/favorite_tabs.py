@@ -1,4 +1,4 @@
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, fields
 from typing import Any
 from atbcmder.core.fav_tab_config import FavTabConfig
 
@@ -13,6 +13,16 @@ class FavoriteTabSet:
     left_tabs: list[FavoriteTabEntry]
     right_tabs: list[FavoriteTabEntry]
 
+
+_ENTRY_FIELDS = {f.name for f in fields(FavoriteTabEntry)}
+
+
+def _make_entry(data: dict) -> FavoriteTabEntry:
+    """Construct a FavoriteTabEntry, silently ignoring unknown keys."""
+    known = {k: v for k, v in data.items() if k in _ENTRY_FIELDS}
+    return FavoriteTabEntry(**known)
+
+
 class FavoriteTabsManager:
     def __init__(self) -> None:
         self._fav_cfg = FavTabConfig()
@@ -21,8 +31,8 @@ class FavoriteTabsManager:
         sets_data = self._fav_cfg.get_sets()
         result = []
         for s in sets_data:
-            left = [FavoriteTabEntry(**t) for t in s.get("left_tabs", [])]
-            right = [FavoriteTabEntry(**t) for t in s.get("right_tabs", [])]
+            left = [_make_entry(t) for t in s.get("left_tabs", []) if isinstance(t, dict)]
+            right = [_make_entry(t) for t in s.get("right_tabs", []) if isinstance(t, dict)]
             result.append(FavoriteTabSet(name=str(s.get("name", "")), left_tabs=left, right_tabs=right))
         return result
 

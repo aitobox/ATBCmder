@@ -2097,7 +2097,7 @@ class MainWindow(QMainWindow):
             last_loaded = FavTabConfig().get_last_loaded()
 
             for s in sets:
-                act = self._fav_menu.addAction(s.name)
+                act = self._fav_menu.addAction(str(s.name))
                 act.setCheckable(True)
                 if s.name == last_loaded:
                     act.setChecked(True)
@@ -5034,11 +5034,24 @@ class MainWindow(QMainWindow):
         """Save both panels' tabs as a named favorite tabs set."""
         self.command_executed.emit("cm_SaveFavoriteTabs")
         name, ok = QInputDialog.getText(self, tr("Save Favorite Tabs"), tr("Enter name for tab set:"))
-        if not (ok and name):
+        if not ok:
+            return
+        name = name.strip()
+        if not name:
             return
 
         from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet, FavoriteTabEntry
         manager = FavoriteTabsManager()
+
+        # Issue #3: confirm before overwriting an existing set
+        if manager.get_set(name) is not None:
+            ans = QMessageBox.question(
+                self,
+                tr("Save Favorite Tabs"),
+                tr("A tab set named \"%s\" already exists. Overwrite?") % name,
+            )
+            if ans != QMessageBox.StandardButton.Yes:
+                return
 
         left_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.left_panel.tabs]
         right_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.right_panel.tabs]
@@ -5068,30 +5081,49 @@ class MainWindow(QMainWindow):
         self._load_favorite_set(name)
 
     def _load_favorite_set(self, name: str) -> None:
+        from pathlib import Path as _Path
         from atbcmder.core.favorite_tabs import FavoriteTabsManager
         manager = FavoriteTabsManager()
         fav = manager.get_set(name)
         if not fav:
             return
 
+        missing_paths: list[str] = []
+
         for panel, tabs_data in [(self.left_panel, fav.left_tabs), (self.right_panel, fav.right_tabs)]:
-            if not tabs_data:
+            # Filter to paths that actually exist; collect the rest for the warning
+            valid_tabs = []
+            for tab_data in tabs_data:
+                if _Path(tab_data.path).exists():
+                    valid_tabs.append(tab_data)
+                else:
+                    missing_paths.append(tab_data.path)
+
+            if not valid_tabs:
                 continue
 
             # Close all but the first tab
             while len(panel.tabs) > 1:
                 panel.close_tab(1)
 
-            # Add all the new tabs
-            for tab_data in tabs_data:
+            # Add all the valid tabs
+            for tab_data in valid_tabs:
                 panel.add_tab(tab_data.path)
                 tab = panel.current_tab()
                 if tab:
                     tab.lock_mode = tab_data.lock_mode
 
             # Remove the old tab that was originally left open
-            if len(panel.tabs) > len(tabs_data):
+            if len(panel.tabs) > len(valid_tabs):
                 panel.close_tab(0)
+
+        if missing_paths:
+            paths_text = "\n".join(f"  • {p}" for p in missing_paths)
+            QMessageBox.warning(
+                self,
+                tr("Load Favorite Tabs"),
+                tr("%d path(s) no longer exist and were skipped:\n%s") % (len(missing_paths), paths_text),
+            )
 
         from atbcmder.core.fav_tab_config import FavTabConfig
         fav_cfg = FavTabConfig()
@@ -5156,6 +5188,7 @@ class MainWindow(QMainWindow):
 
         fav = FavoriteTabSet(name=current, left_tabs=left_tabs, right_tabs=right_tabs)
         manager.update_set(fav)
+        self._build_favorites_menu()
 
     def cmd_MainFontZoomIn(self) -> None:
         size = self._cfg.get("view", "font_size", default=13)

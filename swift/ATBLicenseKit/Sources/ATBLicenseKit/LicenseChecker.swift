@@ -30,6 +30,18 @@ public final class LicenseChecker {
         updateListenerTask?.cancel()
     }
 
+    /// Count calendar days elapsed between two dates in the user's local timezone.
+    /// Uses startOfDay(for:) to align both dates to local midnight, so the counter
+    /// decrements whenever the user opens the app on a new calendar day — regardless
+    /// of what time of day the app was first installed.
+    private func calendarDaysElapsed(from startDate: Date, to endDate: Date) -> Int {
+        let calendar = Calendar.current
+        let startOfInstallDay = calendar.startOfDay(for: startDate)
+        let startOfToday = calendar.startOfDay(for: endDate)
+        let components = calendar.dateComponents([.day], from: startOfInstallDay, to: startOfToday)
+        return max(0, components.day ?? 0)
+    }
+
     public func checkStatusSynchronous() -> Int32 {
         if keychain.readLicensed() {
             return 3 // LICENSED
@@ -39,10 +51,8 @@ public final class LicenseChecker {
             return 0 // UNKNOWN (need receipt verification or first run initialization)
         }
 
-        let elapsedSeconds = Date().timeIntervalSince(installDate)
-        let totalTrialSeconds = Double(trialDays) * 86400.0
-
-        if elapsedSeconds < totalTrialSeconds {
+        let elapsedDays = calendarDaysElapsed(from: installDate, to: Date())
+        if elapsedDays < trialDays {
             return 1 // TRIAL_ACTIVE
         } else {
             return 2 // TRIAL_EXPIRED
@@ -51,7 +61,7 @@ public final class LicenseChecker {
 
     public func getTrialDaysRemaining() -> Int32 {
         guard let installDate = keychain.readInstallDate() else { return Int32(trialDays) }
-        let elapsedDays = Int(Date().timeIntervalSince(installDate) / 86400.0)
+        let elapsedDays = calendarDaysElapsed(from: installDate, to: Date())
         let remaining = trialDays - elapsedDays
         return Int32(max(0, remaining))
     }

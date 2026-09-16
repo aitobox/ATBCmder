@@ -62,7 +62,7 @@ def test_testx86_workflow_syntax():
     triggers = data.get("on") or data.get(True) or {}
     assert "workflow_dispatch" in triggers
     assert "push" in triggers
-    assert "tags" in triggers["push"]
+    assert "pull_request" in triggers
 
 def test_testarm_workflow_syntax():
     test_path = os.path.abspath(".github/workflows/test.yml")

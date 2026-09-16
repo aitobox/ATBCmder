@@ -324,3 +324,19 @@ class SambaMounter(BaseNetworkVFS):
             return True
         except OSError:
             return False
+
+    def local_path(self, remote_path: str) -> Optional[str]:
+        """Return the real local path inside the smbfs mount point.
+
+        Because SambaMounter uses ``mount_smbfs`` the share is already
+        accessible as a regular POSIX directory.  Returning the mapped path
+        here lets callers (e.g. the media player) open the file directly
+        instead of copying it to a temp file — giving transparent, seek-able
+        streaming identical to what macOS Finder provides.
+        """
+        if not self.is_connected:
+            return None
+        try:
+            return self._get_local_path(remote_path)
+        except Exception:
+            return None

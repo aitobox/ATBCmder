@@ -2821,7 +2821,40 @@ class MainWindow(QMainWindow):
             return False
 
     def _open_vfs_file(self, vfs_path: str) -> None:
-        """Download and open a remote VFS file for viewing."""
+        """Download and open a remote VFS file for viewing.
+
+        For mount-based drivers (e.g. SambaMounter via ``mount_smbfs``) the
+        remote file is already accessible as a regular local path — we use
+        that directly so the media player can stream / seek without waiting
+        for the whole file to download first.
+        """
+        # --- Fast path: driver exposes a real local mount path ---------------
+        driver = VFSSessionCache.get_or_connect(vfs_path)
+        if driver is not None:
+            url_obj = parse_vfs_url(vfs_path)
+            if url_obj:
+                mounted_path = driver.local_path(url_obj.path)
+                if mounted_path and os.path.isfile(mounted_path):
+                    # Open the mounted file directly — no temp copy needed.
+                    if is_image_file(mounted_path):
+                        dlg = ImageViewerDialog(mounted_path, [mounted_path], 0, self)
+                        dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+                        self._show_viewer(dlg)
+                        return
+
+                    from atbcmder.core.file_type_detector import is_viewer_supported
+                    if not is_viewer_supported(mounted_path):
+                        from PySide6.QtCore import QUrl
+                        from PySide6.QtGui import QDesktopServices
+                        QDesktopServices.openUrl(QUrl.fromLocalFile(mounted_path))
+                        return
+
+                    from atbcmder.ui.universal_viewer import UniversalViewerDialog
+                    viewer = UniversalViewerDialog(mounted_path, self)
+                    self._show_viewer(viewer)
+                    return
+
+        # --- Slow path: download to temp file first --------------------------
         tmp_path = self._download_vfs_temp(vfs_path)
         if not tmp_path:
             return
@@ -2852,6 +2885,7 @@ class MainWindow(QMainWindow):
         dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         dlg.destroyed.connect(lambda: _cleanup_temp())
         self._show_viewer(dlg)
+
 
     def _open_file(self, filepath: str) -> None:
         """Open a file — uses internal viewer for supported formats, falls back to system default."""

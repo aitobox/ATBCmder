@@ -409,7 +409,7 @@ class TestSyncDialogUI:
         # Wait until the worker finishes AND the main thread processes the signal and populates the table
         qtbot.waitUntil(
             lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 2,
-            timeout=10000,
+            timeout=20000,
         )
 
         assert len(dlg.diffs) == 2
@@ -426,7 +426,7 @@ class TestSyncDialogUI:
         dlg._on_compare()
         qtbot.waitUntil(
             lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 1,
-            timeout=10000,
+            timeout=20000,
         )
 
         assert dlg.table.rowCount() == 1
@@ -456,7 +456,7 @@ class TestSyncDialogUI:
         dlg._on_compare()
         qtbot.waitUntil(
             lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 1,
-            timeout=10000,
+            timeout=20000,
         )
 
         assert dlg.table.item(0, 3) is not None

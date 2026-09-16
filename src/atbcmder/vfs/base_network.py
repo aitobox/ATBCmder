@@ -244,5 +244,16 @@ class BaseNetworkVFS(ABC):
             raise last_exc
         raise RuntimeError("No retries performed")
 
+    def local_path(self, remote_path: str) -> Optional[str]:
+        """Return the real local filesystem path for *remote_path*, or ``None``.
+
+        Only drivers that back a locally-mounted filesystem (e.g.
+        :class:`~atbcmder.vfs.samba_mounter.SambaMounter` via ``mount_smbfs``)
+        should override this.  When a non-``None`` value is returned, callers
+        may use the path directly instead of downloading to a temporary file —
+        which is what enables transparent streaming playback of remote media.
+        """
+        return None
+
     def __repr__(self) -> str:
         return f"<{self.__class__.__name__} {self._url.scheme}://{self._url.host}>"

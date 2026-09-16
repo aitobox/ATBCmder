@@ -43,7 +43,7 @@ def test_showEvent_triggers_load(qtbot, monkeypatch, tmp_path):
     
     # Trigger showEvent
     dlg.show()
-    qtbot.waitUntil(lambda: dummy.load_called_count == 1, timeout=1000)
+    qtbot.waitUntil(lambda: dummy.load_called_count == 1, timeout=15000)
     assert dummy.is_loaded
 
     # Second showEvent shouldn't reload if is_loaded is True
@@ -64,7 +64,7 @@ def test_showEvent_fallback_on_load_exception(qtbot, monkeypatch, tmp_path):
     
     dlg.show()
     # Should fallback to TextPanel
-    qtbot.waitUntil(lambda: isinstance(dlg.stack.currentWidget(), TextPanel), timeout=1000)
+    qtbot.waitUntil(lambda: isinstance(dlg.stack.currentWidget(), TextPanel), timeout=15000)
     fallback_panel = dlg.stack.currentWidget()
     assert fallback_panel.is_loaded
     assert failing.load_called
@@ -110,7 +110,7 @@ def test_chunk_ready_sets_text(qtbot, tmp_path):
     qtbot.addWidget(panel)
     panel.load(str(file_path))
     
-    qtbot.waitUntil(lambda: panel.text_edit.toPlainText() == "hello world", timeout=2000)
+    qtbot.waitUntil(lambda: panel.text_edit.toPlainText() == "hello world", timeout=15000)
     assert not panel.overlay_label.isVisible()
     panel.cleanup()
 

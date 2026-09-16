@@ -11,6 +11,7 @@ def test_open_vfs_file(mock_tempfile, mock_cache, qtbot):
     qtbot.addWidget(window)
     
     mock_driver = MagicMock()
+    mock_driver.local_path.return_value = None  # SFTP has no local mount
     mock_cache.get_or_connect.return_value = mock_driver
     
     mock_temp = MagicMock()
@@ -31,6 +32,7 @@ def test_cmd_view_vfs_file(mock_tempfile, mock_cache, qtbot):
     qtbot.addWidget(window)
 
     mock_driver = MagicMock()
+    mock_driver.local_path.return_value = None  # SFTP has no local mount
     mock_cache.get_or_connect.return_value = mock_driver
 
     mock_temp = MagicMock()
@@ -58,6 +60,7 @@ def test_cmd_edit_vfs_file(mock_editor, mock_tempfile, mock_cache, qtbot):
     qtbot.addWidget(window)
 
     mock_driver = MagicMock()
+    mock_driver.local_path.return_value = None  # SFTP has no local mount
     mock_cache.get_or_connect.return_value = mock_driver
 
     mock_temp = MagicMock()
@@ -106,6 +109,7 @@ def test_open_vfs_file_download_exception(mock_critical, mock_tempfile, mock_cac
     qtbot.addWidget(window)
 
     mock_driver = MagicMock()
+    mock_driver.local_path.return_value = None  # SFTP: no local mount → use slow path
     mock_driver.download.side_effect = RuntimeError("Connection timed out")
     mock_cache.get_or_connect.return_value = mock_driver
 
@@ -123,6 +127,7 @@ def test_open_vfs_image_file(mock_tempfile, mock_cache, qtbot):
     qtbot.addWidget(window)
 
     mock_driver = MagicMock()
+    mock_driver.local_path.return_value = None  # SFTP has no local mount
     mock_cache.get_or_connect.return_value = mock_driver
 
     mock_temp = MagicMock()
@@ -135,6 +140,32 @@ def test_open_vfs_image_file(mock_tempfile, mock_cache, qtbot):
         mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/photo.jpg")
         mock_driver.download.assert_called_with("/path/photo.jpg", "/tmp/photo.jpg")
         mock_show_viewer.assert_called_once()
+
+
+@patch("atbcmder.ui.main_window.VFSSessionCache")
+def test_open_vfs_smb_fast_path(mock_cache, tmp_path, qtbot):
+    """SambaMounter fast path: viewer opens the mounted local file directly, no download."""
+    window = MainWindow()
+    qtbot.addWidget(window)
+
+    # Simulate a real file on the SMB mount point
+    mounted_video = tmp_path / "movie.mp4"
+    mounted_video.write_bytes(b"\x00" * 16)
+
+    mock_driver = MagicMock()
+    mock_driver.local_path.return_value = str(mounted_video)
+    mock_cache.get_or_connect.return_value = mock_driver
+
+    with patch.object(window, '_show_viewer') as mock_show_viewer:
+        with patch("atbcmder.core.file_type_detector.is_viewer_supported", return_value=True):
+            with patch("atbcmder.ui.main_window.UniversalViewerDialog") as mock_dlg_cls:
+                mock_dlg_cls.return_value = MagicMock()
+                window._open_file("vfs://smb://server/share/movie.mp4")
+
+    # Fast path: download() must never be called
+    mock_driver.download.assert_not_called()
+    mock_show_viewer.assert_called_once()
+
 
 
 @patch("atbcmder.ui.main_window.VFSSessionCache")

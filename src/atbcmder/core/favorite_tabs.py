@@ -23,7 +23,7 @@ class FavoriteTabsManager:
         for s in sets_data:
             left = [FavoriteTabEntry(**t) for t in s.get("left_tabs", [])]
             right = [FavoriteTabEntry(**t) for t in s.get("right_tabs", [])]
-            result.append(FavoriteTabSet(name=s.get("name", ""), left_tabs=left, right_tabs=right))
+            result.append(FavoriteTabSet(name=str(s.get("name", "")), left_tabs=left, right_tabs=right))
         return result
 
     def get_set(self, name: str) -> FavoriteTabSet | None:

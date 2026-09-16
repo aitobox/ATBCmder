@@ -1885,7 +1885,7 @@ class FilePanel(QWidget):
             fav_menu = menu.addMenu(tr("Load tabs from Favorite Tabs"))
             manager = FavoriteTabsManager()
             for s in manager.list_sets():
-                act = fav_menu.addAction(s.name)
+                act = fav_menu.addAction(str(s.name))
                 # Capture the name in lambda closure
                 act.triggered.connect(lambda checked=False, name=s.name: (self.activate(), self.window()._load_favorite_set(name)))
 

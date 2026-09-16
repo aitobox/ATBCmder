@@ -73,19 +73,25 @@ class MacStorageMeter(QWidget):
         self.label.setStyleSheet(f"font-size: 12px; color: {text_color};")
 
     def set_usage(self, used_bytes: int, total_bytes: int) -> None:
+        # Use decimal SI units (1 GB = 1 000 000 000 bytes) to match macOS
+        # Storage panel conventions.  NSFileManager volume-capacity keys return
+        # byte counts intended to be divided by powers of 1 000, not 1 024.
+        _GB = 1_000_000_000
+        _TB = 1_000_000_000_000
+
         self._used_bytes = used_bytes
         self._total_bytes = total_bytes
         if total_bytes > 0:
             self._pct = int(round((used_bytes / total_bytes) * 100))
             self._pct = max(0, min(100, self._pct))
             free_bytes = max(0, total_bytes - used_bytes)
-            if total_bytes >= 1024 ** 4:
-                free_tb = free_bytes / (1024 ** 4)
-                total_tb = total_bytes / (1024 ** 4)
+            if total_bytes >= _TB:
+                free_tb = free_bytes / _TB
+                total_tb = total_bytes / _TB
                 self._display_text = f"{free_tb:.1f} TB free of {total_tb:.1f} TB"
             else:
-                free_gb = free_bytes / (1024 ** 3)
-                total_gb = total_bytes / (1024 ** 3)
+                free_gb = free_bytes / _GB
+                total_gb = total_bytes / _GB
                 self._display_text = f"{free_gb:.1f} GB free of {total_gb:.1f} GB"
         else:
             self._pct = 0

@@ -1764,8 +1764,9 @@ class FilePanel(QWidget):
         from ..core.file_ops import get_disk_usage
         total, used, free = get_disk_usage(path)
         if total > 0:
-            free_gb = free / (1024 ** 3)
-            total_gb = total / (1024 ** 3)
+            _GB = 1_000_000_000  # decimal GB to match macOS Storage panel
+            free_gb = free / _GB
+            total_gb = total / _GB
             self.drive_info_label.setText(tr("%s / %s Free") % (f"{free_gb:.1f}GB", f"{total_gb:.1f}GB"))
             if hasattr(self, "storage_meter") and self.storage_meter:
                 self.storage_meter.set_usage(used, total)
@@ -1773,6 +1774,7 @@ class FilePanel(QWidget):
             self.drive_info_label.setText("")
             if hasattr(self, "storage_meter") and self.storage_meter:
                 self.storage_meter.set_usage(0, 0)
+
 
     def show_status_message(self, msg: str, timeout_ms: int = 5000) -> None:
         """Show *msg* in the right-side notification label of this panel's status bar.

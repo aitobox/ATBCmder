@@ -1239,9 +1239,39 @@ def rename_file(old: str, new: str) -> FileOpResult:
 
 
 def get_disk_usage(path: str) -> tuple[int, int, int]:
-    """Returns (total, used, free) in bytes with 64-bit filesystem and network mount support."""
+    """Returns (total, used, free) in bytes with 64-bit filesystem and network mount support.
+
+    On macOS the values are sourced from ``NSFileManager``'s NSURL volume resource
+    keys so they match what the system "Storage" panel shows:
+    * ``NSURLVolumeTotalCapacityKey``                 — APFS shared-container total
+    * ``NSURLVolumeAvailableCapacityKey``             — available including purgeable
+
+    Falls back to ``statfs64`` (ctypes) then ``shutil.disk_usage`` on error or on
+    non-macOS platforms.
+    """
     import platform
+
     if platform.system() == "Darwin":
+        # --- Primary: NSFileManager NSURL volume resource keys (purgeable-aware) ---
+        try:
+            import Foundation  # PyObjC – available in the ATBCmder conda env
+
+            url = Foundation.NSURL.fileURLWithPath_(path)
+            keys = [
+                Foundation.NSURLVolumeTotalCapacityKey,
+                Foundation.NSURLVolumeAvailableCapacityKey,
+            ]
+            vals, _err = url.resourceValuesForKeys_error_(keys, None)
+            if vals:
+                total = int(vals.get(Foundation.NSURLVolumeTotalCapacityKey) or 0)
+                free = int(vals.get(Foundation.NSURLVolumeAvailableCapacityKey) or 0)
+                if total > 0:
+                    used = max(0, total - free)
+                    return total, used, free
+        except Exception:
+            pass
+
+        # --- Fallback: statfs64 via ctypes ---
         try:
             import ctypes
             import ctypes.util

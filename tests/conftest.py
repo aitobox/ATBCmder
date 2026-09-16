@@ -21,6 +21,7 @@ logger = logging.getLogger(__name__)
 _TRACKED_MAIN_WINDOWS: weakref.WeakSet = weakref.WeakSet()
 _TRACKED_TABLE_VIEWS: weakref.WeakSet = weakref.WeakSet()
 _TRACKED_FS_MODELS: weakref.WeakSet = weakref.WeakSet()
+_TRACKED_AUDIO_PLAYERS: weakref.WeakSet = weakref.WeakSet()
 
 
 def _install_lifecycle_trackers() -> None:
@@ -52,6 +53,16 @@ def _install_lifecycle_trackers() -> None:
             _TRACKED_FS_MODELS.add(self)
             return orig_fsm_init(self, *args, **kwargs)
         FileSystemModel.__init__ = fsm_init
+    except Exception:
+        pass
+
+    try:
+        from atbcmder.ui.audio_player_dialog import AudioPlayerDialog
+        orig_apd_init = AudioPlayerDialog.__init__
+        def apd_init(self, *args, **kwargs):
+            _TRACKED_AUDIO_PLAYERS.add(self)
+            return orig_apd_init(self, *args, **kwargs)
+        AudioPlayerDialog.__init__ = apd_init
     except Exception:
         pass
 
@@ -318,6 +329,14 @@ def _cleanup_main_windows():
     for obj in list(_TRACKED_FS_MODELS):
         try:
             obj.shutdown()
+        except (ReferenceError, RuntimeError, Exception):
+            pass
+
+    for obj in list(_TRACKED_AUDIO_PLAYERS):
+        try:
+            if hasattr(obj, "cleanup"):
+                obj.cleanup()
+            obj.close()
         except (ReferenceError, RuntimeError, Exception):
             pass
 

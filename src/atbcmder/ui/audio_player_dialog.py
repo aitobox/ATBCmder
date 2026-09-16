@@ -79,6 +79,7 @@ class AudioPlayerDialog(QDialog):
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
         
         self.setObjectName("AudioPlayerDialog")
+        self.destroyed.connect(lambda *_: self.cleanup())
         
         main_layout = QHBoxLayout(self)
         main_layout.setContentsMargins(20, 20, 20, 20)
@@ -238,8 +239,9 @@ class AudioPlayerDialog(QDialog):
                 self._set_default_cover()
                 
             self.player.stop()
-            self.player.setSource(QUrl.fromLocalFile(filepath))
-            self.player.play()
+            if os.path.exists(filepath):
+                self.player.setSource(QUrl.fromLocalFile(filepath))
+                self.player.play()
             self.track_changed.emit(filepath)
             
     def _set_default_cover(self) -> None:
@@ -342,16 +344,25 @@ class AudioPlayerDialog(QDialog):
         if self.track_name_label.text() in ("No track selected", tr("No track selected")):
             self.track_name_label.setText(tr("No track selected"))
 
-    def closeEvent(self, event: QCloseEvent) -> None:
+    def cleanup(self) -> None:
+        """Release audio and media resources cleanly."""
         if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
-            self._unsubscribe_i18n()
-        if self.player:
-            self.player.stop()
+            try:
+                self._unsubscribe_i18n()
+            except Exception:
+                pass
+            self._unsubscribe_i18n = None
+        if hasattr(self, "player") and self.player is not None:
+            try:
+                self.player.stop()
+                self.player.setAudioOutput(None)
+            except Exception:
+                pass
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        self.cleanup()
         super().closeEvent(event)
 
     def reject(self) -> None:
-        if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
-            self._unsubscribe_i18n()
-        if self.player:
-            self.player.stop()
+        self.cleanup()
         super().reject()

@@ -1,11 +1,11 @@
 # tests/test_archive_workers.py
 import os
-from PySide6.QtCore import QCoreApplication
+from PySide6.QtWidgets import QApplication
 from atbcmder.ui.archive_dlg import ExtractWorker
 from atbcmder.core.archive_drivers import ZipDriver
 
 def test_extract_worker_conflict(tmp_path):
-    app = QCoreApplication.instance() or QCoreApplication([])
+    app = QApplication.instance() or QApplication([])
     
     zip_path = str(tmp_path / "test.zip")
     src_file = tmp_path / "src.txt"
@@ -40,7 +40,7 @@ from unittest.mock import MagicMock, patch
 from atbcmder.ui.archive_dlg import PackWorker
 
 def test_pack_worker_exception_closes_driver(tmp_path):
-    app = QCoreApplication.instance() or QCoreApplication([])
+    app = QApplication.instance() or QApplication([])
     
     mock_driver = MagicMock()
     mock_driver.add_file.side_effect = RuntimeError("Disk full")
@@ -54,7 +54,7 @@ def test_pack_worker_exception_closes_driver(tmp_path):
     mock_driver.close.assert_called_once()
 
 def test_extract_worker_exception_closes_driver(tmp_path):
-    app = QCoreApplication.instance() or QCoreApplication([])
+    app = QApplication.instance() or QApplication([])
     
     mock_driver = MagicMock()
     mock_member = MagicMock()

@@ -1,7 +1,14 @@
-CurrentVersion: 1.9.1
+CurrentVersion: 1.9.2
 
 Release Note:
 ===========
+
+## 1.9.2 (2026-09-17)
+
+- Sistema de licencias y prueba StoreKit 2: Sistema nativo de compra y licencias de Mac App Store basado en Swift StoreKit 2, con seguimiento de prueba por días naturales, validación de recibos sin conexión y restauración de compras; insignia en la barra de herramientas, diálogo de pago y compatibilidad universal desde macOS 12+ (Apple Silicon e Intel)
+- Ejecución de comandos Shell integrada: La barra de comandos inferior permite ejecutar comandos de shell directamente en el terminal del sistema (Terminal / iTerm2); autocompletado con Tab y navegación directa de paneles con `cd`
+- Renovación de sincronización de carpetas y Diff por palabras: Sincronización (`cm_SyncDirs`) rediseñada en vista clásica de 7 columnas con integración de Diff por doble clic y prevención de pérdida de datos; el visor de diferencias añade resaltado por palabras/caracteres y navegación rápida
+- Alineación con el almacenamiento de macOS y robustecimiento de VFS: Visualización de capacidad y espacio libre sincronizada con el panel "Almacenamiento" de macOS; VFS de red (SFTP/FTP/Samba/WebDAV) optimizado con comprobaciones de conexión, reconexión automática y FTPS; icono de bandeja minimalista monocromático
 
 ## 1.9.1 (2026-09-14)
 

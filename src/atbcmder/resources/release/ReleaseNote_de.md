@@ -1,7 +1,14 @@
-CurrentVersion: 1.9.1
+CurrentVersion: 1.9.2
 
 Release Note:
 ===========
+
+## 1.9.2 (2026-09-17)
+
+- StoreKit 2 Lizenzierungs- & Testversionssystem: Natives Swift StoreKit 2 Lizenzierungs- und Einmalkauf-System für den Mac App Store mit kalendertäglicher Testphasen-Zählung, Offline-Belegprüfung und Kaufwiederherstellung; Lizenz-Badge in der Symbolleiste, Paywall-Dialog und universelle Unterstützung ab macOS 12+ (Apple Silicon & Intel)
+- Integrierte Shell-Befehlsausführung & Terminal-Anbindung: Die untere Befehlszeile führt Shell-Befehle direkt im Systemterminal (Terminal / iTerm2) aus; unterstützt Tab-Vervollständigung und direkte Verzeichnisnavigation bei `cd`-Befehlen
+- Verzeichnissynchronisation & Inline-Wort-Diff: Synchronisation (`cm_SyncDirs`) auf ein klassisches 7-Spalten-Layout umgestellt mit Doppelklick-Diff-Verknüpfung und Vermeidung asymmetrischer Datenverluste; Diff-Viewer bietet zeichen-/wortgenaue Inline-Hervorhebung und Navigation zum ersten/letzten Unterschied
+- macOS Speicherplatzabgleich & VFS-Härtung: Laufwerkskapazitäts- und Freispeicheranzeige an macOS "Speicher"-Spezifikationen angepasst; Netzwerk-VFS (SFTP/FTP/Samba/WebDAV) mit Verbindungsprüfungen, automatischer Wiederverbindung und FTPS gehärtet; minimalistisches monochromes Tray-Icon
 
 ## 1.9.1 (2026-09-14)
 

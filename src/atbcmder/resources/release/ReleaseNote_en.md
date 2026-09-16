@@ -1,7 +1,14 @@
-CurrentVersion: 1.9.1
+CurrentVersion: 1.9.2
 
 Release Note:
 ===========
+
+## 1.9.2 (2026-09-17)
+
+- StoreKit 2 Licensing & Trial System: Built-in Swift StoreKit 2 licensing and lifetime purchase system for the Mac App Store, featuring local calendar-day trial tracking, offline receipt validation, and purchase restoration; includes a toolbar license badge, paywall dialog, and universal binary support (macOS 12+, Apple Silicon & Intel)
+- Embedded Shell Command Execution: Bottom command line bar now directly executes arbitrary shell commands in system terminal (Terminal / iTerm2); supports Tab path completion, and pure `cd` commands navigate active panels directly
+- Directory Sync Overhaul & Inline Word Diff: Redesigned Directory Synchronization (`cm_SyncDirs`) with a classic 7-column grid and double-click Diff integration, eliminating asymmetric sync risks; Diff Viewer adds fine-grained inline word/character highlighting and First/Last diff navigation
+- macOS Native Storage Alignment & VFS Hardening: Drive capacity and free space display aligned with macOS System Settings "Storage" specs; Network VFS (SFTP/FTP/Samba/WebDAV) strengthened with liveness checks, auto-reconnect, and FTPS; updated system tray to a minimalist monochrome template icon
 
 ## 1.9.1 (2026-09-14)
 

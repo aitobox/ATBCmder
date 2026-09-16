@@ -1,7 +1,14 @@
-CurrentVersion: 1.9.1
+CurrentVersion: 1.9.2
 
 Release Note:
 ===========
+
+## 1.9.2 (2026-09-17)
+
+- StoreKit 2 原生授权与试用系统：内置基于 Swift StoreKit 2 的 Mac App Store 授权与买断体系，支持本地日历天试用计数、收据离线验证与购买恢复；主工具栏集成授权徽章与买断付款墙；全面兼容 macOS 12+ (Apple Silicon 与 Intel 双架构)
+- 底部 Shell 命令行与终端联动：底部输入框支持直接执行 Shell 命令行指令并调用系统终端（Terminal / iTerm2）；支持 Tab 补全文件名与路径，纯 `cd` 命令直接导航面板
+- 目录同步重构与行内词级 Diff：目录同步升级为经典 7 栏对比视图，集成双击 Diff 比较并消除非对称同步风险；文件差异比较器新增行内词级/字符级差异高亮与首尾差异快捷跳转
+- macOS 原生储存空间对齐与网络 VFS 加固：驱动器总容量与可用空间计算完全对齐 macOS 系统设置的“储存空间”显示规范；网络 VFS（SFTP/FTP/Samba/WebDAV）加固保活、自动重连与 FTPS 支持；托盘图标更新为极简单色自适应风格
 
 ## 1.9.1 (2026-09-14)
 

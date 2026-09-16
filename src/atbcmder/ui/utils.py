@@ -112,8 +112,10 @@ def get_app_icon() -> QIcon:
 
 
 def get_tray_icon() -> QIcon:
-    """Return the tray icon using AppIcon.icns.
+    """Return the dedicated monochrome tray icon.
 
+    On macOS, sets isMask=True so the system automatically adapts to light and
+    dark menu bars. On other platforms, adapts based on palette brightness.
     Returns an empty QIcon immediately if no QGuiApplication exists to prevent
     a Qt abort during tests.
     """
@@ -123,15 +125,47 @@ def get_tray_icon() -> QIcon:
     if QGuiApplication.instance() is None:
         return QIcon()
 
+    # Determine if we should prefer a light/white icon (for dark taskbars on non-macOS)
+    is_dark_theme = False
+    if sys.platform != "darwin":
+        try:
+            palette = QGuiApplication.palette()
+            if palette.windowText().color().lightness() > 128:
+                is_dark_theme = True
+        except Exception:
+            pass
+
+    # Order candidates: prefer dedicated monochrome tray_icon SVG/PNG
+    candidate_names = []
+    if is_dark_theme:
+        candidate_names.extend(["tray_icon_white.svg", "tray_icon_white.png"])
+    candidate_names.extend(["tray_icon.svg", "tray_icon.png"])
+
+    search_dirs = [
+        Path(__file__).parent.parent / "resources" / "icons",
+        Path(__file__).parent.parent.parent.parent / "resource" / "images",
+        Path(sys.executable).parent / "resource" / "images",
+    ]
+
+    for name in candidate_names:
+        for d in search_dirs:
+            p = d / name
+            if p.exists():
+                icon = QIcon(str(p))
+                if not icon.isNull():
+                    if sys.platform == "darwin":
+                        icon.setIsMask(True)
+                    return icon
+
+    # Fallback to legacy AppIcon or app_icon
     root_p = Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
     if root_p.exists():
         icon = QIcon(str(root_p))
     else:
         icon = get_app_icon()
 
-    # Commented out setIsMask so the custom tray icon design shows with its original colors
-    # if sys.platform == "darwin":
-    #     icon.setIsMask(True)
+    if sys.platform == "darwin":
+        icon.setIsMask(True)
 
     return icon
 

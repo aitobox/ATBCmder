@@ -1,0 +1,47 @@
+import sys
+from pathlib import Path
+from PySide6.QtGui import QIcon, QGuiApplication
+from PySide6.QtWidgets import QApplication
+
+from atbcmder.ui.utils import get_tray_icon
+
+
+def test_get_tray_icon_without_app(monkeypatch):
+    """When no QGuiApplication instance exists, should return empty QIcon without crashing."""
+    monkeypatch.setattr(QGuiApplication, "instance", lambda: None)
+    icon = get_tray_icon()
+    assert isinstance(icon, QIcon)
+    assert icon.isNull()
+
+
+def test_get_tray_icon_with_app(qapp):
+    """When QGuiApplication exists, should return valid non-null tray icon."""
+    icon = get_tray_icon()
+    assert isinstance(icon, QIcon)
+    assert not icon.isNull()
+
+    # Pixmap should render properly
+    pixmap = icon.pixmap(22, 22)
+    assert not pixmap.isNull()
+    assert pixmap.width() > 0
+    assert pixmap.height() > 0
+
+    # On macOS, it must be marked as mask (template image)
+    if sys.platform == "darwin":
+        assert icon.isMask() is True
+
+
+def test_get_tray_icon_fallback_when_file_missing(qapp, monkeypatch, tmp_path):
+    """If tray icon files are missing, it should fall back to app icon without crashing."""
+    import atbcmder.ui.utils as utils_mod
+    original_exists = Path.exists
+
+    # Mock Path.exists to return False for tray_icon paths
+    def mock_exists(self):
+        if "tray_icon" in str(self):
+            return False
+        return original_exists(self)
+
+    monkeypatch.setattr(Path, "exists", mock_exists)
+    icon = get_tray_icon()
+    assert isinstance(icon, QIcon)

@@ -5318,11 +5318,13 @@ class MainWindow(QMainWindow):
     def cmd_HelpIndex(self) -> None:
         """Show help index dialog."""
         from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser
+        from PySide6.QtCore import Qt
         dlg = QDialog(self)
         dlg.setWindowTitle(tr("Help — ATBCmder"))
         dlg.resize(700, 500)
         layout = QVBoxLayout(dlg)
         browser = QTextBrowser(dlg)
+        browser.setOpenExternalLinks(True)
         browser.setHtml(f"""
 <h1>ATBCmder</h1>
 <h2>{tr("Help Index")}</h2>
@@ -5336,6 +5338,8 @@ class MainWindow(QMainWindow):
 <li><b>{tr("Tools")}</b> — {tr("Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)")}</li>
 <li><b>{tr("Configuration")}</b> — {tr("Preferences dialog, Save Settings, Save Position")}</li>
 </ul>
+<hr>
+<p>{tr("For full documentation, visit:")} <a href="https://cmder.aitobox.com">https://cmder.aitobox.com</a></p>
 """)
         layout.addWidget(browser)
         btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)

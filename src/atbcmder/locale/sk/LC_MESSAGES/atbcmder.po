@@ -1,14 +1,19 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
-"nguage-Team: atbcmder <sk@li.org>\nLanguage: sk\nMIME-Version: 1"
-".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
-"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: atbcmder 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: ATBCmder Team\n"
+"Language-Team: atbcmder <sk@li.org>\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
-msgstr "[Proces bol ukončený s kódom %d]"
+msgstr "\n[Proces bol ukončený s kódom %d]"
 
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
@@ -8574,8 +8579,8 @@ msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
 "Do you want to overwrite it?"
 msgstr ""
-"Klávesová skratka '%s' je v tomto kontexte už priradená k '%s'.\"
-"nChcete ju prepísať?"
+"Klávesová skratka '%s' je v tomto kontexte už priradená k '%s'.\n"
+"Chcete ju prepísať?"
 
 #: src/atbcmder/ui/main_window.py:220
 msgid ""
@@ -9862,6 +9867,5 @@ msgstr "Potvrďte Reset"
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "Naozaj chcete obnoviť priradenia súborov predvolené z výroby?"
 
-msgid ""
-msgstr ""
-
+msgid "For full documentation, visit:"
+msgstr "Úplná dokumentácia na:"

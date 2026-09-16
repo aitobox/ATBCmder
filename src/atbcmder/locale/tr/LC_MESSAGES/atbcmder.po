@@ -1,14 +1,19 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
-"nguage-Team: atbcmder <tr@li.org>\nLanguage: tr\nMIME-Version: 1"
-".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
-"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: atbcmder 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: ATBCmder Team\n"
+"Language-Team: atbcmder <tr@li.org>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
-msgstr "[%d koduyla işlemden çıkıldı]"
+msgstr "\n[%d koduyla işlemden çıkıldı]"
 
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
@@ -491,8 +496,8 @@ msgid ""
 "on:\n\n%s\n\nPlease choose an authorization option below to gran"
 "t access."
 msgstr ""
-"ATBCmder aşağıdaki konuma erişim için izninize ihtiyaç duyuyor:\"
-"n\n%s\n\nErişim izni vermek için lütfen aşağıdan bir yetkilendir"
+"ATBCmder aşağıdaki konuma erişim için izninize ihtiyaç duyuyor:\n"
+"\n%s\n\nErişim izni vermek için lütfen aşağıdan bir yetkilendir"
 "me seçeneği seçin."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
@@ -9857,6 +9862,5 @@ msgstr ""
 "Fabrika varsayılan dosya ilişkilendirmelerini geri yüklemek iste"
 "diğinizden emin misiniz?"
 
-msgid ""
-msgstr ""
-
+msgid "For full documentation, visit:"
+msgstr "Tam dokümantasyon için:"

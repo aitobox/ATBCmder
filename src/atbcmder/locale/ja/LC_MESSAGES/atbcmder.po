@@ -1,14 +1,19 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
-"nguage-Team: atbcmder <ja@li.org>\nLanguage: ja\nMIME-Version: 1"
-".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
-"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: atbcmder 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: ATBCmder Team\n"
+"Language-Team: atbcmder <ja@li.org>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
-msgstr "[プロセスはコード %d で終了しました]"
+msgstr "\n[プロセスはコード %d で終了しました]"
 
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
@@ -9810,6 +9815,5 @@ msgstr "リセットの確認"
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "工場出荷時のデフォルトのファイルの関連付けを復元してもよろしいですか?"
 
-msgid ""
-msgstr ""
-
+msgid "For full documentation, visit:"
+msgstr "完全なドキュメントはこちら："

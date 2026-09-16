@@ -1,14 +1,19 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
-"nguage-Team: atbcmder <bg@li.org>\nLanguage: bg\nMIME-Version: 1"
-".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
-"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: atbcmder 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: ATBCmder Team\n"
+"Language-Team: atbcmder <bg@li.org>\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
-msgstr "[Процесът излезе с код %d]"
+msgstr "\n[Процесът излезе с код %d]"
 
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
@@ -9871,6 +9876,5 @@ msgstr ""
 "Сигурни ли сте, че искате да възстановите фабричните асоциации н"
 "а файлове?"
 
-msgid ""
-msgstr ""
-
+msgid "For full documentation, visit:"
+msgstr "Пълна документация на:"

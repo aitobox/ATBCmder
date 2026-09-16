@@ -10224,3 +10224,6 @@ msgstr "打开收藏标签页"
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Do nothing"
 msgstr "无操作"
+
+msgid "For full documentation, visit:"
+msgstr "查阅完整文档，请访问："

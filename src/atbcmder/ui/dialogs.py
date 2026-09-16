@@ -287,6 +287,81 @@ class FileOpProgressDialog(QDialog):
 from atbcmder.ui.options.options_dialog import OptionsDialog
 
 
+class DirConflictDialog(QDialog):
+    """Dialog shown when a destination directory already exists during copy/move.
+
+    Offers Merge (copy into), Skip (skip entire dir tree), and batch variants,
+    plus Cancel.  Resolution is stored in ``self.resolution``:
+    'merge', 'merge_all', 'skip', 'skip_all', 'cancel'.
+    """
+
+    def __init__(self, src: str, dest: str, parent=None) -> None:
+        super().__init__(parent)
+        self._src = src
+        self._dest = dest
+        self.resolution = "cancel"
+        self.setWindowTitle(tr("Directory Already Exists"))
+        self.setMinimumWidth(480)
+        self._build_ui()
+
+    def _build_ui(self) -> None:
+        layout = QVBoxLayout(self)
+        layout.setSpacing(12)
+        layout.setContentsMargins(16, 16, 16, 16)
+
+        msg = (
+            tr("<b>The destination directory already exists.</b><br><br>")
+            + tr("<b>Source:</b> %s<br>") % self._src
+            + tr("<b>Destination:</b> %s<br><br>") % self._dest
+            + tr("How do you want to handle this?")
+        )
+        label = QLabel(msg, self)
+        label.setWordWrap(True)
+        layout.addWidget(label)
+
+        # Batch row
+        batch_row = QHBoxLayout()
+        self.btn_skip_all = QPushButton(tr("Skip All"), self)
+        self.btn_merge_all = QPushButton(tr("Merge All"), self)
+        batch_row.addWidget(self.btn_skip_all)
+        batch_row.addWidget(self.btn_merge_all)
+        batch_row.addStretch()
+        layout.addLayout(batch_row)
+
+        # Action row
+        action_row = QHBoxLayout()
+        self.btn_cancel = QPushButton(tr("Cancel"), self)
+        self.btn_skip = QPushButton(tr("Skip"), self)
+        self.btn_merge = QPushButton(tr("Merge"), self)
+        self.btn_merge.setDefault(True)
+        action_row.addWidget(self.btn_cancel)
+        action_row.addStretch()
+        action_row.addWidget(self.btn_skip)
+        action_row.addWidget(self.btn_merge)
+        layout.addLayout(action_row)
+
+        self.btn_merge.clicked.connect(lambda: self._resolve("merge"))
+        self.btn_merge_all.clicked.connect(lambda: self._resolve("merge_all"))
+        self.btn_skip.clicked.connect(lambda: self._resolve("skip"))
+        self.btn_skip_all.clicked.connect(lambda: self._resolve("skip_all"))
+        self.btn_cancel.clicked.connect(lambda: self._resolve("cancel"))
+
+    def _resolve(self, resolution: str) -> None:
+        self.resolution = resolution
+        if resolution == "cancel":
+            self.reject()
+        else:
+            self.accept()
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("Directory Already Exists"))
+        self.btn_merge.setText(tr("Merge"))
+        self.btn_merge_all.setText(tr("Merge All"))
+        self.btn_skip.setText(tr("Skip"))
+        self.btn_skip_all.setText(tr("Skip All"))
+        self.btn_cancel.setText(tr("Cancel"))
+
+
 class OverwriteDialog(QDialog):
     """
     Dialog displaying options for handling file overwrite conflicts.
@@ -384,8 +459,29 @@ class OverwriteDialog(QDialog):
         self.btn_cancel.setText(tr("Cancel"))
 
     def _resolve(self, resolution: str) -> None:
-        self.resolution = resolution
-        if resolution == "cancel":
+        if resolution == "rename_copied":
+            # Ask the user for a custom new filename; fall back to auto-rename
+            # if they cancel or leave it empty.
+            from PySide6.QtWidgets import QInputDialog, QLineEdit
+            import os
+            default_name = os.path.basename(self._src)
+            new_name, ok = QInputDialog.getText(
+                self,
+                tr("Rename copied file"),
+                tr("New filename:"),
+                QLineEdit.EchoMode.Normal,
+                default_name,
+            )
+            if ok and new_name.strip() and new_name.strip() != default_name:
+                self.resolution = f"rename:{new_name.strip()}"
+            else:
+                # User cancelled or entered the same name → auto-rename with counter
+                self.resolution = "rename_copied"
+        else:
+            self.resolution = resolution
+
+        if self.resolution == "cancel" or resolution == "cancel":
+            self.resolution = "cancel"
             self.reject()
         else:
             self.accept()

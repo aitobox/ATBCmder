@@ -129,13 +129,44 @@ def main() -> None:
                     except OSError:
                         pass
 
+            # Determine whether `dest` is a container directory or a literal
+            # file path for the copy target.
+            #
+            # dest is a container when:
+            #   - multiple sources are given  (always need a dir to hold them)
+            #   - single source is a directory (copy dir into dest/)
+            #   - dest already exists as a directory
+            #
+            # dest is a literal file path when:
+            #   - single file source AND dest doesn't already exist as a dir
+            #   (e.g.  cp input.dat /tmp/output.dat  →  output.dat is the file)
+            single_src_is_dir = (
+                len(sources) == 1
+                and os.path.isdir(sources[0].rstrip(os.sep))
+            )
+            dest_is_container = (
+                len(sources) > 1
+                or single_src_is_dir
+                or os.path.isdir(dest)
+            )
+
+            if dest_is_container and not os.path.exists(dest):
+                try:
+                    os.makedirs(dest, exist_ok=True)
+                except OSError:
+                    pass  # copy_path will surface the error
+
             success_all = True
             for src in sources:
                 if engine.cancelled:
                     break
                 clean_src = src.rstrip(os.sep)
                 src_name = os.path.basename(clean_src) or clean_src
-                dest_path = os.path.join(dest, src_name) if (os.path.isdir(dest) or os.path.exists(dest)) else dest
+                if dest_is_container:
+                    dest_path = os.path.join(dest, src_name)
+                else:
+                    # Single-file copy to a literal target path
+                    dest_path = dest
                 ok, msg = engine.copy_path(src, dest_path, options, is_move=move)
                 if not ok:
                     success_all = False

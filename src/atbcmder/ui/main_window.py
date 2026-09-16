@@ -67,7 +67,7 @@ from .semantic_help_dialog import SemanticHelpDialog
 from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
 from .utils import get_action_icon, get_app_icon, get_tray_icon
-from .dialogs import AboutDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, ReleaseNotesDialog, WhatsNewDialog
+from .dialogs import AboutDialog, DirConflictDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, ReleaseNotesDialog, WhatsNewDialog
 from .universal_viewer import UniversalViewerDialog
 from .image_viewer import ImageViewerDialog, is_image_file
 from .editor import EditorDialog, EditorWindow
@@ -3726,6 +3726,8 @@ class MainWindow(QMainWindow):
 
         if hasattr(self._op_worker, "conflict_detected"):
             self._op_worker.conflict_detected.connect(self._on_conflict_detected)
+        if hasattr(self._op_worker, "dir_conflict_detected"):
+            self._op_worker.dir_conflict_detected.connect(self._on_dir_conflict_detected)
 
         if hasattr(self._op_worker, "finished"):
             self._op_worker.finished.connect(self._on_operation_finished)
@@ -3912,14 +3914,40 @@ class MainWindow(QMainWindow):
         # Handle copy/move-and-rename: after foreground copy/move completes, rename the file.
         if rename_to and len(sources) == 1:
             src_name = os.path.basename(sources[0].rstrip(os.sep))
-            copied_path = os.path.join(dest_dir, src_name)
-            renamed_path = os.path.join(dest_dir, rename_to)
-            def _on_rename_after_copy(success: bool, msg: str, cp=copied_path, rp=renamed_path) -> None:
-                if success and os.path.exists(cp) and not os.path.exists(rp):
-                    try:
-                        os.rename(cp, rp)
-                    except OSError:
-                        pass
+            copied_path = os.path.join(dest_dir, src_name) if not is_vfs else (
+                dest_dir.rstrip("/") + "/" + src_name
+            )
+            if is_vfs:
+                from atbcmder.vfs.vfs_manager import join_vfs_uri
+                renamed_path = join_vfs_uri(dest_dir, rename_to)
+            else:
+                renamed_path = os.path.join(dest_dir, rename_to)
+
+            def _on_rename_after_copy(
+                success: bool, msg: str,
+                cp=copied_path, rp=renamed_path, _is_vfs=is_vfs
+            ) -> None:
+                if not success:
+                    return
+                if _is_vfs:
+                    # VFS: use rename_file which handles vfs:// URIs
+                    res = rename_file(cp, rp)
+                    if not res.success:
+                        import logging
+                        logging.getLogger(__name__).warning(
+                            "copy-and-rename on VFS failed: %s", res.message
+                        )
+                else:
+                    # Local: only rename if the copied file exists and target doesn't
+                    if os.path.exists(cp) and not os.path.exists(rp):
+                        try:
+                            os.rename(cp, rp)
+                        except OSError as e:
+                            import logging
+                            logging.getLogger(__name__).warning(
+                                "copy-and-rename failed: %s", e
+                            )
+
             if hasattr(worker, "finished"):
                 worker.finished.connect(_on_rename_after_copy)
 
@@ -4083,6 +4111,18 @@ class MainWindow(QMainWindow):
         worker = getattr(task, "worker", None)
         if worker and hasattr(worker, "resolve_conflict"):
             worker.resolve_conflict(choice)
+
+    def _on_dir_conflict_detected(self, src: str, dest: str) -> None:
+        """Handle a directory-already-exists conflict by showing DirConflictDialog."""
+        dlg = DirConflictDialog(src, dest, self)
+        dlg.exec()
+        choice = dlg.resolution
+        worker = self.sender()
+        if worker and hasattr(worker, "resolve_dir_conflict"):
+            worker.resolve_dir_conflict(choice)
+        elif worker and hasattr(worker, "resolve_conflict"):
+            # Fallback for workers that don't have a separate dir resolution slot
+            worker.resolve_conflict("cancel" if choice == "cancel" else "skip")
 
     def _on_trash_unavailable(self, path: str, error_message: str) -> None:
         dlg = TrashUnavailableDialog(path, error_message, self)

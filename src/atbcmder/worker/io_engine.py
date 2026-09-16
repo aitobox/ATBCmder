@@ -14,18 +14,23 @@ class ProcessIOEngine:
         self,
         on_progress: Optional[Callable[[str, int, int], None]] = None,
         on_conflict: Optional[Callable[[str, str], None]] = None,
+        on_dir_conflict: Optional[Callable[[str, str], None]] = None,
         low_impact: bool = False,
         is_remote: bool = False,
     ) -> None:
         self.on_progress = on_progress
         self.on_conflict = on_conflict
+        self.on_dir_conflict = on_dir_conflict
         self.low_impact = low_impact
         self.is_remote = is_remote
         self.cancelled = False
         self.paused = False
         self.resolution: Optional[str] = None
+        self.dir_resolution: Optional[str] = None
         self.always_overwrite = False
         self.always_skip = False
+        self.always_merge_dir = False
+        self.always_skip_dir = False
         self.bytes_copied = 0
         self.total_bytes = 0
 
@@ -38,6 +43,53 @@ class ProcessIOEngine:
             self.yield_delay = 0.015  # 15ms sleep between chunks
         else:
             self.yield_delay = 0.0  # Dedicated worker process does not need artificial sleep
+
+    def _handle_dir_conflict(self, src: str, dest: str, options: "CopyOptions") -> bool:
+        """Handle directory-already-exists conflict. Returns True if copy should proceed."""
+        from atbcmder.core.copy_options import ConflictMode
+        if not os.path.exists(dest):
+            return True
+
+        if self.always_merge_dir:
+            return True
+        if self.always_skip_dir:
+            return False
+
+        mode = options.conflict_dir
+        if mode == ConflictMode.MERGE:
+            return True
+        elif mode == ConflictMode.SKIP:
+            return False
+        elif mode == ConflictMode.OVERWRITE:
+            try:
+                shutil.rmtree(dest)
+            except OSError:
+                pass
+            return True
+
+        # ASK mode: delegate to on_dir_conflict callback (IPC)
+        if self.on_dir_conflict:
+            self.dir_resolution = None
+            self.on_dir_conflict(src, dest)
+            while self.dir_resolution is None and not self.cancelled:
+                time.sleep(0.1)
+
+            res = self.dir_resolution
+            if self.cancelled or res == "cancel":
+                return False
+            elif res == "merge_all":
+                self.always_merge_dir = True
+                return True
+            elif res == "skip_all":
+                self.always_skip_dir = True
+                return False
+            elif res == "skip":
+                return False
+            else:  # "merge" or anything else
+                return True
+
+        # No callback available — default to merge
+        return True
 
     def scan_size(self, path: str) -> int:
         """Calculate total size of a file or directory tree."""
@@ -203,6 +255,13 @@ class ProcessIOEngine:
             if os.path.exists(dest) and not os.path.isdir(dest):
                 return False, _("Cannot overwrite non-directory %s with directory %s") % (dest, src)
 
+            # Resolve directory conflict before proceeding
+            if os.path.exists(dest) and os.path.isdir(dest):
+                if not self._handle_dir_conflict(src, dest, options):
+                    return True, "Skipped"
+                if self.cancelled:
+                    return False, "Cancelled"
+
             # Fast path for directory move when destination does not exist
             if is_move and not os.path.exists(dest):
                 try:
@@ -217,16 +276,24 @@ class ProcessIOEngine:
                 except OSError:
                     pass  # Cross-device move, fall back to recursive copy + delete
 
-            if not options.exclude_empty_dirs:
-                try:
-                    os.makedirs(dest, exist_ok=True)
-                except OSError as e:
-                    return False, _("Failed to create directory %s: %s") % (dest, e)
-
             try:
                 entries = list(os.scandir(src))
             except OSError as e:
                 return False, _("Failed to read directory %s: %s") % (src, e)
+
+            # exclude_empty_dirs: skip truly empty directories
+            if options.exclude_empty_dirs and not entries:
+                if is_move and not self.cancelled:
+                    try:
+                        os.rmdir(src)
+                    except OSError:
+                        pass
+                return True, "Skipped (empty)"
+
+            try:
+                os.makedirs(dest, exist_ok=True)
+            except OSError as e:
+                return False, _("Failed to create directory %s: %s") % (dest, e)
 
             for entry in entries:
                 if self.cancelled:

@@ -40,6 +40,7 @@ class CopyMoveWorker(BaseTransferWorker):
     progress_detailed = Signal(str, float, float, int, int, float, float)  # name, bytes_done, bytes_total, files_done, files_total, speed_bps, eta_seconds
     finished = Signal(bool, str)       # success, message
     conflict_detected = Signal(str, str)
+    dir_conflict_detected = Signal(str, str)  # src_dir, dest_dir
 
     def __init__(
         self,
@@ -90,6 +91,14 @@ class CopyMoveWorker(BaseTransferWorker):
         self._always_overwrite = self._options.conflict_file == ConflictMode.OVERWRITE
         self._always_skip = self._options.conflict_file == ConflictMode.SKIP
 
+        # Directory conflict batch-resolution state
+        self._dir_resolution: str | None = None
+        self._dir_mutex = QMutex()
+        self._dir_wait_cond = QWaitCondition()
+        self._always_merge_dir = self._options.conflict_dir in (ConflictMode.MERGE, ConflictMode.OVERWRITE)
+        self._always_skip_dir = self._options.conflict_dir == ConflictMode.SKIP
+
+
     @property
     def sources(self) -> list[str]:
         return self._sources
@@ -109,6 +118,82 @@ class CopyMoveWorker(BaseTransferWorker):
             self._wait_cond.wakeAll()
         finally:
             self._mutex.unlock()
+
+    def resolve_dir_conflict(self, resolution: str) -> None:
+        """Called from the UI thread to resolve a directory conflict.
+
+        Valid resolutions: 'merge', 'skip', 'merge_all', 'skip_all', 'cancel'.
+        """
+        self._dir_mutex.lock()
+        try:
+            self._dir_resolution = resolution
+            self._dir_wait_cond.wakeAll()
+        finally:
+            self._dir_mutex.unlock()
+
+    def _handle_dir_conflict(self, src: str, dest: str) -> tuple[bool, bool]:
+        """Handle a directory-already-exists conflict.
+
+        Returns:
+            (should_proceed, should_overwrite_dest)
+            should_proceed=False means skip the entire directory tree.
+            should_overwrite_dest=True means delete dest before recreating
+            (dangerous — only for ConflictMode.OVERWRITE).
+        """
+        if not os.path.exists(dest):
+            return True, False
+
+        if self._always_merge_dir:
+            return True, False
+        if self._always_skip_dir:
+            return False, False
+
+        conflict_dir = self._options.conflict_dir
+        if conflict_dir == ConflictMode.MERGE:
+            return True, False
+        elif conflict_dir == ConflictMode.SKIP:
+            return False, False
+        elif conflict_dir == ConflictMode.OVERWRITE:
+            # Delete the entire destination directory before copying.
+            try:
+                shutil.rmtree(dest)
+            except OSError as exc:
+                self._errors.append(tr("Cannot remove directory '%s': %s") % (dest, exc))
+                return False, False
+            return True, False
+
+        # ConflictMode.ASK → emit dir_conflict_detected and wait
+        self._dir_mutex.lock()
+        self._dir_resolution = None
+        self._dir_mutex.unlock()
+
+        self.dir_conflict_detected.emit(src, dest)
+
+        self._dir_mutex.lock()
+        try:
+            while self._dir_resolution is None and not self._cancelled:
+                self._dir_wait_cond.wait(self._dir_mutex, 30000)
+        finally:
+            self._dir_mutex.unlock()
+
+        if self._cancelled or self._dir_resolution == "cancel":
+            self._cancelled = True
+            return False, False
+
+        res = self._dir_resolution
+        if res == "merge_all":
+            self._always_merge_dir = True
+            return True, False
+        elif res == "merge":
+            return True, False
+        elif res == "skip_all":
+            self._always_skip_dir = True
+            return False, False
+        elif res == "skip":
+            return False, False
+
+        # Fallback: merge
+        return True, False
 
     def _handle_conflict(self, src: str, dest: str) -> tuple[bool, str]:
         """Check for conflict at destination and resolve according to options and UI.
@@ -434,18 +519,45 @@ class CopyMoveWorker(BaseTransferWorker):
                 self._errors.append(tr("Cannot copy directory '%s' into itself or a subdirectory of itself") % src)
                 return
 
-            # Directory: create only if not excluding empty dirs (lazy creation).
-            if not self._options.exclude_empty_dirs:
-                try:
-                    os.makedirs(dest, exist_ok=True)
-                except OSError as exc:
-                    self._errors.append(tr("Cannot create directory '%s': %s") % (dest, exc))
+            # Resolve directory conflict if dest already exists
+            if os.path.exists(dest) and os.path.isdir(dest):
+                should_proceed, _ = self._handle_dir_conflict(src, dest)
+                if not should_proceed:
                     return
+
             try:
                 entries = list(os.scandir(src))
             except OSError as exc:
                 self._errors.append(tr("Cannot read directory '%s': %s") % (src, exc))
                 return
+
+            if self._options.exclude_empty_dirs:
+                # Lazy creation: only create dest dir if the source directory
+                # contains at least one file (directly or recursively).  We
+                # check the immediate entries here; the recursive call will
+                # handle subdirectories the same way.
+                # More precisely: skip iff there are NO entries at all
+                if not entries:
+                    # Truly empty directory — skip it
+                    if is_move and not self._cancelled:
+                        try:
+                            os.rmdir(src)
+                        except OSError:
+                            pass
+                    return
+                # Has entries: create dest now so children can be placed inside
+                try:
+                    os.makedirs(dest, exist_ok=True)
+                except OSError as exc:
+                    self._errors.append(tr("Cannot create directory '%s': %s") % (dest, exc))
+                    return
+            else:
+                # Always create the destination directory
+                try:
+                    os.makedirs(dest, exist_ok=True)
+                except OSError as exc:
+                    self._errors.append(tr("Cannot create directory '%s': %s") % (dest, exc))
+                    return
 
             for entry in entries:
                 if self._check_pause_and_cancel():
@@ -461,6 +573,7 @@ class CopyMoveWorker(BaseTransferWorker):
                     os.rmdir(src)
                 except OSError:
                     pass
+
         else:
             should_copy, resolved_dest = self._handle_conflict(src, dest)
             if not should_copy:
@@ -1093,6 +1206,20 @@ def rename_file(old: str, new: str) -> FileOpResult:
             )
             return FileOpResult(False, str(e))
 
+    # Guard against silently overwriting an existing file (POSIX rename semantics
+    # would overwrite without error, which is unexpected for a rename operation).
+    if os.path.exists(new) and not os.path.islink(new):
+        try:
+            if not os.path.samefile(old, new):
+                log_operation(
+                    f"Move file {old} -> {new}: already exists",
+                    [LogCategory.COPY_MOVE_LINK],
+                    LogStatus.ERROR,
+                )
+                return FileOpResult(False, tr("File already exists: %s") % new)
+        except OSError:
+            pass
+
     try:
         os.rename(old, new)
         log_operation(
@@ -1108,6 +1235,7 @@ def rename_file(old: str, new: str) -> FileOpResult:
             LogStatus.ERROR,
         )
         return FileOpResult(False, str(e))
+
 
 
 def get_disk_usage(path: str) -> tuple[int, int, int]:

@@ -7049,12 +7049,17 @@ class MainWindow(QMainWindow):
     def _open_system_status_panel(self) -> None:
         """Open or activate SystemStatusPanel dialog."""
         from .system_tools.system_status_panel import SystemStatusPanel
-        if self._system_status_panel is None or not self._system_status_panel.isVisible():
-            self._system_status_panel = SystemStatusPanel(parent=self)
-            self._system_status_panel.show()
-        else:
-            self._system_status_panel.raise_()
-            self._system_status_panel.activateWindow()
+        if self._system_status_panel is not None:
+            if not self._system_status_panel.isVisible():
+                self._system_status_panel.deleteLater()
+                self._system_status_panel = None
+            else:
+                self._system_status_panel.raise_()
+                self._system_status_panel.activateWindow()
+                return
+
+        self._system_status_panel = SystemStatusPanel(parent=self)
+        self._system_status_panel.show()
 
     def cmd_License(self) -> None:
         self._open_paywall_dialog()

@@ -69,7 +69,7 @@ class NumericTableWidgetItem(QTableWidgetItem):
                 return float(v1) < float(v2)
             except (ValueError, TypeError):
                 pass
-        return super().__lt__(other)
+        return (self.text() or "") < (other.text() or "")
 
 
 class CpuHistoryGraphWidget(QWidget):
@@ -260,7 +260,7 @@ class SystemStatusPanel(QDialog):
         top_line.addWidget(self.cpu_model_label)
         top_line.addStretch()
 
-        self.cpu_cores_label = QLabel("0 Cores")
+        self.cpu_cores_label = QLabel(tr("%1 Cores").replace("%1", "0"))
         self.cpu_cores_label.setStyleSheet("color: gray;")
         top_line.addWidget(self.cpu_cores_label)
         layout.addLayout(top_line)
@@ -374,6 +374,7 @@ class SystemStatusPanel(QDialog):
         self.disk_table.setColumnWidth(4, 110)
         self.disk_table.verticalHeader().setVisible(False)
         self.disk_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.disk_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.disk_table.setFixedHeight(115)
         layout.addWidget(self.disk_table)
 
@@ -465,6 +466,7 @@ class SystemStatusPanel(QDialog):
         self.proc_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
         self.proc_table.verticalHeader().setVisible(False)
         self.proc_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.proc_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.proc_table.setSortingEnabled(True)
 
         layout.addWidget(self.proc_table)
@@ -489,7 +491,7 @@ class SystemStatusPanel(QDialog):
         if snap.cpu.model:
             self.cpu_model_label.setText(snap.cpu.model)
         if snap.cpu.cores > 0:
-            self.cpu_cores_label.setText(f"{snap.cpu.cores} Cores")
+            self.cpu_cores_label.setText(tr("%1 Cores").replace("%1", str(snap.cpu.cores)))
         self.cpu_chart.add_sample(cpu_usage)
 
         # 2. Memory

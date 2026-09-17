@@ -227,3 +227,57 @@ def test_system_status_panel_retranslate_ui(qapp):
     panel.retranslate_ui()
     assert panel.windowTitle() != ""
     panel.close()
+
+
+def test_numeric_table_widget_item_comparison(qapp):
+    """Verify NumericTableWidgetItem sorts numerically and falls back to text safely without recursion."""
+    from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
+
+    item1 = NumericTableWidgetItem("2.0")
+    item1.setData(Qt.ItemDataRole.UserRole, 2.0)
+
+    item2 = NumericTableWidgetItem("10.0")
+    item2.setData(Qt.ItemDataRole.UserRole, 10.0)
+
+    # 2.0 < 10.0 numerically
+    assert item1 < item2
+    assert not (item2 < item1)
+
+    # Fallback to text when UserRole is None without RecursionError
+    item_a = NumericTableWidgetItem("apple")
+    item_b = NumericTableWidgetItem("banana")
+    assert item_a < item_b
+    assert not (item_b < item_a)
+
+
+def test_system_status_panel_tables_read_only(qapp):
+    """Verify disk and process tables have edit triggers disabled."""
+    from PySide6.QtWidgets import QTableWidget
+    panel = SystemStatusPanel()
+    assert panel.disk_table.editTriggers() == QTableWidget.EditTrigger.NoEditTriggers
+    assert panel.proc_table.editTriggers() == QTableWidget.EditTrigger.NoEditTriggers
+    panel.close()
+
+
+def test_main_window_reopen_status_panel(qapp, monkeypatch):
+    """Verify MainWindow reuses visible panel or recreates hidden panel cleanly."""
+    from atbcmder.core.mole.bridge import MoleBridge
+    monkeypatch.setattr(MoleBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+
+    window = MainWindow()
+    window.cmd_SystemStatus()
+    panel1 = window._system_status_panel
+    assert panel1 is not None and panel1.isVisible()
+
+    # Reopening while visible should keep same instance
+    window.cmd_SystemStatus()
+    assert window._system_status_panel is panel1
+
+    # Closing/hiding panel and reopening should clean up old panel and create new one
+    panel1.hide()
+    window.cmd_SystemStatus()
+    panel2 = window._system_status_panel
+    assert panel2 is not panel1
+    assert panel2.isVisible()
+    panel2.close()
+

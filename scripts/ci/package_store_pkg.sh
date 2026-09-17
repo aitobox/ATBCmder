@@ -140,6 +140,9 @@ if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
     find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
         codesign --force --sign "$APP_CERT_NAME" "$framework" 2>/dev/null || true
     done
+    find "$APP_BUNDLE/Contents/Frameworks" -name "*.dylib" -type f | while read -r dylib; do
+        codesign --force --sign "$APP_CERT_NAME" "$dylib" 2>/dev/null || true
+    done
 fi
 
 # Sign outer main bundle

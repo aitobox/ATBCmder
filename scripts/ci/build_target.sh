@@ -169,6 +169,27 @@ if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
     mv "$OUTPUT_DIR/run_atbcmder.app" "$APP_BUNDLE"
 fi
 
+# Inject native ATBLicenseKit dylib into Contents/Frameworks
+echo "🔨 Injecting ATBLicenseKit.dylib into $APP_BUNDLE/Contents/Frameworks..."
+SWIFT_DYLIB="$PROJECT_ROOT/swift/build/libATBLicenseKit.dylib"
+if [ ! -f "$SWIFT_DYLIB" ]; then
+    echo "   -> Building ATBLicenseKit Swift dylib..."
+    (cd "$PROJECT_ROOT/swift" && bash build.sh)
+fi
+mkdir -p "$APP_BUNDLE/Contents/Frameworks"
+if [ -f "$SWIFT_DYLIB" ]; then
+    if lipo -info "$SWIFT_DYLIB" 2>/dev/null | grep -q "$TARGET_ARCH"; then
+        lipo "$SWIFT_DYLIB" -thin "$TARGET_ARCH" -output "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+    else
+        cp -a "$SWIFT_DYLIB" "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+    fi
+    chmod 755 "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+    echo "   -> Injected libATBLicenseKit.dylib ($TARGET_ARCH) successfully."
+else
+    echo "❌ Error: $SWIFT_DYLIB not found after build!" >&2
+    exit 1
+fi
+
 # ==========================================
 # 4. Packaging & Distribution
 # ==========================================
@@ -280,6 +301,9 @@ done
 if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
     find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
         sign_file_with_retry "$framework" "yes"
+    done
+    find "$APP_BUNDLE/Contents/Frameworks" -name "*.dylib" -type f | while read -r dylib; do
+        sign_file_with_retry "$dylib" "yes"
     done
 fi
 

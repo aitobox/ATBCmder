@@ -57,7 +57,19 @@ def run_lipo(arm_path: str, x86_path: str, out_path: str) -> None:
     try:
         subprocess.run(cmd, check=True, capture_output=True, text=True)
     except subprocess.CalledProcessError as e:
-        # If one or both are already fat binaries, lipo may need specific handling
+        # If one or both are already fat binaries or share architectures,
+        # fallback to copying the one that already covers the required architectures.
+        arm_archs = set(get_macho_archs(arm_path))
+        x86_archs = set(get_macho_archs(x86_path))
+        if arm_archs >= {"arm64", "x86_64"}:
+            shutil.copy2(arm_path, out_path)
+            return
+        elif x86_archs >= {"arm64", "x86_64"}:
+            shutil.copy2(x86_path, out_path)
+            return
+        elif arm_archs and arm_archs == x86_archs:
+            shutil.copy2(arm_path, out_path)
+            return
         print(f"❌ lipo failed for {out_path}: {e.stderr}", file=sys.stderr)
         raise
 

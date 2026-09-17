@@ -146,3 +146,35 @@ def test_real_lipo_merging_if_supported(tmp_path):
     assert "arm64" in merged_archs
     assert "x86_64" in merged_archs
 
+
+def test_real_lipo_already_universal_binaries(tmp_path):
+    dylib = Path("swift/build/libATBLicenseKit.dylib").resolve()
+    if not dylib.exists():
+        pytest.skip("libATBLicenseKit.dylib not built yet")
+
+    archs = get_macho_archs(str(dylib))
+    if not ("arm64" in archs and "x86_64" in archs):
+        pytest.skip("libATBLicenseKit.dylib is not universal")
+
+    arm_dir = tmp_path / "arm" / "ATBCmder.app" / "Contents" / "Frameworks"
+    x86_dir = tmp_path / "x86" / "ATBCmder.app" / "Contents" / "Frameworks"
+    out_dir = tmp_path / "out" / "ATBCmder.app"
+    arm_dir.mkdir(parents=True)
+    x86_dir.mkdir(parents=True)
+
+    shutil.copy2(dylib, arm_dir / "libATBLicenseKit.dylib")
+    shutil.copy2(dylib, x86_dir / "libATBLicenseKit.dylib")
+
+    merge_bundles(
+        str(tmp_path / "arm" / "ATBCmder.app"),
+        str(tmp_path / "x86" / "ATBCmder.app"),
+        str(out_dir)
+    )
+
+    out_dylib = out_dir / "Contents" / "Frameworks" / "libATBLicenseKit.dylib"
+    assert out_dylib.exists()
+    out_archs = get_macho_archs(str(out_dylib))
+    assert "arm64" in out_archs
+    assert "x86_64" in out_archs
+
+

@@ -50,21 +50,35 @@ class LicenseService(QObject):
         self._init_dylib(dylib_path)
 
     def _find_dylib(self) -> str | None:
-        # Check bundled App framework path
-        exe_path = Path(sys.executable)
-        main_bundle = (
-            exe_path.parent.parent / "Frameworks" / "libATBLicenseKit.dylib"
-        )
-        if main_bundle.exists():
-            return str(main_bundle)
+        # 1. Check bundled App Frameworks directory relative to executable
+        exe_path = Path(sys.executable).resolve()
+        candidates: list[Path] = [
+            exe_path.parent.parent / "Frameworks" / "libATBLicenseKit.dylib",
+            exe_path.parent / "Frameworks" / "libATBLicenseKit.dylib",
+        ]
 
-        # Check repository build path
+        # 2. Check upward search for Contents/Frameworks in .app bundle
+        for base in (exe_path, Path(__file__).resolve()):
+            for parent in base.parents:
+                if parent.name == "Contents":
+                    candidates.append(
+                        parent / "Frameworks" / "libATBLicenseKit.dylib"
+                    )
+                elif parent.suffix == ".app":
+                    candidates.append(
+                        parent / "Contents" / "Frameworks" / "libATBLicenseKit.dylib"
+                    )
+
+        # 3. Check repository build path (for development)
         repo_build = (
             Path(__file__).resolve().parents[3]
             / "swift" / "build" / "libATBLicenseKit.dylib"
         )
-        if repo_build.exists():
-            return str(repo_build)
+        candidates.append(repo_build)
+
+        for path in candidates:
+            if path.is_file():
+                return str(path)
 
         return None
 

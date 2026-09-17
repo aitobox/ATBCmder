@@ -143,6 +143,23 @@ if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
     mv "$OUTPUT_DIR/run_atbcmder.app" "$APP_BUNDLE"
 fi
 
+# 注入原生 ATBLicenseKit dylib 到 Contents/Frameworks
+echo "🔨 注入 ATBLicenseKit.dylib 到 $APP_BUNDLE/Contents/Frameworks..."
+SWIFT_DYLIB="$PROJECT_ROOT/swift/build/libATBLicenseKit.dylib"
+if [ ! -f "$SWIFT_DYLIB" ]; then
+    echo "   -> 编译 ATBLicenseKit Swift 动态库..."
+    (cd "$PROJECT_ROOT/swift" && bash build.sh)
+fi
+mkdir -p "$APP_BUNDLE/Contents/Frameworks"
+if [ -f "$SWIFT_DYLIB" ]; then
+    cp -a "$SWIFT_DYLIB" "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+    chmod 755 "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+    echo "   -> libATBLicenseKit.dylib 注入成功。"
+else
+    echo "❌ Error: 未能生成 $SWIFT_DYLIB" >&2
+    exit 1
+fi
+
 # ==========================================
 # 3. App Store 资质注入与沙盒配置
 # ==========================================
@@ -277,6 +294,9 @@ echo "   -> Signing frameworks..."
 if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
     find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
         codesign --force --sign "$APP_CERT_NAME" "$framework"
+    done
+    find "$APP_BUNDLE/Contents/Frameworks" -name "*.dylib" -type f | while read -r dylib; do
+        codesign --force --sign "$APP_CERT_NAME" "$dylib"
     done
 fi
 

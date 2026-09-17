@@ -238,6 +238,11 @@ class TreemapWidget(QWidget):
         return self._layout_rects
 
     @property
+    def total_bytes(self) -> int:
+        """Total bytes across visualized items."""
+        return self._total_bytes
+
+    @property
     def selected_path(self) -> str:
         """Currently selected item path."""
         return self._selected_path
@@ -282,8 +287,9 @@ class TreemapWidget(QWidget):
         if tree is None:
             self.set_items([])
             return
-        self._total_bytes = tree.total_bytes
         self.set_nodes(tree.nodes)
+        if tree.total_bytes > 0 or not self._items:
+            self._total_bytes = tree.total_bytes
 
     def select_path(self, path: str) -> None:
         """Highlight item corresponding to given path."""

@@ -38,6 +38,7 @@ _COMMANDS = [
     ("cm_RestoreWindow", "Restore window", [], "Main", ""),
     ("cm_FullScreen", "Toggle full screen", ['F11'], "Main", "view-fullscreen"),
     ("cm_SystemStatus", "System status monitor", ['Ctrl+Shift+M', 'Cmd+Shift+M'], "Main", "utilities-system-monitor"),
+    ("cm_DiskUsageAnalyzer", "Disk usage analyzer", ['Ctrl+Shift+D', 'Cmd+Shift+D'], "Main", "drive-harddisk"),
     ("cm_License", "License and Registration", [], "Main", "dialog-password"),
     ("cm_About", "About ATBCmder", [], "Main", "help-about"),
     ("cm_Exit", "Exit application", ['F10', 'Alt+F4', 'Alt+X'], "Main", "application-exit"),

@@ -604,6 +604,7 @@ class MainWindow(QMainWindow):
         from .system_tools.status_bar_widget import StatusBarWidget
         self.status_bar_widget = StatusBarWidget(self.main_toolbar)
         self._system_status_panel = None
+        self._disk_analyze_panel = None
 
         # MoleBridge system status monitoring
         from atbcmder.core.mole.bridge import MoleBridge
@@ -1964,6 +1965,12 @@ class MainWindow(QMainWindow):
         self.tools_menu.addAction(act_system_status)
         add_act("cm_SystemStatus", act_system_status)
 
+        act_disk_analyze = QAction(tr("Disk Usage Analyzer..."), self)
+        act_disk_analyze.setShortcut(QKeySequence("Ctrl+Shift+D"))
+        act_disk_analyze.triggered.connect(self.cmd_DiskUsageAnalyzer)
+        self.tools_menu.addAction(act_disk_analyze)
+        add_act("cm_DiskUsageAnalyzer", act_disk_analyze)
+
         # 9. Configuration Menu
         config_menu = menubar.addMenu(tr("C&onfiguration"))
         act_conf_hotlist = QAction(tr("Configuration of Directory Hotlist"), self)
@@ -2304,6 +2311,26 @@ class MainWindow(QMainWindow):
                 )
                 menu.addAction(act_reveal)
 
+            # If directory, add Analyze Disk Usage...
+            dir_to_analyze = None
+            if selected_paths:
+                for p in selected_paths:
+                    if os.path.isdir(p):
+                        dir_to_analyze = p
+                        break
+            elif model:
+                entry = model.get_active_entry()
+                if entry and entry.is_dir and entry.name != "..":
+                    dir_to_analyze = entry.path
+
+            if dir_to_analyze:
+                menu.addSeparator()
+                act_analyze_disk = QAction(tr("Analyze Disk Usage..."), self)
+                act_analyze_disk.triggered.connect(
+                    lambda checked=False, p=dir_to_analyze: self._open_disk_analyze_panel(p)
+                )
+                menu.addAction(act_analyze_disk)
+
         else:
             # --- Background Menu (Empty Space) ---
             act_refresh = QAction(tr("Refresh"), self)
@@ -2359,6 +2386,15 @@ class MainWindow(QMainWindow):
             act_props = QAction(tr("Properties"), self)
             act_props.triggered.connect(self.cmd_Properties)
             menu.addAction(act_props)
+
+            curr_dir = panel.current_model().current_path if panel and panel.current_model() else ""
+            if curr_dir and os.path.isdir(curr_dir):
+                menu.addSeparator()
+                act_analyze_bg = QAction(tr("Analyze Disk Usage..."), self)
+                act_analyze_bg.triggered.connect(
+                    lambda checked=False, p=curr_dir: self._open_disk_analyze_panel(p)
+                )
+                menu.addAction(act_analyze_bg)
 
         menu.exec(pos)
 
@@ -7061,6 +7097,38 @@ class MainWindow(QMainWindow):
         self._system_status_panel = SystemStatusPanel(parent=self)
         self._system_status_panel.show()
 
+    def cmd_DiskUsageAnalyzer(self) -> None:
+        """Open disk usage analyzer dialog for active panel directory."""
+        path = ""
+        if self.active_panel and self.active_panel.current_model():
+            path = self.active_panel.current_model().current_path
+        self._open_disk_analyze_panel(path or os.path.expanduser("~"))
+
+    def _open_disk_analyze_panel(self, target_path: str | None = None) -> Any:
+        """Open or activate DiskAnalyzePanel dialog."""
+        from .system_tools.disk_analyze_panel import DiskAnalyzePanel
+        if not target_path:
+            if self.active_panel and self.active_panel.current_model():
+                target_path = self.active_panel.current_model().current_path
+            else:
+                target_path = os.path.expanduser("~")
+
+        if getattr(self, "_disk_analyze_panel", None) is not None:
+            if not self._disk_analyze_panel.isVisible():
+                self._disk_analyze_panel.deleteLater()
+                self._disk_analyze_panel = None
+            else:
+                self._disk_analyze_panel.raise_()
+                self._disk_analyze_panel.activateWindow()
+                if target_path and target_path != self._disk_analyze_panel.target_path:
+                    self._disk_analyze_panel.start_analyze(target_path)
+                return self._disk_analyze_panel
+
+        self._disk_analyze_panel = DiskAnalyzePanel(target_path=target_path, parent=self)
+        self._disk_analyze_panel.open_in_panel_requested.connect(self._navigate_to_file)
+        self._disk_analyze_panel.show()
+        return self._disk_analyze_panel
+
     def cmd_License(self) -> None:
         self._open_paywall_dialog()
 
@@ -7220,6 +7288,12 @@ class MainWindow(QMainWindow):
         if hasattr(self, "_system_status_panel") and self._system_status_panel:
             try:
                 self._system_status_panel.close()
+            except Exception:
+                pass
+
+        if hasattr(self, "_disk_analyze_panel") and self._disk_analyze_panel:
+            try:
+                self._disk_analyze_panel.close()
             except Exception:
                 pass
 

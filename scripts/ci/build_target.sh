@@ -48,11 +48,13 @@ ICON_PATH="resource/AppIcon.icns"
 TEAM_ID="${APPLE_TEAM_ID:-WC7C59Q92T}"
 export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-12.0}"
 
-# Derive version from git tag or fallback to pyproject.toml / default
-if git describe --tags --exact-match >/dev/null 2>&1; then
+# Derive version from env, git tag, or fallback to pyproject.toml
+if [ -n "${RELEASE_TAG:-}" ]; then
+    APP_VERSION="${RELEASE_TAG#v}"
+elif git describe --tags --exact-match >/dev/null 2>&1; then
     APP_VERSION=$(git describe --tags --exact-match | sed 's/^v//')
 else
-    APP_VERSION="1.8.0"
+    APP_VERSION=$(grep -m1 '^version = ' pyproject.toml 2>/dev/null | cut -d'"' -f2 || echo "1.9.3")
 fi
 BUILD_NUMBER=$(git rev-list --count HEAD 2>/dev/null || echo "1")
 

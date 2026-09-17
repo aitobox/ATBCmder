@@ -1,0 +1,103 @@
+name: Build x86_64 DMG (Self-Hosted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Target Version / Tag (e.g. 1.9.3; leave blank to detect from pyproject.toml)'
+        required: false
+        default: ''
+      skip_notarization:
+        description: 'Skip Apple Notarization (faster testing)'
+        type: boolean
+        default: false
+      skip_signing:
+        description: 'Skip Code Signing (ad-hoc signing only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-x86-dmg:
+    name: Build x86_64 DMG
+    runs-on: [self-hosted, macOS, X64]
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'pyproject.toml'
+
+      - name: Install system dependencies (ccache)
+        run: which ccache >/dev/null 2>&1 || brew install ccache || true
+
+      - name: Set up Nuitka & CCache Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/Nuitka
+            ~/.ccache
+          key: ${{ runner.os }}-x86_64-nuitka-${{ hashFiles('src/**/*.py', 'pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-x86_64-nuitka-
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install nuitka ebooklib
+
+      - name: Configure Ephemeral Keychain & Certificates
+        if: ${{ !inputs.skip_signing }}
+        run: |
+          if [ -n "${{ secrets.MAC_CERTS_P12_BASE64 }}" ] && [ -n "${{ secrets.MAC_CERTS_PASSWORD }}" ]; then
+            ./scripts/ci/setup_keychain.sh
+          else
+            echo "⚠️ Certificate secrets not provided. Falling back to ad-hoc signing."
+          fi
+        env:
+          MAC_CERTS_P12_BASE64: ${{ secrets.MAC_CERTS_P12_BASE64 }}
+          MAC_CERTS_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+
+      - name: Compile and Package x86_64 DMG
+        run: ./scripts/ci/build_target.sh dmg x86_64
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.release_tag }}
+          MACOSX_DEPLOYMENT_TARGET: "12.0"
+          LDFLAGS: "-Wl,-needed_framework,AppKit"
+          APPLE_ID: ${{ (inputs.skip_notarization || inputs.skip_signing) && '' || secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ (inputs.skip_notarization || inputs.skip_signing) && '' || secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          BUILD_WEBENGINE: "0"
+
+      - name: Upload DMG Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ATBCmder-x86_64-dmg
+          path: build/dist/*.dmg
+          if-no-files-found: error
+
+      - name: Teardown Keychain
+        if: always()
+        run: |
+          if [ -n "${{ secrets.MAC_CERTS_P12_BASE64 }}" ]; then
+            ./scripts/ci/setup_keychain.sh --cleanup || true
+          fi
+
+      - name: Cleanup build directory
+        if: always()
+        run: rm -rf build/ || true

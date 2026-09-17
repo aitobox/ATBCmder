@@ -170,3 +170,41 @@ func TestCleanCommandExecuteJSON(t *testing.T) {
 		t.Errorf("expected junk.tmp to be removed")
 	}
 }
+
+func TestUninstallListCLI(t *testing.T) {
+	cmd := exec.Command("go", "run", ".", "uninstall", "--list", "--json")
+	var stdout bytes.Buffer
+	cmd.Stdout = &stdout
+	if err := cmd.Run(); err != nil {
+		t.Fatalf("failed to run uninstall --list: %v", err)
+	}
+
+	var res map[string]interface{}
+	if err := json.Unmarshal(stdout.Bytes(), &res); err != nil {
+		t.Fatalf("invalid uninstall list json: %v\nOutput: %s", err, stdout.String())
+	}
+	if _, ok := res["apps"]; !ok {
+		t.Errorf("expected 'apps' field in uninstall list output")
+	}
+}
+
+func TestUninstallDryRunCLI(t *testing.T) {
+	cmd := exec.Command("go", "run", ".", "uninstall", "--dry-run", "NonExistentTestApp", "--json")
+	var stdout bytes.Buffer
+	cmd.Stdout = &stdout
+	if err := cmd.Run(); err != nil {
+		t.Fatalf("failed to run uninstall --dry-run: %v", err)
+	}
+
+	var res map[string]interface{}
+	if err := json.Unmarshal(stdout.Bytes(), &res); err != nil {
+		t.Fatalf("invalid uninstall dry-run json: %v\nOutput: %s", err, stdout.String())
+	}
+	if _, ok := res["app"]; !ok {
+		t.Errorf("expected 'app' field in uninstall preview")
+	}
+	if _, ok := res["remnants"]; !ok {
+		t.Errorf("expected 'remnants' field in uninstall preview")
+	}
+}
+

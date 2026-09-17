@@ -600,7 +600,7 @@ class MoleBridge(QObject):
         proc.start(str(bin_path), args)
         return True
 
-    def run_uninstall_execute(self, app_name_or_bundle: str) -> bool:
+    def run_uninstall_execute(self, app_name_or_bundle: str, remnants_only: bool = False) -> bool:
         """Execute uninstallation of app and remnants."""
         bin_path = self.get_binary_path()
         if not bin_path:
@@ -618,6 +618,8 @@ class MoleBridge(QObject):
         proc = QProcess(self)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["uninstall", "--execute", app_name_or_bundle, "--json"]
+        if remnants_only:
+            args.append("--remnants-only")
         proc.readyReadStandardOutput.connect(self._on_uninstall_stdout)
         proc.readyReadStandardError.connect(self._on_uninstall_stderr)
         proc.finished.connect(self._on_uninstall_finished)

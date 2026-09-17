@@ -14,6 +14,8 @@ from atbcmder.ui.system_tools.treemap_widget import (
     compute_squarified_layout,
 )
 
+from atbcmder.ui.system_tools.uninstall_panel import UninstallPanel
+
 __all__ = [
     "DiskAnalyzePanel",
     "DiskTreeModel",
@@ -22,6 +24,7 @@ __all__ = [
     "SystemStatusPanel",
     "TreemapItem",
     "TreemapWidget",
+    "UninstallPanel",
     "compute_squarified_layout",
 ]
 

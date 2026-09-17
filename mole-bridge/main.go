@@ -12,6 +12,7 @@ import (
 	"github.com/aitobox/atbcmder/mole-bridge/cmd/analyze"
 	"github.com/aitobox/atbcmder/mole-bridge/cmd/clean"
 	"github.com/aitobox/atbcmder/mole-bridge/cmd/status"
+	"github.com/aitobox/atbcmder/mole-bridge/cmd/uninstall"
 )
 
 const Version = cmd.Version
@@ -136,6 +137,84 @@ func main() {
 			}
 		} else {
 			fmt.Fprintf(os.Stderr, "Usage: mole-bridge clean <--dry-run|--execute [paths...]> [--json]\n")
+			os.Exit(1)
+		}
+
+	case "uninstall":
+		list := false
+		dryRun := false
+		execute := false
+		remnantsOnly := false
+		target := ""
+
+		args := os.Args[2:]
+		for i := 0; i < len(args); i++ {
+			switch args[i] {
+			case "--list":
+				list = true
+			case "--dry-run":
+				dryRun = true
+				if i+1 < len(args) && !strings.HasPrefix(args[i+1], "-") {
+					target = args[i+1]
+					i++
+				}
+			case "--execute":
+				execute = true
+				if i+1 < len(args) && !strings.HasPrefix(args[i+1], "-") {
+					target = args[i+1]
+					i++
+				}
+			case "--remnants-only":
+				remnantsOnly = true
+			case "--json":
+				// Standard protocol format
+			default:
+				if !strings.HasPrefix(args[i], "-") && target == "" {
+					target = args[i]
+				}
+			}
+		}
+
+		if list {
+			result, err := uninstall.ListApps()
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "error listing apps: %v\n", err)
+				os.Exit(1)
+			}
+			data, err := json.Marshal(result)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "error marshaling apps: %v\n", err)
+				os.Exit(1)
+			}
+			fmt.Println(string(data))
+		} else if dryRun {
+			if target == "" {
+				fmt.Fprintf(os.Stderr, "Usage: mole-bridge uninstall --dry-run <app> [--json]\n")
+				os.Exit(1)
+			}
+			preview, err := uninstall.PreviewUninstall(target)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "error previewing uninstall: %v\n", err)
+				os.Exit(1)
+			}
+			data, err := json.Marshal(preview)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "error marshaling preview: %v\n", err)
+				os.Exit(1)
+			}
+			fmt.Println(string(data))
+		} else if execute {
+			if target == "" {
+				fmt.Fprintf(os.Stderr, "Usage: mole-bridge uninstall --execute <app> [--remnants-only] [--json]\n")
+				os.Exit(1)
+			}
+			_, err := uninstall.ExecuteUninstall(target, remnantsOnly, true)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "error executing uninstall: %v\n", err)
+				os.Exit(1)
+			}
+		} else {
+			fmt.Fprintf(os.Stderr, "Usage: mole-bridge uninstall <--list|--dry-run <app>|--execute <app> [--remnants-only]> [--json]\n")
 			os.Exit(1)
 		}
 

@@ -606,6 +606,7 @@ class MainWindow(QMainWindow):
         self._system_status_panel = None
         self._disk_analyze_panel = None
         self._clean_panel = None
+        self._uninstall_panel = None
 
         # MoleBridge system status monitoring
         from atbcmder.core.mole.bridge import MoleBridge
@@ -1977,6 +1978,12 @@ class MainWindow(QMainWindow):
         act_clean_system.triggered.connect(self.cmd_CleanSystem)
         self.tools_menu.addAction(act_clean_system)
         add_act("cm_CleanSystem", act_clean_system)
+
+        act_uninstall_app = QAction(tr("Uninstall App..."), self)
+        act_uninstall_app.setShortcut(QKeySequence("Ctrl+Shift+U"))
+        act_uninstall_app.triggered.connect(self.cmd_UninstallApp)
+        self.tools_menu.addAction(act_uninstall_app)
+        add_act("cm_UninstallApp", act_uninstall_app)
 
         # 9. Configuration Menu
         config_menu = menubar.addMenu(tr("C&onfiguration"))
@@ -7157,6 +7164,27 @@ class MainWindow(QMainWindow):
         self._clean_panel.show()
         return self._clean_panel
 
+    def cmd_UninstallApp(self) -> None:
+        """Open application uninstaller dialog."""
+        self._open_uninstall_panel()
+
+    def _open_uninstall_panel(self) -> Any:
+        """Open or activate UninstallPanel dialog."""
+        from .system_tools.uninstall_panel import UninstallPanel
+
+        if getattr(self, "_uninstall_panel", None) is not None:
+            if not self._uninstall_panel.isVisible():
+                self._uninstall_panel.deleteLater()
+                self._uninstall_panel = None
+            else:
+                self._uninstall_panel.raise_()
+                self._uninstall_panel.activateWindow()
+                return self._uninstall_panel
+
+        self._uninstall_panel = UninstallPanel(parent=self, auto_load=True)
+        self._uninstall_panel.show()
+        return self._uninstall_panel
+
     def cmd_License(self) -> None:
         self._open_paywall_dialog()
 
@@ -7328,6 +7356,12 @@ class MainWindow(QMainWindow):
         if hasattr(self, "_clean_panel") and self._clean_panel:
             try:
                 self._clean_panel.close()
+            except Exception:
+                pass
+
+        if hasattr(self, "_uninstall_panel") and self._uninstall_panel:
+            try:
+                self._uninstall_panel.close()
             except Exception:
                 pass
 

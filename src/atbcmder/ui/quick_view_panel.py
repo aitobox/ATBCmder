@@ -346,6 +346,8 @@ class QuickViewContainer(QWidget):
             return DataPanel(self)
         if ext in ImagePanel.SUPPORTED_EXTENSIONS or is_image_file(filepath):
             return ImagePanel(self)
+        if ext in TextPanel.SUPPORTED_EXTENSIONS:
+            return TextPanel(self)
         
         # Check if plain text
         try:

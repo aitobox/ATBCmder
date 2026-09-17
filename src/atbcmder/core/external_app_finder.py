@@ -135,6 +135,7 @@ def is_builtin_viewable(filepath: str) -> bool:
         from atbcmder.ui.universal_viewer.email_panel import EmailPanel
         from atbcmder.ui.universal_viewer.notebook_panel import NotebookPanel
         from atbcmder.ui.universal_viewer.data_panel import DataPanel
+        from atbcmder.ui.universal_viewer.text_panel import TextPanel
 
         _VIEWER_EXTENSIONS: set[str] = set()
         for panel_cls in (
@@ -142,6 +143,7 @@ def is_builtin_viewable(filepath: str) -> bool:
             SpreadsheetPanel, DocumentPanel, PresentationPanel,
             SqlitePanel, MarkdownPanel, ArchiveInspectorPanel,
             FontPanel, EmailPanel, NotebookPanel, DataPanel,
+            TextPanel,
         ):
             _VIEWER_EXTENSIONS.update(panel_cls.SUPPORTED_EXTENSIONS)
 

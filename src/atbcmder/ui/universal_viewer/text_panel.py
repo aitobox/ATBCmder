@@ -79,7 +79,14 @@ class FileLoaderWorker(QThread):
             actual_bytes = len(raw)
             is_eof = (self.offset + actual_bytes >= total_file_size)
 
-            if b"\x00" in raw and not self.hex_mode:
+            # If file has UTF-16 BOM or encoding is UTF-16, it is text even if b"\x00" is present
+            is_utf16 = False
+            if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+                is_utf16 = True
+            elif self.encoding and self.encoding.lower().replace("-", "").startswith("utf16"):
+                is_utf16 = True
+
+            if b"\x00" in raw and not self.hex_mode and not is_utf16:
                 self.hex_mode = True
                 self.hex_mode_detected.emit(True)
 
@@ -121,7 +128,15 @@ class FileLoaderWorker(QThread):
                                     break
 
                 # 4. Detect encoding and promote ASCII to UTF-8
-                if self.encoding is None or self.encoding.lower() == "auto-detect":
+                if is_utf16 and (self.encoding is None or self.encoding.lower() == "auto-detect"):
+                    if raw.startswith(b"\xff\xfe"):
+                        self.encoding = "utf-16-le"
+                    elif raw.startswith(b"\xfe\xff"):
+                        self.encoding = "utf-16-be"
+                    else:
+                        self.encoding = "utf-16"
+                    self.encoding_detected.emit(self.encoding)
+                elif self.encoding is None or self.encoding.lower() == "auto-detect":
                     sample = raw[:65536]
                     try:
                         detected = chardet.detect(sample)
@@ -163,10 +178,17 @@ SLIDER_MAX_STEPS: int = 10000  # Normalized steps to prevent QSlider int32 overf
 MAX_SLIDER_INT: int = 2_147_483_647  # Maximum signed 32-bit integer for Qt controls
 
 
+PLAIN_TEXT_EXTENSIONS: frozenset[str] = frozenset({
+    ".log", ".txt", ".csv", ".tsv", ".out", ".err",
+    ".trace", ".syslog", ".access", ".combined", ".ini",
+    ".cfg", ".conf", ".properties",
+})
+
+
 class TextPanel(BaseViewerPanel):
     """Integrated text and hex viewer panel for Universal Viewer."""
 
-    SUPPORTED_EXTENSIONS: frozenset[str] = frozenset()
+    SUPPORTED_EXTENSIONS: frozenset[str] = PLAIN_TEXT_EXTENSIONS
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -197,6 +219,11 @@ class TextPanel(BaseViewerPanel):
 
         self._setup_ui()
         self._connect_signals()
+
+    @property
+    def is_hex_mode(self) -> bool:
+        """Return True if hex viewing mode is currently active."""
+        return self._hex_mode
 
     @property
     def _effective_stream_threshold(self) -> int:
@@ -316,10 +343,7 @@ class TextPanel(BaseViewerPanel):
 
         # Configure highlighter according to file type & mode
         ext = Path(filepath).suffix.lower()
-        if self._hex_mode or ext in {
-            ".log", ".txt", ".csv", ".tsv", ".out", ".err",
-            ".trace", ".syslog", ".access", ".combined",
-        }:
+        if self._hex_mode or ext in PLAIN_TEXT_EXTENSIONS:
             self.highlighter.setDocument(None)
         else:
             self.highlighter.setDocument(self.code_viewer.document())
@@ -393,10 +417,7 @@ class TextPanel(BaseViewerPanel):
             self.highlighter.setDocument(None)
         else:
             ext = Path(self._filepath).suffix.lower() if self._filepath else ""
-            if ext in {
-                ".log", ".txt", ".csv", ".tsv", ".out", ".err",
-                ".trace", ".syslog", ".access", ".combined",
-            }:
+            if ext in PLAIN_TEXT_EXTENSIONS:
                 self.highlighter.setDocument(None)
             else:
                 self.highlighter.setDocument(self.code_viewer.document())

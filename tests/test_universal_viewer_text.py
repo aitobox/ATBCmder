@@ -306,3 +306,44 @@ def test_text_panel_retranslate_ui(tmp_path, qtbot):
     assert panel.search_bar.search_input.placeholderText() != ""
 
     panel.cleanup()
+
+
+def test_text_panel_ini_file_view(tmp_path, qtbot):
+    f = tmp_path / "config.ini"
+    f.write_text("[Settings]\nTheme=Dark\nFontSize=14\n", encoding="utf-8")
+
+    panel = TextPanel()
+    qtbot.addWidget(panel)
+    panel.show()
+    panel.load(str(f))
+
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    assert "[Settings]" in panel.code_viewer.toPlainText()
+    assert "Theme=Dark" in panel.code_viewer.toPlainText()
+    assert not panel.is_hex_mode
+    # Plain text extensions should disable syntax highlighter
+    assert panel.highlighter.document() is None
+    assert ".ini" in TextPanel.SUPPORTED_EXTENSIONS
+
+    panel.cleanup()
+
+
+def test_text_panel_utf16_ini_file(tmp_path, qtbot):
+    f = tmp_path / "utf16_config.ini"
+    # UTF-16 with BOM contains \x00 bytes between ASCII chars
+    content = "[Section]\nKey=ValueWithUTF16\n"
+    f.write_bytes(content.encode("utf-16"))
+
+    panel = TextPanel()
+    qtbot.addWidget(panel)
+    panel.show()
+    panel.load(str(f))
+
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    # Must be rendered as text, NOT forced to hex dump
+    assert not panel.is_hex_mode
+    assert "[Section]" in panel.code_viewer.toPlainText()
+    assert "Key=ValueWithUTF16" in panel.code_viewer.toPlainText()
+
+    panel.cleanup()
+

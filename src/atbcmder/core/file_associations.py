@@ -336,6 +336,13 @@ class AssociationManager:
                 ],
             ),
             FileAssociation(
+                pattern="*.ini",
+                actions=[
+                    FileAction(label="View", command="cm_View", is_internal=True, mode="view"),
+                    FileAction(label="Edit", command="cm_Edit", is_internal=True, mode="edit"),
+                ],
+            ),
+            FileAssociation(
                 pattern="*",
                 actions=[
                     FileAction(label="Open", command="cm_Open", is_internal=True, mode="both"),

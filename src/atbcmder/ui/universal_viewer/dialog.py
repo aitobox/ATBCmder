@@ -231,6 +231,8 @@ class UniversalViewerDialog(QMainWindow):
             return NotebookPanel
         if ext in DataPanel.SUPPORTED_EXTENSIONS:
             return DataPanel
+        if ext in TextPanel.SUPPORTED_EXTENSIONS:
+            return TextPanel
         return TextPanel
 
     def _detect_panel(self, ext: str) -> BaseViewerPanel:

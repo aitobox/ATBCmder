@@ -101,6 +101,18 @@ class TestAssociationManager:
             action = mgr.get_default_action("test.txt")
             assert action is not None
 
+    def test_ini_default_association(self, tmp_path):
+        with patch("atbcmder.core.file_associations.associations_file_path", return_value=tmp_path / "assoc.xml"):
+            mgr = AssociationManager()
+            view_act = mgr.get_action_for_mode("settings.ini", mode="view")
+            edit_act = mgr.get_action_for_mode("settings.ini", mode="edit")
+            assert view_act is not None
+            assert view_act.command == "cm_View"
+            assert view_act.is_internal is True
+            assert edit_act is not None
+            assert edit_act.command == "cm_Edit"
+            assert edit_act.is_internal is True
+
     def test_all_actions(self, tmp_path):
         with patch("atbcmder.core.file_associations.associations_file_path", return_value=tmp_path / "assoc.xml"):
             mgr = AssociationManager()

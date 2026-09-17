@@ -213,8 +213,8 @@ build_single_arch() {
     echo "🔨 Injecting ATBLicenseKit.dylib into $APP_BUNDLE/Contents/Frameworks..."
     local SWIFT_DYLIB="$PROJECT_ROOT/swift/build/libATBLicenseKit.dylib"
     if [ ! -f "$SWIFT_DYLIB" ]; then
-        echo "   -> Building ATBLicenseKit Swift dylib..."
-        (cd "$PROJECT_ROOT/swift" && bash build.sh)
+        echo "   -> Building ATBLicenseKit Swift dylib ($TARGET_ARCH)..."
+        (cd "$PROJECT_ROOT/swift" && bash build.sh "$TARGET_ARCH")
     fi
     mkdir -p "$APP_BUNDLE/Contents/Frameworks"
     if [ -f "$SWIFT_DYLIB" ]; then

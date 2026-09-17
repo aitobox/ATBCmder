@@ -1,3 +1,5 @@
+# Note: This workflow is strictly manual-trigger only (workflow_dispatch).
+# It will NEVER run automatically on push, tag creation, or pull request.
 name: Build x86_64 DMG (Self-Hosted)
 
 on:

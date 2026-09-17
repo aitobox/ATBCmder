@@ -43,7 +43,7 @@ func AnalyzePath(targetPath string) (*AnalyzeTree, error) {
 		absPath = filepath.Clean(targetPath)
 	}
 
-	fi, err := os.Lstat(absPath)
+	fi, err := os.Stat(absPath)
 	if err != nil {
 		return nil, err
 	}

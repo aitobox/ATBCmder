@@ -16,9 +16,10 @@ var (
 	rePct    = regexp.MustCompile(`(\d+)%`)
 	netTrack = struct {
 		sync.Mutex
-		lastTime time.Time
-		lastRx   int64
-		lastTx   int64
+		lastTime  time.Time
+		lastIface string
+		lastRx    int64
+		lastTx    int64
 	}{}
 )
 
@@ -293,6 +294,20 @@ func getNetworkInfo() NetworkInfo {
 
 	var rxBps, txBps int64
 	now := time.Now()
+
+	// If interface changed, reset baseline without delta spike
+	if netTrack.lastIface != iface {
+		netTrack.lastIface = iface
+		netTrack.lastTime = now
+		netTrack.lastRx = curRx
+		netTrack.lastTx = curTx
+		return NetworkInfo{
+			RxBps:     0,
+			TxBps:     0,
+			Interface: iface,
+		}
+	}
+
 	if !netTrack.lastTime.IsZero() && curRx > 0 && curTx > 0 {
 		elapsed := now.Sub(netTrack.lastTime).Seconds()
 		if elapsed > 0.05 {

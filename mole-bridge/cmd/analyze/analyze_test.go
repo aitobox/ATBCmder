@@ -93,3 +93,34 @@ func TestAnalyzePathNonexistent(t *testing.T) {
 		t.Errorf("expected error for nonexistent path, got nil")
 	}
 }
+
+func TestAnalyzePathSymlinkDir(t *testing.T) {
+	tempDir := t.TempDir()
+	realDir := filepath.Join(tempDir, "real_dir")
+	if err := os.Mkdir(realDir, 0755); err != nil {
+		t.Fatalf("failed to create real_dir: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(realDir, "file.txt"), make([]byte, 1024), 0644); err != nil {
+		t.Fatalf("failed to write file: %v", err)
+	}
+
+	symlinkDir := filepath.Join(tempDir, "symlink_dir")
+	if err := os.Symlink(realDir, symlinkDir); err != nil {
+		t.Fatalf("failed to create symlink: %v", err)
+	}
+
+	tree, err := AnalyzePath(symlinkDir)
+	if err != nil {
+		t.Fatalf("AnalyzePath failed on symlink dir: %v", err)
+	}
+	if tree.TotalBytes < 1024 {
+		t.Errorf("expected TotalBytes >= 1024, got %d", tree.TotalBytes)
+	}
+	if len(tree.Nodes) != 1 {
+		t.Fatalf("expected 1 node, got %d", len(tree.Nodes))
+	}
+	if tree.Nodes[0].Path != "file.txt" {
+		t.Errorf("expected node path file.txt, got %s", tree.Nodes[0].Path)
+	}
+}
+

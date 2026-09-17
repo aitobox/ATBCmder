@@ -401,3 +401,75 @@ def test_mole_bridge_live_binary_resolution():
         assert os.access(bin_path, os.X_OK)
         bridge = MoleBridge(binary_path=bin_path)
         assert bridge.get_binary_path() == bin_path
+
+
+def test_stop_process_non_blocking_with_qtimer(qapp):
+    """Verify _stop_process terminates asynchronously and schedules kill without blocking."""
+    bridge = MoleBridge()
+    proc = MagicMock(spec=QProcess)
+    proc.state.return_value = QProcess.ProcessState.Running
+
+    with patch("atbcmder.core.mole.bridge.QTimer.singleShot") as mock_timer:
+        bridge._stop_process(proc, timeout_ms=500)
+
+        proc.terminate.assert_called_once()
+        mock_timer.assert_called_once()
+        assert mock_timer.call_args[0][0] == 500
+        # Verify proc.waitForFinished was NOT called (non-blocking)
+        assert getattr(proc, "waitForFinished", MagicMock()).call_count == 0
+
+
+def test_get_binary_path_defaults_auto_build_false():
+    """Verify get_binary_path defaults to auto_build=False to avoid freezing the UI thread."""
+    bridge = MoleBridge()
+    with patch.object(MoleBridgeInstaller, "ensure_available") as mock_ensure:
+        bridge.get_binary_path()
+        mock_ensure.assert_called_once_with(auto_build=False)
+
+
+def test_status_restart_spawn_failure_resets_watch(qapp):
+    """Verify if _spawn_status_process fails during recovery, watch is stopped and error emitted."""
+    bridge = MoleBridge()
+    bridge._status_watch_requested = True
+    bridge._status_crash_retries = 0
+
+    bridge._spawn_status_process = MagicMock(return_value=False)
+
+    errors = []
+    unavailable = []
+    bridge.error_occurred.connect(lambda msg: errors.append(msg))
+    bridge.bridge_unavailable.connect(lambda msg: unavailable.append(msg))
+
+    bridge._on_status_finished(1, QProcess.ExitStatus.CrashExit)
+
+    assert bridge._status_watch_requested is False
+    assert len(errors) == 1
+    assert len(unavailable) == 1
+    assert "restart failed" in errors[0]
+
+
+def test_build_bridge_async_trigger(qapp):
+    """Verify build_bridge_async triggers background compilation via QProcess."""
+    bridge = MoleBridge()
+    mock_proc = MagicMock(spec=QProcess)
+
+    with patch.object(MoleBridgeInstaller, "build_binary_async", return_value=mock_proc):
+        started = bridge.build_bridge_async()
+        assert started is True
+        assert bridge._build_process == mock_proc
+
+        # Re-entrant call while building returns False
+        assert bridge.build_bridge_async() is False
+
+
+def test_build_bridge_async_missing_compiler(qapp):
+    """Verify build_bridge_async handles missing compiler gracefully."""
+    bridge = MoleBridge()
+    errors = []
+    bridge.error_occurred.connect(lambda msg: errors.append(msg))
+
+    with patch.object(MoleBridgeInstaller, "build_binary_async", return_value=None):
+        started = bridge.build_bridge_async()
+        assert started is False
+        assert len(errors) == 1
+        assert "Cannot build mole-bridge" in errors[0]

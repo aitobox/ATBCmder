@@ -14,13 +14,15 @@ import subprocess
 import sys
 from typing import Optional
 
+from PySide6.QtCore import QObject, QProcess
+
 logger = logging.getLogger(__name__)
 
 BINARY_NAME = "mole-bridge"
 
 
 class MoleBridgeInstaller:
-    """Manages discovery, validation, and on-demand compilation of mole-bridge binary."""
+    """Manages discovery, validation, and compilation of mole-bridge binary."""
 
     @classmethod
     def find_repo_root(cls) -> Path | None:
@@ -98,7 +100,7 @@ class MoleBridgeInstaller:
 
     @classmethod
     def build_binary(cls, timeout_sec: int = 120) -> Path | None:
-        """Execute build script or go build to produce mole-bridge binary."""
+        """Synchronously execute build script or go build to produce mole-bridge binary."""
         if not cls.can_build():
             logger.warning("Cannot build mole-bridge: Go compiler or source files not found.")
             return None
@@ -138,7 +140,6 @@ class MoleBridgeInstaller:
                 logger.error("Build failed (exit %d): %s\n%s", res.returncode, res.stdout, res.stderr)
                 return None
 
-            # Verify compiled binary
             resolved = cls.find_binary()
             if resolved:
                 logger.info("Successfully built mole-bridge at %s", resolved)
@@ -155,8 +156,39 @@ class MoleBridgeInstaller:
         return None
 
     @classmethod
-    def ensure_available(cls, auto_build: bool = True) -> Path | None:
-        """Find existing binary, or build it if missing and auto_build is True."""
+    def build_binary_async(cls, parent: Optional[QObject] = None) -> QProcess | None:
+        """Trigger asynchronous non-blocking compilation of mole-bridge via QProcess."""
+        if not cls.can_build():
+            logger.warning("Cannot start async build: Go compiler or source files not found.")
+            return None
+
+        repo_root = cls.find_repo_root()
+        if not repo_root:
+            return None
+
+        build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+        target_bin = Path.home() / ".local" / "share" / "atbcmder" / "bin" / BINARY_NAME
+
+        proc = QProcess(parent)
+        proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
+
+        if build_script.exists() and os.access(build_script, os.X_OK):
+            proc.setWorkingDirectory(str(repo_root))
+            proc.start(str(build_script), [])
+        else:
+            mole_dir = repo_root / "mole-bridge"
+            target_bin.parent.mkdir(parents=True, exist_ok=True)
+            proc.setWorkingDirectory(str(mole_dir))
+            proc.start("go", ["build", "-ldflags=-s -w", "-o", str(target_bin), "."])
+
+        return proc
+
+    @classmethod
+    def ensure_available(cls, auto_build: bool = False) -> Path | None:
+        """Find existing binary, or build it if missing and auto_build is True.
+
+        Defaults to auto_build=False to guarantee the main UI thread never blocks on compilation.
+        """
         binary = cls.find_binary()
         if binary:
             return binary

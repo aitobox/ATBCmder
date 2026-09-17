@@ -2,6 +2,7 @@
 
 Manages asynchronous execution, stream buffering, JSON parsing, and crash recovery
 for system status streaming, disk analysis, cleanup, and app uninstallation.
+All operations are non-blocking and fully integrated with the Qt event loop.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import os
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QCoreApplication, QObject, QProcess, Signal
+from PySide6.QtCore import QCoreApplication, QObject, QProcess, QTimer, Signal
 
 from atbcmder.core.mole.bridge_installer import MoleBridgeInstaller
 from atbcmder.core.mole.schemas import (
@@ -52,6 +53,7 @@ class MoleBridge(QObject):
     # Error & availability signals
     error_occurred = Signal(str)
     bridge_unavailable = Signal(str)
+    bridge_built = Signal(str)  # binary_path
 
     def __init__(
         self,
@@ -84,14 +86,48 @@ class MoleBridge(QObject):
         self._uninstall_action: str = ""  # "list", "preview", "execute"
         self._uninstall_target: str = ""
 
-    def get_binary_path(self) -> Path | None:
-        """Resolve mole-bridge executable path, falling back to installer."""
+        # Background async build state
+        self._build_process: QProcess | None = None
+
+    def get_binary_path(self, auto_build: bool = False) -> Path | None:
+        """Resolve mole-bridge executable path without blocking the UI thread."""
         if self._binary_path and self._binary_path.is_file() and os.access(self._binary_path, os.X_OK):
             return self._binary_path
-        resolved = MoleBridgeInstaller.ensure_available()
+        resolved = MoleBridgeInstaller.ensure_available(auto_build=auto_build)
         if resolved:
             self._binary_path = resolved
         return self._binary_path
+
+    def build_bridge_async(self) -> bool:
+        """Trigger asynchronous non-blocking compilation of mole-bridge."""
+        if self._build_process is not None:
+            logger.warning("Mole bridge build already in progress")
+            return False
+
+        proc = MoleBridgeInstaller.build_binary_async(self)
+        if proc is None:
+            msg = QCoreApplication.translate(
+                "MoleBridge", "Cannot build mole-bridge: Go compiler or build files missing."
+            )
+            self.error_occurred.emit(msg)
+            return False
+
+        self._build_process = proc
+        proc.finished.connect(self._on_build_finished)
+        proc.finished.connect(proc.deleteLater)
+        return True
+
+    def _on_build_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
+        """Handle completion of asynchronous background build."""
+        self._build_process = None
+        if exit_code == 0:
+            resolved = MoleBridgeInstaller.find_binary()
+            if resolved:
+                self._binary_path = resolved
+                self.bridge_built.emit(str(resolved))
+                return
+        msg = QCoreApplication.translate("MoleBridge", "Background build of mole-bridge failed.")
+        self.error_occurred.emit(msg)
 
     # -------------------------------------------------------------------------
     # Status Watcher (Streaming ndjson)
@@ -166,6 +202,11 @@ class MoleBridge(QObject):
 
     def _on_status_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         """Handle status process termination with automatic crash recovery up to 3 retries."""
+        proc = self._status_process
+        self._status_process = None
+        if proc is not None:
+            proc.deleteLater()
+
         if self._status_buffer.strip():
             self._handle_status_line(self._status_buffer.strip())
             self._status_buffer = ""
@@ -183,13 +224,21 @@ class MoleBridge(QObject):
                 self._status_crash_retries,
                 self._max_crash_retries,
             )
-            self._spawn_status_process()
+            spawned = self._spawn_status_process()
+            if not spawned:
+                self._status_watch_requested = False
+                msg = QCoreApplication.translate(
+                    "MoleBridge", "mole-bridge status restart failed; binary unavailable."
+                )
+                logger.error(msg)
+                self.error_occurred.emit(msg)
+                self.bridge_unavailable.emit(msg)
         else:
             self._status_watch_requested = False
             msg = QCoreApplication.translate(
                 "MoleBridge",
-                f"mole-bridge status monitor stopped after {self._max_crash_retries} crashes.",
-            )
+                "mole-bridge status monitor stopped after %1 crashes.",
+            ).replace("%1", str(self._max_crash_retries))
             logger.error(msg)
             self.error_occurred.emit(msg)
             self.bridge_unavailable.emit(msg)
@@ -269,18 +318,21 @@ class MoleBridge(QObject):
 
     def _on_analyze_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         """Handle completion of disk analysis process."""
+        proc = self._analyze_process
+        self._analyze_process = None
+        if proc is not None:
+            proc.deleteLater()
+
         if exit_code != 0 or exit_status == QProcess.ExitStatus.CrashExit:
             msg = QCoreApplication.translate(
-                "MoleBridge", f"Disk analysis failed with exit code {exit_code}."
-            )
+                "MoleBridge", "Disk analysis failed with exit code %1."
+            ).replace("%1", str(exit_code))
             logger.error(msg)
             self.error_occurred.emit(msg)
-            self._analyze_process = None
             self._analyze_buffer = ""
             return
 
         raw_data = self._analyze_buffer.strip()
-        self._analyze_process = None
         self._analyze_buffer = ""
         if raw_data:
             self._handle_analyze_output(raw_data)
@@ -297,7 +349,9 @@ class MoleBridge(QObject):
         try:
             payload = json.loads(output)
         except json.JSONDecodeError as exc:
-            msg = QCoreApplication.translate("MoleBridge", f"Failed to parse analyze JSON: {exc}")
+            msg = QCoreApplication.translate(
+                "MoleBridge", "Failed to parse analyze JSON: %1"
+            ).replace("%1", str(exc))
             logger.error(msg)
             self.error_occurred.emit(msg)
             return
@@ -395,17 +449,22 @@ class MoleBridge(QObject):
 
     def _on_clean_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         """Handle completion of clean scan or execution."""
+        proc = self._clean_process
+        self._clean_process = None
+        if proc is not None:
+            proc.deleteLater()
+
         if exit_code != 0 or exit_status == QProcess.ExitStatus.CrashExit:
-            msg = QCoreApplication.translate("MoleBridge", f"Clean operation failed with code {exit_code}.")
+            msg = QCoreApplication.translate(
+                "MoleBridge", "Clean operation failed with code %1."
+            ).replace("%1", str(exit_code))
             logger.error(msg)
             self.error_occurred.emit(msg)
-            self._clean_process = None
             self._clean_buffer = ""
             return
 
         buffer = self._clean_buffer.strip()
         is_scan = self._clean_is_scan
-        self._clean_process = None
         self._clean_buffer = ""
 
         if is_scan and buffer:
@@ -425,7 +484,9 @@ class MoleBridge(QObject):
         try:
             payload = json.loads(output)
         except json.JSONDecodeError as exc:
-            msg = QCoreApplication.translate("MoleBridge", f"Failed to parse clean scan output: {exc}")
+            msg = QCoreApplication.translate(
+                "MoleBridge", "Failed to parse clean scan output: %1"
+            ).replace("%1", str(exc))
             logger.error(msg)
             self.error_occurred.emit(msg)
             return
@@ -577,19 +638,22 @@ class MoleBridge(QObject):
 
     def _on_uninstall_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         """Handle completion of uninstall action."""
+        proc = self._uninstall_process
+        self._uninstall_process = None
+        if proc is not None:
+            proc.deleteLater()
+
         if exit_code != 0 or exit_status == QProcess.ExitStatus.CrashExit:
             msg = QCoreApplication.translate(
-                "MoleBridge", f"Uninstall operation failed with exit code {exit_code}."
-            )
+                "MoleBridge", "Uninstall operation failed with exit code %1."
+            ).replace("%1", str(exit_code))
             logger.error(msg)
             self.error_occurred.emit(msg)
-            self._uninstall_process = None
             self._uninstall_buffer = ""
             return
 
         buffer = self._uninstall_buffer.strip()
         action = self._uninstall_action
-        self._uninstall_process = None
         self._uninstall_buffer = ""
 
         if action == "list" and buffer:
@@ -611,7 +675,9 @@ class MoleBridge(QObject):
         try:
             payload = json.loads(output)
         except json.JSONDecodeError as exc:
-            msg = QCoreApplication.translate("MoleBridge", f"Failed to parse app list JSON: {exc}")
+            msg = QCoreApplication.translate(
+                "MoleBridge", "Failed to parse app list JSON: %1"
+            ).replace("%1", str(exc))
             logger.error(msg)
             self.error_occurred.emit(msg)
             return
@@ -632,7 +698,9 @@ class MoleBridge(QObject):
         try:
             payload = json.loads(output)
         except json.JSONDecodeError as exc:
-            msg = QCoreApplication.translate("MoleBridge", f"Failed to parse uninstall preview: {exc}")
+            msg = QCoreApplication.translate(
+                "MoleBridge", "Failed to parse uninstall preview: %1"
+            ).replace("%1", str(exc))
             logger.error(msg)
             self.error_occurred.emit(msg)
             return
@@ -678,9 +746,9 @@ class MoleBridge(QObject):
         """Alias for stop_all."""
         self.stop_all()
 
-    def _stop_process(self, proc: QProcess, timeout_ms: int = 1000) -> None:
-        """Safely terminate a QProcess with kill fallback."""
-        if proc.state() == QProcess.ProcessState.NotRunning:
+    def _stop_process(self, proc: QProcess | None, timeout_ms: int = 1000) -> None:
+        """Safely and asynchronously terminate a QProcess without blocking the event loop."""
+        if proc is None:
             return
 
         try:
@@ -700,7 +768,17 @@ class MoleBridge(QObject):
         except Exception:
             pass
 
+        if proc.state() == QProcess.ProcessState.NotRunning:
+            proc.deleteLater()
+            return
+
+        def _kill_if_running():
+            try:
+                if proc.state() != QProcess.ProcessState.NotRunning:
+                    proc.kill()
+            except (RuntimeError, ReferenceError):
+                pass
+
+        proc.finished.connect(proc.deleteLater)
         proc.terminate()
-        if not proc.waitForFinished(timeout_ms):
-            proc.kill()
-            proc.waitForFinished(500)
+        QTimer.singleShot(timeout_ms, _kill_if_running)

@@ -212,10 +212,15 @@ def _isolate_config_global(tmp_path, monkeypatch):
     monkeypatch.setattr(vfs_cfg_mod, "_VFS_CONFIG_FILE", tmp_path / "test_atbvfs.xml")
     VFSConfig._instance = None
 
-    # Reset HotkeyManager singleton so it reloads defaults from CommandRegistry
+    # Reset HotkeyManager and HotlistConfig singletons
     try:
         from atbcmder.core.hotkeys import HotkeyManager
         HotkeyManager._reset_instance()
+    except Exception:
+        pass
+    try:
+        from atbcmder.core.hotlist_config import HotlistConfig
+        HotlistConfig._reset_instance()
     except Exception:
         pass
 
@@ -239,10 +244,15 @@ def _isolate_config_global(tmp_path, monkeypatch):
 
     Config._instance = None
     VFSConfig._instance = None
-    # Reset HotkeyManager again on teardown to avoid cross-test pollution
+    # Reset HotkeyManager and HotlistConfig again on teardown to avoid cross-test pollution
     try:
         from atbcmder.core.hotkeys import HotkeyManager
         HotkeyManager._reset_instance()
+    except Exception:
+        pass
+    try:
+        from atbcmder.core.hotlist_config import HotlistConfig
+        HotlistConfig._reset_instance()
     except Exception:
         pass
 
@@ -308,6 +318,11 @@ def _cleanup_main_windows():
                         view = getattr(tab, "view", None)
                         if view and hasattr(view, "_persist_timer") and view._persist_timer.isActive():
                             view._persist_timer.stop()
+            if hasattr(obj, "_tutorial_engine") and obj._tutorial_engine:
+                try:
+                    obj._tutorial_engine.stop()
+                except Exception:
+                    pass
             try:
                 obj.close()
             except Exception:

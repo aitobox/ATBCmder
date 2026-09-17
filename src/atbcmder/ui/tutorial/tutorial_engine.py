@@ -50,6 +50,7 @@ class TutorialEngine(QObject):
         self.is_finished: bool = False
         # Guard: prevents double-advance during the 400ms success animation delay
         self._advance_pending: bool = False
+        self.advance_delay_ms: int = 400
         self._drive_combo_hooked: tuple[object, object] | None = None
 
         # Create managed spotlight overlay
@@ -63,7 +64,12 @@ class TutorialEngine(QObject):
         self.overlay.card.exit_requested.connect(self.stop)
 
         # Connect to CommandRegistry so toolbar/menu clicks also advance steps
-        get_registry().command_executed.connect(self.handle_command_executed)
+        self._cmd_registry_connected: bool = False
+        try:
+            get_registry().command_executed.connect(self.handle_command_executed)
+            self._cmd_registry_connected = True
+        except Exception:
+            pass
 
         # Install event filter to track main window resizes and close events
         self._main_window.installEventFilter(self)
@@ -110,6 +116,14 @@ class TutorialEngine(QObject):
         self.current_index = max(0, min(step_index, len(self._steps) - 1))
         self.is_running = True
         self.is_finished = False
+        self._advance_pending = False
+
+        if not self._cmd_registry_connected:
+            try:
+                get_registry().command_executed.connect(self.handle_command_executed)
+                self._cmd_registry_connected = True
+            except Exception:
+                pass
 
         self._show_step(self.current_index)
 
@@ -135,6 +149,7 @@ class TutorialEngine(QObject):
                 active._hotlist_popup.close()
             except Exception:
                 pass
+            active._hotlist_popup = None
         if active and hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
             try:
                 active._cancel_quick_search()
@@ -209,12 +224,20 @@ class TutorialEngine(QObject):
     def _cleanup(self) -> None:
         """Common teardown: remove event filter, clean up card, hide overlay."""
         self._unhook_drive_combo()
+        self._advance_pending = False
+        if self._cmd_registry_connected:
+            try:
+                get_registry().command_executed.disconnect(self.handle_command_executed)
+            except Exception:
+                pass
+            self._cmd_registry_connected = False
         active = self._get_active_panel()
         if active and hasattr(active, "_hotlist_popup") and active._hotlist_popup:
             try:
                 active._hotlist_popup.close()
             except Exception:
                 pass
+            active._hotlist_popup = None
         if active and hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
             try:
                 active._cancel_quick_search()
@@ -262,7 +285,7 @@ class TutorialEngine(QObject):
     def handle_command_executed(self, cmd_name: str) -> None:
         """
         Advance to next step if executed command matches current step's expected command.
-        Shows a 400ms success tick animation before transitioning.
+        Shows a success tick animation before transitioning.
         """
         if not self.is_running or not cmd_name or self._advance_pending:
             return
@@ -284,12 +307,16 @@ class TutorialEngine(QObject):
         if matches:
             self._advance_pending = True
             self.command_matched.emit(cmd_name)
-            # Show success tick on card, then advance after 400ms
+            # Show success tick on card, then advance after animation delay
             try:
                 self.overlay.card.show_success_tick()
             except Exception:
                 pass
-            QTimer.singleShot(400, self._do_advance)
+            delay = getattr(self, "advance_delay_ms", 400)
+            if delay > 0:
+                QTimer.singleShot(delay, self._do_advance)
+            else:
+                self._do_advance()
 
     def _do_advance(self) -> None:
         """Perform the deferred step advance after success animation."""

@@ -1702,8 +1702,10 @@ class FilePanel(QWidget):
         if hasattr(win, "command_executed"):
             win.command_executed.emit("cm_DirHotList")
         from atbcmder.ui.hotlist_popup import HotlistPopup
+        from atbcmder.core.hotlist_config import HotlistConfig
         current_path = self.current_model().current_path if self.current_model() else ""
-        self._hotlist_popup = HotlistPopup(self._cfg, current_path, self)
+        self._hotlist_popup = HotlistPopup(HotlistConfig(), current_path, self)
+        self._hotlist_popup.destroyed.connect(lambda: setattr(self, "_hotlist_popup", None))
         
         # Connections
         self._hotlist_popup.navigate_requested.connect(

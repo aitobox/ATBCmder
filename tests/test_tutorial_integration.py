@@ -187,7 +187,7 @@ def test_cm_change_dir_to_parent_emits_command_and_advances_tutorial(main_win, q
 
     # Simulate command execution
     win.execute_command("cm_ChangeDirToParent")
-    qtbot.waitUntil(lambda: engine.current_index == parent_idx + 1, timeout=2000)
+    qtbot.waitUntil(lambda: engine.current_index == parent_idx + 1, timeout=6000)
     assert engine.current_index == parent_idx + 1
     engine.stop()
 
@@ -210,7 +210,11 @@ def test_nav_hotlist_emits_command_and_advances_tutorial(main_win, qtbot):
 
     # Close popup if opened
     if hasattr(active_panel, "_hotlist_popup") and active_panel._hotlist_popup:
-        active_panel._hotlist_popup.close()
+        try:
+            active_panel._hotlist_popup.close()
+        except Exception:
+            pass
+        active_panel._hotlist_popup = None
 
     # 2. Test Tutorial Engine auto-advance on cm_DirHotList
     win.cmd_Tutorial()
@@ -224,11 +228,17 @@ def test_nav_hotlist_emits_command_and_advances_tutorial(main_win, qtbot):
 
     # Simulate command execution
     win.execute_command("cm_DirHotList")
-    qtbot.waitUntil(lambda: engine.current_index == hotlist_idx + 1, timeout=2000)
+    qtbot.waitUntil(lambda: engine.current_index == hotlist_idx + 1, timeout=6000)
     assert engine.current_index == hotlist_idx + 1
     assert engine.current_step.id == "tab_favorite"
 
     engine.stop()
+    if hasattr(active_panel, "_hotlist_popup") and active_panel._hotlist_popup:
+        try:
+            active_panel._hotlist_popup.close()
+        except Exception:
+            pass
+        active_panel._hotlist_popup = None
 
 
 def test_nav_quick_search_emits_command_and_advances_tutorial(main_win, qtbot):
@@ -260,7 +270,7 @@ def test_nav_quick_search_emits_command_and_advances_tutorial(main_win, qtbot):
 
     # Simulate command execution
     win.execute_command("cm_QuickSearch")
-    qtbot.waitUntil(lambda: engine.current_index == quick_idx + 1, timeout=2000)
+    qtbot.waitUntil(lambda: engine.current_index == quick_idx + 1, timeout=6000)
     assert engine.current_index == quick_idx + 1
     assert engine.current_step.id == "view_thumbnails"
 

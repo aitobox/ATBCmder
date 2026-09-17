@@ -473,3 +473,34 @@ def test_build_bridge_async_missing_compiler(qapp):
         assert started is False
         assert len(errors) == 1
         assert "Cannot build mole-bridge" in errors[0]
+
+
+def test_build_bridge_async_error_occurred(qapp):
+    """Verify build_bridge_async connects errorOccurred and emits error_occurred."""
+    bridge = MoleBridge()
+    errors = []
+    bridge.error_occurred.connect(lambda msg: errors.append(msg))
+
+    bridge._build_process = MagicMock(spec=QProcess)
+    bridge._on_build_error(QProcess.ProcessError.FailedToStart)
+
+    assert bridge._build_process is None
+    assert len(errors) == 1
+    assert "build process error" in errors[0]
+
+
+def test_stop_all_cleans_up_build_process(qapp):
+    """Verify stop_all terminates active _build_process."""
+    bridge = MoleBridge()
+    mock_proc = MagicMock(spec=QProcess)
+    mock_proc.state.return_value = QProcess.ProcessState.Running
+    bridge._build_process = mock_proc
+
+    stopped_procs = []
+    bridge._stop_process = lambda p: stopped_procs.append(p)
+
+    bridge.stop_all()
+
+    assert bridge._build_process is None
+    assert mock_proc in stopped_procs
+

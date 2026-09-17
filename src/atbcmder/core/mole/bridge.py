@@ -114,8 +114,18 @@ class MoleBridge(QObject):
 
         self._build_process = proc
         proc.finished.connect(self._on_build_finished)
+        proc.errorOccurred.connect(self._on_build_error)
         proc.finished.connect(proc.deleteLater)
         return True
+
+    def _on_build_error(self, error: QProcess.ProcessError) -> None:
+        """Handle build process error."""
+        self._build_process = None
+        msg = QCoreApplication.translate(
+            "MoleBridge", "mole-bridge build process error: %1"
+        ).replace("%1", str(error))
+        logger.error(msg)
+        self.error_occurred.emit(msg)
 
     def _on_build_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         """Handle completion of asynchronous background build."""
@@ -736,11 +746,15 @@ class MoleBridge(QObject):
     # -------------------------------------------------------------------------
 
     def stop_all(self) -> None:
-        """Stop all running processes (status, analyze, clean, uninstall)."""
+        """Stop all running processes (status, analyze, clean, uninstall, build)."""
         self.stop_status_watch()
         self.cancel_analyze()
         self.cancel_clean()
         self.cancel_uninstall()
+        if self._build_process is not None:
+            proc = self._build_process
+            self._build_process = None
+            self._stop_process(proc)
 
     def shutdown(self) -> None:
         """Alias for stop_all."""

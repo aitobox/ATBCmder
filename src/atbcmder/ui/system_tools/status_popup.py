@@ -1,0 +1,436 @@
+"""Floating system status popup window.
+
+Provides a detailed, frameless popover displaying real-time CPU, memory,
+GPU, battery, disk usage, network throughput, and top processes.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Optional
+
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QKeyEvent, QMouseEvent
+from PySide6.QtWidgets import (
+    QApplication,
+    QFrame,
+    QGraphicsDropShadowEffect,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QProgressBar,
+    QPushButton,
+    QTableWidget,
+    QTableWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
+
+from atbcmder.core.i18n import tr
+from atbcmder.core.mole.schemas import DiskInfo, StatusSnapshot
+
+logger = logging.getLogger(__name__)
+
+
+def format_rate_compact(bps: int) -> str:
+    """Format bytes-per-second to compact human-readable rate."""
+    if bps <= 0:
+        return "0B"
+    if bps < 1024:
+        return f"{bps}B"
+    if bps < 1024 * 1024:
+        val = bps / 1024.0
+        return f"{val:.1f}K" if val < 10.0 and (val % 1 != 0) else f"{int(round(val))}K"
+    if bps < 1024 * 1024 * 1024:
+        val = bps / (1024.0 * 1024.0)
+        return f"{val:.1f}M" if val < 10.0 or (val % 1 != 0 and val < 100.0) else f"{int(round(val))}M"
+    val = bps / (1024.0 * 1024.0 * 1024.0)
+    return f"{val:.1f}G"
+
+
+def get_threshold_color(val: float) -> str:
+    """Return color hex code based on resource utilization percentage."""
+    if val > 90.0:
+        return "#ff3b30"  # macOS red
+    if val >= 75.0:
+        return "#ff9500"  # macOS orange
+    return "#34c759"  # macOS green
+
+
+class StatusPopup(QWidget):
+    """Floating popover displaying rich system hardware metrics and top processes."""
+
+    open_full_requested = Signal()
+
+    def __init__(
+        self,
+        parent: Optional[QWidget] = None,
+        anchor_widget: Optional[QWidget] = None,
+    ) -> None:
+        super().__init__(parent)
+        self._anchor_widget = anchor_widget
+
+        self.setWindowFlags(Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setMinimumWidth(380)
+        self.setMaximumWidth(440)
+        self._last_snapshot: Optional[StatusSnapshot] = None
+
+        self._build_ui()
+
+    def _build_ui(self) -> None:
+        """Construct the popup card layout and inner widgets."""
+        root_layout = QVBoxLayout(self)
+        root_layout.setContentsMargins(10, 10, 10, 10)
+        root_layout.setSpacing(0)
+
+        # Card container with rounded border and drop shadow
+        self.card = QFrame(self)
+        self.card.setObjectName("statusPopupCard")
+        self.card.setStyleSheet(
+            """
+            QFrame#statusPopupCard {
+                background-color: palette(window);
+                border: 1px solid palette(mid);
+                border-radius: 10px;
+            }
+            QLabel {
+                color: palette(window-text);
+            }
+            """
+        )
+
+        self._shadow = QGraphicsDropShadowEffect(self.card)
+        self._shadow.setBlurRadius(20)
+        self._shadow.setColor(QColor(0, 0, 0, 110))
+        self._shadow.setOffset(0, 4)
+        self.card.setGraphicsEffect(self._shadow)
+
+        card_layout = QVBoxLayout(self.card)
+        card_layout.setContentsMargins(14, 12, 14, 12)
+        card_layout.setSpacing(8)
+
+        # 1. Header row
+        header_row = QHBoxLayout()
+        header_row.setContentsMargins(0, 0, 0, 0)
+        self.header_title = QLabel(tr("System Overview"))
+        title_font = self.header_title.font()
+        title_font.setBold(True)
+        title_font.setPointSize(title_font.pointSize() + 1)
+        self.header_title.setFont(title_font)
+        header_row.addWidget(self.header_title)
+        header_row.addStretch()
+
+        self.btn_close = QPushButton("✕")
+        self.btn_close.setFixedSize(20, 20)
+        self.btn_close.setFlat(True)
+        self.btn_close.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_close.setStyleSheet(
+            "QPushButton { border: none; font-size: 11px; color: gray; border-radius: 10px; }"
+            "QPushButton:hover { background-color: rgba(128, 128, 128, 0.25); color: palette(window-text); }"
+        )
+        self.btn_close.clicked.connect(self.hide)
+        header_row.addWidget(self.btn_close)
+        card_layout.addLayout(header_row)
+
+        # Separator line
+        sep1 = QFrame()
+        sep1.setFrameShape(QFrame.Shape.HLine)
+        sep1.setFrameShadow(QFrame.Shadow.Sunken)
+        card_layout.addWidget(sep1)
+
+        # 2. CPU Section
+        cpu_header_row = QHBoxLayout()
+        self.cpu_title_label = QLabel(tr("CPU: -"))
+        cpu_header_row.addWidget(self.cpu_title_label)
+        cpu_header_row.addStretch()
+        self.cpu_usage_label = QLabel("0%")
+        self.cpu_usage_label.setFont(title_font)
+        cpu_header_row.addWidget(self.cpu_usage_label)
+        card_layout.addLayout(cpu_header_row)
+
+        self.cpu_bar = QProgressBar()
+        self.cpu_bar.setRange(0, 100)
+        self.cpu_bar.setTextVisible(False)
+        self.cpu_bar.setFixedHeight(6)
+        self._style_bar(self.cpu_bar, 0.0)
+        card_layout.addWidget(self.cpu_bar)
+
+        # 3. Memory Section
+        mem_header_row = QHBoxLayout()
+        self.mem_title_label = QLabel(tr("Memory"))
+        mem_header_row.addWidget(self.mem_title_label)
+        mem_header_row.addStretch()
+        self.mem_usage_label = QLabel("0 GB / 0 GB (0%)")
+        mem_header_row.addWidget(self.mem_usage_label)
+        card_layout.addLayout(mem_header_row)
+
+        self.mem_bar = QProgressBar()
+        self.mem_bar.setRange(0, 100)
+        self.mem_bar.setTextVisible(False)
+        self.mem_bar.setFixedHeight(6)
+        self._style_bar(self.mem_bar, 0.0)
+        card_layout.addWidget(self.mem_bar)
+
+        # 4. GPU & Battery Row
+        gpu_batt_row = QHBoxLayout()
+        self.gpu_label = QLabel(tr("GPU: N/A"))
+        self.battery_label = QLabel(tr("Battery: N/A"))
+        gpu_batt_row.addWidget(self.gpu_label)
+        gpu_batt_row.addStretch()
+        gpu_batt_row.addWidget(self.battery_label)
+        card_layout.addLayout(gpu_batt_row)
+
+        # 5. Network & Disks
+        self.net_label = QLabel(tr("Network: -"))
+        card_layout.addWidget(self.net_label)
+
+        # Disk Container
+        self.disk_container = QWidget()
+        self.disk_layout = QVBoxLayout(self.disk_container)
+        self.disk_layout.setContentsMargins(0, 2, 0, 2)
+        self.disk_layout.setSpacing(4)
+        card_layout.addWidget(self.disk_container)
+
+        # Separator line
+        sep2 = QFrame()
+        sep2.setFrameShape(QFrame.Shape.HLine)
+        sep2.setFrameShadow(QFrame.Shadow.Sunken)
+        card_layout.addWidget(sep2)
+
+        # 6. Top Processes Section
+        self.proc_title_label = QLabel(tr("Top Processes"))
+        proc_font = self.proc_title_label.font()
+        proc_font.setBold(True)
+        self.proc_title_label.setFont(proc_font)
+        card_layout.addWidget(self.proc_title_label)
+
+        self.proc_table = QTableWidget(0, 4)
+        self.proc_table.setHorizontalHeaderLabels([
+            tr("PID"),
+            tr("Name"),
+            tr("CPU %"),
+            tr("RAM"),
+        ])
+        self.proc_table.horizontalHeader().setStretchLastSection(True)
+        self.proc_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        self.proc_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        self.proc_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        self.proc_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+        self.proc_table.verticalHeader().setVisible(False)
+        self.proc_table.setSelectionMode(QTableWidget.SelectionMode.NoSelection)
+        self.proc_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.proc_table.setFixedHeight(125)
+        self.proc_table.setStyleSheet("QTableWidget { border: 1px solid palette(midlight); border-radius: 4px; font-size: 11px; }")
+        card_layout.addWidget(self.proc_table)
+
+        # 7. Action Button
+        self.btn_open_full = QPushButton(tr("Open Full System Monitor →"))
+        self.btn_open_full.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_open_full.setStyleSheet(
+            """
+            QPushButton {
+                background-color: #007aff;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                padding: 6px 12px;
+                font-weight: 500;
+            }
+            QPushButton:hover {
+                background-color: #0063cc;
+            }
+            QPushButton:pressed {
+                background-color: #004fb0;
+            }
+            """
+        )
+        self.btn_open_full.clicked.connect(self._on_open_full)
+        card_layout.addWidget(self.btn_open_full)
+
+        root_layout.addWidget(self.card)
+
+    def _style_bar(self, bar: QProgressBar, percent: float) -> None:
+        """Apply adaptive threshold coloring to progress bar."""
+        color = get_threshold_color(percent)
+        bar.setStyleSheet(
+            f"""
+            QProgressBar {{
+                border: none;
+                border-radius: 3px;
+                background: rgba(128, 128, 128, 0.2);
+                max-height: 6px;
+            }}
+            QProgressBar::chunk {{
+                border-radius: 3px;
+                background: {color};
+            }}
+            """
+        )
+
+    def update_status(self, snap: StatusSnapshot) -> None:
+        """Populate the popup with live system hardware data."""
+        if not isinstance(snap, StatusSnapshot):
+            return
+
+        self._last_snapshot = snap
+
+        # 1. CPU
+        cpu_usage = max(0.0, min(100.0, snap.cpu.usage))
+        cpu_round = int(round(cpu_usage))
+        model_name = snap.cpu.model.strip() if snap.cpu.model else tr("CPU")
+        cores_suffix = f" ({snap.cpu.cores} cores)" if snap.cpu.cores > 0 else ""
+        self.cpu_title_label.setText(f"{model_name}{cores_suffix}")
+        self.cpu_usage_label.setText(f"{cpu_round}%")
+        self.cpu_bar.setValue(cpu_round)
+        self._style_bar(self.cpu_bar, cpu_usage)
+
+        # 2. Memory
+        mem_pct = snap.memory.percent
+        used_gb = snap.memory.used_gb
+        total_gb = snap.memory.total_gb
+        pressure = snap.memory.pressure.strip().capitalize() if snap.memory.pressure else "Nominal"
+        self.mem_title_label.setText(f"{tr('Memory')} ({pressure})")
+        self.mem_usage_label.setText(f"{used_gb:.1f} GB / {total_gb:.1f} GB ({int(round(mem_pct))}%)")
+        self.mem_bar.setValue(int(round(mem_pct)))
+        self._style_bar(self.mem_bar, mem_pct)
+
+        # 3. GPU
+        if snap.gpu and (snap.gpu.model or snap.gpu.usage > 0):
+            gpu_name = snap.gpu.model or tr("GPU")
+            self.gpu_label.setText(f"GPU: {gpu_name} ({snap.gpu.usage:.0f}%)")
+        else:
+            self.gpu_label.setText(tr("GPU: N/A"))
+
+        # 4. Battery
+        if snap.battery and snap.battery.pct > 0:
+            batt_state = tr("Charging") if snap.battery.charging else tr("Battery")
+            self.battery_label.setText(f"Battery: {snap.battery.pct}% ({batt_state})")
+        else:
+            self.battery_label.setText(tr("Battery: N/A"))
+
+        # 5. Network
+        rx_str = format_rate_compact(snap.network.rx_bps)
+        tx_str = format_rate_compact(snap.network.tx_bps)
+        iface = snap.network.interface or "en0"
+        self.net_label.setText(f"Network ({iface}): ↓{rx_str}/s ↑{tx_str}/s")
+
+        # 6. Disks
+        self._update_disks(snap.disk)
+
+        # 7. Top Processes
+        self._update_processes(snap.top_processes)
+
+    def _update_disks(self, disks: list[DiskInfo]) -> None:
+        """Update mounted disk partition bars."""
+        # Clear existing disk widgets
+        while self.disk_layout.count() > 0:
+            item = self.disk_layout.takeAt(0)
+            w = item.widget()
+            if w:
+                w.deleteLater()
+
+        if not disks:
+            return
+
+        for d in disks[:3]:  # Display up to 3 primary mounts
+            row = QHBoxLayout()
+            row.setContentsMargins(0, 0, 0, 0)
+            mount_lbl = QLabel(f"{d.mount}: {d.used_gb:.1f} GB / {d.total_gb:.1f} GB ({int(round(d.percent))}%)")
+            mount_lbl.setStyleSheet("font-size: 11px;")
+            row.addWidget(mount_lbl)
+            row.addStretch()
+
+            d_bar = QProgressBar()
+            d_bar.setRange(0, 100)
+            d_bar.setValue(int(round(d.percent)))
+            d_bar.setTextVisible(False)
+            d_bar.setFixedWidth(60)
+            d_bar.setFixedHeight(5)
+            self._style_bar(d_bar, d.percent)
+            row.addWidget(d_bar)
+
+            self.disk_layout.addLayout(row)
+
+    def _update_processes(self, procs: list) -> None:
+        """Populate top resource consumer table."""
+        display_procs = procs[:5]
+        self.proc_table.setRowCount(len(display_procs))
+        for row, proc in enumerate(display_procs):
+            pid_item = QTableWidgetItem(str(proc.pid))
+            name_item = QTableWidgetItem(proc.name)
+            cpu_item = QTableWidgetItem(f"{proc.cpu_pct:.1f}%")
+            mem_item = QTableWidgetItem(f"{proc.mem_mb:.0f} MB")
+
+            pid_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            cpu_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            mem_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+
+            self.proc_table.setItem(row, 0, pid_item)
+            self.proc_table.setItem(row, 1, name_item)
+            self.proc_table.setItem(row, 2, cpu_item)
+            self.proc_table.setItem(row, 3, mem_item)
+
+    def retranslate_ui(self) -> None:
+        """Update translated text when application locale changes."""
+        self.header_title.setText(tr("System Overview"))
+        self.proc_title_label.setText(tr("Top Processes"))
+        self.proc_table.setHorizontalHeaderLabels([
+            tr("PID"),
+            tr("Name"),
+            tr("CPU %"),
+            tr("RAM"),
+        ])
+        self.btn_open_full.setText(tr("Open Full System Monitor →"))
+        if self._last_snapshot:
+            self.update_status(self._last_snapshot)
+
+    def _on_open_full(self) -> None:
+        """Hide popup and emit signal requesting opening the full system monitor."""
+        self.hide()
+        self.open_full_requested.emit()
+
+    # -------------------------------------------------------------------------
+    # Auto-Dismissal & Event Handling
+    # -------------------------------------------------------------------------
+
+    def changeEvent(self, event: QEvent) -> None:
+        """Auto-dismiss popup when active window focus is lost."""
+        if event.type() == QEvent.Type.ActivationChange:
+            if not self.isActiveWindow():
+                self.hide()
+        super().changeEvent(event)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        """Dismiss popup when Escape is pressed."""
+        if event.key() == Qt.Key.Key_Escape:
+            self.hide()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+    def closeEvent(self, event) -> None:
+        """Cleanly dismiss popup on close."""
+        self.hide()
+        super().closeEvent(event)
+
+    def eventFilter(self, watched: QObject | None, event: QEvent | None) -> bool:
+        """Intercept clicks to dismiss popover when clicking outside."""
+        if watched is not None and event is not None:
+            if event.type() == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
+                global_pos = event.globalPosition().toPoint()
+                # If clicked inside anchor widget (StatusBarWidget), let it toggle naturally
+                if (
+                    self._anchor_widget
+                    and self._anchor_widget.isVisible()
+                    and self._anchor_widget.rect().contains(
+                        self._anchor_widget.mapFromGlobal(global_pos)
+                    )
+                ):
+                    return False
+                # If clicked outside popup bounds, dismiss
+                if self.isVisible() and not self.frameGeometry().contains(global_pos):
+                    self.hide()
+                    return False
+            return super().eventFilter(watched, event)
+        return False

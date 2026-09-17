@@ -81,8 +81,10 @@ jobs:
           RELEASE_TAG: ${{ github.event.inputs.release_tag }}
           MACOSX_DEPLOYMENT_TARGET: "12.0"
           LDFLAGS: "-Wl,-needed_framework,AppKit"
-          APPLE_ID: ${{ (inputs.skip_notarization || inputs.skip_signing) && '' || secrets.APPLE_ID }}
-          APPLE_PASSWORD: ${{ (inputs.skip_notarization || inputs.skip_signing) && '' || secrets.APPLE_PASSWORD }}
+          # NOTE: workflow_dispatch boolean inputs are strings "true"/"false" inside GHA expressions.
+          # A non-empty string (including "false") is truthy, so we MUST use fromJSON() to get real booleans.
+          APPLE_ID: ${{ (fromJSON(inputs.skip_notarization) || fromJSON(inputs.skip_signing)) && '' || secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ (fromJSON(inputs.skip_notarization) || fromJSON(inputs.skip_signing)) && '' || secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           BUILD_WEBENGINE: "0"
 

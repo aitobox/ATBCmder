@@ -212,7 +212,17 @@ build_single_arch() {
     # Inject native ATBLicenseKit dylib into Contents/Frameworks
     echo "🔨 Injecting ATBLicenseKit.dylib into $APP_BUNDLE/Contents/Frameworks..."
     local SWIFT_DYLIB="$PROJECT_ROOT/swift/build/libATBLicenseKit.dylib"
+    # Check: rebuild if dylib missing OR if it doesn't contain the required TARGET_ARCH.
+    # A stale single-arch dylib from a previous build would otherwise be silently
+    # injected into the bundle for the wrong architecture.
+    local _needs_build=0
     if [ ! -f "$SWIFT_DYLIB" ]; then
+        _needs_build=1
+    elif ! lipo -info "$SWIFT_DYLIB" 2>/dev/null | grep -q "$TARGET_ARCH"; then
+        echo "   -> Swift dylib exists but is missing $TARGET_ARCH — rebuilding..."
+        _needs_build=1
+    fi
+    if [ "$_needs_build" -eq 1 ]; then
         echo "   -> Building ATBLicenseKit Swift dylib ($TARGET_ARCH)..."
         (cd "$PROJECT_ROOT/swift" && bash build.sh "$TARGET_ARCH")
     fi
@@ -221,7 +231,8 @@ build_single_arch() {
         if lipo -info "$SWIFT_DYLIB" 2>/dev/null | grep -q "$TARGET_ARCH"; then
             lipo "$SWIFT_DYLIB" -thin "$TARGET_ARCH" -output "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
         else
-            cp -a "$SWIFT_DYLIB" "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+            echo "❌ Error: $SWIFT_DYLIB still missing $TARGET_ARCH after rebuild!" >&2
+            exit 1
         fi
         chmod 755 "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
         echo "   -> Injected libATBLicenseKit.dylib ($TARGET_ARCH) successfully."

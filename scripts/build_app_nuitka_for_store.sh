@@ -146,15 +146,31 @@ fi
 # 注入原生 ATBLicenseKit dylib 到 Contents/Frameworks
 echo "🔨 注入 ATBLicenseKit.dylib 到 $APP_BUNDLE/Contents/Frameworks..."
 SWIFT_DYLIB="$PROJECT_ROOT/swift/build/libATBLicenseKit.dylib"
+# Detect current machine arch for swiftc target selection.
+# Store builds are typically built per-arch on the matching CI runner.
+TARGET_ARCH="$(uname -m)"
+# Check: rebuild if dylib missing OR if it doesn't contain the required arch.
+_needs_build=0
 if [ ! -f "$SWIFT_DYLIB" ]; then
-    echo "   -> 编译 ATBLicenseKit Swift 动态库..."
-    (cd "$PROJECT_ROOT/swift" && bash build.sh)
+    _needs_build=1
+elif ! lipo -info "$SWIFT_DYLIB" 2>/dev/null | grep -q "$TARGET_ARCH"; then
+    echo "   -> Swift dylib exists but is missing $TARGET_ARCH — rebuilding..."
+    _needs_build=1
+fi
+if [ "$_needs_build" -eq 1 ]; then
+    echo "   -> 编译 ATBLicenseKit Swift 动态库 ($TARGET_ARCH)..."
+    (cd "$PROJECT_ROOT/swift" && bash build.sh "$TARGET_ARCH")
 fi
 mkdir -p "$APP_BUNDLE/Contents/Frameworks"
 if [ -f "$SWIFT_DYLIB" ]; then
-    cp -a "$SWIFT_DYLIB" "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+    if lipo -info "$SWIFT_DYLIB" 2>/dev/null | grep -q "$TARGET_ARCH"; then
+        lipo "$SWIFT_DYLIB" -thin "$TARGET_ARCH" -output "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+    else
+        echo "❌ Error: $SWIFT_DYLIB still missing $TARGET_ARCH after rebuild!" >&2
+        exit 1
+    fi
     chmod 755 "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
-    echo "   -> libATBLicenseKit.dylib 注入成功。"
+    echo "   -> libATBLicenseKit.dylib ($TARGET_ARCH) 注入成功。"
 else
     echo "❌ Error: 未能生成 $SWIFT_DYLIB" >&2
     exit 1

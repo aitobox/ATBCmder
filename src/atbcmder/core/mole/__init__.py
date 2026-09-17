@@ -1,5 +1,7 @@
 """Mole system tools integration module."""
 
+from atbcmder.core.mole.bridge import MoleBridge
+from atbcmder.core.mole.bridge_installer import MoleBridgeInstaller
 from atbcmder.core.mole.schemas import (
     AnalyzeNode,
     AnalyzeTree,
@@ -36,8 +38,11 @@ __all__ = [
     "DiskInfo",
     "GpuInfo",
     "MemInfo",
+    "MoleBridge",
+    "MoleBridgeInstaller",
     "NetworkInfo",
     "ProcessInfo",
     "StatusSnapshot",
     "UninstallPreview",
 ]
+

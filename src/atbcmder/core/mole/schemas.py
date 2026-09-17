@@ -541,6 +541,11 @@ class CleanResult:
         """Formatted freed bytes string."""
         return format_bytes(self.freed_bytes)
 
+    @property
+    def human_size(self) -> str:
+        """Formatted freed bytes string alias (human_freed)."""
+        return self.human_freed
+
     @classmethod
     def from_json(cls, data: Any) -> CleanResult:
         d = _safe_dict(data) or {}

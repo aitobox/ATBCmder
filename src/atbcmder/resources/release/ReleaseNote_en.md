@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.2
+CurrentVersion: 1.9.3
 
 Release Note:
 ===========
+
+## 1.9.3 (2026-09-17)
+
+- Universal Viewer .ini File Preview Support: Added native plain text preview support for `.ini` configuration files in the Universal Viewer (F3) and Quick View (`Ctrl+Q` / `⌘Q`), enabling instant inspection of configuration settings without opening external editors
+- App Store Packaging & Frameworks Signing: Automated compilation and injection of `libATBLicenseKit.dylib` into `Contents/Frameworks/` for macOS Store and DMG release builds; added strict code-signing and notarization for dynamic libraries, enhanced runtime bundle discovery, and hardened universal binary merging
+- Interactive Tutorial Engine Stability: Resolved step navigation timeouts in the favorite hotlist curriculum, properly cleared pending transition flags upon step switching, and disconnected dangling event signals to eliminate signal leaks during onboarding
 
 ## 1.9.2 (2026-09-17)
 

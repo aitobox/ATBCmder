@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.2
+CurrentVersion: 1.9.3
 
 Release Note:
 ===========
+
+## 1.9.3 (2026-09-17)
+
+- Vorschau von .ini-Dateien im Universal-Betrachter: Native Klartext-Vorschauunterstützung für `.ini`-Konfigurationsdateien im Universal-Viewer (F3) und in der Schnellansicht (`Ctrl+Q` / `⌘Q`) hinzugefügt, sodass Konfigurationen ohne externe Editoren sofort eingesehen werden können
+- App Store-Paketierung & Signierung dynamischer Bibliotheken: Automatische Kompilierung und Einbindung von `libATBLicenseKit.dylib` in `Contents/Frameworks/` für Mac App Store- und DMG-Builds; separate Codesignierung und Beglaubigung für Dynamic Libraries hinzugefügt, Bundle-Pfade zur Laufzeit verbessert und Zusammenführung von Universal-Binaries abgesichert
+- Stabilität des interaktiven Tutorials optimiert: Zeitüberschreitungen und Blockaden bei Schritten zur Hotlist-Navigation behoben, ausstehende Schrittübergänge sauber zurückgesetzt und verwaiste Signalverbindungen getrennt, um Signal-Leaks im Onboarding zu verhindern
 
 ## 1.9.2 (2026-09-17)
 

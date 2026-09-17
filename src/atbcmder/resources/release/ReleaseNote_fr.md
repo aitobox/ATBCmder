@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.2
+CurrentVersion: 1.9.3
 
 Release Note:
 ===========
+
+## 1.9.3 (2026-09-17)
+
+- Aperçu des fichiers .ini dans la visionneuse universelle : Prise en charge native de l'aperçu en texte brut pour les fichiers de configuration `.ini` dans la visionneuse universelle (F3) et la vue rapide (`Ctrl+Q` / `⌘Q`), permettant une consultation instantanée sans éditeur externe
+- Empaquetage App Store et signature des bibliothèques dynamiques : Compilation et intégration automatisées de `libATBLicenseKit.dylib` dans `Contents/Frameworks/` pour les versions Mac App Store et DMG ; signature de code et notarisation dédiées pour les bibliothèques dynamiques, amélioration de la recherche de chemins à l'exécution et fusion sécurisée des binaires universels
+- Stabilité du didacticiel interactif : Résolution des expirations de délai dans les étapes d'apprentissage des raccourcis Hotlist, réinitialisation propre des états de transition et déconnexion des signaux obsolètes pour éliminer les fuites d'événements
 
 ## 1.9.2 (2026-09-17)
 

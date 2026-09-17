@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.2
+CurrentVersion: 1.9.3
 
 Release Note:
 ===========
+
+## 1.9.3 (2026-09-17)
+
+- Vista previa de archivos .ini en el visor universal: Soporte nativo para previsualizar archivos de configuración `.ini` como texto plano en el Visor Universal (F3) y en la Vista Rápida (`Ctrl+Q` / `⌘Q`), facilitando la inspección directa sin abrir editores externos
+- Empaquetado para App Store y firmado de bibliotecas dinámicas: Compilación e inyección automatizada de `libATBLicenseKit.dylib` en `Contents/Frameworks/` para compilaciones de Mac App Store y DMG; incorporación de firmado de código y notarización para bibliotecas dinámicas, mejora en la detección de rutas en tiempo de ejecución y fusión segura de binarios universales
+- Estabilidad del tutorial interactivo: Se corrigieron los tiempos de espera y bloqueos en los pasos de navegación del hotlist de favoritos, se restablecieron correctamente los estados de transición pendientes y se desconectaron señales obsoletas para evitar fugas de eventos
 
 ## 1.9.2 (2026-09-17)
 

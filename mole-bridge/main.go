@@ -10,6 +10,7 @@ import (
 
 	"github.com/aitobox/atbcmder/mole-bridge/cmd"
 	"github.com/aitobox/atbcmder/mole-bridge/cmd/analyze"
+	"github.com/aitobox/atbcmder/mole-bridge/cmd/clean"
 	"github.com/aitobox/atbcmder/mole-bridge/cmd/status"
 )
 
@@ -90,6 +91,53 @@ func main() {
 			os.Exit(1)
 		}
 		fmt.Println(string(data))
+
+	case "clean":
+		dryRun := false
+		execute := false
+		var paths []string
+		args := os.Args[2:]
+		for _, arg := range args {
+			switch arg {
+			case "--dry-run":
+				dryRun = true
+			case "--execute":
+				execute = true
+			case "--json":
+				// Standard protocol format
+			default:
+				if !strings.HasPrefix(arg, "-") {
+					paths = append(paths, arg)
+				}
+			}
+		}
+
+		if dryRun {
+			result, err := clean.ScanCleanable()
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "error scanning cleanable files: %v\n", err)
+				os.Exit(1)
+			}
+			data, err := json.Marshal(result)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "error marshaling clean scan result: %v\n", err)
+				os.Exit(1)
+			}
+			fmt.Println(string(data))
+		} else if execute {
+			if len(paths) == 0 {
+				fmt.Println(`{"type":"clean_done","freed_bytes":0,"errors":[]}`)
+				return
+			}
+			_, err := clean.ExecuteClean(paths, true)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "error executing clean: %v\n", err)
+				os.Exit(1)
+			}
+		} else {
+			fmt.Fprintf(os.Stderr, "Usage: mole-bridge clean <--dry-run|--execute [paths...]> [--json]\n")
+			os.Exit(1)
+		}
 
 	default:
 		fmt.Fprintf(os.Stderr, "unknown command: %s\n", command)

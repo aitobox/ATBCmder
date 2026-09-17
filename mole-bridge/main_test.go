@@ -119,3 +119,54 @@ func TestNoArgs(t *testing.T) {
 		t.Fatalf("expected error for no args, got success")
 	}
 }
+
+func TestCleanCommandDryRunJSON(t *testing.T) {
+	cmd := exec.Command("go", "run", ".", "clean", "--dry-run", "--json")
+	var stdout bytes.Buffer
+	cmd.Stdout = &stdout
+	if err := cmd.Run(); err != nil {
+		t.Fatalf("failed to run clean dry-run command: %v", err)
+	}
+
+	var res map[string]interface{}
+	if err := json.Unmarshal(stdout.Bytes(), &res); err != nil {
+		t.Fatalf("invalid clean dry-run json output: %v\nOutput: %s", err, stdout.String())
+	}
+	if res["type"] != "clean_scan" {
+		t.Errorf("expected type clean_scan, got %v", res["type"])
+	}
+	cats, ok := res["categories"].([]interface{})
+	if !ok || len(cats) == 0 {
+		t.Errorf("expected non-empty categories list")
+	}
+}
+
+func TestCleanCommandExecuteJSON(t *testing.T) {
+	tempDir := t.TempDir()
+	f := filepath.Join(tempDir, "junk.tmp")
+	_ = os.WriteFile(f, []byte("junk content"), 0644)
+
+	cmd := exec.Command("go", "run", ".", "clean", "--execute", "--json", f)
+	var stdout bytes.Buffer
+	cmd.Stdout = &stdout
+	if err := cmd.Run(); err != nil {
+		t.Fatalf("failed to run clean execute command: %v", err)
+	}
+
+	lines := bytes.Split(bytes.TrimSpace(stdout.Bytes()), []byte("\n"))
+	if len(lines) == 0 {
+		t.Fatalf("expected output lines from clean execute")
+	}
+
+	lastLine := lines[len(lines)-1]
+	var res map[string]interface{}
+	if err := json.Unmarshal(lastLine, &res); err != nil {
+		t.Fatalf("invalid clean_done json output: %v\nLine: %s", err, string(lastLine))
+	}
+	if res["type"] != "clean_done" {
+		t.Errorf("expected type clean_done, got %v", res["type"])
+	}
+	if _, err := os.Stat(f); !os.IsNotExist(err) {
+		t.Errorf("expected junk.tmp to be removed")
+	}
+}

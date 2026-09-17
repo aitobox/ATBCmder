@@ -91,7 +91,7 @@ class DiskTreeNode:
 
         def _sort_key(item: DiskTreeNode):
             if not item.node:
-                return (0, "")
+                return "" if column == 0 else 0
             if column == 0:
                 name = os.path.basename(item.node.path) or item.node.path
                 return name.lower()
@@ -616,22 +616,9 @@ class DiskAnalyzePanel(QDialog):
                 )
 
     def _on_open_in_panel(self) -> None:
-        """Emit open_in_panel_requested and navigate parent window if available."""
+        """Emit open_in_panel_requested signal for navigation."""
         target = self.get_selected_path() or self.target_path
         if not target:
             return
 
         self.open_in_panel_requested.emit(target)
-
-        # Direct parent navigation hook if hosted by MainWindow
-        parent = self.parent()
-        if parent:
-            if hasattr(parent, "navigate_to_path"):
-                parent.navigate_to_path(target)
-            elif hasattr(parent, "_navigate_to_file"):
-                parent._navigate_to_file(target)
-            elif hasattr(parent, "active_panel") and parent.active_panel:
-                model = parent.active_panel.current_model()
-                if model:
-                    nav_target = target if os.path.isdir(target) else os.path.dirname(target)
-                    model.navigate_to(nav_target)

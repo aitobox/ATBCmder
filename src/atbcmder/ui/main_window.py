@@ -605,6 +605,7 @@ class MainWindow(QMainWindow):
         self.status_bar_widget = StatusBarWidget(self.main_toolbar)
         self._system_status_panel = None
         self._disk_analyze_panel = None
+        self._clean_panel = None
 
         # MoleBridge system status monitoring
         from atbcmder.core.mole.bridge import MoleBridge
@@ -1970,6 +1971,12 @@ class MainWindow(QMainWindow):
         act_disk_analyze.triggered.connect(self.cmd_DiskUsageAnalyzer)
         self.tools_menu.addAction(act_disk_analyze)
         add_act("cm_DiskUsageAnalyzer", act_disk_analyze)
+
+        act_clean_system = QAction(tr("Clean System..."), self)
+        act_clean_system.setShortcut(QKeySequence("Ctrl+Shift+C"))
+        act_clean_system.triggered.connect(self.cmd_CleanSystem)
+        self.tools_menu.addAction(act_clean_system)
+        add_act("cm_CleanSystem", act_clean_system)
 
         # 9. Configuration Menu
         config_menu = menubar.addMenu(tr("C&onfiguration"))
@@ -7124,10 +7131,31 @@ class MainWindow(QMainWindow):
                     self._disk_analyze_panel.start_analyze(target_path)
                 return self._disk_analyze_panel
 
-        self._disk_analyze_panel = DiskAnalyzePanel(target_path=target_path, parent=self)
+        self._disk_analyze_panel = DiskAnalyzePanel(target_path=target_path, parent=self, auto_start=True)
         self._disk_analyze_panel.open_in_panel_requested.connect(self._navigate_to_file)
         self._disk_analyze_panel.show()
         return self._disk_analyze_panel
+
+    def cmd_CleanSystem(self) -> None:
+        """Open system cleaner dialog."""
+        self._open_clean_panel()
+
+    def _open_clean_panel(self) -> Any:
+        """Open or activate CleanPanel dialog."""
+        from .system_tools.clean_panel import CleanPanel
+
+        if getattr(self, "_clean_panel", None) is not None:
+            if not self._clean_panel.isVisible():
+                self._clean_panel.deleteLater()
+                self._clean_panel = None
+            else:
+                self._clean_panel.raise_()
+                self._clean_panel.activateWindow()
+                return self._clean_panel
+
+        self._clean_panel = CleanPanel(parent=self)
+        self._clean_panel.show()
+        return self._clean_panel
 
     def cmd_License(self) -> None:
         self._open_paywall_dialog()
@@ -7294,6 +7322,12 @@ class MainWindow(QMainWindow):
         if hasattr(self, "_disk_analyze_panel") and self._disk_analyze_panel:
             try:
                 self._disk_analyze_panel.close()
+            except Exception:
+                pass
+
+        if hasattr(self, "_clean_panel") and self._clean_panel:
+            try:
+                self._clean_panel.close()
             except Exception:
                 pass
 

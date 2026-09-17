@@ -55,6 +55,15 @@ class MoleBridge(QObject):
     bridge_unavailable = Signal(str)
     bridge_built = Signal(str)  # binary_path
 
+    _instance: MoleBridge | None = None
+
+    @classmethod
+    def instance(cls, binary_path: str | Path | None = None) -> MoleBridge:
+        """Return global singleton MoleBridge instance."""
+        if cls._instance is None:
+            cls._instance = cls(binary_path=binary_path)
+        return cls._instance
+
     def __init__(
         self,
         binary_path: str | Path | None = None,

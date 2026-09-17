@@ -600,6 +600,18 @@ class MainWindow(QMainWindow):
         self._license_svc.state_changed.connect(self._update_license_badge)
         self._update_license_badge(self._license_svc.check())
 
+        # Setup status bar widget on toolbar
+        from .system_tools.status_bar_widget import StatusBarWidget
+        self.status_bar_widget = StatusBarWidget(self.main_toolbar)
+        self._system_status_panel = None
+
+        # MoleBridge system status monitoring
+        from atbcmder.core.mole.bridge import MoleBridge
+        self._mole_bridge = MoleBridge.instance()
+        self._mole_bridge.status_updated.connect(self.status_bar_widget.update_status)
+        self.status_bar_widget.open_full_requested.connect(self._open_system_status_panel)
+        self._mole_bridge.start_status_watch()
+
         # Initialize menu actions
         self._init_menu()
         self._update_cmd_prompt()
@@ -1181,6 +1193,12 @@ class MainWindow(QMainWindow):
         if hasattr(self, '_license_svc') and self._license_svc:
             self._update_license_badge(self._license_svc.check())
 
+        # Retranslate system status HUD & panel
+        if hasattr(self, "status_bar_widget") and self.status_bar_widget:
+            self.status_bar_widget.retranslate_ui()
+        if hasattr(self, "_system_status_panel") and self._system_status_panel:
+            self._system_status_panel.retranslate_ui()
+
     def populate_toolbar(self) -> None:
         """Populate or rebuild toolbar actions, support translation and spacers."""
         # Clean up old actions and associated widgets to prevent memory leaks.
@@ -1189,6 +1207,8 @@ class MainWindow(QMainWindow):
         for action in self.main_toolbar.actions():
             widget = self.main_toolbar.widgetForAction(action)
             if widget:
+                if hasattr(self, "status_bar_widget") and widget is self.status_bar_widget:
+                    continue
                 widget.deleteLater()
             action.deleteLater()
         self.main_toolbar.clear()
@@ -1227,6 +1247,13 @@ class MainWindow(QMainWindow):
                     action = self._create_toolbar_action(item, self)
                     if action:
                         self.main_toolbar.addAction(action)
+
+        # Mount status_bar_widget to the right side of main_toolbar
+        if hasattr(self, "status_bar_widget") and self.status_bar_widget is not None:
+            spacer = QWidget(self.main_toolbar)
+            spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+            self.main_toolbar.addWidget(spacer)
+            self.main_toolbar.addWidget(self.status_bar_widget)
 
         # Position license badge at the far right of the toolbar
         self._position_license_badge()
@@ -1929,7 +1956,15 @@ class MainWindow(QMainWindow):
 
         self._build_favorites_menu()
 
-        # 8. Configuration Menu
+        # 8. Tools Menu
+        self.tools_menu = menubar.addMenu(tr("&Tools"))
+        act_system_status = QAction(tr("System Status..."), self)
+        act_system_status.setShortcut(QKeySequence("Ctrl+Shift+M"))
+        act_system_status.triggered.connect(self.cmd_SystemStatus)
+        self.tools_menu.addAction(act_system_status)
+        add_act("cm_SystemStatus", act_system_status)
+
+        # 9. Configuration Menu
         config_menu = menubar.addMenu(tr("C&onfiguration"))
         act_conf_hotlist = QAction(tr("Configuration of Directory Hotlist"), self)
         act_conf_hotlist.triggered.connect(self.cmd_ConfigDirHotList)
@@ -2062,6 +2097,9 @@ class MainWindow(QMainWindow):
         for cmd, actions in self._cmd_actions.items():
             keys = mgr.keys_for_command(cmd, "Main")
             if not actions:
+                continue
+
+            if not keys and actions[0].shortcut() and not actions[0].shortcut().isEmpty():
                 continue
 
             # On macOS, ensure Cmd+Up is the primary display shortcut for parent directory
@@ -7004,6 +7042,20 @@ class MainWindow(QMainWindow):
     # License badge helpers
     # ------------------------------------------------------------------
 
+    def cmd_SystemStatus(self) -> None:
+        """Open system status panel dialog."""
+        self._open_system_status_panel()
+
+    def _open_system_status_panel(self) -> None:
+        """Open or activate SystemStatusPanel dialog."""
+        from .system_tools.system_status_panel import SystemStatusPanel
+        if self._system_status_panel is None or not self._system_status_panel.isVisible():
+            self._system_status_panel = SystemStatusPanel(parent=self)
+            self._system_status_panel.show()
+        else:
+            self._system_status_panel.raise_()
+            self._system_status_panel.activateWindow()
+
     def cmd_License(self) -> None:
         self._open_paywall_dialog()
 
@@ -7152,6 +7204,19 @@ class MainWindow(QMainWindow):
             for tab in panel.tabs:
                 if getattr(tab, "model", None):
                     tab.model.shutdown()
+
+        # Stop MoleBridge and system tools
+        try:
+            from atbcmder.core.mole.bridge import MoleBridge
+            MoleBridge.instance().stop_all()
+        except Exception as e:
+            logger.debug("Failed to stop MoleBridge on exit: %s", e)
+
+        if hasattr(self, "_system_status_panel") and self._system_status_panel:
+            try:
+                self._system_status_panel.close()
+            except Exception:
+                pass
 
         write_log(
             f"Program shutdown ({getpass.getuser()}/{platform.node()})",

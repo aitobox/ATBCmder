@@ -190,8 +190,15 @@ if [ "$_needs_build" -eq 1 ]; then
 fi
 mkdir -p "$APP_BUNDLE/Contents/Frameworks"
 if [ -f "$SWIFT_DYLIB" ]; then
-    if lipo -info "$SWIFT_DYLIB" 2>/dev/null | grep -q "$TARGET_ARCH"; then
-        lipo "$SWIFT_DYLIB" -thin "$TARGET_ARCH" -output "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+    _dylib_info="$(lipo -info "$SWIFT_DYLIB" 2>/dev/null)"
+    if echo "$_dylib_info" | grep -q "$TARGET_ARCH"; then
+        # Fat (universal) binary: extract only the needed slice with lipo -thin.
+        # Non-fat single-arch binary: lipo -thin would fail; cp -a directly.
+        if echo "$_dylib_info" | grep -q "^Architectures in the fat file:"; then
+            lipo "$SWIFT_DYLIB" -thin "$TARGET_ARCH" -output "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+        else
+            cp -a "$SWIFT_DYLIB" "$APP_BUNDLE/Contents/Frameworks/libATBLicenseKit.dylib"
+        fi
     else
         echo "❌ Error: $SWIFT_DYLIB still missing $TARGET_ARCH after rebuild!" >&2
         exit 1

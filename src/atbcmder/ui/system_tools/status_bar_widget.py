@@ -10,7 +10,7 @@ import logging
 from typing import Optional
 
 from PySide6.QtCore import QPoint, QRect, Qt, Signal
-from PySide6.QtGui import QGuiApplication, QMouseEvent
+from PySide6.QtGui import QCloseEvent, QGuiApplication, QMouseEvent
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -136,7 +136,7 @@ class StatusBarWidget(QWidget):
 
         # 3. Network
         self.net_label = QLabel("↓0B ↑0B")
-        self.net_label.setStyleSheet("font-size: 9px; font-family: monospace;")
+        self.net_label.setStyleSheet('font-size: 9px; font-family: "Menlo", "Monaco", monospace;')
         layout.addWidget(self.net_label)
 
         self.setToolTip(tr("System Status (Click for details)"))
@@ -252,7 +252,7 @@ class StatusBarWidget(QWidget):
 
         self._popup.move(x, y)
 
-    def closeEvent(self, event) -> None:
+    def closeEvent(self, event: QCloseEvent) -> None:
         """Close companion popup when status bar widget is closed."""
         if self._popup:
             self._popup.close()

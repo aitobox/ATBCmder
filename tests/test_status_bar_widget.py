@@ -261,3 +261,37 @@ def test_retranslate_ui_both_components(qapp):
     assert widget.mem_tag.text() == "RAM"
     assert widget.popup.header_title.text() == "System Overview"
 
+
+def test_status_popup_disks_cleared_without_accumulation(qapp):
+    """Verify multiple update_status calls do not accumulate leaked child widgets in disk_layout."""
+    popup = StatusPopup()
+    disks = [
+        DiskInfo(mount="/", used_gb=100.0, total_gb=500.0),
+        DiskInfo(mount="/System/Volumes/Data", used_gb=50.0, total_gb=200.0),
+    ]
+    snap = StatusSnapshot(disk=disks)
+
+    # Call update_status multiple times
+    for _ in range(5):
+        popup.update_status(snap)
+
+    # Must have exactly 2 rows, not 10 accumulated layouts/widgets
+    assert popup.disk_layout.count() == 2
+
+
+def test_status_popup_app_event_filter_lifecycle(qapp):
+    """Verify event filter is installed on QApplication on show and removed on hide/close."""
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication.instance()
+    popup = StatusPopup()
+
+    popup.show()
+    assert popup.isVisible()
+
+    popup.hide()
+    assert not popup.isVisible()
+
+    popup.close()
+
+

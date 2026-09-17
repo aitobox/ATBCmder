@@ -10,7 +10,7 @@ import logging
 from typing import Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QKeyEvent, QMouseEvent
+from PySide6.QtGui import QCloseEvent, QColor, QFont, QHideEvent, QKeyEvent, QMouseEvent, QShowEvent
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.mole.schemas import DiskInfo, StatusSnapshot
+from atbcmder.core.mole.schemas import DiskInfo, ProcessInfo, StatusSnapshot
 
 logger = logging.getLogger(__name__)
 
@@ -323,12 +323,17 @@ class StatusPopup(QWidget):
 
     def _update_disks(self, disks: list[DiskInfo]) -> None:
         """Update mounted disk partition bars."""
-        # Clear existing disk widgets
+        # Recursively clear existing disk widgets and sub-layouts
         while self.disk_layout.count() > 0:
             item = self.disk_layout.takeAt(0)
-            w = item.widget()
-            if w:
-                w.deleteLater()
+            sub_layout = item.layout()
+            if sub_layout:
+                while sub_layout.count() > 0:
+                    sub_item = sub_layout.takeAt(0)
+                    if sub_item.widget():
+                        sub_item.widget().deleteLater()
+            elif item.widget():
+                item.widget().deleteLater()
 
         if not disks:
             return
@@ -352,7 +357,7 @@ class StatusPopup(QWidget):
 
             self.disk_layout.addLayout(row)
 
-    def _update_processes(self, procs: list) -> None:
+    def _update_processes(self, procs: list[ProcessInfo]) -> None:
         """Populate top resource consumer table."""
         display_procs = procs[:5]
         self.proc_table.setRowCount(len(display_procs))
@@ -409,8 +414,31 @@ class StatusPopup(QWidget):
             return
         super().keyPressEvent(event)
 
-    def closeEvent(self, event) -> None:
-        """Cleanly dismiss popup on close."""
+    def showEvent(self, event: QShowEvent) -> None:
+        """Install event filter on application while visible to catch outside clicks."""
+        super().showEvent(event)
+        app = QApplication.instance()
+        if app:
+            app.installEventFilter(self)
+
+    def hideEvent(self, event: QHideEvent) -> None:
+        """Remove event filter from application when hidden."""
+        app = QApplication.instance()
+        if app:
+            try:
+                app.removeEventFilter(self)
+            except Exception:
+                pass
+        super().hideEvent(event)
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        """Cleanly dismiss popup on close and remove event filter."""
+        app = QApplication.instance()
+        if app:
+            try:
+                app.removeEventFilter(self)
+            except Exception:
+                pass
         self.hide()
         super().closeEvent(event)
 

@@ -120,7 +120,10 @@ class MoleBridge(QObject):
 
     def _on_build_error(self, error: QProcess.ProcessError) -> None:
         """Handle build process error."""
+        proc = self._build_process
         self._build_process = None
+        if proc is not None:
+            proc.deleteLater()
         msg = QCoreApplication.translate(
             "MoleBridge", "mole-bridge build process error: %1"
         ).replace("%1", str(error))

@@ -481,10 +481,12 @@ def test_build_bridge_async_error_occurred(qapp):
     errors = []
     bridge.error_occurred.connect(lambda msg: errors.append(msg))
 
-    bridge._build_process = MagicMock(spec=QProcess)
+    mock_proc = MagicMock(spec=QProcess)
+    bridge._build_process = mock_proc
     bridge._on_build_error(QProcess.ProcessError.FailedToStart)
 
     assert bridge._build_process is None
+    assert mock_proc.deleteLater.called
     assert len(errors) == 1
     assert "build process error" in errors[0]
 

@@ -140,6 +140,9 @@ def test_clean_panel_execution_confirmation_and_progress(qapp):
     assert panel.progress_bar.value() == 100
     assert "2.0 KB" in panel.freed_label.text() or "2 KB" in panel.freed_label.text()
     assert panel.scan_button.isEnabled() is True
+    assert panel.category_table.rowCount() == 0
+    assert panel._categories == []
+    assert panel.execute_button.isEnabled() is False
 
 
 def test_clean_panel_execution_rejected(qapp):
@@ -178,3 +181,37 @@ def test_main_window_clean_system_menu(qapp):
     win.close()
     win.deleteLater()
     qapp.processEvents()
+
+
+def test_clean_panel_whitelist_persistence(qapp, tmp_path):
+    """Verify whitelist loads from and persists to ~/.config/mole/whitelist file."""
+    whitelist_file = tmp_path / "mole" / "whitelist"
+    panel1 = CleanPanel(whitelist_file=str(whitelist_file))
+    assert panel1.get_whitelist() == []
+
+    # Update whitelist
+    panel1.set_whitelist(["/tmp/safe_folder", "/tmp/safe_app"])
+    assert whitelist_file.exists()
+
+    # Create new instance with the same file
+    panel2 = CleanPanel(whitelist_file=str(whitelist_file))
+    assert "/tmp/safe_folder" in panel2.get_whitelist()
+    assert "/tmp/safe_app" in panel2.get_whitelist()
+
+
+def test_clean_panel_error_resets_progress(qapp):
+    """Verify bridge errors reset progress bar and re-enable buttons."""
+    from atbcmder.core.mole.bridge import MoleBridge
+
+    panel = CleanPanel()
+    panel.progress_bar.setRange(0, 0)
+    panel.progress_bar.setValue(50)
+
+    bridge = MoleBridge.instance()
+    bridge.error_occurred.emit("Test disk error")
+
+    assert panel.progress_bar.maximum() == 100
+    assert panel.progress_bar.value() == 0
+    assert panel.scan_button.isEnabled() is True
+    assert "Error: Test disk error" in panel.step_label.text()
+

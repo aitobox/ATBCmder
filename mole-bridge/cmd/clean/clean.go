@@ -96,19 +96,24 @@ func scanUserCaches(homeDir string) CleanCategory {
 		return cat
 	}
 
-	browserCachePrefixes := map[string]bool{
-		"google":               true,
-		"firefox":              true,
-		"com.apple.safari":     true,
-		"bravesoftware":        true,
+	skipDirs := map[string]bool{
+		"google":                true,
+		"firefox":               true,
+		"com.apple.safari":      true,
+		"bravesoftware":         true,
 		"com.microsoft.edgemac": true,
+		"pip":                   true,
+		"go-build":              true,
+		"node-gyp":              true,
+		"pnpm":                  true,
+		"yarn":                  true,
 	}
 
 	for _, entry := range entries {
 		name := entry.Name()
 		lowerName := strings.ToLower(name)
-		if browserCachePrefixes[lowerName] || strings.HasPrefix(lowerName, "google") {
-			continue // Handled in browser caches
+		if skipDirs[lowerName] || strings.HasPrefix(lowerName, "google") {
+			continue // Handled in browser caches or dev artifacts
 		}
 		path := filepath.Join(cacheDir, name)
 		size, items := measurePath(path)
@@ -303,15 +308,17 @@ func ExecuteClean(paths []string, stream bool) (*CleanResult, error) {
 	total := len(paths)
 
 	homeDir, _ := os.UserHomeDir()
+	cleanHome := ""
 	trashDir := ""
 	if homeDir != "" {
+		cleanHome = filepath.Clean(homeDir)
 		trashDir = filepath.Clean(filepath.Join(homeDir, ".Trash"))
 	}
 
 	for i, p := range paths {
 		cleanP := filepath.Clean(p)
-		if cleanP == "" || cleanP == "/" || cleanP == "." {
-			continue // Guard against hazardous root paths
+		if cleanP == "" || cleanP == "/" || cleanP == "." || (cleanHome != "" && cleanP == cleanHome) {
+			continue // Guard against hazardous root or home paths
 		}
 
 		size, _ := measurePath(cleanP)

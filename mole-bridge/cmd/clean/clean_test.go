@@ -18,6 +18,15 @@ func TestScanCleanableWithHome(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// 1b. Create mock pip cache under Library/Caches (should be excluded from user_caches)
+	pipCacheDir := filepath.Join(tempHome, "Library", "Caches", "pip")
+	if err := os.MkdirAll(pipCacheDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(pipCacheDir, "wheel.whl"), []byte("pip package"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
 	// 2. Create mock trash
 	trashDir := filepath.Join(tempHome, ".Trash")
 	if err := os.MkdirAll(trashDir, 0755); err != nil {
@@ -57,6 +66,11 @@ func TestScanCleanableWithHome(t *testing.T) {
 			if c.SizeBytes > 0 && len(c.Paths) > 0 {
 				foundCache = true
 			}
+			for _, p := range c.Paths {
+				if filepath.Base(p) == "pip" {
+					t.Errorf("expected pip cache to be excluded from user_caches, found %s", p)
+				}
+			}
 			if !c.Selected {
 				t.Errorf("expected user_caches to be selected by default")
 			}
@@ -67,6 +81,15 @@ func TestScanCleanableWithHome(t *testing.T) {
 		case "dev_artifacts":
 			if c.SizeBytes > 0 && len(c.Paths) > 0 {
 				foundDev = true
+			}
+			var foundPipInDev bool
+			for _, p := range c.Paths {
+				if filepath.Base(p) == "pip" {
+					foundPipInDev = true
+				}
+			}
+			if !foundPipInDev {
+				t.Errorf("expected pip cache to be tracked under dev_artifacts")
 			}
 			if c.Risk != "warning" {
 				t.Errorf("expected dev_artifacts risk to be warning, got %s", c.Risk)
@@ -110,5 +133,24 @@ func TestExecuteClean(t *testing.T) {
 	}
 	if _, err := os.Stat(d2); !os.IsNotExist(err) {
 		t.Errorf("expected folder2 to be removed")
+	}
+}
+
+func TestExecuteCleanGuardsHomeDir(t *testing.T) {
+	home, err := os.UserHomeDir()
+	if err != nil || home == "" {
+		return
+	}
+
+	// Passing user home dir or root should be ignored and never deleted
+	res, err := ExecuteClean([]string{home, "/", "."}, false)
+	if err != nil {
+		t.Fatalf("ExecuteClean error: %v", err)
+	}
+	if res.FreedBytes != 0 {
+		t.Errorf("expected 0 freed bytes when home/root passed, got %d", res.FreedBytes)
+	}
+	if _, err := os.Stat(home); os.IsNotExist(err) {
+		t.Fatalf("CRITICAL: home directory was deleted!")
 	}
 }

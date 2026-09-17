@@ -118,19 +118,52 @@ class WhitelistDialog(QDialog):
 class CleanPanel(QDialog):
     """Two-Stage Safe System Cleaner Dialog."""
 
-    def __init__(self, parent: Optional[QWidget] = None) -> None:
+    def __init__(
+        self,
+        parent: Optional[QWidget] = None,
+        whitelist_file: Path | str | None = None,
+    ) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("System Cleaner"))
         self.resize(760, 520)
         self.setMinimumSize(600, 400)
 
+        self._whitelist_path = (
+            Path(whitelist_file).expanduser().resolve()
+            if whitelist_file
+            else Path.home() / ".config" / "mole" / "whitelist"
+        )
         self._categories: list[CleanCategory] = []
         self._whitelist: list[str] = []
+        self._load_whitelist()
         self._bridge_connected = False
         self._is_cleaning = False
 
         self._init_ui()
         self._connect_bridge()
+
+    def _load_whitelist(self) -> None:
+        """Load whitelist exclusions from disk (~/.config/mole/whitelist)."""
+        self._whitelist = []
+        if self._whitelist_path.exists():
+            try:
+                with open(self._whitelist_path, "r", encoding="utf-8") as f:
+                    for line in f:
+                        p = line.strip()
+                        if p and not p.startswith("#") and p not in self._whitelist:
+                            self._whitelist.append(os.path.abspath(p))
+            except Exception as exc:
+                logger.warning("Failed reading whitelist %s: %s", self._whitelist_path, exc)
+
+    def _save_whitelist(self) -> None:
+        """Persist whitelist exclusions to disk (~/.config/mole/whitelist)."""
+        try:
+            self._whitelist_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self._whitelist_path, "w", encoding="utf-8") as f:
+                for p in self._whitelist:
+                    f.write(f"{p}\n")
+        except Exception as exc:
+            logger.warning("Failed saving whitelist %s: %s", self._whitelist_path, exc)
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -256,6 +289,7 @@ class CleanPanel(QDialog):
 
     def set_whitelist(self, paths: list[str]) -> None:
         self._whitelist = [os.path.abspath(p) for p in paths]
+        self._save_whitelist()
         self._update_total_size()
 
     def get_whitelist(self) -> list[str]:
@@ -467,12 +501,18 @@ class CleanPanel(QDialog):
         self.step_label.setText(tr("Cleanup complete!"))
         self.freed_label.setText(tr("Total Freed: %1").replace("%1", format_bytes(freed_bytes)))
 
-        # Refresh scan results or clear table
+        # Clear stale categories so user cannot re-execute deletion on removed items
+        self._categories = []
+        self.category_table.blockSignals(True)
+        self.category_table.setRowCount(0)
+        self.category_table.blockSignals(False)
         self.total_size_label.setText(tr("Cleaned: %1").replace("%1", format_bytes(freed_bytes)))
         self.execute_button.setEnabled(False)
 
     def _on_bridge_error(self, err_msg: str) -> None:
         self._is_cleaning = False
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
         self.scan_button.setEnabled(True)
         self.whitelist_button.setEnabled(True)
         self.category_table.setEnabled(True)
@@ -481,6 +521,8 @@ class CleanPanel(QDialog):
 
     def _on_bridge_unavailable(self, msg: str) -> None:
         self._is_cleaning = False
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
         self.scan_button.setEnabled(True)
         self.whitelist_button.setEnabled(True)
         self.category_table.setEnabled(True)

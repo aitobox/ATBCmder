@@ -1,15 +1,10 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: ATBCmder Team\n"
-"Language-Team: atbcmder <de@li.org>\n"
-"Language: de\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <de@li.org>\nLanguage: de\nMIME-Version: 1.0\nContent-Type"
+": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
+"ural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -23,6 +18,9 @@ msgstr "Bytes"
 msgid " ms"
 msgstr "Frau"
 
+msgid "% of Total"
+msgstr "% der Gesamtmenge"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
 msgstr ""
@@ -34,6 +32,18 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
 msgstr ""
+
+msgid "%1 Cores"
+msgstr "%1 Kerne"
+
+msgid "%1 Second"
+msgstr "%1 Zweiter"
+
+msgid "%1 Seconds"
+msgstr "%1 Sekunden"
+
+msgid "%1 applications"
+msgstr "%1 Bewerbungen"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:25
 msgid "%d B"
@@ -71,6 +81,16 @@ msgstr "%d von %d Dateien abgeschlossen."
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
 msgstr "%d Ergebnisse über %s"
+
+msgid "%d search result(s)"
+msgstr ""
+
+msgid ""
+"%f = full path, %d = directory, %n = name without ext, %e = exte"
+"nsion"
+msgstr ""
+"%f = vollständiger Pfad, %d = Verzeichnis, %n = Name ohne Erweit"
+"erung, %e = Erweiterung"
 
 #: src/atbcmder/ui/main_window.py:931
 msgid "%s $"
@@ -127,6 +147,9 @@ msgstr "&Kopieren"
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Alle Tabs in das andere Panel kopieren (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:197
 #: src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -154,6 +177,9 @@ msgstr "Su&chen …"
 #: src/atbcmder/ui/main_window.py:1505
 msgid "&Flat view"
 msgstr "\"&Flache\" Darstellung  (ESC zum Abbrechen)"
+
+msgid "&Go to File"
+msgstr "Zu Datei &gehen"
 
 #: src/atbcmder/ui/editor/window.py:268
 #: src/atbcmder/ui/editor/window.py:1071
@@ -270,6 +296,12 @@ msgstr "&Suchen …"
 msgid "&Show"
 msgstr "&Anzeigen"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1626
 msgid "&Tabs"
 msgstr "  &Tabs  "
@@ -313,6 +345,12 @@ msgstr "(Keine gespeicherten Verbindungen)"
 msgid "(No subfolders)"
 msgstr ""
 
+msgid "(internal)"
+msgstr "(intern)"
+
+msgid "(no extension)"
+msgstr "(keine Verlängerung)"
+
 #: src/atbcmder/ui/dialogs.py:282
 msgid "(unknown)"
 msgstr "(unbekannt)"
@@ -324,6 +362,9 @@ msgstr "... und %d weitere Fehler"
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
 msgstr "... und %d weitere Fehler."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
@@ -505,6 +546,12 @@ msgstr ""
 "rt zuzugreifen:\n\n%s\n\nBitte wählen Sie unten eine Autorisieru"
 "ngsoption aus, um Zugriff zu gewähren."
 
+msgid "ATBSys bridge executable is unavailable."
+msgstr "Die ausführbare Datei der ATBSys-Brücke ist nicht verfügbar."
+
+msgid "ATBSys bridge is unavailable."
+msgstr "Die ATBSys-Brücke ist nicht verfügbar."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Über"
@@ -596,9 +643,15 @@ msgstr "Aktuelles Verzeichnis hinzufügen"
 msgid "Add Current Directory to Hotlist"
 msgstr "Aktuelles Verzeichnis zur Hotlist hinzufügen"
 
+msgid "Add File Association"
+msgstr "Dateizuordnung hinzufügen"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:24
 msgid "Add Filename To Command Line"
 msgstr "Dateinamen zur Befehlszeile hinzufügen"
+
+msgid "Add Folder..."
+msgstr "Ordner hinzufügen..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:25
 msgid "Add New Search"
@@ -651,6 +704,9 @@ msgstr "Zur Auswahl hinzufügen"
 msgid "Add..."
 msgstr "Hinzufügen …"
 
+msgid "Add…"
+msgstr "Hinzufügen…"
+
 #: src/atbcmder/ui/search_dlg.py:77
 #: src/atbcmder/ui/search_dlg.py:264
 msgid "Advanced Filters"
@@ -673,17 +729,56 @@ msgstr "AlleDateioperationen"
 msgid "Always show tab bar"
 msgstr "Tab-Leiste immer anzeigen"
 
+msgid "Always use %s for \"%s\" files"
+msgstr "Verwenden Sie immer %s für „%s“-Dateien"
+
+msgid "Analysis complete."
+msgstr "Analyse abgeschlossen."
+
+msgid "Analysis could not be started."
+msgstr "Die Analyse konnte nicht gestartet werden."
+
+msgid "Analysis error: %1"
+msgstr "Analysefehler: %1"
+
+msgid "Analyze"
+msgstr "Analysieren"
+
+msgid "Analyzing disk usage..."
+msgstr "Festplattennutzung wird analysiert..."
+
+msgid "App path unknown"
+msgstr "App-Pfad unbekannt"
+
 #: src/atbcmder/ui/options/page_toolbar.py:165
 msgid "Appearance"
 msgstr "Aussehen"
+
+msgid "Application"
+msgstr "Bewerbung"
+
+msgid "Application Details & Leftovers"
+msgstr "Anwendungsdetails und Reste"
 
 #: src/atbcmder/ui/options/page_general.py:91
 msgid "Application Theme:"
 msgstr "Anwendungsthema:"
 
+msgid "Application Uninstaller"
+msgstr "Anwendungs-Deinstallationsprogramm"
+
+msgid "Application and user temporary cache files"
+msgstr "Temporäre Cache-Dateien für Anwendungen und Benutzer"
+
+msgid "Application:"
+msgstr "Anwendung:"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
 msgstr "Anwendungen (Apps)"
+
+msgid "Applications (*.app);;All Files (*)"
+msgstr "Anwendungen (*.app);;Alle Dateien (*)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:103
 msgid "Apply File Attributes"
@@ -754,6 +849,16 @@ msgstr ""
 " der Netzwerkfreigabe löschen möchten?\n(Netzwerkdateien können "
 "nicht in den Papierkorb verschoben werden)"
 
+msgid ""
+"Are you sure you want to completely uninstall '%1'?\n\nThis will"
+" permanently delete the application bundle:\n%2\n\nAlong with %3"
+" remnant item(s) (%4 total space to reclaim)."
+msgstr ""
+"Sind Sie sicher, dass Sie „%1“ vollständig deinstallieren möchte"
+"n?\n\nDadurch wird das Anwendungspaket dauerhaft gelöscht:\n%2\n"
+"\nZusammen mit %3 verbleibenden Elementen (%4 insgesamt zurückzu"
+"fordernder Speicherplatz)."
+
 #: src/atbcmder/ui/main_window.py:3384
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Sind Sie sicher, dass Sie %d Artikel löschen möchten?"
@@ -762,11 +867,52 @@ msgstr "Sind Sie sicher, dass Sie %d Artikel löschen möchten?"
 msgid "Are you sure you want to delete connection '%s'?"
 msgstr "Sind Sie sicher, dass Sie die Verbindung „%s“ löschen möchten?"
 
+msgid ""
+"Are you sure you want to delete only the %1 leftover remnant fil"
+"e(s) for '%2'?\n\nThe main application bundle will remain untouc"
+"hed."
+msgstr ""
+"Sind Sie sicher, dass Sie nur die %1 verbleibenden Restdateien f"
+"ür „%2“ löschen möchten?\n\nDas Hauptanwendungspaket bleibt unbe"
+"rührt."
+
+msgid "Are you sure you want to delete the selected associations?"
+msgstr ""
+"Sind Sie sicher, dass Sie die ausgewählten Zuordnungen löschen m"
+"öchten?"
+
+msgid "Are you sure you want to force kill process '%1' (PID: %2)?"
+msgstr ""
+"Sind Sie sicher, dass Sie das Beenden des Prozesses „%1“ (PID: %"
+"2) erzwingen möchten?"
+
+msgid "Are you sure you want to move '%1' to Trash?"
+msgstr ""
+"Sind Sie sicher, dass Sie „%1“ in den Papierkorb verschieben möc"
+"hten?"
+
+msgid ""
+"Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
+"s action cannot be undone."
+msgstr ""
+"Sind Sie sicher, dass Sie %1 Artikel (%2) dauerhaft bereinigen m"
+"öchten?\nDiese Aktion kann nicht rückgängig gemacht werden."
+
+msgid "Are you sure you want to restore factory default file associations?"
+msgstr ""
+"Sind Sie sicher, dass Sie die werkseitigen Dateizuordnungen wied"
+"erherstellen möchten?"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:387
 msgid "Are you sure you want to synchronize the directories?"
 msgstr ""
 "Sind Sie sicher, dass Sie die Verzeichnisse synchronisieren möch"
 "ten?"
+
+msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
+msgstr ""
+"Sind Sie sicher, dass Sie den Prozess „%1“ (PID: %2) beenden möc"
+"hten?"
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
@@ -912,6 +1058,15 @@ msgstr "Leistendateien (*.bar);;Alle Dateien (*)"
 msgid "Bar size:"
 msgstr "Balkengröße:"
 
+msgid "Battery"
+msgstr "Batterie"
+
+msgid "Battery:"
+msgstr "Batterie:"
+
+msgid "Battery: N/A"
+msgstr "Batterie: N/A"
+
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -942,10 +1097,16 @@ msgstr "Absatzeinzug:"
 msgid "Bookmarks"
 msgstr "Lesezeichen"
 
+msgid "Both"
+msgstr "Beides"
+
 #: src/atbcmder/ui/options/page_fileview.py:123
 #: src/atbcmder/ui/options/page_fileview.py:126
 msgid "Bottom"
 msgstr "Unten"
+
+msgid "Bridge Unavailable"
+msgstr "Brücke nicht verfügbar"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:109
 msgid "Brief View Mode"
@@ -959,6 +1120,15 @@ msgstr "Kompakte Ansicht"
 #: src/atbcmder/core/commands/dummy_i18n.py:196
 msgid "Browse network shares"
 msgstr "Durchsuchen Sie Netzwerkfreigaben"
+
+msgid "Browse..."
+msgstr "Durchsuchen..."
+
+msgid "Browser Caches"
+msgstr "Browser-Caches"
+
+msgid "Browse…"
+msgstr "Durchsuchen…"
 
 #: src/atbcmder/ui/options/page_operations.py:162
 msgid "Buffer size (bytes):"
@@ -984,6 +1154,15 @@ msgstr "Nach Plugin"
 msgid "C&onfiguration"
 msgstr "K&onfigurieren"
 
+msgid "CPU"
+msgstr "CPU"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "CPU: -"
+msgstr "CPU: -"
+
 #: src/atbcmder/ui/editor/status_bar.py:390
 msgid "CR (Classic Mac)"
 msgstr ""
@@ -991,6 +1170,9 @@ msgstr ""
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr ""
+
+msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
+msgstr "CSV-Dateien (*.csv);;Textbericht (*.txt);;Alle Dateien (*)"
 
 #: src/atbcmder/ui/checksum_dlg.py:109
 #: src/atbcmder/ui/checksum_dlg.py:261
@@ -1159,6 +1341,9 @@ msgstr ""
 msgid "Case sensitive sorting"
 msgstr "Sortierung nach Groß- und Kleinschreibung"
 
+msgid "Category"
+msgstr "Kategorie"
+
 #: src/atbcmder/ui/options/page_viewer.py:161
 msgid "Center images"
 msgstr "Bilder zentrieren"
@@ -1207,9 +1392,15 @@ msgstr "ChangePanelRoot"
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "Änderungen gelten sofort. Wechseln Sie hier jederzeit zurück."
 
+msgid "Change…"
+msgstr "Ändern…"
+
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr ""
+
+msgid "Charging"
+msgstr "Aufladen"
 
 #: src/atbcmder/ui/main_window.py:1802
 msgid "Check for &Updates"
@@ -1271,6 +1462,12 @@ msgstr "Prüfsummendatei erfolgreich gespeichert."
 msgid "Checksums / Stats"
 msgstr "Prüfsummen / Statistiken"
 
+msgid "Choose a different application"
+msgstr "Wählen Sie eine andere Anwendung"
+
+msgid "Choose an application to open this file"
+msgstr "Wählen Sie eine Anwendung zum Öffnen dieser Datei"
+
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
 msgstr "Wählen Sie..."
@@ -1283,6 +1480,27 @@ msgstr "Voreingestellte Stückgröße:"
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Classic"
 msgstr "Klassisch"
+
+msgid "Clean Selected"
+msgstr "Ausgewählte bereinigen"
+
+msgid "Clean System..."
+msgstr "System bereinigen..."
+
+msgid "Clean system files"
+msgstr "Systemdateien bereinigen"
+
+msgid "Cleaned: %1"
+msgstr "Gereinigt: %1"
+
+msgid "Cleaning item %1 of %2..."
+msgstr "Reinigungselement %1 von %2..."
+
+msgid "Cleanup complete!"
+msgstr "Aufräumarbeiten abgeschlossen!"
+
+msgid "Cleanup could not be started."
+msgstr "Die Bereinigung konnte nicht gestartet werden."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1312,6 +1530,9 @@ msgstr "Filter löschen"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Clear grouping"
 msgstr "Klare Gruppierung"
+
+msgid "Click for System Details"
+msgstr "Klicken Sie hier, um Systemdetails anzuzeigen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
@@ -1405,6 +1626,9 @@ msgstr "Fenster schließen"
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
 msgstr "CmdLineInPath"
+
+msgid "CocoaPods Caches"
+msgstr "CocoaPods-Caches"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
@@ -1770,6 +1994,12 @@ msgstr "Konfigurieren..."
 msgid "Confirm"
 msgstr "Bestätigen"
 
+msgid "Confirm Application Uninstallation"
+msgstr "Bestätigen Sie die Deinstallation der Anwendung"
+
+msgid "Confirm Cleanup"
+msgstr "Bestätigen Sie die Bereinigung"
+
 #: src/atbcmder/ui/main_window.py:3383
 #: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
@@ -1787,6 +2017,12 @@ msgstr "Bestätigen Sie das Überschreiben der Datei"
 #: src/atbcmder/ui/main_window.py:3410
 msgid "Confirm Network Delete"
 msgstr "Bestätigen Sie das Löschen des Netzwerks"
+
+msgid "Confirm Remnant Removal"
+msgstr "Bestätigen Sie die Restentfernung"
+
+msgid "Confirm Reset"
+msgstr "Bestätigen Sie das Zurücksetzen"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -2180,6 +2416,20 @@ msgstr "Eigenschaften konnten nicht gelesen werden:\n%s"
 msgid "Could not save file '%(path)s':\n%(error)s"
 msgstr ""
 
+msgid "Could not scan applications."
+msgstr "Anwendungen konnten nicht gescannt werden."
+
+msgid "Could not terminate process '%1' (PID: %2): Permission denied."
+msgstr ""
+"Prozess „%1“ konnte nicht beendet werden (PID: %2): Berechtigung"
+" verweigert."
+
+msgid "Could not terminate process '%1': %2"
+msgstr "Prozess „%1“ konnte nicht beendet werden: %2"
+
+msgid "Could not write report file:\n%1"
+msgstr "Berichtsdatei konnte nicht geschrieben werden:\n%1"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
 msgstr "Zählen"
@@ -2264,6 +2514,9 @@ msgstr "Erstellt:"
 msgid "Creator:"
 msgstr ""
 
+msgid "Critical"
+msgstr "Kritisch"
+
 #: src/atbcmder/ui/editor/window.py:211
 #: src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
@@ -2329,6 +2582,9 @@ msgstr "DSX-Plugin-Konfiguration"
 #: src/atbcmder/core/commands/dummy_i18n.py:77
 msgid "DSX plugin options"
 msgstr "DSX-Plugin-Optionen"
+
+msgid "Danger"
+msgstr "Gefahr"
 
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
@@ -2402,6 +2658,9 @@ msgstr "Standardformat:"
 msgid "Delete"
 msgstr "&Löschen"
 
+msgid "Delete App & Remnants"
+msgstr "App und Reste löschen"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:437
 msgid "Delete Connection"
 msgstr "Verbindung löschen"
@@ -2421,6 +2680,9 @@ msgstr "Netzwerkdateien löschen"
 #: src/atbcmder/ui/main_window.py:3393
 msgid "Delete Progress"
 msgstr "Fortschritt löschen"
+
+msgid "Delete Remnants Only"
+msgstr "Nur Reste löschen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:156
 msgid "Delete Selected Files List"
@@ -2526,6 +2788,12 @@ msgstr "Einzelheiten"
 msgid "Detected system language: %s"
 msgstr "Erkannte Systemsprache: %s"
 
+msgid "Detecting..."
+msgstr "Erkennen..."
+
+msgid "Development Artifacts"
+msgstr "Entwicklungsartefakte"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:603
 msgid "Differ"
 msgstr "Unterscheiden"
@@ -2547,6 +2815,13 @@ msgstr "Verzeichnis-/Dateikonflikt"
 #: src/atbcmder/ui/options/page_quicksearch.py:91
 msgid "Directories"
 msgstr "Verzeichnisse"
+
+msgid ""
+"Directories and paths listed below will never be removed during "
+"system cleanup:"
+msgstr ""
+"Die unten aufgeführten Verzeichnisse und Pfade werden während de"
+"r Systembereinigung niemals entfernt:"
 
 #: src/atbcmder/ui/multi_rename.py:38
 #: src/atbcmder/ui/multi_rename.py:321
@@ -2576,6 +2851,9 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
 msgstr "Konfiguration der Verzeichnis-Hotlist"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -2665,6 +2943,9 @@ msgstr "Trennen Sie die Verbindung zur Samba-Freigabe"
 msgid "Disconnect from WebDAV"
 msgstr "Trennen Sie die Verbindung zu WebDAV"
 
+msgid "Discovered Remnant Files:"
+msgstr "Entdeckte Restdateien:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:166
 msgid "Disk Benchmark"
 msgstr "Festplatten-Benchmark"
@@ -2673,6 +2954,15 @@ msgstr "Festplatten-Benchmark"
 msgid "Disk Operation"
 msgstr "Festplattenbetrieb"
 
+msgid "Disk Usage Analyzer"
+msgstr "Festplattenbelegung"
+
+msgid "Disk Usage Analyzer..."
+msgstr "Festplattenbelegung..."
+
+msgid "Disk analysis report saved to:\n%1"
+msgstr "Festplattenanalysebericht gespeichert unter:\n%1"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:72
 msgid "Disk benchmark"
 msgstr "Festplatten-Benchmark"
@@ -2680,6 +2970,9 @@ msgstr "Festplatten-Benchmark"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Disk images"
 msgstr "Disk-Images"
+
+msgid "Disk usage analyzer"
+msgstr "Festplattenbelegung analysieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
@@ -2696,6 +2989,12 @@ msgstr "Machen Sie dasselbe für alle übrigen Artikel"
 #: src/atbcmder/ui/main_window.py:4568
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Möchten Sie die Protokolldatei (%s) wirklich löschen?"
+
+msgid "Docker Data & Caches"
+msgstr "Docker-Daten und Caches"
+
+msgid "Docker build caches, temporary logs, and container caches"
+msgstr "Docker-Build-Caches, temporäre Protokolle und Container-Caches"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:68
 msgid "Document Properties"
@@ -2732,6 +3031,9 @@ msgstr "Download-Fehler"
 msgid "Download Files"
 msgstr "Dateien herunterladen"
 
+msgid "Download Rate:"
+msgstr "Download-Rate:"
+
 #: src/atbcmder/ui/upgrade_dialog.py:66
 msgid "Download and Install"
 msgstr "Herunterladen und installieren"
@@ -2739,6 +3041,14 @@ msgstr "Herunterladen und installieren"
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
 msgstr "Dateien herunterladen"
+
+msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+msgstr ""
+"Heruntergeladene Flaschenarchive und Git-Repositorys im Homebrew"
+"-Cache"
+
+msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
+msgstr "Heruntergeladene iOS/macOS-Pod-Abhängigkeiten im CocoaPods-Cache"
 
 #: src/atbcmder/ui/upgrade_dialog.py:157
 msgid "Downloading Update"
@@ -2801,6 +3111,9 @@ msgstr ""
 msgid "Edit"
 msgstr "Bea&rbeiten"
 
+msgid "Edit (F4)"
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:939
 msgid "Edit - %s%s"
 msgstr ""
@@ -2813,6 +3126,9 @@ msgstr "Kommentar bearbeiten"
 #: src/atbcmder/ui/options/page_hotkeys.py:173
 msgid "Edit File"
 msgstr "Datei bearbeiten"
+
+msgid "Edit File Association"
+msgstr "Dateizuordnung bearbeiten"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:38
 msgid "Edit Find"
@@ -2849,6 +3165,15 @@ msgstr "Datei bearbeiten"
 #: src/atbcmder/core/commands/dummy_i18n.py:86
 msgid "Edit script"
 msgstr "Skript bearbeiten"
+
+msgid "Edit with %s"
+msgstr "Bearbeiten mit %s"
+
+msgid "Edit — No Built-in Editor"
+msgstr "Bearbeiten – Kein integrierter Editor"
+
+msgid "Edit — No Handler Found"
+msgstr "Bearbeiten – Kein Handler gefunden"
 
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:594
@@ -2895,6 +3220,9 @@ msgstr "Texteditor"
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
 msgstr "Editor-Konfiguration"
+
+msgid "Edit…"
+msgstr "Bearbeiten…"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:88
 msgid "Eject"
@@ -3003,6 +3331,9 @@ msgstr "Geben Sie einen neuen Tab-Namen ein:"
 msgid "Enter password..."
 msgstr ""
 
+msgid "Enter path to analyze..."
+msgstr "Geben Sie den zu analysierenden Pfad ein..."
+
 #: src/atbcmder/ui/main_window.py:413
 #: src/atbcmder/ui/main_window.py:5343
 #: src/atbcmder/ui/main_window.py:5559
@@ -3074,6 +3405,9 @@ msgstr "Fehler beim Laden des Verzeichnisses: %s"
 msgid "Error reading file: %s"
 msgstr "Fehler beim Lesen der Datei: %s"
 
+msgid "Error: %1"
+msgstr "Fehler: %1"
+
 #: src/atbcmder/ui/file_panel.py:1493
 msgid "Error: %s"
 msgstr "Fehler: %s"
@@ -3099,6 +3433,9 @@ msgstr "Leere Verzeichnisse ausschließen"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Executable files"
 msgstr "Ausführbare Dateien"
+
+msgid "Executables (*.exe);;All Files (*)"
+msgstr "Ausführbare Dateien (*.exe);;Alle Dateien (*)"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -3183,6 +3520,18 @@ msgstr "Alles erweitern"
 msgid "Export Configuration"
 msgstr "Konfiguration exportieren"
 
+msgid "Export Disk Analysis Report"
+msgstr "Festplattenanalysebericht exportieren"
+
+msgid "Export Failed"
+msgstr "Export fehlgeschlagen"
+
+msgid "Export Report..."
+msgstr "Bericht exportieren..."
+
+msgid "Export Successful"
+msgstr "Export erfolgreich"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Konfiguration in eine Datei exportieren"
@@ -3200,6 +3549,9 @@ msgstr "Erweiterung"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Extension Template:"
 msgstr "Erweiterungsvorlage:"
+
+msgid "External"
+msgstr "Extern"
 
 #: src/atbcmder/ui/options/page_packer.py:100
 msgid "External Archive Programs"
@@ -3330,10 +3682,18 @@ msgstr "Konfiguration konnte nicht exportiert werden: {0}"
 msgid "Failed to import configuration: {0}"
 msgstr "Konfiguration konnte nicht importiert werden: {0}"
 
+msgid "Failed to launch %s. The application may have been moved or deleted."
+msgstr ""
+"%s konnte nicht gestartet werden. Die Anwendung wurde möglicherw"
+"eise verschoben oder gelöscht."
+
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
 msgid "Failed to load EPUB:\n%s"
 msgstr "EPUB konnte nicht geladen werden:\n%s"
+
+msgid "Failed to move to Trash: %1"
+msgstr "Fehler beim Verschieben in den Papierkorb: %1"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:502
 msgid "Failed to parse subtitle"
@@ -3347,6 +3707,9 @@ msgstr "Fehler beim Verarbeiten von „%s“: %s"
 #: src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
 msgstr "Quelldatei „%s“ konnte nicht entfernt werden: %s"
+
+msgid "Failed to start uninstallation."
+msgstr "Die Deinstallation konnte nicht gestartet werden."
 
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
@@ -3373,6 +3736,12 @@ msgstr "☆-Tabs"
 #: src/atbcmder/core/commands/dummy_i18n.py:227
 msgid "Favorites configuration"
 msgstr "Favoritenkonfiguration"
+
+msgid "Feed to &listbox"
+msgstr "In &Listbox einfügen"
+
+msgid "Feed to listbox"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1186
 #: src/atbcmder/ui/main_window.py:2077
@@ -3530,6 +3899,11 @@ msgstr "Dateien"
 msgid "Files and Directories"
 msgstr "Dateien und Verzeichnisse"
 
+msgid "Files and folders moved to user Trash bin"
+msgstr ""
+"Dateien und Ordner wurden in den Papierkorb des Benutzers versch"
+"oben"
+
 #: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
 msgstr "Dateien sind identisch"
@@ -3583,6 +3957,9 @@ msgstr "Symbole nach Namen filtern…"
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:117
 msgid "Filter videos..."
 msgstr ""
+
+msgid "Filter:"
+msgstr "Filter:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -3823,9 +4200,18 @@ msgstr "Schriftarten"
 msgid "Fonts configuration"
 msgstr "Schriftartenkonfiguration"
 
+msgid "For full documentation, visit:"
+msgstr "Vollständige Dokumentation unter:"
+
 #: src/atbcmder/ui/options/page_auto_refresh.py:41
 msgid "For the following paths and their subdirectories:"
 msgstr "Für die folgenden Pfade und deren Unterverzeichnisse:"
+
+msgid "Force Kill Process"
+msgstr "Force-Kill-Prozess"
+
+msgid "Force Kill Process (SIGKILL)"
+msgstr "Force-Kill-Prozess (SIGKILL)"
 
 #: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
@@ -3843,6 +4229,18 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:219
 msgid "Found %d item(s)..."
 msgstr "%d Artikel gefunden..."
+
+msgid "Free"
+msgstr "Kostenlos"
+
+msgid "Free:"
+msgstr "Kostenlos:"
+
+msgid "Freed: %1"
+msgstr "Freigegeben: %1"
+
+msgid "Freed: 0 B"
+msgstr "Befreit: 0 B"
 
 #: src/atbcmder/ui/main_window.py:1495
 msgid "Full"
@@ -3872,6 +4270,15 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
 msgstr "Erweitern Sie den Hotlist-Baum beim Öffnen vollständig"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "GPU:"
+msgstr "GPU:"
+
+msgid "GPU: N/A"
+msgstr "GPU: N/A"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:220
 msgid "GUI Settings"
@@ -4143,6 +4550,9 @@ msgstr "Hex-Ansicht"
 msgid "Hide Main Window"
 msgstr ""
 
+msgid "Hide System Monitor"
+msgstr "Systemmonitor ausblenden"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
 msgstr "Filterfeld ausblenden, wenn es nicht fokussiert ist"
@@ -4162,6 +4572,9 @@ msgstr "Geschichte vor"
 #: src/atbcmder/ui/file_panel.py:1191
 msgid "Home (~)"
 msgstr ""
+
+msgid "Homebrew Caches"
+msgstr "Homebrew-Caches"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
@@ -4321,6 +4734,9 @@ msgstr "In Verzeichnis-Hotlist einfügen"
 msgid "InsertFileEntry"
 msgstr "Dateieintrag einfügen"
 
+msgid "Insights & Recommendations:"
+msgstr "Einblicke und Empfehlungen:"
+
 #: src/atbcmder/ui/dialogs.py:37
 #: src/atbcmder/ui/dialogs.py:54
 msgid "Inspired by ATBCmder / Total Commander."
@@ -4355,6 +4771,12 @@ msgstr "Installationsfehler"
 msgid "InstallDSXPlugin"
 msgstr "InstallDSXPlugin"
 
+msgid "Installed Applications"
+msgstr "Installierte Anwendungen"
+
+msgid "Interface:"
+msgstr "Schnittstelle:"
+
 #: src/atbcmder/ui/options/page_editor.py:112
 msgid "Internal Editor"
 msgstr "Interner Redakteur"
@@ -4371,6 +4793,9 @@ msgstr "Interner Befehl"
 msgid "InternalViewer"
 msgstr "InternalViewer"
 
+msgid "Invalid Path"
+msgstr "Ungültiger Pfad"
+
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
 msgstr "Ungültiger URI"
@@ -4380,6 +4805,9 @@ msgstr "Ungültiger URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Ungültiger VFS-Pfad: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1323
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -4500,6 +4928,9 @@ msgstr "Letzte Suche"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Last access"
 msgstr "Letzter Zugriff"
+
+msgid "Launch Failed"
+msgstr "Start fehlgeschlagen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
@@ -4636,6 +5067,9 @@ msgstr "LoadSelectionFromFile"
 msgid "LoadTabs"
 msgstr "LoadTabs"
 
+msgid "Loaded %1 applications."
+msgstr "%1 Anwendungen geladen."
+
 #: src/atbcmder/ui/file_panel.py:1068
 msgid "Loading directory contents..."
 msgstr "Verzeichnisinhalt wird geladen..."
@@ -4762,6 +5196,9 @@ msgstr "Hauptsächlich"
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
 msgstr "Verzeichnis erstellen"
+
+msgid "Manage Clean Whitelist"
+msgstr "Verwalten Sie die saubere Whitelist"
 
 #: src/atbcmder/ui/main_window.py:4769
 msgid "Manage Connections..."
@@ -4956,6 +5393,15 @@ msgstr "Maximale Ergebnisse:"
 msgid "Maximum width"
 msgstr "Maximale Breite"
 
+msgid "Memory"
+msgstr "Speicher"
+
+msgid "Memory (MB)"
+msgstr "Speicher (MB)"
+
+msgid "Memory (RAM)"
+msgstr "Arbeitsspeicher (RAM)"
+
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
 msgstr "Menü"
@@ -4999,6 +5445,12 @@ msgstr "Fenster minimieren"
 msgid "Mixed"
 msgstr "Gemischt"
 
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Mode:"
+msgstr "Modus:"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:277
 msgid "Model API test failed: %s"
 msgstr "Modell-API-Test fehlgeschlagen: %s"
@@ -5024,6 +5476,9 @@ msgstr "Zuletzt geändert:"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:103
 msgid "Modified:"
 msgstr "Geändert:"
+
+msgid "Mount Point"
+msgstr "Mount Point"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:280
 msgid "Mouse Options"
@@ -5103,6 +5558,9 @@ msgstr "Tab in anderes Panel verschieben"
 msgid "Move tab to right"
 msgstr "Tab nach rechts verschieben"
 
+msgid "Move to Trash"
+msgstr "In den Papierkorb legen"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:191
 msgid "Move without confirmation"
 msgstr "Ohne Bestätigung verschieben"
@@ -5110,6 +5568,9 @@ msgstr "Ohne Bestätigung verschieben"
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
 msgstr "Verschoben"
+
+msgid "Moved to Trash: %1"
+msgstr "In den Papierkorb verschoben: %1"
 
 #: src/atbcmder/ui/main_window.py:1258
 msgid "Multi-&Rename Tool"
@@ -5185,6 +5646,9 @@ msgstr "Navigieren Sie nach oben"
 msgid "Navigation History"
 msgstr "Navigationsverlauf"
 
+msgid "Network & Hardware"
+msgstr "Netzwerk & Hardware"
+
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Netzwerk &trennen"
@@ -5218,6 +5682,9 @@ msgid "Network drive mapping is not yet implemented on this platform."
 msgstr ""
 "Netzlaufwerk verbinden ist auf dieser Plattform noch nicht imple"
 "mentiert."
+
+msgid "Network: -"
+msgstr "Netzwerk: -"
 
 #: src/atbcmder/ui/main_window.py:2070
 msgid "New"
@@ -5377,6 +5844,12 @@ msgstr "NextView"
 msgid "Night Theme"
 msgstr ""
 
+msgid "No Bundle Identifier"
+msgstr "Keine Bundle-ID"
+
+msgid "No Remnants"
+msgstr "Keine Reste"
+
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
 msgstr "Kein semantischer Befehlsverlauf"
@@ -5397,6 +5870,24 @@ msgstr "Keine VFS-Plugins verfügbar"
 msgid "No active search dialogs."
 msgstr "Keine aktiven Suchdialoge."
 
+msgid "No application selected"
+msgstr "Keine Anwendung ausgewählt"
+
+msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
+msgstr ""
+"Kein integrierter Handler für „%s“-Dateien.\n\nExterne Anwendung"
+" gefunden:"
+
+msgid ""
+"No built-in handler or external application found for \"%s\" fil"
+"es.\n\nYou can choose an application to open it, or use hex mode"
+" to inspect the raw binary content."
+msgstr ""
+"Für „%s“-Dateien wurde kein integrierter Handler oder keine exte"
+"rne Anwendung gefunden.\n\nSie können eine Anwendung zum Öffnen "
+"auswählen oder den Hex-Modus verwenden, um den rohen Binärinhalt"
+" zu überprüfen."
+
 #: src/atbcmder/ui/multi_rename.py:118
 #: src/atbcmder/ui/options/page_fileview.py:124
 msgid "No change"
@@ -5414,9 +5905,15 @@ msgstr "Keine Unterschiede gefunden"
 msgid "No directories to calculate"
 msgstr "Keine Verzeichnisse zu berechnen"
 
+msgid "No disk usage data available"
+msgstr "Es sind keine Daten zur Festplattennutzung verfügbar"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Für Schema %s wurde kein Treiber gefunden"
+
+msgid "No files or categories selected to clean."
+msgstr "Es sind keine Dateien oder Kategorien zum Bereinigen ausgewählt."
 
 #: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
@@ -5425,6 +5922,11 @@ msgstr "Kein Dateisystem verfügbar."
 #: src/atbcmder/ui/main_window.py:5439
 msgid "No filter is active"
 msgstr "Es ist kein Filter aktiv"
+
+msgid "No leftover remnant files were found for this application."
+msgstr ""
+"Für diese Anwendung wurden keine verbleibenden Restdateien gefun"
+"den."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:580
 msgid "No matches"
@@ -5451,6 +5953,11 @@ msgstr "Keine gespeicherten Tab-Sets gefunden."
 msgid "No sorting"
 msgstr "Keine Sortierung"
 
+msgid "No special cleanup recommendations for this directory."
+msgstr ""
+"Für dieses Verzeichnis gibt es keine besonderen Bereinigungsempf"
+"ehlungen."
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -5465,6 +5972,9 @@ msgstr "Kein Filter"
 msgid "None"
 msgstr "Nichts"
 
+msgid "Normal"
+msgstr "Normal"
+
 #: src/atbcmder/ui/archive_dlg.py:275
 #: src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -5477,6 +5987,9 @@ msgstr "Nicht verfügbar"
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
 msgstr "Kein Verzeichnis: %s"
+
+msgid "Notice"
+msgstr "Hinweis"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -5514,6 +6027,9 @@ msgstr "Versatz: 0"
 msgid "Old Name"
 msgstr "Alter Name"
 
+msgid "Old system diagnostics and application log files"
+msgstr "Alte Systemdiagnose- und Anwendungsprotokolldateien"
+
 #: src/atbcmder/ui/main_window.py:1947
 msgid "Open"
 msgstr "Öffnen"
@@ -5534,6 +6050,9 @@ msgstr "Öffnen Sie die Prüfsummendatei"
 #: src/atbcmder/core/commands/dummy_i18n.py:233
 msgid "Open Configuration Directory"
 msgstr "Öffnen Sie das Konfigurationsverzeichnis"
+
+msgid "Open Detailed Monitor..."
+msgstr "Detaillierten Monitor öffnen..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:302
 msgid "Open Drive Selection"
@@ -5556,6 +6075,9 @@ msgid "Open Full Disk Access Settings…"
 msgstr ""
 "Öffnen Sie die Einstellungen für den vollständigen Festplattenzu"
 "griff …"
+
+msgid "Open Full System Monitor →"
+msgstr "Öffnen Sie den vollständigen Systemmonitor →"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -5619,6 +6141,12 @@ msgstr "Laufwerk öffnen"
 msgid "Open file/folder"
 msgstr "Datei/Ordner öffnen"
 
+msgid "Open in ATBCmder Panel"
+msgstr "Im ATBCmder-Panel öffnen"
+
+msgid "Open in Hex Mode"
+msgstr "Im Hex-Modus öffnen"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:156
 msgid "Open in left panel"
 msgstr "Im linken Bereich öffnen"
@@ -5639,6 +6167,12 @@ msgstr "Tab öffnen"
 msgid "Open tab barrier"
 msgstr "Tab-Barriere öffnen"
 
+msgid "Open with %s"
+msgstr "Mit %s öffnen"
+
+msgid "Open with <b>%s</b>?"
+msgstr "Mit <b>%s</b> öffnen?"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:301
 msgid "Open with Associated Application"
 msgstr "Mit zugehöriger Anwendung öffnen"
@@ -5646,6 +6180,9 @@ msgstr "Mit zugehöriger Anwendung öffnen"
 #: src/atbcmder/core/commands/dummy_i18n.py:210
 msgid "Open with associated program"
 msgstr "Mit zugehörigem Programm öffnen"
+
+msgid "Open with built-in hex viewer"
+msgstr "Öffnen mit integriertem Hex-Viewer"
 
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
@@ -5845,6 +6382,9 @@ msgstr "Besitzer"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "PID"
+msgstr "PID"
+
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -5865,6 +6405,13 @@ msgstr "Archiv hier erstellen …"
 #: src/atbcmder/ui/options/page_log.py:165
 msgid "Pack/Unpack"
 msgstr "Ein-/Auspacken"
+
+msgid ""
+"Package manager download caches and build artifacts (may need re"
+"-downloading)"
+msgstr ""
+"Download-Caches und Build-Artefakte des Paketmanagers (muss mögl"
+"icherweise erneut heruntergeladen werden)"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
@@ -5930,6 +6477,9 @@ msgstr "Aus der Zwischenablage einfügen"
 msgid "Path"
 msgstr "Pfad"
 
+msgid "Path Not Found"
+msgstr "Pfad nicht gefunden"
+
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
 msgid "Path relative to:"
@@ -5938,6 +6488,12 @@ msgstr "Pfad relativ zu:"
 #: src/atbcmder/ui/options/page_hotlist.py:71
 msgid "Path:"
 msgstr "Pfad:"
+
+msgid "Pattern"
+msgstr "Muster"
+
+msgid "Pattern:"
+msgstr "Muster:"
 
 #: src/atbcmder/ui/dialogs.py:96
 #: src/atbcmder/ui/dialogs.py:123
@@ -5950,6 +6506,9 @@ msgstr "Pause"
 msgid "Pause Copy Operation"
 msgstr "Kopiervorgang unterbrechen"
 
+msgid "Pause Monitoring"
+msgstr "Überwachung pausieren"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
 msgstr "PauseKopieren"
@@ -5961,6 +6520,9 @@ msgstr "Pausiert"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Angehalten."
+
+msgid "Permission Denied"
+msgstr "Erlaubnis verweigert"
 
 #: src/atbcmder/ui/permission_onboarding.py:174
 #: src/atbcmder/ui/permission_onboarding.py:181
@@ -6023,9 +6585,17 @@ msgstr ""
 msgid "Playlist (%d videos)"
 msgstr ""
 
+msgid "Please select an item to move to Trash."
+msgstr ""
+"Bitte wählen Sie ein Element aus, das in den Papierkorb verschob"
+"en werden soll."
+
 #: src/atbcmder/ui/main_window.py:5024
 msgid "Please select files to rename first."
 msgstr "Bitte wählen Sie zuerst die umzubenennenden Dateien aus."
+
+msgid "Please specify a directory path to analyze."
+msgstr "Bitte geben Sie einen Verzeichnispfad zur Analyse an."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
@@ -6057,6 +6627,9 @@ msgstr "Präferenzen..."
 msgid "Presentations"
 msgstr "Präsentationen"
 
+msgid "Pressure:"
+msgstr "Druck:"
+
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:408
 msgid "Prev"
@@ -6078,6 +6651,9 @@ msgstr "Vorschau"
 #: src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
 msgstr "Vorschauinhalt:"
+
+msgid "Preview ready for %1."
+msgstr "Vorschau bereit für %1."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:70
 msgid "Previous Difference"
@@ -6151,11 +6727,17 @@ msgstr "Drucker"
 msgid "Priority"
 msgstr "Priorität"
 
+msgid "Process Name"
+msgstr "Prozessname"
+
 #: src/atbcmder/ui/archive_dlg.py:419
 #: src/atbcmder/ui/dialogs.py:135
 #: src/atbcmder/ui/dialogs.py:153
 msgid "Processing: %s"
 msgstr "Verarbeitung: %s"
+
+msgid "Processor (CPU)"
+msgstr "Prozessor (CPU)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:101
 msgid "Producer:"
@@ -6294,6 +6876,9 @@ msgstr "QuickSearch checkAll"
 msgid "QuickSearch uncheckAll"
 msgstr "QuickSearch alle Häkchen entfernen"
 
+msgid "RAM"
+msgstr "RAM"
+
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "&Umgekehrt anordnen"
@@ -6322,6 +6907,9 @@ msgstr "Schreibgeschütztes Archiv VFS"
 msgid "Ready"
 msgstr "Bereit"
 
+msgid "Ready to scan"
+msgstr "Bereit zum Scannen"
+
 #: src/atbcmder/ui/checksum_dlg.py:102
 #: src/atbcmder/ui/checksum_dlg.py:259
 #: src/atbcmder/ui/archive_dlg.py:294
@@ -6341,6 +6929,9 @@ msgstr "Bereit."
 msgid "Reason"
 msgstr "Grund"
 
+msgid "Reclaimed: %1"
+msgstr "Zurückgefordert: %1"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
 msgstr "Letzte Aktion wiederholen"
@@ -6356,6 +6947,12 @@ msgstr "Aktives Panel aktualisieren"
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
 msgstr "Verzeichnis-Hotlist aktualisieren"
+
+msgid "Refresh Interval"
+msgstr "Aktualisierungsintervall"
+
+msgid "Refresh List"
+msgstr "Liste aktualisieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:360
 msgid "Refresh Network Drive"
@@ -6391,6 +6988,9 @@ msgstr "AktualisierenNeinKlar"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
+msgstr ""
+
+msgid "Regular Expression"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:100
@@ -6429,6 +7029,16 @@ msgstr "Passwort merken (im System-Schlüsselbund gespeichert)"
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:65
 msgid "Remember password for this session"
 msgstr ""
+
+msgid ""
+"Remember this choice so that next time, the file opens directly "
+"in %s."
+msgstr ""
+"Merken Sie sich diese Auswahl, damit die Datei beim nächsten Mal"
+" direkt in %s geöffnet wird."
+
+msgid "Remnant Path"
+msgstr "Restpfad"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:143
 #: src/atbcmder/ui/network_connection_dialog.py:88
@@ -6615,6 +7225,9 @@ msgstr "Tabs wiederherstellen"
 msgid "Resume"
 msgstr "Lebenslauf"
 
+msgid "Resume Monitoring"
+msgstr "Überwachung fortsetzen"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:336
 msgid "Resumed from %s"
 msgstr ""
@@ -6672,6 +7285,9 @@ msgstr "Rechter Rand:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Richtig fehlt"
+
+msgid "Risk"
+msgstr "Risiko"
 
 #: src/atbcmder/ui/file_panel.py:1190
 msgid "Root (/)"
@@ -6754,6 +7370,9 @@ msgid ""
 msgstr ""
 "Für die SMB-Verbindung ist ein Freigabename im Pfad erforderlich"
 " (z. B. smb://host/ShareName)."
+
+msgid "Safe"
+msgstr "Sicher"
 
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
@@ -6906,6 +7525,32 @@ msgstr "Gespeichert"
 msgid "Saved Connections"
 msgstr "Gespeicherte Verbindungen"
 
+msgid "Scan System"
+msgstr "System scannen"
+
+msgid "Scan completed insights will appear here..."
+msgstr "Die Erkenntnisse zum abgeschlossenen Scan werden hier angezeigt ..."
+
+msgid "Scan completed. Select categories to clean."
+msgstr "Scan abgeschlossen. Wählen Sie die zu bereinigenden Kategorien aus."
+
+msgid "Scan could not be started."
+msgstr "Der Scan konnte nicht gestartet werden."
+
+msgid ""
+"Scan your system to identify reclaimable space from temporary ca"
+"ches, logs, and development artifacts."
+msgstr ""
+"Scannen Sie Ihr System, um zurückgewinnbaren Speicherplatz aus t"
+"emporären Caches, Protokollen und Entwicklungsartefakten zu iden"
+"tifizieren."
+
+msgid "Scanning installed applications..."
+msgstr "Installierte Anwendungen werden gescannt..."
+
+msgid "Scanning system for cleanable files..."
+msgstr "Scansystem für reinigbare Dateien..."
+
 #: src/atbcmder/core/fs_model.py:1764
 msgid "Scanning... %d dirs, %d files"
 msgstr "Scannt... %d Verzeichnisse, %d Dateien"
@@ -6944,6 +7589,15 @@ msgstr "Suchkonfiguration"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr ""
+
+msgid "Search Results"
+msgstr ""
+
+msgid "Search applications by name or bundle ID..."
+msgstr "Suchen Sie nach Anwendungen nach Name oder Bundle-ID ..."
+
+msgid "Search by name or PID..."
+msgstr "Suche nach Name oder PID..."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
@@ -7033,6 +7687,9 @@ msgstr "SearchInPrev"
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
 msgstr ""
+
+msgid "Searching remnant files for %1..."
+msgstr "Restdateien werden nach %1 durchsucht..."
 
 #: src/atbcmder/ui/main_window.py:5410
 msgid "Searching with Spotlight..."
@@ -7132,9 +7789,15 @@ msgstr "Wählen Sie Zielverzeichnis"
 msgid "Select Directory"
 msgstr "Wählen Sie Verzeichnis aus"
 
+msgid "Select Directory to Analyze"
+msgstr "Wählen Sie das zu analysierende Verzeichnis aus"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:264
 msgid "Select Everything"
 msgstr "Wählen Sie Alles aus"
+
+msgid "Select Folder to Exclude"
+msgstr "Wählen Sie den auszuschließenden Ordner aus"
 
 #: src/atbcmder/ui/main_window.py:5101
 #: src/atbcmder/ui/options/page_hotkeys.py:270
@@ -7324,6 +7987,9 @@ msgstr "Trennzeichen"
 msgid "Sepia Theme"
 msgstr ""
 
+msgid "Session Transfer:"
+msgstr "Sitzungsübertragung:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:391
 msgid "Set All File Properties"
 msgstr "Legen Sie alle Dateieigenschaften fest"
@@ -7470,6 +8136,9 @@ msgstr "Einstellungen gespeichert"
 #: src/atbcmder/ui/options/page_hotkeys.py:344
 msgid "Setup Plugins"
 msgstr "Plugins einrichten"
+
+msgid "Share"
+msgstr "Teilen"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -7739,18 +8408,6 @@ msgstr "Zwei Laufwerke anzeigen"
 msgid "Show Vertical Tabs"
 msgstr "Vertikale Tabs anzeigen"
 
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Show vertical toolbar (restart required)"
-msgstr "Vertikale Symbolleiste anzeigen (Neustart erforderlich)"
-
-#: src/atbcmder/ui/options/page_toolbar.py:619
-msgid ""
-"Show vertical toolbar between file panels. Requires restarting A"
-"TBCmder to take effect."
-msgstr ""
-"Vertikale Symbolleiste zwischen Dateifenstern anzeigen. Erforder"
-"t Neustart von ATBCmder."
-
 #: src/atbcmder/ui/options/page_tabs.py:95
 msgid "Show asterisk (*) for locked tabs"
 msgstr "Sternchen (*) für gesperrte Tabs anzeigen"
@@ -7819,6 +8476,18 @@ msgstr "Registerkartenoptionen anzeigen"
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
 msgstr "Zeigen Sie Transparenz"
+
+#: src/atbcmder/ui/options/page_toolbar.py:617
+msgid "Show vertical toolbar (restart required)"
+msgstr "Vertikale Symbolleiste anzeigen (Neustart erforderlich)"
+
+#: src/atbcmder/ui/options/page_toolbar.py:619
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
+"Vertikale Symbolleiste zwischen Dateifenstern anzeigen. Erforder"
+"t Neustart von ATBCmder."
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -8218,6 +8887,12 @@ msgstr "Starten Sie Umbenennen"
 msgid "Start/shutdown"
 msgstr "Start/Herunterfahren"
 
+msgid "Starting cleanup..."
+msgstr "Aufräumarbeiten beginnen..."
+
+msgid "Starting uninstallation of %1..."
+msgstr "Deinstallation von %1 wird gestartet..."
+
 #: src/atbcmder/ui/main_window.py:4660
 msgid "Status"
 msgstr "Status"
@@ -8246,9 +8921,15 @@ msgstr "Stopp"
 msgid "Stop Copy Operation"
 msgstr "Stoppen Sie den Kopiervorgang"
 
+msgid "Stop Search"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "StopCopy"
+
+msgid "Storage Volumes"
+msgstr "Speichervolumes"
 
 #: src/atbcmder/ui/archive_dlg.py:276
 #: src/atbcmder/ui/archive_dlg.py:465
@@ -8309,6 +8990,9 @@ msgstr "Teile erfolgreich kombiniert."
 msgid "Successfully created archive: %s"
 msgstr "Archiv erfolgreich erstellt: %s"
 
+msgid "Successfully removed remnants for %1 (freed %2)."
+msgstr "Überreste für %1 erfolgreich entfernt (freigegeben %2)."
+
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
@@ -8319,9 +9003,15 @@ msgstr[1] ""
 msgid "Successfully split into %d parts."
 msgstr "Erfolgreich in %d Teile aufgeteilt."
 
+msgid "Successfully uninstalled %1 (freed %2)."
+msgstr "%1 erfolgreich deinstalliert (%2 freigegeben)."
+
 #: src/atbcmder/ui/main_window.py:1450
 msgid "Swap &Panels"
 msgstr "Dateifenster tauschen"
+
+msgid "Swap / Pressure:"
+msgstr "Tausch / Druck:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:216
 msgid "Swap Focus Between Panels"
@@ -8433,13 +9123,37 @@ msgstr "%d %s erfolgreich synchronisiert."
 msgid "Synchronizing: %s"
 msgstr "Synchronisierung: %s"
 
+msgid "System & App Logs"
+msgstr "System- und App-Protokolle"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:108
 msgid "System Benchmark"
 msgstr "System-Benchmark"
 
+msgid "System Cleaner"
+msgstr "Systemreiniger"
+
 #: src/atbcmder/ui/options/page_language.py:63
 msgid "System Language"
 msgstr "Systemsprache"
+
+msgid "System Monitor"
+msgstr "Systemmonitor"
+
+msgid "System Overview"
+msgstr "Systemübersicht"
+
+msgid "System Status"
+msgstr "Systemstatus"
+
+msgid "System Status (Click for details)"
+msgstr "Systemstatus (Klicken Sie für Details)"
+
+msgid "System Status..."
+msgstr "Systemstatus..."
+
+msgid "System status monitor"
+msgstr "Systemstatus-Monitor"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
@@ -8512,6 +9226,12 @@ msgstr "Terminalkonfiguration"
 msgid "Terminal:"
 msgstr "Terminal:"
 
+msgid "Terminate Process"
+msgstr "Prozess beenden"
+
+msgid "Terminate Process (SIGTERM)"
+msgstr "Prozess beenden (SIGTERM)"
+
 #: src/atbcmder/ui/network_connection_dialog.py:180
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
@@ -8577,6 +9297,9 @@ msgstr "Textdateien (*.txt)"
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Textdateien (*.txt);;Alle Dateien (*)"
 
+msgid "The directory '%1' does not exist."
+msgstr "Das Verzeichnis „%1“ existiert nicht."
+
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:29
 msgid "The document '%s' is password-protected. Please enter the password:"
 msgstr ""
@@ -8594,6 +9317,9 @@ msgid ""
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
 msgstr ""
+
+msgid "The selected item '%1' does not exist."
+msgstr "Das ausgewählte Element „%1“ existiert nicht."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:711
 msgid ""
@@ -8837,9 +9563,33 @@ msgstr "Kurzinfo:"
 msgid "Top"
 msgstr "Top"
 
+msgid "Top Processes"
+msgstr "Top-Prozesse"
+
+msgid "Total"
+msgstr "Insgesamt"
+
+msgid "Total Disk Footprint: %1 (%2 remnants)"
+msgstr "Gesamter Festplattenbedarf: %1 (%2 Reste)"
+
+msgid "Total Freed: %1"
+msgstr "Insgesamt freigegeben: %1"
+
+msgid "Total Reclaimable: %1"
+msgstr "Insgesamt rückforderbar: %1"
+
+msgid "Total Reclaimable: 0 B"
+msgstr "Insgesamt rückforderbar: 0 B"
+
+msgid "Total Size: %1 | Top-level items: %2"
+msgstr "Gesamtgröße: %1 | Elemente der obersten Ebene: %2"
+
 #: src/atbcmder/ui/main_window.py:5545
 msgid "Total size: %d bytes"
 msgstr "Gesamtgröße: %d Bytes"
+
+msgid "Total:"
+msgstr "Gesamt:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:93
 msgid "Transfer Left"
@@ -8861,6 +9611,12 @@ msgstr "Übersetzen"
 #: src/atbcmder/ui/options/page_hotkeys.py:477
 msgid "Translate Application"
 msgstr "Anwendung übersetzen"
+
+msgid "Trash"
+msgstr "Papierkorb"
+
+msgid "Trash Error"
+msgstr "Papierkorbfehler"
 
 #: src/atbcmder/ui/main_window.py:213
 msgid "Trash Unavailable"
@@ -8954,6 +9710,27 @@ msgstr "Auswahl rückgängig machen"
 msgid "Unindent Selection"
 msgstr ""
 
+msgid "Uninstall App..."
+msgstr "App deinstallieren..."
+
+msgid "Uninstall Failed"
+msgstr "Deinstallation fehlgeschlagen"
+
+msgid "Uninstall application"
+msgstr "Installierte Anwendung deinstallieren"
+
+msgid "Uninstallation of %1 encountered an error."
+msgstr "Bei der Deinstallation von %1 ist ein Fehler aufgetreten."
+
+msgid "Uninstallation of '%1' could not be completed."
+msgstr "Die Deinstallation von „%1“ konnte nicht abgeschlossen werden."
+
+msgid "Uninstalled %1"
+msgstr "%1 deinstalliert"
+
+msgid "Uninstalling %1 (%2 / %3 items)..."
+msgstr "Deinstallation von %1 (%2 / %3 Elemente) ..."
+
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
 msgid "Unknown"
@@ -8966,6 +9743,9 @@ msgstr "Unbekannt"
 #: src/atbcmder/ui/universal_viewer/media_panel.py:788
 msgid "Unknown Album"
 msgstr "Unbekanntes Album"
+
+msgid "Unknown Application"
+msgstr "Unbekannte Anwendung"
 
 #: src/atbcmder/ui/main_window.py:2920
 #: src/atbcmder/ui/main_window.py:2935
@@ -9070,9 +9850,15 @@ msgstr "Fehler beim Hochladen"
 msgid "Upload Files"
 msgstr "Dateien hochladen"
 
+msgid "Upload Rate:"
+msgstr "Upload-Rate:"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:399
 msgid "UploadFiles"
 msgstr "Dateien hochladen"
+
+msgid "Usage"
+msgstr "Nutzung"
 
 #: src/atbcmder/ui/multi_rename.py:98
 #: src/atbcmder/ui/multi_rename.py:331
@@ -9099,6 +9885,9 @@ msgstr "Verwenden Sie einen externen Editor"
 msgid "Use external viewer"
 msgstr "Verwenden Sie einen externen Viewer"
 
+msgid "Use internal command"
+msgstr "Verwenden Sie den internen Befehl"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -9106,6 +9895,15 @@ msgstr "Verwenden Sie einen externen Viewer"
 #: src/atbcmder/ui/editor/replace_bar.py:311
 msgid "Use regular expressions"
 msgstr ""
+
+msgid "Used"
+msgstr "Gebraucht"
+
+msgid "Used:"
+msgstr "Verwendet:"
+
+msgid "User Caches"
+msgstr "Benutzer-Caches"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:134
 #: src/atbcmder/ui/network_connection_dialog.py:86
@@ -9158,6 +9956,9 @@ msgstr "Algorithmus überprüfen:"
 msgid "Verify checksum"
 msgstr "Prüfsumme überprüfen"
 
+msgid "Version"
+msgstr "Version"
+
 #: src/atbcmder/ui/dialogs.py:35
 #: src/atbcmder/ui/dialogs.py:52
 msgid "Version:"
@@ -9170,6 +9971,9 @@ msgstr "Video"
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
 msgstr "Betrachten"
+
+msgid "View (F3)"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
@@ -9232,6 +10036,15 @@ msgstr "Datei ansehen"
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Inhalt der Logdatei anzeigen"
+
+msgid "View with %s"
+msgstr "Mit %s ansehen"
+
+msgid "View — No Built-in Viewer"
+msgstr "Ansicht – Kein integrierter Viewer"
+
+msgid "View — No Handler Found"
+msgstr "Ansicht – Kein Handler gefunden"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
 msgid "ViewAllImages"
@@ -9312,9 +10125,15 @@ msgstr "WLX-Plugin-Konfiguration"
 msgid "Wait time before open:"
 msgstr "Wartezeit vor Öffnung:"
 
+msgid "Warning"
+msgstr "Warnung"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:406
 msgid "Wave"
 msgstr "Welle"
+
+msgid "Web browser page cache, media, and temporary download files"
+msgstr "Webbrowser-Seiten-Cache, Medien und temporäre Download-Dateien"
 
 #: src/atbcmder/ui/main_window.py:4665
 msgid "WebDAV VFS"
@@ -9381,6 +10200,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:99
 msgid "Where to add new entries:"
 msgstr "Wo können neue Einträge hinzugefügt werden:"
+
+msgid "Whitelist..."
+msgstr "Ausnahmen..."
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:71
 #: src/atbcmder/ui/universal_viewer/search_bar.py:178
@@ -9529,10 +10351,22 @@ msgstr "[Semantisch] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2-Pfad:"
 
+msgid "days"
+msgstr ""
+
+msgid "e.g. *.ext"
+msgstr "z.B. *.ext"
+
 #: src/atbcmder/ui/search_dlg.py:70
 #: src/atbcmder/ui/search_dlg.py:261
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "z.B. *.txt; *.py (durch Semikolon getrennt)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:127
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -9699,208 +10533,3 @@ msgstr "🔗 Verbinden"
 msgid "🗑 Delete"
 msgstr "🗑 Löschen"
 
-msgid "&Start Search"
-msgstr ""
-
-msgid "&Stop Search"
-msgstr ""
-
-msgid "Stop Search"
-msgstr ""
-
-msgid "&Deep Scan"
-msgstr ""
-
-msgid "Feed to &listbox"
-msgstr "In &Listbox einfügen"
-
-msgid "Feed to listbox"
-msgstr ""
-
-msgid "&Go to File"
-msgstr "Zu Datei &gehen"
-
-msgid "Regular Expression"
-msgstr ""
-
-msgid "View (F3)"
-msgstr ""
-
-msgid "Edit (F4)"
-msgstr ""
-
-msgid "days"
-msgstr ""
-
-msgid "Search Results"
-msgstr ""
-
-msgid "%d search result(s)"
-msgstr ""
-
-msgid "Directory not found: %s"
-msgstr ""
-
-msgid "Invalid regular expression: %s"
-msgstr ""
-
-msgid "0 files found. Try Deep Scan for full directory traversal."
-msgstr ""
-
-msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
-msgstr ""
-
-msgid "e.g. txt, test, *.py (wildcards & substrings)"
-msgstr ""
-
-msgid "Edit — No Built-in Editor"
-msgstr "Bearbeiten – Kein integrierter Editor"
-
-msgid "View — No Built-in Viewer"
-msgstr "Ansicht – Kein integrierter Viewer"
-
-msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
-msgstr ""
-"Kein integrierter Handler für „%s“-Dateien.\n\nExterne Anwendung"
-" gefunden:"
-
-msgid "Always use %s for \"%s\" files"
-msgstr "Verwenden Sie immer %s für „%s“-Dateien"
-
-msgid ""
-"Remember this choice so that next time, the file opens directly "
-"in %s."
-msgstr ""
-"Merken Sie sich diese Auswahl, damit die Datei beim nächsten Mal"
-" direkt in %s geöffnet wird."
-
-msgid "Edit with %s"
-msgstr "Bearbeiten mit %s"
-
-msgid "View with %s"
-msgstr "Mit %s ansehen"
-
-msgid "Open with %s"
-msgstr "Mit %s öffnen"
-
-msgid "Open with <b>%s</b>?"
-msgstr "Mit <b>%s</b> öffnen?"
-
-msgid "Browse…"
-msgstr "Durchsuchen…"
-
-msgid "Choose a different application"
-msgstr "Wählen Sie eine andere Anwendung"
-
-msgid "Open in Hex Mode"
-msgstr "Im Hex-Modus öffnen"
-
-msgid "Open with built-in hex viewer"
-msgstr "Öffnen mit integriertem Hex-Viewer"
-
-msgid "(no extension)"
-msgstr "(keine Verlängerung)"
-
-msgid "Edit — No Handler Found"
-msgstr "Bearbeiten – Kein Handler gefunden"
-
-msgid "View — No Handler Found"
-msgstr "Ansicht – Kein Handler gefunden"
-
-msgid ""
-"No built-in handler or external application found for \"%s\" fil"
-"es.\n\nYou can choose an application to open it, or use hex mode"
-" to inspect the raw binary content."
-msgstr ""
-"Für „%s“-Dateien wurde kein integrierter Handler oder keine exte"
-"rne Anwendung gefunden.\n\nSie können eine Anwendung zum Öffnen "
-"auswählen oder den Hex-Modus verwenden, um den rohen Binärinhalt"
-" zu überprüfen."
-
-msgid "Choose an application to open this file"
-msgstr "Wählen Sie eine Anwendung zum Öffnen dieser Datei"
-
-msgid "Change…"
-msgstr "Ändern…"
-
-msgid "Launch Failed"
-msgstr "Start fehlgeschlagen"
-
-msgid "Failed to launch %s. The application may have been moved or deleted."
-msgstr ""
-"%s konnte nicht gestartet werden. Die Anwendung wurde möglicherw"
-"eise verschoben oder gelöscht."
-
-msgid "Add File Association"
-msgstr "Dateizuordnung hinzufügen"
-
-msgid "Edit File Association"
-msgstr "Dateizuordnung bearbeiten"
-
-msgid "Pattern:"
-msgstr "Muster:"
-
-msgid "Mode:"
-msgstr "Modus:"
-
-msgid "Both"
-msgstr "Beides"
-
-msgid "Use internal command"
-msgstr "Verwenden Sie den internen Befehl"
-
-msgid "Application:"
-msgstr "Anwendung:"
-
-msgid "Applications (*.app);;All Files (*)"
-msgstr "Anwendungen (*.app);;Alle Dateien (*)"
-
-msgid "Executables (*.exe);;All Files (*)"
-msgstr "Ausführbare Dateien (*.exe);;Alle Dateien (*)"
-
-msgid "e.g. *.ext"
-msgstr "z.B. *.ext"
-
-msgid "Pattern"
-msgstr "Muster"
-
-msgid "Mode"
-msgstr "Modus"
-
-msgid "Application"
-msgstr "Bewerbung"
-
-msgid "Add…"
-msgstr "Hinzufügen…"
-
-msgid "Edit…"
-msgstr "Bearbeiten…"
-
-msgid ""
-"%f = full path, %d = directory, %n = name without ext, %e = exte"
-"nsion"
-msgstr ""
-"%f = vollständiger Pfad, %d = Verzeichnis, %n = Name ohne Erweit"
-"erung, %e = Erweiterung"
-
-msgid "(internal)"
-msgstr "(intern)"
-
-msgid "External"
-msgstr "Extern"
-
-msgid "Are you sure you want to delete the selected associations?"
-msgstr ""
-"Sind Sie sicher, dass Sie die ausgewählten Zuordnungen löschen m"
-"öchten?"
-
-msgid "Confirm Reset"
-msgstr "Bestätigen Sie das Zurücksetzen"
-
-msgid "Are you sure you want to restore factory default file associations?"
-msgstr ""
-"Sind Sie sicher, dass Sie die werkseitigen Dateizuordnungen wied"
-"erherstellen möchten?"
-
-msgid "For full documentation, visit:"
-msgstr "Vollständige Dokumentation unter:"

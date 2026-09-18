@@ -1,15 +1,10 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: ATBCmder Team\n"
-"Language-Team: atbcmder <tr@li.org>\n"
-"Language: tr\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <tr@li.org>\nLanguage: tr\nMIME-Version: 1.0\nContent-Type"
+": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
+"ural-Forms: nplurals=1; plural=0;\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -23,6 +18,9 @@ msgstr "bayt"
 msgid " ms"
 msgstr "Bayan"
 
+msgid "% of Total"
+msgstr "Toplamın %'si"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
 msgstr ""
@@ -34,6 +32,18 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
 msgstr ""
+
+msgid "%1 Cores"
+msgstr "%1 Çekirdek"
+
+msgid "%1 Second"
+msgstr "%1 İkinci"
+
+msgid "%1 Seconds"
+msgstr "%1 Saniye"
+
+msgid "%1 applications"
+msgstr "%1 başvuru"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:25
 msgid "%d B"
@@ -71,6 +81,14 @@ msgstr "%d dosyadan %d tanesi tamamlandı."
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
 msgstr "%s aracılığıyla %d sonuç"
+
+msgid "%d search result(s)"
+msgstr ""
+
+msgid ""
+"%f = full path, %d = directory, %n = name without ext, %e = exte"
+"nsion"
+msgstr "%f = tam yol, %d = dizin, %n = dahili olmayan ad, %e = uzantı"
 
 #: src/atbcmder/ui/main_window.py:931
 msgid "%s $"
@@ -127,6 +145,9 @@ msgstr "Kopyala"
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Tüm sekmeleri karşı panele kopyala (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:197
 #: src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -154,6 +175,9 @@ msgstr "&Bul..."
 #: src/atbcmder/ui/main_window.py:1505
 msgid "&Flat view"
 msgstr "&Düz görünüm"
+
+msgid "&Go to File"
+msgstr "&Dosya'ya git"
 
 #: src/atbcmder/ui/editor/window.py:268
 #: src/atbcmder/ui/editor/window.py:1071
@@ -270,6 +294,12 @@ msgstr "&Araştır"
 msgid "&Show"
 msgstr "&Görünüm"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1626
 msgid "&Tabs"
 msgstr "&Sekmeler"
@@ -313,6 +343,12 @@ msgstr "(Kayıtlı bağlantı yok)"
 msgid "(No subfolders)"
 msgstr ""
 
+msgid "(internal)"
+msgstr "(dahili)"
+
+msgid "(no extension)"
+msgstr "(uzatma yok)"
+
 #: src/atbcmder/ui/dialogs.py:282
 msgid "(unknown)"
 msgstr "(bilinmiyor)"
@@ -324,6 +360,9 @@ msgstr "... ve %d hata daha"
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
 msgstr "... ve %d hata daha."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
@@ -496,9 +535,15 @@ msgid ""
 "on:\n\n%s\n\nPlease choose an authorization option below to gran"
 "t access."
 msgstr ""
-"ATBCmder aşağıdaki konuma erişim için izninize ihtiyaç duyuyor:\n"
-"\n%s\n\nErişim izni vermek için lütfen aşağıdan bir yetkilendir"
+"ATBCmder aşağıdaki konuma erişim için izninize ihtiyaç duyuyor:\"
+"n\n%s\n\nErişim izni vermek için lütfen aşağıdan bir yetkilendir"
 "me seçeneği seçin."
+
+msgid "ATBSys bridge executable is unavailable."
+msgstr "ATBSys köprüsünün yürütülebilir dosyası kullanılamıyor."
+
+msgid "ATBSys bridge is unavailable."
+msgstr "ATBSys köprüsü kullanılamıyor."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
@@ -591,9 +636,15 @@ msgstr "Geçerli Dizini Ekle"
 msgid "Add Current Directory to Hotlist"
 msgstr "Geçerli Dizini Hotlist'e Ekle"
 
+msgid "Add File Association"
+msgstr "Dosya İlişkilendirmesi Ekle"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:24
 msgid "Add Filename To Command Line"
 msgstr "Dosya Adını Komut Satırına Ekle"
+
+msgid "Add Folder..."
+msgstr "Klasör Ekle..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:25
 msgid "Add New Search"
@@ -646,6 +697,9 @@ msgstr "Seçime ekle"
 msgid "Add..."
 msgstr "Ekle..."
 
+msgid "Add…"
+msgstr "Ekle…"
+
 #: src/atbcmder/ui/search_dlg.py:77
 #: src/atbcmder/ui/search_dlg.py:264
 msgid "Advanced Filters"
@@ -668,17 +722,56 @@ msgstr "TümDosyaİşlemleri"
 msgid "Always show tab bar"
 msgstr "Her zaman sekme çubuğunu göster"
 
+msgid "Always use %s for \"%s\" files"
+msgstr "\"%s\" dosyaları için her zaman %s kullanın"
+
+msgid "Analysis complete."
+msgstr "Analiz tamamlandı."
+
+msgid "Analysis could not be started."
+msgstr "Analiz başlatılamadı."
+
+msgid "Analysis error: %1"
+msgstr "Analiz hatası: %1"
+
+msgid "Analyze"
+msgstr "Analiz et"
+
+msgid "Analyzing disk usage..."
+msgstr "Disk kullanımı analiz ediliyor..."
+
+msgid "App path unknown"
+msgstr "Uygulama yolu bilinmiyor"
+
 #: src/atbcmder/ui/options/page_toolbar.py:165
 msgid "Appearance"
 msgstr "Görünüm"
+
+msgid "Application"
+msgstr "Başvuru"
+
+msgid "Application Details & Leftovers"
+msgstr "Başvuru Detayları ve Kalanlar"
 
 #: src/atbcmder/ui/options/page_general.py:91
 msgid "Application Theme:"
 msgstr "Uygulama Teması:"
 
+msgid "Application Uninstaller"
+msgstr "Uygulama Kaldırıcı"
+
+msgid "Application and user temporary cache files"
+msgstr "Uygulama ve kullanıcı geçici önbellek dosyaları"
+
+msgid "Application:"
+msgstr "Uygulama:"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
 msgstr "Uygulamalar"
+
+msgid "Applications (*.app);;All Files (*)"
+msgstr "Uygulamalar (*.app);;Tüm Dosyalar (*)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:103
 msgid "Apply File Attributes"
@@ -748,6 +841,15 @@ msgstr ""
 "Seçilen dosyaları ağ paylaşımından KALICI OLARAK silmek istediği"
 "nizden emin misiniz?\n(Ağ dosyaları Çöp Kutusuna gönderilemez)"
 
+msgid ""
+"Are you sure you want to completely uninstall '%1'?\n\nThis will"
+" permanently delete the application bundle:\n%2\n\nAlong with %3"
+" remnant item(s) (%4 total space to reclaim)."
+msgstr ""
+"'%1' uygulamasını tamamen kaldırmak istediğinizden emin misiniz?"
+"\n\nBu, uygulama paketini kalıcı olarak silecektir:\n%2\n\n%3 ka"
+"lan öğeyle birlikte (%4 geri kazanılacak toplam alan)."
+
 #: src/atbcmder/ui/main_window.py:3384
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "%d öğeyi silmek istediğinizden emin misiniz?"
@@ -756,9 +858,43 @@ msgstr "%d öğeyi silmek istediğinizden emin misiniz?"
 msgid "Are you sure you want to delete connection '%s'?"
 msgstr "'%s' bağlantısını silmek istediğinizden emin misiniz?"
 
+msgid ""
+"Are you sure you want to delete only the %1 leftover remnant fil"
+"e(s) for '%2'?\n\nThe main application bundle will remain untouc"
+"hed."
+msgstr ""
+"'%2' için yalnızca %1 kalan dosyayı silmek istediğinizden emin m"
+"isiniz?\n\nAna uygulama paketine dokunulmayacak."
+
+msgid "Are you sure you want to delete the selected associations?"
+msgstr "Seçilen ilişkilendirmeleri silmek istediğinizden emin misiniz?"
+
+msgid "Are you sure you want to force kill process '%1' (PID: %2)?"
+msgstr ""
+"'%1' (PID: %2) sonlandırma işlemini zorlamak istediğinizden emin"
+" misiniz?"
+
+msgid "Are you sure you want to move '%1' to Trash?"
+msgstr "'%1' öğesini Çöp Kutusu'na taşımak istediğinizden emin misiniz?"
+
+msgid ""
+"Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
+"s action cannot be undone."
+msgstr ""
+"%1 öğeyi (%2) kalıcı olarak temizlemek istediğinizden emin misin"
+"iz?\nBu işlem geri alınamaz."
+
+msgid "Are you sure you want to restore factory default file associations?"
+msgstr ""
+"Fabrika varsayılan dosya ilişkilendirmelerini geri yüklemek iste"
+"diğinizden emin misiniz?"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:387
 msgid "Are you sure you want to synchronize the directories?"
 msgstr "Dizinleri senkronize etmek istediğinizden emin misiniz?"
+
+msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
+msgstr "'%1' (PID: %2) işlemini sonlandırmak istediğinizden emin misiniz?"
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
@@ -904,6 +1040,15 @@ msgstr "Çubuk Dosyaları (*.bar);;Tüm Dosyalar (*)"
 msgid "Bar size:"
 msgstr "Çubuk boyutu:"
 
+msgid "Battery"
+msgstr "Pil"
+
+msgid "Battery:"
+msgstr "Pil:"
+
+msgid "Battery: N/A"
+msgstr "Pil: Yok"
+
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -934,10 +1079,16 @@ msgstr "Girintiyi engelle:"
 msgid "Bookmarks"
 msgstr "Yer imleri"
 
+msgid "Both"
+msgstr "Her ikisi de"
+
 #: src/atbcmder/ui/options/page_fileview.py:123
 #: src/atbcmder/ui/options/page_fileview.py:126
 msgid "Bottom"
 msgstr "Alt"
+
+msgid "Bridge Unavailable"
+msgstr "Köprü Kullanılamıyor"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:109
 msgid "Brief View Mode"
@@ -951,6 +1102,15 @@ msgstr "Kısa görünüm"
 #: src/atbcmder/core/commands/dummy_i18n.py:196
 msgid "Browse network shares"
 msgstr "Ağ paylaşımlarına göz atın"
+
+msgid "Browse..."
+msgstr "Göz at..."
+
+msgid "Browser Caches"
+msgstr "Tarayıcı Önbellekleri"
+
+msgid "Browse…"
+msgstr "Göz at…"
 
 #: src/atbcmder/ui/options/page_operations.py:162
 msgid "Buffer size (bytes):"
@@ -976,6 +1136,15 @@ msgstr "Eklentiye göre"
 msgid "C&onfiguration"
 msgstr "&Yapılandır"
 
+msgid "CPU"
+msgstr "CPU"
+
+msgid "CPU %"
+msgstr "CPU %'si"
+
+msgid "CPU: -"
+msgstr "CPU: -"
+
 #: src/atbcmder/ui/editor/status_bar.py:390
 msgid "CR (Classic Mac)"
 msgstr ""
@@ -983,6 +1152,9 @@ msgstr ""
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr ""
+
+msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
+msgstr "CSV Dosyaları (*.csv);;Metin Raporu (*.txt);;Tüm Dosyalar (*)"
 
 #: src/atbcmder/ui/checksum_dlg.py:109
 #: src/atbcmder/ui/checksum_dlg.py:261
@@ -1149,6 +1321,9 @@ msgstr ""
 msgid "Case sensitive sorting"
 msgstr "Büyük/küçük harfe duyarlı sıralama"
 
+msgid "Category"
+msgstr "Kategori"
+
 #: src/atbcmder/ui/options/page_viewer.py:161
 msgid "Center images"
 msgstr "Resimleri ortala"
@@ -1199,9 +1374,15 @@ msgstr ""
 "Değişiklikler hemen uygulanır. İstediğiniz zaman buradan geri dö"
 "nebilirsiniz."
 
+msgid "Change…"
+msgstr "Değiştir…"
+
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr ""
+
+msgid "Charging"
+msgstr "Şarj etme"
 
 #: src/atbcmder/ui/main_window.py:1802
 msgid "Check for &Updates"
@@ -1263,6 +1444,12 @@ msgstr "Sağlama toplamı dosyası başarıyla kaydedildi."
 msgid "Checksums / Stats"
 msgstr "Sağlama toplamları / İstatistikler"
 
+msgid "Choose a different application"
+msgstr "Farklı bir uygulama seçin"
+
+msgid "Choose an application to open this file"
+msgstr "Bu dosyayı açmak için bir uygulama seçin"
+
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
 msgstr "Seç..."
@@ -1275,6 +1462,27 @@ msgstr "Parça Boyutu Ön Ayarı:"
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Classic"
 msgstr "Klasik"
+
+msgid "Clean Selected"
+msgstr "Seçileni Temizle"
+
+msgid "Clean System..."
+msgstr "Sistemi Temizleyin..."
+
+msgid "Clean system files"
+msgstr "Sistem dosyalarını temizleyin"
+
+msgid "Cleaned: %1"
+msgstr "Temizlendi: %1"
+
+msgid "Cleaning item %1 of %2..."
+msgstr "%1 / %2 öğesi temizleniyor..."
+
+msgid "Cleanup complete!"
+msgstr "Temizleme tamamlandı!"
+
+msgid "Cleanup could not be started."
+msgstr "Temizleme başlatılamadı."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1304,6 +1512,9 @@ msgstr "Filtreyi temizle"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Clear grouping"
 msgstr "Gruplandırmayı temizle"
+
+msgid "Click for System Details"
+msgstr "Sistem Detayları İçin Tıklayınız"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
@@ -1397,6 +1608,9 @@ msgstr "Pencereyi Kapat"
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
 msgstr "CmdLineInPath"
+
+msgid "CocoaPods Caches"
+msgstr "CocoaPod'lar Önbellekleri"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
@@ -1762,6 +1976,12 @@ msgstr "Yapılandır..."
 msgid "Confirm"
 msgstr "Onayla"
 
+msgid "Confirm Application Uninstallation"
+msgstr "Uygulamanın Kaldırılmasını Onayla"
+
+msgid "Confirm Cleanup"
+msgstr "Temizlemeyi Onayla"
+
 #: src/atbcmder/ui/main_window.py:3383
 #: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
@@ -1779,6 +1999,12 @@ msgstr "Dosyanın Üzerine Yazmayı Onayla"
 #: src/atbcmder/ui/main_window.py:3410
 msgid "Confirm Network Delete"
 msgstr "Ağ Silmeyi Onayla"
+
+msgid "Confirm Remnant Removal"
+msgstr "Kalıntı Kaldırmayı Onayla"
+
+msgid "Confirm Reset"
+msgstr "Sıfırlamayı Onayla"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -2172,6 +2398,18 @@ msgstr "Özellikler okunamadı:\n%s"
 msgid "Could not save file '%(path)s':\n%(error)s"
 msgstr ""
 
+msgid "Could not scan applications."
+msgstr "Uygulamalar taranamadı."
+
+msgid "Could not terminate process '%1' (PID: %2): Permission denied."
+msgstr "'%1' işlemi sonlandırılamadı (PID: %2): İzin reddedildi."
+
+msgid "Could not terminate process '%1': %2"
+msgstr "'%1' işlemi sonlandırılamadı: %2"
+
+msgid "Could not write report file:\n%1"
+msgstr "Rapor dosyası yazılamadı:\n%1"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
 msgstr "Sayım"
@@ -2256,6 +2494,9 @@ msgstr "Oluşturulan:"
 msgid "Creator:"
 msgstr ""
 
+msgid "Critical"
+msgstr "Kritik"
+
 #: src/atbcmder/ui/editor/window.py:211
 #: src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
@@ -2321,6 +2562,9 @@ msgstr "DSX eklenti yapılandırması"
 #: src/atbcmder/core/commands/dummy_i18n.py:77
 msgid "DSX plugin options"
 msgstr "DSX eklenti seçenekleri"
+
+msgid "Danger"
+msgstr "Tehlike"
 
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
@@ -2394,6 +2638,9 @@ msgstr "Varsayılan format:"
 msgid "Delete"
 msgstr "&Sil"
 
+msgid "Delete App & Remnants"
+msgstr "Uygulamayı ve Kalıntıları Sil"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:437
 msgid "Delete Connection"
 msgstr "Bağlantıyı Sil"
@@ -2413,6 +2660,9 @@ msgstr "Ağ Dosyalarını Sil"
 #: src/atbcmder/ui/main_window.py:3393
 msgid "Delete Progress"
 msgstr "İlerlemeyi Sil"
+
+msgid "Delete Remnants Only"
+msgstr "Yalnızca Kalıntıları Sil"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:156
 msgid "Delete Selected Files List"
@@ -2518,6 +2768,12 @@ msgstr "Ayrıntılar"
 msgid "Detected system language: %s"
 msgstr "Algılanan sistem dili: %s"
 
+msgid "Detecting..."
+msgstr "Algılanıyor..."
+
+msgid "Development Artifacts"
+msgstr "Geliştirme Eserleri"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:603
 msgid "Differ"
 msgstr "Farklı"
@@ -2539,6 +2795,13 @@ msgstr "Dizin/Dosya Çakışması"
 #: src/atbcmder/ui/options/page_quicksearch.py:91
 msgid "Directories"
 msgstr "Dizinler"
+
+msgid ""
+"Directories and paths listed below will never be removed during "
+"system cleanup:"
+msgstr ""
+"Aşağıda listelenen dizinler ve yollar, sistem temizliği sırasınd"
+"a hiçbir zaman kaldırılmayacaktır:"
 
 #: src/atbcmder/ui/multi_rename.py:38
 #: src/atbcmder/ui/multi_rename.py:321
@@ -2568,6 +2831,9 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
 msgstr "Dizin etkin listesi yapılandırması"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -2657,6 +2923,9 @@ msgstr "Samba Paylaşımından Bağlantıyı Kes"
 msgid "Disconnect from WebDAV"
 msgstr "WebDAV bağlantısını kes"
 
+msgid "Discovered Remnant Files:"
+msgstr "Keşfedilen Kalan Dosyalar:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:166
 msgid "Disk Benchmark"
 msgstr "Disk Karşılaştırması"
@@ -2665,6 +2934,15 @@ msgstr "Disk Karşılaştırması"
 msgid "Disk Operation"
 msgstr "Disk Operasyonu"
 
+msgid "Disk Usage Analyzer"
+msgstr "Disk Kullanımı Analizörü"
+
+msgid "Disk Usage Analyzer..."
+msgstr "Disk Kullanımı Analizörü..."
+
+msgid "Disk analysis report saved to:\n%1"
+msgstr "Disk analizi raporu şuraya kaydedildi:\n%1"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:72
 msgid "Disk benchmark"
 msgstr "Disk karşılaştırması"
@@ -2672,6 +2950,9 @@ msgstr "Disk karşılaştırması"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Disk images"
 msgstr "Disk görüntüleri"
+
+msgid "Disk usage analyzer"
+msgstr "Disk kullanımı analizörü"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
@@ -2688,6 +2969,14 @@ msgstr "Kalan tüm öğeler için aynısını yapın"
 #: src/atbcmder/ui/main_window.py:4568
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Günlük dosyasını (%s) gerçekten silmek istiyor musunuz?"
+
+msgid "Docker Data & Caches"
+msgstr "Docker Verileri ve Önbellekleri"
+
+msgid "Docker build caches, temporary logs, and container caches"
+msgstr ""
+"Docker derleme önbellekleri, geçici günlükler ve konteyner önbel"
+"lekleri"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:68
 msgid "Document Properties"
@@ -2724,6 +3013,9 @@ msgstr "İndirme Hatası"
 msgid "Download Files"
 msgstr "Dosyaları İndir"
 
+msgid "Download Rate:"
+msgstr "İndirme Hızı:"
+
 #: src/atbcmder/ui/upgrade_dialog.py:66
 msgid "Download and Install"
 msgstr "İndirin ve Yükleyin"
@@ -2731,6 +3023,12 @@ msgstr "İndirin ve Yükleyin"
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
 msgstr "Dosyaları İndir"
+
+msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+msgstr "Homebrew önbelleğinde indirilen şişe arşivleri ve git depoları"
+
+msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
+msgstr "CocoaPods önbelleğinde indirilen iOS/macOS bölme bağımlılıkları"
 
 #: src/atbcmder/ui/upgrade_dialog.py:157
 msgid "Downloading Update"
@@ -2793,6 +3091,9 @@ msgstr ""
 msgid "Edit"
 msgstr "Düzenle"
 
+msgid "Edit (F4)"
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:939
 msgid "Edit - %s%s"
 msgstr ""
@@ -2805,6 +3106,9 @@ msgstr "Yorumu Düzenle"
 #: src/atbcmder/ui/options/page_hotkeys.py:173
 msgid "Edit File"
 msgstr "Dosyayı Düzenle"
+
+msgid "Edit File Association"
+msgstr "Dosya İlişkilendirmesini Düzenle"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:38
 msgid "Edit Find"
@@ -2841,6 +3145,15 @@ msgstr "Dosyayı düzenle"
 #: src/atbcmder/core/commands/dummy_i18n.py:86
 msgid "Edit script"
 msgstr "Komut dosyasını düzenle"
+
+msgid "Edit with %s"
+msgstr "%s ile düzenle"
+
+msgid "Edit — No Built-in Editor"
+msgstr "Düzenle — Yerleşik Düzenleyici Yok"
+
+msgid "Edit — No Handler Found"
+msgstr "Düzenle — İşleyici Bulunamadı"
 
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:594
@@ -2887,6 +3200,9 @@ msgstr "Araç Düzenleyicisi"
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
 msgstr "Düzenleyici yapılandırması"
+
+msgid "Edit…"
+msgstr "Düzenle…"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:88
 msgid "Eject"
@@ -2993,6 +3309,9 @@ msgstr "Yeni sekme adını girin:"
 msgid "Enter password..."
 msgstr ""
 
+msgid "Enter path to analyze..."
+msgstr "Analiz edilecek yolu girin..."
+
 #: src/atbcmder/ui/main_window.py:413
 #: src/atbcmder/ui/main_window.py:5343
 #: src/atbcmder/ui/main_window.py:5559
@@ -3064,6 +3383,9 @@ msgstr "Dizin yüklenirken hata oluştu: %s"
 msgid "Error reading file: %s"
 msgstr "Dosya okunurken hata oluştu: %s"
 
+msgid "Error: %1"
+msgstr "Hata: %1"
+
 #: src/atbcmder/ui/file_panel.py:1493
 msgid "Error: %s"
 msgstr "Hata: %s"
@@ -3089,6 +3411,9 @@ msgstr "Boş dizinleri hariç tut"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Executable files"
 msgstr "Yürütülebilir dosyalar"
+
+msgid "Executables (*.exe);;All Files (*)"
+msgstr "Yürütülebilir Dosyalar (*.exe);;Tüm Dosyalar (*)"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -3173,6 +3498,18 @@ msgstr "Tümünü Genişlet"
 msgid "Export Configuration"
 msgstr "Yapılandırmayı Dışa Aktar"
 
+msgid "Export Disk Analysis Report"
+msgstr "Disk Analizi Raporunu Dışa Aktar"
+
+msgid "Export Failed"
+msgstr "Dışa Aktarma Başarısız"
+
+msgid "Export Report..."
+msgstr "Raporu Dışa Aktar..."
+
+msgid "Export Successful"
+msgstr "Dışa Aktarma Başarılı"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Yapılandırmayı dosyaya aktar"
@@ -3190,6 +3527,9 @@ msgstr "Uzantı"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Extension Template:"
 msgstr "Uzantı Şablonu:"
+
+msgid "External"
+msgstr "Harici"
 
 #: src/atbcmder/ui/options/page_packer.py:100
 msgid "External Archive Programs"
@@ -3320,10 +3660,16 @@ msgstr "Yapılandırma dışa aktarılamadı: {0}"
 msgid "Failed to import configuration: {0}"
 msgstr "Yapılandırma içe aktarılamadı: {0}"
 
+msgid "Failed to launch %s. The application may have been moved or deleted."
+msgstr "%s başlatılamadı. Uygulama taşınmış veya silinmiş olabilir."
+
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
 msgid "Failed to load EPUB:\n%s"
 msgstr "EPUB yüklenemedi:\n%s"
+
+msgid "Failed to move to Trash: %1"
+msgstr "Çöp Kutusu'na taşınamadı: %1"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:502
 msgid "Failed to parse subtitle"
@@ -3337,6 +3683,9 @@ msgstr "'%s' işlenemedi: %s"
 #: src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
 msgstr "'%s' kaynak dosyası kaldırılamadı: %s"
+
+msgid "Failed to start uninstallation."
+msgstr "Kaldırma işlemi başlatılamadı."
 
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
@@ -3363,6 +3712,12 @@ msgstr "Favori Sekmeler"
 #: src/atbcmder/core/commands/dummy_i18n.py:227
 msgid "Favorites configuration"
 msgstr "Sık kullanılanlar yapılandırması"
+
+msgid "Feed to &listbox"
+msgstr "&Liste kutusunu besle"
+
+msgid "Feed to listbox"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1186
 #: src/atbcmder/ui/main_window.py:2077
@@ -3520,6 +3875,9 @@ msgstr "Dosyalar"
 msgid "Files and Directories"
 msgstr "Dosyalar ve Dizinler"
 
+msgid "Files and folders moved to user Trash bin"
+msgstr "Dosyalar ve klasörler kullanıcının Çöp Kutusu'na taşındı"
+
 #: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
 msgstr "Dosyalar aynı"
@@ -3573,6 +3931,9 @@ msgstr "Simgeleri ada göre filtreleyin…"
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:117
 msgid "Filter videos..."
 msgstr ""
+
+msgid "Filter:"
+msgstr "Filtre:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -3813,9 +4174,18 @@ msgstr "Yazı tipleri"
 msgid "Fonts configuration"
 msgstr "Yazı tipi yapılandırması"
 
+msgid "For full documentation, visit:"
+msgstr "Tam dokümantasyon için:"
+
 #: src/atbcmder/ui/options/page_auto_refresh.py:41
 msgid "For the following paths and their subdirectories:"
 msgstr "Aşağıdaki yollar ve alt dizinleri için:"
+
+msgid "Force Kill Process"
+msgstr "Zorla Öldürme Süreci"
+
+msgid "Force Kill Process (SIGKILL)"
+msgstr "Zorla Öldürme Süreci (SIGKILL)"
 
 #: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
@@ -3833,6 +4203,18 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:219
 msgid "Found %d item(s)..."
 msgstr "%d öğe bulundu..."
+
+msgid "Free"
+msgstr "Ücretsiz"
+
+msgid "Free:"
+msgstr "Ücretsiz:"
+
+msgid "Freed: %1"
+msgstr "Serbest bırakıldı: %1"
+
+msgid "Freed: 0 B"
+msgstr "Serbest bırakılan: 0 B"
 
 #: src/atbcmder/ui/main_window.py:1495
 msgid "Full"
@@ -3862,6 +4244,15 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
 msgstr "Açık durumda etkin liste ağacını tamamen genişlet"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "GPU:"
+msgstr "GPU:"
+
+msgid "GPU: N/A"
+msgstr "GPU: Yok"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:220
 msgid "GUI Settings"
@@ -4133,6 +4524,9 @@ msgstr "Onaltılı Görünüm"
 msgid "Hide Main Window"
 msgstr ""
 
+msgid "Hide System Monitor"
+msgstr "Sistem Monitörünü Gizle"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
 msgstr "Odaklanılmadığında filtre panelini gizle"
@@ -4152,6 +4546,9 @@ msgstr "Geçmiş"
 #: src/atbcmder/ui/file_panel.py:1191
 msgid "Home (~)"
 msgstr ""
+
+msgid "Homebrew Caches"
+msgstr "Homebrew Önbellekleri"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
@@ -4311,6 +4708,9 @@ msgstr "Dizin Erişim Listesine Ekle"
 msgid "InsertFileEntry"
 msgstr "Dosya Girişini Ekle"
 
+msgid "Insights & Recommendations:"
+msgstr "Analizler ve Öneriler:"
+
 #: src/atbcmder/ui/dialogs.py:37
 #: src/atbcmder/ui/dialogs.py:54
 msgid "Inspired by ATBCmder / Total Commander."
@@ -4345,6 +4745,12 @@ msgstr "Yükleme Hatası"
 msgid "InstallDSXPlugin"
 msgstr "DSX Eklentisini Yükleyin"
 
+msgid "Installed Applications"
+msgstr "Yüklü Uygulamalar"
+
+msgid "Interface:"
+msgstr "Arayüz:"
+
 #: src/atbcmder/ui/options/page_editor.py:112
 msgid "Internal Editor"
 msgstr "Dahili Editör"
@@ -4361,6 +4767,9 @@ msgstr "Dahili komut"
 msgid "InternalViewer"
 msgstr "Dahili Görüntüleyici"
 
+msgid "Invalid Path"
+msgstr "Geçersiz Yol"
+
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
 msgstr "Geçersiz URI"
@@ -4370,6 +4779,9 @@ msgstr "Geçersiz URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Geçersiz VFS yolu: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1323
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -4488,6 +4900,9 @@ msgstr "Son Arama"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Last access"
 msgstr "Son erişim"
+
+msgid "Launch Failed"
+msgstr "Başlatma Başarısız"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
@@ -4624,6 +5039,9 @@ msgstr "SelectionFromFile'ı Yükle"
 msgid "LoadTabs"
 msgstr "Yükleme Sekmeleri"
 
+msgid "Loaded %1 applications."
+msgstr "%1 uygulama yüklendi."
+
 #: src/atbcmder/ui/file_panel.py:1068
 msgid "Loading directory contents..."
 msgstr "Dizin içeriği yükleniyor..."
@@ -4750,6 +5168,9 @@ msgstr "Ana Sayfa"
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
 msgstr "Dizin Oluştur"
+
+msgid "Manage Clean Whitelist"
+msgstr "Temiz Beyaz Listeyi Yönet"
 
 #: src/atbcmder/ui/main_window.py:4769
 msgid "Manage Connections..."
@@ -4942,6 +5363,15 @@ msgstr "Maksimum sonuçlar:"
 msgid "Maximum width"
 msgstr "Maksimum genişlik"
 
+msgid "Memory"
+msgstr "Bellek"
+
+msgid "Memory (MB)"
+msgstr "Bellek (MB)"
+
+msgid "Memory (RAM)"
+msgstr "Bellek (RAM)"
+
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
 msgstr "Menü F9"
@@ -4985,6 +5415,12 @@ msgstr "Pencereyi simge durumuna küçült"
 msgid "Mixed"
 msgstr "Karışık"
 
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Mode:"
+msgstr "Mod:"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:277
 msgid "Model API test failed: %s"
 msgstr "Model API testi başarısız oldu: %s"
@@ -5010,6 +5446,9 @@ msgstr "Son olarak değiştirildi:"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:103
 msgid "Modified:"
 msgstr "Değişiklik yap"
+
+msgid "Mount Point"
+msgstr "Montaj Noktası"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:280
 msgid "Mouse Options"
@@ -5089,6 +5528,9 @@ msgstr "Sekmeyi diğer panele taşı"
 msgid "Move tab to right"
 msgstr "Sekmeyi sağa taşı"
 
+msgid "Move to Trash"
+msgstr "Çöp Kutusuna Taşı"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:191
 msgid "Move without confirmation"
 msgstr "Onay olmadan taşı"
@@ -5096,6 +5538,9 @@ msgstr "Onay olmadan taşı"
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
 msgstr "Taşındı"
+
+msgid "Moved to Trash: %1"
+msgstr "Çöp Kutusu'na taşındı: %1"
 
 #: src/atbcmder/ui/main_window.py:1258
 msgid "Multi-&Rename Tool"
@@ -5171,6 +5616,9 @@ msgstr "Yukarı git"
 msgid "Navigation History"
 msgstr "Gezinme Geçmişi"
 
+msgid "Network & Hardware"
+msgstr "Ağ ve Donanım"
+
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Ağ  &Bağlantısını kes"
@@ -5202,6 +5650,9 @@ msgstr "Ağ bağlantısını kesme henüz uygulanmadı."
 #: src/atbcmder/ui/main_window.py:4709
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "Ağ sürücüsü eşleme bu platformda henüz uygulanmadı."
+
+msgid "Network: -"
+msgstr "Ağ: -"
 
 #: src/atbcmder/ui/main_window.py:2070
 msgid "New"
@@ -5361,6 +5812,12 @@ msgstr "Sonraki Görünüm"
 msgid "Night Theme"
 msgstr ""
 
+msgid "No Bundle Identifier"
+msgstr "Paket Tanımlayıcısı Yok"
+
+msgid "No Remnants"
+msgstr "Kalıntı Yok"
+
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
 msgstr "Anlamsal Komut geçmişi yok"
@@ -5381,6 +5838,23 @@ msgstr "Kullanılabilir VFS eklentisi yok"
 msgid "No active search dialogs."
 msgstr "Aktif arama penceresi yok."
 
+msgid "No application selected"
+msgstr "Hiçbir uygulama seçilmedi"
+
+msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
+msgstr ""
+"\"%s\" dosyaları için yerleşik işleyici yok.\n\nHarici uygulama "
+"bulundu:"
+
+msgid ""
+"No built-in handler or external application found for \"%s\" fil"
+"es.\n\nYou can choose an application to open it, or use hex mode"
+" to inspect the raw binary content."
+msgstr ""
+"\"%s\" dosyaları için yerleşik işleyici veya harici uygulama bul"
+"unamadı.\n\nAçmak için bir uygulamayı seçebilir veya ham ikili i"
+"çeriği incelemek için hex modunu kullanabilirsiniz."
+
 #: src/atbcmder/ui/multi_rename.py:118
 #: src/atbcmder/ui/options/page_fileview.py:124
 msgid "No change"
@@ -5398,9 +5872,15 @@ msgstr "Fark bulunamadı"
 msgid "No directories to calculate"
 msgstr "Hesaplanacak dizin yok"
 
+msgid "No disk usage data available"
+msgstr "Disk kullanım verisi yok"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Şema için sürücü bulunamadı: %s"
+
+msgid "No files or categories selected to clean."
+msgstr "Temizlenecek dosya veya kategori seçilmedi."
 
 #: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
@@ -5409,6 +5889,9 @@ msgstr "Kullanılabilir dosya sistemi yok."
 #: src/atbcmder/ui/main_window.py:5439
 msgid "No filter is active"
 msgstr "Hiçbir filtre etkin değil"
+
+msgid "No leftover remnant files were found for this application."
+msgstr "Bu uygulama için kalan dosya bulunamadı."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:580
 msgid "No matches"
@@ -5435,6 +5918,9 @@ msgstr "Kaydedilmiş sekme seti bulunamadı."
 msgid "No sorting"
 msgstr "Sıralama yok"
 
+msgid "No special cleanup recommendations for this directory."
+msgstr "Bu dizin için özel bir temizleme önerisi yok."
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -5449,6 +5935,9 @@ msgstr "Filtre Yok"
 msgid "None"
 msgstr ""
 
+msgid "Normal"
+msgstr "normal"
+
 #: src/atbcmder/ui/archive_dlg.py:275
 #: src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -5461,6 +5950,9 @@ msgstr "Mevcut Değil"
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
 msgstr "Bir dizin değil: %s"
+
+msgid "Notice"
+msgstr "Uyarı"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -5498,6 +5990,9 @@ msgstr "Ofset: 0"
 msgid "Old Name"
 msgstr "Eski Ad"
 
+msgid "Old system diagnostics and application log files"
+msgstr "Eski sistem teşhisi ve uygulama günlük dosyaları"
+
 #: src/atbcmder/ui/main_window.py:1947
 msgid "Open"
 msgstr "Açık"
@@ -5519,6 +6014,9 @@ msgstr "Sağlama Toplamı Dosyasını Aç"
 msgid "Open Configuration Directory"
 msgstr "Yapılandırma Dizinini Aç"
 
+msgid "Open Detailed Monitor..."
+msgstr "Ayrıntılı Monitörü Aç..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:302
 msgid "Open Drive Selection"
 msgstr "Sürücü Seçimini Aç"
@@ -5538,6 +6036,9 @@ msgstr "Dosya/Dizin Aç"
 #: src/atbcmder/ui/permission_onboarding.py:71
 msgid "Open Full Disk Access Settings…"
 msgstr "Tam Disk Erişim Ayarlarını Aç…"
+
+msgid "Open Full System Monitor →"
+msgstr "Tam Sistem Monitörünü Aç →"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -5600,6 +6101,12 @@ msgstr "Sürücüyü aç"
 msgid "Open file/folder"
 msgstr "Dosyayı/klasörü aç"
 
+msgid "Open in ATBCmder Panel"
+msgstr "ATBCmder Panelinde Aç"
+
+msgid "Open in Hex Mode"
+msgstr "Hex Modunda Aç"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:156
 msgid "Open in left panel"
 msgstr "Sol panelde aç"
@@ -5620,6 +6127,12 @@ msgstr "Sekmeyi aç"
 msgid "Open tab barrier"
 msgstr "Sekme bariyerini aç"
 
+msgid "Open with %s"
+msgstr "%s ile aç"
+
+msgid "Open with <b>%s</b>?"
+msgstr "<b>%s</b> ile açılsın mı?"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:301
 msgid "Open with Associated Application"
 msgstr "İlişkili Uygulamayla Aç"
@@ -5627,6 +6140,9 @@ msgstr "İlişkili Uygulamayla Aç"
 #: src/atbcmder/core/commands/dummy_i18n.py:210
 msgid "Open with associated program"
 msgstr "İlgili programla aç"
+
+msgid "Open with built-in hex viewer"
+msgstr "Yerleşik hex görüntüleyiciyle aç"
 
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
@@ -5826,6 +6342,9 @@ msgstr "Sahibi"
 msgid "PDF"
 msgstr "PDF'ler"
 
+msgid "PID"
+msgstr "PID"
+
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -5846,6 +6365,13 @@ msgstr "Buraya topla..."
 #: src/atbcmder/ui/options/page_log.py:165
 msgid "Pack/Unpack"
 msgstr "Paketleme/Paketleme"
+
+msgid ""
+"Package manager download caches and build artifacts (may need re"
+"-downloading)"
+msgstr ""
+"Paket yöneticisi indirme önbelleklerini ve yapıları oluşturur (y"
+"eniden indirilmesi gerekebilir)"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
@@ -5911,6 +6437,9 @@ msgstr "Panodan yapıştır"
 msgid "Path"
 msgstr "Yol"
 
+msgid "Path Not Found"
+msgstr "Yol Bulunamadı"
+
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
 msgid "Path relative to:"
@@ -5919,6 +6448,12 @@ msgstr "Şuna göre yol:"
 #: src/atbcmder/ui/options/page_hotlist.py:71
 msgid "Path:"
 msgstr "Yol:"
+
+msgid "Pattern"
+msgstr "Desen"
+
+msgid "Pattern:"
+msgstr "Desen:"
 
 #: src/atbcmder/ui/dialogs.py:96
 #: src/atbcmder/ui/dialogs.py:123
@@ -5931,6 +6466,9 @@ msgstr "Duraklat"
 msgid "Pause Copy Operation"
 msgstr "Kopyalama İşlemini Duraklat"
 
+msgid "Pause Monitoring"
+msgstr "İzlemeyi Duraklat"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
 msgstr "Kopyalamayı Duraklat"
@@ -5942,6 +6480,9 @@ msgstr "Duraklatıldı"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Duraklatıldı."
+
+msgid "Permission Denied"
+msgstr "İzin Reddedildi"
 
 #: src/atbcmder/ui/permission_onboarding.py:174
 #: src/atbcmder/ui/permission_onboarding.py:181
@@ -6004,9 +6545,15 @@ msgstr ""
 msgid "Playlist (%d videos)"
 msgstr ""
 
+msgid "Please select an item to move to Trash."
+msgstr "Lütfen Çöp Kutusuna taşınacak bir öğe seçin."
+
 #: src/atbcmder/ui/main_window.py:5024
 msgid "Please select files to rename first."
 msgstr "Lütfen önce yeniden adlandırılacak dosyaları seçin."
+
+msgid "Please specify a directory path to analyze."
+msgstr "Lütfen analiz edilecek bir dizin yolu belirtin."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
@@ -6038,6 +6585,9 @@ msgstr "Tercihler..."
 msgid "Presentations"
 msgstr "Sunumlar"
 
+msgid "Pressure:"
+msgstr "Basınç:"
+
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:408
 msgid "Prev"
@@ -6059,6 +6609,9 @@ msgstr "Önizleme"
 #: src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
 msgstr "İçeriğin Önizlemesi:"
+
+msgid "Preview ready for %1."
+msgstr "%1 için önizleme hazır."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:70
 msgid "Previous Difference"
@@ -6132,11 +6685,17 @@ msgstr "Yazıcı"
 msgid "Priority"
 msgstr "Öncelik"
 
+msgid "Process Name"
+msgstr "Süreç Adı"
+
 #: src/atbcmder/ui/archive_dlg.py:419
 #: src/atbcmder/ui/dialogs.py:135
 #: src/atbcmder/ui/dialogs.py:153
 msgid "Processing: %s"
 msgstr "İşleniyor: %s"
+
+msgid "Processor (CPU)"
+msgstr "İşlemci (CPU)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:101
 msgid "Producer:"
@@ -6275,6 +6834,9 @@ msgstr "Hızlı Arama checkTümü"
 msgid "QuickSearch uncheckAll"
 msgstr "Hızlı Arama Tümünün işaretini kaldırın"
 
+msgid "RAM"
+msgstr "RAM"
+
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "Te&rs Sırala"
@@ -6303,6 +6865,9 @@ msgstr "Salt okunur arşiv VFS"
 msgid "Ready"
 msgstr "Hazır"
 
+msgid "Ready to scan"
+msgstr "Taramaya hazır"
+
 #: src/atbcmder/ui/checksum_dlg.py:102
 #: src/atbcmder/ui/checksum_dlg.py:259
 #: src/atbcmder/ui/archive_dlg.py:294
@@ -6322,6 +6887,9 @@ msgstr "Hazır."
 msgid "Reason"
 msgstr "Sebep"
 
+msgid "Reclaimed: %1"
+msgstr "Geri alındı: %1"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
 msgstr "Son Eylemi Yeniden Yap"
@@ -6337,6 +6905,12 @@ msgstr "Aktif Paneli Yenile"
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
 msgstr "Dizin Etkin Listesini Yenile"
+
+msgid "Refresh Interval"
+msgstr "Yenileme Aralığı"
+
+msgid "Refresh List"
+msgstr "Listeyi Yenile"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:360
 msgid "Refresh Network Drive"
@@ -6372,6 +6946,9 @@ msgstr "YenileHayırTemizle"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
+msgstr ""
+
+msgid "Regular Expression"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:100
@@ -6410,6 +6987,16 @@ msgstr "Şifreyi hatırla (sistem anahtarlığında saklanır)"
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:65
 msgid "Remember password for this session"
 msgstr ""
+
+msgid ""
+"Remember this choice so that next time, the file opens directly "
+"in %s."
+msgstr ""
+"Bir dahaki sefere dosyanın doğrudan %s içinde açılması için bu s"
+"eçimi unutmayın."
+
+msgid "Remnant Path"
+msgstr "Kalan Yol"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:143
 #: src/atbcmder/ui/network_connection_dialog.py:88
@@ -6596,6 +7183,9 @@ msgstr "Sekmeleri Geri Yükle"
 msgid "Resume"
 msgstr "Devam et"
 
+msgid "Resume Monitoring"
+msgstr "İzlemeye Devam Et"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:336
 msgid "Resumed from %s"
 msgstr ""
@@ -6653,6 +7243,9 @@ msgstr "Sağ kenar boşluğu:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Sağ eksik"
+
+msgid "Risk"
+msgstr "Risk"
 
 #: src/atbcmder/ui/file_panel.py:1190
 msgid "Root (/)"
@@ -6735,6 +7328,9 @@ msgid ""
 msgstr ""
 "SMB bağlantısı, yolda bir paylaşım adı gerektirir (ör. smb://Ana"
 " Bilgisayar/PaylaşımAdı)"
+
+msgid "Safe"
+msgstr "Güvenli"
 
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
@@ -6885,6 +7481,31 @@ msgstr "Kaydedildi"
 msgid "Saved Connections"
 msgstr "Kayıtlı Bağlantılar"
 
+msgid "Scan System"
+msgstr "Tarama Sistemi"
+
+msgid "Scan completed insights will appear here..."
+msgstr "Taramanın tamamlandığı bilgiler burada görünecek..."
+
+msgid "Scan completed. Select categories to clean."
+msgstr "Tarama tamamlandı. Temizlenecek kategorileri seçin."
+
+msgid "Scan could not be started."
+msgstr "Tarama başlatılamadı."
+
+msgid ""
+"Scan your system to identify reclaimable space from temporary ca"
+"ches, logs, and development artifacts."
+msgstr ""
+"Geçici önbelleklerden, günlüklerden ve geliştirme eserlerinden g"
+"eri kazanılabilir alanı belirlemek için sisteminizi tarayın."
+
+msgid "Scanning installed applications..."
+msgstr "Yüklü uygulamalar taranıyor..."
+
+msgid "Scanning system for cleanable files..."
+msgstr "Temizlenebilir dosyalar için tarama sistemi..."
+
 #: src/atbcmder/core/fs_model.py:1764
 msgid "Scanning... %d dirs, %d files"
 msgstr "Taranıyor... %d dizin, %d dosya"
@@ -6923,6 +7544,15 @@ msgstr "Arama Yapılandırması"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr ""
+
+msgid "Search Results"
+msgstr ""
+
+msgid "Search applications by name or bundle ID..."
+msgstr "Uygulamaları ada veya paket kimliğine göre arayın..."
+
+msgid "Search by name or PID..."
+msgstr "Ada veya PID'ye göre arayın..."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
@@ -7010,6 +7640,9 @@ msgstr "SearchInPrev"
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
 msgstr ""
+
+msgid "Searching remnant files for %1..."
+msgstr "%1 için kalan dosyalar aranıyor..."
 
 #: src/atbcmder/ui/main_window.py:5410
 msgid "Searching with Spotlight..."
@@ -7109,9 +7742,15 @@ msgstr "Hedef Dizini Seçin"
 msgid "Select Directory"
 msgstr "Dizin Seçin"
 
+msgid "Select Directory to Analyze"
+msgstr "Analiz Edilecek Dizini Seçin"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:264
 msgid "Select Everything"
 msgstr "Herşeyi Seç"
+
+msgid "Select Folder to Exclude"
+msgstr "Hariç Tutulacak Klasörü Seçin"
 
 #: src/atbcmder/ui/main_window.py:5101
 #: src/atbcmder/ui/options/page_hotkeys.py:270
@@ -7301,6 +7940,9 @@ msgstr "Ayırıcı"
 msgid "Sepia Theme"
 msgstr ""
 
+msgid "Session Transfer:"
+msgstr "Oturum Transferi:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:391
 msgid "Set All File Properties"
 msgstr "Tüm Dosya Özelliklerini Ayarla"
@@ -7447,6 +8089,9 @@ msgstr "Ayarlar kaydedildi"
 #: src/atbcmder/ui/options/page_hotkeys.py:344
 msgid "Setup Plugins"
 msgstr "Eklentileri Kur"
+
+msgid "Share"
+msgstr "Paylaş"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -7716,16 +8361,6 @@ msgstr "İki Sürücüyü Göster"
 msgid "Show Vertical Tabs"
 msgstr "Dikey Sekmeleri Göster"
 
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Show vertical toolbar (restart required)"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_toolbar.py:619
-msgid ""
-"Show vertical toolbar between file panels. Requires restarting A"
-"TBCmder to take effect."
-msgstr ""
-
 #: src/atbcmder/ui/options/page_tabs.py:95
 msgid "Show asterisk (*) for locked tabs"
 msgstr "Kilitli sekmeler için yıldız işaretini (*) göster"
@@ -7794,6 +8429,16 @@ msgstr "Sekme seçeneklerini göster"
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
 msgstr "Şeffaflığı göster"
+
+#: src/atbcmder/ui/options/page_toolbar.py:617
+msgid "Show vertical toolbar (restart required)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_toolbar.py:619
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -8193,6 +8838,12 @@ msgstr "Yeniden Adlandırmayı Başlat"
 msgid "Start/shutdown"
 msgstr "Başlat/kapat"
 
+msgid "Starting cleanup..."
+msgstr "Temizleme başlatılıyor..."
+
+msgid "Starting uninstallation of %1..."
+msgstr "%1 öğesinin kaldırılmasına başlanıyor..."
+
 #: src/atbcmder/ui/main_window.py:4660
 msgid "Status"
 msgstr "Durum"
@@ -8221,9 +8872,15 @@ msgstr "Durdur"
 msgid "Stop Copy Operation"
 msgstr "Kopyalama İşlemini Durdurun"
 
+msgid "Stop Search"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "Kopyalamayı Durdur"
+
+msgid "Storage Volumes"
+msgstr "Depolama Birimleri"
 
 #: src/atbcmder/ui/archive_dlg.py:276
 #: src/atbcmder/ui/archive_dlg.py:465
@@ -8284,6 +8941,9 @@ msgstr "Parçaları başarıyla birleştirdi."
 msgid "Successfully created archive: %s"
 msgstr "Arşiv başarıyla oluşturuldu: %s"
 
+msgid "Successfully removed remnants for %1 (freed %2)."
+msgstr "%1 için kalanlar başarıyla kaldırıldı (%2 serbest bırakıldı)."
+
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
@@ -8294,9 +8954,15 @@ msgstr[1] ""
 msgid "Successfully split into %d parts."
 msgstr "Başarıyla %d parçaya bölündü."
 
+msgid "Successfully uninstalled %1 (freed %2)."
+msgstr "%1 başarıyla kaldırıldı (%2 serbest bırakıldı)."
+
 #: src/atbcmder/ui/main_window.py:1450
 msgid "Swap &Panels"
 msgstr "Panoları &Değiştir"
+
+msgid "Swap / Pressure:"
+msgstr "Değişim / Basınç:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:216
 msgid "Swap Focus Between Panels"
@@ -8408,13 +9074,37 @@ msgstr "%d %s başarıyla senkronize edildi."
 msgid "Synchronizing: %s"
 msgstr "Senkronizasyon: %s"
 
+msgid "System & App Logs"
+msgstr "Sistem ve Uygulama Günlükleri"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:108
 msgid "System Benchmark"
 msgstr "Sistem Karşılaştırması"
 
+msgid "System Cleaner"
+msgstr "Sistem Temizleyici"
+
 #: src/atbcmder/ui/options/page_language.py:63
 msgid "System Language"
 msgstr "Sistem Dili"
+
+msgid "System Monitor"
+msgstr "Sistem Monitörü"
+
+msgid "System Overview"
+msgstr "Sisteme Genel Bakış"
+
+msgid "System Status"
+msgstr "Sistem Durumu"
+
+msgid "System Status (Click for details)"
+msgstr "Sistem Durumu (Ayrıntılar için tıklayın)"
+
+msgid "System Status..."
+msgstr "Sistem Durumu..."
+
+msgid "System status monitor"
+msgstr "Sistem durumu monitörü"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
@@ -8487,6 +9177,12 @@ msgstr "Terminal konfigürasyonu"
 msgid "Terminal:"
 msgstr "Terminal:"
 
+msgid "Terminate Process"
+msgstr "Süreci Sonlandır"
+
+msgid "Terminate Process (SIGTERM)"
+msgstr "İşlemi Sonlandır (SIGTERM)"
+
 #: src/atbcmder/ui/network_connection_dialog.py:180
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
@@ -8552,6 +9248,9 @@ msgstr "Metin Dosyaları (*.txt)"
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Metin Dosyaları (*.txt);;Tüm Dosyalar (*)"
 
+msgid "The directory '%1' does not exist."
+msgstr "'%1' dizini mevcut değil."
+
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:29
 msgid "The document '%s' is password-protected. Please enter the password:"
 msgstr ""
@@ -8569,6 +9268,9 @@ msgid ""
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
 msgstr ""
+
+msgid "The selected item '%1' does not exist."
+msgstr "Seçilen '%1' öğesi mevcut değil."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:711
 msgid ""
@@ -8812,9 +9514,33 @@ msgstr "Araç ipucu:"
 msgid "Top"
 msgstr "Üst"
 
+msgid "Top Processes"
+msgstr "En İyi Süreçler"
+
+msgid "Total"
+msgstr "Toplam"
+
+msgid "Total Disk Footprint: %1 (%2 remnants)"
+msgstr "Toplam Disk Kaplama Alanı: %1 (%2 kalan)"
+
+msgid "Total Freed: %1"
+msgstr "Toplam Serbest Bırakılan: %1"
+
+msgid "Total Reclaimable: %1"
+msgstr "Toplam Geri Kazanılabilir: %1"
+
+msgid "Total Reclaimable: 0 B"
+msgstr "Toplam Geri Kazanılabilir: 0 B"
+
+msgid "Total Size: %1 | Top-level items: %2"
+msgstr "Toplam Boyut: %1 | Üst düzey öğeler: %2"
+
 #: src/atbcmder/ui/main_window.py:5545
 msgid "Total size: %d bytes"
 msgstr "Toplam boyut: %d bayt"
+
+msgid "Total:"
+msgstr "Toplam:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:93
 msgid "Transfer Left"
@@ -8836,6 +9562,12 @@ msgstr "Çevir"
 #: src/atbcmder/ui/options/page_hotkeys.py:477
 msgid "Translate Application"
 msgstr "Uygulamayı Çevir"
+
+msgid "Trash"
+msgstr "Çöp kutusu"
+
+msgid "Trash Error"
+msgstr "Çöp Kutusu Hatası"
 
 #: src/atbcmder/ui/main_window.py:213
 msgid "Trash Unavailable"
@@ -8929,6 +9661,27 @@ msgstr "Seçimi Geri Al"
 msgid "Unindent Selection"
 msgstr ""
 
+msgid "Uninstall App..."
+msgstr "Uygulamayı Kaldır..."
+
+msgid "Uninstall Failed"
+msgstr "Kaldırma Başarısız Oldu"
+
+msgid "Uninstall application"
+msgstr "Uygulamayı kaldır"
+
+msgid "Uninstallation of %1 encountered an error."
+msgstr "%1 uygulamasının kaldırılması sırasında bir hatayla karşılaşıldı."
+
+msgid "Uninstallation of '%1' could not be completed."
+msgstr "'%1' uygulamasının kaldırılması tamamlanamadı."
+
+msgid "Uninstalled %1"
+msgstr "%1 kaldırıldı"
+
+msgid "Uninstalling %1 (%2 / %3 items)..."
+msgstr "%1 (%2 / %3 öğe) kaldırılıyor..."
+
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
 msgid "Unknown"
@@ -8941,6 +9694,9 @@ msgstr "Bilinmiyor"
 #: src/atbcmder/ui/universal_viewer/media_panel.py:788
 msgid "Unknown Album"
 msgstr "Bilinmeyen Albüm"
+
+msgid "Unknown Application"
+msgstr "Bilinmeyen Uygulama"
 
 #: src/atbcmder/ui/main_window.py:2920
 #: src/atbcmder/ui/main_window.py:2935
@@ -9041,9 +9797,15 @@ msgstr "Yükleme Hatası"
 msgid "Upload Files"
 msgstr "Dosyaları Yükle"
 
+msgid "Upload Rate:"
+msgstr "Yükleme Hızı:"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:399
 msgid "UploadFiles"
 msgstr "Dosyaları Yükle"
+
+msgid "Usage"
+msgstr "Kullanım"
 
 #: src/atbcmder/ui/multi_rename.py:98
 #: src/atbcmder/ui/multi_rename.py:331
@@ -9070,6 +9832,9 @@ msgstr "Harici düzenleyiciyi kullan"
 msgid "Use external viewer"
 msgstr "Harici görüntüleyiciyi kullan"
 
+msgid "Use internal command"
+msgstr "Dahili komutu kullan"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -9077,6 +9842,15 @@ msgstr "Harici görüntüleyiciyi kullan"
 #: src/atbcmder/ui/editor/replace_bar.py:311
 msgid "Use regular expressions"
 msgstr ""
+
+msgid "Used"
+msgstr "Kullanılmış"
+
+msgid "Used:"
+msgstr "Kullanılan:"
+
+msgid "User Caches"
+msgstr "Kullanıcı Önbellekleri"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:134
 #: src/atbcmder/ui/network_connection_dialog.py:86
@@ -9129,6 +9903,9 @@ msgstr "Algoritmayı doğrulayın:"
 msgid "Verify checksum"
 msgstr "Sağlama toplamını doğrula"
 
+msgid "Version"
+msgstr "Sürüm"
+
 #: src/atbcmder/ui/dialogs.py:35
 #: src/atbcmder/ui/dialogs.py:52
 msgid "Version:"
@@ -9141,6 +9918,9 @@ msgstr "video"
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
 msgstr "Göster"
+
+msgid "View (F3)"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
@@ -9203,6 +9983,15 @@ msgstr "Dosyayı görüntüle"
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Günlük dosyası içeriğini görüntüle"
+
+msgid "View with %s"
+msgstr "%s ile görüntüle"
+
+msgid "View — No Built-in Viewer"
+msgstr "Görünüm — Dahili Görüntüleyici Yok"
+
+msgid "View — No Handler Found"
+msgstr "Görünüm — İşleyici Bulunamadı"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
 msgid "ViewAllImages"
@@ -9283,9 +10072,15 @@ msgstr "WLX eklenti yapılandırması"
 msgid "Wait time before open:"
 msgstr "Açmadan önce bekleme süresi:"
 
+msgid "Warning"
+msgstr "Uyarı"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:406
 msgid "Wave"
 msgstr "Dalga"
+
+msgid "Web browser page cache, media, and temporary download files"
+msgstr "Web tarayıcısı sayfa önbelleği, medya ve geçici indirme dosyaları"
 
 #: src/atbcmder/ui/main_window.py:4665
 msgid "WebDAV VFS"
@@ -9354,6 +10149,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:99
 msgid "Where to add new entries:"
 msgstr "Yeni girişlerin nereye ekleneceği:"
+
+msgid "Whitelist..."
+msgstr "Beyaz liste..."
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:71
 #: src/atbcmder/ui/universal_viewer/search_bar.py:178
@@ -9500,10 +10298,22 @@ msgstr "[Anlamsal] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2 yolu:"
 
+msgid "days"
+msgstr ""
+
+msgid "e.g. *.ext"
+msgstr "örneğin *.ext"
+
 #: src/atbcmder/ui/search_dlg.py:70
 #: src/atbcmder/ui/search_dlg.py:261
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "örneğin *.txt; *.py (noktalı virgülle ayrılmış)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:127
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -9666,201 +10476,3 @@ msgstr "🔗 Bağlan"
 msgid "🗑 Delete"
 msgstr "🗑 Sil"
 
-msgid "&Start Search"
-msgstr ""
-
-msgid "&Stop Search"
-msgstr ""
-
-msgid "Stop Search"
-msgstr ""
-
-msgid "&Deep Scan"
-msgstr ""
-
-msgid "Feed to &listbox"
-msgstr "&Liste kutusunu besle"
-
-msgid "Feed to listbox"
-msgstr ""
-
-msgid "&Go to File"
-msgstr "&Dosya'ya git"
-
-msgid "Regular Expression"
-msgstr ""
-
-msgid "View (F3)"
-msgstr ""
-
-msgid "Edit (F4)"
-msgstr ""
-
-msgid "days"
-msgstr ""
-
-msgid "Search Results"
-msgstr ""
-
-msgid "%d search result(s)"
-msgstr ""
-
-msgid "Directory not found: %s"
-msgstr ""
-
-msgid "Invalid regular expression: %s"
-msgstr ""
-
-msgid "0 files found. Try Deep Scan for full directory traversal."
-msgstr ""
-
-msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
-msgstr ""
-
-msgid "e.g. txt, test, *.py (wildcards & substrings)"
-msgstr ""
-
-msgid "Edit — No Built-in Editor"
-msgstr "Düzenle — Yerleşik Düzenleyici Yok"
-
-msgid "View — No Built-in Viewer"
-msgstr "Görünüm — Dahili Görüntüleyici Yok"
-
-msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
-msgstr ""
-"\"%s\" dosyaları için yerleşik işleyici yok.\n\nHarici uygulama "
-"bulundu:"
-
-msgid "Always use %s for \"%s\" files"
-msgstr "\"%s\" dosyaları için her zaman %s kullanın"
-
-msgid ""
-"Remember this choice so that next time, the file opens directly "
-"in %s."
-msgstr ""
-"Bir dahaki sefere dosyanın doğrudan %s içinde açılması için bu s"
-"eçimi unutmayın."
-
-msgid "Edit with %s"
-msgstr "%s ile düzenle"
-
-msgid "View with %s"
-msgstr "%s ile görüntüle"
-
-msgid "Open with %s"
-msgstr "%s ile aç"
-
-msgid "Open with <b>%s</b>?"
-msgstr "<b>%s</b> ile açılsın mı?"
-
-msgid "Browse…"
-msgstr "Göz at…"
-
-msgid "Choose a different application"
-msgstr "Farklı bir uygulama seçin"
-
-msgid "Open in Hex Mode"
-msgstr "Hex Modunda Aç"
-
-msgid "Open with built-in hex viewer"
-msgstr "Yerleşik hex görüntüleyiciyle aç"
-
-msgid "(no extension)"
-msgstr "(uzatma yok)"
-
-msgid "Edit — No Handler Found"
-msgstr "Düzenle — İşleyici Bulunamadı"
-
-msgid "View — No Handler Found"
-msgstr "Görünüm — İşleyici Bulunamadı"
-
-msgid ""
-"No built-in handler or external application found for \"%s\" fil"
-"es.\n\nYou can choose an application to open it, or use hex mode"
-" to inspect the raw binary content."
-msgstr ""
-"\"%s\" dosyaları için yerleşik işleyici veya harici uygulama bul"
-"unamadı.\n\nAçmak için bir uygulamayı seçebilir veya ham ikili i"
-"çeriği incelemek için hex modunu kullanabilirsiniz."
-
-msgid "Choose an application to open this file"
-msgstr "Bu dosyayı açmak için bir uygulama seçin"
-
-msgid "Change…"
-msgstr "Değiştir…"
-
-msgid "Launch Failed"
-msgstr "Başlatma Başarısız"
-
-msgid "Failed to launch %s. The application may have been moved or deleted."
-msgstr "%s başlatılamadı. Uygulama taşınmış veya silinmiş olabilir."
-
-msgid "Add File Association"
-msgstr "Dosya İlişkilendirmesi Ekle"
-
-msgid "Edit File Association"
-msgstr "Dosya İlişkilendirmesini Düzenle"
-
-msgid "Pattern:"
-msgstr "Desen:"
-
-msgid "Mode:"
-msgstr "Mod:"
-
-msgid "Both"
-msgstr "Her ikisi de"
-
-msgid "Use internal command"
-msgstr "Dahili komutu kullan"
-
-msgid "Application:"
-msgstr "Uygulama:"
-
-msgid "Applications (*.app);;All Files (*)"
-msgstr "Uygulamalar (*.app);;Tüm Dosyalar (*)"
-
-msgid "Executables (*.exe);;All Files (*)"
-msgstr "Yürütülebilir Dosyalar (*.exe);;Tüm Dosyalar (*)"
-
-msgid "e.g. *.ext"
-msgstr "örneğin *.ext"
-
-msgid "Pattern"
-msgstr "Desen"
-
-msgid "Mode"
-msgstr "Mod"
-
-msgid "Application"
-msgstr "Başvuru"
-
-msgid "Add…"
-msgstr "Ekle…"
-
-msgid "Edit…"
-msgstr "Düzenle…"
-
-msgid ""
-"%f = full path, %d = directory, %n = name without ext, %e = exte"
-"nsion"
-msgstr "%f = tam yol, %d = dizin, %n = dahili olmayan ad, %e = uzantı"
-
-msgid "(internal)"
-msgstr "(dahili)"
-
-msgid "External"
-msgstr "Harici"
-
-msgid "Are you sure you want to delete the selected associations?"
-msgstr "Seçilen ilişkilendirmeleri silmek istediğinizden emin misiniz?"
-
-msgid "Confirm Reset"
-msgstr "Sıfırlamayı Onayla"
-
-msgid "Are you sure you want to restore factory default file associations?"
-msgstr ""
-"Fabrika varsayılan dosya ilişkilendirmelerini geri yüklemek iste"
-"diğinizden emin misiniz?"
-
-msgid "For full documentation, visit:"
-msgstr "Tam dokümantasyon için:"

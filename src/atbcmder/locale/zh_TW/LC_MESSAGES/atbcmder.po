@@ -1,15 +1,10 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: ATBCmder Team\n"
-"Language-Team: atbcmder <zh_TW@li.org>\n"
-"Language: zh_TW\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <zh_TW@li.org>\nLanguage: zh_TW\nMIME-Version: 1.0\nConten"
+"t-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8b"
+"it\nPlural-Forms: nplurals=1; plural=0;\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -23,6 +18,9 @@ msgstr " 字节"
 msgid " ms"
 msgstr " 毫秒"
 
+msgid "% of Total"
+msgstr "% 佔比"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
 msgstr "%.1f KB (%s 字节)"
@@ -34,6 +32,18 @@ msgstr "%.2f GB (%s 字节)"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
 msgstr "%.2f MB (%s 字节)"
+
+msgid "%1 Cores"
+msgstr "%1 核心"
+
+msgid "%1 Second"
+msgstr "%1 秒"
+
+msgid "%1 Seconds"
+msgstr "%1 秒"
+
+msgid "%1 applications"
+msgstr "%1 個應用程式"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:25
 msgid "%d B"
@@ -71,6 +81,14 @@ msgstr "已完成 %d / %d 个檔案。"
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
 msgstr "通过 %s 找到 %d 个结果"
+
+msgid "%d search result(s)"
+msgstr "%d 項搜尋結果"
+
+msgid ""
+"%f = full path, %d = directory, %n = name without ext, %e = exte"
+"nsion"
+msgstr "%f = 完整路徑, %d = 目錄, %n = 無副檔名檔名, %e = 副檔名"
 
 #: src/atbcmder/ui/main_window.py:931
 msgid "%s $"
@@ -127,6 +145,9 @@ msgstr "複製(&C)"
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "複製所有標籤到对侧面板 (&C)"
 
+msgid "&Deep Scan"
+msgstr "深度掃描 (&D)"
+
 #: src/atbcmder/ui/editor/window.py:197
 #: src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -155,6 +176,9 @@ msgstr "尋找(&F)..."
 msgid "&Flat view"
 msgstr "平面视图(&F)"
 
+msgid "&Go to File"
+msgstr "移至檔案 (&G)"
+
 #: src/atbcmder/ui/editor/window.py:268
 #: src/atbcmder/ui/editor/window.py:1071
 msgid "&Go to Line..."
@@ -177,6 +201,9 @@ msgstr "导入配置(&I)..."
 #: src/atbcmder/ui/main_window.py:1807
 msgid "&Keyboard"
 msgstr "热键列表(&K)"
+
+msgid "&License & Registration..."
+msgstr "授權與註冊(&L)..."
 
 #: src/atbcmder/ui/editor/window.py:283
 #: src/atbcmder/ui/editor/window.py:1075
@@ -270,6 +297,12 @@ msgstr "搜尋(&S)"
 msgid "&Show"
 msgstr "顯示(&S)"
 
+msgid "&Start Search"
+msgstr "開始搜尋 (&S)"
+
+msgid "&Stop Search"
+msgstr "停止搜尋 (&S)"
+
 #: src/atbcmder/ui/main_window.py:1626
 msgid "&Tabs"
 msgstr "標籤(&T)"
@@ -313,6 +346,12 @@ msgstr "(无已儲存连接)"
 msgid "(No subfolders)"
 msgstr "(无子檔案夹)"
 
+msgid "(internal)"
+msgstr "(內建)"
+
+msgid "(no extension)"
+msgstr "(無副檔名)"
+
 #: src/atbcmder/ui/dialogs.py:282
 msgid "(unknown)"
 msgstr "(未知)"
@@ -324,6 +363,9 @@ msgstr "....還有 %d 個錯誤"
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
 msgstr "... 以及另外 %d 个錯誤。"
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr "未找到檔案。可嘗試使用「深度掃描」走訪全部目錄。"
 
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
@@ -479,6 +521,9 @@ msgstr "API 密钥:"
 msgid "ATBCmder"
 msgstr "ATBCmder"
 
+msgid "ATBCmder Pro (Lifetime License) — Click to view"
+msgstr "ATBCmder Pro（終身授權）— 點擊查看"
+
 #: src/atbcmder/ui/editor/window.py:979
 msgid ""
 "ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
@@ -491,6 +536,12 @@ msgid ""
 "on:\n\n%s\n\nPlease choose an authorization option below to gran"
 "t access."
 msgstr "ATBCmder 需要您的许可才能访问以下位置：\n\n%s\n\n请選擇下面的授权方式以授予访问權限。"
+
+msgid "ATBSys bridge executable is unavailable."
+msgstr "ATBSys bridge 執行檔不可用。"
+
+msgid "ATBSys bridge is unavailable."
+msgstr "ATBSys bridge 不可用。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
@@ -583,9 +634,15 @@ msgstr "添加目前目錄"
 msgid "Add Current Directory to Hotlist"
 msgstr "将目前目錄添加到热列表"
 
+msgid "Add File Association"
+msgstr "新增檔案關聯"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:24
 msgid "Add Filename To Command Line"
 msgstr "添加檔案名到命令行"
+
+msgid "Add Folder..."
+msgstr "新增資料夾..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:25
 msgid "Add New Search"
@@ -638,6 +695,9 @@ msgstr "添加到選擇"
 msgid "Add..."
 msgstr "添加..."
 
+msgid "Add…"
+msgstr "新增…"
+
 #: src/atbcmder/ui/search_dlg.py:77
 #: src/atbcmder/ui/search_dlg.py:264
 msgid "Advanced Filters"
@@ -660,17 +720,59 @@ msgstr "全部 檔案 操作"
 msgid "Always show tab bar"
 msgstr "始终顯示標籤栏"
 
+msgid "Always use %s for \"%s\" files"
+msgstr "一律使用 %s 開啟 \"%s\" 檔案"
+
+msgid "An unknown error occurred"
+msgstr "發生未知錯誤"
+
+msgid "Analysis complete."
+msgstr "分析完成。"
+
+msgid "Analysis could not be started."
+msgstr "無法啟動分析。"
+
+msgid "Analysis error: %1"
+msgstr "分析錯誤: %1"
+
+msgid "Analyze"
+msgstr "分析"
+
+msgid "Analyzing disk usage..."
+msgstr "正在分析磁碟空間使用情況..."
+
+msgid "App path unknown"
+msgstr "應用程式路徑未知"
+
 #: src/atbcmder/ui/options/page_toolbar.py:165
 msgid "Appearance"
 msgstr "外观"
+
+msgid "Application"
+msgstr "應用程式"
+
+msgid "Application Details & Leftovers"
+msgstr "應用程式詳細資料與殘留檔案"
 
 #: src/atbcmder/ui/options/page_general.py:91
 msgid "Application Theme:"
 msgstr "套用程序主題:"
 
+msgid "Application Uninstaller"
+msgstr "應用程式解除安裝"
+
+msgid "Application and user temporary cache files"
+msgstr "應用程式與使用者暫存快取檔案"
+
+msgid "Application:"
+msgstr "應用程式:"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
 msgstr "套用"
+
+msgid "Applications (*.app);;All Files (*)"
+msgstr "應用程式 (*.app);;所有檔案 (*)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:103
 msgid "Apply File Attributes"
@@ -736,6 +838,12 @@ msgid ""
 "sh)"
 msgstr "您確定要從網路共用中永久刪除所選檔案嗎？\n（網路檔案無法傳送到垃圾箱）"
 
+msgid ""
+"Are you sure you want to completely uninstall '%1'?\n\nThis will"
+" permanently delete the application bundle:\n%2\n\nAlong with %3"
+" remnant item(s) (%4 total space to reclaim)."
+msgstr "確定要徹底解除安裝「%1」嗎？\n\n這將永久刪除應用程式套件：\n%2\n\n以及 %3 個殘留項目（共計釋放 %4 空間）。"
+
 #: src/atbcmder/ui/main_window.py:3384
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "您確定要刪除 %d 个項目吗？"
@@ -744,9 +852,35 @@ msgstr "您確定要刪除 %d 个項目吗？"
 msgid "Are you sure you want to delete connection '%s'?"
 msgstr "您確定要刪除连接 '%s' 吗？"
 
+msgid ""
+"Are you sure you want to delete only the %1 leftover remnant fil"
+"e(s) for '%2'?\n\nThe main application bundle will remain untouc"
+"hed."
+msgstr "確定僅刪除「%2」的 %1 個殘留檔案嗎？\n\n主要應用程式套件將保持不變。"
+
+msgid "Are you sure you want to delete the selected associations?"
+msgstr "您確定要刪除選取的檔案關聯嗎？"
+
+msgid "Are you sure you want to force kill process '%1' (PID: %2)?"
+msgstr "確定要強制結束程序「%1」（PID: %2）嗎？"
+
+msgid "Are you sure you want to move '%1' to Trash?"
+msgstr "確定要將「%1」移至垃圾桶嗎？"
+
+msgid ""
+"Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
+"s action cannot be undone."
+msgstr "確定要永久清理 %1 個項目（%2）嗎？\n此動作無法復原。"
+
+msgid "Are you sure you want to restore factory default file associations?"
+msgstr "您確定要還原原廠預設的檔案關聯嗎？"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:387
 msgid "Are you sure you want to synchronize the directories?"
 msgstr "您確定要同步这些目錄吗？"
+
+msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
+msgstr "確定要終止程序「%1」（PID: %2）嗎？"
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
@@ -892,6 +1026,15 @@ msgstr "工具栏檔案 (*.bar);;所有檔案 (*)"
 msgid "Bar size:"
 msgstr "栏大小:"
 
+msgid "Battery"
+msgstr "電池"
+
+msgid "Battery:"
+msgstr "電池:"
+
+msgid "Battery: N/A"
+msgstr "電池: 無"
+
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -919,10 +1062,16 @@ msgstr "块缩进"
 msgid "Bookmarks"
 msgstr "書籤"
 
+msgid "Both"
+msgstr "兩者"
+
 #: src/atbcmder/ui/options/page_fileview.py:123
 #: src/atbcmder/ui/options/page_fileview.py:126
 msgid "Bottom"
 msgstr "底部"
+
+msgid "Bridge Unavailable"
+msgstr "Bridge 不可用"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:109
 msgid "Brief View Mode"
@@ -937,6 +1086,15 @@ msgstr "简略 视图"
 msgid "Browse network shares"
 msgstr "Browse 网络 shares"
 
+msgid "Browse..."
+msgstr "瀏覽..."
+
+msgid "Browser Caches"
+msgstr "瀏覽器快取"
+
+msgid "Browse…"
+msgstr "瀏覽…"
+
 #: src/atbcmder/ui/options/page_operations.py:162
 msgid "Buffer size (bytes):"
 msgstr "缓冲区大小 (字节):"
@@ -948,6 +1106,12 @@ msgstr "正在构建平铺视图..."
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
 msgstr "按钮 bar 配置"
+
+msgid "Buy Lifetime License"
+msgstr "購買終身授權"
+
+msgid "Buy Pro..."
+msgstr "購買 Pro..."
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "By archive format"
@@ -961,6 +1125,15 @@ msgstr "按插件"
 msgid "C&onfiguration"
 msgstr "配置(&O)"
 
+msgid "CPU"
+msgstr "CPU"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "CPU: -"
+msgstr "CPU: -"
+
 #: src/atbcmder/ui/editor/status_bar.py:390
 msgid "CR (Classic Mac)"
 msgstr "CR (经典 Mac)"
@@ -968,6 +1141,9 @@ msgstr "CR (经典 Mac)"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
+msgstr "CSV 檔案 (*.csv);;文字報告 (*.txt);;所有檔案 (*)"
 
 #: src/atbcmder/ui/checksum_dlg.py:109
 #: src/atbcmder/ui/checksum_dlg.py:261
@@ -1134,6 +1310,9 @@ msgstr "区分大小寫搜尋"
 msgid "Case sensitive sorting"
 msgstr "区分大小寫排序"
 
+msgid "Category"
+msgstr "類別"
+
 #: src/atbcmder/ui/options/page_viewer.py:161
 msgid "Center images"
 msgstr "图像居中"
@@ -1182,9 +1361,15 @@ msgstr "更改 面板 根目錄"
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "更改立即生效。随时可以在此处切换回去。"
 
+msgid "Change…"
+msgstr "變更…"
+
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr "字符编码 (点击重新開啟或以此编码儲存)"
+
+msgid "Charging"
+msgstr "正在充電"
 
 #: src/atbcmder/ui/main_window.py:1802
 msgid "Check for &Updates"
@@ -1246,6 +1431,12 @@ msgstr "校验和檔案已成功儲存。"
 msgid "Checksums / Stats"
 msgstr "校驗和/統計"
 
+msgid "Choose a different application"
+msgstr "選擇其他應用程式"
+
+msgid "Choose an application to open this file"
+msgstr "選擇開啟此檔案的應用程式"
+
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
 msgstr "選擇..."
@@ -1258,6 +1449,27 @@ msgstr "块大小预设:"
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Classic"
 msgstr "經典"
+
+msgid "Clean Selected"
+msgstr "清理選取項目"
+
+msgid "Clean System..."
+msgstr "系統清理..."
+
+msgid "Clean system files"
+msgstr "清理系統垃圾檔案"
+
+msgid "Cleaned: %1"
+msgstr "已清理: %1"
+
+msgid "Cleaning item %1 of %2..."
+msgstr "正在清理第 %1 個項目（共 %2 個）..."
+
+msgid "Cleanup complete!"
+msgstr "清理完成！"
+
+msgid "Cleanup could not be started."
+msgstr "無法啟動清理。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1287,6 +1499,12 @@ msgstr "清除过滤器"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Clear grouping"
 msgstr "清除分组"
+
+msgid "Click for System Details"
+msgstr "點擊查看系統詳細資訊"
+
+msgid "Click to upgrade or manage ATBCmder Pro license"
+msgstr "點擊升級或管理 ATBCmder Pro 授權"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
@@ -1352,6 +1570,9 @@ msgstr "關閉視窗"
 msgid "Close all tabs"
 msgstr "關閉所有標籤页"
 
+msgid "Close dialog"
+msgstr "關閉對話方塊"
+
 #: src/atbcmder/ui/quick_search_overlay.py:59
 msgid "Close filter panel"
 msgstr "關閉过滤器面板"
@@ -1380,6 +1601,9 @@ msgstr "關閉 視窗"
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
 msgstr "命令 行 在 路徑"
+
+msgid "CocoaPods Caches"
+msgstr "CocoaPods 快取"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
@@ -1743,6 +1967,12 @@ msgstr "配置..."
 msgid "Confirm"
 msgstr "確認"
 
+msgid "Confirm Application Uninstallation"
+msgstr "確認解除安裝應用程式"
+
+msgid "Confirm Cleanup"
+msgstr "確認清理"
+
 #: src/atbcmder/ui/main_window.py:3383
 #: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
@@ -1760,6 +1990,12 @@ msgstr "確認覆寫檔案"
 #: src/atbcmder/ui/main_window.py:3410
 msgid "Confirm Network Delete"
 msgstr "確認網路刪除"
+
+msgid "Confirm Remnant Removal"
+msgstr "確認刪除殘留檔案"
+
+msgid "Confirm Reset"
+msgstr "確認重設"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -2153,6 +2389,18 @@ msgstr "无法读取屬性:\n%s"
 msgid "Could not save file '%(path)s':\n%(error)s"
 msgstr "无法儲存檔案 '%(path)s':\n%(error)s"
 
+msgid "Could not scan applications."
+msgstr "無法掃描已安裝的應用程式。"
+
+msgid "Could not terminate process '%1' (PID: %2): Permission denied."
+msgstr "無法終止程序「%1」（PID: %2）：權限被拒絕。"
+
+msgid "Could not terminate process '%1': %2"
+msgstr "無法終止程序「%1」：%2"
+
+msgid "Could not write report file:\n%1"
+msgstr "無法寫入報告檔案：\n%1"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
 msgstr "计数"
@@ -2237,6 +2485,9 @@ msgstr "建立时间:"
 msgid "Creator:"
 msgstr "建立程序:"
 
+msgid "Critical"
+msgstr "危險"
+
 #: src/atbcmder/ui/editor/window.py:211
 #: src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
@@ -2245,6 +2496,9 @@ msgstr "剪切(&T)"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Current directory"
 msgstr "目前目錄"
+
+msgid "Current license status"
+msgstr "目前授權狀態"
 
 #: src/atbcmder/ui/upgrade_dialog.py:112
 #: src/atbcmder/ui/upgrade_dialog.py:120
@@ -2302,6 +2556,9 @@ msgstr "DSX 插件 配置"
 #: src/atbcmder/core/commands/dummy_i18n.py:77
 msgid "DSX plugin options"
 msgstr "DSX 插件 选项"
+
+msgid "Danger"
+msgstr "高風險"
 
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
@@ -2375,6 +2632,9 @@ msgstr "預設格式:"
 msgid "Delete"
 msgstr "刪除"
 
+msgid "Delete App & Remnants"
+msgstr "刪除應用程式與殘留"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:437
 msgid "Delete Connection"
 msgstr "刪除连接"
@@ -2394,6 +2654,9 @@ msgstr "刪除網路檔案"
 #: src/atbcmder/ui/main_window.py:3393
 msgid "Delete Progress"
 msgstr "刪除進度"
+
+msgid "Delete Remnants Only"
+msgstr "僅刪除殘留檔案"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:156
 msgid "Delete Selected Files List"
@@ -2441,7 +2704,7 @@ msgstr "描述要尋找的檔案..."
 #: src/atbcmder/ui/options/page_hotkeys.py:593
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:105
 msgid "Description"
-msgstr "Description"
+msgstr "說明"
 
 #: src/atbcmder/ui/main_window.py:1318
 msgid "Deselect All"
@@ -2499,6 +2762,12 @@ msgstr "详情"
 msgid "Detected system language: %s"
 msgstr "检测到系统語言：%s"
 
+msgid "Detecting..."
+msgstr "正在偵測..."
+
+msgid "Development Artifacts"
+msgstr "開發建置產物與相依性"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:603
 msgid "Differ"
 msgstr "Differ"
@@ -2520,6 +2789,11 @@ msgstr "目錄/檔案冲突"
 #: src/atbcmder/ui/options/page_quicksearch.py:91
 msgid "Directories"
 msgstr "檔案夹"
+
+msgid ""
+"Directories and paths listed below will never be removed during "
+"system cleanup:"
+msgstr "系統清理時將略過以下目錄與路徑："
 
 #: src/atbcmder/ui/multi_rename.py:38
 #: src/atbcmder/ui/multi_rename.py:321
@@ -2549,6 +2823,9 @@ msgstr "目錄播放列表"
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
 msgstr "目錄 常用目錄列表 配置"
+
+msgid "Directory not found: %s"
+msgstr "找不到目錄: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -2638,6 +2915,9 @@ msgstr "断开 Samba 共享"
 msgid "Disconnect from WebDAV"
 msgstr "断开 WebDAV"
 
+msgid "Discovered Remnant Files:"
+msgstr "發現的殘留檔案："
+
 #: src/atbcmder/ui/options/page_hotkeys.py:166
 msgid "Disk Benchmark"
 msgstr "磁盘基准测试"
@@ -2645,6 +2925,15 @@ msgstr "磁盘基准测试"
 #: src/atbcmder/ui/options/page_hotkeys.py:167
 msgid "Disk Operation"
 msgstr "磁盘操作"
+
+msgid "Disk Usage Analyzer"
+msgstr "磁碟空間分析器"
+
+msgid "Disk Usage Analyzer..."
+msgstr "磁碟空間分析器..."
+
+msgid "Disk analysis report saved to:\n%1"
+msgstr "磁碟分析報告已儲存至：\n%1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:72
 msgid "Disk benchmark"
@@ -2654,9 +2943,18 @@ msgstr "磁盘 基准测试"
 msgid "Disk images"
 msgstr "磁盘镜像"
 
+msgid "Disk usage analyzer"
+msgstr "分析磁碟空間佔用情況"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
 msgstr "磁盘 操作"
+
+msgid "Dismiss dialog"
+msgstr "關閉對話方塊"
+
+msgid "Dismiss dialog and continue trial"
+msgstr "關閉對話方塊並繼續試用"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
@@ -2669,6 +2967,12 @@ msgstr "为所有項目执行相同操作"
 #: src/atbcmder/ui/main_window.py:4568
 msgid "Do you really want to delete log file (%s)?"
 msgstr "您真的要刪除日志檔案 (%s) 吗？"
+
+msgid "Docker Data & Caches"
+msgstr "Docker 資料與快取"
+
+msgid "Docker build caches, temporary logs, and container caches"
+msgstr "Docker 建置快取、暫存日誌與容器快取"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:68
 msgid "Document Properties"
@@ -2705,6 +3009,9 @@ msgstr "下載錯誤"
 msgid "Download Files"
 msgstr "下载檔案"
 
+msgid "Download Rate:"
+msgstr "下載速率:"
+
 #: src/atbcmder/ui/upgrade_dialog.py:66
 msgid "Download and Install"
 msgstr ""
@@ -2712,6 +3019,12 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
 msgstr "下载 檔案"
+
+msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+msgstr "Homebrew 快取中的下載套件與 Git 儲存庫"
+
+msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
+msgstr "CocoaPods 快取中的 iOS/macOS Pod 相依項目"
 
 #: src/atbcmder/ui/upgrade_dialog.py:157
 msgid "Downloading Update"
@@ -2774,6 +3087,9 @@ msgstr "未安装电子书支持模块。\n请运行安装：pip install ebookli
 msgid "Edit"
 msgstr "編輯"
 
+msgid "Edit (F4)"
+msgstr "編輯 (F4)"
+
 #: src/atbcmder/ui/editor/window.py:939
 msgid "Edit - %s%s"
 msgstr "編輯 - %s%s"
@@ -2786,6 +3102,9 @@ msgstr "編輯注释"
 #: src/atbcmder/ui/options/page_hotkeys.py:173
 msgid "Edit File"
 msgstr "編輯檔案"
+
+msgid "Edit File Association"
+msgstr "編輯檔案關聯"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:38
 msgid "Edit Find"
@@ -2822,6 +3141,15 @@ msgstr "編輯檔案"
 #: src/atbcmder/core/commands/dummy_i18n.py:86
 msgid "Edit script"
 msgstr "編輯 脚本"
+
+msgid "Edit with %s"
+msgstr "使用 %s 編輯"
+
+msgid "Edit — No Built-in Editor"
+msgstr "編輯 — 無內建編輯器"
+
+msgid "Edit — No Handler Found"
+msgstr "編輯 — 找不到可用程式"
 
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:594
@@ -2868,6 +3196,9 @@ msgstr "Editor"
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
 msgstr "Editor 配置"
+
+msgid "Edit…"
+msgstr "編輯…"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:88
 msgid "Eject"
@@ -2974,6 +3305,9 @@ msgstr "输入新標籤页名稱:"
 msgid "Enter password..."
 msgstr "输入密码..."
 
+msgid "Enter path to analyze..."
+msgstr "輸入要分析的路徑..."
+
 #: src/atbcmder/ui/main_window.py:413
 #: src/atbcmder/ui/main_window.py:5343
 #: src/atbcmder/ui/main_window.py:5559
@@ -3045,6 +3379,9 @@ msgstr "載入目錄時發生錯誤：%s"
 msgid "Error reading file: %s"
 msgstr "讀取文件時發生錯誤：%s"
 
+msgid "Error: %1"
+msgstr "錯誤: %1"
+
 #: src/atbcmder/ui/file_panel.py:1493
 msgid "Error: %s"
 msgstr "錯誤：%s"
@@ -3070,6 +3407,9 @@ msgstr "排除空目錄"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Executable files"
 msgstr "可执行檔案"
+
+msgid "Executables (*.exe);;All Files (*)"
+msgstr "可執行檔 (*.exe);;所有檔案 (*)"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -3154,6 +3494,18 @@ msgstr "展开 全部"
 msgid "Export Configuration"
 msgstr "导出配置"
 
+msgid "Export Disk Analysis Report"
+msgstr "匯出磁碟分析報告"
+
+msgid "Export Failed"
+msgstr "匯出失敗"
+
+msgid "Export Report..."
+msgstr "匯出報告..."
+
+msgid "Export Successful"
+msgstr "匯出成功"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "导出 配置 到 檔案"
@@ -3171,6 +3523,9 @@ msgstr "扩展名"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Extension Template:"
 msgstr "扩展名模板:"
+
+msgid "External"
+msgstr "外部程式"
 
 #: src/atbcmder/ui/options/page_packer.py:100
 msgid "External Archive Programs"
@@ -3301,10 +3656,16 @@ msgstr "导出配置失敗: {0}"
 msgid "Failed to import configuration: {0}"
 msgstr "导入配置失敗: {0}"
 
+msgid "Failed to launch %s. The application may have been moved or deleted."
+msgstr "無法啟動 %s。該應用程式可能已被移動或刪除。"
+
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
 msgid "Failed to load EPUB:\n%s"
 msgstr ""
+
+msgid "Failed to move to Trash: %1"
+msgstr "無法移至垃圾桶: %1"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:502
 msgid "Failed to parse subtitle"
@@ -3318,6 +3679,9 @@ msgstr "处理 '%s' 失敗：%s"
 #: src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
 msgstr "刪除源檔案 '%s' 失敗：%s"
+
+msgid "Failed to start uninstallation."
+msgstr "無法啟動解除安裝流程。"
 
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
@@ -3344,6 +3708,12 @@ msgstr "收藏夹標籤"
 #: src/atbcmder/core/commands/dummy_i18n.py:227
 msgid "Favorites configuration"
 msgstr "收藏夹 配置"
+
+msgid "Feed to &listbox"
+msgstr "傳送到列表框 (&L)"
+
+msgid "Feed to listbox"
+msgstr "傳送到列表框"
 
 #: src/atbcmder/ui/main_window.py:1186
 #: src/atbcmder/ui/main_window.py:2077
@@ -3501,6 +3871,9 @@ msgstr "檔案"
 msgid "Files and Directories"
 msgstr "檔案和目錄"
 
+msgid "Files and folders moved to user Trash bin"
+msgstr "使用者垃圾桶中的檔案與資料夾"
+
 #: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
 msgstr "檔案完全相同"
@@ -3554,6 +3927,9 @@ msgstr "按名稱过滤圖示…"
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:117
 msgid "Filter videos..."
 msgstr "过滤视频檔案..."
+
+msgid "Filter:"
+msgstr "篩選:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -3743,7 +4119,7 @@ msgstr "焦点 在 最安全"
 #: src/atbcmder/ui/main_window.py:2072
 #: src/atbcmder/core/tree_model.py:163
 msgid "Folder"
-msgstr "檔案夹"
+msgstr "資料夾"
 
 #: src/atbcmder/ui/permission_onboarding.py:141
 msgid "Folder Access Granted ✓"
@@ -3792,9 +4168,18 @@ msgstr "字型"
 msgid "Fonts configuration"
 msgstr "字型 配置"
 
+msgid "For full documentation, visit:"
+msgstr "查閱完整文件，請造訪："
+
 #: src/atbcmder/ui/options/page_auto_refresh.py:41
 msgid "For the following paths and their subdirectories:"
 msgstr "对于以下路徑及其子目錄："
+
+msgid "Force Kill Process"
+msgstr "強制結束程序"
+
+msgid "Force Kill Process (SIGKILL)"
+msgstr "強制結束程序 (SIGKILL)"
 
 #: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
@@ -3810,6 +4195,18 @@ msgstr "快进 10 秒 (方向右键)"
 #: src/atbcmder/ui/search_dlg.py:219
 msgid "Found %d item(s)..."
 msgstr "找到 %d 个項目..."
+
+msgid "Free"
+msgstr "可用"
+
+msgid "Free:"
+msgstr "可用:"
+
+msgid "Freed: %1"
+msgstr "已釋放: %1"
+
+msgid "Freed: 0 B"
+msgstr "已釋放: 0 B"
 
 #: src/atbcmder/ui/main_window.py:1495
 msgid "Full"
@@ -3839,6 +4236,15 @@ msgstr "全屏 (F11)"
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
 msgstr "開啟时完全展开热列表树"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "GPU:"
+msgstr "GPU:"
+
+msgid "GPU: N/A"
+msgstr "GPU: 無"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:220
 msgid "GUI Settings"
@@ -4110,6 +4516,9 @@ msgstr "十六進位视图"
 msgid "Hide Main Window"
 msgstr "隱藏主介面"
 
+msgid "Hide System Monitor"
+msgstr "隱藏系統監視器"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
 msgstr "未获得焦点时隱藏过滤面板"
@@ -4129,6 +4538,9 @@ msgstr "历史 上一个"
 #: src/atbcmder/ui/file_panel.py:1191
 msgid "Home (~)"
 msgstr "用户目錄 (~)"
+
+msgid "Homebrew Caches"
+msgstr "Homebrew 快取"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
@@ -4286,6 +4698,9 @@ msgstr "插入到目錄热列表"
 msgid "InsertFileEntry"
 msgstr "插入 檔案 Entry"
 
+msgid "Insights & Recommendations:"
+msgstr "分析洞察與建議："
+
 #: src/atbcmder/ui/dialogs.py:37
 #: src/atbcmder/ui/dialogs.py:54
 msgid "Inspired by ATBCmder / Total Commander."
@@ -4320,6 +4735,12 @@ msgstr ""
 msgid "InstallDSXPlugin"
 msgstr "安装 DSXPlugin"
 
+msgid "Installed Applications"
+msgstr "已安裝的應用程式"
+
+msgid "Interface:"
+msgstr "網路介面:"
+
 #: src/atbcmder/ui/options/page_editor.py:112
 msgid "Internal Editor"
 msgstr "內建編輯器"
@@ -4336,6 +4757,9 @@ msgstr "内部命令"
 msgid "InternalViewer"
 msgstr "内部 查看器"
 
+msgid "Invalid Path"
+msgstr "路徑無效"
+
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
 msgstr "無效的 URI"
@@ -4345,6 +4769,9 @@ msgstr "無效的 URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "無效的 VFS 路徑：%s"
+
+msgid "Invalid regular expression: %s"
+msgstr "無效的正規表示式: %s"
 
 #: src/atbcmder/ui/main_window.py:1323
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -4366,7 +4793,7 @@ msgstr "InvokeEditor"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
-msgstr "項目"
+msgstr "項目數"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:224
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1001
@@ -4464,6 +4891,9 @@ msgstr "最后一个搜尋"
 msgid "Last access"
 msgstr "最后访问"
 
+msgid "Launch Failed"
+msgstr "啟動失敗"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "布局 配置"
@@ -4500,6 +4930,27 @@ msgstr "信纸 (Letter)"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:53
 msgid "Letter Landscape"
 msgstr "信纸横向 (Letter)"
+
+msgid "License: ATBCmder Pro (Lifetime)"
+msgstr "授權：ATBCmder Pro（終身）"
+
+msgid "License: Trial (%d days remaining)"
+msgstr "授權：試用期（剩餘 %d 天）"
+
+msgid "License: Trial Expired"
+msgstr "授權：試用已過期"
+
+msgid "License: Unregistered"
+msgstr "授權：未註冊"
+
+msgid "Licensed for all your Mac devices on the same Apple ID"
+msgstr "同一 Apple ID 下的所有 Mac 裝置均可使用"
+
+msgid "Lifetime License — Active"
+msgstr "終身授權 — 已啟用"
+
+msgid "Lifetime License — One-time Purchase"
+msgstr "終身授權 — 一次性購買"
 
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
@@ -4598,6 +5049,9 @@ msgstr "加载 選擇 从 檔案"
 #: src/atbcmder/core/commands/dummy_i18n.py:160
 msgid "LoadTabs"
 msgstr "加载 標籤页"
+
+msgid "Loaded %1 applications."
+msgstr "已載入 %1 個應用程式。"
 
 #: src/atbcmder/ui/file_panel.py:1068
 msgid "Loading directory contents..."
@@ -4725,6 +5179,9 @@ msgstr "Main"
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
 msgstr "Make目錄"
+
+msgid "Manage Clean Whitelist"
+msgstr "管理清理白名單"
 
 #: src/atbcmder/ui/main_window.py:4769
 msgid "Manage Connections..."
@@ -4917,6 +5374,15 @@ msgstr "最大结果数:"
 msgid "Maximum width"
 msgstr "最大宽度"
 
+msgid "Memory"
+msgstr "記憶體"
+
+msgid "Memory (MB)"
+msgstr "記憶體 (MB)"
+
+msgid "Memory (RAM)"
+msgstr "記憶體 (RAM)"
+
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
 msgstr "菜单"
@@ -4960,6 +5426,12 @@ msgstr "最小化 視窗"
 msgid "Mixed"
 msgstr "混合"
 
+msgid "Mode"
+msgstr "模式"
+
+msgid "Mode:"
+msgstr "模式:"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:277
 msgid "Model API test failed: %s"
 msgstr "模型 API 测试失敗: %s"
@@ -4985,6 +5457,9 @@ msgstr "在最近...内修改:"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:103
 msgid "Modified:"
 msgstr "修改时间:"
+
+msgid "Mount Point"
+msgstr "掛載點"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:280
 msgid "Mouse Options"
@@ -5064,6 +5539,9 @@ msgstr "移動 標籤页 到 其他 面板"
 msgid "Move tab to right"
 msgstr "移動 標籤页 到 右侧"
 
+msgid "Move to Trash"
+msgstr "移至垃圾桶"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:191
 msgid "Move without confirmation"
 msgstr "移動 无需 確認"
@@ -5071,6 +5549,9 @@ msgstr "移動 无需 確認"
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
 msgstr "搬家了"
+
+msgid "Moved to Trash: %1"
+msgstr "已移至垃圾桶: %1"
 
 #: src/atbcmder/ui/main_window.py:1258
 msgid "Multi-&Rename Tool"
@@ -5146,6 +5627,9 @@ msgstr "向上导航"
 msgid "Navigation History"
 msgstr "导航历史记录"
 
+msgid "Network & Hardware"
+msgstr "網路與硬體"
+
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "断开网络连接(&D)"
@@ -5177,6 +5661,9 @@ msgstr "断开网络连接功能尚未实现。"
 #: src/atbcmder/ui/main_window.py:4709
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "此平台尚未实现映射网络驱动器功能。"
+
+msgid "Network: -"
+msgstr "網路: -"
 
 #: src/atbcmder/ui/main_window.py:2070
 msgid "New"
@@ -5336,6 +5823,12 @@ msgstr "下一个 视图"
 msgid "Night Theme"
 msgstr "夜间主題"
 
+msgid "No Bundle Identifier"
+msgstr "無 Bundle 識別碼"
+
+msgid "No Remnants"
+msgstr "無殘留"
+
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
 msgstr "无语义命令历史记录"
@@ -5356,6 +5849,20 @@ msgstr "没有可用的 VFS 插件"
 msgid "No active search dialogs."
 msgstr "没有活跃的搜尋对话框。"
 
+msgid "No application selected"
+msgstr "未選取應用程式"
+
+msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
+msgstr "沒有適用於 \"%s\" 檔案的內建程式。\n\n找到外部應用程式："
+
+msgid ""
+"No built-in handler or external application found for \"%s\" fil"
+"es.\n\nYou can choose an application to open it, or use hex mode"
+" to inspect the raw binary content."
+msgstr ""
+"找不到適用於 \"%s\" 檔案的內建處理程式或外部應用程式。\n\n您可以自行選擇應用程式開啟，或使用十六進位模式檢視原始二進"
+"位內容。"
+
 #: src/atbcmder/ui/multi_rename.py:118
 #: src/atbcmder/ui/options/page_fileview.py:124
 msgid "No change"
@@ -5373,9 +5880,15 @@ msgstr "未发现差异"
 msgid "No directories to calculate"
 msgstr "没有要計算的目錄"
 
+msgid "No disk usage data available"
+msgstr "無磁碟佔用資料"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "未找到方案的驅動程式：%s"
+
+msgid "No files or categories selected to clean."
+msgstr "未選取要清理的檔案或類別。"
 
 #: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
@@ -5384,6 +5897,9 @@ msgstr "沒有可用的檔案系統。"
 #: src/atbcmder/ui/main_window.py:5439
 msgid "No filter is active"
 msgstr "没有处于活动状态的过滤"
+
+msgid "No leftover remnant files were found for this application."
+msgstr "未發現該應用程式的殘留檔案。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:580
 msgid "No matches"
@@ -5410,6 +5926,9 @@ msgstr "未找到已儲存的標籤页集。"
 msgid "No sorting"
 msgstr "不 sorting"
 
+msgid "No special cleanup recommendations for this directory."
+msgstr "該目錄暫無特殊清理建議。"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -5424,6 +5943,9 @@ msgstr "不 过滤"
 msgid "None"
 msgstr "无"
 
+msgid "Normal"
+msgstr "正常"
+
 #: src/atbcmder/ui/archive_dlg.py:275
 #: src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -5436,6 +5958,9 @@ msgstr "不可用"
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
 msgstr "不是目錄：%s"
+
+msgid "Notice"
+msgstr "提示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -5473,6 +5998,9 @@ msgstr "偏移量: 0"
 msgid "Old Name"
 msgstr "原名"
 
+msgid "Old system diagnostics and application log files"
+msgstr "舊系統診斷報告與應用程式日誌檔案"
+
 #: src/atbcmder/ui/main_window.py:1947
 msgid "Open"
 msgstr "開啟"
@@ -5494,6 +6022,9 @@ msgstr "開啟校验和檔案"
 msgid "Open Configuration Directory"
 msgstr "開啟配置目錄"
 
+msgid "Open Detailed Monitor..."
+msgstr "開啟詳細監視器..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:302
 msgid "Open Drive Selection"
 msgstr "開啟驱动器選擇"
@@ -5513,6 +6044,9 @@ msgstr "開啟檔案/目錄"
 #: src/atbcmder/ui/permission_onboarding.py:71
 msgid "Open Full Disk Access Settings…"
 msgstr "開啟“完全磁盘访问權限”設定…"
+
+msgid "Open Full System Monitor →"
+msgstr "開啟完整系統監視器 →"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -5573,6 +6107,12 @@ msgstr "開啟 驱动器"
 msgid "Open file/folder"
 msgstr "開啟 檔案/檔案夹"
 
+msgid "Open in ATBCmder Panel"
+msgstr "在 ATBCmder 面板中開啟"
+
+msgid "Open in Hex Mode"
+msgstr "以十六進位模式開啟"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:156
 msgid "Open in left panel"
 msgstr "開啟 在 左侧 面板"
@@ -5593,6 +6133,12 @@ msgstr "開啟 標籤页"
 msgid "Open tab barrier"
 msgstr "開啟 標籤页 屏障"
 
+msgid "Open with %s"
+msgstr "使用 %s 開啟"
+
+msgid "Open with <b>%s</b>?"
+msgstr "是否使用 <b>%s</b> 開啟？"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:301
 msgid "Open with Associated Application"
 msgstr "使用关联套用開啟"
@@ -5600,6 +6146,9 @@ msgstr "使用关联套用開啟"
 #: src/atbcmder/core/commands/dummy_i18n.py:210
 msgid "Open with associated program"
 msgstr "開啟 与 associated program"
+
+msgid "Open with built-in hex viewer"
+msgstr "使用內建十六進位檢視器開啟"
 
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
@@ -5636,6 +6185,9 @@ msgstr "操作已取消"
 #: src/atbcmder/ui/split_link_dlg.py:327
 msgid "Operation failed."
 msgstr "操作失敗。"
+
+msgid "Operation failed. Please try again."
+msgstr "操作失敗，請重試。"
 
 #: src/atbcmder/ui/options/page_log.py:170
 msgid "Operation status"
@@ -5796,6 +6348,9 @@ msgstr "所有者"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "PID"
+msgstr "PID"
+
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -5816,6 +6371,11 @@ msgstr "壓縮此处..."
 #: src/atbcmder/ui/options/page_log.py:165
 msgid "Pack/Unpack"
 msgstr "打包/解包"
+
+msgid ""
+"Package manager download caches and build artifacts (may need re"
+"-downloading)"
+msgstr "套件管理員下載快取與建置產物（清理後可能需要重新下載）"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
@@ -5881,6 +6441,9 @@ msgstr "从剪贴板粘贴"
 msgid "Path"
 msgstr "路徑"
 
+msgid "Path Not Found"
+msgstr "找不到路徑"
+
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
 msgid "Path relative to:"
@@ -5889,6 +6452,12 @@ msgstr "相对路徑于:"
 #: src/atbcmder/ui/options/page_hotlist.py:71
 msgid "Path:"
 msgstr "路徑:"
+
+msgid "Pattern"
+msgstr "規則"
+
+msgid "Pattern:"
+msgstr "比對規則:"
 
 #: src/atbcmder/ui/dialogs.py:96
 #: src/atbcmder/ui/dialogs.py:123
@@ -5901,6 +6470,9 @@ msgstr "暫停"
 msgid "Pause Copy Operation"
 msgstr "暫停複製操作"
 
+msgid "Pause Monitoring"
+msgstr "暫停監控"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
 msgstr "暫停 複製"
@@ -5912,6 +6484,9 @@ msgstr "已暫停"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "已暫停。"
+
+msgid "Permission Denied"
+msgstr "權限被拒絕"
 
 #: src/atbcmder/ui/permission_onboarding.py:174
 #: src/atbcmder/ui/permission_onboarding.py:181
@@ -5974,9 +6549,15 @@ msgstr "正在播放"
 msgid "Playlist (%d videos)"
 msgstr "播放列表 (%d 个视频)"
 
+msgid "Please select an item to move to Trash."
+msgstr "請選取要移至垃圾桶的項目。"
+
 #: src/atbcmder/ui/main_window.py:5024
 msgid "Please select files to rename first."
 msgstr "请先選擇要重命名的檔案。"
+
+msgid "Please specify a directory path to analyze."
+msgstr "請指定要分析的目錄路徑。"
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
@@ -6008,6 +6589,9 @@ msgstr "偏好設定..."
 msgid "Presentations"
 msgstr "演示文稿"
 
+msgid "Pressure:"
+msgstr "記憶體壓力:"
+
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:408
 msgid "Prev"
@@ -6029,6 +6613,9 @@ msgstr "预览"
 #: src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
 msgstr "预览內容:"
+
+msgid "Preview ready for %1."
+msgstr "%1 解除安裝預覽就緒。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:70
 msgid "Previous Difference"
@@ -6102,15 +6689,27 @@ msgstr "打印机"
 msgid "Priority"
 msgstr "优先级"
 
+msgid "Pro"
+msgstr "Pro"
+
+msgid "Process Name"
+msgstr "程序名稱"
+
 #: src/atbcmder/ui/archive_dlg.py:419
 #: src/atbcmder/ui/dialogs.py:135
 #: src/atbcmder/ui/dialogs.py:153
 msgid "Processing: %s"
 msgstr "正在处理: %s"
 
+msgid "Processor (CPU)"
+msgstr "處理器 (CPU)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:101
 msgid "Producer:"
 msgstr "生成程序:"
+
+msgid "Product not found"
+msgstr "找不到該商品"
 
 #: src/atbcmder/ui/options/page_viewer.py:141
 #: src/atbcmder/ui/options/page_editor.py:108
@@ -6150,6 +6749,15 @@ msgstr "协议:"
 #: src/atbcmder/ui/options/page_semantic_filter.py:193
 msgid "Provider:"
 msgstr "提供商:"
+
+msgid "Purchase cancelled by user"
+msgstr "使用者取消了購買"
+
+msgid "Purchase failed. Please check your network connection."
+msgstr "購買失敗，請檢查您的網路連線。"
+
+msgid "Purchase lifetime license via Mac App Store"
+msgstr "透過 Mac App Store 購買終身授權"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:74
 msgid "PySide6.QtPdf is not available in this environment."
@@ -6245,6 +6853,9 @@ msgstr "QuickSearch checkAll"
 msgid "QuickSearch uncheckAll"
 msgstr "QuickSearch uncheckAll"
 
+msgid "RAM"
+msgstr "記憶體"
+
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "反向排序(&V)"
@@ -6271,7 +6882,10 @@ msgstr "只读归档虚拟檔案系统 (VFS)"
 
 #: src/atbcmder/ui/diff_viewer.py:241
 msgid "Ready"
-msgstr "就绪"
+msgstr "就緒"
+
+msgid "Ready to scan"
+msgstr "準備就緒"
 
 #: src/atbcmder/ui/checksum_dlg.py:102
 #: src/atbcmder/ui/checksum_dlg.py:259
@@ -6292,13 +6906,16 @@ msgstr "就绪。"
 msgid "Reason"
 msgstr "原因"
 
+msgid "Reclaimed: %1"
+msgstr "已回收: %1"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
 msgstr "重做上一步"
 
 #: src/atbcmder/ui/main_window.py:2034
 msgid "Refresh"
-msgstr "Refresh"
+msgstr "重新整理"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:359
 msgid "Refresh Active Panel"
@@ -6307,6 +6924,12 @@ msgstr "重新整理活动面板"
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
 msgstr "重新整理目錄热列表"
+
+msgid "Refresh Interval"
+msgstr "更新間隔"
+
+msgid "Refresh List"
+msgstr "重新整理清單"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:360
 msgid "Refresh Network Drive"
@@ -6344,6 +6967,9 @@ msgstr "重新整理 不 清除"
 msgid "Regex"
 msgstr "正则表达式"
 
+msgid "Regular Expression"
+msgstr "正規表示式"
+
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "Relative"
 msgstr "相对"
@@ -6380,6 +7006,14 @@ msgstr "记住密码 (存储在系统钥匙串中)"
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:65
 msgid "Remember password for this session"
 msgstr "在此会话中记住密码"
+
+msgid ""
+"Remember this choice so that next time, the file opens directly "
+"in %s."
+msgstr "記住此選擇，下次直接使用 %s 開啟該檔案。"
+
+msgid "Remnant Path"
+msgstr "殘留路徑"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:143
 #: src/atbcmder/ui/network_connection_dialog.py:88
@@ -6533,6 +7167,9 @@ msgstr "還原預設介面字型"
 msgid "Restore Previous Selection"
 msgstr "還原之前的選擇"
 
+msgid "Restore Purchases"
+msgstr "回復購買"
+
 #: src/atbcmder/ui/main_window.py:1360
 msgid "Restore Selection"
 msgstr "還原選擇"
@@ -6548,6 +7185,9 @@ msgstr "还原視窗"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Restore default sorting"
 msgstr "還原預設排序"
+
+msgid "Restore previously purchased license from your Apple ID"
+msgstr "從您的 Apple ID 回復先前購買的授權"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:276
 msgid "Restore window"
@@ -6566,6 +7206,9 @@ msgstr "還原 標籤页"
 msgid "Resume"
 msgstr "還原"
 
+msgid "Resume Monitoring"
+msgstr "繼續監控"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:336
 msgid "Resumed from %s"
 msgstr "已从 %s 還原播放"
@@ -6580,7 +7223,7 @@ msgstr "尽可能重复使用现有標籤"
 
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
-msgstr "在 Finder 中開啟"
+msgstr "在 Finder 中顯示"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:455
 msgid "Reverse Sort Order"
@@ -6623,6 +7266,9 @@ msgstr "右边距:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "右侧缺失"
+
+msgid "Risk"
+msgstr "風險"
 
 #: src/atbcmder/ui/file_panel.py:1190
 msgid "Root (/)"
@@ -6701,6 +7347,9 @@ msgid ""
 "SMB connection requires a share name in path (e.g. smb://host/Sh"
 "areName)"
 msgstr "SMB 連線需要路徑中的共用名稱（例如 smb://host/ShareName）"
+
+msgid "Safe"
+msgstr "安全"
 
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
@@ -6851,6 +7500,29 @@ msgstr "已儲存"
 msgid "Saved Connections"
 msgstr "已儲存的连接"
 
+msgid "Scan System"
+msgstr "掃描系統"
+
+msgid "Scan completed insights will appear here..."
+msgstr "掃描完成後，分析洞察將顯示於此..."
+
+msgid "Scan completed. Select categories to clean."
+msgstr "掃描完成。請勾選要清理的類別。"
+
+msgid "Scan could not be started."
+msgstr "無法啟動掃描。"
+
+msgid ""
+"Scan your system to identify reclaimable space from temporary ca"
+"ches, logs, and development artifacts."
+msgstr "掃描系統以找出可從暫存快取、日誌和開發產物中回收的空間。"
+
+msgid "Scanning installed applications..."
+msgstr "正在掃描已安裝的應用程式..."
+
+msgid "Scanning system for cleanable files..."
+msgstr "正在掃描系統可清理檔案..."
+
 #: src/atbcmder/core/fs_model.py:1764
 msgid "Scanning... %d dirs, %d files"
 msgstr "正在扫描... %d 个目錄, %d 个檔案"
@@ -6889,6 +7561,15 @@ msgstr "搜尋配置"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "搜尋文档 (Ctrl+F)"
+
+msgid "Search Results"
+msgstr "搜尋結果"
+
+msgid "Search applications by name or bundle ID..."
+msgstr "依名稱或 Bundle ID 搜尋應用程式..."
+
+msgid "Search by name or PID..."
+msgstr "依名稱或 PID 搜尋..."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
@@ -6976,6 +7657,9 @@ msgstr "搜尋 在 上一个"
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
 msgstr "正在使用 Spotlight 搜尋..."
+
+msgid "Searching remnant files for %1..."
+msgstr "正在搜尋 %1 的殘留檔案..."
 
 #: src/atbcmder/ui/main_window.py:5410
 msgid "Searching with Spotlight..."
@@ -7075,9 +7759,15 @@ msgstr "選擇目标目錄"
 msgid "Select Directory"
 msgstr "選擇目錄"
 
+msgid "Select Directory to Analyze"
+msgstr "選取要分析的目錄"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:264
 msgid "Select Everything"
 msgstr "選擇所有內容"
+
+msgid "Select Folder to Exclude"
+msgstr "選取要排除的資料夾"
 
 #: src/atbcmder/ui/main_window.py:5101
 #: src/atbcmder/ui/options/page_hotkeys.py:270
@@ -7267,6 +7957,9 @@ msgstr "分隔线"
 msgid "Sepia Theme"
 msgstr "护眼主題"
 
+msgid "Session Transfer:"
+msgstr "本次工作階段流量:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:391
 msgid "Set All File Properties"
 msgstr "設定所有檔案屬性"
@@ -7411,6 +8104,9 @@ msgstr "設定已儲存"
 #: src/atbcmder/ui/options/page_hotkeys.py:344
 msgid "Setup Plugins"
 msgstr "設定插件"
+
+msgid "Share"
+msgstr "佔比"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -7680,16 +8376,6 @@ msgstr "顯示两个驱动器"
 msgid "Show Vertical Tabs"
 msgstr "顯示垂直標籤"
 
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Show vertical toolbar (restart required)"
-msgstr "顯示垂直工具欄 (需要重啟)"
-
-#: src/atbcmder/ui/options/page_toolbar.py:619
-msgid ""
-"Show vertical toolbar between file panels. Requires restarting A"
-"TBCmder to take effect."
-msgstr "在左右檔案面板之間顯示垂直工具欄。重啟 ATBCmder 後生效。"
-
 #: src/atbcmder/ui/options/page_tabs.py:95
 msgid "Show asterisk (*) for locked tabs"
 msgstr "对锁定的標籤页顯示星号 (*)"
@@ -7758,6 +8444,16 @@ msgstr "顯示 標籤页 选项"
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
 msgstr "顯示透明度"
+
+#: src/atbcmder/ui/options/page_toolbar.py:617
+msgid "Show vertical toolbar (restart required)"
+msgstr "顯示垂直工具欄 (需要重啟)"
+
+#: src/atbcmder/ui/options/page_toolbar.py:619
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr "在左右檔案面板之間顯示垂直工具欄。重啟 ATBCmder 後生效。"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -8157,6 +8853,12 @@ msgstr "开始重命名"
 msgid "Start/shutdown"
 msgstr "启动/关机"
 
+msgid "Starting cleanup..."
+msgstr "正在開始清理..."
+
+msgid "Starting uninstallation of %1..."
+msgstr "正在開始解除安裝 %1..."
+
 #: src/atbcmder/ui/main_window.py:4660
 msgid "Status"
 msgstr "状态"
@@ -8185,14 +8887,23 @@ msgstr "停止"
 msgid "Stop Copy Operation"
 msgstr "停止複製操作"
 
+msgid "Stop Search"
+msgstr "停止搜尋"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "停止 複製"
+
+msgid "Storage Volumes"
+msgstr "儲存卷"
 
 #: src/atbcmder/ui/archive_dlg.py:276
 #: src/atbcmder/ui/archive_dlg.py:465
 msgid "Store"
 msgstr "存储"
+
+msgid "StoreKit unavailable in this environment"
+msgstr "目前環境中 StoreKit 不可用"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:89
 msgid "Stretch Image"
@@ -8248,6 +8959,9 @@ msgstr "成功合併了部分。"
 msgid "Successfully created archive: %s"
 msgstr "成功建立了壓縮包: %s"
 
+msgid "Successfully removed remnants for %1 (freed %2)."
+msgstr "已成功移除 %1 的殘留檔案（釋放 %2）。"
+
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
@@ -8258,9 +8972,15 @@ msgstr[1] ""
 msgid "Successfully split into %d parts."
 msgstr "成功拆分为 %d 个部分。"
 
+msgid "Successfully uninstalled %1 (freed %2)."
+msgstr "已成功解除安裝 %1（釋放 %2）。"
+
 #: src/atbcmder/ui/main_window.py:1450
 msgid "Swap &Panels"
 msgstr "交换面板(&P)"
+
+msgid "Swap / Pressure:"
+msgstr "交換 / 記憶體壓力:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:216
 msgid "Swap Focus Between Panels"
@@ -8372,13 +9092,37 @@ msgstr "成功同步了 %d 个 %s。"
 msgid "Synchronizing: %s"
 msgstr "正在同步: %s"
 
+msgid "System & App Logs"
+msgstr "系統與應用程式日誌"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:108
 msgid "System Benchmark"
 msgstr "系统基准测试"
 
+msgid "System Cleaner"
+msgstr "系統清理"
+
 #: src/atbcmder/ui/options/page_language.py:63
 msgid "System Language"
 msgstr "系统語言"
+
+msgid "System Monitor"
+msgstr "系統監視器"
+
+msgid "System Overview"
+msgstr "系統概覽"
+
+msgid "System Status"
+msgstr "系統狀態"
+
+msgid "System Status (Click for details)"
+msgstr "系統狀態（點擊查看詳細資訊）"
+
+msgid "System Status..."
+msgstr "系統狀態..."
+
+msgid "System status monitor"
+msgstr "系統狀態監視器"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
@@ -8451,6 +9195,12 @@ msgstr "終端 配置"
 msgid "Terminal:"
 msgstr "終端:"
 
+msgid "Terminate Process"
+msgstr "終止程序"
+
+msgid "Terminate Process (SIGTERM)"
+msgstr "終止程序 (SIGTERM)"
+
 #: src/atbcmder/ui/network_connection_dialog.py:180
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
@@ -8516,6 +9266,9 @@ msgstr "文字檔案 (*.txt)"
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "文字檔案 (*.txt);;所有檔案 (*)"
 
+msgid "The directory '%1' does not exist."
+msgstr "目錄「%1」不存在。"
+
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:29
 msgid "The document '%s' is password-protected. Please enter the password:"
 msgstr "文档 '%s' 受密码保护。请输入密码:"
@@ -8533,6 +9286,9 @@ msgid ""
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
 msgstr "所选的 %d 个虚拟檔案总计 %.1f MB。\n拖拽到外部套用程序需要先将其解壓縮到临时檔案夹。\n\n是否解壓縮并繼續？"
+
+msgid "The selected item '%1' does not exist."
+msgstr "選取的項目「%1」不存在。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:711
 msgid ""
@@ -8769,9 +9525,33 @@ msgstr "工具提示:"
 msgid "Top"
 msgstr "顶部"
 
+msgid "Top Processes"
+msgstr "程序佔用排行"
+
+msgid "Total"
+msgstr "總計"
+
+msgid "Total Disk Footprint: %1 (%2 remnants)"
+msgstr "磁碟總佔用: %1（%2 個殘留項）"
+
+msgid "Total Freed: %1"
+msgstr "共計釋放: %1"
+
+msgid "Total Reclaimable: %1"
+msgstr "可回收空間總計: %1"
+
+msgid "Total Reclaimable: 0 B"
+msgstr "可回收空間總計: 0 B"
+
+msgid "Total Size: %1 | Top-level items: %2"
+msgstr "總大小: %1 | 頂層項目數: %2"
+
 #: src/atbcmder/ui/main_window.py:5545
 msgid "Total size: %d bytes"
 msgstr "总大小: %d 字节"
+
+msgid "Total:"
+msgstr "總計:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:93
 msgid "Transfer Left"
@@ -8793,6 +9573,12 @@ msgstr "Translate"
 #: src/atbcmder/ui/options/page_hotkeys.py:477
 msgid "Translate Application"
 msgstr "翻译套用程序"
+
+msgid "Trash"
+msgstr "垃圾桶"
+
+msgid "Trash Error"
+msgstr "垃圾桶錯誤"
 
 #: src/atbcmder/ui/main_window.py:213
 msgid "Trash Unavailable"
@@ -8838,6 +9624,18 @@ msgstr "树状视图菜单配置尚未实现。"
 msgid "TreeList refresh"
 msgstr "TreeList 重新整理"
 
+msgid "Trial Expired - Buy Pro"
+msgstr "試用已過期 - 購買 Pro"
+
+msgid "Trial Expired — Click to buy license"
+msgstr "試用期已過期 — 點擊購買授權"
+
+msgid "Trial Period — Click to buy or manage license"
+msgstr "試用期 — 點擊購買或管理授權"
+
+msgid "Trial: %d days"
+msgstr "試用期：%d 天"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:390
 msgid "Two drives view"
 msgstr "两个 驱动器 视图"
@@ -8851,7 +9649,7 @@ msgstr "双页并排视图"
 #: src/atbcmder/core/tree_model.py:137
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
-msgstr "类型"
+msgstr "類型"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:391
 msgid "UI SetFont"
@@ -8886,6 +9684,27 @@ msgstr "撤销 選擇"
 msgid "Unindent Selection"
 msgstr "减少缩进"
 
+msgid "Uninstall App..."
+msgstr "解除安裝應用程式..."
+
+msgid "Uninstall Failed"
+msgstr "解除安裝失敗"
+
+msgid "Uninstall application"
+msgstr "解除安裝已安裝的應用程式"
+
+msgid "Uninstallation of %1 encountered an error."
+msgstr "解除安裝 %1 時發生錯誤。"
+
+msgid "Uninstallation of '%1' could not be completed."
+msgstr "未能完成「%1」的解除安裝。"
+
+msgid "Uninstalled %1"
+msgstr "已解除安裝 %1"
+
+msgid "Uninstalling %1 (%2 / %3 items)..."
+msgstr "正在解除安裝 %1（第 %2 / %3 項）..."
+
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
 msgid "Unknown"
@@ -8898,6 +9717,9 @@ msgstr "未知"
 #: src/atbcmder/ui/universal_viewer/media_panel.py:788
 msgid "Unknown Album"
 msgstr "未知专辑"
+
+msgid "Unknown Application"
+msgstr "未知應用程式"
 
 #: src/atbcmder/ui/main_window.py:2920
 #: src/atbcmder/ui/main_window.py:2935
@@ -8989,6 +9811,9 @@ msgstr "更新已安裝完成。請手動重啟 ATBCmder 以套用新版本。"
 msgid "Updated files position:"
 msgstr "已更新檔案位置:"
 
+msgid "Upgrade to ATBCmder Pro"
+msgstr "升級到 ATBCmder Pro"
+
 #: src/atbcmder/ui/main_window.py:2377
 #: src/atbcmder/ui/main_window.py:2383
 msgid "Upload Error"
@@ -8998,9 +9823,15 @@ msgstr "上傳錯誤"
 msgid "Upload Files"
 msgstr "上传檔案"
 
+msgid "Upload Rate:"
+msgstr "上傳速率:"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:399
 msgid "UploadFiles"
 msgstr "上传 檔案"
+
+msgid "Usage"
+msgstr "使用率"
 
 #: src/atbcmder/ui/multi_rename.py:98
 #: src/atbcmder/ui/multi_rename.py:331
@@ -9027,6 +9858,9 @@ msgstr "使用外部編輯器"
 msgid "Use external viewer"
 msgstr "使用外部查看器"
 
+msgid "Use internal command"
+msgstr "使用內建指令"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -9034,6 +9868,15 @@ msgstr "使用外部查看器"
 #: src/atbcmder/ui/editor/replace_bar.py:311
 msgid "Use regular expressions"
 msgstr "使用正则表达式"
+
+msgid "Used"
+msgstr "已用"
+
+msgid "Used:"
+msgstr "已用:"
+
+msgid "User Caches"
+msgstr "使用者快取"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:134
 #: src/atbcmder/ui/network_connection_dialog.py:86
@@ -9043,6 +9886,9 @@ msgstr "用户名:"
 #: src/atbcmder/ui/main_window.py:4779
 msgid "VFS plugin installation is not yet implemented."
 msgstr "尚未实现 VFS 插件安装功能。"
+
+msgid "Valid for all your Mac devices on the same Apple ID"
+msgstr "適用於同一 Apple ID 下的所有 Mac 裝置"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:451
 #: src/atbcmder/ui/connection_manager_dialog.py:456
@@ -9086,6 +9932,9 @@ msgstr "驗證算法:"
 msgid "Verify checksum"
 msgstr "驗證 校验和"
 
+msgid "Version"
+msgstr "版本"
+
 #: src/atbcmder/ui/dialogs.py:35
 #: src/atbcmder/ui/dialogs.py:52
 msgid "Version:"
@@ -9098,6 +9947,9 @@ msgstr "视频"
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
 msgstr "视图"
+
+msgid "View (F3)"
+msgstr "檢視 (F3)"
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
@@ -9160,6 +10012,15 @@ msgstr "查看檔案"
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "查看日志檔案內容"
+
+msgid "View with %s"
+msgstr "使用 %s 檢視"
+
+msgid "View — No Built-in Viewer"
+msgstr "檢視 — 無內建檢視器"
+
+msgid "View — No Handler Found"
+msgstr "檢視 — 找不到可用程式"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
 msgid "ViewAllImages"
@@ -9240,9 +10101,15 @@ msgstr "WLX 插件 配置"
 msgid "Wait time before open:"
 msgstr "開啟前的等待时间:"
 
+msgid "Warning"
+msgstr "警告"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:406
 msgid "Wave"
 msgstr "波形"
+
+msgid "Web browser page cache, media, and temporary download files"
+msgstr "網頁瀏覽器頁面快取、媒體及暫存下載檔案"
 
 #: src/atbcmder/ui/main_window.py:4665
 msgid "WebDAV VFS"
@@ -9307,6 +10174,9 @@ msgstr "取消选中时，列宽固定。在檔案面板中拖动列边界以設
 msgid "Where to add new entries:"
 msgstr "在何处添加新条目:"
 
+msgid "Whitelist..."
+msgstr "白名單..."
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:71
 #: src/atbcmder/ui/universal_viewer/search_bar.py:178
 #: src/atbcmder/ui/editor/replace_bar.py:94
@@ -9363,10 +10233,26 @@ msgstr "可写入"
 msgid "Write String to File"
 msgstr "写入字符串到檔案"
 
+msgid ""
+"You are currently in your 90-day free trial period (%d days rema"
+"ining).\nUnlock lifetime access now to support ongoing updates!"
+msgstr "您目前處於 90 天免費試用期（剩餘 %d 天）。\n現在購買終身授權以支持持續開發！"
+
 #: src/atbcmder/ui/upgrade_dialog.py:111
 #: src/atbcmder/ui/upgrade_dialog.py:125
 msgid "You are up to date."
 msgstr ""
+
+msgid ""
+"You have full lifetime access to ATBCmder Pro.\nThank you for su"
+"pporting ATBCmder development!"
+msgstr "您已擁有 ATBCmder Pro 的終身使用權限。\n感謝您對 ATBCmder 開發的支持！"
+
+msgid ""
+"Your 90-day free trial has expired.\nAll features remain fully f"
+"unctional, but your support allows us to continue building ATBCm"
+"der!"
+msgstr "您的 90 天免費試用期已結束。\n所有功能仍可正常使用，您的支持將幫助我們持續改進 ATBCmder！"
 
 #: src/atbcmder/ui/options/page_language.py:98
 msgid "Your system language (%s) is not supported — displaying in English"
@@ -9450,10 +10336,22 @@ msgstr "[语义] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2 路徑:"
 
+msgid "days"
+msgstr "天"
+
+msgid "e.g. *.ext"
+msgstr "例如 *.ext"
+
 #: src/atbcmder/ui/search_dlg.py:70
 #: src/atbcmder/ui/search_dlg.py:261
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "例如 *.txt; *.py (用分号分隔)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr "例如 ^test_.*\\.py$, \\d+ (正規表示式)"
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr "例如 txt, test, *.py (萬用字元或子字串)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:127
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -9575,6 +10473,9 @@ msgstr "● 已修改"
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight 搜尋中..."
 
+msgid "✨ ATBCmder Pro Activated"
+msgstr "✨ 已啟用 ATBCmder Pro"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:277
 msgid "➕ New"
 msgstr "➕ 新建"
@@ -9582,6 +10483,9 @@ msgstr "➕ 新建"
 #: src/atbcmder/ui/connection_manager_dialog.py:282
 msgid "⧉ Duplicate"
 msgstr "⧉ 複製"
+
+msgid "🎉 Support ATBCmder Development"
+msgstr "🎉 支持 ATBCmder 開發"
 
 #: src/atbcmder/ui/main_window.py:2893
 msgid "🎵 Audio Playing"
@@ -9609,317 +10513,3 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
-msgid "&Start Search"
-msgstr "開始搜尋 (&S)"
-
-msgid "&Stop Search"
-msgstr "停止搜尋 (&S)"
-
-msgid "Stop Search"
-msgstr "停止搜尋"
-
-msgid "&Deep Scan"
-msgstr "深度掃描 (&D)"
-
-msgid "Feed to &listbox"
-msgstr "傳送到列表框 (&L)"
-
-msgid "Feed to listbox"
-msgstr "傳送到列表框"
-
-msgid "&Go to File"
-msgstr "移至檔案 (&G)"
-
-msgid "Regular Expression"
-msgstr "正規表示式"
-
-msgid "View (F3)"
-msgstr "檢視 (F3)"
-
-msgid "Edit (F4)"
-msgstr "編輯 (F4)"
-
-msgid "days"
-msgstr "天"
-
-msgid "Search Results"
-msgstr "搜尋結果"
-
-msgid "%d search result(s)"
-msgstr "%d 項搜尋結果"
-
-msgid "Directory not found: %s"
-msgstr "找不到目錄: %s"
-
-msgid "Invalid regular expression: %s"
-msgstr "無效的正規表示式: %s"
-
-msgid "0 files found. Try Deep Scan for full directory traversal."
-msgstr "未找到檔案。可嘗試使用「深度掃描」走訪全部目錄。"
-
-msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
-msgstr "例如 ^test_.*\\.py$, \\d+ (正規表示式)"
-
-msgid "e.g. txt, test, *.py (wildcards & substrings)"
-msgstr "例如 txt, test, *.py (萬用字元或子字串)"
-
-msgid "Edit — No Built-in Editor"
-msgstr "編輯 — 無內建編輯器"
-
-msgid "View — No Built-in Viewer"
-msgstr "檢視 — 無內建檢視器"
-
-msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
-msgstr "沒有適用於 \"%s\" 檔案的內建程式。\n\n找到外部應用程式："
-
-msgid "Always use %s for \"%s\" files"
-msgstr "一律使用 %s 開啟 \"%s\" 檔案"
-
-msgid ""
-"Remember this choice so that next time, the file opens directly "
-"in %s."
-msgstr "記住此選擇，下次直接使用 %s 開啟該檔案。"
-
-msgid "Edit with %s"
-msgstr "使用 %s 編輯"
-
-msgid "View with %s"
-msgstr "使用 %s 檢視"
-
-msgid "Open with %s"
-msgstr "使用 %s 開啟"
-
-msgid "Open with <b>%s</b>?"
-msgstr "是否使用 <b>%s</b> 開啟？"
-
-msgid "Browse…"
-msgstr "瀏覽…"
-
-msgid "Choose a different application"
-msgstr "選擇其他應用程式"
-
-msgid "Open in Hex Mode"
-msgstr "以十六進位模式開啟"
-
-msgid "Open with built-in hex viewer"
-msgstr "使用內建十六進位檢視器開啟"
-
-msgid "(no extension)"
-msgstr "(無副檔名)"
-
-msgid "Edit — No Handler Found"
-msgstr "編輯 — 找不到可用程式"
-
-msgid "View — No Handler Found"
-msgstr "檢視 — 找不到可用程式"
-
-msgid ""
-"No built-in handler or external application found for \"%s\" fil"
-"es.\n\nYou can choose an application to open it, or use hex mode"
-" to inspect the raw binary content."
-msgstr ""
-"找不到適用於 \"%s\" 檔案的內建處理程式或外部應用程式。\n\n您可以自行選擇應用程式開啟，或使用十六進位模式檢視原始二進"
-"位內容。"
-
-msgid "Choose an application to open this file"
-msgstr "選擇開啟此檔案的應用程式"
-
-msgid "Change…"
-msgstr "變更…"
-
-msgid "Launch Failed"
-msgstr "啟動失敗"
-
-msgid "Failed to launch %s. The application may have been moved or deleted."
-msgstr "無法啟動 %s。該應用程式可能已被移動或刪除。"
-
-msgid "Add File Association"
-msgstr "新增檔案關聯"
-
-msgid "Edit File Association"
-msgstr "編輯檔案關聯"
-
-msgid "Pattern:"
-msgstr "比對規則:"
-
-msgid "Mode:"
-msgstr "模式:"
-
-msgid "Both"
-msgstr "兩者"
-
-msgid "Use internal command"
-msgstr "使用內建指令"
-
-msgid "Application:"
-msgstr "應用程式:"
-
-msgid "Applications (*.app);;All Files (*)"
-msgstr "應用程式 (*.app);;所有檔案 (*)"
-
-msgid "Executables (*.exe);;All Files (*)"
-msgstr "可執行檔 (*.exe);;所有檔案 (*)"
-
-msgid "e.g. *.ext"
-msgstr "例如 *.ext"
-
-msgid "Pattern"
-msgstr "規則"
-
-msgid "Mode"
-msgstr "模式"
-
-msgid "Application"
-msgstr "應用程式"
-
-msgid "Add…"
-msgstr "新增…"
-
-msgid "Edit…"
-msgstr "編輯…"
-
-msgid ""
-"%f = full path, %d = directory, %n = name without ext, %e = exte"
-"nsion"
-msgstr "%f = 完整路徑, %d = 目錄, %n = 無副檔名檔名, %e = 副檔名"
-
-msgid "(internal)"
-msgstr "(內建)"
-
-msgid "External"
-msgstr "外部程式"
-
-msgid "Are you sure you want to delete the selected associations?"
-msgstr "您確定要刪除選取的檔案關聯嗎？"
-
-msgid "Confirm Reset"
-msgstr "確認重設"
-
-msgid "Are you sure you want to restore factory default file associations?"
-msgstr "您確定要還原原廠預設的檔案關聯嗎？"
-
-msgid "Upgrade to ATBCmder Pro"
-msgstr "升級到 ATBCmder Pro"
-
-msgid "✨ ATBCmder Pro Activated"
-msgstr "✨ 已啟用 ATBCmder Pro"
-
-msgid "🎉 Support ATBCmder Development"
-msgstr "🎉 支持 ATBCmder 開發"
-
-msgid ""
-"You have full lifetime access to ATBCmder Pro.\n"
-"Thank you for supporting ATBCmder development!"
-msgstr ""
-"您已擁有 ATBCmder Pro 的終身使用權限。\n"
-"感謝您對 ATBCmder 開發的支持！"
-
-msgid ""
-"You are currently in your 90-day free trial period (%d days remaining).\n"
-"Unlock lifetime access now to support ongoing updates!"
-msgstr ""
-"您目前處於 90 天免費試用期（剩餘 %d 天）。\n"
-"現在購買終身授權以支持持續開發！"
-
-msgid ""
-"Your 90-day free trial has expired.\n"
-"All features remain fully functional, but your support allows us to continue building ATBCmder!"
-msgstr ""
-"您的 90 天免費試用期已結束。\n"
-"所有功能仍可正常使用，您的支持將幫助我們持續改進 ATBCmder！"
-
-msgid "Lifetime License — Active"
-msgstr "終身授權 — 已啟用"
-
-msgid "Licensed for all your Mac devices on the same Apple ID"
-msgstr "同一 Apple ID 下的所有 Mac 裝置均可使用"
-
-msgid "Lifetime License — One-time Purchase"
-msgstr "終身授權 — 一次性購買"
-
-msgid "Valid for all your Mac devices on the same Apple ID"
-msgstr "適用於同一 Apple ID 下的所有 Mac 裝置"
-
-msgid "Close dialog"
-msgstr "關閉對話方塊"
-
-msgid "Dismiss dialog and continue trial"
-msgstr "關閉對話方塊並繼續試用"
-
-msgid "Dismiss dialog"
-msgstr "關閉對話方塊"
-
-msgid "Restore Purchases"
-msgstr "回復購買"
-
-msgid "Buy Lifetime License"
-msgstr "購買終身授權"
-
-msgid "Purchase lifetime license via Mac App Store"
-msgstr "透過 Mac App Store 購買終身授權"
-
-msgid "Restore previously purchased license from your Apple ID"
-msgstr "從您的 Apple ID 回復先前購買的授權"
-
-msgid "Operation failed. Please try again."
-msgstr "操作失敗，請重試。"
-
-msgid "Purchase cancelled by user"
-msgstr "使用者取消了購買"
-
-msgid "Product not found"
-msgstr "找不到該商品"
-
-msgid "Purchase failed. Please check your network connection."
-msgstr "購買失敗，請檢查您的網路連線。"
-
-msgid "An unknown error occurred"
-msgstr "發生未知錯誤"
-
-msgid "StoreKit unavailable in this environment"
-msgstr "目前環境中 StoreKit 不可用"
-
-msgid "&License & Registration..."
-msgstr "授權與註冊(&L)..."
-
-msgid "Pro"
-msgstr "Pro"
-
-msgid "ATBCmder Pro (Lifetime License) — Click to view"
-msgstr "ATBCmder Pro（終身授權）— 點擊查看"
-
-msgid "Trial: %d days"
-msgstr "試用期：%d 天"
-
-msgid "Trial Period — Click to buy or manage license"
-msgstr "試用期 — 點擊購買或管理授權"
-
-msgid "Trial Expired - Buy Pro"
-msgstr "試用已過期 - 購買 Pro"
-
-msgid "Trial Expired — Click to buy license"
-msgstr "試用期已過期 — 點擊購買授權"
-
-msgid "License: ATBCmder Pro (Lifetime)"
-msgstr "授權：ATBCmder Pro（終身）"
-
-msgid "License: Trial (%d days remaining)"
-msgstr "授權：試用期（剩餘 %d 天）"
-
-msgid "License: Trial Expired"
-msgstr "授權：試用已過期"
-
-msgid "License: Unregistered"
-msgstr "授權：未註冊"
-
-msgid "Buy Pro..."
-msgstr "購買 Pro..."
-
-msgid "Click to upgrade or manage ATBCmder Pro license"
-msgstr "點擊升級或管理 ATBCmder Pro 授權"
-
-msgid "Current license status"
-msgstr "目前授權狀態"
-
-msgid "For full documentation, visit:"
-msgstr "查閱完整文件，請造訪："

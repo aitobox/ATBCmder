@@ -42,6 +42,29 @@ from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 
 logger = logging.getLogger(__name__)
 
+# Static references for gettext pot extractor
+_STATIC_CLEAN_STRINGS = (
+    tr("User Caches"),
+    tr("Application and user temporary cache files"),
+    tr("Trash"),
+    tr("Files and folders moved to user Trash bin"),
+    tr("System & App Logs"),
+    tr("Old system diagnostics and application log files"),
+    tr("Browser Caches"),
+    tr("Web browser page cache, media, and temporary download files"),
+    tr("Development Artifacts"),
+    tr("Package manager download caches and build artifacts (may need re-downloading)"),
+    tr("Homebrew Caches"),
+    tr("Downloaded bottle archives and git repositories in Homebrew cache"),
+    tr("CocoaPods Caches"),
+    tr("Downloaded iOS/macOS pod dependencies in CocoaPods cache"),
+    tr("Docker Data & Caches"),
+    tr("Docker build caches, temporary logs, and container caches"),
+    tr("Safe"),
+    tr("Warning"),
+    tr("Danger"),
+)
+
 
 class WhitelistDialog(QDialog):
     """Dialog for managing folders excluded from cleanup."""
@@ -351,7 +374,7 @@ class CleanPanel(QDialog):
 
         for row, cat in enumerate(categories):
             # Column 0: Checkbox + Name
-            name_item = QTableWidgetItem(cat.name)
+            name_item = QTableWidgetItem(tr(cat.name))  # i18n: dynamic
             name_item.setFlags(
                 Qt.ItemFlag.ItemIsSelectable
                 | Qt.ItemFlag.ItemIsEnabled
@@ -364,7 +387,7 @@ class CleanPanel(QDialog):
             self.category_table.setItem(row, 0, name_item)
 
             # Column 1: Risk badge (severity-weighted numeric sort)
-            risk_item = NumericTableWidgetItem(cat.risk.capitalize())
+            risk_item = NumericTableWidgetItem(tr(cat.risk.capitalize()))  # i18n: dynamic
             risk_item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled)
             risk_item.setData(Qt.ItemDataRole.UserRole, risk_order.get(cat.risk.lower(), 99))
             if cat.risk == "safe":
@@ -393,7 +416,7 @@ class CleanPanel(QDialog):
             self.category_table.setItem(row, 3, size_item)
 
             # Column 4: Description
-            desc_item = QTableWidgetItem(cat.description)
+            desc_item = QTableWidgetItem(tr(cat.description))  # i18n: dynamic
             desc_item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled)
             self.category_table.setItem(row, 4, desc_item)
 

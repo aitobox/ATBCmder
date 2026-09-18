@@ -309,7 +309,7 @@ class SystemStatusPanel(QDialog):
         pressure_title.setStyleSheet("color: gray; font-size: 11px;")
         top_line.addWidget(pressure_title)
 
-        self.mem_pressure_label = QLabel("Nominal")
+        self.mem_pressure_label = QLabel(tr("Normal"))
         self.mem_pressure_label.setStyleSheet(
             "padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; "
             "background-color: #34c759; color: white;"

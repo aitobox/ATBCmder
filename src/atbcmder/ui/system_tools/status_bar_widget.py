@@ -37,9 +37,9 @@ class StatusBarWidget(QWidget):
         super().__init__(parent)
         self._last_snapshot: Optional[StatusSnapshot] = None
 
-        self.setMinimumWidth(220)
-        self.setMaximumWidth(260)
-        self.setFixedHeight(26)
+        self.setMinimumWidth(235)
+        self.setMaximumWidth(280)
+        self.setFixedHeight(28)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
         self._build_ui()
@@ -98,8 +98,8 @@ class StatusBarWidget(QWidget):
         self.cpu_bar = QProgressBar()
         self.cpu_bar.setRange(0, 100)
         self.cpu_bar.setTextVisible(False)
-        self.cpu_bar.setFixedWidth(28)
-        self.cpu_bar.setFixedHeight(5)
+        self.cpu_bar.setFixedWidth(30)
+        self.cpu_bar.setFixedHeight(6)
         self._style_bar(self.cpu_bar, 0.0)
         layout.addWidget(self.cpu_bar)
 
@@ -121,8 +121,8 @@ class StatusBarWidget(QWidget):
         self.mem_bar = QProgressBar()
         self.mem_bar.setRange(0, 100)
         self.mem_bar.setTextVisible(False)
-        self.mem_bar.setFixedWidth(28)
-        self.mem_bar.setFixedHeight(5)
+        self.mem_bar.setFixedWidth(30)
+        self.mem_bar.setFixedHeight(6)
         self._style_bar(self.mem_bar, 0.0)
         layout.addWidget(self.mem_bar)
 

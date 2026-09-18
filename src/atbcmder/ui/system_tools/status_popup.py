@@ -72,9 +72,11 @@ class StatusPopup(QWidget):
 
         self.setWindowFlags(Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
-        self.setMinimumWidth(380)
-        self.setMaximumWidth(440)
+        self.setMinimumWidth(440)
+        self.setMaximumWidth(500)
         self._last_snapshot: Optional[StatusSnapshot] = None
+        self._event_filter_installed: bool = False
+        self.destroyed.connect(lambda: self._remove_filter())
 
         self._build_ui()
 
@@ -107,7 +109,7 @@ class StatusPopup(QWidget):
         self.card.setGraphicsEffect(self._shadow)
 
         card_layout = QVBoxLayout(self.card)
-        card_layout.setContentsMargins(14, 12, 14, 12)
+        card_layout.setContentsMargins(16, 14, 16, 14)
         card_layout.setSpacing(8)
 
         # 1. Header row
@@ -152,7 +154,7 @@ class StatusPopup(QWidget):
         self.cpu_bar = QProgressBar()
         self.cpu_bar.setRange(0, 100)
         self.cpu_bar.setTextVisible(False)
-        self.cpu_bar.setFixedHeight(6)
+        self.cpu_bar.setFixedHeight(8)
         self._style_bar(self.cpu_bar, 0.0)
         card_layout.addWidget(self.cpu_bar)
 
@@ -168,7 +170,7 @@ class StatusPopup(QWidget):
         self.mem_bar = QProgressBar()
         self.mem_bar.setRange(0, 100)
         self.mem_bar.setTextVisible(False)
-        self.mem_bar.setFixedHeight(6)
+        self.mem_bar.setFixedHeight(8)
         self._style_bar(self.mem_bar, 0.0)
         card_layout.addWidget(self.mem_bar)
 
@@ -220,7 +222,7 @@ class StatusPopup(QWidget):
         self.proc_table.verticalHeader().setVisible(False)
         self.proc_table.setSelectionMode(QTableWidget.SelectionMode.NoSelection)
         self.proc_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-        self.proc_table.setFixedHeight(125)
+        self.proc_table.setFixedHeight(145)
         self.proc_table.setStyleSheet("QTableWidget { border: 1px solid palette(midlight); border-radius: 4px; font-size: 11px; }")
         card_layout.addWidget(self.proc_table)
 
@@ -417,30 +419,39 @@ class StatusPopup(QWidget):
     def showEvent(self, event: QShowEvent) -> None:
         """Install event filter on application while visible to catch outside clicks."""
         super().showEvent(event)
-        app = QApplication.instance()
-        if app:
-            app.installEventFilter(self)
+        if not self._event_filter_installed:
+            app = QApplication.instance()
+            if app:
+                app.installEventFilter(self)
+                self._event_filter_installed = True
 
     def hideEvent(self, event: QHideEvent) -> None:
         """Remove event filter from application when hidden."""
-        app = QApplication.instance()
-        if app:
-            try:
-                app.removeEventFilter(self)
-            except Exception:
-                pass
+        self._remove_filter()
         super().hideEvent(event)
 
     def closeEvent(self, event: QCloseEvent) -> None:
         """Cleanly dismiss popup on close and remove event filter."""
-        app = QApplication.instance()
-        if app:
-            try:
-                app.removeEventFilter(self)
-            except Exception:
-                pass
+        self._remove_filter()
         self.hide()
         super().closeEvent(event)
+
+    def _remove_filter(self) -> None:
+        """Safely deregister event filter from QApplication instance."""
+        if getattr(self, "_event_filter_installed", False):
+            self._event_filter_installed = False
+            app = QApplication.instance()
+            if app:
+                try:
+                    app.removeEventFilter(self)
+                except Exception:
+                    pass
+
+    def __del__(self) -> None:
+        try:
+            self._remove_filter()
+        except Exception:
+            pass
 
     def eventFilter(self, watched: QObject | None, event: QEvent | None) -> bool:
         """Intercept clicks to dismiss popover when clicking outside."""

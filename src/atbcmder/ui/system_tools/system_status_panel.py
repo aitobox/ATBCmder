@@ -83,8 +83,8 @@ class CpuHistoryGraphWidget(QWidget):
         super().__init__(parent)
         self._max_points = max_points
         self._history: deque[float] = deque(maxlen=max_points)
-        self.setFixedHeight(70)
-        self.setMinimumWidth(180)
+        self.setFixedHeight(90)
+        self.setMinimumWidth(220)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
     def add_sample(self, value: float) -> None:
@@ -170,8 +170,8 @@ class SystemStatusPanel(QDialog):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("System Status"))
-        self.resize(820, 680)
-        self.setMinimumSize(720, 560)
+        self.resize(1020, 780)
+        self.setMinimumSize(880, 640)
 
         self._total_rx_bytes: int = 0
         self._total_tx_bytes: int = 0
@@ -274,7 +274,7 @@ class SystemStatusPanel(QDialog):
         self.cpu_bar = QProgressBar()
         self.cpu_bar.setRange(0, 100)
         self.cpu_bar.setTextVisible(False)
-        self.cpu_bar.setFixedHeight(8)
+        self.cpu_bar.setFixedHeight(10)
         gauge_line.addWidget(self.cpu_bar, 1)
 
         self.cpu_usage_label = QLabel("0%")
@@ -321,7 +321,7 @@ class SystemStatusPanel(QDialog):
         self.mem_bar = QProgressBar()
         self.mem_bar.setRange(0, 100)
         self.mem_bar.setTextVisible(False)
-        self.mem_bar.setFixedHeight(8)
+        self.mem_bar.setFixedHeight(10)
         layout.addWidget(self.mem_bar)
 
         # Metrics breakdown grid
@@ -379,7 +379,7 @@ class SystemStatusPanel(QDialog):
         self.disk_table.verticalHeader().setVisible(False)
         self.disk_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.disk_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-        self.disk_table.setFixedHeight(115)
+        self.disk_table.setFixedHeight(140)
         layout.addWidget(self.disk_table)
 
         return box

@@ -215,3 +215,75 @@ def test_clean_panel_error_resets_progress(qapp):
     assert panel.scan_button.isEnabled() is True
     assert "Error: Test disk error" in panel.step_label.text()
 
+
+def test_clean_panel_table_sorting_by_headers(qapp):
+    """Verify category_table enables sorting, shows indicator, and sorts items, size, and risk accurately."""
+    panel = CleanPanel()
+    assert panel.category_table.isSortingEnabled() is True
+    header = panel.category_table.horizontalHeader()
+    assert header.sectionsClickable() is True
+    assert header.isSortIndicatorShown() is True
+
+    categories = [
+        CleanCategory(id="cat_c", name="C Logs", risk="warning", items=100, size_bytes=1024 * 100, paths=["/p1"]),
+        CleanCategory(id="cat_a", name="A Cache", risk="safe", items=5, size_bytes=1024 * 1024 * 500, paths=["/p2"]),
+        CleanCategory(id="cat_b", name="B Trash", risk="danger", items=25, size_bytes=1024 * 1024 * 1024 * 2, paths=["/p3"]),
+    ]
+    panel.load_scan_results(categories)
+    assert panel.category_table.rowCount() == 3
+
+    # 1. Sort by Category (Column 0) Ascending
+    panel.category_table.sortByColumn(0, Qt.SortOrder.AscendingOrder)
+    assert [panel.category_table.item(r, 0).text() for r in range(3)] == ["A Cache", "B Trash", "C Logs"]
+
+    # Category (Column 0) Descending
+    panel.category_table.sortByColumn(0, Qt.SortOrder.DescendingOrder)
+    assert [panel.category_table.item(r, 0).text() for r in range(3)] == ["C Logs", "B Trash", "A Cache"]
+
+    # 2. Sort by Items (Column 2) - numeric: 5 < 25 < 100
+    panel.category_table.sortByColumn(2, Qt.SortOrder.AscendingOrder)
+    assert [panel.category_table.item(r, 0).text() for r in range(3)] == ["A Cache", "B Trash", "C Logs"]
+
+    panel.category_table.sortByColumn(2, Qt.SortOrder.DescendingOrder)
+    assert [panel.category_table.item(r, 0).text() for r in range(3)] == ["C Logs", "B Trash", "A Cache"]
+
+    # 3. Sort by Size (Column 3) - numeric bytes: 100KB < 500MB < 2GB
+    panel.category_table.sortByColumn(3, Qt.SortOrder.AscendingOrder)
+    assert [panel.category_table.item(r, 0).text() for r in range(3)] == ["C Logs", "A Cache", "B Trash"]
+
+    panel.category_table.sortByColumn(3, Qt.SortOrder.DescendingOrder)
+    assert [panel.category_table.item(r, 0).text() for r in range(3)] == ["B Trash", "A Cache", "C Logs"]
+
+    # 4. Sort by Risk (Column 1) - Safe (1) < Warning (2) < Danger (3)
+    panel.category_table.sortByColumn(1, Qt.SortOrder.AscendingOrder)
+    assert [panel.category_table.item(r, 0).text() for r in range(3)] == ["A Cache", "C Logs", "B Trash"]
+
+    panel.category_table.sortByColumn(1, Qt.SortOrder.DescendingOrder)
+    assert [panel.category_table.item(r, 0).text() for r in range(3)] == ["B Trash", "C Logs", "A Cache"]
+
+    # 5. Verify toggling checkbox on sorted table correctly selects paths & updates size
+    # After sorting by size descending: Row 0 is "B Trash" (2GB), Row 1 is "A Cache" (500MB), Row 2 is "C Logs" (100KB)
+    panel.category_table.sortByColumn(3, Qt.SortOrder.DescendingOrder)
+    # Check Row 0 ("B Trash")
+    panel.category_table.item(0, 0).setCheckState(Qt.CheckState.Checked)
+    # Uncheck Row 1 ("A Cache")
+    panel.category_table.item(1, 0).setCheckState(Qt.CheckState.Unchecked)
+    # Check Row 2 ("C Logs")
+    panel.category_table.item(2, 0).setCheckState(Qt.CheckState.Checked)
+
+    paths = panel.get_selected_clean_paths()
+    assert "/p3" in paths
+    assert "/p1" in paths
+    assert "/p2" not in paths
+
+    # 6. Test direct user mouse click on header section
+    from PySide6.QtCore import QPoint
+    from PySide6.QtTest import QTest
+    panel.show()
+    pos = QPoint(header.sectionPosition(0) + 10, max(5, header.height() // 2))
+    QTest.mouseClick(header.viewport(), Qt.MouseButton.LeftButton, pos=pos)
+    assert header.sortIndicatorSection() == 0
+
+    panel.close()
+
+

@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import tr
 from atbcmder.core.mole.bridge import MoleBridge
 from atbcmder.core.mole.schemas import CleanCategory, format_bytes
+from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 
 logger = logging.getLogger(__name__)
 
@@ -189,13 +190,17 @@ class CleanPanel(QDialog):
             tr("Size"),
             tr("Description"),
         ])
-        self.category_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
-        self.category_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        self.category_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        self.category_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
-        self.category_table.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
+        header = self.category_table.horizontalHeader()
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
+        header.setSectionsClickable(True)
+        header.setSortIndicatorShown(True)
         self.category_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.category_table.setAlternatingRowColors(True)
+        self.category_table.setSortingEnabled(True)
         self.category_table.itemChanged.connect(self._on_table_item_changed)
         layout.addWidget(self.category_table, 1)
 
@@ -339,7 +344,10 @@ class CleanPanel(QDialog):
     def load_scan_results(self, categories: list[CleanCategory]) -> None:
         self._categories = list(categories)
         self.category_table.blockSignals(True)
+        self.category_table.setSortingEnabled(False)
         self.category_table.setRowCount(len(categories))
+
+        risk_order = {"safe": 1, "warning": 2, "danger": 3}
 
         for row, cat in enumerate(categories):
             # Column 0: Checkbox + Name
@@ -355,9 +363,10 @@ class CleanPanel(QDialog):
             name_item.setData(Qt.ItemDataRole.UserRole, cat.id)
             self.category_table.setItem(row, 0, name_item)
 
-            # Column 1: Risk badge
-            risk_item = QTableWidgetItem(cat.risk.capitalize())
+            # Column 1: Risk badge (severity-weighted numeric sort)
+            risk_item = NumericTableWidgetItem(cat.risk.capitalize())
             risk_item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled)
+            risk_item.setData(Qt.ItemDataRole.UserRole, risk_order.get(cat.risk.lower(), 99))
             if cat.risk == "safe":
                 risk_item.setForeground(QColor("#2e7d32"))  # Green
             elif cat.risk == "warning":
@@ -369,15 +378,17 @@ class CleanPanel(QDialog):
                 risk_item.setForeground(QColor("#c62828"))  # Red
             self.category_table.setItem(row, 1, risk_item)
 
-            # Column 2: Items
-            items_item = QTableWidgetItem(str(cat.items))
+            # Column 2: Items (numeric sort)
+            items_item = NumericTableWidgetItem(str(cat.items))
             items_item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled)
+            items_item.setData(Qt.ItemDataRole.UserRole, cat.items)
             items_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self.category_table.setItem(row, 2, items_item)
 
-            # Column 3: Size
-            size_item = QTableWidgetItem(cat.human_size)
+            # Column 3: Size (numeric sort by raw bytes)
+            size_item = NumericTableWidgetItem(cat.human_size)
             size_item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled)
+            size_item.setData(Qt.ItemDataRole.UserRole, cat.size_bytes)
             size_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self.category_table.setItem(row, 3, size_item)
 
@@ -386,6 +397,7 @@ class CleanPanel(QDialog):
             desc_item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled)
             self.category_table.setItem(row, 4, desc_item)
 
+        self.category_table.setSortingEnabled(True)
         self.category_table.blockSignals(False)
         self._update_total_size()
 
@@ -511,7 +523,9 @@ class CleanPanel(QDialog):
         # Clear stale categories so user cannot re-execute deletion on removed items
         self._categories = []
         self.category_table.blockSignals(True)
+        self.category_table.setSortingEnabled(False)
         self.category_table.setRowCount(0)
+        self.category_table.setSortingEnabled(True)
         self.category_table.blockSignals(False)
         self.total_size_label.setText(tr("Cleaned: %1").replace("%1", format_bytes(freed_bytes)))
         self.execute_button.setEnabled(False)

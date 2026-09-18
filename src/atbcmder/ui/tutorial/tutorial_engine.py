@@ -403,20 +403,57 @@ class TutorialEngine(QObject):
                 or getattr(self._main_window, "main_toolbar", None)
             )
         if target_name == "menu_view":
-            # The &Show menu contains view-mode actions (TreeView, HorizontalPanels, etc.)
             show_menu = getattr(self._main_window, "show_menu", None)
             if show_menu is not None and isinstance(show_menu, QWidget):
                 return show_menu
-            # Fallback: use main_toolbar so something visible is highlighted
+            menubar = getattr(self._main_window, "menuBar", None)
+            if callable(menubar):
+                mb = menubar()
+                if mb is not None:
+                    # Language-independent: inspect actions inside each menu for View commands
+                    for act in mb.actions():
+                        menu = act.menu()
+                        if menu is not None:
+                            for sub_act in menu.actions():
+                                cmd = getattr(sub_act, "_cm_command", "") or sub_act.objectName()
+                                if any(k in cmd for k in ("TreeView", "HorizontalPanels", "BriefView")):
+                                    return menu
+                    try:
+                        from atbcmder.core.i18n import tr
+                        translated_show = tr("&Show").replace("&", "").strip().lower()
+                        for act in mb.actions():
+                            if act.text().replace("&", "").strip().lower() == translated_show:
+                                if act.menu() is not None:
+                                    return act.menu()
+                    except Exception:
+                        pass
             return getattr(self._main_window, "main_toolbar", None)
 
         if target_name in ("menu_tools", "tools_menu"):
             tools_menu = getattr(self._main_window, "tools_menu", None)
-            if tools_menu is not None and isinstance(tools_menu, QWidget) and tools_menu.isVisible():
+            if tools_menu is not None and isinstance(tools_menu, QWidget):
                 return tools_menu
-            status_bar = getattr(self._main_window, "status_bar_widget", None)
-            if status_bar is not None and isinstance(status_bar, QWidget) and status_bar.isVisible():
-                return status_bar
+            menubar = getattr(self._main_window, "menuBar", None)
+            if callable(menubar):
+                mb = menubar()
+                if mb is not None:
+                    # Language-independent: inspect actions inside each menu for Tools commands
+                    for act in mb.actions():
+                        menu = act.menu()
+                        if menu is not None:
+                            for sub_act in menu.actions():
+                                cmd = getattr(sub_act, "_cm_command", "") or sub_act.objectName()
+                                if any(k in cmd for k in ("DiskUsage", "SystemClean", "AppUninstall", "SystemStatus")):
+                                    return menu
+                    try:
+                        from atbcmder.core.i18n import tr
+                        translated_tools = tr("&Tools").replace("&", "").strip().lower()
+                        for act in mb.actions():
+                            if act.text().replace("&", "").strip().lower() == translated_tools:
+                                if act.menu() is not None:
+                                    return act.menu()
+                    except Exception:
+                        pass
             return getattr(self._main_window, "main_toolbar", None)
 
         if target_name == "status_bar_widget":
@@ -487,6 +524,102 @@ class TutorialEngine(QObject):
         widget = self._resolve_target_widget(target_name)
         if widget is None or not isinstance(widget, QWidget):
             return None
+
+        # If target widget is a QMenu attached to QMenuBar (e.g. tools_menu, show_menu),
+        # resolve its item rectangle on the menubar rather than the unmapped popup widget.
+        from PySide6.QtWidgets import QMenu, QMenuBar
+        if isinstance(widget, QMenu):
+            menubar = getattr(self._main_window, "menuBar", None)
+            if callable(menubar):
+                menubar = menubar()
+            if menubar is not None and isinstance(menubar, QMenuBar):
+                action = widget.menuAction()
+                if action in menubar.actions():
+                    action_rect = menubar.actionGeometry(action)
+                    if action_rect.isValid() and not action_rect.isEmpty() and not menubar.isNativeMenuBar():
+                        top_left = menubar.mapTo(self._main_window, action_rect.topLeft())
+                        rect = QRect(top_left, action_rect.size())
+                        if rect.isValid() and not rect.isEmpty():
+                            return rect
+                    import re
+                    import sys
+
+                    is_mac = sys.platform == "darwin" and menubar.isNativeMenuBar()
+
+                    def clean_title(title: str) -> str:
+                        t = title.replace("&", "").strip()
+                        return re.sub(r"\([A-Za-z0-9]\)$", "", t).strip()
+
+                    if is_mac:
+                        # 1. Dynamically query Cocoa's live system menu bar for the exact NSMenuItem position
+                        try:
+                            from AppKit import NSApplication
+                            ns_app = NSApplication.sharedApplication()
+                            main_menu = ns_app.mainMenu() if ns_app else None
+                            if main_menu is not None:
+                                clean_target = clean_title(action.text()).lower()
+                                vis_items = [it for it in main_menu.itemArray() if not it.isHidden()]
+                                matched_item = None
+
+                                # Priority 1: Exact title match with localized action.text()
+                                for item in vis_items:
+                                    it_title = clean_title(item.title()).lower()
+                                    if it_title == clean_target:
+                                        matched_item = item
+                                        break
+
+                                # Priority 2: Submenu inspection (compare sub-item titles)
+                                if matched_item is None and widget is not None:
+                                    widget_sub_titles = [clean_title(a.text()).lower() for a in widget.actions() if a.text()]
+                                    for item in vis_items:
+                                        submenu = item.submenu()
+                                        if submenu is not None:
+                                            sub_titles = [clean_title(s.title()).lower() for s in submenu.itemArray() if s.title()]
+                                            if sum(1 for st in widget_sub_titles if st in sub_titles) >= 2:
+                                                matched_item = item
+                                                break
+
+                                # Priority 3: Visible actions index match (item 0 in Cocoa is Apple menu)
+                                if matched_item is None:
+                                    vis_actions = [a for a in menubar.actions() if a.isVisible() and a.text() != "Edit"]
+                                    if action in vis_actions:
+                                        act_idx = vis_actions.index(action)
+                                        if len(vis_items) > act_idx + 1:
+                                            matched_item = vis_items[act_idx + 1]
+
+                                if matched_item is not None:
+                                    frame = matched_item.accessibilityFrame()
+                                    if frame.size.width > 0:
+                                        screen_x = float(frame.origin.x)
+                                        screen_w = float(frame.size.width)
+                                        screen_h = float(frame.size.height) if frame.size.height > 0 else 25.0
+                                        screen_y = 0.0
+
+                                        win_global_pos = self._main_window.mapToGlobal(QPoint(0, 0))
+                                        rel_x = int(round(screen_x - win_global_pos.x()))
+                                        rel_y = int(round(screen_y - win_global_pos.y()))
+                                        target_w = int(round(screen_w))
+                                        target_h = int(round(screen_h))
+
+                                        return QRect(rel_x, rel_y, target_w, target_h)
+                        except Exception as e:
+                            logger.debug("Failed to dynamically query macOS menu item accessibilityFrame: %s", e)
+
+                    # Fallback (non-macOS or when dynamic Cocoa query is unavailable):
+                    fm = menubar.fontMetrics()
+                    x_offset = 8
+                    target_w = 48
+                    for act in menubar.actions():
+                        if not act.isVisible():
+                            continue
+                        txt = clean_title(act.text())
+                        w = fm.horizontalAdvance(txt) + 16
+                        if act is action:
+                            target_w = max(w, 36)
+                            break
+                        x_offset += w
+                    menu_h = menubar.height() if menubar.height() > 0 else 24
+                    return QRect(x_offset, 0, target_w, menu_h)
 
         try:
             top_left = widget.mapTo(self._main_window, QPoint(0, 0))

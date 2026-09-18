@@ -30,6 +30,36 @@ if TYPE_CHECKING:
     pass
 
 
+class NativeMenuHighlight(QWidget):
+    """
+    Floating highlight badge rendered directly over the macOS native menu bar item.
+    """
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(
+            parent,
+            Qt.WindowType.FramelessWindowHint
+            | Qt.WindowType.WindowStaysOnTopHint
+            | Qt.WindowType.ToolTip,
+        )
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground, True)
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        rect = QRectF(self.rect()).adjusted(2.0, 2.0, -2.0, -2.0)
+        # Soft outer glow
+        p.setPen(QPen(QColor(59, 130, 246, 120), 4.0))
+        p.drawRoundedRect(rect, 6.0, 6.0)
+        # Sharp accent border
+        p.setPen(QPen(QColor(59, 130, 246, 240), 2.0))
+        p.setBrush(QColor(59, 130, 246, 40))
+        p.drawRoundedRect(rect, 6.0, 6.0)
+
+
 class TutorialOverlay(QWidget):
     """
     Spotlight overlay widget masking the main interface and highlighting target elements.
@@ -55,6 +85,8 @@ class TutorialOverlay(QWidget):
         self._reminder_active: bool = False
         self._pressed_in_target: bool = False
         self._pressed_target_widget: Optional[QWidget] = None
+        self._native_highlight: Optional[NativeMenuHighlight] = None
+        self._is_native_menu_target: bool = False
 
         # Floating callout card
         self.card = TutorialCard(self)
@@ -75,12 +107,28 @@ class TutorialOverlay(QWidget):
         if self.mode == "observe":
             self.setFocus(Qt.FocusReason.OtherFocusReason)
 
+    def hideEvent(self, event: QEvent) -> None:
+        super().hideEvent(event)
+        if self._native_highlight is not None:
+            self._native_highlight.hide()
+
+    def closeEvent(self, event: QEvent) -> None:
+        super().closeEvent(event)
+        if self._native_highlight is not None:
+            self._native_highlight.close()
+            self._native_highlight = None
+
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         """Keep overlay geometry synchronized with parent widget."""
-        if watched is self.parentWidget() and event.type() == QEvent.Type.Resize:
+        if watched is self.parentWidget() and event.type() in (QEvent.Type.Resize, QEvent.Type.Move):
             parent = self.parentWidget()
             if parent:
                 self.setGeometry(parent.rect())
+                self.reposition_card()
+                if self._is_native_menu_target and self._native_highlight and self.target_rect:
+                    parent_win = self.parentWidget() or self
+                    global_x = parent_win.mapToGlobal(QPoint(self.target_rect.x(), 0)).x()
+                    self._native_highlight.move(global_x - 4, 0)
         return super().eventFilter(watched, event)
 
     def set_target_rect(
@@ -101,6 +149,30 @@ class TutorialOverlay(QWidget):
         self.placement = placement
         self._pressed_in_target = False
         self._pressed_target_widget = None
+
+        is_native_menu = rect is not None and rect.bottom() <= 0
+        self._is_native_menu_target = is_native_menu
+
+        if is_native_menu:
+            import sys
+            if sys.platform == "darwin":
+                if self._native_highlight is None:
+                    self._native_highlight = NativeMenuHighlight()
+                parent_win = self.parentWidget() or self
+                global_x = parent_win.mapToGlobal(QPoint(rect.x(), 0)).x()
+                pad_x = 4
+                self._native_highlight.setGeometry(
+                    global_x - pad_x,
+                    0,
+                    rect.width() + pad_x * 2,
+                    max(rect.height(), 26),
+                )
+                self._native_highlight.show()
+                self._native_highlight.raise_()
+        else:
+            if self._native_highlight is not None:
+                self._native_highlight.hide()
+
         self.reposition_card()
         self.update()
         # Grab keyboard focus in observe mode so keyPressEvent can intercept
@@ -115,8 +187,11 @@ class TutorialOverlay(QWidget):
         self.target_rect = None
         self.mode = "observe"
         self.placement = "center"
+        self._is_native_menu_target = False
         self._pressed_in_target = False
         self._pressed_target_widget = None
+        if self._native_highlight is not None:
+            self._native_highlight.hide()
         self.reposition_card()
         self.update()
 
@@ -221,6 +296,27 @@ class TutorialOverlay(QWidget):
 
         if self.target_rect is None or not self.target_rect.isValid():
             painter.fillRect(self.rect(), mask_color)
+            return
+
+        # Target is outside / above the window (native macOS menu bar item)
+        if self._is_native_menu_target:
+            painter.fillRect(self.rect(), mask_color)
+
+            center_x = float(self.target_rect.center().x())
+            beacon_w = 40.0
+            arrow_w = 14.0
+            arrow_h = 7.0
+
+            # Glowing accent line at the top border directly under the native menu item
+            painter.fillRect(QRectF(center_x - beacon_w / 2.0, 0, beacon_w, 3.0), QColor(59, 130, 246, 220))
+
+            # Small arrow pointing upward to the native menu item
+            arrow = QPainterPath()
+            arrow.moveTo(center_x - arrow_w / 2.0, arrow_h + 3.0)
+            arrow.lineTo(center_x, 3.0)
+            arrow.lineTo(center_x + arrow_w / 2.0, arrow_h + 3.0)
+            arrow.closeSubpath()
+            painter.fillPath(arrow, QColor(59, 130, 246, 240))
             return
 
         pad = self._padding

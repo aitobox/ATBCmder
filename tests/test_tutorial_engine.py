@@ -276,6 +276,27 @@ def test_tutorial_engine_target_resolution(qtbot):
     assert rect_mid is not None
     assert rect_mid.width() == 20
 
+    # Test menu_tools and menu_view attached to menuBar
+    tools_menu = win.menuBar().addMenu("&Tools")
+    win.tools_menu = tools_menu
+    show_menu = win.menuBar().addMenu("&Show")
+    win.show_menu = show_menu
+    win.menuBar().setNativeMenuBar(False)
+    win.show()
+
+    s_tools = TutorialStep("tools_step", "ch_tools", "Tools", "Desc", "menu_tools", "observe")
+    rect_tools = engine.resolve_target_rect(s_tools)
+    assert rect_tools is not None
+    assert rect_tools.isValid()
+    assert not rect_tools.isEmpty()
+
+    s_show = TutorialStep("show_step", "ch_views", "Show", "Desc", "menu_view", "interactive")
+    rect_show = engine.resolve_target_rect(s_show)
+    assert rect_show is not None
+    assert rect_show.isValid()
+    assert not rect_show.isEmpty()
+    assert rect_tools.x() != rect_show.x()
+
     # Test window_center / center -> None
     s_center = TutorialStep("10", "c", "t", "d", "window_center", "observe")
     assert engine.resolve_target_rect(s_center) is None
@@ -512,4 +533,54 @@ def test_tutorial_engine_nav_drive_completion(qtbot):
     engine.handle_command_executed("cm_RightOpenDrives")
     qtbot.wait(500)
     assert engine.current_index == 1
+
+
+def test_tutorial_engine_menu_tools_steps_resolution(qtbot):
+    """Verify that steps 25, 26, 27 (disk_analyzer, system_cleaner, app_uninstaller) resolve to Tools menu bar item."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    # Add mock status_bar_widget to ensure menu_tools does NOT fall back to status bar
+    status_bar = QWidget(win)
+    status_bar.setGeometry(800, 0, 150, 25)
+    win.status_bar_widget = status_bar
+
+    # Add Tools and Show menus to menuBar
+    menubar = win.menuBar()
+    menubar.setNativeMenuBar(False)
+    tools_menu = menubar.addMenu("&Tools")
+    win.tools_menu = tools_menu
+    win.show()
+
+    engine = TutorialEngine(win)
+    all_steps = engine._steps
+    step_dict = {s.id: s for s in all_steps}
+
+    # Step 24: system_status targets status_bar_widget
+    step_24 = step_dict["system_status"]
+    rect_24 = engine.resolve_target_rect(step_24)
+    assert rect_24 is not None
+    assert rect_24 == status_bar.geometry()
+
+    # Steps 25, 26, 27: disk_analyzer, system_cleaner, app_uninstaller
+    step_25 = step_dict["disk_analyzer"]
+    step_26 = step_dict["system_cleaner"]
+    step_27 = step_dict["app_uninstaller"]
+
+    rect_25 = engine.resolve_target_rect(step_25)
+    rect_26 = engine.resolve_target_rect(step_26)
+    rect_27 = engine.resolve_target_rect(step_27)
+
+    # All three must resolve to valid, non-empty rectangles
+    assert rect_25 is not None and rect_25.isValid() and not rect_25.isEmpty()
+    assert rect_26 is not None and rect_26.isValid() and not rect_26.isEmpty()
+    assert rect_27 is not None and rect_27.isValid() and not rect_27.isEmpty()
+
+    # All three must highlight the SAME Tools menu bar item
+    assert rect_25 == rect_26 == rect_27
+
+    # Must NOT point to status_bar_widget
+    assert rect_25 != rect_24
+    assert not rect_25.intersects(status_bar.geometry())
+
 

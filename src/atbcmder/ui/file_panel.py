@@ -1909,19 +1909,14 @@ class FilePanel(QWidget):
 
         menu.exec(self.tab_widget.tabBar().mapToGlobal(pos))
 
-    def _show_context_menu(
+    def _create_context_menu(
         self,
-        pos: QPoint,
         background: bool = False,
         target_path: str | None = None,
-    ) -> QMenu | None:
-        """Create and display directory/file context menu for FilePanel."""
-        window = self.window()
-        if hasattr(window, "show_context_menu") and not target_path:
-            window.show_context_menu(pos, self, background=background)
-            return None
-
+    ) -> QMenu:
+        """Create directory/file context menu for FilePanel without displaying it."""
         from PySide6.QtWidgets import QMenu
+        window = self.window()
         menu = QMenu(self)
         dir_to_analyze: str | None = target_path
 
@@ -1956,7 +1951,24 @@ class FilePanel(QWidget):
                 act_analyze = menu.addAction(tr("Analyze Disk Usage..."))
                 act_analyze.triggered.connect(lambda: self.analyze_disk_usage(curr))
 
-        menu.exec(pos)
+        return menu
+
+    def _show_context_menu(
+        self,
+        pos: QPoint | None = None,
+        background: bool = False,
+        target_path: str | None = None,
+        exec_menu: bool = True,
+    ) -> QMenu | None:
+        """Create and display directory/file context menu for FilePanel."""
+        window = self.window()
+        if hasattr(window, "show_context_menu") and not target_path:
+            window.show_context_menu(pos, self, background=background)
+            return None
+
+        menu = self._create_context_menu(background=background, target_path=target_path)
+        if exec_menu and pos is not None:
+            menu.exec(pos)
         return menu
 
     def analyze_disk_usage(self, target_path: str | None = None) -> Any:

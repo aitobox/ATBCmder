@@ -167,11 +167,13 @@ def test_file_panel_context_menu_analyze_action(qapp, tmp_path):
     sub_dir.mkdir()
 
     panel = FilePanel(initial_path=str(tmp_path))
-    menu = panel._show_context_menu(QPoint(0, 0), background=False, target_path=str(sub_dir))
+    with patch.object(QMenu, "exec"):
+        menu = panel._show_context_menu(QPoint(0, 0), background=False, target_path=str(sub_dir), exec_menu=False)
     assert menu is not None
 
     actions = [a.text().replace("&", "") for a in menu.actions()]
     assert any("Analyze Disk Usage" in a for a in actions)
+
 
 
 def test_main_window_disk_analyzer_menu(qapp):

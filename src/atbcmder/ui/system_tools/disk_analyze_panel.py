@@ -406,6 +406,11 @@ class DiskAnalyzePanel(QDialog):
         self.btn_open_in_panel.clicked.connect(self._on_open_in_panel)
         actions_layout.addWidget(self.btn_open_in_panel)
 
+        self.btn_export = QPushButton(tr("Export Report..."), bottom_frame)
+        self.btn_export.setEnabled(False)
+        self.btn_export.clicked.connect(self._on_export_report_clicked)
+        actions_layout.addWidget(self.btn_export)
+
         self.btn_close = QPushButton(tr("Close"), bottom_frame)
         self.btn_close.clicked.connect(self.accept)
         actions_layout.addWidget(self.btn_close)
@@ -494,6 +499,105 @@ class DiskAnalyzePanel(QDialog):
         self.status_label.setText(tr("Analysis complete."))
         self.btn_analyze.setEnabled(True)
         self.btn_refresh.setEnabled(True)
+        self.btn_export.setEnabled(tree is not None and bool(tree.nodes))
+
+    def _on_export_report_clicked(self) -> None:
+        """Export current disk analysis results to CSV or TXT format."""
+        if not self._current_tree:
+            return
+
+        import time
+        default_filename = f"disk_report_{int(time.time())}.csv"
+        file_path, selected_filter = QFileDialog.getSaveFileName(
+            self,
+            tr("Export Disk Analysis Report"),
+            default_filename,
+            tr("CSV Files (*.csv);;Text Report (*.txt);;All Files (*)")
+        )
+        if not file_path:
+            return
+
+        is_csv = file_path.lower().endswith(".csv") or "CSV" in selected_filter
+        try:
+            if is_csv:
+                self.export_to_csv(file_path)
+            else:
+                self.export_to_txt(file_path)
+            QMessageBox.information(
+                self,
+                tr("Export Successful"),
+                tr("Disk analysis report saved to:\n%1").replace("%1", file_path),
+            )
+        except Exception as exc:
+            logger.error("Failed to export report: %s", exc)
+            QMessageBox.warning(
+                self,
+                tr("Export Failed"),
+                tr("Could not write report file:\n%1").replace("%1", str(exc)),
+            )
+
+    def export_to_csv(self, file_path: str) -> None:
+        """Write all analyzed nodes recursively to a CSV file."""
+        import csv
+        if not self._current_tree:
+            return
+
+        rows = []
+        total = self._current_tree.total_bytes or 1
+
+        def _collect(nodes: list[AnalyzeNode]):
+            for n in nodes:
+                pct = (n.bytes / total) * 100
+                rows.append([
+                    n.path,
+                    os.path.basename(n.path) or n.path,
+                    "file" if n.is_file else "directory",
+                    n.bytes,
+                    n.human_size,
+                    f"{pct:.1f}%",
+                    len(n.children) if not n.is_file else 1,
+                ])
+                if n.children:
+                    _collect(n.children)
+
+        _collect(self._current_tree.nodes)
+
+        with open(file_path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["Path", "Name", "Type", "Size (Bytes)", "Human Size", "Percentage", "Item Count"])
+            writer.writerows(rows)
+
+    def export_to_txt(self, file_path: str) -> None:
+        """Write formatted summary report to a text file."""
+        if not self._current_tree:
+            return
+
+        lines = [
+            "============================================================",
+            " ATBCmder Disk Usage Analysis Report",
+            f" Target Path : {self.target_path}",
+            f" Total Size  : {self._current_tree.human_size} ({self._current_tree.total_bytes} bytes)",
+            f" Top-level Items : {len(self._current_tree.nodes)}",
+            "============================================================\n",
+        ]
+
+        if self._current_tree.insights:
+            lines.append("--- Insights & Recommendations ---")
+            for insight in self._current_tree.insights:
+                lines.append(f"- {insight}")
+            lines.append("")
+
+        lines.append("--- Direct Children ---")
+        lines.append(f"{'Type':<6} {'Size':<12} {'Percent':<8} {'Path'}")
+        lines.append("-" * 60)
+        total = self._current_tree.total_bytes or 1
+        for n in self._current_tree.nodes:
+            item_type = "[FILE]" if n.is_file else "[DIR]"
+            pct = (n.bytes / total) * 100
+            lines.append(f"{item_type:<6} {n.human_size:<12} {pct:5.1f}%  {n.path}")
+
+        with open(file_path, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
 
     def _on_analyze_ready(self, tree: AnalyzeTree) -> None:
         """Slot for MoleBridge.analyze_ready."""

@@ -185,3 +185,43 @@ def test_main_window_disk_analyzer_menu(qapp):
         window.cmd_DiskUsageAnalyzer()
         assert mock_open.called
     window.close()
+
+
+def test_disk_analyze_panel_export_csv_and_txt(qapp, tmp_path):
+    """Verify exporting disk analysis tree to CSV and TXT files."""
+    panel = DiskAnalyzePanel(target_path=str(tmp_path))
+    assert panel.btn_export.isEnabled() is False
+
+    child1 = AnalyzeNode(path=str(tmp_path / "doc.txt"), bytes=1024, is_file=True)
+    child2 = AnalyzeNode(path=str(tmp_path / "sub"), bytes=4096, is_file=False)
+    tree = AnalyzeTree(
+        root=str(tmp_path),
+        total_bytes=5120,
+        nodes=[child1, child2],
+        insights=["Found large files in sub"],
+    )
+
+    panel.set_tree_data(tree)
+    assert panel.btn_export.isEnabled() is True
+
+    # 1. Export CSV
+    csv_file = tmp_path / "report.csv"
+    panel.export_to_csv(str(csv_file))
+    assert csv_file.exists()
+    content = csv_file.read_text(encoding="utf-8")
+    assert "Path,Name,Type,Size (Bytes),Human Size,Percentage,Item Count" in content
+    assert "doc.txt" in content
+    assert "1024" in content
+    assert "sub" in content
+
+    # 2. Export TXT
+    txt_file = tmp_path / "report.txt"
+    panel.export_to_txt(str(txt_file))
+    assert txt_file.exists()
+    txt_content = txt_file.read_text(encoding="utf-8")
+    assert "ATBCmder Disk Usage Analysis Report" in txt_content
+    assert "Found large files in sub" in txt_content
+    assert "doc.txt" in txt_content
+
+    panel.close()
+

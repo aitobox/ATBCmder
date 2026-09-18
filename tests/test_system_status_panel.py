@@ -24,7 +24,7 @@ from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
 
 
 def test_main_window_has_status_widget(qapp, monkeypatch):
-    """Verify status bar widget is mounted on main toolbar."""
+    """Verify status bar widget is mounted on main toolbar and visible."""
     # Prevent background process spawning during test
     from atbcmder.core.mole.bridge import MoleBridge
     monkeypatch.setattr(MoleBridge.instance(), "start_status_watch", MagicMock(return_value=True))
@@ -34,6 +34,35 @@ def test_main_window_has_status_widget(qapp, monkeypatch):
     assert window.status_bar_widget is not None
     # Check that status_bar_widget is on the main toolbar
     assert window.status_bar_widget.parent() is not None
+    window.show()
+    qapp.processEvents()
+    assert window.status_bar_widget.isVisible()
+    window.close()
+
+
+def test_main_window_status_widget_visibility_and_toggle(qapp, monkeypatch):
+    """Verify status widget can be hidden via hide_requested and restored via cmd_VisSystemStatus."""
+    from atbcmder.core.mole.bridge import MoleBridge
+    monkeypatch.setattr(MoleBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+
+    window = MainWindow()
+    window.show()
+    qapp.processEvents()
+    assert window.status_bar_widget.isVisible()
+    assert window._act_show_status_widget.isChecked()
+
+    # Request hide via widget context menu
+    window.status_bar_widget._on_hide_clicked()
+    qapp.processEvents()
+    assert not window.status_bar_widget.isVisible()
+    assert not window._act_show_status_widget.isChecked()
+
+    # Re-enable via View / Show menu command
+    window.cmd_VisSystemStatus()
+    qapp.processEvents()
+    assert window.status_bar_widget.isVisible()
+    assert window._act_show_status_widget.isChecked()
+    window.close()
 
 
 def test_main_window_tools_menu_and_action(qapp, monkeypatch):

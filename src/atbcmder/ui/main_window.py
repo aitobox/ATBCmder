@@ -603,6 +603,7 @@ class MainWindow(QMainWindow):
         # Setup status bar widget on toolbar
         from .system_tools.status_bar_widget import StatusBarWidget
         self.status_bar_widget = StatusBarWidget(self.main_toolbar)
+        self._status_widget_visible = True
         self._system_status_panel = None
         self._disk_analyze_panel = None
         self._clean_panel = None
@@ -613,6 +614,7 @@ class MainWindow(QMainWindow):
         self._mole_bridge = MoleBridge.instance()
         self._mole_bridge.status_updated.connect(self.status_bar_widget.update_status)
         self.status_bar_widget.open_full_requested.connect(self._open_system_status_panel)
+        self.status_bar_widget.hide_requested.connect(self._on_status_widget_hide_requested)
         self._mole_bridge.start_status_watch()
 
         # Initialize menu actions
@@ -1253,14 +1255,20 @@ class MainWindow(QMainWindow):
 
         # Mount status_bar_widget to the right side of main_toolbar
         if hasattr(self, "status_bar_widget") and self.status_bar_widget is not None:
-            spacer = QWidget(self.main_toolbar)
-            spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-            act_spacer = self.main_toolbar.addWidget(spacer)
-            if act_spacer:
-                act_spacer.setProperty("is_status_spacer", True)
-            act_status = self.main_toolbar.addWidget(self.status_bar_widget)
-            if act_status:
-                act_status.setProperty("is_status_widget", True)
+            if getattr(self, "_status_widget_visible", True):
+                spacer = QWidget(self.main_toolbar)
+                spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+                act_spacer = self.main_toolbar.addWidget(spacer)
+                if act_spacer:
+                    act_spacer.setProperty("is_status_spacer", True)
+                self.status_bar_widget.show()
+                act_status = self.main_toolbar.addWidget(self.status_bar_widget)
+                if act_status:
+                    act_status.setProperty("is_status_widget", True)
+                    act_status.setVisible(True)
+                self.status_bar_widget.setVisible(True)
+            else:
+                self.status_bar_widget.hide()
 
         # Position license badge at the far right of the toolbar
         self._position_license_badge()
@@ -1789,6 +1797,12 @@ class MainWindow(QMainWindow):
         act_show_toolbar.triggered.connect(self.cmd_VisButtonbar)
         show_menu.addAction(act_show_toolbar)
         add_act("cm_VisButtonbar", act_show_toolbar)
+
+        self._act_show_status_widget = QAction(tr("Show System Status in Toolbar"), self, checkable=True)
+        self._act_show_status_widget.setChecked(getattr(self, "_status_widget_visible", True))
+        self._act_show_status_widget.triggered.connect(self.cmd_VisSystemStatus)
+        show_menu.addAction(self._act_show_status_widget)
+        add_act("cm_VisSystemStatus", self._act_show_status_widget)
 
         act_show_semantic = QAction(tr("Show/Hide Semantic Command"), self, checkable=True)
         act_show_semantic.setChecked(
@@ -7103,6 +7117,20 @@ class MainWindow(QMainWindow):
     def cmd_SystemStatus(self) -> None:
         """Open system status panel dialog."""
         self._open_system_status_panel()
+
+    def cmd_VisSystemStatus(self) -> None:
+        """Toggle visibility of System Status capsule widget in toolbar."""
+        self._status_widget_visible = not getattr(self, "_status_widget_visible", True)
+        if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
+            self._act_show_status_widget.setChecked(self._status_widget_visible)
+        self.populate_toolbar()
+
+    def _on_status_widget_hide_requested(self) -> None:
+        """Handle request to hide status bar widget from its context menu."""
+        self._status_widget_visible = False
+        if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
+            self._act_show_status_widget.setChecked(False)
+        self.populate_toolbar()
 
     def _open_system_status_panel(self) -> None:
         """Open or activate SystemStatusPanel dialog."""

@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
-from PySide6.QtCore import QPoint, QRect, Qt, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, Signal
 from PySide6.QtGui import QCloseEvent, QContextMenuEvent, QGuiApplication, QMouseEvent
 from PySide6.QtWidgets import (
     QFrame,
@@ -37,8 +37,8 @@ class StatusBarWidget(QWidget):
         super().__init__(parent)
         self._last_snapshot: Optional[StatusSnapshot] = None
 
-        self.setMinimumWidth(235)
-        self.setMaximumWidth(280)
+        self.setMinimumWidth(240)
+        self.setMaximumWidth(320)
         self.setFixedHeight(28)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
@@ -142,6 +142,23 @@ class StatusBarWidget(QWidget):
         layout.addWidget(self.net_label)
 
         self.setToolTip(tr("System Status (Click for details)"))
+
+        # Install event filter to capture clicks and context menu anywhere on the capsule
+        self.container.installEventFilter(self)
+        for child in self.container.findChildren(QWidget):
+            child.installEventFilter(self)
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        """Forward mouse clicks and context menu events from child widgets."""
+        if event.type() == QEvent.Type.MouseButtonPress:
+            if isinstance(event, QMouseEvent) and event.button() == Qt.MouseButton.LeftButton:
+                self.toggle_popup()
+                return True
+        elif event.type() == QEvent.Type.ContextMenu:
+            if isinstance(event, QContextMenuEvent):
+                self.contextMenuEvent(event)
+                return True
+        return super().eventFilter(watched, event)
 
     def _style_bar(self, bar: QProgressBar, percent: float) -> None:
         """Apply adaptive threshold coloring to mini progress bar."""

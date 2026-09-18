@@ -45,6 +45,19 @@ func TestScanCleanableWithHome(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// 4. Create mock homebrew, cocoapods, docker
+	hbDir := filepath.Join(tempHome, "Library", "Caches", "Homebrew")
+	os.MkdirAll(hbDir, 0755)
+	os.WriteFile(filepath.Join(hbDir, "bottle.tar.gz"), []byte("homebrew bottle"), 0644)
+
+	cpDir := filepath.Join(tempHome, "Library", "Caches", "CocoaPods")
+	os.MkdirAll(cpDir, 0755)
+	os.WriteFile(filepath.Join(cpDir, "pod.zip"), []byte("cocoapods pod"), 0644)
+
+	dkDir := filepath.Join(tempHome, "Library", "Caches", "com.docker.docker")
+	os.MkdirAll(dkDir, 0755)
+	os.WriteFile(filepath.Join(dkDir, "docker.cache"), []byte("docker cache data"), 0644)
+
 	res, err := ScanCleanableWithHome(tempHome)
 	if err != nil {
 		t.Fatalf("ScanCleanableWithHome failed: %v", err)
@@ -54,21 +67,45 @@ func TestScanCleanableWithHome(t *testing.T) {
 		t.Errorf("expected type clean_scan, got %s", res.Type)
 	}
 
-	if len(res.Categories) != 5 {
-		t.Errorf("expected 5 categories, got %d", len(res.Categories))
+	if len(res.Categories) != 8 {
+		t.Errorf("expected 8 categories, got %d", len(res.Categories))
 	}
 
 	// Check caches category
-	var foundCache, foundTrash, foundDev bool
+	var foundCache, foundTrash, foundDev, foundHB, foundCP, foundDK bool
 	for _, c := range res.Categories {
 		switch c.ID {
+		case "homebrew_cache":
+			if c.SizeBytes > 0 && len(c.Paths) > 0 {
+				foundHB = true
+			}
+			if !c.Selected {
+				t.Errorf("expected homebrew_cache to be selected by default")
+			}
+		case "cocoapods_cache":
+			if c.SizeBytes > 0 && len(c.Paths) > 0 {
+				foundCP = true
+			}
+			if !c.Selected {
+				t.Errorf("expected cocoapods_cache to be selected by default")
+			}
+		case "docker_cache":
+			if c.SizeBytes > 0 && len(c.Paths) > 0 {
+				foundDK = true
+			}
+			if c.Risk != "warning" {
+				t.Errorf("expected docker_cache risk to be warning, got %s", c.Risk)
+			}
+			if c.Selected {
+				t.Errorf("expected docker_cache to be unselected by default")
+			}
 		case "user_caches":
 			if c.SizeBytes > 0 && len(c.Paths) > 0 {
 				foundCache = true
 			}
 			for _, p := range c.Paths {
-				if filepath.Base(p) == "pip" {
-					t.Errorf("expected pip cache to be excluded from user_caches, found %s", p)
+				if filepath.Base(p) == "pip" || filepath.Base(p) == "Homebrew" || filepath.Base(p) == "CocoaPods" || filepath.Base(p) == "com.docker.docker" {
+					t.Errorf("expected %s to be excluded from user_caches", p)
 				}
 			}
 			if !c.Selected {
@@ -108,6 +145,15 @@ func TestScanCleanableWithHome(t *testing.T) {
 	}
 	if !foundDev {
 		t.Errorf("dev_artifacts not detected properly")
+	}
+	if !foundHB {
+		t.Errorf("homebrew_cache not detected properly")
+	}
+	if !foundCP {
+		t.Errorf("cocoapods_cache not detected properly")
+	}
+	if !foundDK {
+		t.Errorf("docker_cache not detected properly")
 	}
 }
 

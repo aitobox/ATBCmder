@@ -10479,3 +10479,22 @@ msgstr "已成功清理 %1 的残留文件 (释放空间 %2)。"
 msgid "Uninstall Failed"
 msgstr "卸载失败"
 
+msgid "Homebrew Caches"
+msgstr "Homebrew 缓存"
+
+msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+msgstr "Homebrew 下载的预编译 bottle 包和 git 仓库缓存"
+
+msgid "CocoaPods Caches"
+msgstr "CocoaPods 缓存"
+
+msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
+msgstr "CocoaPods 下载的 iOS/macOS pod 依赖缓存"
+
+msgid "Docker Data & Caches"
+msgstr "Docker 数据与缓存"
+
+msgid "Docker build caches, temporary logs, and container caches"
+msgstr "Docker 构建缓存、临时日志及容器缓存"
+
+

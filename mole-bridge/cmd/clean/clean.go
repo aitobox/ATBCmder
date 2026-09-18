@@ -61,6 +61,9 @@ func ScanCleanableWithHome(homeDir string) (*CleanScanResult, error) {
 		scanTrash(homeDir),
 		scanLogs(homeDir),
 		scanBrowserCaches(homeDir),
+		scanHomebrew(homeDir),
+		scanCocoaPods(homeDir),
+		scanDocker(homeDir),
 		scanDevArtifacts(homeDir),
 	}
 
@@ -107,6 +110,9 @@ func scanUserCaches(homeDir string) CleanCategory {
 		"node-gyp":              true,
 		"pnpm":                  true,
 		"yarn":                  true,
+		"homebrew":              true,
+		"cocoapods":             true,
+		"com.docker.docker":     true,
 	}
 
 	for _, entry := range entries {
@@ -269,6 +275,90 @@ func scanDevArtifacts(homeDir string) CleanCategory {
 		}
 	}
 
+	return cat
+}
+
+func scanHomebrew(homeDir string) CleanCategory {
+	cat := CleanCategory{
+		ID:          "homebrew_cache",
+		Name:        "Homebrew Caches",
+		Risk:        "safe",
+		Paths:       []string{},
+		Description: "Downloaded bottle archives and git repositories in Homebrew cache",
+		Selected:    true,
+	}
+
+	candidates := []string{
+		filepath.Join(homeDir, "Library", "Caches", "Homebrew"),
+		filepath.Join(homeDir, ".cache", "Homebrew"),
+	}
+
+	for _, p := range candidates {
+		if fi, err := os.Stat(p); err == nil && fi.IsDir() {
+			size, items := measurePath(p)
+			if items > 0 && size > 0 {
+				cat.Items += items
+				cat.SizeBytes += size
+				cat.Paths = append(cat.Paths, p)
+			}
+		}
+	}
+	return cat
+}
+
+func scanCocoaPods(homeDir string) CleanCategory {
+	cat := CleanCategory{
+		ID:          "cocoapods_cache",
+		Name:        "CocoaPods Caches",
+		Risk:        "safe",
+		Paths:       []string{},
+		Description: "Downloaded iOS/macOS pod dependencies in CocoaPods cache",
+		Selected:    true,
+	}
+
+	candidates := []string{
+		filepath.Join(homeDir, "Library", "Caches", "CocoaPods"),
+	}
+
+	for _, p := range candidates {
+		if fi, err := os.Stat(p); err == nil && fi.IsDir() {
+			size, items := measurePath(p)
+			if items > 0 && size > 0 {
+				cat.Items += items
+				cat.SizeBytes += size
+				cat.Paths = append(cat.Paths, p)
+			}
+		}
+	}
+	return cat
+}
+
+func scanDocker(homeDir string) CleanCategory {
+	cat := CleanCategory{
+		ID:          "docker_cache",
+		Name:        "Docker Data & Caches",
+		Risk:        "warning",
+		Paths:       []string{},
+		Description: "Docker build caches, temporary logs, and container caches",
+		Selected:    false,
+	}
+
+	candidates := []string{
+		filepath.Join(homeDir, "Library", "Caches", "com.docker.docker"),
+		filepath.Join(homeDir, "Library", "Containers", "com.docker.docker", "Data", "log"),
+		filepath.Join(homeDir, ".docker", "buildx", "activity"),
+	}
+
+	for _, p := range candidates {
+		if fi, err := os.Stat(p); err == nil && fi.IsDir() {
+			size, items := measurePath(p)
+			if items > 0 && size > 0 {
+				cat.Items += items
+				cat.SizeBytes += size
+				cat.Paths = append(cat.Paths, p)
+			}
+		}
+	}
 	return cat
 }
 

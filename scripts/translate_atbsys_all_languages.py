@@ -397,7 +397,11 @@ def unmask_tokens(text: str) -> str:
     t = text
     # ASCII and Cyrillic variants
     t = re.sub(r"__\s*(?:PHNUM|ПХНУМ|phnum|пхнум)_([0-9]+)\s*__", r"%\1", t)
-    t = re.sub(r"__\s*(?:PHSTR|ПХСТР|phstr|пхстр)_([sdfne])\s*__", r"%\1", t)
+    t = re.sub(
+        r"__\s*(?:PHSTR|ПХСТР|phstr|пхстр)_([sdfneс])\s*__",
+        lambda m: "%s" if m.group(1) == "\u0441" else f"%{m.group(1)}",
+        t,
+    )
     # Restore newlines
     t = re.sub(r"\s*__\s*(?:PH_NL|ПХ_НЛ|ph_nl|пх_нл|PH\s*NL|ПХ\s*НЛ)\s*__\s*", "\n", t)
     return t.strip()

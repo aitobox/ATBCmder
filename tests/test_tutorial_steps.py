@@ -100,6 +100,7 @@ def test_macos_and_crossplatform_shortcut_hints():
         assert mac_steps["nav_history_list"].shortcut_hint == "⌥↓"
         assert mac_steps["nav_quick_search"].shortcut_hint == "⌘S"
         assert mac_steps["file_ops_delete"].shortcut_hint == "F8"
+        assert mac_steps["system_status"].shortcut_hint == "⌘⇧M"
 
         # Verify that ALL shortcuts on macOS are single primary shortcuts (no '/' or dual shortcuts)
         for s in mac_steps.values():
@@ -119,6 +120,7 @@ def test_macos_and_crossplatform_shortcut_hints():
         assert linux_steps["tab_favorite"].shortcut_hint == "Ctrl+Shift+D"
         assert linux_steps["nav_parent"].shortcut_hint == "Backspace"
         assert linux_steps["nav_quick_search"].shortcut_hint == "Ctrl+S"
+        assert linux_steps["system_status"].shortcut_hint == "Ctrl+Shift+M"
 
 
 def test_nav_hotlist_step_position_before_favorite_tabs():
@@ -148,4 +150,28 @@ def test_nav_quick_search_step_properties():
     assert step.mode == "interactive"
     assert step.expected_command == "cm_QuickSearch"
     assert step.target_name == "active_panel"
+
+
+def test_system_tools_chapter_and_steps():
+    """Verify that Chapter 7 (System Tools & Maintenance) and its 4 steps are correctly configured."""
+    chapters = get_chapters()
+    ch_ids = [c.id for c in chapters]
+    assert "ch_system_tools" in ch_ids
+    assert ch_ids.index("ch_system_tools") == 6  # 7th chapter (0-indexed 6)
+
+    steps = get_tutorial_steps()
+    step_dict = {s.id: s for s in steps}
+
+    for sid in ("system_status", "disk_analyzer", "system_cleaner", "app_uninstaller"):
+        assert sid in step_dict, f"Missing system tool step: {sid}"
+        step = step_dict[sid]
+        assert step.chapter == "ch_system_tools"
+        assert step.mode == "observe"
+        assert step.placement == "bottom"
+
+    # Specific targets
+    assert step_dict["system_status"].target_name == "status_bar_widget"
+    assert step_dict["disk_analyzer"].target_name == "menu_tools"
+    assert step_dict["system_cleaner"].target_name == "menu_tools"
+    assert step_dict["app_uninstaller"].target_name == "menu_tools"
 

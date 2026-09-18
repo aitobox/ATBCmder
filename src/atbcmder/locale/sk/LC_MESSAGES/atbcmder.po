@@ -738,6 +738,16 @@ msgstr "Chyba analýzy: %1"
 msgid "Analyze"
 msgstr "Analyzovať"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analyzujte distribúciu úložiska s interaktívnymi stromovými mapa"
+"mi priečinkov a zobrazeniami sunburst. Rýchle vyhľadanie veľkých"
+" súborov a miesta na disku pomocou Nástroje → Analyzátor využiti"
+"a disku..."
+
 msgid "Analyzing disk usage..."
 msgstr "Analyzuje sa využitie disku..."
 
@@ -1766,6 +1776,15 @@ msgstr "Porovnanie: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Porovnanie ukončené. Našlo sa %d rozdielov."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Úplne odstráňte aplikácie spolu s ich skrytými konfiguračnými sú"
+"bormi, preferenciami a zvyšnými vyrovnávacími pamäťami cez Nástr"
+"oje → Odinštalovať aplikáciu..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5455,6 +5474,15 @@ msgstr "Upravené za posledné:"
 msgid "Modified:"
 msgstr "Upravený:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Monitorujte stav CPU, RAM a siete v reálnom čase v kapsule panel"
+"a s nástrojmi. Kliknite na kapsulu alebo vyberte Nástroje → Stav"
+" systému... (alebo stlačte %s) pre podrobnú diagnostiku."
+
 msgid "Mount Point"
 msgstr "Mount Point"
 
@@ -7343,6 +7371,15 @@ msgstr ""
 msgid "Safe"
 msgstr "Bezpečný"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Bezpečne skenujte a čistite vyrovnávaciu pamäť systému, denníky "
+"používateľov, údaje odvodené od Xcode a odpadky. Pred odstránení"
+"m skontrolujte položky cez Nástroje → Vyčistiť systém..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9120,14 +9157,25 @@ msgstr "Prehľad systému"
 msgid "System Status"
 msgstr "Stav systému"
 
+msgid "System Status & Live Monitor"
+msgstr "Stav systému a živý monitor"
+
 msgid "System Status (Click for details)"
 msgstr "Stav systému (kliknutím zobrazíte podrobnosti)"
 
 msgid "System Status..."
 msgstr "Stav systému..."
 
+msgid "System Tools & Maintenance"
+msgstr "Systémové nástroje a údržba"
+
 msgid "System status monitor"
 msgstr "Monitor stavu systému"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Systémové nástroje (diagnostika, analýza disku, čistič, odinštal"
+"átor)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

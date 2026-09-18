@@ -744,6 +744,15 @@ msgstr "Analysefehler: %1"
 msgid "Analyze"
 msgstr "Analysieren"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analysieren Sie die Speicherverteilung mit interaktiven Ordnerba"
+"umkarten und Sunburst-Ansichten. Finden Sie schnell große Dateie"
+"n und Speicherplatzfresser über Extras → Disk Usage Analyzer..."
+
 msgid "Analyzing disk usage..."
 msgstr "Festplattennutzung wird analysiert..."
 
@@ -1789,6 +1798,15 @@ msgstr "Vergleich: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Vergleich beendet. %d Unterschiede gefunden."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Entfernen Sie Anwendungen zusammen mit ihren versteckten Konfigu"
+"rationsdateien, Einstellungen und verbleibenden Caches vollständ"
+"ig über Extras → App deinstallieren ..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5484,6 +5502,16 @@ msgstr "Zuletzt geändert:"
 msgid "Modified:"
 msgstr "Geändert:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Überwachen Sie den CPU-, RAM- und Netzwerkstatus in Echtzeit in "
+"der Symbolleistenkapsel. Klicken Sie auf die Kapsel oder wählen "
+"Sie Extras → Systemstatus... (oder drücken Sie %s), um eine deta"
+"illierte Diagnose zu erhalten."
+
 msgid "Mount Point"
 msgstr "Mount Point"
 
@@ -7381,6 +7409,15 @@ msgstr ""
 msgid "Safe"
 msgstr "Sicher"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Systemcaches, Benutzerprotokolle, von Xcode abgeleitete Daten un"
+"d Papierkorb sicher scannen und bereinigen. Überprüfen Sie die E"
+"lemente vor dem Löschen über Extras → System bereinigen ..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9162,14 +9199,25 @@ msgstr "Systemübersicht"
 msgid "System Status"
 msgstr "Systemstatus"
 
+msgid "System Status & Live Monitor"
+msgstr "Systemstatus und Live-Überwachung"
+
 msgid "System Status (Click for details)"
 msgstr "Systemstatus (Klicken Sie für Details)"
 
 msgid "System Status..."
 msgstr "Systemstatus..."
 
+msgid "System Tools & Maintenance"
+msgstr "Systemtools und Wartung"
+
 msgid "System status monitor"
 msgstr "Systemstatus-Monitor"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Systemtools (Diagnose, Festplattenanalyse, Cleaner, Deinstallati"
+"onsprogramm)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

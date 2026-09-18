@@ -744,6 +744,15 @@ msgstr "Σφάλμα ανάλυσης: %1"
 msgid "Analyze"
 msgstr "Αναλύστε"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Αναλύστε τη διανομή αποθηκευτικού χώρου με διαδραστικούς δεντροχ"
+"άρτες φακέλων και προβολές ηλιοφάνειας. Βρείτε γρήγορα μεγάλα αρ"
+"χεία και space hogs μέσω του Tools → Disk Usage Analyzer..."
+
 msgid "Analyzing disk usage..."
 msgstr "Ανάλυση χρήσης δίσκου..."
 
@@ -1784,6 +1793,15 @@ msgstr "Σύγκριση: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Η σύγκριση ολοκληρώθηκε. Βρέθηκαν %d διαφορές."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Καταργήστε πλήρως τις εφαρμογές μαζί με τα κρυφά αρχεία διαμόρφω"
+"σης, τις προτιμήσεις και τις εναπομείνασες κρυφές μνήμες μέσω τω"
+"ν Εργαλείων → Απεγκατάσταση εφαρμογής..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5483,6 +5501,16 @@ msgstr "Τροποποιήθηκε στο τελευταίο:"
 msgid "Modified:"
 msgstr "Τροποποιήθηκε:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Παρακολουθήστε την κατάσταση της CPU, της μνήμης RAM και του δικ"
+"τύου σε πραγματικό χρόνο στην κάψουλα της γραμμής εργαλείων. Κάν"
+"τε κλικ στην κάψουλα ή επιλέξτε Εργαλεία → Κατάσταση συστήματος."
+".. (ή πατήστε %s) για λεπτομερή διαγνωστικά."
+
 msgid "Mount Point"
 msgstr "Mount Point"
 
@@ -7376,6 +7404,16 @@ msgstr ""
 msgid "Safe"
 msgstr "Ασφαλής"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Σαρώστε και καθαρίστε με ασφάλεια τις κρυφές μνήμες του συστήματ"
+"ος, τα αρχεία καταγραφής χρηστών, τα δεδομένα που προέρχονται απ"
+"ό το Xcode και τον κάδο απορριμμάτων. Επιθεώρηση στοιχείων πριν "
+"από τη διαγραφή μέσω Εργαλείων → Καθαρισμός συστήματος..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9157,14 +9195,25 @@ msgstr "Επισκόπηση συστήματος"
 msgid "System Status"
 msgstr "Κατάσταση συστήματος"
 
+msgid "System Status & Live Monitor"
+msgstr "Κατάσταση συστήματος & Ζωντανή παρακολούθηση"
+
 msgid "System Status (Click for details)"
 msgstr "Κατάσταση συστήματος (Κάντε κλικ για λεπτομέρειες)"
 
 msgid "System Status..."
 msgstr "Κατάσταση συστήματος..."
 
+msgid "System Tools & Maintenance"
+msgstr "Εργαλεία & Συντήρηση Συστήματος"
+
 msgid "System status monitor"
 msgstr "Παρακολούθηση κατάστασης συστήματος"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Εργαλεία συστήματος (διαγνωστικά, ανάλυση δίσκου, καθαριστικό, α"
+"πεγκατάσταση)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

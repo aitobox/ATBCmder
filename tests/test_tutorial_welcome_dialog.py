@@ -21,7 +21,7 @@ def test_tutorial_welcome_dialog_modal_and_components(qtbot):
     assert dlg.subtitle_label is not None
     assert dlg.reminder_label is not None
     assert dlg.icon_label is not None
-    assert len(dlg.bullet_labels) == 7
+    assert len(dlg.bullet_labels) == 8
 
     # Check that text is populated
     assert "ATBCmder" in dlg.header_label.text()
@@ -60,7 +60,7 @@ def test_tutorial_welcome_dialog_retranslate_ui(qtbot):
 
     dlg.retranslate_ui()
     assert "ATBCmder" in dlg.header_label.text()
-    assert len(dlg.bullet_labels) == 7
+    assert len(dlg.bullet_labels) == 8
     for lbl in dlg.bullet_labels:
         assert len(lbl.text()) > 0
 

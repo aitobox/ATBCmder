@@ -219,6 +219,13 @@ ZH_CN_ATBSYS: dict[str, str] = {
     "Show System Status in Toolbar": "在工具栏显示系统状态",
     "Show system status capsule": "显示系统状态胶囊",
     "Show system status capsule on toolbar": "在工具栏显示系统状态胶囊",
+    "System Tools & Maintenance": "系统工具与维护",
+    "System Status & Live Monitor": "系统状态监控",
+    "Monitor real-time CPU, RAM, and network status in the toolbar capsule. Click the capsule or select Tools → System Status... (or press %s) for detailed diagnostics.": "在主工具栏胶囊控件中实时监视 CPU、内存和网络状态。点击胶囊或选择 工具 → 系统状态...（或按 %s）查看详细诊断信息。",
+    "Analyze storage distribution with interactive folder treemaps and sunburst views. Find large files and space hogs quickly via Tools → Disk Usage Analyzer...": "通过交互式文件夹树图与分布图分析存储占用。通过 工具 → 磁盘空间分析器... 快速找出大文件与占用空间的臃肿内容。",
+    "Safely scan and clean system caches, user logs, Xcode derived data, and trash. Inspect items before deletion via Tools → Clean System...": "安全扫描并清理系统缓存、用户日志、Xcode 派生数据与废纸篓。清理前可通过 工具 → 系统清理... 逐项检视内容。",
+    "Completely remove applications along with their hidden configuration files, preferences, and remnant caches via Tools → Uninstall App...": "彻底卸载应用程序及其隐藏的配置文件、偏好设置与残留缓存，可通过 工具 → 卸载 App... 执行深度卸载。",
+    "System tools (diagnostics, disk analysis, cleaner, uninstaller)": "系统工具（状态诊断、磁盘分析、系统清理、应用卸载）",
 }
 
 ZH_TW_ATBSYS: dict[str, str] = {
@@ -438,4 +445,11 @@ ZH_TW_ATBSYS: dict[str, str] = {
     "Show System Status in Toolbar": "在工具列顯示系統狀態",
     "Show system status capsule": "顯示系統狀態膠囊",
     "Show system status capsule on toolbar": "在工具列顯示系統狀態膠囊",
+    "System Tools & Maintenance": "系統工具與維護",
+    "System Status & Live Monitor": "系統狀態監控",
+    "Monitor real-time CPU, RAM, and network status in the toolbar capsule. Click the capsule or select Tools → System Status... (or press %s) for detailed diagnostics.": "在主工具列膠囊控制項中即時監視 CPU、記憶體與網路狀態。點擊膠囊或選取 工具 → 系統狀態...（或按 %s）檢視詳細診斷資訊。",
+    "Analyze storage distribution with interactive folder treemaps and sunburst views. Find large files and space hogs quickly via Tools → Disk Usage Analyzer...": "透過互動式資料夾樹圖與分佈圖分析儲存佔用。透過 工具 → 磁碟空間分析器... 快速找出大檔案與佔用空間的臃腫內容。",
+    "Safely scan and clean system caches, user logs, Xcode derived data, and trash. Inspect items before deletion via Tools → Clean System...": "安全掃描並清理系統快取、使用者日誌、Xcode 衍生資料與廢紙簍。清理前可透過 工具 → 系統清理... 逐項檢視內容。",
+    "Completely remove applications along with their hidden configuration files, preferences, and remnant caches via Tools → Uninstall App...": "徹底解除安裝應用程式及其隱藏的設定檔、偏好設定與殘留快取，可透過 工具 → 解除安裝 App... 執行深度解除安裝。",
+    "System tools (diagnostics, disk analysis, cleaner, uninstaller)": "系統工具（狀態診斷、磁碟分析、系統清理、應用程式解除安裝）",
 }

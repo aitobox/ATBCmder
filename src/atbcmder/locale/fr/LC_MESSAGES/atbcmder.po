@@ -746,6 +746,16 @@ msgstr "Erreur d'analyse : %1"
 msgid "Analyze"
 msgstr "Analyser"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analysez la distribution du stockage avec des arborescences de d"
+"ossiers interactives et des vues sunburst. Trouvez rapidement de"
+"s fichiers volumineux et des monopolisateurs d'espace via Outils"
+" → Analyseur d'utilisation du disque..."
+
 msgid "Analyzing disk usage..."
 msgstr "Analyse de l'utilisation du disque..."
 
@@ -1790,6 +1800,15 @@ msgstr "Comparaison : %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Comparaison terminée. %d différences trouvées."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Supprimez complètement les applications ainsi que leurs fichiers"
+" de configuration cachés, leurs préférences et leurs caches rest"
+"ants via Outils → Désinstaller l'application..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5489,6 +5508,16 @@ msgstr "Modifié en dernier :"
 msgid "Modified:"
 msgstr "Modifié :"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Surveillez l'état du processeur, de la RAM et du réseau en temps"
+" réel dans la capsule de la barre d'outils. Cliquez sur la capsu"
+"le ou sélectionnez Outils → État du système... (ou appuyez sur %"
+"s) pour des diagnostics détaillés."
+
 msgid "Mount Point"
 msgstr "Point de montage"
 
@@ -7381,6 +7410,16 @@ msgstr ""
 msgid "Safe"
 msgstr "Sûr"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Analysez et nettoyez en toute sécurité les caches système, les j"
+"ournaux utilisateur, les données dérivées de Xcode et la corbeil"
+"le. Inspectez les éléments avant de les supprimer via Outils → N"
+"ettoyer le système..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9168,14 +9207,25 @@ msgstr "Présentation du système"
 msgid "System Status"
 msgstr "État du système"
 
+msgid "System Status & Live Monitor"
+msgstr "État du système et surveillance en direct"
+
 msgid "System Status (Click for details)"
 msgstr "État du système (cliquez pour plus de détails)"
 
 msgid "System Status..."
 msgstr "État du système..."
 
+msgid "System Tools & Maintenance"
+msgstr "Outils système et maintenance"
+
 msgid "System status monitor"
 msgstr "Moniteur d'état du système"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Outils système (diagnostics, analyse de disque, nettoyeur, progr"
+"amme de désinstallation)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

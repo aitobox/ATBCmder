@@ -740,6 +740,16 @@ msgstr "Greška u analizi: %1"
 msgid "Analyze"
 msgstr "Анализирај"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analizirajte distribuciju skladišta pomoću interaktivnih mapa dr"
+"veća direktorijuma i prikaza sunčevih zraka. Brzo pronađite veli"
+"ke datoteke i prostore preko Alatke → Analizator upotrebe diska."
+".."
+
 msgid "Analyzing disk usage..."
 msgstr "Анализа коришћења диска..."
 
@@ -1773,6 +1783,15 @@ msgstr "Поређење: %с"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Поређење је завршено. Пронађено %д разлике."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Potpuno uklonite aplikacije zajedno sa njihovim skrivenim konfig"
+"uracionim datotekama, preferencama i preostalim kešovima preko A"
+"latke → Deinstaliraj aplikaciju..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5460,6 +5479,15 @@ msgstr "Измењено у последњем:"
 msgid "Modified:"
 msgstr "Izmenjeno:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Pratite CPU, RAM i status mreže u realnom vremenu u kapsuli trak"
+"e sa alatkama. Kliknite na kapsulu ili izaberite Alatke → Status"
+" sistema... (ili pritisnite %s) za detaljnu dijagnostiku."
+
 msgid "Mount Point"
 msgstr "Моунт Поинт"
 
@@ -7343,6 +7371,15 @@ msgstr "СМБ веза захтева име дељења у путањи (нп
 msgid "Safe"
 msgstr "Сафе"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Bezbedno skenirajte i očistite sistemske keš memorije, korisničk"
+"e evidencije, Kscode izvedene podatke i smeće. Pregledajte stavk"
+"e pre brisanja preko Alatke → Očisti sistem..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9118,14 +9155,23 @@ msgstr "Преглед система"
 msgid "System Status"
 msgstr "Статус система"
 
+msgid "System Status & Live Monitor"
+msgstr "Status sistema i monitor uživo"
+
 msgid "System Status (Click for details)"
 msgstr "Статус система (кликните за детаље)"
 
 msgid "System Status..."
 msgstr "Статус система..."
 
+msgid "System Tools & Maintenance"
+msgstr "Sistemski alati i održavanje"
+
 msgid "System status monitor"
 msgstr "Монитор статуса система"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr "Sistemski alati (dijagnostika, analiza diska, čistač, deinstalator)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

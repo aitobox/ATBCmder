@@ -738,6 +738,12 @@ msgstr "分析錯誤: %1"
 msgid "Analyze"
 msgstr "分析"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr "透過互動式資料夾樹圖與分佈圖分析儲存佔用。透過 工具 → 磁碟空間分析器... 快速找出大檔案與佔用空間的臃腫內容。"
+
 msgid "Analyzing disk usage..."
 msgstr "正在分析磁碟空間使用情況..."
 
@@ -1764,6 +1770,12 @@ msgstr "正在比較: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "比較完成。找到 %d 处不同。"
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr "徹底解除安裝應用程式及其隱藏的設定檔、偏好設定與殘留快取，可透過 工具 → 解除安裝 App... 執行深度解除安裝。"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5463,6 +5475,12 @@ msgstr "在最近...内修改:"
 msgid "Modified:"
 msgstr "修改时间:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr "在主工具列膠囊控制項中即時監視 CPU、記憶體與網路狀態。點擊膠囊或選取 工具 → 系統狀態...（或按 %s）檢視詳細診斷資訊。"
+
 msgid "Mount Point"
 msgstr "掛載點"
 
@@ -7356,6 +7374,12 @@ msgstr "SMB 連線需要路徑中的共用名稱（例如 smb://host/ShareName�
 msgid "Safe"
 msgstr "安全"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr "安全掃描並清理系統快取、使用者日誌、Xcode 衍生資料與廢紙簍。清理前可透過 工具 → 系統清理... 逐項檢視內容。"
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9129,14 +9153,23 @@ msgstr "系統概覽"
 msgid "System Status"
 msgstr "系統狀態"
 
+msgid "System Status & Live Monitor"
+msgstr "系統狀態監控"
+
 msgid "System Status (Click for details)"
 msgstr "系統狀態（點擊查看詳細資訊）"
 
 msgid "System Status..."
 msgstr "系統狀態..."
 
+msgid "System Tools & Maintenance"
+msgstr "系統工具與維護"
+
 msgid "System status monitor"
 msgstr "系統狀態監視器"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr "系統工具（狀態診斷、磁碟分析、系統清理、應用程式解除安裝）"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

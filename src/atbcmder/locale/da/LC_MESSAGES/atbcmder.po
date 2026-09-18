@@ -738,6 +738,15 @@ msgstr "Analysefejl: %1"
 msgid "Analyze"
 msgstr "Analyser"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analyser lagerfordeling med interaktive mappetrækort og sunburst"
+"-visninger. Find store filer og pladssvin hurtigt via Værktøjer "
+"→ Diskforbrugsanalysator..."
+
 msgid "Analyzing disk usage..."
 msgstr "Analyserer diskbrug..."
 
@@ -1771,6 +1780,15 @@ msgstr "Sammenligner: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Sammenligningen afsluttet. Fundet %d forskelle."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Fjern applikationer fuldstændigt sammen med deres skjulte konfig"
+"urationsfiler, præferencer og resterende caches via Værktøjer → "
+"Afinstaller app..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5452,6 +5470,15 @@ msgstr "Ændret inden for sidst:"
 msgid "Modified:"
 msgstr "Ændret:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Overvåg CPU-, RAM- og netværksstatus i realtid i værktøjslinjeka"
+"pslen. Klik på kapslen, eller vælg Værktøjer → Systemstatus... ("
+"eller tryk på %s) for detaljeret diagnostik."
+
 msgid "Mount Point"
 msgstr "Mount Point"
 
@@ -7337,6 +7364,15 @@ msgstr ""
 msgid "Safe"
 msgstr "Sikker"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Scan og rens systemcaches, brugerlogfiler, Xcode-afledte data og"
+" papirkurven sikkert. Undersøg elementer før sletning via Værktø"
+"jer → Rens system..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9109,14 +9145,25 @@ msgstr "Systemoversigt"
 msgid "System Status"
 msgstr "Systemstatus"
 
+msgid "System Status & Live Monitor"
+msgstr "Systemstatus & Live Monitor"
+
 msgid "System Status (Click for details)"
 msgstr "Systemstatus (Klik for detaljer)"
 
 msgid "System Status..."
 msgstr "Systemstatus..."
 
+msgid "System Tools & Maintenance"
+msgstr "Systemværktøjer og vedligeholdelse"
+
 msgid "System status monitor"
 msgstr "System status monitor"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Systemværktøjer (diagnostik, diskanalyse, renser, afinstallation"
+"sprogram)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

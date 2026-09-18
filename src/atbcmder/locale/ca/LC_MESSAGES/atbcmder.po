@@ -747,6 +747,16 @@ msgstr "Error d'anàlisi: %1"
 msgid "Analyze"
 msgstr "Analitzar"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analitzeu la distribució de l'emmagatzematge amb mapes d'arbre d"
+"e carpetes interactius i vistes de raig de sol. Trobeu fitxers g"
+"rans i espais d'espai ràpidament mitjançant Eines → Analitzador "
+"d'ús del disc..."
+
 msgid "Analyzing disk usage..."
 msgstr "S'està analitzant l'ús del disc..."
 
@@ -1782,6 +1792,15 @@ msgstr "Comparant: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "S'ha acabat la comparació. S'han trobat %d diferències."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Elimineu completament les aplicacions juntament amb els seus fit"
+"xers de configuració ocults, preferències i memòria cau residual"
+" mitjançant Eines → Desinstal·la l'aplicació..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5475,6 +5494,16 @@ msgstr "Modificat dins de l'últim:"
 msgid "Modified:"
 msgstr "Modificat:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Superviseu l'estat de la CPU, la memòria RAM i la xarxa en temps"
+" real a la càpsula de la barra d'eines. Feu clic a la càpsula o "
+"seleccioneu Eines → Estat del sistema... (o premeu %s) per obten"
+"ir un diagnòstic detallat."
+
 msgid "Mount Point"
 msgstr "Mount Point"
 
@@ -7363,6 +7392,16 @@ msgstr ""
 msgid "Safe"
 msgstr "Segur"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Escaneja i neteja de manera segura les memòries cau del sistema,"
+" els registres d'usuari, les dades derivades de Xcode i les esco"
+"mbraries. Inspeccioneu els elements abans de suprimir-los mitjan"
+"çant Eines → Neteja el sistema..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9142,14 +9181,25 @@ msgstr "Visió general del sistema"
 msgid "System Status"
 msgstr "Estat del sistema"
 
+msgid "System Status & Live Monitor"
+msgstr "Estat del sistema i monitor en directe"
+
 msgid "System Status (Click for details)"
 msgstr "Estat del sistema (Feu clic per obtenir més informació)"
 
 msgid "System Status..."
 msgstr "Estat del sistema..."
 
+msgid "System Tools & Maintenance"
+msgstr "Eines i manteniment del sistema"
+
 msgid "System status monitor"
 msgstr "Monitor d'estat del sistema"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Eines del sistema (diagnòstic, anàlisi de disc, netejador, desin"
+"stal·lador)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

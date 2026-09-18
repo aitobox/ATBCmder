@@ -735,6 +735,14 @@ msgstr "分析エラー: %1"
 msgid "Analyze"
 msgstr "分析"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"インタラクティブなフォルダー ツリーマップとサンバースト ビューを使用してストレージの分布を分析します。 「ツール」→「ディスク"
+"使用状況アナライザー...」を使用して、大きなファイルやスペースを大量に消費しているファイルをすばやく見つけます。"
+
 msgid "Analyzing disk usage..."
 msgstr "ディスク使用量を分析しています..."
 
@@ -1752,6 +1760,14 @@ msgstr "比較中: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "比較が終わりました。 %d 個の違いが見つかりました。"
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"[ツール] → [アプリのアンインストール...] を選択して、アプリケーションとその非表示の設定ファイル、環境設定、および残り"
+"のキャッシュを完全に削除します。"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5421,6 +5437,14 @@ msgstr "最後に変更された内容:"
 msgid "Modified:"
 msgstr "修正済み："
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"ツールバー カプセルでリアルタイムの CPU、RAM、ネットワーク ステータスを監視します。詳細な診断を行うには、カプセルをクリ"
+"ックするか、[ツール] → [システム ステータス...] を選択します (または %s を押します)。"
+
 msgid "Mount Point"
 msgstr "マウントポイント"
 
@@ -7292,6 +7316,14 @@ msgstr "SMB 接続にはパスに共有名が必要です (例: smb://host/Share
 msgid "Safe"
 msgstr "安全"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"システム キャッシュ、ユーザー ログ、Xcode 派生データ、ゴミ箱を安全にスキャンしてクリーンアップします。削除する前に、[ツ"
+"ール] → [システムのクリーンアップ...] で項目を検査します。"
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9062,14 +9094,23 @@ msgstr "システム概要"
 msgid "System Status"
 msgstr "システムステータス"
 
+msgid "System Status & Live Monitor"
+msgstr "システムステータスとライブモニター"
+
 msgid "System Status (Click for details)"
 msgstr "システムステータス (詳細についてはクリックしてください)"
 
 msgid "System Status..."
 msgstr "システムステータス..."
 
+msgid "System Tools & Maintenance"
+msgstr "システムツールとメンテナンス"
+
 msgid "System status monitor"
 msgstr "システム状態モニター"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr "システム ツール (診断、ディスク分析、クリーナー、アンインストーラー)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

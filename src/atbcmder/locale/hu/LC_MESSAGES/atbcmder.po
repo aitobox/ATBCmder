@@ -740,6 +740,15 @@ msgstr "Elemzési hiba: %1"
 msgid "Analyze"
 msgstr "Elemezze"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Elemezze a tárolási elosztást interaktív mappafatérképekkel és s"
+"unburst nézetekkel. Gyorsan megtalálhatja a nagy fájlokat és az "
+"űrkutatást az Eszközök → Lemezhasználat-elemző segítségével..."
+
 msgid "Analyzing disk usage..."
 msgstr "Lemezhasználat elemzése..."
 
@@ -1773,6 +1782,15 @@ msgstr "Összehasonlítás: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Összehasonlítás befejeződött. %d különbség találva."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Teljesen távolítsa el az alkalmazásokat a rejtett konfigurációs "
+"fájljaikkal, beállításokkal és maradék gyorsítótáraikkal együtt "
+"az Eszközök → Alkalmazás eltávolítása..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5460,6 +5478,16 @@ msgstr "Módosítva az utóbbi időben:"
 msgid "Modified:"
 msgstr "Módosítva:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Kövesse nyomon a valós idejű CPU, RAM és hálózati állapotot az e"
+"szköztár kapszulában. Kattintson a kapszulára, vagy válassza az "
+"Eszközök → Rendszerállapot... lehetőséget (vagy nyomja meg a %s "
+"gombot) a részletes diagnosztikához."
+
 msgid "Mount Point"
 msgstr "Mount Point"
 
@@ -7348,6 +7376,16 @@ msgstr ""
 msgid "Safe"
 msgstr "Biztonságos"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Biztonságosan ellenőrizze és tisztítsa meg a rendszer-gyorsítótá"
+"rakat, a felhasználói naplókat, az Xcode-ból származó adatokat é"
+"s a szemetet. A törlés előtt ellenőrizze az elemeket az Eszközök"
+" → Rendszer tisztítása..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9129,14 +9167,23 @@ msgstr "Rendszer áttekintése"
 msgid "System Status"
 msgstr "Rendszer állapota"
 
+msgid "System Status & Live Monitor"
+msgstr "Rendszerállapot és élő figyelés"
+
 msgid "System Status (Click for details)"
 msgstr "Rendszerállapot (kattintson a részletekért)"
 
 msgid "System Status..."
 msgstr "Rendszerállapot..."
 
+msgid "System Tools & Maintenance"
+msgstr "Rendszereszközök és karbantartás"
+
 msgid "System status monitor"
 msgstr "Rendszer állapotfigyelő"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr "Rendszereszközök (diagnosztika, lemezelemzés, tisztító, eltávolító)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

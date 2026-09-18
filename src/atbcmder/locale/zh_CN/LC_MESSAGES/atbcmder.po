@@ -760,6 +760,12 @@ msgstr "分析"
 msgid "Analyze Disk Usage..."
 msgstr "分析磁盘使用空间..."
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr "通过交互式文件夹树图与分布图分析存储占用。通过 工具 → 磁盘空间分析器... 快速找出大文件与占用空间的臃肿内容。"
+
 msgid "Analyzing disk usage..."
 msgstr "正在分析磁盘空间使用情况..."
 
@@ -1797,6 +1803,12 @@ msgstr "正在比较: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "比较完成。找到 %d 处不同。"
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr "彻底卸载应用程序及其隐藏的配置文件、偏好设置与残留缓存，可通过 工具 → 卸载 App... 执行深度卸载。"
 
 msgid "Completion & Next Steps"
 msgstr "教程完成与下一步"
@@ -5616,6 +5628,12 @@ msgstr "修改时间:"
 msgid "Mole Bridge Unavailable"
 msgstr "Mole Bridge 服务不可用"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr "在主工具栏胶囊控件中实时监视 CPU、内存和网络状态。点击胶囊或选择 工具 → 系统状态...（或按 %s）查看详细诊断信息。"
+
 msgid "Mount Point"
 msgstr "挂载点"
 
@@ -7567,6 +7585,12 @@ msgstr "安全"
 msgid "Safe file operations (new folder, copy, move)"
 msgstr "安全文件操作（新建文件夹、复制、移动）"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr "安全扫描并清理系统缓存、用户日志、Xcode 派生数据与废纸篓。清理前可通过 工具 → 系统清理... 逐项检视内容。"
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9487,6 +9511,9 @@ msgstr "系统概览"
 msgid "System Status"
 msgstr "系统状态"
 
+msgid "System Status & Live Monitor"
+msgstr "系统状态监控"
+
 msgid "System Status (CPU / Memory / Network)"
 msgstr "系统状态 (CPU / 内存 / 网络)"
 
@@ -9499,8 +9526,14 @@ msgstr "系统状态监控器"
 msgid "System Status..."
 msgstr "系统状态..."
 
+msgid "System Tools & Maintenance"
+msgstr "系统工具与维护"
+
 msgid "System status monitor"
 msgstr "系统状态监视器"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr "系统工具（状态诊断、磁盘分析、系统清理、应用卸载）"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

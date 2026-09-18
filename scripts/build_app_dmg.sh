@@ -127,9 +127,9 @@ build_single_arch() {
         echo "🔐 Using signing identity: $SIGN_IDENTITY"
     fi
 
-    local ARCH_OUTPUT_DIR="build/${TARGET_ARCH}"
+    local ARCH_OUTPUT_DIR="$PROJECT_ROOT/build/${TARGET_ARCH}"
     local APP_BUNDLE="${ARCH_OUTPUT_DIR}/${APP_NAME}.app"
-    local DMG_PATH="build/${APP_NAME}-${APP_VERSION}-${TARGET_ARCH}.dmg"
+    local DMG_PATH="$PROJECT_ROOT/build/${APP_NAME}-${APP_VERSION}-${TARGET_ARCH}.dmg"
 
     rm -rf "$ARCH_OUTPUT_DIR"
     mkdir -p "$ARCH_OUTPUT_DIR"
@@ -261,8 +261,21 @@ build_single_arch() {
 
     local ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
     rm -f "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
+
+    if ! command -v go >/dev/null 2>&1; then
+        for candidate in /opt/homebrew/bin/go /usr/local/go/bin/go /usr/local/bin/go; do
+            if [ -x "$candidate" ]; then
+                export PATH="$(dirname "$candidate"):$PATH"
+                break
+            fi
+        done
+    fi
+
     if command -v go >/dev/null 2>&1; then
-        (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .)
+        (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .) || {
+            echo "❌ Error: Failed to compile atbsys bridge for ${TARGET_ARCH}!" >&2
+            exit 1
+        }
     elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ] && lipo -info "${HOME}/.local/share/atbcmder/bin/atbsys" 2>/dev/null | grep -q "$TARGET_ARCH"; then
         echo "   -> Using prebuilt binary from ~/.local/share/atbcmder/bin/atbsys..."
         cp -a "${HOME}/.local/share/atbcmder/bin/atbsys" "$ATBSYS_BIN"
@@ -270,6 +283,12 @@ build_single_arch() {
         echo "❌ Error: 'go' is required to compile atbsys bridge for ${TARGET_ARCH}!" >&2
         exit 1
     fi
+
+    if [ ! -f "$ATBSYS_BIN" ]; then
+        echo "❌ Error: atbsys binary not found at $ATBSYS_BIN" >&2
+        exit 1
+    fi
+
     chmod 755 "$ATBSYS_BIN"
     cp -a "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
     chmod 755 "$APP_BUNDLE/Contents/MacOS/atbsys"

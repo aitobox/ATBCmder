@@ -9,7 +9,7 @@ cd "$PROJECT_ROOT"
 APP_NAME="ATBCmder"
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
-OUTPUT_DIR="build"
+OUTPUT_DIR="$PROJECT_ROOT/build"
 
 echo "Building $APP_NAME using Nuitka..."
 
@@ -101,8 +101,20 @@ mkdir -p "$APP_BUNDLE/Contents/MacOS"
 
 ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
 rm -f "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
+
+if ! command -v go >/dev/null 2>&1; then
+    for candidate in /opt/homebrew/bin/go /usr/local/go/bin/go /usr/local/bin/go; do
+        if [ -x "$candidate" ]; then
+            export PATH="$(dirname "$candidate"):$PATH"
+            break
+        fi
+    done
+fi
+
 if command -v go >/dev/null 2>&1; then
-    (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .)
+    (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .) || {
+        echo "⚠️  Warning: Failed to compile atbsys bridge." >&2
+    }
 elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ]; then
     echo "   -> Using prebuilt binary from ~/.local/share/atbcmder/bin/atbsys..."
     cp -a "${HOME}/.local/share/atbcmder/bin/atbsys" "$ATBSYS_BIN"

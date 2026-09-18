@@ -18,7 +18,7 @@ APP_VERSION="1.9.3" # App Store 要求标准的三段式版本号
 BUILD_NUMBER="${BUILD_NUMBER:-2}" # 每次向 App Store 提交新 build 时必须严格递增 (CFBundleVersion)
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
-OUTPUT_DIR="build"
+OUTPUT_DIR="$PROJECT_ROOT/build"
 
 # 证书配置：请在“钥匙串访问”中找到这两张证书的精确全名
 # 注意：一定要包含括号里的 Team ID
@@ -195,8 +195,21 @@ mkdir -p "$APP_BUNDLE/Contents/MacOS"
 
 ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
 rm -f "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
+
+if ! command -v go >/dev/null 2>&1; then
+    for candidate in /opt/homebrew/bin/go /usr/local/go/bin/go /usr/local/bin/go; do
+        if [ -x "$candidate" ]; then
+            export PATH="$(dirname "$candidate"):$PATH"
+            break
+        fi
+    done
+fi
+
 if command -v go >/dev/null 2>&1; then
-    (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .)
+    (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .) || {
+        echo "❌ Error: 编译 atbsys bridge (${TARGET_ARCH}) 失败！" >&2
+        exit 1
+    }
 elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ] && lipo -info "${HOME}/.local/share/atbcmder/bin/atbsys" 2>/dev/null | grep -q "$TARGET_ARCH"; then
     echo "   -> 使用来自 ~/.local/share/atbcmder/bin/atbsys 的预编译二进制..."
     cp -a "${HOME}/.local/share/atbcmder/bin/atbsys" "$ATBSYS_BIN"
@@ -204,6 +217,12 @@ else
     echo "❌ Error: 必须安装 'go' 才能为 ${TARGET_ARCH} 编译 atbsys bridge！" >&2
     exit 1
 fi
+
+if [ ! -f "$ATBSYS_BIN" ]; then
+    echo "❌ Error: 未能在 $ATBSYS_BIN 生成 atbsys 二进制文件！" >&2
+    exit 1
+fi
+
 chmod 755 "$ATBSYS_BIN"
 cp -a "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
 chmod 755 "$APP_BUNDLE/Contents/MacOS/atbsys"

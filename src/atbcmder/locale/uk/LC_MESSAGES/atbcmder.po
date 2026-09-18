@@ -740,6 +740,16 @@ msgstr "Помилка аналізу: %1"
 msgid "Analyze"
 msgstr "Аналізуйте"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Проаналізуйте розподіл пам’яті за допомогою інтерактивних ієрарх"
+"ічних карт папок і сонячних променів. Швидко знайдіть великі фай"
+"ли та зайві місця за допомогою Інструменти → Аналізатор використ"
+"ання диска..."
+
 msgid "Analyzing disk usage..."
 msgstr "Аналіз використання диска..."
 
@@ -1767,6 +1777,15 @@ msgstr "Порівняння: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Порівняння завершено. Знайдено %d відмінностей."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Повністю видаліть програми разом із їхніми прихованими конфігура"
+"ційними файлами, параметрами та залишковими кеш-пам'ятами за доп"
+"омогою Інструменти → Видалити програму..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5452,6 +5471,16 @@ msgstr "Змінено протягом останнього:"
 msgid "Modified:"
 msgstr "Змінений:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Відстежуйте в режимі реального часу ЦП, ОЗУ та стан мережі в кап"
+"сулі панелі інструментів. Натисніть капсулу або виберіть Інструм"
+"енти → Стан системи... (або натисніть %s) для детальної діагност"
+"ики."
+
 msgid "Mount Point"
 msgstr "Точка монтування"
 
@@ -7340,6 +7369,15 @@ msgstr ""
 msgid "Safe"
 msgstr "Безпечний"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Безпечно скануйте та очищайте системні кеші, журнали користувачі"
+"в, дані, отримані від Xcode, і кошик. Перевірте елементи перед в"
+"идаленням за допомогою Інструменти → Очистити систему..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9114,14 +9152,23 @@ msgstr "Огляд системи"
 msgid "System Status"
 msgstr "Статус системи"
 
+msgid "System Status & Live Monitor"
+msgstr "Стан системи та Монітор у реальному часі"
+
 msgid "System Status (Click for details)"
 msgstr "Статус системи (клацніть, щоб дізнатися більше)"
 
 msgid "System Status..."
 msgstr "Статус системи..."
 
+msgid "System Tools & Maintenance"
+msgstr "Системні інструменти та технічне обслуговування"
+
 msgid "System status monitor"
 msgstr "Монітор стану системи"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr "Системні засоби (діагностика, аналіз диска, очищувач, деінсталятор)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

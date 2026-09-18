@@ -35,6 +35,7 @@ def test_tutorial_translations_basic():
     assert tr("Path Navigation") == "路径导航"
     assert tr("View Modes & Layout") == "视图模式与布局"
     assert tr("File Inspection") == "文件查看与编辑"
+    assert tr("System Tools & Maintenance") == "系统工具与维护"
     assert tr("Advanced Features & Help") == "高级功能与帮助"
     assert tr("Completion & Next Steps") == "教程完成与下一步"
 
@@ -51,6 +52,7 @@ def test_tutorial_steps_chinese_generation():
     assert "路径导航" in chapter_titles
     assert "视图模式与布局" in chapter_titles
     assert "文件查看与编辑" in chapter_titles
+    assert "系统工具与维护" in chapter_titles
     assert "高级功能与帮助" in chapter_titles
     assert "教程完成与下一步" in chapter_titles
 
@@ -68,15 +70,19 @@ def test_tutorial_steps_chinese_generation():
     assert "打开新标签页" in step_titles
     assert "通用文件查看器" in step_titles
     assert "内置文本编辑器" in step_titles
+    assert "系统状态监控" in step_titles
+    assert "磁盘空间分析器" in step_titles
+    assert "系统清理" in step_titles
+    assert "应用程序卸载" in step_titles
     assert "快捷路径（常用目录）" in step_titles
     assert "快捷过滤与快速定位" in step_titles
     assert "恭喜！" in step_titles
 
-    # Verify all 25 steps have Chinese characters in their title and description
+    # Verify all 29 steps have Chinese characters in their title and description
     def has_chinese(text: str) -> bool:
         return any("\u4e00" <= c <= "\u9fff" for c in text)
 
-    assert len(steps) == 25
+    assert len(steps) == 29
     for s in steps:
         assert has_chinese(s.title), f"Step {s.id} title missing Chinese: {s.title}"
         assert has_chinese(s.description), f"Step {s.id} desc missing Chinese: {s.description}"
@@ -93,6 +99,10 @@ def test_tutorial_steps_chinese_generation():
     assert "缩略图视图" in step_dict["view_thumbnails"].description
     assert "显示 → 详细信息" in step_dict["view_columns"].description and ("⌘F2" in step_dict["view_columns"].description or "Ctrl+F2" in step_dict["view_columns"].description)
     assert "显示 → 完整" not in step_dict["view_columns"].description
+    assert "主工具栏胶囊控件" in step_dict["system_status"].description and ("⌘⇧M" in step_dict["system_status"].description or "Ctrl+Shift+M" in step_dict["system_status"].description)
+    assert "磁盘空间分析器" in step_dict["disk_analyzer"].description
+    assert "系统清理" in step_dict["system_cleaner"].description
+    assert "卸载 App" in step_dict["app_uninstaller"].description
 
     # Toast and command descriptions
     assert tr("Please follow the tutorial step before using this shortcut.") == "请先完成当前教程步骤，再使用此快捷键。"
@@ -145,11 +155,13 @@ def test_tutorial_welcome_dialog_translations(qtbot):
     assert dlg.start_btn.text() == "开始导览"
 
     bullet_texts = [lbl.text() for lbl in dlg.bullet_labels]
+    assert len(bullet_texts) == 8
     assert "双面板浏览与切换" in bullet_texts
     assert "安全文件操作（新建文件夹、复制、移动）" in bullet_texts
     assert "标签页管理与书签" in bullet_texts
     assert "快速路径导航与历史记录" in bullet_texts
     assert "视图模式与布局切换" in bullet_texts
+    assert "系统工具（状态诊断、磁盘分析、系统清理、应用卸载）" in bullet_texts
 
     assert "交互式教程" in dlg.reminder_label.text()
 

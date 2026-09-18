@@ -214,5 +214,12 @@
   "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar",
   "Show System Status in Toolbar",
   "Show system status capsule",
-  "Show system status capsule on toolbar"
+  "Show system status capsule on toolbar",
+  "System Tools & Maintenance",
+  "System Status & Live Monitor",
+  "Monitor real-time CPU, RAM, and network status in the toolbar capsule. Click the capsule or select Tools → System Status... (or press %s) for detailed diagnostics.",
+  "Analyze storage distribution with interactive folder treemaps and sunburst views. Find large files and space hogs quickly via Tools → Disk Usage Analyzer...",
+  "Safely scan and clean system caches, user logs, Xcode derived data, and trash. Inspect items before deletion via Tools → Clean System...",
+  "Completely remove applications along with their hidden configuration files, preferences, and remnant caches via Tools → Uninstall App...",
+  "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
 ]

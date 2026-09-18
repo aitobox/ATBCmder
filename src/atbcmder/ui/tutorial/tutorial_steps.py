@@ -57,6 +57,7 @@ def get_chapters() -> list[Chapter]:
         Chapter("ch_navigation", tr("Path Navigation")),
         Chapter("ch_views", tr("View Modes & Layout")),
         Chapter("ch_inspect", tr("File Inspection")),
+        Chapter("ch_system_tools", tr("System Tools & Maintenance")),
         Chapter("ch_advanced", tr("Advanced Features & Help")),
         Chapter("ch_conclusion", tr("Completion & Next Steps")),
     ]
@@ -417,7 +418,65 @@ def get_tutorial_steps() -> list[TutorialStep]:
             expected_command=None,
             placement="top",
         ),
-        # Chapter 7: Advanced Capabilities
+        # Chapter 7: System Tools & Maintenance (Safe Observe Mode)
+        TutorialStep(
+            id="system_status",
+            chapter="ch_system_tools",
+            title=tr("System Status & Live Monitor"),
+            description=safe_tr(
+                "Monitor real-time CPU, RAM, and network status in the toolbar capsule. "
+                "Click the capsule or select Tools → System Status... (or press %s) for detailed diagnostics.",
+                "⌘⇧M" if is_mac else "Ctrl+Shift+M",
+            ),
+            target_name="status_bar_widget",
+            mode="observe",
+            shortcut_hint="⌘⇧M" if is_mac else "Ctrl+Shift+M",
+            expected_command=None,
+            placement="bottom",
+        ),
+        TutorialStep(
+            id="disk_analyzer",
+            chapter="ch_system_tools",
+            title=tr("Disk Usage Analyzer"),
+            description=tr(
+                "Analyze storage distribution with interactive folder treemaps and sunburst views. "
+                "Find large files and space hogs quickly via Tools → Disk Usage Analyzer..."
+            ),
+            target_name="menu_tools",
+            mode="observe",
+            shortcut_hint=None,
+            expected_command=None,
+            placement="bottom",
+        ),
+        TutorialStep(
+            id="system_cleaner",
+            chapter="ch_system_tools",
+            title=tr("System Cleaner"),
+            description=tr(
+                "Safely scan and clean system caches, user logs, Xcode derived data, and trash. "
+                "Inspect items before deletion via Tools → Clean System..."
+            ),
+            target_name="menu_tools",
+            mode="observe",
+            shortcut_hint=None,
+            expected_command=None,
+            placement="bottom",
+        ),
+        TutorialStep(
+            id="app_uninstaller",
+            chapter="ch_system_tools",
+            title=tr("Application Uninstaller"),
+            description=tr(
+                "Completely remove applications along with their hidden configuration files, "
+                "preferences, and remnant caches via Tools → Uninstall App..."
+            ),
+            target_name="menu_tools",
+            mode="observe",
+            shortcut_hint=None,
+            expected_command=None,
+            placement="bottom",
+        ),
+        # Chapter 8: Advanced Capabilities
         TutorialStep(
             id="advanced_portal",
             chapter="ch_advanced",
@@ -434,7 +493,7 @@ def get_tutorial_steps() -> list[TutorialStep]:
             expected_command=None,
             placement="center",
         ),
-        # Chapter 8: Conclusion & Recap
+        # Chapter 9: Conclusion & Recap
         TutorialStep(
             id="tutorial_finish",
             chapter="ch_conclusion",

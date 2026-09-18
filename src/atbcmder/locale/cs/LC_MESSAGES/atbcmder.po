@@ -738,6 +738,15 @@ msgstr "Chyba analýzy: %1"
 msgid "Analyze"
 msgstr "Analyzujte"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analyzujte distribuci úložiště pomocí interaktivních stromových "
+"map složek a zobrazení sunburst. Rychle najděte velké soubory a "
+"místa na disku pomocí Tools → Disk Usage Analyzer..."
+
 msgid "Analyzing disk usage..."
 msgstr "Analýza využití disku..."
 
@@ -1766,6 +1775,15 @@ msgstr "Porovnání: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Srovnání dokončeno. Nalezeno %d rozdílů."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Zcela odeberte aplikace spolu s jejich skrytými konfiguračními s"
+"oubory, preferencemi a zbytkovými mezipamětmi pomocí Nástroje → "
+"Odinstalovat aplikaci..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5449,6 +5467,15 @@ msgstr "Upraveno během posledního:"
 msgid "Modified:"
 msgstr "Poslední změna:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Monitorujte stav CPU, RAM a sítě v reálném čase v kapsli panelu "
+"nástrojů. Klikněte na kapsli nebo vyberte Nástroje → Stav systém"
+"u... (nebo stiskněte %s) pro podrobnou diagnostiku."
+
 msgid "Mount Point"
 msgstr "Mount Point"
 
@@ -7335,6 +7362,15 @@ msgstr ""
 msgid "Safe"
 msgstr "Bezpečný"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Bezpečně skenujte a čistěte systémové mezipaměti, uživatelské pr"
+"otokoly, data odvozená z Xcode a koš. Zkontrolujte položky před "
+"odstraněním pomocí Nástroje → Vyčistit systém..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9111,14 +9147,25 @@ msgstr "Přehled systému"
 msgid "System Status"
 msgstr "Stav systému"
 
+msgid "System Status & Live Monitor"
+msgstr "Stav systému a živý monitor"
+
 msgid "System Status (Click for details)"
 msgstr "Stav systému (klikněte pro podrobnosti)"
 
 msgid "System Status..."
 msgstr "Stav systému..."
 
+msgid "System Tools & Maintenance"
+msgstr "Systémové nástroje a údržba"
+
 msgid "System status monitor"
 msgstr "Monitor stavu systému"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Systémové nástroje (diagnostika, analýza disku, čistič, odinstal"
+"átor)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

@@ -410,6 +410,21 @@ class TutorialEngine(QObject):
             # Fallback: use main_toolbar so something visible is highlighted
             return getattr(self._main_window, "main_toolbar", None)
 
+        if target_name in ("menu_tools", "tools_menu"):
+            tools_menu = getattr(self._main_window, "tools_menu", None)
+            if tools_menu is not None and isinstance(tools_menu, QWidget) and tools_menu.isVisible():
+                return tools_menu
+            status_bar = getattr(self._main_window, "status_bar_widget", None)
+            if status_bar is not None and isinstance(status_bar, QWidget) and status_bar.isVisible():
+                return status_bar
+            return getattr(self._main_window, "main_toolbar", None)
+
+        if target_name == "status_bar_widget":
+            status_bar = getattr(self._main_window, "status_bar_widget", None)
+            if status_bar is not None and isinstance(status_bar, QWidget) and status_bar.isVisible():
+                return status_bar
+            return getattr(self._main_window, "main_toolbar", None)
+
         if target_name == "toolbar_history":
             direct = getattr(self._main_window, "toolbar_history", None)
             if direct is not None and isinstance(direct, QWidget):

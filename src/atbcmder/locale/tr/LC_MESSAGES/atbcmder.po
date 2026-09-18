@@ -737,6 +737,16 @@ msgstr "Analiz hatası: %1"
 msgid "Analyze"
 msgstr "Analiz et"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Etkileşimli klasör ağaç haritaları ve güneş ışığı görünümleriyle"
+" depolama dağıtımını analiz edin. Araçlar → Disk Kullanım Analiz"
+"cisi aracılığıyla büyük dosyaları ve alan domuzlarını hızla bulu"
+"n..."
+
 msgid "Analyzing disk usage..."
 msgstr "Disk kullanımı analiz ediliyor..."
 
@@ -1771,6 +1781,15 @@ msgstr "Karşılaştırma: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Karşılaştırma bitti. %d fark bulundu."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Araçlar → Uygulamayı Kaldır... seçeneğini kullanarak uygulamalar"
+"ı gizli yapılandırma dosyaları, tercihleri ve kalan önbellekleri"
+"yle birlikte tamamen kaldırın."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5454,6 +5473,15 @@ msgstr "Son olarak değiştirildi:"
 msgid "Modified:"
 msgstr "Değişiklik yap"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Araç çubuğu kapsülünde gerçek zamanlı CPU, RAM ve ağ durumunu iz"
+"leyin. Ayrıntılı teşhis için kapsüle tıklayın veya Araçlar → Sis"
+"tem Durumu... seçeneğini seçin (veya %s tuşuna basın)."
+
 msgid "Mount Point"
 msgstr "Montaj Noktası"
 
@@ -7339,6 +7367,16 @@ msgstr ""
 msgid "Safe"
 msgstr "Güvenli"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Sistem önbelleklerini, kullanıcı günlüklerini, Xcode'dan türetil"
+"miş verileri ve çöpleri güvenli bir şekilde tarayın ve temizleyi"
+"n. Öğeleri silmeden önce Araçlar → Sistemi Temizle... yoluyla in"
+"celeyin."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9113,14 +9151,23 @@ msgstr "Sisteme Genel Bakış"
 msgid "System Status"
 msgstr "Sistem Durumu"
 
+msgid "System Status & Live Monitor"
+msgstr "Sistem Durumu ve Canlı İzleme"
+
 msgid "System Status (Click for details)"
 msgstr "Sistem Durumu (Ayrıntılar için tıklayın)"
 
 msgid "System Status..."
 msgstr "Sistem Durumu..."
 
+msgid "System Tools & Maintenance"
+msgstr "Sistem Araçları ve Bakımı"
+
 msgid "System status monitor"
 msgstr "Sistem durumu monitörü"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr "Sistem araçları (tanılama, disk analizi, temizleyici, kaldırıcı)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

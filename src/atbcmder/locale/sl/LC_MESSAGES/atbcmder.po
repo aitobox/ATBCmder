@@ -740,6 +740,16 @@ msgstr "Napaka analize: %1"
 msgid "Analyze"
 msgstr "Analizirajte"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analizirajte distribucijo prostora za shranjevanje z interaktivn"
+"imi drevesnimi zemljevidi map in pogledi sončnih žarkov. Hitro p"
+"oiščite velike datoteke in prašiče prostora prek orodja → Disk U"
+"sage Analyzer ..."
+
 msgid "Analyzing disk usage..."
 msgstr "Analiza porabe diska ..."
 
@@ -1772,6 +1782,15 @@ msgstr "Primerjava: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Primerjava končana. Najdenih %d razlik."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Popolnoma odstranite aplikacije skupaj z njihovimi skritimi konf"
+"iguracijskimi datotekami, nastavitvami in ostanki predpomnilniko"
+"v prek Orodja → Odstrani aplikacijo..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5461,6 +5480,15 @@ msgstr "Spremenjeno v zadnjih:"
 msgid "Modified:"
 msgstr "Spremenjeno:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"V orodni vrstici spremljajte stanje procesorja, RAM-a in omrežja"
+" v realnem času. Kliknite kapsulo ali izberite Orodja → Status s"
+"istema... (ali pritisnite %s) za podrobno diagnostiko."
+
 msgid "Mount Point"
 msgstr "Mount Point"
 
@@ -7347,6 +7375,15 @@ msgstr ""
 msgid "Safe"
 msgstr "Varno"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Varno skeniranje in čiščenje sistemskih predpomnilnikov, uporabn"
+"iških dnevnikov, podatkov, pridobljenih iz Xcode, in smeti. Preg"
+"lejte elemente pred brisanjem prek Orodja → Očisti sistem ..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9122,14 +9159,25 @@ msgstr "Pregled sistema"
 msgid "System Status"
 msgstr "Stanje sistema"
 
+msgid "System Status & Live Monitor"
+msgstr "Stanje sistema in spremljanje v živo"
+
 msgid "System Status (Click for details)"
 msgstr "Stanje sistema (kliknite za podrobnosti)"
 
 msgid "System Status..."
 msgstr "Stanje sistema ..."
 
+msgid "System Tools & Maintenance"
+msgstr "Sistemska orodja in vzdrževanje"
+
 msgid "System status monitor"
 msgstr "Monitor statusa sistema"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Sistemska orodja (diagnostika, analiza diska, čistilec, odstranj"
+"evalec)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

@@ -737,6 +737,16 @@ msgstr "Грешка в анализа: %1"
 msgid "Analyze"
 msgstr "Анализирайте"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Анализирайте разпределението на хранилището с интерактивни дърво"
+"видни карти на папки и изгледи на слънце. Намерете бързо големи "
+"файлове и обеми на пространството чрез Инструменти → Анализатор "
+"на използването на диска..."
+
 msgid "Analyzing disk usage..."
 msgstr "Използването на диска се анализира..."
 
@@ -1773,6 +1783,15 @@ msgstr "Сравняване: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Сравнението приключи. Намерени %d разлики."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Премахнете напълно приложенията заедно с техните скрити конфигур"
+"ационни файлове, предпочитания и остатъчни кешове чрез Инструмен"
+"ти → Деинсталиране на приложение..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5462,6 +5481,16 @@ msgstr "Променен през последните:"
 msgid "Modified:"
 msgstr "Променен:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Наблюдавайте в реално време CPU, RAM и състоянието на мрежата в "
+"капсулата на лентата с инструменти. Щракнете върху капсулата или"
+" изберете Инструменти → Състояние на системата... (или натиснете"
+" %s) за подробна диагностика."
+
 msgid "Mount Point"
 msgstr "Точка на монтиране"
 
@@ -7352,6 +7381,16 @@ msgstr ""
 msgid "Safe"
 msgstr "безопасно"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Безопасно сканиране и почистване на системни кешове, потребителс"
+"ки регистрационни файлове, извлечени от Xcode данни и кошче. Про"
+"верете елементите преди изтриване чрез Инструменти → Почистване "
+"на системата..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9131,14 +9170,25 @@ msgstr "Общ преглед на системата"
 msgid "System Status"
 msgstr "Състояние на системата"
 
+msgid "System Status & Live Monitor"
+msgstr "Състояние на системата и Монитор на живо"
+
 msgid "System Status (Click for details)"
 msgstr "Състояние на системата (Щракнете за подробности)"
 
 msgid "System Status..."
 msgstr "Състояние на системата..."
 
+msgid "System Tools & Maintenance"
+msgstr "Системни инструменти и поддръжка"
+
 msgid "System status monitor"
 msgstr "Монитор на състоянието на системата"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Системни инструменти (диагностика, анализ на диска, програма за "
+"почистване, програма за деинсталиране)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

@@ -742,6 +742,15 @@ msgstr "Eroare de analiză: %1"
 msgid "Analyze"
 msgstr "Analizează"
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analizați distribuția stocării cu hărți interactive ale folderel"
+"or și vizualizări sunburst. Găsiți rapid fișiere mari și porci d"
+"e spațiu prin Instrumente → Analizor de utilizare a discului..."
+
 msgid "Analyzing disk usage..."
 msgstr "Se analizează utilizarea discului..."
 
@@ -1775,6 +1784,15 @@ msgstr "Comparare: %s"
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
 msgstr "Comparația s-a terminat. S-au găsit %d diferențe."
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Eliminați complet aplicațiile împreună cu fișierele lor de confi"
+"gurare ascunse, preferințele și cache-urile rămase prin Instrume"
+"nte → Dezinstalare aplicație..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
@@ -5468,6 +5486,16 @@ msgstr "Modificat în ultimul:"
 msgid "Modified:"
 msgstr "Modificat:"
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Monitorizați în timp real starea procesorului, a memoriei RAM și"
+" a rețelei în capsula barei de instrumente. Faceți clic pe capsu"
+"lă sau selectați Instrumente → Stare sistem... (sau apăsați %s) "
+"pentru diagnosticare detaliate."
+
 msgid "Mount Point"
 msgstr "Mount Point"
 
@@ -7360,6 +7388,16 @@ msgstr ""
 msgid "Safe"
 msgstr "În siguranță"
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Scanați și curățați în siguranță cache-urile de sistem, jurnalel"
+"e utilizatorilor, datele derivate din Xcode și coșul de gunoi. I"
+"nspectați elementele înainte de ștergere prin Instrumente → Cură"
+"țare sistem..."
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -9138,14 +9176,25 @@ msgstr "Prezentare generală a sistemului"
 msgid "System Status"
 msgstr "Stare sistem"
 
+msgid "System Status & Live Monitor"
+msgstr "Stare sistem și monitor live"
+
 msgid "System Status (Click for details)"
 msgstr "Stare sistem (faceți clic pentru detalii)"
 
 msgid "System Status..."
 msgstr "Stare sistem..."
 
+msgid "System Tools & Maintenance"
+msgstr "Instrumente de sistem și întreținere"
+
 msgid "System status monitor"
 msgstr "Monitorizarea stării sistemului"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr ""
+"Instrumente de sistem (diagnosticare, analiză disc, curățare, de"
+"zinstalare)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"

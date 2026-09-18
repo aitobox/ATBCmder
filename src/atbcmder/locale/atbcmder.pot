@@ -941,6 +941,12 @@ msgstr ""
 msgid "Analyze Disk Usage..."
 msgstr ""
 
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:464
 msgid "Analyzing disk usage..."
 msgstr ""
@@ -2279,6 +2285,12 @@ msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:131
 msgid "Comparing: %s"
+msgstr ""
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
 msgstr ""
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:61
@@ -6881,6 +6893,12 @@ msgstr ""
 msgid "Modified:"
 msgstr ""
 
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+
 #: src/atbcmder/ui/image_editor.py:1535
 msgid "Mosaic"
 msgstr ""
@@ -9311,6 +9329,12 @@ msgstr ""
 msgid "Safe file operations (new folder, copy, move)"
 msgstr ""
 
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
@@ -11559,6 +11583,9 @@ msgstr ""
 msgid "System Status"
 msgstr ""
 
+msgid "System Status & Live Monitor"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:144
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:185
 msgid "System Status (Click for details)"
@@ -11568,8 +11595,14 @@ msgstr ""
 msgid "System Status..."
 msgstr ""
 
+msgid "System Tools & Maintenance"
+msgstr ""
+
 #: cmd:cm_SystemStatus:0
 msgid "System status monitor"
+msgstr ""
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242

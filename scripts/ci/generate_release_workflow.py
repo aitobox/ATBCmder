@@ -130,6 +130,7 @@ def generate_workflow_yaml(
         "        uses: actions/setup-go@v5",
         "        with:",
         "          go-version: '1.22'",
+        "          cache: false",
         "",
         "      - name: Install system dependencies (ccache)",
         "        run: which ccache >/dev/null 2>&1 || brew install ccache || true",

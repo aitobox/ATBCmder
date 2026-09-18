@@ -100,6 +100,7 @@ mkdir -p "$APP_BUNDLE/Contents/Resources/bin"
 mkdir -p "$APP_BUNDLE/Contents/MacOS"
 
 ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
+rm -f "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
 if command -v go >/dev/null 2>&1; then
     (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .)
 elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ]; then

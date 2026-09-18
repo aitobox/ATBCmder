@@ -676,3 +676,94 @@ Expected: All tests pass.
 git add src/atbcmder/locale/ tests/test_mole_integration_e2e.py
 git commit -m "feat(i18n): finalize localization and e2e integration tests for Mole tools"
 ```
+
+---
+
+### Task 12: Operations Audit Logging (`operations.log`)
+
+**Files:**
+- Create: `src/atbcmder/core/mole/audit.py`
+- Modify: `src/atbcmder/core/mole/bridge.py`
+- Test: `tests/test_mole_audit.py`
+
+**Requirements:**
+- Store operation audit entries in ATBCmder log directory (`actual_log_path().parent / "operations.log"`).
+- Record structured audit entries for Clean (timestamp, category, items deleted, reclaimed bytes, target paths).
+- Record structured audit entries for Uninstall (timestamp, app name, bundle ID, app path, remnants count, reclaimed bytes, remnants_only flag).
+- Provide safe asynchronous or thread-safe logging.
+
+---
+
+### Task 13: StatusBarWidget Context Menu & Customization
+
+**Files:**
+- Modify: `src/atbcmder/ui/system_tools/status_bar_widget.py`
+- Modify: `src/atbcmder/ui/main_window.py`
+- Test: `tests/test_status_bar_widget.py`
+
+**Requirements:**
+- Add right-click context menu on `StatusBarWidget`:
+  - Pause / Resume Monitoring (toggles status watch).
+  - Refresh Interval submenu (1s, 2s, 5s).
+  - Hide System Monitor (hides the widget from toolbar; configurable/reversible via menu).
+- Persist user preference for refresh interval.
+
+---
+
+### Task 14: SystemStatusPanel Process Management ("Kill Process")
+
+**Files:**
+- Modify: `src/atbcmder/ui/system_tools/system_status_panel.py`
+- Test: `tests/test_system_status_panel.py`
+
+**Requirements:**
+- Add right-click context menu on `process_table` in `SystemStatusPanel`:
+  - Terminate Process (SIGTERM via `os.kill(pid, signal.SIGTERM)`).
+  - Force Kill Process (SIGKILL via `os.kill(pid, signal.SIGKILL)`).
+- Confirmation dialog displaying process name and PID.
+- Handle permission errors gracefully.
+
+---
+
+### Task 15: DiskAnalyzePanel Report Export (CSV/TXT)
+
+**Files:**
+- Modify: `src/atbcmder/ui/system_tools/disk_analyze_panel.py`
+- Test: `tests/test_disk_analyze_panel.py`
+
+**Requirements:**
+- Add "Export Report..." button and menu item in `DiskAnalyzePanel`.
+- Export options: CSV (`Path,Type,Size (Bytes),Human Size,Percentage`) and formatted text summary.
+- Standard file save dialog with default filename based on scanned path and timestamp.
+
+---
+
+### Task 16: Extended Clean Categories (Docker, Homebrew, CocoaPods)
+
+**Files:**
+- Modify: `mole-bridge/cmd/clean/clean.go`
+- Modify: `mole-bridge/cmd/clean/clean_test.go`
+- Modify: `src/atbcmder/core/mole/schemas.py`
+- Modify: `src/atbcmder/ui/system_tools/clean_panel.py`
+- Test: `tests/test_clean_panel.py`
+
+**Requirements:**
+- Add scanning and cleaning for:
+  - Homebrew download cache (`~/Library/Caches/Homebrew`).
+  - CocoaPods cache (`~/Library/Caches/CocoaPods`).
+  - Docker builder and image cache (`docker system df` / `docker builder prune -f` if docker is running, or container caches).
+- Expose new categories in Go CLI `--json` and Python UI with appropriate risk levels.
+
+---
+
+### Task 17: Universal Binary Build Script & App Bundle Packaging
+
+**Files:**
+- Create: `scripts/build_mole_bridge_universal.sh`
+- Modify: `src/atbcmder/core/mole/bridge_installer.py`
+- Test: `tests/test_mole_bridge.py`
+
+**Requirements:**
+- `scripts/build_mole_bridge_universal.sh` compiles for both `darwin/arm64` and `darwin/amd64`, then packages with `lipo -create` into a single universal binary.
+- `MoleBridgeInstaller` prioritizes `Contents/Resources/bin/mole-bridge` inside `.app` bundles, allowing pre-bundled distribution.
+

@@ -249,6 +249,33 @@ build_single_arch() {
         exit 1
     fi
 
+    # Inject atbsys bridge binary (and compat mole-bridge symlink)
+    echo "🔨 Building and injecting atbsys bridge (${TARGET_ARCH})..."
+    local ATBSYS_SRC_DIR="$PROJECT_ROOT/src/atbsys-bridge"
+    local GO_ARCH="$TARGET_ARCH"
+    if [ "$GO_ARCH" = "x86_64" ]; then
+        GO_ARCH="amd64"
+    fi
+    mkdir -p "$APP_BUNDLE/Contents/Resources/bin"
+    mkdir -p "$APP_BUNDLE/Contents/MacOS"
+
+    local ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
+    if command -v go >/dev/null 2>&1; then
+        (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .)
+    elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ] && lipo -info "${HOME}/.local/share/atbcmder/bin/atbsys" 2>/dev/null | grep -q "$TARGET_ARCH"; then
+        echo "   -> Using prebuilt binary from ~/.local/share/atbcmder/bin/atbsys..."
+        cp -a "${HOME}/.local/share/atbcmder/bin/atbsys" "$ATBSYS_BIN"
+    else
+        echo "❌ Error: 'go' is required to compile atbsys bridge for ${TARGET_ARCH}!" >&2
+        exit 1
+    fi
+    chmod 755 "$ATBSYS_BIN"
+    cp -a "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
+    chmod 755 "$APP_BUNDLE/Contents/MacOS/atbsys"
+    ln -sf atbsys "$APP_BUNDLE/Contents/Resources/bin/mole-bridge"
+    ln -sf atbsys "$APP_BUNDLE/Contents/MacOS/mole-bridge"
+    echo "   -> Injected atbsys (and mole-bridge symlink) into Contents/Resources/bin and Contents/MacOS successfully."
+
     # ==========================================
     # 3. Metadata & Entitlements Injection
     # ==========================================
@@ -318,6 +345,14 @@ EOF
         fi
     done
 
+    if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+        find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
+            if file "$filepath" | grep -q "Mach-O"; then
+                chmod 755 "$filepath"
+            fi
+        done
+    fi
+
     # Clean up non-essential files
     find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
     find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
@@ -362,6 +397,16 @@ EOF
             fi
         fi
     done
+
+    if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+        echo "   -> Signing resource binaries..."
+        find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
+            if file "$filepath" | grep -q "Mach-O"; then
+                sign_file_with_retry "$filepath" "yes"
+                sleep 0.3
+            fi
+        done
+    fi
 
     if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
         echo "   -> Signing frameworks..."

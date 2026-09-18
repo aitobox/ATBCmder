@@ -2954,6 +2954,13 @@ msgstr "Diskbruksanalysator"
 msgid "DiskOperation"
 msgstr "Diskdrift"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Vis kompakt systemressursmonitor (CPU, RAM, nettverk) på hovedve"
+"rktøylinjen"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Gjør en hvilken som helst Cm-kommando"
@@ -8320,6 +8327,9 @@ msgstr "Vis streng"
 msgid "Show System Information"
 msgstr "Vis systeminformasjon"
 
+msgid "Show System Status in Toolbar"
+msgstr "Vis systemstatus i verktøylinjen"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Vis fanelinjen"
@@ -8417,6 +8427,12 @@ msgstr "Vis bane i hotlist popup"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Vis systeminformasjon"
+
+msgid "Show system status capsule"
+msgstr "Vis systemstatuskapsel"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Vis systemstatuskapsel på verktøylinjen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

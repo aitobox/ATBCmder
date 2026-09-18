@@ -1154,7 +1154,7 @@ msgid "CRLF (Windows)"
 msgstr ""
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
-msgstr "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
+msgstr "Файлы CSV (*.csv);;Тэкставая справаздача (*.txt);;Усе файлы (*)"
 
 #: src/atbcmder/ui/checksum_dlg.py:109
 #: src/atbcmder/ui/checksum_dlg.py:261
@@ -2398,10 +2398,10 @@ msgid "Could not scan applications."
 msgstr "Немагчыма сканаваць праграмы."
 
 msgid "Could not terminate process '%1' (PID: %2): Permission denied."
-msgstr "Could not terminate process '%1' (PID: %2): Permission denied."
+msgstr "Немагчыма завяршыць працэс '%1' (PID: %2): у дазволе адмоўлена."
 
 msgid "Could not terminate process '%1': %2"
-msgstr "Could not terminate process '%1': %2"
+msgstr "Немагчыма завяршыць працэс '%1': %2"
 
 msgid "Could not write report file:\n%1"
 msgstr "Не атрымалася запісаць файл справаздачы:\n%1"
@@ -2920,7 +2920,7 @@ msgid "Disconnect from WebDAV"
 msgstr "Адключыцеся ад WebDAV"
 
 msgid "Discovered Remnant Files:"
-msgstr "Discovered Remnant Files:"
+msgstr "Выяўленыя рэшткі файлаў:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:166
 msgid "Disk Benchmark"
@@ -2953,6 +2953,13 @@ msgstr "Аналізатар выкарыстання дыска"
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
 msgstr "Аперацыя з дыскам"
+
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Адлюстраванне кампактнага манітора сістэмных рэсурсаў (ЦП, АЗП, "
+"сетка) на галоўнай панэлі інструментаў"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
@@ -3493,7 +3500,7 @@ msgid "Export Configuration"
 msgstr "Экспарт канфігурацыі"
 
 msgid "Export Disk Analysis Report"
-msgstr "Export Disk Analysis Report"
+msgstr "Экспартаваць справаздачу пра аналіз дыска"
 
 msgid "Export Failed"
 msgstr "Збой экспарту"
@@ -3665,7 +3672,7 @@ msgid "Failed to load EPUB:\n%s"
 msgstr "Не ўдалося загрузіць EPUB:\n%s"
 
 msgid "Failed to move to Trash: %1"
-msgstr "Failed to move to Trash: %1"
+msgstr "Не атрымалася перамясціць у сметніцу: %1"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:502
 msgid "Failed to parse subtitle"
@@ -8323,6 +8330,9 @@ msgstr "Паказаць радок"
 msgid "Show System Information"
 msgstr "Паказаць сістэмную інфармацыю"
 
+msgid "Show System Status in Toolbar"
+msgstr "Паказаць стан сістэмы на панэлі інструментаў"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Паказаць панэль укладак"
@@ -8420,6 +8430,12 @@ msgstr "Паказаць шлях ва ўсплываючым спісе"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Паказаць сістэмную інфармацыю"
+
+msgid "Show system status capsule"
+msgstr "Паказаць капсулу стану сістэмы"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Паказаць капсулу стану сістэмы на панэлі інструментаў"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

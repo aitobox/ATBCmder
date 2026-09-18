@@ -2973,6 +2973,13 @@ msgstr "Αναλυτής χρήσης δίσκου"
 msgid "DiskOperation"
 msgstr "DiskOperation"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Εμφάνιση συμπαγούς παρακολούθησης πόρων συστήματος (CPU, RAM, Δί"
+"κτυο) στην κύρια γραμμή εργαλείων"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Εκτελέστε οποιαδήποτε εντολή Cm"
@@ -8366,6 +8373,9 @@ msgstr "Εμφάνιση συμβολοσειράς"
 msgid "Show System Information"
 msgstr "Εμφάνιση πληροφοριών συστήματος"
 
+msgid "Show System Status in Toolbar"
+msgstr "Εμφάνιση κατάστασης συστήματος στη γραμμή εργαλείων"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Εμφάνιση γραμμής καρτελών"
@@ -8463,6 +8473,12 @@ msgstr "Εμφάνιση διαδρομής στο αναδυόμενο παρά
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Εμφάνιση πληροφοριών συστήματος"
+
+msgid "Show system status capsule"
+msgstr "Εμφάνιση κάψουλας κατάστασης συστήματος"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Εμφάνιση της κάψουλας κατάστασης συστήματος στη γραμμή εργαλείων"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

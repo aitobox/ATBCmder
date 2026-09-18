@@ -2973,6 +2973,13 @@ msgstr "Analizza utilizzo del disco"
 msgid "DiskOperation"
 msgstr "Operazione disco"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Mostra monitor compatto delle risorse di sistema (CPU, RAM, Rete"
+") sulla barra degli strumenti principale"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Esegui qualsiasi comando Cm"
@@ -3742,7 +3749,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
 msgid "File"
-msgstr "File"
+msgstr "Archivio"
 
 #: src/atbcmder/ui/editor/window.py:1006
 msgid ""
@@ -6466,7 +6473,7 @@ msgid "Path"
 msgstr "Percorso"
 
 msgid "Path Not Found"
-msgstr "Path Not Found"
+msgstr "Percorso non trovato"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -6495,7 +6502,7 @@ msgid "Pause Copy Operation"
 msgstr "Mettere in pausa l'operazione di copia"
 
 msgid "Pause Monitoring"
-msgstr "Pause Monitoring"
+msgstr "Mettere in pausa il monitoraggio"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
@@ -6510,7 +6517,7 @@ msgid "Paused."
 msgstr "In pausa."
 
 msgid "Permission Denied"
-msgstr "Permission Denied"
+msgstr "Autorizzazione negata"
 
 #: src/atbcmder/ui/permission_onboarding.py:174
 #: src/atbcmder/ui/permission_onboarding.py:181
@@ -6574,14 +6581,14 @@ msgid "Playlist (%d videos)"
 msgstr ""
 
 msgid "Please select an item to move to Trash."
-msgstr "Please select an item to move to Trash."
+msgstr "Seleziona un elemento da spostare nel Cestino."
 
 #: src/atbcmder/ui/main_window.py:5024
 msgid "Please select files to rename first."
 msgstr "Seleziona prima i file da rinominare."
 
 msgid "Please specify a directory path to analyze."
-msgstr "Please specify a directory path to analyze."
+msgstr "Specificare un percorso di directory da analizzare."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
@@ -6614,7 +6621,7 @@ msgid "Presentations"
 msgstr "Presentazioni"
 
 msgid "Pressure:"
-msgstr "Pressure:"
+msgstr "Pressione:"
 
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:408
@@ -6639,7 +6646,7 @@ msgid "Preview Contents:"
 msgstr "Contenuti in anteprima:"
 
 msgid "Preview ready for %1."
-msgstr "Preview ready for %1."
+msgstr "Anteprima pronta per %1."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:70
 msgid "Previous Difference"
@@ -6714,7 +6721,7 @@ msgid "Priority"
 msgstr "Priorità"
 
 msgid "Process Name"
-msgstr "Process Name"
+msgstr "Nome del processo"
 
 #: src/atbcmder/ui/archive_dlg.py:419
 #: src/atbcmder/ui/dialogs.py:135
@@ -6894,7 +6901,7 @@ msgid "Ready"
 msgstr "Pronto"
 
 msgid "Ready to scan"
-msgstr "Ready to scan"
+msgstr "Pronto per la scansione"
 
 #: src/atbcmder/ui/checksum_dlg.py:102
 #: src/atbcmder/ui/checksum_dlg.py:259
@@ -6916,7 +6923,7 @@ msgid "Reason"
 msgstr "Motivo"
 
 msgid "Reclaimed: %1"
-msgstr "Reclaimed: %1"
+msgstr "Reclamato: %1"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
@@ -6935,10 +6942,10 @@ msgid "Refresh Directory Hotlist"
 msgstr "Aggiorna la hotlist della directory"
 
 msgid "Refresh Interval"
-msgstr "Refresh Interval"
+msgstr "Aggiorna intervallo"
 
 msgid "Refresh List"
-msgstr "Refresh List"
+msgstr "Aggiorna elenco"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:360
 msgid "Refresh Network Drive"
@@ -7024,7 +7031,7 @@ msgstr ""
 "pra direttamente in %s."
 
 msgid "Remnant Path"
-msgstr "Remnant Path"
+msgstr "Percorso residuo"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:143
 #: src/atbcmder/ui/network_connection_dialog.py:88
@@ -7212,7 +7219,7 @@ msgid "Resume"
 msgstr "Riprendi"
 
 msgid "Resume Monitoring"
-msgstr "Resume Monitoring"
+msgstr "Riprendi il monitoraggio"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:336
 msgid "Resumed from %s"
@@ -7273,7 +7280,7 @@ msgid "Right missing"
 msgstr "Giusto mancante"
 
 msgid "Risk"
-msgstr "Risk"
+msgstr "Rischio"
 
 #: src/atbcmder/ui/file_panel.py:1190
 msgid "Root (/)"
@@ -7515,26 +7522,29 @@ msgid "Scan System"
 msgstr "Scansiona sistema"
 
 msgid "Scan completed insights will appear here..."
-msgstr "Scan completed insights will appear here..."
+msgstr ""
+"Gli approfondimenti sulla scansione completata verranno visualiz"
+"zati qui..."
 
 msgid "Scan completed. Select categories to clean."
-msgstr "Scan completed. Select categories to clean."
+msgstr "Scansione completata. Seleziona le categorie da pulire."
 
 msgid "Scan could not be started."
-msgstr "Scan could not be started."
+msgstr "Impossibile avviare la scansione."
 
 msgid ""
 "Scan your system to identify reclaimable space from temporary ca"
 "ches, logs, and development artifacts."
 msgstr ""
-"Scan your system to identify reclaimable space from temporary ca"
-"ches, logs, and development artifacts."
+"Esegui la scansione del tuo sistema per identificare lo spazio r"
+"ecuperabile da cache temporanee, registri e artefatti di svilupp"
+"o."
 
 msgid "Scanning installed applications..."
-msgstr "Scanning installed applications..."
+msgstr "Scansione delle applicazioni installate..."
 
 msgid "Scanning system for cleanable files..."
-msgstr "Scanning system for cleanable files..."
+msgstr "Sistema di scansione per file pulibili..."
 
 #: src/atbcmder/core/fs_model.py:1764
 msgid "Scanning... %d dirs, %d files"
@@ -7579,10 +7589,10 @@ msgid "Search Results"
 msgstr ""
 
 msgid "Search applications by name or bundle ID..."
-msgstr "Search applications by name or bundle ID..."
+msgstr "Cerca applicazioni per nome o ID pacchetto..."
 
 msgid "Search by name or PID..."
-msgstr "Search by name or PID..."
+msgstr "Cerca per nome o PID..."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
@@ -7674,7 +7684,7 @@ msgid "Searching Spotlight..."
 msgstr ""
 
 msgid "Searching remnant files for %1..."
-msgstr "Searching remnant files for %1..."
+msgstr "Ricerca dei file rimanenti per %1..."
 
 #: src/atbcmder/ui/main_window.py:5410
 msgid "Searching with Spotlight..."
@@ -7775,7 +7785,7 @@ msgid "Select Directory"
 msgstr "Seleziona Rubrica"
 
 msgid "Select Directory to Analyze"
-msgstr "Select Directory to Analyze"
+msgstr "Seleziona Directory da analizzare"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:264
 msgid "Select Everything"
@@ -8356,6 +8366,9 @@ msgstr "Mostra stringa"
 msgid "Show System Information"
 msgstr "Mostra informazioni di sistema"
 
+msgid "Show System Status in Toolbar"
+msgstr "Mostra stato del sistema nella barra degli strumenti"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Mostra barra delle schede"
@@ -8453,6 +8466,12 @@ msgstr "Mostra il percorso nel popup della hotlist"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Mostra informazioni di sistema"
+
+msgid "Show system status capsule"
+msgstr "Mostra capsula stato del sistema"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Mostra capsula stato del sistema sulla barra degli strumenti"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

@@ -2969,6 +2969,13 @@ msgstr "Analitzador d'ús del disc"
 msgid "DiskOperation"
 msgstr "Funcionament del disc"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Mostra el monitor compacte de recursos del sistema (CPU, RAM, xa"
+"rxa) a la barra d'eines principal"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Feu qualsevol comanda Cm"
@@ -8353,6 +8360,9 @@ msgstr "Mostra la cadena"
 msgid "Show System Information"
 msgstr "Mostra la informació del sistema"
 
+msgid "Show System Status in Toolbar"
+msgstr "Mostra l'estat del sistema a la barra d'eines"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Mostra la barra de pestanyes"
@@ -8450,6 +8460,12 @@ msgstr "Mostra el camí a la llista emergent emergent"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Mostra la informació del sistema"
+
+msgid "Show system status capsule"
+msgstr "Mostra la càpsula d'estat del sistema"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Mostra la càpsula d'estat del sistema a la barra d'eines"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

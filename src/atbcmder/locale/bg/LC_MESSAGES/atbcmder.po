@@ -1478,13 +1478,13 @@ msgid "Cleaned: %1"
 msgstr "Почистено: %1"
 
 msgid "Cleaning item %1 of %2..."
-msgstr "Cleaning item %1 of %2..."
+msgstr "Почистване на елемент %1 от %2..."
 
 msgid "Cleanup complete!"
 msgstr "Почистването е завършено!"
 
 msgid "Cleanup could not be started."
-msgstr "Cleanup could not be started."
+msgstr "Почистването не можа да бъде стартирано."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1979,7 +1979,7 @@ msgid "Confirm"
 msgstr "Потвърдете"
 
 msgid "Confirm Application Uninstallation"
-msgstr "Confirm Application Uninstallation"
+msgstr "Потвърдете деинсталирането на приложението"
 
 msgid "Confirm Cleanup"
 msgstr "Потвърдете почистването"
@@ -2401,7 +2401,7 @@ msgid "Could not save file '%(path)s':\n%(error)s"
 msgstr ""
 
 msgid "Could not scan applications."
-msgstr "Could not scan applications."
+msgstr "Неуспешно сканиране на приложения."
 
 msgid "Could not terminate process '%1' (PID: %2): Permission denied."
 msgstr ""
@@ -2961,6 +2961,13 @@ msgstr "Анализатор на използването на диска"
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
 msgstr "DiskOperation"
+
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Показване на компактен монитор на системните ресурси (CPU, RAM, "
+"мрежа) в главната лента с инструменти"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
@@ -8340,6 +8347,9 @@ msgstr "Показване на низ"
 msgid "Show System Information"
 msgstr "Показване на системна информация"
 
+msgid "Show System Status in Toolbar"
+msgstr "Показване на състоянието на системата в лентата с инструменти"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Показване на лентата с раздели"
@@ -8437,6 +8447,14 @@ msgstr "Показване на пътя в изскачащия списък с
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Показване на системна информация"
+
+msgid "Show system status capsule"
+msgstr "Показване на капсулата за състоянието на системата"
+
+msgid "Show system status capsule on toolbar"
+msgstr ""
+"Показване на капсулата за състоянието на системата в лентата с и"
+"нструменти"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

@@ -2962,6 +2962,13 @@ msgstr "Анализ использования диска"
 msgid "DiskOperation"
 msgstr "Дисковая операция"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Отображать компактный монитор ресурсов системы (ЦП, ОЗУ, Сеть) н"
+"а главной панели инструментов"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Выполните любую команду Cm"
@@ -8332,6 +8339,9 @@ msgstr "Показать строку"
 msgid "Show System Information"
 msgstr "Показать информацию о системе"
 
+msgid "Show System Status in Toolbar"
+msgstr "Показывать состояние системы на панели инструментов"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Показать панель вкладок"
@@ -8429,6 +8439,12 @@ msgstr "Показать путь во всплывающем окне спис�
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Показать системную информацию"
+
+msgid "Show system status capsule"
+msgstr "Показывать капсулу состояния системы"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Показывать капсулу состояния системы на панели инструментов"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

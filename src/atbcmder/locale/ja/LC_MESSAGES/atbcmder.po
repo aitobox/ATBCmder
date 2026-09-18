@@ -2935,6 +2935,11 @@ msgstr "ディスク容量の使用状況を分析"
 msgid "DiskOperation"
 msgstr "ディスク操作"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr "メインツールバーにコンパクトなシステムリソースモニター（CPU、RAM、ネットワーク）を表示"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "任意の Cm コマンドを実行する"
@@ -8275,6 +8280,9 @@ msgstr "文字列を表示"
 msgid "Show System Information"
 msgstr "システム情報の表示"
 
+msgid "Show System Status in Toolbar"
+msgstr "ツールバーにシステム状態を表示"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "タブバーを表示"
@@ -8372,6 +8380,12 @@ msgstr "ホットリストポップアップにパスを表示"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "システム情報を表示する"
+
+msgid "Show system status capsule"
+msgstr "システム状態カプセルを表示"
+
+msgid "Show system status capsule on toolbar"
+msgstr "ツールバーにシステム状態カプセルを表示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

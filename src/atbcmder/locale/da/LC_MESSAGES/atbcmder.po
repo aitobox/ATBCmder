@@ -2406,7 +2406,7 @@ msgid "Could not terminate process '%1': %2"
 msgstr "Processen '%1' kunne ikke afsluttes: %2"
 
 msgid "Could not write report file:\n%1"
-msgstr "Could not write report file:\n%1"
+msgstr "Kunne ikke skrive rapportfil:\n%1"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
@@ -2493,7 +2493,7 @@ msgid "Creator:"
 msgstr ""
 
 msgid "Critical"
-msgstr "Critical"
+msgstr "Kritisk"
 
 #: src/atbcmder/ui/editor/window.py:211
 #: src/atbcmder/ui/editor/window.py:1059
@@ -2562,7 +2562,7 @@ msgid "DSX plugin options"
 msgstr "DSX plugin muligheder"
 
 msgid "Danger"
-msgstr "Danger"
+msgstr "Fare"
 
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
@@ -2637,7 +2637,7 @@ msgid "Delete"
 msgstr "Slet"
 
 msgid "Delete App & Remnants"
-msgstr "Delete App & Remnants"
+msgstr "Slet app og rester"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:437
 msgid "Delete Connection"
@@ -2660,7 +2660,7 @@ msgid "Delete Progress"
 msgstr "Slet fremskridt"
 
 msgid "Delete Remnants Only"
-msgstr "Delete Remnants Only"
+msgstr "Slet kun rester"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:156
 msgid "Delete Selected Files List"
@@ -2767,10 +2767,10 @@ msgid "Detected system language: %s"
 msgstr "Registreret systemsprog: %s"
 
 msgid "Detecting..."
-msgstr "Detecting..."
+msgstr "Registrerer..."
 
 msgid "Development Artifacts"
-msgstr "Development Artifacts"
+msgstr "Udviklingsartefakter"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:603
 msgid "Differ"
@@ -2798,8 +2798,8 @@ msgid ""
 "Directories and paths listed below will never be removed during "
 "system cleanup:"
 msgstr ""
-"Directories and paths listed below will never be removed during "
-"system cleanup:"
+"Biblioteker og stier anført nedenfor vil aldrig blive fjernet un"
+"der systemoprydning:"
 
 #: src/atbcmder/ui/multi_rename.py:38
 #: src/atbcmder/ui/multi_rename.py:321
@@ -2922,7 +2922,7 @@ msgid "Disconnect from WebDAV"
 msgstr "Afbryd forbindelsen til WebDAV"
 
 msgid "Discovered Remnant Files:"
-msgstr "Discovered Remnant Files:"
+msgstr "Opdagede restfiler:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:166
 msgid "Disk Benchmark"
@@ -2936,10 +2936,10 @@ msgid "Disk Usage Analyzer"
 msgstr "Disk Usage Analyzer"
 
 msgid "Disk Usage Analyzer..."
-msgstr "Disk Usage Analyzer..."
+msgstr "Diskbrugsanalysator..."
 
 msgid "Disk analysis report saved to:\n%1"
-msgstr "Disk analysis report saved to:\n%1"
+msgstr "Diskanalyserapport gemt til:\n%1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:72
 msgid "Disk benchmark"
@@ -2950,11 +2950,18 @@ msgid "Disk images"
 msgstr "Diskbilleder"
 
 msgid "Disk usage analyzer"
-msgstr "Disk usage analyzer"
+msgstr "Diskbrugsanalysator"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
 msgstr "Diskdrift"
+
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Vis kompakt systemressourcemonitor (CPU, RAM, netværk) på hovedv"
+"ærktøjslinjen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
@@ -2969,10 +2976,10 @@ msgid "Do you really want to delete log file (%s)?"
 msgstr "Vil du virkelig slette logfilen (%s)?"
 
 msgid "Docker Data & Caches"
-msgstr "Docker Data & Caches"
+msgstr "Docker-data og caches"
 
 msgid "Docker build caches, temporary logs, and container caches"
-msgstr "Docker build caches, temporary logs, and container caches"
+msgstr "Docker bygger caches, midlertidige logfiler og containercaches"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:68
 msgid "Document Properties"
@@ -3010,7 +3017,7 @@ msgid "Download Files"
 msgstr "Download filer"
 
 msgid "Download Rate:"
-msgstr "Download Rate:"
+msgstr "Downloadhastighed:"
 
 #: src/atbcmder/ui/upgrade_dialog.py:66
 msgid "Download and Install"
@@ -3021,10 +3028,10 @@ msgid "DownloadFiles"
 msgstr "Download filer"
 
 msgid "Downloaded bottle archives and git repositories in Homebrew cache"
-msgstr "Downloaded bottle archives and git repositories in Homebrew cache"
+msgstr "Downloadede flaskearkiver og git-repositories i Homebrew-cache"
 
 msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
-msgstr "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
+msgstr "Downloadede iOS/macOS pod-afhængigheder i CocoaPods-cache"
 
 #: src/atbcmder/ui/upgrade_dialog.py:157
 msgid "Downloading Update"
@@ -3306,7 +3313,7 @@ msgid "Enter password..."
 msgstr ""
 
 msgid "Enter path to analyze..."
-msgstr "Enter path to analyze..."
+msgstr "Indtast stien for at analysere..."
 
 #: src/atbcmder/ui/main_window.py:413
 #: src/atbcmder/ui/main_window.py:5343
@@ -3380,7 +3387,7 @@ msgid "Error reading file: %s"
 msgstr "Fejl ved læsning af fil: %s"
 
 msgid "Error: %1"
-msgstr "Error: %1"
+msgstr "Fejl: %1"
 
 #: src/atbcmder/ui/file_panel.py:1493
 msgid "Error: %s"
@@ -3495,16 +3502,16 @@ msgid "Export Configuration"
 msgstr "Eksporter konfiguration"
 
 msgid "Export Disk Analysis Report"
-msgstr "Export Disk Analysis Report"
+msgstr "Eksporter diskanalyserapport"
 
 msgid "Export Failed"
-msgstr "Export Failed"
+msgstr "Eksport mislykkedes"
 
 msgid "Export Report..."
-msgstr "Export Report..."
+msgstr "Eksporter rapport..."
 
 msgid "Export Successful"
-msgstr "Export Successful"
+msgstr "Eksporten lykkedes"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -3667,7 +3674,7 @@ msgid "Failed to load EPUB:\n%s"
 msgstr "Kunne ikke indlæse EPUB:\n%s"
 
 msgid "Failed to move to Trash: %1"
-msgstr "Failed to move to Trash: %1"
+msgstr "Kunne ikke flytte til papirkurven: %1"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:502
 msgid "Failed to parse subtitle"
@@ -8320,6 +8327,9 @@ msgstr "Vis streng"
 msgid "Show System Information"
 msgstr "Vis systemoplysninger"
 
+msgid "Show System Status in Toolbar"
+msgstr "Vis systemstatus i værktøjslinjen"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Vis fanelinje"
@@ -8417,6 +8427,12 @@ msgstr "Vis sti i hotlist popup"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Vis systemoplysninger"
+
+msgid "Show system status capsule"
+msgstr "Vis systemstatuskapsel"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Vis systemstatuskapsel på værktøjslinjen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

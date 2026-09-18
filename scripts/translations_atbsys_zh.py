@@ -215,6 +215,10 @@ ZH_CN_ATBSYS: dict[str, str] = {
     "Warning": "警告",
     "Web browser page cache, media, and temporary download files": "网页浏览器页面缓存、媒体及临时下载文件",
     "Whitelist...": "白名单...",
+    "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "在主工具栏显示紧凑的系统资源监视器 (CPU、内存、网络)",
+    "Show System Status in Toolbar": "在工具栏显示系统状态",
+    "Show system status capsule": "显示系统状态胶囊",
+    "Show system status capsule on toolbar": "在工具栏显示系统状态胶囊",
 }
 
 ZH_TW_ATBSYS: dict[str, str] = {
@@ -430,4 +434,8 @@ ZH_TW_ATBSYS: dict[str, str] = {
     "Warning": "警告",
     "Web browser page cache, media, and temporary download files": "網頁瀏覽器頁面快取、媒體及暫存下載檔案",
     "Whitelist...": "白名單...",
+    "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "在主工具列顯示緊湊的系統資源監視器 (CPU、記憶體、網路)",
+    "Show System Status in Toolbar": "在工具列顯示系統狀態",
+    "Show system status capsule": "顯示系統狀態膠囊",
+    "Show system status capsule on toolbar": "在工具列顯示系統狀態膠囊",
 }

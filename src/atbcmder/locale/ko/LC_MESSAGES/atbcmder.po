@@ -2935,6 +2935,11 @@ msgstr "디스크 사용량 분석"
 msgid "DiskOperation"
 msgstr "디스크작업"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr "기본 도구 모음에 소형 시스템 리소스 모니터(CPU, RAM, 네트워크) 표시"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Cm 명령을 수행하십시오."
@@ -8275,6 +8280,9 @@ msgstr "문자열 표시"
 msgid "Show System Information"
 msgstr "시스템 정보 표시"
 
+msgid "Show System Status in Toolbar"
+msgstr "도구 모음에 시스템 상태 표시"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "탭 표시줄 표시"
@@ -8372,6 +8380,12 @@ msgstr "핫리스트 팝업에 경로 표시"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "시스템 정보 표시"
+
+msgid "Show system status capsule"
+msgstr "시스템 상태 캡슐 표시"
+
+msgid "Show system status capsule on toolbar"
+msgstr "도구 모음에 시스템 상태 캡슐 표시"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

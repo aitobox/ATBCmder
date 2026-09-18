@@ -2956,6 +2956,11 @@ msgstr "關閉對話方塊"
 msgid "Dismiss dialog and continue trial"
 msgstr "關閉對話方塊並繼續試用"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr "在主工具列顯示緊湊的系統資源監視器 (CPU、記憶體、網路)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "执行任何Cm命令"
@@ -8339,6 +8344,9 @@ msgstr "顯示字符串"
 msgid "Show System Information"
 msgstr "顯示系统資訊"
 
+msgid "Show System Status in Toolbar"
+msgstr "在工具列顯示系統狀態"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "顯示標籤栏"
@@ -8436,6 +8444,12 @@ msgstr "在热列表弹出視窗中顯示路徑"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "顯示 系统 資訊"
+
+msgid "Show system status capsule"
+msgstr "顯示系統狀態膠囊"
+
+msgid "Show system status capsule on toolbar"
+msgstr "在工具列顯示系統狀態膠囊"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"
@@ -10512,13 +10526,4 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
-
-msgid "Show system status capsule on toolbar"
-msgstr "在工具列顯示系統狀態膠囊"
-
-msgid "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar"
-msgstr "在主工具列顯示緊湊的系統資源監視器 (CPU、記憶體、網路)"
-
-msgid "Show system status capsule"
-msgstr "顯示系統狀態膠囊"
 

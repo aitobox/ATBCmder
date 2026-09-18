@@ -2959,6 +2959,13 @@ msgstr "Analizator porabe diska"
 msgid "DiskOperation"
 msgstr "DiskOperation"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Prikaži kompakten monitor sistemskih virov (CPU, RAM, omrežje) v"
+" glavni orodni vrstici"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Izvedite kateri koli ukaz Cm"
@@ -8333,6 +8340,9 @@ msgstr "Prikaži niz"
 msgid "Show System Information"
 msgstr "Prikaži sistemske informacije"
 
+msgid "Show System Status in Toolbar"
+msgstr "Pokaži stanje sistema v orodni vrstici"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Pokaži vrstico z zavihki"
@@ -8430,6 +8440,12 @@ msgstr "Pokaži pot v pojavnem oknu vročega seznama"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Pokaži informacije o sistemu"
+
+msgid "Show system status capsule"
+msgstr "Pokaži kapsulo stanja sistema"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Prikaži kapsulo stanja sistema v orodni vrstici"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

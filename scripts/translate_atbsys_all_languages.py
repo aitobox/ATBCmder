@@ -69,6 +69,10 @@ CURATED_GLOSSARY: dict[str, dict[str, str]] = {
         "Reveal in Finder": "Im Finder anzeigen",
         "Move to Trash": "In den Papierkorb legen",
         "Whitelist...": "Ausnahmen...",
+        "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "Kompakten Systemressourcen-Monitor (CPU, RAM, Netzwerk) in der Hauptsymbolleiste anzeigen",
+        "Show System Status in Toolbar": "Systemstatus in der Symbolleiste anzeigen",
+        "Show system status capsule": "Systemstatus-Kapsel anzeigen",
+        "Show system status capsule on toolbar": "Systemstatus-Kapsel in der Symbolleiste anzeigen",
     },
     "fr": {
         "System Status": "État du système",
@@ -105,6 +109,10 @@ CURATED_GLOSSARY: dict[str, dict[str, str]] = {
         "Reveal in Finder": "Afficher dans le Finder",
         "Move to Trash": "Placer dans la corbeille",
         "Whitelist...": "Liste blanche...",
+        "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "Afficher un moniteur de ressources système compact (CPU, RAM, Réseau) sur la barre d'outils principale",
+        "Show System Status in Toolbar": "Afficher l'état du système dans la barre d'outils",
+        "Show system status capsule": "Afficher la capsule d'état du système",
+        "Show system status capsule on toolbar": "Afficher la capsule d'état du système dans la barre d'outils",
     },
     "es": {
         "System Status": "Estado del sistema",
@@ -141,6 +149,10 @@ CURATED_GLOSSARY: dict[str, dict[str, str]] = {
         "Reveal in Finder": "Mostrar en Finder",
         "Move to Trash": "Mover a la papelera",
         "Whitelist...": "Lista blanca...",
+        "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "Mostrar monitor compacto de recursos del sistema (CPU, RAM, Red) en la barra de herramientas principal",
+        "Show System Status in Toolbar": "Mostrar estado del sistema en la barra de herramientas",
+        "Show system status capsule": "Mostrar cápsula de estado del sistema",
+        "Show system status capsule on toolbar": "Mostrar cápsula de estado del sistema en la barra de herramientas",
     },
     "it": {
         "System Status": "Stato del sistema",
@@ -177,6 +189,10 @@ CURATED_GLOSSARY: dict[str, dict[str, str]] = {
         "Reveal in Finder": "Mostra nel Finder",
         "Move to Trash": "Sposta nel Cestino",
         "Whitelist...": "Whitelist...",
+        "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "Mostra monitor compatto delle risorse di sistema (CPU, RAM, Rete) sulla barra degli strumenti principale",
+        "Show System Status in Toolbar": "Mostra stato del sistema nella barra degli strumenti",
+        "Show system status capsule": "Mostra capsula stato del sistema",
+        "Show system status capsule on toolbar": "Mostra capsula stato del sistema sulla barra degli strumenti",
     },
     "ru": {
         "System Status": "Состояние системы",
@@ -213,6 +229,10 @@ CURATED_GLOSSARY: dict[str, dict[str, str]] = {
         "Reveal in Finder": "Показать в Finder",
         "Move to Trash": "Переместить в корзину",
         "Whitelist...": "Белый список...",
+        "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "Отображать компактный монитор ресурсов системы (ЦП, ОЗУ, Сеть) на главной панели инструментов",
+        "Show System Status in Toolbar": "Показывать состояние системы на панели инструментов",
+        "Show system status capsule": "Показывать капсулу состояния системы",
+        "Show system status capsule on toolbar": "Показывать капсулу состояния системы на панели инструментов",
     },
     "ja": {
         "System Status": "システムステータス",
@@ -249,6 +269,10 @@ CURATED_GLOSSARY: dict[str, dict[str, str]] = {
         "Reveal in Finder": "Finder で表示",
         "Move to Trash": "ゴミ箱に入れる",
         "Whitelist...": "除外リスト...",
+        "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "メインツールバーにコンパクトなシステムリソースモニター（CPU、RAM、ネットワーク）を表示",
+        "Show System Status in Toolbar": "ツールバーにシステム状態を表示",
+        "Show system status capsule": "システム状態カプセルを表示",
+        "Show system status capsule on toolbar": "ツールバーにシステム状態カプセルを表示",
     },
     "ko": {
         "System Status": "시스템 상태",
@@ -285,6 +309,10 @@ CURATED_GLOSSARY: dict[str, dict[str, str]] = {
         "Reveal in Finder": "Finder에서 보기",
         "Move to Trash": "휴지통으로 이동",
         "Whitelist...": "예외 목록...",
+        "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "기본 도구 모음에 소형 시스템 리소스 모니터(CPU, RAM, 네트워크) 표시",
+        "Show System Status in Toolbar": "도구 모음에 시스템 상태 표시",
+        "Show system status capsule": "시스템 상태 캡슐 표시",
+        "Show system status capsule on toolbar": "도구 모음에 시스템 상태 캡슐 표시",
     },
     "pt_BR": {
         "System Status": "Status do Sistema",
@@ -321,6 +349,10 @@ CURATED_GLOSSARY: dict[str, dict[str, str]] = {
         "Reveal in Finder": "Mostrar no Finder",
         "Move to Trash": "Mover para o Lixo",
         "Whitelist...": "Exceções...",
+        "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar": "Exibir monitor compacto de recursos do sistema (CPU, RAM, Rede) na barra de ferramentas principal",
+        "Show System Status in Toolbar": "Mostrar status do sistema na barra de ferramentas",
+        "Show system status capsule": "Mostrar cápsula de status do sistema",
+        "Show system status capsule on toolbar": "Mostrar cápsula de status do sistema na barra de ferramentas",
     }
 }
 

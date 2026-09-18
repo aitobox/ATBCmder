@@ -2964,6 +2964,13 @@ msgstr "Analizator korištenja diska"
 msgid "DiskOperation"
 msgstr "DiskOperation"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Prikažite kompaktni monitor resursa sustava (CPU, RAM, mreža) na"
+" glavnoj alatnoj traci"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Učinite bilo koju Cm naredbu"
@@ -5458,7 +5465,7 @@ msgid "Modified:"
 msgstr "Izmjenjeno:"
 
 msgid "Mount Point"
-msgstr "Mount Point"
+msgstr "Točka montiranja"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:280
 msgid "Mouse Options"
@@ -5539,7 +5546,7 @@ msgid "Move tab to right"
 msgstr "Pomakni karticu udesno"
 
 msgid "Move to Trash"
-msgstr "Move to Trash"
+msgstr "Premjesti u smeće"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:191
 msgid "Move without confirmation"
@@ -8338,6 +8345,9 @@ msgstr "Prikaži niz"
 msgid "Show System Information"
 msgstr "Prikaži informacije o sustavu"
 
+msgid "Show System Status in Toolbar"
+msgstr "Prikaži status sustava na alatnoj traci"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Prikaži traku kartica"
@@ -8435,6 +8445,12 @@ msgstr "Prikaži put u skočnom prozoru liste vrućih"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Prikaži informacije o sustavu"
+
+msgid "Show system status capsule"
+msgstr "Prikaži kapsulu statusa sustava"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Prikaži kapsulu statusa sustava na alatnoj traci"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"
@@ -9679,13 +9695,13 @@ msgid "Uninstall App..."
 msgstr "Deinstaliraj aplikaciju..."
 
 msgid "Uninstall Failed"
-msgstr "Uninstall Failed"
+msgstr "Deinstalacija nije uspjela"
 
 msgid "Uninstall application"
 msgstr "Deinstaliraj aplikaciju"
 
 msgid "Uninstallation of %1 encountered an error."
-msgstr "Uninstallation of %1 encountered an error."
+msgstr "Deinstalacija %1 naišla je na pogrešku."
 
 msgid "Uninstallation of '%1' could not be completed."
 msgstr "Deinstalacija '%1' nije mogla biti dovršena."
@@ -9694,7 +9710,7 @@ msgid "Uninstalled %1"
 msgstr "Deinstalirano %1"
 
 msgid "Uninstalling %1 (%2 / %3 items)..."
-msgstr "Uninstalling %1 (%2 / %3 items)..."
+msgstr "Deinstaliranje %1 (%2 / %3 stavke)..."
 
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
@@ -10094,7 +10110,9 @@ msgid "Wave"
 msgstr "mahati"
 
 msgid "Web browser page cache, media, and temporary download files"
-msgstr "Web browser page cache, media, and temporary download files"
+msgstr ""
+"Predmemorija stranice web-preglednika, medijski sadržaj i privre"
+"mene datoteke za preuzimanje"
 
 #: src/atbcmder/ui/main_window.py:4665
 msgid "WebDAV VFS"

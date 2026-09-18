@@ -210,5 +210,9 @@
   "Version",
   "Warning",
   "Web browser page cache, media, and temporary download files",
-  "Whitelist..."
+  "Whitelist...",
+  "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar",
+  "Show System Status in Toolbar",
+  "Show system status capsule",
+  "Show system status capsule on toolbar"
 ]

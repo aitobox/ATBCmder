@@ -2951,6 +2951,13 @@ msgstr "Analyzátor využití disku"
 msgid "DiskOperation"
 msgstr "DiskOperation"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Zobrazte kompaktní monitor systémových prostředků (CPU, RAM, síť"
+") na hlavním panelu nástrojů"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Proveďte libovolný příkaz Cm"
@@ -8322,6 +8329,9 @@ msgstr "Zobrazit řetězec"
 msgid "Show System Information"
 msgstr "Zobrazit systémové informace"
 
+msgid "Show System Status in Toolbar"
+msgstr "Zobrazit stav systému na liště nástrojů"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Zobrazit panel karet"
@@ -8419,6 +8429,12 @@ msgstr "Zobrazit cestu ve vyskakovacím seznamu hotlist"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Zobrazit systémové informace"
+
+msgid "Show system status capsule"
+msgstr "Zobrazit kapsli stavu systému"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Zobrazit kapsli stavu systému na panelu nástrojů"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

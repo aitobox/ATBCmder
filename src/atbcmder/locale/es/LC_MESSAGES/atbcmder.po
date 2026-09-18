@@ -2970,6 +2970,13 @@ msgstr "Analizar uso del disco"
 msgid "DiskOperation"
 msgstr "Operación de disco"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Mostrar monitor compacto de recursos del sistema (CPU, RAM, Red)"
+" en la barra de herramientas principal"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Hacer cualquier comando cm"
@@ -3361,7 +3368,7 @@ msgstr "igual"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
 #: src/atbcmder/ui/editor/window.py:400
 msgid "Error"
-msgstr "Error"
+msgstr "error"
 
 #: src/atbcmder/ui/properties_dlg.py:214
 msgid "Error Applying Permissions"
@@ -8355,6 +8362,9 @@ msgstr "Mostrar cadena"
 msgid "Show System Information"
 msgstr "Mostrar información del sistema"
 
+msgid "Show System Status in Toolbar"
+msgstr "Mostrar estado del sistema en la barra de herramientas"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Mostrar barra de pestañas"
@@ -8452,6 +8462,12 @@ msgstr "Mostrar ruta en la ventana emergente de lista activa"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Mostrar información del sistema"
+
+msgid "Show system status capsule"
+msgstr "Mostrar cápsula de estado del sistema"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Mostrar cápsula de estado del sistema en la barra de herramientas"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

@@ -2963,6 +2963,13 @@ msgstr "Analyser van schijfgebruik"
 msgid "DiskOperation"
 msgstr "Schijfbediening"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Geef de compacte systeembronmonitor (CPU, RAM, netwerk) weer op "
+"de hoofdwerkbalk"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Voer een cm-opdracht uit"
@@ -3692,7 +3699,7 @@ msgid "Failed to remove source file '%s': %s"
 msgstr "Kan bronbestand '%s' niet verwijderen: %s"
 
 msgid "Failed to start uninstallation."
-msgstr "Failed to start uninstallation."
+msgstr "Kan het verwijderen niet starten."
 
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
@@ -3883,7 +3890,7 @@ msgid "Files and Directories"
 msgstr "Bestanden en mappen"
 
 msgid "Files and folders moved to user Trash bin"
-msgstr "Files and folders moved to user Trash bin"
+msgstr "Bestanden en mappen verplaatst naar de prullenbak van de gebruiker"
 
 #: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
@@ -3940,7 +3947,7 @@ msgid "Filter videos..."
 msgstr ""
 
 msgid "Filter:"
-msgstr "Filter:"
+msgstr "Filteren:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -4189,10 +4196,10 @@ msgid "For the following paths and their subdirectories:"
 msgstr "Voor de volgende paden en hun submappen:"
 
 msgid "Force Kill Process"
-msgstr "Force Kill Process"
+msgstr "Forceer het moordproces"
 
 msgid "Force Kill Process (SIGKILL)"
-msgstr "Force Kill Process (SIGKILL)"
+msgstr "Forceer moordproces (SIGKILL)"
 
 #: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
@@ -4221,7 +4228,7 @@ msgid "Freed: %1"
 msgstr "Vrijgegeven: %1"
 
 msgid "Freed: 0 B"
-msgstr "Freed: 0 B"
+msgstr "Vrijgegeven: 0 B"
 
 #: src/atbcmder/ui/main_window.py:1495
 msgid "Full"
@@ -4555,7 +4562,7 @@ msgid "Home (~)"
 msgstr ""
 
 msgid "Homebrew Caches"
-msgstr "Homebrew Caches"
+msgstr "Homebrew-caches"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
@@ -4716,7 +4723,7 @@ msgid "InsertFileEntry"
 msgstr "Bestandinvoer invoegen"
 
 msgid "Insights & Recommendations:"
-msgstr "Insights & Recommendations:"
+msgstr "Inzichten en aanbevelingen:"
 
 #: src/atbcmder/ui/dialogs.py:37
 #: src/atbcmder/ui/dialogs.py:54
@@ -5047,7 +5054,7 @@ msgid "LoadTabs"
 msgstr "Laadtabbladen"
 
 msgid "Loaded %1 applications."
-msgstr "Loaded %1 applications."
+msgstr "%1 applicaties geladen."
 
 #: src/atbcmder/ui/file_panel.py:1068
 msgid "Loading directory contents..."
@@ -8336,6 +8343,9 @@ msgstr "Tekenreeks tonen"
 msgid "Show System Information"
 msgstr "Systeeminformatie weergeven"
 
+msgid "Show System Status in Toolbar"
+msgstr "Systeemstatus weergeven in de werkbalk"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Tabbladbalk tonen"
@@ -8433,6 +8443,12 @@ msgstr "Toon pad in hotlist-pop-up"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Systeeminformatie weergeven"
+
+msgid "Show system status capsule"
+msgstr "Systeemstatuscapsule weergeven"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Toon systeemstatuscapsule op de werkbalk"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

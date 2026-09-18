@@ -2978,6 +2978,13 @@ msgstr "Festplattenbelegung analysieren"
 msgid "DiskOperation"
 msgstr "DiskOperation"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Kompakten Systemressourcen-Monitor (CPU, RAM, Netzwerk) in der H"
+"auptsymbolleiste anzeigen"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Führen Sie einen beliebigen Cm-Befehl aus"
@@ -8371,6 +8378,9 @@ msgstr "Zeichenfolge anzeigen"
 msgid "Show System Information"
 msgstr "Systeminformationen anzeigen"
 
+msgid "Show System Status in Toolbar"
+msgstr "Systemstatus in der Symbolleiste anzeigen"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Tab-Leiste anzeigen"
@@ -8468,6 +8478,12 @@ msgstr "Pfad im Hotlist-Popup anzeigen"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Systeminformationen anzeigen"
+
+msgid "Show system status capsule"
+msgstr "Systemstatus-Kapsel anzeigen"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Systemstatus-Kapsel in der Symbolleiste anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

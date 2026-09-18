@@ -2731,7 +2731,7 @@ msgstr "Décrire les fichiers à rechercher..."
 #: src/atbcmder/ui/options/page_hotkeys.py:593
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:105
 msgid "Description"
-msgstr "Description"
+msgstr "Descriptif"
 
 #: src/atbcmder/ui/main_window.py:1318
 msgid "Deselect All"
@@ -2978,6 +2978,13 @@ msgstr "Analyser l'utilisation du disque"
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
 msgstr "Opération disque"
+
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Afficher un moniteur de ressources système compact (CPU, RAM, Ré"
+"seau) sur la barre d'outils principale"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
@@ -8375,6 +8382,9 @@ msgstr "Afficher la chaîne"
 msgid "Show System Information"
 msgstr "Afficher les informations système"
 
+msgid "Show System Status in Toolbar"
+msgstr "Afficher l'état du système dans la barre d'outils"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Afficher la barre d'onglets"
@@ -8474,6 +8484,12 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Afficher les informations du système"
+
+msgid "Show system status capsule"
+msgstr "Afficher la capsule d'état du système"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Afficher la capsule d'état du système dans la barre d'outils"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"
@@ -9685,7 +9701,7 @@ msgstr ""
 #: src/atbcmder/core/tree_model.py:137
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
-msgstr "Type"
+msgstr "Tapez"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:391
 msgid "UI SetFont"

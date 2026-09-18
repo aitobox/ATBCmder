@@ -107,6 +107,21 @@ def test_status_capsule_options_i18n():
         assert tr("Show system status capsule on toolbar") == "在工具列顯示系統狀態膠囊"
         assert tr("Show system status capsule") == "顯示系統狀態膠囊"
         assert tr("Display compact system resource monitor (CPU, RAM, Network) on the main toolbar") == "在主工具列顯示緊湊的系統資源監視器 (CPU、記憶體、網路)"
+
+        change_language("de")
+        assert tr("Show system status capsule on toolbar") == "Systemstatus-Kapsel in der Symbolleiste anzeigen"
+        assert tr("Show system status capsule") == "Systemstatus-Kapsel anzeigen"
+
+        change_language("fr")
+        assert tr("Show system status capsule on toolbar") == "Afficher la capsule d'état du système dans la barre d'outils"
+        assert tr("Show system status capsule") == "Afficher la capsule d'état du système"
+
+        change_language("ja")
+        assert tr("Show system status capsule on toolbar") == "ツールバーにシステム状態カプセルを表示"
+        assert tr("Show system status capsule") == "システム状態カプセルを表示"
+
+        change_language("ru")
+        assert tr("Show system status capsule on toolbar") == "Показывать капсулу состояния системы на панели инструментов"
+        assert tr("Show system status capsule") == "Показывать капсулу состояния системы"
     finally:
         change_language(old_lang)
-

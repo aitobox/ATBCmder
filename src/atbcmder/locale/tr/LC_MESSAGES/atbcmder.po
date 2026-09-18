@@ -2958,6 +2958,13 @@ msgstr "Disk kullanımı analizörü"
 msgid "DiskOperation"
 msgstr "Diskİşlemi"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Kompakt sistem kaynağı monitörünü (CPU, RAM, Ağ) ana araç çubuğu"
+"nda görüntüleyin"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Herhangi Bir Cm Komutunu Yapın"
@@ -8324,6 +8331,9 @@ msgstr "Dizeyi Göster"
 msgid "Show System Information"
 msgstr "Sistem Bilgilerini Göster"
 
+msgid "Show System Status in Toolbar"
+msgstr "Araç Çubuğunda Sistem Durumunu Göster"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Sekme Çubuğunu Göster"
@@ -8421,6 +8431,12 @@ msgstr "Hotlist açılır penceresinde yolu göster"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Sistem bilgilerini göster"
+
+msgid "Show system status capsule"
+msgstr "Sistem durumu kapsülünü göster"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Araç çubuğunda sistem durumu kapsülünü göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

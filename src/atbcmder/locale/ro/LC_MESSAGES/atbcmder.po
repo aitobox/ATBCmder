@@ -2962,6 +2962,13 @@ msgstr "Analizor de utilizare a discului"
 msgid "DiskOperation"
 msgstr "Operare disc"
 
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Afișați monitorul compact al resurselor sistemului (CPU, RAM, re"
+"țea) pe bara de instrumente principală"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
 msgstr "Do Any Cm Command"
@@ -6917,7 +6924,7 @@ msgstr "Redo Last Action"
 
 #: src/atbcmder/ui/main_window.py:2034
 msgid "Refresh"
-msgstr "Refresh"
+msgstr "Reîmprospătați"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:359
 msgid "Refresh Active Panel"
@@ -8347,6 +8354,9 @@ msgstr "Afișează șirul"
 msgid "Show System Information"
 msgstr "Afișați informații despre sistem"
 
+msgid "Show System Status in Toolbar"
+msgstr "Afișați starea sistemului în bara de instrumente"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Afișați bara de file"
@@ -8444,6 +8454,12 @@ msgstr "Show path in hotlist popup"
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
 msgstr "Afișați informații despre sistem"
+
+msgid "Show system status capsule"
+msgstr "Afișați capsula de stare a sistemului"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Afișați capsula de stare a sistemului pe bara de instrumente"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"

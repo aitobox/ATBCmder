@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 from typing import Optional
 
 from PySide6.QtCore import Qt
@@ -34,8 +35,34 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import tr
 from atbcmder.core.mole.bridge import MoleBridge
 from atbcmder.core.mole.schemas import AppInfo, AppRemnant, UninstallPreview, format_bytes
+from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 
 logger = logging.getLogger(__name__)
+
+
+def _parse_version_key(v: str) -> tuple:
+    if not v or v == "-":
+        return ()
+    parts = []
+    for part in re.split(r"([0-9]+)", v):
+        if not part or part in (".", "-", "_"):
+            continue
+        if part.isdigit():
+            parts.append(int(part))
+        else:
+            parts.append(part.lower())
+    return tuple(parts)
+
+
+class VersionTableWidgetItem(QTableWidgetItem):
+    """Table widget item that sorts version strings using natural/semver component comparison."""
+
+    def __lt__(self, other: QTableWidgetItem) -> bool:
+        v1 = _parse_version_key(self.text())
+        v2 = _parse_version_key(other.text())
+        if v1 != v2:
+            return v1 < v2
+        return (self.text() or "") < (other.text() or "")
 
 
 class UninstallPanel(QDialog):
@@ -104,13 +131,17 @@ class UninstallPanel(QDialog):
             tr("Version"),
             tr("Size"),
         ])
-        self.app_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.app_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        self.app_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        header = self.app_table.horizontalHeader()
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionsClickable(True)
+        header.setSortIndicatorShown(True)
         self.app_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.app_table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.app_table.setAlternatingRowColors(True)
         self.app_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.app_table.setSortingEnabled(True)
         self.app_table.itemSelectionChanged.connect(self._on_app_selection_changed)
         left_layout.addWidget(self.app_table, 1)
 
@@ -167,12 +198,16 @@ class UninstallPanel(QDialog):
             tr("Category"),
             tr("Size"),
         ])
-        self.remnants_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.remnants_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        self.remnants_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        header_rem = self.remnants_table.horizontalHeader()
+        header_rem.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        header_rem.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        header_rem.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        header_rem.setSectionsClickable(True)
+        header_rem.setSortIndicatorShown(True)
         self.remnants_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.remnants_table.setAlternatingRowColors(True)
         self.remnants_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.remnants_table.setSortingEnabled(True)
         right_layout.addWidget(self.remnants_table, 1)
 
         splitter.addWidget(right_widget)
@@ -288,6 +323,7 @@ class UninstallPanel(QDialog):
     def populate_apps(self, apps: list[AppInfo]) -> None:
         self._apps = list(apps)
         self.app_table.blockSignals(True)
+        self.app_table.setSortingEnabled(False)
         self.app_table.setRowCount(len(apps))
 
         for row, app in enumerate(apps):
@@ -298,16 +334,18 @@ class UninstallPanel(QDialog):
             name_item.setData(Qt.ItemDataRole.UserRole, app)
             self.app_table.setItem(row, 0, name_item)
 
-            # Column 1: Version
-            ver_item = QTableWidgetItem(app.version or "-")
+            # Column 1: Version (natural semver sorting)
+            ver_item = VersionTableWidgetItem(app.version or "-")
             ver_item.setForeground(QColor("#666"))
             self.app_table.setItem(row, 1, ver_item)
 
-            # Column 2: Size
-            size_item = QTableWidgetItem(app.human_size)
+            # Column 2: Size (numeric sorting by raw bytes)
+            size_item = NumericTableWidgetItem(app.human_size)
+            size_item.setData(Qt.ItemDataRole.UserRole, app.size_bytes)
             size_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self.app_table.setItem(row, 2, size_item)
 
+        self.app_table.setSortingEnabled(True)
         self.app_table.blockSignals(False)
         self.app_count_label.setText(tr("%1 applications").replace("%1", str(len(apps))))
         self.step_label.setText(tr("Loaded %1 applications.").replace("%1", str(len(apps))))
@@ -409,6 +447,7 @@ class UninstallPanel(QDialog):
         self.total_footprint_label.setText(footprint_str)
 
         self.remnants_table.blockSignals(True)
+        self.remnants_table.setSortingEnabled(False)
         self.remnants_table.setRowCount(len(preview.remnants))
 
         for row, remnant in enumerate(preview.remnants):
@@ -420,10 +459,12 @@ class UninstallPanel(QDialog):
             cat_item.setForeground(QColor("#555"))
             self.remnants_table.setItem(row, 1, cat_item)
 
-            size_item = QTableWidgetItem(remnant.human_size)
+            size_item = NumericTableWidgetItem(remnant.human_size)
+            size_item.setData(Qt.ItemDataRole.UserRole, remnant.size_bytes)
             size_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self.remnants_table.setItem(row, 2, size_item)
 
+        self.remnants_table.setSortingEnabled(True)
         self.remnants_table.blockSignals(False)
 
         self.delete_button.setEnabled(True)

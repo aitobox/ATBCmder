@@ -228,3 +228,58 @@ def test_main_window_uninstall_app_menu(qapp):
     win.deleteLater()
     qapp.processEvents()
 
+
+def test_uninstall_panel_app_table_sorting_by_headers(qapp):
+    """Verify app_table enables sorting, shows indicator, and sorts name, version, and size accurately."""
+    from PySide6.QtCore import QPoint
+    from PySide6.QtTest import QTest
+
+    panel = UninstallPanel()
+    assert panel.app_table.isSortingEnabled() is True
+    header = panel.app_table.horizontalHeader()
+    assert header.sectionsClickable() is True
+    assert header.isSortIndicatorShown() is True
+
+    apps = [
+        AppInfo(name="ZetaApp", bundle_id="com.zeta", version="1.10.0", size_bytes=1024 * 1024 * 50),
+        AppInfo(name="AlphaApp", bundle_id="com.alpha", version="1.2.0", size_bytes=1024 * 1024 * 1024 * 2),
+        AppInfo(name="BetaApp", bundle_id="com.beta", version="2.0.0", size_bytes=1024 * 1024 * 300),
+    ]
+    panel.populate_apps(apps)
+    assert panel.app_table.rowCount() == 3
+
+    # 1. Sort by Application Name (Col 0)
+    panel.app_table.sortByColumn(0, Qt.SortOrder.AscendingOrder)
+    assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["AlphaApp", "BetaApp", "ZetaApp"]
+
+    panel.app_table.sortByColumn(0, Qt.SortOrder.DescendingOrder)
+    assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["ZetaApp", "BetaApp", "AlphaApp"]
+
+    # 2. Sort by Version (Col 1) - natural semver: 1.2.0 < 1.10.0 < 2.0.0
+    panel.app_table.sortByColumn(1, Qt.SortOrder.AscendingOrder)
+    assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["AlphaApp", "ZetaApp", "BetaApp"]
+
+    panel.app_table.sortByColumn(1, Qt.SortOrder.DescendingOrder)
+    assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["BetaApp", "ZetaApp", "AlphaApp"]
+
+    # 3. Sort by Size (Col 2) - numeric: 50MB < 300MB < 2GB
+    panel.app_table.sortByColumn(2, Qt.SortOrder.AscendingOrder)
+    assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["ZetaApp", "BetaApp", "AlphaApp"]
+
+    panel.app_table.sortByColumn(2, Qt.SortOrder.DescendingOrder)
+    assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["AlphaApp", "BetaApp", "ZetaApp"]
+
+    # 4. Verify selection on sorted table
+    with patch("atbcmder.core.mole.bridge.MoleBridge.run_uninstall_preview", return_value=True) as mock_preview:
+        panel.app_table.selectRow(0)  # AlphaApp (2GB)
+        mock_preview.assert_called_once_with("com.alpha")
+
+    # 5. Direct mouse click on header
+    panel.show()
+    pos = QPoint(header.sectionPosition(0) + 10, max(5, header.height() // 2))
+    QTest.mouseClick(header.viewport(), Qt.MouseButton.LeftButton, pos=pos)
+    assert header.sortIndicatorSection() == 0
+
+    panel.close()
+
+

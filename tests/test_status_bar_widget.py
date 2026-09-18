@@ -346,4 +346,30 @@ def test_status_bar_widget_hide_action(qapp):
     assert hidden_called is True
 
 
+def test_status_bar_widget_dimensions_and_no_truncation(qapp):
+    """Verify that StatusBarWidget has sufficient width and net_label does not truncate text."""
+    widget = StatusBarWidget()
+    assert widget.sizeHint().width() >= 310
+    assert widget.minimumWidth() >= 280
+    assert widget.net_label.minimumWidth() >= 80
+
+    widget.show()
+    widget.adjustSize()
+
+    # Simulate realistic network rates with 3-4 digits for upload
+    snap = StatusSnapshot(
+        cpu=CpuInfo(usage=30.0),
+        memory=MemInfo(used_gb=10.88, total_gb=16.0),
+        network=NetworkInfo(rx_bps=17 * 1024, tx_bps=420 * 1024),
+    )
+    widget.update_status(snap)
+    qapp.processEvents()
+
+    assert "↓17K ↑420K" in widget.net_label.text()
+    # Ensure net_label right edge does not overflow container right bound
+    c_w = widget.container.width()
+    net_r = widget.net_label.geometry().right()
+    assert net_r <= c_w - 6, f"net_label overflows container: {net_r} > {c_w - 6}"
+
+
 

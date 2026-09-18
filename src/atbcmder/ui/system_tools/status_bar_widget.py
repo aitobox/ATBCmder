@@ -37,8 +37,8 @@ class StatusBarWidget(QWidget):
         super().__init__(parent)
         self._last_snapshot: Optional[StatusSnapshot] = None
 
-        self.setMinimumWidth(220)
-        self.setMaximumWidth(280)
+        self.setMinimumWidth(280)
+        self.setMaximumWidth(360)
         self.setFixedHeight(28)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
@@ -50,7 +50,7 @@ class StatusBarWidget(QWidget):
 
     def sizeHint(self) -> QSize:
         """Return preferred compact size."""
-        return QSize(250, 28)
+        return QSize(320, 28)
 
     @property
     def popup(self) -> StatusPopup:
@@ -108,7 +108,7 @@ class StatusBarWidget(QWidget):
         layout.addWidget(self.cpu_bar)
 
         self.cpu_label = QLabel("0%")
-        self.cpu_label.setFixedWidth(26)
+        self.cpu_label.setFixedWidth(30)
         self.cpu_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         layout.addWidget(self.cpu_label)
 
@@ -131,7 +131,7 @@ class StatusBarWidget(QWidget):
         layout.addWidget(self.mem_bar)
 
         self.mem_label = QLabel("0%")
-        self.mem_label.setFixedWidth(26)
+        self.mem_label.setFixedWidth(30)
         self.mem_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         layout.addWidget(self.mem_label)
 
@@ -143,7 +143,7 @@ class StatusBarWidget(QWidget):
         # 3. Network
         self.net_label = QLabel("↓0B ↑0B")
         self.net_label.setStyleSheet('font-size: 9px; font-family: "Menlo", "Monaco", monospace;')
-        self.net_label.setFixedWidth(75)
+        self.net_label.setMinimumWidth(86)
         self.net_label.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
         layout.addWidget(self.net_label)
 

@@ -10227,3 +10227,255 @@ msgstr "无操作"
 
 msgid "For full documentation, visit:"
 msgstr "查阅完整文档，请访问："
+
+# Mole System Tools Integration
+
+msgid "System Status..."
+msgstr "系统状态..."
+
+msgid "Disk Usage Analyzer..."
+msgstr "磁盘空间分析器..."
+
+msgid "Clean System..."
+msgstr "系统清理..."
+
+msgid "Uninstall App..."
+msgstr "应用卸载..."
+
+msgid "System Status (CPU / Memory / Network)"
+msgstr "系统状态 (CPU / 内存 / 网络)"
+
+msgid "Mole Bridge Unavailable"
+msgstr "Mole Bridge 服务不可用"
+
+msgid "CPU: %1%"
+msgstr "CPU: %1%"
+
+msgid "MEM: %1%"
+msgstr "内存: %1%"
+
+msgid "NET: ↓%1 ↑%2"
+msgstr "网络: ↓%1 ↑%2"
+
+msgid "System Monitor"
+msgstr "系统监控"
+
+msgid "SYSTEM STATUS"
+msgstr "系统状态"
+
+msgid "CPU Load"
+msgstr "CPU 负载"
+
+msgid "Memory Usage"
+msgstr "内存使用"
+
+msgid "Network I/O"
+msgstr "网络吞吐"
+
+msgid "Disk Space"
+msgstr "磁盘空间"
+
+msgid "Battery"
+msgstr "电池电量"
+
+msgid "Open Detailed Monitor"
+msgstr "打开详细监控"
+
+msgid "System Status Monitor"
+msgstr "系统状态监控器"
+
+msgid "Overview"
+msgstr "概览"
+
+msgid "Processes"
+msgstr "进程列表"
+
+msgid "CPU History"
+msgstr "CPU 历史负载"
+
+msgid "CPU Usage: %1%"
+msgstr "CPU 使用率: %1%"
+
+msgid "Memory: %1 / %2 (%3%)"
+msgstr "内存: %1 / %2 (%3%)"
+
+msgid "Swap: %1 / %2"
+msgstr "交换空间: %1 / %2"
+
+msgid "Disk Usage: %1 / %2 (%3%)"
+msgstr "磁盘使用: %1 / %2 (%3%)"
+
+msgid "Top Processes"
+msgstr "资源占用前列进程"
+
+msgid "PID"
+msgstr "进程ID"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "Memory"
+msgstr "内存"
+
+msgid "User"
+msgstr "用户"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Open Activity Monitor"
+msgstr "打开活动监视器"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Root"
+msgstr "根目录"
+
+msgid "Disk Usage Treemap"
+msgstr "磁盘使用矩形树图"
+
+msgid "Double click to zoom in, right click or backspace to zoom out"
+msgstr "双击放大钻取，右键或退格键返回上层"
+
+msgid "Disk Usage Analyzer"
+msgstr "磁盘空间分析器"
+
+msgid "Scan Directory:"
+msgstr "扫描目录:"
+
+msgid "Browse..."
+msgstr "浏览..."
+
+msgid "Start Scan"
+msgstr "开始扫描"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Scanning: %1"
+msgstr "正在扫描: %1"
+
+msgid "Analysis complete for %1"
+msgstr "%1 分析完成"
+
+msgid "Open in File Panel"
+msgstr "在文件面板中打开"
+
+msgid "Reveal in Finder"
+msgstr "在访达 (Finder) 中显示"
+
+msgid "Analyze Disk Usage..."
+msgstr "分析磁盘使用空间..."
+
+msgid "System Cleaner"
+msgstr "系统垃圾清理"
+
+msgid "Clean Categories"
+msgstr "清理项目分类"
+
+msgid "Select items to scan and safely clean:"
+msgstr "请选择要扫描并安全清理的项目:"
+
+msgid "System Caches"
+msgstr "系统缓存"
+
+msgid "Application Caches"
+msgstr "应用缓存"
+
+msgid "User Logs"
+msgstr "用户日志"
+
+msgid "Trash"
+msgstr "废纸篓"
+
+msgid "Scan System"
+msgstr "扫描系统"
+
+msgid "Clean Selected"
+msgstr "清理勾选项"
+
+msgid "Scan complete. %1 items found (%2)."
+msgstr "扫描完成。发现 %1 项 (%2)。"
+
+msgid "Cleaning completed. Freed %1."
+msgstr "清理完成。共释放 %1 空间。"
+
+msgid "Whitelist"
+msgstr "白名单"
+
+msgid "Manage Whitelist..."
+msgstr "管理白名单..."
+
+msgid "Add to Whitelist"
+msgstr "添加到白名单"
+
+msgid "Remove from Whitelist"
+msgstr "从白名单中移除"
+
+msgid "Application Uninstaller"
+msgstr "应用软件卸载"
+
+msgid "Filter:"
+msgstr "筛选:"
+
+msgid "Search applications by name or bundle ID..."
+msgstr "按应用名称或 Bundle ID 搜索..."
+
+msgid "Refresh List"
+msgstr "刷新列表"
+
+msgid "Installed Applications"
+msgstr "已安装的应用"
+
+msgid "Application"
+msgstr "应用程序"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Application Details & Leftovers"
+msgstr "应用详情与残留文件"
+
+msgid "No application selected"
+msgstr "未选择任何应用"
+
+msgid "Discovered Remnant Files:"
+msgstr "发现的残留关联文件:"
+
+msgid "Remnant Path"
+msgstr "残留路径"
+
+msgid "Category"
+msgstr "分类"
+
+msgid "Total Disk Footprint: %1 (%2 remnants)"
+msgstr "总磁盘占用: %1 (包含 %2 个残留项)"
+
+msgid "Delete Remnants Only"
+msgstr "仅清理残留文件"
+
+msgid "Delete App & Remnants"
+msgstr "完全卸载应用与残留"
+
+msgid "Confirm Application Uninstallation"
+msgstr "确认完全卸载应用"
+
+msgid "Confirm Remnant Removal"
+msgstr "确认清理残留文件"
+
+msgid "Successfully uninstalled %1 (freed %2)."
+msgstr "已成功卸载 %1 (释放空间 %2)。"
+
+msgid "Successfully removed remnants for %1 (freed %2)."
+msgstr "已成功清理 %1 的残留文件 (释放空间 %2)。"
+
+msgid "Uninstall Failed"
+msgstr "卸载失败"
+

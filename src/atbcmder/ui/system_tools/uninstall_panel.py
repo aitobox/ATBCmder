@@ -576,6 +576,27 @@ class UninstallPanel(QDialog):
                 self.detail_path_label.setText("")
                 self.total_footprint_label.setText(tr("Reclaimed: %1").replace("%1", freed_str))
                 self.remnants_table.setRowCount(0)
+
+            # Record operation in audit log
+            try:
+                from atbcmder.core.mole.audit import log_uninstall_operation
+                app_info = self._selected_app or (self._current_preview.app if self._current_preview else None)
+                bundle_id = app_info.bundle_id if app_info else ""
+                app_path = app_info.path if app_info else ""
+                remnants_count = len(self._current_preview.remnants) if self._current_preview else 0
+                log_uninstall_operation(
+                    app_name=app_name,
+                    bundle_id=bundle_id,
+                    app_path=app_path,
+                    remnants_count=remnants_count,
+                    freed_bytes=freed_bytes,
+                    remnants_only=self._is_remnants_only,
+                    success=True,
+                )
+            except Exception as exc:
+                logger.error("Failed to log uninstall operation: %s", exc)
+
+            if not self._is_remnants_only:
                 self._current_preview = None
                 self._selected_app = None
         else:

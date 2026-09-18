@@ -501,6 +501,13 @@ class CleanPanel(QDialog):
         self.step_label.setText(tr("Cleanup complete!"))
         self.freed_label.setText(tr("Total Freed: %1").replace("%1", format_bytes(freed_bytes)))
 
+        # Record operation in audit log
+        try:
+            from atbcmder.core.mole.audit import log_clean_operation
+            log_clean_operation(self._categories, freed_bytes, success=True)
+        except Exception as exc:
+            logger.error("Failed to log clean operation: %s", exc)
+
         # Clear stale categories so user cannot re-execute deletion on removed items
         self._categories = []
         self.category_table.blockSignals(True)

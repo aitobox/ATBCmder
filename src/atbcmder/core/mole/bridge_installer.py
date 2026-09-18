@@ -46,12 +46,29 @@ class MoleBridgeInstaller:
             if p.is_file() and os.access(p, os.X_OK):
                 return p
 
-        # 2. User local share directory (~/.local/share/atbcmder/bin/mole-bridge)
+        # 2. Packaged macOS app bundle candidates (prioritized if sys.frozen is True)
+        exe_dir = Path(sys.executable).resolve().parent
+        bundle_candidates = [
+            exe_dir / BINARY_NAME,
+            exe_dir / "bin" / BINARY_NAME,
+            exe_dir.parent / "Resources" / BINARY_NAME,
+            exe_dir.parent / "Resources" / "bin" / BINARY_NAME,
+            exe_dir.parent / "MacOS" / BINARY_NAME,
+            exe_dir.parent / "Helpers" / BINARY_NAME,
+            exe_dir.parent / "SharedSupport" / BINARY_NAME,
+        ]
+        is_frozen = getattr(sys, "frozen", False)
+        if is_frozen:
+            for cand in bundle_candidates:
+                if cand.is_file() and os.access(cand, os.X_OK):
+                    return cand.resolve()
+
+        # 3. User local share directory (~/.local/share/atbcmder/bin/mole-bridge)
         local_bin = Path.home() / ".local" / "share" / "atbcmder" / "bin" / BINARY_NAME
         if local_bin.is_file() and os.access(local_bin, os.X_OK):
             return local_bin.resolve()
 
-        # 3. Repository root paths (development mode)
+        # 4. Repository root paths (development mode)
         repo_root = cls.find_repo_root()
         if repo_root:
             repo_candidates = [
@@ -63,18 +80,13 @@ class MoleBridgeInstaller:
                 if cand.is_file() and os.access(cand, os.X_OK):
                     return cand.resolve()
 
-        # 4. Adjacent to sys.executable (packaged macOS app bundle)
-        exe_dir = Path(sys.executable).resolve().parent
-        bundle_candidates = [
-            exe_dir / BINARY_NAME,
-            exe_dir.parent / "Resources" / BINARY_NAME,
-            exe_dir.parent / "MacOS" / BINARY_NAME,
-        ]
-        for cand in bundle_candidates:
-            if cand.is_file() and os.access(cand, os.X_OK):
-                return cand.resolve()
+        # 5. Non-frozen bundle candidates fallback
+        if not is_frozen:
+            for cand in bundle_candidates:
+                if cand.is_file() and os.access(cand, os.X_OK):
+                    return cand.resolve()
 
-        # 5. System PATH lookup
+        # 6. System PATH lookup
         path_which = shutil.which(BINARY_NAME)
         if path_which:
             p = Path(path_which).resolve()
@@ -95,11 +107,12 @@ class MoleBridgeInstaller:
             return False
 
         build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+        univ_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
         mole_src = repo_root / "mole-bridge" / "main.go"
-        return build_script.exists() or mole_src.exists()
+        return build_script.exists() or univ_script.exists() or mole_src.exists()
 
     @classmethod
-    def build_binary(cls, timeout_sec: int = 120) -> Path | None:
+    def build_binary(cls, timeout_sec: int = 120, universal: bool = False) -> Path | None:
         """Synchronously execute build script or go build to produce mole-bridge binary."""
         if not cls.can_build():
             logger.warning("Cannot build mole-bridge: Go compiler or source files not found.")
@@ -109,7 +122,15 @@ class MoleBridgeInstaller:
         if not repo_root:
             return None
 
-        build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+        if universal:
+            build_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
+            if not build_script.exists():
+                build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+        else:
+            build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+            if not build_script.exists():
+                build_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
+
         target_bin = Path.home() / ".local" / "share" / "atbcmder" / "bin" / BINARY_NAME
 
         try:
@@ -156,7 +177,7 @@ class MoleBridgeInstaller:
         return None
 
     @classmethod
-    def build_binary_async(cls, parent: Optional[QObject] = None) -> QProcess | None:
+    def build_binary_async(cls, parent: Optional[QObject] = None, universal: bool = False) -> QProcess | None:
         """Trigger asynchronous non-blocking compilation of mole-bridge via QProcess."""
         if not cls.can_build():
             logger.warning("Cannot start async build: Go compiler or source files not found.")
@@ -166,7 +187,15 @@ class MoleBridgeInstaller:
         if not repo_root:
             return None
 
-        build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+        if universal:
+            build_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
+            if not build_script.exists():
+                build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+        else:
+            build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+            if not build_script.exists():
+                build_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
+
         target_bin = Path.home() / ".local" / "share" / "atbcmder" / "bin" / BINARY_NAME
 
         proc = QProcess(parent)

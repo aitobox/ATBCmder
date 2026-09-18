@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import os
 import subprocess
+import sys
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -361,6 +362,62 @@ def test_installer_find_binary_env_override(tmp_path, monkeypatch):
     monkeypatch.setenv("MOLE_BRIDGE_BIN", str(fake_bin))
     resolved = MoleBridgeInstaller.find_binary()
     assert resolved == fake_bin.resolve()
+
+
+def test_installer_find_binary_frozen_app_bundle(tmp_path, monkeypatch):
+    """Verify frozen app bundle binaries take precedence over local user share."""
+    monkeypatch.delenv("MOLE_BRIDGE_BIN", raising=False)
+
+    # Setup simulated app bundle structure:
+    # ATBCmder.app/Contents/MacOS/ATBCmder (executable)
+    # ATBCmder.app/Contents/Resources/bin/mole-bridge (bundled tool)
+    app_dir = tmp_path / "ATBCmder.app" / "Contents"
+    macos_dir = app_dir / "MacOS"
+    res_bin_dir = app_dir / "Resources" / "bin"
+    macos_dir.mkdir(parents=True)
+    res_bin_dir.mkdir(parents=True)
+
+    fake_exe = macos_dir / "ATBCmder"
+    fake_exe.touch(mode=0o755)
+
+    bundled_bin = res_bin_dir / "mole-bridge"
+    bundled_bin.touch(mode=0o755)
+
+    # Also simulate local user share binary
+    fake_home = tmp_path / "home"
+    local_bin = fake_home / ".local" / "share" / "atbcmder" / "bin" / "mole-bridge"
+    local_bin.parent.mkdir(parents=True)
+    local_bin.touch(mode=0o755)
+
+    monkeypatch.setattr(Path, "home", lambda: fake_home)
+    monkeypatch.setattr(sys, "executable", str(fake_exe))
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+
+    resolved = MoleBridgeInstaller.find_binary()
+    assert resolved == bundled_bin.resolve()
+
+
+def test_installer_universal_build_selection(tmp_path, monkeypatch):
+    """Verify build_binary and build_binary_async select universal build script when requested."""
+    repo_dir = tmp_path / "repo"
+    scripts_dir = repo_dir / "scripts"
+    scripts_dir.mkdir(parents=True)
+
+    univ_script = scripts_dir / "build_mole_bridge_universal.sh"
+    univ_script.touch(mode=0o755)
+    std_script = scripts_dir / "build_mole_bridge.sh"
+    std_script.touch(mode=0o755)
+
+    monkeypatch.setattr(MoleBridgeInstaller, "find_repo_root", lambda: repo_dir)
+    monkeypatch.setattr(MoleBridgeInstaller, "can_build", lambda: True)
+
+    with patch("subprocess.run") as mock_run, patch.object(MoleBridgeInstaller, "find_binary", return_value=Path("/mock/bin")):
+        mock_run.return_value.returncode = 0
+        MoleBridgeInstaller.build_binary(universal=True)
+        assert mock_run.call_args[0][0] == [str(univ_script)]
+
+        MoleBridgeInstaller.build_binary(universal=False)
+        assert mock_run.call_args[0][0] == [str(std_script)]
 
 
 def test_installer_ensure_available_triggers_build_if_needed(tmp_path, monkeypatch):

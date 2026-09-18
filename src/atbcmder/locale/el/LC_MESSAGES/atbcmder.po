@@ -1,15 +1,10 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: ATBCmder Team\n"
-"Language-Team: atbcmder <el@li.org>\n"
-"Language: el\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <el@li.org>\nLanguage: el\nMIME-Version: 1.0\nContent-Type"
+": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
+"ural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -23,6 +18,9 @@ msgstr "byte"
 msgid " ms"
 msgstr "ms"
 
+msgid "% of Total"
+msgstr "% του συνόλου"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
 msgstr ""
@@ -34,6 +32,18 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
 msgstr ""
+
+msgid "%1 Cores"
+msgstr "%1 Πυρήνες"
+
+msgid "%1 Second"
+msgstr "%1 Δεύτερο"
+
+msgid "%1 Seconds"
+msgstr "%1 Δευτερόλεπτα"
+
+msgid "%1 applications"
+msgstr "%1 εφαρμογές"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:25
 msgid "%d B"
@@ -71,6 +81,16 @@ msgstr "%d από %d αρχεία ολοκληρώθηκαν."
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
 msgstr "%d αποτελέσματα μέσω %s"
+
+msgid "%d search result(s)"
+msgstr ""
+
+msgid ""
+"%f = full path, %d = directory, %n = name without ext, %e = exte"
+"nsion"
+msgstr ""
+"%f = πλήρης διαδρομή, %d = κατάλογος, %n = όνομα χωρίς ext, %e ="
+" επέκταση"
 
 #: src/atbcmder/ui/main_window.py:931
 msgid "%s $"
@@ -127,6 +147,9 @@ msgstr "Αντιγραφή"
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Αντιγραφή όλων των καρτελών στο αντίθετο πάνελ (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:197
 #: src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -154,6 +177,9 @@ msgstr "Έυρεση..."
 #: src/atbcmder/ui/main_window.py:1505
 msgid "&Flat view"
 msgstr "Επίπεδη Προβολή"
+
+msgid "&Go to File"
+msgstr "Μετάβαση στο αρχείο"
 
 #: src/atbcmder/ui/editor/window.py:268
 #: src/atbcmder/ui/editor/window.py:1071
@@ -270,6 +296,12 @@ msgstr "Αναζήτηση..."
 msgid "&Show"
 msgstr "Εμφάνιση"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1626
 msgid "&Tabs"
 msgstr "Καρτέλες"
@@ -313,6 +345,12 @@ msgstr "(Δεν υπάρχουν αποθηκευμένες συνδέσεις)"
 msgid "(No subfolders)"
 msgstr ""
 
+msgid "(internal)"
+msgstr "(εσωτερικό)"
+
+msgid "(no extension)"
+msgstr "(χωρίς επέκταση)"
+
 #: src/atbcmder/ui/dialogs.py:282
 msgid "(unknown)"
 msgstr "(άγνωστο)"
@@ -324,6 +362,9 @@ msgstr "... και %d ακόμη σφάλματα"
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
 msgstr "... και %d ακόμη σφάλματα."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
@@ -505,6 +546,12 @@ msgstr ""
 "οθεσία:\n\n%s\n\nΕπιλέξτε μια επιλογή εξουσιοδότησης παρακάτω γι"
 "α να παραχωρήσετε πρόσβαση."
 
+msgid "ATBSys bridge executable is unavailable."
+msgstr "Το εκτελέσιμο Bridge ATBSys δεν είναι διαθέσιμο."
+
+msgid "ATBSys bridge is unavailable."
+msgstr "Η γέφυρα ATBSys δεν είναι διαθέσιμη."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Περίπου"
@@ -596,9 +643,15 @@ msgstr "Προσθήκη τρέχοντος καταλόγου"
 msgid "Add Current Directory to Hotlist"
 msgstr "Προσθήκη τρέχοντος καταλόγου στη λίστα επιλογών"
 
+msgid "Add File Association"
+msgstr "Προσθήκη συσχέτισης αρχείων"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:24
 msgid "Add Filename To Command Line"
 msgstr "Προσθήκη ονόματος αρχείου στη γραμμή εντολών"
+
+msgid "Add Folder..."
+msgstr "Προσθήκη φακέλου..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:25
 msgid "Add New Search"
@@ -651,6 +704,9 @@ msgstr "Προσθήκη στην επιλογή"
 msgid "Add..."
 msgstr "Προσθήκη..."
 
+msgid "Add…"
+msgstr "Προσθήκη…"
+
 #: src/atbcmder/ui/search_dlg.py:77
 #: src/atbcmder/ui/search_dlg.py:264
 msgid "Advanced Filters"
@@ -673,17 +729,56 @@ msgstr "AllFileOperations"
 msgid "Always show tab bar"
 msgstr "Να εμφανίζεται πάντα η γραμμή καρτελών"
 
+msgid "Always use %s for \"%s\" files"
+msgstr "Να χρησιμοποιείτε πάντα %s για αρχεία \"%s\"."
+
+msgid "Analysis complete."
+msgstr "Η ανάλυση ολοκληρώθηκε."
+
+msgid "Analysis could not be started."
+msgstr "Δεν ήταν δυνατή η έναρξη της ανάλυσης."
+
+msgid "Analysis error: %1"
+msgstr "Σφάλμα ανάλυσης: %1"
+
+msgid "Analyze"
+msgstr "Αναλύστε"
+
+msgid "Analyzing disk usage..."
+msgstr "Ανάλυση χρήσης δίσκου..."
+
+msgid "App path unknown"
+msgstr "Άγνωστη διαδρομή εφαρμογής"
+
 #: src/atbcmder/ui/options/page_toolbar.py:165
 msgid "Appearance"
 msgstr "Εμφάνιση"
+
+msgid "Application"
+msgstr "Εφαρμογή"
+
+msgid "Application Details & Leftovers"
+msgstr "Στοιχεία Εφαρμογής & Υπολείμματα"
 
 #: src/atbcmder/ui/options/page_general.py:91
 msgid "Application Theme:"
 msgstr "Θέμα εφαρμογής:"
 
+msgid "Application Uninstaller"
+msgstr "Απεγκατάσταση εφαρμογών"
+
+msgid "Application and user temporary cache files"
+msgstr "Προσωρινά αρχεία προσωρινής μνήμης εφαρμογής και χρήστη"
+
+msgid "Application:"
+msgstr "Εφαρμογή:"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
 msgstr "Εφαρμογές"
+
+msgid "Applications (*.app);;All Files (*)"
+msgstr "Εφαρμογές (*.app);;Όλα τα αρχεία (*)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:103
 msgid "Apply File Attributes"
@@ -754,6 +849,15 @@ msgstr ""
 "χεία από το κοινόχρηστο στοιχείο δικτύου;\n(Δεν είναι δυνατή η α"
 "ποστολή των αρχείων δικτύου στον Κάδο απορριμμάτων)"
 
+msgid ""
+"Are you sure you want to completely uninstall '%1'?\n\nThis will"
+" permanently delete the application bundle:\n%2\n\nAlong with %3"
+" remnant item(s) (%4 total space to reclaim)."
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να απεγκαταστήσετε πλήρως το '%1';\n\nΑ"
+"υτό θα διαγράψει οριστικά το πακέτο εφαρμογής:\n%2\n\nΜαζί με %3"
+" υπολειπόμενα στοιχεία (%4 συνολικός χώρος για ανάκτηση)."
+
 #: src/atbcmder/ui/main_window.py:3384
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε %d στοιχείο(α);"
@@ -762,9 +866,48 @@ msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε 
 msgid "Are you sure you want to delete connection '%s'?"
 msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε τη σύνδεση '%s';"
 
+msgid ""
+"Are you sure you want to delete only the %1 leftover remnant fil"
+"e(s) for '%2'?\n\nThe main application bundle will remain untouc"
+"hed."
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να διαγράψετε μόνο τα %1 εναπομείναντα "
+"αρχεία για το '%2';\n\nΗ κύρια δέσμη εφαρμογών θα παραμείνει ανέ"
+"γγιχτη."
+
+msgid "Are you sure you want to delete the selected associations?"
+msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε τις επιλεγμένες συσχετίσεις;"
+
+msgid "Are you sure you want to force kill process '%1' (PID: %2)?"
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να εξαναγκάσετε τη διαδικασία θανάτωσης"
+" '%1' (PID: %2);"
+
+msgid "Are you sure you want to move '%1' to Trash?"
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να μετακινήσετε το '%1' στον Κάδο απορρ"
+"ιμμάτων;"
+
+msgid ""
+"Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
+"s action cannot be undone."
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να καθαρίσετε μόνιμα %1 στοιχεία (%2);\"
+"nΑυτή η ενέργεια δεν μπορεί να αναιρεθεί."
+
+msgid "Are you sure you want to restore factory default file associations?"
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να επαναφέρετε τις προεπιλεγμένες εργοσ"
+"τασιακές συσχετίσεις αρχείων;"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:387
 msgid "Are you sure you want to synchronize the directories?"
 msgstr "Είστε βέβαιοι ότι θέλετε να συγχρονίσετε τους καταλόγους;"
+
+msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να τερματίσετε τη διαδικασία '%1' (PID:"
+" %2);"
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
@@ -910,6 +1053,15 @@ msgstr "Αρχεία γραμμής (*.bar);;Όλα τα αρχεία (*)"
 msgid "Bar size:"
 msgstr "Μέγεθος ράβδου:"
 
+msgid "Battery"
+msgstr "Μπαταρία"
+
+msgid "Battery:"
+msgstr "Μπαταρία:"
+
+msgid "Battery: N/A"
+msgstr "Μπαταρία: N/A"
+
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -942,10 +1094,16 @@ msgstr "Μπλοκ εσοχών:"
 msgid "Bookmarks"
 msgstr "Σελιδοδείκτες"
 
+msgid "Both"
+msgstr "Και τα δύο"
+
 #: src/atbcmder/ui/options/page_fileview.py:123
 #: src/atbcmder/ui/options/page_fileview.py:126
 msgid "Bottom"
 msgstr "Κάτω"
+
+msgid "Bridge Unavailable"
+msgstr "Η γέφυρα δεν είναι διαθέσιμη"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:109
 msgid "Brief View Mode"
@@ -959,6 +1117,15 @@ msgstr "Σύντομη προβολή"
 #: src/atbcmder/core/commands/dummy_i18n.py:196
 msgid "Browse network shares"
 msgstr "Περιηγηθείτε σε κοινόχρηστα στοιχεία δικτύου"
+
+msgid "Browse..."
+msgstr "Περιήγηση..."
+
+msgid "Browser Caches"
+msgstr "Μνήμες περιήγησης"
+
+msgid "Browse…"
+msgstr "Περιήγηση…"
 
 #: src/atbcmder/ui/options/page_operations.py:162
 msgid "Buffer size (bytes):"
@@ -984,6 +1151,15 @@ msgstr "Ανά πρόσθετο"
 msgid "C&onfiguration"
 msgstr "Διαμόρφωση"
 
+msgid "CPU"
+msgstr "CPU"
+
+msgid "CPU %"
+msgstr "% CPU"
+
+msgid "CPU: -"
+msgstr "CPU: -"
+
 #: src/atbcmder/ui/editor/status_bar.py:390
 msgid "CR (Classic Mac)"
 msgstr ""
@@ -991,6 +1167,9 @@ msgstr ""
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr ""
+
+msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
+msgstr "Αρχεία CSV (*.csv);;Αναφορά κειμένου (*.txt);;Όλα τα αρχεία (*)"
 
 #: src/atbcmder/ui/checksum_dlg.py:109
 #: src/atbcmder/ui/checksum_dlg.py:261
@@ -1157,6 +1336,9 @@ msgstr ""
 msgid "Case sensitive sorting"
 msgstr "Ταξινόμηση πεζών-κεφαλαίων"
 
+msgid "Category"
+msgstr "Κατηγορία"
+
 #: src/atbcmder/ui/options/page_viewer.py:161
 msgid "Center images"
 msgstr "Κέντρο εικόνων"
@@ -1205,9 +1387,15 @@ msgstr "ChangePanelRoot"
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "Οι αλλαγές ισχύουν άμεσα. Κάντε εναλλαγή ανά πάσα στιγμή εδώ."
 
+msgid "Change…"
+msgstr "Αλλαγή…"
+
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr ""
+
+msgid "Charging"
+msgstr "Φόρτιση"
 
 #: src/atbcmder/ui/main_window.py:1802
 msgid "Check for &Updates"
@@ -1269,6 +1457,12 @@ msgstr "Το αρχείο Checksum αποθηκεύτηκε με επιτυχί�
 msgid "Checksums / Stats"
 msgstr "Αθροίσματα ελέγχου / Στατιστικά"
 
+msgid "Choose a different application"
+msgstr "Επιλέξτε μια διαφορετική εφαρμογή"
+
+msgid "Choose an application to open this file"
+msgstr "Επιλέξτε μια εφαρμογή για να ανοίξετε αυτό το αρχείο"
+
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
 msgstr "Επιλέξτε..."
@@ -1281,6 +1475,27 @@ msgstr "Προκαθορισμένο μέγεθος κομματιού:"
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Classic"
 msgstr "Κλασικό"
+
+msgid "Clean Selected"
+msgstr "Καθαρισμός επιλεγμένων"
+
+msgid "Clean System..."
+msgstr "Καθαρό σύστημα..."
+
+msgid "Clean system files"
+msgstr "Καθαρίστε τα αρχεία συστήματος"
+
+msgid "Cleaned: %1"
+msgstr "Καθαρίστηκε: %1"
+
+msgid "Cleaning item %1 of %2..."
+msgstr "Στοιχείο καθαρισμού %1 από %2..."
+
+msgid "Cleanup complete!"
+msgstr "Ο καθαρισμός ολοκληρώθηκε!"
+
+msgid "Cleanup could not be started."
+msgstr "Δεν ήταν δυνατή η έναρξη της εκκαθάρισης."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1310,6 +1525,9 @@ msgstr "Καθαρίστε το φίλτρο"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Clear grouping"
 msgstr "Σαφής ομαδοποίηση"
+
+msgid "Click for System Details"
+msgstr "Κάντε κλικ για Λεπτομέρειες συστήματος"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
@@ -1403,6 +1621,9 @@ msgstr "Κλείσιμο παραθύρου"
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
 msgstr "CmdLineInPath"
+
+msgid "CocoaPods Caches"
+msgstr "CocoaPods Caches"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
@@ -1766,6 +1987,12 @@ msgstr "Διαμόρφωση..."
 msgid "Confirm"
 msgstr "Επιβεβαίωση"
 
+msgid "Confirm Application Uninstallation"
+msgstr "Επιβεβαιώστε την απεγκατάσταση της εφαρμογής"
+
+msgid "Confirm Cleanup"
+msgstr "Επιβεβαιώστε την Εκκαθάριση"
+
 #: src/atbcmder/ui/main_window.py:3383
 #: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
@@ -1783,6 +2010,12 @@ msgstr "Confirm File Overwrite"
 #: src/atbcmder/ui/main_window.py:3410
 msgid "Confirm Network Delete"
 msgstr "Επιβεβαιώστε τη Διαγραφή δικτύου"
+
+msgid "Confirm Remnant Removal"
+msgstr "Επιβεβαιώστε την αφαίρεση υπολειμμάτων"
+
+msgid "Confirm Reset"
+msgstr "Επιβεβαίωση επαναφοράς"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -2176,6 +2409,20 @@ msgstr "Δεν ήταν δυνατή η ανάγνωση ιδιοτήτων:\n%s
 msgid "Could not save file '%(path)s':\n%(error)s"
 msgstr ""
 
+msgid "Could not scan applications."
+msgstr "Δεν ήταν δυνατή η σάρωση εφαρμογών."
+
+msgid "Could not terminate process '%1' (PID: %2): Permission denied."
+msgstr ""
+"Δεν ήταν δυνατός ο τερματισμός της διαδικασίας '%1' (PID: %2): Δ"
+"εν επιτρέπεται η άδεια."
+
+msgid "Could not terminate process '%1': %2"
+msgstr "Δεν ήταν δυνατός ο τερματισμός της διαδικασίας '%1': %2"
+
+msgid "Could not write report file:\n%1"
+msgstr "Δεν ήταν δυνατή η εγγραφή του αρχείου αναφοράς:\n%1"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
 msgstr "Καταμέτρηση"
@@ -2260,6 +2507,9 @@ msgstr "Δημιουργήθηκε:"
 msgid "Creator:"
 msgstr ""
 
+msgid "Critical"
+msgstr "Κριτική"
+
 #: src/atbcmder/ui/editor/window.py:211
 #: src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
@@ -2325,6 +2575,9 @@ msgstr "Διαμόρφωση πρόσθετου DSX"
 #: src/atbcmder/core/commands/dummy_i18n.py:77
 msgid "DSX plugin options"
 msgstr "Επιλογές προσθήκης DSX"
+
+msgid "Danger"
+msgstr "Κίνδυνος"
 
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
@@ -2398,6 +2651,9 @@ msgstr "Προεπιλεγμένη μορφή:"
 msgid "Delete"
 msgstr "Διαγραφή"
 
+msgid "Delete App & Remnants"
+msgstr "Διαγραφή εφαρμογής και υπολειμμάτων"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:437
 msgid "Delete Connection"
 msgstr "Διαγραφή σύνδεσης"
@@ -2417,6 +2673,9 @@ msgstr "Διαγραφή αρχείων δικτύου"
 #: src/atbcmder/ui/main_window.py:3393
 msgid "Delete Progress"
 msgstr "Διαγραφή προόδου"
+
+msgid "Delete Remnants Only"
+msgstr "Διαγραφή μόνο υπολειμμάτων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:156
 msgid "Delete Selected Files List"
@@ -2522,6 +2781,12 @@ msgstr "Λεπτομέρειες"
 msgid "Detected system language: %s"
 msgstr "Γλώσσα συστήματος που εντοπίστηκε: %s"
 
+msgid "Detecting..."
+msgstr "Ανίχνευση..."
+
+msgid "Development Artifacts"
+msgstr "Τεχνουργήματα Ανάπτυξης"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:603
 msgid "Differ"
 msgstr "Διαφέρουν"
@@ -2543,6 +2808,13 @@ msgstr "Διένεξη σκηνοθεσίας/αρχείου"
 #: src/atbcmder/ui/options/page_quicksearch.py:91
 msgid "Directories"
 msgstr "Κατάλογοι"
+
+msgid ""
+"Directories and paths listed below will never be removed during "
+"system cleanup:"
+msgstr ""
+"Οι κατάλογοι και οι διαδρομές που αναφέρονται παρακάτω δεν θα αφ"
+"αιρεθούν ποτέ κατά την εκκαθάριση του συστήματος:"
 
 #: src/atbcmder/ui/multi_rename.py:38
 #: src/atbcmder/ui/multi_rename.py:321
@@ -2572,6 +2844,9 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
 msgstr "Διαμόρφωση λίστας πρόσβασης καταλόγου"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -2663,6 +2938,9 @@ msgstr "Αποσύνδεση από το Samba Share"
 msgid "Disconnect from WebDAV"
 msgstr "Αποσύνδεση από το WebDAV"
 
+msgid "Discovered Remnant Files:"
+msgstr "Ανακαλύφθηκαν Υπόλοιπα Αρχεία:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:166
 msgid "Disk Benchmark"
 msgstr "Δίσκος συγκριτικής αξιολόγησης"
@@ -2670,6 +2948,15 @@ msgstr "Δίσκος συγκριτικής αξιολόγησης"
 #: src/atbcmder/ui/options/page_hotkeys.py:167
 msgid "Disk Operation"
 msgstr "Λειτουργία δίσκου"
+
+msgid "Disk Usage Analyzer"
+msgstr "Αναλυτής χρήσης δίσκου"
+
+msgid "Disk Usage Analyzer..."
+msgstr "Αναλυτής χρήσης δίσκου..."
+
+msgid "Disk analysis report saved to:\n%1"
+msgstr "Η αναφορά ανάλυσης δίσκου αποθηκεύτηκε στο:\n%1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:72
 msgid "Disk benchmark"
@@ -2679,9 +2966,19 @@ msgstr "Δίσκος αναφοράς"
 msgid "Disk images"
 msgstr "Εικόνες δίσκου"
 
+msgid "Disk usage analyzer"
+msgstr "Αναλυτής χρήσης δίσκου"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
 msgstr "DiskOperation"
+
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Εμφάνιση συμπαγούς παρακολούθησης πόρων συστήματος (CPU, RAM, Δί"
+"κτυο) στην κύρια γραμμή εργαλείων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
@@ -2694,6 +2991,14 @@ msgstr "Κάντε το ίδιο για όλα τα υπόλοιπα αντικ�
 #: src/atbcmder/ui/main_window.py:4568
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Θέλετε πραγματικά να διαγράψετε το αρχείο καταγραφής (%s);"
+
+msgid "Docker Data & Caches"
+msgstr "Docker Data & Caches"
+
+msgid "Docker build caches, temporary logs, and container caches"
+msgstr ""
+"Το Docker δημιουργεί κρυφές μνήμες, προσωρινά αρχεία καταγραφής "
+"και κρυφές μνήμες κοντέινερ"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:68
 msgid "Document Properties"
@@ -2730,6 +3035,9 @@ msgstr "Σφάλμα λήψης"
 msgid "Download Files"
 msgstr "Λήψη Αρχείων"
 
+msgid "Download Rate:"
+msgstr "Ποσοστό λήψης:"
+
 #: src/atbcmder/ui/upgrade_dialog.py:66
 msgid "Download and Install"
 msgstr "Λήψη και εγκατάσταση"
@@ -2737,6 +3045,14 @@ msgstr "Λήψη και εγκατάσταση"
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
 msgstr "Λήψη Αρχείων"
+
+msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+msgstr ""
+"Λήφθηκαν αρχεία φιαλών και αποθετήρια git στην προσωρινή μνήμη H"
+"omebrew"
+
+msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
+msgstr "Λήφθηκαν εξαρτήσεις pod iOS/macOS στην κρυφή μνήμη CocoaPods"
 
 #: src/atbcmder/ui/upgrade_dialog.py:157
 msgid "Downloading Update"
@@ -2799,6 +3115,9 @@ msgstr ""
 msgid "Edit"
 msgstr "Επεξεργασία"
 
+msgid "Edit (F4)"
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:939
 msgid "Edit - %s%s"
 msgstr ""
@@ -2811,6 +3130,9 @@ msgstr "Επεξεργασία σχολίου"
 #: src/atbcmder/ui/options/page_hotkeys.py:173
 msgid "Edit File"
 msgstr "Επεξεργασία αρχείου"
+
+msgid "Edit File Association"
+msgstr "Επεξεργασία Συσχέτισης Αρχείων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:38
 msgid "Edit Find"
@@ -2847,6 +3169,15 @@ msgstr "Επεξεργασία αρχείου"
 #: src/atbcmder/core/commands/dummy_i18n.py:86
 msgid "Edit script"
 msgstr "Επεξεργασία σεναρίου"
+
+msgid "Edit with %s"
+msgstr "Επεξεργασία με %s"
+
+msgid "Edit — No Built-in Editor"
+msgstr "Επεξεργασία — Χωρίς ενσωματωμένο πρόγραμμα επεξεργασίας"
+
+msgid "Edit — No Handler Found"
+msgstr "Επεξεργασία — Δεν βρέθηκε χειριστής"
 
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:594
@@ -2893,6 +3224,9 @@ msgstr "Επεξεργαστής"
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
 msgstr "Διαμόρφωση επεξεργαστή"
+
+msgid "Edit…"
+msgstr "Επεξεργασία…"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:88
 msgid "Eject"
@@ -3001,6 +3335,9 @@ msgstr "Εισαγάγετε όνομα νέας καρτέλας:"
 msgid "Enter password..."
 msgstr ""
 
+msgid "Enter path to analyze..."
+msgstr "Εισαγάγετε τη διαδρομή για ανάλυση..."
+
 #: src/atbcmder/ui/main_window.py:413
 #: src/atbcmder/ui/main_window.py:5343
 #: src/atbcmder/ui/main_window.py:5559
@@ -3072,6 +3409,9 @@ msgstr "Σφάλμα κατά τη φόρτωση του καταλόγου: %s"
 msgid "Error reading file: %s"
 msgstr "Σφάλμα ανάγνωσης αρχείου: %s"
 
+msgid "Error: %1"
+msgstr "Σφάλμα: %1"
+
 #: src/atbcmder/ui/file_panel.py:1493
 msgid "Error: %s"
 msgstr "Σφάλμα: %s"
@@ -3097,6 +3437,9 @@ msgstr "Εξαίρεση κενών καταλόγων"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Executable files"
 msgstr "Εκτελέσιμα αρχεία"
+
+msgid "Executables (*.exe);;All Files (*)"
+msgstr "Εκτελέσιμα (*.exe);;Όλα τα αρχεία (*)"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -3181,6 +3524,18 @@ msgstr "ExpandAll"
 msgid "Export Configuration"
 msgstr "Εξαγωγή διαμόρφωσης"
 
+msgid "Export Disk Analysis Report"
+msgstr "Εξαγωγή αναφοράς ανάλυσης δίσκου"
+
+msgid "Export Failed"
+msgstr "Η εξαγωγή απέτυχε"
+
+msgid "Export Report..."
+msgstr "Αναφορά εξαγωγής..."
+
+msgid "Export Successful"
+msgstr "Η εξαγωγή ολοκληρώθηκε με επιτυχία"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Εξαγωγή διαμόρφωσης σε αρχείο"
@@ -3198,6 +3553,9 @@ msgstr "Επέκταση"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Extension Template:"
 msgstr "Πρότυπο επέκτασης:"
+
+msgid "External"
+msgstr "Εξωτερική"
 
 #: src/atbcmder/ui/options/page_packer.py:100
 msgid "External Archive Programs"
@@ -3328,10 +3686,18 @@ msgstr "Απέτυχε η εξαγωγή της διαμόρφωσης: {0}"
 msgid "Failed to import configuration: {0}"
 msgstr "Αποτυχία εισαγωγής διαμόρφωσης: {0}"
 
+msgid "Failed to launch %s. The application may have been moved or deleted."
+msgstr ""
+"Αποτυχία εκκίνησης %s. Η εφαρμογή μπορεί να έχει μετακινηθεί ή δ"
+"ιαγραφεί."
+
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
 msgid "Failed to load EPUB:\n%s"
 msgstr "Η φόρτωση του EPUB απέτυχε:\n%s"
+
+msgid "Failed to move to Trash: %1"
+msgstr "Αποτυχία μετακίνησης στον Κάδο απορριμμάτων: %1"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:502
 msgid "Failed to parse subtitle"
@@ -3345,6 +3711,9 @@ msgstr "Απέτυχε η επεξεργασία του '%s': %s"
 #: src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
 msgstr "Απέτυχε η αφαίρεση του αρχείου πηγής '%s': %s"
+
+msgid "Failed to start uninstallation."
+msgstr "Απέτυχε η έναρξη της απεγκατάστασης."
 
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
@@ -3371,6 +3740,12 @@ msgstr "Αγαπημένες Καρτέλες"
 #: src/atbcmder/core/commands/dummy_i18n.py:227
 msgid "Favorites configuration"
 msgstr "Διαμόρφωση αγαπημένων"
+
+msgid "Feed to &listbox"
+msgstr "Εμφάνιση σε λίστα"
+
+msgid "Feed to listbox"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1186
 #: src/atbcmder/ui/main_window.py:2077
@@ -3528,6 +3903,11 @@ msgstr "Αρχεία"
 msgid "Files and Directories"
 msgstr "Αρχεία και Κατάλογοι"
 
+msgid "Files and folders moved to user Trash bin"
+msgstr ""
+"Τα αρχεία και οι φάκελοι μετακινήθηκαν στον Κάδο απορριμμάτων χρ"
+"ήστη"
+
 #: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
 msgstr "Τα αρχεία είναι πανομοιότυπα"
@@ -3581,6 +3961,9 @@ msgstr "Φιλτράρισμα εικονιδίων με βάση το όνομ�
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:117
 msgid "Filter videos..."
 msgstr ""
+
+msgid "Filter:"
+msgstr "Φίλτρο:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -3821,9 +4204,18 @@ msgstr "Γραμματοσειρές"
 msgid "Fonts configuration"
 msgstr "Διαμόρφωση γραμματοσειρών"
 
+msgid "For full documentation, visit:"
+msgstr "Πλήρης τεκμηρίωση στη διεύθυνση:"
+
 #: src/atbcmder/ui/options/page_auto_refresh.py:41
 msgid "For the following paths and their subdirectories:"
 msgstr "Για τις ακόλουθες διαδρομές και τους υποκαταλόγους τους:"
+
+msgid "Force Kill Process"
+msgstr "Διαδικασία θανάτωσης με δύναμη"
+
+msgid "Force Kill Process (SIGKILL)"
+msgstr "Διαδικασία εξαναγκαστικής θανάτωσης (SIGKILL)"
 
 #: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
@@ -3841,6 +4233,18 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:219
 msgid "Found %d item(s)..."
 msgstr "Βρέθηκαν %d στοιχεία..."
+
+msgid "Free"
+msgstr "Δωρεάν"
+
+msgid "Free:"
+msgstr "Δωρεάν:"
+
+msgid "Freed: %1"
+msgstr "Ελεύθερο: %1"
+
+msgid "Freed: 0 B"
+msgstr "Ελεύθερο: 0 B"
 
 #: src/atbcmder/ui/main_window.py:1495
 msgid "Full"
@@ -3870,6 +4274,15 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
 msgstr "Πλήρης επέκταση δέντρου hotlist στο ανοιχτό"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "GPU:"
+msgstr "GPU:"
+
+msgid "GPU: N/A"
+msgstr "GPU: N/A"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:220
 msgid "GUI Settings"
@@ -4141,6 +4554,9 @@ msgstr "Hex View"
 msgid "Hide Main Window"
 msgstr ""
 
+msgid "Hide System Monitor"
+msgstr "Απόκρυψη οθόνης συστήματος"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
 msgstr "Απόκρυψη του πίνακα φίλτρου όταν δεν είναι εστιασμένο"
@@ -4160,6 +4576,9 @@ msgstr "Ιστορία προηγ"
 #: src/atbcmder/ui/file_panel.py:1191
 msgid "Home (~)"
 msgstr ""
+
+msgid "Homebrew Caches"
+msgstr "Homebrew Caches"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
@@ -4321,6 +4740,9 @@ msgstr "Εισαγάγετε στη λίστα επιλογών καταλόγο
 msgid "InsertFileEntry"
 msgstr "InsertFileEntry"
 
+msgid "Insights & Recommendations:"
+msgstr "Πληροφορίες και προτάσεις:"
+
 #: src/atbcmder/ui/dialogs.py:37
 #: src/atbcmder/ui/dialogs.py:54
 msgid "Inspired by ATBCmder / Total Commander."
@@ -4355,6 +4777,12 @@ msgstr "Σφάλμα εγκατάστασης"
 msgid "InstallDSXPlugin"
 msgstr "Εγκαταστήστε το DSXPlugin"
 
+msgid "Installed Applications"
+msgstr "Εγκατεστημένες Εφαρμογές"
+
+msgid "Interface:"
+msgstr "Διεπαφή:"
+
 #: src/atbcmder/ui/options/page_editor.py:112
 msgid "Internal Editor"
 msgstr "Εσωτερικός επεξεργαστής"
@@ -4371,6 +4799,9 @@ msgstr "Εσωτερική εντολή"
 msgid "InternalViewer"
 msgstr "InternalViewer"
 
+msgid "Invalid Path"
+msgstr "Μη έγκυρη διαδρομή"
+
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
 msgstr "Μη έγκυρο URI"
@@ -4380,6 +4811,9 @@ msgstr "Μη έγκυρο URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Μη έγκυρη διαδρομή VFS: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1323
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -4500,6 +4934,9 @@ msgstr "Τελευταία Αναζήτηση"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Last access"
 msgstr "Τελευταία πρόσβαση"
+
+msgid "Launch Failed"
+msgstr "Η εκκίνηση απέτυχε"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
@@ -4636,6 +5073,9 @@ msgstr "LoadSelectionFromFile"
 msgid "LoadTabs"
 msgstr "LoadTabs"
 
+msgid "Loaded %1 applications."
+msgstr "Φορτώθηκαν %1 εφαρμογές."
+
 #: src/atbcmder/ui/file_panel.py:1068
 msgid "Loading directory contents..."
 msgstr "Φόρτωση περιεχομένων καταλόγου..."
@@ -4762,6 +5202,9 @@ msgstr "Κύρια"
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
 msgstr "Δημιουργία καταλόγου"
+
+msgid "Manage Clean Whitelist"
+msgstr "Διαχείριση καθαρής λευκής λίστας"
 
 #: src/atbcmder/ui/main_window.py:4769
 msgid "Manage Connections..."
@@ -4956,6 +5399,15 @@ msgstr "Μέγιστα αποτελέσματα:"
 msgid "Maximum width"
 msgstr "Μέγιστο πλάτος"
 
+msgid "Memory"
+msgstr "Μνήμη"
+
+msgid "Memory (MB)"
+msgstr "Μνήμη (MB)"
+
+msgid "Memory (RAM)"
+msgstr "Μνήμη (RAM)"
+
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
 msgstr "Μενού"
@@ -4999,6 +5451,12 @@ msgstr "Ελαχιστοποίηση παραθύρου"
 msgid "Mixed"
 msgstr "Μικτή"
 
+msgid "Mode"
+msgstr "Λειτουργία"
+
+msgid "Mode:"
+msgstr "Λειτουργία:"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:277
 msgid "Model API test failed: %s"
 msgstr "Η δοκιμή API μοντέλου απέτυχε: %s"
@@ -5024,6 +5482,9 @@ msgstr "Τροποποιήθηκε στο τελευταίο:"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:103
 msgid "Modified:"
 msgstr "Τροποποιήθηκε:"
+
+msgid "Mount Point"
+msgstr "Mount Point"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:280
 msgid "Mouse Options"
@@ -5103,6 +5564,9 @@ msgstr "Μετακίνηση καρτέλας σε άλλο πίνακα"
 msgid "Move tab to right"
 msgstr "Μετακινήστε την καρτέλα προς τα δεξιά"
 
+msgid "Move to Trash"
+msgstr "Μετακίνηση στον Κάδο απορριμμάτων"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:191
 msgid "Move without confirmation"
 msgstr "Μετακίνηση χωρίς επιβεβαίωση"
@@ -5110,6 +5574,9 @@ msgstr "Μετακίνηση χωρίς επιβεβαίωση"
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
 msgstr "Μετακινήθηκε"
+
+msgid "Moved to Trash: %1"
+msgstr "Μεταφέρθηκε στον Κάδο απορριμμάτων: %1"
 
 #: src/atbcmder/ui/main_window.py:1258
 msgid "Multi-&Rename Tool"
@@ -5187,6 +5654,9 @@ msgstr "Πλοηγηθείτε προς τα πάνω"
 msgid "Navigation History"
 msgstr "Ιστορικό πλοήγησης"
 
+msgid "Network & Hardware"
+msgstr "Δίκτυο & Υλικό"
+
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Αποσύνδεση από το Δίκτυο"
@@ -5220,6 +5690,9 @@ msgid "Network drive mapping is not yet implemented on this platform."
 msgstr ""
 "Η αντιστοίχιση δίσκου δικτύου δεν έχει υλοποιηθεί ακόμα σε αυτή "
 "την πλατφόρμα."
+
+msgid "Network: -"
+msgstr "Δίκτυο: -"
 
 #: src/atbcmder/ui/main_window.py:2070
 msgid "New"
@@ -5379,6 +5852,12 @@ msgstr "Επόμενη Προβολή"
 msgid "Night Theme"
 msgstr ""
 
+msgid "No Bundle Identifier"
+msgstr "Χωρίς αναγνωριστικό πακέτου"
+
+msgid "No Remnants"
+msgstr "Χωρίς Απομεινάρια"
+
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
 msgstr "Χωρίς ιστορικό Σημασιολογικών Εντολών"
@@ -5399,6 +5878,24 @@ msgstr "Δεν υπάρχουν διαθέσιμα πρόσθετα VFS"
 msgid "No active search dialogs."
 msgstr "Δεν υπάρχουν ενεργά παράθυρα διαλόγου αναζήτησης."
 
+msgid "No application selected"
+msgstr "Δεν έχει επιλεγεί καμία εφαρμογή"
+
+msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
+msgstr ""
+"Δεν υπάρχει ενσωματωμένος χειριστής για αρχεία \"%s\".\n\nΒρέθηκ"
+"ε εξωτερική εφαρμογή:"
+
+msgid ""
+"No built-in handler or external application found for \"%s\" fil"
+"es.\n\nYou can choose an application to open it, or use hex mode"
+" to inspect the raw binary content."
+msgstr ""
+"Δεν βρέθηκε ενσωματωμένος χειριστής ή εξωτερική εφαρμογή για αρχ"
+"εία \"%s\".\n\nΜπορείτε να επιλέξετε μια εφαρμογή για να την ανο"
+"ίξετε ή να χρησιμοποιήσετε τη λειτουργία hex για να επιθεωρήσετε"
+" το ακατέργαστο δυαδικό περιεχόμενο."
+
 #: src/atbcmder/ui/multi_rename.py:118
 #: src/atbcmder/ui/options/page_fileview.py:124
 msgid "No change"
@@ -5416,9 +5913,15 @@ msgstr "Δεν βρέθηκαν διαφορές"
 msgid "No directories to calculate"
 msgstr "Δεν υπάρχουν φάκελοι προς υπολογισμό"
 
+msgid "No disk usage data available"
+msgstr "Δεν υπάρχουν διαθέσιμα δεδομένα χρήσης δίσκου"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Δεν βρέθηκε πρόγραμμα οδήγησης για το σχήμα: %s"
+
+msgid "No files or categories selected to clean."
+msgstr "Δεν έχουν επιλεγεί αρχεία ή κατηγορίες για καθαρισμό."
 
 #: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
@@ -5427,6 +5930,9 @@ msgstr "Δεν υπάρχει διαθέσιμο σύστημα αρχείων."
 #: src/atbcmder/ui/main_window.py:5439
 msgid "No filter is active"
 msgstr "Κανένα φίλτρο δεν είναι ενεργό"
+
+msgid "No leftover remnant files were found for this application."
+msgstr "Δεν βρέθηκαν εναπομείναντα αρχεία για αυτήν την εφαρμογή."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:580
 msgid "No matches"
@@ -5453,6 +5959,9 @@ msgstr "Δεν βρέθηκαν αποθηκευμένα σύνολα καρτε
 msgid "No sorting"
 msgstr "Χωρίς ταξινόμηση"
 
+msgid "No special cleanup recommendations for this directory."
+msgstr "Δεν υπάρχουν ειδικές προτάσεις καθαρισμού για αυτόν τον κατάλογο."
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -5467,6 +5976,9 @@ msgstr "NoFilter"
 msgid "None"
 msgstr "Κανένα"
 
+msgid "Normal"
+msgstr "Κανονικό"
+
 #: src/atbcmder/ui/archive_dlg.py:275
 #: src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -5479,6 +5991,9 @@ msgstr "Μη Διαθέσιμο"
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
 msgstr "Δεν είναι κατάλογος: %s"
+
+msgid "Notice"
+msgstr "Σημείωση"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -5516,6 +6031,9 @@ msgstr "Μετατόπιση: 0"
 msgid "Old Name"
 msgstr "Παλιό όνομα"
 
+msgid "Old system diagnostics and application log files"
+msgstr "Παλαιά διαγνωστικά συστήματα και αρχεία καταγραφής εφαρμογών"
+
 #: src/atbcmder/ui/main_window.py:1947
 msgid "Open"
 msgstr "Άνοιγμα"
@@ -5537,6 +6055,9 @@ msgstr "Ανοίξτε το αρχείο Checksum"
 msgid "Open Configuration Directory"
 msgstr "Ανοίξτε το Configuration Directory"
 
+msgid "Open Detailed Monitor..."
+msgstr "Άνοιγμα λεπτομερούς οθόνης..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:302
 msgid "Open Drive Selection"
 msgstr "Ανοίξτε την Επιλογή μονάδας δίσκου"
@@ -5556,6 +6077,9 @@ msgstr "Ανοίξτε Αρχείο/Κατάλογο"
 #: src/atbcmder/ui/permission_onboarding.py:71
 msgid "Open Full Disk Access Settings…"
 msgstr "Ανοίξτε τις ρυθμίσεις πλήρους πρόσβασης στο δίσκο…"
+
+msgid "Open Full System Monitor →"
+msgstr "Ανοίξτε την πλήρη οθόνη συστήματος →"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -5619,6 +6143,12 @@ msgstr "Ανοίξτε τη μονάδα δίσκου"
 msgid "Open file/folder"
 msgstr "Άνοιγμα αρχείου/φάκελου"
 
+msgid "Open in ATBCmder Panel"
+msgstr "Άνοιγμα στον πίνακα ATBCmder"
+
+msgid "Open in Hex Mode"
+msgstr "Ανοίξτε σε λειτουργία Hex"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:156
 msgid "Open in left panel"
 msgstr "Άνοιγμα στον αριστερό πίνακα"
@@ -5639,6 +6169,12 @@ msgstr "Άνοιγμα καρτέλας"
 msgid "Open tab barrier"
 msgstr "Ανοίξτε το φράγμα καρτέλας"
 
+msgid "Open with %s"
+msgstr "Άνοιγμα με %s"
+
+msgid "Open with <b>%s</b>?"
+msgstr "Άνοιγμα με <b>%s</b>;"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:301
 msgid "Open with Associated Application"
 msgstr "Άνοιγμα με συσχετισμένη εφαρμογή"
@@ -5646,6 +6182,9 @@ msgstr "Άνοιγμα με συσχετισμένη εφαρμογή"
 #: src/atbcmder/core/commands/dummy_i18n.py:210
 msgid "Open with associated program"
 msgstr "Άνοιγμα με σχετικό πρόγραμμα"
+
+msgid "Open with built-in hex viewer"
+msgstr "Άνοιγμα με ενσωματωμένο εξαγωνικό πρόγραμμα προβολής"
 
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
@@ -5845,6 +6384,9 @@ msgstr "Ιδιοκτήτης"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "PID"
+msgstr "PID"
+
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -5865,6 +6407,13 @@ msgstr "Συμπίεση εδώ..."
 #: src/atbcmder/ui/options/page_log.py:165
 msgid "Pack/Unpack"
 msgstr "Συσκευασία/Αποσυσκευασία"
+
+msgid ""
+"Package manager download caches and build artifacts (may need re"
+"-downloading)"
+msgstr ""
+"Ο διαχειριστής πακέτων κατεβάζει τις κρυφές μνήμες και δημιουργε"
+"ί τεχνουργήματα (ενδέχεται να χρειαστεί εκ νέου λήψη)"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
@@ -5930,6 +6479,9 @@ msgstr "Επικόλληση από το Πρόχειρο"
 msgid "Path"
 msgstr "Διαδρομή"
 
+msgid "Path Not Found"
+msgstr "Η διαδρομή δεν βρέθηκε"
+
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
 msgid "Path relative to:"
@@ -5938,6 +6490,12 @@ msgstr "Διαδρομή σε σχέση με:"
 #: src/atbcmder/ui/options/page_hotlist.py:71
 msgid "Path:"
 msgstr "Διαδρομή:"
+
+msgid "Pattern"
+msgstr "Μοτίβο"
+
+msgid "Pattern:"
+msgstr "Μοτίβο:"
 
 #: src/atbcmder/ui/dialogs.py:96
 #: src/atbcmder/ui/dialogs.py:123
@@ -5950,6 +6508,9 @@ msgstr "Παύση"
 msgid "Pause Copy Operation"
 msgstr "Παύση λειτουργίας αντιγραφής"
 
+msgid "Pause Monitoring"
+msgstr "Παρακολούθηση παύσης"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
 msgstr "Παύση Αντιγραφή"
@@ -5961,6 +6522,9 @@ msgstr "Έχει παυθεί"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Σε παύση."
+
+msgid "Permission Denied"
+msgstr "Δεν επιτρέπεται η άδεια"
 
 #: src/atbcmder/ui/permission_onboarding.py:174
 #: src/atbcmder/ui/permission_onboarding.py:181
@@ -6023,9 +6587,15 @@ msgstr ""
 msgid "Playlist (%d videos)"
 msgstr ""
 
+msgid "Please select an item to move to Trash."
+msgstr "Επιλέξτε ένα στοιχείο για μετακίνηση στον Κάδο απορριμμάτων."
+
 #: src/atbcmder/ui/main_window.py:5024
 msgid "Please select files to rename first."
 msgstr "Επιλέξτε πρώτα αρχεία για μετονομασία."
+
+msgid "Please specify a directory path to analyze."
+msgstr "Καθορίστε μια διαδρομή καταλόγου για ανάλυση."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
@@ -6057,6 +6627,9 @@ msgstr "Προτιμήσεις..."
 msgid "Presentations"
 msgstr "Παρουσιάσεις"
 
+msgid "Pressure:"
+msgstr "Πίεση:"
+
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:408
 msgid "Prev"
@@ -6078,6 +6651,9 @@ msgstr "Προεπισκόπηση"
 #: src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
 msgstr "Προεπισκόπηση Περιεχομένων:"
+
+msgid "Preview ready for %1."
+msgstr "Έτοιμη η προεπισκόπηση για %1."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:70
 msgid "Previous Difference"
@@ -6151,11 +6727,17 @@ msgstr "Εκτυπωτής"
 msgid "Priority"
 msgstr "Προτεραιότητα"
 
+msgid "Process Name"
+msgstr "Όνομα διαδικασίας"
+
 #: src/atbcmder/ui/archive_dlg.py:419
 #: src/atbcmder/ui/dialogs.py:135
 #: src/atbcmder/ui/dialogs.py:153
 msgid "Processing: %s"
 msgstr "Επεξεργασία: %s"
+
+msgid "Processor (CPU)"
+msgstr "Επεξεργαστής (CPU)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:101
 msgid "Producer:"
@@ -6294,6 +6876,9 @@ msgstr "QuickSearch checkAll"
 msgid "QuickSearch uncheckAll"
 msgstr "Γρήγορη Αναζήτηση καταργήστε την επιλογή Όλα"
 
+msgid "RAM"
+msgstr "RAM"
+
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "Ανάποδη Σειρά"
@@ -6322,6 +6907,9 @@ msgstr "VFS αρχείου μόνο για ανάγνωση"
 msgid "Ready"
 msgstr "Έτοιμο"
 
+msgid "Ready to scan"
+msgstr "Έτοιμο για σάρωση"
+
 #: src/atbcmder/ui/checksum_dlg.py:102
 #: src/atbcmder/ui/checksum_dlg.py:259
 #: src/atbcmder/ui/archive_dlg.py:294
@@ -6341,6 +6929,9 @@ msgstr "Έτοιμοι."
 msgid "Reason"
 msgstr "Λόγος"
 
+msgid "Reclaimed: %1"
+msgstr "Ανακτήθηκε: %1"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
 msgstr "Επανάληψη της τελευταίας δράσης"
@@ -6356,6 +6947,12 @@ msgstr "Ανανέωση ενεργού πίνακα"
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
 msgstr "Ανανέωση Hotlist καταλόγου"
+
+msgid "Refresh Interval"
+msgstr "Διάστημα ανανέωσης"
+
+msgid "Refresh List"
+msgstr "Ανανέωση λίστας"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:360
 msgid "Refresh Network Drive"
@@ -6391,6 +6988,9 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
+msgstr ""
+
+msgid "Regular Expression"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:100
@@ -6431,6 +7031,16 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:65
 msgid "Remember password for this session"
 msgstr ""
+
+msgid ""
+"Remember this choice so that next time, the file opens directly "
+"in %s."
+msgstr ""
+"Θυμηθείτε αυτήν την επιλογή, ώστε την επόμενη φορά, το αρχείο να"
+" ανοίξει απευθείας στο %s."
+
+msgid "Remnant Path"
+msgstr "Απομεινάρι Μονοπάτι"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:143
 #: src/atbcmder/ui/network_connection_dialog.py:88
@@ -6617,6 +7227,9 @@ msgstr "Επαναφορά καρτελών"
 msgid "Resume"
 msgstr "Βιογραφικό"
 
+msgid "Resume Monitoring"
+msgstr "Συνέχιση της Παρακολούθησης"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:336
 msgid "Resumed from %s"
 msgstr ""
@@ -6674,6 +7287,9 @@ msgstr "Δεξί περιθώριο:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Λείπει το σωστό"
+
+msgid "Risk"
+msgstr "Κίνδυνος"
 
 #: src/atbcmder/ui/file_panel.py:1190
 msgid "Root (/)"
@@ -6756,6 +7372,9 @@ msgid ""
 msgstr ""
 "Η σύνδεση SMB απαιτεί ένα κοινόχρηστο όνομα στη διαδρομή (π.χ. s"
 "mb://host/ShareName)"
+
+msgid "Safe"
+msgstr "Ασφαλής"
 
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
@@ -6908,6 +7527,32 @@ msgstr "Αποθηκεύτηκε"
 msgid "Saved Connections"
 msgstr "Αποθηκευμένες συνδέσεις"
 
+msgid "Scan System"
+msgstr "Σύστημα σάρωσης"
+
+msgid "Scan completed insights will appear here..."
+msgstr "Οι ολοκληρωμένες πληροφορίες σάρωσης θα εμφανιστούν εδώ..."
+
+msgid "Scan completed. Select categories to clean."
+msgstr "Η σάρωση ολοκληρώθηκε. Επιλέξτε κατηγορίες για καθαρισμό."
+
+msgid "Scan could not be started."
+msgstr "Δεν ήταν δυνατή η έναρξη της σάρωσης."
+
+msgid ""
+"Scan your system to identify reclaimable space from temporary ca"
+"ches, logs, and development artifacts."
+msgstr ""
+"Σαρώστε το σύστημά σας για να αναγνωρίσετε τον ανακτώμενο χώρο α"
+"πό προσωρινές κρυφές μνήμες, αρχεία καταγραφής και τεχνουργήματα"
+" ανάπτυξης."
+
+msgid "Scanning installed applications..."
+msgstr "Σάρωση εγκατεστημένων εφαρμογών..."
+
+msgid "Scanning system for cleanable files..."
+msgstr "Σύστημα σάρωσης για αρχεία με δυνατότητα καθαρισμού..."
+
 #: src/atbcmder/core/fs_model.py:1764
 msgid "Scanning... %d dirs, %d files"
 msgstr "Σάρωση... %d διευθύνσεις, %d αρχεία"
@@ -6946,6 +7591,15 @@ msgstr "Διαμόρφωση αναζήτησης"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr ""
+
+msgid "Search Results"
+msgstr ""
+
+msgid "Search applications by name or bundle ID..."
+msgstr "Αναζήτηση εφαρμογών με όνομα ή αναγνωριστικό πακέτου..."
+
+msgid "Search by name or PID..."
+msgstr "Αναζήτηση κατά όνομα ή PID..."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
@@ -7035,6 +7689,9 @@ msgstr "SearchInPrev"
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
 msgstr ""
+
+msgid "Searching remnant files for %1..."
+msgstr "Αναζήτηση υπολειπόμενων αρχείων για %1..."
 
 #: src/atbcmder/ui/main_window.py:5410
 msgid "Searching with Spotlight..."
@@ -7134,9 +7791,15 @@ msgstr "Επιλέξτε Κατάλογος προορισμού"
 msgid "Select Directory"
 msgstr "Επιλέξτε Κατάλογος"
 
+msgid "Select Directory to Analyze"
+msgstr "Επιλέξτε Κατάλογος για ανάλυση"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:264
 msgid "Select Everything"
 msgstr "Επιλέξτε Όλα"
+
+msgid "Select Folder to Exclude"
+msgstr "Επιλέξτε Φάκελος προς εξαίρεση"
 
 #: src/atbcmder/ui/main_window.py:5101
 #: src/atbcmder/ui/options/page_hotkeys.py:270
@@ -7326,6 +7989,9 @@ msgstr "Διαχωριστικό"
 msgid "Sepia Theme"
 msgstr ""
 
+msgid "Session Transfer:"
+msgstr "Μεταφορά συνεδρίας:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:391
 msgid "Set All File Properties"
 msgstr "Ορισμός όλων των ιδιοτήτων αρχείου"
@@ -7472,6 +8138,9 @@ msgstr "Οι ρυθμίσεις αποθηκεύτηκαν"
 #: src/atbcmder/ui/options/page_hotkeys.py:344
 msgid "Setup Plugins"
 msgstr "Ρύθμιση πρόσθετων"
+
+msgid "Share"
+msgstr "Κοινή χρήση"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -7704,6 +8373,9 @@ msgstr "Εμφάνιση συμβολοσειράς"
 msgid "Show System Information"
 msgstr "Εμφάνιση πληροφοριών συστήματος"
 
+msgid "Show System Status in Toolbar"
+msgstr "Εμφάνιση κατάστασης συστήματος στη γραμμή εργαλείων"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Εμφάνιση γραμμής καρτελών"
@@ -7740,16 +8412,6 @@ msgstr "Εμφάνιση δύο μονάδων δίσκου"
 #: src/atbcmder/ui/options/page_hotkeys.py:442
 msgid "Show Vertical Tabs"
 msgstr "Εμφάνιση κάθετων καρτελών"
-
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Show vertical toolbar (restart required)"
-msgstr ""
-
-#: src/atbcmder/ui/options/page_toolbar.py:619
-msgid ""
-"Show vertical toolbar between file panels. Requires restarting A"
-"TBCmder to take effect."
-msgstr ""
 
 #: src/atbcmder/ui/options/page_tabs.py:95
 msgid "Show asterisk (*) for locked tabs"
@@ -7812,6 +8474,12 @@ msgstr "Εμφάνιση διαδρομής στο αναδυόμενο παρά
 msgid "Show system info"
 msgstr "Εμφάνιση πληροφοριών συστήματος"
 
+msgid "Show system status capsule"
+msgstr "Εμφάνιση κάψουλας κατάστασης συστήματος"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Εμφάνιση της κάψουλας κατάστασης συστήματος στη γραμμή εργαλείων"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"
 msgstr "Εμφάνιση επιλογών καρτέλας"
@@ -7819,6 +8487,16 @@ msgstr "Εμφάνιση επιλογών καρτέλας"
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
 msgstr "Δείξτε διαφάνεια"
+
+#: src/atbcmder/ui/options/page_toolbar.py:617
+msgid "Show vertical toolbar (restart required)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_toolbar.py:619
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -8218,6 +8896,12 @@ msgstr "Έναρξη Μετονομασία"
 msgid "Start/shutdown"
 msgstr "Εκκίνηση/τερματισμός"
 
+msgid "Starting cleanup..."
+msgstr "Έναρξη καθαρισμού..."
+
+msgid "Starting uninstallation of %1..."
+msgstr "Έναρξη απεγκατάστασης του %1..."
+
 #: src/atbcmder/ui/main_window.py:4660
 msgid "Status"
 msgstr "Κατάσταση"
@@ -8246,9 +8930,15 @@ msgstr "Σταμάτα"
 msgid "Stop Copy Operation"
 msgstr "Διακοπή λειτουργίας αντιγραφής"
 
+msgid "Stop Search"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "StopCopy"
+
+msgid "Storage Volumes"
+msgstr "Όγκοι αποθήκευσης"
 
 #: src/atbcmder/ui/archive_dlg.py:276
 #: src/atbcmder/ui/archive_dlg.py:465
@@ -8309,6 +8999,11 @@ msgstr "Επιτυχής συνδυασμός εξαρτημάτων."
 msgid "Successfully created archive: %s"
 msgstr "Το αρχείο δημιουργήθηκε με επιτυχία: %s"
 
+msgid "Successfully removed remnants for %1 (freed %2)."
+msgstr ""
+"Καταργήθηκαν με επιτυχία τα υπολείμματα για %1 (απελευθερώθηκαν "
+"%2)."
+
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
@@ -8319,9 +9014,15 @@ msgstr[1] ""
 msgid "Successfully split into %d parts."
 msgstr "Επιτυχής διαχωρισμός σε %d μέρη."
 
+msgid "Successfully uninstalled %1 (freed %2)."
+msgstr "Έγινε επιτυχής απεγκατάσταση του %1 (ελευθερώθηκε %2)."
+
 #: src/atbcmder/ui/main_window.py:1450
 msgid "Swap &Panels"
 msgstr "Εναλλαγή Πάνελ"
+
+msgid "Swap / Pressure:"
+msgstr "Ανταλλαγή / Πίεση:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:216
 msgid "Swap Focus Between Panels"
@@ -8433,13 +9134,37 @@ msgstr "%d %s συγχρονίστηκε με επιτυχία."
 msgid "Synchronizing: %s"
 msgstr "Συγχρονισμός: %s"
 
+msgid "System & App Logs"
+msgstr "Αρχεία καταγραφής συστήματος και εφαρμογών"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:108
 msgid "System Benchmark"
 msgstr "Σημείο αναφοράς συστήματος"
 
+msgid "System Cleaner"
+msgstr "Καθαριστικό συστήματος"
+
 #: src/atbcmder/ui/options/page_language.py:63
 msgid "System Language"
 msgstr "Γλώσσα συστήματος"
+
+msgid "System Monitor"
+msgstr "Παρακολούθηση συστήματος"
+
+msgid "System Overview"
+msgstr "Επισκόπηση συστήματος"
+
+msgid "System Status"
+msgstr "Κατάσταση συστήματος"
+
+msgid "System Status (Click for details)"
+msgstr "Κατάσταση συστήματος (Κάντε κλικ για λεπτομέρειες)"
+
+msgid "System Status..."
+msgstr "Κατάσταση συστήματος..."
+
+msgid "System status monitor"
+msgstr "Παρακολούθηση κατάστασης συστήματος"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
@@ -8512,6 +9237,12 @@ msgstr "Διαμόρφωση τερματικού"
 msgid "Terminal:"
 msgstr "Τερματικό:"
 
+msgid "Terminate Process"
+msgstr "Τερματισμός Διαδικασίας"
+
+msgid "Terminate Process (SIGTERM)"
+msgstr "Διαδικασία τερματισμού (SIGTERM)"
+
 #: src/atbcmder/ui/network_connection_dialog.py:180
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
@@ -8577,6 +9308,9 @@ msgstr "Αρχεία κειμένου (*.txt)"
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*)"
 
+msgid "The directory '%1' does not exist."
+msgstr "Ο κατάλογος '%1' δεν υπάρχει."
+
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:29
 msgid "The document '%s' is password-protected. Please enter the password:"
 msgstr ""
@@ -8594,6 +9328,9 @@ msgid ""
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
 msgstr ""
+
+msgid "The selected item '%1' does not exist."
+msgstr "Το επιλεγμένο στοιχείο '%1' δεν υπάρχει."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:711
 msgid ""
@@ -8837,9 +9574,33 @@ msgstr "Επεξήγηση εργαλείου:"
 msgid "Top"
 msgstr "Κορυφή"
 
+msgid "Top Processes"
+msgstr "Κορυφαίες Διαδικασίες"
+
+msgid "Total"
+msgstr "Σύνολο"
+
+msgid "Total Disk Footprint: %1 (%2 remnants)"
+msgstr "Συνολικό αποτύπωμα δίσκου: %1 (%2 υπολείμματα)"
+
+msgid "Total Freed: %1"
+msgstr "Συνολικά ελευθερωμένα: %1"
+
+msgid "Total Reclaimable: %1"
+msgstr "Συνολικά ανακτήσιμα: %1"
+
+msgid "Total Reclaimable: 0 B"
+msgstr "Συνολικά ανακτήσιμα: 0 B"
+
+msgid "Total Size: %1 | Top-level items: %2"
+msgstr "Συνολικό μέγεθος: %1 | Στοιχεία ανώτατου επιπέδου: %2"
+
 #: src/atbcmder/ui/main_window.py:5545
 msgid "Total size: %d bytes"
 msgstr "Συνολικό μέγεθος: %d byte"
+
+msgid "Total:"
+msgstr "Σύνολο:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:93
 msgid "Transfer Left"
@@ -8861,6 +9622,12 @@ msgstr "Μετάφραση"
 #: src/atbcmder/ui/options/page_hotkeys.py:477
 msgid "Translate Application"
 msgstr "Εφαρμογή Μετάφρασης"
+
+msgid "Trash"
+msgstr "Σκουπίδια"
+
+msgid "Trash Error"
+msgstr "Σφάλμα Trash"
 
 #: src/atbcmder/ui/main_window.py:213
 msgid "Trash Unavailable"
@@ -8956,6 +9723,27 @@ msgstr "Αναίρεση επιλογής"
 msgid "Unindent Selection"
 msgstr ""
 
+msgid "Uninstall App..."
+msgstr "Απεγκατάσταση εφαρμογής..."
+
+msgid "Uninstall Failed"
+msgstr "Η απεγκατάσταση απέτυχε"
+
+msgid "Uninstall application"
+msgstr "Απεγκατάσταση εφαρμογής"
+
+msgid "Uninstallation of %1 encountered an error."
+msgstr "Η απεγκατάσταση του %1 αντιμετώπισε σφάλμα."
+
+msgid "Uninstallation of '%1' could not be completed."
+msgstr "Δεν ήταν δυνατή η απεγκατάσταση του '%1'."
+
+msgid "Uninstalled %1"
+msgstr "Απεγκαταστάθηκε %1"
+
+msgid "Uninstalling %1 (%2 / %3 items)..."
+msgstr "Κατάργηση εγκατάστασης %1 (%2 / %3 στοιχείων)..."
+
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
 msgid "Unknown"
@@ -8968,6 +9756,9 @@ msgstr "Άγνωστο"
 #: src/atbcmder/ui/universal_viewer/media_panel.py:788
 msgid "Unknown Album"
 msgstr "Άγνωστο άλμπουμ"
+
+msgid "Unknown Application"
+msgstr "Άγνωστη εφαρμογή"
 
 #: src/atbcmder/ui/main_window.py:2920
 #: src/atbcmder/ui/main_window.py:2935
@@ -9068,9 +9859,15 @@ msgstr "Σφάλμα μεταφόρτωσης"
 msgid "Upload Files"
 msgstr "Μεταφόρτωση Αρχείων"
 
+msgid "Upload Rate:"
+msgstr "Ποσοστό μεταφόρτωσης:"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:399
 msgid "UploadFiles"
 msgstr "Μεταφόρτωση Αρχείων"
+
+msgid "Usage"
+msgstr "Χρήση"
 
 #: src/atbcmder/ui/multi_rename.py:98
 #: src/atbcmder/ui/multi_rename.py:331
@@ -9097,6 +9894,9 @@ msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα επ�
 msgid "Use external viewer"
 msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα προβολής"
 
+msgid "Use internal command"
+msgstr "Χρησιμοποιήστε εσωτερική εντολή"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -9104,6 +9904,15 @@ msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα πρ�
 #: src/atbcmder/ui/editor/replace_bar.py:311
 msgid "Use regular expressions"
 msgstr ""
+
+msgid "Used"
+msgstr "Μεταχειρισμένο"
+
+msgid "Used:"
+msgstr "Χρησιμοποιείται:"
+
+msgid "User Caches"
+msgstr "Μνήμες χρηστών"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:134
 #: src/atbcmder/ui/network_connection_dialog.py:86
@@ -9156,6 +9965,9 @@ msgstr "Επαλήθευση αλγόριθμου:"
 msgid "Verify checksum"
 msgstr "Επαληθεύστε το άθροισμα ελέγχου"
 
+msgid "Version"
+msgstr "Έκδοση"
+
 #: src/atbcmder/ui/dialogs.py:35
 #: src/atbcmder/ui/dialogs.py:52
 msgid "Version:"
@@ -9168,6 +9980,9 @@ msgstr "Βίντεο"
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
 msgstr "Προβολή"
+
+msgid "View (F3)"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
@@ -9230,6 +10045,15 @@ msgstr "Προβολή αρχείου"
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Προβολή περιεχομένων αρχείου καταγραφής"
+
+msgid "View with %s"
+msgstr "Προβολή με %s"
+
+msgid "View — No Built-in Viewer"
+msgstr "Προβολή — Χωρίς ενσωματωμένο πρόγραμμα προβολής"
+
+msgid "View — No Handler Found"
+msgstr "Προβολή — Δεν βρέθηκε χειριστής"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
 msgid "ViewAllImages"
@@ -9310,9 +10134,17 @@ msgstr "Ρύθμιση προσθήκης WLX"
 msgid "Wait time before open:"
 msgstr "Χρόνος αναμονής πριν ανοίξει:"
 
+msgid "Warning"
+msgstr "Προειδοποίηση"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:406
 msgid "Wave"
 msgstr "Κύμα"
+
+msgid "Web browser page cache, media, and temporary download files"
+msgstr ""
+"Προσωρινή μνήμη σελίδων προγράμματος περιήγησης Ιστού, αρχεία πο"
+"λυμέσων και προσωρινή λήψη αρχείων"
 
 #: src/atbcmder/ui/main_window.py:4665
 msgid "WebDAV VFS"
@@ -9379,6 +10211,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:99
 msgid "Where to add new entries:"
 msgstr "Πού μπορείτε να προσθέσετε νέες καταχωρήσεις:"
+
+msgid "Whitelist..."
+msgstr "Λευκή λίστα..."
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:71
 #: src/atbcmder/ui/universal_viewer/search_bar.py:178
@@ -9527,10 +10362,22 @@ msgstr "[Σημασιολογική] %s $"
 msgid "bzip2 path:"
 msgstr "Διαδρομή bzip2:"
 
+msgid "days"
+msgstr ""
+
+msgid "e.g. *.ext"
+msgstr "π.χ. *.ext"
+
 #: src/atbcmder/ui/search_dlg.py:70
 #: src/atbcmder/ui/search_dlg.py:261
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "π.χ. *.txt; *.py (διαχωρίζεται το ερωτηματικό)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:127
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -9697,206 +10544,3 @@ msgstr "🔗 Σύνδεση"
 msgid "🗑 Delete"
 msgstr "🗑 Διαγραφή"
 
-msgid "&Start Search"
-msgstr ""
-
-msgid "&Stop Search"
-msgstr ""
-
-msgid "Stop Search"
-msgstr ""
-
-msgid "&Deep Scan"
-msgstr ""
-
-msgid "Feed to &listbox"
-msgstr "Εμφάνιση σε λίστα"
-
-msgid "Feed to listbox"
-msgstr ""
-
-msgid "&Go to File"
-msgstr "Μετάβαση στο αρχείο"
-
-msgid "Regular Expression"
-msgstr ""
-
-msgid "View (F3)"
-msgstr ""
-
-msgid "Edit (F4)"
-msgstr ""
-
-msgid "days"
-msgstr ""
-
-msgid "Search Results"
-msgstr ""
-
-msgid "%d search result(s)"
-msgstr ""
-
-msgid "Directory not found: %s"
-msgstr ""
-
-msgid "Invalid regular expression: %s"
-msgstr ""
-
-msgid "0 files found. Try Deep Scan for full directory traversal."
-msgstr ""
-
-msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
-msgstr ""
-
-msgid "e.g. txt, test, *.py (wildcards & substrings)"
-msgstr ""
-
-msgid "Edit — No Built-in Editor"
-msgstr "Επεξεργασία — Χωρίς ενσωματωμένο πρόγραμμα επεξεργασίας"
-
-msgid "View — No Built-in Viewer"
-msgstr "Προβολή — Χωρίς ενσωματωμένο πρόγραμμα προβολής"
-
-msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
-msgstr ""
-"Δεν υπάρχει ενσωματωμένος χειριστής για αρχεία \"%s\".\n\nΒρέθηκ"
-"ε εξωτερική εφαρμογή:"
-
-msgid "Always use %s for \"%s\" files"
-msgstr "Να χρησιμοποιείτε πάντα %s για αρχεία \"%s\"."
-
-msgid ""
-"Remember this choice so that next time, the file opens directly "
-"in %s."
-msgstr ""
-"Θυμηθείτε αυτήν την επιλογή, ώστε την επόμενη φορά, το αρχείο να"
-" ανοίξει απευθείας στο %s."
-
-msgid "Edit with %s"
-msgstr "Επεξεργασία με %s"
-
-msgid "View with %s"
-msgstr "Προβολή με %s"
-
-msgid "Open with %s"
-msgstr "Άνοιγμα με %s"
-
-msgid "Open with <b>%s</b>?"
-msgstr "Άνοιγμα με <b>%s</b>;"
-
-msgid "Browse…"
-msgstr "Περιήγηση…"
-
-msgid "Choose a different application"
-msgstr "Επιλέξτε μια διαφορετική εφαρμογή"
-
-msgid "Open in Hex Mode"
-msgstr "Ανοίξτε σε λειτουργία Hex"
-
-msgid "Open with built-in hex viewer"
-msgstr "Άνοιγμα με ενσωματωμένο εξαγωνικό πρόγραμμα προβολής"
-
-msgid "(no extension)"
-msgstr "(χωρίς επέκταση)"
-
-msgid "Edit — No Handler Found"
-msgstr "Επεξεργασία — Δεν βρέθηκε χειριστής"
-
-msgid "View — No Handler Found"
-msgstr "Προβολή — Δεν βρέθηκε χειριστής"
-
-msgid ""
-"No built-in handler or external application found for \"%s\" fil"
-"es.\n\nYou can choose an application to open it, or use hex mode"
-" to inspect the raw binary content."
-msgstr ""
-"Δεν βρέθηκε ενσωματωμένος χειριστής ή εξωτερική εφαρμογή για αρχ"
-"εία \"%s\".\n\nΜπορείτε να επιλέξετε μια εφαρμογή για να την ανο"
-"ίξετε ή να χρησιμοποιήσετε τη λειτουργία hex για να επιθεωρήσετε"
-" το ακατέργαστο δυαδικό περιεχόμενο."
-
-msgid "Choose an application to open this file"
-msgstr "Επιλέξτε μια εφαρμογή για να ανοίξετε αυτό το αρχείο"
-
-msgid "Change…"
-msgstr "Αλλαγή…"
-
-msgid "Launch Failed"
-msgstr "Η εκκίνηση απέτυχε"
-
-msgid "Failed to launch %s. The application may have been moved or deleted."
-msgstr ""
-"Αποτυχία εκκίνησης %s. Η εφαρμογή μπορεί να έχει μετακινηθεί ή δ"
-"ιαγραφεί."
-
-msgid "Add File Association"
-msgstr "Προσθήκη συσχέτισης αρχείων"
-
-msgid "Edit File Association"
-msgstr "Επεξεργασία Συσχέτισης Αρχείων"
-
-msgid "Pattern:"
-msgstr "Μοτίβο:"
-
-msgid "Mode:"
-msgstr "Λειτουργία:"
-
-msgid "Both"
-msgstr "Και τα δύο"
-
-msgid "Use internal command"
-msgstr "Χρησιμοποιήστε εσωτερική εντολή"
-
-msgid "Application:"
-msgstr "Εφαρμογή:"
-
-msgid "Applications (*.app);;All Files (*)"
-msgstr "Εφαρμογές (*.app);;Όλα τα αρχεία (*)"
-
-msgid "Executables (*.exe);;All Files (*)"
-msgstr "Εκτελέσιμα (*.exe);;Όλα τα αρχεία (*)"
-
-msgid "e.g. *.ext"
-msgstr "π.χ. *.ext"
-
-msgid "Pattern"
-msgstr "Μοτίβο"
-
-msgid "Mode"
-msgstr "Λειτουργία"
-
-msgid "Application"
-msgstr "Εφαρμογή"
-
-msgid "Add…"
-msgstr "Προσθήκη…"
-
-msgid "Edit…"
-msgstr "Επεξεργασία…"
-
-msgid ""
-"%f = full path, %d = directory, %n = name without ext, %e = exte"
-"nsion"
-msgstr ""
-"%f = πλήρης διαδρομή, %d = κατάλογος, %n = όνομα χωρίς ext, %e ="
-" επέκταση"
-
-msgid "(internal)"
-msgstr "(εσωτερικό)"
-
-msgid "External"
-msgstr "Εξωτερική"
-
-msgid "Are you sure you want to delete the selected associations?"
-msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε τις επιλεγμένες συσχετίσεις;"
-
-msgid "Confirm Reset"
-msgstr "Επιβεβαίωση επαναφοράς"
-
-msgid "Are you sure you want to restore factory default file associations?"
-msgstr ""
-"Είστε βέβαιοι ότι θέλετε να επαναφέρετε τις προεπιλεγμένες εργοσ"
-"τασιακές συσχετίσεις αρχείων;"
-
-msgid "For full documentation, visit:"
-msgstr "Πλήρης τεκμηρίωση στη διεύθυνση:"

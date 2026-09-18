@@ -1,15 +1,10 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: ATBCmder Team\n"
-"Language-Team: atbcmder <hu@li.org>\n"
-"Language: hu\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <hu@li.org>\nLanguage: hu\nMIME-Version: 1.0\nContent-Type"
+": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
+"ural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -23,6 +18,9 @@ msgstr " bájt"
 msgid " ms"
 msgstr " ms"
 
+msgid "% of Total"
+msgstr "%-a összesen"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
 msgstr ""
@@ -34,6 +32,18 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
 msgstr ""
+
+msgid "%1 Cores"
+msgstr "%1 Mag"
+
+msgid "%1 Second"
+msgstr "%1 Második"
+
+msgid "%1 Seconds"
+msgstr "%1 másodperc"
+
+msgid "%1 applications"
+msgstr "%1 alkalmazás"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:25
 msgid "%d B"
@@ -71,6 +81,16 @@ msgstr "%d/%d fájl kész."
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
 msgstr "%d találat %s alapján"
+
+msgid "%d search result(s)"
+msgstr ""
+
+msgid ""
+"%f = full path, %d = directory, %n = name without ext, %e = exte"
+"nsion"
+msgstr ""
+"%f = teljes elérési út, %d = könyvtár, %n = név ext nélkül, %e ="
+" kiterjesztés"
 
 #: src/atbcmder/ui/main_window.py:931
 msgid "%s $"
@@ -127,6 +147,9 @@ msgstr "&Másolás"
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Összes fül másolása a szemközti panelre (&C)"
 
+msgid "&Deep Scan"
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:197
 #: src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -154,6 +177,9 @@ msgstr "&Keresés..."
 #: src/atbcmder/ui/main_window.py:1505
 msgid "&Flat view"
 msgstr "Lapos nézet"
+
+msgid "&Go to File"
+msgstr "Ugrás a &fájlhoz"
 
 #: src/atbcmder/ui/editor/window.py:268
 #: src/atbcmder/ui/editor/window.py:1071
@@ -270,6 +296,12 @@ msgstr "Kere&sés..."
 msgid "&Show"
 msgstr "Megjele&nítés"
 
+msgid "&Start Search"
+msgstr ""
+
+msgid "&Stop Search"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1626
 msgid "&Tabs"
 msgstr "La&pok"
@@ -313,6 +345,12 @@ msgstr "(Nincs mentett kapcsolat)"
 msgid "(No subfolders)"
 msgstr ""
 
+msgid "(internal)"
+msgstr "(belső)"
+
+msgid "(no extension)"
+msgstr "(nincs kiterjesztés)"
+
 #: src/atbcmder/ui/dialogs.py:282
 msgid "(unknown)"
 msgstr "(ismeretlen)"
@@ -324,6 +362,9 @@ msgstr "... és további %d hiba"
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
 msgstr "... és további %d hiba."
+
+msgid "0 files found. Try Deep Scan for full directory traversal."
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
@@ -501,6 +542,12 @@ msgstr ""
 "\n%s\n\nA hozzáférés megadásához válasszon alább egy engedélyezé"
 "si lehetőséget."
 
+msgid "ATBSys bridge executable is unavailable."
+msgstr "Az ATBSys híd végrehajtható fájlja nem érhető el."
+
+msgid "ATBSys bridge is unavailable."
+msgstr "Az ATBSys híd nem érhető el."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Körülbelül"
@@ -592,9 +639,15 @@ msgstr "Aktuális könyvtár hozzáadása"
 msgid "Add Current Directory to Hotlist"
 msgstr "Adja hozzá az aktuális könyvtárat a Hotlisthez"
 
+msgid "Add File Association"
+msgstr "Fájltársítás hozzáadása"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:24
 msgid "Add Filename To Command Line"
 msgstr "Fájlnév hozzáadása a parancssorhoz"
+
+msgid "Add Folder..."
+msgstr "Mappa hozzáadása..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:25
 msgid "Add New Search"
@@ -647,6 +700,9 @@ msgstr "Hozzáadás a kijelöléshez"
 msgid "Add..."
 msgstr "Hozzáadás..."
 
+msgid "Add…"
+msgstr "Hozzáadás…"
+
 #: src/atbcmder/ui/search_dlg.py:77
 #: src/atbcmder/ui/search_dlg.py:264
 msgid "Advanced Filters"
@@ -669,17 +725,56 @@ msgstr "AllFileOperations"
 msgid "Always show tab bar"
 msgstr "Mindig mutasd a tabulátorsávot"
 
+msgid "Always use %s for \"%s\" files"
+msgstr "Mindig használja a %s-t a „%s” fájlokhoz"
+
+msgid "Analysis complete."
+msgstr "Elemzés kész."
+
+msgid "Analysis could not be started."
+msgstr "Az elemzést nem lehetett elindítani."
+
+msgid "Analysis error: %1"
+msgstr "Elemzési hiba: %1"
+
+msgid "Analyze"
+msgstr "Elemezze"
+
+msgid "Analyzing disk usage..."
+msgstr "Lemezhasználat elemzése..."
+
+msgid "App path unknown"
+msgstr "Az alkalmazás elérési útja ismeretlen"
+
 #: src/atbcmder/ui/options/page_toolbar.py:165
 msgid "Appearance"
 msgstr "Megjelenés"
+
+msgid "Application"
+msgstr "Alkalmazás"
+
+msgid "Application Details & Leftovers"
+msgstr "Az alkalmazás részletei és maradékai"
 
 #: src/atbcmder/ui/options/page_general.py:91
 msgid "Application Theme:"
 msgstr "Alkalmazás témája:"
 
+msgid "Application Uninstaller"
+msgstr "Alkalmazás-eltávolító"
+
+msgid "Application and user temporary cache files"
+msgstr "Alkalmazás- és felhasználói ideiglenes gyorsítótár-fájlok"
+
+msgid "Application:"
+msgstr "Jelentkezés:"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
 msgstr "Alkalmazások"
+
+msgid "Applications (*.app);;All Files (*)"
+msgstr "Alkalmazások (*.app);;Minden fájl (*)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:103
 msgid "Apply File Attributes"
@@ -750,6 +845,15 @@ msgstr ""
 "jlokat a hálózati megosztásról?\n(A hálózati fájlok nem küldhető"
 "k a kukába)"
 
+msgid ""
+"Are you sure you want to completely uninstall '%1'?\n\nThis will"
+" permanently delete the application bundle:\n%2\n\nAlong with %3"
+" remnant item(s) (%4 total space to reclaim)."
+msgstr ""
+"Biztosan teljesen eltávolítja a következőt: '%1'?\n\nEzzel végle"
+"gesen törli a következő alkalmazáscsomagot:\n%2\n\n%3 maradék el"
+"emmel együtt (%4m teljes terület)."
+
 #: src/atbcmder/ui/main_window.py:3384
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Biztosan törölni szeretné a(z) %d elemet?"
@@ -758,9 +862,43 @@ msgstr "Biztosan törölni szeretné a(z) %d elemet?"
 msgid "Are you sure you want to delete connection '%s'?"
 msgstr "Biztosan törölni szeretné a(z) '%s' kapcsolatot?"
 
+msgid ""
+"Are you sure you want to delete only the %1 leftover remnant fil"
+"e(s) for '%2'?\n\nThe main application bundle will remain untouc"
+"hed."
+msgstr ""
+"Biztos benne, hogy csak a(z) '%2' %1 maradék fájlját szeretné tö"
+"rölni?\n\nA fő alkalmazáscsomag érintetlen marad."
+
+msgid "Are you sure you want to delete the selected associations?"
+msgstr "Biztosan törli a kiválasztott társításokat?"
+
+msgid "Are you sure you want to force kill process '%1' (PID: %2)?"
+msgstr ""
+"Biztos benne, hogy kényszeríteni szeretné a '%1' (PID: %2) leáll"
+"ítási folyamatot?"
+
+msgid "Are you sure you want to move '%1' to Trash?"
+msgstr "Biztosan a kukába szeretné helyezni a következőt: '%1'?"
+
+msgid ""
+"Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
+"s action cannot be undone."
+msgstr ""
+"Biztos benne, hogy véglegesen meg akar tisztítani %1 elemet (%2)"
+"?\nEz a művelet nem vonható vissza."
+
+msgid "Are you sure you want to restore factory default file associations?"
+msgstr ""
+"Biztosan vissza szeretné állítani a gyári alapértelmezett fájltá"
+"rsításokat?"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:387
 msgid "Are you sure you want to synchronize the directories?"
 msgstr "Biztosan szinkronizálni szeretné a könyvtárakat?"
+
+msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
+msgstr "Biztosan le kívánja állítani a '%1' folyamatot (PID: %2)?"
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
@@ -906,6 +1044,15 @@ msgstr "Eszköztár fájlok (*.bar);;Minden fájl (*)"
 msgid "Bar size:"
 msgstr "Sáv mérete:"
 
+msgid "Battery"
+msgstr "Akkumulátor"
+
+msgid "Battery:"
+msgstr "Akkumulátor:"
+
+msgid "Battery: N/A"
+msgstr "Akkumulátor: N/A"
+
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -936,10 +1083,16 @@ msgstr "Blokk behúzás:"
 msgid "Bookmarks"
 msgstr "Könyvjelzők"
 
+msgid "Both"
+msgstr "Mindkettőt"
+
 #: src/atbcmder/ui/options/page_fileview.py:123
 #: src/atbcmder/ui/options/page_fileview.py:126
 msgid "Bottom"
 msgstr "Alul"
+
+msgid "Bridge Unavailable"
+msgstr "A híd nem elérhető"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:109
 msgid "Brief View Mode"
@@ -953,6 +1106,15 @@ msgstr "Rövid nézet"
 #: src/atbcmder/core/commands/dummy_i18n.py:196
 msgid "Browse network shares"
 msgstr "Hálózati megosztások böngészése"
+
+msgid "Browse..."
+msgstr "Tallózás..."
+
+msgid "Browser Caches"
+msgstr "Böngésző gyorsítótárai"
+
+msgid "Browse…"
+msgstr "Tallózás…"
 
 #: src/atbcmder/ui/options/page_operations.py:162
 msgid "Buffer size (bytes):"
@@ -978,6 +1140,15 @@ msgstr "Bővítmény szerint"
 msgid "C&onfiguration"
 msgstr "B&eállítások"
 
+msgid "CPU"
+msgstr "CPU"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "CPU: -"
+msgstr "CPU: -"
+
 #: src/atbcmder/ui/editor/status_bar.py:390
 msgid "CR (Classic Mac)"
 msgstr ""
@@ -985,6 +1156,9 @@ msgstr ""
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr ""
+
+msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
+msgstr "CSV-fájlok (*.csv);;Szöveges jelentés (*.txt);;Minden fájl (*)"
 
 #: src/atbcmder/ui/checksum_dlg.py:109
 #: src/atbcmder/ui/checksum_dlg.py:261
@@ -1151,6 +1325,9 @@ msgstr ""
 msgid "Case sensitive sorting"
 msgstr "Kis- és nagybetűérzékeny rendezés"
 
+msgid "Category"
+msgstr "Kategória"
+
 #: src/atbcmder/ui/options/page_viewer.py:161
 msgid "Center images"
 msgstr "Képek középre igazítása"
@@ -1199,9 +1376,15 @@ msgstr "ChangePanelRoot"
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "A változások azonnal hatályba lépnek. Itt bármikor visszaválthat."
 
+msgid "Change…"
+msgstr "Változás…"
+
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr ""
+
+msgid "Charging"
+msgstr "Töltés"
 
 #: src/atbcmder/ui/main_window.py:1802
 msgid "Check for &Updates"
@@ -1263,6 +1446,12 @@ msgstr "Ellenőrző összeg fájl sikeresen mentve."
 msgid "Checksums / Stats"
 msgstr "Ellenőrző összegek / Statisztikák"
 
+msgid "Choose a different application"
+msgstr "Válasszon másik alkalmazást"
+
+msgid "Choose an application to open this file"
+msgstr "Válasszon egy alkalmazást a fájl megnyitásához"
+
 #: src/atbcmder/ui/options/page_toolbar.py:288
 msgid "Choose..."
 msgstr "Kiválasztás..."
@@ -1275,6 +1464,27 @@ msgstr "Darabméret előbeállítás:"
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Classic"
 msgstr "Klasszikus"
+
+msgid "Clean Selected"
+msgstr "Kijelölt tisztítás"
+
+msgid "Clean System..."
+msgstr "Tiszta rendszer..."
+
+msgid "Clean system files"
+msgstr "Tisztítsa meg a rendszerfájlokat"
+
+msgid "Cleaned: %1"
+msgstr "Tisztítva: %1"
+
+msgid "Cleaning item %1 of %2..."
+msgstr "Tisztítás: %1/%2..."
+
+msgid "Cleanup complete!"
+msgstr "A tisztítás befejeződött!"
+
+msgid "Cleanup could not be started."
+msgstr "A tisztítást nem lehetett elindítani."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -1304,6 +1514,9 @@ msgstr "Tiszta szűrő"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Clear grouping"
 msgstr "Tiszta csoportosítás"
+
+msgid "Click for System Details"
+msgstr "Kattintson a rendszer részleteiért"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
@@ -1397,6 +1610,9 @@ msgstr "Ablak bezárása"
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
 msgstr "CmdLineInPath"
+
+msgid "CocoaPods Caches"
+msgstr "CocoaPods gyorsítótárak"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
@@ -1762,6 +1978,12 @@ msgstr "Beállítás..."
 msgid "Confirm"
 msgstr "Erősítse meg"
 
+msgid "Confirm Application Uninstallation"
+msgstr "Erősítse meg az alkalmazás eltávolítását"
+
+msgid "Confirm Cleanup"
+msgstr "Erősítse meg a tisztítást"
+
 #: src/atbcmder/ui/main_window.py:3383
 #: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
@@ -1779,6 +2001,12 @@ msgstr "Erősítse meg a fájl felülírását"
 #: src/atbcmder/ui/main_window.py:3410
 msgid "Confirm Network Delete"
 msgstr "Erősítse meg a Hálózat törlését"
+
+msgid "Confirm Remnant Removal"
+msgstr "Erősítse meg a Maradék eltávolítását"
+
+msgid "Confirm Reset"
+msgstr "Erősítse meg a Visszaállítást"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:386
 msgid "Confirm Synchronization"
@@ -2172,6 +2400,20 @@ msgstr "Nem sikerült beolvasni a tulajdonságokat:\n%s"
 msgid "Could not save file '%(path)s':\n%(error)s"
 msgstr ""
 
+msgid "Could not scan applications."
+msgstr "Nem sikerült beolvasni az alkalmazásokat."
+
+msgid "Could not terminate process '%1' (PID: %2): Permission denied."
+msgstr ""
+"Nem sikerült leállítani a '%1' folyamatot (PID: %2): Engedély me"
+"gtagadva."
+
+msgid "Could not terminate process '%1': %2"
+msgstr "Nem sikerült leállítani a '%1' folyamatot: %2"
+
+msgid "Could not write report file:\n%1"
+msgstr "Nem sikerült megírni a jelentésfájlt:\n%1"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
 msgstr "Gróf"
@@ -2256,6 +2498,9 @@ msgstr "Létrehozva:"
 msgid "Creator:"
 msgstr ""
 
+msgid "Critical"
+msgstr "Kritikus"
+
 #: src/atbcmder/ui/editor/window.py:211
 #: src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
@@ -2321,6 +2566,9 @@ msgstr "DSX plugin konfigurációja"
 #: src/atbcmder/core/commands/dummy_i18n.py:77
 msgid "DSX plugin options"
 msgstr "DSX plugin opciók"
+
+msgid "Danger"
+msgstr "Veszély"
 
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
@@ -2394,6 +2642,9 @@ msgstr "Alapértelmezett formátum:"
 msgid "Delete"
 msgstr "Törlés"
 
+msgid "Delete App & Remnants"
+msgstr "Alkalmazások és maradványok törlése"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:437
 msgid "Delete Connection"
 msgstr "Kapcsolat törlése"
@@ -2413,6 +2664,9 @@ msgstr "Törölje a hálózati fájlokat"
 #: src/atbcmder/ui/main_window.py:3393
 msgid "Delete Progress"
 msgstr "Folyamat törlése"
+
+msgid "Delete Remnants Only"
+msgstr "Csak a maradványok törlése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:156
 msgid "Delete Selected Files List"
@@ -2518,6 +2772,12 @@ msgstr "Részletek"
 msgid "Detected system language: %s"
 msgstr "Az észlelt rendszernyelv: %s"
 
+msgid "Detecting..."
+msgstr "Észlelés..."
+
+msgid "Development Artifacts"
+msgstr "Fejlesztési műtermékek"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:603
 msgid "Differ"
 msgstr "Különbözik"
@@ -2539,6 +2799,13 @@ msgstr "Könyvtár/fájl konfliktus"
 #: src/atbcmder/ui/options/page_quicksearch.py:91
 msgid "Directories"
 msgstr "Mappák"
+
+msgid ""
+"Directories and paths listed below will never be removed during "
+"system cleanup:"
+msgstr ""
+"Az alább felsorolt könyvtárak és elérési utak soha nem törlődnek"
+" a rendszertisztítás során:"
 
 #: src/atbcmder/ui/multi_rename.py:38
 #: src/atbcmder/ui/multi_rename.py:321
@@ -2568,6 +2835,9 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
 msgstr "Könyvtár kedvencek konfigurációja"
+
+msgid "Directory not found: %s"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -2657,6 +2927,9 @@ msgstr "Kapcsolja le a Samba Share szolgáltatást"
 msgid "Disconnect from WebDAV"
 msgstr "Bontsa le a kapcsolatot a WebDAV-val"
 
+msgid "Discovered Remnant Files:"
+msgstr "Felfedezett maradék fájlok:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:166
 msgid "Disk Benchmark"
 msgstr "Lemez-benchmark"
@@ -2664,6 +2937,15 @@ msgstr "Lemez-benchmark"
 #: src/atbcmder/ui/options/page_hotkeys.py:167
 msgid "Disk Operation"
 msgstr "Lemezművelet"
+
+msgid "Disk Usage Analyzer"
+msgstr "Lemezhasználat-elemző"
+
+msgid "Disk Usage Analyzer..."
+msgstr "Lemezhasználat-elemző..."
+
+msgid "Disk analysis report saved to:\n%1"
+msgstr "Lemezelemzési jelentés elmentve ide:\n%1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:72
 msgid "Disk benchmark"
@@ -2673,9 +2955,19 @@ msgstr "Lemez sebességteszt"
 msgid "Disk images"
 msgstr "Lemezképek"
 
+msgid "Disk usage analyzer"
+msgstr "Lemezhasználat-elemző"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
 msgstr "DiskOperation"
+
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Jelenítse meg a kompakt rendszererőforrás-monitort (CPU, RAM, há"
+"lózat) a fő eszköztáron"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
@@ -2688,6 +2980,14 @@ msgstr "Tegye ugyanezt az összes többi elemnél"
 #: src/atbcmder/ui/main_window.py:4568
 msgid "Do you really want to delete log file (%s)?"
 msgstr "Biztosan törölni szeretné a naplófájlt (%s)?"
+
+msgid "Docker Data & Caches"
+msgstr "Docker adatok és gyorsítótárak"
+
+msgid "Docker build caches, temporary logs, and container caches"
+msgstr ""
+"A Docker gyorsítótárakat, ideiglenes naplókat és konténer-gyorsí"
+"tótárakat készít"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:68
 msgid "Document Properties"
@@ -2724,6 +3024,9 @@ msgstr "Letöltési hiba"
 msgid "Download Files"
 msgstr "Fájlok letöltése"
 
+msgid "Download Rate:"
+msgstr "Letöltési arány:"
+
 #: src/atbcmder/ui/upgrade_dialog.py:66
 msgid "Download and Install"
 msgstr "Töltse le és telepítse"
@@ -2731,6 +3034,12 @@ msgstr "Töltse le és telepítse"
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
 msgstr "Fájlok letöltése"
+
+msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+msgstr "Letöltött palackarchívumok és git-tárak a Homebrew gyorsítótárban"
+
+msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
+msgstr "Letöltött iOS/macOS pod-függőségek a CocoaPods gyorsítótárában"
 
 #: src/atbcmder/ui/upgrade_dialog.py:157
 msgid "Downloading Update"
@@ -2793,6 +3102,9 @@ msgstr ""
 msgid "Edit"
 msgstr "Szerkesztés"
 
+msgid "Edit (F4)"
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:939
 msgid "Edit - %s%s"
 msgstr ""
@@ -2805,6 +3117,9 @@ msgstr "Megjegyzés szerkesztése"
 #: src/atbcmder/ui/options/page_hotkeys.py:173
 msgid "Edit File"
 msgstr "Fájl szerkesztése"
+
+msgid "Edit File Association"
+msgstr "Fájltársítás szerkesztése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:38
 msgid "Edit Find"
@@ -2841,6 +3156,15 @@ msgstr "Fájl szerkesztése"
 #: src/atbcmder/core/commands/dummy_i18n.py:86
 msgid "Edit script"
 msgstr "Szkript szerkesztése"
+
+msgid "Edit with %s"
+msgstr "Szerkesztés: %s"
+
+msgid "Edit — No Built-in Editor"
+msgstr "Szerkesztés — Nincs beépített szerkesztő"
+
+msgid "Edit — No Handler Found"
+msgstr "Szerkesztés — Nem található kezelő"
 
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:594
@@ -2887,6 +3211,9 @@ msgstr "Szerkesztő"
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
 msgstr "Szerkesztő beállítása"
+
+msgid "Edit…"
+msgstr "Szerkesztés…"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:88
 msgid "Eject"
@@ -2993,6 +3320,9 @@ msgstr "Adja meg az új fül nevét:"
 msgid "Enter password..."
 msgstr ""
 
+msgid "Enter path to analyze..."
+msgstr "Adja meg az elemzés elérési útját..."
+
 #: src/atbcmder/ui/main_window.py:413
 #: src/atbcmder/ui/main_window.py:5343
 #: src/atbcmder/ui/main_window.py:5559
@@ -3064,6 +3394,9 @@ msgstr "Hiba a könyvtár betöltésekor: %s"
 msgid "Error reading file: %s"
 msgstr "Hiba a következő fájl olvasásakor: %s"
 
+msgid "Error: %1"
+msgstr "Hiba: %1"
+
 #: src/atbcmder/ui/file_panel.py:1493
 msgid "Error: %s"
 msgstr "Hiba: %s"
@@ -3089,6 +3422,9 @@ msgstr "Üres könyvtárak kizárása"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Executable files"
 msgstr "Futtatható fájlok"
+
+msgid "Executables (*.exe);;All Files (*)"
+msgstr "Futtatható fájlok (*.exe);;Minden fájl (*)"
 
 #: src/atbcmder/ui/properties_dlg.py:88
 #: src/atbcmder/ui/properties_dlg.py:99
@@ -3173,6 +3509,18 @@ msgstr "Expand All"
 msgid "Export Configuration"
 msgstr "Konfiguráció exportálása"
 
+msgid "Export Disk Analysis Report"
+msgstr "Lemezelemzési jelentés exportálása"
+
+msgid "Export Failed"
+msgstr "Az exportálás sikertelen"
+
+msgid "Export Report..."
+msgstr "Jelentés exportálása..."
+
+msgid "Export Successful"
+msgstr "Az exportálás sikeres"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Konfiguráció exportálása fájlba"
@@ -3190,6 +3538,9 @@ msgstr "Kiterjesztés"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Extension Template:"
 msgstr "Kiterjesztési sablon:"
+
+msgid "External"
+msgstr "Külső"
 
 #: src/atbcmder/ui/options/page_packer.py:100
 msgid "External Archive Programs"
@@ -3320,10 +3671,18 @@ msgstr "Nem sikerült exportálni a konfigurációt: {0}"
 msgid "Failed to import configuration: {0}"
 msgstr "Nem sikerült importálni a konfigurációt: {0}"
 
+msgid "Failed to launch %s. The application may have been moved or deleted."
+msgstr ""
+"A %s elindítása nem sikerült. Lehet, hogy az alkalmazást áthelye"
+"zték vagy törölték."
+
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
 msgid "Failed to load EPUB:\n%s"
 msgstr "Nem sikerült betölteni az EPUB-t:\n%s"
+
+msgid "Failed to move to Trash: %1"
+msgstr "Nem sikerült áthelyezni a kukába: %1"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:502
 msgid "Failed to parse subtitle"
@@ -3337,6 +3696,9 @@ msgstr "A '%s' feldolgozása nem sikerült: %s"
 #: src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
 msgstr "Nem sikerült eltávolítani a(z) '%s' forrásfájlt: %s"
+
+msgid "Failed to start uninstallation."
+msgstr "Nem sikerült elindítani az eltávolítást."
 
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
@@ -3363,6 +3725,12 @@ msgstr "Kedvenc lapok"
 #: src/atbcmder/core/commands/dummy_i18n.py:227
 msgid "Favorites configuration"
 msgstr "Kedvencek konfigurációja"
+
+msgid "Feed to &listbox"
+msgstr "Bevitel a &listába"
+
+msgid "Feed to listbox"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1186
 #: src/atbcmder/ui/main_window.py:2077
@@ -3520,6 +3888,9 @@ msgstr "Fájlok"
 msgid "Files and Directories"
 msgstr "Fájlok és Könyvtárak"
 
+msgid "Files and folders moved to user Trash bin"
+msgstr "A fájlok és mappák a felhasználó kukájába kerültek"
+
 #: src/atbcmder/ui/diff_viewer.py:277
 msgid "Files are identical"
 msgstr "A fájlok megegyeznek"
@@ -3573,6 +3944,9 @@ msgstr "Ikonok szűrése név alapján..."
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:117
 msgid "Filter videos..."
 msgstr ""
+
+msgid "Filter:"
+msgstr "Szűrő:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -3813,9 +4187,18 @@ msgstr "Betűtípusok"
 msgid "Fonts configuration"
 msgstr "Betűtípusok beállítása"
 
+msgid "For full documentation, visit:"
+msgstr "Teljes dokumentáció:"
+
 #: src/atbcmder/ui/options/page_auto_refresh.py:41
 msgid "For the following paths and their subdirectories:"
 msgstr "A következő elérési utakhoz és alkönyvtáraikhoz:"
+
+msgid "Force Kill Process"
+msgstr "Kényszerölési folyamat"
+
+msgid "Force Kill Process (SIGKILL)"
+msgstr "Kényszerölési folyamat (SIGKILL)"
 
 #: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
@@ -3833,6 +4216,18 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:219
 msgid "Found %d item(s)..."
 msgstr "%d elem találva..."
+
+msgid "Free"
+msgstr "Ingyenes"
+
+msgid "Free:"
+msgstr "Ingyenes:"
+
+msgid "Freed: %1"
+msgstr "Felszabadult: %1"
+
+msgid "Freed: 0 B"
+msgstr "Kiszabadult: 0 B"
 
 #: src/atbcmder/ui/main_window.py:1495
 msgid "Full"
@@ -3862,6 +4257,15 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
 msgstr "Kedvencek fa teljes kibontása megnyitáskor"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "GPU:"
+msgstr "GPU:"
+
+msgid "GPU: N/A"
+msgstr "GPU: N/A"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:220
 msgid "GUI Settings"
@@ -4133,6 +4537,9 @@ msgstr "Hex nézet"
 msgid "Hide Main Window"
 msgstr ""
 
+msgid "Hide System Monitor"
+msgstr "Rendszerfigyelő elrejtése"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:97
 msgid "Hide filter panel when not focused"
 msgstr "Szűrőpanel elrejtése, ha nincs fókuszban"
@@ -4152,6 +4559,9 @@ msgstr "Történelem előz"
 #: src/atbcmder/ui/file_panel.py:1191
 msgid "Home (~)"
 msgstr ""
+
+msgid "Homebrew Caches"
+msgstr "Homebrew gyorsítótárak"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
@@ -4311,6 +4721,9 @@ msgstr "Beszúrás a Directory Hotlistba"
 msgid "InsertFileEntry"
 msgstr "InsertFileEntry"
 
+msgid "Insights & Recommendations:"
+msgstr "Betekintések és ajánlások:"
+
 #: src/atbcmder/ui/dialogs.py:37
 #: src/atbcmder/ui/dialogs.py:54
 msgid "Inspired by ATBCmder / Total Commander."
@@ -4345,6 +4758,12 @@ msgstr "Telepítési hiba"
 msgid "InstallDSXPlugin"
 msgstr "Telepítse a DSX bővítményt"
 
+msgid "Installed Applications"
+msgstr "Telepített alkalmazások"
+
+msgid "Interface:"
+msgstr "Interfész:"
+
 #: src/atbcmder/ui/options/page_editor.py:112
 msgid "Internal Editor"
 msgstr "Belső szerkesztő"
@@ -4361,6 +4780,9 @@ msgstr "Belső parancs"
 msgid "InternalViewer"
 msgstr "InternalViewer"
 
+msgid "Invalid Path"
+msgstr "Érvénytelen elérési út"
+
 #: src/atbcmder/ui/network_connection_dialog.py:24
 msgid "Invalid URI"
 msgstr "Érvénytelen URI"
@@ -4370,6 +4792,9 @@ msgstr "Érvénytelen URI"
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
 msgstr "Érvénytelen VFS elérési út: %s"
+
+msgid "Invalid regular expression: %s"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1323
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -4488,6 +4913,9 @@ msgstr "Utolsó keresés"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Last access"
 msgstr "Utolsó hozzáférés"
+
+msgid "Launch Failed"
+msgstr "Az indítás nem sikerült"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
@@ -4624,6 +5052,9 @@ msgstr "LoadSelectionFromFile"
 msgid "LoadTabs"
 msgstr "LoadTabs"
 
+msgid "Loaded %1 applications."
+msgstr "%1 alkalmazás betöltve."
+
 #: src/atbcmder/ui/file_panel.py:1068
 msgid "Loading directory contents..."
 msgstr "Könyvtár tartalmának betöltése..."
@@ -4750,6 +5181,9 @@ msgstr "Fő"
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
 msgstr "Készítsen könyvtárat"
+
+msgid "Manage Clean Whitelist"
+msgstr "Tiszta fehérlista kezelése"
 
 #: src/atbcmder/ui/main_window.py:4769
 msgid "Manage Connections..."
@@ -4942,6 +5376,15 @@ msgstr "Maximális találat:"
 msgid "Maximum width"
 msgstr "Maximális szélesség"
 
+msgid "Memory"
+msgstr "Memória"
+
+msgid "Memory (MB)"
+msgstr "Memória (MB)"
+
+msgid "Memory (RAM)"
+msgstr "Memória (RAM)"
+
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
 msgstr "Menü"
@@ -4985,6 +5428,12 @@ msgstr "Az ablak kicsinyítése"
 msgid "Mixed"
 msgstr "Vegyes"
 
+msgid "Mode"
+msgstr "mód"
+
+msgid "Mode:"
+msgstr "Mód:"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:277
 msgid "Model API test failed: %s"
 msgstr "Modell API teszt sikertelen: %s"
@@ -5010,6 +5459,9 @@ msgstr "Módosítva az utóbbi időben:"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:103
 msgid "Modified:"
 msgstr "Módosítva:"
+
+msgid "Mount Point"
+msgstr "Mount Point"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:280
 msgid "Mouse Options"
@@ -5089,6 +5541,9 @@ msgstr "Fül áthelyezése a másik panelre"
 msgid "Move tab to right"
 msgstr "Fül mozgatása jobbra"
 
+msgid "Move to Trash"
+msgstr "Áthelyezés a Kukába"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:191
 msgid "Move without confirmation"
 msgstr "Áthelyezés megerősítés nélkül"
@@ -5096,6 +5551,9 @@ msgstr "Áthelyezés megerősítés nélkül"
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
 msgstr "Elköltözött"
+
+msgid "Moved to Trash: %1"
+msgstr "Áthelyezve a kukába: %1"
 
 #: src/atbcmder/ui/main_window.py:1258
 msgid "Multi-&Rename Tool"
@@ -5171,6 +5629,9 @@ msgstr "Ugrás feljebb"
 msgid "Navigation History"
 msgstr "Navigációs előzmények"
 
+msgid "Network & Hardware"
+msgstr "Hálózat és hardver"
+
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Hálózat &leválasztás"
@@ -5204,6 +5665,9 @@ msgid "Network drive mapping is not yet implemented on this platform."
 msgstr ""
 "Hálózati meghajtó csatlakoztatása még nincs megvalósítva ezen a "
 "platformon."
+
+msgid "Network: -"
+msgstr "Hálózat: -"
 
 #: src/atbcmder/ui/main_window.py:2070
 msgid "New"
@@ -5363,6 +5827,12 @@ msgstr "Következőnézet"
 msgid "Night Theme"
 msgstr ""
 
+msgid "No Bundle Identifier"
+msgstr "Nincs kötegazonosító"
+
+msgid "No Remnants"
+msgstr "Nincs Maradék"
+
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
 msgstr "Nincs szemantikus parancselőzmény"
@@ -5383,6 +5853,23 @@ msgstr "Nem érhető el VFS beépülő modul"
 msgid "No active search dialogs."
 msgstr "Nincs aktív keresési párbeszédpanel."
 
+msgid "No application selected"
+msgstr "Nincs kiválasztva alkalmazás"
+
+msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
+msgstr ""
+"Nincs beépített kezelő a „%s” fájlokhoz.\n\nTalált külső alkalma"
+"zás:"
+
+msgid ""
+"No built-in handler or external application found for \"%s\" fil"
+"es.\n\nYou can choose an application to open it, or use hex mode"
+" to inspect the raw binary content."
+msgstr ""
+"Nem található beépített kezelő vagy külső alkalmazás a „%s” fájl"
+"okhoz.\n\nKiválaszthat egy alkalmazást a megnyitáshoz, vagy hexa"
+"decimális móddal ellenőrizheti a nyers bináris tartalmat."
+
 #: src/atbcmder/ui/multi_rename.py:118
 #: src/atbcmder/ui/options/page_fileview.py:124
 msgid "No change"
@@ -5400,9 +5887,15 @@ msgstr "Nem található különbség"
 msgid "No directories to calculate"
 msgstr "Nincsenek könyvtárak a számításhoz"
 
+msgid "No disk usage data available"
+msgstr "Nem állnak rendelkezésre lemezhasználati adatok"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Nem található illesztőprogram a következő sémához: %s"
+
+msgid "No files or categories selected to clean."
+msgstr "Nincsenek kiválasztva tisztítandó fájlok vagy kategóriák."
 
 #: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
@@ -5411,6 +5904,9 @@ msgstr "Nincs elérhető fájlrendszer."
 #: src/atbcmder/ui/main_window.py:5439
 msgid "No filter is active"
 msgstr "Nincs aktív szűrő"
+
+msgid "No leftover remnant files were found for this application."
+msgstr "Ehhez az alkalmazáshoz nem található maradék fájl."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:580
 msgid "No matches"
@@ -5437,6 +5933,9 @@ msgstr "Nem található mentett lapkészlet."
 msgid "No sorting"
 msgstr "Nincs rendezés"
 
+msgid "No special cleanup recommendations for this directory."
+msgstr "Nincsenek speciális tisztítási javaslatok ehhez a könyvtárhoz."
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -5451,6 +5950,9 @@ msgstr "NoFilter"
 msgid "None"
 msgstr "Egyik sem"
 
+msgid "Normal"
+msgstr "Normális"
+
 #: src/atbcmder/ui/archive_dlg.py:275
 #: src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -5463,6 +5965,9 @@ msgstr "Nem elérhető"
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
 msgstr "Nem könyvtár: %s"
+
+msgid "Notice"
+msgstr "Megjegyzés"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -5500,6 +6005,9 @@ msgstr "Eltolás: 0"
 msgid "Old Name"
 msgstr "Régi név"
 
+msgid "Old system diagnostics and application log files"
+msgstr "Régi rendszerdiagnosztikai és alkalmazásnaplófájlok"
+
 #: src/atbcmder/ui/main_window.py:1947
 msgid "Open"
 msgstr "Megnyitás"
@@ -5521,6 +6029,9 @@ msgstr "Ellenőrző összeg fájl megnyitása"
 msgid "Open Configuration Directory"
 msgstr "Nyissa meg a konfigurációs könyvtárat"
 
+msgid "Open Detailed Monitor..."
+msgstr "Részletes monitor megnyitása..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:302
 msgid "Open Drive Selection"
 msgstr "Nyissa meg a Drive Selection elemet"
@@ -5540,6 +6051,9 @@ msgstr "Nyissa meg a Fájl/könyvtárat"
 #: src/atbcmder/ui/permission_onboarding.py:71
 msgid "Open Full Disk Access Settings…"
 msgstr "Nyissa meg a teljes lemezhozzáférési beállításokat…"
+
+msgid "Open Full System Monitor →"
+msgstr "Nyissa meg a Teljes rendszerfigyelő → lehetőséget"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
@@ -5603,6 +6117,12 @@ msgstr "Meghajtó megnyitása"
 msgid "Open file/folder"
 msgstr "Fájl/mappa megnyitása"
 
+msgid "Open in ATBCmder Panel"
+msgstr "Nyissa meg az ATBCmder panelen"
+
+msgid "Open in Hex Mode"
+msgstr "Megnyitás Hex módban"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:156
 msgid "Open in left panel"
 msgstr "Nyissa meg a bal oldali panelen"
@@ -5623,6 +6143,12 @@ msgstr "Lap megnyitása"
 msgid "Open tab barrier"
 msgstr "Nyissa meg a fület"
 
+msgid "Open with %s"
+msgstr "Megnyitás: %s"
+
+msgid "Open with <b>%s</b>?"
+msgstr "Megnyitja a következővel: <b>%s</b>?"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:301
 msgid "Open with Associated Application"
 msgstr "Megnyitás a társított alkalmazással"
@@ -5630,6 +6156,9 @@ msgstr "Megnyitás a társított alkalmazással"
 #: src/atbcmder/core/commands/dummy_i18n.py:210
 msgid "Open with associated program"
 msgstr "Megnyitás a kapcsolódó programmal"
+
+msgid "Open with built-in hex viewer"
+msgstr "Nyitás a beépített hexa nézővel"
 
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
@@ -5829,6 +6358,9 @@ msgstr "Tulajdonos"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "PID"
+msgstr "PID"
+
 #: src/atbcmder/ui/archive_dlg.py:213
 #: src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -5849,6 +6381,13 @@ msgstr "Csomagolás ide..."
 #: src/atbcmder/ui/options/page_log.py:165
 msgid "Pack/Unpack"
 msgstr "Becsomagolás/Kicsomagolás"
+
+msgid ""
+"Package manager download caches and build artifacts (may need re"
+"-downloading)"
+msgstr ""
+"A csomagkezelő letölti a gyorsítótárakat és összeállítja a mellé"
+"ktermékeket (lehet, hogy újra le kell tölteni)"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
@@ -5914,6 +6453,9 @@ msgstr "Beillesztés a vágólapról"
 msgid "Path"
 msgstr "Útvonal"
 
+msgid "Path Not Found"
+msgstr "Útvonal nem található"
+
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
 msgid "Path relative to:"
@@ -5922,6 +6464,12 @@ msgstr "Útvonal viszonyítva ehhez:"
 #: src/atbcmder/ui/options/page_hotlist.py:71
 msgid "Path:"
 msgstr "Útvonal:"
+
+msgid "Pattern"
+msgstr "Minta"
+
+msgid "Pattern:"
+msgstr "Minta:"
 
 #: src/atbcmder/ui/dialogs.py:96
 #: src/atbcmder/ui/dialogs.py:123
@@ -5934,6 +6482,9 @@ msgstr "Szünet"
 msgid "Pause Copy Operation"
 msgstr "A másolási művelet szüneteltetése"
 
+msgid "Pause Monitoring"
+msgstr "Megfigyelés szüneteltetése"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
 msgstr "PauseCopy"
@@ -5945,6 +6496,9 @@ msgstr "Szüneteltetve"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Felfüggesztve."
+
+msgid "Permission Denied"
+msgstr "Engedély megtagadva"
 
 #: src/atbcmder/ui/permission_onboarding.py:174
 #: src/atbcmder/ui/permission_onboarding.py:181
@@ -6007,9 +6561,15 @@ msgstr ""
 msgid "Playlist (%d videos)"
 msgstr ""
 
+msgid "Please select an item to move to Trash."
+msgstr "Kérjük, válasszon egy elemet a kukába helyezni."
+
 #: src/atbcmder/ui/main_window.py:5024
 msgid "Please select files to rename first."
 msgstr "Kérjük, előbb jelölje ki az átnevezendő fájlokat."
+
+msgid "Please specify a directory path to analyze."
+msgstr "Adjon meg egy könyvtár elérési utat az elemzéshez."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
@@ -6041,6 +6601,9 @@ msgstr "Beállítások..."
 msgid "Presentations"
 msgstr "Előadások"
 
+msgid "Pressure:"
+msgstr "Nyomás:"
+
 #: src/atbcmder/ui/image_viewer.py:117
 #: src/atbcmder/ui/image_viewer.py:408
 msgid "Prev"
@@ -6062,6 +6625,9 @@ msgstr "Előnézet"
 #: src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
 msgstr "Tartalom előnézete:"
+
+msgid "Preview ready for %1."
+msgstr "Az előnézet készen áll a következőre: %1."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:70
 msgid "Previous Difference"
@@ -6135,11 +6701,17 @@ msgstr "Nyomtató"
 msgid "Priority"
 msgstr "Prioritás"
 
+msgid "Process Name"
+msgstr "Folyamat neve"
+
 #: src/atbcmder/ui/archive_dlg.py:419
 #: src/atbcmder/ui/dialogs.py:135
 #: src/atbcmder/ui/dialogs.py:153
 msgid "Processing: %s"
 msgstr "Feldolgozás: %s"
+
+msgid "Processor (CPU)"
+msgstr "Processzor (CPU)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:101
 msgid "Producer:"
@@ -6278,6 +6850,9 @@ msgstr "QuickSearch check All"
 msgid "QuickSearch uncheckAll"
 msgstr "Gyorskeresés törölje az Összes jelölést"
 
+msgid "RAM"
+msgstr "RAM"
+
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "Sorrend megfo&rdítása"
@@ -6306,6 +6881,9 @@ msgstr "Írásvédett archív VFS"
 msgid "Ready"
 msgstr "Kész"
 
+msgid "Ready to scan"
+msgstr "Készen áll a beolvasásra"
+
 #: src/atbcmder/ui/checksum_dlg.py:102
 #: src/atbcmder/ui/checksum_dlg.py:259
 #: src/atbcmder/ui/archive_dlg.py:294
@@ -6325,6 +6903,9 @@ msgstr "Kész."
 msgid "Reason"
 msgstr "Indok"
 
+msgid "Reclaimed: %1"
+msgstr "Visszaigényelt: %1"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
 msgstr "Utolsó akció újraindítása"
@@ -6340,6 +6921,12 @@ msgstr "Aktív panel frissítése"
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
 msgstr "A Directory Hotlist frissítése"
+
+msgid "Refresh Interval"
+msgstr "Frissítési időköz"
+
+msgid "Refresh List"
+msgstr "Lista frissítése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:360
 msgid "Refresh Network Drive"
@@ -6375,6 +6962,9 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
+msgstr ""
+
+msgid "Regular Expression"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:100
@@ -6413,6 +7003,16 @@ msgstr "Jelszó megjegyzése (a rendszer kulcskarikájában tárolva)"
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:65
 msgid "Remember password for this session"
 msgstr ""
+
+msgid ""
+"Remember this choice so that next time, the file opens directly "
+"in %s."
+msgstr ""
+"Emlékezzen erre a választásra, hogy legközelebb a fájl közvetlen"
+"ül megnyíljon itt: %s."
+
+msgid "Remnant Path"
+msgstr "Maradék út"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:143
 #: src/atbcmder/ui/network_connection_dialog.py:88
@@ -6599,6 +7199,9 @@ msgstr "RestoreTabs"
 msgid "Resume"
 msgstr "Folytatás"
 
+msgid "Resume Monitoring"
+msgstr "Folytassa a megfigyelést"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:336
 msgid "Resumed from %s"
 msgstr ""
@@ -6656,6 +7259,9 @@ msgstr "Jobb margó:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
 msgstr "Jobb oldali hiányzik"
+
+msgid "Risk"
+msgstr "Kockázat"
 
 #: src/atbcmder/ui/file_panel.py:1190
 msgid "Root (/)"
@@ -6738,6 +7344,9 @@ msgid ""
 msgstr ""
 "Az SMB-kapcsolathoz megosztási név szükséges az elérési útban (p"
 "l. smb://host/ShareName)"
+
+msgid "Safe"
+msgstr "Biztonságos"
 
 #: src/atbcmder/ui/editor/window.py:179
 #: src/atbcmder/ui/editor/window.py:1052
@@ -6888,6 +7497,34 @@ msgstr "Mentve"
 msgid "Saved Connections"
 msgstr "Mentett kapcsolatok"
 
+msgid "Scan System"
+msgstr "Scan System"
+
+msgid "Scan completed insights will appear here..."
+msgstr "Itt jelennek meg a beolvasás befejezett statisztikák..."
+
+msgid "Scan completed. Select categories to clean."
+msgstr ""
+"Beolvasás befejeződött. Válassza ki a tisztítani kívánt kategóri"
+"ákat."
+
+msgid "Scan could not be started."
+msgstr "A beolvasást nem lehetett elindítani."
+
+msgid ""
+"Scan your system to identify reclaimable space from temporary ca"
+"ches, logs, and development artifacts."
+msgstr ""
+"Vizsgálja át rendszerét, hogy azonosítsa az ideiglenes gyorsítót"
+"árakból, naplókból és fejlesztési műtermékekből visszanyerhető t"
+"erületet."
+
+msgid "Scanning installed applications..."
+msgstr "Telepített alkalmazások vizsgálata..."
+
+msgid "Scanning system for cleanable files..."
+msgstr "Tisztítható fájlok keresésére szolgáló rendszer..."
+
 #: src/atbcmder/core/fs_model.py:1764
 msgid "Scanning... %d dirs, %d files"
 msgstr "Szkennelés... %d könyvtár, %d fájl"
@@ -6926,6 +7563,15 @@ msgstr "Keresési beállítások"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr ""
+
+msgid "Search Results"
+msgstr ""
+
+msgid "Search applications by name or bundle ID..."
+msgstr "Alkalmazások keresése név vagy csomagazonosító alapján..."
+
+msgid "Search by name or PID..."
+msgstr "Keresés név vagy PID alapján..."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
@@ -7015,6 +7661,9 @@ msgstr "SearchInPrev"
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
 msgstr ""
+
+msgid "Searching remnant files for %1..."
+msgstr "Maradék fájlok keresése a következőhöz: %1..."
 
 #: src/atbcmder/ui/main_window.py:5410
 msgid "Searching with Spotlight..."
@@ -7114,9 +7763,15 @@ msgstr "Célkönyvtár kiválasztása"
 msgid "Select Directory"
 msgstr "Könyvtár kiválasztása"
 
+msgid "Select Directory to Analyze"
+msgstr "Válassza az Elemzendő címtárat"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:264
 msgid "Select Everything"
 msgstr "Válassza a Mindent"
+
+msgid "Select Folder to Exclude"
+msgstr "Válassza a Kizárni kívánt mappát"
 
 #: src/atbcmder/ui/main_window.py:5101
 #: src/atbcmder/ui/options/page_hotkeys.py:270
@@ -7306,6 +7961,9 @@ msgstr "Elválasztó"
 msgid "Sepia Theme"
 msgstr ""
 
+msgid "Session Transfer:"
+msgstr "Munkamenet átvitel:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:391
 msgid "Set All File Properties"
 msgstr "Állítsa be az összes fájltulajdonságot"
@@ -7450,6 +8108,9 @@ msgstr "Beállítások elmentve"
 #: src/atbcmder/ui/options/page_hotkeys.py:344
 msgid "Setup Plugins"
 msgstr "Beépülő bővítmények"
+
+msgid "Share"
+msgstr "Megosztás"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -7682,6 +8343,9 @@ msgstr "Karakterlánc megjelenítése"
 msgid "Show System Information"
 msgstr "Rendszerinformációk megjelenítése"
 
+msgid "Show System Status in Toolbar"
+msgstr "Rendszerállapot megjelenítése az Eszköztárban"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:438
 msgid "Show Tab Bar"
 msgstr "Lapsáv megjelenítése"
@@ -7718,18 +8382,6 @@ msgstr "Két meghajtó megjelenítése"
 #: src/atbcmder/ui/options/page_hotkeys.py:442
 msgid "Show Vertical Tabs"
 msgstr "Függőleges lapok megjelenítése"
-
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Show vertical toolbar (restart required)"
-msgstr "Függőleges eszköztár megjelenítése (újraindítás szükséges)"
-
-#: src/atbcmder/ui/options/page_toolbar.py:619
-msgid ""
-"Show vertical toolbar between file panels. Requires restarting A"
-"TBCmder to take effect."
-msgstr ""
-"Függőleges eszköztár megjelenítése a fájlpanelek között. Az ATBC"
-"mder újraindítása szükséges."
 
 #: src/atbcmder/ui/options/page_tabs.py:95
 msgid "Show asterisk (*) for locked tabs"
@@ -7792,6 +8444,12 @@ msgstr "Útvonal mutatása a kedvencek felugró ablakban"
 msgid "Show system info"
 msgstr "Rendszerinformációk"
 
+msgid "Show system status capsule"
+msgstr "Rendszerállapot-kapszula megjelenítése"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Rendszerállapot-kapszula megjelenítése az eszköztáron"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:349
 msgid "Show tab options"
 msgstr "Lapbeállítások megjelenítése"
@@ -7799,6 +8457,18 @@ msgstr "Lapbeállítások megjelenítése"
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
 msgstr "Átlátszóság mutatása"
+
+#: src/atbcmder/ui/options/page_toolbar.py:617
+msgid "Show vertical toolbar (restart required)"
+msgstr "Függőleges eszköztár megjelenítése (újraindítás szükséges)"
+
+#: src/atbcmder/ui/options/page_toolbar.py:619
+msgid ""
+"Show vertical toolbar between file panels. Requires restarting A"
+"TBCmder to take effect."
+msgstr ""
+"Függőleges eszköztár megjelenítése a fájlpanelek között. Az ATBC"
+"mder újraindítása szükséges."
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -8198,6 +8868,12 @@ msgstr "Átnevezés indítása"
 msgid "Start/shutdown"
 msgstr "Indítás/leállítás"
 
+msgid "Starting cleanup..."
+msgstr "Takarítás indítása..."
+
+msgid "Starting uninstallation of %1..."
+msgstr "%1 eltávolításának indítása..."
+
 #: src/atbcmder/ui/main_window.py:4660
 msgid "Status"
 msgstr "Állapot"
@@ -8226,9 +8902,15 @@ msgstr "Állj"
 msgid "Stop Copy Operation"
 msgstr "A másolási művelet leállítása"
 
+msgid "Stop Search"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "StopCopy"
+
+msgid "Storage Volumes"
+msgstr "Tárolási kötetek"
 
 #: src/atbcmder/ui/archive_dlg.py:276
 #: src/atbcmder/ui/archive_dlg.py:465
@@ -8289,6 +8971,11 @@ msgstr "A részek sikeresen egyesítve."
 msgid "Successfully created archive: %s"
 msgstr "Az archívum sikeresen létrejött: %s"
 
+msgid "Successfully removed remnants for %1 (freed %2)."
+msgstr ""
+"A maradékok sikeresen eltávolítva a következőhöz: %1 (felszabadí"
+"tva: %2)."
+
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
@@ -8299,9 +8986,15 @@ msgstr[1] ""
 msgid "Successfully split into %d parts."
 msgstr "Sikeresen szétvágva %d részre."
 
+msgid "Successfully uninstalled %1 (freed %2)."
+msgstr "%1 sikeresen eltávolítva (felszabadítva: %2)."
+
 #: src/atbcmder/ui/main_window.py:1450
 msgid "Swap &Panels"
 msgstr "Panelek &cseréje"
+
+msgid "Swap / Pressure:"
+msgstr "Csere / nyomás:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:216
 msgid "Swap Focus Between Panels"
@@ -8413,13 +9106,37 @@ msgstr "%d %s sikeresen szinkronizálva."
 msgid "Synchronizing: %s"
 msgstr "Szinkronizálás: %s"
 
+msgid "System & App Logs"
+msgstr "Rendszer- és alkalmazásnaplók"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:108
 msgid "System Benchmark"
 msgstr "Rendszer Benchmark"
 
+msgid "System Cleaner"
+msgstr "Rendszertisztító"
+
 #: src/atbcmder/ui/options/page_language.py:63
 msgid "System Language"
 msgstr "Rendszer nyelve"
+
+msgid "System Monitor"
+msgstr "Rendszerfigyelő"
+
+msgid "System Overview"
+msgstr "Rendszer áttekintése"
+
+msgid "System Status"
+msgstr "Rendszer állapota"
+
+msgid "System Status (Click for details)"
+msgstr "Rendszerállapot (kattintson a részletekért)"
+
+msgid "System Status..."
+msgstr "Rendszerállapot..."
+
+msgid "System status monitor"
+msgstr "Rendszer állapotfigyelő"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
@@ -8492,6 +9209,12 @@ msgstr "Terminál konfigurációja"
 msgid "Terminal:"
 msgstr "Terminál:"
 
+msgid "Terminate Process"
+msgstr "Folyamat megszakítása"
+
+msgid "Terminate Process (SIGTERM)"
+msgstr "Folyamat leállítása (SIGTERM)"
+
 #: src/atbcmder/ui/network_connection_dialog.py:180
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
@@ -8557,6 +9280,9 @@ msgstr "Szöveges fájlok (*.txt)"
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Szöveges fájlok (*.txt);;Minden fájl (*)"
 
+msgid "The directory '%1' does not exist."
+msgstr "A '%1' könyvtár nem létezik."
+
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:29
 msgid "The document '%s' is password-protected. Please enter the password:"
 msgstr ""
@@ -8574,6 +9300,9 @@ msgid ""
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
 msgstr ""
+
+msgid "The selected item '%1' does not exist."
+msgstr "A kiválasztott '%1' elem nem létezik."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:711
 msgid ""
@@ -8817,9 +9546,33 @@ msgstr "Eszközleírás:"
 msgid "Top"
 msgstr "Top"
 
+msgid "Top Processes"
+msgstr "Top folyamatok"
+
+msgid "Total"
+msgstr "Összesen"
+
+msgid "Total Disk Footprint: %1 (%2 remnants)"
+msgstr "Teljes lemezterület: %1 (%2 maradék)"
+
+msgid "Total Freed: %1"
+msgstr "Összesen felszabadult: %1"
+
+msgid "Total Reclaimable: %1"
+msgstr "Összes visszaigényelhető: %1"
+
+msgid "Total Reclaimable: 0 B"
+msgstr "Összes visszaigényelhető: 0 B"
+
+msgid "Total Size: %1 | Top-level items: %2"
+msgstr "Teljes méret: %1 | Legfelső szintű tételek: %2"
+
 #: src/atbcmder/ui/main_window.py:5545
 msgid "Total size: %d bytes"
 msgstr "Teljes méret: %d bájt"
+
+msgid "Total:"
+msgstr "Összesen:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:93
 msgid "Transfer Left"
@@ -8841,6 +9594,12 @@ msgstr "Fordítás"
 #: src/atbcmder/ui/options/page_hotkeys.py:477
 msgid "Translate Application"
 msgstr "Alkalmazás fordítása"
+
+msgid "Trash"
+msgstr "Kuka"
+
+msgid "Trash Error"
+msgstr "Kuka hiba"
 
 #: src/atbcmder/ui/main_window.py:213
 msgid "Trash Unavailable"
@@ -8934,6 +9693,27 @@ msgstr "Kijelölés visszavonása"
 msgid "Unindent Selection"
 msgstr ""
 
+msgid "Uninstall App..."
+msgstr "Alkalmazás eltávolítása..."
+
+msgid "Uninstall Failed"
+msgstr "Az eltávolítás sikertelen"
+
+msgid "Uninstall application"
+msgstr "Alkalmazás eltávolítása"
+
+msgid "Uninstallation of %1 encountered an error."
+msgstr "A %1 eltávolítása hibát észlelt."
+
+msgid "Uninstallation of '%1' could not be completed."
+msgstr "A '%1' eltávolítása nem hajtható végre."
+
+msgid "Uninstalled %1"
+msgstr "Eltávolítva: %1"
+
+msgid "Uninstalling %1 (%2 / %3 items)..."
+msgstr "%1 (%2 / %3 elem) eltávolítása..."
+
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
 msgid "Unknown"
@@ -8946,6 +9726,9 @@ msgstr "Ismeretlen"
 #: src/atbcmder/ui/universal_viewer/media_panel.py:788
 msgid "Unknown Album"
 msgstr "Ismeretlen album"
+
+msgid "Unknown Application"
+msgstr "Ismeretlen alkalmazás"
 
 #: src/atbcmder/ui/main_window.py:2920
 #: src/atbcmder/ui/main_window.py:2935
@@ -9046,9 +9829,15 @@ msgstr "Feltöltési hiba"
 msgid "Upload Files"
 msgstr "Fájlok feltöltése"
 
+msgid "Upload Rate:"
+msgstr "Feltöltési arány:"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:399
 msgid "UploadFiles"
 msgstr "Fájlok feltöltése"
+
+msgid "Usage"
+msgstr "Használat"
 
 #: src/atbcmder/ui/multi_rename.py:98
 #: src/atbcmder/ui/multi_rename.py:331
@@ -9075,6 +9864,9 @@ msgstr "Külső szerkesztő használata"
 msgid "Use external viewer"
 msgstr "Külső nézegető használata"
 
+msgid "Use internal command"
+msgstr "Használjon belső parancsot"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -9082,6 +9874,15 @@ msgstr "Külső nézegető használata"
 #: src/atbcmder/ui/editor/replace_bar.py:311
 msgid "Use regular expressions"
 msgstr ""
+
+msgid "Used"
+msgstr "Használt"
+
+msgid "Used:"
+msgstr "Használt:"
+
+msgid "User Caches"
+msgstr "Felhasználói gyorsítótárak"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:134
 #: src/atbcmder/ui/network_connection_dialog.py:86
@@ -9134,6 +9935,9 @@ msgstr "Ellenőrzési algoritmus:"
 msgid "Verify checksum"
 msgstr "Ellenőrző összeg ellenőrzése"
 
+msgid "Version"
+msgstr "Verzió"
+
 #: src/atbcmder/ui/dialogs.py:35
 #: src/atbcmder/ui/dialogs.py:52
 msgid "Version:"
@@ -9146,6 +9950,9 @@ msgstr "Videó"
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
 msgstr "Nézet"
+
+msgid "View (F3)"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
@@ -9208,6 +10015,15 @@ msgstr "Fájl megtekintése"
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Naplófájl tartalmának megtekintése"
+
+msgid "View with %s"
+msgstr "Megtekintés: %s"
+
+msgid "View — No Built-in Viewer"
+msgstr "Nézet — Nincs beépített megjelenítő"
+
+msgid "View — No Handler Found"
+msgstr "Nézet — Nem található kezelő"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
 msgid "ViewAllImages"
@@ -9288,9 +10104,15 @@ msgstr "WLX bővítmény konfigurációja"
 msgid "Wait time before open:"
 msgstr "Várakozási idő megnyitás előtt:"
 
+msgid "Warning"
+msgstr "Figyelmeztetés"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:406
 msgid "Wave"
 msgstr "Hullám"
+
+msgid "Web browser page cache, media, and temporary download files"
+msgstr "Webböngésző-oldal gyorsítótár, média és ideiglenes letöltési fájlok"
 
 #: src/atbcmder/ui/main_window.py:4665
 msgid "WebDAV VFS"
@@ -9357,6 +10179,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:99
 msgid "Where to add new entries:"
 msgstr "Hova vegyük fel az új bejegyzéseket:"
+
+msgid "Whitelist..."
+msgstr "Fehérlista..."
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:71
 #: src/atbcmder/ui/universal_viewer/search_bar.py:178
@@ -9503,10 +10328,22 @@ msgstr "[Szemantikus] %s $"
 msgid "bzip2 path:"
 msgstr "bzip2 útvonal:"
 
+msgid "days"
+msgstr ""
+
+msgid "e.g. *.ext"
+msgstr "pl. *.ext"
+
 #: src/atbcmder/ui/search_dlg.py:70
 #: src/atbcmder/ui/search_dlg.py:261
 msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "pl. *.txt; *.py (pontosvesszővel elválasztva)"
+
+msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
+msgstr ""
+
+msgid "e.g. txt, test, *.py (wildcards & substrings)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:127
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -9671,205 +10508,3 @@ msgstr "🔗 Csatlakozás"
 msgid "🗑 Delete"
 msgstr "🗑 Törlés"
 
-msgid "&Start Search"
-msgstr ""
-
-msgid "&Stop Search"
-msgstr ""
-
-msgid "Stop Search"
-msgstr ""
-
-msgid "&Deep Scan"
-msgstr ""
-
-msgid "Feed to &listbox"
-msgstr "Bevitel a &listába"
-
-msgid "Feed to listbox"
-msgstr ""
-
-msgid "&Go to File"
-msgstr "Ugrás a &fájlhoz"
-
-msgid "Regular Expression"
-msgstr ""
-
-msgid "View (F3)"
-msgstr ""
-
-msgid "Edit (F4)"
-msgstr ""
-
-msgid "days"
-msgstr ""
-
-msgid "Search Results"
-msgstr ""
-
-msgid "%d search result(s)"
-msgstr ""
-
-msgid "Directory not found: %s"
-msgstr ""
-
-msgid "Invalid regular expression: %s"
-msgstr ""
-
-msgid "0 files found. Try Deep Scan for full directory traversal."
-msgstr ""
-
-msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
-msgstr ""
-
-msgid "e.g. txt, test, *.py (wildcards & substrings)"
-msgstr ""
-
-msgid "Edit — No Built-in Editor"
-msgstr "Szerkesztés — Nincs beépített szerkesztő"
-
-msgid "View — No Built-in Viewer"
-msgstr "Nézet — Nincs beépített megjelenítő"
-
-msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
-msgstr ""
-"Nincs beépített kezelő a „%s” fájlokhoz.\n\nTalált külső alkalma"
-"zás:"
-
-msgid "Always use %s for \"%s\" files"
-msgstr "Mindig használja a %s-t a „%s” fájlokhoz"
-
-msgid ""
-"Remember this choice so that next time, the file opens directly "
-"in %s."
-msgstr ""
-"Emlékezzen erre a választásra, hogy legközelebb a fájl közvetlen"
-"ül megnyíljon itt: %s."
-
-msgid "Edit with %s"
-msgstr "Szerkesztés: %s"
-
-msgid "View with %s"
-msgstr "Megtekintés: %s"
-
-msgid "Open with %s"
-msgstr "Megnyitás: %s"
-
-msgid "Open with <b>%s</b>?"
-msgstr "Megnyitja a következővel: <b>%s</b>?"
-
-msgid "Browse…"
-msgstr "Tallózás…"
-
-msgid "Choose a different application"
-msgstr "Válasszon másik alkalmazást"
-
-msgid "Open in Hex Mode"
-msgstr "Megnyitás Hex módban"
-
-msgid "Open with built-in hex viewer"
-msgstr "Nyitás a beépített hexa nézővel"
-
-msgid "(no extension)"
-msgstr "(nincs kiterjesztés)"
-
-msgid "Edit — No Handler Found"
-msgstr "Szerkesztés — Nem található kezelő"
-
-msgid "View — No Handler Found"
-msgstr "Nézet — Nem található kezelő"
-
-msgid ""
-"No built-in handler or external application found for \"%s\" fil"
-"es.\n\nYou can choose an application to open it, or use hex mode"
-" to inspect the raw binary content."
-msgstr ""
-"Nem található beépített kezelő vagy külső alkalmazás a „%s” fájl"
-"okhoz.\n\nKiválaszthat egy alkalmazást a megnyitáshoz, vagy hexa"
-"decimális móddal ellenőrizheti a nyers bináris tartalmat."
-
-msgid "Choose an application to open this file"
-msgstr "Válasszon egy alkalmazást a fájl megnyitásához"
-
-msgid "Change…"
-msgstr "Változás…"
-
-msgid "Launch Failed"
-msgstr "Az indítás nem sikerült"
-
-msgid "Failed to launch %s. The application may have been moved or deleted."
-msgstr ""
-"A %s elindítása nem sikerült. Lehet, hogy az alkalmazást áthelye"
-"zték vagy törölték."
-
-msgid "Add File Association"
-msgstr "Fájltársítás hozzáadása"
-
-msgid "Edit File Association"
-msgstr "Fájltársítás szerkesztése"
-
-msgid "Pattern:"
-msgstr "Minta:"
-
-msgid "Mode:"
-msgstr "Mód:"
-
-msgid "Both"
-msgstr "Mindkettőt"
-
-msgid "Use internal command"
-msgstr "Használjon belső parancsot"
-
-msgid "Application:"
-msgstr "Jelentkezés:"
-
-msgid "Applications (*.app);;All Files (*)"
-msgstr "Alkalmazások (*.app);;Minden fájl (*)"
-
-msgid "Executables (*.exe);;All Files (*)"
-msgstr "Futtatható fájlok (*.exe);;Minden fájl (*)"
-
-msgid "e.g. *.ext"
-msgstr "pl. *.ext"
-
-msgid "Pattern"
-msgstr "Minta"
-
-msgid "Mode"
-msgstr "mód"
-
-msgid "Application"
-msgstr "Alkalmazás"
-
-msgid "Add…"
-msgstr "Hozzáadás…"
-
-msgid "Edit…"
-msgstr "Szerkesztés…"
-
-msgid ""
-"%f = full path, %d = directory, %n = name without ext, %e = exte"
-"nsion"
-msgstr ""
-"%f = teljes elérési út, %d = könyvtár, %n = név ext nélkül, %e ="
-" kiterjesztés"
-
-msgid "(internal)"
-msgstr "(belső)"
-
-msgid "External"
-msgstr "Külső"
-
-msgid "Are you sure you want to delete the selected associations?"
-msgstr "Biztosan törli a kiválasztott társításokat?"
-
-msgid "Confirm Reset"
-msgstr "Erősítse meg a Visszaállítást"
-
-msgid "Are you sure you want to restore factory default file associations?"
-msgstr ""
-"Biztosan vissza szeretné állítani a gyári alapértelmezett fájltá"
-"rsításokat?"
-
-msgid "For full documentation, visit:"
-msgstr "Teljes dokumentáció:"

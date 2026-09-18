@@ -125,6 +125,14 @@ find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
     fi
 done
 
+if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+    find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
+        if file "$filepath" | grep -q "Mach-O"; then
+            chmod 755 "$filepath"
+        fi
+    done
+fi
+
 find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
@@ -135,6 +143,12 @@ find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         codesign --force --sign "$APP_CERT_NAME" "$filepath" 2>/dev/null || true
     fi
 done
+
+if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+    find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
+        codesign --force --sign "$APP_CERT_NAME" "$filepath" 2>/dev/null || true
+    done
+fi
 
 if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
     find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do

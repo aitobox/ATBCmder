@@ -88,7 +88,10 @@ def test_main_window_toolbar_features(qapp):
         
         window.populate_toolbar()
         
-        actions = window.main_toolbar.actions()
+        actions = [
+            a for a in window.main_toolbar.actions()
+            if not a.property("is_status_spacer") and not a.property("is_status_widget")
+        ]
         # 1. button cm_Copy
         # 2. spacer widget
         # 3. separator
@@ -123,7 +126,10 @@ def test_main_window_toolbar_features(qapp):
 
         # Test translation reloading clears and rebuilds
         window.retranslate_ui()
-        actions_after = window.main_toolbar.actions()
+        actions_after = [
+            a for a in window.main_toolbar.actions()
+            if not a.property("is_status_spacer") and not a.property("is_status_widget")
+        ]
         assert len(actions_after) == 4
         
     finally:

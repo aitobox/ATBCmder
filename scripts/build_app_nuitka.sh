@@ -9,7 +9,7 @@ cd "$PROJECT_ROOT"
 APP_NAME="ATBCmder"
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
-OUTPUT_DIR="build"
+OUTPUT_DIR="$PROJECT_ROOT/build"
 
 echo "Building $APP_NAME using Nuitka..."
 
@@ -83,6 +83,52 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
 if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
     rm -rf "$OUTPUT_DIR/${APP_NAME}.app"
     mv "$OUTPUT_DIR/run_atbcmder.app" "$OUTPUT_DIR/${APP_NAME}.app"
+fi
+
+APP_BUNDLE="$OUTPUT_DIR/${APP_NAME}.app"
+
+# Build and inject atbsys bridge
+echo "🔨 Building and injecting atbsys bridge..."
+TARGET_ARCH="$(uname -m)"
+case "$TARGET_ARCH" in
+    arm64|aarch64) GO_ARCH="arm64" ;;
+    x86_64|amd64) GO_ARCH="amd64" ;;
+    *) GO_ARCH="$TARGET_ARCH" ;;
+esac
+ATBSYS_SRC_DIR="$PROJECT_ROOT/src/atbsys-bridge"
+mkdir -p "$APP_BUNDLE/Contents/Resources/bin"
+mkdir -p "$APP_BUNDLE/Contents/MacOS"
+
+ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
+rm -f "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
+
+if ! command -v go >/dev/null 2>&1; then
+    for candidate in /opt/homebrew/bin/go /usr/local/go/bin/go /usr/local/bin/go; do
+        if [ -x "$candidate" ]; then
+            export PATH="$(dirname "$candidate"):$PATH"
+            break
+        fi
+    done
+fi
+
+if command -v go >/dev/null 2>&1; then
+    (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .) || {
+        echo "⚠️  Warning: Failed to compile atbsys bridge." >&2
+    }
+elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ]; then
+    echo "   -> Using prebuilt binary from ~/.local/share/atbcmder/bin/atbsys..."
+    cp -a "${HOME}/.local/share/atbcmder/bin/atbsys" "$ATBSYS_BIN"
+else
+    echo "⚠️  Warning: 'go' is not installed and no prebuilt atbsys binary found."
+fi
+
+if [ -f "$ATBSYS_BIN" ]; then
+    chmod 755 "$ATBSYS_BIN"
+    cp -a "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
+    chmod 755 "$APP_BUNDLE/Contents/MacOS/atbsys"
+    ln -sf atbsys "$APP_BUNDLE/Contents/Resources/bin/mole-bridge"
+    ln -sf atbsys "$APP_BUNDLE/Contents/MacOS/mole-bridge"
+    echo "   -> Injected atbsys (and mole-bridge symlink) into Contents/Resources/bin and Contents/MacOS successfully."
 fi
 
 echo "Build completed. App bundle is at $OUTPUT_DIR/${APP_NAME}.app"

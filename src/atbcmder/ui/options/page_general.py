@@ -1,6 +1,7 @@
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QGroupBox, QFormLayout, QCheckBox,
-    QComboBox, QSpinBox, QLabel, QHBoxLayout, QPushButton, QKeySequenceEdit
+    QComboBox, QSpinBox, QLabel, QHBoxLayout, QPushButton, QKeySequenceEdit,
+    QApplication
 )
 from PySide6.QtGui import QKeySequence
 from atbcmder.core.config import Config
@@ -70,6 +71,8 @@ class GeneralPage(QWidget):
         self.minimize_to_tray_cb = QCheckBox(self._ui_box)
         self.minimize_to_tray_cb.toggled.connect(self._on_tray_toggled)
 
+        self.show_status_capsule_cb = QCheckBox(self._ui_box)
+
         # Global hotkey for show/hide window (only meaningful when minimize-to-tray is on)
         self.global_hotkey_edit = QKeySequenceEdit(self._ui_box)
         self.global_hotkey_edit.setMaximumSequenceLength(1)
@@ -88,6 +91,7 @@ class GeneralPage(QWidget):
         self._font_label = QLabel()
         ui_layout.addRow(self._theme_label, self.theme_combo)
         ui_layout.addRow(self._font_label, self.font_spin)
+        ui_layout.addRow(self.show_status_capsule_cb)
         ui_layout.addRow(self.minimize_to_tray_cb)
         ui_layout.addRow(self._global_hotkey_row_label, _hk_row)
         layout.addWidget(self._ui_box)
@@ -111,6 +115,10 @@ class GeneralPage(QWidget):
         self._ui_box.setTitle(tr("General Layout"))
         self._theme_label.setText(tr("Application Theme:"))
         self._font_label.setText(tr("Default Font Size:"))
+        self.show_status_capsule_cb.setText(tr("Show system status capsule on toolbar"))
+        self.show_status_capsule_cb.setToolTip(
+            tr("Display compact system resource monitor (CPU, RAM, Network) on the main toolbar")
+        )
         self.minimize_to_tray_cb.setText(tr("Minimize to system tray (Requires Restart)"))
         self._global_hotkey_row_label.setText(tr("Show/Hide Window Hotkey:"))
         self._global_hotkey_reset_btn.setText(tr("Reset"))
@@ -143,6 +151,10 @@ class GeneralPage(QWidget):
             self.theme_combo.blockSignals(False)
         self.font_spin.setValue(self._cfg.get("ui", "font_size", default=13))
 
+        self.show_status_capsule_cb.setChecked(
+            self._cfg.get("ui", "status_widget_visible", default=True)
+        )
+
         tray_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
         self.minimize_to_tray_cb.setChecked(tray_enabled)
 
@@ -163,6 +175,12 @@ class GeneralPage(QWidget):
 
         self._cfg.set("ui", "theme", self.theme_combo.currentData())
         self._cfg.set("ui", "font_size", self.font_spin.value())
+        status_capsule_visible = self.show_status_capsule_cb.isChecked()
+        self._cfg.set("ui", "status_widget_visible", status_capsule_visible)
+        for w in QApplication.topLevelWidgets():
+            if hasattr(w, "set_status_widget_visible"):
+                w.set_status_widget_visible(status_capsule_visible)
+
         self._cfg.set("ui", "minimize_to_tray", self.minimize_to_tray_cb.isChecked())
 
         hotkey_seq = self.global_hotkey_edit.keySequence().toString()

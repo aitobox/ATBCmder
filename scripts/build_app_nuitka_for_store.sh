@@ -18,7 +18,7 @@ APP_VERSION="1.9.3" # App Store 要求标准的三段式版本号
 BUILD_NUMBER="${BUILD_NUMBER:-2}" # 每次向 App Store 提交新 build 时必须严格递增 (CFBundleVersion)
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
-OUTPUT_DIR="build"
+OUTPUT_DIR="$PROJECT_ROOT/build"
 
 # 证书配置：请在“钥匙串访问”中找到这两张证书的精确全名
 # 注意：一定要包含括号里的 Team ID
@@ -183,10 +183,52 @@ else
     exit 1
 fi
 
-# ==========================================
-# 3. App Store 资质注入与沙盒配置
-# ==========================================
-echo "🔧 [2/5] Injecting App Store metadata and Provisioning Profile..."
+# 注入 atbsys bridge 二进制文件
+echo "🔨 编译并注入 atbsys bridge (${TARGET_ARCH})..."
+ATBSYS_SRC_DIR="$PROJECT_ROOT/src/atbsys-bridge"
+GO_ARCH="$TARGET_ARCH"
+if [ "$GO_ARCH" = "x86_64" ]; then
+    GO_ARCH="amd64"
+fi
+mkdir -p "$APP_BUNDLE/Contents/Resources/bin"
+mkdir -p "$APP_BUNDLE/Contents/MacOS"
+
+ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
+rm -f "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
+
+if ! command -v go >/dev/null 2>&1; then
+    for candidate in /opt/homebrew/bin/go /usr/local/go/bin/go /usr/local/bin/go; do
+        if [ -x "$candidate" ]; then
+            export PATH="$(dirname "$candidate"):$PATH"
+            break
+        fi
+    done
+fi
+
+if command -v go >/dev/null 2>&1; then
+    (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .) || {
+        echo "❌ Error: 编译 atbsys bridge (${TARGET_ARCH}) 失败！" >&2
+        exit 1
+    }
+elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ] && lipo -info "${HOME}/.local/share/atbcmder/bin/atbsys" 2>/dev/null | grep -q "$TARGET_ARCH"; then
+    echo "   -> 使用来自 ~/.local/share/atbcmder/bin/atbsys 的预编译二进制..."
+    cp -a "${HOME}/.local/share/atbcmder/bin/atbsys" "$ATBSYS_BIN"
+else
+    echo "❌ Error: 必须安装 'go' 才能为 ${TARGET_ARCH} 编译 atbsys bridge！" >&2
+    exit 1
+fi
+
+if [ ! -f "$ATBSYS_BIN" ]; then
+    echo "❌ Error: 未能在 $ATBSYS_BIN 生成 atbsys 二进制文件！" >&2
+    exit 1
+fi
+
+chmod 755 "$ATBSYS_BIN"
+cp -a "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
+chmod 755 "$APP_BUNDLE/Contents/MacOS/atbsys"
+ln -sf atbsys "$APP_BUNDLE/Contents/Resources/bin/mole-bridge"
+ln -sf atbsys "$APP_BUNDLE/Contents/MacOS/mole-bridge"
+echo "   -> atbsys (及 mole-bridge 软链接) 成功注入。"
 
 # ==========================================
 # 3. App Store 资质注入与沙盒配置
@@ -297,6 +339,14 @@ find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
     fi
 done
 
+if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+    find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
+        if file "$filepath" | grep -q "Mach-O"; then
+            chmod 755 "$filepath"
+        fi
+    done
+fi
+
 # 3. 清理会导致苹果拒审的无用文件
 find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
@@ -311,6 +361,12 @@ find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         codesign --force --sign "$APP_CERT_NAME" "$filepath"
     fi
 done
+
+if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+    find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
+        codesign --force --sign "$APP_CERT_NAME" "$filepath"
+    done
+fi
 
 # 签所有的 Frameworks (同样绝对不能加 --options runtime)
 echo "   -> Signing frameworks..."

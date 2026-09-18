@@ -18,7 +18,7 @@ jobs:
   test:
     name: Pytest on ARM64 macOS
     runs-on: macos-14
-    timeout-minutes: 30
+    timeout-minutes: 300
 
     env:
       QT_QPA_PLATFORM: offscreen
@@ -35,12 +35,29 @@ jobs:
           cache: 'pip'
           cache-dependency-path: 'pyproject.toml'
 
+      - name: Set up Go 1.22
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: false
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[test]"
           pip install nuitka ebooklib
 
+      - name: Build atbsys bridge
+        run: |
+          ./scripts/build_atbsys.sh
+          echo "$HOME/.local/share/atbcmder/bin" >> "$GITHUB_PATH"
+
+      - name: Run Go tests
+        run: |
+          (cd src/atbsys-bridge && go test -v ./...)
+
       - name: Run pytest
         run: |
           pytest -v --durations=10 --tb=short
+
+

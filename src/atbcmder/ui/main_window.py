@@ -600,6 +600,25 @@ class MainWindow(QMainWindow):
         self._license_svc.state_changed.connect(self._update_license_badge)
         self._update_license_badge(self._license_svc.check())
 
+        # Setup status bar widget on toolbar
+        from .system_tools.status_bar_widget import StatusBarWidget
+        self.status_bar_widget = StatusBarWidget(self.main_toolbar)
+        self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
+        self._position_toolbar_right_widgets()
+        self._system_status_panel = None
+        self._disk_analyze_panel = None
+        self._clean_panel = None
+        self._uninstall_panel = None
+
+        # ATBSys system status monitoring
+        from atbcmder.core.atbsys.bridge import AtbSysBridge
+        self._atbsys_bridge = AtbSysBridge.instance()
+        self._mole_bridge = self._atbsys_bridge  # compatibility alias
+        self._atbsys_bridge.status_updated.connect(self.status_bar_widget.update_status)
+        self.status_bar_widget.open_full_requested.connect(self._open_system_status_panel)
+        self.status_bar_widget.hide_requested.connect(self._on_status_widget_hide_requested)
+        self._atbsys_bridge.start_status_watch()
+
         # Initialize menu actions
         self._init_menu()
         self._update_cmd_prompt()
@@ -848,6 +867,7 @@ class MainWindow(QMainWindow):
     def showEvent(self, event: QEvent) -> None:
         super().showEvent(event)
         self._update_tray_visibility(is_visible=True)
+        self._position_toolbar_right_widgets()
 
     def hideEvent(self, event: QEvent) -> None:
         super().hideEvent(event)
@@ -1181,6 +1201,13 @@ class MainWindow(QMainWindow):
         if hasattr(self, '_license_svc') and self._license_svc:
             self._update_license_badge(self._license_svc.check())
 
+        # Retranslate system status HUD & panel
+        if hasattr(self, "status_bar_widget") and self.status_bar_widget:
+            self.status_bar_widget.retranslate_ui()
+        self._position_toolbar_right_widgets()
+        if hasattr(self, "_system_status_panel") and self._system_status_panel:
+            self._system_status_panel.retranslate_ui()
+
     def populate_toolbar(self) -> None:
         """Populate or rebuild toolbar actions, support translation and spacers."""
         # Clean up old actions and associated widgets to prevent memory leaks.
@@ -1189,6 +1216,8 @@ class MainWindow(QMainWindow):
         for action in self.main_toolbar.actions():
             widget = self.main_toolbar.widgetForAction(action)
             if widget:
+                if hasattr(self, "status_bar_widget") and widget is self.status_bar_widget:
+                    continue
                 widget.deleteLater()
             action.deleteLater()
         self.main_toolbar.clear()
@@ -1228,14 +1257,17 @@ class MainWindow(QMainWindow):
                     if action:
                         self.main_toolbar.addAction(action)
 
-        # Position license badge at the far right of the toolbar
-        self._position_license_badge()
+        # Position right-side HUD widgets (System Status capsule & License badge)
+        self._position_toolbar_right_widgets()
 
         if hasattr(self, '_update_view_actions_state'):
             self._update_view_actions_state()
 
     def apply_toolbar_appearance(self) -> None:
         """Update toolbar appearance based on config settings."""
+        self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
+        if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
+            self._act_show_status_widget.setChecked(self._status_widget_visible)
         self.toolbar_mgr.load()
         self.populate_toolbar()
 
@@ -1756,6 +1788,12 @@ class MainWindow(QMainWindow):
         show_menu.addAction(act_show_toolbar)
         add_act("cm_VisButtonbar", act_show_toolbar)
 
+        self._act_show_status_widget = QAction(tr("Show System Status in Toolbar"), self, checkable=True)
+        self._act_show_status_widget.setChecked(getattr(self, "_status_widget_visible", True))
+        self._act_show_status_widget.triggered.connect(self.cmd_VisSystemStatus)
+        show_menu.addAction(self._act_show_status_widget)
+        add_act("cm_VisSystemStatus", self._act_show_status_widget)
+
         act_show_semantic = QAction(tr("Show/Hide Semantic Command"), self, checkable=True)
         act_show_semantic.setChecked(
             self._cfg.get("ui", "cmdline_visible", default=True)
@@ -1929,7 +1967,33 @@ class MainWindow(QMainWindow):
 
         self._build_favorites_menu()
 
-        # 8. Configuration Menu
+        # 8. Tools Menu
+        self.tools_menu = menubar.addMenu(tr("&Tools"))
+        act_system_status = QAction(tr("System Status..."), self)
+        act_system_status.setShortcut(QKeySequence("Ctrl+Shift+M"))
+        act_system_status.triggered.connect(self.cmd_SystemStatus)
+        self.tools_menu.addAction(act_system_status)
+        add_act("cm_SystemStatus", act_system_status)
+
+        act_disk_analyze = QAction(tr("Disk Usage Analyzer..."), self)
+        act_disk_analyze.setShortcut(QKeySequence("Ctrl+Shift+D"))
+        act_disk_analyze.triggered.connect(self.cmd_DiskUsageAnalyzer)
+        self.tools_menu.addAction(act_disk_analyze)
+        add_act("cm_DiskUsageAnalyzer", act_disk_analyze)
+
+        act_clean_system = QAction(tr("Clean System..."), self)
+        act_clean_system.setShortcut(QKeySequence("Ctrl+Shift+C"))
+        act_clean_system.triggered.connect(self.cmd_CleanSystem)
+        self.tools_menu.addAction(act_clean_system)
+        add_act("cm_CleanSystem", act_clean_system)
+
+        act_uninstall_app = QAction(tr("Uninstall App..."), self)
+        act_uninstall_app.setShortcut(QKeySequence("Ctrl+Shift+U"))
+        act_uninstall_app.triggered.connect(self.cmd_UninstallApp)
+        self.tools_menu.addAction(act_uninstall_app)
+        add_act("cm_UninstallApp", act_uninstall_app)
+
+        # 9. Configuration Menu
         config_menu = menubar.addMenu(tr("C&onfiguration"))
         act_conf_hotlist = QAction(tr("Configuration of Directory Hotlist"), self)
         act_conf_hotlist.triggered.connect(self.cmd_ConfigDirHotList)
@@ -2266,6 +2330,26 @@ class MainWindow(QMainWindow):
                 )
                 menu.addAction(act_reveal)
 
+            # If directory, add Analyze Disk Usage...
+            dir_to_analyze = None
+            if selected_paths:
+                for p in selected_paths:
+                    if os.path.isdir(p):
+                        dir_to_analyze = p
+                        break
+            elif model:
+                entry = model.get_active_entry()
+                if entry and entry.is_dir and entry.name != "..":
+                    dir_to_analyze = entry.path
+
+            if dir_to_analyze:
+                menu.addSeparator()
+                act_analyze_disk = QAction(tr("Analyze Disk Usage..."), self)
+                act_analyze_disk.triggered.connect(
+                    lambda checked=False, p=dir_to_analyze: self._open_disk_analyze_panel(p)
+                )
+                menu.addAction(act_analyze_disk)
+
         else:
             # --- Background Menu (Empty Space) ---
             act_refresh = QAction(tr("Refresh"), self)
@@ -2321,6 +2405,15 @@ class MainWindow(QMainWindow):
             act_props = QAction(tr("Properties"), self)
             act_props.triggered.connect(self.cmd_Properties)
             menu.addAction(act_props)
+
+            curr_dir = panel.current_model().current_path if panel and panel.current_model() else ""
+            if curr_dir and os.path.isdir(curr_dir):
+                menu.addSeparator()
+                act_analyze_bg = QAction(tr("Analyze Disk Usage..."), self)
+                act_analyze_bg.triggered.connect(
+                    lambda checked=False, p=curr_dir: self._open_disk_analyze_panel(p)
+                )
+                menu.addAction(act_analyze_bg)
 
         menu.exec(pos)
 
@@ -5959,11 +6052,18 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def _navigate_to_file(self, filepath: str) -> None:
-        parent_dir = os.path.dirname(filepath)
-        filename = os.path.basename(filepath)
-
+        if not filepath:
+            return
+        filepath = os.path.abspath(filepath)
         model = self.active_panel.current_model()
-        if model:
+        if not model:
+            return
+
+        if os.path.isdir(filepath):
+            model.navigate_to(filepath)
+        else:
+            parent_dir = os.path.dirname(filepath)
+            filename = os.path.basename(filepath)
             if model.current_path != parent_dir:
                 model.request_focus(filename)
                 model.navigate_to(parent_dir)
@@ -7004,6 +7104,115 @@ class MainWindow(QMainWindow):
     # License badge helpers
     # ------------------------------------------------------------------
 
+    def cmd_SystemStatus(self) -> None:
+        """Open system status panel dialog."""
+        self._open_system_status_panel()
+
+    def set_status_widget_visible(self, visible: bool) -> None:
+        """Set visibility of System Status capsule widget in toolbar."""
+        self._status_widget_visible = bool(visible)
+        if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
+            self._act_show_status_widget.setChecked(self._status_widget_visible)
+        self._cfg.set("ui", "status_widget_visible", self._status_widget_visible)
+        self._position_toolbar_right_widgets()
+
+    def cmd_VisSystemStatus(self) -> None:
+        """Toggle visibility of System Status capsule widget in toolbar."""
+        self.set_status_widget_visible(not getattr(self, "_status_widget_visible", True))
+
+    def _on_status_widget_hide_requested(self) -> None:
+        """Handle request to hide status bar widget from its context menu."""
+        self.set_status_widget_visible(False)
+
+    def _open_system_status_panel(self) -> None:
+        """Open or activate SystemStatusPanel dialog."""
+        from .system_tools.system_status_panel import SystemStatusPanel
+        if self._system_status_panel is not None:
+            if not self._system_status_panel.isVisible():
+                self._system_status_panel.deleteLater()
+                self._system_status_panel = None
+            else:
+                self._system_status_panel.raise_()
+                self._system_status_panel.activateWindow()
+                return
+
+        self._system_status_panel = SystemStatusPanel(parent=self)
+        self._system_status_panel.show()
+
+    def cmd_DiskUsageAnalyzer(self) -> None:
+        """Open disk usage analyzer dialog for active panel directory."""
+        path = ""
+        if self.active_panel and self.active_panel.current_model():
+            path = self.active_panel.current_model().current_path
+        self._open_disk_analyze_panel(path or os.path.expanduser("~"))
+
+    def _open_disk_analyze_panel(self, target_path: str | None = None) -> Any:
+        """Open or activate DiskAnalyzePanel dialog."""
+        from .system_tools.disk_analyze_panel import DiskAnalyzePanel
+        if not target_path:
+            if self.active_panel and self.active_panel.current_model():
+                target_path = self.active_panel.current_model().current_path
+            else:
+                target_path = os.path.expanduser("~")
+
+        if getattr(self, "_disk_analyze_panel", None) is not None:
+            if not self._disk_analyze_panel.isVisible():
+                self._disk_analyze_panel.deleteLater()
+                self._disk_analyze_panel = None
+            else:
+                self._disk_analyze_panel.raise_()
+                self._disk_analyze_panel.activateWindow()
+                if target_path and target_path != self._disk_analyze_panel.target_path:
+                    self._disk_analyze_panel.start_analyze(target_path)
+                return self._disk_analyze_panel
+
+        self._disk_analyze_panel = DiskAnalyzePanel(target_path=target_path, parent=self, auto_start=True)
+        self._disk_analyze_panel.open_in_panel_requested.connect(self._navigate_to_file)
+        self._disk_analyze_panel.show()
+        return self._disk_analyze_panel
+
+    def cmd_CleanSystem(self) -> None:
+        """Open system cleaner dialog."""
+        self._open_clean_panel()
+
+    def _open_clean_panel(self) -> Any:
+        """Open or activate CleanPanel dialog."""
+        from .system_tools.clean_panel import CleanPanel
+
+        if getattr(self, "_clean_panel", None) is not None:
+            if not self._clean_panel.isVisible():
+                self._clean_panel.deleteLater()
+                self._clean_panel = None
+            else:
+                self._clean_panel.raise_()
+                self._clean_panel.activateWindow()
+                return self._clean_panel
+
+        self._clean_panel = CleanPanel(parent=self)
+        self._clean_panel.show()
+        return self._clean_panel
+
+    def cmd_UninstallApp(self) -> None:
+        """Open application uninstaller dialog."""
+        self._open_uninstall_panel()
+
+    def _open_uninstall_panel(self) -> Any:
+        """Open or activate UninstallPanel dialog."""
+        from .system_tools.uninstall_panel import UninstallPanel
+
+        if getattr(self, "_uninstall_panel", None) is not None:
+            if not self._uninstall_panel.isVisible():
+                self._uninstall_panel.deleteLater()
+                self._uninstall_panel = None
+            else:
+                self._uninstall_panel.raise_()
+                self._uninstall_panel.activateWindow()
+                return self._uninstall_panel
+
+        self._uninstall_panel = UninstallPanel(parent=self, auto_load=True)
+        self._uninstall_panel.show()
+        return self._uninstall_panel
+
     def cmd_License(self) -> None:
         self._open_paywall_dialog()
 
@@ -7015,28 +7224,48 @@ class MainWindow(QMainWindow):
     def _on_main_toolbar_resize(self, event) -> None:
         if hasattr(self, "_orig_toolbar_resize") and self._orig_toolbar_resize:
             self._orig_toolbar_resize(event)
-        self._position_license_badge()
+        self._position_toolbar_right_widgets()
 
-    def _position_license_badge(self) -> None:
-        if not hasattr(self, "_license_badge") or self._license_badge is None:
-            return
+    def _position_toolbar_right_widgets(self) -> None:
+        """Position HUD widgets (license badge & system status capsule) on the right side of main_toolbar."""
         if not hasattr(self, "main_toolbar") or self.main_toolbar is None:
             return
-        if self._license_badge.isHidden():
-            if self.main_toolbar.layout():
-                m = self.main_toolbar.layout().contentsMargins()
-                self.main_toolbar.layout().setContentsMargins(m.left(), m.top(), 0, m.bottom())
-            return
-        self._license_badge.adjustSize()
+
         tb_w = self.main_toolbar.width()
         tb_h = self.main_toolbar.height()
-        b_w = self._license_badge.width()
-        b_h = self._license_badge.height()
-        self._license_badge.move(max(0, tb_w - b_w - 8), max(0, (tb_h - b_h) // 2))
-        self._license_badge.raise_()
+        right_offset = 8
+
+        # 1. License badge (pinned to the far right)
+        if hasattr(self, "_license_badge") and self._license_badge is not None and not self._license_badge.isHidden():
+            self._license_badge.adjustSize()
+            b_w = self._license_badge.width()
+            b_h = self._license_badge.height()
+            self._license_badge.move(max(0, tb_w - right_offset - b_w), max(0, (tb_h - b_h) // 2))
+            self._license_badge.raise_()
+            right_offset += b_w + 8
+
+        # 2. System status capsule (pinned immediately to the left of the license badge)
+        if hasattr(self, "status_bar_widget") and self.status_bar_widget is not None:
+            if getattr(self, "_status_widget_visible", True):
+                self.status_bar_widget.adjustSize()
+                sb_w = self.status_bar_widget.width()
+                sb_h = self.status_bar_widget.height()
+                self.status_bar_widget.move(max(0, tb_w - right_offset - sb_w), max(0, (tb_h - sb_h) // 2))
+                self.status_bar_widget.show()
+                self.status_bar_widget.raise_()
+                right_offset += sb_w + 8
+            else:
+                self.status_bar_widget.hide()
+
+        # Update toolbar layout contents margin so standard action buttons do not overlap
         if self.main_toolbar.layout():
             m = self.main_toolbar.layout().contentsMargins()
-            self.main_toolbar.layout().setContentsMargins(m.left(), m.top(), b_w + 12, m.bottom())
+            if m.right() != right_offset:
+                self.main_toolbar.layout().setContentsMargins(m.left(), m.top(), right_offset, m.bottom())
+
+    def _position_license_badge(self) -> None:
+        """Compatibility wrapper for _position_toolbar_right_widgets."""
+        self._position_toolbar_right_widgets()
 
     def _update_license_badge(self, state: object) -> None:
         from ..core.license_service import LicenseState
@@ -7152,6 +7381,37 @@ class MainWindow(QMainWindow):
             for tab in panel.tabs:
                 if getattr(tab, "model", None):
                     tab.model.shutdown()
+
+        # Stop AtbSysBridge and system tools
+        try:
+            from atbcmder.core.atbsys.bridge import AtbSysBridge
+            AtbSysBridge.instance().stop_all()
+        except Exception as e:
+            logger.debug("Failed to stop AtbSysBridge on exit: %s", e)
+
+        if hasattr(self, "_system_status_panel") and self._system_status_panel:
+            try:
+                self._system_status_panel.close()
+            except Exception:
+                pass
+
+        if hasattr(self, "_disk_analyze_panel") and self._disk_analyze_panel:
+            try:
+                self._disk_analyze_panel.close()
+            except Exception:
+                pass
+
+        if hasattr(self, "_clean_panel") and self._clean_panel:
+            try:
+                self._clean_panel.close()
+            except Exception:
+                pass
+
+        if hasattr(self, "_uninstall_panel") and self._uninstall_panel:
+            try:
+                self._uninstall_panel.close()
+            except Exception:
+                pass
 
         write_log(
             f"Program shutdown ({getpass.getuser()}/{platform.node()})",

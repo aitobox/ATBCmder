@@ -27,6 +27,7 @@ _COMMANDS = [
     ("cm_ShowTabs", "Toggle tabs bar", [], "Main", ""),
     ("cm_ShowStatusBar", "Toggle status bar", [], "Main", ""),
     ("cm_VisButtonbar", "Show/Hide Toolbar", [], "Main", ""),
+    ("cm_VisSystemStatus", "Toggle System Status on Toolbar", [], "Main", ""),
     ("cm_ShowCommandLine", "Toggle command line", [], "Main", ""),
     ("cm_ShowDriveButtons", "Toggle drive buttons", [], "Main", ""),
     ("cm_ShowMenuBar", "Toggle menu bar", [], "Main", ""),

@@ -1,0 +1,763 @@
+"""Disk Usage Analyzer Panel with synchronized Tree and Squarified Treemap views.
+
+Provides interactive disk visualization, size distribution breakdown, actionable cleanup
+insights, and direct integration with ATBCmder panels and macOS Finder.
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+from pathlib import Path
+import subprocess
+import sys
+from typing import Optional
+
+from PySide6.QtCore import (
+    QAbstractItemModel,
+    QModelIndex,
+    QPersistentModelIndex,
+    QRect,
+    Qt,
+    Signal,
+)
+from PySide6.QtGui import QColor, QFont, QIcon
+from PySide6.QtWidgets import (
+    QAbstractItemView,
+    QDialog,
+    QFileDialog,
+    QFileIconProvider,
+    QFrame,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QLineEdit,
+    QMessageBox,
+    QProgressBar,
+    QPushButton,
+    QSplitter,
+    QTextEdit,
+    QTreeView,
+    QVBoxLayout,
+    QWidget,
+)
+
+from atbcmder.core.i18n import tr
+from atbcmder.core.atbsys.bridge import AtbSysBridge
+from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
+from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
+
+logger = logging.getLogger(__name__)
+
+
+class DiskTreeNode:
+    """Internal hierarchical node for DiskTreeModel."""
+
+    __slots__ = (
+        "node",
+        "parent",
+        "children",
+        "row_idx",
+        "total_bytes",
+    )
+
+    def __init__(
+        self,
+        node: AnalyzeNode | None = None,
+        parent: DiskTreeNode | None = None,
+        row_idx: int = 0,
+        total_bytes: int = 0,
+    ) -> None:
+        self.node = node
+        self.parent = parent
+        self.children: list[DiskTreeNode] = []
+        self.row_idx = row_idx
+        self.total_bytes = total_bytes
+
+    def child_count(self) -> int:
+        return len(self.children)
+
+    def child(self, row: int) -> DiskTreeNode | None:
+        if 0 <= row < len(self.children):
+            return self.children[row]
+        return None
+
+    def row(self) -> int:
+        return self.row_idx
+
+    def sort_children(self, column: int, order: Qt.SortOrder) -> None:
+        """Sort children in place and update child row indices."""
+        reverse = order == Qt.SortOrder.DescendingOrder
+
+        def _sort_key(item: DiskTreeNode):
+            if not item.node:
+                return "" if column == 0 else 0
+            if column == 0:
+                name = os.path.basename(item.node.path) or item.node.path
+                return name.lower()
+            elif column in (1, 2):
+                return item.node.bytes
+            return item.node.path.lower()
+
+        self.children.sort(key=_sort_key, reverse=reverse)
+        for idx, child in enumerate(self.children):
+            child.row_idx = idx
+            child.sort_children(column, order)
+
+
+class DiskTreeModel(QAbstractItemModel):
+    """Hierarchical QAbstractItemModel for displaying disk analysis nodes."""
+
+    HEADERS = [tr("Name"), tr("Size"), tr("% of Total")]
+
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+        self.root_node = DiskTreeNode()
+        self._total_bytes: int = 0
+        self._sort_column: int = 1
+        self._sort_order: Qt.SortOrder = Qt.SortOrder.DescendingOrder
+        self._icon_provider = QFileIconProvider()
+
+    def set_tree(self, tree: AnalyzeTree | None) -> None:
+        """Build model hierarchy from an AnalyzeTree."""
+        self.beginResetModel()
+        self._total_bytes = tree.total_bytes if tree else 0
+        self.root_node = DiskTreeNode(total_bytes=self._total_bytes)
+
+        if tree and tree.nodes:
+            self._build_subtree(tree.nodes, self.root_node, self._total_bytes)
+            self.root_node.sort_children(self._sort_column, self._sort_order)
+
+        self.endResetModel()
+
+    def _build_subtree(
+        self,
+        nodes: list[AnalyzeNode],
+        parent_item: DiskTreeNode,
+        total_bytes: int,
+    ) -> None:
+        for idx, node in enumerate(nodes):
+            child_item = DiskTreeNode(
+                node=node,
+                parent=parent_item,
+                row_idx=idx,
+                total_bytes=total_bytes,
+            )
+            parent_item.children.append(child_item)
+            if node.children:
+                self._build_subtree(node.children, child_item, total_bytes)
+
+    def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+        if parent.column() > 0:
+            return 0
+        parent_node = parent.internalPointer() if parent.isValid() else self.root_node
+        return parent_node.child_count() if parent_node else 0
+
+    def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+        return 3
+
+    def index(self, row: int, column: int, parent: QModelIndex = QModelIndex()) -> QModelIndex:
+        if not self.hasIndex(row, column, parent):
+            return QModelIndex()
+        parent_node = parent.internalPointer() if parent.isValid() else self.root_node
+        child_node = parent_node.child(row)
+        if child_node:
+            return self.createIndex(row, column, child_node)
+        return QModelIndex()
+
+    def parent(self, index: QModelIndex) -> QModelIndex:
+        if not index.isValid():
+            return QModelIndex()
+        child_node: DiskTreeNode = index.internalPointer()
+        parent_node = child_node.parent
+        if parent_node is None or parent_node == self.root_node:
+            return QModelIndex()
+        return self.createIndex(parent_node.row(), 0, parent_node)
+
+    def headerData(
+        self,
+        section: int,
+        orientation: Qt.Orientation,
+        role: int = Qt.ItemDataRole.DisplayRole,
+    ) -> object:
+        if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
+            if 0 <= section < len(self.HEADERS):
+                return self.HEADERS[section]
+        return None
+
+    def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> object:
+        if not index.isValid():
+            return None
+        node_item: DiskTreeNode = index.internalPointer()
+        node = node_item.node
+        if not node:
+            return None
+
+        col = index.column()
+
+        if role == Qt.ItemDataRole.DisplayRole:
+            if col == 0:
+                return os.path.basename(node.path) or node.path
+            elif col == 1:
+                return format_bytes(node.bytes)
+            elif col == 2:
+                if self._total_bytes > 0:
+                    pct = (node.bytes / self._total_bytes) * 100
+                    return f"{pct:.1f}%"
+                return "0.0%"
+
+        elif role == Qt.ItemDataRole.TextAlignmentRole:
+            if col in (1, 2):
+                return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            return int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+
+        elif role == Qt.ItemDataRole.DecorationRole and col == 0:
+            try:
+                icon_type = (
+                    QFileIconProvider.IconType.File
+                    if node.is_file
+                    else QFileIconProvider.IconType.Folder
+                )
+                return self._icon_provider.icon(icon_type)
+            except Exception:
+                return None
+
+        elif role == Qt.ItemDataRole.UserRole:
+            if col == 0:
+                return node.path
+            elif col == 1:
+                return node.bytes
+            elif col == 2:
+                return (node.bytes / self._total_bytes) if self._total_bytes > 0 else 0.0
+
+        return None
+
+    def sort(self, column: int, order: Qt.SortOrder = Qt.SortOrder.AscendingOrder) -> None:
+        """Sort nodes by specified column."""
+        self._sort_column = column
+        self._sort_order = order
+        self.layoutAboutToBeChanged.emit()
+        self.root_node.sort_children(column, order)
+        self.layoutChanged.emit()
+
+    def index_for_path(self, path: str) -> QModelIndex:
+        """Find QModelIndex corresponding to given file or directory path."""
+        if not path:
+            return QModelIndex()
+
+        def _dfs(node: DiskTreeNode) -> DiskTreeNode | None:
+            for child in node.children:
+                if child.node and child.node.path == path:
+                    return child
+                found = _dfs(child)
+                if found:
+                    return found
+            return None
+
+        target = _dfs(self.root_node)
+        if target:
+            return self.createIndex(target.row(), 0, target)
+        return QModelIndex()
+
+
+class DiskAnalyzePanel(QDialog):
+    """Disk Usage Analyzer Dialog with synchronized Tree and Treemap views."""
+
+    open_in_panel_requested = Signal(str)
+
+    def __init__(
+        self,
+        target_path: str = "",
+        parent: Optional[QWidget] = None,
+        auto_start: bool = False,
+    ) -> None:
+        super().__init__(parent)
+        self.target_path = os.path.abspath(os.path.expanduser(target_path)) if target_path else os.getcwd()
+        self._current_tree: AnalyzeTree | None = None
+        self._bridge_connected = False
+
+        self._init_ui()
+        self._connect_bridge_signals()
+
+        # If auto_start requested and valid path is given, start analysis
+        if auto_start and self.target_path and os.path.exists(self.target_path):
+            self.start_analyze(self.target_path)
+
+    def _init_ui(self) -> None:
+        """Construct top bar, splitter (tree + treemap), and insights/actions bottom panel."""
+        self.setWindowTitle(tr("Disk Usage Analyzer"))
+        self.resize(1020, 680)
+        self.setMinimumSize(720, 480)
+
+        main_layout = QVBoxLayout(self)
+        main_layout.setContentsMargins(12, 12, 12, 12)
+        main_layout.setSpacing(10)
+
+        # ------------------------------------------------------------------
+        # 1. Top Bar: Path input + Browse + Analyze + Refresh + Progress
+        # ------------------------------------------------------------------
+        top_bar = QHBoxLayout()
+        top_bar.setSpacing(8)
+
+        lbl_path = QLabel(tr("Path:"), self)
+        lbl_path.setFont(QFont("", -1, QFont.Weight.Bold))
+        top_bar.addWidget(lbl_path)
+
+        self.path_bar = QLineEdit(self)
+        self.path_bar.setText(self.target_path)
+        self.path_bar.setPlaceholderText(tr("Enter path to analyze..."))
+        self.path_bar.returnPressed.connect(lambda: self.start_analyze())
+        top_bar.addWidget(self.path_bar, 1)
+
+        self.btn_browse = QPushButton(tr("Browse..."), self)
+        self.btn_browse.clicked.connect(self._on_browse_clicked)
+        top_bar.addWidget(self.btn_browse)
+
+        self.btn_analyze = QPushButton(tr("Analyze"), self)
+        self.btn_analyze.setDefault(True)
+        self.btn_analyze.clicked.connect(lambda: self.start_analyze())
+        top_bar.addWidget(self.btn_analyze)
+
+        self.btn_refresh = QPushButton(tr("Refresh"), self)
+        self.btn_refresh.clicked.connect(lambda: self.start_analyze())
+        top_bar.addWidget(self.btn_refresh)
+
+        main_layout.addLayout(top_bar)
+
+        # Progress bar & status line
+        progress_layout = QHBoxLayout()
+        self.progress_bar = QProgressBar(self)
+        self.progress_bar.setFixedHeight(12)
+        self.progress_bar.setTextVisible(False)
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
+        progress_layout.addWidget(self.progress_bar, 1)
+
+        self.status_label = QLabel(tr("Ready"), self)
+        self.status_label.setStyleSheet("color: #666;")
+        progress_layout.addWidget(self.status_label)
+        main_layout.addLayout(progress_layout)
+
+        # ------------------------------------------------------------------
+        # 2. Middle Splitter: QTreeView on left, TreemapWidget on right
+        # ------------------------------------------------------------------
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+
+        # Left: Tree view
+        self.tree_view = QTreeView(self.splitter)
+        self.tree_model = DiskTreeModel(self)
+        self.tree_view.setModel(self.tree_model)
+        self.tree_view.setSortingEnabled(True)
+        self.tree_view.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.tree_view.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.tree_view.setAlternatingRowColors(True)
+        self.tree_view.header().setStretchLastSection(False)
+        self.tree_view.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.tree_view.header().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        self.tree_view.header().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+
+        # Selection synchronization from Tree -> Treemap
+        self.tree_view.selectionModel().currentChanged.connect(self._on_tree_selection_changed)
+
+        # Right: Treemap widget
+        self.treemap_widget = TreemapWidget(self.splitter)
+        self.treemap_widget.node_selected.connect(self._on_treemap_node_selected)
+
+        self.splitter.addWidget(self.tree_view)
+        self.splitter.addWidget(self.treemap_widget)
+        self.splitter.setSizes([460, 540])
+        main_layout.addWidget(self.splitter, 1)
+
+        # ------------------------------------------------------------------
+        # 3. Bottom: Insights Panel & Action Buttons
+        # ------------------------------------------------------------------
+        bottom_frame = QFrame(self)
+        bottom_frame.setFrameShape(QFrame.Shape.StyledPanel)
+        bottom_layout = QVBoxLayout(bottom_frame)
+        bottom_layout.setContentsMargins(8, 8, 8, 8)
+        bottom_layout.setSpacing(6)
+
+        insights_header = QLabel(tr("Insights & Recommendations:"), bottom_frame)
+        insights_header.setFont(QFont("", -1, QFont.Weight.Bold))
+        bottom_layout.addWidget(insights_header)
+
+        self.insights_widget = QTextEdit(bottom_frame)
+        self.insights_widget.setReadOnly(True)
+        self.insights_widget.setMaximumHeight(70)
+        self.insights_widget.setPlaceholderText(tr("Scan completed insights will appear here..."))
+        bottom_layout.addWidget(self.insights_widget)
+
+        actions_layout = QHBoxLayout()
+        self.summary_label = QLabel("", bottom_frame)
+        self.summary_label.setStyleSheet("color: #444; font-weight: bold;")
+        actions_layout.addWidget(self.summary_label)
+
+        actions_layout.addStretch(1)
+
+        self.btn_reveal_finder = QPushButton(tr("Reveal in Finder"), bottom_frame)
+        self.btn_reveal_finder.clicked.connect(self._on_reveal_finder)
+        actions_layout.addWidget(self.btn_reveal_finder)
+
+        self.btn_move_trash = QPushButton(tr("Move to Trash"), bottom_frame)
+        self.btn_move_trash.clicked.connect(self._on_move_to_trash)
+        actions_layout.addWidget(self.btn_move_trash)
+
+        self.btn_open_in_panel = QPushButton(tr("Open in ATBCmder Panel"), bottom_frame)
+        self.btn_open_in_panel.clicked.connect(self._on_open_in_panel)
+        actions_layout.addWidget(self.btn_open_in_panel)
+
+        self.btn_export = QPushButton(tr("Export Report..."), bottom_frame)
+        self.btn_export.setEnabled(False)
+        self.btn_export.clicked.connect(self._on_export_report_clicked)
+        actions_layout.addWidget(self.btn_export)
+
+        self.btn_close = QPushButton(tr("Close"), bottom_frame)
+        self.btn_close.clicked.connect(self.accept)
+        actions_layout.addWidget(self.btn_close)
+
+        bottom_layout.addLayout(actions_layout)
+        main_layout.addWidget(bottom_frame)
+
+    def _connect_bridge_signals(self) -> None:
+        """Connect AtbSysBridge async signals."""
+        bridge = AtbSysBridge.instance()
+        bridge.analyze_ready.connect(self._on_analyze_ready)
+        bridge.error_occurred.connect(self._on_analyze_error)
+        bridge.bridge_unavailable.connect(self._on_bridge_unavailable)
+        self._bridge_connected = True
+
+    def closeEvent(self, event) -> None:
+        """Safely disconnect bridge signals on dialog close."""
+        if self._bridge_connected:
+            try:
+                bridge = AtbSysBridge.instance()
+                bridge.analyze_ready.disconnect(self._on_analyze_ready)
+                bridge.error_occurred.disconnect(self._on_analyze_error)
+                bridge.bridge_unavailable.disconnect(self._on_bridge_unavailable)
+            except Exception:
+                pass
+            self._bridge_connected = False
+        super().closeEvent(event)
+
+    # ------------------------------------------------------------------
+    # Analysis Workflow
+    # ------------------------------------------------------------------
+
+    def start_analyze(self, path: str | None = None) -> None:
+        """Trigger asynchronous disk analysis for target path."""
+        target = path or self.path_bar.text().strip()
+        if not target:
+            QMessageBox.warning(self, tr("Invalid Path"), tr("Please specify a directory path to analyze."))
+            return
+
+        target_str = os.path.abspath(os.path.expanduser(target))
+        if not os.path.exists(target_str):
+            QMessageBox.warning(
+                self,
+                tr("Path Not Found"),
+                tr("The directory '%1' does not exist.").replace("%1", str(target_str)),
+            )
+            return
+
+        self.target_path = target_str
+        self.path_bar.setText(self.target_path)
+        self.status_label.setText(tr("Analyzing disk usage..."))
+        self.progress_bar.setRange(0, 0)  # Indeterminate animation
+        self.btn_analyze.setEnabled(False)
+        self.btn_refresh.setEnabled(False)
+
+        bridge = AtbSysBridge.instance()
+        success = bridge.run_analyze(self.target_path)
+        if not success:
+            self.progress_bar.setRange(0, 100)
+            self.progress_bar.setValue(0)
+            self.btn_analyze.setEnabled(True)
+            self.btn_refresh.setEnabled(True)
+            self.status_label.setText(tr("Analysis could not be started."))
+
+    def _normalize_node_paths(self, nodes: list[AnalyzeNode], parent_path: str) -> None:
+        """Recursively ensure every node.path is an absolute path based on parent_path."""
+        for n in nodes:
+            if not os.path.isabs(n.path):
+                n.path = os.path.normpath(os.path.join(parent_path, os.path.basename(n.path) or n.path))
+            if n.children:
+                self._normalize_node_paths(n.children, n.path)
+
+    def set_tree_data(self, tree: AnalyzeTree) -> None:
+        """Populate tree view, treemap widget, insights, and summary from AnalyzeTree."""
+        self._current_tree = tree
+        base_root = tree.root or self.target_path or ""
+        if base_root and tree.nodes:
+            self._normalize_node_paths(tree.nodes, base_root)
+        self.tree_model.set_tree(tree)
+        self.treemap_widget.set_tree(tree)
+
+        # Insights
+        if tree.insights:
+            bullets = [f"• {item}" for item in tree.insights]
+            self.insights_widget.setPlainText("\n".join(bullets))
+        else:
+            self.insights_widget.setPlainText(tr("No special cleanup recommendations for this directory."))
+
+        # Summary
+        node_count = len(tree.nodes)
+        summary = tr("Total Size: %1 | Top-level items: %2").replace("%1", tree.human_size).replace("%2", str(node_count))
+        self.summary_label.setText(summary)
+
+        # Status & Progress
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(100)
+        self.status_label.setText(tr("Analysis complete."))
+        self.btn_analyze.setEnabled(True)
+        self.btn_refresh.setEnabled(True)
+        self.btn_export.setEnabled(tree is not None and bool(tree.nodes))
+
+    def _on_export_report_clicked(self) -> None:
+        """Export current disk analysis results to CSV or TXT format."""
+        if not self._current_tree:
+            return
+
+        import time
+        default_filename = f"disk_report_{int(time.time())}.csv"
+        file_path, selected_filter = QFileDialog.getSaveFileName(
+            self,
+            tr("Export Disk Analysis Report"),
+            default_filename,
+            tr("CSV Files (*.csv);;Text Report (*.txt);;All Files (*)")
+        )
+        if not file_path:
+            return
+
+        is_csv = file_path.lower().endswith(".csv") or "CSV" in selected_filter
+        try:
+            if is_csv:
+                self.export_to_csv(file_path)
+            else:
+                self.export_to_txt(file_path)
+            QMessageBox.information(
+                self,
+                tr("Export Successful"),
+                tr("Disk analysis report saved to:\n%1").replace("%1", file_path),
+            )
+        except Exception as exc:
+            logger.error("Failed to export report: %s", exc)
+            QMessageBox.warning(
+                self,
+                tr("Export Failed"),
+                tr("Could not write report file:\n%1").replace("%1", str(exc)),
+            )
+
+    def export_to_csv(self, file_path: str) -> None:
+        """Write all analyzed nodes recursively to a CSV file."""
+        import csv
+        if not self._current_tree:
+            return
+
+        rows = []
+        total = self._current_tree.total_bytes or 1
+
+        def _collect(nodes: list[AnalyzeNode]):
+            for n in nodes:
+                pct = (n.bytes / total) * 100
+                rows.append([
+                    n.path,
+                    os.path.basename(n.path) or n.path,
+                    "file" if n.is_file else "directory",
+                    n.bytes,
+                    n.human_size,
+                    f"{pct:.1f}%",
+                    len(n.children) if not n.is_file else 1,
+                ])
+                if n.children:
+                    _collect(n.children)
+
+        _collect(self._current_tree.nodes)
+
+        with open(file_path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["Path", "Name", "Type", "Size (Bytes)", "Human Size", "Percentage", "Item Count"])
+            writer.writerows(rows)
+
+    def export_to_txt(self, file_path: str) -> None:
+        """Write formatted summary report to a text file."""
+        if not self._current_tree:
+            return
+
+        lines = [
+            "============================================================",
+            " ATBCmder Disk Usage Analysis Report",
+            f" Target Path : {self.target_path}",
+            f" Total Size  : {self._current_tree.human_size} ({self._current_tree.total_bytes} bytes)",
+            f" Top-level Items : {len(self._current_tree.nodes)}",
+            "============================================================\n",
+        ]
+
+        if self._current_tree.insights:
+            lines.append("--- Insights & Recommendations ---")
+            for insight in self._current_tree.insights:
+                lines.append(f"- {insight}")
+            lines.append("")
+
+        lines.append("--- Direct Children ---")
+        lines.append(f"{'Type':<6} {'Size':<12} {'Percent':<8} {'Path'}")
+        lines.append("-" * 60)
+        total = self._current_tree.total_bytes or 1
+        for n in self._current_tree.nodes:
+            item_type = "[FILE]" if n.is_file else "[DIR]"
+            pct = (n.bytes / total) * 100
+            lines.append(f"{item_type:<6} {n.human_size:<12} {pct:5.1f}%  {n.path}")
+
+        with open(file_path, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+    def _on_analyze_ready(self, tree: AnalyzeTree) -> None:
+        """Slot for AtbSysBridge.analyze_ready."""
+        if tree:
+            self.set_tree_data(tree)
+
+    def _on_analyze_error(self, err_msg: str) -> None:
+        """Slot for AtbSysBridge.error_occurred."""
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
+        self.status_label.setText(tr("Analysis error: %1").replace("%1", err_msg))
+        self.btn_analyze.setEnabled(True)
+        self.btn_refresh.setEnabled(True)
+
+    def _on_bridge_unavailable(self, msg: str) -> None:
+        """Slot for AtbSysBridge.bridge_unavailable."""
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
+        self.status_label.setText(tr("ATBSys bridge is unavailable."))
+        self.btn_analyze.setEnabled(True)
+        self.btn_refresh.setEnabled(True)
+        QMessageBox.warning(self, tr("Bridge Unavailable"), msg)
+
+    # ------------------------------------------------------------------
+    # Synchronized Selection
+    # ------------------------------------------------------------------
+
+    def _on_tree_selection_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
+        """Tree row selection updates treemap highlight."""
+        if not current.isValid():
+            return
+        node_item: DiskTreeNode = current.internalPointer()
+        if node_item and node_item.node:
+            self.treemap_widget.select_path(node_item.node.path)
+
+    def _on_treemap_node_selected(self, path: str) -> None:
+        """Treemap tile click selects and reveals corresponding tree item."""
+        if not path:
+            return
+        idx = self.tree_model.index_for_path(path)
+        if idx.isValid():
+            # Expand all ancestors up to root
+            curr = idx.parent()
+            while curr.isValid():
+                self.tree_view.expand(curr)
+                curr = curr.parent()
+            self.tree_view.setCurrentIndex(idx)
+            self.tree_view.scrollTo(idx, QAbstractItemView.ScrollHint.EnsureVisible)
+
+    def get_selected_path(self) -> str:
+        """Return currently selected file/directory absolute path or empty string."""
+        target = ""
+        current = self.tree_view.currentIndex()
+        if current.isValid():
+            node_item: DiskTreeNode = current.internalPointer()
+            if node_item and node_item.node and node_item.node.path:
+                target = node_item.node.path
+
+        if not target and self.treemap_widget.selected_path:
+            target = self.treemap_widget.selected_path
+
+        if not target and self.target_path:
+            target = self.target_path
+
+        if target:
+            if not os.path.isabs(target) and self.target_path:
+                target = os.path.join(self.target_path, target)
+            return os.path.abspath(target)
+        return ""
+
+    # ------------------------------------------------------------------
+    # Actions
+    # ------------------------------------------------------------------
+
+    def _on_browse_clicked(self) -> None:
+        """Open folder picker dialog."""
+        folder = QFileDialog.getExistingDirectory(
+            self,
+            tr("Select Directory to Analyze"),
+            self.target_path,
+        )
+        if folder:
+            self.target_path = os.path.abspath(folder)
+            self.path_bar.setText(self.target_path)
+            self.start_analyze(self.target_path)
+
+    def _on_reveal_finder(self) -> None:
+        """Reveal selected path in macOS Finder or system file manager."""
+        target = self.get_selected_path()
+        if not target:
+            return
+
+        try:
+            if sys.platform == "darwin":
+                subprocess.run(["open", "-R", target], check=False)
+            elif sys.platform == "win32":
+                subprocess.run(["explorer", f"/select,{os.path.normpath(target)}"], check=False)
+            else:
+                subprocess.run(["xdg-open", os.path.dirname(target) if os.path.isfile(target) else target], check=False)
+        except Exception as exc:
+            logger.error("Failed to reveal %s: %s", target, exc)
+
+    def _on_move_to_trash(self) -> None:
+        """Move selected item to Trash after confirmation."""
+        target = self.get_selected_path()
+        if not target:
+            QMessageBox.information(self, tr("Notice"), tr("Please select an item to move to Trash."))
+            return
+
+        if not os.path.exists(target):
+            QMessageBox.warning(
+                self,
+                tr("Path Not Found"),
+                tr("The selected item '%1' does not exist.").replace("%1", target),
+            )
+            return
+
+        item_name = os.path.basename(target)
+        ans = QMessageBox.question(
+            self,
+            tr("Move to Trash"),
+            tr("Are you sure you want to move '%1' to Trash?").replace("%1", item_name),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if ans == QMessageBox.StandardButton.Yes:
+            try:
+                from atbcmder.platform.macos import send_to_trash
+                send_to_trash(target)
+                self.status_label.setText(tr("Moved to Trash: %1").replace("%1", item_name))
+                # Refresh current view
+                if self.target_path and os.path.exists(self.target_path):
+                    self.start_analyze(self.target_path)
+            except Exception as exc:
+                logger.error("Failed to move %s to trash: %s", target, exc)
+                QMessageBox.warning(
+                    self,
+                    tr("Trash Error"),
+                    tr("Failed to move to Trash: %1").replace("%1", str(exc)),
+                )
+
+    def _on_open_in_panel(self) -> None:
+        """Emit open_in_panel_requested signal for navigation."""
+        target = self.get_selected_path()
+        if not target:
+            return
+
+        self.open_in_panel_requested.emit(target)
+        parent = self.parent()
+        if parent:
+            parent.raise_()
+            parent.activateWindow()

@@ -1,0 +1,329 @@
+"""Main toolbar status bar HUD widget.
+
+Displays compact mini gauges for CPU, memory, and network throughput in the toolbar.
+Clicking the widget toggles the floating StatusPopup popover.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Optional
+
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt, Signal
+from PySide6.QtGui import QCloseEvent, QContextMenuEvent, QGuiApplication, QMouseEvent
+from PySide6.QtWidgets import (
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QMenu,
+    QProgressBar,
+    QWidget,
+)
+
+from atbcmder.core.i18n import tr
+from atbcmder.core.atbsys.schemas import StatusSnapshot
+from atbcmder.ui.system_tools.status_popup import StatusPopup, format_rate_compact, get_threshold_color
+
+logger = logging.getLogger(__name__)
+
+
+class StatusBarWidget(QWidget):
+    """Compact system resource monitor widget designed for the main toolbar."""
+
+    open_full_requested = Signal()
+    hide_requested = Signal()
+
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+        self._last_snapshot: Optional[StatusSnapshot] = None
+
+        self.setMinimumWidth(220)
+        self.setMaximumWidth(280)
+        self.setFixedHeight(28)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+
+        self._build_ui()
+
+        # Initialize companion floating popup
+        self._popup = StatusPopup(parent=None, anchor_widget=self)
+        self._popup.open_full_requested.connect(self.open_full_requested.emit)
+
+    def sizeHint(self) -> QSize:
+        """Return preferred compact size."""
+        return QSize(250, 28)
+
+    @property
+    def popup(self) -> StatusPopup:
+        """Companion floating detailed status popover."""
+        return self._popup
+
+    @staticmethod
+    def get_threshold_color(val: float) -> str:
+        """Return hex color according to resource usage thresholds."""
+        return get_threshold_color(val)
+
+    def _build_ui(self) -> None:
+        """Build toolbar HUD layout."""
+        # Container frame for pill background
+        self.container = QFrame(self)
+        self.container.setObjectName("statusBarContainer")
+        self.container.setStyleSheet(
+            """
+            QFrame#statusBarContainer {
+                background-color: rgba(128, 128, 128, 0.12);
+                border: 1px solid rgba(128, 128, 128, 0.18);
+                border-radius: 6px;
+            }
+            QFrame#statusBarContainer:hover {
+                background-color: rgba(128, 128, 128, 0.22);
+                border: 1px solid rgba(128, 128, 128, 0.35);
+            }
+            QLabel {
+                color: palette(window-text);
+                font-size: 10px;
+            }
+            """
+        )
+
+        root_layout = QHBoxLayout(self)
+        root_layout.setContentsMargins(0, 0, 0, 0)
+        root_layout.setSpacing(0)
+        root_layout.addWidget(self.container)
+
+        layout = QHBoxLayout(self.container)
+        layout.setContentsMargins(6, 2, 6, 2)
+        layout.setSpacing(4)
+
+        # 1. CPU
+        self.cpu_tag = QLabel(tr("CPU"))
+        self.cpu_tag.setStyleSheet("font-size: 9px; font-weight: bold; color: gray;")
+        layout.addWidget(self.cpu_tag)
+
+        self.cpu_bar = QProgressBar()
+        self.cpu_bar.setRange(0, 100)
+        self.cpu_bar.setTextVisible(False)
+        self.cpu_bar.setFixedWidth(30)
+        self.cpu_bar.setFixedHeight(6)
+        self._style_bar(self.cpu_bar, 0.0)
+        layout.addWidget(self.cpu_bar)
+
+        self.cpu_label = QLabel("0%")
+        self.cpu_label.setFixedWidth(26)
+        self.cpu_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        layout.addWidget(self.cpu_label)
+
+        # Separator
+        sep1 = QLabel("·")
+        sep1.setStyleSheet("color: gray; font-weight: bold;")
+        layout.addWidget(sep1)
+
+        # 2. RAM
+        self.mem_tag = QLabel(tr("RAM"))
+        self.mem_tag.setStyleSheet("font-size: 9px; font-weight: bold; color: gray;")
+        layout.addWidget(self.mem_tag)
+
+        self.mem_bar = QProgressBar()
+        self.mem_bar.setRange(0, 100)
+        self.mem_bar.setTextVisible(False)
+        self.mem_bar.setFixedWidth(30)
+        self.mem_bar.setFixedHeight(6)
+        self._style_bar(self.mem_bar, 0.0)
+        layout.addWidget(self.mem_bar)
+
+        self.mem_label = QLabel("0%")
+        self.mem_label.setFixedWidth(26)
+        self.mem_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        layout.addWidget(self.mem_label)
+
+        # Separator
+        sep2 = QLabel("·")
+        sep2.setStyleSheet("color: gray; font-weight: bold;")
+        layout.addWidget(sep2)
+
+        # 3. Network
+        self.net_label = QLabel("↓0B ↑0B")
+        self.net_label.setStyleSheet('font-size: 9px; font-family: "Menlo", "Monaco", monospace;')
+        self.net_label.setFixedWidth(75)
+        self.net_label.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
+        layout.addWidget(self.net_label)
+
+        self.setToolTip(tr("System Status (Click for details)"))
+
+        # Install event filter to capture clicks and context menu anywhere on the capsule
+        self.container.installEventFilter(self)
+        for child in self.container.findChildren(QWidget):
+            child.installEventFilter(self)
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        """Forward mouse clicks and context menu events from child widgets."""
+        if event.type() == QEvent.Type.MouseButtonPress:
+            if isinstance(event, QMouseEvent) and event.button() == Qt.MouseButton.LeftButton:
+                self.toggle_popup()
+                return True
+        elif event.type() == QEvent.Type.ContextMenu:
+            if isinstance(event, QContextMenuEvent):
+                self.contextMenuEvent(event)
+                return True
+        return super().eventFilter(watched, event)
+
+    def _style_bar(self, bar: QProgressBar, percent: float) -> None:
+        """Apply adaptive threshold coloring to mini progress bar."""
+        color = get_threshold_color(percent)
+        bar.setStyleSheet(
+            f"""
+            QProgressBar {{
+                border: none;
+                border-radius: 2px;
+                background: rgba(128, 128, 128, 0.25);
+                max-height: 5px;
+            }}
+            QProgressBar::chunk {{
+                border-radius: 2px;
+                background: {color};
+            }}
+            """
+        )
+
+    def retranslate_ui(self) -> None:
+        """Update translated strings when application locale changes."""
+        self.cpu_tag.setText(tr("CPU"))
+        self.mem_tag.setText(tr("RAM"))
+        self.setToolTip(tr("System Status (Click for details)"))
+        if self._popup:
+            self._popup.retranslate_ui()
+
+    def update_status(self, snap: StatusSnapshot) -> None:
+        """Update toolbar status indicators with current system metrics."""
+        if not isinstance(snap, StatusSnapshot):
+            return
+
+        self._last_snapshot = snap
+
+        # 1. CPU
+        cpu_usage = max(0.0, min(100.0, snap.cpu.usage))
+        cpu_round = int(round(cpu_usage))
+        self.cpu_bar.setValue(cpu_round)
+        self.cpu_label.setText(f"{cpu_round}%")
+        self._style_bar(self.cpu_bar, cpu_usage)
+
+        # 2. RAM
+        mem_pct = snap.memory.percent
+        mem_round = int(round(mem_pct))
+        self.mem_bar.setValue(mem_round)
+        self.mem_label.setText(f"{mem_round}%")
+        self._style_bar(self.mem_bar, mem_pct)
+
+        # 3. Network
+        rx_str = format_rate_compact(snap.network.rx_bps)
+        tx_str = format_rate_compact(snap.network.tx_bps)
+        self.net_label.setText(f"↓{rx_str} ↑{tx_str}")
+
+        # Tooltip
+        self.setToolTip(
+            f"CPU: {cpu_round}% | RAM: {snap.memory.used_gb:.1f}/{snap.memory.total_gb:.1f} GB ({mem_round}%)\n"
+            f"Net: ↓{rx_str}/s ↑{tx_str}/s\n"
+            f"{tr('Click for System Details')}"
+        )
+
+        # Forward live update to popup if active
+        if self._popup.isVisible():
+            self._popup.update_status(snap)
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        """Toggle floating StatusPopup on left click."""
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.toggle_popup()
+            event.accept()
+            return
+        super().mousePressEvent(event)
+
+    def toggle_popup(self) -> None:
+        """Toggle visibility of floating status popover."""
+        if self._popup.isVisible():
+            self._popup.hide()
+        else:
+            if self._last_snapshot:
+                self._popup.update_status(self._last_snapshot)
+            self._position_popup()
+            self._popup.show()
+            self._popup.raise_()
+            self._popup.activateWindow()
+
+    def _position_popup(self) -> None:
+        """Calculate and position floating popup directly below the widget."""
+        widget_rect = self.rect()
+        bottom_right = self.mapToGlobal(widget_rect.bottomRight())
+        bottom_left = self.mapToGlobal(widget_rect.bottomLeft())
+
+        popup_w = max(380, self._popup.sizeHint().width())
+        popup_h = max(420, self._popup.sizeHint().height())
+
+        screen = self.screen() or QGuiApplication.primaryScreen()
+        screen_geo = screen.availableGeometry() if screen else QRect(0, 0, 1920, 1080)
+
+        # Right-align with status widget by default
+        x = bottom_right.x() - popup_w
+        y = bottom_left.y() + 4
+
+        # Boundary checks
+        if x < screen_geo.left() + 8:
+            x = screen_geo.left() + 8
+        if x + popup_w > screen_geo.right() - 8:
+            x = screen_geo.right() - popup_w - 8
+
+        if y + popup_h > screen_geo.bottom() - 8:
+            # Shift above widget if overflowing bottom edge
+            y = self.mapToGlobal(widget_rect.topLeft()).y() - popup_h - 4
+
+        self._popup.move(x, y)
+
+    def _create_context_menu(self) -> QMenu:
+        """Create and populate the right-click context menu."""
+        from atbcmder.core.atbsys.bridge import AtbSysBridge
+
+        menu = QMenu(self)
+        bridge = AtbSysBridge.instance()
+
+        if bridge.is_status_watching():
+            act_toggle = menu.addAction(tr("Pause Monitoring"))
+            act_toggle.triggered.connect(bridge.stop_status_watch)
+        else:
+            act_toggle = menu.addAction(tr("Resume Monitoring"))
+            interval = bridge.get_status_interval()
+            act_toggle.triggered.connect(lambda: bridge.start_status_watch(interval))
+
+        interval_menu = menu.addMenu(tr("Refresh Interval"))
+        current_interval = bridge.get_status_interval()
+        for sec in [1, 2, 5]:
+            label = tr("%1 Second").replace("%1", str(sec)) if sec == 1 else tr("%1 Seconds").replace("%1", str(sec))
+            act_sec = interval_menu.addAction(label)
+            act_sec.setCheckable(True)
+            act_sec.setChecked(current_interval == sec)
+            act_sec.triggered.connect(lambda checked=False, s=sec: bridge.start_status_watch(s))
+
+        menu.addSeparator()
+        act_details = menu.addAction(tr("Open Detailed Monitor..."))
+        act_details.triggered.connect(self.open_full_requested.emit)
+
+        menu.addSeparator()
+        act_hide = menu.addAction(tr("Hide System Monitor"))
+        act_hide.triggered.connect(self._on_hide_clicked)
+
+        return menu
+
+    def contextMenuEvent(self, event: QContextMenuEvent) -> None:
+        """Provide options to pause/resume monitoring, set refresh interval, and hide widget."""
+        menu = self._create_context_menu()
+        menu.exec(event.globalPos())
+        event.accept()
+
+    def _on_hide_clicked(self) -> None:
+        self.hide()
+        self.hide_requested.emit()
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        """Close companion popup when status bar widget is closed."""
+        if self._popup:
+            self._popup.close()
+        super().closeEvent(event)
+

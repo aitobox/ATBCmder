@@ -181,6 +181,7 @@ class ToolbarEditorBase(QWidget):
         app_layout.addLayout(sliders_layout)
         
         checks_layout = QHBoxLayout()
+        self.checks_layout = checks_layout
         self.flat_check = QCheckBox(tr("Flat buttons"))
         self.flat_check.setChecked(self.cfg.get(self.config_section, "flat_buttons", default=True))
         
@@ -603,7 +604,30 @@ class ToolbarOptionsPage(ToolbarEditorBase):
     toolbar_name = "main"
     config_section = "toolbar"
     
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.show_status_capsule_check = QCheckBox(tr("Show system status capsule"))
+        self.show_status_capsule_check.setToolTip(
+            tr("Display compact system resource monitor (CPU, RAM, Network) on the main toolbar")
+        )
+        self.show_status_capsule_check.setChecked(
+            self.cfg.get("ui", "status_widget_visible", default=True)
+        )
+        if hasattr(self, "checks_layout") and self.checks_layout:
+            stretch_idx = self.checks_layout.count() - 1
+            if stretch_idx >= 0:
+                self.checks_layout.insertWidget(stretch_idx, self.show_status_capsule_check)
+            else:
+                self.checks_layout.addWidget(self.show_status_capsule_check)
+
+    def save_settings(self) -> None:
+        self.cfg.set("ui", "status_widget_visible", self.show_status_capsule_check.isChecked())
+        super().save_settings()
+        self.cfg.save()
+
     def _apply_appearance(self, main_window) -> None:
+        if hasattr(main_window, "set_status_widget_visible"):
+            main_window.set_status_widget_visible(self.show_status_capsule_check.isChecked())
         if hasattr(main_window, "apply_toolbar_appearance"):
             main_window.apply_toolbar_appearance()
 

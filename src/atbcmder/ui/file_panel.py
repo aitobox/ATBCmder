@@ -169,11 +169,14 @@ class FileTableView(QTableView):
     def _on_right_click_timeout(self) -> None:
         if self._right_click_pos:
             window = self.window()
+            panel = self.parent()
+            while panel and type(panel).__name__ != "FilePanel":
+                panel = panel.parent()
+
             if hasattr(window, "show_context_menu"):
-                panel = self.parent()
-                while panel and type(panel).__name__ != "FilePanel":
-                    panel = panel.parent()
                 window.show_context_menu(self._right_click_pos, panel, background=self._is_background_click)
+            elif panel and hasattr(panel, "_show_context_menu"):
+                panel._show_context_menu(self._right_click_pos, background=self._is_background_click)
 
         
     def _on_double_clicked(self, index: QModelIndex) -> None:
@@ -1905,6 +1908,89 @@ class FilePanel(QWidget):
             act_conf_fav.triggered.connect(self.window().cmd_ConfigFavoriteTabs)
 
         menu.exec(self.tab_widget.tabBar().mapToGlobal(pos))
+
+    def _create_context_menu(
+        self,
+        background: bool = False,
+        target_path: str | None = None,
+    ) -> QMenu:
+        """Create directory/file context menu for FilePanel without displaying it."""
+        from PySide6.QtWidgets import QMenu
+        window = self.window()
+        menu = QMenu(self)
+        dir_to_analyze: str | None = target_path
+
+        if not dir_to_analyze and not background:
+            model = self.current_model()
+            if model:
+                entry = model.get_active_entry()
+                if entry and entry.is_dir and entry.name != "..":
+                    dir_to_analyze = entry.path
+
+        if not background:
+            act_open = menu.addAction(tr("Open"))
+            if hasattr(window, "cmd_Execute"):
+                act_open.triggered.connect(window.cmd_Execute)
+
+            if dir_to_analyze:
+                menu.addSeparator()
+                act_analyze = menu.addAction(tr("Analyze Disk Usage..."))
+                act_analyze.triggered.connect(lambda: self.analyze_disk_usage(dir_to_analyze))
+
+            menu.addSeparator()
+            act_props = menu.addAction(tr("Properties"))
+            if hasattr(window, "cmd_FileProperties"):
+                act_props.triggered.connect(window.cmd_FileProperties)
+        else:
+            act_refresh = menu.addAction(tr("Refresh"))
+            if hasattr(window, "cmd_Refresh"):
+                act_refresh.triggered.connect(window.cmd_Refresh)
+            curr = self.current_model().current_path if self.current_model() else ""
+            if curr:
+                menu.addSeparator()
+                act_analyze = menu.addAction(tr("Analyze Disk Usage..."))
+                act_analyze.triggered.connect(lambda: self.analyze_disk_usage(curr))
+
+        return menu
+
+    def _show_context_menu(
+        self,
+        pos: QPoint | None = None,
+        background: bool = False,
+        target_path: str | None = None,
+        exec_menu: bool = True,
+    ) -> QMenu | None:
+        """Create and display directory/file context menu for FilePanel."""
+        window = self.window()
+        if hasattr(window, "show_context_menu") and not target_path:
+            window.show_context_menu(pos, self, background=background)
+            return None
+
+        menu = self._create_context_menu(background=background, target_path=target_path)
+        if exec_menu and pos is not None:
+            menu.exec(pos)
+        return menu
+
+    def analyze_disk_usage(self, target_path: str | None = None) -> Any:
+        """Open DiskAnalyzePanel dialog for given path or current active directory."""
+        from atbcmder.ui.system_tools.disk_analyze_panel import DiskAnalyzePanel
+        path = target_path
+        if not path:
+            if self.current_model():
+                entry = self.current_model().get_active_entry()
+                if entry and entry.is_dir and entry.name != "..":
+                    path = entry.path
+                else:
+                    path = self.current_model().current_path
+            else:
+                path = os.path.expanduser("~")
+
+        parent_win = self.window() if self.window() != self else self
+        dlg = DiskAnalyzePanel(target_path=path, parent=parent_win)
+        if hasattr(parent_win, "_navigate_to_file"):
+            dlg.open_in_panel_requested.connect(parent_win._navigate_to_file)
+        dlg.show()
+        return dlg
 
     def current_tab(self) -> FilePanelTab | None:
         try:

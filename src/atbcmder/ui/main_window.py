@@ -1255,8 +1255,12 @@ class MainWindow(QMainWindow):
         if hasattr(self, "status_bar_widget") and self.status_bar_widget is not None:
             spacer = QWidget(self.main_toolbar)
             spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-            self.main_toolbar.addWidget(spacer)
-            self.main_toolbar.addWidget(self.status_bar_widget)
+            act_spacer = self.main_toolbar.addWidget(spacer)
+            if act_spacer:
+                act_spacer.setProperty("is_status_spacer", True)
+            act_status = self.main_toolbar.addWidget(self.status_bar_widget)
+            if act_status:
+                act_status.setProperty("is_status_widget", True)
 
         # Position license badge at the far right of the toolbar
         self._position_license_badge()
@@ -2118,9 +2122,6 @@ class MainWindow(QMainWindow):
         for cmd, actions in self._cmd_actions.items():
             keys = mgr.keys_for_command(cmd, "Main")
             if not actions:
-                continue
-
-            if not keys and actions[0].shortcut() and not actions[0].shortcut().isEmpty():
                 continue
 
             # On macOS, ensure Cmd+Up is the primary display shortcut for parent directory

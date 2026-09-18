@@ -10,11 +10,12 @@ import logging
 from typing import Optional
 
 from PySide6.QtCore import QPoint, QRect, Qt, Signal
-from PySide6.QtGui import QCloseEvent, QGuiApplication, QMouseEvent
+from PySide6.QtGui import QCloseEvent, QContextMenuEvent, QGuiApplication, QMouseEvent
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QMenu,
     QProgressBar,
     QWidget,
 )
@@ -30,6 +31,7 @@ class StatusBarWidget(QWidget):
     """Compact system resource monitor widget designed for the main toolbar."""
 
     open_full_requested = Signal()
+    hide_requested = Signal()
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -252,8 +254,53 @@ class StatusBarWidget(QWidget):
 
         self._popup.move(x, y)
 
+    def _create_context_menu(self) -> QMenu:
+        """Create and populate the right-click context menu."""
+        from atbcmder.core.mole.bridge import MoleBridge
+
+        menu = QMenu(self)
+        bridge = MoleBridge.instance()
+
+        if bridge.is_status_watching():
+            act_toggle = menu.addAction(tr("Pause Monitoring"))
+            act_toggle.triggered.connect(bridge.stop_status_watch)
+        else:
+            act_toggle = menu.addAction(tr("Resume Monitoring"))
+            interval = bridge.get_status_interval()
+            act_toggle.triggered.connect(lambda: bridge.start_status_watch(interval))
+
+        interval_menu = menu.addMenu(tr("Refresh Interval"))
+        current_interval = bridge.get_status_interval()
+        for sec in [1, 2, 5]:
+            label = tr("%1 Second").replace("%1", str(sec)) if sec == 1 else tr("%1 Seconds").replace("%1", str(sec))
+            act_sec = interval_menu.addAction(label)
+            act_sec.setCheckable(True)
+            act_sec.setChecked(current_interval == sec)
+            act_sec.triggered.connect(lambda checked=False, s=sec: bridge.start_status_watch(s))
+
+        menu.addSeparator()
+        act_details = menu.addAction(tr("Open Detailed Monitor..."))
+        act_details.triggered.connect(self.open_full_requested.emit)
+
+        menu.addSeparator()
+        act_hide = menu.addAction(tr("Hide System Monitor"))
+        act_hide.triggered.connect(self._on_hide_clicked)
+
+        return menu
+
+    def contextMenuEvent(self, event: QContextMenuEvent) -> None:
+        """Provide options to pause/resume monitoring, set refresh interval, and hide widget."""
+        menu = self._create_context_menu()
+        menu.exec(event.globalPos())
+        event.accept()
+
+    def _on_hide_clicked(self) -> None:
+        self.hide()
+        self.hide_requested.emit()
+
     def closeEvent(self, event: QCloseEvent) -> None:
         """Close companion popup when status bar widget is closed."""
         if self._popup:
             self._popup.close()
         super().closeEvent(event)
+

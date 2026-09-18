@@ -295,3 +295,58 @@ def test_status_popup_app_event_filter_lifecycle(qapp):
     popup.close()
 
 
+def test_status_bar_widget_context_menu_actions(qapp):
+    """Verify right-click context menu options for pause, interval, and hide."""
+    from atbcmder.core.mole.bridge import MoleBridge
+
+    widget = StatusBarWidget()
+    bridge = MoleBridge.instance()
+
+    # Test menu creation while not watching
+    bridge.stop_status_watch()
+    menu1 = widget._create_context_menu()
+    actions1 = [a.text() for a in menu1.actions()]
+    assert any("Resume Monitoring" in a for a in actions1)
+
+    # Test menu creation while watching
+    bridge._status_watch_requested = True
+    bridge._status_process = True  # Mock process running
+    menu2 = widget._create_context_menu()
+    actions2 = [a.text() for a in menu2.actions()]
+    assert any("Pause Monitoring" in a for a in actions2)
+
+    # Reset bridge state
+    bridge._status_process = None
+    bridge._status_watch_requested = False
+
+    # Check interval submenu
+    interval_act = [a for a in menu2.actions() if "Refresh Interval" in a.text()][0]
+    sub_actions = [a.text() for a in interval_act.menu().actions()]
+    assert any("1" in a for a in sub_actions)
+    assert any("2" in a for a in sub_actions)
+    assert any("5" in a for a in sub_actions)
+
+    # Check hide action
+    assert any("Hide System Monitor" in a for a in actions2)
+
+
+
+def test_status_bar_widget_hide_action(qapp):
+    """Verify hide action emits hide_requested and hides widget."""
+    widget = StatusBarWidget()
+    hidden_called = False
+
+    def on_hide():
+        nonlocal hidden_called
+        hidden_called = True
+
+    widget.hide_requested.connect(on_hide)
+    widget.show()
+    assert widget.isVisible()
+
+    widget._on_hide_clicked()
+    assert not widget.isVisible()
+    assert hidden_called is True
+
+
+

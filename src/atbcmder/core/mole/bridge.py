@@ -177,6 +177,14 @@ class MoleBridge(QObject):
             self._stop_process(proc)
         self._status_buffer = ""
 
+    def is_status_watching(self) -> bool:
+        """Return True if status watch is actively requested and running."""
+        return self._status_watch_requested and self._status_process is not None
+
+    def get_status_interval(self) -> int:
+        """Return current status polling interval in seconds."""
+        return int(round(self._status_interval_sec))
+
     def _spawn_status_process(self) -> bool:
         """Spawn the status streaming QProcess."""
         bin_path = self.get_binary_path()

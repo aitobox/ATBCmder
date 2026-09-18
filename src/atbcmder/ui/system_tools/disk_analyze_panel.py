@@ -475,9 +475,20 @@ class DiskAnalyzePanel(QDialog):
             self.btn_refresh.setEnabled(True)
             self.status_label.setText(tr("Analysis could not be started."))
 
+    def _normalize_node_paths(self, nodes: list[AnalyzeNode], parent_path: str) -> None:
+        """Recursively ensure every node.path is an absolute path based on parent_path."""
+        for n in nodes:
+            if not os.path.isabs(n.path):
+                n.path = os.path.normpath(os.path.join(parent_path, os.path.basename(n.path) or n.path))
+            if n.children:
+                self._normalize_node_paths(n.children, n.path)
+
     def set_tree_data(self, tree: AnalyzeTree) -> None:
         """Populate tree view, treemap widget, insights, and summary from AnalyzeTree."""
         self._current_tree = tree
+        base_root = tree.root or self.target_path or ""
+        if base_root and tree.nodes:
+            self._normalize_node_paths(tree.nodes, base_root)
         self.tree_model.set_tree(tree)
         self.treemap_widget.set_tree(tree)
 
@@ -648,13 +659,25 @@ class DiskAnalyzePanel(QDialog):
             self.tree_view.scrollTo(idx, QAbstractItemView.ScrollHint.EnsureVisible)
 
     def get_selected_path(self) -> str:
-        """Return currently selected file/directory path or empty string."""
+        """Return currently selected file/directory absolute path or empty string."""
+        target = ""
         current = self.tree_view.currentIndex()
         if current.isValid():
             node_item: DiskTreeNode = current.internalPointer()
-            if node_item and node_item.node:
-                return node_item.node.path
-        return self.treemap_widget.selected_path or self.target_path
+            if node_item and node_item.node and node_item.node.path:
+                target = node_item.node.path
+
+        if not target and self.treemap_widget.selected_path:
+            target = self.treemap_widget.selected_path
+
+        if not target and self.target_path:
+            target = self.target_path
+
+        if target:
+            if not os.path.isabs(target) and self.target_path:
+                target = os.path.join(self.target_path, target)
+            return os.path.abspath(target)
+        return ""
 
     # ------------------------------------------------------------------
     # Actions
@@ -674,7 +697,7 @@ class DiskAnalyzePanel(QDialog):
 
     def _on_reveal_finder(self) -> None:
         """Reveal selected path in macOS Finder or system file manager."""
-        target = self.get_selected_path() or self.target_path
+        target = self.get_selected_path()
         if not target:
             return
 
@@ -693,6 +716,14 @@ class DiskAnalyzePanel(QDialog):
         target = self.get_selected_path()
         if not target:
             QMessageBox.information(self, tr("Notice"), tr("Please select an item to move to Trash."))
+            return
+
+        if not os.path.exists(target):
+            QMessageBox.warning(
+                self,
+                tr("Path Not Found"),
+                tr("The selected item '%1' does not exist.").replace("%1", target),
+            )
             return
 
         item_name = os.path.basename(target)
@@ -721,8 +752,12 @@ class DiskAnalyzePanel(QDialog):
 
     def _on_open_in_panel(self) -> None:
         """Emit open_in_panel_requested signal for navigation."""
-        target = self.get_selected_path() or self.target_path
+        target = self.get_selected_path()
         if not target:
             return
 
         self.open_in_panel_requested.emit(target)
+        parent = self.parent()
+        if parent:
+            parent.raise_()
+            parent.activateWindow()

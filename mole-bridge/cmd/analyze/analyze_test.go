@@ -82,8 +82,8 @@ func TestAnalyzePathSingleFile(t *testing.T) {
 	if !tree.Nodes[0].IsFile {
 		t.Errorf("expected is_file == true")
 	}
-	if tree.Nodes[0].Path != "single.bin" {
-		t.Errorf("expected node path 'single.bin', got %s", tree.Nodes[0].Path)
+	if tree.Nodes[0].Path != filePath {
+		t.Errorf("expected node path '%s', got %s", filePath, tree.Nodes[0].Path)
 	}
 }
 
@@ -119,8 +119,9 @@ func TestAnalyzePathSymlinkDir(t *testing.T) {
 	if len(tree.Nodes) != 1 {
 		t.Fatalf("expected 1 node, got %d", len(tree.Nodes))
 	}
-	if tree.Nodes[0].Path != "file.txt" {
-		t.Errorf("expected node path file.txt, got %s", tree.Nodes[0].Path)
+	expectedPath := filepath.Join(symlinkDir, "file.txt")
+	if tree.Nodes[0].Path != expectedPath {
+		t.Errorf("expected node path %s, got %s", expectedPath, tree.Nodes[0].Path)
 	}
 }
 

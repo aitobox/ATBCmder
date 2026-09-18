@@ -6048,11 +6048,18 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def _navigate_to_file(self, filepath: str) -> None:
-        parent_dir = os.path.dirname(filepath)
-        filename = os.path.basename(filepath)
-
+        if not filepath:
+            return
+        filepath = os.path.abspath(filepath)
         model = self.active_panel.current_model()
-        if model:
+        if not model:
+            return
+
+        if os.path.isdir(filepath):
+            model.navigate_to(filepath)
+        else:
+            parent_dir = os.path.dirname(filepath)
+            filename = os.path.basename(filepath)
             if model.current_path != parent_dir:
                 model.request_focus(filename)
                 model.navigate_to(parent_dir)

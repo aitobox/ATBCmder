@@ -1941,16 +1941,17 @@ class FileSystemModel(QAbstractTableModel):
         if self._pending_focus_name:
             active_name = self._pending_focus_name
             self._pending_focus_name = ""
-        elif 0 <= self._active_row < len(self._entries):
-            active_name = self._entries[self._active_row].name
-            
+        else:
+            hist_cursor = self._nav_history.get_cursor(path)
+            if hist_cursor:
+                active_name = hist_cursor
+            elif 0 <= self._active_row < len(self._entries):
+                active_name = self._entries[self._active_row].name
+
         selected_names = {self._entries[r].name for r in self._selected if 0 <= r < len(self._entries)}
-        
+
         hist_sel = self._nav_history.get_selection(path)
         selected_names |= hist_sel
-        hist_cursor = self._nav_history.get_cursor(path)
-        if hist_cursor:
-            active_name = hist_cursor
         
         self.beginResetModel()
         self._all_entries = entries

@@ -4,7 +4,7 @@ import os
 from unittest.mock import MagicMock, patch
 import pytest
 from PySide6.QtCore import QPoint, Qt
-from PySide6.QtWidgets import QDialog, QMenu
+from PySide6.QtWidgets import QDialog, QMenu, QMessageBox
 
 from atbcmder.core.mole.schemas import AnalyzeNode, AnalyzeTree
 from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
@@ -128,6 +128,7 @@ def test_disk_analyze_panel_actions_and_signals(qapp):
     # Test Move to Trash button with confirmation
     from PySide6.QtWidgets import QMessageBox
     with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes), \
+         patch("os.path.exists", return_value=True), \
          patch("atbcmder.platform.macos.send_to_trash") as mock_trash:
         panel.btn_move_trash.click()
         mock_trash.assert_called_once_with("/tmp/target.log")
@@ -224,4 +225,103 @@ def test_disk_analyze_panel_export_csv_and_txt(qapp, tmp_path):
     assert "doc.txt" in txt_content
 
     panel.close()
+
+
+def test_disk_analyze_panel_relative_path_normalization(qapp, tmp_path):
+    """Verify nodes with relative or basename paths are converted to absolute paths."""
+    panel = DiskAnalyzePanel(target_path=str(tmp_path))
+    # Nodes with relative paths like those previously returned by Go bridge
+    rel_node = AnalyzeNode(
+        path="folder1",
+        bytes=2000,
+        is_file=False,
+        children=[
+            AnalyzeNode(path="file2.txt", bytes=1000, is_file=True)
+        ]
+    )
+    tree = AnalyzeTree(root=str(tmp_path), total_bytes=2000, nodes=[rel_node])
+    panel.set_tree_data(tree)
+
+    assert rel_node.path == str(tmp_path / "folder1")
+    assert rel_node.children[0].path == str(tmp_path / "folder1" / "file2.txt")
+    panel.close()
+
+
+def test_disk_analyze_panel_action_buttons_with_real_paths(qapp, tmp_path):
+    """Verify get_selected_path, _on_reveal_finder, _on_move_to_trash, and _on_open_in_panel."""
+    test_file = tmp_path / "sample.txt"
+    test_file.write_text("hello world")
+
+    panel = DiskAnalyzePanel(target_path=str(tmp_path))
+    node = AnalyzeNode(path=str(test_file), bytes=11, is_file=True)
+    tree = AnalyzeTree(root=str(tmp_path), total_bytes=11, nodes=[node])
+    panel.set_tree_data(tree)
+
+    # Select node in tree view
+    idx = panel.tree_model.index(0, 0)
+    panel.tree_view.setCurrentIndex(idx)
+
+    selected = panel.get_selected_path()
+    assert selected == str(test_file)
+    assert os.path.isabs(selected)
+
+    # 1. Test Open in Panel
+    received_panel_paths = []
+    panel.open_in_panel_requested.connect(lambda p: received_panel_paths.append(p))
+    panel._on_open_in_panel()
+    assert len(received_panel_paths) == 1
+    assert received_panel_paths[0] == str(test_file)
+
+    # 2. Test Reveal in Finder
+    with patch("subprocess.run") as mock_run:
+        panel._on_reveal_finder()
+        mock_run.assert_called_once()
+        args = mock_run.call_args[0][0]
+        assert str(test_file) in args
+
+    # 3. Test Move to Trash with confirmation
+    with patch("PySide6.QtWidgets.QMessageBox.question", return_value=QMessageBox.StandardButton.Yes), \
+         patch("atbcmder.platform.macos.send_to_trash") as mock_trash:
+        panel._on_move_to_trash()
+        mock_trash.assert_called_once_with(str(test_file))
+
+    panel.close()
+
+
+def test_main_window_navigate_to_directory_vs_file(qtbot, tmp_path):
+    """Verify _navigate_to_file enters directory directly and focuses file in parent."""
+    from atbcmder.ui.main_window import MainWindow
+
+    other_dir = tmp_path / "other"
+    other_dir.mkdir()
+    sub_dir = tmp_path / "my_folder"
+    sub_dir.mkdir()
+    child_file = sub_dir / "my_file.txt"
+    child_file.write_text("data")
+
+    window = MainWindow()
+    qtbot.addWidget(window)
+    try:
+        model = window.active_panel.current_model()
+        assert model is not None
+
+        # 1. Navigate to directory
+        window._navigate_to_file(str(sub_dir))
+        qtbot.waitUntil(lambda: model.current_path == str(sub_dir) and not model.is_loading, timeout=3000)
+        assert model.current_path == str(sub_dir)
+
+        # 2. Navigate to another dir
+        window._navigate_to_file(str(other_dir))
+        qtbot.waitUntil(lambda: model.current_path == str(other_dir) and not model.is_loading, timeout=3000)
+
+        # 3. Navigate to file inside sub_dir
+        window._navigate_to_file(str(child_file))
+        qtbot.waitUntil(lambda: model.current_path == str(sub_dir) and not model.is_loading, timeout=3000)
+        assert model.current_path == str(sub_dir)
+        idx = model.index_of_name("my_file.txt")
+        assert idx >= 0
+        qtbot.waitUntil(lambda: model._active_row == idx, timeout=3000)
+        assert model._active_row == idx
+    finally:
+        window.close()
 

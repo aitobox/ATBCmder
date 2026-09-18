@@ -53,7 +53,7 @@ func AnalyzePath(targetPath string) (*AnalyzeTree, error) {
 	if !fi.IsDir() {
 		size := fi.Size()
 		node := AnalyzeNode{
-			Path:     filepath.Base(absPath),
+			Path:     absPath,
 			Bytes:    size,
 			IsFile:   true,
 			Children: []AnalyzeNode{},
@@ -74,7 +74,7 @@ func AnalyzePath(targetPath string) (*AnalyzeTree, error) {
 	if len(nodes) > 0 && totalBytes > 0 {
 		top := nodes[0]
 		pct := float64(top.Bytes) / float64(totalBytes) * 100.0
-		insights = append(insights, fmt.Sprintf("%s accounts for %.1f%% of scanned space", top.Path, pct))
+		insights = append(insights, fmt.Sprintf("%s accounts for %.1f%% of scanned space", filepath.Base(top.Path), pct))
 	}
 	if stats.count1GB > 0 {
 		insights = append(insights, fmt.Sprintf("Found %d file(s) larger than 1GB", stats.count1GB))
@@ -125,7 +125,7 @@ func scanDir(dirPath string, depth int, maxDepth int, stats *scanStats) (int64, 
 
 			totalSize += dirSize
 			nodes = append(nodes, AnalyzeNode{
-				Path:     entry.Name(),
+				Path:     entryPath,
 				Bytes:    dirSize,
 				IsFile:   false,
 				Children: childNodes,
@@ -140,7 +140,7 @@ func scanDir(dirPath string, depth int, maxDepth int, stats *scanStats) (int64, 
 			}
 
 			nodes = append(nodes, AnalyzeNode{
-				Path:     entry.Name(),
+				Path:     entryPath,
 				Bytes:    size,
 				IsFile:   true,
 				Children: []AnalyzeNode{},

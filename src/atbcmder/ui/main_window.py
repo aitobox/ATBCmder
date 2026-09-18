@@ -603,7 +603,8 @@ class MainWindow(QMainWindow):
         # Setup status bar widget on toolbar
         from .system_tools.status_bar_widget import StatusBarWidget
         self.status_bar_widget = StatusBarWidget(self.main_toolbar)
-        self._status_widget_visible = True
+        self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
+        self._position_toolbar_right_widgets()
         self._system_status_panel = None
         self._disk_analyze_panel = None
         self._clean_panel = None
@@ -866,6 +867,7 @@ class MainWindow(QMainWindow):
     def showEvent(self, event: QEvent) -> None:
         super().showEvent(event)
         self._update_tray_visibility(is_visible=True)
+        self._position_toolbar_right_widgets()
 
     def hideEvent(self, event: QEvent) -> None:
         super().hideEvent(event)
@@ -1202,6 +1204,7 @@ class MainWindow(QMainWindow):
         # Retranslate system status HUD & panel
         if hasattr(self, "status_bar_widget") and self.status_bar_widget:
             self.status_bar_widget.retranslate_ui()
+        self._position_toolbar_right_widgets()
         if hasattr(self, "_system_status_panel") and self._system_status_panel:
             self._system_status_panel.retranslate_ui()
 
@@ -1254,25 +1257,8 @@ class MainWindow(QMainWindow):
                     if action:
                         self.main_toolbar.addAction(action)
 
-        # Mount status_bar_widget to the right side of main_toolbar
-        if hasattr(self, "status_bar_widget") and self.status_bar_widget is not None:
-            if getattr(self, "_status_widget_visible", True):
-                spacer = QWidget(self.main_toolbar)
-                spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-                act_spacer = self.main_toolbar.addWidget(spacer)
-                if act_spacer:
-                    act_spacer.setProperty("is_status_spacer", True)
-                self.status_bar_widget.show()
-                act_status = self.main_toolbar.addWidget(self.status_bar_widget)
-                if act_status:
-                    act_status.setProperty("is_status_widget", True)
-                    act_status.setVisible(True)
-                self.status_bar_widget.setVisible(True)
-            else:
-                self.status_bar_widget.hide()
-
-        # Position license badge at the far right of the toolbar
-        self._position_license_badge()
+        # Position right-side HUD widgets (System Status capsule & License badge)
+        self._position_toolbar_right_widgets()
 
         if hasattr(self, '_update_view_actions_state'):
             self._update_view_actions_state()
@@ -7124,14 +7110,16 @@ class MainWindow(QMainWindow):
         self._status_widget_visible = not getattr(self, "_status_widget_visible", True)
         if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
             self._act_show_status_widget.setChecked(self._status_widget_visible)
-        self.populate_toolbar()
+        self._cfg.set("ui", "status_widget_visible", self._status_widget_visible)
+        self._position_toolbar_right_widgets()
 
     def _on_status_widget_hide_requested(self) -> None:
         """Handle request to hide status bar widget from its context menu."""
         self._status_widget_visible = False
         if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
             self._act_show_status_widget.setChecked(False)
-        self.populate_toolbar()
+        self._cfg.set("ui", "status_widget_visible", False)
+        self._position_toolbar_right_widgets()
 
     def _open_system_status_panel(self) -> None:
         """Open or activate SystemStatusPanel dialog."""
@@ -7233,28 +7221,48 @@ class MainWindow(QMainWindow):
     def _on_main_toolbar_resize(self, event) -> None:
         if hasattr(self, "_orig_toolbar_resize") and self._orig_toolbar_resize:
             self._orig_toolbar_resize(event)
-        self._position_license_badge()
+        self._position_toolbar_right_widgets()
 
-    def _position_license_badge(self) -> None:
-        if not hasattr(self, "_license_badge") or self._license_badge is None:
-            return
+    def _position_toolbar_right_widgets(self) -> None:
+        """Position HUD widgets (license badge & system status capsule) on the right side of main_toolbar."""
         if not hasattr(self, "main_toolbar") or self.main_toolbar is None:
             return
-        if self._license_badge.isHidden():
-            if self.main_toolbar.layout():
-                m = self.main_toolbar.layout().contentsMargins()
-                self.main_toolbar.layout().setContentsMargins(m.left(), m.top(), 0, m.bottom())
-            return
-        self._license_badge.adjustSize()
+
         tb_w = self.main_toolbar.width()
         tb_h = self.main_toolbar.height()
-        b_w = self._license_badge.width()
-        b_h = self._license_badge.height()
-        self._license_badge.move(max(0, tb_w - b_w - 8), max(0, (tb_h - b_h) // 2))
-        self._license_badge.raise_()
+        right_offset = 8
+
+        # 1. License badge (pinned to the far right)
+        if hasattr(self, "_license_badge") and self._license_badge is not None and not self._license_badge.isHidden():
+            self._license_badge.adjustSize()
+            b_w = self._license_badge.width()
+            b_h = self._license_badge.height()
+            self._license_badge.move(max(0, tb_w - right_offset - b_w), max(0, (tb_h - b_h) // 2))
+            self._license_badge.raise_()
+            right_offset += b_w + 8
+
+        # 2. System status capsule (pinned immediately to the left of the license badge)
+        if hasattr(self, "status_bar_widget") and self.status_bar_widget is not None:
+            if getattr(self, "_status_widget_visible", True):
+                self.status_bar_widget.adjustSize()
+                sb_w = self.status_bar_widget.width()
+                sb_h = self.status_bar_widget.height()
+                self.status_bar_widget.move(max(0, tb_w - right_offset - sb_w), max(0, (tb_h - sb_h) // 2))
+                self.status_bar_widget.show()
+                self.status_bar_widget.raise_()
+                right_offset += sb_w + 8
+            else:
+                self.status_bar_widget.hide()
+
+        # Update toolbar layout contents margin so standard action buttons do not overlap
         if self.main_toolbar.layout():
             m = self.main_toolbar.layout().contentsMargins()
-            self.main_toolbar.layout().setContentsMargins(m.left(), m.top(), b_w + 12, m.bottom())
+            if m.right() != right_offset:
+                self.main_toolbar.layout().setContentsMargins(m.left(), m.top(), right_offset, m.bottom())
+
+    def _position_license_badge(self) -> None:
+        """Compatibility wrapper for _position_toolbar_right_widgets."""
+        self._position_toolbar_right_widgets()
 
     def _update_license_badge(self, state: object) -> None:
         from ..core.license_service import LicenseState

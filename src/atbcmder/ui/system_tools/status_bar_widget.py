@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt, Signal
 from PySide6.QtGui import QCloseEvent, QContextMenuEvent, QGuiApplication, QMouseEvent
 from PySide6.QtWidgets import (
     QFrame,
@@ -37,8 +37,8 @@ class StatusBarWidget(QWidget):
         super().__init__(parent)
         self._last_snapshot: Optional[StatusSnapshot] = None
 
-        self.setMinimumWidth(240)
-        self.setMaximumWidth(320)
+        self.setMinimumWidth(220)
+        self.setMaximumWidth(280)
         self.setFixedHeight(28)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
@@ -47,6 +47,10 @@ class StatusBarWidget(QWidget):
         # Initialize companion floating popup
         self._popup = StatusPopup(parent=None, anchor_widget=self)
         self._popup.open_full_requested.connect(self.open_full_requested.emit)
+
+    def sizeHint(self) -> QSize:
+        """Return preferred compact size."""
+        return QSize(250, 28)
 
     @property
     def popup(self) -> StatusPopup:
@@ -88,7 +92,7 @@ class StatusBarWidget(QWidget):
 
         layout = QHBoxLayout(self.container)
         layout.setContentsMargins(6, 2, 6, 2)
-        layout.setSpacing(5)
+        layout.setSpacing(4)
 
         # 1. CPU
         self.cpu_tag = QLabel(tr("CPU"))
@@ -139,6 +143,8 @@ class StatusBarWidget(QWidget):
         # 3. Network
         self.net_label = QLabel("↓0B ↑0B")
         self.net_label.setStyleSheet('font-size: 9px; font-family: "Menlo", "Monaco", monospace;')
+        self.net_label.setFixedWidth(75)
+        self.net_label.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
         layout.addWidget(self.net_label)
 
         self.setToolTip(tr("System Status (Click for details)"))

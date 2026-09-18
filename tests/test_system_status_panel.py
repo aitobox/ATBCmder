@@ -20,10 +20,7 @@ from atbcmder.ui.main_window import MainWindow
 from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
 
 
-@pytest.fixture(autouse=True)
-def _gc_cleanup():
-    yield
-    gc.collect()
+
 
 
 def test_main_window_has_status_widget(qapp, monkeypatch):

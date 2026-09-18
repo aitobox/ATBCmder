@@ -18,10 +18,7 @@ from atbcmder.ui.system_tools.status_bar_widget import StatusBarWidget
 from atbcmder.ui.system_tools.status_popup import StatusPopup
 
 
-@pytest.fixture(autouse=True)
-def _gc_cleanup():
-    yield
-    gc.collect()
+
 
 
 def test_status_bar_widget_update(qapp):

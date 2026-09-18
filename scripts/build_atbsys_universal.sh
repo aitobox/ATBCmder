@@ -8,11 +8,16 @@ mkdir -p "$TARGET_DIR"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
+SRC_DIR="$ROOT_DIR/src/atbsys-bridge"
+if [ ! -d "$SRC_DIR" ]; then
+    SRC_DIR="$ROOT_DIR/atbsys-bridge"
+fi
+
 echo "Building atbsys for darwin/arm64..."
-(cd "$ROOT_DIR/atbsys-bridge" && GOOS=darwin GOARCH=arm64 go build -ldflags="-s -w" -o "$TMP_DIR/atbsys-arm64" .)
+(cd "$SRC_DIR" && GOOS=darwin GOARCH=arm64 go build -ldflags="-s -w" -o "$TMP_DIR/atbsys-arm64" .)
 
 echo "Building atbsys for darwin/amd64..."
-(cd "$ROOT_DIR/atbsys-bridge" && GOOS=darwin GOARCH=amd64 go build -ldflags="-s -w" -o "$TMP_DIR/atbsys-amd64" .)
+(cd "$SRC_DIR" && GOOS=darwin GOARCH=amd64 go build -ldflags="-s -w" -o "$TMP_DIR/atbsys-amd64" .)
 
 OUTPUT_BIN="$TARGET_DIR/atbsys"
 echo "Packaging universal binary using lipo..."

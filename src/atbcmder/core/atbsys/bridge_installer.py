@@ -76,6 +76,7 @@ class AtbSysInstaller:
         repo_root = cls.find_repo_root()
         if repo_root:
             repo_candidates = [
+                repo_root / "src" / "atbsys-bridge" / BINARY_NAME,
                 repo_root / "atbsys-bridge" / BINARY_NAME,
                 repo_root / "bin" / BINARY_NAME,
                 repo_root / BINARY_NAME,
@@ -112,8 +113,14 @@ class AtbSysInstaller:
 
         build_script = repo_root / "scripts" / "build_atbsys.sh"
         univ_script = repo_root / "scripts" / "build_atbsys_universal.sh"
-        atbsys_src = repo_root / "atbsys-bridge" / "main.go"
-        return build_script.exists() or univ_script.exists() or atbsys_src.exists()
+        atbsys_src = repo_root / "src" / "atbsys-bridge" / "main.go"
+        atbsys_src_legacy = repo_root / "atbsys-bridge" / "main.go"
+        return (
+            build_script.exists()
+            or univ_script.exists()
+            or atbsys_src.exists()
+            or atbsys_src_legacy.exists()
+        )
 
     @classmethod
     def build_binary(cls, timeout_sec: int = 120, universal: bool = False) -> Path | None:
@@ -149,7 +156,9 @@ class AtbSysInstaller:
                     check=False,
                 )
             else:
-                atbsys_dir = repo_root / "atbsys-bridge"
+                atbsys_dir = repo_root / "src" / "atbsys-bridge"
+                if not atbsys_dir.exists():
+                    atbsys_dir = repo_root / "atbsys-bridge"
                 target_bin.parent.mkdir(parents=True, exist_ok=True)
                 logger.info("Compiling atbsys directly using go build...")
                 res = subprocess.run(
@@ -209,7 +218,9 @@ class AtbSysInstaller:
             proc.setWorkingDirectory(str(repo_root))
             proc.start(str(build_script), [])
         else:
-            atbsys_dir = repo_root / "atbsys-bridge"
+            atbsys_dir = repo_root / "src" / "atbsys-bridge"
+            if not atbsys_dir.exists():
+                atbsys_dir = repo_root / "atbsys-bridge"
             target_bin.parent.mkdir(parents=True, exist_ok=True)
             proc.setWorkingDirectory(str(atbsys_dir))
             proc.start("go", ["build", "-ldflags=-s -w", "-o", str(target_bin), "."])

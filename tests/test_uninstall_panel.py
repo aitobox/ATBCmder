@@ -176,6 +176,43 @@ def test_uninstall_panel_progress_and_completed_signals(qapp):
     assert panel.delete_button.isEnabled() is False
 
 
+def test_uninstall_panel_completed_remnants_only_keeps_app(qapp):
+    """Verify that completing remnants_only uninstallation does NOT remove app from table."""
+    from atbcmder.core.mole.bridge import MoleBridge
+
+    panel = UninstallPanel()
+    app = AppInfo(name="RetainedApp", bundle_id="com.retained.app", version="2.0", size_bytes=5000)
+    panel.populate_apps([app])
+    remnant = AppRemnant(path="/tmp/cache", size_bytes=200, category="Caches")
+    panel.display_preview(UninstallPreview(app=app, remnants=[remnant], total_bytes=5200))
+
+    panel._is_remnants_only = True
+    bridge = MoleBridge.instance()
+    bridge.uninstall_completed.emit("RetainedApp", 200, True)
+
+    assert panel.app_table.rowCount() == 1
+    assert panel.app_table.item(0, 0).text() == "RetainedApp"
+    assert panel.remnants_table.rowCount() == 0
+    assert panel.delete_button.isEnabled() is True
+    assert panel.remnants_only_button.isEnabled() is False
+
+
+def test_uninstall_panel_preview_mismatch_ignored(qapp):
+    """Verify that a preview for an app other than the currently selected one is ignored."""
+    panel = UninstallPanel()
+    app1 = AppInfo(name="App1", bundle_id="com.app1", version="1.0", size_bytes=1000)
+    app2 = AppInfo(name="App2", bundle_id="com.app2", version="1.0", size_bytes=2000)
+    panel.populate_apps([app1, app2])
+
+    panel._selected_app = app1
+    # Emit preview for app2
+    preview_other = UninstallPreview(app=app2, remnants=[], total_bytes=2000)
+    panel._on_preview_ready(preview_other)
+
+    # detail name should NOT be App2
+    assert panel.detail_name_label.text() != "App2"
+
+
 def test_main_window_uninstall_app_menu(qapp):
     """Verify MainWindow has Uninstall App... action in Tools menu and cmd_UninstallApp."""
     from atbcmder.ui.main_window import MainWindow
@@ -190,3 +227,4 @@ def test_main_window_uninstall_app_menu(qapp):
     win.close()
     win.deleteLater()
     qapp.processEvents()
+

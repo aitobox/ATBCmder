@@ -51,6 +51,7 @@ class UninstallPanel(QDialog):
         self._current_preview: Optional[UninstallPreview] = None
         self._selected_app: Optional[AppInfo] = None
         self._is_uninstalling: bool = False
+        self._is_remnants_only: bool = False
         self._bridge_connected: bool = False
 
         self._init_ui()
@@ -358,10 +359,35 @@ class UninstallPanel(QDialog):
         self.progress_bar.setRange(0, 0)
 
         bridge = MoleBridge.instance()
-        target = app.bundle_id if app.bundle_id else app.name
+        try:
+            bridge.cancel_uninstall()
+        except Exception:
+            pass
+
+        if app.path and os.path.exists(app.path) and app.path.endswith(".app"):
+            target = app.path
+        elif app.bundle_id:
+            target = app.bundle_id
+        else:
+            target = app.name
         bridge.run_uninstall_preview(target)
 
     def _on_preview_ready(self, preview: UninstallPreview) -> None:
+        if not self._selected_app:
+            return
+
+        target_match = False
+        if preview.app:
+            if preview.app.bundle_id and self._selected_app.bundle_id and preview.app.bundle_id == self._selected_app.bundle_id:
+                target_match = True
+            elif preview.app.name and preview.app.name == self._selected_app.name:
+                target_match = True
+            elif preview.app.path and preview.app.path == self._selected_app.path:
+                target_match = True
+
+        if not target_match:
+            return
+
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100)
         self.step_label.setText(tr("Preview ready for %1.").replace("%1", preview.app.name))
@@ -469,9 +495,15 @@ class UninstallPanel(QDialog):
             return
 
         app = self._current_preview.app if self._current_preview and self._current_preview.app.name else self._selected_app
-        target = app.bundle_id if app.bundle_id else (app.path if app.path else app.name)
+        if app.path and os.path.exists(app.path) and app.path.endswith(".app"):
+            target = app.path
+        elif app.bundle_id:
+            target = app.bundle_id
+        else:
+            target = app.name
 
         self._is_uninstalling = True
+        self._is_remnants_only = remnants_only
         self.delete_button.setEnabled(False)
         self.remnants_only_button.setEnabled(False)
         self.refresh_button.setEnabled(False)
@@ -508,23 +540,44 @@ class UninstallPanel(QDialog):
 
         if success:
             freed_str = format_bytes(freed_bytes)
-            self.step_label.setText(
-                tr("Successfully uninstalled %1 (freed %2).").replace("%1", app_name).replace(
-                    "%2", freed_str
+            if self._is_remnants_only:
+                self.step_label.setText(
+                    tr("Successfully removed remnants for %1 (freed %2).").replace(
+                        "%1", app_name
+                    ).replace("%2", freed_str)
                 )
-            )
-            # Remove uninstalled app from our list and table
-            self._apps = [a for a in self._apps if a.name != app_name and a.bundle_id != app_name]
-            self.populate_apps(self._apps)
+                self.remnants_table.setRowCount(0)
+                if self._current_preview:
+                    self._current_preview.remnants = []
+                    self._current_preview.total_bytes = self._current_preview.app.size_bytes
+                    self.total_footprint_label.setText(
+                        tr("Total Disk Footprint: %1 (%2 remnants)").replace(
+                            "%1", self._current_preview.app.human_size
+                        ).replace("%2", "0")
+                    )
+                self.delete_button.setEnabled(True)
+                self.remnants_only_button.setEnabled(False)
+            else:
+                self.step_label.setText(
+                    tr("Successfully uninstalled %1 (freed %2).").replace("%1", app_name).replace(
+                        "%2", freed_str
+                    )
+                )
+                # Remove uninstalled app from our list and table
+                self._apps = [
+                    a for a in self._apps
+                    if a.name != app_name and a.bundle_id != app_name and a.path != app_name
+                ]
+                self.populate_apps(self._apps)
 
-            # Clear details
-            self.detail_name_label.setText(tr("Uninstalled %1").replace("%1", app_name))
-            self.detail_bundle_label.setText("")
-            self.detail_path_label.setText("")
-            self.total_footprint_label.setText(tr("Reclaimed: %1").replace("%1", freed_str))
-            self.remnants_table.setRowCount(0)
-            self._current_preview = None
-            self._selected_app = None
+                # Clear details
+                self.detail_name_label.setText(tr("Uninstalled %1").replace("%1", app_name))
+                self.detail_bundle_label.setText("")
+                self.detail_path_label.setText("")
+                self.total_footprint_label.setText(tr("Reclaimed: %1").replace("%1", freed_str))
+                self.remnants_table.setRowCount(0)
+                self._current_preview = None
+                self._selected_app = None
         else:
             self.step_label.setText(tr("Uninstallation of %1 encountered an error.").replace("%1", app_name))
             QMessageBox.warning(

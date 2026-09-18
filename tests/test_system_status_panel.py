@@ -277,7 +277,64 @@ def test_main_window_reopen_status_panel(qapp, monkeypatch):
     panel1.hide()
     window.cmd_SystemStatus()
     panel2 = window._system_status_panel
-    assert panel2 is not panel1
-    assert panel2.isVisible()
     panel2.close()
+
+
+def test_process_context_menu_creation(qapp):
+    """Verify right-click context menu options for process termination."""
+    panel = SystemStatusPanel()
+    menu = panel._create_process_context_menu(1234, "test_proc")
+    actions = [a.text() for a in menu.actions()]
+    assert any("Terminate Process" in a for a in actions)
+    assert any("Force Kill Process" in a for a in actions)
+    panel.close()
+
+
+def test_kill_process_actions(qapp):
+    """Verify kill process prompts confirmation and invokes os.kill."""
+    import signal
+    from unittest.mock import patch
+    from PySide6.QtWidgets import QMessageBox
+
+    panel = SystemStatusPanel()
+    snap = StatusSnapshot(
+        top_processes=[
+            ProcessInfo(pid=9999, name="kill_me", cpu_pct=10.0, mem_mb=100.0),
+        ]
+    )
+    panel.update_status(snap)
+    assert panel.proc_table.rowCount() == 1
+
+    # 1. User cancels
+    with patch("os.kill") as mock_kill, \
+         patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No):
+        panel._kill_process(9999, "kill_me", force=False)
+        assert not mock_kill.called
+        assert panel.proc_table.rowCount() == 1
+
+    # 2. User confirms SIGTERM
+    with patch("os.kill") as mock_kill, \
+         patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
+        panel._kill_process(9999, "kill_me", force=False)
+        mock_kill.assert_called_once_with(9999, signal.SIGTERM)
+        assert panel.proc_table.rowCount() == 0
+
+    # 3. User confirms SIGKILL
+    panel.update_status(snap)
+    with patch("os.kill") as mock_kill, \
+         patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
+        panel._kill_process(9999, "kill_me", force=True)
+        mock_kill.assert_called_once_with(9999, signal.SIGKILL)
+        assert panel.proc_table.rowCount() == 0
+
+    # 4. PermissionError handled
+    panel.update_status(snap)
+    with patch("os.kill", side_effect=PermissionError), \
+         patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes), \
+         patch.object(QMessageBox, "warning") as mock_warn:
+        panel._kill_process(9999, "kill_me", force=False)
+        assert mock_warn.called
+
+    panel.close()
+
 

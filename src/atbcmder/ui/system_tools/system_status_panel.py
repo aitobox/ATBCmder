@@ -9,9 +9,11 @@ from __future__ import annotations
 
 from collections import deque
 import logging
+import os
+import signal
 from typing import Optional
 
-from PySide6.QtCore import QPointF, QRect, Qt, Signal
+from PySide6.QtCore import QPoint, QPointF, QRect, Qt, Signal
 from PySide6.QtGui import (
     QBrush,
     QColor,
@@ -30,6 +32,8 @@ from PySide6.QtWidgets import (
     QHeaderView,
     QLabel,
     QLineEdit,
+    QMenu,
+    QMessageBox,
     QProgressBar,
     QPushButton,
     QScrollArea,
@@ -468,10 +472,84 @@ class SystemStatusPanel(QDialog):
         self.proc_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.proc_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.proc_table.setSortingEnabled(True)
+        self.proc_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.proc_table.customContextMenuRequested.connect(self._show_process_context_menu)
 
         layout.addWidget(self.proc_table)
 
         return box
+
+    def _create_process_context_menu(self, pid: int, name: str) -> QMenu:
+        """Create right-click context menu for terminating or force-killing a process."""
+        menu = QMenu(self)
+        act_term = menu.addAction(tr("Terminate Process (SIGTERM)"))
+        act_term.triggered.connect(lambda: self._kill_process(pid, name, force=False))
+        act_kill = menu.addAction(tr("Force Kill Process (SIGKILL)"))
+        act_kill.triggered.connect(lambda: self._kill_process(pid, name, force=True))
+        return menu
+
+    def _show_process_context_menu(self, pos: QPoint) -> None:
+        item = self.proc_table.itemAt(pos)
+        if not item:
+            return
+        row = item.row()
+        pid_item = self.proc_table.item(row, 0)
+        name_item = self.proc_table.item(row, 1)
+        if not pid_item or not name_item:
+            return
+
+        try:
+            pid = int(pid_item.text())
+        except ValueError:
+            return
+        name = name_item.text()
+
+        menu = self._create_process_context_menu(pid, name)
+        menu.exec(self.proc_table.viewport().mapToGlobal(pos))
+
+    def _kill_process(self, pid: int, name: str, force: bool = False) -> None:
+        title = tr("Force Kill Process") if force else tr("Terminate Process")
+        prompt = (
+            tr("Are you sure you want to force kill process '%1' (PID: %2)?").replace("%1", name).replace("%2", str(pid))
+            if force else
+            tr("Are you sure you want to terminate process '%1' (PID: %2)?").replace("%1", name).replace("%2", str(pid))
+        )
+        reply = QMessageBox.question(
+            self,
+            title,
+            prompt,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if reply != QMessageBox.StandardButton.Yes:
+            return
+
+        try:
+            sig = signal.SIGKILL if force else signal.SIGTERM
+            os.kill(pid, sig)
+            for r in range(self.proc_table.rowCount()):
+                it = self.proc_table.item(r, 0)
+                if it and it.text() == str(pid):
+                    self.proc_table.removeRow(r)
+                    break
+        except ProcessLookupError:
+            for r in range(self.proc_table.rowCount()):
+                it = self.proc_table.item(r, 0)
+                if it and it.text() == str(pid):
+                    self.proc_table.removeRow(r)
+                    break
+        except PermissionError:
+            QMessageBox.warning(
+                self,
+                tr("Permission Denied"),
+                tr("Could not terminate process '%1' (PID: %2): Permission denied.").replace("%1", name).replace("%2", str(pid)),
+            )
+        except OSError as exc:
+            QMessageBox.warning(
+                self,
+                tr("Error"),
+                tr("Could not terminate process '%1': %2").replace("%1", name).replace("%2", str(exc)),
+            )
 
     # -------------------------------------------------------------------------
     # Update & Event Handlers

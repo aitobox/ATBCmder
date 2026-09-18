@@ -6,7 +6,7 @@ import pytest
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtWidgets import QDialog, QMenu, QMessageBox
 
-from atbcmder.core.mole.schemas import AnalyzeNode, AnalyzeTree
+from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree
 from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
 from atbcmder.ui.system_tools.disk_analyze_panel import DiskAnalyzePanel, DiskTreeModel
 
@@ -135,13 +135,13 @@ def test_disk_analyze_panel_actions_and_signals(qapp):
 
 
 def test_disk_analyze_panel_bridge_integration(qapp, tmp_path):
-    """Verify DiskAnalyzePanel triggers MoleBridge.run_analyze and handles analyze_ready."""
+    """Verify DiskAnalyzePanel triggers AtbSysBridge.run_analyze and handles analyze_ready."""
     test_dir = tmp_path / "test_dir"
     test_dir.mkdir()
     target_str = str(test_dir)
 
     panel = DiskAnalyzePanel(target_path=str(tmp_path))
-    with patch("atbcmder.core.mole.bridge.MoleBridge.run_analyze", return_value=True) as mock_run:
+    with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_analyze", return_value=True) as mock_run:
         panel.start_analyze(target_str)
         mock_run.assert_called_once_with(target_str)
         assert panel.progress_bar.isVisible() or panel.progress_bar.maximum() == 0
@@ -152,8 +152,8 @@ def test_disk_analyze_panel_bridge_integration(qapp, tmp_path):
         total_bytes=2048,
         nodes=[AnalyzeNode(path=os.path.join(target_str, "file.bin"), bytes=2048, is_file=True)],
     )
-    from atbcmder.core.mole.bridge import MoleBridge
-    MoleBridge.instance().analyze_ready.emit(tree)
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    AtbSysBridge.instance().analyze_ready.emit(tree)
 
     assert panel.tree_view.model().rowCount() == 1
     assert panel.path_bar.text() == target_str

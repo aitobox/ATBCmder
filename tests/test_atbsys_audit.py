@@ -1,15 +1,15 @@
-"""Tests for Mole system operations audit logging."""
+"""Tests for ATBSys system operations audit logging."""
 
 import os
 from pathlib import Path
 import pytest
 
-from atbcmder.core.mole.audit import (
+from atbcmder.core.atbsys.audit import (
     get_operations_log_path,
     log_clean_operation,
     log_uninstall_operation,
 )
-from atbcmder.core.mole.schemas import CleanCategory
+from atbcmder.core.atbsys.schemas import CleanCategory
 
 
 def test_get_operations_log_path(tmp_path, monkeypatch):
@@ -22,7 +22,7 @@ def test_get_operations_log_path(tmp_path, monkeypatch):
 def test_log_clean_operation(tmp_path, monkeypatch):
     """Verify clean operation creates structured log entry with freed bytes and categories."""
     target_log = tmp_path / "operations.log"
-    monkeypatch.setattr("atbcmder.core.mole.audit.get_operations_log_path", lambda: target_log)
+    monkeypatch.setattr("atbcmder.core.atbsys.audit.get_operations_log_path", lambda: target_log)
 
     cats = [
         CleanCategory(id="caches", name="System Caches", risk="safe", items=12, size_bytes=1048576, paths=["/tmp/c1"]),
@@ -43,7 +43,7 @@ def test_log_clean_operation(tmp_path, monkeypatch):
 def test_log_uninstall_operation(tmp_path, monkeypatch):
     """Verify uninstall operation records app metadata, remnant count, and whether remnants_only."""
     target_log = tmp_path / "operations.log"
-    monkeypatch.setattr("atbcmder.core.mole.audit.get_operations_log_path", lambda: target_log)
+    monkeypatch.setattr("atbcmder.core.atbsys.audit.get_operations_log_path", lambda: target_log)
 
     # Full uninstall
     log_uninstall_operation(

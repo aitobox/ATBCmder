@@ -1,12 +1,12 @@
-"""End-to-End Integration and i18n tests for Mole system tools in ATBCmder."""
+"""End-to-End Integration and i18n tests for ATBSys system tools in ATBCmder."""
 
 from unittest.mock import MagicMock, patch
 import pytest
 from PySide6.QtCore import Qt
 
 from atbcmder.core import i18n
-from atbcmder.core.mole.bridge import MoleBridge
-from atbcmder.core.mole.schemas import (
+from atbcmder.core.atbsys.bridge import AtbSysBridge
+from atbcmder.core.atbsys.schemas import (
     AppInfo,
     CleanCategory,
     CpuInfo,
@@ -23,7 +23,7 @@ from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
 from atbcmder.ui.system_tools.uninstall_panel import UninstallPanel
 
 
-def test_mole_e2e_main_window_subsystem_initialization(qapp):
+def test_atbsys_e2e_main_window_subsystem_initialization(qapp):
     """Verify MainWindow integrates StatusBarWidget, Tools menu items, and commands."""
     i18n.setup(language="en")
     win = MainWindow()
@@ -62,9 +62,9 @@ def test_mole_e2e_main_window_subsystem_initialization(qapp):
     qapp.processEvents()
 
 
-def test_mole_e2e_bridge_signals_to_ui(qapp):
-    """Verify MoleBridge data updates flow directly into UI components."""
-    bridge = MoleBridge.instance()
+def test_atbsys_e2e_bridge_signals_to_ui(qapp):
+    """Verify AtbSysBridge data updates flow directly into UI components."""
+    bridge = AtbSysBridge.instance()
     widget = StatusBarWidget()
 
     # Status snapshot with typed models
@@ -87,7 +87,7 @@ def test_mole_e2e_bridge_signals_to_ui(qapp):
     qapp.processEvents()
 
 
-def test_mole_i18n_translation_loading():
+def test_atbsys_i18n_translation_loading():
     """Verify zh_CN translations are loaded and tr() returns translated text."""
     # Setup zh_CN language
     i18n.setup(language="zh_CN")

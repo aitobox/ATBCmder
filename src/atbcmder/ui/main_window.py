@@ -609,13 +609,14 @@ class MainWindow(QMainWindow):
         self._clean_panel = None
         self._uninstall_panel = None
 
-        # MoleBridge system status monitoring
-        from atbcmder.core.mole.bridge import MoleBridge
-        self._mole_bridge = MoleBridge.instance()
-        self._mole_bridge.status_updated.connect(self.status_bar_widget.update_status)
+        # ATBSys system status monitoring
+        from atbcmder.core.atbsys.bridge import AtbSysBridge
+        self._atbsys_bridge = AtbSysBridge.instance()
+        self._mole_bridge = self._atbsys_bridge  # compatibility alias
+        self._atbsys_bridge.status_updated.connect(self.status_bar_widget.update_status)
         self.status_bar_widget.open_full_requested.connect(self._open_system_status_panel)
         self.status_bar_widget.hide_requested.connect(self._on_status_widget_hide_requested)
-        self._mole_bridge.start_status_watch()
+        self._atbsys_bridge.start_status_watch()
 
         # Initialize menu actions
         self._init_menu()
@@ -7370,12 +7371,12 @@ class MainWindow(QMainWindow):
                 if getattr(tab, "model", None):
                     tab.model.shutdown()
 
-        # Stop MoleBridge and system tools
+        # Stop AtbSysBridge and system tools
         try:
-            from atbcmder.core.mole.bridge import MoleBridge
-            MoleBridge.instance().stop_all()
+            from atbcmder.core.atbsys.bridge import AtbSysBridge
+            AtbSysBridge.instance().stop_all()
         except Exception as e:
-            logger.debug("Failed to stop MoleBridge on exit: %s", e)
+            logger.debug("Failed to stop AtbSysBridge on exit: %s", e)
 
         if hasattr(self, "_system_status_panel") and self._system_status_panel:
             try:

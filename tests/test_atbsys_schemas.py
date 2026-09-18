@@ -1,6 +1,6 @@
-"""Tests for Mole system tools dataclass schemas."""
+"""Tests for ATBSys system tools dataclass schemas."""
 
-from atbcmder.core.mole.schemas import (
+from atbcmder.core.atbsys.schemas import (
     AppInfo,
     AppRemnant,
     AnalyzeNode,

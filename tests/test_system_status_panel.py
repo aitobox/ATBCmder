@@ -6,7 +6,7 @@ import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QTableWidgetItem
 
-from atbcmder.core.mole.schemas import (
+from atbcmder.core.atbsys.schemas import (
     BatteryInfo,
     CpuInfo,
     DiskInfo,
@@ -26,8 +26,8 @@ from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
 def test_main_window_has_status_widget(qapp, monkeypatch):
     """Verify status bar widget is mounted on main toolbar and visible."""
     # Prevent background process spawning during test
-    from atbcmder.core.mole.bridge import MoleBridge
-    monkeypatch.setattr(MoleBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
     window = MainWindow()
     assert hasattr(window, "status_bar_widget")
@@ -42,8 +42,8 @@ def test_main_window_has_status_widget(qapp, monkeypatch):
 
 def test_main_window_status_widget_visibility_and_toggle(qapp, monkeypatch):
     """Verify status widget can be hidden via hide_requested and restored via cmd_VisSystemStatus."""
-    from atbcmder.core.mole.bridge import MoleBridge
-    monkeypatch.setattr(MoleBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
     window = MainWindow()
     window.show()
@@ -67,8 +67,8 @@ def test_main_window_status_widget_visibility_and_toggle(qapp, monkeypatch):
 
 def test_main_window_tools_menu_and_action(qapp, monkeypatch):
     """Verify Tools menu contains System Status action with shortcut."""
-    from atbcmder.core.mole.bridge import MoleBridge
-    monkeypatch.setattr(MoleBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
     window = MainWindow()
     menubar = window.menuBar()
@@ -92,8 +92,8 @@ def test_main_window_tools_menu_and_action(qapp, monkeypatch):
 
 def test_main_window_opens_status_panel_from_menu(qapp, monkeypatch):
     """Verify triggering System Status action opens SystemStatusPanel."""
-    from atbcmder.core.mole.bridge import MoleBridge
-    monkeypatch.setattr(MoleBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
     window = MainWindow()
     assert window._system_status_panel is None or not window._system_status_panel.isVisible()
@@ -106,8 +106,8 @@ def test_main_window_opens_status_panel_from_menu(qapp, monkeypatch):
 
 def test_main_window_opens_status_panel_from_status_widget(qapp, monkeypatch):
     """Verify emitting open_full_requested from StatusBarWidget opens SystemStatusPanel."""
-    from atbcmder.core.mole.bridge import MoleBridge
-    monkeypatch.setattr(MoleBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
     window = MainWindow()
     window.status_bar_widget.open_full_requested.emit()
@@ -116,10 +116,10 @@ def test_main_window_opens_status_panel_from_status_widget(qapp, monkeypatch):
     window._system_status_panel.close()
 
 
-def test_main_window_mole_bridge_wiring(qapp, monkeypatch):
-    """Verify MoleBridge.status_updated feeds into status_bar_widget."""
-    from atbcmder.core.mole.bridge import MoleBridge
-    bridge = MoleBridge.instance()
+def test_main_window_atbsys_bridge_wiring(qapp, monkeypatch):
+    """Verify AtbSysBridge.status_updated feeds into status_bar_widget."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    bridge = AtbSysBridge.instance()
     monkeypatch.setattr(bridge, "start_status_watch", MagicMock(return_value=True))
 
     window = MainWindow()
@@ -135,10 +135,10 @@ def test_main_window_mole_bridge_wiring(qapp, monkeypatch):
     assert "75%" in window.status_bar_widget.mem_label.text()
 
 
-def test_main_window_close_stops_mole_bridge(qapp, monkeypatch):
-    """Verify closing MainWindow invokes MoleBridge.stop_all."""
-    from atbcmder.core.mole.bridge import MoleBridge
-    bridge = MoleBridge.instance()
+def test_main_window_close_stops_atbsys_bridge(qapp, monkeypatch):
+    """Verify closing MainWindow invokes AtbSysBridge.stop_all."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    bridge = AtbSysBridge.instance()
     stop_all_mock = MagicMock()
     monkeypatch.setattr(bridge, "stop_all", stop_all_mock)
     monkeypatch.setattr(bridge, "start_status_watch", MagicMock(return_value=True))
@@ -287,8 +287,8 @@ def test_system_status_panel_tables_read_only(qapp):
 
 def test_main_window_reopen_status_panel(qapp, monkeypatch):
     """Verify MainWindow reuses visible panel or recreates hidden panel cleanly."""
-    from atbcmder.core.mole.bridge import MoleBridge
-    monkeypatch.setattr(MoleBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
     window = MainWindow()
     window.cmd_SystemStatus()

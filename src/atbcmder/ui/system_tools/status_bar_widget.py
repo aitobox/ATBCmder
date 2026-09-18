@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.mole.schemas import StatusSnapshot
+from atbcmder.core.atbsys.schemas import StatusSnapshot
 from atbcmder.ui.system_tools.status_popup import StatusPopup, format_rate_compact, get_threshold_color
 
 logger = logging.getLogger(__name__)
@@ -273,10 +273,10 @@ class StatusBarWidget(QWidget):
 
     def _create_context_menu(self) -> QMenu:
         """Create and populate the right-click context menu."""
-        from atbcmder.core.mole.bridge import MoleBridge
+        from atbcmder.core.atbsys.bridge import AtbSysBridge
 
         menu = QMenu(self)
-        bridge = MoleBridge.instance()
+        bridge = AtbSysBridge.instance()
 
         if bridge.is_status_watching():
             act_toggle = menu.addAction(tr("Pause Monitoring"))

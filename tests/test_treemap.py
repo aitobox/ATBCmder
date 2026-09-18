@@ -5,7 +5,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QMouseEvent, QPixmap
 from PySide6.QtWidgets import QWidget
 
-from atbcmder.core.mole.schemas import AnalyzeNode, AnalyzeTree
+from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree
 from atbcmder.ui.system_tools.treemap_widget import (
     TreemapItem,
     TreemapWidget,

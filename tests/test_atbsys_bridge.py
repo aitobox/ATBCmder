@@ -1,4 +1,4 @@
-"""Comprehensive unit tests for MoleBridge QProcess controller and MoleBridgeInstaller."""
+"""Comprehensive unit tests for AtbSysBridge QProcess controller and AtbSysInstaller."""
 
 from pathlib import Path
 import json
@@ -10,9 +10,9 @@ from unittest.mock import MagicMock, patch
 import pytest
 from PySide6.QtCore import QByteArray, QProcess
 
-from atbcmder.core.mole.bridge import MoleBridge
-from atbcmder.core.mole.bridge_installer import MoleBridgeInstaller
-from atbcmder.core.mole.schemas import (
+from atbcmder.core.atbsys.bridge import AtbSysBridge
+from atbcmder.core.atbsys.bridge_installer import AtbSysInstaller
+from atbcmder.core.atbsys.schemas import (
     AnalyzeNode,
     AnalyzeTree,
     AppInfo,
@@ -24,9 +24,9 @@ from atbcmder.core.mole.schemas import (
 )
 
 
-def test_mole_bridge_process_line_emits_signal(qapp):
+def test_atbsys_bridge_process_line_emits_signal(qapp):
     """Verify single status line parsing emits status_updated signal."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     received = []
     bridge.status_updated.connect(lambda s: received.append(s))
 
@@ -53,7 +53,7 @@ def test_clean_result_human_size_alias():
 
 def test_status_stdout_chunking_and_buffering(qapp):
     """Verify line buffering correctly reconstructs JSON lines across chunks."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     received: list[StatusSnapshot] = []
     bridge.status_updated.connect(lambda s: received.append(s))
 
@@ -84,7 +84,7 @@ def test_status_stdout_chunking_and_buffering(qapp):
 
 def test_status_invalid_json_line_resilience(qapp):
     """Verify non-JSON or corrupted status lines are ignored without crashing."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     received = []
     bridge.status_updated.connect(lambda s: received.append(s))
 
@@ -95,7 +95,7 @@ def test_status_invalid_json_line_resilience(qapp):
 
 def test_status_crash_recovery_up_to_3_retries(qapp):
     """Verify status process restarts up to 3 times on abnormal exit, then reports unavailable."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     bridge._status_watch_requested = True
     bridge._status_crash_retries = 0
 
@@ -137,7 +137,7 @@ def test_status_crash_recovery_up_to_3_retries(qapp):
 
 def test_status_successful_line_resets_crash_counter(qapp):
     """Verify receiving a valid status line resets crash retries counter."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     bridge._status_crash_retries = 2
 
     line = '{"type":"status","ts":100,"cpu":{"usage":25.0}}'
@@ -148,7 +148,7 @@ def test_status_successful_line_resets_crash_counter(qapp):
 
 def test_status_intentional_stop_prevents_retry(qapp):
     """Verify calling stop_status_watch prevents auto-retry on process exit."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     bridge._status_watch_requested = True
 
     mock_proc = MagicMock()
@@ -168,7 +168,7 @@ def test_status_intentional_stop_prevents_retry(qapp):
 
 def test_status_failed_to_start_emits_error(qapp):
     """Verify ProcessError.FailedToStart emits bridge_unavailable."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     bridge._status_watch_requested = True
 
     errors = []
@@ -185,10 +185,10 @@ def test_status_failed_to_start_emits_error(qapp):
 
 def test_run_analyze_cancels_previous(qapp, tmp_path):
     """Verify run_analyze cancels active analyze process before starting new one."""
-    fake_bin = tmp_path / "mole-bridge"
+    fake_bin = tmp_path / "atbsys"
     fake_bin.touch(mode=0o755)
 
-    bridge = MoleBridge(binary_path=fake_bin)
+    bridge = AtbSysBridge(binary_path=fake_bin)
     old_proc = MagicMock()
     old_proc.state.return_value = QProcess.ProcessState.Running
     bridge._analyze_process = old_proc
@@ -203,7 +203,7 @@ def test_run_analyze_cancels_previous(qapp, tmp_path):
 
 def test_analyze_output_parsing_and_emission(qapp):
     """Verify _handle_analyze_output emits analyze_ready with AnalyzeTree."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     received = []
     bridge.analyze_ready.connect(lambda tree: received.append(tree))
 
@@ -229,7 +229,7 @@ def test_analyze_output_parsing_and_emission(qapp):
 
 def test_clean_scan_output_parsing(qapp):
     """Verify clean dry-run output correctly emits clean_scan_completed."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     received = []
     bridge.clean_scan_completed.connect(lambda cats: received.append(cats))
 
@@ -259,7 +259,7 @@ def test_clean_scan_output_parsing(qapp):
 
 def test_clean_progress_and_completed_emission(qapp):
     """Verify streaming clean execution lines emit clean_progress and clean_completed."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     progresses = []
     completed = []
     bridge.clean_progress.connect(lambda done, tot, freed: progresses.append((done, tot, freed)))
@@ -280,7 +280,7 @@ def test_clean_progress_and_completed_emission(qapp):
 
 def test_uninstall_list_parsing(qapp):
     """Verify uninstall list output emits uninstall_apps_loaded."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     received = []
     bridge.uninstall_apps_loaded.connect(lambda apps: received.append(apps))
 
@@ -307,7 +307,7 @@ def test_uninstall_list_parsing(qapp):
 
 def test_uninstall_preview_and_progress(qapp):
     """Verify uninstall preview and execution progress parsing."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     preview_received = []
     progress_received = []
     completed_received = []
@@ -341,7 +341,7 @@ def test_uninstall_preview_and_progress(qapp):
 
 def test_bridge_unavailable_when_binary_missing(qapp, monkeypatch):
     """Verify operations emit bridge_unavailable if binary cannot be resolved."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     monkeypatch.setattr(bridge, "get_binary_path", lambda: None)
 
     unavailable = []
@@ -355,22 +355,22 @@ def test_bridge_unavailable_when_binary_missing(qapp, monkeypatch):
 
 
 def test_installer_find_binary_env_override(tmp_path, monkeypatch):
-    """Verify MOLE_BRIDGE_BIN environment variable takes highest priority."""
-    fake_bin = tmp_path / "custom-mole-bridge"
+    """Verify ATBSYS_BIN environment variable takes highest priority."""
+    fake_bin = tmp_path / "custom-atbsys"
     fake_bin.touch(mode=0o755)
 
-    monkeypatch.setenv("MOLE_BRIDGE_BIN", str(fake_bin))
-    resolved = MoleBridgeInstaller.find_binary()
+    monkeypatch.setenv("ATBSYS_BIN", str(fake_bin))
+    resolved = AtbSysInstaller.find_binary()
     assert resolved == fake_bin.resolve()
 
 
 def test_installer_find_binary_frozen_app_bundle(tmp_path, monkeypatch):
     """Verify frozen app bundle binaries take precedence over local user share."""
-    monkeypatch.delenv("MOLE_BRIDGE_BIN", raising=False)
+    monkeypatch.delenv("ATBSYS_BIN", raising=False)
 
     # Setup simulated app bundle structure:
     # ATBCmder.app/Contents/MacOS/ATBCmder (executable)
-    # ATBCmder.app/Contents/Resources/bin/mole-bridge (bundled tool)
+    # ATBCmder.app/Contents/Resources/bin/atbsys (bundled tool)
     app_dir = tmp_path / "ATBCmder.app" / "Contents"
     macos_dir = app_dir / "MacOS"
     res_bin_dir = app_dir / "Resources" / "bin"
@@ -380,12 +380,12 @@ def test_installer_find_binary_frozen_app_bundle(tmp_path, monkeypatch):
     fake_exe = macos_dir / "ATBCmder"
     fake_exe.touch(mode=0o755)
 
-    bundled_bin = res_bin_dir / "mole-bridge"
+    bundled_bin = res_bin_dir / "atbsys"
     bundled_bin.touch(mode=0o755)
 
     # Also simulate local user share binary
     fake_home = tmp_path / "home"
-    local_bin = fake_home / ".local" / "share" / "atbcmder" / "bin" / "mole-bridge"
+    local_bin = fake_home / ".local" / "share" / "atbcmder" / "bin" / "atbsys"
     local_bin.parent.mkdir(parents=True)
     local_bin.touch(mode=0o755)
 
@@ -393,7 +393,7 @@ def test_installer_find_binary_frozen_app_bundle(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "executable", str(fake_exe))
     monkeypatch.setattr(sys, "frozen", True, raising=False)
 
-    resolved = MoleBridgeInstaller.find_binary()
+    resolved = AtbSysInstaller.find_binary()
     assert resolved == bundled_bin.resolve()
 
 
@@ -403,38 +403,38 @@ def test_installer_universal_build_selection(tmp_path, monkeypatch):
     scripts_dir = repo_dir / "scripts"
     scripts_dir.mkdir(parents=True)
 
-    univ_script = scripts_dir / "build_mole_bridge_universal.sh"
+    univ_script = scripts_dir / "build_atbsys_universal.sh"
     univ_script.touch(mode=0o755)
-    std_script = scripts_dir / "build_mole_bridge.sh"
+    std_script = scripts_dir / "build_atbsys.sh"
     std_script.touch(mode=0o755)
 
-    monkeypatch.setattr(MoleBridgeInstaller, "find_repo_root", lambda: repo_dir)
-    monkeypatch.setattr(MoleBridgeInstaller, "can_build", lambda: True)
+    monkeypatch.setattr(AtbSysInstaller, "find_repo_root", lambda: repo_dir)
+    monkeypatch.setattr(AtbSysInstaller, "can_build", lambda: True)
 
-    with patch("subprocess.run") as mock_run, patch.object(MoleBridgeInstaller, "find_binary", return_value=Path("/mock/bin")):
+    with patch("subprocess.run") as mock_run, patch.object(AtbSysInstaller, "find_binary", return_value=Path("/mock/bin")):
         mock_run.return_value.returncode = 0
-        MoleBridgeInstaller.build_binary(universal=True)
+        AtbSysInstaller.build_binary(universal=True)
         assert mock_run.call_args[0][0] == [str(univ_script)]
 
-        MoleBridgeInstaller.build_binary(universal=False)
+        AtbSysInstaller.build_binary(universal=False)
         assert mock_run.call_args[0][0] == [str(std_script)]
 
 
 def test_installer_ensure_available_triggers_build_if_needed(tmp_path, monkeypatch):
     """Verify ensure_available calls build_binary if binary is missing and auto_build is True."""
-    monkeypatch.setattr(MoleBridgeInstaller, "find_binary", lambda: None)
-    monkeypatch.setattr(MoleBridgeInstaller, "can_build", lambda: True)
+    monkeypatch.setattr(AtbSysInstaller, "find_binary", lambda: None)
+    monkeypatch.setattr(AtbSysInstaller, "can_build", lambda: True)
 
-    built_bin = tmp_path / "built-mole-bridge"
-    monkeypatch.setattr(MoleBridgeInstaller, "build_binary", lambda: built_bin)
+    built_bin = tmp_path / "built-atbsys"
+    monkeypatch.setattr(AtbSysInstaller, "build_binary", lambda: built_bin)
 
-    res = MoleBridgeInstaller.ensure_available(auto_build=True)
+    res = AtbSysInstaller.ensure_available(auto_build=True)
     assert res == built_bin
 
 
 def test_stop_all_and_shutdown(qapp):
     """Verify stop_all and shutdown invoke all individual cancel methods."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     with patch.object(bridge, "stop_status_watch") as mock_status, \
          patch.object(bridge, "cancel_analyze") as mock_analyze, \
          patch.object(bridge, "cancel_clean") as mock_clean, \
@@ -450,23 +450,23 @@ def test_stop_all_and_shutdown(qapp):
         mock_all.assert_called_once()
 
 
-def test_mole_bridge_live_binary_resolution():
-    """Verify live discovery of mole-bridge on local development system."""
-    bin_path = MoleBridgeInstaller.ensure_available(auto_build=False)
+def test_atbsys_bridge_live_binary_resolution():
+    """Verify live discovery of atbsys on local development system."""
+    bin_path = AtbSysInstaller.ensure_available(auto_build=False)
     if bin_path is not None:
         assert bin_path.exists()
         assert os.access(bin_path, os.X_OK)
-        bridge = MoleBridge(binary_path=bin_path)
+        bridge = AtbSysBridge(binary_path=bin_path)
         assert bridge.get_binary_path() == bin_path
 
 
 def test_stop_process_non_blocking_with_qtimer(qapp):
     """Verify _stop_process terminates asynchronously and schedules kill without blocking."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     proc = MagicMock(spec=QProcess)
     proc.state.return_value = QProcess.ProcessState.Running
 
-    with patch("atbcmder.core.mole.bridge.QTimer.singleShot") as mock_timer:
+    with patch("atbcmder.core.atbsys.bridge.QTimer.singleShot") as mock_timer:
         bridge._stop_process(proc, timeout_ms=500)
 
         proc.terminate.assert_called_once()
@@ -478,15 +478,15 @@ def test_stop_process_non_blocking_with_qtimer(qapp):
 
 def test_get_binary_path_defaults_auto_build_false():
     """Verify get_binary_path defaults to auto_build=False to avoid freezing the UI thread."""
-    bridge = MoleBridge()
-    with patch.object(MoleBridgeInstaller, "ensure_available") as mock_ensure:
+    bridge = AtbSysBridge()
+    with patch.object(AtbSysInstaller, "ensure_available") as mock_ensure:
         bridge.get_binary_path()
         mock_ensure.assert_called_once_with(auto_build=False)
 
 
 def test_status_restart_spawn_failure_resets_watch(qapp):
     """Verify if _spawn_status_process fails during recovery, watch is stopped and error emitted."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     bridge._status_watch_requested = True
     bridge._status_crash_retries = 0
 
@@ -507,10 +507,10 @@ def test_status_restart_spawn_failure_resets_watch(qapp):
 
 def test_build_bridge_async_trigger(qapp):
     """Verify build_bridge_async triggers background compilation via QProcess."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     mock_proc = MagicMock(spec=QProcess)
 
-    with patch.object(MoleBridgeInstaller, "build_binary_async", return_value=mock_proc):
+    with patch.object(AtbSysInstaller, "build_binary_async", return_value=mock_proc):
         started = bridge.build_bridge_async()
         assert started is True
         assert bridge._build_process == mock_proc
@@ -521,20 +521,20 @@ def test_build_bridge_async_trigger(qapp):
 
 def test_build_bridge_async_missing_compiler(qapp):
     """Verify build_bridge_async handles missing compiler gracefully."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     errors = []
     bridge.error_occurred.connect(lambda msg: errors.append(msg))
 
-    with patch.object(MoleBridgeInstaller, "build_binary_async", return_value=None):
+    with patch.object(AtbSysInstaller, "build_binary_async", return_value=None):
         started = bridge.build_bridge_async()
         assert started is False
         assert len(errors) == 1
-        assert "Cannot build mole-bridge" in errors[0]
+        assert "Cannot build atbsys" in errors[0]
 
 
 def test_build_bridge_async_error_occurred(qapp):
     """Verify build_bridge_async connects errorOccurred and emits error_occurred."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     errors = []
     bridge.error_occurred.connect(lambda msg: errors.append(msg))
 
@@ -550,7 +550,7 @@ def test_build_bridge_async_error_occurred(qapp):
 
 def test_stop_all_cleans_up_build_process(qapp):
     """Verify stop_all terminates active _build_process."""
-    bridge = MoleBridge()
+    bridge = AtbSysBridge()
     mock_proc = MagicMock(spec=QProcess)
     mock_proc.state.return_value = QProcess.ProcessState.Running
     bridge._build_process = mock_proc

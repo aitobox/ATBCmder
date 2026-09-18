@@ -36,8 +36,8 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.mole.bridge import MoleBridge
-from atbcmder.core.mole.schemas import CleanCategory, format_bytes
+from atbcmder.core.atbsys.bridge import AtbSysBridge
+from atbcmder.core.atbsys.schemas import CleanCategory, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 
 logger = logging.getLogger(__name__)
@@ -132,7 +132,7 @@ class CleanPanel(QDialog):
         self._whitelist_path = (
             Path(whitelist_file).expanduser().resolve()
             if whitelist_file
-            else Path.home() / ".config" / "mole" / "whitelist"
+            else Path.home() / ".config" / "atbsys" / "whitelist"
         )
         self._categories: list[CleanCategory] = []
         self._whitelist: list[str] = []
@@ -144,7 +144,7 @@ class CleanPanel(QDialog):
         self._connect_bridge()
 
     def _load_whitelist(self) -> None:
-        """Load whitelist exclusions from disk (~/.config/mole/whitelist)."""
+        """Load whitelist exclusions from disk (~/.config/atbsys/whitelist)."""
         self._whitelist = []
         if self._whitelist_path.exists():
             try:
@@ -157,7 +157,7 @@ class CleanPanel(QDialog):
                 logger.warning("Failed reading whitelist %s: %s", self._whitelist_path, exc)
 
     def _save_whitelist(self) -> None:
-        """Persist whitelist exclusions to disk (~/.config/mole/whitelist)."""
+        """Persist whitelist exclusions to disk (~/.config/atbsys/whitelist)."""
         try:
             self._whitelist_path.parent.mkdir(parents=True, exist_ok=True)
             with open(self._whitelist_path, "w", encoding="utf-8") as f:
@@ -261,7 +261,7 @@ class CleanPanel(QDialog):
         layout.addLayout(bottom_layout)
 
     def _connect_bridge(self) -> None:
-        bridge = MoleBridge.instance()
+        bridge = AtbSysBridge.instance()
         bridge.clean_scan_completed.connect(self._on_scan_completed)
         bridge.clean_progress.connect(self._on_clean_progress)
         bridge.clean_completed.connect(self._on_clean_completed)
@@ -272,12 +272,12 @@ class CleanPanel(QDialog):
     def closeEvent(self, event) -> None:
         if self._is_cleaning:
             try:
-                MoleBridge.instance().cancel_clean()
+                AtbSysBridge.instance().cancel_clean()
             except Exception:
                 pass
         if self._bridge_connected:
             try:
-                bridge = MoleBridge.instance()
+                bridge = AtbSysBridge.instance()
                 bridge.clean_scan_completed.disconnect(self._on_scan_completed)
                 bridge.clean_progress.disconnect(self._on_clean_progress)
                 bridge.clean_completed.disconnect(self._on_clean_completed)
@@ -326,7 +326,7 @@ class CleanPanel(QDialog):
         self.scan_button.setEnabled(False)
         self.execute_button.setEnabled(False)
 
-        bridge = MoleBridge.instance()
+        bridge = AtbSysBridge.instance()
         success = bridge.run_clean_scan()
         if not success:
             self.progress_bar.setRange(0, 100)
@@ -487,7 +487,7 @@ class CleanPanel(QDialog):
         self.step_label.setText(tr("Starting cleanup..."))
         self.freed_label.setText(tr("Freed: 0 B"))
 
-        bridge = MoleBridge.instance()
+        bridge = AtbSysBridge.instance()
         success = bridge.run_clean_execute(paths)
         if not success:
             self._is_cleaning = False
@@ -515,7 +515,7 @@ class CleanPanel(QDialog):
 
         # Record operation in audit log
         try:
-            from atbcmder.core.mole.audit import log_clean_operation
+            from atbcmder.core.atbsys.audit import log_clean_operation
             log_clean_operation(self._categories, freed_bytes, success=True)
         except Exception as exc:
             logger.error("Failed to log clean operation: %s", exc)
@@ -547,5 +547,5 @@ class CleanPanel(QDialog):
         self.scan_button.setEnabled(True)
         self.whitelist_button.setEnabled(True)
         self.category_table.setEnabled(True)
-        self.step_label.setText(tr("Mole bridge is unavailable."))
+        self.step_label.setText(tr("ATBSys bridge is unavailable."))
         QMessageBox.warning(self, tr("Bridge Unavailable"), msg)

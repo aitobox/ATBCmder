@@ -24,7 +24,7 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import QToolTip, QWidget
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.mole.schemas import AnalyzeNode, AnalyzeTree, format_bytes
+from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
 
 # Modern Apple-inspired vibrant palette for disk blocks
 TREEMAP_PALETTE: list[QColor] = [

@@ -1,4 +1,4 @@
-"""MoleBridge QProcess controller for mole-bridge subcommands.
+"""AtbSysBridge QProcess controller for atbsys subcommands.
 
 Manages asynchronous execution, stream buffering, JSON parsing, and crash recovery
 for system status streaming, disk analysis, cleanup, and app uninstallation.
@@ -15,8 +15,8 @@ from typing import Optional
 
 from PySide6.QtCore import QCoreApplication, QObject, QProcess, QTimer, Signal
 
-from atbcmder.core.mole.bridge_installer import MoleBridgeInstaller
-from atbcmder.core.mole.schemas import (
+from atbcmder.core.atbsys.bridge_installer import AtbSysInstaller
+from atbcmder.core.atbsys.schemas import (
     AnalyzeTree,
     AppInfo,
     CleanCategory,
@@ -30,8 +30,8 @@ from atbcmder.core.mole.schemas import (
 logger = logging.getLogger(__name__)
 
 
-class MoleBridge(QObject):
-    """Asynchronous Qt controller for mole-bridge CLI binary."""
+class AtbSysBridge(QObject):
+    """Asynchronous Qt controller for atbsys CLI binary."""
 
     # Real-time status update signal (emits StatusSnapshot)
     status_updated = Signal(object)
@@ -55,11 +55,11 @@ class MoleBridge(QObject):
     bridge_unavailable = Signal(str)
     bridge_built = Signal(str)  # binary_path
 
-    _instance: MoleBridge | None = None
+    _instance: AtbSysBridge | None = None
 
     @classmethod
-    def instance(cls, binary_path: str | Path | None = None) -> MoleBridge:
-        """Return global singleton MoleBridge instance."""
+    def instance(cls, binary_path: str | Path | None = None) -> AtbSysBridge:
+        """Return global singleton AtbSysBridge instance."""
         if cls._instance is None:
             cls._instance = cls(binary_path=binary_path)
         return cls._instance
@@ -99,24 +99,24 @@ class MoleBridge(QObject):
         self._build_process: QProcess | None = None
 
     def get_binary_path(self, auto_build: bool = False) -> Path | None:
-        """Resolve mole-bridge executable path without blocking the UI thread."""
+        """Resolve atbsys executable path without blocking the UI thread."""
         if self._binary_path and self._binary_path.is_file() and os.access(self._binary_path, os.X_OK):
             return self._binary_path
-        resolved = MoleBridgeInstaller.ensure_available(auto_build=auto_build)
+        resolved = AtbSysInstaller.ensure_available(auto_build=auto_build)
         if resolved:
             self._binary_path = resolved
         return self._binary_path
 
     def build_bridge_async(self) -> bool:
-        """Trigger asynchronous non-blocking compilation of mole-bridge."""
+        """Trigger asynchronous non-blocking compilation of atbsys."""
         if self._build_process is not None:
-            logger.warning("Mole bridge build already in progress")
+            logger.warning("ATBSys bridge build already in progress")
             return False
 
-        proc = MoleBridgeInstaller.build_binary_async(self)
+        proc = AtbSysInstaller.build_binary_async(self)
         if proc is None:
             msg = QCoreApplication.translate(
-                "MoleBridge", "Cannot build mole-bridge: Go compiler or build files missing."
+                "AtbSysBridge", "Cannot build atbsys: Go compiler or build files missing."
             )
             self.error_occurred.emit(msg)
             return False
@@ -134,7 +134,7 @@ class MoleBridge(QObject):
         if proc is not None:
             proc.deleteLater()
         msg = QCoreApplication.translate(
-            "MoleBridge", "mole-bridge build process error: %1"
+            "AtbSysBridge", "atbsys build process error: %1"
         ).replace("%1", str(error))
         logger.error(msg)
         self.error_occurred.emit(msg)
@@ -143,12 +143,12 @@ class MoleBridge(QObject):
         """Handle completion of asynchronous background build."""
         self._build_process = None
         if exit_code == 0:
-            resolved = MoleBridgeInstaller.find_binary()
+            resolved = AtbSysInstaller.find_binary()
             if resolved:
                 self._binary_path = resolved
                 self.bridge_built.emit(str(resolved))
                 return
-        msg = QCoreApplication.translate("MoleBridge", "Background build of mole-bridge failed.")
+        msg = QCoreApplication.translate("AtbSysBridge", "Background build of atbsys failed.")
         self.error_occurred.emit(msg)
 
     # -------------------------------------------------------------------------
@@ -159,7 +159,7 @@ class MoleBridge(QObject):
         """Start long-running status stream via QProcess."""
         bin_path = self.get_binary_path()
         if not bin_path:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge binary is unavailable or not found.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -228,7 +228,7 @@ class MoleBridge(QObject):
             return
         err = self._status_process.readAllStandardError().data().decode("utf-8", errors="replace").strip()
         if err:
-            logger.warning("mole-bridge status stderr: %s", err)
+            logger.warning("atbsys status stderr: %s", err)
 
     def _on_status_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         """Handle status process termination with automatic crash recovery up to 3 retries."""
@@ -248,7 +248,7 @@ class MoleBridge(QObject):
         self._status_crash_retries += 1
         if self._status_crash_retries <= self._max_crash_retries:
             logger.warning(
-                "mole-bridge status process exited (code %d, status %s). Auto-restart attempt %d/%d...",
+                "atbsys status process exited (code %d, status %s). Auto-restart attempt %d/%d...",
                 exit_code,
                 exit_status,
                 self._status_crash_retries,
@@ -258,7 +258,7 @@ class MoleBridge(QObject):
             if not spawned:
                 self._status_watch_requested = False
                 msg = QCoreApplication.translate(
-                    "MoleBridge", "mole-bridge status restart failed; binary unavailable."
+                    "AtbSysBridge", "atbsys status restart failed; binary unavailable."
                 )
                 logger.error(msg)
                 self.error_occurred.emit(msg)
@@ -266,8 +266,8 @@ class MoleBridge(QObject):
         else:
             self._status_watch_requested = False
             msg = QCoreApplication.translate(
-                "MoleBridge",
-                "mole-bridge status monitor stopped after %1 crashes.",
+                "AtbSysBridge",
+                "atbsys status monitor stopped after %1 crashes.",
             ).replace("%1", str(self._max_crash_retries))
             logger.error(msg)
             self.error_occurred.emit(msg)
@@ -277,7 +277,7 @@ class MoleBridge(QObject):
         """Handle status process spawn errors."""
         if error == QProcess.ProcessError.FailedToStart:
             self._status_watch_requested = False
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge process failed to start.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys process failed to start.")
             logger.error(msg)
             self.error_occurred.emit(msg)
             self.bridge_unavailable.emit(msg)
@@ -304,7 +304,7 @@ class MoleBridge(QObject):
         """Start disk analysis for target path. Cancels any active analyze process."""
         bin_path = self.get_binary_path()
         if not bin_path:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge binary is unavailable or not found.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -344,7 +344,7 @@ class MoleBridge(QObject):
             return
         err = self._analyze_process.readAllStandardError().data().decode("utf-8", errors="replace").strip()
         if err:
-            logger.warning("mole-bridge analyze stderr: %s", err)
+            logger.warning("atbsys analyze stderr: %s", err)
 
     def _on_analyze_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         """Handle completion of disk analysis process."""
@@ -355,7 +355,7 @@ class MoleBridge(QObject):
 
         if exit_code != 0 or exit_status == QProcess.ExitStatus.CrashExit:
             msg = QCoreApplication.translate(
-                "MoleBridge", "Disk analysis failed with exit code %1."
+                "AtbSysBridge", "Disk analysis failed with exit code %1."
             ).replace("%1", str(exit_code))
             logger.error(msg)
             self.error_occurred.emit(msg)
@@ -370,7 +370,7 @@ class MoleBridge(QObject):
     def _on_analyze_error(self, error: QProcess.ProcessError) -> None:
         """Handle analyze process spawn errors."""
         if error == QProcess.ProcessError.FailedToStart:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge analyze failed to start.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys analyze failed to start.")
             logger.error(msg)
             self.error_occurred.emit(msg)
 
@@ -380,7 +380,7 @@ class MoleBridge(QObject):
             payload = json.loads(output)
         except json.JSONDecodeError as exc:
             msg = QCoreApplication.translate(
-                "MoleBridge", "Failed to parse analyze JSON: %1"
+                "AtbSysBridge", "Failed to parse analyze JSON: %1"
             ).replace("%1", str(exc))
             logger.error(msg)
             self.error_occurred.emit(msg)
@@ -398,7 +398,7 @@ class MoleBridge(QObject):
         """Run dry-run scan of cleanable system files."""
         bin_path = self.get_binary_path()
         if not bin_path:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge binary is unavailable or not found.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -424,7 +424,7 @@ class MoleBridge(QObject):
         """Execute cleanup on selected paths."""
         bin_path = self.get_binary_path()
         if not bin_path:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge binary is unavailable or not found.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -475,7 +475,7 @@ class MoleBridge(QObject):
             return
         err = self._clean_process.readAllStandardError().data().decode("utf-8", errors="replace").strip()
         if err:
-            logger.warning("mole-bridge clean stderr: %s", err)
+            logger.warning("atbsys clean stderr: %s", err)
 
     def _on_clean_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         """Handle completion of clean scan or execution."""
@@ -486,7 +486,7 @@ class MoleBridge(QObject):
 
         if exit_code != 0 or exit_status == QProcess.ExitStatus.CrashExit:
             msg = QCoreApplication.translate(
-                "MoleBridge", "Clean operation failed with code %1."
+                "AtbSysBridge", "Clean operation failed with code %1."
             ).replace("%1", str(exit_code))
             logger.error(msg)
             self.error_occurred.emit(msg)
@@ -505,7 +505,7 @@ class MoleBridge(QObject):
     def _on_clean_error(self, error: QProcess.ProcessError) -> None:
         """Handle clean process start errors."""
         if error == QProcess.ProcessError.FailedToStart:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge clean failed to start.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys clean failed to start.")
             logger.error(msg)
             self.error_occurred.emit(msg)
 
@@ -515,7 +515,7 @@ class MoleBridge(QObject):
             payload = json.loads(output)
         except json.JSONDecodeError as exc:
             msg = QCoreApplication.translate(
-                "MoleBridge", "Failed to parse clean scan output: %1"
+                "AtbSysBridge", "Failed to parse clean scan output: %1"
             ).replace("%1", str(exc))
             logger.error(msg)
             self.error_occurred.emit(msg)
@@ -558,7 +558,7 @@ class MoleBridge(QObject):
         """Load list of installed applications."""
         bin_path = self.get_binary_path()
         if not bin_path:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge binary is unavailable or not found.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -585,7 +585,7 @@ class MoleBridge(QObject):
         """Dry-run preview of app uninstallation and associated remnant paths."""
         bin_path = self.get_binary_path()
         if not bin_path:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge binary is unavailable or not found.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -612,7 +612,7 @@ class MoleBridge(QObject):
         """Execute uninstallation of app and remnants."""
         bin_path = self.get_binary_path()
         if not bin_path:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge binary is unavailable or not found.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -666,7 +666,7 @@ class MoleBridge(QObject):
             return
         err = self._uninstall_process.readAllStandardError().data().decode("utf-8", errors="replace").strip()
         if err:
-            logger.warning("mole-bridge uninstall stderr: %s", err)
+            logger.warning("atbsys uninstall stderr: %s", err)
 
     def _on_uninstall_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         """Handle completion of uninstall action."""
@@ -677,7 +677,7 @@ class MoleBridge(QObject):
 
         if exit_code != 0 or exit_status == QProcess.ExitStatus.CrashExit:
             msg = QCoreApplication.translate(
-                "MoleBridge", "Uninstall operation failed with exit code %1."
+                "AtbSysBridge", "Uninstall operation failed with exit code %1."
             ).replace("%1", str(exit_code))
             logger.error(msg)
             self.error_occurred.emit(msg)
@@ -698,7 +698,7 @@ class MoleBridge(QObject):
     def _on_uninstall_error(self, error: QProcess.ProcessError) -> None:
         """Handle uninstall process spawn errors."""
         if error == QProcess.ProcessError.FailedToStart:
-            msg = QCoreApplication.translate("MoleBridge", "mole-bridge uninstall failed to start.")
+            msg = QCoreApplication.translate("AtbSysBridge", "atbsys uninstall failed to start.")
             logger.error(msg)
             self.error_occurred.emit(msg)
 
@@ -708,7 +708,7 @@ class MoleBridge(QObject):
             payload = json.loads(output)
         except json.JSONDecodeError as exc:
             msg = QCoreApplication.translate(
-                "MoleBridge", "Failed to parse app list JSON: %1"
+                "AtbSysBridge", "Failed to parse app list JSON: %1"
             ).replace("%1", str(exc))
             logger.error(msg)
             self.error_occurred.emit(msg)
@@ -731,7 +731,7 @@ class MoleBridge(QObject):
             payload = json.loads(output)
         except json.JSONDecodeError as exc:
             msg = QCoreApplication.translate(
-                "MoleBridge", "Failed to parse uninstall preview: %1"
+                "AtbSysBridge", "Failed to parse uninstall preview: %1"
             ).replace("%1", str(exc))
             logger.error(msg)
             self.error_occurred.emit(msg)
@@ -818,3 +818,7 @@ class MoleBridge(QObject):
         proc.finished.connect(proc.deleteLater)
         proc.terminate()
         QTimer.singleShot(timeout_ms, _kill_if_running)
+
+
+# Backward compatibility alias
+MoleBridge = AtbSysBridge

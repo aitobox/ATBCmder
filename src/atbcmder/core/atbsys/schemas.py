@@ -1,7 +1,7 @@
-"""Dataclass schemas for Mole system tools and bridge communication.
+"""Dataclass schemas for ATBSys system tools and bridge communication.
 
 Provides strongly typed data structures for all JSON payloads exchanged
-between mole-bridge and ATBCmder.
+between atbsys bridge and ATBCmder.
 """
 
 from __future__ import annotations

@@ -4,7 +4,7 @@ from PySide6.QtCore import QEvent, QPointF, Qt
 from PySide6.QtGui import QKeyEvent, QMouseEvent
 from PySide6.QtWidgets import QWidget
 
-from atbcmder.core.mole.schemas import (
+from atbcmder.core.atbsys.schemas import (
     BatteryInfo,
     CpuInfo,
     DiskInfo,
@@ -294,10 +294,10 @@ def test_status_popup_app_event_filter_lifecycle(qapp):
 
 def test_status_bar_widget_context_menu_actions(qapp):
     """Verify right-click context menu options for pause, interval, and hide."""
-    from atbcmder.core.mole.bridge import MoleBridge
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
 
     widget = StatusBarWidget()
-    bridge = MoleBridge.instance()
+    bridge = AtbSysBridge.instance()
 
     # Test menu creation while not watching
     bridge.stop_status_watch()

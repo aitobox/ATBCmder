@@ -5,7 +5,7 @@ import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMessageBox
 
-from atbcmder.core.mole.schemas import AppInfo, AppRemnant, UninstallPreview
+from atbcmder.core.atbsys.schemas import AppInfo, AppRemnant, UninstallPreview
 from atbcmder.ui.system_tools.uninstall_panel import UninstallPanel
 
 
@@ -81,14 +81,14 @@ def test_uninstall_panel_filter_apps(qapp):
 
 
 def test_uninstall_panel_selection_triggers_preview(qapp):
-    """Verify selecting an app in the table requests preview via MoleBridge."""
+    """Verify selecting an app in the table requests preview via AtbSysBridge."""
     panel = UninstallPanel()
     apps = [
         AppInfo(name="TestApp", bundle_id="com.test.app", version="1.0", size_bytes=1000, path="/Applications/TestApp.app")
     ]
     panel.populate_apps(apps)
 
-    with patch("atbcmder.core.mole.bridge.MoleBridge.run_uninstall_preview", return_value=True) as mock_preview:
+    with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_preview", return_value=True) as mock_preview:
         panel.app_table.selectRow(0)
         mock_preview.assert_called_once_with("com.test.app")
 
@@ -121,7 +121,7 @@ def test_uninstall_panel_delete_confirmation_and_execute(qapp):
     preview = UninstallPreview(app=app, remnants=[], total_bytes=50000)
     panel.display_preview(preview)
 
-    with patch("atbcmder.core.mole.bridge.MoleBridge.run_uninstall_execute", return_value=True) as mock_exec, \
+    with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=True) as mock_exec, \
          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
         panel.delete_button.click()
         mock_exec.assert_called_once_with("com.target.app", remnants_only=False)
@@ -134,7 +134,7 @@ def test_uninstall_panel_delete_remnants_only(qapp):
     preview = UninstallPreview(app=app, remnants=[AppRemnant(path="/Users/test/Caches/com.target.app", size_bytes=100, category="Caches")], total_bytes=50100)
     panel.display_preview(preview)
 
-    with patch("atbcmder.core.mole.bridge.MoleBridge.run_uninstall_execute", return_value=True) as mock_exec, \
+    with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=True) as mock_exec, \
          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
         panel.remnants_only_button.click()
         mock_exec.assert_called_once_with("com.target.app", remnants_only=True)
@@ -147,7 +147,7 @@ def test_uninstall_panel_execution_cancelled_by_user(qapp):
     preview = UninstallPreview(app=app, remnants=[], total_bytes=50000)
     panel.display_preview(preview)
 
-    with patch("atbcmder.core.mole.bridge.MoleBridge.run_uninstall_execute") as mock_exec, \
+    with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute") as mock_exec, \
          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No):
         panel.delete_button.click()
         assert not mock_exec.called
@@ -155,14 +155,14 @@ def test_uninstall_panel_execution_cancelled_by_user(qapp):
 
 def test_uninstall_panel_progress_and_completed_signals(qapp):
     """Verify bridge progress and completed signals update UI state."""
-    from atbcmder.core.mole.bridge import MoleBridge
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
 
     panel = UninstallPanel()
     app = AppInfo(name="AppToClean", bundle_id="com.app.clean", version="1.0", size_bytes=1000)
     panel.populate_apps([app])
     panel.display_preview(UninstallPreview(app=app, remnants=[], total_bytes=1000))
 
-    bridge = MoleBridge.instance()
+    bridge = AtbSysBridge.instance()
 
     # Progress update
     bridge.uninstall_progress.emit("AppToClean", 2, 4)
@@ -178,7 +178,7 @@ def test_uninstall_panel_progress_and_completed_signals(qapp):
 
 def test_uninstall_panel_completed_remnants_only_keeps_app(qapp):
     """Verify that completing remnants_only uninstallation does NOT remove app from table."""
-    from atbcmder.core.mole.bridge import MoleBridge
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
 
     panel = UninstallPanel()
     app = AppInfo(name="RetainedApp", bundle_id="com.retained.app", version="2.0", size_bytes=5000)
@@ -187,7 +187,7 @@ def test_uninstall_panel_completed_remnants_only_keeps_app(qapp):
     panel.display_preview(UninstallPreview(app=app, remnants=[remnant], total_bytes=5200))
 
     panel._is_remnants_only = True
-    bridge = MoleBridge.instance()
+    bridge = AtbSysBridge.instance()
     bridge.uninstall_completed.emit("RetainedApp", 200, True)
 
     assert panel.app_table.rowCount() == 1
@@ -270,7 +270,7 @@ def test_uninstall_panel_app_table_sorting_by_headers(qapp):
     assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["AlphaApp", "BetaApp", "ZetaApp"]
 
     # 4. Verify selection on sorted table
-    with patch("atbcmder.core.mole.bridge.MoleBridge.run_uninstall_preview", return_value=True) as mock_preview:
+    with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_preview", return_value=True) as mock_preview:
         panel.app_table.selectRow(0)  # AlphaApp (2GB)
         mock_preview.assert_called_once_with("com.alpha")
 

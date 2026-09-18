@@ -1,6 +1,6 @@
-"""Mole bridge binary resolver, locator, and on-demand compiler.
+"""ATBSys bridge binary resolver, locator, and on-demand compiler.
 
-Finds or compiles the `mole-bridge` Go executable required for system monitoring,
+Finds or compiles the `atbsys` Go executable required for system monitoring,
 disk analysis, cleanup, and application uninstallation.
 """
 
@@ -18,11 +18,11 @@ from PySide6.QtCore import QObject, QProcess
 
 logger = logging.getLogger(__name__)
 
-BINARY_NAME = "mole-bridge"
+BINARY_NAME = "atbsys"
 
 
-class MoleBridgeInstaller:
-    """Manages discovery, validation, and compilation of mole-bridge binary."""
+class AtbSysInstaller:
+    """Manages discovery, validation, and compilation of atbsys binary."""
 
     @classmethod
     def find_repo_root(cls) -> Path | None:
@@ -30,7 +30,11 @@ class MoleBridgeInstaller:
         try:
             curr = Path(__file__).resolve().parent
             for parent in [curr] + list(curr.parents):
-                if (parent / "pyproject.toml").exists() or (parent / "scripts" / "build_mole_bridge.sh").exists():
+                if (
+                    (parent / "pyproject.toml").exists()
+                    or (parent / "scripts" / "build_atbsys.sh").exists()
+                    or (parent / "scripts" / "build_atbsys_universal.sh").exists()
+                ):
                     return parent
         except Exception as exc:
             logger.debug("Failed resolving repo root: %s", exc)
@@ -38,9 +42,9 @@ class MoleBridgeInstaller:
 
     @classmethod
     def find_binary(cls) -> Path | None:
-        """Find an existing executable mole-bridge binary across standard locations."""
+        """Find an existing executable atbsys binary across standard locations."""
         # 1. Environment variable override
-        env_bin = os.environ.get("MOLE_BRIDGE_BIN")
+        env_bin = os.environ.get("ATBSYS_BIN")
         if env_bin:
             p = Path(env_bin).expanduser().resolve()
             if p.is_file() and os.access(p, os.X_OK):
@@ -63,7 +67,7 @@ class MoleBridgeInstaller:
                 if cand.is_file() and os.access(cand, os.X_OK):
                     return cand.resolve()
 
-        # 3. User local share directory (~/.local/share/atbcmder/bin/mole-bridge)
+        # 3. User local share directory (~/.local/share/atbcmder/bin/atbsys)
         local_bin = Path.home() / ".local" / "share" / "atbcmder" / "bin" / BINARY_NAME
         if local_bin.is_file() and os.access(local_bin, os.X_OK):
             return local_bin.resolve()
@@ -72,7 +76,7 @@ class MoleBridgeInstaller:
         repo_root = cls.find_repo_root()
         if repo_root:
             repo_candidates = [
-                repo_root / "mole-bridge" / BINARY_NAME,
+                repo_root / "atbsys-bridge" / BINARY_NAME,
                 repo_root / "bin" / BINARY_NAME,
                 repo_root / BINARY_NAME,
             ]
@@ -106,16 +110,16 @@ class MoleBridgeInstaller:
         if not repo_root:
             return False
 
-        build_script = repo_root / "scripts" / "build_mole_bridge.sh"
-        univ_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
-        mole_src = repo_root / "mole-bridge" / "main.go"
-        return build_script.exists() or univ_script.exists() or mole_src.exists()
+        build_script = repo_root / "scripts" / "build_atbsys.sh"
+        univ_script = repo_root / "scripts" / "build_atbsys_universal.sh"
+        atbsys_src = repo_root / "atbsys-bridge" / "main.go"
+        return build_script.exists() or univ_script.exists() or atbsys_src.exists()
 
     @classmethod
     def build_binary(cls, timeout_sec: int = 120, universal: bool = False) -> Path | None:
-        """Synchronously execute build script or go build to produce mole-bridge binary."""
+        """Synchronously execute build script or go build to produce atbsys binary."""
         if not cls.can_build():
-            logger.warning("Cannot build mole-bridge: Go compiler or source files not found.")
+            logger.warning("Cannot build atbsys: Go compiler or source files not found.")
             return None
 
         repo_root = cls.find_repo_root()
@@ -123,13 +127,13 @@ class MoleBridgeInstaller:
             return None
 
         if universal:
-            build_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
+            build_script = repo_root / "scripts" / "build_atbsys_universal.sh"
             if not build_script.exists():
-                build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+                build_script = repo_root / "scripts" / "build_atbsys.sh"
         else:
-            build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+            build_script = repo_root / "scripts" / "build_atbsys.sh"
             if not build_script.exists():
-                build_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
+                build_script = repo_root / "scripts" / "build_atbsys_universal.sh"
 
         target_bin = Path.home() / ".local" / "share" / "atbcmder" / "bin" / BINARY_NAME
 
@@ -145,12 +149,12 @@ class MoleBridgeInstaller:
                     check=False,
                 )
             else:
-                mole_dir = repo_root / "mole-bridge"
+                atbsys_dir = repo_root / "atbsys-bridge"
                 target_bin.parent.mkdir(parents=True, exist_ok=True)
-                logger.info("Compiling mole-bridge directly using go build...")
+                logger.info("Compiling atbsys directly using go build...")
                 res = subprocess.run(
                     ["go", "build", "-ldflags=-s -w", "-o", str(target_bin), "."],
-                    cwd=str(mole_dir),
+                    cwd=str(atbsys_dir),
                     capture_output=True,
                     text=True,
                     timeout=timeout_sec,
@@ -163,22 +167,22 @@ class MoleBridgeInstaller:
 
             resolved = cls.find_binary()
             if resolved:
-                logger.info("Successfully built mole-bridge at %s", resolved)
+                logger.info("Successfully built atbsys at %s", resolved)
                 return resolved
 
             if target_bin.is_file() and os.access(target_bin, os.X_OK):
                 return target_bin.resolve()
 
         except subprocess.TimeoutExpired:
-            logger.error("mole-bridge build timed out after %d seconds", timeout_sec)
+            logger.error("atbsys build timed out after %d seconds", timeout_sec)
         except Exception as exc:
-            logger.error("Unexpected error compiling mole-bridge: %s", exc)
+            logger.error("Unexpected error compiling atbsys: %s", exc)
 
         return None
 
     @classmethod
     def build_binary_async(cls, parent: Optional[QObject] = None, universal: bool = False) -> QProcess | None:
-        """Trigger asynchronous non-blocking compilation of mole-bridge via QProcess."""
+        """Trigger asynchronous non-blocking compilation of atbsys via QProcess."""
         if not cls.can_build():
             logger.warning("Cannot start async build: Go compiler or source files not found.")
             return None
@@ -188,13 +192,13 @@ class MoleBridgeInstaller:
             return None
 
         if universal:
-            build_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
+            build_script = repo_root / "scripts" / "build_atbsys_universal.sh"
             if not build_script.exists():
-                build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+                build_script = repo_root / "scripts" / "build_atbsys.sh"
         else:
-            build_script = repo_root / "scripts" / "build_mole_bridge.sh"
+            build_script = repo_root / "scripts" / "build_atbsys.sh"
             if not build_script.exists():
-                build_script = repo_root / "scripts" / "build_mole_bridge_universal.sh"
+                build_script = repo_root / "scripts" / "build_atbsys_universal.sh"
 
         target_bin = Path.home() / ".local" / "share" / "atbcmder" / "bin" / BINARY_NAME
 
@@ -205,9 +209,9 @@ class MoleBridgeInstaller:
             proc.setWorkingDirectory(str(repo_root))
             proc.start(str(build_script), [])
         else:
-            mole_dir = repo_root / "mole-bridge"
+            atbsys_dir = repo_root / "atbsys-bridge"
             target_bin.parent.mkdir(parents=True, exist_ok=True)
-            proc.setWorkingDirectory(str(mole_dir))
+            proc.setWorkingDirectory(str(atbsys_dir))
             proc.start("go", ["build", "-ldflags=-s -w", "-o", str(target_bin), "."])
 
         return proc
@@ -223,7 +227,11 @@ class MoleBridgeInstaller:
             return binary
 
         if auto_build and cls.can_build():
-            logger.info("mole-bridge binary missing; triggering build...")
+            logger.info("atbsys binary missing; triggering build...")
             return cls.build_binary()
 
         return None
+
+
+# Backward compatibility alias
+MoleBridgeInstaller = AtbSysInstaller

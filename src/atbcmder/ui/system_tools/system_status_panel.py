@@ -45,8 +45,8 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.mole.bridge import MoleBridge
-from atbcmder.core.mole.schemas import (
+from atbcmder.core.atbsys.bridge import AtbSysBridge
+from atbcmder.core.atbsys.schemas import (
     BatteryInfo,
     CpuInfo,
     DiskInfo,
@@ -180,8 +180,8 @@ class SystemStatusPanel(QDialog):
 
         self._build_ui()
 
-        # Connect to live MoleBridge status feed
-        self._bridge = MoleBridge.instance()
+        # Connect to live AtbSysBridge status feed
+        self._bridge = AtbSysBridge.instance()
         self._bridge.status_updated.connect(self.update_status)
 
     def _build_ui(self) -> None:

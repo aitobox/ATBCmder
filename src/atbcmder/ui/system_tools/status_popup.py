@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.mole.schemas import DiskInfo, ProcessInfo, StatusSnapshot
+from atbcmder.core.atbsys.schemas import DiskInfo, ProcessInfo, StatusSnapshot
 
 logger = logging.getLogger(__name__)
 

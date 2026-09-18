@@ -33,8 +33,8 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.mole.bridge import MoleBridge
-from atbcmder.core.mole.schemas import AppInfo, AppRemnant, UninstallPreview, format_bytes
+from atbcmder.core.atbsys.bridge import AtbSysBridge
+from atbcmder.core.atbsys.schemas import AppInfo, AppRemnant, UninstallPreview, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 
 logger = logging.getLogger(__name__)
@@ -264,7 +264,7 @@ class UninstallPanel(QDialog):
         main_layout.addLayout(bottom_bar)
 
     def _connect_bridge(self) -> None:
-        bridge = MoleBridge.instance()
+        bridge = AtbSysBridge.instance()
         bridge.uninstall_apps_loaded.connect(self._on_apps_loaded)
         bridge.uninstall_preview_ready.connect(self._on_preview_ready)
         bridge.uninstall_progress.connect(self._on_uninstall_progress)
@@ -275,12 +275,12 @@ class UninstallPanel(QDialog):
 
     def closeEvent(self, event) -> None:
         try:
-            MoleBridge.instance().cancel_uninstall()
+            AtbSysBridge.instance().cancel_uninstall()
         except Exception:
             pass
         if self._bridge_connected:
             try:
-                bridge = MoleBridge.instance()
+                bridge = AtbSysBridge.instance()
                 bridge.uninstall_apps_loaded.disconnect(self._on_apps_loaded)
                 bridge.uninstall_preview_ready.disconnect(self._on_preview_ready)
                 bridge.uninstall_progress.disconnect(self._on_uninstall_progress)
@@ -306,7 +306,7 @@ class UninstallPanel(QDialog):
         self.delete_button.setEnabled(False)
         self.remnants_only_button.setEnabled(False)
 
-        bridge = MoleBridge.instance()
+        bridge = AtbSysBridge.instance()
         success = bridge.run_uninstall_list()
         if not success:
             self.progress_bar.setRange(0, 100)
@@ -396,7 +396,7 @@ class UninstallPanel(QDialog):
         self.step_label.setText(tr("Searching remnant files for %1...").replace("%1", app.name))
         self.progress_bar.setRange(0, 0)
 
-        bridge = MoleBridge.instance()
+        bridge = AtbSysBridge.instance()
         try:
             bridge.cancel_uninstall()
         except Exception:
@@ -552,7 +552,7 @@ class UninstallPanel(QDialog):
         self.progress_bar.setValue(0)
         self.step_label.setText(tr("Starting uninstallation of %1...").replace("%1", app.name))
 
-        bridge = MoleBridge.instance()
+        bridge = AtbSysBridge.instance()
         ok = bridge.run_uninstall_execute(target, remnants_only=remnants_only)
         if not ok:
             self._is_uninstalling = False
@@ -620,7 +620,7 @@ class UninstallPanel(QDialog):
 
             # Record operation in audit log
             try:
-                from atbcmder.core.mole.audit import log_uninstall_operation
+                from atbcmder.core.atbsys.audit import log_uninstall_operation
                 app_info = self._selected_app or (self._current_preview.app if self._current_preview else None)
                 bundle_id = app_info.bundle_id if app_info else ""
                 app_path = app_info.path if app_info else ""
@@ -663,4 +663,4 @@ class UninstallPanel(QDialog):
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.refresh_button.setEnabled(True)
-        self.step_label.setText(tr("mole-bridge executable is unavailable."))
+        self.step_label.setText(tr("ATBSys bridge executable is unavailable."))

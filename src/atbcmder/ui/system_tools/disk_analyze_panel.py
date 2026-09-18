@@ -43,8 +43,8 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.mole.bridge import MoleBridge
-from atbcmder.core.mole.schemas import AnalyzeNode, AnalyzeTree, format_bytes
+from atbcmder.core.atbsys.bridge import AtbSysBridge
+from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
 from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
 
 logger = logging.getLogger(__name__)
@@ -419,8 +419,8 @@ class DiskAnalyzePanel(QDialog):
         main_layout.addWidget(bottom_frame)
 
     def _connect_bridge_signals(self) -> None:
-        """Connect MoleBridge async signals."""
-        bridge = MoleBridge.instance()
+        """Connect AtbSysBridge async signals."""
+        bridge = AtbSysBridge.instance()
         bridge.analyze_ready.connect(self._on_analyze_ready)
         bridge.error_occurred.connect(self._on_analyze_error)
         bridge.bridge_unavailable.connect(self._on_bridge_unavailable)
@@ -430,7 +430,7 @@ class DiskAnalyzePanel(QDialog):
         """Safely disconnect bridge signals on dialog close."""
         if self._bridge_connected:
             try:
-                bridge = MoleBridge.instance()
+                bridge = AtbSysBridge.instance()
                 bridge.analyze_ready.disconnect(self._on_analyze_ready)
                 bridge.error_occurred.disconnect(self._on_analyze_error)
                 bridge.bridge_unavailable.disconnect(self._on_bridge_unavailable)
@@ -466,7 +466,7 @@ class DiskAnalyzePanel(QDialog):
         self.btn_analyze.setEnabled(False)
         self.btn_refresh.setEnabled(False)
 
-        bridge = MoleBridge.instance()
+        bridge = AtbSysBridge.instance()
         success = bridge.run_analyze(self.target_path)
         if not success:
             self.progress_bar.setRange(0, 100)
@@ -611,12 +611,12 @@ class DiskAnalyzePanel(QDialog):
             f.write("\n".join(lines) + "\n")
 
     def _on_analyze_ready(self, tree: AnalyzeTree) -> None:
-        """Slot for MoleBridge.analyze_ready."""
+        """Slot for AtbSysBridge.analyze_ready."""
         if tree:
             self.set_tree_data(tree)
 
     def _on_analyze_error(self, err_msg: str) -> None:
-        """Slot for MoleBridge.error_occurred."""
+        """Slot for AtbSysBridge.error_occurred."""
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.status_label.setText(tr("Analysis error: %1").replace("%1", err_msg))
@@ -624,10 +624,10 @@ class DiskAnalyzePanel(QDialog):
         self.btn_refresh.setEnabled(True)
 
     def _on_bridge_unavailable(self, msg: str) -> None:
-        """Slot for MoleBridge.bridge_unavailable."""
+        """Slot for AtbSysBridge.bridge_unavailable."""
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
-        self.status_label.setText(tr("Mole bridge is unavailable."))
+        self.status_label.setText(tr("ATBSys bridge is unavailable."))
         self.btn_analyze.setEnabled(True)
         self.btn_refresh.setEnabled(True)
         QMessageBox.warning(self, tr("Bridge Unavailable"), msg)

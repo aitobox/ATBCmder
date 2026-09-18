@@ -1,11 +1,11 @@
-"""Tests for CleanPanel two-stage system cleaner, execution gating, and MoleBridge integration."""
+"""Tests for CleanPanel two-stage system cleaner, execution gating, and AtbSysBridge integration."""
 
 from unittest.mock import MagicMock, patch
 import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMessageBox
 
-from atbcmder.core.mole.schemas import CleanCategory
+from atbcmder.core.atbsys.schemas import CleanCategory
 from atbcmder.ui.system_tools.clean_panel import CleanPanel, WhitelistDialog
 
 
@@ -124,13 +124,13 @@ def test_clean_panel_execution_confirmation_and_progress(qapp):
     ]
     panel.load_scan_results(categories)
 
-    with patch("atbcmder.core.mole.bridge.MoleBridge.run_clean_execute", return_value=True) as mock_exec,          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
+    with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_clean_execute", return_value=True) as mock_exec,          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
         panel.execute_button.click()
         mock_exec.assert_called_once_with(["/var/log/a.log", "/var/log/b.log"])
 
-    # Simulate progress updates from MoleBridge
-    from atbcmder.core.mole.bridge import MoleBridge
-    bridge = MoleBridge.instance()
+    # Simulate progress updates from AtbSysBridge
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    bridge = AtbSysBridge.instance()
 
     bridge.clean_progress.emit(1, 2, 1024)
     assert panel.progress_bar.value() == 50
@@ -153,7 +153,7 @@ def test_clean_panel_execution_rejected(qapp):
     ]
     panel.load_scan_results(categories)
 
-    with patch("atbcmder.core.mole.bridge.MoleBridge.run_clean_execute") as mock_exec,          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No):
+    with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_clean_execute") as mock_exec,          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No):
         panel.execute_button.click()
         assert not mock_exec.called
 
@@ -184,8 +184,8 @@ def test_main_window_clean_system_menu(qapp):
 
 
 def test_clean_panel_whitelist_persistence(qapp, tmp_path):
-    """Verify whitelist loads from and persists to ~/.config/mole/whitelist file."""
-    whitelist_file = tmp_path / "mole" / "whitelist"
+    """Verify whitelist loads from and persists to ~/.config/atbsys/whitelist file."""
+    whitelist_file = tmp_path / "atbsys" / "whitelist"
     panel1 = CleanPanel(whitelist_file=str(whitelist_file))
     assert panel1.get_whitelist() == []
 
@@ -201,13 +201,13 @@ def test_clean_panel_whitelist_persistence(qapp, tmp_path):
 
 def test_clean_panel_error_resets_progress(qapp):
     """Verify bridge errors reset progress bar and re-enable buttons."""
-    from atbcmder.core.mole.bridge import MoleBridge
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
 
     panel = CleanPanel()
     panel.progress_bar.setRange(0, 0)
     panel.progress_bar.setValue(50)
 
-    bridge = MoleBridge.instance()
+    bridge = AtbSysBridge.instance()
     bridge.error_occurred.emit("Test disk error")
 
     assert panel.progress_bar.maximum() == 100

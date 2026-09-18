@@ -80,11 +80,17 @@ class OptionsDialog(QDialog):
         
         from .page_favorite_tabs import FavoriteTabsPage
         self._add_page(FavoriteTabsPage(self))
-        self._add_page(ToolbarOptionsPage(self))
+        self.toolbar_page = ToolbarOptionsPage(self)
+        self._add_page(self.toolbar_page)
         self._add_page(MiddleToolbarOptionsPage(self))
         self._add_page(OperationsPage())
         self.log_page = LogPage(self)
         self._add_page(self.log_page)
+
+        # Cross-sync system status capsule toggle between General and Toolbar pages
+        if hasattr(self.general_page, "show_status_capsule_cb") and hasattr(self.toolbar_page, "show_status_capsule_check"):
+            self.general_page.show_status_capsule_cb.toggled.connect(self.toolbar_page.show_status_capsule_check.setChecked)
+            self.toolbar_page.show_status_capsule_check.toggled.connect(self.general_page.show_status_capsule_cb.setChecked)
 
         self._list.currentRowChanged.connect(self._stacked.setCurrentIndex)
         self._list.setCurrentRow(0)

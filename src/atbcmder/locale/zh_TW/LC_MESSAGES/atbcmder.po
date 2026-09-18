@@ -10513,3 +10513,12 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
+msgid "Show system status capsule on toolbar"
+msgstr "在工具列顯示系統狀態膠囊"
+
+msgid "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar"
+msgstr "在主工具列顯示緊湊的系統資源監視器 (CPU、記憶體、網路)"
+
+msgid "Show system status capsule"
+msgstr "顯示系統狀態膠囊"
+

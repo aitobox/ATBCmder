@@ -1265,6 +1265,9 @@ class MainWindow(QMainWindow):
 
     def apply_toolbar_appearance(self) -> None:
         """Update toolbar appearance based on config settings."""
+        self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
+        if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
+            self._act_show_status_widget.setChecked(self._status_widget_visible)
         self.toolbar_mgr.load()
         self.populate_toolbar()
 
@@ -7105,21 +7108,21 @@ class MainWindow(QMainWindow):
         """Open system status panel dialog."""
         self._open_system_status_panel()
 
-    def cmd_VisSystemStatus(self) -> None:
-        """Toggle visibility of System Status capsule widget in toolbar."""
-        self._status_widget_visible = not getattr(self, "_status_widget_visible", True)
+    def set_status_widget_visible(self, visible: bool) -> None:
+        """Set visibility of System Status capsule widget in toolbar."""
+        self._status_widget_visible = bool(visible)
         if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
             self._act_show_status_widget.setChecked(self._status_widget_visible)
         self._cfg.set("ui", "status_widget_visible", self._status_widget_visible)
         self._position_toolbar_right_widgets()
 
+    def cmd_VisSystemStatus(self) -> None:
+        """Toggle visibility of System Status capsule widget in toolbar."""
+        self.set_status_widget_visible(not getattr(self, "_status_widget_visible", True))
+
     def _on_status_widget_hide_requested(self) -> None:
         """Handle request to hide status bar widget from its context menu."""
-        self._status_widget_visible = False
-        if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
-            self._act_show_status_widget.setChecked(False)
-        self._cfg.set("ui", "status_widget_visible", False)
-        self._position_toolbar_right_widgets()
+        self.set_status_widget_visible(False)
 
     def _open_system_status_panel(self) -> None:
         """Open or activate SystemStatusPanel dialog."""

@@ -10940,3 +10940,12 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 删除"
 
+msgid "Show system status capsule on toolbar"
+msgstr "在工具栏显示系统状态胶囊"
+
+msgid "Display compact system resource monitor (CPU, RAM, Network) on the main toolbar"
+msgstr "在主工具栏显示紧凑的系统资源监视器 (CPU、内存、网络)"
+
+msgid "Show system status capsule"
+msgstr "显示系统状态胶囊"
+

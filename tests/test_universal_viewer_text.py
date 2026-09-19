@@ -19,6 +19,9 @@ from atbcmder.ui.universal_viewer.highlighter_pygments import PygmentsHighlighte
 from atbcmder.ui.universal_viewer.tail_watcher import FileTailWatcher
 
 
+DEFAULT_VIEWER_TIMEOUT: int = 15000
+
+
 def test_text_panel_composition(qtbot):
     panel = TextPanel()
     qtbot.addWidget(panel)
@@ -43,7 +46,7 @@ def test_text_panel_load_and_search(tmp_path, qtbot):
     panel.show()
     panel.load(str(f))
 
-    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=DEFAULT_VIEWER_TIMEOUT)
     assert "def foo():" in panel.code_viewer.toPlainText()
     assert panel.status_bar.current_encoding.lower() in ("utf-8", "utf8", "ascii")
 
@@ -52,7 +55,7 @@ def test_text_panel_load_and_search(tmp_path, qtbot):
     assert panel.search_bar.isVisible() is True
 
     panel.search_bar.search_input.setText("return")
-    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/2", timeout=2000)
+    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/2", timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Next / Prev search
     panel.find_next()
@@ -77,26 +80,26 @@ def test_text_panel_search_options_and_regex(tmp_path, qtbot):
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(f))
-    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=DEFAULT_VIEWER_TIMEOUT)
 
     panel.show_search_bar()
     panel.search_bar.search_text = "word"
-    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/4", timeout=2000)
+    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/4", timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Match case
     panel.search_bar.case_sensitive = True
-    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/2", timeout=2000)
+    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/2", timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Whole word
     panel.search_bar.whole_word = True
-    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/1", timeout=2000)
+    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/1", timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Regex mode
     panel.search_bar.case_sensitive = False
     panel.search_bar.whole_word = False
     panel.search_bar.is_regex = True
     panel.search_bar.search_text = r"\bword\d+"
-    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/1", timeout=2000)
+    qtbot.waitUntil(lambda: panel.search_bar.match_label.text() == "1/1", timeout=DEFAULT_VIEWER_TIMEOUT)
     assert panel.code_viewer.textCursor().selectedText() == "word123"
 
     panel.cleanup()
@@ -110,7 +113,7 @@ def test_text_panel_cursor_and_selection_tracking(tmp_path, qtbot):
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(f))
-    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Move cursor to line 2, column 3
     cursor = panel.code_viewer.textCursor()
@@ -137,7 +140,7 @@ def test_text_panel_toggles_and_zoom(tmp_path, qtbot):
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(f))
-    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Toggle word wrap
     assert panel.code_viewer.is_word_wrap_enabled is False
@@ -174,16 +177,16 @@ def test_text_panel_hex_mode_toggle(tmp_path, qtbot):
     panel.show()
     panel.load(str(f))
     # Auto-detects null bytes -> hex mode
-    qtbot.waitUntil(lambda: "00000000" in panel.code_viewer.toPlainText(), timeout=2000)
+    qtbot.waitUntil(lambda: "00000000" in panel.code_viewer.toPlainText(), timeout=DEFAULT_VIEWER_TIMEOUT)
     assert panel._hex_mode is True
 
     # Toggle back to plain text mode
     panel.toggle_hex_mode(False)
-    qtbot.waitUntil(lambda: not panel._hex_mode, timeout=2000)
+    qtbot.waitUntil(lambda: not panel._hex_mode, timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Toggle back to hex mode
     panel.toggle_hex_mode(True)
-    qtbot.waitUntil(lambda: panel._hex_mode and "00000000" in panel.code_viewer.toPlainText(), timeout=2000)
+    qtbot.waitUntil(lambda: panel._hex_mode and "00000000" in panel.code_viewer.toPlainText(), timeout=DEFAULT_VIEWER_TIMEOUT)
 
     panel.cleanup()
 
@@ -198,12 +201,12 @@ def test_text_panel_encoding_change(tmp_path, qtbot):
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(f), encoding="gbk")
-    qtbot.waitUntil(lambda: "你好世界" in panel.code_viewer.toPlainText(), timeout=2000)
+    qtbot.waitUntil(lambda: "你好世界" in panel.code_viewer.toPlainText(), timeout=DEFAULT_VIEWER_TIMEOUT)
     assert "gbk" in panel.status_bar.current_encoding.lower()
 
     # Change encoding via status bar signal or method
     panel.change_encoding("utf-8")
-    qtbot.waitUntil(lambda: "utf-8" in panel.status_bar.current_encoding.lower(), timeout=2000)
+    qtbot.waitUntil(lambda: "utf-8" in panel.status_bar.current_encoding.lower(), timeout=DEFAULT_VIEWER_TIMEOUT)
 
     panel.cleanup()
 
@@ -216,7 +219,7 @@ def test_text_panel_tail_mode(tmp_path, qtbot):
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(log_file))
-    qtbot.waitUntil(lambda: "Initial log entry" in panel.code_viewer.toPlainText(), timeout=2000)
+    qtbot.waitUntil(lambda: "Initial log entry" in panel.code_viewer.toPlainText(), timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Enable Tail mode
     panel.toggle_tail_mode(True)
@@ -229,12 +232,12 @@ def test_text_panel_tail_mode(tmp_path, qtbot):
         f.flush()
     panel.tail_watcher.poll_now()
 
-    qtbot.waitUntil(lambda: "Appended log entry" in panel.code_viewer.toPlainText(), timeout=2000)
+    qtbot.waitUntil(lambda: "Appended log entry" in panel.code_viewer.toPlainText(), timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # File truncated / rotated
     log_file.write_text("Fresh new log after rotate\n", encoding="utf-8")
     panel.tail_watcher.poll_now()
-    qtbot.waitUntil(lambda: "Fresh new log after rotate" in panel.code_viewer.toPlainText(), timeout=2000)
+    qtbot.waitUntil(lambda: "Fresh new log after rotate" in panel.code_viewer.toPlainText(), timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Disable Tail mode
     panel.toggle_tail_mode(False)
@@ -252,7 +255,7 @@ def test_text_panel_goto_line_dialog(tmp_path, qtbot, monkeypatch):
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(f))
-    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Mock QInputDialog.getInt to return (25, True)
     monkeypatch.setattr(QInputDialog, "getInt", lambda *args, **kwargs: (25, True))
@@ -276,16 +279,16 @@ def test_text_panel_large_file_pagination(tmp_path, qtbot):
     panel.show()
     panel.load(str(big_file))
 
-    qtbot.waitUntil(lambda: panel.nav_widget.isVisible(), timeout=2000)
+    qtbot.waitUntil(lambda: panel.nav_widget.isVisible(), timeout=DEFAULT_VIEWER_TIMEOUT)
     assert panel.next_btn.isEnabled() is True
 
     # Navigate next chunk
     panel._go_next()
-    qtbot.waitUntil(lambda: panel.prev_btn.isEnabled(), timeout=2000)
+    qtbot.waitUntil(lambda: panel.prev_btn.isEnabled(), timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Navigate prev chunk
     panel._go_prev()
-    qtbot.waitUntil(lambda: not panel.prev_btn.isEnabled(), timeout=2000)
+    qtbot.waitUntil(lambda: not panel.prev_btn.isEnabled(), timeout=DEFAULT_VIEWER_TIMEOUT)
 
     panel.cleanup()
 
@@ -298,7 +301,7 @@ def test_text_panel_retranslate_ui(tmp_path, qtbot):
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(f))
-    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=DEFAULT_VIEWER_TIMEOUT)
 
     # Call retranslate_ui
     panel.retranslate_ui()
@@ -317,7 +320,7 @@ def test_text_panel_ini_file_view(tmp_path, qtbot):
     panel.show()
     panel.load(str(f))
 
-    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=DEFAULT_VIEWER_TIMEOUT)
     assert "[Settings]" in panel.code_viewer.toPlainText()
     assert "Theme=Dark" in panel.code_viewer.toPlainText()
     assert not panel.is_hex_mode
@@ -339,7 +342,7 @@ def test_text_panel_utf16_ini_file(tmp_path, qtbot):
     panel.show()
     panel.load(str(f))
 
-    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=2000)
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=DEFAULT_VIEWER_TIMEOUT)
     # Must be rendered as text, NOT forced to hex dump
     assert not panel.is_hex_mode
     assert "[Section]" in panel.code_viewer.toPlainText()

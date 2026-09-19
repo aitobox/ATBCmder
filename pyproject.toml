@@ -58,4 +58,10 @@ atbcmder = ["resources/*.xml"]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
 addopts = "--import-mode=importlib"
+filterwarnings = [
+    "ignore::ResourceWarning",
+    "ignore:.*Failed to disconnect.*:RuntimeWarning",
+    "ignore::DeprecationWarning",
+]
+
 

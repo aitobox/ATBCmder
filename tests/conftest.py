@@ -4,6 +4,7 @@ import logging
 import os
 import shutil
 import tempfile
+import warnings
 import weakref
 from pathlib import Path
 
@@ -305,7 +306,7 @@ def _cleanup_i18n():
 
 @pytest.fixture(autouse=True)
 def _cleanup_main_windows():
-    """Ensure all MainWindow instances, FileTableViews, and FileSystemModels are shut down cleanly after each test."""
+    """Ensure all MainWindow instances, widgets, and singletons are shut down cleanly after each test."""
     yield
 
     for obj in list(_TRACKED_MAIN_WINDOWS):
@@ -323,8 +324,32 @@ def _cleanup_main_windows():
                     obj._tutorial_engine.stop()
                 except Exception:
                     pass
+            if hasattr(obj, "hotkey_worker") and obj.hotkey_worker:
+                try:
+                    obj.hotkey_worker.stop()
+                    obj.hotkey_worker.wait(200)
+                except Exception:
+                    pass
+            if hasattr(obj, "status_bar_widget") and hasattr(obj.status_bar_widget, "_popup"):
+                try:
+                    obj.status_bar_widget._popup.close()
+                    obj.status_bar_widget._popup.deleteLater()
+                except Exception:
+                    pass
+            if hasattr(obj, "_semantic_popup") and obj._semantic_popup:
+                try:
+                    obj._semantic_popup.close()
+                    obj._semantic_popup.deleteLater()
+                except Exception:
+                    pass
+            if hasattr(obj, "_cancel_all_operations"):
+                try:
+                    obj._cancel_all_operations()
+                except Exception:
+                    pass
             try:
                 obj.close()
+                obj.deleteLater()
             except Exception:
                 pass
         except (ReferenceError, RuntimeError, Exception):
@@ -336,6 +361,7 @@ def _cleanup_main_windows():
                 obj._persist_timer.stop()
             try:
                 obj.close()
+                obj.deleteLater()
             except Exception:
                 pass
         except (ReferenceError, RuntimeError, Exception):
@@ -352,8 +378,78 @@ def _cleanup_main_windows():
             if hasattr(obj, "cleanup"):
                 obj.cleanup()
             obj.close()
+            obj.deleteLater()
         except (ReferenceError, RuntimeError, Exception):
             pass
+
+    # Disconnect ThemeManager singleton signal to prevent leaking widget bound methods
+    try:
+        from atbcmder.core.theme_manager import ThemeManager
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            try:
+                ThemeManager.instance().theme_changed.disconnect()
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+    # Stop and reset AtbSysBridge singleton controller
+    try:
+        from atbcmder.core.atbsys.bridge import AtbSysBridge
+        bridge = AtbSysBridge._instance
+        if bridge is not None:
+            bridge.stop_all()
+            for sig in [
+                bridge.status_updated,
+                bridge.analyze_ready,
+                bridge.clean_scan_completed,
+                bridge.clean_progress,
+                bridge.clean_completed,
+                bridge.uninstall_apps_loaded,
+                bridge.uninstall_preview_ready,
+                bridge.uninstall_progress,
+                bridge.uninstall_completed,
+            ]:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    try:
+                        sig.disconnect()
+                    except Exception:
+                        pass
+            AtbSysBridge._instance = None
+    except Exception:
+        pass
+
+    # Clean up all top-level widgets that may have been created during the test
+    try:
+        from PySide6.QtWidgets import QApplication
+        from PySide6.QtCore import QEvent
+        app = QApplication.instance()
+        if app:
+            for w in list(app.topLevelWidgets()):
+                try:
+                    if hasattr(w, "status_bar_widget") and hasattr(w.status_bar_widget, "_popup"):
+                        w.status_bar_widget._popup.close()
+                        w.status_bar_widget._popup.deleteLater()
+                    if hasattr(w, "_semantic_popup") and w._semantic_popup:
+                        w._semantic_popup.close()
+                        w._semantic_popup.deleteLater()
+                    if hasattr(w, "hotkey_worker") and w.hotkey_worker:
+                        w.hotkey_worker.stop()
+                        w.hotkey_worker.wait(200)
+                    w.close()
+                    w.deleteLater()
+                except Exception:
+                    pass
+            app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+            app.processEvents()
+            gc.collect()
+            app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+            app.processEvents()
+            app.setStyleSheet("")
+    except Exception:
+        pass
 
 
 

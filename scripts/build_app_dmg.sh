@@ -376,6 +376,13 @@ EOF
     # Clean up non-essential files
     find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
     find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
+
+    # Clean up duplicate Resources/bin to eliminate 15MB redundancy in DMG bundle
+    if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+        echo "   -> Removing redundant Contents/Resources/bin for DMG bundle optimization..."
+        rm -rf "$APP_BUNDLE/Contents/Resources/bin"
+    fi
+
     sign_file_with_retry() {
         local filepath="$1"
         local use_timestamp="$2"
@@ -403,10 +410,14 @@ EOF
         exit 1
     }
 
-    echo "   -> Signing internal libraries and data files..."
+    echo "   -> Signing internal libraries and helper executables..."
     find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
         if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-            if file "$filepath" | grep -q "Mach-O"; then
+            if file "$filepath" | grep -q "Mach-O.*executable"; then
+                echo "      -> Signing helper executable with Hardened Runtime & entitlements: $(basename "$filepath")"
+                sign_file_with_retry "$filepath" "yes" --options runtime --entitlements "$ENTITLEMENTS_FILE"
+                sleep 0.3
+            elif file "$filepath" | grep -q "Mach-O"; then
                 # Apple Notary requires timestamps for all Mach-O executables
                 sign_file_with_retry "$filepath" "yes"
                 sleep 0.3 # Small delay to prevent hammering the timestamp server
@@ -421,7 +432,10 @@ EOF
     if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
         echo "   -> Signing resource binaries..."
         find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
-            if file "$filepath" | grep -q "Mach-O"; then
+            if file "$filepath" | grep -q "Mach-O.*executable"; then
+                sign_file_with_retry "$filepath" "yes" --options runtime --entitlements "$ENTITLEMENTS_FILE"
+                sleep 0.3
+            elif file "$filepath" | grep -q "Mach-O"; then
                 sign_file_with_retry "$filepath" "yes"
                 sleep 0.3
             fi

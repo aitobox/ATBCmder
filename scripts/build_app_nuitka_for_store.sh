@@ -314,6 +314,21 @@ cat <<EOF > "$ENTITLEMENTS_FILE"
 </plist>
 EOF
 
+# 动态生成辅助可执行程序的 entitlements.helper.plist (满足 App Store ITMS-90296 沙盒要求并继承父进程沙盒)
+HELPER_ENTITLEMENTS_FILE="$OUTPUT_DIR/entitlements.helper.plist"
+cat <<EOF > "$HELPER_ENTITLEMENTS_FILE"
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+    <key>com.apple.security.inherit</key>
+    <true/>
+</dict>
+</plist>
+EOF
+
 # ==========================================
 # 3.5. Post-build: 二进制补丁扫描 itms-services
 # ==========================================
@@ -347,24 +362,40 @@ if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
     done
 fi
 
-# 3. 清理会导致苹果拒审的无用文件
+# 3. 清理会导致苹果拒审的无用文件与非规范目录
 find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 
-# 🚀 4. 核心修复：由内而外签名所有文件 (合并了解决 90238 错误与 pem/po 未签名错误)
-# ⚠️ 注意：取消 Mach-O 限制，对 MacOS 目录下所有文件签名，但绝对不加 --options runtime！
-echo "   -> Signing internal libraries and data files..."
+# 移除 Resources 目录下的二进制执行文件，避免苹果 ITMS-90237 / ITMS-90296 拒审 (可执行代码严禁置于 Resources)
+if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+    echo "   -> Removing Contents/Resources/bin for App Store compliance..."
+    rm -rf "$APP_BUNDLE/Contents/Resources/bin"
+fi
+
+# 🚀 4. 核心修复：由内而外签名所有文件
+# 针对辅助可执行文件 (如 atbsys)，必须赋予沙盒继承 entitlements 并开启 runtime 选项 (解决 90296 报错)；
+# 针对动态库与数据文件，避免附加 entitlements 以维持原有合规性。
+echo "   -> Signing internal libraries and helper executables..."
 find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
     # 跳过主程序 (主程序必须留到最后签)
     if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-        codesign --force --sign "$APP_CERT_NAME" "$filepath"
+        if file "$filepath" | grep -q "Mach-O.*executable"; then
+            echo "      -> Signing helper executable with sandbox entitlements: $(basename "$filepath")"
+            codesign --force --verify --verbose --sign "$APP_CERT_NAME" --options runtime --entitlements "$HELPER_ENTITLEMENTS_FILE" "$filepath"
+        else
+            codesign --force --sign "$APP_CERT_NAME" "$filepath"
+        fi
     fi
 done
 
 if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
     find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
-        codesign --force --sign "$APP_CERT_NAME" "$filepath"
+        if file "$filepath" | grep -q "Mach-O.*executable"; then
+            codesign --force --verify --verbose --sign "$APP_CERT_NAME" --options runtime --entitlements "$HELPER_ENTITLEMENTS_FILE" "$filepath"
+        else
+            codesign --force --sign "$APP_CERT_NAME" "$filepath"
+        fi
     done
 fi
 

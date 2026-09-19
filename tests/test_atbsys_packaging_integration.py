@@ -67,6 +67,45 @@ def test_package_store_pkg_signs_resource_binaries():
     assert "Contents/Resources/bin" in content
 
 
+def test_store_packaging_scripts_have_helper_sandbox_entitlements():
+    """Verify that both store packaging scripts define helper entitlements with sandbox and inherit."""
+    for script_rel in [
+        "scripts/build_app_nuitka_for_store.sh",
+        "scripts/ci/package_store_pkg.sh",
+    ]:
+        script_path = REPO_ROOT / script_rel
+        assert script_path.exists()
+        content = script_path.read_text(encoding="utf-8")
+        assert "HELPER_ENTITLEMENTS" in content
+        assert "com.apple.security.app-sandbox" in content
+        assert "com.apple.security.inherit" in content
+        assert "Mach-O.*executable" in content
+
+
+def test_entitlements_helper_plist_file():
+    """Verify scripts/entitlements.helper.plist contains app-sandbox and inherit."""
+    plist_path = REPO_ROOT / "scripts" / "entitlements.helper.plist"
+    assert plist_path.exists()
+    content = plist_path.read_text(encoding="utf-8")
+    assert "<key>com.apple.security.app-sandbox</key>" in content
+    assert "<key>com.apple.security.inherit</key>" in content
+
+
+def test_dmg_packaging_scripts_sign_helper_with_hardened_runtime():
+    """Verify DMG packaging scripts sign helper executables with Hardened Runtime and entitlements."""
+    for script_rel in [
+        "scripts/build_app_dmg.sh",
+        "scripts/ci/build_target.sh",
+        "scripts/package_dmg.sh",
+    ]:
+        script_path = REPO_ROOT / script_rel
+        assert script_path.exists()
+        content = script_path.read_text(encoding="utf-8")
+        assert "Mach-O.*executable" in content
+        assert "--options runtime" in content
+        assert "--entitlements" in content
+
+
 def test_test_workflows_have_go_setup_and_daemon_build():
     for wf_file in ["test.yml", "testx86.yml"]:
         wf_path = REPO_ROOT / ".github" / "workflows" / wf_file

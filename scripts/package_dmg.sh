@@ -10,6 +10,25 @@ APP_NAME="ATBCmder"
 APP_PATH="$PROJECT_ROOT/build/${APP_NAME}.app"
 DMG_PATH="$PROJECT_ROOT/build/${APP_NAME}.dmg"
 
+ENTITLEMENTS="$PROJECT_ROOT/build/entitlements.dmg.plist"
+if [ ! -f "$ENTITLEMENTS" ]; then
+    ENTITLEMENTS="/tmp/entitlements.dmg.plist"
+    cat <<EOF > "$ENTITLEMENTS"
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+</dict>
+</plist>
+EOF
+fi
+
 # NOTE: Replace this with your actual Developer ID certificate
 DEV_ID_CERT="Developer ID Application: Your Name (TeamID)"
 
@@ -20,9 +39,35 @@ fi
 
 echo "Signing application bundle with Developer ID..."
 /usr/bin/xattr -cr "$APP_PATH"
-# Deep sign for DMG distribution (Hardened Runtime but no strict MAS sandbox)
-find "$APP_PATH" -type f -name "*.dylib" -o -name "*.so" | xargs -I {} codesign --force --sign "$DEV_ID_CERT" --options runtime {}
-codesign --force --sign "$DEV_ID_CERT" --options runtime "$APP_PATH"
+
+# Remove Resources/bin if present to optimize bundle size
+if [ -d "$APP_PATH/Contents/Resources/bin" ]; then
+    echo "Removing Contents/Resources/bin for DMG bundle optimization..."
+    rm -rf "$APP_PATH/Contents/Resources/bin"
+fi
+
+# Deep sign for DMG distribution (Hardened Runtime)
+find "$APP_PATH/Contents/MacOS" -type f | while read -r filepath; do
+    if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
+        if file "$filepath" | grep -q "Mach-O.*executable"; then
+            echo "Signing helper executable: $(basename "$filepath")"
+            codesign --force --sign "$DEV_ID_CERT" --options runtime --entitlements "$ENTITLEMENTS" "$filepath"
+        elif file "$filepath" | grep -q "Mach-O"; then
+            codesign --force --sign "$DEV_ID_CERT" "$filepath"
+        fi
+    fi
+done
+
+if [ -d "$APP_PATH/Contents/Frameworks" ]; then
+    find "$APP_PATH/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
+        codesign --force --sign "$DEV_ID_CERT" "$framework"
+    done
+    find "$APP_PATH/Contents/Frameworks" -name "*.dylib" -type f | while read -r dylib; do
+        codesign --force --sign "$DEV_ID_CERT" "$dylib"
+    done
+fi
+
+codesign --force --sign "$DEV_ID_CERT" --options runtime --entitlements "$ENTITLEMENTS" "$APP_PATH"
 
 echo "Creating DMG..."
 # Simple DMG creation using hdiutil

@@ -9,6 +9,7 @@ cd "$PROJECT_ROOT"
 APP_NAME="ATBCmder"
 APP_PATH="$PROJECT_ROOT/build/${APP_NAME}.app"
 ENTITLEMENTS="$PROJECT_ROOT/scripts/entitlements.mas.plist"
+HELPER_ENTITLEMENTS="$PROJECT_ROOT/scripts/entitlements.helper.plist"
 PKG_PATH="$PROJECT_ROOT/build/${APP_NAME}.pkg"
 
 # NOTE: Replace these with your actual Apple Developer certificate names
@@ -22,8 +23,33 @@ fi
 
 echo "Signing application bundle with App Store certificate..."
 /usr/bin/xattr -cr "$APP_PATH"
-# Sign inner binaries and frameworks
-find "$APP_PATH" -type f -name "*.dylib" -o -name "*.so" | xargs -I {} codesign --force --sign "$APP_CERT" --options runtime --entitlements "$ENTITLEMENTS" {}
+
+# Remove Resources/bin if present
+if [ -d "$APP_PATH/Contents/Resources/bin" ]; then
+    echo "Removing Contents/Resources/bin for App Store compliance..."
+    rm -rf "$APP_PATH/Contents/Resources/bin"
+fi
+
+# Sign inner executables and libraries
+find "$APP_PATH/Contents/MacOS" -type f | while read -r filepath; do
+    if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
+        if file "$filepath" | grep -q "Mach-O.*executable"; then
+            echo "Signing helper executable: $(basename "$filepath")"
+            codesign --force --sign "$APP_CERT" --options runtime --entitlements "$HELPER_ENTITLEMENTS" "$filepath"
+        else
+            codesign --force --sign "$APP_CERT" "$filepath"
+        fi
+    fi
+done
+
+if [ -d "$APP_PATH/Contents/Frameworks" ]; then
+    find "$APP_PATH/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
+        codesign --force --sign "$APP_CERT" "$framework"
+    done
+    find "$APP_PATH/Contents/Frameworks" -name "*.dylib" -type f | while read -r dylib; do
+        codesign --force --sign "$APP_CERT" "$dylib"
+    done
+fi
 
 # Sign the main app bundle
 codesign --force --sign "$APP_CERT" --options runtime --entitlements "$ENTITLEMENTS" "$APP_PATH"

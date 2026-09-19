@@ -108,6 +108,20 @@ cat <<EOF > "$ENTITLEMENTS_FILE"
 </plist>
 EOF
 
+HELPER_ENTITLEMENTS_FILE="$(dirname "$APP_BUNDLE")/entitlements.helper.plist"
+cat <<EOF > "$HELPER_ENTITLEMENTS_FILE"
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+    <key>com.apple.security.inherit</key>
+    <true/>
+</dict>
+</plist>
+EOF
+
 # 5. Patch itms-services in binary
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 echo "🔍 Running binary itms-services patch..."
@@ -137,16 +151,31 @@ find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 
+# Remove Contents/Resources/bin for App Store compliance (ITMS-90237 / ITMS-90296)
+if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+    echo "   -> Removing Contents/Resources/bin for App Store compliance..."
+    rm -rf "$APP_BUNDLE/Contents/Resources/bin"
+fi
+
 # Sign internal files from inside out
 find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
     if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-        codesign --force --sign "$APP_CERT_NAME" "$filepath" 2>/dev/null || true
+        if file "$filepath" | grep -q "Mach-O.*executable"; then
+            echo "   -> Signing helper executable with sandbox entitlements: $(basename "$filepath")"
+            codesign --force --sign "$APP_CERT_NAME" --options runtime --entitlements "$HELPER_ENTITLEMENTS_FILE" "$filepath" 2>/dev/null || true
+        else
+            codesign --force --sign "$APP_CERT_NAME" "$filepath" 2>/dev/null || true
+        fi
     fi
 done
 
 if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
     find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
-        codesign --force --sign "$APP_CERT_NAME" "$filepath" 2>/dev/null || true
+        if file "$filepath" | grep -q "Mach-O.*executable"; then
+            codesign --force --sign "$APP_CERT_NAME" --options runtime --entitlements "$HELPER_ENTITLEMENTS_FILE" "$filepath" 2>/dev/null || true
+        else
+            codesign --force --sign "$APP_CERT_NAME" "$filepath" 2>/dev/null || true
+        fi
     done
 fi
 

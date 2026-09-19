@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Enable App Sandbox for child/helper executables -->
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+    <!-- Inherit sandbox environment and permissions from parent process -->
+    <key>com.apple.security.inherit</key>
+    <true/>
+</dict>
+</plist>

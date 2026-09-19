@@ -260,6 +260,11 @@ echo "   -> Injected atbsys (and mole-bridge symlink) into Contents/Resources/bi
 # 4. Packaging & Distribution
 # ==========================================
 if [ "$TYPE" = "store" ]; then
+    # Remove Contents/Resources/bin for App Store compliance (ITMS-90237 / ITMS-90296)
+    if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+        echo "   -> Removing Contents/Resources/bin for App Store compliance..."
+        rm -rf "$APP_BUNDLE/Contents/Resources/bin"
+    fi
     echo "📦 Packaging intermediate App Store bundle for universal merge..."
     TAR_PATH="${DIST_DIR}/store-${TARGET_ARCH}-app.tar.gz"
     tar -czf "$TAR_PATH" -C "$OUTPUT_DIR" "${APP_NAME}.app"
@@ -336,6 +341,12 @@ fi
 find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
 
+# Clean up duplicate Resources/bin to eliminate 15MB redundancy in DMG bundle
+if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
+    echo "   -> Removing redundant Contents/Resources/bin for DMG bundle optimization..."
+    rm -rf "$APP_BUNDLE/Contents/Resources/bin"
+fi
+
 sign_file_with_retry() {
     local filepath="$1"
     local use_timestamp="$2"
@@ -360,10 +371,13 @@ sign_file_with_retry() {
     exit 1
 }
 
-echo "   -> Signing internal libraries and binaries..."
+echo "   -> Signing internal libraries and helper executables..."
 find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
     if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
-        if file "$filepath" | grep -q "Mach-O"; then
+        if file "$filepath" | grep -q "Mach-O.*executable"; then
+            echo "      -> Signing helper executable with Hardened Runtime & entitlements: $(basename "$filepath")"
+            sign_file_with_retry "$filepath" "yes" --options runtime --entitlements "$ENTITLEMENTS_FILE"
+        elif file "$filepath" | grep -q "Mach-O"; then
             sign_file_with_retry "$filepath" "yes"
         else
             sign_file_with_retry "$filepath" "no"
@@ -374,7 +388,9 @@ done
 if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
     echo "   -> Signing resource binaries..."
     find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
-        if file "$filepath" | grep -q "Mach-O"; then
+        if file "$filepath" | grep -q "Mach-O.*executable"; then
+            sign_file_with_retry "$filepath" "yes" --options runtime --entitlements "$ENTITLEMENTS_FILE"
+        elif file "$filepath" | grep -q "Mach-O"; then
             sign_file_with_retry "$filepath" "yes"
         else
             sign_file_with_retry "$filepath" "no"

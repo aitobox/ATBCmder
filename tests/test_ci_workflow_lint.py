@@ -142,3 +142,21 @@ def test_macos_release_builder_skill():
     assert "PySide6>=6.8.0" not in content
 
 
+def test_workflow_upload_artifact_retry_resilience():
+    """Verify that release.yml and build-dmg-x86.yml have retry resilience on artifact upload."""
+    for wf in [WORKFLOW_PATH, os.path.abspath(".github/workflows/build-dmg-x86.yml")]:
+        assert os.path.exists(wf), f"Workflow file not found: {wf}"
+        with open(wf, "r", encoding="utf-8") as f:
+            content = f.read()
+            data = yaml.safe_load(content)
+
+        # Must have overwrite: true enabled for upload-artifact steps
+        assert "overwrite: true" in content, f"Workflow {wf} missing overwrite: true"
+        # Must have retry attempt step names
+        assert "Retry Upload" in content, f"Workflow {wf} missing Retry Upload steps"
+        # Must have backoff sleep
+        assert "sleep 10" in content, f"Workflow {wf} missing backoff sleep"
+        # Must continue on error for intermediate attempts
+        assert "continue-on-error: true" in content, f"Workflow {wf} missing continue-on-error: true"
+
+

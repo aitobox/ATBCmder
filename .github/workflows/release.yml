@@ -100,20 +100,84 @@ jobs:
           BUILD_WEBENGINE: "0"
 
       - name: Upload DMG Artifact
+        id: upload-dmg-1
         if: matrix.type == 'dmg'
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: dmg-${{ matrix.arch }}
+          path: build/dist/*.dmg
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload DMG Artifact (Attempt 2)
+        if: matrix.type == 'dmg' && steps.upload-dmg-1.outcome == 'failure'
+        run: echo "⚠️ Upload DMG Artifact failed on attempt 1. Waiting 10s before retry 2..." && sleep 10
+
+      - name: Retry Upload DMG Artifact (Attempt 2)
+        id: upload-dmg-2
+        if: matrix.type == 'dmg' && steps.upload-dmg-1.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: dmg-${{ matrix.arch }}
+          path: build/dist/*.dmg
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload DMG Artifact (Attempt 3)
+        if: matrix.type == 'dmg' && steps.upload-dmg-1.outcome == 'failure' && steps.upload-dmg-2.outcome == 'failure'
+        run: echo "⚠️ Upload DMG Artifact failed on attempt 2. Waiting 20s before retry 3..." && sleep 20
+
+      - name: Retry Upload DMG Artifact (Attempt 3)
+        id: upload-dmg-3
+        if: matrix.type == 'dmg' && steps.upload-dmg-1.outcome == 'failure' && steps.upload-dmg-2.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: dmg-${{ matrix.arch }}
           path: build/dist/*.dmg
           if-no-files-found: error
+          overwrite: true
 
       - name: Upload Intermediate Store App Bundle
+        id: upload-store-app-1
         if: matrix.type == 'store'
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: store-${{ matrix.arch }}-app
+          path: build/dist/store-${{ matrix.arch }}-app.tar.gz
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload Intermediate Store App Bundle (Attempt 2)
+        if: matrix.type == 'store' && steps.upload-store-app-1.outcome == 'failure'
+        run: echo "⚠️ Upload Intermediate Store App Bundle failed on attempt 1. Waiting 10s before retry 2..." && sleep 10
+
+      - name: Retry Upload Intermediate Store App Bundle (Attempt 2)
+        id: upload-store-app-2
+        if: matrix.type == 'store' && steps.upload-store-app-1.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: store-${{ matrix.arch }}-app
+          path: build/dist/store-${{ matrix.arch }}-app.tar.gz
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload Intermediate Store App Bundle (Attempt 3)
+        if: matrix.type == 'store' && steps.upload-store-app-1.outcome == 'failure' && steps.upload-store-app-2.outcome == 'failure'
+        run: echo "⚠️ Upload Intermediate Store App Bundle failed on attempt 2. Waiting 20s before retry 3..." && sleep 20
+
+      - name: Retry Upload Intermediate Store App Bundle (Attempt 3)
+        id: upload-store-app-3
+        if: matrix.type == 'store' && steps.upload-store-app-1.outcome == 'failure' && steps.upload-store-app-2.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: store-${{ matrix.arch }}-app
           path: build/dist/store-${{ matrix.arch }}-app.tar.gz
           if-no-files-found: error
+          overwrite: true
 
       - name: Teardown Keychain
         if: always()
@@ -141,12 +205,40 @@ jobs:
           python-version: '3.12'
 
       - name: Download Store ARM64 App
+        id: download-store-arm64-1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: store-arm64-app
+          path: download/arm64
+
+      - name: Wait before retrying Download Store ARM64 App (Attempt 2)
+        if: steps.download-store-arm64-1.outcome == 'failure'
+        run: echo "⚠️ Download Store ARM64 App failed. Waiting 5s before retry..." && sleep 5
+
+      - name: Retry Download Store ARM64 App (Attempt 2)
+        id: download-store-arm64-2
+        if: steps.download-store-arm64-1.outcome == 'failure'
         uses: actions/download-artifact@v4
         with:
           name: store-arm64-app
           path: download/arm64
 
       - name: Download Store X86_64 App
+        id: download-store-x86_64-1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: store-x86_64-app
+          path: download/x86_64
+
+      - name: Wait before retrying Download Store X86_64 App (Attempt 2)
+        if: steps.download-store-x86_64-1.outcome == 'failure'
+        run: echo "⚠️ Download Store X86_64 App failed. Waiting 5s before retry..." && sleep 5
+
+      - name: Retry Download Store X86_64 App (Attempt 2)
+        id: download-store-x86_64-2
+        if: steps.download-store-x86_64-1.outcome == 'failure'
         uses: actions/download-artifact@v4
         with:
           name: store-x86_64-app
@@ -184,18 +276,82 @@ jobs:
           MAC_PROVISION_PROFILE_BASE64: ${{ secrets.MAC_PROVISION_PROFILE_BASE64 }}
 
       - name: Upload ARM64 PKG Artifact
+        id: upload-pkg-arm64-1
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: pkg-arm64
+          path: build/dist/*arm64.pkg
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload ARM64 PKG Artifact (Attempt 2)
+        if: steps.upload-pkg-arm64-1.outcome == 'failure'
+        run: echo "⚠️ Upload ARM64 PKG Artifact failed on attempt 1. Waiting 10s before retry 2..." && sleep 10
+
+      - name: Retry Upload ARM64 PKG Artifact (Attempt 2)
+        id: upload-pkg-arm64-2
+        if: steps.upload-pkg-arm64-1.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: pkg-arm64
+          path: build/dist/*arm64.pkg
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload ARM64 PKG Artifact (Attempt 3)
+        if: steps.upload-pkg-arm64-1.outcome == 'failure' && steps.upload-pkg-arm64-2.outcome == 'failure'
+        run: echo "⚠️ Upload ARM64 PKG Artifact failed on attempt 2. Waiting 20s before retry 3..." && sleep 20
+
+      - name: Retry Upload ARM64 PKG Artifact (Attempt 3)
+        id: upload-pkg-arm64-3
+        if: steps.upload-pkg-arm64-1.outcome == 'failure' && steps.upload-pkg-arm64-2.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: pkg-arm64
           path: build/dist/*arm64.pkg
           if-no-files-found: error
+          overwrite: true
 
       - name: Upload Universal PKG Artifact
+        id: upload-pkg-universal-1
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: pkg-universal
+          path: build/dist/*universal.pkg
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload Universal PKG Artifact (Attempt 2)
+        if: steps.upload-pkg-universal-1.outcome == 'failure'
+        run: echo "⚠️ Upload Universal PKG Artifact failed on attempt 1. Waiting 10s before retry 2..." && sleep 10
+
+      - name: Retry Upload Universal PKG Artifact (Attempt 2)
+        id: upload-pkg-universal-2
+        if: steps.upload-pkg-universal-1.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: pkg-universal
+          path: build/dist/*universal.pkg
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload Universal PKG Artifact (Attempt 3)
+        if: steps.upload-pkg-universal-1.outcome == 'failure' && steps.upload-pkg-universal-2.outcome == 'failure'
+        run: echo "⚠️ Upload Universal PKG Artifact failed on attempt 2. Waiting 20s before retry 3..." && sleep 20
+
+      - name: Retry Upload Universal PKG Artifact (Attempt 3)
+        id: upload-pkg-universal-3
+        if: steps.upload-pkg-universal-1.outcome == 'failure' && steps.upload-pkg-universal-2.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: pkg-universal
           path: build/dist/*universal.pkg
           if-no-files-found: error
+          overwrite: true
 
       - name: Teardown Keychain
         if: always()
@@ -216,29 +372,84 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download ARM64 DMG
+        id: download-dmg-arm64-1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: dmg-arm64
+          path: release_assets
+
+      - name: Wait before retrying Download ARM64 DMG (Attempt 2)
+        if: steps.download-dmg-arm64-1.outcome == 'failure'
+        run: echo "⚠️ Download ARM64 DMG failed. Waiting 5s before retry..." && sleep 5
+
+      - name: Retry Download ARM64 DMG (Attempt 2)
+        id: download-dmg-arm64-2
+        if: steps.download-dmg-arm64-1.outcome == 'failure'
         uses: actions/download-artifact@v4
         with:
           name: dmg-arm64
           path: release_assets
 
       - name: Download X86_64 DMG
+        id: download-dmg-x86_64-1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: dmg-x86_64
+          path: release_assets
+
+      - name: Wait before retrying Download X86_64 DMG (Attempt 2)
+        if: steps.download-dmg-x86_64-1.outcome == 'failure'
+        run: echo "⚠️ Download X86_64 DMG failed. Waiting 5s before retry..." && sleep 5
+
+      - name: Retry Download X86_64 DMG (Attempt 2)
+        id: download-dmg-x86_64-2
+        if: steps.download-dmg-x86_64-1.outcome == 'failure'
         uses: actions/download-artifact@v4
         with:
           name: dmg-x86_64
           path: release_assets
 
       - name: Download ARM64 PKG
+        id: download-pkg-arm64-1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: pkg-arm64
+          path: release_assets
+
+      - name: Wait before retrying Download ARM64 PKG (Attempt 2)
+        if: steps.download-pkg-arm64-1.outcome == 'failure'
+        run: echo "⚠️ Download ARM64 PKG failed. Waiting 5s before retry..." && sleep 5
+
+      - name: Retry Download ARM64 PKG (Attempt 2)
+        id: download-pkg-arm64-2
+        if: steps.download-pkg-arm64-1.outcome == 'failure'
         uses: actions/download-artifact@v4
         with:
           name: pkg-arm64
           path: release_assets
 
       - name: Download Universal PKG
+        id: download-pkg-universal-1
         uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           name: pkg-universal
           path: release_assets
 
+      - name: Wait before retrying Download Universal PKG (Attempt 2)
+        if: steps.download-pkg-universal-1.outcome == 'failure'
+        run: echo "⚠️ Download Universal PKG failed. Waiting 5s before retry..." && sleep 5
+
+      - name: Retry Download Universal PKG (Attempt 2)
+        id: download-pkg-universal-2
+        if: steps.download-pkg-universal-1.outcome == 'failure'
+        uses: actions/download-artifact@v4
+        with:
+          name: pkg-universal
+          path: release_assets
       - name: List Release Assets
         run: ls -lh release_assets/
 

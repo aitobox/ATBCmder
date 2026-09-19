@@ -15,6 +15,123 @@ from pathlib import Path
 from typing import Any, Dict, List, Union
 
 
+def _generate_upload_steps_with_retry(
+    step_name: str,
+    step_id_prefix: str,
+    artifact_name: str,
+    artifact_path: str,
+    condition: str = "",
+    max_attempts: int = 3,
+    indent: str = "      "
+) -> List[str]:
+    """Generate upload-artifact steps with automatic retries, backoff, and overwrite support."""
+    steps: List[str] = []
+    cond_clause = f" && {condition}" if condition else ""
+
+    for attempt in range(1, max_attempts + 1):
+        is_first = (attempt == 1)
+        is_last = (attempt == max_attempts)
+        step_id = f"{step_id_prefix}-{attempt}"
+
+        if is_first:
+            steps.extend([
+                "",
+                f"{indent}- name: {step_name}",
+                f"{indent}  id: {step_id}",
+            ])
+            if condition:
+                steps.append(f"{indent}  if: {condition}")
+            steps.extend([
+                f"{indent}  uses: actions/upload-artifact@v4",
+                f"{indent}  continue-on-error: true",
+                f"{indent}  with:",
+                f"{indent}    name: {artifact_name}",
+                f"{indent}    path: {artifact_path}",
+                f"{indent}    if-no-files-found: error",
+                f"{indent}    overwrite: true"
+            ])
+        else:
+            prior_failures = " && ".join(
+                f"steps.{step_id_prefix}-{i}.outcome == 'failure'"
+                for i in range(1, attempt)
+            )
+            retry_cond = f"{condition} && {prior_failures}" if condition else prior_failures
+            delay_sec = 10 * (attempt - 1)
+
+            steps.extend([
+                "",
+                f"{indent}- name: Wait before retrying {step_name} (Attempt {attempt})",
+                f"{indent}  if: {retry_cond}",
+                f'{indent}  run: echo "⚠️ {step_name} failed on attempt {attempt - 1}. Waiting {delay_sec}s before retry {attempt}..." && sleep {delay_sec}',
+                "",
+                f"{indent}- name: Retry {step_name} (Attempt {attempt})",
+                f"{indent}  id: {step_id}",
+                f"{indent}  if: {retry_cond}",
+                f"{indent}  uses: actions/upload-artifact@v4",
+            ])
+            if not is_last:
+                steps.append(f"{indent}  continue-on-error: true")
+            steps.extend([
+                f"{indent}  with:",
+                f"{indent}    name: {artifact_name}",
+                f"{indent}    path: {artifact_path}",
+                f"{indent}    if-no-files-found: error",
+                f"{indent}    overwrite: true"
+            ])
+
+    return steps
+
+
+def _generate_download_steps_with_retry(
+    step_name: str,
+    step_id_prefix: str,
+    artifact_name: str,
+    download_path: str,
+    max_attempts: int = 2,
+    indent: str = "      "
+) -> List[str]:
+    """Generate download-artifact steps with automatic retry and backoff."""
+    steps: List[str] = []
+    for attempt in range(1, max_attempts + 1):
+        is_first = (attempt == 1)
+        is_last = (attempt == max_attempts)
+        step_id = f"{step_id_prefix}-{attempt}"
+
+        if is_first:
+            steps.extend([
+                "",
+                f"{indent}- name: {step_name}",
+                f"{indent}  id: {step_id}",
+                f"{indent}  uses: actions/download-artifact@v4",
+                f"{indent}  continue-on-error: true",
+                f"{indent}  with:",
+                f"{indent}    name: {artifact_name}",
+                f"{indent}    path: {download_path}"
+            ])
+        else:
+            delay_sec = 5 * (attempt - 1)
+            steps.extend([
+                "",
+                f"{indent}- name: Wait before retrying {step_name} (Attempt {attempt})",
+                f"{indent}  if: steps.{step_id_prefix}-1.outcome == 'failure'",
+                f'{indent}  run: echo "⚠️ {step_name} failed. Waiting {delay_sec}s before retry..." && sleep {delay_sec}',
+                "",
+                f"{indent}- name: Retry {step_name} (Attempt {attempt})",
+                f"{indent}  id: {step_id}",
+                f"{indent}  if: steps.{step_id_prefix}-1.outcome == 'failure'",
+                f"{indent}  uses: actions/download-artifact@v4",
+            ])
+            if not is_last:
+                steps.append(f"{indent}  continue-on-error: true")
+            steps.extend([
+                f"{indent}  with:",
+                f"{indent}    name: {artifact_name}",
+                f"{indent}    path: {download_path}"
+            ])
+
+    return steps
+
+
 def generate_workflow_yaml(
     arch: str = "both",
     package_type: str = "both",
@@ -169,28 +286,24 @@ def generate_workflow_yaml(
     ])
 
     if has_dmg:
-        lines.extend([
-            "",
-            "      - name: Upload DMG Artifact",
-            "        if: matrix.type == 'dmg'",
-            "        uses: actions/upload-artifact@v4",
-            "        with:",
-            "          name: dmg-${{ matrix.arch }}",
-            "          path: build/dist/*.dmg",
-            "          if-no-files-found: error"
-        ])
+        lines.extend(_generate_upload_steps_with_retry(
+            step_name="Upload DMG Artifact",
+            step_id_prefix="upload-dmg",
+            artifact_name="dmg-${{ matrix.arch }}",
+            artifact_path="build/dist/*.dmg",
+            condition="matrix.type == 'dmg'",
+            max_attempts=3
+        ))
 
     if has_pkg:
-        lines.extend([
-            "",
-            "      - name: Upload Intermediate Store App Bundle",
-            "        if: matrix.type == 'store'",
-            "        uses: actions/upload-artifact@v4",
-            "        with:",
-            "          name: store-${{ matrix.arch }}-app",
-            "          path: build/dist/store-${{ matrix.arch }}-app.tar.gz",
-            "          if-no-files-found: error"
-        ])
+        lines.extend(_generate_upload_steps_with_retry(
+            step_name="Upload Intermediate Store App Bundle",
+            step_id_prefix="upload-store-app",
+            artifact_name="store-${{ matrix.arch }}-app",
+            artifact_path="build/dist/store-${{ matrix.arch }}-app.tar.gz",
+            condition="matrix.type == 'store'",
+            max_attempts=3
+        ))
 
     lines.extend([
         "",
@@ -223,18 +336,25 @@ def generate_workflow_yaml(
             "        uses: actions/setup-python@v5",
             "        with:",
             "          python-version: '3.12'",
-            "",
-            "      - name: Download Store ARM64 App",
-            "        uses: actions/download-artifact@v4",
-            "        with:",
-            "          name: store-arm64-app",
-            "          path: download/arm64",
-            "",
-            "      - name: Download Store X86_64 App",
-            "        uses: actions/download-artifact@v4",
-            "        with:",
-            "          name: store-x86_64-app",
-            "          path: download/x86_64",
+        ])
+
+        lines.extend(_generate_download_steps_with_retry(
+            step_name="Download Store ARM64 App",
+            step_id_prefix="download-store-arm64",
+            artifact_name="store-arm64-app",
+            download_path="download/arm64",
+            max_attempts=2
+        ))
+
+        lines.extend(_generate_download_steps_with_retry(
+            step_name="Download Store X86_64 App",
+            step_id_prefix="download-store-x86_64",
+            artifact_name="store-x86_64-app",
+            download_path="download/x86_64",
+            max_attempts=2
+        ))
+
+        lines.extend([
             "",
             "      - name: Unpack Architecture Bundles",
             "        run: |",
@@ -266,20 +386,25 @@ def generate_workflow_yaml(
             "        env:",
             "          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}",
             "          MAC_PROVISION_PROFILE_BASE64: ${{ secrets.MAC_PROVISION_PROFILE_BASE64 }}",
-            "",
-            "      - name: Upload ARM64 PKG Artifact",
-            "        uses: actions/upload-artifact@v4",
-            "        with:",
-            "          name: pkg-arm64",
-            "          path: build/dist/*arm64.pkg",
-            "          if-no-files-found: error",
-            "",
-            "      - name: Upload Universal PKG Artifact",
-            "        uses: actions/upload-artifact@v4",
-            "        with:",
-            "          name: pkg-universal",
-            "          path: build/dist/*universal.pkg",
-            "          if-no-files-found: error",
+        ])
+
+        lines.extend(_generate_upload_steps_with_retry(
+            step_name="Upload ARM64 PKG Artifact",
+            step_id_prefix="upload-pkg-arm64",
+            artifact_name="pkg-arm64",
+            artifact_path="build/dist/*arm64.pkg",
+            max_attempts=3
+        ))
+
+        lines.extend(_generate_upload_steps_with_retry(
+            step_name="Upload Universal PKG Artifact",
+            step_id_prefix="upload-pkg-universal",
+            artifact_name="pkg-universal",
+            artifact_path="build/dist/*universal.pkg",
+            max_attempts=3
+        ))
+
+        lines.extend([
             "",
             "      - name: Teardown Keychain",
             "        if: always()",
@@ -308,44 +433,41 @@ def generate_workflow_yaml(
             "    steps:",
             "      - name: Check out repository",
             "        uses: actions/checkout@v4",
-            ""
         ])
 
         if has_dmg and arch in ("arm64", "both"):
-            lines.extend([
-                "      - name: Download ARM64 DMG",
-                "        uses: actions/download-artifact@v4",
-                "        with:",
-                "          name: dmg-arm64",
-                "          path: release_assets",
-                ""
-            ])
+            lines.extend(_generate_download_steps_with_retry(
+                step_name="Download ARM64 DMG",
+                step_id_prefix="download-dmg-arm64",
+                artifact_name="dmg-arm64",
+                download_path="release_assets",
+                max_attempts=2
+            ))
 
         if has_dmg and arch in ("x86_64", "both"):
-            lines.extend([
-                "      - name: Download X86_64 DMG",
-                "        uses: actions/download-artifact@v4",
-                "        with:",
-                "          name: dmg-x86_64",
-                "          path: release_assets",
-                ""
-            ])
+            lines.extend(_generate_download_steps_with_retry(
+                step_name="Download X86_64 DMG",
+                step_id_prefix="download-dmg-x86_64",
+                artifact_name="dmg-x86_64",
+                download_path="release_assets",
+                max_attempts=2
+            ))
 
         if has_universal_pkg:
-            lines.extend([
-                "      - name: Download ARM64 PKG",
-                "        uses: actions/download-artifact@v4",
-                "        with:",
-                "          name: pkg-arm64",
-                "          path: release_assets",
-                "",
-                "      - name: Download Universal PKG",
-                "        uses: actions/download-artifact@v4",
-                "        with:",
-                "          name: pkg-universal",
-                "          path: release_assets",
-                ""
-            ])
+            lines.extend(_generate_download_steps_with_retry(
+                step_name="Download ARM64 PKG",
+                step_id_prefix="download-pkg-arm64",
+                artifact_name="pkg-arm64",
+                download_path="release_assets",
+                max_attempts=2
+            ))
+            lines.extend(_generate_download_steps_with_retry(
+                step_name="Download Universal PKG",
+                step_id_prefix="download-pkg-universal",
+                artifact_name="pkg-universal",
+                download_path="release_assets",
+                max_attempts=2
+            ))
 
         lines.extend([
             "      - name: List Release Assets",

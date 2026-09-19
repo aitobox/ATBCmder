@@ -95,11 +95,43 @@ jobs:
           BUILD_WEBENGINE: "0"
 
       - name: Upload DMG Artifact
+        id: upload-dmg-1
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: ATBCmder-x86_64-dmg
+          path: build/dist/*.dmg
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload DMG Artifact (Attempt 2)
+        if: steps.upload-dmg-1.outcome == 'failure'
+        run: echo "⚠️ Upload DMG Artifact failed on attempt 1. Waiting 10s before retry 2..." && sleep 10
+
+      - name: Retry Upload DMG Artifact (Attempt 2)
+        id: upload-dmg-2
+        if: steps.upload-dmg-1.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: ATBCmder-x86_64-dmg
+          path: build/dist/*.dmg
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Wait before retrying Upload DMG Artifact (Attempt 3)
+        if: steps.upload-dmg-1.outcome == 'failure' && steps.upload-dmg-2.outcome == 'failure'
+        run: echo "⚠️ Upload DMG Artifact failed on attempt 2. Waiting 20s before retry 3..." && sleep 20
+
+      - name: Retry Upload DMG Artifact (Attempt 3)
+        id: upload-dmg-3
+        if: steps.upload-dmg-1.outcome == 'failure' && steps.upload-dmg-2.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: ATBCmder-x86_64-dmg
           path: build/dist/*.dmg
           if-no-files-found: error
+          overwrite: true
 
       - name: Teardown Keychain
         if: always()

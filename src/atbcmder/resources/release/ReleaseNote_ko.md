@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.4
+CurrentVersion: 1.9.5
 
 Release Note:
 ===========
+
+## 1.9.5 (2026-09-19)
+
+- Mac App Store 보조 실행 파일 샌드박스 상속 및 규정 준수 강화: `Contents/MacOS/` 디렉터리 내 모든 보조 실행 파일(`atbsys` 시스템 도구 바이너리 등)에 대해 전용 샌드박스 권한(`com.apple.security.app-sandbox` 및 `com.apple.security.inherit`)을 적용했습니다. 보조 프로세스가 메인 애플리케이션의 App Sandbox 정책을 안전하게 상속받아 Mac App Store 심사 기준을 완벽하게 충족합니다
+- DMG 배포판 보조 실행 파일 Hardened Runtime 서명 적용: DMG 패키지 내 모든 Mach-O 보조 실행 파일에 Hardened Runtime(`--options runtime`) 옵션과 권한 설정을 적용하여, Apple Developer ID 코드 서명 및 공증(Notarization) 요건을 엄격하게 준수하도록 강화했습니다
+- 번들 구조 최적화 및 패키징 자동화 테스트 추가: 불필요한 리소스 바이너리 디렉터리(`Contents/Resources/bin`)를 자동 정리하여 앱 번들 구조를 최적화했습니다. 보조 프로세스 샌드박스 권한 및 코드 서명 무결성을 검증하는 자동화 통합 테스트를 추가했습니다
 
 ## 1.9.4 (2026-09-19)
 

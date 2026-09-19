@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.4
+CurrentVersion: 1.9.5
 
 Release Note:
 ===========
+
+## 1.9.5 (2026-09-19)
+
+- Mac App Store 向け補助実行ファイルのサンドボックス継承対応：`Contents/MacOS/` 配下のすべての補助実行ファイル（`atbsys` システムツールバイナリ等）に対し、専用のサンドボックス権限（`com.apple.security.app-sandbox` および `com.apple.security.inherit`）を設定。補助プロセスが親アプリの App Sandbox セキュリティポリシーを正しく継承し、Mac App Store 提出時の審査基準に完全準拠するよう改善しました
+- DMG 配布版補助プログラムの Hardened Runtime 署名強化：DMG 配布版に含まれるすべての Mach-O 補助実行ファイルに対し、Hardened Runtime（`--options runtime`）と適切なエンタイトルメントを付与して署名。Apple Developer ID コード署名および公証（Notarization）要件への完全な適合を保証します
+- バンドル構成のクリーンアップとパッケージング検証テスト：冗長なリソースバイナリディレクトリ（`Contents/Resources/bin`）の自動削除によりアプリ構成を最適化。補助プロセスのエンタイトルメントや Hardened Runtime 署名の整合性を検証する自動テストを追加しました
 
 ## 1.9.4 (2026-09-19)
 

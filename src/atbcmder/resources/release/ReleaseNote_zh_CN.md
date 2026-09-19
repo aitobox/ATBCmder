@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.4
+CurrentVersion: 1.9.5
 
 Release Note:
 ===========
+
+## 1.9.5 (2026-09-19)
+
+- Mac App Store 辅助可执行文件沙盒继承与合规加固：为 `Contents/MacOS/` 下的所有辅助可执行程序（如 `atbsys` 等系统工具二进制）引入专用的子进程沙盒权限配置（`com.apple.security.app-sandbox` 与 `com.apple.security.inherit`），使辅助进程严格遵循并继承主应用程序的 App Sandbox 安全策略，彻底解决提交 Mac App Store 时的沙盒合规性审核要求
+- DMG 发行包辅助程序强化运行时（Hardened Runtime）签名：全面为 DMG 独立发布版本中的所有 Mach-O 辅助可执行文件启用 Hardened Runtime（`--options runtime`）并注入对应权限配置，确保所有子程序严格符合 Apple Developer ID 签名与自动公证（Notarization）规范
+- 打包结构精简与签名合规性测试：自动移除多余的内部资源二进制目录以优化应用包结构并杜绝审核隐患；新增多项辅助进程权限与打包签名集成测试，全面保障自动化发布流水线的可靠性
 
 ## 1.9.4 (2026-09-19)
 

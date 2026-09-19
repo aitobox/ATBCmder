@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.4
+CurrentVersion: 1.9.5
 
 Release Note:
 ===========
+
+## 1.9.5 (2026-09-19)
+
+- Mac App Store Helper Executable Sandbox Inheritance: Added dedicated helper entitlements (`com.apple.security.app-sandbox` and `com.apple.security.inherit`) for all child executables (such as the `atbsys` system tools binary) in `Contents/MacOS/`, ensuring helper processes properly inherit the main application's App Sandbox container and security policies for full Mac App Store compliance
+- Hardened Runtime Code Signing for DMG Helpers: Enabled Hardened Runtime (`--options runtime`) with appropriate entitlements for all auxiliary Mach-O executables in DMG distribution bundles, guaranteeing complete compliance with Apple Developer ID code-signing and notarization requirements
+- Bundle Structure Cleanup & Packaging Integration Tests: Automated removal of redundant resource binary directories (`Contents/Resources/bin`) for cleaner bundle structure and App Store policy compliance; added automated packaging integration tests covering helper entitlements, Hardened Runtime, and multi-architecture build scripts
 
 ## 1.9.4 (2026-09-19)
 

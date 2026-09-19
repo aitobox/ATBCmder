@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.4
+CurrentVersion: 1.9.5
 
 Release Note:
 ===========
+
+## 1.9.5 (2026-09-19)
+
+- Sandbox-Vererbung für Hilfsprogramme im Mac App Store: Dedizierte Helper-Entitlements (`com.apple.security.app-sandbox` und `com.apple.security.inherit`) für alle Hilfsausführungsdateien (wie das `atbsys`-Systemtool-Binary) in `Contents/MacOS/` hinzugefügt. Dadurch erben Kindprozesse die App-Sandbox-Sicherheitsrichtlinien der Hauptanwendung vollständig, um den Bestimmungen des Mac App Store lückenlos zu entsprechen
+- Hardened Runtime-Codesignierung für DMG-Hilfsprogramme: Für alle zusätzlichen Mach-O-Binärdateien in DMG-Distributionspaketen wurde Hardened Runtime (`--options runtime`) mit entsprechenden Berechtigungen aktiviert, um die Anforderungen für Apple Developer ID-Signierung und Notarisierung (Notarization) strikt zu erfüllen
+- Bereinigung der Bundle-Struktur & Packaging-Integrationstests: Automatische Bereinigung redundanter Ressourcen-Binärverzeichnisse (`Contents/Resources/bin`) zur Optimierung der Paketstruktur; zusätzliche automatisierte Integrationstests zur Überprüfung von Sandbox-Berechtigungen und Hardened Runtime für alle Build-Skripte hinzugefügt
 
 ## 1.9.4 (2026-09-19)
 

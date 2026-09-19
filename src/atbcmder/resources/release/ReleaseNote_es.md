@@ -1,7 +1,13 @@
-CurrentVersion: 1.9.4
+CurrentVersion: 1.9.5
 
 Release Note:
 ===========
+
+## 1.9.5 (2026-09-19)
+
+- Herencia de App Sandbox para ejecutables auxiliares en Mac App Store: Se incorporaron permisos dedicados (`com.apple.security.app-sandbox` y `com.apple.security.inherit`) para todos los ejecutables auxiliares (como el binario de herramientas del sistema `atbsys`) en `Contents/MacOS/`, garantizando que los procesos secundarios hereden las políticas de seguridad del contenedor principal y cumplan plenamente las directrices de revisión de Mac App Store
+- Firma de código con Hardened Runtime para ejecutables en DMG: Activación de Hardened Runtime (`--options runtime`) junto con sus permisos correspondientes en todos los ejecutables Mach-O auxiliares para distribuciones DMG, asegurando el cumplimiento riguroso de los estándares de firma Developer ID y notarización de Apple
+- Depuración de estructura del paquete y pruebas de integración: Eliminación automática de directorios de binarios redundantes (`Contents/Resources/bin`) para optimizar el bundle; se agregaron pruebas de integración automatizadas para validar los permisos de sandbox, Hardened Runtime y la integridad de los scripts de empaquetado
 
 ## 1.9.4 (2026-09-19)
 

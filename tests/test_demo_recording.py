@@ -51,3 +51,41 @@ def test_create_demo_config():
         assert "/Volumes/NASPool/temp" in content
         assert "1920" in content
         assert "1080" in content
+
+
+def test_demo_hud_overlay_init(qtbot):
+    from PySide6.QtWidgets import QWidget
+    from scripts.record_demo import DemoHUDOverlay
+
+    parent = QWidget()
+    parent.resize(1920, 1080)
+    parent.show()
+    qtbot.addWidget(parent)
+
+    hud = DemoHUDOverlay(parent)
+    assert hud.isVisible() is False
+    hud.set_paused(True)
+    assert hud._is_paused is True
+    assert hud.isVisible() is True
+    hud.set_paused(False)
+    assert hud._is_paused is False
+
+
+def test_demo_hud_countdown(qtbot):
+    from PySide6.QtWidgets import QWidget
+    from scripts.record_demo import DemoHUDOverlay
+
+    parent = QWidget()
+    parent.resize(1920, 1080)
+    parent.show()
+    qtbot.addWidget(parent)
+
+    finished = []
+    hud = DemoHUDOverlay(parent)
+    hud.start_countdown(seconds=1, on_finished=lambda: finished.append(True), tick_ms=10)
+    assert hud.isVisible() is True
+    assert hud._countdown_remaining == 1
+
+    qtbot.waitUntil(lambda: len(finished) == 1, timeout=1000)
+    assert hud._countdown_remaining == 0
+

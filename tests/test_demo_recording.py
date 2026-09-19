@@ -51,6 +51,7 @@ def test_create_demo_config():
         assert "/Volumes/NASPool/temp" in content
         assert "1920" in content
         assert "1080" in content
+        assert '<language Value="en"/>' in content
 
 
 def test_demo_hud_overlay_init(qtbot):

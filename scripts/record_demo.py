@@ -32,8 +32,9 @@ class DemoHUDOverlay(QWidget):
     2. Subtle top-right recording / paused badge.
     """
 
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(self, parent: QWidget | None = None, lang: str = "en") -> None:
         super().__init__(parent)
+        self._lang: str = lang
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
         self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground, True)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
@@ -107,11 +108,13 @@ class DemoHUDOverlay(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
+        is_zh = self._lang == "zh_CN"
+
         # 1. Paint center countdown card if active
         if self._countdown_remaining > 0:
             center_x = self.width() // 2
             center_y = self.height() // 2
-            card_w = 400
+            card_w = 440 if not is_zh else 400
             card_h = 240
             card_rect = QRect(center_x - card_w // 2, center_y - card_h // 2, card_w, card_h)
 
@@ -126,10 +129,11 @@ class DemoHUDOverlay(QWidget):
             font_sub.setPointSize(16)
             font_sub.setBold(True)
             painter.setFont(font_sub)
+            sub_text = "准备录制 · 即将开拍" if is_zh else "Ready to Record · Starting Soon"
             painter.drawText(
                 QRect(card_rect.left(), card_rect.top() + 30, card_w, 36),
                 Qt.AlignmentFlag.AlignCenter,
-                "准备录制 · 即将开拍",
+                sub_text,
             )
 
             # Big countdown digit
@@ -149,15 +153,21 @@ class DemoHUDOverlay(QWidget):
             font_hint = QFont()
             font_hint.setPointSize(12)
             painter.setFont(font_hint)
+            hint_text = "请在录屏软件中开启录制" if is_zh else "Start screen recording in your capture app"
             painter.drawText(
                 QRect(card_rect.left(), card_rect.bottom() - 35, card_w, 25),
                 Qt.AlignmentFlag.AlignCenter,
-                "请在录屏软件中开启录制",
+                hint_text,
             )
 
         # 2. Paint paused badge if paused
         if self._is_paused:
-            badge_w = 260
+            badge_text = (
+                self._status_text
+                if self._status_text
+                else ("⏸ 录制已暂停 (按空格继续)" if is_zh else "⏸ Paused (Press Space to Resume)")
+            )
+            badge_w = 300 if not is_zh else 260
             badge_h = 42
             badge_rect = QRect(self.width() - badge_w - 24, 20, badge_w, badge_h)
 
@@ -173,7 +183,7 @@ class DemoHUDOverlay(QWidget):
             painter.drawText(
                 badge_rect,
                 Qt.AlignmentFlag.AlignCenter,
-                "⏸ 录制已暂停 (按空格继续)",
+                badge_text,
             )
 
 
@@ -640,7 +650,9 @@ def build_curriculum(
         def _finish_demo():
             window.tutorial_engine.stop()
             if director.hud:
-                director.hud.set_status_text("🎬 录制圆满完成！按 Esc 或关闭窗口退出。")
+                is_zh = getattr(director.hud, "_lang", "en") == "zh_CN"
+                msg = "🎬 录制圆满完成！按 Esc 退出。" if is_zh else "🎬 Demo Completed! Press Esc to exit."
+                director.hud.set_status_text(msg)
                 director.hud.set_paused(True)
         director.add_action(
             "Act 7.5: Conclude Demo",
@@ -694,6 +706,7 @@ def create_demo_config(
     right_path: str,
     width: int = 1920,
     height: int = 1080,
+    language: str = "en",
 ) -> str:
     """
     Generate an isolated, pristine atbcmder.xml configuration in config_dir.
@@ -724,6 +737,7 @@ def create_demo_config(
   <ui>
     <theme Value="stylish"/>
     <font_size Value="14"/>
+    <language Value="{language}"/>
   </ui>
 </doublecmd>
 """
@@ -741,6 +755,7 @@ def main() -> None:
     parser.add_argument("--act", type=int, default=None, choices=[1, 2, 3, 4, 5, 6, 7], help="Record only a specific act (1-7)")
     parser.add_argument("--no-countdown", action="store_true", help="Skip countdown and start immediately")
     parser.add_argument("--keep-temp", action="store_true", help="Do not clean up copied files in temp on exit")
+    parser.add_argument("--lang", type=str, default="en", choices=["en", "zh_CN"], help="UI language (default: en)")
     parser.add_argument("--left", type=str, default="/Volumes/NASPool/work/ATBCmderShow", help="Source directory path")
     parser.add_argument("--right", type=str, default="/Volumes/NASPool/temp", help="Destination directory path")
     args = parser.parse_args()
@@ -749,7 +764,7 @@ def main() -> None:
     import atexit
     from PySide6.QtWidgets import QApplication
 
-    # 1. Prepare sandbox config directory
+    # 1. Prepare sandbox config directory with English default
     config_dir = tempfile.mkdtemp(prefix="atbcmder_demo_")
     create_demo_config(
         config_dir=config_dir,
@@ -757,6 +772,7 @@ def main() -> None:
         right_path=args.right,
         width=1920,
         height=1080,
+        language=args.lang,
     )
 
     # 2. Pre-clean temp destination
@@ -790,7 +806,7 @@ def main() -> None:
     ThemeManager.instance().apply("stylish")
 
     from atbcmder.core import i18n
-    i18n.setup(language="zh_CN")
+    i18n.setup(language=args.lang)
 
     from atbcmder.ui.main_window import MainWindow
     window = MainWindow()
@@ -806,7 +822,7 @@ def main() -> None:
 
     window.show()
 
-    hud = DemoHUDOverlay(window)
+    hud = DemoHUDOverlay(window, lang=args.lang)
     director = DemoDirector(window, speed=args.speed, hud=hud)
     build_curriculum(director, window, args.left, args.right, act_filter=args.act)
 

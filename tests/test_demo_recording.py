@@ -129,3 +129,46 @@ def test_demo_director_pause_resume(qtbot):
     assert executed == [1, 2]
 
 
+def test_build_curriculum_queue():
+    from scripts.record_demo import DemoDirector, build_curriculum
+    from unittest.mock import MagicMock
+
+    mock_window = MagicMock()
+    director = DemoDirector(main_window=None)
+
+    build_curriculum(
+        director=director,
+        window=mock_window,
+        left_path="/tmp/left",
+        right_path="/tmp/right",
+        act_filter=None,
+    )
+    assert len(director._queue) > 20
+    action_names = [a.name for a in director._queue]
+    assert any("Act 1" in name for name in action_names)
+    assert any("Act 2" in name for name in action_names)
+    assert any("Act 5" in name for name in action_names)
+    assert any("Act 7" in name for name in action_names)
+
+
+def test_build_curriculum_act_filter():
+    from scripts.record_demo import DemoDirector, build_curriculum
+    from unittest.mock import MagicMock
+
+    mock_window = MagicMock()
+    director = DemoDirector(main_window=None)
+
+    build_curriculum(
+        director=director,
+        window=mock_window,
+        left_path="/tmp/left",
+        right_path="/tmp/right",
+        act_filter=5,
+    )
+    assert len(director._queue) > 0
+    action_names = [a.name for a in director._queue]
+    # Only Act 5 actions should be present
+    assert all("Act 5" in name for name in action_names)
+
+
+

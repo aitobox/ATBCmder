@@ -304,6 +304,363 @@ class DemoDirector(QObject):
         self._step_timer.start(scaled_ms)
 
 
+def select_entry_by_name(panel, name: str) -> bool:
+    """Highlight and select entry matching name in panel table/view."""
+    model = panel.current_model()
+    view = panel.current_view()
+    if not model or not view:
+        return False
+    for r in range(model.rowCount()):
+        entry = model.entry_at(r)
+        if entry and entry.name == name:
+            idx = model.index(r, 0)
+            view.setCurrentIndex(idx)
+            view.selectRow(r)
+            return True
+    return False
+
+
+def show_tutorial_step(window, step_id: str) -> None:
+    """Show the specific onboarding tutorial step in overlay."""
+    engine = getattr(window, "tutorial_engine", None)
+    if not engine:
+        return
+    for i, step in enumerate(engine._steps):
+        if step.id == step_id:
+            engine.current_index = i
+            engine.is_running = True
+            engine._show_step(i)
+            break
+
+
+def close_dialogs(window) -> None:
+    """Close any open viewer or editor dialogs."""
+    open_viewers = getattr(window, "_open_viewers", [])
+    while open_viewers:
+        v = open_viewers.pop()
+        try:
+            v.close()
+        except Exception:
+            pass
+    open_editors = getattr(window, "_open_editors", [])
+    while open_editors:
+        e = open_editors.pop()
+        try:
+            e.close()
+        except Exception:
+            pass
+
+
+def build_curriculum(
+    director: DemoDirector,
+    window,
+    left_path: str,
+    right_path: str,
+    act_filter: Optional[int] = None,
+) -> None:
+    """
+    Construct the sequential queue of storyboard actions across 7 acts.
+    """
+    from atbcmder.core.cmd_registry import get_registry
+    from PySide6.QtWidgets import QApplication
+
+    reg = get_registry()
+
+    def run_act_1():
+        director.add_action(
+            "Act 1.1: Dual Panel Overview",
+            2200,
+            lambda: show_tutorial_step(window, "dual_panel_intro"),
+        )
+        director.add_action(
+            "Act 1.2: Switch Panel Step",
+            1200,
+            lambda: show_tutorial_step(window, "dual_panel_switch"),
+        )
+        director.add_action(
+            "Act 1.3: Switch to Right Panel",
+            1800,
+            lambda: reg.execute("cm_SwitchPanel"),
+        )
+        director.add_action(
+            "Act 1.4: Switch back to Left Panel",
+            1000,
+            lambda: reg.execute("cm_SwitchPanel"),
+        )
+
+    def run_act_2():
+        director.add_action(
+            "Act 2.1: File Ops MkDir Step",
+            1500,
+            lambda: show_tutorial_step(window, "file_ops_mkdir"),
+        )
+        def _do_mkdir():
+            os.makedirs(os.path.join(right_path, "demo_project"), exist_ok=True)
+            window.right_panel.current_model().refresh()
+            select_entry_by_name(window.right_panel, "demo_project")
+        director.add_action(
+            "Act 2.2: Perform Live MkDir in Right Panel",
+            1800,
+            _do_mkdir,
+        )
+        director.add_action(
+            "Act 2.3: File Ops Copy Step",
+            1500,
+            lambda: (
+                window.left_panel.set_active(True),
+                show_tutorial_step(window, "file_ops_copy"),
+            ),
+        )
+        def _do_copy():
+            select_entry_by_name(window.left_panel, "ATBCmderScreenshot.zip")
+            def _auto_accept():
+                for top in QApplication.topLevelWidgets():
+                    from atbcmder.ui.copy_dialog import CopyDialog
+                    if isinstance(top, CopyDialog):
+                        top.accept()
+                        break
+            QTimer.singleShot(600, _auto_accept)
+            window.cmd_Copy()
+            QTimer.singleShot(1200, lambda: window.right_panel.current_model().refresh())
+        director.add_action(
+            "Act 2.4: Execute Live Copy to Right Panel",
+            2600,
+            _do_copy,
+        )
+        director.add_action(
+            "Act 2.5: Move & Delete Steps",
+            1600,
+            lambda: show_tutorial_step(window, "file_ops_move"),
+        )
+        director.add_action(
+            "Act 2.6: Delete Step",
+            1600,
+            lambda: show_tutorial_step(window, "file_ops_delete"),
+        )
+
+    def run_act_3():
+        director.add_action(
+            "Act 3.1: Tab New Step",
+            1500,
+            lambda: show_tutorial_step(window, "tab_new"),
+        )
+        director.add_action(
+            "Act 3.2: Open New Tab",
+            1200,
+            lambda: reg.execute("cm_NewTab"),
+        )
+        director.add_action(
+            "Act 3.3: Navigate to Images in Tab",
+            1500,
+            lambda: window.left_panel.current_model().navigate_to(os.path.join(left_path, "images")),
+        )
+        director.add_action(
+            "Act 3.4: Tab Switch Step",
+            1200,
+            lambda: show_tutorial_step(window, "tab_switch"),
+        )
+        director.add_action(
+            "Act 3.5: Cycle Tab Next",
+            1400,
+            lambda: reg.execute("cm_NextTab"),
+        )
+        director.add_action(
+            "Act 3.6: Cycle Tab Back",
+            1400,
+            lambda: reg.execute("cm_NextTab"),
+        )
+        director.add_action(
+            "Act 3.7: Tab Close Step",
+            1200,
+            lambda: show_tutorial_step(window, "tab_close"),
+        )
+        director.add_action(
+            "Act 3.8: Close Tab",
+            1500,
+            lambda: reg.execute("cm_CloseTab"),
+        )
+        director.add_action(
+            "Act 3.9: Directory Bookmarks & Favtabs",
+            1400,
+            lambda: show_tutorial_step(window, "nav_hotlist"),
+        )
+
+    def run_act_4():
+        director.add_action(
+            "Act 4.1: Drive Selector Step",
+            1400,
+            lambda: show_tutorial_step(window, "nav_drive"),
+        )
+        director.add_action(
+            "Act 4.2: Enter Document Subdirectory",
+            1200,
+            lambda: window.left_panel.current_model().navigate_to(os.path.join(left_path, "document")),
+        )
+        director.add_action(
+            "Act 4.3: Navigate to Parent Step",
+            1200,
+            lambda: show_tutorial_step(window, "nav_parent"),
+        )
+        director.add_action(
+            "Act 4.4: Go to Parent Directory",
+            1500,
+            lambda: reg.execute("cm_ChangeDirToParent"),
+        )
+        director.add_action(
+            "Act 4.5: History Back Step",
+            1200,
+            lambda: show_tutorial_step(window, "nav_history_prev"),
+        )
+        director.add_action(
+            "Act 4.6: History Back to Document",
+            1500,
+            lambda: reg.execute("cm_ViewHistoryPrev"),
+        )
+        director.add_action(
+            "Act 4.7: Return to Left Root",
+            1000,
+            lambda: reg.execute("cm_ChangeDirToParent"),
+        )
+
+    def run_act_5():
+        director.add_action(
+            "Act 5.1: Enter Images Directory",
+            1200,
+            lambda: window.left_panel.current_model().navigate_to(os.path.join(left_path, "images")),
+        )
+        director.add_action(
+            "Act 5.2: Thumbnail View Step",
+            1200,
+            lambda: show_tutorial_step(window, "view_thumbnails"),
+        )
+        director.add_action(
+            "Act 5.3: Switch to Thumbnails View",
+            3200,
+            lambda: reg.execute("cm_ThumbnailsView"),
+        )
+        director.add_action(
+            "Act 5.4: Flat View Step",
+            1200,
+            lambda: show_tutorial_step(window, "view_flat"),
+        )
+        director.add_action(
+            "Act 5.5: Switch to Flat View",
+            2200,
+            lambda: reg.execute("cm_FlatView"),
+        )
+        director.add_action(
+            "Act 5.6: Detailed Columns View Step",
+            1200,
+            lambda: show_tutorial_step(window, "view_columns"),
+        )
+        director.add_action(
+            "Act 5.7: Switch to Columns View",
+            1800,
+            lambda: reg.execute("cm_ColumnsView"),
+        )
+        director.add_action(
+            "Act 5.8: Horizontal / Vertical Layout Step",
+            1200,
+            lambda: show_tutorial_step(window, "view_layout"),
+        )
+        director.add_action(
+            "Act 5.9: Split Horizontally",
+            2000,
+            lambda: reg.execute("cm_HorizontalPanels"),
+        )
+        director.add_action(
+            "Act 5.10: Restore Vertical Split",
+            1200,
+            lambda: reg.execute("cm_HorizontalPanels"),
+        )
+
+    def run_act_6():
+        def _show_f3():
+            select_entry_by_name(window.left_panel, "Surface Pro X.jpg")
+            show_tutorial_step(window, "inspect_viewer")
+        director.add_action(
+            "Act 6.1: F3 Universal Viewer Step",
+            1200,
+            _show_f3,
+        )
+        director.add_action(
+            "Act 6.2: Open F3 Universal Viewer",
+            2600,
+            lambda: window.cmd_View(),
+        )
+        director.add_action(
+            "Act 6.3: Close F3 Viewer",
+            800,
+            lambda: close_dialogs(window),
+        )
+        def _prep_f4():
+            window.left_panel.current_model().navigate_to(os.path.join(left_path, "document"))
+            select_entry_by_name(window.left_panel, "route.sh")
+            show_tutorial_step(window, "inspect_editor")
+        director.add_action(
+            "Act 6.4: F4 Internal Editor Step",
+            1200,
+            _prep_f4,
+        )
+        director.add_action(
+            "Act 6.5: Open F4 Internal Editor",
+            2400,
+            lambda: window.cmd_Edit(),
+        )
+        director.add_action(
+            "Act 6.6: Close F4 Editor & Return to Root",
+            1000,
+            lambda: (
+                close_dialogs(window),
+                window.left_panel.current_model().navigate_to(left_path),
+            ),
+        )
+
+    def run_act_7():
+        director.add_action(
+            "Act 7.1: Live System Status Monitor",
+            2000,
+            lambda: show_tutorial_step(window, "system_status"),
+        )
+        director.add_action(
+            "Act 7.2: Disk Usage Analyzer & Tools",
+            1500,
+            lambda: show_tutorial_step(window, "disk_analyzer"),
+        )
+        director.add_action(
+            "Act 7.3: Advanced Features Portal",
+            1800,
+            lambda: show_tutorial_step(window, "advanced_portal"),
+        )
+        director.add_action(
+            "Act 7.4: Grand Finale Congratulations",
+            3500,
+            lambda: show_tutorial_step(window, "tutorial_finish"),
+        )
+        def _finish_demo():
+            window.tutorial_engine.stop()
+            if director.hud:
+                director.hud.set_status_text("🎬 录制圆满完成！按 Esc 或关闭窗口退出。")
+                director.hud.set_paused(True)
+        director.add_action(
+            "Act 7.5: Conclude Demo",
+            3000,
+            _finish_demo,
+        )
+
+    acts = [
+        (1, run_act_1),
+        (2, run_act_2),
+        (3, run_act_3),
+        (4, run_act_4),
+        (5, run_act_5),
+        (6, run_act_6),
+        (7, run_act_7),
+    ]
+
+    for act_num, act_func in acts:
+        if act_filter is None or act_filter == act_num:
+            act_func()
 
 
 def clean_demo_artifacts(target_dir: str) -> list[str]:
@@ -374,3 +731,96 @@ def create_demo_config(
         f.write(xml_content)
 
     return config_file
+
+
+def main() -> None:
+    """Main entry point for automated screencast demo."""
+    parser = argparse.ArgumentParser(description="ATBCmder Automated Demo Screencast Runner")
+    parser.add_argument("--countdown", type=int, default=5, help="Countdown seconds before starting (default: 5)")
+    parser.add_argument("--speed", type=float, default=1.0, help="Timeline speed multiplier (e.g. 0.5 faster, 1.5 slower)")
+    parser.add_argument("--act", type=int, default=None, choices=[1, 2, 3, 4, 5, 6, 7], help="Record only a specific act (1-7)")
+    parser.add_argument("--no-countdown", action="store_true", help="Skip countdown and start immediately")
+    parser.add_argument("--keep-temp", action="store_true", help="Do not clean up copied files in temp on exit")
+    parser.add_argument("--left", type=str, default="/Volumes/NASPool/work/ATBCmderShow", help="Source directory path")
+    parser.add_argument("--right", type=str, default="/Volumes/NASPool/temp", help="Destination directory path")
+    args = parser.parse_args()
+
+    import tempfile
+    import atexit
+    from PySide6.QtWidgets import QApplication
+
+    # 1. Prepare sandbox config directory
+    config_dir = tempfile.mkdtemp(prefix="atbcmder_demo_")
+    create_demo_config(
+        config_dir=config_dir,
+        left_path=args.left,
+        right_path=args.right,
+        width=1920,
+        height=1080,
+    )
+
+    # 2. Pre-clean temp destination
+    clean_demo_artifacts(args.right)
+
+    def _cleanup():
+        if not args.keep_temp:
+            clean_demo_artifacts(args.right)
+        try:
+            shutil.rmtree(config_dir)
+        except Exception:
+            pass
+
+    atexit.register(_cleanup)
+
+    # 3. Environment overrides to load the sandboxed config
+    os.environ["ATBCMDER_CONFIG_PATH"] = config_dir
+    os.environ["ATMCMDER_CONFIG_PATH"] = config_dir
+
+    from atbcmder.core import config as cfg_module
+    cfg_module._CONFIG_DIR = Path(config_dir)
+    cfg_module._CONFIG_FILE = Path(config_dir) / "atbcmder.xml"
+    cfg_module.Config._instance = None
+
+    from atbcmder.core.config import Config
+    cfg = Config()
+
+    app = QApplication.instance() or QApplication(sys.argv)
+
+    from atbcmder.core.theme_manager import ThemeManager
+    ThemeManager.instance().apply("stylish")
+
+    from atbcmder.core import i18n
+    i18n.setup(language="zh_CN")
+
+    from atbcmder.ui.main_window import MainWindow
+    window = MainWindow()
+    window.resize(1920, 1080)
+
+    # Center on primary screen
+    screen = app.primaryScreen()
+    if screen:
+        geo = screen.availableGeometry()
+        x = (geo.width() - 1920) // 2
+        y = (geo.height() - 1080) // 2
+        window.move(max(0, x), max(0, y))
+
+    window.show()
+
+    hud = DemoHUDOverlay(window)
+    director = DemoDirector(window, speed=args.speed, hud=hud)
+    build_curriculum(director, window, args.left, args.right, act_filter=args.act)
+
+    countdown_sec = 0 if args.no_countdown else args.countdown
+    if countdown_sec <= 0:
+        QTimer.singleShot(600, director.start)
+    else:
+        QTimer.singleShot(400, lambda: hud.start_countdown(countdown_sec, on_finished=director.start))
+
+    ret = app.exec()
+    _cleanup()
+    sys.exit(ret)
+
+
+if __name__ == "__main__":
+    main()
+

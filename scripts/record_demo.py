@@ -177,6 +177,134 @@ class DemoHUDOverlay(QWidget):
             )
 
 
+from dataclasses import dataclass
+import time
+
+
+@dataclass
+class DemoAction:
+    """Atomic step in the demo recording timeline."""
+    name: str
+    dwell_ms: int
+    action_fn: Callable[[], None]
+
+
+class DemoDirector(QObject):
+    """
+    Choreography coordinator that executes actions sequentially with
+    configurable speed multiplier and interactive pause/resume/abort controls.
+    """
+
+    def __init__(
+        self,
+        main_window: Optional[QWidget] = None,
+        speed: float = 1.0,
+        hud: Optional[DemoHUDOverlay] = None,
+        parent: Optional[QObject] = None,
+    ) -> None:
+        super().__init__(parent or main_window)
+        self.main_window = main_window
+        self.speed = max(0.01, speed)
+        self.hud = hud
+
+        self._queue: list[DemoAction] = []
+        self._current_idx: int = -1
+        self._is_running: bool = False
+        self._is_paused: bool = False
+        self._is_finished: bool = False
+
+        self._step_timer: QTimer = QTimer(self)
+        self._step_timer.setSingleShot(True)
+        self._step_timer.timeout.connect(self._run_next_action)
+
+        self._pending_dwell_ms: int = 0
+        self._step_start_time: float = 0.0
+
+        if main_window:
+            main_window.installEventFilter(self)
+
+    @property
+    def is_paused(self) -> bool:
+        return self._is_paused
+
+    @property
+    def is_finished(self) -> bool:
+        return self._is_finished
+
+    def add_action(self, name: str, dwell_ms: int, fn: Callable[[], None]) -> None:
+        """Register a timed action in the queue."""
+        self._queue.append(DemoAction(name=name, dwell_ms=dwell_ms, action_fn=fn))
+
+    def start(self) -> None:
+        """Begin queue execution from the first action."""
+        if not self._queue:
+            self._is_finished = True
+            return
+        self._is_running = True
+        self._is_paused = False
+        self._is_finished = False
+        self._current_idx = -1
+        self._run_next_action()
+
+    def toggle_pause(self) -> None:
+        """Toggle pause/resume state."""
+        if not self._is_running or self._is_finished:
+            return
+        self._is_paused = not self._is_paused
+        if self.hud:
+            self.hud.set_paused(self._is_paused)
+
+        now = time.time()
+        if self._is_paused:
+            elapsed_ms = int((now - self._step_start_time) * 1000)
+            self._pending_dwell_ms = max(0, self._pending_dwell_ms - elapsed_ms)
+            self._step_timer.stop()
+        else:
+            self._step_start_time = now
+            scaled_ms = max(10, int(self._pending_dwell_ms))
+            self._step_timer.start(scaled_ms)
+
+    def abort(self) -> None:
+        """Abort the demo and close the main window."""
+        self._is_running = False
+        self._step_timer.stop()
+        if self.main_window:
+            self.main_window.close()
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.KeyPress:
+            from PySide6.QtGui import QKeyEvent
+            if isinstance(event, QKeyEvent):
+                if event.key() == Qt.Key.Key_Space:
+                    self.toggle_pause()
+                    return True
+                elif event.key() == Qt.Key.Key_Escape:
+                    self.abort()
+                    return True
+        return super().eventFilter(watched, event)
+
+    def _run_next_action(self) -> None:
+        if self._is_paused:
+            return
+        self._current_idx += 1
+        if self._current_idx >= len(self._queue):
+            self._is_running = False
+            self._is_finished = True
+            return
+
+        action = self._queue[self._current_idx]
+        try:
+            action.action_fn()
+        except Exception as e:
+            print(f"[Demo] Error executing action '{action.name}': {e}")
+
+        scaled_ms = max(10, int(action.dwell_ms / self.speed))
+        self._pending_dwell_ms = scaled_ms
+        self._step_start_time = time.time()
+        self._step_timer.start(scaled_ms)
+
+
+
 
 def clean_demo_artifacts(target_dir: str) -> list[str]:
     """

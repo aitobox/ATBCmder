@@ -89,3 +89,43 @@ def test_demo_hud_countdown(qtbot):
     qtbot.waitUntil(lambda: len(finished) == 1, timeout=1000)
     assert hud._countdown_remaining == 0
 
+
+def test_demo_director_timeline(qtbot):
+    from scripts.record_demo import DemoDirector
+
+    executed = []
+    director = DemoDirector(main_window=None, speed=1.0)
+    director.add_action("step1", 30, lambda: executed.append(1))
+    director.add_action("step2", 30, lambda: executed.append(2))
+
+    director.start()
+    qtbot.waitUntil(lambda: len(executed) == 2, timeout=1000)
+    assert executed == [1, 2]
+    qtbot.waitUntil(lambda: director.is_finished is True, timeout=1000)
+    assert director.is_finished is True
+
+
+def test_demo_director_pause_resume(qtbot):
+    from scripts.record_demo import DemoDirector
+
+    executed = []
+    director = DemoDirector(main_window=None, speed=1.0)
+    director.add_action("step1", 50, lambda: executed.append(1))
+    director.add_action("step2", 50, lambda: executed.append(2))
+
+    director.start()
+    qtbot.waitUntil(lambda: len(executed) == 1, timeout=500)
+
+    director.toggle_pause()
+    assert director.is_paused is True
+
+    # While paused, step2 should not run
+    qtbot.wait(100)
+    assert len(executed) == 1
+
+    director.toggle_pause()
+    assert director.is_paused is False
+    qtbot.waitUntil(lambda: len(executed) == 2, timeout=500)
+    assert executed == [1, 2]
+
+

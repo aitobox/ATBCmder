@@ -76,6 +76,7 @@ class DemoHUDOverlay(QWidget):
         self._countdown_remaining = seconds
         self._on_countdown_finished = on_finished
         self.show()
+        self.raise_()
         self.update()
         self._countdown_timer.start(tick_ms)
 
@@ -98,6 +99,7 @@ class DemoHUDOverlay(QWidget):
         self._is_paused = paused
         if paused:
             self.show()
+            self.raise_()
         elif self._countdown_remaining <= 0 and not self._current_action_title:
             self.hide()
         self.update()
@@ -112,6 +114,7 @@ class DemoHUDOverlay(QWidget):
         self._current_action_shortcut = shortcut
         if title:
             self.show()
+            self.raise_()
         elif not self._is_paused and self._countdown_remaining <= 0:
             self.hide()
         self.update()
@@ -422,9 +425,31 @@ def select_entry_by_name(panel, name: str) -> bool:
     return False
 
 
+def get_tutorial_engine(window):
+    """Retrieve or initialize the TutorialEngine on MainWindow."""
+    engine = getattr(window, "_tutorial_engine", None)
+    if engine is None:
+        engine = getattr(window, "tutorial_engine", None)
+    if engine is None:
+        try:
+            from atbcmder.ui.tutorial.tutorial_engine import TutorialEngine
+            engine = TutorialEngine(window)
+            if hasattr(window, "command_executed"):
+                window.command_executed.connect(engine.handle_command_executed)
+            window._tutorial_engine = engine
+        except Exception as e:
+            logger.warning("Failed to initialize TutorialEngine: %s", e)
+            return None
+    try:
+        window.tutorial_engine = engine
+    except Exception:
+        pass
+    return engine
+
+
 def show_tutorial_step(window, step_id: str) -> None:
     """Show the specific onboarding tutorial step in overlay."""
-    engine = getattr(window, "tutorial_engine", None)
+    engine = get_tutorial_engine(window)
     if not engine:
         return
     for i, step in enumerate(engine._steps):
@@ -433,6 +458,9 @@ def show_tutorial_step(window, step_id: str) -> None:
             engine.is_running = True
             engine._show_step(i)
             break
+    hud = getattr(window, "_demo_hud", None)
+    if hud and hasattr(hud, "isVisible") and hud.isVisible():
+        hud.raise_()
 
 
 def close_dialogs(window) -> None:
@@ -516,13 +544,17 @@ def build_curriculum(
             _do_mkdir,
             banner_title="Created 'demo_project' Folder" if not is_zh else "已创建 demo_project 演示目录",
         )
+        def _prepare_copy():
+            if hasattr(window, "_set_active_panel"):
+                window._set_active_panel(window.left_panel)
+            if hasattr(window.left_panel, "setFocus"):
+                window.left_panel.setFocus()
+            show_tutorial_step(window, "file_ops_copy")
+
         director.add_action(
             "Act 2.3: File Ops Copy Step",
             1500,
-            lambda: (
-                window.left_panel.set_active(True),
-                show_tutorial_step(window, "file_ops_copy"),
-            ),
+            _prepare_copy,
             banner_title="Copy to Opposite Panel" if not is_zh else "复制文件至对侧面板",
             banner_shortcut="F5",
         )
@@ -532,7 +564,10 @@ def build_curriculum(
                 for top in QApplication.topLevelWidgets():
                     from atbcmder.ui.copy_dialog import CopyDialog
                     if isinstance(top, CopyDialog):
-                        top.accept()
+                        if hasattr(top, "_on_start"):
+                            top._on_start()
+                        else:
+                            top.accept()
                         break
             QTimer.singleShot(600, _auto_accept)
             window.cmd_Copy()
@@ -751,10 +786,14 @@ def build_curriculum(
             banner_title="Universal File Viewer" if not is_zh else "万能文件查看器",
             banner_shortcut="F3",
         )
+        def _do_view():
+            select_entry_by_name(window.left_panel, "Surface Pro X.jpg")
+            window.cmd_View()
+
         director.add_action(
             "Act 6.2: Open F3 Universal Viewer",
             2600,
-            lambda: window.cmd_View(),
+            _do_view,
             banner_title="Universal Viewer: High-Res Image Preview" if not is_zh else "万能查看器：高清图片大图预览",
             banner_shortcut="F3",
         )
@@ -766,7 +805,7 @@ def build_curriculum(
         )
         def _prep_f4():
             window.left_panel.current_model().navigate_to(os.path.join(left_path, "document"))
-            select_entry_by_name(window.left_panel, "route.sh")
+            QTimer.singleShot(200, lambda: select_entry_by_name(window.left_panel, "route.sh"))
             show_tutorial_step(window, "inspect_editor")
         director.add_action(
             "Act 6.4: F4 Internal Editor Step",
@@ -775,10 +814,14 @@ def build_curriculum(
             banner_title="Internal Code & Text Editor" if not is_zh else "内置代码与文本编辑器",
             banner_shortcut="F4",
         )
+        def _do_edit():
+            select_entry_by_name(window.left_panel, "route.sh")
+            window.cmd_Edit()
+
         director.add_action(
             "Act 6.5: Open F4 Internal Editor",
             2400,
-            lambda: window.cmd_Edit(),
+            _do_edit,
             banner_title="Internal Editor: Syntax Highlighting & Line Numbers" if not is_zh else "内置编辑器：语法高亮与行号显示",
             banner_shortcut="F4",
         )
@@ -819,7 +862,9 @@ def build_curriculum(
             banner_title="ATBCmder Onboarding Complete!" if not is_zh else "ATBCmder 入门教程圆满完成！",
         )
         def _finish_demo():
-            window.tutorial_engine.stop()
+            engine = get_tutorial_engine(window)
+            if engine:
+                engine.stop()
             if director.hud:
                 msg = "🎬 录制圆满完成！按 Esc 退出。" if is_zh else "🎬 Demo Completed! Press Esc to exit."
                 director.hud.set_status_text(msg)
@@ -994,6 +1039,8 @@ def main() -> None:
     window.show()
 
     hud = DemoHUDOverlay(window, lang=args.lang)
+    window._demo_hud = hud
+    get_tutorial_engine(window)
     director = DemoDirector(window, speed=args.speed, hud=hud)
     build_curriculum(director, window, args.left, args.right, act_filter=args.act)
 

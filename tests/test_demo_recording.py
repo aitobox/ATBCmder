@@ -216,5 +216,45 @@ def test_build_curriculum_banner_fields():
     assert "F3" in shortcuts
 
 
+def test_get_tutorial_engine_and_actions(qtbot):
+    from scripts.record_demo import DemoDirector, build_curriculum, get_tutorial_engine
+    from PySide6.QtWidgets import QWidget
+    from unittest.mock import MagicMock
+
+    class MockWindow(QWidget):
+        def __init__(self):
+            super().__init__()
+            self.left_panel = MagicMock()
+            self.right_panel = MagicMock()
+            self._last_active_panel = None
+
+        def _set_active_panel(self, panel):
+            self._last_active_panel = panel
+
+    win = MockWindow()
+    qtbot.addWidget(win)
+
+    # Test get_tutorial_engine initializes engine
+    engine = get_tutorial_engine(win)
+    assert engine is not None
+    assert getattr(win, "tutorial_engine", None) is engine
+
+    # Test curriculum actions execute without AttributeError
+    director = DemoDirector(main_window=win)
+    build_curriculum(director, win, "/tmp/left", "/tmp/right")
+
+    # Find Act 2.3 and Act 7.5 actions
+    act_2_3 = next(a for a in director._queue if "Act 2.3" in a.name)
+    act_7_5 = next(a for a in director._queue if "Act 7.5" in a.name)
+
+    # Calling their callbacks should not throw
+    act_2_3.action_fn()
+    assert win._last_active_panel == win.left_panel
+
+    act_7_5.action_fn()
+    assert engine.is_running is False
+
+
+
 
 

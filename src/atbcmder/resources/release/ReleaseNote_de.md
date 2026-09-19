@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.3
+CurrentVersion: 1.9.4
 
 Release Note:
 ===========
+
+## 1.9.4 (2026-09-19)
+
+- ATBSys Systemwerkzeuge & Wartungssuite: Vollständige Integration nativer Systemwartungstools, einschließlich der Systemstatus-Kapsel in der Hauptsymbolleiste (Echtzeitüberwachung von CPU, RAM, Festplatte und Netzwerkübertragungsrate mit Kontextmenü für Pause/Aktualisierungsintervall/Ausblenden sowie Einstellungsumschaltung), Systemstatus-Panel (vollständige Hardwareressourcen-Metriken und Prozessverwaltung mit Beenden/Kill per Rechtsklick), Festplattenanalysator (Treemap-Hierarchievisualisierung, Spaltensortierung, Öffnen/Im Finder anzeigen/In den Papierkorb sowie CSV/TXT-Export), zweistufiger sicherer Systembereiniger (Bereinigung von Caches, Protokollen, Dateiresten sowie Homebrew-, CocoaPods- und Docker-Kategorien mit `~/.config/mole/whitelist`-Schutz) und Deinstallationsprogramm für Anwendungen mit Erkennung verbleibender Restdateien
+- Nativer Hochleistungs-Go-Engine & Audit-Protokollierung: Angetrieben durch die schlanke, eigenständige Go-basierte `atbsys`-Bridge mit asynchroner, nicht-blockierender QProcess-Kommunikation und Universal-Binary-Unterstützung; vollständig in automatisierte Builds und CI/CD-Pipelines integriert; alle Bereinigungs- und Deinstallationsvorgänge werden zur maximalen Sicherheit und Nachvollziehbarkeit im ATBCmder-Logverzeichnis strukturiert protokolliert
+- Interaktives Einführungstutorial auf 27 Schritte erweitert: Das Onboarding-Curriculum wurde um praktische Übungen zu Systemüberwachungs- und Wartungstools erweitert; die Menüleisten-Hervorhebung wurde für präzise, sprachunabhängige Ausrichtung auf der nativen macOS-Menüleiste überarbeitet
+- Vollständige Lokalisierung in 30 Sprachen & Dokumentation: Alle Komponenten von ATBSys, Statuskapsel-Menüs, Einstellungen und Tutorials wurden für alle 30 unterstützten Sprachen vollständig übersetzt; das offizielle englische Benutzerhandbuch wurde um Kapitel 7 („Chapter 7 System Tools & Maintenance“) erweitert
+- UI-Optimierungen & Build-Stabilität: Statuskapsel und Netzwerk-Labels verbreitert, um Textabschneidungen bei hohen Übertragungsraten zuverlässig zu verhindern; rechtsbündiges Kapsel-Layout und Tastenkürzel-Synchronisation verbessert; dylib- und Binär-Injektionsprüfungen für Einzelarchitektur- und Universal-Binaries unter macOS 12 x86_64 gehärtet
 
 ## 1.9.3 (2026-09-17)
 

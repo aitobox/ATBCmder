@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.3
+CurrentVersion: 1.9.4
 
 Release Note:
 ===========
+
+## 1.9.4 (2026-09-19)
+
+- Suite de herramientas y mantenimiento del sistema ATBSys: Integración nativa completa de herramientas de mantenimiento del sistema, incluyendo una cápsula de estado en la barra de herramientas principal (monitoreo en tiempo real de CPU, memoria, disco y velocidad de red con menú contextual de pausa/intervalo/ocultar y selector en preferencias), panel integral de estado del sistema (métricas de recursos y gestión de procesos con finalización/forzado de cierre mediante clic derecho), analizador de espacio en disco (visualización jerárquica Treemap, ordenación interactiva por columnas, acciones de mostrar en Finder/enviar a la papelera y exportación de informes a CSV/TXT), limpiador seguro en dos etapas (análisis y limpieza de cachés de usuario, registros, archivos residuales, categorías Homebrew, CocoaPods, Docker y protección por lista blanca `~/.config/mole/whitelist`), y desinstalador profundo de aplicaciones con detección de residuos
+- Motor nativo en Go de alto rendimiento y registros de auditoría: Impulsado por el binario independiente y ligero `atbsys` escrito en Go nativo, con comunicación asíncrona no bloqueante mediante QProcess; empaquetado como Universal Binary con integración total en el flujo de empaquetado y CI/CD; todas las operaciones de limpieza y desinstalación se registran de forma estructurada en registros de auditoría en el directorio de registros de ATBCmder
+- Tutorial interactivo ampliado a 27 pasos: El plan de incorporación para principiantes se amplía con lecciones prácticas dedicadas a las utilidades del sistema; se rediseña el motor de resaltado de la barra de menús nativa de macOS para garantizar una alineación precisa e independiente del idioma seleccionado
+- Localización exhaustiva a 30 idiomas y documentación oficial: Traducción completa de todas las utilidades ATBSys, menús de la cápsula, ajustes y tutorial en los 30 idiomas admitidos; guía de usuario en inglés ampliada con el Capítulo 7 («Chapter 7 System Tools & Maintenance»)
+- Detalles de interfaz y robustez de empaquetado: Ensanchamiento de la cápsula de estado y de las etiquetas de velocidad de red para evitar el truncamiento de texto durante transferencias de alta velocidad; perfeccionamiento del diseño acoplado a la derecha y de la desvinculación de atajos; verificación de seguridad reforzada en la inyección de dylibs de arquitectura simple y universales en ejecutores macOS 12 x86_64
 
 ## 1.9.3 (2026-09-17)
 

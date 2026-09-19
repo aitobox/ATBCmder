@@ -2,7 +2,8 @@
 # Quick launcher script for ATBCmder automated demo recording.
 #
 # Usage:
-#   ./scripts/record_demo.sh                   # Standard run (5s countdown, 1080p)
+#   ./scripts/record_demo.sh                   # Standard run (English default, 5s countdown, 1080p)
+#   ./scripts/record_demo.sh --lang zh_CN      # Chinese language mode
 #   ./scripts/record_demo.sh --countdown 3     # 3-second countdown
 #   ./scripts/record_demo.sh --no-countdown    # Immediate start
 #   ./scripts/record_demo.sh --speed 1.5       # Slower playback

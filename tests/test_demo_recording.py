@@ -1,0 +1,53 @@
+"""
+Unit tests for the automated demo recording and showcase script.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import tempfile
+import pytest
+
+from scripts.record_demo import clean_demo_artifacts, create_demo_config
+
+
+def test_clean_demo_artifacts():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        # Create a mock user file that should NOT be deleted
+        user_file = os.path.join(tmpdir, "HELLO.csv")
+        with open(user_file, "w") as f:
+            f.write("user data")
+
+        # Create demo files that SHOULD be deleted
+        demo_dir = os.path.join(tmpdir, "demo_project")
+        os.makedirs(demo_dir)
+        demo_file = os.path.join(tmpdir, "ATBCmderScreenshot.zip")
+        with open(demo_file, "w") as f:
+            f.write("zip content")
+
+        removed = clean_demo_artifacts(tmpdir)
+        removed_basenames = [os.path.basename(p) for p in removed]
+        assert "demo_project" in removed_basenames
+        assert "ATBCmderScreenshot.zip" in removed_basenames
+        assert os.path.exists(user_file)
+        assert not os.path.exists(demo_dir)
+        assert not os.path.exists(demo_file)
+
+
+def test_create_demo_config():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        config_file = create_demo_config(
+            config_dir=tmpdir,
+            left_path="/Volumes/NASPool/work/ATBCmderShow",
+            right_path="/Volumes/NASPool/temp",
+            width=1920,
+            height=1080,
+        )
+        assert os.path.isfile(config_file)
+        with open(config_file, "r", encoding="utf-8") as f:
+            content = f.read()
+        assert "/Volumes/NASPool/work/ATBCmderShow" in content
+        assert "/Volumes/NASPool/temp" in content
+        assert "1920" in content
+        assert "1080" in content

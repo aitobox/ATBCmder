@@ -46,6 +46,8 @@ class DemoHUDOverlay(QWidget):
 
         self._is_paused: bool = False
         self._status_text: str = ""
+        self._current_action_title: str = ""
+        self._current_action_shortcut: Optional[str] = None
 
         if parent:
             self.setGeometry(parent.rect())
@@ -81,7 +83,7 @@ class DemoHUDOverlay(QWidget):
         self._countdown_remaining -= 1
         if self._countdown_remaining <= 0:
             self._countdown_timer.stop()
-            if not self._is_paused:
+            if not self._is_paused and not self._current_action_title:
                 self.hide()
             self.update()
             if self._on_countdown_finished:
@@ -96,12 +98,22 @@ class DemoHUDOverlay(QWidget):
         self._is_paused = paused
         if paused:
             self.show()
-        elif self._countdown_remaining <= 0:
+        elif self._countdown_remaining <= 0 and not self._current_action_title:
             self.hide()
         self.update()
 
     def set_status_text(self, text: str) -> None:
         self._status_text = text
+        self.update()
+
+    def set_current_action(self, title: str, shortcut: Optional[str] = None) -> None:
+        """Update floating action ticker banner."""
+        self._current_action_title = title
+        self._current_action_shortcut = shortcut
+        if title:
+            self.show()
+        elif not self._is_paused and self._countdown_remaining <= 0:
+            self.hide()
         self.update()
 
     def paintEvent(self, event: QEvent) -> None:
@@ -160,7 +172,66 @@ class DemoHUDOverlay(QWidget):
                 hint_text,
             )
 
-        # 2. Paint paused badge if paused
+        # 2. Paint floating action ticker banner (top-center capsule)
+        if self._current_action_title and self._countdown_remaining <= 0:
+            font_title = QFont()
+            font_title.setPointSize(13)
+            font_title.setBold(True)
+            painter.setFont(font_title)
+
+            metrics = painter.fontMetrics()
+            text_width = metrics.horizontalAdvance(self._current_action_title)
+
+            shortcut_w = 0
+            if self._current_action_shortcut:
+                shortcut_w = metrics.horizontalAdvance(self._current_action_shortcut) + 20
+
+            pill_w = max(260, text_width + shortcut_w + 64)
+            pill_h = 40
+            pill_x = (self.width() - pill_w) // 2
+            pill_y = 16
+            pill_rect = QRect(pill_x, pill_y, pill_w, pill_h)
+
+            # Translucent dark rounded pill background with sky-blue border
+            painter.setPen(QPen(QColor(56, 189, 248, 160), 1.5))
+            painter.setBrush(QBrush(QColor(15, 23, 42, 230)))
+            painter.drawRoundedRect(pill_rect, 20, 20)
+
+            # Glowing action dot
+            dot_rect = QRect(pill_x + 14, pill_y + 15, 10, 10)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(QBrush(QColor(34, 197, 94)))  # green-500
+            painter.drawEllipse(dot_rect)
+
+            # Action title text
+            painter.setPen(QPen(QColor(241, 245, 249)))
+            painter.setFont(font_title)
+            painter.drawText(
+                QRect(pill_x + 32, pill_y, text_width + 10, pill_h),
+                Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
+                self._current_action_title,
+            )
+
+            # Keyboard shortcut key badge if present
+            if self._current_action_shortcut:
+                badge_x = pill_x + pill_w - shortcut_w - 12
+                key_rect = QRect(badge_x, pill_y + 8, shortcut_w, 24)
+                painter.setPen(QPen(QColor(148, 163, 184, 140), 1))
+                painter.setBrush(QBrush(QColor(51, 65, 85, 220)))  # slate-700
+                painter.drawRoundedRect(key_rect, 6, 6)
+
+                painter.setPen(QPen(QColor(56, 189, 248)))  # sky-400
+                font_key = QFont()
+                font_key.setPointSize(11)
+                font_key.setBold(True)
+                painter.setFont(font_key)
+                painter.drawText(
+                    key_rect,
+                    Qt.AlignmentFlag.AlignCenter,
+                    self._current_action_shortcut,
+                )
+
+        # 3. Paint paused badge if paused
         if self._is_paused:
             badge_text = (
                 self._status_text
@@ -168,12 +239,12 @@ class DemoHUDOverlay(QWidget):
                 else ("⏸ 录制已暂停 (按空格继续)" if is_zh else "⏸ Paused (Press Space to Resume)")
             )
             badge_w = 300 if not is_zh else 260
-            badge_h = 42
-            badge_rect = QRect(self.width() - badge_w - 24, 20, badge_w, badge_h)
+            badge_h = 40
+            badge_rect = QRect(self.width() - badge_w - 24, 16, badge_w, badge_h)
 
             painter.setPen(QPen(QColor(239, 68, 68, 180), 1.5))  # red-500 border
             painter.setBrush(QBrush(QColor(30, 41, 59, 230)))
-            painter.drawRoundedRect(badge_rect, 21, 21)
+            painter.drawRoundedRect(badge_rect, 20, 20)
 
             painter.setPen(QPen(QColor(248, 113, 113)))
             font_badge = QFont()
@@ -197,6 +268,8 @@ class DemoAction:
     name: str
     dwell_ms: int
     action_fn: Callable[[], None]
+    banner_title: str = ""
+    banner_shortcut: Optional[str] = None
 
 
 class DemoDirector(QObject):
@@ -241,9 +314,24 @@ class DemoDirector(QObject):
     def is_finished(self) -> bool:
         return self._is_finished
 
-    def add_action(self, name: str, dwell_ms: int, fn: Callable[[], None]) -> None:
-        """Register a timed action in the queue."""
-        self._queue.append(DemoAction(name=name, dwell_ms=dwell_ms, action_fn=fn))
+    def add_action(
+        self,
+        name: str,
+        dwell_ms: int,
+        fn: Callable[[], None],
+        banner_title: str = "",
+        banner_shortcut: Optional[str] = None,
+    ) -> None:
+        """Register a timed action in the queue with optional HUD banner text."""
+        self._queue.append(
+            DemoAction(
+                name=name,
+                dwell_ms=dwell_ms,
+                action_fn=fn,
+                banner_title=banner_title,
+                banner_shortcut=banner_shortcut,
+            )
+        )
 
     def start(self) -> None:
         """Begin queue execution from the first action."""
@@ -303,6 +391,10 @@ class DemoDirector(QObject):
             return
 
         action = self._queue[self._current_idx]
+        if self.hud:
+            banner_text = action.banner_title if action.banner_title else action.name
+            self.hud.set_current_action(banner_text, action.banner_shortcut)
+
         try:
             action.action_fn()
         except Exception as e:
@@ -375,27 +467,35 @@ def build_curriculum(
     from PySide6.QtWidgets import QApplication
 
     reg = get_registry()
+    is_zh = getattr(getattr(director, "hud", None), "_lang", "en") == "zh_CN"
 
     def run_act_1():
         director.add_action(
             "Act 1.1: Dual Panel Overview",
             2200,
             lambda: show_tutorial_step(window, "dual_panel_intro"),
+            banner_title="Dual-Panel Source & Target Overview" if not is_zh else "双面板源与目标概览",
         )
         director.add_action(
             "Act 1.2: Switch Panel Step",
             1200,
             lambda: show_tutorial_step(window, "dual_panel_switch"),
+            banner_title="Switch Active Panel" if not is_zh else "切换活动焦点面板",
+            banner_shortcut="Tab",
         )
         director.add_action(
             "Act 1.3: Switch to Right Panel",
             1800,
             lambda: reg.execute("cm_SwitchPanel"),
+            banner_title="Focus Switched to Right Panel" if not is_zh else "焦点已切换至右面板",
+            banner_shortcut="Tab",
         )
         director.add_action(
             "Act 1.4: Switch back to Left Panel",
             1000,
             lambda: reg.execute("cm_SwitchPanel"),
+            banner_title="Focus Returned to Left Panel" if not is_zh else "焦点切回左面板",
+            banner_shortcut="Tab",
         )
 
     def run_act_2():
@@ -403,6 +503,8 @@ def build_curriculum(
             "Act 2.1: File Ops MkDir Step",
             1500,
             lambda: show_tutorial_step(window, "file_ops_mkdir"),
+            banner_title="Create New Directory" if not is_zh else "新建文件夹",
+            banner_shortcut="F7",
         )
         def _do_mkdir():
             os.makedirs(os.path.join(right_path, "demo_project"), exist_ok=True)
@@ -412,6 +514,7 @@ def build_curriculum(
             "Act 2.2: Perform Live MkDir in Right Panel",
             1800,
             _do_mkdir,
+            banner_title="Created 'demo_project' Folder" if not is_zh else "已创建 demo_project 演示目录",
         )
         director.add_action(
             "Act 2.3: File Ops Copy Step",
@@ -420,6 +523,8 @@ def build_curriculum(
                 window.left_panel.set_active(True),
                 show_tutorial_step(window, "file_ops_copy"),
             ),
+            banner_title="Copy to Opposite Panel" if not is_zh else "复制文件至对侧面板",
+            banner_shortcut="F5",
         )
         def _do_copy():
             select_entry_by_name(window.left_panel, "ATBCmderScreenshot.zip")
@@ -436,16 +541,22 @@ def build_curriculum(
             "Act 2.4: Execute Live Copy to Right Panel",
             2600,
             _do_copy,
+            banner_title="Copying File to Destination" if not is_zh else "正在执行复制传输至目标面板",
+            banner_shortcut="F5",
         )
         director.add_action(
             "Act 2.5: Move & Delete Steps",
             1600,
             lambda: show_tutorial_step(window, "file_ops_move"),
+            banner_title="Move / Rename Files" if not is_zh else "移动与重命名文件",
+            banner_shortcut="F6",
         )
         director.add_action(
             "Act 2.6: Delete Step",
             1600,
             lambda: show_tutorial_step(window, "file_ops_delete"),
+            banner_title="Delete Files to Trash" if not is_zh else "删除文件至废纸篓",
+            banner_shortcut="F8",
         )
 
     def run_act_3():
@@ -453,46 +564,63 @@ def build_curriculum(
             "Act 3.1: Tab New Step",
             1500,
             lambda: show_tutorial_step(window, "tab_new"),
+            banner_title="Open New Tab" if not is_zh else "新建文件夹标签页",
+            banner_shortcut="⌘T",
         )
         director.add_action(
             "Act 3.2: Open New Tab",
             1200,
             lambda: reg.execute("cm_NewTab"),
+            banner_title="Opening New Tab" if not is_zh else "打开新标签页",
+            banner_shortcut="⌘T",
         )
         director.add_action(
             "Act 3.3: Navigate to Images in Tab",
             1500,
             lambda: window.left_panel.current_model().navigate_to(os.path.join(left_path, "images")),
+            banner_title="Browsing images/ in New Tab" if not is_zh else "在新标签页中浏览 images 目录",
         )
         director.add_action(
             "Act 3.4: Tab Switch Step",
             1200,
             lambda: show_tutorial_step(window, "tab_switch"),
+            banner_title="Cycle Between Open Tabs" if not is_zh else "轮转切换打开的标签页",
+            banner_shortcut="⌃Tab",
         )
         director.add_action(
             "Act 3.5: Cycle Tab Next",
             1400,
             lambda: reg.execute("cm_NextTab"),
+            banner_title="Switched to Root Tab" if not is_zh else "切换回根目录标签页",
+            banner_shortcut="⌃Tab",
         )
         director.add_action(
             "Act 3.6: Cycle Tab Back",
             1400,
             lambda: reg.execute("cm_NextTab"),
+            banner_title="Switched to images/ Tab" if not is_zh else "切换至 images/ 标签页",
+            banner_shortcut="⌃Tab",
         )
         director.add_action(
             "Act 3.7: Tab Close Step",
             1200,
             lambda: show_tutorial_step(window, "tab_close"),
+            banner_title="Close Current Tab" if not is_zh else "关闭当前活动标签页",
+            banner_shortcut="⌘W",
         )
         director.add_action(
             "Act 3.8: Close Tab",
             1500,
             lambda: reg.execute("cm_CloseTab"),
+            banner_title="Closed Tab (Single Tab Restored)" if not is_zh else "已关闭标签页 (恢复单标签模式)",
+            banner_shortcut="⌘W",
         )
         director.add_action(
             "Act 3.9: Directory Bookmarks & Favtabs",
             1400,
             lambda: show_tutorial_step(window, "nav_hotlist"),
+            banner_title="Directory Bookmarks (Hotlist)" if not is_zh else "常用目录书签与快速跳转",
+            banner_shortcut="⌘D",
         )
 
     def run_act_4():
@@ -500,36 +628,48 @@ def build_curriculum(
             "Act 4.1: Drive Selector Step",
             1400,
             lambda: show_tutorial_step(window, "nav_drive"),
+            banner_title="Drive & Volume Selector" if not is_zh else "驱动器与卷切换选择器",
+            banner_shortcut="⌥F1",
         )
         director.add_action(
             "Act 4.2: Enter Document Subdirectory",
             1200,
             lambda: window.left_panel.current_model().navigate_to(os.path.join(left_path, "document")),
+            banner_title="Entering document/ Subdirectory" if not is_zh else "进入 document/ 子文件夹",
         )
         director.add_action(
             "Act 4.3: Navigate to Parent Step",
             1200,
             lambda: show_tutorial_step(window, "nav_parent"),
+            banner_title="Go to Parent Directory" if not is_zh else "返回上级目录",
+            banner_shortcut="⌘↑",
         )
         director.add_action(
             "Act 4.4: Go to Parent Directory",
             1500,
             lambda: reg.execute("cm_ChangeDirToParent"),
+            banner_title="Returned to Parent Directory" if not is_zh else "已返回上级目录",
+            banner_shortcut="⌘↑",
         )
         director.add_action(
             "Act 4.5: History Back Step",
             1200,
             lambda: show_tutorial_step(window, "nav_history_prev"),
+            banner_title="History Navigation Back" if not is_zh else "历史路径后退",
+            banner_shortcut="⌘[",
         )
         director.add_action(
             "Act 4.6: History Back to Document",
             1500,
             lambda: reg.execute("cm_ViewHistoryPrev"),
+            banner_title="Navigated Back to document/" if not is_zh else "已后退回到 document/ 目录",
+            banner_shortcut="⌘[",
         )
         director.add_action(
             "Act 4.7: Return to Left Root",
             1000,
             lambda: reg.execute("cm_ChangeDirToParent"),
+            banner_title="Return to Root" if not is_zh else "返回根目录",
         )
 
     def run_act_5():
@@ -537,51 +677,67 @@ def build_curriculum(
             "Act 5.1: Enter Images Directory",
             1200,
             lambda: window.left_panel.current_model().navigate_to(os.path.join(left_path, "images")),
+            banner_title="Entering images/ Directory" if not is_zh else "进入 images/ 目录",
         )
         director.add_action(
             "Act 5.2: Thumbnail View Step",
             1200,
             lambda: show_tutorial_step(window, "view_thumbnails"),
+            banner_title="Switch to Thumbnails View" if not is_zh else "切换为缩略图视图",
+            banner_shortcut="⌘⇧F1",
         )
         director.add_action(
             "Act 5.3: Switch to Thumbnails View",
             3200,
             lambda: reg.execute("cm_ThumbnailsView"),
+            banner_title="Gallery: Rich Image Thumbnails" if not is_zh else "画廊：高画质图片缩略图网格",
+            banner_shortcut="⌘⇧F1",
         )
         director.add_action(
             "Act 5.4: Flat View Step",
             1200,
             lambda: show_tutorial_step(window, "view_flat"),
+            banner_title="Switch to Flat (Branch) View" if not is_zh else "切换为平面分支视图",
+            banner_shortcut="⌘B",
         )
         director.add_action(
             "Act 5.5: Switch to Flat View",
             2200,
             lambda: reg.execute("cm_FlatView"),
+            banner_title="Flat View: Unified Subdirectory Listing" if not is_zh else "平面视图：递归汇总所有子文件夹",
+            banner_shortcut="⌘B",
         )
         director.add_action(
             "Act 5.6: Detailed Columns View Step",
             1200,
             lambda: show_tutorial_step(window, "view_columns"),
+            banner_title="Switch to Detailed Columns View" if not is_zh else "切换为详细列表视图",
+            banner_shortcut="⌘F2",
         )
         director.add_action(
             "Act 5.7: Switch to Columns View",
             1800,
             lambda: reg.execute("cm_ColumnsView"),
+            banner_title="Detailed View: Attributes, Size, Dates" if not is_zh else "详细列表：完整文件属性、尺寸与日期",
+            banner_shortcut="⌘F2",
         )
         director.add_action(
             "Act 5.8: Horizontal / Vertical Layout Step",
             1200,
             lambda: show_tutorial_step(window, "view_layout"),
+            banner_title="Toggle Horizontal / Vertical Split" if not is_zh else "切换水平/垂直面板分屏",
         )
         director.add_action(
             "Act 5.9: Split Horizontally",
             2000,
             lambda: reg.execute("cm_HorizontalPanels"),
+            banner_title="Horizontal Panels Split Mode" if not is_zh else "水平上下双面板布局",
         )
         director.add_action(
             "Act 5.10: Restore Vertical Split",
             1200,
             lambda: reg.execute("cm_HorizontalPanels"),
+            banner_title="Restored Vertical Dual Panels" if not is_zh else "恢复垂直左右双面板布局",
         )
 
     def run_act_6():
@@ -592,16 +748,21 @@ def build_curriculum(
             "Act 6.1: F3 Universal Viewer Step",
             1200,
             _show_f3,
+            banner_title="Universal File Viewer" if not is_zh else "万能文件查看器",
+            banner_shortcut="F3",
         )
         director.add_action(
             "Act 6.2: Open F3 Universal Viewer",
             2600,
             lambda: window.cmd_View(),
+            banner_title="Universal Viewer: High-Res Image Preview" if not is_zh else "万能查看器：高清图片大图预览",
+            banner_shortcut="F3",
         )
         director.add_action(
             "Act 6.3: Close F3 Viewer",
             800,
             lambda: close_dialogs(window),
+            banner_title="Closed Viewer Window" if not is_zh else "已关闭查看器窗口",
         )
         def _prep_f4():
             window.left_panel.current_model().navigate_to(os.path.join(left_path, "document"))
@@ -611,11 +772,15 @@ def build_curriculum(
             "Act 6.4: F4 Internal Editor Step",
             1200,
             _prep_f4,
+            banner_title="Internal Code & Text Editor" if not is_zh else "内置代码与文本编辑器",
+            banner_shortcut="F4",
         )
         director.add_action(
             "Act 6.5: Open F4 Internal Editor",
             2400,
             lambda: window.cmd_Edit(),
+            banner_title="Internal Editor: Syntax Highlighting & Line Numbers" if not is_zh else "内置编辑器：语法高亮与行号显示",
+            banner_shortcut="F4",
         )
         director.add_action(
             "Act 6.6: Close F4 Editor & Return to Root",
@@ -624,6 +789,7 @@ def build_curriculum(
                 close_dialogs(window),
                 window.left_panel.current_model().navigate_to(left_path),
             ),
+            banner_title="Closed Editor & Returned to Root" if not is_zh else "已关闭编辑器并返回根目录",
         )
 
     def run_act_7():
@@ -631,26 +797,30 @@ def build_curriculum(
             "Act 7.1: Live System Status Monitor",
             2000,
             lambda: show_tutorial_step(window, "system_status"),
+            banner_title="Live System Diagnostics Monitor" if not is_zh else "实时系统状态监控 (CPU/内存/网络)",
+            banner_shortcut="⌘⇧M",
         )
         director.add_action(
             "Act 7.2: Disk Usage Analyzer & Tools",
             1500,
             lambda: show_tutorial_step(window, "disk_analyzer"),
+            banner_title="Disk Usage Analyzer & System Suite" if not is_zh else "磁盘空间分析器与系统维护套件",
         )
         director.add_action(
             "Act 7.3: Advanced Features Portal",
             1800,
             lambda: show_tutorial_step(window, "advanced_portal"),
+            banner_title="Advanced: Archiving, Sync & Remote VFS" if not is_zh else "进阶：压缩解压、目录同步与远程连接",
         )
         director.add_action(
             "Act 7.4: Grand Finale Congratulations",
             3500,
             lambda: show_tutorial_step(window, "tutorial_finish"),
+            banner_title="ATBCmder Onboarding Complete!" if not is_zh else "ATBCmder 入门教程圆满完成！",
         )
         def _finish_demo():
             window.tutorial_engine.stop()
             if director.hud:
-                is_zh = getattr(director.hud, "_lang", "en") == "zh_CN"
                 msg = "🎬 录制圆满完成！按 Esc 退出。" if is_zh else "🎬 Demo Completed! Press Esc to exit."
                 director.hud.set_status_text(msg)
                 director.hud.set_paused(True)
@@ -658,6 +828,7 @@ def build_curriculum(
             "Act 7.5: Conclude Demo",
             3000,
             _finish_demo,
+            banner_title="Demo Finished! Press Esc to Exit" if not is_zh else "演练完成！按 Esc 退出",
         )
 
     acts = [

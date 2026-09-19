@@ -172,4 +172,49 @@ def test_build_curriculum_act_filter():
     assert all("Act 5" in name for name in action_names)
 
 
+def test_demo_hud_current_action(qtbot):
+    from PySide6.QtWidgets import QWidget
+    from scripts.record_demo import DemoHUDOverlay
+
+    parent = QWidget()
+    parent.resize(1920, 1080)
+    parent.show()
+    qtbot.addWidget(parent)
+
+    hud = DemoHUDOverlay(parent)
+    hud.set_current_action("Switch to Thumbnails View", shortcut="⌘⇧F1")
+    assert hud._current_action_title == "Switch to Thumbnails View"
+    assert hud._current_action_shortcut == "⌘⇧F1"
+    assert hud.isVisible() is True
+
+    hud.set_current_action("")
+    assert hud._current_action_title == ""
+    assert hud.isVisible() is False
+
+
+def test_build_curriculum_banner_fields():
+    from scripts.record_demo import DemoDirector, build_curriculum
+    from unittest.mock import MagicMock
+
+    mock_window = MagicMock()
+    director = DemoDirector(main_window=None)
+
+    build_curriculum(
+        director=director,
+        window=mock_window,
+        left_path="/tmp/left",
+        right_path="/tmp/right",
+        act_filter=None,
+    )
+    # Check that at least some actions have shortcuts and banner titles defined
+    banners = [a.banner_title for a in director._queue if a.banner_title]
+    shortcuts = [a.banner_shortcut for a in director._queue if a.banner_shortcut]
+    assert len(banners) > 15
+    assert "Tab" in shortcuts
+    assert "F5" in shortcuts
+    assert "⌘T" in shortcuts
+    assert "F3" in shortcuts
+
+
+
 

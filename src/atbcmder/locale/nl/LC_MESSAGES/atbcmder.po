@@ -308,6 +308,10 @@ msgstr "&Tabbladen"
 msgid "&Thumbnails view"
 msgstr "Miniaturenaanzicht (&T)"
 
+#: src/atbcmder/ui/main_window.py:1971
+msgid "&Tools"
+msgstr "&Gereedschappen"
+
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"

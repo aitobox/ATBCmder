@@ -311,6 +311,10 @@ msgstr "File (&t)"
 msgid "&Thumbnails view"
 msgstr "Vizualizare miniaturi (&T)"
 
+#: src/atbcmder/ui/main_window.py:1971
+msgid "&Tools"
+msgstr "Unelte (&t)"
+
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"

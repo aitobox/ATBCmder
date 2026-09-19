@@ -308,6 +308,10 @@ msgstr "&Подпрозорци"
 msgid "&Thumbnails view"
 msgstr "Преглед на миниатюри (&T)"
 
+#: src/atbcmder/ui/main_window.py:1971
+msgid "&Tools"
+msgstr "&Инструменти"
+
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"

@@ -168,7 +168,13 @@ def tr(message: str) -> str:
 
     Falls back to the original string if no translation is available.
     """
-    return _translation.gettext(message)
+    translated = _translation.gettext(message)
+    if translated == message and "&" in message:
+        cleaned = message.replace("&", "")
+        fallback = _translation.gettext(cleaned)
+        if fallback != cleaned:
+            return fallback
+    return translated
 
 
 def safe_tr(message: str, *args: object) -> str:

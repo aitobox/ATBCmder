@@ -309,6 +309,10 @@ msgstr "&Укладкі"
 msgid "&Thumbnails view"
 msgstr "Выгляд мініяцюр (&T)"
 
+#: src/atbcmder/ui/main_window.py:1971
+msgid "&Tools"
+msgstr "&Інструменты"
+
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"

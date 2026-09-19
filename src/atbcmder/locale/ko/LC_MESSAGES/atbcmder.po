@@ -308,6 +308,10 @@ msgstr "탭(&T)"
 msgid "&Thumbnails view"
 msgstr "축소판 그림 보기 (&T)"
 
+#: src/atbcmder/ui/main_window.py:1971
+msgid "&Tools"
+msgstr "도구(&T)"
+
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"

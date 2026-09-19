@@ -309,6 +309,10 @@ msgstr "&Záložky"
 msgid "&Thumbnails view"
 msgstr "Zobrazit miniatury (&T)"
 
+#: src/atbcmder/ui/main_window.py:1971
+msgid "&Tools"
+msgstr "&Nástroje"
+
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"

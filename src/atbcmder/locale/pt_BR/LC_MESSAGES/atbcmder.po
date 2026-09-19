@@ -310,6 +310,10 @@ msgstr "&Guias"
 msgid "&Thumbnails view"
 msgstr "Visualização de miniaturas (&T)"
 
+#: src/atbcmder/ui/main_window.py:1971
+msgid "&Tools"
+msgstr "&Ferramentas"
+
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"

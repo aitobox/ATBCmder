@@ -308,6 +308,10 @@ msgstr "&Sekmeler"
 msgid "&Thumbnails view"
 msgstr "Küçük Resimler Görünümü (&T)"
 
+#: src/atbcmder/ui/main_window.py:1971
+msgid "&Tools"
+msgstr "&Araçlar"
+
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"

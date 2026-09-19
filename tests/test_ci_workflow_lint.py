@@ -20,6 +20,7 @@ def test_release_workflow_syntax():
     assert "push" in triggers
     assert "tags" in triggers["push"]
     assert "workflow_dispatch" in triggers
+    assert "arm_runner" in triggers["workflow_dispatch"]["inputs"]
 
     # Verify matrix
     matrix_job = jobs["build-matrix"]
@@ -30,6 +31,8 @@ def test_release_workflow_syntax():
     assert "dmg-x86_64" in targets
     assert "store-arm64" in targets
     assert "store-x86_64" in targets
+    assert "self-hosted" in str(matrix_job.get("runs-on"))
+    assert "macos-14" in str(matrix_job.get("runs-on"))
 
     # Verify release downloads include arm64 pkg
     publish_steps = jobs["publish-release"].get("steps", [])
@@ -73,11 +76,14 @@ def test_testarm_workflow_syntax():
     jobs = data.get("jobs", {})
     assert "test" in jobs
     test_job = jobs["test"]
-    assert test_job.get("runs-on") == "macos-14"
+    runs_on = str(test_job.get("runs-on"))
+    assert "macos-14" in runs_on
+    assert "self-hosted" in runs_on
 
     # Verify triggers
     triggers = data.get("on") or data.get(True) or {}
     assert "workflow_dispatch" in triggers
+    assert "arm_runner" in triggers["workflow_dispatch"]["inputs"]
     assert "push" in triggers
     assert "tags" in triggers["push"]
 

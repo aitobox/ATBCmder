@@ -136,18 +136,23 @@ def generate_workflow_yaml(
     arch: str = "both",
     package_type: str = "both",
     create_release: bool = True,
-    x86_runner: str = "self-hosted"
+    x86_runner: str = "self-hosted",
+    arm_runner: str = "cloud"
 ) -> str:
     """Construct GitHub Actions workflow YAML string based on parameters."""
     arch = arch.lower()
     package_type = package_type.lower()
+    arm_runner = arm_runner.lower()
     if arch not in ("arm64", "x86_64", "both"):
         raise ValueError(f"Invalid arch: {arch}. Must be arm64, x86_64, or both.")
     if package_type not in ("dmg", "pkg", "both"):
         raise ValueError(f"Invalid package_type: {package_type}. Must be dmg, pkg, or both.")
+    if arm_runner not in ("cloud", "self-hosted"):
+        raise ValueError(f"Invalid arm_runner: {arm_runner}. Must be cloud or self-hosted.")
 
-    # Resolve runner for x86
+    # Resolve runner specifications
     x86_os_spec = "[self-hosted, macOS, X64]" if x86_runner == "self-hosted" else "macos-13"
+    arm_os_spec = "[self-hosted, macOS, ARM64]" if arm_runner == "self-hosted" else "macos-14"
 
     # Build matrix entries
     matrix_entries = []
@@ -156,7 +161,7 @@ def generate_workflow_yaml(
     if arch in ("arm64", "both") and package_type in ("dmg", "both"):
         matrix_entries.append({
             "target": "dmg-arm64",
-            "os": "macos-14",
+            "os": arm_os_spec,
             "type": "dmg",
             "arch": "arm64"
         })
@@ -172,7 +177,7 @@ def generate_workflow_yaml(
     if arch in ("arm64", "both") and package_type in ("pkg", "both"):
         matrix_entries.append({
             "target": "store-arm64",
-            "os": "macos-14",
+            "os": arm_os_spec,
             "type": "store",
             "arch": "arm64"
         })
@@ -203,6 +208,13 @@ def generate_workflow_yaml(
         "        description: 'Release Tag (e.g. 1.8.0; leave blank to auto-detect from package version)'",
         "        required: false",
         "        default: ''",
+        "      arm_runner:",
+        "        description: 'ARM64 Runner selection'",
+        "        type: choice",
+        "        options:",
+        "          - 'cloud'",
+        "          - 'self-hosted'",
+        f"        default: '{arm_runner}'",
         "",
         "permissions:",
         "  contents: write",
@@ -214,7 +226,7 @@ def generate_workflow_yaml(
         "jobs:",
         "  build-matrix:",
         "    name: Build ${{ matrix.target }}",
-        "    runs-on: ${{ matrix.os }}",
+        '    runs-on: ${{ (matrix.arch == \'arm64\' && inputs.arm_runner == \'self-hosted\') && fromJSON(\'["self-hosted", "macOS", "ARM64"]\') || ((matrix.arch == \'arm64\' && inputs.arm_runner == \'cloud\') && \'macos-14\' || matrix.os) }}',
         "    timeout-minutes: 90",
         "    strategy:",
         "      fail-fast: false",
@@ -323,7 +335,7 @@ def generate_workflow_yaml(
             "  build-universal-pkg:",
             "    name: Assemble & Sign Universal PKG",
             "    needs: build-matrix",
-            "    runs-on: macos-14",
+            '    runs-on: ${{ inputs.arm_runner == \'self-hosted\' && fromJSON(\'["self-hosted", "macOS", "ARM64"]\') || \'macos-14\' }}',
             "    timeout-minutes: 45",
             "",
             "    steps:",
@@ -529,6 +541,12 @@ def parse_args(args: List[str] = None) -> argparse.Namespace:
         help="Runner for x86_64 builds: self-hosted or macos-13 (cloud)"
     )
     parser.add_argument(
+        "--arm-runner",
+        choices=["cloud", "self-hosted"],
+        default="cloud",
+        help="Default runner for arm64 builds: cloud (macos-14) or self-hosted"
+    )
+    parser.add_argument(
         "--output",
         default=".github/workflows/release.yml",
         help="Output workflow file path (default: .github/workflows/release.yml)"
@@ -543,7 +561,8 @@ def main():
         arch=opts.arch,
         package_type=opts.package_type,
         create_release=create_release_bool,
-        x86_runner=opts.x86_runner
+        x86_runner=opts.x86_runner,
+        arm_runner=opts.arm_runner
     )
 
     out_path = Path(opts.output)
@@ -554,6 +573,7 @@ def main():
     print(f"   Package Format:  {opts.package_type}")
     print(f"   Auto Release:    {opts.create_release}")
     print(f"   x86 Runner:      {opts.x86_runner}")
+    print(f"   ARM Runner:      {opts.arm_runner}")
 
 
 if __name__ == "__main__":

@@ -52,6 +52,13 @@ def test_generate_workflow_x86_runner_customization():
     matrix = data["jobs"]["build-matrix"]["strategy"]["matrix"]["include"]
     assert matrix[0]["os"] == "macos-13"
 
+def test_generate_workflow_arm_runner_customization():
+    yaml_str_local = generate_workflow_yaml(arch="arm64", package_type="dmg", create_release=False, arm_runner="self-hosted")
+    data = yaml.safe_load(yaml_str_local)
+    matrix = data["jobs"]["build-matrix"]["strategy"]["matrix"]["include"]
+    assert matrix[0]["os"] == ["self-hosted", "macOS", "ARM64"]
+    assert data["on"]["workflow_dispatch"]["inputs"]["arm_runner"]["default"] == "self-hosted"
+
 def test_cli_invocation():
     with tempfile.NamedTemporaryFile(suffix=".yml", delete=False) as tf:
         out_path = tf.name

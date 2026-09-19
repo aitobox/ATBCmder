@@ -11,6 +11,13 @@ name: Release Multi-Architecture Build
         description: 'Release Tag (e.g. 1.8.0; leave blank to auto-detect from package version)'
         required: false
         default: ''
+      arm_runner:
+        description: 'ARM64 Runner selection'
+        type: choice
+        options:
+          - 'cloud'
+          - 'self-hosted'
+        default: 'cloud'
 
 permissions:
   contents: write
@@ -22,7 +29,7 @@ concurrency:
 jobs:
   build-matrix:
     name: Build ${{ matrix.target }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.arch == 'arm64' && inputs.arm_runner == 'self-hosted') && fromJSON('["self-hosted", "macOS", "ARM64"]') || ((matrix.arch == 'arm64' && inputs.arm_runner == 'cloud') && 'macos-14' || matrix.os) }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -190,7 +197,7 @@ jobs:
   build-universal-pkg:
     name: Assemble & Sign Universal PKG
     needs: build-matrix
-    runs-on: macos-14
+    runs-on: ${{ inputs.arm_runner == 'self-hosted' && fromJSON('["self-hosted", "macOS", "ARM64"]') || 'macos-14' }}
     timeout-minutes: 45
 
     steps:

@@ -106,6 +106,8 @@ python scripts/ci/generate_release_workflow.py \
     --arch <arm64|x86_64|both> \
     --package-type <dmg|pkg|both> \
     --create-release <yes|no> \
+    --arm-runner <cloud|self-hosted> \
+    --x86-runner <self-hosted|macos-13> \
     --output .github/workflows/release.yml
 ```
 

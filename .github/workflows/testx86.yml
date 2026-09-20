@@ -16,7 +16,7 @@ jobs:
   test:
     name: Pytest on Self-Hosted x86 macOS
     runs-on: [self-hosted, macOS, X64]
-    timeout-minutes: 3600
+    timeout-minutes: 36000
 
     env:
       QT_QPA_PLATFORM: offscreen

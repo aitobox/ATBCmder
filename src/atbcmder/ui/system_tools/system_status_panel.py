@@ -480,13 +480,33 @@ class SystemStatusPanel(QDialog):
         return box
 
     def _create_process_context_menu(self, pid: int, name: str) -> QMenu:
-        """Create right-click context menu for terminating or force-killing a process."""
+        """Create right-click context menu for terminating or force-killing a process.
+
+        In the Mac App Store sandbox the app cannot send signals to processes
+        owned by other users, and the menu labels "Force Kill (SIGKILL)" are
+        likely to trigger Guideline 2.4.5(v) again (requesting admin access).
+        When sandboxed, we therefore replace the kill actions with a read-only
+        "View in Activity Monitor" shortcut.
+        """
+        from atbcmder.platform.macos_sandbox import is_sandboxed
         menu = QMenu(self)
-        act_term = menu.addAction(tr("Terminate Process (SIGTERM)"))
-        act_term.triggered.connect(lambda: self._kill_process(pid, name, force=False))
-        act_kill = menu.addAction(tr("Force Kill Process (SIGKILL)"))
-        act_kill.triggered.connect(lambda: self._kill_process(pid, name, force=True))
+        if is_sandboxed():
+            act_am = menu.addAction(tr("View in Activity Monitor…"))
+            act_am.triggered.connect(self._open_activity_monitor)
+        else:
+            act_term = menu.addAction(tr("Terminate Process (SIGTERM)"))
+            act_term.triggered.connect(lambda: self._kill_process(pid, name, force=False))
+            act_kill = menu.addAction(tr("Force Kill Process (SIGKILL)"))
+            act_kill.triggered.connect(lambda: self._kill_process(pid, name, force=True))
         return menu
+
+    def _open_activity_monitor(self) -> None:
+        """Open macOS Activity Monitor (sandbox-safe alternative to sending signals)."""
+        import subprocess
+        try:
+            subprocess.Popen(["open", "-a", "Activity Monitor"])
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Failed to open Activity Monitor: %s", exc)
 
     def _show_process_context_menu(self, pos: QPoint) -> None:
         item = self.proc_table.itemAt(pos)
@@ -508,6 +528,7 @@ class SystemStatusPanel(QDialog):
         menu.exec(self.proc_table.viewport().mapToGlobal(pos))
 
     def _kill_process(self, pid: int, name: str, force: bool = False) -> None:
+        """Send SIGTERM or SIGKILL to a process (non-sandbox only)."""
         title = tr("Force Kill Process") if force else tr("Terminate Process")
         prompt = (
             tr("Are you sure you want to force kill process '%1' (PID: %2)?").replace("%1", name).replace("%2", str(pid))

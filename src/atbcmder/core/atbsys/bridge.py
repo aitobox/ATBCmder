@@ -108,7 +108,22 @@ class AtbSysBridge(QObject):
         return self._binary_path
 
     def build_bridge_async(self) -> bool:
-        """Trigger asynchronous non-blocking compilation of atbsys."""
+        """Trigger asynchronous non-blocking compilation of atbsys.
+
+        This method is intentionally disabled when running inside the Mac App
+        Store sandbox.  Guideline 2.5.2 forbids apps from downloading or
+        compiling executable code at runtime; in the MAS build the ``atbsys``
+        binary is always pre-built and bundled inside the app.
+        """
+        from atbcmder.platform.macos_sandbox import is_sandboxed
+        if is_sandboxed():
+            logger.warning(
+                "build_bridge_async() called inside Mac App Store sandbox — "
+                "runtime compilation is not permitted (Guideline 2.5.2). "
+                "Ensure atbsys is bundled in the app before submission."
+            )
+            return False
+
         if self._build_process is not None:
             logger.warning("ATBSys bridge build already in progress")
             return False

@@ -16,7 +16,10 @@ def test_toolbar_menu_rendering(qtbot) -> None:
     win.populate_toolbar()
     
     QApplication.processEvents()
-    menu_buttons = [b for b in win.main_toolbar.findChildren(QToolButton) if b.menu() is not None]
+    menu_buttons = [
+        b for b in win.main_toolbar.findChildren(QToolButton)
+        if b.menu() is not None and b.objectName() != "toolbar_overflow_btn"
+    ]
     assert len(menu_buttons) == 1
     assert len(menu_buttons[0].menu().actions()) == 1
 

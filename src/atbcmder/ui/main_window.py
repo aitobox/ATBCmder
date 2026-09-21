@@ -602,6 +602,7 @@ class MainWindow(QMainWindow):
 
         # Setup overflow "»" button — shown when toolbar items are clipped due to narrow width
         self._overflow_btn = QToolButton(self.main_toolbar)
+        self._overflow_btn.setObjectName("toolbar_overflow_btn")  # stable id for tests
         self._overflow_btn.setText("»")
         self._overflow_btn.setToolTip(tr("More toolbar actions"))
         self._overflow_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)

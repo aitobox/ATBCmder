@@ -600,6 +600,22 @@ class MainWindow(QMainWindow):
         self._license_svc.state_changed.connect(self._update_license_badge)
         self._update_license_badge(self._license_svc.check())
 
+        # Setup overflow "»" button — shown when toolbar items are clipped due to narrow width
+        self._overflow_btn = QToolButton(self.main_toolbar)
+        self._overflow_btn.setText("»")
+        self._overflow_btn.setToolTip(tr("More toolbar actions"))
+        self._overflow_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self._overflow_btn.setAutoRaise(True)
+        self._overflow_btn.setStyleSheet(
+            "QToolButton { font-size: 14px; font-weight: bold; border: 1px solid transparent;"
+            " border-radius: 4px; padding: 1px 4px; background: transparent; }"
+            " QToolButton:hover { background: rgba(0,122,255,0.10); border-color: rgba(0,122,255,0.25); }"
+            " QToolButton::menu-indicator { width: 0px; }"  # hide the default arrow
+        )
+        self._overflow_btn.hide()
+        self._overflow_menu = QMenu(self._overflow_btn)
+        self._overflow_btn.setMenu(self._overflow_menu)
+
         # Setup status bar widget on toolbar
         from .system_tools.status_bar_widget import StatusBarWidget
         self.status_bar_widget = StatusBarWidget(self.main_toolbar)
@@ -7227,7 +7243,10 @@ class MainWindow(QMainWindow):
         self._position_toolbar_right_widgets()
 
     def _position_toolbar_right_widgets(self) -> None:
-        """Position HUD widgets (license badge & system status capsule) on the right side of main_toolbar."""
+        """Position HUD widgets (license badge & system status capsule) on the right side of main_toolbar.
+
+        Also detects clipped toolbar actions and shows/hides the overflow ">>" button accordingly.
+        """
         if not hasattr(self, "main_toolbar") or self.main_toolbar is None:
             return
 
@@ -7256,6 +7275,52 @@ class MainWindow(QMainWindow):
                 right_offset += sb_w + 8
             else:
                 self.status_bar_widget.hide()
+
+        # 3. Overflow ">>" button — detect clipped actions, position left of HUD widgets
+        if hasattr(self, "_overflow_btn") and self._overflow_btn is not None:
+            # The right boundary that toolbar buttons must not exceed
+            available_right = tb_w - right_offset - 4
+
+            # Collect actions that are visually clipped (their widget lies beyond the available area)
+            overflow_actions: list = []
+            if tb_w > 0:
+                for action in self.main_toolbar.actions():
+                    if action.isSeparator():
+                        continue
+                    widget = self.main_toolbar.widgetForAction(action)
+                    if widget is None:
+                        # Spacer or similar — check by geometry via action geometry
+                        geo = self.main_toolbar.actionGeometry(action)
+                        if geo.right() > available_right:
+                            # spacers beyond boundary: nothing to add to menu, just skip
+                            pass
+                        continue
+                    # Widget is clipped if its right edge exceeds the available boundary
+                    if widget.geometry().right() > available_right:
+                        overflow_actions.append(action)
+
+            if overflow_actions:
+                # Rebuild overflow menu fresh each time to stay in sync
+                self._overflow_menu.clear()
+                for action in overflow_actions:
+                    # Clone action into menu: reuse icon, text, tooltip, and connection
+                    menu_action = self._overflow_menu.addAction(action.icon(), action.text() or action.toolTip())
+                    menu_action.setToolTip(action.toolTip())
+                    menu_action.setEnabled(action.isEnabled())
+                    # Connect to the same triggered signal handler
+                    menu_action.triggered.connect(action.trigger)
+
+                # Size and position the overflow button
+                self._overflow_btn.adjustSize()
+                ov_w = max(self._overflow_btn.width(), 28)
+                ov_h = min(self._overflow_btn.height(), tb_h - 4)
+                self._overflow_btn.setFixedSize(ov_w, ov_h)
+                self._overflow_btn.move(max(0, tb_w - right_offset - ov_w - 4), max(0, (tb_h - ov_h) // 2))
+                self._overflow_btn.show()
+                self._overflow_btn.raise_()
+                right_offset += ov_w + 8
+            else:
+                self._overflow_btn.hide()
 
         # Update toolbar layout contents margin so standard action buttons do not overlap
         if self.main_toolbar.layout():
@@ -7425,6 +7490,7 @@ class MainWindow(QMainWindow):
         # When closing the main window, we explicitly quit the application
         # since we set quitOnLastWindowClosed(False) for the tray icon to work.
         # We use QTimer.singleShot to ensure the event loop finishes processing the close event safely.
-        if event.isAccepted():
+        # Tests can set win._skip_app_quit = True to prevent killing the shared QApplication.
+        if event.isAccepted() and not getattr(self, "_skip_app_quit", False):
             self.hide()
             QTimer.singleShot(0, QApplication.instance().quit)

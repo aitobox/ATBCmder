@@ -102,8 +102,13 @@ class TestCompareContentsCommand:
         from atbcmder.ui.main_window import MainWindow
         with patch("atbcmder.core.config.Config.save"):
             win = MainWindow()
+            # Prevent MainWindow.closeEvent from calling QApplication.quit(),
+            # which would kill the shared pytest-qt event loop and hang all
+            # subsequent tests in the session.
+            win._skip_app_quit = True
             yield win
             win.close()
+
 
     def test_compare_both_panels_selected_different_names(self, main_win, tmp_path):
         from unittest.mock import patch
@@ -295,6 +300,11 @@ class TestDiffEditingAndCopying:
         with patch("atbcmder.ui.diff_viewer.QMessageBox.question", return_value=QMessageBox.StandardButton.Discard):
             dlg.closeEvent(ev)
             assert ev.isAccepted() is True
+        # Explicitly close the dialog so the QDialog is destroyed and doesn't
+        # pollute the Qt event state for subsequent tests.
+        dlg._editor_left.set_modified(False)
+        dlg._editor_right.set_modified(False)
+        dlg.close()
 
 
 class TestDiffViewerSafetyAndUX:

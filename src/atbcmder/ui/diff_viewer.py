@@ -376,6 +376,10 @@ class DiffViewerDialog(QDialog):
         self._debounce_timer.setInterval(600)
         self._debounce_timer.timeout.connect(self._recompare_editors)
 
+        # Guard: suppress debounce re-trigger while we are computing a compare
+        # (setExtraSelections can re-emit contentsChanged on some Qt/platform combos)
+        self._is_comparing = False
+
         self.resize(1060, 680)
 
         self._build_ui()
@@ -675,6 +679,18 @@ class DiffViewerDialog(QDialog):
 
     def _compare(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
         """Run the diff and update the display."""
+        # Stop any pending debounce so we don't re-enter _compare recursively
+        # when apply_hunks/setExtraSelections fires textChanged on some Qt platforms.
+        if hasattr(self, "_debounce_timer"):
+            self._debounce_timer.stop()
+        self._is_comparing = True
+        try:
+            self._compare_inner(initial=initial, preserve_near_line=preserve_near_line)
+        finally:
+            self._is_comparing = False
+
+    def _compare_inner(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
+        """Internal diff logic; always called with _is_comparing=True."""
         differ = TextDiffer(
             ignore_whitespace=self._cb_ws.isChecked(),
             ignore_case=self._cb_case.isChecked(),
@@ -753,9 +769,6 @@ class DiffViewerDialog(QDialog):
             if initial:
                 self._show_current_hunk()
 
-        if initial and hasattr(self, "_debounce_timer"):
-            self._debounce_timer.stop()
-
         self._update_nav_buttons()
         self._update_save_buttons()
 
@@ -764,6 +777,9 @@ class DiffViewerDialog(QDialog):
         if not getattr(self, "_debounce_timer", None):
             return
         if getattr(self._editor_left, "_suppress_modified", False) or getattr(self._editor_right, "_suppress_modified", False):
+            return
+        # Suppress spurious re-triggers from setExtraSelections / hunk navigation
+        if getattr(self, "_is_comparing", False) or getattr(self, "_navigating_hunk", False):
             return
         self._debounce_timer.start()
 
@@ -876,11 +892,8 @@ class DiffViewerDialog(QDialog):
         else:
             src_lines = l_lines[hunk.left_start - 1 : hunk.left_end]
 
-        if hasattr(self, "_debounce_timer"):
-            self._debounce_timer.stop()
         self._editor_right.replace_hunk(hunk.right_start, hunk.right_end, src_lines)
-        if hasattr(self, "_debounce_timer"):
-            self._debounce_timer.stop()
+        # _compare() will stop the debounce timer at its entry before doing work
         self._compare(initial=False, preserve_near_line=(hunk.left_start, "left"))
         if self._result and self._result.hunks:
             self._show_current_hunk()
@@ -899,11 +912,8 @@ class DiffViewerDialog(QDialog):
         else:
             src_lines = r_lines[hunk.right_start - 1 : hunk.right_end]
 
-        if hasattr(self, "_debounce_timer"):
-            self._debounce_timer.stop()
         self._editor_left.replace_hunk(hunk.left_start, hunk.left_end, src_lines)
-        if hasattr(self, "_debounce_timer"):
-            self._debounce_timer.stop()
+        # _compare() will stop the debounce timer at its entry before doing work
         self._compare(initial=False, preserve_near_line=(hunk.right_start, "right"))
         if self._result and self._result.hunks:
             self._show_current_hunk()
@@ -987,6 +997,11 @@ class DiffViewerDialog(QDialog):
 
     def closeEvent(self, event: QCloseEvent) -> None:
         """Prompt to save unsaved changes before closing."""
+        # Always stop the debounce timer first so it cannot fire after the dialog
+        # is destroyed (would crash or hang the test/event-loop on macOS x86).
+        if hasattr(self, "_debounce_timer"):
+            self._debounce_timer.stop()
+
         left_mod = self._editor_left.is_modified()
         right_mod = self._editor_right.is_modified()
         if left_mod or right_mod:

@@ -59,15 +59,8 @@ class PermissionOnboardingDialog(QDialog):
         lbl_desc.setWordWrap(True)
         layout.addWidget(lbl_desc)
 
-        if self._sandboxed:
-            self.btn_root: QPushButton | None = QPushButton(
-                tr("Grant Access to Root Directory (/)")
-            )
-            self.btn_root.clicked.connect(self._grant_root_deferred)
-            layout.addWidget(self.btn_root)
-        else:
-            self.btn_root = None
-
+        # Full Disk Access — directs user to System Settings (TCC permission,
+        # cannot be granted via NSOpenPanel; this is the only correct approach).
         self.btn_fda = QPushButton(tr("Open Full Disk Access Settings…"))
         self.btn_fda.setToolTip(
             tr(
@@ -87,7 +80,7 @@ class PermissionOnboardingDialog(QDialog):
         else:
             self.btn_volumes = None
 
-        # --- Specific target folder via NSOpenPanel ---
+        # --- Specific target folder via NSOpenPanel (non-root only) ---
         if (
             self._sandboxed
             and self.target_path
@@ -99,16 +92,10 @@ class PermissionOnboardingDialog(QDialog):
         else:
             self.btn_target = None
 
-        if self._sandboxed:
-            hint_text = tr(
-                "<i>Root directory access is required by the App Sandbox. Full Disk Access "
-                "is a separate macOS permission for protected user data.</i>"
-            )
-        else:
-            hint_text = tr(
-                "<i>macOS does not provide an API for granting Full Disk Access. "
-                "It must be enabled manually in System Settings.</i>"
-            )
+        hint_text = tr(
+            "<i>Full Disk Access is a macOS permission for protected user data. "
+            "It must be enabled manually in System Settings.</i>"
+        )
         lbl_hint = QLabel(hint_text)
         lbl_hint.setWordWrap(True)
         lbl_hint.setStyleSheet("color: gray; font-size: 11px;")
@@ -131,9 +118,6 @@ class PermissionOnboardingDialog(QDialog):
             return
 
         mgr = get_bookmark_manager()
-        if self.btn_root and mgr.has_access_to("/"):
-            self.btn_root.setText(tr("Root Directory Access Granted"))
-            self.btn_root.setEnabled(False)
         if self.btn_volumes and mgr.has_access_to("/Volumes"):
             self.btn_volumes.setText(tr("External Disks Access Granted ✓"))
             self.btn_volumes.setEnabled(False)
@@ -156,22 +140,6 @@ class PermissionOnboardingDialog(QDialog):
                 "then enable ATBCmder manually."
             ),
         )
-
-    def _grant_root_deferred(self) -> None:
-        if self.btn_root:
-            self.btn_root.setEnabled(False)
-            self.btn_root.setText(tr("Opening file picker…"))
-        QTimer.singleShot(0, self._grant_root)
-
-    def _grant_root(self) -> None:
-        mgr = get_bookmark_manager()
-        if mgr.request_access("/", self):
-            self._update_button_states()
-            return
-        if self.btn_root:
-            self.btn_root.setText(tr("Grant Access to Root Directory (/)"))
-            self.btn_root.setEnabled(True)
-        QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
 
     def _grant_volumes(self) -> None:
         mgr = get_bookmark_manager()

@@ -379,12 +379,10 @@ def test_permission_onboarding_dialog_buttons(qtbot, monkeypatch):
 
     assert dlg.target_path == "/custom/restricted"
     assert dlg.btn_target is not None
-    assert dlg.btn_root is not None
+    # btn_root has been removed (Guideline 2.4.5v — no root/admin access requests)
+    assert not hasattr(dlg, "btn_root")
 
     dlg._request_full_disk_access()
-
-    dlg._grant_root()
-    assert "/" in mock_mgr.requested
 
     dlg._grant_volumes()
     assert "/Volumes" in mock_mgr.requested

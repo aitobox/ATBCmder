@@ -15,12 +15,11 @@ def test_permission_dialog_sandbox_state(mock_get_manager, _mock_sandboxed, qtbo
     qtbot.addWidget(dialog)
 
     assert dialog.windowTitle() == tr("Grant Filesystem Access")
-    assert dialog.btn_root is not None
-    assert dialog.btn_root.isEnabled()
+    # btn_root has been removed (Guideline 2.4.5v — no root/admin access requests)
+    assert not hasattr(dialog, "btn_root")
     assert dialog.btn_fda.isEnabled()
     assert dialog.btn_volumes is not None
     assert dialog.btn_volumes.isEnabled()
-    assert dialog.btn_root.text() == tr("Grant Access to Root Directory (/)")
     assert dialog.btn_fda.text() == tr("Open Full Disk Access Settings…")
     assert dialog.btn_volumes.text() == tr("Grant Access to External Disks (/Volumes)")
 
@@ -31,45 +30,10 @@ def test_permission_dialog_non_sandbox_state(mock_get_manager, _mock_sandboxed, 
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
 
-    assert dialog.btn_root is None
+    assert not hasattr(dialog, "btn_root")
     assert dialog.btn_volumes is None
     assert dialog.btn_fda.text() == tr("Open Full Disk Access Settings…")
     mock_get_manager.assert_not_called()
-
-
-@patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
-@patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_root_success(mock_get_manager, _mock_sandboxed, qtbot):
-    mock_mgr = mock_get_manager.return_value
-    mock_mgr.has_access_to.side_effect = lambda path: path == "/"
-    mock_mgr.request_access.return_value = True
-    dialog = PermissionOnboardingDialog()
-    qtbot.addWidget(dialog)
-
-    dialog._grant_root()
-
-    assert dialog.btn_root is not None
-    assert not dialog.btn_root.isEnabled()
-    assert dialog.btn_root.text() == tr("Root Directory Access Granted")
-    mock_mgr.request_access.assert_called_once_with("/", dialog)
-
-
-@patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
-@patch("atbcmder.ui.permission_onboarding.QMessageBox.warning")
-@patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_root_failure(mock_get_manager, mock_warning, _mock_sandboxed, qtbot):
-    mock_mgr = mock_get_manager.return_value
-    mock_mgr.has_access_to.return_value = False
-    mock_mgr.request_access.return_value = False
-    dialog = PermissionOnboardingDialog()
-    qtbot.addWidget(dialog)
-
-    dialog._grant_root()
-
-    assert dialog.btn_root is not None
-    assert dialog.btn_root.isEnabled()
-    assert dialog.btn_root.text() == tr("Grant Access to Root Directory (/)")
-    mock_warning.assert_called_once()
 
 
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)

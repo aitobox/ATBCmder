@@ -1335,23 +1335,37 @@ class ImageEditorDialog(QMainWindow):
         layout.addLayout(crop_layout)
 
         # ── Resize Image section ────────────────────────────────────
-        from PySide6.QtWidgets import QSpinBox, QCheckBox, QGroupBox
+        from PySide6.QtWidgets import QSpinBox, QGroupBox, QRadioButton, QButtonGroup
         resize_group = QGroupBox(tr("Resize Image"))
         resize_group_layout = QVBoxLayout(resize_group)
         resize_group_layout.setContentsMargins(8, 8, 8, 8)
         resize_group_layout.setSpacing(6)
 
+        # Mode selector: Proportional | Custom Size
+        mode_row = QHBoxLayout()
+        mode_row.setSpacing(6)
+        self._radio_proportional = QRadioButton(tr("Proportional"))
+        self._radio_custom_size  = QRadioButton(tr("Custom Size"))
+        self._radio_proportional.setChecked(True)
+        self._resize_mode_group = QButtonGroup(resize_group)
+        self._resize_mode_group.addButton(self._radio_proportional, 0)
+        self._resize_mode_group.addButton(self._radio_custom_size,  1)
+        mode_row.addWidget(self._radio_proportional)
+        mode_row.addWidget(self._radio_custom_size)
+        mode_row.addStretch()
+        resize_group_layout.addLayout(mode_row)
+
         # W × H inputs
         wh_layout = QHBoxLayout()
         wh_layout.setSpacing(4)
-        
-        wh_layout.addWidget(QLabel(tr("Width:")))
+
+        wh_layout.addWidget(QLabel(tr("W:")))
         self._spin_resize_w = QSpinBox()
         self._spin_resize_w.setRange(1, 32768)
         self._spin_resize_w.setValue(self.current_image.width() if not self.current_image.isNull() else 100)
         wh_layout.addWidget(self._spin_resize_w)
 
-        wh_layout.addWidget(QLabel(tr("Height:")))
+        wh_layout.addWidget(QLabel(tr("H:")))
         self._spin_resize_h = QSpinBox()
         self._spin_resize_h.setRange(1, 32768)
         self._spin_resize_h.setValue(self.current_image.height() if not self.current_image.isNull() else 100)
@@ -1359,26 +1373,24 @@ class ImageEditorDialog(QMainWindow):
 
         resize_group_layout.addLayout(wh_layout)
 
-        # Ratio lock checkbox & Scale % row
+        # Scale % row (only meaningful in Proportional mode)
         scale_row = QHBoxLayout()
         scale_row.setSpacing(4)
-        self._chk_lock_ratio = QCheckBox(tr("Lock Ratio"))
-        self._chk_lock_ratio.setChecked(True)
-        scale_row.addWidget(self._chk_lock_ratio)
-
-        scale_row.addStretch()
-        scale_row.addWidget(QLabel(tr("Scale:")))
+        self._lbl_scale = QLabel(tr("Scale:"))
+        scale_row.addWidget(self._lbl_scale)
         self._spin_scale = QSpinBox()
         self._spin_scale.setRange(1, 1000)
         self._spin_scale.setValue(100)
         self._spin_scale.setSuffix("%")
         self._spin_scale.setFixedWidth(65)
         scale_row.addWidget(self._spin_scale)
+        scale_row.addStretch()
         resize_group_layout.addLayout(scale_row)
 
         # Quick preset buttons: 25%, 50%, 75%, 150%, 200%
         preset_row = QHBoxLayout()
         preset_row.setSpacing(4)
+
         def _preset_btn(pct: int) -> QPushButton:
             b = QPushButton(f"{pct}%")
             b.setFixedHeight(22)
@@ -1386,14 +1398,27 @@ class ImageEditorDialog(QMainWindow):
             b.clicked.connect(lambda: self._on_resize_preset(pct))
             return b
 
-        preset_row.addWidget(_preset_btn(25))
-        preset_row.addWidget(_preset_btn(50))
-        preset_row.addWidget(_preset_btn(75))
-        preset_row.addWidget(_preset_btn(150))
-        preset_row.addWidget(_preset_btn(200))
+        self._preset_btns: list[QPushButton] = []
+        for pct in (25, 50, 75, 150, 200):
+            pb = _preset_btn(pct)
+            preset_row.addWidget(pb)
+            self._preset_btns.append(pb)
         resize_group_layout.addLayout(preset_row)
 
-        # Connect signals
+        # Wire mode switch
+        def _on_resize_mode_changed():
+            proportional = self._radio_proportional.isChecked()
+            self._spin_scale.setEnabled(proportional)
+            self._lbl_scale.setEnabled(proportional)
+            for pb in self._preset_btns:
+                pb.setEnabled(proportional)
+            if proportional:
+                # Re-sync H from current W to restore ratio
+                self._on_resize_w_changed(self._spin_resize_w.value())
+
+        self._radio_proportional.toggled.connect(_on_resize_mode_changed)
+
+        # Connect W/H/Scale signals
         self._spin_resize_w.valueChanged.connect(self._on_resize_w_changed)
         self._spin_resize_h.valueChanged.connect(self._on_resize_h_changed)
         self._spin_scale.valueChanged.connect(self._on_resize_scale_changed)
@@ -1923,36 +1948,55 @@ class ImageEditorDialog(QMainWindow):
 
     # ── Image Resizing Logic ───────────────────────────────────────────────────
 
+    def _is_proportional_mode(self) -> bool:
+        """Return True when the Proportional radio button is selected."""
+        return hasattr(self, '_radio_proportional') and self._radio_proportional.isChecked()
+
     def _on_resize_w_changed(self, val: int) -> None:
-        if not hasattr(self, '_chk_lock_ratio') or self.current_image.isNull():
+        if self.current_image.isNull():
             return
-        if self._chk_lock_ratio.isChecked() and self.current_image.width() > 0:
-            aspect = self.current_image.width() / max(1, self.current_image.height())
-            new_h = max(1, int(round(val / aspect)))
-            self._spin_resize_h.blockSignals(True)
-            self._spin_resize_h.setValue(new_h)
-            self._spin_resize_h.blockSignals(False)
-            pct = int(round(val / self.current_image.width() * 100))
-            self._spin_scale.blockSignals(True)
-            self._spin_scale.setValue(pct)
-            self._spin_scale.blockSignals(False)
+        if not self._is_proportional_mode():
+            # Custom Size: leave H untouched, no scale sync
+            return
+        orig_w = self.current_image.width()
+        orig_h = self.current_image.height()
+        if orig_w <= 0:
+            return
+        aspect = orig_w / max(1, orig_h)
+        new_h = max(1, int(round(val / aspect)))
+        self._spin_resize_h.blockSignals(True)
+        self._spin_resize_h.setValue(new_h)
+        self._spin_resize_h.blockSignals(False)
+        pct = int(round(val / orig_w * 100))
+        self._spin_scale.blockSignals(True)
+        self._spin_scale.setValue(pct)
+        self._spin_scale.blockSignals(False)
 
     def _on_resize_h_changed(self, val: int) -> None:
-        if not hasattr(self, '_chk_lock_ratio') or self.current_image.isNull():
+        if self.current_image.isNull():
             return
-        if self._chk_lock_ratio.isChecked() and self.current_image.height() > 0:
-            aspect = self.current_image.width() / max(1, self.current_image.height())
-            new_w = max(1, int(round(val * aspect)))
-            self._spin_resize_w.blockSignals(True)
-            self._spin_resize_w.setValue(new_w)
-            self._spin_resize_w.blockSignals(False)
-            pct = int(round(val / self.current_image.height() * 100))
-            self._spin_scale.blockSignals(True)
-            self._spin_scale.setValue(pct)
-            self._spin_scale.blockSignals(False)
+        if not self._is_proportional_mode():
+            # Custom Size: leave W untouched, no scale sync
+            return
+        orig_w = self.current_image.width()
+        orig_h = self.current_image.height()
+        if orig_h <= 0:
+            return
+        aspect = orig_w / max(1, orig_h)
+        new_w = max(1, int(round(val * aspect)))
+        self._spin_resize_w.blockSignals(True)
+        self._spin_resize_w.setValue(new_w)
+        self._spin_resize_w.blockSignals(False)
+        pct = int(round(val / orig_h * 100))
+        self._spin_scale.blockSignals(True)
+        self._spin_scale.setValue(pct)
+        self._spin_scale.blockSignals(False)
 
     def _on_resize_scale_changed(self, pct: int) -> None:
+        """Only active in Proportional mode; ignored otherwise (widget is disabled)."""
         if self.current_image.isNull():
+            return
+        if not self._is_proportional_mode():
             return
         new_w = max(1, int(round(self.current_image.width() * pct / 100.0)))
         new_h = max(1, int(round(self.current_image.height() * pct / 100.0)))

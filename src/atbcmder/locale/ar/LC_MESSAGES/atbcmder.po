@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: atbcmder 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: ATBCmder Team\n"
+"Language-Team: Arabic <ar@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Modified"
+msgstr "تاريخ التعديل"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Attr"
+msgstr "السمات"
+
+msgid "Attributes"
+msgstr "السمات"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Ext"
+msgstr "الامتداد"
+
+msgid "Extension"
+msgstr "الامتداد"
+
+msgid "Path"
+msgstr "المسار"
+
+msgid "Root"
+msgstr "الجذر"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Move"
+msgstr "نقل"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "New Folder"
+msgstr "مجلد جديد"
+
+msgid "Quit"
+msgstr "إنهاء"
+
+msgid "F3 View"
+msgstr "F3 عرض"
+
+msgid "F4 Edit"
+msgstr "F4 تعديل"
+
+msgid "F5 Copy"
+msgstr "F5 نسخ"
+
+msgid "F6 Move"
+msgstr "F6 نقل"
+
+msgid "F7 NewFolder"
+msgstr "F7 مجلد جديد"
+
+msgid "F8 Delete"
+msgstr "F8 حذف"
+
+msgid "Brief"
+msgstr "موجز"
+
+msgid "Columns"
+msgstr "أعمدة"
+
+msgid "Thumbnails"
+msgstr "مصغرات"
+
+msgid "Flat view"
+msgstr "عرض مسطح"
+
+msgid "Quick view"
+msgstr "معاينة سريعة"
+
+msgid "Horizontal split"
+msgstr "تقسيم أفقي"
+
+msgid "Vertical split"
+msgstr "تقسيم عمودي"
+
+msgid "Switch Panel"
+msgstr "تبديل اللوحة"
+
+msgid "New Tab"
+msgstr "علامة تبويب جديدة"
+
+msgid "Close Tab"
+msgstr "إغلاق التبويب"
+
+msgid "Close tab"
+msgstr "إغلاق التبويب"
+
+msgid "Duplicate Tab"
+msgstr "مضاعفة التبويب"
+
+msgid "CPU"
+msgstr "المعالج"
+
+msgid "RAM"
+msgstr "الذاكرة"
+
+msgid "Net"
+msgstr "الشبكة"
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "Disk"
+msgstr "القرص"
+
+msgid "Free"
+msgstr "متاح"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Used"
+msgstr "مستخدم"
+
+msgid "Selected"
+msgstr "المحدد"
+
+msgid "Selected %s of %s"
+msgstr "تم تحديد %s من %s"
+
+msgid "%d files, %d folders"
+msgstr "%d ملفات، %d مجلدات"
+
+msgid "%d differences"
+msgstr "%d اختلافات"
+
+msgid "0 bytes"
+msgstr "0 بايت"
+
+msgid "bytes"
+msgstr "بايت"
+
+msgid "Universal Viewer"
+msgstr "العارض الشامل"
+
+msgid "File"
+msgstr "ملف"
+
+msgid "Encoding"
+msgstr "الترميز"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Line"
+msgstr "سطر"
+
+msgid "Lines"
+msgstr "أسطر"
+
+msgid "Wrap"
+msgstr "التفاف"
+
+msgid "Mode"
+msgstr "الوضع"
+
+msgid "Diff Viewer"
+msgstr "مقارن الفروق"
+
+msgid "Compare"
+msgstr "مقارنة"
+
+msgid "Differences"
+msgstr "الاختلافات"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Synchronized"
+msgstr "متزامن"
+
+msgid "Multi-Rename Tool"
+msgstr "أداة إعادة التسمية المتعددة"
+
+msgid "Multi-Rename"
+msgstr "إعادة تسمية متعددة"
+
+msgid "Mask"
+msgstr "القالب"
+
+msgid "File name"
+msgstr "اسم الملف"
+
+msgid "Find"
+msgstr "بحث"
+
+msgid "Replace"
+msgstr "استبدال"
+
+msgid "Counter"
+msgstr "العداد"
+
+msgid "RegEx"
+msgstr "تعبير نمطي"
+
+msgid "Start"
+msgstr "بدء"
+
+msgid "Step"
+msgstr "خطوة"
+
+msgid "Digits"
+msgstr "أرقام"
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Synchronize Directories"
+msgstr "مزامنة المجلدات"
+
+msgid "Synchronize"
+msgstr "مزامنة"
+
+msgid "Asymmetric"
+msgstr "غير متماثل"
+
+msgid "Subdirectories"
+msgstr "المجلدات الفرعية"
+
+msgid "by content"
+msgstr "حسب المحتوى"
+
+msgid "ignore date"
+msgstr "تجاهل التاريخ"
+
+msgid "Left"
+msgstr "يسار"
+
+msgid "Right"
+msgstr "يمين"
+
+msgid "Direction"
+msgstr "الاتجاه"
+
+msgid "Copy to right"
+msgstr "نسخ إلى اليمين"
+
+msgid "Copy to left"
+msgstr "نسخ إلى اليسار"
+
+msgid "Equal"
+msgstr "متطابق"
+
+msgid "Not equal"
+msgstr "مختلف"
+
+msgid "Unknown"
+msgstr "غير معروف"
+
+msgid "Disk Space Analyzer"
+msgstr "محلل مساحة القرص"
+
+msgid "Disk Usage"
+msgstr "استهلاك القرص"
+
+msgid "Treemap"
+msgstr "خريطة شجرية"
+
+msgid "Scan"
+msgstr "فحص"
+
+msgid "Stop"
+msgstr "إيقاف"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Folder Size"
+msgstr "حجم المجلد"
+
+msgid "Items"
+msgstr "عناصر"
+

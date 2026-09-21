@@ -3654,7 +3654,7 @@ msgstr "F6 Переместить"
 
 #: src/atbcmder/ui/main_window.py:2096
 msgid "F7 Mkdir"
-msgstr "F7 Мкдир"
+msgstr "F7 Папка"
 
 #: src/atbcmder/ui/main_window.py:2097
 msgid "F8 Delete"
@@ -10546,7 +10546,7 @@ msgstr "💾 Сохранить"
 #: src/atbcmder/ui/universal_viewer/dialog.py:120
 #: src/atbcmder/ui/universal_viewer/dialog.py:171
 msgid "🔍 Search (Ctrl+F)"
-msgstr ""
+msgstr "🔍 Поиск (Ctrl+F)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:308
 #: src/atbcmder/ui/connection_manager_dialog.py:497
@@ -10560,4 +10560,12 @@ msgstr "🔗 Подключайтесь"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Удалить"
+
+msgid "Compare by Content"
+msgstr "Сравнение по содержимому"
+
+msgid "Disk Space Analyzer"
+msgstr "Анализатор занятого места"
+
+
 

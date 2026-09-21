@@ -14,6 +14,13 @@ _orig_dialog_exec = QDialog.exec
 def _apply_strong_focus(widget):
     if not widget:
         return
+    # Guard against C++ object already deleted (e.g. deferred timer fires after dialog close)
+    try:
+        from shiboken6 import isValid  # type: ignore[import]
+        if not isValid(widget):
+            return
+    except ImportError:
+        pass
     
     # 1. Gather all buttons in the dialog
     buttons = []

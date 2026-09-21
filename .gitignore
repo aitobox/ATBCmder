@@ -57,3 +57,6 @@ scripts/upload_store.sh
 src/atbsys-bridge/bin/
 atbsys-bridge/bin/
 
+promo-video*
+evidence
+skills-lock.json

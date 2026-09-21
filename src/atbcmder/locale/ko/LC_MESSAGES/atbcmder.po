@@ -63,7 +63,7 @@ msgstr "%d개의 항목"
 
 #: src/atbcmder/core/fs_model.py:1827
 msgid "%d items in %s"
-msgstr "%s의 %d개 항목"
+msgstr "%d개 항목 (%s)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:583
 msgid "%d matches"

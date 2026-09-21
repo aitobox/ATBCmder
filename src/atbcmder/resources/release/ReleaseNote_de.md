@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.5
+CurrentVersion: 1.9.6
 
 Release Note:
 ===========
+
+## 1.9.6 (2026-09-21)
+
+- Bildeditor mit benutzerdefinierter Größenänderung: Der Dialog zur Bildskalierung wurde um den Modus „Benutzerdefinierte Größe (Custom Size)“ erweitert, der die direkte Eingabe von Zielbreite und -höhe in Pixeln mit optionaler Seitenverhältnissperre ermöglicht
+- Härtung der Mac App Store Sandbox & Richtlinienkonformität: Strikte Einhaltung der Apple App Store Review Guidelines 2.4.5(v) und 2.5.2; Abfragen zur Autorisierung des Root-Verzeichnisses wurden in der Sandbox entfernt und das Beenden externer Prozesse (SIGKILL/SIGTERM) samt UI in der MAS-Sandbox deaktiviert
+- Automatische Toolbar-Überlaufbehandlung & Diff-Viewer-Stabilität: Die Hauptsymbolleiste verstaut überzählige Aktionsschaltflächen auf kleineren Bildschirmen nun automatisch in einem Überlaufmenü; ein zeitweiser Hänger des Diff-Viewers unter macOS x86 wurde behoben
+- Vervollständigung der Menülokalisierung in 30 Sprachen: Das Hauptmenü „Werkzeuge (Tools)“ und die zugehörigen Aktionen wurden in allen 30 unterstützten Sprachen vollständig übersetzt
+- UI-Performance & CI/CD-Stabilität: Beseitigung verwaister Widget-Referenzen im Textpanel zur spürbaren Beschleunigung des Theme-Wechsels; parametrisierte ARM64-Runner-Auswahl und exponentielles Backoff mit Wiederholungsversuchen für Build-Artefakte in GitHub Actions hinzugefügt
 
 ## 1.9.5 (2026-09-19)
 

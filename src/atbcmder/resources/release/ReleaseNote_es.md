@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.5
+CurrentVersion: 1.9.6
 
 Release Note:
 ===========
+
+## 1.9.6 (2026-09-21)
+
+- Modo de cambio de tamaño personalizado en el editor de imágenes: Se añadió el modo «Tamaño personalizado (Custom Size)» al diálogo de redimensionamiento, permitiendo ingresar directamente los píxeles de ancho y alto con bloqueo de relación de aspecto opcional para un escalado exacto
+- Refuerzo de seguridad en el sandbox y cumplimiento para Mac App Store: Cumplimiento riguroso de las directrices de revisión de Apple 2.4.5(v) y 2.5.2; se eliminaron las solicitudes de autorización del directorio raíz en modo sandbox y se deshabilitaron la interfaz y la lógica de terminación de procesos (SIGKILL/SIGTERM) en la versión de App Store
+- Desbordamiento adaptativo en la barra de herramientas y estabilidad de Diff Viewer: Se incorporó la gestión automática del desbordamiento en la barra de herramientas principal para agrupar botones excedentes en un menú desplegable en pantallas reducidas; se solucionó un bloqueo intermitente en el visor de diferencias en macOS x86
+- Localización del menú «Herramientas» en los 30 idiomas: Traducción completa y pulida del menú superior «Herramientas (Tools)» y sus opciones en los 30 idiomas disponibles
+- Rendimiento de la interfaz y robustez en CI/CD: Eliminación de referencias residuales en el panel de texto para acelerar drásticamente el cambio de temas; actualización de los flujos de trabajo de CI para admitir ejecutores ARM64 parametrizados y reintentos automáticos en la transferencia de artefactos
 
 ## 1.9.5 (2026-09-19)
 

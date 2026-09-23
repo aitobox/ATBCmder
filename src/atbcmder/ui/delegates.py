@@ -109,7 +109,13 @@ class RenameDelegate(QStyledItemDelegate):
                 QToolTip.hideText()
                 return False
 
-            needed_w = self.sizeHint(option, index).width()
+            # Use a clean option without rect to avoid CJK wrapping bug:
+            # when opt.rect is set to a narrow width, Qt macOS style computes
+            # word-wrapped dimensions for CJK text instead of the full text width,
+            # causing truncation detection to silently fail for Chinese/Japanese/Korean names.
+            opt_for_hint = QStyleOptionViewItem()
+            view.initViewItemOption(opt_for_hint)
+            needed_w = self.sizeHint(opt_for_hint, index).width()
             if needed_w > option.rect.width():
                 global_pos = getattr(event, "globalPos", None)
                 if callable(global_pos):

@@ -187,7 +187,10 @@ class ThumbnailView(QListView):
 
         opt = QStyleOptionViewItem()
         self.initViewItemOption(opt)
-        opt.rect = rect
+        # NOTE: do NOT set opt.rect here — Qt macOS style wraps CJK text to
+        # the cell width when rect is set, returning a wrapped (small) width
+        # instead of the full text width, so truncation detection silently
+        # fails for Chinese/Japanese/Korean filenames.
         delegate = self.itemDelegateForIndex(index) if hasattr(self, "itemDelegateForIndex") else self.itemDelegate()
         if delegate:
             needed_w = delegate.sizeHint(opt, index).width()

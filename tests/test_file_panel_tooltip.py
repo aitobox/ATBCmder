@@ -146,3 +146,76 @@ def test_thumbnail_view_tooltip_hover_and_selection(app):
     assert view._check_and_show_selection_tooltip(idx_short) is False
 
     view.close()
+
+
+def test_cjk_filename_truncation_detection(app):
+    """Regression test: CJK filenames must correctly trigger tooltip when truncated.
+
+    Root cause: Qt macOS style wraps CJK text to the cell width when opt.rect is set,
+    returning a tiny wrapped size instead of the full text width.  The fix is to call
+    sizeHint with a rect-free option so the full text width is returned.
+    """
+    model = FileSystemModel()
+    long_cn = "这是一个非常非常长的中文文件名称用来测试截断检测是否对中日韩字符正常工作.txt"
+    short_cn = "短名.txt"
+    model._entries = [
+        FileEntry.virtual(long_cn, is_dir=False),
+        FileEntry.virtual(short_cn, is_dir=False),
+    ]
+
+    view = FileTableView(model)
+    view.setColumnWidth(0, 100)  # narrow enough to truncate long Chinese name
+    view.show()
+    app.processEvents()
+
+    # FileSystemModel sorts entries — look up rows by name, don't assume order
+    row_long = next(i for i, e in enumerate(model._entries) if e.name == long_cn)
+    row_short = next(i for i, e in enumerate(model._entries) if e.name == short_cn)
+    idx_long = model.index(row_long, 0)
+    idx_short = model.index(row_short, 0)
+
+    # Long Chinese filename in narrow column must be detected as truncated
+    shown_long = view._check_and_show_selection_tooltip(idx_long)
+    assert shown_long is True, (
+        "Long CJK filename should trigger tooltip when column is too narrow. "
+        "If this fails, the CJK sizeHint wrapping bug has re-appeared."
+    )
+    assert QToolTip.text() == long_cn
+
+    # Short Chinese filename in wide column must NOT trigger tooltip
+    view.setColumnWidth(0, 600)
+    shown_short = view._check_and_show_selection_tooltip(idx_short)
+    assert shown_short is False, (
+        "Short CJK filename in wide column should NOT trigger tooltip."
+    )
+
+    view.close()
+
+
+def test_cjk_filename_hover_tooltip(app):
+    """Regression test: CJK filenames trigger hover tooltip when column is narrow."""
+    model = FileSystemModel()
+    long_cn = "这是一个超级长的中文文件名用来验证悬停提示.txt"
+    model._entries = [FileEntry.virtual(long_cn, is_dir=False)]
+
+    view = FileTableView(model)
+    delegate = MacFileItemDelegate(view)
+    view.setItemDelegate(delegate)
+    view.setColumnWidth(0, 100)
+    view.show()
+    app.processEvents()
+
+    idx = model.index(0, 0)
+    opt = QStyleOptionViewItem()
+    view.initViewItemOption(opt)
+    opt.rect = view.visualRect(idx)
+    event = QHelpEvent(QEvent.Type.ToolTip, QPoint(10, 10), view.viewport().mapToGlobal(QPoint(10, 10)))
+
+    ret = delegate.helpEvent(event, view, opt, idx)
+    assert ret is True, (
+        "Long CJK filename should trigger helpEvent tooltip. "
+        "If this fails, the CJK sizeHint wrapping bug has re-appeared in helpEvent."
+    )
+    assert QToolTip.text() == long_cn
+
+    view.close()

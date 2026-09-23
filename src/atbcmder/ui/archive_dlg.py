@@ -299,6 +299,7 @@ class ArchiveDialog(QDialog):
         # Button box
         self.btn_layout = QHBoxLayout()
         self.start_btn = QPushButton(tr("Start"), self)
+        self.start_btn.setDefault(True)
         self.start_btn.clicked.connect(self._on_start)
         self.stop_btn = QPushButton(tr("Stop"), self)
         self.stop_btn.setEnabled(False)
@@ -313,6 +314,8 @@ class ArchiveDialog(QDialog):
         self.btn_layout.addWidget(self.btn_box)
 
         layout.addLayout(self.btn_layout)
+
+        self.start_btn.setFocus()
 
     def _browse_archive(self) -> None:
         if self.extract_mode:
@@ -437,6 +440,10 @@ class ArchiveDialog(QDialog):
             self.worker.cancel()
             self.worker.wait()
         self._on_worker_finished(False, tr("Operation stopped by user."))
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self.start_btn.setFocus()
 
     def closeEvent(self, event) -> None:
         self._on_stop()

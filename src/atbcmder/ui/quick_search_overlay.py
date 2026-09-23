@@ -102,6 +102,7 @@ class QuickSearchOverlay(QWidget):
             else:
                 button.setChecked(options.items in ("directories", "files_and_directories"))
             del blocker
+        self.options_changed.emit(options)
 
     def current_options(self) -> QuickSearchOptions:
         if self.files_button.isChecked() and self.directories_button.isChecked():

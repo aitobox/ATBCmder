@@ -2252,7 +2252,7 @@ class MainWindow(QMainWindow):
                             if entry.path.lower().endswith(('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z')):
                                 is_archive = True
             elif selected_entries:
-                if selected_entries[0].path.lower().endswith(('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z')):
+                if any(e.path.lower().endswith(('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z')) for e in selected_entries):
                     is_archive = True
 
         if not background:
@@ -2286,12 +2286,12 @@ class MainWindow(QMainWindow):
             menu.addSeparator()
 
             act_pack = QAction(tr("Pack here..."), self)
-            act_pack.triggered.connect(self.cmd_PackFiles)
+            act_pack.triggered.connect(lambda checked=False, p=panel, s=selected_paths: self.cmd_PackHere(p, s))
             menu.addAction(act_pack)
 
             if is_archive:
                 act_extract = QAction(tr("Extract here..."), self)
-                act_extract.triggered.connect(self.cmd_ExtractFiles)
+                act_extract.triggered.connect(lambda checked=False, p=panel, s=selected_paths: self.cmd_ExtractHere(p, s))
                 menu.addAction(act_extract)
 
             menu.addSeparator()
@@ -3719,9 +3719,12 @@ class MainWindow(QMainWindow):
         if entry and not entry.is_dir:
             self._open_editor(entry.path)
 
-    def _get_selected_or_current_paths(self) -> list[str]:
-        model = self.active_panel.current_model()
-        view = self.active_panel.current_view()
+    def _get_selected_or_current_paths(self, panel: FilePanel | None = None) -> list[str]:
+        target_panel = panel or self.active_panel
+        if not target_panel:
+            return []
+        model = target_panel.current_model()
+        view = target_panel.current_view()
         if not model or not view:
             return []
 
@@ -6246,13 +6249,63 @@ class MainWindow(QMainWindow):
         dlg = ArchiveDialog(sources, dest_dir, extract_mode=False, parent=self)
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self._opposite_panel().current_model().refresh()
+            if self.active_panel and self.active_panel.current_model():
+                self.active_panel.current_model().refresh()
 
     def cmd_Extract(self) -> None:
         sources = self._get_selected_or_current_paths()
+        if not sources:
+            return
         dest_dir = self._opposite_panel().current_model().current_path
         dlg = ArchiveDialog(sources, dest_dir, extract_mode=True, parent=self)
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self._opposite_panel().current_model().refresh()
+            if self.active_panel and self.active_panel.current_model():
+                self.active_panel.current_model().refresh()
+
+    def cmd_PackHere(self, panel: FilePanel | None = None, sources: list[str] | None = None) -> None:
+        """Pack files defaulting to the directory of the selected files (for right-click context menu)."""
+        target_panel = panel or self.active_panel
+        if sources is None:
+            sources = self._get_selected_or_current_paths(target_panel)
+        if not sources:
+            return
+
+        dest_dir = os.path.dirname(os.path.normpath(sources[0]))
+        if not dest_dir and target_panel and target_panel.current_model():
+            path = target_panel.current_model().current_path
+            if not path.startswith("search://"):
+                dest_dir = path
+
+        dlg = ArchiveDialog(sources, dest_dir, extract_mode=False, parent=self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            if target_panel and target_panel.current_model():
+                target_panel.current_model().refresh()
+            opp = self._opposite_panel()
+            if opp and opp.current_model():
+                opp.current_model().refresh()
+
+    def cmd_ExtractHere(self, panel: FilePanel | None = None, sources: list[str] | None = None) -> None:
+        """Extract archive defaulting to the directory of the archive (for right-click context menu)."""
+        target_panel = panel or self.active_panel
+        if sources is None:
+            sources = self._get_selected_or_current_paths(target_panel)
+        if not sources:
+            return
+
+        dest_dir = os.path.dirname(os.path.normpath(sources[0]))
+        if not dest_dir and target_panel and target_panel.current_model():
+            path = target_panel.current_model().current_path
+            if not path.startswith("search://"):
+                dest_dir = path
+
+        dlg = ArchiveDialog(sources, dest_dir, extract_mode=True, parent=self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            if target_panel and target_panel.current_model():
+                target_panel.current_model().refresh()
+            opp = self._opposite_panel()
+            if opp and opp.current_model():
+                opp.current_model().refresh()
 
     # ------------------------------------------------------------------
     # Advanced Selection / Mark Wildcard Commands

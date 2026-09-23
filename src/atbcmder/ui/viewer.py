@@ -53,7 +53,22 @@ class ViewerDialog(QMainWindow):
         # Text view
         self.text_edit = QPlainTextEdit(central)
         self.text_edit.setReadOnly(True)
-        self.text_edit.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
+        from ..core.config import Config
+        from PySide6.QtGui import QFont
+        cfg = Config()
+        font_name = cfg.get("viewer", "font_name", default="Menlo")
+        font_size = int(cfg.get("viewer", "font_size", default=14))
+        wrap = bool(cfg.get("viewer", "wrap_text", default=False))
+        tab_size = int(cfg.get("viewer", "tab_size", default=8))
+        font = QFont(font_name)
+        font.setPointSize(font_size)
+        self.text_edit.setFont(font)
+        self.text_edit.setLineWrapMode(
+            QPlainTextEdit.LineWrapMode.WidgetWidth if wrap else QPlainTextEdit.LineWrapMode.NoWrap
+        )
+        char_w = self.text_edit.fontMetrics().horizontalAdvance(' ')
+        if char_w > 0:
+            self.text_edit.setTabStopDistance(tab_size * char_w)
         self.highlighter = CodeHighlighter(self.text_edit.document())
 
         layout.addLayout(search_layout)

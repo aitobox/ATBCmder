@@ -95,8 +95,14 @@ class UniversalViewerDialog(QMainWindow):
         self._action_hex_mode.triggered.connect(lambda: self._set_hex_mode(True))
         self.toolbar.addAction(self._action_hex_mode)
 
+        from ...core.config import Config
+        cfg = Config()
+        initial_wrap = bool(cfg.get("viewer", "wrap_text", default=False))
+
         self._action_wrap = QAction(tr("Wrap (Alt+W)"), self)
         self._action_wrap.setToolTip(tr("Toggle Word Wrap (Alt+W)"))
+        self._action_wrap.setCheckable(True)
+        self._action_wrap.setChecked(initial_wrap)
         self._action_wrap.triggered.connect(self._toggle_word_wrap)
         self.toolbar.addAction(self._action_wrap)
 
@@ -267,6 +273,9 @@ class UniversalViewerDialog(QMainWindow):
         can_search = is_text or hasattr(panel, "show_search_bar") or hasattr(panel, "search_bar")
         self._action_search.setVisible(can_search)
 
+        if is_text and hasattr(panel, "code_viewer"):
+            self._action_wrap.setChecked(panel.code_viewer.is_word_wrap_enabled)
+
     def _load_file(self) -> None:
         """Initial load of current file into panel stack."""
         ext = Path(self.filepath).suffix.lower()
@@ -417,6 +426,8 @@ class UniversalViewerDialog(QMainWindow):
         current = self.stack.currentWidget()
         if hasattr(current, "toggle_word_wrap"):
             current.toggle_word_wrap()
+            if hasattr(current, "code_viewer"):
+                self._action_wrap.setChecked(current.code_viewer.is_word_wrap_enabled)
 
     def _toggle_line_numbers(self) -> None:
         current = self.stack.currentWidget()

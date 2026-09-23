@@ -426,6 +426,10 @@ class TextPanel(BaseViewerPanel):
 
         self._load_current_chunk()
 
+    def apply_viewer_settings(self, cfg: Any = None) -> None:
+        """Apply viewer settings to internal code viewer."""
+        self.code_viewer.apply_viewer_settings(cfg)
+
     def toggle_word_wrap(self, enabled: Optional[bool] = None) -> None:
         """Toggle or set word wrap mode in code viewer."""
         if enabled is None:

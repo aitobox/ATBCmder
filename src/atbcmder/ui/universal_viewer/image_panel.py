@@ -10,7 +10,7 @@ from typing import Any, Dict
 from PySide6.QtCore import Qt, QSize, QTimer, QRectF
 from PySide6.QtGui import (
     QPixmap, QImageReader, QWheelEvent, QMovie,
-    QPainter
+    QPainter, QBrush, QColor, QResizeEvent
 )
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame,
@@ -53,12 +53,88 @@ class InteractiveImageView(QGraphicsView):
         self.setFrameShape(QFrame.Shape.NoFrame)
 
         self._pixmap_item: QGraphicsPixmapItem | None = None
+        self._image_stretch: bool = False
+        self._image_stretch_only_large: bool = True
+        self._image_center: bool = True
+        self._image_show_transparency: bool = False
+
+        self.apply_viewer_settings()
+
+    @staticmethod
+    def _checker_brush() -> QBrush:
+        """Create a transparency checkerboard pattern."""
+        pm = QPixmap(16, 16)
+        pm.fill(QColor(240, 240, 240))
+        p = QPainter(pm)
+        p.fillRect(0, 0, 8, 8, QColor(200, 200, 200))
+        p.fillRect(8, 8, 8, 8, QColor(200, 200, 200))
+        p.end()
+        return QBrush(pm)
+
+    def apply_viewer_settings(self, cfg: Any = None) -> None:
+        """Apply viewer options (stretch, center, transparency) from config."""
+        if cfg is None:
+            try:
+                from ...core.config import Config
+                cfg = Config()
+            except Exception:
+                cfg = None
+        if cfg is None:
+            return
+
+        self._image_stretch = bool(cfg.get("viewer", "image_stretch", default=False))
+        self._image_stretch_only_large = bool(cfg.get("viewer", "image_stretch_only_large", default=True))
+        self._image_center = bool(cfg.get("viewer", "image_center", default=True))
+        self._image_show_transparency = bool(cfg.get("viewer", "image_show_transparency", default=False))
+
+        align = (
+            Qt.AlignmentFlag.AlignCenter
+            if self._image_center
+            else (Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+        )
+        self.setAlignment(align)
+
+        if self._image_show_transparency:
+            self.setBackgroundBrush(self._checker_brush())
+        else:
+            self.setBackgroundBrush(Qt.GlobalColor.black)
+
+        if self.has_image():
+            self.apply_stretch_mode()
+
+    def apply_stretch_mode(self) -> None:
+        """Apply stretch / fit / 1:1 depending on configuration and image size."""
+        if not self.has_image():
+            return
+        rect = self.scene_obj.sceneRect()
+        pw = rect.width()
+        ph = rect.height()
+        vw = self.viewport().width()
+        vh = self.viewport().height()
+
+        if pw <= 0 or ph <= 0 or vw <= 0 or vh <= 0:
+            return
+
+        if self._image_stretch:
+            self.fit_to_window()
+        elif self._image_stretch_only_large:
+            if pw > vw or ph > vh:
+                self.fit_to_window()
+            else:
+                self.zoom_1_to_1()
+        else:
+            self.zoom_1_to_1()
 
     def set_pixmap(self, pixmap: QPixmap) -> None:
         self.scene_obj.clear()
         self._pixmap_item = self.scene_obj.addPixmap(pixmap)
         self.scene_obj.setSceneRect(QRectF(pixmap.rect()))
-        self.fit_to_window()
+        self.apply_stretch_mode()
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        if self._image_stretch or self._image_stretch_only_large:
+            self.apply_stretch_mode()
 
     def has_image(self) -> bool:
         return self._pixmap_item is not None
@@ -231,6 +307,10 @@ class ImagePanel(BaseViewerPanel):
 
         layout.addWidget(self.info_lbl)
 
+    def apply_viewer_settings(self, cfg: Any = None) -> None:
+        """Apply viewer settings to image view."""
+        self.view.apply_viewer_settings(cfg)
+
     def load(self, filepath: str) -> None:
         self.filepath = filepath
         self.metadata.clear()
@@ -240,8 +320,12 @@ class ImagePanel(BaseViewerPanel):
             self._movie.deleteLater()
             self._movie = None
 
+        from ...core.config import Config
+        cfg = Config()
+        exif_rotate = bool(cfg.get("viewer", "image_exif_rotate", default=True))
+
         reader = QImageReader(filepath)
-        reader.setAutoTransform(True) # Auto-apply EXIF orientation!
+        reader.setAutoTransform(exif_rotate)  # Auto-apply EXIF orientation if enabled
         
         if reader.supportsAnimation():
             self._movie = QMovie(filepath)

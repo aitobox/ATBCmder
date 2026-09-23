@@ -14,7 +14,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QSize, QEvent, QTimer
 from PySide6.QtGui import (
     QPixmap, QKeyEvent, QWheelEvent, QMovie, QImageReader,
-    QKeySequence, QShortcut
+    QKeySequence, QShortcut, QBrush, QColor, QPainter, QPalette
 )
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea,
@@ -175,8 +175,55 @@ class ImageViewerDialog(QMainWindow):
         for child in self.findChildren(QWidget):
             child.installEventFilter(self)
 
+        # Apply viewer settings
+        self._apply_viewer_settings()
+
         # Load the initial image
         self._load_current()
+
+    def _apply_viewer_settings(self) -> None:
+        """Apply viewer settings from configuration."""
+        try:
+            from ..core.config import Config
+            cfg = Config()
+        except Exception:
+            cfg = None
+
+        if cfg is None:
+            self._image_stretch = False
+            self._image_stretch_only_large = True
+            self._image_exif_rotate = True
+            self._image_show_transparency = False
+            self._image_center = True
+            return
+
+        self._image_stretch = bool(cfg.get("viewer", "image_stretch", default=False))
+        self._image_stretch_only_large = bool(cfg.get("viewer", "image_stretch_only_large", default=True))
+        self._image_exif_rotate = bool(cfg.get("viewer", "image_exif_rotate", default=True))
+        self._image_show_transparency = bool(cfg.get("viewer", "image_show_transparency", default=False))
+        self._image_center = bool(cfg.get("viewer", "image_center", default=True))
+
+        align = (
+            Qt.AlignmentFlag.AlignCenter
+            if self._image_center
+            else (Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+        )
+        self.image_label.setAlignment(align)
+        self.scroll_area.setAlignment(align)
+
+        if self._image_show_transparency:
+            pm = QPixmap(16, 16)
+            pm.fill(QColor(240, 240, 240))
+            p = QPainter(pm)
+            p.fillRect(0, 0, 8, 8, QColor(200, 200, 200))
+            p.fillRect(8, 8, 8, 8, QColor(200, 200, 200))
+            p.end()
+            palette = self.scroll_area.viewport().palette()
+            palette.setBrush(QPalette.ColorRole.Window, QBrush(pm))
+            self.scroll_area.viewport().setPalette(palette)
+            self.scroll_area.viewport().setAutoFillBackground(True)
+        else:
+            self.scroll_area.viewport().setAutoFillBackground(False)
 
     # -- image loading --------------------------------------------------------
 
@@ -194,6 +241,8 @@ class ImageViewerDialog(QMainWindow):
             self._movie = None
 
         reader = QImageReader(path)
+        exif_rotate = getattr(self, "_image_exif_rotate", True)
+        reader.setAutoTransform(exif_rotate)
         if reader.supportsAnimation():
             self._movie = QMovie(path)
             self._movie_original_size = QSize()
@@ -203,11 +252,13 @@ class ImageViewerDialog(QMainWindow):
             self._pixmap = QPixmap()
             self._auto_fit = True
         else:
-            self._pixmap = QPixmap(path)
-            if self._pixmap.isNull():
+            img = reader.read()
+            if img.isNull():
+                self._pixmap = QPixmap()
                 self.image_label.setText(tr("Cannot load image:\n%s") % path)
                 self.image_label.setPixmap(QPixmap())
             else:
+                self._pixmap = QPixmap.fromImage(img)
                 # Always re-enable auto-fit when loading a new image
                 self._auto_fit = True
                 self._fit_to_window()
@@ -292,11 +343,20 @@ class ImageViewerDialog(QMainWindow):
         if pw == 0 or ph == 0:
             return
         if pw <= avail.width() and ph <= avail.height():
-            self._set_zoom(1.0)
+            if getattr(self, "_image_stretch", False):
+                sx = avail.width() / pw
+                sy = avail.height() / ph
+                self._set_zoom(min(sx, sy))
+            else:
+                self._set_zoom(1.0)
             return
-        sx = avail.width() / pw
-        sy = avail.height() / ph
-        self._set_zoom(min(sx, sy))
+
+        if getattr(self, "_image_stretch", False) or getattr(self, "_image_stretch_only_large", True):
+            sx = avail.width() / pw
+            sy = avail.height() / ph
+            self._set_zoom(min(sx, sy))
+        else:
+            self._set_zoom(1.0)
 
     # -- navigation -----------------------------------------------------------
 

@@ -7,7 +7,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QRect, QSize
 from PySide6.QtGui import (
     QColor, QFont, QFontDatabase, QPainter, QPaintEvent,
-    QResizeEvent, QWheelEvent, QKeyEvent, QTextFormat, QTextCursor
+    QResizeEvent, QWheelEvent, QKeyEvent, QMouseEvent, QTextFormat, QTextCursor
 )
 from PySide6.QtWidgets import (
     QWidget, QPlainTextEdit, QTextEdit
@@ -46,6 +46,10 @@ class CodeViewerWidget(QPlainTextEdit):
         self._line_numbers_visible: bool = True
         self._is_word_wrap_enabled: bool = False
         self._default_font_size: int = self.DEFAULT_FONT_SIZE
+        self._left_margin: int = 4
+        self._show_caret: bool = False
+        self._auto_copy: bool = True
+        self._max_text_width: int = 1024
 
         # Set default monospace font
         font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
@@ -63,9 +67,64 @@ class CodeViewerWidget(QPlainTextEdit):
         self.updateRequest.connect(self.update_line_number_area)
         self.cursorPositionChanged.connect(self.highlight_current_line)
 
+        # Apply settings from config
+        self.apply_viewer_settings()
+
         # Initial layout setup
         self.update_line_number_area_width(0)
         self.highlight_current_line()
+
+    def apply_viewer_settings(self, cfg: Any = None) -> None:
+        """Apply viewer options configured in settings dialog."""
+        if cfg is None:
+            try:
+                from ...core.config import Config
+                cfg = Config()
+            except Exception:
+                cfg = None
+
+        if cfg is None:
+            return
+
+        font_name = cfg.get("viewer", "font_name", default="")
+        font_size = int(cfg.get("viewer", "font_size", default=14))
+        font_size = max(self.MIN_FONT_SIZE, min(self.MAX_FONT_SIZE, font_size))
+
+        if font_name:
+            font = QFont(font_name)
+        else:
+            font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+        font.setPointSize(font_size)
+        self._default_font_size = font_size
+        self.setFont(font)
+
+        wrap = bool(cfg.get("viewer", "wrap_text", default=False))
+        self.toggle_word_wrap(wrap)
+
+        tab_size = int(cfg.get("viewer", "tab_size", default=8))
+        tab_size = max(1, min(32, tab_size))
+        char_w = self.fontMetrics().horizontalAdvance(' ')
+        if char_w > 0:
+            self.setTabStopDistance(tab_size * char_w)
+
+        left_margin = int(cfg.get("viewer", "left_margin", default=4))
+        self._left_margin = max(0, left_margin)
+        self.document().setDocumentMargin(self._left_margin)
+        self.update_line_number_area_width(0)
+
+        show_caret = bool(cfg.get("viewer", "show_caret", default=False))
+        self._show_caret = show_caret
+        if show_caret:
+            self.setTextInteractionFlags(
+                Qt.TextInteractionFlag.TextSelectableByMouse | Qt.TextInteractionFlag.TextSelectableByKeyboard
+            )
+            self.setCursorWidth(2)
+        else:
+            self.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            self.setCursorWidth(0)
+
+        self._auto_copy = bool(cfg.get("viewer", "auto_copy", default=True))
+        self._max_text_width = int(cfg.get("viewer", "max_text_width", default=1024))
 
     @property
     def line_numbers_visible(self) -> bool:
@@ -84,8 +143,8 @@ class CodeViewerWidget(QPlainTextEdit):
 
         digits = max(1, len(str(max(1, self.blockCount()))))
         char_width = self.fontMetrics().horizontalAdvance('9')
-        # Digits width plus left & right padding
-        space = 8 + char_width * digits + 8
+        # Digits width plus left & right padding and left_margin
+        space = 8 + char_width * digits + getattr(self, "_left_margin", 4) + 4
         return space
 
     def update_line_number_area_width(self, new_block_count: int = 0) -> None:
@@ -287,3 +346,21 @@ class CodeViewerWidget(QPlainTextEdit):
                 return
 
         super().keyPressEvent(event)
+
+    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        super().mouseReleaseEvent(event)
+        self._handle_auto_copy()
+
+    def keyReleaseEvent(self, event: QKeyEvent) -> None:
+        super().keyReleaseEvent(event)
+        if event.key() in (Qt.Key.Key_Shift, Qt.Key.Key_Left, Qt.Key.Key_Right, Qt.Key.Key_Up, Qt.Key.Key_Down):
+            self._handle_auto_copy()
+
+    def _handle_auto_copy(self) -> None:
+        if getattr(self, "_auto_copy", True) and self.textCursor().hasSelection():
+            text = self.textCursor().selectedText().replace("\u2029", "\n")
+            if text:
+                from PySide6.QtWidgets import QApplication
+                cb = QApplication.clipboard()
+                if cb is not None:
+                    cb.setText(text)

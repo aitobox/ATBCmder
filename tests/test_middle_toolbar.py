@@ -155,4 +155,77 @@ def test_main_window_default_shows_middle_toolbar(qtbot):
     assert not hasattr(w, "splitter")
 
 
+def test_middle_toolbar_cursor_behavior(qtbot):
+    from PySide6.QtWidgets import QWidget, QToolButton, QFrame, QApplication
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+    from atbcmder.ui.middle_toolbar import MiddleToolBarWidget
+    from atbcmder.core.toolbar_manager import ToolbarManager
+    from atbcmder.core.config import Config
+
+    left = QWidget()
+    right = QWidget()
+    widget = MiddleToolBarWidget(left, right)
+    qtbot.addWidget(widget)
+
+    # Empty widget should have SplitHCursor
+    assert widget.cursor().shape() == Qt.CursorShape.SplitHCursor
+    widget.set_horizontal_panels_mode(True)
+    assert widget.cursor().shape() == Qt.CursorShape.SplitVCursor
+    widget.set_horizontal_panels_mode(False)
+    assert widget.cursor().shape() == Qt.CursorShape.SplitHCursor
+
+    # Populate with toolbar
+    mgr = ToolbarManager()
+    tb_def = mgr.get_toolbar("middle")
+    class DummyWindow:
+        pass
+    dummy_win = DummyWindow()
+    widget.populate(tb_def, lambda cmd: None, dummy_win)
+
+    # All buttons must have PointingHandCursor
+    buttons = widget.findChildren(QToolButton)
+    assert len(buttons) > 0
+    for btn in buttons:
+        assert btn.cursor().shape() == Qt.CursorShape.PointingHandCursor
+
+    # Separator frames should retain the split cursor (not PointingHandCursor)
+    frames = [w for w in widget.findChildren(QFrame) if not isinstance(w, QToolButton)]
+    for frame in frames:
+        assert frame.cursor().shape() != Qt.CursorShape.PointingHandCursor
+
+    # Apply appearance
+    cfg = Config()
+    widget.apply_appearance(cfg)
+    for btn in widget.findChildren(QToolButton):
+        assert btn.cursor().shape() == Qt.CursorShape.PointingHandCursor
+
+    # Mouse drag sets override cursor and mouse release restores it
+    press_event = QMouseEvent(
+        QMouseEvent.Type.MouseButtonPress,
+        QPointF(10, 10),
+        QPointF(10, 10),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    widget.mousePressEvent(press_event)
+    assert widget._dragging is True
+    assert QApplication.overrideCursor() is not None
+    assert QApplication.overrideCursor().shape() == Qt.CursorShape.SplitHCursor
+
+    release_event = QMouseEvent(
+        QMouseEvent.Type.MouseButtonRelease,
+        QPointF(10, 10),
+        QPointF(10, 10),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    widget.mouseReleaseEvent(release_event)
+    assert widget._dragging is False
+    assert QApplication.overrideCursor() is None
+
+
+
 

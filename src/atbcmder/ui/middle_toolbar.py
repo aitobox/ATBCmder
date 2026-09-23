@@ -165,8 +165,8 @@ class MiddleToolBarWidget(QWidget):
     # Mouse drag
     # ------------------------------------------------------------------
 
-    def mousePressEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton:
+    def _start_drag(self, event: QMouseEvent) -> None:
+        if not self._dragging:
             self._dragging = True
             if self._is_horizontal_panels:
                 self._drag_start_pos = event.globalPosition().y()
@@ -176,6 +176,18 @@ class MiddleToolBarWidget(QWidget):
                 self._drag_start_pos = event.globalPosition().x()
                 self._start_left_size = self._left_panel.width()
                 self._start_right_size = self._right_panel.width()
+            QApplication.setOverrideCursor(
+                self._SPLIT_CURSOR_V if self._is_horizontal_panels else self._SPLIT_CURSOR_H
+            )
+
+    def _stop_drag(self) -> None:
+        if self._dragging:
+            self._dragging = False
+            QApplication.restoreOverrideCursor()
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._start_drag(event)
             event.accept()
         else:
             super().mousePressEvent(event)
@@ -204,10 +216,14 @@ class MiddleToolBarWidget(QWidget):
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton and self._dragging:
-            self._dragging = False
+            self._stop_drag()
             event.accept()
         else:
             super().mouseReleaseEvent(event)
+
+    def hideEvent(self, event) -> None:
+        self._stop_drag()
+        super().hideEvent(event)
 
     # ------------------------------------------------------------------
     # Populate buttons
@@ -234,8 +250,7 @@ class MiddleToolBarWidget(QWidget):
                 self.layout.addWidget(line)
             elif tb_item.item_type == "button":
                 btn = QToolButton()
-                # Do NOT set a custom cursor - inherit SplitHCursor from parent
-                btn.unsetCursor()
+                btn.setCursor(Qt.CursorShape.PointingHandCursor)
                 icon = get_action_icon(tb_item.command_id, tb_item.icon_name)
                 btn.setIcon(icon)
 
@@ -296,8 +311,7 @@ class MiddleToolBarWidget(QWidget):
             if isinstance(w, QToolButton):
                 w.setIconSize(QSize(icon_size, icon_size))
                 w.setFixedSize(QSize(button_size, button_size))
-                # Must NOT set PointingHandCursor - keep inheriting SplitHCursor
-                w.unsetCursor()
+                w.setCursor(Qt.CursorShape.PointingHandCursor)
                 w.setToolButtonStyle(
                     Qt.ToolButtonStyle.ToolButtonTextUnderIcon if show_captions
                     else Qt.ToolButtonStyle.ToolButtonIconOnly)

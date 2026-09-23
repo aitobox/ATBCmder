@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.6
+CurrentVersion: 1.9.7
 
 Release Note:
 ===========
+
+## 1.9.7 (2026-09-23)
+
+- Runtime Settings Immediate Application (Hot Reload): All configuration settings across 7 major options pages (File Operations, Editor, Viewer, Quick Search & Filter, Tabs, File Panel Icons, and Sorting) now take effect immediately upon saving without restarting the application; added a configurable `sort_folder_mode` supporting Folders First, Files First, and Mixed sorting
+- Directory Synchronization Safety & Parity: Comprehensive audit of Directory Synchronization (`cm_SyncDirs`) aligning behavior directly with classic Double Commander; strengthened bidirectional state validation and safety checks to eliminate asymmetric synchronization risks
+- Smart Tooltips for Truncated Filenames with CJK Precision: Added intelligent hover/selection tooltips that appear exclusively when long filenames are truncated with ellipses, keeping UI clean for fully visible items; integrated high-precision CJK character width calculations to eliminate font metric discrepancies
+- Dual-Panel Workflow & Interaction Polish: Right-click archive packing and unpacking defaults destination to the peer panel directory with default focus on the Start button; refined delete confirmation dialog button ordering and keyboard default; restored pointer cursors for middle toolbar action buttons
+- Mac App Store Sandbox Real Home & FDA Hardening: Implemented the `real_home` resolution engine to resolve user home directories and Favorite Hotlists accurately under App Sandbox containers; fixed Full Disk Access (FDA) false alarms and auto-closed prompt dialogs upon authorization; migrated system CPU metrics to Mach host statistics for sandbox compliance
 
 ## 1.9.6 (2026-09-21)
 

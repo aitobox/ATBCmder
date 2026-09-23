@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.6
+CurrentVersion: 1.9.7
 
 Release Note:
 ===========
+
+## 1.9.7 (2026-09-23)
+
+- Aplicación inmediata de preferencias en tiempo de ejecución (Hot Reload): Todas las configuraciones en 7 páginas principales (Operaciones de archivos, Editor, Visor, Búsqueda rápida y filtro, Pestañas, Iconos y Ordenación) ahora surten efecto al instante sin reiniciar la aplicación; se agregó el modo de ordenación de carpetas (Carpetas primero, Archivos primero, Mezclado)
+- Seguridad y paridad en la sincronización de directorios: Auditoría integral de la sincronización de directorios (Sync Dirs) alineando la experiencia con el clásico Double Commander; comprobaciones de estado bidireccionales reforzadas para evitar riesgos de sincronización asimétrica
+- Información sobre herramientas inteligente para nombres truncados con precisión CJK: Las notas flotantes ahora se muestran exclusivamente cuando el nombre se recorta con puntos suspensivos por falta de espacio; cálculo exacto del ancho de caracteres CJK para evitar errores de detección
+- Perfeccionamiento del flujo de trabajo de doble panel: La compresión y extracción mediante clic derecho establece por defecto el panel opuesto como destino con foco en el botón Iniciar; optimización del diálogo de confirmación de eliminación; restitución del cursor de mano en la barra de herramientas central
+- Directorio de inicio real y acceso total al disco (FDA) en el sandbox de MAS: Implementación del mecanismo `real_home` para resolver con precisión la carpeta de usuario y los favoritos bajo App Sandbox; corrección de la detección de Acceso total al disco (FDA) con cierre automático tras autorización; métricas de CPU adaptadas con Mach host statistics
 
 ## 1.9.6 (2026-09-21)
 

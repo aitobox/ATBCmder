@@ -287,11 +287,13 @@ class DemoDirector(QObject):
         speed: float = 1.0,
         hud: Optional[DemoHUDOverlay] = None,
         parent: Optional[QObject] = None,
+        auto_exit: bool = False,
     ) -> None:
         super().__init__(parent or main_window)
         self.main_window = main_window
         self.speed = max(0.01, speed)
         self.hud = hud
+        self.auto_exit: bool = auto_exit
 
         self._queue: list[DemoAction] = []
         self._current_idx: int = -1
@@ -391,6 +393,9 @@ class DemoDirector(QObject):
         if self._current_idx >= len(self._queue):
             self._is_running = False
             self._is_finished = True
+            if self.auto_exit and self.main_window:
+                delay = max(400, int(1500 / self.speed))
+                QTimer.singleShot(delay, self.main_window.close)
             return
 
         action = self._queue[self._current_idx]
@@ -569,9 +574,11 @@ def build_curriculum(
                         else:
                             top.accept()
                         break
-            QTimer.singleShot(600, _auto_accept)
+            accept_delay = max(50, int(600 / director.speed))
+            refresh_delay = max(100, int(1200 / director.speed))
+            QTimer.singleShot(accept_delay, _auto_accept)
             window.cmd_Copy()
-            QTimer.singleShot(1200, lambda: window.right_panel.current_model().refresh())
+            QTimer.singleShot(refresh_delay, lambda: window.right_panel.current_model().refresh())
         director.add_action(
             "Act 2.4: Execute Live Copy to Right Panel",
             2600,
@@ -805,7 +812,8 @@ def build_curriculum(
         )
         def _prep_f4():
             window.left_panel.current_model().navigate_to(os.path.join(left_path, "document"))
-            QTimer.singleShot(200, lambda: select_entry_by_name(window.left_panel, "route.sh"))
+            nav_delay = max(20, int(200 / director.speed))
+            QTimer.singleShot(nav_delay, lambda: select_entry_by_name(window.left_panel, "route.sh"))
             show_tutorial_step(window, "inspect_editor")
         director.add_action(
             "Act 6.4: F4 Internal Editor Step",
@@ -869,6 +877,9 @@ def build_curriculum(
                 msg = "🎬 录制圆满完成！按 Esc 退出。" if is_zh else "🎬 Demo Completed! Press Esc to exit."
                 director.hud.set_status_text(msg)
                 director.hud.set_paused(True)
+            if getattr(director, "auto_exit", False):
+                delay = max(400, int(2000 / director.speed))
+                QTimer.singleShot(delay, window.close)
         director.add_action(
             "Act 7.5: Conclude Demo",
             3000,
@@ -974,6 +985,12 @@ def main() -> None:
     parser.add_argument("--lang", type=str, default="en", choices=["en", "zh_CN"], help="UI language (default: en)")
     parser.add_argument("--left", type=str, default="/Volumes/NASPool/work/ATBCmderShow", help="Source directory path")
     parser.add_argument("--right", type=str, default="/Volumes/NASPool/temp", help="Destination directory path")
+    parser.add_argument(
+        "--auto-exit",
+        action="store_true",
+        default=bool(os.environ.get("ATBCMDER_DEMO_AUTO_EXIT") or os.environ.get("DEMO_AUTO_EXIT")),
+        help="Automatically exit application when demo concludes",
+    )
     args = parser.parse_args()
 
     import tempfile
@@ -1041,7 +1058,7 @@ def main() -> None:
     hud = DemoHUDOverlay(window, lang=args.lang)
     window._demo_hud = hud
     get_tutorial_engine(window)
-    director = DemoDirector(window, speed=args.speed, hud=hud)
+    director = DemoDirector(window, speed=args.speed, hud=hud, auto_exit=args.auto_exit)
     build_curriculum(director, window, args.left, args.right, act_filter=args.act)
 
     countdown_sec = 0 if args.no_countdown else args.countdown

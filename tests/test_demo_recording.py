@@ -255,6 +255,23 @@ def test_get_tutorial_engine_and_actions(qtbot):
     assert engine.is_running is False
 
 
+def test_demo_director_auto_exit(qtbot):
+    from scripts.record_demo import DemoDirector
+    from PySide6.QtWidgets import QWidget
+
+    win = QWidget()
+    qtbot.addWidget(win)
+    win.show()
+
+    director = DemoDirector(main_window=win, speed=100.0, auto_exit=True)
+    director.add_action("quick_step", 10, lambda: None)
+    director.start()
+
+    qtbot.waitUntil(lambda: not win.isVisible(), timeout=2000)
+    assert director.is_finished is True
+
+
+
 
 
 

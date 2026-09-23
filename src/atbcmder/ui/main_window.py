@@ -2227,11 +2227,11 @@ class MainWindow(QMainWindow):
             except Exception as e:
                 logging.getLogger(__name__).error(f"Failed to reveal {path} in Finder: {e}")
 
-    def show_context_menu(self, pos, panel=None, background: bool = False) -> None:
+    def show_context_menu(self, pos, panel=None, background: bool = False, exec_menu: bool = True) -> QMenu | None:
         if not panel:
             panel = self.active_panel
         if not panel:
-            return
+            return None
 
         menu = QMenu(self)
 
@@ -2433,7 +2433,9 @@ class MainWindow(QMainWindow):
                 )
                 menu.addAction(act_analyze_bg)
 
-        menu.exec(pos)
+        if exec_menu and pos is not None:
+            menu.exec(pos)
+        return menu
 
     def _init_fkeys(self) -> None:
         fkeys = [

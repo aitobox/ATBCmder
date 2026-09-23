@@ -2021,8 +2021,7 @@ class FilePanel(QWidget):
         """Create and display directory/file context menu for FilePanel."""
         window = self.window()
         if hasattr(window, "show_context_menu") and not target_path:
-            window.show_context_menu(pos, self, background=background)
-            return None
+            return window.show_context_menu(pos, self, background=background, exec_menu=exec_menu)
 
         menu = self._create_context_menu(background=background, target_path=target_path)
         if exec_menu and pos is not None:

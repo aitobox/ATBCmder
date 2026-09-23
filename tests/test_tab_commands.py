@@ -14,6 +14,8 @@ def test_tab_commands(qtbot, monkeypatch):
     def mock_get(*keys, default=None):
         if any("path" in k for k in keys):
             return temp_dir
+        if "confirm_close_all" in keys:
+            return False
         return default
 
     try:

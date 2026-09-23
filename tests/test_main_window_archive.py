@@ -124,22 +124,12 @@ def test_context_menu_pack_and_extract_here_actions(main_win):
     archive_entry = FileEntry.virtual("bundle.zip", path="/panel/left/bundle.zip")
     with patch.object(main_win.left_panel.current_model(), "selected_entries", return_value=[archive_entry]), \
          patch.object(main_win, "cmd_PackHere") as mock_pack_here, \
-         patch.object(main_win, "cmd_ExtractHere") as mock_extract_here, \
-         patch.object(QMenu, "exec"):
+         patch.object(main_win, "cmd_ExtractHere") as mock_extract_here:
 
-        captured_menu = None
-        orig_init = QMenu.__init__
+        menu = main_win.show_context_menu(QPoint(10, 10), panel=main_win.left_panel, exec_menu=False)
 
-        def menu_init_spy(self, *args, **kwargs):
-            nonlocal captured_menu
-            orig_init(self, *args, **kwargs)
-            captured_menu = self
-
-        with patch.object(QMenu, "__init__", menu_init_spy):
-            main_win.show_context_menu(QPoint(10, 10), panel=main_win.left_panel)
-
-        assert captured_menu is not None
-        actions = captured_menu.actions()
+        assert menu is not None
+        actions = menu.actions()
         pack_action = None
         extract_action = None
         for act in actions:

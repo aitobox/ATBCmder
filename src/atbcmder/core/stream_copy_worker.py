@@ -286,8 +286,8 @@ class StreamCopyWorker(BaseTransferWorker):
                         except Exception:
                             pass
                         self.operation_failed.emit(tr("Operation cancelled"))
-                        self.finished.emit(False, tr("Operation cancelled"))
                         self.operation_completed.emit(False, tr("Operation cancelled"))
+                        self.finished.emit(False, tr("Operation cancelled"))
                         return
                     except Exception as e:
                         try:
@@ -296,8 +296,8 @@ class StreamCopyWorker(BaseTransferWorker):
                         except Exception:
                             pass
                         self.operation_failed.emit(str(e))
-                        self.finished.emit(False, str(e))
                         self.operation_completed.emit(False, str(e))
+                        self.finished.emit(False, str(e))
                         return
 
                     if self.is_move and not self._cancelled:
@@ -384,13 +384,13 @@ class StreamCopyWorker(BaseTransferWorker):
 
             if self._cancelled:
                 self.operation_failed.emit(tr("Operation cancelled"))
-                self.finished.emit(False, tr("Operation cancelled"))
                 self.operation_completed.emit(False, tr("Operation cancelled"))
+                self.finished.emit(False, tr("Operation cancelled"))
             else:
-                self.finished.emit(True, tr("Transfer completed successfully"))
                 self.operation_completed.emit(True, tr("Transfer completed successfully"))
+                self.finished.emit(True, tr("Transfer completed successfully"))
 
         except Exception as e:
             self.operation_failed.emit(str(e))
-            self.finished.emit(False, str(e))
             self.operation_completed.emit(False, str(e))
+            self.finished.emit(False, str(e))

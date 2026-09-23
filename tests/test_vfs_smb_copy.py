@@ -7,7 +7,16 @@ from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.samba_mounter import SambaMounter
 from atbcmder.vfs.base_network import parse_vfs_url
 from atbcmder.core.stream_copy_worker import StreamCopyWorker
+from PySide6.QtWidgets import QApplication
 from fsspec.implementations.local import LocalFileSystem
+
+
+@pytest.fixture(autouse=True)
+def clean_vfs():
+    """Ensure VFSManager state is reset before and after each test."""
+    VFSManager.reset_instance()
+    yield
+    VFSManager.reset_instance()
 
 
 def test_vfs_manager_smb_bridges_to_samba_mounter(tmp_path):
@@ -76,10 +85,11 @@ def test_stream_copy_worker_from_samba(tmp_path, qtbot):
         results = []
         worker.operation_completed.connect(lambda ok, msg: results.append((ok, msg)))
 
-        with qtbot.waitSignal(worker.finished, timeout=10000):
+        with qtbot.waitSignal(worker.operation_completed, timeout=10000):
             worker.start()
 
         worker.wait(5000)
+        QApplication.processEvents()
 
         assert len(results) == 1
         assert results[0][0] is True

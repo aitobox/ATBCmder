@@ -2114,9 +2114,26 @@ class FileSystemModel(QAbstractTableModel):
         reverse = self._sort_order == Qt.SortOrder.DescendingOrder
         col = self._sort_col
 
+        # Read sort_folder_mode from config each time so live changes take effect.
+        from atbcmder.core.config import Config
+        folder_mode: str = Config().get("view", "sort_folder_mode", default="folders_first")
+
+        def _dir_prefix(e: FileEntry) -> int:
+            """Return type-grouping prefix based on folder_mode setting.
+
+            folders_first: dirs=0, files=1 (classic behaviour)
+            files_first  : files=0, dirs=1
+            mixed        : all=0 (no type separation – pure column sort)
+            """
+            if folder_mode == "mixed":
+                return 0
+            if folder_mode == "files_first":
+                return 0 if not e.is_dir else 1
+            # default: folders_first
+            return 0 if e.is_dir else 1
+
         def key(e: FileEntry):
-            # Dirs always first unless sorting by is_dir col
-            prefix = 0 if e.is_dir else 1
+            prefix = _dir_prefix(e)
             if col == COL_IDX.get("name", 0):
                 return (prefix, e.pinyin_full, e.name.lower())
             elif col == COL_IDX.get("ext", 1):

@@ -1991,11 +1991,18 @@ class FileSystemModel(QAbstractTableModel):
         """Apply a watcher-triggered refresh without touching scroll position.
 
         Strategy:
-        - Same file set → pure dataChanged (fastest, zero scroll impact)
-        - Files added / removed → clean model reset with preserved selection and cursor
+        - Same file set → pure dataChanged (fastest, zero scroll impact);
+          respects updated_files_position to relocate changed entries
+        - Files added / removed → clean model reset with preserved selection
+          and cursor; respects new_files_position for newly appeared entries
         """
+        from atbcmder.core.config import Config
+        cfg = Config()
+        new_pos: str = cfg.get("view", "new_files_position", default="sorted")
+        upd_pos: str = cfg.get("view", "updated_files_position", default="no_change")
+
         new_by_name: dict[str, FileEntry] = {e.name: e for e in entries}
-        
+
         # PRESERVE calculated directory sizes that would otherwise be overwritten
         # by the fresh uncalculated (-1) sizes from the DirectoryLoader.
         for old_entry in self._all_entries:
@@ -2020,6 +2027,25 @@ class FileSystemModel(QAbstractTableModel):
             ]
             self._apply_filter(emit_reset=False)
             self._sort_entries()
+
+            # Apply updated_files_position: detect entries whose mtime changed
+            if upd_pos in ("top", "bottom"):
+                old_mtimes: dict[str, float] = {
+                    e.name: e.mtime for e in self._all_entries
+                }
+                changed_names: set[str] = {
+                    name for name, mt in old_mtimes.items()
+                    if new_by_name.get(name) and new_by_name[name].mtime != mt
+                }
+                if changed_names:
+                    parent = [e for e in self._entries if e.name == ".."]
+                    changed = [e for e in self._entries if e.name in changed_names]
+                    rest = [e for e in self._entries if e.name not in changed_names and e.name != ".."]
+                    if upd_pos == "top":
+                        self._entries = parent + changed + rest
+                    else:
+                        self._entries = parent + rest + changed
+
             if self._entries:
                 self.dataChanged.emit(
                     self.index(0, 0),
@@ -2038,10 +2064,21 @@ class FileSystemModel(QAbstractTableModel):
                 self._active_row = max(len(self._entries) - 1, 0)
         else:
             # Files added or removed: cleanly reset model with new entries
+            added_names: set[str] = new_name_set - old_name_set
             self.beginResetModel()
             self._all_entries = entries
             self._apply_filter(emit_reset=False)
             self._sort_entries()
+
+            # Apply new_files_position: move newly appeared entries to top/bottom
+            if new_pos in ("top", "bottom") and added_names:
+                parent = [e for e in self._entries if e.name == ".."]
+                new_entries = [e for e in self._entries if e.name in added_names]
+                rest = [e for e in self._entries if e.name not in added_names and e.name != ".."]
+                if new_pos == "top":
+                    self._entries = parent + new_entries + rest
+                else:
+                    self._entries = parent + rest + new_entries
 
             self._selected.clear()
             new_active_row = -1
@@ -2110,13 +2147,33 @@ class FileSystemModel(QAbstractTableModel):
         if path == self._path:
             # Restart the debounce timer — only fire after 400 ms of quiet
             self._refresh_timer.start()
+    # ---------------------------------------------------------------------------
+    # Helpers
+    # ---------------------------------------------------------------------------
+
+    @staticmethod
+    def _natural_sort_key(s: str) -> list:
+        """Split a string into alternating str/int chunks for natural sort.
+
+        Example: "file10.txt" → ["file", 10, ".txt"]
+        """
+        import re
+        parts: list = []
+        for chunk in re.split(r"(\d+)", s):
+            parts.append(int(chunk) if chunk.isdigit() else chunk)
+        return parts
+
     def _sort_entries(self) -> None:
         reverse = self._sort_order == Qt.SortOrder.DescendingOrder
         col = self._sort_col
 
-        # Read sort_folder_mode from config each time so live changes take effect.
+        # Read all sort-related config keys on each call so live changes take
+        # effect without requiring a restart or panel reload.
         from atbcmder.core.config import Config
-        folder_mode: str = Config().get("view", "sort_folder_mode", default="folders_first")
+        cfg = Config()
+        folder_mode: str = cfg.get("view", "sort_folder_mode", default="folders_first")
+        sort_natural: bool = cfg.get("view", "sort_natural", default=False)
+        sort_case: bool = cfg.get("view", "sort_case_sensitive", default=False)
 
         def _dir_prefix(e: FileEntry) -> int:
             """Return type-grouping prefix based on folder_mode setting.
@@ -2132,12 +2189,23 @@ class FileSystemModel(QAbstractTableModel):
             # default: folders_first
             return 0 if e.is_dir else 1
 
+        def _name_key(name: str):
+            """Return a sort key for a filename obeying sort_natural and sort_case."""
+            s = name if sort_case else name.lower()
+            if sort_natural:
+                return FileSystemModel._natural_sort_key(s)
+            return s
+
         def key(e: FileEntry):
             prefix = _dir_prefix(e)
+            # pinyin_full is used as the primary Chinese-friendly sort key; for
+            # ASCII names it equals name.lower(). Pass it through _name_key so
+            # natural-sort and case-sensitivity both apply uniformly.
             if col == COL_IDX.get("name", 0):
-                return (prefix, e.pinyin_full, e.name.lower())
+                return (prefix, _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("ext", 1):
-                return (prefix, e.ext, e.pinyin_full, e.name.lower())
+                return (prefix, e.ext if sort_case else e.ext.lower(),
+                        _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("size", 2):
                 return (prefix, e.size if not e.is_dir else -1)
             elif col == COL_IDX.get("modified", 3):
@@ -2147,8 +2215,8 @@ class FileSystemModel(QAbstractTableModel):
             elif col == COL_IDX.get("owner", 5):
                 return (prefix, e.owner)
             elif col == COL_IDX.get("path", 6):
-                return (prefix, e.rel_dir, e.name.lower())
-            return (prefix, e.pinyin_full, e.name.lower())
+                return (prefix, e.rel_dir, _name_key(e.name))
+            return (prefix, _name_key(e.pinyin_full), _name_key(e.name))
 
         if self._entries and self._entries[0].name == "..":
             parent_entry = self._entries[0]

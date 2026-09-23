@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import tr
 from ..platform.macos import open_full_disk_access_settings
-from ..platform.macos_sandbox import get_bookmark_manager, is_sandboxed
+from ..platform.macos_sandbox import get_bookmark_manager, has_full_disk_access, is_sandboxed
 
 
 class PermissionOnboardingDialog(QDialog):
@@ -25,7 +25,7 @@ class PermissionOnboardingDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("Grant Filesystem Access"))
         self.setModal(True)
-        self.resize(540, 340)
+        self.resize(560, 380)
         self.target_path = target_path
         self._sandboxed = is_sandboxed()
 
@@ -61,13 +61,19 @@ class PermissionOnboardingDialog(QDialog):
 
         # Full Disk Access — directs user to System Settings (TCC permission,
         # cannot be granted via NSOpenPanel; this is the only correct approach).
-        self.btn_fda = QPushButton(tr("Open Full Disk Access Settings…"))
+        self._fda_granted = has_full_disk_access()
+
+        self.btn_fda = QPushButton(
+            tr("Full Disk Access Granted ✓") if self._fda_granted
+            else tr("Open Full Disk Access Settings…")
+        )
         self.btn_fda.setToolTip(
             tr(
                 "Opens macOS System Settings → Privacy & Security → Full Disk Access.\n"
                 "macOS requires this permission to be enabled manually."
             )
         )
+        self.btn_fda.setEnabled(not self._fda_granted)
         self.btn_fda.clicked.connect(self._request_full_disk_access)
         layout.addWidget(self.btn_fda)
 
@@ -92,14 +98,25 @@ class PermissionOnboardingDialog(QDialog):
         else:
             self.btn_target = None
 
-        hint_text = tr(
-            "<i>Full Disk Access is a macOS permission for protected user data. "
-            "It must be enabled manually in System Settings.</i>"
-        )
-        lbl_hint = QLabel(hint_text)
-        lbl_hint.setWordWrap(True)
-        lbl_hint.setStyleSheet("color: gray; font-size: 11px;")
-        layout.addWidget(lbl_hint)
+        # FDA status hint
+        if self._fda_granted:
+            hint_text = tr(
+                "<i>✓ Full Disk Access is already granted. "
+                "If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>"
+            )
+            hint_color = "#2e7d32"  # green
+        else:
+            hint_text = tr(
+                "<i>Full Disk Access is a macOS permission for protected user data. "
+                "After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> "
+                "for the permission to take effect.</i>"
+            )
+            hint_color = "gray"
+
+        self._lbl_hint = QLabel(hint_text)
+        self._lbl_hint.setWordWrap(True)
+        self._lbl_hint.setStyleSheet(f"color: {hint_color}; font-size: 11px;")
+        layout.addWidget(self._lbl_hint)
 
         layout.addStretch()
 
@@ -125,21 +142,53 @@ class PermissionOnboardingDialog(QDialog):
             self.btn_target.setText(tr("Folder Access Granted ✓"))
             self.btn_target.setEnabled(False)
 
+        # Re-check FDA in case user just granted it while dialog was open
+        if not self._fda_granted and has_full_disk_access():
+            self._fda_granted = True
+            self.btn_fda.setText(tr("Full Disk Access Granted ✓"))
+            self.btn_fda.setEnabled(False)
+            self._lbl_hint.setText(tr(
+                "<i>✓ Full Disk Access detected. "
+                "Please <b>quit and relaunch ATBCmder</b> for the permission to take full effect.</i>"
+            ))
+            self._lbl_hint.setStyleSheet("color: #2e7d32; font-size: 11px;")
+
     # ------------------------------------------------------------------
     # Actions
     # ------------------------------------------------------------------
 
     def _request_full_disk_access(self) -> None:
-        if open_full_disk_access_settings():
+        """Open System Settings → Full Disk Access and guide the user through the steps."""
+        if not open_full_disk_access_settings():
+            QMessageBox.warning(
+                self,
+                tr("Unable to Open System Settings"),
+                tr(
+                    "Open System Settings → Privacy & Security → Full Disk Access, "
+                    "then enable ATBCmder manually."
+                ),
+            )
             return
-        QMessageBox.warning(
+
+        # Give the user clear step-by-step instructions and a restart reminder.
+        QMessageBox.information(
             self,
-            tr("Unable to Open System Settings"),
+            tr("Grant Full Disk Access"),
             tr(
-                "Open System Settings → Privacy & Security → Full Disk Access, "
-                "then enable ATBCmder manually."
+                "System Settings has been opened.\n\n"
+                "Steps:\n"
+                "  1. In the Full Disk Access list, find ATBCmder.\n"
+                "     (If it is not listed, click the [+] button and add it manually.)\n"
+                "  2. Toggle the switch next to ATBCmder to ON.\n"
+                "  3. Close System Settings.\n"
+                "  4. Quit ATBCmder completely and relaunch it.\n\n"
+                "Full Disk Access takes effect only after restarting the app."
             ),
         )
+
+        # After the user dismisses the guide, re-check if FDA is now active
+        # (some users enable it without restarting when the process already has the token).
+        self._update_button_states()
 
     def _grant_volumes(self) -> None:
         mgr = get_bookmark_manager()

@@ -7,9 +7,18 @@ from atbcmder.core.i18n import tr
 from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
 
 
+# ---------------------------------------------------------------------------
+# Helpers: always mock has_full_disk_access to False unless testing FDA path
+# ---------------------------------------------------------------------------
+
+_NO_FDA = patch("atbcmder.ui.permission_onboarding.has_full_disk_access", return_value=False)
+_HAS_FDA = patch("atbcmder.ui.permission_onboarding.has_full_disk_access", return_value=True)
+
+
+@_NO_FDA
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_permission_dialog_sandbox_state(mock_get_manager, _mock_sandboxed, qtbot):
+def test_permission_dialog_sandbox_state(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
     mock_get_manager.return_value.has_access_to.return_value = False
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
@@ -24,9 +33,10 @@ def test_permission_dialog_sandbox_state(mock_get_manager, _mock_sandboxed, qtbo
     assert dialog.btn_volumes.text() == tr("Grant Access to External Disks (/Volumes)")
 
 
+@_NO_FDA
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=False)
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_permission_dialog_non_sandbox_state(mock_get_manager, _mock_sandboxed, qtbot):
+def test_permission_dialog_non_sandbox_state(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
 
@@ -36,9 +46,23 @@ def test_permission_dialog_non_sandbox_state(mock_get_manager, _mock_sandboxed, 
     mock_get_manager.assert_not_called()
 
 
+@_HAS_FDA
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_volumes_success(mock_get_manager, _mock_sandboxed, qtbot):
+def test_permission_dialog_fda_already_granted(mock_get_manager, _mock_sandboxed, _has_fda, qtbot):
+    """When FDA is already active, btn_fda should show Granted and be disabled."""
+    mock_get_manager.return_value.has_access_to.return_value = False
+    dialog = PermissionOnboardingDialog()
+    qtbot.addWidget(dialog)
+
+    assert dialog.btn_fda.text() == tr("Full Disk Access Granted ✓")
+    assert not dialog.btn_fda.isEnabled()
+
+
+@_NO_FDA
+@patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
+@patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
+def test_grant_volumes_success(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
     mock_mgr = mock_get_manager.return_value
     granted_paths = set()
     mock_mgr.has_access_to.side_effect = lambda path: path in granted_paths
@@ -54,10 +78,11 @@ def test_grant_volumes_success(mock_get_manager, _mock_sandboxed, qtbot):
     mock_mgr.request_access.assert_called_once_with("/Volumes", dialog)
 
 
+@_NO_FDA
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
 @patch("atbcmder.ui.permission_onboarding.QMessageBox.warning")
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_volumes_failure(mock_get_manager, mock_warning, _mock_sandboxed, qtbot):
+def test_grant_volumes_failure(mock_get_manager, mock_warning, _mock_sandboxed, _no_fda, qtbot):
     mock_mgr = mock_get_manager.return_value
     mock_mgr.has_access_to.return_value = False
     mock_mgr.request_access.return_value = False
@@ -72,10 +97,11 @@ def test_grant_volumes_failure(mock_get_manager, mock_warning, _mock_sandboxed, 
     mock_warning.assert_called_once()
 
 
+@_NO_FDA
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=False)
-@patch("atbcmder.ui.permission_onboarding.QMessageBox.warning")
+@patch("atbcmder.ui.permission_onboarding.QMessageBox.information")
 @patch("atbcmder.ui.permission_onboarding.open_full_disk_access_settings")
-def test_full_disk_access_opens_settings(mock_open, mock_warning, _mock_sandboxed, qtbot):
+def test_full_disk_access_opens_settings(mock_open, mock_info, _mock_sandboxed, _no_fda, qtbot):
     mock_open.return_value = True
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
@@ -83,9 +109,11 @@ def test_full_disk_access_opens_settings(mock_open, mock_warning, _mock_sandboxe
     qtbot.mouseClick(dialog.btn_fda, Qt.MouseButton.LeftButton)
 
     mock_open.assert_called_once_with()
-    mock_warning.assert_not_called()
+    # Step-by-step guide shown via QMessageBox.information (not warning)
+    mock_info.assert_called_once()
 
 
+@_NO_FDA
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=False)
 @patch("atbcmder.ui.permission_onboarding.QMessageBox.warning")
 @patch("atbcmder.ui.permission_onboarding.open_full_disk_access_settings")
@@ -93,6 +121,7 @@ def test_full_disk_access_warns_when_settings_fail(
     mock_open,
     mock_warning,
     _mock_sandboxed,
+    _no_fda,
     qtbot,
 ):
     mock_open.return_value = False

@@ -55,6 +55,41 @@ def is_dir_readable(path: str) -> bool:
         return False
 
 
+# TCC-protected directories that require Full Disk Access to enumerate.
+# We probe them in order; any successful scandir() proves FDA is active.
+_FDA_PROBE_DIRS: tuple[str, ...] = (
+    os.path.expanduser("~/Library/Mail"),
+    os.path.expanduser("~/Library/Safari"),
+    os.path.expanduser("~/Library/Messages"),
+    os.path.expanduser("~/Library/Calendars"),
+)
+
+
+def has_full_disk_access() -> bool:
+    """Return True if the app has been granted Full Disk Access (TCC).
+
+    Full Disk Access is a macOS TCC permission that is entirely separate from
+    Security-Scoped Bookmarks.  It cannot be detected via NSOpenPanel or the
+    bookmark manager; the only reliable check is to attempt reading a directory
+    that is protected by TCC (e.g., ~/Library/Mail, ~/Library/Safari).
+
+    Returns True even when not sandboxed, if the actual probe succeeds.
+    Returns False when running on a non-Darwin platform.
+    """
+    if sys.platform != "darwin":
+        return False
+    for probe in _FDA_PROBE_DIRS:
+        if not os.path.isdir(probe):
+            continue
+        try:
+            with os.scandir(probe) as it:
+                next(it, None)
+            return True
+        except (PermissionError, OSError):
+            pass
+    return False
+
+
 # ---------------------------------------------------------------------------
 # Bookmark flags (may be imported from Foundation; fall back to literals)
 # ---------------------------------------------------------------------------

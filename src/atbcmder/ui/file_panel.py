@@ -2312,6 +2312,15 @@ class FilePanel(QWidget):
             model = self.current_model()
             if model:
                 path = model.current_path
+
+                # Fast-path: if Full Disk Access is already active, the
+                # PermissionError is stale (e.g., from before a restart).
+                # Re-check actual readability and retry without showing a dialog.
+                from ..platform.macos_sandbox import has_full_disk_access
+                if has_full_disk_access() and is_dir_readable(path):
+                    model.refresh()
+                    return
+
                 from .permission_onboarding import PermissionOnboardingDialog
                 dlg = PermissionOnboardingDialog(self, target_path=path)
                 dlg.exec()

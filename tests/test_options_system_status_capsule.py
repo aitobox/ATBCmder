@@ -70,19 +70,15 @@ def test_options_dialog_status_capsule_sync(qtbot):
 def test_main_window_set_status_widget_visible(qapp, monkeypatch):
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
+    Config().set("ui", "status_widget_visible", False)
+
     win = MainWindow()
     win.show()
     qapp.processEvents()
 
-    assert win.status_bar_widget.isVisible() is True
-    assert win._act_show_status_widget.isChecked() is True
-
-    # Hide via set_status_widget_visible
-    win.set_status_widget_visible(False)
-    qapp.processEvents()
+    # Verify default is hidden
     assert win.status_bar_widget.isVisible() is False
     assert win._act_show_status_widget.isChecked() is False
-    assert Config().get("ui", "status_widget_visible") is False
 
     # Show via set_status_widget_visible
     win.set_status_widget_visible(True)
@@ -91,7 +87,20 @@ def test_main_window_set_status_widget_visible(qapp, monkeypatch):
     assert win._act_show_status_widget.isChecked() is True
     assert Config().get("ui", "status_widget_visible") is True
 
+    # Hide via set_status_widget_visible
+    win.set_status_widget_visible(False)
+    qapp.processEvents()
+    assert win.status_bar_widget.isVisible() is False
+    assert win._act_show_status_widget.isChecked() is False
+    assert Config().get("ui", "status_widget_visible") is False
+
     win.close()
+
+
+def test_status_capsule_default_setting():
+    from atbcmder.core.config import _DEFAULTS
+    assert _DEFAULTS["ui"]["status_widget_visible"] is False
+    assert Config().get("ui", "status_widget_visible", default=False) is False
 
 
 def test_status_capsule_options_i18n():

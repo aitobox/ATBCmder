@@ -24,7 +24,7 @@ from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
 
 
 def test_main_window_has_status_widget(qapp, monkeypatch):
-    """Verify status bar widget is mounted on main toolbar and visible."""
+    """Verify status bar widget is mounted on main toolbar and hidden by default."""
     # Prevent background process spawning during test
     from atbcmder.core.atbsys.bridge import AtbSysBridge
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
@@ -36,17 +36,26 @@ def test_main_window_has_status_widget(qapp, monkeypatch):
     assert window.status_bar_widget.parent() is not None
     window.show()
     qapp.processEvents()
+    assert not window.status_bar_widget.isVisible()
+    window.set_status_widget_visible(True)
+    qapp.processEvents()
     assert window.status_bar_widget.isVisible()
     window.close()
 
 
 def test_main_window_status_widget_visibility_and_toggle(qapp, monkeypatch):
-    """Verify status widget can be hidden via hide_requested and restored via cmd_VisSystemStatus."""
+    """Verify status widget is hidden by default, toggled via cmd_VisSystemStatus and hidden via hide_requested."""
     from atbcmder.core.atbsys.bridge import AtbSysBridge
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
     window = MainWindow()
     window.show()
+    qapp.processEvents()
+    assert not window.status_bar_widget.isVisible()
+    assert not window._act_show_status_widget.isChecked()
+
+    # Enable via View / Show menu command
+    window.cmd_VisSystemStatus()
     qapp.processEvents()
     assert window.status_bar_widget.isVisible()
     assert window._act_show_status_widget.isChecked()
@@ -56,12 +65,6 @@ def test_main_window_status_widget_visibility_and_toggle(qapp, monkeypatch):
     qapp.processEvents()
     assert not window.status_bar_widget.isVisible()
     assert not window._act_show_status_widget.isChecked()
-
-    # Re-enable via View / Show menu command
-    window.cmd_VisSystemStatus()
-    qapp.processEvents()
-    assert window.status_bar_widget.isVisible()
-    assert window._act_show_status_widget.isChecked()
     window.close()
 
 

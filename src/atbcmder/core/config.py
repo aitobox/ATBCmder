@@ -152,6 +152,7 @@ _DEFAULTS: dict[str, Any] = {
         "font_size": 14,
         "toolbar_visible": True,
         "statusbar_visible": True,
+        "status_widget_visible": False,
         "cmdline_visible": True,
         "function_keys_visible": True,
         "drive_bar_visible": True,

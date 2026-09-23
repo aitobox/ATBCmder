@@ -97,6 +97,7 @@
     <font_size Value="14"/>
     <toolbar_visible Value="true"/>
     <statusbar_visible Value="true"/>
+    <status_widget_visible Value="false"/>
     <cmdline_visible Value="true"/>
     <function_keys_visible Value="true"/>
     <drive_bar_visible Value="true"/>

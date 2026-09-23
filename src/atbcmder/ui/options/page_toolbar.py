@@ -611,7 +611,7 @@ class ToolbarOptionsPage(ToolbarEditorBase):
             tr("Display compact system resource monitor (CPU, RAM, Network) on the main toolbar")
         )
         self.show_status_capsule_check.setChecked(
-            self.cfg.get("ui", "status_widget_visible", default=True)
+            self.cfg.get("ui", "status_widget_visible", default=False)
         )
         if hasattr(self, "checks_layout") and self.checks_layout:
             stretch_idx = self.checks_layout.count() - 1

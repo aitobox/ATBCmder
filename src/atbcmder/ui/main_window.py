@@ -621,7 +621,7 @@ class MainWindow(QMainWindow):
         # Setup status bar widget on toolbar
         from .system_tools.status_bar_widget import StatusBarWidget
         self.status_bar_widget = StatusBarWidget(self.main_toolbar)
-        self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
+        self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=False)
         self._position_toolbar_right_widgets()
         self._system_status_panel = None
         self._disk_analyze_panel = None
@@ -1283,7 +1283,7 @@ class MainWindow(QMainWindow):
 
     def apply_toolbar_appearance(self) -> None:
         """Update toolbar appearance based on config settings."""
-        self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
+        self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=False)
         if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
             self._act_show_status_widget.setChecked(self._status_widget_visible)
         self.toolbar_mgr.load()
@@ -1807,7 +1807,7 @@ class MainWindow(QMainWindow):
         add_act("cm_VisButtonbar", act_show_toolbar)
 
         self._act_show_status_widget = QAction(tr("Show System Status in Toolbar"), self, checkable=True)
-        self._act_show_status_widget.setChecked(getattr(self, "_status_widget_visible", True))
+        self._act_show_status_widget.setChecked(getattr(self, "_status_widget_visible", False))
         self._act_show_status_widget.triggered.connect(self.cmd_VisSystemStatus)
         show_menu.addAction(self._act_show_status_widget)
         add_act("cm_VisSystemStatus", self._act_show_status_widget)
@@ -7280,7 +7280,7 @@ class MainWindow(QMainWindow):
 
     def cmd_VisSystemStatus(self) -> None:
         """Toggle visibility of System Status capsule widget in toolbar."""
-        self.set_status_widget_visible(not getattr(self, "_status_widget_visible", True))
+        self.set_status_widget_visible(not getattr(self, "_status_widget_visible", False))
 
     def _on_status_widget_hide_requested(self) -> None:
         """Handle request to hide status bar widget from its context menu."""
@@ -7411,7 +7411,7 @@ class MainWindow(QMainWindow):
 
         # 2. System status capsule (pinned immediately to the left of the license badge)
         if hasattr(self, "status_bar_widget") and self.status_bar_widget is not None:
-            if getattr(self, "_status_widget_visible", True):
+            if getattr(self, "_status_widget_visible", False):
                 self.status_bar_widget.adjustSize()
                 sb_w = self.status_bar_widget.width()
                 sb_h = self.status_bar_widget.height()

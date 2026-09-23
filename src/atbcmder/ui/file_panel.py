@@ -219,12 +219,12 @@ class FileTableView(QTableView):
             self._anchor_row = -1
             QToolTip.hideText()
 
-    def _check_and_show_selection_tooltip(self, index: QModelIndex | None = None) -> None:
+    def _check_and_show_selection_tooltip(self, index: QModelIndex | None = None) -> bool:
         if index is None:
             index = self.currentIndex()
         if not index.isValid():
             QToolTip.hideText()
-            return
+            return False
 
         name_idx = index.siblingAtColumn(0) if hasattr(index, "siblingAtColumn") else self.model().index(index.row(), 0)
         m = self.model()
@@ -236,17 +236,17 @@ class FileTableView(QTableView):
 
         if not entry or getattr(entry, "name", "") == "..":
             QToolTip.hideText()
-            return
+            return False
 
         rect = self.visualRect(name_idx)
         if not rect.isValid() or rect.width() <= 0:
             QToolTip.hideText()
-            return
+            return False
 
         opt = QStyleOptionViewItem()
         self.initViewItemOption(opt)
         opt.rect = rect
-        delegate = self.itemDelegate(name_idx) or self.itemDelegate()
+        delegate = self.itemDelegateForIndex(name_idx) if hasattr(self, "itemDelegateForIndex") else self.itemDelegate()
         if delegate:
             needed_w = delegate.sizeHint(opt, name_idx).width()
             if needed_w > rect.width():
@@ -254,8 +254,9 @@ class FileTableView(QTableView):
                 if full_text:
                     global_pos = self.viewport().mapToGlobal(rect.bottomLeft() + QPoint(8, 2))
                     QToolTip.showText(global_pos, full_text, self.viewport(), rect, 3000)
-                    return
+                    return True
         QToolTip.hideText()
+        return False
 
     def set_brief_view(self, enabled: bool) -> None:
         self._brief_view = enabled

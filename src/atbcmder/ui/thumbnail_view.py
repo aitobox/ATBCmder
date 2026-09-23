@@ -162,12 +162,12 @@ class ThumbnailView(QListView):
             self._anchor_row = -1
             QToolTip.hideText()
 
-    def _check_and_show_selection_tooltip(self, index: QModelIndex | None = None) -> None:
+    def _check_and_show_selection_tooltip(self, index: QModelIndex | None = None) -> bool:
         if index is None:
             index = self.currentIndex()
         if not index.isValid():
             QToolTip.hideText()
-            return
+            return False
 
         m = self.model()
         entry = None
@@ -178,17 +178,17 @@ class ThumbnailView(QListView):
 
         if not entry or getattr(entry, "name", "") == "..":
             QToolTip.hideText()
-            return
+            return False
 
         rect = self.visualRect(index)
         if not rect.isValid() or rect.width() <= 0:
             QToolTip.hideText()
-            return
+            return False
 
         opt = QStyleOptionViewItem()
         self.initViewItemOption(opt)
         opt.rect = rect
-        delegate = self.itemDelegate(index) or self.itemDelegate()
+        delegate = self.itemDelegateForIndex(index) if hasattr(self, "itemDelegateForIndex") else self.itemDelegate()
         if delegate:
             needed_w = delegate.sizeHint(opt, index).width()
             if needed_w > rect.width():
@@ -196,8 +196,9 @@ class ThumbnailView(QListView):
                 if full_text:
                     global_pos = self.viewport().mapToGlobal(rect.bottomLeft() + QPoint(8, 2))
                     QToolTip.showText(global_pos, full_text, self.viewport(), rect, 3000)
-                    return
+                    return True
         QToolTip.hideText()
+        return False
 
     def _on_right_click_timeout(self) -> None:
         if self._right_click_pos:

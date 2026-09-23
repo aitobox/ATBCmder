@@ -27,6 +27,7 @@ from atbcmder.core.copy_options import (
     CopyOptions, ConflictMode, from_config, to_config,
 )
 from atbcmder.core.i18n import tr
+from atbcmder.utils.path_utils import real_home
 
 
 @dataclass
@@ -323,7 +324,7 @@ class CopyDialog(QDialog):
         """Open directory browser for destination."""
         path = QFileDialog.getExistingDirectory(
             self, tr("Select destination"),
-            self.dest_edit.text() or os.path.expanduser("~"),
+            self.dest_edit.text() or real_home(),
         )
         if path:
             self.dest_edit.setText(path)

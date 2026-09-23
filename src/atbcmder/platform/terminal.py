@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Optional
 
 from ..core.i18n import tr
+from ..utils.path_utils import expand_user, real_home
 from ..vfs.base_network import parse_vfs_url
 
 logger = logging.getLogger(__name__)
@@ -35,7 +36,7 @@ def resolve_terminal_cwd(path: str) -> tuple[str, Optional[str]]:
     Returns:
         tuple[str, Optional[str]]: (resolved_local_dir, optional_status_message)
     """
-    home = os.path.expanduser("~")
+    home = real_home()
 
     if not path or not path.strip():
         return home, None
@@ -50,7 +51,7 @@ def resolve_terminal_cwd(path: str) -> tuple[str, Optional[str]]:
             return os.path.dirname(os.path.abspath(clean_path)), None
 
         # Check existing parent for non-existent path
-        p = Path(clean_path).expanduser()
+        p = Path(expand_user(clean_path))
         for parent in [p] + list(p.parents):
             if parent.is_dir():
                 return str(parent.resolve()), None

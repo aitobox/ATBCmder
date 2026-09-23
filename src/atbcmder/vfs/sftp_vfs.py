@@ -42,7 +42,8 @@ def _default_host_key_callback(hostname: str, fingerprint: str, key_type: str) -
 
 def _known_hosts_path() -> str:
     """Return the path to the system ~/.ssh/known_hosts file."""
-    return os.path.expanduser("~/.ssh/known_hosts")
+    from ..utils.path_utils import real_home
+    return os.path.join(real_home(), ".ssh/known_hosts")
 
 
 class _ATBHostKeyPolicy:

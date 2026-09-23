@@ -38,6 +38,7 @@ from .resize_interaction import HeaderResizeCursorController
 from .icons import get_symbol_icon
 from ..locale.tooltips_text import TooltipsFilePanel
 from ..core.theme_manager import ThemeManager
+from ..utils.path_utils import real_home
 
 class FileTableView(QTableView):
     """
@@ -1117,7 +1118,7 @@ class FilePanelTab(QWidget):
         sort_order = "desc" if (model and model._sort_order == Qt.SortOrder.DescendingOrder) else "asc"
 
         return TabState(
-            path=model.current_path if model else str(Path.home()),
+            path=model.current_path if model else real_home(),
             view_mode=view_mode,
             sort_col=sort_col,
             sort_order=sort_order,
@@ -1651,7 +1652,7 @@ class FilePanel(QWidget):
         except ImportError:
             # Fallback when psutil is unavailable
             self.drive_combo.addItem(tr("Root (/)"), "/")
-            self.drive_combo.addItem(tr("Home (~)"), str(Path.home()))
+            self.drive_combo.addItem(tr("Home (~)"), real_home())
             try:
                 for vol in os.listdir("/Volumes"):
                     vol_path = os.path.join("/Volumes", vol)
@@ -1691,7 +1692,7 @@ class FilePanel(QWidget):
 
     def _on_btn_home_clicked(self) -> None:
         if self.current_model():
-            self.current_model().navigate_to(str(Path.home()))
+            self.current_model().navigate_to(real_home())
 
     def _on_btn_root_clicked(self) -> None:
         if self.current_model():
@@ -1983,7 +1984,7 @@ class FilePanel(QWidget):
                 else:
                     path = self.current_model().current_path
             else:
-                path = os.path.expanduser("~")
+                path = real_home()
 
         parent_win = self.window() if self.window() != self else self
         dlg = DiskAnalyzePanel(target_path=path, parent=parent_win)

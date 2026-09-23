@@ -43,6 +43,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
+from atbcmder.utils.path_utils import expand_user
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
 from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
@@ -272,7 +273,7 @@ class DiskAnalyzePanel(QDialog):
         auto_start: bool = False,
     ) -> None:
         super().__init__(parent)
-        self.target_path = os.path.abspath(os.path.expanduser(target_path)) if target_path else os.getcwd()
+        self.target_path = os.path.abspath(expand_user(target_path)) if target_path else os.getcwd()
         self._current_tree: AnalyzeTree | None = None
         self._bridge_connected = False
 
@@ -450,7 +451,7 @@ class DiskAnalyzePanel(QDialog):
             QMessageBox.warning(self, tr("Invalid Path"), tr("Please specify a directory path to analyze."))
             return
 
-        target_str = os.path.abspath(os.path.expanduser(target))
+        target_str = os.path.abspath(expand_user(target))
         if not os.path.exists(target_str):
             QMessageBox.warning(
                 self,

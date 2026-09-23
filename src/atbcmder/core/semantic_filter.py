@@ -449,7 +449,8 @@ class MDFindRunner:
             raise SemanticFilterError(tr("Semantic Filter requires macOS Spotlight (mdfind)"))
         args = [self.executable]
         if scope:
-            scope_path = str(Path(scope).expanduser().resolve())
+            from ..utils.path_utils import expand_user
+            scope_path = str(Path(expand_user(scope)).resolve())
             if not os.path.isdir(scope_path):
                 raise SemanticFilterError(f"Search scope is not a directory: {scope}")
             args.extend(("-onlyin", scope_path))

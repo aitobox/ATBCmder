@@ -63,6 +63,7 @@ from ..core.semantic_history import SemanticCommandHistory
 from .command_parser import CommandHistory
 from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
+from ..utils.path_utils import expand_path, expand_user, real_home
 from .semantic_help_dialog import SemanticHelpDialog
 from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
@@ -3101,14 +3102,14 @@ class MainWindow(QMainWindow):
             target.drive_combo.showPopup()
 
     def cmd_ChangeDir(self, target_path: str) -> None:
-        path = os.path.expanduser(target_path)
+        path = expand_path(target_path)
         if not os.path.isabs(path) and self.active_panel and self.active_panel.current_model():
             path = os.path.abspath(os.path.join(self.active_panel.current_model().current_path, path))
         if self.active_panel and self.active_panel.current_model():
             self.active_panel.current_model().navigate_to(path)
 
     def cmd_ChangeDirToHome(self) -> None:
-        self.cmd_ChangeDir(os.path.expanduser("~"))
+        self.cmd_ChangeDir(real_home())
 
     def cmd_ChangeDirToParent(self) -> None:
         if self.active_panel and self.active_panel.current_model():
@@ -5102,7 +5103,7 @@ class MainWindow(QMainWindow):
 
     def cmd_OpenStash(self) -> None:
         """Open the stash directory (temporary file holding area) in active panel."""
-        stash_dir = Path(self._cfg.get("config", "config_dir", default=os.path.expanduser("~/.config/atbcmder"))) / "stash"
+        stash_dir = Path(self._cfg.get("config", "config_dir", default=expand_user("~/.config/atbcmder"))) / "stash"
         stash_dir.mkdir(parents=True, exist_ok=True)
         model = self.active_panel.current_model()
         if model:
@@ -5777,7 +5778,7 @@ class MainWindow(QMainWindow):
 
         if cur_path.startswith("vfs://") or "://" in cur_path:
             VFSSessionCache.disconnect(cur_path)
-            home_dir = os.path.expanduser("~")
+            home_dir = real_home()
             if cur_panel and cur_panel.current_model():
                 cur_panel.current_model().navigate_to(home_dir)
             self.statusBar().showMessage(tr("Disconnected from %s") % cur_path, 4000)
@@ -5806,7 +5807,7 @@ class MainWindow(QMainWindow):
             VFSSessionCache.disconnect(item)
             for p in (self.left_panel, self.right_panel):
                 if p and p.current_model() and item in p.current_model().current_path:
-                    p.current_model().navigate_to(os.path.expanduser("~"))
+                    p.current_model().navigate_to(real_home())
             self.statusBar().showMessage(tr("Disconnected from %s") % item, 4000)
 
 
@@ -7040,8 +7041,8 @@ class MainWindow(QMainWindow):
         from ..platform.terminal import _looks_like_cd_only, open_terminal_and_run, resolve_terminal_cwd
         is_cd_only, cd_target = _looks_like_cd_only(cmd)
         if is_cd_only:
-            dest = os.path.expanduser(cd_target) if cd_target else os.path.expanduser("~")
-            dest = os.path.normpath(dest) if dest else os.path.expanduser("~")
+            dest = expand_path(cd_target) if cd_target else real_home()
+            dest = os.path.normpath(dest) if dest else real_home()
             if model.navigate_to(dest):
                 self.cmd_edit.clear()
                 self._return_focus_to_panel()
@@ -7196,7 +7197,7 @@ class MainWindow(QMainWindow):
         path = ""
         if self.active_panel and self.active_panel.current_model():
             path = self.active_panel.current_model().current_path
-        self._open_disk_analyze_panel(path or os.path.expanduser("~"))
+        self._open_disk_analyze_panel(path or real_home())
 
     def _open_disk_analyze_panel(self, target_path: str | None = None) -> Any:
         """Open or activate DiskAnalyzePanel dialog."""
@@ -7205,7 +7206,7 @@ class MainWindow(QMainWindow):
             if self.active_panel and self.active_panel.current_model():
                 target_path = self.active_panel.current_model().current_path
             else:
-                target_path = os.path.expanduser("~")
+                target_path = real_home()
 
         if getattr(self, "_disk_analyze_panel", None) is not None:
             if not self._disk_analyze_panel.isVisible():

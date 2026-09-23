@@ -42,6 +42,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...core.i18n import on_language_changed, tr
+from ...utils.path_utils import real_home
 from .code_editor import CodeEditorWidget
 from .replace_bar import EditorReplaceBar
 from .status_bar import EditorStatusBar
@@ -564,7 +565,7 @@ class EditorWindow(QMainWindow):
         Returns:
             True if saved, False if cancelled or failed.
         """
-        initial_dir = os.path.dirname(self.filepath) if self.filepath else os.path.expanduser("~")
+        initial_dir = os.path.dirname(self.filepath) if self.filepath else real_home()
         new_path, _ = QFileDialog.getSaveFileName(
             self,
             tr("Save As"),

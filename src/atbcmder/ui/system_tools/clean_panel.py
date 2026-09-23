@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
+from atbcmder.utils.path_utils import expand_user, real_home
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import CleanCategory, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
@@ -114,7 +115,7 @@ class WhitelistDialog(QDialog):
         layout.addLayout(btn_layout)
 
     def _on_add_folder(self) -> None:
-        folder = QFileDialog.getExistingDirectory(self, tr("Select Folder to Exclude"), os.path.expanduser("~"))
+        folder = QFileDialog.getExistingDirectory(self, tr("Select Folder to Exclude"), real_home())
         if folder:
             norm = os.path.abspath(folder)
             self.add_path(norm)
@@ -153,9 +154,9 @@ class CleanPanel(QDialog):
         self.setMinimumSize(600, 400)
 
         self._whitelist_path = (
-            Path(whitelist_file).expanduser().resolve()
+            Path(expand_user(str(whitelist_file))).resolve()
             if whitelist_file
-            else Path.home() / ".config" / "atbsys" / "whitelist"
+            else Path(real_home()) / ".config" / "atbsys" / "whitelist"
         )
         self._categories: list[CleanCategory] = []
         self._whitelist: list[str] = []

@@ -168,7 +168,8 @@ def send_to_trash(filepath: str) -> None:
             return
 
     # Last resort: move to ~/.Trash/
-    trash_dir = Path.home() / ".Trash"
+    from ..utils.path_utils import real_home  # noqa: PLC0415
+    trash_dir = Path(real_home()) / ".Trash"
     trash_dir.mkdir(exist_ok=True)
     dest = trash_dir / path.name
     # Avoid name collisions

@@ -33,7 +33,7 @@ def is_sandboxed() -> bool:
     """Return True if the app is currently running inside the macOS App Sandbox."""
     if sys.platform != "darwin":
         return False
-    return "APP_SANDBOX_CONTAINER_ID" in os.environ
+    return "APP_SANDBOX_CONTAINER_ID" in os.environ or "/Library/Containers/" in os.environ.get("HOME", "")
 
 
 def is_dir_readable(path: str) -> bool:
@@ -67,12 +67,17 @@ def is_dir_readable(path: str) -> bool:
 # exist and are readable, FDA is confirmed):
 #   ~/Library/Mail, ~/Library/Safari, ~/Library/Messages, ~/Library/Calendars
 _FDA_PROBE_PRIMARY = "/Library/Application Support/com.apple.TCC"
-_FDA_PROBE_FALLBACKS: tuple[str, ...] = (
-    os.path.expanduser("~/Library/Mail"),
-    os.path.expanduser("~/Library/Safari"),
-    os.path.expanduser("~/Library/Messages"),
-    os.path.expanduser("~/Library/Calendars"),
-)
+
+
+def _fda_probe_fallbacks() -> tuple[str, ...]:
+    from ..utils.path_utils import real_home  # noqa: PLC0415
+    home = real_home()
+    return (
+        os.path.join(home, "Library/Mail"),
+        os.path.join(home, "Library/Safari"),
+        os.path.join(home, "Library/Messages"),
+        os.path.join(home, "Library/Calendars"),
+    )
 
 
 def has_full_disk_access() -> bool:
@@ -106,7 +111,7 @@ def has_full_disk_access() -> bool:
         pass  # Unexpected; fall through to per-user probes
 
     # Fallback probes: per-user TCC-protected directories.
-    for probe in _FDA_PROBE_FALLBACKS:
+    for probe in _fda_probe_fallbacks():
         if not os.path.isdir(probe):
             continue
         try:

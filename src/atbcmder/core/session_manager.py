@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 
 from atbcmder.core.config import config_directory
 from atbcmder.core.version_manager import get_current_version
+from atbcmder.utils.path_utils import real_home
 
 logger = logging.getLogger(__name__)
 
@@ -115,9 +116,9 @@ class SessionManager:
                 active_tab = int(panel_elem.get("active_tab", "0"))
                 tabs: list[TabState] = []
                 for tab_elem in panel_elem.findall("tab"):
-                    path = tab_elem.findtext("path", str(Path.home()))
+                    path = tab_elem.findtext("path", real_home())
                     if not path.startswith("vfs://") and not os.path.exists(path):
-                        path = str(Path.home())
+                        path = real_home()
                     view_mode = tab_elem.findtext("view_mode", "normal")
                     sort_col = int(tab_elem.findtext("sort_col", "0"))
                     sort_order = tab_elem.findtext("sort_order", "asc")
@@ -129,7 +130,7 @@ class SessionManager:
                     tabs.append(TabState(path, view_mode, sort_col, sort_order, flat_view, tree_mode))
 
                 if not tabs:
-                    tabs.append(TabState(str(Path.home()), "normal", 0, "asc"))
+                    tabs.append(TabState(real_home(), "normal", 0, "asc"))
                 if active_tab < 0 or active_tab >= len(tabs):
                     active_tab = 0
 

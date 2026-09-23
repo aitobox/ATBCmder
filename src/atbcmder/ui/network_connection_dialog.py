@@ -219,8 +219,9 @@ class NetworkConnectionDialog(QDialog):
     def _browse_private_key(self):
         import os
         from PySide6.QtWidgets import QFileDialog
-        ssh_dir = os.path.expanduser("~/.ssh")
-        start_dir = ssh_dir if os.path.exists(ssh_dir) else os.path.expanduser("~")
+        from atbcmder.utils.path_utils import real_home
+        ssh_dir = os.path.join(real_home(), ".ssh")
+        start_dir = ssh_dir if os.path.exists(ssh_dir) else real_home()
         path, _ = QFileDialog.getOpenFileName(self, tr("Select SSH Private Key"), start_dir)
         if path:
             self.key_edit.setText(path)

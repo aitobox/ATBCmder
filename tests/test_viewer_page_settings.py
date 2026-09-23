@@ -83,6 +83,7 @@ def test_code_viewer_applies_settings(qtbot):
     cfg.set("viewer", "max_text_width", 500)
 
     widget = CodeViewerWidget()
+    widget.apply_viewer_settings(cfg)
     qtbot.addWidget(widget)
 
     assert widget.font().pointSize() == 20
@@ -109,6 +110,7 @@ def test_code_viewer_auto_copy(qtbot):
     cfg.set("viewer", "auto_copy", True)
 
     widget = CodeViewerWidget()
+    widget.apply_viewer_settings(cfg)
     qtbot.addWidget(widget)
     widget.setPlainText("Hello World Selection")
 

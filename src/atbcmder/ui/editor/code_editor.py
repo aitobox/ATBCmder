@@ -7,10 +7,12 @@ and word wrap toggle.
 """
 from __future__ import annotations
 
-from typing import Optional
+from typing import Any, Optional
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QKeyEvent, QTextCursor
+from PySide6.QtGui import (
+    QColor, QFont, QFontDatabase, QKeyEvent, QPainter, QPaintEvent, QTextCursor
+)
 from PySide6.QtWidgets import QWidget
 
 from ...core.i18n import tr
@@ -30,9 +32,61 @@ class CodeEditorWidget(CodeViewerWidget):
         super().__init__(parent)
         self.setReadOnly(False)
         self._tab_size: int = max(1, tab_size)
+        self._right_edge: int = 0
+        self._block_indent: int = 0
+        self._find_word_at_cursor: bool = True
+        self._wait_time_ms: int = 2000
 
         # Pygments syntax highlighter
         self.highlighter: PygmentsHighlighter = PygmentsHighlighter(self.document())
+
+    def apply_editor_settings(self, cfg: Any = None) -> None:
+        """Apply editor configuration options from settings dialog."""
+        if cfg is None:
+            try:
+                from ...core.config import Config
+                cfg = Config()
+            except Exception:
+                cfg = None
+        if cfg is None:
+            return
+
+        font_name = cfg.get("editor", "font_name", default="")
+        font_size = int(cfg.get("editor", "font_size", default=14))
+        font_size = max(self.MIN_FONT_SIZE, min(self.MAX_FONT_SIZE, font_size))
+        if font_name:
+            font = QFont(font_name)
+        else:
+            font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+        font.setPointSize(font_size)
+        self._default_font_size = font_size
+        self.setFont(font)
+
+        tab_width = int(cfg.get("editor", "tab_width", default=8))
+        self.tab_size = max(1, min(32, tab_width))
+        char_w = self.fontMetrics().horizontalAdvance(' ')
+        if char_w > 0:
+            self.setTabStopDistance(self.tab_size * char_w)
+
+        self._right_edge = int(cfg.get("editor", "right_edge", default=80))
+        self._block_indent = int(cfg.get("editor", "block_indent", default=2))
+
+        word_wrap = bool(cfg.get("editor", "word_wrap", default=False))
+        self.toggle_word_wrap(word_wrap)
+
+        self._find_word_at_cursor = bool(cfg.get("editor", "find_word_at_cursor", default=True))
+        self._wait_time_ms = int(cfg.get("editor", "wait_time_ms", default=2000))
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        super().paintEvent(event)
+        if getattr(self, "_right_edge", 0) > 0:
+            char_w = self.fontMetrics().horizontalAdvance(' ')
+            if char_w > 0:
+                x = self.line_number_area_width() + self._right_edge * char_w - self.horizontalScrollBar().value()
+                if 0 <= x <= self.viewport().width():
+                    painter = QPainter(self.viewport())
+                    painter.setPen(QColor(128, 128, 128, 60))
+                    painter.drawLine(x, 0, x, self.viewport().height())
 
     @property
     def tab_size(self) -> int:
@@ -89,9 +143,10 @@ class CodeEditorWidget(CodeViewerWidget):
         self.ensureCursorVisible()
 
     def indent_selection(self) -> None:
-        """Indent selected block(s) by inserting tab_size spaces at the beginning of each line."""
+        """Indent selected block(s) by inserting block_indent spaces at the beginning of each line."""
         cursor = self.textCursor()
         doc = self.document()
+        indent_step = self._block_indent if getattr(self, "_block_indent", 0) > 0 else self._tab_size
 
         if not cursor.hasSelection():
             # Indent current single line at start of block
@@ -99,8 +154,8 @@ class CodeEditorWidget(CodeViewerWidget):
             try:
                 start_pos = cursor.position()
                 cursor.movePosition(QTextCursor.MoveOperation.StartOfLine)
-                cursor.insertText(" " * self._tab_size)
-                cursor.setPosition(start_pos + self._tab_size)
+                cursor.insertText(" " * indent_step)
+                cursor.setPosition(start_pos + indent_step)
             finally:
                 cursor.endEditBlock()
             self.setTextCursor(cursor)
@@ -123,7 +178,7 @@ class CodeEditorWidget(CodeViewerWidget):
         start_block_num = start_block.blockNumber()
         end_block_num = end_block.blockNumber()
 
-        indent_str = " " * self._tab_size
+        indent_str = " " * indent_step
         num_indented_blocks = 0
 
         cursor.beginEditBlock()
@@ -140,14 +195,14 @@ class CodeEditorWidget(CodeViewerWidget):
 
         # Re-establish the selection covering the shifted text
         new_cursor = QTextCursor(doc)
-        new_start = sel_start + self._tab_size
-        new_end = sel_end + (num_indented_blocks * self._tab_size)
+        new_start = sel_start + indent_step
+        new_end = sel_end + (num_indented_blocks * indent_step)
         new_cursor.setPosition(new_start)
         new_cursor.setPosition(new_end, QTextCursor.MoveMode.KeepAnchor)
         self.setTextCursor(new_cursor)
 
     def unindent_selection(self) -> None:
-        """Unindent selected block(s) by removing up to tab_size leading spaces or 1 tab per line."""
+        """Unindent selected block(s) by removing up to block_indent leading spaces or 1 tab per line."""
         cursor = self.textCursor()
         doc = self.document()
 
@@ -218,9 +273,10 @@ class CodeEditorWidget(CodeViewerWidget):
             return 0
         if text.startswith("\t"):
             return 1
+        limit = self._block_indent if getattr(self, "_block_indent", 0) > 0 else self._tab_size
         spaces = 0
         for ch in text:
-            if ch == " " and spaces < self._tab_size:
+            if ch == " " and spaces < limit:
                 spaces += 1
             else:
                 break

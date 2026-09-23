@@ -241,6 +241,7 @@ class TextPanel(BaseViewerPanel):
         # 1. Main Code & Text Viewer Widget
         self.code_viewer = CodeViewerWidget(self)
         self.code_viewer.setReadOnly(True)
+        self.code_viewer.apply_viewer_settings()
         # Backward-compatible alias
         self.text_edit = self.code_viewer
 

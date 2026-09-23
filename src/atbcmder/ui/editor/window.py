@@ -153,6 +153,7 @@ class EditorWindow(QMainWindow):
 
         # 1. Code Editor Widget
         self.code_editor = CodeEditorWidget(self)
+        self.code_editor.apply_editor_settings()
         self.text_edit = self.code_editor  # Compatibility alias
         layout.addWidget(self.code_editor, stretch=1)
 
@@ -276,7 +277,7 @@ class EditorWindow(QMainWindow):
 
         self._action_wrap = QAction(tr("&Word Wrap"), self)
         self._action_wrap.setCheckable(True)
-        self._action_wrap.setChecked(True)
+        self._action_wrap.setChecked(self.code_editor.is_word_wrap_enabled)
         self._action_wrap.setShortcut(QKeySequence("Alt+W"))
         self._action_wrap.triggered.connect(self.toggle_word_wrap)
         self._menu_view.addAction(self._action_wrap)
@@ -603,13 +604,30 @@ class EditorWindow(QMainWindow):
     # Search, Replace & Navigation
     # ------------------------------------------------------------------
 
+    def _populate_search_from_cursor(self) -> None:
+        """If find_word_at_cursor is enabled, populate search input with current word or selection."""
+        if not getattr(self.code_editor, "_find_word_at_cursor", True):
+            return
+        cursor = self.code_editor.textCursor()
+        if cursor.hasSelection():
+            text = cursor.selectedText().replace("\u2029", " ").strip()
+        else:
+            c = QTextCursor(cursor)
+            c.select(QTextCursor.SelectionType.WordUnderCursor)
+            text = c.selectedText().strip()
+        if text:
+            self.replace_bar.search_input.setText(text)
+            self.replace_bar.search_input.selectAll()
+
     def show_find(self) -> None:
         """Open the search bar in Find mode."""
+        self._populate_search_from_cursor()
         self.replace_bar.show_find()
         self._update_search_matches()
 
     def show_replace(self) -> None:
         """Open the search bar in Replace mode."""
+        self._populate_search_from_cursor()
         self.replace_bar.show_replace()
         self._update_search_matches()
 
@@ -867,15 +885,15 @@ class EditorWindow(QMainWindow):
     # View & Navigation Actions
     # ------------------------------------------------------------------
 
+    @property
+    def wait_time_ms(self) -> int:
+        """Return wait time before open in milliseconds."""
+        return getattr(self.code_editor, "_wait_time_ms", 2000)
+
     def toggle_word_wrap(self) -> None:
         """Toggle word wrap on the code editor."""
-        current = self.code_editor.lineWrapMode()
-        if current == QPlainTextEdit.LineWrapMode.NoWrap:
-            self.code_editor.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
-            self._action_wrap.setChecked(True)
-        else:
-            self.code_editor.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
-            self._action_wrap.setChecked(False)
+        self.code_editor.toggle_word_wrap(not self.code_editor.is_word_wrap_enabled)
+        self._action_wrap.setChecked(self.code_editor.is_word_wrap_enabled)
 
     def toggle_line_numbers(self, enabled: bool | None = None) -> None:
         """Toggle line numbers gutter on the code editor."""

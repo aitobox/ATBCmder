@@ -67,9 +67,6 @@ class CodeViewerWidget(QPlainTextEdit):
         self.updateRequest.connect(self.update_line_number_area)
         self.cursorPositionChanged.connect(self.highlight_current_line)
 
-        # Apply settings from config
-        self.apply_viewer_settings()
-
         # Initial layout setup
         self.update_line_number_area_width(0)
         self.highlight_current_line()
@@ -291,7 +288,7 @@ class CodeViewerWidget(QPlainTextEdit):
     def zoom_reset(self) -> None:
         """Reset the editor font size to default (12pt)."""
         current_font = self.font()
-        current_font.setPointSize(self._default_font_size)
+        current_font.setPointSize(self.DEFAULT_FONT_SIZE)
         self.setFont(current_font)
         self.update_line_number_area_width(0)
 

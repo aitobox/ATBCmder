@@ -62,13 +62,18 @@ def test_permission_dialog_fda_already_granted(mock_get_manager, _mock_sandboxed
 @_NO_FDA
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_volumes_success(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
+def test_grant_volumes_success_emits_signal(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
+    """Successful /Volumes grant emits access_granted signal."""
     mock_mgr = mock_get_manager.return_value
     granted_paths = set()
     mock_mgr.has_access_to.side_effect = lambda path: path in granted_paths
     mock_mgr.request_access.side_effect = lambda path, _dialog: not granted_paths.add(path)
+
     dialog = PermissionOnboardingDialog()
     qtbot.addWidget(dialog)
+
+    received = []
+    dialog.access_granted.connect(received.append)
 
     assert dialog.btn_volumes is not None
     qtbot.mouseClick(dialog.btn_volumes, Qt.MouseButton.LeftButton)
@@ -76,6 +81,7 @@ def test_grant_volumes_success(mock_get_manager, _mock_sandboxed, _no_fda, qtbot
     assert not dialog.btn_volumes.isEnabled()
     assert dialog.btn_volumes.text() == tr("External Disks Access Granted ✓")
     mock_mgr.request_access.assert_called_once_with("/Volumes", dialog)
+    assert received == ["/Volumes"]
 
 
 @_NO_FDA
@@ -95,6 +101,25 @@ def test_grant_volumes_failure(mock_get_manager, mock_warning, _mock_sandboxed, 
     assert dialog.btn_volumes.isEnabled()
     assert dialog.btn_volumes.text() == tr("Grant Access to External Disks (/Volumes)")
     mock_warning.assert_called_once()
+
+
+@_NO_FDA
+@patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
+@patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
+def test_grant_volumes_no_signal_on_failure(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
+    """access_granted signal must NOT be emitted when grant fails."""
+    mock_mgr = mock_get_manager.return_value
+    mock_mgr.has_access_to.return_value = False
+    mock_mgr.request_access.return_value = False
+
+    dialog = PermissionOnboardingDialog()
+    qtbot.addWidget(dialog)
+
+    received = []
+    dialog.access_granted.connect(received.append)
+    qtbot.mouseClick(dialog.btn_volumes, Qt.MouseButton.LeftButton)
+
+    assert received == []
 
 
 @_NO_FDA

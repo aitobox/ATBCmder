@@ -55,9 +55,19 @@ def is_dir_readable(path: str) -> bool:
         return False
 
 
-# TCC-protected directories that require Full Disk Access to enumerate.
-# We probe them in order; any successful scandir() proves FDA is active.
-_FDA_PROBE_DIRS: tuple[str, ...] = (
+# Probe targets for Full Disk Access detection (in priority order).
+#
+# Primary:   /Library/Application Support/com.apple.TCC/
+#   - This directory ALWAYS exists on every macOS installation.
+#   - It is protected by the TCC daemon and requires FDA to enumerate.
+#   - It is NOT inside the user's home, so it won't be confused with
+#     Security-Scoped Bookmarks.
+#
+# Fallback user-level dirs (may not exist on all machines, but if they
+# exist and are readable, FDA is confirmed):
+#   ~/Library/Mail, ~/Library/Safari, ~/Library/Messages, ~/Library/Calendars
+_FDA_PROBE_PRIMARY = "/Library/Application Support/com.apple.TCC"
+_FDA_PROBE_FALLBACKS: tuple[str, ...] = (
     os.path.expanduser("~/Library/Mail"),
     os.path.expanduser("~/Library/Safari"),
     os.path.expanduser("~/Library/Messages"),
@@ -71,14 +81,32 @@ def has_full_disk_access() -> bool:
     Full Disk Access is a macOS TCC permission that is entirely separate from
     Security-Scoped Bookmarks.  It cannot be detected via NSOpenPanel or the
     bookmark manager; the only reliable check is to attempt reading a directory
-    that is protected by TCC (e.g., ~/Library/Mail, ~/Library/Safari).
+    that is protected by TCC.
+
+    Detection strategy (in order):
+    1. ``/Library/Application Support/com.apple.TCC/`` — always present on
+       every macOS installation; protected by TCC, requires FDA to enumerate.
+    2. Per-user TCC-protected dirs (Mail, Safari, …) as fallback in case the
+       primary probe fails for an unexpected reason.
 
     Returns True even when not sandboxed, if the actual probe succeeds.
     Returns False when running on a non-Darwin platform.
     """
     if sys.platform != "darwin":
         return False
-    for probe in _FDA_PROBE_DIRS:
+
+    # Primary probe: system TCC database directory (always exists).
+    try:
+        with os.scandir(_FDA_PROBE_PRIMARY) as it:
+            next(it, None)
+        return True
+    except PermissionError:
+        pass  # FDA not granted — expected path
+    except OSError:
+        pass  # Unexpected; fall through to per-user probes
+
+    # Fallback probes: per-user TCC-protected directories.
+    for probe in _FDA_PROBE_FALLBACKS:
         if not os.path.isdir(probe):
             continue
         try:
@@ -87,6 +115,7 @@ def has_full_disk_access() -> bool:
             return True
         except (PermissionError, OSError):
             pass
+
     return False
 
 

@@ -5971,6 +5971,38 @@ class MainWindow(QMainWindow):
         from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
         dlg = PermissionOnboardingDialog(self)
         dlg.exec()
+        # After dialog closes, refresh both panels so any newly-granted access
+        # is reflected without requiring the user to navigate away and back.
+        self._refresh_panels_after_permission_grant()
+
+    def show_sandbox_fda_notice(self) -> None:
+        """Show a non-blocking status-bar notification when FDA is not yet granted.
+
+        Called on every startup in sandbox mode when has_full_disk_access() is
+        False.  Uses the active panel's status bar so it is visible but does
+        not block the user.
+        """
+        from atbcmder.core.i18n import tr
+        msg = tr(
+            "⚠ Full Disk Access not granted. "
+            "Some folders may be inaccessible. "
+            "Go to Tools → Grant Filesystem Access… to fix this."
+        )
+        panel = self.active_panel
+        if panel and hasattr(panel, "show_status_message"):
+            panel.show_status_message(msg, timeout_ms=12000)
+
+    def _refresh_panels_after_permission_grant(self) -> None:
+        """Refresh both panels so newly-granted access is visible immediately."""
+        for panel in (self.left_panel, self.right_panel):
+            if panel is None:
+                continue
+            model = panel.current_model()
+            if model:
+                try:
+                    model.refresh()
+                except Exception:  # noqa: BLE001
+                    pass
 
     def cmd_ConfigTooltip(self) -> None:
         """Toggle file tooltips."""

@@ -340,6 +340,21 @@ def main() -> None:
         dlg.exec()
         cfg.set("sandbox_first_run_done", True)
         cfg.save()
+    elif is_sandboxed():
+        # Not first run, but check FDA on every launch.
+        # If FDA is still not granted, show a non-blocking status bar reminder
+        # 800 ms after the window opens (enough time for the window to paint).
+        def _check_fda_on_startup() -> None:
+            from shiboken6 import isValid
+            if not isValid(window):
+                return
+            from .platform.macos_sandbox import has_full_disk_access
+            if not has_full_disk_access():
+                # Non-blocking: show a status-bar notice with a clickable action.
+                if hasattr(window, "show_sandbox_fda_notice"):
+                    window.show_sandbox_fda_notice()
+
+        QTimer.singleShot(800, _check_fda_on_startup)
 
     # Schedule tutorial first-run check to run 400ms after app.exec() starts,
     # ensuring the main window has fully painted and laid out before the dialog.

@@ -1,7 +1,7 @@
 """Onboarding and on-demand dialog for macOS filesystem permissions."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QDialog,
     QLabel,
@@ -17,6 +17,18 @@ from ..platform.macos_sandbox import get_bookmark_manager, has_full_disk_access,
 
 
 class PermissionOnboardingDialog(QDialog):
+    """Permission onboarding / on-demand dialog for macOS sandbox access.
+
+    Emits ``access_granted(path)`` whenever a bookmark is successfully
+    created for *path*.  Callers (e.g. FilePanel._on_load_error) connect
+    to this signal to refresh the directory listing immediately without
+    requiring the user to click Done or re-navigate.
+    """
+
+    #: Emitted after any successful NSOpenPanel bookmark grant.
+    #: The argument is the path that was granted (e.g. "/Volumes" or a specific dir).
+    access_granted = Signal(str)
+
     def __init__(
         self,
         parent: QWidget | None = None,
@@ -194,6 +206,9 @@ class PermissionOnboardingDialog(QDialog):
         mgr = get_bookmark_manager()
         if mgr.request_access("/Volumes", self):
             self._update_button_states()
+            self.access_granted.emit("/Volumes")
+            # Auto-close and let the caller refresh if it was opened from a file panel.
+            self._auto_accept_if_target_granted()
         else:
             QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
 
@@ -217,9 +232,23 @@ class PermissionOnboardingDialog(QDialog):
         granted = mgr.request_access(self.target_path, self)
         if granted:
             self._update_button_states()
+            self.access_granted.emit(self.target_path)
+            self._auto_accept_if_target_granted()
         else:
             # Re-enable button so user can try again
             if self.btn_target:
                 self.btn_target.setText(tr("Grant Access to Folder (%s)") % self.target_path)
                 self.btn_target.setEnabled(True)
             QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
+
+    def _auto_accept_if_target_granted(self) -> None:
+        """Close the dialog automatically when the target access is now granted.
+
+        Only auto-closes when the dialog was triggered by a specific path
+        (i.e., ``target_path`` is set).  When opened manually from the menu
+        without a path, the user may want to grant multiple permissions so
+        we leave it open and let them click Done.
+        """
+        if self.target_path:
+            # Brief delay so the user can see the "✓ Granted" button state.
+            QTimer.singleShot(400, self.accept)

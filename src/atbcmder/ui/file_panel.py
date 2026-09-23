@@ -2323,10 +2323,21 @@ class FilePanel(QWidget):
 
                 from .permission_onboarding import PermissionOnboardingDialog
                 dlg = PermissionOnboardingDialog(self, target_path=path)
+
+                # Auto-refresh as soon as access is granted (the dialog auto-closes
+                # 400 ms later, but the refresh fires as soon as the signal is emitted).
+                def _on_access_granted(granted_path: str) -> None:
+                    m = self.current_model()
+                    if m and is_dir_readable(m.current_path):
+                        m.refresh()
+
+                dlg.access_granted.connect(_on_access_granted)
                 dlg.exec()
 
+                # Also refresh after dialog closes in case access became available
+                # via a path that did not emit access_granted (e.g. user granted FDA
+                # and restarted while the dialog was still open).
                 if is_dir_readable(path):
-                    # Access granted → retry loading.
                     model.refresh()
                     return
 

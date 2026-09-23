@@ -1276,16 +1276,18 @@ class ATBTabBar(QTabBar):
         if event.button() == Qt.MouseButton.LeftButton and panel:
             pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
             tab_idx = self.tabAt(pos)
+            cfg = Config()
             if tab_idx < 0:
+                # Double-click on empty tab bar area always opens a new tab
                 panel.activate()
                 path = panel.current_model().current_path if panel.current_model() else ""
                 panel.add_tab(path)
                 event.accept()
                 return
             else:
-                cfg = Config()
+                # Double-click on a tab
+                close_on_dbl = cfg.get("tabs", "close_on_doubleclick", default=True)
                 action = cfg.get("tabs", "action_on_double_click", default="favorite_tabs")
-                close_on_dbl = cfg.get("tabs", "close_on_doubleclick", default=False)
                 if close_on_dbl or action == "close_tab":
                     panel.activate()
                     panel.close_tab(tab_idx)
@@ -1298,6 +1300,9 @@ class ATBTabBar(QTabBar):
                         win.cmd_LoadFavoriteTabs()
                         event.accept()
                         return
+                elif action == "do_nothing":
+                    event.accept()
+                    return
         super().mouseDoubleClickEvent(event)
 
     def tabLayoutChange(self) -> None:
@@ -1597,6 +1602,7 @@ class FilePanel(QWidget):
 
         # Init first tab
         self.add_tab(initial_path)
+        self.apply_tab_settings()
         
         # Set focus proxy
         self.setFocusProxy(self.tab_widget)
@@ -2065,22 +2071,82 @@ class FilePanel(QWidget):
         tab = self.current_tab()
         return tab.view if tab else None
 
-    def _get_tab_title(self, path: str) -> str:
+    def _update_tab_bar_visibility(self) -> None:
+        """Update tab bar visibility according to 'always_visible' setting."""
+        always = self._cfg.get("tabs", "always_visible", default=True)
+        if not always:
+            self.tab_widget.tabBar().setVisible(len(self.tabs) > 1)
+        else:
+            self.tab_widget.tabBar().setVisible(True)
+
+    def apply_tab_settings(self) -> None:
+        """Apply all tab-related settings from Config (position, visibility, titles)."""
+        pos = self._cfg.get("tabs", "position", default="top")
+        if pos == "bottom":
+            self.tab_widget.setTabPosition(QTabWidget.TabPosition.South)
+        else:
+            self.tab_widget.setTabPosition(QTabWidget.TabPosition.North)
+        self._update_tab_bar_visibility()
+        self.update_tab_titles()
+
+    def update_tab_titles(self) -> None:
+        """Refresh displayed titles of all tabs respecting limit and asterisk."""
+        for i, tab in enumerate(self.tabs):
+            path = (tab.model.current_path if (tab.model and tab.model.current_path) else "") or getattr(tab, "initial_path", "")
+            self.tab_widget.setTabText(i, self._get_tab_title(path, tab=tab))
+
+    def _get_tab_title(self, path: str, tab: FilePanelTab | None = None) -> str:
         if not path:
             return ""
         if path.startswith("search://"):
             sub = path[len("search://"):].strip()
-            return tr("Search Results") if not sub or sub == "Search Results" else sub
-        clean_path = path.rstrip("/")
-        if clean_path.startswith("vfs://"):
-            name = os.path.basename(clean_path)
-            if name and not name.endswith(":") and not name.startswith("vfs:"):
-                return name
-            return clean_path
-        clean_path = path.rstrip(os.sep)
-        return os.path.basename(clean_path) or path
+            title = tr("Search Results") if not sub or sub == "Search Results" else sub
+        else:
+            clean_path = path.rstrip("/")
+            if clean_path.startswith("vfs://"):
+                name = os.path.basename(clean_path)
+                if name and not name.endswith(":") and not name.startswith("vfs:"):
+                    title = name
+                else:
+                    title = clean_path
+            else:
+                clean_path = path.rstrip(os.sep)
+                title = os.path.basename(clean_path) or path
 
-    def add_tab(self, path: str, tab_state: TabState | None = None) -> None:
+        limit = self._cfg.get("tabs", "limit", default=32)
+        try:
+            limit = int(limit)
+        except (ValueError, TypeError):
+            limit = 32
+        if limit > 0 and len(title) > limit:
+            title = title[:limit] + ".."
+
+        if tab and getattr(tab, "lock_mode", "normal") != "normal":
+            if self._cfg.get("tabs", "show_asterisk_for_locked", default=True):
+                title = f"*{title}"
+
+        return title
+
+    def add_tab(self, path: str, tab_state: TabState | None = None, reuse_existing: bool = False) -> None:
+        # Check if an existing unlocked tab can be reused
+        if (
+            reuse_existing
+            and tab_state is None
+            and self._cfg.get("tabs", "reuse_tab_when_possible", default=True)
+            and path
+            and not path.startswith("search://")
+        ):
+            norm_target = os.path.normpath(path)
+            for existing_tab in self.tabs:
+                if (
+                    getattr(existing_tab, "lock_mode", "normal") == "normal"
+                    and existing_tab.model
+                ):
+                    existing_path = (existing_tab.model.current_path if (existing_tab.model and existing_tab.model.current_path) else "") or getattr(existing_tab, "initial_path", "")
+                    if existing_path and os.path.normpath(existing_path) == norm_target:
+                        self.tab_widget.setCurrentWidget(existing_tab)
+                        return
+
         tab = FilePanelTab(path, self, side=self._side, tab_state=tab_state)
             
         tab.path_changed.connect(self._on_tab_path_changed)
@@ -2097,12 +2163,13 @@ class FilePanel(QWidget):
         tab.model_error.connect(lambda msg, t=tab: self._on_tab_model_error(t, msg))
         
         self.tabs.append(tab)
-        title = self._get_tab_title(path)
+        title = self._get_tab_title(path, tab=tab)
         self.tab_widget.addTab(tab, title)
         idx = self.tab_widget.indexOf(tab)
         if idx >= 0:
             self.tab_widget.setTabToolTip(idx, path)
         self.tab_widget.setCurrentWidget(tab)
+        self._update_tab_bar_visibility()
 
     def add_search_results_tab(self, filepaths: list[str], title: str = "Search Results") -> None:
         """Create a new tab and populate it with search results."""
@@ -2133,6 +2200,7 @@ class FilePanel(QWidget):
         if idx >= 0:
             self.tab_widget.setTabToolTip(idx, f"{len(filepaths)} files")
         self.tab_widget.setCurrentWidget(tab)
+        self._update_tab_bar_visibility()
         tab.model.set_search_results(filepaths, search_name=title)
 
     def _on_tab_status_changed(self, tab: FilePanelTab, msg: str) -> None:
@@ -2209,16 +2277,31 @@ class FilePanel(QWidget):
                 return
         super().dropEvent(event)
 
-    def close_tab(self, index: int) -> None:
+    def close_tab(self, index: int, skip_confirm: bool = False) -> bool:
         if not (0 <= index < len(self.tabs)):
-            return
+            return False
         if len(self.tabs) <= 1:
-            return  # Keep at least one tab
+            return False  # Keep at least one tab
+        tab = self.tabs[index]
+        if not skip_confirm and getattr(tab, "lock_mode", "normal") != "normal":
+            if self._cfg.get("tabs", "confirm_close_locked", default=True):
+                title = self.tab_widget.tabText(index)
+                res = QMessageBox.question(
+                    self,
+                    tr("Close Locked Tab"),
+                    tr("Tab '%s' is locked. Do you really want to close it?") % title,
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.No,
+                )
+                if res != QMessageBox.StandardButton.Yes:
+                    return False
         tab = self.tabs.pop(index)
         self.tab_widget.removeTab(index)
         if getattr(tab, "model", None):
             tab.model.shutdown()
         tab.deleteLater()
+        self._update_tab_bar_visibility()
+        return True
 
     def collect_state(self) -> PanelState:
         tabs_state = [tab.collect_tab_state() for tab in self.tabs]
@@ -2230,7 +2313,7 @@ class FilePanel(QWidget):
     def restore_state(self, state: PanelState) -> None:
         # Close extra tabs, keeping at least 1 to avoid destruction
         while len(self.tabs) > 1:
-            self.close_tab(len(self.tabs) - 1)
+            self.close_tab(len(self.tabs) - 1, skip_confirm=True)
 
         if not state.tabs:
             return
@@ -2285,7 +2368,7 @@ class FilePanel(QWidget):
         sender = self.sender()
         if sender in self.tabs:
             idx = self.tabs.index(sender)
-            self.tab_widget.setTabText(idx, self._get_tab_title(path))
+            self.tab_widget.setTabText(idx, self._get_tab_title(path, tab=sender))
             self.tab_widget.setTabToolTip(idx, path)
             if sender == self.current_tab():
                 self.path_edit.setText(path)

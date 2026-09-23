@@ -1,0 +1,207 @@
+"""Unit tests for Folder Tabs settings (Issue #10)."""
+from __future__ import annotations
+
+import os
+from unittest.mock import patch, MagicMock
+from PySide6.QtCore import Qt, QPoint
+from PySide6.QtWidgets import QTabWidget, QMessageBox
+
+from atbcmder.core.config import Config
+from atbcmder.ui.file_panel import FilePanel
+
+
+def test_tab_bar_always_visible(qtbot, tmp_path):
+    """Test always_visible setting controls single-tab bar visibility."""
+    cfg = Config()
+    cfg.set("tabs", "always_visible", True)
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.show()
+
+    # With always_visible=True and 1 tab, tab bar is visible
+    assert panel.tab_widget.tabBar().isVisible() is True
+
+    # With always_visible=False and 1 tab, tab bar is hidden
+    cfg.set("tabs", "always_visible", False)
+    panel.apply_tab_settings()
+    assert panel.tab_widget.tabBar().isVisible() is False
+
+    # Adding a second tab makes it visible even if always_visible=False
+    dir2 = tmp_path / "sub2"
+    dir2.mkdir()
+    panel.add_tab(str(dir2))
+    assert panel.tab_widget.tabBar().isVisible() is True
+
+    # Closing the second tab hides it again
+    panel.close_tab(1, skip_confirm=True)
+    assert panel.tab_widget.tabBar().isVisible() is False
+
+
+def test_tab_position_setting(qtbot, tmp_path):
+    """Test tabs/position setting applies Top vs Bottom position."""
+    cfg = Config()
+    cfg.set("tabs", "position", "top")
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    assert panel.tab_widget.tabPosition() == QTabWidget.TabPosition.North
+
+    cfg.set("tabs", "position", "bottom")
+    panel.apply_tab_settings()
+    assert panel.tab_widget.tabPosition() == QTabWidget.TabPosition.South
+
+    cfg.set("tabs", "position", "top")
+    panel.apply_tab_settings()
+    assert panel.tab_widget.tabPosition() == QTabWidget.TabPosition.North
+
+
+def test_tab_limit_setting(qtbot, tmp_path):
+    """Test tabs/limit truncates long tab names."""
+    cfg = Config()
+    cfg.set("tabs", "limit", 8)
+
+    long_dir = tmp_path / "very_long_directory_name_here"
+    long_dir.mkdir()
+
+    panel = FilePanel(str(long_dir))
+    qtbot.addWidget(panel)
+
+    # Initial title should be truncated to 8 chars + '..'
+    title = panel.tab_widget.tabText(0)
+    assert len(title) == 10
+    assert title.endswith("..")
+    assert title.startswith("very_lon")
+
+
+def test_tab_locked_asterisk_setting(qtbot, tmp_path):
+    """Test tabs/show_asterisk_for_locked setting."""
+    cfg = Config()
+    cfg.set("tabs", "show_asterisk_for_locked", True)
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    tab = panel.tabs[0]
+    tab.lock_mode = "locked"
+    panel.update_tab_titles()
+
+    title = panel.tab_widget.tabText(0)
+    assert title.startswith("*")
+
+    cfg.set("tabs", "show_asterisk_for_locked", False)
+    panel.update_tab_titles()
+    title = panel.tab_widget.tabText(0)
+    assert not title.startswith("*")
+
+
+def test_tab_reuse_when_possible(qtbot, tmp_path):
+    """Test tabs/reuse_tab_when_possible setting."""
+    cfg = Config()
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    dir1 = tmp_path / "dir1"
+    dir1.mkdir()
+    panel.add_tab(str(dir1))
+    assert len(panel.tabs) == 2
+    assert panel.tab_widget.currentIndex() == 1
+
+    # Switch back to first tab
+    panel.tab_widget.setCurrentIndex(0)
+
+    # When reuse_tab_when_possible=True, adding dir1 again focuses tab 1 without adding a 3rd tab
+    cfg.set("tabs", "reuse_tab_when_possible", True)
+    panel.add_tab(str(dir1), reuse_existing=True)
+    assert len(panel.tabs) == 2
+    assert panel.tab_widget.currentIndex() == 1
+
+    # When reuse_tab_when_possible=False, adding dir1 creates a 3rd tab
+    cfg.set("tabs", "reuse_tab_when_possible", False)
+    panel.add_tab(str(dir1), reuse_existing=True)
+    assert len(panel.tabs) == 3
+
+
+def test_confirm_close_locked_tab(qtbot, tmp_path):
+    """Test tabs/confirm_close_locked setting."""
+    cfg = Config()
+    cfg.set("tabs", "confirm_close_locked", True)
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    dir2 = tmp_path / "sub2"
+    dir2.mkdir()
+    panel.add_tab(str(dir2))
+    assert len(panel.tabs) == 2
+
+    # Lock the second tab
+    panel.tabs[1].lock_mode = "locked"
+
+    # User cancels dialog -> not closed
+    with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No) as mock_q:
+        closed = panel.close_tab(1)
+        assert closed is False
+        assert len(panel.tabs) == 2
+        mock_q.assert_called_once()
+
+    # User confirms dialog -> closed
+    with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes) as mock_q:
+        closed = panel.close_tab(1)
+        assert closed is True
+        assert len(panel.tabs) == 1
+        mock_q.assert_called_once()
+
+
+def test_confirm_close_all_tabs(qtbot, tmp_path):
+    """Test tabs/confirm_close_all setting in MainWindow."""
+    from atbcmder.ui.main_window import MainWindow
+
+    cfg = Config()
+    cfg.set("tabs", "confirm_close_all", True)
+
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    panel = win.active_panel
+    dir2 = tmp_path / "sub2"
+    dir2.mkdir()
+    panel.add_tab(str(dir2))
+    assert len(panel.tabs) == 2
+
+    # User cancels dialog -> tabs remain
+    with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No) as mock_q:
+        win.cmd_CloseAllTabs()
+        assert len(panel.tabs) == 2
+        mock_q.assert_called_once()
+
+    # User confirms dialog -> all extra tabs closed
+    with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes) as mock_q:
+        win.cmd_CloseAllTabs()
+        assert len(panel.tabs) == 1
+        mock_q.assert_called_once()
+
+
+def test_double_click_close_tab(qtbot, tmp_path):
+    """Test tabs/close_on_doubleclick closes the tab."""
+    cfg = Config()
+    cfg.set("tabs", "close_on_doubleclick", True)
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    dir2 = tmp_path / "sub2"
+    dir2.mkdir()
+    panel.add_tab(str(dir2))
+    assert len(panel.tabs) == 2
+
+    # Simulate double click on tab 1
+    tab_rect = panel.tab_bar.tabRect(1)
+    event = MagicMock()
+    event.button.return_value = Qt.MouseButton.LeftButton
+    event.position.return_value = MagicMock(toPoint=lambda: tab_rect.center())
+    event.pos.return_value = tab_rect.center()
+
+    panel.tab_bar.mouseDoubleClickEvent(event)
+    assert len(panel.tabs) == 1

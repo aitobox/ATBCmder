@@ -3330,8 +3330,22 @@ class MainWindow(QMainWindow):
 
     def cmd_CloseAllTabs(self) -> None:
         panel = self.active_panel
+        if len(panel.tabs) <= 1:
+            return
+        if self._cfg.get("tabs", "confirm_close_all", default=True):
+            res = QMessageBox.question(
+                self,
+                tr("Close All Tabs"),
+                tr("Do you really want to close all tabs?"),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if res != QMessageBox.StandardButton.Yes:
+                return
         while len(panel.tabs) > 1:
-            panel.close_tab(1)
+            closed = panel.close_tab(1)
+            if not closed:
+                break
 
     def cmd_CloseDuplicateTabs(self) -> None:
         panel = self.active_panel
@@ -3400,7 +3414,8 @@ class MainWindow(QMainWindow):
             if row >= 0:
                 entry = model.entry_at(row)
                 if entry and entry.is_dir:
-                    self.active_panel.add_tab(entry.path)
+                    reuse = self._cfg.get("tabs", "reuse_tab_when_possible", default=True)
+                    self.active_panel.add_tab(entry.path, reuse_existing=reuse)
 
     def cmd_CopyAllTabsToOpposite(self) -> None:
         source = self.active_panel
@@ -3433,6 +3448,8 @@ class MainWindow(QMainWindow):
         tab = panel.current_tab()
         if tab:
             tab.lock_mode = "normal"
+            if hasattr(panel, "update_tab_titles"):
+                panel.update_tab_titles()
 
     def cmd_SetTabOptionLock(self) -> None:
         """Lock current tab — allow navigation but path cannot be changed."""
@@ -3440,6 +3457,8 @@ class MainWindow(QMainWindow):
         tab = panel.current_tab()
         if tab:
             tab.lock_mode = "locked"
+            if hasattr(panel, "update_tab_titles"):
+                panel.update_tab_titles()
 
     def cmd_SetTabOptionLockWithSubdirs(self) -> None:
         """Lock tab with subdirs — allow subdir navigation, no path change above lock."""
@@ -3447,6 +3466,8 @@ class MainWindow(QMainWindow):
         tab = panel.current_tab()
         if tab:
             tab.lock_mode = "locked_with_subdirs"
+            if hasattr(panel, "update_tab_titles"):
+                panel.update_tab_titles()
 
     def cmd_SetTabOptionLockNoNavigation(self) -> None:
         """Fully lock tab — no navigation at all."""
@@ -3454,6 +3475,8 @@ class MainWindow(QMainWindow):
         tab = panel.current_tab()
         if tab:
             tab.lock_mode = "locked_no_nav"
+            if hasattr(panel, "update_tab_titles"):
+                panel.update_tab_titles()
 
 
     def cmd_View(self) -> None:
@@ -4364,6 +4387,8 @@ class MainWindow(QMainWindow):
                         tab.model.apply_auto_refresh_config()
 
                 panel.quick_search_overlay.load_options()
+                if hasattr(panel, "apply_tab_settings"):
+                    panel.apply_tab_settings()
                 view = panel.current_view()
                 if view is not None and hasattr(view, "_apply_column_widths"):
                     view._apply_column_widths()

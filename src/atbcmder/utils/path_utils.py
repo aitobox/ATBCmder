@@ -17,17 +17,76 @@ variable notations in a path string:
 All other ``%…%`` tokens are looked up in ``os.environ``; unrecognised
 tokens are left unchanged so that broken config values don't silently
 explode into empty strings.
+
+Notes
+-----
+On macOS, when running inside the App Sandbox, ``os.path.expanduser("~")``
+and ``Path.home()`` resolve to the container Data directory
+(``~/Library/Containers/<bundle-id>/Data``) rather than the real user home
+directory.  Use :func:`real_home` instead of those calls whenever you need
+the actual user home directory (e.g. for panel navigation, sidebar bookmarks,
+or path expansion).
 """
 from __future__ import annotations
 
 import getpass
 import os
 import re
+import sys
 import tempfile
 from functools import lru_cache
 from pathlib import Path
 
 _PERCENT_VAR_RE = re.compile(r"%([^%]+)%")
+
+
+def real_home() -> str:
+    """Return the real user home directory, bypassing macOS sandbox remapping.
+
+    Inside the macOS App Sandbox ``os.path.expanduser("~")`` and
+    ``Path.home()`` return the container Data directory instead of the
+    actual home directory (e.g. ``/Users/alice/Library/Containers/…/Data``).
+    This function queries the ``passwd`` database directly, which always
+    contains the real home directory regardless of sandbox state.
+
+    On non-sandboxed systems or when outside Darwin, this returns
+    ``os.path.expanduser("~")``.
+
+    Returns:
+        Absolute path to the real user home directory as a string.
+    """
+    if sys.platform == "darwin":
+        if "APP_SANDBOX_CONTAINER_ID" in os.environ or "/Library/Containers/" in os.environ.get("HOME", ""):
+            try:
+                import pwd  # noqa: PLC0415 – available on all POSIX systems
+                pw_entry = pwd.getpwuid(os.getuid())
+                real = pw_entry.pw_dir
+                if real and os.path.isdir(real):
+                    return real
+            except Exception:  # noqa: BLE001 – fall through gracefully
+                pass
+    return os.path.expanduser("~")
+
+
+def expand_user(path: str) -> str:
+    """Expand ``~`` and ``~/…`` constructions using :func:`real_home`.
+
+    Ensures that ``~`` and ``~/…`` resolve to the actual user home directory
+    instead of the macOS App Sandbox container Data directory.
+
+    Args:
+        path: Path string possibly starting with ``~``.
+
+    Returns:
+        Expanded path string.
+    """
+    if not path:
+        return path
+    if path == "~" or path == "~/" or path == "~\\":
+        return real_home()
+    if path.startswith("~/") or path.startswith("~\\"):
+        return os.path.join(real_home(), path[2:])
+    return os.path.expanduser(path)
 
 
 @lru_cache(maxsize=1)
@@ -51,7 +110,7 @@ def _config_dir() -> str:
 
 def _build_builtins() -> dict[str, str]:
     """Build the table of built-in ``%VAR%`` replacements."""
-    home = str(Path.home())
+    home = real_home()
     tmp = tempfile.gettempdir()
     cfg = _config_dir()
     commander = _commander_path()
@@ -82,7 +141,7 @@ def expand_path(path: str) -> str:
     The expansion order is:
     1. ``%VAR%`` built-in ATBCmder variables (highest priority)
     2. ``%VAR%`` from ``os.environ`` (fallback for unknown tokens)
-    3. ``~`` / ``~/…`` via :func:`os.path.expanduser`
+    3. ``~`` / ``~/…`` via :func:`expand_user`
     4. ``$VAR`` / ``${VAR}`` via :func:`os.path.expandvars`
 
     Unrecognised ``%VAR%`` tokens are left unchanged.
@@ -112,9 +171,15 @@ def expand_path(path: str) -> str:
     path = _PERCENT_VAR_RE.sub(_replace_percent, path)
 
     # 3 — ~ expansion
-    path = os.path.expanduser(path)
+    path = expand_user(path)
 
     # 4 — $VAR / ${VAR} expansion
+    # In macOS App Sandbox, $HOME in os.environ points to the container Data directory.
+    # Replace $HOME / ${HOME} with real_home() if it was remapped.
+    home = real_home()
+    if home != os.environ.get("HOME"):
+        path = re.sub(r"\$(?:HOME\b|\{HOME\})", home, path)
+
     path = os.path.expandvars(path)
 
     return path

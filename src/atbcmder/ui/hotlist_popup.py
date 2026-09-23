@@ -1,11 +1,16 @@
 import os
 import posixpath
-from PySide6.QtWidgets import QFrame, QVBoxLayout, QLineEdit, QListWidget, QListWidgetItem, QPushButton, QWidget, QHBoxLayout, QApplication
+from PySide6.QtWidgets import (
+    QFrame, QVBoxLayout, QLineEdit, QListWidget, QListWidgetItem,
+    QPushButton, QWidget, QHBoxLayout, QApplication
+)
 from PySide6.QtCore import Qt, Signal, QEvent, QObject
+from PySide6.QtGui import QMouseEvent, QShowEvent, QHideEvent, QCloseEvent, QInputMethodEvent
 from atbcmder.core.i18n import tr
 from atbcmder.core.hotlist_config import HotlistConfig
 from .icons import get_symbol_icon
 from .empty_state import EmptyStateWidget
+
 
 class HotlistPopup(QFrame):
     navigate_requested = Signal(str)
@@ -13,14 +18,34 @@ class HotlistPopup(QFrame):
 
     def __init__(self, cfg: HotlistConfig | None = None, current_path: str = "", parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setWindowFlags(Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
+        # On macOS, Qt.WindowType.Popup prevents the window from becoming a Key Window
+        # (canBecomeKeyWindow returns False), which completely disconnects the macOS
+        # Text Services Manager / IME, preventing Chinese/CJK input.
+        # Qt.WindowType.Tool allows canBecomeKeyWindow=True and full IME composition.
+        self.setWindowFlags(Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.setAttribute(Qt.WidgetAttribute.WA_InputMethodEnabled)
         self.setMinimumWidth(320)
+        self.setObjectName("hotlistPopup")
+        
         self._cfg = cfg if isinstance(cfg, HotlistConfig) else HotlistConfig()
         self._current_path = current_path
+        self._anchor_widget: QWidget | None = None
+        self._is_composing: bool = False
+        self._app_filter_installed: bool = False
+        self.destroyed.connect(lambda: self._remove_app_filter())
         
+        # Stylize the popup card with border and background
+        self.setStyleSheet("""
+            QFrame#hotlistPopup {
+                background-color: palette(window);
+                border: 1px solid palette(mid);
+                border-radius: 8px;
+            }
+        """)
+
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(6, 6, 6, 6)
+        layout.setContentsMargins(8, 8, 8, 8)
         layout.setSpacing(6)
         
         self.search_edit = QLineEdit()
@@ -57,7 +82,6 @@ class HotlistPopup(QFrame):
         self.btn_config.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_config.clicked.connect(self._on_configure)
         
-        # Add visual stylesheets so focus is OBVIOUS even on macOS
         focus_style = """
             QPushButton:focus {
                 border: 2px solid palette(highlight);
@@ -99,13 +123,13 @@ class HotlistPopup(QFrame):
             self.list_widget.setCurrentRow(0)
             
     def _filter_list(self, text: str) -> None:
-        text = text.lower()
+        text = text.casefold()
         first_visible = None
         visible_count = 0
         for i in range(self.list_widget.count()):
             item = self.list_widget.item(i)
-            path = str(item.data(Qt.ItemDataRole.UserRole)).lower()
-            name = str(item.data(Qt.ItemDataRole.UserRole + 1)).lower()
+            path = str(item.data(Qt.ItemDataRole.UserRole)).casefold()
+            name = str(item.data(Qt.ItemDataRole.UserRole + 1)).casefold()
             matches = (text in path) or (text in name)
             item.setHidden(not matches)
             if matches:
@@ -132,9 +156,88 @@ class HotlistPopup(QFrame):
         self.navigate_requested.emit(path)
         self.close()
 
+    def showEvent(self, event: QShowEvent) -> None:
+        super().showEvent(event)
+        self.activateWindow()
+        self.raise_()
+        if not self._app_filter_installed:
+            app = QApplication.instance()
+            if app:
+                app.installEventFilter(self)
+                self._app_filter_installed = True
+
+    def hideEvent(self, event: QHideEvent) -> None:
+        self._remove_app_filter()
+        super().hideEvent(event)
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        self._remove_app_filter()
+        super().closeEvent(event)
+
+    def _remove_app_filter(self) -> None:
+        if getattr(self, "_app_filter_installed", False):
+            self._app_filter_installed = False
+            app = QApplication.instance()
+            if app:
+                try:
+                    app.removeEventFilter(self)
+                except Exception:
+                    pass
+
+    def __del__(self) -> None:
+        try:
+            self._remove_app_filter()
+        except Exception:
+            pass
+
+    def changeEvent(self, event: QEvent) -> None:
+        """Dismiss popup when active window focus is lost to another application."""
+        if event.type() == QEvent.Type.ActivationChange:
+            if not self.isActiveWindow() and not getattr(self, "_is_composing", False):
+                self.close()
+        super().changeEvent(event)
+
     def eventFilter(self, obj: QObject, event: QEvent) -> bool:
+        # 1. Global outside-click and app-deactivate detection via app filter
+        if event.type() == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
+            global_pos = event.globalPosition().toPoint()
+            # If clicking inside this popup, let the click proceed naturally
+            if self.isVisible() and self.frameGeometry().contains(global_pos):
+                return False
+            # If clicking the anchor button that opened this popup, consume and close
+            if (
+                getattr(self, "_anchor_widget", None)
+                and self._anchor_widget.isVisible()
+                and self._anchor_widget.rect().contains(
+                    self._anchor_widget.mapFromGlobal(global_pos)
+                )
+            ):
+                self.close()
+                return True
+            # If clicking outside popup, dismiss popup and let click propagate
+            if self.isVisible():
+                self.close()
+                return False
+
+        if event.type() == QEvent.Type.ApplicationDeactivate:
+            self.close()
+            return False
+
+        # 2. Track IME composition on the search edit
+        if obj == self.search_edit and event.type() == QEvent.Type.InputMethod:
+            if isinstance(event, QInputMethodEvent):
+                self._is_composing = bool(event.preeditString())
+
+        # 3. Key press handling
         if event.type() == QEvent.Type.KeyPress:
             key = event.key()
+
+            # Escape dismisses popup unless IME is actively composing
+            if key == Qt.Key.Key_Escape:
+                if not getattr(self, "_is_composing", False):
+                    self.close()
+                    return True
+
             if obj == self.search_edit:
                 modifiers = event.modifiers()
                 has_cmd_or_ctrl = bool(modifiers & (Qt.KeyboardModifier.MetaModifier | Qt.KeyboardModifier.ControlModifier))
@@ -149,7 +252,12 @@ class HotlistPopup(QFrame):
                             self.list_widget.setCurrentRow(self.list_widget.count() - 1)
                         return True
 
-                if key in (Qt.Key.Key_Up, Qt.Key.Key_Down, Qt.Key.Key_PageUp, Qt.Key.Key_PageDown, Qt.Key.Key_Home, Qt.Key.Key_End):
+                # Only redirect navigation keys to list when IME is NOT composing
+                if not getattr(self, "_is_composing", False) and key in (
+                    Qt.Key.Key_Up, Qt.Key.Key_Down,
+                    Qt.Key.Key_PageUp, Qt.Key.Key_PageDown,
+                    Qt.Key.Key_Home, Qt.Key.Key_End,
+                ):
                     self.list_widget.keyPressEvent(event)
                     return True
                 
@@ -195,6 +303,9 @@ class HotlistPopup(QFrame):
         return super().eventFilter(obj, event)
 
     def _on_search_return_pressed(self) -> None:
+        if getattr(self, "_is_composing", False):
+            return
+
         current = self.list_widget.currentItem()
         if current and not current.isHidden():
             self._on_item_activated(current)
@@ -227,7 +338,17 @@ class HotlistPopup(QFrame):
         self.close()
         
     def show_below(self, widget: QWidget) -> None:
+        self._anchor_widget = widget
         pos = widget.mapToGlobal(widget.rect().bottomLeft())
+        screen = widget.screen() or QApplication.primaryScreen()
+        if screen:
+            geo = screen.availableGeometry()
+            if pos.x() + self.width() > geo.right():
+                pos.setX(max(geo.left(), geo.right() - self.width() - 5))
+            if pos.y() + self.height() > geo.bottom():
+                pos.setY(max(geo.top(), widget.mapToGlobal(widget.rect().topLeft()).y() - self.height()))
         self.move(pos)
         self.show()
+        self.raise_()
+        self.activateWindow()
         self.search_edit.setFocus()

@@ -142,3 +142,36 @@ def test_mixed_tilde_and_dollar():
 def test_percent_home_in_subpath():
     result = expand_path("%HOME%/Downloads")
     assert result == os.path.join(HOME, "Downloads")
+
+
+# ---------------------------------------------------------------------------
+# macOS Sandbox simulated expansion
+# ---------------------------------------------------------------------------
+
+def test_sandbox_tilde_expands_to_real_user_home():
+    """In macOS App Sandbox, ~ and %HOME% and $HOME must expand to real user home."""
+    from collections import namedtuple
+    from unittest.mock import MagicMock
+    from atbcmder.utils.path_utils import real_home, expand_user
+
+    fake_pw = namedtuple("struct_passwd", ["pw_dir"])("/Users/fakeuser")
+    container_home = "/Users/fakeuser/Library/Containers/com.aitobox.atbcmder/Data"
+
+    with patch.dict(os.environ, {
+        "APP_SANDBOX_CONTAINER_ID": "com.aitobox.atbcmder",
+        "HOME": container_home,
+    }):
+        with patch("sys.platform", "darwin"):
+            with patch("pwd.getpwuid", return_value=fake_pw):
+                with patch("os.path.isdir", side_effect=lambda p: p == "/Users/fakeuser" or os.path.isdir(p)):
+                    assert real_home() == "/Users/fakeuser"
+                    assert expand_user("~") == "/Users/fakeuser"
+                    assert expand_user("~/") == "/Users/fakeuser"
+                    assert expand_user("~/Downloads") == "/Users/fakeuser/Downloads"
+                    assert expand_path("~") == "/Users/fakeuser"
+                    assert expand_path("~/") == "/Users/fakeuser"
+                    assert expand_path("~/Documents") == "/Users/fakeuser/Documents"
+                    assert expand_path("%HOME%/Desktop") == "/Users/fakeuser/Desktop"
+                    assert expand_path("$HOME/Pictures") == "/Users/fakeuser/Pictures"
+                    assert expand_path("${HOME}/Pictures") == "/Users/fakeuser/Pictures"
+

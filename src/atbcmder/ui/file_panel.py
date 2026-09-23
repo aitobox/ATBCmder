@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QTableView, QHeaderView, QLabel, QMenu, QMessageBox,
     QInputDialog, QAbstractItemView, QToolButton, QComboBox,
     QStackedWidget, QSplitter, QApplication, QSizePolicy, QProgressBar,
-    QStyle, QRubberBand, QFrame
+    QStyle, QRubberBand, QFrame, QToolTip, QStyleOptionViewItem
 )
 
 from ..core.config import Config
@@ -125,6 +125,8 @@ class FileTableView(QTableView):
         # Connect signals
         self.doubleClicked.connect(self._on_double_clicked)
         self.selectionModel().currentChanged.connect(self._on_current_changed)
+        self.verticalScrollBar().valueChanged.connect(lambda *_: QToolTip.hideText())
+        self.horizontalScrollBar().valueChanged.connect(lambda *_: QToolTip.hideText())
 
         self._right_click_timer = QTimer(self)
         self._right_click_timer.setSingleShot(True)
@@ -197,6 +199,7 @@ class FileTableView(QTableView):
     def focusOutEvent(self, event: QEvent) -> None:
         self._header_mouse_pressed = False
         super().focusOutEvent(event)
+        QToolTip.hideText()
         model = self.model()
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(False)
@@ -210,9 +213,49 @@ class FileTableView(QTableView):
             entry = self.model().entry_at(current.row())
             if entry:
                 self.active_item_changed.emit(str(entry.path))
+            self._check_and_show_selection_tooltip(current)
         else:
             self.model().set_active_row(-1)
             self._anchor_row = -1
+            QToolTip.hideText()
+
+    def _check_and_show_selection_tooltip(self, index: QModelIndex | None = None) -> None:
+        if index is None:
+            index = self.currentIndex()
+        if not index.isValid():
+            QToolTip.hideText()
+            return
+
+        name_idx = index.siblingAtColumn(0) if hasattr(index, "siblingAtColumn") else self.model().index(index.row(), 0)
+        m = self.model()
+        entry = None
+        if hasattr(m, "entry_at"):
+            entry = m.entry_at(name_idx.row())
+        elif hasattr(m, "data"):
+            entry = m.data(name_idx, Qt.ItemDataRole.UserRole)
+
+        if not entry or getattr(entry, "name", "") == "..":
+            QToolTip.hideText()
+            return
+
+        rect = self.visualRect(name_idx)
+        if not rect.isValid() or rect.width() <= 0:
+            QToolTip.hideText()
+            return
+
+        opt = QStyleOptionViewItem()
+        self.initViewItemOption(opt)
+        opt.rect = rect
+        delegate = self.itemDelegate(name_idx) or self.itemDelegate()
+        if delegate:
+            needed_w = delegate.sizeHint(opt, name_idx).width()
+            if needed_w > rect.width():
+                full_text = str(name_idx.data(Qt.ItemDataRole.DisplayRole) or entry.name or "")
+                if full_text:
+                    global_pos = self.viewport().mapToGlobal(rect.bottomLeft() + QPoint(8, 2))
+                    QToolTip.showText(global_pos, full_text, self.viewport(), rect, 3000)
+                    return
+        QToolTip.hideText()
 
     def set_brief_view(self, enabled: bool) -> None:
         self._brief_view = enabled
@@ -234,6 +277,7 @@ class FileTableView(QTableView):
     _MAX_SAMPLE = 2000  # cap rows sampled for average-text-width computation
 
     def _on_model_about_to_reset(self) -> None:
+        QToolTip.hideText()
         self._saved_vscroll = self.verticalScrollBar().value()
         self._saved_hscroll = self.horizontalScrollBar().value()
 
@@ -244,6 +288,7 @@ class FileTableView(QTableView):
             self.verticalScrollBar().setValue(self._saved_vscroll)
         if hasattr(self, "_saved_hscroll"):
             self.horizontalScrollBar().setValue(self._saved_hscroll)
+        self._check_and_show_selection_tooltip()
 
     def _apply_column_widths(self) -> None:
         """Apply either auto-fit or restored fixed widths to all visible columns."""
@@ -335,6 +380,8 @@ class FileTableView(QTableView):
             self._auto_fitting = False
 
     def _on_section_resized(self, logical: int, old: int, new: int) -> None:
+        if self._init_done and new != old:
+            self._check_and_show_selection_tooltip()
         # Ignore our own programmatic resizes (auto-fit / restore) and any
         # no-op emissions (Qt can fire with old == new).
         if self._auto_fitting or not self._init_done or new == old:

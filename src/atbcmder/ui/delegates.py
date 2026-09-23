@@ -1,7 +1,14 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, QEvent, QModelIndex
-from PySide6.QtWidgets import QWidget, QStyledItemDelegate, QStyleOptionViewItem, QLineEdit
+from PySide6.QtWidgets import (
+    QWidget,
+    QStyledItemDelegate,
+    QStyleOptionViewItem,
+    QLineEdit,
+    QToolTip,
+    QAbstractItemView,
+)
 
 from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush
 from atbcmder.core.config import Config
@@ -67,6 +74,59 @@ class RenameDelegate(QStyledItemDelegate):
                         editor.end(mark)
                 return True
         return super().eventFilter(editor, event)
+
+    def helpEvent(
+        self,
+        event: QEvent,
+        view: QAbstractItemView,
+        option: QStyleOptionViewItem,
+        index: QModelIndex,
+    ) -> bool:
+        if not event or not view or not index.isValid():
+            return False
+
+        if event.type() == QEvent.Type.ToolTip:
+            model = index.model()
+            entry = None
+            if hasattr(model, "mapToSource"):
+                src_idx = model.mapToSource(index)
+                src_model = model.sourceModel()
+                if hasattr(src_model, "entry_at"):
+                    entry = src_model.entry_at(src_idx.row())
+                elif hasattr(src_model, "data"):
+                    entry = src_model.data(src_idx, Qt.ItemDataRole.UserRole)
+            elif hasattr(model, "entry_at"):
+                entry = model.entry_at(index.row())
+            elif hasattr(model, "data"):
+                entry = model.data(index, Qt.ItemDataRole.UserRole)
+
+            if entry and getattr(entry, "name", "") == "..":
+                QToolTip.hideText()
+                return False
+
+            full_text = str(index.data(Qt.ItemDataRole.DisplayRole) or (entry.name if entry else "") or "")
+            if not full_text:
+                QToolTip.hideText()
+                return False
+
+            needed_w = self.sizeHint(option, index).width()
+            if needed_w > option.rect.width():
+                global_pos = getattr(event, "globalPos", None)
+                if callable(global_pos):
+                    pos = global_pos()
+                elif global_pos is not None:
+                    pos = global_pos
+                else:
+                    pos = view.viewport().mapToGlobal(option.rect.bottomLeft())
+                target_view = view.viewport() if hasattr(view, "viewport") else view
+                QToolTip.showText(pos, full_text, target_view, option.rect)
+                return True
+            else:
+                QToolTip.hideText()
+                return False
+
+        return super().helpEvent(event, view, option, index)
+
 
 
 class MacFileItemDelegate(RenameDelegate):

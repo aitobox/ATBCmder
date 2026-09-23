@@ -10,7 +10,14 @@ from PySide6.QtCore import Qt, Signal, QModelIndex, QSize, QMimeData, QUrl, QPoi
 from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QWheelEvent, QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
 )
-from PySide6.QtWidgets import QListView, QAbstractItemView, QApplication, QRubberBand
+from PySide6.QtWidgets import (
+    QListView,
+    QAbstractItemView,
+    QApplication,
+    QRubberBand,
+    QToolTip,
+    QStyleOptionViewItem,
+)
 
 from ..core.fs_model import FileSystemModel, FileEntry
 from ..core.hotkeys import HotkeyManager
@@ -90,6 +97,8 @@ class ThumbnailView(QListView):
         # Signal wiring
         self.doubleClicked.connect(self._on_double_clicked)
         self.selectionModel().currentChanged.connect(self._on_current_changed)
+        self.verticalScrollBar().valueChanged.connect(lambda *_: QToolTip.hideText())
+        self.horizontalScrollBar().valueChanged.connect(lambda *_: QToolTip.hideText())
 
     def _apply_sizes(self, thumb_size: int) -> None:
         self._current_thumb_size = max(self.MIN_THUMB_SIZE, min(self.MAX_THUMB_SIZE, thumb_size))
@@ -133,6 +142,7 @@ class ThumbnailView(QListView):
 
     def focusOutEvent(self, event: QEvent) -> None:
         super().focusOutEvent(event)
+        QToolTip.hideText()
         model = self.model()
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(False)
@@ -146,9 +156,48 @@ class ThumbnailView(QListView):
             entry = self.model().entry_at(current.row())
             if entry:
                 self.active_item_changed.emit(str(entry.path))
+            self._check_and_show_selection_tooltip(current)
         else:
             self.model().set_active_row(-1)
             self._anchor_row = -1
+            QToolTip.hideText()
+
+    def _check_and_show_selection_tooltip(self, index: QModelIndex | None = None) -> None:
+        if index is None:
+            index = self.currentIndex()
+        if not index.isValid():
+            QToolTip.hideText()
+            return
+
+        m = self.model()
+        entry = None
+        if hasattr(m, "entry_at"):
+            entry = m.entry_at(index.row())
+        elif hasattr(m, "data"):
+            entry = m.data(index, Qt.ItemDataRole.UserRole)
+
+        if not entry or getattr(entry, "name", "") == "..":
+            QToolTip.hideText()
+            return
+
+        rect = self.visualRect(index)
+        if not rect.isValid() or rect.width() <= 0:
+            QToolTip.hideText()
+            return
+
+        opt = QStyleOptionViewItem()
+        self.initViewItemOption(opt)
+        opt.rect = rect
+        delegate = self.itemDelegate(index) or self.itemDelegate()
+        if delegate:
+            needed_w = delegate.sizeHint(opt, index).width()
+            if needed_w > rect.width():
+                full_text = str(index.data(Qt.ItemDataRole.DisplayRole) or entry.name or "")
+                if full_text:
+                    global_pos = self.viewport().mapToGlobal(rect.bottomLeft() + QPoint(8, 2))
+                    QToolTip.showText(global_pos, full_text, self.viewport(), rect, 3000)
+                    return
+        QToolTip.hideText()
 
     def _on_right_click_timeout(self) -> None:
         if self._right_click_pos:

@@ -258,3 +258,30 @@ def test_hotlist_popup_outside_click_dismissal(qtbot, tmp_path):
     )
     QApplication.sendEvent(main_win, press_ev)
     assert popup.isVisible() is False
+
+
+def test_hotlist_navigation_expands_tilde_to_real_user_home_in_sandbox(qtbot, tmp_path, monkeypatch):
+    """Clicking Home (~) in hotlist under macOS sandbox must expand to real user home, not container."""
+    from collections import namedtuple
+    from unittest.mock import patch
+    import os
+    from atbcmder.utils.path_utils import expand_path
+
+    fake_pw = namedtuple("struct_passwd", ["pw_dir"])("/Users/brainzhang")
+    container_home = "/Users/brainzhang/Library/Containers/com.aitobox.atbcmder/Data"
+
+    with patch.dict(os.environ, {
+        "APP_SANDBOX_CONTAINER_ID": "com.aitobox.atbcmder",
+        "HOME": container_home,
+    }):
+        with patch("sys.platform", "darwin"):
+            with patch("pwd.getpwuid", return_value=fake_pw):
+                with patch("os.path.isdir", side_effect=lambda p: p == "/Users/brainzhang" or os.path.isdir(p)):
+                    # Test hotlist default ~ path expansion
+                    assert os.path.normpath(expand_path("~/")) == "/Users/brainzhang"
+                    assert os.path.normpath(expand_path("~")) == "/Users/brainzhang"
+                    assert os.path.normpath(expand_path("~/Downloads")) == "/Users/brainzhang/Downloads"
+                    assert os.path.normpath(expand_path("~/Desktop")) == "/Users/brainzhang/Desktop"
+                    assert os.path.normpath(expand_path("~/Documents")) == "/Users/brainzhang/Documents"
+                    assert os.path.normpath(expand_path("~/Library/Mobile Documents/com~apple~CloudDocs")) == "/Users/brainzhang/Library/Mobile Documents/com~apple~CloudDocs"
+

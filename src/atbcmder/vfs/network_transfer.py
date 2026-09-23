@@ -5,7 +5,7 @@ import tempfile
 from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
 
 from atbcmder.core.config import Config
-from atbcmder.core.copy_options import CopyOptions, ConflictMode
+from atbcmder.core.copy_options import CopyOptions, ConflictMode, from_config
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.core.i18n import tr
@@ -32,7 +32,7 @@ class NetworkTransferWorker(BaseTransferWorker):
         self._buffer_size = Config().get("operations", "copy_buffer_size", default=1048576)
 
         # Advanced copy options (same pattern as CopyMoveWorker).
-        self._options = options if options is not None else CopyOptions()
+        self._options = options if options is not None else from_config()
         if overwrite and options is None:
             self._options.conflict_file = ConflictMode.OVERWRITE
         elif options is None:

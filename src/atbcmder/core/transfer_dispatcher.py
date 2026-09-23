@@ -7,7 +7,7 @@ import os
 import time
 from PySide6.QtCore import QThread, Signal
 from atbcmder.core.file_ops import CopyMoveWorker
-from atbcmder.core.copy_options import CopyOptions
+from atbcmder.core.copy_options import CopyOptions, from_config
 from atbcmder.platform.macos_xattr import is_network_filesystem
 from atbcmder.worker.ipc_protocol import serialize_ipc_message, deserialize_ipc_message, IPCMessageType
 
@@ -46,7 +46,7 @@ class ProcessTransferWorker(QThread):
         self.sources = sources
         self.dest_dir = dest_dir
         self.move = move
-        self.options = options or CopyOptions()
+        self.options = options or from_config()
         self.low_impact = low_impact
         self.process: subprocess.Popen | None = None
 

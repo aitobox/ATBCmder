@@ -13,7 +13,8 @@ from PySide6.QtCore import QObject, Signal
 
 from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
-from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target
+from atbcmder.core.config import Config
+from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target, from_config
 from atbcmder.core.i18n import tr
 
 if TYPE_CHECKING:
@@ -71,8 +72,8 @@ class StreamCopyWorker(BaseTransferWorker):
         self.sources = sources
         self.dest_dir = dest_dir
         self.is_move = is_move
-        self.chunk_size = chunk_size
-        self.options = options
+        self.chunk_size = chunk_size or Config().get("operations", "copy_buffer_size", default=1048576)
+        self.options = options or from_config()
         self._always_overwrite = False
         self._always_skip = False
         

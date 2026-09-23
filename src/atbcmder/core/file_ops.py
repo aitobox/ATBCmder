@@ -18,7 +18,7 @@ from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
 
 from atbcmder.core.i18n import tr
 from atbcmder.core.config import Config
-from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target
+from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target, from_config
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.vfs.session_cache import VFSSessionCache
@@ -59,11 +59,11 @@ class CopyMoveWorker(BaseTransferWorker):
         # Read buffer size from config (default 1MB for optimized NVMe throughput)
         self._buffer_size = Config().get("operations", "copy_buffer_size", default=1048576)
 
-        # Advanced copy options from CopyDialog. When None, use defaults.
+        # Advanced copy options from CopyDialog. When None, load from config defaults.
         # If legacy `overwrite=True` is passed without options, map it to
         # conflict_file=OVERWRITE for backward compatibility.
         # Also honor legacy `confirm_overwrite=False` config when no options given.
-        self._options = options if options is not None else CopyOptions()
+        self._options = options if options is not None else from_config()
         if overwrite and options is None:
             self._options.conflict_file = ConflictMode.OVERWRITE
         elif options is None:
@@ -386,6 +386,11 @@ class CopyMoveWorker(BaseTransferWorker):
         if self._total_files > 0:
             self.progress.emit(name, self._files_copied, self._total_files)
 
+    def _report_attr_error(self, message: str) -> None:
+        """Report attribute/property failure unless conflict_attr is set to SKIP_ATTR."""
+        if self._options.conflict_attr == ConflictMode.ASK:
+            self._errors.append(message)
+
     def _copy_file_chunked(self, src: str, dest: str) -> None:
         # Prevent truncating if src and dest are the same file
         try:
@@ -433,38 +438,38 @@ class CopyMoveWorker(BaseTransferWorker):
         # when copy_date_time is True. If False, we still copy mode but reset times.
         try:
             shutil.copystat(src, dest)
-        except OSError:
-            pass
+        except OSError as exc:
+            self._report_attr_error(tr("Failed to set properties for '%s': %s") % (dest, exc))
         if not self._options.copy_date_time:
             try:
                 now = time.time()
                 os.utime(dest, (now, now))
-            except OSError:
-                pass
+            except OSError as exc:
+                self._report_attr_error(tr("Failed to set time for '%s': %s") % (dest, exc))
 
         # Copy macOS extended attributes (Finder tags, comments, quarantine, etc.)
         if self._options.copy_attributes:
             try:
                 from atbcmder.platform.macos_xattr import copy_xattrs
                 copy_xattrs(src, dest)
-            except Exception:
-                pass
+            except Exception as exc:
+                self._report_attr_error(tr("Failed to copy attributes for '%s': %s") % (dest, exc))
 
-        # Copy ownership (UID/GID) — usually requires root; silently skip on failure.
+        # Copy ownership (UID/GID) — usually requires root; silently skip on failure if skip mode.
         if self._options.copy_ownership:
             try:
                 st = os.stat(src)
                 os.chown(dest, st.st_uid, st.st_gid)
-            except (OSError, PermissionError):
-                pass
+            except (OSError, PermissionError) as exc:
+                self._report_attr_error(tr("Failed to copy ownership for '%s': %s") % (dest, exc))
 
         # Drop readonly flag on the destination if requested.
         if self._options.drop_readonly:
             try:
                 mode = os.stat(dest).st_mode
                 os.chmod(dest, mode | stat.S_IWUSR)
-            except OSError:
-                pass
+            except OSError as exc:
+                self._report_attr_error(tr("Failed to drop readonly flag for '%s': %s") % (dest, exc))
 
     def _copy_or_move_recursive(self, src: str, dest: str, is_move: bool) -> None:
         if self._check_pause_and_cancel():
@@ -477,6 +482,9 @@ class CopyMoveWorker(BaseTransferWorker):
             # Preserve the symlink itself.
             try:
                 link_target = os.readlink(src)
+                if self._options.correct_links and not os.path.isabs(link_target):
+                    abs_target = os.path.normpath(os.path.join(os.path.dirname(src), link_target))
+                    link_target = os.path.relpath(abs_target, os.path.dirname(dest))
                 if os.path.exists(dest) or os.path.islink(dest):
                     if os.path.isdir(dest) and not os.path.islink(dest):
                         shutil.rmtree(dest)

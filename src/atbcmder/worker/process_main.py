@@ -6,7 +6,7 @@ import json
 import os
 from atbcmder.worker.ipc_protocol import deserialize_ipc_message, serialize_ipc_message, IPCMessageType
 from atbcmder.worker.io_engine import ProcessIOEngine
-from atbcmder.core.copy_options import CopyOptions
+from atbcmder.core.copy_options import CopyOptions, from_config
 from atbcmder.platform.macos_xattr import is_network_filesystem
 
 import threading
@@ -104,7 +104,7 @@ def main() -> None:
             if options_data and isinstance(options_data, dict):
                 options = CopyOptions.from_dict(options_data)
             else:
-                options = CopyOptions()
+                options = from_config()
 
             # Pre-check free space if enabled
             if options.check_free_space and engine.total_bytes > 0:

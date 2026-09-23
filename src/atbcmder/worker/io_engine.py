@@ -222,6 +222,9 @@ class ProcessIOEngine:
             try:
                 os.makedirs(os.path.dirname(final_dest), exist_ok=True)
                 link_target = os.readlink(src)
+                if options.correct_links and not os.path.isabs(link_target):
+                    abs_target = os.path.normpath(os.path.join(os.path.dirname(src), link_target))
+                    link_target = os.path.relpath(abs_target, os.path.dirname(final_dest))
                 if os.path.exists(final_dest) or os.path.islink(final_dest):
                     if os.path.isdir(final_dest) and not os.path.islink(final_dest):
                         shutil.rmtree(final_dest)
@@ -430,6 +433,21 @@ class ProcessIOEngine:
                     from atbcmder.platform.macos_xattr import copy_xattrs
                     copy_xattrs(src, dest)
                 except Exception:
+                    pass
+
+            if options.copy_ownership:
+                try:
+                    st = os.stat(src)
+                    os.chown(dest, st.st_uid, st.st_gid)
+                except (OSError, PermissionError):
+                    pass
+
+            if options.drop_readonly:
+                try:
+                    import stat
+                    mode = os.stat(dest).st_mode
+                    os.chmod(dest, mode | stat.S_IWUSR)
+                except OSError:
                     pass
 
             if is_move and not self.cancelled:

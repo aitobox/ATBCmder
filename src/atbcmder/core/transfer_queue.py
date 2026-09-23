@@ -17,7 +17,7 @@ from typing import Optional
 
 from PySide6.QtCore import QObject, QThread, Signal, Qt, QMutex, QMutexLocker
 
-from atbcmder.core.copy_options import CopyOptions
+from atbcmder.core.copy_options import CopyOptions, from_config
 
 
 # Task status constants.
@@ -34,7 +34,7 @@ class TransferTask:
     sources: list[str]
     dest: str
     move: bool = False
-    options: CopyOptions = field(default_factory=CopyOptions)
+    options: CopyOptions = field(default_factory=from_config)
     title: str = "Copy"
     status: str = STATUS_QUEUED
     error_msg: str = ""

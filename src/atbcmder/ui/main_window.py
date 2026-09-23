@@ -4084,9 +4084,18 @@ class MainWindow(QMainWindow):
                 msg.setIcon(QMessageBox.Icon.Question)
                 msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
                 msg.setDefaultButton(QMessageBox.StandardButton.Yes)
+                yes_btn = msg.button(QMessageBox.StandardButton.Yes)
+                no_btn = msg.button(QMessageBox.StandardButton.No)
+                bb = msg.findChild(QDialogButtonBox)
+                if bb and bb.layout() and yes_btn and no_btn:
+                    bb.layout().removeWidget(yes_btn)
+                    bb.layout().removeWidget(no_btn)
+                    bb.layout().addWidget(yes_btn)
+                    bb.layout().addWidget(no_btn)
+                if no_btn:
+                    msg.setEscapeButton(no_btn)
                 for btn in msg.buttons():
                     btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-                yes_btn = msg.button(QMessageBox.StandardButton.Yes)
                 if yes_btn:
                     yes_btn.setFocus()
                 if msg.exec() != QMessageBox.StandardButton.Yes:
@@ -4110,13 +4119,27 @@ class MainWindow(QMainWindow):
             self._op_dialog.exec()
 
         if vfs_paths:
-            msg = tr("Are you sure you want to PERMANENTLY delete the selected files from the network share?\n(Network files cannot be sent to the Trash)")
-            reply = QMessageBox.warning(
-                self, tr("Confirm Network Delete"), msg,
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                QMessageBox.StandardButton.Yes
-            )
-            if reply == QMessageBox.StandardButton.Yes:
+            msg = QMessageBox(self)
+            msg.setWindowTitle(tr("Confirm Network Delete"))
+            msg.setText(tr("Are you sure you want to PERMANENTLY delete the selected files from the network share?\n(Network files cannot be sent to the Trash)"))
+            msg.setIcon(QMessageBox.Icon.Warning)
+            msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+            msg.setDefaultButton(QMessageBox.StandardButton.Yes)
+            yes_btn = msg.button(QMessageBox.StandardButton.Yes)
+            no_btn = msg.button(QMessageBox.StandardButton.No)
+            bb = msg.findChild(QDialogButtonBox)
+            if bb and bb.layout() and yes_btn and no_btn:
+                bb.layout().removeWidget(yes_btn)
+                bb.layout().removeWidget(no_btn)
+                bb.layout().addWidget(yes_btn)
+                bb.layout().addWidget(no_btn)
+            if no_btn:
+                msg.setEscapeButton(no_btn)
+            for btn in msg.buttons():
+                btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            if yes_btn:
+                yes_btn.setFocus()
+            if msg.exec() == QMessageBox.StandardButton.Yes:
                 self._op_dialog = FileOpProgressDialog(tr("Delete Network Files"), self)
                 self._op_worker = VFSDeleteWorker(vfs_paths)
 

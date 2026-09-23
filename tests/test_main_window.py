@@ -7,7 +7,7 @@ import pytest
 from unittest.mock import patch, MagicMock
 
 from PySide6.QtCore import Qt, QPoint
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication, QMessageBox, QDialogButtonBox
 
 from atbcmder.ui.main_window import MainWindow
 
@@ -142,14 +142,31 @@ def test_cmd_delete_default_button_is_yes(main_win):
 
         assert created_box is not None
         assert created_box.defaultButton() == created_box.button(QMessageBox.StandardButton.Yes)
+        bb = created_box.findChild(QDialogButtonBox)
+        assert bb is not None
+        widgets = [bb.layout().itemAt(i).widget() for i in range(bb.layout().count()) if bb.layout().itemAt(i).widget()]
+        assert widgets[0] == created_box.button(QMessageBox.StandardButton.Yes)
+        assert widgets[1] == created_box.button(QMessageBox.StandardButton.No)
 
 
 def test_cmd_delete_vfs_default_button_is_yes(main_win):
     with patch.object(main_win, '_get_selected_or_current_paths', return_value=['vfs://test/file.txt']):
-        with patch('PySide6.QtWidgets.QMessageBox.warning', return_value=QMessageBox.StandardButton.No) as mock_warning:
+        created_box = None
+
+        def fake_exec(self):
+            nonlocal created_box
+            created_box = self
+            return QMessageBox.StandardButton.No
+
+        with patch.object(QMessageBox, 'exec', fake_exec):
             main_win.cmd_Delete()
-            mock_warning.assert_called_once()
-            args, _ = mock_warning.call_args
-            assert args[4] == QMessageBox.StandardButton.Yes
+
+        assert created_box is not None
+        assert created_box.defaultButton() == created_box.button(QMessageBox.StandardButton.Yes)
+        bb = created_box.findChild(QDialogButtonBox)
+        assert bb is not None
+        widgets = [bb.layout().itemAt(i).widget() for i in range(bb.layout().count()) if bb.layout().itemAt(i).widget()]
+        assert widgets[0] == created_box.button(QMessageBox.StandardButton.Yes)
+        assert widgets[1] == created_box.button(QMessageBox.StandardButton.No)
 
 

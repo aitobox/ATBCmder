@@ -143,7 +143,13 @@ public final class LicenseChecker {
                     }
                 }
             }
-            _ = keychain.writeLicensed(hasActiveEntitlement)
+            // Only write to keychain if the licensed state actually changed.
+            // This avoids unnecessary keychain access (and potential prompts)
+            // for Pro users whose state is already correctly persisted.
+            let alreadyLicensed = keychain.readLicensed()
+            if hasActiveEntitlement != alreadyLicensed {
+                _ = keychain.writeLicensed(hasActiveEntitlement)
+            }
 
             // If install date is not recorded, initialize it
             if keychain.readInstallDate() == nil {

@@ -68,19 +68,41 @@ public final class KeychainStore {
     private func saveString(key: String, value: String) -> Bool {
         guard let data = value.data(using: .utf8) else { return false }
 
-        deleteString(key: key)
-
-        let query: [String: Any] = [
+        // Try to update the existing item first.
+        // This preserves the user's "Always Allow" ACL on the keychain entry.
+        // The old delete-then-add pattern destroyed the ACL every time,
+        // causing macOS to re-prompt for keychain access on each app launch.
+        let searchQuery: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: key,
-            kSecValueData as String: data,
-            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,
-            kSecAttrSynchronizable as String: kCFBooleanFalse!
+            kSecAttrAccount as String: key
         ]
 
-        let status = SecItemAdd(query as CFDictionary, nil)
-        return status == errSecSuccess
+        let updateAttrs: [String: Any] = [
+            kSecValueData as String: data
+        ]
+
+        let updateStatus = SecItemUpdate(searchQuery as CFDictionary,
+                                         updateAttrs as CFDictionary)
+
+        if updateStatus == errSecSuccess {
+            return true
+        }
+
+        if updateStatus == errSecItemNotFound {
+            // Item doesn't exist yet — create it for the first time.
+            let addQuery: [String: Any] = [
+                kSecClass as String: kSecClassGenericPassword,
+                kSecAttrService as String: service,
+                kSecAttrAccount as String: key,
+                kSecValueData as String: data,
+                kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,
+                kSecAttrSynchronizable as String: kCFBooleanFalse!
+            ]
+            return SecItemAdd(addQuery as CFDictionary, nil) == errSecSuccess
+        }
+
+        return false
     }
 
     private func readString(key: String) -> String? {

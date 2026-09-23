@@ -1017,6 +1017,9 @@ class FileSystemModel(QAbstractTableModel):
             return self._cell_text(entry, col)
 
         if role == Qt.ItemDataRole.DecorationRole and col == 0:
+            # Respect the "show_icons" setting — return None to suppress icons.
+            if not self._cfg.get("view", "show_icons", default=True):
+                return None
             if self._thumbnail_mode:
                 thumb = _thumbnail_for_entry(entry)
                 if thumb is not None:

@@ -4082,9 +4082,12 @@ class MainWindow(QMainWindow):
                 msg.setText(tr("Are you sure you want to delete %d item(s)?") % len(local_paths))
                 msg.setIcon(QMessageBox.Icon.Question)
                 msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
-                msg.setDefaultButton(QMessageBox.StandardButton.No)
+                msg.setDefaultButton(QMessageBox.StandardButton.Yes)
                 for btn in msg.buttons():
                     btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+                yes_btn = msg.button(QMessageBox.StandardButton.Yes)
+                if yes_btn:
+                    yes_btn.setFocus()
                 if msg.exec() != QMessageBox.StandardButton.Yes:
                     return
 
@@ -4110,7 +4113,7 @@ class MainWindow(QMainWindow):
             reply = QMessageBox.warning(
                 self, tr("Confirm Network Delete"), msg,
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                QMessageBox.StandardButton.No
+                QMessageBox.StandardButton.Yes
             )
             if reply == QMessageBox.StandardButton.Yes:
                 self._op_dialog = FileOpProgressDialog(tr("Delete Network Files"), self)

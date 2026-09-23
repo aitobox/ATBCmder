@@ -7,7 +7,7 @@ import pytest
 from unittest.mock import patch, MagicMock
 
 from PySide6.QtCore import Qt, QPoint
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QMessageBox
 
 from atbcmder.ui.main_window import MainWindow
 
@@ -126,5 +126,30 @@ def test_startup_version_check_noop(main_win):
         mock_set.assert_not_called()
         mock_save.assert_not_called()
         mock_timer.assert_not_called()
+
+
+def test_cmd_delete_default_button_is_yes(main_win):
+    with patch.object(main_win, '_get_selected_or_current_paths', return_value=['/tmp/test_file.txt']):
+        created_box = None
+
+        def fake_exec(self):
+            nonlocal created_box
+            created_box = self
+            return QMessageBox.StandardButton.No
+
+        with patch.object(QMessageBox, 'exec', fake_exec):
+            main_win.cmd_Delete()
+
+        assert created_box is not None
+        assert created_box.defaultButton() == created_box.button(QMessageBox.StandardButton.Yes)
+
+
+def test_cmd_delete_vfs_default_button_is_yes(main_win):
+    with patch.object(main_win, '_get_selected_or_current_paths', return_value=['vfs://test/file.txt']):
+        with patch('PySide6.QtWidgets.QMessageBox.warning', return_value=QMessageBox.StandardButton.No) as mock_warning:
+            main_win.cmd_Delete()
+            mock_warning.assert_called_once()
+            args, _ = mock_warning.call_args
+            assert args[4] == QMessageBox.StandardButton.Yes
 
 

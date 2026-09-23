@@ -71,8 +71,8 @@ class UninstallPanel(QDialog):
     def __init__(self, parent: Optional[QWidget] = None, auto_load: bool = False) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("Application Uninstaller"))
-        self.resize(860, 580)
-        self.setMinimumSize(680, 440)
+        self.resize(1120, 640)
+        self.setMinimumSize(780, 480)
 
         self._apps: list[AppInfo] = []
         self._current_preview: Optional[UninstallPreview] = None
@@ -112,10 +112,10 @@ class UninstallPanel(QDialog):
         main_layout.addLayout(top_bar)
 
         # Splitter: Left = App Table, Right = Detail Preview
-        splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
 
         # Left Widget: App List
-        left_widget = QWidget(splitter)
+        left_widget = QWidget(self.splitter)
         left_layout = QVBoxLayout(left_widget)
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.setSpacing(6)
@@ -145,10 +145,10 @@ class UninstallPanel(QDialog):
         self.app_table.itemSelectionChanged.connect(self._on_app_selection_changed)
         left_layout.addWidget(self.app_table, 1)
 
-        splitter.addWidget(left_widget)
+        self.splitter.addWidget(left_widget)
 
         # Right Widget: Detail & Remnants Preview
-        right_widget = QWidget(splitter)
+        right_widget = QWidget(self.splitter)
         right_layout = QVBoxLayout(right_widget)
         right_layout.setContentsMargins(0, 0, 0, 0)
         right_layout.setSpacing(8)
@@ -210,11 +210,12 @@ class UninstallPanel(QDialog):
         self.remnants_table.setSortingEnabled(True)
         right_layout.addWidget(self.remnants_table, 1)
 
-        splitter.addWidget(right_widget)
-        splitter.setStretchFactor(0, 3)
-        splitter.setStretchFactor(1, 4)
+        self.splitter.addWidget(right_widget)
+        self.splitter.setStretchFactor(0, 2)
+        self.splitter.setStretchFactor(1, 3)
+        self.splitter.setSizes([450, 670])
 
-        main_layout.addWidget(splitter, 1)
+        main_layout.addWidget(self.splitter, 1)
 
         # Progress bar & status line
         prog_frame = QFrame(self)

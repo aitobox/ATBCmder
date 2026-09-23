@@ -18,6 +18,8 @@ def test_uninstall_panel_initial_state(qapp):
     assert panel.refresh_button.isEnabled() is True
     assert panel.search_edit.text() == ""
     assert panel.progress_bar.value() == 0
+    assert panel.width() >= 1100
+    assert panel.minimumWidth() >= 750
 
 
 def test_uninstall_panel_load_apps(qapp):

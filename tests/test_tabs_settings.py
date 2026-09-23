@@ -1,13 +1,30 @@
-"""Unit tests for Folder Tabs settings (Issue #10)."""
-from __future__ import annotations
-
 import os
+import pytest
 from unittest.mock import patch, MagicMock
 from PySide6.QtCore import Qt, QPoint
 from PySide6.QtWidgets import QTabWidget, QMessageBox
 
 from atbcmder.core.config import Config
 from atbcmder.ui.file_panel import FilePanel
+
+
+@pytest.fixture(autouse=True)
+def setup_tabs_test(monkeypatch):
+    """Disable session restore and release notes popup for tab tests."""
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.load", lambda: None)
+    monkeypatch.setattr("atbcmder.ui.main_window.MainWindow._show_release_notes", lambda *a, **kw: None)
+    monkeypatch.setattr("atbcmder.core.session_manager.SessionManager.save", lambda state: None)
+    yield
+    # Reset tabs config to defaults
+    cfg = Config()
+    cfg.set("tabs", "always_visible", True)
+    cfg.set("tabs", "position", "top")
+    cfg.set("tabs", "limit", 30)
+    cfg.set("tabs", "show_asterisk_for_locked", True)
+    cfg.set("tabs", "reuse_tab_when_possible", False)
+    cfg.set("tabs", "confirm_close_locked", True)
+    cfg.set("tabs", "confirm_close_all", True)
+    cfg.set("tabs", "close_on_doubleclick", False)
 
 
 def test_tab_bar_always_visible(qtbot, tmp_path):
@@ -165,6 +182,9 @@ def test_confirm_close_all_tabs(qtbot, tmp_path):
     qtbot.addWidget(win)
 
     panel = win.active_panel
+    while len(panel.tabs) > 1:
+        panel.close_tab(len(panel.tabs) - 1, skip_confirm=True)
+
     dir2 = tmp_path / "sub2"
     dir2.mkdir()
     panel.add_tab(str(dir2))
@@ -181,6 +201,8 @@ def test_confirm_close_all_tabs(qtbot, tmp_path):
         win.cmd_CloseAllTabs()
         assert len(panel.tabs) == 1
         mock_q.assert_called_once()
+
+    win.close()
 
 
 def test_double_click_close_tab(qtbot, tmp_path):

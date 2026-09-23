@@ -226,6 +226,76 @@ def test_middle_toolbar_cursor_behavior(qtbot):
     assert widget._dragging is False
     assert QApplication.overrideCursor() is None
 
+    # Switch to horizontal mode dynamically
+    widget.set_horizontal_panels_mode(True)
+    assert widget.cursor().shape() == Qt.CursorShape.SplitVCursor
+    for btn in widget.findChildren(QToolButton):
+        assert btn.cursor().shape() == Qt.CursorShape.PointingHandCursor
+
+    # Mouse drag in horizontal mode sets SplitVCursor override
+    press_event_h = QMouseEvent(
+        QMouseEvent.Type.MouseButtonPress,
+        QPointF(10, 10),
+        QPointF(10, 10),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    widget.mousePressEvent(press_event_h)
+    assert widget._dragging is True
+    assert QApplication.overrideCursor() is not None
+    assert QApplication.overrideCursor().shape() == Qt.CursorShape.SplitVCursor
+
+    release_event_h = QMouseEvent(
+        QMouseEvent.Type.MouseButtonRelease,
+        QPointF(10, 10),
+        QPointF(10, 10),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    widget.mouseReleaseEvent(release_event_h)
+    assert widget._dragging is False
+    assert QApplication.overrideCursor() is None
+
+    # Switch back to vertical mode
+    widget.set_horizontal_panels_mode(False)
+    assert widget.cursor().shape() == Qt.CursorShape.SplitHCursor
+    for btn in widget.findChildren(QToolButton):
+        assert btn.cursor().shape() == Qt.CursorShape.PointingHandCursor
+
+
+def test_main_window_horizontal_panels_cursor(qtbot):
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.core.config import Config
+    from PySide6.QtWidgets import QToolButton
+    from PySide6.QtCore import Qt
+
+    cfg = Config()
+    cfg.set("middle_toolbar", "show_toolbar", True)
+    cfg.set("middle_toolbar", "use_classic_splitter", False)
+    cfg.set("view", "horizontal_panels", False)
+
+    w = MainWindow()
+    qtbot.addWidget(w)
+    assert hasattr(w, "middle_toolbar_bar")
+
+    # In vertical mode
+    for btn in w.middle_toolbar_bar.findChildren(QToolButton):
+        assert btn.cursor().shape() == Qt.CursorShape.PointingHandCursor
+
+    # Switch to horizontal mode
+    w.cmd_HorizontalFilePanels(True)
+    assert w.middle_toolbar_bar.cursor().shape() == Qt.CursorShape.SplitVCursor
+    for btn in w.middle_toolbar_bar.findChildren(QToolButton):
+        assert btn.cursor().shape() == Qt.CursorShape.PointingHandCursor
+
+    # Switch back to vertical mode
+    w.cmd_HorizontalFilePanels(False)
+    assert w.middle_toolbar_bar.cursor().shape() == Qt.CursorShape.SplitHCursor
+    for btn in w.middle_toolbar_bar.findChildren(QToolButton):
+        assert btn.cursor().shape() == Qt.CursorShape.PointingHandCursor
+
 
 
 

@@ -32,6 +32,9 @@ class MiddleToolBarWidget(QWidget):
         self._right_panel = right_panel
         self._is_horizontal_panels = False
         self._last_cfg = None
+        self._last_toolbar_def = None
+        self._last_command_executor = None
+        self._last_main_window = None
         self.setMouseTracking(True)
         self.setCursor(self._SPLIT_CURSOR_H)
         self.setFixedWidth(40)
@@ -111,11 +114,25 @@ class MiddleToolBarWidget(QWidget):
                 }}
             """)
 
-        for i in range(self.layout.count()):
-            item = self.layout.itemAt(i)
-            if item and item.widget() and isinstance(item.widget(), QFrame):
-                item.widget().setFrameShape(
-                    QFrame.Shape.VLine if is_horizontal else QFrame.Shape.HLine)
+        # If toolbar was previously populated, re-populate to properly adjust layout and stretches for orientation
+        if getattr(self, "_last_toolbar_def", None) is not None and getattr(self, "_last_command_executor", None) is not None:
+            self.populate(self._last_toolbar_def, self._last_command_executor, self._last_main_window)
+            if self._last_cfg is not None:
+                self.apply_appearance(self._last_cfg)
+        else:
+            for i in range(self.layout.count()):
+                item = self.layout.itemAt(i)
+                if item and item.widget():
+                    w = item.widget()
+                    if isinstance(w, QToolButton):
+                        w.setCursor(Qt.CursorShape.PointingHandCursor)
+                    elif isinstance(w, QFrame):
+                        w.setFrameShape(
+                            QFrame.Shape.VLine if is_horizontal else QFrame.Shape.HLine)
+                        w.unsetCursor()
+
+        for btn in self.findChildren(QToolButton):
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
 
     def paintEvent(self, event) -> None:
         super().paintEvent(event)
@@ -230,6 +247,10 @@ class MiddleToolBarWidget(QWidget):
     # ------------------------------------------------------------------
 
     def populate(self, toolbar_def: ToolbarDef, command_executor, main_window) -> None:
+        self._last_toolbar_def = toolbar_def
+        self._last_command_executor = command_executor
+        self._last_main_window = main_window
+
         while self.layout.count():
             item = self.layout.takeAt(0)
             w = item.widget()
@@ -307,11 +328,12 @@ class MiddleToolBarWidget(QWidget):
 
         for i in range(self.layout.count()):
             item = self.layout.itemAt(i)
+            if not item:
+                continue
             w = item.widget()
             if isinstance(w, QToolButton):
                 w.setIconSize(QSize(icon_size, icon_size))
                 w.setFixedSize(QSize(button_size, button_size))
-                w.setCursor(Qt.CursorShape.PointingHandCursor)
                 w.setToolButtonStyle(
                     Qt.ToolButtonStyle.ToolButtonTextUnderIcon if show_captions
                     else Qt.ToolButtonStyle.ToolButtonIconOnly)
@@ -326,3 +348,7 @@ class MiddleToolBarWidget(QWidget):
                         "QToolButton { border: 1px solid #D0D8E4; border-radius: 4px;"
                         " background: #FFFFFF; }"
                         " QToolButton:hover { background: #EEF5FD; border-color: #8EBCEB; }")
+                w.setCursor(Qt.CursorShape.PointingHandCursor)
+
+        for btn in self.findChildren(QToolButton):
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)

@@ -16,6 +16,10 @@ from atbcmder.ui.sync_dirs_dlg import (
     SyncCompareWorker,
     SyncExecuteWorker,
     SyncDiffItem,
+    SyncTableWidgetItem,
+    SyncPerformDialog,
+    OverwriteConfirmDialog,
+    SyncDirsDialog,
     OP_EQUAL,
     OP_COPY_RIGHT,
     OP_COPY_LEFT,
@@ -41,6 +45,7 @@ def _run_compare(
     ignore_date: bool = False,
     asymmetric: bool = False,
     file_filter: str = "",
+    selected_items: set[str] | list[str] | None = None,
 ) -> list[SyncDiffItem]:
     """Create a worker, run it synchronously, and return results."""
     captured: list[list[SyncDiffItem]] = []
@@ -53,6 +58,7 @@ def _run_compare(
         ignore_date=ignore_date,
         asymmetric=asymmetric,
         file_filter=file_filter,
+        selected_items=selected_items,
     )
     worker.finished_compare.connect(lambda r: captured.append(r))
     worker.run()
@@ -61,11 +67,22 @@ def _run_compare(
     return captured[0]
 
 
-def _run_execute(diffs: list[SyncDiffItem]) -> tuple[bool, str, int]:
+def _run_execute(
+    diffs: list[SyncDiffItem],
+    *,
+    left_dir: str = "",
+    right_dir: str = "",
+    confirm_overwrites: bool = False,
+) -> tuple[bool, str, int]:
     """Execute a list of diffs synchronously and return (success, message, error_count)."""
     captured: list[tuple[bool, str, int]] = []
 
-    worker = SyncExecuteWorker(diffs)
+    worker = SyncExecuteWorker(
+        diffs,
+        left_dir=left_dir,
+        right_dir=right_dir,
+        confirm_overwrites=confirm_overwrites,
+    )
     worker.finished_sync.connect(lambda s, m, e: captured.append((s, m, e)))
     worker.run()
 
@@ -478,5 +495,277 @@ class TestSyncDialogUI:
         dlg.has_synced = True
         dlg.close()
         assert dlg.result() == SyncDirsDialog.DialogCode.Accepted
+
+
+# ---------------------------------------------------------------------------
+# Tests — Advanced Compare & Selection
+# ---------------------------------------------------------------------------
+
+class TestSyncCompareAdvanced:
+    """Advanced comparison tests including selected items filtering and heterogeneous flags."""
+
+    def test_compare_selected_items_filter(self, twin_dirs):
+        """Selected items parameter restricts root scanning to only those names."""
+        left, right = twin_dirs
+        (left / "include1.txt").write_text("1")
+        (left / "include2.txt").write_text("2")
+        (left / "exclude.txt").write_text("3")
+
+        results = _run_compare(str(left), str(right), selected_items=["include1.txt", "include2.txt"])
+        rel_paths = {r.rel_path for r in results}
+        assert rel_paths == {"include1.txt", "include2.txt"}
+
+    def test_compare_heterogeneous_flags(self, twin_dirs):
+        """Heterogeneous items record left_is_dir and right_is_dir properly."""
+        left, right = twin_dirs
+        # left is file, right is directory
+        (left / "item").write_text("hello")
+        (right / "item").mkdir()
+        (right / "item" / "sub.txt").write_text("child")
+
+        results = _run_compare(str(left), str(right))
+        item_diff = [r for r in results if r.rel_path == "item"]
+        assert len(item_diff) == 1
+        assert item_diff[0].left_is_dir is False
+        assert item_diff[0].right_is_dir is True
+
+
+# ---------------------------------------------------------------------------
+# Tests — Advanced Execution (Heterogeneous & Empty Directory Cleanup)
+# ---------------------------------------------------------------------------
+
+class TestSyncExecutionAdvanced:
+    """Execution edge cases: heterogeneous overwrites, asymmetric parent dir pruning, overwrite confirmation."""
+
+    def test_asymmetric_cleans_up_parent_empty_directories(self, twin_dirs):
+        """In asymmetric mode, deleting nested orphan files on right prunes empty parent directories."""
+        left, right = twin_dirs
+        nested_dir = right / "a" / "b" / "c"
+        nested_dir.mkdir(parents=True)
+        orphan_file = nested_dir / "orphan.txt"
+        orphan_file.write_text("delete me")
+
+        results = _run_compare(str(left), str(right), asymmetric=True)
+        assert len(results) == 1
+        assert results[0].operation == OP_DELETE_RIGHT
+
+        success, msg, errors = _run_execute(results, left_dir=str(left), right_dir=str(right))
+        assert success is True
+        assert errors == 0
+        assert not orphan_file.exists()
+        # Parent directories a/b/c, a/b, and a should all be pruned since they are now empty
+        assert not (right / "a").exists()
+
+    def test_heterogeneous_file_overwrites_directory(self, twin_dirs):
+        """A file replacing an existing directory cleans up the directory first."""
+        left, right = twin_dirs
+        # Left has a file
+        (left / "conflict").write_text("i am a file")
+        # Right has a directory with content
+        target_dir = right / "conflict"
+        target_dir.mkdir()
+        (target_dir / "sub.txt").write_text("sub")
+
+        diff = SyncDiffItem(
+            rel_path="conflict",
+            operation=OP_COPY_RIGHT,
+            description="Type conflict",
+            left_path=str(left / "conflict"),
+            right_path=str(right / "conflict"),
+            is_directory=False,
+            left_is_dir=False,
+            right_is_dir=True,
+        )
+
+        success, msg, errors = _run_execute([diff], left_dir=str(left), right_dir=str(right))
+        assert success is True
+        assert errors == 0
+        assert (right / "conflict").is_file()
+        assert (right / "conflict").read_text() == "i am a file"
+
+    def test_heterogeneous_directory_overwrites_file(self, twin_dirs):
+        """A directory replacing an existing file unlinks the file first."""
+        left, right = twin_dirs
+        # Left has a directory with content
+        src_dir = left / "conflict"
+        src_dir.mkdir()
+        (src_dir / "sub.txt").write_text("sub content")
+        # Right has a file
+        (right / "conflict").write_text("i am a file")
+
+        diff_dir = SyncDiffItem(
+            rel_path="conflict",
+            operation=OP_COPY_RIGHT,
+            description="Type conflict",
+            left_path=str(src_dir),
+            right_path=str(right / "conflict"),
+            is_directory=True,
+            left_is_dir=True,
+            right_is_dir=False,
+        )
+        diff_file = SyncDiffItem(
+            rel_path=os.path.join("conflict", "sub.txt"),
+            operation=OP_COPY_RIGHT,
+            description="New file",
+            left_path=str(src_dir / "sub.txt"),
+            right_path=str(right / "conflict" / "sub.txt"),
+            is_directory=False,
+            left_is_dir=False,
+            right_is_dir=False,
+        )
+
+        success, msg, errors = _run_execute([diff_dir, diff_file], left_dir=str(left), right_dir=str(right))
+        assert success is True
+        assert errors == 0
+        assert (right / "conflict").is_dir()
+        assert (right / "conflict" / "sub.txt").read_text() == "sub content"
+
+    def test_execute_overwrite_confirm_skip(self, twin_dirs):
+        """When confirm_overwrites is True and user selects skip, file is skipped."""
+        left, right = twin_dirs
+        (left / "f.txt").write_text("new content")
+        (right / "f.txt").write_text("old content")
+
+        diff = SyncDiffItem(
+            rel_path="f.txt",
+            operation=OP_COPY_RIGHT,
+            description="Left is newer",
+            left_path=str(left / "f.txt"),
+            right_path=str(right / "f.txt"),
+        )
+
+        worker = SyncExecuteWorker(
+            [diff],
+            left_dir=str(left),
+            right_dir=str(right),
+            confirm_overwrites=True,
+        )
+
+        def handle_confirm(src, dst, src_sz, src_mt, dst_sz, dst_mt, event, response_holder):
+            response_holder[0] = "skip"
+            event.set()
+
+        worker.request_overwrite_confirm.connect(handle_confirm)
+        captured = []
+        worker.finished_sync.connect(lambda s, m, e: captured.append((s, m, e)))
+        worker.run()
+
+        assert len(captured) == 1
+        assert (right / "f.txt").read_text() == "old content"
+
+
+# ---------------------------------------------------------------------------
+# Tests — SyncPerformDialog and Table Sorting
+# ---------------------------------------------------------------------------
+
+class TestSyncPerformDialogAndSorting:
+    """Tests for SyncPerformDialog options and SyncTableWidgetItem numeric sorting."""
+
+    def test_sync_perform_dialog_filtering(self, qtbot, twin_dirs):
+        left, right = twin_dirs
+        (left / "l_file.txt").write_text("left")
+        (right / "r_file.txt").write_text("right")
+
+        diffs = [
+            SyncDiffItem("r_file.txt", OP_COPY_LEFT, "Right only", str(left / "r_file.txt"), str(right / "r_file.txt")),
+            SyncDiffItem("l_file.txt", OP_COPY_RIGHT, "Left only", str(left / "l_file.txt"), str(right / "l_file.txt")),
+            SyncDiffItem("del_r.txt", OP_DELETE_RIGHT, "Delete right", str(left / "del_r.txt"), str(right / "del_r.txt")),
+            SyncDiffItem("del_l.txt", OP_DELETE_LEFT, "Delete left", str(left / "del_l.txt"), str(right / "del_l.txt")),
+        ]
+        dlg = SyncPerformDialog(
+            diffs=diffs,
+            left_dir=str(left),
+            right_dir=str(right),
+        )
+        qtbot.addWidget(dlg)
+
+        # Default all enabled
+        enabled = dlg.enabled_operations()
+        assert OP_COPY_RIGHT in enabled
+        assert OP_COPY_LEFT in enabled
+        assert OP_DELETE_RIGHT in enabled
+        assert OP_DELETE_LEFT in enabled
+
+        # Uncheck copy left
+        dlg.chk_copy_left.setChecked(False)
+        enabled = dlg.enabled_operations()
+        assert OP_COPY_LEFT not in enabled
+        assert OP_COPY_RIGHT in enabled
+
+    def test_table_sorting_numeric(self):
+        """SyncTableWidgetItem sorts values numerically using UserRole."""
+        from PySide6.QtCore import Qt
+
+        item_small = SyncTableWidgetItem("500 B")
+        item_small.setData(Qt.ItemDataRole.UserRole, 500)
+
+        item_large = SyncTableWidgetItem("20 KB")
+        item_large.setData(Qt.ItemDataRole.UserRole, 20480)
+
+        # Lexicographically, "20 KB" < "500 B" (2 < 5).
+        # But numerically item_small (500) < item_large (20480).
+        assert item_small < item_large
+        assert not (item_large < item_small)
+
+
+# ---------------------------------------------------------------------------
+# Tests — Dialog UI Context Menu & Selected Filtering
+# ---------------------------------------------------------------------------
+
+class TestSyncDialogAdvancedUI:
+    """UI actions: context menu operations, reverse, default, clipboard."""
+
+    def test_dialog_only_selected_mode(self, qtbot, twin_dirs):
+        left, right = twin_dirs
+        (left / "f1.txt").write_text("1")
+        (left / "f2.txt").write_text("2")
+
+        dlg = SyncDirsDialog(str(left), str(right), selected_items=["f1.txt"])
+        qtbot.addWidget(dlg)
+
+        assert dlg.only_selected_cb.isChecked() is True
+
+        dlg._on_compare()
+        qtbot.waitUntil(
+            lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 1,
+            timeout=20000,
+        )
+        assert dlg.table.rowCount() == 1
+        assert dlg.table.item(0, 0).text() == "f1.txt"
+        dlg.close()
+
+    def test_dialog_context_menu_actions(self, qtbot, twin_dirs):
+        left, right = twin_dirs
+        (left / "f1.txt").write_text("hello")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+
+        dlg._on_compare()
+        qtbot.waitUntil(
+            lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 1,
+            timeout=20000,
+        )
+
+        # Select row 0
+        dlg.table.selectRow(0)
+
+        # Reverse direction (-> becomes <-)
+        dlg._reverse_directions([0])
+        assert dlg.diffs[0].operation == OP_COPY_LEFT
+        assert dlg.table.item(0, 3).text() == OP_COPY_LEFT
+
+        # Reset to default direction (was OP_COPY_RIGHT ->)
+        dlg._restore_default_directions([0])
+        assert dlg.diffs[0].operation == OP_COPY_RIGHT
+        assert dlg.table.item(0, 3).text() == OP_COPY_RIGHT
+
+        # Test copy to clipboard
+        dlg._copy_selection_to_clipboard()
+        from PySide6.QtWidgets import QApplication
+        clip_text = QApplication.clipboard().text()
+        assert "f1.txt" in clip_text
+        dlg.close()
+
 
 

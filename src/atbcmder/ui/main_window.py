@@ -6261,7 +6261,13 @@ class MainWindow(QMainWindow):
     def cmd_SyncDirs(self) -> None:
         left_dir = self.left_panel.current_model().current_path
         right_dir = self.right_panel.current_model().current_path
-        dlg = SyncDirsDialog(left_dir, right_dir, self)
+        selected_names: list[str] = []
+        if self.active_panel:
+            model = self.active_panel.current_model()
+            if model:
+                selected_entries = model.selected_entries()
+                selected_names = [e.name for e in selected_entries if getattr(e, "name", "") not in ("", "..")]
+        dlg = SyncDirsDialog(left_dir, right_dir, selected_items=selected_names, parent=self)
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.left_panel.current_model().refresh()
             self.right_panel.current_model().refresh()

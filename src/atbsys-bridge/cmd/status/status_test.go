@@ -16,6 +16,9 @@ func TestCollectStatusSnapshot(t *testing.T) {
 	if snap.CPU.Model == "" {
 		t.Errorf("expected non-empty CPU model")
 	}
+	if snap.CPU.Usage < 0.0 || snap.CPU.Usage > 100.0 {
+		t.Errorf("expected CPU usage in [0, 100], got %f", snap.CPU.Usage)
+	}
 	if snap.Memory.TotalGB <= 0 {
 		t.Errorf("expected total memory > 0, got %f", snap.Memory.TotalGB)
 	}

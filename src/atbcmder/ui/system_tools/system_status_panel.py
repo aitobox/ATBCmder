@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import tr
 from atbcmder.core.atbsys.bridge import AtbSysBridge
+from atbcmder.platform.macos_sandbox import is_sandboxed
 from atbcmder.core.atbsys.schemas import (
     BatteryInfo,
     CpuInfo,
@@ -170,8 +171,12 @@ class SystemStatusPanel(QDialog):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("System Status"))
-        self.resize(1020, 780)
-        self.setMinimumSize(880, 640)
+        if is_sandboxed():
+            self.resize(980, 500)
+            self.setMinimumSize(840, 440)
+        else:
+            self.resize(1020, 780)
+            self.setMinimumSize(880, 640)
 
         self._total_rx_bytes: int = 0
         self._total_tx_bytes: int = 0
@@ -200,6 +205,13 @@ class SystemStatusPanel(QDialog):
         header_layout.addWidget(header_title)
 
         header_layout.addStretch()
+
+        if is_sandboxed():
+            self.btn_activity_monitor = QPushButton(tr("Activity Monitor"))
+            self.btn_activity_monitor.setToolTip(tr("Open macOS Activity Monitor for system process management"))
+            self.btn_activity_monitor.setCursor(Qt.CursorShape.PointingHandCursor)
+            self.btn_activity_monitor.clicked.connect(self._open_activity_monitor)
+            header_layout.addWidget(self.btn_activity_monitor)
 
         self.btn_refresh = QPushButton(tr("Refresh"))
         self.btn_refresh.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -244,6 +256,10 @@ class SystemStatusPanel(QDialog):
         # Bottom section: Searchable Top Processes Table
         self.proc_section = self._create_processes_card()
         main_layout.addWidget(self.proc_section, 1)
+
+        if is_sandboxed():
+            self.proc_section.setVisible(False)
+            self.proc_section.hide()
 
     # -------------------------------------------------------------------------
     # Card Creators
@@ -704,6 +720,9 @@ class SystemStatusPanel(QDialog):
 
     def _update_processes(self, procs: list[ProcessInfo]) -> None:
         """Populate top processes table with sorting and filtering preservation."""
+        if is_sandboxed():
+            return
+
         self.proc_table.setSortingEnabled(False)
         self.proc_table.setRowCount(len(procs))
 
@@ -780,6 +799,9 @@ class SystemStatusPanel(QDialog):
     def retranslate_ui(self) -> None:
         """Update all user-facing strings on language switch."""
         self.setWindowTitle(tr("System Status"))
+        if hasattr(self, "btn_activity_monitor"):
+            self.btn_activity_monitor.setText(tr("Activity Monitor"))
+            self.btn_activity_monitor.setToolTip(tr("Open macOS Activity Monitor for system process management"))
         self.btn_refresh.setText(tr("Refresh"))
         self.btn_close.setText(tr("Close"))
         self.cpu_section.setTitle(tr("Processor (CPU)"))

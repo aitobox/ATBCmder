@@ -37,10 +37,14 @@ func getCPUInfo() (CPUInfo, []ProcessInfo) {
 
 	procs, totalCPUSum := getProcessesAndCPUSum()
 
-	usage := 0.0
-	if cores > 0 {
+	var usage float64
+	if machUsage, ok := getSystemCPUUsage(); ok {
+		usage = machUsage
+	} else if cores > 0 {
+		// Fallback to summing processes if Mach statistics are unavailable
 		usage = totalCPUSum / float64(cores)
 	}
+
 	if usage > 100.0 {
 		usage = 100.0
 	}

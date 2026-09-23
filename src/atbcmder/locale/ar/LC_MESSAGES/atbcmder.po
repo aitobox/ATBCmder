@@ -1,27 +1,123 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: ATBCmder Team\n"
-"Language-Team: Arabic <ar@li.org>\n"
-"Language: ar\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: Ara"
+"bic <ar@li.org>\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: "
+"text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlur"
+"al-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n"
+"%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
 
-msgid "Name"
-msgstr "الاسم"
+msgid "% of Total"
+msgstr "% of Total"
 
-msgid "Size"
-msgstr "الحجم"
+msgid "%1 Cores"
+msgstr "%1 Cores"
 
-msgid "Modified"
-msgstr "تاريخ التعديل"
+msgid "%1 Second"
+msgstr "%1 Second"
 
-msgid "Date"
-msgstr "التاريخ"
+msgid "%1 Seconds"
+msgstr "%1 Seconds"
+
+msgid "%1 applications"
+msgstr "%1 applications"
+
+msgid "%d differences"
+msgstr "%d اختلافات"
+
+msgid "%d files, %d folders"
+msgstr "%d ملفات، %d مجلدات"
+
+msgid "0 bytes"
+msgstr "0 بايت"
+
+msgid "ATBSys bridge executable is unavailable."
+msgstr "ATBSys bridge executable is unavailable."
+
+msgid "ATBSys bridge is unavailable."
+msgstr "ATBSys bridge is unavailable."
+
+msgid "Add Folder..."
+msgstr "Add Folder..."
+
+msgid "Analysis complete."
+msgstr "Analysis complete."
+
+msgid "Analysis could not be started."
+msgstr "Analysis could not be started."
+
+msgid "Analysis error: %1"
+msgstr "Analysis error: %1"
+
+msgid "Analyze"
+msgstr "Analyze"
+
+msgid ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+msgstr ""
+"Analyze storage distribution with interactive folder treemaps an"
+"d sunburst views. Find large files and space hogs quickly via To"
+"ols → Disk Usage Analyzer..."
+
+msgid "Analyzing disk usage..."
+msgstr "Analyzing disk usage..."
+
+msgid "App path unknown"
+msgstr "App path unknown"
+
+msgid "Application"
+msgstr "Application"
+
+msgid "Application Details & Leftovers"
+msgstr "Application Details & Leftovers"
+
+msgid "Application Uninstaller"
+msgstr "Application Uninstaller"
+
+msgid "Application and user temporary cache files"
+msgstr "Application and user temporary cache files"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid ""
+"Are you sure you want to completely uninstall '%1'?\n\nThis will"
+" permanently delete the application bundle:\n%2\n\nAlong with %3"
+" remnant item(s) (%4 total space to reclaim)."
+msgstr ""
+"Are you sure you want to completely uninstall '%1'?\n\nThis will"
+" permanently delete the application bundle:\n%2\n\nAlong with %3"
+" remnant item(s) (%4 total space to reclaim)."
+
+msgid ""
+"Are you sure you want to delete only the %1 leftover remnant fil"
+"e(s) for '%2'?\n\nThe main application bundle will remain untouc"
+"hed."
+msgstr ""
+"Are you sure you want to delete only the %1 leftover remnant fil"
+"e(s) for '%2'?\n\nThe main application bundle will remain untouc"
+"hed."
+
+msgid "Are you sure you want to force kill process '%1' (PID: %2)?"
+msgstr "Are you sure you want to force kill process '%1' (PID: %2)?"
+
+msgid "Are you sure you want to move '%1' to Trash?"
+msgstr "Are you sure you want to move '%1' to Trash?"
+
+msgid ""
+"Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
+"s action cannot be undone."
+msgstr ""
+"Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
+"s action cannot be undone."
+
+msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
+msgstr "Are you sure you want to terminate process '%1' (PID: %2)?"
+
+msgid "Asymmetric"
+msgstr "غير متماثل"
 
 msgid "Attr"
 msgstr "السمات"
@@ -29,41 +125,265 @@ msgstr "السمات"
 msgid "Attributes"
 msgstr "السمات"
 
-msgid "Type"
-msgstr "النوع"
+msgid "Battery"
+msgstr "Battery"
+
+msgid "Battery:"
+msgstr "Battery:"
+
+msgid "Battery: N/A"
+msgstr "Battery: N/A"
+
+msgid "Bridge Unavailable"
+msgstr "Bridge Unavailable"
+
+msgid "Brief"
+msgstr "موجز"
+
+msgid "Browse..."
+msgstr "Browse..."
+
+msgid "Browser Caches"
+msgstr "Browser Caches"
+
+msgid "CPU"
+msgstr "المعالج"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "CPU: -"
+msgstr "CPU: -"
+
+msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
+msgstr "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Category"
+msgstr "Category"
+
+msgid "Charging"
+msgstr "Charging"
+
+msgid "Clean Selected"
+msgstr "Clean Selected"
+
+msgid "Clean System..."
+msgstr "Clean System..."
+
+msgid "Clean system files"
+msgstr "Clean system files"
+
+msgid "Cleaned: %1"
+msgstr "Cleaned: %1"
+
+msgid "Cleaning item %1 of %2..."
+msgstr "Cleaning item %1 of %2..."
+
+msgid "Cleanup complete!"
+msgstr "Cleanup complete!"
+
+msgid "Cleanup could not be started."
+msgstr "Cleanup could not be started."
+
+msgid "Click for System Details"
+msgstr "Click for System Details"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Close Tab"
+msgstr "إغلاق التبويب"
+
+msgid "Close tab"
+msgstr "إغلاق التبويب"
+
+msgid "CocoaPods Caches"
+msgstr "CocoaPods Caches"
+
+msgid "Columns"
+msgstr "أعمدة"
+
+msgid "Compare"
+msgstr "مقارنة"
+
+msgid ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+msgstr ""
+"Completely remove applications along with their hidden configura"
+"tion files, preferences, and remnant caches via Tools → Uninstal"
+"l App..."
+
+msgid "Confirm Application Uninstallation"
+msgstr "Confirm Application Uninstallation"
+
+msgid "Confirm Cleanup"
+msgstr "Confirm Cleanup"
+
+msgid "Confirm Remnant Removal"
+msgstr "Confirm Remnant Removal"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Copy to left"
+msgstr "نسخ إلى اليسار"
+
+msgid "Copy to right"
+msgstr "نسخ إلى اليمين"
+
+msgid "Could not scan applications."
+msgstr "Could not scan applications."
+
+msgid "Could not terminate process '%1' (PID: %2): Permission denied."
+msgstr "Could not terminate process '%1' (PID: %2): Permission denied."
+
+msgid "Could not terminate process '%1': %2"
+msgstr "Could not terminate process '%1': %2"
+
+msgid "Could not write report file:\n%1"
+msgstr "Could not write report file:\n%1"
+
+msgid "Counter"
+msgstr "العداد"
+
+msgid "Critical"
+msgstr "Critical"
+
+msgid "Danger"
+msgstr "Danger"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete App & Remnants"
+msgstr "Delete App & Remnants"
+
+msgid "Delete Remnants Only"
+msgstr "Delete Remnants Only"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Detecting..."
+msgstr "Detecting..."
+
+msgid "Development Artifacts"
+msgstr "Development Artifacts"
+
+msgid "Diff Viewer"
+msgstr "مقارن الفروق"
+
+msgid "Differences"
+msgstr "الاختلافات"
+
+msgid "Digits"
+msgstr "أرقام"
+
+msgid "Direction"
+msgstr "الاتجاه"
+
+msgid ""
+"Directories and paths listed below will never be removed during "
+"system cleanup:"
+msgstr ""
+"Directories and paths listed below will never be removed during "
+"system cleanup:"
+
+msgid "Discovered Remnant Files:"
+msgstr "Discovered Remnant Files:"
+
+msgid "Disk"
+msgstr "القرص"
+
+msgid "Disk Space Analyzer"
+msgstr "محلل مساحة القرص"
+
+msgid "Disk Usage"
+msgstr "استهلاك القرص"
+
+msgid "Disk Usage Analyzer"
+msgstr "Disk Usage Analyzer"
+
+msgid "Disk Usage Analyzer..."
+msgstr "Disk Usage Analyzer..."
+
+msgid "Disk analysis report saved to:\n%1"
+msgstr "Disk analysis report saved to:\n%1"
+
+msgid "Disk usage analyzer"
+msgstr "Disk usage analyzer"
+
+msgid ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+msgstr ""
+"Display compact system resource monitor (CPU, RAM, Network) on t"
+"he main toolbar"
+
+msgid "Docker Data & Caches"
+msgstr "Docker Data & Caches"
+
+msgid "Docker build caches, temporary logs, and container caches"
+msgstr "Docker build caches, temporary logs, and container caches"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "Download Rate:"
+msgstr "Download Rate:"
+
+msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+msgstr "Downloaded bottle archives and git repositories in Homebrew cache"
+
+msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
+msgstr "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
+
+msgid "Duplicate Tab"
+msgstr "مضاعفة التبويب"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Encoding"
+msgstr "الترميز"
+
+msgid "Enter path to analyze..."
+msgstr "Enter path to analyze..."
+
+msgid "Equal"
+msgstr "متطابق"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Error: %1"
+msgstr "Error: %1"
+
+msgid "Export Disk Analysis Report"
+msgstr "Export Disk Analysis Report"
+
+msgid "Export Failed"
+msgstr "Export Failed"
+
+msgid "Export Report..."
+msgstr "Export Report..."
+
+msgid "Export Successful"
+msgstr "Export Successful"
 
 msgid "Ext"
 msgstr "الامتداد"
 
 msgid "Extension"
 msgstr "الامتداد"
-
-msgid "Path"
-msgstr "المسار"
-
-msgid "Root"
-msgstr "الجذر"
-
-msgid "View"
-msgstr "عرض"
-
-msgid "Edit"
-msgstr "تعديل"
-
-msgid "Copy"
-msgstr "نسخ"
-
-msgid "Move"
-msgstr "نقل"
-
-msgid "Delete"
-msgstr "حذف"
-
-msgid "New Folder"
-msgstr "مجلد جديد"
-
-msgid "Quit"
-msgstr "إنهاء"
 
 msgid "F3 View"
 msgstr "F3 عرض"
@@ -83,95 +403,89 @@ msgstr "F7 مجلد جديد"
 msgid "F8 Delete"
 msgstr "F8 حذف"
 
-msgid "Brief"
-msgstr "موجز"
+msgid "Failed to move to Trash: %1"
+msgstr "Failed to move to Trash: %1"
 
-msgid "Columns"
-msgstr "أعمدة"
-
-msgid "Thumbnails"
-msgstr "مصغرات"
-
-msgid "Flat view"
-msgstr "عرض مسطح"
-
-msgid "Quick view"
-msgstr "معاينة سريعة"
-
-msgid "Horizontal split"
-msgstr "تقسيم أفقي"
-
-msgid "Vertical split"
-msgstr "تقسيم عمودي"
-
-msgid "Switch Panel"
-msgstr "تبديل اللوحة"
-
-msgid "New Tab"
-msgstr "علامة تبويب جديدة"
-
-msgid "Close Tab"
-msgstr "إغلاق التبويب"
-
-msgid "Close tab"
-msgstr "إغلاق التبويب"
-
-msgid "Duplicate Tab"
-msgstr "مضاعفة التبويب"
-
-msgid "CPU"
-msgstr "المعالج"
-
-msgid "RAM"
-msgstr "الذاكرة"
-
-msgid "Net"
-msgstr "الشبكة"
-
-msgid "Network"
-msgstr "الشبكة"
-
-msgid "Disk"
-msgstr "القرص"
-
-msgid "Free"
-msgstr "متاح"
-
-msgid "Total"
-msgstr "الإجمالي"
-
-msgid "Used"
-msgstr "مستخدم"
-
-msgid "Selected"
-msgstr "المحدد"
-
-msgid "Selected %s of %s"
-msgstr "تم تحديد %s من %s"
-
-msgid "%d files, %d folders"
-msgstr "%d ملفات، %d مجلدات"
-
-msgid "%d differences"
-msgstr "%d اختلافات"
-
-msgid "0 bytes"
-msgstr "0 بايت"
-
-msgid "bytes"
-msgstr "بايت"
-
-msgid "Universal Viewer"
-msgstr "العارض الشامل"
+msgid "Failed to start uninstallation."
+msgstr "Failed to start uninstallation."
 
 msgid "File"
 msgstr "ملف"
 
-msgid "Encoding"
-msgstr "الترميز"
+msgid "File name"
+msgstr "اسم الملف"
 
-msgid "Search"
+msgid "Files and folders moved to user Trash bin"
+msgstr "Files and folders moved to user Trash bin"
+
+msgid "Filter:"
+msgstr "Filter:"
+
+msgid "Find"
 msgstr "بحث"
+
+msgid "Flat view"
+msgstr "عرض مسطح"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Folder Size"
+msgstr "حجم المجلد"
+
+msgid "Force Kill Process"
+msgstr "Force Kill Process"
+
+msgid "Force Kill Process (SIGKILL)"
+msgstr "Force Kill Process (SIGKILL)"
+
+msgid "Free"
+msgstr "متاح"
+
+msgid "Free:"
+msgstr "Free:"
+
+msgid "Freed: %1"
+msgstr "Freed: %1"
+
+msgid "Freed: 0 B"
+msgstr "Freed: 0 B"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "GPU:"
+msgstr "GPU:"
+
+msgid "GPU: N/A"
+msgstr "GPU: N/A"
+
+msgid "Hide System Monitor"
+msgstr "Hide System Monitor"
+
+msgid "Homebrew Caches"
+msgstr "Homebrew Caches"
+
+msgid "Horizontal split"
+msgstr "تقسيم أفقي"
+
+msgid "Insights & Recommendations:"
+msgstr "Insights & Recommendations:"
+
+msgid "Installed Applications"
+msgstr "Installed Applications"
+
+msgid "Interface:"
+msgstr "Interface:"
+
+msgid "Invalid Path"
+msgstr "Invalid Path"
+
+msgid "Items"
+msgstr "عناصر"
+
+msgid "Left"
+msgstr "يسار"
 
 msgid "Line"
 msgstr "سطر"
@@ -179,138 +493,506 @@ msgstr "سطر"
 msgid "Lines"
 msgstr "أسطر"
 
-msgid "Wrap"
-msgstr "التفاف"
+msgid "Loaded %1 applications."
+msgstr "Loaded %1 applications."
 
-msgid "Mode"
-msgstr "الوضع"
-
-msgid "Diff Viewer"
-msgstr "مقارن الفروق"
-
-msgid "Compare"
-msgstr "مقارنة"
-
-msgid "Differences"
-msgstr "الاختلافات"
-
-msgid "Next"
-msgstr "التالي"
-
-msgid "Previous"
-msgstr "السابق"
-
-msgid "Synchronized"
-msgstr "متزامن"
-
-msgid "Multi-Rename Tool"
-msgstr "أداة إعادة التسمية المتعددة"
-
-msgid "Multi-Rename"
-msgstr "إعادة تسمية متعددة"
+msgid "Manage Clean Whitelist"
+msgstr "Manage Clean Whitelist"
 
 msgid "Mask"
 msgstr "القالب"
 
-msgid "File name"
-msgstr "اسم الملف"
+msgid "Memory"
+msgstr "Memory"
 
-msgid "Find"
-msgstr "بحث"
+msgid "Memory (MB)"
+msgstr "Memory (MB)"
 
-msgid "Replace"
-msgstr "استبدال"
+msgid "Memory (RAM)"
+msgstr "Memory (RAM)"
 
-msgid "Counter"
-msgstr "العداد"
+msgid "Mode"
+msgstr "الوضع"
 
-msgid "RegEx"
-msgstr "تعبير نمطي"
+msgid "Modified"
+msgstr "تاريخ التعديل"
 
-msgid "Start"
-msgstr "بدء"
+msgid ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
+msgstr ""
+"Monitor real-time CPU, RAM, and network status in the toolbar ca"
+"psule. Click the capsule or select Tools → System Status... (or "
+"press %s) for detailed diagnostics."
 
-msgid "Step"
-msgstr "خطوة"
+msgid "Mount Point"
+msgstr "Mount Point"
 
-msgid "Digits"
-msgstr "أرقام"
+msgid "Move"
+msgstr "نقل"
 
-msgid "Reset"
-msgstr "إعادة تعيين"
+msgid "Move to Trash"
+msgstr "Move to Trash"
 
-msgid "Apply"
-msgstr "تطبيق"
+msgid "Moved to Trash: %1"
+msgstr "Moved to Trash: %1"
 
-msgid "Cancel"
-msgstr "إلغاء"
+msgid "Multi-Rename"
+msgstr "إعادة تسمية متعددة"
 
-msgid "Close"
-msgstr "إغلاق"
+msgid "Multi-Rename Tool"
+msgstr "أداة إعادة التسمية المتعددة"
 
-msgid "Synchronize Directories"
-msgstr "مزامنة المجلدات"
+msgid "Name"
+msgstr "الاسم"
 
-msgid "Synchronize"
-msgstr "مزامنة"
+msgid "Net"
+msgstr "الشبكة"
 
-msgid "Asymmetric"
-msgstr "غير متماثل"
+msgid "Network"
+msgstr "الشبكة"
 
-msgid "Subdirectories"
-msgstr "المجلدات الفرعية"
+msgid "Network & Hardware"
+msgstr "Network & Hardware"
 
-msgid "by content"
-msgstr "حسب المحتوى"
+msgid "Network: -"
+msgstr "Network: -"
 
-msgid "ignore date"
-msgstr "تجاهل التاريخ"
+msgid "New Folder"
+msgstr "مجلد جديد"
 
-msgid "Left"
-msgstr "يسار"
+msgid "New Tab"
+msgstr "علامة تبويب جديدة"
 
-msgid "Right"
-msgstr "يمين"
+msgid "Next"
+msgstr "التالي"
 
-msgid "Direction"
-msgstr "الاتجاه"
+msgid "No Bundle Identifier"
+msgstr "No Bundle Identifier"
 
-msgid "Copy to right"
-msgstr "نسخ إلى اليمين"
+msgid "No Remnants"
+msgstr "No Remnants"
 
-msgid "Copy to left"
-msgstr "نسخ إلى اليسار"
+msgid "No application selected"
+msgstr "No application selected"
 
-msgid "Equal"
-msgstr "متطابق"
+msgid "No disk usage data available"
+msgstr "No disk usage data available"
+
+msgid "No files or categories selected to clean."
+msgstr "No files or categories selected to clean."
+
+msgid "No leftover remnant files were found for this application."
+msgstr "No leftover remnant files were found for this application."
+
+msgid "No special cleanup recommendations for this directory."
+msgstr "No special cleanup recommendations for this directory."
+
+msgid "Normal"
+msgstr "Normal"
 
 msgid "Not equal"
 msgstr "مختلف"
 
-msgid "Unknown"
-msgstr "غير معروف"
+msgid "Notice"
+msgstr "Notice"
 
-msgid "Disk Space Analyzer"
-msgstr "محلل مساحة القرص"
+msgid "Old system diagnostics and application log files"
+msgstr "Old system diagnostics and application log files"
 
-msgid "Disk Usage"
-msgstr "استهلاك القرص"
+msgid "Open Detailed Monitor..."
+msgstr "Open Detailed Monitor..."
 
-msgid "Treemap"
-msgstr "خريطة شجرية"
+msgid "Open Full System Monitor →"
+msgstr "Open Full System Monitor →"
 
-msgid "Scan"
-msgstr "فحص"
+msgid "Open in ATBCmder Panel"
+msgstr "Open in ATBCmder Panel"
 
-msgid "Stop"
-msgstr "إيقاف"
+msgid "PID"
+msgstr "PID"
+
+msgid ""
+"Package manager download caches and build artifacts (may need re"
+"-downloading)"
+msgstr ""
+"Package manager download caches and build artifacts (may need re"
+"-downloading)"
+
+msgid "Path"
+msgstr "المسار"
+
+msgid "Path Not Found"
+msgstr "Path Not Found"
+
+msgid "Path:"
+msgstr "Path:"
+
+msgid "Pause Monitoring"
+msgstr "Pause Monitoring"
+
+msgid "Permission Denied"
+msgstr "Permission Denied"
+
+msgid "Please select an item to move to Trash."
+msgstr "Please select an item to move to Trash."
+
+msgid "Please specify a directory path to analyze."
+msgstr "Please specify a directory path to analyze."
+
+msgid "Pressure:"
+msgstr "Pressure:"
+
+msgid "Preview ready for %1."
+msgstr "Preview ready for %1."
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Process Name"
+msgstr "Process Name"
+
+msgid "Processor (CPU)"
+msgstr "Processor (CPU)"
+
+msgid "Quick view"
+msgstr "معاينة سريعة"
+
+msgid "Quit"
+msgstr "إنهاء"
+
+msgid "RAM"
+msgstr "الذاكرة"
+
+msgid "Ready"
+msgstr "Ready"
+
+msgid "Ready to scan"
+msgstr "Ready to scan"
+
+msgid "Reclaimed: %1"
+msgstr "Reclaimed: %1"
 
 msgid "Refresh"
 msgstr "تحديث"
 
-msgid "Folder Size"
-msgstr "حجم المجلد"
+msgid "Refresh Interval"
+msgstr "Refresh Interval"
 
-msgid "Items"
-msgstr "عناصر"
+msgid "Refresh List"
+msgstr "Refresh List"
+
+msgid "RegEx"
+msgstr "تعبير نمطي"
+
+msgid "Remnant Path"
+msgstr "Remnant Path"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "Replace"
+msgstr "استبدال"
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+msgid "Resume Monitoring"
+msgstr "Resume Monitoring"
+
+msgid "Reveal in Finder"
+msgstr "Reveal in Finder"
+
+msgid "Right"
+msgstr "يمين"
+
+msgid "Risk"
+msgstr "Risk"
+
+msgid "Root"
+msgstr "الجذر"
+
+msgid "Safe"
+msgstr "Safe"
+
+msgid ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+msgstr ""
+"Safely scan and clean system caches, user logs, Xcode derived da"
+"ta, and trash. Inspect items before deletion via Tools → Clean S"
+"ystem..."
+
+msgid "Scan"
+msgstr "فحص"
+
+msgid "Scan System"
+msgstr "Scan System"
+
+msgid "Scan completed insights will appear here..."
+msgstr "Scan completed insights will appear here..."
+
+msgid "Scan completed. Select categories to clean."
+msgstr "Scan completed. Select categories to clean."
+
+msgid "Scan could not be started."
+msgstr "Scan could not be started."
+
+msgid ""
+"Scan your system to identify reclaimable space from temporary ca"
+"ches, logs, and development artifacts."
+msgstr ""
+"Scan your system to identify reclaimable space from temporary ca"
+"ches, logs, and development artifacts."
+
+msgid "Scanning installed applications..."
+msgstr "Scanning installed applications..."
+
+msgid "Scanning system for cleanable files..."
+msgstr "Scanning system for cleanable files..."
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search applications by name or bundle ID..."
+msgstr "Search applications by name or bundle ID..."
+
+msgid "Search by name or PID..."
+msgstr "Search by name or PID..."
+
+msgid "Searching remnant files for %1..."
+msgstr "Searching remnant files for %1..."
+
+msgid "Select Directory to Analyze"
+msgstr "Select Directory to Analyze"
+
+msgid "Select Folder to Exclude"
+msgstr "Select Folder to Exclude"
+
+msgid "Selected"
+msgstr "المحدد"
+
+msgid "Selected %s of %s"
+msgstr "تم تحديد %s من %s"
+
+msgid "Session Transfer:"
+msgstr "Session Transfer:"
+
+msgid "Share"
+msgstr "Share"
+
+msgid "Show System Status in Toolbar"
+msgstr "Show System Status in Toolbar"
+
+msgid "Show system status capsule"
+msgstr "Show system status capsule"
+
+msgid "Show system status capsule on toolbar"
+msgstr "Show system status capsule on toolbar"
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Start"
+msgstr "بدء"
+
+msgid "Starting cleanup..."
+msgstr "Starting cleanup..."
+
+msgid "Starting uninstallation of %1..."
+msgstr "Starting uninstallation of %1..."
+
+msgid "Step"
+msgstr "خطوة"
+
+msgid "Stop"
+msgstr "إيقاف"
+
+msgid "Storage Volumes"
+msgstr "Storage Volumes"
+
+msgid "Subdirectories"
+msgstr "المجلدات الفرعية"
+
+msgid "Successfully removed remnants for %1 (freed %2)."
+msgstr "Successfully removed remnants for %1 (freed %2)."
+
+msgid "Successfully uninstalled %1 (freed %2)."
+msgstr "Successfully uninstalled %1 (freed %2)."
+
+msgid "Swap / Pressure:"
+msgstr "Swap / Pressure:"
+
+msgid "Switch Panel"
+msgstr "تبديل اللوحة"
+
+msgid "Synchronize"
+msgstr "مزامنة"
+
+msgid "Synchronize Directories"
+msgstr "مزامنة المجلدات"
+
+msgid "Synchronized"
+msgstr "متزامن"
+
+msgid "System & App Logs"
+msgstr "System & App Logs"
+
+msgid "System Cleaner"
+msgstr "System Cleaner"
+
+msgid "System Monitor"
+msgstr "System Monitor"
+
+msgid "System Overview"
+msgstr "System Overview"
+
+msgid "System Status"
+msgstr "System Status"
+
+msgid "System Status & Live Monitor"
+msgstr "System Status & Live Monitor"
+
+msgid "System Status (Click for details)"
+msgstr "System Status (Click for details)"
+
+msgid "System Status..."
+msgstr "System Status..."
+
+msgid "System Tools & Maintenance"
+msgstr "System Tools & Maintenance"
+
+msgid "System status monitor"
+msgstr "System status monitor"
+
+msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+msgstr "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
+
+msgid "Terminate Process"
+msgstr "Terminate Process"
+
+msgid "Terminate Process (SIGTERM)"
+msgstr "Terminate Process (SIGTERM)"
+
+msgid "The directory '%1' does not exist."
+msgstr "The directory '%1' does not exist."
+
+msgid "The selected item '%1' does not exist."
+msgstr "The selected item '%1' does not exist."
+
+msgid "Thumbnails"
+msgstr "مصغرات"
+
+msgid "Top Processes"
+msgstr "Top Processes"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Total Disk Footprint: %1 (%2 remnants)"
+msgstr "Total Disk Footprint: %1 (%2 remnants)"
+
+msgid "Total Freed: %1"
+msgstr "Total Freed: %1"
+
+msgid "Total Reclaimable: %1"
+msgstr "Total Reclaimable: %1"
+
+msgid "Total Reclaimable: 0 B"
+msgstr "Total Reclaimable: 0 B"
+
+msgid "Total Size: %1 | Top-level items: %2"
+msgstr "Total Size: %1 | Top-level items: %2"
+
+msgid "Total:"
+msgstr "Total:"
+
+msgid "Trash"
+msgstr "Trash"
+
+msgid "Trash Error"
+msgstr "Trash Error"
+
+msgid "Treemap"
+msgstr "خريطة شجرية"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Uninstall App..."
+msgstr "Uninstall App..."
+
+msgid "Uninstall Failed"
+msgstr "Uninstall Failed"
+
+msgid "Uninstall application"
+msgstr "Uninstall application"
+
+msgid "Uninstallation of %1 encountered an error."
+msgstr "Uninstallation of %1 encountered an error."
+
+msgid "Uninstallation of '%1' could not be completed."
+msgstr "Uninstallation of '%1' could not be completed."
+
+msgid "Uninstalled %1"
+msgstr "Uninstalled %1"
+
+msgid "Uninstalling %1 (%2 / %3 items)..."
+msgstr "Uninstalling %1 (%2 / %3 items)..."
+
+msgid "Universal Viewer"
+msgstr "العارض الشامل"
+
+msgid "Unknown"
+msgstr "غير معروف"
+
+msgid "Unknown Application"
+msgstr "Unknown Application"
+
+msgid "Upload Rate:"
+msgstr "Upload Rate:"
+
+msgid "Usage"
+msgstr "Usage"
+
+msgid "Used"
+msgstr "مستخدم"
+
+msgid "Used:"
+msgstr "Used:"
+
+msgid "User Caches"
+msgstr "User Caches"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Vertical split"
+msgstr "تقسيم عمودي"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Warning"
+msgstr "Warning"
+
+msgid "Web browser page cache, media, and temporary download files"
+msgstr "Web browser page cache, media, and temporary download files"
+
+msgid "Whitelist..."
+msgstr "Whitelist..."
+
+msgid "Wrap"
+msgstr "التفاف"
+
+msgid "by content"
+msgstr "حسب المحتوى"
+
+msgid "bytes"
+msgstr "بايت"
+
+msgid "ignore date"
+msgstr "تجاهل التاريخ"
 

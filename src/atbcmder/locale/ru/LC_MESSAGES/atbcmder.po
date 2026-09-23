@@ -1750,6 +1750,9 @@ msgstr "Сравнить файлы по содержимому"
 msgid "Compare by &Contents"
 msgstr "Сравнить п&о содержимому"
 
+msgid "Compare by Content"
+msgstr "Сравнение по содержимому"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:277
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
@@ -2960,6 +2963,9 @@ msgstr "Тест диска"
 #: src/atbcmder/ui/options/page_hotkeys.py:167
 msgid "Disk Operation"
 msgstr "Операция с диском"
+
+msgid "Disk Space Analyzer"
+msgstr "Анализатор занятого места"
 
 msgid "Disk Usage Analyzer"
 msgstr "Анализатор диска"
@@ -10560,12 +10566,4 @@ msgstr "🔗 Подключайтесь"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Удалить"
-
-msgid "Compare by Content"
-msgstr "Сравнение по содержимому"
-
-msgid "Disk Space Analyzer"
-msgstr "Анализатор занятого места"
-
-
 

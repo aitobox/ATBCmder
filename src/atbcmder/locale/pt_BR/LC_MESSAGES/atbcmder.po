@@ -1758,6 +1758,9 @@ msgstr "Compare arquivos por conteúdo"
 msgid "Compare by &Contents"
 msgstr "&Comparar por conteúdos."
 
+msgid "Compare by Content"
+msgstr "Comparar por Conteúdo"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:277
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
@@ -2968,6 +2971,9 @@ msgstr "Referência de disco"
 #: src/atbcmder/ui/options/page_hotkeys.py:167
 msgid "Disk Operation"
 msgstr "Operação de disco"
+
+msgid "Disk Space Analyzer"
+msgstr "Analisador de Espaço em Disco"
 
 msgid "Disk Usage Analyzer"
 msgstr "Analisador de Uso de Disco"
@@ -10576,11 +10582,4 @@ msgstr "🔗 Conectar"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Excluir"
-
-msgid "Compare by Content"
-msgstr "Comparar por Conteúdo"
-
-msgid "Disk Space Analyzer"
-msgstr "Analisador de Espaço em Disco"
-
 

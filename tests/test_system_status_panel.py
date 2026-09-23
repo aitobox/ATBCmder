@@ -364,3 +364,31 @@ def test_kill_process_actions(qapp):
     panel.close()
 
 
+def test_system_status_panel_sandboxed_mode(qapp):
+    """Verify that under macOS App Sandbox, the process table is hidden and Activity Monitor button is available."""
+    with patch("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", return_value=True):
+        panel = SystemStatusPanel()
+        assert not panel.proc_section.isVisible()
+        assert hasattr(panel, "btn_activity_monitor")
+        assert panel.btn_activity_monitor is not None
+        assert panel.height() <= 550
+
+        # Clicking activity monitor invokes _open_activity_monitor
+        with patch.object(panel, "_open_activity_monitor") as mock_open:
+            panel.btn_activity_monitor.click()
+            assert mock_open.called
+
+        # Updating status doesn't populate hidden proc_table
+        snap = StatusSnapshot(
+            top_processes=[
+                ProcessInfo(pid=123, name="test_proc", cpu_pct=10.0, mem_mb=50.0),
+            ]
+        )
+        panel.update_status(snap)
+        assert panel.proc_table.rowCount() == 0
+
+        panel.retranslate_ui()
+        panel.close()
+
+
+

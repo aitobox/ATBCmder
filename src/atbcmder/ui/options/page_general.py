@@ -72,6 +72,8 @@ class GeneralPage(QWidget):
         self.minimize_to_tray_cb.toggled.connect(self._on_tray_toggled)
 
         self.show_status_capsule_cb = QCheckBox(self._ui_box)
+        self.show_cmd_line_cb = QCheckBox(self._ui_box)
+        self.show_fkeys_cb = QCheckBox(self._ui_box)
 
         # Global hotkey for show/hide window (only meaningful when minimize-to-tray is on)
         self.global_hotkey_edit = QKeySequenceEdit(self._ui_box)
@@ -92,6 +94,8 @@ class GeneralPage(QWidget):
         ui_layout.addRow(self._theme_label, self.theme_combo)
         ui_layout.addRow(self._font_label, self.font_spin)
         ui_layout.addRow(self.show_status_capsule_cb)
+        ui_layout.addRow(self.show_cmd_line_cb)
+        ui_layout.addRow(self.show_fkeys_cb)
         ui_layout.addRow(self.minimize_to_tray_cb)
         ui_layout.addRow(self._global_hotkey_row_label, _hk_row)
         layout.addWidget(self._ui_box)
@@ -118,6 +122,14 @@ class GeneralPage(QWidget):
         self.show_status_capsule_cb.setText(tr("Show system status capsule on toolbar"))
         self.show_status_capsule_cb.setToolTip(
             tr("Display compact system resource monitor (CPU, RAM, Network) on the main toolbar")
+        )
+        self.show_cmd_line_cb.setText(tr("Show Command Line"))
+        self.show_cmd_line_cb.setToolTip(
+            tr("Show or hide the command line input bar at the bottom")
+        )
+        self.show_fkeys_cb.setText(tr("Show function key buttons"))
+        self.show_fkeys_cb.setToolTip(
+            tr("Show or hide the function key buttons (F3-F10) at the bottom")
         )
         self.minimize_to_tray_cb.setText(tr("Minimize to system tray (Requires Restart)"))
         self._global_hotkey_row_label.setText(tr("Show/Hide Window Hotkey:"))
@@ -154,6 +166,12 @@ class GeneralPage(QWidget):
         self.show_status_capsule_cb.setChecked(
             self._cfg.get("ui", "status_widget_visible", default=False)
         )
+        self.show_cmd_line_cb.setChecked(
+            self._cfg.get("ui", "cmdline_visible", default=True)
+        )
+        self.show_fkeys_cb.setChecked(
+            self._cfg.get("ui", "function_keys_visible", default=True)
+        )
 
         tray_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
         self.minimize_to_tray_cb.setChecked(tray_enabled)
@@ -177,9 +195,17 @@ class GeneralPage(QWidget):
         self._cfg.set("ui", "font_size", self.font_spin.value())
         status_capsule_visible = self.show_status_capsule_cb.isChecked()
         self._cfg.set("ui", "status_widget_visible", status_capsule_visible)
+        cmdline_visible = self.show_cmd_line_cb.isChecked()
+        self._cfg.set("ui", "cmdline_visible", cmdline_visible)
+        fkeys_visible = self.show_fkeys_cb.isChecked()
+        self._cfg.set("ui", "function_keys_visible", fkeys_visible)
         for w in QApplication.topLevelWidgets():
             if hasattr(w, "set_status_widget_visible"):
                 w.set_status_widget_visible(status_capsule_visible)
+            if hasattr(w, "set_cmdline_visible"):
+                w.set_cmdline_visible(cmdline_visible)
+            if hasattr(w, "set_function_keys_visible"):
+                w.set_function_keys_visible(fkeys_visible)
 
         self._cfg.set("ui", "minimize_to_tray", self.minimize_to_tray_cb.isChecked())
 

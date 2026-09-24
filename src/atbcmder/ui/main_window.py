@@ -511,8 +511,8 @@ class MainWindow(QMainWindow):
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
         )
         self.cmd_line_layout = QHBoxLayout(self.cmd_line_widget)
-        self.cmd_line_layout.setContentsMargins(4, 2, 4, 2)
-        self.cmd_line_layout.setSpacing(8)
+        self.cmd_line_layout.setContentsMargins(4, 1, 4, 1)
+        self.cmd_line_layout.setSpacing(6)
         self.cmd_prompt = QLabel(self.cmd_line_widget)
         self.cmd_prompt.setObjectName("CmdPrompt")
         self.cmd_prompt.setSizePolicy(
@@ -522,6 +522,7 @@ class MainWindow(QMainWindow):
             f"{tr(TooltipsMainWindow.CMD_PROMPT)}\n{tr(TooltipsMainWindow.CMD_PROMPT_HINT)}"
         )
         self.cmd_edit = SemanticCommandEdit(self.cmd_line_widget)
+        self.cmd_edit.setObjectName("CmdEdit")
         self.cmd_edit.setMinimumWidth(360)
         self.cmd_edit.setSizePolicy(
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
@@ -555,17 +556,29 @@ class MainWindow(QMainWindow):
         self.cmd_line_layout.addWidget(self.cmd_prompt)
         self.cmd_line_layout.addWidget(self.cmd_edit, 1)
 
-        # Bottom function keys layout
-        self.fkeys_layout = QHBoxLayout()
-        self.fkeys_layout.setSpacing(4)
+        # Bottom function keys widget & layout
+        self.fkeys_widget = QWidget(self)
+        self.fkeys_widget.setObjectName("FKeysWidget")
+        self.fkeys_layout = QHBoxLayout(self.fkeys_widget)
+        self.fkeys_layout.setContentsMargins(0, 0, 0, 0)
+        self.fkeys_layout.setSpacing(3)
         self._init_fkeys()
+
+        # Footer layout combining command line and function keys with compact spacing
+        self.footer_layout = QVBoxLayout()
+        self.footer_layout.setContentsMargins(0, 0, 0, 0)
+        self.footer_layout.setSpacing(2)
+        self.footer_layout.addWidget(self.cmd_line_widget)
+        self.footer_layout.addWidget(self.fkeys_widget)
 
         # Main layout construction
         self.cmd_line_widget.setVisible(
             self._cfg.get("ui", "cmdline_visible", default=True)
         )
-        main_layout.addWidget(self.cmd_line_widget)
-        main_layout.addLayout(self.fkeys_layout)
+        self.fkeys_widget.setVisible(
+            self._cfg.get("ui", "function_keys_visible", default=True)
+        )
+        main_layout.addLayout(self.footer_layout)
 
         # Configure status bar: permanently hidden.
         # All status notifications are routed to the active panel's own
@@ -1820,6 +1833,14 @@ class MainWindow(QMainWindow):
         show_menu.addAction(act_show_semantic)
         add_act("cm_VisSemanticCommand", act_show_semantic)
 
+        act_show_fkeys = QAction(tr("Show/Hide &Function Key Buttons"), self, checkable=True)
+        act_show_fkeys.setChecked(
+            self._cfg.get("ui", "function_keys_visible", default=True)
+        )
+        act_show_fkeys.triggered.connect(self.cmd_VisKeyButtons)
+        show_menu.addAction(act_show_fkeys)
+        add_act("cm_VisKeyButtons", act_show_fkeys)
+
         act_refresh = QAction(tr("&Refresh"), self)
         act_refresh.triggered.connect(self.cmd_Refresh)
         show_menu.addAction(act_refresh)
@@ -2451,7 +2472,7 @@ class MainWindow(QMainWindow):
 
         self._fkey_buttons = []
         for initial_label, msgid, slot in fkeys:
-            btn = QPushButton(initial_label, self)
+            btn = QPushButton(initial_label, getattr(self, "fkeys_widget", self))
             btn.setObjectName("FKeyButton")
             btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             btn.clicked.connect(slot)
@@ -2469,6 +2490,12 @@ class MainWindow(QMainWindow):
         self._cfg.set("ui", "toolbar_visible", checked)
         self._cfg.save()
 
+    def set_cmdline_visible(self, visible: bool) -> None:
+        self.cmd_VisSemanticCommand(visible)
+
+    def set_function_keys_visible(self, visible: bool) -> None:
+        self.cmd_VisKeyButtons(visible)
+
     def cmd_VisSemanticCommand(self, checked: bool = True) -> None:
         self.cmd_line_widget.setVisible(checked)
         if not checked:
@@ -2478,6 +2505,15 @@ class MainWindow(QMainWindow):
             action.setChecked(checked)
             action.blockSignals(signals_blocked)
         self._cfg.set("ui", "cmdline_visible", checked)
+        self._cfg.save()
+
+    def cmd_VisKeyButtons(self, checked: bool = True) -> None:
+        self.fkeys_widget.setVisible(checked)
+        for action in self._cmd_actions.get("cm_VisKeyButtons", []):
+            signals_blocked = action.blockSignals(True)
+            action.setChecked(checked)
+            action.blockSignals(signals_blocked)
+        self._cfg.set("ui", "function_keys_visible", checked)
         self._cfg.save()
 
     # ------------------------------------------------------------------

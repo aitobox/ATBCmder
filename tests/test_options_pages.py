@@ -234,11 +234,62 @@ class TestHotlistPage:
         page = DirectoryHotlistPage()
         qtbot.addWidget(page)
         page.load_settings()
+
+        # Checkboxes
         assert page._add_target_check.isChecked() is False
         page._add_target_check.setChecked(True)
+
+        # Comboboxes - must have non-empty readable text and correct data values
+        assert page._insert_combo.count() == 3
+        assert [page._insert_combo.itemData(i) for i in range(3)] == ["smart", "top", "bottom"]
+        assert all(len(page._insert_combo.itemText(i)) > 0 for i in range(3))
+        assert page._insert_combo.currentData() == "smart"
+
+        assert page._filename_combo.count() == 2
+        assert [page._filename_combo.itemData(i) for i in range(2)] == ["absolute", "relative"]
+        assert all(len(page._filename_combo.itemText(i)) > 0 for i in range(2))
+        assert page._filename_combo.currentData() == "absolute"
+
+        # Change combobox values and save
+        page._insert_combo.setCurrentIndex(page._insert_combo.findData("bottom"))
+        page._filename_combo.setCurrentIndex(page._filename_combo.findData("relative"))
+
         page.save_settings()
         assert HotlistConfig().get("hotlist", "add_target") is True
+        assert HotlistConfig().get("hotlist", "insert_position") == "bottom"
+        assert HotlistConfig().get("hotlist", "filename_style") == "relative"
+
+        # Cleanup
         HotlistConfig().set("hotlist", "add_target", False)
+        HotlistConfig().set("hotlist", "insert_position", "smart")
+        HotlistConfig().set("hotlist", "filename_style", "absolute")
+
+    def test_retranslate_ui(self, qtbot):
+        from atbcmder.ui.options.page_hotlist import DirectoryHotlistPage
+        from atbcmder.core.i18n import setup
+        page = DirectoryHotlistPage()
+        qtbot.addWidget(page)
+
+        # In English
+        setup(language="en")
+        page.retranslate_ui()
+        assert page._insert_combo.itemText(0) == "Smart"
+        assert page._insert_combo.itemText(1) == "Top"
+        assert page._insert_combo.itemText(2) == "Bottom"
+        assert page._filename_combo.itemText(0) == "Absolute"
+        assert page._filename_combo.itemText(1) == "Relative"
+
+        # In Chinese (zh_CN)
+        try:
+            setup(language="zh_CN")
+            page.retranslate_ui()
+            assert page._insert_combo.itemText(0) == "智能判定"
+            assert page._insert_combo.itemText(1) == "顶部"
+            assert page._insert_combo.itemText(2) == "底部"
+            assert page._filename_combo.itemText(0) == "绝对路径"
+            assert page._filename_combo.itemText(1) == "相对路径"
+        finally:
+            setup(language="en")
 
 
 class TestQuickSearchPage:

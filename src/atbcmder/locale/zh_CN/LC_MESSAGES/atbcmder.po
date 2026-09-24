@@ -569,7 +569,7 @@ msgstr "关于编辑器"
 
 #: src/atbcmder/ui/options/page_plugins.py:99
 msgid "Absolute"
-msgstr "绝对"
+msgstr "绝对路径"
 
 #: src/atbcmder/ui/permission_onboarding.py:174
 #: src/atbcmder/ui/permission_onboarding.py:181
@@ -7199,7 +7199,7 @@ msgstr "正则表达式"
 
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "Relative"
-msgstr "相对"
+msgstr "相对路径"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -11024,5 +11024,22 @@ msgstr "配置路径收藏夹"
 #: src/atbcmder/ui/main_window.py:5501
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr "Tab (切换面板), Ctrl+R (刷新), Ctrl+D (路径收藏夹)"
+
+
+msgid "Show or hide the command line input bar at the bottom"
+msgstr "显示或隐藏底部命令行输入栏"
+
+msgid "Show function key buttons"
+msgstr "显示功能键按钮"
+
+msgid "Show or hide the function key buttons (F3-F10) at the bottom"
+msgstr "显示或隐藏底部的功能键按钮（F3-F10）"
+
+msgid "Show/Hide &Function Key Buttons"
+msgstr "显示/隐藏功能键按钮(&F)"
+
+#: src/atbcmder/ui/options/page_hotlist.py:98
+msgid "Smart"
+msgstr "智能判定"
 
 

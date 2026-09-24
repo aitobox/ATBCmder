@@ -587,24 +587,32 @@ QWidget#CmdLineWidget {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                                 stop:0 #F7FAFD, stop:1 #EEF2F7);
     border-top: 1px solid #D8DFE8;
-    padding: 3px 6px;
+    padding: 1px 4px;
+}
+QWidget#CmdLineWidget QLineEdit {
+    min-height: 20px;
+    max-height: 24px;
+    padding: 1px 6px;
+    font-size: 12px;
+    border-radius: 4px;
 }
 QLabel#CmdPrompt {
     color: #007AFF;
     font-weight: 600;
-    font-size: 13px;
-    padding: 0px 4px;
+    font-size: 12px;
+    padding: 0px 2px;
 }
 QPushButton#FKeyButton {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                                 stop:0 #FFFFFF, stop:1 #F5F8FC);
     color: #1D1D1F;
     border: 1px solid #D0D8E4;
-    border-radius: 5px;
-    padding: 4px 10px;
-    font-size: 12px;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
     font-weight: 500;
-    min-height: 26px;
+    min-height: 20px;
+    max-height: 24px;
 }
 QPushButton#FKeyButton:hover {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -1203,24 +1211,32 @@ QWidget#CmdLineWidget {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                                 stop:0 #242426, stop:1 #1C1C1E);
     border-top: 1px solid #38383A;
-    padding: 3px 6px;
+    padding: 1px 4px;
+}
+QWidget#CmdLineWidget QLineEdit {
+    min-height: 20px;
+    max-height: 24px;
+    padding: 1px 6px;
+    font-size: 12px;
+    border-radius: 4px;
 }
 QLabel#CmdPrompt {
     color: #0A84FF;
     font-weight: 600;
-    font-size: 13px;
-    padding: 0px 4px;
+    font-size: 12px;
+    padding: 0px 2px;
 }
 QPushButton#FKeyButton {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
                                 stop:0 #323234, stop:1 #28282A);
     color: #E5E5EA;
     border: 1px solid #3E3E42;
-    border-radius: 5px;
-    padding: 4px 10px;
-    font-size: 12px;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
     font-weight: 500;
-    min-height: 26px;
+    min-height: 20px;
+    max-height: 24px;
 }
 QPushButton#FKeyButton:hover {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,

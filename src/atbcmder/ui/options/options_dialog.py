@@ -127,6 +127,8 @@ class OptionsDialog(QDialog):
             item = self._list.item(i)
             if item is not None:
                 item.setText(tr(page.page_title))  # i18n: dynamic
+            if hasattr(page, "retranslate_ui") and callable(page.retranslate_ui):
+                page.retranslate_ui()
 
     def _add_page(self, page) -> None:
         """Register a page in the dialog's stacked widget and category list."""

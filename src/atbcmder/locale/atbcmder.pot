@@ -13414,3 +13414,15 @@ msgstr ""
 msgid "🗑 Delete"
 msgstr ""
 
+msgid "Show or hide the command line input bar at the bottom"
+msgstr ""
+
+msgid "Show function key buttons"
+msgstr ""
+
+msgid "Show or hide the function key buttons (F3-F10) at the bottom"
+msgstr ""
+
+msgid "Show/Hide &Function Key Buttons"
+msgstr ""
+

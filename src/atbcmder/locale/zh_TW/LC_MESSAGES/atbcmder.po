@@ -10564,3 +10564,15 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
+msgid "Show or hide the command line input bar at the bottom"
+msgstr "顯示或隱藏底部命令列輸入列"
+
+msgid "Show function key buttons"
+msgstr "顯示功能鍵按鈕"
+
+msgid "Show or hide the function key buttons (F3-F10) at the bottom"
+msgstr "顯示或隱藏底部的功能鍵按鈕（F3-F10）"
+
+msgid "Show/Hide &Function Key Buttons"
+msgstr "顯示/隱藏功能鍵按鈕(&F)"
+

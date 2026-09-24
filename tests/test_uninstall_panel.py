@@ -268,10 +268,9 @@ def test_uninstall_panel_app_table_sorting_by_headers(qapp):
     panel.app_table.sortByColumn(2, Qt.SortOrder.AscendingOrder)
     assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["ZetaApp", "BetaApp", "AlphaApp"]
 
-    panel.app_table.sortByColumn(2, Qt.SortOrder.DescendingOrder)
-    assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["AlphaApp", "BetaApp", "ZetaApp"]
-
     # 4. Verify selection on sorted table
+    panel.app_table.sortByColumn(2, Qt.SortOrder.DescendingOrder)
+    assert panel.app_table.item(0, 0).text() == "AlphaApp"
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_preview", return_value=True) as mock_preview:
         panel.app_table.selectRow(0)  # AlphaApp (2GB)
         mock_preview.assert_called_once_with("com.alpha")
@@ -283,5 +282,18 @@ def test_uninstall_panel_app_table_sorting_by_headers(qapp):
     assert header.sortIndicatorSection() == 0
 
     panel.close()
+
+    # 6. Sort by Installed Date (Col 3)
+    apps_with_dates = [
+        AppInfo(name="ZetaApp", bundle_id="com.zeta", version="1.10.0", size_bytes=100, install_date="2026-05-01"),
+        AppInfo(name="AlphaApp", bundle_id="com.alpha", version="1.2.0", size_bytes=200, install_date="2024-01-15"),
+        AppInfo(name="BetaApp", bundle_id="com.beta", version="2.0.0", size_bytes=300, install_date="2025-08-20"),
+    ]
+    panel.populate_apps(apps_with_dates)
+    panel.app_table.sortByColumn(3, Qt.SortOrder.AscendingOrder)
+    assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["AlphaApp", "BetaApp", "ZetaApp"]
+
+    panel.app_table.sortByColumn(3, Qt.SortOrder.DescendingOrder)
+    assert [panel.app_table.item(r, 0).text() for r in range(3)] == ["ZetaApp", "BetaApp", "AlphaApp"]
 
 

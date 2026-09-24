@@ -16,6 +16,7 @@ from typing import Optional
 from PySide6.QtCore import QCoreApplication, QObject, QProcess, QTimer, Signal
 
 from atbcmder.core.atbsys.bridge_installer import AtbSysInstaller
+from atbcmder.utils.path_utils import real_home
 from atbcmder.core.atbsys.schemas import (
     AnalyzeTree,
     AppInfo,
@@ -409,7 +410,7 @@ class AtbSysBridge(QObject):
     # System Clean (Dry-run Scan & Execution)
     # -------------------------------------------------------------------------
 
-    def run_clean_scan(self) -> bool:
+    def run_clean_scan(self, home_dir: Optional[str] = None) -> bool:
         """Run dry-run scan of cleanable system files."""
         bin_path = self.get_binary_path()
         if not bin_path:
@@ -426,6 +427,10 @@ class AtbSysBridge(QObject):
         proc = QProcess(self)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["clean", "--dry-run", "--json"]
+        target_home = home_dir if home_dir is not None else real_home()
+        if target_home:
+            args.extend(["--home", target_home])
+
         proc.readyReadStandardOutput.connect(self._on_clean_stdout)
         proc.readyReadStandardError.connect(self._on_clean_stderr)
         proc.finished.connect(self._on_clean_finished)
@@ -435,7 +440,7 @@ class AtbSysBridge(QObject):
         proc.start(str(bin_path), args)
         return True
 
-    def run_clean_execute(self, paths: list[str]) -> bool:
+    def run_clean_execute(self, paths: list[str], home_dir: Optional[str] = None) -> bool:
         """Execute cleanup on selected paths."""
         bin_path = self.get_binary_path()
         if not bin_path:
@@ -451,7 +456,12 @@ class AtbSysBridge(QObject):
         self._clean_buffer = ""
         proc = QProcess(self)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
-        args = ["clean", "--execute", "--json"] + paths
+        args = ["clean", "--execute", "--json"]
+        target_home = home_dir if home_dir is not None else real_home()
+        if target_home:
+            args.extend(["--home", target_home])
+        args.extend(paths)
+
         proc.readyReadStandardOutput.connect(self._on_clean_stdout)
         proc.readyReadStandardError.connect(self._on_clean_stderr)
         proc.finished.connect(self._on_clean_finished)
@@ -569,7 +579,7 @@ class AtbSysBridge(QObject):
     # Application Uninstall (List, Preview & Execution)
     # -------------------------------------------------------------------------
 
-    def run_uninstall_list(self) -> bool:
+    def run_uninstall_list(self, home_dir: Optional[str] = None) -> bool:
         """Load list of installed applications."""
         bin_path = self.get_binary_path()
         if not bin_path:
@@ -587,6 +597,10 @@ class AtbSysBridge(QObject):
         proc = QProcess(self)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["uninstall", "--list", "--json"]
+        target_home = home_dir if home_dir is not None else real_home()
+        if target_home:
+            args.extend(["--home", target_home])
+
         proc.readyReadStandardOutput.connect(self._on_uninstall_stdout)
         proc.readyReadStandardError.connect(self._on_uninstall_stderr)
         proc.finished.connect(self._on_uninstall_finished)
@@ -596,7 +610,7 @@ class AtbSysBridge(QObject):
         proc.start(str(bin_path), args)
         return True
 
-    def run_uninstall_preview(self, app_name_or_bundle: str) -> bool:
+    def run_uninstall_preview(self, app_name_or_bundle: str, home_dir: Optional[str] = None) -> bool:
         """Dry-run preview of app uninstallation and associated remnant paths."""
         bin_path = self.get_binary_path()
         if not bin_path:
@@ -614,6 +628,10 @@ class AtbSysBridge(QObject):
         proc = QProcess(self)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["uninstall", "--dry-run", app_name_or_bundle, "--json"]
+        target_home = home_dir if home_dir is not None else real_home()
+        if target_home:
+            args.extend(["--home", target_home])
+
         proc.readyReadStandardOutput.connect(self._on_uninstall_stdout)
         proc.readyReadStandardError.connect(self._on_uninstall_stderr)
         proc.finished.connect(self._on_uninstall_finished)
@@ -623,7 +641,7 @@ class AtbSysBridge(QObject):
         proc.start(str(bin_path), args)
         return True
 
-    def run_uninstall_execute(self, app_name_or_bundle: str, remnants_only: bool = False) -> bool:
+    def run_uninstall_execute(self, app_name_or_bundle: str, remnants_only: bool = False, home_dir: Optional[str] = None) -> bool:
         """Execute uninstallation of app and remnants."""
         bin_path = self.get_binary_path()
         if not bin_path:
@@ -643,6 +661,10 @@ class AtbSysBridge(QObject):
         args = ["uninstall", "--execute", app_name_or_bundle, "--json"]
         if remnants_only:
             args.append("--remnants-only")
+        target_home = home_dir if home_dir is not None else real_home()
+        if target_home:
+            args.extend(["--home", target_home])
+
         proc.readyReadStandardOutput.connect(self._on_uninstall_stdout)
         proc.readyReadStandardError.connect(self._on_uninstall_stderr)
         proc.finished.connect(self._on_uninstall_finished)

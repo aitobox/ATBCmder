@@ -604,6 +604,7 @@ class AppInfo:
     size_bytes: int = 0
     path: str = ""
     icon_path: str = ""
+    install_date: str = ""  # "YYYY-MM-DD" or "" when unavailable
     remnants: list[AppRemnant] = field(default_factory=list)
 
     @property
@@ -625,6 +626,7 @@ class AppInfo:
             size_bytes=_safe_int(d.get("size_bytes")),
             path=_safe_str(d.get("path")),
             icon_path=_safe_str(d.get("icon_path")),
+            install_date=_safe_str(d.get("install_date")),
             remnants=remnants,
         )
 
@@ -636,6 +638,7 @@ class AppInfo:
             "size_bytes": self.size_bytes,
             "path": self.path,
             "icon_path": self.icon_path,
+            "install_date": self.install_date,
             "remnants": [r.to_dict() for r in self.remnants],
         }
 

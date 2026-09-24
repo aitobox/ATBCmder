@@ -67,16 +67,14 @@ class AtbSysInstaller:
                 if cand.is_file() and os.access(cand, os.X_OK):
                     return cand.resolve()
 
-        # 3. User local share directory (~/.local/share/atbcmder/bin/atbsys)
-        local_bin = Path.home() / ".local" / "share" / "atbcmder" / "bin" / BINARY_NAME
-        if local_bin.is_file() and os.access(local_bin, os.X_OK):
-            return local_bin.resolve()
-
-        # 4. Repository root paths (development mode)
+        # 3. Repository root paths (development mode) — checked BEFORE ~/.local
+        #    so a freshly compiled dev binary always wins.
         repo_root = cls.find_repo_root()
         if repo_root:
             repo_candidates = [
+                repo_root / "src" / "atbsys-bridge" / "bin" / BINARY_NAME,  # go build -o bin/atbsys
                 repo_root / "src" / "atbsys-bridge" / BINARY_NAME,
+                repo_root / "atbsys-bridge" / "bin" / BINARY_NAME,
                 repo_root / "atbsys-bridge" / BINARY_NAME,
                 repo_root / "bin" / BINARY_NAME,
                 repo_root / BINARY_NAME,
@@ -84,6 +82,11 @@ class AtbSysInstaller:
             for cand in repo_candidates:
                 if cand.is_file() and os.access(cand, os.X_OK):
                     return cand.resolve()
+
+        # 4. User local share directory (~/.local/share/atbcmder/bin/atbsys)
+        local_bin = Path.home() / ".local" / "share" / "atbcmder" / "bin" / BINARY_NAME
+        if local_bin.is_file() and os.access(local_bin, os.X_OK):
+            return local_bin.resolve()
 
         # 5. Non-frozen bundle candidates fallback
         if not is_frozen:

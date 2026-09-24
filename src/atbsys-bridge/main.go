@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -96,16 +97,25 @@ func main() {
 	case "clean":
 		dryRun := false
 		execute := false
+		homeDir := ""
 		var paths []string
 		args := os.Args[2:]
-		for _, arg := range args {
-			switch arg {
-			case "--dry-run":
+		for i := 0; i < len(args); i++ {
+			arg := args[i]
+			switch {
+			case arg == "--dry-run":
 				dryRun = true
-			case "--execute":
+			case arg == "--execute":
 				execute = true
-			case "--json":
+			case arg == "--json":
 				// Standard protocol format
+			case arg == "--home":
+				if i+1 < len(args) {
+					homeDir = args[i+1]
+					i++
+				}
+			case strings.HasPrefix(arg, "--home="):
+				homeDir = strings.TrimPrefix(arg, "--home=")
 			default:
 				if !strings.HasPrefix(arg, "-") {
 					paths = append(paths, arg)
@@ -114,7 +124,13 @@ func main() {
 		}
 
 		if dryRun {
-			result, err := clean.ScanCleanable()
+			var result *clean.CleanScanResult
+			var err error
+			if homeDir != "" {
+				result, err = clean.ScanCleanableWithHome(homeDir)
+			} else {
+				result, err = clean.ScanCleanable()
+			}
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "error scanning cleanable files: %v\n", err)
 				os.Exit(1)
@@ -130,13 +146,18 @@ func main() {
 				fmt.Println(`{"type":"clean_done","freed_bytes":0,"errors":[]}`)
 				return
 			}
-			_, err := clean.ExecuteClean(paths, true)
+			var err error
+			if homeDir != "" {
+				_, err = clean.ExecuteCleanWithHome(paths, homeDir, true)
+			} else {
+				_, err = clean.ExecuteClean(paths, true)
+			}
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "error executing clean: %v\n", err)
 				os.Exit(1)
 			}
 		} else {
-			fmt.Fprintf(os.Stderr, "Usage: mole-bridge clean <--dry-run|--execute [paths...]> [--json]\n")
+			fmt.Fprintf(os.Stderr, "Usage: mole-bridge clean <--dry-run|--execute [paths...]> [--home <dir>] [--json]\n")
 			os.Exit(1)
 		}
 
@@ -146,28 +167,36 @@ func main() {
 		execute := false
 		remnantsOnly := false
 		target := ""
+		homeDir := ""
 
 		args := os.Args[2:]
 		for i := 0; i < len(args); i++ {
-			switch args[i] {
-			case "--list":
+			switch {
+			case args[i] == "--list":
 				list = true
-			case "--dry-run":
+			case args[i] == "--dry-run":
 				dryRun = true
 				if i+1 < len(args) && !strings.HasPrefix(args[i+1], "-") {
 					target = args[i+1]
 					i++
 				}
-			case "--execute":
+			case args[i] == "--execute":
 				execute = true
 				if i+1 < len(args) && !strings.HasPrefix(args[i+1], "-") {
 					target = args[i+1]
 					i++
 				}
-			case "--remnants-only":
+			case args[i] == "--remnants-only":
 				remnantsOnly = true
-			case "--json":
+			case args[i] == "--json":
 				// Standard protocol format
+			case args[i] == "--home":
+				if i+1 < len(args) {
+					homeDir = args[i+1]
+					i++
+				}
+			case strings.HasPrefix(args[i], "--home="):
+				homeDir = strings.TrimPrefix(args[i], "--home=")
 			default:
 				if !strings.HasPrefix(args[i], "-") && target == "" {
 					target = args[i]
@@ -176,7 +205,14 @@ func main() {
 		}
 
 		if list {
-			result, err := uninstall.ListApps()
+			var result *uninstall.AppListResult
+			var err error
+			if homeDir != "" {
+				dirs := []string{"/Applications", filepath.Join(homeDir, "Applications")}
+				result, err = uninstall.ListAppsWithDirs(dirs)
+			} else {
+				result, err = uninstall.ListApps()
+			}
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "error listing apps: %v\n", err)
 				os.Exit(1)
@@ -189,10 +225,17 @@ func main() {
 			fmt.Println(string(data))
 		} else if dryRun {
 			if target == "" {
-				fmt.Fprintf(os.Stderr, "Usage: mole-bridge uninstall --dry-run <app> [--json]\n")
+				fmt.Fprintf(os.Stderr, "Usage: mole-bridge uninstall --dry-run <app> [--home <dir>] [--json]\n")
 				os.Exit(1)
 			}
-			preview, err := uninstall.PreviewUninstall(target)
+			var preview *uninstall.UninstallPreview
+			var err error
+			if homeDir != "" {
+				appDirs := []string{"/Applications", filepath.Join(homeDir, "Applications")}
+				preview, err = uninstall.PreviewUninstallWithHome(target, homeDir, appDirs)
+			} else {
+				preview, err = uninstall.PreviewUninstall(target)
+			}
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "error previewing uninstall: %v\n", err)
 				os.Exit(1)
@@ -205,16 +248,22 @@ func main() {
 			fmt.Println(string(data))
 		} else if execute {
 			if target == "" {
-				fmt.Fprintf(os.Stderr, "Usage: mole-bridge uninstall --execute <app> [--remnants-only] [--json]\n")
+				fmt.Fprintf(os.Stderr, "Usage: mole-bridge uninstall --execute <app> [--remnants-only] [--home <dir>] [--json]\n")
 				os.Exit(1)
 			}
-			_, err := uninstall.ExecuteUninstall(target, remnantsOnly, true)
+			var err error
+			if homeDir != "" {
+				appDirs := []string{"/Applications", filepath.Join(homeDir, "Applications")}
+				_, err = uninstall.ExecuteUninstallWithHome(target, homeDir, appDirs, remnantsOnly, true)
+			} else {
+				_, err = uninstall.ExecuteUninstall(target, remnantsOnly, true)
+			}
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "error executing uninstall: %v\n", err)
 				os.Exit(1)
 			}
 		} else {
-			fmt.Fprintf(os.Stderr, "Usage: mole-bridge uninstall <--list|--dry-run <app>|--execute <app> [--remnants-only]> [--json]\n")
+			fmt.Fprintf(os.Stderr, "Usage: mole-bridge uninstall <--list|--dry-run <app>|--execute <app> [--remnants-only]> [--home <dir>] [--json]\n")
 			os.Exit(1)
 		}
 

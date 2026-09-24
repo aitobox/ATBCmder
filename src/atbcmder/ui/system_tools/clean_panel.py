@@ -36,6 +36,8 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
+from atbcmder.platform.macos import open_full_disk_access_settings
+from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.utils.path_utils import expand_user, real_home
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import CleanCategory, format_bytes
@@ -204,6 +206,42 @@ class CleanPanel(QDialog):
         desc_label.setWordWrap(True)
         layout.addWidget(desc_label)
 
+        # App Sandbox / Full Disk Access Guidance Banner
+        self.fda_banner = QFrame(self)
+        self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
+        self.fda_banner.setStyleSheet(
+            "QFrame { background-color: #fef7e0; border: 1px solid #f9ab00; border-radius: 6px; }"
+            "QLabel { color: #3c4043; font-size: 12px; }"
+        )
+        fda_layout = QHBoxLayout(self.fda_banner)
+        fda_layout.setContentsMargins(10, 6, 10, 6)
+        fda_layout.setSpacing(8)
+
+        fda_icon = QLabel("⚠️", self.fda_banner)
+        fda_icon.setStyleSheet("font-size: 14px;")
+        fda_layout.addWidget(fda_icon)
+
+        self.fda_label = QLabel(
+            tr(
+                "App Sandbox Notice: In the App Store edition, Full Disk Access is required "
+                "to discover and clean user caches, logs, and trash."
+            ),
+            self.fda_banner,
+        )
+        self.fda_label.setWordWrap(True)
+        fda_layout.addWidget(self.fda_label, 1)
+
+        self.btn_open_fda = QPushButton(tr("Grant Access in Settings…"), self.fda_banner)
+        self.btn_open_fda.clicked.connect(self._on_open_fda_clicked)
+        fda_layout.addWidget(self.btn_open_fda)
+
+        self.btn_check_fda = QPushButton(tr("Re-check"), self.fda_banner)
+        self.btn_check_fda.clicked.connect(self._check_fda_status)
+        fda_layout.addWidget(self.btn_check_fda)
+
+        layout.addWidget(self.fda_banner)
+        self._check_fda_status()
+
         # Category Table
         self.category_table = QTableWidget(self)
         self.category_table.setColumnCount(5)
@@ -340,9 +378,55 @@ class CleanPanel(QDialog):
     # Stage 1: Scanning
     # -------------------------------------------------------------------------
 
+    def _check_fda_status(self) -> bool:
+        """Check if running in sandbox and whether Full Disk Access is granted."""
+        if not is_sandboxed():
+            self.fda_banner.hide()
+            return True
+
+        has_fda = has_full_disk_access()
+        if has_fda:
+            self.fda_banner.hide()
+        else:
+            self.fda_banner.show()
+        return has_fda
+
+    def _on_open_fda_clicked(self) -> None:
+        """Open macOS System Settings to Full Disk Access pane."""
+        open_full_disk_access_settings()
+
     def start_scan(self) -> None:
         if self._is_cleaning:
             return
+
+        # Pre-scan check under App Sandbox: if Full Disk Access is not granted,
+        # prompt the user with a guidance dialog so reviewers and users understand
+        # why system caches require FDA.
+        if is_sandboxed() and not self._check_fda_status():
+            box = QMessageBox(self)
+            box.setIcon(QMessageBox.Icon.Information)
+            box.setWindowTitle(tr("Full Disk Access Required"))
+            box.setText(tr("Full Disk Access is Required for System Cleaner"))
+            box.setInformativeText(
+                tr(
+                    "In the Mac App Store edition, macOS App Sandbox prevents scanning user "
+                    "caches, logs, and trash without Full Disk Access.\n\n"
+                    "Would you like to open System Settings to grant access now?"
+                )
+            )
+            btn_settings = box.addButton(tr("Open System Settings"), QMessageBox.ButtonRole.AcceptRole)
+            btn_scan_anyway = box.addButton(tr("Scan Anyway"), QMessageBox.ButtonRole.RejectRole)
+            btn_cancel = box.addButton(tr("Cancel"), QMessageBox.ButtonRole.DestructiveRole)
+            box.setDefaultButton(btn_settings)
+            box.exec()
+
+            clicked = box.clickedButton()
+            if clicked == btn_settings:
+                open_full_disk_access_settings()
+                return
+            elif clicked != btn_scan_anyway:
+                return
+            # Only proceed if explicitly clicked btn_scan_anyway
 
         self.step_label.setText(tr("Scanning system for cleanable files..."))
         self.freed_label.setText("")
@@ -362,7 +446,16 @@ class CleanPanel(QDialog):
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100)
         self.scan_button.setEnabled(True)
-        self.step_label.setText(tr("Scan completed. Select categories to clean."))
+
+        total_bytes = sum(c.size_bytes for c in categories)
+        if total_bytes == 0 and is_sandboxed() and not has_full_disk_access():
+            self.step_label.setText(
+                tr("No cleanable files found. In the App Store edition, Full Disk Access is required to scan system caches.")
+            )
+            self.fda_banner.show()
+        else:
+            self.step_label.setText(tr("Scan completed. Select categories to clean."))
+
         self.load_scan_results(categories)
 
     def load_scan_results(self, categories: list[CleanCategory]) -> None:

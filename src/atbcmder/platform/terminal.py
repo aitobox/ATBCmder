@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Optional
 
 from ..core.i18n import tr
+from ..platform.macos_sandbox import is_sandboxed
 from ..utils.path_utils import expand_user, real_home
 from ..vfs.base_network import parse_vfs_url
 
@@ -165,8 +166,15 @@ def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool
     Fallback: temp-script approach via 'open -a Terminal <script>' which
     requires no Automation permission and is 100% reliable.
     """
-    script_to_run = f"cd {shlex.quote(work_dir)} && {command}" if work_dir else command
     app = terminal_app.strip()
+
+    # Under macOS App Sandbox, cross-process AppleEvents (osascript) targeting
+    # other applications trigger kernel deny(1) appleevent-destination logs.
+    # Directly use the sandboxed temp-script approach via /usr/bin/open.
+    if is_sandboxed():
+        return _open_terminal_macos_tempscript(command, work_dir, app or "Terminal")
+
+    script_to_run = f"cd {shlex.quote(work_dir)} && {command}" if work_dir else command
     is_iterm = bool(app and ("iterm" in app.lower()))
 
     if is_iterm:

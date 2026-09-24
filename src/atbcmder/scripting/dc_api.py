@@ -113,7 +113,11 @@ class DCApi:
         """Execute a command in a new terminal window."""
         import subprocess, sys
         if sys.platform == "darwin":
-            full = ["osascript", "-e", f'tell application "Terminal" to do script "{command}"']
+            try:
+                from atbcmder.platform.terminal import open_terminal_and_run
+                return 0 if open_terminal_and_run(command) else -1
+            except Exception:
+                return -1
         elif sys.platform == "win32":
             full = ["cmd", "/c", "start", "cmd", "/c", command]
         else:

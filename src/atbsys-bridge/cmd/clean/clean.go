@@ -393,11 +393,16 @@ func measurePath(path string) (int64, int) {
 
 // ExecuteClean removes the specified paths, streaming progress and returning completion summary.
 func ExecuteClean(paths []string, stream bool) (*CleanResult, error) {
+	homeDir, _ := os.UserHomeDir()
+	return ExecuteCleanWithHome(paths, homeDir, stream)
+}
+
+// ExecuteCleanWithHome removes the specified paths using the given home directory for safety checks.
+func ExecuteCleanWithHome(paths []string, homeDir string, stream bool) (*CleanResult, error) {
 	var totalFreed int64
 	var errs []string
 	total := len(paths)
 
-	homeDir, _ := os.UserHomeDir()
 	cleanHome := ""
 	trashDir := ""
 	if homeDir != "" {

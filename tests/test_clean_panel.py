@@ -287,3 +287,40 @@ def test_clean_panel_table_sorting_by_headers(qapp):
     panel.close()
 
 
+def test_clean_panel_sandbox_and_fda_banner(qapp):
+    """Verify FDA banner displays only when sandboxed without Full Disk Access."""
+    from unittest.mock import patch
+    from atbcmder.core.atbsys.schemas import CleanCategory
+
+    # Case 1: Non-sandboxed (banner hidden)
+    with patch("atbcmder.ui.system_tools.clean_panel.is_sandboxed", return_value=False):
+        panel = CleanPanel()
+        assert panel.fda_banner.isHidden() is True
+        panel.close()
+
+    # Case 2: Sandboxed without Full Disk Access (banner visible)
+    with patch("atbcmder.ui.system_tools.clean_panel.is_sandboxed", return_value=True), \
+         patch("atbcmder.ui.system_tools.clean_panel.has_full_disk_access", return_value=False):
+        panel = CleanPanel()
+        assert panel.fda_banner.isHidden() is False
+
+        # Open settings button
+        with patch("atbcmder.ui.system_tools.clean_panel.open_full_disk_access_settings") as mock_open:
+            panel.btn_open_fda.click()
+            mock_open.assert_called_once()
+
+        # Scan returns 0 bytes -> informative guidance in step_label
+        empty_cats = [CleanCategory(id="c1", name="C1", risk="safe", items=0, size_bytes=0, paths=[])]
+        panel._on_scan_completed(empty_cats)
+        assert panel.fda_banner.isHidden() is False
+        assert "Full Disk Access is required" in panel.step_label.text()
+        panel.close()
+
+    # Case 3: Sandboxed WITH Full Disk Access (banner hidden)
+    with patch("atbcmder.ui.system_tools.clean_panel.is_sandboxed", return_value=True), \
+         patch("atbcmder.ui.system_tools.clean_panel.has_full_disk_access", return_value=True):
+        panel = CleanPanel()
+        assert panel.fda_banner.isHidden() is True
+        panel.close()
+
+

@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"time"
 )
 
 // AppRemnant represents an associated remnant file or directory for an application.
@@ -23,13 +24,14 @@ type AppRemnant struct {
 
 // AppInfo represents installed macOS application details and remnants.
 type AppInfo struct {
-	Name      string       `json:"name"`
-	BundleID  string       `json:"bundle_id"`
-	Version   string       `json:"version"`
-	SizeBytes int64        `json:"size_bytes"`
-	Path      string       `json:"path"`
-	IconPath  string       `json:"icon_path"`
-	Remnants  []AppRemnant `json:"remnants,omitempty"`
+	Name        string       `json:"name"`
+	BundleID    string       `json:"bundle_id"`
+	Version     string       `json:"version"`
+	SizeBytes   int64        `json:"size_bytes"`
+	Path        string       `json:"path"`
+	IconPath    string       `json:"icon_path"`
+	InstallDate string       `json:"install_date"` // ISO 8601 date: "2024-03-15" or ""
+	Remnants    []AppRemnant `json:"remnants,omitempty"`
 }
 
 // AppListResult represents list of installed applications.
@@ -167,13 +169,49 @@ func ReadAppBundle(appPath string) (AppInfo, error) {
 	}
 
 	return AppInfo{
-		Name:      name,
-		BundleID:  bundleID,
-		Version:   version,
-		SizeBytes: size,
-		Path:      appPath,
-		IconPath:  iconPath,
+		Name:        name,
+		BundleID:    bundleID,
+		Version:     version,
+		SizeBytes:   size,
+		Path:        appPath,
+		IconPath:    iconPath,
+		InstallDate: appInstallDate(appPath),
 	}, nil
+}
+
+// appInstallDate returns the installation date of an .app bundle as "YYYY-MM-DD".
+// Strategy:
+//  1. mdls -name kMDItemDateAdded — Spotlight metadata, most accurate "added" timestamp.
+//  2. os.Stat ModTime fallback — .app directory modification time.
+//  3. Returns "" if both fail.
+func appInstallDate(appPath string) string {
+	// 1. Try mdls kMDItemDateAdded
+	if _, err := exec.LookPath("mdls"); err == nil {
+		out, err := exec.Command("mdls", "-name", "kMDItemDateAdded", "-raw", appPath).Output()
+		if err == nil {
+			raw := strings.TrimSpace(string(out))
+			// mdls -raw returns "(null)" when unavailable
+			if raw != "" && raw != "(null)" {
+				// Format: "2024-03-15 10:23:45 +0000"
+				for _, layout := range []string{
+					"2006-01-02 15:04:05 -0700",
+					"2006-01-02 15:04:05 +0000",
+					time.RFC3339,
+				} {
+					if t, err := time.Parse(layout, raw); err == nil {
+						return t.Local().Format("2006-01-02")
+					}
+				}
+			}
+		}
+	}
+
+	// 2. Fallback: directory modification time
+	if fi, err := os.Stat(appPath); err == nil {
+		return fi.ModTime().Local().Format("2006-01-02")
+	}
+
+	return ""
 }
 
 // parseInfoPlist extracts metadata from Info.plist via plutil or fallback regex/XML parsing.

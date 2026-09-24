@@ -22,6 +22,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
+from atbcmder.platform.macos_sandbox import is_sandboxed
+
 
 # ---------------------------------------------------------------------------
 # Result
@@ -92,7 +94,7 @@ class MacOSElevator(ElevatorBase):
     """macOS privilege elevation via AppleScript ``do shell script ... with administrator privileges``."""
 
     def is_available(self) -> bool:
-        return platform.system() == "Darwin"
+        return platform.system() == "Darwin" and not is_sandboxed()
 
     def run_elevated(self, command: list[str], description: str = "") -> ElevatedResult:
         if not self.is_available():

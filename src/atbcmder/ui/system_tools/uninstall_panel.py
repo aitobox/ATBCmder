@@ -33,6 +33,8 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
+from atbcmder.platform.macos import open_full_disk_access_settings, send_to_trash
+from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AppInfo, AppRemnant, UninstallPreview, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
@@ -63,6 +65,22 @@ class VersionTableWidgetItem(QTableWidgetItem):
         if v1 != v2:
             return v1 < v2
         return (self.text() or "") < (other.text() or "")
+
+
+class DateTableWidgetItem(QTableWidgetItem):
+    """Table widget item that sorts ISO date strings (YYYY-MM-DD) correctly.
+    Empty or '-' values sort after all real dates.
+    """
+
+    def __lt__(self, other: QTableWidgetItem) -> bool:
+        t1 = self.text().strip()
+        t2 = other.text().strip()
+        # Push missing dates to the bottom
+        if not t1 or t1 == "-":
+            return False
+        if not t2 or t2 == "-":
+            return True
+        return t1 < t2
 
 
 class UninstallPanel(QDialog):
@@ -111,6 +129,42 @@ class UninstallPanel(QDialog):
 
         main_layout.addLayout(top_bar)
 
+        # App Sandbox / Full Disk Access Guidance Banner
+        self.fda_banner = QFrame(self)
+        self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
+        self.fda_banner.setStyleSheet(
+            "QFrame { background-color: #fef7e0; border: 1px solid #f9ab00; border-radius: 6px; }"
+            "QLabel { color: #3c4043; font-size: 12px; }"
+        )
+        fda_layout = QHBoxLayout(self.fda_banner)
+        fda_layout.setContentsMargins(10, 6, 10, 6)
+        fda_layout.setSpacing(8)
+
+        fda_icon = QLabel("⚠️", self.fda_banner)
+        fda_icon.setStyleSheet("font-size: 14px;")
+        fda_layout.addWidget(fda_icon)
+
+        self.fda_label = QLabel(
+            tr(
+                "App Sandbox Notice: In the App Store edition, Full Disk Access is recommended "
+                "to discover and clean application caches and remnants in Library."
+            ),
+            self.fda_banner,
+        )
+        self.fda_label.setWordWrap(True)
+        fda_layout.addWidget(self.fda_label, 1)
+
+        self.btn_open_fda = QPushButton(tr("Grant Access in Settings…"), self.fda_banner)
+        self.btn_open_fda.clicked.connect(open_full_disk_access_settings)
+        fda_layout.addWidget(self.btn_open_fda)
+
+        self.btn_check_fda = QPushButton(tr("Re-check"), self.fda_banner)
+        self.btn_check_fda.clicked.connect(self._check_fda_status)
+        fda_layout.addWidget(self.btn_check_fda)
+
+        main_layout.addWidget(self.fda_banner)
+        self._check_fda_status()
+
         # Splitter: Left = App Table, Right = Detail Preview
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
 
@@ -125,16 +179,22 @@ class UninstallPanel(QDialog):
         left_layout.addWidget(left_header)
 
         self.app_table = QTableWidget(left_widget)
-        self.app_table.setColumnCount(3)
+        self.app_table.setColumnCount(4)
         self.app_table.setHorizontalHeaderLabels([
             tr("Application"),
             tr("Version"),
             tr("Size"),
+            tr("Installed Date"),
         ])
         header = self.app_table.horizontalHeader()
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Interactive)
+        header.setSectionResizeMode(3, QHeaderView.ResizeMode.Interactive)
+        header.setMinimumSectionSize(40)
+        header.resizeSection(1, 75)   # e.g. "25.3.1" / "2024.1"
+        header.resizeSection(2, 68)   # e.g. "689.5 MB" / "1.2 GB"
+        header.resizeSection(3, 112)  # "Installed Date" + sort arrow fits cleanly
         header.setSectionsClickable(True)
         header.setSortIndicatorShown(True)
         self.app_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -211,9 +271,10 @@ class UninstallPanel(QDialog):
         right_layout.addWidget(self.remnants_table, 1)
 
         self.splitter.addWidget(right_widget)
-        self.splitter.setStretchFactor(0, 2)
-        self.splitter.setStretchFactor(1, 3)
-        self.splitter.setSizes([450, 670])
+        self.splitter.setChildrenCollapsible(False)
+        self.splitter.setStretchFactor(0, 3)
+        self.splitter.setStretchFactor(1, 2)
+        self.splitter.setSizes([640, 440])
 
         main_layout.addWidget(self.splitter, 1)
 
@@ -332,6 +393,7 @@ class UninstallPanel(QDialog):
             name_item = QTableWidgetItem(app.name)
             if app.icon_path and os.path.exists(app.icon_path):
                 name_item.setIcon(QIcon(app.icon_path))
+            name_item.setToolTip(f"{app.name} ({app.path})" if app.path else app.name)
             name_item.setData(Qt.ItemDataRole.UserRole, app)
             self.app_table.setItem(row, 0, name_item)
 
@@ -345,6 +407,13 @@ class UninstallPanel(QDialog):
             size_item.setData(Qt.ItemDataRole.UserRole, app.size_bytes)
             size_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self.app_table.setItem(row, 2, size_item)
+
+            # Column 3: Install date (ISO YYYY-MM-DD, sorts lexicographically)
+            date_text = app.install_date if app.install_date else "-"
+            date_item = DateTableWidgetItem(date_text)
+            date_item.setForeground(QColor("#555"))
+            date_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
+            self.app_table.setItem(row, 3, date_item)
 
         self.app_table.setSortingEnabled(True)
         self.app_table.blockSignals(False)
@@ -532,6 +601,19 @@ class UninstallPanel(QDialog):
         if reply == QMessageBox.StandardButton.Yes:
             self._execute_uninstall(remnants_only=True)
 
+    def _check_fda_status(self) -> bool:
+        """Check if running in sandbox and whether Full Disk Access is granted."""
+        if not is_sandboxed():
+            self.fda_banner.hide()
+            return True
+
+        has_fda = has_full_disk_access()
+        if has_fda:
+            self.fda_banner.hide()
+        else:
+            self.fda_banner.show()
+        return has_fda
+
     def _execute_uninstall(self, remnants_only: bool) -> None:
         if not self._selected_app and not self._current_preview:
             return
@@ -554,6 +636,30 @@ class UninstallPanel(QDialog):
         self.step_label.setText(tr("Starting uninstallation of %1...").replace("%1", app.name))
 
         bridge = AtbSysBridge.instance()
+
+        # In macOS App Sandbox, directly deleting /Applications/Foo.app via POSIX
+        # syscalls fails with Permission Denied. Use macOS native Trash (send_to_trash)
+        # for the main application bundle, allowing macOS to prompt for Touch ID/password,
+        # then proceed to clean leftover remnants via bridge.
+        if not remnants_only and is_sandboxed() and app.path and os.path.exists(app.path):
+            try:
+                self.step_label.setText(tr("Moving %1 to Trash...").replace("%1", app.name))
+                send_to_trash(app.path)
+            except Exception as e:
+                logger.warning("send_to_trash failed for %s: %s", app.path, e)
+                # If send_to_trash fails, fall through to bridge execution
+            else:
+                # App bundle successfully moved to Trash!
+                # Now clean any associated remnants via bridge
+                remnants_count = len(self._current_preview.remnants) if self._current_preview else 0
+                if remnants_count > 0:
+                    ok = bridge.run_uninstall_execute(target, remnants_only=True)
+                    if ok:
+                        return
+                # If no remnants or bridge call not needed, finish immediately
+                self._on_uninstall_completed(app.name, app.size_bytes, success=True)
+                return
+
         ok = bridge.run_uninstall_execute(target, remnants_only=remnants_only)
         if not ok:
             self._is_uninstalling = False

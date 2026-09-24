@@ -10469,3 +10469,10 @@ msgstr "🔗 연결"
 msgid "🗑 Delete"
 msgstr "🗑 삭제"
 
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel widths (5:5)"
+msgstr "더블 클릭하여 좌우 패널 너비 균등 분할 (5:5)"
+
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel heights (5:5)"
+msgstr "더블 클릭하여 상하 패널 높이 균등 분할 (5:5)"

@@ -10601,3 +10601,10 @@ msgstr "🔗 Verbinden"
 msgid "🗑 Delete"
 msgstr "🗑 Löschen"
 
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel widths (5:5)"
+msgstr "Doppelklicken, um Fensterbreiten gleichmäßig aufzuteilen (5:5)"
+
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel heights (5:5)"
+msgstr "Doppelklicken, um Fensterhöhen gleichmäßig aufzuteilen (5:5)"

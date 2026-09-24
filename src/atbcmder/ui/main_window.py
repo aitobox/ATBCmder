@@ -5483,8 +5483,26 @@ class MainWindow(QMainWindow):
         for index in range(1, self.splitter.count()):
             self.splitter.handle(index).setCursor(cursor)
 
-    def cmd_PanelsSplitterPerPos(self) -> None:
-        pass
+    def cmd_PanelsSplitterPerPos(self, percent: int = 50) -> None:
+        try:
+            pct = float(percent)
+        except (TypeError, ValueError):
+            pct = 50.0
+        ratio = max(0.05, min(0.95, pct / 100.0))
+        self._cfg.set("window", "panel_ratio", ratio)
+        self._cfg.set("window", "splitter_ratio", ratio)
+        if hasattr(self, "splitter"):
+            total_size = self.height() if self._horizontal_mode else self.width()
+            self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
+        elif hasattr(self, "middle_toolbar_bar"):
+            if abs(ratio - 0.5) < 1e-6:
+                self.middle_toolbar_bar.equalize_panels()
+            else:
+                self.middle_toolbar_bar.set_ratio(ratio)
+                if hasattr(self, "panels_layout"):
+                    self.panels_layout.setStretch(0, int(ratio * 1000))
+                    self.panels_layout.setStretch(2, int((1 - ratio) * 1000))
+                self.middle_toolbar_bar.panel_ratio_changed.emit(ratio)
 
     def cmd_Benchmark(self) -> None: pass
     def cmd_ExecuteScript(self) -> None: pass

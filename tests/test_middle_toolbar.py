@@ -297,5 +297,119 @@ def test_main_window_horizontal_panels_cursor(qtbot):
         assert btn.cursor().shape() == Qt.CursorShape.PointingHandCursor
 
 
+def test_middle_toolbar_double_click_equalizes_panels(qtbot):
+    from PySide6.QtWidgets import QWidget, QBoxLayout, QToolButton, QApplication
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+    from atbcmder.ui.middle_toolbar import MiddleToolBarWidget
+
+    container = QWidget()
+    layout = QBoxLayout(QBoxLayout.Direction.LeftToRight, container)
+    left = QWidget(container)
+    right = QWidget(container)
+    widget = MiddleToolBarWidget(left, right, container)
+    layout.addWidget(left)
+    layout.addWidget(widget)
+    layout.addWidget(right)
+    qtbot.addWidget(container)
+
+    # Set uneven ratio (7:3) in vertical toolbar mode (left-right panels)
+    widget.set_ratio(0.7)
+    layout.setStretch(0, 700)
+    layout.setStretch(2, 300)
+
+    emitted_ratios = []
+    widget.panel_ratio_changed.connect(emitted_ratios.append)
+
+    # Simulate first press of double click (starts drag) followed by double click on empty area
+    press_event = QMouseEvent(
+        QMouseEvent.Type.MouseButtonPress,
+        QPointF(5, 5),
+        QPointF(5, 5),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    widget.mousePressEvent(press_event)
+    assert widget._dragging is True
+
+    dbl_event = QMouseEvent(
+        QMouseEvent.Type.MouseButtonDblClick,
+        QPointF(5, 5),
+        QPointF(5, 5),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    widget.mouseDoubleClickEvent(dbl_event)
+
+    assert widget._dragging is False
+    assert QApplication.overrideCursor() is None
+    assert widget.get_ratio() == 0.5
+    assert layout.stretch(0) == 500
+    assert layout.stretch(2) == 500
+    assert emitted_ratios == [0.5]
+
+    # Switch to horizontal panels mode (top-bottom panels) and set uneven ratio (3:7)
+    layout.setDirection(QBoxLayout.Direction.TopToBottom)
+    widget.set_horizontal_panels_mode(True)
+    widget.set_ratio(0.3)
+    layout.setStretch(0, 300)
+    layout.setStretch(2, 700)
+    emitted_ratios.clear()
+
+    widget.mouseDoubleClickEvent(dbl_event)
+    assert widget.get_ratio() == 0.5
+    assert layout.stretch(0) == 500
+    assert layout.stretch(2) == 500
+    assert emitted_ratios == [0.5]
+
+    # Double-clicking over a QToolButton should NOT reset the ratio
+    btn = QToolButton(widget)
+    btn.setGeometry(0, 0, 30, 30)
+    btn.show()
+    widget.set_ratio(0.75)
+    layout.setStretch(0, 750)
+    layout.setStretch(2, 250)
+    emitted_ratios.clear()
+
+    btn_dbl_event = QMouseEvent(
+        QMouseEvent.Type.MouseButtonDblClick,
+        QPointF(10, 10),
+        QPointF(10, 10),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    widget.mouseDoubleClickEvent(btn_dbl_event)
+    assert widget.get_ratio() == 0.75
+    assert layout.stretch(0) == 750
+    assert layout.stretch(2) == 250
+    assert emitted_ratios == []
 
 
+def test_middle_toolbar_tooltip_and_i18n(qtbot):
+    from PySide6.QtWidgets import QWidget
+    from atbcmder.ui.middle_toolbar import MiddleToolBarWidget
+    from atbcmder.core.i18n import set_language, current_language
+
+    prev_lang = current_language()
+    try:
+        set_language("en")
+        left = QWidget()
+        right = QWidget()
+        widget = MiddleToolBarWidget(left, right)
+        qtbot.addWidget(widget)
+
+        assert widget.toolTip() == "Double-click to equalize panel widths (5:5)"
+        widget.set_horizontal_panels_mode(True)
+        assert widget.toolTip() == "Double-click to equalize panel heights (5:5)"
+
+        # Switch language to Simplified Chinese dynamically
+        set_language("zh_CN")
+        assert widget.toolTip() == "双击等分上下面板高度 (5:5)"
+
+        widget.set_horizontal_panels_mode(False)
+        assert widget.toolTip() == "双击等分左右面板宽度 (5:5)"
+    finally:
+        set_language(prev_lang or "en")

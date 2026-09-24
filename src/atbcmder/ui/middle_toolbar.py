@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, Signal, QSize, QRect
 from PySide6.QtGui import QMouseEvent, QPainter, QColor
 
+from atbcmder.core.i18n import tr, on_language_changed
 from atbcmder.core.toolbar_manager import ToolbarDef
 from atbcmder.ui.utils import get_action_icon
 from atbcmder.ui.segmented_control import MacSegmentedControl
@@ -49,7 +50,27 @@ class MiddleToolBarWidget(QWidget):
         self._start_left_size = 0
         self._start_right_size = 0
         self._ratio = 0.5
+        self._update_tooltip()
         ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._unsub_i18n = on_language_changed(self._on_language_changed)
+        self.destroyed.connect(lambda *_: self._unsub_i18n())
+
+    def _update_tooltip(self) -> None:
+        if self._is_horizontal_panels:
+            self.setToolTip(tr("Double-click to equalize panel heights (5:5)"))
+        else:
+            self.setToolTip(tr("Double-click to equalize panel widths (5:5)"))
+
+    def _on_language_changed(self, _lang: str = "") -> None:
+        try:
+            self._update_tooltip()
+            if (getattr(self, "_last_toolbar_def", None) is not None
+                    and getattr(self, "_last_command_executor", None) is not None):
+                self.populate(self._last_toolbar_def, self._last_command_executor, self._last_main_window)
+                if self._last_cfg is not None:
+                    self.apply_appearance(self._last_cfg)
+        except RuntimeError:
+            pass
 
     def _on_theme_changed(self, _theme: str) -> None:
         self.set_horizontal_panels_mode(self._is_horizontal_panels)
@@ -61,6 +82,7 @@ class MiddleToolBarWidget(QWidget):
 
     def set_horizontal_panels_mode(self, is_horizontal: bool) -> None:
         self._is_horizontal_panels = is_horizontal
+        self._update_tooltip()
         self.setCursor(
             self._SPLIT_CURSOR_V if is_horizontal else self._SPLIT_CURSOR_H
         )
@@ -178,8 +200,26 @@ class MiddleToolBarWidget(QWidget):
                 self.segmented_control.set_current_index(2)
             self.segmented_control.blockSignals(False)
 
+    def equalize_panels(self) -> None:
+        """Reset both panels to an equal 5:5 (50:50) split ratio."""
+        self._stop_drag()
+        self.set_ratio(0.5)
+        parent_layout = self.parentWidget().layout() if self.parentWidget() else None
+        if parent_layout:
+            parent_layout.setStretch(0, 500)
+            parent_layout.setStretch(2, 500)
+        self.panel_ratio_changed.emit(self._ratio)
+
+    def _is_interactive_child_at(self, pos) -> bool:
+        child = self.childAt(pos)
+        while child is not None and child is not self:
+            if isinstance(child, (QToolButton, MacSegmentedControl)):
+                return True
+            child = child.parentWidget()
+        return False
+
     # ------------------------------------------------------------------
-    # Mouse drag
+    # Mouse drag & double-click
     # ------------------------------------------------------------------
 
     def _start_drag(self, event: QMouseEvent) -> None:
@@ -208,6 +248,15 @@ class MiddleToolBarWidget(QWidget):
             event.accept()
         else:
             super().mousePressEvent(event)
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._stop_drag()
+            if not self._is_interactive_child_at(event.position().toPoint()):
+                self.equalize_panels()
+                event.accept()
+                return
+        super().mouseDoubleClickEvent(event)
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
         if self._dragging:

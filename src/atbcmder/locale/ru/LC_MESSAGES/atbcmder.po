@@ -10567,3 +10567,10 @@ msgstr "🔗 Подключайтесь"
 msgid "🗑 Delete"
 msgstr "🗑 Удалить"
 
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel widths (5:5)"
+msgstr "Двойной щелчок для выравнивания ширины панелей (5:5)"
+
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel heights (5:5)"
+msgstr "Двойной щелчок для выравнивания высоты панелей (5:5)"

@@ -10574,3 +10574,10 @@ msgstr "🔗 Conectați-vă"
 msgid "🗑 Delete"
 msgstr "🗑 Ștergeți"
 
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel widths (5:5)"
+msgstr "Double-click to equalize panel widths (5:5)"
+
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel heights (5:5)"
+msgstr "Double-click to equalize panel heights (5:5)"

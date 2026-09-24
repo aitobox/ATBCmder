@@ -74,7 +74,7 @@ def test_tutorial_steps_chinese_generation():
     assert "磁盘空间分析器" in step_titles
     assert "系统清理" in step_titles
     assert "应用程序卸载" in step_titles
-    assert "快捷路径（常用目录）" in step_titles
+    assert "路径收藏夹" in step_titles
     assert "快捷过滤与快速定位" in step_titles
     assert "恭喜！" in step_titles
 
@@ -91,7 +91,7 @@ def test_tutorial_steps_chinese_generation():
     step_dict = {s.id: s for s in steps}
     assert "新建目录" in step_dict["file_ops_mkdir"].description and "F7" in step_dict["file_ops_mkdir"].description
     assert "新建标签页" in step_dict["tab_new"].description
-    assert "常用文件夹列表" in step_dict["nav_hotlist"].description and ("⌘D" in step_dict["nav_hotlist"].description or "Ctrl+D" in step_dict["nav_hotlist"].description)
+    assert "路径收藏夹" in step_dict["nav_hotlist"].description and ("⌘D" in step_dict["nav_hotlist"].description or "Ctrl+D" in step_dict["nav_hotlist"].description)
     assert "常用标签组" in step_dict["tab_favorite"].description and ("⌘⇧D" in step_dict["tab_favorite"].description or "Ctrl+Shift+D" in step_dict["tab_favorite"].description)
     assert "返回上级目录" in step_dict["nav_parent"].description
     assert "返回历史" in step_dict["nav_history_prev"].description

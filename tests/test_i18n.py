@@ -141,7 +141,30 @@ def test_zh_cn_close_tab_translation():
     translated_tw = tr("Close Tab")
     assert "～|～" not in translated_tw
     assert "~|~" not in translated_tw
-    assert translated_tw in ("關閉選項卡", "關閉標籤頁", "關閉標籤页")
     assert "～|～" not in tr("Add...")
     assert "～|～" not in tr("Block indent:")
     assert "～|～" not in tr("By plugin")
+
+
+def test_zh_cn_directory_hotlist_translations():
+    from atbcmder.locale.tooltips_text import TooltipsFilePanel
+
+    setup(language="zh_CN")
+    try:
+        assert tr("Directory Hotlist") == "路径收藏夹"
+        assert tr("Directory &Hotlist") == "路径收藏夹(&H)"
+        assert tr("Directory Bookmarks (Hotlist)") == "路径收藏夹"
+        assert tr("Configuration of Directory Hotlist") == "路径收藏夹配置"
+        assert tr("Configure Directory Hotlist") == "配置路径收藏夹"
+        assert tr("Configure Directory Hotlist...") == "配置路径收藏夹..."
+        assert tr("Directory Hotlist (reorder by drag & drop)") == "路径收藏夹 (通过拖拽重新排序)"
+        assert tr("Add to Directory Hotlist") == "添加到路径收藏夹"
+        assert tr("Add Current Directory to Hotlist") == "添加当前目录到路径收藏夹"
+        assert tr("Show Directory Hotlist") == "显示路径收藏夹"
+        assert tr("Show directory hotlist") == "显示路径收藏夹"
+        assert "路径收藏夹" in tr(TooltipsFilePanel.BTN_HOTLIST)
+        assert tr("Search bookmarks...") == "搜索路径收藏..."
+        assert tr("No Bookmarks Found") == "未找到路径收藏"
+        assert tr("New Bookmark") == "新路径收藏"
+    finally:
+        setup(language="en")

@@ -268,6 +268,87 @@ def list_available_languages(locale_dir: Optional[str] = None) -> list[str]:
     return sorted(languages)
 
 
+# Mapping of locale codes to native (endonym) names.
+# Curated from Double Commander's X-Native-Language headers and standard locale names.
+_NATIVE_LANGUAGE_NAMES: dict[str, str] = {
+    "ar": "العربية",
+    "be": "Беларуская",
+    "bg": "български",
+    "ca": "Català",
+    "cs": "čeština",
+    "da": "Dansk",
+    "de": "Deutsch",
+    "el": "Ελληνικά",
+    "en": "English",
+    "en_US": "English (US)",
+    "en_GB": "English (UK)",
+    "es": "Español",
+    "fr": "Français",
+    "hr": "hrvatski",
+    "hu": "Magyar",
+    "it": "Italiano",
+    "ja": "日本語",
+    "ko": "한국어",
+    "nb": "Norsk bokmål",
+    "nl": "Nederlands",
+    "nn": "Norsk nynorsk",
+    "pl": "Polski",
+    "pt": "Português",
+    "pt_BR": "Português do Brasil",
+    "ro": "Română",
+    "ru": "Русский",
+    "sk": "Slovenčina",
+    "sl": "Slovenščina",
+    "sr": "српски",
+    "sr@latin": "srpski",
+    "tr": "Türkçe",
+    "uk": "Українська",
+    "zh_CN": "简体中文",
+    "zh_TW": "繁體中文",
+}
+
+
+def get_language_native_name(lang_code: str) -> str:
+    """Return the native (endonym) name of *lang_code*, or empty string if unknown."""
+    if not lang_code:
+        return ""
+
+    if lang_code in _NATIVE_LANGUAGE_NAMES:
+        return _NATIVE_LANGUAGE_NAMES[lang_code]
+
+    # Clean up @modifiers for QLocale lookup
+    clean = lang_code.split("@")[0]
+    try:
+        from PySide6.QtCore import QLocale
+        loc = QLocale(clean)
+        native = loc.nativeLanguageName()
+        if native and native.lower() != clean.lower():
+            return native.strip()
+    except Exception:
+        pass
+
+    # Try matching base language (e.g. en from en_AU)
+    base = lang_code.split("_")[0].split("@")[0]
+    if base in _NATIVE_LANGUAGE_NAMES:
+        return _NATIVE_LANGUAGE_NAMES[base]
+
+    return ""
+
+
+def get_language_display_name(lang_code: str) -> str:
+    """Format language code with its native name, e.g. 'zh_CN (简体中文)'.
+
+    Falls back to *lang_code* directly if no native name is found or *lang_code* is empty.
+    """
+    if not lang_code:
+        return ""
+
+    native = get_language_native_name(lang_code)
+    if native:
+        return f"{lang_code} ({native})"
+    return lang_code
+
+
 # ---------------------------------------------------------------------------
 # Initialize on import with system defaults
 # ---------------------------------------------------------------------------

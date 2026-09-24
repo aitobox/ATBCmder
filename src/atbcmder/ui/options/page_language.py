@@ -7,7 +7,32 @@ from PySide6.QtGui import QStandardItemModel, QStandardItem
 from PySide6.QtCore import Qt
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
-from atbcmder.core.i18n import list_available_languages, tr, detect_system_language
+from atbcmder.core.i18n import (list_available_languages, tr, detect_system_language,
+                                  get_language_display_name)
+
+
+class LanguageComboBox(QComboBox):
+    """QComboBox supporting language lookup by pure code, prefix, or full display text."""
+
+    def findText(self, text: str, flags: Qt.MatchFlag = Qt.MatchFlag.MatchExactly) -> int:
+        idx = super().findText(text, flags)
+        if idx >= 0:
+            return idx
+        idx = self.findData(text)
+        if idx >= 0:
+            return idx
+        for i in range(self.count()):
+            item_text = self.itemText(i)
+            if item_text.startswith(f"{text} ") or item_text.startswith(f"{text}("):
+                return i
+        return -1
+
+    def setCurrentText(self, text: str) -> None:
+        idx = self.findText(text)
+        if idx >= 0:
+            self.setCurrentIndex(idx)
+            return
+        super().setCurrentText(text)
 
 
 class LanguagePage(BaseOptionsPage):
@@ -27,7 +52,7 @@ class LanguagePage(BaseOptionsPage):
         self._group = QGroupBox()
         form = QFormLayout(self._group)
 
-        self._lang_combo = QComboBox()
+        self._lang_combo = LanguageComboBox()
         self._lang_combo.currentIndexChanged.connect(self.mark_dirty)
         self._lang_combo.currentIndexChanged.connect(self._on_combo_changed)
         self._lang_label = QLabel()
@@ -66,7 +91,7 @@ class LanguagePage(BaseOptionsPage):
         
         # Add actual languages
         for lang in langs:
-            item = QStandardItem(lang)
+            item = QStandardItem(get_language_display_name(lang))
             item.setData(lang, Qt.ItemDataRole.UserRole)
             model.appendRow(item)
             
@@ -90,12 +115,13 @@ class LanguagePage(BaseOptionsPage):
             sys_lang = detect_system_language()
             avail = list_available_languages()
             lang_base = sys_lang.split('_')[0] if sys_lang else "en"
+            display_sys_lang = get_language_display_name(sys_lang)
             if sys_lang in avail or lang_base in avail:
                 self._lang_hint.setStyleSheet("color: #2196F3; font-weight: bold;")
-                self._lang_hint.setText(tr("Detected system language: %s") % sys_lang)
+                self._lang_hint.setText(tr("Detected system language: %s") % display_sys_lang)
             else:
                 self._lang_hint.setStyleSheet("color: #FF9800; font-weight: bold;")
-                self._lang_hint.setText(tr("Your system language (%s) is not supported — displaying in English") % sys_lang)
+                self._lang_hint.setText(tr("Your system language (%s) is not supported — displaying in English") % display_sys_lang)
             self._lang_hint.show()
         else:
             self._lang_hint.hide()

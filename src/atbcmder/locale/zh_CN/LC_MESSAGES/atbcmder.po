@@ -640,7 +640,7 @@ msgstr "添加当前目录"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:100
 msgid "Add Current Directory to Hotlist"
-msgstr "将当前目录添加到热列表"
+msgstr "添加当前目录到路径收藏夹"
 
 msgid "Add File Association"
 msgstr "添加文件关联"
@@ -679,7 +679,7 @@ msgstr "添加新连接"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:5
 msgid "Add current dir to hotlist"
-msgstr "添加 当前 目录 到 常用目录列表"
+msgstr "添加当前目录到路径收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:6
 msgid "Add path to command line"
@@ -687,11 +687,11 @@ msgstr "添加 路径 到 命令 行"
 
 #: src/atbcmder/ui/options/page_hotlist.py:80
 msgid "Add target panel to hotlist entries"
-msgstr "将目标面板添加到热列表项目"
+msgstr "添加目标面板到路径收藏夹条目"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:160
 msgid "Add to Directory Hotlist"
-msgstr "添加到目录热列表"
+msgstr "添加到路径收藏夹"
 
 msgid "Add to Whitelist"
 msgstr "添加到白名单"
@@ -1856,7 +1856,7 @@ msgstr "压缩程序配置"
 
 #: src/atbcmder/ui/main_window.py:1721
 msgid "Configuration of Directory Hotlist"
-msgstr "常用文件夹列表配置"
+msgstr "路径收藏夹配置"
 
 #: src/atbcmder/ui/main_window.py:1712
 #: src/atbcmder/ui/file_panel.py:1397
@@ -1891,11 +1891,11 @@ msgstr "配置自定义列"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr "配置目录热列表"
+msgstr "配置路径收藏夹"
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
-msgstr "配置常用目录..."
+msgstr "配置路径收藏夹..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:316
 msgid "Configure Directory Sorting"
@@ -1916,7 +1916,7 @@ msgstr "配置文件关联"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:320
 msgid "Configure File Hotlist"
-msgstr "配置文件热列表"
+msgstr "配置文件收藏夹"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:204
 msgid "Configure File Name Colors"
@@ -2868,10 +2868,10 @@ msgstr "文件夹"
 
 #: src/atbcmder/ui/main_window.py:1433
 msgid "Directory &Hotlist"
-msgstr "常用文件夹列表(&H)"
+msgstr "路径收藏夹(&H)"
 
 msgid "Directory Bookmarks (Hotlist)"
-msgstr "快捷路径（常用目录）"
+msgstr "路径收藏夹"
 
 msgid "Directory History List"
 msgstr "目录历史列表"
@@ -2879,11 +2879,11 @@ msgstr "目录历史列表"
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14
 msgid "Directory Hotlist"
-msgstr "目录热列表"
+msgstr "路径收藏夹"
 
 #: src/atbcmder/ui/options/page_hotlist.py:27
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr "目录快速列表 (通过拖放重新排序)"
+msgstr "路径收藏夹 (通过拖拽重新排序)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
@@ -2895,38 +2895,38 @@ msgstr "目录树视图"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
-msgstr "目录 常用目录列表 配置"
+msgstr "路径收藏夹配置"
 
 msgid "Directory not found: %s"
 msgstr "未找到目录: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
-msgstr "目录 常用目录列表"
+msgstr "路径收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:66
 msgid "DirectoryHotlistAdd"
-msgstr "目录 常用目录列表 添加"
+msgstr "添加到路径收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:67
 msgid "DirectoryHotlistConfigure"
-msgstr "目录 常用目录列表 配置"
+msgstr "配置路径收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:68
 msgid "DirectoryHotlistExpandAll"
-msgstr "目录 常用目录列表 展开 全部"
+msgstr "路径收藏夹全部展开"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:69
 msgid "DirectoryHotlistInsert"
-msgstr "目录 常用目录列表 插入"
+msgstr "插入到路径收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:70
 msgid "DirectoryHotlistRefresh"
-msgstr "目录 常用目录列表 刷新"
+msgstr "刷新路径收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:71
 msgid "DirectoryHotlistSortBy"
-msgstr "目录 常用目录列表 排序 按"
+msgstr "排序路径收藏夹"
 
 #: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
@@ -3584,7 +3584,7 @@ msgstr "展开所有目录"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:162
 msgid "Expand All in Directory Hotlist"
-msgstr "展开目录热列表中的所有内容"
+msgstr "展开路径收藏夹中的所有内容"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:468
 msgid "Expand Tag"
@@ -4367,7 +4367,7 @@ msgstr "全屏 (F11)"
 
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
-msgstr "打开时完全展开热列表树"
+msgstr "打开时完全展开路径收藏夹树"
 
 msgid "GPU"
 msgstr "GPU"
@@ -4836,7 +4836,7 @@ msgstr "插入文件条目"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:163
 msgid "Insert into Directory Hotlist"
-msgstr "插入到目录热列表"
+msgstr "插入到路径收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:150
 msgid "InsertFileEntry"
@@ -5858,7 +5858,7 @@ msgstr "新建"
 #: src/atbcmder/ui/options/page_hotlist.py:153
 #: src/atbcmder/ui/options/page_hotlist.py:155
 msgid "New Bookmark"
-msgstr "新书签"
+msgstr "新路径收藏"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:127
 #: src/atbcmder/ui/sync_dirs_dlg.py:130
@@ -6449,7 +6449,7 @@ msgstr "OptionsDirectory SortCheck"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:229
 msgid "OptionsFileHotlist"
-msgstr "选项 文件 常用目录列表"
+msgstr "配置文件收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:235
 msgid "OptionsIgnoreList"
@@ -7150,7 +7150,7 @@ msgstr "刷新活动面板"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
-msgstr "刷新目录热列表"
+msgstr "刷新路径收藏夹"
 
 msgid "Refresh Interval"
 msgstr "刷新间隔"
@@ -7254,14 +7254,14 @@ msgstr "移除"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:315
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr "移除无关的热列表条目"
+msgstr "移除无关的路径收藏夹条目"
 
 msgid "Remove from Whitelist"
 msgstr "从白名单中移除"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
-msgstr "Remove irrelevant 目录 常用目录列表"
+msgstr "移除无关的路径收藏夹条目"
 
 #: src/atbcmder/ui/main_window.py:1219
 #: src/atbcmder/ui/main_window.py:1990
@@ -8008,7 +8008,7 @@ msgid ""
 "Select Commands → Directory Hotlist from the menu bar, click the"
 " star icon above the panel, or press %s to quickly bookmark and "
 "jump to frequently used directories."
-msgstr "通过菜单栏“命令 → 常用文件夹列表”，点击面板上方的星标按钮，或按快捷键 %s 快速添加书签并跳转到常用目录。"
+msgstr "通过菜单栏“命令 → 路径收藏夹”，点击面板上方的星标按钮，或按快捷键 %s 快速添加收藏并跳转到常用路径。"
 
 msgid ""
 "Select Commands → Go to Parent Directory from the menu bar, pres"
@@ -8578,7 +8578,7 @@ msgstr "显示目录历史"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:158
 msgid "Show Directory Hotlist"
-msgstr "显示目录热列表"
+msgstr "显示路径收藏夹"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:414
 msgid "Show Directory Tree Panel"
@@ -8772,7 +8772,7 @@ msgstr "显示 目录 历史"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:64
 msgid "Show directory hotlist"
-msgstr "显示 目录 常用目录列表"
+msgstr "显示路径收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:75
 msgid "Show drive list"
@@ -8805,7 +8805,7 @@ msgstr "显示 选项 菜单"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
-msgstr "在热列表弹出窗口中显示路径"
+msgstr "在路径收藏夹弹窗中显示路径"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
@@ -9011,7 +9011,7 @@ msgstr "降序排列"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:165
 msgid "Sort Directory Hotlist"
-msgstr "排序目录热列表"
+msgstr "排序路径收藏夹"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:453
 msgid "Sort Folders First"
@@ -10990,4 +10990,39 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 删除"
+
+#: src/atbcmder/locale/tooltips_text.py:16
+msgid ""
+"Directory Bookmarks / Hotlist.\n"
+"\n"
+"Shortcut: Ctrl+D"
+msgstr ""
+"路径收藏夹\n"
+"\n"
+"快捷键: Ctrl+D"
+
+#: src/atbcmder/ui/hotlist_popup.py:52
+msgid "Search bookmarks..."
+msgstr "搜索路径收藏..."
+
+#: src/atbcmder/ui/hotlist_popup.py:64
+msgid "No Bookmarks Found"
+msgstr "未找到路径收藏"
+
+#: src/atbcmder/ui/hotlist_popup.py:65
+msgid "Click 'Add Current Directory' to bookmark."
+msgstr "点击“添加当前目录”收藏路径。"
+
+#: src/atbcmder/ui/hotlist_popup.py:141
+msgid "No bookmarks match your search."
+msgstr "未找到匹配的路径收藏。"
+
+#: cmd:cm_ConfigDirHotList:0
+msgid "Configure directory hotlist"
+msgstr "配置路径收藏夹"
+
+#: src/atbcmder/ui/main_window.py:5501
+msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab (切换面板), Ctrl+R (刷新), Ctrl+D (路径收藏夹)"
+
 

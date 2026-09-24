@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.7
+CurrentVersion: 1.9.8
 
 Release Note:
 ===========
+
+## 1.9.8 (2026-09-24)
+
+- 64-Bit-Präzision über 2 GB in Systemwerkzeugen & Deinstallationsprogramm-Verbesserungen: 32-Bit-Integer-Signalüberlauf und 64-Bit-Genauigkeitsverlust bei Bereinigungsgrößen über 2 GB behoben; Anzeige und Sortierung nach Installationsdatum im Anwendungs-Deinstallationsprogramm hinzugefügt
+- Mac App Store Sandbox-Konformität & Weitergabe des echten Benutzerordners: Übergabe des echten Benutzerverzeichnisses (`real_home`) an die `atbsys`-Brücke für präzise Bereinigung und Restdateierkennung in der App Sandbox; Berechtigungserhöhung, Terminal-Start und Scripting-APIs für App Store-Richtlinien gehärtet
+- Layout-Steuerung in den Einstellungen & Korrekturen für die Verzeichnis-Favoritenliste: Neue Layout-Umschaltoptionen in den allgemeinen Einstellungen mit Live-Synchronisierung hinzugefügt und die Systemstatus-Kapsel in der Hauptsymbolleiste standardmäßig ausgeblendet; leere Dropdown-Menüs und dynamische Sprachübersetzung auf der Einstellungsseite der Favoritenliste (Directory Hotlist) behoben
+- Vereinheitlichte Lokalisierung & optimierte Sprachauswahl: Chinesische Übersetzung für „Directory Hotlist“ auf „路径收藏夹“ vereinheitlicht und die Sprachauswahl in den Einstellungen um zweisprachige Anzeigenamen (Eigennamen + lokalisierte Bezeichnung) erweitert
+- Beibehaltung der Schlüsselbund-ACL & Zuverlässigkeit beim Stream-Kopieren: Bestehende macOS-Schlüsselbund-Zugriffssteuerungslisten (ACLs) bleiben erhalten und redundante Schreibvorgänge beim Start werden vermieden, um wiederholte Passwortabfragen zu verhindern; deterministische `operation_completed`-Signalfolge im `StreamCopyWorker` sichergestellt
 
 ## 1.9.7 (2026-09-23)
 

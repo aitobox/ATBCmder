@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.7
+CurrentVersion: 1.9.8
 
 Release Note:
 ===========
+
+## 1.9.8 (2026-09-24)
+
+- System Tools >2GB Metric Precision & Uninstaller Enhancements: Fixed 32-bit integer signal overflow and 64-bit precision loss when reporting cleanup byte counts exceeding 2 GB; added application installation date display and sorting in the Application Uninstaller
+- Mac App Store Sandbox Compliance & Real Home Propagation: Propagated the real user home directory (`real_home`) across the `atbsys` bridge for accurate disk cleaning and remnant detection inside the App Sandbox; hardened elevation, terminal execution, and scripting interfaces for strict App Store review compliance
+- Preferences Layout Controls & Directory Hotlist Fixes: Added main window layout toggle controls in General Preferences with live `MainWindow` and `ThemeManager` synchronization, and disabled the main toolbar system status capsule by default for a cleaner initial workspace; fixed empty dropdown menus and live language retranslation in Directory Hotlist settings
+- Localization Terminology & Language Selector Polish: Standardized the Chinese translation of "Directory Hotlist" to "路径收藏夹" across all UI surfaces and enhanced the Preferences language selector with dual native-script and localized display names
+- Keychain ACL Preservation & Stream Copy Reliability: Preserved existing macOS Keychain access control lists (ACLs) and eliminated redundant startup writes to prevent repeated Keychain authorization prompts; ensured deterministic `operation_completed` signal emission before thread completion in `StreamCopyWorker`
 
 ## 1.9.7 (2026-09-23)
 

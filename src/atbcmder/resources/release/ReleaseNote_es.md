@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.7
+CurrentVersion: 1.9.8
 
 Release Note:
 ===========
+
+## 1.9.8 (2026-09-24)
+
+- Precisión de 64 bits (>2 GB) en herramientas del sistema y mejoras del desinstalador: Se corrigió el desbordamiento de señales de enteros de 32 bits y la pérdida de precisión de 64 bits al informar tamaños de limpieza superiores a 2 GB; se añadió la visualización y ordenación por fecha de instalación en el desinstalador de aplicaciones
+- Cumplimiento del sandbox de Mac App Store y propagación del directorio personal real: Transmisión del directorio de inicio real del usuario (`real_home`) al puente `atbsys` para una detección precisa de archivos residuales bajo App Sandbox; refuerzo de la elevación de permisos, ejecución de terminal y scripts conforme a las directrices de revisión de App Store
+- Controles de diseño en preferencias y correcciones en favoritos de directorios (Hotlist): Se añadieron controles de visibilidad de diseño en Preferencias generales y se desactivó por defecto la cápsula de estado del sistema en la barra de herramientas principal para una interfaz más limpia; se corrigieron los menús desplegables vacíos y la retraducción dinámica en las opciones de Hotlist
+- Unificación terminológica y selector de idioma mejorado: Se estandarizó la traducción al chino de «Directory Hotlist» como «路径收藏夹» y se mejoró el selector de idioma en Preferencias mostrando tanto el nombre nativo como el nombre traducido
+- Preservación de ACL del llavero de macOS y fiabilidad de copia por flujo: Se conservaron las listas de control de acceso (ACL) existentes en el Llavero de macOS y se eliminaron las escrituras redundantes al iniciar para evitar solicitudes repetidas de autorización; se garantizó la emisión determinista de `operation_completed` antes de finalizar el hilo en `StreamCopyWorker`
 
 ## 1.9.7 (2026-09-23)
 

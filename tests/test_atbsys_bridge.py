@@ -278,6 +278,36 @@ def test_clean_progress_and_completed_emission(qapp):
     assert completed[0] == 150000
 
 
+def test_large_64bit_freed_bytes_no_overflow(qapp):
+    """Verify >2GB (64-bit) freed_bytes values emit without Shiboken 32-bit int overflow."""
+    bridge = AtbSysBridge()
+    progresses = []
+    completed = []
+    uninstalled = []
+    bridge.clean_progress.connect(lambda done, tot, freed: progresses.append((done, tot, freed)))
+    bridge.clean_completed.connect(lambda freed: completed.append(freed))
+    bridge.uninstall_completed.connect(lambda app, freed, ok: uninstalled.append((app, freed, ok)))
+
+    large_bytes = 7_278_094_810  # ~7.28 GB, exceeds 32-bit signed int max (2,147,483,647)
+    prog_line = f'{{"type":"clean_progress","current_item":"Xcode Caches","done":5,"total":10,"freed_bytes":{large_bytes}}}'
+    done_line = f'{{"type":"clean_done","freed_bytes":{large_bytes},"errors":[]}}'
+    uninst_line = f'{{"type":"uninstall_done","app_name":"Xcode","freed_bytes":{large_bytes},"success":true}}'
+
+    bridge._handle_clean_progress_line(prog_line)
+    bridge._handle_clean_progress_line(done_line)
+    bridge._handle_uninstall_progress_line(uninst_line)
+
+    assert progresses == [(5, 10, large_bytes)]
+    assert completed == [large_bytes]
+    assert uninstalled == [("Xcode", large_bytes, True)]
+
+    # Verify _safe_int preserves exact precision above IEEE 754 float 53-bit limit (2^53 + 1)
+    from atbcmder.core.atbsys.schemas import _safe_int
+    exact_64bit = (1 << 53) + 1
+    assert _safe_int(exact_64bit) == exact_64bit
+    assert _safe_int(str(exact_64bit)) == exact_64bit
+
+
 def test_uninstall_list_parsing(qapp):
     """Verify uninstall list output emits uninstall_apps_loaded."""
     bridge = AtbSysBridge()

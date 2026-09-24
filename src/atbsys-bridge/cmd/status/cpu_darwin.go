@@ -29,19 +29,19 @@ import (
 
 var cpuTracker = struct {
 	sync.Mutex
-	lastUser   uint64
-	lastSystem uint64
-	lastIdle   uint64
-	lastNice   uint64
+	lastUser   uint32
+	lastSystem uint32
+	lastIdle   uint32
+	lastNice   uint32
 	lastSample time.Time
 }{}
 
-func getHostCPUTicks() (u, s, i, n uint64, ok bool) {
+func getHostCPUTicks() (u, s, i, n uint32, ok bool) {
 	var cu, cs, ci, cn C.ulong
 	if C.get_cpu_ticks(&cu, &cs, &ci, &cn) != 0 {
 		return 0, 0, 0, 0, false
 	}
-	return uint64(cu), uint64(cs), uint64(ci), uint64(cn), true
+	return uint32(cu), uint32(cs), uint32(ci), uint32(cn), true
 }
 
 // getSystemCPUUsage calculates accurate system-wide CPU load percentage using Mach host statistics.
@@ -68,6 +68,7 @@ func getSystemCPUUsage() (float64, bool) {
 		cpuTracker.lastNice = n3
 		cpuTracker.lastSample = time.Now()
 
+		// uint32 subtraction handles 32-bit Mach natural_t wraparound cleanly
 		du := float64(u3 - u2)
 		ds := float64(s3 - s2)
 		di := float64(i3 - i2)
@@ -80,6 +81,7 @@ func getSystemCPUUsage() (float64, bool) {
 		return pct, true
 	}
 
+	// uint32 subtraction handles 32-bit Mach natural_t wraparound cleanly
 	du := float64(u2 - cpuTracker.lastUser)
 	ds := float64(s2 - cpuTracker.lastSystem)
 	di := float64(i2 - cpuTracker.lastIdle)

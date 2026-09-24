@@ -235,8 +235,8 @@ func getDiskInfo() []DiskInfo {
 				b = dataBlocks
 				u = dataUsed
 			}
-			totalGB := math.Round(float64(b*1024)/(1024*1024*1024)*10) / 10
-			usedGB := math.Round(float64(u*1024)/(1024*1024*1024)*10) / 10
+			totalGB := math.Round(float64(b)*1024/(1024*1024*1024)*10) / 10
+			usedGB := math.Round(float64(u)*1024/(1024*1024*1024)*10) / 10
 			disks = append(disks, DiskInfo{
 				Mount:   "/",
 				UsedGB:  usedGB,
@@ -247,8 +247,8 @@ func getDiskInfo() []DiskInfo {
 			if volName == "Recovery" || volName == "VM" || volName == "Preboot" || volName == "Update" {
 				continue
 			}
-			totalGB := math.Round(float64(e.blocks*1024)/(1024*1024*1024)*10) / 10
-			usedGB := math.Round(float64(e.used*1024)/(1024*1024*1024)*10) / 10
+			totalGB := math.Round(float64(e.blocks)*1024/(1024*1024*1024)*10) / 10
+			usedGB := math.Round(float64(e.used)*1024/(1024*1024*1024)*10) / 10
 			disks = append(disks, DiskInfo{
 				Mount:   e.mount,
 				UsedGB:  usedGB,

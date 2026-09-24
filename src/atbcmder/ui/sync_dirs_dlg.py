@@ -508,7 +508,7 @@ class SyncExecuteWorker(QThread):
     finished_sync = Signal(bool, str, int)  # success, message, error_count
     # Signal to request overwrite confirmation from GUI thread:
     # (src, dst, src_size, src_mtime, dst_size, dst_mtime, sync_event, response_holder)
-    request_overwrite_confirm = Signal(str, str, int, float, int, float, object, object)
+    request_overwrite_confirm = Signal(str, str, object, float, object, float, object, object)
 
     def __init__(
         self,

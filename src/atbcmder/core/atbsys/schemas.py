@@ -21,13 +21,20 @@ def _safe_float(val: Any, default: float = 0.0) -> float:
 
 
 def _safe_int(val: Any, default: int = 0) -> int:
-    """Safely convert value to integer, fallback to default."""
+    """Safely convert value to integer while preserving full 64-bit precision."""
     if val is None:
         return default
+    if isinstance(val, bool):
+        return int(val)
+    if isinstance(val, int):
+        return val
     try:
-        return int(float(val))
+        return int(val)
     except (ValueError, TypeError):
-        return default
+        try:
+            return int(float(val))
+        except (ValueError, TypeError):
+            return default
 
 
 def _safe_str(val: Any, default: str = "") -> str:

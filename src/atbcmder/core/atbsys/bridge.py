@@ -42,14 +42,14 @@ class AtbSysBridge(QObject):
 
     # Clean signals
     clean_scan_completed = Signal(list)  # list[CleanCategory]
-    clean_progress = Signal(int, int, int)  # done, total, freed_bytes
-    clean_completed = Signal(int)  # freed_bytes
+    clean_progress = Signal(int, int, object)  # done, total, freed_bytes (object avoids 32-bit int overflow)
+    clean_completed = Signal(object)  # freed_bytes (object avoids 32-bit int overflow)
 
     # Uninstall signals
     uninstall_apps_loaded = Signal(list)  # list[AppInfo]
     uninstall_preview_ready = Signal(object)  # UninstallPreview
     uninstall_progress = Signal(str, int, int)  # app_name, done, total
-    uninstall_completed = Signal(str, int, bool)  # app_name, freed_bytes, success
+    uninstall_completed = Signal(str, object, bool)  # app_name, freed_bytes, success (object avoids 32-bit int overflow)
 
     # Error & availability signals
     error_occurred = Signal(str)

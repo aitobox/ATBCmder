@@ -203,7 +203,6 @@ def pytest_sessionfinish(session, exitstatus):
 @pytest.fixture(autouse=True)
 def _isolate_config_global(tmp_path, monkeypatch):
     """Isolate config, VFSConfig, and hotkeys to temp files so tests don't pollute real config."""
-    monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_ACTIVE")
     monkeypatch.setenv("ATBCMDER_CONFIG_PATH", str(tmp_path))
     monkeypatch.setenv("DOUBLECMD_CONFIG_PATH", str(tmp_path))
     monkeypatch.setattr(cfg_mod, "_CONFIG_DIR", tmp_path)

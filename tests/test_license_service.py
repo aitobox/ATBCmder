@@ -16,8 +16,11 @@ from atbcmder.core.license_service import (
 
 
 @pytest.fixture(autouse=True)
-def _reset_license_singleton():
+def _reset_license_singleton(monkeypatch):
     """Ensure each test gets a fresh LicenseService singleton."""
+    reset_license_service()
+    monkeypatch.delenv("ATB_LICENSE_MOCK", raising=False)
+    monkeypatch.delenv("ATB_TRIAL_DAYS_MOCK", raising=False)
     yield
     reset_license_service()
     os.environ.pop('ATB_LICENSE_MOCK', None)

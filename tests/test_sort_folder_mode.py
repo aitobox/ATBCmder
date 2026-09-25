@@ -120,3 +120,28 @@ class TestSortFolderMode:
         assert max(dir_indices) < min(file_indices), (
             f"Expected all dirs before all files, got: {names}"
         )
+
+    def test_folders_first_desc_keeps_dirs_first(self, qtbot, tmp_path):
+        """folders_first descending: dirs still come before files, each sub-group descending."""
+        model = _make_model(tmp_path)
+        _wait_loaded(model, qtbot)
+        COL_MODIFIED = 3
+        with patch("atbcmder.core.config.Config.get", side_effect=lambda *args, **kw: (
+            "folders_first" if args == ("view", "sort_folder_mode") else kw.get("default")
+        )):
+            model.sort(COL_MODIFIED, Qt.SortOrder.DescendingOrder)
+        names = _entry_names(model)
+        assert names == ["dir_new", "dir_old", "file_newest", "file_mid"], names
+
+    def test_files_first_desc_keeps_files_first(self, qtbot, tmp_path):
+        """files_first descending: files still come before dirs, each sub-group descending."""
+        model = _make_model(tmp_path)
+        _wait_loaded(model, qtbot)
+        COL_MODIFIED = 3
+        with patch("atbcmder.core.config.Config.get", side_effect=lambda *args, **kw: (
+            "files_first" if args == ("view", "sort_folder_mode") else kw.get("default")
+        )):
+            model.sort(COL_MODIFIED, Qt.SortOrder.DescendingOrder)
+        names = _entry_names(model)
+        assert names == ["file_newest", "file_mid", "dir_new", "dir_old"], names
+

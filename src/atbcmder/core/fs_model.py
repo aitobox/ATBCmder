@@ -2188,9 +2188,11 @@ class FileSystemModel(QAbstractTableModel):
             if folder_mode == "mixed":
                 return 0
             if folder_mode == "files_first":
-                return 0 if not e.is_dir else 1
-            # default: folders_first
-            return 0 if e.is_dir else 1
+                p = 0 if not e.is_dir else 1
+            else:
+                # default: folders_first
+                p = 0 if e.is_dir else 1
+            return (1 - p) if reverse else p
 
         def _name_key(name: str):
             """Return a sort key for a filename obeying sort_natural and sort_case."""
@@ -2207,16 +2209,26 @@ class FileSystemModel(QAbstractTableModel):
             if col == COL_IDX.get("name", 0):
                 return (prefix, _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("ext", 1):
-                return (prefix, e.ext if sort_case else e.ext.lower(),
+                if folder_mode == "mixed" and e.is_dir:
+                    raw_ext = os.path.splitext(e.name)[1].lstrip(".")
+                else:
+                    raw_ext = e.ext
+                ext_val = raw_ext if sort_case else raw_ext.lower()
+                return (prefix, ext_val,
                         _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("size", 2):
-                return (prefix, e.size if not e.is_dir else -1)
+                if e.size >= 0:
+                    sz = e.size
+                else:
+                    sz = 0 if folder_mode == "mixed" else -1
+                return (prefix, sz, _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("modified", 3):
-                return (prefix, e.mtime)
+                return (prefix, e.mtime, _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("permissions", 4):
-                return (prefix, e.perm_str)
+                perm_val = e.perm_str[1:] if folder_mode == "mixed" and len(e.perm_str) > 1 else e.perm_str
+                return (prefix, perm_val, _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("owner", 5):
-                return (prefix, e.owner)
+                return (prefix, e.owner, _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("path", 6):
                 return (prefix, e.rel_dir, _name_key(e.name))
             return (prefix, _name_key(e.pinyin_full), _name_key(e.name))

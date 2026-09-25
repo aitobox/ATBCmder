@@ -73,7 +73,12 @@ class DirTreeModel(QAbstractItemModel):
             
         reverse = (self.sort_order == Qt.SortOrder.DescendingOrder)
         entries.sort(key=self._get_sort_key, reverse=reverse)
-        entries.sort(key=lambda x: not x.is_dir)
+        from atbcmder.core.config import Config
+        folder_mode = Config().get("view", "sort_folder_mode", default="folders_first")
+        if folder_mode == "files_first":
+            entries.sort(key=lambda x: x.is_dir)
+        elif folder_mode != "mixed":
+            entries.sort(key=lambda x: not x.is_dir)
         return entries
 
     def index(self, row: int, column: int, parent: QModelIndex = QModelIndex()) -> QModelIndex:
@@ -235,7 +240,12 @@ class DirTreeModel(QAbstractItemModel):
             
         reverse = (self.sort_order == Qt.SortOrder.DescendingOrder)
         node.children.sort(key=lambda child: self._get_sort_key(child.entry), reverse=reverse)
-        node.children.sort(key=lambda child: not child.entry.is_dir)
+        from atbcmder.core.config import Config
+        folder_mode = Config().get("view", "sort_folder_mode", default="folders_first")
+        if folder_mode == "files_first":
+            node.children.sort(key=lambda child: child.entry.is_dir)
+        elif folder_mode != "mixed":
+            node.children.sort(key=lambda child: not child.entry.is_dir)
         
         for i, child in enumerate(node.children):
             child.row_index = i

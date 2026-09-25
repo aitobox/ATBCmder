@@ -4416,29 +4416,38 @@ class MainWindow(QMainWindow):
         if self.active_panel and self.active_panel.current_model():
             self.active_panel.current_model().refresh()
 
+    def _apply_options_changes(self) -> None:
+        self._update_tray_visibility()
+        self._update_global_hotkey_status()
+        self.left_panel.current_model().refresh()
+        self.right_panel.current_model().refresh()
+        # Apply column-width mode change immediately on the current views
+        # (refresh is async; re-fit using the entries already in memory so
+        # toggling auto-fit / fixed widths takes effect without a reload).
+        for panel in (self.left_panel, self.right_panel):
+            for tab in panel.tabs:
+                if hasattr(tab, 'model') and tab.model:
+                    tab.model.apply_auto_refresh_config()
+                    # Immediately re-sort in-memory entries so that
+                    # sort_folder_mode / sort_natural / sort_case changes
+                    # (e.g. switching to "mixed") take visual effect at once,
+                    # without waiting for the async refresh to complete.
+                    m = tab.model
+                    m.sort(m._sort_col, m._sort_order)
+
+            panel.quick_search_overlay.load_options()
+            if hasattr(panel, "apply_tab_settings"):
+                panel.apply_tab_settings()
+            view = panel.current_view()
+            if view is not None and hasattr(view, "_apply_column_widths"):
+                view._apply_column_widths()
+
     def cmd_Options(self, initial_page: str = None) -> None:
         dlg = OptionsDialog(self)
         if isinstance(initial_page, str):
             dlg._switch_to_page(initial_page)
         if dlg.exec() == QDialog.DialogCode.Accepted:
-            self._update_tray_visibility()
-            self._update_global_hotkey_status()
-            self.left_panel.current_model().refresh()
-            self.right_panel.current_model().refresh()
-            # Apply column-width mode change immediately on the current views
-            # (refresh is async; re-fit using the entries already in memory so
-            # toggling auto-fit / fixed widths takes effect without a reload).
-            for panel in (self.left_panel, self.right_panel):
-                for tab in panel.tabs:
-                    if hasattr(tab, 'model') and tab.model:
-                        tab.model.apply_auto_refresh_config()
-
-                panel.quick_search_overlay.load_options()
-                if hasattr(panel, "apply_tab_settings"):
-                    panel.apply_tab_settings()
-                view = panel.current_view()
-                if view is not None and hasattr(view, "_apply_column_widths"):
-                    view._apply_column_widths()
+            self._apply_options_changes()
 
     def cmd_About(self) -> None:
         dlg = AboutDialog(self)

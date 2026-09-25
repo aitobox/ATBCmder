@@ -167,6 +167,9 @@ class OptionsDialog(QDialog):
 
     def _on_apply(self) -> None:
         self._save_pages()
+        parent = self.parent()
+        if parent is not None and hasattr(parent, "_apply_options_changes"):
+            parent._apply_options_changes()
 
     def reject(self) -> None:
         ThemeManager.instance().apply(self._original_theme)

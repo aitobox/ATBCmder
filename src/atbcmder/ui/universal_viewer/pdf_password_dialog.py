@@ -49,6 +49,7 @@ class PdfPasswordDialog(QDialog):
         self.toggle_echo_btn.setToolTip(tr("Show/Hide password"))
         self.toggle_echo_btn.setCheckable(True)
         self.toggle_echo_btn.setFixedWidth(36)
+        self.toggle_echo_btn.setStyleSheet("padding: 2px 4px;")
         self.toggle_echo_btn.clicked.connect(self._toggle_echo_mode)
 
         input_layout.addWidget(self.password_input)

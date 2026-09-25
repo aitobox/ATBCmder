@@ -140,6 +140,17 @@ class PdfPanel(BaseViewerPanel):
         self.view_right.viewport().installEventFilter(self)
         self.view.installEventFilter(self)
         self.view_right.installEventFilter(self)
+        self.search_input.installEventFilter(self)
+
+        # Panel-scoped shortcuts (also work when embedded in Quick View)
+        from PySide6.QtGui import QShortcut
+        self._shortcut_find = QShortcut(QKeySequence.StandardKey.Find, self)
+        self._shortcut_find.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+        self._shortcut_find.activated.connect(self.show_search_bar)
+
+        self._shortcut_props = QShortcut(QKeySequence("Ctrl+I"), self)
+        self._shortcut_props.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+        self._shortcut_props.activated.connect(self.show_properties)
 
     def _setup_top_toolbar(self) -> None:
         """Create top toolbar widgets with all controls."""
@@ -176,12 +187,15 @@ class PdfPanel(BaseViewerPanel):
         self.toggle_page_mode_btn.clicked.connect(self._toggle_page_mode)
         self.toolbar_layout.addWidget(self.toggle_page_mode_btn)
 
+        compact_btn_style = "padding: 2px 4px;"
+
         # Rotate button (hidden for now)
         self.rotate_btn = QPushButton("🔄")
         self.rotate_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.rotate_btn.setAutoDefault(False)
         self.rotate_btn.setToolTip(tr("Rotate 90° Clockwise"))
         self.rotate_btn.setFixedWidth(32)
+        self.rotate_btn.setStyleSheet(compact_btn_style)
         self.rotate_btn.clicked.connect(self.rotate_clockwise)
         self.rotate_btn.hide()
         self.toolbar_layout.addWidget(self.rotate_btn)
@@ -190,7 +204,7 @@ class PdfPanel(BaseViewerPanel):
         self.theme_combo = QComboBox(self)
         self.theme_combo.addItems([tr("Default Theme"), tr("Sepia Theme"), tr("Night Theme")])
         self.theme_combo.setToolTip(tr("Color Theme"))
-        self.theme_combo.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.theme_combo.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.theme_combo.currentIndexChanged.connect(self._on_theme_changed)
         self.toolbar_layout.addWidget(self.theme_combo)
 
@@ -199,11 +213,17 @@ class PdfPanel(BaseViewerPanel):
         # Zoom Controls
         self.zoom_combo = QComboBox(self)
         self.zoom_combo.setEditable(True)
+        self.zoom_combo.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         zoom_presets = ["25%", "50%", "75%", "100%", "125%", "150%", "200%", "300%", tr("Fit width"), tr("Fit height")]
         self.zoom_combo.addItems(zoom_presets)
+        fit_w_idx = self.zoom_combo.findText(tr("Fit width"))
+        if fit_w_idx >= 0:
+            self.zoom_combo.setCurrentIndex(fit_w_idx)
         self.zoom_combo.setCurrentText(tr("Fit width"))
         self.zoom_combo.setToolTip(tr("Zoom Preset (Ctrl + Wheel)"))
         self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
+        if self.zoom_combo.lineEdit():
+            self.zoom_combo.lineEdit().returnPressed.connect(self._on_zoom_combo_activated)
         self.toolbar_layout.addWidget(self.zoom_combo)
 
         self.zoom_slider = QSlider(Qt.Orientation.Horizontal)
@@ -218,20 +238,22 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout.addStretch()
 
         # Page Navigation
-        self.history_back_btn = QPushButton("⮌")
+        self.history_back_btn = QPushButton("↩")
         self.history_back_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.history_back_btn.setAutoDefault(False)
         self.history_back_btn.setToolTip(tr("Jump Back"))
         self.history_back_btn.setEnabled(False)
-        self.history_back_btn.setFixedWidth(28)
+        self.history_back_btn.setFixedWidth(32)
+        self.history_back_btn.setStyleSheet(compact_btn_style)
         self.history_back_btn.clicked.connect(self._nav_history_back)
         self.toolbar_layout.addWidget(self.history_back_btn)
 
-        self.prev_btn = QPushButton("◀")
+        self.prev_btn = QPushButton("←")
         self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.prev_btn.setAutoDefault(False)
         self.prev_btn.setToolTip(tr("Previous Page"))
-        self.prev_btn.setFixedWidth(28)
+        self.prev_btn.setFixedWidth(32)
+        self.prev_btn.setStyleSheet(compact_btn_style)
         self.prev_btn.clicked.connect(self._nav_prev)
         self.toolbar_layout.addWidget(self.prev_btn)
 
@@ -245,20 +267,22 @@ class PdfPanel(BaseViewerPanel):
         self.total_lbl = QLabel("/ 0")
         self.toolbar_layout.addWidget(self.total_lbl)
 
-        self.next_btn = QPushButton("▶")
+        self.next_btn = QPushButton("→")
         self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.next_btn.setAutoDefault(False)
         self.next_btn.setToolTip(tr("Next Page"))
-        self.next_btn.setFixedWidth(28)
+        self.next_btn.setFixedWidth(32)
+        self.next_btn.setStyleSheet(compact_btn_style)
         self.next_btn.clicked.connect(self._nav_next)
         self.toolbar_layout.addWidget(self.next_btn)
 
-        self.history_forward_btn = QPushButton("⮎")
+        self.history_forward_btn = QPushButton("↪")
         self.history_forward_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.history_forward_btn.setAutoDefault(False)
         self.history_forward_btn.setToolTip(tr("Jump Forward"))
         self.history_forward_btn.setEnabled(False)
-        self.history_forward_btn.setFixedWidth(28)
+        self.history_forward_btn.setFixedWidth(32)
+        self.history_forward_btn.setStyleSheet(compact_btn_style)
         self.history_forward_btn.clicked.connect(self._nav_history_forward)
         self.toolbar_layout.addWidget(self.history_forward_btn)
 
@@ -386,7 +410,8 @@ class PdfPanel(BaseViewerPanel):
 
         self.close_search_btn = QPushButton("✕", self.search_bar_widget)
         self.close_search_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.close_search_btn.setFixedWidth(24)
+        self.close_search_btn.setFixedWidth(28)
+        self.close_search_btn.setStyleSheet("padding: 2px 4px;")
         self.close_search_btn.setToolTip(tr("Close Search Bar (Esc)"))
         self.close_search_btn.clicked.connect(self.hide_search_bar)
         search_layout.addWidget(self.close_search_btn)
@@ -801,13 +826,22 @@ class PdfPanel(BaseViewerPanel):
             self.view_right.setZoomMode(mode)
 
     def _on_zoom_combo_activated(self, index: int = -1) -> None:
-        text = self.zoom_combo.currentText().strip()
+        if isinstance(index, int) and 0 <= index < self.zoom_combo.count():
+            text = self.zoom_combo.itemText(index).strip()
+        else:
+            text = self.zoom_combo.currentText().strip()
         if text == tr("Fit width"):
             self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
             self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+            self.zoom_combo.blockSignals(True)
+            self.zoom_combo.setCurrentText(tr("Fit width"))
+            self.zoom_combo.blockSignals(False)
         elif text == tr("Fit height"):
             self.view.setZoomMode(QPdfView.ZoomMode.FitInView)
             self.view_right.setZoomMode(QPdfView.ZoomMode.FitInView)
+            self.zoom_combo.blockSignals(True)
+            self.zoom_combo.setCurrentText(tr("Fit height"))
+            self.zoom_combo.blockSignals(False)
         else:
             try:
                 val_str = text.replace('%', '').strip()
@@ -829,6 +863,9 @@ class PdfPanel(BaseViewerPanel):
             text = f"{int(factor * 100)}%"
 
         self.zoom_combo.blockSignals(True)
+        idx = self.zoom_combo.findText(text)
+        if idx >= 0:
+            self.zoom_combo.setCurrentIndex(idx)
         self.zoom_combo.setCurrentText(text)
         self.zoom_combo.blockSignals(False)
 
@@ -874,6 +911,12 @@ class PdfPanel(BaseViewerPanel):
     def eventFilter(self, obj: QObject, event: QEvent) -> bool:
         if not QTPDF_AVAILABLE:
             return super().eventFilter(obj, event)
+
+        # 0. Escape in search_input closes search bar
+        if obj == getattr(self, 'search_input', None) and event.type() == QEvent.Type.KeyPress:
+            if event.key() == Qt.Key.Key_Escape and not self.search_bar_widget.isHidden():
+                self.hide_search_bar()
+                return True
 
         # 1. Forward bookmark scroll to PDF view
         if obj == self.bookmark_view.viewport():
@@ -936,22 +979,40 @@ class PdfPanel(BaseViewerPanel):
                 QCoreApplication.postEvent(self.view_right.viewport(), new_event)
                 return True
 
-        # 5. Dual View Key Forwarding
-        if hasattr(self, 'toggle_dual_btn') and self.toggle_dual_btn.isChecked():
-            if event.type() == QEvent.Type.KeyPress and obj in (self.view, self.view_right, self.view.viewport(), self.view_right.viewport()):
-                key = event.key()
-                if hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked():
-                    if key in (Qt.Key.Key_PageDown, Qt.Key.Key_Space):
+        # 5. Page & Dual View Key Navigation
+        if event.type() == QEvent.Type.KeyPress and obj in (self.view, self.view_right, self.view.viewport(), self.view_right.viewport()):
+            key = event.key()
+            if key == Qt.Key.Key_Escape and hasattr(self, 'search_bar_widget') and not self.search_bar_widget.isHidden():
+                self.hide_search_bar()
+                return True
+
+            is_single_page = hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked()
+            is_dual = hasattr(self, 'toggle_dual_btn') and self.toggle_dual_btn.isChecked()
+
+            if is_single_page:
+                if key in (Qt.Key.Key_PageDown, Qt.Key.Key_Space, Qt.Key.Key_Right):
+                    self._nav_next()
+                    return True
+                elif key in (Qt.Key.Key_PageUp, Qt.Key.Key_Left):
+                    self._nav_prev()
+                    return True
+            else:
+                # In continuous mode, allow Left/Right arrows to flip pages when horizontal scrollbar has no range
+                hsb = self.view.horizontalScrollBar()
+                if hsb and hsb.maximum() <= hsb.minimum():
+                    if key == Qt.Key.Key_Right:
                         self._nav_next()
                         return True
-                    elif key == Qt.Key.Key_PageUp:
+                    elif key == Qt.Key.Key_Left:
                         self._nav_prev()
                         return True
-                else:
-                    if obj in (self.view, self.view.viewport()) and key in (Qt.Key.Key_PageDown, Qt.Key.Key_PageUp, Qt.Key.Key_Space, Qt.Key.Key_Up, Qt.Key.Key_Down):
-                        new_event = QKeyEvent(QEvent.Type.KeyPress, key, event.modifiers(), event.text())
-                        QCoreApplication.postEvent(self.view_right, new_event)
-                        return True
+
+                if is_dual and obj in (self.view, self.view.viewport()) and key in (
+                    Qt.Key.Key_PageDown, Qt.Key.Key_PageUp, Qt.Key.Key_Space, Qt.Key.Key_Up, Qt.Key.Key_Down
+                ):
+                    new_event = QKeyEvent(QEvent.Type.KeyPress, key, event.modifiers(), event.text())
+                    QCoreApplication.postEvent(self.view_right, new_event)
+                    return True
 
         return super().eventFilter(obj, event)
 

@@ -63,7 +63,8 @@ class DirectoryHotlistPage(BaseOptionsPage):
         path_layout = QHBoxLayout()
         path_layout.addWidget(self.edit_path)
         self.btn_browse = QPushButton("📂")
-        self.btn_browse.setFixedWidth(30)
+        self.btn_browse.setFixedWidth(32)
+        self.btn_browse.setStyleSheet("padding: 2px 4px;")
         self.btn_browse.clicked.connect(self._on_browse)
         path_layout.addWidget(self.btn_browse)
 

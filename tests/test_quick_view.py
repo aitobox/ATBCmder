@@ -132,6 +132,33 @@ def test_quick_view_ignore_inner_control_focus(qapp, tmp_path):
     assert not win.left_panel.is_quick_view_active()
     win.close()
 
+def test_quick_view_ignore_combobox_popup_focus(qapp, tmp_path):
+    from atbcmder.ui.main_window import MainWindow
+    from PySide6.QtWidgets import QComboBox
+
+    win = MainWindow()
+    win._set_active_panel(win.left_panel)
+    win.execute_command("cm_QuickView")
+    assert win.right_panel.is_quick_view_active()
+
+    container = win.right_panel._quick_view_container
+    combo = QComboBox(container)
+    combo.addItems(["Default Theme", "Sepia Theme", "Night Theme"])
+    combo.showPopup()
+    popup_view = combo.view()
+    # In Qt, popup_view's window is a Qt.Popup, so container.isAncestorOf(popup_view) is False
+    assert not container.isAncestorOf(popup_view)
+
+    win._on_focus_changed(win.left_panel, popup_view)
+    assert win.right_panel.is_quick_view_active()
+    assert not win.left_panel.is_quick_view_active()
+
+    combo.hidePopup()
+    win._on_focus_changed(popup_view, combo)
+    assert win.right_panel.is_quick_view_active()
+    assert not win.left_panel.is_quick_view_active()
+    win.close()
+
 def test_media_panel_fullscreen_controls_restore(qapp):
     from atbcmder.ui.universal_viewer.media_panel import MediaPanel
     from PySide6.QtWidgets import QWidget

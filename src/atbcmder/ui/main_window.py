@@ -1129,10 +1129,17 @@ class MainWindow(QMainWindow):
         if not now:
             return
         p: QWidget | None = now
+        visited: set[QWidget] = set()
         while p:
+            visited.add(p)
             if isinstance(p, FilePanel):
                 if p.is_quick_view_active() and p._quick_view_container:
-                    if p._quick_view_container.isAncestorOf(now) or now == p._quick_view_container:
+                    if (
+                        p._quick_view_container in visited
+                        or getattr(p, "main_stack", None) in visited
+                        or now == p
+                        or p._quick_view_container.isAncestorOf(now)
+                    ):
                         break
                 self._set_active_panel(p)
                 break
@@ -1212,6 +1219,8 @@ class MainWindow(QMainWindow):
         self.menuBar().clear()
         self._init_menu()
         self.populate_toolbar()
+        if hasattr(self, "middle_toolbar_bar") and self.middle_toolbar_bar:
+            self.middle_toolbar_bar.retranslate_ui()
 
         if hasattr(self, "tray_icon") and self.tray_icon:
             self.tray_icon.setToolTip(tr("ATBCmder"))

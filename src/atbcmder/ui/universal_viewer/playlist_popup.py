@@ -37,6 +37,7 @@ class PlaylistPopup(QDialog):
         self.btn_close = QPushButton("✕", self)
         self.btn_close.setToolTip(tr("Close"))
         self.btn_close.setFixedSize(24, 24)
+        self.btn_close.setStyleSheet("padding: 0px; min-height: 0px;")
         self.btn_close.clicked.connect(self.close)
         header_row.addWidget(self.lbl_title)
         header_row.addStretch()

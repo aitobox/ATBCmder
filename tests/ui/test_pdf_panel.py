@@ -37,6 +37,18 @@ def test_pdf_panel_toolbar_layout(qtbot) -> None:
     assert hasattr(panel, 'props_btn')
 
     assert panel.toggle_bookmarks_btn.parent() == panel.toolbar_widget
+    assert panel.history_back_btn.text() == "↩"
+    assert panel.prev_btn.text() == "←"
+    assert panel.next_btn.text() == "→"
+    assert panel.history_forward_btn.text() == "↪"
+    for nav_btn in (
+        panel.history_back_btn,
+        panel.prev_btn,
+        panel.next_btn,
+        panel.history_forward_btn,
+    ):
+        assert "padding: 2px 4px;" in nav_btn.styleSheet()
+    assert panel.theme_combo.focusPolicy() == Qt.FocusPolicy.ClickFocus
 
 
 @pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
@@ -312,3 +324,33 @@ def test_pdf_retranslate_ui(qtbot) -> None:
     panel.retranslate_ui()
     assert panel.toggle_bookmarks_btn.text() != ""
     assert panel.theme_combo.count() == 3
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_keyboard_navigation_and_escape(qtbot) -> None:
+    from PySide6.QtWidgets import QComboBox
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+
+    assert panel.zoom_combo.insertPolicy() == QComboBox.InsertPolicy.NoInsert
+    assert panel.zoom_combo.currentIndex() == panel.zoom_combo.findText(panel.zoom_combo.currentText())
+
+    # Esc inside search_input closes search bar
+    panel.show_search_bar()
+    assert not panel.search_bar_widget.isHidden()
+    esc_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier, "")
+    QCoreApplication.sendEvent(panel.search_input, esc_event)
+    assert panel.search_bar_widget.isHidden()
+
+    # Left/Right arrow keys navigate pages when horizontal scrollbar has no range
+    panel.doc.pageCount = MagicMock(return_value=5)
+    panel.nav.currentPage = MagicMock(return_value=1)
+    panel.nav.jump = MagicMock()
+
+    right_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Right, Qt.KeyboardModifier.NoModifier, "")
+    QCoreApplication.sendEvent(panel.view, right_event)
+    panel.nav.jump.assert_called_with(2, QPointF(), panel.nav.currentZoom())
+
+    left_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Left, Qt.KeyboardModifier.NoModifier, "")
+    QCoreApplication.sendEvent(panel.view, left_event)
+    panel.nav.jump.assert_called_with(0, QPointF(), panel.nav.currentZoom())

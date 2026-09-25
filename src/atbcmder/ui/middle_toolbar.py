@@ -52,8 +52,15 @@ class MiddleToolBarWidget(QWidget):
         self._ratio = 0.5
         self._update_tooltip()
         ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        self._unsub_i18n = on_language_changed(self._on_language_changed)
-        self.destroyed.connect(lambda *_: self._unsub_i18n())
+        if parent is None:
+            self._unsub_i18n = on_language_changed(self.retranslate_ui)
+        else:
+            self._unsub_i18n = lambda: None
+        self.destroyed.connect(self._on_destroyed)
+
+    def _on_destroyed(self, *_: object) -> None:
+        self._stop_drag()
+        self._unsub_i18n()
 
     def _update_tooltip(self) -> None:
         if self._is_horizontal_panels:
@@ -61,7 +68,7 @@ class MiddleToolBarWidget(QWidget):
         else:
             self.setToolTip(tr("Double-click to equalize panel widths (5:5)"))
 
-    def _on_language_changed(self, _lang: str = "") -> None:
+    def retranslate_ui(self, _lang: str = "") -> None:
         try:
             self._update_tooltip()
             if (getattr(self, "_last_toolbar_def", None) is not None
@@ -71,6 +78,8 @@ class MiddleToolBarWidget(QWidget):
                     self.apply_appearance(self._last_cfg)
         except RuntimeError:
             pass
+
+    _on_language_changed = retranslate_ui
 
     def _on_theme_changed(self, _theme: str) -> None:
         self.set_horizontal_panels_mode(self._is_horizontal_panels)
@@ -254,8 +263,8 @@ class MiddleToolBarWidget(QWidget):
             self._stop_drag()
             if not self._is_interactive_child_at(event.position().toPoint()):
                 self.equalize_panels()
-                event.accept()
-                return
+            event.accept()
+            return
         super().mouseDoubleClickEvent(event)
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
@@ -290,6 +299,11 @@ class MiddleToolBarWidget(QWidget):
     def hideEvent(self, event) -> None:
         self._stop_drag()
         super().hideEvent(event)
+
+    def closeEvent(self, event) -> None:
+        self._stop_drag()
+        self._unsub_i18n()
+        super().closeEvent(event)
 
     # ------------------------------------------------------------------
     # Populate buttons

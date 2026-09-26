@@ -346,6 +346,27 @@ def test_status_bar_widget_hide_action(qapp):
     assert hidden_called is True
 
 
+def test_status_bar_widget_close_button(qapp):
+    """Verify close button is present, clicks emit hide_requested, and popup does not open."""
+    widget = StatusBarWidget()
+    hidden_called = False
+
+    def on_hide():
+        nonlocal hidden_called
+        hidden_called = True
+
+    widget.hide_requested.connect(on_hide)
+    widget.show()
+    assert hasattr(widget, "close_btn")
+    assert widget.close_btn.isVisible()
+
+    # Click close button
+    widget.close_btn.click()
+    assert not widget.isVisible()
+    assert hidden_called is True
+    assert widget._popup is None or not widget._popup.isVisible()
+
+
 def test_status_bar_widget_dimensions_and_no_truncation(qapp):
     """Verify that StatusBarWidget has sufficient width and net_label does not truncate text."""
     widget = StatusBarWidget()

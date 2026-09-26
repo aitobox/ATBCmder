@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QMenu,
     QProgressBar,
+    QToolButton,
     QWidget,
 )
 
@@ -147,15 +148,51 @@ class StatusBarWidget(QWidget):
         self.net_label.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
         layout.addWidget(self.net_label)
 
+        # 4. Quick close button
+        self.close_btn = QToolButton(self.container)
+        self.close_btn.setObjectName("statusCloseBtn")
+        self.close_btn.setText("×")
+        self.close_btn.setFixedSize(14, 14)
+        self.close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.close_btn.setToolTip(tr("Hide System Monitor"))
+        self.close_btn.setStyleSheet(
+            """
+            QToolButton#statusCloseBtn {
+                border: none;
+                border-radius: 7px;
+                color: rgba(140, 140, 140, 0.6);
+                font-size: 11px;
+                font-weight: bold;
+                background: transparent;
+                padding: 0px;
+                margin: 0px;
+            }
+            QToolButton#statusCloseBtn:hover {
+                color: white;
+                background: rgba(220, 53, 69, 0.85);
+            }
+            """
+        )
+        self.close_btn.clicked.connect(self._on_hide_clicked)
+        layout.addWidget(self.close_btn)
+
         self.setToolTip(tr("System Status (Click for details)"))
 
         # Install event filter to capture clicks and context menu anywhere on the capsule
         self.container.installEventFilter(self)
         for child in self.container.findChildren(QWidget):
-            child.installEventFilter(self)
+            if child is not self.close_btn:
+                child.installEventFilter(self)
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         """Forward mouse clicks and context menu events from child widgets."""
+        if hasattr(self, "close_btn") and watched is self.close_btn:
+            if event.type() == QEvent.Type.ContextMenu:
+                if isinstance(event, QContextMenuEvent):
+                    self.contextMenuEvent(event)
+                    return True
+            return False
+
         if event.type() == QEvent.Type.MouseButtonPress:
             if isinstance(event, QMouseEvent) and event.button() == Qt.MouseButton.LeftButton:
                 self.toggle_popup()
@@ -189,6 +226,8 @@ class StatusBarWidget(QWidget):
         self.cpu_tag.setText(tr("CPU"))
         self.mem_tag.setText(tr("RAM"))
         self.setToolTip(tr("System Status (Click for details)"))
+        if hasattr(self, "close_btn"):
+            self.close_btn.setToolTip(tr("Hide System Monitor"))
         if self._popup:
             self._popup.retranslate_ui()
 
@@ -318,6 +357,8 @@ class StatusBarWidget(QWidget):
         event.accept()
 
     def _on_hide_clicked(self) -> None:
+        if self._popup and self._popup.isVisible():
+            self._popup.close()
         self.hide()
         self.hide_requested.emit()
 

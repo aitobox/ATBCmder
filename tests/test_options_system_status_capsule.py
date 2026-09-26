@@ -1,4 +1,5 @@
 from unittest.mock import MagicMock
+from PySide6.QtCore import Qt, QPoint
 from PySide6.QtWidgets import QApplication
 from atbcmder.core.config import Config
 from atbcmder.ui.options.page_general import GeneralPage
@@ -70,22 +71,15 @@ def test_options_dialog_status_capsule_sync(qtbot):
 def test_main_window_set_status_widget_visible(qapp, monkeypatch):
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
-    Config().set("ui", "status_widget_visible", False)
+    Config().set("ui", "status_widget_visible", True)
 
     win = MainWindow()
     win.show()
     qapp.processEvents()
 
-    # Verify default is hidden
-    assert win.status_bar_widget.isVisible() is False
-    assert win._act_show_status_widget.isChecked() is False
-
-    # Show via set_status_widget_visible
-    win.set_status_widget_visible(True)
-    qapp.processEvents()
+    # Verify default is visible
     assert win.status_bar_widget.isVisible() is True
     assert win._act_show_status_widget.isChecked() is True
-    assert Config().get("ui", "status_widget_visible") is True
 
     # Hide via set_status_widget_visible
     win.set_status_widget_visible(False)
@@ -94,13 +88,40 @@ def test_main_window_set_status_widget_visible(qapp, monkeypatch):
     assert win._act_show_status_widget.isChecked() is False
     assert Config().get("ui", "status_widget_visible") is False
 
+    # Show via set_status_widget_visible
+    win.set_status_widget_visible(True)
+    qapp.processEvents()
+    assert win.status_bar_widget.isVisible() is True
+    assert win._act_show_status_widget.isChecked() is True
+    assert Config().get("ui", "status_widget_visible") is True
+
     win.close()
 
 
 def test_status_capsule_default_setting():
     from atbcmder.core.config import _DEFAULTS
-    assert _DEFAULTS["ui"]["status_widget_visible"] is False
-    assert Config().get("ui", "status_widget_visible", default=False) is False
+    assert _DEFAULTS["ui"]["status_widget_visible"] is True
+    assert Config().get("ui", "status_widget_visible", default=True) is True
+
+
+def test_toolbar_custom_context_menu(qapp, monkeypatch):
+    from unittest.mock import patch, MagicMock
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+
+    win = MainWindow()
+    win.show()
+    qapp.processEvents()
+
+    assert win.main_toolbar.contextMenuPolicy() == Qt.ContextMenuPolicy.CustomContextMenu
+
+    with patch("atbcmder.ui.main_window.QMenu") as mock_menu_cls:
+        mock_menu = MagicMock()
+        mock_menu_cls.return_value = mock_menu
+        win._on_toolbar_context_menu(QPoint(10, 10))
+        assert mock_menu.addAction.called
+        assert mock_menu.exec.called
+
+    win.close()
 
 
 def test_status_capsule_options_i18n():

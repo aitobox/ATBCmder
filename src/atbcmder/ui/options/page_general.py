@@ -164,7 +164,7 @@ class GeneralPage(QWidget):
         self.font_spin.setValue(self._cfg.get("ui", "font_size", default=13))
 
         self.show_status_capsule_cb.setChecked(
-            self._cfg.get("ui", "status_widget_visible", default=False)
+            self._cfg.get("ui", "status_widget_visible", default=True)
         )
         self.show_cmd_line_cb.setChecked(
             self._cfg.get("ui", "cmdline_visible", default=True)

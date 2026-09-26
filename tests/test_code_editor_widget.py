@@ -263,3 +263,181 @@ def test_code_editor_inherited_viewer_features(qtbot):
     assert editor.font().pointSize() == init_size + 1
     editor.zoom_reset()
     assert editor.font().pointSize() == 12
+
+
+def test_code_editor_home_key_navigation(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.setPlainText("def hello():\n    val = 42\n")
+
+    # 1. Non-indented line: cursor in middle -> Home jumps to col 0
+    cursor = editor.textCursor()
+    cursor.setPosition(6)  # at 'e' in 'hello'
+    editor.setTextCursor(cursor)
+
+    home_event = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_Home,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    editor.keyPressEvent(home_event)
+    assert editor.textCursor().position() == 0
+
+    # 2. Indented line: Smart Home navigation
+    # Line 2: "    val = 42\n", block pos is 13, first non-ws is 17 ('v'), col 0 is 13
+    cursor.setPosition(22)  # at '4'
+    editor.setTextCursor(cursor)
+
+    # First Home -> jumps to first non-ws (17)
+    editor.keyPressEvent(home_event)
+    assert editor.textCursor().position() == 17
+
+    # Second Home -> jumps to col 0 of line (13)
+    editor.keyPressEvent(home_event)
+    assert editor.textCursor().position() == 13
+
+    # Third Home -> toggles back to first non-ws (17)
+    editor.keyPressEvent(home_event)
+    assert editor.textCursor().position() == 17
+
+
+def test_code_editor_end_key_navigation(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.setPlainText("line1\n    indented_line2\n")
+
+    # Cursor at col 0 of line 2 (pos 6)
+    cursor = editor.textCursor()
+    cursor.setPosition(6)
+    editor.setTextCursor(cursor)
+
+    end_event = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_End,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    editor.keyPressEvent(end_event)
+    # End of line 2: "line1\n" is len 6, "    indented_line2" is len 18, so 6+18 = 24
+    assert editor.textCursor().position() == 24
+
+    # Pressing End again stays at line end
+    editor.keyPressEvent(end_event)
+    assert editor.textCursor().position() == 24
+
+
+def test_code_editor_shift_home_and_shift_end(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.setPlainText("    alpha beta gamma")
+
+    cursor = editor.textCursor()
+    cursor.setPosition(10)  # inside "beta"
+    editor.setTextCursor(cursor)
+
+    shift_home_event = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_Home,
+        Qt.KeyboardModifier.ShiftModifier,
+    )
+    editor.keyPressEvent(shift_home_event)
+    # Position 10 is start of 'beta', so from 10 to first non-whitespace (4) selects 'alpha '
+    assert editor.textCursor().selectedText() == "alpha "
+    assert editor.textCursor().position() == 4
+
+    # Shift+End: selects from current anchor to end
+    cursor.setPosition(4)
+    editor.setTextCursor(cursor)
+    shift_end_event = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_End,
+        Qt.KeyboardModifier.ShiftModifier,
+    )
+    editor.keyPressEvent(shift_end_event)
+    assert editor.textCursor().selectedText() == "alpha beta gamma"
+
+
+def test_code_editor_ctrl_and_cmd_home_end(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.setPlainText("first line\nsecond line\nthird line")
+
+    # Start in the middle
+    cursor = editor.textCursor()
+    cursor.setPosition(16)
+    editor.setTextCursor(cursor)
+
+    # Ctrl+Home -> start of document (0)
+    ctrl_home = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_Home,
+        Qt.KeyboardModifier.ControlModifier,
+    )
+    editor.keyPressEvent(ctrl_home)
+    assert editor.textCursor().position() == 0
+
+    # Ctrl+End -> end of document
+    doc_len = len(editor.toPlainText())
+    ctrl_end = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_End,
+        Qt.KeyboardModifier.ControlModifier,
+    )
+    editor.keyPressEvent(ctrl_end)
+    assert editor.textCursor().position() == doc_len
+
+    # Cmd+Home (MetaModifier on macOS) -> start of document
+    cmd_home = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_Home,
+        Qt.KeyboardModifier.MetaModifier,
+    )
+    editor.keyPressEvent(cmd_home)
+    assert editor.textCursor().position() == 0
+
+    # Cmd+End (MetaModifier on macOS) -> end of document
+    cmd_end = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_End,
+        Qt.KeyboardModifier.MetaModifier,
+    )
+    editor.keyPressEvent(cmd_end)
+    assert editor.textCursor().position() == doc_len
+
+    # Ctrl+Shift+Home -> select all to document start
+    ctrl_shift_home = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_Home,
+        Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier,
+    )
+    editor.keyPressEvent(ctrl_shift_home)
+    assert editor.textCursor().position() == 0
+    assert len(editor.textCursor().selectedText()) == doc_len
+
+
+def test_code_editor_home_end_readonly_mode(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.setPlainText("    readonly test\n")
+    editor.setReadOnly(True)
+
+    cursor = editor.textCursor()
+    cursor.setPosition(10)
+    editor.setTextCursor(cursor)
+
+    home_event = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_Home,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    editor.keyPressEvent(home_event)
+    # Smart Home still works in read-only mode
+    assert editor.textCursor().position() == 4
+
+    end_event = QKeyEvent(
+        QKeyEvent.Type.KeyPress,
+        Qt.Key.Key_End,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    editor.keyPressEvent(end_event)
+    assert editor.textCursor().position() == 17
+

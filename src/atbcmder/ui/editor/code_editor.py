@@ -282,8 +282,109 @@ class CodeEditorWidget(CodeViewerWidget):
                 break
         return spaces
 
+    def _handle_home_key(self, event: QKeyEvent) -> None:
+        """Move cursor to start of line (Smart Home: toggle between first non-ws and col 0),
+
+        or document start if Ctrl/Cmd modifier is held.
+        """
+        cursor = self.textCursor()
+        move_mode = (
+            QTextCursor.MoveMode.KeepAnchor
+            if event.modifiers() & Qt.KeyboardModifier.ShiftModifier
+            else QTextCursor.MoveMode.MoveAnchor
+        )
+
+        # Document start: Ctrl+Home or Cmd+Home
+        if event.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier):
+            cursor.movePosition(QTextCursor.MoveOperation.Start, move_mode)
+            self.setTextCursor(cursor)
+            self.ensureCursorVisible()
+            return
+
+        # Smart Home for line start
+        block = cursor.block()
+        block_text = block.text()
+        block_pos = block.position()
+        current_pos = cursor.position()
+
+        leading_len = len(block_text) - len(block_text.lstrip(" \t"))
+        first_non_ws_pos = block_pos + leading_len
+
+        temp_cursor = QTextCursor(cursor)
+        temp_cursor.movePosition(QTextCursor.MoveOperation.StartOfLine)
+        visual_line_start = temp_cursor.position()
+
+        # If wrapped and cursor is on a continuation visual line
+        if visual_line_start > block_pos:
+            if current_pos == visual_line_start:
+                target_pos = first_non_ws_pos if first_non_ws_pos > block_pos else block_pos
+            else:
+                target_pos = visual_line_start
+        else:
+            # On the first visual line or unwrapped line
+            if leading_len == 0 or leading_len == len(block_text):
+                target_pos = block_pos
+            elif current_pos == first_non_ws_pos:
+                target_pos = block_pos
+            else:
+                target_pos = first_non_ws_pos
+
+        cursor.setPosition(target_pos, move_mode)
+        self.setTextCursor(cursor)
+        self.ensureCursorVisible()
+
+    def _handle_end_key(self, event: QKeyEvent) -> None:
+        """Move cursor to end of line, or document end if Ctrl/Cmd modifier is held."""
+        cursor = self.textCursor()
+        move_mode = (
+            QTextCursor.MoveMode.KeepAnchor
+            if event.modifiers() & Qt.KeyboardModifier.ShiftModifier
+            else QTextCursor.MoveMode.MoveAnchor
+        )
+
+        # Document end: Ctrl+End or Cmd+End
+        if event.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier):
+            cursor.movePosition(QTextCursor.MoveOperation.End, move_mode)
+            self.setTextCursor(cursor)
+            self.ensureCursorVisible()
+            return
+
+        # Line end
+        current_pos = cursor.position()
+        temp_cursor = QTextCursor(cursor)
+        temp_cursor.movePosition(QTextCursor.MoveOperation.EndOfLine)
+        visual_line_end = temp_cursor.position()
+
+        temp_cursor2 = QTextCursor(cursor)
+        temp_cursor2.movePosition(QTextCursor.MoveOperation.EndOfBlock)
+        block_end = temp_cursor2.position()
+
+        if current_pos == visual_line_end and visual_line_end < block_end:
+            target_pos = block_end
+        else:
+            target_pos = visual_line_end
+
+        cursor.setPosition(target_pos, move_mode)
+        self.setTextCursor(cursor)
+        self.ensureCursorVisible()
+
     def keyPressEvent(self, event: QKeyEvent) -> None:
-        """Handle custom editor key events (Enter, Tab, Shift+Tab/Backtab) and delegate others."""
+        """Handle custom editor key events (Enter, Tab, Shift+Tab/Backtab, Home, End) and delegate others."""
+        key = event.key()
+        modifiers = event.modifiers()
+
+        # Home key -> line start / smart home (or doc start with Ctrl/Cmd)
+        if key == Qt.Key.Key_Home:
+            self._handle_home_key(event)
+            event.accept()
+            return
+
+        # End key -> line end (or doc end with Ctrl/Cmd)
+        if key == Qt.Key.Key_End:
+            self._handle_end_key(event)
+            event.accept()
+            return
+
         if self.isReadOnly():
             super().keyPressEvent(event)
             return

@@ -30,7 +30,6 @@ from .search_bar import ViewerSearchBar
 _PPT_CSS = """
 <style>
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: #f1f3f5;
     color: #24292e;
     padding: 24px;

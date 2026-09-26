@@ -208,7 +208,6 @@ class TutorialCard(QFrame):
                         padding: 2px 7px;
                         font-size: 11px;
                         font-weight: 600;
-                        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
                     }
                     QLabel#TutorialTitleLabel {
                         color: #F2F2F7;
@@ -312,7 +311,6 @@ class TutorialCard(QFrame):
                         padding: 2px 7px;
                         font-size: 11px;
                         font-weight: 600;
-                        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
                     }
                     QLabel#TutorialTitleLabel {
                         color: #1C1C1E;

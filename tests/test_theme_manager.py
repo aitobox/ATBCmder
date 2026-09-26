@@ -125,3 +125,33 @@ def test_theme_manager_combobox_popup_style(qtbot, qapp: QApplication) -> None:
     cb.hidePopup()
 
 
+def test_theme_manager_no_missing_font_families(qapp: QApplication) -> None:
+    """Ensure themes and QSS templates do not reference pseudo-font families that cause Qt warnings."""
+    forbidden = ["-apple-system", "BlinkMacSystemFont", "ui-monospace"]
+    for qss_name, qss in [
+        ("STYLISH_LIGHT_QSS", STYLISH_LIGHT_QSS),
+        ("STYLISH_DARK_QSS", STYLISH_DARK_QSS),
+        ("CLASSIC_QSS", CLASSIC_QSS),
+        ("DARK_EXTRA_QSS", DARK_EXTRA_QSS),
+        ("LIGHT_EXTRA_QSS", LIGHT_EXTRA_QSS),
+    ]:
+        for font in forbidden:
+            assert font not in qss, f"{qss_name} contains invalid font family '{font}'"
+
+
+def test_no_pseudo_font_families_in_src() -> None:
+    """Scan all Python files under src/ to ensure no pseudo web-fonts like -apple-system are used."""
+    from pathlib import Path
+    src_dir = Path(__file__).parent.parent / "src"
+    forbidden = ["-apple-system", "BlinkMacSystemFont", "ui-monospace"]
+    
+    for py_file in src_dir.rglob("*.py"):
+        content = py_file.read_text(encoding="utf-8", errors="ignore")
+        for font in forbidden:
+            assert font not in content, (
+                f"File {py_file} contains invalid pseudo font family '{font}' "
+                f"which causes Qt QPA font aliasing performance penalty."
+            )
+
+
+

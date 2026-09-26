@@ -32,7 +32,6 @@ from .search_bar import ViewerSearchBar
 _DOC_CSS = """
 <style>
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 14px;
     line-height: 1.6;
     color: #24292e;
@@ -75,7 +74,7 @@ p {
     margin-bottom: 0.8em;
 }
 code {
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 0.9em;
     background-color: #f6f8fa;
     padding: 2px 5px;
@@ -86,7 +85,7 @@ pre {
     border: 1px solid #d0d7de;
     border-radius: 6px;
     padding: 12px 16px;
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 13px;
     line-height: 1.45;
 }

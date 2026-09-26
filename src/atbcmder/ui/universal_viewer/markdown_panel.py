@@ -34,7 +34,6 @@ _log = logging.getLogger(__name__)
 _MARKDOWN_CSS = """
 <style>
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 14px;
     line-height: 1.6;
     color: #24292e;
@@ -66,7 +65,7 @@ p {
     margin-bottom: 16px;
 }
 code {
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 0.9em;
     background-color: #f6f8fa;
     padding: 2px 6px;
@@ -79,7 +78,7 @@ pre {
     border-radius: 6px;
     padding: 16px;
     overflow: auto;
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 13px;
     line-height: 1.45;
 }

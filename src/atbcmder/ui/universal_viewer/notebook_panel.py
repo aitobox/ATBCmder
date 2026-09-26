@@ -30,7 +30,6 @@ _ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[a-zA-Z]")
 _NOTEBOOK_CSS = """
 <style>
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 14px;
     line-height: 1.6;
     color: #24292e;
@@ -51,14 +50,14 @@ body {
 }
 .prompt-in {
     color: #0969da;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 12px;
     font-weight: 600;
     margin-bottom: 4px;
 }
 .prompt-out {
     color: #cf222e;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 12px;
     font-weight: 600;
     margin-top: 8px;
@@ -69,7 +68,7 @@ body {
     border: 1px solid #e1e4e8;
     border-radius: 6px;
     padding: 12px 14px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 13px;
     line-height: 1.45;
     overflow: auto;
@@ -79,7 +78,7 @@ body {
     background-color: #ffffff;
     border-left: 3px solid #0969da;
     padding: 6px 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 12px;
     color: #24292e;
     margin: 4px 0;
@@ -88,7 +87,7 @@ body {
     background-color: #fff8f7;
     border-left: 3px solid #cf222e;
     padding: 8px 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 12px;
     color: #cf222e;
     margin: 4px 0;
@@ -136,7 +135,7 @@ table.dataframe tbody tr:nth-child(even) {
     border: 1px solid #e1e4e8;
     border-radius: 6px;
     padding: 12px 14px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 13px;
     line-height: 1.45;
 }

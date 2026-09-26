@@ -148,7 +148,6 @@ QMenu {
     border: 1px solid #D5DDE6;
     border-radius: 8px;
     padding: 5px 0px;
-    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
     font-size: 13.5px;
 }
 QMenu::item {
@@ -488,7 +487,6 @@ QToolTip {
     border-radius: 6px;
     padding: 5px 9px;
     font-size: 12px;
-    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
 }
 
 /* QScrollBar overlay style */
@@ -762,7 +760,6 @@ QMenu {
     border: 1px solid #3E3E42;
     border-radius: 8px;
     padding: 5px 0px;
-    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
     font-size: 13.5px;
 }
 QMenu::item {
@@ -1104,7 +1101,6 @@ QToolTip {
     border-radius: 6px;
     padding: 5px 9px;
     font-size: 12px;
-    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
 }
 
 /* QScrollBar overlay style */

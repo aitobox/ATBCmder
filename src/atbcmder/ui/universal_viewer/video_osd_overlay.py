@@ -183,7 +183,6 @@ class VideoOsdControls(QFrame):
             QLabel {
                 color: #E2E8F0;
                 font-size: 12px;
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             }
             QPushButton {
                 background-color: rgba(255, 255, 255, 0.08);

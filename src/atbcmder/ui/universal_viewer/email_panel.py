@@ -55,7 +55,6 @@ def _format_size(size_bytes: int) -> str:
 _EMAIL_CSS = """
 <style>
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 14px;
     line-height: 1.6;
     color: #24292e;
@@ -77,7 +76,7 @@ pre {
     border: 1px solid #d0d7de;
     border-radius: 6px;
     padding: 12px;
-    font-family: monospace;
+    font-family: "Menlo", "Monaco", "Consolas", "Courier";
 }
 a { color: #0969da; text-decoration: none; }
 </style>

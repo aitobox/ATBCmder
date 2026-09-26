@@ -414,7 +414,7 @@ class SystemStatusPanel(QDialog):
         # Interface
         net_grid.addWidget(QLabel(tr("Interface:")), 0, 0)
         self.net_interface_label = QLabel("N/A")
-        self.net_interface_label.setStyleSheet("font-weight: bold; font-family: monospace;")
+        self.net_interface_label.setStyleSheet('font-weight: bold; font-family: "Menlo", "Monaco", "Consolas", monospace;')
         net_grid.addWidget(self.net_interface_label, 0, 1)
 
         # Battery / Hardware
@@ -425,13 +425,13 @@ class SystemStatusPanel(QDialog):
         # Live Rx
         net_grid.addWidget(QLabel(tr("Download Rate:")), 1, 0)
         self.net_rx_label = QLabel("↓ 0 B/s")
-        self.net_rx_label.setStyleSheet("font-family: monospace; color: #34c759; font-weight: bold;")
+        self.net_rx_label.setStyleSheet('font-family: "Menlo", "Monaco", "Consolas", monospace; color: #34c759; font-weight: bold;')
         net_grid.addWidget(self.net_rx_label, 1, 1)
 
         # Live Tx
         net_grid.addWidget(QLabel(tr("Upload Rate:")), 1, 2)
         self.net_tx_label = QLabel("↑ 0 B/s")
-        self.net_tx_label.setStyleSheet("font-family: monospace; color: #007aff; font-weight: bold;")
+        self.net_tx_label.setStyleSheet('font-family: "Menlo", "Monaco", "Consolas", monospace; color: #007aff; font-weight: bold;')
         net_grid.addWidget(self.net_tx_label, 1, 3)
 
         # GPU
@@ -442,7 +442,7 @@ class SystemStatusPanel(QDialog):
         # Session Total
         net_grid.addWidget(QLabel(tr("Session Transfer:")), 2, 2)
         self.net_total_label = QLabel("↓ 0 B  ↑ 0 B")
-        self.net_total_label.setStyleSheet("font-family: monospace; color: gray;")
+        self.net_total_label.setStyleSheet('font-family: "Menlo", "Monaco", "Consolas", monospace; color: gray;')
         net_grid.addWidget(self.net_total_label, 2, 3)
 
         layout.addLayout(net_grid)

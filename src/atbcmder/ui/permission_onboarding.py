@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 from ..core.i18n import tr
 from ..platform.macos import open_full_disk_access_settings
 from ..platform.macos_sandbox import get_bookmark_manager, has_full_disk_access, is_sandboxed
+from .drag_to_grant_panel import DragToGrantPanel
 
 
 class PermissionOnboardingDialog(QDialog):
@@ -74,7 +75,26 @@ class PermissionOnboardingDialog(QDialog):
         # Full Disk Access — directs user to System Settings (TCC permission,
         # cannot be granted via NSOpenPanel; this is the only correct approach).
         self._fda_granted = has_full_disk_access()
+        self._drag_panel: DragToGrantPanel | None = None
 
+        # --- Drag-to-grant button (preferred UX when available) ---
+        if not self._fda_granted and DragToGrantPanel.is_supported():
+            self.btn_drag: QPushButton | None = QPushButton(
+                tr("Drag Icon to Grant Full Disk Access…")
+            )
+            self.btn_drag.setToolTip(
+                tr(
+                    "Opens a floating panel with the ATBCmder icon.\n"
+                    "Drag the icon into the Full Disk Access list in System Settings\n"
+                    "to grant permission without clicking [+]."
+                )
+            )
+            self.btn_drag.clicked.connect(self._show_drag_panel)
+            layout.addWidget(self.btn_drag)
+        else:
+            self.btn_drag = None
+
+        # --- Standard fallback: open System Settings manually ---
         self.btn_fda = QPushButton(
             tr("Full Disk Access Granted ✓") if self._fda_granted
             else tr("Open Full Disk Access Settings…")
@@ -168,6 +188,40 @@ class PermissionOnboardingDialog(QDialog):
     # ------------------------------------------------------------------
     # Actions
     # ------------------------------------------------------------------
+
+    def _show_drag_panel(self) -> None:
+        """Show the floating drag-to-grant panel.
+
+        Opens System Settings first so the user can see the permission list,
+        then shows the floating drag panel.  Also opens if already open
+        (brings it to front instead of creating a duplicate).
+        """
+        # Open System Settings to the Full Disk Access pane so it's visible
+        open_full_disk_access_settings()
+
+        # Show (or re-raise) the floating drag panel
+        if self._drag_panel is not None and not self._drag_panel.isHidden():
+            self._drag_panel.raise_()
+            self._drag_panel.activateWindow()
+            return
+
+        self._drag_panel = DragToGrantPanel(
+            permission_name="Full Disk Access",
+            parent=None,  # top-level so it floats above System Settings
+        )
+        self._drag_panel.drag_completed.connect(self._on_drag_completed)
+        self._drag_panel.dismissed.connect(self._on_drag_dismissed)
+        self._drag_panel.show()
+        self._drag_panel.raise_()
+
+    def _on_drag_completed(self) -> None:
+        """Called when the user dragged the icon (session started)."""
+        # Poll for FDA after a short delay — the user may still need to toggle
+        QTimer.singleShot(3000, self._update_button_states)
+
+    def _on_drag_dismissed(self) -> None:
+        """Called when the drag panel is closed without dragging."""
+        self._drag_panel = None
 
     def _request_full_disk_access(self) -> None:
         """Open System Settings → Full Disk Access and guide the user through the steps."""

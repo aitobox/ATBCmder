@@ -89,15 +89,25 @@ def has_full_disk_access() -> bool:
     that is protected by TCC.
 
     Detection strategy (in order):
-    1. ``/Library/Application Support/com.apple.TCC/`` — always present on
+    1. ``ATB_DEBUG_NO_FDA=1`` env var — forces False for UI development/testing.
+       Useful when the binary is ad-hoc signed and TCC cannot be revoked via
+       System Settings (non-sandboxed builds bypass TCC enforcement at the FS
+       level).  Set via ``launchctl setenv ATB_DEBUG_NO_FDA 1`` before launching.
+    2. ``/Library/Application Support/com.apple.TCC/`` — always present on
        every macOS installation; protected by TCC, requires FDA to enumerate.
-    2. Per-user TCC-protected dirs (Mail, Safari, …) as fallback in case the
+    3. Per-user TCC-protected dirs (Mail, Safari, …) as fallback in case the
        primary probe fails for an unexpected reason.
 
     Returns True even when not sandboxed, if the actual probe succeeds.
     Returns False when running on a non-Darwin platform.
     """
     if sys.platform != "darwin":
+        return False
+
+    # Debug/test override: force "no FDA" state for UI development.
+    # Usage: launchctl setenv ATB_DEBUG_NO_FDA 1  (then open -a ATBCmder)
+    # Remove: launchctl unsetenv ATB_DEBUG_NO_FDA
+    if os.environ.get("ATB_DEBUG_NO_FDA") == "1":
         return False
 
     # Primary probe: system TCC database directory (always exists).

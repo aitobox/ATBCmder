@@ -4,9 +4,6 @@ Implements a Cocoa NSDraggingSession that lets the user drag the ATBCmder
 .app bundle icon directly into the System Settings privacy permission list
 (Full Disk Access, Screen Recording, etc.).
 
-This is the *nicer* UX path: instead of navigating to System Settings and
-clicking [+], the user simply drags the floating panel's icon onto the list.
-
 Architecture
 ------------
 Qt widgets cannot initiate a Cocoa drag session natively; they use their own
@@ -14,25 +11,42 @@ cross-platform drag mechanism which System Settings does not recognise.  We
 therefore:
 
   1. Obtain the underlying NSView from the Qt widget's window handle.
-  2. Build an NSPasteboardItem carrying the .app bundle path as
-     "public.file-url" (the UTType System Settings expects).
+  2. Build an NSDraggingItem backed by an NSURL (not an NSPasteboardItem)
+     so that Cocoa synthesises the full set of pasteboard types the privacy
+     list needs — ``public.file-url``, ``NSFilenamesPboardType``, and the
+     legacy ``Apple URL pasteboard type`` — ensuring acceptance on both
+     macOS 12 (which still uses the legacy NSTableView-based list) and
+     macOS 13-15.
   3. Call [NSView beginDraggingSessionWithItems:event:source:] to hand off
      to Cocoa's drag machinery.
 
-The dragging source object (``_DragSource``) is a minimal ObjC class created
-at runtime via PyObjC to satisfy the NSDraggingSource protocol.
+NSEvent retrieval strategy
+--------------------------
+PySide6's QMouseEvent does NOT expose a nativeEvent() method.  We instead:
+
+  1. Try ``NSApp.currentEvent()`` — this is the event Cocoa is currently
+     processing, and for a mouse-drag it will be a left-mouse-dragged event
+     at exactly the right location.  This is the preferred path.
+  2. Synthesise a ``NSEventTypeLeftMouseDragged`` event at the mouse's current
+     screen position (converted to window coordinates) as a reliable fallback.
+
+Bundle path detection
+---------------------
+In production the path comes from ``NSBundle.mainBundle().bundlePath()``.
+In development (bare interpreter, no .app) we probe ``/Applications/ATBCmder.app``
+so that developers can exercise the drag UI without packaging first.
 
 Compatibility
 -------------
 ``beginDraggingSessionWithItems:event:source:`` is available since OS X 10.7;
-the technique works on macOS 12 and later without any API stubs.
+works unmodified on macOS 12 and later.
 
 Availability guard
 ------------------
 ``is_drag_grant_available()`` checks that:
   - we are on macOS (sys.platform == "darwin")
   - PyObjC (AppKit) is importable
-  - the app bundle path looks like a real .app directory
+  - a valid .app bundle path can be found (packaged OR in /Applications)
 
 If any check fails, callers should fall back to the existing
 ``open_full_disk_access_settings()`` approach.
@@ -41,6 +55,11 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# Known installation path for dev-mode probe
+# ---------------------------------------------------------------------------
+_DEV_PROBE_PATH = Path("/Applications/ATBCmder.app")
 
 
 # ---------------------------------------------------------------------------
@@ -61,25 +80,37 @@ def is_drag_grant_available() -> bool:
 
 
 def get_app_bundle_path() -> Path | None:
-    """Return the .app bundle path for the running ATBCmder process.
+    """Return the .app bundle path to use as the drag payload.
 
-    Returns None when the process is not running inside a .app bundle
-    (e.g. during development without packaging).
+    Priority:
+    1. NSBundle.mainBundle() when running inside a packaged .app.
+    2. Walk up sys.executable parents looking for a .app suffix.
+    3. Dev-mode probe: /Applications/ATBCmder.app (facilitates debugging).
+
+    Returns None only when none of the above yield an existing path.
     """
+    # --- 1. NSBundle (production / packaged app) ---
     try:
         import AppKit
         bundle = AppKit.NSBundle.mainBundle()
         bundle_path = bundle.bundlePath()
         if bundle_path and bundle_path.endswith(".app"):
-            return Path(bundle_path)
+            p = Path(bundle_path)
+            if p.exists():
+                return p
     except Exception:  # pragma: no cover
         pass
 
-    # Fallback: walk up from the executable looking for *.app
+    # --- 2. Walk up from the Python executable ---
     exe = Path(sys.executable).resolve()
     for parent in exe.parents:
-        if parent.suffix == ".app":
+        if parent.suffix == ".app" and parent.exists():
             return parent
+
+    # --- 3. Dev-mode probe ---
+    if _DEV_PROBE_PATH.exists():
+        return _DEV_PROBE_PATH
+
     return None
 
 
@@ -88,33 +119,28 @@ def get_app_bundle_path() -> Path | None:
 # ---------------------------------------------------------------------------
 
 def _make_drag_source_class() -> type:  # type: ignore[return]
-    """Lazily create and cache a minimal ObjC class that satisfies
-    NSDraggingSource (required by beginDraggingSessionWithItems:event:source:).
-    """
+    """Lazily create and cache a minimal ObjC class satisfying NSDraggingSource."""
     import objc
     import AppKit
 
-    # Build the class only once per interpreter session
     if hasattr(_make_drag_source_class, "_cls"):
         return _make_drag_source_class._cls  # type: ignore[attr-defined]
 
     class ATBDragSource(AppKit.NSObject):  # type: ignore[misc]
-        """Minimal NSDraggingSource for a one-shot app-icon drag."""
+        """Minimal NSDraggingSource for a one-shot .app-icon drag."""
 
-        # Required: return the allowed drag operations
         @objc.python_method
         def draggingSession_sourceOperationMaskForDraggingContext_(
             self, session: object, context: int
         ) -> int:
             # NSDragOperationCopy = 1
-            return 1  # NSDragOperationCopy
+            return 1
 
-        # Called when the drag session ends
         @objc.python_method
         def draggingSession_endedAtPoint_operation_(
             self, session: object, point: object, operation: int
         ) -> None:
-            pass  # nothing to clean up
+            pass
 
     _make_drag_source_class._cls = ATBDragSource  # type: ignore[attr-defined]
     return ATBDragSource
@@ -127,14 +153,12 @@ def _make_drag_source_class() -> type:  # type: ignore[return]
 def begin_drag_to_grant(qt_widget: object, qt_mouse_event: object) -> bool:
     """Initiate a Cocoa drag session carrying the ATBCmder .app bundle URL.
 
-    ``qt_widget``     — the QWidget from which the drag originates (used to
-                        obtain the underlying NSView).
-    ``qt_mouse_event``— the QMouseEvent that triggered the drag (used to
-                        extract the native NSEvent for Cocoa).
+    ``qt_widget``      — the QWidget from which the drag originates.
+    ``qt_mouse_event`` — the QMouseEvent that triggered the drag (used to
+                         obtain timing for the NSEvent lookup).
 
     Returns True if the session was successfully started, False on any error.
-    The function is intentionally fire-and-forget; the actual drop outcome
-    (whether System Settings accepted it) cannot be observed from this side.
+    Fire-and-forget: we cannot observe whether System Settings accepted the drop.
     """
     if not is_drag_grant_available():
         return False
@@ -143,58 +167,49 @@ def begin_drag_to_grant(qt_widget: object, qt_mouse_event: object) -> bool:
         return _begin_drag(qt_widget, qt_mouse_event)
     except Exception as exc:  # pragma: no cover
         import logging
-        logging.getLogger(__name__).warning("drag-to-grant failed: %s", exc)
+        logging.getLogger(__name__).warning("drag-to-grant failed: %s", exc, exc_info=True)
         return False
 
 
 def _begin_drag(qt_widget: object, qt_mouse_event: object) -> bool:
     import objc
     import AppKit
-    from PySide6.QtCore import QPoint
 
     # ------------------------------------------------------------------ #
-    # 1. Resolve the .app bundle path and build the pasteboard item
+    # 1. Resolve the .app bundle path
     # ------------------------------------------------------------------ #
     bundle_path = get_app_bundle_path()
     if bundle_path is None:
         return False
 
+    # ------------------------------------------------------------------ #
+    # 2. Build the NSDraggingItem using NSURL as the pasteboardWriter.
+    #
+    #    Using NSURL directly (rather than a hand-crafted NSPasteboardItem)
+    #    is critical for macOS 12 compatibility: Cocoa automatically adds
+    #    NSFilenamesPboardType and other legacy types that the macOS 12
+    #    System Settings privacy list (still using NSTableView) requires.
+    # ------------------------------------------------------------------ #
     bundle_url = AppKit.NSURL.fileURLWithPath_(str(bundle_path))
+    dragging_item = AppKit.NSDraggingItem.alloc().initWithPasteboardWriter_(bundle_url)
 
-    pasteboard_item = AppKit.NSPasteboardItem.alloc().init()
-    pasteboard_item.setString_forType_(
-        bundle_url.absoluteString(),
-        "public.file-url",
-    )
-
-    # ------------------------------------------------------------------ #
-    # 2. Build the NSDraggingItem with the .app's icon as the drag image
-    # ------------------------------------------------------------------ #
-    dragging_item = AppKit.NSDraggingItem.alloc().initWithPasteboardWriter_(
-        pasteboard_item
-    )
-
-    # Use the app's icon as the drag image (64 × 64 pt)
+    # Set the drag image to the .app's icon at 64×64 pt.
+    # draggingFrame origin is in the source NSView's coordinate space.
+    # We centre the image on (0, 0) so it follows the cursor naturally.
     icon = AppKit.NSWorkspace.sharedWorkspace().iconForFile_(str(bundle_path))
-    icon_size = AppKit.NSMakeSize(64, 64)
-
-    # The item frame is relative to the source view; centre it on the cursor
-    drag_frame = AppKit.NSMakeRect(-32, -32, 64, 64)
+    drag_frame = AppKit.NSMakeRect(-32.0, -32.0, 64.0, 64.0)
     dragging_item.setDraggingFrame_contents_(drag_frame, icon)
 
     # ------------------------------------------------------------------ #
     # 3. Obtain the underlying NSView from the Qt widget
     # ------------------------------------------------------------------ #
-    # winId() returns a sip.voidptr on macOS; cast to NSView via objc
     win_id = qt_widget.winId()
     ns_view = objc.objc_object(c_void_p=int(win_id))
 
     # ------------------------------------------------------------------ #
-    # 4. Obtain the native NSEvent from the Qt mouse event
+    # 4. Obtain an NSEvent suitable for starting the drag session
     # ------------------------------------------------------------------ #
-    # PySide6 wraps the native event; extract via nativeEvent or reconstruct
-    # a synthetic one at the cursor position.
-    ns_event = _get_nsevent_for_drag(ns_view, qt_mouse_event)
+    ns_event = _get_nsevent_for_drag(ns_view)
     if ns_event is None:
         return False
 
@@ -208,45 +223,62 @@ def _begin_drag(qt_widget: object, qt_mouse_event: object) -> bool:
         [dragging_item], ns_event, source
     )
     if session is not None:
-        # NSDragOperationCopy mask
         session.setDraggingFormation_(0)  # NSDraggingFormationDefault
     return session is not None
 
 
-def _get_nsevent_for_drag(
-    ns_view: object, qt_mouse_event: object
-) -> object | None:
+def _get_nsevent_for_drag(ns_view: object) -> object | None:
     """Return an NSEvent suitable for starting a drag session.
 
-    We prefer the native event embedded in the Qt mouse event.  If we cannot
-    extract it we synthesise a minimal left-mouse-dragged event at the current
-    cursor position, which is sufficient for Cocoa to accept as the trigger.
+    Strategy:
+    1. NSApp.currentEvent() — the event Cocoa is currently dispatching.
+       When a Qt mouseMoveEvent fires inside a left-drag, this is exactly
+       the NSEvent we want (type=LeftMouseDragged, correct location/window).
+    2. Synthesise a LeftMouseDragged event at the current cursor screen
+       position converted to the source window's coordinate space.
     """
     import AppKit
 
-    # Try to get the native NSEvent directly (works when Qt forwards it)
+    # --- Strategy 1: use the event Cocoa is currently processing ---
     try:
-        native = qt_mouse_event.nativeEvent(b"")
-        if native is not None and native[0]:
-            return native[0]
+        current = AppKit.NSApp.currentEvent()
+        if current is not None:
+            # Accept only mouse events; ignore keyboard/scroll etc.
+            event_type = current.type()
+            # NSEventTypeLeftMouseDown=1, Dragged=6, LeftMouseDragged=6 (old API =6)
+            # NSEventType mouse range: 1..6 and 25..26 (tablet etc.)
+            if 1 <= int(event_type) <= 6:
+                return current
     except Exception:
         pass
 
-    # Synthesise: create a left-mouse-dragged event at the current mouse pos
+    # --- Strategy 2: synthesise at current cursor position ---
     try:
-        mouse_loc = AppKit.NSEvent.mouseLocation()
-        ns_event = AppKit.NSEvent.mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure_(
-            # NSEventTypeLeftMouseDragged = 7
-            7,
-            mouse_loc,
-            0,
-            0.0,
-            0,
-            None,
-            0,
-            1,
-            1.0,
+        screen_loc = AppKit.NSEvent.mouseLocation()
+        win = ns_view.window() if hasattr(ns_view, "window") else None
+        if win is not None:
+            # Convert from screen coordinates to window coordinates
+            win_frame = win.frame()
+            loc_in_win = AppKit.NSMakePoint(
+                screen_loc.x - win_frame.origin.x,
+                screen_loc.y - win_frame.origin.y,
+            )
+            window_number = win.windowNumber()
+        else:
+            loc_in_win = screen_loc
+            window_number = 0
+
+        # NSEventTypeLeftMouseDragged = 6 (both old and new API)
+        return AppKit.NSEvent.mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure_(
+            6,              # NSEventTypeLeftMouseDragged
+            loc_in_win,
+            0,              # modifierFlags
+            0.0,            # timestamp
+            window_number,
+            None,           # graphicsContext (deprecated, pass nil)
+            0,              # eventNumber
+            1,              # clickCount
+            1.0,            # pressure
         )
-        return ns_event
     except Exception:
         return None

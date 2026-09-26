@@ -190,16 +190,16 @@ class PermissionOnboardingDialog(QDialog):
     # ------------------------------------------------------------------
 
     def _show_drag_panel(self) -> None:
-        """Show the floating drag-to-grant panel.
+        """One-click coordinated: open System Settings AND show the floating panel.
 
-        Opens System Settings first so the user can see the permission list,
-        then shows the floating drag panel.  Also opens if already open
-        (brings it to front instead of creating a duplicate).
+        Both happen simultaneously so the user lands in the right place and
+        sees the drag card without any intermediate step.  Re-raises an
+        already-open panel instead of creating a duplicate.
         """
-        # Open System Settings to the Full Disk Access pane so it's visible
+        # Open System Settings to the Full Disk Access pane immediately
         open_full_disk_access_settings()
 
-        # Show (or re-raise) the floating drag panel
+        # Re-raise existing panel if already open
         if self._drag_panel is not None and not self._drag_panel.isHidden():
             self._drag_panel.raise_()
             self._drag_panel.activateWindow()
@@ -210,18 +210,25 @@ class PermissionOnboardingDialog(QDialog):
             parent=None,  # top-level so it floats above System Settings
         )
         self._drag_panel.drag_completed.connect(self._on_drag_completed)
+        self._drag_panel.granted.connect(self._on_drag_granted)
         self._drag_panel.dismissed.connect(self._on_drag_dismissed)
         self._drag_panel.show()
         self._drag_panel.raise_()
 
     def _on_drag_completed(self) -> None:
-        """Called when the user dragged the icon (session started)."""
-        # Poll for FDA after a short delay — the user may still need to toggle
-        QTimer.singleShot(3000, self._update_button_states)
+        """Called when the user initiated a drag session (not yet confirmed granted)."""
+        # Nothing to do here; the panel's own polling will fire _on_drag_granted
+        # when the permission actually takes effect.
+
+    def _on_drag_granted(self) -> None:
+        """Called by the panel when FDA polling confirms the permission is active."""
+        self._drag_panel = None
+        self._update_button_states()
 
     def _on_drag_dismissed(self) -> None:
-        """Called when the drag panel is closed without dragging."""
+        """Called when the drag panel is closed without completing the grant."""
         self._drag_panel = None
+
 
     def _request_full_disk_access(self) -> None:
         """Open System Settings → Full Disk Access and guide the user through the steps."""

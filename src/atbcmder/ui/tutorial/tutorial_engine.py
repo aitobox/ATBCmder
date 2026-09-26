@@ -94,10 +94,12 @@ class TutorialEngine(QObject):
                     self.overlay.setGeometry(self._main_window.rect())
                     if self.current_step:
                         rect = self.resolve_target_rect(self.current_step)
+                        card_anchor = self._resolve_card_anchor_rect(self.current_step)
                         self.overlay.set_target_rect(
                             rect,
                             mode=self.current_step.mode,
                             placement=self.current_step.placement,
+                            card_anchor_rect=card_anchor,
                         )
             elif event.type() == QEvent.Type.Close:
                 if self.is_running:
@@ -177,11 +179,18 @@ class TutorialEngine(QObject):
         # Resolve target widget geometry
         target_rect = self.resolve_target_rect(step)
 
+        # For fkey button steps, use the full fkeys_widget row as the card
+        # positioning anchor so the callout card maintains a consistent vertical
+        # position across F3/F4/F5/F6/F7/F8 steps (different card heights would
+        # otherwise cause the card to jump up and down).
+        card_anchor = self._resolve_card_anchor_rect(step)
+
         # Update overlay mask & callout card
         self.overlay.set_target_rect(
             target_rect,
             mode=step.mode,
             placement=step.placement,
+            card_anchor_rect=card_anchor,
         )
         self.overlay.card.set_step_info(index + 1, len(self._steps), step)
 
@@ -338,6 +347,43 @@ class TutorialEngine(QObject):
                 self._main_window, "right_panel", None
             )
         return active
+
+    def _resolve_card_anchor_rect(self, step: TutorialStep | None) -> QRect | None:
+        """
+        Resolve an optional card-positioning anchor rect for the given step.
+
+        For fkey button steps (fkey_F3 through fkey_F8), returns the full
+        fkeys_widget row rect so the callout card has a consistent vertical
+        position regardless of which button is highlighted or how tall the card is.
+
+        Returns None for all other steps (card positioning falls back to the
+        spotlight target_rect).
+        """
+        if step is None:
+            return None
+        target_name = step.target_name.strip()
+        if not (target_name.startswith("fkey_") or target_name.startswith("fkey")):
+            return None
+
+        # Retrieve the fkeys_widget (parent row containing all F-key buttons)
+        fkeys_widget = getattr(self._main_window, "fkeys_widget", None)
+        if fkeys_widget is None or not isinstance(fkeys_widget, QWidget):
+            return None
+        if not fkeys_widget.isVisible():
+            return None
+
+        try:
+            top_left = fkeys_widget.mapTo(self._main_window, QPoint(0, 0))
+            size = fkeys_widget.size()
+            if size.width() <= 0 or size.height() <= 0:
+                return None
+            rect = QRect(top_left, size)
+            if rect.isValid() and not rect.isEmpty():
+                return rect
+        except Exception:
+            pass
+
+        return None
 
     def _resolve_target_widget(self, target_name: str) -> QWidget | None:
         """

@@ -87,6 +87,10 @@ class TutorialOverlay(QWidget):
         self._pressed_target_widget: Optional[QWidget] = None
         self._native_highlight: Optional[NativeMenuHighlight] = None
         self._is_native_menu_target: bool = False
+        # Optional separate rect for card positioning; when set, reposition_card
+        # uses this instead of target_rect for calculating callout placement,
+        # while target_rect still controls the spotlight cutout highlight.
+        self._card_anchor_rect: Optional[QRect] = None
 
         # Floating callout card
         self.card = TutorialCard(self)
@@ -136,6 +140,7 @@ class TutorialOverlay(QWidget):
         rect: QRect | None,
         mode: str = "observe",
         placement: str = "auto",
+        card_anchor_rect: QRect | None = None,
     ) -> None:
         """
         Set target rectangle to highlight, interaction mode, and card placement hint.
@@ -143,10 +148,16 @@ class TutorialOverlay(QWidget):
         :param rect: Target widget rectangle in overlay coordinates, or None for center.
         :param mode: 'observe' (clicks absorbed) or 'interactive' (clicks forwarded).
         :param placement: 'auto', 'top', 'bottom', 'left', 'right', or 'center'.
+        :param card_anchor_rect: Optional separate rect for card positioning. When
+            provided, reposition_card uses this rect for calculating callout position
+            while *rect* still controls the spotlight cutout. Useful when the highlight
+            target is a small button but card positioning should reference the parent
+            widget row to maintain consistent vertical placement across sibling targets.
         """
         self.target_rect = rect
         self.mode = mode
         self.placement = placement
+        self._card_anchor_rect = card_anchor_rect
         self._pressed_in_target = False
         self._pressed_target_widget = None
 
@@ -188,6 +199,7 @@ class TutorialOverlay(QWidget):
         self.mode = "observe"
         self.placement = "center"
         self._is_native_menu_target = False
+        self._card_anchor_rect = None
         self._pressed_in_target = False
         self._pressed_target_widget = None
         if self._native_highlight is not None:
@@ -198,6 +210,10 @@ class TutorialOverlay(QWidget):
     def reposition_card(self) -> None:
         """
         Calculate the optimal position for the callout card and clamp within overlay boundaries.
+
+        Uses _card_anchor_rect (if set) for positioning calculations instead of
+        target_rect, so the highlight can point at a specific small widget while
+        the card stays vertically stable relative to a larger parent widget row.
         """
         self.card.adjustSize()
         cw = self.card.width()
@@ -208,12 +224,17 @@ class TutorialOverlay(QWidget):
         margin = 16
         gap = 12
 
-        if self.target_rect is None or self.placement == "center":
+        # Use anchor rect for card placement if available, otherwise fall back
+        # to target_rect. The anchor rect is typically the parent widget row
+        # (e.g. the entire fkeys bar) while target_rect is the individual button.
+        positioning_rect = self._card_anchor_rect or self.target_rect
+
+        if positioning_rect is None or self.placement == "center":
             x = (ow - cw) // 2
             y = (oh - ch) // 2
         else:
             pad = self._padding
-            padded_rect = self.target_rect.adjusted(-pad, -pad, pad, pad)
+            padded_rect = positioning_rect.adjusted(-pad, -pad, pad, pad)
 
             chosen = self.placement
             if chosen == "auto":
@@ -244,7 +265,18 @@ class TutorialOverlay(QWidget):
                 y = padded_rect.bottom() + gap
             elif chosen == "top":
                 x = padded_rect.center().x() - cw // 2
-                y = padded_rect.top() - gap - ch
+                if self._card_anchor_rect is not None:
+                    # When using an anchor rect (e.g. the full fkeys bar for
+                    # individual button highlights), fix the card's vertical
+                    # center to the midpoint of the space above the anchor.
+                    # This keeps the card position perfectly stable regardless
+                    # of varying card heights across sibling steps.
+                    available_top = margin
+                    available_bottom = padded_rect.top() - gap
+                    center_y = (available_top + available_bottom) // 2
+                    y = center_y - ch // 2
+                else:
+                    y = padded_rect.top() - gap - ch
             elif chosen == "right":
                 x = padded_rect.right() + gap
                 y = padded_rect.center().y() - ch // 2
@@ -439,6 +471,15 @@ class TutorialOverlay(QWidget):
             self._forward_mouse_event(event)
             return
 
+        # When target is a native menu bar item (macOS), the target_rect has
+        # negative y and _is_inside_target can never match any in-window click.
+        # Forward ALL non-card clicks so the user can interact with menu bar
+        # dropdowns and toolbar buttons freely.
+        if self.mode == "interactive" and self._is_native_menu_target:
+            self._pressed_in_target = True
+            self._forward_mouse_event(event)
+            return
+
         event.accept()
         self.outside_clicked.emit(pos)
         self._trigger_reminder()
@@ -458,6 +499,12 @@ class TutorialOverlay(QWidget):
         if self.mode == "interactive" and self._is_inside_target(pos):
             self._forward_mouse_event(event)
             return
+
+        # Forward release for native menu bar targets (mirrors press handler)
+        if self.mode == "interactive" and self._is_native_menu_target:
+            self._forward_mouse_event(event)
+            return
+
         event.accept()
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
@@ -471,6 +518,11 @@ class TutorialOverlay(QWidget):
             self._forward_mouse_event(event)
             return
 
+        # Forward double-click for native menu bar targets
+        if self.mode == "interactive" and self._is_native_menu_target:
+            self._forward_mouse_event(event)
+            return
+
         event.accept()
         self.outside_clicked.emit(pos)
         self._trigger_reminder()
@@ -478,7 +530,7 @@ class TutorialOverlay(QWidget):
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
         """Handle mouse move: forward if in target during interactive mode; absorb otherwise."""
         pos = event.position().toPoint()
-        if self.mode == "interactive" and self._is_inside_target(pos):
+        if self.mode == "interactive" and (self._is_inside_target(pos) or self._is_native_menu_target):
             self._forward_mouse_event(event)
             return
         event.accept()

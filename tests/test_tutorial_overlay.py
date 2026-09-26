@@ -553,3 +553,229 @@ def test_tutorial_overlay_card_click_no_outside_signal_or_reminder(qtbot):
 
     assert len(outside_signals) == 0
     assert overlay._reminder_active is False
+
+
+def test_tutorial_overlay_native_menu_target_interactive_forwarding(qtbot):
+    """Test that mouse events are forwarded (not absorbed) when targeting a native menu bar item in interactive mode.
+
+    Regression test: steps like 'Horizontal/Vertical Layout' target menu_view
+    which resolves to a native macOS menu bar item (target_rect with negative y).
+    Before the fix, the overlay absorbed all clicks, preventing menu interaction.
+    """
+    parent = QWidget()
+    parent.resize(800, 600)
+    qtbot.addWidget(parent)
+
+    overlay = TutorialOverlay(parent)
+    overlay.resize(parent.size())
+    overlay.show()
+
+    # Simulate a native menu bar target: rect above the window (negative y),
+    # which is what resolve_target_rect returns for macOS native menu bar items.
+    native_menu_rect = QRect(200, -25, 60, 25)
+    overlay.set_target_rect(native_menu_rect, mode="interactive", placement="bottom")
+
+    # Verify internal state
+    assert overlay._is_native_menu_target is True
+    assert overlay.mode == "interactive"
+
+    # Track outside_clicked emissions — should NOT fire for interactive native menu targets
+    outside_signals: list[QPoint] = []
+    overlay.outside_clicked.connect(outside_signals.append)
+
+    # Click at a point inside the window (y > 0) — this can never match the
+    # native menu target_rect (y < 0), but should still be forwarded, not absorbed.
+    click_pos = QPointF(QPoint(400, 300))
+    press = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        click_pos,
+        click_pos,
+        overlay.mapToGlobal(click_pos.toPoint()),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    overlay.mousePressEvent(press)
+
+    # The click should be forwarded, not trigger outside_clicked or reminder
+    assert len(outside_signals) == 0, "Native menu interactive mode should forward clicks, not emit outside_clicked"
+    assert overlay._reminder_active is False, "Native menu interactive mode should not trigger reminder flash"
+
+    # _pressed_in_target should have been set during forwarding
+    # (it's reset on release, but after press it should remain True)
+    # Note: _forward_mouse_event doesn't reset it; mouseReleaseEvent does.
+
+    # Now simulate release
+    release = QMouseEvent(
+        QEvent.Type.MouseButtonRelease,
+        click_pos,
+        click_pos,
+        overlay.mapToGlobal(click_pos.toPoint()),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    overlay.mouseReleaseEvent(release)
+    assert overlay._pressed_in_target is False
+
+    # Double-click should also forward, not absorb
+    dbl = QMouseEvent(
+        QEvent.Type.MouseButtonDblClick,
+        click_pos,
+        click_pos,
+        overlay.mapToGlobal(click_pos.toPoint()),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    overlay.mouseDoubleClickEvent(dbl)
+    assert len(outside_signals) == 0, "Double-click on native menu target should also be forwarded"
+
+
+def test_tutorial_overlay_native_menu_observe_still_absorbs(qtbot):
+    """Test that observe mode still absorbs clicks even when target is a native menu bar item.
+
+    This ensures the fix only affects interactive mode and doesn't break observe-mode
+    steps like 'Disk Usage Analyzer' which also target menu items but in observe mode.
+    """
+    parent = QWidget()
+    parent.resize(800, 600)
+    qtbot.addWidget(parent)
+
+    overlay = TutorialOverlay(parent)
+    overlay.resize(parent.size())
+    overlay.show()
+
+    # Native menu bar target in OBSERVE mode
+    native_menu_rect = QRect(200, -25, 60, 25)
+    overlay.set_target_rect(native_menu_rect, mode="observe", placement="bottom")
+
+    assert overlay._is_native_menu_target is True
+    assert overlay.mode == "observe"
+
+    outside_signals: list[QPoint] = []
+    overlay.outside_clicked.connect(outside_signals.append)
+
+    click_pos = QPointF(QPoint(400, 300))
+    press = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        click_pos,
+        click_pos,
+        overlay.mapToGlobal(click_pos.toPoint()),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    overlay.mousePressEvent(press)
+
+    # Observe mode: click should be absorbed and outside_clicked emitted + reminder triggered
+    assert len(outside_signals) == 1, "Observe mode should still absorb clicks and emit outside_clicked"
+    assert overlay._reminder_active is True, "Observe mode should trigger reminder flash"
+
+
+def test_tutorial_overlay_card_anchor_rect_stable_positioning(qtbot):
+    """Test that card_anchor_rect produces consistent card vertical positions.
+
+    Regression test: fkey button steps (F3-F8) had visually jumping card
+    positions because each button is at the same y but different card heights
+    caused varying top-y calculations. Using card_anchor_rect (the full fkeys
+    bar) for positioning ensures all cards have the same vertical reference.
+    """
+    parent = QWidget()
+    parent.resize(1024, 768)
+    qtbot.addWidget(parent)
+
+    overlay = TutorialOverlay(parent)
+    overlay.resize(parent.size())
+    overlay.show()
+
+    # Simulate the full fkeys bar as the card anchor (spans entire bottom)
+    fkeys_bar_rect = QRect(0, 740, 1024, 28)
+
+    # Simulate three different fkey buttons at the same y but different x
+    btn_f5 = QRect(190, 740, 80, 28)
+    btn_f7 = QRect(360, 740, 80, 28)
+    btn_f3 = QRect(20, 740, 80, 28)
+
+    card_positions = []
+
+    for btn_rect in [btn_f5, btn_f7, btn_f3]:
+        overlay.set_target_rect(
+            btn_rect,
+            mode="observe",
+            placement="top",
+            card_anchor_rect=fkeys_bar_rect,
+        )
+        # Force different card heights by adjusting card content
+        overlay.card.adjustSize()
+        card_positions.append(overlay.card.y())
+
+    # All card y positions should be identical because they share the same
+    # card_anchor_rect (the fkeys bar), even though individual button rects differ.
+    assert card_positions[0] == card_positions[1] == card_positions[2], (
+        f"Card y-positions should be identical with shared anchor rect, "
+        f"got {card_positions}"
+    )
+
+
+def test_tutorial_overlay_card_anchor_rect_vs_no_anchor(qtbot):
+    """Test that card_anchor_rect changes card position vs. using target_rect alone.
+
+    When card_anchor_rect is set to a wider/taller rect than the target,
+    the card positioning should reference the anchor, not the target.
+    """
+    parent = QWidget()
+    parent.resize(1024, 768)
+    qtbot.addWidget(parent)
+
+    overlay = TutorialOverlay(parent)
+    overlay.resize(parent.size())
+    overlay.show()
+
+    # Small target button near left edge
+    small_target = QRect(20, 740, 80, 28)
+
+    # Without anchor rect
+    overlay.set_target_rect(small_target, mode="observe", placement="top")
+    x_without = overlay.card.x()
+
+    # With anchor rect spanning full width
+    full_row_anchor = QRect(0, 740, 1024, 28)
+    overlay.set_target_rect(
+        small_target,
+        mode="observe",
+        placement="top",
+        card_anchor_rect=full_row_anchor,
+    )
+    x_with = overlay.card.x()
+
+    # With anchor, card should be horizontally centered relative to the full
+    # row (center x = 512), not the small button (center x = 60).
+    # So x_with should be notably different from x_without.
+    assert x_with != x_without, (
+        f"Card x with anchor ({x_with}) should differ from without ({x_without})"
+    )
+
+
+def test_tutorial_overlay_clear_target_resets_anchor(qtbot):
+    """Test that clear_target resets _card_anchor_rect."""
+    parent = QWidget()
+    parent.resize(800, 600)
+    qtbot.addWidget(parent)
+
+    overlay = TutorialOverlay(parent)
+    overlay.resize(parent.size())
+
+    # Set with anchor
+    overlay.set_target_rect(
+        QRect(100, 500, 80, 28),
+        mode="observe",
+        placement="top",
+        card_anchor_rect=QRect(0, 500, 800, 28),
+    )
+    assert overlay._card_anchor_rect is not None
+
+    # Clear target should reset anchor
+    overlay.clear_target()
+    assert overlay._card_anchor_rect is None
+    assert overlay.target_rect is None

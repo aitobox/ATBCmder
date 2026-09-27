@@ -1790,7 +1790,8 @@ class FilePanel(QWidget):
 
         menu = QMenu(self)
         self._history_menu = menu
-        menu.destroyed.connect(lambda: setattr(self, "_history_menu", None))
+        if hasattr(menu, "destroyed"):
+            menu.destroyed.connect(lambda: setattr(self, "_history_menu", None))
         menu.setTitle(tr("Navigation History"))
 
         if not recent_paths:

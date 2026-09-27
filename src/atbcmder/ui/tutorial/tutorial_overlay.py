@@ -56,9 +56,16 @@ class NativeMenuHighlight(QWidget):
         import sys
         if sys.platform != "darwin":
             return
+        from PySide6.QtGui import QGuiApplication
+        app = QGuiApplication.instance()
+        if app is None or app.platformName() != "cocoa":
+            return
         try:
+            win_id = int(self.winId())
+            if win_id <= 4096:
+                return
             import objc
-            ns_view = objc.objc_object(c_void_p=int(self.winId()))
+            ns_view = objc.objc_object(c_void_p=win_id)
             ns_win = ns_view.window()
             if ns_win is not None:
                 ns_win.setIgnoresMouseEvents_(True)
@@ -73,7 +80,7 @@ class NativeMenuHighlight(QWidget):
                 if content_view is not None:
                     try:
                         import objc
-                        if int(objc.pyobjc_id(content_view)) == int(self.winId()):
+                        if int(objc.pyobjc_id(content_view)) == win_id:
                             win.setIgnoresMouseEvents_(True)
                             return
                     except Exception:
@@ -201,7 +208,12 @@ class TutorialOverlay(QWidget):
         self._pressed_in_target = False
         self._pressed_target_widget = None
 
-        is_native_menu = rect is not None and rect.bottom() <= 0
+        is_native_menu = (
+            rect is not None
+            and rect.bottom() <= 0
+            and rect.top() >= -300
+            and rect.right() > 0
+        )
         self._is_native_menu_target = is_native_menu
 
         if is_native_menu:

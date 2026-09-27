@@ -797,15 +797,19 @@ def test_native_menu_highlight_cocoa_mouse_transparency(qtbot):
     h.setGeometry(100, 0, 80, 26)
     h.show()
 
-    if sys.platform == "darwin":
+    from PySide6.QtGui import QGuiApplication
+    app = QGuiApplication.instance()
+    if sys.platform == "darwin" and app is not None and app.platformName() == "cocoa":
         try:
             import objc
-            ns_view = objc.objc_object(c_void_p=int(h.winId()))
-            ns_win = ns_view.window()
-            assert ns_win is not None
-            assert ns_win.ignoresMouseEvents() is True, (
-                "NativeMenuHighlight's NSWindow must ignore mouse events to allow clicking the system menu bar"
-            )
+            wid = int(h.winId())
+            if wid > 4096:
+                ns_view = objc.objc_object(c_void_p=wid)
+                ns_win = ns_view.window()
+                assert ns_win is not None
+                assert ns_win.ignoresMouseEvents() is True, (
+                    "NativeMenuHighlight's NSWindow must ignore mouse events to allow clicking the system menu bar"
+                )
         except ImportError:
             pass
 

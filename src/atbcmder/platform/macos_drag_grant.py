@@ -70,6 +70,10 @@ def is_drag_grant_available() -> bool:
     """Return True if the drag-to-grant UX can be offered on this machine."""
     if sys.platform != "darwin":
         return False
+    from PySide6.QtGui import QGuiApplication
+    app = QGuiApplication.instance()
+    if app is not None and app.platformName() != "cocoa":
+        return False
     try:
         import AppKit  # noqa: F401
         import objc    # noqa: F401
@@ -203,8 +207,10 @@ def _begin_drag(qt_widget: object, qt_mouse_event: object) -> bool:
     # ------------------------------------------------------------------ #
     # 3. Obtain the underlying NSView from the Qt widget
     # ------------------------------------------------------------------ #
-    win_id = qt_widget.winId()
-    ns_view = objc.objc_object(c_void_p=int(win_id))
+    win_id = int(qt_widget.winId())
+    if win_id <= 4096:
+        return False
+    ns_view = objc.objc_object(c_void_p=win_id)
 
     # ------------------------------------------------------------------ #
     # 4. Obtain an NSEvent suitable for starting the drag session

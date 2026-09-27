@@ -70,10 +70,6 @@ def is_drag_grant_available() -> bool:
     """Return True if the drag-to-grant UX can be offered on this machine."""
     if sys.platform != "darwin":
         return False
-    from PySide6.QtGui import QGuiApplication
-    app = QGuiApplication.instance()
-    if app is not None and app.platformName() != "cocoa":
-        return False
     try:
         import AppKit  # noqa: F401
         import objc    # noqa: F401

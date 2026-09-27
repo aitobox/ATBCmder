@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.8
+CurrentVersion: 1.9.9
 
 Release Note:
 ===========
+
+## 1.9.9 (2026-09-27)
+
+- Accès complet au disque par glisser-déposer (Drag-to-Grant) et guidage repensé : Panneau flottant exclusif basé sur Cocoa NonactivatingPanel permettant de glisser l'icône directement dans les Réglages Système sans voler le focus ; la boîte d'aide s'aligne automatiquement à côté des réglages et propose l'option « Quitter et rouvrir » dès l'autorisation obtenue, supprimant les redémarrages forcés par compte à rebours
+- Égalisation rapide 5:5 des doubles panneaux et optimisation du séparateur central : Un double-clic sur la barre d'outils centrale ou le séparateur réinitialise instantanément la largeur (ou la hauteur) des panneaux à 50:50 avec info-bulle localisée ; élimination des fuites d'abonnements linguistiques et réinitialisation fiable du curseur de la souris
+- Navigation clavier dans l'éditeur (Home/End et début de ligne intelligent) : Prise en charge native complète des touches Début et Fin sous macOS avec comportement « Smart Home » (bascule entre le premier caractère non vide et le début absolu de la ligne)
+- Gestion de la capsule d'état système et menu contextuel de barre d'outils : La capsule d'état système est activée par défaut avec un bouton de fermeture rapide (×) ; ajout d'un menu contextuel par clic droit pour basculer facilement les composants de la barre d'outils et les indicateurs système
+- Tri mixte des dossiers et accélération du rendu des polices : Le mode de tri mixte (`sort_folder_mode = mixed`) imbrique fidèlement dossiers et fichiers sur toutes les colonnes ; suppression des déclarations de pseudo-polices pour accélérer CoreText et fiabilisation de l'affichage des cartes du tutoriel
 
 ## 1.9.8 (2026-09-24)
 

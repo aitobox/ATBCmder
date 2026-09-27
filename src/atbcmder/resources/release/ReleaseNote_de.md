@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.8
+CurrentVersion: 1.9.9
 
 Release Note:
 ===========
+
+## 1.9.9 (2026-09-27)
+
+- Festplattenvollzugriff mit „Drag-to-Grant“ & Neugestaltung der Berechtigungsführung: Innovatives schwebendes Cocoa-NonactivatingPanel ermöglicht das direkte Ziehen des App-Symbols in die Systemeinstellungen ohne Fokusverlust; der Anleitungsdialog platziert sich automatisch neben den Systemeinstellungen und bietet nach der Freigabe eine benutzergesteuerte Option zum Beenden und Neustarten anstelle von automatischen Neustart-Timern
+- Schnelle 5:5-Gleichverteilung für Dual-Panels & Verfeinerung der mittleren Leiste: Ein Doppelklick auf die mittlere Symbolleiste oder den Trenner setzt die Panelbreiten (oder -höhen) sofort auf ein exaktes 50:50-Verhältnis mit lokalisiertem Tooltip zurück; Speicherlecks bei Sprachabonnements sowie Cursor-Überhänge behoben und Detailansichten optimiert
+- Tastatur-Navigation im Editor (Home/End & Smart Home): Der integrierte Texteditor unterstützt nun vollständig die macOS-Standardtasten Pos1/Ende; Smart Home springt beim ersten Tastendruck zum ersten Zeichen ohne Leerzeichen und beim zweiten Druck an den absoluten Zeilenanfang
+- Systemstatus-Kapsel in der Symbolleiste & Kontextmenü: Die Systemstatusanzeige auf der Hauptsymbolleiste ist nun standardmäßig aktiv und verfügt über eine Schnelltrennschaltfläche (×); neues Rechtsklick-Kontextmenü für die Symbolleiste zur einfachen Steuerung von Symbolen und Systemmonitoren hinzugefügt
+- Parität bei gemischter Ordnersortierung & schnellere Schriftarten-Darstellung: Der gemischte Sortiermodus (`sort_folder_mode = mixed`) ordnet Dateien und Ordner über alle Spalten hinweg nahtlos verschachtelt an; Pseudofont-Deklarationen wurden entfernt, um CoreText-Alias-Overhead zu vermeiden, und Interaktionskonflikte im Menü behoben
 
 ## 1.9.8 (2026-09-24)
 

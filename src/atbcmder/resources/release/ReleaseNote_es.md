@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.8
+CurrentVersion: 1.9.9
 
 Release Note:
 ===========
+
+## 1.9.9 (2026-09-27)
+
+- Concesión de acceso total al disco mediante arrastrar y soltar (Drag-to-Grant): Innovador panel flotante basado en Cocoa NonactivatingPanel que permite arrastrar el icono directamente a Ajustes del Sistema sin perder el foco; el diálogo de guía se alinea automáticamente junto a Ajustes del Sistema y ofrece «Salir y volver a abrir» tras conceder el permiso, eliminando los reinicios forzados por temporizador
+- Nivelación rápida 5:5 de paneles dobles y mejoras en la barra central: Un doble clic en la barra intermedia o en el divisor restablece al instante los paneles en una proporción exacta de 50:50 con información sobre herramientas localizada; se eliminaron fugas de suscripciones de idioma y bloqueos del cursor del ratón
+- Ergonomía del teclado en el editor (Home/End e inicio inteligente): El editor integrado ahora admite plenamente las teclas Inicio y Fin en macOS con función «Smart Home» (alterna entre el primer carácter sin espacios y el inicio absoluto de la línea)
+- Control de la cápsula de estado del sistema y menú contextual: La cápsula de estado del sistema está visible por defecto en la barra de herramientas principal con un botón de cierre rápido (×); se añadió un menú contextual de clic derecho para alternar fácilmente los componentes de la barra
+- Paridad de ordenación mixta de carpetas y renderizado de fuentes optimizado: El modo de ordenación mixta (`sort_folder_mode = mixed`) intercala de forma continua archivos y carpetas en todas las columnas; se eliminaron pseudo-fuentes para reducir la carga de CoreText y se perfeccionó la interacción del tutorial
 
 ## 1.9.8 (2026-09-24)
 

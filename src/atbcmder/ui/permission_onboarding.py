@@ -288,19 +288,17 @@ class PermissionOnboardingDialog(QDialog):
     def _on_drag_granted(self) -> None:
         """FDA polling confirmed permission is now active."""
         self._drag_panel = None
-        # Re-show dialog so the user sees the updated (granted) state,
-        # then trigger the restart flow.
+        # Restore dialog in background without stealing focus or activating
+        self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         self.show()
-        self.raise_()
         self._on_fda_granted_restart()
 
     def _on_drag_dismissed(self) -> None:
         """User closed the drag panel without completing the grant."""
         self._drag_panel = None
-        # Restore the dialog so the user can try again or use the manual path.
+        # Restore dialog in background without aggressively forcing to front
+        self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         self.show()
-        self.raise_()
-        self.activateWindow()
 
 
     def _reposition_beside_system_settings(self) -> None:

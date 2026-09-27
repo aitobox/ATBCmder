@@ -190,18 +190,19 @@ class PermissionOnboardingDialog(QDialog):
     # ------------------------------------------------------------------
 
     def _show_drag_panel(self) -> None:
-        """One-click coordinated: open System Settings AND show the floating panel.
+        """Open System Settings and show the floating drag panel.
 
-        Both happen simultaneously so the user lands in the right place and
-        sees the drag card without any intermediate step.  Re-shows an
-        already-open panel instead of creating a duplicate.
+        This dialog is hidden while the drag panel is visible so that when
+        the user clicks the drag panel (making ATBCmder the active app), the
+        modal dialog doesn't jump to the front and block the flow.
+        The dialog is restored when the panel is dismissed or after grant.
         """
-        # Open System Settings to the Full Disk Access pane immediately
         open_full_disk_access_settings()
 
         # Re-show existing panel if already active
         if self._drag_panel is not None:
             self._drag_panel.show()
+            self.hide()
             return
 
         self._drag_panel = DragToGrantPanel(
@@ -211,19 +212,31 @@ class PermissionOnboardingDialog(QDialog):
         self._drag_panel.drag_completed.connect(self._on_drag_completed)
         self._drag_panel.granted.connect(self._on_drag_granted)
         self._drag_panel.dismissed.connect(self._on_drag_dismissed)
+
+        # Hide this dialog BEFORE showing the panel so there is no window
+        # that jumps to front when ATBCmder is activated by the panel click.
+        self.hide()
         self._drag_panel.show()
 
     def _on_drag_completed(self) -> None:
-        """Called when the user initiated a drag session (not yet confirmed granted)."""
+        """Drag session started — FDA not yet confirmed."""
 
     def _on_drag_granted(self) -> None:
-        """Called by the panel when FDA polling confirms the permission is active."""
+        """FDA polling confirmed permission is now active."""
         self._drag_panel = None
+        # Re-show dialog so the user sees the updated (granted) state,
+        # then trigger the normal accepted flow.
+        self.show()
+        self.raise_()
         self._update_button_states()
 
     def _on_drag_dismissed(self) -> None:
-        """Called when the drag panel is closed without completing the grant."""
+        """User closed the drag panel without completing the grant."""
         self._drag_panel = None
+        # Restore the dialog so the user can try again or use the manual path.
+        self.show()
+        self.raise_()
+        self.activateWindow()
 
 
     def _request_full_disk_access(self) -> None:

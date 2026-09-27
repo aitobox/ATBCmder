@@ -81,7 +81,10 @@ class TestGetAppBundlePath(unittest.TestCase):
         mock_appkit = MagicMock()
         mock_appkit.NSBundle.mainBundle.return_value = mock_bundle
 
-        with patch.dict("sys.modules", {"AppKit": mock_appkit}):
+        with (
+            patch.dict("sys.modules", {"AppKit": mock_appkit}),
+            patch.object(Path, "exists", return_value=True),
+        ):
             result = get_app_bundle_path()
 
         assert result == Path("/Applications/ATBCmder.app")

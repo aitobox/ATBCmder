@@ -259,9 +259,10 @@ class PermissionOnboardingDialog(QDialog):
         x = avail.left() + 20
         y = avail.top() + max(60, (avail.height() - target_h) // 3)
         self.move(x, y)
+        QApplication.processEvents()
 
     def _request_full_disk_access(self) -> None:
-        """Open System Settings → Full Disk Access."""
+        """Open System Settings → Full Disk Access and guide the user through the steps."""
         # Move this dialog to the left so it doesn't overlap System Settings
         self._reposition_beside_system_settings()
 
@@ -276,7 +277,27 @@ class PermissionOnboardingDialog(QDialog):
             )
             return
 
-        # Re-check FDA state when the user eventually clicks Done / closes the dialog.
+        # Give the user clear step-by-step instructions and a restart reminder.
+        # Since this dialog is placed at the left edge of the screen, the QMessageBox
+        # (centered over self) will also be on the left side, keeping it completely
+        # staggered and visible alongside the System Settings window on the right.
+        QMessageBox.information(
+            self,
+            tr("Grant Full Disk Access"),
+            tr(
+                "System Settings has been opened.\n\n"
+                "Steps:\n"
+                "  1. In the Full Disk Access list, find ATBCmder.\n"
+                "     (If it is not listed, click the [+] button and add it manually.)\n"
+                "  2. Toggle the switch next to ATBCmder to ON.\n"
+                "  3. Close System Settings.\n"
+                "  4. Quit ATBCmder completely and relaunch it.\n\n"
+                "Full Disk Access takes effect only after restarting the app."
+            ),
+        )
+
+        # After the user dismisses the guide, re-check if FDA is now active
+        # (some users enable it without restarting when the process already has the token).
         self._update_button_states()
 
     def _grant_volumes(self) -> None:

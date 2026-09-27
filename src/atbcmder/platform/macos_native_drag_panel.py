@@ -101,6 +101,12 @@ def _create_panel(bundle_path: str) -> object:
 
     W, H = 280, 130
 
+    # NSWindowStyleMaskNonactivatingPanel = 1 << 7 = 128
+    # This is the critical bit: clicking the panel does NOT activate the app.
+    # Only valid for NSPanel subclasses.
+    NSWindowStyleMaskNonactivatingPanel = 128
+    style_mask = NSWindowStyleMaskBorderless | NSWindowStyleMaskNonactivatingPanel
+
     screen = NSScreen.mainScreen()
     sf = screen.frame()
     win_frame = NSMakeRect(
@@ -111,7 +117,7 @@ def _create_panel(bundle_path: str) -> object:
 
     win = PanelWindow.alloc().initWithContentRect_styleMask_backing_defer_(
         win_frame,
-        NSWindowStyleMaskBorderless,
+        style_mask,
         NSBackingStoreBuffered,
         False,
     )
@@ -376,14 +382,19 @@ def _panel_window_class() -> type:
     if hasattr(_panel_window_class, "_cls"):
         return _panel_window_class._cls
 
-    from AppKit import NSWindow
+    from AppKit import NSPanel
 
-    class ATBGrantWindow(NSWindow):  # type: ignore[misc]
+    class ATBGrantPanel(NSPanel):  # type: ignore[misc]
+        """NSPanel with NonactivatingPanel mask: clicking this window does NOT
+        activate the owning application, so ATBCmder's permission dialog stays
+        in whatever z-order it was in before.  Mouse events still arrive normally
+        so mouseDragged_ / beginDraggingSessionWithItems works correctly."""
+
         def canBecomeKeyWindow(self) -> bool:
-            return True
+            return False   # don't steal key from System Settings
 
         def canBecomeMainWindow(self) -> bool:
             return False
 
-    _panel_window_class._cls = ATBGrantWindow
-    return ATBGrantWindow
+    _panel_window_class._cls = ATBGrantPanel
+    return ATBGrantPanel

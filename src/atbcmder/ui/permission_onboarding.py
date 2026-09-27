@@ -203,8 +203,6 @@ class PermissionOnboardingDialog(QDialog):
     def closeEvent(self, event) -> None:
         if hasattr(self, "_fda_poll_timer") and self._fda_poll_timer.isActive():
             self._fda_poll_timer.stop()
-        if hasattr(self, "_restart_timer") and self._restart_timer.isActive():
-            self._restart_timer.stop()
         super().closeEvent(event)
 
     # ------------------------------------------------------------------
@@ -212,7 +210,15 @@ class PermissionOnboardingDialog(QDialog):
     # ------------------------------------------------------------------
 
     def _on_fda_granted_restart(self) -> None:
-        """Handle Full Disk Access being granted in System Settings."""
+        """Handle Full Disk Access being granted in System Settings.
+
+        Updates the UI to reflect the permission grant and exposes a manual
+        'Restart ATBCmder Now' button. We do NOT restart automatically on a timer
+        so that we respect the user's choice (e.g. if they click 'Later' in the
+        macOS system dialog or want to finish current work before restarting).
+        If the user clicks 'Quit & Reopen' in the macOS dialog, macOS sends
+        terminate: which our non-modal exec loop allows to proceed immediately.
+        """
         self._fda_granted = True
         if hasattr(self, "btn_fda") and self.btn_fda:
             self.btn_fda.setText(tr("Full Disk Access Granted ✓"))
@@ -220,18 +226,11 @@ class PermissionOnboardingDialog(QDialog):
         if hasattr(self, "btn_drag") and self.btn_drag:
             self.btn_drag.setEnabled(False)
         self._lbl_hint.setText(tr(
-            "<i>✓ Full Disk Access granted! Restarting ATBCmder to apply changes…</i>"
+            "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
         ))
         self._lbl_hint.setStyleSheet("color: #2e7d32; font-size: 11px; font-weight: bold;")
         if hasattr(self, "btn_restart"):
             self.btn_restart.setVisible(True)
-
-        # Automatically relaunch after 1.5 seconds if System Settings hasn't terminated us
-        if not hasattr(self, "_restart_timer"):
-            self._restart_timer = QTimer(self)
-            self._restart_timer.setSingleShot(True)
-            self._restart_timer.timeout.connect(relaunch_app)
-            self._restart_timer.start(1500)
 
     def _update_button_states(self) -> None:
         if self._sandboxed:

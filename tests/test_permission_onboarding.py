@@ -177,8 +177,13 @@ def test_fda_polling_triggers_restart_flow(mock_relaunch, _mock_sandboxed, _no_f
     assert dialog.btn_fda.isEnabled() is False
     assert dialog.btn_fda.text() == tr("Full Disk Access Granted ✓")
     assert not dialog.btn_restart.isHidden()
-    assert hasattr(dialog, "_restart_timer")
-    assert dialog._restart_timer.isActive() is True
+
+    # Must NOT automatically restart without user confirmation
+    mock_relaunch.assert_not_called()
+
+    # Clicking the manual Restart button triggers relaunch_app
+    qtbot.mouseClick(dialog.btn_restart, Qt.MouseButton.LeftButton)
+    mock_relaunch.assert_called_once()
 
 
 def test_dialog_exec_exits_on_close(qtbot):

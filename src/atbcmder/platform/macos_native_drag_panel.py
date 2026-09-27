@@ -24,6 +24,8 @@ from __future__ import annotations
 import sys
 from typing import Callable
 
+from ..core.i18n import tr
+
 _panel: object | None = None
 _on_dismissed_cb: Callable[[], None] | None = None
 _on_drag_started_cb: Callable[[], None] | None = None
@@ -230,9 +232,8 @@ def _drag_view_class() -> type:
 
             # Instruction text
             para = NSMutableParagraphStyle.alloc().init()
-            NSString.stringWithString_(
-                "Drag \u201cATBCmder\u201d into the list\nabove to complete authorization"
-            ).drawInRect_withAttributes_(
+            instruction = tr("Drag “ATBCmder” into the list\nabove to complete authorization")
+            NSString.stringWithString_(instruction).drawInRect_withAttributes_(
                 NSMakeRect(36.0, 6.0, W - 60.0, 36.0),
                 {
                     NSFontAttributeName: NSFont.systemFontOfSize_(11.0),
@@ -288,7 +289,8 @@ def _drag_view_class() -> type:
                 },
             )
 
-            NSString.stringWithString_("Drag anywhere to authorize").drawAtPoint_withAttributes_(
+            subtitle = tr("Drag anywhere to authorize")
+            NSString.stringWithString_(subtitle).drawAtPoint_withAttributes_(
                 (74.0, 76.0),
                 {
                     NSFontAttributeName: NSFont.systemFontOfSize_(10.5),

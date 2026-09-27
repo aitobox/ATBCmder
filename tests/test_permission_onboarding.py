@@ -223,3 +223,28 @@ def test_relaunch_app_packaged_bundle():
         args = mock_popen.call_args[0][0]
         assert "/usr/bin/open" in args[2]
         mock_exit.assert_called_once_with(0)
+
+
+def test_permission_dialog_i18n_multilingual():
+    """Verify that all strings in permission onboarding and drag panel are translated in multiple languages."""
+    from atbcmder.core import i18n
+
+    keys = [
+        "Drag Icon to Grant Full Disk Access…",
+        "Opens a floating panel with the ATBCmder icon.\nDrag the icon into the Full Disk Access list in System Settings\nto grant permission without clicking [+].",
+        "Full Disk Access Granted ✓",
+        "<i>✓ Full Disk Access is already granted. If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>",
+        "<i>Full Disk Access is a macOS permission for protected user data. After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> for the permission to take effect.</i>",
+        "Restart ATBCmder Now",
+        "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>",
+        "Grant Full Disk Access",
+        "Drag “ATBCmder” into the list\nabove to complete authorization",
+        "Drag anywhere to authorize",
+    ]
+    for lang in ["zh_CN", "zh_TW", "de", "fr", "ja", "es", "ru", "ar"]:
+        i18n.setup(language=lang)
+        for key in keys:
+            translated = i18n.tr(key)
+            assert translated != key, f"Missing translation for [{lang}]: {key}"
+
+

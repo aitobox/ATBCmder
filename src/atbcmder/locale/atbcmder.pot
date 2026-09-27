@@ -13426,3 +13426,51 @@ msgstr ""
 msgid "Show/Hide &Function Key Buttons"
 msgstr ""
 
+msgid "Drag Icon to Grant Full Disk Access…"
+msgstr ""
+
+msgid ""
+"Opens a floating panel with the ATBCmder icon.\n"
+"Drag the icon into the Full Disk Access list in System Settings\n"
+"to grant permission without clicking [+]."
+msgstr ""
+
+msgid "Full Disk Access Granted ✓"
+msgstr ""
+
+msgid "<i>✓ Full Disk Access is already granted. If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>"
+msgstr ""
+
+msgid "<i>Full Disk Access is a macOS permission for protected user data. After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> for the permission to take effect.</i>"
+msgstr ""
+
+msgid "Restart ATBCmder Now"
+msgstr ""
+
+msgid "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
+msgstr ""
+
+msgid "Grant Full Disk Access"
+msgstr ""
+
+msgid ""
+"System Settings has been opened.\n"
+"\n"
+"Steps:\n"
+"  1. In the Full Disk Access list, find ATBCmder.\n"
+"     (If it is not listed, click the [+] button and add it manually.)\n"
+"  2. Toggle the switch next to ATBCmder to ON.\n"
+"  3. Close System Settings.\n"
+"  4. Quit ATBCmder completely and relaunch it.\n"
+"\n"
+"Full Disk Access takes effect only after restarting the app."
+msgstr ""
+
+msgid ""
+"Drag “ATBCmder” into the list\n"
+"above to complete authorization"
+msgstr ""
+
+msgid "Drag anywhere to authorize"
+msgstr ""
+

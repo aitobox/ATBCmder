@@ -1003,3 +1003,137 @@ msgstr "Double-click to equalize panel widths (5:5)"
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
 msgstr "Double-click to equalize panel heights (5:5)"
+msgid "Grant Filesystem Access"
+msgstr "منح الوصول إلى نظام الملفات"
+
+msgid ""
+"Opens macOS System Settings → Privacy & Security → Full Disk Access.\n"
+"macOS requires this permission to be enabled manually."
+msgstr ""
+"يفتح إعدادات نظام macOS ← الخصوصية والأمان ← الوصول الكامل إلى القرص.\n"
+"يتطلب نظام التشغيل macOS تمكين هذا الإذن يدويًا."
+
+msgid "<i>✓ Full Disk Access is already granted. If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>"
+msgstr "<i>✓ تم منح الوصول الكامل إلى القرص بالفعل. إذا كان ATBCmder لا يزال غير قادر على قراءة بعض المجلدات، فحاول الخروج من التطبيق وإعادة تشغيله.</i>"
+
+msgid "<i>Full Disk Access is a macOS permission for protected user data. After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> for the permission to take effect.</i>"
+msgstr "<i>الوصول الكامل إلى القرص هو إذن macOS لبيانات المستخدم المحمية. بعد تمكينه في إعدادات النظام، <b>قم بإنهاء ATBCmder ثم أعد تشغيله</b> ليصبح الإذن ساري المفعول.</i>"
+
+msgid "Restart ATBCmder Now"
+msgstr "أعد تشغيل ATBCmder الآن"
+
+msgid "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
+msgstr "<i>✓ تم منح الوصول الكامل إلى القرص! الرجاء إعادة تشغيل ATBCmder لتصبح التغييرات نافذة المفعول بالكامل.</i>"
+
+msgid "Grant Full Disk Access"
+msgstr "منح الوصول الكامل إلى القرص"
+
+msgid ""
+"System Settings has been opened.\n"
+"\n"
+"Steps:\n"
+"  1. In the Full Disk Access list, find ATBCmder.\n"
+"     (If it is not listed, click the [+] button and add it manually.)\n"
+"  2. Toggle the switch next to ATBCmder to ON.\n"
+"  3. Close System Settings.\n"
+"  4. Quit ATBCmder completely and relaunch it.\n"
+"\n"
+"Full Disk Access takes effect only after restarting the app."
+msgstr ""
+"تم فتح إعدادات النظام.\n"
+"\n"
+"الخطوات:\n"
+"1. في قائمة الوصول إلى القرص الكامل، ابحث عن ATBCmder.\n"
+"(إذا لم يكن مدرجًا، فانقر فوق الزر [+] وأضفه يدويًا.)\n"
+"2. قم بتبديل المفتاح الموجود بجوار ATBCmder إلى ON.\n"
+"3. أغلق إعدادات النظام.\n"
+"4. قم بإنهاء ATBCmder بالكامل وأعد تشغيله.\n"
+"\n"
+"لا يسري الوصول الكامل إلى القرص إلا بعد إعادة تشغيل التطبيق."
+
+msgid ""
+"ATBCmder requires your permission to access the following location:\n"
+"\n"
+"%s\n"
+"\n"
+"Please choose an authorization option below to grant access."
+msgstr ""
+"يتطلب ATBCmder إذنًا منك للوصول إلى الموقع التالي:\n"
+"\n"
+"%s\n"
+"\n"
+"يرجى اختيار خيار التفويض أدناه لمنح الوصول."
+
+msgid ""
+"Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure Sandbox.\n"
+"\n"
+"To function properly as a file manager, it needs your permission to access critical folders. Please click the buttons below to grant access."
+msgstr ""
+"نظرًا لأنه يتم توزيع هذا الإصدار من ATBCmder عبر Mac App Store، فإنه يعمل داخل Sandbox آمن.\n"
+"\n"
+"ليعمل بشكل صحيح كمدير ملفات، فإنه يحتاج إلى إذن منك للوصول إلى المجلدات الهامة. الرجاء النقر على الأزرار أدناه لمنح حق الوصول."
+
+msgid ""
+"macOS protects some user data separately from normal filesystem permissions.\n"
+"\n"
+"You can open System Settings below and manually allow ATBCmder to access protected data."
+msgstr ""
+"يحمي macOS بعض بيانات المستخدم بشكل منفصل عن أذونات نظام الملفات العادية.\n"
+"\n"
+"يمكنك فتح إعدادات النظام أدناه والسماح لـ ATBCmder يدويًا بالوصول إلى البيانات المحمية."
+
+msgid "Drag Icon to Grant Full Disk Access…"
+msgstr "اسحب الرمز لمنح الوصول الكامل إلى القرص..."
+
+msgid ""
+"Opens a floating panel with the ATBCmder icon.\n"
+"Drag the icon into the Full Disk Access list in System Settings\n"
+"to grant permission without clicking [+]."
+msgstr ""
+"يفتح لوحة عائمة مع أيقونة ATBCmder.\n"
+"اسحب الرمز إلى قائمة الوصول الكامل إلى القرص في إعدادات النظام\n"
+"لمنح الإذن دون النقر فوق [+]."
+
+msgid "Full Disk Access Granted ✓"
+msgstr "تم منح الوصول الكامل إلى القرص ✓"
+
+msgid "Open Full Disk Access Settings…"
+msgstr "افتح إعدادات الوصول إلى القرص بالكامل..."
+
+msgid "Grant Access to External Disks (/Volumes)"
+msgstr "منح الوصول إلى الأقراص الخارجية (/ المجلدات)"
+
+msgid "Unable to Open System Settings"
+msgstr "غير قادر على فتح إعدادات النظام"
+
+msgid "Open System Settings → Privacy & Security → Full Disk Access, then enable ATBCmder manually."
+msgstr "افتح إعدادات النظام ← الخصوصية والأمان ← الوصول الكامل إلى القرص، ثم قم بتمكين ATBCmder يدويًا."
+
+msgid "Access Denied"
+msgstr "تم رفض الوصول"
+
+msgid "Permission was not granted."
+msgstr "لم يتم منح الإذن."
+
+msgid "Opening file picker…"
+msgstr "جارٍ فتح منتقي الملفات…"
+
+msgid "Grant Access to Folder (%s)"
+msgstr "منح الوصول إلى المجلد (%s)"
+
+msgid "External Disks Access Granted ✓"
+msgstr "تم منح الوصول إلى الأقراص الخارجية ✓"
+
+msgid "Folder Access Granted ✓"
+msgstr "تم منح الوصول إلى المجلد ✓"
+
+msgid ""
+"Drag “ATBCmder” into the list\n"
+"above to complete authorization"
+msgstr ""
+"اسحب \"ATBCmder\" إلى القائمة\n"
+"أعلاه لإكمال التفويض"
+
+msgid "Drag anywhere to authorize"
+msgstr "اسحب إلى أي مكان للتفويض"
+

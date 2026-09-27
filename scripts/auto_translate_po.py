@@ -12,6 +12,7 @@ from scripts.mine_translations import parse_po, render_po
 
 # Mapping from our locale names to Google Translate locale codes
 GTRANS_LANG_MAP = {
+    'ar': 'ar',
     'be': 'be',
     'bg': 'bg',
     'ca': 'ca',

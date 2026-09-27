@@ -10574,3 +10574,66 @@ msgstr "Двойной щелчок для выравнивания ширины
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
 msgstr "Двойной щелчок для выравнивания высоты панелей (5:5)"
+msgid "<i>✓ Full Disk Access is already granted. If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>"
+msgstr "<i>✓ Полный доступ к диску уже предоставлен. Если ATBCmder по-прежнему не может прочитать некоторые папки, попробуйте выйти и перезапустить приложение.</i>"
+
+msgid "<i>Full Disk Access is a macOS permission for protected user data. After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> for the permission to take effect.</i>"
+msgstr "<i>Полный доступ к диску — это разрешение macOS для защищенных пользовательских данных. Включив его в настройках системы, <b>закройте и перезапустите ATBCmder</b>, чтобы разрешение вступило в силу.</i>"
+
+msgid "Restart ATBCmder Now"
+msgstr "Перезапустите ATBCmder сейчас"
+
+msgid "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
+msgstr "<i>✓ Полный доступ к диску предоставлен! Перезапустите ATBCmder, чтобы изменения вступили в силу.</i>"
+
+msgid "Grant Full Disk Access"
+msgstr "Предоставить полный доступ к диску"
+
+msgid ""
+"System Settings has been opened.\n"
+"\n"
+"Steps:\n"
+"  1. In the Full Disk Access list, find ATBCmder.\n"
+"     (If it is not listed, click the [+] button and add it manually.)\n"
+"  2. Toggle the switch next to ATBCmder to ON.\n"
+"  3. Close System Settings.\n"
+"  4. Quit ATBCmder completely and relaunch it.\n"
+"\n"
+"Full Disk Access takes effect only after restarting the app."
+msgstr ""
+"Системные настройки открыты.\n"
+"\n"
+"Шаги:\n"
+"1. В списке «Полный доступ к диску» найдите ATBCmder.\n"
+"(Если его нет в списке, нажмите кнопку [+] и добавьте его вручную.)\n"
+"2. Установите переключатель рядом с ATBCmder в положение ON.\n"
+"3. Закройте настройки системы.\n"
+"4. Полностью закройте ATBCmder и перезапустите его.\n"
+"\n"
+"Полный доступ к диску вступает в силу только после перезапуска приложения."
+
+msgid "Drag Icon to Grant Full Disk Access…"
+msgstr "Перетащите значок, чтобы предоставить полный доступ к диску…"
+
+msgid ""
+"Opens a floating panel with the ATBCmder icon.\n"
+"Drag the icon into the Full Disk Access list in System Settings\n"
+"to grant permission without clicking [+]."
+msgstr ""
+"Открывает плавающую панель со значком ATBCmder.\n"
+"Перетащите значок в список «Полный доступ к диску» в настройках системы\n"
+", чтобы предоставить разрешение, не нажимая [+]."
+
+msgid "Full Disk Access Granted ✓"
+msgstr "Полный доступ к диску предоставлен ✓"
+
+msgid ""
+"Drag “ATBCmder” into the list\n"
+"above to complete authorization"
+msgstr ""
+"Перетащите «ATBCmder» в список\n"
+"выше, чтобы завершить авторизацию."
+
+msgid "Drag anywhere to authorize"
+msgstr "Перетащите куда угодно, чтобы авторизоваться"
+

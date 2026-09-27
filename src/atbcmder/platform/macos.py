@@ -250,3 +250,24 @@ def activate_app() -> None:
     except Exception as e:
         import logging
         logging.getLogger(__name__).warning("Failed to activate macOS app: %s", e)
+
+
+def relaunch_app() -> None:
+    """Relaunch the ATBCmder application and terminate the current process."""
+    import subprocess
+    from PySide6.QtWidgets import QApplication
+    from .macos_drag_grant import get_app_bundle_path
+
+    bundle = get_app_bundle_path()
+    if bundle and bundle.exists() and sys.platform == "darwin":
+        cmd = f"sleep 0.5; /usr/bin/open -n '{bundle}'"
+        subprocess.Popen(["/bin/sh", "-c", cmd])
+    else:
+        cmd = f"sleep 0.5; exec '{sys.executable}' " + " ".join(f"'{a}'" for a in sys.argv)
+        subprocess.Popen(["/bin/sh", "-c", cmd])
+
+    app = QApplication.instance()
+    if app:
+        app.closeAllWindows()
+        app.quit()
+    sys.exit(0)

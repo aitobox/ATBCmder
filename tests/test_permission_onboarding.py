@@ -156,3 +156,65 @@ def test_full_disk_access_warns_when_settings_fail(
     qtbot.mouseClick(dialog.btn_fda, Qt.MouseButton.LeftButton)
 
     mock_warning.assert_called_once()
+
+
+@_NO_FDA
+@patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=False)
+@patch("atbcmder.ui.permission_onboarding.relaunch_app")
+def test_fda_polling_triggers_restart_flow(mock_relaunch, _mock_sandboxed, _no_fda, qtbot):
+    """When FDA is granted while dialog is open, restart button shows and timer triggers."""
+    dialog = PermissionOnboardingDialog()
+    qtbot.addWidget(dialog)
+
+    assert dialog.btn_restart.isVisible() is False
+    assert dialog.btn_fda.isEnabled() is True
+
+    # Simulate FDA turning True in the background
+    with patch("atbcmder.ui.permission_onboarding.has_full_disk_access", return_value=True):
+        dialog._update_button_states()
+
+    assert dialog._fda_granted is True
+    assert dialog.btn_fda.isEnabled() is False
+    assert dialog.btn_fda.text() == tr("Full Disk Access Granted ✓")
+    assert not dialog.btn_restart.isHidden()
+    assert hasattr(dialog, "_restart_timer")
+    assert dialog._restart_timer.isActive() is True
+
+
+def test_dialog_exec_exits_on_close(qtbot):
+    """Custom exec() must return clean result code when accepted."""
+    from PySide6.QtCore import QTimer
+
+    with patch("atbcmder.ui.permission_onboarding.has_full_disk_access", return_value=False):
+        dialog = PermissionOnboardingDialog()
+        qtbot.addWidget(dialog)
+
+        # Trigger accept after 50ms
+        QTimer.singleShot(50, dialog.accept)
+        result = dialog.exec()
+        assert result == 1  # QDialog.Accepted
+
+
+def test_relaunch_app_packaged_bundle():
+    """relaunch_app uses /usr/bin/open -n when bundle exists."""
+    import sys
+    from pathlib import Path
+    from unittest.mock import MagicMock, patch
+    from atbcmder.platform.macos import relaunch_app
+
+    mock_bundle = MagicMock(spec=Path)
+    mock_bundle.exists.return_value = True
+    mock_bundle.__str__.return_value = "/Applications/ATBCmder.app"
+    with (
+        patch("atbcmder.platform.macos_drag_grant.get_app_bundle_path", return_value=mock_bundle),
+        patch.object(sys, "platform", "darwin"),
+        patch("subprocess.Popen") as mock_popen,
+        patch("PySide6.QtWidgets.QApplication.instance") as mock_app,
+        patch("sys.exit") as mock_exit,
+    ):
+        mock_app.return_value = MagicMock()
+        relaunch_app()
+        mock_popen.assert_called_once()
+        args = mock_popen.call_args[0][0]
+        assert "/usr/bin/open" in args[2]
+        mock_exit.assert_called_once_with(0)

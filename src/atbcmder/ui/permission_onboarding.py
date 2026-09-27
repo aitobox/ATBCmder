@@ -4,6 +4,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QDialog,
+    QHBoxLayout,
     QLabel,
     QMessageBox,
     QPushButton,
@@ -12,7 +13,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import tr
-from ..platform.macos import open_full_disk_access_settings
+from ..platform.macos import open_full_disk_access_settings, relaunch_app
 from ..platform.macos_sandbox import get_bookmark_manager, has_full_disk_access, is_sandboxed
 from .drag_to_grant_panel import DragToGrantPanel
 
@@ -37,7 +38,7 @@ class PermissionOnboardingDialog(QDialog):
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("Grant Filesystem Access"))
-        self.setModal(True)
+        self.setModal(False)
         self.resize(560, 380)
         self.target_path = target_path
         self._sandboxed = is_sandboxed()
@@ -152,38 +153,102 @@ class PermissionOnboardingDialog(QDialog):
 
         layout.addStretch()
 
+        bottom_layout = QHBoxLayout()
+        self.btn_restart = QPushButton(tr("Restart ATBCmder Now"))
+        self.btn_restart.setStyleSheet(
+            "background-color: #2e7d32; color: white; font-weight: bold; padding: 6px 14px; border-radius: 4px;"
+        )
+        self.btn_restart.clicked.connect(relaunch_app)
+        self.btn_restart.setVisible(False)
+        bottom_layout.addWidget(self.btn_restart)
+        bottom_layout.addStretch()
+
         btn_close = QPushButton(tr("Done"))
         btn_close.clicked.connect(self.accept)
-        layout.addWidget(btn_close, alignment=Qt.AlignmentFlag.AlignRight)
+        bottom_layout.addWidget(btn_close)
+        layout.addLayout(bottom_layout)
+
+        # Background polling: continuously detect when FDA is toggled ON in System Settings
+        self._fda_poll_timer = QTimer(self)
+        self._fda_poll_timer.setInterval(600)
+        self._fda_poll_timer.timeout.connect(self._update_button_states)
+        self._fda_poll_timer.start()
 
         self._update_button_states()
+
+    def exec(self) -> int:
+        """Run event loop without AppKit modal session to allow OS termination.
+
+        Qt's standard QDialog.exec() creates an AppKit modal session, which causes
+        QCocoaApplicationDelegate to actively reject OS termination requests
+        (like the 'Quit & Reopen' button in System Settings).
+
+        By running a QEventLoop with setModal(False), callers still wait synchronously
+        matching exec() semantics, but macOS can gracefully terminate and relaunch
+        the application.
+        """
+        from PySide6.QtCore import QEventLoop
+        from PySide6.QtWidgets import QApplication
+
+        self.setModal(False)
+        loop = QEventLoop(self)
+        self.finished.connect(loop.quit)
+        app = QApplication.instance()
+        if app is not None:
+            app.aboutToQuit.connect(loop.quit)
+        self.show()
+        loop.exec()
+        return self.result()
+
+    def closeEvent(self, event) -> None:
+        if hasattr(self, "_fda_poll_timer") and self._fda_poll_timer.isActive():
+            self._fda_poll_timer.stop()
+        if hasattr(self, "_restart_timer") and self._restart_timer.isActive():
+            self._restart_timer.stop()
+        super().closeEvent(event)
 
     # ------------------------------------------------------------------
     # Button state
     # ------------------------------------------------------------------
 
-    def _update_button_states(self) -> None:
-        if not self._sandboxed:
-            return
+    def _on_fda_granted_restart(self) -> None:
+        """Handle Full Disk Access being granted in System Settings."""
+        self._fda_granted = True
+        if hasattr(self, "btn_fda") and self.btn_fda:
+            self.btn_fda.setText(tr("Full Disk Access Granted ✓"))
+            self.btn_fda.setEnabled(False)
+        if hasattr(self, "btn_drag") and self.btn_drag:
+            self.btn_drag.setEnabled(False)
+        self._lbl_hint.setText(tr(
+            "<i>✓ Full Disk Access granted! Restarting ATBCmder to apply changes…</i>"
+        ))
+        self._lbl_hint.setStyleSheet("color: #2e7d32; font-size: 11px; font-weight: bold;")
+        if hasattr(self, "btn_restart"):
+            self.btn_restart.setVisible(True)
 
-        mgr = get_bookmark_manager()
-        if self.btn_volumes and mgr.has_access_to("/Volumes"):
-            self.btn_volumes.setText(tr("External Disks Access Granted ✓"))
-            self.btn_volumes.setEnabled(False)
-        if self.btn_target and self.target_path and mgr.has_access_to(self.target_path):
-            self.btn_target.setText(tr("Folder Access Granted ✓"))
-            self.btn_target.setEnabled(False)
+        # Automatically relaunch after 1.5 seconds if System Settings hasn't terminated us
+        if not hasattr(self, "_restart_timer"):
+            self._restart_timer = QTimer(self)
+            self._restart_timer.setSingleShot(True)
+            self._restart_timer.timeout.connect(relaunch_app)
+            self._restart_timer.start(1500)
+
+    def _update_button_states(self) -> None:
+        if self._sandboxed:
+            mgr = get_bookmark_manager()
+            if self.btn_volumes and mgr.has_access_to("/Volumes"):
+                self.btn_volumes.setText(tr("External Disks Access Granted ✓"))
+                self.btn_volumes.setEnabled(False)
+            if self.btn_target and self.target_path and mgr.has_access_to(self.target_path):
+                self.btn_target.setText(tr("Folder Access Granted ✓"))
+                self.btn_target.setEnabled(False)
 
         # Re-check FDA in case user just granted it while dialog was open
         if not self._fda_granted and has_full_disk_access():
             self._fda_granted = True
-            self.btn_fda.setText(tr("Full Disk Access Granted ✓"))
-            self.btn_fda.setEnabled(False)
-            self._lbl_hint.setText(tr(
-                "<i>✓ Full Disk Access detected. "
-                "Please <b>quit and relaunch ATBCmder</b> for the permission to take full effect.</i>"
-            ))
-            self._lbl_hint.setStyleSheet("color: #2e7d32; font-size: 11px;")
+            if hasattr(self, "_fda_poll_timer") and self._fda_poll_timer.isActive():
+                self._fda_poll_timer.stop()
+            self._on_fda_granted_restart()
 
     # ------------------------------------------------------------------
     # Actions
@@ -225,10 +290,10 @@ class PermissionOnboardingDialog(QDialog):
         """FDA polling confirmed permission is now active."""
         self._drag_panel = None
         # Re-show dialog so the user sees the updated (granted) state,
-        # then trigger the normal accepted flow.
+        # then trigger the restart flow.
         self.show()
         self.raise_()
-        self._update_button_states()
+        self._on_fda_granted_restart()
 
     def _on_drag_dismissed(self) -> None:
         """User closed the drag panel without completing the grant."""

@@ -193,32 +193,28 @@ class PermissionOnboardingDialog(QDialog):
         """One-click coordinated: open System Settings AND show the floating panel.
 
         Both happen simultaneously so the user lands in the right place and
-        sees the drag card without any intermediate step.  Re-raises an
+        sees the drag card without any intermediate step.  Re-shows an
         already-open panel instead of creating a duplicate.
         """
         # Open System Settings to the Full Disk Access pane immediately
         open_full_disk_access_settings()
 
-        # Re-raise existing panel if already open
-        if self._drag_panel is not None and not self._drag_panel.isHidden():
-            self._drag_panel.raise_()
-            self._drag_panel.activateWindow()
+        # Re-show existing panel if already active
+        if self._drag_panel is not None:
+            self._drag_panel.show()
             return
 
         self._drag_panel = DragToGrantPanel(
             permission_name="Full Disk Access",
-            parent=None,  # top-level so it floats above System Settings
+            parent=None,
         )
         self._drag_panel.drag_completed.connect(self._on_drag_completed)
         self._drag_panel.granted.connect(self._on_drag_granted)
         self._drag_panel.dismissed.connect(self._on_drag_dismissed)
         self._drag_panel.show()
-        self._drag_panel.raise_()
 
     def _on_drag_completed(self) -> None:
         """Called when the user initiated a drag session (not yet confirmed granted)."""
-        # Nothing to do here; the panel's own polling will fire _on_drag_granted
-        # when the permission actually takes effect.
 
     def _on_drag_granted(self) -> None:
         """Called by the panel when FDA polling confirms the permission is active."""

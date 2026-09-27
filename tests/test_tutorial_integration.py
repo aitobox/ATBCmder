@@ -278,3 +278,37 @@ def test_nav_quick_search_emits_command_and_advances_tutorial(main_win, qtbot):
     assert not active_panel.quick_search_overlay.isVisible()
 
     engine.stop()
+
+
+def test_nav_history_list_emits_command_and_advances_tutorial(main_win, qtbot):
+    """Verify that nav_history_list targets active_panel.btn_history and advances on cm_DirHistory."""
+    win = main_win
+    win.show()
+
+    executed_cmds = []
+    win.command_executed.connect(executed_cmds.append)
+
+    active_panel = win.active_panel
+    assert active_panel is not None
+    assert hasattr(active_panel, "btn_history")
+
+    win.cmd_Tutorial()
+    engine = win._tutorial_engine
+    assert engine.is_running
+
+    history_idx = next(i for i, s in enumerate(engine._steps) if s.id == "nav_history_list")
+    engine.start(history_idx)
+    assert engine.current_step.id == "nav_history_list"
+    assert engine.current_step.target_name == "active_panel.btn_history"
+
+    rect = engine.resolve_target_rect(engine.current_step)
+    assert rect is not None
+    assert rect.isValid() and not rect.isEmpty()
+
+    # Simulate command execution
+    win.execute_command("cm_DirHistory")
+    qtbot.waitUntil(lambda: engine.current_index == history_idx + 1, timeout=6000)
+    assert engine.current_index == history_idx + 1
+
+    engine.stop()
+

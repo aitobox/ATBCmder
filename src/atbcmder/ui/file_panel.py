@@ -1780,12 +1780,17 @@ class FilePanel(QWidget):
 
     def _show_history_popup(self) -> None:
         """Popup a menu listing recent navigation history paths."""
+        win = self.window()
+        if hasattr(win, "command_executed"):
+            win.command_executed.emit("cm_DirHistory")
         model = self.current_model()
         if not model:
             return
         recent_paths = model._nav_history.get_recent_list(limit=20)
 
         menu = QMenu(self)
+        self._history_menu = menu
+        menu.destroyed.connect(lambda: setattr(self, "_history_menu", None))
         menu.setTitle(tr("Navigation History"))
 
         if not recent_paths:

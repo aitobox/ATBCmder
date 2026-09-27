@@ -193,6 +193,10 @@ def test_tutorial_engine_target_resolution(qtbot):
     tab_widget.setGeometry(0, 0, 480, 30)
     left_panel.tab_widget = tab_widget
 
+    tab_bar = QWidget(left_panel)
+    tab_bar.setGeometry(0, 0, 120, 25)
+    left_panel.tab_bar = tab_bar
+
     drive_combo = QWidget(left_panel)
     drive_combo.setGeometry(0, 35, 120, 25)
     left_panel.drive_combo = drive_combo
@@ -200,6 +204,10 @@ def test_tutorial_engine_target_resolution(qtbot):
     breadcrumb_bar = QWidget(left_panel)
     breadcrumb_bar.setGeometry(130, 35, 350, 25)
     left_panel.breadcrumb_bar = breadcrumb_bar
+
+    btn_history = QWidget(left_panel)
+    btn_history.setGeometry(80, 35, 24, 24)
+    left_panel.btn_history = btn_history
 
     win.active_panel = left_panel
 
@@ -243,6 +251,13 @@ def test_tutorial_engine_target_resolution(qtbot):
     assert rect_tab.width() == 480
     assert rect_tab.height() == 30
 
+    # Test active_panel.tab_bar
+    s_tab_bar = TutorialStep("3b", "c", "t", "d", "active_panel.tab_bar", "interactive")
+    rect_tab_bar = engine.resolve_target_rect(s_tab_bar)
+    assert rect_tab_bar is not None
+    assert rect_tab_bar.width() == 120
+    assert rect_tab_bar.height() == 25
+
     # Test active_panel.drive_combo
     s_drive = TutorialStep("4", "c", "t", "d", "active_panel.drive_combo", "interactive")
     rect_drive = engine.resolve_target_rect(s_drive)
@@ -254,6 +269,13 @@ def test_tutorial_engine_target_resolution(qtbot):
     rect_bread = engine.resolve_target_rect(s_bread)
     assert rect_bread is not None
     assert rect_bread.width() == 350
+
+    # Test active_panel.btn_history
+    s_hist = TutorialStep("5b", "c", "t", "d", "active_panel.btn_history", "interactive")
+    rect_hist = engine.resolve_target_rect(s_hist)
+    assert rect_hist is not None
+    assert rect_hist.width() == 24
+    assert rect_hist.height() == 24
 
     # Test fkey_F5 and fkey_F7
     s_f5 = TutorialStep("6", "c", "t", "d", "fkey_F5", "observe")
@@ -582,5 +604,46 @@ def test_tutorial_engine_menu_tools_steps_resolution(qtbot):
     # Must NOT point to status_bar_widget
     assert rect_25 != rect_24
     assert not rect_25.intersects(status_bar.geometry())
+
+
+def test_tutorial_engine_file_ops_uniform_card_height(qtbot):
+    """Verify that steps in ch_file_ops (steps 3-6) maintain identical card height and vertical position."""
+    win = QMainWindow()
+    win.resize(1000, 700)
+    qtbot.addWidget(win)
+
+    fkeys_widget = QWidget(win)
+    fkeys_widget.setGeometry(0, 660, 1000, 35)
+    f5_btn = QPushButton("F5 Copy", fkeys_widget)
+    f6_btn = QPushButton("F6 Move", fkeys_widget)
+    f7_btn = QPushButton("F7 Mkdir", fkeys_widget)
+    f8_btn = QPushButton("F8 Delete", fkeys_widget)
+    f5_btn.setGeometry(10, 5, 80, 25)
+    f6_btn.setGeometry(100, 5, 80, 25)
+    f7_btn.setGeometry(190, 5, 80, 25)
+    f8_btn.setGeometry(280, 5, 80, 25)
+    win.fkeys_widget = fkeys_widget
+    win._fkey_buttons = {"F5": f5_btn, "F6": f6_btn, "F7": f7_btn, "F8": f8_btn}
+    win.show()
+
+    engine = TutorialEngine(win)
+    file_ops_steps = [s for s in engine._steps if s.chapter == "ch_file_ops"]
+    assert len(file_ops_steps) == 4
+
+    card_heights = []
+    card_ys = []
+    for s in file_ops_steps:
+        idx = engine._steps.index(s)
+        engine.start(idx)
+        card_heights.append(engine.overlay.card.height())
+        card_ys.append(engine.overlay.card.y())
+
+    # All 4 steps must have identical card height
+    assert len(set(card_heights)) == 1
+    assert card_heights[0] > 0
+
+    # With card_anchor_rect pointing to fkeys_widget, all 4 steps should also have identical Y pos
+    assert len(set(card_ys)) == 1
+
 
 

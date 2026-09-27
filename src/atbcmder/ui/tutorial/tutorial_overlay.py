@@ -47,6 +47,46 @@ class NativeMenuHighlight(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
         self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground, True)
 
+    def showEvent(self, event: QShowEvent) -> None:
+        super().showEvent(event)
+        self._enable_cocoa_mouse_transparency()
+
+    def _enable_cocoa_mouse_transparency(self) -> None:
+        """Ensure the Cocoa NSWindow ignores all mouse events so clicks pass to the menu bar."""
+        import sys
+        if sys.platform != "darwin":
+            return
+        try:
+            import objc
+            ns_view = objc.objc_object(c_void_p=int(self.winId()))
+            ns_win = ns_view.window()
+            if ns_win is not None:
+                ns_win.setIgnoresMouseEvents_(True)
+                return
+        except Exception:
+            pass
+        try:
+            from AppKit import NSApplication
+            ns_app = NSApplication.sharedApplication()
+            for win in ns_app.windows():
+                content_view = win.contentView()
+                if content_view is not None:
+                    try:
+                        import objc
+                        if int(objc.pyobjc_id(content_view)) == int(self.winId()):
+                            win.setIgnoresMouseEvents_(True)
+                            return
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        event.ignore()
+
+    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        event.ignore()
+
     def paintEvent(self, event: QPaintEvent) -> None:
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -180,6 +220,7 @@ class TutorialOverlay(QWidget):
                 )
                 self._native_highlight.show()
                 self._native_highlight.raise_()
+                self._native_highlight._enable_cocoa_mouse_transparency()
         else:
             if self._native_highlight is not None:
                 self._native_highlight.hide()

@@ -779,3 +779,33 @@ def test_tutorial_overlay_clear_target_resets_anchor(qtbot):
     overlay.clear_target()
     assert overlay._card_anchor_rect is None
     assert overlay.target_rect is None
+
+
+def test_native_menu_highlight_cocoa_mouse_transparency(qtbot):
+    """Test that NativeMenuHighlight sets ignoresMouseEvents on macOS.
+
+    Regression test: On macOS, top-level QWidgets (like NativeMenuHighlight)
+    sit on top of the system menu bar item. Without [NSWindow setIgnoresMouseEvents:YES],
+    the highlight window absorbs mouse clicks and prevents users from clicking
+    the menu bar item ('显示').
+    """
+    import sys
+    from atbcmder.ui.tutorial.tutorial_overlay import NativeMenuHighlight
+
+    h = NativeMenuHighlight()
+    qtbot.addWidget(h)
+    h.setGeometry(100, 0, 80, 26)
+    h.show()
+
+    if sys.platform == "darwin":
+        try:
+            import objc
+            ns_view = objc.objc_object(c_void_p=int(h.winId()))
+            ns_win = ns_view.window()
+            assert ns_win is not None
+            assert ns_win.ignoresMouseEvents() is True, (
+                "NativeMenuHighlight's NSWindow must ignore mouse events to allow clicking the system menu bar"
+            )
+        except ImportError:
+            pass
+

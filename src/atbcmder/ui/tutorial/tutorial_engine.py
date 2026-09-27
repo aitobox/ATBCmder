@@ -71,6 +71,14 @@ class TutorialEngine(QObject):
         except Exception:
             pass
 
+        self._chapter_card_heights: dict[str, int] = {}
+        try:
+            from atbcmder.core.i18n import on_language_changed
+
+            self._unsubscribe_i18n = on_language_changed(self._on_language_changed)
+        except Exception:
+            self._unsubscribe_i18n = None
+
         # Install event filter to track main window resizes and close events
         self._main_window.installEventFilter(self)
 
@@ -95,12 +103,20 @@ class TutorialEngine(QObject):
                     if self.current_step:
                         rect = self.resolve_target_rect(self.current_step)
                         card_anchor = self._resolve_card_anchor_rect(self.current_step)
+                        chapter_h = self._get_chapter_card_height(self.current_step.chapter)
+                        if chapter_h is not None:
+                            self.overlay.card.setFixedHeight(chapter_h)
+                        else:
+                            self.overlay.card.setMinimumHeight(0)
+                            self.overlay.card.setMaximumHeight(16777215)
+                            self.overlay.card.adjustSize()
                         self.overlay.set_target_rect(
                             rect,
                             mode=self.current_step.mode,
                             placement=self.current_step.placement,
                             card_anchor_rect=card_anchor,
                         )
+                        self.overlay.reposition_card()
             elif event.type() == QEvent.Type.Close:
                 if self.is_running:
                     self.stop()
@@ -152,6 +168,12 @@ class TutorialEngine(QObject):
             except Exception:
                 pass
             active._hotlist_popup = None
+        if active and hasattr(active, "_history_menu") and active._history_menu:
+            try:
+                active._history_menu.close()
+            except Exception:
+                pass
+            active._history_menu = None
         if active and hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
             try:
                 active._cancel_quick_search()
@@ -185,14 +207,27 @@ class TutorialEngine(QObject):
         # otherwise cause the card to jump up and down).
         card_anchor = self._resolve_card_anchor_rect(step)
 
-        # Update overlay mask & callout card
+        # Determine uniform card height for chapters requiring it (e.g. ch_file_ops, steps 3-6)
+        chapter_h = self._get_chapter_card_height(step.chapter)
+
+        # Update card content for the current step
+        self.overlay.card.set_step_info(index + 1, len(self._steps), step)
+
+        if chapter_h is not None:
+            self.overlay.card.setFixedHeight(chapter_h)
+        else:
+            self.overlay.card.setMinimumHeight(0)
+            self.overlay.card.setMaximumHeight(16777215)
+            self.overlay.card.adjustSize()
+
+        # Update overlay mask & callout card position
         self.overlay.set_target_rect(
             target_rect,
             mode=step.mode,
             placement=step.placement,
             card_anchor_rect=card_anchor,
         )
-        self.overlay.card.set_step_info(index + 1, len(self._steps), step)
+        self.overlay.reposition_card()
 
         self.overlay.show()
         self.overlay.raise_()
@@ -247,6 +282,12 @@ class TutorialEngine(QObject):
             except Exception:
                 pass
             active._hotlist_popup = None
+        if active and hasattr(active, "_history_menu") and active._history_menu:
+            try:
+                active._history_menu.close()
+            except Exception:
+                pass
+            active._history_menu = None
         if active and hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
             try:
                 active._cancel_quick_search()
@@ -348,6 +389,40 @@ class TutorialEngine(QObject):
             )
         return active
 
+    def _on_language_changed(self, lang: str | None = None) -> None:
+        """Invalidate chapter card heights cache on language change."""
+        if hasattr(self, "_chapter_card_heights"):
+            self._chapter_card_heights.clear()
+
+    def _get_chapter_card_height(self, chapter: str) -> int | None:
+        """
+        Calculate and cache the uniform card height for steps in chapters that require
+        consistent card height (e.g. Chapter 2 ch_file_ops, steps 3-6).
+        """
+        if chapter != "ch_file_ops":
+            return None
+        if not hasattr(self, "_chapter_card_heights"):
+            self._chapter_card_heights = {}
+        if chapter in self._chapter_card_heights:
+            return self._chapter_card_heights[chapter]
+
+        chapter_steps = [s for s in self._steps if s.chapter == chapter]
+        if not chapter_steps or not self.overlay:
+            return None
+
+        # Measure maximum sizeHint height across steps in this chapter
+        card = self.overlay.card
+        max_h = 0
+        for s in chapter_steps:
+            card.set_step_info(self._steps.index(s) + 1, len(self._steps), s)
+            card.setMinimumHeight(0)
+            card.setMaximumHeight(16777215)
+            card.adjustSize()
+            max_h = max(max_h, card.sizeHint().height(), card.height())
+
+        self._chapter_card_heights[chapter] = max_h
+        return max_h
+
     def _resolve_card_anchor_rect(self, step: TutorialStep | None) -> QRect | None:
         """
         Resolve an optional card-positioning anchor rect for the given step.
@@ -399,6 +474,18 @@ class TutorialEngine(QObject):
                 child = getattr(active, child_name, None)
                 if child is not None and isinstance(child, QWidget):
                     return child
+                # Fallback for tab_bar: if tab_widget exists on active panel, query its tabBar()
+                if child_name == "tab_bar":
+                    tab_w = getattr(active, "tab_widget", None)
+                    if tab_w is not None and hasattr(tab_w, "tabBar"):
+                        bar = tab_w.tabBar()
+                        if bar is not None and isinstance(bar, QWidget):
+                            return bar
+                # Fallback for btn_history: if btn_history is missing on mock panel, fall back to breadcrumb_bar
+                if child_name == "btn_history":
+                    bread = getattr(active, "breadcrumb_bar", None)
+                    if bread is not None and isinstance(bread, QWidget):
+                        return bread
                 found = active.findChild(QWidget, child_name)
                 if found is not None:
                     return found

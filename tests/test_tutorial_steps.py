@@ -175,3 +175,85 @@ def test_system_tools_chapter_and_steps():
     assert step_dict["system_cleaner"].target_name == "menu_tools"
     assert step_dict["app_uninstaller"].target_name == "menu_tools"
 
+
+def test_view_modes_chapter_and_steps_target_menu_view():
+    """Verify that all Chapter 5 (View Modes & Layout) steps target menu_view.
+
+    Regression test: steps 17 to 19 (view_thumbnails, view_flat, view_columns)
+    plus steps 20 and 21 (view_tree, view_layout) must all target 'menu_view'
+    so that the spotlight highlights the '显示' menu and the callout card
+    is consistently positioned directly below it.
+    """
+    steps = get_tutorial_steps()
+    step_dict = {s.id: s for s in steps}
+
+    view_step_ids = [
+        "view_thumbnails",
+        "view_flat",
+        "view_columns",
+        "view_tree",
+        "view_layout",
+    ]
+
+    for sid in view_step_ids:
+        assert sid in step_dict, f"Missing view mode step: {sid}"
+        step = step_dict[sid]
+        assert step.chapter == "ch_views"
+        assert step.target_name == "menu_view", (
+            f"Step {sid} should target 'menu_view' to position card under '显示' menu, got {step.target_name}"
+        )
+        assert step.placement == "bottom"
+        assert step.mode == "interactive"
+
+
+def test_tab_management_steps_targets():
+    """Verify that tab management steps target active_panel.tab_bar and active_panel.btn_hotlist.
+
+    Regression test:
+    - Steps 7, 8, 9 (tab_new, tab_switch, tab_close) must target 'active_panel.tab_bar'
+      (the top-left tab header) rather than 'active_panel.tab_widget'.
+    - Steps 10, 11 (nav_hotlist, tab_favorite) must target 'active_panel.btn_hotlist'
+      so the prompt card displays directly below the favorites button at the same position.
+    """
+    steps = get_tutorial_steps()
+    step_dict = {s.id: s for s in steps}
+
+    tab_bar_steps = ["tab_new", "tab_switch", "tab_close"]
+    for sid in tab_bar_steps:
+        assert sid in step_dict, f"Missing tab step: {sid}"
+        step = step_dict[sid]
+        assert step.chapter == "ch_tabs"
+        assert step.target_name == "active_panel.tab_bar", (
+            f"Step {sid} should target 'active_panel.tab_bar' to display card below the top-left tab, got {step.target_name}"
+        )
+        assert step.placement == "bottom"
+        assert step.mode == "interactive"
+
+    hotlist_steps = ["nav_hotlist", "tab_favorite"]
+    for sid in hotlist_steps:
+        assert sid in step_dict, f"Missing hotlist step: {sid}"
+        step = step_dict[sid]
+        assert step.chapter == "ch_tabs"
+        assert step.target_name == "active_panel.btn_hotlist", (
+            f"Step {sid} should target 'active_panel.btn_hotlist' to display card below favorites button, got {step.target_name}"
+        )
+        assert step.placement == "bottom"
+        assert step.mode == "interactive"
+
+
+def test_nav_history_list_step_target():
+    """Verify that step 15 (nav_history_list) targets active_panel.btn_history (the clock history icon)."""
+    steps = get_tutorial_steps()
+    step_dict = {s.id: s for s in steps}
+
+    assert "nav_history_list" in step_dict
+    step = step_dict["nav_history_list"]
+    assert step.chapter == "ch_navigation"
+    assert step.target_name == "active_panel.btn_history"
+    assert step.expected_command == "cm_DirHistory"
+    assert step.placement == "bottom"
+    assert step.mode == "interactive"
+
+
+
+

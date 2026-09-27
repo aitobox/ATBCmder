@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.9
+CurrentVersion: 2.0.0
 
 Release Note:
 ===========
+
+## 2.0.0 (2026-09-28)
+
+- 🎉 Hito arquitectónico mayor de ATBCmder 2.0: Marca la madurez definitiva de la moderna arquitectura del administrador de archivos de doble panel, fusionando el legendario flujo de trabajo por teclado de Double Commander con el rendimiento y diseño nativo de macOS
+- Localización global completa en los 31 idiomas: Traducción nativa exhaustiva del proceso de permisos y del panel flotante Drag-to-Grant en todos los 31 idiomas admitidos; recompilación de catálogos binarios .mo e incorporación de pruebas de regresión multilingües
+- Concesión revolucionaria de acceso total al disco «Drag-to-Grant»: Panel Cocoa NonactivatingPanel que permite arrastrar el icono directamente a Ajustes del Sistema sin alterar el foco; el asistente se acopla junto a los ajustes ofreciendo «Salir y volver a abrir», sin temporizadores forzados
+- Perfeccionamiento del flujo de doble panel e interacción: El doble clic en el divisor o barra central iguala al instante los paneles a un ratio equilibrado de 50:50; la barra de herramientas principal integra la cápsula de monitorización del sistema con cierre rápido y menú contextual
+- Editor de texto moderno y potente suite del sistema ATBSys: El editor integrado incorpora compatibilidad total con teclas Inicio/Fin en macOS y Smart Home; integración fluida con el demonio Go `atbsys` para limpieza de datos en 64 bits y desinstalación profunda de aplicaciones
 
 ## 1.9.9 (2026-09-27)
 

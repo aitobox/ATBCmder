@@ -1,7 +1,15 @@
-CurrentVersion: 1.9.9
+CurrentVersion: 2.0.0
 
 Release Note:
 ===========
+
+## 2.0.0 (2026-09-28)
+
+- 🎉 ATBCmder 2.0 Großer Architektur-Meilenstein: Dieser Meilenstein markiert die vollständige Reife der modernen Dual-Panel-Dateimanager-Architektur, die die legendäre Tastatursteuerung von Double Commander mit nativer macOS-Leistung und modernem Design vereint
+- Vollständige Lokalisierung in allen 31 Sprachen: Vollständige muttersprachliche Übersetzung der Berechtigungsführung und des nativen Drag-to-Grant-Panels für alle 31 unterstützten Sprachen abgeschlossen; alle .mo-Kataloge neu kompiliert und automatisierte Sprachtests integriert
+- Revolutionärer Festplattenvollzugriff mit „Drag-to-Grant“: Das schwebende Cocoa-NonactivatingPanel ermöglicht das direkte Hineinziehen des App-Symbols in die Systemeinstellungen ohne Fokusverlust; der Anleitungsdialog dockt sauber an und bietet eine benutzerfreundliche „Beenden und neu öffnen“-Option ohne lästige Timer
+- Perfektionierter Dual-Panel-Workflow & Benutzerführung: Doppelklick auf die mittlere Leiste oder den Trenner setzt die Panels blitzschnell auf ein perfektes 50:50-Verhältnis zurück; die Hauptsymbolleiste enthält standardmäßig die Systemstatus-Kapsel mit Schnelltaste zum Schließen und Rechtsklick-Kontextmenü
+- Moderner Texteditor & leistungsstarke ATBSys-Systemwerkzeuge: Der integrierte Editor unterstützt die macOS-Tasten Pos1/Ende mit Smart-Home-Zeilennavigation; nahtlose Anbindung an den Go-nativen `atbsys`-Daemon für 64-Bit-Präzisionsbereinigung und gründliche Anwendungsdeinstallation
 
 ## 1.9.9 (2026-09-27)
 

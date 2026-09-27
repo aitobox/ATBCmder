@@ -170,17 +170,26 @@ def _drag_view_class() -> type:
 
         _bundle_path = objc.ivar("_bundle_path")
         _dragging    = objc.ivar("_dragging")
+        _down_in_close = objc.ivar("_down_in_close")   # bool: press started in ✕ area
 
         @objc.python_method
         def setup_(self, path: str) -> None:
             self._bundle_path = path
             self._dragging = False
+            self._down_in_close = False
 
         def isFlipped(self) -> bool:
-            return True          # top-left origin
+            return True
 
         def acceptsFirstMouse_(self, event: object) -> bool:
-            return True          # click-through to first mouse press
+            return True
+
+        # Show open-hand cursor over the whole card (except ✕ area)
+        def resetCursorRects(self) -> None:
+            from AppKit import NSCursor
+            b = self.bounds()
+            # Full area: open hand
+            self.addCursorRect_cursor_(b, NSCursor.openHandCursor())
 
         # ----------------------------------------------------------------
         # Drawing
@@ -279,7 +288,7 @@ def _drag_view_class() -> type:
                 },
             )
 
-            NSString.stringWithString_("Hold and drag to authorize").drawAtPoint_withAttributes_(
+            NSString.stringWithString_("Drag anywhere to authorize").drawAtPoint_withAttributes_(
                 (74.0, 76.0),
                 {
                     NSFontAttributeName: NSFont.systemFontOfSize_(10.5),
@@ -296,9 +305,20 @@ def _drag_view_class() -> type:
 
         def mouseDown_(self, event: object) -> None:
             self._dragging = False
+            # Determine if the press started in the close-button area
+            # (top-right 32×32 region in flipped coords: x near right, y near top=0)
+            loc = self.convertPoint_fromView_(event.locationInWindow(), None)
+            b = self.bounds()
+            self._down_in_close = bool(
+                loc.x >= b.size.width - 32.0 and loc.y <= 32.0
+            )
+            if not self._down_in_close:
+                from AppKit import NSCursor
+                NSCursor.closedHandCursor().set()
 
         def mouseDragged_(self, event: object) -> None:
-            if self._dragging or not self._bundle_path:
+            # Skip if drag originated in the close button
+            if self._down_in_close or self._dragging or not self._bundle_path:
                 return
             self._dragging = True
 
@@ -318,12 +338,17 @@ def _drag_view_class() -> type:
                     cb()
 
         def mouseUp_(self, event: object) -> None:
+            from AppKit import NSCursor
+            NSCursor.openHandCursor().set()
             self._dragging = False
-            # Close-button hit test: top-right corner (flipped: y near 0)
-            loc = self.convertPoint_fromView_(event.locationInWindow(), None)
-            b = self.bounds()
-            if loc.x >= b.size.width - 32.0 and loc.y <= 32.0:
-                _dismiss()
+
+            # Close-button hit test (top-right 32×32, flipped coords)
+            if self._down_in_close:
+                loc = self.convertPoint_fromView_(event.locationInWindow(), None)
+                b = self.bounds()
+                if loc.x >= b.size.width - 32.0 and loc.y <= 32.0:
+                    _dismiss()
+            self._down_in_close = False
 
         # ----------------------------------------------------------------
         # NSDraggingSource protocol

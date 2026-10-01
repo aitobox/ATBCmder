@@ -223,15 +223,20 @@ class SegmentButton(QToolButton):
             pass
 
         weight = "600" if self.is_last else "normal"
-        text_color = "#F5F7FA" if is_dark else "#1D1D1F"
-        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 122, 255, 0.08)"
-        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 122, 255, 0.16)"
+        if is_dark:
+            text_color = "#F5F7FA" if self.is_last else "#98989D"
+            hover_bg = "rgba(255, 255, 255, 0.10)"
+            pressed_bg = "rgba(255, 255, 255, 0.18)"
+        else:
+            text_color = "#1D1D1F" if self.is_last else "#6E6E73"
+            hover_bg = "rgba(0, 0, 0, 0.05)"
+            pressed_bg = "rgba(0, 0, 0, 0.10)"
 
         self.setStyleSheet(f"""
             QToolButton {{
                 border: none;
                 background: transparent;
-                padding: 3px 7px;
+                padding: 3px 6px;
                 border-radius: 4px;
                 font-size: 12.5px;
                 font-weight: {weight};
@@ -690,10 +695,10 @@ class ChevronButton(QToolButton):
         except Exception:
             pass
 
-        text_color = "rgba(255, 255, 255, 0.6)" if is_dark else "rgba(100, 116, 139, 0.85)"
+        text_color = "rgba(235, 235, 245, 0.45)" if is_dark else "rgba(60, 60, 67, 0.45)"
         hover_color = "#0A84FF" if is_dark else "#007AFF"
-        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 122, 255, 0.08)"
-        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 122, 255, 0.16)"
+        hover_bg = "rgba(255, 255, 255, 0.10)" if is_dark else "rgba(0, 0, 0, 0.05)"
+        pressed_bg = "rgba(255, 255, 255, 0.18)" if is_dark else "rgba(0, 0, 0, 0.10)"
 
         self.setStyleSheet(f"""
             QToolButton {{
@@ -744,9 +749,9 @@ class EllipsisButton(QToolButton):
         except Exception:
             pass
 
-        text_color = "rgba(255, 255, 255, 0.7)" if is_dark else "rgba(60, 60, 67, 0.75)"
-        hover_bg = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 122, 255, 0.08)"
-        pressed_bg = "rgba(255, 255, 255, 0.2)" if is_dark else "rgba(0, 122, 255, 0.16)"
+        text_color = "rgba(235, 235, 245, 0.6)" if is_dark else "rgba(60, 60, 67, 0.6)"
+        hover_bg = "rgba(255, 255, 255, 0.10)" if is_dark else "rgba(0, 0, 0, 0.05)"
+        pressed_bg = "rgba(255, 255, 255, 0.18)" if is_dark else "rgba(0, 0, 0, 0.10)"
 
         self.setStyleSheet(f"""
             QToolButton {{
@@ -949,17 +954,14 @@ class MacBreadcrumbBar(QWidget):
         except Exception:
             pass
 
-        bg_color = "#2C2C2E" if is_dark else "#F8F8FA"
-        border_color = "#3A3A3C" if is_dark else "#D0D0D4"
-
-        self.setStyleSheet(f"""
-            MacBreadcrumbBar {{
-                background: {bg_color};
-                border: 1px solid {border_color};
-                border-radius: 5px;
+        self.setStyleSheet("""
+            MacBreadcrumbBar {
+                background: transparent;
+                border: none;
+                border-radius: 6px;
                 min-height: 26px;
                 max-height: 28px;
-            }}
+            }
         """)
 
 

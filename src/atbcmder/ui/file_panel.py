@@ -1537,6 +1537,11 @@ class FilePanel(QWidget):
         self.btn_equal.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
         self.drive_layout.addWidget(self.btn_equal)
+
+        for btn in (self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal):
+            btn.setAutoRaise(True)
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+
         # Space info label
         self.drive_info_label = QLabel(self)
         self.drive_info_label.setStyleSheet("QLabel { font-size: 12px; margin-left: 5px; }")

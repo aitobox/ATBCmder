@@ -261,6 +261,13 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.setMinimum(1)
         self.page_spin.setMaximum(1)
         self.page_spin.setFixedWidth(55)
+        self.page_spin.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.page_spin.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
+        self.page_spin.setStyleSheet(
+            "QSpinBox { border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 4px; padding: 1px 2px; } "
+            "QSpinBox:focus { border: 1.5px solid #007aff; } "
+            "QSpinBox::up-button, QSpinBox::down-button { width: 0px; height: 0px; border: none; }"
+        )
         self.page_spin.editingFinished.connect(self._jump_to_spin_page)
         self.toolbar_layout.addWidget(self.page_spin)
 

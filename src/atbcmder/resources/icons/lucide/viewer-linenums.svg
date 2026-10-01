@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="sq_grad_viewer_linenums" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5856D6" />
+      <stop offset="100%" stop-color="#4340BD" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" ry="5.5" fill="url(#sq_grad_viewer_linenums)" />
+  <g transform="translate(4.8, 4.8) scale(0.6)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 5h10" />
+  <path d="M11 12h10" />
+  <path d="M11 19h10" />
+  <path d="M4 4h1v5" />
+  <path d="M4 9h2" />
+  <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" />
+  </g>
+</svg>

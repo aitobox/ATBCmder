@@ -71,6 +71,8 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --include-package=openpyxl \
     --include-package=xlrd \
     --include-package=defusedxml \
+    --include-data-dir=src/atbcmder/resources=atbcmder/resources \
+    --include-data-dir=src/atbcmder/locale=atbcmder/locale \
     --include-data-dir=resource=resource \
         "${EPUB_ARGS[@]}" \
     --nofollow-import-to=fitz \

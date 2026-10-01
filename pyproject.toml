@@ -52,7 +52,13 @@ test = ["pytest>=7.4.0", "pytest-qt>=4.4.0"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-atbcmder = ["resources/*.xml"]
+atbcmder = [
+    "resources/*.xml",
+    "resources/icons/*.png",
+    "resources/icons/lucide/*.svg",
+    "locale/**/*.mo",
+    "locale/**/*.po",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

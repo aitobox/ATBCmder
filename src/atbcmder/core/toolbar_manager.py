@@ -114,7 +114,7 @@ class ToolbarManager:
                 ToolbarItem(item_type="button", command_id="cm_ThumbnailsView", icon_name="view-preview"),
                 ToolbarItem(item_type="separator"),
                 ToolbarItem(item_type="button", command_id="cm_FlatView", icon_name="view-list-tree"),
-                ToolbarItem(item_type="button", command_id="cm_Exchange", icon_name="view-refresh"), # Temporary icon
+                ToolbarItem(item_type="button", command_id="cm_Exchange", icon_name="view-exchange"),
                 ToolbarItem(item_type="separator"),
                 ToolbarItem(item_type="button", command_id="cm_ChangeDirToRoot", icon_name="go-top"),
                 ToolbarItem(item_type="button", command_id="cm_ChangeDirToParent", icon_name="go-up"),
@@ -150,7 +150,7 @@ class ToolbarManager:
                 ToolbarItem(item_type="button", command_id="cm_View", icon_name="document-preview"),
                 ToolbarItem(item_type="button", command_id="cm_Edit", icon_name="document-edit"),
                 ToolbarItem(item_type="separator"),
-                ToolbarItem(item_type="button", command_id="cm_Exchange", icon_name="view-refresh"),
+                ToolbarItem(item_type="button", command_id="cm_Exchange", icon_name="view-exchange"),
                 ToolbarItem(item_type="button", command_id="cm_SyncDirs", icon_name="folder-sync"),
                 ToolbarItem(item_type="button", command_id="cm_FileSearch", icon_name="edit-find"),
             ],

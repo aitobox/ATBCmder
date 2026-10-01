@@ -157,6 +157,8 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --include-package=xlrd \
     --include-package=defusedxml \
     --include-package=ebooklib \
+    --include-data-dir=src/atbcmder/resources=atbcmder/resources \
+    --include-data-dir=src/atbcmder/locale=atbcmder/locale \
     --include-data-dir=resource=resource \
     --nofollow-import-to=fitz \
     --nofollow-import-to=pymupdf \

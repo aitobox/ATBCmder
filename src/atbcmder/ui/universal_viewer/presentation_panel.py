@@ -25,6 +25,7 @@ from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
 from atbcmder.core.i18n import tr
 from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
+from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
 
 _PPT_CSS = """
@@ -525,47 +526,17 @@ class PresentationPanel(BaseViewerPanel):
         # 4. Bottom Footer / Navigation Toolbar
         self.footer_widget = CenteredFooterBar(self)
         self.footer_widget.setObjectName("PresentationFooter")
-        self.footer_widget.setStyleSheet(
-            "QWidget#PresentationFooter { background-color: #f8f9fa; border-top: 1px solid #d0d7de; min-height: 32px; }"
-            "QWidget#FooterLeftBox, QWidget#FooterCenterBox, QWidget#FooterRightBox { background: transparent; }"
-            "QPushButton { border: 1px solid #c0c6cc; border-radius: 3px; background-color: #ffffff; padding: 2px 6px; font-size: 11px; }"
-            "QPushButton:hover { background-color: #f0f2f5; border-color: #a0a6ac; }"
-            "QPushButton:pressed { background-color: #e2e5e8; }"
-            "QPushButton:disabled { background-color: #f6f8fa; color: #b0b8c0; border-color: #e1e4e8; }"
-            "QSpinBox { border: 1px solid #c0c6cc; border-radius: 3px; padding: 2px 4px; background-color: #ffffff; font-size: 12px; }"
-            "QLabel { font-size: 12px; color: #57606a; }"
-        )
 
-        self.prev_btn = QPushButton("◀", self.footer_widget)
-        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.prev_btn.setAutoDefault(False)
-        self.prev_btn.setToolTip(tr("Previous Slide"))
-        self.prev_btn.setFixedWidth(28)
-        self.prev_btn.setEnabled(False)
+        self.pagination = PaginationCapsule(self.footer_widget, item_unit_name="Slide")
+        self.prev_btn = self.pagination.prev_btn
+        self.slide_spin = self.pagination.page_spin
+        self.total_lbl = self.pagination.total_lbl
+        self.next_btn = self.pagination.next_btn
+
         self.prev_btn.clicked.connect(self.go_prev_slide)
-        self.footer_widget.center_layout.addWidget(self.prev_btn)
-
-        self.slide_spin = QSpinBox(self.footer_widget)
-        self.slide_spin.setMinimum(1)
-        self.slide_spin.setMaximum(1)
-        self.slide_spin.setValue(1)
-        self.slide_spin.setFixedWidth(56)
-        self.slide_spin.setKeyboardTracking(False)
-        self.slide_spin.setToolTip(tr("Slide Number"))
-        self.slide_spin.valueChanged.connect(self.jump_to_slide)
-        self.footer_widget.center_layout.addWidget(self.slide_spin)
-
-        self.total_lbl = QLabel("/ 1", self.footer_widget)
-        self.footer_widget.center_layout.addWidget(self.total_lbl)
-
-        self.next_btn = QPushButton("▶", self.footer_widget)
-        self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.next_btn.setAutoDefault(False)
-        self.next_btn.setToolTip(tr("Next Slide"))
-        self.next_btn.setFixedWidth(28)
-        self.next_btn.setEnabled(False)
         self.next_btn.clicked.connect(self.go_next_slide)
-        self.footer_widget.center_layout.addWidget(self.next_btn)
+        self.slide_spin.valueChanged.connect(self.jump_to_slide)
+        self.footer_widget.center_layout.addWidget(self.pagination)
 
         self.info_lbl = QLabel(self.footer_widget)
         self.info_lbl.setStyleSheet("color: #8c959f; font-size: 11px;")
@@ -836,7 +807,10 @@ class PresentationPanel(BaseViewerPanel):
         self._update_nav_buttons()
 
     def retranslate_ui(self) -> None:
-        self.prev_btn.setToolTip(tr("Previous Slide"))
-        self.next_btn.setToolTip(tr("Next Slide"))
-        self.slide_spin.setToolTip(tr("Slide Number"))
+        if hasattr(self, "pagination"):
+            self.pagination.update_tooltips()
+        else:
+            self.prev_btn.setToolTip(tr("Previous Slide"))
+            self.next_btn.setToolTip(tr("Next Slide"))
+            self.slide_spin.setToolTip(tr("Slide Number"))
 

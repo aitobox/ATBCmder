@@ -110,12 +110,25 @@ class IconPickerDialog(QDialog):
         self.list_widget.currentItemChanged.connect(self._on_selection_changed)
 
     def _load_icons(self) -> None:
-        """Pre-load all icons from resources/icons into memory."""
+        """Pre-load all icons from resources/icons and lucide/ into memory."""
         icons_dir = Path(__file__).parent.parent.parent / "resources" / "icons"
         if not icons_dir.exists():
             return
+
+        seen = set()
+        lucide_dir = icons_dir / "lucide"
+        if lucide_dir.exists():
+            for path in sorted(lucide_dir.glob("*.svg")):
+                name = path.stem
+                if name not in seen:
+                    seen.add(name)
+                    self._all_icons.append((name, get_action_icon(None, name)))
+
         for path in sorted(icons_dir.glob("*.png")):
-            self._all_icons.append((path.stem, QIcon(str(path))))
+            name = path.stem
+            if name not in seen:
+                seen.add(name)
+                self._all_icons.append((name, QIcon(str(path))))
 
     def _filter_icons(self, query: str) -> None:
         """Repopulate the grid with icons whose name contains *query*."""

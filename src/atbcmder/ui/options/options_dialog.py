@@ -1,6 +1,7 @@
+from PySide6.QtCore import QSize
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QStackedWidget,
-    QDialogButtonBox, QScrollArea, QFrame
+    QDialogButtonBox, QScrollArea, QFrame, QListWidgetItem
 )
 from .page_general import GeneralPage
 from .page_hotkeys import HotkeysPage
@@ -23,6 +24,29 @@ from .page_log import LogPage
 from ...core.i18n import tr, current_language, change_language
 from ...core.config import Config
 from ...core.theme_manager import ThemeManager
+from ..utils import get_app_icon_by_name
+
+
+PAGE_ICON_MAP: dict[str, str] = {
+    "General": "opt-general",
+    "Hotkeys": "opt-hotkeys",
+    "Language": "opt-language",
+    "File View": "opt-fileview",
+    "Auto Refresh": "opt-autorefresh",
+    "Archivers": "opt-packer",
+    "Viewer": "opt-viewer",
+    "Editor": "opt-editor",
+    "File Associations": "opt-associations",
+    "Directory Hotlist": "opt-hotlist",
+    "Quick Search": "opt-quicksearch",
+    "AI Semantic Filter": "opt-semantic",
+    "Tabs": "opt-tabs",
+    "Favorite Tabs": "opt-favtabs",
+    "Toolbar": "opt-toolbar",
+    "Middle Toolbar": "opt-middle-toolbar",
+    "File Operations": "opt-operations",
+    "Log": "opt-log",
+}
 
 class OptionsDialog(QDialog):
     """
@@ -45,7 +69,8 @@ class OptionsDialog(QDialog):
 
         self._list = QListWidget(self)
         self._list.setObjectName("optionsCategoryList")
-        self._list.setFixedWidth(195)
+        self._list.setFixedWidth(220)
+        self._list.setIconSize(QSize(22, 22))
         list_font = self._list.font()
         list_font.setPointSize(14)
         self._list.setFont(list_font)
@@ -127,6 +152,8 @@ class OptionsDialog(QDialog):
             item = self._list.item(i)
             if item is not None:
                 item.setText(tr(page.page_title))  # i18n: dynamic
+                icon_name = PAGE_ICON_MAP.get(getattr(page, "page_title", ""), "preferences-system")
+                item.setIcon(get_app_icon_by_name(icon_name, 22))
             if hasattr(page, "retranslate_ui") and callable(page.retranslate_ui):
                 page.retranslate_ui()
 
@@ -142,7 +169,9 @@ class OptionsDialog(QDialog):
         self._stacked.addWidget(scroll)
         # Display uses the translated page title; raw English is kept on the
         # page object as ``page_title`` for identity.
-        self._list.addItem(tr(page.page_title))  # i18n: dynamic
+        icon_name = PAGE_ICON_MAP.get(scroll.page_title, "preferences-system")
+        item = QListWidgetItem(get_app_icon_by_name(icon_name, 22), tr(page.page_title))
+        self._list.addItem(item)  # i18n: dynamic
         if hasattr(page, "load_settings") and callable(page.load_settings) and not getattr(page, "_dirty", False):
             try:
                 page.load_settings()

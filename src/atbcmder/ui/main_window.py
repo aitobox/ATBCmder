@@ -753,6 +753,7 @@ class MainWindow(QMainWindow):
 
         self._check_for_updates_on_startup()
         self._update_view_actions_state()
+        self._init_complete = True
 
     def _update_global_hotkey_status(self) -> None:
         """Starts or stops the global hotkey listener based on configuration.
@@ -912,6 +913,17 @@ class MainWindow(QMainWindow):
                 # Delay hiding by 600ms to allow Cocoa minimize animation to complete,
                 # preventing a blank grey screen when restoring.
                 QTimer.singleShot(600, self._hide_to_tray)
+        elif event.type() == QEvent.Type.PaletteChange:
+            # macOS dark ↔ light mode switch: flush the SVG icon cache and
+            # redraw all toolbar buttons so tinted Lucide icons stay correct.
+            # Guard against being called during __init__ before toolbar_mgr is built.
+            if getattr(self, "_init_complete", False) and hasattr(self, "toolbar_mgr") and hasattr(self, "main_toolbar"):
+                try:
+                    from .utils import invalidate_icon_cache
+                    invalidate_icon_cache()
+                except Exception:
+                    pass
+                QTimer.singleShot(0, self.populate_toolbar)
         super().changeEvent(event)
 
     def _setup_mac_toolbar(self):

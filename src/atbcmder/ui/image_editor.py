@@ -759,6 +759,11 @@ class ImageEditorDialog(QMainWindow):
         QShortcut(QKeySequence(Qt.Key.Key_Minus | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_out)
 
     def _get_icon(self, icon_name: str) -> QIcon:
+        stem = icon_name[:-4] if icon_name.endswith(".png") else icon_name
+        from .utils import get_app_icon_by_name
+        styled = get_app_icon_by_name(stem, 32)
+        if not styled.isNull():
+            return styled
         base_dir = os.path.dirname(os.path.dirname(__file__))
         path = os.path.join(base_dir, "resources", "icons", icon_name)
         return QIcon(path)

@@ -1,58 +1,225 @@
 """
 UI utility functions, including icon loaders and formatters.
+
+Icon loading strategy (priority order):
+  1. Lucide SVG icons from resources/icons/lucide/ — adaptive currentColor tinting
+  2. Qt theme icons (for Linux/system theme compatibility)
+  3. Legacy PNG icons from resources/icons/ (fallback)
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
-from PySide6.QtGui import QIcon
+from functools import lru_cache
+
+from PySide6.QtCore import Qt, QByteArray, QRectF
+from PySide6.QtGui import QGuiApplication, QIcon, QPainter, QPixmap
+from PySide6.QtSvg import QSvgRenderer
 
 
-_THEME_FALLBACKS = {
-    "cm_makedir": "folder-new",
-    "folder-new": "folder-new",
-    "cm_rename": "edit-rename",
-    "edit-rename": "edit-rename",
-    "cm_view": "document-preview",
-    "document-preview": "document-preview",
-    "cm_syncdirs": "folder-sync",
-    "folder-sync": "folder-sync",
-    "cm_copy": "edit-copy",
-    "cm_packfiles": "archive-insert",
-    "cm_unpackfiles": "archive-extract",
-    "cm_delete": "edit-delete",
-    "cm_search": "system-search",
-    "cm_refresh": "view-refresh",
+# ---------------------------------------------------------------------------
+# Dark-mode detection
+# ---------------------------------------------------------------------------
+
+def _is_dark_mode() -> bool:
+    """Return True when the application palette is using a dark background."""
+    app = QGuiApplication.instance()
+    if app is None:
+        return False
+    bg = app.palette().window().color()
+    return bg.lightness() < 128
+
+
+# ---------------------------------------------------------------------------
+# Lucide SVG → tinted QIcon
+# ---------------------------------------------------------------------------
+
+_LUCIDE_DIR = Path(__file__).parent.parent / "resources" / "icons" / "lucide"
+
+# Cache tinted QIcons keyed by (svg_path, dark, size) to avoid repeated
+# rendering — SVG render is moderately expensive.
+@lru_cache(maxsize=512)
+def _render_svg_icon(svg_path: str, dark: bool, size: int) -> QIcon:
+    """Render a Lucide SVG at *size*×*size*, tinting currentColor appropriately.
+
+    Stroke colour follows Apple HIG toolbar icon appearance:
+      • Light mode: #1C1C1E  (near-black, matches system label colour)
+      • Dark mode:  #EBEBF0  (near-white, matches dark label colour)
+    """
+    hex_color = "#EBEBF0" if dark else "#1C1C1E"
+
+    svg_bytes = Path(svg_path).read_bytes()
+    # Replace currentColor with the resolved hex colour
+    svg_str = svg_bytes.decode("utf-8")
+    svg_str = re.sub(r"currentColor", hex_color, svg_str)
+    data = QByteArray(svg_str.encode("utf-8"))
+
+    renderer = QSvgRenderer(data)
+    icon = QIcon()
+    target_rect = QRectF(0, 0, size, size)
+    for scale in (1, 2, 3):
+        px = size * scale
+        pixmap = QPixmap(px, px)
+        pixmap.setDevicePixelRatio(scale)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        renderer.render(painter, target_rect)
+        painter.end()
+        icon.addPixmap(pixmap)
+
+    return icon
+
+
+def lucide_icon(name: str, size: int = 24) -> QIcon | None:
+    """
+    Return a tinted QIcon for the Lucide SVG named *name* (without extension).
+    Returns None if the SVG file does not exist in the lucide/ directory.
+    The icon automatically adapts to the current light/dark mode.
+    """
+    svg_path = _LUCIDE_DIR / f"{name}.svg"
+    if not svg_path.exists():
+        return None
+    dark = _is_dark_mode()
+    return _render_svg_icon(str(svg_path), dark, size)
+
+
+# ---------------------------------------------------------------------------
+# Icon-name mappings
+# ---------------------------------------------------------------------------
+
+# icon_name (as used in ToolbarItem) -> Lucide SVG filename (in lucide/)
+_LUCIDE_MAP: dict[str, str] = {
+    # Toolbar defaults
+    "view-refresh":            "view-refresh",
+    "utilities-terminal":      "utilities-terminal",
+    "preferences-system":      "preferences-system",
+    "view-list-icons":         "view-list-icons",
+    "view-list-details":       "view-list-details",
+    "view-preview":            "view-preview",
+    "view-list-tree":          "view-list-tree",
+    "view-exchange":           "view-exchange",
+    "go-top":                  "go-top",
+    "go-up":                   "go-up",
+    "package-x-generic":       "package-x-generic",
+    "package-x-generic-unzip": "package-x-generic-unzip",
+    "edit-find":               "edit-find",
+    "edit-rename":             "edit-rename",
+    "folder-sync":             "folder-sync",
+    "edit-copy":               "edit-copy",
+    "edit-cut":                "edit-cut",
+    "edit-delete":             "edit-delete",
+    "folder-new":              "folder-new",
+    "document-preview":        "document-preview",
+    "document-edit":           "document-edit",
+    "document-properties":     "document-properties",
+    # Aliases for legacy callers
+    "edit-rename":             "edit-rename",
+    "system-search":           "edit-find",
 }
 
-_FALLBACKS = {
-    "folder-new": "cm_makedir.png",
-    "edit-rename": "cm_rename.png",
-    "document-preview": "cm_view.png",
-    "folder-sync": "cm_syncdirs.png",
+# command_id (lower) -> Lucide SVG name, for commands that don't specify icon_name
+_CMD_LUCIDE_MAP: dict[str, str] = {
+    "cm_refresh":        "view-refresh",
+    "cm_runterm":        "utilities-terminal",
+    "cm_options":        "preferences-system",
+    "cm_briefview":      "view-list-icons",
+    "cm_columnsview":    "view-list-details",
+    "cm_thumbnailsview": "view-preview",
+    "cm_flatview":       "view-list-tree",
+    "cm_exchange":       "view-exchange",
+    "cm_changedirisroot":"go-top",
+    "cm_changedirtoroot":"go-top",
+    "cm_changedirtoparent": "go-up",
+    "cm_packfiles":      "package-x-generic",
+    "cm_extractfiles":   "package-x-generic-unzip",
+    "cm_filesearch":     "edit-find",
+    "cm_multirename":    "edit-rename",
+    "cm_syncdirs":       "folder-sync",
+    "cm_copy":           "edit-copy",
+    "cm_move":           "edit-cut",
+    "cm_delete":         "edit-delete",
+    "cm_rename":         "edit-rename",
+    "cm_mkdir":          "folder-new",
+    "cm_makedir":        "folder-new",
+    "cm_view":           "document-preview",
+    "cm_edit":           "document-edit",
+    "cm_fileproperties": "document-properties",
+    "cm_search":         "edit-find",
 }
+
+# Qt theme icon names — used on Linux where native theme icons look best
+_THEME_FALLBACKS: dict[str, str] = {
+    "cm_makedir":      "folder-new",
+    "folder-new":      "folder-new",
+    "cm_rename":       "edit-rename",
+    "edit-rename":     "edit-rename",
+    "cm_view":         "document-preview",
+    "document-preview":"document-preview",
+    "cm_syncdirs":     "folder-sync",
+    "folder-sync":     "folder-sync",
+    "cm_copy":         "edit-copy",
+    "cm_packfiles":    "archive-insert",
+    "cm_unpackfiles":  "archive-extract",
+    "cm_delete":       "edit-delete",
+    "cm_search":       "system-search",
+    "cm_refresh":      "view-refresh",
+}
+
+# Legacy PNG fallback names
+_FALLBACKS: dict[str, str] = {
+    "folder-new":      "cm_makedir.png",
+    "edit-rename":     "cm_rename.png",
+    "document-preview":"cm_view.png",
+    "folder-sync":     "cm_syncdirs.png",
+}
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
 
 def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIcon:
     """
-    Load an icon from atbcmder/resources/icons/.
-    Fallback order:
-    0. Native QIcon theme for common macOS operations (monochromatic)
-    1. icon_name + '.png' if icon_name is specified.
-    2. command_id.lower() + '.png' if command_id is specified.
-    3. Manual fallback mapping for known mismatches in default definitions.
-    4. Return empty QIcon() if not found.
+    Load the best available icon for an action or UI component.
+
+    Resolution order:
+      1. Lucide SVG via *icon_name* mapping or direct name (Style B Squircle)
+      2. Lucide SVG via *command_id* mapping
+      3. Qt theme icon (Linux/system theme)
+      4. Legacy PNG file by icon_name
+      5. Legacy PNG file by command_id
+      6. Empty QIcon()
     """
+    size = 24  # default; callers can override via lucide_icon() directly
+
+    # --- 1. Lucide via icon_name (direct or mapped) ---
+    if icon_name:
+        lucide_name = _LUCIDE_MAP.get(icon_name, icon_name)
+        icon = lucide_icon(lucide_name, size)
+        if icon is not None:
+            return icon
+
+    # --- 2. Lucide via command_id ---
+    if command_id:
+        lucide_name = _CMD_LUCIDE_MAP.get(command_id.lower())
+        if lucide_name:
+            icon = lucide_icon(lucide_name, size)
+            if icon is not None:
+                return icon
+
+    # --- 3. Qt theme icon (Linux) ---
     theme_name = None
     if command_id and command_id.lower() in _THEME_FALLBACKS:
         theme_name = _THEME_FALLBACKS[command_id.lower()]
     elif icon_name and icon_name in _THEME_FALLBACKS:
         theme_name = _THEME_FALLBACKS[icon_name]
-        
+
     if theme_name and QIcon.hasThemeIcon(theme_name):
         return QIcon.fromTheme(theme_name)
 
     icons_dir = Path(__file__).parent.parent / "resources" / "icons"
 
-    # 1. Try icon_name
+    # --- 4. Legacy PNG by icon_name ---
     if icon_name:
         p = icons_dir / f"{icon_name}.png"
         if p.exists():
@@ -63,13 +230,28 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIc
             if p.exists():
                 return QIcon(str(p))
 
-    # 2. Try command_id.lower()
+    # --- 5. Legacy PNG by command_id ---
     if command_id:
         p = icons_dir / f"{command_id.lower()}.png"
         if p.exists():
             return QIcon(str(p))
 
     return QIcon()
+
+
+def get_app_icon_by_name(name: str, size: int = 24) -> QIcon:
+    """Convenience helper to get any styled application icon by name."""
+    icon = lucide_icon(name, size)
+    if icon is not None:
+        return icon
+    return get_action_icon(None, name)
+
+
+def invalidate_icon_cache() -> None:
+    """Clear the SVG render cache (e.g. after theme/palette change)."""
+    _render_svg_icon.cache_clear()
+
+
 
 
 def get_app_icon() -> QIcon:

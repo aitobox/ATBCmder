@@ -11,6 +11,8 @@ from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
+from atbcmder.ui.utils import _is_dark_mode
+
 
 class CenteredFooterBar(QWidget):
     """A footer bar with three distinct sections: left, center, and right.
@@ -23,6 +25,7 @@ class CenteredFooterBar(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setFixedHeight(32)
+        self._updating_theme = False
 
         # 1. Left container
         self.left_box = QWidget(self)
@@ -45,6 +48,42 @@ class CenteredFooterBar(QWidget):
         self.right_layout.setContentsMargins(4, 0, 8, 0)
         self.right_layout.setSpacing(6)
         self.right_layout.addStretch(1)
+        self.apply_theme()
+
+    def apply_theme(self) -> None:
+        """Apply native macOS styling to footer bar and status labels."""
+        if getattr(self, "_updating_theme", False):
+            return
+        self._updating_theme = True
+        try:
+            dark = _is_dark_mode()
+            if dark:
+                bg = "#1e1e20"
+                border = "rgba(255, 255, 255, 0.08)"
+                text_col = "#98989d"
+            else:
+                bg = "#fbfbfd"
+                border = "rgba(0, 0, 0, 0.08)"
+                text_col = "#57606a"
+
+            style = (
+                f"CenteredFooterBar, QWidget#DocumentFooter, QWidget#PresentationFooter, QWidget#EpubFooter {{"
+                f"  background-color: {bg};"
+                f"  border-top: 1px solid {border};"
+                f"  min-height: 32px;"
+                f"}}"
+                f"QWidget#FooterLeftBox, QWidget#FooterCenterBox, QWidget#FooterRightBox {{"
+                f"  background: transparent;"
+                f"}}"
+                f"QLabel {{"
+                f"  font-size: 12px;"
+                f"  color: {text_col};"
+                f"}}"
+            )
+            if self.styleSheet() != style:
+                self.setStyleSheet(style)
+        finally:
+            self._updating_theme = False
 
     def do_layout(self) -> None:
         """Position center_box at exact center, with left_box and right_box flanking it."""
@@ -71,4 +110,6 @@ class CenteredFooterBar(QWidget):
 
     def changeEvent(self, event: QEvent) -> None:
         super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self.apply_theme()
         self.do_layout()

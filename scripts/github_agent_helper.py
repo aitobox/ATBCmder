@@ -20,20 +20,28 @@ TOKEN_FILE = Path("/Users/brainzhang/work/aitobox/ATBCmder/.atb_env/token")
 
 
 def get_token() -> str:
+    if CONFIG_FILE.exists():
+        try:
+            cfg = yaml.safe_load(CONFIG_FILE.read_text()) or {}
+            tok = (cfg.get("github") or {}).get("token")
+            if tok:
+                return tok
+        except Exception:
+            pass
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not token and TOKEN_FILE.exists():
+    if token:
+        return token
+    if TOKEN_FILE.exists():
         content = TOKEN_FILE.read_text().strip()
         for line in content.splitlines():
             line = line.strip()
             if line.startswith("GH_TOKEN="):
-                token = line.split("=", 1)[1].strip()
-                break
+                return line.split("=", 1)[1].strip()
             elif line.startswith("GITHUB_TOKEN="):
-                token = line.split("=", 1)[1].strip()
-                break
+                return line.split("=", 1)[1].strip()
             elif line:
-                token = line
-    return token or ""
+                return line
+    return ""
 
 
 def run_gh_cmd(cmd: list[str]) -> subprocess.CompletedProcess:

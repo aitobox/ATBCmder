@@ -1326,6 +1326,7 @@ class ATBTabBar(QTabBar):
             rect = self.tabRect(cur_idx)
             if rect.isValid() and not rect.isEmpty():
                 painter = QPainter(self)
+                painter.setRenderHint(QPainter.RenderHint.Antialiasing)
                 is_dark = False
                 try:
                     is_dark = ThemeManager.instance().is_dark()
@@ -1333,8 +1334,10 @@ class ATBTabBar(QTabBar):
                     pass
                 accent_color = QColor("#0A84FF" if is_dark else "#007AFF")
                 bar_height = 3
-                bar_rect = QRect(rect.left() + 2, rect.bottom() - bar_height + 1, rect.width() - 4, bar_height)
-                painter.fillRect(bar_rect, accent_color)
+                bar_rect = QRect(rect.left() + 4, rect.bottom() - bar_height + 1, rect.width() - 8, bar_height)
+                painter.setPen(Qt.PenStyle.NoPen)
+                painter.setBrush(accent_color)
+                painter.drawRoundedRect(bar_rect, 1.5, 1.5)
                 painter.end()
 
     def _adjust_close_buttons(self) -> None:

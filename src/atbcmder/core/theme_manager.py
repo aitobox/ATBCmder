@@ -104,9 +104,8 @@ QTabWidget::tab-bar {
     alignment: left;
 }
 QTabWidget::pane {
-    border: 1px solid #D8DFE8;
-    border-radius: 6px;
-    top: -1px;
+    border: none;
+    top: 0px;
     background: #FFFFFF;
 }
 QTabBar {
@@ -114,18 +113,15 @@ QTabBar {
     qproperty-drawBase: 0;
 }
 QTabBar::tab {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                stop:0 #F0F3F7, stop:1 #E5EBF2);
-    color: #4A5568;
-    border: 1px solid #D0D8E4;
-    border-bottom: 1px solid #D8DFE8;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+    background: transparent;
+    color: #6E6E73;
+    border: none;
+    border-radius: 6px;
     min-width: 70px;
     max-width: 220px;
-    height: 24px;
-    padding: 1px 20px 1px 10px;
-    margin-right: 2px;
+    height: 25px;
+    padding: 2px 20px 2px 10px;
+    margin-right: 3px;
     font-size: 12.5px;
     font-weight: 500;
 }
@@ -133,12 +129,11 @@ QTabBar::tab:selected {
     background: #FFFFFF;
     color: #1D1D1F;
     font-weight: 600;
-    border-bottom: 1px solid #FFFFFF;
-    border-color: #C0CCE0;
+    border: none;
+    border-radius: 6px;
 }
 QTabBar::tab:hover:!selected {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                stop:0 #F7FAFD, stop:1 #ECF2F8);
+    background: rgba(0, 0, 0, 0.05);
     color: #1D1D1F;
 }
 
@@ -529,13 +524,12 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
     margin-bottom: 1px;
 }
 MacBreadcrumbBar {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                stop:0 #FFFFFF, stop:1 #F7FAFD);
-    border: 1px solid #D8DFE8;
+    background: transparent;
+    border: none;
     border-radius: 6px;
-    min-height: 28px;
-    max-height: 32px;
-    padding: 0px 4px;
+    min-height: 26px;
+    max-height: 30px;
+    padding: 0px 2px;
 }
 #StatusContainer {
     border-top: 1px solid #D8DFE8;
@@ -716,9 +710,8 @@ QTabWidget::tab-bar {
     alignment: left;
 }
 QTabWidget::pane {
-    border: 1px solid #38383A;
-    border-radius: 6px;
-    top: -1px;
+    border: none;
+    top: 0px;
     background: #1E1E1E;
 }
 QTabBar {
@@ -726,31 +719,27 @@ QTabBar {
     qproperty-drawBase: 0;
 }
 QTabBar::tab {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                stop:0 #2C2C2E, stop:1 #242426);
-    color: #98989D;
-    border: 1px solid #38383A;
-    border-bottom: 1px solid #38383A;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+    background: transparent;
+    color: #8E8E93;
+    border: none;
+    border-radius: 6px;
     min-width: 70px;
     max-width: 220px;
-    height: 24px;
-    padding: 1px 20px 1px 10px;
-    margin-right: 2px;
+    height: 25px;
+    padding: 2px 20px 2px 10px;
+    margin-right: 3px;
     font-size: 12.5px;
     font-weight: 500;
 }
 QTabBar::tab:selected {
-    background: #323234;
+    background: #2C2C2E;
     color: #F5F5F7;
     font-weight: 600;
-    border-bottom: 1px solid #323234;
-    border-color: #48484A;
+    border: none;
+    border-radius: 6px;
 }
 QTabBar::tab:hover:!selected {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                stop:0 #353538, stop:1 #2A2A2D);
+    background: rgba(255, 255, 255, 0.08);
     color: #F5F5F7;
 }
 
@@ -1143,13 +1132,12 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
     margin-bottom: 1px;
 }
 MacBreadcrumbBar {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                stop:0 #2A2A2C, stop:1 #202022);
-    border: 1px solid #38383A;
+    background: transparent;
+    border: none;
     border-radius: 6px;
-    min-height: 28px;
-    max-height: 32px;
-    padding: 0px 4px;
+    min-height: 26px;
+    max-height: 30px;
+    padding: 0px 2px;
 }
 #StatusContainer {
     border-top: 1px solid #38383A;
@@ -1306,12 +1294,26 @@ QPushButton#FKeyButton:pressed {
 _CLASSIC_TEMPLATE = """
 QTabWidget::tab-bar { alignment: left; }
 QTabWidget::pane {
-    border: 1px solid #D0D0D4;
-    border-radius: 4px;
-    top: -1px;
+    border: none;
+    top: 0px;
 }
 QTabBar::tab {
+    background: transparent;
+    color: #6E6E73;
+    border: none;
+    border-radius: 6px;
     padding: 2px 20px 2px 10px;
+    margin-right: 3px;
+}
+QTabBar::tab:selected {
+    background: #FFFFFF;
+    color: #1D1D1F;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+}
+QTabBar::tab:hover:!selected {
+    background: rgba(0, 0, 0, 0.05);
 }
 #DriveContainer {
     border-bottom: 1px solid #D0D0D4;
@@ -1353,12 +1355,26 @@ QToolTip {
 _DARK_EXTRA_TEMPLATE = """
 QTabWidget::tab-bar { alignment: left; }
 QTabWidget::pane {
-    border: 1px solid #3A3A3C;
-    border-radius: 4px;
-    top: -1px;
+    border: none;
+    top: 0px;
 }
 QTabBar::tab {
+    background: transparent;
+    color: #8E8E93;
+    border: none;
+    border-radius: 6px;
     padding: 2px 20px 2px 10px;
+    margin-right: 3px;
+}
+QTabBar::tab:selected {
+    background: #2C2C2E;
+    color: #F5F5F7;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+}
+QTabBar::tab:hover:!selected {
+    background: rgba(255, 255, 255, 0.08);
 }
 #DriveContainer {
     border-bottom: 1px solid #3A3A3C;
@@ -1400,12 +1416,26 @@ QToolTip {
 _LIGHT_EXTRA_TEMPLATE = """
 QTabWidget::tab-bar { alignment: left; }
 QTabWidget::pane {
-    border: 1px solid #D0D0D4;
-    border-radius: 4px;
-    top: -1px;
+    border: none;
+    top: 0px;
 }
 QTabBar::tab {
+    background: transparent;
+    color: #6E6E73;
+    border: none;
+    border-radius: 6px;
     padding: 2px 20px 2px 10px;
+    margin-right: 3px;
+}
+QTabBar::tab:selected {
+    background: #FFFFFF;
+    color: #1D1D1F;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+}
+QTabBar::tab:hover:!selected {
+    background: rgba(0, 0, 0, 0.05);
 }
 #DriveContainer {
     border-bottom: 1px solid #D0D0D4;

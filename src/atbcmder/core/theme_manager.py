@@ -519,9 +519,21 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
 
 /* Panel Horizontal Dividers & Containers */
 #DriveContainer {
-    border-bottom: 1px solid #D8DFE8;
-    padding-bottom: 3px;
-    margin-bottom: 1px;
+    border: none;
+    padding-bottom: 2px;
+    margin-bottom: 0px;
+}
+#DriveContainer QToolButton {
+    border: none;
+    background: transparent;
+    border-radius: 5px;
+    padding: 2px;
+}
+#DriveContainer QToolButton:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+#DriveContainer QToolButton:pressed {
+    background: rgba(0, 0, 0, 0.10);
 }
 MacBreadcrumbBar {
     background: transparent;
@@ -1127,9 +1139,21 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
 
 /* Panel Horizontal Dividers & Containers */
 #DriveContainer {
-    border-bottom: 1px solid #38383A;
-    padding-bottom: 3px;
-    margin-bottom: 1px;
+    border: none;
+    padding-bottom: 2px;
+    margin-bottom: 0px;
+}
+#DriveContainer QToolButton {
+    border: none;
+    background: transparent;
+    border-radius: 5px;
+    padding: 2px;
+}
+#DriveContainer QToolButton:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+#DriveContainer QToolButton:pressed {
+    background: rgba(255, 255, 255, 0.14);
 }
 MacBreadcrumbBar {
     background: transparent;
@@ -1316,9 +1340,21 @@ QTabBar::tab:hover:!selected {
     background: rgba(0, 0, 0, 0.05);
 }
 #DriveContainer {
-    border-bottom: 1px solid #D0D0D4;
-    padding-bottom: 3px;
-    margin-bottom: 1px;
+    border: none;
+    padding-bottom: 2px;
+    margin-bottom: 0px;
+}
+#DriveContainer QToolButton {
+    border: none;
+    background: transparent;
+    border-radius: 5px;
+    padding: 2px;
+}
+#DriveContainer QToolButton:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+#DriveContainer QToolButton:pressed {
+    background: rgba(0, 0, 0, 0.10);
 }
 #StatusContainer {
     border-top: 1px solid #D0D0D4;
@@ -1377,9 +1413,21 @@ QTabBar::tab:hover:!selected {
     background: rgba(255, 255, 255, 0.08);
 }
 #DriveContainer {
-    border-bottom: 1px solid #3A3A3C;
-    padding-bottom: 3px;
-    margin-bottom: 1px;
+    border: none;
+    padding-bottom: 2px;
+    margin-bottom: 0px;
+}
+#DriveContainer QToolButton {
+    border: none;
+    background: transparent;
+    border-radius: 5px;
+    padding: 2px;
+}
+#DriveContainer QToolButton:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+#DriveContainer QToolButton:pressed {
+    background: rgba(255, 255, 255, 0.14);
 }
 #StatusContainer {
     border-top: 1px solid #3A3A3C;
@@ -1438,9 +1486,21 @@ QTabBar::tab:hover:!selected {
     background: rgba(0, 0, 0, 0.05);
 }
 #DriveContainer {
-    border-bottom: 1px solid #D0D0D4;
-    padding-bottom: 3px;
-    margin-bottom: 1px;
+    border: none;
+    padding-bottom: 2px;
+    margin-bottom: 0px;
+}
+#DriveContainer QToolButton {
+    border: none;
+    background: transparent;
+    border-radius: 5px;
+    padding: 2px;
+}
+#DriveContainer QToolButton:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+#DriveContainer QToolButton:pressed {
+    background: rgba(0, 0, 0, 0.10);
 }
 #StatusContainer {
     border-top: 1px solid #D0D0D4;

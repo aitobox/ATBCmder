@@ -16,6 +16,22 @@ from atbcmder.ui.editor import EditorDialog, EditorWindow
 from atbcmder.ui.editor.window import EditorWindow as EditorWindowDirect
 
 
+@pytest.fixture(autouse=True)
+def auto_discard_editor_changes():
+    """Auto-answer 'Unsaved Changes' QMessageBox with Discard for every test.
+
+    Several tests (replace_all, regex replace, undo, etc.) leave the editor
+    in _is_dirty=True state and then call win.close() without patching the
+    save dialog.  Without this fixture the test session blocks on the native
+    QMessageBox.warning waiting for user input.
+    """
+    with patch(
+        "atbcmder.ui.editor.window.QMessageBox.warning",
+        return_value=QMessageBox.StandardButton.Discard,
+    ):
+        yield
+
+
 def test_editor_window_load_edit_and_save(tmp_path: Path, qtbot) -> None:
     f = tmp_path / "sample.py"
     f.write_text("def hello():\n    return 42\n", encoding="utf-8")

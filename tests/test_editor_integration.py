@@ -21,6 +21,22 @@ from atbcmder.ui.editor import (
 )
 from atbcmder.ui.editor.editor_dialog import EditorDialog as ED_Alias, EditorWindow as EW_Alias
 from atbcmder.ui.main_window import MainWindow
+from PySide6.QtWidgets import QMessageBox
+
+
+@pytest.fixture(autouse=True)
+def auto_discard_editor_changes():
+    """Auto-answer 'Unsaved Changes' QMessageBox with Discard for every test.
+
+    Tests that modify editor content and call ed.close() / win.close() without
+    a save-dialog patch would otherwise block the test session on a native dialog.
+    """
+    with patch(
+        "atbcmder.ui.editor.window.QMessageBox.warning",
+        return_value=QMessageBox.StandardButton.Discard,
+    ):
+        yield
+
 
 
 @pytest.fixture

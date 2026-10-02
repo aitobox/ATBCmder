@@ -2,12 +2,26 @@
 from __future__ import annotations
 
 from PySide6.QtGui import QFont, QTextCursor
-from PySide6.QtWidgets import QPlainTextEdit
+from PySide6.QtWidgets import QMessageBox, QPlainTextEdit
+from unittest.mock import patch
+
+import pytest
 
 from atbcmder.core.config import Config
 from atbcmder.ui.options.page_editor import EditorPage
 from atbcmder.ui.editor.code_editor import CodeEditorWidget
 from atbcmder.ui.editor.window import EditorWindow
+
+
+@pytest.fixture(autouse=True)
+def auto_discard_editor_changes():
+    """Auto-answer 'Unsaved Changes' QMessageBox with Discard for every test."""
+    with patch(
+        "atbcmder.ui.editor.window.QMessageBox.warning",
+        return_value=QMessageBox.StandardButton.Discard,
+    ):
+        yield
+
 
 
 def test_editor_page_save_and_load(qtbot):

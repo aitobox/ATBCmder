@@ -204,12 +204,20 @@ class DiffEditor(QPlainTextEdit):
         return self.toPlainText().split("\n")
 
     def set_lines(self, lines: list[str], hunks: list[DiffHunk], active_idx: int = -1) -> None:
-        """Load lines and apply diff highlighting without setting modified flag."""
+        """Load lines and apply diff highlighting without setting modified flag.
+
+        _suppress_modified is held for the entire operation — setPlainText can
+        post a deferred textChanged event that fires after the suppress window
+        closes.  Keeping it active through apply_hunks ensures no stray signal
+        marks the editor dirty right after a programmatic load.
+        """
         self._suppress_modified = True
-        self.setPlainText("\n".join(lines))
-        self._suppress_modified = False
-        self.set_modified(False)
-        self.apply_hunks(hunks, active_idx=active_idx)
+        try:
+            self.setPlainText("\n".join(lines))
+            self.apply_hunks(hunks, active_idx=active_idx)
+        finally:
+            self._suppress_modified = False
+            self.set_modified(False)
 
     def apply_hunks(self, hunks: list[DiffHunk], active_idx: int = -1) -> None:
         """Apply diff highlighting to the current text, giving active_idx distinct emphasis."""

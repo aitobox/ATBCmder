@@ -5491,18 +5491,35 @@ class MainWindow(QMainWindow):
         self._build_favorites_menu()
 
     def cmd_MainFontZoomIn(self) -> None:
-        size = self._cfg.get("view", "font_size", default=13)
-        self._cfg.set("view", "font_size", size + 1)
-        font = self.font()
-        font.setPointSize(size + 1)
-        self.setFont(font)
+        size = self._cfg.get("ui", "font_size", default=14)
+        new_size = min(size + 1, 32)
+        self._cfg.set("ui", "font_size", new_size)
+        self._cfg.set("view", "font_size", new_size)
+        self._cfg.save()
+        app = QApplication.instance()
+        if app is not None:
+            font = app.font()
+            font.setPointSize(new_size)
+            app.setFont(font)
+        else:
+            font = self.font()
+            font.setPointSize(new_size)
+            self.setFont(font)
 
     def cmd_MainFontZoomOut(self) -> None:
-        size = self._cfg.get("view", "font_size", default=13)
-        if size > 6:
-            self._cfg.set("view", "font_size", size - 1)
+        size = self._cfg.get("ui", "font_size", default=14)
+        new_size = max(size - 1, 8)
+        self._cfg.set("ui", "font_size", new_size)
+        self._cfg.set("view", "font_size", new_size)
+        self._cfg.save()
+        app = QApplication.instance()
+        if app is not None:
+            font = app.font()
+            font.setPointSize(new_size)
+            app.setFont(font)
+        else:
             font = self.font()
-            font.setPointSize(size - 1)
+            font.setPointSize(new_size)
             self.setFont(font)
 
     def cmd_HorizontalFilePanels(self, checked: bool | None = None) -> None:

@@ -15,6 +15,9 @@ import sys
 import types
 import unittest
 from unittest.mock import MagicMock, patch, PropertyMock
+from PySide6.QtWidgets import QApplication
+
+_qapp = QApplication.instance() or QApplication(sys.argv[:1])
 
 
 # ---------------------------------------------------------------------------
@@ -288,6 +291,148 @@ class TestApplyToolbarAppearanceBarSize(unittest.TestCase):
         mock_cfg = _make_cfg(cfg_overrides)
         bar_size = mock_cfg.get("toolbar", "bar_size", default=24)
         self.assertEqual(bar_size + 8, 32)
+
+
+# ---------------------------------------------------------------------------
+# 6. Font Zoom Unification uses ui.font_size
+# ---------------------------------------------------------------------------
+
+class TestFontZoomUnification(unittest.TestCase):
+    """cmd_MainFontZoomIn/Out should update ui.font_size and call QApplication.setFont()."""
+
+    def test_zoom_in_increments_ui_font_size(self):
+        from atbcmder.ui.main_window import MainWindow
+
+        win = MainWindow.__new__(MainWindow)
+        win._cfg = MagicMock()
+        win._cfg.get.return_value = 14
+        win.font = MagicMock()
+
+        with patch("atbcmder.ui.main_window.QApplication.instance") as mock_app_inst:
+            mock_app = MagicMock()
+            mock_font = MagicMock()
+            mock_app.font.return_value = mock_font
+            mock_app_inst.return_value = mock_app
+
+            win.cmd_MainFontZoomIn()
+
+            win._cfg.set.assert_any_call("ui", "font_size", 15)
+            win._cfg.save.assert_called_once()
+            mock_font.setPointSize.assert_called_with(15)
+            mock_app.setFont.assert_called_with(mock_font)
+
+    def test_zoom_out_decrements_ui_font_size(self):
+        from atbcmder.ui.main_window import MainWindow
+
+        win = MainWindow.__new__(MainWindow)
+        win._cfg = MagicMock()
+        win._cfg.get.return_value = 14
+        win.font = MagicMock()
+
+        with patch("atbcmder.ui.main_window.QApplication.instance") as mock_app_inst:
+            mock_app = MagicMock()
+            mock_font = MagicMock()
+            mock_app.font.return_value = mock_font
+            mock_app_inst.return_value = mock_app
+
+            win.cmd_MainFontZoomOut()
+
+            win._cfg.set.assert_any_call("ui", "font_size", 13)
+            win._cfg.save.assert_called_once()
+            mock_font.setPointSize.assert_called_with(13)
+            mock_app.setFont.assert_called_with(mock_font)
+
+
+# ---------------------------------------------------------------------------
+# 7. Packer settings wiring
+# ---------------------------------------------------------------------------
+
+class TestPackerSettingsWiring(unittest.TestCase):
+    """ArchiveDialog should initialize from packer config settings."""
+
+    def test_archive_dialog_reads_default_format_and_level(self):
+        mock_cfg = _make_cfg({
+            "packer.default_format": "tar.gz",
+            "packer.default_level": 9,
+            "packer.overwrite_on_extract": True,
+        })
+        with patch("atbcmder.core.config.Config", return_value=mock_cfg):
+            from atbcmder.ui.archive_dlg import ArchiveDialog
+            with patch.object(ArchiveDialog, "_load_preview"):
+                dlg = ArchiveDialog(["file1.txt"], "/tmp", extract_mode=False)
+                self.assertTrue(dlg.archive_input.text().endswith(".tar.gz"))
+                self.assertEqual(dlg.format_combo.currentText(), "TAR.GZ")
+                self.assertEqual(dlg.level_combo.currentIndex(), 3)  # Maximum
+                dlg.close()
+
+    def test_extract_worker_reads_overwrite_default(self):
+        mock_cfg = _make_cfg({
+            "packer.overwrite_on_extract": True,
+        })
+        with patch("atbcmder.core.config.Config", return_value=mock_cfg):
+            from atbcmder.ui.archive_dlg import ArchiveDialog
+            with patch.object(ArchiveDialog, "_load_preview"), \
+                 patch("atbcmder.ui.archive_dlg.ExtractWorker") as mock_worker_cls:
+                dlg = ArchiveDialog(["test.zip"], "/tmp", extract_mode=True)
+                dlg._on_start()
+                mock_worker_cls.assert_called_once_with(
+                    "test.zip", "/tmp", password=None, overwrite_by_default=True
+                )
+                dlg.close()
+
+
+# ---------------------------------------------------------------------------
+# 8. Editor auto_indent setting
+# ---------------------------------------------------------------------------
+
+class TestEditorAutoIndent(unittest.TestCase):
+    """CodeEditorWidget should respect editor.auto_indent config."""
+
+    def test_auto_indent_disabled_inserts_plain_newline(self):
+        mock_cfg = _make_cfg({
+            "editor.auto_indent": False,
+        })
+        with patch("atbcmder.core.config.Config", return_value=mock_cfg):
+            from atbcmder.ui.editor.code_editor import CodeEditorWidget
+            editor = CodeEditorWidget()
+            editor.setPlainText("    def foo():")
+            # Move cursor to end of document
+            cursor = editor.textCursor()
+            cursor.movePosition(cursor.MoveOperation.End)
+            editor.setTextCursor(cursor)
+
+            # Trigger Return key
+            from PySide6.QtGui import QKeyEvent
+            from PySide6.QtCore import QEvent, Qt
+            key_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Return, Qt.KeyboardModifier.NoModifier)
+            editor.keyPressEvent(key_event)
+
+            lines = editor.toPlainText().split("\n")
+            self.assertEqual(len(lines), 2)
+            self.assertEqual(lines[1], "")  # No auto-indentation
+
+
+# ---------------------------------------------------------------------------
+# 9. Viewer max_text_width wrapping
+# ---------------------------------------------------------------------------
+
+class TestViewerMaxTextWidth(unittest.TestCase):
+    """CodeViewerWidget should wrap lines exceeding _max_text_width."""
+
+    def test_long_line_wrapped(self):
+        mock_cfg = _make_cfg({
+            "viewer.max_text_width": 20,
+        })
+        with patch("atbcmder.core.config.Config", return_value=mock_cfg):
+            from atbcmder.ui.universal_viewer.code_viewer import CodeViewerWidget
+            viewer = CodeViewerWidget()
+            long_text = "a" * 50
+            viewer.setPlainText(long_text)
+            lines = viewer.toPlainText().split("\n")
+            self.assertEqual(len(lines), 3)
+            self.assertEqual(len(lines[0]), 20)
+            self.assertEqual(len(lines[1]), 20)
+            self.assertEqual(len(lines[2]), 10)
 
 
 if __name__ == "__main__":

@@ -39,6 +39,7 @@ class CodeEditorWidget(CodeViewerWidget):
 
         # Pygments syntax highlighter
         self.highlighter: PygmentsHighlighter = PygmentsHighlighter(self.document())
+        self.apply_editor_settings()
 
     def apply_editor_settings(self, cfg: Any = None) -> None:
         """Apply editor configuration options from settings dialog."""
@@ -74,6 +75,7 @@ class CodeEditorWidget(CodeViewerWidget):
         word_wrap = bool(cfg.get("editor", "word_wrap", default=False))
         self.toggle_word_wrap(word_wrap)
 
+        self._auto_indent = bool(cfg.get("editor", "auto_indent", default=True))
         self._find_word_at_cursor = bool(cfg.get("editor", "find_word_at_cursor", default=True))
         self._wait_time_ms = int(cfg.get("editor", "wait_time_ms", default=2000))
 
@@ -395,7 +397,10 @@ class CodeEditorWidget(CodeViewerWidget):
         # Enter / Return -> auto-indent newline
         if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
             if modifiers in (Qt.KeyboardModifier.NoModifier, Qt.KeyboardModifier.KeypadModifier):
-                self.auto_indent_newline()
+                if getattr(self, "_auto_indent", True):
+                    self.auto_indent_newline()
+                else:
+                    self.insertPlainText("\n")
                 event.accept()
                 return
 

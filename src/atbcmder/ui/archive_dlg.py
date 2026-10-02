@@ -90,11 +90,12 @@ class ExtractWorker(QThread):
     finished_extract = Signal(bool, str)
     conflict_detected = Signal(str)
 
-    def __init__(self, archive_path: str, dest_dir: str, password: str = None) -> None:
+    def __init__(self, archive_path: str, dest_dir: str, password: str = None, overwrite_by_default: bool = False) -> None:
         super().__init__()
         self.archive_path = archive_path
         self.dest_dir = dest_dir
         self.password = password
+        self.overwrite_by_default = overwrite_by_default
         self._cancelled = False
         self._mutex = QMutex()
         self._cond = QWaitCondition()
@@ -120,7 +121,7 @@ class ExtractWorker(QThread):
                 total = len(members)
                 
                 skip_all = False
-                overwrite_all = False
+                overwrite_all = self.overwrite_by_default
                 
                 approved_members = []
                 for idx, member in enumerate(members):
@@ -254,8 +255,28 @@ class ArchiveDialog(QDialog):
             
             self._load_preview(sources[0] if sources else "")
         else:
+            from atbcmder.core.config import Config
+            cfg = Config()
+            default_fmt = cfg.get("packer", "default_format", default="zip").lower()
+            default_lvl = int(cfg.get("packer", "default_level", default=5))
+
+            fmt_map = {
+                "zip": ("ZIP", ".zip"),
+                "tar": ("TAR", ".tar"),
+                "tar.gz": ("TAR.GZ", ".tar.gz"),
+                "tgz": ("TAR.GZ", ".tar.gz"),
+                "tar.bz2": ("TAR.BZ2", ".tar.bz2"),
+                "tbz2": ("TAR.BZ2", ".tar.bz2"),
+                "tar.xz": ("TAR.XZ", ".tar.xz"),
+                "txz": ("TAR.XZ", ".tar.xz"),
+                "7z": ("7Z", ".7z"),
+            }
+            fmt_label, ext = fmt_map.get(default_fmt, ("ZIP", ".zip"))
+            if fmt_label == "7Z" and not is_7z_supported():
+                fmt_label, ext = ("ZIP", ".zip")
+
             default_name = os.path.basename(sources[0]) if sources else "archive"
-            default_archive = os.path.join(dest_dir, f"{default_name}.zip")
+            default_archive = os.path.join(dest_dir, f"{default_name}{ext}")
             self.archive_input.setText(default_archive)
             self.label_create_archive = QLabel(tr("Create archive file:"))
             io_form.addRow(self.label_create_archive, archive_layout)
@@ -264,6 +285,9 @@ class ArchiveDialog(QDialog):
             formats = ["ZIP", "TAR", "TAR.GZ", "TAR.BZ2", "TAR.XZ"]
             if is_7z_supported(): formats.append("7Z")
             self.format_combo.addItems(formats)
+            fmt_idx = self.format_combo.findText(fmt_label)
+            if fmt_idx >= 0:
+                self.format_combo.setCurrentIndex(fmt_idx)
             self.format_combo.currentIndexChanged.connect(self._on_format_changed)
             self.label_format = QLabel(tr("Archive Format:"))
             io_form.addRow(self.label_format, self.format_combo)
@@ -277,6 +301,16 @@ class ArchiveDialog(QDialog):
                 tr("Fast"),
                 tr("Maximum"),
             ])
+            # Map default_lvl (0=Store, 1-3=Fast, 4-7=Normal, 8-9=Maximum)
+            if default_lvl == 0:
+                lvl_idx = 1
+            elif 1 <= default_lvl <= 3:
+                lvl_idx = 2
+            elif default_lvl >= 8:
+                lvl_idx = 3
+            else:
+                lvl_idx = 0
+            self.level_combo.setCurrentIndex(lvl_idx)
             self.label_level = QLabel(tr("Compression Level:"))
             io_form.addRow(self.label_level, self.level_combo)
 
@@ -371,7 +405,14 @@ class ArchiveDialog(QDialog):
             pwd = self.password_input.text()
             if pwd == "": pwd = None
             self.status_lbl.setText(tr("Extracting archive..."))
-            self.worker = ExtractWorker(self.archive_input.text(), self.dest_input.text(), password=pwd)
+            from atbcmder.core.config import Config
+            overwrite_default = bool(Config().get("packer", "overwrite_on_extract", default=False))
+            self.worker = ExtractWorker(
+                self.archive_input.text(),
+                self.dest_input.text(),
+                password=pwd,
+                overwrite_by_default=overwrite_default,
+            )
             self.worker.conflict_detected.connect(self._on_conflict_detected)
             self.worker.progress.connect(self._on_progress)
             self.worker.finished_extract.connect(self._on_worker_finished)

@@ -75,14 +75,22 @@ fi
 mkdir -p "$OUTPUT_DIR"
 
 # Nuitka 编译命令
-    # Prepare optional Nuitka arguments for EPUB support
+    # Prepare optional Nuitka arguments for EPUB support (default: lightweight without WebEngine)
+    BUILD_WEBENGINE="${BUILD_WEBENGINE:-0}"
     EPUB_ARGS=()
     # Always include ebooklib because it's tiny and required for the fallback SimpleEpubPanel
     EPUB_ARGS+=( "--include-package=ebooklib" )
 
-    if [ "${BUILD_WEBENGINE:-1}" = "0" ]; then
+    if [ "$BUILD_WEBENGINE" = "0" ]; then
+        echo "   -> Excluding PySide6.QtWebEngine* to build a lightweight bundle (saves ~120MB package & ~100MB RAM)..."
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
+    fi
+
+    # Parallel compiler jobs control
+    EXTRA_BUILD_ARGS=()
+    if [ -n "${NUITKA_JOBS:-}" ]; then
+        EXTRA_BUILD_ARGS+=( "--jobs=$NUITKA_JOBS" )
     fi
 
     export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
@@ -93,10 +101,18 @@ PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --macos-app-icon="$ICON_PATH" \
     --macos-app-name="$APP_NAME" \
     --macos-app-version="$APP_VERSION" \
-    --enable-plugin=pyside6 \
     --macos-disable-console \
+    --deployment \
+    --lto=yes \
+    --python-flag=-O \
+    --python-flag=no_docstrings \
+    --enable-plugin=pyside6 \
     --include-qt-plugins=sensible,multimedia \
     --noinclude-qt-translations \
+    --noinclude-pytest-mode=nofollow \
+    --noinclude-unittest-mode=nofollow \
+    --noinclude-IPython-mode=nofollow \
+    --noinclude-setuptools-mode=nofollow \
     --include-package-data=atbcmder \
     --include-package-data=pypinyin \
     --include-package-data=qdarktheme \
@@ -120,18 +136,22 @@ PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --include-package=pygments \
     --include-package=mutagen \
     --include-package=yaml \
-    --include-package=docx \
-    --include-package=pptx \
     --include-package=openpyxl \
     --include-package=xlrd \
     --include-package=defusedxml \
     --include-data-dir=src/atbcmder/resources=atbcmder/resources \
     --include-data-dir=src/atbcmder/locale=atbcmder/locale \
     --include-data-dir=resource=resource \
-        "${EPUB_ARGS[@]}" \
+    "${EPUB_ARGS[@]}" \
+    "${EXTRA_BUILD_ARGS[@]}" \
+    --nofollow-import-to="*.tests" \
+    --nofollow-import-to="*.testing" \
+    --nofollow-import-to=numpy.tests \
+    --nofollow-import-to=numpy.typing.tests \
+    --nofollow-import-to=fsspec.tests \
     --nofollow-import-to=fitz \
     --nofollow-import-to=pymupdf \
-        --nofollow-import-to=pytest \
+    --nofollow-import-to=pytest \
     --nofollow-import-to=atbcmder.core.upgrade_manager \
     --nofollow-import-to=atbcmder.ui.upgrade_dialog \
     --output-dir="$OUTPUT_DIR" \

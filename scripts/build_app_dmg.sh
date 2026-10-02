@@ -146,15 +146,22 @@ build_single_arch() {
     # ==========================================
     echo "🛠️  [1/5] Compiling $APP_NAME (${TARGET_ARCH}) using Nuitka..."
 
-    # Prepare optional Nuitka arguments for EPUB support
+    # Prepare optional Nuitka arguments for EPUB support (default: lightweight without WebEngine)
+    BUILD_WEBENGINE="${BUILD_WEBENGINE:-0}"
     EPUB_ARGS=()
     # Always include ebooklib because it's tiny and required for the fallback SimpleEpubPanel
     EPUB_ARGS+=( "--include-package=ebooklib" )
 
-    if [ "${BUILD_WEBENGINE:-1}" = "0" ]; then
-        echo "   -> Excluding PySide6.QtWebEngine* to build a lightweight DMG..."
+    if [ "$BUILD_WEBENGINE" = "0" ]; then
+        echo "   -> Excluding PySide6.QtWebEngine* to build a lightweight DMG (saves ~120MB package & ~100MB RAM)..."
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
+    fi
+
+    # Parallel compiler jobs control
+    EXTRA_BUILD_ARGS=()
+    if [ -n "${NUITKA_JOBS:-}" ]; then
+        EXTRA_BUILD_ARGS+=( "--jobs=$NUITKA_JOBS" )
     fi
     export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
     PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
@@ -164,9 +171,18 @@ build_single_arch() {
         --macos-app-name="$APP_NAME" \
         --macos-app-version="$APP_VERSION" \
         --macos-target-arch="$TARGET_ARCH" \
+        --macos-disable-console \
+        --deployment \
+        --lto=yes \
+        --python-flag=-O \
+        --python-flag=no_docstrings \
         --enable-plugin=pyside6 \
         --include-qt-plugins=sensible,multimedia \
         --noinclude-qt-translations \
+        --noinclude-pytest-mode=nofollow \
+        --noinclude-unittest-mode=nofollow \
+        --noinclude-IPython-mode=nofollow \
+        --noinclude-setuptools-mode=nofollow \
         --include-package-data=atbcmder \
         --include-package-data=pypinyin \
         --include-package-data=qdarktheme \
@@ -190,8 +206,6 @@ build_single_arch() {
         --include-package=pygments \
         --include-package=mutagen \
         --include-package=yaml \
-        --include-package=docx \
-        --include-package=pptx \
         --include-package=openpyxl \
         --include-package=xlrd \
         --include-package=defusedxml \
@@ -199,6 +213,12 @@ build_single_arch() {
         --include-data-dir=src/atbcmder/locale=atbcmder/locale \
         --include-data-dir=resource=resource \
         "${EPUB_ARGS[@]}" \
+        "${EXTRA_BUILD_ARGS[@]}" \
+        --nofollow-import-to="*.tests" \
+        --nofollow-import-to="*.testing" \
+        --nofollow-import-to=numpy.tests \
+        --nofollow-import-to=numpy.typing.tests \
+        --nofollow-import-to=fsspec.tests \
         --nofollow-import-to=fitz \
         --nofollow-import-to=pymupdf \
         --nofollow-import-to=pytest \

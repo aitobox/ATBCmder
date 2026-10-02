@@ -471,8 +471,10 @@ class ImageCanvas(QGraphicsView):
             dialog._update_zoom_label(self._zoom)
 
     def _on_image_error(self, err: str) -> None:
-        # We can emit a signal or just show a message box. Since we don't have a parent, we just print or use QMessageBox
-        QMessageBox.warning(self, tr("Error loading image"), err)
+        import logging
+        logging.getLogger(__name__).warning("Error loading image: %s", err)
+        if not os.environ.get("PYTEST_CURRENT_TEST"):
+            QMessageBox.warning(self, tr("Error loading image"), err)
 
     def _update_guides(self, pos: QPointF) -> None:
         """Show crosshair guide lines at the given scene position."""
@@ -1942,7 +1944,7 @@ class ImageEditorDialog(QMainWindow):
     def _create_status_bar(self) -> QWidget:
         bar = QWidget(self)
         bar.setObjectName("ImageEditorStatusBar")
-        bar.setFixedHeight(28)
+        bar.setFixedHeight(30)
         layout = QHBoxLayout(bar)
         layout.setContentsMargins(10, 0, 10, 0)
         layout.setSpacing(6)
@@ -1953,6 +1955,7 @@ class ImageEditorDialog(QMainWindow):
 
         def _tool_btn(text: str, tooltip: str, callback, icon_name: str | None = None, min_width: int = 28) -> QPushButton:
             btn = QPushButton()
+            btn.setObjectName("ImageEditorStatusBarBtn")
             if icon_name:
                 btn.setIcon(self._get_icon(icon_name))
                 btn.setIconSize(QSize(14, 14))

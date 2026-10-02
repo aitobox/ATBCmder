@@ -778,6 +778,28 @@ QPushButton#FKeyButton:pressed {
     border-top: 1px solid #D8DFE8;
     font-size: 11px;
 }
+#ImageEditorStatusBar QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #FFFFFF, stop:1 #F5F8FC);
+    color: #1D1D1F;
+    border: 1px solid #D0D8E4;
+    border-radius: 4px;
+    padding: 0 4px;
+    min-height: 0px;
+    max-height: 22px;
+    height: 22px;
+    font-size: 11px;
+    font-weight: 500;
+}
+#ImageEditorStatusBar QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #FAFCFF, stop:1 #EDF3FA);
+    border-color: #8EBCEB;
+}
+#ImageEditorStatusBar QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #E0ECF8, stop:1 #D2E3F4);
+}
 """
 
 _STYLISH_DARK_TEMPLATE = """
@@ -1495,6 +1517,28 @@ QPushButton#FKeyButton:pressed {
     background-color: #242426;
     border-top: 1px solid #38383A;
     font-size: 11px;
+}
+#ImageEditorStatusBar QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #3A3A3C, stop:1 #323234);
+    color: #F5F5F7;
+    border: 1px solid #48484A;
+    border-radius: 4px;
+    padding: 0 4px;
+    min-height: 0px;
+    max-height: 22px;
+    height: 22px;
+    font-size: 11px;
+    font-weight: 500;
+}
+#ImageEditorStatusBar QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #444446, stop:1 #3C3C3E);
+    border-color: #5A5A5C;
+}
+#ImageEditorStatusBar QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2C2C2E, stop:1 #242426);
 }
 """
 

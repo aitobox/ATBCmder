@@ -182,6 +182,8 @@ class FileViewPage(BaseOptionsPage):
         cfg.set("view", "new_files_position", self._new_combo.currentData())
         cfg.set("view", "updated_files_position", self._updated_combo.currentData())
         cfg.set("view", "datetime_format_long", self._datetime_edit.text())
+        # Also keep the legacy date_format in sync so older code paths stay consistent.
+        cfg.set("view", "date_format", self._datetime_edit.text())
         cfg.set("view", "datetime_format_sync", self._sync_dt_edit.text())
         cfg.set("view", "auto_fit_mode", self._autofit_mode_combo.currentData())
         cfg.set("view", "auto_fit_padding", float(self._padding_spin.value()))

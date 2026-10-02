@@ -173,7 +173,11 @@ class FileEntry:
     def mtime_str(self) -> str:
         if self.mtime == 0:
             return ""
-        fmt = Config().get("view", "date_format", default="%Y-%m-%d %H:%M")
+        # Prefer the user-configurable long format; fall back to the short date_format.
+        fmt = (
+            Config().get("view", "datetime_format_long", default="")
+            or Config().get("view", "date_format", default="%Y-%m-%d %H:%M")
+        )
         return datetime.datetime.fromtimestamp(self.mtime).strftime(fmt)
 
     @property
@@ -2191,6 +2195,7 @@ class FileSystemModel(QAbstractTableModel):
         folder_mode: str = cfg.get("view", "sort_folder_mode", default="folders_first")
         sort_natural: bool = cfg.get("view", "sort_natural", default=False)
         sort_case: bool = cfg.get("view", "sort_case_sensitive", default=False)
+        sort_special: bool = cfg.get("view", "sort_special", default=False)
 
         def _dir_prefix(e: FileEntry) -> int:
             """Return type-grouping prefix based on folder_mode setting.
@@ -2209,8 +2214,25 @@ class FileSystemModel(QAbstractTableModel):
             return (1 - p) if reverse else p
 
         def _name_key(name: str):
-            """Return a sort key for a filename obeying sort_natural and sort_case."""
+            """Return a sort key for a filename obeying sort_natural, sort_case, sort_special.
+
+            sort_special mirrors DC's SORT_STRINGSORT: punctuation / special characters
+            are sorted *before* alphanumeric characters when enabled.  We implement this
+            by prepending a tuple of (is_special_char, char) pairs so that any character
+            outside [a-z0-9] sorts first in the collation order.
+            """
             s = name if sort_case else name.lower()
+            if sort_special:
+                # Build a key where special chars sort before letters/digits.
+                # Encode each char as (0, ch) if it's a special char, (1, ch) otherwise,
+                # so special-character names bubble to the top (ascending).
+                special_key = tuple(
+                    (0, c) if not (c.isalnum() or c == " ") else (1, c)
+                    for c in s
+                )
+                if sort_natural:
+                    return (special_key, FileSystemModel._natural_sort_key(s))
+                return (special_key, s)
             if sort_natural:
                 return FileSystemModel._natural_sort_key(s)
             return s

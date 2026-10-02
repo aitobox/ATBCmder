@@ -85,11 +85,13 @@ def _format_file_size(size: int) -> str:
 
 
 def _format_mtime(mtime: float) -> str:
-    """Format Unix timestamp as YYYY-MM-DD HH:MM:SS."""
+    """Format Unix timestamp using the user-configured sync-dirs datetime format."""
     if mtime <= 0:
         return ""
+    from atbcmder.core.config import Config
+    fmt = Config().get("view", "datetime_format_sync", default="%Y.%m.%d %H:%M:%S")
     dt = datetime.datetime.fromtimestamp(mtime)
-    return dt.strftime("%Y-%m-%d %H:%M:%S")
+    return dt.strftime(fmt)
 
 
 class SyncCompareWorker(QThread):

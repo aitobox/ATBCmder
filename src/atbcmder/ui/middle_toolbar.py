@@ -370,19 +370,24 @@ class MiddleToolBarWidget(QWidget):
 
     def apply_appearance(self, cfg) -> None:
         self._last_cfg = cfg
-        button_size = cfg.get("middle_toolbar", "button_size", default=24)
+        # Prefer bar_size (set by the Toolbar settings page); fall back to the legacy
+        # button_size key that was used before the settings page was unified.
+        bar_size = cfg.get("middle_toolbar", "bar_size", default=None)
+        if bar_size is None:
+            bar_size = cfg.get("middle_toolbar", "button_size", default=24)
+        bar_size = int(bar_size)
         icon_size = cfg.get("middle_toolbar", "icon_size", default=16)
         flat_buttons = cfg.get("middle_toolbar", "flat_buttons", default=True)
         show_captions = cfg.get("middle_toolbar", "show_captions", default=False)
 
         if self._is_horizontal_panels:
-            self.setFixedHeight(button_size + 10)
+            self.setFixedHeight(bar_size + 10)
             self.setMinimumWidth(100)
             self.setMaximumWidth(16777215)
             self.setMinimumHeight(0)
-            self.setMaximumHeight(button_size + 10)
+            self.setMaximumHeight(bar_size + 10)
         else:
-            w = button_size + 10
+            w = bar_size + 10
             self.setFixedWidth(w)
             self.setMinimumHeight(100)
             self.setMaximumHeight(16777215)
@@ -396,7 +401,7 @@ class MiddleToolBarWidget(QWidget):
             w = item.widget()
             if isinstance(w, QToolButton):
                 w.setIconSize(QSize(icon_size, icon_size))
-                w.setFixedSize(QSize(button_size, button_size))
+                w.setFixedSize(QSize(bar_size, bar_size))
                 w.setToolButtonStyle(
                     Qt.ToolButtonStyle.ToolButtonTextUnderIcon if show_captions
                     else Qt.ToolButtonStyle.ToolButtonIconOnly)

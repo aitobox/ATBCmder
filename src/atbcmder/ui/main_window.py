@@ -1331,6 +1331,10 @@ class MainWindow(QMainWindow):
         icon_size = self._cfg.get("toolbar", "icon_size", default=24)
         self.main_toolbar.setIconSize(QSize(icon_size, icon_size))
 
+        bar_size = self._cfg.get("toolbar", "bar_size", default=24)
+        self.main_toolbar.setMinimumHeight(bar_size + 8)
+        self.main_toolbar.setMaximumHeight(bar_size + 8)
+
         show_captions = self._cfg.get("toolbar", "show_captions", default=False)
         if show_captions:
             self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
@@ -4462,6 +4466,19 @@ class MainWindow(QMainWindow):
             view = panel.current_view()
             if view is not None and hasattr(view, "_apply_column_widths"):
                 view._apply_column_widths()
+
+        # Apply global font size change immediately — no restart required.
+        font_size = self._cfg.get("ui", "font_size", default=14)
+        app = QApplication.instance()
+        if app is not None:
+            font = app.font()
+            if font.pointSize() != font_size:
+                font.setPointSize(font_size)
+                app.setFont(font)
+
+        # Refresh toolbar appearance (icon size, bar size, flat buttons, captions).
+        self.apply_toolbar_appearance()
+        self.apply_middle_toolbar_appearance()
 
     def cmd_Options(self, initial_page: str = None) -> None:
         dlg = OptionsDialog(self)

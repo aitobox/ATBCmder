@@ -4,7 +4,7 @@ from unittest.mock import patch, MagicMock
 from PySide6.QtWidgets import QApplication
 from atbcmder.core.theme_manager import (
     ThemeManager, CLASSIC_QSS, STYLISH_QSS, STYLISH_LIGHT_QSS, STYLISH_DARK_QSS,
-    DARK_EXTRA_QSS, LIGHT_EXTRA_QSS, create_dark_palette,
+    DARK_EXTRA_QSS, LIGHT_EXTRA_QSS, create_dark_palette, create_light_palette,
 )
 
 
@@ -209,5 +209,85 @@ def test_spinbox_widget_render(qtbot, qapp: QApplication) -> None:
     assert dspin.value() > 1.5
 
 
+def test_theme_manager_apple_tooltip_style(qapp: QApplication) -> None:
+    """Verify Apple macOS capsule pill tooltip styling and palette across themes."""
+    from PySide6.QtGui import QPalette
+
+    # Verify palettes
+    dark_pal = create_dark_palette()
+    assert dark_pal.color(QPalette.ColorRole.ToolTipBase).name().upper() == "#2C2C2E"
+    assert dark_pal.color(QPalette.ColorRole.ToolTipText).name().upper() == "#F5F5F7"
+
+    light_pal = create_light_palette()
+    assert light_pal.color(QPalette.ColorRole.ToolTipBase).name().upper() == "#FFFFFF"
+    assert light_pal.color(QPalette.ColorRole.ToolTipText).name().upper() == "#1D1D1F"
+
+    # Verify light themes have white capsule pill
+    for qss_name, qss in [
+        ("STYLISH_LIGHT_QSS", STYLISH_LIGHT_QSS),
+        ("CLASSIC_QSS", CLASSIC_QSS),
+        ("LIGHT_EXTRA_QSS", LIGHT_EXTRA_QSS),
+    ]:
+        assert "QToolTip {" in qss, f"{qss_name} missing QToolTip rule"
+        assert "background-color: #FFFFFF;" in qss, f"{qss_name} missing white background"
+        assert "color: #1D1D1F;" in qss, f"{qss_name} missing dark text color"
+        assert "border: 1px solid rgba(0, 0, 0, 0.15);" in qss, f"{qss_name} missing border"
+        assert "border-radius: 12px;" in qss, f"{qss_name} missing 12px capsule radius"
+        assert "padding: 4px 12px;" in qss, f"{qss_name} missing compact padding"
+        assert "qproperty-margin: 0;" in qss, f"{qss_name} missing qproperty-margin: 0"
+        assert "qproperty-alignment: AlignCenter;" in qss, f"{qss_name} missing qproperty-alignment"
+        assert "font-size: 13px;" in qss, f"{qss_name} missing 13px font size"
+        assert "font-weight: 500;" in qss, f"{qss_name} missing 500 font weight"
+        assert "SF Pro Text" in qss, f"{qss_name} missing SF Pro Text font"
+
+    # Verify dark themes have dark capsule pill
+    for qss_name, qss in [
+        ("STYLISH_DARK_QSS", STYLISH_DARK_QSS),
+        ("DARK_EXTRA_QSS", DARK_EXTRA_QSS),
+    ]:
+        assert "QToolTip {" in qss, f"{qss_name} missing QToolTip rule"
+        assert "background-color: #2C2C2E;" in qss, f"{qss_name} missing dark background"
+        assert "color: #F5F5F7;" in qss, f"{qss_name} missing light text color"
+        assert "border: 1px solid rgba(255, 255, 255, 0.16);" in qss, f"{qss_name} missing border"
+        assert "border-radius: 12px;" in qss, f"{qss_name} missing 12px capsule radius"
+        assert "padding: 4px 12px;" in qss, f"{qss_name} missing compact padding"
+        assert "qproperty-margin: 0;" in qss, f"{qss_name} missing qproperty-margin: 0"
+        assert "qproperty-alignment: AlignCenter;" in qss, f"{qss_name} missing qproperty-alignment"
+        assert "font-size: 13px;" in qss, f"{qss_name} missing 13px font size"
+        assert "font-weight: 500;" in qss, f"{qss_name} missing 500 font weight"
+        assert "SF Pro Text" in qss, f"{qss_name} missing SF Pro Text font"
+
+    # Verify ThemeManager eventFilter enables WA_TranslucentBackground on tooltip
+    # and positions tooltip cleanly below the target widget
+    from PySide6.QtWidgets import QLabel, QPushButton
+    from PySide6.QtGui import QHelpEvent
+    from PySide6.QtCore import QPoint, QRect, QEvent, Qt
+
+    manager = ThemeManager.instance()
+    manager.apply("stylish")
+
+    test_btn = QPushButton("TestToolTip")
+    test_btn.setFixedSize(60, 30)
+    test_btn.setToolTip("同步目录")
+    test_btn.show()
+    qapp.processEvents()
+
+    help_ev = QHelpEvent(QEvent.Type.ToolTip, QPoint(5, 5), test_btn.mapToGlobal(QPoint(5, 5)))
+    qapp.sendEvent(test_btn, help_ev)
+    qapp.processEvents()
+
+    found = False
+    btn_g_rect = QRect(test_btn.mapToGlobal(QPoint(0, 0)), test_btn.size())
+    for w in qapp.allWidgets():
+        if isinstance(w, QLabel) and (w.windowFlags() & Qt.WindowType.ToolTip):
+            assert w.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) is True
+            assert w.margin() == 0
+            tip_rect = w.geometry()
+            # Tooltip must be located below the button and not intersect the button's bounds
+            assert not btn_g_rect.intersects(tip_rect), f"Tooltip {tip_rect} overlaps button {btn_g_rect}"
+            assert tip_rect.top() >= btn_g_rect.bottom(), f"Tooltip top {tip_rect.top()} not below button bottom {btn_g_rect.bottom()}"
+            found = True
+            break
+    assert found is True, "ToolTip window was not found"
 
 

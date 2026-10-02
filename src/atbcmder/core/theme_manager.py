@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from PySide6.QtCore import QObject, Signal, Qt
+from PySide6.QtCore import QObject, Signal, Qt, QEvent
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QPalette, QColor
 
@@ -569,14 +569,18 @@ QProgressBar::chunk, QProgressBar#LoadingBar::chunk {
     border-radius: 4px;
 }
 
-/* QToolTip - macOS native clean card style */
+/* QToolTip - macOS native light capsule pill style */
 QToolTip {
     background-color: #FFFFFF;
     color: #1D1D1F;
-    border: 1px solid #D0D8E4;
-    border-radius: 6px;
-    padding: 5px 9px;
-    font-size: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 4px 12px;
+    qproperty-alignment: AlignCenter;
+    qproperty-margin: 0;
+    font-family: "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 /* QScrollBar overlay style */
@@ -1301,14 +1305,18 @@ QProgressBar::chunk, QProgressBar#LoadingBar::chunk {
     border-radius: 4px;
 }
 
-/* QToolTip - macOS native clean card style */
+/* QToolTip - macOS native dark capsule pill style */
 QToolTip {
     background-color: #2C2C2E;
     color: #F5F5F7;
-    border: 1px solid #3A3A3C;
-    border-radius: 6px;
-    padding: 5px 9px;
-    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 4px 12px;
+    qproperty-alignment: AlignCenter;
+    qproperty-margin: 0;
+    font-family: "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 /* QScrollBar overlay style */
@@ -1607,13 +1615,18 @@ QComboBox::down-arrow {
     height: 10px;
     margin-right: 6px;
 }
+/* QToolTip - macOS native light capsule pill style */
 QToolTip {
     background-color: #FFFFFF;
     color: #1D1D1F;
-    border: 1px solid #D0D0D4;
-    border-radius: 4px;
-    padding: 4px 8px;
-    font-size: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 4px 12px;
+    qproperty-alignment: AlignCenter;
+    qproperty-margin: 0;
+    font-family: "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
 }
 """
 
@@ -1680,13 +1693,18 @@ QComboBox::down-arrow {
     height: 10px;
     margin-right: 6px;
 }
+/* QToolTip - macOS native dark capsule pill style */
 QToolTip {
     background-color: #2C2C2E;
     color: #F5F5F7;
-    border: 1px solid #3A3A3C;
-    border-radius: 6px;
-    padding: 5px 9px;
-    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 4px 12px;
+    qproperty-alignment: AlignCenter;
+    qproperty-margin: 0;
+    font-family: "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
 }
 """
 
@@ -1753,13 +1771,18 @@ QComboBox::down-arrow {
     height: 10px;
     margin-right: 6px;
 }
+/* QToolTip - macOS native light capsule pill style */
 QToolTip {
     background-color: #FFFFFF;
     color: #1D1D1F;
-    border: 1px solid #D0D0D4;
-    border-radius: 6px;
-    padding: 5px 9px;
-    font-size: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 4px 12px;
+    qproperty-alignment: AlignCenter;
+    qproperty-margin: 0;
+    font-family: "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
 }
 """
 
@@ -1797,6 +1820,47 @@ class ThemeManager(QObject):
         super().__init__()
         self._current_theme = "stylish"
         self._connected_hints = False
+        self._tooltip_filter_installed = False
+
+    def _setup_tooltip_filter(self) -> None:
+        if self._tooltip_filter_installed:
+            return
+        app = QApplication.instance()
+        if app is not None:
+            app.installEventFilter(self)
+            self._tooltip_filter_installed = True
+
+    def eventFilter(self, obj: QObject, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.Show:
+            from PySide6.QtWidgets import QLabel
+            if isinstance(obj, QLabel) and (obj.windowFlags() & Qt.WindowType.ToolTip):
+                obj.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        elif event.type() == QEvent.Type.ToolTip:
+            from PySide6.QtWidgets import QWidget, QAbstractItemView, QHeaderView, QToolTip
+            from PySide6.QtGui import QFontMetrics
+            from PySide6.QtCore import QPoint, QRect
+            if (isinstance(obj, QWidget)
+                    and not isinstance(obj, (QAbstractItemView, QHeaderView))
+                    and not (obj.parentWidget() and isinstance(obj.parentWidget(), (QAbstractItemView, QHeaderView)))):
+                tip_text = obj.toolTip()
+                if tip_text:
+                    g_rect = QRect(obj.mapToGlobal(QPoint(0, 0)), obj.size())
+                    font = QToolTip.font()
+                    fm = QFontMetrics(font)
+                    tw = fm.horizontalAdvance(tip_text) + 28
+                    target_x = g_rect.center().x() - tw // 2 - 21
+                    target_y = g_rect.bottom() + 4
+                    screen = obj.screen() if hasattr(obj, "screen") and obj.screen() else QApplication.primaryScreen()
+                    if screen:
+                        avail = screen.availableGeometry()
+                        min_x = avail.left() + 4 - 21
+                        max_x = avail.right() - 4 - tw - 21
+                        target_x = max(min_x, min(target_x, max_x))
+                        if target_y + 35 > avail.bottom():
+                            target_y = max(avail.top() + 4, g_rect.top() - 32)
+                    QToolTip.showText(QPoint(target_x, target_y), tip_text, obj, obj.rect())
+                    return True
+        return super().eventFilter(obj, event)
 
     @classmethod
     def instance(cls) -> ThemeManager:
@@ -1854,6 +1918,7 @@ class ThemeManager(QObject):
         self._current_theme = theme
 
         if app is not None:
+            self._setup_tooltip_filter()
             if theme == "classic":
                 app.setStyle("Fusion")
                 app.setPalette(app.style().standardPalette())

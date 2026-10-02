@@ -151,6 +151,7 @@ class ToolbarManager:
                 ToolbarItem(item_type="button", command_id="cm_Edit", icon_name="document-edit"),
                 ToolbarItem(item_type="separator"),
                 ToolbarItem(item_type="button", command_id="cm_Exchange", icon_name="view-exchange"),
+                ToolbarItem(item_type="button", command_id="cm_TargetEqualSource", icon_name="folder-target-equal"),
                 ToolbarItem(item_type="button", command_id="cm_SyncDirs", icon_name="folder-sync"),
                 ToolbarItem(item_type="button", command_id="cm_FileSearch", icon_name="edit-find"),
             ],

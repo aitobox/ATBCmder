@@ -115,6 +115,7 @@ _LUCIDE_MAP: dict[str, str] = {
     # Aliases for legacy callers
     "edit-rename":             "edit-rename",
     "system-search":           "edit-find",
+    "folder-target-equal":     "folder-target-equal",
 }
 
 # command_id (lower) -> Lucide SVG name, for commands that don't specify icon_name
@@ -145,6 +146,7 @@ _CMD_LUCIDE_MAP: dict[str, str] = {
     "cm_edit":           "document-edit",
     "cm_fileproperties": "document-properties",
     "cm_search":         "edit-find",
+    "cm_targetequalsource": "folder-target-equal",
 }
 
 # Qt theme icon names — used on Linux where native theme icons look best
